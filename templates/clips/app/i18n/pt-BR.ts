@@ -684,6 +684,11 @@ const messages = {
       "Ele será retirado da transcrição, e o resumo, os itens de ação e a descrição do clipe serão recriados, mesmo que você tenha escrito essa descrição. Um título gerado também será recriado; o que você escolheu permanece. Os capítulos também serão excluídos.",
     couldNotRemoveEarlierAudio: "Não foi possível remover o áudio anterior",
     generateNotesFailed: "Não foi possível gerar o resumo. Tente novamente.",
+    notesSetupTitle: "Conecte o Builder.io para gerar o resumo",
+    notesSetupDescription:
+      "O Clips escreve o resumo e os itens de ação a partir da sua transcrição com o Builder.io, que inclui créditos gratuitos.",
+    notesBuilderFailed:
+      "O Builder.io está conectado, mas não retornou um resumo. Tente novamente.",
     attendee_one: "participante {{count}}",
     attendee_other: "participantes {{count}}",
     joinCall: "Participar da chamada",

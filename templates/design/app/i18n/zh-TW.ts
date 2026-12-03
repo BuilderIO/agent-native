@@ -445,7 +445,6 @@ export default {
       fill: "充滿",
       stroke: "描邊",
       effects: "效果",
-      responsive: "響應式",
       codeConfidence: "程式碼",
       export: "匯出",
     },
@@ -532,6 +531,8 @@ export default {
       removeGrid: "移除格線",
       showGrid: "顯示格線",
       hideGrid: "隱藏格線",
+      gridColumnsAuto: "自動",
+      gridColumnMinWidth: "最小寬度",
       reorderLayer: "重新排序圖層",
       linkSides: "連結四邊",
       unlinkSides: "取消連結四邊",
@@ -924,6 +925,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "無法載入完整字型庫。",
+      uploadFont: "上傳字型",
     },
     fontFamilies: {
       inherit: "繼承",
@@ -1330,27 +1332,6 @@ export default {
       editSource: "編輯元件原始碼",
       needsConnectedApp: "跳轉原始碼需要連接應用程式",
     },
-    breakpointBar: {
-      base: "基礎",
-      editBaseWidth: "編輯基礎寬度",
-      addBreakpoint: "新增中斷點",
-      remove: "移除中斷點",
-      options: "中斷點選項",
-      changeWidth: "變更寬度",
-      customWidth: "自訂寬度",
-      add: "新增",
-      showAllBreakpoints: "顯示所有中斷點",
-      desktop: "桌面",
-      tablet: "平板",
-      phone: "手機",
-      scope: {
-        label: "響應式編輯範圍",
-        cascadeSmaller: "此中斷點及更小尺寸",
-        only: "僅此中斷點",
-        firstEditGuidance:
-          "響應式編輯預設會影響此中斷點及更小尺寸。可在中斷點控制旁變更範圍。",
-      },
-    },
     interactCapture: {
       unsupportedUrlPage:
         "選取和擷取適用於 HTML 畫面。此頁面從其他網站載入，Design 無法讀取。",
@@ -1429,6 +1410,7 @@ export default {
       resizeLeftPanel: "調整左側面板大小",
       resizeInspector: "調整檢查器大小",
       whatsNew: "新功能",
+      viewAllUpdates: "查看所有更新",
       search: "搜尋",
       hideFilePanel: "隱藏檔案面板",
       showFilePanel: "顯示檔案面板",
@@ -1789,7 +1771,7 @@ export default {
     addTweakControls: "新增調整控制項",
     closeTweaks: "關閉調整",
     tweaksHelp:
-      "調整項是疊加在基礎設計上的中斷點與狀態專屬視覺覆寫。重設控制項可回到繼承值。",
+      "調整項是疊加在基礎設計上的狀態專屬視覺覆寫。重設控制項可回到繼承值。",
     tweaksDocs: "深入瞭解。",
     noTweakControls: "還沒有調整控制項。",
     extensions: "擴充功能",
@@ -1961,7 +1943,13 @@ export default {
       pngSaveError: "無法儲存 PNG",
       pngExportError: "無法匯出 PNG",
       exportTooLarge:
-        "匯出內容過大。請求上限為 5 MB；請減少內嵌資源或點陣尺寸後再試一次。",
+        "匯出內容過大。內嵌的圖片和字型總計請保持在 100 MB 以內，或縮小匯出尺寸後再試一次。",
+      exportFileTooLarge:
+        "此匯出中有一個圖片或字型超過每個檔案 {{limit}} MB 的上限。請使用較小的檔案後再試一次。",
+      exportStorageUnavailable:
+        "此匯出內容過大，無法在沒有檔案儲存空間的情況下傳送。請連接檔案儲存空間，或減少內嵌的圖片和字型後再試一次。",
+      exportDownloadBlocked:
+        "無法從檔案儲存空間下載匯出的 PNG。請在儲存桶上允許來自此應用程式的跨來源 GET 請求 (CORS)，然後再試一次。",
       exportResourcesUnavailable:
         "由於一個或多個圖片、字型或樣式表無法使用，因此無法準確轉譯匯出內容。請檢查這些資源後再試一次。",
       exportTimedOut: "匯出逾時。請重試，或縮小設計尺寸。",
@@ -2289,7 +2277,6 @@ export default {
   },
   multiScreenCanvas: {
     preparingLiveEditor: "正在準備即時編輯器…",
-    addBreakpointToAllScreens: "為所有頁面新增 {{label}} 中斷點（{{width}}px）",
     duplicate: "複製",
     fork: "分支",
     fullView: "互動",
@@ -2676,6 +2663,10 @@ export default {
     starterPricingPrompt:
       "一個三層級定價頁面，包含月繳/年繳切換、功能清單，並醒目標示推薦方案。",
     designPromptTitle: "讓我們建立你的第一個設計",
+    designNextPromptTitle: "接下來想設計什麼？",
+    designSomethingNewPromptTitle: "讓我們創作點新東西",
+    designTodayPromptTitle: "今天要創作什麼？",
+    designNextAppPromptTitle: "讓你的下一個應用程式成為現實",
     recent: "最近",
     browseAllTemplates: "瀏覽全部",
     connectBuilderIo: "使用 Builder.io",

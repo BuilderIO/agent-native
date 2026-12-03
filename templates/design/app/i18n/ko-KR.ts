@@ -280,7 +280,6 @@ export default {
       fill: "채우다",
       stroke: "획",
       effects: "효과",
-      responsive: "반응형",
       codeConfidence: "코드",
       export: "Export",
     },
@@ -343,6 +342,8 @@ export default {
       removeGrid: "그리드 제거",
       showGrid: "그리드 표시",
       hideGrid: "그리드 숨기기",
+      gridColumnsAuto: "자동",
+      gridColumnMinWidth: "최소 너비",
       reorderLayer: "레이어 순서 변경",
       linkSides: "면 연결",
       unlinkSides: "면 연결 해제",
@@ -743,6 +744,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "전체 글꼴 라이브러리를 불러오지 못했습니다.",
+      uploadFont: "글꼴 업로드",
     },
     fontFamilies: {
       inherit: "상속",
@@ -1092,31 +1094,11 @@ export default {
       resizeLeftPanel: "왼쪽 패널 크기 조정",
       resizeInspector: "인스펙터 크기 조정",
       whatsNew: "새로운 기능",
+      viewAllUpdates: "모든 업데이트 보기",
       search: "검색",
       hideFilePanel: "파일 패널 숨기기",
       showFilePanel: "파일 패널 표시",
       switchPage: "페이지 전환",
-    },
-    breakpointBar: {
-      base: "기본",
-      editBaseWidth: "기본 너비 편집",
-      addBreakpoint: "중단점 추가",
-      remove: "중단점 제거",
-      options: "중단점 옵션",
-      changeWidth: "너비 변경",
-      customWidth: "사용자 지정 너비",
-      add: "추가",
-      showAllBreakpoints: "모든 중단점 표시",
-      desktop: "데스크톱",
-      tablet: "태블릿",
-      phone: "휴대폰",
-      scope: {
-        label: "반응형 편집 범위",
-        cascadeSmaller: "이 중단점 및 더 작은 크기",
-        only: "이 중단점만",
-        firstEditGuidance:
-          "반응형 편집은 기본적으로 이 중단점과 더 작은 크기에 적용됩니다. 옆의 컨트롤에서 범위를 변경하세요.",
-      },
     },
     responsiveInteract: {
       device: "기기",
@@ -1775,7 +1757,7 @@ export default {
     addTweakControls: "조정 컨트롤 추가",
     closeTweaks: "조정 닫기",
     tweaksHelp:
-      "조정은 기본 디자인 위에 적용되는 중단점 및 상태별 시각적 재정의입니다. 컨트롤을 재설정하면 상속된 값으로 돌아갑니다.",
+      "조정은 기본 디자인 위에 적용되는 상태별 시각적 재정의입니다. 컨트롤을 재설정하면 상속된 값으로 돌아갑니다.",
     tweaksDocs: "자세히 알아보기.",
     noTweakControls: "아직 조정 컨트롤이 없습니다.",
     extensions: "확장",
@@ -1981,7 +1963,13 @@ export default {
       pngSaveError: "PNG를 저장할 수 없음",
       pngExportError: "PNG를 내보낼 수 없음",
       exportTooLarge:
-        "내보내기 크기가 너무 큽니다. 요청 한도는 5MB입니다. 포함된 리소스나 래스터 크기를 줄이고 다시 시도하세요.",
+        "내보내기 크기가 너무 큽니다. 포함된 이미지와 글꼴의 총합을 100MB 미만으로 유지하거나 내보내기 크기를 줄인 뒤 다시 시도하세요.",
+      exportFileTooLarge:
+        "이 내보내기에 포함된 이미지 또는 글꼴이 파일당 {{limit}}MB 제한을 초과합니다. 더 작은 파일을 사용한 뒤 다시 시도하세요.",
+      exportStorageUnavailable:
+        "파일 스토리지 없이는 이 내보내기를 보낼 수 없을 만큼 큽니다. 파일 스토리지를 연결하거나 포함된 이미지와 글꼴을 줄인 뒤 다시 시도하세요.",
+      exportDownloadBlocked:
+        "내보낸 PNG를 파일 스토리지에서 다운로드할 수 없습니다. 스토리지 버킷에서 이 앱의 GET 요청을 교차 출처로 허용(CORS)한 뒤 다시 시도하세요.",
       exportResourcesUnavailable:
         "하나 이상의 이미지, 글꼴 또는 스타일시트를 사용할 수 없어 정확히 렌더링하지 못했습니다. 해당 리소스를 확인하고 다시 시도하세요.",
       exportTimedOut:
@@ -2194,8 +2182,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "모든 페이지에 {{label}} 중단점({{width}}px) 추가",
     preparingLiveEditor: "실시간 편집기를 준비하는 중…",
     duplicate: "복제",
     fork: "분기",
@@ -2578,6 +2564,10 @@ export default {
     starterPricingPrompt:
       "월간/연간 전환, 기능 체크리스트, 강조된 추천 요금제가 있는 3단계 요금 페이지.",
     designPromptTitle: "첫 번째 디자인을 만들어 볼까요?",
+    designNextPromptTitle: "다음에는 무엇을 디자인하고 싶으세요?",
+    designSomethingNewPromptTitle: "새로운 것을 만들어 봐요",
+    designTodayPromptTitle: "오늘은 무엇을 만들어 볼까요?",
+    designNextAppPromptTitle: "다음 앱을 현실로 만들어 봐요",
     recent: "최근",
     browseAllTemplates: "모두 둘러보기",
     connectBuilderIo: "Builder.io 사용",

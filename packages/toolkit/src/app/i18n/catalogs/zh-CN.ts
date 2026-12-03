@@ -130,6 +130,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "尚未显示摘要。你可以重试，但智能体可能仍在处理中。",
   "onboarding.back": "返回",
+  "onboarding.authSocialSignInLabel": "在主机上配置社交登录",
+  "onboarding.authSocialSignInDescription":
+    "为 Google 登录设置 GOOGLE_SIGN_IN_CLIENT_ID 和 GOOGLE_SIGN_IN_CLIENT_SECRET，或设置 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET。为 GitHub 登录设置 GITHUB_CLIENT_ID 和 GITHUB_CLIENT_SECRET。",
   "onboarding.chooseRole": "选择你的角色",
   "onboarding.customizeRole": "让我们为你定制体验。",
   "onboarding.roleQuestion": "哪一项最符合你的角色？",
@@ -3404,8 +3407,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "使用默认模型",
   "composer.modelDescription.claude-opus-5-5":
     "最强的 Claude 模型，适合复杂工作",
-  "composer.modelDescription.gpt-6-1-sol": "最强的 GPT 模型，适合复杂推理",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "最强的 GPT 模型，适合复杂推理",
+  "composer.modelDescription.gemini-4-carbon":
     "最强的 Gemini 模型，适合复杂工作",
   "composer.modelDescription.claude-sonnet-5-5": "速度与能力均衡，适合日常工作",
   "composer.modelDescription.gpt-5-6-terra":
@@ -3414,7 +3417,7 @@ const messages: ToolkitAgentChatTranslation = {
     "最快的 Claude 模型，适合快速任务",
   "composer.modelDescription.gpt-6-luna":
     "快速、低成本的 GPT 模型，适合日常任务",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "快速的 Gemini 模型，适合日常任务",
   "composer.modelDescription.gpt-5-4-mini": "小型低成本 GPT 模型",
   "composer.modelDescription.gpt-5-1-codex-mini": "针对编程调优的小型 GPT 模型",
@@ -3778,6 +3781,23 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "已复制提示词 — 粘贴到 Claude、ChatGPT、Codex 或你的代理中",
   "connectAgent.pillAriaLabel": "复制提示词以将此应用连接到你的代理",
+  "approvalsTab.noApprovals": "无需批准",
+  "approvalsTab.askBeforeRowChanges": "代理更改数据行前先询问",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "代理在更改集合中的数据行之前会先询问你。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“无需批准”已开启，因此代理不会询问。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "全部标为已读",
+  "notifications.empty": "暂无通知。",
+  "notifications.browserPrompt": "有新通知时弹出系统提醒。",
+  "notifications.enableBrowser": "启用",
+  "notifications.dismiss": "关闭通知",
+  "notifications.unread_one": "{{count}} 条未读",
+  "notifications.unread_other": "{{count}} 条未读",
+  "notifications.severity.info": "信息",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "严重",
 };
 
 export default messages;

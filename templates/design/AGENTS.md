@@ -8,7 +8,7 @@ Read `.agents/skills/<name>/SKILL.md` as needed:
 - `design-generation` — web prototype generation and readiness.
 - `hubspot-email` — email creation, alignment, personalization, conversion and handoff.
 - `design-templates` — reusing existing Design work.
-- `responsive-breakpoints` — breakpoint editing.
+- `responsive-layout` — responsive layout and width previews.
 - `design-tokens` — tokens, brand extraction, or Figma.
 - `design-review-feedback` — persisted review comments.
 - `export-handoff` — exports, HubSpot email HTML validation, and coding handoffs.
@@ -46,7 +46,6 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 | `stage-journey-canvas-frames` | Stage storyboard PNGs |
 | `discard-journey-canvas-frame-import` | Discard staged storyboard import |
 | `create-journey-canvas` | Create storyboard; see journey-storyboards |
-| `add-breakpoint` / `remove-breakpoint` | Manage responsive frames |
 | `edit-design` | Adapt a design/screen |
 | `apply-visual-edit` | Apply deterministic layer edits |
 | clear-edits | Discard pending edits |

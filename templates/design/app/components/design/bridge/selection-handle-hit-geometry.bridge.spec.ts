@@ -50,6 +50,102 @@ const AXIS_ALIGNED_TRANSFORM_FIXTURE = `<!doctype html><html><body style="margin
 </body></html>`;
 
 describe("selection handle hit geometry", () => {
+  it("keeps a pill frame's spacing ticks, outline, and radius independently actionable", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.setContent(`<style>:root{--design-editor-accent-color:blue;--design-editor-accent-contrast-color:white}*{box-sizing:border-box}body{margin:0;padding:80px;display:flex}
+        #pill{width:144px;height:40px;border-radius:999px;background:purple;margin:16px;padding:6px 16px}</style>
+        <div id="pill" data-an-primitive="frame" data-agent-native-node-id="pill">Get started →</div>`);
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript(1) });
+      await page.mouse.click(168, 116);
+      await page.mouse.move(170, 116);
+      expect(
+        await page.locator("[data-agent-native-radius-handle]:visible").count(),
+      ).toBe(1);
+      const pill = page.locator("#pill");
+      const drag = async (x: number, y: number, dx: number, dy: number) => {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + dx, y + dy, { steps: 3 });
+      };
+      const cancel = async () => {
+        await page.keyboard.press("Escape");
+        await page.mouse.up();
+      };
+      const corner = page.locator('[data-agent-native-edit-handle="nw"]');
+      const background = (el: Element) => getComputedStyle(el).backgroundColor;
+      expect(await corner.evaluate(background)).toBe("rgba(0, 0, 0, 0)");
+      expect(await corner.locator("span").evaluate(background)).toBe(
+        "rgb(255, 255, 255)",
+      );
+      await page.evaluate(() =>
+        window.postMessage(
+          {
+            type: "set-editor-chrome-scale",
+            scaleX: 1,
+            scaleY: 1,
+            spacingLabels: { padding: "Innenabstand", margin: "Außenabstand" },
+          },
+          "*",
+        ),
+      );
+      const badge = page.locator("[data-agent-native-spacing-badge]");
+      await page.mouse.move(168, 99);
+      expect(await badge.textContent()).toBe("Innenabstand 6px");
+      const paddingColor = await badge.evaluate(background);
+      await page.mouse.move(168, 88);
+      expect(await badge.textContent()).toBe("Außenabstand 16px");
+      expect(await badge.evaluate(background)).not.toBe(paddingColor);
+      await drag(168, 99, 0, 4);
+      expect(await pill.evaluate((el) => getComputedStyle(el).paddingTop)).toBe(
+        "10px",
+      );
+      await cancel();
+      await drag(168, 88, 0, 4);
+      expect(await pill.evaluate((el) => getComputedStyle(el).marginTop)).toBe(
+        "12px",
+      );
+      await cancel();
+      await page.mouse.move(168, 88);
+      const highlights = page.locator("[data-agent-native-spacing-hatch]");
+      const hasHighlight = () =>
+        highlights.evaluateAll((nodes) =>
+          nodes.some((el) => getComputedStyle(el).backgroundImage !== "none"),
+        );
+      expect(await hasHighlight()).toBe(true);
+      await page.mouse.move(168, 96);
+      expect(await hasHighlight()).toBe(false);
+      await drag(168, 96, 4, -4);
+      expect(
+        await pill.evaluate((el) => [
+          getComputedStyle(el).width,
+          getComputedStyle(el).height,
+        ]),
+      ).toEqual(["144px", "44px"]);
+      await cancel();
+      await drag(240, 116, 4, 4);
+      expect(
+        await pill.evaluate((el) => [
+          getComputedStyle(el).width,
+          getComputedStyle(el).height,
+        ]),
+      ).toEqual(["148px", "40px"]);
+      await cancel();
+      const knob = await page
+        .locator('[data-agent-native-radius-handle="nw"]')
+        .boundingBox();
+      if (!knob) throw new Error("Missing frame radius knob");
+      await drag(knob.x + knob.width / 2, knob.y + knob.height / 2, -4, -4);
+      await page.mouse.up();
+      expect(
+        await pill.evaluate((el) => getComputedStyle(el).borderRadius),
+      ).toBe("16px");
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("expands both dimensions from either side of a corner while leaving the radius knob operable", async () => {
     const browser = await chromium.launch();
     try {

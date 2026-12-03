@@ -1,3 +1,4 @@
+import { isContextLeftOut } from "../../agent/context-xray/leave-out.js";
 import {
   JEV_TIMEOUT_MS,
   rankJevCandidatesWithStatus,
@@ -36,10 +37,11 @@ import {
   workspaceResourceOwner,
 } from "../../resources/store.js";
 import type { ContextStatus } from "../../shared/context-status.js";
-import type {
-  ContextGovernanceTier,
-  ContextManifestSourceRef,
-  ContextSystemProvenance,
+import {
+  CORE_CONTEXT_LEAVE_OUT_ITEMS,
+  type ContextGovernanceTier,
+  type ContextManifestSourceRef,
+  type ContextSystemProvenance,
 } from "../../shared/context-xray.js";
 import { discoverAgentContextAgentsWithDirectoryStatus } from "../agent-context-agents.js";
 import type {
@@ -1142,11 +1144,15 @@ async function collectJevMemoryPromptCandidates(input: {
   try {
     input.signal.throwIfAborted();
     const indexPaths = [
-      {
-        scope: "personal" as const,
-        owner: input.owner,
-        path: "memory/MEMORY.md",
-      },
+      ...(isContextLeftOut(CORE_CONTEXT_LEAVE_OUT_ITEMS.memory)
+        ? []
+        : [
+            {
+              scope: "personal" as const,
+              owner: input.owner,
+              path: "memory/MEMORY.md",
+            },
+          ]),
       ...(input.orgId
         ? [
             {
@@ -2259,8 +2265,10 @@ export async function loadResourcesForPrompt(
   }
 
   if (includePersonalResources) {
-    addSection(personalAgents, "required");
-    addSections(personalInstructions, "user");
+    if (!isContextLeftOut(CORE_CONTEXT_LEAVE_OUT_ITEMS.personalInstructions)) {
+      addSection(personalAgents, "required");
+      addSections(personalInstructions, "user");
+    }
 
     const memoryInstructions = memoryInstructionsResult.value;
     if (memoryInstructions?.content.trim()) {
@@ -2321,7 +2329,11 @@ export async function loadResourcesForPrompt(
     }
   }
 
-  if (includePersonalMemoryIndex && memoryIndex) {
+  if (
+    includePersonalMemoryIndex &&
+    memoryIndex &&
+    !isContextLeftOut(CORE_CONTEXT_LEAVE_OUT_ITEMS.memory)
+  ) {
     const trimmedMemoryIndex = memoryIndex.content.trim();
     const hasMemoryContent =
       trimmedMemoryIndex.length > 0 &&

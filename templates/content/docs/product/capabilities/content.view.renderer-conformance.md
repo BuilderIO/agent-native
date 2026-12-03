@@ -21,7 +21,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # View renderer conformance
@@ -63,8 +63,7 @@ then it reports the state and retry or recovery route without presenting empty s
 
 ## Current evidence
 
-Timeline and existing Collection renderers provide useful donor paths, but they do not
-prove a cross-renderer suite or complete contract. This Capability remains `approved_shape`.
+All Collection Views share one filter and sort menu, one personal-change model, and one row panel that follows the View's field order, and several renderers have focused tests. These are useful donor paths, but no cross-renderer suite proves access, Action and agent-context parity, explicit empty, stale, denied, and recovery states, keyboard and assistive-technology access, bounded loading, or persistence for every renderer. This Capability remains `approved_shape`.
 
 ## Proof plan
 

@@ -1060,6 +1060,7 @@ export function useEditorLayerActions({
           ),
         screenId: owner.fileId,
         selector: preferredCodeLayerSelector(owner.node),
+        share: true,
       }).then((measured) => {
         if (!measured) return;
         cache(layerId, owner, measured);
@@ -1087,6 +1088,7 @@ export function useEditorLayerActions({
             ),
           screenId: owner.fileId,
           selector: preferredCodeLayerSelector(owner.node),
+          share: true,
         }).then((measured) => {
           if (
             !measured ||

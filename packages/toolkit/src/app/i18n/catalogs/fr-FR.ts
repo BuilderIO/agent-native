@@ -142,6 +142,10 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Aucun résumé n’est encore apparu. Vous pouvez réessayer, mais l’agent est peut-être toujours en train de travailler.",
   "onboarding.back": "Retour",
+  "onboarding.authSocialSignInLabel":
+    "Configurer la connexion sociale sur l’hôte",
+  "onboarding.authSocialSignInDescription":
+    "Définissez GOOGLE_SIGN_IN_CLIENT_ID et GOOGLE_SIGN_IN_CLIENT_SECRET, ou GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET, pour la connexion avec Google. Définissez GITHUB_CLIENT_ID et GITHUB_CLIENT_SECRET pour la connexion avec GitHub.",
   "onboarding.chooseRole": "Choisissez votre rôle",
   "onboarding.customizeRole": "Personnalisons cette expérience pour vous.",
   "onboarding.roleQuestion": "Quel choix décrit le mieux votre rôle ?",
@@ -3996,9 +4000,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "Utilise le modèle par défaut",
   "composer.modelDescription.claude-opus-5-5":
     "Le modèle Claude le plus performant pour les tâches complexes",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "Le modèle GPT le plus performant pour le raisonnement complexe",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "Le modèle Gemini le plus performant pour les tâches complexes",
   "composer.modelDescription.claude-sonnet-5-5":
     "Vitesse et capacité équilibrées pour le travail quotidien",
@@ -4008,7 +4012,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Le modèle Claude le plus rapide pour les tâches courtes",
   "composer.modelDescription.gpt-6-luna":
     "Modèle GPT rapide et moins cher pour les tâches courantes",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Modèle Gemini rapide pour les tâches courantes",
   "composer.modelDescription.gpt-5-4-mini": "Petit modèle GPT peu coûteux",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4394,6 +4398,26 @@ const messages: ToolkitAgentChatTranslation = {
     "Invite copiée — collez-la dans Claude, ChatGPT, Codex ou votre agent",
   "connectAgent.pillAriaLabel":
     "Copier l’invite pour connecter cette application à votre agent",
+  "approvalsTab.noApprovals": "Aucune approbation",
+  "approvalsTab.askBeforeRowChanges":
+    "Demander avant que les agents modifient des lignes",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Les agents vous demandent avant de modifier des lignes d’une collection.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "« Aucune approbation » est activé, donc les agents ne demandent pas.",
+  "notifications.title": "Notifications",
+  "notifications.markAllRead": "Tout marquer comme lu",
+  "notifications.empty": "Aucune notification pour l’instant.",
+  "notifications.browserPrompt":
+    "Recevez une alerte système pour chaque nouvelle notification.",
+  "notifications.enableBrowser": "Activer",
+  "notifications.dismiss": "Ignorer la notification",
+  "notifications.unread_one": "{{count}} non lue",
+  "notifications.unread_many": "{{count}} non lues",
+  "notifications.unread_other": "{{count}} non lues",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Avertissement",
+  "notifications.severity.critical": "Critique",
 };
 
 export default messages;

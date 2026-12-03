@@ -2,7 +2,12 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { knownLossSpec, type KnownLoss } from "../acceptance/known-loss";
 import { GATE_ARM, type GateArm } from "./gate-arm";
-import { ACTION_HEADERS, postAction, postUiAction } from "./helpers";
+import {
+  ACTION_HEADERS,
+  postAction,
+  postUiAction,
+  READ_RETRIES,
+} from "./helpers";
 
 export { GATE_ARM, type GateArm };
 
@@ -26,7 +31,7 @@ export function knownLossOnArm(losses: Partial<Record<GateArm, KnownLoss>>) {
 async function flagValues(page: Page): Promise<Record<string, boolean>> {
   const response = await page.request.get(
     "/_agent-native/actions/get-feature-flags",
-    { headers: ACTION_HEADERS },
+    { headers: ACTION_HEADERS, maxRetries: READ_RETRIES },
   );
   const text = await response.text();
   expect(
@@ -90,6 +95,7 @@ export async function leaveGateArm(
   if (GATE_ARM !== "on") return;
   const session = await page.request.get("/_agent-native/auth/session", {
     headers: { Accept: "application/json" },
+    maxRetries: READ_RETRIES,
   });
   const email = ((await session.json()) as { email?: string }).email
     ?.trim()
@@ -100,7 +106,7 @@ export async function leaveGateArm(
     );
   const response = await page.request.get(
     "/_agent-native/actions/list-feature-flags",
-    { headers: ACTION_HEADERS },
+    { headers: ACTION_HEADERS, maxRetries: READ_RETRIES },
   );
   const text = await response.text();
   if (!response.ok())
@@ -181,6 +187,7 @@ async function switchPage(
   const read = await page.request.get("/_agent-native/actions/get-document", {
     params: { id: documentId! },
     headers: ACTION_HEADERS,
+    maxRetries: READ_RETRIES,
   });
   const readText = await read.text();
   expect(read.ok(), `get-document (${read.status()}): ${readText}`).toBe(true);

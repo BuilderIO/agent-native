@@ -728,7 +728,10 @@ describe("AgentEngine registry", () => {
         "claude-haiku-5-5",
       );
       expect(normalizeModelForEngine(engine, "gpt-6.1-sol")).toBe(
-        "gpt-6-1-sol",
+        "gpt-6-2-sol",
+      );
+      expect(normalizeModelForEngine(engine, "gemini-3-1-pro")).toBe(
+        "gemini-4-argon",
       );
     });
 

@@ -62,6 +62,9 @@ export {
   isReversibleWriteNoApprovalsMode,
   reversibleWriteNeedsApproval,
   type ReversibleWriteApprovalPredicate,
+  type McpScriptApprovalChange,
+  type McpScriptApprovalContract,
+  type McpScriptReadNote,
 } from "./action.js";
 export { isAgentCaller, isOutsideAgentCall } from "./action-caller.js";
 export * from "./user-profile/index.js";

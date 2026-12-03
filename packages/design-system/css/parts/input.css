@@ -26,7 +26,7 @@
     --_height: var(--control-height-3);
     --_icon: var(--control-icon-size-3);
     --_padding: var(--space-2);
-    --_radius: var(--radius-3);
+    --_radius: var(--radius-2);
 
     display: flex;
     align-items: stretch;
@@ -56,7 +56,6 @@
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
     --_icon: var(--control-icon-size-2);
-    --_radius: var(--radius-2);
   }
 
   /* ---- the input and its slots ---- */

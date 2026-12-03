@@ -277,7 +277,6 @@ export default {
       fill: "भरना",
       stroke: "स्ट्रोक",
       effects: "प्रभाव",
-      responsive: "रिस्पॉन्सिव",
       codeConfidence: "कोड",
       export: "Export",
     },
@@ -340,6 +339,8 @@ export default {
       removeGrid: "ग्रिड हटाएं",
       showGrid: "ग्रिड दिखाएं",
       hideGrid: "ग्रिड छिपाएं",
+      gridColumnsAuto: "स्वचालित",
+      gridColumnMinWidth: "न्यूनतम चौड़ाई",
       reorderLayer: "परत पुनः क्रमित करें",
       linkSides: "किनारे लिंक करें",
       unlinkSides: "किनारे अनलिंक करें",
@@ -741,6 +742,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "पूरी फ़ॉन्ट लाइब्रेरी लोड नहीं हो सकी।",
+      uploadFont: "फ़ॉन्ट अपलोड करें",
     },
     fontFamilies: {
       inherit: "इनहेरिट",
@@ -1089,31 +1091,11 @@ export default {
       resizeLeftPanel: "बायाँ पैनल का आकार बदलें",
       resizeInspector: "इंस्पेक्टर का आकार बदलें",
       whatsNew: "नया क्या है",
+      viewAllUpdates: "सभी अपडेट देखें",
       search: "खोजें",
       hideFilePanel: "फ़ाइल पैनल छिपाएँ",
       showFilePanel: "फ़ाइल पैनल दिखाएँ",
       switchPage: "पेज बदलें",
-    },
-    breakpointBar: {
-      base: "आधार",
-      editBaseWidth: "आधार चौड़ाई संपादित करें",
-      addBreakpoint: "ब्रेकपॉइंट जोड़ें",
-      remove: "ब्रेकपॉइंट हटाएं",
-      options: "ब्रेकपॉइंट विकल्प",
-      changeWidth: "चौड़ाई बदलें",
-      customWidth: "कस्टम चौड़ाई",
-      add: "जोड़ें",
-      showAllBreakpoints: "सभी ब्रेकपॉइंट दिखाएं",
-      desktop: "डेस्कटॉप",
-      tablet: "टैबलेट",
-      phone: "फ़ोन",
-      scope: {
-        label: "रेस्पॉन्सिव संपादन दायरा",
-        cascadeSmaller: "यह ब्रेकपॉइंट और छोटे आकार",
-        only: "केवल यह ब्रेकपॉइंट",
-        firstEditGuidance:
-          "रेस्पॉन्सिव संपादन डिफ़ॉल्ट रूप से इस ब्रेकपॉइंट और छोटे आकारों पर लागू होते हैं। पास के कंट्रोल से दायरा बदलें।",
-      },
     },
     responsiveInteract: {
       device: "डिवाइस",
@@ -1761,7 +1743,7 @@ export default {
     addTweakControls: "ट्विक नियंत्रण जोड़ें",
     closeTweaks: "बदलाव बंद करें",
     tweaksHelp:
-      "ट्वीक्स आधार डिज़ाइन पर लागू ब्रेकपॉइंट और स्थिति-विशिष्ट विज़ुअल ओवरराइड हैं। विरासत में मिले मान पर लौटने के लिए कंट्रोल रीसेट करें।",
+      "ट्वीक्स आधार डिज़ाइन पर लागू स्थिति-विशिष्ट विज़ुअल ओवरराइड हैं। विरासत में मिले मान पर लौटने के लिए कंट्रोल रीसेट करें।",
     tweaksDocs: "और जानें।",
     noTweakControls: "अभी तक कोई ट्विक नियंत्रण नहीं है.",
     extensions: "एक्सटेंशन",
@@ -1967,7 +1949,13 @@ export default {
       pngSaveError: "PNG सहेजा नहीं जा सका",
       pngExportError: "PNG निर्यात नहीं किया जा सका",
       exportTooLarge:
-        "निर्यात बहुत बड़ा है। अनुरोध की सीमा 5 MB है; एम्बेड किए गए संसाधन या रास्टर आयाम कम करके फिर कोशिश करें।",
+        "निर्यात बहुत बड़ा है। एम्बेड की गई छवियों और फ़ॉन्ट का कुल आकार 100 MB से कम रखें, या निर्यात के आयाम घटाकर फिर कोशिश करें।",
+      exportFileTooLarge:
+        "इस निर्यात में एक छवि या फ़ॉन्ट प्रति फ़ाइल {{limit}} MB की सीमा से बड़ा है। छोटी फ़ाइल का उपयोग करके फिर कोशिश करें।",
+      exportStorageUnavailable:
+        "यह निर्यात फ़ाइल संग्रहण के बिना भेजने के लिए बहुत बड़ा है। फ़ाइल संग्रहण कनेक्ट करें, या एम्बेड की गई छवियाँ और फ़ॉन्ट घटाकर फिर कोशिश करें।",
+      exportDownloadBlocked:
+        "निर्यात किया गया PNG फ़ाइल संग्रहण से डाउनलोड नहीं हो सका। स्टोरेज बकेट पर इस ऐप से GET अनुरोधों को CORS के माध्यम से अनुमति दें, फिर से कोशिश करें।",
       exportResourcesUnavailable:
         "एक या अधिक छवियाँ, फ़ॉन्ट या स्टाइलशीट उपलब्ध न होने के कारण निर्यात सही ढंग से रेंडर नहीं हो सका। इन संसाधनों की जाँच करके फिर कोशिश करें।",
       exportTimedOut:
@@ -2169,7 +2157,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens: "सभी पेज में {{label}} ब्रेकपॉइंट ({{width}}px) जोड़ें",
     preparingLiveEditor: "लाइव एडिटर तैयार किया जा रहा है…",
     duplicate: "डुप्लिकेट",
     fork: "फोर्क",
@@ -2553,6 +2540,10 @@ export default {
     starterPricingPrompt:
       "मासिक/वार्षिक टॉगल, फ़ीचर चेकलिस्ट और हाइलाइट की गई अनुशंसित योजना वाला तीन-स्तरीय मूल्य पृष्ठ।",
     designPromptTitle: "आइए अपना पहला डिज़ाइन बनाएं",
+    designNextPromptTitle: "अब आप क्या डिज़ाइन करना चाहते हैं?",
+    designSomethingNewPromptTitle: "आइए कुछ नया बनाएं",
+    designTodayPromptTitle: "आज हम क्या बना रहे हैं?",
+    designNextAppPromptTitle: "आइए आपके अगले ऐप को साकार करें",
     recent: "हाल के",
     browseAllTemplates: "सभी ब्राउज़ करें",
     connectBuilderIo: "Builder.io इस्तेमाल करें",

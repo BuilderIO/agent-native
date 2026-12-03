@@ -27958,7 +27958,7 @@ describe("runAgentLoop model fallback", () => {
 
     await runAgentLoop({
       engine,
-      model: "claude-fable-5",
+      model: "claude-haiku-4-5-20251001",
       systemPrompt: "system",
       tools: [],
       messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
@@ -27967,7 +27967,7 @@ describe("runAgentLoop model fallback", () => {
       signal: new AbortController().signal,
     });
 
-    expect(modelsUsed).toEqual([BUILDER_MODEL_CONFIG.defaultModel]);
+    expect(modelsUsed).toEqual(["claude-haiku-5-5"]);
   });
 
   it("uses the rate-limit retry budget before switching to the fallback model", async () => {

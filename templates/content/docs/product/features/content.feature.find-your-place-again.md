@@ -8,8 +8,8 @@ order: 2
 roadmap_status: "partially_implemented"
 summary: "Content makes arrival, navigation, and resumption feel dependable instead of asking people to remember where they left everything."
 example_workflow: "A new teammate follows an invitation, lands in the correct organization and Workspace, pins the project they care about, and later returns directly to the exact Collection View they were using."
-works_today: "Content has Personal and organization-backed spaces, Workspace navigation, invitations, sidebar structure, and saved location state in varying degrees of maturity."
-remains: "Global Home, clearer context switching, intentional pinning and dynamic sidebar sections, and reliable resumption into the exact focused View need to work as one arrival experience."
+works_today: "Each person has a Personal space, a space for each organization they belong to, and any private workspaces they create, each with its own Files collection. The sidebar shows one selected space at a time: a Files tree that follows its view's filters, sorts, and groups, personal Pinned pages, and Recent pages with the exact View last used. Pages and collections move between spaces. /home and space switches reopen the last page or View the person can still open, falling back to a Welcome page, and a link to a page they can't open says why."
+remains: "There is still no Home across contexts, no Shared with me or other dynamic sections beyond Recent, no working set of open Pages and Views, and no Related work beside the open page. Restoring after a restart or a lost permission still lacks real-interface proof, so these pieces don't yet work as one arrival experience."
 required_capabilities:
   [
     "content.source.spaces-files",
@@ -27,7 +27,7 @@ enhancing_capabilities:
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-11-08"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 2: Find your place again

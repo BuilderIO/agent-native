@@ -85,6 +85,7 @@ type PublicDocumentLoaderData =
         kind: PublicDocumentKind;
         updatedAt: string;
         visibility: string;
+        fullWidth: boolean;
       };
       reader: PublicReaderContext;
       agentAccessToken: string | null;
@@ -191,6 +192,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
       parentId: schema.documents.parentId,
       icon: schema.documents.icon,
       ownerEmail: schema.documents.ownerEmail,
+      fullWidth: schema.documents.fullWidth,
     })
     .from(schema.documents)
     .where(and(eq(schema.documents.id, id), isNull(schema.documents.trashedAt)))
@@ -204,7 +206,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
       }).ok
     : false;
   if (doc.visibility === "public" || tokenAccess) {
-    const { parentId, icon, ownerEmail, ...page } = doc;
+    const { parentId, icon, ownerEmail, fullWidth, ...page } = doc;
     const [reader, kind] = await Promise.all([
       loadPublicReaderContext({
         id: doc.id,
@@ -217,7 +219,11 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
     ]);
     return publicDocumentLoaderData(
       {
-        document: { ...page, kind },
+        document: {
+          ...page,
+          kind,
+          fullWidth: kind === "page" && Boolean(fullWidth),
+        },
         reader,
         agentAccessToken: tokenAccess ? agentAccessToken : null,
         basePath,

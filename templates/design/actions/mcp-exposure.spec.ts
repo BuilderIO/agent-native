@@ -1,6 +1,7 @@
 import type { ActionRunContext } from "@agent-native/core/action";
 import { describe, expect, it } from "vitest";
 
+// oracle-change: the breakpoint actions were deleted, so they leave the exposure lists
 const SERVED = [
   "add-builder-screens",
   "analyze-brand-assets",
@@ -72,7 +73,6 @@ const SERVED = [
   "swap-component-instance",
   "sync-builder-app",
   "take-design-screenshot",
-  "update-breakpoint",
   "write-local-file",
 ] as const;
 
@@ -169,7 +169,6 @@ const IN_APP_ONLY = [
   "request-native-local-export",
   "resolve-selection-source",
   "revoke-localhost-write-consent",
-  "set-active-breakpoint",
   "update-view-settings",
 ] as const;
 

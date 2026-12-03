@@ -12323,7 +12323,7 @@ it(
           } as Response);
         }) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             '<!doctype html><html><body><img src="https://export.test/slow.png"></body></html>',
           );
           return {
@@ -12372,7 +12372,7 @@ it(
             new ReadableStream<Uint8Array>({
               pull(controller) {
                 reads += 1;
-                controller.enqueue(new Uint8Array(4_000_001));
+                controller.enqueue(new Uint8Array(25 * 1024 * 1024 + 1));
               },
               cancel() {
                 canceled = true;
@@ -12381,7 +12381,7 @@ it(
             { headers: { "content-type": "image/png" } },
           )) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             '<!doctype html><html><body><img src="https://export.test/large.png"></body></html>',
           );
           return { ...exportResult, reads, canceled };
@@ -12423,7 +12423,7 @@ it(
                 if (sent) controller.close();
                 else {
                   sent = true;
-                  controller.enqueue(new Uint8Array(3_000_000));
+                  controller.enqueue(new Uint8Array(24_000_000));
                 }
               },
             }),
@@ -12431,9 +12431,9 @@ it(
           );
         }) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>
-.card { background-image: url("https://export.test/one.png"), url("https://export.test/two.png"), url("https://export.test/three.png"); }
+.card { background-image: url("https://export.test/one.png"), url("https://export.test/two.png"), url("https://export.test/three.png"), url("https://export.test/four.png"), url("https://export.test/five.png"); }
 </style></head><body></body></html>`,
           );
           return exportResult;
@@ -12527,7 +12527,7 @@ it(
           });
         }) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>
 /* @import url("https://export.test/comment.css"); url("https://export.test/comment.png") */
 .card { content: "url(https://export.test/string.png)"; background-image: url("https://export.test/image.png"); }
@@ -12551,7 +12551,7 @@ it(
       expect(result.requests).toEqual(["https://export.test/image.png"]);
       expect(result.css).toContain("https://export.test/comment.png");
       expect(result.css).toContain("https://export.test/string.png");
-      expect(result.css).toContain("data:image/png;base64,");
+      expect(result.css).toContain('url("https://export.invalid/r/');
     } finally {
       await browser.close();
     }
@@ -12593,7 +12593,7 @@ it(
           rules.push(
             '.reused { background-image: url("https://export.test/shared.svg#one"), url("https://export.test/shared.svg#two"), url("https://export.test/shared.svg#one"); }',
           );
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>${rules.join("\n")}</style></head><body></body></html>`,
           );
           const doc = new DOMParser().parseFromString(
@@ -12618,8 +12618,8 @@ it(
       ).toHaveLength(1);
       expect(result.maximumActive).toBeGreaterThan(1);
       expect(result.maximumActive).toBeLessThanOrEqual(4);
-      expect(result.css).toContain("data:image/png;base64,cGl4ZWw=#one");
-      expect(result.css).toContain("data:image/png;base64,cGl4ZWw=#two");
+      expect(result.css).toMatch(/https:\/\/export\.invalid\/r\/[a-z0-9]+#one/);
+      expect(result.css).toMatch(/https:\/\/export\.invalid\/r\/[a-z0-9]+#two/);
     } finally {
       await browser.close();
     }
@@ -12645,7 +12645,7 @@ it(
             headers: { "content-type": "text/css" },
           })) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>@import url("https://export.test/theme.css") screen and (min-width: 640px);</style></head><body></body></html>`,
           );
           const doc = new DOMParser().parseFromString(
@@ -12663,7 +12663,7 @@ it(
 
       expect(result.complete).toBe(true);
       expect(result.css).toMatch(/\)\s+screen and \(min-width: 640px\);/);
-      expect(result.css).toContain("data:text/css");
+      expect(result.css).toContain('@import url("https://export.invalid/r/');
     } finally {
       await browser.close();
     }

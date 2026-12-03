@@ -665,7 +665,7 @@ test.describe(
           await s.tabs.showOnly(second);
           gates.first.pass();
           await gates.first.release();
-          await s.tabs.waitForSaveAnswers(first, 1);
+          await s.tabs.waitForTypingSaved(first, s.id);
           await expect
             .poll(
               () =>

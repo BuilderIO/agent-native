@@ -284,7 +284,6 @@ export default {
       fill: "Remplir",
       stroke: "Contour",
       effects: "Effets",
-      responsive: "Responsive",
       codeConfidence: "Code",
       export: "Export",
     },
@@ -347,6 +346,8 @@ export default {
       removeGrid: "Supprimer la grille",
       showGrid: "Afficher la grille",
       hideGrid: "Masquer la grille",
+      gridColumnsAuto: "Automatique",
+      gridColumnMinWidth: "Largeur min.",
       reorderLayer: "Réorganiser le calque",
       linkSides: "Lier les côtés",
       unlinkSides: "Délier les côtés",
@@ -753,6 +754,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Impossible de charger la bibliothèque complète de polices.",
+      uploadFont: "Télécharger une police",
     },
     fontFamilies: {
       inherit: "Hériter",
@@ -1115,31 +1117,11 @@ export default {
       resizeLeftPanel: "Redimensionner le panneau gauche",
       resizeInspector: "Redimensionner l’inspecteur",
       whatsNew: "Nouveautés",
+      viewAllUpdates: "Voir toutes les mises à jour",
       search: "Rechercher",
       hideFilePanel: "Masquer le panneau des fichiers",
       showFilePanel: "Afficher le panneau des fichiers",
       switchPage: "Changer de page",
-    },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Modifier la largeur de base",
-      addBreakpoint: "Ajouter un point d'arrêt",
-      remove: "Supprimer le point d'arrêt",
-      options: "Options du point d'arrêt",
-      changeWidth: "Modifier la largeur",
-      customWidth: "Largeur personnalisée",
-      add: "Ajouter",
-      showAllBreakpoints: "Afficher tous les points d'arrêt",
-      desktop: "Bureau",
-      tablet: "Tablette",
-      phone: "Téléphone",
-      scope: {
-        label: "Portée de modification responsive",
-        cascadeSmaller: "Ce point et tailles inférieures",
-        only: "Ce point uniquement",
-        firstEditGuidance:
-          "Les modifications responsive affectent ce point et les tailles inférieures par défaut. Modifiez la portée à côté du contrôle.",
-      },
     },
     responsiveInteract: {
       device: "Appareil",
@@ -1815,7 +1797,7 @@ export default {
     addTweakControls: "Ajouter des contrôles de réglage",
     closeTweaks: "Fermer les réglages",
     tweaksHelp:
-      "Les ajustements sont des surcharges visuelles propres aux points d’arrêt et aux états, superposées au design de base. Réinitialisez un contrôle pour revenir à la valeur héritée.",
+      "Les ajustements sont des surcharges visuelles propres aux états, superposées au design de base. Réinitialisez un contrôle pour revenir à la valeur héritée.",
     tweaksDocs: "En savoir plus.",
     noTweakControls: "Pas encore de contrôles de réglage.",
     extensions: "Extensions",
@@ -2036,7 +2018,13 @@ export default {
       pngSaveError: "Impossible d’enregistrer PNG",
       pngExportError: "Impossible d’exporter PNG",
       exportTooLarge:
-        "L’export est trop volumineux. Les requêtes sont limitées à 5 Mo ; réduisez les ressources intégrées ou les dimensions de rastérisation, puis réessayez.",
+        "L’export est trop volumineux. Gardez les images et polices intégrées sous 100 Mo au total, ou réduisez les dimensions de l’export, puis réessayez.",
+      exportFileTooLarge:
+        "Une image ou une police de cet export dépasse la limite de {{limit}} Mo par fichier. Utilisez un fichier plus petit, puis réessayez.",
+      exportStorageUnavailable:
+        "Cet export est trop volumineux pour être envoyé sans stockage de fichiers. Connectez un stockage de fichiers, ou réduisez les images et polices intégrées, puis réessayez.",
+      exportDownloadBlocked:
+        "Le PNG exporté n’a pas pu être téléchargé depuis le stockage de fichiers. Autorisez les requêtes GET cross-origin depuis cette application sur le bucket de stockage (CORS), puis réessayez.",
       exportResourcesUnavailable:
         "L’export n’a pas pu être rendu fidèlement, car une ou plusieurs images, polices ou feuilles de style sont indisponibles. Vérifiez ces ressources, puis réessayez.",
       exportTimedOut:
@@ -2254,8 +2242,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Ajouter le point de rupture {{label}} ({{width}}px) à toutes les pages",
     preparingLiveEditor: "Préparation de l'éditeur en direct…",
     duplicate: "Dupliquer",
     fork: "Créer une branche",
@@ -2645,6 +2631,10 @@ export default {
     starterPricingPrompt:
       "Une page de tarifs à trois offres avec un sélecteur mensuel/annuel, des listes de fonctionnalités et une offre recommandée mise en avant.",
     designPromptTitle: "Créons votre premier design",
+    designNextPromptTitle: "Que veux-tu concevoir ensuite ?",
+    designSomethingNewPromptTitle: "Créons quelque chose de nouveau",
+    designTodayPromptTitle: "Que créons-nous aujourd’hui ?",
+    designNextAppPromptTitle: "Donnons vie à ta prochaine application",
     recent: "Récents",
     browseAllTemplates: "Tout parcourir",
     connectBuilderIo: "Utiliser Builder.io",

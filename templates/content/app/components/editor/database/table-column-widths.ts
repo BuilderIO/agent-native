@@ -23,14 +23,22 @@ export type DatabaseTableColumnSizings = ReadonlyMap<
 >;
 
 let labelContext: CanvasRenderingContext2D | null | undefined;
+let labelFont: string | undefined;
+
+function databaseLabelFont(): string {
+  if (labelFont) return labelFont;
+  const family = getComputedStyle(document.body).fontFamily || "sans-serif";
+  const font = `500 12px ${family}`;
+  if (document.readyState === "complete") labelFont = font;
+  return font;
+}
 
 export const measureDatabaseLabel: DatabaseLabelWidth = (text) => {
   if (labelContext === undefined && typeof document !== "undefined") {
     labelContext = document.createElement("canvas").getContext("2d");
   }
   if (!labelContext) return text.length * AVERAGE_LABEL_CHARACTER_WIDTH;
-  const family = getComputedStyle(document.body).fontFamily || "sans-serif";
-  labelContext.font = `500 12px ${family}`;
+  labelContext.font = databaseLabelFont();
   return labelContext.measureText(text).width;
 };
 

@@ -283,7 +283,6 @@ export default {
       fill: "Llenar",
       stroke: "Trazo",
       effects: "Efectos",
-      responsive: "Responsive",
       codeConfidence: "Código",
       export: "Export",
     },
@@ -346,6 +345,8 @@ export default {
       removeGrid: "Eliminar cuadrícula",
       showGrid: "Mostrar cuadrícula",
       hideGrid: "Ocultar cuadrícula",
+      gridColumnsAuto: "Automático",
+      gridColumnMinWidth: "Ancho mínimo",
       reorderLayer: "Reordenar capa",
       linkSides: "Vincular lados",
       unlinkSides: "Desvincular lados",
@@ -753,6 +754,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "No se pudo cargar la biblioteca completa de fuentes.",
+      uploadFont: "Subir fuente",
     },
     fontFamilies: {
       inherit: "Heredar",
@@ -1111,31 +1113,11 @@ export default {
       resizeLeftPanel: "Cambiar tamaño del panel izquierdo",
       resizeInspector: "Cambiar tamaño del inspector",
       whatsNew: "Novedades",
+      viewAllUpdates: "Ver todas las actualizaciones",
       search: "Buscar",
       hideFilePanel: "Ocultar panel de archivos",
       showFilePanel: "Mostrar panel de archivos",
       switchPage: "Cambiar de página",
-    },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Editar ancho de base",
-      addBreakpoint: "Añadir punto de quiebre",
-      remove: "Quitar punto de quiebre",
-      options: "Opciones de punto de quiebre",
-      changeWidth: "Cambiar ancho",
-      customWidth: "Ancho personalizado",
-      add: "Añadir",
-      showAllBreakpoints: "Mostrar todos los puntos de quiebre",
-      desktop: "Escritorio",
-      tablet: "Tablet",
-      phone: "Teléfono",
-      scope: {
-        label: "Ámbito de edición adaptable",
-        cascadeSmaller: "Este punto y tamaños menores",
-        only: "Solo este punto",
-        firstEditGuidance:
-          "Las ediciones adaptables afectan este punto y tamaños menores de forma predeterminada. Cambia el ámbito junto al control.",
-      },
     },
     responsiveInteract: {
       device: "Dispositivo",
@@ -1810,7 +1792,7 @@ export default {
     addTweakControls: "Agregar controles de ajuste",
     closeTweaks: "Cerrar ajustes",
     tweaksHelp:
-      "Los ajustes son modificaciones visuales por punto de quiebre y estado superpuestas al diseño base. Restablece un control para volver al valor heredado.",
+      "Los ajustes son modificaciones visuales por estado superpuestas al diseño base. Restablece un control para volver al valor heredado.",
     tweaksDocs: "Más información.",
     noTweakControls: "Aún no hay controles de ajuste.",
     extensions: "Extensiones",
@@ -2030,7 +2012,13 @@ export default {
       pngSaveError: "No se pudo guardar PNG",
       pngExportError: "No se pudo exportar PNG",
       exportTooLarge:
-        "La exportación es demasiado grande. Las solicitudes tienen un límite de 5 MB; reduce los recursos incrustados o las dimensiones de rasterización e inténtalo de nuevo.",
+        "La exportación es demasiado grande. Mantén las imágenes y fuentes incrustadas por debajo de 100 MB en total, o reduce las dimensiones de exportación, e inténtalo de nuevo.",
+      exportFileTooLarge:
+        "Una imagen o fuente de esta exportación supera el límite de {{limit}} MB por archivo. Usa un archivo más pequeño e inténtalo de nuevo.",
+      exportStorageUnavailable:
+        "Esta exportación es demasiado grande para enviarla sin almacenamiento de archivos. Conecta un almacenamiento de archivos o reduce las imágenes y fuentes incrustadas, e inténtalo de nuevo.",
+      exportDownloadBlocked:
+        "No se pudo descargar el PNG exportado desde el almacenamiento de archivos. Permite las solicitudes GET de origen cruzado desde esta app en el bucket de almacenamiento (CORS) e inténtalo de nuevo.",
       exportResourcesUnavailable:
         "No se pudo renderizar correctamente la exportación porque faltan una o más imágenes, fuentes u hojas de estilo. Revisa esos recursos e inténtalo de nuevo.",
       exportTimedOut:
@@ -2242,8 +2230,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Añadir el punto de quiebre {{label}} ({{width}}px) a todas las páginas",
     preparingLiveEditor: "Preparando el editor en vivo…",
     duplicate: "Duplicar",
     fork: "Bifurcar",
@@ -2631,6 +2617,10 @@ export default {
     starterPricingPrompt:
       "Una página de precios con tres planes, un selector mensual/anual, listas de funciones y el plan recomendado destacado.",
     designPromptTitle: "Vamos a crear tu primer diseño",
+    designNextPromptTitle: "¿Qué quieres diseñar ahora?",
+    designSomethingNewPromptTitle: "Vamos a crear algo nuevo",
+    designTodayPromptTitle: "¿Qué creamos hoy?",
+    designNextAppPromptTitle: "Demos vida a tu próxima app",
     recent: "Recientes",
     browseAllTemplates: "Ver todo",
     connectBuilderIo: "Usar Builder.io",

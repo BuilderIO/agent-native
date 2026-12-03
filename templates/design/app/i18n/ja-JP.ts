@@ -284,7 +284,6 @@ export default {
       fill: "埋める",
       stroke: "線",
       effects: "効果",
-      responsive: "レスポンシブ",
       codeConfidence: "コード",
       export: "Export",
     },
@@ -347,6 +346,8 @@ export default {
       removeGrid: "グリッドを削除",
       showGrid: "グリッドを表示",
       hideGrid: "グリッドを非表示",
+      gridColumnsAuto: "自動",
+      gridColumnMinWidth: "最小幅",
       reorderLayer: "レイヤーを並べ替え",
       linkSides: "辺をリンク",
       unlinkSides: "辺のリンクを解除",
@@ -750,6 +751,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "フォントライブラリ全体を読み込めませんでした。",
+      uploadFont: "フォントをアップロードする",
     },
     fontFamilies: {
       inherit: "継承する",
@@ -1106,31 +1108,11 @@ export default {
       resizeLeftPanel: "左パネルのサイズを変更",
       resizeInspector: "インスペクターのサイズを変更",
       whatsNew: "新機能",
+      viewAllUpdates: "すべての更新を見る",
       search: "検索",
       hideFilePanel: "ファイルパネルを非表示",
       showFilePanel: "ファイルパネルを表示",
       switchPage: "ページを切り替え",
-    },
-    breakpointBar: {
-      base: "ベース",
-      editBaseWidth: "ベース幅を編集",
-      addBreakpoint: "ブレークポイントを追加",
-      remove: "ブレークポイントを削除",
-      options: "ブレークポイント オプション",
-      changeWidth: "幅を変更",
-      customWidth: "カスタム幅",
-      add: "追加",
-      showAllBreakpoints: "すべてのブレークポイントを表示",
-      desktop: "デスクトップ",
-      tablet: "タブレット",
-      phone: "モバイル",
-      scope: {
-        label: "レスポンシブ編集範囲",
-        cascadeSmaller: "このブレークポイント以下",
-        only: "このブレークポイントのみ",
-        firstEditGuidance:
-          "レスポンシブ編集は既定でこのブレークポイント以下に適用されます。横のコントロールで範囲を変更できます。",
-      },
     },
     responsiveInteract: {
       device: "デバイス",
@@ -1794,7 +1776,7 @@ export default {
     addTweakControls: "微調整コントロールを追加する",
     closeTweaks: "微調整を閉じる",
     tweaksHelp:
-      "調整はベースデザインに重ねる、ブレークポイントおよび状態固有の視覚的オーバーライドです。コントロールをリセットすると継承値に戻ります。",
+      "調整はベースデザインに重ねる、状態固有の視覚的オーバーライドです。コントロールをリセットすると継承値に戻ります。",
     tweaksDocs: "詳細を見る。",
     noTweakControls: "まだ調整コントロールはありません。",
     extensions: "拡張機能",
@@ -2006,7 +1988,13 @@ export default {
       pngSaveError: "PNG を保存できませんでした",
       pngExportError: "PNG をエクスポートできませんでした",
       exportTooLarge:
-        "エクスポートが大きすぎます。リクエストの上限は 5 MB です。埋め込みリソースかラスター寸法を小さくして、もう一度お試しください。",
+        "エクスポートが大きすぎます。埋め込みの画像とフォントは合計 100 MB 未満に抑えるか、エクスポートの寸法を小さくして、もう一度お試しください。",
+      exportFileTooLarge:
+        "このエクスポートに含まれる画像またはフォントが、ファイルごとの上限 {{limit}} MB を超えています。より小さいファイルを使って、もう一度お試しください。",
+      exportStorageUnavailable:
+        "このエクスポートはファイルストレージなしで送信するには大きすぎます。ファイルストレージを接続するか、埋め込みの画像とフォントを減らして、もう一度お試しください。",
+      exportDownloadBlocked:
+        "エクスポートされた PNG をファイルストレージからダウンロードできませんでした。ストレージバケットでこのアプリからの GET リクエストをクロスオリジンで許可 (CORS) してから、もう一度お試しください。",
       exportResourcesUnavailable:
         "画像、フォント、スタイルシートのいずれかを利用できないため、正確にレンダリングできませんでした。リソースを確認して、もう一度お試しください。",
       exportTimedOut:
@@ -2221,8 +2209,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "すべてのページに {{label}} ブレークポイント（{{width}}px）を追加",
     preparingLiveEditor: "ライブエディターを準備しています…",
     duplicate: "複製",
     fork: "分岐",
@@ -2608,6 +2594,10 @@ export default {
     starterPricingPrompt:
       "月払い・年払いの切り替え、機能チェックリスト、おすすめプランの強調表示を備えた3段階の料金ページ。",
     designPromptTitle: "最初のデザインを作りましょう",
+    designNextPromptTitle: "次は何をデザインしますか？",
+    designSomethingNewPromptTitle: "新しいものを作りましょう",
+    designTodayPromptTitle: "今日は何を作りますか？",
+    designNextAppPromptTitle: "次のアプリを形にしましょう",
     recent: "最近",
     browseAllTemplates: "すべて見る",
     connectBuilderIo: "Builder.io を使う",

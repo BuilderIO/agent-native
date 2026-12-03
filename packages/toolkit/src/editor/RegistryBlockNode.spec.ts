@@ -173,6 +173,40 @@ describe("RegistryBlockNode keyboard guard", () => {
     }
   });
 
+  it("leaves a press inside a layer the block opened to that layer", () => {
+    const editor = createEditor();
+    const wrapper = document.createElement("div");
+    const inBlock = document.createElement("div");
+    wrapper.appendChild(inBlock);
+    const inPanel = document.createElement("div");
+    document.body.append(wrapper, inPanel);
+    const preventDefault = vi.fn();
+    const stopPropagation = vi.fn();
+    const press = (target: HTMLElement) =>
+      selectRegistryBlockNode({
+        editable: true,
+        allowInteractiveChild: false,
+        target,
+        container: wrapper,
+        getPos: () => findPlanBlockPos(editor),
+        view: editor.view,
+        preventDefault,
+        stopPropagation,
+      });
+
+    try {
+      expect(press(inPanel)).toBe(false);
+      expect(preventDefault).not.toHaveBeenCalled();
+      expect(stopPropagation).not.toHaveBeenCalled();
+      expect(editor.state.selection).not.toBeInstanceOf(NodeSelection);
+
+      expect(press(inBlock)).toBe(true);
+      expect(editor.state.selection).toBeInstanceOf(NodeSelection);
+    } finally {
+      editor.destroy();
+    }
+  });
+
   it("keeps selected registry atoms immutable for text entry and preserves undo history", () => {
     const editor = createEditor();
 

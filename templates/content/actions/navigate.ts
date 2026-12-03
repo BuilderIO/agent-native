@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import {
   navigationIntentSchema,
   writeAppStateForCurrentTab,
@@ -34,7 +34,9 @@ export async function resolveNavigatePath(
     if (!documentId) throw new Error(`Database "${args.databaseId}" not found`);
     return `/page/${documentId}`;
   }
-  throw new Error("At least --path, --documentId, or --databaseId is required");
+  fail("At least --path, --documentId, or --databaseId is required", {
+    errorCode: "action_invalid_parameters",
+  });
 }
 
 export default defineAction({

@@ -127,6 +127,7 @@ const FONT_WEIGHT_NAMES = [
   "light",
   "regular",
   "medium",
+  "strong",
   "semibold",
   "bold",
 ] as const;

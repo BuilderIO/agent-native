@@ -52,6 +52,7 @@ import {
   type DocumentPropertyType,
   type DocumentPropertyValue,
   DATABASE_ROW_BATCH_LIMIT,
+  isBuilderCmsWritableModel,
 } from "@shared/api";
 import { contentRecentHref } from "@shared/content-personal-navigation";
 import { contentDatabaseFormQuestions } from "@shared/database-form";
@@ -380,6 +381,7 @@ import {
 import { databaseCanCreateItems, databaseCreateTarget } from "./create-target";
 import {
   DatabaseCellComments,
+  DatabaseCellCommentsContainerContext,
   databaseItemCommentAccess,
 } from "./database-cell-comments";
 import {
@@ -388,6 +390,11 @@ import {
   type DatabaseItemCommentTarget,
   type OpenDatabaseItemComments,
 } from "./database-item-comments";
+import {
+  DatabaseRowSourcesContext,
+  useDatabaseRowSources,
+  type DatabaseRowSources,
+} from "./database-row-sources";
 import {
   DatabaseColumnPresentation,
   ColumnPresentationMenuItems,
@@ -433,6 +440,7 @@ import {
 } from "./navigation-state";
 import { NotionSourceStatusLine } from "./NotionSourceStatusLine";
 import {
+  databaseAttachedSources,
   databaseItemCanDuplicate,
   databaseItemCanRemoveFromDatabase,
   databaseItemHasRowMenu,
@@ -443,6 +451,7 @@ import {
   DATABASE_ROW_NESTED_CONTROL_SELECTOR,
   databaseRowOpenTarget,
   databaseRowOpenTargetAt,
+  isDatabasePreviewPortalInteraction,
 } from "./row-open-target";
 import type { DatabaseRowView } from "./row-view-layout";
 import { scopedDatabaseRowTitleUpdateRequest } from "./scoped-row-write";
@@ -484,6 +493,7 @@ export interface DatabaseViewProps {
   foreground?: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
   linkedViews?: LinkedDatabaseViews | null;
+  layerContainer?: HTMLElement | null;
 }
 
 const CONTENT_DATABASE_PAGE_SIZE = 100;
@@ -632,6 +642,7 @@ export type PersonalDatabaseViewOverrides =
 
 type BuilderSourceWriteSettingsInput = {
   sourceId: string;
+  expectedSourceTable: string;
   writeMode: ContentDatabaseSourceWriteMode;
   allowPublicationTransitions?: boolean;
 };
@@ -1013,6 +1024,7 @@ export function DatabaseView({
   foreground = false,
   onExportContextChange,
   linkedViews = null,
+  layerContainer,
 }: DatabaseViewProps) {
   const { data: document } = useDocument(databaseDocumentId);
 
@@ -1041,6 +1053,7 @@ export function DatabaseView({
       foreground={foreground}
       onExportContextChange={onExportContextChange}
       linkedViews={linkedViews}
+      layerContainer={layerContainer}
     />
   );
 }
@@ -1048,15 +1061,23 @@ export function DatabaseView({
 function DatabaseViewContexts({
   openComments,
   columnFill,
+  layerContainer,
+  rowSources,
   children,
 }: {
   openComments: OpenDatabaseItemComments | null;
   columnFill: Omit<ComponentProps<typeof ColumnFillProvider>, "children">;
+  layerContainer: HTMLElement | null;
+  rowSources: DatabaseRowSources | null;
   children: ReactNode;
 }) {
   return (
     <DatabaseItemCommentsContext.Provider value={openComments}>
-      <ColumnFillProvider {...columnFill}>{children}</ColumnFillProvider>
+      <DatabaseCellCommentsContainerContext.Provider value={layerContainer}>
+        <DatabaseRowSourcesContext.Provider value={rowSources}>
+          <ColumnFillProvider {...columnFill}>{children}</ColumnFillProvider>
+        </DatabaseRowSourcesContext.Provider>
+      </DatabaseCellCommentsContainerContext.Provider>
     </DatabaseItemCommentsContext.Provider>
   );
 }
@@ -1074,6 +1095,7 @@ function DatabaseTable({
   foreground,
   onExportContextChange,
   linkedViews,
+  layerContainer,
 }: {
   document: Document;
   databaseId: string;
@@ -1087,6 +1109,7 @@ function DatabaseTable({
   foreground: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
   linkedViews: LinkedDatabaseViews | null;
+  layerContainer?: HTMLElement | null;
 }) {
   const t = useT();
   const navigate = useNavigate();
@@ -1222,6 +1245,19 @@ function DatabaseTable({
   const sources = useMemo(
     () => databaseAttachedSources(data?.sources, source),
     [data?.sources, source],
+  );
+  const hasData = data !== undefined;
+  const dataSystemRole = data?.database.systemRole;
+  const rowSources = useMemo<DatabaseRowSources | null>(
+    () =>
+      hasData
+        ? {
+            databaseDocumentId: document.id,
+            sources,
+            systemRole: dataSystemRole,
+          }
+        : null,
+    [dataSystemRole, document.id, hasData, sources],
   );
   const canEditWidgetRows =
     canEditRows &&
@@ -1699,11 +1735,12 @@ function DatabaseTable({
   );
   // A failed read has no rows to expand, so calendar and timeline views would
   // otherwise count it as an expansion still pending and never draw.
-  const isDatabaseViewLoading =
+  const isDatabaseViewRowsPending =
     !database.itemsFailed &&
-    (isDatabaseInitialLoading ||
-      isClientQueryExpansionPending ||
-      (database.isFetching && Boolean(tableQuery)));
+    (isDatabaseInitialLoading || isClientQueryExpansionPending);
+  const isDatabaseViewLoading =
+    isDatabaseViewRowsPending ||
+    (!database.itemsFailed && database.isFetching && Boolean(tableQuery));
   const searchFindsNothing =
     searchQuery.trim().length > 0 &&
     activeFilters.length > 0 &&
@@ -1762,7 +1799,7 @@ function DatabaseTable({
     !(
       hydratedDatabaseId === databaseId &&
       database.itemsSettled &&
-      !isDatabaseViewLoading
+      !isDatabaseViewRowsPending
     );
   useEffect(() => {
     if (firstViewPending) return;
@@ -4202,6 +4239,8 @@ function DatabaseTable({
           openComments={
             document.mcpDirectoryWidgetReadOnly ? null : previewItemComments
           }
+          layerContainer={layerContainer ?? null}
+          rowSources={rowSources}
           columnFill={{
             databaseId,
             databaseDocumentId: document.id,
@@ -4560,6 +4599,7 @@ function DatabaseTable({
 
       <DatabaseItemPreviewSheet
         item={previewItem}
+        container={layerContainer}
         rowView={activeView}
         collectionEditable={document.canEdit === true}
         transitionPending={previewTransitionPending}
@@ -4595,6 +4635,7 @@ function DatabaseTable({
       />
 
       <DatabaseSettingsPanelSheet
+        container={layerContainer}
         triggerRef={settingsTriggerRef}
         open={settingsOpen}
         panel={settingsPanel}
@@ -4689,6 +4730,7 @@ function DatabaseTable({
           const request = {
             documentId: document.id,
             sourceId: settings.sourceId,
+            expectedSourceTable: settings.expectedSourceTable,
             writeMode: settings.writeMode,
             allowPublicationTransitions:
               settings.writeMode === "publish_updates" &&
@@ -5149,20 +5191,6 @@ export function databaseBuilderBulkUpdateSource(
         ),
     ) ?? null
   );
-}
-
-export function databaseAttachedSources(
-  sources: ContentDatabaseSource[] | undefined,
-  primarySource: ContentDatabaseSource | null,
-) {
-  const attached = sources ? [...sources] : [];
-  if (
-    primarySource &&
-    !attached.some((source) => source.id === primarySource.id)
-  ) {
-    attached.unshift(primarySource);
-  }
-  return attached;
 }
 
 export function databaseAttachedBuilderSources(
@@ -5928,6 +5956,7 @@ export function databaseItemPreviewPosition(
 
 function DatabaseItemPreviewSheet({
   item,
+  container,
   rowView,
   collectionEditable,
   previousItem,
@@ -5946,6 +5975,7 @@ function DatabaseItemPreviewSheet({
   commentIntent,
 }: {
   item: ContentDatabaseItem | null;
+  container?: HTMLElement | null;
   rowView: DatabaseRowView;
   collectionEditable: boolean;
   previousItem: ContentDatabaseItem | null;
@@ -5990,6 +6020,7 @@ function DatabaseItemPreviewSheet({
     <Sheet open={open} onOpenChange={onOpenChange} modal={false}>
       <SheetContent
         side="right"
+        container={container}
         showOverlay={false}
         showClose={false}
         onEscapeKeyDown={(event) => {
@@ -6012,6 +6043,16 @@ function DatabaseItemPreviewSheet({
             active instanceof HTMLElement ? active : null;
         }}
         onCloseAutoFocus={(event) => {
+          const active = window.document.activeElement;
+          if (
+            active instanceof HTMLElement &&
+            active !== window.document.body &&
+            active !== container &&
+            event.target instanceof HTMLElement &&
+            !event.target.contains(active)
+          ) {
+            return;
+          }
           if (returnFocusRef.current?.isConnected) {
             event.preventDefault();
             returnFocusRef.current.focus();
@@ -6020,7 +6061,7 @@ function DatabaseItemPreviewSheet({
         onInteractOutside={(event) => {
           if (
             transitionPending ||
-            isDatabasePreviewPortalInteraction(event.target)
+            isDatabasePreviewPortalInteraction(event.target, container)
           ) {
             event.preventDefault();
             return;
@@ -6066,13 +6107,6 @@ function DatabaseItemPreviewSheet({
 }
 
 const DATABASE_ROW_REST_BEFORE_READ_MS = 80;
-
-function isDatabasePreviewPortalInteraction(target: EventTarget | null) {
-  if (!(target instanceof Element)) return false;
-  return !!target.closest(
-    '[data-database-preview-portal], [data-radix-popper-content-wrapper], [role="dialog"], [role="alertdialog"]',
-  );
-}
 
 function DatabaseItemPreview({
   item,
@@ -7831,6 +7865,7 @@ function sourceNavTitle(
 }
 
 function DatabaseSettingsPanelSheet({
+  container,
   open,
   triggerRef,
   panel,
@@ -7875,6 +7910,7 @@ function DatabaseSettingsPanelSheet({
   onHideEmptyGroupsChange,
   onGroupsCollapsedChange,
 }: {
+  container?: HTMLElement | null;
   open: boolean;
   triggerRef: { current: HTMLButtonElement | null };
   panel: DatabaseSettingsPanel;
@@ -8002,10 +8038,11 @@ function DatabaseSettingsPanelSheet({
     >
       <SheetContent
         side="right"
+        container={container}
         showOverlay={false}
         showClose={false}
         aria-describedby={undefined}
-        className="bottom-0 top-12 z-40 flex h-auto w-[320px] max-w-[calc(100vw-1rem)] flex-col gap-0 p-0 sm:max-w-[calc(100vw-1rem)]"
+        className="bottom-0 top-12 z-40 flex h-auto w-[320px] max-w-[calc(100%-1rem)] flex-col gap-0 p-0 sm:max-w-[calc(100%-1rem)]"
         onInteractOutside={(event) => event.preventDefault()}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
@@ -8013,6 +8050,7 @@ function DatabaseSettingsPanelSheet({
           if (
             activeElement instanceof HTMLElement &&
             activeElement !== window.document.body &&
+            activeElement !== container &&
             event.target instanceof HTMLElement &&
             !event.target.contains(activeElement)
           ) {
@@ -9875,7 +9913,7 @@ export function builderMissingRequiredFields(
 ) {
   if (
     source?.sourceType !== "builder-cms" ||
-    source.sourceTable !== "agent-native-blog-article-test"
+    !isBuilderCmsWritableModel(source.sourceTable)
   ) {
     return [];
   }
@@ -17349,7 +17387,7 @@ export function RowActionsCell({
   const openComments = useContext(DatabaseItemCommentsContext);
   const contentSpaces = useContentSpaces();
   const { data: databaseDocument } = useDocument(databaseDocumentId);
-  const databaseQuery = useContentDatabase(databaseDocumentId);
+  const rowSources = useDatabaseRowSources(databaseDocumentId);
   const deleteContentSpace = useDeleteContentSpace();
   const duplicateItem = useDuplicateDatabaseItem(databaseDocumentId);
   const removeItems = useRemoveDatabaseItems(databaseDocumentId);
@@ -17366,24 +17404,17 @@ export function RowActionsCell({
     contentSpaces.data?.catalogDocumentId === databaseDocumentId;
   const canDeleteWorkspace =
     canEdit && isWorkspaceCatalog && workspaceSpace?.kind === "user";
-  const databaseData = isContentDatabaseUnavailable(databaseQuery.data)
-    ? undefined
-    : databaseQuery.data;
-  const databaseSources = databaseAttachedSources(
-    databaseData?.sources,
-    databaseData?.source ?? null,
-  );
   const canRemoveFromDatabase =
     canEdit &&
     (removesFavoriteMembership
       ? databaseDocument?.canEdit === true
-      : databaseData !== undefined &&
+      : rowSources !== undefined &&
         databaseItemCanRemoveFromDatabase({
           item,
           databaseCanManage: databaseDocument?.canManage === true,
-          databaseSystemRole: databaseData.database.systemRole,
+          databaseSystemRole: rowSources.systemRole,
           isWorkspaceCatalog,
-          sources: databaseSources,
+          sources: rowSources.sources,
         }));
   const canDuplicateRow =
     canEdit && databaseItemCanDuplicate(item, isWorkspaceCatalog);

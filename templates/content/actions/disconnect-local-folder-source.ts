@@ -19,6 +19,7 @@ export default defineAction({
   description:
     "Disconnect a local-folder source without deleting its local files or the SQL-backed Content pages it materialized.",
   schema: z.object({ sourceId: z.string().min(1) }),
+  mcpTool: false,
   run: async ({ sourceId }) => {
     const db = getDb();
     const [target] = await db

@@ -227,7 +227,10 @@ test("Typography applies to a selected range after focus moves to its controls",
     };
   });
   const typography = typographySection(page);
-  const fontPicker = typography.getByRole("button", { name: "Font" });
+  const fontPicker = typography.getByRole("button", {
+    name: "Font",
+    exact: true,
+  });
   const originalFontLabel = (await fontPicker.textContent())?.trim() || "";
   expect(originalFontLabel).toBeTruthy();
   await expect(fontPicker).toHaveText(originalFontLabel);
@@ -452,7 +455,10 @@ test("multi-selected text leaves share inspector styles, edits save to both, and
   await expect.poll(() => app.selectedLayers()).toEqual([HEADING, PARAGRAPH]);
 
   const typography = typographySection(page);
-  const fontPicker = typography.getByRole("button", { name: "Font" });
+  const fontPicker = typography.getByRole("button", {
+    name: "Font",
+    exact: true,
+  });
   const size = typography.locator('input[aria-label="Size" i]');
   const lineHeight = typography.locator('input[aria-label="Line height" i]');
   await expect(fontPicker).toHaveText("System UI");

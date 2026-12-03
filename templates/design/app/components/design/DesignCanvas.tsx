@@ -127,6 +127,7 @@ import type {
 import { isTrustedCanvasBridgeMessage } from "./bridge-security";
 import { hydrateInitialSourceTokens } from "./bridge/source-token-hydration";
 import { isCanvasOverlayInteractionTarget } from "./canvas-interactions/review-overlay-interaction";
+import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
 import {
   canvasImageBootstrapMarkup,
   withCanvasImageBootstrap,
@@ -521,6 +522,7 @@ const EDITOR_BRIDGE_VAR_NAMES = [
   "--design-editor-component-strong-color",
   "--design-editor-component-contrast-color",
   "--design-editor-measure-color",
+  "--design-editor-spacing-fuchsia",
 ];
 
 let editorBridgeThemeVarsCache: {
@@ -2470,6 +2472,7 @@ export function DesignCanvas({
   );
   const embeddedGestureBridgeForCurrentState = useMemo(
     () =>
+      ANIMATION_PAUSE_BRIDGE_SCRIPT +
       EMBEDDED_WHEEL_BRIDGE_SCRIPT.replace(
         "__EMBEDDED_WHEEL_FORWARDING_ENABLED__",
         "false",
@@ -2483,6 +2486,7 @@ export function DesignCanvas({
   // bridge at all (see buildInteractPreviewDocument).
   const embeddedGestureBridgeForSrcdoc = useMemo(
     () =>
+      ANIMATION_PAUSE_BRIDGE_SCRIPT +
       EMBEDDED_WHEEL_BRIDGE_SCRIPT.replace(
         "__EMBEDDED_WHEEL_FORWARDING_ENABLED__",
         isEmbeddedFrame ? "true" : "false",
@@ -4736,6 +4740,7 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-select") {
+        if (e.data.hostEcho === true && !selectedSelectorRef.current) return;
         const generation = e.data.selectionGeneration;
         iframePointerSelectionGenerationRef.current =
           typeof generation === "number" ? generation : undefined;
@@ -5921,6 +5926,11 @@ export function DesignCanvas({
     iframe.contentWindow?.postMessage(
       {
         type: "set-editor-chrome-scale",
+        spacingLabels: {
+          padding: t("editPanel.labels.padding"),
+          margin: t("editPanel.labels.margin"),
+          gap: t("editPanel.labels.gap"),
+        },
         scaleX: effectiveEditorChromeScaleX,
         scaleY: effectiveEditorChromeScaleY,
       },
@@ -5994,6 +6004,7 @@ export function DesignCanvas({
               type: "select-element",
               selector: selectedSelector,
               selectorCandidates: selectedSelectorCandidates,
+              mirror: true,
               afterSelectionGeneration:
                 iframePointerSelectionGenerationRef.current,
             }
@@ -6040,6 +6051,7 @@ export function DesignCanvas({
       "*",
     );
   }, [
+    t,
     handToolActive,
     effectiveEditorChromeScaleX,
     effectiveEditorChromeScaleY,

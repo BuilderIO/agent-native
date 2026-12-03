@@ -8,7 +8,7 @@ import {
   isEmbeddedInExternalHost,
   isInIframe,
   isPathMountedWorkspaceApp,
-  isWorkspaceAppHostPageUrl,
+  isSameOriginWorkspaceApp,
   isWorkspaceAppVisibleInDefaultLaunchers,
   isWorkspaceSsoApp,
   mergeChatFirstWorkspaceApps,
@@ -153,36 +153,26 @@ describe("workspace app routes", () => {
     expect(workspaceAppIdFromRoute("/apps/mail/inbox")).toBe("mail");
   });
 
-  it("recognizes the Dispatch page that hosts an app only on Dispatch's own origin", () => {
+  it("treats an app as same-origin only when its address is on Dispatch's origin", () => {
     const origin = "https://beta.agent-workspace.builder.io";
-    const hostPage = { id: "coach", url: `${origin}/dispatch/apps/coach` };
+    const mounted = { url: `${origin}/coach` };
 
-    expect(isWorkspaceAppHostPageUrl(hostPage, origin)).toBe(true);
-    expect(
-      isWorkspaceAppHostPageUrl(
-        { id: "Coach", url: `${origin}/dispatch/apps/coach/` },
-        origin,
-      ),
-    ).toBe(true);
-    expect(
-      isWorkspaceAppHostPageUrl(hostPage, "https://beta.dispatch.example.test"),
-    ).toBe(false);
-    expect(isWorkspaceAppHostPageUrl(hostPage, undefined)).toBe(false);
-    expect(
-      isWorkspaceAppHostPageUrl(
-        { id: "coach", url: `${origin}/coach` },
-        origin,
-      ),
-    ).toBe(false);
-    expect(
-      isWorkspaceAppHostPageUrl(
-        { id: "coach", url: `${origin}/dispatch/apps/mycoach` },
-        origin,
-      ),
-    ).toBe(false);
-    expect(isWorkspaceAppHostPageUrl({ id: "coach", url: null }, origin)).toBe(
-      false,
+    expect(isSameOriginWorkspaceApp(mounted, origin)).toBe(true);
+    expect(isSameOriginWorkspaceApp({ url: `${origin}/coach/` }, origin)).toBe(
+      true,
     );
+    expect(
+      isSameOriginWorkspaceApp(mounted, "https://beta.dispatch.example.test"),
+    ).toBe(false);
+    expect(isSameOriginWorkspaceApp(mounted, undefined)).toBe(false);
+    expect(
+      isSameOriginWorkspaceApp(
+        { url: "https://coach.agent-native.com" },
+        origin,
+      ),
+    ).toBe(false);
+    expect(isSameOriginWorkspaceApp({ url: "not a url" }, origin)).toBe(false);
+    expect(isSameOriginWorkspaceApp({ url: null }, origin)).toBe(false);
   });
 
   it("preserves the initial app suffix for a standalone deep link", () => {
@@ -517,19 +507,19 @@ describe("workspace app routes", () => {
     expect(workspaceAppSourceFromConnected("workspace")).toBe("workspace");
   });
 
-  it("strips this Dispatch's own /apps/<id> host page url when resolving standalone app hrefs", () => {
+  it("resolves standalone app hrefs from a same-origin app address", () => {
     const origin = window.location.origin;
     const hostApp = {
       id: "coach",
       name: "Coach",
       path: "/coach",
       homePath: "/",
-      url: `${origin}/dispatch/apps/coach`,
+      url: `${origin}/coach`,
     };
-    expect(workspaceAppHref(hostApp)).toBe("/coach");
-    expect(workspaceAppDirectHref(hostApp, "/")).toBe("/coach");
+    expect(workspaceAppHref(hostApp)).toBe(`${origin}/coach`);
+    expect(workspaceAppDirectHref(hostApp, "/")).toBe(`${origin}/coach`);
     expect(workspaceAppDirectHref(hostApp, "/sessions")).toBe(
-      "/coach/sessions",
+      `${origin}/coach/sessions`,
     );
 
     const onboardingApp = {
@@ -537,9 +527,11 @@ describe("workspace app routes", () => {
       name: "Onboarding",
       path: "/onboarding",
       homePath: "/accounts",
-      url: `${origin}/apps/onboarding`,
+      url: `${origin}/onboarding`,
     };
-    expect(workspaceAppHref(onboardingApp)).toBe("/onboarding/accounts");
+    expect(workspaceAppHref(onboardingApp)).toBe(
+      `${origin}/onboarding/accounts`,
+    );
   });
 
   it("auto-detects iframes and embedded desktop/chat hosts", () => {

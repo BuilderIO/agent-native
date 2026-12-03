@@ -25,7 +25,7 @@
     --_padding-x: var(--space-2);
     --_icon-size: var(--control-icon-size-3);
     --_radius: max(
-      calc(var(--radius-3) * var(--corner-scale, 1)),
+      calc(var(--radius-2) * var(--corner-scale, 1)),
       calc(var(--shape-control) - 4 * var(--size-8))
     );
     position: relative;
@@ -48,10 +48,6 @@
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
     --_padding-x: var(--space-2);
-    --_radius: max(
-      calc(var(--radius-2) * var(--corner-scale, 1)),
-      calc(var(--shape-control) - 4 * var(--size-8))
-    );
     --_icon-size: var(--control-icon-size-2);
   }
 

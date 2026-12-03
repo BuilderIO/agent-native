@@ -214,11 +214,12 @@ const FONT_LIST_HEIGHT = 280;
 const FONT_LIST_OVERSCAN = 4;
 const SCREEN_ROWS = Math.ceil(FONT_LIST_HEIGHT / FONT_ROW_HEIGHT);
 const PREFETCH_SCREENS = 5;
-const WARM_ROWS = SCREEN_ROWS * 4;
+const WARM_SCREENS = 4;
 const SEARCH_PRELOAD_ROWS = 300;
 const GENERIC_FONT_FAMILIES = new Set(["serif", "sans-serif", "monospace"]);
 
-type FontPickerRow =
+/** A row of the font list: a group heading or a font to choose. */
+export type FontPickerRow =
   | { kind: "header"; key: string; label: string }
   | {
       kind: "option";
@@ -226,25 +227,35 @@ type FontPickerRow =
       value: string;
       label: string;
       font?: GoogleFontCatalogEntry;
+      /** A CSS font stack to draw the label in when there is no catalog face. */
+      previewFamily?: string;
       custom?: true;
     };
 
-function firstFamilyKey(value: string): string {
+/**
+ * Which fonts the list offers: every font, the Google Fonts catalog only, or
+ * the document's fonts with the caller's options that are not Google fonts.
+ */
+export type FontPickerSource = "all" | "google" | "design";
+
+export function firstFamilyKey(value: string): string {
   return normalizeFontFamilyName(splitFontFamilyList(value)[0] ?? "");
 }
 
-function buildFontPickerRows({
+export function buildFontPickerRows({
   options,
   catalogFonts,
   documentFonts,
   search,
   labels,
+  source = "all",
 }: {
   options: readonly FontFamilySelectOption[];
   catalogFonts: readonly GoogleFontCatalogEntry[] | undefined;
   documentFonts: readonly string[];
   search: string;
   labels: FontFamilyPickerLabels;
+  source?: FontPickerSource;
 }): FontPickerRow[] {
   const optionByFamily = new Map<string, FontFamilySelectOption>();
   for (const option of options) {
@@ -319,9 +330,23 @@ function buildFontPickerRows({
       });
     }
   }
-  const libraryRows = catalogFonts
-    ? catalogFonts.map((font) => fromFont(font, "font"))
-    : staticGoogleRows;
+  const libraryRows =
+    source === "design"
+      ? []
+      : catalogFonts
+        ? catalogFonts.map((font) => fromFont(font, "font"))
+        : staticGoogleRows;
+  if (source === "google") {
+    documentRows.length = 0;
+    otherRows.length = 0;
+  } else if (source === "design") {
+    const designRows = otherRows.filter((row) => {
+      const key = row.kind === "option" ? firstFamilyKey(row.value) : "";
+      return !GENERIC_FONT_FAMILIES.has(key) && key !== "inherit";
+    });
+    otherRows.length = 0;
+    otherRows.push(...designRows);
+  }
 
   const query = search.trim().toLocaleLowerCase();
   const matches = (rows: FontPickerRow[]) => {
@@ -363,7 +388,7 @@ function buildFontPickerRows({
     (row) =>
       row.kind === "option" && row.label.trim().toLocaleLowerCase() === query,
   );
-  if (customName && !exactExists) {
+  if (customName && !exactExists && source !== "google") {
     rows.push({
       kind: "option",
       key: `custom:${customName}`,
@@ -385,13 +410,26 @@ function prefersReducedMotion(): boolean {
   );
 }
 
-function FontPreviewLabel({
+interface FontLabelClassNames {
+  /** Classes for the label, in its face or not. */
+  className?: string;
+  /** Classes for a label whose face has not loaded, drawn in the UI font. */
+  pendingClassName?: string;
+}
+
+const DEFAULT_LABEL_CLASS = "min-w-0 truncate";
+const DEFAULT_PENDING_CLASS = "min-w-0 truncate text-muted-foreground";
+
+/** A catalog font's name, drawn in its own face once the preview loads. */
+export function FontPreviewLabel({
   font,
   label,
+  className = DEFAULT_LABEL_CLASS,
+  pendingClassName = DEFAULT_PENDING_CLASS,
 }: {
   font: GoogleFontCatalogEntry;
   label: string;
-}) {
+} & FontLabelClassNames) {
   const loaded = getGoogleFontPreviewStatus(font.family) === "loaded";
   const labelRef = useRef<HTMLSpanElement>(null);
   // A row that mounts with its face ready paints in it from the first frame;
@@ -413,7 +451,7 @@ function FontPreviewLabel({
     return (
       <span
         ref={labelRef}
-        className="min-w-0 truncate text-muted-foreground"
+        className={pendingClassName}
         data-font-preview="pending"
       >
         {label}
@@ -424,7 +462,7 @@ function FontPreviewLabel({
   return (
     <span
       ref={labelRef}
-      className="min-w-0 truncate"
+      className={className}
       data-font-preview="loaded"
       style={{
         fontFamily: `"${googleFontPreviewFamily(font.family)}"`,
@@ -437,31 +475,163 @@ function FontPreviewLabel({
   );
 }
 
-function FontPickerRowLabel({
+/** An option row's label, in the font it names when that face is available. */
+export function FontPickerRowLabel({
   row,
+  className = DEFAULT_LABEL_CLASS,
+  pendingClassName = DEFAULT_PENDING_CLASS,
 }: {
   row: Extract<FontPickerRow, { kind: "option" }>;
-}) {
-  if (row.font) return <FontPreviewLabel font={row.font} label={row.label} />;
+} & FontLabelClassNames) {
+  if (row.font) {
+    return (
+      <FontPreviewLabel
+        font={row.font}
+        label={row.label}
+        className={className}
+        pendingClassName={pendingClassName}
+      />
+    );
+  }
   const generic = firstFamilyKey(row.value);
+  const fontFamily =
+    row.previewFamily ??
+    (GENERIC_FONT_FAMILIES.has(generic) ? generic : undefined);
   return (
     <span
-      className="min-w-0 truncate"
-      style={
-        GENERIC_FONT_FAMILIES.has(generic) ? { fontFamily: generic } : undefined
-      }
+      className={className}
+      style={fontFamily === undefined ? undefined : { fontFamily }}
     >
       {row.label}
     </span>
   );
 }
 
-function previewFonts(
+export function previewFonts(
   rows: readonly FontPickerRow[],
 ): GoogleFontCatalogEntry[] {
   return rows.flatMap((row) =>
     row.kind === "option" && row.font ? [row.font] : [],
   );
+}
+
+/**
+ * Loads faces ahead of the scroll so rows arrive already in their face: the
+ * rows on screen jump the queue, then several screens in the scroll
+ * direction. Search results are short, so all of them load as you type.
+ * Returns the handler a list calls with each new scroll offset.
+ */
+export function useFontPreviewPrefetch({
+  open,
+  rows,
+  first,
+  last,
+  search,
+  screenRows,
+}: {
+  open: boolean;
+  rows: readonly FontPickerRow[];
+  first: number;
+  last: number;
+  search: string;
+  screenRows: number;
+}): (scrollTop: number) => void {
+  const scrollDirection = useRef<1 | -1>(1);
+  const lastScrollTop = useRef(0);
+  useEffect(() => {
+    if (!open) return;
+    requestGoogleFontPreviews(previewFonts(rows.slice(first, last)), "next");
+    if (search.trim()) {
+      requestGoogleFontPreviews(
+        previewFonts(rows.slice(0, SEARCH_PRELOAD_ROWS)),
+      );
+      return;
+    }
+    const buffer = screenRows * PREFETCH_SCREENS;
+    requestGoogleFontPreviews(
+      previewFonts(
+        scrollDirection.current === 1
+          ? rows.slice(last, last + buffer)
+          : rows.slice(Math.max(0, first - buffer), first).reverse(),
+      ),
+    );
+  }, [open, rows, first, last, search, screenRows]);
+  return (scrollTop) => {
+    if (scrollTop !== lastScrollTop.current) {
+      scrollDirection.current = scrollTop > lastScrollTop.current ? 1 : -1;
+    }
+    lastScrollTop.current = scrollTop;
+  };
+}
+
+/**
+ * Requests the faces of a font list's first screens, and of the screen around
+ * the selected font, so the list opens already drawn in its faces.
+ */
+export function warmFontPickerPreviews({
+  options,
+  catalog,
+  documentFonts,
+  selectedKey,
+  screenRows,
+  source,
+}: {
+  options: readonly FontFamilySelectOption[];
+  catalog?: GoogleFontCatalogState;
+  documentFonts: readonly string[];
+  selectedKey: string;
+  screenRows: number;
+  source?: FontPickerSource;
+}): void {
+  const request = (state: GoogleFontCatalogState) => {
+    const warmRows = buildFontPickerRows({
+      options,
+      catalogFonts: state.status === "ready" ? state.fonts : undefined,
+      documentFonts,
+      search: "",
+      labels: {},
+      ...(source !== undefined ? { source } : {}),
+    });
+    const selected = warmRows.findIndex(
+      (row) =>
+        row.kind === "option" && firstFamilyKey(row.value) === selectedKey,
+    );
+    requestGoogleFontPreviews(
+      previewFonts(warmRows.slice(0, screenRows * WARM_SCREENS)),
+    );
+    if (selected > 0) {
+      requestGoogleFontPreviews(
+        previewFonts(
+          warmRows.slice(
+            Math.max(0, selected - screenRows),
+            selected + screenRows,
+          ),
+        ),
+      );
+    }
+  };
+  if (catalog) {
+    request(catalog);
+    return;
+  }
+  request(getGoogleFontCatalogState());
+  void loadGoogleFontCatalog().then(request);
+}
+
+/** Runs `callback` once, when the browser is next idle after mount. */
+export function useWarmWhenIdle(callback: () => void): void {
+  const callbackRef = useRef(callback);
+  callbackRef.current = callback;
+  useEffect(() => {
+    if ("requestIdleCallback" in window) {
+      const handle = window.requestIdleCallback(() => callbackRef.current(), {
+        timeout: 2000,
+      });
+      return () => window.cancelIdleCallback(handle);
+    }
+    const timer = setTimeout(() => callbackRef.current(), 1000);
+    return () => clearTimeout(timer);
+  }, []);
 }
 
 function SearchableFontFamilyPicker({
@@ -544,75 +714,25 @@ function SearchableFontFamilyPicker({
   );
   const visibleRows = rows.slice(first, last);
 
-  // Faces load ahead of the scroll so rows arrive already in their face: the
-  // rows on screen jump the queue, then several screens in the scroll
-  // direction. Search results are short, so all of them load as you type.
-  const scrollDirection = useRef<1 | -1>(1);
-  useEffect(() => {
-    if (!open) return;
-    requestGoogleFontPreviews(previewFonts(rows.slice(first, last)), "next");
-    if (search.trim()) {
-      requestGoogleFontPreviews(
-        previewFonts(rows.slice(0, SEARCH_PRELOAD_ROWS)),
-      );
-      return;
-    }
-    const buffer = SCREEN_ROWS * PREFETCH_SCREENS;
-    requestGoogleFontPreviews(
-      previewFonts(
-        scrollDirection.current === 1
-          ? rows.slice(last, last + buffer)
-          : rows.slice(Math.max(0, first - buffer), first).reverse(),
-      ),
-    );
-  }, [open, rows, first, last, search]);
+  const noteScroll = useFontPreviewPrefetch({
+    open,
+    rows,
+    first,
+    last,
+    search,
+    screenRows: SCREEN_ROWS,
+  });
 
   // Warm the first screens before the list opens, so it opens loaded.
-  const warm = () => {
-    const request = (state: GoogleFontCatalogState) => {
-      const warmRows = buildFontPickerRows({
-        options,
-        catalogFonts: state.status === "ready" ? state.fonts : undefined,
-        documentFonts: documentFontsKey ? documentFontsKey.split("\n") : [],
-        search: "",
-        labels: {},
-      });
-      const selected = warmRows.findIndex(
-        (row) =>
-          row.kind === "option" && firstFamilyKey(row.value) === selectedKey,
-      );
-      requestGoogleFontPreviews(previewFonts(warmRows.slice(0, WARM_ROWS)));
-      if (selected > 0) {
-        requestGoogleFontPreviews(
-          previewFonts(
-            warmRows.slice(
-              Math.max(0, selected - SCREEN_ROWS),
-              selected + SCREEN_ROWS,
-            ),
-          ),
-        );
-      }
-    };
-    if (catalog) {
-      request(catalog);
-      return;
-    }
-    request(getGoogleFontCatalogState());
-    void loadGoogleFontCatalog().then(request);
-  };
-  const warmRef = useRef(warm);
-  warmRef.current = warm;
-  useEffect(() => {
-    // Safari has no requestIdleCallback.
-    if ("requestIdleCallback" in window) {
-      const handle = window.requestIdleCallback(() => warmRef.current(), {
-        timeout: 2000,
-      });
-      return () => window.cancelIdleCallback(handle);
-    }
-    const timer = setTimeout(() => warmRef.current(), 1000);
-    return () => clearTimeout(timer);
-  }, []);
+  const warm = () =>
+    warmFontPickerPreviews({
+      options,
+      documentFonts: documentFontsKey ? documentFontsKey.split("\n") : [],
+      selectedKey,
+      screenRows: SCREEN_ROWS,
+      ...(catalog !== undefined ? { catalog } : {}),
+    });
+  useWarmWhenIdle(warm);
 
   const scrollToIndex = (index: number, center = false) => {
     const viewport = viewportRef.current;
@@ -765,8 +885,7 @@ function SearchableFontFamilyPicker({
           style={{ height: listHeight }}
           onScroll={(event) => {
             const next = event.currentTarget.scrollTop;
-            if (next !== scrollTop)
-              scrollDirection.current = next > scrollTop ? 1 : -1;
+            noteScroll(next);
             setScrollTop(next);
           }}
         >

@@ -9,6 +9,11 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  agentDatabaseMembership,
+  pagesAboveLeftOut,
+} from "../server/lib/agent-leave-out.js";
+import { readDocumentContextPath } from "../server/lib/document-context.js";
+import {
   documentDiscoveryFilter,
   parseDocumentFavorite,
   parseDocumentHideFromSearch,
@@ -50,9 +55,9 @@ import {
   getContentDatabaseResponse,
   getDatabaseByDocumentId,
   getDatabaseItemByDocumentId,
-  getDocumentContextPath,
   serializeDatabaseMembership,
 } from "./_database-utils.js";
+import { accessibleDocumentIds } from "./_document-access.js";
 import {
   listPropertiesForDocument,
   serializeDatabase,
@@ -889,7 +894,31 @@ export function databaseCurrentViewSnapshot(
 interface NavigationState {
   view?: string;
   documentId?: string;
+  databaseId?: string;
   databasePreviewDocumentId?: string;
+}
+
+export async function screenContextPath(
+  doc: Pick<typeof schema.documents.$inferSelect, "id" | "parentId">,
+  databaseId?: unknown,
+): Promise<Record<string, unknown>> {
+  if (pagesAboveLeftOut()) return { contextPath: [], pagesAboveLeftOut: true };
+  const { path, parentNotShared } = await readDocumentContextPath(
+    doc,
+    typeof databaseId === "string" && databaseId ? { databaseId } : {},
+  );
+  return {
+    contextPath: path,
+    ...(parentNotShared ? { parentNotShared: true } : {}),
+  };
+}
+
+async function readerCanOpenCollectionOf(
+  membership: { database: { documentId: string } } | null,
+): Promise<boolean> {
+  if (!membership) return true;
+  const { documentId } = membership.database;
+  return (await accessibleDocumentIds([documentId])).has(documentId);
 }
 
 export default defineAction({
@@ -947,6 +976,8 @@ export default defineAction({
         const doc = access.resource;
         const database = await getDatabaseByDocumentId(doc.id);
         const databaseMembership = await getDatabaseItemByDocumentId(doc.id);
+        const collectionReadable =
+          await readerCanOpenCollectionOf(databaseMembership);
         const contentSummary = documentContentPreview(doc.content);
         screen.document = {
           id: doc.id,
@@ -963,12 +994,18 @@ export default defineAction({
             ? serializeDatabase(database, doc.description)
             : undefined,
           databaseMembership: databaseMembership
-            ? serializeDatabaseMembership(databaseMembership)
+            ? agentDatabaseMembership(
+                serializeDatabaseMembership(databaseMembership),
+                {
+                  pagesAboveLeftOut: pagesAboveLeftOut(),
+                  collectionReadable,
+                },
+              )
             : undefined,
           properties: await listPropertiesForDocument(doc),
           createdAt: doc.createdAt,
           updatedAt: doc.updatedAt,
-          contextPath: await getDocumentContextPath(doc),
+          ...(await screenContextPath(doc, nav.databaseId)),
         };
         if (database) {
           const databaseResponse = await getContentDatabaseResponse(
@@ -977,6 +1014,7 @@ export default defineAction({
               limit: DATABASE_CURRENT_VIEW_VISIBLE_ITEM_LIMIT,
               includeSources: false,
               pageText: "omit",
+              onScreen: true,
             },
           );
           screen.database = databaseResponse;
@@ -1027,7 +1065,10 @@ export default defineAction({
                   properties: await listPropertiesForDocument(previewDoc),
                   createdAt: previewDoc.createdAt,
                   updatedAt: previewDoc.updatedAt,
-                  contextPath: await getDocumentContextPath(previewDoc),
+                  ...(await screenContextPath(
+                    previewDoc,
+                    previewMembership.database.id,
+                  )),
                 },
               };
             }

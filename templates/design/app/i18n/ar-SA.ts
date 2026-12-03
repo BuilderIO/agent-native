@@ -275,7 +275,6 @@ export default {
       fill: "يملأ",
       stroke: "الحد",
       effects: "التأثيرات",
-      responsive: "متجاوب",
       codeConfidence: "الكود",
       export: "Export",
     },
@@ -338,6 +337,8 @@ export default {
       removeGrid: "إزالة الشبكة",
       showGrid: "إظهار الشبكة",
       hideGrid: "إخفاء الشبكة",
+      gridColumnsAuto: "تلقائي",
+      gridColumnMinWidth: "الحد الأدنى للعرض",
       reorderLayer: "إعادة ترتيب الطبقة",
       linkSides: "ربط الجوانب",
       unlinkSides: "إلغاء ربط الجوانب",
@@ -738,6 +739,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "تعذّر تحميل مكتبة الخطوط الكاملة.",
+      uploadFont: "تحميل الخط",
     },
     fontFamilies: {
       inherit: "يرث",
@@ -1088,31 +1090,11 @@ export default {
       resizeLeftPanel: "تغيير حجم اللوحة اليسرى",
       resizeInspector: "تغيير حجم المفتش",
       whatsNew: "ما الجديد",
+      viewAllUpdates: "عرض جميع التحديثات",
       search: "بحث",
       hideFilePanel: "إخفاء لوحة الملفات",
       showFilePanel: "إظهار لوحة الملفات",
       switchPage: "تبديل الصفحة",
-    },
-    breakpointBar: {
-      base: "الأساس",
-      editBaseWidth: "تحرير عرض الأساس",
-      addBreakpoint: "إضافة نقطة توقف",
-      remove: "إزالة نقطة التوقف",
-      options: "خيارات نقطة التوقف",
-      changeWidth: "تغيير العرض",
-      customWidth: "عرض مخصص",
-      add: "إضافة",
-      showAllBreakpoints: "عرض جميع نقاط التوقف",
-      desktop: "سطح المكتب",
-      tablet: "الجهاز اللوحي",
-      phone: "الهاتف",
-      scope: {
-        label: "نطاق التحرير المتجاوب",
-        cascadeSmaller: "نقطة التوقف هذه والأحجام الأصغر",
-        only: "نقطة التوقف هذه فقط",
-        firstEditGuidance:
-          "تؤثر التعديلات المتجاوبة افتراضيًا في نقطة التوقف هذه والأحجام الأصغر. غيّر النطاق بجوار عنصر التحكم.",
-      },
     },
     responsiveInteract: {
       device: "الجهاز",
@@ -1767,7 +1749,7 @@ export default {
     addTweakControls: "إضافة الضوابط القرص",
     closeTweaks: "إغلاق القرص",
     tweaksHelp:
-      "التعديلات هي تجاوزات مرئية خاصة بنقطة التوقف والحالة فوق التصميم الأساسي. أعد ضبط عنصر التحكم للعودة إلى القيمة الموروثة.",
+      "التعديلات هي تجاوزات مرئية خاصة بالحالة فوق التصميم الأساسي. أعد ضبط عنصر التحكم للعودة إلى القيمة الموروثة.",
     tweaksDocs: "معرفة المزيد.",
     noTweakControls: "لا توجد ضوابط قرص حتى الآن.",
     extensions: "الإضافات",
@@ -1991,7 +1973,13 @@ export default {
       pngSaveError: "تعذر حفظ PNG",
       pngExportError: "تعذر تصدير PNG",
       exportTooLarge:
-        "حجم التصدير كبير جدًا. الحد الأقصى للطلب 5 MB؛ قلّل الأصول المضمّنة أو أبعاد الصورة ثم حاول مرة أخرى.",
+        "حجم التصدير كبير جدًا. أبقِ الصور والخطوط المضمّنة أقل من 100 MB في المجموع، أو قلّل أبعاد التصدير، ثم حاول مرة أخرى.",
+      exportFileTooLarge:
+        "تتجاوز صورة أو خط في هذا التصدير حد {{limit}} MB لكل ملف. استخدم ملفًا أصغر ثم حاول مرة أخرى.",
+      exportStorageUnavailable:
+        "هذا التصدير كبير جدًا لإرساله دون تخزين ملفات. اربط تخزين الملفات، أو قلّل الصور والخطوط المضمّنة، ثم حاول مرة أخرى.",
+      exportDownloadBlocked:
+        "تعذر تنزيل PNG المصدَّر من تخزين الملفات. اسمح بطلبات GET عبر المصادر من هذا التطبيق على حاوية التخزين (CORS)، ثم حاول مرة أخرى.",
       exportResourcesUnavailable:
         "تعذر عرض التصدير بدقة لأن صورة أو خطًا أو ورقة أنماط واحدة أو أكثر غير متاحة. تحقّق من هذه الموارد ثم حاول مرة أخرى.",
       exportTimedOut: "انتهت مهلة التصدير. حاول مرة أخرى أو قلّل حجم التصميم.",
@@ -2191,8 +2179,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "إضافة نقطة التوقف {{label}} ({{width}}px) إلى كل الصفحات",
     preparingLiveEditor: "جارٍ تحضير المحرر المباشر…",
     duplicate: "تكرار",
     fork: "تفريع",
@@ -2573,6 +2559,10 @@ export default {
     starterPricingPrompt:
       "صفحة أسعار بثلاث خطط، مع التبديل بين الدفع الشهري والسنوي، وقوائم للميزات، وإبراز الخطة الموصى بها.",
     designPromptTitle: "لنصمم أول تصميم لك",
+    designNextPromptTitle: "ما الذي تريد تصميمه بعد ذلك؟",
+    designSomethingNewPromptTitle: "لنبتكر شيئًا جديدًا",
+    designTodayPromptTitle: "ماذا سنصمم اليوم؟",
+    designNextAppPromptTitle: "لنجعل تطبيقك القادم حقيقة",
     recent: "الأخيرة",
     browseAllTemplates: "تصفح الكل",
     connectBuilderIo: "استخدم Builder.io",

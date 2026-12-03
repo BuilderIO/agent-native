@@ -1162,7 +1162,6 @@ export function ReviewCanvasPins({
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const [layoutTick, setLayoutTick] = useState(0);
-  const rendersNothingRef = useRef(true);
   const [draftPin, setDraftPin] = useState<ReviewDraftPin | null>(null);
   const [draftAttachments, setDraftAttachments] = useState<
     ReviewCommentImage[]
@@ -1790,88 +1789,6 @@ export function ReviewCanvasPins({
     const timer = window.setTimeout(findCanvas, 60);
     return () => window.clearTimeout(timer);
   }, [canvasSelector, targetId]);
-
-  useEffect(() => {
-    if (!canvas) return;
-    let animationFrame = 0;
-    const resizeObserver = new ResizeObserver(() => bump());
-    const watchedRegions = new Set<Element>();
-    const observeChrome = (rescan: boolean) => {
-      if (rescan || [...watchedRegions].some((region) => !region.isConnected)) {
-        watchedRegions.clear();
-        document
-          .querySelectorAll(
-            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}`,
-          )
-          .forEach((region) => {
-            watchedRegions.add(region);
-            resizeObserver.observe(region);
-          });
-      }
-      const surface = canvas.closest(MAIN_SURFACE_SELECTOR);
-      if (surface) resizeObserver.observe(surface);
-    };
-    let rescanChrome = false;
-    const bump = (cameraOnly = false) => {
-      if (!cameraOnly) rescanChrome = true;
-      if (animationFrame) return;
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = 0;
-        observeChrome(rescanChrome);
-        rescanChrome = false;
-        if (!rendersNothingRef.current) setLayoutTick((current) => current + 1);
-      });
-    };
-    let settleTimer: number | null = null;
-    const bumpCamera = () => {
-      bump(true);
-      if (settleTimer !== null) window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(() => {
-        settleTimer = null;
-        bump();
-      }, CAMERA_SETTLE_RESCAN_MS);
-    };
-    resizeObserver.observe(canvas);
-    const iframe = canvas.querySelector<HTMLIFrameElement>(
-      "iframe[data-design-preview-iframe]",
-    );
-    if (iframe) resizeObserver.observe(iframe);
-    const frameShell = canvas.closest<HTMLElement>("[data-frame-shell]");
-    if (frameShell) resizeObserver.observe(frameShell);
-    observeChrome(true);
-    const layoutOwners = new Set<HTMLElement>();
-    for (const owner of [
-      canvas.querySelector<HTMLElement>("[data-multi-screen-canvas-world]"),
-      canvas.closest<HTMLElement>("[data-multi-screen-canvas-world]"),
-      frameShell,
-    ]) {
-      if (owner) layoutOwners.add(owner);
-    }
-    const mutationObservers = [...layoutOwners].map((owner) => {
-      const observer = new MutationObserver(bumpCamera);
-      observer.observe(owner, {
-        attributes: true,
-        attributeFilter: ["style"],
-      });
-      return observer;
-    });
-    const bumpResize = () => bump();
-    window.addEventListener("resize", bumpResize);
-    window.addEventListener("scroll", bumpCamera, {
-      capture: true,
-      passive: true,
-    });
-    iframe?.addEventListener("load", bumpResize);
-    return () => {
-      if (animationFrame) window.cancelAnimationFrame(animationFrame);
-      if (settleTimer !== null) window.clearTimeout(settleTimer);
-      resizeObserver.disconnect();
-      mutationObservers.forEach((observer) => observer.disconnect());
-      window.removeEventListener("resize", bumpResize);
-      window.removeEventListener("scroll", bumpCamera, true);
-      iframe?.removeEventListener("load", bumpResize);
-    };
-  }, [canvas]);
 
   useEffect(() => {
     if (!canvas) return;
@@ -3265,10 +3182,100 @@ export function ReviewCanvasPins({
       !deleteCandidate &&
       hiddenPinCount === 0 &&
       !threads.some((thread) => thread.root.anchor));
-  rendersNothingRef.current = rendersNothing;
   useEffect(() => {
     if (!rendersNothing) setLayoutTick((current) => current + 1);
   }, [rendersNothing]);
+  useEffect(() => {
+    if (!canvas || rendersNothing) return;
+    let animationFrame = 0;
+    const resizeObserver = new ResizeObserver(() => bump());
+    const watchedRegions = new Set<Element>();
+    const observeChrome = (rescan: boolean) => {
+      if (rescan || [...watchedRegions].some((region) => !region.isConnected)) {
+        watchedRegions.clear();
+        document
+          .querySelectorAll(
+            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}`,
+          )
+          .forEach((region) => {
+            watchedRegions.add(region);
+            resizeObserver.observe(region);
+          });
+      }
+      const surface = canvas.closest(MAIN_SURFACE_SELECTOR);
+      if (surface) resizeObserver.observe(surface);
+    };
+    let rescanChrome = false;
+    const innerWorld = canvas.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-world]",
+    );
+    let lastPlacement: string | null = null;
+    const bump = (cameraOnly = false) => {
+      if (!cameraOnly) rescanChrome = true;
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = 0;
+        const rescan = rescanChrome;
+        observeChrome(rescan);
+        rescanChrome = false;
+        const rect = canvas.getBoundingClientRect();
+        const placement = `${rect.left},${rect.top},${rect.width},${rect.height},${innerWorld?.style.transform ?? ""}`;
+        if (cameraOnly && !rescan && placement === lastPlacement) return;
+        lastPlacement = placement;
+        setLayoutTick((current) => current + 1);
+      });
+    };
+    let settleTimer: number | null = null;
+    const bumpCamera = () => {
+      bump(true);
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        settleTimer = null;
+        bump();
+      }, CAMERA_SETTLE_RESCAN_MS);
+    };
+    resizeObserver.observe(canvas);
+    const iframe = canvas.querySelector<HTMLIFrameElement>(
+      "iframe[data-design-preview-iframe]",
+    );
+    if (iframe) resizeObserver.observe(iframe);
+    const frameShell = canvas.closest<HTMLElement>("[data-frame-shell]");
+    if (frameShell) resizeObserver.observe(frameShell);
+    observeChrome(true);
+    const layoutOwners = new Set<HTMLElement>();
+    for (const owner of [
+      canvas.querySelector<HTMLElement>("[data-multi-screen-canvas-world]"),
+      canvas.closest<HTMLElement>("[data-multi-screen-canvas-world]"),
+      frameShell,
+    ]) {
+      if (owner) layoutOwners.add(owner);
+    }
+    const mutationObservers = [...layoutOwners].map((owner) => {
+      const observer = new MutationObserver(bumpCamera);
+      observer.observe(owner, {
+        attributes: true,
+        attributeFilter: ["style"],
+      });
+      return observer;
+    });
+    const bumpResize = () => bump();
+    window.addEventListener("resize", bumpResize);
+    window.addEventListener("scroll", bumpCamera, {
+      capture: true,
+      passive: true,
+    });
+    iframe?.addEventListener("load", bumpResize);
+    return () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
+      resizeObserver.disconnect();
+      mutationObservers.forEach((observer) => observer.disconnect());
+      window.removeEventListener("resize", bumpResize);
+      window.removeEventListener("scroll", bumpCamera, true);
+      iframe?.removeEventListener("load", bumpResize);
+    };
+  }, [canvas, rendersNothing]);
+
   if (hidden || !canvas) return null;
   if (
     !active &&
