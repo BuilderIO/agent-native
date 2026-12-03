@@ -409,8 +409,10 @@ describe("Rules that fill a column with AI", () => {
         value: "How to get started.",
       }),
     ]);
-    const listed = await asOwner(() => rules.listContentRules(ids.databaseId));
-    expect(listed.map((each) => each.dailyFills)).toEqual([
+    const listedRules = await asOwner(() =>
+      rules.listContentRules(ids.databaseId),
+    );
+    expect(listedRules.map((each) => each.dailyFills)).toEqual([
       {
         used: 1,
         limit: 200,
