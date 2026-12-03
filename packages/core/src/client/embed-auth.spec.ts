@@ -1346,10 +1346,14 @@ describe("embed auth client", () => {
     }
   });
 
-  it("does not add embed credentials to cross-origin fetches", async () => {
+  it("does not wrap cross-origin fetch failures or add embed credentials", async () => {
     window.history.replaceState(null, "", "/inbox?embedded=1");
     sessionStorage.setItem(STORAGE_KEY, "stored-token");
-    const originalFetch = vi.fn(async () => new Response("ok"));
+    let rejectFetch!: (reason: TypeError) => void;
+    const fetchResponse = new Promise<Response>((_resolve, reject) => {
+      rejectFetch = reject;
+    });
+    const originalFetch = vi.fn(() => fetchResponse);
     Object.defineProperty(window, "fetch", {
       configurable: true,
       writable: true,
@@ -1359,8 +1363,12 @@ describe("embed auth client", () => {
     const { ensureEmbedAuthFetchInterceptor } = await loadEmbedAuth();
     ensureEmbedAuthFetchInterceptor();
 
-    await window.fetch("https://example.com/api/emails");
+    const response = window.fetch("https://example.com/api/emails");
 
+    expect(response).toBe(fetchResponse);
+    const failure = new TypeError("Failed to fetch");
+    rejectFetch(failure);
+    await expect(response).rejects.toBe(failure);
     expect(originalFetch).toHaveBeenCalledTimes(1);
     const [, init] = originalFetch.mock.calls[0]!;
     const headers = new Headers(init?.headers);
