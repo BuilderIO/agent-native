@@ -1,36 +1,19 @@
 import {
+  AN_STUDIO_ACCOUNT_KEY,
   getAnStudioServiceAccountEmail,
   hasBuilderApiCredentialCustody,
   hasStoredBuilderApiOAuthGrant,
+  readAnStudioAccountRecord as readRecord,
 } from "@agent-native/core/server";
 import {
   getRequestContext,
   getRequestUserEmail,
 } from "@agent-native/core/server/request-context";
-import { getUserSetting, putUserSetting } from "@agent-native/core/settings";
+import { putUserSetting } from "@agent-native/core/settings";
 import { eq } from "drizzle-orm";
 
 import { readFusionApp } from "../../shared/full-app.js";
 import { getDb, schema } from "../db/index.js";
-
-const ACCOUNT_KEY = "an-studio-account";
-
-interface AnStudioAccountRecord {
-  netNew: boolean;
-  userId?: string;
-}
-
-async function readRecord(
-  email: string,
-): Promise<AnStudioAccountRecord | null> {
-  const stored = await getUserSetting(email, ACCOUNT_KEY);
-  return stored && typeof stored.netNew === "boolean"
-    ? {
-        netNew: stored.netNew,
-        ...(typeof stored.userId === "string" ? { userId: stored.userId } : {}),
-      }
-    : null;
-}
 
 const OWNED_DESIGN_SCAN_LIMIT = 200;
 
@@ -63,7 +46,7 @@ export async function recordAnStudioAccount(): Promise<void> {
     (await hasBuilderApiCredentialCustody()) ||
     (await hasStoredBuilderApiOAuthGrant());
   const netNew = !holdsBuilder && !(await ownsFusionApp(email));
-  await putUserSetting(email, ACCOUNT_KEY, {
+  await putUserSetting(email, AN_STUDIO_ACCOUNT_KEY, {
     netNew,
     ...(netNew ? { userId } : {}),
   });

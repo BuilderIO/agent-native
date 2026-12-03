@@ -20,6 +20,7 @@ vi.mock("@agent-native/core/server", async (importOriginal) => ({
 
 const { resetAppConfigForTests } = await import("@agent-native/core/server");
 const {
+  addChatCredits,
   assertWithinCreditLimits,
   recordBranchCredits,
   releaseAnStudioApp,
@@ -100,6 +101,16 @@ describe("AN Studio limits", () => {
       errorCode: "an_studio_limit_reached",
       details: { kind: "daily", resetsAt: "2026-12-03T00:00:00.000Z" },
     });
+    await pglite.close();
+  });
+
+  it("counts chat credits toward the same daily total", async () => {
+    const { pglite, db } = await setup();
+    await addChatCredits(owner, 10, { db, now });
+    await addChatCredits(owner, 5, { db, now });
+    await expect(
+      assertWithinCreditLimits(owner, { db, now }),
+    ).rejects.toMatchObject({ details: { kind: "daily" } });
     await pglite.close();
   });
 

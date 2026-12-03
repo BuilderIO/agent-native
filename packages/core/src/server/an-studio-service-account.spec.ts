@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   email: vi.fn(),
@@ -6,6 +6,8 @@ const mocks = vi.hoisted(() => ({
   session: vi.fn(),
   settings: new Map<string, Record<string, unknown>>(),
   capture: vi.fn(),
+  flag: vi.fn(),
+  userSettings: new Map<string, Record<string, unknown>>(),
 }));
 
 vi.mock("../app-config/index.js", () => ({
@@ -20,6 +22,13 @@ vi.mock("../settings/store.js", () => ({
     mocks.settings.set(key, value);
   },
 }));
+vi.mock("../feature-flags/store.js", () => ({
+  evaluateFeatureFlag: mocks.flag,
+}));
+vi.mock("../settings/user-settings.js", () => ({
+  getUserSetting: async (email: string) =>
+    mocks.userSettings.get(email) ?? null,
+}));
 vi.mock("./builder-oauth.js", () => ({
   getBuilderOAuthSession: mocks.session,
 }));
@@ -27,9 +36,11 @@ vi.mock("./sentry.js", () => ({ captureRouteError: mocks.capture }));
 
 import {
   refreshAnStudioServiceAccount,
+  registerAnStudioChatHooks,
+  resolveAnStudioChatIdentity,
   runAsAnStudioServiceAccount,
 } from "./an-studio-service-account.js";
-import { getRequestContext } from "./request-context.js";
+import { getRequestContext, runWithRequestContext } from "./request-context.js";
 
 describe("AN Studio service account", () => {
   beforeEach(() => {
@@ -38,6 +49,8 @@ describe("AN Studio service account", () => {
     mocks.session.mockReset().mockResolvedValue({ accessToken: "t" });
     mocks.capture.mockReset();
     mocks.settings.clear();
+    mocks.userSettings.clear();
+    mocks.flag.mockReset().mockResolvedValue(true);
   });
 
   it("runs as the service account's login with only the AN user id attached", async () => {
@@ -79,5 +92,43 @@ describe("AN Studio service account", () => {
       "reconnected",
     );
     expect(mocks.capture).toHaveBeenCalledOnce();
+  });
+
+  describe("chat identity", () => {
+    const asUser = () =>
+      runWithRequestContext({ userEmail: "new@example.com" }, () =>
+        resolveAnStudioChatIdentity(),
+      );
+    let unregister: () => void;
+    beforeEach(() => {
+      unregister = registerAnStudioChatHooks({
+        assertWithinLimits: async () => {},
+        recordCredits: async () => {},
+      });
+    });
+    afterEach(() => unregister());
+
+    it("puts a net-new user's chat on the service account", async () => {
+      mocks.userSettings.set("new@example.com", {
+        netNew: true,
+        userId: "an_user_1",
+      });
+      expect(await asUser()).toEqual({
+        email: "an-service@example.com",
+        orgId: "org1",
+        anUserId: "an_user_1",
+      });
+    });
+
+    it("leaves existing users and a switched-off flag on their own credentials", async () => {
+      mocks.userSettings.set("new@example.com", { netNew: false });
+      expect(await asUser()).toBeNull();
+      mocks.userSettings.set("new@example.com", {
+        netNew: true,
+        userId: "an_user_1",
+      });
+      mocks.flag.mockResolvedValue(false);
+      expect(await asUser()).toBeNull();
+    });
   });
 });

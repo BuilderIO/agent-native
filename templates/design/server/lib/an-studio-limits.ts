@@ -171,6 +171,30 @@ export async function releaseAnStudioApp(
     .where(eq(schema.anStudioApps.designId, designId));
 }
 
+export async function addChatCredits(
+  owner: LimitOwner,
+  credits: number,
+  { db = getDb(), now = new Date() }: { db?: Db; now?: Date } = {},
+): Promise<void> {
+  if (credits <= 0) return;
+  await db
+    .insert(schema.designCreditUsage)
+    .values({
+      ownerEmail: owner.email,
+      orgId: owner.orgId ?? "",
+      day: dayOf(now),
+      credits,
+    })
+    .onConflictDoUpdate({
+      target: [
+        schema.designCreditUsage.ownerEmail,
+        schema.designCreditUsage.orgId,
+        schema.designCreditUsage.day,
+      ],
+      set: { credits: sql`${schema.designCreditUsage.credits} + ${credits}` },
+    });
+}
+
 export async function recordBranchCredits(
   args: {
     projectId: string;

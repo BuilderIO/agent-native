@@ -7,6 +7,10 @@ import {
 } from "../../credentials/index.js";
 import { isBlockedExtensionUrlWithDns } from "../../extensions/url-safety.js";
 import {
+  tagAnStudioChatEngine,
+  type AnStudioChatIdentity,
+} from "../../server/an-studio-service-account.js";
+import {
   BUILDER_OAUTH_SCOPE,
   hasBuilderOAuthSession,
   resolveBuilderOAuthRequestAccess,
@@ -998,6 +1002,21 @@ function credentialOrgIdFor(
     !provenance.scopeId.startsWith("solo:")
     ? provenance.scopeId
     : undefined;
+}
+
+export function createAnStudioChatEngine(
+  identity: AnStudioChatIdentity,
+): AgentEngine {
+  const entry = _registry.get("builder");
+  if (!entry)
+    throw new Error("[agent-engine] Builder engine is not registered.");
+  const engine = entry.create({
+    credentials: { privateKey: null, publicKey: null },
+    anStudio: identity,
+  });
+  tagEngineCredentialOwner(engine, "builder");
+  tagAnStudioChatEngine(engine, identity);
+  return engine;
 }
 
 async function createEngineForEntry(
