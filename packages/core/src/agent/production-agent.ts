@@ -2585,6 +2585,7 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
 const FOREGROUND_FIRST_MODEL_EVENT_TIMEOUT_MS = 25_000;
 const EMPTY_FINAL_RESPONSE_RETRY_LIMIT = 2;
 const MAX_CONSECUTIVE_MAX_TOKENS_CONTINUATIONS = 3;
+const MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS = 3;
 const TRUNCATED_TOOL_CALL_RETRY_LIMIT = 2;
 const MAIN_CHAT_INTERNAL_CONTINUATION_LIMIT = 6;
 const MAX_INLINE_ATTACHMENT_BASE64_CHARS = MAX_INLINE_FILE_BASE64_CHARS;
@@ -13035,6 +13036,19 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     opts.finalGuardKeptDraft ?? {};
   const localTurnEvents: AgentChatEvent[] = [];
   let continuationReason: AgentLoopContinuationReason | undefined;
+  let consecutiveGatewayTimeoutAttempts = 0;
+  let recordedGatewayTimeoutThisAttempt = false;
+  const setContinuationReason = (reason: AgentLoopContinuationReason) => {
+    continuationReason = reason;
+    if (reason !== "gateway_timeout") {
+      consecutiveGatewayTimeoutAttempts = 0;
+      recordedGatewayTimeoutThisAttempt = false;
+      return;
+    }
+    if (recordedGatewayTimeoutThisAttempt) return;
+    consecutiveGatewayTimeoutAttempts++;
+    recordedGatewayTimeoutThisAttempt = true;
+  };
   const send = createHistoryPrivacySender(
     opts.actions,
     (event) => {
@@ -13043,7 +13057,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
         event.type === "auto_continue" &&
         isAgentLoopContinuationReason(event.reason)
       ) {
-        continuationReason = event.reason;
+        setContinuationReason(event.reason);
         return;
       }
       opts.send(event);
@@ -13054,11 +13068,15 @@ export async function runAgentLoopWithMainChatInternalContinuations(
   let lastAttemptWasUnfinishedContinuation = false;
   for (
     let attempt = 0;
-    !opts.signal.aborted && attempt < maxContinuations;
+    !opts.signal.aborted &&
+    attempt < maxContinuations &&
+    consecutiveGatewayTimeoutAttempts <
+      MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS;
     attempt++
   ) {
     lastAttemptWasUnfinishedContinuation = false;
     continuationReason = undefined;
+    recordedGatewayTimeoutThisAttempt = false;
     const attemptStartIndex = localTurnEvents.length;
 
     try {
@@ -13134,7 +13152,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       ) {
         throw err;
       }
-      continuationReason = continuationReasonForResumableError(err);
+      setContinuationReason(continuationReasonForResumableError(err));
     }
 
     if (!continuationReason || opts.signal.aborted) {
@@ -13143,13 +13161,17 @@ export async function runAgentLoopWithMainChatInternalContinuations(
 
     lastAttemptWasUnfinishedContinuation = true;
     await clearUnseenDraft(localTurnEvents, opts.send, true);
+    const gatewayTimeoutAttemptLimit = Math.min(
+      maxContinuations,
+      MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS,
+    );
     if (
       continuationReason === "gateway_timeout" &&
-      attempt + 1 < maxContinuations
+      consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit
     ) {
       send({
         type: "activity",
-        label: `Model did not respond — retrying (${attempt + 2}/${maxContinuations})`,
+        label: `Model did not respond — retrying (${consecutiveGatewayTimeoutAttempts + 1}/${gatewayTimeoutAttemptLimit})`,
       });
     }
     appendContinuationCheckpoint(
@@ -13171,7 +13193,11 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       dispatchedModelCalls,
       hasVisibleText: turnHasVisibleText(localTurnEvents),
       hasSuccessfulToolOutput: producedToolOutput,
-      reason: "continuation_limit",
+      reason:
+        consecutiveGatewayTimeoutAttempts >=
+        MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS
+          ? "gateway_timeout"
+          : "continuation_limit",
     });
     try {
       opts.onOutcome?.({

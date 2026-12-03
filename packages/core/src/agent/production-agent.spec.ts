@@ -15484,6 +15484,63 @@ describe("runAgentLoop", () => {
     expect(events).toContainEqual({ type: "text", text: "recovered" });
   });
 
+  it("stops repeated gateway timeouts with a clear failure", async () => {
+    let streamCalls = 0;
+    const events: AgentChatEvent[] = [];
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(opts): AsyncIterable<EngineEvent> {
+        streamCalls += 1;
+        opts.onModelDispatchStarted?.();
+        throw new EngineError("Builder gateway timed out", {
+          errorCode: "builder_gateway_timeout",
+        });
+      },
+    };
+
+    await expect(
+      runAgentLoopWithMainChatInternalContinuations({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: {},
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+        maxContinuations: 20,
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "gateway_timeout",
+      providerRetryable: false,
+      message: "The AI gateway timed out before the agent finished.",
+    });
+
+    expect(streamCalls).toBe(3);
+    expect(events).toContainEqual({
+      type: "activity",
+      label: "Model did not respond — retrying (2/3)",
+    });
+    expect(events.at(-1)).toEqual(
+      expect.objectContaining({
+        type: "text",
+        text: expect.stringContaining(
+          "The AI gateway timed out before the agent finished.",
+        ),
+      }),
+    );
+  });
+
   it("rethrows a resumable engine error when no run budget is left to resume with", async () => {
     vi.stubEnv("AGENT_RUN_SOFT_TIMEOUT_MS", "1");
     let streamCalls = 0;
