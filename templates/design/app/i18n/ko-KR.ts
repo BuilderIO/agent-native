@@ -897,6 +897,12 @@ export default {
       bottomRight: "오른쪽 아래",
     },
   },
+  anStudioLimit: {
+    daily: "오늘의 크레딧을 모두 사용했습니다. {{time}}에 초기화됩니다.",
+    monthly:
+      "워크스페이스의 이번 달 크레딧을 모두 사용했습니다. {{time}}에 초기화됩니다.",
+    apps: "앱 {{count}}개 한도에 도달했습니다. 새로 만들려면 하나를 삭제하세요.",
+  },
   appRuns: {
     title: "에이전트 작업",
     stop: "중지",

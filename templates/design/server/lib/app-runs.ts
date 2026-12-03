@@ -1,12 +1,19 @@
 import { fail } from "@agent-native/core/action";
+import { resolveOrgIdForEmail } from "@agent-native/core/org";
 import {
   sendFusionBranchMessage,
   type SendFusionMessageResult,
 } from "@agent-native/core/server";
+import { assertAccess } from "@agent-native/core/sharing";
 import { and, desc, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 import { getDb, schema } from "../db/index.js";
+import {
+  assertWithinCreditLimits,
+  recordBranchCredits,
+  type LimitOwner,
+} from "./an-studio-limits.js";
 import { isAnStudioEnabled } from "./an-studio.js";
 import { withOwnerBuilderAccess } from "./owner-access.js";
 
@@ -110,8 +117,46 @@ export async function runFusionAgent(
     if (!requestedBy) {
       throw new Error("An agent run needs a signed-in user to log it against");
     }
-    return logFusionRun(run, args, requestedBy);
+    const owner = await readDesignOwner(run.designId);
+    await recordBranchCredits({
+      projectId: args.projectId,
+      branchName: args.branchName,
+      owner,
+    });
+    await assertWithinCreditLimits(owner);
+    const result = await logFusionRun(run, args, requestedBy);
+    await recordCreditsAfterRun(args, owner);
+    return result;
   });
+}
+
+async function readDesignOwner(designId: string): Promise<LimitOwner> {
+  const access = await assertAccess("design", designId, "editor", undefined, {
+    skipResourceBody: true,
+  });
+  const { ownerEmail } = access.resource;
+  return {
+    email: ownerEmail,
+    orgId: await resolveOrgIdForEmail(ownerEmail),
+  };
+}
+
+async function recordCreditsAfterRun(
+  args: SendArgs,
+  owner: LimitOwner,
+): Promise<void> {
+  try {
+    await recordBranchCredits({
+      projectId: args.projectId,
+      branchName: args.branchName,
+      owner,
+    });
+  } catch (error) {
+    console.error(
+      "[design:app-runs] could not read the branch's credits",
+      error,
+    );
+  }
 }
 
 async function logFusionRun(

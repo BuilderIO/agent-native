@@ -10,6 +10,7 @@ import {
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  doublePrecision,
   index,
   jsonb,
   primaryKey,
@@ -580,4 +581,40 @@ export const firstOutputExperimentClaims = table(
     turnId: text("turn_id").notNull(),
     createdAt: text("created_at").notNull().default(now()),
   },
+);
+
+export const designCreditReadings = table(
+  "design_credit_readings",
+  {
+    ownerEmail: text("owner_email").notNull(),
+    projectId: text("project_id").notNull(),
+    branchName: text("branch_name").notNull(),
+    creditsRead: doublePrecision("credits_read").notNull().default(0),
+  },
+  (row) => [primaryKey({ columns: [row.projectId, row.branchName] })],
+);
+
+export const designCreditUsage = table(
+  "design_credit_usage",
+  {
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id").notNull().default(""),
+    day: text("day").notNull(),
+    credits: doublePrecision("credits").notNull().default(0),
+  },
+  (row) => [
+    primaryKey({ columns: [row.ownerEmail, row.orgId, row.day] }),
+    index("design_credit_usage_org_day_idx").on(row.orgId, row.day),
+  ],
+);
+
+export const anStudioApps = table(
+  "an_studio_apps",
+  {
+    designId: text("design_id")
+      .primaryKey()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    ownerEmail: text("owner_email").notNull(),
+  },
+  (row) => [index("an_studio_apps_owner_idx").on(row.ownerEmail)],
 );
