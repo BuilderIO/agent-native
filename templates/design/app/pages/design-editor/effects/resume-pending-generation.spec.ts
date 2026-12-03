@@ -46,10 +46,6 @@ vi.mock("@/pages/design-editor/generation-prompt-directives", () => ({
 
 import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 
-import {
-  ATTACHMENT_ONLY_DIRECTIVE,
-  ATTACHMENT_ONLY_MESSAGE,
-} from "@/lib/attachment-only-generation";
 import { MissingVisualImagePayloadError } from "@/lib/chat-image-attachments";
 import { TEMPLATE_CONTEXT_KEY } from "@/lib/composer-context";
 import { FIGMA_REFERENCE_GENERATION_DIRECTIVE } from "@/lib/figma-attachment";
@@ -247,11 +243,11 @@ describe("runResumePendingGeneration", () => {
       await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
       const [message, context] =
         vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
-      expect(message).toBe(ATTACHMENT_ONLY_MESSAGE);
+      expect(message).toBe("Use the attached context.");
       expect(message).not.toContain("Create an initial design");
       expect(context).toContain(fileContext);
       expect(context).not.toContain("User request:");
-      expect(context).toContain(ATTACHMENT_ONLY_DIRECTIVE);
+      expect(context).toContain("attached a file with no typed request");
       expect(context).not.toContain("Use the `generate-design");
       expect(designGenerationDirectives).not.toHaveBeenCalled();
     });
@@ -281,7 +277,7 @@ describe("runResumePendingGeneration", () => {
         vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
       expect(message).toBe("Make a pricing page");
       expect(context).toContain('User request: "Make a pricing page"');
-      expect(context).not.toContain(ATTACHMENT_ONLY_DIRECTIVE);
+      expect(context).not.toContain("attached a file with no typed request");
       expect(designIntakeQuestionDirectives).toHaveBeenCalledWith(
         "design-1",
         0,
@@ -308,7 +304,7 @@ describe("runResumePendingGeneration", () => {
           vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
         expect(message).toBe("Create an initial design for New design.");
         expect(context).toContain("User request:");
-        expect(context).not.toContain(ATTACHMENT_ONLY_DIRECTIVE);
+        expect(context).not.toContain("attached a file with no typed request");
       }
     });
   });
