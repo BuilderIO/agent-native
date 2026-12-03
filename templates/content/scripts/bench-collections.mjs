@@ -88,6 +88,7 @@ const ALL_STEPS = [
 ];
 const EXIT = { PASS: 0, FAIL: 1, UNMEASURED: 2 };
 const LOAD_MORE_CLICKS = 5;
+const NO_WAIT = { noWaitAfter: true };
 const TOP_ROWS = 10;
 
 function trimUrl(url) {
@@ -419,20 +420,17 @@ function installProbe() {
   } catch {
     bench.longTasksUnsupported = true;
   }
-  const watchFirstRow = () => {
-    if (bench.firstRowAt !== null) return;
+  const observer = new MutationObserver(() => {
     if (!document.querySelector("[data-database-row-id]")) return;
+    observer.disconnect();
     bench.firstRowAt = -1;
     requestAnimationFrame(() =>
       setTimeout(() => {
         bench.firstRowAt = performance.now();
       }, 0),
     );
-  };
-  new MutationObserver(watchFirstRow).observe(document, {
-    subtree: true,
-    childList: true,
   });
+  observer.observe(document, { subtree: true, childList: true });
 }
 
 function pageState(selectors) {
@@ -672,7 +670,7 @@ async function sortStep(page, url, collection) {
   await openHeaderMenu(page, collection.propertyIds.effort);
   await (await clickMenuItem(page, "Sort")).hover();
   const target = await clickMenuItem(page, "High → low");
-  const timed = await timedGesture(page, () => target.click(), {
+  const timed = await timedGesture(page, () => target.click(NO_WAIT), {
     kind: "top-equal",
     column: collection.propertyIds.effort,
     value: "8",
@@ -685,7 +683,7 @@ async function filterStep(page, url, collection) {
   await openHeaderMenu(page, collection.propertyIds.waitingOn);
   await (await clickMenuItem(page, "Filter")).hover();
   const target = await clickMenuItem(page, "Filter not empty");
-  const timed = await timedGesture(page, () => target.click(), {
+  const timed = await timedGesture(page, () => target.click(NO_WAIT), {
     kind: "top-not-empty",
     column: collection.propertyIds.waitingOn,
   });
@@ -704,10 +702,14 @@ async function loadMoreStep(page, url, collection) {
     if (!Number.isFinite(before)) {
       throw new HarnessError(`Unreadable load-more label "${label}"`);
     }
-    const timed = await timedGesture(page, () => button.first().click(), {
-      kind: "loaded-above",
-      before,
-    });
+    const timed = await timedGesture(
+      page,
+      () => button.first().click(NO_WAIT),
+      {
+        kind: "loaded-above",
+        before,
+      },
+    );
     if (timed.error) return { error: timed.error };
     clicks.push(timed.settled);
     feedback.push(timed.gesture.feedback);
@@ -815,9 +817,10 @@ async function runStep(context, url, cookie, collection, step, run) {
     return await editStep(page, url, collection, run);
   } catch (error) {
     if (error instanceof HarnessError) return { unmeasured: error.message };
-    throw error;
+    const firstLine = String(error?.message ?? error).split("\n")[0];
+    return { unmeasured: `The harness hit an error: ${firstLine}` };
   } finally {
-    await page.close();
+    await page.close().catch(() => {});
   }
 }
 
