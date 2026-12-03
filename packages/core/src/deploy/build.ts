@@ -3628,6 +3628,14 @@ export function copyInstalledBrowserRuntimePackages(
   return copiedCount;
 }
 
+function findAppUndiciDir(nodeModulesRoots: string[]): string | null {
+  for (const root of nodeModulesRoots) {
+    const dir = path.join(root, "undici");
+    if (readPackageManifest(dir)) return fs.realpathSync(dir);
+  }
+  return null;
+}
+
 export function copyInstalledExternalSsrPackages(
   serverDir: string | undefined,
   projectCwd = cwd,
@@ -3662,7 +3670,6 @@ export function copyInstalledExternalSsrPackages(
     undiciOnly && packagesToCopy.has("undici")
       ? readPackageManifest(emittedUndiciDir)
       : null;
-  const keepTracedUndici = tracedUndici?.name === "undici";
 
   if (undiciOnly && packagesToCopy.has("undici") && !coreUndiciDir) {
     throw new Error(
@@ -3675,18 +3682,15 @@ export function copyInstalledExternalSsrPackages(
   let copiedCount = 0;
   const versions: Record<string, string> = {};
   for (const packageName of packagesToCopy) {
-    if (undiciOnly && packageName === "undici" && keepTracedUndici) {
+    if (packageName === "undici" && tracedUndici) {
       console.log(
-        `[deploy] Kept the undici ${typeof tracedUndici.version === "string" ? tracedUndici.version : "(version unknown)"} already traced at node_modules/undici for the app; Core uses its own copy at ${CORE_UNDICI_SPECIFIER}.`,
+        `[deploy] Kept ${typeof tracedUndici.name === "string" ? tracedUndici.name : "(unnamed package)"} ${typeof tracedUndici.version === "string" ? tracedUndici.version : "(version unknown)"} already traced at node_modules/undici for the app; Core uses its own copy at ${CORE_UNDICI_SPECIFIER}.`,
       );
       continue;
     }
     const packageDir =
       undiciOnly && packageName === "undici"
-        ? (nodeModulesRoots
-            .map((root) => path.join(root, "undici"))
-            .find((dir) => readPackageManifest(dir)?.name === "undici") ??
-          coreUndiciDir)
+        ? (findAppUndiciDir(nodeModulesRoots) ?? coreUndiciDir)
         : findInstalledPackageRoot(packageName, nodeModulesRoots);
     if (!packageDir) {
       if (packageName === "undici") {
@@ -3698,7 +3702,10 @@ export function copyInstalledExternalSsrPackages(
     }
     const manifest = readPackageManifest(packageDir);
     if (typeof manifest?.version === "string") {
-      versions[packageName] = manifest.version;
+      versions[packageName] =
+        typeof manifest.name === "string" && manifest.name !== packageName
+          ? `npm:${manifest.name}@${manifest.version}`
+          : manifest.version;
     }
     copiedCount += copyRuntimePackageTree(
       packageName,

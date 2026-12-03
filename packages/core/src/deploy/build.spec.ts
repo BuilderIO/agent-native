@@ -8820,42 +8820,34 @@ describe("Node preset external SSR runtime output", { timeout: 60_000 }, () => {
     ).toBe(null);
   });
 
-  it("copies the app's own undici to the plain path, falling back to Core's", () => {
-    const root = fs.mkdtempSync(
-      path.join(os.tmpdir(), "agent-native-plain-undici-"),
+  const writePackage = (dir: string, manifest: Record<string, unknown>) => {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, "package.json"),
+      JSON.stringify({ main: "index.js", ...manifest }),
     );
+    fs.writeFileSync(path.join(dir, "index.js"), "module.exports = {};\n");
+  };
+  const copiedManifest = (serverDir: string, packageName: string) =>
+    JSON.parse(
+      fs.readFileSync(
+        path.join(
+          serverDir,
+          "node_modules",
+          ...packageName.split("/"),
+          "package.json",
+        ),
+        "utf-8",
+      ),
+    );
+  const undiciFixture = (prefix: string) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
     dirs.push(root);
-    const writeUndici = (dir: string, version: string) => {
-      fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(
-        path.join(dir, "package.json"),
-        JSON.stringify({ name: "undici", version, main: "index.js" }),
-      );
-      fs.writeFileSync(path.join(dir, "index.js"), "module.exports = {};\n");
-    };
     const coreUndici = path.join(root, "core", "node_modules", "undici");
-    writeUndici(coreUndici, "7.28.0");
-    const plainVersion = (serverDir: string) =>
-      JSON.parse(
-        fs.readFileSync(
-          path.join(serverDir, "node_modules", "undici", "package.json"),
-          "utf-8",
-        ),
-      ).version;
-    const dedicatedVersion = (serverDir: string) =>
-      JSON.parse(
-        fs.readFileSync(
-          path.join(
-            serverDir,
-            "node_modules",
-            "@agent-native",
-            "core-undici",
-            "package.json",
-          ),
-          "utf-8",
-        ),
-      ).version;
-    const emptyServer = (name: string) => {
+    writePackage(coreUndici, { name: "undici", version: "7.28.0" });
+    const app = path.join(root, "app");
+    fs.mkdirSync(path.join(app, "node_modules"), { recursive: true });
+    const server = (name: string) => {
       const serverDir = path.join(root, name);
       fs.mkdirSync(serverDir, { recursive: true });
       fs.writeFileSync(
@@ -8864,31 +8856,110 @@ describe("Node preset external SSR runtime output", { timeout: 60_000 }, () => {
       );
       return serverDir;
     };
+    return { root, coreUndici, app, server };
+  };
+  const undiciAboveTempFolder = (() => {
+    for (let dir = path.resolve(os.tmpdir()); ; dir = path.dirname(dir)) {
+      if (fs.existsSync(path.join(dir, "node_modules", "undici"))) return true;
+      if (path.dirname(dir) === dir) return false;
+    }
+  })();
 
-    const appWithUndici = path.join(root, "app-with-undici");
-    writeUndici(path.join(appWithUndici, "node_modules", "undici"), "6.21.0");
-    const withAppUndici = emptyServer("server-with-app-undici");
-    copyPresetRuntimePackages(
-      "node",
-      withAppUndici,
-      appWithUndici,
-      () => coreUndici,
+  it("copies the app's own undici to the plain path", () => {
+    const { coreUndici, app, server } = undiciFixture(
+      "agent-native-plain-undici-",
     );
-    expect(plainVersion(withAppUndici)).toBe("6.21.0");
-    expect(dedicatedVersion(withAppUndici)).toBe("7.28.0");
+    writePackage(path.join(app, "node_modules", "undici"), {
+      name: "undici",
+      version: "6.21.0",
+    });
+    const serverDir = server("server");
 
-    const appWithoutUndici = path.join(root, "app-without-undici");
-    fs.mkdirSync(appWithoutUndici, { recursive: true });
-    const withoutAppUndici = emptyServer("server-without-app-undici");
-    copyPresetRuntimePackages(
-      "node",
-      withoutAppUndici,
-      appWithoutUndici,
-      () => coreUndici,
+    copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+
+    expect(copiedManifest(serverDir, "undici").version).toBe("6.21.0");
+    expect(copiedManifest(serverDir, "@agent-native/core-undici").version).toBe(
+      "7.28.0",
     );
-    expect(plainVersion(withoutAppUndici)).toBe("7.28.0");
-    expect(dedicatedVersion(withoutAppUndici)).toBe("7.28.0");
   });
+
+  it("copies a linked app undici with the dependencies beside its real path", () => {
+    const { root, coreUndici, app, server } = undiciFixture(
+      "agent-native-linked-undici-",
+    );
+    const store = path.join(root, "store", "node_modules");
+    writePackage(path.join(store, "undici"), {
+      name: "undici",
+      version: "5.29.0",
+      dependencies: { "@fastify/busboy": "^2.0.0" },
+    });
+    writePackage(path.join(store, "@fastify", "busboy"), {
+      name: "@fastify/busboy",
+      version: "2.1.1",
+    });
+    fs.symlinkSync(
+      path.join(store, "undici"),
+      path.join(app, "node_modules", "undici"),
+      "junction",
+    );
+    const serverDir = server("server");
+
+    copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+
+    expect(copiedManifest(serverDir, "undici").version).toBe("5.29.0");
+    expect(copiedManifest(serverDir, "@fastify/busboy").version).toBe("2.1.1");
+  });
+
+  it("copies an npm-aliased app undici and keeps an aliased one already traced", () => {
+    const { coreUndici, app, server } = undiciFixture(
+      "agent-native-aliased-undici-",
+    );
+    writePackage(path.join(app, "node_modules", "undici"), {
+      name: "undici-fork",
+      version: "6.0.0",
+    });
+
+    const serverDir = server("server");
+    fs.writeFileSync(path.join(serverDir, "package.json"), "{}\n");
+    copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+    expect(copiedManifest(serverDir, "undici")).toMatchObject({
+      name: "undici-fork",
+      version: "6.0.0",
+    });
+    expect(
+      JSON.parse(fs.readFileSync(path.join(serverDir, "package.json"), "utf-8"))
+        .dependencies,
+    ).toEqual({ undici: "npm:undici-fork@6.0.0" });
+
+    const tracedServer = server("traced-server");
+    writePackage(path.join(tracedServer, "node_modules", "undici"), {
+      name: "undici-fork",
+      version: "5.0.0",
+    });
+    copyPresetRuntimePackages("node", tracedServer, app, () => coreUndici);
+    expect(copiedManifest(tracedServer, "undici").version).toBe("5.0.0");
+    expect(
+      copiedManifest(tracedServer, "@agent-native/core-undici").version,
+    ).toBe("7.28.0");
+  });
+
+  // oracle-change: a new test, skipped when a node_modules/undici above the temp folder would stand in for the app's own and hide the fallback.
+  it.skipIf(undiciAboveTempFolder)(
+    "falls back to Core's undici when the app has none",
+    () => {
+      const { coreUndici, app, server } = undiciFixture(
+        "agent-native-fallback-undici-",
+      );
+      const serverDir = server("server");
+
+      copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+
+      expect(copiedManifest(serverDir, "undici").version).toBe("7.28.0");
+      expect(
+        copiedManifest(serverDir, "@agent-native/core-undici").version,
+      ).toBe("7.28.0");
+    },
+  );
 
   it("fails the Node copy when Core's undici cannot be resolved", () => {
     const root = fs.mkdtempSync(
