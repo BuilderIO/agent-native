@@ -915,8 +915,9 @@ export function useEditorLiveEditsAndPresence({
     setBuilderHostConfirmed(true);
   }, [fusionApp?.source]);
 
-  const fullAppBuildingEnabled = useLab(FULL_APP_BUILDING_LAB);
   const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const fullAppBuildingEnabled =
+    useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
 
   const designFusionUrl = useMemo(() => {
     const raw = (designDataJson as { fusionUrl?: unknown }).fusionUrl;

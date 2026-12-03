@@ -4,6 +4,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   getUserLabState: vi.fn(),
   getRequestUserEmail: vi.fn<() => string | undefined>(),
+  evaluateFeatureFlag: vi.fn(async () => false),
+}));
+
+vi.mock("@agent-native/core/feature-flags", () => ({
+  evaluateFeatureFlag: mocks.evaluateFeatureFlag,
 }));
 
 vi.mock("@agent-native/core/labs/server", () => ({
@@ -11,6 +16,7 @@ vi.mock("@agent-native/core/labs/server", () => ({
 }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: mocks.getRequestUserEmail,
+  getRequestOrgId: () => undefined,
 }));
 
 import { isFullAppBuildingEnabled } from "./full-app-lab.js";
@@ -38,6 +44,18 @@ describe("full app building Labs gate", () => {
       expect.objectContaining({ key: "full-app-building" }),
       { userEmail: "user@example.com", orgId: "org_1" },
     );
+  });
+
+  it("is on for AN Studio users even when their lab is off", async () => {
+    mocks.evaluateFeatureFlag.mockResolvedValueOnce(true);
+    mocks.getUserLabState.mockResolvedValue({
+      enabled: false,
+      source: "choice",
+    });
+
+    await expect(
+      isFullAppBuildingEnabled({ userEmail: "user@example.com" }),
+    ).resolves.toBe(true);
   });
 
   it("honors an explicit Off choice", async () => {
