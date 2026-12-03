@@ -8,10 +8,10 @@ afterAll(async () => {
   await db.close?.();
 });
 
-/** Records every statement the database rejected, as its error log would. */
 function trackRejectedStatements() {
   const rejected: string[] = [];
   const tracked = Object.create(db) as typeof db;
+  // raw-sql-ok: forwards the caller's own statement to the real client unchanged
   tracked.execute = (async (...args: Parameters<typeof db.execute>) => {
     try {
       return await db.execute(...args);

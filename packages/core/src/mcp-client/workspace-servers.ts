@@ -257,12 +257,6 @@ function isMissingWorkspaceResourceTable(error: unknown): boolean {
 
 let workspaceResourceTablesSeenAt: number | undefined;
 
-/**
- * Whether this database has the workspace resource tables. Dispatch creates
- * them, so an app deployed without it has none, and asking the catalog first
- * keeps every MCP load from failing a statement in the database's error log.
- * Only a present answer is remembered: tables can appear while the app runs.
- */
 async function workspaceResourceTablesExist(
   client: ReturnType<typeof getDbExec>,
 ): Promise<boolean> {
@@ -279,7 +273,7 @@ async function workspaceResourceTablesExist(
     return true;
   }
   if (present === false) return false;
-  throw new Error("Could not determine whether workspace_resources exists.");
+  throw new Error("The MCP resource table probe returned no answer.");
 }
 
 async function selectWorkspaceMcpResourceRows(options?: {

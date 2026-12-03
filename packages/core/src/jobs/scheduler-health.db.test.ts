@@ -14,10 +14,10 @@ afterAll(async () => {
   await db.close?.();
 });
 
-/** Records every statement the database rejected, as its error log would. */
 function trackRejectedStatements() {
   const rejected: string[] = [];
   const tracked = Object.create(db) as typeof db;
+  // raw-sql-ok: forwards the caller's own statement to the real client unchanged
   tracked.execute = (async (...args: Parameters<typeof db.execute>) => {
     try {
       return await db.execute(...args);
@@ -42,10 +42,12 @@ describe("scheduler health writes when several isolates start together", () => {
       );
       const winners = owners.filter((owner) => owner !== null);
       expect(winners).toHaveLength(1);
+      const [winner] = winners;
+      if (!winner) throw new Error("No scheduler acquired the lease.");
       expect(
         await renewAutomationSchedulerLease({
           appId: "crowd",
-          owner: winners[0]!,
+          owner: winner,
           now: now + 1_000,
         }),
       ).toBe(true);
@@ -61,6 +63,7 @@ describe("scheduler health writes when several isolates start together", () => {
         appId: "shared-row",
         now,
       });
+      if (!owner) throw new Error("The lease was not acquired.");
       await Promise.all([
         recordAutomationSchedulerHealth({
           appId: "shared-row",
@@ -100,7 +103,7 @@ describe("scheduler health writes when several isolates start together", () => {
       expect(
         await renewAutomationSchedulerLease({
           appId: "shared-row",
-          owner: owner!,
+          owner,
           now: now + 3,
         }),
       ).toBe(true);

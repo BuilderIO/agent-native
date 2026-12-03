@@ -192,19 +192,17 @@ export async function acquireAutomationSchedulerLease(
   const expiresAt = now + leaseMs;
   const client = getDbExec();
 
-  // One atomic statement: several isolates start their schedulers at once, and
-  // a plain INSERT made every loser raise a primary key error in the database.
   const result = await client.execute({
-    sql: `INSERT INTO ${TABLE}
+    sql: `INSERT INTO automation_scheduler_health
         (id, app_id, org_id, last_checked_at, last_dispatched_at, last_error, runtime, updated_at, lease_owner, lease_expires_at)
         VALUES (?, ?, NULL, NULL, NULL, NULL, 'recurring-jobs', ?, ?, ?)
         ON CONFLICT (id) DO UPDATE
           SET lease_owner = excluded.lease_owner,
               lease_expires_at = excluded.lease_expires_at,
               updated_at = excluded.updated_at
-          WHERE ${TABLE}.lease_owner IS NULL
-             OR ${TABLE}.lease_expires_at IS NULL
-             OR ${TABLE}.lease_expires_at <= ?`,
+          WHERE automation_scheduler_health.lease_owner IS NULL
+             OR automation_scheduler_health.lease_expires_at IS NULL
+             OR automation_scheduler_health.lease_expires_at <= ?`,
     args: [id, appId, now, owner, expiresAt, now],
   });
   return Number(result.rowsAffected ?? 0) > 0 ? owner : null;
@@ -280,14 +278,14 @@ export async function recordAutomationSchedulerHealth(input: {
   const now = Date.now();
   const checkedAt = input.checkedAt ?? now;
   await getDbExec().execute({
-    sql: `INSERT INTO ${TABLE}
+    sql: `INSERT INTO automation_scheduler_health
         (id, app_id, org_id, last_checked_at, last_dispatched_at, last_error, runtime, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT (id) DO UPDATE
           SET last_checked_at = excluded.last_checked_at,
-              last_dispatched_at = COALESCE(excluded.last_dispatched_at, ${TABLE}.last_dispatched_at),
+              last_dispatched_at = COALESCE(excluded.last_dispatched_at, automation_scheduler_health.last_dispatched_at),
               last_error = excluded.last_error,
-              runtime = COALESCE(excluded.runtime, ${TABLE}.runtime),
+              runtime = COALESCE(excluded.runtime, automation_scheduler_health.runtime),
               updated_at = excluded.updated_at`,
     args: [
       rowId,
