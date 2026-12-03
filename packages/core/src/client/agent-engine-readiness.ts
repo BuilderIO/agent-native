@@ -4,6 +4,7 @@ import {
   invalidateClientStatusRequest,
   type ClientStatusResult,
 } from "./client-status-requests.js";
+import { subscribeSessionInvalidation } from "./session-identity.js";
 
 export type AgentEngineConfiguredState =
   | "unknown"
@@ -311,6 +312,15 @@ function refreshStores(scope?: { tabId?: unknown; threadId?: unknown }): void {
 function installInvalidationEvents(): void {
   if (eventsInstalled || typeof window === "undefined") return;
   eventsInstalled = true;
+  subscribeSessionInvalidation(() => {
+    lastAnswersByKey.clear();
+    pendingRefreshStores.clear();
+    invalidationQueued = false;
+    for (const store of stores.values()) {
+      invalidateStore(store);
+      publish(store, "unknown");
+    }
+  });
   window.addEventListener("agent-engine:configured-changed", () => {
     for (const store of stores.values()) invalidateStore(store);
     refreshStores();
@@ -505,7 +515,7 @@ export function getAgentEngineSetupHint(
   const store = storeFor(source);
   return (
     store.state === "missing" ||
-    ((store.state === "unknown" || store.state === "unavailable") &&
+    (store.state === "unavailable" &&
       lastAnswersByKey.get(store.key) === "missing")
   );
 }

@@ -26,8 +26,26 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function SetupCard({ bouncePulse }: { bouncePulse?: number }) {
-  return <div data-testid="setup-card" data-bounce={bouncePulse ?? 0} />;
+function SetupCard({
+  bouncePulse,
+  statusUnavailable,
+  onRetry,
+}: {
+  bouncePulse?: number;
+  statusUnavailable?: boolean;
+  onRetry?: () => void;
+}) {
+  return (
+    <div
+      data-testid="setup-card"
+      data-bounce={bouncePulse ?? 0}
+      data-status-unavailable={String(statusUnavailable ?? false)}
+    >
+      {onRetry ? (
+        <button type="button" aria-label="Retry" onClick={onRetry} />
+      ) : null}
+    </div>
+  );
 }
 
 async function render({
@@ -35,6 +53,7 @@ async function render({
   configured,
   otherProviderConfigured = false,
   catalogFailed = false,
+  setupHint = false,
   showMissingApiKeySetup,
   hideProviderStatusNotice,
   onModelConnectionRequiredChange,
@@ -43,6 +62,7 @@ async function render({
   configured: boolean;
   otherProviderConfigured?: boolean;
   catalogFailed?: boolean;
+  setupHint?: boolean;
   showMissingApiKeySetup?: boolean;
   hideProviderStatusNotice?: boolean;
   onModelConnectionRequiredChange?: (required: boolean) => void;
@@ -54,6 +74,7 @@ async function render({
           models: {
             useAgentEngineConfigured: () => ({
               missing: readiness === "missing",
+              setupHint,
               state: readiness,
             }),
             BuilderSetupCard: SetupCard,
@@ -122,12 +143,23 @@ describe("PromptComposer with no AI connected", () => {
     expect(onRequired).toHaveBeenLastCalledWith(true);
   });
 
-  it("lets the setup card own recovery when readiness is unavailable", async () => {
-    await render({ readiness: "unavailable", configured: false });
-    expect(card()).not.toBeNull();
-    expect(container.textContent).not.toContain(
-      "agentChat.setup.providerStatusUnavailable",
-    );
+  it("keeps its setup card and retry available after a missing answer becomes unavailable", async () => {
+    await render({
+      readiness: "missing",
+      configured: false,
+      setupHint: true,
+    });
+    expect(card()?.dataset.statusUnavailable).toBe("false");
+
+    await render({
+      readiness: "unavailable",
+      configured: false,
+      setupHint: true,
+    });
+    expect(card()?.dataset.statusUnavailable).toBe("true");
+    expect(
+      container.querySelector<HTMLButtonElement>('button[aria-label="Retry"]'),
+    ).not.toBeNull();
     expect(
       container.querySelector('[data-notice="provider-status-unavailable"]'),
     ).toBeNull();

@@ -26,6 +26,7 @@ import type { AgentMcpAppPayload } from "../../mcp-client/app-result.js";
 import { RUN_NOT_STARTED_METADATA_KEY } from "../../shared/agent-chat-run-not-started.js";
 import type { ReasoningEffort } from "../../shared/reasoning-effort.js";
 import {
+  AGENT_CHAT_AI_SETUP_REQUIRED_CODE,
   agentEngineStatusUrlForChatApi,
   requireAgentEngineConfiguredForDispatch,
 } from "../agent-engine-readiness.js";
@@ -1504,6 +1505,10 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
     : new Error(runtimeErrorMessage(text, response.status));
   Object.assign(error, {
     code: runSlotBusy ? "run_slot_busy" : errorCode,
+    ...(errorCode === AGENT_CHAT_AI_SETUP_REQUIRED_CODE &&
+    data?.state === "missing"
+      ? { state: "missing" }
+      : {}),
     ...(hasActiveRunId ? { activeRunId } : {}),
     ...(typeof submittedRunId === "string" && submittedRunId.length > 0
       ? { submittedRunId }

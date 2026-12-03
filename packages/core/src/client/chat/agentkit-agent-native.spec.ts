@@ -4778,7 +4778,10 @@ describe("createAgentNativeAgentKitTransport", () => {
       json(
         {
           error: "Use Builder.io or a provider API key before chatting.",
-          code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+          data: {
+            code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+            state: "missing",
+          },
         },
         403,
       );
@@ -4806,6 +4809,7 @@ describe("createAgentNativeAgentKitTransport", () => {
 
     await expect(start()).rejects.toMatchObject({
       code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+      state: "missing",
       status: 403,
     });
     expect(reports).toEqual([

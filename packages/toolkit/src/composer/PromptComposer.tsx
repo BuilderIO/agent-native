@@ -1043,6 +1043,10 @@ function PromptComposerInner({
   const engineState = engineStatusChecksEnabled
     ? agentEngineConfigured.state
     : "configured";
+  const setupHint =
+    engineStatusChecksEnabled && agentEngineConfigured.setupHint === true;
+  const statusUnavailable =
+    engineStatusChecksEnabled && engineState === "unavailable";
   const [modelListNeedsConnection, setModelListNeedsConnection] =
     useState(false);
   const handleModelConnectionRequiredChange = useCallback(
@@ -1057,6 +1061,7 @@ function PromptComposerInner({
   const missingApiKey =
     engineStatusChecksEnabled &&
     (engineState === "missing" ||
+      setupHint ||
       (engineState !== "configured" && modelListNeedsConnection));
   const [setupBouncePulse, setSetupBouncePulse] = useState(0);
   const [providerCheckPending, setProviderCheckPending] = useState(false);
@@ -1254,6 +1259,8 @@ function PromptComposerInner({
       {ownSetupCardVisible && BuilderSetupCard ? (
         <BuilderSetupCard
           onConnected={handleBuilderConnected}
+          onRetry={statusUnavailable ? handleBuilderConnected : undefined}
+          statusUnavailable={statusUnavailable}
           bouncePulse={setupBouncePulse}
           attached
           fullWidth

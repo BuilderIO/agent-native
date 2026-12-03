@@ -66,6 +66,7 @@ import {
 import { PRIVATE_SNAPSHOT_IDENTITY_FIELDS } from "../../shared/private-snapshot.js";
 import { toolInputFingerprint } from "../../shared/tool-inputs.js";
 import {
+  AGENT_CHAT_AI_SETUP_REQUIRED_CODE,
   agentEngineStatusUrlForChatApi,
   requireAgentEngineConfiguredForDispatch,
 } from "../agent-engine-readiness.js";
@@ -3145,6 +3146,9 @@ async function responseError(response: Response): Promise<Error> {
   Object.assign(error, {
     ...(nestedMessage ? { message: nestedMessage } : {}),
     code,
+    ...(code === AGENT_CHAT_AI_SETUP_REQUIRED_CODE && data?.state === "missing"
+      ? { state: "missing" }
+      : {}),
     status: response.status,
     retryable:
       typeof explicitRetryable === "boolean"
