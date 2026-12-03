@@ -40,6 +40,7 @@ import {
   markdownSuggestionOperation,
   markdownSuggestionOperationsForFindReplace,
   markdownSuggestionOperationSummary,
+  wellFormedText,
 } from "../shared/suggestion-diff.js";
 import {
   contentSuggestionPath,
@@ -117,13 +118,17 @@ function explainedAppendRefusal(
   )
     return error;
   return new ActionContractError(
-    `This edit can't join review ${proposalId}. A review keeps the summary it started with: pass the summary the call that started it returned, unchanged. Only the review's author can add to it, and only on its page. To start a new review instead, leave proposalId out.`,
+    `This edit can't join review ${proposalId}. A review keeps the summary it started with: pass the summary the call that started it returned, unchanged. Only whoever started the review can add to it, from the same account and as the same kind of caller (agent or person), and only on the same page's body. To start a new review instead, leave proposalId out.`,
     {
       errorCode: "SUGGESTION_PROPOSAL_MISMATCH",
       statusCode: 409,
       details: { proposalId },
     },
   );
+}
+
+function reviewReceiptMessage(proposalId: string, summary: string): string {
+  return `Suggested edit saved in review ${proposalId}. To add another edit to this review, call again with proposalId "${proposalId}" and summary ${JSON.stringify(summary)}, unchanged.`;
 }
 
 const SUMMARY_DESCRIPTION =
@@ -563,9 +568,10 @@ export default defineAction({
         access.authority?.orgId ?? existing.orgId ?? ctx?.orgId ?? undefined,
     };
 
-    const effectiveSummary =
+    const effectiveSummary = wellFormedText(
       args.summary?.trim() ||
-      findReplaceSuggestionSummary(args.find, args.replace ?? "");
+        findReplaceSuggestionSummary(args.find, args.replace ?? ""),
+    );
     if (args.idempotencyKey) {
       await ensureSuggestionTables();
       const receipt = await getSuggestionByCreationKey(
@@ -663,6 +669,10 @@ export default defineAction({
           suggestionIds: groupedReceipt.suggestions.map((item) => item.id),
           proposalId: groupedReceipt.proposal.id,
           summary: groupedReceipt.proposal.summary,
+          message: reviewReceiptMessage(
+            groupedReceipt.proposal.id,
+            groupedReceipt.proposal.summary,
+          ),
           status: first.status,
           revision: first.revision,
           threadId: first.threadId,
@@ -783,6 +793,10 @@ export default defineAction({
       suggestionIds: grouped.suggestions.map((item) => item.id),
       proposalId: grouped.proposal.id,
       summary: grouped.proposal.summary,
+      message: reviewReceiptMessage(
+        grouped.proposal.id,
+        grouped.proposal.summary,
+      ),
       status: first.status,
       revision: first.revision,
       threadId: first.threadId,
