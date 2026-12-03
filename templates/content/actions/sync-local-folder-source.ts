@@ -400,6 +400,7 @@ export default defineAction({
       ),
     dryRun: z.boolean().optional().default(false),
   }),
+  mcpTool: false,
   run: async (
     {
       sourceId,

@@ -283,7 +283,6 @@ export default {
       fill: "Preencher",
       stroke: "Traço",
       effects: "Efeitos",
-      responsive: "Responsivo",
       codeConfidence: "Código",
       export: "Export",
     },
@@ -346,6 +345,8 @@ export default {
       removeGrid: "Remover grade",
       showGrid: "Mostrar grade",
       hideGrid: "Ocultar grade",
+      gridColumnsAuto: "Automático",
+      gridColumnMinWidth: "Largura mínima",
       reorderLayer: "Reordenar camada",
       linkSides: "Vincular lados",
       unlinkSides: "Desvincular lados",
@@ -750,6 +751,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Não foi possível carregar a biblioteca completa de fontes.",
+      uploadFont: "Carregar fonte",
     },
     fontFamilies: {
       inherit: "Herdar",
@@ -1104,31 +1106,11 @@ export default {
       resizeLeftPanel: "Redimensionar painel esquerdo",
       resizeInspector: "Redimensionar inspetor",
       whatsNew: "Novidades",
+      viewAllUpdates: "Ver todas as atualizações",
       search: "Pesquisar",
       hideFilePanel: "Ocultar painel de arquivos",
       showFilePanel: "Mostrar painel de arquivos",
       switchPage: "Trocar de página",
-    },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Editar largura base",
-      addBreakpoint: "Adicionar ponto de interrupção",
-      remove: "Remover ponto de interrupção",
-      options: "Opções de ponto de interrupção",
-      changeWidth: "Alterar largura",
-      customWidth: "Largura personalizada",
-      add: "Adicionar",
-      showAllBreakpoints: "Mostrar todos os pontos de interrupção",
-      desktop: "Desktop",
-      tablet: "Tablet",
-      phone: "Telefone",
-      scope: {
-        label: "Escopo de edição responsiva",
-        cascadeSmaller: "Este ponto e tamanhos menores",
-        only: "Somente este ponto",
-        firstEditGuidance:
-          "As edições responsivas afetam este ponto e tamanhos menores por padrão. Altere o escopo ao lado do controle.",
-      },
     },
     responsiveInteract: {
       device: "Dispositivo",
@@ -1801,7 +1783,7 @@ export default {
     addTweakControls: "Adicionar controles de ajuste",
     closeTweaks: "Fechar ajustes",
     tweaksHelp:
-      "Os ajustes são substituições visuais específicas de breakpoint e estado sobre o design base. Redefina um controle para voltar ao valor herdado.",
+      "Os ajustes são substituições visuais específicas de estado sobre o design base. Redefina um controle para voltar ao valor herdado.",
     tweaksDocs: "Saiba mais.",
     noTweakControls: "Nenhum controle de ajuste ainda.",
     extensions: "Extensões",
@@ -2021,7 +2003,13 @@ export default {
       pngSaveError: "Não foi possível salvar PNG",
       pngExportError: "Não foi possível exportar PNG",
       exportTooLarge:
-        "A exportação é grande demais. As solicitações têm limite de 5 MB; reduza os recursos incorporados ou as dimensões rasterizadas e tente novamente.",
+        "A exportação é grande demais. Mantenha as imagens e fontes incorporadas abaixo de 100 MB no total, ou reduza as dimensões da exportação, e tente novamente.",
+      exportFileTooLarge:
+        "Uma imagem ou fonte desta exportação ultrapassa o limite de {{limit}} MB por arquivo. Use um arquivo menor e tente novamente.",
+      exportStorageUnavailable:
+        "Esta exportação é grande demais para ser enviada sem armazenamento de arquivos. Conecte um armazenamento de arquivos ou reduza as imagens e fontes incorporadas, e tente novamente.",
+      exportDownloadBlocked:
+        "Não foi possível baixar o PNG exportado do armazenamento de arquivos. Permita solicitações GET de origem cruzada deste app no bucket de armazenamento (CORS) e tente novamente.",
       exportResourcesUnavailable:
         "Não foi possível renderizar a exportação com precisão porque uma ou mais imagens, fontes ou folhas de estilo estão indisponíveis. Verifique esses recursos e tente novamente.",
       exportTimedOut:
@@ -2235,8 +2223,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Adicionar o breakpoint {{label}} ({{width}}px) a todas as páginas",
     preparingLiveEditor: "Preparando o editor ao vivo…",
     duplicate: "Duplicar",
     fork: "Ramificar",
@@ -2622,6 +2608,10 @@ export default {
     starterPricingPrompt:
       "Uma página de preços com três planos, alternância mensal/anual, listas de funcionalidades e o plano recomendado em destaque.",
     designPromptTitle: "Vamos criar seu primeiro design",
+    designNextPromptTitle: "O que você quer criar agora?",
+    designSomethingNewPromptTitle: "Vamos criar algo novo",
+    designTodayPromptTitle: "O que vamos criar hoje?",
+    designNextAppPromptTitle: "Vamos dar vida ao seu próximo app",
     recent: "Recentes",
     browseAllTemplates: "Ver todos",
     connectBuilderIo: "Usar Builder.io",

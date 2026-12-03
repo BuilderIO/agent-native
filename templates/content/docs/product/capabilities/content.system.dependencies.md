@@ -25,7 +25,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Task dependencies
@@ -66,8 +66,7 @@ endpoint title, count, or inference leaks through dependency presentation.
 
 ## Current evidence
 
-Relationship and expression primitives are prerequisite substrate; no complete task
-dependency workflow is proven. This Capability remains `approved_shape`.
+Collections can now link rows to another Collection in the same space through a one-way relation Property, including a Collection to itself for sub-rows. There is no paired parent and subtask or blocked and blocking relationship, no cycle protection, and no View or rule that uses dependencies. This Capability remains `approved_shape`.
 
 ## Proof plan
 

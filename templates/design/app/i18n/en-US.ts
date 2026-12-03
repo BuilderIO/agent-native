@@ -208,7 +208,6 @@ export default {
       fill: "Fill",
       stroke: "Stroke",
       effects: "Effects",
-      responsive: "Responsive",
       codeConfidence: "Code",
       export: "Export",
     },
@@ -271,6 +270,8 @@ export default {
       removeGrid: "Remove grid",
       showGrid: "Show grid",
       hideGrid: "Hide grid",
+      gridColumnsAuto: "Auto",
+      gridColumnMinWidth: "Min width",
       reorderLayer: "Reorder layer",
       linkSides: "Link sides",
       unlinkSides: "Unlink sides",
@@ -672,6 +673,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "Couldn't load the full font library.",
+      uploadFont: "Upload font",
     },
     fontFamilies: {
       inherit: "Inherit",
@@ -1027,31 +1029,11 @@ export default {
       resizeLeftPanel: "Resize left panel",
       resizeInspector: "Resize inspector",
       whatsNew: "What’s new",
+      viewAllUpdates: "View all updates",
       search: "Search",
       hideFilePanel: "Hide file panel",
       showFilePanel: "Show file panel",
       switchPage: "Switch page",
-    },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Edit base width",
-      addBreakpoint: "Add breakpoint",
-      remove: "Remove breakpoint",
-      options: "Breakpoint options",
-      changeWidth: "Change width",
-      customWidth: "Custom width",
-      add: "Add",
-      showAllBreakpoints: "Show all breakpoints",
-      desktop: "Desktop",
-      tablet: "Tablet",
-      phone: "Phone",
-      scope: {
-        label: "Responsive edit scope",
-        cascadeSmaller: "This breakpoint and smaller",
-        only: "This breakpoint only",
-        firstEditGuidance:
-          "Responsive edits affect this breakpoint and smaller sizes by default. Change the scope beside the breakpoint control.",
-      },
     },
     responsiveInteract: {
       device: "Device",
@@ -1711,7 +1693,7 @@ export default {
     addTweakControls: "Add tweak controls",
     closeTweaks: "Close tweaks",
     tweaksHelp:
-      "Tweaks are breakpoint- and state-specific visual overrides layered on the base design. Reset a control to return to the inherited value.",
+      "Tweaks are state-specific visual overrides layered on the base design. Reset a control to return to the inherited value.",
     tweaksDocs: "Learn more.",
     noTweakControls: "No tweak controls yet.",
     extensions: "Extensions",
@@ -1915,7 +1897,13 @@ export default {
       pngSaveError: "Could not save PNG",
       pngExportError: "Could not export PNG",
       exportTooLarge:
-        "Export is too large. Requests are limited to 5 MB; reduce embedded assets or raster dimensions and try again.",
+        "Export is too large. Keep embedded images and fonts under 100 MB in total, or reduce the export dimensions, and try again.",
+      exportFileTooLarge:
+        "An image or font in this export is over the {{limit}} MB per-file limit. Use a smaller file and try again.",
+      exportStorageUnavailable:
+        "This export is too large to send without file storage. Connect file storage, or reduce embedded images and fonts, and try again.",
+      exportDownloadBlocked:
+        "The exported PNG could not be downloaded from file storage. Allow cross-origin GET requests from this app on the storage bucket (CORS), then try again.",
       exportResourcesUnavailable:
         "The export could not be rendered accurately because one or more images, fonts, or stylesheets are unavailable. Check those resources and try again.",
       exportTimedOut:
@@ -2130,8 +2118,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Add {{label}} breakpoint ({{width}}px) to all pages",
     preparingLiveEditor: "Preparing the live editor…",
     duplicate: "Duplicate",
     fork: "Fork",
@@ -2514,6 +2500,10 @@ export default {
     starterPricingPrompt:
       "A three-tier pricing page with a monthly/annual toggle, feature checklists, and a highlighted recommended tier.",
     designPromptTitle: "Let's create your first design",
+    designNextPromptTitle: "What do you want to design next?",
+    designSomethingNewPromptTitle: "Let's create something new",
+    designTodayPromptTitle: "What are we creating today?",
+    designNextAppPromptTitle: "Let's bring your next app to life",
     recent: "Recent",
     browseAllTemplates: "Browse all",
     connectBuilderIo: "Use Builder.io",

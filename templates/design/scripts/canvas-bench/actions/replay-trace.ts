@@ -1,8 +1,10 @@
 import {
   GESTURE_END_TAIL_MS,
   SETTLE_AFTER_LEG_MS,
+  measureSettleMs,
   VIEWPORT,
   readCamera,
+  readVisibleScreens,
   round,
   type ActionContext,
   type CanvasBenchAction,
@@ -14,6 +16,7 @@ import {
 } from "../trace-input.ts";
 
 const PINCH_DELTA = 10;
+const SETTLE_BUDGET_MS = 30_000;
 
 const traceCache = new Map<string, Promise<TraceInput>>();
 
@@ -75,6 +78,7 @@ const action: CanvasBenchAction = {
     };
     let maxBehindMs = 0;
     let elapsedMs = 0;
+    let lastInputAt = 0;
     try {
       await ctx.sampler.start();
       const startedAt = performance.now();
@@ -99,13 +103,24 @@ const action: CanvasBenchAction = {
           );
         }
       }
-      elapsedMs = performance.now() - startedAt;
-      await page.waitForTimeout(GESTURE_END_TAIL_MS);
+      lastInputAt = performance.now();
+      elapsedMs = lastInputAt - startedAt;
     } finally {
       await setCtrl(false);
       await page.mouse.up().catch(() => {});
     }
-    const sampled = await ctx.sampler.stop();
+    const tailLeft = GESTURE_END_TAIL_MS - (performance.now() - lastInputAt);
+    if (tailLeft > 0) await page.waitForTimeout(tailLeft);
+    const [sampled, settleMs] = await Promise.all([
+      ctx.sampler.stop(),
+      measureSettleMs(page, lastInputAt, SETTLE_BUDGET_MS),
+    ]);
+    if (settleMs === null) {
+      const visible = await readVisibleScreens(page);
+      ctx.fail(
+        `run ${run}: ${visible.loaded}/${visible.visible} visible screens were loaded ${SETTLE_BUDGET_MS}ms after the last input; the replay must end with screens in view`,
+      );
+    }
     const seen = await page.evaluate(() => window.__replayInput);
     if (!seen || seen.wheel + seen.pointerdown + seen.pointermove === 0) {
       ctx.fail(`run ${run}: none of the replayed input reached the page`);
@@ -129,6 +144,7 @@ const action: CanvasBenchAction = {
         eventsReachedPage: seen,
         traceSpanMs: round(input.spanMs),
         replayElapsedMs: round(elapsedMs),
+        settleMs: round(settleMs),
         maxBehindScheduleMs: round(maxBehindMs),
         cameraBefore,
         cameraAfter,

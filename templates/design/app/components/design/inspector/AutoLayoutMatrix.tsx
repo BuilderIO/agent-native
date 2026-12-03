@@ -93,7 +93,28 @@ export type AutoLayoutDirection = "horizontal" | "vertical";
 export type AutoLayoutWrap = "nowrap" | "wrap";
 export type AutoLayoutSizing = "hug" | "fill" | "fixed";
 export type AutoLayoutSizingAxis = "horizontal" | "vertical";
-export type AutoLayoutGridTrackSizing = "fill" | "hug" | "fixed" | "custom";
+export type AutoLayoutGridTrackSizing =
+  | "fill"
+  | "hug"
+  | "fixed"
+  | "auto"
+  | "custom";
+
+export const DEFAULT_AUTO_COLUMN_MIN_WIDTH = 160;
+
+const GRID_ROW_SIZING_OPTIONS: AutoLayoutGridTrackSizing[] = [
+  "fill",
+  "hug",
+  "fixed",
+  "custom",
+];
+const GRID_COLUMN_SIZING_OPTIONS: AutoLayoutGridTrackSizing[] = [
+  "fill",
+  "hug",
+  "fixed",
+  "auto",
+  "custom",
+];
 
 export interface AutoLayoutGridValue {
   columns: number;
@@ -1100,6 +1121,7 @@ function GridAdvancedPopover({
           <GridTrackPicker
             label={"Column sizing" /* i18n-ignore design inspector label */}
             value={value.columnSizing}
+            options={GRID_COLUMN_SIZING_OPTIONS}
             fixedSize={value.columnSize}
             disabled={
               disabled ||
@@ -1113,6 +1135,7 @@ function GridAdvancedPopover({
           <GridTrackPicker
             label={"Row sizing" /* i18n-ignore design inspector label */}
             value={value.rowSizing}
+            options={GRID_ROW_SIZING_OPTIONS}
             fixedSize={value.rowSize}
             disabled={
               disabled || Boolean(value.rowsMixed && value.rowSizingUnknown)
@@ -1181,18 +1204,24 @@ function GridNumberField({
 function GridTrackPicker({
   label,
   value,
-  fixedSize = 100,
+  options,
+  fixedSize,
   disabled,
   onChange,
   onFixedSizeChange,
 }: {
   label: string;
   value: AutoLayoutGridTrackSizing;
+  options: AutoLayoutGridTrackSizing[];
   fixedSize?: number;
   disabled: boolean;
   onChange: (value: AutoLayoutGridTrackSizing) => void;
   onFixedSizeChange: (value: number, meta: ScrubInputChangeMeta) => void;
 }) {
+  const t = useT();
+  const optionLabel = (option: AutoLayoutGridTrackSizing) =>
+    option === "auto" ? t("editPanel.labels.gridColumnsAuto") : option;
+  const minWidthLabel = t("editPanel.labels.gridColumnMinWidth");
   return (
     <div className="min-w-0 space-y-1">
       <span className="block truncate !text-[10px] text-muted-foreground">
@@ -1208,22 +1237,26 @@ function GridTrackPicker({
               aria-label={label}
               className="h-6 min-w-0 flex-1 justify-start rounded-md px-2 !text-[11px] font-normal capitalize"
             >
-              {value}
+              {optionLabel(value)}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
-            {(["fill", "hug", "fixed", "custom"] as const).map((option) => (
+            {options.map((option) => (
               <DropdownMenuItem key={option} onSelect={() => onChange(option)}>
-                <span className="capitalize">{option}</span>
+                <span className="capitalize">{optionLabel(option)}</span>
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-        {value === "fixed" ? (
+        {value === "fixed" || value === "auto" ? (
           <ScrubInput
-            label={label}
-            ariaLabel={`${label} size`}
-            value={fixedSize}
+            label={value === "auto" ? minWidthLabel : label}
+            ariaLabel={value === "auto" ? minWidthLabel : `${label} size`}
+            tooltipLabel={value === "auto" ? minWidthLabel : undefined}
+            value={
+              fixedSize ??
+              (value === "auto" ? DEFAULT_AUTO_COLUMN_MIN_WIDTH : 100)
+            }
             onChange={onFixedSizeChange}
             unit="px"
             min={0}

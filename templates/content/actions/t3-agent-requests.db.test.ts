@@ -354,6 +354,147 @@ it("answers from the running turn a busy picked thread's tag joins, not the turn
   expect(await replyTo(human.id)).toEqual(["Dates checked."]);
 });
 
+const continuationItem = (runId: string) =>
+  `turn-item:message:${encodeURIComponent(`message:restart-continuation:${runId}`)}`;
+const restartNotice = (runId: string) =>
+  `turn-item:run:${encodeURIComponent(runId)}:signal:server-recovery`;
+
+async function joinRunSeven(content: string) {
+  const human = await tag(content, { ...claudeCode, thread: "t3-busy" });
+  t3.sent = { runId: "run-7", delivery: "steered" };
+  t3.reads.push({
+    thread: { title: "Launch planning", status: "running" },
+    recentRuns: [
+      { runId: "run-7", ordinal: 7, status: "running" },
+      { runId: "run-6", ordinal: 6, status: "completed" },
+    ],
+  });
+  await asAlice(() => syncRequests.run({ documentId }, ctx));
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "working",
+    baseRunOrdinal: 6,
+  });
+  return human;
+}
+
+it("follows the turn T3 resumes after a restart stops the tagged turn", async () => {
+  const human = await joinRunSeven("@Claude Code check the dates");
+
+  t3.reads.push(
+    {
+      thread: { title: "Launch planning", status: "running" },
+      recentRuns: [
+        { runId: "run-8", ordinal: 8, status: "running" },
+        {
+          runId: "run-7",
+          ordinal: 7,
+          status: "cancelled",
+          completedAt: new Date().toISOString(),
+        },
+      ],
+    },
+    {
+      items: [
+        {
+          itemId: continuationItem("run-7"),
+          runId: "run-8",
+          type: "notification",
+        },
+      ],
+    },
+  );
+  await asAlice(() => syncRequests.run({ documentId }, ctx));
+  expect(t3.calls.at(-1)?.args).toMatchObject({
+    threadId: "t3-busy",
+    itemId: continuationItem("run-7"),
+  });
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "working",
+    baseRunOrdinal: 7,
+  });
+
+  t3.reads.push({
+    thread: { title: "Launch planning", status: "idle" },
+    recentRuns: [
+      { runId: "run-8", ordinal: 8, status: "completed" },
+      { runId: "run-7", ordinal: 7, status: "cancelled" },
+    ],
+    items: [
+      { runId: "run-8", type: "assistant_message", text: "Dates checked." },
+    ],
+  });
+  await asAlice(() => syncRequests.run({ documentId }, ctx));
+  expect((await requestsFor(human.id))[0].status).toBe("answered");
+  expect(await replyTo(human.id)).toEqual(["Dates checked."]);
+});
+
+it("waits a few minutes for T3 to resume a turn its restart stopped, then says it stopped", async () => {
+  const human = await joinRunSeven("@Claude Code check the dates");
+
+  t3.reads.push(
+    {
+      thread: { title: "Launch planning", status: "idle" },
+      recentRuns: [
+        {
+          runId: "run-7",
+          ordinal: 7,
+          status: "cancelled",
+          completedAt: new Date().toISOString(),
+        },
+      ],
+    },
+    {},
+    { items: [{ itemId: restartNotice("run-7"), type: "system_notice" }] },
+  );
+  await asAlice(() => syncRequests.run({ documentId }, ctx));
+  expect(t3.reads).toHaveLength(0);
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "working",
+    baseRunOrdinal: 6,
+  });
+
+  t3.reads.push({
+    thread: { title: "Launch planning", status: "idle" },
+    recentRuns: [
+      {
+        runId: "run-7",
+        ordinal: 7,
+        status: "cancelled",
+        completedAt: new Date(Date.now() - 6 * 60_000).toISOString(),
+      },
+    ],
+  });
+  await asAlice(() => syncRequests.run({ documentId }, ctx));
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "failed",
+    error: expect.stringContaining("stopped"),
+  });
+});
+
+it("says a turn someone stopped stopped, without waiting for a resume", async () => {
+  const human = await joinRunSeven("@Claude Code check the dates");
+
+  t3.reads.push({
+    thread: { title: "Launch planning", status: "idle" },
+    recentRuns: [
+      {
+        runId: "run-7",
+        ordinal: 7,
+        status: "cancelled",
+        completedAt: new Date().toISOString(),
+      },
+    ],
+  });
+  await asAlice(() => syncRequests.run({ documentId }, ctx));
+  expect(
+    t3.calls.filter((call) => call.args.itemId).map((call) => call.args.itemId),
+  ).toEqual([continuationItem("run-7"), restartNotice("run-7")]);
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "failed",
+    error: expect.stringContaining("stopped"),
+  });
+});
+
 it("pages back to the answer when later turns push it off the newest messages", async () => {
   const human = await tag("@Claude Code check the dates", {
     ...claudeCode,

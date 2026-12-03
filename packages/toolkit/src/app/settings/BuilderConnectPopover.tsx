@@ -54,6 +54,8 @@ export interface BuilderConnectPopoverProps {
   openOnMount?: boolean;
   /** For a trigger inside a menu, which refocuses itself as the pointer leaves; focus moving anywhere else still dismisses. */
   keepOpenOnFocusOutside?: boolean;
+  side?: React.ComponentProps<typeof PopoverContent>["side"];
+  align?: React.ComponentProps<typeof PopoverContent>["align"];
   appId?: string;
   contentTestId?: string;
   primaryTestId?: string;
@@ -318,6 +320,8 @@ export function BuilderConnectPopover({
   onTriggerClick,
   openOnMount = false,
   keepOpenOnFocusOutside = false,
+  side = "right",
+  align = "center",
   appId,
   contentTestId,
   primaryTestId,
@@ -372,8 +376,8 @@ export function BuilderConnectPopover({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>{trigger}</PopoverTrigger>
       <PopoverContent
-        align="center"
-        side="right"
+        align={align}
+        side={side}
         sideOffset={8}
         aria-labelledby="builder-connect-popover-title"
         onFocusOutside={

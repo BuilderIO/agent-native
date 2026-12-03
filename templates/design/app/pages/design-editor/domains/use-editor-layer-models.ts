@@ -488,11 +488,10 @@ export function useEditorLayerModels({
     capturedTargets,
     interactionState,
   ) => {
-    const scope = capturedTargets[0];
     const failClosed = () => {
       toast.error(t("designEditor.patchProof.selectorMissing"));
     };
-    if (!scope || capturedTargets.length === 0) {
+    if (capturedTargets.length === 0) {
       failClosed();
       return;
     }
@@ -505,9 +504,7 @@ export function useEditorLayerModels({
         !captured.fileId ||
         !captured.layerId ||
         identity?.screenId !== captured.fileId ||
-        identity.nodeId !== captured.layerId ||
-        captured.upperBoundPx !== scope.upperBoundPx ||
-        captured.lowerBoundPx !== scope.lowerBoundPx
+        identity.nodeId !== captured.layerId
       ) {
         failClosed();
         return;
@@ -552,10 +549,6 @@ export function useEditorLayerModels({
       {
         capturedTargetIds: resolvedTargets.map((target) => target.layerId),
         interactionState,
-        scope: {
-          upperBoundPx: scope.upperBoundPx,
-          lowerBoundPx: scope.lowerBoundPx,
-        },
       },
     );
     if (!applied) failClosed();

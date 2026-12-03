@@ -288,7 +288,6 @@ export default {
       fill: "Füllen",
       stroke: "Kontur",
       effects: "Effekte",
-      responsive: "Responsive",
       codeConfidence: "Code",
       export: "Export",
     },
@@ -351,6 +350,8 @@ export default {
       removeGrid: "Raster entfernen",
       showGrid: "Raster anzeigen",
       hideGrid: "Raster ausblenden",
+      gridColumnsAuto: "Automatisch",
+      gridColumnMinWidth: "Mindestbreite",
       reorderLayer: "Ebene neu anordnen",
       linkSides: "Seiten verknüpfen",
       unlinkSides: "Seiten lösen",
@@ -757,6 +758,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Die vollständige Schriftbibliothek konnte nicht geladen werden.",
+      uploadFont: "Schriftart hochladen",
     },
     fontFamilies: {
       inherit: "Erben",
@@ -1118,31 +1120,11 @@ export default {
       resizeLeftPanel: "Linkes Panel anpassen",
       resizeInspector: "Inspektor anpassen",
       whatsNew: "Neuigkeiten",
+      viewAllUpdates: "Alle Updates ansehen",
       search: "Suchen",
       hideFilePanel: "Dateibereich ausblenden",
       showFilePanel: "Dateibereich einblenden",
       switchPage: "Seite wechseln",
-    },
-    breakpointBar: {
-      base: "Basis",
-      editBaseWidth: "Basisbreite bearbeiten",
-      addBreakpoint: "Haltepunkt hinzufügen",
-      remove: "Haltepunkt entfernen",
-      options: "Haltepunkt-Optionen",
-      changeWidth: "Breite ändern",
-      customWidth: "Benutzerdefinierte Breite",
-      add: "Hinzufügen",
-      showAllBreakpoints: "Alle Haltepunkte anzeigen",
-      desktop: "Desktop",
-      tablet: "Tablet",
-      phone: "Telefon",
-      scope: {
-        label: "Responsiver Bearbeitungsbereich",
-        cascadeSmaller: "Dieser Haltepunkt und kleiner",
-        only: "Nur dieser Haltepunkt",
-        firstEditGuidance:
-          "Responsive Änderungen gelten standardmäßig für diesen Haltepunkt und kleinere Größen. Der Bereich kann daneben geändert werden.",
-      },
     },
     responsiveInteract: {
       device: "Gerät",
@@ -1817,7 +1799,7 @@ export default {
     addTweakControls: "Fügen Sie Optimierungssteuerelemente hinzu",
     closeTweaks: "Enge Optimierungen",
     tweaksHelp:
-      "Anpassungen sind breakpoint- und zustandsspezifische visuelle Überschreibungen über dem Basisdesign. Setzen Sie ein Steuerelement zurück, um den geerbten Wert wiederherzustellen.",
+      "Anpassungen sind zustandsspezifische visuelle Überschreibungen über dem Basisdesign. Setzen Sie ein Steuerelement zurück, um den geerbten Wert wiederherzustellen.",
     tweaksDocs: "Mehr erfahren.",
     noTweakControls: "Noch keine Optimierungssteuerung.",
     extensions: "Erweiterungen",
@@ -2035,7 +2017,13 @@ export default {
       pngSaveError: "PNG konnte nicht gespeichert werden",
       pngExportError: "PNG konnte nicht exportiert werden",
       exportTooLarge:
-        "Der Export ist zu groß. Anfragen sind auf 5 MB begrenzt. Verkleinern Sie eingebettete Ressourcen oder Rasterabmessungen und versuchen Sie es erneut.",
+        "Der Export ist zu groß. Eingebettete Bilder und Schriftarten müssen zusammen unter 100 MB bleiben. Verkleinern Sie außerdem die Exportabmessungen und versuchen Sie es erneut.",
+      exportFileTooLarge:
+        "Ein Bild oder eine Schriftart in diesem Export überschreitet das Limit von {{limit}} MB pro Datei. Verwenden Sie eine kleinere Datei und versuchen Sie es erneut.",
+      exportStorageUnavailable:
+        "Dieser Export ist zu groß, um ihn ohne Dateispeicher zu senden. Verbinden Sie einen Dateispeicher oder reduzieren Sie eingebettete Bilder und Schriftarten und versuchen Sie es erneut.",
+      exportDownloadBlocked:
+        "Das exportierte PNG konnte nicht aus dem Dateispeicher heruntergeladen werden. Erlauben Sie GET-Anfragen von dieser App an den Speicher-Bucket über CORS und versuchen Sie es erneut.",
       exportResourcesUnavailable:
         "Der Export konnte nicht exakt gerendert werden, weil Bilder, Schriftarten oder Stylesheets nicht verfügbar sind. Prüfen Sie diese Ressourcen und versuchen Sie es erneut.",
       exportTimedOut:
@@ -2259,8 +2247,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Breakpoint {{label}} ({{width}}px) zu allen Seiten hinzufügen",
     preparingLiveEditor: "Live-Editor wird vorbereitet…",
     duplicate: "Duplizieren",
     fork: "Abzweigen",
@@ -2653,6 +2639,10 @@ export default {
     starterPricingPrompt:
       "Eine Preisseite mit drei Tarifen, einer monatlichen/jährlichen Umschaltung, Funktionslisten und einem hervorgehobenen empfohlenen Tarif.",
     designPromptTitle: "Lass uns dein erstes Design erstellen",
+    designNextPromptTitle: "Was möchtest du als Nächstes entwerfen?",
+    designSomethingNewPromptTitle: "Lass uns etwas Neues gestalten",
+    designTodayPromptTitle: "Was gestalten wir heute?",
+    designNextAppPromptTitle: "Erwecken wir deine nächste App zum Leben",
     recent: "Zuletzt verwendet",
     browseAllTemplates: "Alle ansehen",
     connectBuilderIo: "Builder.io verwenden",

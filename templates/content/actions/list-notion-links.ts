@@ -8,6 +8,7 @@ export default defineAction({
   description: "List all documents linked to Notion pages.",
   schema: z.object({}),
   http: { method: "GET" },
+  mcpTool: "search",
   run: async () => {
     const owner = getCurrentNotionOwner();
     return listNotionLinks(owner);

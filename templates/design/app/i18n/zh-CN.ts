@@ -270,7 +270,6 @@ export default {
       fill: "充满",
       stroke: "描边",
       effects: "效果",
-      responsive: "响应式",
       codeConfidence: "代码",
       export: "Export",
     },
@@ -333,6 +332,8 @@ export default {
       removeGrid: "移除网格",
       showGrid: "显示网格",
       hideGrid: "隐藏网格",
+      gridColumnsAuto: "自动",
+      gridColumnMinWidth: "最小宽度",
       reorderLayer: "重新排序图层",
       linkSides: "链接四边",
       unlinkSides: "取消链接四边",
@@ -733,6 +734,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "无法加载完整字体库。",
+      uploadFont: "上传字体",
     },
     fontFamilies: {
       inherit: "继承",
@@ -1072,31 +1074,11 @@ export default {
       resizeLeftPanel: "调整左侧面板大小",
       resizeInspector: "调整检查器大小",
       whatsNew: "新功能",
+      viewAllUpdates: "查看所有更新",
       search: "搜索",
       hideFilePanel: "隐藏文件面板",
       showFilePanel: "显示文件面板",
       switchPage: "切换页面",
-    },
-    breakpointBar: {
-      base: "基础",
-      editBaseWidth: "编辑基础宽度",
-      addBreakpoint: "添加断点",
-      remove: "移除断点",
-      options: "断点选项",
-      changeWidth: "更改宽度",
-      customWidth: "自定义宽度",
-      add: "添加",
-      showAllBreakpoints: "显示所有断点",
-      desktop: "桌面端",
-      tablet: "平板",
-      phone: "手机",
-      scope: {
-        label: "响应式编辑范围",
-        cascadeSmaller: "此断点及更小尺寸",
-        only: "仅此断点",
-        firstEditGuidance:
-          "响应式编辑默认影响此断点及更小尺寸。可在断点控件旁更改范围。",
-      },
     },
     responsiveInteract: {
       device: "设备",
@@ -1728,7 +1710,7 @@ export default {
     addTweakControls: "添加调整控件",
     closeTweaks: "关闭调整",
     tweaksHelp:
-      "调整项是叠加在基础设计上的断点和状态专属视觉覆盖。重置控件可恢复继承值。",
+      "调整项是叠加在基础设计上的状态专属视觉覆盖。重置控件可恢复继承值。",
     tweaksDocs: "了解详情。",
     noTweakControls: "还没有调整控件。",
     extensions: "扩展",
@@ -1926,7 +1908,13 @@ export default {
       pngSaveError: "无法保存 PNG",
       pngExportError: "无法导出 PNG",
       exportTooLarge:
-        "导出内容过大。请求上限为 5 MB；请减少嵌入资源或栅格尺寸后重试。",
+        "导出内容过大。嵌入的图像和字体总计请保持在 100 MB 以内，或减小导出尺寸后重试。",
+      exportFileTooLarge:
+        "此导出中有一个图像或字体超过了每个文件 {{limit}} MB 的上限。请使用较小的文件后重试。",
+      exportStorageUnavailable:
+        "此导出内容过大，无法在没有文件存储的情况下发送。请连接文件存储，或减少嵌入的图像和字体后重试。",
+      exportDownloadBlocked:
+        "无法从文件存储下载导出的 PNG。请在存储桶上允许来自此应用的跨域 GET 请求 (CORS)，然后重试。",
       exportResourcesUnavailable:
         "由于一个或多个图像、字体或样式表不可用，无法准确渲染导出内容。请检查这些资源后重试。",
       exportTimedOut: "导出超时。请重试，或缩小设计尺寸。",
@@ -2114,7 +2102,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens: "为所有页面添加 {{label}} 断点（{{width}}px）",
     preparingLiveEditor: "正在准备实时编辑器…",
     duplicate: "复制",
     fork: "分支",
@@ -2490,6 +2477,10 @@ export default {
     starterPricingPrompt:
       "一个三档定价页面，包含月付/年付切换、功能清单，并突出显示推荐方案。",
     designPromptTitle: "让我们创建你的第一个设计",
+    designNextPromptTitle: "接下来想设计什么？",
+    designSomethingNewPromptTitle: "让我们创作点新东西",
+    designTodayPromptTitle: "今天要创作什么？",
+    designNextAppPromptTitle: "让你的下一个应用成为现实",
     recent: "最近",
     browseAllTemplates: "浏览全部",
     connectBuilderIo: "使用 Builder.io",

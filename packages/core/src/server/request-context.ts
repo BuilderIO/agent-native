@@ -112,6 +112,7 @@ export interface RequestRunContext {
   userApiKey?: string;
   userApiKeyEnvVar?: string;
   threadId?: string;
+  contextLeaveOut?: ReadonlySet<string>;
   runId?: string;
   systemPrompt?: string;
   engine?: import("../agent/engine/types.js").AgentEngine;
