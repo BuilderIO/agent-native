@@ -134,7 +134,11 @@ function ApprovalSwitchRow({
   );
 }
 
-export function ApprovalsTab() {
+export function ApprovalsSettingsGroup({
+  className = "",
+}: {
+  className?: string;
+}) {
   const t = useT();
   const noApprovals = useEnabledSetting(NO_APPROVALS_KEY);
   const askBeforeRowChanges = useEnabledSetting(ASK_BEFORE_ROW_CHANGES_KEY);
@@ -146,7 +150,7 @@ export function ApprovalsTab() {
     askBeforeRowChanges.failed;
 
   return (
-    <SettingsGroup className="mx-auto w-full max-w-5xl">
+    <SettingsGroup className={className}>
       <ApprovalSwitchRow
         id="no-approvals"
         label={t("agentChat.approvalsTab.noApprovals")}
@@ -174,4 +178,8 @@ export function ApprovalsTab() {
       ) : null}
     </SettingsGroup>
   );
+}
+
+export function ApprovalsTab() {
+  return <ApprovalsSettingsGroup className="mx-auto w-full max-w-5xl" />;
 }

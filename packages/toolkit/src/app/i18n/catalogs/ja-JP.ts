@@ -2860,6 +2860,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "設定メニューを開く",
   "settingsShell.page.apiKeys": "API キー",
   "settingsShell.page.appGeneral": "一般",
+  "settingsShell.page.approvals": "承認",
   "settingsShell.page.apps": "アプリ",
   "settingsShell.page.audit": "監査ログ",
   "settingsShell.page.auth": "認証",

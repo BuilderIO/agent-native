@@ -2809,6 +2809,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "설정 메뉴 열기",
   "settingsShell.page.apiKeys": "API 키",
   "settingsShell.page.appGeneral": "일반",
+  "settingsShell.page.approvals": "승인",
   "settingsShell.page.apps": "앱",
   "settingsShell.page.audit": "감사 로그",
   "settingsShell.page.auth": "인증",

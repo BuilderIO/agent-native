@@ -3055,6 +3055,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Ouvrir le menu des paramètres",
   "settingsShell.page.apiKeys": "Clés API",
   "settingsShell.page.appGeneral": "Général",
+  "settingsShell.page.approvals": "Approbations",
   "settingsShell.page.apps": "Applications",
   "settingsShell.page.audit": "Journal d’audit",
   "settingsShell.page.auth": "Authentification",

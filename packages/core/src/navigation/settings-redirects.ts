@@ -20,6 +20,7 @@ export const SETTINGS_PAGE_IDS = {
   integrations: "integrations",
   apiKeys: "api-keys",
   model: "model",
+  approvals: "approvals",
   instructions: "instructions",
   personalization: "personalization",
   memory: "memory",
@@ -109,6 +110,7 @@ const SECTION_REDIRECTS: Readonly<Record<string, SettingsRedirect>> = {
   llm: { page: "model", anchor: "llm" },
   "app-models": { page: "app", anchor: "app-models" },
   limits: { page: "model", anchor: "limits" },
+  approvals: { page: "approvals" },
   voice: { page: "preferences", anchor: "voice" },
   "demo-mode": { page: "app", anchor: "demo-mode" },
   automations: { page: "automations" },
@@ -288,6 +290,7 @@ export function legacySettingsTabIdsForPage(
     case "api-keys":
       return ["keys", "secrets"];
     case "model":
+    case "approvals":
       return ["agent"];
     case "personalization":
       return ["agent:personalization"];

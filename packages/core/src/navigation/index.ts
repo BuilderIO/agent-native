@@ -96,6 +96,7 @@ const LEGACY_AGENT_SETTINGS_TABS = new Set([
   "limits",
   "voice",
   "background",
+  "approvals",
 ]);
 
 function normalizeLeadingPath(path: string): string {

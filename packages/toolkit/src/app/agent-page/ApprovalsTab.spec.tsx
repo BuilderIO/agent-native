@@ -6,6 +6,8 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createToolkitI18nCatalog } from "../i18n.js";
+import { CORE_SETTINGS_PAGES } from "../settings/shell/core-pages.js";
+import ApprovalsSettingsPage from "../settings/shell/pages/approvals.js";
 import { ApprovalsTab } from "./ApprovalsTab.js";
 
 const catalog = createToolkitI18nCatalog({ messages: {} });
@@ -77,11 +79,11 @@ async function settle() {
   await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
 }
 
-async function render() {
+async function render(node: React.ReactNode = <ApprovalsTab />) {
   await act(async () => {
     root.render(
       <AgentNativeI18nProvider catalog={catalog} persistPreference={false}>
-        <ApprovalsTab />
+        {node}
       </AgentNativeI18nProvider>,
     );
   });
@@ -222,5 +224,27 @@ describe("ApprovalsTab", () => {
     expect(puts).toEqual([
       { key: "ask-before-reversible-writes", body: { enabled: false } },
     ]);
+  });
+});
+
+describe("Settings → Approvals", () => {
+  it("shows both approval switches on its own Settings page", async () => {
+    await render(<ApprovalsSettingsPage />);
+
+    expect(hasSwitchNamed(NO_APPROVALS)).toBe(true);
+    expect(hasSwitchNamed(ASK_BEFORE)).toBe(true);
+  });
+
+  it("points Settings search at the switch every app shows", async () => {
+    await render(<ApprovalsSettingsPage />);
+    const page = CORE_SETTINGS_PAGES.find((entry) => entry.id === "approvals");
+    const anchors = (page?.searchEntries ?? []).map((entry) => entry.anchor);
+
+    expect(page?.group).toBe("agent");
+    expect(anchors).toEqual(["no-approvals"]);
+    expect(page?.keywords).toContain("ask before agents change rows");
+    for (const anchor of anchors) {
+      expect(container.querySelector(`#${anchor}`)).not.toBeNull();
+    }
   });
 });

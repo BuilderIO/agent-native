@@ -2601,6 +2601,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "打开设置菜单",
   "settingsShell.page.apiKeys": "API 密钥",
   "settingsShell.page.appGeneral": "常规",
+  "settingsShell.page.approvals": "审批",
   "settingsShell.page.apps": "应用",
   "settingsShell.page.audit": "审计日志",
   "settingsShell.page.auth": "身份验证",

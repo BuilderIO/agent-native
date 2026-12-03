@@ -2865,6 +2865,7 @@ const messages = {
   "settingsShell.openNav": "Open settings menu",
   "settingsShell.page.apiKeys": "API keys",
   "settingsShell.page.appGeneral": "General",
+  "settingsShell.page.approvals": "Approvals",
   "settingsShell.page.apps": "Apps",
   "settingsShell.page.audit": "Audit log",
   "settingsShell.page.auth": "Authentication",

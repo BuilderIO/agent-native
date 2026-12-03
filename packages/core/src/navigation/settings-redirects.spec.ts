@@ -204,6 +204,7 @@ describe("legacy settings redirect table", () => {
       ["#llm", "model"],
       ["#app-models", "app"],
       ["#limits", "model"],
+      ["#approvals", "approvals"],
       ["#voice", "preferences"],
       ["#background", "infra"],
     ];
@@ -255,6 +256,7 @@ describe("agent-panel:open-settings sections", () => {
       },
     ],
     ["mcp", { page: "mcp" }],
+    ["approvals", { page: "approvals" }],
   ])("section %s opens %o", (section, target) => {
     expect(resolveSettingsSectionRedirect(section)).toEqual(target);
   });
