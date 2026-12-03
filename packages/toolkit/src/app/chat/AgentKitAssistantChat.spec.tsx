@@ -12182,6 +12182,8 @@ describe("AgentKitAssistantChat host behavior", () => {
       onConnected: expect.any(Function),
     });
     expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
+    // Retry stays repeatable while the client's own probe is unreadable.
+    expect(chatMocks.setupCardProps.retryRepeatable).toBe(true);
 
     chatMocks.fetchProviderState.mockClear();
     await act(async () => chatMocks.setupCardProps.onRetry());

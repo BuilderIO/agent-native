@@ -1814,6 +1814,40 @@ describe("run recovery surfaces", () => {
     expect(container.textContent).toContain("Connect AI");
   });
 
+  it("keeps the Connect AI label and a repeatable Retry when only retryRepeatable is set", async () => {
+    const onRetry = vi.fn();
+    const card = (retryRepeatable: boolean) => (
+      <AgentNativeI18nProvider
+        initialLocale="en-US"
+        initialPreference="en-US"
+        persistPreference={false}
+      >
+        <BuilderSetupCard retryRepeatable={retryRepeatable} onRetry={onRetry} />
+      </AgentNativeI18nProvider>
+    );
+    const retryButton = () =>
+      container.querySelector<HTMLButtonElement>('button[aria-label="Retry"]');
+
+    await act(async () => root.render(card(true)));
+    expect(container.textContent).toContain("Connect AI");
+    expect(container.querySelector('[role="status"]')).toBeNull();
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    expect(onRetry).toHaveBeenCalledTimes(2);
+
+    // An ordinary confirmed-missing card keeps its single recheck.
+    onRetry.mockClear();
+    await act(async () => root.render(card(false)));
+    await act(async () => {
+      retryButton()?.click();
+      retryButton()?.click();
+    });
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    expect(retryButton()?.disabled).toBe(true);
+  });
+
   it("keeps the Builder mark out of the shared Use Builder.io button", async () => {
     await act(async () => {
       root.render(

@@ -7131,6 +7131,7 @@ function AgentKitRunFailure({
           window.dispatchEvent(new Event("agent-engine:configured-changed"));
           resumeAfterSetup();
         }}
+        retryRepeatable={surface.readinessUnavailable}
         onRetry={
           retryRequest.hasUnavailableAttachment ? undefined : resumeAfterSetup
         }
@@ -7676,6 +7677,7 @@ function AgentKitRefusedPromptSetup({ threadId }: { threadId: string }) {
         window.dispatchEvent(new Event("agent-engine:configured-changed"));
         resume();
       }}
+      retryRepeatable={surface.readinessUnavailable}
       onRetry={
         refused && !retryRequest.hasUnavailableAttachment ? resume : undefined
       }

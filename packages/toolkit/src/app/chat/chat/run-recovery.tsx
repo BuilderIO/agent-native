@@ -740,6 +740,7 @@ export function BuilderSetupCard({
   attached = false,
   fullWidth,
   statusUnavailable = false,
+  retryRepeatable = false,
   layout = "default",
 }: {
   onConnected?: () => void;
@@ -747,6 +748,8 @@ export function BuilderSetupCard({
   onRetry?: () => void;
   /** Setup was last confirmed missing, but the status can't be read now. */
   statusUnavailable?: boolean;
+  /** Keeps Retry usable after each attempt without changing the label. */
+  retryRepeatable?: boolean;
   bouncePulse?: number;
   attached?: boolean;
   fullWidth?: boolean;
@@ -769,23 +772,24 @@ export function BuilderSetupCard({
     );
   }, []);
 
+  const repeatableRetry = statusUnavailable || retryRepeatable;
   const handleRetry = useCallback(() => {
     if (!onRetry || retryRequestedRef.current) return;
     // An unreadable status can need several tries; a missing one rechecks once.
-    if (!statusUnavailable) {
+    if (!repeatableRetry) {
       retryRequestedRef.current = true;
       setRetryRequested(true);
     }
     onRetry();
-  }, [onRetry, statusUnavailable]);
+  }, [onRetry, repeatableRetry]);
 
   // A one-shot recheck spent while setup was missing must not carry into an
   // unreadable status, where each unanswered probe needs another manual try.
   useEffect(() => {
-    if (!statusUnavailable) return;
+    if (!repeatableRetry) return;
     retryRequestedRef.current = false;
     setRetryRequested(false);
-  }, [statusUnavailable]);
+  }, [repeatableRetry]);
 
   const cardRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
