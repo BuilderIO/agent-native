@@ -29,6 +29,7 @@ export interface DesignFusionApp {
   deployedUrl?: string;
   lastDeployId?: string;
   lastDeployStatus?: string;
+  pendingPrompt?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -86,6 +87,7 @@ export function readFusionApp(data: unknown): DesignFusionApp | null {
     deployedUrl: str(app.deployedUrl),
     lastDeployId: str(app.lastDeployId),
     lastDeployStatus: str(app.lastDeployStatus),
+    pendingPrompt: str(app.pendingPrompt),
     createdAt: str(app.createdAt) ?? "",
     updatedAt: str(app.updatedAt) ?? "",
   };
