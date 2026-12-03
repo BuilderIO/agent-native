@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { WRITE_FAILURE_EVENT } from "@agent-native/core/client/write-failure";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { Editor } from "@tiptap/core";
 import { act } from "react";
@@ -323,6 +324,31 @@ describe("WorkingCopyPage with the real editor", () => {
     expect(disk[PATH]).toContain("./images/diagram.png");
     expect(disk[PATH]).toContain("/api/private-media/media-1");
     expect(disk[PATH]).toContain("clips/demo.mp4");
+  });
+
+  it("saves a linked image's address without reporting a failed write", async () => {
+    const disk: Record<string, string> = { [PATH]: ORIGINAL };
+    const desktop = stubDesktop(disk);
+    const failures: Event[] = [];
+    const onFailure = (event: Event) => failures.push(event);
+    window.addEventListener(WRITE_FAILURE_EVENT, onFailure);
+    onTestFinished(() =>
+      window.removeEventListener(WRITE_FAILURE_EVENT, onFailure),
+    );
+    const { editor } = await renderPage();
+
+    act(() => {
+      editor.commands.insertContentAt(editor.state.doc.content.size, {
+        type: "image",
+        attrs: { src: "https://cdn.example.com/linked.png" },
+      });
+    });
+    await act(() =>
+      vi.waitFor(() => expect(desktop.writeFile).toHaveBeenCalled()),
+    );
+
+    expect(disk[PATH]).toContain("https://cdn.example.com/linked.png");
+    expect(failures).toEqual([]);
   });
 
   it("refuses the Assets picker with the media notice", async () => {

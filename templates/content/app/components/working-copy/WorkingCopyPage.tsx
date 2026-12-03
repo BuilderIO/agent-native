@@ -19,6 +19,7 @@ import {
   documentEditorTitleRegionClassName,
 } from "@/components/editor/document-editor-layout";
 import { DocumentEditorSkeleton } from "@/components/editor/DocumentEditorSkeleton";
+import type { EditorDraftSaveResult } from "@/components/editor/editor-draft-save";
 import { VisualEditor } from "@/components/editor/VisualEditor";
 import { useSidebarTrigger } from "@/components/layout/sidebar-trigger";
 import { QueryErrorState } from "@/components/QueryErrorState";
@@ -189,6 +190,14 @@ function WorkingCopyPageEditor({
     [scheduleSave],
   );
 
+  const onSaveContent = useCallback(
+    (markdown: string): EditorDraftSaveResult => {
+      onChange(markdown);
+      return "scheduled";
+    },
+    [onChange],
+  );
+
   const copyDraft = () => {
     void writeClipboardText(pendingRef.current ?? latestRef.current).then(
       (copied) => {
@@ -280,6 +289,7 @@ function WorkingCopyPageEditor({
                   editorMountMode="editing"
                   content={editor.content}
                   onChange={onChange}
+                  onSaveContent={onSaveContent}
                   editable={!missing && !readingDisk}
                   localFileMode
                   localFilePath={page.path}
