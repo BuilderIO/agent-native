@@ -122,13 +122,13 @@ describe("pageDocumentBody", () => {
     for (const read of reads) {
       expect(measure(read)).toBeLessThanOrEqual(CAP);
       expect(read.contentPage?.totalChars).toBe(body.length);
-      if (read.contentPage?.nextOffset !== undefined) {
-        expect(read.content.endsWith("\n")).toBe(true);
-        expect(read.contentPage.note).toContain(
-          `offset ${read.contentPage.nextOffset}`,
-        );
-        expect(read.contentPage.note).toContain("at a line break");
-      }
+    }
+    for (const read of reads.slice(0, -1)) {
+      const nextOffset = read.contentPage?.nextOffset;
+      expect(nextOffset).toBeGreaterThan(0);
+      expect(read.content.endsWith("\n")).toBe(true);
+      expect(read.contentPage?.note).toContain(`offset ${nextOffset}`);
+      expect(read.contentPage?.note).toContain("at a line break");
     }
 
     const [first, ...rest] = reads;

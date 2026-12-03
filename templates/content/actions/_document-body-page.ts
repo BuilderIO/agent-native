@@ -67,11 +67,11 @@ export function documentBodyHeadings(body: string): DocumentBodyHeading[] {
         fence = null;
       }
     } else if (fence === null) {
-      const heading = /^(#{1,6})[ \t]+(.*\S)/.exec(line);
-      if (heading) {
+      const [, hashes, text] = /^(#{1,6})[ \t]+(.*\S)/.exec(line) ?? [];
+      if (hashes && text) {
         headings.push({
-          level: heading[1].length,
-          text: clip(heading[2].trim(), HEADING_TEXT_CHARS),
+          level: hashes.length,
+          text: clip(text.trim(), HEADING_TEXT_CHARS),
           offset: lineStart,
         });
       }
@@ -93,6 +93,7 @@ export function fitHeadings(
   );
   for (let keep = levels.length - 1; keep >= 1; keep--) {
     const deepest = levels[keep - 1];
+    if (deepest === undefined) continue;
     const kept = headings.filter((heading) => heading.level <= deepest);
     if (fits(kept)) {
       return { headings: kept, omitted: headings.length - kept.length };
