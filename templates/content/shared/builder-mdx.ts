@@ -1417,9 +1417,10 @@ async function readableSemanticUnits(markdown: string) {
 class ReadableSemanticParseError extends Error {}
 
 async function readableSemanticNodes(markdown: string) {
-  const normalized = contentLineBreaksAsMdx(markdown.replace(/\r\n?/g, "\n"));
+  let normalized = markdown.replace(/\r\n?/g, "\n");
   let root: MdxNode;
   try {
+    normalized = await contentLineBreaksAsMdx(normalized);
     root = await parseMdxRoot(normalized);
   } catch (error) {
     throw new ReadableSemanticParseError(
@@ -1470,7 +1471,6 @@ interface ReadableEditableSegment {
   kind: "text" | "table" | "code" | "image" | "video" | "tab-label";
   block: Record<string, unknown>;
   baseline: string;
-  legacyBaseline?: string;
 }
 
 function readableCodeBlockMarkdown(options: Record<string, unknown>) {
@@ -1483,7 +1483,6 @@ function readableCodeBlockMarkdown(options: Record<string, unknown>) {
 
 function collectReadableEditableSegments(
   blocks: unknown[],
-  lineBreaks: HtmlLineBreakMode,
   segments: ReadableEditableSegment[] = [],
 ) {
   for (const block of blocks) {
@@ -1493,18 +1492,9 @@ function collectReadableEditableSegments(
     if (name === "Text") {
       const rawText = textValue(options.text).trim();
       const table = possibleNativeTableHtml(rawText);
-      const baseline = table ?? htmlToMarkdown(rawText, { lineBreaks }).trim();
+      const baseline = table ?? htmlToMarkdown(rawText).trim();
       if (baseline) {
-        const legacyBaseline =
-          !table && lineBreaks === "hard"
-            ? htmlToMarkdown(rawText, { lineBreaks: "legacy" }).trim()
-            : baseline;
-        segments.push({
-          kind: table ? "table" : "text",
-          block,
-          baseline,
-          ...(legacyBaseline === baseline ? {} : { legacyBaseline }),
-        });
+        segments.push({ kind: table ? "table" : "text", block, baseline });
       }
       continue;
     }
@@ -1541,12 +1531,12 @@ function collectReadableEditableSegments(
           block: tabRecord,
           baseline: `### ${label}`,
         });
-        collectReadableEditableSegments(content, lineBreaks, segments);
+        collectReadableEditableSegments(content, segments);
       }
       continue;
     }
     if (shouldReadThroughBuilderChildren(name)) {
-      collectReadableEditableSegments(childBlocks(block), lineBreaks, segments);
+      collectReadableEditableSegments(childBlocks(block), segments);
     }
   }
   return segments;
@@ -1626,16 +1616,12 @@ async function mergeReadableBodyToBuilderBlocks(args: {
   localContent: string;
   losslessContent: string;
   sidecars: Record<string, string>;
-  lineBreaks: HtmlLineBreakMode;
 }): Promise<BuilderReadableBodyMergeResult> {
   const baselineBlocks = await builderMdxBodyToBuilderBlocks(
     args.losslessContent,
     args.sidecars,
   );
-  const segments = collectReadableEditableSegments(
-    baselineBlocks,
-    args.lineBreaks,
-  );
+  const segments = collectReadableEditableSegments(baselineBlocks);
   const expectedSourceMarkerCount =
     countExpectedReadableSourceComponentMarkers(baselineBlocks);
   const currentSourceMarkerCount = await countReadableSourceComponentMarkers(
@@ -1736,14 +1722,10 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       segment.block.label = match[1].trim();
     } else if (segment.kind === "text") {
       const nextHtml = markdownToBuilderTextHtml(nextMarkdown);
-      const next = normalizeMarkdownForCompare(nextMarkdown);
       if (
-        next !== normalizeMarkdownForCompare(segment.baseline) &&
-        nextHtml !== markdownToBuilderTextHtml(segment.baseline) &&
-        next !==
-          normalizeMarkdownForCompare(
-            segment.legacyBaseline ?? segment.baseline,
-          )
+        normalizeMarkdownForCompare(nextMarkdown) !==
+          normalizeMarkdownForCompare(segment.baseline) &&
+        nextHtml !== markdownToBuilderTextHtml(segment.baseline)
       ) {
         const options = ensureComponentOptions(segment.block, "Text");
         options.text = nextHtml;
@@ -1758,7 +1740,7 @@ async function mergeReadableBodyToBuilderBlocks(args: {
           ],
         };
       }
-      if (table === contentLineBreaksAsMdx(segment.baseline)) continue;
+      if (table === (await contentLineBreaksAsMdx(segment.baseline))) continue;
       const options = ensureComponentOptions(segment.block, "Text");
       options.text = table;
     } else if (segment.kind === "image") {
@@ -1811,16 +1793,7 @@ export async function builderReadableBodyToBuilderBlocks(args: {
   sidecars: Record<string, string>;
 }): Promise<BuilderReadableBodyMergeResult> {
   try {
-    const result = await mergeReadableBodyToBuilderBlocks({
-      ...args,
-      lineBreaks: "hard",
-    });
-    if (result.blocks) return result;
-    const legacy = await mergeReadableBodyToBuilderBlocks({
-      ...args,
-      lineBreaks: "legacy",
-    });
-    return legacy.blocks ? legacy : result;
+    return await mergeReadableBodyToBuilderBlocks(args);
   } catch (error) {
     if (!(error instanceof ReadableSemanticParseError)) throw error;
     return {
@@ -2044,66 +2017,73 @@ export function normalizeBuilderMetadata(
   };
 }
 
-const MARKDOWN_CODE_FENCE = /^\s*(`{3,}|~{3,})/;
-const HTML_STYLE_LINE_BREAK = /<br[ \t]*>/iy;
+const HTML_LINE_BREAK_TAG = /<br(?=[\s/>])([^<>]*)>(?![ \t]*<\/br\s*>)/gi;
 
-function lineBreaksAsMdxInLine(line: string) {
-  let result = "";
-  for (let index = 0; index < line.length; ) {
-    const character = line.charAt(index);
-    if (character === "\\") {
-      result += line.slice(index, index + 2);
-      index += 2;
-      continue;
-    }
-    if (character === "`") {
-      const run = backtickRunLength(line, index);
-      const close = closingBacktickRun(line, index + run, run);
-      const end = close === -1 ? index + run : close + run;
-      result += line.slice(index, end);
-      index = end;
-      continue;
-    }
-    if (character === "<") {
-      HTML_STYLE_LINE_BREAK.lastIndex = index;
-      const lineBreak = HTML_STYLE_LINE_BREAK.exec(line);
-      if (lineBreak) {
-        result += "<br />";
-        index += lineBreak[0].length;
-        continue;
-      }
-    }
-    result += character;
-    index += 1;
+function collectMdxLineBreakOffsets(node: MdxNode, offsets: Set<number>) {
+  const start = node.position?.start?.offset;
+  if (
+    (node.type === "mdxJsxTextElement" || node.type === "mdxJsxFlowElement") &&
+    node.name === "br" &&
+    typeof start === "number"
+  ) {
+    offsets.add(start);
   }
-  return result;
+  for (const child of node.children ?? []) {
+    collectMdxLineBreakOffsets(child, offsets);
+  }
+  return offsets;
 }
 
-function contentLineBreaksAsMdx(markdown: string) {
-  if (!/<br[ \t]*>/i.test(markdown)) return markdown;
-  let fence: string | null = null;
-  return markdown
-    .split("\n")
-    .map((line) => {
-      const marker = MARKDOWN_CODE_FENCE.exec(line)?.[1];
-      if (fence) {
-        if (
-          marker &&
-          marker.charAt(0) === fence.charAt(0) &&
-          marker.length >= fence.length &&
-          !line.trim().slice(marker.length).trim()
-        ) {
-          fence = null;
-        }
-        return line;
-      }
-      if (marker) {
-        fence = marker;
-        return line;
-      }
-      return lineBreaksAsMdxInLine(line);
-    })
-    .join("\n");
+async function contentLineBreaksAsMdx(markdown: string) {
+  const tags: Array<{
+    start: number;
+    end: number;
+    selfClosing: string;
+    rewrittenStart: number;
+  }> = [];
+  let shift = 0;
+  HTML_LINE_BREAK_TAG.lastIndex = 0;
+  for (
+    let match = HTML_LINE_BREAK_TAG.exec(markdown);
+    match;
+    match = HTML_LINE_BREAK_TAG.exec(markdown)
+  ) {
+    const tag = match[0];
+    const attributes = tag.slice(3, -1).trimEnd();
+    if (attributes.endsWith("/")) continue;
+    const selfClosing = `<br${attributes}/>`;
+    tags.push({
+      start: match.index,
+      end: match.index + tag.length,
+      selfClosing,
+      rewrittenStart: match.index + shift,
+    });
+    shift += selfClosing.length - tag.length;
+  }
+  if (!tags.length) return markdown;
+  const rewrite = (keep: (tag: (typeof tags)[number]) => boolean) => {
+    let result = "";
+    let cursor = 0;
+    for (const tag of tags) {
+      result += markdown.slice(cursor, tag.start);
+      result += keep(tag)
+        ? tag.selfClosing
+        : markdown.slice(tag.start, tag.end);
+      cursor = tag.end;
+    }
+    return result + markdown.slice(cursor);
+  };
+  const everyTag = rewrite(() => true);
+  let offsets: Set<number>;
+  try {
+    offsets = collectMdxLineBreakOffsets(
+      await parseMdxRoot(everyTag),
+      new Set(),
+    );
+  } catch {
+    return everyTag;
+  }
+  return rewrite((tag) => offsets.has(tag.rewrittenStart));
 }
 
 async function parseMdxRoot(body: string): Promise<MdxNode> {
@@ -2407,7 +2387,7 @@ function possibleNativeTableHtml(value: string) {
 async function validatedNativeTableHtml(value: string) {
   const candidate = possibleNativeTableHtml(value);
   if (!candidate) return null;
-  const root = await parseMdxRoot(contentLineBreaksAsMdx(candidate));
+  const root = await parseMdxRoot(await contentLineBreaksAsMdx(candidate));
   const children = root.children ?? [];
   if (children.length !== 1 || children[0]?.name !== "table") return null;
   assertSafeBuilderTableNode(children[0]);
@@ -3038,15 +3018,12 @@ function applyTextData(
 ) {
   const block = rawBlockForData(data, sidecars);
   const rawOptions = componentOptions(block);
-  const body = normalizeMarkdownForCompare(unescapeBuilderMdxText(data.body));
-  const unchanged = (["hard", "legacy"] as const).some(
-    (lineBreaks) =>
-      body ===
-      normalizeMarkdownForCompare(
-        htmlToMarkdown(textValue(rawOptions.text), { lineBreaks }),
-      ),
-  );
-  if (unchanged) {
+  const originalBody = htmlToMarkdown(textValue(rawOptions.text));
+  const body = unescapeBuilderMdxText(data.body);
+  if (
+    normalizeMarkdownForCompare(body) ===
+    normalizeMarkdownForCompare(originalBody)
+  ) {
     return block;
   }
   const options = ensureComponentOptions(block, data.componentName ?? "Text");
@@ -3182,7 +3159,7 @@ export async function builderMdxBodyToBuilderBlocks(
   source: string,
   sidecars: Record<string, string>,
 ) {
-  const body = contentLineBreaksAsMdx(source);
+  const body = await contentLineBreaksAsMdx(source);
   const root = await parseMdxRoot(body);
   const blocks: unknown[] = [];
   for (const [childIndex, child] of (root.children ?? []).entries()) {
@@ -3299,30 +3276,8 @@ function stripHtml(value: string) {
     .trim();
 }
 
-type HtmlLineBreakMode = "hard" | "legacy";
-
-const HTML_LINE_BREAK_MARK = "";
-const MARKDOWN_HARD_BREAK_MARK = "";
-const HTML_LINE_BREAK_MARKS = /[]/g;
-const HTML_LINE_BREAK_RUN = /[ \t]*(?:\s*)*[ \t]*/g;
-
-function resolveHtmlLineBreaks(text: string, lineBreaks: HtmlLineBreakMode) {
-  return text.replace(HTML_LINE_BREAK_RUN, (run, offset: number) => {
-    const breaks = run.split(HTML_LINE_BREAK_MARK).length - 1;
-    if (
-      lineBreaks === "hard" &&
-      breaks === 1 &&
-      /\S$/.test(text.slice(0, offset)) &&
-      /^\S/.test(text.slice(offset + run.length))
-    ) {
-      return MARKDOWN_HARD_BREAK_MARK;
-    }
-    return run.split(HTML_LINE_BREAK_MARK).join("\n");
-  });
-}
-
-function inlineHtmlToMarkdown(value: string, lineBreaks: HtmlLineBreakMode) {
-  const text = decodeHtmlEntities(value)
+function inlineHtmlToMarkdown(value: string) {
+  return decodeHtmlEntities(value)
     .replace(/<strong>([\s\S]*?)<\/strong>/gi, "**$1**")
     .replace(/<b>([\s\S]*?)<\/b>/gi, "**$1**")
     .replace(/<em>([\s\S]*?)<\/em>/gi, "_$1_")
@@ -3332,9 +3287,9 @@ function inlineHtmlToMarkdown(value: string, lineBreaks: HtmlLineBreakMode) {
       /<a\s+[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
       "[$2]($1)",
     )
-    .replace(/<br\s*\/?>/gi, HTML_LINE_BREAK_MARK)
-    .replace(/<[^>]+>/g, "");
-  return resolveHtmlLineBreaks(text, lineBreaks).trim();
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .trim();
 }
 
 interface HtmlListItem {
@@ -3399,29 +3354,22 @@ function parseHtmlList(value: string): HtmlList | null {
   return roots[0];
 }
 
-function renderHtmlListMarkdown(
-  list: HtmlList,
-  lineBreaks: HtmlLineBreakMode,
-  depth = 0,
-): string {
+function renderHtmlListMarkdown(list: HtmlList, depth = 0): string {
   return list.items
     .map((item, index) => {
       const indent = "    ".repeat(depth);
       const marker = list.type === "ol" ? `${index + 1}.` : "-";
-      const body = inlineHtmlToMarkdown(item.html, lineBreaks);
+      const body = inlineHtmlToMarkdown(item.html);
       const line = `${indent}${marker}${body ? ` ${body}` : ""}`;
       const children = item.children.map((child) =>
-        renderHtmlListMarkdown(child, lineBreaks, depth + 1),
+        renderHtmlListMarkdown(child, depth + 1),
       );
       return [line, ...children].join("\n");
     })
     .join("\n");
 }
 
-function replaceHtmlListsWithMarkdown(
-  value: string,
-  lineBreaks: HtmlLineBreakMode,
-) {
+function replaceHtmlListsWithMarkdown(value: string) {
   const openingPattern = /<(ul|ol)\b[^>]*>/gi;
   const listTagPattern = /<\/?(ul|ol)\b[^>]*>/gi;
   let result = "";
@@ -3455,49 +3403,34 @@ function replaceHtmlListsWithMarkdown(
     }
     const source = value.slice(opening.index, end);
     const list = parseHtmlList(source);
-    result += list ? `\n${renderHtmlListMarkdown(list, lineBreaks)}\n` : source;
+    result += list ? `\n${renderHtmlListMarkdown(list)}\n` : source;
     cursor = end;
   }
   return result;
 }
 
-export function htmlToMarkdown(
-  html: string,
-  options: { lineBreaks?: HtmlLineBreakMode } = {},
-) {
-  return htmlToMarkdownWithBreakMarks(
-    html.replace(HTML_LINE_BREAK_MARKS, ""),
-    options.lineBreaks ?? "hard",
-  )
-    .split(MARKDOWN_HARD_BREAK_MARK)
-    .join("<br>");
-}
-
-function htmlToMarkdownWithBreakMarks(
-  html: string,
-  lineBreaks: HtmlLineBreakMode,
-): string {
+export function htmlToMarkdown(html: string) {
   let source = html.trim();
   if (!source) return "";
-  source = replaceHtmlListsWithMarkdown(source, lineBreaks)
+  source = replaceHtmlListsWithMarkdown(source)
     .replace(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi, (_match, body) => {
-      const quote = htmlToMarkdownWithBreakMarks(body, lineBreaks);
+      const quote = htmlToMarkdown(body);
       return `\n${quote
         .split("\n")
         .map((line) => `> ${line}`.trimEnd())
         .join("\n")}\n`;
     })
     .replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_match, level, body) => {
-      return `\n${"#".repeat(Number(level))} ${inlineHtmlToMarkdown(body, lineBreaks)}\n`;
+      return `\n${"#".repeat(Number(level))} ${inlineHtmlToMarkdown(body)}\n`;
     })
     .replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, (_match, body) => {
-      return `\n${inlineHtmlToMarkdown(body, lineBreaks)}\n`;
+      return `\n${inlineHtmlToMarkdown(body)}\n`;
     })
     .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_match, body) => {
-      return `\n- ${inlineHtmlToMarkdown(body, lineBreaks)}\n`;
+      return `\n- ${inlineHtmlToMarkdown(body)}\n`;
     })
     .replace(/<\/?(ul|ol)[^>]*>/gi, "\n");
-  return inlineHtmlToMarkdown(source, lineBreaks)
+  return inlineHtmlToMarkdown(source)
     .split(/\n{2,}/)
     .map((part) => part.trim())
     .filter(Boolean)

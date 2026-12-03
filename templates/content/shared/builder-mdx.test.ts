@@ -3327,6 +3327,16 @@ describe("Builder MDX line breaks", () => {
     component: { name: "Text", options: { text } },
   });
 
+  const codeBlock = (id: string, code: string) => ({
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id,
+    component: {
+      name: "Code Block",
+      options: { code, language: "html", dark: true },
+    },
+  });
+
   async function bundles(blocks: unknown[]) {
     const article: BuilderContentEntry = {
       id: "article-line-breaks",
@@ -3366,6 +3376,7 @@ describe("Builder MDX line breaks", () => {
         "- one<br>two\n- three",
         "> quoted<br>reply",
         "## Heading<br>more",
+        "Spelled <BR> and <br >too",
       ].join("\n\n"),
       {},
     );
@@ -3376,6 +3387,7 @@ describe("Builder MDX line breaks", () => {
       "<ul><li>one<br>two</li><li>three</li></ul>",
       "<blockquote><p>quoted<br>reply</p></blockquote>",
       "<h2>Heading<br>more</h2>",
+      "<p>Spelled<br>and<br>too</p>",
     ]);
   });
 
@@ -3384,6 +3396,7 @@ describe("Builder MDX line breaks", () => {
       [
         "Inline `a<br>b` code and an escaped \\<br> tag",
         "```html\n<p>one<br>two</p>\n```",
+        "Code ``` a`<br>`b ``` then prose<br>continues",
       ].join("\n\n"),
       {},
     );
@@ -3397,6 +3410,35 @@ describe("Builder MDX line breaks", () => {
         options: { code: "<p>one<br>two</p>", language: "html" },
       },
     });
+    expect(texts(blocks)[2]).toContain("&lt;br&gt;");
+    expect(texts(blocks)[2]).toContain("prose<br>continues");
+  });
+
+  it("keeps a <br> inside a code block's code exactly as written", async () => {
+    const code = "<p>one<br>two</p>\n<p>three<br >four</p>";
+    const { readable, lossless, sidecars } = await bundles([
+      codeBlock("code", code),
+      textBlock("edited", "<p>Old line</p>"),
+    ]);
+
+    const losslessBlocks = await builderMdxBodyToBuilderBlocks(
+      lossless,
+      sidecars,
+    );
+    const merged = await builderReadableBodyToBuilderBlocks({
+      localContent: readable.replace("Old line", "New<br>line"),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(losslessBlocks[0]).toMatchObject({
+      component: { name: "Code Block", options: { code } },
+    });
+    expect(merged.warnings).toEqual([]);
+    expect(merged.blocks?.[0]).toMatchObject({
+      component: { name: "Code Block", options: { code } },
+    });
+    expect(texts(merged.blocks ?? [])[1]).toBe("<p>New<br>line</p>");
   });
 
   it("saves a line break in a table cell", async () => {
@@ -3440,99 +3482,43 @@ describe("Builder MDX line breaks", () => {
     ]);
   });
 
-  it("reads a line break between text back as Content's line break, and leaves spacers as before", async () => {
-    const { readable } = await bundles([
-      textBlock("inline", "<p>First line<br>second line</p>"),
-      textBlock("spacer", "<p><br></p>"),
-      textBlock("edges", "<p><br>Leading and trailing<br></p>"),
-      textBlock("double", "<p>One<br><br>Two</p>"),
-      textBlock("list", "<ul><li>one<br>two</li></ul>"),
-    ]);
-
-    expect(readable).toBe(
+  it("saves a line break in a native Builder table cell in a spelling Content reads back", async () => {
+    const table = (cell: string) =>
       [
-        "First line<br>second line",
-        "Leading and trailing",
-        "One\n\nTwo",
-        "- one<br>two",
-      ].join("\n\n"),
-    );
-  });
-
-  it("round-trips a Content line break through a save and a readback without changing Builder", async () => {
-    const saved = await builderMdxBodyToBuilderBlocks(
-      "First line<br>second line\n\nNext paragraph",
-      {},
-    );
-    const { readable, lossless, sidecars } = await bundles(saved);
-
-    expect(readable).toBe("First line<br>second line\n\nNext paragraph");
-    const result = await builderReadableBodyToBuilderBlocks({
-      localContent: readable,
-      losslessContent: lossless,
-      sidecars,
-    });
-    expect(result.warnings).toEqual([]);
-    expect(texts(result.blocks ?? [])).toEqual(texts(saved));
-    await expect(
-      builderMdxBodyToBuilderBlocks(readable, {}).then(texts),
-    ).resolves.toEqual(texts(saved));
-  });
-
-  it("saves a line break added to an existing paragraph", async () => {
-    const { readable, lossless, sidecars } = await bundles([
+        "<table>",
+        "<tbody><tr>",
+        `<td>${cell}</td>`,
+        "</tr></tbody>",
+        "</table>",
+      ].join("\n");
+    const first = await bundles([
+      textBlock("table", table("Alpha beta")),
       textBlock("edited", "<p>Old line</p>"),
     ]);
 
-    const result = await builderReadableBodyToBuilderBlocks({
-      localContent: readable.replace("Old line", "Old<br>line"),
-      losslessContent: lossless,
-      sidecars,
+    const saved = await builderReadableBodyToBuilderBlocks({
+      localContent: first.readable.replace("Alpha beta", "Alpha<br>beta"),
+      losslessContent: first.lossless,
+      sidecars: first.sidecars,
     });
 
-    expect(result.warnings).toEqual([]);
-    expect(texts(result.blocks ?? [])).toEqual(["<p>Old<br>line</p>"]);
-  });
-
-  it("saves a page synced before line breaks read back, leaving Builder's line breaks alone", async () => {
-    const { lossless, sidecars } = await bundles([
-      textBlock("first", "<p>Alpha<br>beta</p>"),
-      textBlock("second", "<p>Gamma<br>delta</p>"),
-      textBlock("edited", "<p>Old line</p>"),
+    expect(saved.warnings).toEqual([]);
+    expect(texts(saved.blocks ?? [])).toEqual([
+      table("Alpha<br/>beta"),
+      "<p>Old line</p>",
     ]);
-    const syncedBefore = "Alpha\nbeta\n\nGamma\ndelta\n\nOld line";
 
-    const result = await builderReadableBodyToBuilderBlocks({
-      localContent: syncedBefore.replace("Old line", "New line"),
-      losslessContent: lossless,
-      sidecars,
+    const synced = await bundles(saved.blocks ?? []);
+    expect(synced.readable).toContain("<td>Alpha<br/>beta</td>");
+    const next = await builderReadableBodyToBuilderBlocks({
+      localContent: synced.readable.replace("Old line", "New line"),
+      losslessContent: synced.lossless,
+      sidecars: synced.sidecars,
     });
 
-    expect(result.warnings).toEqual([]);
-    expect(texts(result.blocks ?? [])).toEqual([
-      "<p>Alpha<br>beta</p>",
-      "<p>Gamma<br>delta</p>",
-      "<p>New line</p>",
-    ]);
-  });
-
-  it("keeps a line break in a block synced before line breaks read back, beside an edited block", async () => {
-    const { lossless, sidecars } = await bundles([
-      textBlock("kept", "<p>Alpha<br>beta</p>"),
-      textBlock("heading", "<h2>Title</h2>"),
-      textBlock("edited", "<p>Old line</p>"),
-    ]);
-
-    const result = await builderReadableBodyToBuilderBlocks({
-      localContent: "Alpha\nbeta\n\n## Title\n\nNew line",
-      losslessContent: lossless,
-      sidecars,
-    });
-
-    expect(result.warnings).toEqual([]);
-    expect(texts(result.blocks ?? [])).toEqual([
-      "<p>Alpha<br>beta</p>",
-      "<h2>Title</h2>",
+    expect(next.warnings).toEqual([]);
+    expect(texts(next.blocks ?? [])).toEqual([
+      table("Alpha<br/>beta"),
       "<p>New line</p>",
     ]);
   });
@@ -3542,6 +3528,7 @@ describe("Builder MDX line breaks", () => {
       "<table>",
       "<tbody><tr>",
       "<td>one<br>two</td>",
+      "<td>three<br></br>four</td>",
       "</tr></tbody>",
       "</table>",
     ].join("\n");
@@ -3560,14 +3547,43 @@ describe("Builder MDX line breaks", () => {
     expect(texts(result.blocks ?? [])).toEqual([table, "<p>New line</p>"]);
   });
 
-  it("leaves a lossless file written before line breaks read back unchanged", async () => {
-    const builderBlocks = [textBlock("kept", "<p>Alpha<br>beta</p>")];
-    const { lossless, sidecars } = await bundles(builderBlocks);
-    const writtenBefore = lossless.replace("Alpha\\<br>beta", "Alpha\nbeta");
-    expect(writtenBefore).not.toBe(lossless);
+  it("saves a line break added to an existing paragraph", async () => {
+    const { readable, lossless, sidecars } = await bundles([
+      textBlock("edited", "<p>Old line</p>"),
+    ]);
 
-    const blocks = await builderMdxBodyToBuilderBlocks(writtenBefore, sidecars);
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: readable.replace("Old line", "Old<br>line"),
+      losslessContent: lossless,
+      sidecars,
+    });
 
-    expect(texts(blocks)).toEqual(["<p>Alpha<br>beta</p>"]);
+    expect(result.warnings).toEqual([]);
+    expect(texts(result.blocks ?? [])).toEqual(["<p>Old<br>line</p>"]);
+  });
+
+  it("keeps Builder's own line breaks in blocks Content didn't change", async () => {
+    const kept = [
+      textBlock(
+        "paragraph",
+        '<p class="keep"><strong>Alpha<br>beta</strong></p>',
+      ),
+    ];
+    const { readable, lossless, sidecars } = await bundles([
+      ...kept,
+      textBlock("edited", "<p>Old line</p>"),
+    ]);
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: readable.replace("Old line", "New line"),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.warnings).toEqual([]);
+    expect(texts(result.blocks ?? [])).toEqual([
+      ...texts(kept),
+      "<p>New line</p>",
+    ]);
   });
 });
