@@ -1486,9 +1486,7 @@ interface AgentKitSurfaceContextValue {
   hasRenderedMessages: boolean;
   canChat: boolean;
   setupMissing: boolean;
-  /** Status unreadable after a confirmed "missing": the card stays, labelled. */
   setupStatusHint: boolean;
-  /** The readiness check itself is unreadable, whatever else shows the card. */
   readinessUnavailable: boolean;
   /** Only the server's readiness answer, never the model list's early guess. */
   setupConfirmedMissing: boolean;
@@ -2166,12 +2164,8 @@ const AgentKitAssistantChatBody = forwardRef<
       ownsSetupCard &&
       effectiveReadiness !== "configured" &&
       composerSetupRequired);
-  // An unreadable refresh after a confirmed "missing" keeps the setup card
-  // on screen, but it is not an answer: `setupMissing` and `providerStatus`
-  // keep reporting the unreadable status, and the card says so.
   const setupStatusHint =
     providerChecksEnabled && !setupMissing && readiness.setupHint === true;
-  // The card reports the live status whichever signal put it on screen.
   const readinessUnavailable =
     providerChecksEnabled && effectiveReadiness === "unavailable";
   const setupCardVisibleRef = useRef(false);
@@ -2183,15 +2177,17 @@ const AgentKitAssistantChatBody = forwardRef<
   const setupStatusCardVisibleRef = useRef(false);
   setupStatusCardVisibleRef.current =
     setupCardVisibleRef.current && readinessUnavailable;
-  const providerStatus: AgentEngineConfiguredState = setupMissing
-    ? "missing"
-    : modelListUnavailable
-      ? "unavailable"
-      : modelCatalogPending
-        ? "unknown"
-        : providerChecksEnabled
-          ? effectiveReadiness
-          : "configured";
+  const providerStatus: AgentEngineConfiguredState = readinessUnavailable
+    ? "unavailable"
+    : setupMissing
+      ? "missing"
+      : modelListUnavailable
+        ? "unavailable"
+        : modelCatalogPending
+          ? "unknown"
+          : providerChecksEnabled
+            ? effectiveReadiness
+            : "configured";
   const retryProviderStatus = useCallback(() => {
     window.dispatchEvent(new Event("agent-engine:configured-changed"));
   }, []);
@@ -4976,17 +4972,23 @@ const AgentKitAssistantChatBody = forwardRef<
       true,
     ).then(
       (result) => {
+        const serverConfirmedMissingWhileStatusUnavailable =
+          isAgentChatAiSetupRequiredError(setupRejection) &&
+          setupRejection.state === "missing" &&
+          setupStatusCardVisibleRef.current;
         if (
           isCurrentAttempt() &&
           result.status === "rejected" &&
-          !(
-            (result.reason === "engine-not-configured" &&
-              setupCardVisibleRef.current) ||
-            (isAgentChatAiSetupRequiredError(setupRejection) &&
-              setupStatusCardVisibleRef.current) ||
-            (setupRejection !== undefined &&
-              isDisplayedConnectionError(setupRejection))
-          )
+          (serverConfirmedMissingWhileStatusUnavailable ||
+            !(
+              (result.reason === "engine-not-configured" &&
+                setupCardVisibleRef.current) ||
+              (isAgentChatAiSetupRequiredError(setupRejection) &&
+                setupRejection.state !== "missing" &&
+                setupStatusCardVisibleRef.current) ||
+              (setupRejection !== undefined &&
+                isDisplayedConnectionError(setupRejection))
+            ))
         ) {
           setQueueSubmissionError({
             message: queueSubmissionErrorMessage(result, t),

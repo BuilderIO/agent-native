@@ -68,8 +68,6 @@ interface AgentEngineReadinessStore {
   statusUrl: string;
   source?: AgentEngineReadinessSource;
   state: AgentEngineConfiguredState;
-  /** Last authoritative answer while this store lives; unreadable refreshes keep it. */
-  lastAnswer: "configured" | "missing" | null;
   resolvedAt: number;
   lastUsedAt: number;
   inFlight: Promise<AgentEngineConfiguredState> | null;
@@ -78,6 +76,7 @@ interface AgentEngineReadinessStore {
 }
 
 const stores = new Map<string, AgentEngineReadinessStore>();
+const lastAnswersByKey = new Map<string, "configured" | "missing">();
 const pendingRefreshStores = new Set<AgentEngineReadinessStore>();
 let eventsInstalled = false;
 let invalidationQueued = false;
@@ -234,7 +233,6 @@ function storeFor(
       statusUrl,
       ...(source ? { source } : {}),
       state: "unknown",
-      lastAnswer: null,
       resolvedAt: 0,
       lastUsedAt: now,
       inFlight: null,
@@ -248,6 +246,19 @@ function storeFor(
   }
   store.lastUsedAt = now;
   return store;
+}
+
+function rememberLastAnswer(
+  store: AgentEngineReadinessStore,
+  answer: "configured" | "missing",
+): void {
+  lastAnswersByKey.delete(store.key);
+  lastAnswersByKey.set(store.key, answer);
+  while (lastAnswersByKey.size > MAX_READINESS_STORES) {
+    const oldestKey = lastAnswersByKey.keys().next().value;
+    if (oldestKey === undefined) break;
+    lastAnswersByKey.delete(oldestKey);
+  }
 }
 
 function publish(
@@ -484,9 +495,8 @@ export function getAgentEngineReadiness(
 
 /**
  * Whether a setup affordance should stay visible: the status says setup is
- * missing, or it is currently unreadable and this store's last authoritative
- * answer said missing (forgotten once the store is pruned idle). It is a UI
- * hint only; `state` and dispatch stay truthful.
+ * missing, or it is currently unreadable and the last authoritative answer
+ * said missing. It is a UI hint only; `state` and dispatch stay truthful.
  */
 export function getAgentEngineSetupHint(
   source?: AgentEngineReadinessSource,
@@ -495,7 +505,8 @@ export function getAgentEngineSetupHint(
   const store = storeFor(source);
   return (
     store.state === "missing" ||
-    (store.state === "unavailable" && store.lastAnswer === "missing")
+    ((store.state === "unknown" || store.state === "unavailable") &&
+      lastAnswersByKey.get(store.key) === "missing")
   );
 }
 
@@ -583,7 +594,7 @@ async function ensureStoreReadiness(
         return nextState;
       }
       if (nextState === "configured" || nextState === "missing") {
-        store.lastAnswer = nextState;
+        rememberLastAnswer(store, nextState);
       }
       store.resolvedAt = Date.now();
       publish(store, nextState);
@@ -642,6 +653,7 @@ export function resetAgentEngineReadinessForTests(): void {
     invalidateClientStatusRequest(store.statusUrl);
   }
   stores.clear();
+  lastAnswersByKey.clear();
   pendingRefreshStores.clear();
   invalidationQueued = false;
 }

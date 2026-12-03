@@ -569,7 +569,6 @@ export function BuilderSetupContent({
   onConnected?: () => void;
   onRetry?: () => void;
   retryDisabled?: boolean;
-  /** Setup was last confirmed missing, but the status can't be read now. */
   statusUnavailable?: boolean;
   layout?: BuilderSetupCardLayout;
 }) {
@@ -746,9 +745,7 @@ export function BuilderSetupCard({
   onConnected?: () => void;
   onDismiss?: () => void;
   onRetry?: () => void;
-  /** Setup was last confirmed missing, but the status can't be read now. */
   statusUnavailable?: boolean;
-  /** Keeps Retry usable after each attempt without changing the label. */
   retryRepeatable?: boolean;
   bouncePulse?: number;
   attached?: boolean;
@@ -775,7 +772,6 @@ export function BuilderSetupCard({
   const repeatableRetry = statusUnavailable || retryRepeatable;
   const handleRetry = useCallback(() => {
     if (!onRetry || retryRequestedRef.current) return;
-    // An unreadable status can need several tries; a missing one rechecks once.
     if (!repeatableRetry) {
       retryRequestedRef.current = true;
       setRetryRequested(true);
@@ -783,8 +779,6 @@ export function BuilderSetupCard({
     onRetry();
   }, [onRetry, repeatableRetry]);
 
-  // A one-shot recheck spent while setup was missing must not carry into an
-  // unreadable status, where each unanswered probe needs another manual try.
   useEffect(() => {
     if (!repeatableRetry) return;
     retryRequestedRef.current = false;

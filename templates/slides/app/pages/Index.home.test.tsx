@@ -2217,8 +2217,7 @@ describe("Slides prompt-led home", () => {
       screen.getByRole("link", { name: "Custom keys" }).getAttribute("href"),
     ).toBe("/settings/keys");
     expect((prompt as HTMLTextAreaElement).disabled).toBe(false);
-    // Confirmed missing keeps the composer's own behavior so people can type.
-    expect(promptProps.mock.lastCall![0].hideProviderStatusNotice).toBe(false);
+    expect(promptProps.mock.lastCall?.[0].hideProviderStatusNotice).toBe(false);
     expect(promptProps.mock.lastCall![0]).toMatchObject({
       disabled: false,
       requireAgentEngine: true,
@@ -2754,8 +2753,7 @@ describe("Slides prompt-led home", () => {
       await screen.findByRole("heading", { name: "Status unavailable" }),
     ).toBeTruthy();
     expect(screen.getByRole("button", { name: "Use Builder.io" })).toBeTruthy();
-    // The host card labels the status, so the composer drops its own notice.
-    expect(promptProps.mock.lastCall![0].hideProviderStatusNotice).toBe(true);
+    expect(promptProps.mock.lastCall?.[0].hideProviderStatusNotice).toBe(true);
     const checked = vi.fn();
     window.addEventListener("agent-engine:configured-changed", checked);
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
@@ -2767,8 +2765,7 @@ describe("Slides prompt-led home", () => {
     renderHome();
     await screen.findByRole("textbox", { name: "Presentation prompt" });
     expect(screen.queryByRole("button", { name: "Use Builder.io" })).toBeNull();
-    // No card, so the composer keeps its own unavailable notice.
-    expect(promptProps.mock.lastCall![0].hideProviderStatusNotice).toBe(false);
+    expect(promptProps.mock.lastCall?.[0].hideProviderStatusNotice).toBe(false);
   });
 
   it("prefills and tracks a role suggestion before AI setup", async () => {

@@ -212,8 +212,6 @@ describe("useAgentEngineConfigured", () => {
     );
     const dispatchResults: unknown[] = [];
 
-    // The host-owned setup callout shows whenever chat is not ready and the
-    // hint is set, so it can stay actionable through an unreadable refresh.
     function SetupHost() {
       const status = useAgentEngineConfigured();
       return (
@@ -272,7 +270,6 @@ describe("useAgentEngineConfigured", () => {
     });
 
     expect(statusChecks).toBeGreaterThan(checksBeforeRefresh);
-    // The answer stays truthful for dispatch and for every `state` reader.
     expect(dispatchResults).toEqual(["unavailable"]);
     await expect(
       requireAgentEngineConfiguredForDispatch(),
@@ -929,6 +926,48 @@ describe("useAgentEngineConfigured", () => {
     await ensureAgentEngineReadiness({ source: makeSource("current") });
 
     expect(getAgentEngineReadinessStoreCountForTests()).toBe(1);
+  });
+
+  it("keeps the setup hint when a missing readiness store is pruned before an unreadable remount", async () => {
+    vi.useFakeTimers();
+    let statusResponse = () => jsonResponse({ chatEligible: false });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/_agent-native/agent-engine/status")
+          ? statusResponse()
+          : jsonResponse([]),
+      ),
+    );
+    function SetupHintProbe() {
+      const readiness = useAgentEngineConfigured();
+      return (
+        <output
+          data-state={readiness.state}
+          data-setup-hint={String(readiness.setupHint)}
+        />
+      );
+    }
+
+    await act(async () => root.render(<SetupHintProbe />));
+    await flushAfterPaint();
+    expect(container.querySelector("output")?.dataset.state).toBe("missing");
+    expect(container.querySelector("output")?.dataset.setupHint).toBe("true");
+
+    await act(async () => root.unmount());
+    root = createRoot(container);
+    await vi.advanceTimersByTimeAsync(10_001);
+    expect(getAgentEngineReadinessStoreCountForTests()).toBe(0);
+
+    statusResponse = () => new Response("Unavailable", { status: 503 });
+    await act(async () => root.render(<SetupHintProbe />));
+    await flushAfterPaint();
+    await act(async () => vi.advanceTimersByTimeAsync(2_000));
+
+    expect(container.querySelector("output")?.dataset.state).toBe(
+      "unavailable",
+    );
+    expect(container.querySelector("output")?.dataset.setupHint).toBe("true");
   });
 
   it("fails closed when a reachable server omits chat eligibility", async () => {

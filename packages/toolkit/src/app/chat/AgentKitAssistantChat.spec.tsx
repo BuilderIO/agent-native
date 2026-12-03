@@ -9169,7 +9169,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
   });
 
-  it("shows only the recovery card when the server refuses plan implementation for setup", async () => {
+  it("surfaces a server-confirmed missing refusal when readiness is unavailable", async () => {
     chatMocks.thread.messages = [
       {
         id: "plan-reply",
@@ -9179,9 +9179,16 @@ describe("AgentKitAssistantChat host behavior", () => {
         metadata: { requestMode: "plan" },
       },
     ];
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: true,
+      state: "unavailable",
+    };
     const startRun = vi.fn<AgentTransport["startRun"]>().mockRejectedValue(
       Object.assign(new Error("Private setup refusal details"), {
         code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+        state: "missing",
         status: 403,
       }),
     );
@@ -9211,14 +9218,19 @@ describe("AgentKitAssistantChat host behavior", () => {
       "error",
     );
     expect(onSetupRequired).toHaveBeenCalledOnce();
-    expect(chatMocks.setupCardProps.onRetry).toEqual(expect.any(Function));
-    expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
+    expect(chatMocks.setupCardProps).toMatchObject({
+      statusUnavailable: true,
+      onRetry: expect.any(Function),
+    });
+    expect(
+      container.querySelector('[data-notice="queue-failed"]'),
+    ).not.toBeNull();
     expect(container.textContent).not.toContain(
       "Private setup refusal details",
     );
   });
 
-  it("does not repeat an AI setup refusal beside the unavailable setup card on implement plan", async () => {
+  it("keeps the unavailable setup card without a duplicate plan failure notice", async () => {
     chatMocks.thread.messages = [
       {
         id: "plan-reply",
@@ -9268,7 +9280,6 @@ describe("AgentKitAssistantChat host behavior", () => {
       state: "unavailable",
     };
     const ref = createRef<AssistantChatHandle>();
-    // A busy composer rejects as submission-unavailable with no setup refusal.
     await mount(baseProps({ composerSubmissionDisabled: true }), ref);
     expect(chatMocks.setupCardProps).toMatchObject({
       statusUnavailable: true,
@@ -12054,6 +12065,7 @@ describe("AgentKitAssistantChat host behavior", () => {
   });
 
   it("labels the setup card unavailable when the composer already reported setup required", async () => {
+    chatMocks.guidedQuestions = [{ id: "question-1", question: "Title?" }];
     chatMocks.readiness = { canChat: false, missing: false, state: "unknown" };
     const props = baseProps({});
     await mount(props);
@@ -12064,7 +12076,6 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
     expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
 
-    // No hint: the card is on screen only because the composer asked for it.
     chatMocks.providerGateProps = null;
     chatMocks.readiness = {
       canChat: false,
@@ -12081,6 +12092,9 @@ describe("AgentKitAssistantChat host behavior", () => {
       onRetry: expect.any(Function),
     });
     expect(chatMocks.providerGateProps).toBeNull();
+    expect(chatMocks.guidedFlowProps).toMatchObject({
+      providerStatus: "unavailable",
+    });
 
     chatMocks.readiness = {
       canChat: false,
@@ -12198,14 +12212,11 @@ describe("AgentKitAssistantChat host behavior", () => {
     ];
     await mount(baseProps({}));
 
-    // A server action classified this refusal as AI setup required, so the
-    // card keeps its authoritative title whatever the client's probe says.
     expect(chatMocks.setupCardProps).toMatchObject({
       onRetry: expect.any(Function),
       onConnected: expect.any(Function),
     });
     expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
-    // Retry stays repeatable while the client's own probe is unreadable.
     expect(chatMocks.setupCardProps.retryRepeatable).toBe(true);
 
     chatMocks.fetchProviderState.mockClear();
@@ -12214,8 +12225,6 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.fetchProviderState).toHaveBeenCalledTimes(1);
     await act(async () => chatMocks.setupCardProps.onRetry());
     await flush();
-    // The first attempt was refused by the gate and released, so the second
-    // one runs the gate again rather than being swallowed as a duplicate.
     expect(chatMocks.fetchProviderState).toHaveBeenCalledTimes(2);
     expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
   });

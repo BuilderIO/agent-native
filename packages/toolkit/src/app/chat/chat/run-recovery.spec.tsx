@@ -1782,8 +1782,6 @@ describe("run recovery surfaces", () => {
     const retryButton = () =>
       container.querySelector<HTMLButtonElement>('button[aria-label="Retry"]');
 
-    // The one-shot recheck spent while setup was missing is cleared once the
-    // status turns unreadable.
     await act(async () => root.render(card(false)));
     await act(async () => retryButton()?.click());
     expect(onRetry).toHaveBeenCalledTimes(1);
@@ -1796,19 +1794,17 @@ describe("run recovery surfaces", () => {
     expect(container.textContent).not.toContain("Connect AI");
     expect(
       [...container.querySelectorAll("button")].some(
-        (button) => button.textContent?.trim() === "Use Builder.io",
+        (button) => button.textContent.trim() === "Use Builder.io",
       ),
     ).toBe(true);
     expect(retryButton()?.disabled).toBe(false);
 
-    // Each unanswered probe leaves the same card mounted and retry enabled.
     await act(async () => retryButton()?.click());
     expect(retryButton()?.disabled).toBe(false);
     await act(async () => retryButton()?.click());
     expect(retryButton()?.disabled).toBe(false);
     expect(onRetry).toHaveBeenCalledTimes(3);
 
-    // An authoritative answer clears the unavailable label.
     await act(async () => root.render(card(false)));
     expect(container.querySelector('[role="status"]')).toBeNull();
     expect(container.textContent).toContain("Connect AI");
@@ -1837,7 +1833,6 @@ describe("run recovery surfaces", () => {
     expect(retryButton()?.disabled).toBe(false);
     expect(onRetry).toHaveBeenCalledTimes(2);
 
-    // An ordinary confirmed-missing card keeps its single recheck.
     onRetry.mockClear();
     await act(async () => root.render(card(false)));
     await act(async () => {

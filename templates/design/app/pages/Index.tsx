@@ -1098,10 +1098,10 @@ export default function Index() {
       try {
         await requireAgentEngineConfiguredForDispatch();
       } catch (error) {
-        if (!isAgentChatAiSetupRequiredError(error)) throw error;
-        // The thrown state is the answer to this click; the hook may still
-        // have been unknown when it started. An unreadable status with no
-        // card is already explained by the composer's own inline notice.
+        if (!isAgentChatAiSetupRequiredError(error)) {
+          reportWriteFailure(error, { label: t("home.failedToCreateDesign") });
+          return false;
+        }
         if (error.state === "missing" || agentEngine.setupHint) {
           setSetupCardBouncePulse((pulse) => pulse + 1);
         }

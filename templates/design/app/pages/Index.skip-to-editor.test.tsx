@@ -713,7 +713,6 @@ describe("Index skip to editor", () => {
   });
 
   it("bounces the setup card from the thrown missing state when the hook had not resolved", async () => {
-    // The hook was still unknown when the click started.
     mocks.agentEngine = {
       state: "unknown",
       missing: false,
@@ -774,26 +773,24 @@ describe("Index skip to editor", () => {
     ).toBe("1");
   });
 
-  it("rethrows unexpected dispatch errors when skipping with a template", async () => {
-    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
-      new Error("boom"),
-    );
+  it("reports unexpected dispatch errors when skipping with a template", async () => {
+    const error = new Error("boom");
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(error);
     await act(async () => root.render(<Index />));
     await act(async () => {
       mocks.promptProps?.onTemplateChange("saved-template");
     });
-    let thrown: unknown;
+    let shouldClose: boolean | void = undefined;
     await act(async () => {
-      try {
-        await mocks.promptProps?.onSkip();
-      } catch (error) {
-        thrown = error;
-      }
+      shouldClose = await mocks.promptProps?.onSkip();
     });
 
-    expect(thrown).toMatchObject({ message: "boom" });
-    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(shouldClose).toBe(false);
+    expect(mocks.reportWriteFailure).toHaveBeenCalledExactlyOnceWith(error, {
+      label: "Failed to create design",
+    });
     expect(mocks.createFromTemplate).not.toHaveBeenCalled();
+    expect(mocks.navigate).not.toHaveBeenCalled();
   });
 
   it("leaves an unreadable AI status to the composer notice when skipping with a template and no setup card", async () => {
@@ -818,8 +815,6 @@ describe("Index skip to editor", () => {
 
     expect(shouldClose).toBe(false);
     expect(mocks.toastError).not.toHaveBeenCalled();
-    // The composer keeps its own unavailable notice and retry as the only
-    // status feedback.
     expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
     expect(mocks.promptProps).toMatchObject({
       requireAgentEngine: true,
@@ -870,7 +865,6 @@ describe("Index skip to editor", () => {
       ),
     ).toBe(true);
     expect(mocks.promptProps?.disabled).not.toBe(true);
-    // Confirmed missing keeps the composer's own behavior so people can type.
     expect(mocks.promptProps?.hideProviderStatusNotice).toBe(false);
     expect(mocks.promptProps).toMatchObject({
       requireAgentEngine: true,
@@ -972,7 +966,6 @@ describe("Index skip to editor", () => {
     const card = container.querySelector("[data-testid='ai-setup-card']");
     expect(card?.textContent).toContain("Status unavailable");
     expect(card?.textContent).not.toContain("Connect AI");
-    // The host card labels the status, so the composer drops its own notice.
     expect(mocks.promptProps?.hideProviderStatusNotice).toBe(true);
 
     const checked = vi.fn();
@@ -996,7 +989,6 @@ describe("Index skip to editor", () => {
     };
     await act(async () => root.render(<Index />));
     expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
-    // No card, so the composer keeps its own unavailable notice.
     expect(mocks.promptProps?.hideProviderStatusNotice).toBe(false);
   });
 
