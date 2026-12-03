@@ -2,7 +2,7 @@ import type { AgentEngine } from "../agent/engine/types.js";
 import { getAppConfig } from "../app-config/index.js";
 import { registerRecurringSweepHandler } from "../jobs/sweep-hooks.js";
 import { isLaunchDarklyFlagEnabled } from "../launchdarkly/evaluate.js";
-import { resolveOrgIdForEmail } from "../org/index.js";
+import { resolveOrgIdForEmail } from "../org/context.js";
 import { getSetting, putSetting } from "../settings/store.js";
 import { getBuilderOAuthSession } from "./builder-oauth.js";
 import {

@@ -14,7 +14,7 @@ vi.mock("../app-config/index.js", () => ({
     onboarding: { anStudioBuilderAccount: mocks.email() },
   }),
 }));
-vi.mock("../org/index.js", () => ({ resolveOrgIdForEmail: mocks.orgId }));
+vi.mock("../org/context.js", () => ({ resolveOrgIdForEmail: mocks.orgId }));
 vi.mock("../settings/store.js", () => ({
   getSetting: async (key: string) => mocks.settings.get(key) ?? null,
   putSetting: async (key: string, value: Record<string, unknown>) => {
