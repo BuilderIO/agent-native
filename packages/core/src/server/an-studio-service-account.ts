@@ -1,5 +1,3 @@
-import { readDefaultAgentEngineSettingDetailed } from "../agent/default-agent-engine.js";
-import { PROVIDER_ENV_VARS } from "../agent/engine/provider-env-vars.js";
 import type { AgentEngine } from "../agent/engine/types.js";
 import { getAppConfig } from "../app-config/index.js";
 import { AN_STUDIO_FLAG } from "../feature-flags/registry.js";
@@ -7,14 +5,9 @@ import { evaluateFeatureFlag } from "../feature-flags/store.js";
 import { registerRecurringSweepHandler } from "../jobs/sweep-hooks.js";
 import { resolveOrgIdForEmail } from "../org/index.js";
 import { getSetting, putSetting } from "../settings/store.js";
-import { getUserSetting } from "../settings/user-settings.js";
-import {
-  hasBuilderApiCredentialCustody,
-  hasStoredBuilderApiOAuthGrant,
-} from "./builder-api-auth.js";
 import { getBuilderOAuthSession } from "./builder-oauth.js";
-import { resolveSecretDetailed } from "./credential-provider.js";
 import {
+  getRequestContext,
   getRequestOrgId,
   getRequestUserEmail,
   runWithRequestContext,
@@ -112,25 +105,6 @@ export function registerAnStudioServiceAccountRefresh(): () => void {
   );
 }
 
-export const AN_STUDIO_ACCOUNT_KEY = "an-studio-account";
-
-export interface AnStudioAccountRecord {
-  netNew: boolean;
-  userId?: string;
-}
-
-export async function readAnStudioAccountRecord(
-  email: string,
-): Promise<AnStudioAccountRecord | null> {
-  const stored = await getUserSetting(email, AN_STUDIO_ACCOUNT_KEY);
-  return stored && typeof stored.netNew === "boolean"
-    ? {
-        netNew: stored.netNew,
-        ...(typeof stored.userId === "string" ? { userId: stored.userId } : {}),
-      }
-    : null;
-}
-
 export interface AnStudioChatIdentity {
   email: string;
   orgId: string | null;
@@ -162,60 +136,32 @@ export function getAnStudioChatHooks(): AnStudioChatHooks | null {
   return chatHooks;
 }
 
-async function usesOwnAi(): Promise<boolean> {
+export async function isAnStudioChatActive(): Promise<boolean> {
+  const userEmail = getRequestUserEmail();
+  // The engine path needs the AN user id; without it the setup check would
+  // report connected while the run falls back to the user's own keys.
   if (
-    (await hasBuilderApiCredentialCustody()) ||
-    (await hasStoredBuilderApiOAuthGrant())
+    !getAnStudioServiceAccountEmail() ||
+    !userEmail ||
+    !getRequestContext()?.authUserId ||
+    !chatHooks
   ) {
-    return true;
+    return false;
   }
-  const saved = await readDefaultAgentEngineSettingDetailed();
-  if (
-    (saved.source === "user" || saved.source === "org") &&
-    typeof saved.value?.engine === "string"
-  ) {
-    return true;
-  }
-  const keys = await Promise.all(
-    PROVIDER_ENV_VARS.map((key) => resolveSecretDetailed(key)),
-  );
-  return keys.some(
-    ({ value, source }) =>
-      Boolean(value?.trim()) &&
-      (source === "user" || source === "org" || source === "workspace"),
-  );
-}
-
-function staysOnOwnAi(userEmail: string, reason: string): null {
-  console.info(
-    `[an-studio] chat for ${userEmail} stays on the user's own AI: ${reason}`,
-  );
-  return null;
+  return evaluateFeatureFlag(AN_STUDIO_FLAG.key, {
+    userEmail,
+    orgId: getRequestOrgId() ?? null,
+  });
 }
 
 export async function resolveAnStudioChatIdentity(): Promise<AnStudioChatIdentity | null> {
   const email = getAnStudioServiceAccountEmail();
-  const userEmail = getRequestUserEmail();
-  if (!email || !userEmail || !chatHooks) return null;
-  const enabled = await evaluateFeatureFlag(AN_STUDIO_FLAG.key, {
-    userEmail,
-    orgId: getRequestOrgId() ?? null,
-  });
-  if (!enabled) return null;
-  const record = await readAnStudioAccountRecord(userEmail);
-  if (!record) {
-    return staysOnOwnAi(userEmail, "no AN Studio account record yet");
-  }
-  if (!record.netNew || !record.userId) {
-    return staysOnOwnAi(userEmail, "account is not net-new");
-  }
-  if (await usesOwnAi()) {
-    return staysOnOwnAi(userEmail, "user has their own Builder or AI key");
-  }
+  const anUserId = getRequestContext()?.authUserId;
+  if (!email || !anUserId || !(await isAnStudioChatActive())) return null;
   return {
     email,
     orgId: await resolveOrgIdForEmail(email),
-    anUserId: record.userId,
+    anUserId,
   };
 }
 
