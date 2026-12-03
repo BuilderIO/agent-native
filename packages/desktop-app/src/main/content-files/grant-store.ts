@@ -9,45 +9,77 @@ interface StoredGrant {
   updatedAt?: string;
 }
 
-export function resolveContentFolderPath(folder: string | null): string | null {
-  if (!folder) return null;
+export type ContentFolderState = "usable" | "gone" | "unavailable";
+
+export function contentFolderState(folder: string | null): ContentFolderState {
+  if (!folder) return "gone";
   const resolved = path.resolve(folder);
-  if (path.parse(resolved).root === resolved) return null;
+  if (path.parse(resolved).root === resolved) return "gone";
   try {
     const stat = fs.lstatSync(resolved);
-    return stat.isDirectory() && !stat.isSymbolicLink() ? resolved : null;
-  } catch {
-    // coercion-ok: a path this process can't stat is not a usable folder.
-    return null;
+    return stat.isDirectory() && !stat.isSymbolicLink() ? "usable" : "gone";
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    return code === "ENOENT" || code === "ENOTDIR" ? "gone" : "unavailable";
   }
+}
+
+export function resolveContentFolderPath(folder: string | null): string | null {
+  return folder && contentFolderState(folder) === "usable"
+    ? path.resolve(folder)
+    : null;
+}
+
+export function sameContentFolderPath(
+  a: string,
+  b: string,
+  platform: NodeJS.Platform = process.platform,
+): boolean {
+  const paths = platform === "win32" ? path.win32 : path.posix;
+  const left = paths.resolve(a);
+  const right = paths.resolve(b);
+  if (platform !== "win32" && platform !== "darwin") return left === right;
+  return (
+    left.normalize("NFC").toLowerCase() === right.normalize("NFC").toLowerCase()
+  );
 }
 
 function lastUsed(grant: StoredGrant): string {
   return grant.updatedAt ?? grant.createdAt ?? "";
 }
 
+function withoutGrants<Grant extends StoredGrant>(
+  grants: Record<string, Grant>,
+  removed: readonly string[],
+): Record<string, Grant> {
+  return Object.fromEntries(
+    Object.entries(grants).filter(([id]) => !removed.includes(id)),
+  ) as Record<string, Grant>;
+}
+
 export function withoutTemporaryGrantAliases<Grant extends StoredGrant>(
   grants: Record<string, Grant>,
   activeGrantId: string | undefined,
+  platform: NodeJS.Platform = process.platform,
 ): {
   grants: Record<string, Grant>;
   activeGrantId: string | undefined;
   removed: string[];
 } {
-  const temporaryPaths = new Set(
-    Object.values(grants)
-      .filter((grant) => grant.kind === "temporary")
-      .map((grant) => grant.path),
-  );
+  const temporaryPaths = Object.values(grants)
+    .filter((grant) => grant.kind === "temporary")
+    .map((grant) => grant.path);
   const removed = Object.values(grants)
     .filter(
-      (grant) => grant.kind !== "temporary" && temporaryPaths.has(grant.path),
+      (grant) =>
+        grant.kind !== "temporary" &&
+        temporaryPaths.some((temporaryPath) =>
+          sameContentFolderPath(grant.path, temporaryPath, platform),
+        ),
     )
     .map((grant) => grant.id);
   if (removed.length === 0) return { grants, activeGrantId, removed };
-  const kept = Object.fromEntries(
-    Object.entries(grants).filter(([id]) => !removed.includes(id)),
-  ) as Record<string, Grant>;
+  const kept = withoutGrants(grants, removed);
   if (!activeGrantId || !removed.includes(activeGrantId)) {
     return { grants: kept, activeGrantId, removed };
   }
@@ -64,16 +96,54 @@ export function withoutTemporaryGrantAliases<Grant extends StoredGrant>(
 export function withoutTemporaryGrantsAt<Grant extends StoredGrant>(
   grants: Record<string, Grant>,
   folder: string,
+  platform: NodeJS.Platform = process.platform,
 ): { grants: Record<string, Grant>; removed: string[] } {
-  const resolved = path.resolve(folder);
   const removed = Object.values(grants)
-    .filter((grant) => grant.kind === "temporary" && grant.path === resolved)
+    .filter(
+      (grant) =>
+        grant.kind === "temporary" &&
+        sameContentFolderPath(grant.path, folder, platform),
+    )
     .map((grant) => grant.id);
   if (removed.length === 0) return { grants, removed };
+  return { grants: withoutGrants(grants, removed), removed };
+}
+
+export function settleContentFilesGrants<Grant extends StoredGrant>(
+  grants: Record<string, Grant>,
+  storedActiveGrantId: string | undefined,
+  folderState: (folder: string) => ContentFolderState,
+  platform: NodeJS.Platform = process.platform,
+): {
+  grants: Record<string, Grant>;
+  activeGrantId: string | undefined;
+  removedAliases: string[];
+  removedTemporary: string[];
+} {
+  const requested =
+    storedActiveGrantId && storedActiveGrantId in grants
+      ? storedActiveGrantId
+      : undefined;
+  const aliases = withoutTemporaryGrantAliases(grants, requested, platform);
+  const removedTemporary = Object.values(aliases.grants)
+    .filter(
+      (grant) =>
+        grant.kind === "temporary" && folderState(grant.path) === "gone",
+    )
+    .map((grant) => grant.id);
+  const settled = removedTemporary.length
+    ? withoutGrants(aliases.grants, removedTemporary)
+    : aliases.grants;
+  const activeGrantId =
+    requested && aliases.removed.includes(requested)
+      ? aliases.activeGrantId
+      : requested && requested in settled
+        ? requested
+        : Object.keys(settled)[0];
   return {
-    grants: Object.fromEntries(
-      Object.entries(grants).filter(([id]) => !removed.includes(id)),
-    ) as Record<string, Grant>,
-    removed,
+    grants: settled,
+    activeGrantId,
+    removedAliases: aliases.removed,
+    removedTemporary,
   };
 }

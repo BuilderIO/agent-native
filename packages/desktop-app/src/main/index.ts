@@ -258,8 +258,10 @@ import {
   persistentContentFilesGrantId,
 } from "./content-files/grant-ids";
 import {
+  contentFolderState,
   resolveContentFolderPath,
-  withoutTemporaryGrantAliases,
+  sameContentFolderPath,
+  settleContentFilesGrants,
   withoutTemporaryGrantsAt,
 } from "./content-files/grant-store";
 import { deriveContentFilesRepositoryIdentity } from "./content-files/local-identity";
@@ -9546,7 +9548,7 @@ function watchContentFilesGrant(grant: ContentFilesGrant): void {
         grant.id,
         setTimeout(() => {
           contentFilesChangeTimers.delete(grant.id);
-          const missing = !resolveUsableContentFolder(grant.path);
+          const missing = contentFolderStateAt(grant.path) === "gone";
           if (missing && grant.kind === "temporary") {
             stopContentFilesWatcher(grant.id);
             clearContentFilesGrant(grant.id);
@@ -9557,7 +9559,7 @@ function watchContentFilesGrant(grant: ContentFilesGrant): void {
     });
     const wasUnavailable = contentFilesWatcherUnavailable.delete(grant.id);
     watcher.on("error", () => {
-      const missing = !resolveUsableContentFolder(grant.path);
+      const missing = contentFolderStateAt(grant.path) === "gone";
       stopContentFilesWatcher(grant.id);
       if (grant.kind === "temporary" && missing) {
         clearContentFilesGrant(grant.id);
@@ -9573,7 +9575,7 @@ function watchContentFilesGrant(grant: ContentFilesGrant): void {
     contentFilesWatchers.set(grant.id, watcher);
     if (wasUnavailable) emitContentFilesChange(grant.id, false, "attached");
   } catch {
-    const missing = !resolveUsableContentFolder(grant.path);
+    const missing = contentFolderStateAt(grant.path) === "gone";
     if (grant.kind === "temporary" && missing) {
       emitContentFilesChange(grant.id, true);
       return;
@@ -9629,6 +9631,12 @@ function contentFilesStorePath(): string {
 
 function resolveUsableContentFolder(value: unknown): string | null {
   return resolveContentFolderPath(
+    typeof value === "string" ? expandPathCandidate(value) : null,
+  );
+}
+
+function contentFolderStateAt(value: unknown) {
+  return contentFolderState(
     typeof value === "string" ? expandPathCandidate(value) : null,
   );
 }
@@ -9738,42 +9746,22 @@ function loadContentFilesStore(): ContentFilesStore {
     }
     const legacyGrant = normalizeContentFilesGrant(raw.grant, grants);
     if (legacyGrant) grants[legacyGrant.id] = legacyGrant;
-    let removedTemporaryGrant = false;
-    for (const [id, grant] of Object.entries(grants)) {
-      if (
-        grant.kind === "temporary" &&
-        !resolveUsableContentFolder(grant.path)
-      ) {
-        delete grants[id];
-        removedTemporaryGrant = true;
-      }
-    }
     const storedActiveGrantId = firstStringValue(raw.activeGrantId);
-    const requestedActiveGrantId =
-      storedActiveGrantId && storedActiveGrantId in grants
-        ? storedActiveGrantId
-        : undefined;
-    const aliases = withoutTemporaryGrantAliases(
+    const settled = settleContentFilesGrants(
       grants,
-      requestedActiveGrantId,
+      storedActiveGrantId,
+      contentFolderStateAt,
     );
-    for (const id of aliases.removed) stopContentFilesWatcher(id);
-    const changed = removedTemporaryGrant || aliases.removed.length > 0;
-    const grantIds = Object.keys(aliases.grants);
-    if (grantIds.length === 0) {
-      const store = { version: 1 as const, grants: {} };
-      if (changed) saveContentFilesStore(store);
-      return store;
-    }
-    const activeGrantId =
-      requestedActiveGrantId && aliases.removed.includes(requestedActiveGrantId)
-        ? aliases.activeGrantId
-        : (aliases.activeGrantId ?? grantIds[0]);
-    const store: ContentFilesStore = {
-      version: 1,
-      activeGrantId,
-      grants: aliases.grants,
-    };
+    for (const id of settled.removedAliases) stopContentFilesWatcher(id);
+    const changed =
+      settled.removedAliases.length > 0 || settled.removedTemporary.length > 0;
+    const store: ContentFilesStore = Object.keys(settled.grants).length
+      ? {
+          version: 1,
+          activeGrantId: settled.activeGrantId,
+          grants: settled.grants,
+        }
+      : { version: 1, grants: {} };
     if (changed) saveContentFilesStore(store);
     return store;
   } catch {
@@ -9922,8 +9910,8 @@ export function attachTemporaryContentFilesWorkingCopy(
   }
   const store = loadContentFilesStore();
   const grants = { ...(store.grants ?? {}) };
-  const existing = Object.values(grants).find(
-    (candidate) => candidate.path === resolved,
+  const existing = Object.values(grants).find((candidate) =>
+    sameContentFolderPath(candidate.path, resolved),
   );
   const id = existing?.id ?? `folder-${randomUUID()}`;
   if (existing && existing.kind !== "temporary") {
@@ -10156,7 +10144,11 @@ function getRequiredContentFilesGrant(folderId?: string): ContentFilesGrant {
   }
   const folder = resolveUsableContentFolder(grant.path);
   if (!folder) {
-    throw new Error("The linked local folder no longer exists.");
+    throw new Error(
+      contentFolderStateAt(grant.path) === "gone"
+        ? "The linked local folder no longer exists."
+        : "The linked local folder can't be read right now.",
+    );
   }
   return { ...grant, path: folder };
 }
