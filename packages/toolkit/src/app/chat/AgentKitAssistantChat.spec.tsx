@@ -748,6 +748,8 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
     >();
   return {
     ...actual,
+    getAgentEngineReadinessAnswerRevision: () =>
+      chatMocks.readiness.answerRevision ?? 0,
     readAssistantChatComposerDraft: (key: string) =>
       chatMocks.composerDrafts.get(key) ?? null,
     writeAssistantChatComposerDraft: vi.fn((key: string, text: string) => {
@@ -9186,13 +9188,8 @@ describe("AgentKitAssistantChat host behavior", () => {
       answerRevision: 1,
       state: "unavailable",
     };
-    const startRun = vi.fn<AgentTransport["startRun"]>().mockRejectedValue(
-      Object.assign(new Error("Private setup refusal details"), {
-        code: "AGENT_CHAT_AI_SETUP_REQUIRED",
-        state: "missing",
-        status: 403,
-      }),
-    );
+    const start = Promise.withResolvers<{ runId: string }>();
+    const startRun = vi.fn<AgentTransport["startRun"]>(() => start.promise);
     chatMocks.useRealChat = true;
     chatMocks.useRealRoot = true;
     const client = await useRealComposer(startRun);
@@ -9208,13 +9205,30 @@ describe("AgentKitAssistantChat host behavior", () => {
     await act(async () => {
       ref.current?.implementPlan();
       await vi.waitFor(() => expect(startRun).toHaveBeenCalledOnce());
+      chatMocks.readiness = {
+        canChat: true,
+        missing: false,
+        setupHint: false,
+        answerRevision: 2,
+        state: "configured",
+      };
+      root.render(<AgentKitAssistantChat {...props} ref={ref} />);
+    });
+    await act(async () => {
+      start.reject(
+        Object.assign(new Error("Private setup refusal details"), {
+          code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+          state: "missing",
+          status: 403,
+        }),
+      );
+      await flush();
     });
     await vi.waitFor(() =>
       expect(
         container.querySelector('[data-testid="builder-setup-card"]'),
       ).not.toBeNull(),
     );
-    await flush();
 
     expect(client.getThread(chatMocks.threadId).messages.at(-1)?.status).toBe(
       "error",

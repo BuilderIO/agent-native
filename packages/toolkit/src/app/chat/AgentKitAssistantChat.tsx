@@ -70,6 +70,7 @@ import {
 } from "@agent-native/core/client/agent-chat";
 import {
   agentEngineStatusUrlForChatApi,
+  getAgentEngineReadinessAnswerRevision,
   isAgentChatAiSetupRequiredError,
   isLocalRuntimeEngine,
   useAgentEngineConfigured,
@@ -2180,7 +2181,6 @@ const AgentKitAssistantChatBody = forwardRef<
   useEffect(() => {
     if (!serverRefusalSupersededByConfiguredAnswer) return;
     const refusal = serverConfirmedSetupMissingForScope;
-    if (!refusal) return;
     const current = serverConfirmedSetupMissingForScopeRef.current;
     if (
       current?.scopeKey !== refusal.scopeKey ||
@@ -2212,13 +2212,14 @@ const AgentKitAssistantChatBody = forwardRef<
       ) {
         const refusal = {
           scopeKey: setupRefusalScopeKey,
-          answerRevision: readiness.answerRevision,
+          answerRevision:
+            getAgentEngineReadinessAnswerRevision(readinessSource),
         };
         serverConfirmedSetupMissingForScopeRef.current = refusal;
         setServerConfirmedSetupMissingForScope(refusal);
       }
     },
-    [readiness.answerRevision, setupRefusalScopeKey],
+    [readinessSource, setupRefusalScopeKey],
   );
   const setupConfirmedMissing =
     providerChecksEnabled && effectiveReadiness === "missing";
