@@ -53,7 +53,6 @@ export interface ResourceEditorProps {
   hideToolbar?: boolean;
   readOnly?: boolean;
   modelEngine?: ModelEngineConfig | null;
-  builderFallbackLabel?: string;
 }
 
 const CONTROL_STYLE = { fontSize: 12, lineHeight: 1 } as const;
@@ -91,14 +90,12 @@ function FrontmatterBar({
   onChange,
   readOnly,
   modelEngine,
-  builderFallbackLabel,
 }: {
   resourcePath: string;
   frontmatter: ParsedFrontmatter;
   onChange: (updated: ParsedFrontmatter) => void;
   readOnly?: boolean;
   modelEngine?: ModelEngineConfig | null;
-  builderFallbackLabel?: string;
 }) {
   const getField = (key: string) => getFrontmatterValue(frontmatter, key) ?? "";
 
@@ -129,11 +126,8 @@ function FrontmatterBar({
     !readOnly && isCustomAgent,
   );
   const effectiveModelEngine = modelEngineLoad.engine;
-  const effectiveBuilderFallbackLabel =
-    builderFallbackLabel ?? t("agentResources.builderModelFallback");
   const modelOptions = getCustomAgentModelOptions(effectiveModelEngine, {
     defaultModel: t("agentResources.defaultModel"),
-    builderFallback: effectiveBuilderFallbackLabel,
   });
 
   return (
@@ -232,7 +226,6 @@ function FrontmatterBar({
                   {getModelOptionLabel(
                     model,
                     effectiveModelEngine ?? undefined,
-                    effectiveBuilderFallbackLabel,
                   )}
                 </option>
               )}
@@ -420,14 +413,12 @@ function VisualMarkdownEditor({
   resourcePath,
   readOnly,
   modelEngine,
-  builderFallbackLabel,
 }: {
   content: string;
   onChange: (md: string) => void;
   resourcePath: string;
   readOnly?: boolean;
   modelEngine?: ModelEngineConfig | null;
-  builderFallbackLabel?: string;
 }) {
   const parsed = useMemo(() => parseFrontmatter(content), [content]);
   const frontmatterRef = useRef(parsed);
@@ -450,7 +441,6 @@ function VisualMarkdownEditor({
           frontmatter={parsed}
           readOnly={readOnly}
           modelEngine={modelEngine}
-          builderFallbackLabel={builderFallbackLabel}
           onChange={(updated) => {
             if (readOnly) return;
             frontmatterRef.current = updated;
@@ -640,7 +630,6 @@ function OneResourceEditor({
   hideToolbar,
   readOnly,
   modelEngine,
-  builderFallbackLabel,
 }: ResourceEditorProps) {
   const {
     content,
@@ -739,7 +728,6 @@ function OneResourceEditor({
               resourcePath={resource.path}
               readOnly={readOnly}
               modelEngine={modelEngine}
-              builderFallbackLabel={builderFallbackLabel}
             />
           </div>
         ) : (

@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   __resetBuilderGatewayModelsCache,
+  assertBuilderModelsSelectable,
+  BuilderModelNotSelectableError,
   ensureBuilderModelKnown,
   getCachedBuilderSupportedModels,
   parseBuilderGatewayDiscoverResponse,
@@ -203,6 +205,68 @@ describe("builder-gateway-models", () => {
     expect(builderEntry.supportedModels).toContain("gemini-5-nova");
     expect(normalizeModelForEngine(builderEntry, "gemini-5-nova")).toBe(
       "gemini-5-nova",
+    );
+  });
+
+  it("refuses a model the gateway doesn't serve with 400, and one it can't check with 503", async () => {
+    const served = vi.fn(async () =>
+      jsonResponse({
+        models: [{ publicId: "gpt-6-luna" }, { publicId: "gpt-6-3-sol" }],
+      }),
+    );
+    const options = {
+      baseUrl: TEST_BASE_URL,
+      fetchImpl: served as unknown as typeof fetch,
+    };
+    await expect(
+      assertBuilderModelsSelectable(["gpt-6-3-sol", "auto"], options),
+    ).resolves.toBeUndefined();
+    await expect(
+      assertBuilderModelsSelectable(["typo-model"], options),
+    ).rejects.toMatchObject({
+      statusCode: 400,
+      message:
+        "Builder.io doesn't offer typo-model. Choose one of: gpt-6-luna, gpt-6-3-sol.",
+    });
+
+    __resetBuilderGatewayModelsCache();
+    const unreachable = {
+      baseUrl: TEST_BASE_URL,
+      fetchImpl: (async () => {
+        throw new Error("offline");
+      }) as unknown as typeof fetch,
+    };
+    const refusal = assertBuilderModelsSelectable(
+      ["gemini-5-nova"],
+      unreachable,
+    );
+    await expect(refusal).rejects.toBeInstanceOf(
+      BuilderModelNotSelectableError,
+    );
+    await expect(refusal).rejects.toMatchObject({
+      statusCode: 503,
+      message:
+        "Builder.io's model list can't be read right now, so gemini-5-nova can't be checked. Try again in a minute.",
+    });
+    await expect(
+      assertBuilderModelsSelectable(
+        [BUILDER_MODEL_CONFIG.defaultModel],
+        unreachable,
+      ),
+    ).resolves.toBeUndefined();
+  });
+
+  it("keeps a model the real Builder entry's list lacks, and still upgrades a retired one", () => {
+    registerBuiltinEngines();
+    const builderEntry = getAgentEngineEntry("builder");
+    if (!builderEntry) throw new Error("builder engine is not registered");
+
+    expect(builderEntry.supportedModels).not.toContain("gemini-5-nova");
+    expect(normalizeModelForEngine(builderEntry, "gemini-5-nova")).toBe(
+      "gemini-5-nova",
+    );
+    expect(normalizeModelForEngine(builderEntry, "claude-sonnet-5")).toBe(
+      "claude-sonnet-5-5",
     );
   });
 });
