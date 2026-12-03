@@ -6,6 +6,7 @@ import {
   type ContentDatabaseSource,
   type ContentDatabaseSourceChangeSet,
 } from "../shared/api";
+import { BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS } from "./_builder-article-autosave-rules";
 import type { BuilderCmsEntryLiveState } from "./_builder-cms-read-client";
 import {
   BUILDER_CMS_BODY_BLOCK_COUNT_KEY,
@@ -3540,14 +3541,51 @@ describe("automatic Builder article saves", () => {
     );
   });
 
-  it("waits while Builder's editor reports changes Content didn't make", async () => {
+  it("waits while Builder's editor is saving changes Content hasn't read", async () => {
     const { deps, result } = runAutomatic({
-      readLiveEntry: { ...liveDraft, hasAutosaves: true },
+      readLiveEntry: {
+        ...liveDraft,
+        hasAutosaves: true,
+        lastUpdated: Date.parse(NOW) - 30_000,
+      },
     });
     await expect(result).rejects.toMatchObject({
       errorCode: "builder_autosave_editor_changes",
     });
     expect(deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("saves once Builder's editor has been quiet, still checking each field", async () => {
+    const { deps, result } = runAutomatic({
+      readLiveEntry: {
+        ...liveDraft,
+        hasAutosaves: true,
+        lastUpdated: Date.parse(NOW) - BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+      },
+    });
+    await expect(result).resolves.toMatchObject(RESPONSE);
+    expect(deps.executeWrite).toHaveBeenCalledTimes(1);
+
+    const renamed = runAutomatic({
+      readLiveEntry: {
+        ...liveDraft,
+        hasAutosaves: true,
+        lastUpdated: Date.parse(NOW) - BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+        values: { "data.title": "Renamed in Builder" },
+      },
+    });
+    await expect(renamed.result).rejects.toMatchObject({
+      errorCode: "builder_entry_changed_since_review",
+    });
+    expect(renamed.deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("saves a draft Builder still marks with editor changes once Content has read them", async () => {
+    const { deps, result } = runAutomatic({
+      readLiveEntry: { ...liveDraft, hasAutosaves: true },
+    });
+    await expect(result).resolves.toMatchObject(RESPONSE);
+    expect(deps.executeWrite).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the reviewed save's timestamp and field checks", async () => {

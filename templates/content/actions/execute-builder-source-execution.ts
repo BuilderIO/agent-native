@@ -2384,7 +2384,12 @@ export async function executeBuilderSourceExecutionWithDeps(
         changeSet,
       )?.sourceValues;
       const automaticStop = options.automatic
-        ? builderArticleAutosaveLiveStop({ liveState, baselineValues })
+        ? builderArticleAutosaveLiveStop({
+            liveState,
+            baselineValues,
+            baselineLastUpdated,
+            now,
+          })
         : null;
       if (automaticStop) {
         await releaseClaim({

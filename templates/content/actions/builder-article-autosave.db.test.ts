@@ -13,6 +13,7 @@ import {
   type ExecuteBuilderSourceExecutionRequest,
 } from "../shared/api";
 import { builderBlocksHash } from "../shared/builder-mdx";
+import { BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS } from "./_builder-article-autosave-rules";
 import type { BuilderCmsEntryLiveState } from "./_builder-cms-read-client";
 import { normalizeBuilderCmsApiEntry } from "./_builder-cms-source-adapter";
 import type { BuilderCmsWriteResult } from "./_builder-cms-write-client";
@@ -936,7 +937,50 @@ describe("Builder article autosave", () => {
     ).rejects.toThrow(/published in Builder/);
   });
 
-  it("waits while Builder's editor holds changes Content didn't make", async () => {
+  it("waits while Builder's editor is saving the draft, then saves once it goes quiet", async () => {
+    const ids = await seedArticle();
+    const { deps, executeWrite, readLiveEntry } = harness({
+      entryId: ids.entryId,
+      live: {
+        ...liveDraft(ids.entryId),
+        hasAutosaves: true,
+        lastUpdated: Date.now() - 30_000,
+      },
+    });
+    const run = () =>
+      asOwner(() =>
+        autosave.runBuilderArticleAutosaveWithDeps(
+          { documentId: ids.rowDocumentId },
+          deps,
+        ),
+      );
+
+    const waiting = await run();
+
+    expect(executeWrite).not.toHaveBeenCalled();
+    expect(waiting.autosave).toMatchObject({
+      enabled: true,
+      state: "waiting",
+      reason: "builder_editor_changes",
+    });
+
+    readLiveEntry.mockResolvedValue({
+      ...liveDraft(ids.entryId),
+      hasAutosaves: true,
+      lastUpdated: Date.now() - BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+    });
+    await age(ids.sourceId);
+    const saved = await run();
+
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    expect(saved.autosave).toMatchObject({
+      enabled: true,
+      state: "saved",
+      reason: null,
+    });
+  });
+
+  it("saves a draft Builder still marks with editor changes once Content has read them", async () => {
     const ids = await seedArticle();
     const { deps, executeWrite } = harness({
       entryId: ids.entryId,
@@ -950,12 +994,8 @@ describe("Builder article autosave", () => {
       ),
     );
 
-    expect(executeWrite).not.toHaveBeenCalled();
-    expect(status.autosave).toMatchObject({
-      enabled: true,
-      state: "waiting",
-      reason: "builder_editor_changes",
-    });
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    expect(status.autosave).toMatchObject({ state: "saved", reason: null });
   });
 
   it("keeps a good save through the switch, and clears a stop", async () => {
