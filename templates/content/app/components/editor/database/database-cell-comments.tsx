@@ -154,7 +154,7 @@ export function DatabaseCellComments({
     }
     // Switching an open card to a new comment remounts only the card, so
     // the composer takes focus once the clicked button lets go of it.
-    if (card && mode === "start") opener.blur();
+    if (card && mode === "start") layer?.focus({ preventScroll: true });
     openerRef.current = opener;
     skipFocusReturnRef.current = false;
     setCard({ mode, key: ++cardKeyRef.current });
@@ -261,14 +261,14 @@ export function DatabaseCellComments({
           collisionPadding={12}
           collisionBoundary={cardContainer ?? []}
           className="database-cell-comment-card"
+          aria-label={t("comments.commentTitle")}
           data-database-cell-comment-card={card?.mode}
           data-overflowing={overflowing ? "" : undefined}
           onOpenAutoFocus={(event) => {
             if (card?.mode !== "start") return;
-            // The composer takes focus once it mounts, but only from the page.
             event.preventDefault();
-            if (globalThis.document.activeElement instanceof HTMLElement) {
-              globalThis.document.activeElement.blur();
+            if (event.target instanceof HTMLElement) {
+              event.target.focus({ preventScroll: true });
             }
           }}
           onCloseAutoFocus={(event) => {
@@ -313,6 +313,7 @@ export function DatabaseCellComments({
                 currentUserEmail={session?.email ?? undefined}
                 currentUserOrgId={session?.orgId ?? undefined}
                 keepOpenRef={keepOpenRef}
+                wrapper={layer}
                 onClose={close}
                 onSettled={settle}
                 onOpenRow={(threadId) => {
@@ -340,6 +341,7 @@ function DatabaseCellCommentCard({
   currentUserEmail,
   currentUserOrgId,
   keepOpenRef,
+  wrapper,
   onClose,
   onSettled,
   onOpenRow,
@@ -352,6 +354,7 @@ function DatabaseCellCommentCard({
   currentUserEmail?: string;
   currentUserOrgId?: string;
   keepOpenRef: MutableRefObject<boolean>;
+  wrapper: HTMLDivElement | null;
   onClose: () => void;
   onSettled: () => void;
   onOpenRow: (threadId: string) => void;
@@ -491,9 +494,16 @@ function DatabaseCellCommentCard({
       onPendingChange={changePendingComment}
       onPendingDone={(id, threadId) => {
         if (!completePendingComment(id)) return;
-        if (threadId) setPostedThreadId(threadId);
-        else onClose();
+        if (!threadId) {
+          onClose();
+          return;
+        }
+        if (wrapper?.contains(document.activeElement)) {
+          wrapper.focus({ preventScroll: true });
+        }
+        setPostedThreadId(threadId);
       }}
+      pendingFocusHolder={wrapper}
       currentUserEmail={currentUserEmail}
       currentUserOrgId={currentUserOrgId}
       canComment={canComment}

@@ -1331,6 +1331,8 @@ const editor = {
     orgLinkCanView: "आपके संगठन का कोई भी व्यक्ति जिसके पास लिंक है, देख सकता है",
     pin: "पिन करें",
     unpin: "अनपिन करें",
+    fullWidth: "पूरी चौड़ाई",
+    fullWidthUpdateFailed: "पेज की चौड़ाई बदली नहीं जा सकी।",
     printDialogOpened: "प्रिंट संवाद खोला गया",
     printDialogOpenedDescription:
       "निर्यात समाप्त करने के लिए पीडीएफ के रूप में सहेजें चुनें।",

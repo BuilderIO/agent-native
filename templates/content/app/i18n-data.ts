@@ -1332,6 +1332,8 @@ const editorToolbarMessages = {
   pageBreadcrumb: "Page breadcrumb",
   pin: "Pin",
   unpin: "Unpin",
+  fullWidth: "Full width",
+  fullWidthUpdateFailed: "Couldn't change the page width.",
   printDialogOpened: "Print dialog opened",
   printDialogOpenedDescription: "Choose Save as PDF to finish the export.",
   pulledFromNotion: "Pulled from Notion.",

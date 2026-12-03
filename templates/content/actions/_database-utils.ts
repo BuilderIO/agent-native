@@ -277,6 +277,7 @@ type DocumentListRow = Omit<
   | "updatedBy"
   | "creationRequestDigest"
   | "creationCreativeContext"
+  | "fullWidth"
 >;
 
 export const contentDatabaseListDocumentSelection = {

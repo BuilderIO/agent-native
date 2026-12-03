@@ -47,6 +47,7 @@ export interface Document {
   agentTextLocked?: boolean;
   /** What agents can do on this page. */
   agentLevel?: AgentLevel;
+  fullWidth?: boolean;
   notionPageId?: string | null;
   notionPageUrl?: string | null;
   visibility?: "private" | "org" | "public";
@@ -933,6 +934,18 @@ export type ContentDatabaseSourceWriteMode =
   | "publish_updates";
 export type BuilderCmsPublicationTransitionIntent = "publish" | "unpublish";
 export const BUILDER_CMS_SAFE_WRITE_MODEL = "agent-native-blog-article-test";
+export const BUILDER_CMS_BLOG_ARTICLE_MODEL = "blog-article";
+export const BUILDER_CMS_WRITABLE_MODELS: readonly string[] = [
+  BUILDER_CMS_SAFE_WRITE_MODEL,
+  BUILDER_CMS_BLOG_ARTICLE_MODEL,
+];
+export const BUILDER_CMS_WRITABLE_MODELS_LABEL =
+  BUILDER_CMS_WRITABLE_MODELS.join(" and ");
+export function isBuilderCmsWritableModel(model: unknown): boolean {
+  return (
+    typeof model === "string" && BUILDER_CMS_WRITABLE_MODELS.includes(model)
+  );
+}
 export type ContentDatabaseSourceChangeDirection = "incoming" | "outbound";
 export type ContentDatabaseSourceChangeState =
   | "proposed"
@@ -1905,6 +1918,7 @@ export interface SetContentDatabaseSourceWriteModeRequest {
   databaseId?: string;
   documentId?: string;
   sourceId?: string;
+  expectedSourceTable?: string;
   liveWritesEnabled?: boolean;
   writeMode?: ContentDatabaseSourceWriteMode;
   allowPublicationTransitions?: boolean;
