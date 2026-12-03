@@ -394,7 +394,7 @@ mod track_upload;
 mod upload_sizing;
 use upload_sizing::{
     avconvert_presets, encode_is_worth_uploading, kept_original_expired, max_long_edge,
-    transcode_dimensions, transcode_scale_filter, transcode_video_rate_kbps,
+    transcode_dimensions, transcode_h264_level, transcode_scale_filter, transcode_video_rate_kbps,
     TRANSCODE_AUDIO_BITRATE_KBPS, TRANSCODE_CRF,
 };
 const AVCONVERT_PATH: &str = "/usr/bin/avconvert";
@@ -11573,7 +11573,7 @@ fn transcode_with_ffmpeg(
         .arg("-profile:v")
         .arg("main")
         .arg("-level:v")
-        .arg("4.0")
+        .arg(transcode_h264_level(dimensions, max_long_edge))
         .arg("-pix_fmt")
         .arg("yuv420p")
         .arg("-maxrate")

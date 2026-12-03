@@ -137,6 +137,26 @@ pub(super) fn transcode_video_rate_kbps(
     picture_kbps.min(fitting_kbps).max(1.0) as u32
 }
 
+/// Largest frame H.264 level 4.0 allows, in 16x16 macroblocks: 1920x1080.
+const H264_LEVEL_4_MAX_MACROBLOCKS: u32 = 8192;
+
+/// The H.264 level the re-encode declares. Level 4.0 holds every picture up
+/// to 1920x1080; a taller 1920-wide one (a 16:10 screen is 1920x1200) needs
+/// 5.0, which holds anything `OWN_STORAGE_MAX_LONG_EDGE` allows at the
+/// re-encode's 30 fps limit. An unknown size is taken as the largest picture
+/// `max_long_edge` allows.
+pub(super) fn transcode_h264_level(
+    dimensions: Option<(u32, u32)>,
+    max_long_edge: u32,
+) -> &'static str {
+    let (width, height) = dimensions.unwrap_or((max_long_edge, max_long_edge));
+    if width.div_ceil(16) * height.div_ceil(16) > H264_LEVEL_4_MAX_MACROBLOCKS {
+        "5.0"
+    } else {
+        "4.0"
+    }
+}
+
 /// Whether a finished re-encode should be uploaded instead of the capture: it
 /// has to be smaller and fit under the upload limit.
 pub(super) fn encode_is_worth_uploading(
@@ -252,6 +272,16 @@ mod tests {
             transcode_video_rate_kbps(None, None, 2048 * MIB, OWN_STORAGE_MAX_LONG_EDGE),
             6636
         );
+    }
+
+    #[test]
+    fn a_picture_taller_than_1080p_declares_h264_level_5() {
+        assert_eq!(transcode_h264_level(Some((1280, 832)), HOSTED_MAX_LONG_EDGE), "4.0");
+        assert_eq!(transcode_h264_level(None, HOSTED_MAX_LONG_EDGE), "4.0");
+        assert_eq!(transcode_h264_level(Some((1920, 1080)), OWN_STORAGE_MAX_LONG_EDGE), "4.0");
+        assert_eq!(transcode_h264_level(Some((1920, 1200)), OWN_STORAGE_MAX_LONG_EDGE), "5.0");
+        assert_eq!(transcode_h264_level(Some((1146, 1438)), OWN_STORAGE_MAX_LONG_EDGE), "4.0");
+        assert_eq!(transcode_h264_level(None, OWN_STORAGE_MAX_LONG_EDGE), "5.0");
     }
 
     #[test]

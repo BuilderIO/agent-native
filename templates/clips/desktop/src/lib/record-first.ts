@@ -19,6 +19,14 @@ export function shouldPollVideoStorageStatus(
   return authenticated && status !== "configured";
 }
 
+export function ownStorageAfterIdentityChange(
+  leftAnAccount: boolean,
+  ownStorageLastProbe: boolean,
+): boolean | null {
+  if (ownStorageLastProbe) return true;
+  return leftAnAccount ? false : null;
+}
+
 /** Storage status never enables local recording when the configured mode is off. */
 export function effectiveLocalRecordingMode(
   mode: LocalRecordingMode,

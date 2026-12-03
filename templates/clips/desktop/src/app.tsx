@@ -214,6 +214,7 @@ import {
   loadRecordFirstFiles,
   RecordFirstFileMissingError,
   recordFirstFilesKey,
+  ownStorageAfterIdentityChange,
   shouldPollVideoStorageStatus,
   stagedIdAfterFailure,
   transferRecordFirstFiles,
@@ -1613,16 +1614,30 @@ export function App({
       console.warn("[clips-tray] could not set the recording size", error);
     });
   }, [recordsForOwnStorage]);
+  const recordingSizeIdentityRef = useRef<{
+    identity: string;
+    signedIn: boolean;
+  } | null>(null);
   useEffect(() => {
     const ownStorageLastProbe = Boolean(
       signedInAs &&
       loadBool(videoStorageConfiguredKey(serverUrl, signedInAs), false),
     );
+    const previous = recordingSizeIdentityRef.current;
+    const leftAnAccount = Boolean(
+      previous?.signedIn && previous.identity !== videoStorageIdentity,
+    );
+    recordingSizeIdentityRef.current = {
+      identity: videoStorageIdentity,
+      signedIn: Boolean(signedInAs),
+    };
     videoStorageIdentityRef.current = videoStorageIdentity;
     hostedClipLimitMsRef.current = null;
     setHostedClipsRemaining(null);
     setVideoStorageProbedIdentity(null);
-    setRecordsForOwnStorage(ownStorageLastProbe ? true : null);
+    setRecordsForOwnStorage(
+      ownStorageAfterIdentityChange(leftAnAccount, ownStorageLastProbe),
+    );
     setVideoStorageStatus(ownStorageLastProbe ? "configured" : "checking");
   }, [videoStorageIdentity, serverUrl, signedInAs]);
 
