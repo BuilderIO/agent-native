@@ -1427,6 +1427,47 @@ describe("workspace provider OAuth", () => {
     });
   });
 
+  it("accepts explicit BigQuery read-only scopes without changing the default", () => {
+    const provider = getWorkspaceConnectionProvider("bigquery");
+    if (!provider) throw new Error("BigQuery OAuth provider is missing");
+    const base = {
+      provider,
+      clientId: "test-client",
+      redirectUri: "https://example.test/_agent-native/google/callback",
+      state: "test-state",
+      challenge: "test-challenge",
+    };
+    const readOnly = [
+      "openid",
+      "email",
+      "profile",
+      "https://www.googleapis.com/auth/bigquery.readonly",
+      "https://www.googleapis.com/auth/cloud-platform.read-only",
+    ];
+    const requested = new URL(
+      buildWorkspaceProviderAuthorizationUrl({
+        ...base,
+        requestedScopes: readOnly,
+      }),
+    );
+    expect(requested.searchParams.get("scope")?.split(" ")).toEqual(
+      expect.arrayContaining(readOnly),
+    );
+    expect(requested.searchParams.get("scope")?.split(" ")).not.toContain(
+      "https://www.googleapis.com/auth/bigquery",
+    );
+    expect(requested.searchParams.get("access_type")).toBe("offline");
+    const defaultRequest = new URL(
+      buildWorkspaceProviderAuthorizationUrl(base),
+    );
+    expect(defaultRequest.searchParams.get("scope")?.split(" ")).toContain(
+      "https://www.googleapis.com/auth/bigquery",
+    );
+    expect(defaultRequest.searchParams.get("scope")?.split(" ")).not.toContain(
+      readOnly[3],
+    );
+  });
+
   it("builds a PKCE-bound Figma authorization request with the catalog scopes", () => {
     const provider = getWorkspaceConnectionProvider("figma")!;
     const url = new URL(

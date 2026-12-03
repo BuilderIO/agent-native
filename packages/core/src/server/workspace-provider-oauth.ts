@@ -911,7 +911,7 @@ export async function handleWorkspaceProviderOAuthCallback(
             tokenScopes(
               tokens,
               mergeWorkspaceOAuthValues(
-                flow.requestedScopes ?? provider.oauth.scopes,
+                flow.requestedScopes ?? defaultAuthorizationScopes(provider),
                 flow.optionalScopes ?? [],
               ),
             ),
@@ -2189,9 +2189,11 @@ function isPersonalProviderOAuth(
 }
 
 function defaultAuthorizationScopes(provider: WorkspaceConnectionProvider) {
-  return provider.id === "slack"
-    ? SLACK_PUBLIC_HISTORY_OAUTH_SCOPES
-    : (provider.oauth?.scopes ?? []);
+  if (provider.id === "slack") return SLACK_PUBLIC_HISTORY_OAUTH_SCOPES;
+  const scopes = provider.oauth?.scopes ?? [];
+  return provider.id === "bigquery"
+    ? (provider.oauth?.requiredScopes ?? scopes)
+    : scopes;
 }
 
 function resolvePersonalGrant(
@@ -2259,7 +2261,8 @@ function resolveGoogleGrant(
   flow: WorkspaceProviderOAuthFlow,
   provider: ReturnType<typeof requiredProvider>,
 ) {
-  const requested = flow.requestedScopes ?? provider.oauth.scopes;
+  const requested =
+    flow.requestedScopes ?? defaultAuthorizationScopes(provider);
   const optional = flow.optionalScopes ?? [];
   if (tokens.scope !== undefined && typeof tokens.scope !== "string") {
     throw new Error("Google returned an invalid OAuth scope.");
