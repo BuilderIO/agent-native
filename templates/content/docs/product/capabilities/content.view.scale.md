@@ -105,11 +105,11 @@ August runs below it includes loading the app. Across three readings:
   machine, against a 1-second budget. A saved filtered and sorted view opened no
   slower than the plain table, so most of that time is the page load, not the query.
 - At 1,000 rows, a sort from the column header took 1 to 2.2 seconds to show its
-  result and a filter 0.3 to 1.8 seconds, against 500 ms. The first paint after the
+  result and a filter 0.5 to 1.8 seconds, against 500 ms. The first paint after the
   click often came over a second later, against 100 ms.
-- "Load more rows" froze the page: for seconds per click on one machine, and for more
-  than the benchmark's 25-second limit on every 1,000-row run on another. At 4,000
-  rows one run never recovered.
+- "Load more rows" froze the page. On one machine a 1,000-row click took 3 to 117
+  seconds and a 4,000-row run never recovered. On another, every run at every size
+  stayed frozen past the benchmark's 25-second limit.
 - Editing a cell showed the new value in about 100 to 300 ms, against 100 ms.
 - Adding a row costs more as a Collection grows: seeding slowed from 31 rows a second
   to 14.5 by the 10,000th row.
