@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   contentDatabaseViewSaveRequest,
   createDatabaseView,
-  databaseViewSetupRevisionAfterWrite,
+  databaseViewSetupRevision,
   defaultDatabaseViewConfig,
   databaseViewConfigWithSavedQueryState,
   rollbackFailedDatabaseViewSave,
@@ -182,39 +182,30 @@ describe("database view save compatibility", () => {
   });
 });
 
-describe("database view save after another write", () => {
-  const revisions = {
-    schemaAfter: "schema-2",
-    configurationAfter: "configuration-2",
-  };
-
-  it("names the revisions a write to the same collection left", () => {
-    const next = databaseViewSetupRevisionAfterWrite(
-      guardedRevision,
-      "qa",
-      revisions,
-    );
-    expect(
-      contentDatabaseViewSaveRequest({
-        data: databaseResponse(),
-        databaseId: "qa",
-        revision: next,
-        idempotencyKey: "intent-1",
-        viewConfig: defaultDatabaseViewConfig(),
-      }),
-    ).toMatchObject({
-      target: guardedRevision.target,
-      expectedSchemaRevision: "schema-2",
-      expectedConfigurationRevision: "configuration-2",
+describe("database view save contract", () => {
+  it("names the revisions of the collection as last read", () => {
+    const response: ContentDatabaseResponse = {
+      ...databaseResponse(),
+      configurationRevision: "configuration-2",
+      mutationContract: {
+        target: {
+          ...guardedRevision.target,
+          authorityScope: { kind: "personal", id: "dev" },
+        },
+        schemaRevision: "schema-2",
+        naturalKeyPropertyId: null,
+        properties: [],
+      },
+    };
+    expect(databaseViewSetupRevision(response)).toEqual({
+      ...guardedRevision,
+      schemaRevision: "schema-2",
+      configurationRevision: "configuration-2",
     });
   });
 
-  it("leaves another collection's contract alone", () => {
-    expect(
-      databaseViewSetupRevisionAfterWrite(guardedRevision, "other", revisions),
-    ).toBe(guardedRevision);
-    expect(databaseViewSetupRevisionAfterWrite(null, "qa", revisions)).toBe(
-      null,
-    );
+  it("has no contract for a collection read without one", () => {
+    expect(databaseViewSetupRevision(databaseResponse())).toBeNull();
+    expect(databaseViewSetupRevision(undefined)).toBeNull();
   });
 });

@@ -566,16 +566,23 @@ export function contentDatabaseViewSaveRequest({
   };
 }
 
-export function databaseViewSetupRevisionAfterWrite(
-  revision: DatabaseViewSetupRevision | null,
-  databaseId: string,
-  revisions: { schemaAfter: string; configurationAfter: string },
+export function databaseViewSetupRevision(
+  data:
+    | Pick<
+        ContentDatabaseResponse,
+        "database" | "mutationContract" | "configurationRevision"
+      >
+    | undefined,
 ): DatabaseViewSetupRevision | null {
-  if (revision?.databaseId !== databaseId) return revision;
+  const mutationContract = data?.mutationContract;
+  if (!data || !mutationContract || !data.configurationRevision) return null;
+  const { authorityScope: _authorityScope, ...target } =
+    mutationContract.target;
   return {
-    ...revision,
-    schemaRevision: revisions.schemaAfter,
-    configurationRevision: revisions.configurationAfter,
+    databaseId: data.database.id,
+    target,
+    schemaRevision: mutationContract.schemaRevision,
+    configurationRevision: data.configurationRevision,
   };
 }
 
@@ -2801,11 +2808,15 @@ function DatabaseTable({
         "receipt" in response &&
         viewPersistenceRef.current.databaseId === expectedDatabaseId
       ) {
-        viewSetupRevisionRef.current = databaseViewSetupRevisionAfterWrite(
-          viewSetupRevisionRef.current,
-          expectedDatabaseId,
-          response.receipt.revisions,
-        );
+        const revision = viewSetupRevisionRef.current;
+        if (revision?.databaseId === expectedDatabaseId) {
+          viewSetupRevisionRef.current = {
+            ...revision,
+            schemaRevision: response.receipt.revisions.schemaAfter,
+            configurationRevision:
+              response.receipt.revisions.configurationAfter,
+          };
+        }
       }
       return contentDatabaseViewSaveValue(response);
     },
@@ -3163,19 +3174,30 @@ function DatabaseTable({
     if (nested && !subItemsParentProperty) {
       setTurningOnSubItems(true);
       try {
-        const created = await configureProperty.mutateAsync({
+        await configureProperty.mutateAsync({
           documentId: document.id,
           name: dbText("subItemsParentColumnName"),
           type: "relation",
           options: { relation: { databaseId, parent: true } },
         });
-        if ("receipt" in created) {
-          viewSetupRevisionRef.current = databaseViewSetupRevisionAfterWrite(
-            viewSetupRevisionRef.current,
-            databaseId,
-            created.receipt.revisions,
-          );
-        }
+        await queryClient.invalidateQueries(
+          contentDatabaseQueryFilter(document.id),
+        );
+        const refreshed = databaseViewSetupRevision(
+          queryClient
+            .getQueriesData<ContentDatabaseResponse>({
+              ...contentDatabaseQueryFilter(document.id),
+              type: "active",
+            })
+            .map(([, value]) => value)
+            .find(
+              (value) =>
+                !!value &&
+                !isContentDatabaseUnavailable(value) &&
+                value.database.id === databaseId,
+            ),
+        );
+        if (refreshed) viewSetupRevisionRef.current = refreshed;
       } catch (err) {
         toast.error(dbText("failedToTurnOnSubItems"), {
           description:
@@ -3712,19 +3734,7 @@ function DatabaseTable({
       reconciled.viewConfig,
     );
     setHydratedDatabaseId(viewSourceDatabase.id);
-    const mutationContract = data?.mutationContract;
-    if (data && mutationContract && data.configurationRevision) {
-      const { authorityScope: _authorityScope, ...target } =
-        mutationContract.target;
-      viewSetupRevisionRef.current = {
-        databaseId: data.database.id,
-        target,
-        schemaRevision: mutationContract.schemaRevision,
-        configurationRevision: data.configurationRevision,
-      };
-    } else {
-      viewSetupRevisionRef.current = null;
-    }
+    viewSetupRevisionRef.current = databaseViewSetupRevision(data);
     if (hydratedViewRef.current === nextKey) return;
     hydratedViewRef.current = nextKey;
     setSavedViewConfig(reconciled.savedViewConfig);
