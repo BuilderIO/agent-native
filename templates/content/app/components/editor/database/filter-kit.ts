@@ -49,7 +49,6 @@ const KIT_FIELD_TYPES: Partial<Record<DocumentPropertyType, FilterFieldType>> =
 export interface ContentFilterChoice {
   id: string;
   name: string;
-  filterValue?: string | undefined;
 }
 
 export interface ContentFilterFieldOptions {
@@ -103,10 +102,9 @@ function kitOptions(choices: readonly ContentFilterChoice[]): FilterOption[] {
   const seen = new Set<string>();
   const options: FilterOption[] = [];
   for (const choice of choices) {
-    const id = choice.filterValue ?? choice.id;
-    if (seen.has(id)) continue;
-    seen.add(id);
-    options.push({ id, label: choice.name });
+    if (seen.has(choice.id)) continue;
+    seen.add(choice.id);
+    options.push({ id: choice.id, label: choice.name });
   }
   return options;
 }

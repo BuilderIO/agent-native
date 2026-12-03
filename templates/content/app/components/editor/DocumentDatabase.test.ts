@@ -727,31 +727,28 @@ describe("database view filtering", () => {
 
     expect(databaseFilterOptionChoices("owner", [ownerProperty], rows)).toEqual(
       [
+        { id: "@me", name: "Me", color: "gray" },
         { id: "alice@example.com", name: "Alice", color: "gray" },
         { id: "Apoorva V", name: "Apoorva V", color: "gray" },
         { id: "Alice Moore", name: "Alice Moore", color: "gray" },
         { id: "Dev", name: "Dev", color: "gray" },
       ],
     );
-    expect(
-      databaseFilterOptionChoices(
-        "owner",
-        [ownerProperty],
+    const ownedByMe = (viewerEmail: string) =>
+      applyDatabaseView(
         rows,
-        "alice@example.com",
-      ),
-    ).toEqual([
-      {
-        id: "__current_user__:alice@example.com",
-        name: "Me",
-        color: "gray",
-        filterValue: "alice@example.com",
-      },
-      { id: "alice@example.com", name: "Alice", color: "gray" },
-      { id: "Apoorva V", name: "Apoorva V", color: "gray" },
-      { id: "Alice Moore", name: "Alice Moore", color: "gray" },
-      { id: "Dev", name: "Dev", color: "gray" },
-    ]);
+        [ownerProperty],
+        "",
+        [{ key: "owner", label: "Owner", operator: "contains", value: "@me" }],
+        [],
+        "and",
+        viewerEmail,
+      ).map((row) => row.document.title);
+    expect([
+      ownedByMe("Alice@Example.com"),
+      ownedByMe("dev@example.com"),
+      ownedByMe(""),
+    ]).toEqual([["Alpha"], [], []]);
     expect(
       databaseFilterOptionPropertyForKey("owner", [ownerProperty])?.definition
         .name,
@@ -1577,6 +1574,29 @@ describe("new database item defaults", () => {
     ).toEqual({
       owner: ["Alice Moore", "apoorva@example.com"],
     });
+  });
+
+  it("assigns a row added in a Me view to whoever adds it", () => {
+    const ownerProperty = property("owner", "Owner", "person");
+    const meFilter = {
+      key: "owner",
+      label: "Owner",
+      operator: "contains" as const,
+      value: JSON.stringify(["@me", "lin@example.com"]),
+    };
+
+    expect([
+      databasePropertyValuesForNewItem(
+        [meFilter],
+        [ownerProperty],
+        "and",
+        "ada@example.com",
+      ),
+      databasePropertyValuesForNewItem([meFilter], [ownerProperty], "and"),
+    ]).toEqual([
+      { owner: ["ada@example.com", "lin@example.com"] },
+      { owner: ["lin@example.com"] },
+    ]);
   });
 
   it("copies checkbox filters into new row property values", () => {

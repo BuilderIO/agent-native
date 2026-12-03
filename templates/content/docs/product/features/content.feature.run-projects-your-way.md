@@ -8,7 +8,7 @@ order: 18
 roadmap_status: "partially_implemented"
 summary: "Use an editable Task and Project system built from ordinary Content rather than a second hidden engine."
 example_workflow: "A product team installs the blessed project Template, captures tasks from the keyboard, assigns owners, links subtasks and dependencies, and uses My Tasks while every task remains an ordinary editable Page."
-works_today: "Pages, Collections, status, select, and person Properties, one-way relations from a Collection to another in the same space (with a searchable picker that can create the linked row), Board, Calendar, and Timeline Views, Comments with mentions and email notifications, bulk edits across a Shift-clicked range of rows, a status-keyed tab freeze, and agent Actions already let teams assemble useful project systems."
+works_today: "Pages, Collections, status, select, and person Properties, a person filter's Me that shows each reader their own rows from one saved View, one-way relations from a Collection to another in the same space (with a searchable picker that can create the linked row), Board, Calendar, and Timeline Views, Comments with mentions and email notifications, bulk edits across a Shift-clicked range of rows, a status-keyed tab freeze, and agent Actions already let teams assemble useful project systems."
 remains: "There is still no blessed project Template, keyboard-first capture, My Tasks across memberships, subtask or blocked-by relationships with cycle protection, project status rollups, activity, or end-to-end Builder dogfooding, and each must stay ordinary Content rather than a separate task engine."
 required_capabilities:
   [

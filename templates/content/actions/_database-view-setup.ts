@@ -29,6 +29,7 @@ import {
   startingContentDatabaseItemLayout,
 } from "../shared/database-item-layout.js";
 import {
+  CONTENT_DATABASE_FILTER_ME,
   contentDatabaseChangedDateFilterValueError,
   contentDatabaseFilterOperatorsForType,
 } from "../shared/database-query.js";
@@ -62,7 +63,11 @@ const filterSchema = z
         `Operators depend on the property's type. For multi_select use ${contentDatabaseFilterOperatorsForType("multi_select").join(", ")}. ` +
           'To exclude several options, use one does_not_equal condition per option and explicitly set filterMode to "and" (patch.filterMode alongside patch.filters for update). does_not_contain applies to text.',
       ),
-    value: z.string(),
+    value: z
+      .string()
+      .describe(
+        `For a person property, "${CONTENT_DATABASE_FILTER_ME}" means whoever reads the view, so one saved view shows each person their own rows; an email means that one person.`,
+      ),
     filterGroupId: z.string().max(200).optional(),
     parentFilterGroupId: z.string().max(200).optional(),
     filterGroupMode: z.enum(["and", "or"]).optional(),
