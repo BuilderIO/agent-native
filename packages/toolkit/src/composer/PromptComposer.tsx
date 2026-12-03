@@ -190,6 +190,11 @@ export interface PromptComposerProps {
    */
   setupCardVisible?: boolean;
   /**
+   * The host already labels an unreadable provider status elsewhere, so this
+   * composer skips its own unavailable notice. Affects nothing else.
+   */
+  hideProviderStatusNotice?: boolean;
+  /**
    * Reports whether the loaded model list offers only connect paths, so a
    * host that owns the setup card can show it before readiness answers.
    */
@@ -845,6 +850,7 @@ function PromptComposerInner({
   submissionScopeKey,
   showMissingApiKeySetup = true,
   setupCardVisible: hostSetupCardVisible,
+  hideProviderStatusNotice = false,
   onModelConnectionRequiredChange,
   sendButtonDisabled,
   submitting,
@@ -1288,6 +1294,7 @@ function PromptComposerInner({
         ) : null}
         {engineState === "unavailable" &&
         !setupCardVisible &&
+        !hideProviderStatusNotice &&
         !engineNoticeDismissed ? (
           <ComposerNotice
             noticeId="provider-status-unavailable"

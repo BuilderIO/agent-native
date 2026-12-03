@@ -100,6 +100,7 @@ interface PromptPopoverProps {
   modelStatusChecksEnabled?: boolean;
   requireAgentEngine?: boolean;
   showMissingApiKeySetup?: boolean;
+  hideProviderStatusNotice?: boolean;
   anchorRef?: React.RefObject<HTMLElement | null>;
   centered?: boolean;
   presentation?: "popover" | "inline";
@@ -141,6 +142,7 @@ export default function PromptPopover({
   modelStatusChecksEnabled,
   requireAgentEngine,
   showMissingApiKeySetup,
+  hideProviderStatusNotice,
   anchorRef,
   centered = false,
   presentation = "popover",
@@ -619,6 +621,7 @@ export default function PromptPopover({
                 modelStatusChecksEnabled={modelStatusChecksEnabled}
                 requireAgentEngine={requireAgentEngine}
                 showMissingApiKeySetup={showMissingApiKeySetup}
+                hideProviderStatusNotice={hideProviderStatusNotice}
                 submissionDisabled={submissionDisabled}
                 maxDocumentAttachmentBytes={MAX_REFERENCE_FILE_BYTES}
                 documentAttachmentLimitLabel="Slides reference files"

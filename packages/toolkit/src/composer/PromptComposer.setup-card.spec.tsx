@@ -35,12 +35,16 @@ async function render({
   configured,
   otherProviderConfigured = false,
   catalogFailed = false,
+  showMissingApiKeySetup,
+  hideProviderStatusNotice,
   onModelConnectionRequiredChange,
 }: {
   readiness: ComposerAgentEngineState;
   configured: boolean;
   otherProviderConfigured?: boolean;
   catalogFailed?: boolean;
+  showMissingApiKeySetup?: boolean;
+  hideProviderStatusNotice?: boolean;
   onModelConnectionRequiredChange?: (required: boolean) => void;
 }) {
   await act(async () => {
@@ -88,6 +92,8 @@ async function render({
           onModelChange={vi.fn()}
           onConnectProvider={vi.fn()}
           modelListLoading={catalogFailed ? false : undefined}
+          showMissingApiKeySetup={showMissingApiKeySetup}
+          hideProviderStatusNotice={hideProviderStatusNotice}
           onModelConnectionRequiredChange={onModelConnectionRequiredChange}
           includeDefaultMentionSearch={false}
           includeDefaultSlashSkills={false}
@@ -123,8 +129,42 @@ describe("PromptComposer with no AI connected", () => {
       "agentChat.setup.providerStatusUnavailable",
     );
     expect(
-      container.querySelector('[data-notice-id="provider-status-unavailable"]'),
+      container.querySelector('[data-notice="provider-status-unavailable"]'),
     ).toBeNull();
+  });
+
+  it("hides only its own unavailable notice when the host labels the status", async () => {
+    const notice = () =>
+      container.querySelector('[data-notice="provider-status-unavailable"]');
+
+    await render({
+      readiness: "unavailable",
+      configured: false,
+      showMissingApiKeySetup: false,
+    });
+    expect(notice()).not.toBeNull();
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
+
+    await render({
+      readiness: "unavailable",
+      configured: false,
+      showMissingApiKeySetup: false,
+      hideProviderStatusNotice: true,
+    });
+    expect(notice()).toBeNull();
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
+  });
+
+  it("keeps the prompt editable before connecting when the host owns the card", async () => {
+    await render({
+      readiness: "missing",
+      configured: false,
+      showMissingApiKeySetup: false,
+      hideProviderStatusNotice: true,
+    });
+
+    expect(card()).toBeNull();
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
   });
 
   it("points a click on the closed prompt at the setup card", async () => {

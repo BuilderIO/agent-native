@@ -2892,6 +2892,9 @@ export default function Index({ active = true }: { active?: boolean }) {
               modelStatusChecksEnabled={agentEngineConfigured}
               requireAgentEngine
               showMissingApiKeySetup={false}
+              hideProviderStatusNotice={
+                agentEngine.state === "unavailable" && agentEngine.setupHint
+              }
               open={showNewDeckPrompt}
               active={isHome}
               onOpenChange={setNewDeckPromptOpen}

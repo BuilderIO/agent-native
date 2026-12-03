@@ -1365,6 +1365,9 @@ export default function Index() {
               modelStatusChecksEnabled
               requireAgentEngine
               showMissingApiKeySetup={false}
+              hideProviderStatusNotice={
+                agentEngine.state === "unavailable" && agentEngine.setupHint
+              }
               title={t("home.newDesignLower")}
               draftScope={`design:new:0:${homeSuggestionDraftScope}`}
               initialText={homePromptInitialText}

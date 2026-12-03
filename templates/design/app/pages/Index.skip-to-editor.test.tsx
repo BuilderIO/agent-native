@@ -865,6 +865,8 @@ describe("Index skip to editor", () => {
       ),
     ).toBe(true);
     expect(mocks.promptProps?.disabled).not.toBe(true);
+    // Confirmed missing keeps the composer's own behavior so people can type.
+    expect(mocks.promptProps?.hideProviderStatusNotice).toBe(false);
     expect(mocks.promptProps).toMatchObject({
       requireAgentEngine: true,
       showMissingApiKeySetup: false,
@@ -965,6 +967,8 @@ describe("Index skip to editor", () => {
     const card = container.querySelector("[data-testid='ai-setup-card']");
     expect(card?.textContent).toContain("Status unavailable");
     expect(card?.textContent).not.toContain("Connect AI");
+    // The host card labels the status, so the composer drops its own notice.
+    expect(mocks.promptProps?.hideProviderStatusNotice).toBe(true);
 
     const checked = vi.fn();
     window.addEventListener("agent-engine:configured-changed", checked);
@@ -987,6 +991,8 @@ describe("Index skip to editor", () => {
     };
     await act(async () => root.render(<Index />));
     expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
+    // No card, so the composer keeps its own unavailable notice.
+    expect(mocks.promptProps?.hideProviderStatusNotice).toBe(false);
   });
 
   it("renders three suggestions while the profile role is still loading", async () => {
