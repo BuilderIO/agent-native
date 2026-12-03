@@ -70,6 +70,7 @@ import {
 } from "@agent-native/core/client/agent-chat";
 import {
   agentEngineStatusUrlForChatApi,
+  isAgentChatAiSetupRequiredError,
   isLocalRuntimeEngine,
   useAgentEngineConfigured,
   type AgentEngineConfiguredState,
@@ -4981,7 +4982,7 @@ const AgentKitAssistantChatBody = forwardRef<
           !(
             (result.reason === "engine-not-configured" &&
               setupCardVisibleRef.current) ||
-            (result.reason === "submission-unavailable" &&
+            (isAgentChatAiSetupRequiredError(setupRejection) &&
               setupStatusCardVisibleRef.current) ||
             (setupRejection !== undefined &&
               isDisplayedConnectionError(setupRejection))
@@ -7130,7 +7131,6 @@ function AgentKitRunFailure({
           window.dispatchEvent(new Event("agent-engine:configured-changed"));
           resumeAfterSetup();
         }}
-        statusUnavailable={surface.readinessUnavailable}
         onRetry={
           retryRequest.hasUnavailableAttachment ? undefined : resumeAfterSetup
         }
@@ -7676,7 +7676,6 @@ function AgentKitRefusedPromptSetup({ threadId }: { threadId: string }) {
         window.dispatchEvent(new Event("agent-engine:configured-changed"));
         resume();
       }}
-      statusUnavailable={surface.readinessUnavailable}
       onRetry={
         refused && !retryRequest.hasUnavailableAttachment ? resume : undefined
       }

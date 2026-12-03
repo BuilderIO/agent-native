@@ -9218,7 +9218,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     );
   });
 
-  it("does not add a generic failure beside the unavailable setup card on implement plan", async () => {
+  it("does not repeat an AI setup refusal beside the unavailable setup card on implement plan", async () => {
     chatMocks.thread.messages = [
       {
         id: "plan-reply",
@@ -9249,6 +9249,42 @@ describe("AgentKitAssistantChat host behavior", () => {
       container.querySelector('[data-testid="builder-setup-card"]'),
     ).not.toBeNull();
     expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
+  });
+
+  it("still reports a generic submission failure beside the unavailable setup card on implement plan", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan" }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: true,
+      state: "unavailable",
+    };
+    const ref = createRef<AssistantChatHandle>();
+    // A busy composer rejects as submission-unavailable with no setup refusal.
+    await mount(baseProps({ composerSubmissionDisabled: true }), ref);
+    expect(chatMocks.setupCardProps).toMatchObject({
+      statusUnavailable: true,
+    });
+
+    await act(async () => {
+      ref.current?.implementPlan();
+    });
+    await flush();
+
+    expect(
+      container.querySelector('[data-testid="builder-setup-card"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('[data-notice="queue-failed"]'),
+    ).not.toBeNull();
   });
 
   it("still reports an unavailable-status rejection when no card carries the status", async () => {
@@ -12119,7 +12155,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
   });
 
-  it("hands the refused-prompt setup card the unavailable status and a retry that stays repeatable", async () => {
+  it("keeps Connect AI on the refused-prompt card and sends each retry through the readiness gate", async () => {
     chatMocks.readiness = {
       canChat: false,
       missing: false,
@@ -12139,23 +12175,24 @@ describe("AgentKitAssistantChat host behavior", () => {
     ];
     await mount(baseProps({}));
 
-    // The shared card owns the localized label, Connect, and the repeatable
-    // retry (see run-recovery.spec); this surface must switch them on.
+    // A server action classified this refusal as AI setup required, so the
+    // card keeps its authoritative title whatever the client's probe says.
     expect(chatMocks.setupCardProps).toMatchObject({
-      statusUnavailable: true,
       onRetry: expect.any(Function),
       onConnected: expect.any(Function),
     });
+    expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
 
-    // Retry resends the refused prompt through the dispatch gate; while the
-    // status stays unreadable the gate refuses it, and a second try still runs.
+    chatMocks.fetchProviderState.mockClear();
     await act(async () => chatMocks.setupCardProps.onRetry());
+    await flush();
+    expect(chatMocks.fetchProviderState).toHaveBeenCalledTimes(1);
     await act(async () => chatMocks.setupCardProps.onRetry());
+    await flush();
+    // The first attempt was refused by the gate and released, so the second
+    // one runs the gate again rather than being swallowed as a duplicate.
+    expect(chatMocks.fetchProviderState).toHaveBeenCalledTimes(2);
     expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
-    expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
-    expect(
-      container.querySelector('[data-testid="builder-setup-card"]'),
-    ).not.toBeNull();
   });
 
   it("does not replay a refused prompt when the thread reopens already connected", async () => {

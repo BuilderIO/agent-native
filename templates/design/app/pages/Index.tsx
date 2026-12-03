@@ -1098,13 +1098,14 @@ export default function Index() {
       try {
         await requireAgentEngineConfiguredForDispatch();
       } catch (error) {
-        if (agentEngine.setupHint) {
-          setSetupCardBouncePulse((pulse) => pulse + 1);
-        } else if (
-          isAgentChatAiSetupRequiredError(error) &&
-          error.state === "unavailable"
-        ) {
-          toast.error(t("agentChat.setup.providerStatusUnavailable"));
+        // The thrown state is the answer to this click; the hook may still
+        // have been unknown when it started.
+        if (isAgentChatAiSetupRequiredError(error)) {
+          if (error.state === "missing") {
+            setSetupCardBouncePulse((pulse) => pulse + 1);
+          } else {
+            toast.error(t("agentChat.setup.providerStatusUnavailable"));
+          }
         }
         return false;
       }
@@ -1124,7 +1125,6 @@ export default function Index() {
     return false;
   }, [
     handleSubmitPrompt,
-    agentEngine.setupHint,
     homeContext.contextItems,
     newDesignMode,
     selectedTemplate,

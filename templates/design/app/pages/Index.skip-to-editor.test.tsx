@@ -689,7 +689,7 @@ describe("Index skip to editor", () => {
       canChat: false,
     };
     mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
-      new Error("AI setup required"),
+      new AgentChatAiSetupRequiredError("missing"),
     );
     await act(async () => root.render(<Index />));
     await act(async () => {
@@ -710,6 +710,42 @@ describe("Index skip to editor", () => {
     expect(mocks.createFromTemplate).not.toHaveBeenCalled();
     expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
     expect(mocks.navigate).not.toHaveBeenCalled();
+  });
+
+  it("bounces the setup card from the thrown missing state when the hook had not resolved", async () => {
+    // The hook was still unknown when the click started.
+    mocks.agentEngine = {
+      state: "unknown",
+      missing: false,
+      setupHint: false,
+      canChat: false,
+    };
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
+      new AgentChatAiSetupRequiredError("missing"),
+    );
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    await act(async () => {
+      await mocks.promptProps?.onSkip();
+    });
+
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(
+      container
+        .querySelector("[data-testid='ai-setup-card']")
+        ?.getAttribute("data-bounce-pulse"),
+    ).toBe("1");
+    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
   });
 
   it("explains an unreadable AI status when skipping with a template and no setup card", async () => {
