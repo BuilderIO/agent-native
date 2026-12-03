@@ -6,6 +6,10 @@ import {
   resetAgentAppModelDefaultSettings,
   writeAgentAppModelDefaultSettings,
 } from "../../agent/app-model-defaults.js";
+import {
+  assertBuilderModelsSelectable,
+  BuilderModelNotSelectableError,
+} from "../../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../../agent/chatgpt-subscription-contract.js";
 import { listChatGPTSubscriptionModels } from "../../agent/engine/chatgpt-subscription-engine.js";
 import {
@@ -150,6 +154,14 @@ async function runSetAppDefault(args: Record<string, string>): Promise<string> {
     acceptsCustomModels,
     preserveCustomModels,
   });
+  if (engine === "builder") {
+    try {
+      await assertBuilderModelsSelectable([normalizedModel]);
+    } catch (error) {
+      if (!(error instanceof BuilderModelNotSelectableError)) throw error;
+      return `Error: ${error.message}`;
+    }
+  }
 
   const canUpdate = await canUpdateAgentAppModelDefaultSettings(
     ctx.userEmail,

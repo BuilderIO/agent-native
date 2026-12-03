@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 
 import { getDbExec } from "../db/client.js";
+import { dbClientGeneration } from "../db/runtime-facts.js";
 import type { SecretScope } from "../secrets/register.js";
 import { readAppSecret } from "../secrets/storage.js";
 import {
@@ -254,6 +255,27 @@ function isMissingWorkspaceResourceTable(error: unknown): boolean {
   );
 }
 
+let workspaceResourceTablesSeenAt: number | undefined;
+
+async function workspaceResourceTablesExist(
+  client: ReturnType<typeof getDbExec>,
+): Promise<boolean> {
+  const generation = dbClientGeneration();
+  if (workspaceResourceTablesSeenAt === generation) return true;
+  const probe = await client.execute({
+    sql: `SELECT to_regclass('workspace_resources') IS NOT NULL
+             AND to_regclass('workspace_resource_grants') IS NOT NULL AS present`,
+    args: [],
+  });
+  const present = probe.rows[0]?.present;
+  if (present === true) {
+    workspaceResourceTablesSeenAt = generation;
+    return true;
+  }
+  if (present === false) return false;
+  throw new Error("The MCP resource table probe returned no answer.");
+}
+
 async function selectWorkspaceMcpResourceRows(options?: {
   workspaceAppId?: string | null;
   userEmail?: string | null;
@@ -267,6 +289,7 @@ async function selectWorkspaceMcpResourceRows(options?: {
   const orgId =
     options?.orgId === undefined ? (getRequestOrgId() ?? null) : options.orgId;
   const client = getDbExec();
+  if (!(await workspaceResourceTablesExist(client))) return [];
   const allRows = await client.execute({
     sql: `
       SELECT
