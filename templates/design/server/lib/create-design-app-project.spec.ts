@@ -37,14 +37,14 @@ const app = {
 describe("sendPendingFirstPrompt", () => {
   it("sends once across concurrent syncs and keeps a failed prompt to retry", async () => {
     mocks.data = writeFusionApp({}, app);
-    mocks.run.mockResolvedValueOnce({ sent: false, error: "Builder is down" });
+    mocks.run.mockResolvedValueOnce({ sent: true, error: "fetch failed" });
 
     const results = await Promise.all([
       sendPendingFirstPrompt("d1", app),
       sendPendingFirstPrompt("d1", app),
     ]);
     expect(mocks.run).toHaveBeenCalledTimes(1);
-    expect(results).toContain("Builder is down");
+    expect(results).toContain("fetch failed");
     expect(readFusionApp(mocks.data)).toMatchObject({
       pendingPrompt: app.pendingPrompt,
       status: "error",
