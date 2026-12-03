@@ -13,7 +13,7 @@ export default defineAction({
     id: z.string().describe("The analysis ID to delete"),
   }),
   http: { method: "DELETE" },
-  mcpTool: false, // Hard deletes stay off MCP.
+  mcpTool: false,
   run: async (args) => {
     const orgId = getRequestOrgId() || null;
     const email = getRequestUserEmail();

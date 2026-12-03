@@ -48,7 +48,7 @@ export default defineAction({
     scope,
     rules: rules.optional(),
   }),
-  mcpTool: false, // Workspace settings stay in the app.
+  mcpTool: false,
   run: async (args, ctx) => {
     const admin = await requireAnalyticsAdminContext(ctx);
     return setWorkspaceFeatureFlag(admin, args, ctx);

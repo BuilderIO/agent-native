@@ -11,7 +11,7 @@ export default defineAction({
   description: "List reusable alert rules over first-party analytics events.",
   schema: z.object({}),
   http: { method: "GET" },
-  mcpTool: false, // Returns webhook URLs unredacted.
+  mcpTool: false,
   run: async () => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

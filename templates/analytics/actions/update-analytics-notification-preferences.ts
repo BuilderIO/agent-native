@@ -28,7 +28,7 @@ export default defineAction({
         args.bellSoundEnabled !== undefined,
       { message: "Pass errorEmailNotifications, bellSoundEnabled, or both." },
     ),
-  mcpTool: false, // Personal notification settings stay in the app.
+  mcpTool: false,
   run: async (args) => {
     const email = getRequestUserEmail();
     if (!email) {

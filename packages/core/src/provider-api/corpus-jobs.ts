@@ -303,7 +303,7 @@ export function createProviderCorpusJobAction(
     schema: ProviderCorpusJobSchema,
     http: false,
     grounding: true,
-    mcpTool: false, // Provider passthrough: waits on core approvals for outside callers.
+    mcpTool: false,
     run: async (args) => runProviderCorpusJobAction(args, options),
   });
 }

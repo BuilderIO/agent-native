@@ -40,7 +40,7 @@ export default defineAction({
     link: linkSchema.nullable().describe("GitHub link, or null to unlink"),
   }),
   http: { method: "POST" },
-  mcpTool: false, // Clears dashboard sync state before checking folder editor access.
+  mcpTool: false,
   run: async ({ folderId, link }) =>
     configureFolderSync(folderId, syncCallerFromRequest(), link),
 });

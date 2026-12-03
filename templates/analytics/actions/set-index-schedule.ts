@@ -48,7 +48,7 @@ export default defineAction({
         'IANA timezone for the cron expression. For example "UTC" or "America/New_York".',
       ),
   }),
-  mcpTool: false, // Workspace settings stay in the app.
+  mcpTool: false,
   run: async ({ enabled, cron, timezone }, ctx) => {
     const admin = await requireAnalyticsAdminContext({
       userEmail: getRequestUserEmail() || ctx?.userEmail,

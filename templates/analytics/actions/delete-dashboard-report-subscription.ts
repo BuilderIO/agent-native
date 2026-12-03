@@ -14,7 +14,7 @@ export default defineAction({
     id: z.string().describe("Subscription ID to delete"),
   }),
   http: { method: "DELETE" },
-  mcpTool: false, // Hard deletes stay off MCP.
+  mcpTool: false,
   run: async (args) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

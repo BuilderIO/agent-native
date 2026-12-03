@@ -20,7 +20,7 @@ export default defineAction({
   description:
     "Set the GitHub repository that holds the organization's dbt project. The source index is built from it. Requires an organization owner or admin. The owner and repo are validated as GitHub names. Saving replaces the previous repository but does not rebuild the index; run build-data-index to index it.",
   schema: dbtRepositorySettingSchema,
-  mcpTool: false, // Credentials and keys stay in the app.
+  mcpTool: false,
   run: async ({ owner, repo }, ctx) => {
     const admin = await requireAnalyticsAdminContext({
       userEmail: getRequestUserEmail() || ctx?.userEmail,

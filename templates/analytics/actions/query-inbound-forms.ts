@@ -9,7 +9,7 @@ export default defineAction({
   schema: z.object({}),
   http: false,
   grounding: true,
-  mcpTool: false, // Provider passthrough: waits on core approvals for outside callers.
+  mcpTool: false,
   run: async () => {
     const sql = `
 SELECT

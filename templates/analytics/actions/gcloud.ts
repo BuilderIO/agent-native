@@ -55,7 +55,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   grounding: true,
-  mcpTool: false, // Provider passthrough: waits on core approvals for outside callers.
+  mcpTool: false,
   run: async (args) => {
     const credentials = await requireActionCredentials(
       ["BIGQUERY_PROJECT_ID", "GOOGLE_APPLICATION_CREDENTIALS_JSON"],

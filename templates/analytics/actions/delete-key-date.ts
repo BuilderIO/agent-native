@@ -17,6 +17,6 @@ export default defineAction({
   schema: z.object({
     id: z.string().min(1).describe("Id of the key date to delete"),
   }),
-  mcpTool: false, // Hard deletes stay off MCP.
+  mcpTool: false,
   run: async ({ id }) => deleteKeyDate(requireKeyDateScope(), id),
 });

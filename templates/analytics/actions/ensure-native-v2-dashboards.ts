@@ -214,7 +214,7 @@ export default defineAction({
       height: 680,
     }),
   },
-  mcpTool: false, // Maintenance tooling.
+  mcpTool: false,
   run: async (args, ctx) => {
     const userEmail = ctx?.userEmail ?? getRequestUserEmail();
     const orgId = ctx?.orgId ?? getRequestOrgId() ?? null;

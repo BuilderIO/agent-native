@@ -13,7 +13,7 @@ export default defineAction({
   schema: z.object({
     id: z.string().min(1).describe("Connection id to remove."),
   }),
-  mcpTool: false, // Credentials and keys stay in the app.
+  mcpTool: false,
   run: async ({ id }, ctx) => {
     const admin = await requireDbAdminContextFromRequest(ctx);
     return deleteDbAdminConnection(admin, id);

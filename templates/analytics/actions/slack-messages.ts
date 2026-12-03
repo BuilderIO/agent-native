@@ -78,7 +78,7 @@ export default defineAction({
   }),
   readOnly: true,
   grounding: true,
-  mcpTool: false, // Provider passthrough: waits on core approvals for outside callers.
+  mcpTool: false,
   run: async (args) => {
     const workspace = parseWorkspace(args.workspace);
     const key =

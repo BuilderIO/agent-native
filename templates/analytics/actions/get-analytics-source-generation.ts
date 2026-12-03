@@ -63,7 +63,7 @@ export default defineAction({
   ]),
   http: { method: "GET" },
   readOnly: true,
-  mcpTool: false, // Workspace settings stay in the app.
+  mcpTool: false,
   run: async (args, context) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) {

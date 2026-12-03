@@ -31,7 +31,7 @@ export default defineAction({
       .describe("Optional error type/name, e.g. TypeError. Defaults to Error."),
   }),
   http: { method: "POST" },
-  mcpTool: false, // Maintenance tooling.
+  mcpTool: false,
   run: async (args) => {
     return captureTestError(resolveScope(), args);
   },

@@ -11,7 +11,7 @@ export default defineAction({
     "List admin-only connected agent-native app databases available in Analytics DB admin. Requires the caller to be an owner or admin of the active organization.",
   schema: z.object({}),
   http: { method: "GET" },
-  mcpTool: false, // Credentials and keys stay in the app.
+  mcpTool: false,
   run: async (_args, ctx) => {
     const admin = await requireDbAdminContextFromRequest(ctx);
     return listDbAdminConnections(admin);

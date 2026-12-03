@@ -134,7 +134,7 @@ export default defineAction({
       .optional()
       .describe("Optional link to external source of truth (e.g. Notion page)"),
   }),
-  mcpTool: false, // Data dictionary writes stay in the app.
+  mcpTool: false,
   run: async (args) => {
     const orgId = getRequestOrgId() || null;
     const email = getRequestUserEmail();

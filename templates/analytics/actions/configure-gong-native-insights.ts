@@ -16,7 +16,7 @@ export default defineAction({
   http: { method: "POST" },
   needsApproval: true,
   toolCallable: false,
-  mcpTool: false, // Workspace settings stay in the app.
+  mcpTool: false,
   run: async ({ enabled }) => {
     const policy = await writeGongNativeInsightsPolicy(enabled);
     return {

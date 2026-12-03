@@ -10,7 +10,7 @@ export default defineAction({
   schema: z.object({}),
   http: { method: "GET" },
   readOnly: true,
-  mcpTool: false, // Workspace settings stay in the app.
+  mcpTool: false,
   run: async (_args, ctx) =>
     listWorkspaceFeatureFlags(await requireAnalyticsAdminContext(ctx)),
 });

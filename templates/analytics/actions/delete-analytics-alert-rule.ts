@@ -13,7 +13,7 @@ export default defineAction({
     id: z.string().describe("Alert rule ID"),
   }),
   http: { method: "POST" },
-  mcpTool: false, // Hard deletes stay off MCP.
+  mcpTool: false,
   run: async ({ id }) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");
