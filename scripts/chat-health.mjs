@@ -179,7 +179,7 @@ SELECT
   count(*)::int AS tasks,
   count(*) FILTER (WHERE status_state = 'completed')::int AS ok,
   count(*) FILTER (WHERE status_state = 'failed')::int AS failed,
-  count(*) FILTER (WHERE status_state NOT IN ('completed','failed'))::int AS unfinished,
+  count(*) FILTER (WHERE status_state NOT IN ('completed','failed','canceled'))::int AS open,
   coalesce(round(percentile_cont(0.5) WITHIN GROUP (
     ORDER BY (updated_at - created_at) / 1000.0
   ) FILTER (WHERE status_state = 'completed'))::int, 0) AS p50_ok_s,
@@ -361,31 +361,31 @@ if (asJson) {
   if (withA2a.length > 0) {
     console.log(`\nApp-to-app (A2A) tasks received, last ${hours}h\n`);
     console.log(
-      `  ${"app".padEnd(11)}${"tasks".padStart(6)}${"ok".padStart(5)}${"fail".padStart(6)}${"stuck".padStart(6)}${"fail%".padStart(7)}${"p50s".padStart(6)}${"p90s".padStart(6)}${"failAvgs".padStart(9)}  top reasons`,
+      `  ${"app".padEnd(11)}${"tasks".padStart(6)}${"ok".padStart(5)}${"fail".padStart(6)}${"open".padStart(6)}${"fail+open%".padStart(11)}${"p50s".padStart(6)}${"p90s".padStart(6)}${"failAvgs".padStart(9)}  top reasons`,
     );
     for (const r of withA2a.sort(
       (a, b) => b.a2a.failed / b.a2a.tasks - a.a2a.failed / a.a2a.tasks,
     )) {
       const a = r.a2a;
-      const rate = a.tasks > 0 ? (a.failed + a.unfinished) / a.tasks : 0;
+      const rate = a.tasks > 0 ? (a.failed + a.open) / a.tasks : 0;
       const top = a.reasons
         .slice(0, 2)
         .map((x) => `${x.reason.trim()}(${x.tasks})`)
         .join(" | ");
       const mark = rate > A2A_FAIL_BUDGET ? "!" : " ";
       console.log(
-        `${mark} ${r.name.padEnd(11)}${String(a.tasks).padStart(6)}${String(a.ok).padStart(5)}${String(a.failed).padStart(6)}${String(a.unfinished).padStart(6)}${`${(rate * 100).toFixed(0)}%`.padStart(7)}${String(a.p50_ok_s).padStart(6)}${String(a.p90_ok_s).padStart(6)}${String(a.avg_fail_s).padStart(9)}  ${top}`,
+        `${mark} ${r.name.padEnd(11)}${String(a.tasks).padStart(6)}${String(a.ok).padStart(5)}${String(a.failed).padStart(6)}${String(a.open).padStart(6)}${`${(rate * 100).toFixed(0)}%`.padStart(11)}${String(a.p50_ok_s).padStart(6)}${String(a.p90_ok_s).padStart(6)}${String(a.avg_fail_s).padStart(9)}  ${top}`,
       );
     }
     const at = withA2a.reduce(
       (acc, r) => ({
         tasks: acc.tasks + r.a2a.tasks,
-        failed: acc.failed + r.a2a.failed + r.a2a.unfinished,
+        failed: acc.failed + r.a2a.failed + r.a2a.open,
       }),
       { tasks: 0, failed: 0 },
     );
     console.log(
-      `\n  fleet: ${at.failed}/${at.tasks} A2A tasks did not complete (${((at.failed / Math.max(at.tasks, 1)) * 100).toFixed(1)}%)`,
+      `\n  fleet: ${at.failed}/${at.tasks} A2A tasks failed or open, excluding canceled (non-completed rate: ${((at.failed / Math.max(at.tasks, 1)) * 100).toFixed(1)}%)`,
     );
     console.log(
       "  failAvgs is how long a caller waits before being told it failed.",
@@ -433,7 +433,7 @@ if (
     (r) =>
       r.a2a &&
       r.a2a.tasks > 0 &&
-      (r.a2a.failed + r.a2a.unfinished) / r.a2a.tasks > A2A_FAIL_BUDGET,
+      (r.a2a.failed + r.a2a.open) / r.a2a.tasks > A2A_FAIL_BUDGET,
   )
 ) {
   process.exit(1);
