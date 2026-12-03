@@ -30,6 +30,9 @@ Steps and what they time, from the gesture to the frame that shows the result:
   load-more      "Load more rows", five times, until the new rows are drawn
   edit           a row's Effort cell, a new number, Enter, until the cell shows it
 
+A result counts only if it still shows after the settle wait (--settle-ms): a
+table that draws rows and then replaces them with an error fails the run.
+
 Sort, filter, load-more and edit also record feedback: the Event Timing duration
 of the gesture, from input to the next paint.
 
@@ -450,10 +453,12 @@ function pageState(selectors) {
     row
       .querySelector(`[data-table-column="${CSS.escape(column)}"]`)
       ?.textContent.trim() ?? null;
-  const toasts = [
-    ...document.querySelectorAll("[data-sonner-toast], [role='alert']"),
+  const messages = [
+    ...document.querySelectorAll(
+      "[data-sonner-toast], [role='alert'], p.text-destructive",
+    ),
   ]
-    .map((toast) => toast.textContent.trim())
+    .map((message) => message.textContent.trim())
     .filter(Boolean);
   return {
     rowsDrawn: rows.length,
@@ -469,12 +474,21 @@ function pageState(selectors) {
       [...document.querySelectorAll("button")]
         .map((button) => button.textContent.trim())
         .find((text) => text.startsWith("Load more rows")) ?? null,
-    toasts,
+    messages,
     heapBytes: performance.memory?.usedJSHeapSize ?? null,
   };
 }
 
-function waitInPage({ kind, column, topRows, value, rowId, before, timeout }) {
+function waitInPage({
+  kind,
+  column,
+  topRows,
+  value,
+  rowId,
+  before,
+  timeout,
+  once = false,
+}) {
   const cell = (row, key) =>
     row
       .querySelector(`[data-table-column="${CSS.escape(key)}"]`)
@@ -509,6 +523,7 @@ function waitInPage({ kind, column, topRows, value, rowId, before, timeout }) {
     },
   };
   const check = checks[kind];
+  if (once) return { holds: check() };
   const started = performance.now();
   return new Promise((done) => {
     const tick = () => {
@@ -614,13 +629,28 @@ async function waitForFirstRow(page, limitMs = timeoutMs) {
   return null;
 }
 
-async function failureDetail(page) {
+async function failureDetail(
+  page,
+  fallback = `no result within ${timeoutMs} ms`,
+) {
   const state = await page
     .evaluate(pageState, { topRows: 0 })
-    .catch(() => ({ toasts: [] }));
-  return state.toasts.length
-    ? state.toasts.join(" | ").slice(0, 300)
-    : `no result within ${timeoutMs} ms`;
+    .catch(() => ({ messages: [] }));
+  return state.messages.length
+    ? state.messages.join(" | ").slice(0, 300)
+    : fallback;
+}
+
+async function resultGone(page, wait) {
+  await page.waitForTimeout(settleMs);
+  const { holds } = await page.evaluate(waitInPage, {
+    timeout: 0,
+    topRows: TOP_ROWS,
+    ...wait,
+    once: true,
+  });
+  if (holds) return null;
+  return `The result showed, then went away: ${await failureDetail(page, "the page shows no message")}`;
 }
 
 async function mainThreadClock(page) {
@@ -653,6 +683,11 @@ async function openStep(page, clock, url, collection, viewId) {
   const cpu = cpuSpent(cpuBefore, await clock());
   await page.waitForTimeout(settleMs);
   const state = await page.evaluate(pageState, { topRows: 0 });
+  if (state.rowsDrawn === 0) {
+    return {
+      error: `The table drew rows, then none: ${await failureDetail(page, "the page shows no message")}`,
+    };
+  }
   return {
     metrics: { firstRow: Math.round(firstRow), ...withCpu(cpu) },
     rowsDrawn: state.rowsDrawn,
@@ -738,12 +773,18 @@ async function sortStep(page, clock, url, collection) {
   await openHeaderMenu(page, collection.propertyIds.effort);
   await (await clickMenuItem(page, "Sort")).hover();
   const target = await clickMenuItem(page, "High → low");
-  const timed = await timedGesture(page, clock, () => target.click(NO_WAIT), {
+  const wait = {
     kind: "top-equal",
     column: collection.propertyIds.effort,
     value: "8",
-  });
-  return interactionResult(page, timed);
+  };
+  const timed = await timedGesture(
+    page,
+    clock,
+    () => target.click(NO_WAIT),
+    wait,
+  );
+  return interactionResult(page, timed, wait);
 }
 
 async function filterStep(page, clock, url, collection) {
@@ -751,11 +792,17 @@ async function filterStep(page, clock, url, collection) {
   await openHeaderMenu(page, collection.propertyIds.waitingOn);
   await (await clickMenuItem(page, "Filter")).hover();
   const target = await clickMenuItem(page, "Filter not empty");
-  const timed = await timedGesture(page, clock, () => target.click(NO_WAIT), {
+  const wait = {
     kind: "top-not-empty",
     column: collection.propertyIds.waitingOn,
-  });
-  return interactionResult(page, timed);
+  };
+  const timed = await timedGesture(
+    page,
+    clock,
+    () => target.click(NO_WAIT),
+    wait,
+  );
+  return interactionResult(page, timed, wait);
 }
 
 async function loadMoreStep(page, clock, url, collection) {
@@ -831,19 +878,15 @@ async function editStep(page, clock, url, collection, run) {
     throw new HarnessError("The Effort cell opened no input");
   }
   await input.first().fill(next);
+  const wait = { kind: "cell-equal", column: effort, rowId, value: next };
   const timed = await timedGesture(
     page,
     clock,
     () => page.keyboard.press("Enter"),
-    {
-      kind: "cell-equal",
-      column: effort,
-      rowId,
-      value: next,
-    },
+    wait,
   );
   if (!timed.error) {
-    await page.waitForTimeout(settleMs);
+    timed.gone = await resultGone(page, wait);
     const saved = await page.evaluate(gestureSavedAt, timed.gesture.input.at);
     timed.saved =
       saved === null ? null : Math.round(saved - timed.gesture.input.at);
@@ -864,8 +907,10 @@ function gestureSavedAt(inputAt) {
   return save ? save.responseEnd : null;
 }
 
-async function interactionResult(page, timed) {
+async function interactionResult(page, timed, wait) {
   if (timed.error) return { error: timed.error };
+  const gone = wait ? await resultGone(page, wait) : timed.gone;
+  if (gone) return { error: gone };
   const state = await page.evaluate(pageState, { topRows: 0 });
   return {
     metrics: {
