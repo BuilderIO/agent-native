@@ -4712,6 +4712,11 @@ export function VisualEditor({
     content: string;
     markdown: string;
   } | null>(null);
+  const lastLocalFileContentRef = useRef(content);
+  if (lastLocalFileContentRef.current !== content) {
+    lastLocalFileContentRef.current = content;
+    lastLocalFileEmissionRef.current = null;
+  }
   const markUserEditIntent = useCallback(() => {
     lastUserEditIntentAtRef.current = Date.now();
     hasUserEditIntentRef.current = true;
