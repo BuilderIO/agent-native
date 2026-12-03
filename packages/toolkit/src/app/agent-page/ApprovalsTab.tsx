@@ -10,11 +10,14 @@ import {
   useMutationState,
   useQueryClient,
 } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 
 import { SettingsGroup, SettingsRow } from "../settings/SettingsRow.js";
 
-const SETTING_PATH = "/_agent-native/settings/no-approvals";
+const NO_APPROVALS_KEY = "no-approvals";
+const ASK_BEFORE_ROW_CHANGES_KEY = "ask-before-reversible-writes";
+const ASK_BEFORE_ROW_CHANGES_CAPABILITY =
+  "x-agent-native-ask-before-row-changes";
 const LIST_ACTION = "list-tool-approval-policies";
 const LIST_QUERY_KEY = ["action", LIST_ACTION, {}] as const;
 const SAVE_KEY = ["approvals-save"] as const;
@@ -42,24 +45,128 @@ interface ChoiceSave {
   ask: boolean;
 }
 
-export async function fetchNoApprovals(): Promise<boolean | null> {
-  const response = await fetch(agentNativePath(SETTING_PATH), {
-    credentials: "include",
-  });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error("Could not load the approvals setting.");
-  const body = (await response.json()) as { enabled?: unknown };
-  return typeof body.enabled === "boolean" ? body.enabled : null;
+function settingPath(key: string): string {
+  return agentNativePath(`/_agent-native/settings/${key}`);
 }
 
-export async function saveNoApprovals(enabled: boolean): Promise<void> {
-  const response = await fetch(agentNativePath(SETTING_PATH), {
+export async function fetchEnabledSetting(
+  key: string,
+): Promise<boolean | null> {
+  const response = await fetch(settingPath(key), { credentials: "include" });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Could not load the ${key} setting.`);
+  const body = (await response.json()) as { enabled?: unknown };
+  if (typeof body.enabled !== "boolean") {
+    throw new Error(`The ${key} setting is not a boolean.`);
+  }
+  return body.enabled;
+}
+
+export async function saveEnabledSetting(
+  key: string,
+  enabled: boolean,
+): Promise<void> {
+  const response = await fetch(settingPath(key), {
     method: "PUT",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ enabled }),
   });
-  if (!response.ok) throw new Error("Could not save the approvals setting.");
+  if (!response.ok) throw new Error(`Could not save the ${key} setting.`);
+}
+
+export async function fetchAskBeforeRowChangesAvailable(): Promise<boolean> {
+  const response = await fetch(
+    agentNativePath("/_agent-native/agent-chat/capabilities"),
+    { credentials: "include" },
+  );
+  if (!response.ok) return false;
+  const body = (await response.json()) as Record<string, unknown>;
+  return body[ASK_BEFORE_ROW_CHANGES_CAPABILITY] === true;
+}
+
+function useAskBeforeRowChangesAvailable(): boolean {
+  const [available, setAvailable] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    fetchAskBeforeRowChangesAvailable()
+      .then((value) => live && setAvailable(value))
+      .catch(() => live && setAvailable(false));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  return available;
+}
+
+interface EnabledSetting {
+  enabled: boolean | null;
+  failed: boolean;
+  toggle: (next: boolean) => void;
+}
+
+function useEnabledSetting(key: string): EnabledSetting {
+  const [enabled, setEnabled] = useState<boolean | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    fetchEnabledSetting(key)
+      .then((value) => live && setEnabled(value ?? false))
+      .catch(() => live && setFailed(true));
+    return () => {
+      live = false;
+    };
+  }, [key]);
+
+  const toggle = (next: boolean) => {
+    const previous = enabled;
+    setEnabled(next);
+    setFailed(false);
+    saveEnabledSetting(key, next).catch(() => {
+      setEnabled(previous);
+      setFailed(true);
+    });
+  };
+
+  return { enabled, failed, toggle };
+}
+
+function ApprovalSwitchRow({
+  id,
+  label,
+  description,
+  setting,
+  overridden = false,
+}: {
+  id: string;
+  label: string;
+  description?: ReactNode;
+  setting: EnabledSetting;
+  overridden?: boolean;
+}) {
+  const descriptionId = useId();
+  return (
+    <SettingsRow
+      id={id}
+      label={label}
+      description={
+        description ? <span id={descriptionId}>{description}</span> : null
+      }
+      control={
+        <Switch
+          checked={setting.enabled === true}
+          disabled={(setting.enabled === null && !setting.failed) || overridden}
+          onCheckedChange={setting.toggle}
+          aria-label={label}
+          aria-describedby={description ? descriptionId : undefined}
+          aria-invalid={setting.failed}
+        />
+      }
+    />
+  );
 }
 
 function withChoice(
@@ -166,6 +273,8 @@ export function ApprovalsTab() {
     { uiOnly: true },
   );
   const [failedTool, setFailedTool] = useState<string | null>(null);
+  const askBeforeRowChanges = useEnabledSetting(ASK_BEFORE_ROW_CHANGES_KEY);
+  const rowChangesAvailable = useAskBeforeRowChangesAvailable();
 
   const showSaving = async (
     apply: (current: ApprovalActionList) => ApprovalActionList,
@@ -183,7 +292,7 @@ export function ApprovalsTab() {
 
   const noApprovalsSave = useMutation({
     mutationKey: NO_APPROVALS_SAVE_KEY,
-    mutationFn: saveNoApprovals,
+    mutationFn: (next: boolean) => saveEnabledSetting(NO_APPROVALS_KEY, next),
     onMutate: async (next: boolean) => {
       const previous =
         queryClient.getQueryData<ApprovalActionList>(
@@ -240,6 +349,10 @@ export function ApprovalsTab() {
   );
 
   const noApprovalsOn = list.data?.noApprovals ?? false;
+  const showRowChanges =
+    rowChangesAvailable ||
+    askBeforeRowChanges.enabled === true ||
+    askBeforeRowChanges.failed;
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
@@ -268,6 +381,26 @@ export function ApprovalsTab() {
             />
           }
         />
+        {showRowChanges ? (
+          <ApprovalSwitchRow
+            id="ask-before-row-changes"
+            label={t("agentChat.approvalsTab.askBeforeRowChanges")}
+            description={
+              <>
+                <span className="block">
+                  {t("agentChat.approvalsTab.askBeforeRowChangesDescription")}
+                </span>
+                {noApprovalsOn ? (
+                  <span className="block">
+                    {t("agentChat.approvalsTab.askBeforeRowChangesOverridden")}
+                  </span>
+                ) : null}
+              </>
+            }
+            setting={askBeforeRowChanges}
+            overridden={noApprovalsOn}
+          />
+        ) : null}
       </SettingsGroup>
       <SettingsGroup
         title={t("agentChat.approvals.actionsTitle")}

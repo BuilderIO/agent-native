@@ -1,4 +1,4 @@
-import { defineAction, embedApp } from "@agent-native/core";
+import { defineAction } from "@agent-native/core";
 import { buildDeepLink } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { and, eq, isNull, ne, or, sql } from "drizzle-orm";
@@ -109,16 +109,7 @@ export default defineAction({
     query: z.string().min(1).describe("Search text"),
     limit: z.coerce.number().int().min(1).max(100).default(30),
   }),
-  mcpApp: {
-    compactCatalog: true,
-    resource: embedApp({
-      title: "Clip search",
-      description: "Open the best matching recording in the real Clips player.",
-      iframeTitle: "Agent-Native Clips",
-      openLabel: "Open clip",
-      height: 680,
-    }),
-  },
+  mcpApp: { compactCatalog: true },
   http: { method: "GET" },
   run: async (args, ctx) => {
     const db = getDb();

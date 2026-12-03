@@ -19,6 +19,7 @@ import {
   Markers,
   noiseFailures,
   postAction,
+  READ_RETRIES,
   TabSet,
   typeAtParagraphEnd,
 } from "../helpers";
@@ -115,6 +116,7 @@ async function listSuggestions(
     {
       params: { resourceType: "document", resourceId: documentId },
       headers: ACTION_HEADERS,
+      maxRetries: READ_RETRIES,
     },
   );
   const text = await response.text();
@@ -558,7 +560,11 @@ test.describe(
         const { comments } = await (async () => {
           const response = await page.request.get(
             "/_agent-native/actions/list-comments",
-            { params: { documentId: scene.id }, headers: ACTION_HEADERS },
+            {
+              params: { documentId: scene.id },
+              headers: ACTION_HEADERS,
+              maxRetries: READ_RETRIES,
+            },
           );
           const text = await response.text();
           expect(response.ok(), `list-comments: ${text}`).toBe(true);

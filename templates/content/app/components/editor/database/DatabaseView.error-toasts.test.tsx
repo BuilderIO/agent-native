@@ -665,7 +665,9 @@ describe("DatabaseView UI regressions", () => {
     });
   }
 
-  async function renderWorkspaceFilesView() {
+  async function renderWorkspaceFilesView({
+    layerContainer,
+  }: { layerContainer?: HTMLElement } = {}) {
     const { QueryClientProvider } = await import("@tanstack/react-query");
     act(() => {
       root.render(
@@ -677,6 +679,7 @@ describe("DatabaseView UI regressions", () => {
                 <DatabaseView
                   databaseId="database-3"
                   databaseDocumentId="document-3"
+                  layerContainer={layerContainer}
                 />
               </TooltipProvider>
             </MemoryRouter>
@@ -981,6 +984,32 @@ describe("DatabaseView UI regressions", () => {
     expect(findButtonByText(container, "New")).toBeTruthy();
   });
 
+  it("draws a sorted view's rows the tab already read at once, while it rereads them", async () => {
+    const sorted = createDatabaseView("Sorted", "sorted", {
+      sorts: [{ key: "name", label: "Name", direction: "asc" }],
+    });
+    databaseResponse.database.viewConfig = {
+      activeViewId: sorted.id,
+      views: [sorted],
+      sorts: sorted.sorts,
+      filters: sorted.filters,
+      columnWidths: sorted.columnWidths,
+    };
+    databaseItemsState.settled = true;
+    databaseQueryState.tableQueryAnswered = false;
+    await renderDatabaseView();
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(contentDatabaseQueryMock).toHaveBeenLastCalledWith(
+      "document-1",
+      expect.any(Number),
+      expect.objectContaining({ sorts: sorted.sorts }),
+    );
+    expect(findButtonByText(container, "New")).toBeTruthy();
+  });
+
   it("shows a retryable error instead of rows when the view's rows cannot be read", async () => {
     databaseItemsState.failed = true;
     await renderDatabaseView();
@@ -1093,6 +1122,35 @@ describe("DatabaseView UI regressions", () => {
         '[role="dialog"] [data-database-preview-controls]',
       ),
     ).toBeTruthy();
+  });
+
+  it("opens a row's panel inside the full-screen dialog that shows the view", async () => {
+    createDocumentMutation.mutateAsync.mockResolvedValue({
+      id: "created-document",
+      spaceId: "space-foobar",
+    });
+    const createdItem = workspaceFilesItem("created-document");
+    databaseRefetchMock.mockResolvedValue({
+      data: { ...workspaceFilesResponse, items: [createdItem] },
+      isError: false,
+    });
+    const dialog = window.document.createElement("div");
+    window.document.body.append(dialog);
+    await renderWorkspaceFilesView({ layerContainer: dialog });
+
+    const newButton = findButtonByText(container, "New");
+    await act(async () => {
+      newButton?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+
+    await vi.waitFor(() =>
+      expect(
+        dialog.querySelector(
+          '[role="dialog"] [data-database-preview-controls]',
+        ),
+      ).toBeTruthy(),
+    );
+    dialog.remove();
   });
 
   it("reports a failed collection refresh after the page was created", async () => {

@@ -40,6 +40,7 @@ export default defineAction({
     documentId: z.string().optional().describe("Collection row document ID"),
     title: z.string().optional().describe("Optional title for the duplicate"),
   }),
+  mcpTool: "search",
   run: async ({ itemId, documentId, title }, ctx) => {
     if (!itemId && !documentId) {
       throw new Error("Either itemId or documentId is required.");
@@ -244,6 +245,7 @@ export default defineAction({
         position: nextPosition,
         isFavorite: 0,
         hideFromSearch: lockedRow.document.hideFromSearch,
+        fullWidth: lockedRow.document.fullWidth,
         visibility: lockedRow.document.visibility,
         ...documentCreationAttribution(actor),
         createdAt: now,

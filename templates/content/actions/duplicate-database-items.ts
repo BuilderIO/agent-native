@@ -39,6 +39,7 @@ export default defineAction({
   description:
     "Duplicate multiple page rows in a content collection in one atomic batch. Use this for two or more selected/named rows instead of looping duplicate-database-item.",
   schema: databaseRowBatchSchema,
+  mcpTool: "search",
   run: async (args, ctx) => {
     const db = getDb();
     const { database, rows } = await resolveDatabaseRowsForBatch(args);
@@ -228,6 +229,7 @@ export default defineAction({
           position: duplicate.position,
           isFavorite: 0,
           hideFromSearch: duplicate.row.document.hideFromSearch,
+          fullWidth: duplicate.row.document.fullWidth,
           visibility: duplicate.row.document.visibility,
           ...documentCreationAttribution(currentUserEmail),
           createdAt: now,

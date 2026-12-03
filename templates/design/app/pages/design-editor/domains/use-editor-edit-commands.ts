@@ -134,7 +134,6 @@ export function useEditorEditCommands({
     latestClipboardMutationContentRef,
     clipboardPasteUndoStackRef,
     clipboardPasteRedoStackRef,
-    activeBreakpointWidthStateRef,
     undoManagerRef,
     contentUndoStackRef,
     contentRedoStackRef,
@@ -189,13 +188,11 @@ export function useEditorEditCommands({
     updateLiveScreenSnapshotContent,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScopeRef,
     applyGeometryHistoryContentChangesRef,
     enqueueFrameGeometryDataSave,
     writeFrameGeometrySnapshot,
     handleGeometryCommit,
     activeFile,
-    activeBreakpointUpperBoundPx,
     activeCanvasSourceType,
   } = editorActiveScreenAndGeometry;
   const {
@@ -773,8 +770,6 @@ export function useEditorEditCommands({
         {
           activeFile,
           applyLinkedComponentEdit,
-          activeBreakpointUpperBoundPx,
-          activeBreakpointWidthStateRef,
           applyLocalContentUpdate,
           canEditDesign,
           codeLayerOwnerByNodeIdRef,
@@ -801,7 +796,6 @@ export function useEditorEditCommands({
               ),
               { duration: 4000 },
             ),
-          responsiveEditScopeRef,
           selectedElement,
           selectedLayerIdsState,
           setSelectedElement,
@@ -811,7 +805,6 @@ export function useEditorEditCommands({
     },
     [
       activeFile,
-      activeBreakpointUpperBoundPx,
       applyLinkedComponentEdit,
       applyLocalContentUpdate,
       canEditDesign,
@@ -892,7 +885,6 @@ export function useEditorEditCommands({
       return runNudgeSelection(
         {
           activeFile,
-          activeBreakpointUpperBoundPx,
           applyLinkedComponentEdit,
           applyLocalContentUpdate,
           boardFileId,
@@ -926,7 +918,6 @@ export function useEditorEditCommands({
       );
     },
     [
-      activeBreakpointUpperBoundPx,
       activeCanvasSourceType,
       activeFile,
       applyLinkedComponentEdit,

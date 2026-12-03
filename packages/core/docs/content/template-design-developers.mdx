@@ -98,18 +98,15 @@ Every design-specific operation is a TypeScript file in
 | `hydrate-figma-paste-images`  | Resolve image references from a Figma clipboard paste                                                        |
 | `fill-figma-paste-image`      | Fill a missing pasted Figma image with an uploaded image                                                     |
 
-### Breakpoints and screen states
+### Screen states
 
-| Action                  | What it does                                      |
-| ----------------------- | ------------------------------------------------- |
-| `add-breakpoint`        | Add a responsive breakpoint                       |
-| `remove-breakpoint`     | Remove a responsive breakpoint                    |
-| `set-active-breakpoint` | Set which breakpoint is being edited              |
-| `create-design-state`   | Save a named alternate state, like empty or error |
-| `apply-design-state`    | Apply a saved state                               |
-| `capture-design-state`  | Capture the current state as a named snapshot     |
-| `list-design-states`    | List saved states                                 |
-| `delete-design-state`   | Delete a saved state                              |
+| Action                 | What it does                                      |
+| ---------------------- | ------------------------------------------------- |
+| `create-design-state`  | Save a named alternate state, like empty or error |
+| `apply-design-state`   | Apply a saved state                               |
+| `capture-design-state` | Capture the current state as a named snapshot     |
+| `list-design-states`   | List saved states                                 |
+| `delete-design-state`  | Delete a saved state                              |
 
 ### Components
 
@@ -422,9 +419,10 @@ editing the DOM/code layers inside one rendered file. The layers panel reflects
 that split: screens are top-level frames, with nested DOM/code layers for the
 active screen.
 
-Every screen is one document rendered at different widths, not separate
-copies per breakpoint: a base (widest) frame cascades down, and edits made at
-a narrower active breakpoint persist as width-scoped overrides on top of it.
+Every screen is one document. It adapts to width through its own layout (wrap,
+fill and hug sizing, min and max sizes, auto-fit grid columns), not through
+per-width overrides. Device frames and resized screens preview that one
+document at other widths.
 
 ## Editor extensions
 

@@ -28,8 +28,6 @@ it("uses the projected source and refuses a style commit while source actions ar
   const canApplyContentEdit = vi.fn(() => true);
 
   const args: CommitVisualStylesArgs = {
-    activeBreakpointUpperBoundPx: null,
-    activeBreakpointWidthStateRef: ref<number | undefined>(undefined),
     activeCanvasSourceType: "inline",
     activeCodeLayerProjection: buildCodeLayerProjection(activeContent, {
       source: { kind: "design-file", fileId },
@@ -61,7 +59,6 @@ it("uses the projected source and refuses a style commit while source actions ar
     recordLocalContentHistoryEntry,
     recordPendingVisualStyleEdit: vi.fn(),
     replacePreviewContent: vi.fn(() => "applied" as const),
-    responsiveEditScopeRef: ref("cascade-smaller"),
     selectedElement: null,
     selectedElementRef: { current: null },
     setCollabContent: vi.fn(),

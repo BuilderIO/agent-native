@@ -1000,6 +1000,7 @@ export default defineAction({
   description:
     "Preview or stage one bounded bulk update across selected source-backed Builder CMS rows, including Builder File fields backed by Content Files & media properties. This only stages local reviewable diffs; Builder writeback still goes through the existing review and execution actions.",
   schema: stageBuilderSourceBulkUpdateSchema,
+  mcpTool: "search",
   run: async (
     args: StageBuilderSourceBulkUpdateRequest,
   ): Promise<StageBuilderSourceBulkUpdateResponse> => {

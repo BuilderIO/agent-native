@@ -103,18 +103,15 @@ Toda operação específica do Design é um arquivo TypeScript em `templates/des
 | `hydrate-figma-paste-images`  | Resolve referências de imagem de uma colagem da área de transferência do Figma                                                                                        |
 | `fill-figma-paste-image`      | Preenche uma imagem ausente de uma colagem do Figma com uma imagem enviada                                                                                            |
 
-### Breakpoints e estados de tela
+### Estados de tela
 
-| Action                  | O que faz                                               |
-| ----------------------- | ------------------------------------------------------- |
-| `add-breakpoint`        | Adiciona um breakpoint responsivo                       |
-| `remove-breakpoint`     | Remove um breakpoint responsivo                         |
-| `set-active-breakpoint` | Define qual breakpoint está sendo editado               |
-| `create-design-state`   | Salva um estado alternativo nomeado, como vazio ou erro |
-| `apply-design-state`    | Aplica um estado salvo                                  |
-| `capture-design-state`  | Captura o estado atual como um snapshot nomeado         |
-| `list-design-states`    | Lista os estados salvos                                 |
-| `delete-design-state`   | Exclui um estado salvo                                  |
+| Action                 | O que faz                                               |
+| ---------------------- | ------------------------------------------------------- |
+| `create-design-state`  | Salva um estado alternativo nomeado, como vazio ou erro |
+| `apply-design-state`   | Aplica um estado salvo                                  |
+| `capture-design-state` | Captura o estado atual como um snapshot nomeado         |
+| `list-design-states`   | Lista os estados salvos                                 |
+| `delete-design-state`  | Exclui um estado salvo                                  |
 
 ### Componentes
 
@@ -429,10 +426,11 @@ protótipo e editar as camadas DOM/código dentro de um arquivo renderizado.
 O painel de camadas reflete essa divisão: telas são frames de nível
 superior, com camadas DOM/código aninhadas para a tela ativa.
 
-Cada tela é um único documento renderizado em larguras diferentes, não
-cópias separadas por breakpoint: um frame base (o mais largo) é herdado em
-cascata, e as edições feitas em um breakpoint ativo mais estreito
-persistem como substituições com escopo de largura sobre ele.
+Cada tela é um único documento. Ela se adapta à largura pelo próprio layout
+(quebra de linha, preencher e ajustar ao conteúdo, tamanhos mínimo e máximo,
+colunas de grade automáticas), não por substituições por largura. Frames de
+dispositivo e telas redimensionadas mostram uma prévia desse mesmo documento
+em outras larguras.
 
 ## Extensões do editor
 

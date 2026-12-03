@@ -72,6 +72,7 @@ import {
   type StringReading,
 } from "./embed-redaction.js";
 import { MCP_OAUTH_SCOPES, hasMcpOAuthScope } from "./oauth-token.js";
+import type { McpScriptApprovalRequestState } from "./script-approvals.js";
 import {
   actionUserTurn,
   isMcpTurnGrantAction,
@@ -115,10 +116,12 @@ export interface McpActionConnectionState {
   expiresAt: number;
 }
 
-/** Signed multi-round request state carried by MCP direct action calls. */
+/** Signed multi-round request state carried by MCP direct action calls,
+ *  and by a script's answer to its approval prompt. */
 export type McpActionRequestState =
   | McpActionApprovalState
-  | McpActionConnectionState;
+  | McpActionConnectionState
+  | McpScriptApprovalRequestState;
 
 export function isMcpActionConnectionState(
   state: unknown,
@@ -813,6 +816,12 @@ export interface McpActionCall {
    * ledger names the rows and receipt of these arguments before it runs.
    */
   prepared?: PreparedActionCall;
+  /**
+   * The person approved this exact call in a script's approval prompt, and
+   * the script runtime claimed that approval for this one run. Set only by
+   * the server, never from a client's words.
+   */
+  scriptApproval?: { argumentsHash: string };
 }
 
 type McpActionCallRefusal<Approval, Review> =
@@ -1034,7 +1043,7 @@ export async function runMcpActionCallUnredacted(
     const { approval } = authorization;
     const execution: ActionExecutionOutcome = { refused: false };
     const approvalEvidence =
-      approval?.by === "client"
+      approval?.by === "client" || approval?.by === "script-batch"
         ? { mcpClientAccepted: true as const }
         : approval?.by === "review-page"
           ? {
@@ -1057,10 +1066,12 @@ export async function runMcpActionCallUnredacted(
             : approvalEvidence,
         ),
       );
-      if (approval) await settleApprovedRun(approval.nonce, "completed");
+      if (approval && approval.by !== "script-batch") {
+        await settleApprovedRun(approval.nonce, "completed");
+      }
       return { status: "ran", entry, result, execution };
     } catch (error) {
-      if (approval) {
+      if (approval && approval.by !== "script-batch") {
         const { effect } = invocationEffect(entry, execution, {
           failed: { error },
           retrySafe: actionCallIsRetrySafe(
@@ -1237,6 +1248,8 @@ interface McpCallApproval {
   askedAt?: number | null;
 }
 
+type McpCallApprovalOrBatch = McpCallApproval | { by: "script-batch" };
+
 type McpApprovalRefusal = McpActionCallRefusal<
   Readonly<McpActionApprovalState>,
   Readonly<McpApprovalReview>
@@ -1274,7 +1287,8 @@ async function authorizeApproval(
   args: Record<string, unknown>,
   prepared: PreparedActionCall,
 ): Promise<
-  McpApprovalRefusal | { status: "authorized"; approval?: McpCallApproval }
+  | McpApprovalRefusal
+  | { status: "authorized"; approval?: McpCallApprovalOrBatch }
 > {
   const { name } = call;
   const { identity, approvalCallerKey } = context;
@@ -1332,6 +1346,13 @@ async function authorizeApproval(
     !(await mcpAsks())
   ) {
     return { status: "authorized" };
+  }
+  if (call.scriptApproval !== undefined) {
+    return call.scriptApproval.argumentsHash === prepared.argumentsHash
+      ? { status: "authorized", approval: { by: "script-batch" } }
+      : approvalDenied(
+          `Approval for ${name} is invalid or does not match this exact call.`,
+        );
   }
   const inlineFormApproval = isReversibleWriteInlineApprovalAction(entry);
   const pageApprovalOnly =

@@ -151,6 +151,9 @@ const messages = {
   "observability.summaryExpired":
     "No summary has appeared yet. You can retry, but the agent may still be working.",
   "onboarding.back": "Back",
+  "onboarding.authSocialSignInLabel": "Configure social sign-in on the host",
+  "onboarding.authSocialSignInDescription":
+    "Set GOOGLE_SIGN_IN_CLIENT_ID and GOOGLE_SIGN_IN_CLIENT_SECRET, or GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, for Google sign-in. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET for GitHub sign-in.",
   "onboarding.chooseRole": "Choose your role",
   "onboarding.customizeRole": "Let’s customize this for you.",
   "onboarding.roleQuestion": "What best describes your role?",
@@ -3760,9 +3763,9 @@ const messages = {
   "composer.modelDescription.auto": "Uses the default model",
   "composer.modelDescription.claude-opus-5-5":
     "Most capable Claude model for complex work",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "Most capable GPT model for complex reasoning",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "Most capable Gemini model for complex work",
   "composer.modelDescription.claude-sonnet-5-5":
     "Balanced speed and capability for everyday work",
@@ -3772,7 +3775,7 @@ const messages = {
     "Fastest Claude model for quick tasks",
   "composer.modelDescription.gpt-6-luna":
     "Fast, lower-cost GPT model for everyday tasks",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Fast Gemini model for everyday tasks",
   "composer.modelDescription.gpt-5-4-mini": "Small, low-cost GPT model",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4149,6 +4152,22 @@ const messages = {
   "connectAgent.copiedToast":
     "Prompt copied — paste into Claude, ChatGPT, Codex, or your agent",
   "connectAgent.pillAriaLabel": "Copy prompt to connect this app to your agent",
+  "approvalsTab.askBeforeRowChanges": "Ask before agents change rows",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Agents ask you before they change rows in a collection.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "No approvals is on, so agents don't ask.",
+  "notifications.title": "Notifications",
+  "notifications.markAllRead": "Mark all read",
+  "notifications.empty": "No notifications yet.",
+  "notifications.browserPrompt": "Get a system popup for new notifications.",
+  "notifications.enableBrowser": "Enable",
+  "notifications.dismiss": "Dismiss notification",
+  "notifications.unread_one": "{{count}} unread",
+  "notifications.unread_other": "{{count}} unread",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Warning",
+  "notifications.severity.critical": "Critical",
 } as const;
 
 export default messages;

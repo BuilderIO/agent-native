@@ -50,7 +50,17 @@ import {
 interface Server {
   noApprovals: boolean;
   choices: Record<string, ApprovalActionRow["choice"]>;
+  settings: Record<string, unknown>;
+  capabilities: Record<string, unknown> | null;
+  puts: Array<{ key: string; body: unknown }>;
 }
+
+const ROW_CHANGES_CAPABILITY = "x-agent-native-ask-before-row-changes";
+const ASK_BEFORE = "agentChat.approvalsTab.askBeforeRowChanges";
+const ASK_BEFORE_DESCRIPTION =
+  "agentChat.approvalsTab.askBeforeRowChangesDescription";
+const ASK_BEFORE_OVERRIDDEN =
+  "agentChat.approvalsTab.askBeforeRowChangesOverridden";
 
 const rows: Omit<ApprovalActionRow, "choice">[] = [
   {
@@ -109,6 +119,30 @@ describe("ApprovalsTab", () => {
     })),
   });
 
+  async function serve(
+    input: string | URL | Request,
+    init?: RequestInit,
+  ): Promise<Response> {
+    const path = String(input);
+    if (path.endsWith("/_agent-native/agent-chat/capabilities")) {
+      return server.capabilities === null
+        ? new Response("{}", { status: 500 })
+        : Response.json(server.capabilities);
+    }
+    const key = path.split("/_agent-native/settings/")[1] ?? "";
+    if (init?.method === "PUT") {
+      const body = JSON.parse(String(init.body)) as { enabled: boolean };
+      server.puts.push({ key, body });
+      if (key === "no-approvals") server.noApprovals = body.enabled;
+      else server.settings[key] = body;
+      return Response.json(body);
+    }
+    const value = server.settings[key];
+    return value === undefined
+      ? new Response("{}", { status: 404 })
+      : Response.json(value);
+  }
+
   const row = (toolName: string) =>
     required(
       container.querySelector<HTMLElement>(`#approval-${toolName}`),
@@ -151,18 +185,14 @@ describe("ApprovalsTab", () => {
 
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-    server = { noApprovals: false, choices: { "update-page": "dont-ask" } };
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (_path: string, init?: RequestInit) => {
-        if (init?.method === "PUT") {
-          server.noApprovals = (
-            JSON.parse(String(init.body)) as { enabled: boolean }
-          ).enabled;
-        }
-        return Response.json({ ok: true });
-      }),
-    );
+    server = {
+      noApprovals: false,
+      choices: { "update-page": "dont-ask" },
+      settings: {},
+      capabilities: { [ROW_CHANGES_CAPABILITY]: true },
+      puts: [],
+    };
+    vi.stubGlobal("fetch", vi.fn(serve));
     mocks.queryOptions.length = 0;
     mocks.callAction.mockReset();
     mocks.callAction.mockImplementation(
@@ -329,8 +359,10 @@ describe("ApprovalsTab", () => {
   });
 
   it("puts No approvals back and says so when it can't be saved", async () => {
-    vi.mocked(fetch).mockImplementation(
-      async () => new Response(null, { status: 500 }),
+    vi.mocked(fetch).mockImplementation(async (input, init) =>
+      init?.method === "PUT"
+        ? new Response(null, { status: 500 })
+        : serve(input, init),
     );
     await render();
 
@@ -346,12 +378,9 @@ describe("ApprovalsTab", () => {
 
   it("keeps No approvals held after leaving the page mid-save", async () => {
     const pending = deferred();
-    vi.mocked(fetch).mockImplementation(async (_path, init) => {
-      await pending.promise;
-      server.noApprovals = (
-        JSON.parse(String(init?.body)) as { enabled: boolean }
-      ).enabled;
-      return Response.json({ ok: true });
+    vi.mocked(fetch).mockImplementation(async (input, init) => {
+      if (init?.method === "PUT") await pending.promise;
+      return serve(input, init);
     });
     const client = newClient();
     await render(undefined, client);
@@ -400,5 +429,131 @@ describe("ApprovalsTab", () => {
     );
     await act(async () => retry.click());
     await vi.waitFor(() => row("send-email"));
+  });
+  describe("Ask before row changes", () => {
+    const askBefore = () =>
+      required(
+        container.querySelector<HTMLButtonElement>(
+          `[role="switch"][aria-label="${ASK_BEFORE}"]`,
+        ),
+        "Ask before row changes switch",
+      );
+    const hasAskBefore = () =>
+      container.querySelector(`[role="switch"][aria-label="${ASK_BEFORE}"]`) !==
+      null;
+    const askBeforeDescription = () =>
+      document.getElementById(
+        askBefore().getAttribute("aria-describedby") ?? "",
+      )?.textContent;
+    const loaded = () => {
+      expect(noApprovalsSwitch().disabled).toBe(false);
+      expect(askBefore().disabled).toBe(false);
+    };
+    const settle = () =>
+      act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+
+    it("shows the switch off by default, described and focusable", async () => {
+      await render(loaded);
+
+      expect(askBefore().getAttribute("aria-checked")).toBe("false");
+      expect(askBeforeDescription()).toBe(ASK_BEFORE_DESCRIPTION);
+      expect(container.textContent).not.toContain(ASK_BEFORE_OVERRIDDEN);
+
+      askBefore().focus();
+      expect(document.activeElement).toBe(askBefore());
+    });
+
+    it("saves the switch under its own setting", async () => {
+      await render(loaded);
+
+      await act(async () => askBefore().click());
+      await vi.waitFor(() =>
+        expect(askBefore().getAttribute("aria-checked")).toBe("true"),
+      );
+      expect(server.puts).toEqual([
+        { key: "ask-before-reversible-writes", body: { enabled: true } },
+      ]);
+      expect(noApprovalsSwitch().getAttribute("aria-checked")).toBe("false");
+    });
+
+    it("disables the switch with a note while No approvals is on", async () => {
+      server.noApprovals = true;
+      server.settings["ask-before-reversible-writes"] = { enabled: true };
+      await render(() => {
+        expect(noApprovalsSwitch().disabled).toBe(false);
+        expect(askBefore().getAttribute("aria-checked")).toBe("true");
+      });
+
+      expect(askBefore().disabled).toBe(true);
+      expect(askBeforeDescription()).toBe(
+        `${ASK_BEFORE_DESCRIPTION}${ASK_BEFORE_OVERRIDDEN}`,
+      );
+
+      await act(async () => noApprovalsSwitch().click());
+      await vi.waitFor(() => {
+        expect(noApprovalsSwitch().getAttribute("aria-checked")).toBe("false");
+        expect(askBefore().disabled).toBe(false);
+      });
+      expect(server.puts).toEqual([
+        { key: "no-approvals", body: { enabled: false } },
+      ]);
+      expect(container.textContent).not.toContain(ASK_BEFORE_OVERRIDDEN);
+    });
+
+    it("puts the switch back and marks it invalid when it can't be saved", async () => {
+      vi.mocked(fetch).mockImplementation(async (input, init) =>
+        init?.method === "PUT"
+          ? new Response("{}", { status: 500 })
+          : serve(input, init),
+      );
+      await render(loaded);
+
+      await act(async () => askBefore().click());
+      await vi.waitFor(() =>
+        expect(askBefore().getAttribute("aria-invalid")).toBe("true"),
+      );
+      expect(askBefore().getAttribute("aria-checked")).toBe("false");
+    });
+
+    it("marks a stored value it can't read as invalid instead of showing it as off", async () => {
+      server.settings["ask-before-reversible-writes"] = { enabled: "yes" };
+      await render(() =>
+        expect(askBefore().getAttribute("aria-invalid")).toBe("true"),
+      );
+
+      expect(noApprovalsSwitch().getAttribute("aria-invalid")).not.toBe("true");
+    });
+
+    it("hides the switch in an app whose actions don't use it", async () => {
+      server.capabilities = { "x-agent-native-submission-deadlines": true };
+      await render();
+      await settle();
+
+      expect(hasAskBefore()).toBe(false);
+      expect(container.textContent).not.toContain(ASK_BEFORE_DESCRIPTION);
+    });
+
+    it("hides the switch when the app's capabilities can't be read", async () => {
+      server.capabilities = null;
+      await render();
+      await settle();
+
+      expect(hasAskBefore()).toBe(false);
+    });
+
+    it("still shows the switch while it is on, so it can be turned off", async () => {
+      server.capabilities = { "x-agent-native-submission-deadlines": true };
+      server.settings["ask-before-reversible-writes"] = { enabled: true };
+      await render(() =>
+        expect(askBefore().getAttribute("aria-checked")).toBe("true"),
+      );
+
+      await act(async () => askBefore().click());
+      await vi.waitFor(() =>
+        expect(server.puts).toEqual([
+          { key: "ask-before-reversible-writes", body: { enabled: false } },
+        ]),
+      );
+    });
   });
 });

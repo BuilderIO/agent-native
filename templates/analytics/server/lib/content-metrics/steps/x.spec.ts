@@ -155,6 +155,23 @@ describe("X counting rule", () => {
     ).toBeNull();
   });
 
+  it("doesn't let a builder.io homepage address written out in the text count as a mention", () => {
+    expect(
+      xCountedBy(
+        post("See https://www.builder.io/", [
+          {
+            url: "https://t.co/abc",
+            expandedUrl: "https://www.builder.io/",
+            unwoundUrl: null,
+            displayUrl: "builder.io",
+          },
+        ]),
+        STEVE,
+        RULE,
+      ),
+    ).toBeNull();
+  });
+
   it("counts a quote of an @builderio post or a link to its profile through the link", () => {
     for (const href of [
       "https://x.com/builderio/status/123",
@@ -235,6 +252,56 @@ describe("X counting rule", () => {
   });
 });
 
+describe("X links taken out of the text", () => {
+  const nested = [
+    {
+      url: "https://example.com/a",
+      expandedUrl: "https://example.com/a",
+      unwoundUrl: null,
+      displayUrl: "example.com/a",
+    },
+    {
+      url: "https://example.com/a/Agent-Native",
+      expandedUrl: "https://example.com/a/Agent-Native",
+      unwoundUrl: null,
+      displayUrl: "example.com/a/Agent-Nat…",
+    },
+  ];
+  const text =
+    "See https://example.com/a and https://example.com/a/Agent-Native";
+
+  it("doesn't let a shorter address leave the rest of a longer one behind as a term", () => {
+    expect(xCountedBy(post(text, nested), STEVE, RULE)).toBeNull();
+  });
+
+  it("shows each address as X displays it when one starts another", () => {
+    expect(xPostExcerpt(post(text, nested))).toBe(
+      "See example.com/a and example.com/a/Agent-Nat…",
+    );
+  });
+
+  it("leaves a displayed address alone when it starts with another link's address", () => {
+    expect(
+      xPostExcerpt(
+        post("Go https://x.co/a or https://t.co/zzz", [
+          {
+            url: "https://x.co/a",
+            expandedUrl: "https://x.co/a",
+            unwoundUrl: null,
+            displayUrl: "x.co/a",
+          },
+          {
+            url: "https://t.co/zzz",
+            expandedUrl: "https://x.co/a/VeryLongPath",
+            unwoundUrl: null,
+            displayUrl: "https://x.co/a/VeryLong…",
+          },
+        ]),
+      ),
+    ).toBe("Go x.co/a or https://x.co/a/VeryLong…");
+  });
+});
+
 describe("X post excerpt", () => {
   it("shows link addresses as X displays them and shortens a long post", () => {
     expect(
@@ -249,6 +316,18 @@ describe("X post excerpt", () => {
         ]),
       ),
     ).toBe("Read this builder.io/blog/x");
+    expect(
+      xPostExcerpt(
+        post("Read https://www.builder.io/blog/x", [
+          {
+            url: "https://t.co/abc",
+            expandedUrl: "https://www.builder.io/blog/x",
+            unwoundUrl: null,
+            displayUrl: "builder.io/blog/x",
+          },
+        ]),
+      ),
+    ).toBe("Read builder.io/blog/x");
     const long = xPostExcerpt(post("word ".repeat(60)));
     expect(long).toHaveLength(140);
     expect(long?.endsWith("…")).toBe(true);
@@ -311,7 +390,7 @@ describe("X month-end projection", () => {
     };
     expect(projectXMonthSpend(base)).toBe(1_000_000);
     expect(projectXMonthSpend({ ...base, postsPerDay: 10 })).toBe(
-      1_000_000 + 10 * 10 * 5_000,
+      1_000_000 + 10 * 10 * 150,
     );
     expect(
       projectXMonthSpend({
@@ -323,7 +402,7 @@ describe("X month-end projection", () => {
           },
         ],
       }),
-    ).toBe(1_000_000 + 3 * 5_000);
+    ).toBe(1_000_000 + 3 * 150);
   });
 
   it("counts a 30-day read only when it is asked for and falls inside the month", () => {
@@ -338,7 +417,7 @@ describe("X month-end projection", () => {
       postsPerDay: 0,
       countedPerDay: 0,
     };
-    expect(projectXMonthSpend({ ...base, includeDay30: true })).toBe(5_000);
+    expect(projectXMonthSpend({ ...base, includeDay30: true })).toBe(150);
     expect(projectXMonthSpend({ ...base, includeDay30: false })).toBe(0);
     expect(
       projectXMonthSpend({

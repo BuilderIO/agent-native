@@ -157,6 +157,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "لم يظهر ملخص بعد. يمكنك إعادة المحاولة، لكن قد يكون الوكيل لا يزال يعمل.",
   "onboarding.back": "رجوع",
+  "onboarding.authSocialSignInLabel": "إعداد تسجيل الدخول الاجتماعي على المضيف",
+  "onboarding.authSocialSignInDescription":
+    "عيّن GOOGLE_SIGN_IN_CLIENT_ID وGOOGLE_SIGN_IN_CLIENT_SECRET، أو GOOGLE_CLIENT_ID و GOOGLE_CLIENT_SECRET، لتسجيل الدخول عبر Google. عيّن GITHUB_CLIENT_ID و GITHUB_CLIENT_SECRET لتسجيل الدخول عبر GitHub.",
   "onboarding.chooseRole": "اختر دورك",
   "onboarding.customizeRole": "لنخصص هذه التجربة لك.",
   "onboarding.roleQuestion": "ما الوصف الأفضل لدورك؟",
@@ -3939,8 +3942,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "يستخدم النموذج الافتراضي",
   "composer.modelDescription.claude-opus-5-5":
     "أقوى نموذج Claude للمهام المعقدة",
-  "composer.modelDescription.gpt-6-1-sol": "أقوى نموذج GPT للاستدلال المعقد",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "أقوى نموذج GPT للاستدلال المعقد",
+  "composer.modelDescription.gemini-4-carbon":
     "أقوى نموذج Gemini للمهام المعقدة",
   "composer.modelDescription.claude-sonnet-5-5":
     "توازن بين السرعة والقدرة للعمل اليومي",
@@ -3950,7 +3953,7 @@ const messages: ToolkitAgentChatTranslation = {
     "أسرع نموذج Claude للمهام السريعة",
   "composer.modelDescription.gpt-6-luna":
     "نموذج GPT سريع وأقل تكلفة للمهام اليومية",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "نموذج Gemini سريع للمهام اليومية",
   "composer.modelDescription.gpt-5-4-mini": "نموذج GPT صغير ومنخفض التكلفة",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4320,6 +4323,27 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "تم نسخ المطالبة — الصقها في Claude أو ChatGPT أو Codex أو وكيلك",
   "connectAgent.pillAriaLabel": "نسخ المطالبة لربط هذا التطبيق بوكيلك",
+  "approvalsTab.askBeforeRowChanges": "السؤال قبل أن يغيّر الوكلاء الصفوف",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "يسألك الوكلاء قبل تغيير الصفوف في مجموعة.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "خيار «بدون موافقات» مُشغّل، لذا لا يسأل الوكلاء.",
+  "notifications.title": "الإشعارات",
+  "notifications.markAllRead": "تعليم الكل كمقروء",
+  "notifications.empty": "لا توجد إشعارات بعد.",
+  "notifications.browserPrompt":
+    "احصل على تنبيه من النظام عند وصول إشعارات جديدة.",
+  "notifications.enableBrowser": "تفعيل",
+  "notifications.dismiss": "تجاهل الإشعار",
+  "notifications.unread_zero": "{{count}} غير مقروءة",
+  "notifications.unread_one": "{{count}} إشعار غير مقروء",
+  "notifications.unread_two": "{{count}} إشعاران غير مقروءين",
+  "notifications.unread_few": "{{count}} إشعارات غير مقروءة",
+  "notifications.unread_many": "{{count}} إشعارًا غير مقروء",
+  "notifications.unread_other": "{{count}} إشعار غير مقروء",
+  "notifications.severity.info": "معلومات",
+  "notifications.severity.warning": "تحذير",
+  "notifications.severity.critical": "حرج",
 };
 
 export default messages;
