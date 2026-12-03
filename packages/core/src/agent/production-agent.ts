@@ -13030,6 +13030,10 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     typeof opts.maxContinuations === "number" && opts.maxContinuations > 0
       ? opts.maxContinuations
       : MAIN_CHAT_INTERNAL_CONTINUATION_LIMIT;
+  const gatewayTimeoutAttemptLimit = Math.min(
+    maxContinuations,
+    MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS,
+  );
 
   const historyPrivacyState = opts.historyPrivacyState ?? { private: false };
   const finalGuardKeptDraft: FinalGuardKeptDraft =
@@ -13070,8 +13074,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     let attempt = 0;
     !opts.signal.aborted &&
     attempt < maxContinuations &&
-    consecutiveGatewayTimeoutAttempts <
-      MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS;
+    consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit;
     attempt++
   ) {
     lastAttemptWasUnfinishedContinuation = false;
@@ -13161,10 +13164,6 @@ export async function runAgentLoopWithMainChatInternalContinuations(
 
     lastAttemptWasUnfinishedContinuation = true;
     await clearUnseenDraft(localTurnEvents, opts.send, true);
-    const gatewayTimeoutAttemptLimit = Math.min(
-      maxContinuations,
-      MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS,
-    );
     if (
       continuationReason === "gateway_timeout" &&
       consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit
@@ -13194,8 +13193,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       hasVisibleText: turnHasVisibleText(localTurnEvents),
       hasSuccessfulToolOutput: producedToolOutput,
       reason:
-        consecutiveGatewayTimeoutAttempts >=
-        MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS
+        consecutiveGatewayTimeoutAttempts >= gatewayTimeoutAttemptLimit
           ? "gateway_timeout"
           : "continuation_limit",
     });
