@@ -33,6 +33,9 @@ const NEUTRAL = new Set([
   "liveScreensDistinct",
   "cameraMovedPx",
   "drop.frameCount",
+  "samplerStartPageMs",
+  "pauseMs",
+  "tickIntervalMs",
   "presented.windows",
   "presented.tracedMs",
   "presented.presentedCount",
@@ -52,6 +55,7 @@ type Bench = {
   breakInput?: boolean;
   frameTrace?: boolean;
   startZoomPct?: number | null;
+  urlParams?: string;
   numbersInvalidReasons?: string[];
   failures?: { run: number; action: string; message: string }[];
   osFocusCheck?: string;
@@ -208,6 +212,11 @@ const assertComparable = (base: Bench, change: Bench) => {
   if ((base.startZoomPct ?? null) !== (change.startZoomPct ?? null)) {
     problems.push(
       `starting zoom ${base.startZoomPct ?? "default"} vs ${change.startZoomPct ?? "default"}`,
+    );
+  }
+  if ((base.urlParams ?? "") !== (change.urlParams ?? "")) {
+    problems.push(
+      `url params "${base.urlParams ?? ""}" vs "${change.urlParams ?? ""}"`,
     );
   }
   if (base.screenCount !== change.screenCount) {

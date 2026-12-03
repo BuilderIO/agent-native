@@ -1042,8 +1042,8 @@ async function measureAction(
           const sampled = await sampler(page).stop();
           const opened = traceOpen.pop();
           if (opened) {
-            await opened.window.stopToFile();
             traceWindows.push(opened);
+            await opened.window.stopToFile();
           }
           await osFocus.stop();
           pageFocus = await readFocus(page);
@@ -1122,10 +1122,12 @@ async function measureAction(
       );
       const area = await ctx.clearArea();
       if (!area) fail("no canvas area to aim the wheel at");
-      await page.mouse.move(
-        (area.left + area.right) / 2,
-        (area.top + area.bottom) / 2,
-      );
+      const parkMouse = () =>
+        page.mouse.move(
+          (area.left + area.right) / 2,
+          (area.top + area.bottom) / 2,
+        );
+      await parkMouse();
 
       if (startZoomPct !== null) {
         await alignBoardCorner(ctx);
@@ -1133,6 +1135,7 @@ async function measureAction(
         await alignBoardCorner(ctx);
         await waitForCameraRest(page);
         await waitReady();
+        await parkMouse();
       }
 
       const idleProbeStartedAt = Date.now();
@@ -1147,8 +1150,16 @@ async function measureAction(
     if (action.ownsNavigation) osFocus.start();
     const actionStartedAt = Date.now();
     let outcome: ActionResult;
+    const discardTraces = () => {
+      if (!values["keep-trace"]) {
+        for (const traced of traceWindows) removeTrace(traced.file);
+      }
+    };
     try {
       outcome = await action.run(ctx);
+    } catch (error) {
+      discardTraces();
+      throw error;
     } finally {
       for (const open of traceOpen.splice(0)) await open.window.abort();
     }
@@ -1156,15 +1167,18 @@ async function measureAction(
     timings.actionMs = Date.now() - actionStartedAt;
     if (frameTrace) {
       const stats = [];
-      for (const traced of traceWindows) {
-        stats.push(
-          await analyzeTraceWindow(
-            traced.file,
-            traced.window.pidMark,
-            traced.markPageMs,
-          ),
-        );
-        if (!values["keep-trace"]) removeTrace(traced.file);
+      try {
+        for (const traced of traceWindows) {
+          stats.push(
+            await analyzeTraceWindow(
+              traced.file,
+              traced.window.pidMark,
+              traced.markPageMs,
+            ),
+          );
+        }
+      } finally {
+        discardTraces();
       }
       const samplerStart = extra.samplerStartPageMs;
       const bursts = extra.wheelBurstsMs;

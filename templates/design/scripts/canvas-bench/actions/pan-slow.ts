@@ -140,14 +140,10 @@ const action: CanvasBenchAction = {
     const lastInputAt = performance.now();
     const elapsedMs = lastInputAt - startedAt;
     const lastWheelPageMs = bursts[bursts.length - 1]?.to ?? 0;
-    const settleMs = await measureSettleMs(page, lastInputAt, END_TAIL_MS);
-    const tailLeft = END_TAIL_MS - (performance.now() - lastInputAt);
-    if (tailLeft > 0) await page.waitForTimeout(tailLeft);
-    const [sampled, lateSettle] = await Promise.all([
+    await page.waitForTimeout(END_TAIL_MS);
+    const [sampled, settledMs] = await Promise.all([
       ctx.sampler.stop(),
-      settleMs === null
-        ? measureSettleMs(page, lastInputAt, SETTLE_BUDGET_MS)
-        : null,
+      measureSettleMs(page, lastInputAt, SETTLE_BUDGET_MS),
     ]);
     const firstFrameAt = await page.evaluate(
       () => window.__bench?.firstFrameAt ?? null,
@@ -156,7 +152,6 @@ const action: CanvasBenchAction = {
       ctx.fail(`run ${run}: the sampler recorded no first frame time`);
     }
     const loads = await loadTracker.finish();
-    const settledMs = settleMs ?? lateSettle;
     if (settledMs === null) {
       const visible = await readVisibleScreens(page);
       const unloaded = visible.screens.filter((screen) => !screen.loaded);

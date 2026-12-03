@@ -15,7 +15,7 @@ import {
   type CanvasBenchAction,
 } from "../lib.ts";
 
-const PAN_METHOD = 2;
+const PAN_METHOD = 3;
 
 const MIN_LEG_TRAVEL_FRACTION = 0.8;
 const RETURN_TOLERANCE_FRACTION = 0.1;

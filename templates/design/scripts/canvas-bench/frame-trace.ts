@@ -55,6 +55,7 @@ type TraceEvent = {
   tid?: number;
   ts?: number;
   dur?: number;
+  id?: string;
   id2?: { local?: string; global?: string };
   args?: Record<string, unknown>;
 };
@@ -70,6 +71,8 @@ type WindowStats = {
   tasks: Record<"pageMain" | "screens" | "gpuMain", number[]>;
   screensPids: number[];
   gpuPids: number[];
+  pageMainSeen: boolean;
+  gpuMainSeen: boolean;
 };
 
 export class FrameTraceWindow {
@@ -191,6 +194,7 @@ export async function analyzeTraceWindow(
   const presentedTsByPid = new Map<number, number[]>();
   const stateCounts = new Map<number, Partial<Record<string, number>>>();
   const openReporters = new Map<string, string>();
+  const runTaskThreads = new Set<string>();
   const longTasks: { pid: number; tid: number; ms: number }[] = [];
   let pageRendererPid: number | null = null;
   let markTs: number | null = null;
@@ -220,7 +224,13 @@ export async function analyzeTraceWindow(
       e.pid !== undefined &&
       typeof e.ts === "number"
     ) {
-      const key = `${e.pid}:${e.id2?.local ?? e.id2?.global}`;
+      const id = e.id ?? e.id2?.local ?? e.id2?.global;
+      if (id === undefined) {
+        throw new SanityFailure(
+          `trace ${file}: a PipelineReporter event has no id, so begin and end events cannot be paired`,
+        );
+      }
+      const key = `${e.pid}:${id}`;
       if (e.ph === "b") {
         const reporter = e.args?.frame_reporter as
           | { state?: string }
@@ -245,10 +255,12 @@ export async function analyzeTraceWindow(
       e.ph === "X" &&
       e.pid !== undefined &&
       e.tid !== undefined &&
-      typeof e.dur === "number" &&
-      e.dur >= PRESENTED_LONG_TASK_MS * 1000
+      typeof e.dur === "number"
     ) {
-      longTasks.push({ pid: e.pid, tid: e.tid, ms: e.dur / 1000 });
+      runTaskThreads.add(`${e.pid}:${e.tid}`);
+      if (e.dur >= PRESENTED_LONG_TASK_MS * 1000) {
+        longTasks.push({ pid: e.pid, tid: e.tid, ms: e.dur / 1000 });
+      }
     }
   }
   if (pageRendererPid === null || markTs === null) {
@@ -292,8 +304,14 @@ export async function analyzeTraceWindow(
       tasks.gpuMain.push(task.ms);
     }
   }
+  const threadSeen = (pid: number, thread: string) =>
+    [...runTaskThreads].some(
+      (key) => key.startsWith(`${pid}:`) && threadNames.get(key) === thread,
+    );
   return {
     tracedMs: (maxTs - minTs) / 1000,
+    pageMainSeen: threadSeen(pageRendererPid, "CrRendererMain"),
+    gpuMainSeen: gpuPids.some((pid) => threadSeen(pid, "CrGpuMain")),
     pageRendererPid,
     intervalsMs,
     presentedAtPageMs: presented.map((ts) => (ts - markTs) / 1000 + markPageMs),
@@ -382,7 +400,7 @@ export function mergePresented(
     longTaskThresholdMs: PRESENTED_LONG_TASK_MS,
     longTasks: {
       pageMain: summarizeTasks(
-        true,
+        windows.every((w) => w.pageMainSeen),
         windows.map((w) => w.pageRendererPid),
         windows.map((w) => w.tasks.pageMain),
       ),
@@ -392,7 +410,7 @@ export function mergePresented(
         windows.map((w) => w.tasks.screens),
       ),
       gpuMain: summarizeTasks(
-        true,
+        windows.every((w) => w.gpuMainSeen),
         gpuPids,
         windows.map((w) => w.tasks.gpuMain),
       ),

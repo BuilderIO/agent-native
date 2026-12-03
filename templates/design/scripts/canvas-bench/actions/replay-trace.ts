@@ -4,6 +4,7 @@ import {
   measureSettleMs,
   VIEWPORT,
   readCamera,
+  readVisibleScreens,
   round,
   type ActionContext,
   type CanvasBenchAction,
@@ -15,6 +16,7 @@ import {
 } from "../trace-input.ts";
 
 const PINCH_DELTA = 10;
+const SETTLE_BUDGET_MS = 30_000;
 
 const traceCache = new Map<string, Promise<TraceInput>>();
 
@@ -76,8 +78,7 @@ const action: CanvasBenchAction = {
     };
     let maxBehindMs = 0;
     let elapsedMs = 0;
-    let settleMs: number | null = null;
-    let lastInputSettleSince = 0;
+    let lastInputAt = 0;
     try {
       await ctx.sampler.start();
       const startedAt = performance.now();
@@ -102,23 +103,24 @@ const action: CanvasBenchAction = {
           );
         }
       }
-      elapsedMs = performance.now() - startedAt;
-      const lastInputAt = performance.now();
-      settleMs = await measureSettleMs(page, lastInputAt, GESTURE_END_TAIL_MS);
-      const tailLeft = GESTURE_END_TAIL_MS - (performance.now() - lastInputAt);
-      if (tailLeft > 0) await page.waitForTimeout(tailLeft);
-      lastInputSettleSince = lastInputAt;
+      lastInputAt = performance.now();
+      elapsedMs = lastInputAt - startedAt;
     } finally {
       await setCtrl(false);
       await page.mouse.up().catch(() => {});
     }
-    const [sampled, lateSettleMs] = await Promise.all([
+    const tailLeft = GESTURE_END_TAIL_MS - (performance.now() - lastInputAt);
+    if (tailLeft > 0) await page.waitForTimeout(tailLeft);
+    const [sampled, settleMs] = await Promise.all([
       ctx.sampler.stop(),
-      settleMs === null
-        ? measureSettleMs(page, lastInputSettleSince, 30_000)
-        : null,
+      measureSettleMs(page, lastInputAt, SETTLE_BUDGET_MS),
     ]);
-    settleMs ??= lateSettleMs;
+    if (settleMs === null) {
+      const visible = await readVisibleScreens(page);
+      ctx.fail(
+        `run ${run}: ${visible.loaded}/${visible.visible} visible screens were loaded ${SETTLE_BUDGET_MS}ms after the last input; the replay must end with screens in view`,
+      );
+    }
     const seen = await page.evaluate(() => window.__replayInput);
     if (!seen || seen.wheel + seen.pointerdown + seen.pointermove === 0) {
       ctx.fail(`run ${run}: none of the replayed input reached the page`);
@@ -142,7 +144,7 @@ const action: CanvasBenchAction = {
         eventsReachedPage: seen,
         traceSpanMs: round(input.spanMs),
         replayElapsedMs: round(elapsedMs),
-        settleMs: settleMs === null ? null : round(settleMs),
+        settleMs: round(settleMs),
         maxBehindScheduleMs: round(maxBehindMs),
         cameraBefore,
         cameraAfter,

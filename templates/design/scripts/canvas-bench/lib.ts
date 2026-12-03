@@ -571,7 +571,9 @@ export async function measureSettleMs(
 ): Promise<number | null> {
   while (performance.now() - since < budgetMs) {
     const state = await readVisibleScreens(page);
-    if (state.loaded === state.visible) return performance.now() - since;
+    if (state.visible > 0 && state.loaded === state.visible) {
+      return performance.now() - since;
+    }
     await page.waitForTimeout(50);
   }
   return null;
@@ -629,7 +631,7 @@ const LOAD_BURST_WINDOW_MS = 100;
 
 declare global {
   interface Window {
-    __screenLoads?: { added: number[] };
+    __screenLoads?: { added: number[]; disconnect: () => void };
   }
 }
 
@@ -638,8 +640,7 @@ export type ScreenLoadWindow = { from: number; to: number };
 async function installScreenLoadObserver(page: Page, selector: string) {
   await page.evaluate((sel) => {
     const state = { added: [] as number[] };
-    window.__screenLoads = state;
-    new MutationObserver((records) => {
+    const observer = new MutationObserver((records) => {
       const now = performance.now();
       for (const record of records) {
         record.addedNodes.forEach((node) => {
@@ -649,7 +650,12 @@ async function installScreenLoadObserver(page: Page, selector: string) {
           for (let i = 0; i < hits; i += 1) state.added.push(now);
         });
       }
-    }).observe(document, { childList: true, subtree: true });
+    });
+    observer.observe(document, { childList: true, subtree: true });
+    window.__screenLoads = {
+      added: state.added,
+      disconnect: () => observer.disconnect(),
+    };
   }, selector);
 }
 
@@ -700,9 +706,12 @@ export async function trackScreenLoads(
     async finish() {
       sampler.start = start;
       sampler.stop = stop;
-      const state = await page.evaluate(() => window.__screenLoads);
-      if (!state) ctx.fail("screen load observer vanished from the page");
-      const added = state.added.filter((t) => countInWindows([t], windows));
+      const observed = await page.evaluate(() => {
+        window.__screenLoads?.disconnect();
+        return window.__screenLoads?.added;
+      });
+      if (!observed) ctx.fail("screen load observer vanished from the page");
+      const added = observed.filter((t) => countInWindows([t], windows));
       return {
         added,
         extra: {
