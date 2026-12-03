@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   contentDatabaseViewSaveRequest,
   createDatabaseView,
+  databaseViewSetupRevisionAfterWrite,
   defaultDatabaseViewConfig,
   databaseViewConfigWithSavedQueryState,
   rollbackFailedDatabaseViewSave,
@@ -178,5 +179,42 @@ describe("database view save compatibility", () => {
         viewConfig: defaultDatabaseViewConfig(),
       }),
     ).toThrow("Collection view save context is unavailable");
+  });
+});
+
+describe("database view save after another write", () => {
+  const revisions = {
+    schemaAfter: "schema-2",
+    configurationAfter: "configuration-2",
+  };
+
+  it("names the revisions a write to the same collection left", () => {
+    const next = databaseViewSetupRevisionAfterWrite(
+      guardedRevision,
+      "qa",
+      revisions,
+    );
+    expect(
+      contentDatabaseViewSaveRequest({
+        data: databaseResponse(),
+        databaseId: "qa",
+        revision: next,
+        idempotencyKey: "intent-1",
+        viewConfig: defaultDatabaseViewConfig(),
+      }),
+    ).toMatchObject({
+      target: guardedRevision.target,
+      expectedSchemaRevision: "schema-2",
+      expectedConfigurationRevision: "configuration-2",
+    });
+  });
+
+  it("leaves another collection's contract alone", () => {
+    expect(
+      databaseViewSetupRevisionAfterWrite(guardedRevision, "other", revisions),
+    ).toBe(guardedRevision);
+    expect(databaseViewSetupRevisionAfterWrite(null, "qa", revisions)).toBe(
+      null,
+    );
   });
 });

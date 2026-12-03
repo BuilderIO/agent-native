@@ -566,6 +566,19 @@ export function contentDatabaseViewSaveRequest({
   };
 }
 
+export function databaseViewSetupRevisionAfterWrite(
+  revision: DatabaseViewSetupRevision | null,
+  databaseId: string,
+  revisions: { schemaAfter: string; configurationAfter: string },
+): DatabaseViewSetupRevision | null {
+  if (revision?.databaseId !== databaseId) return revision;
+  return {
+    ...revision,
+    schemaRevision: revisions.schemaAfter,
+    configurationRevision: revisions.configurationAfter,
+  };
+}
+
 function contentDatabaseViewSaveValue(
   response: ContentDatabaseViewSaveResponse,
 ) {
@@ -2788,15 +2801,11 @@ function DatabaseTable({
         "receipt" in response &&
         viewPersistenceRef.current.databaseId === expectedDatabaseId
       ) {
-        const revision = viewSetupRevisionRef.current;
-        if (revision?.databaseId === expectedDatabaseId) {
-          viewSetupRevisionRef.current = {
-            ...revision,
-            schemaRevision: response.receipt.revisions.schemaAfter,
-            configurationRevision:
-              response.receipt.revisions.configurationAfter,
-          };
-        }
+        viewSetupRevisionRef.current = databaseViewSetupRevisionAfterWrite(
+          viewSetupRevisionRef.current,
+          expectedDatabaseId,
+          response.receipt.revisions,
+        );
       }
       return contentDatabaseViewSaveValue(response);
     },
@@ -3154,12 +3163,19 @@ function DatabaseTable({
     if (nested && !subItemsParentProperty) {
       setTurningOnSubItems(true);
       try {
-        await configureProperty.mutateAsync({
+        const created = await configureProperty.mutateAsync({
           documentId: document.id,
           name: dbText("subItemsParentColumnName"),
           type: "relation",
           options: { relation: { databaseId, parent: true } },
         });
+        if ("receipt" in created) {
+          viewSetupRevisionRef.current = databaseViewSetupRevisionAfterWrite(
+            viewSetupRevisionRef.current,
+            databaseId,
+            created.receipt.revisions,
+          );
+        }
       } catch (err) {
         toast.error(dbText("failedToTurnOnSubItems"), {
           description:
