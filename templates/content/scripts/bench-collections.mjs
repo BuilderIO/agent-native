@@ -33,6 +33,12 @@ Steps and what they time, from the gesture to the frame that shows the result:
 Sort, filter, load-more and edit also record feedback: the Event Timing duration
 of the gesture, from input to the next paint.
 
+Every step also records cpu: the page's main-thread CPU time over what it timed
+(Chromium's ThreadTime), from a same-origin page to the first row for opens, and
+from the gesture to the result otherwise. It has no budget. Wall-clock times
+move with whatever else a shared machine runs, and CPU time moves much less, so
+compare mode can see a smaller real change in it.
+
 Budgets come from scripts/bench-collections.budgets.json (--budgets to use
 another file). A single run passes when each budgeted metric's p50 meets its
 budget at every size and no run failed. The last line is the verdict, and the
@@ -617,16 +623,38 @@ async function failureDetail(page) {
     : `no result within ${timeoutMs} ms`;
 }
 
-async function openStep(page, url, collection, viewId) {
+async function mainThreadClock(page) {
+  const session = await page.context().newCDPSession(page);
+  await session.send("Performance.enable");
+  return async () => {
+    const { metrics } = await session.send("Performance.getMetrics");
+    const thread = metrics.find((metric) => metric.name === "ThreadTime");
+    return typeof thread?.value === "number" ? thread.value * 1000 : null;
+  };
+}
+
+function cpuSpent(before, after) {
+  if (before == null || after == null) return null;
+  return Math.round(after >= before ? after - before : after);
+}
+
+function withCpu(cpu) {
+  return cpu == null ? {} : { cpu };
+}
+
+async function openStep(page, clock, url, collection, viewId) {
+  await page.goto(`${url}/favicon.ico`);
+  const cpuBefore = await clock();
   await page.goto(viewUrl(url, collection, viewId), { waitUntil: "commit" });
   const firstRow = await waitForFirstRow(page);
   if (firstRow === null) {
     return { error: await failureDetail(page) };
   }
+  const cpu = cpuSpent(cpuBefore, await clock());
   await page.waitForTimeout(settleMs);
   const state = await page.evaluate(pageState, { topRows: 0 });
   return {
-    metrics: { firstRow: Math.round(firstRow) },
+    metrics: { firstRow: Math.round(firstRow), ...withCpu(cpu) },
     rowsDrawn: state.rowsDrawn,
     loadMoreLabel: state.loadMoreLabel,
     heapBytes: state.heapBytes,
@@ -674,8 +702,9 @@ async function clickMenuItem(page, name) {
   return item.first();
 }
 
-async function timedGesture(page, gesture, wait) {
+async function timedGesture(page, clock, gesture, wait) {
   await page.evaluate(armInPage);
+  const cpuBefore = await clock();
   await gesture();
   const result = await withDeadline(
     page.evaluate(waitInPage, {
@@ -686,6 +715,7 @@ async function timedGesture(page, gesture, wait) {
     timeoutMs + 5000,
     "after the gesture",
   );
+  const cpu = result.timedOut ? null : cpuSpent(cpuBefore, await clock());
   await page.waitForTimeout(150);
   const gestureResult = await page.evaluate(gestureInPage);
   if (!gestureResult.input) {
@@ -698,16 +728,17 @@ async function timedGesture(page, gesture, wait) {
   }
   return {
     settled: Math.round(result.doneAt - gestureResult.input.at),
+    cpu,
     gesture: gestureResult,
   };
 }
 
-async function sortStep(page, url, collection) {
+async function sortStep(page, clock, url, collection) {
   await loadReady(page, url, collection);
   await openHeaderMenu(page, collection.propertyIds.effort);
   await (await clickMenuItem(page, "Sort")).hover();
   const target = await clickMenuItem(page, "High → low");
-  const timed = await timedGesture(page, () => target.click(NO_WAIT), {
+  const timed = await timedGesture(page, clock, () => target.click(NO_WAIT), {
     kind: "top-equal",
     column: collection.propertyIds.effort,
     value: "8",
@@ -715,22 +746,23 @@ async function sortStep(page, url, collection) {
   return interactionResult(page, timed);
 }
 
-async function filterStep(page, url, collection) {
+async function filterStep(page, clock, url, collection) {
   await loadReady(page, url, collection);
   await openHeaderMenu(page, collection.propertyIds.waitingOn);
   await (await clickMenuItem(page, "Filter")).hover();
   const target = await clickMenuItem(page, "Filter not empty");
-  const timed = await timedGesture(page, () => target.click(NO_WAIT), {
+  const timed = await timedGesture(page, clock, () => target.click(NO_WAIT), {
     kind: "top-not-empty",
     column: collection.propertyIds.waitingOn,
   });
   return interactionResult(page, timed);
 }
 
-async function loadMoreStep(page, url, collection) {
+async function loadMoreStep(page, clock, url, collection) {
   await loadReady(page, url, collection);
   const clicks = [];
   const feedback = [];
+  const cpus = [];
   for (let click = 0; click < LOAD_MORE_CLICKS; click += 1) {
     const button = page.getByRole("button", { name: /^Load more rows/ });
     if ((await button.count()) === 0) break;
@@ -741,6 +773,7 @@ async function loadMoreStep(page, url, collection) {
     }
     const timed = await timedGesture(
       page,
+      clock,
       () => button.first().click(NO_WAIT),
       {
         kind: "loaded-above",
@@ -750,6 +783,7 @@ async function loadMoreStep(page, url, collection) {
     if (timed.error) return { error: timed.error };
     clicks.push(timed.settled);
     feedback.push(timed.gesture.feedback);
+    cpus.push(timed.cpu);
     await page.waitForTimeout(300);
   }
   if (clicks.length === 0) {
@@ -760,6 +794,7 @@ async function loadMoreStep(page, url, collection) {
     metrics: {
       settled: percentile(clicks, 50),
       feedback: Math.max(...feedback),
+      ...withCpu(percentile(cpus, 50)),
     },
     clicks,
     rowsDrawn: state.rowsDrawn,
@@ -767,7 +802,7 @@ async function loadMoreStep(page, url, collection) {
   };
 }
 
-async function editStep(page, url, collection, run) {
+async function editStep(page, clock, url, collection, run) {
   await loadReady(page, url, collection);
   const effort = collection.propertyIds.effort;
   const state = await page.evaluate(pageState, { topRows: 1, column: effort });
@@ -796,12 +831,17 @@ async function editStep(page, url, collection, run) {
     throw new HarnessError("The Effort cell opened no input");
   }
   await input.first().fill(next);
-  const timed = await timedGesture(page, () => page.keyboard.press("Enter"), {
-    kind: "cell-equal",
-    column: effort,
-    rowId,
-    value: next,
-  });
+  const timed = await timedGesture(
+    page,
+    clock,
+    () => page.keyboard.press("Enter"),
+    {
+      kind: "cell-equal",
+      column: effort,
+      rowId,
+      value: next,
+    },
+  );
   if (!timed.error) {
     await page.waitForTimeout(settleMs);
     const saved = await page.evaluate(gestureSavedAt, timed.gesture.input.at);
@@ -832,6 +872,7 @@ async function interactionResult(page, timed) {
       settled: timed.settled,
       feedback: Math.round(timed.gesture.feedback),
       ...(timed.saved !== undefined ? { saved: timed.saved } : {}),
+      ...withCpu(timed.cpu),
     },
     feedbackBelowThreshold: timed.gesture.feedbackBelowThreshold,
     longTaskMs: timed.gesture.longTaskMs,
@@ -843,15 +884,18 @@ async function interactionResult(page, timed) {
 async function runStep(context, url, cookie, collection, step, run) {
   await resetViews(url, cookie, collection);
   const page = await context.newPage();
-  const body = () => {
-    if (step === "open") return openStep(page, url, collection, "all");
+  const body = async () => {
+    const clock = await mainThreadClock(page);
+    if (step === "open") return openStep(page, clock, url, collection, "all");
     if (step === "open-filtered") {
-      return openStep(page, url, collection, "all-up");
+      return openStep(page, clock, url, collection, "all-up");
     }
-    if (step === "sort") return sortStep(page, url, collection);
-    if (step === "filter") return filterStep(page, url, collection);
-    if (step === "load-more") return loadMoreStep(page, url, collection);
-    return editStep(page, url, collection, run);
+    if (step === "sort") return sortStep(page, clock, url, collection);
+    if (step === "filter") return filterStep(page, clock, url, collection);
+    if (step === "load-more") {
+      return loadMoreStep(page, clock, url, collection);
+    }
+    return editStep(page, clock, url, collection, run);
   };
   try {
     return await withDeadline(body(), stepDeadlineMs(step), "during the step");
