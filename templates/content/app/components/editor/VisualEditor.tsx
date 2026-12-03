@@ -2448,6 +2448,7 @@ interface VisualEditorExtensionOptions {
   usesPrivateImageUploads?: () => boolean;
   onPickedImageFile?: ContentImageOptions["onPickedImageFile"];
   canMutateMedia?: () => boolean;
+  refuseMediaUpload?: () => boolean;
   isSuggesting?: () => boolean;
   onSuggestionRefused?: () => void;
   onJoinTitle?: (text: string) => void;
@@ -3522,6 +3523,7 @@ export function createVisualEditorExtensions({
   usesPrivateImageUploads,
   onPickedImageFile,
   canMutateMedia,
+  refuseMediaUpload,
   isSuggesting,
   onSuggestionRefused,
   onJoinTitle,
@@ -3598,6 +3600,7 @@ export function createVisualEditorExtensions({
         onVideoComment,
         canCommentOnVideo,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       VideoBlockIds.configure({
         isEdit: isLocalEditorEdit,
@@ -3609,6 +3612,7 @@ export function createVisualEditorExtensions({
         documentId,
         onAudioComment: onMediaComment,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       MediaSourceCommit.configure({ onMediaSourceCommitted }),
       ImageUploadRemovals,
@@ -4577,6 +4581,7 @@ export function VisualEditor({
         usesPrivateImageUploads,
         onPickedImageFile,
         canMutateMedia,
+        refuseMediaUpload: refuseBlockedMediaUpload,
         isSuggesting,
         onSuggestionRefused,
         onJoinTitle,
@@ -4664,6 +4669,7 @@ export function VisualEditor({
       usesPrivateImageUploads,
       onPickedImageFile,
       canMutateMedia,
+      refuseBlockedMediaUpload,
       isSuggesting,
       onSuggestionRefused,
       onJoinTitle,

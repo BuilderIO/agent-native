@@ -514,7 +514,7 @@ export function VideoBlock({
   async function handleVideoFilePicked(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
-    if (!file || !canMutateMediaNow()) return;
+    if (!file || !canMutateMediaNow() || options.refuseUpload?.()) return;
     if (uploadsGoToClips) {
       void clipUpload.start(file);
       return;
@@ -541,6 +541,7 @@ export function VideoBlock({
 
   function requestVideoFilePicker() {
     if (!isEditable || isUploading || clipUpload.busy) return;
+    if (options.refuseUpload?.()) return;
     if (!uploadsGoToClips && !fileStorageConfigured) {
       setStorageSetupOpen(true);
       return;

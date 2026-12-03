@@ -410,7 +410,14 @@ export function AudioBlock({
   async function handleAudioFilePicked(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
-    if (!file || !fileStorageConfigured || !canMutateMediaNow()) return;
+    if (
+      !file ||
+      !fileStorageConfigured ||
+      !canMutateMediaNow() ||
+      options.refuseUpload?.()
+    ) {
+      return;
+    }
 
     const toastId = toast.loading(t("editor.media.uploadingAudio"));
     try {
@@ -429,6 +436,7 @@ export function AudioBlock({
 
   function requestAudioFilePicker() {
     if (!isEditable || isUploading) return;
+    if (options.refuseUpload?.()) return;
     if (!fileStorageConfigured) {
       setStorageSetupOpen(true);
       return;
