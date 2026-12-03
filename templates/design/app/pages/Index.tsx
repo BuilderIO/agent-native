@@ -1,4 +1,5 @@
 import {
+  isAgentChatAiSetupRequiredError,
   requireAgentEngineConfiguredForDispatch,
   useAgentEngineConfigured,
 } from "@agent-native/core/client/agent-chat";
@@ -1096,9 +1097,14 @@ export default function Index() {
     if (selectedTemplate && newDesignMode === "design") {
       try {
         await requireAgentEngineConfiguredForDispatch();
-      } catch {
+      } catch (error) {
         if (agentEngine.setupHint) {
           setSetupCardBouncePulse((pulse) => pulse + 1);
+        } else if (
+          isAgentChatAiSetupRequiredError(error) &&
+          error.state === "unavailable"
+        ) {
+          toast.error(t("agentChat.setup.providerStatusUnavailable"));
         }
         return false;
       }
@@ -1123,6 +1129,7 @@ export default function Index() {
     newDesignMode,
     selectedTemplate,
     startBlankDesign,
+    t,
   ]);
 
   const handleDelete = useCallback(() => {

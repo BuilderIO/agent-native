@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { AgentChatAiSetupRequiredError } from "@agent-native/core/client/agent-chat";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -708,6 +709,34 @@ describe("Index skip to editor", () => {
     ).toHaveBeenCalledOnce();
     expect(mocks.createFromTemplate).not.toHaveBeenCalled();
     expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+  });
+
+  it("explains an unreadable AI status when skipping with a template and no setup card", async () => {
+    mocks.agentEngine = {
+      state: "unavailable",
+      missing: false,
+      setupHint: false,
+      canChat: false,
+    };
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
+      new AgentChatAiSetupRequiredError("unavailable"),
+    );
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+
+    let shouldClose: boolean | void = undefined;
+    await act(async () => {
+      shouldClose = await mocks.promptProps?.onSkip();
+    });
+
+    expect(shouldClose).toBe(false);
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      "agentChat.setup.providerStatusUnavailable",
+    );
+    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
     expect(mocks.navigate).not.toHaveBeenCalled();
   });
 
