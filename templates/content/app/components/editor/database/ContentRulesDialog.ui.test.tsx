@@ -175,6 +175,14 @@ function byText(text: string, selector = "button") {
   return element;
 }
 
+function runCard(title: string) {
+  const card = Array.from(
+    document.body.querySelectorAll<HTMLElement>("[data-content-rule-run]"),
+  ).find((candidate) => candidate.textContent.includes(title));
+  if (!card) throw new Error(`No run for "${title}"`);
+  return card;
+}
+
 function selectFor(labelText: string) {
   const label = byText(labelText, "label") as HTMLLabelElement;
   const select = document.getElementById(label.htmlFor);
@@ -437,15 +445,12 @@ describe("ContentRulesDialog", () => {
       ).toHaveLength(2),
     );
 
-    const listed = Array.from(
-      document.body.querySelectorAll("[data-content-rule-run]"),
-    );
-    const old = listed.at(0);
-    const now = listed.at(1);
-    expect(old?.textContent).toContain("contentRules.runEarlierRule");
-    expect(old?.textContent).not.toContain("contentRules.sentenceSet");
-    expect(now?.textContent).toContain("contentRules.sentenceSet");
-    expect(now?.textContent).not.toContain("contentRules.runEarlierRule");
+    const old = runCard("Row old").textContent;
+    const now = runCard("Row now").textContent;
+    expect(old).toContain("contentRules.runEarlierRule");
+    expect(old).not.toContain("contentRules.sentenceSet");
+    expect(now).toContain("contentRules.sentenceSet");
+    expect(now).not.toContain("contentRules.runEarlierRule");
   });
 
   it("says when the runs can't load instead of showing none", async () => {
