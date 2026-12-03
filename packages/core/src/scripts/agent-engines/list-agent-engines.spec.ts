@@ -405,6 +405,20 @@ describe("list-agent-engines", () => {
     ).toBe(false);
   });
 
+  it("lists Builder as configured when chat runs on the AN Studio service account", async () => {
+    vi.doMock("../../server/an-studio-service-account.js", () => ({
+      isAnStudioChatActive: async () => true,
+    }));
+    const { run } = await import("./list-agent-engines.js");
+
+    const result = JSON.parse(await run());
+
+    expect(
+      result.engines.find((engine: any) => engine.name === "builder")
+        ?.configured,
+    ).toBe(true);
+  });
+
   it("pairs the fallback provider with its own default model", async () => {
     const { getAgentEngineEntry } = await import("../../agent/engine/index.js");
     const { run } = await import("./list-agent-engines.js");
