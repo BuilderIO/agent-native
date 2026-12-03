@@ -247,10 +247,6 @@ async function cleanupUnrecordedUpload(
   throw new Error("Image upload cleanup failed: the provider kept the object.");
 }
 
-// An explicit delete arrived while the upload was in flight and its staging
-// write lost to the marked pending receipt. Always fails with a typed 409,
-// except it returns "lost" when the marked receipt changed under us so the
-// caller can fall back to its generic path.
 async function failUploadDeletedInFlight(
   key: string,
   marked: Record<string, unknown>,
@@ -323,8 +319,6 @@ async function settleUploadReceipt(
     if (receipt.status === "pending") {
       if (receipt.expiresAt > Date.now()) {
         if (receipt.deleteRequested) return { idempotencyKey, deleted: false };
-        // Record the intent so the in-flight upload deletes its object instead
-        // of staging it.
         if (
           !(await compareAndSetAppState(key, stored, {
             ...receipt,
@@ -456,7 +450,6 @@ export async function runUploadReceiptCleanupOnce(options?: {
       failed += 1;
       continue;
     }
-    // The committed receipt is the only handle for an explicit delete.
     if (receipt.status === "committed") continue;
     if (receipt.expiresAt > now) continue;
 

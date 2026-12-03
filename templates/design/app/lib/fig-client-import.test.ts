@@ -305,10 +305,10 @@ describe("importFigInBrowser", () => {
 
       const calls = uploadCalls();
       expect(calls).toHaveLength(3);
-      const key = calls[0]![1].idempotencyKey;
+      const key = calls[0]?.[1].idempotencyKey;
       expect(key).toEqual(expect.any(String));
-      expect(calls[1]![1].idempotencyKey).toBe(key);
-      expect(calls[2]![1]).toEqual({ idempotencyKey: key, cleanup: "delete" });
+      expect(calls[1]?.[1].idempotencyKey).toBe(key);
+      expect(calls[2]?.[1]).toEqual({ idempotencyKey: key, cleanup: "delete" });
     });
 
     it("reports both failures when the cleanup also fails", async () => {
@@ -325,12 +325,13 @@ describe("importFigInBrowser", () => {
         (caught: unknown) => caught,
       );
 
-      expect(error).toBeInstanceOf(AggregateError);
-      expect((error as AggregateError).message).toBe(
+      expect(error).toBeInstanceOf(Error);
+      const combinedError = error as Error & { errors: unknown[] };
+      expect(combinedError.message).toBe(
         "upload response lost Storage cleanup for the failed upload also failed.",
       );
-      expect((error as AggregateError).errors).toHaveLength(2);
-      expect(uploadCalls().at(-1)![1]).toEqual({
+      expect(combinedError.errors).toHaveLength(2);
+      expect(uploadCalls()[2]?.[1]).toEqual({
         idempotencyKey: "import-1:a.png",
         cleanup: "delete",
       });

@@ -221,12 +221,6 @@ function relativeFramePositions({
   }));
 }
 
-/**
- * Uploads a rendered .fig's embedded images to file storage. Each upload is
- * staged until `finalize` releases it on a successful import, or rollback
- * `cleanup` explicitly deletes it. An upload whose delete cleanup is never
- * sent is retained once its staged receipt expires.
- */
 export function browserImageUploader(
   importId: string,
   events: { onStart?: () => void; onUploaded?: () => void } = {},
@@ -245,9 +239,6 @@ export function browserImageUploader(
         },
       );
     } catch (uploadError) {
-      // Lost responses can hide a write that landed, and no cleanup handle
-      // exists yet. `deleted: false` means the delete is queued on the
-      // in-flight upload, so only a rejected cleanup is a second failure.
       try {
         await callWithOneRetry("upload-image", {
           idempotencyKey,
@@ -258,10 +249,11 @@ export function browserImageUploader(
           uploadError instanceof Error
             ? uploadError.message
             : String(uploadError);
-        throw new AggregateError(
-          [uploadError, cleanupError],
-          `${uploadMessage} Storage cleanup for the failed upload also failed.`,
-          { cause: uploadError },
+        throw Object.assign(
+          new Error(
+            `${uploadMessage} Storage cleanup for the failed upload also failed.`,
+          ),
+          { errors: [uploadError, cleanupError], cause: uploadError },
         );
       }
       throw uploadError;
