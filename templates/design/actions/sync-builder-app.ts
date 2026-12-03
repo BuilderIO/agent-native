@@ -9,6 +9,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { trackAppRunning } from "../server/lib/app-events.js";
+import { sendPendingFirstPrompt } from "../server/lib/create-design-app-project.js";
 import "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
@@ -260,6 +261,14 @@ export default defineAction({
           );
         },
       });
+
+    if (fusionApp.pendingPrompt) {
+      const sendError = await sendPendingFirstPrompt(designId, {
+        ...fusionApp,
+        pendingPrompt: fusionApp.pendingPrompt,
+      });
+      if (sendError) return { status: "error" as const, message: sendError };
+    }
 
     const pendingEditCount = await countPendingEdits(design);
 

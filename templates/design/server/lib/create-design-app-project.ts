@@ -93,46 +93,21 @@ export async function createDesignAppProject({
     draftBranchId: draft.branchId,
     status: "building" as const,
     statusMessage: APP_STARTING_MESSAGE,
+    pendingPrompt: preamble,
     createdAt: now,
     updatedAt: now,
   };
-  const writeApp = (app: DesignFusionApp) =>
-    mutateDesignData({
-      designId,
-      mutate: (current) => writeFusionApp(current, app),
-      isApplied: (current) => {
-        const persisted = readFusionApp(current);
-        return (
-          persisted?.projectId === app.projectId &&
-          persisted.branchName === app.branchName &&
-          persisted.status === app.status &&
-          persisted.statusMessage === app.statusMessage
-        );
-      },
-    });
-  await writeApp(startingApp);
-
-  const sent = await runFusionAgent(
-    { designId, kind: "prompt" },
-    {
-      ...draft,
-      prompt: preamble,
-      userEmail: ownerEmail,
+  await mutateDesignData({
+    designId,
+    mutate: (current) => writeFusionApp(current, startingApp),
+    isApplied: (current) => {
+      const persisted = readFusionApp(current);
+      return (
+        persisted?.projectId === startingApp.projectId &&
+        persisted.pendingPrompt === preamble
+      );
     },
-  );
-  if (!sent.sent && !sent.timedOut) {
-    const error = failureMessage(sent.error ?? "The first prompt was not sent");
-    await writeApp({
-      ...startingApp,
-      status: "error",
-      statusMessage: error,
-      updatedAt: new Date().toISOString(),
-    });
-    fail(error, {
-      errorCode: "fusion_first_prompt_failed",
-      statusCode: 502,
-    });
-  }
+  });
 
   return {
     status: "building" as const,
@@ -144,4 +119,55 @@ export async function createDesignAppProject({
       `"${draft.branchName}". Call sync-builder-app to poll for the ` +
       `preview URL once the container finishes booting.`,
   };
+}
+
+export async function sendPendingFirstPrompt(
+  designId: string,
+  app: DesignFusionApp & { pendingPrompt: string },
+): Promise<string | null> {
+  const prompt = app.pendingPrompt;
+  const claim = { won: false };
+  await mutateDesignData({
+    designId,
+    mutate: (current) => {
+      const persisted = readFusionApp(current);
+      if (!persisted || persisted.pendingPrompt !== prompt) {
+        claim.won = false;
+        return current;
+      }
+      claim.won = true;
+      const { pendingPrompt: _sent, ...rest } = persisted;
+      return writeFusionApp(current, rest);
+    },
+    isApplied: (current) => readFusionApp(current)?.pendingPrompt !== prompt,
+  });
+  if (!claim.won) return null;
+
+  const keepForRetry = (statusMessage: string) =>
+    mutateDesignData({
+      designId,
+      mutate: (current) =>
+        writeFusionApp(current, {
+          ...(readFusionApp(current) ?? app),
+          pendingPrompt: prompt,
+          status: "error",
+          statusMessage,
+          updatedAt: new Date().toISOString(),
+        }),
+      isApplied: (current) => readFusionApp(current)?.pendingPrompt === prompt,
+    });
+  let sent: Awaited<ReturnType<typeof runFusionAgent>>;
+  try {
+    sent = await runFusionAgent(
+      { designId, kind: "prompt" },
+      { projectId: app.projectId, branchName: app.branchName, prompt },
+    );
+  } catch (error) {
+    await keepForRetry(failureMessage(error));
+    throw error;
+  }
+  if (sent.sent || sent.timedOut) return null;
+  const error = failureMessage(sent.error ?? "The first prompt was not sent");
+  await keepForRetry(error);
+  return error;
 }
