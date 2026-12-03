@@ -180,7 +180,9 @@ import {
   leaveEscapeToPagePanel,
 } from "./document-page-panel-state";
 import { DocumentPanelTabs } from "./DocumentPanelTabs";
+import { MenuSwitchItem } from "./MenuSwitchItem";
 import { usePreviewControls } from "./preview-controls";
+import { usePageFullWidth } from "./use-page-full-width";
 import {
   VersionHistoryPanel,
   type HistoryRestoreApplyResult,
@@ -903,6 +905,7 @@ interface DocumentToolbarProps {
   onDelete?: () => Promise<void>;
   isFavorite?: boolean;
   onToggleFavorite?: (isFavorite: boolean) => void;
+  fullWidth?: boolean;
   utilityPanel: DocumentPagePanelTab | null;
   pageChecksCount?: ReactNode;
   checksToLookAt?: number;
@@ -1079,6 +1082,7 @@ export function DocumentToolbar({
   onDelete,
   isFavorite = false,
   onToggleFavorite,
+  fullWidth,
   utilityPanel,
   pageChecksCount,
   checksToLookAt = 0,
@@ -1360,6 +1364,7 @@ export function DocumentToolbar({
   const [shareInitialTab, setShareInitialTab] = useState("share");
   const shareActionRef = useRef<ShareButtonActionHandle>(null);
   const agentLevel = useAgentLevel(documentId, savedAgentLevel);
+  const setPageFullWidth = usePageFullWidth(documentId, fullWidth === true);
   const [autoSync, setAutoSync] = useLocalStorage(
     `notion-auto-sync:${documentId}`,
     false,
@@ -2544,15 +2549,25 @@ export function DocumentToolbar({
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
-              {!readOnly && onToggleFavorite ? (
+              {fullWidth !== undefined || (!readOnly && onToggleFavorite) ? (
                 <>
-                  <DropdownMenuItem
-                    onSelect={() => onToggleFavorite(!isFavorite)}
-                  >
-                    {isFavorite
-                      ? t("editor.toolbar.unpin")
-                      : t("editor.toolbar.pin")}
-                  </DropdownMenuItem>
+                  {fullWidth !== undefined ? (
+                    <MenuSwitchItem
+                      checked={fullWidth}
+                      onToggle={() => void setPageFullWidth(!fullWidth)}
+                    >
+                      {t("editor.toolbar.fullWidth")}
+                    </MenuSwitchItem>
+                  ) : null}
+                  {!readOnly && onToggleFavorite ? (
+                    <DropdownMenuItem
+                      onSelect={() => onToggleFavorite(!isFavorite)}
+                    >
+                      {isFavorite
+                        ? t("editor.toolbar.unpin")
+                        : t("editor.toolbar.pin")}
+                    </DropdownMenuItem>
+                  ) : null}
                   <DropdownMenuSeparator />
                 </>
               ) : null}

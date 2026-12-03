@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BUILDER_MODEL_CONFIG } from "./model-config.js";
 
@@ -9,16 +9,6 @@ const deploymentEnv = new Map<string, string>();
 let settingsReadThrows = false;
 const endpointState = vi.hoisted(() => ({ preserveCustomModels: false }));
 const deploymentFallbackState = vi.hoisted(() => ({ allowed: true }));
-const builderCatalog = vi.hoisted(() => ({ verified: false }));
-
-vi.mock("./engine/builder-model-catalog.js", async () => {
-  const { BUILDER_MODEL_CONFIG } = await import("./model-config.js");
-  return {
-    builderModelListVerified: () => builderCatalog.verified,
-    currentBuilderSupportedModels: () => BUILDER_MODEL_CONFIG.supportedModels,
-    refreshBuilderModelCatalog: vi.fn(async () => undefined),
-  };
-});
 
 vi.mock("./engine/registry.js", () => ({
   resolveEnginePreservesCustomModels: vi.fn(
@@ -72,7 +62,8 @@ const keySources = new Map<string, KeySource>();
 let keyLookupFails = false;
 let builderSource: KeySource = undefined;
 vi.mock("../server/credential-provider.js", () => ({
-  getBuilderGatewayBaseUrl: () => "https://gateway.invalid/v1",
+  getBuilderGatewayBaseUrl: () =>
+    "https://api.builder.io/agent-native/gateway/v1",
   canUseDeployCredentialFallbackForRequest: vi.fn(
     () => deploymentFallbackState.allowed,
   ),
@@ -140,18 +131,7 @@ const ORG = "org-1";
 const OWNER = "owner@example.com";
 const MEMBER = "member@example.com";
 
-afterEach(() => {
-  vi.unstubAllGlobals();
-});
-
 beforeEach(() => {
-  builderCatalog.verified = false;
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (input: RequestInfo | URL) => {
-      throw new Error(`unexpected fetch: ${String(input)}`);
-    }),
-  );
   orgStore.clear();
   userStore.clear();
   scopedSecrets.clear();
@@ -241,65 +221,6 @@ describe("normalizeSelectedModels", () => {
 });
 
 describe("selection scopes", () => {
-  it("keeps a saved Builder model it can't check while the gateway's list is unreadable", async () => {
-    orgStore.set(`${ORG}::agent-provider-models:builder`, {
-      models: ["gpt-6-3-sol", "gpt-6-luna"],
-    });
-
-    const row = await readProviderModelSelection(
-      { userEmail: OWNER, orgId: ORG },
-      "builder",
-      "org",
-    );
-
-    expect(row.models).toEqual(["gpt-6-3-sol", "gpt-6-luna"]);
-  });
-
-  it("refuses to save a Builder model the gateway's list doesn't hold", async () => {
-    builderCatalog.verified = true;
-
-    await expect(
-      writeProviderModelSelection(
-        { userEmail: OWNER, orgId: ORG },
-        "builder",
-        "org",
-        ["gpt-6-3-sol"],
-      ),
-    ).rejects.toMatchObject({
-      statusCode: 400,
-      message: expect.stringMatching(/doesn't offer gpt-6-3-sol/),
-    });
-  });
-
-  it("drops a saved Builder model the gateway's list no longer holds", async () => {
-    builderCatalog.verified = true;
-    orgStore.set(`${ORG}::agent-provider-models:builder`, {
-      models: ["gpt-6-3-sol", "gpt-6-luna"],
-    });
-
-    const row = await readProviderModelSelection(
-      { userEmail: OWNER, orgId: ORG },
-      "builder",
-      "org",
-    );
-
-    expect(row.models).toEqual(["gpt-6-luna"]);
-  });
-
-  it("refuses to save a Builder model it can't check, as unavailable rather than unknown", async () => {
-    await expect(
-      writeProviderModelSelection(
-        { userEmail: OWNER, orgId: ORG },
-        "builder",
-        "org",
-        ["gpt-6-3-sol"],
-      ),
-    ).rejects.toMatchObject({
-      statusCode: 503,
-      message: expect.stringMatching(/can't be read right now/),
-    });
-  });
-
   it("upgrades retired Builder ids in saved selections", async () => {
     orgStore.set(`${ORG}::agent-provider-models:builder`, {
       models: ["claude-haiku-4-5", "gpt-5-6-luna"],

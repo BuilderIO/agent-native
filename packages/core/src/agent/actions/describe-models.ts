@@ -3,9 +3,9 @@ import { z } from "zod";
 import { defineAction, fail } from "../../action.js";
 import { REASONING_EFFORTS } from "../../shared/reasoning-effort.js";
 import {
-  getBuilderModelCatalog,
-  refreshBuilderModelCatalog,
-} from "../engine/builder-model-catalog.js";
+  readBuilderGatewayModels,
+  type BuilderGatewayModelsResult,
+} from "../builder-gateway-models.js";
 import { registerBuiltinEngines } from "../engine/builtin.js";
 import { getAgentEngineEntry } from "../engine/registry.js";
 import {
@@ -85,7 +85,6 @@ const modelDescriptionSchema = z.object({
 
 const describeModelsResultSchema = z.object({
   engine: z.string().optional(),
-  builderModelList: z.enum(["gateway", "unread", "unavailable"]).optional(),
   metadata: z.discriminatedUnion("state", [
     z.object({ state: z.literal("available"), fetchedAt: z.number() }),
     z.object({
@@ -129,6 +128,7 @@ export default defineAction({
   mcpTool: false,
   run: async (args): Promise<DescribeModelsResult> => {
     let modelIds = args.models;
+    let builderCatalog: BuilderGatewayModelsResult | undefined;
     if (!modelIds && args.engine) {
       registerBuiltinEngines();
       const entry = getAgentEngineEntry(args.engine);
@@ -138,14 +138,25 @@ export default defineAction({
           statusCode: 404,
         });
       }
-      if (entry.name === "builder") await refreshBuilderModelCatalog();
-      modelIds = [...entry.supportedModels];
+      if (args.engine === "builder") {
+        builderCatalog = await readBuilderGatewayModels();
+        modelIds =
+          builderCatalog.state === "available"
+            ? [...builderCatalog.modelIds]
+            : [...entry.supportedModels];
+      } else {
+        modelIds = [...entry.supportedModels];
+      }
     }
     const metadata =
       args.engine && LIVE_METADATA_ENGINES.has(args.engine)
         ? await readAnthropicModelMetadata()
         : undefined;
     const live = metadata?.state === "available" ? metadata.models : undefined;
+    const builderDisplayNames =
+      builderCatalog?.state === "available"
+        ? builderCatalog.displayNames
+        : undefined;
     const ids = modelIds ?? MODEL_CATALOG.map((entry) => entry.id);
     // A key can reach models the static list does not name; describe those
     // too, so the picker can show their real window and levels.
@@ -153,9 +164,6 @@ export default defineAction({
       live && !args.models ? [...new Set([...ids, ...Object.keys(live)])] : ids;
     return {
       ...(args.engine ? { engine: args.engine } : {}),
-      ...(args.engine === "builder"
-        ? { builderModelList: getBuilderModelCatalog().source }
-        : {}),
       metadata: metadata
         ? metadata.state === "available"
           ? { state: "available", fetchedAt: metadata.fetchedAt }
@@ -165,9 +173,13 @@ export default defineAction({
               ...(metadata.status ? { status: metadata.status } : {}),
             }
         : { state: "not-applicable" },
-      models: allIds.map((id) =>
-        describeModelForEngine(id, args.engine, live?.[id]),
-      ),
+      models: allIds.map((id) => {
+        const description = describeModelForEngine(id, args.engine, live?.[id]);
+        if (!description.name && builderDisplayNames?.[id]) {
+          return { ...description, name: builderDisplayNames[id] };
+        }
+        return description;
+      }),
     };
   },
 });

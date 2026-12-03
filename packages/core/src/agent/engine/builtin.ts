@@ -1,8 +1,8 @@
 import { AppConfigurationError, getAppConfig } from "../../app-config/index.js";
 import { CHATGPT_SUBSCRIPTION_LAB } from "../../labs/core-labs.js";
 import { registerLabs } from "../../labs/registry.js";
+import { getCachedBuilderSupportedModels } from "../builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../chatgpt-subscription-contract.js";
-import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import {
   createAISDKEngine,
   PROVIDER_CAPABILITIES,
@@ -23,7 +23,6 @@ import {
   BUILDER_CAPABILITIES,
   BUILDER_DEFAULT_MODEL,
 } from "./builder-engine.js";
-import { currentBuilderSupportedModels } from "./builder-model-catalog.js";
 import { createChatGPTSubscriptionEngine } from "./chatgpt-subscription-engine.js";
 import {
   registerAgentEngine,
@@ -78,9 +77,8 @@ function builtinEngineEntries(): AgentEngineEntry[] {
       capabilities: BUILDER_CAPABILITIES,
       defaultModel: BUILDER_DEFAULT_MODEL,
       get supportedModels() {
-        return currentBuilderSupportedModels();
+        return getCachedBuilderSupportedModels();
       },
-      keepsUnlistedModels: BUILDER_MODEL_CONFIG.keepsUnlistedModels,
       requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
       alternateRequiredEnvVars: [
         {

@@ -60,6 +60,7 @@ async function builderStatusTarget(db: Db, sourceId: string) {
       orgId: schema.contentDatabases.orgId,
       capabilitiesJson: schema.contentDatabaseSources.capabilitiesJson,
       metadataJson: schema.contentDatabaseSources.metadataJson,
+      sourceTable: schema.contentDatabaseSources.sourceTable,
     })
     .from(schema.contentDatabaseSources)
     .innerJoin(

@@ -1280,7 +1280,9 @@ function auditInvitation(
 export const listInvitationsHandler = defineEventHandler(
   async (event: H3Event) => {
     const ctx = await getOrgContext(event);
-    if (!ctx.orgId) return { invitations: [] };
+    if (!ctx.orgId || (ctx.role !== "owner" && ctx.role !== "admin")) {
+      return { invitations: [] };
+    }
 
     const e = await exec();
     const { rows } = await e.execute({

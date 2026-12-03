@@ -1,10 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { BuilderGatewayModelsResult } from "../builder-gateway-models.js";
 import type { ProviderModelMetadataResult } from "../provider-model-metadata.js";
 
 const mocks = vi.hoisted(() => ({
   readAnthropicModelMetadata:
     vi.fn<() => Promise<ProviderModelMetadataResult>>(),
+  readBuilderGatewayModels: vi.fn<() => Promise<BuilderGatewayModelsResult>>(),
+}));
+
+vi.mock("../builder-gateway-models.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../builder-gateway-models.js")>()),
+  readBuilderGatewayModels: mocks.readBuilderGatewayModels,
 }));
 
 vi.mock("../provider-model-metadata.js", async (importOriginal) => ({
@@ -30,6 +37,11 @@ function anthropicSupportedModels(): string[] {
 describe("describe-models", () => {
   beforeEach(() => {
     mocks.readAnthropicModelMetadata.mockReset();
+    mocks.readBuilderGatewayModels.mockReset();
+    mocks.readBuilderGatewayModels.mockResolvedValue({
+      state: "unavailable",
+      reason: "unreachable",
+    });
   });
 
   it("is a read-only GET action", () => {
@@ -203,30 +215,51 @@ describe("describe-models", () => {
     }
   });
 
-  it("registers the built-in engines itself and describes the gateway's Builder models", async () => {
+  it("registers the built-in engines itself before listing an engine's models", async () => {
     vi.resetModules();
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (input: RequestInfo | URL) => {
-        if (!String(input).endsWith("/agent-native/gateway/v1/discover")) {
-          throw new Error(`unexpected fetch: ${String(input)}`);
-        }
-        return Response.json({
-          models: [{ publicId: "gpt-6-luna" }, { publicId: "gpt-6-3-sol" }],
-        });
-      }),
-    );
     const { default: fresh } = await import("./describe-models.js");
 
     const result = await fresh.run({ engine: "builder" });
-    vi.unstubAllGlobals();
 
-    expect(result.builderModelList).toBe("gateway");
-    expect(result.models.map((model) => model.modelId)).toEqual([
-      "gpt-6-luna",
-      "gpt-6-3-sol",
-    ]);
+    expect(result.models.length).toBeGreaterThan(0);
     expect(result.models[0]?.billing).toEqual({ kind: "builder-credits" });
+  });
+
+  it("includes live Builder gateway models and uses their gateway label when not in the static catalog", async () => {
+    mocks.readBuilderGatewayModels.mockResolvedValue({
+      state: "available",
+      fetchedAt: 1_700_000_000_000,
+      models: [
+        {
+          publicId: CATALOG_ID,
+          label: "Claude Opus 5.5",
+          provider: "Anthropic",
+        },
+        {
+          publicId: "gemini-5-nova",
+          label: "Gemini 5 Nova",
+          provider: "Google",
+        },
+      ],
+      modelIds: [CATALOG_ID, "gemini-5-nova"],
+      displayNames: {
+        [CATALOG_ID]: "Claude Opus 5.5",
+        "gemini-5-nova": "Gemini 5 Nova",
+      },
+    });
+
+    const result = await action.run({ engine: "builder" });
+
+    expect(result.models.map((model) => model.modelId)).toEqual([
+      CATALOG_ID,
+      "gemini-5-nova",
+    ]);
+    expect(result.models[1]).toMatchObject({
+      modelId: "gemini-5-nova",
+      known: false,
+      name: "Gemini 5 Nova",
+      billing: { kind: "builder-credits" },
+    });
   });
 
   it("fails with unknown_engine for an engine that is not registered", async () => {

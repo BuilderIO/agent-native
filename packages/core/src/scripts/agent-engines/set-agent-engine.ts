@@ -8,6 +8,7 @@ import {
   normalizeAgentAppModelDefaultAppId,
   readAgentAppModelDefaultSettings,
 } from "../../agent/app-model-defaults.js";
+import { ensureBuilderModelKnown } from "../../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../../agent/chatgpt-subscription-contract.js";
 import {
   recordDefaultAgentEngineRefusal,
@@ -21,10 +22,6 @@ import {
   resolveAgentEngineStatus,
   type AgentEngineStatusResult,
 } from "../../agent/engine-status.js";
-import {
-  BuilderModelNotSelectableError,
-  checkBuilderModelsSelectable,
-} from "../../agent/engine/builder-model-validation.js";
 import { listChatGPTSubscriptionModels } from "../../agent/engine/chatgpt-subscription-engine.js";
 import {
   listAgentEngines,
@@ -298,23 +295,15 @@ export async function selectDefaultAgentEngine(
       };
     }
   }
+  if (engineName === "builder" && requestedModel) {
+    await ensureBuilderModelKnown(requestedModel);
+  }
   const acceptsCustomModels = await resolveEngineAcceptsCustomModels(entry);
   const preserveCustomModels = await resolveEnginePreservesCustomModels(entry);
   const resolvedModel = normalizeModelForEngine(entry, requestedModel, {
     acceptsCustomModels,
     preserveCustomModels,
   });
-  if (entry.name === "builder") {
-    try {
-      await checkBuilderModelsSelectable([resolvedModel]);
-    } catch (error) {
-      if (!(error instanceof BuilderModelNotSelectableError)) throw error;
-      return {
-        status: error.statusCode === 503 ? "unavailable" : "invalid",
-        message: error.message,
-      };
-    }
-  }
 
   const config = getAppConfig();
   const appIdInput =

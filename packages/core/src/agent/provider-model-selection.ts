@@ -40,14 +40,9 @@ import {
   putUserSetting,
 } from "../settings/index.js";
 import {
-  builderModelListVerified,
-  currentBuilderSupportedModels,
-  refreshBuilderModelCatalog,
-} from "./engine/builder-model-catalog.js";
-import {
-  assertBuilderModelsSelectable,
-  BuilderModelNotSelectableError,
-} from "./engine/builder-model-validation.js";
+  getCachedBuilderSupportedModels,
+  resolveBuilderSupportedModels,
+} from "./builder-gateway-models.js";
 import {
   isCustomOpenAiBaseUrl,
   OLLAMA_BASE_URL_ENV_VAR,
@@ -111,8 +106,8 @@ export type EffectiveProviderModelSelection =
 
 /** A request the selection store refuses before touching anything. */
 export class ProviderModelSelectionError extends Error {
-  readonly statusCode: 400 | 401 | 403 | 503;
-  constructor(message: string, statusCode: 400 | 401 | 403 | 503) {
+  readonly statusCode: 400 | 401 | 403;
+  constructor(message: string, statusCode: 400 | 401 | 403) {
     super(message);
     this.name = "ProviderModelSelectionError";
     this.statusCode = statusCode;
@@ -154,11 +149,22 @@ export function providerForEngineName(
 export function recommendedProviderModels(
   provider: ProviderModelSelectionProvider,
 ): readonly string[] {
-  if (provider === "builder") return currentBuilderSupportedModels();
+  if (provider === "builder") return getCachedBuilderSupportedModels();
   return (
     AGENT_PROVIDER_CATALOG.find((option) => option.id === provider)
       ?.supportedModels ?? []
   );
+}
+
+/**
+ * Live-aware version of `recommendedProviderModels`: for Builder.io, refreshes
+ * the cached gateway `/discover` catalog (falling back to the bundled list).
+ */
+export async function recommendedProviderModelsAsync(
+  provider: ProviderModelSelectionProvider,
+): Promise<readonly string[]> {
+  if (provider === "builder") return resolveBuilderSupportedModels();
+  return recommendedProviderModels(provider);
 }
 
 function providerCredentialEnvVar(
@@ -176,7 +182,10 @@ function providerCredentialEnvVar(
 export function normalizeSelectedModels(
   provider: ProviderModelSelectionProvider,
   models: readonly unknown[],
-  options: { preserveCustomModels?: boolean } = {},
+  options: {
+    preserveCustomModels?: boolean;
+    supportedModels?: readonly string[];
+  } = {},
 ): string[] {
   if (models.length > MAX_SELECTED_MODELS) {
     throw new ProviderModelSelectionError(
@@ -196,7 +205,8 @@ export function normalizeSelectedModels(
     }
     seen.add(id);
   }
-  const supportedModels = recommendedProviderModels(provider);
+  const supportedModels =
+    options.supportedModels ?? recommendedProviderModels(provider);
   const normalized = [
     ...new Set(
       [...seen].map((id) =>
@@ -207,13 +217,13 @@ export function normalizeSelectedModels(
     ),
   ];
   if (provider === "builder") {
-    try {
-      assertBuilderModelsSelectable(normalized);
-    } catch (error) {
-      if (error instanceof BuilderModelNotSelectableError) {
-        throw new ProviderModelSelectionError(error.message, error.statusCode);
-      }
-      throw error;
+    const catalog = new Set<string>(supportedModels);
+    const unknown = normalized.filter((id) => !catalog.has(id));
+    if (unknown.length > 0) {
+      throw new ProviderModelSelectionError(
+        `Builder.io doesn't offer ${unknown.join(", ")}.`,
+        400,
+      );
     }
   }
   return normalized;
@@ -335,6 +345,7 @@ function parseRow(
   scope: ProviderModelSelectionScope,
   stored: Record<string, unknown> | null,
   preserveCustomModels = false,
+  supportedModels: readonly string[] = recommendedProviderModels(provider),
 ): ProviderModelSelectionRow {
   const customModelMetadata =
     provider === "openai" && preserveCustomModels
@@ -346,7 +357,6 @@ function parseRow(
   const models = stored.models.filter(
     (model): model is string => typeof model === "string" && !!model.trim(),
   );
-  const supportedModels = recommendedProviderModels(provider);
   const currentModels = [
     ...new Set(
       models.map((model) =>
@@ -362,7 +372,7 @@ function parseRow(
     scope,
     ...customModelMetadata,
     models:
-      provider === "builder" && builderModelListVerified()
+      provider === "builder"
         ? currentModels.filter((model) => supportedModels.includes(model))
         : currentModels,
     ...(typeof stored.updatedAt === "number" &&
@@ -400,19 +410,22 @@ export async function readProviderModelSelection(
   provider: ProviderModelSelectionProvider,
   scope: ProviderModelSelectionScope,
 ): Promise<ProviderModelSelectionRow> {
-  if (provider === "builder") await refreshBuilderModelCatalog();
   const scopeId = scopeIdFor(ctx, scope);
   const key = providerModelSelectionSettingsKey(provider);
-  const stored =
+  const [stored, preserveCustomModels, supportedModels] = await Promise.all([
     scope === "org"
-      ? await getOrgSetting(scopeId, key)
-      : await getUserSetting(scopeId, key);
-  const preserveCustomModels = await preserveCustomModelsForScope(
+      ? getOrgSetting(scopeId, key)
+      : getUserSetting(scopeId, key),
+    preserveCustomModelsForScope(provider, scope, ctx),
+    recommendedProviderModelsAsync(provider),
+  ]);
+  return parseRow(
     provider,
     scope,
-    ctx,
+    stored,
+    preserveCustomModels,
+    supportedModels,
   );
-  return parseRow(provider, scope, stored, preserveCustomModels);
 }
 
 /**
@@ -443,14 +456,13 @@ export async function writeProviderModelSelection(
   models: readonly unknown[],
 ): Promise<ProviderModelSelectionRow> {
   await assertMayWriteProviderModelSelection(ctx, scope);
-  if (provider === "builder") await refreshBuilderModelCatalog();
-  const preserveCustomModels = await preserveCustomModelsForScope(
-    provider,
-    scope,
-    ctx,
-  );
+  const [preserveCustomModels, supportedModels] = await Promise.all([
+    preserveCustomModelsForScope(provider, scope, ctx),
+    recommendedProviderModelsAsync(provider),
+  ]);
   const normalized = normalizeSelectedModels(provider, models, {
     preserveCustomModels,
+    supportedModels,
   });
   const scopeId = scopeIdFor(ctx, scope);
   const key = providerModelSelectionSettingsKey(provider);

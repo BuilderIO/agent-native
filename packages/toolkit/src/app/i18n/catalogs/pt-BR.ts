@@ -138,6 +138,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Ainda não apareceu um resumo. Você pode tentar novamente, mas o agente ainda pode estar trabalhando.",
   "onboarding.back": "Voltar",
+  "onboarding.authSocialSignInLabel": "Configurar o login social no host",
+  "onboarding.authSocialSignInDescription":
+    "Defina GOOGLE_SIGN_IN_CLIENT_ID e GOOGLE_SIGN_IN_CLIENT_SECRET, ou GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET, para o login com Google. Defina GITHUB_CLIENT_ID e GITHUB_CLIENT_SECRET para o login com GitHub.",
   "onboarding.chooseRole": "Escolha sua função",
   "onboarding.customizeRole": "Vamos personalizar isso para você.",
   "onboarding.roleQuestion": "O que melhor descreve sua função?",
@@ -4340,6 +4343,26 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt copiado — cole no Claude, ChatGPT, Codex ou no seu agente",
   "connectAgent.pillAriaLabel":
     "Copiar prompt para conectar este app ao seu agente",
+  "approvalsTab.noApprovals": "Sem aprovações",
+  "approvalsTab.askBeforeRowChanges":
+    "Perguntar antes que agentes alterem linhas",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Os agentes perguntam a você antes de alterar linhas de uma coleção.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“Sem aprovações” está ativado, então os agentes não perguntam.",
+  "notifications.title": "Notificações",
+  "notifications.markAllRead": "Marcar tudo como lido",
+  "notifications.empty": "Nenhuma notificação ainda.",
+  "notifications.browserPrompt":
+    "Receba um alerta do sistema para novas notificações.",
+  "notifications.enableBrowser": "Ativar",
+  "notifications.dismiss": "Dispensar notificação",
+  "notifications.unread_one": "{{count}} não lida",
+  "notifications.unread_many": "{{count}} não lidas",
+  "notifications.unread_other": "{{count}} não lidas",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Aviso",
+  "notifications.severity.critical": "Crítico",
 };
 
 export default messages;

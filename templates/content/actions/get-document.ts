@@ -19,6 +19,8 @@ import { and, eq, isNull, ne } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { pagesAboveLeftOutFor } from "../server/lib/agent-leave-out.js";
+import { readDocumentContextPath } from "../server/lib/document-context.js";
 import { parseDocumentHideFromSearch } from "../server/lib/documents.js";
 import { liveBodyWriterGate } from "../server/lib/live-body-writer.js";
 import {
@@ -42,7 +44,6 @@ import {
 import {
   getDatabaseByDocumentId,
   getBuilderBodyHydrationMembershipFromDatabaseItems,
-  getDocumentContextPath,
   isSoftDeletedDatabaseDocument,
   listDatabaseItemsByDocumentId,
   serializeDatabaseMembership,
@@ -199,6 +200,7 @@ type GetDocumentResult = {
   hideFromSearch: boolean;
   agentTextLocked: boolean;
   agentLevel: ReturnType<typeof agentLevelFromStored>;
+  fullWidth: boolean;
   visibility: Visibility;
   source: ReturnType<typeof serializeDocumentSource>;
   accessRole: ResolvedDocument["role"];
@@ -222,6 +224,8 @@ type GetDocumentResult = {
   propertyGenerations: ReturnType<typeof propertyGenerationsFor>;
   propertyChangeIds: ReturnType<typeof propertyChangeIdsFor>;
   contextPath: ContentContextPathEntry[];
+  parentNotShared?: true;
+  pagesAboveLeftOut?: true;
   previewDraft?: NonNullable<
     Awaited<ReturnType<typeof previewDocumentDraftAnswer>>
   >;
@@ -494,15 +498,12 @@ export default defineAction({
     const bodyHydration = bodyHydrationMembership
       ? serializeDatabaseMembership(bodyHydrationMembership).bodyHydration
       : null;
-    // A page that only a share opens gets no collection path, so the path is
-    // read only when it will be returned, and its errors surface after the
-    // property checks that preceded it.
+    const contextPathLeftOut = await pagesAboveLeftOutFor(doc.id);
     const readContextPath =
-      (!doc.parentId && !databaseMembership) ||
-      (databaseMembership && !hasPropertyDatabaseAccess)
+      contextPathLeftOut || (!doc.parentId && !databaseMembership)
         ? null
         : deferFailure(
-            getDocumentContextPath(doc, {
+            readDocumentContextPath(doc, {
               databaseId: args.databaseId,
               preloaded: {
                 membership: contextMembership,
@@ -534,7 +535,9 @@ export default defineAction({
           )
         : undefined,
     ]);
-    const contextPath = readContextPath ? await readContextPath() : [];
+    const contextRead = readContextPath ? await readContextPath() : null;
+    const contextPath = contextRead?.path ?? [];
+    const parentNotShared = contextRead?.parentNotShared === true;
     let isExternallyLinked = false;
     let hasBodyTarget = true;
     if (mayBeExternallyLinked && !database) {
@@ -625,6 +628,7 @@ export default defineAction({
       hideFromSearch: parseDocumentHideFromSearch(doc.hideFromSearch),
       agentTextLocked: Boolean(doc.agentTextLocked),
       agentLevel: agentLevelFromStored(doc.agentTextLocked),
+      fullWidth: Boolean(doc.fullWidth),
       visibility: doc.visibility,
       source,
       accessRole: access.role,
@@ -692,6 +696,8 @@ export default defineAction({
       ),
       propertyChangeIds: propertyChangeIdsFor(doc.id, properties, changeIds),
       contextPath,
+      ...(parentNotShared ? { parentNotShared: true as const } : {}),
+      ...(contextPathLeftOut ? { pagesAboveLeftOut: true as const } : {}),
       // The same answer get-preview-document-draft gives, so a page open
       // needs no second request before it can show the page.
       ...(previewDraft ? { previewDraft } : {}),

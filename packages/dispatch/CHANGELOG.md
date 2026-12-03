@@ -1,5 +1,17 @@
 # @agent-native/dispatch
 
+## 0.43.8
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 2452408: Workspace app links now resolve correctly on every deploy shape. The registry `url` is always the app's own address (never a Dispatch page), and one resolver (`@agent-native/core/shared/workspace-links`) builds app, MCP and Dispatch links from it. On a hosted workspace, Settings › Apps › Browse apps and the org switcher open the right page instead of `/dispatch/apps/dispatch/apps`, and org switcher app links open the app directly.
+- Updated dependencies [c003319]
+- Updated dependencies
+- Updated dependencies [2452408]
+  - @agent-native/toolkit@0.237.2
+  - @agent-native/agentkit@0.237.2
+
 ## 0.43.7
 
 ### Patch Changes
@@ -1784,13 +1796,5 @@
 - Updated dependencies [65a3b88]
 - Updated dependencies
   - @agent-native/toolkit@0.17.2
-
-## 0.31.23
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.17.1
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

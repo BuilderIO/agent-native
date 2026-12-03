@@ -134,6 +134,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "अभी तक कोई सारांश दिखाई नहीं दिया है। आप फिर से कोशिश कर सकते हैं, लेकिन एजेंट अभी भी काम कर रहा हो सकता है।",
   "onboarding.back": "वापस",
+  "onboarding.authSocialSignInLabel": "होस्ट पर सोशल साइन-इन कॉन्फ़िगर करें",
+  "onboarding.authSocialSignInDescription":
+    "Google साइन-इन के लिए GOOGLE_SIGN_IN_CLIENT_ID और GOOGLE_SIGN_IN_CLIENT_SECRET, या GOOGLE_CLIENT_ID और GOOGLE_CLIENT_SECRET सेट करें। GitHub साइन-इन के लिए GITHUB_CLIENT_ID और GITHUB_CLIENT_SECRET सेट करें।",
   "onboarding.chooseRole": "अपनी भूमिका चुनें",
   "onboarding.customizeRole": "आइए इसे आपके लिए अनुकूलित करें।",
   "onboarding.roleQuestion": "आपकी भूमिका का सबसे अच्छा वर्णन क्या है?",
@@ -4047,6 +4050,23 @@ const messages: ToolkitAgentChatTranslation = {
     "प्रॉम्प्ट कॉपी हो गया — इसे Claude, ChatGPT, Codex या अपने एजेंट में पेस्ट करें",
   "connectAgent.pillAriaLabel":
     "इस ऐप को अपने एजेंट से कनेक्ट करने के लिए प्रॉम्प्ट कॉपी करें",
+  "approvalsTab.noApprovals": "अनुमति की ज़रूरत नहीं",
+  "approvalsTab.askBeforeRowChanges": "एजेंट के पंक्तियाँ बदलने से पहले पूछें",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "एजेंट किसी संग्रह की पंक्तियाँ बदलने से पहले आपसे पूछते हैं।",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“अनुमति की ज़रूरत नहीं” चालू है, इसलिए एजेंट नहीं पूछते।",
+  "notifications.title": "सूचनाएँ",
+  "notifications.markAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
+  "notifications.empty": "अभी कोई सूचना नहीं है।",
+  "notifications.browserPrompt": "नई सूचनाओं के लिए सिस्टम पॉपअप पाएँ।",
+  "notifications.enableBrowser": "चालू करें",
+  "notifications.dismiss": "सूचना हटाएँ",
+  "notifications.unread_one": "{{count}} अपठित",
+  "notifications.unread_other": "{{count}} अपठित",
+  "notifications.severity.info": "जानकारी",
+  "notifications.severity.warning": "चेतावनी",
+  "notifications.severity.critical": "गंभीर",
 };
 
 export default messages;

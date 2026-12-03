@@ -6,7 +6,6 @@ import {
   BUILDER_MODEL_CONFIG,
 } from "./model-config.js";
 import {
-  getBuilderModelOptionLabel,
   getModelOptionLabel,
   normalizeModelForEngine,
   upgradeBuilderModelAlias,
@@ -204,7 +203,7 @@ describe("normalizeModelForEngine", () => {
       "gemini-4-hydrogen",
     );
     expect(normalizeModelForEngine(builderEngine, "totally-removed")).toBe(
-      "totally-removed",
+      BUILDER_MODEL_CONFIG.defaultModel,
     );
   });
 
@@ -259,7 +258,7 @@ describe("getModelOptionLabel", () => {
     ).toBe("GPT-5.6 Luna → Claude Sonnet 5.5 · Anthropic");
   });
 
-  it("labels a saved Builder model it doesn't list as itself, since Builder runs it as-is", () => {
+  it("makes an unsupported saved model's Builder fallback explicit", () => {
     expect(
       getModelOptionLabel(
         "claude-fable-5",
@@ -270,18 +269,17 @@ describe("getModelOptionLabel", () => {
         },
         "Builder fallback",
       ),
-    ).toBe("Claude Fable 5");
-    expect(getBuilderModelOptionLabel("gpt-6-3-sol")).toBe("GPT-6.3 Sol");
+    ).toBe("Claude Fable 5 → GPT-6 Luna · Builder fallback");
   });
 
   it("does not invent untranslated fallback copy when no label is provided", () => {
     expect(
-      getModelOptionLabel("claude-haiku-4-5-20251001", {
+      getModelOptionLabel("claude-fable-5", {
         name: "builder",
         label: "Builder.io Gateway",
         ...BUILDER_MODEL_CONFIG,
       }),
-    ).toBe("Claude Haiku 4.5 → Claude Haiku 5.5");
+    ).toBe("Claude Fable 5 → GPT-6 Luna");
   });
 
   it("does not show a Builder fallback for an Anthropic-supported model", () => {

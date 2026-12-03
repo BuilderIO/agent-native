@@ -309,7 +309,6 @@ const FRAMEWORK_DEFAULT_OPENROUTER_MODEL = openRouterModelId(
 export const AGENT_MODEL_CONFIG = {
   builder: {
     defaultModel: FRAMEWORK_DEFAULT_BUILDER_MODEL,
-    keepsUnlistedModels: true,
     supportedModels: [
       "auto",
       "claude-haiku-5-5",

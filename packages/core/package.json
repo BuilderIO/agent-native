@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/core",
-  "version": "0.237.1",
+  "version": "0.237.2",
   "description": "The agentic application framework for building autonomous agents with intuitive UIs",
   "homepage": "https://github.com/BuilderIO/agent-native#readme",
   "bugs": {
@@ -345,6 +345,8 @@
     "./agent/context-xray/actions/context-pin": "./dist/agent/context-xray/actions/context-pin.js",
     "./agent/context-xray/actions/context-evict": "./dist/agent/context-xray/actions/context-evict.js",
     "./agent/context-xray/actions/context-restore": "./dist/agent/context-xray/actions/context-restore.js",
+    "./agent/context-xray/actions/context-leave-out-list": "./dist/agent/context-xray/actions/context-leave-out-list.js",
+    "./agent/context-xray/actions/context-leave-out-set": "./dist/agent/context-xray/actions/context-leave-out-set.js",
     "./agent/context-xray/actions/context-report": "./dist/agent/context-xray/actions/context-report.js",
     "./agent/context-xray/actions/context-compact": "./dist/agent/context-xray/actions/context-compact.js",
     "./agent/context-xray/actions/context-compaction-get": "./dist/agent/context-xray/actions/context-compaction-get.js",

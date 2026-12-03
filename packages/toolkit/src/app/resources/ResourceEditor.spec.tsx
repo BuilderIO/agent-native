@@ -199,7 +199,9 @@ describe("ResourceEditor markdown editing", () => {
     ).toBe(true);
   });
 
-  it("shows a saved Builder model outside its curated options as itself, since Builder runs it as-is", () => {
+  it("shows the saved model label outside its curated options", () => {
+    resourceI18nMocks.labels["agentResources.builderModelFallback"] =
+      "Modelo alternativo";
     act(() => {
       root.render(
         <ResourceEditor
@@ -222,7 +224,7 @@ describe("ResourceEditor markdown editing", () => {
       Array.from(modelPicker.options).find(
         (option) => option.value === "claude-fable-5",
       )?.textContent,
-    ).toBe("Claude Fable 5");
+    ).toBe("Claude Fable 5 → GPT-6 Luna · Modelo alternativo");
   });
 
   it("keeps an unchecked but runtime-supported model from showing a false fallback", () => {

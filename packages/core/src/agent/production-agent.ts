@@ -278,6 +278,7 @@ import {
   CONTINUE_UNAVAILABLE_CODE,
   type ContinueTrigger,
 } from "./auto-continue.js";
+import { ensureBuilderModelKnown } from "./builder-gateway-models.js";
 import { clipHead } from "./clip-text.js";
 import {
   connectionRequiredMessage,
@@ -289,6 +290,7 @@ import {
   buildSystemManifestSections,
   readContextXraySystemSections,
 } from "./context-xray/manifest.js";
+import { loadLeaveOutForRun } from "./context-xray/run-leave-out.js";
 import { AGENT_INTERNAL_CONTINUE_PROMPT } from "./continuation-prompt.js";
 import {
   AGENT_CHAT_BROWSER_SESSION_ID_FIELD,
@@ -1436,6 +1438,8 @@ export interface ActionEntry {
   mcpScript?: "read" | "write";
   /** See `mcpScriptWrite` in `defineAction`. */
   mcpScriptWrite?: import("../action.js").McpScriptWriteContract;
+  /** See `mcpScriptApproval` in `defineAction`. */
+  mcpScriptApproval?: import("../action.js").McpScriptApprovalContract;
   mcpOutputContract?: import("../action-output-contract.js").ActionMcpOutputContract;
   /** Hints the framework supplies for an action that declares none, such as a
    *  file a dev server discovers. MCP advertises them only when
@@ -7940,6 +7944,9 @@ async function runAgentLoopInternal(opts: {
     });
   };
   if (followUpRunId) send({ type: "suggestions", suggestions: [] });
+  if (engine.name === "builder") {
+    await ensureBuilderModelKnown(opts.model);
+  }
   let model = normalizeModelForEngine(engine, opts.model);
   let settlementCandidate = false;
   let settledEmptyFinal = false;
@@ -16718,6 +16725,9 @@ export function createProductionAgentHandler(
       }),
     );
     workerStep("model_done");
+    if (engine.name === "builder") {
+      await ensureBuilderModelKnown(modelSelection.model);
+    }
     const model = normalizeModelForEngine(engine, modelSelection.model);
     let effectiveModel = model;
     let modelSelectionSource: AgentModelSelectionSource | "experiment" =
@@ -16899,6 +16909,10 @@ export function createProductionAgentHandler(
       if (ownerEmail && !promptRunContext.owner) {
         promptRunContext.owner = ownerEmail;
       }
+      promptRunContext.contextLeaveOut = await loadLeaveOutForRun(
+        ownerEmail,
+        threadId,
+      );
     }
 
     const isChainedBackgroundContinuation =

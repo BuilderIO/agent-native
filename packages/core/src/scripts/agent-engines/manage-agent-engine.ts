@@ -7,10 +7,6 @@ import {
   writeAgentAppModelDefaultSettings,
 } from "../../agent/app-model-defaults.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../../agent/chatgpt-subscription-contract.js";
-import {
-  BuilderModelNotSelectableError,
-  checkBuilderModelsSelectable,
-} from "../../agent/engine/builder-model-validation.js";
 import { listChatGPTSubscriptionModels } from "../../agent/engine/chatgpt-subscription-engine.js";
 import {
   getAgentEngineEntry,
@@ -154,14 +150,6 @@ async function runSetAppDefault(args: Record<string, string>): Promise<string> {
     acceptsCustomModels,
     preserveCustomModels,
   });
-  if (entry.name === "builder") {
-    try {
-      await checkBuilderModelsSelectable([normalizedModel]);
-    } catch (error) {
-      if (!(error instanceof BuilderModelNotSelectableError)) throw error;
-      return `Error: ${error.message}`;
-    }
-  }
 
   const canUpdate = await canUpdateAgentAppModelDefaultSettings(
     ctx.userEmail,

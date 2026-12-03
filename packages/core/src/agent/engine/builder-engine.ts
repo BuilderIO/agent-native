@@ -31,10 +31,10 @@ import {
   clearBuilderCreditLimitNotice,
   sendBuilderCreditLimitNotice,
 } from "../../usage/builder-credit-notice.js";
+import { getCachedBuilderSupportedModels } from "../builder-gateway-models.js";
 import { isInBackgroundFunctionRuntime } from "../durable-background.js";
 import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import { getBuilderGatewayRequestHeaders } from "./builder-gateway-headers.js";
-import { currentBuilderSupportedModels } from "./builder-model-catalog.js";
 import {
   gatewayVisitorFacingError,
   LLM_MISSING_CREDENTIALS_ERROR_CODE,
@@ -100,6 +100,8 @@ export const BUILDER_CAPABILITIES: EngineCapabilities = {
   computerUse: false,
   parallelToolCalls: true,
 };
+
+export const BUILDER_SUPPORTED_MODELS = BUILDER_MODEL_CONFIG.supportedModels;
 
 const BUILDER_RECONNECT_MESSAGE =
   "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).";
@@ -205,9 +207,8 @@ class BuilderEngine implements AgentEngine {
   readonly label = "Builder.io Gateway";
   readonly defaultModel = BUILDER_DEFAULT_MODEL;
   get supportedModels(): readonly string[] {
-    return currentBuilderSupportedModels();
+    return getCachedBuilderSupportedModels();
   }
-  readonly keepsUnlistedModels = BUILDER_MODEL_CONFIG.keepsUnlistedModels;
   readonly capabilities = BUILDER_CAPABILITIES;
   readonly supportsPrivateContent = true;
 

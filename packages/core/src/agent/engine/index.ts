@@ -49,6 +49,7 @@ export {
 export {
   createBuilderEngine,
   BUILDER_DEFAULT_MODEL,
+  BUILDER_SUPPORTED_MODELS,
   BUILDER_CAPABILITIES,
 } from "./builder-engine.js";
 

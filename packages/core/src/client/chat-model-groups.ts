@@ -20,7 +20,6 @@ export interface ChatModelEngineEntry {
   modelDisplayNames?: Readonly<Record<string, string>>;
   acceptsCustomModels?: boolean;
   preserveCustomModels?: boolean;
-  keepsUnlistedModels?: boolean;
   requiredEnvVars?: readonly string[];
   packageInstalled?: boolean;
   /**

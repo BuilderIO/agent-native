@@ -63,6 +63,7 @@ import {
   writeAgentAppModelDefaultSettings,
 } from "../agent/app-model-defaults.js";
 import { approvalKeyWithArguments } from "../agent/approval-key.js";
+import { ensureBuilderModelKnown } from "../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../agent/chatgpt-subscription-contract.js";
 import { readDefaultAgentEngineSetting } from "../agent/default-agent-engine.js";
 import { DEFAULT_ANTHROPIC_MODEL } from "../agent/default-model.js";
@@ -78,11 +79,6 @@ import {
   prepareProcessRunRequest,
 } from "../agent/durable-background.js";
 import { verifyDispatchedTurnGrant } from "../agent/durable-turn-grant.js";
-import { refreshBuilderModelCatalog } from "../agent/engine/builder-model-catalog.js";
-import {
-  BuilderModelNotSelectableError,
-  checkBuilderModelsSelectable,
-} from "../agent/engine/builder-model-validation.js";
 import { listChatGPTSubscriptionModels } from "../agent/engine/chatgpt-subscription-engine.js";
 import { getEngineLlmConnectionSource } from "../agent/engine/credential-owner.js";
 import {
@@ -181,6 +177,7 @@ import type {
 } from "../agent/types.js";
 import { getAppConfig } from "../app-config/index.js";
 import { readAppStateForCurrentTab } from "../application-state/script-helpers.js";
+import { isReversibleWriteInlineApprovalAction } from "../approval/reversible-write-policy.js";
 import { runChatThreadDataMigrations } from "../chat-threads/migrations.js";
 import {
   ChatThreadSourceAppRequiredError,
@@ -6269,6 +6266,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   })) ??
                   engine.defaultModel ??
                   resolvedModel;
+                if (engine.name === "builder") {
+                  await ensureBuilderModelKnown(modelCandidate);
+                }
                 const model = normalizeModelForEngine(engine, modelCandidate);
                 // Intentionally NOT setting `initialToolNames` here (unlike
                 // schedulerDeps/dispatcher above). `AgentTeamRunConfig.actions`
@@ -6374,7 +6374,6 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
         event: any,
       ) => {
         registerBuiltinEngines();
-        await refreshBuilderModelCatalog();
         const availableEngines = listAgentEngines();
         const directLoopbackRequest = isDirectLoopbackRequest(event);
         const chatGPTEnabled =
@@ -6614,15 +6613,16 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             }
           }
           if (entry.name === "builder") {
-            try {
-              await checkBuilderModelsSelectable([model]);
-            } catch (error) {
-              if (!(error instanceof BuilderModelNotSelectableError)) {
-                throw error;
-              }
-              setResponseStatus(event, error.statusCode);
-              return { error: error.message };
-            }
+            await ensureBuilderModelKnown(model);
+          }
+          if (
+            entry.name === "builder" &&
+            normalizeModelForEngine(entry, model) !== model
+          ) {
+            setResponseStatus(event, 400);
+            return {
+              error: `Model "${model}" is not supported by Builder. Choose one of: ${entry.supportedModels.join(", ")}`,
+            };
           }
 
           await writeAgentAppModelDefaultSettings(
@@ -10977,7 +10977,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             return { error: "Method not allowed" };
           }
           setResponseHeader(event, "Cache-Control", "no-store");
-          return { [AGENT_NATIVE_SUBMISSION_DEADLINES_CAPABILITY_ID]: true };
+          return agentChatCapabilities(httpActions);
         }),
       );
 
@@ -11870,6 +11870,26 @@ export function capabilitiesRouteMatches(
     capabilitiesRouteRequestPath(event),
     capabilitiesPath,
   );
+}
+
+export const ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID =
+  "x-agent-native-ask-before-row-changes" as const;
+
+export function agentChatCapabilities(
+  actions: Record<
+    string,
+    Pick<ActionEntry, "needsApproval" | "userTurn" | "requiresUserTurn">
+  >,
+): Record<string, true> {
+  const usesRowChangeApproval = Object.values(actions).some((entry) =>
+    isReversibleWriteInlineApprovalAction(entry),
+  );
+  return {
+    [AGENT_NATIVE_SUBMISSION_DEADLINES_CAPABILITY_ID]: true,
+    ...(usesRowChangeApproval
+      ? { [ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID]: true }
+      : {}),
+  };
 }
 
 export function matchesCapabilitiesRoutePath(
