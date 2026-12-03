@@ -159,7 +159,7 @@ moduleApi.syncBuiltinESMExports();
     ]);
     assert.match(
       text.stdout,
-      /fleet: 3\/5 A2A tasks failed or open, excluding canceled \(non-completed rate: 60\.0%\)/,
+      /fleet: 3\/5 A2A tasks failed or remain open \(60\.0%\)/,
     );
     assert.deepEqual(
       measured.reasons.sort((a: { reason: string }, b: { reason: string }) =>

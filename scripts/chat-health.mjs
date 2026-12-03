@@ -364,7 +364,9 @@ if (asJson) {
       `  ${"app".padEnd(11)}${"tasks".padStart(6)}${"ok".padStart(5)}${"fail".padStart(6)}${"open".padStart(6)}${"fail+open%".padStart(11)}${"p50s".padStart(6)}${"p90s".padStart(6)}${"failAvgs".padStart(9)}  top reasons`,
     );
     for (const r of withA2a.sort(
-      (a, b) => b.a2a.failed / b.a2a.tasks - a.a2a.failed / a.a2a.tasks,
+      (a, b) =>
+        (b.a2a.failed + b.a2a.open) / b.a2a.tasks -
+        (a.a2a.failed + a.a2a.open) / a.a2a.tasks,
     )) {
       const a = r.a2a;
       const rate = a.tasks > 0 ? (a.failed + a.open) / a.tasks : 0;
@@ -380,12 +382,12 @@ if (asJson) {
     const at = withA2a.reduce(
       (acc, r) => ({
         tasks: acc.tasks + r.a2a.tasks,
-        failed: acc.failed + r.a2a.failed + r.a2a.open,
+        failedOrOpen: acc.failedOrOpen + r.a2a.failed + r.a2a.open,
       }),
-      { tasks: 0, failed: 0 },
+      { tasks: 0, failedOrOpen: 0 },
     );
     console.log(
-      `\n  fleet: ${at.failed}/${at.tasks} A2A tasks failed or open, excluding canceled (non-completed rate: ${((at.failed / Math.max(at.tasks, 1)) * 100).toFixed(1)}%)`,
+      `\n  fleet: ${at.failedOrOpen}/${at.tasks} A2A tasks failed or remain open (${((at.failedOrOpen / Math.max(at.tasks, 1)) * 100).toFixed(1)}%)`,
     );
     console.log(
       "  failAvgs is how long a caller waits before being told it failed.",
