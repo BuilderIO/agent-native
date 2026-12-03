@@ -270,7 +270,7 @@ describe("getModelOptionLabel", () => {
     expect(getBuilderModelOptionLabel("gpt-6-3-sol")).toBe("GPT-6.3 Sol");
   });
 
-  it("does not invent untranslated fallback copy when no label is provided", () => {
+  it("labels a retired Builder model as old → new, without an engine suffix", () => {
     expect(
       getModelOptionLabel("claude-haiku-4-5-20251001", {
         name: "builder",
@@ -280,7 +280,7 @@ describe("getModelOptionLabel", () => {
     ).toBe("Claude Haiku 4.5 → Claude Haiku 5.5");
   });
 
-  it("does not show a Builder fallback for an Anthropic-supported model", () => {
+  it("labels a model Anthropic supports as itself", () => {
     expect(
       getModelOptionLabel("claude-fable-5", {
         name: "anthropic",
