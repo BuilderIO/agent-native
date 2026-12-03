@@ -30,6 +30,8 @@ on:
       - "templates/design/e2e/rails.ts"
       - "templates/design/e2e/sql-inline-bytes-scan.ts"
       - "templates/design/public/**"
+      - "templates/design/e2e/fixtures/seed-perf-stress-design.ts"
+      - "templates/design/scripts/canvas-bench/make-sweep-source.ts"
       - "templates/design/scripts/runtime-budget.json"
       - "templates/design/scripts/runtime-budget.ts"
       - "templates/design/scripts/design-export-validation/lib/compare.ts"
@@ -71,8 +73,8 @@ jobs:
       fail-fast: false
       matrix:
         shard: ${{ github.event_name == 'pull_request' && fromJSON('[1]') || fromJSON('[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]') }}
-        # Heap, blanked screens and the live-editor pool on a production build;
-        # the gates and their reasons are in templates/design/scripts/runtime-budget.json.
+        # Heap, blanked screens, the live-editor pool and the big-board counts
+        # on a production build; the gates and their reasons are in templates/design/scripts/runtime-budget.json.
         include:
           - shard: runtime-budget
     services:
