@@ -4,6 +4,7 @@ import {
   useBuilderConnectFlow,
 } from "@agent-native/toolkit/app/settings";
 import { IconExternalLink, IconLoader2 } from "@tabler/icons-react";
+import { useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -19,11 +20,16 @@ export function isNotesSetupError(error: unknown): boolean {
 
 export function MeetingNotesSetupCard({ onRetry }: { onRetry: () => void }) {
   const t = useT();
+  const connectStartedHere = useRef(false);
   const builderConnect = useBuilderConnectFlow({
     provisionAccount: true,
     trackingSource: "clips_meeting_notes",
     trackingFlow: "meeting_notes",
-    onConnected: () => onRetry(),
+    onConnected: () => {
+      if (!connectStartedHere.current) return;
+      connectStartedHere.current = false;
+      onRetry();
+    },
   });
   const connected = builderConnect.statusResolved && builderConnect.configured;
   const statusPending =
@@ -66,6 +72,10 @@ export function MeetingNotesSetupCard({ onRetry }: { onRetry: () => void }) {
             flow={builderConnect}
             side="bottom"
             align="end"
+            onConnect={(provisionAccount) => {
+              connectStartedHere.current = true;
+              builderConnect.start({ provisionAccount });
+            }}
           >
             <Button
               type="button"

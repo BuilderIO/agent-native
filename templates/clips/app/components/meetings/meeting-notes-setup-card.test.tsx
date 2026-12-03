@@ -5,7 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   useBuilderConnectFlow: vi.fn(),
+  start: vi.fn(),
   latestConnectOptions: undefined as { onConnected?: () => void } | undefined,
+  latestPopoverProps: undefined as
+    | { onConnect?: (provisionAccount: boolean) => void }
+    | undefined,
 }));
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -17,9 +21,13 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
     mocks.latestConnectOptions = options;
     return mocks.useBuilderConnectFlow(options);
   },
-  BuilderConnectPopover: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
+  BuilderConnectPopover: (props: {
+    children: React.ReactNode;
+    onConnect?: (provisionAccount: boolean) => void;
+  }) => {
+    mocks.latestPopoverProps = props;
+    return <>{props.children}</>;
+  },
 }));
 
 import {
@@ -34,6 +42,7 @@ function flowState(overrides: Record<string, unknown> = {}) {
     statusUnavailable: false,
     connecting: false,
     error: null,
+    start: mocks.start,
     ...overrides,
   };
 }
@@ -60,7 +69,9 @@ describe("MeetingNotesSetupCard", () => {
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     mocks.useBuilderConnectFlow.mockReset().mockReturnValue(flowState());
+    mocks.start.mockReset();
     mocks.latestConnectOptions = undefined;
+    mocks.latestPopoverProps = undefined;
     host = document.createElement("div");
     document.body.append(host);
     root = createRoot(host);
@@ -93,10 +104,29 @@ describe("MeetingNotesSetupCard", () => {
   it("writes the notes once Builder.io connects", async () => {
     const onRetry = vi.fn();
     await render(onRetry);
+
+    await act(async () => mocks.latestPopoverProps?.onConnect?.(true));
+    expect(mocks.start).toHaveBeenCalledExactlyOnceWith({
+      provisionAccount: true,
+    });
     expect(onRetry).not.toHaveBeenCalled();
 
     await act(async () => mocks.latestConnectOptions?.onConnected?.());
     expect(onRetry).toHaveBeenCalledOnce();
+
+    await act(async () => mocks.latestConnectOptions?.onConnected?.());
+    expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  it("doesn't retry on its own when Builder.io was already connected", async () => {
+    mocks.useBuilderConnectFlow.mockReturnValue(
+      flowState({ configured: true }),
+    );
+    const onRetry = vi.fn();
+    await render(onRetry);
+
+    await act(async () => mocks.latestConnectOptions?.onConnected?.());
+    expect(onRetry).not.toHaveBeenCalled();
   });
 
   it("offers a retry instead when Builder.io is already connected", async () => {
