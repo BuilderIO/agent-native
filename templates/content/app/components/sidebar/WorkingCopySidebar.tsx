@@ -8,7 +8,7 @@ import {
   IconGitBranch,
 } from "@tabler/icons-react";
 import { useState, type MouseEvent } from "react";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 import { useCommentTimestamp } from "@/components/editor/CommentRow";
 import {
@@ -41,7 +41,6 @@ import {
   reloadWorkingCopyFiles,
   useWorkingCopies,
   useWorkingCopyFiles,
-  workingCopyOpenRequestUrl,
   workingCopyTree,
   type WorkingCopyTreeNode,
 } from "@/lib/working-copies";
@@ -87,14 +86,10 @@ function isPlainClick(event: MouseEvent) {
   );
 }
 
-function opensNewTab(event: MouseEvent) {
+function isModifiedPrimaryClick(event: MouseEvent) {
   return (
     event.button === 0 && (event.metaKey || event.ctrlKey || event.shiftKey)
   );
-}
-
-function openWorkingCopyPageInNewTab(folderId: string, path: string) {
-  window.open(workingCopyOpenRequestUrl(folderId, path), "_blank", "noopener");
 }
 
 function WorkingCopyRevision({
@@ -212,8 +207,13 @@ export function WorkingCopyFilesTree({
 }) {
   const t = useT();
   const location = useLocation();
+  const navigate = useNavigate();
   const onWorkingCopyRoute = isWorkingCopyRoute(location.pathname);
   const files = useWorkingCopyFiles(folderId);
+  const openInPlace = (path: string) => {
+    openWorkingCopyPage(folderId, path);
+    void navigate(WORKING_COPY_ROUTE, { replace: onWorkingCopyRoute });
+  };
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(
     () => new Set(ancestorPaths(activePath)),
   );
@@ -250,15 +250,15 @@ export function WorkingCopyFilesTree({
             onClick={(event) => {
               if (isPlainClick(event)) {
                 openWorkingCopyPage(folderId, page.path);
-              } else if (opensNewTab(event)) {
+              } else if (isModifiedPrimaryClick(event)) {
                 event.preventDefault();
-                openWorkingCopyPageInNewTab(folderId, page.path);
+                openInPlace(page.path);
               }
             }}
             onAuxClick={(event) => {
               if (event.button !== 1) return;
               event.preventDefault();
-              openWorkingCopyPageInNewTab(folderId, page.path);
+              openInPlace(page.path);
             }}
             icon={workingCopyIconValue(page.icon)}
             active={page.path === activePath}

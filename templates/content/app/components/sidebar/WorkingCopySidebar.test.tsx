@@ -3,7 +3,7 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 import { messagesByLocale } from "@/i18n-data";
@@ -216,7 +216,7 @@ describe("working-copy sidebar", () => {
     expect(tree?.hasAttribute("data-an-block")).toBe(true);
   });
 
-  it("opens a page in a new tab on a modified or middle click, naming the copy and page only in the fragment", async () => {
+  it("opens a page in place on a modified or middle click, since Desktop sends new windows to the system browser", async () => {
     (
       window as { agentNativeDesktop?: { contentFiles: unknown } }
     ).agentNativeDesktop = {
@@ -244,8 +244,10 @@ describe("working-copy sidebar", () => {
       await import("@/lib/working-copies");
     openWorkingCopyPage(FIX_ID, null);
     let selection: ReturnType<typeof useWorkingCopies> | undefined;
+    let pathname = "";
     function Selection() {
       selection = useWorkingCopies();
+      pathname = useLocation().pathname;
       return null;
     }
     const container = await render(
@@ -279,22 +281,27 @@ describe("working-copy sidebar", () => {
       ctrlKey: true,
     });
     await act(async () => roundtrip()?.dispatchEvent(modified));
+    expect(modified.defaultPrevented).toBe(true);
+    expect(pathname).toBe("/working-copy");
+    expect(selection).toMatchObject({
+      selectedId: FIX_ID,
+      activePath: "drafts/roundtrip.md",
+    });
+
+    const { openWorkingCopyPage: reopen } =
+      await import("@/lib/working-copies");
+    act(() => reopen(FIX_ID, null));
     const middle = new MouseEvent("auxclick", {
       bubbles: true,
       cancelable: true,
       button: 1,
     });
     await act(async () => roundtrip()?.dispatchEvent(middle));
-
-    const expected = `/working-copy#working-copy=${encodeURIComponent(FIX_ID)}&path=${encodeURIComponent("drafts/roundtrip.md")}`;
-    expect(open.mock.calls).toEqual([
-      [expected, "_blank", "noopener"],
-      [expected, "_blank", "noopener"],
-    ]);
-    expect(modified.defaultPrevented).toBe(true);
     expect(middle.defaultPrevented).toBe(true);
-    const target = new URL(expected, "https://content.example");
-    expect(`${target.pathname}${target.search}`).toBe("/working-copy");
-    expect(selection).toMatchObject({ selectedId: FIX_ID, activePath: null });
+    expect(selection).toMatchObject({
+      selectedId: FIX_ID,
+      activePath: "drafts/roundtrip.md",
+    });
+    expect(open).not.toHaveBeenCalled();
   });
 });

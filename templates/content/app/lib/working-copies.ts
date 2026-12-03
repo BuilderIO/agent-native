@@ -1,4 +1,3 @@
-import { appPath } from "@agent-native/core/client/api-path";
 import {
   isContentSourcePath,
   parseContentSourceFile,
@@ -22,7 +21,6 @@ import {
 export const WORKING_COPY_ROUTE = "/working-copy";
 const WORKING_COPY_PATH = /(?:^|\/)working-copy\/?$/i;
 const OPEN_REQUEST_HASH = "#working-copy=";
-const OPEN_REQUEST_PATH_PARAM = "&path=";
 const SELECTION_STORAGE_KEY = "content-working-copy-selection-v1";
 const LEGACY_NOT_FOUND_ERROR = "No local folder is linked.";
 const FOLDER_POLL_MS = 5_000;
@@ -536,40 +534,19 @@ export function acknowledgeVanishedWorkingCopy() {
   }
 }
 
-export function workingCopyOpenRequestUrl(
-  folderId: string,
-  path: string | null,
-) {
-  const request = `${OPEN_REQUEST_HASH}${encodeURIComponent(folderId)}${
-    path ? `${OPEN_REQUEST_PATH_PARAM}${encodeURIComponent(path)}` : ""
-  }`;
-  return `${appPath(WORKING_COPY_ROUTE)}${request}`;
-}
-
 export function takeWorkingCopyOpenRequest() {
   if (typeof window === "undefined") return;
   const { hash, pathname, search } = window.location;
   if (!hash.startsWith(OPEN_REQUEST_HASH)) return;
   window.history.replaceState(window.history.state, "", pathname + search);
-  const request = hash.slice(OPEN_REQUEST_HASH.length);
-  const separator = request.indexOf(OPEN_REQUEST_PATH_PARAM);
   let folderId = "";
-  let path: string | null = null;
   try {
-    folderId = decodeURIComponent(
-      separator === -1 ? request : request.slice(0, separator),
-    );
-    path =
-      separator === -1
-        ? null
-        : decodeURIComponent(
-            request.slice(separator + OPEN_REQUEST_PATH_PARAM.length),
-          ) || null;
+    folderId = decodeURIComponent(hash.slice(OPEN_REQUEST_HASH.length));
   } catch {
     // coercion-ok: a malformed request names no working copy to open.
     return;
   }
-  if (folderId) openWorkingCopyPage(folderId, path);
+  if (folderId) openWorkingCopyPage(folderId, null);
 }
 
 export function installWorkingCopyOpenRequests() {

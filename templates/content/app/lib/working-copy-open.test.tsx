@@ -132,36 +132,6 @@ describe("a working copy Desktop opens", () => {
     await app.unmount();
   });
 
-  it("opens the page a new tab names in the fragment, never in the URL's path or query", async () => {
-    vi.resetModules();
-    const store: Store = await import("./working-copies");
-    const url = new URL(
-      store.workingCopyOpenRequestUrl(FOLDER_ID, FILE_PATH),
-      "https://content.example",
-    );
-    expect(url.pathname).toBe("/working-copy");
-    expect(url.search).toBe("");
-    expect(url.hash).toBe(
-      `#working-copy=${encodeURIComponent(FOLDER_ID)}&path=${encodeURIComponent(FILE_PATH)}`,
-    );
-
-    window.history.replaceState(null, "", `${url.pathname}${url.hash}`);
-    vi.resetModules();
-    const opened: Store = await import("./working-copies");
-    opened.installWorkingCopyOpenRequests();
-
-    expect(window.location.pathname).toBe("/working-copy");
-    expect(window.location.hash).toBe("");
-    expect(window.location.href).not.toContain(FOLDER_ID);
-    expect(window.location.href).not.toContain("launch-plan");
-    expect(
-      JSON.parse(
-        window.sessionStorage.getItem("content-working-copy-selection-v1") ??
-          "null",
-      ),
-    ).toEqual({ folderId: FOLDER_ID, path: FILE_PATH, mainFolderId: null });
-  });
-
   it("takes the copy named on a full page load out of the URL before anything reads it", async () => {
     window.history.replaceState(
       null,
