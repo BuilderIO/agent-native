@@ -1,12 +1,18 @@
+import { readDefaultAgentEngineSettingDetailed } from "../agent/default-agent-engine.js";
+import { PROVIDER_ENV_VARS } from "../agent/engine/provider-env-vars.js";
 import type { AgentEngine } from "../agent/engine/types.js";
 import { getAppConfig } from "../app-config/index.js";
 import { AN_STUDIO_FLAG } from "../feature-flags/registry.js";
 import { evaluateFeatureFlag } from "../feature-flags/store.js";
 import { registerRecurringSweepHandler } from "../jobs/sweep-hooks.js";
-import { resolveOrgIdForEmail } from "../org/index.js";
 import { getSetting, putSetting } from "../settings/store.js";
 import { getUserSetting } from "../settings/user-settings.js";
+import {
+  hasBuilderApiCredentialCustody,
+  hasStoredBuilderApiOAuthGrant,
+} from "./builder-api-auth.js";
 import { getBuilderOAuthSession } from "./builder-oauth.js";
+import { resolveSecretDetailed } from "./credential-provider.js";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -15,6 +21,12 @@ import {
 import { captureRouteError } from "./sentry.js";
 
 export const AN_USER_ID_HEADER = "x-agent-native-user-id";
+
+const resolveOrgIdForEmail: (typeof import("../org/context.js"))["resolveOrgIdForEmail"] =
+  (...args) =>
+    import("../org/context.js").then(({ resolveOrgIdForEmail }) =>
+      resolveOrgIdForEmail(...args),
+    );
 
 const AN_USER_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 
@@ -155,6 +167,37 @@ export function getAnStudioChatHooks(): AnStudioChatHooks | null {
   return chatHooks;
 }
 
+async function usesOwnAi(): Promise<boolean> {
+  if (
+    (await hasBuilderApiCredentialCustody()) ||
+    (await hasStoredBuilderApiOAuthGrant())
+  ) {
+    return true;
+  }
+  const saved = await readDefaultAgentEngineSettingDetailed();
+  if (
+    (saved.source === "user" || saved.source === "org") &&
+    typeof saved.value?.engine === "string"
+  ) {
+    return true;
+  }
+  const keys = await Promise.all(
+    PROVIDER_ENV_VARS.map((key) => resolveSecretDetailed(key)),
+  );
+  return keys.some(
+    ({ value, source }) =>
+      Boolean(value?.trim()) &&
+      (source === "user" || source === "org" || source === "workspace"),
+  );
+}
+
+function staysOnOwnAi(userEmail: string, reason: string): null {
+  console.info(
+    `[an-studio] chat for ${userEmail} stays on the user's own AI: ${reason}`,
+  );
+  return null;
+}
+
 export async function resolveAnStudioChatIdentity(): Promise<AnStudioChatIdentity | null> {
   const email = getAnStudioServiceAccountEmail();
   const userEmail = getRequestUserEmail();
@@ -165,7 +208,15 @@ export async function resolveAnStudioChatIdentity(): Promise<AnStudioChatIdentit
   });
   if (!enabled) return null;
   const record = await readAnStudioAccountRecord(userEmail);
-  if (!record?.netNew || !record.userId) return null;
+  if (!record) {
+    return staysOnOwnAi(userEmail, "no AN Studio account record yet");
+  }
+  if (!record.netNew || !record.userId) {
+    return staysOnOwnAi(userEmail, "account is not net-new");
+  }
+  if (await usesOwnAi()) {
+    return staysOnOwnAi(userEmail, "user has their own Builder or AI key");
+  }
   return {
     email,
     orgId: await resolveOrgIdForEmail(email),

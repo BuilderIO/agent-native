@@ -7,6 +7,7 @@ import {
 } from "../../credentials/index.js";
 import { isBlockedExtensionUrlWithDns } from "../../extensions/url-safety.js";
 import {
+  resolveAnStudioChatIdentity,
   tagAnStudioChatEngine,
   type AnStudioChatIdentity,
 } from "../../server/an-studio-service-account.js";
@@ -1495,6 +1496,9 @@ export async function resolveEngine(
       apiKeyProvenance,
     );
   }
+
+  const anStudio = await resolveAnStudioChatIdentity();
+  if (anStudio) return createAnStudioChatEngine(anStudio);
 
   const envEngine = getAppConfig().agent.engine;
   if (envEngine) {
