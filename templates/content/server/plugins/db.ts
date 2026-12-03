@@ -2055,6 +2055,16 @@ export const runContentMigrations = runMigrations(
       name: "content-document-full-width",
       sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS full_width INTEGER NOT NULL DEFAULT 0`,
     },
+    {
+      version: 153,
+      name: "content-document-version-names",
+      sql: `ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS name TEXT;
+      ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS named_by TEXT;
+      ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS named_at TEXT;
+      CREATE UNIQUE INDEX IF NOT EXISTS document_versions_owner_document_name_unique
+        ON document_versions (owner_email, document_id, lower(name))
+        WHERE name IS NOT NULL`,
+    },
   ],
   { table: "content_migrations" },
 );
