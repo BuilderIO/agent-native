@@ -253,6 +253,16 @@ describe("changeLanded and reapplyChange", () => {
     const readded = reapplyChange(baseline.html, addition, baseline.elements);
     expect(readded).toBe(added);
     expect(diff(dismissAll(readded ?? ""))).toEqual([]);
+    const lookalike = baseline.html.replace(
+      "<p ",
+      '<p data-agent-native-node-id="e">One</p><p ',
+    );
+    const duplicate = itemAt(diff(lookalike), 0);
+    if (!duplicate) throw new Error("expected an added change");
+    expect(changeLanded(duplicate, baseline.html, baseline.elements)).toBe(
+      false,
+    );
+    expect(changeLanded(duplicate, lookalike, baseline.elements)).toBe(true);
     expect(reapplyChange(readded ?? "", addition, baseline.elements)).toBe(
       readded,
     );

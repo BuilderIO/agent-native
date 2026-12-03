@@ -22,6 +22,7 @@ export interface PendingChange {
   after: string;
   scope: "all-copies" | { copyIndex: number };
   placedAfter?: SourceAnchor;
+  lookalikes?: number;
 }
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
@@ -98,7 +99,7 @@ export function diffFrameAgainstCapture(
     before: string,
     after: string,
     scope: PendingChange["scope"] = "all-copies",
-    placedAfter?: SourceAnchor,
+    extra?: Pick<PendingChange, "placedAfter" | "lookalikes">,
   ) =>
     changes.push({
       frameId: frame.id,
@@ -108,7 +109,7 @@ export function diffFrameAgainstCapture(
       before,
       after,
       scope,
-      ...(placedAfter ? { placedAfter } : {}),
+      ...extra,
     });
 
   const compare = (base: Tree.Element, current: Tree.Element, id: string) => {
@@ -181,15 +182,14 @@ export function diffFrameAgainstCapture(
         const previous =
           position > 0 ? itemAt(currentKids, position - 1) : undefined;
         const previousId = previous && idOf(previous);
-        emit(
-          id,
-          inherited,
-          "add",
-          "",
-          serializeOuter(kid),
-          "all-copies",
-          previousId ? elements.get(previousId)?.anchor : undefined,
-        );
+        const previousAnchor = previousId
+          ? elements.get(previousId)?.anchor
+          : undefined;
+        emit(id, inherited, "add", "", serializeOuter(kid), "all-copies", {
+          lookalikes: baseKids.filter((other) => sameElement(other, kid))
+            .length,
+          ...(previousAnchor ? { placedAfter: previousAnchor } : {}),
+        });
       }
     }
 
@@ -354,16 +354,12 @@ export function setJustThisOne(
   return edit.result.status === "applied" ? edit.content : null;
 }
 
-function* descendants(parent: Parent): Generator<Tree.Element> {
-  for (const kid of parent.childNodes) {
-    if (!("tagName" in kid)) continue;
-    yield kid;
-    yield* descendants(kid);
-  }
+function sameElement(a: Tree.Element, b: Tree.Element): boolean {
+  return a.tagName === b.tagName && ownText(a) === ownText(b);
 }
 
 export function changeLanded(
-  change: Pick<PendingChange, "anchor" | "property" | "after">,
+  change: Pick<PendingChange, "anchor" | "property" | "after" | "lookalikes">,
   html: string,
   elements: Elements,
 ): boolean {
@@ -378,11 +374,10 @@ export function changeLanded(
     const added = itemAt(elementChildren(parseFragment(change.after)), 0);
     return (
       !!added &&
-      targets.some((target) =>
-        [...descendants(target)].some(
-          (el) =>
-            el.tagName === added.tagName && ownText(el) === ownText(added),
-        ),
+      targets.some(
+        (target) =>
+          elementChildren(target).filter((el) => sameElement(el, added))
+            .length > (change.lookalikes ?? 0),
       )
     );
   }
