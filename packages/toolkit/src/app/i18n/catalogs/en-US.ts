@@ -4133,6 +4133,23 @@ const messages = {
   "connectAgent.copiedToast":
     "Prompt copied — paste into Claude, ChatGPT, Codex, or your agent",
   "connectAgent.pillAriaLabel": "Copy prompt to connect this app to your agent",
+  "approvalsTab.noApprovals": "No approvals",
+  "approvalsTab.askBeforeRowChanges": "Ask before agents change rows",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Agents ask you before they change rows in a collection.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "No approvals is on, so agents don't ask.",
+  "notifications.title": "Notifications",
+  "notifications.markAllRead": "Mark all read",
+  "notifications.empty": "No notifications yet.",
+  "notifications.browserPrompt": "Get a system popup for new notifications.",
+  "notifications.enableBrowser": "Enable",
+  "notifications.dismiss": "Dismiss notification",
+  "notifications.unread_one": "{{count}} unread",
+  "notifications.unread_other": "{{count}} unread",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Warning",
+  "notifications.severity.critical": "Critical",
 } as const;
 
 export default messages;

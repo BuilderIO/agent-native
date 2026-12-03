@@ -4050,6 +4050,23 @@ const messages: ToolkitAgentChatTranslation = {
     "प्रॉम्प्ट कॉपी हो गया — इसे Claude, ChatGPT, Codex या अपने एजेंट में पेस्ट करें",
   "connectAgent.pillAriaLabel":
     "इस ऐप को अपने एजेंट से कनेक्ट करने के लिए प्रॉम्प्ट कॉपी करें",
+  "approvalsTab.noApprovals": "अनुमति की ज़रूरत नहीं",
+  "approvalsTab.askBeforeRowChanges": "एजेंट के पंक्तियाँ बदलने से पहले पूछें",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "एजेंट किसी संग्रह की पंक्तियाँ बदलने से पहले आपसे पूछते हैं।",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“अनुमति की ज़रूरत नहीं” चालू है, इसलिए एजेंट नहीं पूछते।",
+  "notifications.title": "सूचनाएँ",
+  "notifications.markAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
+  "notifications.empty": "अभी कोई सूचना नहीं है।",
+  "notifications.browserPrompt": "नई सूचनाओं के लिए सिस्टम पॉपअप पाएँ।",
+  "notifications.enableBrowser": "चालू करें",
+  "notifications.dismiss": "सूचना हटाएँ",
+  "notifications.unread_one": "{{count}} अपठित",
+  "notifications.unread_other": "{{count}} अपठित",
+  "notifications.severity.info": "जानकारी",
+  "notifications.severity.warning": "चेतावनी",
+  "notifications.severity.critical": "गंभीर",
 };
 
 export default messages;

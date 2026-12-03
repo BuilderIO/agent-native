@@ -4060,6 +4060,23 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "프롬프트가 복사되었습니다 — Claude, ChatGPT, Codex 또는 에이전트에 붙여 넣으세요",
   "connectAgent.pillAriaLabel": "이 앱을 에이전트에 연결하는 프롬프트 복사",
+  "approvalsTab.noApprovals": "승인 없음",
+  "approvalsTab.askBeforeRowChanges": "에이전트가 행을 변경하기 전에 확인",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "에이전트가 컬렉션의 행을 변경하기 전에 먼저 확인합니다.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "'승인 없음'이 켜져 있어 에이전트가 확인하지 않습니다.",
+  "notifications.title": "알림",
+  "notifications.markAllRead": "모두 읽음으로 표시",
+  "notifications.empty": "아직 알림이 없습니다.",
+  "notifications.browserPrompt": "새 알림을 시스템 팝업으로 받습니다.",
+  "notifications.enableBrowser": "사용",
+  "notifications.dismiss": "알림 닫기",
+  "notifications.unread_one": "읽지 않음 {{count}}개",
+  "notifications.unread_other": "읽지 않음 {{count}}개",
+  "notifications.severity.info": "정보",
+  "notifications.severity.warning": "경고",
+  "notifications.severity.critical": "심각",
 };
 
 export default messages;

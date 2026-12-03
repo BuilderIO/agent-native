@@ -4322,6 +4322,24 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt kopiert — in Claude, ChatGPT, Codex oder deinen Agenten einfügen",
   "connectAgent.pillAriaLabel":
     "Prompt kopieren, um diese App mit deinem Agenten zu verbinden",
+  "approvalsTab.noApprovals": "Keine Genehmigungen",
+  "approvalsTab.askBeforeRowChanges": "Fragen, bevor Agenten Zeilen ändern",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Agenten fragen dich, bevor sie Zeilen in einer Sammlung ändern.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "„Keine Genehmigungen“ ist an, daher fragen Agenten nicht.",
+  "notifications.title": "Benachrichtigungen",
+  "notifications.markAllRead": "Alle als gelesen markieren",
+  "notifications.empty": "Noch keine Benachrichtigungen.",
+  "notifications.browserPrompt":
+    "Erhalte bei neuen Benachrichtigungen einen Systemhinweis.",
+  "notifications.enableBrowser": "Aktivieren",
+  "notifications.dismiss": "Benachrichtigung ausblenden",
+  "notifications.unread_one": "{{count}} ungelesen",
+  "notifications.unread_other": "{{count}} ungelesen",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Warnung",
+  "notifications.severity.critical": "Kritisch",
 };
 
 export default messages;

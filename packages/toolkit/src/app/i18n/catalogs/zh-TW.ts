@@ -3800,6 +3800,23 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "已複製提示詞 — 貼到 Claude、ChatGPT、Codex 或你的代理程式中",
   "connectAgent.pillAriaLabel": "複製提示詞以將此應用程式連線到你的代理程式",
+  "approvalsTab.noApprovals": "無需核准",
+  "approvalsTab.askBeforeRowChanges": "代理程式變更資料列前先詢問",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "代理程式在變更集合中的資料列之前會先詢問你。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "「無需核准」已開啟，因此代理程式不會詢問。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "全部標為已讀",
+  "notifications.empty": "尚無通知。",
+  "notifications.browserPrompt": "有新通知時顯示系統提醒。",
+  "notifications.enableBrowser": "啟用",
+  "notifications.dismiss": "關閉通知",
+  "notifications.unread_one": "{{count}} 則未讀",
+  "notifications.unread_other": "{{count}} 則未讀",
+  "notifications.severity.info": "資訊",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "嚴重",
 };
 
 export default messages;

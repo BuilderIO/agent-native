@@ -258,6 +258,13 @@ export const FRAMEWORK_STORES: ReadonlyArray<
     () => import("../mcp/oauth-store.js").then((m) => m.mcpOauthStore),
   ],
   [
+    "mcp_script_approvals",
+    () =>
+      import("../mcp/script-approval-store.js").then(
+        (m) => m.mcpScriptApprovalStore,
+      ),
+  ],
+  [
     "mcp_script_ledger",
     () => import("../mcp/script-ledger.js").then((m) => m.mcpScriptLedgerStore),
   ],
