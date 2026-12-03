@@ -169,14 +169,6 @@ export function ensureHealthTable(): Promise<void> {
   return schedulerHealthStore.ready();
 }
 
-function isUniqueViolation(error: unknown): boolean {
-  const candidate = error as { code?: unknown; message?: unknown } | null;
-  return (
-    candidate?.code === "23505" ||
-    /unique|duplicate|already exists/i.test(String(candidate?.message ?? error))
-  );
-}
-
 function leaseRowId(appId: string): string {
   return rowIdForScope(appId, null);
 }
@@ -200,24 +192,20 @@ export async function acquireAutomationSchedulerLease(
   const expiresAt = now + leaseMs;
   const client = getDbExec();
 
-  try {
-    await client.execute({
-      sql: `INSERT INTO ${TABLE}
-        (id, app_id, org_id, last_checked_at, last_dispatched_at, last_error, runtime, updated_at, lease_owner, lease_expires_at)
-        VALUES (?, ?, NULL, NULL, NULL, NULL, 'recurring-jobs', ?, ?, ?)`,
-      args: [id, appId, now, owner, expiresAt],
-    });
-    return owner;
-  } catch (error) {
-    if (!isUniqueViolation(error)) throw error;
-  }
-
+  // One atomic statement: several isolates start their schedulers at once, and
+  // a plain INSERT made every loser raise a primary key error in the database.
   const result = await client.execute({
-    sql: `UPDATE ${TABLE}
-          SET lease_owner = ?, lease_expires_at = ?, updated_at = ?
-          WHERE id = ?
-            AND (lease_owner IS NULL OR lease_expires_at IS NULL OR lease_expires_at <= ?)`,
-    args: [owner, expiresAt, now, id, now],
+    sql: `INSERT INTO ${TABLE}
+        (id, app_id, org_id, last_checked_at, last_dispatched_at, last_error, runtime, updated_at, lease_owner, lease_expires_at)
+        VALUES (?, ?, NULL, NULL, NULL, NULL, 'recurring-jobs', ?, ?, ?)
+        ON CONFLICT (id) DO UPDATE
+          SET lease_owner = excluded.lease_owner,
+              lease_expires_at = excluded.lease_expires_at,
+              updated_at = excluded.updated_at
+          WHERE ${TABLE}.lease_owner IS NULL
+             OR ${TABLE}.lease_expires_at IS NULL
+             OR ${TABLE}.lease_expires_at <= ?`,
+    args: [id, appId, now, owner, expiresAt, now],
   });
   return Number(result.rowsAffected ?? 0) > 0 ? owner : null;
 }
@@ -291,71 +279,27 @@ export async function recordAutomationSchedulerHealth(input: {
   const rowId = rowIdForScope(appId, orgId);
   const now = Date.now();
   const checkedAt = input.checkedAt ?? now;
-  const existing = await getDbExec().execute({
-    sql: `SELECT * FROM ${TABLE} WHERE id = ? LIMIT 1`,
-    args: [rowId],
-  });
-  const row = existing.rows?.[0] as Record<string, unknown> | undefined;
-  if (row) {
-    await getDbExec().execute({
-      sql: `UPDATE ${TABLE}
-            SET last_checked_at = ?,
-                last_dispatched_at = ?,
-                last_error = ?,
-                runtime = ?,
-                updated_at = ?
-            WHERE id = ?`,
-      args: [
-        checkedAt,
-        input.dispatchedAt ?? row.last_dispatched_at ?? null,
-        input.error?.slice(0, MAX_ERROR_LENGTH) ?? null,
-        input.runtime ?? row.runtime ?? null,
-        now,
-        rowId,
-      ],
-    });
-    return;
-  }
-
-  try {
-    await getDbExec().execute({
-      sql: `INSERT INTO ${TABLE}
+  await getDbExec().execute({
+    sql: `INSERT INTO ${TABLE}
         (id, app_id, org_id, last_checked_at, last_dispatched_at, last_error, runtime, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: [
-        rowId,
-        appId,
-        orgId,
-        checkedAt,
-        input.dispatchedAt ?? null,
-        input.error?.slice(0, MAX_ERROR_LENGTH) ?? null,
-        input.runtime ?? null,
-        now,
-      ],
-    });
-  } catch (error) {
-    const message = String(
-      (error as { message?: unknown } | null)?.message ?? error,
-    );
-    if (!/unique|duplicate/i.test(message)) throw error;
-    await getDbExec().execute({
-      sql: `UPDATE ${TABLE}
-            SET last_checked_at = ?,
-                last_dispatched_at = COALESCE(?, last_dispatched_at),
-                last_error = ?,
-                runtime = ?,
-                updated_at = ?
-            WHERE id = ?`,
-      args: [
-        checkedAt,
-        input.dispatchedAt ?? null,
-        input.error?.slice(0, MAX_ERROR_LENGTH) ?? null,
-        input.runtime ?? null,
-        now,
-        rowId,
-      ],
-    });
-  }
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT (id) DO UPDATE
+          SET last_checked_at = excluded.last_checked_at,
+              last_dispatched_at = COALESCE(excluded.last_dispatched_at, ${TABLE}.last_dispatched_at),
+              last_error = excluded.last_error,
+              runtime = COALESCE(excluded.runtime, ${TABLE}.runtime),
+              updated_at = excluded.updated_at`,
+    args: [
+      rowId,
+      appId,
+      orgId,
+      checkedAt,
+      input.dispatchedAt ?? null,
+      input.error?.slice(0, MAX_ERROR_LENGTH) ?? null,
+      input.runtime ?? null,
+      now,
+    ],
+  });
 }
 
 export async function getAutomationSchedulerHealth(

@@ -10,7 +10,13 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("../db/client.js", () => ({
   getEnclosingTransactionDbExec: () => undefined,
-  getDbExec: () => ({ execute: mocks.execute }),
+  getDbExec: () => ({
+    // The loader first asks the catalog whether the resource tables exist.
+    execute: (query: { sql: string }) =>
+      query.sql.includes("to_regclass")
+        ? Promise.resolve({ rows: [{ present: true }] })
+        : mocks.execute(query),
+  }),
 }));
 
 vi.mock("../secrets/storage.js", () => ({
