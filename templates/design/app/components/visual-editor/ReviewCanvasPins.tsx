@@ -10,7 +10,6 @@ import {
   useSetReviewThreadUnread,
   useUpdateReviewComment,
 } from "@agent-native/core/client/review";
-import { uploadEditorImage } from "@agent-native/core/client/uploads";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type {
   ReviewComment,
@@ -27,9 +26,20 @@ import {
   ReviewCommentMenu,
   ReviewThreadCardFrame,
   ReviewThreadMenu,
+  MAX_REVIEW_COMMENT_IMAGES,
+  reviewCommentEditAttachments,
+  reviewCommentHiddenAttachments,
+  reviewCommentImageMetadata,
+  reviewCommentImages,
+  useReviewCommentDraft,
+  useReviewMentionPeople,
+  type ReviewCommentDraftScope,
+  type ReviewCommentImage,
+  type ReviewComposerFormatLabels,
   type ReviewMentionOption,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
+import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { canvasToScreenPoint, screenToCanvasPoint } from "@shared/canvas-math";
 import type { NodeRewriteTarget } from "@shared/node-rewrite";
 import {
@@ -40,7 +50,7 @@ import {
   resolveSourceEquivalentSelectorResult,
   type SourceEquivalentSelectorStatus,
 } from "@shared/source-equivalent-selector";
-import { IconMessageCircle, IconPhoto, IconX } from "@tabler/icons-react";
+import { IconMessageCircle } from "@tabler/icons-react";
 import {
   useCallback,
   useEffect,
@@ -66,9 +76,10 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { sendToDesignAgentChatAndConfirm } from "@/lib/agent-chat";
+import {
+  isDesignHostChatEmbed,
+  sendToDesignAgentChatAndConfirm,
+} from "@/lib/agent-chat";
 import {
   formatNodeRepromptSubmission,
   NODE_REPROMPT_PREVIEW_FAILED_EVENT,
@@ -79,9 +90,11 @@ import {
   useReviewAgent,
   useReviewAgentSurface,
 } from "@/lib/review-agent/review-agent-context";
-import { firstAgentMention } from "@/lib/review-agent/review-agent-models";
+import {
+  firstAgentMention,
+  isDefaultAgentMention,
+} from "@/lib/review-agent/review-agent-models";
 import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-requests";
-import { useReviewMentionPeople } from "@/lib/review-mention-people";
 import type { ReviewThreadAgentAction } from "@/lib/review-thread-agent-actions";
 import { cn } from "@/lib/utils";
 
@@ -192,20 +205,12 @@ interface ReviewSelectorBoxReply {
   selectorStatus: SourceEquivalentSelectorStatus;
 }
 
-interface ReviewImageAttachment {
-  url: string;
-  name: string;
-  contentType?: string;
-  provider?: string;
-}
-
 interface PendingReviewReaction {
   commentId: string;
   reaction: string;
   active: boolean;
 }
 
-const MAX_REVIEW_IMAGE_ATTACHMENTS = 5;
 const REVIEW_IDENTITY_SELECTOR =
   "[data-agent-native-node-id],[data-code-layer-id],[data-layer-id],[data-builder-id],[data-loc],[id]";
 
@@ -218,6 +223,18 @@ interface ReviewPopoverAnchor {
 interface CanvasCameraSnapshot {
   camera: { x: number; y: number; zoom: number };
   surfaceOrigin: { x: number; y: number };
+}
+
+/** The comment's revision now, when a write was refused for being stale. */
+function revisionConflictRevision(error: unknown): number | null {
+  if (!error || typeof error !== "object") return null;
+  const { errorCode, details } = error as {
+    errorCode?: unknown;
+    details?: { currentRevision?: unknown } | null;
+  };
+  if (errorCode !== "revision_conflict") return null;
+  const revision = details?.currentRevision;
+  return typeof revision === "number" ? revision : null;
 }
 
 function readCanvasCamera(canvas: HTMLElement): CanvasCameraSnapshot | null {
@@ -899,18 +916,27 @@ function regionBetween(
   return { xPct: left, yPct: top, widthPct, heightPct };
 }
 
-function reviewAttachmentMetadata(
-  attachments: readonly ReviewImageAttachment[],
-): Record<string, unknown>[] {
-  return attachments.map(({ url, name, contentType, provider }) => ({
-    url,
-    name,
-    ...(contentType ? { contentType } : {}),
-    ...(provider ? { provider } : {}),
-  }));
+/** The pin a kept new-comment draft sits on, when Design wrote it. */
+function storedReviewDraftPin(
+  context: unknown,
+): Pick<ReviewDraftPin, "id" | "anchor" | "metadata"> | null {
+  if (!context || typeof context !== "object") return null;
+  const pin = (context as { pin?: unknown }).pin;
+  if (!pin || typeof pin !== "object") return null;
+  const { id, anchor, metadata } = pin as Record<string, unknown>;
+  const parsed = parseReviewAnchor(anchor);
+  if (typeof id !== "string" || !parsed) return null;
+  return {
+    id,
+    anchor: parsed,
+    metadata:
+      metadata && typeof metadata === "object" && !Array.isArray(metadata)
+        ? (metadata as Record<string, unknown>)
+        : {},
+  };
 }
 
-function reviewAgentAttachments(attachments: readonly ReviewImageAttachment[]) {
+function reviewAgentAttachments(attachments: readonly ReviewCommentImage[]) {
   return attachments.map(({ url, name, contentType }) => ({
     type: "image",
     name,
@@ -925,6 +951,8 @@ function reviewAgentAttachments(attachments: readonly ReviewImageAttachment[]) {
 const WORKING_AREA_CHROME_SELECTOR =
   '[data-design-chrome-region="left-shell"], [data-design-chrome-region="right-panel"], [data-design-chrome-region="top-bar"]';
 const BOTTOM_TOOLBAR_SELECTOR = "[data-design-bottom-toolbar]";
+const BOTTOM_CHROME_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR}, [data-design-ask-agent-bar]`;
+const CAMERA_SETTLE_RESCAN_MS = 150;
 // The Pin comment tool, which the label cannot find: it is translated.
 const COMMENT_TOOL_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR} [data-design-toolbar-group="comment"] button`;
 const MAIN_SURFACE_SELECTOR =
@@ -1020,16 +1048,19 @@ function reviewVisibleRegion(canvas: HTMLElement): ReviewVisibleRegion {
           bottom: window.innerHeight,
         },
   );
-  const toolbar = document
-    .querySelector(BOTTOM_TOOLBAR_SELECTOR)
-    ?.getBoundingClientRect();
-  return {
-    ...area,
-    bottomNotch:
-      toolbar && toolbar.width > 0 && toolbar.height > 0
-        ? { left: toolbar.left, right: toolbar.right, top: toolbar.top }
-        : null,
-  };
+  let bottomNotch: ReviewVisibleRegion["bottomNotch"] = null;
+  document.querySelectorAll(BOTTOM_CHROME_SELECTOR).forEach((element) => {
+    const rect = element.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    bottomNotch = bottomNotch
+      ? {
+          left: Math.min(bottomNotch.left, rect.left),
+          right: Math.max(bottomNotch.right, rect.right),
+          top: Math.min(bottomNotch.top, rect.top),
+        }
+      : { left: rect.left, right: rect.right, top: rect.top };
+  });
+  return { ...area, bottomNotch };
 }
 
 export function ReviewCanvasPins({
@@ -1101,7 +1132,7 @@ export function ReviewCanvasPins({
   const [layoutTick, setLayoutTick] = useState(0);
   const [draftPin, setDraftPin] = useState<ReviewDraftPin | null>(null);
   const [draftAttachments, setDraftAttachments] = useState<
-    ReviewImageAttachment[]
+    ReviewCommentImage[]
   >([]);
   const [draftComposerOpen, setDraftComposerOpen] = useState(false);
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
@@ -1119,17 +1150,78 @@ export function ReviewCanvasPins({
   const pinElementsRef = useRef(new Map<string, HTMLButtonElement>());
   const focusFallbackRef = useRef<HTMLSpanElement | null>(null);
   const focusReturnRef = useRef<ReviewFocusReturn | null>(null);
-  const [replyDraft, setReplyDraft] = useState("");
   const [draftMentions, setDraftMentions] = useState<ReviewMention[]>([]);
-  const [replyAttachments, setReplyAttachments] = useState<
-    ReviewImageAttachment[]
-  >([]);
-  const [replyMentions, setReplyMentions] = useState<ReviewMention[]>([]);
   const [editCandidate, setEditCandidate] = useState<ReviewComment | null>(
     null,
   );
-  const [editDraft, setEditDraft] = useState("");
-  const [editMentions, setEditMentions] = useState<ReviewMention[]>([]);
+  // The revision an edit goes against once its author has been told the
+  // comment changed meanwhile, so saving again replaces it instead of being
+  // refused again. Kept for the edit it came from only.
+  const [editRevision, setEditRevision] = useState<{
+    comment: ReviewComment;
+    revision: number;
+  } | null>(null);
+  // Each box keeps its draft in the browser, so a reload doesn't lose it: a
+  // reply per thread, an edit per comment, and a new pin per screen, apart
+  // for each account.
+  const { session } = useSession();
+  const sessionOrgId = session?.orgId;
+  const draftScope = useMemo<ReviewCommentDraftScope>(
+    () => ({
+      resourceType,
+      resourceId,
+      userEmail: currentUserEmail,
+      orgId: sessionOrgId,
+    }),
+    [currentUserEmail, resourceId, resourceType, sessionOrgId],
+  );
+  const replyDraftState = useReviewCommentDraft(
+    draftScope,
+    activeThreadId ? `reply:${activeThreadId}` : null,
+  );
+  const {
+    text: replyDraft,
+    mentions: replyMentions,
+    images: replyAttachments,
+  } = replyDraftState.draft;
+  const editInitial = useMemo(
+    () =>
+      editCandidate
+        ? {
+            text: editCandidate.body,
+            mentions: [...editCandidate.mentions],
+            images: reviewCommentImages(editCandidate),
+          }
+        : undefined,
+    [editCandidate],
+  );
+  const editDraftState = useReviewCommentDraft(
+    draftScope,
+    editCandidate ? `edit:${editCandidate.id}` : null,
+    editInitial,
+  );
+  const {
+    text: editDraft,
+    mentions: editMentions,
+    images: editImages,
+  } = editDraftState.draft;
+  // Attachments the card doesn't show still count toward the server's five,
+  // so an edit keeps them and leaves room only for the rest.
+  const editHiddenAttachments = useMemo(
+    () => (editCandidate ? reviewCommentHiddenAttachments(editCandidate) : []),
+    [editCandidate],
+  );
+  const newDraftState = useReviewCommentDraft(
+    draftScope,
+    `new:${JSON.stringify([targetId, screenAnchorId])}`,
+  );
+  const newDraftRef = useRef(newDraftState);
+  newDraftRef.current = newDraftState;
+  const draftPinRef = useRef(draftPin);
+  draftPinRef.current = draftPin;
+  // The pin open when the screen changed belongs to the screen before, so it
+  // is never saved under the next one's draft.
+  const leftDraftPinRef = useRef<ReviewDraftPin | null>(null);
   const [deleteCandidate, setDeleteCandidate] = useState<ReviewComment | null>(
     null,
   );
@@ -1153,6 +1245,9 @@ export function ReviewCanvasPins({
   );
   const [agentSubmitting, setAgentSubmitting] = useState(false);
   const [frameNodeGeometry, setFrameNodeGeometry] = useState<
+    Record<string, ReviewFrameNodeGeometry>
+  >({});
+  const [frameSelectorGeometry, setFrameSelectorGeometry] = useState<
     Record<string, ReviewFrameNodeGeometry>
   >({});
   const [hoverTarget, setHoverTarget] = useState<ReviewHoverTarget | null>(
@@ -1287,16 +1382,28 @@ export function ReviewCanvasPins({
         const element =
           nodeElement ??
           (parsed.selector ? selectorElement(canvas, parsed.selector) : null);
+        const nodeGeometry = nodeId ? frameNodeGeometry[nodeId] : undefined;
+        const frameGeometry = element
+          ? nodeElement
+            ? nodeGeometry
+            : undefined
+          : (nodeGeometry ??
+            (parsed.selector
+              ? frameSelectorGeometry[parsed.selector]
+              : undefined));
         const point = relativeElementCanvasPoint(
           canvas,
           element,
           parsed.relativePoint,
-          nodeElement && nodeId ? frameNodeGeometry[nodeId] : undefined,
+          frameGeometry,
         );
         if (point) {
           return {
             point,
-            source: nodeElement ? ("node" as const) : ("selector" as const),
+            source:
+              nodeElement || (!element && nodeGeometry)
+                ? ("node" as const)
+                : ("selector" as const),
           };
         }
       }
@@ -1313,6 +1420,7 @@ export function ReviewCanvasPins({
       boardGeometry,
       canvas,
       frameNodeGeometry,
+      frameSelectorGeometry,
       optimisticAnchors,
       screenAnchorId,
       targetId,
@@ -1355,12 +1463,7 @@ export function ReviewCanvasPins({
   );
   const closeActiveThread = useCallback(() => {
     setActiveThreadId(null);
-    setReplyDraft("");
-    setReplyAttachments([]);
-    setReplyMentions([]);
     setEditCandidate(null);
-    setEditDraft("");
-    setEditMentions([]);
   }, []);
   const focusReturnTo = useCallback(
     (threadId: string | null): ReviewFocusReturn => ({
@@ -1379,8 +1482,16 @@ export function ReviewCanvasPins({
   }, [closeActiveThread, focusReturnTo]);
   const dismissDraft = useCallback(() => {
     focusReturnRef.current = focusReturnTo(null);
+    // Dismissing a new comment discards it. A reprompt never kept one, even
+    // once a failed send leaves it in comment mode, so the comment kept for
+    // the screen stays.
+    if (
+      draftMode === "comment" &&
+      draftPinRef.current?.metadata.mode !== "reprompt"
+    )
+      newDraftRef.current.clear();
     cancelDraft();
-  }, [cancelDraft, focusReturnTo]);
+  }, [cancelDraft, draftMode, focusReturnTo]);
   // The card or draft is unmounted by the time this runs, so focus is not
   // dropped to <body>. A deleted thread has no pin left and a draft never had
   // one: focus moves to the nearest pin, else the overlay's fallback target,
@@ -1470,7 +1581,23 @@ export function ReviewCanvasPins({
   const submitEdit = useCallback(() => {
     const comment = editCandidate;
     const body = editDraft.trim();
-    if (!comment || !body || updateComment.isPending) return;
+    if (!comment || (!body && !editImages.length) || updateComment.isPending)
+      return;
+    // Once the author has been told the comment changed, the save goes
+    // against the comment as it is now, as soon as the list has it.
+    const latest =
+      editRevision?.comment === comment
+        ? comments.data?.comments.find((item) => item.id === comment.id)
+        : undefined;
+    const base =
+      latest && latest.revision === editRevision?.revision ? latest : comment;
+    // Images go only when they changed. The edit's changes then apply to the
+    // comment's images as they are now, so it never drops ones the card
+    // doesn't show or ones changed since it opened.
+    const imagesChanged =
+      JSON.stringify(editImages) !==
+      JSON.stringify(reviewCommentImages(comment));
+    const sentDraft = editDraftState;
     updateComment.mutate(
       {
         resourceType,
@@ -1478,21 +1605,46 @@ export function ReviewCanvasPins({
         commentId: comment.id,
         body,
         mentions: editMentions,
+        ...(imagesChanged
+          ? {
+              attachments: reviewCommentEditAttachments(
+                comment,
+                base,
+                editImages,
+              ),
+            }
+          : {}),
+        // The edit is of the comment as it was opened, so a newer one refuses it.
+        ...(base.revision !== undefined
+          ? { expectedRevision: base.revision }
+          : {}),
       },
       {
         onSuccess: () => {
+          sentDraft.clear();
           setEditCandidate(null);
-          setEditDraft("");
-          setEditMentions([]);
         },
-        onError: (error) =>
-          reportWriteFailure(error, { label: t("review.postFailed") }),
+        onError: (error) => {
+          // The draft stays, and saving again goes against the comment as it
+          // is now.
+          const currentRevision = revisionConflictRevision(error);
+          if (currentRevision !== null) {
+            setEditRevision({ comment, revision: currentRevision });
+            toast.error(t("review.editChanged"));
+            return;
+          }
+          reportWriteFailure(error, { label: t("review.postFailed") });
+        },
       },
     );
   }, [
+    comments.data?.comments,
     editCandidate,
     editDraft,
+    editDraftState,
+    editImages,
     editMentions,
+    editRevision,
     resourceId,
     resourceType,
     t,
@@ -1527,71 +1679,12 @@ export function ReviewCanvasPins({
 
   useEffect(() => {
     if (!canvas) return;
-    let animationFrame = 0;
-    const resizeObserver = new ResizeObserver(() => bump());
-    // Chrome that mounted after the last pass is picked up on the next bump.
-    const observeChrome = () => {
-      document
-        .querySelectorAll(
-          `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_TOOLBAR_SELECTOR}`,
-        )
-        .forEach((region) => resizeObserver.observe(region));
-      const surface = canvas.closest(MAIN_SURFACE_SELECTOR);
-      if (surface) resizeObserver.observe(surface);
-    };
-    const bump = () => {
-      if (animationFrame) return;
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = 0;
-        observeChrome();
-        setLayoutTick((current) => current + 1);
-      });
-    };
-    resizeObserver.observe(canvas);
-    const iframe = canvas.querySelector<HTMLIFrameElement>(
-      "iframe[data-design-preview-iframe]",
-    );
-    if (iframe) resizeObserver.observe(iframe);
-    const frameShell = canvas.closest<HTMLElement>("[data-frame-shell]");
-    if (frameShell) resizeObserver.observe(frameShell);
-    observeChrome();
-    const layoutOwners = new Set<HTMLElement>();
-    for (const owner of [
-      canvas.querySelector<HTMLElement>("[data-multi-screen-canvas-world]"),
-      canvas.closest<HTMLElement>("[data-multi-screen-canvas-world]"),
-      frameShell,
-    ]) {
-      if (owner) layoutOwners.add(owner);
-    }
-    const mutationObservers = [...layoutOwners].map((owner) => {
-      const observer = new MutationObserver(bump);
-      observer.observe(owner, {
-        attributes: true,
-        attributeFilter: ["style"],
-      });
-      return observer;
-    });
-    window.addEventListener("resize", bump);
-    window.addEventListener("scroll", bump, { capture: true, passive: true });
-    iframe?.addEventListener("load", bump);
-    return () => {
-      if (animationFrame) window.cancelAnimationFrame(animationFrame);
-      resizeObserver.disconnect();
-      mutationObservers.forEach((observer) => observer.disconnect());
-      window.removeEventListener("resize", bump);
-      window.removeEventListener("scroll", bump, true);
-      iframe?.removeEventListener("load", bump);
-    };
-  }, [canvas]);
-
-  useEffect(() => {
-    if (!canvas) return;
-    const iframe = canvas.querySelector<HTMLIFrameElement>(
-      "iframe[data-design-preview-iframe]",
-    );
-    if (!iframe) return;
     const handleMessage = (event: MessageEvent) => {
-      if (event.source !== iframe.contentWindow || !event.data) return;
+      const iframe = canvas.querySelector<HTMLIFrameElement>(
+        "iframe[data-design-preview-iframe]",
+      );
+      if (!iframe || event.source !== iframe.contentWindow || !event.data)
+        return;
       if (event.data.type === "agent-native:review-layout") {
         setLayoutTick((current) => current + 1);
         return;
@@ -1752,6 +1845,54 @@ export function ReviewCanvasPins({
       "*",
     );
   }, [anchoredNodeIds, canvas, layoutTick, targetId]);
+
+  const selectorOnlyAnchors = useMemo(() => {
+    const anchors = new Map<string, string | null>();
+    for (const thread of threads) {
+      const parsed = parseReviewAnchor(thread.root.anchor);
+      if (parsed?.selector && parsed.relativePoint) {
+        anchors.set(parsed.selector, parsed.nodeId ?? null);
+      }
+    }
+    return [...anchors].sort(([left], [right]) => left.localeCompare(right));
+  }, [threads]);
+
+  useEffect(() => {
+    const iframe = canvas?.querySelector<HTMLIFrameElement>(
+      "iframe[data-design-preview-iframe]",
+    );
+    const missing = selectorOnlyAnchors
+      .filter(([, nodeId]) => !nodeId || !frameNodeGeometry[nodeId])
+      .map(([selector]) => selector);
+    if (!iframe?.contentWindow || iframe.contentDocument || !missing.length) {
+      setFrameSelectorGeometry((current) =>
+        Object.keys(current).length > 0 ? {} : current,
+      );
+      return;
+    }
+    const callbacks = frameCallbacksRef.current;
+    const correlationIds = missing.map((selector) => {
+      const correlationId = crypto.randomUUID();
+      callbacks.set(correlationId, (payload) => {
+        const box = frameBoxFromPayload(payload);
+        setFrameSelectorGeometry((current) => {
+          if (!box) {
+            if (!(selector in current)) return current;
+            const next = { ...current };
+            delete next[selector];
+            return next;
+          }
+          return { ...current, [selector]: box };
+        });
+      });
+      iframe.contentWindow?.postMessage(
+        { type: "agent-native:review-selector-rects", correlationId, selector },
+        "*",
+      );
+      return correlationId;
+    });
+    return () => correlationIds.forEach((id) => callbacks.delete(id));
+  }, [canvas, frameNodeGeometry, selectorOnlyAnchors]);
 
   useEffect(() => {
     if (
@@ -1973,9 +2114,6 @@ export function ReviewCanvasPins({
         ? nodePoint(canvas, nodeId, frameNodeGeometry[nodeId])
         : null) ?? { xPct: 50, yPct: 50 };
     setActiveThreadId(null);
-    setReplyDraft("");
-    setReplyAttachments([]);
-    setReplyMentions([]);
     setDraftAttachments([]);
     setDraftMentions([]);
     setPendingRepromptId(null);
@@ -2026,9 +2164,6 @@ export function ReviewCanvasPins({
       if (activeThreadId) {
         focusReturnRef.current = focusReturnTo(activeThreadId);
         setActiveThreadId(null);
-        setReplyDraft("");
-        setReplyAttachments([]);
-        setReplyMentions([]);
         return;
       }
       if (active) onClose();
@@ -2066,13 +2201,12 @@ export function ReviewCanvasPins({
   }, []);
 
   useEffect(() => {
+    leftDraftPinRef.current = draftPinRef.current;
     cancelDraft();
     setActiveThreadId(null);
-    setReplyDraft("");
-    setReplyAttachments([]);
-    setReplyMentions([]);
     setExpandedClusterKey(null);
     setFrameNodeGeometry({});
+    setFrameSelectorGeometry({});
     setOptimisticAnchors({});
     setOptimisticUnread({});
     migratedBoardAnchorIdsRef.current.clear();
@@ -2084,19 +2218,86 @@ export function ReviewCanvasPins({
     if (!hidden) return;
     cancelDraft();
     setActiveThreadId(null);
-    setReplyDraft("");
-    setReplyAttachments([]);
-    setReplyMentions([]);
     setExpandedClusterKey(null);
     if (active) onCloseRef.current();
   }, [active, cancelDraft, hidden]);
+
+  // Another account's unsent pin isn't this one's to see or write to: it
+  // stays kept for the account it was written in and leaves the canvas, and
+  // the effect below brings back this account's. It leaves before the new
+  // account's first paint, so not even a frame of it shows. A session loading
+  // into an organization is a change too, from the personal account a pin
+  // shown before then was kept for.
+  const draftAccountRef = useRef({ currentUserEmail, sessionOrgId });
+  useLayoutEffect(() => {
+    const previous = draftAccountRef.current;
+    draftAccountRef.current = { currentUserEmail, sessionOrgId };
+    if (
+      previous.currentUserEmail === currentUserEmail &&
+      previous.sessionOrgId === sessionOrgId
+    )
+      return;
+    if (!previous.currentUserEmail) return;
+    leftDraftPinRef.current = draftPinRef.current;
+    cancelDraft();
+  }, [cancelDraft, currentUserEmail, sessionOrgId]);
+
+  // In comment mode, a new comment kept on this screen comes back on its pin,
+  // closed, as a pin left with text does. Leaving comment mode hides it and
+  // keeps it. It runs after the resets above, and gives way to a reprompt
+  // asked for with comment mode, which opens its own pin.
+  const repromptDraftRequestRef = useRef(repromptDraftRequest);
+  repromptDraftRequestRef.current = repromptDraftRequest;
+  useEffect(() => {
+    if (hidden || !active) return;
+    if (repromptDraftRequestRef.current?.fileId === targetId) return;
+    const { draft, saved } = newDraftRef.current;
+    const pin = saved ? storedReviewDraftPin(draft.context) : null;
+    if (!pin) return;
+    setDraftMode("comment");
+    setDraftPin({ ...pin, draft: draft.text, resolutionTarget: "human" });
+    setDraftMentions(draft.mentions);
+    setDraftAttachments(draft.images);
+  }, [
+    active,
+    currentUserEmail,
+    hidden,
+    resourceId,
+    screenAnchorId,
+    sessionOrgId,
+    targetId,
+  ]);
+
+  useEffect(() => {
+    if (draftMode !== "comment" || !draftPin) return;
+    if (draftPin === leftDraftPinRef.current) return;
+    // A reprompt's pin holds an instruction for the agent, not a comment, even
+    // once a failed send leaves it open in comment mode, so it isn't kept.
+    if (draftPin.metadata.mode === "reprompt") return;
+    const store = newDraftRef.current;
+    if (!draftPin.draft.trim() && !draftAttachments.length) {
+      store.clear();
+      return;
+    }
+    store.update({
+      text: draftPin.draft,
+      mentions: draftMentions,
+      images: draftAttachments,
+      context: {
+        pin: {
+          id: draftPin.id,
+          anchor: draftPin.anchor,
+          metadata: draftPin.metadata,
+        },
+      },
+    });
+  }, [draftAttachments, draftMentions, draftMode, draftPin]);
 
   const dropCanvasPin = useCallback(
     (canvasPoint: ReviewCanvasPoint) => {
       if (!canvas || !canPost) return;
       const next = canvasAnchorAtPoint(canvas, canvasPoint);
       setActiveThreadId(null);
-      setReplyDraft("");
       setDraftMode("comment");
       setPendingRepromptId(null);
       setDraftPin((current) =>
@@ -2149,9 +2350,6 @@ export function ReviewCanvasPins({
         : null;
       if (!next) return;
       setActiveThreadId(null);
-      setReplyDraft("");
-      setReplyAttachments([]);
-      setReplyMentions([]);
       setDraftMentions([]);
       setDraftMode("comment");
       setPendingRepromptId(null);
@@ -2172,7 +2370,12 @@ export function ReviewCanvasPins({
         return;
       }
       const correlationId = crypto.randomUUID();
+      const frameX =
+        (clientX - iframeRect.left) * (iframe.clientWidth / iframeRect.width);
+      const frameY =
+        (clientY - iframeRect.top) * (iframe.clientHeight / iframeRect.height);
       frameCallbacksRef.current.set(correlationId, (payload) => {
+        const hitBox = frameBoxFromPayload(payload);
         const nodeId =
           typeof payload.nodeId === "string" ? payload.nodeId : undefined;
         const targetSelector =
@@ -2239,6 +2442,22 @@ export function ReviewCanvasPins({
           ) {
             if (!sourceSelectorKeepsIdentity) delete anchor.relativePoint;
           }
+          if (
+            !anchor.relativePoint &&
+            (anchor.nodeId || anchor.selector) &&
+            hitBox &&
+            hitBox.rect.width > 0 &&
+            hitBox.rect.height > 0
+          ) {
+            anchor.relativePoint = {
+              xPct: clampPercent(
+                ((frameX - hitBox.rect.left) / hitBox.rect.width) * 100,
+              ),
+              yPct: clampPercent(
+                ((frameY - hitBox.rect.top) / hitBox.rect.height) * 100,
+              ),
+            };
+          }
           const metadata = { ...current.metadata };
           if (nodeFoundById) delete metadata.targetSelector;
           else if (anchorSelector) metadata.targetSelector = anchorSelector;
@@ -2262,12 +2481,8 @@ export function ReviewCanvasPins({
         {
           type: "agent-native:review-anchor-at-point",
           correlationId,
-          x:
-            (clientX - iframeRect.left) *
-            (iframe.clientWidth / iframeRect.width),
-          y:
-            (clientY - iframeRect.top) *
-            (iframe.clientHeight / iframeRect.height),
+          x: frameX,
+          y: frameY,
         },
         "*",
       );
@@ -2494,9 +2709,16 @@ export function ReviewCanvasPins({
   const startAgentFromComment = useCallback(
     (comment: ReviewComment, mentions: readonly ReviewMention[]) => {
       const chip = firstAgentMention(mentions);
-      if (!chip || !reviewAgent) return;
-      const selection = reviewAgent.resolveMention(chip);
-      if (!selection) {
+      if (!chip) return;
+      if (isDefaultAgentMention(chip) && isDesignHostChatEmbed()) {
+        onDispatchCommentToAgent?.(comment);
+        return;
+      }
+      if (!reviewAgent) return;
+      const selection = isDefaultAgentMention(chip)
+        ? null
+        : reviewAgent.resolveMention(chip);
+      if (!selection && !isDefaultAgentMention(chip)) {
         toast.error(t("review.agent.startFailed"));
         return;
       }
@@ -2507,17 +2729,18 @@ export function ReviewCanvasPins({
         selection,
       });
     },
-    [reviewAgent, t],
+    [onDispatchCommentToAgent, reviewAgent, t],
   );
 
   const postDraft = useCallback(
     (
       pin: ReviewDraftPin,
-      attachments: readonly ReviewImageAttachment[],
+      attachments: readonly ReviewCommentImage[],
       mentions: readonly ReviewMention[],
     ) => {
       const body = pin.draft.trim();
-      if (!body || createComment.isPending) return;
+      if ((!body && !attachments.length) || createComment.isPending) return;
+      const sentDraft = newDraftRef.current;
       createComment.mutate(
         {
           resourceType,
@@ -2531,14 +2754,20 @@ export function ReviewCanvasPins({
           metadata: {
             ...pin.metadata,
             ...(attachments.length
-              ? { attachments: reviewAttachmentMetadata(attachments) }
+              ? { attachments: reviewCommentImageMetadata(attachments) }
               : {}),
           },
         },
         {
           onSuccess: (comment) => {
             cancelDraft();
-            if (pin.resolutionTarget === "agent") {
+            // A failed reprompt posted as a comment never was the screen's
+            // kept comment, so that stays.
+            if (pin.metadata.mode !== "reprompt") sentDraft.clear();
+            if (
+              pin.resolutionTarget === "agent" &&
+              !firstAgentMention(mentions)
+            ) {
               onDispatchCommentToAgent?.(comment);
             }
             startAgentFromComment(comment, mentions);
@@ -2561,10 +2790,7 @@ export function ReviewCanvasPins({
   );
 
   const submitReprompt = useCallback(
-    async (
-      pin: ReviewDraftPin,
-      attachments: readonly ReviewImageAttachment[],
-    ) => {
+    async (pin: ReviewDraftPin, attachments: readonly ReviewCommentImage[]) => {
       const instruction = pin.draft;
       const resolved = resolveReviewAnchor(pin.anchor, () => null);
       const nodeId = resolved?.anchor.nodeId;
@@ -2609,7 +2835,7 @@ export function ReviewCanvasPins({
         const submission = formatNodeRepromptSubmission({
           ...pending,
           subtreeHtml: isRenderedElement(element)
-            ? element.outerHTML
+            ? restoreCanvasImageUrls(element.outerHTML, window.location.origin)
             : undefined,
         });
         const delivery = await sendToDesignAgentChatAndConfirm(
@@ -2783,6 +3009,107 @@ export function ReviewCanvasPins({
   useEffect(() => {
     if (!planeMounted) clearHoverNode();
   }, [clearHoverNode, planeMounted]);
+
+  const rendersNothing =
+    hidden ||
+    !canvas ||
+    (!active &&
+      !draftPin &&
+      !deleteCandidate &&
+      !threads.some((thread) => thread.root.anchor));
+  useEffect(() => {
+    if (!rendersNothing) setLayoutTick((current) => current + 1);
+  }, [rendersNothing]);
+  useEffect(() => {
+    if (!canvas || rendersNothing) return;
+    let animationFrame = 0;
+    const resizeObserver = new ResizeObserver(() => bump());
+    const watchedRegions = new Set<Element>();
+    const observeChrome = (rescan: boolean) => {
+      if (rescan || [...watchedRegions].some((region) => !region.isConnected)) {
+        watchedRegions.clear();
+        document
+          .querySelectorAll(
+            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}`,
+          )
+          .forEach((region) => {
+            watchedRegions.add(region);
+            resizeObserver.observe(region);
+          });
+      }
+      const surface = canvas.closest(MAIN_SURFACE_SELECTOR);
+      if (surface) resizeObserver.observe(surface);
+    };
+    let rescanChrome = false;
+    const innerWorld = canvas.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-world]",
+    );
+    let lastPlacement: string | null = null;
+    const bump = (cameraOnly = false) => {
+      if (!cameraOnly) rescanChrome = true;
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = 0;
+        const rescan = rescanChrome;
+        observeChrome(rescan);
+        rescanChrome = false;
+        const rect = canvas.getBoundingClientRect();
+        const placement = `${rect.left},${rect.top},${rect.width},${rect.height},${innerWorld?.style.transform ?? ""}`;
+        if (cameraOnly && !rescan && placement === lastPlacement) return;
+        lastPlacement = placement;
+        setLayoutTick((current) => current + 1);
+      });
+    };
+    let settleTimer: number | null = null;
+    const bumpCamera = () => {
+      bump(true);
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        settleTimer = null;
+        bump();
+      }, CAMERA_SETTLE_RESCAN_MS);
+    };
+    resizeObserver.observe(canvas);
+    const iframe = canvas.querySelector<HTMLIFrameElement>(
+      "iframe[data-design-preview-iframe]",
+    );
+    if (iframe) resizeObserver.observe(iframe);
+    const frameShell = canvas.closest<HTMLElement>("[data-frame-shell]");
+    if (frameShell) resizeObserver.observe(frameShell);
+    observeChrome(true);
+    const layoutOwners = new Set<HTMLElement>();
+    for (const owner of [
+      canvas.querySelector<HTMLElement>("[data-multi-screen-canvas-world]"),
+      canvas.closest<HTMLElement>("[data-multi-screen-canvas-world]"),
+      frameShell,
+    ]) {
+      if (owner) layoutOwners.add(owner);
+    }
+    const mutationObservers = [...layoutOwners].map((owner) => {
+      const observer = new MutationObserver(bumpCamera);
+      observer.observe(owner, {
+        attributes: true,
+        attributeFilter: ["style"],
+      });
+      return observer;
+    });
+    const bumpResize = () => bump();
+    window.addEventListener("resize", bumpResize);
+    window.addEventListener("scroll", bumpCamera, {
+      capture: true,
+      passive: true,
+    });
+    iframe?.addEventListener("load", bumpResize);
+    return () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
+      resizeObserver.disconnect();
+      mutationObservers.forEach((observer) => observer.disconnect());
+      window.removeEventListener("resize", bumpResize);
+      window.removeEventListener("scroll", bumpCamera, true);
+      iframe?.removeEventListener("load", bumpResize);
+    };
+  }, [canvas, rendersNothing]);
 
   if (hidden || !canvas) return null;
   if (
@@ -3013,14 +3340,10 @@ export function ReviewCanvasPins({
                 }
               }}
               onClick={() => {
-                if (!draftPin?.draft.trim()) setDraftPin(null);
+                if (!draftPin?.draft.trim() && !draftAttachments.length)
+                  setDraftPin(null);
                 setDraftComposerOpen(false);
-                setReplyDraft("");
-                setReplyAttachments([]);
-                setReplyMentions([]);
                 setEditCandidate(null);
-                setEditDraft("");
-                setEditMentions([]);
                 if (threadIsUnread(thread.root.threadId)) {
                   setThreadUnread(thread, false);
                 }
@@ -3076,17 +3399,19 @@ export function ReviewCanvasPins({
                   editDraft={editDraft}
                   editMentions={editMentions}
                   updating={updateComment.isPending}
-                  onEdit={(comment) => {
-                    setEditCandidate(comment);
-                    setEditDraft(comment.body);
-                    setEditMentions([...comment.mentions]);
-                  }}
-                  onEditDraftChange={setEditDraft}
-                  onEditMentionsChange={setEditMentions}
+                  onEdit={(comment) => setEditCandidate(comment)}
+                  onEditDraftChange={editDraftState.setText}
+                  onEditMentionsChange={editDraftState.setMentions}
+                  editImages={editImages}
+                  editMaxImages={Math.max(
+                    0,
+                    MAX_REVIEW_COMMENT_IMAGES - editHiddenAttachments.length,
+                  )}
+                  onEditImagesChange={editDraftState.setImages}
+                  editImageTarget={editDraftState.target}
                   onEditCancel={() => {
+                    editDraftState.clear();
                     setEditCandidate(null);
-                    setEditDraft("");
-                    setEditMentions([]);
                   }}
                   onEditSubmit={submitEdit}
                   unread={threadIsUnread(thread.root.threadId)}
@@ -3130,14 +3455,16 @@ export function ReviewCanvasPins({
                   mentionSearching={mentionSearching}
                   mentionFailed={mentionFailed}
                   replyAttachments={replyAttachments}
-                  onReplyAttachmentsChange={setReplyAttachments}
-                  onReplyDraftChange={setReplyDraft}
-                  onReplyMentionsChange={setReplyMentions}
+                  onReplyAttachmentsChange={replyDraftState.setImages}
+                  replyImageTarget={replyDraftState.target}
+                  onReplyDraftChange={replyDraftState.setText}
+                  onReplyMentionsChange={replyDraftState.setMentions}
                   onClose={dismissActiveThread}
                   onReply={() => {
                     const body = replyDraft.trim();
-                    if (!body) return;
+                    if (!body && !replyAttachments.length) return;
                     const sentMentions = replyMentions;
+                    const sentDraft = replyDraftState;
                     replyComment.mutate(
                       {
                         resourceType,
@@ -3151,16 +3478,14 @@ export function ReviewCanvasPins({
                           ? {
                               metadata: {
                                 attachments:
-                                  reviewAttachmentMetadata(replyAttachments),
+                                  reviewCommentImageMetadata(replyAttachments),
                               },
                             }
                           : {}),
                       },
                       {
                         onSuccess: (comment) => {
-                          setReplyDraft("");
-                          setReplyAttachments([]);
-                          setReplyMentions([]);
+                          sentDraft.clear();
                           startAgentFromComment(comment, sentMentions);
                         },
                         onError: (error) =>
@@ -3239,8 +3564,6 @@ export function ReviewCanvasPins({
             onClick={() => {
               if (pendingRepromptId) return;
               setActiveThreadId(null);
-              setReplyDraft("");
-              setReplyAttachments([]);
               setDraftComposerOpen(true);
             }}
             active={draftComposerOpen}
@@ -3396,7 +3719,6 @@ function threadPinAuthors(thread: ReviewThread): ReviewPinAuthor[] {
 
 const MAX_NAMED_PIN_AUTHORS = 2;
 
-// What the pin shows: who is in the thread, how many comments, and its state.
 function reviewThreadPinLabel({
   t,
   formatList,
@@ -3661,150 +3983,6 @@ function ReviewPinCluster({
   );
 }
 
-function useReviewImageAttachments({
-  attachments,
-  disabled = false,
-  onChange,
-}: {
-  attachments: ReviewImageAttachment[];
-  disabled?: boolean;
-  onChange: (attachments: ReviewImageAttachment[]) => void;
-}) {
-  const t = useT();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const attachmentsRef = useRef(attachments);
-  attachmentsRef.current = attachments;
-  const mountedRef = useRef(true);
-  const [uploading, setUploading] = useState(false);
-
-  useEffect(
-    () => () => {
-      mountedRef.current = false;
-    },
-    [],
-  );
-
-  const handleFiles = async (files: FileList | null) => {
-    const remaining =
-      MAX_REVIEW_IMAGE_ATTACHMENTS - attachmentsRef.current.length;
-    const selected = Array.from(files ?? [])
-      .filter((file) => file.type.startsWith("image/"))
-      .slice(0, Math.max(0, remaining));
-    if (!selected.length) return;
-
-    setUploading(true);
-    const results = await Promise.allSettled(
-      selected.map(async (file) => {
-        const uploaded = await uploadEditorImage(file);
-        const url = uploaded.src.trim();
-        if (!url || /^data:/i.test(url)) {
-          throw new Error("Image upload did not return a durable URL.");
-        }
-        return {
-          url,
-          name: file.name || "image",
-          contentType: file.type || undefined,
-          ...(uploaded.provider ? { provider: uploaded.provider } : {}),
-        } satisfies ReviewImageAttachment;
-      }),
-    );
-    const uploaded = results.flatMap((result) =>
-      result.status === "fulfilled" ? [result.value] : [],
-    );
-    if (!mountedRef.current) return;
-    if (uploaded.length) {
-      onChange(
-        [...attachmentsRef.current, ...uploaded].slice(
-          0,
-          MAX_REVIEW_IMAGE_ATTACHMENTS,
-        ),
-      );
-    }
-    if (results.some((result) => result.status === "rejected")) {
-      toast.error(t("review.postFailed"));
-    }
-    setUploading(false);
-    if (inputRef.current) inputRef.current.value = "";
-  };
-
-  const toolsEnd = (
-    <>
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        data-review-attachment-button
-        className="size-7 rounded-full text-muted-foreground"
-        disabled={
-          disabled ||
-          uploading ||
-          attachments.length >= MAX_REVIEW_IMAGE_ATTACHMENTS
-        }
-        onClick={() => inputRef.current?.click()}
-        aria-label={t("review.attachImage")}
-      >
-        {uploading ? (
-          <Spinner className="size-4" />
-        ) : (
-          <IconPhoto className="size-4" />
-        )}
-      </Button>
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/*"
-        multiple
-        data-review-attachment-input
-        // Out of the accessibility tree: the image button above is the one
-        // named, tabbable control, and it clicks this input.
-        tabIndex={-1}
-        className="hidden"
-        onChange={(event) => void handleFiles(event.currentTarget.files)}
-      />
-    </>
-  );
-
-  const strip = attachments.length ? (
-    <div
-      data-review-attachments
-      className="flex flex-wrap items-center gap-1.5"
-    >
-      {attachments.map((attachment, index) => (
-        <div
-          key={`${attachment.url}-${index}`}
-          data-review-attachment
-          className="group relative size-10 overflow-hidden rounded-md border border-border bg-muted"
-        >
-          <img
-            src={attachment.url}
-            alt={attachment.name}
-            className="size-full object-cover"
-          />
-          <Button
-            type="button"
-            variant="secondary"
-            size="icon"
-            className="absolute right-0.5 top-0.5 size-5 opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
-            disabled={disabled || uploading}
-            onClick={() =>
-              onChange(
-                attachments.filter(
-                  (_, attachmentIndex) => attachmentIndex !== index,
-                ),
-              )
-            }
-            aria-label={t("designEditor.close")}
-          >
-            <IconX className="size-3" />
-          </Button>
-        </div>
-      ))}
-    </div>
-  ) : undefined;
-
-  return { uploading, toolsEnd, strip };
-}
-
 // Placement depends on the popover's own height, which is only known once its
 // content has rendered, so the frame measures itself before the first paint.
 function ReviewPopoverFrame({
@@ -3881,8 +4059,8 @@ function DraftComposer({
   onMentionQueryChange: (query: string) => void;
   mentionSearching: boolean;
   mentionFailed: boolean;
-  attachments: ReviewImageAttachment[];
-  onAttachmentsChange: (attachments: ReviewImageAttachment[]) => void;
+  attachments: ReviewCommentImage[];
+  onAttachmentsChange: (attachments: ReviewCommentImage[]) => void;
   onChange: (value: string) => void;
   onCancel: () => void;
   onSubmit: () => void;
@@ -3892,12 +4070,6 @@ function DraftComposer({
   submitting: boolean;
 }) {
   const t = useT();
-  const images = useReviewImageAttachments({
-    attachments,
-    disabled: submitting,
-    onChange: onAttachmentsChange,
-  });
-  const busy = submitting || images.uploading;
   return (
     <ReviewPopoverFrame anchor={anchor}>
       <ReviewThreadCardFrame
@@ -3933,9 +4105,11 @@ function DraftComposer({
             emojiLabel={t("review.addEmoji")}
             mentionLabel={t("review.mention")}
             noMentionsLabel={t("review.noMentions")}
-            commentToolsEnd={images.toolsEnd}
-            attachments={images.strip}
-            disabled={busy}
+            formatLabels={reviewFormatLabels(t)}
+            images={attachments}
+            onImagesChange={onAttachmentsChange}
+            {...reviewImageLabels(t)}
+            disabled={submitting}
             onChange={onChange}
             onSubmit={onSubmit}
             submittingTarget={submitting ? "human" : null}
@@ -3950,6 +4124,31 @@ function DraftComposer({
       </ReviewThreadCardFrame>
     </ReviewPopoverFrame>
   );
+}
+
+function reviewFormatLabels(
+  t: ReturnType<typeof useT>,
+): ReviewComposerFormatLabels {
+  return {
+    toolbar: t("review.format.toolbar"),
+    bold: t("review.format.bold"),
+    italic: t("review.format.italic"),
+    strike: t("review.format.strike"),
+    code: t("review.format.code"),
+    link: t("review.format.link"),
+    linkField: t("review.format.linkField"),
+    linkPlaceholder: t("review.format.linkPlaceholder"),
+    applyLink: t("review.format.applyLink"),
+    removeLink: t("review.format.removeLink"),
+  };
+}
+
+function reviewImageLabels(t: ReturnType<typeof useT>) {
+  return {
+    attachImageLabel: t("review.attachImage"),
+    removeImageLabel: t("review.removeImage"),
+    imageUploadFailedLabel: t("review.imageUploadFailed"),
+  };
 }
 
 // A reaction in flight shows on the chip before the server confirms it.
@@ -3992,6 +4191,10 @@ function ReviewThreadPopover({
   editingCommentId,
   editDraft,
   editMentions,
+  editImages,
+  editMaxImages,
+  onEditImagesChange,
+  editImageTarget,
   updating,
   onEdit,
   onEditDraftChange,
@@ -4020,6 +4223,7 @@ function ReviewThreadPopover({
   mentionFailed,
   replyAttachments,
   onReplyAttachmentsChange,
+  replyImageTarget,
   onReplyDraftChange,
   onReplyMentionsChange,
   onClose,
@@ -4038,6 +4242,10 @@ function ReviewThreadPopover({
   editingCommentId: string | null;
   editDraft: string;
   editMentions: readonly ReviewMention[];
+  editImages: readonly ReviewCommentImage[];
+  editMaxImages: number;
+  onEditImagesChange: (images: ReviewCommentImage[]) => void;
+  editImageTarget: string | null;
   updating: boolean;
   onEdit: (comment: ReviewComment) => void;
   onEditDraftChange: (value: string) => void;
@@ -4068,8 +4276,9 @@ function ReviewThreadPopover({
   onMentionQueryChange: (query: string) => void;
   mentionSearching: boolean;
   mentionFailed: boolean;
-  replyAttachments: ReviewImageAttachment[];
-  onReplyAttachmentsChange: (attachments: ReviewImageAttachment[]) => void;
+  replyAttachments: readonly ReviewCommentImage[];
+  onReplyAttachmentsChange: (attachments: ReviewCommentImage[]) => void;
+  replyImageTarget: string | null;
   onReplyDraftChange: (value: string) => void;
   onReplyMentionsChange: (mentions: ReviewMention[]) => void;
   onClose: () => void;
@@ -4084,11 +4293,6 @@ function ReviewThreadPopover({
     if (editingCommentId === null)
       cardRef.current?.focus({ preventScroll: true });
   }, [editingCommentId]);
-  const replyImages = useReviewImageAttachments({
-    attachments: replyAttachments,
-    disabled: replying || resolving,
-    onChange: onReplyAttachmentsChange,
-  });
   const resolvedStatus = thread.root.status === "resolved";
   const canToggleResolution =
     canResolve && (thread.root.status === "open" || resolvedStatus);
@@ -4165,6 +4369,12 @@ function ReviewThreadPopover({
             emojiLabel={t("review.addEmoji")}
             mentionLabel={t("review.mention")}
             noMentionsLabel={t("review.noMentions")}
+            formatLabels={reviewFormatLabels(t)}
+            images={editImages}
+            maxImages={editMaxImages}
+            onImagesChange={onEditImagesChange}
+            imageTarget={editImageTarget}
+            {...reviewImageLabels(t)}
             textareaProps={{ "aria-label": t("review.editComment") }}
             autoFocus
             disabled={updating}
@@ -4259,13 +4469,16 @@ function ReviewThreadPopover({
               mentionFailedLabel={t("review.mentionsFailed")}
               agentsLabel={t("review.agent.sectionLabel")}
               showCommentTools
-              commentToolsEnd={replyImages.toolsEnd}
-              attachments={replyImages.strip}
+              images={replyAttachments}
+              onImagesChange={onReplyAttachmentsChange}
+              imageTarget={replyImageTarget}
+              {...reviewImageLabels(t)}
               emojiLabel={t("review.addEmoji")}
               mentionLabel={t("review.mention")}
               noMentionsLabel={t("review.noMentions")}
+              formatLabels={reviewFormatLabels(t)}
               textareaProps={{ "data-review-reply-input": true }}
-              disabled={replying || resolving || replyImages.uploading}
+              disabled={replying || resolving}
               onChange={onReplyDraftChange}
               onSubmit={() => onReply()}
               submittingTarget={replying ? "human" : null}

@@ -73,4 +73,12 @@ describe("geometry freshness", () => {
       ),
     ).toEqual(["screen"]);
   });
+
+  it("treats the same frame with its keys in another order as fresh", () => {
+    const reordered = {
+      screen: { rotation: 45, height: 400, width: 400, y: 0, x: 0 },
+    };
+
+    expect(staleGeometryFrameIds(entry, reordered, entry.after)).toEqual([]);
+  });
 });

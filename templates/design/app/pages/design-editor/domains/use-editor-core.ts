@@ -1,7 +1,3 @@
-import {
-  isAssistantChatHistoryVersion,
-  type AssistantChatHistoryVersion,
-} from "@agent-native/core/client/agent-chat";
 import { useSession } from "@agent-native/core/client/hooks";
 import { isEmbedAuthActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
@@ -11,7 +7,6 @@ import {
 } from "@agent-native/core/client/mcp-app-host";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { useExternalAgentHost } from "@agent-native/toolkit/app/chat";
-import { type AssistantChatHistoryConfig } from "@agent-native/toolkit/app/chat/chat/history-types";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useState,
@@ -42,6 +37,7 @@ import {
 import { isBuilderHostEmbed } from "@/lib/builder-host-origin";
 import { leaveCanvasOutcomeDesign } from "@/lib/canvas-load-outcome";
 import { setCanvasOutcomeContext } from "@/lib/canvas-outcome-tracking";
+import { createDesignChatHistory } from "@/lib/design-chat-history";
 import { isEmbedChromeRequested } from "@/lib/embed-chrome";
 import { SHELL_DESIGN_ID } from "@/lib/shell-design";
 
@@ -76,6 +72,7 @@ import {
 import { usePerformanceBufferGuard } from "../performance-buffer-guard";
 import { endedTextEditClosesActiveSession } from "../text-edit-utils";
 import { type DesignTool, type EditorMode } from "../types";
+import { readVisualEditPublisherSession } from "../visual-edit-publisher-session";
 
 export function useEditorCore() {
   const t = useT();
@@ -137,6 +134,7 @@ export function useEditorCore() {
       embedded,
       embedChromeRequested,
       widgetEmbed,
+      minimalUiRequested: searchParams.get("minimalUi") === "1",
     });
   const [builderHostConfirmed, setBuilderHostConfirmed] = useState(() =>
     isBuilderHostEmbed(),
@@ -192,38 +190,10 @@ export function useEditorCore() {
     () => (id ? ({ type: "design" as const, id } as const) : null),
     [id],
   );
-  const designChatHistory = useMemo<
-    AssistantChatHistoryConfig | undefined
-  >(() => {
-    if (!designChatScope) return undefined;
-    const designId = designChatScope.id;
-    return {
-      list: {
-        action: "list-design-versions",
-        args: (threadId) => ({
-          designId,
-          limit: 100,
-          ...(threadId ? { threadId } : {}),
-        }),
-        getVersions: (result: unknown) => {
-          const versions =
-            result && typeof result === "object"
-              ? (result as { versions?: unknown }).versions
-              : undefined;
-          return Array.isArray(versions)
-            ? versions.filter(isAssistantChatHistoryVersion)
-            : null;
-        },
-      },
-      restore: {
-        action: "restore-design-version",
-        args: (version: AssistantChatHistoryVersion) => ({
-          designId,
-          versionId: version.id,
-        }),
-      },
-    };
-  }, [designChatScope]);
+  const designChatHistory = useMemo(
+    () => (id ? createDesignChatHistory(id) : undefined),
+    [id],
+  );
   const {
     link: detectedFigmaComposerLink,
     onComposerTextChange: handleComposerTextChange,
@@ -476,7 +446,7 @@ export function useEditorCore() {
   ] = useState<number | null>(null);
   const pendingVisualEditPublicationRevisionRef = useRef(0);
   const pendingVisualEditBridgeRevisionSyncKeyRef = useRef<string | null>(null);
-  const pendingVisualEditPublisherIdRef = useRef(crypto.randomUUID());
+  const pendingVisualEditPublisherIdRef = useRef<string>(crypto.randomUUID());
   const pendingVisualEditClearRequestedRef = useRef<string | null>(null);
   const pendingVisualEditHadPendingRef = useRef<string | null>(null);
   const pendingVisualEditHandoffPublicationRef =
@@ -492,9 +462,10 @@ export function useEditorCore() {
   const pendingVisualEditReloadedHandoffRef =
     useRef<VisualEditHandoffPublicationState | null>(null);
   useEffect(() => {
-    pendingVisualEditPublicationRevisionRef.current = 0;
+    const publisherSession = readVisualEditPublisherSession(id);
+    pendingVisualEditPublicationRevisionRef.current = publisherSession.revision;
     pendingVisualEditBridgeRevisionSyncKeyRef.current = null;
-    pendingVisualEditPublisherIdRef.current = crypto.randomUUID();
+    pendingVisualEditPublisherIdRef.current = publisherSession.publisherId;
     pendingVisualEditClearRequestedRef.current = null;
     pendingVisualEditHadPendingRef.current = null;
     pendingVisualEditHandoffPublicationRef.current = null;

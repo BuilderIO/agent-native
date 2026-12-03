@@ -12,13 +12,18 @@ import {
   normalizedDesignFileType,
   reassignDuplicatedNodeIds,
 } from "@/pages/design-editor/canvas-primitive-insert";
+import { savedFilenameFromResult } from "@/pages/design-editor/commands/file-creation-recovery";
 import {
   resolveCopiedScreenSourceFrame,
   resolveScreenViewPastePositions,
 } from "@/pages/design-editor/commands/paste-view-position";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
+import { getCanvasFrameGeometry } from "@/pages/design-editor/design-data-geometry-utils";
+import type { FileCreationHistoryEntry } from "@/pages/design-editor/history";
 import { getAllScreenFrameEntries } from "@/pages/design-editor/overview-camera";
 import type { DesignFile, DesignTool } from "@/pages/design-editor/types";
+
+let pasteScreensBatchSequence = 0;
 
 export interface PasteCopiedScreensArgs {
   canEditDesign: boolean;
@@ -26,6 +31,7 @@ export interface PasteCopiedScreensArgs {
   createFileMutation: ReturnType<
     typeof useActionMutation<undefined, undefined, "create-file">
   >;
+  designDataJsonRef: RefObject<Record<string, unknown>>;
   files: DesignFile[];
   getVisibleCanvasRect: () => VisibleCanvasRect | null;
   id: string | undefined;
@@ -33,6 +39,7 @@ export interface PasteCopiedScreensArgs {
   pasteCascadeRef: RefObject<number>;
   queryClient: QueryClient;
   queueFrameGeometrySave: (geometryById: CanvasFrameGeometryById) => void;
+  recordFileCreationHistoryEntry: (entry: FileCreationHistoryEntry) => void;
   setActiveFileId: Dispatch<SetStateAction<string | null>>;
   setActiveTool: Dispatch<SetStateAction<DesignTool>>;
   setOverviewSelectedScreenIds: Dispatch<SetStateAction<string[]>>;
@@ -48,6 +55,7 @@ export function runPasteCopiedScreens(
     canEditDesign,
     canvasFrameGeometryById,
     createFileMutation,
+    designDataJsonRef,
     files,
     getVisibleCanvasRect,
     id,
@@ -55,6 +63,7 @@ export function runPasteCopiedScreens(
     pasteCascadeRef,
     queryClient,
     queueFrameGeometrySave,
+    recordFileCreationHistoryEntry,
     setActiveFileId,
     setActiveTool,
     setOverviewSelectedScreenIds,
@@ -85,61 +94,78 @@ export function runPasteCopiedScreens(
         cascadeOffset: pasteCascadeRef.current * 16,
       });
   pasteCascadeRef.current += 1;
-  screens.forEach((screen, index) => {
+  pasteScreensBatchSequence += 1;
+  const historyBatchId = `paste-screens-${pasteScreensBatchSequence}`;
+  const pastedFrames: CanvasFrameGeometryById = {};
+  const creations = screens.map(async (screen, index) => {
     const filename = nextDuplicatedFilename(files, screen.filename);
     const content = reassignDuplicatedNodeIds(screen.content);
+    const fileType = normalizedDesignFileType(screen.fileType ?? "html");
     const sourceFrame = sourceFrames[index];
-    createFileMutation.mutate(
-      {
+    const viewPosition = viewPositions?.[index];
+    try {
+      const result = (await createFileMutation.mutateAsync({
         designId: id,
         filename,
         content,
-        fileType: normalizedDesignFileType(screen.fileType ?? "html"),
+        fileType,
         ...(screen.frameType ? { frameType: screen.frameType } : {}),
-      } as any,
-      {
-        onSuccess: (result: any) => {
-          const nextId = typeof result?.id === "string" ? result.id : null;
-          void queryClient.invalidateQueries({
-            queryKey: ["action", "get-design"],
-          });
-          if (!nextId) return;
-          const nextX = position
-            ? position.x + index * 16
-            : viewPositions
-              ? viewPositions[index]!.x
-              : (sourceFrame?.x ?? 0) + pasteOffset;
-          const nextY = position
-            ? position.y + index * 16
-            : viewPositions
-              ? viewPositions[index]!.y
-              : (sourceFrame?.y ?? 0) + pasteOffset;
-          queueFrameGeometrySave({
-            ...canvasFrameGeometryById,
-            [nextId]: {
-              ...screen.canvasFrame,
-              x: nextX,
-              y: nextY,
-            },
-          });
-          if (index === screens.length - 1) {
-            setActiveFileId(nextId);
-            setActiveTool("move");
-            setSelectedElement(null);
-            setSelectedLayerIdsState([nextId]);
-            viewModeRef.current = "overview";
-            setViewMode("overview");
-            setOverviewSelectedScreenIds([nextId]);
-          }
-        },
-        onError: (error: unknown) => {
-          toast.error(
-            error instanceof Error
-              ? error.message
-              : t("designEditor.toasts.screenDuplicateError"),
-          );
-        },
-      },
-    );
+        ifNameTaken: "next-free",
+      } as Parameters<typeof createFileMutation.mutateAsync>[0])) as unknown as
+        | Record<string, unknown>
+        | null
+        | undefined;
+      void queryClient.invalidateQueries({
+        queryKey: ["action", "get-design"],
+      });
+      const nextId = typeof result?.id === "string" ? result.id : null;
+      if (!nextId) return null;
+      const geometry = {
+        ...screen.canvasFrame,
+        x: position
+          ? position.x + index * 16
+          : viewPosition
+            ? viewPosition.x
+            : (sourceFrame?.x ?? 0) + pasteOffset,
+        y: position
+          ? position.y + index * 16
+          : viewPosition
+            ? viewPosition.y
+            : (sourceFrame?.y ?? 0) + pasteOffset,
+      };
+      pastedFrames[nextId] = geometry;
+      queueFrameGeometrySave({
+        ...getCanvasFrameGeometry(designDataJsonRef.current),
+        ...pastedFrames,
+      });
+      recordFileCreationHistoryEntry({
+        filename: savedFilenameFromResult(result, filename),
+        content,
+        fileType,
+        createdFileId: nextId,
+        geometry,
+        historyBatchId,
+      });
+      return nextId;
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : t("designEditor.toasts.screenDuplicateError"),
+      );
+      return null;
+    }
+  });
+  return Promise.all(creations).then((createdIds) => {
+    const pastedIds = createdIds.filter((nextId) => nextId !== null);
+    const lastId = pastedIds[pastedIds.length - 1];
+    if (!lastId) return;
+    setActiveFileId(lastId);
+    setActiveTool("move");
+    setSelectedElement(null);
+    setSelectedLayerIdsState(pastedIds);
+    viewModeRef.current = "overview";
+    setViewMode("overview");
+    setOverviewSelectedScreenIds(pastedIds);
   });
 }

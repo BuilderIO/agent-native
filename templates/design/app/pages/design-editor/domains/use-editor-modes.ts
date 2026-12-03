@@ -1,3 +1,4 @@
+import { useActionMutation } from "@agent-native/core/client/hooks";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
 import { type NodeRewriteProposal } from "@shared/node-rewrite";
@@ -28,6 +29,10 @@ import { runEscapeHotkey } from "../commands/escape-hotkey";
 import { runModeChange } from "../commands/mode-change";
 import { runRequestDarkStyles } from "../commands/request-dark-styles";
 import {
+  clearEditsDiscardedLocalEdits,
+  runFencedVisualEditClear,
+} from "../commands/visual-edit-publication-fence";
+import {
   clearOverviewInteractTarget,
   getFocusedScreenNavigationPlan,
 } from "../created-screen-navigation";
@@ -44,15 +49,17 @@ import {
   getScreenFrameOriginCanvas,
   shouldPopToOverviewOnZoomChange,
 } from "../overview-camera";
+import { discardPendingLiveEditCollections } from "../pending-edits";
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
-import { computeInteractZoomToFit } from "../responsive-interact";
+import {
+  computeInteractZoomToFit,
+  findInteractDevicePreset,
+  resolveInteractPreviewSize,
+} from "../responsive-interact";
 import { hasSelectableCodeLayerParent } from "../selection-state";
 import {
   commentModeReturnOptions,
   resolveCommentModeExit,
-  resolveDrawStateWithoutLab,
-  resolveModeForAnnotateLab,
-  shouldAutoEnableDrawOverlay,
 } from "../tool-state";
 import { type EditorMode } from "../types";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
@@ -60,6 +67,7 @@ import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
 import type { EditorContentAndComponents } from "./use-editor-content-and-components";
 import type { EditorCore } from "./use-editor-core";
 import type { EditorEditCommands } from "./use-editor-edit-commands";
+import type { EditorExportAndHandoff } from "./use-editor-export-and-handoff";
 import type { EditorFilesAndSaving } from "./use-editor-files-and-saving";
 import type { EditorGenerationAndAccess } from "./use-editor-generation-and-access";
 import type { EditorHistory } from "./use-editor-history";
@@ -80,6 +88,8 @@ export function useEditorModes({
   editorToolsAndVectors,
   editorLayoutAndStructure,
   editorEditCommands,
+  editorExportAndHandoff,
+  clearCodingHandoffError,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -92,6 +102,8 @@ export function useEditorModes({
   editorToolsAndVectors: EditorToolsAndVectors;
   editorLayoutAndStructure: EditorLayoutAndStructure;
   editorEditCommands: EditorEditCommands;
+  editorExportAndHandoff: EditorExportAndHandoff;
+  clearCodingHandoffError: () => void;
 }) {
   const {
     t,
@@ -150,12 +162,8 @@ export function useEditorModes({
     setRuntimeLayerSnapshotRequest,
     lastOverviewSelectedScreenIdsRef,
     applySelectionChange,
-    drawMode,
-    setDrawMode,
     pinMode,
     setPinMode,
-    focusedAnnotationSending,
-    annotateLab,
     canEditDesign,
     canCommentDesign,
     design,
@@ -168,15 +176,27 @@ export function useEditorModes({
     overviewScreens,
     remoteVisualEditPending,
     designSourceType,
+    visualEditPendingQuery,
+    settlePendingTweakSaves,
+    resetTweakSelectionsToSourceBaseline,
+    pendingTweakChanges,
+    persistedTweakSelectionsRevision,
   } = editorFilesAndSaving;
+  const {
+    pendingVisualEditPublicationQueueRef,
+    pendingVisualEditClearFenceRef,
+    layersPanelRef,
+  } = editorExportAndHandoff;
   const {
     setScreenZoom,
     setCameraCommand,
     cameraCommandNonceRef,
     screenZoomByIdRef,
+    interactDeviceName,
     setInteractDeviceName,
     interactDeviceSize,
     setInteractDeviceSize,
+    interactFormat,
     interactTheme,
     setInteractTheme,
     exportCanvasFrameGeometryById,
@@ -192,17 +212,37 @@ export function useEditorModes({
   const { zoom, canvasContainerRef, getOverviewFrameIframe } =
     editorLiveEditsAndPresence;
   const { setUiHidden } = editorContentAndComponents;
-  const {
-    setVectorEditingState,
-    selectionRevisionRef,
-    overviewAnnotationSending,
-    handleExitOverviewDrawMode,
-    handleExitFocusedDrawMode,
-  } = editorToolsAndVectors;
+  const { setVectorEditingState, selectionRevisionRef } = editorToolsAndVectors;
   const { showComments } = editorLayoutAndStructure;
   const { runCurrentUndo, runCurrentRedo } = editorEditCommands;
 
-  const [interactFitZoom, setInteractFitZoom] = useState(100);
+  const [interactAvailableSize, setInteractAvailableSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+  const interactPreviewSize = useMemo(
+    () =>
+      resolveInteractPreviewSize({
+        format: interactFormat,
+        category: findInteractDevicePreset(interactDeviceName)?.category,
+        device: interactDeviceSize,
+        available: interactAvailableSize,
+      }),
+    [
+      interactAvailableSize,
+      interactDeviceName,
+      interactDeviceSize,
+      interactFormat,
+    ],
+  );
+  const interactFitZoom = interactAvailableSize
+    ? computeInteractZoomToFit({
+        availableWidth: interactAvailableSize.width,
+        availableHeight: interactAvailableSize.height,
+        deviceWidth: interactPreviewSize.width,
+        deviceHeight: interactPreviewSize.height,
+      })
+    : 100;
   const [interactZoomChoice, setInteractZoomChoice] =
     useState<InteractZoomChoice>(INTERACT_ZOOM_FIT);
   const interactZoom = resolveInteractZoom(interactZoomChoice, interactFitZoom);
@@ -336,7 +376,6 @@ export function useEditorModes({
       setHoveredElement(null);
       setActiveTool(plan?.tool ?? "move");
       setMode(plan?.editorMode ?? "edit");
-      setDrawMode(plan?.drawMode ?? false);
       setPinMode(plan?.pinMode ?? false);
       clearOverviewInteractTarget({
         setOverviewInteractScreenId,
@@ -373,7 +412,6 @@ export function useEditorModes({
       setActiveTool,
       setCameraCommand,
       setCreatedOverviewLayerSelection,
-      setDrawMode,
       setHoveredElement,
       setMode,
       setOverviewInteractScreenId,
@@ -389,8 +427,6 @@ export function useEditorModes({
   const enterOverviewFromZoom = useCallback(
     (requestedMode?: EditorMode) => {
       if (viewModeRef.current === "overview") return;
-      const nextMode =
-        requestedMode && resolveModeForAnnotateLab(requestedMode, annotateLab);
       viewModeRef.current = "overview";
       pendingOverviewScreenSelectionRef.current = null;
       pendingOverviewLayerSelectionRef.current = null;
@@ -403,22 +439,20 @@ export function useEditorModes({
           setOverviewInteractScreenId,
           overviewInteractScreenIdRef,
         });
-        setDrawMode(nextMode === "annotate");
-        setPinMode(false);
-        setMode(
-          (currentMode) =>
-            nextMode ?? (currentMode === "annotate" ? "annotate" : "edit"),
-        );
+        // Comment mode is armed here: the view transition runs this callback
+        // later, so arming after the call would be overwritten by it.
+        const armsCommentPin = requestedMode === "comment";
+        setPinMode(armsCommentPin);
+        setMode(requestedMode ?? "edit");
         setSelectedElement(null);
         setHoveredElement(null);
-        setActiveTool(nextMode === "annotate" ? "draw" : "move");
+        setActiveTool(armsCommentPin ? "comment" : "move");
         setOverviewSelectedScreenIds(restoredOverviewSelection);
         setSelectedLayerIdsState(restoredOverviewSelection);
         setViewMode("overview");
       });
     },
     [
-      annotateLab,
       clearPendingOverviewLayerSelectionTimer,
       getRestoredOverviewSelection,
       overviewInteractScreenIdRef,
@@ -442,7 +476,6 @@ export function useEditorModes({
           setActiveFileId,
           setActiveTool,
           setCreatedOverviewLayerSelection,
-          setDrawMode,
           setHoveredElement,
           setInteractDeviceName,
           setInteractDeviceSize,
@@ -474,7 +507,7 @@ export function useEditorModes({
   const commentReturnOptionsRef =
     useRef<ReturnType<typeof commentModeReturnOptions>>(null);
   useEffect(() => {
-    if (mode === "annotate") return;
+    if (mode === "comment") return;
     commentReturnOptionsRef.current = commentModeReturnOptions(
       mode,
       activeFile?.id,
@@ -518,7 +551,6 @@ export function useEditorModes({
       return runModeChange(
         {
           activeFile,
-          annotateLab,
           canEditDesign,
           onPendingVisualEditsBlocked: () =>
             setPendingVisualEditRecoveryVisible(true),
@@ -536,7 +568,6 @@ export function useEditorModes({
           requestPendingVisualStyleRevert,
           setActiveFileId,
           setActiveTool,
-          setDrawMode,
           setMode,
           setPinMode,
           setSelectedElement,
@@ -559,7 +590,6 @@ export function useEditorModes({
     },
     [
       activeFile,
-      annotateLab,
       canEditDesign,
       setPendingVisualEditRecoveryVisible,
       remoteVisualEditPending,
@@ -634,70 +664,27 @@ export function useEditorModes({
     if (!responsiveInteractActive) return;
     const container = canvasContainerRef.current;
     if (!container) return;
-    const updateZoomToFit = () => {
-      setInteractFitZoom(
-        computeInteractZoomToFit({
-          availableWidth: Math.max(1, container.clientWidth - 48),
-          availableHeight: Math.max(1, container.clientHeight - 48),
-          deviceWidth: interactDeviceSize.width,
-          deviceHeight: interactDeviceSize.height,
-        }),
+    const measureAvailableSize = () => {
+      const width = Math.max(1, Math.round(container.clientWidth - 48));
+      const height = Math.max(1, Math.round(container.clientHeight - 48));
+      setInteractAvailableSize((current) =>
+        current?.width === width && current.height === height
+          ? current
+          : { width, height },
       );
     };
-    updateZoomToFit();
-    window.addEventListener("resize", updateZoomToFit);
+    measureAvailableSize();
+    window.addEventListener("resize", measureAvailableSize);
     const observer =
       typeof ResizeObserver === "undefined"
         ? null
-        : new ResizeObserver(updateZoomToFit);
+        : new ResizeObserver(measureAvailableSize);
     observer?.observe(container);
     return () => {
       observer?.disconnect();
-      window.removeEventListener("resize", updateZoomToFit);
+      window.removeEventListener("resize", measureAvailableSize);
     };
-  }, [
-    responsiveInteractActive,
-    interactDeviceSize.width,
-    interactDeviceSize.height,
-  ]);
-
-  useEffect(() => {
-    if (
-      embedded ||
-      !activeFile ||
-      annotateLab !== "on" ||
-      !shouldAutoEnableDrawOverlay({ mode, activeTool, pinMode })
-    ) {
-      return;
-    }
-    if (!canEditDesign) return;
-    setDrawMode(true);
-  }, [
-    activeFile?.id,
-    activeTool,
-    annotateLab,
-    canEditDesign,
-    embedded,
-    mode,
-    pinMode,
-  ]);
-
-  // The lab can turn off under an open editor (another tab, Settings). Drop the
-  // drawing state it owned so the canvas and the agent's context agree.
-  useEffect(() => {
-    const leftover = resolveDrawStateWithoutLab({
-      annotateLab,
-      activeTool,
-      drawMode,
-      pinMode,
-    });
-    if (!leftover) return;
-    setActiveTool("move");
-    setDrawMode(false);
-    if (leftover.dropAnnotateMode) {
-      setMode((current) => (current === "annotate" ? "edit" : current));
-    }
-  }, [activeTool, annotateLab, drawMode, pinMode]);
+  }, [responsiveInteractActive]);
 
   const handleViewModeToggle = useCallback(() => {
     if (viewModeRef.current === "overview") {
@@ -736,7 +723,6 @@ export function useEditorModes({
       setActiveTool("move");
       setMode("edit");
       setPinMode(false);
-      setDrawMode(false);
       if (activeBreakpointWidthStateRef.current !== undefined) {
         handleBreakpointBarSelect(undefined);
       }
@@ -778,31 +764,6 @@ export function useEditorModes({
     [],
   );
 
-  const handleSidebarScreenOverview = useCallback(() => {
-    const restoredOverviewSelection = getRestoredOverviewSelection();
-    explicitOverviewScreenSelectionRef.current = restoredOverviewSelection;
-    pendingOverviewScreenSelectionRef.current = null;
-    pendingOverviewLayerSelectionRef.current = null;
-    clearPendingOverviewLayerSelectionTimer();
-    setCreatedOverviewLayerSelection(null);
-    setOverviewSelectedScreenIds(restoredOverviewSelection);
-    setSelectedLayerIdsState(restoredOverviewSelection);
-    if (viewModeRef.current === "overview") {
-      setDrawMode(false);
-      setPinMode(false);
-      setMode("edit");
-      setSelectedElement(null);
-      setHoveredElement(null);
-      setActiveTool("move");
-      return;
-    }
-    enterOverviewFromZoom();
-  }, [
-    clearPendingOverviewLayerSelectionTimer,
-    enterOverviewFromZoom,
-    getRestoredOverviewSelection,
-  ]);
-
   const handleExitReviewCommentMode = useCallback(() => {
     const exit = resolveCommentModeExit(
       commentReturnOptionsRef.current,
@@ -815,7 +776,6 @@ export function useEditorModes({
     commentReturnOptionsRef.current = null;
     setPinMode(false);
     setOverviewCommentPinRequest(null);
-    setDrawMode(false);
     setActiveTool("move");
     if (exit.mode === "edit") setMode("edit");
   }, [files, handleModeChange, overviewScreens]);
@@ -840,12 +800,12 @@ export function useEditorModes({
     showComments();
     setActiveLeftPanel("threads");
     if (viewMode !== "overview") {
-      enterOverviewFromZoom("annotate");
+      enterOverviewFromZoom("comment");
+      return;
     }
     setActiveTool("comment");
-    setMode("annotate");
+    setMode("comment");
     setPinMode(true);
-    setDrawMode(false);
   }, [
     canCommentDesign,
     enterOverviewFromZoom,
@@ -934,22 +894,16 @@ export function useEditorModes({
           clearPendingOverviewLayerSelectionTimer();
           setCreatedOverviewLayerSelection(null);
         },
-        drawMode,
         enterOverviewFromZoom,
-        focusedAnnotationSending,
         handleBreakpointBarSelect,
         handleCloseKeyboardShortcuts,
-        handleExitFocusedDrawMode,
-        handleExitOverviewDrawMode,
         keyboardShortcutsOpen,
         mode,
-        overviewAnnotationSending,
         pinMode,
         selectedElement,
         selectedLayerIds: selectedLayerIdsState,
         setActiveTool,
         setCreatedOverviewLayerSelection,
-        setDrawMode,
         setHoveredElement,
         setMode,
         setOverviewClearSelectionRequest,
@@ -964,16 +918,11 @@ export function useEditorModes({
     activeTool,
     cancelActiveEditorDrag,
     clearPendingOverviewLayerSelectionTimer,
-    drawMode,
     enterOverviewFromZoom,
-    focusedAnnotationSending,
     handleBreakpointBarSelect,
     keyboardShortcutsOpen,
     handleCloseKeyboardShortcuts,
-    handleExitFocusedDrawMode,
-    handleExitOverviewDrawMode,
     mode,
-    overviewAnnotationSending,
     pinMode,
     applySelectionChange,
     selectedElement,
@@ -1209,30 +1158,46 @@ export function useEditorModes({
   }, []);
 
   const handleCycleSibling = useCallback(
-    (backwards: boolean) => {
+    (backwards: boolean, target: EventTarget | null) => {
       const selectedId =
         selectedLayerIdsState[selectedLayerIdsState.length - 1];
-      if (!selectedId) return;
+      if (!selectedId) return false;
+      const focusedRow =
+        target instanceof HTMLElement
+          ? target.closest<HTMLButtonElement>("[data-layer-row-button]")
+          : null;
+      if (focusedRow && focusedRow.dataset.layerNodeId !== selectedId) {
+        return false;
+      }
       const owner = codeLayerOwnerByNodeIdRef.current.get(selectedId);
-      if (!owner) return;
+      if (!owner) return false;
       const siblingOrder = findCodeLayerSiblingOrder(owner.tree, selectedId);
-      if (!siblingOrder || siblingOrder.siblingIds.length < 2) return;
-      const nextIndex =
-        (siblingOrder.index +
-          (backwards ? -1 : 1) +
-          siblingOrder.siblingIds.length) %
-        siblingOrder.siblingIds.length;
-      const nextId = siblingOrder.siblingIds[nextIndex];
-      if (!nextId) return;
-      const nextOwner = codeLayerOwnerByNodeIdRef.current.get(nextId);
-      if (!nextOwner || nextOwner.fileId !== owner.fileId) return;
-      selectCodeLayerNodesForHotkey(
-        nextOwner.fileId,
-        [nextOwner.node],
-        collectCodeLayerAncestors(nextOwner.tree, nextId),
-      );
+      if (!siblingOrder) return false;
+      const { index, siblingIds } = siblingOrder;
+      const direction = backwards ? -1 : 1;
+      const layersPanel = focusedRow ? layersPanelRef.current : null;
+      for (let offset = 1; offset < siblingIds.length; offset += 1) {
+        const nextIndex = index + direction * offset;
+        if (focusedRow && (nextIndex < 0 || nextIndex >= siblingIds.length)) {
+          return false;
+        }
+        const nextId =
+          siblingIds[(nextIndex + siblingIds.length) % siblingIds.length];
+        if (!nextId) continue;
+        if (focusedRow && !layersPanel?.canFocusRow(nextId)) continue;
+        const nextOwner = codeLayerOwnerByNodeIdRef.current.get(nextId);
+        if (!nextOwner || nextOwner.fileId !== owner.fileId) continue;
+        const selected = selectCodeLayerNodesForHotkey(
+          nextOwner.fileId,
+          [nextOwner.node],
+          collectCodeLayerAncestors(nextOwner.tree, nextId),
+        );
+        if (selected) layersPanel?.focusRow(nextId);
+        return selected;
+      }
+      return false;
     },
-    [selectCodeLayerNodesForHotkey, selectedLayerIdsState],
+    [layersPanelRef, selectCodeLayerNodesForHotkey, selectedLayerIdsState],
   );
 
   const handleSelectParentLayer = useCallback(() => {
@@ -1253,26 +1218,134 @@ export function useEditorModes({
       collectCodeLayerAncestors(parentOwner.tree, parentOwner.node.id),
     );
   }, [selectCodeLayerNodesForHotkey, selectedLayerIdsState]);
-  const handleAbortPendingVisualStyles = useCallback(() => {
-    if (
-      pendingVisualStyleEdits.length === 0 &&
-      pendingLiveNonStyleEdits.length === 0
-    ) {
-      return;
+  const clearEditsMutation = useActionMutation("clear-edits");
+  const handleClearPendingVisualEdits = useCallback(async () => {
+    const pending = visualEditPendingQuery.data;
+    if (!id) return;
+    const revision = pending?.revision;
+    const publisherId = pending?.publisherId;
+    const clearableHandoff =
+      pending !== undefined &&
+      pending.status !== "empty" &&
+      revision !== null &&
+      publisherId !== null &&
+      pending.canClear;
+    const hasLocalEdits =
+      pendingVisualStyleEdits.length > 0 ||
+      pendingLiveNonStyleEdits.length > 0 ||
+      pendingTweakChanges.length > 0;
+    const hasPendingHandoff =
+      pending !== undefined &&
+      (pending.status !== "empty" || pending.pendingEditCount > 0);
+    if (!hasLocalEdits && !clearableHandoff) return;
+
+    try {
+      const outcome = await runFencedVisualEditClear({
+        queueRef: pendingVisualEditPublicationQueueRef,
+        clearFenceRef: pendingVisualEditClearFenceRef,
+        clear: async (priorPublications) => {
+          let settledTweakSelectionsRevision: number | null = null;
+          if (!hasPendingHandoff || clearableHandoff) {
+            settledTweakSelectionsRevision = await settlePendingTweakSaves();
+          }
+          const expectedTweakSelectionsRevision =
+            settledTweakSelectionsRevision ??
+            pending?.tweakSelectionsRevision ??
+            persistedTweakSelectionsRevision;
+          if (expectedTweakSelectionsRevision === null) {
+            throw new Error("The saved tweak revision is unavailable.");
+          }
+          await priorPublications;
+          const pendingResult = await visualEditPendingQuery.refetch({
+            throwOnError: true,
+          });
+          const currentPending = pendingResult.data;
+          if (!currentPending) {
+            throw new Error("The current pending edit state is unavailable.");
+          }
+          const currentRevision = currentPending.revision;
+          const currentPublisherId = currentPending.publisherId;
+          const currentClearableHandoff =
+            currentPending.status !== "empty" &&
+            currentRevision !== null &&
+            currentPublisherId !== null &&
+            currentPending.canClear;
+          const result = await clearEditsMutation.mutateAsync({
+            designId: id,
+            expectedTweakSelectionsRevision,
+            ...(currentClearableHandoff
+              ? { revision: currentRevision, publisherId: currentPublisherId }
+              : {}),
+          });
+          if (!clearEditsDiscardedLocalEdits(result)) {
+            return { result, currentPending };
+          }
+          // Edits made while the clear ran are discarded too; reverting only
+          // the click-time snapshot would leave them painted but untracked.
+          requestPendingVisualStyleRevert(pendingVisualStyleEditsRef.current);
+          requestPendingLiveNonStyleRevert(pendingLiveNonStyleEditsRef.current);
+          discardPendingLiveEditCollections({
+            stylesRef: pendingVisualStyleEditsRef,
+            liveRef: pendingLiveNonStyleEditsRef,
+            clearState: clearPendingLiveEditState,
+          });
+          if (result.resetTweakSelections) {
+            resetTweakSelectionsToSourceBaseline();
+          }
+          return { result, currentPending };
+        },
+        discardedEdits: ({ result }) => clearEditsDiscardedLocalEdits(result),
+      });
+      if (outcome.status === "busy") return;
+      const { result, currentPending } = outcome.value;
+      if (!clearEditsDiscardedLocalEdits(result)) {
+        throw new Error(
+          "The pending edits changed before they could be cleared.",
+        );
+      }
+      if (
+        result.handoffCleared ||
+        result.revision === null ||
+        (currentPending.status === "empty" &&
+          currentPending.pendingEditCount === 0)
+      ) {
+        clearCodingHandoffError();
+        toast.dismiss("design-visual-edit-pending-publication");
+      }
+      window.setTimeout(() => handleModeChange("edit"), 50);
+      if (
+        result.handoffPending ||
+        (!result.resetTweakSelections && pendingTweakChanges.length > 0)
+      ) {
+        toast.warning(
+          t("designEditor.pendingVisualStyles.localPreviewsClearedToast"),
+        );
+      } else {
+        toast.success(t("designEditor.pendingVisualStyles.clearedToast"));
+      }
+    } catch {
+      toast.error(t("designEditor.pendingVisualStyles.clearFailedToast"));
     }
-    requestPendingVisualStyleRevert(pendingVisualStyleEdits);
-    requestPendingLiveNonStyleRevert(pendingLiveNonStyleEdits);
-    clearPendingLiveEditState();
-    window.setTimeout(() => handleModeChange("edit"), 50);
-    toast.success(t("designEditor.pendingVisualStyles.abortedToast"));
   }, [
+    clearEditsMutation,
+    clearCodingHandoffError,
     clearPendingLiveEditState,
     handleModeChange,
+    id,
+    pendingVisualEditPublicationQueueRef,
+    pendingVisualEditClearFenceRef,
     pendingLiveNonStyleEdits,
+    pendingLiveNonStyleEditsRef,
+    pendingTweakChanges.length,
+    persistedTweakSelectionsRevision,
     pendingVisualStyleEdits,
+    pendingVisualStyleEditsRef,
     requestPendingLiveNonStyleRevert,
     requestPendingVisualStyleRevert,
+    resetTweakSelectionsToSourceBaseline,
+    settlePendingTweakSaves,
     t,
+    visualEditPendingQuery.data,
   ]);
   const handleOverviewEditBreakpoint = useCallback(
     (screenId: string, _widthPx: number) => {
@@ -1282,6 +1355,7 @@ export function useEditorModes({
   );
 
   return {
+    interactPreviewSize,
     interactZoom,
     interactZoomChoice,
     handleInteractZoomChange: setInteractZoomChoice,
@@ -1295,13 +1369,11 @@ export function useEditorModes({
     responsiveInteractActive,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
-    handleExitResponsiveInteract,
     handleOverviewFrameAction,
     handleViewModeToggle,
     handleSidebarScreenSelect,
     handleReviewNodeRewrite,
     handleReviewPendingScreen,
-    handleSidebarScreenOverview,
     handleExitReviewCommentMode,
     handleOverviewCommentPin,
     handlePinToolToggle,
@@ -1314,7 +1386,7 @@ export function useEditorModes({
     handleEnterHotkey,
     handleCycleSibling,
     handleSelectParentLayer,
-    handleAbortPendingVisualStyles,
+    handleClearPendingVisualEdits,
     handleOverviewEditBreakpoint,
     ...interactControls,
   };

@@ -2,7 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
 import {
-  FontSizeField,
+  FONT_SIZE_SCALE,
   VisualFontFamilyPicker,
 } from "@agent-native/toolkit/design-tweaks";
 import {
@@ -56,7 +56,9 @@ import { cn } from "@/lib/utils";
 
 import { ScrubInput } from "../inspector";
 import { IconLayoutSettings } from "../inspector/design-icons";
+import { TokenScrubInput } from "../inspector/TokenScrubInput";
 import type { ElementInfo } from "../types";
+import { commitStylePatch } from "./field-primitives";
 import { DESIGN_FONT_SIZE_MIN } from "./font-size-scale";
 import { InspectorIconButton, InspectorSegment } from "./inspector-controls";
 import {
@@ -383,6 +385,8 @@ export function TypographyProperties({
   const canUploadFonts =
     fileUploadStatus.isSuccess && fileUploadStatus.data.configured === true;
   const fontUploadInputRef = useRef<HTMLInputElement>(null);
+  const fontUploadButtonRef = useRef<HTMLButtonElement>(null);
+  const showFontUpload = Boolean(designId && onFontUploaded);
   const [fontUploading, setFontUploading] = useState(false);
   const [storageSetupOpen, setStorageSetupOpen] = useState(false);
   const fileStorageMissing =
@@ -541,19 +545,15 @@ export function TypographyProperties({
     element.boundingRect.height,
   );
   const setResizeMode = (mode: TextResizeMode) => {
-    if (mode === "auto-width") {
-      onStyleChange("width", "max-content");
-      onStyleChange("height", "auto");
-      onStyleChange("whiteSpace", "pre-wrap");
-    } else if (mode === "auto-height") {
-      onStyleChange("width", currentWidth);
-      onStyleChange("height", "auto");
-      onStyleChange("whiteSpace", "normal");
-    } else {
-      onStyleChange("width", currentWidth);
-      onStyleChange("height", currentHeight);
-      onStyleChange("whiteSpace", "normal");
-    }
+    commitStylePatch(
+      {
+        width: mode === "auto-width" ? "max-content" : currentWidth,
+        height: mode === "fixed" ? currentHeight : "auto",
+        whiteSpace: mode === "auto-width" ? "pre-wrap" : "normal",
+      },
+      onStyleChange,
+      onStylesChange,
+    );
   };
 
   const display = (styles.display || "").toLowerCase();
@@ -582,76 +582,110 @@ export function TypographyProperties({
   };
 
   return (
-    <PanelSection title={t("editPanel.sections.typography")}>
+    <PanelSection
+      title={t("editPanel.sections.typography")}
+      actions={
+        <TypographyDetailsPopover
+          resizeMode={resizeMode}
+          onResizeModeChange={setResizeMode}
+          underlineActive={underlineActive}
+          strikethroughActive={strikethroughActive}
+          onToggleUnderline={() => toggleTextDecorationLine("underline")}
+          onToggleStrikethrough={() => toggleTextDecorationLine("line-through")}
+          textCase={textCase}
+          textCaseIsMixed={textTransformIsMixed}
+          onTextCaseChange={setTextCase}
+          truncationEnabled={truncationEnabled}
+          truncationLineCount={truncationLineCount ?? 1}
+          truncationMixed={lineClampIsMixed}
+          truncationToggleDisabled={
+            lineClampIsMixed ||
+            !onStylesChange ||
+            (!truncationEnabled && resizeMode === "fixed")
+          }
+          truncationLineCountDisabled={
+            !onStylesChange || resizeMode === "fixed"
+          }
+          onTruncationEnabledChange={(enabled) =>
+            applyTextTruncation(enabled, truncationLineCount ?? 1)
+          }
+          onTruncationLineCountChange={(value, meta) =>
+            applyTextTruncation(true, value, meta)
+          }
+        />
+      }
+    >
       {/* Row 1: font family full-width.
           Wrapped in a height-constrained div so the SelectTrigger button's
           hit-target is exactly h-6 (24 px) and cannot visually or physically
           overlap the weight/size row below (bug: trigger extended ~12 px into
           the next row, causing clicks meant for the size input to open this
           dropdown instead). */}
-      <InspectorGrid layout="field-action">
-        <InspectorGridCell span={28} className="h-6 overflow-hidden">
-          <div className="flex min-w-0 items-center gap-1">
-            <div className="min-w-0 flex-1">
-              <VisualFontFamilyPicker
-                label={t("editPanel.labels.font")}
-                value={fontFamily}
-                options={fontFamilyOptions}
-                mixed={fontFamilyIsMixed}
-                mixedLabel={MIXED_VALUE}
-                searchable
-                searchPlaceholder={t("root.commandSearch")}
-                labels={{
-                  catalogUnavailable: t(
-                    "editPanel.fontPicker.catalogUnavailable",
-                  ),
-                }}
-                contentProps={{
-                  "data-design-chrome-region": "right-panel",
-                }}
-                className="h-6 w-full rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
-                onChange={(value) => onStyleChange("fontFamily", value)}
-              />
-            </div>
-            {designId && onFontUploaded ? (
-              <>
-                <input
-                  ref={fontUploadInputRef}
-                  type="file"
-                  accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf"
-                  className="sr-only"
-                  aria-label={t("promptDialog.uploadFile")}
-                  disabled={!canUploadFonts}
-                  onChange={(event) => {
-                    const file = event.target.files?.[0];
-                    event.target.value = "";
-                    if (file) void handleFontUpload(file);
-                  }}
-                />
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      disabled={fontUploading}
-                      aria-label={t("promptDialog.uploadFile")}
-                      className="size-6 shrink-0"
-                      onClick={requestFontUpload}
-                    >
-                      <IconUpload className="size-3.5" />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    {t("promptDialog.uploadFile")}
-                  </TooltipContent>
-                </Tooltip>
-              </>
-            ) : null}
-          </div>
+      <InspectorGrid
+        className="items-center"
+        layout={showFontUpload ? "field-action" : "columns"}
+      >
+        <InspectorGridCell
+          span={showFontUpload ? 24 : 28}
+          className="h-6 overflow-hidden"
+        >
+          <VisualFontFamilyPicker
+            label={t("editPanel.labels.font")}
+            value={fontFamily}
+            options={fontFamilyOptions}
+            mixed={fontFamilyIsMixed}
+            mixedLabel={MIXED_VALUE}
+            searchable
+            searchPlaceholder={t("root.commandSearch")}
+            labels={{
+              catalogUnavailable: t("editPanel.fontPicker.catalogUnavailable"),
+            }}
+            contentProps={{
+              "data-design-chrome-region": "right-panel",
+            }}
+            className="h-6 w-full rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
+            onChange={(value) => onStyleChange("fontFamily", value)}
+          />
         </InspectorGridCell>
+        {showFontUpload ? (
+          <InspectorGridCell span={4} className="flex justify-center">
+            <input
+              ref={fontUploadInputRef}
+              type="file"
+              accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf"
+              className="sr-only"
+              aria-label={t("editPanel.fontPicker.uploadFont")}
+              disabled={!canUploadFonts}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) void handleFontUpload(file);
+              }}
+            />
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  ref={fontUploadButtonRef}
+                  type="button"
+                  variant="ghost"
+                  size="icon-xs"
+                  disabled={fontUploading}
+                  aria-label={t("editPanel.fontPicker.uploadFont")}
+                  onClick={requestFontUpload}
+                >
+                  <IconUpload className="size-3.5" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                {t("editPanel.fontPicker.uploadFont")}
+              </TooltipContent>
+            </Tooltip>
+          </InspectorGridCell>
+        ) : null}
       </InspectorGrid>
       <FileStorageSetupPopover
+        anchorRef={fontUploadButtonRef}
+        side="left"
         open={
           storageSetupOpen &&
           (fileStorageMissing || !fileUploadStatus.isSuccess)
@@ -666,8 +700,7 @@ export function TypographyProperties({
           : { status: "missing" as const })}
       />
 
-      {/* Row 2: weight + size side by side */}
-      <InspectorGrid className="items-center" layout="action-pair">
+      <InspectorGrid className="items-center" layout="pair">
         <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
           <Select
             value={fontWeightIsMixed ? MIXED_VALUE : currentFontWeight}
@@ -700,37 +733,72 @@ export function TypographyProperties({
         </InspectorGridCell>
         <InspectorGridCell span={INSPECTOR_GRID_PAIR_GUTTER_SPAN} ariaHidden />
         <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-          <FontSizeField
+          <TokenScrubInput
             label={t("editPanel.labels.size")}
-            openLabel={t("editPanel.labels.fontSizes")}
+            ariaLabel={t("editPanel.labels.size")}
+            icon={IconTextSize}
             value={
               !fontSizeIsMixed && styles.fontSize
                 ? parseNumericValue(styles.fontSize)
                 : 16
             }
             mixed={fontSizeIsMixed}
-            mixedLabel={MIXED_VALUE}
             onChange={(value, meta) =>
               onStyleChange("fontSize", `${value}px`, meta)
             }
-            scrubIcon={IconTextSize}
-            allowRelativeExpressions
             unit="px"
             min={DESIGN_FONT_SIZE_MIN}
-            contentProps={{ "data-design-chrome-region": "right-panel" }}
-            className="w-full border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] has-[[data-slot=input-group-control]:focus-visible]:ring-[var(--design-editor-accent-color)]"
+            step={1}
+            precision={1}
+            className="w-full gap-0"
+            labelClassName="h-6 w-6 justify-center gap-0 rounded-l-md rounded-r-none border border-r-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] !text-[11px] [&>span]:hidden"
+            inputClassName="h-6 rounded-l-none rounded-r-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
+            tokenBinding={{
+              accepts: ["font-size"],
+              authored: authoredStyleValue(element, "fontSize"),
+              onBind: (cssVar) => onStyleChange("fontSize", `var(${cssVar})`),
+              onDetach: (resolved) =>
+                onStyleChange(
+                  "fontSize",
+                  resolved ?? (styles.fontSize || "16px"),
+                ),
+              extraGroups: [
+                {
+                  key: "scale",
+                  label: t("editPanel.labels.fontSizes"),
+                  show: "empty",
+                  items: FONT_SIZE_SCALE.filter(
+                    (size) => size >= DESIGN_FONT_SIZE_MIN,
+                  ).map((size) => ({
+                    key: String(size),
+                    label: String(size),
+                    active:
+                      !fontSizeIsMixed &&
+                      parseNumericValue(styles.fontSize || "") === size,
+                    onSelect: () => onStyleChange("fontSize", `${size}px`),
+                  })),
+                },
+              ],
+            }}
           />
         </InspectorGridCell>
       </InspectorGrid>
 
-      {/* Row 3: labelled line-height + letter-spacing fields */}
-      <InspectorGrid className="items-center" layout="action-pair">
+      <InspectorGrid className="items-center" layout="pair">
         <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-          <div className="flex flex-col gap-2">
-            <p className="design-sidebar-field-label text-muted-foreground">
-              {t("editPanel.labels.lineHeight")}
-            </p>
-            <ScrubInput
+          <div className="flex flex-col">
+            <TokenScrubInput
+              tokenBinding={{
+                accepts: ["line-height"],
+                authored: authoredStyleValue(element, "lineHeight"),
+                onBind: (cssVar) =>
+                  onStyleChange("lineHeight", `var(${cssVar})`),
+                onDetach: (resolved) =>
+                  onStyleChange(
+                    "lineHeight",
+                    resolved ?? (styles.lineHeight || "normal"),
+                  ),
+              }}
               label={t("editPanel.labels.lineHeight")}
               ariaLabel={t("editPanel.labels.lineHeight")}
               icon={IconLineHeight}
@@ -762,11 +830,19 @@ export function TypographyProperties({
         </InspectorGridCell>
         <InspectorGridCell span={INSPECTOR_GRID_PAIR_GUTTER_SPAN} ariaHidden />
         <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-          <div className="flex flex-col gap-2">
-            <p className="design-sidebar-field-label text-muted-foreground">
-              {t("editPanel.labels.tracking")}
-            </p>
-            <ScrubInput
+          <div className="flex flex-col">
+            <TokenScrubInput
+              tokenBinding={{
+                accepts: ["letter-spacing"],
+                authored: authoredStyleValue(element, "letterSpacing"),
+                onBind: (cssVar) =>
+                  onStyleChange("letterSpacing", `var(${cssVar})`),
+                onDetach: (resolved) =>
+                  onStyleChange(
+                    "letterSpacing",
+                    resolved ?? (styles.letterSpacing || "normal"),
+                  ),
+              }}
               label={t("editPanel.labels.tracking")}
               ariaLabel={t("editPanel.labels.tracking")}
               icon={IconLetterSpacing}
@@ -801,13 +877,8 @@ export function TypographyProperties({
         </InspectorGridCell>
       </InspectorGrid>
 
-      <div className="design-sidebar-field-label text-muted-foreground">
-        {t("editPanel.labels.align")}
-      </div>
-
-      {/* Row 4: horizontal + vertical text alignment */}
-      <InspectorGrid className="items-center">
-        <InspectorGridCell span={13}>
+      <InspectorGrid className="items-center" layout="pair">
+        <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
           <InspectorSegment className="w-full">
             <InspectorIconButton
               label={t("editPanel.textAligns.left")}
@@ -832,8 +903,8 @@ export function TypographyProperties({
             </InspectorIconButton>
           </InspectorSegment>
         </InspectorGridCell>
-        <InspectorGridCell span={1} ariaHidden />
-        <InspectorGridCell span={10}>
+        <InspectorGridCell span={INSPECTOR_GRID_PAIR_GUTTER_SPAN} ariaHidden />
+        <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
           <InspectorSegment className="w-full">
             <InspectorIconButton
               label={"Align top" /* i18n-ignore design vertical text align */}
@@ -861,38 +932,6 @@ export function TypographyProperties({
               <IconLayoutAlignBottom className="size-3.5" />
             </InspectorIconButton>
           </InspectorSegment>
-        </InspectorGridCell>
-        <InspectorGridCell span={4} className="flex justify-center">
-          <TypographyDetailsPopover
-            resizeMode={resizeMode}
-            onResizeModeChange={setResizeMode}
-            underlineActive={underlineActive}
-            strikethroughActive={strikethroughActive}
-            onToggleUnderline={() => toggleTextDecorationLine("underline")}
-            onToggleStrikethrough={() =>
-              toggleTextDecorationLine("line-through")
-            }
-            textCase={textCase}
-            textCaseIsMixed={textTransformIsMixed}
-            onTextCaseChange={setTextCase}
-            truncationEnabled={truncationEnabled}
-            truncationLineCount={truncationLineCount ?? 1}
-            truncationMixed={lineClampIsMixed}
-            truncationToggleDisabled={
-              lineClampIsMixed ||
-              !onStylesChange ||
-              (!truncationEnabled && resizeMode === "fixed")
-            }
-            truncationLineCountDisabled={
-              !onStylesChange || resizeMode === "fixed"
-            }
-            onTruncationEnabledChange={(enabled) =>
-              applyTextTruncation(enabled, truncationLineCount ?? 1)
-            }
-            onTruncationLineCountChange={(value, meta) =>
-              applyTextTruncation(true, value, meta)
-            }
-          />
         </InspectorGridCell>
       </InspectorGrid>
     </PanelSection>

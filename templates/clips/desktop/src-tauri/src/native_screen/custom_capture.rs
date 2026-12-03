@@ -1,14 +1,24 @@
 use super::*;
+use crate::capture_pcm::{extract_interleaved_stereo, AudioStreamBasicDescription};
+pub(crate) use crate::capture_pcm::extract_mono_audio;
 use screencapturekit::error::SCError;
 use screencapturekit::stream::delegate_trait::SCStreamDelegateTrait;
 use std::io::{Seek, SeekFrom, Write};
 use std::sync::RwLock;
 use tauri::{AppHandle, Emitter};
 
+mod audio_writer;
+mod camera_writer;
+mod screen_writer;
+mod track_writer;
+pub(super) use audio_writer::{start_audio_capture, AudioCapture, RichAudioTaps};
+pub(super) use camera_writer::{start_camera_capture, CameraCapture};
+pub(super) use screen_writer::{start_screen_capture, ScreenCapture};
+
 const AV_WRITER_STATUS_COMPLETED: i64 = 2;
 const AUDIO_FORMAT_AAC: i64 = 0x6161_6320;
 const OUTPUT_SEGMENT_INTERVAL_SECONDS: i64 = 1;
-const CAPTURE_VIDEO_BPP: f64 = 0.15;
+pub(super) const CAPTURE_VIDEO_BPP: f64 = 0.15;
 // AVAssetWriter closes the first media fragment once it accepts a second video
 // frame past the first segment boundary. ScreenCaptureKit only delivers a frame
 // when the screen changes, so a still screen never gets there.
@@ -573,13 +583,20 @@ impl SegmentProgress {
 
 pub(super) struct SegmentSink {
     state: Mutex<SegmentSinkState>,
+    /// Logs the recording's capture-health milestones; off for track files.
+    diagnostics: bool,
 }
 
 impl SegmentSink {
     fn create(path: &Path) -> Result<Arc<Self>, String> {
+        Self::create_with(path, true)
+    }
+
+    fn create_with(path: &Path, diagnostics: bool) -> Result<Arc<Self>, String> {
         let file = std::fs::File::create(path)
             .map_err(|e| format!("could not create recording file {}: {e}", path.display()))?;
         Ok(Arc::new(Self {
+            diagnostics,
             state: Mutex::new(SegmentSinkState {
                 file,
                 path: path.to_path_buf(),
@@ -672,10 +689,12 @@ impl SegmentSink {
         match segment_type {
             AV_ASSET_WRITER_SEGMENT_TYPE_INITIALIZATION => {
                 state.init_segment = Some(bytes.to_vec());
-                crate::logfile::diagnostic(&format!(
-                    "[capture-health] writer initialization segment: {} bytes",
-                    bytes.len()
-                ));
+                if self.diagnostics {
+                    crate::logfile::diagnostic(&format!(
+                        "[capture-health] writer initialization segment: {} bytes",
+                        bytes.len()
+                    ));
+                }
                 if state.media_fragments == 0 && state.bytes_written == 0 {
                     if let Err(error) = Self::write_current(&mut state, bytes) {
                         Self::fail(&mut state, error);
@@ -739,7 +758,7 @@ impl SegmentSink {
                     Self::fail(&mut state, error);
                 } else {
                     state.media_fragments = state.media_fragments.saturating_add(1);
-                    if state.media_fragments == 1 {
+                    if state.media_fragments == 1 && self.diagnostics {
                         crate::logfile::diagnostic(&format!(
                             "[capture-health] first writer media fragment: {} bytes",
                             bytes.len()
@@ -826,11 +845,14 @@ pub(crate) struct CustomScreenCaptureWriter {
     mixer: Option<Arc<Mutex<LiveAudioMixer>>>,
     started: Arc<AtomicBool>,
     session_start_bits: Arc<AtomicU64>,
+    // Host time of the first video frame the writer accepted; NaN until then.
+    first_video_append_bits: Arc<AtomicU64>,
     appends_closed: Arc<AtomicBool>,
     dropped_samples: Arc<AtomicU64>,
     pause_offset_bits: Arc<AtomicU64>,
     audio_producer: Option<crate::capture_audio_bus::AudioProducer>,
     audio_sidecars: Option<Arc<AudioSidecarManager>>,
+    rich_audio: Arc<RichAudioTaps>,
 }
 
 struct CustomScreenCaptureWriterState {
@@ -1116,6 +1138,7 @@ pub(crate) fn prepare_clip_sink(
         CustomWriterOutput::ClipHls,
         false,
         None,
+        NATIVE_CAPTURE_FPS,
     )?;
     let gate = Arc::new(ClipSinkGate::new());
     install_only_slot(
@@ -1136,11 +1159,13 @@ impl Clone for CustomScreenCaptureWriter {
             mixer: self.mixer.clone(),
             started: Arc::clone(&self.started),
             session_start_bits: Arc::clone(&self.session_start_bits),
+            first_video_append_bits: Arc::clone(&self.first_video_append_bits),
             appends_closed: Arc::clone(&self.appends_closed),
             dropped_samples: Arc::clone(&self.dropped_samples),
             pause_offset_bits: Arc::clone(&self.pause_offset_bits),
             audio_producer: self.audio_producer.clone(),
             audio_sidecars: self.audio_sidecars.clone(),
+            rich_audio: Arc::clone(&self.rich_audio),
         }
     }
 }
@@ -1254,6 +1279,17 @@ impl SCStreamOutputTrait for CustomScreenCaptureOutputHandler {
         if self.writer.appends_closed.load(Ordering::SeqCst) {
             return;
         }
+        if matches!(
+            of_type,
+            SCStreamOutputType::Audio | SCStreamOutputType::Microphone
+        ) {
+            let tapped = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                self.writer.rich_audio.offer(&sample_buffer, of_type);
+            }));
+            if tapped.is_err() {
+                eprintln!("[rich-tracks] panic while handing {of_type:?} to its track");
+            }
+        }
         if matches!(of_type, SCStreamOutputType::Screen) {
             use std::sync::atomic::AtomicU64;
             static SCREEN_SEEN: AtomicU64 = AtomicU64::new(0);
@@ -1315,6 +1351,7 @@ impl CustomScreenCaptureWriter {
         output: CustomWriterOutput,
         live_upload_enabled: bool,
         audio_producer: Option<crate::capture_audio_bus::AudioProducer>,
+        frame_rate: u32,
     ) -> Result<Self, String> {
         use objc2::msg_send;
         use objc2::runtime::AnyObject;
@@ -1401,7 +1438,7 @@ impl CustomScreenCaptureWriter {
             };
             let input_cls = av_class_named("AVAssetWriterInput")
                 .ok_or_else(|| "AVAssetWriterInput missing".to_string())?;
-            let video_settings = av_video_output_settings(width, height)?;
+            let video_settings = av_video_output_settings(width, height, frame_rate)?;
             let video_raw: *mut AnyObject = msg_send![
                 input_cls,
                 assetWriterInputWithMediaType: AVMediaTypeVideo,
@@ -1477,11 +1514,13 @@ impl CustomScreenCaptureWriter {
                 mixer: mixer.map(|m| Arc::new(Mutex::new(m))),
                 started: Arc::new(AtomicBool::new(false)),
                 session_start_bits: Arc::new(AtomicU64::new(f64::NAN.to_bits())),
+                first_video_append_bits: Arc::new(AtomicU64::new(f64::NAN.to_bits())),
                 appends_closed: Arc::new(AtomicBool::new(false)),
                 dropped_samples: Arc::new(AtomicU64::new(0)),
                 pause_offset_bits: Arc::new(AtomicU64::new(0.0_f64.to_bits())),
                 audio_producer,
                 audio_sidecars,
+                rich_audio: Arc::default(),
             })
         }
     }
@@ -1572,6 +1611,25 @@ impl CustomScreenCaptureWriter {
         self.started.load(Ordering::SeqCst)
     }
 
+    /// The host time of the first video frame the writer accepted, once one
+    /// has been appended; a started session alone may still drop that frame.
+    pub(super) fn first_video_appended_host_secs(&self) -> Option<f64> {
+        let secs = f64::from_bits(self.first_video_append_bits.load(Ordering::SeqCst));
+        (!secs.is_nan()).then_some(secs)
+    }
+
+    fn note_video_appended(&self, host_secs: Option<f64>) {
+        let Some(secs) = host_secs.filter(|secs| secs.is_finite()) else {
+            return;
+        };
+        let _ = self.first_video_append_bits.compare_exchange(
+            f64::NAN.to_bits(),
+            secs.to_bits(),
+            Ordering::SeqCst,
+            Ordering::SeqCst,
+        );
+    }
+
     fn segment_progress(&self) -> SegmentProgress {
         self.inner
             .lock()
@@ -1642,7 +1700,7 @@ impl CustomScreenCaptureWriter {
         ))
     }
 
-    fn failure(&self) -> Option<String> {
+    pub(super) fn failure(&self) -> Option<String> {
         self.inner
             .lock()
             .ok()
@@ -1682,6 +1740,21 @@ impl CustomScreenCaptureWriter {
     pub(super) fn set_pause_offset(&self, seconds: f64) {
         self.pause_offset_bits
             .store(seconds.max(0.0).to_bits(), Ordering::SeqCst);
+    }
+
+    /// The first frame's host time and the pause offset, shared so rich
+    /// recording tracks time their events the way frames are timed.
+    pub(super) fn recording_clock_bits(&self) -> (Arc<AtomicU64>, Arc<AtomicU64>) {
+        (
+            Arc::clone(&self.session_start_bits),
+            Arc::clone(&self.pause_offset_bits),
+        )
+    }
+
+    /// Where the stream's audio goes for a rich recording's mic and system
+    /// sound tracks.
+    pub(super) fn rich_audio_taps(&self) -> Arc<RichAudioTaps> {
+        Arc::clone(&self.rich_audio)
     }
 
     fn append_sample(
@@ -1751,6 +1824,9 @@ impl CustomScreenCaptureWriter {
                             track,
                             rebased_pts,
                         );
+                        if accepted && track == track_labels::VIDEO {
+                            self.note_video_appended(source_pts);
+                        }
                         if past_first_segment && accepted {
                             guard.video_frames_accepted_past_first_segment += 1;
                             if guard.video_frames_accepted_past_first_segment
@@ -1765,8 +1841,10 @@ impl CustomScreenCaptureWriter {
                         self.fail(format!("sample retime failed on {track}: {err}"));
                     }
                 }
-            } else {
-                self.append_sample_ptr(&mut guard, &input, sample.as_ptr(), track, source_pts);
+            } else if self.append_sample_ptr(&mut guard, &input, sample.as_ptr(), track, source_pts)
+                && track == track_labels::VIDEO
+            {
+                self.note_video_appended(source_pts);
             }
         }
     }
@@ -2748,16 +2826,6 @@ impl LiveAudioMixer {
     }
 }
 
-fn bytes_to_f32_vec(bytes: &[u8]) -> Vec<f32> {
-    bytes
-        .chunks_exact(4)
-        .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]))
-        .collect()
-}
-
-const K_AUDIO_FLAG_IS_FLOAT: u32 = 1 << 0;
-const K_AUDIO_FLAG_IS_SIGNED_INT: u32 = 1 << 2;
-
 fn describe_objc_exception(
     exc: Option<objc2::rc::Retained<objc2::exception::Exception>>,
 ) -> String {
@@ -2765,223 +2833,6 @@ fn describe_objc_exception(
         Some(e) => format!("{e:?}"),
         None => "unknown Objective-C exception".to_string(),
     }
-}
-
-fn source_asbd(
-    sample: &screencapturekit::cm::CMSampleBuffer,
-) -> Option<AudioStreamBasicDescription> {
-    let format = sample.format_description()?;
-    let asbd = unsafe { CMAudioFormatDescriptionGetStreamBasicDescription(format.as_ptr()) };
-    if asbd.is_null() {
-        return None;
-    }
-    Some(unsafe { std::ptr::read(asbd) })
-}
-
-fn decode_samples_to_f32(bytes: &[u8], is_float: bool, bits: u32) -> Vec<f32> {
-    match (is_float, bits) {
-        (true, 32) => bytes_to_f32_vec(bytes),
-        (true, 64) => bytes
-            .chunks_exact(8)
-            .map(|c| f64::from_le_bytes(c.try_into().unwrap()) as f32)
-            .collect(),
-        (false, 16) => bytes
-            .chunks_exact(2)
-            .map(|c| i16::from_le_bytes([c[0], c[1]]) as f32 / 32768.0)
-            .collect(),
-        (false, 24) => bytes
-            .chunks_exact(3)
-            .map(|c| {
-                let raw = (c[0] as i32) | ((c[1] as i32) << 8) | ((c[2] as i32) << 16);
-                let signed = if raw & 0x800000 != 0 {
-                    raw | !0x00FF_FFFFi32
-                } else {
-                    raw
-                };
-                signed as f32 / 8_388_608.0
-            })
-            .collect(),
-        (false, 32) => bytes
-            .chunks_exact(4)
-            .map(|c| i32::from_le_bytes(c.try_into().unwrap()) as f32 / 2_147_483_648.0)
-            .collect(),
-        _ => bytes_to_f32_vec(bytes),
-    }
-}
-
-fn resample_interleaved_stereo(input: &[f32], src_rate: f64, dst_rate: f64) -> Vec<f32> {
-    let in_frames = input.len() / 2;
-    if in_frames == 0 || src_rate <= 0.0 || dst_rate <= 0.0 || (src_rate - dst_rate).abs() < 1.0 {
-        return input.to_vec();
-    }
-    let ratio = dst_rate / src_rate;
-    let out_frames = ((in_frames as f64) * ratio).round() as usize;
-    if out_frames == 0 {
-        return Vec::new();
-    }
-    let mut out = vec![0.0_f32; out_frames * 2];
-    let step = src_rate / dst_rate;
-    for f in 0..out_frames {
-        let pos = f as f64 * step;
-        let i = pos.floor() as usize;
-        let frac = (pos - i as f64) as f32;
-        let i1 = (i + 1).min(in_frames - 1);
-        for ch in 0..2 {
-            let a = input[i * 2 + ch];
-            let b = input[i1 * 2 + ch];
-            out[f * 2 + ch] = a + (b - a) * frac;
-        }
-    }
-    out
-}
-
-fn extract_interleaved_stereo(
-    sample: &screencapturekit::cm::CMSampleBuffer,
-    label: &str,
-) -> Option<(Vec<f32>, f64)> {
-    let frames = sample.num_samples();
-    if frames == 0 {
-        return None;
-    }
-    let timing = sample.sample_timing_info(0).ok()?;
-    let pts_seconds = timing.presentation_time_stamp.as_seconds()?;
-    let abl = sample.audio_buffer_list()?;
-    let num_buffers = abl.num_buffers();
-    if num_buffers == 0 {
-        return None;
-    }
-
-    let asbd = source_asbd(sample);
-    let (is_float, bits, src_rate) = match asbd {
-        Some(a) => {
-            let is_float = a.format_flags & K_AUDIO_FLAG_IS_FLOAT != 0
-                || a.format_flags & K_AUDIO_FLAG_IS_SIGNED_INT == 0;
-            (is_float, a.bits_per_channel, a.sample_rate)
-        }
-        None => (true, 32, AUDIO_OUTPUT_SAMPLE_RATE as f64),
-    };
-
-    log_audio_format_once(label, &asbd, num_buffers, &abl, frames);
-
-    let mut out = vec![0.0_f32; frames * 2];
-    if num_buffers >= 2 {
-        let left = decode_samples_to_f32(abl.get(0)?.data(), is_float, bits);
-        let right = decode_samples_to_f32(abl.get(1)?.data(), is_float, bits);
-        let n = frames.min(left.len()).min(right.len());
-        for i in 0..n {
-            out[i * 2] = left[i];
-            out[i * 2 + 1] = right[i];
-        }
-    } else {
-        let buf = abl.get(0)?;
-        let channels = buf.number_channels.max(1) as usize;
-        let decoded = decode_samples_to_f32(buf.data(), is_float, bits);
-        if channels >= 2 {
-            let n = frames.min(decoded.len() / channels);
-            for i in 0..n {
-                out[i * 2] = decoded[i * channels];
-                out[i * 2 + 1] = decoded[i * channels + 1];
-            }
-        } else {
-            let n = frames.min(decoded.len());
-            for i in 0..n {
-                out[i * 2] = decoded[i];
-                out[i * 2 + 1] = decoded[i];
-            }
-        }
-    }
-
-    out = resample_interleaved_stereo(&out, src_rate, AUDIO_OUTPUT_SAMPLE_RATE as f64);
-    log_decoded_audio_signal_once(label, &out);
-    Some((out, pts_seconds))
-}
-
-pub(crate) fn extract_mono_audio(
-    sample: &screencapturekit::cm::CMSampleBuffer,
-    label: &str,
-) -> Option<Vec<f32>> {
-    let (interleaved, _) = extract_interleaved_stereo(sample, label)?;
-    Some(
-        interleaved
-            .chunks_exact(2)
-            .map(|channels| (channels[0] + channels[1]) * 0.5)
-            .collect(),
-    )
-}
-
-fn log_decoded_audio_signal_once(label: &str, samples: &[f32]) {
-    use std::sync::atomic::AtomicBool;
-    static SYS_SIGNAL_LOGGED: AtomicBool = AtomicBool::new(false);
-    static MIC_SIGNAL_LOGGED: AtomicBool = AtomicBool::new(false);
-    let peak = samples
-        .iter()
-        .copied()
-        .map(f32::abs)
-        .fold(0.0_f32, f32::max);
-    if peak <= 0.000_01 {
-        return;
-    }
-    let flag = if label.contains("mic") {
-        &MIC_SIGNAL_LOGGED
-    } else {
-        &SYS_SIGNAL_LOGGED
-    };
-    if flag.swap(true, Ordering::SeqCst) {
-        return;
-    }
-    let rms = if samples.is_empty() {
-        0.0
-    } else {
-        (samples
-            .iter()
-            .map(|sample| (*sample as f64) * (*sample as f64))
-            .sum::<f64>()
-            / samples.len() as f64)
-            .sqrt()
-    };
-    crate::logfile::diagnostic(&format!(
-        "[capture-health] decoded {label} PCM: samples={} peak={peak:.6} rms={rms:.6}",
-        samples.len()
-    ));
-}
-
-fn log_audio_format_once(
-    label: &str,
-    asbd: &Option<AudioStreamBasicDescription>,
-    num_buffers: usize,
-    abl: &screencapturekit::cm::AudioBufferList,
-    frames: usize,
-) {
-    use std::sync::atomic::AtomicBool;
-    static SYS_LOGGED: AtomicBool = AtomicBool::new(false);
-    static MIC_LOGGED: AtomicBool = AtomicBool::new(false);
-    let flag = if label == "mic" {
-        &MIC_LOGGED
-    } else {
-        &SYS_LOGGED
-    };
-    if flag.swap(true, Ordering::SeqCst) {
-        return;
-    }
-    let ch0 = abl.get(0).map(|b| (b.number_channels, b.data_byte_size()));
-    let ch1 = abl.get(1).map(|b| (b.number_channels, b.data_byte_size()));
-    eprintln!(
-        "[mixer] {label} format: asbd={asbd:?} num_buffers={num_buffers} frames={frames} buf0={ch0:?} buf1={ch1:?}"
-    );
-}
-
-#[repr(C)]
-#[derive(Copy, Clone, Debug)]
-struct AudioStreamBasicDescription {
-    sample_rate: f64,
-    format_id: u32,
-    format_flags: u32,
-    bytes_per_packet: u32,
-    frames_per_packet: u32,
-    bytes_per_frame: u32,
-    channels_per_frame: u32,
-    bits_per_channel: u32,
-    reserved: u32,
 }
 
 #[repr(C)]
@@ -3074,9 +2925,6 @@ extern "C" {
         sample_buffer_out: *mut *mut std::ffi::c_void,
     ) -> i32;
 
-    fn CMAudioFormatDescriptionGetStreamBasicDescription(
-        format_description: *mut std::ffi::c_void,
-    ) -> *const AudioStreamBasicDescription;
 
     fn CMSampleBufferCreateCopyWithNewTiming(
         allocator: *const std::ffi::c_void,
@@ -3211,6 +3059,7 @@ unsafe fn av_dict_set(
 unsafe fn av_video_output_settings(
     width: u32,
     height: u32,
+    frame_rate: u32,
 ) -> Result<objc2::rc::Retained<objc2::runtime::AnyObject>, String> {
     use objc2::runtime::AnyObject;
 
@@ -3242,19 +3091,18 @@ unsafe fn av_video_output_settings(
     av_dict_set(&compression, AVVideoAllowFrameReorderingKey, &no_reordering);
 
     let average_bit_rate =
-        (CAPTURE_VIDEO_BPP * f64::from(width) * f64::from(height) * f64::from(NATIVE_CAPTURE_FPS))
-            as i64;
+        (CAPTURE_VIDEO_BPP * f64::from(width) * f64::from(height) * f64::from(frame_rate)) as i64;
     let bit_rate =
         av_number_i64(average_bit_rate).ok_or_else(|| "NSNumber bit rate failed".to_string())?;
     av_dict_set(&compression, AVVideoAverageBitRateKey, &bit_rate);
-    let expected_fps = av_number_i64(i64::from(NATIVE_CAPTURE_FPS))
+    let expected_fps = av_number_i64(i64::from(frame_rate))
         .ok_or_else(|| "NSNumber expected fps failed".to_string())?;
     av_dict_set(
         &compression,
         AVVideoExpectedSourceFrameRateKey,
         &expected_fps,
     );
-    let keyframe_interval = av_number_i64((i64::from(NATIVE_CAPTURE_FPS) * 3 / 4).max(1))
+    let keyframe_interval = av_number_i64((i64::from(frame_rate) * 3 / 4).max(1))
         .ok_or_else(|| "NSNumber keyframe interval failed".to_string())?;
     av_dict_set(
         &compression,
@@ -3396,12 +3244,14 @@ struct RestartParams {
     mic_device_id: Option<String>,
     mic_device_label: Option<String>,
     target_display_id: Option<u32>,
+    require_target_display: bool,
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     alignment_generation: u64,
     capture_region: Option<NativeCaptureRegion>,
     width: u32,
     height: u32,
+    frame_rate: u32,
 }
 
 #[cfg(target_os = "macos")]
@@ -3432,7 +3282,7 @@ fn watchdog_install_decision(
     }
 }
 
-fn emit_capture_recorder_stop(app: &AppHandle, recording_id: Option<&str>) {
+pub(super) fn emit_capture_recorder_stop(app: &AppHandle, recording_id: Option<&str>) {
     if let Some(recording_id) = recording_id {
         let _ = app.emit(
             "clips:recorder-stop",
@@ -3563,15 +3413,12 @@ fn build_custom_scstream(
     }
     let displays = content.displays();
     let display = if window.is_none() {
-        Some(
-            params
-                .target_display_id
-                .and_then(|id| displays.iter().find(|d| d.display_id() == id))
-                .or_else(|| displays.first())
-                .ok_or_else(|| {
-                    "No displays available for ScreenCaptureKit recording.".to_string()
-                })?,
-        )
+        Some(select_capture_display(
+            &displays,
+            |display| display.display_id(),
+            params.target_display_id,
+            params.require_target_display,
+        )?)
     } else {
         None
     };
@@ -3616,7 +3463,7 @@ fn build_custom_scstream(
     };
 
     let mut config = fixed_output_stream_configuration(params.width, params.height)
-        .with_fps(NATIVE_CAPTURE_FPS)
+        .with_fps(native_stream_frame_rate(params.frame_rate))
         .with_queue_depth(8)
         .with_shows_cursor(true)
         .with_captures_audio(params.capture_system_audio)
@@ -4093,6 +3940,8 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
     emit_recorder_stop: bool,
     live_upload_enabled: bool,
     prefetched_content: Option<SCShareableContent>,
+    frame_rate: u32,
+    require_target_display: bool,
 ) -> Result<(NativeFullscreenBackend, Option<u32>, Option<u32>), String> {
     eprintln!("[clips-tray] starting custom screen capture backend");
     let content = match prefetched_content {
@@ -4111,14 +3960,12 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
     }
     let displays = content.displays();
     let display = if window.is_none() {
-        Some(
-            target_display_id
-                .and_then(|id| displays.iter().find(|d| d.display_id() == id))
-                .or_else(|| displays.first())
-                .ok_or_else(|| {
-                    "No displays available for ScreenCaptureKit recording.".to_string()
-                })?,
-        )
+        Some(select_capture_display(
+            &displays,
+            |display| display.display_id(),
+            target_display_id,
+            require_target_display,
+        )?)
     } else {
         None
     };
@@ -4154,12 +4001,14 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
         mic_device_id: mic_device_id.map(str::to_string),
         mic_device_label: mic_device_label.map(str::to_string),
         target_display_id,
+        require_target_display,
         target_window_id,
         target_window_dimensions,
         alignment_generation,
         capture_region,
         width,
         height,
+        frame_rate,
     };
 
     let output = if force_segmented_output {
@@ -4187,6 +4036,7 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
         output,
         live_upload_enabled,
         audio_producer,
+        frame_rate,
     )?;
     let recording_enabled = Arc::new(AtomicBool::new(!defer_recording_output));
     let clip_sink = Arc::new(Mutex::new(None));
@@ -4231,7 +4081,7 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
         }
     }
     eprintln!(
-        "[clips-tray] custom ScreenCaptureKit recording started: {width}x{height} @ {NATIVE_CAPTURE_FPS}fps from {capture_width}x{capture_height} (display {source_width}x{source_height}), mic={include_audio} system_audio={capture_system_audio} deferred_output={defer_recording_output}"
+        "[clips-tray] custom ScreenCaptureKit recording started: {width}x{height} @ {frame_rate}fps from {capture_width}x{capture_height} (display {source_width}x{source_height}), mic={include_audio} system_audio={capture_system_audio} deferred_output={defer_recording_output}"
     );
 
     let stream = Arc::new(Mutex::new(stream));
@@ -4505,6 +4355,7 @@ mod fragment_fence_tests {
             CustomWriterOutput::RewindCmaf,
             false,
             None,
+            NATIVE_CAPTURE_FPS,
         )
         .unwrap();
         let sink = writer.inner.lock().unwrap().segment_sink.clone().unwrap();
@@ -4532,6 +4383,7 @@ mod fragment_fence_tests {
             CustomWriterOutput::RewindCmaf,
             false,
             None,
+            NATIVE_CAPTURE_FPS,
         )
         .unwrap();
         assert!(writer.output_failure_after_startup().is_none());
@@ -4559,6 +4411,7 @@ mod fragment_fence_tests {
             CustomWriterOutput::RewindCmaf,
             false,
             None,
+            NATIVE_CAPTURE_FPS,
         )
         .unwrap();
         let overdue_closing_frame = Instant::now()

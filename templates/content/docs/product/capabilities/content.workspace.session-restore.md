@@ -6,7 +6,7 @@ name: "Session resumption"
 user_promise: "Content reopens the authorized object and focused View a person was using without requiring them to reconstruct the route."
 primary_user_job: "Resume interrupted work quickly without reopening stale, deleted, or newly unauthorized information."
 kind: "surface"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies: ["content.workspace.working-set"]
@@ -27,7 +27,7 @@ evidence:
     "../../../e2e/unreadable-page-link.spec.ts",
   ]
 superseded_by: null
-last_reviewed: "2026-10-02"
+last_reviewed: "2026-12-01"
 ---
 
 # Session resumption
@@ -77,13 +77,9 @@ Given a person with no saved Content location but with organization-visible Page
 
 ## Current evidence
 
-Persisted navigation donors do not prove reauthorization, fallback, and recovery. This
-Capability remains `approved_shape`.
+Content saves each person's last location per space as references only: a page, and for a collection its Database and View. `/home` asks where to land alongside the session check and reopens the last page the person can still open; switching spaces reopens that space's last page or Database View, using the Database's current View when the saved one is gone. Every target is reauthorized first. A deleted, trashed, or inaccessible target falls back to a real Welcome page created through the space's ordinary permissions without revealing the missing page, and concurrent first landings reuse one Welcome page. An explicit link to a page the person can't open stays on its URL and says whether it isn't shared, doesn't exist, or is in Trash.
 
-Focused action coverage now exercises per-space isolation, current Files membership,
-missing-database fallback, normal welcome creation, and concurrent per-person welcome
-reuse. Real-interface evidence covers first switch, welcome creation, and restoring the
-previous Personal Page; full restart and permission-revocation coverage remains open.
+Action tests cover per-space isolation, current Files membership, a missing Database, authorization before restoring, deleted and trashed targets, Welcome creation and reuse, and the account each answer belongs to. An end-to-end test covers links to unreadable pages, and a real-interface pass covered a first switch, Welcome creation, and restoring the previous Personal page. Missing: proof that View focus restores, and proof across a full restart and a revoked permission. This Capability is `in_progress`.
 
 ## Proof plan
 

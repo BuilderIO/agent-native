@@ -1,7 +1,6 @@
 import { openAgentSidebar } from "@agent-native/toolkit/app/shared";
 import { type CanvasFrameGeometry } from "@shared/canvas-frames";
 import {
-  applyVisualEdit,
   buildCodeLayerProjection,
   type CodeLayerNode,
 } from "@shared/code-layer";
@@ -14,10 +13,7 @@ import { toast } from "sonner";
 import type { CanvasAgentPreset } from "@/components/design/CanvasContextMenu";
 import { trace } from "@/components/design/design-trace";
 import type { LayoutNodePatches } from "@/components/design/edit-panel/style-change-types";
-import {
-  getInitialFrameGeometry,
-  getResponsiveScreenCullGeometry,
-} from "@/components/design/multi-screen/frame-geometry";
+import { getResponsiveScreenCullGeometry } from "@/components/design/multi-screen/frame-geometry";
 import { getBreakpointIframeId } from "@/components/design/multi-screen/iframe-targeting";
 import { designPreviewWindowsForScreen } from "@/components/design/multi-screen/measure-selection";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
@@ -74,24 +70,22 @@ import { runRemoveAutoLayout } from "../commands/remove-auto-layout";
 import { runSuggestAutoLayout } from "../commands/suggest-auto-layout";
 import { runTidyUp } from "../commands/tidy-up";
 import {
-  cloneCanvasFrameGeometry,
-  getCanvasFrameGeometry,
-} from "../design-data-geometry-utils";
-import {
   BOARD_SURFACE_SIZE,
   DESIGN_EDITOR_DEBUG_LOGS,
 } from "../editor-constants";
-import {
-  computeOverlapReflowGeometry,
-  measureAlignNodes,
-  type ReflowCandidate,
-} from "../layout-operations";
+import { measureAlignNodes } from "../layout-operations";
 import {
   measureFrameElement,
   type FrameMeasurement,
 } from "../measure-child-rects";
-import { resolveOverviewScreenSourceType } from "../pending-edits";
-import { buildActiveFileNodeIdSet } from "../selection-state";
+import {
+  applyScopedVisualStyleEdit,
+  resolveOverviewScreenSourceType,
+} from "../pending-edits";
+import {
+  buildActiveFileNodeIdSet,
+  selectionIncludesLockedLayer,
+} from "../selection-state";
 import { areCommentPinsHidden } from "../tool-state";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
@@ -215,14 +209,8 @@ export function useEditorLayoutAndStructure({
     syncUndoRedoState,
     recordContentHistoryEntry,
   } = editorHistory;
-  const {
-    setDrawMode,
-    setPinMode,
-    canEditDesign,
-    publicVisualEdit,
-    canEditDesignRef,
-    rawServerFilesByIdRef,
-  } = editorGenerationAndAccess;
+  const { setPinMode, canEditDesign, publicVisualEdit, rawServerFilesByIdRef } =
+    editorGenerationAndAccess;
   const {
     fileSaveOperationRevisionRef,
     files,
@@ -402,11 +390,13 @@ export function useEditorLayoutAndStructure({
       // All or nothing: a node left half-patched is worse than one not moved.
       for (const [nodeId, patch] of patches) {
         for (const [property, value] of patch) {
-          const edit = applyVisualEdit(
+          const edit = applyScopedVisualStyleEdit({
             content,
-            { kind: "style", target: { nodeId }, property, value },
-            { source },
-          );
+            target: { nodeId },
+            property,
+            value,
+            source,
+          });
           if (edit.result.status !== "applied") {
             trace("structure", "layout-move-refused", {
               nodeId,
@@ -418,7 +408,10 @@ export function useEditorLayoutAndStructure({
           content = edit.content;
         }
       }
-      applyLocalContentUpdate(content, { forcePreviewFullDocument: true });
+      const updated = applyLocalContentUpdate(content, {
+        forcePreviewFullDocument: true,
+      });
+      if (updated.status !== "accepted") return { applied: false };
       return { applied: true };
     },
     [activeFile?.id, applyLocalContentUpdate, codeLayerSourceForScreen],
@@ -526,6 +519,13 @@ export function useEditorLayoutAndStructure({
   const handleAlignSelection = useCallback(
     (edge: DesignHotkeyAlignEdge) => {
       if (!activeFile) return;
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       return runAlignSelection(
         {
           activeFile,
@@ -597,6 +597,13 @@ export function useEditorLayoutAndStructure({
   const handleDistributeSelection = useCallback(
     (axis: DesignHotkeyDistributeAxis) => {
       if (!activeFile) return;
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       return runDistributeSelection(
         {
           activeFile,
@@ -605,12 +612,15 @@ export function useEditorLayoutAndStructure({
           canEditDesign,
           commitNodePositions,
           designDataJsonRef,
+          files,
           getActiveFileSelectedNodeIds,
           getFreshActiveContent,
           handleGeometryCommit,
           measureSelection: measureAlignSelection,
           overviewScreens,
           overviewSelectedScreenIds,
+          selectedElement,
+          selectedLayerIdsState,
           t,
           viewModeRef,
         },
@@ -628,7 +638,10 @@ export function useEditorLayoutAndStructure({
       handleGeometryCommit,
       measureAlignSelection,
       overviewScreens,
+      files,
       overviewSelectedScreenIds,
+      selectedElement,
+      selectedLayerIdsState,
       t,
     ],
   );
@@ -665,50 +678,15 @@ export function useEditorLayoutAndStructure({
     [overviewScreens],
   );
 
-  const reflowOverviewScreensForBreakpoints = useCallback(
-    (breakpointWidths: readonly number[]) => {
-      if (!canEditDesignRef.current) return;
-      const before = getCanvasFrameGeometry(designDataJsonRef.current);
-      const candidates: ReflowCandidate[] = overviewScreens.map(
-        (screen, index) => {
-          const geometry = {
-            ...getInitialFrameGeometry(index, {
-              width: screen.width ?? 1280,
-              height: screen.height ?? 2560,
-            }),
-            ...before[screen.id],
-          };
-          const footprint = getScreenGroupFootprint(
-            screen.id,
-            geometry,
-            breakpointWidths,
-          );
-          return {
-            id: screen.id,
-            geometry,
-            footprint: {
-              id: screen.id,
-              x: footprint.x,
-              y: footprint.y,
-              width: footprint.width,
-              height: footprint.height,
-            },
-          };
-        },
-      );
-      const reflowed = computeOverlapReflowGeometry(candidates);
-      if (reflowed.size === 0) return;
-      const after = cloneCanvasFrameGeometry(before);
-      reflowed.forEach((geometry, screenId) => {
-        after[screenId] = { ...after[screenId], ...geometry };
-      });
-      handleGeometryCommit(before, after);
-    },
-    [getScreenGroupFootprint, handleGeometryCommit, overviewScreens],
-  );
-
   const handleTidyUp = useCallback(() => {
     if (!activeFile) return;
+    if (
+      selectionIncludesLockedLayer(
+        selectedLayerIdsState,
+        effectiveCodeLayerStateRef.current.lockedIds,
+      )
+    )
+      return;
     return runTidyUp({
       activeFile,
       boardFileId,
@@ -723,6 +701,9 @@ export function useEditorLayoutAndStructure({
       measureSelection: measureAlignSelection,
       overviewScreens,
       overviewSelectedScreenIds,
+      files,
+      selectedElement,
+      selectedLayerIdsState,
       t,
       viewModeRef,
     });
@@ -732,6 +713,9 @@ export function useEditorLayoutAndStructure({
     boardFrameGeometry,
     canEditDesign,
     commitNodePositions,
+    files,
+    selectedElement,
+    selectedLayerIdsState,
     getActiveFileSelectedNodeIds,
     getFreshActiveContent,
     getScreenGroupFootprint,
@@ -991,9 +975,8 @@ export function useEditorLayoutAndStructure({
       setOverviewSelectedScreenIds([screenId]);
       setViewMode("overview");
       setActiveTool("comment");
-      setMode("annotate");
+      setMode("comment");
       setPinMode(true);
-      setDrawMode(false);
       setRepromptDraftRequest({
         nonce: Date.now() + Math.random(),
         fileId: screenId,
@@ -1622,12 +1605,13 @@ export function useEditorLayoutAndStructure({
     boardFrameGeometry,
     handleContextMenuAgentPreset,
     getActiveFileSelectedNodeIds,
+    measureAlignSelection,
+    commitNodePositions,
     handleApplyLayoutFlow,
     handleDisableAutoLayout,
     handleAlignSelection,
     alignAvailability,
     handleDistributeSelection,
-    reflowOverviewScreensForBreakpoints,
     handleTidyUp,
     canSuggestAutoLayout,
     handleSuggestAutoLayout,

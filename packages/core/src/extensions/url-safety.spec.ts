@@ -571,9 +571,6 @@ describe("ssrfSafeFetch per-hop policies", () => {
 });
 
 describe("isMissingCoreUndiciModuleError", () => {
-  // Error shapes below are copied verbatim from Node 22 ERR_MODULE_NOT_FOUND
-  // messages: a missing dedicated package, a missing entry point inside a
-  // present copy, a missing nested import, and a missing bare dependency.
   const moduleNotFound = (message: string) =>
     Object.assign(new Error(message), { code: "ERR_MODULE_NOT_FOUND" });
 

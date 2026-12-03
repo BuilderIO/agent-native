@@ -41,6 +41,9 @@ const DESKTOP_IDENTITY_APP_ID_PATTERN = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 const APP_SESSION_MINT_CONCURRENCY = 3;
 const APP_SESSION_MINT_MAX_ATTEMPTS = 3;
 const APP_SESSION_MINT_MAX_RETRY_DELAY_MS = 5_000;
+// Adoption's per-app step reads cookie stores that can stall; a slow valid
+// read must still finish, so this is far above the 10s status timeout.
+const ADOPTION_APP_STEP_DEADLINE_MS = 30_000;
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -166,6 +169,20 @@ export type DesktopIdentityStatus =
   | "signed-in"
   | "sign-in-required"
   | "failed";
+
+// null means the signed-in account could not be read, which never matches.
+export function desktopIdentityOwnerKey(
+  status: DesktopIdentityStatus,
+  email: string | null,
+): string | null {
+  if (status !== "signed-in") return "no-account";
+  return email ? `account:${email}` : null;
+}
+
+type DesktopIdentityAvailabilityProbe =
+  | "available"
+  | "unavailable"
+  | "unreadable";
 
 export interface DesktopIdentityEnsureAppSessionOptions {
   preserveExistingSession?: boolean;
@@ -316,6 +333,10 @@ export interface DesktopIdentityBrokerOptions {
   reloadApp: (app: DesktopIdentityApp) => void;
   clearLocalBroker: () => Promise<void> | void;
   onStatus?: (status: DesktopIdentityStatus) => void;
+  // Fires only when the owner key changes from the one recorded at the last
+  // note (the broker's start state at first), including an email change that
+  // leaves the status at signed-in.
+  onOwnerChange?: (owner: string | null) => void;
   timeoutMs?: number;
   sessionCookieWaitMs?: number;
   statusRevalidationIntervalMs?: number;
@@ -406,17 +427,16 @@ export async function fetchDesktopIdentityAvailability(
         ...(cookieHeader ? { headers: { Cookie: cookieHeader } } : {}),
       },
     );
-    if (!response.ok) return false;
-    const body = (await response.json().catch((error) => {
-      void error;
-      return null;
-    })) as {
-      available?: unknown;
-    } | null;
-    return body?.available === true;
-  } catch (error) {
-    void error;
-    return false;
+    if (response.status !== 200) {
+      throw new Error(
+        `Workspace sign-in availability returned ${response.status}`,
+      );
+    }
+    const body = (await response.json()) as { available?: unknown } | null;
+    if (typeof body?.available !== "boolean") {
+      throw new Error("Workspace sign-in availability response was malformed");
+    }
+    return body.available;
   } finally {
     clearTimeout(timer);
   }
@@ -534,6 +554,7 @@ export class DesktopIdentityBroker {
   private readonly appSessionMintWaiters: Array<() => void> = [];
   private status: DesktopIdentityStatus = "idle";
   private verifiedIdentityEmail: string | null = null;
+  private ownerKey = desktopIdentityOwnerKey("idle", null);
   private statusVerifiedAt = 0;
   private statusRevalidationRetryAt = 0;
   private ceremonyGeneration = 0;
@@ -571,6 +592,35 @@ export class DesktopIdentityBroker {
     return this.availability === "available";
   }
 
+  private async probeAvailability(
+    authority: DesktopIdentityApp,
+    accountSession: Session = this.options.identitySession,
+  ): Promise<DesktopIdentityAvailabilityProbe> {
+    if (!this.options.isAvailable) return "available";
+    try {
+      const available = await this.options.isAvailable(
+        authority,
+        accountSession,
+      );
+      return available ? "available" : "unavailable";
+    } catch (error) {
+      console.warn("[desktop identity] availability probe failed", {
+        reason: error instanceof Error ? error.message : "unknown error",
+      });
+      return "unreadable";
+    }
+  }
+
+  private settleUnavailableSignIn(
+    availability: Exclude<DesktopIdentityAvailabilityProbe, "available">,
+  ): boolean {
+    this.availability = "unavailable";
+    if (!this.signOutOperation) {
+      this.setStatus(availability === "unavailable" ? "idle" : "failed");
+    }
+    return availability === "unavailable";
+  }
+
   isInternalRevocationRequest(requestUrl: string): boolean {
     try {
       return (
@@ -598,6 +648,8 @@ export class DesktopIdentityBroker {
     const observedStatus = this.status;
     const observedGeneration = this.ceremonyGeneration;
     if (observedStatus === "signing-in") {
+      // An active adoption owns the signing-in status and its generation.
+      if (this.sessionAdoptionOperation) return;
       if (!authorityApp) return;
       let verifiedEmail: string | null = null;
       try {
@@ -607,19 +659,20 @@ export class DesktopIdentityBroker {
           reason: error instanceof Error ? error.message : "unknown error",
         });
       }
-      if (
+      const stillCurrent = () =>
         this.status === observedStatus &&
         this.ceremonyGeneration === observedGeneration &&
-        !this.signOutOperation &&
-        verifiedEmail
-      ) {
-        this.ceremonyGeneration += 1;
-        this.completedModernAppSessions.clear();
-        this.reloadedModernAppSessions.clear();
-        this.synchronizedAlternateSessionCookies.clear();
-        this.availability = "available";
-        this.setStatus("signed-in");
-      }
+        !this.signOutOperation;
+      if (!stillCurrent() || !verifiedEmail) return;
+      const availability = await this.probeAvailability(authorityApp);
+      if (!stillCurrent()) return;
+      this.ceremonyGeneration += 1;
+      this.completedModernAppSessions.clear();
+      this.reloadedModernAppSessions.clear();
+      this.synchronizedAlternateSessionCookies.clear();
+      this.availability =
+        availability === "available" ? "available" : "unavailable";
+      this.setStatus(availability === "unavailable" ? "idle" : "signed-in");
       return;
     }
     if (
@@ -634,10 +687,9 @@ export class DesktopIdentityBroker {
       this.setStatus("idle");
       return;
     }
+    let availability: DesktopIdentityAvailabilityProbe = "available";
     if (this.options.isAvailable) {
-      const available = await this.options
-        .isAvailable(authorityApp, this.options.identitySession)
-        .catch(() => false);
+      availability = await this.probeAvailability(authorityApp);
       if (
         this.status !== observedStatus ||
         this.ceremonyGeneration !== observedGeneration ||
@@ -645,14 +697,14 @@ export class DesktopIdentityBroker {
       ) {
         return;
       }
-      if (!available) {
+      if (availability !== "available") {
         this.availability = "unavailable";
         // The native setting owns whether the parent sign-in surface is
         // shown. Availability is still recorded so background fan-out stays
         // fail-closed, but an anonymous user must be able to start the
         // hosted parent login even when the server flag is user-scoped.
       }
-      if (available) this.availability = "available";
+      if (availability === "available") this.availability = "available";
     }
     let verifiedEmail: string | null;
     try {
@@ -680,7 +732,8 @@ export class DesktopIdentityBroker {
     ) {
       return;
     }
-    this.setStatus(verifiedEmail ? "signed-in" : "sign-in-required");
+    if (!verifiedEmail) this.setStatus("sign-in-required");
+    else this.setStatus(availability === "unavailable" ? "idle" : "signed-in");
   }
 
   hasPendingAppSessionWork(): boolean {
@@ -703,6 +756,7 @@ export class DesktopIdentityBroker {
       skipAvailabilityProbe?: boolean;
       preserveStatus?: boolean;
       preserveExistingSession?: boolean;
+      deadlineMs?: number;
     } = {},
   ): Promise<boolean> {
     const pendingKey = this.pendingOperationKey(
@@ -715,29 +769,42 @@ export class DesktopIdentityBroker {
 
     const generation = this.ceremonyGeneration;
     const operation = this.queue.then(async () => {
-      if (options.waitForSignOut !== false) {
-        await this.signOutOperation;
-      }
-      await this.waitForActiveSessionCopies();
-      if (!this.isCeremonyCurrent(generation)) return false;
-      const app = this.options.resolveApp(appId);
-      if (!app) return false;
-      if (options.skipIfPresent) {
-        const hasExistingSession = await this.hasAppSession(app);
-        const alreadySynchronized = options.expectedSessionValue
-          ? await this.hasMatchingAppSession(app, options.expectedSessionValue)
-          : options.verifyExistingSession
-            ? await this.hasMatchingIdentitySession(app)
-            : hasExistingSession;
-        if (alreadySynchronized) {
-          await this.syncAlternateSessionCookies(app);
-          return true;
-        }
-        if (hasExistingSession) {
-          if (options.preserveExistingSession) return false;
-          await this.clearAppSessionCookies(app);
-        }
-      }
+      const prepared = await this.withStepDeadline(
+        appId,
+        options.deadlineMs,
+        async ({ expired, commit }) => {
+          if (options.waitForSignOut !== false) {
+            await this.signOutOperation;
+          }
+          await this.waitForActiveSessionCopies();
+          if (expired() || !this.isCeremonyCurrent(generation)) return false;
+          const app = this.options.resolveApp(appId);
+          if (!app) return false;
+          if (options.skipIfPresent) {
+            const hasExistingSession = await this.hasAppSession(app);
+            if (expired()) return false;
+            const alreadySynchronized = options.expectedSessionValue
+              ? await this.hasMatchingAppSession(
+                  app,
+                  options.expectedSessionValue,
+                )
+              : options.verifyExistingSession
+                ? await this.hasMatchingIdentitySession(app)
+                : hasExistingSession;
+            if (expired()) return false;
+            if (alreadySynchronized) {
+              await this.syncAlternateSessionCookies(app, { expired, commit });
+              return true;
+            }
+            if (hasExistingSession) {
+              if (options.preserveExistingSession || !commit()) return false;
+              await this.clearAppSessionCookies(app);
+            }
+          }
+          return "ceremony" as const;
+        },
+      );
+      if (prepared !== "ceremony") return prepared;
       return this.runCeremony(appId, generation, options);
     });
     this.queue = operation.then(
@@ -751,6 +818,52 @@ export class DesktopIdentityBroker {
       }
     });
     return operation;
+  }
+
+  // Bounds the reads and waits that precede a ceremony. When the deadline
+  // passes the step ends false so the operation queue moves on; the abandoned
+  // work must not change anything afterwards. The deadline only covers up to
+  // the first destructive write: `commit()` marks that point of no return and
+  // returns false if the deadline already passed. Once committed the step runs
+  // to its end, clear and replace, and the deadline no longer resolves it.
+  private async withStepDeadline<T>(
+    appId: string,
+    deadlineMs: number | undefined,
+    work: (step: {
+      expired: () => boolean;
+      commit: () => boolean;
+    }) => Promise<T>,
+  ): Promise<T | false> {
+    if (deadlineMs === undefined)
+      return work({ expired: () => false, commit: () => true });
+    let expired = false;
+    let committed = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<false>((resolve) => {
+      timer = setTimeout(() => {
+        if (committed) return;
+        expired = true;
+        console.warn("[desktop identity] app session step timed out", {
+          appId,
+        });
+        resolve(false);
+      }, deadlineMs);
+    });
+    try {
+      return await Promise.race([
+        work({
+          expired: () => expired,
+          commit: () => {
+            if (expired) return false;
+            committed = true;
+            return true;
+          },
+        }),
+        deadline,
+      ]);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
 
   ensureAppSession(
@@ -1336,26 +1449,13 @@ export class DesktopIdentityBroker {
     };
 
     if (this.options.isAvailable) {
-      let available = false;
-      try {
-        available = await this.options.isAvailable(
-          authority,
-          this.options.identitySession,
-        );
-      } catch (error) {
-        console.warn("[desktop identity] availability probe failed", {
-          reason: error instanceof Error ? error.message : "unknown error",
-        });
-      }
+      const availability = await this.probeAvailability(authority);
       if (!this.isCeremonyCurrent(generation)) {
         this.availability = "unavailable";
         return fail("Sign-in was cancelled. Please try again.");
       }
-      if (available) {
-        this.availability = "available";
-      } else {
-        this.availability = "unavailable";
-      }
+      this.availability =
+        availability === "available" ? "available" : "unavailable";
     }
 
     await this.waitForActiveSessionCopies();
@@ -1551,22 +1651,10 @@ export class DesktopIdentityBroker {
     }
 
     if (this.options.isAvailable) {
-      let available = false;
-      try {
-        available = await this.options.isAvailable(
-          authority,
-          this.options.identitySession,
-        );
-      } catch (error) {
-        console.warn("[desktop identity] availability probe failed", {
-          reason: error instanceof Error ? error.message : "unknown error",
-        });
-      }
+      const availability = await this.probeAvailability(authority);
       if (!this.isCeremonyCurrent(generation)) return false;
-      if (!available) {
-        this.availability = "unavailable";
-        this.setStatus("failed");
-        return false;
+      if (availability !== "available") {
+        return this.settleUnavailableSignIn(availability);
       }
       this.availability = "available";
     }
@@ -1980,25 +2068,10 @@ export class DesktopIdentityBroker {
     }
 
     if (this.options.isAvailable) {
-      let availableForSession = false;
-      try {
-        availableForSession = await this.options.isAvailable(
-          firstApp,
-          this.options.identitySession,
-        );
-      } catch (error) {
-        console.warn(
-          "[desktop identity] authenticated availability probe failed",
-          {
-            reason: error instanceof Error ? error.message : "unknown error",
-          },
-        );
-      }
+      const availability = await this.probeAvailability(firstApp);
       if (!this.isCeremonyCurrent(generation)) return false;
-      if (!availableForSession) {
-        this.availability = "unavailable";
-        if (!this.signOutOperation) this.setStatus("failed");
-        return false;
+      if (availability !== "available") {
+        return this.settleUnavailableSignIn(availability);
       }
       this.availability = "available";
     }
@@ -2071,17 +2144,11 @@ export class DesktopIdentityBroker {
     if (!authority) return false;
 
     if (this.options.isAvailable) {
-      let available = false;
-      try {
-        available = await this.options.isAvailable(
-          authority,
-          this.options.identitySession,
-        );
-      } catch (error) {
-        void error;
-      }
-      if (!this.isCeremonyCurrent(generation) || !available) {
-        this.availability = "unavailable";
+      const availability = sourceApp.identityAuthority
+        ? await this.probeAvailability(sourceApp, sourceApp.session)
+        : await this.probeAvailability(authority);
+      if (!this.isCeremonyCurrent(generation) || availability !== "available") {
+        if (this.status !== "signed-in") this.availability = "unavailable";
         return false;
       }
       this.availability = "available";
@@ -2158,12 +2225,15 @@ export class DesktopIdentityBroker {
 
     const previousStatus = this.status;
     const previousStatusVerifiedAt = this.statusVerifiedAt;
+    const previousEmail = this.verifiedIdentityEmail;
     this.setStatus("signing-in");
     const restorePreviousStatus = () => {
       if (!this.isCeremonyCurrent(generation)) return;
       if (previousStatus === "signed-in") {
         this.status = previousStatus;
+        this.verifiedIdentityEmail = previousEmail;
         this.statusVerifiedAt = previousStatusVerifiedAt;
+        this.noteOwner();
         this.options.onStatus?.(previousStatus);
         return;
       }
@@ -2216,6 +2286,7 @@ export class DesktopIdentityBroker {
             interactive: false,
             preserveIdentitySession: true,
             waitForSignOut: false,
+            preserveStatus: true,
           });
       if (!authoritySucceeded || !this.isCeremonyCurrent(generation)) {
         await this.restoreIdentitySessionCookies(
@@ -2240,6 +2311,7 @@ export class DesktopIdentityBroker {
             waitForSignOut: false,
             skipAvailabilityProbe: true,
             preserveStatus: true,
+            deadlineMs: ADOPTION_APP_STEP_DEADLINE_MS,
           });
         } catch (error) {
           console.warn("[desktop identity] automatic app session failed", {
@@ -2501,6 +2573,7 @@ export class DesktopIdentityBroker {
           : null;
       if (verified && this.isCeremonyCurrent(requestGeneration)) {
         this.verifiedIdentityEmail = verified;
+        this.noteOwner();
       }
       return verified;
     } finally {
@@ -2517,12 +2590,10 @@ export class DesktopIdentityBroker {
   ): Promise<boolean> {
     if (this.options.isAvailable) {
       const authorityApp = this.options.resolveApp("dispatch");
-      const available = authorityApp
-        ? await this.options
-            .isAvailable(authorityApp, this.options.identitySession)
-            .catch(() => false)
-        : false;
-      if (!available) {
+      const availability = authorityApp
+        ? await this.probeAvailability(authorityApp, authorityApp.session)
+        : "unavailable";
+      if (availability !== "available") {
         this.availability = "unavailable";
         this.setStatus("idle");
         return false;
@@ -2846,12 +2917,17 @@ export class DesktopIdentityBroker {
 
   private async syncAlternateSessionCookies(
     app: DesktopIdentityApp,
+    step: { expired: () => boolean; commit: () => boolean } = {
+      expired: () => false,
+      commit: () => true,
+    },
   ): Promise<void> {
     const alternateOrigins = app.alternateOrigins ?? [];
     if (alternateOrigins.length === 0) return;
 
     const allowed = new Set(app.cookieNames);
     const cookies = await app.session.cookies.get({});
+    if (step.expired()) return;
     const sourceCookies = cookies.filter(
       (cookie) =>
         cookieMatchesOrigin(cookie, app.origin) && allowed.has(cookie.name),
@@ -2863,6 +2939,7 @@ export class DesktopIdentityBroker {
     }
 
     if (this.synchronizedAlternateSessionCookies.has(syncKey)) return;
+    if (!step.commit()) return;
 
     this.synchronizedAlternateSessionCookies.add(syncKey);
 
@@ -3116,20 +3193,9 @@ export class DesktopIdentityBroker {
         this.reloadAppSafely(app);
         return false;
       }
-      let available = false;
-      if (options.skipAvailabilityProbe) {
-        available = this.availability === "available";
-      } else {
-        try {
-          available = await this.options.isAvailable(
-            authorityApp,
-            this.options.identitySession,
-          );
-        } catch (error) {
-          void error;
-          available = false;
-        }
-      }
+      const available = options.skipAvailabilityProbe
+        ? this.availability === "available"
+        : (await this.probeAvailability(authorityApp)) === "available";
       if (!this.isCeremonyCurrent(generation)) return false;
       if (!available) {
         this.availability = "unavailable";
@@ -3640,6 +3706,17 @@ export class DesktopIdentityBroker {
     if (status !== "signed-in") this.verifiedIdentityEmail = null;
     this.statusVerifiedAt = status === "signed-in" ? Date.now() : 0;
     this.statusRevalidationRetryAt = 0;
+    this.noteOwner();
     if (changed) this.options.onStatus?.(status);
+  }
+
+  private noteOwner(): void {
+    const owner = desktopIdentityOwnerKey(
+      this.status,
+      this.verifiedIdentityEmail,
+    );
+    if (owner === this.ownerKey) return;
+    this.ownerKey = owner;
+    this.options.onOwnerChange?.(owner);
   }
 }

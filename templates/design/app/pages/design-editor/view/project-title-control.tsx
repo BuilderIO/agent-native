@@ -1,7 +1,17 @@
-import { useActionMutation } from "@agent-native/core/client/hooks";
+import {
+  useActionMutation,
+  useActionQuery,
+} from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
-import { IconChevronDown } from "@tabler/icons-react";
-import { useCallback, useRef, useState } from "react";
+import { linkSummaryResultSchema } from "@agent-native/core/shared";
+import { designBriefsFromData, type DesignBrief } from "@shared/design-briefs";
+import {
+  IconChevronDown,
+  IconExternalLink,
+  IconFileText,
+} from "@tabler/icons-react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 
@@ -25,6 +35,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCore } from "../domains/use-editor-core";
@@ -39,6 +54,82 @@ import { shouldShowFullDesignProjectMenu } from "../mcp-widget-write-capabilitie
 import { clearPendingEditSessionMarker } from "../pending-edit-session-marker";
 import type { DesignData } from "../types";
 import { ExportSubmenuContent } from "./export-submenu-content";
+
+/**
+ * The title and link of a Content page the design started from, as Content
+ * returns them to the viewer. The design keeps only the page's id and link, so
+ * the page is read under the viewer's own Content access; for anyone who can't
+ * open it, while it loads, or when the read fails (even with an earlier read
+ * still cached), there is no page. The stored link is never used, so it can't
+ * point a "Built from" item somewhere Content didn't.
+ */
+function useBriefPages(
+  briefs: readonly DesignBrief[],
+  refetchOnMount: boolean | "always" = true,
+) {
+  const titles = useActionQuery(
+    "read-brief-titles",
+    { ids: briefs.map((brief) => brief.id) },
+    {
+      method: "GET",
+      enabled: briefs.length > 0,
+      staleTime: 5 * 60_000,
+      retry: false,
+      refetchOnMount,
+    },
+  );
+  const read = titles.isError
+    ? null
+    : linkSummaryResultSchema.safeParse(titles.data);
+  return briefs.map((brief, index) => {
+    const summary = read?.success ? read.data.summaries[index] : undefined;
+    return {
+      brief,
+      page: summary?.status === "available" ? summary : null,
+    };
+  });
+}
+
+function BriefTitlesPrefetch({ briefs }: { briefs: readonly DesignBrief[] }) {
+  useBriefPages(briefs);
+  return null;
+}
+
+export function BuiltFromItems({ briefs }: { briefs: readonly DesignBrief[] }) {
+  // Opening the menu reads the page again, so access removed since the editor
+  // opened takes the title away instead of showing it from the cache.
+  return useBriefPages(briefs, "always").map(({ brief, page }) => (
+    <BuiltFromItem key={`${brief.source}:${brief.id}`} page={page} />
+  ));
+}
+
+function BuiltFromItem({
+  page,
+}: {
+  page: { title: string; url: string } | null;
+}) {
+  const t = useT();
+  if (!page) {
+    return (
+      <DropdownMenuItem disabled className="items-start">
+        <IconFileText className="mt-0.5 size-3.5 shrink-0" />
+        <span className="line-clamp-2 min-w-0 break-words">
+          {t("designEditor.fileMenu.builtFromPage")}
+        </span>
+      </DropdownMenuItem>
+    );
+  }
+  return (
+    <DropdownMenuItem asChild className="items-start">
+      <a href={page.url} target="_blank" rel="noopener noreferrer">
+        <IconExternalLink className="mt-0.5 size-3.5 shrink-0" />
+        <span className="line-clamp-2 min-w-0 break-words">
+          {t("designEditor.fileMenu.builtFrom", { title: page.title })}
+        </span>
+      </a>
+    </DropdownMenuItem>
+  );
+}
 
 interface ProjectTitleControlProps {
   editorCore: EditorCore;
@@ -88,7 +179,8 @@ function ProjectTitleControl({
   const navigate = useNavigate();
   const deleteDesignMutation = useActionMutation("delete-design");
   const [trashDialogOpen, setTrashDialogOpen] = useState(false);
-  const suppressFileMenuReturnFocusRef = useRef(false);
+  const titleButtonRef = useRef<HTMLButtonElement>(null);
+  const afterFileMenuCloseRef = useRef<(() => void) | null>(null);
 
   const handleDuplicateDesign = useCallback(() => {
     if (!id) return;
@@ -140,6 +232,11 @@ function ProjectTitleControl({
     t,
   ]);
 
+  const briefs = useMemo(
+    () => designBriefsFromData(design.data),
+    [design.data],
+  );
+
   if (titleEditing && canEditDesign) {
     return (
       <Input
@@ -154,39 +251,96 @@ function ProjectTitleControl({
   }
 
   if (!canEditDesign) {
+    if (briefs.length === 0) {
+      return (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span
+              tabIndex={0}
+              className="-mx-1 block truncate rounded px-1 text-left text-[13px] font-medium text-foreground/90"
+            >
+              {design.title}
+            </span>
+          </TooltipTrigger>
+          <TooltipContent className="max-w-sm break-words">
+            <span>{design.title}</span>
+          </TooltipContent>
+        </Tooltip>
+      );
+    }
+    // People who can only view the design get a menu with just the pages it
+    // was built from.
     return (
-      <span className="-mx-1 min-w-0 flex-1 truncate rounded px-1 text-left text-[13px] font-medium text-foreground/90">
-        {design.title}
-      </span>
+      <>
+        <BriefTitlesPrefetch briefs={briefs} />
+        <DropdownMenu>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className="-mx-1 flex min-w-0 max-w-full cursor-pointer items-center gap-1 self-start rounded px-1 text-left text-[13px] font-medium text-foreground/90 hover:bg-accent/50"
+                >
+                  <span className="truncate">{design.title}</span>
+                  <IconChevronDown className="size-3 shrink-0" />
+                </button>
+              </DropdownMenuTrigger>
+            </TooltipTrigger>
+            <TooltipContent className="max-w-sm break-words">
+              <span>{design.title}</span>
+            </TooltipContent>
+          </Tooltip>
+          <DropdownMenuContent
+            align="start"
+            className="design-editor-app-menu-content w-[220px]"
+          >
+            <BuiltFromItems briefs={briefs} />
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </>
     );
   }
 
   return (
     <>
+      <BriefTitlesPrefetch briefs={briefs} />
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <button
-            type="button"
-            className="-mx-1 flex min-w-0 max-w-full cursor-pointer items-center gap-1 self-start rounded px-1 text-left text-xs leading-4 text-foreground hover:bg-accent/50"
-          >
-            <span className="truncate">{design.title}</span>
-            <IconChevronDown className="size-3 shrink-0" />
-          </button>
-        </DropdownMenuTrigger>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                ref={titleButtonRef}
+                className="-mx-1 flex min-w-0 max-w-full cursor-pointer items-center gap-1 self-start rounded px-1 text-left text-xs leading-4 text-foreground hover:bg-accent/50"
+              >
+                <span className="truncate">{design.title}</span>
+                <IconChevronDown className="size-3 shrink-0" />
+              </button>
+            </DropdownMenuTrigger>
+          </TooltipTrigger>
+          <TooltipContent className="max-w-sm break-words">
+            <span>{design.title}</span>
+          </TooltipContent>
+        </Tooltip>
         <DropdownMenuContent
           align="start"
           className="design-editor-app-menu-content w-[220px]"
           onCloseAutoFocus={(event) => {
-            if (!suppressFileMenuReturnFocusRef.current) return;
+            const openNext = afterFileMenuCloseRef.current;
+            if (!openNext) return;
             event.preventDefault();
-            suppressFileMenuReturnFocusRef.current = false;
+            afterFileMenuCloseRef.current = null;
+            openNext();
           }}
         >
+          <BuiltFromItems briefs={briefs} />
+          {briefs.length > 0 ? <DropdownMenuSeparator /> : null}
           <DropdownMenuItem
-            onClick={() => {
-              suppressFileMenuReturnFocusRef.current = true;
-              setTitleDraft(design.title);
-              setTitleEditing(true);
+            onSelect={() => {
+              afterFileMenuCloseRef.current = () => {
+                setTitleDraft(design.title);
+                setTitleEditing(true);
+              };
             }}
           >
             {t("designEditor.fileMenu.rename")}
@@ -231,8 +385,11 @@ function ProjectTitleControl({
               </DropdownMenuSub>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                className="text-destructive focus:text-destructive"
-                onClick={() => setTrashDialogOpen(true)}
+                variant="destructive"
+                onSelect={() => {
+                  afterFileMenuCloseRef.current = () =>
+                    setTrashDialogOpen(true);
+                }}
                 disabled={!canShareDesign}
               >
                 {t("designEditor.fileMenu.delete")}
@@ -242,7 +399,13 @@ function ProjectTitleControl({
         </DropdownMenuContent>
       </DropdownMenu>
       <AlertDialog open={trashDialogOpen} onOpenChange={setTrashDialogOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent
+          onCloseAutoFocus={(event) => {
+            if (!titleButtonRef.current) return;
+            event.preventDefault();
+            titleButtonRef.current.focus({ preventScroll: true });
+          }}
+        >
           <AlertDialogHeader>
             <AlertDialogTitle>{t("home.deleteDesignTitle")}</AlertDialogTitle>
             <AlertDialogDescription>

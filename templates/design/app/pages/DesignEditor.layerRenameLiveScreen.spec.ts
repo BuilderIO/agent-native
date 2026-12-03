@@ -16,16 +16,16 @@ function runtimeHeroNode() {
 }
 
 describe("layer rename on a running-app screen", () => {
-  it("corrupts the stored route URL when the runtime node is written into it", () => {
-    const corrupted = setCodeLayerAttributeInHtml(
-      ROUTE_URL,
-      runtimeHeroNode(),
-      "data-agent-native-layer-name",
-      "Renamed",
-    );
-    expect(corrupted).not.toBe(ROUTE_URL);
-    expect(corrupted).toContain('data-agent-native-layer-name="Renamed"');
-    expect(corrupted).not.toContain("/about");
+  // oracle-change: the writer now refuses content that does not hold the node instead of corrupting it
+  it("refuses to write the runtime node into the stored route URL", () => {
+    expect(
+      setCodeLayerAttributeInHtml(
+        ROUTE_URL,
+        runtimeHeroNode(),
+        "data-agent-native-layer-name",
+        "Renamed",
+      ),
+    ).toBeNull();
   });
 
   it("writes cleanly when given the live snapshot instead", () => {

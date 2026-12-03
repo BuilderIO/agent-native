@@ -12,6 +12,7 @@ import {
   blankScreenHtml,
   nextBlankScreenFilename,
 } from "@/pages/design-editor/canvas-primitive-insert";
+import { savedFilenameFromResult } from "@/pages/design-editor/commands/file-creation-recovery";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import { getCanvasFrameGeometry } from "@/pages/design-editor/design-data-geometry-utils";
 import type { FileCreationHistoryEntry } from "@/pages/design-editor/history";
@@ -38,6 +39,7 @@ export interface AddScreenArgs {
     result?: Record<string, unknown> | null;
   }) => void;
   overviewScreens: OverviewScreen[];
+  pendingBlankScreenFilenamesRef: RefObject<Set<string>>;
   queryClient: QueryClient;
   recordFileCreationHistoryEntry: (entry: FileCreationHistoryEntry) => void;
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -58,13 +60,16 @@ export function runAddScreen({
   id,
   optimisticallyInsertCreatedFile,
   overviewScreens,
+  pendingBlankScreenFilenamesRef,
   queryClient,
   recordFileCreationHistoryEntry,
   t,
   writeFrameGeometrySnapshot,
 }: AddScreenArgs) {
   if (!id || !canEditDesign) return;
-  const filename = nextBlankScreenFilename(files);
+  const pendingFilenames = pendingBlankScreenFilenamesRef.current;
+  const filename = nextBlankScreenFilename(files, pendingFilenames);
+  pendingFilenames.add(filename);
   const content = blankScreenHtml(prettyScreenName(filename));
   const defaultGeometry = getInitialFrameGeometry(overviewScreens.length, {
     width: 1280,
@@ -89,34 +94,47 @@ export function runAddScreen({
         height: defaultGeometry.height,
       }
     : defaultGeometry;
-  createFileMutation.mutate(
-    {
+  const framesAtRequest = getCanvasFrameGeometry(designDataJsonRef.current);
+  void createFileMutation
+    .mutateAsync({
       designId: id,
       filename,
       content,
       fileType: "html",
-    } as any,
-    {
-      onSuccess: (result: any) => {
+      ifNameTaken: "next-free",
+    } as Parameters<typeof createFileMutation.mutateAsync>[0])
+    .then(
+      (response: unknown) => {
+        const result = response as Record<string, unknown> | null | undefined;
         const nextId = typeof result?.id === "string" ? result.id : null;
+        const savedFilename = savedFilenameFromResult(result, filename);
         if (nextId) {
           optimisticallyInsertCreatedFile({
             fileId: nextId,
-            filename,
+            filename: savedFilename,
             fileType: "html",
             content,
             result,
           });
-          writeFrameGeometrySnapshot({
-            ...getCanvasFrameGeometry(designDataJsonRef.current),
-            [nextId]: nextGeometry,
-          });
-          focusCreatedScreen(nextId, nextGeometry);
+          const frames = getCanvasFrameGeometry(designDataJsonRef.current);
+          const x = Object.entries(frames)
+            .filter(([frameId]) => !(frameId in framesAtRequest))
+            .reduce(
+              (right, [, { x: left, width }]) =>
+                left === undefined || width === undefined
+                  ? right
+                  : Math.max(right, left + width + 56),
+              nextGeometry.x,
+            );
+          const geometry = { ...nextGeometry, x };
+          writeFrameGeometrySnapshot({ ...frames, [nextId]: geometry });
+          focusCreatedScreen(nextId, geometry);
           recordFileCreationHistoryEntry({
-            filename,
+            filename: savedFilename,
+            createdFileId: nextId,
             content,
             fileType: "html",
-            geometry: nextGeometry,
+            geometry,
           });
         }
         if (!nextId) {
@@ -125,13 +143,15 @@ export function runAddScreen({
           });
         }
       },
-      onError: (error) => {
+      (error: unknown) => {
         toast.error(
           error instanceof Error
             ? error.message
             : t("designEditor.toasts.screenDuplicateError"),
         );
       },
-    },
-  );
+    )
+    .finally(() => {
+      pendingFilenames.delete(filename);
+    });
 }

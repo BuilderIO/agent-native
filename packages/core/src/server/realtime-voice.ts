@@ -9,6 +9,7 @@ import {
 } from "h3";
 
 import { actionCallReadOnly } from "../action-call-classification.js";
+import { getBuilderGatewayBaseUrl } from "../agent/builder-gateway-models.js";
 import { getBuilderGatewayRequestHeaders } from "../agent/engine/builder-gateway-headers.js";
 import {
   actionsToEngineTools,
@@ -37,7 +38,6 @@ import { parseAcceptLanguage } from "../localization/server.js";
 import { getSession } from "./auth.js";
 import {
   gatewayLaneUnavailableMessage,
-  getBuilderGatewayBaseUrl,
   resolveBuilderGatewayAuth,
   resolveSecret,
 } from "./credential-provider.js";
@@ -578,7 +578,7 @@ async function authenticateVoiceRequest(
   event: H3Event,
   options: MountRealtimeVoiceRoutesOptions,
 ): Promise<AuthenticatedVoiceContext | null> {
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) return null;
   const resolvedOrgId = options.resolveOrgId
     ? await options.resolveOrgId(event)

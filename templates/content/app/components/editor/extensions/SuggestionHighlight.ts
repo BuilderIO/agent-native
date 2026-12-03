@@ -22,7 +22,7 @@ import {
   type Selection,
   type Transaction,
 } from "@tiptap/pm/state";
-import { ReplaceStep } from "@tiptap/pm/transform";
+import type { ReplaceStep } from "@tiptap/pm/transform";
 import { Decoration, DecorationSet, type EditorView } from "@tiptap/pm/view";
 
 import { buildDocText } from "../comment-anchors";
@@ -31,6 +31,7 @@ import {
   commentHighlightKey,
   type CommentHighlightState,
 } from "./CommentHighlight";
+import { isReplaceStep } from "./replace-step";
 
 export type SuggestionHighlightKind =
   | "delete"
@@ -199,6 +200,7 @@ function insertionClass(spec: SuggestionHighlightSpec) {
 
 interface SettlingCommentHighlight {
   threadId: string;
+  threadIds: string[];
   className: string;
 }
 
@@ -211,12 +213,18 @@ function settlingCommentHighlight(
   spec: SuggestionHighlightSpec,
 ): SettlingCommentHighlight | null {
   if (!comments) return null;
-  const threadIds = comments.specs
-    .filter(
-      (comment) =>
-        !comment.blockId && comment.to > spec.from && spec.to > comment.from,
-    )
-    .map((comment) => comment.threadId);
+  const threadIds = [
+    ...new Set(
+      comments.specs
+        .filter(
+          (comment) =>
+            !comment.blockId &&
+            comment.to > spec.from &&
+            spec.to > comment.from,
+        )
+        .map((comment) => comment.threadId),
+    ),
+  ];
   const threadId =
     threadIds.find(
       (id) => id === comments.activeId || id === comments.hoveredId,
@@ -224,7 +232,10 @@ function settlingCommentHighlight(
   if (!threadId) return null;
   return {
     threadId,
-    className: `comment-highlight${commentHighlightEmphasis(
+    threadIds,
+    className: `comment-highlight${
+      threadIds.length > 1 ? " comment-highlight--overlap" : ""
+    }${commentHighlightEmphasis(
       threadIds,
       comments.activeId,
       comments.hoveredId,
@@ -245,6 +256,7 @@ function settlingWidget(
       parent = document.createElement("span");
       parent.className = comment.className;
       parent.setAttribute("data-comment-thread", comment.threadId);
+      parent.setAttribute("data-comment-threads", comment.threadIds.join(" "));
       widget.append(parent);
     }
     appendSuggestionText(
@@ -411,18 +423,21 @@ function lineShape(text: string): LineShape {
 function lineBoundary(
   doc: ProseMirrorNode,
   point: number,
-  side: "before" | "after",
+  written: "before" | "after",
   shape: LineShape,
-): { position: number; inList: boolean } | null {
+): { position: number; inList: boolean; side: "before" | "after" } | null {
   if (point < 0 || point > doc.content.size) return null;
   const $point = doc.resolve(point);
   // Lines added to code are code text, not blocks of their own.
-  if (
-    !$point.parent.isTextblock ||
-    $point.parent.type.spec.code ||
-    $point.parentOffset !== (side === "before" ? 0 : $point.parent.content.size)
-  )
-    return null;
+  if (!$point.parent.isTextblock || $point.parent.type.spec.code) return null;
+  // The line goes before the block the point starts or after the one it
+  // ends. A line written before the next one can still have its point at the
+  // end of the block above it, as when it is the last line of a callout or
+  // toggle and the next line closes that block.
+  const atStart = $point.parentOffset === 0;
+  const atEnd = $point.parentOffset === $point.parent.content.size;
+  if (!atStart && !atEnd) return null;
+  const side = atStart && atEnd ? written : atStart ? "before" : "after";
   // A Page indents a block one tab per block it sits in; a list's items
   // indent their children, so the list itself adds none.
   const indentInside = (depth: number) => {
@@ -458,6 +473,7 @@ function lineBoundary(
   return {
     position: side === "before" ? $point.before(depth) : $point.after(depth),
     inList,
+    side,
   };
 }
 
@@ -544,6 +560,11 @@ function lineDecorations(
     };
   });
   if (placed.some(({ boundary, nodes }) => !boundary || !nodes)) return null;
+  // The lines share one point, so they all go on one side of its block.
+  const side = placed[0]?.boundary?.side ?? lines.side;
+  // Text that continues a line is drawn at the point, so it keeps its order
+  // only beside lines on the side they were written.
+  if ((lines.head || lines.tail) && side !== lines.side) return null;
   const decorations: Decoration[] = [];
   const inline = (span: SourceSpan | null, part: "head" | "tail") => {
     if (!span) return;
@@ -596,7 +617,7 @@ function lineDecorations(
             !!spec.editableBoundary,
           ]),
           marks: [],
-          side: lines.side === "before" ? index - placed.length : index + 1,
+          side: side === "before" ? index - placed.length : index + 1,
           ...attrs,
         },
       ),
@@ -832,6 +853,7 @@ function buildDecorations(
               spec.insertedPresentation?.from,
               spec.insertedPresentation?.to,
               comment?.threadId,
+              comment?.threadIds.join(" "),
               comment?.className,
               side,
             ]),
@@ -1100,10 +1122,10 @@ function typedDraftSpecs(
 ): SuggestionHighlightSpec[] {
   const step = tr.steps.length === 1 ? tr.steps[0] : null;
   const removed =
-    step instanceof ReplaceStep ? typedRemoval(tr.before, step) : null;
+    step && isReplaceStep(step) ? typedRemoval(tr.before, step) : null;
   let next = specs;
   let typed: SuggestionHighlightSpec | null = null;
-  if (step instanceof ReplaceStep && removed !== null) {
+  if (step && isReplaceStep(step) && removed !== null) {
     const drafts = specs.filter((spec) => spec.draft && !spec.settling);
     const inside = drafts.some(
       (spec) => spec.from <= step.from && step.to <= spec.to,

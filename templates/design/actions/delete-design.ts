@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { eq, sql } from "drizzle-orm";
@@ -18,7 +18,6 @@ const expectedCreatedShellSchema = z.object({
   dataOperationRevisions: z.string(),
   liveCollaborationEnabled: z.boolean(),
   projectType: z.string(),
-  designSystemId: z.string().nullable(),
   createdAt: z.string().nullable(),
   updatedAt: z.string().nullable(),
   ownerEmail: z.string(),
@@ -37,6 +36,9 @@ export default defineAction({
         "When supplied, delete only if this personal private design shell is unchanged and has no user content, versions, shares, or state. Used to safely clean up a newly created shell after a failed handoff.",
       ),
   }),
+  needsApproval: ({ expectedCreatedShell }, ctx) =>
+    expectedCreatedShell === undefined && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ id, expectedCreatedShell }) => {
     await assertAccess("design", id, "admin");
 
@@ -56,7 +58,6 @@ export default defineAction({
               dataOperationRevisions: schema.designs.dataOperationRevisions,
               liveCollaborationEnabled: schema.designs.liveCollaborationEnabled,
               projectType: schema.designs.projectType,
-              designSystemId: schema.designs.designSystemId,
               createdAt: schema.designs.createdAt,
               updatedAt: schema.designs.updatedAt,
               ownerEmail: schema.designs.ownerEmail,
@@ -80,7 +81,6 @@ export default defineAction({
             design.liveCollaborationEnabled !==
               expectedCreatedShell.liveCollaborationEnabled ||
             design.projectType !== expectedCreatedShell.projectType ||
-            design.designSystemId !== expectedCreatedShell.designSystemId ||
             design.createdAt !== expectedCreatedShell.createdAt ||
             design.updatedAt !== expectedCreatedShell.updatedAt ||
             design.ownerEmail !== expectedCreatedShell.ownerEmail ||
@@ -142,11 +142,6 @@ export default defineAction({
               .select({ id: schema.designFusionEdits.id })
               .from(schema.designFusionEdits)
               .where(eq(schema.designFusionEdits.designId, id))
-              .limit(1),
-            await tx
-              .select({ id: schema.designReviewSnapshot.id })
-              .from(schema.designReviewSnapshot)
-              .where(eq(schema.designReviewSnapshot.designId, id))
               .limit(1),
             await tx
               .select({ designId: schema.designVisualEditPending.designId })
@@ -223,12 +218,16 @@ export default defineAction({
           .where(eq(schema.designState.designId, id));
 
         await tx
-          .delete(schema.designReviewSnapshot)
-          .where(eq(schema.designReviewSnapshot.designId, id));
-
-        await tx
           .delete(schema.designFiles)
           .where(eq(schema.designFiles.designId, id));
+
+        await tx
+          .delete(schema.designVersionFiles)
+          .where(eq(schema.designVersionFiles.designId, id));
+
+        await tx
+          .delete(schema.designContents)
+          .where(eq(schema.designContents.designId, id));
 
         await tx
           .delete(schema.designVersions)

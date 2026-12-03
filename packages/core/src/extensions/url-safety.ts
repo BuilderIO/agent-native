@@ -212,9 +212,7 @@ function allowedPrivateOriginForDestination(
     : undefined;
 }
 
-// Core's dedicated undici specifier; also used by the Node deployment hook
-// that copies Core's compatible undici to this path in the emitted output.
-const CORE_UNDICI_SPECIFIER = "@agent-native/core-undici";
+export const CORE_UNDICI_SPECIFIER = "@agent-native/core-undici";
 
 let sharedSsrfDispatcher: Promise<unknown> | undefined;
 const privateSsrfDispatchers = new Map<string, Promise<unknown>>();
@@ -242,9 +240,6 @@ async function createSsrfSafeDispatcherUncached(
   let undici: any;
   let dnsModule: any;
   try {
-    // Core ships its own compatible undici at a dedicated specifier in Node
-    // server output. Fall back to the app-provided undici for runtimes that do
-    // not emit that copy (dev, serverless, older deployments).
     const coreUndiciSpecifier = CORE_UNDICI_SPECIFIER;
     const fallbackUndiciSpecifier = "undici";
     try {
@@ -438,6 +433,8 @@ export async function ssrfSafeFetch(
     requireDispatcher?: boolean;
     httpsOnly?: boolean;
     assertUrlAllowed?: (url: string) => void | Promise<void>;
+    /** Synchronous policy recheck after DNS/dispatcher waits, at each dispatch. */
+    beforeDispatch?: (url: string) => void;
     allowedPrivateOrigins?: readonly string[];
     allowedLocalhostOrigin?: string;
   } = {},
@@ -502,6 +499,7 @@ export async function ssrfSafeFetch(
     );
     if (dispatcher) fetchOpts.dispatcher = dispatcher;
 
+    options.beforeDispatch?.(currentUrl);
     const response = await fetch(currentUrl, fetchOpts);
     if (response.status >= 300 && response.status < 400) {
       if (options.followRedirects === false) return response;

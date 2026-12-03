@@ -87,7 +87,8 @@ describe("dashboard-panel-query: program source", () => {
   describe("runDashboardPanelQuery dispatch", () => {
     const ctx = { userEmail: "alice@example.com", orgId: "org_1" };
 
-    it("maps an ok:true result to {rows, schema, truncated}", async () => {
+    it("maps an ok:true result to rows, schema, truncated and freshness", async () => {
+      const asOfMs = Date.parse("2026-11-07T14:00:00.000Z");
       mocks.runDataProgram.mockResolvedValue({
         ok: true,
         rows: [{ dealname: "Acme", risk_status: "at_risk" }],
@@ -98,7 +99,7 @@ describe("dashboard-panel-query: program source", () => {
         truncated: true,
         stale: false,
         cacheHit: true,
-        asOfMs: Date.now(),
+        asOfMs,
         runId: "run_1",
       });
 
@@ -119,6 +120,8 @@ describe("dashboard-panel-query: program source", () => {
           { name: "risk_status", type: "string" },
         ],
         truncated: true,
+        cached: true,
+        fetchedAt: "2026-11-07T14:00:00.000Z",
       });
       expect(mocks.runDataProgram).toHaveBeenCalledWith({
         programId: "dp_risk_cohort",
@@ -136,6 +139,10 @@ describe("dashboard-panel-query: program source", () => {
         rows: [{ id: 1 }],
         schema: [{ name: "id", type: "number" }],
         truncated: false,
+        stale: false,
+        cacheHit: false,
+        asOfMs: Date.now(),
+        runId: "run_1",
       });
 
       const query = normalizeDashboardPanelQuery("program", {
@@ -161,6 +168,10 @@ describe("dashboard-panel-query: program source", () => {
         rows: [{ id: 1 }],
         schema: [{ name: "id", type: "number" }],
         truncated: false,
+        stale: false,
+        cacheHit: false,
+        asOfMs: Date.now(),
+        runId: "run_1",
       });
 
       await runDashboardPanelQuery({
@@ -209,14 +220,105 @@ describe("dashboard-panel-query: program source", () => {
         rows: [{ account: "Globex" }],
         schema: [{ name: "account", type: "string" }],
         truncated: true,
+        cached: true,
+        fetchedAt: new Date(asOfMs).toISOString(),
       });
     });
 
-    it("throws a structured error with code prefix when there is no lastGoodRun", async () => {
+    it.each([
+      { stale: true, pending: true, refreshPending: true },
+      { stale: true, pending: false, refreshPending: false },
+      { stale: false, pending: false, refreshPending: false },
+    ])(
+      "says a newer run is pending only when the program says one is: stale $stale, pending $pending",
+      async ({ stale, pending, refreshPending }) => {
+        mocks.runDataProgram.mockResolvedValue({
+          ok: true,
+          rows: [{ n: 1 }],
+          schema: [{ name: "n", type: "number" }],
+          truncated: false,
+          stale,
+          ...(pending ? { refreshPending: true } : {}),
+          cacheHit: true,
+          asOfMs: Date.now() - 60_000,
+          runId: "run_1",
+        });
+
+        const result = await runDashboardPanelQuery({
+          source: "program",
+          query: JSON.stringify({ programId: "dp_collector" }),
+          ctx,
+        });
+
+        expect("refreshPending" in result && result.refreshPending).toBe(
+          refreshPending,
+        );
+      },
+    );
+
+    it.each([
+      { code: "background_pending", refreshPending: true },
+      { code: "timeout", refreshPending: false },
+    ])(
+      "says a newer run is pending over the last good rows only for $code",
+      async ({ code, refreshPending }) => {
+        mocks.runDataProgram.mockResolvedValue({
+          ok: false,
+          error: { code, message: "Not done." },
+          lastGoodRun: {
+            rows: [{ n: 1 }],
+            schema: [{ name: "n", type: "number" }],
+            truncated: false,
+            asOfMs: Date.now() - 60_000,
+          },
+        });
+
+        const result = await runDashboardPanelQuery({
+          source: "program",
+          query: JSON.stringify({ programId: "dp_collector" }),
+          ctx,
+        });
+
+        expect("refreshPending" in result && result.refreshPending).toBe(
+          refreshPending,
+        );
+      },
+    );
+
+    it("passes a panel Refresh through as forceRefresh", async () => {
+      mocks.runDataProgram.mockResolvedValue({
+        ok: true,
+        rows: [{ n: 2 }],
+        schema: [{ name: "n", type: "number" }],
+        truncated: false,
+        stale: false,
+        cacheHit: false,
+        asOfMs: Date.now(),
+        runId: "run_2",
+      });
+
+      const result = await runDashboardPanelQuery({
+        source: "program",
+        query: JSON.stringify({ programId: "dp_risk_cohort" }),
+        ctx,
+        forceRefresh: true,
+      });
+
+      expect(mocks.runDataProgram).toHaveBeenCalledWith(
+        expect.objectContaining({
+          programId: "dp_risk_cohort",
+          triggeredBy: "panel_view",
+          forceRefresh: true,
+        }),
+      );
+      expect(result).toMatchObject({ rows: [{ n: 2 }], cached: false });
+    });
+
+    it("throws what the program threw as a typed error the panel can show", async () => {
       mocks.runDataProgram.mockResolvedValue({
         ok: false,
         error: {
-          code: "sandbox_error",
+          code: "program_error",
           message: "ReferenceError: foo is not defined",
         },
       });
@@ -227,7 +329,37 @@ describe("dashboard-panel-query: program source", () => {
 
       await expect(
         runDashboardPanelQuery({ source: "program", query, ctx }),
-      ).rejects.toThrow(/sandbox_error: ReferenceError: foo is not defined/);
+      ).rejects.toMatchObject({
+        message: "program_error: ReferenceError: foo is not defined",
+        errorCode: "data_program_program_error",
+        statusCode: 422,
+        details: { panelMessage: "ReferenceError: foo is not defined" },
+      });
+    });
+
+    it("keeps a sandbox failure's own message off the panel", async () => {
+      mocks.runDataProgram.mockResolvedValue({
+        ok: false,
+        error: {
+          code: "sandbox_error",
+          message: "Sandbox executor error: spawn ENOENT C:\\internal\\path",
+        },
+      });
+
+      const query = normalizeDashboardPanelQuery("program", {
+        programId: "dp_broken",
+      });
+
+      await expect(
+        runDashboardPanelQuery({ source: "program", query, ctx }),
+      ).rejects.toThrow(
+        /^sandbox_error: This data program couldn't run\. Try again\.$/,
+      );
+      await expect(
+        runDashboardPanelQuery({ source: "program", query, ctx }),
+      ).rejects.toMatchObject({
+        details: { panelMessage: "This data program couldn't run. Try again." },
+      });
     });
 
     it("surfaces a friendly message for access_denied", async () => {
@@ -277,6 +409,14 @@ describe("dashboard-panel-query: program source", () => {
       ).rejects.toThrow(
         /background_pending: This data program is still computing — check back shortly/,
       );
+      await expect(
+        runDashboardPanelQuery({ source: "program", query, ctx }),
+      ).rejects.toMatchObject({
+        details: {
+          panelMessage:
+            "This data program is still computing — check back shortly",
+        },
+      });
     });
 
     it("throws a clear parse error for malformed JSON in the sql field", async () => {

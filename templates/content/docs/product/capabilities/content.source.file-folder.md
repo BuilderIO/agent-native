@@ -22,7 +22,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-08-17"
+last_reviewed: "2026-12-01"
 ---
 
 # Files and folders as Sources
@@ -58,7 +58,7 @@ Given a browser without bridge authority, when it opens a materialized folder it
 
 ## Current evidence
 
-Current implementation adds opaque Desktop grants, recursive Markdown materialization, watched reconciliation with a bounded fallback, atomic revision-guarded writes, and local working-copy identity. Focused tests cover the substrate, but packaged real-interface authority, recovery, redaction, and cleanup proof is still pending, and heterogeneous file families remain exploratory. This Capability therefore remains `exploring`.
+Opaque Desktop grants, recursive Markdown materialization, watched reconciliation with a bounded fallback, atomic revision-guarded writes, and local working-copy identity are implemented. A connected folder becomes its own source-backed space whose subfolders show as read-only folder rows in Files, and the tree refreshes when the folder adds or removes files. Saves keep the file's own Markdown, including indentation, comments, and line endings, and change only the edited lines; a deleted file's page moves to Trash; and a browser that can't reach the folder shows the last synced version read-only. Focused tests cover the substrate, but packaged real-interface authority, recovery, redaction, and cleanup proof is still pending, and file families beyond Markdown remain exploratory. This Capability therefore remains `exploring`.
 
 ## Proof plan
 

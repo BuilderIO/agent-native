@@ -255,7 +255,6 @@ export function ExportSettingsPanel({
         </div>
       )}
 
-      {/* Export rows: [scale ▾] [format ▾] [suffix] [×] — design-editor compact inline layout */}
       {rows.map((row) => (
         <ExportRow
           key={row.id}
@@ -269,7 +268,6 @@ export function ExportSettingsPanel({
         />
       ))}
 
-      {/* Export button — full width at bottom, design-editor style */}
       <Button
         type="button"
         variant="outline"
@@ -301,18 +299,20 @@ function ExportRow({
   onPatchRow: (id: number, patch: Partial<ExportRow>) => void;
   onRemoveRow: (id: number) => void;
 }) {
+  const [scaleDraft, setScaleDraft] = useState<string | null>(null);
+
   return (
     <div className="flex items-center gap-1">
-      {/* Scale — dropdown (presets) or freeform input when "Custom…" selected */}
       {row.customScale ? (
         <Input
           type="number"
-          value={row.scale}
+          value={scaleDraft ?? row.scale}
           disabled={isDisabled}
           min={MIN_EXPORT_SCALE}
           max={MAX_EXPORT_SCALE}
           step={0.5}
           onChange={(e) => {
+            setScaleDraft(e.target.value);
             const parsed = parseFloat(e.target.value);
             if (!Number.isNaN(parsed) && parsed > 0) {
               const clamped = Math.min(
@@ -323,6 +323,7 @@ function ExportRow({
             }
           }}
           onBlur={() => {
+            setScaleDraft(null);
             if (scaleToPreset(row.scale) !== "custom") {
               onPatchRow(row.id, { customScale: false });
             }
@@ -350,7 +351,6 @@ function ExportRow({
         />
       )}
 
-      {/* Format dropdown — PNG / JPG / SVG / PDF / WEBP */}
       <Select
         value={row.format}
         disabled={isDisabled}
@@ -381,7 +381,6 @@ function ExportRow({
         </SelectContent>
       </Select>
 
-      {/* Suffix input — e.g. "@2x", "-mobile" */}
       <Input
         value={row.suffix}
         disabled={isDisabled}

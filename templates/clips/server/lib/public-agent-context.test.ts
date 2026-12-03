@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { mkdtemp, open, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -9,6 +10,7 @@ const mockAppStateGet = vi.hoisted(() => vi.fn());
 const mockSsrfSafeFetch = vi.hoisted(() => vi.fn());
 const mockFetchS3ObjectByUrl = vi.hoisted(() => vi.fn());
 const mockOpenS3Recording = vi.hoisted(() => vi.fn());
+const mockRequestContext = vi.hoisted(() => ({ current: null as unknown }));
 const mockGetSession = vi.hoisted(() => vi.fn());
 const mockSignScopedAgentAccessToken = vi.hoisted(() => vi.fn());
 const mockVerifyScopedAgentAccessToken = vi.hoisted(() => vi.fn());
@@ -42,8 +44,10 @@ vi.mock("./s3-upload-provider.js", () => ({
 
 vi.mock("@agent-native/core/server", () => ({
   getForwardedRequestURL: (event: { url: URL | string }) => new URL(event.url),
-  runWithRequestContext: (_context: unknown, callback: () => unknown) =>
-    callback(),
+  runWithRequestContext: (context: unknown, callback: () => unknown) => {
+    mockRequestContext.current = context;
+    return callback();
+  },
   getSession: (...args: unknown[]) => mockGetSession(...args),
   signScopedAgentAccessToken: (...args: unknown[]) =>
     mockSignScopedAgentAccessToken(...args),
@@ -90,8 +94,19 @@ vi.mock("./agent-views.js", async (importOriginal) => ({
 }));
 
 vi.mock("./share-password.js", () => ({
-  getRecordingAccessTokenResourceId: (id: string, password: string | null) =>
-    password ? `${id}:password-scoped` : `${id}:update-scoped`,
+  getRecordingAccessTokenResourceId: vi.fn(
+    (
+      id: string,
+      password: string | null,
+      _version: string,
+      visibility: string,
+    ) => {
+      const base = password ? `${id}:password-scoped` : `${id}:update-scoped`;
+      return visibility === "public"
+        ? base
+        : `${base}:visibility:${visibility}`;
+    },
+  ),
   verifySharePassword: vi.fn(() => false),
 }));
 
@@ -182,7 +197,7 @@ describe("public agent context access", () => {
   it("mints a short-lived API token for owners sharing password-protected public clips", async () => {
     mockRecordings.rows = [
       makeRecording({
-        password: "encrypted-password",
+        password: randomUUID(),
       }),
     ];
     mockGetSession.mockResolvedValue({ email: "owner@example.com" });
@@ -200,11 +215,65 @@ describe("public agent context access", () => {
     });
   });
 
+  it.each(["private", "org"] as const)(
+    "rejects a real %s viewer grant after the password becomes public",
+    async (visibility) => {
+      const storedPassword = randomUUID();
+      const core = await vi.importActual<
+        typeof import("@agent-native/core/server")
+      >("@agent-native/core/server");
+      const passwords = await vi.importActual<
+        typeof import("./share-password.js")
+      >("./share-password.js");
+      const mockedPasswords = await import("./share-password.js");
+      const token = core.signScopedAgentAccessToken({
+        resourceKind: "clip-agent-context",
+        resourceId: passwords.getRecordingAccessTokenResourceId(
+          "rec-1",
+          storedPassword,
+          "initial",
+          visibility,
+        ),
+      });
+      vi.mocked(mockedPasswords.getRecordingAccessTokenResourceId)
+        .mockImplementationOnce(passwords.getRecordingAccessTokenResourceId)
+        .mockImplementationOnce(passwords.getRecordingAccessTokenResourceId);
+      mockVerifyScopedAgentAccessToken.mockImplementation(
+        core.verifyScopedAgentAccessToken,
+      );
+      mockRecordings.rows = [
+        makeRecording({ visibility, password: storedPassword }),
+      ];
+      expect(
+        (
+          await loadPublicAgentAccess(
+            {} as Parameters<typeof loadPublicAgentAccess>[0],
+            "rec-1",
+            { token },
+          )
+        ).ok,
+      ).toBe(true);
+      mockRecordings.rows = [
+        makeRecording({ visibility: "public", password: storedPassword }),
+      ];
+      expect(
+        await loadPublicAgentAccess(
+          {} as Parameters<typeof loadPublicAgentAccess>[0],
+          "rec-1",
+          { token },
+        ),
+      ).toMatchObject({
+        ok: false,
+        failure: { status: 401, body: { passwordRequired: true } },
+      });
+    },
+  );
+
   it("does not accept an agent token scoped before a password was added", async () => {
     mockRecordings.rows = [
       makeRecording({
         visibility: "private",
-        password: "encrypted-password",
+        password: randomUUID(),
       }),
     ];
 
@@ -217,7 +286,7 @@ describe("public agent context access", () => {
       "old-agent-token",
       {
         resourceKind: "clip-agent-context",
-        resourceId: "rec-1:password-scoped",
+        resourceId: "rec-1:password-scoped:visibility:private",
       },
     );
   });
@@ -243,13 +312,13 @@ describe("public agent context access", () => {
       "agent-token",
       {
         resourceKind: "clip-agent-context",
-        resourceId: "rec-1:update-scoped",
+        resourceId: "rec-1:update-scoped:visibility:private",
       },
     );
   });
 
   it("lets a Share with agents link from an editor read app activity events but never a share password", async () => {
-    mockRecordings.rows = [makeRecording({ password: "encrypted-password" })];
+    mockRecordings.rows = [makeRecording({ password: randomUUID() })];
 
     vi.mocked(verifySharePassword).mockReturnValueOnce(true);
     const viaPassword = await loadPublicAgentAccess({} as any, "rec-1", {
@@ -566,6 +635,7 @@ const YOUTUBE_RECORDING = {
 describe("loadRecordingMediaBytes", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockFetchS3ObjectByUrl.mockResolvedValue(null);
     process.env.CLIPS_AGENT_FRAME_MAX_MEDIA_BYTES = "4";
     process.env.CLIPS_AGENT_FRAME_MAX_MEDIA_FILE_BYTES = "6";
   });
@@ -650,6 +720,102 @@ describe("loadRecordingMediaBytes", () => {
       }),
     );
     expect(mockSsrfSafeFetch).not.toHaveBeenCalled();
+  });
+
+  it("reads own-storage media signed, as its owner, before a plain fetch", async () => {
+    let context: unknown = null;
+    mockFetchS3ObjectByUrl.mockImplementationOnce(async () => {
+      context = mockRequestContext.current;
+      return new Response("abc", {
+        status: 200,
+        headers: { "content-type": "video/webm" },
+      });
+    });
+
+    const result = await loadRecordingMediaBytes(
+      makeRecording({
+        storageMode: "own",
+        orgId: "org-1",
+      }) as PublicAgentRecording,
+    );
+
+    expect(Buffer.from(result.bytes).toString("utf8")).toBe("abc");
+    expect(mockFetchS3ObjectByUrl).toHaveBeenCalledWith(
+      "https://media.example.com/clip.webm",
+      expect.objectContaining({ recordingId: "rec-1", storageMode: "own" }),
+    );
+    expect(context).toEqual({ userEmail: "owner@example.com", orgId: "org-1" });
+    expect(mockSsrfSafeFetch).not.toHaveBeenCalled();
+  });
+
+  it("keeps the download cap on a signed own-storage read", async () => {
+    mockFetchS3ObjectByUrl.mockResolvedValueOnce(
+      new Response(streamFrom([Buffer.from("12"), Buffer.from("345")]), {
+        status: 200,
+        headers: { "content-type": "video/webm" },
+      }),
+    );
+
+    await expect(
+      loadRecordingMediaBytes(
+        makeRecording({ storageMode: "own" }) as PublicAgentRecording,
+      ),
+    ).rejects.toThrow(/too large/i);
+    expect(mockSsrfSafeFetch).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [
+      "storage doesn't hold it",
+      () => mockFetchS3ObjectByUrl.mockResolvedValueOnce(null),
+    ],
+    [
+      "storage refuses the signed read",
+      () =>
+        mockFetchS3ObjectByUrl.mockResolvedValueOnce(
+          new Response("", { status: 403 }),
+        ),
+    ],
+  ])(
+    "falls back to a plain fetch for own-storage media when %s",
+    async (_case, arrange) => {
+      arrange();
+      mockSsrfSafeFetch.mockResolvedValueOnce(
+        new Response("xyz", {
+          status: 200,
+          headers: { "content-type": "video/webm" },
+        }),
+      );
+
+      const result = await loadRecordingMediaBytes(
+        makeRecording({ storageMode: "own" }) as PublicAgentRecording,
+      );
+
+      expect(Buffer.from(result.bytes).toString("utf8")).toBe("xyz");
+      expect(mockSsrfSafeFetch).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("logs a failed signed own-storage read, then falls back to a plain fetch", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    mockFetchS3ObjectByUrl.mockRejectedValueOnce(new Error("socket hang up"));
+    mockSsrfSafeFetch.mockResolvedValueOnce(
+      new Response("xyz", {
+        status: 200,
+        headers: { "content-type": "video/webm" },
+      }),
+    );
+
+    const result = await loadRecordingMediaBytes(
+      makeRecording({ storageMode: "own" }) as PublicAgentRecording,
+    );
+
+    expect(Buffer.from(result.bytes).toString("utf8")).toBe("xyz");
+    expect(warn).toHaveBeenCalledWith(
+      "[public-agent-context] signed own-storage read failed",
+      expect.objectContaining({ recordingId: "rec-1" }),
+    );
+    warn.mockRestore();
   });
 
   it.each(["mp4-fast", "mp4-tail", "webm"])(

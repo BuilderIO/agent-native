@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import { unlinkDocumentFromNotion } from "../server/lib/notion-sync.js";
@@ -14,10 +14,12 @@ export default defineAction({
     id: z.string().optional().describe("Alias for --documentId"),
   }),
   http: { method: "DELETE" },
-  run: async (args) => {
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
+  run: async (args, ctx) => {
     const documentId = resolveDocumentId(args);
     const owner = await getNotionDocumentOwner(documentId);
-    await unlinkDocumentFromNotion(owner, documentId);
+    await unlinkDocumentFromNotion(owner, documentId, ctx);
     return { success: true };
   },
 });

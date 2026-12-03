@@ -302,7 +302,17 @@ export default defineEventHandler(async (event) => {
 
         case "twitter": {
           const token = await resolveCredential("TWITTER_BEARER_TOKEN", ctx);
-          if (!token) return { ok: false, error: "Missing bearer token" };
+          if (!token) return { ok: false, error: "Missing API key" };
+          const { testXApiKey } = await import("../../lib/x-api");
+          const { credits } = await testXApiKey(token);
+          return { ok: true, credits };
+        }
+
+        case "youtube": {
+          const key = await resolveCredential("YOUTUBE_API_KEY", ctx);
+          if (!key) return { ok: false, error: "Missing API key" };
+          const { testYouTubeApiKey } = await import("../../lib/youtube");
+          await testYouTubeApiKey(key);
           return { ok: true };
         }
 
