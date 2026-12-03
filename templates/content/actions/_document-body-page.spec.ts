@@ -184,6 +184,24 @@ describe("pageDocumentBody", () => {
     }
   });
 
+  it("shrinks a page in proportion when part of the result grows with its text", () => {
+    const body = longBody(100);
+    const measure = (read: DocumentBodyRead) =>
+      resultChars({
+        ...read,
+        links: "x".repeat(read.content.length * 4),
+      });
+    const read = pageDocumentBody({
+      documentId: "doc-1",
+      body,
+      offset: 0,
+      maxChars: CAP,
+      measure,
+    });
+    expect(measure(read)).toBeLessThanOrEqual(CAP);
+    expect(read.content.length).toBeGreaterThan(5_000);
+  });
+
   it("follows a smaller limit", () => {
     const body = longBody(100);
     const { reads, measure } = readAll(body, { maxChars: 10_000 });

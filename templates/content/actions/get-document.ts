@@ -191,16 +191,17 @@ function deferFailure<T>(read: Promise<T>): () => Promise<T> {
   };
 }
 
+function mediaPaths(text: string): Set<string> {
+  return new Set([...privateMediaIdsInContent(text)].map(privateMediaPath));
+}
+
 function pageMediaLinks(
   links: PrivateMediaAgentLinks | undefined,
-  body: string,
+  inBody: ReadonlySet<string>,
   page: string,
 ): PrivateMediaAgentLinks | undefined {
   if (!links) return undefined;
-  const paths = (text: string) =>
-    new Set([...privateMediaIdsInContent(text)].map(privateMediaPath));
-  const inBody = paths(body);
-  const inPage = paths(page);
+  const inPage = mediaPaths(page);
   const kept = links.links.filter(
     (link) => inPage.has(link.src) || !inBody.has(link.src),
   );
@@ -781,18 +782,22 @@ export default defineAction({
     ) {
       return result({ content: doc.content }, privateMediaLinks);
     }
-    const read = pageDocumentBody({
-      documentId: doc.id,
-      body,
-      offset: args.offset ?? 0,
-      maxChars: ctx?.maxResultChars ?? resolveToolMaxResultChars({}),
-      measure: (candidate) => resultChars(result(candidate, privateMediaLinks)),
-    });
-    return result(
-      read,
-      read.contentPage
-        ? pageMediaLinks(privateMediaLinks, body, read.content)
-        : privateMediaLinks,
+    const inBody = privateMediaLinks ? mediaPaths(body) : new Set<string>();
+    const pageResult = (read: DocumentBodyRead) =>
+      result(
+        read,
+        read.contentPage
+          ? pageMediaLinks(privateMediaLinks, inBody, read.content)
+          : privateMediaLinks,
+      );
+    return pageResult(
+      pageDocumentBody({
+        documentId: doc.id,
+        body,
+        offset: args.offset ?? 0,
+        maxChars: ctx?.maxResultChars ?? resolveToolMaxResultChars({}),
+        measure: (read) => resultChars(pageResult(read)),
+      }),
     );
   },
   link: ({ result }) => {

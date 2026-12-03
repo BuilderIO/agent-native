@@ -214,12 +214,20 @@ export function pageDocumentBody(input: {
     contentPage: page(shape(end)),
     content: body.slice(offset, end),
   });
-  const emptyPage = { ...withPage(body.length - 1), content: "" };
-  let budget = Math.max(maxChars - measure(emptyPage), MIN_PAGE_CHARS);
-  let read = withPage(pageEnd(body, offset, budget));
-  const over = measure(read) - maxChars;
-  if (over > 0 && budget - over >= MIN_PAGE_CHARS) {
-    budget -= over;
+  const base = measure({ ...withPage(body.length - 1), content: "" });
+  let read = withPage(
+    pageEnd(body, offset, Math.max(maxChars - base, MIN_PAGE_CHARS)),
+  );
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const measured = measure(read);
+    if (measured <= maxChars) break;
+    const used = escapedChars(read.content);
+    const room = Math.max(maxChars - base, 0);
+    const budget = Math.max(
+      Math.floor((used * room) / Math.max(measured - base, 1)),
+      MIN_PAGE_CHARS,
+    );
+    if (budget >= used) break;
     read = withPage(pageEnd(body, offset, budget));
   }
   return read;
