@@ -796,7 +796,7 @@ describe("Index skip to editor", () => {
     expect(mocks.createFromTemplate).not.toHaveBeenCalled();
   });
 
-  it("explains an unreadable AI status when skipping with a template and no setup card", async () => {
+  it("leaves an unreadable AI status to the composer notice when skipping with a template and no setup card", async () => {
     mocks.agentEngine = {
       state: "unavailable",
       missing: false,
@@ -817,9 +817,14 @@ describe("Index skip to editor", () => {
     });
 
     expect(shouldClose).toBe(false);
-    expect(mocks.toastError).toHaveBeenCalledWith(
-      "agentChat.setup.providerStatusUnavailable",
-    );
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    // The composer keeps its own unavailable notice and retry as the only
+    // status feedback.
+    expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
+    expect(mocks.promptProps).toMatchObject({
+      requireAgentEngine: true,
+      hideProviderStatusNotice: false,
+    });
     expect(mocks.createFromTemplate).not.toHaveBeenCalled();
     expect(mocks.navigate).not.toHaveBeenCalled();
   });

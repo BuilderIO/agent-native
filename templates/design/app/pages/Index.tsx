@@ -1100,12 +1100,10 @@ export default function Index() {
       } catch (error) {
         if (!isAgentChatAiSetupRequiredError(error)) throw error;
         // The thrown state is the answer to this click; the hook may still
-        // have been unknown when it started. A visible card already says
-        // the status is unconfirmed.
+        // have been unknown when it started. An unreadable status with no
+        // card is already explained by the composer's own inline notice.
         if (error.state === "missing" || agentEngine.setupHint) {
           setSetupCardBouncePulse((pulse) => pulse + 1);
-        } else {
-          toast.error(t("agentChat.setup.providerStatusUnavailable"));
         }
         return false;
       }
@@ -1130,7 +1128,6 @@ export default function Index() {
     newDesignMode,
     selectedTemplate,
     startBlankDesign,
-    t,
   ]);
 
   const handleDelete = useCallback(() => {
