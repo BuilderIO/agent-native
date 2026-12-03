@@ -15,8 +15,6 @@ import { getDb, schema } from "../db/index.js";
 const NEW_USER_KEY = "an-studio-new-user";
 const BUILDER_RUN_SCOPE = "builder:agents:run";
 
-// Decided once on the user's first visit and never re-checked: disconnecting
-// Builder deletes the saved grant, so a live check would admit existing users.
 async function isRecordedNewUser(email: string): Promise<boolean> {
   const stored = await getUserSetting(email, NEW_USER_KEY);
   if (stored) return stored.isNew === true;

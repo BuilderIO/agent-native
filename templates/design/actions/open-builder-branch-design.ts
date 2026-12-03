@@ -81,8 +81,6 @@ export default defineAction({
         statusCode: 401,
       });
     }
-    // A raw Fusion id would reach another user's app: AN Studio designs are
-    // opened only from AN's own records.
     if (await isAnStudioEnabled()) {
       fail("Builder projects can't be opened by id in AN Studio.", {
         errorCode: "an_studio_raw_fusion_id",
