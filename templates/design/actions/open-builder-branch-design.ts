@@ -9,6 +9,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import { canAccessBuilderProject } from "../server/lib/builder-identity.js";
 import "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
@@ -78,6 +79,14 @@ export default defineAction({
       fail("Sign in to open a Builder project in Design.", {
         errorCode: "unauthenticated",
         statusCode: 401,
+      });
+    }
+    // A raw Fusion id would reach another user's app: AN Studio designs are
+    // opened only from AN's own records.
+    if (await isAnStudioEnabled()) {
+      fail("Builder projects can't be opened by id in AN Studio.", {
+        errorCode: "an_studio_raw_fusion_id",
+        statusCode: 403,
       });
     }
     // Builder decides who may open its project, before anything is bound
