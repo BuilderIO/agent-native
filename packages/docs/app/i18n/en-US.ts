@@ -2654,6 +2654,7 @@ const enUS = {
     internationalization: "Internationalization",
     localFileMode: "Local File Mode",
     fileUploads: "File Uploads",
+    stagedUploads: "Staged Uploads",
     deployment: "Deployment",
     deploymentOverview: "Overview",
     deploymentProviders: "Hosting Providers",

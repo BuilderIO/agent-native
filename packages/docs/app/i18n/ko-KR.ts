@@ -2641,6 +2641,7 @@ const koKR = {
     internationalization: "국제화",
     localFileMode: "로컬 파일 모드",
     fileUploads: "파일 업로드",
+    stagedUploads: "단계별 업로드",
     deployment: "배포",
     deploymentOverview: "개요",
     deploymentProviders: "호스팅 제공업체",

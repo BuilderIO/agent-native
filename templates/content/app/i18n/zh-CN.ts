@@ -2052,6 +2052,8 @@ const overrides = {
     labCreativeContext: "创意上下文",
     labCreativeContextDescription:
       "在 Content 中连接并复用受管控的参考上下文。",
+    labRules: "规则",
+    labRulesDescription: "在添加行或其他列发生变化时，自动设置集合中的某一列。",
     labSlashAdvancedCode: "高级代码块",
     labSlashAdvancedCodeDescription: "在斜杠菜单中添加代码和代码标签页块。",
     labSlashLayouts: "布局块",

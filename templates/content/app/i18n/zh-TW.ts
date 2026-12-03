@@ -366,6 +366,8 @@ const overrides = {
     labCreativeContext: "創意上下文",
     labCreativeContextDescription:
       "在 Content 中連接並重複使用受管治的參考上下文。",
+    labRules: "規則",
+    labRulesDescription: "在新增列或其他欄位變更時，自動設定集合中的某個欄位。",
     labSlashAdvancedCode: "進階程式碼區塊",
     labSlashAdvancedCodeDescription: "在斜線選單中加入程式碼和程式碼分頁區塊。",
     labSlashLayouts: "版面配置區塊",

@@ -62,9 +62,7 @@ type KeySource =
 const keySources = new Map<string, KeySource>();
 let keyLookupFails = false;
 let builderSource: KeySource = undefined;
-let builderGatewayBaseUrl = "https://api.builder.io/agent-native/gateway/v1";
 vi.mock("../server/credential-provider.js", () => ({
-  getBuilderGatewayBaseUrl: () => builderGatewayBaseUrl,
   canUseDeployCredentialFallbackForRequest: vi.fn(
     () => deploymentFallbackState.allowed,
   ),
@@ -246,7 +244,7 @@ describe("selection scopes", () => {
 
   it("refuses to save a Builder id the gateway doesn't serve with 400", async () => {
     __resetBuilderGatewayModelsCache();
-    builderGatewayBaseUrl = "https://gateway.example.test/v1";
+    vi.stubEnv("BUILDER_GATEWAY_BASE_URL", "https://gateway.example.test/v1");
     vi.stubGlobal(
       "fetch",
       vi.fn(
@@ -278,7 +276,7 @@ describe("selection scopes", () => {
       expect(orgStore.has(`${ORG}::agent-provider-models:builder`)).toBe(false);
     } finally {
       vi.unstubAllGlobals();
-      builderGatewayBaseUrl = "https://api.builder.io/agent-native/gateway/v1";
+      vi.unstubAllEnvs();
       __resetBuilderGatewayModelsCache();
     }
   });
