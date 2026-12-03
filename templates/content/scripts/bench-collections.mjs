@@ -47,7 +47,8 @@ another file). A single run passes when each budgeted metric's p50 meets its
 budget at every size and no run failed. The last line is the verdict, and the
 exit code follows it: BENCH PASS 0, BENCH FAIL 1, BENCH UNMEASURED 2.
 UNMEASURED means the harness could not take a measurement (a control it drives
-was missing before the timed gesture), not that the app was slow.
+was missing before the timed gesture), not that the app was slow. A page that
+stops responding or crashes fails the run instead.
 
 Compare mode serves main and a lane side by side against one database, in
 blocks ordered main, lane, lane, main (repeating), each block a fresh browser
@@ -954,6 +955,12 @@ async function runStep(context, url, cookie, collection, step, run) {
     }
     if (error instanceof HarnessError) return { unmeasured: error.message };
     const firstLine = String(error?.message ?? error).split("\n")[0];
+    if (/Target crashed|Page crashed/.test(firstLine)) {
+      return {
+        error: `The page crashed during the step: ${firstLine}`,
+        stalled: true,
+      };
+    }
     return { unmeasured: `The harness hit an error: ${firstLine}` };
   } finally {
     await withDeadline(page.close(), 10000, "while closing").catch(() => {});
