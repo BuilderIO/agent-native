@@ -2111,6 +2111,9 @@ const overrides = {
     labCreativeContext: "Kreativer Kontext",
     labCreativeContextDescription:
       "Verbinden und Wiederverwenden von geregeltem Referenzkontext in Content.",
+    labRules: "Regeln",
+    labRulesDescription:
+      "Setzt eine Spalte einer Sammlung automatisch, wenn eine Zeile hinzukommt oder sich eine andere Spalte ändert.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",
