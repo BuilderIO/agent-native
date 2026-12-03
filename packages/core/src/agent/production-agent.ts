@@ -199,7 +199,6 @@ import {
 import {
   getAnStudioChatHooks,
   isAnStudioChatEngine,
-  resolveAnStudioChatIdentity,
 } from "../server/an-studio-service-account.js";
 import { captureError } from "../server/capture-error.js";
 import {
@@ -358,7 +357,6 @@ import {
 } from "./engine/output-tokens.js";
 import { SYSTEM_PROMPT_CACHE_SPLIT } from "./engine/prompt-cache.js";
 import { PROVIDER_TO_ENV } from "./engine/provider-env-vars.js";
-import { createAnStudioChatEngine } from "./engine/registry.js";
 import {
   JOURNALED_TOOL_REPLAY_PREFIX,
   RECOVERED_TOOL_REPLAY_PREFIX,
@@ -1274,10 +1272,6 @@ export async function resolveChatEngine(input: {
   appId?: string;
   credentialIdentity: ResolveEngineConfig["credentialIdentity"];
 }): Promise<AgentEngine> {
-  if (input.engineOption === undefined) {
-    const anStudio = await resolveAnStudioChatIdentity();
-    if (anStudio) return createAnStudioChatEngine(anStudio);
-  }
   const key = {
     apiKey: input.ownerKey.apiKey,
     apiKeyEnvVar: input.ownerKey.apiKeyEnvVar,
@@ -19542,7 +19536,6 @@ export function createProductionAgentHandler(
             // Usage recording failed — don't break the run
           }
           if (isAnStudioChatEngine(engine) && ownerEmail) {
-            // shortcut: when the gateway reports no credits for a turn, that turn goes uncounted against the daily limit; count it once the gateway always reports credits.
             if (turnUsage.builderCreditsUsed != null) {
               await getAnStudioChatHooks()
                 ?.recordCredits(

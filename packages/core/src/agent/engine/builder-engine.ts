@@ -244,8 +244,6 @@ class BuilderEngine implements AgentEngine {
     const creds =
       this.configuredCredentials ??
       (await resolveBuilderGatewayCredentialsDetailed());
-    // The service account's grant, not the signed-in user's, authenticates the
-    // call; the chat itself still runs as the user.
     const ownerEmail = this.anStudio?.email ?? getRequestUserEmail();
     // A personal automation run with no connection of its own uses its org's.
     const orgId =
