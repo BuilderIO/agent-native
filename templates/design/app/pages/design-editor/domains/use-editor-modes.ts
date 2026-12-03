@@ -54,6 +54,8 @@ import { cancelPrototypeNavigationTransition } from "../prototype-navigation-tra
 import {
   computeInteractBottomInset,
   computeInteractZoomToFit,
+  findInteractDock,
+  mutationsTouchInteractDock,
   findInteractDevicePreset,
   resolveInteractPreviewSize,
 } from "../responsive-interact";
@@ -666,13 +668,13 @@ export function useEditorModes({
     if (!responsiveInteractActive) return;
     const container = canvasContainerRef.current;
     if (!container) return;
-    const dock = document.querySelector<HTMLElement>(
-      "[data-design-bottom-toolbar-dock]",
-    );
+    const editorRoot = container.closest("[data-design-editor]") ?? document;
     const measureAvailableSize = () => {
+      const dock = findInteractDock(editorRoot);
       const inset = computeInteractBottomInset(
         container.getBoundingClientRect().bottom,
         dock ? dock.getBoundingClientRect().top : null,
+        container.clientHeight,
       );
       const width = Math.max(1, Math.round(container.clientWidth - 48));
       const height = Math.max(
@@ -693,8 +695,27 @@ export function useEditorModes({
         ? null
         : new ResizeObserver(measureAvailableSize);
     observer?.observe(container);
-    if (dock) observer?.observe(dock);
+    let observedDock = findInteractDock(editorRoot);
+    if (observedDock) observer?.observe(observedDock);
+    const mutationObserver =
+      typeof MutationObserver === "undefined"
+        ? null
+        : new MutationObserver((records) => {
+            if (!mutationsTouchInteractDock(records)) return;
+            const nextDock = findInteractDock(editorRoot);
+            if (nextDock !== observedDock) {
+              if (observedDock) observer?.unobserve(observedDock);
+              if (nextDock) observer?.observe(nextDock);
+              observedDock = nextDock;
+            }
+            measureAvailableSize();
+          });
+    mutationObserver?.observe(
+      editorRoot instanceof Element ? editorRoot : document.body,
+      { childList: true, subtree: true },
+    );
     return () => {
+      mutationObserver?.disconnect();
       observer?.disconnect();
       window.removeEventListener("resize", measureAvailableSize);
     };

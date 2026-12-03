@@ -104,13 +104,44 @@ export function formatInteractZoom(zoom: number): string {
   return Number.isFinite(zoom) ? zoom.toFixed(1) : "100.0";
 }
 
+export const INTERACT_DOCK_SELECTOR = "[data-design-bottom-toolbar-dock]";
+
 /** Pixels at the container's bottom covered by the fixed bottom toolbar dock. */
 export function computeInteractBottomInset(
   containerBottom: number,
   dockTop: number | null,
+  containerHeight = Number.POSITIVE_INFINITY,
 ): number {
   if (dockTop === null) return 0;
-  return Math.max(0, Math.round(containerBottom - dockTop));
+  return Math.min(
+    Math.max(0, containerHeight),
+    Math.max(0, Math.round(containerBottom - dockTop)),
+  );
+}
+
+/** The mounted dock under `root`, or null when absent or detached. */
+export function findInteractDock(root: ParentNode): HTMLElement | null {
+  const dock = root.querySelector<HTMLElement>(INTERACT_DOCK_SELECTOR);
+  return dock?.isConnected ? dock : null;
+}
+
+/** Whether a mutation batch added or removed the dock (not ordinary canvas churn). */
+export function mutationsTouchInteractDock(
+  records: ReadonlyArray<{
+    addedNodes: ArrayLike<Node>;
+    removedNodes: ArrayLike<Node>;
+  }>,
+): boolean {
+  const touches = (nodes: ArrayLike<Node>) =>
+    Array.from(nodes).some(
+      (node) =>
+        node instanceof Element &&
+        (node.matches(INTERACT_DOCK_SELECTOR) ||
+          node.querySelector(INTERACT_DOCK_SELECTOR) !== null),
+    );
+  return records.some(
+    (record) => touches(record.addedNodes) || touches(record.removedNodes),
+  );
 }
 
 export function computeInteractZoomToFit(params: {
