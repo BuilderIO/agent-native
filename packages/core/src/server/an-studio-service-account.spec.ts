@@ -32,6 +32,7 @@ vi.mock("./sentry.js", () => ({ captureRouteError: mocks.capture }));
 import {
   refreshAnStudioServiceAccount,
   registerAnStudioChatHooks,
+  isAnStudioChatActive,
   resolveAnStudioChatIdentity,
   runAsAnStudioServiceAccount,
 } from "./an-studio-service-account.js";
@@ -109,6 +110,15 @@ describe("AN Studio service account", () => {
         orgId: "org1",
         anUserId: "an_user_1",
       });
+    });
+
+    it("is not ready without an AN user id, matching the engine path", async () => {
+      expect(await asUser()).toBeNull();
+      expect(
+        await runWithRequestContext({ userEmail: "new@example.com" }, () =>
+          isAnStudioChatActive(),
+        ),
+      ).toBe(false);
     });
 
     it("leaves chat on the user's own credentials when the flag is off", async () => {

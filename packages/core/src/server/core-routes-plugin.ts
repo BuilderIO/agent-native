@@ -6325,6 +6325,7 @@ export function createCoreRoutesPlugin(
             const statusStartedAt = Date.now();
             const { userEmail, orgId, orgScope } =
               await resolveAgentEngineStatusIdentity(event);
+            const authUserId = (await getSession(event))?.authUserId;
             const directLoopbackRequest = isDirectLoopbackRequest(event);
             const requestOrigin = directLoopbackRequest
               ? `http://${getHeader(event, "host")}`
@@ -6341,6 +6342,7 @@ export function createCoreRoutesPlugin(
                   {
                     userEmail,
                     orgId,
+                    ...(authUserId ? { authUserId } : {}),
                     ...(orgScope ? { orgScope } : {}),
                     isLoopbackRequest: isLoopbackRequest(event),
                     isDirectLoopbackRequest: directLoopbackRequest,

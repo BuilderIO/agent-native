@@ -138,7 +138,14 @@ export function getAnStudioChatHooks(): AnStudioChatHooks | null {
 
 export async function isAnStudioChatActive(): Promise<boolean> {
   const userEmail = getRequestUserEmail();
-  if (!getAnStudioServiceAccountEmail() || !userEmail || !chatHooks) {
+  // The engine path needs the AN user id; without it the setup check would
+  // report connected while the run falls back to the user's own keys.
+  if (
+    !getAnStudioServiceAccountEmail() ||
+    !userEmail ||
+    !getRequestContext()?.authUserId ||
+    !chatHooks
+  ) {
     return false;
   }
   return evaluateFeatureFlag(AN_STUDIO_FLAG.key, {
