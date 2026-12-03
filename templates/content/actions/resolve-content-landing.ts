@@ -241,8 +241,8 @@ async function resolveSavedView(
       ),
     )
     .limit(1);
-  const database = databases.at(0);
-  if (!database) return {};
+  if (databases.length === 0) return {};
+  const database = databases[0];
   const { views } = parseDatabaseViewConfig(database.viewConfigJson);
   const viewId =
     target.viewId && views.some((view) => view.id === target.viewId)
