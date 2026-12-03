@@ -42,9 +42,6 @@ async function renderRowSources(
       </QueryClientProvider>,
     ),
   );
-  await act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  });
   return result;
 }
 
@@ -84,7 +81,7 @@ describe("useDatabaseRowSources", () => {
     const result = await renderRowSources("other-page", fromTable);
 
     expect(result.current).toBeUndefined();
-    expect(databaseReads()).toHaveLength(1);
+    await vi.waitFor(() => expect(databaseReads()).toHaveLength(1));
     expect(String(databaseReads()[0]?.[0])).toContain("documentId=other-page");
   });
 });
