@@ -189,7 +189,8 @@ SELECT
   coalesce(round(avg((updated_at - created_at) / 1000.0)
     FILTER (WHERE status_state = 'failed'))::int, 0) AS avg_fail_s
 FROM a2a_tasks
-WHERE created_at > $1`;
+WHERE created_at > $1
+  AND status_state <> 'canceled'`;
 
 const A2A_REASONS_SQL = `
 SELECT
