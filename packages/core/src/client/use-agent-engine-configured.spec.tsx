@@ -8,6 +8,7 @@ import {
   agentEngineStatusUrlForChatApi,
   ensureAgentEngineReadiness,
   getAgentEngineReadiness,
+  getAgentEngineReadinessAnswerRevision,
   getAgentEngineSetupHint,
   getAgentEngineReadinessStoreCountForTests,
   invalidateAgentEngineReadiness,
@@ -21,6 +22,7 @@ import {
   fetchEnvironmentStatus,
   invalidateClientStatusRequests,
 } from "./client-status-requests.js";
+import { recordSessionIdentity } from "./session-identity.js";
 import {
   fetchAgentEngineConfiguredState,
   useAgentEngineConfigured,
@@ -389,6 +391,80 @@ describe("useAgentEngineConfigured", () => {
         ensureAgentEngineReadiness({ source: defaultSource }),
       ).resolves.toBe("unavailable");
       expect(getAgentEngineSetupHint(defaultSource)).toBe(true);
+    });
+
+    it("does not share setup hints with requests that omit credentials", async () => {
+      const statusUrl = new URL(
+        "/_agent-native/agent-engine/status",
+        window.location.origin,
+      ).toString();
+      const credentialedSource = { statusUrl, credentials: "include" as const };
+      const anonymousSource = { statusUrl, credentials: "omit" as const };
+
+      answer = missing;
+      await expect(
+        ensureAgentEngineReadiness({ source: credentialedSource }),
+      ).resolves.toBe("missing");
+
+      answer = unreadable;
+      await expect(
+        ensureAgentEngineReadiness({ source: anonymousSource }),
+      ).resolves.toBe("unavailable");
+      expect(getAgentEngineSetupHint(anonymousSource)).toBe(false);
+    });
+
+    it("advances the answer revision for repeated authoritative results", async () => {
+      const source = {
+        statusUrl: new URL(
+          "/_agent-native/agent-engine/status",
+          window.location.origin,
+        ).toString(),
+      };
+      answer = configured;
+      await expect(ensureAgentEngineReadiness({ source })).resolves.toBe(
+        "configured",
+      );
+      const firstRevision = getAgentEngineReadinessAnswerRevision(source);
+
+      invalidateAgentEngineReadiness(source);
+      await expect(ensureAgentEngineReadiness({ source })).resolves.toBe(
+        "configured",
+      );
+      expect(getAgentEngineReadinessAnswerRevision(source)).toBe(
+        firstRevision + 1,
+      );
+    });
+
+    it("clears setup hints when identity changes without an invalidation event", async () => {
+      const statusUrl = new URL(
+        "/_agent-native/agent-engine/status",
+        window.location.origin,
+      ).toString();
+      const source = { statusUrl };
+
+      recordSessionIdentity(
+        "readiness-user-a",
+        "org-a",
+        "actor-a",
+        "a@example.test",
+      );
+      answer = missing;
+      await expect(ensureAgentEngineReadiness({ source })).resolves.toBe(
+        "missing",
+      );
+      expect(getAgentEngineSetupHint(source)).toBe(true);
+
+      recordSessionIdentity(
+        "readiness-user-b",
+        "org-b",
+        "actor-b",
+        "b@example.test",
+      );
+      answer = unreadable;
+      await expect(ensureAgentEngineReadiness({ source })).resolves.toBe(
+        "unavailable",
+      );
+      expect(getAgentEngineSetupHint(source)).toBe(false);
     });
 
     it("gives no hint when a configured status becomes unreadable", async () => {

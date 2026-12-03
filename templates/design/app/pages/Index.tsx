@@ -1104,6 +1104,8 @@ export default function Index() {
         }
         if (error.state === "missing" || agentEngine.setupHint) {
           setSetupCardBouncePulse((pulse) => pulse + 1);
+        } else {
+          toast.error(t("agentChat.setup.providerStatusUnavailable"));
         }
         return false;
       }

@@ -9183,6 +9183,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       canChat: false,
       missing: false,
       setupHint: true,
+      answerRevision: 1,
       state: "unavailable",
     };
     const startRun = vi.fn<AgentTransport["startRun"]>().mockRejectedValue(
@@ -9201,7 +9202,8 @@ describe("AgentKitAssistantChat host behavior", () => {
       window.removeEventListener("agent-chat:missing-api-key", onSetupRequired),
     );
     const ref = createRef<AssistantChatHandle>();
-    await mount(baseProps(), ref);
+    const props = baseProps();
+    await mount(props, ref);
 
     await act(async () => {
       ref.current?.implementPlan();
@@ -9225,6 +9227,71 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(container.textContent).not.toContain(
       "Private setup refusal details",
     );
+
+    chatMocks.readiness = {
+      canChat: true,
+      missing: false,
+      setupHint: false,
+      answerRevision: 2,
+      state: "configured",
+    };
+    await act(async () =>
+      root.render(<AgentKitAssistantChat {...props} ref={ref} />),
+    );
+    await flush();
+    expect(chatMocks.composerProps.setupCardVisible).toBe(false);
+  });
+
+  it("clears a server-confirmed refusal after a newer configured answer", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan" }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    chatMocks.readiness = {
+      canChat: true,
+      missing: false,
+      setupHint: false,
+      answerRevision: 1,
+      state: "configured",
+    };
+    const startRun = vi.fn<AgentTransport["startRun"]>().mockRejectedValue(
+      Object.assign(new Error("Setup required"), {
+        code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+        state: "missing",
+        status: 403,
+      }),
+    );
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    await useRealComposer(startRun);
+    const props = baseProps();
+    const ref = createRef<AssistantChatHandle>();
+    await mount(props, ref);
+
+    await act(async () => {
+      ref.current?.implementPlan();
+      await vi.waitFor(() => expect(startRun).toHaveBeenCalledOnce());
+    });
+    await flush();
+    expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
+
+    chatMocks.readiness = {
+      canChat: true,
+      missing: false,
+      setupHint: false,
+      answerRevision: 2,
+      state: "configured",
+    };
+    await act(async () =>
+      root.render(<AgentKitAssistantChat {...props} ref={ref} />),
+    );
+    await flush();
+    expect(chatMocks.composerProps.setupCardVisible).toBe(false);
   });
 
   it("keeps the unavailable setup card without a duplicate plan failure notice", async () => {

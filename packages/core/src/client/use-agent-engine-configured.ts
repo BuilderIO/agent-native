@@ -3,6 +3,7 @@ import { useEffect, useReducer } from "react";
 import {
   ensureAgentEngineReadiness,
   getAgentEngineReadiness,
+  getAgentEngineReadinessAnswerRevision,
   getAgentEngineSetupHint,
   subscribeAgentEngineReadiness,
   type AgentEngineConfiguredState,
@@ -26,6 +27,7 @@ export interface UseAgentEngineConfiguredResult {
    * `state` and `missing` stay truthful.
    */
   setupHint?: boolean;
+  answerRevision?: number;
   state: AgentEngineConfiguredState;
 }
 
@@ -113,6 +115,9 @@ export function useAgentEngineConfigured(
     canChat: enabled && effectiveState === "configured",
     missing: enabled && effectiveState === "missing",
     setupHint: enabled && getAgentEngineSetupHint(options?.source),
+    answerRevision: enabled
+      ? getAgentEngineReadinessAnswerRevision(options?.source)
+      : 0,
     state: effectiveState,
   };
 }

@@ -4,7 +4,10 @@ import {
   invalidateClientStatusRequest,
   type ClientStatusResult,
 } from "./client-status-requests.js";
-import { subscribeSessionInvalidation } from "./session-identity.js";
+import {
+  subscribeSessionInvalidation,
+  subscribeSessionScope,
+} from "./session-identity.js";
 
 export type AgentEngineConfiguredState =
   | "unknown"
@@ -71,6 +74,7 @@ interface AgentEngineReadinessStore {
   source?: AgentEngineReadinessSource;
   state: AgentEngineConfiguredState;
   resolvedAt: number;
+  answerRevision: number;
   lastUsedAt: number;
   inFlight: Promise<AgentEngineConfiguredState> | null;
   revision: number;
@@ -172,7 +176,8 @@ function setupHintKeyFor(
   if (
     typeof window === "undefined" ||
     (source?.fetch && source.fetch !== globalThis.fetch) ||
-    source?.headers
+    source?.headers ||
+    source?.credentials === "omit"
   ) {
     return storeKey;
   }
@@ -261,6 +266,7 @@ function storeFor(
       ...(source ? { source } : {}),
       state: "unknown",
       resolvedAt: 0,
+      answerRevision: 0,
       lastUsedAt: now,
       inFlight: null,
       revision: 0,
@@ -281,6 +287,7 @@ function rememberLastAnswer(
 ): void {
   lastAnswersByKey.delete(store.setupHintKey);
   lastAnswersByKey.set(store.setupHintKey, answer);
+  store.answerRevision += 1;
   while (lastAnswersByKey.size > MAX_READINESS_STORES) {
     const oldestKey = lastAnswersByKey.keys().next().value;
     if (oldestKey === undefined) break;
@@ -291,8 +298,9 @@ function rememberLastAnswer(
 function publish(
   store: AgentEngineReadinessStore,
   nextState: AgentEngineConfiguredState,
+  force = false,
 ): void {
-  if (store.state === nextState) return;
+  if (store.state === nextState && !force) return;
   store.state = nextState;
   for (const listener of store.listeners.keys()) listener();
 }
@@ -338,15 +346,18 @@ function refreshStores(scope?: { tabId?: unknown; threadId?: unknown }): void {
 function installInvalidationEvents(): void {
   if (eventsInstalled || typeof window === "undefined") return;
   eventsInstalled = true;
-  subscribeSessionInvalidation(() => {
+  const resetSessionReadiness = () => {
     lastAnswersByKey.clear();
     pendingRefreshStores.clear();
     invalidationQueued = false;
     for (const store of stores.values()) {
       invalidateStore(store);
+      store.answerRevision += 1;
       publish(store, "unknown");
     }
-  });
+  };
+  subscribeSessionInvalidation(resetSessionReadiness);
+  subscribeSessionScope(resetSessionReadiness);
   window.addEventListener("agent-engine:configured-changed", () => {
     for (const store of stores.values()) invalidateStore(store);
     refreshStores();
@@ -534,6 +545,13 @@ export function getAgentEngineReadiness(
  * missing, or it is currently unreadable and the last authoritative answer
  * said missing. It is a UI hint only; `state` and dispatch stay truthful.
  */
+export function getAgentEngineReadinessAnswerRevision(
+  source?: AgentEngineReadinessSource,
+): number {
+  installInvalidationEvents();
+  return storeFor(source).answerRevision;
+}
+
 export function getAgentEngineSetupHint(
   source?: AgentEngineReadinessSource,
 ): boolean {
@@ -629,11 +647,11 @@ async function ensureStoreReadiness(
         publish(store, "unavailable");
         return nextState;
       }
-      if (nextState === "configured" || nextState === "missing") {
-        rememberLastAnswer(store, nextState);
-      }
+      const authoritative =
+        nextState === "configured" || nextState === "missing";
+      if (authoritative) rememberLastAnswer(store, nextState);
       store.resolvedAt = Date.now();
-      publish(store, nextState);
+      publish(store, nextState, authoritative);
       return nextState;
     })
     .finally(() => {

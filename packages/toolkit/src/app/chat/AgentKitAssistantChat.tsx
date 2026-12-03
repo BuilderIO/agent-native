@@ -2161,21 +2161,21 @@ const AgentKitAssistantChatBody = forwardRef<
   const [
     serverConfirmedSetupMissingForScope,
     setServerConfirmedSetupMissingForScope,
-  ] = useState<string | null>(null);
-  const serverConfirmedSetupMissingForScopeRef = useRef<string | null>(null);
+  ] = useState<{
+    scopeKey: string;
+    answerRevision: number | undefined;
+  } | null>(null);
+  const serverConfirmedSetupMissingForScopeRef = useRef<{
+    scopeKey: string;
+    answerRevision: number | undefined;
+  } | null>(null);
+  const currentReadinessAnswerRevisionRef = useRef(readiness.answerRevision);
+  currentReadinessAnswerRevisionRef.current = readiness.answerRevision;
   const serverConfirmedSetupMissing =
     providerChecksEnabled &&
-    serverConfirmedSetupMissingForScope === setupRefusalScopeKey;
-  useEffect(() => {
-    serverConfirmedSetupMissingForScopeRef.current = null;
-    setServerConfirmedSetupMissingForScope(null);
-  }, [setupRefusalScopeKey]);
-  useEffect(() => {
-    if (effectiveReadiness === "configured") {
-      serverConfirmedSetupMissingForScopeRef.current = null;
-      setServerConfirmedSetupMissingForScope(null);
-    }
-  }, [effectiveReadiness]);
+    serverConfirmedSetupMissingForScope?.scopeKey === setupRefusalScopeKey &&
+    serverConfirmedSetupMissingForScope.answerRevision ===
+      readiness.answerRevision;
   const rememberServerSetupRefusal = useCallback(
     (error: unknown) => {
       if (
@@ -2183,11 +2183,15 @@ const AgentKitAssistantChatBody = forwardRef<
         isAgentChatAiSetupRequiredError(error) &&
         asRecord(error)?.state === "missing"
       ) {
-        serverConfirmedSetupMissingForScopeRef.current = setupRefusalScopeKey;
-        setServerConfirmedSetupMissingForScope(setupRefusalScopeKey);
+        const refusal = {
+          scopeKey: setupRefusalScopeKey,
+          answerRevision: readiness.answerRevision,
+        };
+        serverConfirmedSetupMissingForScopeRef.current = refusal;
+        setServerConfirmedSetupMissingForScope(refusal);
       }
     },
-    [setupRefusalScopeKey],
+    [readiness.answerRevision, setupRefusalScopeKey],
   );
   const setupConfirmedMissing =
     providerChecksEnabled && effectiveReadiness === "missing";
@@ -5024,9 +5028,12 @@ const AgentKitAssistantChatBody = forwardRef<
       true,
     ).then(
       (result) => {
+        const serverRefusal = serverConfirmedSetupMissingForScopeRef.current;
         const serverRefusalShowsSetupCardForScope =
-          serverConfirmedSetupMissingForScopeRef.current ===
-            setupRefusalScopeKey && serverRefusalShowsSetupCard;
+          serverRefusal?.scopeKey === setupRefusalScopeKey &&
+          serverRefusal.answerRevision ===
+            currentReadinessAnswerRevisionRef.current &&
+          serverRefusalShowsSetupCard;
         if (
           isCurrentAttempt() &&
           result.status === "rejected" &&
