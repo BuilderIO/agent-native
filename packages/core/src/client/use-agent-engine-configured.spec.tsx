@@ -9,7 +9,6 @@ import {
   ensureAgentEngineReadiness,
   getAgentEngineReadiness,
   getAgentEngineReadinessStoreCountForTests,
-  getAgentEngineSetupHint,
   invalidateAgentEngineReadiness,
   requireAgentEngineConfiguredForDispatch,
   resetAgentEngineReadinessForTests,
@@ -311,8 +310,26 @@ describe("useAgentEngineConfigured", () => {
       "fetch",
       vi.fn(async () => new Response("Unavailable", { status: 503 })),
     );
-    await expect(ensureAgentEngineReadiness()).resolves.toBe("unavailable");
-    expect(getAgentEngineSetupHint()).toBe(false);
+    function HintProbe() {
+      const status = useAgentEngineConfigured();
+      return (
+        <output
+          data-state={status.state}
+          data-setup-hint={String(status.setupHint)}
+        />
+      );
+    }
+
+    await act(async () => {
+      root.render(<HintProbe />);
+    });
+    await act(async () => {
+      await expect(ensureAgentEngineReadiness()).resolves.toBe("unavailable");
+    });
+
+    const output = container.querySelector("output");
+    expect(output?.dataset.state).toBe("unavailable");
+    expect(output?.dataset.setupHint).toBe("false");
   });
 
   it("does not let a stale missing-key event override current Builder status", async () => {
