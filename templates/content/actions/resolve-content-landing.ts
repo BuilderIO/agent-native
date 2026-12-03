@@ -227,7 +227,7 @@ async function resolveSavedView(
   target: ContentLastLocationState,
 ): Promise<Pick<ContentLastLocationState, "databaseId" | "viewId">> {
   if (!target.databaseId) return {};
-  const [database] = await getDb()
+  const databases = await getDb()
     .select({
       id: schema.contentDatabases.id,
       viewConfigJson: schema.contentDatabases.viewConfigJson,
@@ -241,6 +241,7 @@ async function resolveSavedView(
       ),
     )
     .limit(1);
+  const database = databases.at(0);
   if (!database) return {};
   const { views } = parseDatabaseViewConfig(database.viewConfigJson);
   const viewId =
