@@ -779,6 +779,14 @@ export function BuilderSetupCard({
     onRetry();
   }, [onRetry, statusUnavailable]);
 
+  // A one-shot recheck spent while setup was missing must not carry into an
+  // unreadable status, where each unanswered probe needs another manual try.
+  useEffect(() => {
+    if (!statusUnavailable) return;
+    retryRequestedRef.current = false;
+    setRetryRequested(false);
+  }, [statusUnavailable]);
+
   const cardRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!bouncePulse) return;

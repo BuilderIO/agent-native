@@ -1767,19 +1767,29 @@ describe("run recovery surfaces", () => {
 
   it("labels the setup card unavailable and keeps Connect and a repeatable Retry", async () => {
     const onRetry = vi.fn();
+    const card = (statusUnavailable: boolean) => (
+      <AgentNativeI18nProvider
+        initialLocale="en-US"
+        initialPreference="en-US"
+        persistPreference={false}
+      >
+        <BuilderSetupCard
+          statusUnavailable={statusUnavailable}
+          onRetry={onRetry}
+        />
+      </AgentNativeI18nProvider>
+    );
+    const retryButton = () =>
+      container.querySelector<HTMLButtonElement>('button[aria-label="Retry"]');
 
-    await act(async () => {
-      root.render(
-        <AgentNativeI18nProvider
-          initialLocale="en-US"
-          initialPreference="en-US"
-          persistPreference={false}
-        >
-          <BuilderSetupCard statusUnavailable onRetry={onRetry} />
-        </AgentNativeI18nProvider>,
-      );
-    });
+    // The one-shot recheck spent while setup was missing is cleared once the
+    // status turns unreadable.
+    await act(async () => root.render(card(false)));
+    await act(async () => retryButton()?.click());
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    expect(retryButton()?.disabled).toBe(true);
 
+    await act(async () => root.render(card(true)));
     expect(container.querySelector('[role="status"]')?.textContent).toBe(
       "Couldn't confirm AI is ready.",
     );
@@ -1789,16 +1799,19 @@ describe("run recovery surfaces", () => {
         (button) => button.textContent?.trim() === "Use Builder.io",
       ),
     ).toBe(true);
+    expect(retryButton()?.disabled).toBe(false);
 
-    const retryButton = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Retry"]',
-    );
-    await act(async () => {
-      retryButton?.click();
-      retryButton?.click();
-    });
-    expect(onRetry).toHaveBeenCalledTimes(2);
-    expect(retryButton?.disabled).toBe(false);
+    // Each unanswered probe leaves the same card mounted and retry enabled.
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    expect(onRetry).toHaveBeenCalledTimes(3);
+
+    // An authoritative answer clears the unavailable label.
+    await act(async () => root.render(card(false)));
+    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(container.textContent).toContain("Connect AI");
   });
 
   it("keeps the Builder mark out of the shared Use Builder.io button", async () => {
