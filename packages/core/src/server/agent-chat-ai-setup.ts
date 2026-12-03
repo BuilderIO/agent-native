@@ -9,7 +9,7 @@ import {
 } from "../agent/engine/provider-env-vars.js";
 import { getAgentEngineEntry } from "../agent/engine/registry.js";
 import type { AgentEngineEntry } from "../agent/engine/registry.js";
-import { resolveAnStudioChatIdentity } from "./an-studio-service-account.js";
+import { isAnStudioChatActive } from "./an-studio-service-account.js";
 import { hasUsableBuilderOAuthSessionForReadiness } from "./builder-oauth.js";
 import { hasChatGPTSubscriptionCredential } from "./chatgpt-subscription-oauth.js";
 import {
@@ -51,7 +51,7 @@ export async function isAgentChatAiSetupReady(input?: {
   status?: AgentEngineStatusResult;
   detectFromUserSecrets?: () => Promise<AgentEngineEntry | null>;
 }): Promise<boolean> {
-  if (await resolveAnStudioChatIdentity()) return true;
+  if (await isAnStudioChatActive()) return true;
   if (input?.status && input.detectFromUserSecrets) {
     const entry = input.status.engine
       ? getAgentEngineEntry(input.status.engine)
