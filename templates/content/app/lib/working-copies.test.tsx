@@ -467,4 +467,92 @@ describe("working copies", () => {
       store.writeWorkingCopyPage({ ...base, markdown: "Third edit\n" }),
     ).resolves.toEqual({ ok: false, conflict: false, error: "IPC closed" });
   });
+
+  it("ignores a read that started before a write and answers after it", async () => {
+    const desktop = desktopStub([MAIN, COPY]);
+    const store = await loadStore(desktop.api);
+    act(() => store.openWorkingCopyPage(COPY_ID, "drafts/roundtrip.md"));
+    const probe = await mountProbe(store, COPY_ID);
+    await act(() =>
+      vi.waitFor(() => expect(probe.seen.files?.status).toBe("ready")),
+    );
+    const edited = "---\ntitle: Roundtrip\n---\nEdited body\n";
+    const stale = deferred<DesktopContentFilesResult>();
+    desktop.api.readFiles
+      .mockReturnValueOnce(stale.promise)
+      .mockResolvedValueOnce(
+        readResult({ ...COPY_SOURCES, "drafts/roundtrip.md": edited }),
+      );
+    desktop.api.writeFile.mockResolvedValueOnce({
+      ok: true,
+      folder: COPY,
+      revisions: { "drafts/roundtrip.md": "c".repeat(64) },
+    });
+    act(() => desktop.emit({ folderId: COPY_ID, reason: "changed" }));
+    await act(() =>
+      vi.waitFor(() => expect(desktop.api.readFiles).toHaveBeenCalledTimes(2)),
+    );
+
+    await act(async () => {
+      await store.writeWorkingCopyPage({
+        folderId: COPY_ID,
+        path: "drafts/roundtrip.md",
+        baseSource: COPY_SOURCES["drafts/roundtrip.md"],
+        baseRevision: "0".repeat(64),
+        markdown: "Edited body\n",
+      });
+    });
+    await act(async () => stale.resolve(readResult(COPY_SOURCES)));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+
+    const roundtrip =
+      probe.seen.files?.status === "ready"
+        ? probe.seen.files.pages.find(
+            (page) => page.path === "drafts/roundtrip.md",
+          )
+        : undefined;
+    expect(roundtrip?.source).toBe(edited);
+    expect(desktop.api.readFiles).toHaveBeenCalledTimes(3);
+    probe.unmount();
+  });
+
+  it("remembers the copy's main folder for a reload and returns there when the copy is gone", async () => {
+    const desktop = desktopStub([MAIN, COPY]);
+    let store = await loadStore(desktop.api);
+    act(() => store.openWorkingCopyPage(COPY_ID, "drafts/roundtrip.md"));
+    const probe = await mountProbe(store, COPY_ID);
+    await act(() =>
+      vi.waitFor(() => expect(probe.seen.state?.mainFolderId).toBe(MAIN_ID)),
+    );
+    expect(
+      JSON.parse(
+        window.sessionStorage.getItem("content-working-copy-selection-v1") ??
+          "null",
+      ),
+    ).toEqual({
+      folderId: COPY_ID,
+      path: "drafts/roundtrip.md",
+      mainFolderId: MAIN_ID,
+    });
+    probe.unmount();
+
+    desktop.forget(COPY_ID);
+    store = await loadStore(desktop.api);
+    const after = await mountProbe(store, COPY_ID);
+    await act(() =>
+      vi.waitFor(() => expect(after.seen.state?.vanishedId).toBe(COPY_ID)),
+    );
+
+    expect(after.seen.state).toMatchObject({
+      selectedId: null,
+      mainFolderId: null,
+      returnFolderId: MAIN_ID,
+    });
+    act(() => store.acknowledgeVanishedWorkingCopy());
+    expect(after.seen.state).toMatchObject({
+      vanishedId: null,
+      returnFolderId: null,
+    });
+    after.unmount();
+  });
 });

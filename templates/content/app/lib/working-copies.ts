@@ -1,9 +1,15 @@
+import { appPath } from "@agent-native/core/client/api-path";
 import {
   isContentSourcePath,
   parseContentSourceFile,
   updateContentSourceFile,
 } from "@shared/content-source";
-import { createContext, useEffect, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
 
 import {
   getDesktopContentFiles,
@@ -14,7 +20,9 @@ import {
 } from "./desktop-content-files";
 
 export const WORKING_COPY_ROUTE = "/working-copy";
+const WORKING_COPY_PATH = /(?:^|\/)working-copy\/?$/i;
 const OPEN_REQUEST_HASH = "#working-copy=";
+const OPEN_REQUEST_PATH_PARAM = "&path=";
 const SELECTION_STORAGE_KEY = "content-working-copy-selection-v1";
 const LEGACY_NOT_FOUND_ERROR = "No local folder is linked.";
 const FOLDER_POLL_MS = 5_000;
@@ -39,7 +47,9 @@ export interface WorkingCopiesSnapshot {
   folders: DesktopContentFilesFolder[];
   selectedId: string | null;
   activePath: string | null;
+  mainFolderId: string | null;
   vanishedId: string | null;
+  returnFolderId: string | null;
   files: Readonly<Partial<Record<string, WorkingCopyFiles>>>;
 }
 
@@ -78,22 +88,30 @@ const EMPTY: WorkingCopiesSnapshot = {
   folders: [],
   selectedId: null,
   activePath: null,
+  mainFolderId: null,
   vanishedId: null,
+  returnFolderId: null,
   files: {},
 };
 
 function storedSelection(): Pick<
   WorkingCopiesSnapshot,
-  "selectedId" | "activePath"
+  "selectedId" | "activePath" | "mainFolderId"
 > {
   if (typeof window === "undefined") return EMPTY;
   try {
     const stored = JSON.parse(
       window.sessionStorage.getItem(SELECTION_STORAGE_KEY) ?? "null",
-    ) as { folderId?: unknown; path?: unknown } | null;
+    ) as {
+      folderId?: unknown;
+      path?: unknown;
+      mainFolderId?: unknown;
+    } | null;
     return {
       selectedId: typeof stored?.folderId === "string" ? stored.folderId : null,
       activePath: typeof stored?.path === "string" ? stored.path : null,
+      mainFolderId:
+        typeof stored?.mainFolderId === "string" ? stored.mainFolderId : null,
     };
   } catch {
     // coercion-ok: storage this window can't read holds no selection to restore.
@@ -106,6 +124,7 @@ const listeners = new Set<() => void>();
 const reloadTimers = new Map<string, ReturnType<typeof setTimeout>>();
 const readGenerations = new Map<string, number>();
 const latestReads = new Map<string, Promise<ReadOutcome>>();
+const readsInFlight = new Map<string, number>();
 const subscribedFolderIds = new Set<string>();
 let folderListGeneration = 0;
 let stopWatching: (() => void) | null = null;
@@ -123,6 +142,7 @@ function rememberSelection() {
         JSON.stringify({
           folderId: snapshot.selectedId,
           path: snapshot.activePath,
+          mainFolderId: snapshot.mainFolderId,
         }),
       );
     } else {
@@ -141,6 +161,30 @@ function isKnownWorkingCopy(folderId: string) {
   return snapshot.folders.some(
     (folder) => folder.id === folderId && isTemporary(folder),
   );
+}
+
+function mainFolderIdFor(folderId: string) {
+  const copy = snapshot.folders.find(
+    (folder) => folder.id === folderId && isTemporary(folder),
+  );
+  const repositoryId = copy?.repository?.localId;
+  if (!repositoryId) return null;
+  return (
+    snapshot.folders.find(
+      (folder) =>
+        folder.kind !== "temporary" &&
+        Boolean(folder.id) &&
+        folder.repository?.localId === repositoryId,
+    )?.id ?? null
+  );
+}
+
+function rememberMainFolder() {
+  if (!snapshot.selectedId) return;
+  const mainFolderId = mainFolderIdFor(snapshot.selectedId);
+  if (!mainFolderId || mainFolderId === snapshot.mainFolderId) return;
+  publish({ mainFolderId });
+  rememberSelection();
 }
 
 function isFolderNotFound(result: DesktopContentFilesResult) {
@@ -166,13 +210,23 @@ function dropWorkingCopy(folderId: string) {
   clearReload(folderId);
   readGenerations.delete(folderId);
   latestReads.delete(folderId);
+  readsInFlight.delete(folderId);
   subscribedFolderIds.delete(folderId);
   const selected = snapshot.selectedId === folderId;
+  const returnFolderId = selected
+    ? (mainFolderIdFor(folderId) ?? snapshot.mainFolderId)
+    : null;
   publish({
     folders: snapshot.folders.filter((folder) => folder.id !== folderId),
     files,
     ...(selected
-      ? { selectedId: null, activePath: null, vanishedId: folderId }
+      ? {
+          selectedId: null,
+          activePath: null,
+          mainFolderId: null,
+          vanishedId: folderId,
+          returnFolderId,
+        }
       : {}),
   });
   if (selected) rememberSelection();
@@ -248,6 +302,7 @@ async function refreshFolders() {
     unconfirmedIds.add(snapshot.selectedId);
   }
   publish({ loaded: true, folders: [...listed, ...unconfirmed] });
+  rememberMainFolder();
   for (const folderId of unconfirmedIds) {
     void confirmWorkingCopy(desktop, folderId);
   }
@@ -303,10 +358,15 @@ async function readWorkingCopyFolder(folderId: string): Promise<ReadOutcome> {
   subscribeToChanges(desktop, folderId);
   const current = () => readGenerations.get(folderId) === generation;
   let read: DesktopContentFilesResult;
+  readsInFlight.set(folderId, generation);
   try {
     read = await desktop.readFiles({ folderId });
   } catch (error) {
     read = { ok: false, error: errorMessage(error) };
+  } finally {
+    if (readsInFlight.get(folderId) === generation) {
+      readsInFlight.delete(folderId);
+    }
   }
   if (!current()) return "superseded";
   if (read.ok) {
@@ -425,7 +485,15 @@ export function useWorkingCopyFiles(folderId: string | null | undefined) {
 }
 
 export function isWorkingCopyRoute(pathname: string) {
-  return pathname === WORKING_COPY_ROUTE;
+  return WORKING_COPY_PATH.test(pathname);
+}
+
+export function useWorkingCopyEditor() {
+  return useContext(WorkingCopyPagesContext) !== null;
+}
+
+export function isSelfContainedMediaSrc(src: string) {
+  return /^(?:https?:\/\/|data:|blob:)/i.test(src);
 }
 
 export function openWorkingCopyPage(folderId: string, path: string | null) {
@@ -436,7 +504,15 @@ export function openWorkingCopyPage(folderId: string, path: string | null) {
   ) {
     return;
   }
-  publish({ selectedId: folderId, activePath: path, vanishedId: null });
+  publish({
+    selectedId: folderId,
+    activePath: path,
+    mainFolderId:
+      mainFolderIdFor(folderId) ??
+      (snapshot.selectedId === folderId ? snapshot.mainFolderId : null),
+    vanishedId: null,
+    returnFolderId: null,
+  });
   rememberSelection();
   if (snapshot.loaded && !isKnownWorkingCopy(folderId)) void refreshFolders();
 }
@@ -450,12 +526,24 @@ export function selectWorkingCopy(folderId: string | null) {
     return;
   }
   if (snapshot.selectedId === null) return;
-  publish({ selectedId: null, activePath: null });
+  publish({ selectedId: null, activePath: null, mainFolderId: null });
   rememberSelection();
 }
 
 export function acknowledgeVanishedWorkingCopy() {
-  if (snapshot.vanishedId !== null) publish({ vanishedId: null });
+  if (snapshot.vanishedId !== null || snapshot.returnFolderId !== null) {
+    publish({ vanishedId: null, returnFolderId: null });
+  }
+}
+
+export function workingCopyOpenRequestUrl(
+  folderId: string,
+  path: string | null,
+) {
+  const request = `${OPEN_REQUEST_HASH}${encodeURIComponent(folderId)}${
+    path ? `${OPEN_REQUEST_PATH_PARAM}${encodeURIComponent(path)}` : ""
+  }`;
+  return `${appPath(WORKING_COPY_ROUTE)}${request}`;
 }
 
 export function takeWorkingCopyOpenRequest() {
@@ -463,14 +551,25 @@ export function takeWorkingCopyOpenRequest() {
   const { hash, pathname, search } = window.location;
   if (!hash.startsWith(OPEN_REQUEST_HASH)) return;
   window.history.replaceState(window.history.state, "", pathname + search);
+  const request = hash.slice(OPEN_REQUEST_HASH.length);
+  const separator = request.indexOf(OPEN_REQUEST_PATH_PARAM);
   let folderId = "";
+  let path: string | null = null;
   try {
-    folderId = decodeURIComponent(hash.slice(OPEN_REQUEST_HASH.length));
+    folderId = decodeURIComponent(
+      separator === -1 ? request : request.slice(0, separator),
+    );
+    path =
+      separator === -1
+        ? null
+        : decodeURIComponent(
+            request.slice(separator + OPEN_REQUEST_PATH_PARAM.length),
+          ) || null;
   } catch {
     // coercion-ok: a malformed request names no working copy to open.
     return;
   }
-  if (folderId) openWorkingCopyPage(folderId, null);
+  if (folderId) openWorkingCopyPage(folderId, path);
 }
 
 export function installWorkingCopyOpenRequests() {
@@ -643,6 +742,8 @@ export async function writeWorkingCopyPage(input: {
     };
   }
   const revision = result.revisions?.[input.path] ?? (await sha256Hex(content));
+  if (readsInFlight.has(input.folderId))
+    void loadWorkingCopyFiles(input.folderId);
   const files = snapshot.files[input.folderId];
   if (files?.status === "ready") {
     publish({
