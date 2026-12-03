@@ -83,7 +83,7 @@ export interface AgentEngineEntry {
   defaultModel: string;
   supportedModels: readonly string[];
   acceptsCustomModels?: boolean;
-  modelListUnverified?: boolean;
+  keepsUnlistedModels?: boolean;
   requiredEnvVars: string[];
   alternateRequiredEnvVars?: AgentEngineEnvCredentialSet[];
   create(config: Record<string, unknown>): AgentEngine;
@@ -232,7 +232,7 @@ type ModelResolvableEngine = Pick<
   | "supportedModels"
   | "acceptsCustomModels"
   | "preserveCustomModels"
-  | "modelListUnverified"
+  | "keepsUnlistedModels"
 >;
 
 function resolveModelHintForEngine(

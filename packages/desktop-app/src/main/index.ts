@@ -147,6 +147,10 @@ import {
 } from "electron";
 
 import {
+  BUILDER_GATEWAY_DEFAULT_BASE_URL,
+  createBuilderModelCatalog,
+} from "../../../core/src/agent/engine/builder-model-list.js";
+import {
   AI_SDK_MODEL_CONFIG,
   ANTHROPIC_MODEL_CONFIG,
   BUILDER_MODEL_CONFIG,
@@ -12207,6 +12211,18 @@ async function updateCodeAgentProviderSettings(
   }
 }
 
+const builderModelCatalog = createBuilderModelCatalog({
+  fetch: (input, init) => fetch(input, init),
+  now: () => Date.now(),
+  baseUrl: () =>
+    process.env.BUILDER_GATEWAY_BASE_URL || BUILDER_GATEWAY_DEFAULT_BASE_URL,
+  report: (error) => {
+    console.warn(
+      `[builder-models] Could not read the gateway's model list: ${error.message}`,
+    );
+  },
+});
+
 function providerStatusById(settings: CodeAgentProviderSettings, id: string) {
   return settings.providers.find((provider) => provider.id === id);
 }
@@ -12287,7 +12303,7 @@ async function getCodeAgentModelList(
       pushCodeAgentModelOptions(models, {
         engine: "builder",
         engineLabel: "Builder.io",
-        supportedModels: BUILDER_MODEL_CONFIG.supportedModels,
+        supportedModels: (await builderModelCatalog.refresh()).models,
         configured: true,
       });
     }

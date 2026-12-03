@@ -22,10 +22,7 @@ import {
   BUILDER_CAPABILITIES,
   BUILDER_DEFAULT_MODEL,
 } from "./builder-engine.js";
-import {
-  builderModelListVerified,
-  currentBuilderSupportedModels,
-} from "./builder-model-catalog.js";
+import { currentBuilderSupportedModels } from "./builder-model-catalog.js";
 import { createChatGPTSubscriptionEngine } from "./chatgpt-subscription-engine.js";
 import {
   registerAgentEngine,
@@ -82,9 +79,7 @@ function builtinEngineEntries(): AgentEngineEntry[] {
       get supportedModels() {
         return currentBuilderSupportedModels();
       },
-      get modelListUnverified() {
-        return !builderModelListVerified();
-      },
+      keepsUnlistedModels: true,
       requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
       alternateRequiredEnvVars: [
         {

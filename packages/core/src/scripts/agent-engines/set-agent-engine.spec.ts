@@ -38,7 +38,10 @@ vi.mock("../../agent/engine/builder-model-catalog.js", () => ({
   refreshBuilderModelCatalog: async () => undefined,
 }));
 
-vi.mock("../../agent/engine/index.js", () => {
+vi.mock("../../agent/engine/index.js", async () => {
+  const { normalizeModelForEngine } = await vi.importActual<
+    typeof import("../../agent/model-version.js")
+  >("../../agent/model-version.js");
   const entry = {
     name: "ai-sdk:openai",
     label: "OpenAI",
@@ -62,6 +65,7 @@ vi.mock("../../agent/engine/index.js", () => {
     capabilities: {},
     defaultModel: "gpt-6-luna",
     supportedModels: ["auto", "gpt-6-luna", "gpt-6-2-sol"],
+    keepsUnlistedModels: true,
     requiredEnvVars: [],
     create: vi.fn(),
   };
@@ -90,7 +94,7 @@ vi.mock("../../agent/engine/index.js", () => {
     isAgentEnginePackageInstalled: () => true,
     isStoredEngineUsableForRequest: (...args: unknown[]) =>
       isStoredEngineUsableForRequest(...args),
-    normalizeModelForEngine: (_entry: unknown, model: string) => model,
+    normalizeModelForEngine,
     resolveEngineAcceptsCustomModels: () => false,
     resolveEnginePreservesCustomModels: () => false,
     registerBuiltinEngines: vi.fn(),
@@ -570,15 +574,50 @@ describe("manage-agent-engine set", () => {
     ).toMatchObject({ engine: null, model: null, source: "default" });
   });
 
-  it("refuses a Builder model the gateway's list doesn't hold", async () => {
-    builderModelListVerified.mockReturnValue(true);
+  it.each(["gpt-6-3-sol", "typo-model"])(
+    "refuses %s once the gateway's list is read and lacks it, saving nothing",
+    async (model) => {
+      builderModelListVerified.mockReturnValue(true);
 
-    const result = await as("solo@example.test", undefined, () =>
-      runSet({ engine: "builder", model: "gpt-6-3-sol" }),
-    );
+      const result = await as("solo@example.test", undefined, () =>
+        runSet({ engine: "builder", model }),
+      );
 
-    expect(result).toMatch(/Builder\.io doesn't offer gpt-6-3-sol/);
-  });
+      expect(result).toBe(
+        `Error: Builder.io doesn't offer ${model}. Choose one of: auto, gpt-6-luna, gpt-6-2-sol.`,
+      );
+      await expect(
+        readDefaultAgentEngineSettingDetailed({
+          userEmail: "solo@example.test",
+          orgScope: "personal",
+        }),
+      ).resolves.not.toMatchObject({ source: "user" });
+    },
+  );
+
+  it.each(["gpt-6-3-sol", "typo-model"])(
+    "refuses %s as a Builder app default once the gateway's list is read and lacks it",
+    async (model) => {
+      builderModelListVerified.mockReturnValue(true);
+      const ctx = { userEmail: "admin@a.test", orgId: "org-a" };
+
+      const result = await as(ctx.userEmail, ctx.orgId, () =>
+        runManage({
+          action: "set-app-default",
+          appId: "builder-check",
+          engine: "builder",
+          model,
+        }),
+      );
+
+      expect(result).toBe(
+        `Error: Builder.io doesn't offer ${model}. Choose one of: auto, gpt-6-luna, gpt-6-2-sol.`,
+      );
+      expect(
+        await readAgentAppModelDefaultSettings(ctx, "builder-check"),
+      ).toMatchObject({ engine: null, model: null, source: "default" });
+    },
+  );
 
   it("rejects ChatGPT plan access as an organization default", async () => {
     const result = await as("admin@a.test", "org-a", () =>

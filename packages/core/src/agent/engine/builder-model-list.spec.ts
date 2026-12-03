@@ -6,7 +6,7 @@ import {
   createBuilderModelCatalog,
   parseBuilderGatewayModels,
   type BuilderModelCatalogOptions,
-} from "./builder-model-catalog.js";
+} from "./builder-model-list.js";
 
 const discover = (ids: string[]) =>
   new Response(
@@ -32,15 +32,12 @@ function setup(fetch: BuilderModelCatalogOptions["fetch"]) {
   };
 }
 
-const builderEngine = (
-  supportedModels: readonly string[],
-  modelListUnverified: boolean,
-) => ({
+const builderEngine = {
   name: "builder",
   defaultModel: BUILDER_MODEL_CONFIG.defaultModel,
-  supportedModels,
-  modelListUnverified,
-});
+  supportedModels: ["auto", "gpt-6-luna", "gpt-6-2-sol", "gemini-4-argon"],
+  keepsUnlistedModels: true,
+};
 
 describe("Builder model catalog", () => {
   it("awaits the first read and serves the gateway's models", async () => {
@@ -158,19 +155,21 @@ describe("Builder model catalog", () => {
 });
 
 describe("Builder model resolution", () => {
-  it("keeps a model the bundled list lacks while the list is unverified", () => {
-    const engine = builderEngine(BUILDER_MODEL_CONFIG.supportedModels, true);
-    expect(normalizeModelForEngine(engine, "gpt-6-3-sol")).toBe("gpt-6-3-sol");
-    expect(normalizeModelForEngine(engine, "gemini-3-1-pro")).toBe(
-      "gemini-4-argon",
+  it("keeps a model the list lacks instead of swapping in another", () => {
+    expect(normalizeModelForEngine(builderEngine, "gpt-6-3-sol")).toBe(
+      "gpt-6-3-sol",
+    );
+    expect(normalizeModelForEngine(builderEngine, "typo-model")).toBe(
+      "typo-model",
+    );
+    expect(normalizeModelForEngine(builderEngine, "gpt-6-2-sol")).toBe(
+      "gpt-6-2-sol",
     );
   });
 
-  it("replaces an unknown model once the gateway's list is in hand", () => {
-    const engine = builderEngine(["auto", "gpt-6-luna", "gpt-6-2-sol"], false);
-    expect(normalizeModelForEngine(engine, "totally-removed")).toBe(
-      BUILDER_MODEL_CONFIG.defaultModel,
+  it("still applies retired-alias upgrades", () => {
+    expect(normalizeModelForEngine(builderEngine, "gemini-3-1-pro")).toBe(
+      "gemini-4-argon",
     );
-    expect(normalizeModelForEngine(engine, "gpt-6-2-sol")).toBe("gpt-6-2-sol");
   });
 });

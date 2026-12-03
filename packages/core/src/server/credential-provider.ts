@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 
+import { BUILDER_GATEWAY_DEFAULT_BASE_URL } from "../agent/engine/builder-model-list.js";
 import {
   CREDENTIAL_STORE_UNAVAILABLE_ERROR_CODE,
   GATEWAY_UNAVAILABLE_VISITOR_MESSAGE,
@@ -2911,8 +2912,7 @@ export function getBuilderProxyOrigin(): string {
 
 export function getBuilderGatewayBaseUrl(): string {
   return (
-    process.env.BUILDER_GATEWAY_BASE_URL ||
-    "https://api.builder.io/agent-native/gateway/v1"
+    process.env.BUILDER_GATEWAY_BASE_URL || BUILDER_GATEWAY_DEFAULT_BASE_URL
   );
 }
 

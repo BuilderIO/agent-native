@@ -81,8 +81,8 @@ export interface ModelEngineConfig {
   selectableModels?: readonly string[];
   acceptsCustomModels?: boolean;
   preserveCustomModels?: boolean;
-  /** `supportedModels` is a fallback the provider hasn't confirmed, so an id outside it is kept, not replaced. */
-  modelListUnverified?: boolean;
+  /** Never replace an id outside `supportedModels`: the provider rejects unknown ids itself. */
+  keepsUnlistedModels?: boolean;
 }
 
 function parseVersionedModelId(model: string): ParsedVersionedModelId | null {
@@ -238,7 +238,7 @@ export function normalizeModelForEngine(
   );
   if (upgradedModel) return upgradedModel;
 
-  if (engine.modelListUnverified) return candidate;
+  if (engine.keepsUnlistedModels) return candidate;
 
   if (
     candidate === "auto" ||
