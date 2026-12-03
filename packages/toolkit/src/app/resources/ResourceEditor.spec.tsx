@@ -75,7 +75,6 @@ describe("ResourceEditor markdown editing", () => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     resourceI18nMocks.labels = {
       "agentResources.defaultModel": "Default model",
-      "agentResources.builderModelFallback": "Builder fallback",
       "agentResources.modelOptionsUnavailable": "Model options unavailable",
     };
     modelCatalogMocks.load.mockReset();
@@ -188,8 +187,7 @@ describe("ResourceEditor markdown editing", () => {
       Array.from(modelPicker.options).some(
         (option) =>
           option.value === "claude-haiku-4-5-20251001" &&
-          option.textContent ===
-            "Claude Haiku 4.5 → Claude Haiku 5.5 · Builder fallback",
+          option.textContent === "Claude Haiku 4.5 → Claude Haiku 5.5",
       ),
     ).toBe(true);
     expect(

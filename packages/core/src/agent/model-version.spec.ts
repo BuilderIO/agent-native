@@ -261,15 +261,11 @@ describe("getModelOptionLabel", () => {
 
   it("labels a saved Builder model it doesn't list as itself, since Builder runs it as-is", () => {
     expect(
-      getModelOptionLabel(
-        "claude-fable-5",
-        {
-          name: "builder",
-          label: "Builder.io Gateway",
-          ...BUILDER_MODEL_CONFIG,
-        },
-        "Builder fallback",
-      ),
+      getModelOptionLabel("claude-fable-5", {
+        name: "builder",
+        label: "Builder.io Gateway",
+        ...BUILDER_MODEL_CONFIG,
+      }),
     ).toBe("Claude Fable 5");
     expect(getBuilderModelOptionLabel("gpt-6-3-sol")).toBe("GPT-6.3 Sol");
   });

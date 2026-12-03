@@ -326,7 +326,6 @@ function displayModelName(model: string): string {
 export function getModelOptionLabel(
   model: string,
   engine?: ModelEngineConfig,
-  builderFallbackLabel?: string,
 ): string {
   if (!engine) return displayModelName(model);
 
@@ -334,25 +333,16 @@ export function getModelOptionLabel(
   const effectiveLabel = displayModelName(effectiveModel);
   if (effectiveModel === model) return effectiveLabel;
   const engineLabel =
-    engine.name === "builder"
-      ? builderFallbackLabel
-      : (engine.label ?? engine.name);
+    engine.name === "builder" ? undefined : (engine.label ?? engine.name);
   return engineLabel
     ? `${displayModelName(model)} → ${effectiveLabel} · ${engineLabel}`
     : `${displayModelName(model)} → ${effectiveLabel}`;
 }
 
-export function getBuilderModelOptionLabel(
-  model: string,
-  builderFallbackLabel?: string,
-): string {
-  return getModelOptionLabel(
-    model,
-    {
-      name: "builder",
-      label: "Builder",
-      ...BUILDER_MODEL_CONFIG,
-    },
-    builderFallbackLabel,
-  );
+export function getBuilderModelOptionLabel(model: string): string {
+  return getModelOptionLabel(model, {
+    name: "builder",
+    label: "Builder",
+    ...BUILDER_MODEL_CONFIG,
+  });
 }
