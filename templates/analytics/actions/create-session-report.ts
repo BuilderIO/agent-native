@@ -68,6 +68,7 @@ export default defineAction({
   }),
   outputSchema: sessionReportSchema,
   publicAgent: { expose: true, readOnly: false, requiresAuth: true },
+  mcpTool: "search",
   run: async (args) => {
     const scope = await sessionReportActionScope();
     return createSessionReport(args, scope);
