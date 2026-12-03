@@ -340,6 +340,21 @@ export async function propertyGenerationConflicts(
     expected?: PropertyGenerations | undefined;
   }>,
 ): Promise<Map<string, PropertyGenerationConflict[]>> {
+  return generationConflicts(tx, expectations, true);
+}
+
+export async function unlockedPropertyGenerationConflicts(
+  db: Db,
+  expectations: Parameters<typeof propertyGenerationConflicts>[1],
+): Promise<Map<string, PropertyGenerationConflict[]>> {
+  return generationConflicts(db, expectations, false);
+}
+
+async function generationConflicts(
+  tx: Db,
+  expectations: Parameters<typeof propertyGenerationConflicts>[1],
+  lock: boolean,
+): Promise<Map<string, PropertyGenerationConflict[]>> {
   const guarded = expectations.flatMap(({ documentId, expected }) =>
     expected && Object.keys(expected).length > 0
       ? [{ documentId, expected }]
@@ -352,7 +367,7 @@ export async function propertyGenerationConflicts(
     guarded.map((entry) => entry.documentId),
     {
       propertyIds: guarded.flatMap((entry) => Object.keys(entry.expected)),
-      lock: true,
+      lock,
     },
   );
   for (const { documentId, expected } of guarded) {
