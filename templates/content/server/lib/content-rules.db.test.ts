@@ -18,7 +18,11 @@ import { firstRow } from "./first-row.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures intentionally inspect rows directly.
 
-const state = vi.hoisted(() => ({ labOn: true, autoDrain: false }));
+const state = vi.hoisted(() => ({
+  labOn: true,
+  autoDrain: false,
+  beforeRuleWrite: null as null | (() => Promise<void>),
+}));
 
 vi.mock("@agent-native/core/labs/server", async (importOriginal) => {
   const actual =
@@ -29,6 +33,26 @@ vi.mock("@agent-native/core/labs/server", async (importOriginal) => {
     assertLabEnabled: vi.fn(async () => {
       if (!state.labOn) throw new Error("Lab off");
     }),
+  };
+});
+
+vi.mock("../../actions/_database-row-mutation.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("../../actions/_database-row-mutation.js")
+    >();
+  return {
+    ...actual,
+    getDatabaseMutationContract: vi.fn(
+      async (
+        ...args: Parameters<typeof actual.getDatabaseMutationContract>
+      ) => {
+        const hook = state.beforeRuleWrite;
+        state.beforeRuleWrite = null;
+        if (hook) await hook();
+        return actual.getDatabaseMutationContract(...args);
+      },
+    ),
   };
 });
 
@@ -106,6 +130,7 @@ afterAll(() => {
 beforeEach(() => {
   state.labOn = true;
   state.autoDrain = false;
+  state.beforeRuleWrite = null;
 });
 
 function found<T>(value: T | undefined, what: string): T {
@@ -835,7 +860,45 @@ describe("Content rules", () => {
       .where(inArray(schema.contentRuleRuns.ruleId, ruleIds));
   });
 
-  it("refuses a rule on a collection synced from another source", async () => {
+  it("skips a run whose rule is turned off while it runs, even when the row changed too", async () => {
+    const ids = await fixture();
+    const rule = await doneSetsDate(ids);
+    const row = await addRow(ids, "Off mid-run");
+    await setValue(ids, row.documentId, ids.stage, "done");
+    state.beforeRuleWrite = async () => {
+      await getDb()
+        .update(schema.contentRules)
+        .set({ enabled: false })
+        .where(eq(schema.contentRules.id, rule.id));
+      await setValue(ids, row.documentId, ids.reviewed, true);
+    };
+
+    await drain();
+
+    expect(await onlyRun(rule.id)).toMatchObject({
+      status: "skipped",
+      reason: "rule-off",
+    });
+    expect(await cellValue(row.documentId, ids.doneOn)).toBeNull();
+  });
+
+  it("keeps rules off a collection synced from another source, whichever came first", async () => {
+    const existing = await fixture();
+    const rule = await doneSetsDate(existing);
+    const row = await addRow(existing, "Synced later");
+    await getDb()
+      .insert(schema.contentDatabaseSources)
+      .values({
+        id: `source-${crypto.randomUUID()}`,
+        ownerEmail: OWNER,
+        databaseId: existing.databaseId,
+        sourceType: "builder",
+        sourceName: "Builder",
+        sourceTable: "articles",
+      });
+    await setValue(existing, row.documentId, existing.stage, "done");
+    expect(await runsFor(rule.id)).toHaveLength(0);
+
     const ids = await fixture();
     await getDb()
       .insert(schema.contentDatabaseSources)

@@ -190,7 +190,8 @@ function fixedValue(column: RuleColumn | undefined, text: string) {
   const type = column?.type;
   if (type === "number") return Number(text);
   if (type === "checkbox") return text === "true";
-  if (type === "multi_select" || type === "person") {
+  if (type === "multi_select") return text ? [text] : [];
+  if (type === "person") {
     return text
       .split(",")
       .map((entry) => entry.trim())
@@ -659,6 +660,9 @@ export function ContentRulesDialog({
   const hasSettable = columns.some(
     (column) => column.writable && isContentRuleSetType(column.type),
   );
+  const synced =
+    Boolean(collection.data?.source) ||
+    Boolean(collection.data?.sources?.length);
 
   const refresh = () =>
     Promise.all([
@@ -848,7 +852,11 @@ export function ContentRulesDialog({
                     onCancel={() => setDraft(null)}
                   />
                 ) : null}
-                {!hasSettable ? (
+                {synced ? (
+                  <p className="text-sm text-muted-foreground">
+                    {t("contentRules.syncedCollection")}
+                  </p>
+                ) : !hasSettable ? (
                   <p className="text-sm text-muted-foreground">
                     {t("contentRules.noSettableColumns")}
                   </p>
@@ -888,7 +896,7 @@ export function ContentRulesDialog({
                           {new Date(run.createdAt).toLocaleString()}
                         </time>
                       </div>
-                      {rule ? (
+                      {rule && run.ruleVersion <= rule.version ? (
                         <span className="text-xs text-muted-foreground">
                           {rule.version === run.ruleVersion
                             ? contentRuleSentence(rule, columns, t)
@@ -915,7 +923,7 @@ export function ContentRulesDialog({
             )}
           </TabsContent>
         </Tabs>
-        {tab === "rules" && !draft && hasSettable ? (
+        {tab === "rules" && !draft && hasSettable && !synced ? (
           <DialogFooter>
             <Button
               ref={addRuleRef}

@@ -44,6 +44,8 @@ const en = {
   deleteFailed: "Couldn't delete the rule",
   loadFailed: "Couldn't load the rules",
   noSettableColumns: "This collection has no column a rule can set yet.",
+  syncedCollection:
+    "Rules don't run on a collection synced from another source, such as Builder.",
   sentenceRowAdded: "When a row is added",
   sentenceChanges: "When {{column}} changes",
   sentenceChangesTo: "When {{column}} changes to {{value}}",
@@ -127,6 +129,8 @@ const translations: Record<
     loadFailed: "No se pudieron cargar las reglas",
     noSettableColumns:
       "Esta colección aún no tiene ninguna columna que una regla pueda rellenar.",
+    syncedCollection:
+      "Las reglas no se ejecutan en una colección sincronizada desde otra fuente, como Builder.",
     sentenceRowAdded: "Cuando se añade una fila",
     sentenceChanges: "Cuando cambia {{column}}",
     sentenceChangesTo: "Cuando {{column}} cambia a {{value}}",
@@ -203,6 +207,8 @@ const translations: Record<
     loadFailed: "Impossible de charger les règles",
     noSettableColumns:
       "Cette collection n'a encore aucune colonne qu'une règle peut remplir.",
+    syncedCollection:
+      "Les règles ne s'exécutent pas sur une collection synchronisée depuis une autre source, comme Builder.",
     sentenceRowAdded: "Quand une ligne est ajoutée",
     sentenceChanges: "Quand {{column}} change",
     sentenceChangesTo: "Quand {{column}} passe à {{value}}",
@@ -281,6 +287,8 @@ const translations: Record<
     loadFailed: "Die Regeln konnten nicht geladen werden",
     noSettableColumns:
       "Diese Sammlung hat noch keine Spalte, die eine Regel setzen kann.",
+    syncedCollection:
+      "Regeln laufen nicht in einer Sammlung, die aus einer anderen Quelle wie Builder synchronisiert wird.",
     sentenceRowAdded: "Wenn eine Zeile hinzukommt",
     sentenceChanges: "Wenn sich {{column}} ändert",
     sentenceChangesTo: "Wenn sich {{column}} zu {{value}} ändert",
@@ -358,6 +366,8 @@ const translations: Record<
     loadFailed: "Não foi possível carregar as regras",
     noSettableColumns:
       "Esta coleção ainda não tem nenhuma coluna que uma regra possa preencher.",
+    syncedCollection:
+      "As regras não são executadas em uma coleção sincronizada de outra fonte, como o Builder.",
     sentenceRowAdded: "Quando uma linha é adicionada",
     sentenceChanges: "Quando {{column}} muda",
     sentenceChangesTo: "Quando {{column}} muda para {{value}}",
@@ -434,6 +444,8 @@ const translations: Record<
     loadFailed: "ルールを読み込めませんでした",
     noSettableColumns:
       "このコレクションにはルールで設定できる列がまだありません。",
+    syncedCollection:
+      "Builder など別のソースから同期されているコレクションでは、ルールは実行されません。",
     sentenceRowAdded: "行が追加されたとき",
     sentenceChanges: "{{column}} が変わったとき",
     sentenceChangesTo: "{{column}} が {{value}} に変わったとき",
@@ -510,6 +522,8 @@ const translations: Record<
     loadFailed: "규칙을 불러오지 못했습니다",
     noSettableColumns:
       "이 컬렉션에는 아직 규칙이 설정할 수 있는 열이 없습니다.",
+    syncedCollection:
+      "Builder 등 다른 소스에서 동기화되는 컬렉션에서는 규칙이 실행되지 않습니다.",
     sentenceRowAdded: "행이 추가되면",
     sentenceChanges: "{{column}}이(가) 바뀌면",
     sentenceChangesTo: "{{column}}이(가) {{value}}(으)로 바뀌면",
@@ -585,6 +599,7 @@ const translations: Record<
     deleteFailed: "无法删除规则",
     loadFailed: "无法加载规则",
     noSettableColumns: "此集合还没有规则可以设置的列。",
+    syncedCollection: "从其他来源（如 Builder）同步的集合不会运行规则。",
     sentenceRowAdded: "添加一行时",
     sentenceChanges: "{{column}} 变化时",
     sentenceChangesTo: "{{column}} 变为 {{value}} 时",
@@ -659,6 +674,7 @@ const translations: Record<
     deleteFailed: "無法刪除規則",
     loadFailed: "無法載入規則",
     noSettableColumns: "此集合還沒有規則可以設定的欄位。",
+    syncedCollection: "從其他來源（如 Builder）同步的集合不會執行規則。",
     sentenceRowAdded: "新增一列時",
     sentenceChanges: "{{column}} 變更時",
     sentenceChangesTo: "{{column}} 變更為 {{value}} 時",
@@ -733,6 +749,8 @@ const translations: Record<
     deleteFailed: "नियम हटाया नहीं जा सका",
     loadFailed: "नियम लोड नहीं हो सके",
     noSettableColumns: "इस संग्रह में अभी ऐसा कोई कॉलम नहीं है जिसे नियम सेट कर सके।",
+    syncedCollection:
+      "किसी दूसरे स्रोत, जैसे Builder, से सिंक होने वाले संग्रह पर नियम नहीं चलते।",
     sentenceRowAdded: "जब कोई पंक्ति जोड़ी जाए",
     sentenceChanges: "जब {{column}} बदले",
     sentenceChangesTo: "जब {{column}} बदलकर {{value}} हो",
@@ -808,6 +826,8 @@ const translations: Record<
     deleteFailed: "تعذّر حذف القاعدة",
     loadFailed: "تعذّر تحميل القواعد",
     noSettableColumns: "لا تحتوي هذه المجموعة بعد على عمود يمكن لقاعدة ضبطه.",
+    syncedCollection:
+      "لا تعمل القواعد على مجموعة تتم مزامنتها من مصدر آخر، مثل Builder.",
     sentenceRowAdded: "عند إضافة صف",
     sentenceChanges: "عند تغيّر {{column}}",
     sentenceChangesTo: "عند تغيّر {{column}} إلى {{value}}",

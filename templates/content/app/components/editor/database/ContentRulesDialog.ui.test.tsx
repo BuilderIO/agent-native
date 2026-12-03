@@ -63,6 +63,21 @@ const collection = {
         acceptedShape: null,
         options: {},
       },
+      {
+        id: "region",
+        name: "Region",
+        type: "multi_select",
+        writable: true,
+        sourceManaged: false,
+        systemRole: null,
+        acceptedShape: null,
+        options: {
+          options: [
+            { id: "north,west", name: "North-west", color: "blue" },
+            { id: "south", name: "South", color: "gray" },
+          ],
+        },
+      },
     ],
   },
 };
@@ -385,6 +400,31 @@ describe("ContentRulesDialog", () => {
     ]);
   });
 
+  it("keeps an option whose id has a comma whole when a rule sets it", async () => {
+    await open();
+    await click(byText("contentRules.addRule"));
+    await choose(selectFor("contentRules.when"), "row.added");
+    await choose(selectFor("contentRules.thenSet"), "region");
+    await choose(
+      byLabel<HTMLSelectElement>("contentRules.value"),
+      "north,west",
+    );
+    await click(byText("contentRules.save"));
+    await vi.waitFor(() =>
+      expect(bodiesOf("create-content-rule")).toHaveLength(1),
+    );
+
+    expect(bodiesOf("create-content-rule")).toEqual([
+      expect.objectContaining({
+        action: {
+          kind: "set",
+          propertyId: "region",
+          value: { kind: "fixed", value: ["north,west"] },
+        },
+      }),
+    ]);
+  });
+
   it("names a run of an earlier version of its rule without today's sentence", async () => {
     storedRules = [doneRule];
     storedRuns = [runOf("old", { ruleVersion: 2 }), runOf("now")];
@@ -397,13 +437,15 @@ describe("ContentRulesDialog", () => {
       ).toHaveLength(2),
     );
 
-    const [old, now] = Array.from(
+    const listed = Array.from(
       document.body.querySelectorAll("[data-content-rule-run]"),
     );
-    expect(old.textContent).toContain("contentRules.runEarlierRule");
-    expect(old.textContent).not.toContain("contentRules.sentenceSet");
-    expect(now.textContent).toContain("contentRules.sentenceSet");
-    expect(now.textContent).not.toContain("contentRules.runEarlierRule");
+    const old = listed.at(0);
+    const now = listed.at(1);
+    expect(old?.textContent).toContain("contentRules.runEarlierRule");
+    expect(old?.textContent).not.toContain("contentRules.sentenceSet");
+    expect(now?.textContent).toContain("contentRules.sentenceSet");
+    expect(now?.textContent).not.toContain("contentRules.runEarlierRule");
   });
 
   it("says when the runs can't load instead of showing none", async () => {

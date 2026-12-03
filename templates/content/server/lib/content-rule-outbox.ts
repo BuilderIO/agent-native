@@ -128,6 +128,13 @@ async function activeRules(db: Db, databaseId: string) {
         isNull(schema.contentRules.pausedReason),
       ),
     );
+  if (!rules.length) return [];
+  const source = await db
+    .select({ id: schema.contentDatabaseSources.id })
+    .from(schema.contentDatabaseSources)
+    .where(eq(schema.contentDatabaseSources.databaseId, databaseId))
+    .limit(1);
+  if (source.length) return [];
   return rules.flatMap((rule) => {
     const trigger = parseTrigger(rule);
     return trigger ? [{ rule, trigger }] : [];

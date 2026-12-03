@@ -784,18 +784,17 @@ export async function executeContentRuleRun(run: RunRow): Promise<void> {
           },
     );
   } catch (error) {
-    if (error instanceof ContentRuleRunSuperseded) {
-      const gate = await ruleGate(run);
-      if ("skip" in gate) {
-        await settle(run, {
-          status: "skipped",
-          reason: gate.skip,
-          lastError: null,
-          settledAt: nowIso(),
-        });
-      }
+    const gate = await ruleGate(run);
+    if ("skip" in gate) {
+      await settle(run, {
+        status: "skipped",
+        reason: gate.skip,
+        lastError: null,
+        settledAt: nowIso(),
+      });
       return;
     }
+    if (error instanceof ContentRuleRunSuperseded) return;
     const lastError = errorText(error);
     if (run.attempts >= CONTENT_WEBHOOK_MAX_ATTEMPTS) {
       await settle(run, { status: "failed", lastError, settledAt: nowIso() });
