@@ -1273,6 +1273,8 @@ const overrides = {
       pageBreadcrumb: "頁面面包屑",
       pin: "釘選",
       unpin: "取消釘選",
+      fullWidth: "全寬",
+      fullWidthUpdateFailed: "無法變更頁面寬度。",
       printDialogOpened: "列印對話框開啟",
       printDialogOpenedDescription: "選取另存為 PDF 以完成匯出。",
       pulledFromNotion: "從概念中拉出來。",

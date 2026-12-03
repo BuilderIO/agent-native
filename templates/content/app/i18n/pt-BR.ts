@@ -1401,6 +1401,8 @@ const editor = {
       "Qualquer pessoa na sua organização com o link pode visualizar",
     pin: "Fixar",
     unpin: "Desafixar",
+    fullWidth: "Largura total",
+    fullWidthUpdateFailed: "Não foi possível alterar a largura da página.",
     printDialogOpened: "Caixa de diálogo de impressão aberta",
     printDialogOpenedDescription:
       "Escolha Salvar como PDF para finalizar a exportação.",

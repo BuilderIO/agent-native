@@ -1415,6 +1415,8 @@ const editor = {
       "Jeder in Ihrer Organisation, der über den Link verfügt, kann ihn ansehen",
     pin: "Anheften",
     unpin: "Lösen",
+    fullWidth: "Volle Breite",
+    fullWidthUpdateFailed: "Die Seitenbreite konnte nicht geändert werden.",
     printDialogOpened: "Druckdialog geöffnet",
     printDialogOpenedDescription:
       "Wählen Sie Als PDF speichern, um den Export abzuschließen.",

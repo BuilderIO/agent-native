@@ -1291,6 +1291,8 @@ const editor = {
     orgLinkCanView: "您组织中知道该链接的任何人都可以查看",
     pin: "固定",
     unpin: "取消固定",
+    fullWidth: "全宽",
+    fullWidthUpdateFailed: "无法更改页面宽度。",
     printDialogOpened: "打印对话框打开",
     printDialogOpenedDescription: "选择另存为 PDF 以完成导出。",
     pulledFromNotion: "从概念中拉出来。",

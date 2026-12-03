@@ -940,9 +940,19 @@ export function useCollabReconcile({
       const editorFocused = callbacks.isEditorFocused(editor);
       const typingRecently =
         editorFocused && Date.now() - lastTypedAtRef.current < 1500;
+      const parsedValue =
+        currentMarkdown === normalizedValue ||
+        typingRecently ||
+        callbacks.parseValue === false
+          ? null
+          : (callbacks.parseValue ?? defaultParseValue)(editor, value);
+      const editorShowsValue =
+        currentMarkdown === normalizedValue ||
+        (parsedValue !== null &&
+          surgicalApplyTarget(editor.state.doc, parsedValue) === "noop");
 
       if (
-        currentMarkdown === normalizedValue ||
+        editorShowsValue ||
         (typingRecently &&
           !contentRevision &&
           (value === lastEmittedRef.current ||
@@ -959,7 +969,7 @@ export function useCollabReconcile({
           value === lastAppliedValueRef.current)
       ) {
         peerWait.deadline = null;
-        if (currentMarkdown === normalizedValue) {
+        if (editorShowsValue) {
           lastAppliedValueRef.current = value;
           lastAppliedSerializedRef.current = currentMarkdown;
         }
