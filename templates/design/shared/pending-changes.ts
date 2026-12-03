@@ -383,12 +383,27 @@ export function changeLanded(
   );
 }
 
+function reinsertAdded(
+  html: string,
+  change: Pick<PendingChange, "anchor" | "after">,
+  elements: Elements,
+): string | null {
+  const root = parseFragment(html, { sourceCodeLocationInfo: true });
+  for (const id of nodeIdsAtAnchor(elements, change.anchor)) {
+    const at = findById(root, id)?.sourceCodeLocation?.endTag?.startOffset;
+    if (at !== undefined) {
+      return html.slice(0, at) + change.after + html.slice(at);
+    }
+  }
+  return null;
+}
+
 export function reapplyChange(
   html: string,
   change: Pick<PendingChange, "anchor" | "property" | "after">,
   elements: Elements,
 ): string | null {
-  if (change.property === "add") return null;
+  if (change.property === "add") return reinsertAdded(html, change, elements);
   let content = html;
   let applied = false;
   for (const id of nodeIdsAtAnchor(elements, change.anchor)) {

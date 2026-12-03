@@ -242,10 +242,19 @@ describe("changeLanded and reapplyChange", () => {
     expect(summary(diff(reapplied ?? ""))).toEqual([
       ["a", "color", "red", "blue"],
     ]);
+    const addition = {
+      anchor: at(1),
+      property: "add",
+      after: '<p data-agent-native-node-id="d">New</p>',
+    };
+    const readded = reapplyChange(baseline.html, addition, baseline.elements);
+    expect(summary(diff(readded ?? ""))).toEqual([
+      ["d", "add", "", addition.after],
+    ]);
     expect(
       reapplyChange(
         baseline.html,
-        { anchor: at(1), property: "add", after: "<b>x</b>" },
+        { ...addition, anchor: at(99) },
         baseline.elements,
       ),
     ).toBeNull();
