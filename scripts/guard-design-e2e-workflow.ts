@@ -90,6 +90,8 @@ assert.deepEqual(workflow.on?.pull_request?.paths, [
   "templates/design/e2e/rails.ts",
   "templates/design/e2e/sql-inline-bytes-scan.ts",
   "templates/design/public/**",
+  "templates/design/e2e/fixtures/seed-perf-stress-design.ts",
+  "templates/design/scripts/canvas-bench/make-sweep-source.ts",
   "templates/design/scripts/runtime-budget.json",
   "templates/design/scripts/runtime-budget.ts",
   "templates/design/scripts/design-export-validation/lib/compare.ts",

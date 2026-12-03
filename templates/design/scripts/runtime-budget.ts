@@ -996,10 +996,6 @@ async function runSession() {
   }
 }
 
-// Counts what the big-board fixes removed instead of timing frames, which
-// headless Chromium cannot do reliably. Screens farther than this many
-// viewports from the canvas area must be paint-suppressed; the canvas keeps
-// two viewports of overscan plus a shell outset, so three leaves slack.
 const BIG_BOARD_MARGIN_VIEWPORTS = 3;
 const BIG_BOARD_OVERVIEW_MAX_SCALE = 0.25;
 const SCREEN_FRAMES =
@@ -1037,7 +1033,6 @@ async function readBigBoardCounts(
       if (shell.getAttribute("data-screen-paint-suppressed") === "true") {
         continue;
       }
-      // The active screen and warm editors stay painted wherever the camera is.
       if (shell.querySelector("iframe[data-design-preview-iframe]")) continue;
       const box = shell.getBoundingClientRect();
       const far =
@@ -1056,9 +1051,6 @@ async function readBigBoardCounts(
     };
   }, BIG_BOARD_MARGIN_VIEWPORTS);
   if (!dom) throw new Error("the canvas area is not on the page");
-  // Previews unload as the camera moves, so a frame can leave between the
-  // snapshot and its turn. A detached frame is gone, not unpaused; any other
-  // failed read is a failed read.
   let unpausedFrames = 0;
   let screenFrames = 0;
   for (const frame of bigPage.frames()) {
@@ -1151,7 +1143,6 @@ async function measureBigBoard() {
       }
       for (const counts of checkpoints) {
         if (counts.shells !== screens) failedSteps.push("bigBoardScreens");
-        // A gate that inspected nothing reads 0 and passes; that is a failed read.
         if (counts.layerRows === 0) failedSteps.push("bigBoardNoLayerRows");
         if (counts.screenFrames === 0)
           failedSteps.push("bigBoardNoScreenFrames");
@@ -1247,7 +1238,6 @@ if (end) {
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
-// The 700-screen load runs alone, not beside the session's editors and previews.
 await context.close();
 await measureBigBoard();
 await browser.close();
