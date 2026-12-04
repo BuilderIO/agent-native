@@ -100,7 +100,7 @@ describe("Figma connector generated HTML", () => {
     } finally {
       await page.close();
     }
-  }, 15_000);
+  });
 
   it("visually preserves hierarchical placement and z-order after reassembly", async () => {
     const background = {
@@ -225,5 +225,5 @@ describe("Figma connector generated HTML", () => {
     } finally {
       await page.close();
     }
-  }, 20_000);
+  });
 });

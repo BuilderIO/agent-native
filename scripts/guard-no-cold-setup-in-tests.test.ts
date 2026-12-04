@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 
 import { findColdSetupInTests } from "./guard-no-cold-setup-in-tests.ts";
 
-function kinds(source: string, added: ReadonlySet<number> | null = null) {
+function kinds(source: string, added: Set<number> | null = null) {
   return findColdSetupInTests("a.spec.ts", source, added).map(
     ({ line, kind }) => ({ line, kind }),
   );
@@ -54,6 +54,35 @@ void describe("findColdSetupInTests", () => {
       { line: 4, kind: "jiti loader created inside a test" },
       { line: 5, kind: "browser launched inside a test" },
     ]);
+  });
+
+  void it("allows setup in Playwright-style test hooks and describe blocks", () => {
+    const source = [
+      'test.describe("x", () => {',
+      "  test.beforeAll(async () => {",
+      "    browser = await chromium.launch();",
+      "  });",
+      "  test.beforeEach(async () => {",
+      "    jiti = createJiti(import.meta.url);",
+      "  });",
+      '  test("a", async () => {});',
+      "});",
+    ].join("\n");
+
+    assert.deepEqual(kinds(source), []);
+  });
+
+  void it("still flags test.only, it.skipIf and test.each bodies", () => {
+    const source = [
+      'test.only("a", async () => { await chromium.launch(); });',
+      'it.skipIf(ci)("b", async () => { await webkit.launch(); });',
+      'test.each([1])("c %s", async () => { await chromium.launch(); });',
+    ].join("\n");
+
+    assert.deepEqual(
+      kinds(source).map(({ line }) => line),
+      [1, 2, 3],
+    );
   });
 
   void it("does not take another library's createServer for Vite's", () => {

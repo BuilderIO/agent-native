@@ -45,7 +45,7 @@
     "test:db-tool-scoping": "tsx --test scripts/guard-db-tool-scoping.test.ts",
     "test:no-new-mcp-parity-gaps": "tsx --test scripts/guard-no-new-mcp-parity-gaps.test.ts",
     "test:no-new-read-app-views": "tsx --test scripts/guard-no-new-read-app-views.test.ts",
-    "test:strictness-guards": "tsx --test scripts/guard-action-output-schema.test.ts scripts/guard-no-new-escape-hatches.test.ts scripts/guard-compiler-strictness.test.ts scripts/guard-strict-lint.test.ts scripts/guard-strict-test-lint.test.ts scripts/guard-no-cold-setup-in-tests.test.ts scripts/guard-new-prose-comments.test.ts scripts/guard-no-unsealed-secret-columns.test.ts",
+    "test:strictness-guards": "tsx --test scripts/guard-action-output-schema.test.ts scripts/guard-no-new-escape-hatches.test.ts scripts/guard-compiler-strictness.test.ts scripts/guard-strict-lint.test.ts scripts/guard-strict-test-lint.test.ts scripts/guard-no-cold-setup-in-tests.test.ts scripts/lib/guard-source.test.ts scripts/guard-new-prose-comments.test.ts scripts/guard-no-unsealed-secret-columns.test.ts",
     "test:modal-layer-integrity": "tsx --test scripts/guard-modal-layer-integrity.test.ts",
     "test:no-part-class-redefinition": "tsx --test scripts/guard-no-part-class-redefinition.test.ts",
     "test:no-part-geometry-classes": "tsx --test scripts/guard-no-part-geometry-classes.test.ts",

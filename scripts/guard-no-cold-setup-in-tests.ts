@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -8,17 +7,34 @@ import {
   GUARD_EXIT_COULD_NOT_RUN,
   requireAddedLines,
 } from "./lib/changed-lines.mjs";
+import {
+  MIN_OPT_OUT_REASON_LENGTH,
+  isTestFilePath,
+  readGuardSource,
+  scriptKind,
+  touchesAdded,
+} from "./lib/guard-source.ts";
 
 const GUARD_NAME = "guard:no-cold-setup-in-tests";
 const rootDir = path.resolve(import.meta.dirname, "..");
 
 const PRAGMA = /cold-setup-ok:(.*)$/;
-const MIN_REASON_LENGTH = 10;
-const TEST_FILE = /\.(?:spec|test)\.[cm]?[jt]sx?$/;
-const SKIPPED_PATH =
-  /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.generated)\//;
 
 const TEST_CALLEES = new Set(["it", "test"]);
+const TEST_MODIFIERS = new Set([
+  "only",
+  "skip",
+  "fixme",
+  "fails",
+  "failing",
+  "concurrent",
+  "sequential",
+  "todo",
+  "each",
+  "for",
+  "runIf",
+  "skipIf",
+]);
 const BROWSER_TYPES = new Set(["chromium", "firefox", "webkit"]);
 const BROWSER_LAUNCHES = new Set([
   "launch",
@@ -40,7 +56,7 @@ export const FIX_HINT =
   "updated_at, so leaving updated_at at the claim time makes the outcome\n" +
   "depend on how long the test took since the claim.\n\n" +
   "If the cold start really is the subject, opt out in a comment on it or\n" +
-  `directly above it, with a reason of ${MIN_REASON_LENGTH}+ characters:\n` +
+  `directly above it, with a reason of ${MIN_OPT_OUT_REASON_LENGTH}+ characters:\n` +
   "  // cold-setup-ok: <reason>";
 
 export type FindingKind =
@@ -57,20 +73,14 @@ export interface ColdSetupFinding {
   shortReason?: true;
 }
 
-export function isTestFilePath(relPath: string): boolean {
-  return TEST_FILE.test(relPath) && !SKIPPED_PATH.test(relPath);
-}
-
-function scriptKind(file: string): ts.ScriptKind {
-  return /\.[cm]?[jt]sx$/i.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-}
-
 function isTestCall(call: ts.CallExpression): boolean {
   let callee: ts.Expression = call.expression;
   for (;;) {
     if (ts.isIdentifier(callee)) return TEST_CALLEES.has(callee.text);
-    if (ts.isPropertyAccessExpression(callee)) callee = callee.expression;
-    else if (ts.isCallExpression(callee)) callee = callee.expression;
+    if (ts.isPropertyAccessExpression(callee)) {
+      if (!TEST_MODIFIERS.has(callee.name.text)) return false;
+      callee = callee.expression;
+    } else if (ts.isCallExpression(callee)) callee = callee.expression;
     else return false;
   }
 }
@@ -152,7 +162,9 @@ function optOut(lines: string[], line: number): "none" | "short" | "ok" {
     const text = lines[index];
     const pragma = PRAGMA.exec(text);
     if (pragma) {
-      return pragma[1].trim().length >= MIN_REASON_LENGTH ? "ok" : "short";
+      return pragma[1].trim().length >= MIN_OPT_OUT_REASON_LENGTH
+        ? "ok"
+        : "short";
     }
     if (index < line - 1 && !/^\s*(?:\/\/|\/?\*)/.test(text)) break;
   }
@@ -162,7 +174,7 @@ function optOut(lines: string[], line: number): "none" | "short" | "ok" {
 export function findColdSetupInTests(
   file: string,
   source: string,
-  addedLines: ReadonlySet<number> | null,
+  addedLines: Set<number> | null,
 ): ColdSetupFinding[] {
   if (
     !/\b(?:launch|launchPersistentContext|launchServer|createJiti|createServer)\s*\(|lease_expires_at/.test(
@@ -185,14 +197,11 @@ export function findColdSetupInTests(
   const report = (node: ts.Node, kind: FindingKind): void => {
     const start = node.getStart(sourceFile);
     const line = sourceFile.getLineAndCharacterOfPosition(start).line + 1;
-    const lastLine =
-      sourceFile.getLineAndCharacterOfPosition(node.getEnd()).line + 1;
-    if (addedLines) {
-      let touched = false;
-      for (let candidate = line; candidate <= lastLine; candidate++) {
-        if (addedLines.has(candidate)) touched = true;
-      }
-      if (!touched) return;
+    if (
+      addedLines &&
+      !touchesAdded(sourceFile, { pos: start, end: node.getEnd() }, addedLines)
+    ) {
+      return;
     }
     const pragma = optOut(lines, line);
     if (pragma === "ok") return;
@@ -230,20 +239,9 @@ export function findColdSetupInTests(
   return findings.sort((a, b) => a.line - b.line);
 }
 
-function readSource(absPath: string, rel: string): string {
-  try {
-    return readFileSync(absPath, "utf8");
-  } catch (error) {
-    console.error(
-      `${GUARD_NAME}: could not read ${rel}: ${(error as Error).message}`,
-    );
-    process.exit(GUARD_EXIT_COULD_NOT_RUN);
-  }
-}
-
 function formatFinding(finding: ColdSetupFinding): string {
   const note = finding.shortReason
-    ? `  (cold-setup-ok reason is shorter than ${MIN_REASON_LENGTH} characters)`
+    ? `  (cold-setup-ok reason is shorter than ${MIN_OPT_OUT_REASON_LENGTH} characters)`
     : "";
   return `  ${finding.file}:${finding.line} - ${finding.kind}: ${finding.snippet}${note}`;
 }
@@ -265,7 +263,11 @@ function main(): void {
     if (!isTestFilePath(rel)) continue;
     inspected += 1;
     findings.push(
-      ...findColdSetupInTests(rel, readSource(absPath, rel), lineNumbers),
+      ...findColdSetupInTests(
+        rel,
+        readGuardSource(GUARD_NAME, absPath, rel),
+        lineNumbers,
+      ),
     );
   }
 

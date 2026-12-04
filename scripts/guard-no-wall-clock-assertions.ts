@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -9,15 +9,17 @@ import {
   execGuardCommand,
   requireAddedLines,
 } from "./lib/changed-lines.mjs";
+import {
+  MIN_OPT_OUT_REASON_LENGTH,
+  isTestFilePath,
+  readGuardSource,
+  scriptKind,
+} from "./lib/guard-source.ts";
 
 const GUARD_NAME = "guard:no-wall-clock-assertions";
 const rootDir = path.resolve(import.meta.dirname, "..");
 
 const PRAGMA = /wall-clock-ok:(.*)$/;
-const MIN_REASON_LENGTH = 10;
-const TEST_FILE = /\.(?:spec|test)\.[cm]?[jt]sx?$/;
-const SKIPPED_PATH =
-  /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.generated)\//;
 
 const COMPARISON_MATCHERS = new Set([
   "toBeLessThan",
@@ -74,14 +76,6 @@ export interface WallClockFinding {
 export interface TimeoutFloors {
   test: number;
   hook: number;
-}
-
-export function isTestFilePath(relPath: string): boolean {
-  return TEST_FILE.test(relPath) && !SKIPPED_PATH.test(relPath);
-}
-
-function scriptKind(file: string): ts.ScriptKind {
-  return /\.[cm]?[jt]sx$/i.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
 }
 
 /** A test file, parsed and bound so its names resolve to their declarations. */
@@ -1635,7 +1629,7 @@ function parsedConfig(absPath: string): TestFile {
   let file = parsedConfigs.get(absPath);
   if (!file) {
     const rel = path.relative(rootDir, absPath);
-    file = bindTestFile(absPath, readSource(absPath, rel));
+    file = bindTestFile(absPath, readGuardSource(GUARD_NAME, absPath, rel));
     parsedConfigs.set(absPath, file);
   }
   return file;
@@ -1998,10 +1992,13 @@ export function findWallClockAssertions(
     return optOutReasons(sourceFile, node, comments);
   };
   const optedOut = (node: ts.Node) =>
-    reasonsFor(node).some((reason) => reason.length >= MIN_REASON_LENGTH);
+    reasonsFor(node).some(
+      (reason) => reason.length >= MIN_OPT_OUT_REASON_LENGTH,
+    );
   const report = (kind: FindingKind, node: ts.Node, detail?: string) => {
     const reasons = reasonsFor(node);
-    if (reasons.some((reason) => reason.length >= MIN_REASON_LENGTH)) return;
+    if (reasons.some((reason) => reason.length >= MIN_OPT_OUT_REASON_LENGTH))
+      return;
     const text = node.getText(sourceFile).replace(/\s+/g, " ").slice(0, 120);
     findings.push({
       file,
@@ -2087,20 +2084,9 @@ export function findWallClockAssertions(
   return findings.sort((a, b) => a.line - b.line);
 }
 
-function readSource(absPath: string, rel: string): string {
-  try {
-    return readFileSync(absPath, "utf8");
-  } catch (error) {
-    console.error(
-      `${GUARD_NAME}: could not read ${rel}: ${(error as Error).message}`,
-    );
-    process.exit(GUARD_EXIT_COULD_NOT_RUN);
-  }
-}
-
 function formatFinding(finding: WallClockFinding): string {
   const note = finding.shortReason
-    ? `  (wall-clock-ok reason is shorter than ${MIN_REASON_LENGTH} characters)`
+    ? `  (wall-clock-ok reason is shorter than ${MIN_OPT_OUT_REASON_LENGTH} characters)`
     : "";
   return `  ${finding.file}:${finding.line} - ${finding.kind}: ${finding.snippet}${note}`;
 }
@@ -2115,7 +2101,11 @@ function runDiffScoped(): void {
     if (!isTestFilePath(rel)) continue;
     inspected += 1;
     findings.push(
-      ...findWallClockAssertions(rel, readSource(absPath, rel), lineNumbers),
+      ...findWallClockAssertions(
+        rel,
+        readGuardSource(GUARD_NAME, absPath, rel),
+        lineNumbers,
+      ),
     );
   }
 
@@ -2150,7 +2140,7 @@ function runAll(): void {
   const findings = files.flatMap((rel) =>
     findWallClockAssertions(
       rel,
-      readSource(path.join(rootDir, rel), rel),
+      readGuardSource(GUARD_NAME, path.join(rootDir, rel), rel),
       null,
     ),
   );

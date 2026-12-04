@@ -5,10 +5,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { pathToFileURL } from "node:url";
 
-import {
-  findWallClockAssertions,
-  isTestFilePath,
-} from "./guard-no-wall-clock-assertions.ts";
+import { findWallClockAssertions } from "./guard-no-wall-clock-assertions.ts";
 
 const FILE = "packages/core/src/db/example.spec.ts";
 const FLOORS = { test: 30_000, hook: 10_000 };
@@ -439,31 +436,7 @@ describe("opt-out", () => {
   });
 });
 
-describe("test file scope", () => {
-  it("covers spec and test files in every package", () => {
-    for (const rel of [
-      "packages/core/src/db/pool-self-deadlock.spec.ts",
-      "templates/clips/tests/recording-chapters-scroll.test.ts",
-      "templates/content/app/hooks/use-documents.test.tsx",
-      "templates/design/e2e/imported-html-export.spec.ts",
-      "scripts/qa-deploy-paths-cloud.test.ts",
-    ]) {
-      assert.equal(isTestFilePath(rel), true, rel);
-    }
-  });
-
-  it("skips source files and build output", () => {
-    for (const rel of [
-      "packages/core/src/db/client.ts",
-      "packages/core/src/testing/cpu-time.ts",
-      "packages/core/dist/db/client.spec.js",
-      "templates/content/node_modules/x/a.test.ts",
-    ]) {
-      assert.equal(isTestFilePath(rel), false, rel);
-    }
-  });
-});
-
+// oracle-change: the isTestFilePath cases moved with the predicate to scripts/lib/guard-source.test.ts
 describe("real-time waits", () => {
   it("flags loops that stop on a clock, not loops bounded by the test", () => {
     const source = [

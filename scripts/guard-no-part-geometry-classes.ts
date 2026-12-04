@@ -8,6 +8,7 @@ import {
   GUARD_EXIT_COULD_NOT_RUN,
   requireAddedLines,
 } from "./lib/changed-lines.mjs";
+import { MIN_OPT_OUT_REASON_LENGTH } from "./lib/guard-source.ts";
 
 const GUARD_NAME = "guard:no-part-geometry-classes";
 const rootDir = path.resolve(import.meta.dirname, "..");
@@ -47,7 +48,6 @@ const OWNED_BY_DESIGN_SYSTEM =
 const SKIPPED_PATH =
   /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.generated)\//;
 const PRAGMA = /guard:allow-part-geometry\s+(.*?)\s*(?:\*\/\s*\}?)?$/;
-const MIN_REASON_LENGTH = 10;
 
 const TEXT_SIZES = "xs|sm|base|lg|xl|[2-9]xl";
 const FORBIDDEN: readonly RegExp[] = [
@@ -106,7 +106,7 @@ function isForbidden(token: string): boolean {
 function hasPragma(lines: string[], lineNumber: number): boolean {
   for (const candidate of [lineNumber, lineNumber - 1]) {
     const match = PRAGMA.exec(lines[candidate - 1] ?? "");
-    if (match && match[1].length >= MIN_REASON_LENGTH) return true;
+    if (match && match[1].length >= MIN_OPT_OUT_REASON_LENGTH) return true;
   }
   return false;
 }
