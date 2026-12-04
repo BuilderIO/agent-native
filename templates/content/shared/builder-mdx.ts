@@ -417,11 +417,21 @@ function canonicalBuilderBodyHashValue(value: unknown): unknown {
     if (isReference && key === "value") continue;
     if (isBuilderElement && key === "id") continue;
     if (isSymbolContent && key === "rev") continue;
-    if (child === null) continue;
-    const next = canonicalBuilderBodyHashValue(child);
+    const next = canonicalBuilderBodyHashValue(
+      isBuilderElement && key === "component"
+        ? withoutBuilderEditorComponentDefaults(child)
+        : child,
+    );
     if (next !== undefined) canonical[key] = next;
   }
   return canonical;
+}
+
+function withoutBuilderEditorComponentDefaults(component: unknown): unknown {
+  if (!isRecord(component) || component.isRSC !== null) return component;
+  return Object.fromEntries(
+    Object.entries(component).filter(([key]) => key !== "isRSC"),
+  );
 }
 
 export function builderBlocksHash(blocks: unknown[]) {

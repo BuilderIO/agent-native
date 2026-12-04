@@ -346,8 +346,8 @@ describe("Builder MDX conversion", () => {
     expect(builderBlocksHash(changedNestedText)).not.toBe(baseline);
   });
 
-  it("hashes a body Builder's editor saved, with its null defaults, the same as the body Content wrote", () => {
-    const textBlock = (id: string, text: string) => ({
+  it("hashes a body Builder's editor saved, with its empty isRSC fields, the same as the body Content wrote", () => {
+    const textBlock = (id: string, text: string | null) => ({
       "@type": "@builder.io/sdk:Element",
       "@version": 2,
       id,
@@ -370,7 +370,7 @@ describe("Builder MDX conversion", () => {
         },
       ],
     });
-    const written = [
+    const body = (lastText: string | null) => [
       textBlock(
         "builder-mdx-2g9ut30zyfx",
         "<p>First line of the paragraph.<br>Second line after Shift+Enter.</p>",
@@ -405,30 +405,59 @@ describe("Builder MDX conversion", () => {
         },
         responsiveStyles: { large: { marginTop: "20px" } },
       },
-      textBlock("builder-mdx-1smm3al78un", "<p>The last paragraph.</p>"),
+      textBlock("builder-mdx-1smm3al78un", lastText),
     ];
-    const editorSaved = JSON.parse(
-      JSON.stringify(written, (key, value: unknown) =>
-        key === "component" && value && typeof value === "object"
-          ? { ...value, isRSC: null }
-          : value,
-      ),
-    ) as typeof written;
+    const savedInEditor = (blocks: unknown[]) =>
+      JSON.parse(
+        JSON.stringify(blocks, (key, value: unknown) =>
+          key === "component" && value && typeof value === "object"
+            ? { ...value, isRSC: null }
+            : value,
+        ),
+      ) as unknown[];
+    const baseline = builderBlocksHash(body("<p>The last paragraph.</p>"));
+    const editorSaved = savedInEditor(body("<p>The last paragraph.</p>"));
+
     expect(JSON.stringify(editorSaved).match(/"isRSC":null/g)).toHaveLength(7);
-    const baseline = builderBlocksHash(written);
-
     expect(builderBlocksHash(editorSaved)).toBe(baseline);
+    const edited = body("<p>The last paragraph, edited in Builder.</p>");
+    expect(builderBlocksHash(savedInEditor(edited))).not.toBe(baseline);
+    expect(builderBlocksHash(savedInEditor(body(null)))).not.toBe(baseline);
+  });
 
-    const editedInBuilder = structuredClone(editorSaved);
-    editedInBuilder[2]!.component.options.text =
-      "<p>The last paragraph, edited in Builder.</p>";
-    expect(builderBlocksHash(editedInBuilder)).not.toBe(baseline);
+  it("still counts a null anywhere but on a Builder component's isRSC", () => {
+    const tableWithRow = (row: Record<string, unknown>) => [
+      {
+        "@type": "@builder.io/sdk:Element",
+        id: "table",
+        component: { name: "Table", options: { rows: [row] } },
+      },
+    ];
+    const authoredNull = tableWithRow({ Name: "A", Notes: null });
+    expect(builderBlocksHash(authoredNull)).not.toBe(
+      builderBlocksHash(tableWithRow({ Name: "A" })),
+    );
 
-    const clearedInBuilder = structuredClone(editorSaved) as unknown as Array<{
-      component: { options: { text: string | null } };
-    }>;
-    clearedInBuilder[2]!.component.options.text = null;
-    expect(builderBlocksHash(clearedInBuilder)).not.toBe(baseline);
+    const text = (
+      component: Record<string, unknown>,
+      block: Record<string, unknown> = {},
+    ) => [
+      {
+        "@type": "@builder.io/sdk:Element",
+        id: "text",
+        component: {
+          name: "Text",
+          options: { text: "<p>Hi</p>" },
+          ...component,
+        },
+        ...block,
+      },
+    ];
+    const plain = builderBlocksHash(text({}));
+    expect(builderBlocksHash(text({ isRSC: null }))).toBe(plain);
+    expect(builderBlocksHash(text({ isRSC: true }))).not.toBe(plain);
+    expect(builderBlocksHash(text({}, { isRSC: null }))).not.toBe(plain);
+    expect(builderBlocksHash([null, ...text({})])).not.toBe(plain);
   });
 
   it("ignores regenerated Builder element ids and symbol revisions", () => {

@@ -839,7 +839,7 @@ describe("database source helpers", () => {
     ).toBe(true);
   });
 
-  it("allows a bad v8 hash to migrate once while keeping v9 conflicts fail-closed", () => {
+  it("allows a bad v8 hash to migrate once while keeping v10 conflicts fail-closed", () => {
     expect(
       builderBodyHydrationIsCodecMigration(
         "2abdywxepbd:readable-native-images-fresh-raw-baseline-v8",

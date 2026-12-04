@@ -1941,7 +1941,7 @@ describe("Builder article autosave", () => {
     expect(status.autosave?.state).not.toBe("saved");
   });
 
-  it("saves over a body Builder's editor only re-saved with its null defaults", async () => {
+  it("saves over a body Builder's editor only re-saved with its empty isRSC fields", async () => {
     const { executeWrite, ids, live, run } = await createFromTitleThenType(
       "Typed after the title was saved.",
     );
