@@ -20,6 +20,7 @@ export default defineAction({
       .describe("Optional URL for the connected app."),
     databaseUrl: z.string().min(1).describe("Postgres database URL."),
   }),
+  mcpTool: false,
   run: async (args, ctx) => {
     const admin = await requireDbAdminContextFromRequest(ctx);
     return saveDbAdminConnection(admin, args);

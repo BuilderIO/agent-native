@@ -7,6 +7,7 @@ import {
   createContext,
   Fragment,
   useContext,
+  useId,
   useRef,
   useState,
   type ReactNode,
@@ -16,11 +17,16 @@ import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+
+import { useSidebarDrawer } from "./sidebar-drawer";
 
 export function sidebarRowTitleFadeClassName(actionCount: 1 | 2) {
   return actionCount === 1
@@ -31,7 +37,20 @@ export function sidebarRowTitleFadeClassName(actionCount: 1 | 2) {
 export const sidebarRowActionButtonClassName =
   "flex size-6 items-center justify-center rounded text-foreground hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
+export const sidebarDrawerRowActionButtonClassName =
+  "h-12 w-11 rounded-md text-muted-foreground";
+
+export const sidebarDrawerRowEndPaddingClassName = "pe-12";
+
 export function SidebarRowActions({ children }: { children: ReactNode }) {
+  const drawer = useSidebarDrawer();
+  if (drawer) {
+    return (
+      <div className="pointer-events-none absolute end-0 top-0 z-10 flex h-full items-center [&>*]:pointer-events-auto">
+        {children}
+      </div>
+    );
+  }
   return (
     <div className="pointer-events-none absolute end-0 top-1/2 z-10 flex -translate-y-1/2 items-center gap-0.5 px-0.5 opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 has-[[data-state=open]]:pointer-events-auto has-[[data-state=open]]:opacity-100">
       {children}
@@ -51,15 +70,19 @@ export function SidebarRowMenu({
   children: ReactNode;
 }) {
   const t = useT();
+  const drawer = useSidebarDrawer();
   return (
     <DropdownMenu onOpenChange={onOpenChange}>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className={sidebarRowActionButtonClassName}
+          className={cn(
+            sidebarRowActionButtonClassName,
+            drawer && sidebarDrawerRowActionButtonClassName,
+          )}
           aria-label={t("sidebar.moreActionsFor", { label })}
         >
-          <IconDots size={14} />
+          <IconDots size={drawer ? 18 : 14} />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -132,6 +155,8 @@ export function SidebarPageMenu({
   onMove,
   onRemoveFromRecent,
   onMoveToTrash,
+  onAddChildPage,
+  onAddChildDatabase,
 }: {
   documentId: string;
   title: string;
@@ -144,9 +169,12 @@ export function SidebarPageMenu({
   onMove?: () => void;
   onRemoveFromRecent?: () => void;
   onMoveToTrash?: () => void;
+  onAddChildPage?: (() => void) | undefined;
+  onAddChildDatabase?: (() => void) | undefined;
 }) {
   const t = useT();
   const pendingRenameRef = useRef(false);
+  const addChildLabelId = useId();
   const [open, setOpen] = useState(false);
 
   async function copyLink() {
@@ -160,6 +188,26 @@ export function SidebarPageMenu({
   }
 
   const groups: ReactNode[][] = [
+    onAddChildPage
+      ? [
+          <DropdownMenuGroup key="add-child" aria-labelledby={addChildLabelId}>
+            <DropdownMenuLabel
+              id={addChildLabelId}
+              className="text-xs font-medium text-muted-foreground"
+            >
+              {t("sidebar.addChild")}
+            </DropdownMenuLabel>
+            <DropdownMenuItem onSelect={onAddChildPage}>
+              {t("sidebar.page")}
+            </DropdownMenuItem>
+            {onAddChildDatabase ? (
+              <DropdownMenuItem onSelect={onAddChildDatabase}>
+                {t("sidebar.database")}
+              </DropdownMenuItem>
+            ) : null}
+          </DropdownMenuGroup>,
+        ]
+      : [],
     onTogglePin && pinned !== undefined
       ? [
           <SidebarPinMenuItem

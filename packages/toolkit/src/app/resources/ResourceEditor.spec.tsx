@@ -75,7 +75,6 @@ describe("ResourceEditor markdown editing", () => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     resourceI18nMocks.labels = {
       "agentResources.defaultModel": "Default model",
-      "agentResources.builderModelFallback": "Builder fallback",
       "agentResources.modelOptionsUnavailable": "Model options unavailable",
     };
     modelCatalogMocks.load.mockReset();
@@ -188,8 +187,7 @@ describe("ResourceEditor markdown editing", () => {
       Array.from(modelPicker.options).some(
         (option) =>
           option.value === "claude-haiku-4-5-20251001" &&
-          option.textContent ===
-            "Claude Haiku 4.5 → Claude Haiku 5.5 · Builder fallback",
+          option.textContent === "Claude Haiku 4.5 → Claude Haiku 5.5",
       ),
     ).toBe(true);
     expect(
@@ -199,9 +197,7 @@ describe("ResourceEditor markdown editing", () => {
     ).toBe(true);
   });
 
-  it("shows the saved model label outside its curated options", () => {
-    resourceI18nMocks.labels["agentResources.builderModelFallback"] =
-      "Modelo alternativo";
+  it("shows a saved Builder model outside its curated options as itself, since Builder runs it as-is", () => {
     act(() => {
       root.render(
         <ResourceEditor
@@ -224,7 +220,7 @@ describe("ResourceEditor markdown editing", () => {
       Array.from(modelPicker.options).find(
         (option) => option.value === "claude-fable-5",
       )?.textContent,
-    ).toBe("Claude Fable 5 → GPT-6 Luna · Modelo alternativo");
+    ).toBe("Claude Fable 5");
   });
 
   it("keeps an unchecked but runtime-supported model from showing a false fallback", () => {

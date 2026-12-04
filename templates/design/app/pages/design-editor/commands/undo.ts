@@ -1,7 +1,10 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { recorder } from "@agent-native/core/client/recorder";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
-import { type CodeLayerNode } from "@shared/code-layer";
+import {
+  releaseRetiredCodeLayerDocument,
+  type CodeLayerNode,
+} from "@shared/code-layer";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
@@ -1532,7 +1535,20 @@ export function runUndo({
     performDeleteFiles(createdFiles, {
       skipFileCreationRedoPrune: true,
       preserveHistory: true,
-      onMutationSettled: (deletedFiles, failedFiles) => {
+      onMutationSettled: (deletedFiles, failedFiles, snapshots = []) => {
+        const deletedFilenames = new Set(
+          deletedFiles.map((file) => file.filename),
+        );
+        const retiredSources = new Set(
+          [...deletedFiles, ...snapshots, ...entries]
+            .filter(
+              (file) =>
+                deletedFilenames.has(file.filename) && file.fileType === "html",
+            )
+            .map((file) => file.content),
+        );
+        for (const content of retiredSources)
+          releaseRetiredCodeLayerDocument(content);
         if (
           failedFiles.length > 0 ||
           deletedFiles.length !== createdFiles.length
@@ -1552,9 +1568,6 @@ export function runUndo({
               precedingBatchKeys.add(item.historyBatchId ?? item);
             }
           }
-          const deletedFilenames = new Set(
-            deletedFiles.map((file) => file.filename),
-          );
           const failedEntries = entries.filter(
             (item) => !deletedFilenames.has(item.filename),
           );

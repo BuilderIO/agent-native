@@ -68,6 +68,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Tempo esgotado",
   "agent.failureReason.response": "Sem resultado útil",
   "agent.closed": "encerrou",
+  "approvals.noApprovals": "Sem aprovações",
+  "approvals.noApprovalsDescription":
+    "Executar ações sem perguntar, no chat deste app e para agentes que você conecta de fora. Ações bloqueadas continuam perguntando, e agentes externos continuam passando pela página de revisão quando uma ação exige.",
+  "approvals.actionsTitle": "Ações que podem perguntar",
+  "approvals.actionsDescription":
+    "Escolha quais ações perguntam antes de rodar no chat deste app. Agentes que você conecta de fora, como o Claude Code, continuam perguntando, a menos que “Sem aprovações” esteja ativado.",
+  "approvals.ask": "Perguntar",
+  "approvals.dontAsk": "Não perguntar",
+  "approvals.someCalls": "Pergunta em algumas chamadas",
+  "approvals.locked": "Bloqueada",
+  "approvals.lockedReason":
+    "O app não deixa você desativar isso. Ele pergunta sempre que esta ação precisa de aprovação.",
+  "approvals.coveredByNoApprovals":
+    "Não pergunta enquanto “Sem aprovações” estiver ativado.",
+  "approvals.saveError": "Não foi possível salvar esta escolha. Tente de novo.",
+  "approvals.loadError": "Não foi possível carregar as ações.",
+  "approvals.retry": "Tentar de novo",
+  "approvals.empty": "Nenhuma ação deste app pede aprovação.",
+  "approvals.askLabel": "Perguntar antes de executar {{action}}",
   "approval.alwaysAllow": "Sempre permitir",
   "approval.alwaysAllowHint": "Aprovar e sempre permitir este comando exato",
   "approval.alwaysAllowAction": "Sempre permitir esta ação",
@@ -138,6 +157,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Ainda não apareceu um resumo. Você pode tentar novamente, mas o agente ainda pode estar trabalhando.",
   "onboarding.back": "Voltar",
+  "onboarding.authSocialSignInLabel": "Configurar o login social no host",
+  "onboarding.authSocialSignInDescription":
+    "Defina GOOGLE_SIGN_IN_CLIENT_ID e GOOGLE_SIGN_IN_CLIENT_SECRET, ou GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET, para o login com Google. Defina GITHUB_CLIENT_ID e GITHUB_CLIENT_SECRET para o login com GitHub.",
   "onboarding.chooseRole": "Escolha sua função",
   "onboarding.customizeRole": "Vamos personalizar isso para você.",
   "onboarding.roleQuestion": "O que melhor descreve sua função?",
@@ -3008,6 +3030,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Abrir menu de configurações",
   "settingsShell.page.apiKeys": "Chaves de API",
   "settingsShell.page.appGeneral": "Geral",
+  "settingsShell.page.approvals": "Aprovações",
   "settingsShell.page.apps": "Aplicativos",
   "settingsShell.page.audit": "Log de auditoria",
   "settingsShell.page.auth": "Autenticação",
@@ -3945,9 +3968,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "Usa o modelo padrão",
   "composer.modelDescription.claude-opus-5-5":
     "O modelo Claude mais capaz para trabalhos complexos",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "O modelo GPT mais capaz para raciocínio complexo",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "O modelo Gemini mais capaz para trabalhos complexos",
   "composer.modelDescription.claude-sonnet-5-5":
     "Velocidade e capacidade equilibradas para o dia a dia",
@@ -3957,7 +3980,7 @@ const messages: ToolkitAgentChatTranslation = {
     "O modelo Claude mais rápido para tarefas rápidas",
   "composer.modelDescription.gpt-6-luna":
     "Modelo GPT rápido e de menor custo para tarefas do dia a dia",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Modelo Gemini rápido para tarefas do dia a dia",
   "composer.modelDescription.gpt-5-4-mini":
     "Modelo GPT pequeno e de baixo custo",
@@ -4340,6 +4363,25 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt copiado — cole no Claude, ChatGPT, Codex ou no seu agente",
   "connectAgent.pillAriaLabel":
     "Copiar prompt para conectar este app ao seu agente",
+  "approvalsTab.askBeforeRowChanges":
+    "Perguntar antes que agentes alterem linhas",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Os agentes perguntam a você antes de alterar linhas de uma coleção.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“Sem aprovações” está ativado, então os agentes não perguntam.",
+  "notifications.title": "Notificações",
+  "notifications.markAllRead": "Marcar tudo como lido",
+  "notifications.empty": "Nenhuma notificação ainda.",
+  "notifications.browserPrompt":
+    "Receba um alerta do sistema para novas notificações.",
+  "notifications.enableBrowser": "Ativar",
+  "notifications.dismiss": "Dispensar notificação",
+  "notifications.unread_one": "{{count}} não lida",
+  "notifications.unread_many": "{{count}} não lidas",
+  "notifications.unread_other": "{{count}} não lidas",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Aviso",
+  "notifications.severity.critical": "Crítico",
 };
 
 export default messages;

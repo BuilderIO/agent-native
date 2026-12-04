@@ -1,5 +1,5 @@
 import { ActionContractError } from "@agent-native/core";
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
@@ -26,9 +26,16 @@ export default defineAction({
       .describe("Current document updatedAt observed before choosing restore"),
   }),
   changeResource: (input) => documentChangeResource(input.documentId),
+  mcpTool: "search",
   run: async (args, ctx) => {
-    if (!args.documentId) throw new Error("--documentId is required");
-    if (!args.versionId) throw new Error("--versionId is required");
+    if (!args.documentId)
+      fail("--documentId is required", {
+        errorCode: "action_invalid_parameters",
+      });
+    if (!args.versionId)
+      fail("--versionId is required", {
+        errorCode: "action_invalid_parameters",
+      });
     const documentId = args.documentId;
     const versionId = args.versionId;
     return restoreDocumentState({

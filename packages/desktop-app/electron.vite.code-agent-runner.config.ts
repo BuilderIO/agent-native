@@ -30,6 +30,7 @@ function copyRunnerRuntimePackages(): Plugin {
       );
       copyRunnerRuntimePackage("ajv", coreRequire);
       copyRunnerRuntimePackage("ajv-formats", coreRequire);
+      copyRunnerRuntimePackage("undici", coreRequire);
     },
   };
 }

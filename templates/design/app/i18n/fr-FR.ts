@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "Lire les styles calculés du calque",
+    description:
+      "Lit les propriétés CSS d’un calque à partir de son identifiant persistant. Omettez breakpointWidth pour utiliser l’écran principal ou indiquez un point de rupture chargé. Renvoie la taille de la zone visible et les états de focus et de survol.",
+  },
   responseGuard: {
     noDesignChangesSaved:
       "Aucune modification de design n'a été enregistrée lors de ce tour.",
@@ -277,7 +282,6 @@ export default {
       fill: "Remplir",
       stroke: "Contour",
       effects: "Effets",
-      responsive: "Responsive",
       codeConfidence: "Code",
       export: "Export",
     },
@@ -340,6 +344,8 @@ export default {
       removeGrid: "Supprimer la grille",
       showGrid: "Afficher la grille",
       hideGrid: "Masquer la grille",
+      gridColumnsAuto: "Automatique",
+      gridColumnMinWidth: "Largeur min.",
       reorderLayer: "Réorganiser le calque",
       linkSides: "Lier les côtés",
       unlinkSides: "Délier les côtés",
@@ -746,6 +752,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Impossible de charger la bibliothèque complète de polices.",
+      uploadFont: "Télécharger une police",
     },
     fontFamilies: {
       inherit: "Hériter",
@@ -1063,34 +1070,45 @@ export default {
     columnHead: {
       comments: "Commentaires",
       unreadComments: "Commentaires non lus",
+      shareAndPeople: "Partage et personnes",
       resizeLeftPanel: "Redimensionner le panneau gauche",
       resizeInspector: "Redimensionner l’inspecteur",
       whatsNew: "Nouveautés",
-    },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Modifier la largeur de base",
-      addBreakpoint: "Ajouter un point d'arrêt",
-      remove: "Supprimer le point d'arrêt",
-      options: "Options du point d'arrêt",
-      changeWidth: "Modifier la largeur",
-      customWidth: "Largeur personnalisée",
-      add: "Ajouter",
-      showAllBreakpoints: "Afficher tous les points d'arrêt",
-      desktop: "Bureau",
-      tablet: "Tablette",
-      phone: "Téléphone",
-      scope: {
-        label: "Portée de modification responsive",
-        cascadeSmaller: "Ce point et tailles inférieures",
-        only: "Ce point uniquement",
-        firstEditGuidance:
-          "Les modifications responsive affectent ce point et les tailles inférieures par défaut. Modifiez la portée à côté du contrôle.",
-      },
+      viewAllUpdates: "Voir toutes les mises à jour",
+      search: "Rechercher",
+      hideFilePanel: "Masquer le panneau des fichiers",
+      showFilePanel: "Afficher le panneau des fichiers",
+      switchPage: "Changer de page",
     },
     responsiveInteract: {
       device: "Appareil",
       deviceCustom: "Personnalisé · {{width}}×{{height}}",
+      deviceScreen: "Écran",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "Préréglage d'appareil",
+      deviceDesktop: "Bureau",
+      deviceTablet: "Tablette",
+      devicePhone: "Téléphone",
+      format: "Format",
+      formatResponsive: "Adaptatif",
+      formatFixed: "Fixe",
+      size: "Taille",
+      width: "Largeur",
+      widthShort: "W",
+      height: "Hauteur",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "Thème",
+      goTo: "Aller à",
+      goToPage: "Aller à une page",
+      selectToEdit: "Sélectionner pour modifier",
+      selectToEditHint: "Choisissez un élément de la page à modifier",
+      capture: "Capturer sur le canevas",
+      captureHint: "Copier une partie de la page sur le canevas pour concevoir",
+      captureWholePage: "Page entière",
+      captureVisible: "Ce qui est affiché à l'écran",
+      capturePick: "Choisir une partie",
       theme: "Thème de l'aperçu",
       themeLight: "Clair",
       themeDark: "Sombre",
@@ -1109,9 +1127,28 @@ export default {
       zoomToPreset: "Zoom à {{percent}} %",
       zoomFit: "Ajusté au canevas",
       zoomFitOption: "Ajuster",
-      exit: "Quitter l'aperçu adaptatif",
       noScreens: "Ce design n’a aucune page à prévisualiser.",
       unknownScreen: "Cette page ne fait pas partie de ce design.",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "Sélectionner et Capturer fonctionnent sur les écrans HTML. Cette page se charge depuis un autre site, que Design ne peut pas lire.",
+      noScreen: "Ouvrez un écran pour utiliser Sélectionner ou Capturer.",
+      notLoaded:
+        "La page n’a pas fini de se charger. Réessayez dans un instant.",
+      tooLarge:
+        "Cette page est trop volumineuse pour être capturée. Essayez What's on screen ou Pick a part.",
+      nothingPicked: "Sélectionnez d’abord une partie de la page.",
+      unreadable: "Impossible de lire la page pour la capturer.",
+      failed: "Impossible de capturer sur le canevas.",
+      captured: "Capturé sur le canevas sous le nom {{name}}",
+      capturedPageTop:
+        "Les {{max}} px du haut d’une page de {{height}} px ont été capturés sur le canevas sous le nom {{name}}",
+      pickPrompt: "Cliquez sur la partie de la page à capturer",
+      layersLoading:
+        "Les calques de cet écran sont encore en cours de chargement. Réessayez dans un instant.",
+      noLayer: "Cette partie de la page n’est pas un calque de cet écran.",
+      pickPath: "Chemin du calque sélectionné",
     },
     applyToSource: "Appliquer à la source",
     applyToSourcePath: "Appliquer à la source ({{path}})",
@@ -1401,7 +1438,46 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Demander à l’agent",
+      more: "Plus d’outils",
       options: "Options de {{tool}}",
+    },
+    toolHelp: {
+      move: "Sélectionner, déplacer et redimensionner des éléments",
+      hand: "Faites glisser pour vous déplacer sur le canevas",
+      scale: "Redimensionner les éléments avec tout ce qu’ils contiennent",
+      frame:
+        "Un cadre qui contient d’autres éléments, comme une section ou une carte",
+      screen:
+        "Une page entière de votre application, dimensionnée pour un appareil",
+      rect: "Faites glisser pour dessiner un rectangle",
+      ellipse: "Faites glisser pour dessiner un cercle ou un ovale",
+      line: "Faites glisser pour dessiner une ligne droite",
+      arrow: "Faites glisser pour dessiner une ligne avec une pointe de flèche",
+      polygon: "Faites glisser pour dessiner une forme à côtés droits",
+      star: "Faites glisser pour dessiner une étoile",
+      text: "Cliquez à l’endroit où le texte doit apparaître",
+      pen: "Dessinez votre propre forme point par point",
+      askAgent:
+        "Posez une question à l’agent ou donnez-lui du contexte depuis le canevas",
+      comment:
+        "Laissez une note sur un élément pour un collègue ou pour l’agent",
+      interact: "Utiliser l’application en cours d’exécution",
+      design: "Modifier sur le canevas",
+    },
+    askAgentBar: {
+      placeholder: "Demander à l’agent, ou sélectionner d’abord des calques",
+      placeholderSelection_one:
+        "Que doit faire l’agent avec {{count}} élément ?",
+      placeholderSelection_many: "Que doit faire l’agent avec ces {{count}} ?",
+      placeholderSelection_other: "Que doit faire l’agent avec ces {{count}} ?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "L’agent s’en occupe",
+      onItWithLayers: "L’agent s’en occupe · {{layers}}",
+      openChat: "Ouvrir le chat",
+      sendFailed:
+        "Impossible d’envoyer ceci à l’agent. Votre message est revenu dans la barre.",
     },
     keyboardShortcuts: {
       title: "Raccourcis clavier",
@@ -1556,6 +1632,7 @@ export default {
     currentScreen: "Page actuelle",
     viewSettingOverviewOnly: "Disponible dans la vue d’ensemble des pages",
     viewSettingPageOnly: "Disponible lorsqu’une page est ouverte",
+    layoutGrids: "Grilles de mise en page",
     screenOverview: "Vue d’ensemble des pages",
     devicePreview: "Aperçu de l’appareil",
     devices: {
@@ -1613,7 +1690,7 @@ export default {
     addTweakControls: "Ajouter des contrôles de réglage",
     closeTweaks: "Fermer les réglages",
     tweaksHelp:
-      "Les ajustements sont des surcharges visuelles propres aux points d’arrêt et aux états, superposées au design de base. Réinitialisez un contrôle pour revenir à la valeur héritée.",
+      "Les ajustements sont des surcharges visuelles propres aux états, superposées au design de base. Réinitialisez un contrôle pour revenir à la valeur héritée.",
     tweaksDocs: "En savoir plus.",
     noTweakControls: "Pas encore de contrôles de réglage.",
     extensions: "Extensions",
@@ -1834,7 +1911,13 @@ export default {
       pngSaveError: "Impossible d’enregistrer PNG",
       pngExportError: "Impossible d’exporter PNG",
       exportTooLarge:
-        "L’export est trop volumineux. Les requêtes sont limitées à 5 Mo ; réduisez les ressources intégrées ou les dimensions de rastérisation, puis réessayez.",
+        "L’export est trop volumineux. Gardez les images et polices intégrées sous 100 Mo au total, ou réduisez les dimensions de l’export, puis réessayez.",
+      exportFileTooLarge:
+        "Une image ou une police de cet export dépasse la limite de {{limit}} Mo par fichier. Utilisez un fichier plus petit, puis réessayez.",
+      exportStorageUnavailable:
+        "Cet export est trop volumineux pour être envoyé sans stockage de fichiers. Connectez un stockage de fichiers, ou réduisez les images et polices intégrées, puis réessayez.",
+      exportDownloadBlocked:
+        "Le PNG exporté n’a pas pu être téléchargé depuis le stockage de fichiers. Autorisez les requêtes GET cross-origin depuis cette application sur le bucket de stockage (CORS), puis réessayez.",
       exportResourcesUnavailable:
         "L’export n’a pas pu être rendu fidèlement, car une ou plusieurs images, polices ou feuilles de style sont indisponibles. Vérifiez ces ressources, puis réessayez.",
       exportTimedOut:
@@ -2052,8 +2135,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Ajouter le point de rupture {{label}} ({{width}}px) à toutes les pages",
     preparingLiveEditor: "Préparation de l'éditeur en direct…",
     duplicate: "Dupliquer",
     fork: "Créer une branche",
@@ -2443,6 +2524,10 @@ export default {
     starterPricingPrompt:
       "Une page de tarifs à trois offres avec un sélecteur mensuel/annuel, des listes de fonctionnalités et une offre recommandée mise en avant.",
     designPromptTitle: "Créons votre premier design",
+    designNextPromptTitle: "Que veux-tu concevoir ensuite ?",
+    designSomethingNewPromptTitle: "Créons quelque chose de nouveau",
+    designTodayPromptTitle: "Que créons-nous aujourd’hui ?",
+    designNextAppPromptTitle: "Donnons vie à ta prochaine application",
     recent: "Récents",
     browseAllTemplates: "Tout parcourir",
     connectBuilderIo: "Utiliser Builder.io",

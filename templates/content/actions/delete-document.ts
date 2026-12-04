@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import {
   ActionContractError,
   defineAction,
+  fail,
   isActionContractError,
   type ActionRunContext,
 } from "@agent-native/core/action";
@@ -51,7 +52,7 @@ import {
   assertLocalFolderAllowsPageEdit,
   assertLocalFolderAllowsPagesEdit,
   assertSourceAllowsPageEdit,
-  releaseRestoredPagesFromGitHubCollections,
+  releaseRestoredPagesFromSourceCollections,
 } from "./_document-source.js";
 import { lockDocumentRows, sortRowIds } from "./_row-lock-order.js";
 
@@ -900,6 +901,7 @@ export async function restoreDocumentSubtree(
   rootId: string,
   ownerEmail: string,
   lockedGroup?: LifecycleGroupLocks,
+  release: { keepLocalFolderPages?: boolean } = {},
 ): Promise<string[]> {
   const locks =
     lockedGroup ??
@@ -925,11 +927,12 @@ export async function restoreDocumentSubtree(
   const now = new Date().toISOString();
   // First, so the restore takes a GitHub collection's lock before it writes
   // any page, in the same order a sync does.
-  const releasedFrom = await releaseRestoredPagesFromGitHubCollections(
+  const releasedFrom = await releaseRestoredPagesFromSourceCollections(
     db,
     documentIds,
     ownerEmail,
     now,
+    release,
   );
   for (const batch of chunks(documentIds, DELETE_BATCH_SIZE)) {
     await db
@@ -1589,7 +1592,8 @@ export default defineAction({
       );
     const args = input as z.infer<typeof legacyTrashSchema>;
     const id = args.id;
-    if (!id) throw new Error("--id is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
 
     const db = getDb();
     if (args.databaseDocumentId) {

@@ -2665,6 +2665,7 @@ const jaJP = {
     internationalization: "国際化",
     localFileMode: "ローカルファイルモード",
     fileUploads: "ファイルアップロード",
+    stagedUploads: "段階的アップロード",
     deployment: "デプロイ",
     deploymentOverview: "概要",
     deploymentProviders: "ホスティングプロバイダー",

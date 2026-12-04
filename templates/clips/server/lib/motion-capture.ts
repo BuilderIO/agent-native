@@ -8,6 +8,7 @@ import {
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import {
   and,
+  asc,
   desc,
   eq,
   gt,
@@ -18,11 +19,13 @@ import {
   lte,
   ne,
   or,
+  sql,
 } from "drizzle-orm";
 
 import {
   CAPTURE_HOST_LEASE_MS,
   CAPTURE_STARTUP_BUDGET_MS,
+  MAX_CAPTURE_MARKERS,
   assertCaptureTransition,
   isCaptureTerminal,
   type CaptureOutcome,
@@ -31,6 +34,7 @@ import { getDb, schema } from "../db/index.js";
 
 const hosts = schema.captureHosts;
 const sessions = schema.captureSessions;
+const markers = schema.captureMarkers;
 const isoNow = () => new Date().toISOString();
 const CLOCK_SKEW_MS = 5_000;
 const earliestClipAt = (session: { createdAt: string }) =>
@@ -426,14 +430,14 @@ export function captureSessionMessage(status: {
     case "beginning":
       return `Capture ${id} is ${state} and not recording yet. Poll get-capture-session until state is "recording" before you act on the page.`;
     case "recording":
-      return `Capture ${id} is recording. Act on the page now, then call stop-capture.`;
+      return `Capture ${id} is recording. Act on the page now, marking moments with mark-capture as you go, then call stop-capture.`;
     case "stop-requested":
       return `Stop requested for capture ${id}. Poll get-capture-session until it ends: a take stopped before it was recording is discarded, and one stopped while recording is saved.`;
     case "finalizing":
       return `Capture ${id} stopped and its Clip is being saved. Poll get-capture-session until state is "complete" and mediaReady is true.`;
     case "complete":
       if (status.mediaReady)
-        return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is ready. ${REARM_NEXT}`;
+        return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is ready. Read its frames around a marker with get-recording-frames (timeline "source"). ${REARM_NEXT}`;
       return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is still processing (${status.mediaStatus ?? "status unknown"}). Poll get-capture-session until mediaReady is true.`;
     case "failed":
       return `Capture ${id} failed: ${asSentence(status.error ?? "no reason was given")} If the person's browser still shows a recording, ask them to stop it. ${REARM_NEXT}`;
@@ -456,6 +460,12 @@ export async function getCaptureSession(id: string) {
     host = reconciliation.host;
     session = await requireCaptureSession(id);
   }
+  const entries = await getDb()
+    .select()
+    .from(markers)
+    .where(eq(markers.sessionId, id))
+    .orderBy(asc(markers.requestedAt), asc(markers.id))
+    .limit(MAX_CAPTURE_MARKERS);
   let mediaStatus: string | null = null;
   let mediaProblem: string | null = null;
   if (session.recordingId) {
@@ -487,6 +497,9 @@ export async function getCaptureSession(id: string) {
     mediaStatus,
     mediaReady,
     mediaProblem,
+    markers: entries,
+    timingNote:
+      "Marker mediaTimeMs is the recorder receipt time. The request lies within [mediaTimeMs - uncertaintyMs, mediaTimeMs + uncertaintyMs]; this is intent/endpoint timing, never exact input-to-paint timing.",
     message: captureSessionMessage({
       ...session,
       mediaStatus,
@@ -494,6 +507,32 @@ export async function getCaptureSession(id: string) {
       mediaProblem,
     }),
   };
+}
+
+export async function findRecordingCaptureMarker(
+  recordingId: string,
+  ownerEmail: string,
+  markerId: string,
+) {
+  const rows = await getDb()
+    .select({
+      id: markers.id,
+      label: markers.label,
+      kind: markers.kind,
+      mediaTimeMs: markers.mediaTimeMs,
+      uncertaintyMs: markers.uncertaintyMs,
+    })
+    .from(markers)
+    .innerJoin(sessions, eq(markers.sessionId, sessions.id))
+    .where(
+      and(
+        eq(markers.id, markerId),
+        eq(sessions.recordingId, recordingId),
+        eq(sessions.ownerEmail, ownerEmail),
+      ),
+    )
+    .limit(1);
+  return rows.length > 0 ? rows[0] : undefined;
 }
 
 export async function stopCapture(id: string) {
@@ -518,6 +557,94 @@ export async function stopCapture(id: string) {
   return getCaptureSession(id);
 }
 
+export function captureMarkerMessage(marker: {
+  id: string;
+  label: string;
+  mediaTimeMs: number | null;
+  uncertaintyMs: number | null;
+}): string {
+  if (marker.mediaTimeMs === null)
+    return `Marker ${marker.id} ("${marker.label}") is saved. The recorder places it in the video shortly: read its mediaTimeMs from get-capture-session's markers before you rely on it.`;
+  return `Marker ${marker.id} ("${marker.label}") is at ${marker.mediaTimeMs} ms, give or take ${marker.uncertaintyMs ?? 0} ms.`;
+}
+
+export async function addCaptureMarker(args: {
+  sessionId: string;
+  requestId: string;
+  label: string;
+  kind: string;
+}) {
+  const ownerEmail = captureOwner();
+  return getDb().transaction(async (db) => {
+    const session = firstRow(
+      await db
+        .select()
+        .from(sessions)
+        .where(
+          and(
+            eq(sessions.id, args.sessionId),
+            eq(sessions.ownerEmail, ownerEmail),
+          ),
+        )
+        .limit(1)
+        .for("update"),
+    );
+    if (!session) throw new Error("Capture session not found.");
+
+    const id = hash(`${session.id}:${args.requestId}`);
+    const existing = firstRow(
+      await db.select().from(markers).where(eq(markers.id, id)).limit(1),
+    );
+    if (existing) {
+      if (existing.label !== args.label || existing.kind !== args.kind)
+        throw new Error(
+          "Marker request ID already used with different content.",
+        );
+      return existing;
+    }
+    if (session.state !== "recording")
+      throw new Error(
+        session.state === "queued" ||
+          session.state === "starting" ||
+          session.state === "beginning"
+          ? "Wait for recording READY before adding markers."
+          : `Markers can only be added while the capture is recording; this one is ${session.state}.`,
+      );
+    const count = firstRow(
+      await db
+        .select({ total: sql<number>`count(*)` })
+        .from(markers)
+        .where(eq(markers.sessionId, session.id)),
+    );
+    if (Number(count?.total ?? 0) >= MAX_CAPTURE_MARKERS)
+      throw new Error("Capture marker limit reached.");
+    const marker = firstRow(
+      await db
+        .insert(markers)
+        .values({
+          id,
+          sessionId: session.id,
+          label: args.label,
+          kind: args.kind,
+          requestedAt: isoNow(),
+        })
+        .onConflictDoNothing()
+        .returning(),
+    );
+    if (marker) return marker;
+    const concurrent = firstRow(
+      await db.select().from(markers).where(eq(markers.id, id)).limit(1),
+    );
+    if (
+      !concurrent ||
+      concurrent.label !== args.label ||
+      concurrent.kind !== args.kind
+    )
+      throw new Error("Concurrent marker request conflicted.");
+    return concurrent;
+  });
+}
+
 export async function pollCaptureHost(
   id: string,
   secret: string,
@@ -528,7 +655,11 @@ export async function pollCaptureHost(
     let host = await requireHost(id, secret);
     const reconciliation = await reconcileExpiredActiveHost(host);
     if (reconciliation.reconciled) {
-      return { session: reconciliation.session };
+      return {
+        session: reconciliation.session,
+        markers: [],
+        serverNowMs: Date.now(),
+      };
     }
     host = reconciliation.host;
     if (host.state !== "armed") {
@@ -554,7 +685,8 @@ export async function pollCaptureHost(
     const renewedHost = firstRow(renewed);
     if (!renewedHost) continue;
     host = renewedHost;
-    if (!host.activeSessionId) return { session: null };
+    if (!host.activeSessionId)
+      return { session: null, markers: [], serverNowMs: Date.now() };
     let session = await requireCaptureSession(host.activeSessionId);
     if (
       pending &&
@@ -577,7 +709,15 @@ export async function pollCaptureHost(
             .returning(),
         ) ?? session;
     }
-    return { session };
+    const pendingMarkers = await getDb()
+      .select()
+      .from(markers)
+      .where(
+        and(eq(markers.sessionId, session.id), isNull(markers.mediaTimeMs)),
+      )
+      .orderBy(asc(markers.requestedAt))
+      .limit(MAX_CAPTURE_MARKERS);
+    return { session, markers: pendingMarkers, serverNowMs: Date.now() };
   }
   throw new Error("Recorder host changed concurrently; poll again.");
 }
@@ -743,6 +883,36 @@ export async function reportCaptureHost(args: {
     );
   }
   return updated;
+}
+
+export async function acknowledgeCaptureMarker(args: {
+  hostId: string;
+  secret: string;
+  sessionId: string;
+  markerId: string;
+  mediaTimeMs: number;
+  uncertaintyMs: number;
+}) {
+  const host = await requireHost(args.hostId, args.secret);
+  const session = await requireCaptureSession(args.sessionId);
+  if (session.hostId !== host.id || host.activeSessionId !== session.id)
+    throw new Error("Recorder does not own marker session.");
+  const mediaTimeMs = Math.round(args.mediaTimeMs);
+  const uncertaintyMs = Math.ceil(
+    args.uncertaintyMs + Math.abs(mediaTimeMs - args.mediaTimeMs),
+  );
+  const result = await getDb()
+    .update(markers)
+    .set({ mediaTimeMs, uncertaintyMs })
+    .where(
+      and(
+        eq(markers.id, args.markerId),
+        eq(markers.sessionId, session.id),
+        isNull(markers.mediaTimeMs),
+      ),
+    )
+    .returning();
+  return { acknowledged: result.length === 1 };
 }
 
 export async function releaseCaptureHost(id: string, secret: string) {

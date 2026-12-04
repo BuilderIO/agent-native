@@ -4,10 +4,12 @@ import {
   executeExistingCodeAgentRun,
   executePendingCodeAgentApproval,
 } from "../../../core/src/cli/code-agent-executor.js";
+import { allowDesktopChildComputerMcpLoopback } from "../../../core/src/mcp-client/remote-url.js";
 import { dispatchCodeAgentRunnerCommand } from "./code-agent-runner-dispatch.js";
 import { runCodeAgentRunnerWithSignal } from "./code-agent-runner.js";
 
 async function run(): Promise<void> {
+  allowDesktopChildComputerMcpLoopback(true);
   await runCodeAgentRunnerWithSignal(process, async (signal) => {
     await dispatchCodeAgentRunnerCommand(
       process.argv.slice(2),

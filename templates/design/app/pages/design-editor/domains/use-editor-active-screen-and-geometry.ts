@@ -1,7 +1,6 @@
 import {
   useActionMutation,
   tryCallActionKeepalive,
-  readClientAppState,
 } from "@agent-native/core/client/hooks";
 import {
   isBoardFile,
@@ -13,7 +12,6 @@ import {
   DEFAULT_INTERACT_THEME_MODE,
   type InteractThemeMode,
 } from "@shared/preview-color-scheme";
-import { breakpointUpperBoundPx } from "@shared/responsive-classes";
 import {
   getResponsiveBreakpointHeightPx,
   MAX_SANE_FRAME_DIMENSION_PX,
@@ -23,6 +21,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import {
   useState,
   useEffect,
+  startTransition,
   useCallback,
   useRef,
   useMemo,
@@ -56,14 +55,9 @@ import {
 import { externalPreviewUrlForContent } from "@/pages/design-editor/preview-html";
 
 import { normalizedDesignFileType } from "../canvas-primitive-insert";
-import type { ResponsiveEditScope } from "../command-types";
 import { runApplyDesignEditorCommand } from "../commands/apply-design-editor-command";
 import { runConfirmMakeReal } from "../commands/confirm-make-real";
 import { runGeometryCommit } from "../commands/geometry-commit";
-import {
-  beginOptimisticBreakpointSetPatch,
-  optimisticRemoveBreakpointData,
-} from "../commands/optimistic-breakpoint-mutation";
 import { runPersistFrameGeometrySave } from "../commands/persist-frame-geometry-save";
 import { runQueueFrameGeometrySave } from "../commands/queue-frame-geometry-save";
 import { runWriteFrameGeometrySnapshot } from "../commands/write-frame-geometry-snapshot";
@@ -114,7 +108,10 @@ import {
 } from "../pending-edits";
 import {
   DEFAULT_INTERACT_DEVICE_PRESET,
+  DEFAULT_INTERACT_FORMAT,
   findInteractDevicePreset,
+  resolveInteractFixedSize,
+  type InteractFormat,
 } from "../responsive-interact";
 import { classifyDesignSaveFailure } from "../save-failure";
 import {
@@ -287,7 +284,6 @@ export function useEditorActiveScreenAndGeometry({
   const {
     t,
     id,
-    isSignedIn,
     queryClient,
     shellMode,
     widgetEmbed,
@@ -310,7 +306,6 @@ export function useEditorActiveScreenAndGeometry({
     invalidateRenderedElementInfo,
     setOverviewSelectedScreenIds,
     pendingOverviewScreenSelectionRef,
-    activeBreakpointWidthState,
     setActiveBreakpointWidthState,
     activeBreakpointWidthStateRef,
     activeFileIdForUndoRef,
@@ -342,13 +337,10 @@ export function useEditorActiveScreenAndGeometry({
     sourceMetadata,
     designDataReady,
     overviewDataReady,
-    activeBreakpointStateVersion,
     designAccessRole,
     canEditDesign,
     canEditDesignRef,
     updateDesignMutation,
-    removeBreakpointMutation,
-    activeBreakpointWriteQueueRef,
     migrateMutation,
   } = editorGenerationAndAccess;
   const {
@@ -401,6 +393,9 @@ export function useEditorActiveScreenAndGeometry({
     width: DEFAULT_INTERACT_DEVICE_PRESET.width,
     height: DEFAULT_INTERACT_DEVICE_PRESET.height,
   });
+  const [interactFormat, setInteractFormat] = useState<InteractFormat>(
+    DEFAULT_INTERACT_FORMAT,
+  );
   const [interactTheme, setInteractTheme] = useState<InteractThemeMode>(
     DEFAULT_INTERACT_THEME_MODE,
   );
@@ -416,10 +411,6 @@ export function useEditorActiveScreenAndGeometry({
     effectiveLiveEditRegistrationCapabilitiesByScreenId,
     setEffectiveLiveEditRegistrationCapabilitiesByScreenId,
   ] = useState<Record<string, string>>({});
-  const [responsiveEditScope, setResponsiveEditScope] =
-    useState<ResponsiveEditScope>("cascade-smaller");
-  const responsiveEditScopeRef = useRef<ResponsiveEditScope>("cascade-smaller");
-  const lastAppliedActiveBreakpointIdRef = useRef<string | null>(null);
   const applyGeometryHistoryContentChangesRef = useRef<
     (
       changes: readonly ContentHistoryChange[],
@@ -448,18 +439,6 @@ export function useEditorActiveScreenAndGeometry({
   const saveDesignDataAsync = useActionMutation("update-design", {
     skipActionQueryInvalidation: true,
   }).mutateAsync;
-  const persistActiveBreakpoint = useCallback(
-    (breakpointId: string, editScope: ResponsiveEditScope) => {
-      if (!id) return;
-      activeBreakpointWriteQueueRef.current?.enqueue({
-        designId: id,
-        breakpointId,
-        editScope,
-      });
-    },
-    [id],
-  );
-
   const [makeRealDialogOpen, setMakeRealDialogOpen] = useState(false);
 
   const [migrationResult, setMigrationResult] =
@@ -1390,7 +1369,7 @@ export function useEditorActiveScreenAndGeometry({
   );
 
   const handleBreakpointBarSelect = useCallback(
-    (widthPx: number | undefined, selectedBreakpointId?: string) => {
+    (widthPx: number | undefined) => {
       // Selection and bridge events from a breakpoint iframe can be followed
       // by a style commit in the same browser task. Mirror synchronously so
       // that commit cannot observe the previous frame's scope while React is
@@ -1398,96 +1377,9 @@ export function useEditorActiveScreenAndGeometry({
       activeBreakpointWidthStateRef.current = widthPx;
       invalidateRenderedElementInfo();
       setActiveBreakpointWidthState(widthPx);
-      if (!id) return;
-      const bp = designBreakpoints.find((b) => b.widthPx === widthPx);
-      const breakpointId =
-        selectedBreakpointId ?? (widthPx !== undefined && bp ? bp.id : "auto");
-      lastAppliedActiveBreakpointIdRef.current = breakpointId;
-      persistActiveBreakpoint(breakpointId, responsiveEditScopeRef.current);
     },
-    [
-      id,
-      designBreakpoints,
-      invalidateRenderedElementInfo,
-      persistActiveBreakpoint,
-    ],
+    [invalidateRenderedElementInfo],
   );
-  const handleResponsiveEditScopeChange = useCallback(
-    (scope: ResponsiveEditScope) => {
-      responsiveEditScopeRef.current = scope;
-      setResponsiveEditScope(scope);
-      if (!id) return;
-      const activeWidth = activeBreakpointWidthStateRef.current;
-      const breakpointId =
-        activeWidth === undefined
-          ? "auto"
-          : (designBreakpoints.find((bp) => bp.widthPx === activeWidth)?.id ??
-            "auto");
-      persistActiveBreakpoint(breakpointId, scope);
-    },
-    [designBreakpoints, id, persistActiveBreakpoint],
-  );
-
-  // Item 9 — agent→UI breakpoint sync. `set-active-breakpoint` (the action
-  // the agent calls) persists `design-active-breakpoint:<designId>` to
-  // application state so the agent and UI agree on the active edit scope;
-  // this effect is the UI half that was previously missing — the BreakpointBar
-  // chip/viewport-width only ever changed from the UI's own chip clicks.
-  // React to the targeted active-breakpoint app-state counter, read the key,
-  // and apply it -
-  // except this key is a durable "current scope" value (not a one-shot
-  // command), so unlike that effect this one does NOT null the key out after
-  // reading; it just dedupes against the last-applied breakpointId so the
-  // UI's own echoed write doesn't re-run every local setter on every chip
-  // click (see lastAppliedActiveBreakpointIdRef's doc comment above, and
-  // handleBreakpointBarSelect/handleBreakpointBarRemove/
-  // handleOverviewActiveBreakpointChange below, which seed the ref
-  // immediately on a local write so the resulting poll tick is a no-op
-  // instead of a redundant re-apply).
-  const designBreakpointsRef = useRef(designBreakpoints);
-  designBreakpointsRef.current = designBreakpoints;
-
-  useEffect(() => {
-    if (!id || !isSignedIn) return;
-    let cancelled = false;
-    void (async () => {
-      if (activeBreakpointWriteQueueRef.current?.hasPending()) return;
-      const value = await readClientAppState<{
-        designId?: string;
-        activeBreakpointId?: string;
-        responsiveEditScope?: ResponsiveEditScope;
-        // coercion-ok: missing persisted breakpoint state means use defaults.
-      }>(`design-active-breakpoint:${id}`).catch(() => null);
-      if (
-        cancelled ||
-        activeBreakpointWriteQueueRef.current?.hasPending() ||
-        !value ||
-        value.designId !== id
-      ) {
-        return;
-      }
-      const nextBreakpointId = value.activeBreakpointId ?? "auto";
-      if (nextBreakpointId === lastAppliedActiveBreakpointIdRef.current) {
-        return;
-      }
-      lastAppliedActiveBreakpointIdRef.current = nextBreakpointId;
-      const nextScope =
-        value.responsiveEditScope === "only" ? "only" : "cascade-smaller";
-      responsiveEditScopeRef.current = nextScope;
-      setResponsiveEditScope(nextScope);
-      const nextWidthPx =
-        nextBreakpointId !== "auto"
-          ? designBreakpointsRef.current.find(
-              (bp) => bp.id === nextBreakpointId,
-            )?.widthPx
-          : undefined;
-      setActiveBreakpointWidthState(nextWidthPx);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [activeBreakpointStateVersion, id, isSignedIn]);
-
   const activeScreenBaseWidthPx = useMemo<number | null>(() => {
     if (!activeFile?.id) return null;
     const metadataByFileId = getDesignDataRecord(
@@ -1500,14 +1392,6 @@ export function useEditorActiveScreenAndGeometry({
       : null;
   }, [activeFile?.id, designDataJson]);
 
-  const activeBreakpointUpperBoundPx = useMemo<number | null>(() => {
-    if (activeBreakpointWidthState == null) return null;
-    return breakpointUpperBoundPx(
-      designBreakpoints.map((bp) => bp.widthPx),
-      activeBreakpointWidthState,
-      activeScreenBaseWidthPx,
-    );
-  }, [activeBreakpointWidthState, designBreakpoints, activeScreenBaseWidthPx]);
   const activeOverviewScreenId =
     activeFile?.id ?? activeFileId ?? overviewScreens[0]?.id ?? null;
   const activeOverviewScreen = useMemo(
@@ -1803,11 +1687,11 @@ export function useEditorActiveScreenAndGeometry({
 
   const handleZoomIn = useCallback(() => {
     trace("tool", "zoom-in", {});
-    setZoom((z) => getNextZoomStepUp(z));
+    startTransition(() => setZoom((z) => getNextZoomStepUp(z)));
   }, [setZoom]);
 
   const handleZoomOut = useCallback(() => {
-    setZoom((z) => getNextZoomStepDown(z));
+    startTransition(() => setZoom((z) => getNextZoomStepDown(z)));
   }, [setZoom]);
   const handleInteractDeviceChange = useCallback((name: string) => {
     setInteractDeviceName(name);
@@ -1816,6 +1700,14 @@ export function useEditorActiveScreenAndGeometry({
       setInteractDeviceSize({ width: preset.width, height: preset.height });
     }
   }, []);
+  const handleInteractFixedSizeChange = useCallback(
+    (size: { width?: number; height?: number }) => {
+      const next = resolveInteractFixedSize(interactDeviceSize, size);
+      setInteractDeviceName(next.name);
+      setInteractDeviceSize({ width: next.width, height: next.height });
+    },
+    [interactDeviceSize],
+  );
 
   const handleCycleFile = useCallback(
     (backwards: boolean) => {
@@ -1848,64 +1740,6 @@ export function useEditorActiveScreenAndGeometry({
     },
     [activeFile, exportCanvasFrameGeometryById, overviewScreens],
   );
-  const handleBreakpointBarRemove = useCallback(
-    (breakpointId: string) => {
-      if (!id) return;
-      const removed = designBreakpoints.find((b) => b.id === breakpointId);
-      const clearedActive =
-        removed != null && removed.widthPx === activeBreakpointWidthState;
-      const priorWidthPx = activeBreakpointWidthState;
-      const priorEditScope = responsiveEditScopeRef.current;
-      if (clearedActive) {
-        setActiveBreakpointWidthState(undefined);
-        lastAppliedActiveBreakpointIdRef.current = "auto";
-        persistActiveBreakpoint("auto", priorEditScope);
-      }
-      const { rollback } = beginOptimisticBreakpointSetPatch({
-        designId: id,
-        queryClient,
-        designDataJsonRef,
-        nextData: optimisticRemoveBreakpointData(
-          designDataJsonRef.current,
-          breakpointId,
-        ),
-      });
-      void removeBreakpointMutation
-        .mutateAsync({ designId: id, breakpointId })
-        .catch((error) => {
-          rollback();
-          if (clearedActive && removed && priorWidthPx !== undefined) {
-            setActiveBreakpointWidthState(priorWidthPx);
-            lastAppliedActiveBreakpointIdRef.current = removed.id;
-            persistActiveBreakpoint(removed.id, priorEditScope);
-          }
-          toast.error(t("common.genericError"), {
-            description:
-              error instanceof Error
-                ? error.message
-                : t("designEditor.breakpointBar.remove"),
-          });
-        });
-    },
-    [
-      id,
-      designBreakpoints,
-      activeBreakpointWidthState,
-      removeBreakpointMutation,
-      persistActiveBreakpoint,
-      queryClient,
-      t,
-    ],
-  );
-  const handleOverviewRemoveBreakpoint = useCallback(
-    (_screenId: string, widthPx: number) => {
-      const bp = designBreakpoints.find((b) => b.widthPx === widthPx);
-      if (!bp) return;
-      handleBreakpointBarRemove(bp.id);
-    },
-    [designBreakpoints, handleBreakpointBarRemove],
-  );
-
   return {
     screenZoom,
     setScreenZoom,
@@ -1920,17 +1754,15 @@ export function useEditorActiveScreenAndGeometry({
     setInteractDeviceName,
     interactDeviceSize,
     setInteractDeviceSize,
+    interactFormat,
+    setInteractFormat,
     interactTheme,
     setInteractTheme,
     effectivePreviewTokensByScreenId,
     effectiveLiveEditCapabilitiesByScreenId,
     effectiveLiveEditRegistrationCapabilitiesByScreenId,
-    responsiveEditScope,
-    responsiveEditScopeRef,
-    lastAppliedActiveBreakpointIdRef,
     applyGeometryHistoryContentChangesRef,
     localhostWriteConsent,
-    persistActiveBreakpoint,
     makeRealDialogOpen,
     setMakeRealDialogOpen,
     migrationResult,
@@ -1953,9 +1785,7 @@ export function useEditorActiveScreenAndGeometry({
     activeRuntimeLayerReadinessScreenIdRef,
     designBreakpoints,
     handleBreakpointBarSelect,
-    handleResponsiveEditScopeChange,
     activeScreenBaseWidthPx,
-    activeBreakpointUpperBoundPx,
     activeOverviewScreenId,
     activeOverviewScreen,
     handleEffectivePreviewTokenChange,
@@ -1973,9 +1803,8 @@ export function useEditorActiveScreenAndGeometry({
     handleZoomIn,
     handleZoomOut,
     handleInteractDeviceChange,
+    handleInteractFixedSizeChange,
     handleCycleFile,
-    handleBreakpointBarRemove,
-    handleOverviewRemoveBreakpoint,
   };
 }
 

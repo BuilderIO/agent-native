@@ -21,6 +21,15 @@ export default defineAction({
       .describe(
         'Who your person is: their signed-in email, or "anonymous". When given and the form would show what someone else sent, nothing is returned and the read is refused with sender_changed.',
       ),
+    hostDocumentId: z
+      .string()
+      .trim()
+      .min(1)
+      .max(200)
+      .optional()
+      .describe(
+        "For a form placed on a page: that page's ID, so hostIsFormPage says whether it's the form's own page",
+      ),
   }),
   outputSchema: contentFormReadSchema,
   http: { method: "GET" },

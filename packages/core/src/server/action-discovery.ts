@@ -560,6 +560,10 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       () => import("../problem-report/actions/save-problem-report.js"),
     ],
     [
+      "archive-notification",
+      () => import("../notifications/actions/archive-notification.js"),
+    ],
+    [
       "read-problem-report",
       () => import("../problem-report/actions/read-problem-report.js"),
     ],
@@ -831,6 +835,14 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
     [
       "context-restore",
       () => import("../agent/context-xray/actions/context-restore.js"),
+    ],
+    [
+      "context-leave-out-list",
+      () => import("../agent/context-xray/actions/context-leave-out-list.js"),
+    ],
+    [
+      "context-leave-out-set",
+      () => import("../agent/context-xray/actions/context-leave-out-set.js"),
     ],
     [
       "context-report",

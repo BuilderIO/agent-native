@@ -16,6 +16,15 @@ describe("navigationStateForLocation", () => {
       view: "editor",
       documentId: "doc-1",
       fieldId: "notes",
+      databaseId: "db-1",
+    });
+  });
+
+  it("tells the agent which collection a page in two was opened from", () => {
+    expect(stateFor("/page/doc-1?databaseId=db-2")).toEqual({
+      view: "editor",
+      documentId: "doc-1",
+      databaseId: "db-2",
     });
   });
 
@@ -24,6 +33,10 @@ describe("navigationStateForLocation", () => {
       view: "editor",
       documentId: "doc-1",
     });
+  });
+
+  it("names a working-copy page without its folder or file", () => {
+    expect(stateFor("/working-copy")).toEqual({ view: "working-copy" });
   });
 
   it("keeps the other views as they were", () => {

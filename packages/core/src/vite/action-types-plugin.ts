@@ -268,6 +268,16 @@ const CORE_SHARING_ACTIONS: Array<{ name: string; specifier: string }> = [
     specifier: "@agent-native/core/agent/context-xray/actions/context-restore",
   },
   {
+    name: "context-leave-out-list",
+    specifier:
+      "@agent-native/core/agent/context-xray/actions/context-leave-out-list",
+  },
+  {
+    name: "context-leave-out-set",
+    specifier:
+      "@agent-native/core/agent/context-xray/actions/context-leave-out-set",
+  },
+  {
     name: "context-report",
     specifier: "@agent-native/core/agent/context-xray/actions/context-report",
   },

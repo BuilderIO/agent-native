@@ -137,6 +137,8 @@ export function registerActiveScrubInput(cancel: () => void) {
   return () => activeScrubCancelCallbacks.delete(cancel);
 }
 
+const PENDING_COMMIT_TTL_MS = 800;
+
 export function resolvePendingScrubCommit(
   pending: PendingScrubCommit | null,
   incomingValue: number,
@@ -216,11 +218,37 @@ export function VisualScrubInput({
   const unregisterActiveScrubRef = useRef<(() => void) | null>(null);
   const cancelActiveScrubRef = useRef<() => void>(() => {});
   const options = { unit, displayUnit, min, max, precision };
+  const pendingExpiryRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const settleRef = useRef(() => {});
+  settleRef.current = () => {
+    if (!pendingCommitRef.current) return;
+    pendingCommitRef.current = null;
+    if (inputRef.current === document.activeElement) return;
+    const formatted = mixed
+      ? resolvedMixedLabel
+      : (textValue ??
+        formatScrubValue(value, {
+          ...(unit !== undefined ? { unit } : {}),
+          ...(displayUnit !== undefined ? { displayUnit } : {}),
+          ...(precision !== undefined ? { precision } : {}),
+        }));
+    rawDraftChangedRef.current = false;
+    draftRef.current = formatted;
+    setDraft(formatted);
+  };
+  const expirePendingCommit = () => {
+    if (pendingExpiryRef.current) clearTimeout(pendingExpiryRef.current);
+    pendingExpiryRef.current = setTimeout(
+      () => settleRef.current(),
+      PENDING_COMMIT_TTL_MS,
+    );
+  };
 
   useEffect(
     () => () => {
       unregisterActiveScrubRef.current?.();
       unregisterActiveScrubRef.current = null;
+      if (pendingExpiryRef.current) clearTimeout(pendingExpiryRef.current);
     },
     [],
   );
@@ -298,6 +326,7 @@ export function VisualScrubInput({
         value: normalized,
         baseline: normalizeScrubNumber(value, options),
       };
+      expirePendingCommit();
       if (onTextCommit) {
         pendingTextCommitRef.current = {
           value: formatScrubValue(normalized, options),
@@ -390,6 +419,7 @@ export function VisualScrubInput({
         value: parsed.value,
         baseline: normalizeScrubNumber(value, options),
       };
+      expirePendingCommit();
       onChange(parsed.value, {
         source: "commit",
         expression: currentDraft,
@@ -557,6 +587,7 @@ export function VisualScrubInput({
         value: lastScrubValueRef.current,
         baseline: normalizeScrubNumber(value, options),
       };
+      expirePendingCommit();
       if (onTextCommit) {
         const displayValue = formatScrubValue(
           lastScrubValueRef.current,

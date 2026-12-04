@@ -35,6 +35,48 @@ hold the new text, the page keeps its own text and shows a banner offering the
 file's version instead. A title renamed in Content while the change waits is
 kept and saved over the new body.
 
+When the file behind a `truthPolicy: "source_primary"` folder's page is
+deleted or moved out of the folder, the sync moves the page to Trash with
+`trashOrigin: "local-folder"`, which takes it out of Files and search. Only
+that page moves: when pages that stay sit under it (sub-pages made in Content,
+or pages whose files are still there), it becomes an ordinary page outside the
+folder instead. A file the read lists but can't import, such as one with
+invalid frontmatter or one over 2 MiB that the reader reports in
+`skippedPaths`, keeps its page as it was, and a read that lists no files
+changes no page. The page comes back from Trash when a file with its
+frontmatter `id`, or one at its old path, returns to the folder whose sync
+moved it there; a file naming it in another folder is reported as skipped and
+leaves it in Trash. An editor that saves by deleting and recreating a file can
+catch a sync in between, which moves the page to Trash until the next sync
+brings it back. Restoring it from Trash makes it an ordinary page outside the
+folder and never recreates the file.
+
+## Temporary working copies
+
+A Git worktree an agent opens in Agent-Native Desktop with
+`content_open_local_working_copy` is a temporary working copy. It stays on
+the computer that opened it: its Files tree and pages come from Desktop's
+content-files bridge inside the Desktop window and never reach SQL, so other
+devices and browsers don't show it and it can't be shared. Its pages open on
+`/working-copy`; which copy and page are open stays in the window, never in a
+URL, navigation state, analytics or session replay. It appears only in the
+working-copy switcher above its repository's main-folder Files tree, and the
+copy's own tree replaces that tree only while one of its pages is open. A page
+edit writes the file through the bridge with the revision the page read;
+comments, sharing, history and collaboration don't apply, references to other
+files resolve within the copy, and images and media can't be added. "Ask
+agent" on a block still sends that block's text to the agent.
+`connect-local-folder-source` and `sync-local-folder-source` refuse a
+temporary working copy. When its folder disappears or its grant is revoked,
+Content drops its pages, says "Working copy no longer available", and returns
+to the main folder; a bridge that only refuses for a moment, such as while
+another app is in front, keeps the copy and any unsaved edit. Choosing a
+working copy's folder with Choose Folder makes it an ordinary persistent
+folder. Pages an earlier release
+synced for a temporary working copy move to Trash (`trashOrigin:
+"local-folder"`) and are reported as `retired` the next time the main folder
+syncs; no file on disk changes.
+
 ## Manifest/CLI bridge
 
 `agent-native content local-files <target>` remains as a compatibility

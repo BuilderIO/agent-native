@@ -110,6 +110,17 @@
         "letterSpacing": "{font.letter-spacing.1}"
       }
     },
+    "label-strong": {
+      "$type": "typography",
+      "$description": "A section or popover header in an inspector or panel.",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.1}",
+        "fontWeight": "{font.weight.strong}",
+        "lineHeight": "{font.line-height.1}",
+        "letterSpacing": "{font.letter-spacing.1}"
+      }
+    },
     "label-small": {
       "$type": "typography",
       "$description": "Badges, counters and other compact labels.",

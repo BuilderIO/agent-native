@@ -13,6 +13,7 @@ import {
 } from "@agent-native/toolkit/app/filters";
 import type { DocumentProperty, DocumentPropertyType } from "@shared/api";
 import {
+  CONTENT_DATABASE_FILTER_ME,
   contentDatabaseFilterDateRangeValues,
   contentDatabaseFilterOperatorsForType,
   contentDatabaseFilterTree,
@@ -43,12 +44,12 @@ const KIT_FIELD_TYPES: Partial<Record<DocumentPropertyType, FilterFieldType>> =
     date: "date",
     created_time: "date",
     last_edited_time: "date",
+    form_response: "choice",
   };
 
 export interface ContentFilterChoice {
   id: string;
   name: string;
-  filterValue?: string | undefined;
 }
 
 export interface ContentFilterFieldOptions {
@@ -102,10 +103,9 @@ function kitOptions(choices: readonly ContentFilterChoice[]): FilterOption[] {
   const seen = new Set<string>();
   const options: FilterOption[] = [];
   for (const choice of choices) {
-    const id = choice.filterValue ?? choice.id;
-    if (seen.has(id)) continue;
-    seen.add(id);
-    options.push({ id, label: choice.name });
+    if (seen.has(choice.id)) continue;
+    seen.add(choice.id);
+    options.push({ id: choice.id, label: choice.name });
   }
   return options;
 }
@@ -122,7 +122,7 @@ function propertyTypeFor(
 }
 
 function picksOneOption(type: DocumentPropertyType) {
-  return type === "select" || type === "status";
+  return type === "select" || type === "status" || type === "form_response";
 }
 
 function picksManyOptions(type: DocumentPropertyType) {
@@ -182,7 +182,8 @@ function optionIds(
       options.find(
         (option) =>
           option.id.toLowerCase() === wanted ||
-          option.label.trim().toLowerCase() === wanted,
+          (option.id !== CONTENT_DATABASE_FILTER_ME &&
+            option.label.trim().toLowerCase() === wanted),
       )?.id ?? value
     );
   });

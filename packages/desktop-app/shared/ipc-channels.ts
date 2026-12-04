@@ -417,6 +417,7 @@ export interface DesktopContentFilesFolder {
   };
   path?: string;
   sourcePrefix?: string;
+  createdAt?: string;
   updatedAt?: string;
 }
 
@@ -486,12 +487,18 @@ export type DesktopContentFilesResult =
       sources?: Record<string, string>;
       revisions?: Record<string, string>;
       identities?: Record<string, string>;
+      skipped?: string[];
       controlResources?: Record<string, string>;
     }
   | {
       ok: false;
       error: string;
-      code?: "conflict" | "unavailable" | "invalid-request";
+      code?:
+        | "conflict"
+        | "unavailable"
+        | "invalid-request"
+        | "not-found"
+        | "denied";
       canceled?: boolean;
       folder?: DesktopContentFilesFolder;
       folders?: DesktopContentFilesFolder[];

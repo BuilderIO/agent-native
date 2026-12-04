@@ -20,7 +20,7 @@
     --_box: var(--control-height-3);
     --_font-size: var(--control-font-size-3);
     --_line-height: var(--control-line-height-3);
-    --_radius: var(--radius-3);
+    --_radius: var(--radius-2);
 
     display: inline-flex;
     align-items: center;

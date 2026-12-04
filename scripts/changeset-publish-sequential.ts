@@ -336,7 +336,7 @@ export function isAlreadyStaged(output: string): boolean {
 // would not let us CREATE the package. With OIDC trusted publishing this is
 // expected: a brand-new package's first version cannot be created over OIDC
 // and must be bootstrapped with a token (npm/cli#8544).
-function isMissingPackageOnPublish(output: string): boolean {
+function isNotFoundOnPublish(output: string): boolean {
   return (
     (output.includes("E404") || output.includes("404 Not Found")) &&
     (output.includes("PUT") ||
@@ -344,10 +344,55 @@ function isMissingPackageOnPublish(output: string): boolean {
   );
 }
 
-function makePublishError(message: string, isMissingPackage: boolean): Error {
+export type PublishNotFoundCause = "new-package" | "no-trusted-publisher";
+
+export function publishNotFoundCause(
+  output: string,
+  packageExists: boolean,
+): PublishNotFoundCause | null {
+  if (!isNotFoundOnPublish(output)) return null;
+  return packageExists ? "no-trusted-publisher" : "new-package";
+}
+
+const TRUSTED_PUBLISHER_SETTINGS =
+  "repo BuilderIO/agent-native, workflow auto-publish.yml, environment npm-publish";
+
+export function publishNotFoundHint(
+  packageName: string,
+  packageDir: string,
+  cause: PublishNotFoundCause,
+): string {
+  if (cause === "no-trusted-publisher") {
+    return (
+      `${packageName} is already on npm, so this 404 does not mean the ` +
+      `package is missing. npm refuses an OIDC publish with a 404 when the ` +
+      `package has no Trusted Publisher matching this workflow. A maintainer ` +
+      `of ${packageName} on npmjs.com should add one under the package's ` +
+      `Settings > Trusted Publisher, with the same values as the other ` +
+      `@agent-native packages (${TRUSTED_PUBLISHER_SETTINGS}). The next run ` +
+      `then publishes it, and the packages skipped because they depend on it.`
+    );
+  }
+  return (
+    `${packageName} does not exist on npm yet, and OIDC trusted publishing ` +
+    `cannot create a brand-new package (npm/cli#8544). Configure ` +
+    `AGENT_NATIVE_NPM_BOOTSTRAP_TOKEN, NODE_AUTH_TOKEN, or NPM_TOKEN ` +
+    `for a one-time token publish, or bootstrap it manually ` +
+    `(\`cd ${packageDir} && npm publish --access public --no-provenance\`). ` +
+    `Then add a Trusted Publisher for it on npmjs.com matching the ` +
+    `other @agent-native packages (${TRUSTED_PUBLISHER_SETTINGS}). After ` +
+    `that, OIDC publishes every future version automatically.`
+  );
+}
+
+function makePublishError(
+  message: string,
+  notFoundCause: PublishNotFoundCause | null,
+): Error {
   const error = new Error(message);
-  (error as Error & { isMissingPackage?: boolean }).isMissingPackage =
-    isMissingPackage;
+  (
+    error as Error & { notFoundCause?: PublishNotFoundCause | null }
+  ).notFoundCause = notFoundCause;
   return error;
 }
 
@@ -553,7 +598,7 @@ async function publishPackage(pkg: PublishPackage): Promise<boolean> {
   if (!packageExists && !bootstrapToken) {
     throw makePublishError(
       `${pkg.name} does not exist on npm yet, and no first-publish token is configured. Set AGENT_NATIVE_NPM_BOOTSTRAP_TOKEN, NODE_AUTH_TOKEN, or NPM_TOKEN for the one-time package creation publish.`,
-      true,
+      "new-package",
     );
   }
 
@@ -635,7 +680,7 @@ async function publishPackage(pkg: PublishPackage): Promise<boolean> {
 
   throw makePublishError(
     `Failed to publish ${pkg.name}@${pkg.version} with exit code ${result.code}`,
-    isMissingPackageOnPublish(output),
+    publishNotFoundCause(output, packageExists),
   );
 }
 
@@ -710,17 +755,16 @@ async function main() {
       failedPackageNames.add(pkg.name);
       console.error(`::error::Failed to publish ${tagName(pkg)}`);
       console.error(formatError(error));
-      if ((error as { isMissingPackage?: boolean }).isMissingPackage) {
+      const notFoundCause = (
+        error as { notFoundCause?: PublishNotFoundCause | null }
+      ).notFoundCause;
+      if (notFoundCause) {
         console.error(
-          `${pkg.name} does not exist on npm yet, and OIDC trusted publishing ` +
-            `cannot create a brand-new package (npm/cli#8544). Configure ` +
-            `AGENT_NATIVE_NPM_BOOTSTRAP_TOKEN, NODE_AUTH_TOKEN, or NPM_TOKEN ` +
-            `for a one-time token publish, or bootstrap it manually ` +
-            `(\`cd ${path.relative(rootDir, pkg.dir)} && npm publish --access public --no-provenance\`). ` +
-            `Then add a Trusted Publisher for it on npmjs.com matching the ` +
-            `other @agent-native packages (repo BuilderIO/agent-native, workflow ` +
-            `auto-publish.yml, environment npm-publish). After that, OIDC ` +
-            `publishes every future version automatically.`,
+          publishNotFoundHint(
+            pkg.name,
+            path.relative(rootDir, pkg.dir),
+            notFoundCause,
+          ),
         );
       }
     }

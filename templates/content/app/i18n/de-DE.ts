@@ -2,6 +2,22 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Unterelemente",
+  subItemsParentColumnName: "Übergeordnet",
+  addSubItem: "Unterelement hinzufügen",
+  newSubItemTitle: "Titel des neuen Unterelements",
+  openSubItemsOf: "Unterelemente von {{title}} einblenden",
+  closeSubItemsOf: "Unterelemente von {{title}} ausblenden",
+  subItemsContextRow: "Angezeigt, weil ein Unterelement passt",
+  failedToAddSubItem: "Unterelement konnte nicht hinzugefügt werden",
+  subItemAddedAtTopLevel:
+    "Die Zeile wurde hinzugefügt, aber nicht als Unterelement",
+  subItemLoop:
+    "Eine Zeile kann nicht unter sich selbst oder unter einem ihrer eigenen Unterelemente angeordnet werden.",
+  subItemOneParent: "Eine Zeile kann nur eine übergeordnete Zeile haben.",
+  failedToTurnOnSubItems: "Unterelemente konnten nicht aktiviert werden",
+  searchForAParent: "Übergeordnete Zeile suchen",
+  removeParent: "Übergeordnete Zeile entfernen",
   fitToWidth: "An Breite anpassen",
   githubLinkTitle: "GitHub-Ordner verknüpfen",
   githubNewCollectionTitle: "Neue Sammlung aus einem GitHub-Ordner",
@@ -422,6 +438,8 @@ const database = {
   checksOnly: "Nur Prüfungen",
   pushed: "Übertragen",
   ready: "Bereit",
+  openFullScreen: "Im Vollbild öffnen",
+  closeFullScreen: "Vollbild schließen",
   openAsFullPage: "Als vollständige Seite öffnen",
   pick: "und auswählen",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -757,6 +775,15 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Lokale Arbeitskopien",
+  workingCopyAdded: "Hinzugefügt {{time}}",
+  workingCopyUnavailable: "Arbeitskopie nicht mehr verfügbar",
+  workingCopyMediaUnavailable:
+    "Bilder und Medien können einer Seite einer Arbeitskopie nicht hinzugefügt werden.",
+  workingCopyLocalMediaHidden:
+    "Lokale Medien werden in einer Arbeitskopie nicht angezeigt.",
+  workingCopyBlockHidden:
+    "Dieser Block wird in einer Arbeitskopie nicht angezeigt.",
   interruptedPicker:
     "Die Ordnerauswahl wurde beim letzten Mal nicht abgeschlossen und ist daher in diesem Browserprofil deaktiviert. Verwende Agent-Native Desktop, Chrome, Edge oder einen anderen Chromium-Browser.",
   unsupportedElectron:
@@ -822,6 +849,8 @@ const editor = {
   syncedPageSourceUnreadable:
     "Es konnte nicht geprüft werden, woher diese Seite stammt.",
   syncedPageCheckAgain: "Erneut versuchen",
+  localFileMissing:
+    "Datei nicht mehr verfügbar. Sie wurde auf dem Datenträger verschoben oder gelöscht, daher kann diese Seite nicht bearbeitet werden.",
   textColor: "Textfarbe",
   resizeColumns: "Spaltenbreite ändern",
   backgroundColor: "Hintergrundfarbe",
@@ -1286,6 +1315,13 @@ const editor = {
     collapsibleBlockDescription: "Zusammenklappbarer Block",
     database: "Sammlung",
     databaseDescription: "Inline-Sammlung auf dieser Seite",
+    linkedView: "Verknüpfte Ansicht einer Sammlung",
+    linkedViewDescription:
+      "Eine vorhandene Sammlung hier mit eigenen Tabs zeigen",
+    linkedViewSearch: "Sammlungen suchen…",
+    linkedViewLoading: "Sammlungen werden geladen…",
+    linkedViewLoadFailed: "Sammlungen konnten nicht geladen werden",
+    linkedViewEmpty: "Keine Sammlungen gefunden",
     collectionInline: "Sammlung — eingebettet",
     collectionInlineDescription: "Eine Sammlung in dieser Seite hinzufügen",
     collectionFullPage: "Sammlung — ganze Seite",
@@ -1404,6 +1440,8 @@ const editor = {
       "Jeder in Ihrer Organisation, der über den Link verfügt, kann ihn ansehen",
     pin: "Anheften",
     unpin: "Lösen",
+    fullWidth: "Volle Breite",
+    fullWidthUpdateFailed: "Die Seitenbreite konnte nicht geändert werden.",
     printDialogOpened: "Druckdialog geöffnet",
     printDialogOpenedDescription:
       "Wählen Sie Als PDF speichern, um den Export abzuschließen.",
@@ -1669,6 +1707,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Zuletzt besucht",
   customizeSidebar: "Seitenleiste anpassen",
+  sections: "Seitenleistenbereiche",
   noRecentVisits: "Keine letzten Besuche",
   noPinnedItems: "Keine angehefteten Elemente",
   showMore: "Mehr anzeigen",
@@ -1859,6 +1898,27 @@ const history = {
   historyGroupGitHub: "Aus GitHub synchronisiert",
   historyGroupOperation: "Vorgang",
   historyGroupRestore: "Wiederherstellung",
+  historyGroupNamed: "Benannte Version",
+  historyAllChanges: "Alle Änderungen",
+  historyCompareIdentical: "Diese Version entspricht der aktuellen Seite.",
+  historyCompareLabel: "Änderungen von dieser Version zur aktuellen Seite",
+  historyCompareLoadError: "Vergleich mit der aktuellen Seite fehlgeschlagen.",
+  historyCompareTitle: "Titel",
+  historyCompareWithCurrent: "Mit aktueller Version vergleichen",
+  historyNameCurrentVersion: "Aktuelle Version benennen",
+  historyNameVersion: "Diese Version benennen",
+  historyNamedVersions: "Benannte Versionen",
+  historyPreview: "Vorschau",
+  historyRemoveVersionName: "Namen entfernen",
+  historyRenameVersion: "Umbenennen",
+  historySaveVersionName: "Namen speichern",
+  historyVersionNameFailed: "Diese Version konnte nicht benannt werden.",
+  historyVersionNameLabel: "Versionsname",
+  historyVersionNameRemoved: "Name entfernt.",
+  historyVersionNameTaken:
+    "Eine andere Version dieser Seite heißt bereits „{{name}}“.",
+  historyVersionNamed: "Als „{{name}}“ gespeichert.",
+  historyViewMode: "Anzeigen",
   historyGroupUndo: "Rückgängig",
   historyGroupAgentUndo: "Rückgängig durch Agent",
   historyViewChanges: "Änderungen anzeigen",
@@ -2077,6 +2137,12 @@ const overrides = {
     labCreativeContext: "Kreativer Kontext",
     labCreativeContextDescription:
       "Verbinden und Wiederverwenden von geregeltem Referenzkontext in Content.",
+    labRules: "Regeln",
+    labRulesDescription:
+      "Setzt eine Spalte einer Sammlung automatisch, wenn eine Zeile hinzukommt oder sich eine andere Spalte ändert.",
+    labSubItems: "Unterelemente",
+    labSubItemsDescription:
+      "Ordnet die Zeilen einer Sammlung in Tabellen- und Listenansichten unter einer übergeordneten Zeile an und listet die Unterelemente jeder Zeile auf ihrer Seite auf.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",
@@ -2106,6 +2172,9 @@ const overrides = {
     pageMissing: "Diese Seite gibt es nicht",
     pageInTrash: "Diese Seite liegt im Papierkorb",
     pageInTrashAskOwner: "Bitte den Eigentümer, sie wiederherzustellen.",
+    pageInTrashFileDeleted:
+      "Ihre Datei wurde gelöscht oder aus dem Ordner verschoben, daher liegt diese Seite im Papierkorb. Beim Wiederherstellen wird die Datei nicht neu erstellt.",
+    localFileGone: "Datei nicht mehr verfügbar",
     openTrash: "Papierkorb öffnen",
     goToMyPages: "Zu meinen Seiten",
     noPageDescription:

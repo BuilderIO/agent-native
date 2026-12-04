@@ -6,7 +6,10 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useFormatters } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
-import { pinCodeLayerDocuments } from "@shared/code-layer";
+import {
+  pinCodeLayerDocuments,
+  releaseCodeLayerEditor,
+} from "@shared/code-layer";
 import { extractProps } from "@shared/component-model";
 import { normalizeScreenHtml } from "@shared/screen-annotation";
 import {
@@ -233,6 +236,7 @@ export function useEditorSourceAndSync({
   } = editorGenerationAndAccess;
   const {
     navigate,
+    codeLayerSourceForScreen,
     files,
     handleToggleLayoutGrids,
     overviewFiles,
@@ -693,7 +697,7 @@ export function useEditorSourceAndSync({
     onEnter: handleEnterHotkey,
     onSelectParent: handleSelectParentLayer,
     onTab: selectedLayerIdsState.length
-      ? ({ backwards }) => handleCycleSibling(backwards)
+      ? ({ backwards, event }) => handleCycleSibling(backwards, event.target)
       : undefined,
     onNextFrame: () => handleCycleFile(false),
     onPreviousFrame: () => handleCycleFile(true),
@@ -1298,17 +1302,28 @@ export function useEditorSourceAndSync({
   useEffect(() => {
     // Only the screens in use: a layer search builds every model, and pinning
     // all of them would hold each screen's parse outside the cache budget.
+    const documentForScreen = (fileId: string) => ({
+      html: getProjectionContentForScreen(fileId),
+      source: codeLayerSourceForScreen(fileId),
+    });
     pinCodeLayerDocuments(projectionPinOwner, [
-      activeContent,
-      ...recentLayerModelFileIdsRef.current.map(getProjectionContentForScreen),
+      activeFile?.id
+        ? documentForScreen(activeFile.id)
+        : { html: activeContent },
+      ...recentLayerModelFileIdsRef.current.map(documentForScreen),
     ]);
-    return () => pinCodeLayerDocuments(projectionPinOwner, []);
   }, [
     activeContent,
+    activeFile?.id,
+    codeLayerSourceForScreen,
     codeLayerModelsByFile,
     getProjectionContentForScreen,
     projectionPinOwner,
   ]);
+  useEffect(
+    () => () => releaseCodeLayerEditor(projectionPinOwner),
+    [projectionPinOwner],
+  );
   useEffect(() => {
     shouldPreserveBlockedOverviewLayerSelectionRef.current = (
       screenId: string,

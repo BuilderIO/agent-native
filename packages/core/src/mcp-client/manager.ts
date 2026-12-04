@@ -24,7 +24,10 @@ import {
   isFirstPartyRemoteEndpointTrusted,
   parseMergedKey,
 } from "./remote-store.js";
-import { isLocalMcpRuntime } from "./remote-url.js";
+import {
+  isDesktopChildComputerMcpOrigin,
+  isLocalMcpRuntime,
+} from "./remote-url.js";
 import {
   capabilitiesAdvertiseSkills,
   extractVerifiedSkillResource,
@@ -112,7 +115,8 @@ function fetchPreparedMcpRequest(
   return ssrfSafeFetch(request.url, requestOptions, {
     ...(localRuntime && parsedOrigin.hostname === "localhost"
       ? { allowedLocalhostOrigin: origin }
-      : localRuntime && parsedOrigin.hostname === "127.0.0.1"
+      : (localRuntime && parsedOrigin.hostname === "127.0.0.1") ||
+          isDesktopChildComputerMcpOrigin(origin)
         ? { allowedPrivateOrigins: [origin] }
         : {}),
     assertUrlAllowed: (candidate) => {

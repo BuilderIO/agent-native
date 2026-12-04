@@ -136,20 +136,6 @@ async function designFileContent(
     ?.content as string;
 }
 
-async function activeBreakpointState(
-  request: APIRequestContext,
-  designId: string,
-) {
-  const response = await request.get(
-    `${BASE_URL}/_agent-native/application-state/design-active-breakpoint:${designId}`,
-  );
-  if (!response.ok()) throw new Error(await response.text());
-  return response.json() as Promise<{
-    activeBreakpointId?: string;
-    responsiveEditScope?: string;
-  } | null>;
-}
-
 async function designFileIds(
   request: APIRequestContext,
   designId: string,
@@ -219,7 +205,8 @@ async function renderedOffset(
   };
 }
 
-test("responsive frame previews preserve content fit and scope selection", async ({
+// oracle-change: edits in a width preview now write base styles, and breakpoint authoring tests went with the feature
+test("responsive frame previews preserve content fit and edits apply at every width", async ({
   app,
   page,
   request,
@@ -266,17 +253,6 @@ test("responsive frame previews preserve content fit and scope selection", async
     })
     .locator("[data-frame-title]")
     .click();
-  await expect
-    .poll(
-      async () =>
-        (await activeBreakpointState(request, designId))?.activeBreakpointId,
-    )
-    .toBe("mobile");
-  const scope = page.getByRole("combobox", {
-    name: "Responsive edit scope",
-  });
-  await expect(scope).toBeVisible();
-  await expect(scope).toHaveText("This breakpoint and smaller");
   const mobileHeroBox = await mobileHero.boundingBox();
   expect(mobileHeroBox).not.toBeNull();
   // Cmd+click reaches the hero inside <main>; a plain click takes main.
@@ -286,12 +262,6 @@ test("responsive frame previews preserve content fit and scope selection", async
     mobileHeroBox!.y + mobileHeroBox!.height / 2,
   );
   await page.keyboard.up("ControlOrMeta");
-  await expect
-    .poll(
-      async () =>
-        (await activeBreakpointState(request, designId))?.activeBreakpointId,
-    )
-    .toBe("mobile");
   const xInput = page.getByRole("textbox", { name: "X-position" });
   await expect(xInput).toBeVisible();
   await xInput.fill("137");
@@ -299,211 +269,10 @@ test("responsive frame previews preserve content fit and scope selection", async
   await app.settled();
   expect(
     breakpointRules(await designFileContent(request, designId, fileId!)),
-  ).toEqual([["(max-width: 767px)", "hero", "left: 137px !important;"]]);
+  ).toEqual([]);
   await expect
     .poll(() => heroXByFrame(page, fileId!))
-    .toEqual({ desktop: 40, tablet: 40, mobile: 137 });
-});
-
-test("alignment and rapid nudges stay in the selected breakpoint", async ({
-  app,
-  page,
-  request,
-}) => {
-  const designId = await app.seed(
-    RESPONSIVE_HTML.replace(
-      "</main>",
-      `<div data-agent-native-node-id="chip" style="position:absolute;left:140px;top:148px;width:100px;height:35px">Chip</div></main>`,
-    ),
-  );
-  const fileIds = await designFileIds(request, designId);
-  const fileId = must(fileIds[0], "seed screen file id");
-  await page.setViewportSize({ width: 2200, height: 1000 });
-  await configureResponsiveDesign(request, designId, fileIds);
-  await gotoEditor(page, designId);
-
-  const mobileIframe = page.locator(
-    `iframe[data-screen-iframe-id="${fileId}::bp-390"]`,
-  );
-  await page
-    .locator("[data-breakpoint-frame]")
-    .filter({ has: mobileIframe })
-    .locator("[data-frame-title]")
-    .click();
-  await expect(
-    page.getByRole("combobox", { name: "Responsive edit scope" }),
-  ).toHaveText("This breakpoint and smaller");
-  const mobileHero = mobileIframe
-    .contentFrame()
-    .locator('[data-agent-native-node-id="hero"]');
-  await expect(mobileHero).toBeVisible();
-  const box = must(await mobileHero.boundingBox(), "mobile Hero bounds");
-  await page.keyboard.down("ControlOrMeta");
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  await page.keyboard.up("ControlOrMeta");
-  const mobileHeroX = () =>
-    mobileHero.evaluate((hero) => Math.round(hero.getBoundingClientRect().x));
-  expect(await mobileHeroX()).toBe(40);
-
-  await page
-    .getByRole("button", { name: "Align left", exact: true })
-    .first()
-    .click();
-  await app.settled();
-  expect(styleOf((await app.savedNodes(designId)).get("hero")).left).toBe(
-    "40px",
-  );
-  expect(
-    breakpointRules(await designFileContent(request, designId, fileId)),
-  ).toEqual([["(max-width: 767px)", "hero", "left: 0px !important;"]]);
-  await expect.poll(mobileHeroX).toBe(0);
-
-  const mobileChip = mobileIframe
-    .contentFrame()
-    .locator('[data-agent-native-node-id="chip"]');
-  await expect(mobileChip).toBeVisible();
-  const chip = must(await mobileChip.boundingBox(), "mobile Chip bounds");
-  await page.keyboard.down("ControlOrMeta");
-  await page.keyboard.down("Shift");
-  await page.mouse.click(chip.x + chip.width / 2, chip.y + chip.height / 2);
-  await page.keyboard.up("Shift");
-  await page.keyboard.up("ControlOrMeta");
-  await expect(page.getByText("2 selected", { exact: true })).toBeVisible();
-  for (let nudge = 0; nudge < 5; nudge++) {
-    await page.keyboard.press("ArrowRight");
-  }
-  await app.settled();
-  expect(await mobileHeroX()).toBe(5);
-  expect(
-    await mobileChip.evaluate((element) => element.getBoundingClientRect().x),
-  ).toBe(145);
-  const savedNodes = await app.savedNodes(designId);
-  expect(styleOf(savedNodes.get("hero")).left).toBe("40px");
-  expect(styleOf(savedNodes.get("chip")).left).toBe("140px");
-  expect(
-    getBreakpointMediaDeclarations(
-      await designFileContent(request, designId, fileId),
-    ),
-  ).toEqual([
-    { maxWidthPx: 767, nodeId: "chip", property: "left", value: "145px" },
-    { maxWidthPx: 767, nodeId: "hero", property: "left", value: "5px" },
-  ]);
-});
-
-test("after a Mobile edit, a 'This breakpoint only' X edit at Tablet adds exactly one tablet-range rule and moves only the Tablet frame", async ({
-  app,
-  page,
-  request,
-}) => {
-  const { designId, fileIds } = await createDesign(app);
-  const [fileId] = fileIds;
-  await page.setViewportSize({ width: 2200, height: 1000 });
-  await configureResponsiveDesign(request, designId, fileIds);
-  await gotoEditor(page, designId);
-  await expect(page.locator("[data-breakpoint-frame]")).toHaveCount(2);
-
-  const mobileHero = page
-    .locator(`iframe[data-screen-iframe-id="${fileId}::bp-390"]`)
-    .contentFrame()
-    .locator('[data-agent-native-node-id="hero"]');
-  await page
-    .locator("[data-breakpoint-frame]")
-    .filter({
-      has: page.locator(`[data-screen-iframe-id="${fileId}::bp-390"]`),
-    })
-    .locator("[data-frame-title]")
-    .click();
-  await expect
-    .poll(
-      async () =>
-        (await activeBreakpointState(request, designId))?.activeBreakpointId,
-    )
-    .toBe("mobile");
-  const scope = page.getByRole("combobox", {
-    name: "Responsive edit scope",
-  });
-  await expect(scope).toBeVisible();
-  await expect(scope).toHaveText("This breakpoint and smaller");
-  const mobileHeroBox = await mobileHero.boundingBox();
-  expect(mobileHeroBox).not.toBeNull();
-  // Cmd+click reaches the hero inside <main>; a plain click takes main.
-  await page.keyboard.down("ControlOrMeta");
-  await page.mouse.click(
-    mobileHeroBox!.x + mobileHeroBox!.width / 2,
-    mobileHeroBox!.y + mobileHeroBox!.height / 2,
-  );
-  await page.keyboard.up("ControlOrMeta");
-  await expect
-    .poll(
-      async () =>
-        (await activeBreakpointState(request, designId))?.activeBreakpointId,
-    )
-    .toBe("mobile");
-  const xInput = page.getByRole("textbox", { name: "X-position" });
-  await expect(xInput).toBeVisible();
-  await xInput.fill("137");
-  await xInput.press("Enter");
-  await app.settled();
-  expect(
-    breakpointRules(await designFileContent(request, designId, fileId!)),
-  ).toEqual([["(max-width: 767px)", "hero", "left: 137px !important;"]]);
-
-  const tabletHero = page
-    .locator(`iframe[data-screen-iframe-id="${fileId}::bp-768"]`)
-    .contentFrame()
-    .locator('[data-agent-native-node-id="hero"]');
-  const tabletTitle = page
-    .locator("[data-breakpoint-frame]")
-    .filter({
-      has: page.locator(`[data-screen-iframe-id="${fileId}::bp-768"]`),
-    })
-    .locator("[data-frame-title]");
-  await panTargetIntoUnobscuredCanvas(page, tabletTitle, "tablet title");
-  await tabletTitle.click();
-  await expect
-    .poll(
-      async () =>
-        (await activeBreakpointState(request, designId))?.activeBreakpointId,
-    )
-    .toBe("tablet");
-  await expect(scope).toBeVisible();
-  await expect(scope).toHaveText("This breakpoint and smaller");
-  await scope.click();
-  await page.getByRole("option", { name: "This breakpoint only" }).click();
-  await expect(scope).toHaveText("This breakpoint only");
-  await panTargetIntoUnobscuredCanvas(page, tabletHero, "tablet hero");
-  const tabletHeroBox = await tabletHero.boundingBox();
-  expect(tabletHeroBox).not.toBeNull();
-  // Cmd+click reaches the hero inside <main>; a plain click takes main.
-  await page.keyboard.down("ControlOrMeta");
-  await page.mouse.click(
-    tabletHeroBox!.x + tabletHeroBox!.width / 2,
-    tabletHeroBox!.y + tabletHeroBox!.height / 2,
-  );
-  await page.keyboard.up("ControlOrMeta");
-  await expect(xInput).toBeVisible();
-  await expect
-    .poll(
-      async () =>
-        (await activeBreakpointState(request, designId))?.activeBreakpointId,
-    )
-    .toBe("tablet");
-  await xInput.fill("155");
-  await xInput.press("Enter");
-  await app.settled();
-  expect(
-    breakpointRules(await designFileContent(request, designId, fileId!)),
-  ).toEqual([
-    ["(max-width: 767px)", "hero", "left: 137px !important;"],
-    [
-      "(min-width: 768px) and (max-width: 1279px)",
-      "hero",
-      "left: 155px !important;",
-    ],
-  ]);
-  await expect
-    .poll(() => heroXByFrame(page, fileId!))
-    .toEqual({ desktop: 40, tablet: 155, mobile: 137 });
+    .toEqual({ desktop: 137, tablet: 137, mobile: 137 });
 });
 
 test("exact-size generation preserves its canvas dimensions without mobile frames", async ({
@@ -773,105 +542,6 @@ test("generated variation groups reserve non-overlapping breakpoint rows, and cu
   await expect
     .poll(() => renderedOffset(page, fileIds[0]!, fileIds[1]!))
     .toEqual({ dx: 1400, dy: 0 });
-});
-
-test("adding a breakpoint reflows screen rows before their previews overlap", async ({
-  app,
-  page,
-  request,
-}) => {
-  const { designId, fileIds } = await createDesign(app, 2);
-  const [firstFileId, secondFileId] = fileIds;
-  await action(request, "update-design", {
-    id: designId,
-    dataOperations: [
-      ...fileIds.map((fileId) => ({
-        op: "set",
-        path: ["screenMetadata", fileId],
-        value: { sourceType: "inline", width: 1280, height: 900 },
-      })),
-      {
-        op: "set",
-        path: ["canvasFrames", firstFileId!],
-        value: { x: 400, y: 200, width: 1280, height: 900, z: 0 },
-      },
-      {
-        op: "set",
-        path: ["canvasFrames", secondFileId!],
-        value: { x: 1776, y: 200, width: 1280, height: 900, z: 1 },
-      },
-    ],
-  });
-  await gotoEditor(page, designId);
-  await expect(page.locator("[data-screen-shell]")).toHaveCount(2);
-  await page.locator("[data-screen-shell] [data-frame-title]").first().click();
-  expect(
-    (await designData(request, designId)).canvasFrames?.[secondFileId!]?.x,
-  ).toBe(1776);
-
-  await page
-    .locator('[data-breakpoint-device-control] button[title="Add breakpoint"]')
-    .first()
-    .click();
-  await page
-    .getByRole("button", { name: /Phone.*390/ })
-    .last()
-    .click();
-
-  await expect
-    .poll(async () => {
-      const data = await designData(request, designId);
-      return data.breakpointSet?.breakpoints?.map(
-        (breakpoint: { widthPx: number }) => breakpoint.widthPx,
-      );
-    })
-    .toEqual([390]);
-  // Home's group is 1280 + 24 + 390 = 1694 wide, so the next screen starts 24px past it.
-  await expect
-    .poll(async () => {
-      const frames = (await designData(request, designId)).canvasFrames;
-      return [frames?.[firstFileId!], frames?.[secondFileId!]];
-    })
-    .toEqual([
-      { x: 400, y: 200, width: 1280, height: 900, z: 0 },
-      { x: 2118, y: 200, width: 1280, height: 900, z: 1 },
-    ]);
-  await expect
-    .poll(() => renderedOffset(page, firstFileId!, secondFileId!))
-    .toEqual({ dx: 1718, dy: 0 });
-
-  const overlappingPairs = async () => {
-    const boxes = await page
-      .locator("[data-screen-shell]")
-      .evaluateAll((shells) =>
-        shells.map((shell) => {
-          const cards = Array.from(
-            shell.querySelectorAll<HTMLElement>("[data-screen-card]"),
-          ).map((card) => card.getBoundingClientRect());
-          return {
-            left: Math.min(...cards.map((box) => box.left)),
-            top: Math.min(...cards.map((box) => box.top)),
-            right: Math.max(...cards.map((box) => box.right)),
-            bottom: Math.max(...cards.map((box) => box.bottom)),
-          };
-        }),
-      );
-    const pairs: string[] = [];
-    for (let a = 0; a < boxes.length; a += 1) {
-      for (let b = a + 1; b < boxes.length; b += 1) {
-        const first = boxes[a]!;
-        const second = boxes[b]!;
-        const overlaps =
-          first.left < second.right - 1 &&
-          first.right > second.left + 1 &&
-          first.top < second.bottom - 1 &&
-          first.bottom > second.top + 1;
-        if (overlaps) pairs.push(`${a + 1}/${b + 1}`);
-      }
-    }
-    return pairs;
-  };
-  await expect.poll(overlappingPairs).toEqual([]);
 });
 
 test("overview screen creation and duplicate undo/redo keep screens selected and visible", async ({
@@ -1150,57 +820,4 @@ test("overview screen creation and duplicate undo/redo keep screens selected and
     .toEqual([...beforeIds, redoneId].sort());
   await assertCreatedScreenSelectedVisibleWithSingleCameraCommit(redoneId);
   await assertDuplicateRespectsBoardGap(drawnId, redoneId);
-});
-
-test("breakpoint width menus preserve invalid drafts for correction", async ({
-  app,
-  page,
-  request,
-}) => {
-  const { designId, fileIds } = await createDesign(app);
-  await configureResponsiveDesign(request, designId, fileIds);
-  await gotoEditor(page, designId);
-  await page.locator("[data-screen-shell] [data-frame-title]").first().click();
-  const control = page.locator("[data-breakpoint-device-control]");
-  await control.getByRole("button", { name: "390", exact: true }).click();
-  await control.getByRole("button", { name: "Breakpoint options" }).click();
-  const width = page.getByRole("spinbutton", { name: "Change width" });
-  await width.fill("300");
-  await width.press("Enter");
-  await expect(width).toBeVisible();
-  await expect(width).toHaveAttribute("aria-invalid", "true");
-  await expect(width).toHaveValue("300");
-  await width.fill("768");
-  await width.press("Enter");
-  await expect(width).toBeVisible();
-  await expect(width).toHaveAttribute("aria-invalid", "true");
-  await width.fill("420");
-  await width.press("Enter");
-  await expect(width).toBeHidden();
-  await expect
-    .poll(async () => {
-      const data = await designData(request, designId);
-      return data.breakpointSet.breakpoints
-        .map((bp: { widthPx: number }) => bp.widthPx)
-        .sort((a: number, b: number) => a - b);
-    })
-    .toEqual([420, 768]);
-  await expect(
-    control.getByRole("button", { name: "420", exact: true }),
-  ).toBeVisible();
-
-  await control
-    .getByRole("button", { name: "Add breakpoint", exact: true })
-    .click();
-  const custom = page.getByPlaceholder("Custom width");
-  await custom.fill("420");
-  await custom.press("Enter");
-  await expect(custom).toBeVisible();
-  await expect(custom).toHaveAttribute("aria-invalid", "true");
-  await custom.fill("430");
-  await custom.press("Enter");
-  await expect(custom).toBeHidden();
-  await expect(
-    control.getByRole("button", { name: "430", exact: true }),
-  ).toBeVisible();
 });
