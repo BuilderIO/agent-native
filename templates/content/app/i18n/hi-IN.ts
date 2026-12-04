@@ -2,6 +2,21 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "उप-आइटम",
+  subItemsParentColumnName: "मूल आइटम",
+  addSubItem: "उप-आइटम जोड़ें",
+  newSubItemTitle: "नए उप-आइटम का शीर्षक",
+  openSubItemsOf: "{{title}} के उप-आइटम दिखाएँ",
+  closeSubItemsOf: "{{title}} के उप-आइटम छिपाएँ",
+  subItemsContextRow: "दिखाया गया क्योंकि एक उप-आइटम मेल खाता है",
+  failedToAddSubItem: "उप-आइटम नहीं जोड़ा जा सका",
+  subItemAddedAtTopLevel: "पंक्ति जोड़ दी गई, लेकिन उप-आइटम के रूप में नहीं",
+  subItemLoop:
+    "किसी पंक्ति को खुद के नीचे या अपने ही किसी उप-आइटम के नीचे नेस्ट नहीं किया जा सकता।",
+  subItemOneParent: "किसी पंक्ति का केवल एक मूल आइटम हो सकता है।",
+  failedToTurnOnSubItems: "उप-आइटम चालू नहीं किए जा सके",
+  searchForAParent: "मूल आइटम खोजें",
+  removeParent: "मूल आइटम हटाएँ",
   fitToWidth: "चौड़ाई में फ़िट करें",
   githubLinkTitle: "GitHub फ़ोल्डर लिंक करें",
   githubNewCollectionTitle: "GitHub फ़ोल्डर से नया संग्रह",
@@ -2008,6 +2023,9 @@ const overrides = {
     labRules: "नियम",
     labRulesDescription:
       "जब कोई पंक्ति जोड़ी जाए या कोई दूसरा कॉलम बदले, तो संग्रह का एक कॉलम अपने आप सेट करें।",
+    labSubItems: "उप-आइटम",
+    labSubItemsDescription:
+      "टेबल और लिस्ट व्यू में किसी संग्रह की पंक्तियों को मूल पंक्ति के नीचे नेस्ट करता है, और हर पंक्ति के पेज पर उसके उप-आइटम दिखाता है।",
     labSlashAdvancedCode: "उन्नत कोड ब्लॉक",
     labSlashAdvancedCodeDescription: "स्लैश मेनू में कोड और कोड टैब ब्लॉक जोड़ें।",
     labSlashLayouts: "लेआउट ब्लॉक",

@@ -2,6 +2,20 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "العناصر الفرعية",
+  subItemsParentColumnName: "العنصر الأصل",
+  addSubItem: "إضافة عنصر فرعي",
+  newSubItemTitle: "عنوان العنصر الفرعي الجديد",
+  openSubItemsOf: "إظهار العناصر الفرعية لـ {{title}}",
+  closeSubItemsOf: "إخفاء العناصر الفرعية لـ {{title}}",
+  subItemsContextRow: "معروض لأن أحد عناصره الفرعية مطابق",
+  failedToAddSubItem: "تعذرت إضافة العنصر الفرعي",
+  subItemAddedAtTopLevel: "أُضيف الصف، لكن ليس كعنصر فرعي",
+  subItemLoop: "لا يمكن وضع صف تحت نفسه أو تحت أحد عناصره الفرعية.",
+  subItemOneParent: "يمكن أن يكون للصف عنصر أصل واحد فقط.",
+  failedToTurnOnSubItems: "تعذر تشغيل العناصر الفرعية",
+  searchForAParent: "البحث عن عنصر أصل",
+  removeParent: "إزالة العنصر الأصل",
   fitToWidth: "ملاءمة العرض",
   githubLinkTitle: "ربط مجلد GitHub",
   githubNewCollectionTitle: "مجموعة جديدة من مجلد GitHub",
@@ -2031,6 +2045,9 @@ const overrides = {
     labRules: "القواعد",
     labRulesDescription:
       "اضبط عمودًا في المجموعة تلقائيًا عند إضافة صف أو تغيّر عمود آخر.",
+    labSubItems: "العناصر الفرعية",
+    labSubItemsDescription:
+      "يضع صفوف المجموعة تحت صف أصل في طريقتي عرض الجدول والقائمة، ويعرض العناصر الفرعية لكل صف في صفحته.",
     labSlashAdvancedCode: "كتل التعليمات البرمجية المتقدمة",
     labSlashAdvancedCodeDescription:
       "أضف كتل التعليمات البرمجية وعلامات تبويبها إلى قائمة الشرطة المائلة.",
