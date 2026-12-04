@@ -458,16 +458,22 @@ export async function appStateListUpdatedAt(
 export async function appStateListByKeyPrefix(
   keyPrefix: string,
   limit = 100,
+  options: { excludeStatus?: string } = {},
 ): Promise<
   Array<{ sessionId: string; key: string; value: Record<string, unknown> }>
 > {
   await ensureTable();
   const client = getDbExec();
   const boundedLimit = Math.max(1, Math.min(Math.floor(limit), 2_048));
-  const { rows } = await client.execute({
-    sql: `SELECT session_id, key, value FROM application_state WHERE key LIKE ? ESCAPE '!' ORDER BY updated_at ASC LIMIT ?`,
-    args: [escapeLike(keyPrefix) + "%", boundedLimit],
-  });
+  const statusFilter =
+    options.excludeStatus === undefined
+      ? sql``
+      : sql` AND value NOT LIKE ${sql.value(
+          `%${escapeLike(`"status":${JSON.stringify(options.excludeStatus)}`)}%`,
+        )} ESCAPE '!'`;
+  const { rows } = await client.execute(
+    sql`SELECT session_id, key, value FROM application_state WHERE key LIKE ${sql.value(escapeLike(keyPrefix) + "%")} ESCAPE '!'${statusFilter} ORDER BY updated_at ASC LIMIT ${sql.value(boundedLimit)}`,
+  );
   return rows.map((row) => ({
     sessionId: row.session_id as string,
     key: row.key as string,
