@@ -223,6 +223,34 @@ async function resolveUsableSpaceTarget(
   };
 }
 
+async function resolveSavedView(
+  target: ContentLastLocationState,
+): Promise<Pick<ContentLastLocationState, "databaseId" | "viewId">> {
+  if (!target.databaseId) return {};
+  const databases = await getDb()
+    .select({
+      id: schema.contentDatabases.id,
+      viewConfigJson: schema.contentDatabases.viewConfigJson,
+    })
+    .from(schema.contentDatabases)
+    .where(
+      and(
+        eq(schema.contentDatabases.id, target.databaseId),
+        eq(schema.contentDatabases.documentId, target.documentId),
+        isNull(schema.contentDatabases.deletedAt),
+      ),
+    )
+    .limit(1);
+  if (databases.length === 0) return {};
+  const database = databases[0];
+  const { views } = parseDatabaseViewConfig(database.viewConfigJson);
+  const viewId =
+    target.viewId && views.some((view) => view.id === target.viewId)
+      ? target.viewId
+      : undefined;
+  return { databaseId: database.id, ...(viewId ? { viewId } : {}) };
+}
+
 async function resolveWelcomeDocument(spaceId: string, documentId: string) {
   const access = await resolveContentDocumentAccess(documentId);
   const document = access?.resource;
@@ -406,10 +434,12 @@ export default defineAction({
     // account it was resolved for and /home adopts it only for that account.
     const account = { email: userEmail, orgId: getRequestOrgId() ?? null };
     const lastLocation = await readAppState(CONTENT_LAST_LOCATION_STATE_KEY);
-    const lastDocumentId = savedDocumentId(lastLocation);
-    if (lastDocumentId && (await resolveUsableDocument(lastDocumentId))) {
+    const lastTarget = savedTarget(lastLocation);
+    const lastDocumentId = lastTarget?.documentId ?? null;
+    if (lastTarget && (await resolveUsableDocument(lastTarget.documentId))) {
       return {
-        documentId: lastDocumentId,
+        documentId: lastTarget.documentId,
+        ...(await resolveSavedView(lastTarget)),
         resolution: "restored" as const,
         account,
       };

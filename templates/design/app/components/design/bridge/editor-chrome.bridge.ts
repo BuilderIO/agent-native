@@ -72,7 +72,10 @@ import {
 } from "../multi-screen/handle-hit-zones";
 import { NATIVE_EDITOR_VIEWPORT_CLIP_RULE } from "./native-region-export";
 import { serializeRuntimeLayerSnapshot as serializeSharedRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
-import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
+import {
+  collectRuntimeSnapshotResources,
+  inlineRuntimeSnapshotResources,
+} from "./runtime-snapshot-resources";
 
 declare var __READ_ONLY__: boolean;
 declare var __TEXT_EDITING_ENABLED__: boolean;
@@ -7332,7 +7335,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var frameLabelLayer = document.createElement("div");
   frameLabelLayer.setAttribute("data-agent-native-edit-overlay", "frame-label");
   frameLabelLayer.style.cssText =
-    "position:fixed;inset:0;z-index:99992;display:block;pointer-events:none;";
+    "position:fixed;inset:0;z-index:99999;display:block;pointer-events:none;";
   appendEditorChromeNode(frameLabelLayer);
 
   var measurementOverlay = document.createElement("div");
@@ -32558,8 +32561,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       observeEditorChromeHost();
       repairEditorChromeHost();
     },
-    inlineExportResources: function (html: string) {
-      return inlineRuntimeSnapshotResources(html, 5_000_000);
+    collectExportResources: function (html: string) {
+      return collectRuntimeSnapshotResources(html);
     },
     collectPortableStyleSnapshot: function (
       screenId: string,

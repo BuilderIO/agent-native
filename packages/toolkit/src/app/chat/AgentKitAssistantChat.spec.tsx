@@ -2,6 +2,10 @@
 
 // The shared node_modules link can resolve AgentKit from another worktree.
 // Exercise this checkout's controller when testing the chat bridge.
+vi.mock("./ConnectToYourAgent.js", () => ({
+  ConnectToYourAgentPill: () => null,
+}));
+
 vi.mock(
   "@agent-native/agentkit/client",
   () => import("../../../../agentkit/src/client/index.js"),
@@ -1997,15 +2001,10 @@ describe("AgentKitAssistantChat host behavior", () => {
       group?.querySelector(".agentkit-activity-cluster-items .group\\/tool"),
     ).toBeTruthy();
     expect(group?.querySelector(".agentkit-activity-item")).toBeNull();
-    // The step title is the disclosure, so the host's reasoning cell renders
-    // its text inline rather than as a second Thought row.
-    expect(
-      container.querySelector(".agentkit-work-step-label")?.textContent,
-    ).toBe("Searching the docs");
-    expect(chatMocks.reasoningProps).toMatchObject({
-      inline: true,
-      text: "**Searching the docs**\n\nLooking for the page.",
-    });
+    expect(details?.nextElementSibling?.textContent).not.toContain(
+      "Searching the docs",
+    );
+    expect(chatMocks.reasoningProps).toBeNull();
   });
 
   it.each(["completed", "cancelled"] as const)(

@@ -7,7 +7,6 @@ import {
   syncLiveLocalFolder,
   type LiveLocalFolderSyncResult,
 } from "../lib/local-folder-live-sync";
-import { connectTemporaryLocalFolder } from "../lib/local-folder-live-sync";
 import { localFolderSyncTreeTargets } from "../lib/local-folder-sync-refresh";
 
 const RECONCILE_DELAY_MS = 120;
@@ -30,11 +29,11 @@ export function LocalFolderLiveSync() {
           timers.delete(folderId);
           void desktop
             .getFolder({ folderId })
-            .then(async (folderResult) => {
-              if (!folderResult.ok) return { synced: false as const };
-              await connectTemporaryLocalFolder(folderResult.folder);
-              return syncLiveLocalFolder(folderId);
-            })
+            .then(async (folderResult) =>
+              folderResult.ok
+                ? syncLiveLocalFolder(folderResult.folder)
+                : { synced: false as const },
+            )
             .then((outcome) => {
               if (!active || !outcome.synced) return;
               void queryClient.invalidateQueries({
@@ -67,7 +66,7 @@ export function LocalFolderLiveSync() {
       void desktop.getFolder().then((result) => {
         if (!active || !result.ok) return;
         for (const folder of result.folders ?? [result.folder]) {
-          if (!folder.id) continue;
+          if (!folder.id || folder.kind === "temporary") continue;
           void desktop.subscribeChanges?.({ folderId: folder.id });
           reconcile(folder.id);
         }

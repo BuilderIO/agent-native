@@ -691,7 +691,7 @@ export async function requireAgentEngineConfiguredForDispatch(options?: {
   if (isLocalRuntimeEngine(options?.engine)) return;
   const readiness = await ensureAgentEngineReadiness({
     fresh: options?.fresh,
-    timeoutMs: options?.timeoutMs ?? 10_000,
+    timeoutMs: options?.timeoutMs ?? AGENT_ENGINE_READINESS_PROBE_TIMEOUT_MS,
     source: options?.source,
   });
   if (readiness === "configured") return;

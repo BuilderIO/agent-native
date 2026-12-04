@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "केवल व्यवस्थापक ही दूसरों को आमंत्रित कर सकते हैं। दूसरों को आमंत्रित करने में अपने व्यवस्थापक से मदद माँगें या उनसे आपको भी व्यवस्थापक बनाने के लिए कहें।",
+  "settingsOrg.onlyAdminsCanInvite": "केवल एडमिन सदस्यों को आमंत्रित कर सकते हैं",
+  "settingsOrg.invitationPolicyInvalid":
+    "सहेजी गई आमंत्रण सेटिंग अमान्य है, इसलिए केवल एडमिन आमंत्रित कर सकते हैं। इसे ठीक करने के लिए कोई सेटिंग चुनें।",
   "settingsApiKeys.approvedOrigins": "स्वीकृत मूल",
   "settingsApiKeys.originsHint":
     "प्रति पंक्ति एक सटीक HTTPS मूल। खाली रहने पर भेजना रुकता है। स्थानीय HTTP की अनुमति है।",
@@ -66,6 +69,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "समय समाप्त हो गया",
   "agent.failureReason.response": "कोई उपयोगी परिणाम नहीं",
   "agent.closed": "बंद किया",
+  "approvals.noApprovals": "कोई स्वीकृति नहीं",
+  "approvals.noApprovalsDescription":
+    "इस ऐप की चैट में और बाहर से जोड़े गए एजेंटों के लिए, बिना पूछे कार्रवाइयाँ चलाएँ। लॉक की गई कार्रवाइयाँ फिर भी पूछती हैं, और जहाँ कोई कार्रवाई इसकी माँग करती है, बाहरी एजेंट अब भी समीक्षा पेज से होकर जाते हैं।",
+  "approvals.actionsTitle": "कार्रवाइयाँ जो पूछ सकती हैं",
+  "approvals.actionsDescription":
+    "चुनें कि इस ऐप की चैट में कौन-सी कार्रवाइयाँ चलने से पहले पूछें। बाहर से जोड़े गए एजेंट, जैसे Claude Code, तब तक पूछते रहेंगे जब तक “कोई स्वीकृति नहीं” चालू न हो।",
+  "approvals.ask": "पूछें",
+  "approvals.dontAsk": "न पूछें",
+  "approvals.someCalls": "कुछ कॉल के लिए पूछती है",
+  "approvals.locked": "लॉक है",
+  "approvals.lockedReason":
+    "ऐप आपको इसे बंद नहीं करने देता। जब भी इस कार्रवाई को स्वीकृति चाहिए, यह पूछता है।",
+  "approvals.coveredByNoApprovals": "“कोई स्वीकृति नहीं” चालू रहने तक नहीं पूछती।",
+  "approvals.saveError": "यह विकल्प सहेजा नहीं जा सका। फिर से कोशिश करें।",
+  "approvals.loadError": "कार्रवाइयाँ लोड नहीं हो सकीं।",
+  "approvals.retry": "फिर से कोशिश करें",
+  "approvals.empty": "इस ऐप की कोई भी कार्रवाई स्वीकृति नहीं माँगती।",
+  "approvals.askLabel": "{{action}} चलने से पहले पूछें",
   "approval.alwaysAllow": "हमेशा अनुमति दें",
   "approval.alwaysAllowHint": "इस सटीक कमांड को स्वीकृत करें और हमेशा अनुमति दें",
   "approval.alwaysAllowAction": "इस कार्रवाई को हमेशा अनुमति दें",
@@ -286,6 +307,11 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "एजेंट",
   "common.you": "आप",
   "agentPanel.mode": "मोड",
+  "agentPanel.hostChatFailed": "चैट पर नहीं भेजा जा सका। फिर से कोशिश करें।",
+  "agentPanel.hostChatDraft":
+    "यह चैट ड्राफ़्ट नहीं रख सकता। अपना अनुरोध चैट में टाइप करें।",
+  "agentPanel.hostChatAttachments": "यह चैट ये अटैचमेंट नहीं ले सकता।",
+  "agentPanel.hostChatTextOnly": "केवल टेक्स्ट भेजा गया। यह चैट अटैचमेंट नहीं ले सकता।",
   "agentPanel.uiMode": "यूआई",
   "agentPanel.keyScope": "कुंजी का दायरा",
   "agentPanel.personalKeyScope": "व्यक्तिगत",
@@ -601,6 +627,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "कनेक्ट किए गए एजेंट",
   "mentions.sections.files": "फ़ाइलें",
   "mentions.sections.other": "अन्य",
+  "mentions.keyHintClose": "esc बंद करें",
+  "mentions.keyHintMove": "↑↓ चुनें",
+  "mentions.keyHintPick": "↵ टैग करें",
   "mentions.skills": "स्किल",
   "mentions.typeToSearch": "खोजने के लिए टाइप करें...",
   "pastedText.characters": "{{formattedCount}} अक्षर",
@@ -2795,6 +2824,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "सेटिंग्स मेनू खोलें",
   "settingsShell.page.apiKeys": "API कुंजियाँ",
   "settingsShell.page.appGeneral": "सामान्य",
+  "settingsShell.page.approvals": "स्वीकृतियाँ",
   "settingsShell.page.apps": "ऐप्स",
   "settingsShell.page.audit": "ऑडिट लॉग",
   "settingsShell.page.auth": "प्रमाणीकरण",
@@ -4050,7 +4080,6 @@ const messages: ToolkitAgentChatTranslation = {
     "प्रॉम्प्ट कॉपी हो गया — इसे Claude, ChatGPT, Codex या अपने एजेंट में पेस्ट करें",
   "connectAgent.pillAriaLabel":
     "इस ऐप को अपने एजेंट से कनेक्ट करने के लिए प्रॉम्प्ट कॉपी करें",
-  "approvalsTab.noApprovals": "अनुमति की ज़रूरत नहीं",
   "approvalsTab.askBeforeRowChanges": "एजेंट के पंक्तियाँ बदलने से पहले पूछें",
   "approvalsTab.askBeforeRowChangesDescription":
     "एजेंट किसी संग्रह की पंक्तियाँ बदलने से पहले आपसे पूछते हैं।",

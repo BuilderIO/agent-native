@@ -14,13 +14,35 @@ import {
   MCP_APP_PANE_FILL_MAX_HEIGHT,
   mcpAppHostFillsContainer,
 } from "../shared/mcp-app-display.js";
+import { MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE } from "../shared/mcp-app-widget-embed-source.js";
 import {
   embedTokenStorageKey,
   mcpChatBridgeStorageKey,
-  resolveMcpAppEmbedBasePath,
 } from "../shared/mcp-app-widget-embed.js";
 import { embedApp, MCP_APP_REQUEST_ORIGIN_CSP_SOURCE } from "./embed-app.js";
 import { HIDDEN_EMBED_URL } from "./embed-redaction.js";
+
+// The stable resolver literal has its own indentation, so swap it for a short
+// stub before the specs slice function bodies out of the HTML by indentation.
+function withStubResolver(html: string): string {
+  const resolverSource = `var resolveMcpAppEmbedBasePath = ${MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE};`;
+  expect(html).toContain(resolverSource);
+  return html.replace(
+    resolverSource,
+    () => `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
+      var pathname = String(target).split(/[?#]/, 1)[0] || "/";
+      var mounts = Array.isArray(options.workspaceAppMountPaths)
+        ? options.workspaceAppMountPaths
+        : [];
+      var match = mounts
+        .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
+        .sort(function (left, right) { return right.length - left.length; })[0];
+      if (match) return match;
+      if (options.explicitRootPath === true) return "";
+      return undefined;
+    };`,
+  );
+}
 
 describe("embedApp", () => {
   it("transplants app documents in ChatGPT and Claude MCP sandboxes", async () => {
@@ -254,10 +276,11 @@ describe("embedApp", () => {
 
   it("writes child workspace credentials before running child config scripts", async () => {
     const resource = embedApp();
-    const html =
+    const html = withStubResolver(
       typeof resource.html === "function"
         ? resource.html({ actionName: "open_app", appId: "demo" })
-        : resource.html;
+        : resource.html,
+    );
     const functionSource = (name: string) => {
       const source = html.match(
         new RegExp(
@@ -316,24 +339,7 @@ describe("embedApp", () => {
       appUrl: URL,
       appConfig: Record<string, unknown>,
     ) => Record<string, unknown>;
-    const resolverSource = `var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};`;
-    const installRuntimeSource = functionSource(
-      "installExternalEmbedRuntime",
-    ).replace(
-      resolverSource,
-      `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
-        var pathname = String(target).split(/[?#]/, 1)[0] || "/";
-        var mounts = Array.isArray(options.workspaceAppMountPaths)
-          ? options.workspaceAppMountPaths
-          : [];
-        var match = mounts
-          .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
-          .sort(function (left, right) { return right.length - left.length; })[0];
-        if (match) return match;
-        if (options.explicitRootPath === true) return "";
-        return undefined;
-      };`,
-    );
+    const installRuntimeSource = functionSource("installExternalEmbedRuntime");
     expect(installRuntimeSource).toContain(
       "var resolveMcpAppEmbedBasePath = function(_mode",
     );
@@ -533,30 +539,16 @@ describe("embedApp", () => {
 
   it("forwards transplanted workspace credentials only within the target mount", async () => {
     const resource = embedApp();
-    const html =
+    const html = withStubResolver(
       typeof resource.html === "function"
         ? resource.html({ actionName: "open_app", appId: "demo" })
-        : resource.html;
+        : resource.html,
+    );
     const installRuntimeSource = html.match(
       /    function installExternalEmbedRuntime\(config\) \{[\s\S]*?\n    \}\n/,
     )?.[0];
     expect(installRuntimeSource).toBeTruthy();
-    const resolverSource = `var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};`;
-    const runtimeSource = (installRuntimeSource as string).replace(
-      resolverSource,
-      `var resolveMcpAppEmbedBasePath = function(_mode, target, options) {
-        var pathname = String(target).split(/[?#]/, 1)[0] || "/";
-        var mounts = Array.isArray(options.workspaceAppMountPaths)
-          ? options.workspaceAppMountPaths
-          : [];
-        var match = mounts
-          .filter(function (mount) { return pathname === mount || pathname.startsWith(mount + "/"); })
-          .sort(function (left, right) { return right.length - left.length; })[0];
-        if (match) return match;
-        if (options.explicitRootPath === true) return "";
-        return undefined;
-      };`,
-    );
+    const runtimeSource = installRuntimeSource as string;
     expect(runtimeSource).toContain(
       "var resolveMcpAppEmbedBasePath = function(_mode",
     );
@@ -2833,6 +2825,33 @@ return (src) => { renderFrame(src); return appFrame; };`,
       expect(resource._meta).toEqual({
         ui: { preferredDisplayMode: "fullscreen" },
       });
+    });
+
+    it("keeps a piece inline in the chat instead of asking for the side panel", () => {
+      const resource = embedApp({ title: "Clip", display: "inline" });
+      expect(resource._meta).toBeUndefined();
+      expect(resource.requiresEmbedSession).toBe(true);
+    });
+
+    it("sizes a piece to its content in a directory host, never the launcher", () => {
+      const render = (display: "fullscreen" | "inline") => {
+        const resource = embedApp({ title: "Clip", display, height: 480 });
+        return typeof resource.html === "function"
+          ? resource.html({
+              actionName: "show-recording",
+              catalogMode: "directory",
+            })
+          : resource.html;
+      };
+
+      const piece = render("inline");
+      expect(piece).toContain('data-widget-mode="content"');
+      expect(piece).toContain("const fillsPane = false;");
+      expect(piece).toContain("--agent-native-shell-height: 480px;");
+
+      const wholeApp = render("fullscreen");
+      expect(wholeApp).toContain('data-widget-mode="inline"');
+      expect(wholeApp).toContain("const fillsPane = true;");
     });
   });
 

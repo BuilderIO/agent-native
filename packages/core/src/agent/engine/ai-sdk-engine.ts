@@ -577,6 +577,7 @@ class AISDKEngine implements AgentEngine {
       providerOpts.openai = {
         ...((providerOpts.openai as object) ?? {}),
         forceReasoning: true,
+        ...(aiSdkTools !== undefined ? { reasoningEffort: "none" } : {}),
       };
     }
 

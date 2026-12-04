@@ -634,6 +634,32 @@ describe("MCP OAuth route", () => {
     });
   });
 
+  it("counts token-endpoint refusals by reason and client kind without the token", async () => {
+    const response = await handleMcpOAuth(
+      event({
+        method: "POST",
+        body: {
+          grant_type: "refresh_token",
+          client_id: "https://client.example.com/metadata.json",
+          refresh_token: "secret-refresh-token-value",
+        },
+      }),
+      "/token",
+    );
+    expect(response.status).toBe(400);
+    const calls = trackedCalls((name) => name === "$mcp_token_grant");
+    expect(calls).toHaveLength(1);
+    expect(calls[0][1]).toMatchObject({
+      $mcp_oauth_grant_type: "refresh_token",
+      $mcp_oauth_outcome: "invalid_grant",
+      $mcp_oauth_reason: "unknown_or_revoked_refresh_token",
+      $mcp_client_kind: "cimd",
+    });
+    expect(JSON.stringify(trackMock.mock.calls)).not.toContain(
+      "secret-refresh-token-value",
+    );
+  });
+
   it("does not record OAuth consent, invalid grants or failed issuance", async () => {
     await openConsent();
     expect(agentConnectedCalls()).toEqual([]);
@@ -3153,6 +3179,54 @@ describe("MCP OAuth grant validation", () => {
     expect(res.status).toBe(400);
     expect((await res.json()).error).toBe("invalid_grant");
     expect(refreshRows.get(issued.refresh_token)?.revokedAt).toBeTruthy();
+  });
+
+  it("reports each token outcome with its reason, grant type and client kind", async () => {
+    const { clientId, code } = await authorizedCode();
+    const issued = await (await exchange(clientId, code)).json();
+    const grants = () =>
+      trackedCalls((name) => name === "$mcp_token_grant").map(
+        ([, props]) => props,
+      );
+    expect(grants()).toEqual([
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "authorization_code",
+        $mcp_oauth_outcome: "success",
+        $mcp_oauth_status: 200,
+        $mcp_client_kind: "dcr",
+      }),
+    ]);
+    expect(grants()[0]).not.toHaveProperty("$mcp_oauth_reason");
+
+    checkCredentialOrgMembershipMock.mockResolvedValue("unavailable");
+    await refresh(clientId, issued.refresh_token);
+    checkCredentialOrgMembershipMock.mockResolvedValue("not-member");
+    await refresh(clientId, issued.refresh_token);
+    await refresh(clientId, "never-issued-refresh-token");
+    await exchange(clientId, "never-issued-code");
+
+    expect(grants().slice(1)).toEqual([
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "refresh_token",
+        $mcp_oauth_outcome: "server_error",
+        $mcp_oauth_reason: "membership_unavailable",
+        $mcp_oauth_status: 503,
+      }),
+      expect.objectContaining({
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "not_a_member",
+        $mcp_oauth_status: 400,
+      }),
+      expect.objectContaining({
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "unknown_or_revoked_refresh_token",
+      }),
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "authorization_code",
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "invalid_or_expired_code",
+      }),
+    ]);
   });
 
   it("answers a retryable 503 and leaves the refresh token untouched when membership cannot be checked", async () => {

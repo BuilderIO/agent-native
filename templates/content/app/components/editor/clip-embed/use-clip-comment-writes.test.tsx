@@ -132,10 +132,14 @@ beforeEach(() => {
   queryClient = new QueryClient({
     defaultOptions: { queries: { staleTime: Infinity, retry: false } },
   });
-  queryClient.setQueryData<ClipCommentList>(KEY, {
-    threads: [thread("c1", 2_000), thread("c2", 9_000)],
-    truncated: false,
-  });
+  queryClient.setQueryData<ClipCommentList>(
+    KEY,
+    {
+      threads: [thread("c1", 2_000), thread("c2", 9_000)],
+      truncated: false,
+    },
+    { updatedAt: Date.now() - 1_000 },
+  );
   const container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);

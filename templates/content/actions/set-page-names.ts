@@ -11,7 +11,7 @@ import { assertDocumentMutationAccess } from "./_document-mutation-access.js";
 
 export default defineAction({
   description:
-    "Set the other names a page answers to in [[wiki links]], such as the file name it came from (without .md) or its aliases, replacing the names recorded before; [] clears them. Its title always counts. Greyed links to one of these names in the page's workspace connect to it when no other page answers to that name. Returns the names now recorded, and how many links in how many pages connected.",
+    "Set the other names a page answers to in [[wiki links]], such as the file name it came from (without .md) or its aliases, replacing the names recorded before; [] clears them. Its title counts too. Greyed links to one of these names in the page's workspace connect to it when no other page answers to that name. Returns the names now recorded, and how many links in how many pages connected.",
   mcpTool: true,
   searchHints: ["wiki link aliases", "page file name", "obsidian aliases"],
   schema: z

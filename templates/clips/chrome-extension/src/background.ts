@@ -868,7 +868,6 @@ async function readSettings(
   const stored = await storageGet([
     "clipsBaseUrl",
     "captureSurface",
-    "captureQuality",
     "includeCamera",
     "includeMicrophone",
     "includeDeveloperLogs",
@@ -880,9 +879,7 @@ async function readSettings(
       overrides?.clipsBaseUrl ?? stored.clipsBaseUrl,
     ),
     captureQuality:
-      (overrides?.captureQuality ?? stored.captureQuality) === "motion"
-        ? "motion"
-        : "normal",
+      overrides?.captureQuality === "motion" ? "motion" : "normal",
     captureSurface: normalizeSurface(
       overrides?.captureSurface ?? stored.captureSurface,
     ),
@@ -1519,6 +1516,64 @@ let agentReady: {
   observedFrameRate?: number;
 } | null = null;
 let agentReadinessError: string | null = null;
+let agentArmError: string | null = null;
+
+const AGENT_MENU = {
+  arm: "clips-agent-arm",
+  armMotion: "clips-agent-arm-motion",
+  disarm: "clips-agent-disarm",
+} as const;
+
+function createAgentCaptureMenus(): void {
+  chrome.contextMenus.removeAll(() => {
+    void chrome.runtime.lastError;
+    chrome.contextMenus.create({
+      id: AGENT_MENU.arm,
+      title: "Arm agent capture",
+      contexts: ["action"],
+    });
+    chrome.contextMenus.create({
+      id: AGENT_MENU.armMotion,
+      title: "Arm agent capture for Motion (60 fps)",
+      contexts: ["action"],
+    });
+    chrome.contextMenus.create({
+      id: AGENT_MENU.disarm,
+      title: "Disarm agent capture",
+      contexts: ["action"],
+      visible: false,
+    });
+    syncAgentCaptureMenus();
+  });
+}
+
+function syncAgentCaptureMenus(): void {
+  const armed = Boolean(agentCaptureRunner);
+  const visibility: Array<[string, boolean]> = [
+    [AGENT_MENU.arm, !armed],
+    [AGENT_MENU.armMotion, !armed],
+    [AGENT_MENU.disarm, armed],
+  ];
+  for (const [id, visible] of visibility) {
+    chrome.contextMenus.update(id, { visible }, () => {
+      void chrome.runtime.lastError;
+    });
+  }
+}
+
+async function armAgentCaptureFromMenu(
+  captureQuality: "normal" | "motion",
+): Promise<void> {
+  agentArmError = null;
+  try {
+    await armAgentCapture({ captureQuality });
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    agentArmError = `Couldn't arm agent capture: ${reason}`;
+  } finally {
+    syncAgentCaptureMenus();
+  }
+}
 
 function readAgentReady() {
   return agentReady;
@@ -1747,6 +1802,7 @@ async function armAgentCapture(overrides?: Partial<ExtensionSettings>) {
       throw new Error(AGENT_SURFACE_ENDED);
     }
     await chrome.action.setBadgeText({ text: "ARM" });
+    syncAgentCaptureMenus();
     return { ok: true, hostId };
   } catch (error) {
     await sendOffscreenMessage({
@@ -1755,6 +1811,7 @@ async function armAgentCapture(overrides?: Partial<ExtensionSettings>) {
     }).catch(() => undefined);
     await runner?.disarm().catch(() => undefined);
     agentCaptureRunner = null;
+    syncAgentCaptureMenus();
     agentPreparedSessionId = null;
     agentReady = null;
     agentReadinessError = null;
@@ -1800,7 +1857,11 @@ function agentCaptureRearmMessage(
 ): string {
   const label = (quality: "normal" | "motion") =>
     quality === "motion" ? "Motion · 60 fps" : "Normal · 24 fps";
-  return `This surface was armed for ${label(armedQuality)}, but the agent asked for ${label(requestedQuality)}. Choose ${label(requestedQuality)} from the quality menu in the Clips popup, then arm agent capture again.`;
+  const item =
+    requestedQuality === "motion"
+      ? "Arm agent capture for Motion (60 fps)"
+      : "Arm agent capture";
+  return `This surface was armed for ${label(armedQuality)}, but the agent asked for ${label(requestedQuality)}. Right-click the Clips icon in Chrome's toolbar and choose ${item}.`;
 }
 
 async function tearDownAgentStartup(sessionId: string): Promise<void> {
@@ -1837,6 +1898,7 @@ async function releaseAgentCapture(
 ): Promise<void> {
   if (agentCaptureRunner !== runner) return;
   agentCaptureRunner = null;
+  syncAgentCaptureMenus();
   const preparedSessionId = agentPreparedSessionId;
   agentPreparedSessionId = null;
   agentReady = null;
@@ -1896,6 +1958,7 @@ async function disarmAgentCapture() {
   agentReadinessError = null;
   if (releaseError) throw releaseError;
   agentCaptureRunner = null;
+  syncAgentCaptureMenus();
   await chrome.action.setBadgeText({ text: "" });
   return { ok: true };
 }
@@ -2659,7 +2722,10 @@ async function cancelRecording(
       );
     } finally {
       await agentRunner.disarm().catch(() => undefined);
-      if (agentCaptureRunner === agentRunner) agentCaptureRunner = null;
+      if (agentCaptureRunner === agentRunner) {
+        agentCaptureRunner = null;
+        syncAgentCaptureMenus();
+      }
     }
   }
   const clip = { clipRemoved: clipError === null, clipError };
@@ -2817,7 +2883,14 @@ async function handlePopupStatus() {
     activeRecording: activeNativeRecording,
     arming: Boolean(armingNativeRecordingSessionId),
     agentArmed: Boolean(agentCaptureRunner),
+    agentArmError: takeAgentArmError(),
   };
+}
+
+function takeAgentArmError(): string | null {
+  const error = agentArmError;
+  agentArmError = null;
+  return error;
 }
 
 async function handlePopupStop() {
@@ -3712,6 +3785,7 @@ async function handleExternalMessage(
 
 chrome.runtime.onInstalled.addListener((details) => {
   void readSettings().then((settings) => storageSet(settings));
+  createAgentCaptureMenus();
   if (details.reason === "install") {
     void createTab(chrome.runtime.getURL("src/permission.html")).catch(
       () => undefined,
@@ -3727,6 +3801,21 @@ function ensureRestored(): Promise<void> {
   return restorePromise;
 }
 void ensureRestored();
+syncAgentCaptureMenus();
+
+chrome.contextMenus.onClicked.addListener((info) => {
+  void (async () => {
+    await ensureRestored();
+    if (info.menuItemId === AGENT_MENU.arm)
+      await armAgentCaptureFromMenu("normal");
+    else if (info.menuItemId === AGENT_MENU.armMotion)
+      await armAgentCaptureFromMenu("motion");
+    else if (info.menuItemId === AGENT_MENU.disarm)
+      await disarmAgentCapture().catch((error) => {
+        console.warn("[clips-agent-capture] disarm from menu:", error);
+      });
+  })();
+});
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || typeof message !== "object") return false;

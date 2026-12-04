@@ -1,4 +1,18 @@
 export {
+  getHostChat,
+  HOST_CHAT_ATTRIBUTE,
+  HOST_CHAT_CHANGE_EVENT,
+  HOST_CHAT_ERROR_EVENT,
+  isEmbeddedInHostChat,
+  submitToHostChat,
+  useHostChat,
+  type HostChat,
+  type HostChatError,
+  type HostChatFailureReason,
+  type HostChatSubmission,
+  type HostChatSubmitResult,
+} from "../host-chat.js";
+export {
   cancelBackgroundAgentSession,
   getBackgroundAgentSessionStatus,
   startBackgroundAgentSession,
@@ -259,6 +273,10 @@ export {
   type ChatThreadShareState,
   type UseChatThreadsOptions,
 } from "../use-chat-threads.js";
+export {
+  useChatTitleGenerations,
+  type ChatTitleGenerations,
+} from "../chat-title-generation.js";
 export {
   type AgentCallProgress,
   type ContentPart,
