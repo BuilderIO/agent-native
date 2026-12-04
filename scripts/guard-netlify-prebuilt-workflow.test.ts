@@ -842,7 +842,7 @@ describe("Netlify PR preview workflow guard", () => {
       "netlify-pr-preview-43-authorized-content",
     );
     for (const change of [
-      { event_name: "pull_request" },
+      { event_name: "pull_request_target" },
       {
         event: {
           action: "edited",
@@ -905,8 +905,8 @@ describe("Netlify PR preview workflow guard", () => {
     assert.equal(previewJobs.fork, undefined);
     assert.equal(previewJobs.comment, undefined);
     assert.deepEqual(
-      (preview.on as Workflow).pull_request &&
-        ((preview.on as Workflow).pull_request as Workflow).types,
+      (preview.on as Workflow).pull_request_target &&
+        ((preview.on as Workflow).pull_request_target as Workflow).types,
       ["closed"],
     );
     assert.deepEqual(
