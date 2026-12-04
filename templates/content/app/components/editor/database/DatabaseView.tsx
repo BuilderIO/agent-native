@@ -7640,6 +7640,7 @@ function DatabaseTableView({
               columns={dataGridColumns}
               getRowId={(item) => item.id}
               columnWidths={columnWidths}
+              className="[&_[data-data-grid-overflow-edge=end]]:z-30"
               // Below `lg` the page owns vertical scrolling: a nested 70vh
               // scroller traps the swipe and leaves the table a short window.
               scrollContainerProps={{
@@ -16431,6 +16432,7 @@ function DatabasePropertyHeader({
   const iconOnly = width < DATABASE_ICON_ONLY_HEADER_WIDTH;
   const narrow = width < DATABASE_NARROW_HEADER_WIDTH;
   const hideIcon = narrow && !iconOnly;
+  const numeric = property.definition.type === "number";
   const openFillWithAi = useColumnFillMenu(property);
   const nameTooltip = useTruncatedHeaderTooltip();
   const columnState = databaseColumnHeaderState(
@@ -16456,7 +16458,7 @@ function DatabasePropertyHeader({
           {canReorder && !readOnlyPresentation && !iconOnly && (
             <span
               aria-hidden="true"
-              className="flex size-4 shrink-0 cursor-grab items-center justify-center text-muted-foreground/50 active:cursor-grabbing"
+              className="flex size-4 shrink-0 cursor-grab items-center justify-center text-muted-foreground/50 opacity-0 transition-opacity active:cursor-grabbing group-hover:opacity-100 group-focus-within:opacity-100 [@media(any-hover:none)]:opacity-100"
               onPointerDown={onPointerDown}
             >
               <IconGripVertical className="size-3.5" />
@@ -16466,6 +16468,7 @@ function DatabasePropertyHeader({
             <div
               className={cn(
                 "flex h-7 min-w-0 flex-1 items-center gap-2 rounded px-1 text-xs text-muted-foreground",
+                numeric && !iconOnly && "justify-end",
                 iconOnly && "justify-center overflow-hidden px-0",
               )}
             >
@@ -16493,6 +16496,7 @@ function DatabasePropertyHeader({
               triggerClassName={cn(
                 "h-full min-w-0 flex-1 rounded-none text-xs text-muted-foreground",
                 narrow && "gap-1",
+                numeric && !iconOnly && "justify-end",
                 iconOnly && "justify-center overflow-hidden px-0",
               )}
               iconClassName={hideIcon ? "hidden" : undefined}
@@ -16529,6 +16533,7 @@ function DatabasePropertyHeader({
                   className={cn(
                     "flex h-7 min-w-0 flex-1 items-center gap-2 rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     narrow && "gap-1",
+                    numeric && !iconOnly && "justify-end",
                     iconOnly && "justify-center overflow-hidden px-0",
                   )}
                 >
@@ -17646,6 +17651,8 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
               wrapCells
                 ? "whitespace-pre-wrap break-words"
                 : "truncate whitespace-nowrap",
+              itemProperty.definition.type === "number" &&
+                "w-full text-end tabular-nums",
               isEmptyPropertyValue(itemProperty.value) &&
                 !bodyCellHydrationPending &&
                 "text-transparent",
