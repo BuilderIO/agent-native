@@ -59,7 +59,7 @@ await test("rejects details for a different mailbox or an older email", () => {
   }
 });
 
-await test("reports the failed operation without exposing private details", () => {
+await test("reports the operation that did not complete", () => {
   assert.equal(
     formatQaEmailLinkFailure("submit the sign-in form"),
     "QA email-link verification did not complete while trying to submit the sign-in form",
