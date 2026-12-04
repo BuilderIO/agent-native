@@ -1,5 +1,8 @@
 import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import fs from "node:fs";
+import http from "node:http";
+import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
 
@@ -39,6 +42,24 @@ async function main(): Promise<void> {
     PATH: "/usr/bin:/bin",
   });
   assertRun(success.id, "completed", "PACKAGED_RUNNER_OK");
+
+  const bridge = await startComputerBridge();
+  const bridged = createRun(
+    "Packaged runner computer bridge",
+    "fake-code-agent",
+  );
+  try {
+    await runPackagedRunner(bridged.id, {
+      AGENT_NATIVE_CODE_AGENT_FAKE_RESPONSE: "PACKAGED_BRIDGE_OK",
+      PATH: "/usr/bin:/bin",
+      AGENT_NATIVE_DESKTOP_CHILD: "1",
+      AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL: bridge.url,
+      AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN: bridge.token,
+    });
+  } finally {
+    await bridge.close();
+  }
+  assertRun(bridged.id, "completed", "Connected 1 MCP tool for this run.");
 
   const startedFile = path.join(proofRoot, "codex-started");
   const stoppedFile = path.join(proofRoot, "codex-stopped");
@@ -89,6 +110,7 @@ while :; do sleep 1; done
         proofRoot,
         app: isolatedApp,
         successRunId: success.id,
+        bridgeRunId: bridged.id,
         resumedRunId: interrupted.id,
         result: "start-cancel-resume-ok",
       },
@@ -194,6 +216,76 @@ function assertRun(runId: string, status: string, expectedMessage: string) {
       `Expected ${runId} transcript to include ${expectedMessage}.`,
     );
   }
+}
+
+async function startComputerBridge(): Promise<{
+  url: string;
+  token: string;
+  close(): Promise<void>;
+}> {
+  const token = randomBytes(32).toString("base64url");
+  const respond = async (
+    request: http.IncomingMessage,
+    response: http.ServerResponse,
+  ): Promise<void> => {
+    if (request.headers.authorization !== `Bearer ${token}`) {
+      response.writeHead(401).end();
+      return;
+    }
+    if (request.method !== "POST") {
+      response.writeHead(405).end();
+      return;
+    }
+    let body = "";
+    for await (const chunk of request) body += chunk;
+    const message = JSON.parse(body) as {
+      id?: number | string;
+      method: string;
+      params?: { protocolVersion?: string };
+    };
+    if (message.id === undefined) {
+      response.writeHead(202).end();
+      return;
+    }
+    const result =
+      message.method === "initialize"
+        ? {
+            protocolVersion: message.params?.protocolVersion,
+            capabilities: { tools: {} },
+            serverInfo: { name: "computer", version: "1.0.0" },
+          }
+        : message.method === "tools/list"
+          ? {
+              tools: [
+                {
+                  name: "content_open_local_working_copy",
+                  description: "Open the run's working folder in Content",
+                  inputSchema: { type: "object", properties: {} },
+                },
+              ],
+            }
+          : {};
+    response.writeHead(200, { "content-type": "application/json" });
+    response.end(JSON.stringify({ jsonrpc: "2.0", id: message.id, result }));
+  };
+  const server = http.createServer((request, response) => {
+    respond(request, response).catch((error: unknown) => {
+      response.destroy(error instanceof Error ? error : undefined);
+    });
+  });
+  await new Promise<void>((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve()),
+  );
+  const { port } = server.address() as AddressInfo;
+  return {
+    url: `http://127.0.0.1:${port}/mcp`,
+    token,
+    close: () =>
+      new Promise<void>((resolve) => {
+        server.closeAllConnections();
+        server.close(() => resolve());
+      }),
+  };
 }
 
 async function waitForFile(filePath: string): Promise<void> {

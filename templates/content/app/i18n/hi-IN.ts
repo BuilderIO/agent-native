@@ -2,6 +2,21 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "उप-आइटम",
+  subItemsParentColumnName: "मूल आइटम",
+  addSubItem: "उप-आइटम जोड़ें",
+  newSubItemTitle: "नए उप-आइटम का शीर्षक",
+  openSubItemsOf: "{{title}} के उप-आइटम दिखाएँ",
+  closeSubItemsOf: "{{title}} के उप-आइटम छिपाएँ",
+  subItemsContextRow: "दिखाया गया क्योंकि एक उप-आइटम मेल खाता है",
+  failedToAddSubItem: "उप-आइटम नहीं जोड़ा जा सका",
+  subItemAddedAtTopLevel: "पंक्ति जोड़ दी गई, लेकिन उप-आइटम के रूप में नहीं",
+  subItemLoop:
+    "किसी पंक्ति को खुद के नीचे या अपने ही किसी उप-आइटम के नीचे नेस्ट नहीं किया जा सकता।",
+  subItemOneParent: "किसी पंक्ति का केवल एक मूल आइटम हो सकता है।",
+  failedToTurnOnSubItems: "उप-आइटम चालू नहीं किए जा सके",
+  searchForAParent: "मूल आइटम खोजें",
+  removeParent: "मूल आइटम हटाएँ",
   fitToWidth: "चौड़ाई में फ़िट करें",
   githubLinkTitle: "GitHub फ़ोल्डर लिंक करें",
   githubNewCollectionTitle: "GitHub फ़ोल्डर से नया संग्रह",
@@ -710,6 +725,13 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "स्थानीय कार्यशील प्रतियां",
+  workingCopyAdded: "{{time}} जोड़ी गई",
+  workingCopyUnavailable: "कार्यशील प्रति अब उपलब्ध नहीं है",
+  workingCopyMediaUnavailable:
+    "कार्यशील प्रति के पेज में छवियां और मीडिया नहीं जोड़े जा सकते।",
+  workingCopyLocalMediaHidden: "कार्यशील प्रति में स्थानीय मीडिया नहीं दिखाया जाता।",
+  workingCopyBlockHidden: "यह ब्लॉक कार्यशील प्रति में नहीं दिखाया जाता।",
   interruptedPicker:
     "पिछली बार फ़ोल्डर पिकर पूरा नहीं हुआ था, इसलिए इसे इस ब्राउज़र प्रोफ़ाइल में बंद कर दिया गया है। Agent-Native Desktop, Chrome, Edge या किसी अन्य Chromium ब्राउज़र का उपयोग करें।",
   unsupportedElectron:
@@ -1331,6 +1353,8 @@ const editor = {
     orgLinkCanView: "आपके संगठन का कोई भी व्यक्ति जिसके पास लिंक है, देख सकता है",
     pin: "पिन करें",
     unpin: "अनपिन करें",
+    fullWidth: "पूरी चौड़ाई",
+    fullWidthUpdateFailed: "पेज की चौड़ाई बदली नहीं जा सकी।",
     printDialogOpened: "प्रिंट संवाद खोला गया",
     printDialogOpenedDescription:
       "निर्यात समाप्त करने के लिए पीडीएफ के रूप में सहेजें चुनें।",
@@ -1590,6 +1614,7 @@ const reference = {
 const sidebarPinned = {
   recent: "हाल ही में देखे गए",
   customizeSidebar: "साइडबार अनुकूलित करें",
+  sections: "साइडबार अनुभाग",
   noRecentVisits: "हाल ही में कोई पेज नहीं देखा",
   noPinnedItems: "कोई पिन किया गया आइटम नहीं",
   showMore: "और दिखाएँ",
@@ -1774,6 +1799,26 @@ const history = {
   historyGroupGitHub: "GitHub से सिंक किया गया",
   historyGroupOperation: "कार्रवाई",
   historyGroupRestore: "पुनर्स्थापना",
+  historyGroupNamed: "नाम वाला संस्करण",
+  historyAllChanges: "सभी बदलाव",
+  historyCompareIdentical: "यह संस्करण मौजूदा पेज से मेल खाता है।",
+  historyCompareLabel: "इस संस्करण से मौजूदा पेज तक के बदलाव",
+  historyCompareLoadError: "मौजूदा पेज से तुलना नहीं हो सकी।",
+  historyCompareTitle: "शीर्षक",
+  historyCompareWithCurrent: "मौजूदा से तुलना करें",
+  historyNameCurrentVersion: "मौजूदा संस्करण को नाम दें",
+  historyNameVersion: "इस संस्करण को नाम दें",
+  historyNamedVersions: "नाम वाले संस्करण",
+  historyPreview: "पूर्वावलोकन",
+  historyRemoveVersionName: "नाम हटाएँ",
+  historyRenameVersion: "नाम बदलें",
+  historySaveVersionName: "नाम सहेजें",
+  historyVersionNameFailed: "इस संस्करण को नाम नहीं दिया जा सका।",
+  historyVersionNameLabel: "संस्करण का नाम",
+  historyVersionNameRemoved: "नाम हटाया गया।",
+  historyVersionNameTaken: "इस पेज के किसी दूसरे संस्करण का नाम पहले से “{{name}}” है।",
+  historyVersionNamed: "“{{name}}” के रूप में सहेजा गया।",
+  historyViewMode: "दिखाएँ",
   historyGroupUndo: "पूर्ववत",
   historyGroupAgentUndo: "एजेंट द्वारा पूर्ववत",
   historyViewChanges: "बदलाव देखें",
@@ -1976,6 +2021,12 @@ const overrides = {
     labCreativeContext: "क्रिएटिव संदर्भ",
     labCreativeContextDescription:
       "Content में प्रबंधित संदर्भ संदर्भ को कनेक्ट और पुन: उपयोग करें।",
+    labRules: "नियम",
+    labRulesDescription:
+      "जब कोई पंक्ति जोड़ी जाए या कोई दूसरा कॉलम बदले, तो संग्रह का एक कॉलम अपने आप सेट करें।",
+    labSubItems: "उप-आइटम",
+    labSubItemsDescription:
+      "टेबल और लिस्ट व्यू में किसी संग्रह की पंक्तियों को मूल पंक्ति के नीचे नेस्ट करता है, और हर पंक्ति के पेज पर उसके उप-आइटम दिखाता है।",
     labSlashAdvancedCode: "उन्नत कोड ब्लॉक",
     labSlashAdvancedCodeDescription: "स्लैश मेनू में कोड और कोड टैब ब्लॉक जोड़ें।",
     labSlashLayouts: "लेआउट ब्लॉक",

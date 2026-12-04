@@ -20,6 +20,12 @@ export function contentImageIconUrl(image: ImageIcon): string | undefined {
   return undefined;
 }
 
+export function workingCopyImageIconUrl(image: ImageIcon): string | undefined {
+  return image.authority === "private-icon"
+    ? undefined
+    : contentImageIconUrl(image);
+}
+
 export async function uploadPrivateIconFile(
   file: File,
   documentId: string,

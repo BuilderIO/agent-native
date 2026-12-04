@@ -31,6 +31,7 @@ import type {
 } from "@shared/api";
 import {
   addablePropertyTypes,
+  isSubItemsParentProperty,
   type BlocksFieldFreezeRule,
   type DocumentPropertyType,
 } from "@shared/properties";
@@ -44,6 +45,7 @@ import {
 } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+import { subItemErrorMessage } from "../components/editor/database/sub-items";
 import { dbText } from "../components/editor/database/text";
 import { isStalePropertyRead } from "../lib/content-action-errors";
 import { trackDocumentPropertyWrite } from "./document-property-persistence";
@@ -767,6 +769,30 @@ export function useConfigureDocumentProperty(
   >;
 }
 
+function invalidateSubItemLists(queryClient: QueryClient, databaseId: string) {
+  void queryClient.invalidateQueries({
+    queryKey: ["action", "list-document-properties", { databaseId }],
+  });
+}
+
+function cachedSubItemsParentProperty(
+  queryClient: QueryClient,
+  databaseDocumentId: string,
+  propertyId: string,
+) {
+  return queryClient
+    .getQueriesData<Partial<Pick<ContentDatabaseResponse, "properties">>>(
+      contentDatabaseQueryFilter(databaseDocumentId),
+    )
+    .some(([, data]) =>
+      data?.properties?.some(
+        (property) =>
+          property.definition.id === propertyId &&
+          isSubItemsParentProperty(property.definition),
+      ),
+    );
+}
+
 export function useSetDocumentProperty(
   documentId: string,
   databaseId: string,
@@ -832,7 +858,7 @@ export function useSetDocumentProperty(
         isPropertyGenerationConflict(error);
       if (options.errorNotification !== "caller" && !guardedConflict) {
         toast.error(dbText("somethingWentWrong"), {
-          description: error.message,
+          description: subItemErrorMessage(error) ?? error.message,
         });
       }
       const rollback = context as DocumentPropertyMutationContext | undefined;
@@ -883,6 +909,9 @@ export function useSetDocumentProperty(
             },
           { updatedAt: propertiesState.dataUpdatedAt },
         );
+      }
+      if (savedProperty && isSubItemsParentProperty(savedProperty.definition)) {
+        invalidateSubItemLists(queryClient, databaseId);
       }
       if (!isLatestDocumentPropertyMutation(queryClient, mutationContext)) {
         return;
@@ -1081,6 +1110,15 @@ export function useUpdateDatabaseItems(
           );
         },
       });
+      if (
+        cachedSubItemsParentProperty(
+          queryClient,
+          databaseDocumentId,
+          variables.propertyId,
+        )
+      ) {
+        invalidateSubItemLists(queryClient, databaseId);
+      }
       holdDatabaseRefetch(queryClient, databaseDocumentId, true);
       void queryClient.invalidateQueries({
         queryKey: ["action", "list-documents"],

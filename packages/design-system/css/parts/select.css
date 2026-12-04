@@ -43,7 +43,7 @@
     --_height: var(--control-height-3);
     --_icon: var(--control-icon-size-3);
     --_padding: var(--space-2);
-    --_radius: var(--radius-3);
+    --_radius: var(--radius-2);
 
     display: flex;
     align-items: center;
@@ -79,7 +79,6 @@
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
     --_icon: var(--control-icon-size-2);
-    --_radius: var(--radius-2);
   }
 
   .select-trigger[data-variant="surface"] {
@@ -212,14 +211,14 @@
 
     box-sizing: border-box;
     min-width: min(
-      max(var(--menu-min-width, 10rem), var(--anchor-width, 0px)),
+      max(var(--menu-min-width, 0px), var(--anchor-width, 0px)),
       var(--available-width, 100vi)
     );
     max-width: var(--available-width, 100vi);
     overflow-wrap: anywhere;
     max-height: min(24rem, var(--available-height, 24rem));
     overflow-y: auto;
-    padding: var(--space-1);
+    padding: var(--space-2);
     border: 0;
     border-radius: calc(var(--shape-popup) * var(--corner-scale, 1));
     corner-shape: var(--corner-shape, round);
@@ -298,11 +297,7 @@
     min-height: var(--_row);
     padding: 0 var(--space-2);
     padding-inline-start: var(--_inset);
-    /* Concentric with the popup: its radius less its padding. */
-    border-radius: max(
-      0px,
-      calc(var(--shape-popup) * var(--corner-scale, 1) - var(--space-1))
-    );
+    border-radius: calc(var(--radius-1) * var(--corner-scale, 1));
     corner-shape: var(--corner-shape, round);
     font-size: var(--control-font-size);
     line-height: var(--control-line-height);

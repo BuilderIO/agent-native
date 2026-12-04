@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "Ler estilos calculados da camada",
+    description:
+      "Lê propriedades CSS de uma camada pelo ID persistente. Omita breakpointWidth para usar a tela principal ou indique um ponto de interrupção carregado. Retorna o tamanho da área visível e os estados de foco e de passagem do ponteiro.",
+  },
   responseGuard: {
     noDesignChangesSaved: "Nenhuma alteração de design foi salva neste turno.",
   },
@@ -276,7 +281,6 @@ export default {
       fill: "Preencher",
       stroke: "Traço",
       effects: "Efeitos",
-      responsive: "Responsivo",
       codeConfidence: "Código",
       export: "Export",
     },
@@ -339,6 +343,8 @@ export default {
       removeGrid: "Remover grade",
       showGrid: "Mostrar grade",
       hideGrid: "Ocultar grade",
+      gridColumnsAuto: "Automático",
+      gridColumnMinWidth: "Largura mínima",
       reorderLayer: "Reordenar camada",
       linkSides: "Vincular lados",
       unlinkSides: "Desvincular lados",
@@ -743,6 +749,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Não foi possível carregar a biblioteca completa de fontes.",
+      uploadFont: "Carregar fonte",
     },
     fontFamilies: {
       inherit: "Herdar",
@@ -1054,34 +1061,45 @@ export default {
     columnHead: {
       comments: "Comentários",
       unreadComments: "Comentários não lidos",
+      shareAndPeople: "Compartilhar e pessoas",
       resizeLeftPanel: "Redimensionar painel esquerdo",
       resizeInspector: "Redimensionar inspetor",
       whatsNew: "Novidades",
-    },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Editar largura base",
-      addBreakpoint: "Adicionar ponto de interrupção",
-      remove: "Remover ponto de interrupção",
-      options: "Opções de ponto de interrupção",
-      changeWidth: "Alterar largura",
-      customWidth: "Largura personalizada",
-      add: "Adicionar",
-      showAllBreakpoints: "Mostrar todos os pontos de interrupção",
-      desktop: "Desktop",
-      tablet: "Tablet",
-      phone: "Telefone",
-      scope: {
-        label: "Escopo de edição responsiva",
-        cascadeSmaller: "Este ponto e tamanhos menores",
-        only: "Somente este ponto",
-        firstEditGuidance:
-          "As edições responsivas afetam este ponto e tamanhos menores por padrão. Altere o escopo ao lado do controle.",
-      },
+      viewAllUpdates: "Ver todas as atualizações",
+      search: "Pesquisar",
+      hideFilePanel: "Ocultar painel de arquivos",
+      showFilePanel: "Mostrar painel de arquivos",
+      switchPage: "Trocar de página",
     },
     responsiveInteract: {
       device: "Dispositivo",
       deviceCustom: "Personalizado · {{width}}×{{height}}",
+      deviceScreen: "Tela",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "Predefinição do dispositivo",
+      deviceDesktop: "Desktop",
+      deviceTablet: "Tablet",
+      devicePhone: "Celular",
+      format: "Formato",
+      formatResponsive: "Responsivo",
+      formatFixed: "Fixo",
+      size: "Tamanho",
+      width: "Largura",
+      widthShort: "W",
+      height: "Altura",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "Tema",
+      goTo: "Ir para",
+      goToPage: "Ir para uma página",
+      selectToEdit: "Selecione para editar",
+      selectToEditHint: "Escolha algo na página para alterá-lo",
+      capture: "Capturar para a tela",
+      captureHint: "Copie parte da página para a tela para criar o design",
+      captureWholePage: "Página inteira",
+      captureVisible: "O que está na tela",
+      capturePick: "Escolher uma parte",
       theme: "Tema da visualização",
       themeLight: "Claro",
       themeDark: "Escuro",
@@ -1100,9 +1118,28 @@ export default {
       zoomToPreset: "Zoom para {{percent}}%",
       zoomFit: "Ajustado à tela",
       zoomFitOption: "Ajustar",
-      exit: "Sair da visualização responsiva",
       noScreens: "Este design não tem páginas para visualizar.",
       unknownScreen: "Essa página não faz parte deste design.",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "Selecionar e Capturar funcionam em telas HTML. Esta página é carregada de outro site, que o Design não consegue ler.",
+      noScreen: "Abra uma tela para usar Selecionar ou Capturar.",
+      notLoaded:
+        "A página ainda não terminou de carregar. Tente novamente em instantes.",
+      tooLarge:
+        "Esta página é grande demais para capturar. Tente What's on screen ou Pick a part.",
+      nothingPicked: "Selecione primeiro uma parte da página.",
+      unreadable: "Não foi possível ler a página para capturá-la.",
+      failed: "Não foi possível capturar no canvas.",
+      captured: "Capturado no canvas como {{name}}",
+      capturedPageTop:
+        "Os {{max}} px do topo de uma página de {{height}} px foram capturados no canvas como {{name}}",
+      pickPrompt: "Clique na parte da página que você quer capturar",
+      layersLoading:
+        "As camadas desta tela ainda estão carregando. Selecione novamente em instantes.",
+      noLayer: "Essa parte da página não é uma camada desta tela.",
+      pickPath: "Caminho da camada selecionada",
     },
     applyToSource: "Aplicar à origem",
     applyToSourcePath: "Aplicar à origem ({{path}})",
@@ -1391,7 +1428,46 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Perguntar ao agente",
+      more: "Mais ferramentas",
       options: "Opções de {{tool}}",
+    },
+    toolHelp: {
+      move: "Selecionar, mover e redimensionar elementos",
+      hand: "Arraste para navegar pela tela",
+      scale: "Redimensionar elementos junto com tudo o que há dentro deles",
+      frame:
+        "Uma caixa que contém outros elementos, como uma seção ou um cartão",
+      screen: "Uma página inteira do seu app, no tamanho de um dispositivo",
+      rect: "Arraste para desenhar um retângulo",
+      ellipse: "Arraste para desenhar um círculo ou uma elipse",
+      line: "Arraste para desenhar uma linha reta",
+      arrow: "Arraste para desenhar uma linha com ponta de seta",
+      polygon: "Arraste para desenhar uma forma com lados retos",
+      star: "Arraste para desenhar uma estrela",
+      text: "Clique onde as palavras devem aparecer",
+      pen: "Desenhe a sua própria forma ponto a ponto",
+      askAgent:
+        "Pergunte qualquer coisa ao agente ou dê contexto da tela a ele",
+      comment:
+        "Deixe uma nota em qualquer elemento para um colega ou para o agente",
+      interact: "Use o app em execução",
+      design: "Edite na tela",
+    },
+    askAgentBar: {
+      placeholder: "Pergunte ao agente ou selecione camadas primeiro",
+      placeholderSelection_one: "O que o agente deve fazer com {{count}} item?",
+      placeholderSelection_many:
+        "O que o agente deve fazer com estes {{count}}?",
+      placeholderSelection_other:
+        "O que o agente deve fazer com estes {{count}}?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "O agente está cuidando disso",
+      onItWithLayers: "O agente está cuidando disso · {{layers}}",
+      openChat: "Abrir chat",
+      sendFailed:
+        "Não foi possível enviar isso ao agente. Seu prompt voltou para a barra.",
     },
     keyboardShortcuts: {
       title: "Atalhos de teclado",
@@ -1546,6 +1622,7 @@ export default {
     currentScreen: "Página atual",
     viewSettingOverviewOnly: "Disponível na visão geral das páginas",
     viewSettingPageOnly: "Disponível quando uma página está aberta",
+    layoutGrids: "Grades de layout",
     screenOverview: "Visão geral das páginas",
     devicePreview: "Prévia do dispositivo",
     devices: {
@@ -1602,7 +1679,7 @@ export default {
     addTweakControls: "Adicionar controles de ajuste",
     closeTweaks: "Fechar ajustes",
     tweaksHelp:
-      "Os ajustes são substituições visuais específicas de breakpoint e estado sobre o design base. Redefina um controle para voltar ao valor herdado.",
+      "Os ajustes são substituições visuais específicas de estado sobre o design base. Redefina um controle para voltar ao valor herdado.",
     tweaksDocs: "Saiba mais.",
     noTweakControls: "Nenhum controle de ajuste ainda.",
     extensions: "Extensões",
@@ -1822,7 +1899,13 @@ export default {
       pngSaveError: "Não foi possível salvar PNG",
       pngExportError: "Não foi possível exportar PNG",
       exportTooLarge:
-        "A exportação é grande demais. As solicitações têm limite de 5 MB; reduza os recursos incorporados ou as dimensões rasterizadas e tente novamente.",
+        "A exportação é grande demais. Mantenha as imagens e fontes incorporadas abaixo de 100 MB no total, ou reduza as dimensões da exportação, e tente novamente.",
+      exportFileTooLarge:
+        "Uma imagem ou fonte desta exportação ultrapassa o limite de {{limit}} MB por arquivo. Use um arquivo menor e tente novamente.",
+      exportStorageUnavailable:
+        "Esta exportação é grande demais para ser enviada sem armazenamento de arquivos. Conecte um armazenamento de arquivos ou reduza as imagens e fontes incorporadas, e tente novamente.",
+      exportDownloadBlocked:
+        "Não foi possível baixar o PNG exportado do armazenamento de arquivos. Permita solicitações GET de origem cruzada deste app no bucket de armazenamento (CORS) e tente novamente.",
       exportResourcesUnavailable:
         "Não foi possível renderizar a exportação com precisão porque uma ou mais imagens, fontes ou folhas de estilo estão indisponíveis. Verifique esses recursos e tente novamente.",
       exportTimedOut:
@@ -2036,8 +2119,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Adicionar o breakpoint {{label}} ({{width}}px) a todas as páginas",
     preparingLiveEditor: "Preparando o editor ao vivo…",
     duplicate: "Duplicar",
     fork: "Ramificar",
@@ -2423,6 +2504,10 @@ export default {
     starterPricingPrompt:
       "Uma página de preços com três planos, alternância mensal/anual, listas de funcionalidades e o plano recomendado em destaque.",
     designPromptTitle: "Vamos criar seu primeiro design",
+    designNextPromptTitle: "O que você quer criar agora?",
+    designSomethingNewPromptTitle: "Vamos criar algo novo",
+    designTodayPromptTitle: "O que vamos criar hoje?",
+    designNextAppPromptTitle: "Vamos dar vida ao seu próximo app",
     recent: "Recentes",
     browseAllTemplates: "Ver todos",
     connectBuilderIo: "Usar Builder.io",

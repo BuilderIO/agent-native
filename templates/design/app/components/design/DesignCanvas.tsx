@@ -100,7 +100,10 @@ import {
 } from "@/lib/route-path";
 import { cn } from "@/lib/utils";
 import { penPathScreenContentOffset } from "@/pages/design-editor/clone-and-pen-edit";
-import type { TextCommitStatus } from "@/pages/design-editor/command-types";
+import type {
+  LiveScreenSnapshot,
+  TextCommitStatus,
+} from "@/pages/design-editor/command-types";
 import {
   commitAfterPaint,
   flushCommitsAfterPaint,
@@ -124,6 +127,7 @@ import type {
 import { isTrustedCanvasBridgeMessage } from "./bridge-security";
 import { hydrateInitialSourceTokens } from "./bridge/source-token-hydration";
 import { isCanvasOverlayInteractionTarget } from "./canvas-interactions/review-overlay-interaction";
+import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
 import {
   canvasImageBootstrapMarkup,
   withCanvasImageBootstrap,
@@ -185,7 +189,10 @@ import {
   filterPastedMediaFiles,
   hasSkippedImagePaste,
 } from "./design-canvas/image-paste-files";
-import { buildInteractPreviewDocument } from "./design-canvas/interact-document";
+import {
+  buildInteractPreviewDocument,
+  INTERACT_CAPTURE_BRIDGE_SCRIPT,
+} from "./design-canvas/interact-document";
 import {
   inlineDesignStylesheets,
   useDesignStylesheets,
@@ -514,6 +521,7 @@ const EDITOR_BRIDGE_VAR_NAMES = [
   "--design-editor-component-strong-color",
   "--design-editor-component-contrast-color",
   "--design-editor-measure-color",
+  "--design-editor-spacing-fuchsia",
 ];
 
 let editorBridgeThemeVarsCache: {
@@ -654,12 +662,8 @@ interface DesignCanvasProps {
   externalSnapshotHtml?: string;
   snapshotOnly?: boolean;
   blockPreviewInteraction?: boolean;
-  onExternalContentSnapshot?: (snapshot: {
-    url: string;
-    html: string;
-    status?: number;
-    contentType?: string;
-  }) => void;
+  writableSourcePath?: string;
+  onExternalContentSnapshot?: (snapshot: LiveScreenSnapshot) => void;
   onRuntimeLayerSnapshot?: (snapshot: {
     html: string;
     nodeCount: number;
@@ -1506,6 +1510,7 @@ export function DesignCanvas({
   snapshotOnly = false,
   blockPreviewInteraction = false,
   onExternalContentSnapshot,
+  writableSourcePath,
   onRuntimeLayerSnapshot,
   onRuntimeLayerSnapshotReadinessChange,
   onReserveVisualEditSnapshot,
@@ -1601,7 +1606,7 @@ export function DesignCanvas({
   hiddenSelectors = NO_SELECTORS,
   onExitPinMode,
   registerRuntimeBridge = true,
-  registerLiveEditPreview = registerRuntimeBridge,
+  registerLiveEditPreview: registerLiveEditPreviewProp = registerRuntimeBridge,
   designId,
   publicVisualEdit = false,
   reviewCanPost = false,
@@ -2464,6 +2469,7 @@ export function DesignCanvas({
   );
   const embeddedGestureBridgeForCurrentState = useMemo(
     () =>
+      ANIMATION_PAUSE_BRIDGE_SCRIPT +
       EMBEDDED_WHEEL_BRIDGE_SCRIPT.replace(
         "__EMBEDDED_WHEEL_FORWARDING_ENABLED__",
         "false",
@@ -2477,6 +2483,7 @@ export function DesignCanvas({
   // bridge at all (see buildInteractPreviewDocument).
   const embeddedGestureBridgeForSrcdoc = useMemo(
     () =>
+      ANIMATION_PAUSE_BRIDGE_SCRIPT +
       EMBEDDED_WHEEL_BRIDGE_SCRIPT.replace(
         "__EMBEDDED_WHEEL_FORWARDING_ENABLED__",
         isEmbeddedFrame ? "true" : "false",
@@ -2489,6 +2496,7 @@ export function DesignCanvas({
   const includeLiveEditEditorChrome = !readOnly;
   const liveEditBridgeScript = useMemo(() => {
     if (!urlBackedFrame) return "";
+    if (interactMode) return INTERACT_CAPTURE_BRIDGE_SCRIPT;
     return (
       LIVE_ROUTE_BRIDGE_SCRIPT +
       (includeLiveEditEditorChrome
@@ -2507,6 +2515,7 @@ export function DesignCanvas({
     editorChromeBridgeForCurrentState,
     embeddedGestureBridgeForCurrentState,
     includeLiveEditEditorChrome,
+    interactMode,
     urlBackedFrame,
   ]);
   const liveEditBridgeKey = useMemo(
@@ -2517,12 +2526,15 @@ export function DesignCanvas({
     bridgeUrl,
     liveEditBridgeKey,
   );
-  // Interact hands a page to itself: the editor injects nothing into it, so a
-  // running app loads from its own address instead of through the editor bridge.
   const usesLiveEditInjectedBridge =
-    !interactMode &&
+    (!interactMode ||
+      Boolean(
+        effectiveLiveEditRegistrationCapability ?? effectiveLiveEditCapability,
+      )) &&
     sourceType === "localhost" &&
     Boolean(bridgeUrl && effectivePreviewToken && rawExternalPreviewUrl);
+  const registerLiveEditPreview =
+    registerLiveEditPreviewProp || (interactMode && usesLiveEditInjectedBridge);
   // Only markup the editor owns runs the theme bridge. A URL or running app is
   // another page's document, so its screen has no theme override.
   usePreviewThemeChannel({
@@ -2550,6 +2562,7 @@ export function DesignCanvas({
   const usesLiveEditEditorBridge =
     usesLiveEditInjectedBridge &&
     includeLiveEditEditorChrome &&
+    !interactMode &&
     !bridgeRegistrationFailedForCurrentKey;
   const effectiveRegisteredLiveEditBridgeKey =
     registeredLiveEditBridgeKey ??
@@ -2566,16 +2579,16 @@ export function DesignCanvas({
     previewUrl: rawExternalPreviewUrl,
     hasSnapshotConsumer: Boolean(onExternalContentSnapshot),
   });
-  const liveEditExternalPreviewUrl = interactMode
-    ? null
-    : resolveLiveEditPreviewUrl({
+  const liveEditExternalPreviewUrl = usesLiveEditInjectedBridge
+    ? resolveLiveEditPreviewUrl({
         sourceType,
         bridgeUrl,
         previewToken: effectivePreviewToken,
         previewUrl: rawExternalPreviewUrl,
         bridgeKey: liveEditBridgeKey,
         registeredBridgeKey: effectiveRegisteredLiveEditBridgeKey,
-      });
+      })
+    : null;
   const useCurrentIframeContent =
     interactMode ||
     (sourceType !== "localhost" &&
@@ -2699,6 +2712,7 @@ export function DesignCanvas({
     !liveEditBridgeRegistered;
   const showProactiveLocalNetworkAccessPrompt =
     allowLocalNetworkAccessPrompt &&
+    !interactMode &&
     usesLiveEditInjectedBridge &&
     localNetworkAccessPermissionState === "prompt" &&
     !liveEditBridgeRegistered &&
@@ -2726,9 +2740,9 @@ export function DesignCanvas({
   runtimeReplacementKeyRef.current = runtimeReplacementKey;
 
   // A page served from another origin is handed the editor bridge to install.
-  // Interact never does: the page is left as it is.
   const containerPreview = useMemo(() => {
-    if (interactMode || usesLiveEditInjectedBridge) return false;
+    if (usesLiveEditInjectedBridge) return false;
+    if (interactMode && sourceType !== "fusion") return false;
     if (!externalPreviewUrl || typeof window === "undefined") return false;
     try {
       return (
@@ -2739,10 +2753,17 @@ export function DesignCanvas({
     } catch {
       return false;
     }
-  }, [externalPreviewUrl, interactMode, usesLiveEditInjectedBridge]);
+  }, [
+    externalPreviewUrl,
+    interactMode,
+    sourceType,
+    usesLiveEditInjectedBridge,
+  ]);
   const installedBridgeKeyRef = useRef<string | null>(null);
   const sendBridgeToContainer = useCallback(() => {
-    if (!containerPreview || !includeLiveEditEditorChrome) return;
+    if (!containerPreview || (!interactMode && !includeLiveEditEditorChrome)) {
+      return;
+    }
     const target = iframeRef.current?.contentWindow;
     if (!target || !externalPreviewUrl) return;
     if (installedBridgeKeyRef.current === liveEditBridgeKey) return;
@@ -2777,6 +2798,7 @@ export function DesignCanvas({
     containerPreview,
     externalPreviewUrl,
     includeLiveEditEditorChrome,
+    interactMode,
     liveEditBridgeKey,
     liveEditBridgeScript,
   ]);
@@ -3470,6 +3492,27 @@ export function DesignCanvas({
     setExternalSnapshotState({ url: previewUrl, status: "loading" });
     void (async () => {
       try {
+        let sourceRevision: LiveScreenSnapshot["sourceRevision"];
+        let sourceReadError: string | undefined;
+        if (designId && connectionId && writableSourcePath) {
+          try {
+            const source = await callAction<{ versionHash: string }>(
+              "read-local-file",
+              { designId, connectionId, path: writableSourcePath },
+              { method: "GET", signal: controller.signal },
+            );
+            sourceRevision = {
+              designId,
+              connectionId,
+              path: writableSourcePath,
+              versionHash: source.versionHash,
+            };
+          } catch (error) {
+            sourceReadError =
+              error instanceof Error ? error.message : String(error);
+          }
+          if (controller.signal.aborted) return;
+        }
         const response = await fetch(endpoint, {
           method: "GET",
           headers: {
@@ -3536,6 +3579,8 @@ export function DesignCanvas({
         onExternalContentSnapshotRef.current?.({
           url: previewUrl,
           html: stamped,
+          sourceRevision,
+          sourceReadError,
           status: payload.status,
           contentType: payload.contentType,
         });
@@ -3558,6 +3603,10 @@ export function DesignCanvas({
     };
   }, [
     bridgeUrl,
+    designId,
+    connectionId,
+    writableSourcePath,
+    previewReloadNonce,
     externalSnapshotRetryNonce,
     rawExternalPreviewUrl,
     requiresExternalSourceSnapshot,
@@ -3978,6 +4027,7 @@ export function DesignCanvas({
   const sameOriginBridgePending =
     containerPreview &&
     includeLiveEditEditorChrome &&
+    !interactMode &&
     readyIframeDocumentIdentity !== iframeDocumentIdentity;
 
   useEffect(() => {
@@ -4647,6 +4697,9 @@ export function DesignCanvas({
           runtimeReloadingFromDocumentIdRef.current = undefined;
           onRuntimeReload?.();
         }
+        if (readyRuntimeLayerDocumentIdRef.current !== documentId) {
+          iframePointerSelectionGenerationRef.current = undefined;
+        }
         readyRuntimeLayerDocumentIdRef.current = documentId;
         bridgeReadyRef.current = true;
         editorChromeReadyRef.current = true;
@@ -4675,6 +4728,10 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-select") {
+        if (e.data.hostEcho === true && !selectedSelectorRef.current) return;
+        const generation = e.data.selectionGeneration;
+        iframePointerSelectionGenerationRef.current =
+          typeof generation === "number" ? generation : undefined;
         const activePreviewFrame = iframeRef.current;
         const reported = e.data.payload as
           | { selector?: string; sourceId?: string; runtimeSourceId?: string }
@@ -5835,6 +5892,9 @@ export function DesignCanvas({
   // Mirror the selection down only when it changes, so stale re-posts can't
   // race a fast click and re-highlight the old element.
   const lastSelectionMirrorSignatureRef = useRef<string | null>(null);
+  const iframePointerSelectionGenerationRef = useRef<number | undefined>(
+    undefined,
+  );
   const forceSelectionMirrorResyncRef = useRef(true);
   const suppressMirrorSelectorsRef = useRef<string[] | null>(null);
   const iframeClearedSelectorRef = useRef<string | null>(null);
@@ -5854,6 +5914,11 @@ export function DesignCanvas({
     iframe.contentWindow?.postMessage(
       {
         type: "set-editor-chrome-scale",
+        spacingLabels: {
+          padding: t("editPanel.labels.padding"),
+          margin: t("editPanel.labels.margin"),
+          gap: t("editPanel.labels.gap"),
+        },
         scaleX: effectiveEditorChromeScaleX,
         scaleY: effectiveEditorChromeScaleY,
       },
@@ -5927,6 +5992,9 @@ export function DesignCanvas({
               type: "select-element",
               selector: selectedSelector,
               selectorCandidates: selectedSelectorCandidates,
+              mirror: true,
+              afterSelectionGeneration:
+                iframePointerSelectionGenerationRef.current,
             }
           : { type: "clear-selection" },
         "*",
@@ -5971,6 +6039,7 @@ export function DesignCanvas({
       "*",
     );
   }, [
+    t,
     handToolActive,
     effectiveEditorChromeScaleX,
     effectiveEditorChromeScaleY,
@@ -8290,6 +8359,7 @@ export function DesignCanvas({
         />
       ) : null}
       {bridgeRegistrationFailedForCurrentKey &&
+      !interactMode &&
       !showProactiveLocalNetworkAccessPrompt &&
       localNetworkAccessDismissedForKey !== liveEditBridgeKey ? (
         <LocalNetworkAccessPrompt

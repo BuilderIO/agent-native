@@ -26,7 +26,16 @@ export type DesignCanvasEmbeddedFrame = {
 
 export type TextCommitStatus = "accepted" | "refused";
 
+export interface LocalhostSourceRevision {
+  designId: string;
+  connectionId: string;
+  path: string;
+  versionHash: string;
+}
+
 export interface LiveScreenSnapshot {
+  sourceRevision?: LocalhostSourceRevision;
+  sourceReadError?: string;
   url: string;
   html: string;
   status?: number;
@@ -120,8 +129,6 @@ export interface PatchProofState {
   error?: string;
   createdAt: number;
 }
-
-export type ResponsiveEditScope = "cascade-smaller" | "only";
 
 export interface RetryablePrompt {
   prompt: string;

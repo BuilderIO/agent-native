@@ -84,7 +84,7 @@ async function enterFocusedEditMode(page: Page) {
   ).toContainText("Home");
   await expect(page.locator("[data-screen-shell]")).toHaveCount(1);
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Edit"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')
     .press("Enter");
   await expect(
     page
@@ -224,9 +224,7 @@ test("selected Frame exports isolate ancestor backgrounds while Screen export pr
     .click();
   await expect(page.locator("[data-screen-shell]")).toHaveCount(1);
   await expect(
-    page.locator(
-      "[data-design-interact-floating-bar] [data-design-interact-route]",
-    ),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
   const responsiveMenuExport = await exportPngPixelsFromFileMenu(page);
   expect(responsiveMenuExport.corner).toEqual([18, 52, 86, 255]);

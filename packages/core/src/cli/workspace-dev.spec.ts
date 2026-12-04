@@ -19,6 +19,7 @@ vi.mock("node:child_process", async (importOriginal) => ({
   spawnSync: spawnSyncMock,
 }));
 
+import { workspaceAppAddressProblem } from "../shared/workspace-links.js";
 import {
   DEFAULT_PROXY_READY_TIMEOUT_MS,
   initialWorkspaceAppIds,
@@ -200,6 +201,26 @@ describe("workspace dev startup", () => {
         openBrowser: false,
       }),
     ).rejects.toThrow(/loopback/i);
+  });
+
+  it("sends each app's own address in the workspace app list", async () => {
+    tmpDir = makeWorkspace(["dispatch", "notes-app"]);
+    handle = await runWorkspaceDev({
+      root: tmpDir,
+      env: testEnv(),
+      spawnProcess: fakeSpawn().spawnProcess,
+      openBrowser: false,
+    });
+    const { url } = await handle.ready;
+    const apps = (await (
+      await fetch(`${url}/_workspace/apps`)
+    ).json()) as Array<{ id: string; path: string; url: string }>;
+    expect(apps.map((app) => app.url)).toEqual(
+      apps.map((app) => `${url}${app.path}`),
+    );
+    for (const app of apps) {
+      expect(workspaceAppAddressProblem(app)).toBeNull();
+    }
   });
 
   it("uses manifest display names in workspace app responses", async () => {

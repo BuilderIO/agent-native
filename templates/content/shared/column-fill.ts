@@ -37,6 +37,7 @@ export interface ColumnFill {
   propertyId: string;
   instruction: string;
   rewrite: boolean;
+  ruleId: string | null;
   status: ColumnFillStatus;
   total: number;
   settled: number;

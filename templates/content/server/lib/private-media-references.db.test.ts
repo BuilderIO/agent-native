@@ -703,14 +703,26 @@ describe("private media references", () => {
     await db
       .insert(schema.privateMediaReferences)
       .values(ids.map((id) => ({ documentId: page, mediaId: id })));
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
-      getDocumentAction.run({ id: page }, { caller: "mcp" }),
-    );
-    expect(result.privateMediaLinks?.links).toHaveLength(200);
-    expect(result.privateMediaLinks?.links[199]?.src).toBe(
-      `/api/private-media/${ids[199]}`,
-    );
-    expect(result.privateMediaLinks?.omitted).toBe(1);
+    const read = (offset?: number) =>
+      runWithRequestContext({ userEmail: OWNER }, () =>
+        getDocumentAction.run(
+          { id: page, ...(offset === undefined ? {} : { offset }) },
+          { caller: "mcp" },
+        ),
+      );
+    const linked: string[] = [];
+    let result = await read();
+    for (;;) {
+      expect(result.privateMediaLinks?.omitted).toBe(1);
+      linked.push(...(result.privateMediaLinks?.links ?? []).map((l) => l.src));
+      const next = result.contentPage?.nextOffset;
+      if (next === undefined) break;
+      result = await read(next);
+    }
+    expect(linked).toHaveLength(200);
+    expect(new Set(linked).size).toBe(200);
+    expect(linked[199]).toBe(`/api/private-media/${ids[199]}`);
+    expect(linked).not.toContain(`/api/private-media/${ids[200]}`);
   });
 
   it("gives image links to an agent reading a private page by its share link", async () => {

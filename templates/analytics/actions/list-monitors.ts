@@ -14,6 +14,7 @@ export default defineAction({
   schema: z.object({}),
   http: { method: "GET" },
   grounding: true,
+  mcpTool: "search",
   run: async (_args, ctx) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

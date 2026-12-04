@@ -195,7 +195,7 @@ describe("ordinary database setup through external MCP", () => {
     expect([...toolByName.keys()]).toEqual(
       expect.arrayContaining(requiredTools),
     );
-    expect([...toolByName.keys()]).not.toEqual(
+    expect([...toolByName.keys()]).toEqual(
       expect.arrayContaining([
         "attach-content-database-source",
         "bind-content-database-source-field",

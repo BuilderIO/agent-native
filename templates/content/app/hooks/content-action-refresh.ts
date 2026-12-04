@@ -68,6 +68,7 @@ const DOCUMENT_MUTATIONS = new Set([
   "restore-content-database",
   "restore-document-version",
   "set-document-discoverability",
+  "set-document-full-width",
   "set-document-property",
   "set-image-alt-text",
   "sync-github-folder",

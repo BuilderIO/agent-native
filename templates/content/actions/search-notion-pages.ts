@@ -17,6 +17,7 @@ export default defineAction({
     query: z.string().default(""),
   }),
   http: { method: "GET" },
+  mcpTool: "search",
   run: async ({ query }): Promise<NotionSearchResponse> => {
     const owner = getCurrentNotionOwner();
     const conn = await requireNotionConnectionForOwner(

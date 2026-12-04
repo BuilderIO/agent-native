@@ -2,6 +2,7 @@ import {
   DEFAULT_INTERACT_DEVICE_PRESET,
   INTERACT_CUSTOM_DEVICE_NAME,
   INTERACT_DEVICE_PRESETS,
+  type InteractDeviceCategory,
   type InteractDevicePreset,
 } from "@shared/interact-device-presets";
 
@@ -46,6 +47,57 @@ export function resolveInteractDeviceForScreen(screen?: {
       height,
     }
   );
+}
+
+export type InteractFormat = "responsive" | "fixed";
+
+export const DEFAULT_INTERACT_FORMAT: InteractFormat = "fixed";
+
+export function isInteractFormat(value: unknown): value is InteractFormat {
+  return value === "responsive" || value === "fixed";
+}
+
+export const INTERACT_FIXED_WIDTH_RANGE = { min: 240, max: 3840 } as const;
+export const INTERACT_FIXED_HEIGHT_RANGE = { min: 240, max: 4000 } as const;
+
+function clampInteractFixedSize(
+  value: number,
+  range: { min: number; max: number },
+): number {
+  return Math.min(range.max, Math.max(range.min, Math.round(value)));
+}
+
+export function resolveInteractFixedSize(
+  current: { width: number; height: number },
+  typed: { width?: number; height?: number },
+): InteractDevicePreset {
+  return resolveInteractDeviceForScreen({
+    width: clampInteractFixedSize(
+      typed.width ?? current.width,
+      INTERACT_FIXED_WIDTH_RANGE,
+    ),
+    height: clampInteractFixedSize(
+      typed.height ?? current.height,
+      INTERACT_FIXED_HEIGHT_RANGE,
+    ),
+  });
+}
+
+export function resolveInteractPreviewSize(params: {
+  format: InteractFormat;
+  category: InteractDeviceCategory | undefined;
+  device: { width: number; height: number };
+  available: { width: number; height: number } | null;
+}): { width: number; height: number } {
+  const { format, category, device, available } = params;
+  if (format === "fixed" || !available) {
+    return { width: device.width, height: device.height };
+  }
+  const fills = category !== "tablet" && category !== "phone";
+  return {
+    width: fills ? available.width : Math.min(device.width, available.width),
+    height: available.height,
+  };
 }
 
 export function formatInteractZoom(zoom: number): string {

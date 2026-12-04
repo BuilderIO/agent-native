@@ -23,7 +23,6 @@ import {
   resolveCodeLayerTarget,
   type AutoLayoutEditIntent,
   type BooleanSubtractEditIntent,
-  type ClassEditIntent,
   type CodeLayerSource,
   type EditIntent,
   type UnwrapEditIntent,
@@ -31,7 +30,6 @@ import {
 } from "../shared/code-layer.js";
 import { agentSelectionDescriptor } from "../shared/collab-selection.js";
 import { linkedComponentRootForNode } from "../shared/component-links.js";
-import type { TailwindBreakpointPrefix } from "../shared/design-state.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import {
   ensureGoogleFontLinkInHtmlString,
@@ -41,13 +39,7 @@ import {
   planLocalJsxVisualEdit,
   type LocalJsxLeafIntent,
 } from "../shared/local-jsx-visual-edit.js";
-import {
-  breakpointUpperBoundPx,
-  normalizeCssPropertyName,
-  planBreakpointStyleWrite,
-  utilityStem,
-  widthToPrefix,
-} from "../shared/responsive-classes.js";
+import { normalizeCssPropertyName } from "../shared/responsive-classes.js";
 import { designSourceTypeFromData } from "../shared/source-mode.js";
 import applyComponentPropEditAction from "./apply-component-prop-edit.js";
 import readLocalFileAction from "./read-local-file.js";
@@ -79,195 +71,6 @@ function editIntentLabel(intent: EditIntent): string {
 }
 
 type VisualEditActionSource = CodeLayerSource & { html?: string };
-
-const TAILWIND_PREFIXES = ["base", "sm", "md", "lg", "xl", "2xl"] as const;
-
-function resolveActivePrefix(
-  activeBreakpoint?: TailwindBreakpointPrefix | null,
-  activeFrameWidthPx?: number | null,
-): TailwindBreakpointPrefix | null {
-  if (activeBreakpoint != null) return activeBreakpoint;
-  if (activeFrameWidthPx != null) return widthToPrefix(activeFrameWidthPx);
-  return null;
-}
-
-function stemFromToken(token: string): string {
-  const prefixMatch = /^(?:2xl|xl|lg|md|sm):/.exec(token);
-  const utility = prefixMatch ? token.slice(prefixMatch[0].length) : token;
-  return utilityStem(utility);
-}
-
-function scopeClassIntentToBreakpoint(
-  intent: ClassEditIntent,
-  prefix: TailwindBreakpointPrefix,
-): EditIntent {
-  if (prefix === "base") return intent;
-
-  if (intent.operation === "add") {
-    const tokens =
-      intent.classNames ?? (intent.className ? [intent.className] : []);
-    if (tokens.length !== 1 || !tokens[0]) return intent;
-    return {
-      kind: "responsive-class",
-      target: intent.target,
-      prefix,
-      operation: "add",
-      utility: tokens[0],
-    };
-  }
-
-  if (intent.operation === "replace") {
-    if (!intent.to) return intent;
-    return {
-      kind: "responsive-class",
-      target: intent.target,
-      prefix,
-      operation: "replace",
-      utility: intent.to,
-      from: intent.from,
-    };
-  }
-
-  if (intent.operation === "remove") {
-    const tokens =
-      intent.classNames ?? (intent.className ? [intent.className] : []);
-    if (tokens.length !== 1 || !tokens[0]) return intent;
-    return {
-      kind: "responsive-class",
-      target: intent.target,
-      prefix,
-      operation: "remove",
-      stem: stemFromToken(tokens[0]),
-    };
-  }
-
-  return intent;
-}
-
-function scopeIntentToFramerBound(
-  intent: EditIntent,
-  maxWidthPx: number,
-): EditIntent {
-  if (intent.kind === "class") {
-    if (intent.operation === "add" || intent.operation === "replace") {
-      const tokens =
-        intent.operation === "replace"
-          ? intent.to
-            ? [intent.to]
-            : []
-          : (intent.classNames ?? (intent.className ? [intent.className] : []));
-      if (tokens.length !== 1 || !tokens[0]) return intent;
-      return {
-        kind: "responsive-class",
-        target: intent.target,
-        prefix: "base", // ignored when maxWidthPx is set
-        maxWidthPx,
-        operation: intent.operation,
-        utility: tokens[0],
-      };
-    }
-    if (intent.operation === "remove") {
-      const tokens =
-        intent.classNames ?? (intent.className ? [intent.className] : []);
-      if (tokens.length !== 1 || !tokens[0]) return intent;
-      return {
-        kind: "responsive-class",
-        target: intent.target,
-        prefix: "base",
-        maxWidthPx,
-        operation: "remove",
-        stem: stemFromToken(tokens[0]),
-      };
-    }
-    return intent;
-  }
-
-  if (intent.kind === "style") {
-    if (intent.operation === "remove") return intent;
-    const plan = planBreakpointStyleWrite({
-      property: intent.property,
-      value: intent.value,
-      upperBoundPx: maxWidthPx,
-    });
-    if (plan.mode === "class") {
-      return {
-        kind: "responsive-class",
-        target: intent.target,
-        prefix: "base",
-        maxWidthPx: plan.boundPx,
-        operation: "replace",
-        utility: plan.utility,
-      };
-    }
-    if (plan.mode === "media") {
-      return {
-        kind: "breakpoint-style",
-        target: intent.target,
-        maxWidthPx: plan.maxWidthPx,
-        property: plan.property,
-        value: plan.value,
-        operation: "set",
-      };
-    }
-    return intent;
-  }
-
-  return intent;
-}
-
-// An absent set, or one whose list is missing or empty, means "no
-// breakpoints". A set or entry of any other shape is damaged data: reading
-// around it would let a delete remove the layer at every width.
-function readBreakpointWidths(rawSet: unknown): number[] | "damaged" {
-  if (rawSet == null) return [];
-  if (typeof rawSet !== "object" || Array.isArray(rawSet)) return "damaged";
-  const list = (rawSet as { breakpoints?: unknown }).breakpoints;
-  if (list === undefined) return [];
-  if (!Array.isArray(list)) return "damaged";
-  const widths: number[] = [];
-  for (const entry of list) {
-    const width = (entry as { widthPx?: unknown } | null)?.widthPx;
-    if (typeof width !== "number" || !Number.isFinite(width)) return "damaged";
-    widths.push(width);
-  }
-  return widths;
-}
-
-function resolveFramerBoundFromDesignData(
-  designData: string | null,
-  fileId: string,
-  activeFrameWidthPx: number,
-):
-  | { kind: "bound"; boundPx: number }
-  | { kind: "base" }
-  | { kind: "unknown" }
-  | { kind: "unreadable" } {
-  if (!designData) return { kind: "unknown" };
-  try {
-    const parsed = JSON.parse(designData) as Record<string, unknown>;
-    const widths = readBreakpointWidths(parsed.breakpointSet);
-    if (widths === "damaged") return { kind: "unreadable" };
-    if (widths.length === 0) return { kind: "unknown" };
-
-    const metadataByFileId = parsed.screenMetadata as
-      | Record<string, { width?: unknown } | undefined>
-      | undefined;
-    const rawScreenWidth = metadataByFileId?.[fileId]?.width;
-    const screenWidthPx =
-      typeof rawScreenWidth === "number" && Number.isFinite(rawScreenWidth)
-        ? rawScreenWidth
-        : null;
-
-    const boundPx = breakpointUpperBoundPx(
-      widths,
-      activeFrameWidthPx,
-      screenWidthPx,
-    );
-    return boundPx === null ? { kind: "base" } : { kind: "bound", boundPx };
-  } catch {
-    return { kind: "unreadable" };
-  }
-}
 
 function parseJsonString(value: unknown): unknown {
   if (typeof value !== "string") return value;
@@ -424,20 +227,15 @@ const intentSchema = z.preprocess(
         .int()
         .positive()
         .describe(
-          "Inclusive upper viewport bound (px). The declaration persists as a managed '@media (max-width: <bound>px)' rule in the <style data-agent-native-breakpoints> block — the fallback for values responsive class prefixes can't express (exact px positions, rgb()/calc() values). Use breakpointUpperBoundPx semantics: just below the next-wider breakpoint frame.",
+          "The max-width (px) of the existing '@media (max-width: <bound>px)' override in the <style data-agent-native-breakpoints> block.",
         ),
       property: z
         .string()
-        .describe("CSS property to set (camelCase or kebab-case)."),
-      value: z
-        .string()
-        .optional()
-        .describe("CSS value. Required for operation 'set'."),
+        .describe("CSS property to clear (camelCase or kebab-case)."),
       operation: z
-        .enum(["set", "remove"])
-        .optional()
+        .literal("remove")
         .describe(
-          "'set' (default) writes/overwrites the scoped declaration; 'remove' deletes it so the base value cascades back down.",
+          "Deletes the width-scoped override so the base value applies at every width. Designs no longer gain new width-scoped overrides.",
         ),
     }),
     z.object({
@@ -748,131 +546,7 @@ async function persistDesignFileEdit(file: {
   }
 }
 
-type ScopeOptions = {
-  activeBreakpoint?: TailwindBreakpointPrefix | null;
-  activeFrameWidthPx?: number | null;
-  maxWidthPx?: number | null;
-  designData?: string | null;
-  fileId?: string;
-};
-
-// Mirrors the editor's Delete (commands/delete-selection.ts): on a frame
-// narrower than the base, the layer is hidden at that width, not removed at
-// every width. The base frame, or a design with no breakpoint set, deletes.
-function deleteHideBoundPx(
-  source: VisualEditActionSource,
-  options: ScopeOptions,
-): number | null {
-  const { activeBreakpoint, activeFrameWidthPx, maxWidthPx } = options;
-  if (maxWidthPx != null) return maxWidthPx;
-  if (
-    source.kind !== "design-file" ||
-    activeBreakpoint != null ||
-    activeFrameWidthPx == null
-  ) {
-    return null;
-  }
-  const bound = resolveFramerBoundFromDesignData(
-    options.designData ?? null,
-    options.fileId ?? "",
-    activeFrameWidthPx,
-  );
-  return bound.kind === "bound" ? bound.boundPx : null;
-}
-
-function scopeIntentForSource(
-  intent: EditIntent,
-  source: VisualEditActionSource,
-  options: ScopeOptions,
-): EditIntent {
-  let scoped = intent;
-  const {
-    activeBreakpoint,
-    activeFrameWidthPx,
-    maxWidthPx,
-    designData,
-    fileId,
-  } = options;
-
-  if (scoped.kind === "deleteNode") {
-    const hideBoundPx = deleteHideBoundPx(source, options);
-    return hideBoundPx == null
-      ? scoped
-      : scopeIntentToFramerBound(
-          {
-            kind: "style",
-            target: scoped.target,
-            property: "display",
-            value: "none",
-          },
-          hideBoundPx,
-        );
-  }
-
-  if (
-    maxWidthPx != null &&
-    (scoped.kind === "class" || scoped.kind === "style")
-  ) {
-    return scopeIntentToFramerBound(scoped, maxWidthPx);
-  }
-
-  if (source.kind !== "design-file" || activeBreakpoint != null) {
-    const activePrefix = resolveActivePrefix(
-      activeBreakpoint,
-      activeFrameWidthPx,
-    );
-    if (activePrefix !== null && scoped.kind === "class") {
-      return scopeClassIntentToBreakpoint(scoped, activePrefix);
-    }
-    return scoped;
-  }
-
-  if (
-    activeFrameWidthPx == null ||
-    (scoped.kind !== "class" && scoped.kind !== "style")
-  ) {
-    return scoped;
-  }
-
-  const bound = resolveFramerBoundFromDesignData(
-    designData ?? null,
-    fileId ?? "",
-    activeFrameWidthPx,
-  );
-  if (bound.kind === "bound") {
-    scoped = scopeIntentToFramerBound(scoped, bound.boundPx);
-  } else if (
-    (bound.kind === "unknown" || bound.kind === "unreadable") &&
-    scoped.kind === "class"
-  ) {
-    const activePrefix = resolveActivePrefix(null, activeFrameWidthPx);
-    if (activePrefix !== null) {
-      scoped = scopeClassIntentToBreakpoint(scoped, activePrefix);
-    }
-  }
-  return scoped;
-}
-
 type VisualEditPatchResult = ReturnType<typeof applyVisualEdit>;
-
-// A deleteNode that was scoped into a breakpoint hide would otherwise report a
-// generic style edit; say which one happened.
-function describeScopedDelete(
-  intent: EditIntent,
-  scoped: EditIntent,
-  result: VisualEditPatchResult["result"],
-): VisualEditPatchResult["result"] {
-  if (intent.kind !== "deleteNode" || scoped.kind !== "breakpoint-style") {
-    return result;
-  }
-  return {
-    ...result,
-    message:
-      result.status === "applied"
-        ? `Hidden at viewport widths <= ${scoped.maxWidthPx}px (display: none scoped to that breakpoint). The layer was not deleted and still renders on wider frames; delete it from the base frame to remove it at every width.`
-        : `Could not hide the layer at viewport widths <= ${scoped.maxWidthPx}px, and it was not deleted: ${result.message ?? result.status}`,
-  };
-}
 
 function rebindBatchIntent(
   intent: EditIntent,
@@ -949,48 +623,41 @@ function applyIntentBatch(
   html: string,
   intents: EditIntent[],
   source: CodeLayerSource,
-  scope: (intent: EditIntent) => EditIntent,
 ): {
   content: string;
   projection: VisualEditPatchResult["projection"];
   results: VisualEditPatchResult["result"][];
-  scopedIntents: EditIntent[];
 } {
   let content = html;
   let onlyPropertyEdits = true;
   let projection: VisualEditPatchResult["projection"] | undefined;
   const results: VisualEditPatchResult["result"][] = [];
-  const scopedIntents: EditIntent[] = [];
 
   for (const intent of intents) {
-    const scoped = scope(
+    const edit: EditIntent =
       content === html
         ? intent
-        : rebindBatchIntent(intent, html, content, source, onlyPropertyEdits),
-    );
-    const patch = applyVisualEdit(content, scoped, { source });
-    scopedIntents.push(scoped);
-    results.push(describeScopedDelete(intent, scoped, patch.result));
+        : rebindBatchIntent(intent, html, content, source, onlyPropertyEdits);
+    const patch = applyVisualEdit(content, edit, { source });
+    results.push(patch.result);
     projection = patch.projection;
     if (patch.result.status !== "applied") {
       return {
         content: html,
         projection: buildCodeLayerProjection(html, { source }),
         results,
-        scopedIntents,
       };
     }
     content = patch.content;
     onlyPropertyEdits &&=
-      ["style", "class", "attribute", "textContent"].includes(scoped.kind) &&
-      !(scoped.kind === "textContent" && scoped.html !== undefined);
+      ["style", "class", "attribute", "textContent"].includes(edit.kind) &&
+      !(edit.kind === "textContent" && edit.html !== undefined);
   }
 
   return {
     content,
     projection: projection!,
     results,
-    scopedIntents,
   };
 }
 
@@ -1035,29 +702,6 @@ function targetRefsForIntent(
   }
   if ("targetId" in intent) refs.push({ nodeId: intent.targetId });
   return refs;
-}
-
-function responsiveStyleRemovalResult() {
-  return {
-    status: "needsAgent" as const,
-    changed: false,
-    message:
-      "Responsive style removal requires a scoped reset operation; no source was changed.",
-  };
-}
-
-// Legacy min-width prefixes have no non-destructive form of Delete, and an
-// unreadable breakpoint set cannot say whether the frame is the base. Refuse
-// rather than remove the layer at every width.
-function unscopableDeleteResult(reason: "legacy-prefix" | "unreadable") {
-  return {
-    status: "needsAgent" as const,
-    changed: false,
-    message:
-      reason === "legacy-prefix"
-        ? "deleteNode cannot be scoped to a legacy min-width activeBreakpoint; no source was changed. Pass activeFrameWidthPx or maxWidthPx to hide the layer at that width, or omit the scope to delete it at every width."
-        : "The design's breakpoint data could not be read, so a scoped delete cannot tell whether this frame is the base; no source was changed.",
-  };
 }
 
 type FontLinkReport = {
@@ -1129,11 +773,8 @@ export default defineAction({
     "Pass one intent or an ordered array of intents; batched intents are folded into one persisted write. " +
     "Supports safe inline style, class, and leaf textContent edits on inline/SQL HTML files, plus diff-first literal leaf JSX edits on consented localhost files; escalates ambiguous, dynamic, repeated, shared, or structural JSX edits without writing. " +
     "Intent kinds (intent.kind, exact literal required): style, class, breakpoint-style, textContent (leaf text — there is no 'set-text' kind), attribute, deleteNode, moveNode, wrapNodes, booleanSubtract, unwrap, autoLayout. booleanSubtract creates an editable SVG mask from at least two consecutive sibling rectangles/ellipses; operands must be positioned with pixel geometry and solid fills. " +
-    "Responsive editing (§6.4): pass activeFrameWidthPx (the active breakpoint frame width, matching the UI's breakpoint bar) to scope class AND style edits Framer-style — overrides apply below the next-wider frame and cascade down; the widest frame is the base. " +
-    "deleteNode follows the editor's Delete: on a narrower frame it HIDES the layer at that width (scoped display:none) and says so in the result; on the base frame or with no scope it removes the layer at every width. " +
-    "Setting font-family on a design-file also links the family's Google Fonts stylesheet in the screen's <head>, like the editor, but only for fonts in the toolkit's built-in list; any other family (system fonts, or a Google font the list lacks) is not linked and the result's fontLinks reports it as unlisted. " +
-    "Raw CSS values persist as managed @media rules (<style data-agent-native-breakpoints>); Tailwind-utility values become max-[<bound>px]: classes. " +
-    "Pass activeBreakpoint to force legacy min-width prefix scoping for class edits, or maxWidthPx for an explicit desktop-down bound. Omit all three for base (global) behaviour.",
+    "Edits apply at every width. For layouts that adapt to width, edit the intrinsic layout instead: flex wrap, fill/hug sizing, min/max sizes, and auto-fit grid columns (grid-template-columns: repeat(auto-fit, minmax(<min>, 1fr))). breakpoint-style only removes a width-scoped override an older design already has. " +
+    "Setting font-family on a design-file also links the family's Google Fonts stylesheet in the screen's <head>, like the editor, but only for fonts in the toolkit's built-in list; any other family (system fonts, or a Google font the list lacks) is not linked and the result's fontLinks reports it as unlisted.",
   schema: z.object({
     source: sourceSchema.describe(
       "Edit source. Use kind=design-file with designId/filename or fileId to persist into SQL; kind=inline-html with html for a preview-only patch.",
@@ -1153,78 +794,14 @@ export default defineAction({
       .describe(
         "For local-file sources only, persist the proposed edit through write-local-file. Omit/false to return a proposed diff without writing. Local persistence requires the existing human write-consent grant and an exact bridge version hash.",
       ),
-    activeBreakpoint: z
-      .enum(TAILWIND_PREFIXES)
-      .optional()
-      .describe(
-        "Active canvas breakpoint prefix. When set and the intent is a 'class' edit, the change is written as a breakpoint-scoped Tailwind class (e.g. 'md:text-lg') instead of a global class. 'base' writes an unprefixed class (same as omitting this field). Takes priority over activeFrameWidthPx.",
-      ),
-    activeFrameWidthPx: z
-      .number()
-      .int()
-      .positive()
-      .optional()
-      .describe(
-        "Active breakpoint frame width in pixels — matches the UI's breakpoint bar. For design-file sources whose design has a breakpoint set, 'class' AND 'style' intents are scoped Framer-style: overrides apply below the next-wider frame (max-[<bound>px]: classes, or managed @media rules for raw CSS values); the widest frame is the base and writes unscoped (a 'deleteNode' there removes the layer; on a narrower frame it hides it). When the design has no breakpoint set (or for inline-html sources) class edits fall back to the legacy min-width Tailwind prefix via widthToPrefix. Ignored when activeBreakpoint is provided.",
-      ),
-    maxWidthPx: z
-      .number()
-      .int()
-      .positive()
-      .optional()
-      .describe(
-        "Explicit Framer desktop-down bound (px): scope this edit to apply at viewport widths <= this value. Overrides activeBreakpoint/activeFrameWidthPx derivation. Applies to 'class' and 'style' intents; a 'deleteNode' hides the layer at or below this width instead of removing it.",
-      ),
   }),
   retrySafe: visualEditIsRetrySafe,
   mcpTool: "search",
-  run: async (
-    {
-      source,
-      intent,
-      includeContent,
-      persist,
-      activeBreakpoint,
-      activeFrameWidthPx,
-      maxWidthPx,
-    },
-    context,
-  ) => {
+  run: async ({ source, intent, includeContent, persist }, context) => {
     const actionSource = source as VisualEditActionSource;
     const editIntents = (
       Array.isArray(intent) ? intent : [intent]
     ) as EditIntent[];
-    const hasStyleRemoval = editIntents.some(
-      (editIntent) =>
-        editIntent.kind === "style" && editIntent.operation === "remove",
-    );
-
-    if (hasStyleRemoval && maxWidthPx != null) {
-      const result = responsiveStyleRemovalResult();
-      return {
-        result,
-        results: editIntents.map(() => result),
-        persisted: false,
-      };
-    }
-
-    const hasDelete = editIntents.some(
-      (editIntent) => editIntent.kind === "deleteNode",
-    );
-    if (
-      hasDelete &&
-      maxWidthPx == null &&
-      activeBreakpoint != null &&
-      activeBreakpoint !== "base"
-    ) {
-      const result = unscopableDeleteResult("legacy-prefix");
-      return {
-        result,
-        results: editIntents.map(() => result),
-        persisted: false,
-      };
-    }
-
     if (actionSource.kind === "local-file") {
       if (editIntents.length !== 1) {
         return {
@@ -1317,21 +894,6 @@ export default defineAction({
           persisted: false,
         };
       }
-      if (
-        activeBreakpoint != null ||
-        activeFrameWidthPx != null ||
-        maxWidthPx != null
-      ) {
-        return {
-          result: {
-            status: "needsAgent" as const,
-            changed: false,
-            message:
-              "Breakpoint-scoped localhost JSX edits require semantic source inspection in this first deterministic slice.",
-          },
-          persisted: false,
-        };
-      }
       if (editIntent.kind === "style" && editIntent.operation === "remove") {
         return {
           result: {
@@ -1405,12 +967,6 @@ export default defineAction({
         originalContent,
         editIntents,
         codeLayerSource,
-        (editIntent) =>
-          scopeIntentForSource(editIntent, actionSource, {
-            activeBreakpoint,
-            activeFrameWidthPx,
-            maxWidthPx,
-          }),
       );
       const allApplied = batch.results.every(
         (result) => result.status === "applied",
@@ -1441,17 +997,7 @@ export default defineAction({
         filename: actionSource.filename,
         revision: actionSource.revision,
       };
-      const batch = applyIntentBatch(
-        "",
-        editIntents,
-        codeLayerSource,
-        (editIntent) =>
-          scopeIntentForSource(editIntent, actionSource, {
-            activeBreakpoint,
-            activeFrameWidthPx,
-            maxWidthPx,
-          }),
-      );
+      const batch = applyIntentBatch("", editIntents, codeLayerSource);
       return {
         result: batchResult(batch.results, false),
         results: batch.results,
@@ -1460,48 +1006,10 @@ export default defineAction({
     }
 
     const file = await resolveEditableDesignFile(actionSource);
-    const frameBound =
-      activeBreakpoint == null && activeFrameWidthPx != null
-        ? resolveFramerBoundFromDesignData(
-            file.designData,
-            file.id,
-            activeFrameWidthPx,
-          )
-        : null;
-    const refusal =
-      hasStyleRemoval && frameBound?.kind === "bound"
-        ? responsiveStyleRemovalResult()
-        : hasDelete && maxWidthPx == null && frameBound?.kind === "unreadable"
-          ? unscopableDeleteResult("unreadable")
-          : null;
-    if (refusal) {
-      return {
-        result: refusal,
-        results: editIntents.map(() => refusal),
-        projection: buildCodeLayerProjection(file.content, {
-          source: file.codeLayerSource,
-        }),
-        designId: file.designId,
-        fileId: file.id,
-        filename: file.filename,
-        persisted: false,
-        patchedContent: includeContent ? file.content : undefined,
-        bytesBefore: file.content.length,
-        bytesAfter: file.content.length,
-      };
-    }
     const batch = applyIntentBatch(
       file.content,
       editIntents,
       file.codeLayerSource,
-      (editIntent) =>
-        scopeIntentForSource(editIntent, actionSource, {
-          activeBreakpoint,
-          activeFrameWidthPx,
-          maxWidthPx,
-          designData: file.designData,
-          fileId: file.id,
-        }),
     );
     const allApplied = batch.results.every(
       (result) => result.status === "applied",
@@ -1562,28 +1070,23 @@ export default defineAction({
           bytesAfter: file.content.length,
         };
       };
-      const unscoped =
-        activeBreakpoint == null &&
-        activeFrameWidthPx == null &&
-        maxWidthPx == null;
       const oneStyle =
-        batch.scopedIntents.length === 1 &&
-        batch.scopedIntents[0]?.kind === "style" &&
-        batch.scopedIntents[0].operation !== "remove" &&
-        batch.scopedIntents[0].value !== undefined;
+        editIntents.length === 1 &&
+        editIntents[0]?.kind === "style" &&
+        editIntents[0].operation !== "remove";
       const oneText =
-        batch.scopedIntents.length === 1 &&
-        batch.scopedIntents[0]?.kind === "textContent" &&
-        batch.scopedIntents[0].html === undefined;
+        editIntents.length === 1 &&
+        editIntents[0]?.kind === "textContent" &&
+        editIntents[0].html === undefined;
       const styleBatch =
-        batch.scopedIntents.length > 1 &&
-        batch.scopedIntents.every(
+        editIntents.length > 1 &&
+        editIntents.every(
           (editIntent) =>
             editIntent.kind === "style" &&
             editIntent.operation !== "remove" &&
             editIntent.value !== undefined,
         );
-      if (!unscoped || (!oneStyle && !oneText && !styleBatch)) {
+      if (!oneStyle && !oneText && !styleBatch) {
         return noWrite(
           "needsAgent",
           "This linked component edit is not supported by the deterministic linked path. Use apply-component-prop-edit for linked style, text, or layer-name edits; inspect structural, class, removed-style, and breakpoint-scoped changes before writing.",
@@ -1619,7 +1122,7 @@ export default defineAction({
             }>;
           };
       let componentNodeId: string;
-      const firstIntent = batch.scopedIntents[0];
+      const firstIntent = editIntents[0];
       if (
         oneStyle &&
         firstIntent?.kind === "style" &&
@@ -1654,7 +1157,7 @@ export default defineAction({
           string,
           { fileId: string; nodeId: string; styles: Record<string, string> }
         >();
-        for (const [index, editIntent] of batch.scopedIntents.entries()) {
+        for (const [index, editIntent] of editIntents.entries()) {
           if (editIntent.kind !== "style" || editIntent.operation === "remove")
             continue;
           const nodeId = nodeIdFor(editIntent, index);
@@ -1827,11 +1330,15 @@ export default defineAction({
     const persistChange = changed || linksAdded;
 
     const lastResult = batch.results[batch.results.length - 1];
+    const lastIntent = editIntents.reduce<EditIntent | null>(
+      (_, intent) => intent,
+      null,
+    );
     if (lastResult?.target) {
       agentUpdateSelection(file.id, {
         selection: agentSelectionDescriptor(
           lastResult.target,
-          editIntentLabel(batch.scopedIntents[batch.scopedIntents.length - 1]!),
+          lastIntent ? editIntentLabel(lastIntent) : undefined,
         ),
         nodeId: lastResult.target.nodeId,
         editingFile: file.filename,

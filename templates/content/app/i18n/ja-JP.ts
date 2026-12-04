@@ -2,6 +2,22 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "サブアイテム",
+  subItemsParentColumnName: "親アイテム",
+  addSubItem: "サブアイテムを追加",
+  newSubItemTitle: "新しいサブアイテムのタイトル",
+  openSubItemsOf: "{{title}} のサブアイテムを表示",
+  closeSubItemsOf: "{{title}} のサブアイテムを非表示",
+  subItemsContextRow: "一致するサブアイテムがあるため表示されています",
+  failedToAddSubItem: "サブアイテムを追加できませんでした",
+  subItemAddedAtTopLevel:
+    "行は追加されましたが、サブアイテムにはなりませんでした",
+  subItemLoop:
+    "行をそれ自体やそのサブアイテムの下に入れ子にすることはできません。",
+  subItemOneParent: "行に設定できる親アイテムは 1 つだけです。",
+  failedToTurnOnSubItems: "サブアイテムをオンにできませんでした",
+  searchForAParent: "親アイテムを検索",
+  removeParent: "親アイテムを外す",
   fitToWidth: "幅に合わせる",
   githubLinkTitle: "GitHub フォルダーをリンク",
   githubNewCollectionTitle: "GitHub フォルダーから新しいコレクションを作成",
@@ -738,6 +754,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "ローカル作業コピー",
+  workingCopyAdded: "{{time}}に追加",
+  workingCopyUnavailable: "作業コピーは利用できなくなりました",
+  workingCopyMediaUnavailable:
+    "作業コピーのページには画像やメディアを追加できません。",
+  workingCopyLocalMediaHidden:
+    "作業コピーではローカルのメディアは表示されません。",
+  workingCopyBlockHidden: "このブロックは作業コピーでは表示されません。",
   interruptedPicker:
     "前回フォルダーピッカーが完了しなかったため、このブラウザプロフィールでは無効になっています。Agent-Native Desktop、Chrome、Edge、または別の Chromium ブラウザを使用してください。",
   unsupportedElectron:
@@ -1379,6 +1403,8 @@ const editor = {
     orgLinkCanView: "組織内のリンクを知っている人は誰でも閲覧できます",
     pin: "固定",
     unpin: "固定解除",
+    fullWidth: "全幅",
+    fullWidthUpdateFailed: "ページの幅を変更できませんでした。",
     printDialogOpened: "印刷ダイアログが開いた",
     printDialogOpenedDescription:
       "[PDF として保存] を選択してエクスポートを完了します。",
@@ -1635,6 +1661,7 @@ const reference = {
 const sidebarPinned = {
   recent: "最近の閲覧",
   customizeSidebar: "サイドバーをカスタマイズ",
+  sections: "サイドバーのセクション",
   noRecentVisits: "最近の閲覧はありません",
   noPinnedItems: "固定された項目はありません",
   showMore: "もっと見る",
@@ -1823,6 +1850,27 @@ const history = {
   historyGroupGitHub: "GitHub から同期",
   historyGroupOperation: "操作",
   historyGroupRestore: "復元",
+  historyGroupNamed: "名前付きバージョン",
+  historyAllChanges: "すべての変更",
+  historyCompareIdentical: "このバージョンは現在のページと同じです。",
+  historyCompareLabel: "このバージョンから現在のページへの変更",
+  historyCompareLoadError: "現在のページと比較できませんでした。",
+  historyCompareTitle: "タイトル",
+  historyCompareWithCurrent: "現在と比較",
+  historyNameCurrentVersion: "現在のバージョンに名前を付ける",
+  historyNameVersion: "このバージョンに名前を付ける",
+  historyNamedVersions: "名前付きバージョン",
+  historyPreview: "プレビュー",
+  historyRemoveVersionName: "名前を削除",
+  historyRenameVersion: "名前を変更",
+  historySaveVersionName: "名前を保存",
+  historyVersionNameFailed: "このバージョンに名前を付けられませんでした。",
+  historyVersionNameLabel: "バージョン名",
+  historyVersionNameRemoved: "名前を削除しました。",
+  historyVersionNameTaken:
+    "このページの別のバージョンにすでに「{{name}}」という名前が付いています。",
+  historyVersionNamed: "「{{name}}」として保存しました。",
+  historyViewMode: "表示",
   historyGroupUndo: "元に戻す",
   historyGroupAgentUndo: "エージェントによる取り消し",
   historyViewChanges: "変更を表示",
@@ -2033,6 +2081,12 @@ const overrides = {
     labCreativeContext: "クリエイティブコンテキスト",
     labCreativeContextDescription:
       "Content 内で管理された参照コンテキストを接続して再利用します。",
+    labRules: "ルール",
+    labRulesDescription:
+      "行が追加されたときや別の列が変わったときに、コレクションの列を自動で設定します。",
+    labSubItems: "サブアイテム",
+    labSubItemsDescription:
+      "テーブルビューとリストビューでコレクションの行を親の行の下に入れ子にし、各行のページにサブアイテムを一覧表示します。",
     labSlashAdvancedCode: "高度なコードブロック",
     labSlashAdvancedCodeDescription:
       "スラッシュメニューにコードとコードタブのブロックを追加します。",

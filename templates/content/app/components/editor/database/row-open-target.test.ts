@@ -2,7 +2,10 @@
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { databaseRowOpenTargetAt } from "./row-open-target";
+import {
+  databaseRowOpenTargetAt,
+  isDatabasePreviewPortalInteraction,
+} from "./row-open-target";
 
 function draw(html: string) {
   document.body.innerHTML = html;
@@ -59,5 +62,38 @@ describe("what a press on a row acts on", () => {
     expect(at("#cell")).toBeNull();
     expect(databaseRowOpenTargetAt(null)).toBeNull();
     expect(databaseRowOpenTargetAt(window)).toBeNull();
+  });
+});
+
+describe("what a press outside a row's panel leaves open", () => {
+  it("keeps the panel for a press in a menu or another dialog", () => {
+    draw(`
+      <div data-radix-popper-content-wrapper><button id="option">A</button></div>
+      <div role="alertdialog"><button id="confirm">OK</button></div>
+    `);
+    for (const selector of ["#option", "#confirm"]) {
+      expect(
+        isDatabasePreviewPortalInteraction(document.querySelector(selector)),
+      ).toBe(true);
+    }
+  });
+
+  it("treats the dialog the panel opens in as the page around it", () => {
+    draw(`
+      <div role="dialog" id="full-screen">
+        <button id="title" data-database-row-open="row-2">Plan</button>
+        <div data-radix-popper-content-wrapper><button id="option">A</button></div>
+      </div>
+    `);
+    const fullScreen = document.querySelector("#full-screen");
+    const title = document.querySelector("#title");
+    expect(isDatabasePreviewPortalInteraction(title)).toBe(true);
+    expect(isDatabasePreviewPortalInteraction(title, fullScreen)).toBe(false);
+    expect(
+      isDatabasePreviewPortalInteraction(
+        document.querySelector("#option"),
+        fullScreen,
+      ),
+    ).toBe(true);
   });
 });

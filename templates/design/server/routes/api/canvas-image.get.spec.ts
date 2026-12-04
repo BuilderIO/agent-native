@@ -29,6 +29,7 @@ const mockReadBounded = vi.hoisted(() => vi.fn());
 vi.mock("h3", () => ({
   defineEventHandler: (handler: unknown) => handler,
   getQuery: (event: { query: Record<string, string> }) => event.query,
+  setResponseHeader: () => {},
 }));
 
 vi.mock("@agent-native/core/ingestion", () => ({

@@ -1,4 +1,9 @@
-import { defineAction, type ActionRunContext } from "@agent-native/core/action";
+import {
+  type ActionRunContext,
+  defineAction,
+  fail,
+  resolveToolMaxResultChars,
+} from "@agent-native/core/action";
 import { buildDeepLink } from "@agent-native/core/server";
 import {
   getRequestOrgId,
@@ -15,10 +20,16 @@ import { and, eq, isNull, ne } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  agentDatabaseMembership,
+  pagesAboveLeftOutFor,
+} from "../server/lib/agent-leave-out.js";
+import { readDocumentContextPath } from "../server/lib/document-context.js";
 import { parseDocumentHideFromSearch } from "../server/lib/documents.js";
 import { liveBodyWriterGate } from "../server/lib/live-body-writer.js";
 import {
   privateMediaAgentLinks,
+  type PrivateMediaAgentLinks,
   readsWithoutSessionCookie,
 } from "../server/lib/private-media-agent-links.js";
 import { agentLevelFromStored } from "../shared/agent-level.js";
@@ -29,6 +40,10 @@ import type {
   ContentDocumentBodyHydration,
   DocumentProperty,
 } from "../shared/api.js";
+import {
+  privateMediaIdsInContent,
+  privateMediaPath,
+} from "../shared/private-media.js";
 import { isPrimaryBlocksField } from "../shared/properties.js";
 import { favoriteDocumentIds } from "./_content-favorites.js";
 import {
@@ -38,7 +53,6 @@ import {
 import {
   getDatabaseByDocumentId,
   getBuilderBodyHydrationMembershipFromDatabaseItems,
-  getDocumentContextPath,
   isSoftDeletedDatabaseDocument,
   listDatabaseItemsByDocumentId,
   serializeDatabaseMembership,
@@ -48,6 +62,13 @@ import {
   directDocumentAccessSql,
   resolveDocumentAccess,
 } from "./_document-access.js";
+import {
+  type DocumentBodyHeading,
+  type DocumentBodyPage,
+  type DocumentBodyRead,
+  pageDocumentBody,
+  resultChars,
+} from "./_document-body-page.js";
 import {
   documentContentHash,
   documentRevisionToken,
@@ -103,6 +124,13 @@ const AGENT_READ_CALLERS = new Set<ActionRunContext["caller"]>([
   "webmcp",
   "a2a",
   "automation",
+]);
+
+const PAGED_READ_CALLERS = new Set<ActionRunContext["caller"]>([
+  "tool",
+  "mcp",
+  "webmcp",
+  "a2a",
 ]);
 
 /**
@@ -167,6 +195,25 @@ function deferFailure<T>(read: Promise<T>): () => Promise<T> {
   };
 }
 
+function mediaPaths(text: string): Set<string> {
+  return new Set([...privateMediaIdsInContent(text)].map(privateMediaPath));
+}
+
+function pageMediaLinks(
+  links: PrivateMediaAgentLinks | undefined,
+  inBody: ReadonlySet<string>,
+  page: string,
+): PrivateMediaAgentLinks | undefined {
+  if (!links) return undefined;
+  const inPage = mediaPaths(page);
+  const kept = links.links.filter(
+    (link) => inPage.has(link.src) || !inBody.has(link.src),
+  );
+  return kept.length > 0 || links.omitted
+    ? { ...links, links: kept }
+    : undefined;
+}
+
 type ResolvedDocument = NonNullable<
   Awaited<ReturnType<typeof resolveDocumentAccess>>
 >;
@@ -177,6 +224,8 @@ type GetDocumentResult = {
   deepLink: ReturnType<typeof buildDeepLink>;
   parentId: string | null;
   title: string;
+  headings?: DocumentBodyHeading[];
+  contentPage?: DocumentBodyPage;
   content: string;
   revision: string;
   baseRevision: string;
@@ -195,6 +244,7 @@ type GetDocumentResult = {
   hideFromSearch: boolean;
   agentTextLocked: boolean;
   agentLevel: ReturnType<typeof agentLevelFromStored>;
+  fullWidth: boolean;
   visibility: Visibility;
   source: ReturnType<typeof serializeDocumentSource>;
   accessRole: ResolvedDocument["role"];
@@ -218,6 +268,8 @@ type GetDocumentResult = {
   propertyGenerations: ReturnType<typeof propertyGenerationsFor>;
   propertyChangeIds: ReturnType<typeof propertyChangeIdsFor>;
   contextPath: ContentContextPathEntry[];
+  parentNotShared?: true;
+  pagesAboveLeftOut?: true;
   previewDraft?: NonNullable<
     Awaited<ReturnType<typeof previewDocumentDraftAnswer>>
   >;
@@ -225,7 +277,7 @@ type GetDocumentResult = {
 
 export default defineAction({
   description:
-    "Read one access-scoped document by its stable ID, including the full Markdown body and description in MCP structuredContent; the text preview may be shortened. Private images appear in the body as /api/private-media/<id>; privateMediaLinks gives each one a link that opens it without signing in for an hour. interactiveBlocks lists the body's interactive HTML blocks in order, each with its title, its block ID and the link that opens it full screen, so a link someone gives you names one of them. Fields leave out display settings, option colors and block maps, and the page body's own field says valueIsContent instead of repeating the body; detail: \"full\" returns them. Use list-documents or search-documents first when the ID is unknown.",
+    "Read one access-scoped document by its stable ID, including the Markdown body and description in MCP structuredContent; the text preview may be shortened. An agent gets a body too long for one result in pages that end at line breaks: contentPage then says which characters content holds and gives nextOffset to read on with offset, and the first page's headings lists the body's headings with the offset each starts at. Private images appear in the body as /api/private-media/<id>; privateMediaLinks gives each one a link that opens it without signing in for an hour. interactiveBlocks lists the body's interactive HTML blocks in order, each with its title, its block ID and the link that opens it full screen, so a link someone gives you names one of them. Fields leave out display settings, option colors and block maps, and the page body's own field says valueIsContent instead of repeating the body; detail: \"full\" returns them. Use list-documents or search-documents first when the ID is unknown.",
   deferLoading: false,
   mcpTool: true,
   schema: z.object({
@@ -257,6 +309,14 @@ export default defineAction({
       .describe(
         "Pass full to get every field as the editor reads it: display settings, timestamps, option colors, each Blocks field's block map, and the page body's own field value. Omit it otherwise.",
       ),
+    offset: z.coerce
+      .number()
+      .int()
+      .min(0)
+      .optional()
+      .describe(
+        "Character in the body to start reading from: a previous read's contentPage.nextOffset, or a heading's offset from headings. Omit it to read from the start.",
+      ),
   }),
   outputSchema: contentOutputContract<GetDocumentResult>(
     getDocumentOutputSchema,
@@ -272,7 +332,8 @@ export default defineAction({
   },
   mcpScript: "read",
   run: async (args, ctx): Promise<GetDocumentResult> => {
-    if (!args.id) throw new Error("--id is required");
+    if (!args.id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
 
     let access = await resolveDocumentAccess(args.id);
     // A GitHub file's page says so; a pull request's row is an ordinary
@@ -292,6 +353,28 @@ export default defineAction({
       });
     }
     const doc = access.resource;
+    const body = doc.content ?? "";
+    if (args.offset !== undefined && args.offset > 0) {
+      if (args.offset >= body.length) {
+        fail(
+          `offset ${args.offset} is past the end of the body, which has ${body.length} characters.`,
+          { errorCode: "action_invalid_parameters" },
+        );
+      }
+      const previous = body.charCodeAt(args.offset - 1);
+      const current = body.charCodeAt(args.offset);
+      if (
+        previous >= 0xd800 &&
+        previous <= 0xdbff &&
+        current >= 0xdc00 &&
+        current <= 0xdfff
+      ) {
+        fail(
+          `offset ${args.offset} falls inside a character; use a contentPage.nextOffset or a heading's offset.`,
+          { errorCode: "action_invalid_parameters" },
+        );
+      }
+    }
     const db = getDb();
     const userEmail = getRequestUserEmail();
     const source = serializeDocumentSource(doc);
@@ -489,15 +572,12 @@ export default defineAction({
     const bodyHydration = bodyHydrationMembership
       ? serializeDatabaseMembership(bodyHydrationMembership).bodyHydration
       : null;
-    // A page that only a share opens gets no collection path, so the path is
-    // read only when it will be returned, and its errors surface after the
-    // property checks that preceded it.
+    const contextPathLeftOut = await pagesAboveLeftOutFor(doc.id);
     const readContextPath =
-      (!doc.parentId && !databaseMembership) ||
-      (databaseMembership && !hasPropertyDatabaseAccess)
+      contextPathLeftOut || (!doc.parentId && !databaseMembership)
         ? null
         : deferFailure(
-            getDocumentContextPath(doc, {
+            readDocumentContextPath(doc, {
               databaseId: args.databaseId,
               preloaded: {
                 membership: contextMembership,
@@ -529,7 +609,9 @@ export default defineAction({
           )
         : undefined,
     ]);
-    const contextPath = readContextPath ? await readContextPath() : [];
+    const contextRead = readContextPath ? await readContextPath() : null;
+    const contextPath = contextRead?.path ?? [];
+    const parentNotShared = contextRead?.parentNotShared === true;
     let isExternallyLinked = false;
     let hasBodyTarget = true;
     if (mayBeExternallyLinked && !database) {
@@ -592,7 +674,11 @@ export default defineAction({
       ctx,
     );
 
-    return {
+    const { writePath } = await liveBodyWriterGate(doc.id);
+    const result = (
+      read: DocumentBodyRead,
+      mediaLinks: typeof privateMediaLinks,
+    ): GetDocumentResult => ({
       id: doc.id,
       spaceId: doc.spaceId,
       deepLink: buildDeepLink({
@@ -603,15 +689,17 @@ export default defineAction({
       parentId:
         databaseMembership && !hasPropertyDatabaseAccess ? null : doc.parentId,
       title: doc.title,
-      content: doc.content,
+      ...(read.headings ? { headings: read.headings } : {}),
+      ...(read.contentPage ? { contentPage: read.contentPage } : {}),
+      content: read.content,
       revision,
       baseRevision: revision,
       bodyRevision: doc.bodyRevision,
       collabContentRevision:
         doc.collabBodyRevision === doc.bodyRevision ? revision : null,
-      writePath: (await liveBodyWriterGate(doc.id)).writePath,
-      contentHash: documentContentHash(doc.content ?? ""),
-      ...(privateMediaLinks ? { privateMediaLinks } : {}),
+      writePath,
+      contentHash: documentContentHash(body),
+      ...(mediaLinks ? { privateMediaLinks: mediaLinks } : {}),
       ...(interactiveBlocks.length > 0 ? { interactiveBlocks } : {}),
       description: doc.description,
       icon: doc.icon,
@@ -620,6 +708,7 @@ export default defineAction({
       hideFromSearch: parseDocumentHideFromSearch(doc.hideFromSearch),
       agentTextLocked: Boolean(doc.agentTextLocked),
       agentLevel: agentLevelFromStored(doc.agentTextLocked),
+      fullWidth: Boolean(doc.fullWidth),
       visibility: doc.visibility,
       source,
       accessRole: access.role,
@@ -641,7 +730,13 @@ export default defineAction({
         : undefined,
       databaseMembership: databaseMembership
         ? hasPropertyDatabaseAccess
-          ? serializeDatabaseMembership(databaseMembership)
+          ? agentDatabaseMembership(
+              serializeDatabaseMembership(databaseMembership),
+              {
+                pagesAboveLeftOut: contextPathLeftOut,
+                collectionReadable: true,
+              },
+            )
           : {
               databaseId: null,
               databaseDocumentId: null,
@@ -687,10 +782,36 @@ export default defineAction({
       ),
       propertyChangeIds: propertyChangeIdsFor(doc.id, properties, changeIds),
       contextPath,
+      ...(parentNotShared ? { parentNotShared: true as const } : {}),
+      ...(contextPathLeftOut ? { pagesAboveLeftOut: true as const } : {}),
       // The same answer get-preview-document-draft gives, so a page open
       // needs no second request before it can show the page.
       ...(previewDraft ? { previewDraft } : {}),
-    };
+    });
+
+    if (
+      args.offset === undefined &&
+      !(ctx && PAGED_READ_CALLERS.has(ctx.caller))
+    ) {
+      return result({ content: doc.content }, privateMediaLinks);
+    }
+    const inBody = privateMediaLinks ? mediaPaths(body) : new Set<string>();
+    const pageResult = (read: DocumentBodyRead) =>
+      result(
+        read,
+        read.contentPage
+          ? pageMediaLinks(privateMediaLinks, inBody, read.content)
+          : privateMediaLinks,
+      );
+    return pageResult(
+      pageDocumentBody({
+        documentId: doc.id,
+        body,
+        offset: args.offset ?? 0,
+        maxChars: ctx?.maxResultChars ?? resolveToolMaxResultChars({}),
+        measure: (read) => resultChars(pageResult(read)),
+      }),
+    );
   },
   link: ({ result }) => {
     const id = (result as { id?: string } | null)?.id;

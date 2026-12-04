@@ -1,6 +1,7 @@
 export const SOURCE_HYDRATION_MAX_BYTES = 16 * 1024 * 1024;
 export const EAGER_SOURCE_MAX_BYTES = 1 * 1024 * 1024;
 export const EAGER_SOURCE_MAX_FILE_BYTES = 200 * 1024;
+export const SOURCE_HYDRATION_MAX_IN_VIEW = 16;
 const EAGER_SOURCE_MAX_FILES = 64;
 
 /** Every source of a design small enough to load whole; none otherwise. */
@@ -38,12 +39,14 @@ export interface SourceHydrationFile {
 
 export type SourceHydrationRead = (
   id: string,
+  signal: AbortSignal,
 ) => Promise<{ content: string; updatedAt: string }>;
 
 /** The demand and file metadata a render is about to hand the loader. */
 export interface UpcomingSourceDemand {
   pinned: ReadonlySet<string>;
   wantedRank: ReadonlyMap<string, number>;
+  inView: ReadonlySet<string>;
   files: ReadonlyMap<string, SourceHydrationFile>;
 }
 
@@ -53,8 +56,28 @@ interface QueuedRead {
   cancel: () => void;
 }
 
+export function admitInView(
+  inView: readonly string[],
+  wantedRank: ReadonlyMap<string, number>,
+  pinned: ReadonlySet<string>,
+  dependenciesOf: ReadonlyMap<string, readonly string[]> = new Map(),
+): ReadonlySet<string> {
+  const admitted = new Set<string>();
+  let screens = 0;
+  for (const id of inView) {
+    if (screens >= SOURCE_HYDRATION_MAX_IN_VIEW) break;
+    if (!wantedRank.has(id) && !pinned.has(id)) continue;
+    screens += 1;
+    admitted.add(id);
+    for (const dependency of dependenciesOf.get(id) ?? [])
+      if (wantedRank.has(dependency)) admitted.add(dependency);
+  }
+  return admitted;
+}
+
 /** Keeps unrequested, failed, and genuinely empty source distinct. */
 export class SourceHydration {
+  private readonly controller = new AbortController();
   private readonly states = new Map<string, SourceHydrationState>();
   private readonly versions = new Map<string, string>();
   private readonly lru = new Map<string, number>();
@@ -68,11 +91,15 @@ export class SourceHydration {
   private dirty = new Set<string>();
   private readonly needsRefresh = new Set<string>();
   private readonly primedBeforeMetadata = new Set<string>();
-  private readyBytes = 0;
   private readonly pending = new Map<string, Promise<void>>();
   private readonly queue: QueuedRead[] = [];
   private readonly lowQueue = new Map<string, QueuedRead>();
   private wantedRank = new Map<string, number>();
+  private inViewIds: readonly string[] = [];
+  private inViewDependencies: ReadonlyMap<string, readonly string[]> =
+    new Map();
+  private inView: ReadonlySet<string> = new Set();
+  private budgeted = 0;
   private active = 0;
   private disposed = false;
 
@@ -126,8 +153,7 @@ export class SourceHydration {
     this.states.set(id, { status: "ready", ...file });
     const bytes = new TextEncoder().encode(file.content).byteLength;
     this.sizes.set(id, { version: file.updatedAt, bytes });
-    this.lru.set(id, bytes);
-    this.readyBytes += bytes;
+    this.setResident(id, bytes);
     this.evict();
     this.changed();
   }
@@ -164,7 +190,12 @@ export class SourceHydration {
   }
 
   setPinned(ids: ReadonlySet<string>): void {
-    this.setDemand(ids, [...this.wantedRank.keys()]);
+    this.setDemand(
+      ids,
+      [...this.wantedRank.keys()],
+      this.inViewIds,
+      this.inViewDependencies,
+    );
   }
 
   lease(id: string): () => void {
@@ -198,7 +229,7 @@ export class SourceHydration {
    * They load after every held request and are evicted farthest first.
    */
   setWanted(ids: readonly string[]): void {
-    this.setDemand(this.pinned, ids);
+    this.setDemand(this.pinned, ids, this.inViewIds, this.inViewDependencies);
   }
 
   /**
@@ -206,7 +237,12 @@ export class SourceHydration {
    * is in neither between two separate updates, and is evicted while still
    * on screen.
    */
-  setDemand(pinned: ReadonlySet<string>, wanted: readonly string[]): void {
+  setDemand(
+    pinned: ReadonlySet<string>,
+    wanted: readonly string[],
+    inView: readonly string[],
+    inViewDependencies: ReadonlyMap<string, readonly string[]> = new Map(),
+  ): void {
     this.pinned = new Set(pinned);
     let changed = false;
     if (
@@ -220,6 +256,17 @@ export class SourceHydration {
         changed = true;
       }
     }
+    this.inViewIds = inView;
+    this.inViewDependencies = inViewDependencies;
+    this.inView = admitInView(
+      inView,
+      this.wantedRank,
+      this.pinned,
+      inViewDependencies,
+    );
+    this.budgeted = 0;
+    for (const [id, size] of this.lru)
+      if (!this.inView.has(id)) this.budgeted += size;
     if (this.release() || changed) this.changed();
     this.pump();
   }
@@ -243,16 +290,17 @@ export class SourceHydration {
   canLoad(id: string, upcoming?: UpcomingSourceDemand): boolean {
     const pinned = upcoming?.pinned ?? this.pinned;
     const wantedRank = upcoming?.wantedRank ?? this.wantedRank;
+    const inView = upcoming?.inView ?? this.inView;
     const held = (target: string) =>
       pinned.has(target) || this.dirty.has(target) || this.leases.has(target);
     const size = (target: string) =>
       this.sizeOf(target, upcoming?.files.get(target));
-    if (held(id)) return true;
+    if (held(id) || inView.has(id)) return true;
     const rank = wantedRank.get(id);
     if (rank === undefined) return false;
     let bytesAhead = 0;
     for (const aheadId of new Set([...this.lru.keys(), ...this.reading])) {
-      if (aheadId === id) continue;
+      if (aheadId === id || inView.has(aheadId)) continue;
       const aheadRank = wantedRank.get(aheadId);
       if (held(aheadId) || (aheadRank !== undefined && aheadRank < rank))
         bytesAhead += size(aheadId);
@@ -279,8 +327,15 @@ export class SourceHydration {
 
   private removeReady(id: string): void {
     const size = this.lru.get(id);
-    if (size !== undefined) this.readyBytes -= size;
+    if (size === undefined) return;
     this.lru.delete(id);
+    if (!this.inView.has(id)) this.budgeted -= size;
+  }
+
+  private setResident(id: string, bytes: number): void {
+    this.removeReady(id);
+    this.lru.set(id, bytes);
+    if (!this.inView.has(id)) this.budgeted += bytes;
   }
 
   private drop(id: string): void {
@@ -290,19 +345,24 @@ export class SourceHydration {
   }
 
   private evict(): boolean {
+    const inView = this.inView;
+    let budgeted = this.budgeted;
     let evicted = false;
-    for (const [id] of this.lru) {
-      if (this.readyBytes <= this.maxBytes) break;
-      if (this.isHeld(id) || this.wantedRank.has(id)) continue;
+    for (const [id, size] of this.lru) {
+      if (budgeted <= this.maxBytes) break;
+      if (inView.has(id) || this.isHeld(id) || this.wantedRank.has(id))
+        continue;
       this.drop(id);
+      budgeted -= size;
       evicted = true;
     }
-    if (this.readyBytes <= this.maxBytes) return evicted;
+    if (budgeted <= this.maxBytes) return evicted;
     // Must agree with canLoad: a wanted source dropped here and still
     // reachable by it would reload and be dropped again forever.
     let kept = 0;
     const wanted: string[] = [];
     for (const [id, size] of this.lru) {
+      if (inView.has(id)) continue;
       if (this.isHeld(id)) kept += size;
       else if (this.wantedRank.has(id)) wanted.push(id);
     }
@@ -323,6 +383,7 @@ export class SourceHydration {
 
   /** `low` loads a wanted source after held ones, and only within the budget. */
   request(id: string, priority: "high" | "low" = "high"): Promise<void> {
+    if (this.disposed) return Promise.resolve();
     const existing = this.pending.get(id);
     if (existing) {
       const queued = this.lowQueue.get(id);
@@ -334,7 +395,7 @@ export class SourceHydration {
       }
       return existing;
     }
-    if (!this.versions.has(id) || this.disposed) return Promise.resolve();
+    if (!this.versions.has(id)) return Promise.resolve();
     if (priority === "low" && !this.canLoad(id)) return Promise.resolve();
     const previous = this.get(id);
     if (previous.status === "ready" && !this.needsRefresh.has(id))
@@ -382,7 +443,11 @@ export class SourceHydration {
           this.active++;
           this.reading.add(id);
           void Promise.resolve()
-            .then(() => this.read(id))
+            .then(() => {
+              const { signal } = this.controller;
+              signal.throwIfAborted();
+              return this.read(id, signal);
+            })
             .then(
               (file) => {
                 if (!this.disposed && this.versions.get(id) === version) {
@@ -396,8 +461,7 @@ export class SourceHydration {
                     file.content,
                   ).byteLength;
                   this.sizes.set(id, { version: file.updatedAt, bytes });
-                  this.lru.set(id, bytes);
-                  this.readyBytes += bytes;
+                  this.setResident(id, bytes);
                   this.evict();
                 }
               },
@@ -436,6 +500,9 @@ export class SourceHydration {
     this.disposed = true;
     for (const entry of this.queue.splice(0)) entry.cancel();
     for (const entry of [...this.lowQueue.values()]) entry.cancel();
+    this.states.clear();
+    this.lru.clear();
+    this.controller.abort();
   }
 
   private nextLow(): QueuedRead | undefined {

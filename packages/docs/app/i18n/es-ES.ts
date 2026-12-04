@@ -2693,6 +2693,7 @@ const esES = {
     internationalization: "Internacionalización",
     localFileMode: "Modo de archivos locales",
     fileUploads: "Subidas de archivos",
+    stagedUploads: "Subidas escalonadas",
     deployment: "Despliegue",
     deploymentOverview: "Resumen",
     deploymentProviders: "Proveedores de hosting",
