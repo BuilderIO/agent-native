@@ -183,6 +183,7 @@ import {
   hydrateStructuredHistoryImageReferences,
   isResumableStreamFailure,
   trimOldToolResults,
+  turnHasVisibleText,
   type ActionEntry,
   type AgentActionSurfaceDetails,
   type AgentLoopFinalResponseGuardContext,
@@ -27059,6 +27060,9 @@ describe("runAgentLoop", () => {
         event.type === "text" &&
         event.text === "Waiting for your approval to run send-email.",
     );
+    const toolStartIndex = events.findIndex(
+      (event) => event.type === "tool_start",
+    );
     const approvalIndex = events.findIndex(
       (event) => event.type === "approval_required",
     );
@@ -27066,6 +27070,7 @@ describe("runAgentLoop", () => {
       (event) => event.type === "tool_done" && event.approvalPause === true,
     );
     expect(waitingIndex).toBeGreaterThanOrEqual(0);
+    expect(waitingIndex).toBeLessThan(toolStartIndex);
     expect(waitingIndex).toBeLessThan(approvalIndex);
     expect(waitingIndex).toBeLessThan(approvalResultIndex);
     expect(
@@ -27416,6 +27421,124 @@ describe("runAgentLoop", () => {
         .map((event) => event.text)
         .join(""),
     ).toBe(`${reply}\n\nWaiting for your approval to run write-note.`);
+  });
+
+  it("starts the waiting copy on a new paragraph after unstreamed text the turn already showed", async () => {
+    const reply = "The first note is saved. I'll write the second one now.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            { type: "text" as const, text: reply },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false }),
+          run: vi.fn(async () => "noted"),
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => events.push(event),
+      hasVisibleTurnText: () => turnHasVisibleText(events),
+      signal: new AbortController().signal,
+    });
+
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text)
+        .join(""),
+    ).toBe(`${reply}\n\nWaiting for your approval to run write-note.`);
+  });
+
+  it("shows the message of an action stop that asks for approval itself", async () => {
+    const message =
+      "The finance team has to approve this refund before it is issued.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: "refund-1",
+              name: "issue-refund",
+              input: {},
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+    const outcomes: AgentLoopOutcome[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "issue-refund": {
+          ...actionEntry({}),
+          run: vi.fn(async () => {
+            throw new AgentActionStopError(message, {
+              errorCode: "needs-approval",
+            });
+          }),
+        },
+      },
+      send: (event) => events.push(event),
+      onOutcome: (outcome) => outcomes.push(outcome),
+      signal: new AbortController().signal,
+    });
+
+    expect(events).toContainEqual({ type: "text", text: message });
+    expect(outcomes).toContainEqual(
+      expect.objectContaining({ state: "input_required", message }),
+    );
   });
 
   it("requires fresh approval before shared resource and organization-memory writes", async () => {

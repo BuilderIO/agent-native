@@ -8698,10 +8698,10 @@ async function runAgentLoopInternal(opts: {
   let loopBreakerCloseout: TerminalActionStop | null = null;
   let loopBreakerStopped = false;
   const sendTerminalActionStop = (stop: TerminalActionStop) => {
-    if (stop.errorCode === "needs-approval") {
-      return;
-    }
-    if (stop.errorCode === "awaiting-user-input") {
+    if (
+      stop.errorCode === "needs-approval" ||
+      stop.errorCode === "awaiting-user-input"
+    ) {
       send({ type: "text", text: stop.transcriptMessage ?? stop.message });
       return;
     }
@@ -10738,7 +10738,10 @@ async function runAgentLoopInternal(opts: {
             sentApprovalTranscriptTexts.add(waitingMessage);
             await send({
               type: "text",
-              text: attemptHasText() ? `\n\n${waitingMessage}` : waitingMessage,
+              text:
+                opts.hasVisibleTurnText?.() || attemptHasText()
+                  ? `\n\n${waitingMessage}`
+                  : waitingMessage,
             });
           }
           await send({
