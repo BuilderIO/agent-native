@@ -162,6 +162,7 @@ import { flushBeforeSave } from "./collab-flush-before-save";
 import { ColumnResizeControls } from "./ColumnResizeControls";
 import {
   buildDocText,
+  captureAnchor,
   resolveAnchor,
   resolveAnchorPoint,
   type CommentTextAnchor,
@@ -2141,7 +2142,52 @@ export interface VisualEditorSelectionController {
   preserveSelection: (snapshot: VisualEditorSelectionSnapshot) => boolean;
   releaseSelectionPreservation: () => void;
   restoreSelection: (snapshot: VisualEditorSelectionSnapshot) => boolean;
-  focus: () => boolean;
+  captureTextSelection: () => VisualEditorTextSelection | null;
+  focus: (at?: VisualEditorTextSelection | null) => boolean;
+}
+
+export interface VisualEditorTextSelection {
+  anchor: { prefix: string; suffix: string; startOffset: number };
+  head: { prefix: string; suffix: string; startOffset: number };
+}
+
+type VisualEditorTextPoint = VisualEditorTextSelection["anchor"];
+
+function captureVisualEditorTextSelection(
+  doc: ProseMirrorNode,
+  selection: Selection,
+): VisualEditorTextSelection | null {
+  if (!(selection instanceof TextSelection)) return null;
+  const point = (position: number): VisualEditorTextPoint => {
+    const { prefix, suffix, startOffset } = captureAnchor(
+      doc,
+      position,
+      position,
+    );
+    return { prefix, suffix, startOffset };
+  };
+  return { anchor: point(selection.anchor), head: point(selection.head) };
+}
+
+function resolveVisualEditorTextPoint(
+  doc: ProseMirrorNode,
+  point: VisualEditorTextPoint,
+) {
+  return (
+    resolveAnchorPoint(doc, point) ??
+    resolveAnchorPoint(doc, { ...point, suffix: "" }) ??
+    resolveAnchorPoint(doc, { ...point, prefix: "" })
+  );
+}
+
+function resolveVisualEditorTextSelection(
+  doc: ProseMirrorNode,
+  kept: VisualEditorTextSelection,
+): TextSelection | null {
+  const anchor = resolveVisualEditorTextPoint(doc, kept.anchor);
+  const head = resolveVisualEditorTextPoint(doc, kept.head);
+  if (anchor == null || head == null) return null;
+  return TextSelection.create(doc, anchor, head);
 }
 
 const visualEditorDocJsonCache = new WeakMap<ProseMirrorNode, string>();
@@ -5608,8 +5654,19 @@ export function VisualEditor({
         lastFocusedSelectionRef.current = snapshot;
         return true;
       },
-      focus: () => {
+      captureTextSelection: () => {
+        if (editor.isDestroyed || !editor.isFocused) return null;
+        return captureVisualEditorTextSelection(
+          editor.state.doc,
+          editor.state.selection,
+        );
+      },
+      focus: (at) => {
         if (editor.isDestroyed || !editor.isEditable) return false;
+        const selection =
+          at && resolveVisualEditorTextSelection(editor.state.doc, at);
+        if (selection)
+          editor.view.dispatch(editor.state.tr.setSelection(selection));
         editor.view.focus();
         return editor.isFocused;
       },

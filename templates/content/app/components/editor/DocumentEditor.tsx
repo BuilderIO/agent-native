@@ -517,6 +517,7 @@ import type {
   VisualEditorExternalContent,
   VisualEditorSelectionSnapshot,
   VisualEditorSuggestionPlacements,
+  VisualEditorTextSelection,
 } from "./VisualEditor";
 import { WidgetVisualEditorBoundary } from "./WidgetLoadDiagnostic";
 
@@ -3824,7 +3825,7 @@ function PageEditorSessionBody({
   const undoableAcceptsRef = useRef<UndoableAccept[]>([]);
   const reopeningAcceptRef = useRef(false);
   const [reopeningAccept, setReopeningAccept] = useState(false);
-  const focusAfterReopenRef = useRef(false);
+  const focusAfterReopenRef = useRef<VisualEditorTextSelection | null>(null);
   const undoBeforeHistoryRef = useRef<() => boolean>(() => false);
   const handleUndoBeforeHistory = useCallback(
     () => undoBeforeHistoryRef.current(),
@@ -3848,11 +3849,12 @@ function PageEditorSessionBody({
   const editorSelectionControllerRef =
     useRef<VisualEditorSelectionController | null>(null);
   useEffect(() => {
-    if (reopeningAccept || !focusAfterReopenRef.current) return;
-    focusAfterReopenRef.current = false;
+    const kept = focusAfterReopenRef.current;
+    if (reopeningAccept || !kept) return;
+    focusAfterReopenRef.current = null;
     const active = window.document.activeElement;
     if (!active || active === window.document.body)
-      editorSelectionControllerRef.current?.focus();
+      editorSelectionControllerRef.current?.focus(kept);
   }, [reopeningAccept]);
   const pageActionsSelectionRef = useRef<VisualEditorSelectionSnapshot | null>(
     null,
@@ -11505,7 +11507,7 @@ function PageEditorSessionBody({
   };
   const reopenAcceptInEditor = async (accept: UndoableAccept) => {
     focusAfterReopenRef.current =
-      editorSelectionControllerRef.current?.captureSelection() != null;
+      editorSelectionControllerRef.current?.captureTextSelection() ?? null;
     reopeningAcceptRef.current = true;
     setReopeningAccept(true);
     try {
