@@ -16,6 +16,7 @@ import {
   PRODUCTION_SITE_GROUP,
   validateGoogleCallbackVerificationWorkflow,
   validateNetlifyApiRateLimitHandling,
+  validateNetlifyPrPreviewSweep,
   validateNetlifyPrPreviewWorkflow,
   validatePublishedCachePurgeCondition,
   validateReusableCallerPermissions,
@@ -842,7 +843,7 @@ describe("Netlify PR preview workflow guard", () => {
       "netlify-pr-preview-43-authorized-content",
     );
     for (const change of [
-      { event_name: "pull_request_target" },
+      { event_name: "pull_request" },
       {
         event: {
           action: "edited",
@@ -905,8 +906,8 @@ describe("Netlify PR preview workflow guard", () => {
     assert.equal(previewJobs.fork, undefined);
     assert.equal(previewJobs.comment, undefined);
     assert.deepEqual(
-      (preview.on as Workflow).pull_request_target &&
-        ((preview.on as Workflow).pull_request_target as Workflow).types,
+      (preview.on as Workflow).pull_request &&
+        ((preview.on as Workflow).pull_request as Workflow).types,
       ["closed"],
     );
     assert.deepEqual(
@@ -4685,6 +4686,39 @@ describe("production Netlify site concurrency guard", () => {
           "promote-netlify-deploy.yml promote job concurrency.queue must be max",
         ),
       ),
+    );
+  });
+});
+
+describe("Netlify PR preview sweep guard", () => {
+  it("requires a scheduled sweep of closed PRs' previews", () => {
+    const sweep = {
+      on: { schedule: [{ cron: "17 6 * * *" }], workflow_dispatch: null },
+      jobs: {
+        sweep: {
+          steps: [
+            {
+              run: "node --experimental-strip-types scripts/cleanup-netlify-pr-previews.ts --sweep-closed",
+            },
+          ],
+        },
+      },
+    };
+    assert.deepEqual(validateNetlifyPrPreviewSweep(sweep), []);
+    assert.equal(validateNetlifyPrPreviewSweep(undefined).length, 1);
+    assert.equal(
+      validateNetlifyPrPreviewSweep({
+        ...sweep,
+        on: { workflow_dispatch: null },
+      }).length,
+      1,
+    );
+    assert.equal(
+      validateNetlifyPrPreviewSweep({
+        ...sweep,
+        jobs: { sweep: { steps: [] } },
+      }).length,
+      1,
     );
   });
 });
