@@ -68,10 +68,15 @@ function Live(props: FontPickerProps) {
   );
 }
 
-// axe samples colors mid-fade otherwise and reports a blended contrast.
+// Each label fades in from opacity 0.35 once its face loads, and axe blends that.
 const settled = (canvasElement: HTMLElement) =>
-  waitFor(() =>
-    expect(canvasElement.ownerDocument.getAnimations()).toHaveLength(0),
+  waitFor(
+    () => {
+      const doc = canvasElement.ownerDocument;
+      expect(doc.querySelector('[data-font-preview="pending"]')).toBeNull();
+      expect(doc.getAnimations()).toHaveLength(0);
+    },
+    { timeout: 8000 },
   );
 
 /** The picker with the props from the controls. */
