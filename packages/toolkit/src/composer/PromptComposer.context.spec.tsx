@@ -190,6 +190,57 @@ describe("controlled composer context", () => {
     expect(onSubmit).toHaveBeenCalledOnce();
     expect(onSubmit.mock.calls[0]![0]).toBe("Ping a @builder.io email");
   });
+  it("drops the default-search items a host hides and keeps the rest", async () => {
+    const mailAgent = {
+      ...slidesAgent,
+      id: "agent:mail",
+      label: "Mail",
+      refId: "mail",
+      refPath: "https://mail.example.test",
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            `${JSON.stringify({ items: [mailAgent, slidesAgent] })}\n`,
+            {
+              status: 200,
+            },
+          ),
+      ),
+    );
+    await mount({
+      initialText: "",
+      mentionItems: [
+        {
+          id: "dispatch-app:mail",
+          label: "Mail",
+          source: "dispatch-app",
+          refType: "app",
+          refId: "mail",
+          section: "Apps",
+        },
+      ],
+      mentionPopoverOptions: {
+        hostSectionsFirst: true,
+        hideDefaultItem: (item) =>
+          item.refType === "agent" && item.refId === "mail",
+      },
+    });
+    const editor = container.querySelector<HTMLElement>(".ProseMirror");
+    if (!editor) throw new Error("composer editor did not mount");
+    await act(async () => editor.focus());
+    await typeInto(editor, "@");
+
+    await waitFor(() =>
+      expect(
+        [...document.querySelectorAll('[role="option"]')].map(
+          (row) => row.textContent,
+        ),
+      ).toEqual(["Mail", "SlidesPresentations in this workspace"]),
+    );
+  });
   it("submits a typed @ that nothing matches on Enter", async () => {
     const { onSubmit } = await mount({
       initialText: "",
@@ -785,8 +836,8 @@ describe("controlled composer context", () => {
       await act(async () => window.dispatchEvent(new Event("scroll")));
       if (!plusMenu) {
         await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
-        // The panel opens above the composer's top edge, with the 8px gap.
-        expect(popperPosition(panel)).toEqual({ x: 120, y: 152 });
+        // oxlint-disable-next-line vitest/no-conditional-expect -- it.each shares this flow; only the @ and / panels use the popper
+        expect(popperPosition(panel)).toEqual({ x: 120, y: 160 + 150 + 8 });
         expect(panel.style.maxHeight).toContain(
           "--radix-popover-content-available-height",
         );

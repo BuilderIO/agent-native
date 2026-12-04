@@ -6,6 +6,7 @@ import {
   type ContentDatabaseSource,
   type ContentDatabaseSourceChangeSet,
 } from "../shared/api";
+import { BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS } from "./_builder-article-autosave-rules";
 import type { BuilderCmsEntryLiveState } from "./_builder-cms-read-client";
 import {
   BUILDER_CMS_BODY_BLOCK_COUNT_KEY,
@@ -2739,6 +2740,43 @@ describe("Builder unpublished saves", () => {
     expect(deps.executeWrite).not.toHaveBeenCalled();
   });
 
+  it("keeps the row's Builder time after saving over a Builder change, so the next write is still checked", async () => {
+    const savedAt = BUILDER_LAST_UPDATED_MS + 5_000;
+    const rowPatchAfterSave = async (rowLastUpdated: number) => {
+      const { deps, run } = unpublishedSave({
+        rows: [publishedRow({ lastSourceUpdatedAt: String(rowLastUpdated) })],
+        readLiveEntry: {
+          exists: true,
+          published: "published",
+          lastUpdated: BUILDER_LAST_UPDATED_MS,
+          blocksHash: null,
+          id: "builder-entry-1",
+          values: {
+            "data.title": "Old title",
+            "data.blurb": "Edited in Builder",
+          },
+        },
+        writeResult: {
+          ok: true,
+          status: 200,
+          entryId: "builder-entry-1",
+          responseBody: { id: "builder-entry-1", lastUpdated: savedAt },
+        },
+      });
+      await run();
+      expect(deps.executeWrite).toHaveBeenCalledTimes(1);
+      const reconciled = vi.mocked(deps.reconcileWrite).mock.lastCall?.[0];
+      return reconciled && builderCmsReconciledSourceRowPatch(reconciled);
+    };
+
+    const savedOver = await rowPatchAfterSave(STALE_BUILDER_LAST_UPDATED_MS);
+    expect(savedOver).toMatchObject({ sourceRowId: "builder-entry-1" });
+    expect(savedOver).not.toHaveProperty("lastSourceUpdatedAt");
+    expect(
+      (await rowPatchAfterSave(BUILDER_LAST_UPDATED_MS))?.lastSourceUpdatedAt,
+    ).toBe(String(savedAt));
+  });
+
   it("saves without touching an entry name Builder changed", async () => {
     const { deps, run } = unpublishedSave({
       rows: [
@@ -3540,14 +3578,51 @@ describe("automatic Builder article saves", () => {
     );
   });
 
-  it("waits while Builder's editor reports changes Content didn't make", async () => {
+  it("waits while Builder's editor is saving changes Content hasn't read", async () => {
     const { deps, result } = runAutomatic({
-      readLiveEntry: { ...liveDraft, hasAutosaves: true },
+      readLiveEntry: {
+        ...liveDraft,
+        hasAutosaves: true,
+        lastUpdated: Date.parse(NOW) - 30_000,
+      },
     });
     await expect(result).rejects.toMatchObject({
       errorCode: "builder_autosave_editor_changes",
     });
     expect(deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("saves once Builder's editor has been quiet, still checking each field", async () => {
+    const { deps, result } = runAutomatic({
+      readLiveEntry: {
+        ...liveDraft,
+        hasAutosaves: true,
+        lastUpdated: Date.parse(NOW) - BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+      },
+    });
+    await expect(result).resolves.toMatchObject(RESPONSE);
+    expect(deps.executeWrite).toHaveBeenCalledTimes(1);
+
+    const renamed = runAutomatic({
+      readLiveEntry: {
+        ...liveDraft,
+        hasAutosaves: true,
+        lastUpdated: Date.parse(NOW) - BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+        values: { "data.title": "Renamed in Builder" },
+      },
+    });
+    await expect(renamed.result).rejects.toMatchObject({
+      errorCode: "builder_entry_changed_since_review",
+    });
+    expect(renamed.deps.executeWrite).not.toHaveBeenCalled();
+  });
+
+  it("saves a draft Builder still marks with editor changes once Content has read them", async () => {
+    const { deps, result } = runAutomatic({
+      readLiveEntry: { ...liveDraft, hasAutosaves: true },
+    });
+    await expect(result).resolves.toMatchObject(RESPONSE);
+    expect(deps.executeWrite).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the reviewed save's timestamp and field checks", async () => {

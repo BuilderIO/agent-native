@@ -962,11 +962,11 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/ContentImportDialog.tsx",
     ],
     durableEffect:
-      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash.",
+      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash. Each page records the file name and aliases it answers to in [[wiki links]], and greyed links elsewhere in the space connect to it when it arrives; set-page-names records those names on a page already in Content.",
     uiImplementation:
       "The page menu and a dropped .md file open one dialog that previews with dryRun, applies, and offers Undo through the import actions.",
     status: "action-backed",
-    actions: ["import-content", "undo-content-import"],
+    actions: ["import-content", "undo-content-import", "set-page-names"],
     exception: null,
     reliabilityRisk: "none",
     spinePriority: "P1",
@@ -1457,6 +1457,37 @@ export const parityMatrix: ParityRow[] = [
     coverageRefs: [
       "server/lib/column-fill.db.test.ts",
       "app/components/editor/database/column-fill.ui.test.tsx",
+    ],
+  },
+  {
+    id: "database.rules",
+    surface: "database",
+    label:
+      "Add, change, turn off, and delete collection rules that set a column when a row is added or a column changes, and read their runs",
+    uiEntrypoints: [
+      "app/components/editor/database/ContentRulesDialog.tsx",
+      "app/components/editor/DocumentToolbar.tsx",
+    ],
+    durableEffect:
+      "content_rules stores each rule's trigger, condition, and the column it sets. A write that adds a row or changes a watched column records a content_rule_runs row in the same transaction; a worker runs it right after commit, and the recurring sweep retries it on the webhook schedule. The rule's change is a keyed row update made as the rule's owner, so a retry after a crash finds the receipt and changes nothing, and a rule's own change records no runs.",
+    uiImplementation:
+      "The collection page's menu opens Rules, behind the Rules Lab. Its Rules tab adds, edits, turns off, and deletes rules with the app's own selects, and its Runs tab lists each run with its row, who started it, and done, skipped, waiting, or failed; all of it goes through the same Actions the agent calls.",
+    status: "action-backed",
+    actions: [
+      "create-content-rule",
+      "delete-content-rule",
+      "list-content-rule-runs",
+      "list-content-rules",
+      "update-content-rule",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "server/lib/content-rules.db.test.ts",
+      "app/components/editor/database/ContentRulesDialog.ui.test.tsx",
     ],
   },
   {

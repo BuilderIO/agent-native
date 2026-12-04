@@ -39,6 +39,7 @@ export default defineAction({
   description:
     "Duplicate multiple page rows in a content collection in one atomic batch. Use this for two or more selected/named rows instead of looping duplicate-database-item.",
   schema: databaseRowBatchSchema,
+  mcpTool: "search",
   run: async (args, ctx) => {
     const db = getDb();
     const { database, rows } = await resolveDatabaseRowsForBatch(args);

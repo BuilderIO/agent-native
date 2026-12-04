@@ -86,6 +86,7 @@ import {
 import type {
   AgentComposerLayoutVariant,
   MentionItem,
+  MentionPopoverOptions,
   Reference,
   SkillResult,
   SlashCommand,
@@ -350,6 +351,8 @@ export interface PromptComposerProps {
   onRetryMentionItems?: () => void;
   mentionPopoverDensity?: "default" | "stacked";
   includeDefaultMentionSearch?: boolean;
+  /** Opt-in @ popover tweaks; see `MentionPopoverOptions`. */
+  mentionPopoverOptions?: MentionPopoverOptions;
   onReferencesChange?: (references: Reference[]) => void;
   onEscape?: () => void;
   /** ArrowUp in an empty composer; return true when the last message was recalled. */
@@ -922,6 +925,7 @@ function PromptComposerInner({
   onRetryMentionItems,
   mentionPopoverDensity,
   includeDefaultMentionSearch,
+  mentionPopoverOptions,
   onReferencesChange,
   onEscape,
   onRecallLastMessage,
@@ -1393,6 +1397,7 @@ function PromptComposerInner({
           onRetryMentionItems={onRetryMentionItems}
           mentionPopoverDensity={mentionPopoverDensity}
           includeDefaultMentionSearch={includeDefaultMentionSearch}
+          mentionPopoverOptions={mentionPopoverOptions}
           onReferencesChange={onReferencesChange}
           onEscape={onEscape}
           onRecallLastMessage={onRecallLastMessage}

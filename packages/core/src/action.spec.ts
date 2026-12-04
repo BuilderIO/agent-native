@@ -14,8 +14,10 @@ import {
   actionCallIntent,
   ActionInputValidationError,
   defineAction,
+  defineActionErrors,
   fail,
   failedCallEmitsChange,
+  isAuthoredActionError,
   telemetryInvalidPaths,
   ActionContractError,
   ActionOutputContractError,
@@ -4242,6 +4244,26 @@ describe("invocationEffect — writes the framework observed", () => {
       throw new NoWriteError("Nothing matched.");
     });
     expect((await failedEffect(parent)).effect).toBe("unknown");
+  });
+
+  it("preserves authorship when a nested no-write error loses its no-write claim", async () => {
+    const errors = defineActionErrors("name_taken");
+    const rejected = write(async () =>
+      errors.noWrite("That name is taken.", "name_taken"),
+    );
+    const sibling = write(async () => {
+      noteExternalWrite("test");
+      return "saved";
+    });
+    const parent = write(async (_args, ctx) => {
+      await sibling.run({}, ctx);
+      return rejected.run({}, ctx);
+    });
+
+    const { error } = await dispatch(parent, {}, tool);
+    expect(error).toBeInstanceOf(ActionContractError);
+    expect(error).not.toBeInstanceOf(NoWriteError);
+    expect(isAuthoredActionError(error)).toBe(true);
   });
 
   it("lets retrySafe make a write that was seen safe to run again", async () => {

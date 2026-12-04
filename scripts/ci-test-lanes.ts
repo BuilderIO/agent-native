@@ -305,6 +305,7 @@ const CATALOG_CONTRACT_CORE_SPECS = [
   "src/action-conformance-inventory.spec.ts",
   "src/mcp/advertised-tool-annotations.spec.ts",
   "src/mcp/agent-mcp-parity.spec.ts",
+  "src/mcp/mcp-read-app-views.spec.ts",
   "src/mcp/instructions-name-advertised-tools.spec.ts",
   "src/mcp/hidden-inline-apps.spec.ts",
 ] as const;

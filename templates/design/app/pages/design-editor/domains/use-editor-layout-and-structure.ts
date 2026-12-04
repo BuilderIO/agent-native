@@ -221,8 +221,12 @@ export function useEditorLayoutAndStructure({
     boardFileId,
     overviewScreens,
   } = editorFilesAndSaving;
-  const { handleGeometryCommit, activeFile, activeCanvasSourceType } =
-    editorActiveScreenAndGeometry;
+  const {
+    handleGeometryCommit,
+    activeFile,
+    activeCanvasSourceType,
+    exportCanvasFrameGeometryById,
+  } = editorActiveScreenAndGeometry;
   const { getScreenContent, sendRuntimeLayerMoveSemanticHandoff } =
     editorCanvasAndScreens;
   const { activeCodeLayerProjection, canEditLiveScreen } =
@@ -539,6 +543,7 @@ export function useEditorLayoutAndStructure({
           getFreshActiveContent,
           handleGeometryCommit,
           measureSelection: measureAlignSelection,
+          overviewScreenGeometryById: exportCanvasFrameGeometryById,
           overviewScreens,
           overviewSelectedScreenIds,
           selectedElement,
@@ -555,6 +560,7 @@ export function useEditorLayoutAndStructure({
       boardFrameGeometry,
       canEditDesign,
       commitNodePositions,
+      exportCanvasFrameGeometryById,
       getActiveFileSelectedNodeIds,
       getFreshActiveContent,
       handleGeometryCommit,
@@ -617,6 +623,7 @@ export function useEditorLayoutAndStructure({
           getFreshActiveContent,
           handleGeometryCommit,
           measureSelection: measureAlignSelection,
+          overviewScreenGeometryById: exportCanvasFrameGeometryById,
           overviewScreens,
           overviewSelectedScreenIds,
           selectedElement,
@@ -633,6 +640,7 @@ export function useEditorLayoutAndStructure({
       boardFrameGeometry,
       canEditDesign,
       commitNodePositions,
+      exportCanvasFrameGeometryById,
       getActiveFileSelectedNodeIds,
       getFreshActiveContent,
       handleGeometryCommit,

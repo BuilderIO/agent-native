@@ -94,6 +94,7 @@ export default defineAction({
   requiresAuth: false,
   // Comment text and names are the reader's private view of the Clip.
   persistInBrowser: false,
+  mcpTool: "search",
   run: async (
     { documentId, recordingId },
     ctx,

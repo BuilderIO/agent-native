@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
+import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const onScreen = vi.hoisted(() => ({
@@ -449,6 +450,97 @@ describe("get-document context and properties", () => {
     }
   });
 
+  it("leaves out the name of the collection a row on screen sits in, with the pages above", async () => {
+    await addCollection({ id: "named-tracker", documentId: "named-page" });
+    await addDocument({ id: "named-row", parentId: "named-page" });
+    await addItem({
+      id: "named-row-item",
+      databaseId: "named-tracker",
+      documentId: "named-row",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    type Membership = Awaited<
+      ReturnType<typeof getDocument>
+    >["databaseMembership"];
+    const readRow = (contextLeaveOut: string[]) =>
+      runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        async () => {
+          const document = await getDocumentAction.run({ id: "named-row" }, {
+            userEmail: OWNER,
+          } as Parameters<typeof getDocumentAction.run>[1]);
+          const screen = (await viewScreenAction.run({})) as {
+            document: { databaseMembership?: Membership };
+          };
+          return [
+            document.databaseMembership,
+            screen.document.databaseMembership,
+          ];
+        },
+      );
+
+    try {
+      onScreen.navigation = { documentId: "named-row" };
+      for (const membership of await readRow([])) {
+        expect(membership).toMatchObject({
+          databaseId: "named-tracker",
+          databaseTitle: "named-tracker title",
+        });
+      }
+      for (const membership of await readRow(["pages-above"])) {
+        expect(membership).toMatchObject({
+          databaseId: "named-tracker",
+          databaseDocumentId: "named-page",
+          databaseTitle: null,
+        });
+      }
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("leaves out the name of the collection a shared row on screen sits in when its reader can't open it", async () => {
+    await addCollection({
+      id: "unshared-tracker",
+      documentId: "unshared-tracker-page",
+      ownerEmail: OTHER,
+    });
+    await addDocument({
+      id: "unshared-tracker-row",
+      parentId: "unshared-tracker-page",
+      ownerEmail: OTHER,
+    });
+    await addItem({
+      id: "unshared-tracker-row-item",
+      databaseId: "unshared-tracker",
+      documentId: "unshared-tracker-row",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    await shareWithOwner("unshared-tracker-row");
+
+    try {
+      onScreen.navigation = { documentId: "unshared-tracker-row" };
+      const screen = (await readAs(OWNER, () => viewScreenAction.run({}))) as {
+        document: {
+          databaseMembership?: Awaited<
+            ReturnType<typeof getDocument>
+          >["databaseMembership"];
+        };
+      };
+      expect(screen.document.databaseMembership).toMatchObject({
+        databaseId: "unshared-tracker",
+        databaseTitle: null,
+      });
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
   it("keeps the pages above out of the collection on screen when the reader moves on mid-read", async () => {
     await addDocument({ id: "moving-folder" });
     await addCollection({
@@ -476,6 +568,112 @@ describe("get-document context and properties", () => {
     } finally {
       onScreen.navigation = null;
       onScreen.movesTo = null;
+    }
+  });
+
+  it("takes the pages above out of the page list on screen once this chat left them out", async () => {
+    await addDocument({ id: "list-folder" });
+    await addCollection({
+      id: "list-tracker",
+      documentId: "list-tracker-page",
+      parentId: "list-folder",
+    });
+    await addDocument({ id: "list-row", parentId: "list-tracker-page" });
+    await addItem({
+      id: "list-row-item",
+      databaseId: "list-tracker",
+      documentId: "list-row",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    await addDocument({ id: "list-neighbor" });
+    type PageList = {
+      count: number;
+      containedDatabaseItemCount: number;
+      items: { id: string; title: string }[];
+    };
+    const pageListWith = async (contextLeaveOut: string[]) => {
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        () => viewScreenAction.run({}),
+      )) as { documentTree: PageList };
+      return screen.documentTree;
+    };
+
+    try {
+      onScreen.navigation = { documentId: "list-row" };
+      const everything = await pageListWith([]);
+      const listed = everything.items.map((item) => item.id);
+      expect(listed).toEqual(
+        expect.arrayContaining([
+          "list-folder",
+          "list-tracker-page",
+          "list-neighbor",
+        ]),
+      );
+      expect(await pageListWith(["memory"])).toEqual(everything);
+
+      const leftOut = await pageListWith(["pages-above"]);
+      expect(leftOut.items.map((item) => item.id)).toEqual(
+        listed.filter(
+          (id) => id !== "list-folder" && id !== "list-tracker-page",
+        ),
+      );
+      expect(leftOut.count).toBe(everything.count - 2);
+      expect(leftOut.containedDatabaseItemCount).toBe(
+        everything.containedDatabaseItemCount,
+      );
+
+      onScreen.navigation = { documentId: "list-tracker-page" };
+      const onTracker = await pageListWith(["pages-above"]);
+      expect(onTracker.items.map((item) => item.id)).toEqual(
+        listed.filter((id) => id !== "list-folder"),
+      );
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("keeps a space in the page list when the pages above are left out, unless it has a Description", async () => {
+    await addCollection({
+      id: "list-files",
+      documentId: "list-files-page",
+      systemRole: "files",
+    });
+    await addDocument({ id: "list-spaced" });
+    await addItem({
+      id: "list-spaced-item",
+      databaseId: "list-files",
+      documentId: "list-spaced",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    const listedWithPagesAboveLeftOut = async () => {
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(["pages-above"]) },
+        },
+        () => viewScreenAction.run({}),
+      )) as { documentTree: { items: { id: string }[] } };
+      return screen.documentTree.items.map((item) => item.id);
+    };
+
+    try {
+      onScreen.navigation = { documentId: "list-spaced" };
+      expect(await listedWithPagesAboveLeftOut()).not.toContain(
+        "list-files-page",
+      );
+      await getDb()
+        .update(schema.documents)
+        .set({ description: "" })
+        .where(eq(schema.documents.id, "list-files-page"));
+      expect(await listedWithPagesAboveLeftOut()).toContain("list-files-page");
+    } finally {
+      onScreen.navigation = null;
     }
   });
 

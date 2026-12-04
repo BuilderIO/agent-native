@@ -21,6 +21,7 @@ import {
   DatabaseGroupHeader,
   DatabaseItemPageIcon,
   DatabaseNoMatchingPages,
+  DatabaseSubItemToggle,
   RowActionsCell,
   dbText,
   databaseGroupIsCollapsed,
@@ -37,12 +38,14 @@ import { ListItemLayoutPresets } from "./ListItemLayout";
 import { DatabaseLayoutListRow, type ListItemRowLayout } from "./ListItemRow";
 import { databaseItemHasRowMenu } from "./row-access";
 import { databaseRowOpenTarget } from "./row-open-target";
+import type { DatabaseRowNesting, DatabaseSubItemRow } from "./sub-items";
 
 export function DatabaseListView({
   properties,
   groupableProperties,
   layoutProperties,
   items,
+  nesting,
   databaseId,
   databaseDocumentId,
   itemLayout,
@@ -72,6 +75,7 @@ export function DatabaseListView({
   /** What custom rows can show: properties not hidden in this view. */
   layoutProperties: DocumentProperty[];
   items: ContentDatabaseItem[];
+  nesting: DatabaseRowNesting | null;
   databaseId: string;
   databaseDocumentId: string;
   itemLayout: ContentDatabaseItemLayout | null;
@@ -142,6 +146,9 @@ export function DatabaseListView({
     { type: "list", groupByPropertyId },
     groupableProperties,
   );
+  const rowNesting = grouped ? null : nesting;
+  const rowItems = rowNesting ? rowNesting.items : items;
+  const reorderable = rowsAreManuallyOrdered && !rowNesting;
 
   return (
     <div className="border-b border-border">
@@ -217,20 +224,23 @@ export function DatabaseListView({
                   onOpenPage={onOpenPage}
                 />
               ))
-            : items.map((item, index) => (
+            : rowItems.map((item, index) => (
                 <DatabaseListRow
                   key={item.id}
                   layoutRow={layoutRow}
                   isFirst={index === 0}
                   item={item}
+                  nesting={rowNesting?.rows.get(item.id) ?? null}
+                  onSubItemsOpenChange={rowNesting?.onOpenChange}
+                  onAddSubItem={rowNesting?.onAddSubItem ?? undefined}
                   properties={properties}
                   databaseDocumentId={databaseDocumentId}
-                  canEdit={canEdit}
-                  canReorder={rowsAreManuallyOrdered}
-                  canMoveUp={rowsAreManuallyOrdered && index > 0}
-                  canMoveDown={
-                    rowsAreManuallyOrdered && index < items.length - 1
+                  canEdit={
+                    canEdit && rowNesting?.rows.get(item.id)?.context !== true
                   }
+                  canReorder={reorderable}
+                  canMoveUp={reorderable && index > 0}
+                  canMoveDown={reorderable && index < rowItems.length - 1}
                   onPreviewItem={onPreview}
                   onDeletedPreviewItem={onDeletedPreviewItem}
                   onPreview={() => onPreview(item)}
@@ -297,6 +307,9 @@ function DatabaseGroupedListSection({
               layoutRow={layoutRow}
               isFirst={index === 0}
               item={item}
+              nesting={null}
+              onSubItemsOpenChange={undefined}
+              onAddSubItem={undefined}
               properties={properties}
               databaseDocumentId={databaseDocumentId}
               canEdit={canEdit}
@@ -326,6 +339,9 @@ function DatabaseListRow({
   layoutRow,
   isFirst,
   item,
+  nesting,
+  onSubItemsOpenChange,
+  onAddSubItem,
   properties,
   databaseDocumentId,
   canEdit,
@@ -340,6 +356,11 @@ function DatabaseListRow({
   layoutRow: ListItemRowLayout | null;
   isFirst: boolean;
   item: ContentDatabaseItem;
+  nesting: DatabaseSubItemRow | null;
+  onSubItemsOpenChange:
+    | ((documentId: string, open: boolean) => void)
+    | undefined;
+  onAddSubItem: ((parent: ContentDatabaseItem) => void) | undefined;
   properties: DocumentProperty[];
   databaseDocumentId: string;
   canEdit: boolean;
@@ -363,6 +384,16 @@ function DatabaseListRow({
       onPreviewItem={onPreviewItem}
       onDeletedPreviewItem={onDeletedPreviewItem}
       onOpenPage={onOpenPage}
+      onAddSubItem={
+        onAddSubItem && !nesting?.context ? () => onAddSubItem(item) : undefined
+      }
+    />
+  ) : null;
+  const subItemToggle = nesting ? (
+    <DatabaseSubItemToggle
+      item={item}
+      nesting={nesting}
+      onOpenChange={onSubItemsOpenChange}
     />
   ) : null;
 
@@ -376,6 +407,8 @@ function DatabaseListRow({
         canEdit={canEdit}
         onPreview={onPreview}
         actions={actions}
+        subItemToggle={subItemToggle}
+        context={nesting?.context ?? false}
       />
     );
   }
@@ -383,7 +416,13 @@ function DatabaseListRow({
   const visibleProperties = properties.slice(0, 4);
 
   return (
-    <div className="group flex min-h-10 items-center gap-2 border-t border-border px-1 py-1 hover:bg-muted/40">
+    <div
+      className={cn(
+        "group flex min-h-10 items-center gap-2 border-t border-border px-1 py-1 hover:bg-muted/40",
+        nesting?.context && "opacity-55",
+      )}
+    >
+      {subItemToggle}
       <div
         className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded px-1.5 py-1 hover:bg-accent/60"
         {...databaseRowOpenTarget(item.document.id)}

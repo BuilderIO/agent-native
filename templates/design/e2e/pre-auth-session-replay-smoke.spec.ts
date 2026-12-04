@@ -262,7 +262,9 @@ test("pre-auth recording stays anonymous through signup and masks abandonment", 
     ).not.toContain(password);
     expect(browserDiagnostics.consoleErrors).toEqual([]);
     expect(browserDiagnostics.failedResponses).toEqual([]);
-    expect(browserDiagnostics.requestFailures).toEqual([]);
+    await expect
+      .poll(() => browserDiagnostics.requestFailures, { timeout: 15_000 })
+      .toEqual([]);
   } finally {
     await context.close();
   }

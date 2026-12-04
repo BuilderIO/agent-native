@@ -100,6 +100,7 @@ export default defineAction({
   }),
   readOnly: true,
   publicAgent: { expose: true, readOnly: true, requiresAuth: true },
+  mcpTool: "search",
   run: async ({ id, format, title, content, collection }) => {
     const access = await resolveAccess("document", id);
     if (!access) throw new Error(`Document "${id}" not found`);

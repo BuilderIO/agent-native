@@ -371,6 +371,159 @@ describe("suggest-document-edit", () => {
     );
   });
 
+  it("returns the review's summary, so an edit can join a review whose summary Content wrote", async () => {
+    await runWithRequestContext(
+      { userEmail: ctx.userEmail, orgId: null },
+      async () => {
+        const { id, revision } = await createPage(
+          "The team will meets on thursday.\nWe will discus the plan.",
+        );
+        const first = (await suggestDocumentEdit.run(
+          {
+            id,
+            baseRevision: revision,
+            idempotencyKey: `written-summary-first-${id}`,
+            find: "The team will meets on thursday.",
+            replace: "The team will meet on Thursday.",
+          },
+          ctx,
+        )) as { proposalId: string; summary: string; message: string };
+        expect(first.summary).toEqual(expect.any(String));
+        expect(first.summary.trim()).not.toBe("");
+        expect(first.message).toContain(`proposalId "${first.proposalId}"`);
+        expect(first.message).toContain(
+          `summary ${JSON.stringify(first.summary)}`,
+        );
+
+        const secondArgs = {
+          id,
+          baseRevision: revision,
+          idempotencyKey: `written-summary-second-${id}`,
+          proposalId: first.proposalId,
+          find: "We will discus the plan.",
+          replace: "We will discuss the plan.",
+          summary: first.summary,
+        };
+        const second = (await suggestDocumentEdit.run(secondArgs, ctx)) as {
+          proposalId: string;
+          summary: string;
+        };
+        expect(second.proposalId).toBe(first.proposalId);
+        expect(second.summary).toBe(first.summary);
+
+        const replay = (await suggestDocumentEdit.run(secondArgs, ctx)) as {
+          proposalId: string;
+          summary: string;
+        };
+        expect(replay).toMatchObject({
+          proposalId: first.proposalId,
+          summary: first.summary,
+        });
+      },
+    );
+  });
+
+  it("says why an edit can't join a review when its summary was re-worded", async () => {
+    await runWithRequestContext(
+      { userEmail: ctx.userEmail, orgId: null },
+      async () => {
+        const { id, revision } = await createPage(
+          "The team will meets on thursday.\nWe will discus the plan.",
+        );
+        const first = (await suggestDocumentEdit.run(
+          {
+            id,
+            baseRevision: revision,
+            idempotencyKey: `reworded-summary-first-${id}`,
+            find: "The team will meets on thursday.",
+            replace: "The team will meet on Thursday.",
+            summary: 'Fix grammar: "meets" to "meet"',
+          },
+          ctx,
+        )) as { proposalId: string; summary: string };
+        const second = {
+          id,
+          baseRevision: revision,
+          proposalId: first.proposalId,
+          find: "We will discus the plan.",
+          replace: "We will discuss the plan.",
+        };
+
+        const refused = await suggestDocumentEdit
+          .run(
+            {
+              ...second,
+              idempotencyKey: `reworded-summary-second-${id}`,
+              summary: 'Fix spelling: "discus" to "discuss"',
+            },
+            ctx,
+          )
+          .catch((error: unknown) => error);
+        expect(refused).toMatchObject({
+          errorCode: "SUGGESTION_PROPOSAL_MISMATCH",
+          statusCode: 409,
+          details: { proposalId: first.proposalId },
+        });
+        expect((refused as Error).message).toContain("summary");
+
+        const joined = (await suggestDocumentEdit.run(
+          {
+            ...second,
+            idempotencyKey: `reworded-summary-retry-${id}`,
+            summary: first.summary,
+          },
+          ctx,
+        )) as { proposalId: string };
+        expect(joined.proposalId).toBe(first.proposalId);
+      },
+    );
+  });
+
+  it("returns a summary that still matches once saved when an emoji sits where Content cuts the find text", async () => {
+    await runWithRequestContext(
+      { userEmail: ctx.userEmail, orgId: null },
+      async () => {
+        const longLine = `${"a".repeat(79)}\u{1F642} and the rest.`;
+        const { id, revision } = await createPage(
+          `${longLine}\nWe will discus the plan.`,
+        );
+        const firstArgs = {
+          id,
+          baseRevision: revision,
+          idempotencyKey: `emoji-summary-first-${id}`,
+          find: longLine,
+          replace: "A shorter line.",
+        };
+        const first = (await suggestDocumentEdit.run(firstArgs, ctx)) as {
+          proposalId: string;
+          summary: string;
+        };
+        expect(first.summary).not.toMatch(/[\uD800-\uDFFF]/);
+
+        const second = (await suggestDocumentEdit.run(
+          {
+            id,
+            baseRevision: revision,
+            idempotencyKey: `emoji-summary-second-${id}`,
+            proposalId: first.proposalId,
+            find: "We will discus the plan.",
+            replace: "We will discuss the plan.",
+            summary: first.summary,
+          },
+          ctx,
+        )) as { proposalId: string };
+        expect(second.proposalId).toBe(first.proposalId);
+
+        const replay = (await suggestDocumentEdit.run(firstArgs, ctx)) as {
+          proposalId: string;
+          summary: string;
+        };
+        expect(replay.proposalId).toBe(first.proposalId);
+        expect(replay.summary).toBe(first.summary);
+      },
+    );
+  });
+
   it("names the proposal when a suggestion ID is passed as the proposal ID", async () => {
     await runWithRequestContext(
       { userEmail: ctx.userEmail, orgId: null },

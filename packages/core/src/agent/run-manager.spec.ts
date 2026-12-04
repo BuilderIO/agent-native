@@ -152,6 +152,7 @@ vi.mock("./run-store.js", () => ({
   tryClaimRunSlot: vi.fn(() =>
     Promise.resolve({ claimed: true, activeRunId: null }),
   ),
+  abortRunAfterExecutionLeaseClaimFailure: vi.fn(() => Promise.resolve(true)),
   markRunAborted: vi.fn(() => Promise.resolve(true)),
   markRunAbortedAtSafeBoundary: vi.fn(() => Promise.resolve(false)),
   markRunThreadProjectionPending: vi.fn(() => Promise.resolve()),
@@ -344,6 +345,7 @@ import {
   getRunEventsSince,
   getCurrentTurnRunEventsForThread,
   markRunAborted,
+  abortRunAfterExecutionLeaseClaimFailure,
   markRunAbortedAtSafeBoundary,
   markTurnAborted,
   updateRunStatus,
@@ -449,6 +451,7 @@ describe("run manager soft timeout", () => {
     vi.mocked(claimTurnExecutionLease).mockClear();
     vi.mocked(insertRun).mockResolvedValue(undefined);
     vi.mocked(insertRunEvent).mockResolvedValue(undefined);
+    vi.mocked(abortRunAfterExecutionLeaseClaimFailure).mockClear();
     vi.mocked(markRunAborted).mockClear();
     vi.mocked(markRunAborted).mockResolvedValue(true);
     vi.mocked(markTurnAborted).mockReset();
@@ -638,10 +641,36 @@ describe("run manager soft timeout", () => {
       seq: 0,
       event: { type: "error", errorCode: "aborted_execution-lease-busy" },
     });
-    expect(markRunAborted).toHaveBeenCalledWith(
+    expect(abortRunAfterExecutionLeaseClaimFailure).toHaveBeenCalledWith(
       run.runId,
       "execution-lease-busy",
     );
+  });
+
+  it("does not attempt fenced reconciliation after a failed claim loses the terminal write", async () => {
+    vi.mocked(claimTurnExecutionLease).mockRejectedValueOnce(
+      new Error("lease claim timed out"),
+    );
+    vi.mocked(abortRunAfterExecutionLeaseClaimFailure).mockResolvedValueOnce(
+      false,
+    );
+    const runBody = vi.fn(async () => {});
+    const run = startRun(
+      "run-failed-claim-raced",
+      "thread-failed-claim-raced",
+      runBody,
+      undefined,
+      {
+        executionLease: true,
+        runRowAlreadyInserted: true,
+        softTimeoutMs: 0,
+        noProgressTimeoutMs: 0,
+      },
+    );
+
+    await expect(run.finalized).resolves.toBeUndefined();
+    expect(runBody).not.toHaveBeenCalled();
+    expect(run.abortReason).toBe("execution-lease-claim-failed");
   });
 
   it("signals setup liveness handoff after the first successful lease renewal", async () => {
@@ -815,9 +844,9 @@ describe("run manager soft timeout", () => {
       livenessReady = ready;
     });
 
-    await expect(run.finalized).rejects.toThrow(
-      "Execution lease was requested without an execution fence",
-    );
+    await expect(run.finalized).resolves.toBeUndefined();
+    expect(run.status).toBe("aborted");
+    expect(run.abortReason).toBe("execution-lease-claim-failed");
 
     expect(runBody).not.toHaveBeenCalled();
     await expect(run.livenessReady).resolves.toBe(false);
@@ -887,7 +916,9 @@ describe("run manager soft timeout", () => {
         "run-lease-claim-abort-write-failure",
       ),
     );
-    vi.mocked(markRunAborted).mockRejectedValueOnce(persistenceError);
+    vi.mocked(abortRunAfterExecutionLeaseClaimFailure).mockRejectedValueOnce(
+      persistenceError,
+    );
     const run = startRun(
       "run-lease-claim-abort-write-failure",
       "thread-lease-claim-abort-write-failure",

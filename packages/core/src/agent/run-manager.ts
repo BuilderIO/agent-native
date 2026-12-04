@@ -37,7 +37,6 @@ import {
   MissingExecutionFenceError,
   StaleExecutionFenceError,
   withExecutionFence,
-  withExecutionLeaseRequested,
   type ExecutionFence,
 } from "./execution-fence.js";
 import { LeaseRenewalDiagnostics } from "./lease-renewal-diagnostics.js";
@@ -54,6 +53,7 @@ import {
   insertRunEvents,
   updateRunStatusIfRunning,
   markRunAborted,
+  abortRunAfterExecutionLeaseClaimFailure,
   markRunAbortedAtSafeBoundary,
   markRunThreadProjectionPending,
   getRunAbortState,
@@ -1130,47 +1130,46 @@ export function startRun(
   };
 
   let executionLeaseClaimFailed = false;
+  const handleExecutionLeaseClaimFailure = (error: unknown): undefined => {
+    executionLeaseClaimFailed = true;
+    abortInMemoryRun(
+      run,
+      error instanceof TurnExecutionLeaseBusyError
+        ? "execution-lease-busy"
+        : "execution-lease-claim-failed",
+    );
+    captureError(error, {
+      route: "/_agent-native/agent-chat",
+      aiTraceId: runId,
+      tags: {
+        source: "agent-run-manager",
+        phase: "execution-lease-claim",
+        errorCode:
+          error instanceof TurnExecutionLeaseBusyError
+            ? error.code
+            : "execution_lease_claim_failed",
+      },
+      extra: { runId, threadId, turnId: run.turnId },
+    });
+    return undefined;
+  };
   const executionFencePromise: Promise<ExecutionFence | undefined> =
     options?.executionLease
       ? insertRunPromise
           .then(() => claimTurnExecutionLease(threadId, run.turnId, runId))
-          .catch((error: unknown) => {
-            executionLeaseClaimFailed = true;
-            abortInMemoryRun(
-              run,
-              error instanceof TurnExecutionLeaseBusyError
-                ? "execution-lease-busy"
-                : "execution-lease-claim-failed",
-            );
-            captureError(error, {
-              route: "/_agent-native/agent-chat",
-              aiTraceId: runId,
-              tags: {
-                source: "agent-run-manager",
-                phase: "execution-lease-claim",
-                errorCode:
-                  error instanceof TurnExecutionLeaseBusyError
-                    ? error.code
-                    : "execution_lease_claim_failed",
-              },
-              extra: { runId, threadId, turnId: run.turnId },
-            });
-            return undefined;
-          })
+          .catch(handleExecutionLeaseClaimFailure)
       : Promise.resolve(undefined);
   const withWorkerFence = async <T>(
     work: () => Promise<T>,
     fenceOptions?: { outlivesStop?: boolean },
   ): Promise<T> => {
     if (!options?.executionLease) return work();
-    return withExecutionLeaseRequested(async () => {
-      const fence = await executionFencePromise;
-      if (!fence) throw new MissingExecutionFenceError();
-      return withExecutionFence(
-        fenceOptions?.outlivesStop ? { ...fence, outlivesStop: true } : fence,
-        work,
-      );
-    });
+    const fence = await executionFencePromise;
+    if (!fence) throw new MissingExecutionFenceError();
+    return withExecutionFence(
+      fenceOptions?.outlivesStop ? { ...fence, outlivesStop: true } : fence,
+      work,
+    );
   };
 
   let persistenceChain: Promise<void> = Promise.resolve();
@@ -2329,9 +2328,16 @@ export function startRun(
 
   const startDriver = async (): Promise<void> => {
     if (options?.executionLease) {
-      if (executionLeaseClaimFailed || abort.signal.aborted) return;
+      if (!(await executionFencePromise)) {
+        if (!executionLeaseClaimFailed) {
+          handleExecutionLeaseClaimFailure(
+            new Error("Turn execution lease claim did not return a fence"),
+          );
+        }
+        return;
+      }
       await withWorkerFence(async () => {
-        if (executionLeaseClaimFailed || abort.signal.aborted) return;
+        if (abort.signal.aborted) return;
         await inspectSqlAbortState(false);
         consecutiveAbortCheckFailures = 0;
         if (isRunAborted()) return;
@@ -2849,17 +2855,15 @@ export function startRun(
           try {
             await insertRunPromise;
             abortStatusAttempted = true;
-            const persistAtomicAbort = () =>
-              markRunAborted(
-                runId,
-                run.abortReason ?? "execution-lease-claim-failed",
-              );
-            const aborted = executionLeaseClaimFailed
-              ? await persistAtomicAbort()
-              : await withWorkerFence(persistAtomicAbort);
-            terminalPersistenceEstablished = aborted
-              ? true
-              : await reconcileTerminalRun();
+            const reason = run.abortReason ?? "execution-lease-claim-failed";
+            if (executionLeaseClaimFailed) {
+              terminalPersistenceEstablished =
+                await abortRunAfterExecutionLeaseClaimFailure(runId, reason);
+            } else {
+              terminalPersistenceEstablished =
+                (await withWorkerFence(() => markRunAborted(runId, reason))) ||
+                (await reconcileTerminalRun());
+            }
           } catch (error) {
             terminalPersistenceEstablished = false;
             reportTerminalStatusPersistenceError(error);
