@@ -69,6 +69,26 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Se agotó el tiempo",
   "agent.failureReason.response": "Sin resultado útil",
   "agent.closed": "cerró",
+  "approvals.noApprovals": "Sin aprobaciones",
+  "approvals.noApprovalsDescription":
+    "Ejecuta las acciones sin preguntar, en el chat de esta app y para los agentes que conectes desde fuera. Las acciones bloqueadas siguen preguntando, y los agentes externos siguen pasando por la página de revisión cuando una acción lo exige.",
+  "approvals.actionsTitle": "Acciones que pueden preguntar",
+  "approvals.actionsDescription":
+    "Elige qué acciones preguntan antes de ejecutarse en el chat de esta app. Los agentes que conectes desde fuera, como Claude Code, siguen preguntando salvo que «Sin aprobaciones» esté activado.",
+  "approvals.ask": "Preguntar",
+  "approvals.dontAsk": "No preguntar",
+  "approvals.someCalls": "Pregunta en algunas llamadas",
+  "approvals.locked": "Bloqueada",
+  "approvals.lockedReason":
+    "La app no te deja desactivarlo. Pregunta cada vez que esta acción necesita aprobación.",
+  "approvals.coveredByNoApprovals":
+    "No pregunta mientras «Sin aprobaciones» esté activado.",
+  "approvals.saveError":
+    "No se pudo guardar esta elección. Inténtalo de nuevo.",
+  "approvals.loadError": "No se pudieron cargar las acciones.",
+  "approvals.retry": "Reintentar",
+  "approvals.empty": "Ninguna acción de esta app pide aprobación.",
+  "approvals.askLabel": "Preguntar antes de ejecutar {{action}}",
   "approval.alwaysAllow": "Permitir siempre",
   "approval.alwaysAllowHint": "Aprobar y permitir siempre este comando exacto",
   "approval.alwaysAllowAction": "Permitir siempre esta acción",
@@ -4356,7 +4376,6 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt copiado — pégalo en Claude, ChatGPT, Codex o tu agente",
   "connectAgent.pillAriaLabel":
     "Copiar prompt para conectar esta aplicación con tu agente",
-  "approvalsTab.noApprovals": "Sin aprobaciones",
   "approvalsTab.askBeforeRowChanges":
     "Preguntar antes de que los agentes cambien filas",
   "approvalsTab.askBeforeRowChangesDescription":

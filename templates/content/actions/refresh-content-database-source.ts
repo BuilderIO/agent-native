@@ -122,6 +122,7 @@ export default defineAction({
         "Internal Builder pagination guard. Continue only when the persisted source still expects this offset.",
       ),
   }),
+  mcpTool: "search",
   run: async (
     args,
   ): Promise<

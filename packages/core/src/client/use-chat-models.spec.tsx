@@ -8,6 +8,7 @@ const actionMocks = vi.hoisted(() => ({ callAction: vi.fn() }));
 
 vi.mock("./use-action.js", () => actionMocks);
 
+import { getModelOptionLabel } from "../agent/model-version.js";
 import { invalidateClientStatusRequests } from "./client-status-requests.js";
 import {
   loadChatModelCatalog,
@@ -300,6 +301,33 @@ describe("useChatModels", () => {
     expect(catalog.state).toBe("available");
     if (catalog.state !== "available") return;
     expect(catalog.defaultModel).toBe("gemini-4-hydrogen");
+  });
+
+  it("carries Builder's keep-unlisted flag into the loaded engine config", async () => {
+    stubCatalog({
+      builderConnected: true,
+      engines: [
+        {
+          name: "builder",
+          label: "Builder.io Gateway",
+          defaultModel: "gpt-6-luna",
+          supportedModels: ["gpt-6-luna"],
+          keepsUnlistedModels: true,
+          requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
+        },
+      ],
+      current: { engine: "builder", model: "gpt-6-luna" },
+    });
+
+    const catalog = await loadChatModelCatalog();
+
+    expect(catalog.state).toBe("available");
+    if (catalog.state !== "available") return;
+    const engine = catalog.currentModelEngine;
+    expect(engine?.keepsUnlistedModels).toBe(true);
+    expect(
+      getModelOptionLabel("gemini-5-nova", engine ?? undefined),
+    ).not.toContain("→");
   });
 
   it("preserves the default model for an engine with custom model IDs", async () => {

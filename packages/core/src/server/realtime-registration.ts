@@ -26,12 +26,12 @@
 
 import { createHash } from "node:crypto";
 
+import { getBuilderGatewayBaseUrl } from "../agent/builder-gateway-models.js";
 import { getDatabaseUrl, isPgliteUrl } from "../db/client.js";
 import { REALTIME_REGISTRATION_SETTING_KEY } from "../realtime-registration-key.js";
 import { decryptSecretValue, encryptSecretValue } from "../secrets/crypto.js";
 import { getSetting, putSetting } from "../settings/store.js";
 import {
-  getBuilderGatewayBaseUrl,
   hasPlatformRuntimeMarker,
   isHostedWorkspaceRuntime,
   readDeployCredentialEnv,

@@ -27,7 +27,7 @@ evidence:
     "../../../e2e/unreadable-page-link.spec.ts",
   ]
 superseded_by: null
-last_reviewed: "2026-12-01"
+last_reviewed: "2026-12-03"
 ---
 
 # Session resumption
@@ -48,7 +48,7 @@ If the Page was deleted or access changed, Content opens a safe fallback and exp
 - Restoration reauthorizes every target before reopening it and drops invalid state safely.
 - Saved or personal View focus restores when still authorized; ephemeral renderer state is bounded.
 - Recovery distinguishes normal restoration, missing target, denied target, and unavailable source.
-- At the private `/home` route, Content restores the last authorized Page the person opened, in whichever space it lives; renaming a Page does not move that place. When no saved Page exists or the target is no longer available, it creates or reuses one private, editable Personal `Welcome to Agent-Native Content` Page.
+- At the private `/home` route, Content restores the last authorized Page or Database View the person opened, in whichever space it lives; renaming a Page does not move that place. A saved View the Database no longer has is left out, so the Database opens on the View it would show on any visit. When no saved Page exists or the target is no longer available, it creates or reuses one private, editable Personal `Welcome to Agent-Native Content` Page.
 - Explicit Content-space switches restore that person's last authorized Page or Database View in the selected space. A missing saved View may use that Database's current valid View; an unavailable Page or Database falls back to a real welcome Page created through the space's ordinary permissions.
 - A person who can view a space but cannot create its personal welcome fallback sees a permission-aware landing with Files still reachable.
 - Explicit Page links take precedence over root-route restoration. A fallback does not reveal the unavailable Page's title, preview, or owning context.
@@ -77,9 +77,9 @@ Given a person with no saved Content location but with organization-visible Page
 
 ## Current evidence
 
-Content saves each person's last location per space as references only: a page, and for a collection its Database and View. `/home` asks where to land alongside the session check and reopens the last page the person can still open; switching spaces reopens that space's last page or Database View, using the Database's current View when the saved one is gone. Every target is reauthorized first. A deleted, trashed, or inaccessible target falls back to a real Welcome page created through the space's ordinary permissions without revealing the missing page, and concurrent first landings reuse one Welcome page. An explicit link to a page the person can't open stays on its URL and says whether it isn't shared, doesn't exist, or is in Trash.
+Content saves each person's last location per space as references only: a page, and for a collection its Database and View. `/home` asks where to land alongside the session check and reopens the last page or Database View the person can still open, leaving out a View the Database no longer has; switching spaces reopens that space's last page or Database View, using the Database's current View when the saved one is gone. Every target is reauthorized first. A deleted, trashed, or inaccessible target falls back to a real Welcome page created through the space's ordinary permissions without revealing the missing page, and concurrent first landings reuse one Welcome page. An explicit link to a page the person can't open stays on its URL and says whether it isn't shared, doesn't exist, or is in Trash.
 
-Action tests cover per-space isolation, current Files membership, a missing Database, authorization before restoring, deleted and trashed targets, Welcome creation and reuse, and the account each answer belongs to. An end-to-end test covers links to unreadable pages, and a real-interface pass covered a first switch, Welcome creation, and restoring the previous Personal page. Missing: proof that View focus restores, and proof across a full restart and a revoked permission. This Capability is `in_progress`.
+Action tests cover per-space isolation, current Files membership, a missing Database, authorization before restoring, deleted and trashed targets, Welcome creation and reuse, the account each answer belongs to, and restoring a saved View at `/home` along with a deleted View or Database. An end-to-end test covers links to unreadable pages. Real-interface passes covered a first switch, Welcome creation, restoring the previous Personal page, and at `/home` a View opened from a link, a deleted View, and a renamed Collection. Missing: proof that focus and selection inside a View restore, and proof across a full restart and a revoked permission. This Capability is `in_progress`.
 
 ## Proof plan
 

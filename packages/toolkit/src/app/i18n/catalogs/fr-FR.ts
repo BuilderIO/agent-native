@@ -69,6 +69,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Temps écoulé",
   "agent.failureReason.response": "Résultat inutilisable",
   "agent.closed": "a fermé",
+  "approvals.noApprovals": "Aucune approbation",
+  "approvals.noApprovalsDescription":
+    "Exécuter les actions sans demander, dans le chat de cette app et pour les agents que vous connectez de l’extérieur. Les actions verrouillées demandent toujours, et les agents externes passent toujours par la page de vérification quand une action l’exige.",
+  "approvals.actionsTitle": "Actions qui peuvent demander",
+  "approvals.actionsDescription":
+    "Choisissez quelles actions demandent avant de s’exécuter dans le chat de cette app. Les agents que vous connectez de l’extérieur, comme Claude Code, demandent toujours, sauf si « Aucune approbation » est activé.",
+  "approvals.ask": "Demander",
+  "approvals.dontAsk": "Ne pas demander",
+  "approvals.someCalls": "Demande pour certains appels",
+  "approvals.locked": "Verrouillée",
+  "approvals.lockedReason":
+    "L’app ne vous permet pas de le désactiver. Elle demande chaque fois que cette action nécessite une approbation.",
+  "approvals.coveredByNoApprovals":
+    "Ne demande pas tant que « Aucune approbation » est activé.",
+  "approvals.saveError": "Impossible d’enregistrer ce choix. Réessayez.",
+  "approvals.loadError": "Impossible de charger les actions.",
+  "approvals.retry": "Réessayer",
+  "approvals.empty": "Aucune action de cette app ne demande d’approbation.",
+  "approvals.askLabel": "Demander avant l’exécution de {{action}}",
   "approval.alwaysAllow": "Toujours autoriser",
   "approval.alwaysAllowHint":
     "Approuver et toujours autoriser cette commande exacte",
@@ -4399,7 +4418,6 @@ const messages: ToolkitAgentChatTranslation = {
     "Invite copiée — collez-la dans Claude, ChatGPT, Codex ou votre agent",
   "connectAgent.pillAriaLabel":
     "Copier l’invite pour connecter cette application à votre agent",
-  "approvalsTab.noApprovals": "Aucune approbation",
   "approvalsTab.askBeforeRowChanges":
     "Demander avant que les agents modifient des lignes",
   "approvalsTab.askBeforeRowChangesDescription":

@@ -62,6 +62,7 @@ export default defineAction({
     ),
     dryRun: z.boolean().optional().default(false),
   }),
+  mcpTool: false,
   run: async (args) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) throw new Error("no authenticated user");

@@ -37,8 +37,6 @@ vi.mock("../../mcp/actions/service-token-access.js", () => ({
 
 let keySource: "user" | "org" | undefined = "org";
 vi.mock("../../server/credential-provider.js", () => ({
-  getBuilderGatewayBaseUrl: () =>
-    "https://api.builder.io/agent-native/gateway/v1",
   canUseDeployCredentialFallbackForRequest: vi.fn(() => false),
   readDeployCredentialEnv: vi.fn(() => undefined),
   resolveSecretDetailed: vi.fn(async () =>

@@ -46,6 +46,7 @@ export default defineAction({
       (args) =>
         (args.overrides !== undefined) !== (args.navigation !== undefined),
     ),
+  mcpTool: false,
   run: async ({ databaseId, overrides, navigation }, ctx) => {
     if (!ctx?.userEmail) throw new Error("Not authenticated.");
     const userEmail = ctx.userEmail;

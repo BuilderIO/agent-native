@@ -2,6 +2,7 @@ import {
   ActionContractError,
   defineAction,
   fail,
+  isOutsideAgentCall,
 } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import type { Visibility } from "@agent-native/core/sharing";
@@ -274,6 +275,9 @@ export default defineAction({
         "Destination Content space ID from list-content-spaces. When it differs from the page's space, the page and its sub-pages move there, at the top level or under parentId (a page in that space you own).",
       ),
   }),
+  needsApproval: ({ spaceId }, ctx) =>
+    spaceId !== undefined && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args) => {
     const id = args.id;
     if (!id)

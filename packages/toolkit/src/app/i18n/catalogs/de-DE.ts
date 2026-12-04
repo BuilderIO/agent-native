@@ -68,6 +68,26 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Zeit abgelaufen",
   "agent.failureReason.response": "Kein brauchbares Ergebnis",
   "agent.closed": "wurde geschlossen",
+  "approvals.noApprovals": "Keine Genehmigungen",
+  "approvals.noApprovalsDescription":
+    "Aktionen ohne Nachfrage ausführen, im Chat dieser App und für Agenten, die du von außen verbindest. Gesperrte Aktionen fragen weiterhin, und externe Agenten gehen weiterhin über die Prüfseite, wo eine Aktion sie verlangt.",
+  "approvals.actionsTitle": "Aktionen, die nachfragen können",
+  "approvals.actionsDescription":
+    "Wähle, welche Aktionen im Chat dieser App vor dem Ausführen nachfragen. Agenten, die du von außen verbindest, wie Claude Code, fragen weiterhin, außer „Keine Genehmigungen“ ist an.",
+  "approvals.ask": "Fragen",
+  "approvals.dontAsk": "Nicht fragen",
+  "approvals.someCalls": "Fragt bei manchen Aufrufen",
+  "approvals.locked": "Gesperrt",
+  "approvals.lockedReason":
+    "Die App lässt dich das nicht ausschalten. Sie fragt jedes Mal, wenn diese Aktion eine Genehmigung braucht.",
+  "approvals.coveredByNoApprovals":
+    "Fragt nicht, solange „Keine Genehmigungen“ an ist.",
+  "approvals.saveError":
+    "Diese Auswahl konnte nicht gespeichert werden. Versuche es erneut.",
+  "approvals.loadError": "Die Aktionen konnten nicht geladen werden.",
+  "approvals.retry": "Erneut versuchen",
+  "approvals.empty": "Keine Aktion in dieser App fragt nach einer Genehmigung.",
+  "approvals.askLabel": "Vor dem Ausführen von {{action}} fragen",
   "approval.alwaysAllow": "Immer erlauben",
   "approval.alwaysAllowHint":
     "Diesen exakten Befehl genehmigen und immer erlauben",
@@ -3004,7 +3024,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Einstellungsmenü öffnen",
   "settingsShell.page.apiKeys": "API-Schlüssel",
   "settingsShell.page.appGeneral": "Allgemein",
-  "settingsShell.page.approvals": "Freigaben",
+  "settingsShell.page.approvals": "Genehmigungen",
   "settingsShell.page.apps": "Apps",
   "settingsShell.page.audit": "Audit-Protokoll",
   "settingsShell.page.auth": "Authentifizierung",
@@ -4323,7 +4343,6 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt kopiert — in Claude, ChatGPT, Codex oder deinen Agenten einfügen",
   "connectAgent.pillAriaLabel":
     "Prompt kopieren, um diese App mit deinem Agenten zu verbinden",
-  "approvalsTab.noApprovals": "Keine Genehmigungen",
   "approvalsTab.askBeforeRowChanges": "Fragen, bevor Agenten Zeilen ändern",
   "approvalsTab.askBeforeRowChangesDescription":
     "Agenten fragen dich, bevor sie Zeilen in einer Sammlung ändern.",

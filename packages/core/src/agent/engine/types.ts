@@ -260,6 +260,7 @@ export interface AgentEngine {
   readonly supportedModels: readonly string[];
   readonly acceptsCustomModels?: boolean;
   readonly preserveCustomModels?: boolean;
+  readonly keepsUnlistedModels?: boolean;
   readonly capabilities: EngineCapabilities;
   readonly supportsPrivateContent?: boolean;
 

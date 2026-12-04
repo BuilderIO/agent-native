@@ -9,6 +9,7 @@ import {
   buildCodeLayerTree,
 } from "@shared/code-layer";
 import { safeExportBaseName } from "@shared/export-filename";
+import { MAX_EXPORT_RESOURCE_BYTES } from "@shared/export-limits";
 import { readFusionApp } from "@shared/full-app";
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import { useState, useCallback, useRef, useMemo } from "react";
@@ -1145,6 +1146,12 @@ export function useEditorExportAndHandoff({
         export_render_busy: "designEditor.toasts.exportBusy",
         export_chromium_unavailable:
           "designEditor.toasts.exportChromiumUnavailable",
+        export_storage_unavailable:
+          "designEditor.toasts.exportStorageUnavailable",
+        export_file_too_large: "designEditor.toasts.exportFileTooLarge",
+        export_download_blocked: "designEditor.toasts.exportDownloadBlocked",
+        export_owned_resource_refused:
+          "designEditor.toasts.exportResourcesUnavailable",
       } as const;
       const errorCode =
         error instanceof NativeExportRenderError ? error.code : undefined;
@@ -1154,7 +1161,11 @@ export function useEditorExportAndHandoff({
           : format === "pdf"
             ? "designEditor.toasts.pdfExportError"
             : "designEditor.toasts.pngExportError";
-      toast.error(t(errorKey));
+      toast.error(
+        t(errorKey, {
+          limit: Math.floor(MAX_EXPORT_RESOURCE_BYTES / (1024 * 1024)),
+        }),
+      );
     },
     [t],
   );

@@ -2065,6 +2065,59 @@ export const runContentMigrations = runMigrations(
         ON document_versions (owner_email, document_id, lower(name))
         WHERE name IS NOT NULL`,
     },
+    {
+      version: 154,
+      name: "content-rules",
+      sql: `CREATE TABLE IF NOT EXISTS content_rules (
+        id TEXT PRIMARY KEY,
+        owner_email TEXT NOT NULL,
+        org_id TEXT,
+        database_id TEXT NOT NULL,
+        database_document_id TEXT NOT NULL,
+        enabled BOOLEAN NOT NULL DEFAULT TRUE,
+        version INTEGER NOT NULL DEFAULT 1,
+        trigger_json TEXT NOT NULL,
+        condition_json TEXT,
+        action_json TEXT NOT NULL,
+        paused_reason TEXT,
+        created_by TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),
+        updated_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+      );
+      CREATE INDEX IF NOT EXISTS content_rules_database_idx
+        ON content_rules (database_id, created_at);
+      CREATE TABLE IF NOT EXISTS content_rule_runs (
+        id TEXT PRIMARY KEY,
+        rule_id TEXT NOT NULL,
+        rule_version INTEGER NOT NULL,
+        database_id TEXT NOT NULL,
+        document_id TEXT NOT NULL,
+        event_type TEXT NOT NULL,
+        actor_email TEXT,
+        actor_kind TEXT NOT NULL,
+        timezone TEXT,
+        status TEXT NOT NULL DEFAULT 'pending',
+        reason TEXT,
+        last_error TEXT,
+        repeat BOOLEAN NOT NULL DEFAULT FALSE,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        next_attempt_at TEXT NOT NULL,
+        -- guard:allow-plaintext-secret-column — the claim a worker holds on one rule run, random per claim and cleared when the run settles; it grants no access
+        lease_token TEXT,
+        lease_expires_at TEXT,
+        created_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),
+        updated_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),
+        settled_at TEXT
+      );
+      CREATE INDEX IF NOT EXISTS content_rule_runs_due_idx
+        ON content_rule_runs (status, next_attempt_at);
+      CREATE INDEX IF NOT EXISTS content_rule_runs_rule_idx
+        ON content_rule_runs (rule_id, created_at);
+      CREATE INDEX IF NOT EXISTS content_rule_runs_database_idx
+        ON content_rule_runs (database_id, created_at);
+      CREATE INDEX IF NOT EXISTS content_rule_runs_settled_idx
+        ON content_rule_runs (status, updated_at)`,
+    },
   ],
   { table: "content_migrations" },
 );

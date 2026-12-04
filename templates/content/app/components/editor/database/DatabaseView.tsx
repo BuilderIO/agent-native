@@ -391,6 +391,11 @@ import {
   type OpenDatabaseItemComments,
 } from "./database-item-comments";
 import {
+  DatabaseRowSourcesContext,
+  useDatabaseRowSources,
+  type DatabaseRowSources,
+} from "./database-row-sources";
+import {
   DatabaseColumnPresentation,
   ColumnPresentationMenuItems,
 } from "./DatabaseColumnPresentation";
@@ -435,6 +440,7 @@ import {
 } from "./navigation-state";
 import { NotionSourceStatusLine } from "./NotionSourceStatusLine";
 import {
+  databaseAttachedSources,
   databaseItemCanDuplicate,
   databaseItemCanRemoveFromDatabase,
   databaseItemHasRowMenu,
@@ -1056,17 +1062,21 @@ function DatabaseViewContexts({
   openComments,
   columnFill,
   layerContainer,
+  rowSources,
   children,
 }: {
   openComments: OpenDatabaseItemComments | null;
   columnFill: Omit<ComponentProps<typeof ColumnFillProvider>, "children">;
   layerContainer: HTMLElement | null;
+  rowSources: DatabaseRowSources | null;
   children: ReactNode;
 }) {
   return (
     <DatabaseItemCommentsContext.Provider value={openComments}>
       <DatabaseCellCommentsContainerContext.Provider value={layerContainer}>
-        <ColumnFillProvider {...columnFill}>{children}</ColumnFillProvider>
+        <DatabaseRowSourcesContext.Provider value={rowSources}>
+          <ColumnFillProvider {...columnFill}>{children}</ColumnFillProvider>
+        </DatabaseRowSourcesContext.Provider>
       </DatabaseCellCommentsContainerContext.Provider>
     </DatabaseItemCommentsContext.Provider>
   );
@@ -1235,6 +1245,19 @@ function DatabaseTable({
   const sources = useMemo(
     () => databaseAttachedSources(data?.sources, source),
     [data?.sources, source],
+  );
+  const hasData = data !== undefined;
+  const dataSystemRole = data?.database.systemRole;
+  const rowSources = useMemo<DatabaseRowSources | null>(
+    () =>
+      hasData
+        ? {
+            databaseDocumentId: document.id,
+            sources,
+            systemRole: dataSystemRole,
+          }
+        : null,
+    [dataSystemRole, document.id, hasData, sources],
   );
   const canEditWidgetRows =
     canEditRows &&
@@ -4217,6 +4240,7 @@ function DatabaseTable({
             document.mcpDirectoryWidgetReadOnly ? null : previewItemComments
           }
           layerContainer={layerContainer ?? null}
+          rowSources={rowSources}
           columnFill={{
             databaseId,
             databaseDocumentId: document.id,
@@ -5167,20 +5191,6 @@ export function databaseBuilderBulkUpdateSource(
         ),
     ) ?? null
   );
-}
-
-export function databaseAttachedSources(
-  sources: ContentDatabaseSource[] | undefined,
-  primarySource: ContentDatabaseSource | null,
-) {
-  const attached = sources ? [...sources] : [];
-  if (
-    primarySource &&
-    !attached.some((source) => source.id === primarySource.id)
-  ) {
-    attached.unshift(primarySource);
-  }
-  return attached;
 }
 
 export function databaseAttachedBuilderSources(
@@ -17377,7 +17387,7 @@ export function RowActionsCell({
   const openComments = useContext(DatabaseItemCommentsContext);
   const contentSpaces = useContentSpaces();
   const { data: databaseDocument } = useDocument(databaseDocumentId);
-  const databaseQuery = useContentDatabase(databaseDocumentId);
+  const rowSources = useDatabaseRowSources(databaseDocumentId);
   const deleteContentSpace = useDeleteContentSpace();
   const duplicateItem = useDuplicateDatabaseItem(databaseDocumentId);
   const removeItems = useRemoveDatabaseItems(databaseDocumentId);
@@ -17394,24 +17404,17 @@ export function RowActionsCell({
     contentSpaces.data?.catalogDocumentId === databaseDocumentId;
   const canDeleteWorkspace =
     canEdit && isWorkspaceCatalog && workspaceSpace?.kind === "user";
-  const databaseData = isContentDatabaseUnavailable(databaseQuery.data)
-    ? undefined
-    : databaseQuery.data;
-  const databaseSources = databaseAttachedSources(
-    databaseData?.sources,
-    databaseData?.source ?? null,
-  );
   const canRemoveFromDatabase =
     canEdit &&
     (removesFavoriteMembership
       ? databaseDocument?.canEdit === true
-      : databaseData !== undefined &&
+      : rowSources !== undefined &&
         databaseItemCanRemoveFromDatabase({
           item,
           databaseCanManage: databaseDocument?.canManage === true,
-          databaseSystemRole: databaseData.database.systemRole,
+          databaseSystemRole: rowSources.systemRole,
           isWorkspaceCatalog,
-          sources: databaseSources,
+          sources: rowSources.sources,
         }));
   const canDuplicateRow =
     canEdit && databaseItemCanDuplicate(item, isWorkspaceCatalog);

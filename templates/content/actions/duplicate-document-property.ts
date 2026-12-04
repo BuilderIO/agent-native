@@ -37,6 +37,7 @@ export default defineAction({
       ),
     propertyId: z.string().describe("Property definition ID to duplicate"),
   }),
+  mcpTool: "search",
   run: async ({ documentId, databaseId, propertyId }) => {
     const access = await assertAccess("document", documentId, "editor");
     const document = access.resource;

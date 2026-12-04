@@ -350,14 +350,19 @@ export const CORE_SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     order: 15,
     labelKey: label("approvals"),
     icon: IconShieldCheck,
-    component: lazy(() => import("./pages/approvals.js")),
+    component: lazy(() =>
+      import("../../agent-page/ApprovalsTab.js").then(({ ApprovalsTab }) => ({
+        default: ApprovalsTab,
+      })),
+    ),
+    legacyTabIds: ["approvals", "agent:approvals"],
     keywords:
-      "approvals approve ask confirm permission review no approvals auto approve ask before agents change rows collection scripts",
+      "approvals no approvals ask always allow don't ask confirm review card locked actions",
     searchEntries: [
       {
-        id: "approvals:no-approvals",
-        labelKey: "agentChat.approvalsTab.noApprovals",
-        keywords: "skip approvals auto approve never ask",
+        id: "no-approvals",
+        labelKey: "agentChat.approvals.noApprovals",
+        keywords: "no approvals run without asking skip approval cards",
         anchor: "no-approvals",
       },
     ],
