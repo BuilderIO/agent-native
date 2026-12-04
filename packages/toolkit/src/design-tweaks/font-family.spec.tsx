@@ -66,7 +66,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("keeps loaded font previews above AA contrast during their fade", async () => {
+it("keeps loaded font previews above AA contrast on the reported dark surfaces", async () => {
   const previousAnimate = Object.getOwnPropertyDescriptor(
     HTMLElement.prototype,
     "animate",
