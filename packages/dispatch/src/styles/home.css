@@ -145,6 +145,41 @@
   max-width: 728px;
 }
 
+/* The Connect AI card tucks behind the composer like a tab, so it must stay
+   narrower than the composer column it sits on. */
+.dispatch-chat-panel {
+  --dispatch-composer-column: 728px;
+}
+
+.dispatch-chat-panel
+  .agentkit-chat[data-empty="true"][data-empty-composer-placement="center"] {
+  --dispatch-composer-column: 800px;
+}
+
+.dispatch-chat-panel .agentkit-composer-stack {
+  inline-size: min(100%, var(--dispatch-composer-column));
+  max-inline-size: var(--dispatch-composer-column);
+}
+
+.dispatch-chat-panel .agent-builder-setup-card--attached {
+  inline-size: calc(
+    min(100%, var(--dispatch-composer-column)) - 2 *
+      var(--agentkit-composer-inset)
+  );
+  max-inline-size: calc(
+    var(--dispatch-composer-column) - 2 * var(--agentkit-composer-inset)
+  );
+}
+
+.dispatch-chat-panel
+  .agent-builder-setup-card--attached
+  .agent-builder-setup-card__panel {
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: hsl(var(--card));
+  box-shadow: inset 0 0 0 1px var(--dispatch-composer-ring);
+}
+
 /* ---- Home app grid ---- */
 
 .dispatch-home-apps {
