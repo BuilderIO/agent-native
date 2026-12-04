@@ -79,6 +79,8 @@ import {
   copyInstalledBrowserRuntimePackages,
   copyInstalledExternalSsrPackages,
   copyPresetRuntimePackages,
+  shouldCopyOnlyUndiciForPreset,
+  resolveCoreUndiciPackageDir,
   copyDrizzleMigrationAssets,
   copyDir,
   createCloudflareModuleStubPlugin,
@@ -5576,7 +5578,7 @@ describe("copyInstalledExternalSsrPackages", () => {
 });
 
 describe("Node output runtime dependencies", () => {
-  it.each(["node", "node-server"])(
+  it.each(["node", "node-server", "koyeb", "render_com"])(
     "runs an opaque undici import from isolated %s output",
     (preset) => {
       const root = fs.mkdtempSync(path.join(os.tmpdir(), "node-runtime-test-"));
@@ -5604,7 +5606,7 @@ describe("Node output runtime dependencies", () => {
           'const specifier = "undici"; const module = await import(specifier); console.log(module.default);',
         );
 
-        copyPresetRuntimePackages(preset, output, project);
+        copyPresetRuntimePackages(preset, output, project, () => undici);
         expect(
           execFileSync(process.execPath, [entry], { encoding: "utf8" }).trim(),
         ).toBe("available");
@@ -8765,5 +8767,555 @@ describe("serverless bundle trimming", () => {
 
     expect(fs.existsSync(path.join(pkg, "index.d.ts"))).toBe(false);
     expect(fs.existsSync(path.join(pkg, "index.js"))).toBe(true);
+  });
+});
+
+describe("Node preset external SSR runtime output", { timeout: 60_000 }, () => {
+  const dirs: string[] = [];
+
+  afterEach(() => {
+    for (const directory of dirs.splice(0)) {
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("limits the newly covered Node-family presets to undici", () => {
+    for (const preset of ["node", "node-server", "koyeb", "render_com"]) {
+      expect(shouldCopyOnlyUndiciForPreset(preset)).toBe(true);
+    }
+    for (const preset of [
+      "netlify",
+      "vercel",
+      "aws-lambda",
+      "aws_amplify",
+      "cloudflare_module",
+    ]) {
+      expect(shouldCopyOnlyUndiciForPreset(preset)).toBe(false);
+    }
+  });
+
+  it("copies nothing for presets that bundle the runtime instead", () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-bundled-runtime-"),
+    );
+    dirs.push(root);
+    const serverDir = path.join(root, "server");
+    fs.mkdirSync(serverDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(serverDir, "chunk.mjs"),
+      "await import(`undici`);\n",
+    );
+
+    copyPresetRuntimePackages("cloudflare_module", serverDir, root, () => null);
+
+    expect(fs.existsSync(path.join(serverDir, "node_modules"))).toBe(false);
+  });
+
+  it("resolves undici from Core's dependency, not the workspace", () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-core-undici-"),
+    );
+    dirs.push(root);
+    const coreUndici = path.join(root, "core", "node_modules", "undici");
+    fs.mkdirSync(coreUndici, { recursive: true });
+    fs.writeFileSync(
+      path.join(coreUndici, "package.json"),
+      JSON.stringify({ name: "undici", version: "7.28.0" }),
+    );
+
+    expect(
+      resolveCoreUndiciPackageDir((specifier) => {
+        if (specifier !== "undici/package.json") {
+          throw new Error(`unexpected specifier: ${specifier}`);
+        }
+        return path.join(coreUndici, "package.json");
+      }),
+    ).toBe(coreUndici);
+    expect(
+      resolveCoreUndiciPackageDir(() => {
+        throw new Error("not installed");
+      }),
+    ).toBe(null);
+  });
+
+  const writePackage = (dir: string, manifest: Record<string, unknown>) => {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, "package.json"),
+      JSON.stringify({ main: "index.js", ...manifest }),
+    );
+    fs.writeFileSync(path.join(dir, "index.js"), "module.exports = {};\n");
+  };
+  const copiedManifest = (serverDir: string, packageName: string) =>
+    JSON.parse(
+      fs.readFileSync(
+        path.join(
+          serverDir,
+          "node_modules",
+          ...packageName.split("/"),
+          "package.json",
+        ),
+        "utf-8",
+      ),
+    );
+  const undiciFixture = (prefix: string) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+    dirs.push(root);
+    const coreUndici = path.join(root, "core", "node_modules", "undici");
+    writePackage(coreUndici, { name: "undici", version: "7.28.0" });
+    const app = path.join(root, "app");
+    fs.mkdirSync(path.join(app, "node_modules"), { recursive: true });
+    const server = (name: string) => {
+      const serverDir = path.join(root, name);
+      fs.mkdirSync(serverDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(serverDir, "chunk.mjs"),
+        'const specifier = "@agent-native/core-undici";\nconst fallback = "undici";\n',
+      );
+      return serverDir;
+    };
+    return { root, coreUndici, app, server };
+  };
+  const undiciAboveTempFolder = (() => {
+    for (let dir = path.resolve(os.tmpdir()); ; dir = path.dirname(dir)) {
+      if (fs.existsSync(path.join(dir, "node_modules", "undici"))) return true;
+      if (path.dirname(dir) === dir) return false;
+    }
+  })();
+
+  it("copies the app's own undici to the plain path", () => {
+    const { coreUndici, app, server } = undiciFixture(
+      "agent-native-plain-undici-",
+    );
+    writePackage(path.join(app, "node_modules", "undici"), {
+      name: "undici",
+      version: "6.21.0",
+    });
+    const serverDir = server("server");
+
+    copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+
+    expect(copiedManifest(serverDir, "undici").version).toBe("6.21.0");
+    expect(copiedManifest(serverDir, "@agent-native/core-undici").version).toBe(
+      "7.28.0",
+    );
+  });
+
+  it("copies a linked app undici with the dependencies beside its real path", () => {
+    const { root, coreUndici, app, server } = undiciFixture(
+      "agent-native-linked-undici-",
+    );
+    const store = path.join(root, "store", "node_modules");
+    writePackage(path.join(store, "undici"), {
+      name: "undici",
+      version: "5.29.0",
+      dependencies: { "@fastify/busboy": "^2.0.0" },
+    });
+    writePackage(path.join(store, "@fastify", "busboy"), {
+      name: "@fastify/busboy",
+      version: "2.1.1",
+    });
+    fs.symlinkSync(
+      path.join(store, "undici"),
+      path.join(app, "node_modules", "undici"),
+      "junction",
+    );
+    const serverDir = server("server");
+
+    copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+
+    expect(copiedManifest(serverDir, "undici").version).toBe("5.29.0");
+    expect(copiedManifest(serverDir, "@fastify/busboy").version).toBe("2.1.1");
+  });
+
+  it("copies an npm-aliased app undici and keeps an aliased one already traced", () => {
+    const { coreUndici, app, server } = undiciFixture(
+      "agent-native-aliased-undici-",
+    );
+    writePackage(path.join(app, "node_modules", "undici"), {
+      name: "undici-fork",
+      version: "6.0.0",
+    });
+
+    const serverDir = server("server");
+    fs.writeFileSync(path.join(serverDir, "package.json"), "{}\n");
+    copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+    expect(copiedManifest(serverDir, "undici")).toMatchObject({
+      name: "undici-fork",
+      version: "6.0.0",
+    });
+    expect(
+      JSON.parse(fs.readFileSync(path.join(serverDir, "package.json"), "utf-8"))
+        .dependencies,
+    ).toEqual({ undici: "npm:undici-fork@6.0.0" });
+
+    const tracedServer = server("traced-server");
+    writePackage(path.join(tracedServer, "node_modules", "undici"), {
+      name: "undici-fork",
+      version: "5.0.0",
+    });
+    copyPresetRuntimePackages("node", tracedServer, app, () => coreUndici);
+    expect(copiedManifest(tracedServer, "undici").version).toBe("5.0.0");
+    expect(
+      copiedManifest(tracedServer, "@agent-native/core-undici").version,
+    ).toBe("7.28.0");
+  });
+
+  // oracle-change: a new test, skipped when a node_modules/undici above the temp folder would stand in for the app's own and hide the fallback.
+  it.skipIf(undiciAboveTempFolder)(
+    "falls back to Core's undici when the app has none",
+    () => {
+      const { coreUndici, app, server } = undiciFixture(
+        "agent-native-fallback-undici-",
+      );
+      const serverDir = server("server");
+
+      copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+
+      expect(copiedManifest(serverDir, "undici").version).toBe("7.28.0");
+      expect(
+        copiedManifest(serverDir, "@agent-native/core-undici").version,
+      ).toBe("7.28.0");
+    },
+  );
+
+  it("fails the Node copy when Core's undici cannot be resolved", () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-core-undici-missing-"),
+    );
+    dirs.push(root);
+    const serverDir = path.join(root, "server");
+    fs.mkdirSync(serverDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(serverDir, "chunk.mjs"),
+      'const specifier = "@agent-native/core-undici";\n',
+    );
+
+    expect(() =>
+      copyPresetRuntimePackages("node", serverDir, root, () => null),
+    ).toThrow(/Could not resolve undici from @agent-native\/core/);
+  });
+
+  it("copies Core's undici through the Node copy step and loads it from the emitted output", async () => {
+    const workspace = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-node-undici-"),
+    );
+    dirs.push(workspace);
+
+    const appUndici = path.join(workspace, "node_modules", "undici");
+    fs.mkdirSync(appUndici, { recursive: true });
+    fs.writeFileSync(
+      path.join(appUndici, "package.json"),
+      `${JSON.stringify({
+        name: "undici",
+        version: "1.0.0-app",
+        type: "module",
+        main: "index.js",
+      })}\n`,
+    );
+    fs.writeFileSync(
+      path.join(appUndici, "index.js"),
+      'export const undiciMarker = "from-app-workspace";\n',
+    );
+    const appReactDom = path.join(workspace, "node_modules", "react-dom");
+    fs.mkdirSync(appReactDom, { recursive: true });
+    fs.writeFileSync(
+      path.join(appReactDom, "package.json"),
+      JSON.stringify({ name: "react-dom", version: "1.0.0" }),
+    );
+
+    const coreUndici = path.join(workspace, "core", "node_modules", "undici");
+    fs.mkdirSync(coreUndici, { recursive: true });
+    fs.writeFileSync(
+      path.join(coreUndici, "package.json"),
+      `${JSON.stringify({
+        name: "undici",
+        version: "7.28.0",
+        type: "module",
+        main: "index.js",
+      })}\n`,
+    );
+    fs.writeFileSync(
+      path.join(coreUndici, "index.js"),
+      'export const undiciMarker = "from-core-dependency";\n',
+    );
+
+    const appDir = path.join(workspace, "app");
+    const routesDir = path.join(appDir, "server", "routes");
+    fs.mkdirSync(routesDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(routesDir, "index.ts"),
+      'export default defineEventHandler(() => "ok");\n',
+    );
+
+    const { build, createNitro, prepare } = await import("nitro/builder");
+    const nitro = await createNitro({
+      rootDir: appDir,
+      preset: "node",
+      dev: false,
+      minify: false,
+      noExternals: true,
+      serverDir: "./server",
+      rolldownConfig: nitroServerCodeSplittingConfigForPreset("node"),
+    });
+    try {
+      await runNitroBuildPipeline({
+        nitro,
+        hooks: {
+          prepare: async (instance) => {
+            await prepare(instance);
+          },
+          copyPublicAssets: async () => {},
+          nitroBuild: async (instance) => {
+            await build(instance);
+            fs.writeFileSync(
+              path.join(
+                instance.options.output.serverDir,
+                "undici-runtime.mjs",
+              ),
+              'const coreUndiciSpecifier = "@agent-native/core-undici";\n' +
+                "export const { undiciMarker } = await import(" +
+                "/* @vite-ignore */ coreUndiciSpecifier);\n",
+            );
+            fs.writeFileSync(
+              path.join(instance.options.output.serverDir, "ssr-runtime.mjs"),
+              'export * from "react-dom";\n',
+            );
+          },
+        },
+        clientDir: path.join(appDir, "build", "client"),
+        publicOutputDir: undefined,
+        appBasePath: "",
+        cwd: appDir,
+      });
+
+      const serverDir = nitro.options.output.serverDir;
+      copyPresetRuntimePackages("node", serverDir, appDir, () => coreUndici);
+
+      const copied = path.join(
+        serverDir,
+        "node_modules",
+        "@agent-native",
+        "core-undici",
+      );
+      const manifest = JSON.parse(
+        fs.readFileSync(path.join(copied, "package.json"), "utf-8"),
+      );
+      expect(manifest.name).toBe("undici");
+      expect(manifest.version).toBe("7.28.0");
+      expect(fs.readFileSync(path.join(copied, "index.js"), "utf-8")).toContain(
+        "from-core-dependency",
+      );
+      expect(
+        fs.readFileSync(path.join(copied, "index.js"), "utf-8"),
+      ).not.toContain("from-app-workspace");
+      expect(
+        JSON.parse(
+          fs.readFileSync(
+            path.join(serverDir, "node_modules", "undici", "package.json"),
+            "utf-8",
+          ),
+        ).version,
+      ).toBe("1.0.0-app");
+      expect(
+        fs.existsSync(path.join(serverDir, "node_modules", "react-dom")),
+      ).toBe(false);
+
+      fs.rmSync(appUndici, { recursive: true, force: true });
+      fs.rmSync(coreUndici, { recursive: true, force: true });
+      const requireFromOutput = createRequire(
+        path.join(serverDir, "index.mjs"),
+      );
+      expect(requireFromOutput.resolve("@agent-native/core-undici")).toContain(
+        path.join("node_modules", "@agent-native", "core-undici"),
+      );
+      const entrypoint = path.join(serverDir, "load-undici.mjs");
+      fs.writeFileSync(
+        entrypoint,
+        'export const { undiciMarker } = await import("@agent-native/core-undici");\n',
+      );
+      const runtime = await import(pathToFileURL(entrypoint).href);
+      expect(runtime.undiciMarker).toBe("from-core-dependency");
+
+      const appEntrypoint = path.join(serverDir, "load-app-undici.mjs");
+      fs.writeFileSync(
+        appEntrypoint,
+        'export const { undiciMarker } = await import("undici");\n',
+      );
+      const appRuntime = await import(pathToFileURL(appEntrypoint).href);
+      expect(appRuntime.undiciMarker).toBe("from-app-workspace");
+    } finally {
+      await nitro.close();
+    }
+  });
+
+  it("keeps the full SSR package copy for serverless presets", () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-serverless-ssr-"),
+    );
+    dirs.push(root);
+    for (const name of ["undici", "react-dom"]) {
+      const dir = path.join(root, "node_modules", name);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(
+        path.join(dir, "package.json"),
+        JSON.stringify({ name, version: "1.0.0" }),
+      );
+    }
+    const serverDir = path.join(root, "server");
+    fs.mkdirSync(serverDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(serverDir, "package.json"),
+      JSON.stringify({ name: "server-output", dependencies: {} }),
+    );
+    fs.writeFileSync(
+      path.join(serverDir, "chunk.mjs"),
+      'export * from "react-dom";\nawait import(`undici`);\n',
+    );
+
+    expect(copyInstalledExternalSsrPackages(serverDir, root)).toBe(2);
+    expect(
+      fs.existsSync(path.join(serverDir, "node_modules", "react-dom")),
+    ).toBe(true);
+    expect(fs.existsSync(path.join(serverDir, "node_modules", "undici"))).toBe(
+      true,
+    );
+  });
+
+  it("keeps Core's compatible undici alongside the app's traced undici in the Node output", async () => {
+    const workspace = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-node-undici-traced-"),
+    );
+    dirs.push(workspace);
+
+    const coreUndici = path.join(workspace, "core", "node_modules", "undici");
+    fs.mkdirSync(coreUndici, { recursive: true });
+    fs.writeFileSync(
+      path.join(coreUndici, "package.json"),
+      `${JSON.stringify({
+        name: "undici",
+        version: "7.28.0",
+        type: "module",
+        main: "index.js",
+      })}\n`,
+    );
+    fs.writeFileSync(
+      path.join(coreUndici, "index.js"),
+      'export const undiciMarker = "from-core-dependency";\n',
+    );
+
+    const appDir = path.join(workspace, "app");
+    const routesDir = path.join(appDir, "server", "routes");
+    fs.mkdirSync(routesDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(routesDir, "index.ts"),
+      'export default defineEventHandler(() => "ok");\n',
+    );
+
+    const { build, createNitro, prepare } = await import("nitro/builder");
+    const nitro = await createNitro({
+      rootDir: appDir,
+      preset: "node",
+      dev: false,
+      minify: false,
+      noExternals: true,
+      serverDir: "./server",
+      rolldownConfig: nitroServerCodeSplittingConfigForPreset("node"),
+    });
+    try {
+      await runNitroBuildPipeline({
+        nitro,
+        hooks: {
+          prepare: async (instance) => {
+            await prepare(instance);
+          },
+          copyPublicAssets: async () => {},
+          nitroBuild: async (instance) => {
+            await build(instance);
+            const tracedUndici = path.join(
+              instance.options.output.serverDir,
+              "node_modules",
+              "undici",
+            );
+            fs.mkdirSync(tracedUndici, { recursive: true });
+            fs.writeFileSync(
+              path.join(tracedUndici, "package.json"),
+              `${JSON.stringify({
+                name: "undici",
+                version: "6.21.0-app",
+                type: "module",
+                main: "index.js",
+              })}\n`,
+            );
+            fs.writeFileSync(
+              path.join(tracedUndici, "index.js"),
+              'export const undiciMarker = "from-app-traced-output";\n',
+            );
+            fs.writeFileSync(
+              path.join(
+                instance.options.output.serverDir,
+                "undici-runtime.mjs",
+              ),
+              'const coreUndiciSpecifier = "@agent-native/core-undici";\n' +
+                "export const { undiciMarker } = await import(" +
+                "/* @vite-ignore */ coreUndiciSpecifier);\n",
+            );
+          },
+        },
+        clientDir: path.join(appDir, "build", "client"),
+        publicOutputDir: undefined,
+        appBasePath: "",
+        cwd: appDir,
+      });
+
+      const serverDir = nitro.options.output.serverDir;
+      copyPresetRuntimePackages("node", serverDir, workspace, () => coreUndici);
+
+      const appUndici = path.join(serverDir, "node_modules", "undici");
+      expect(
+        JSON.parse(
+          fs.readFileSync(path.join(appUndici, "package.json"), "utf-8"),
+        ).version,
+      ).toBe("6.21.0-app");
+      expect(
+        fs.readFileSync(path.join(appUndici, "index.js"), "utf-8"),
+      ).toContain("from-app-traced-output");
+      expect(
+        fs.readFileSync(path.join(appUndici, "index.js"), "utf-8"),
+      ).not.toContain("from-core-dependency");
+
+      const coreUndiciCopy = path.join(
+        serverDir,
+        "node_modules",
+        "@agent-native",
+        "core-undici",
+      );
+      expect(
+        JSON.parse(
+          fs.readFileSync(path.join(coreUndiciCopy, "package.json"), "utf-8"),
+        ).version,
+      ).toBe("7.28.0");
+      expect(
+        fs.readFileSync(path.join(coreUndiciCopy, "index.js"), "utf-8"),
+      ).toContain("from-core-dependency");
+
+      const coreEntry = path.join(serverDir, "load-core-undici.mjs");
+      fs.writeFileSync(
+        coreEntry,
+        'export const { undiciMarker } = await import("@agent-native/core-undici");\n',
+      );
+      const coreRuntime = await import(pathToFileURL(coreEntry).href);
+      expect(coreRuntime.undiciMarker).toBe("from-core-dependency");
+
+      const appEntry = path.join(serverDir, "load-app-undici.mjs");
+      fs.writeFileSync(
+        appEntry,
+        'export const { undiciMarker } = await import("undici");\n',
+      );
+      const appRuntime = await import(pathToFileURL(appEntry).href);
+      expect(appRuntime.undiciMarker).toBe("from-app-traced-output");
+    } finally {
+      await nitro.close();
+    }
   });
 });
