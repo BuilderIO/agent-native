@@ -55,6 +55,18 @@ export default defineAction({
       });
     }
 
+    try {
+      const draftBranchId = fusionApp.draftBranchId;
+      await withOwnerBuilderAccess(designId, () =>
+        archiveFusionBranch(draftBranchId),
+      );
+    } catch (error) {
+      fail(failureMessage(error), {
+        errorCode: "fusion_discard_failed",
+        statusCode: 502,
+      });
+    }
+
     let next: Awaited<ReturnType<typeof createFusionBranch>>;
     try {
       next = await withOwnerBuilderAccess(designId, () =>
@@ -85,18 +97,6 @@ export default defineAction({
       isApplied: (current) =>
         readFusionApp(current)?.draftBranchId === next.branchId,
     });
-
-    try {
-      const draftBranchId = fusionApp.draftBranchId;
-      await withOwnerBuilderAccess(designId, () =>
-        archiveFusionBranch(draftBranchId),
-      );
-    } catch (error) {
-      fail(failureMessage(error), {
-        errorCode: "fusion_discard_failed",
-        statusCode: 502,
-      });
-    }
 
     return {
       status: "building" as const,
