@@ -13270,6 +13270,56 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
     });
   });
 
+  it("counts a refused bearer by reason and client kind, and a request with no token not at all", async () => {
+    process.env.ACCESS_TOKEN = "secret-token";
+    const mcpConfig = config as unknown as Parameters<
+      typeof handleMcpRequest
+    >[1];
+    const events: Array<{
+      name: string;
+      properties?: Record<string, unknown>;
+    }> = [];
+    const { registerTrackingProvider, unregisterTrackingProvider } =
+      await import("../tracking/registry.js");
+    registerTrackingProvider({
+      name: "auth-refusal-spec",
+      track: (event) => {
+        events.push(event);
+      },
+    });
+    try {
+      const payload = Buffer.from(
+        JSON.stringify({
+          client_id: "https://claude.ai/oauth/client.json",
+          exp: Math.floor(Date.now() / 1000) - 60,
+        }),
+      ).toString("base64url");
+      const expired = `eyJhbGciOiJub25lIn0.${payload}.sig`;
+      const body = { jsonrpc: "2.0", id: 9, method: "tools/list", params: {} };
+      await handleMcpRequest(
+        makeWebEvent({
+          method: "POST",
+          body,
+          headers: { authorization: `Bearer ${expired}` },
+        }),
+        mcpConfig,
+      );
+      await handleMcpRequest(
+        makeWebEvent({ method: "POST", body, headers: { authorization: "" } }),
+        mcpConfig,
+      );
+      const refused = events.filter((e) => e.name === "$mcp_auth_refused");
+      expect(refused).toHaveLength(1);
+      expect(refused[0].properties).toMatchObject({
+        $mcp_refusal_reason: "expired_access_token",
+        $mcp_client_kind: "cimd",
+      });
+      expect(JSON.stringify(events)).not.toContain(expired);
+    } finally {
+      unregisterTrackingProvider("auth-refusal-spec");
+    }
+  });
+
   it("rejects unauthenticated calls with 401 when auth IS configured (no 501)", async () => {
     process.env.ACCESS_TOKEN = "secret-token";
     const event = makeWebEvent({

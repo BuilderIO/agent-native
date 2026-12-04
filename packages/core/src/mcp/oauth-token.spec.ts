@@ -8,6 +8,7 @@ vi.mock("../server/better-auth-instance.js", () => ({
 }));
 
 import {
+  MCP_OAUTH_ACCESS_TOKEN_TTL,
   MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS,
   MCP_OAUTH_DEFAULT_SCOPE,
   MCP_OAUTH_SCOPES,
@@ -402,6 +403,10 @@ describe("MCP_OAUTH_ACCESS_TOKEN_TTL default and env override", () => {
   const ORIGINAL_ENV = { ...process.env };
   afterEach(() => {
     process.env = ORIGINAL_ENV;
+  });
+
+  it("default TTL string is 365d", () => {
+    expect(MCP_OAUTH_ACCESS_TOKEN_TTL).toBe("365d");
   });
 
   it("default TTL is 365d (31536000 seconds)", () => {

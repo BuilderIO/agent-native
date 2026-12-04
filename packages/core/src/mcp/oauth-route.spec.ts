@@ -3181,6 +3181,54 @@ describe("MCP OAuth grant validation", () => {
     expect(refreshRows.get(issued.refresh_token)?.revokedAt).toBeTruthy();
   });
 
+  it("reports each token outcome with its reason, grant type and client kind", async () => {
+    const { clientId, code } = await authorizedCode();
+    const issued = await (await exchange(clientId, code)).json();
+    const grants = () =>
+      trackedCalls((name) => name === "$mcp_token_grant").map(
+        ([, props]) => props,
+      );
+    expect(grants()).toEqual([
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "authorization_code",
+        $mcp_oauth_outcome: "success",
+        $mcp_oauth_status: 200,
+        $mcp_client_kind: "dcr",
+      }),
+    ]);
+    expect(grants()[0]).not.toHaveProperty("$mcp_oauth_reason");
+
+    checkCredentialOrgMembershipMock.mockResolvedValue("unavailable");
+    await refresh(clientId, issued.refresh_token);
+    checkCredentialOrgMembershipMock.mockResolvedValue("not-member");
+    await refresh(clientId, issued.refresh_token);
+    await refresh(clientId, "never-issued-refresh-token");
+    await exchange(clientId, "never-issued-code");
+
+    expect(grants().slice(1)).toEqual([
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "refresh_token",
+        $mcp_oauth_outcome: "server_error",
+        $mcp_oauth_reason: "membership_unavailable",
+        $mcp_oauth_status: 503,
+      }),
+      expect.objectContaining({
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "not_a_member",
+        $mcp_oauth_status: 400,
+      }),
+      expect.objectContaining({
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "unknown_or_revoked_refresh_token",
+      }),
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "authorization_code",
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "invalid_or_expired_code",
+      }),
+    ]);
+  });
+
   it("answers a retryable 503 and leaves the refresh token untouched when membership cannot be checked", async () => {
     const { clientId, code } = await authorizedCode();
     const issued = await (await exchange(clientId, code)).json();
