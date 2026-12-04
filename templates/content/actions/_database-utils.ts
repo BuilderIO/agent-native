@@ -28,6 +28,10 @@ import {
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  pagesAboveLeftOut,
+  pagesAboveLeftOutFor,
+} from "../server/lib/agent-leave-out.js";
 import { getDocumentContextPath } from "../server/lib/document-context.js";
 import {
   documentDiscoveryFilter,
@@ -119,7 +123,7 @@ export const CONTENT_DATABASE_MAX_READ_LIMIT = 5_000;
 export const CONTENT_DATABASE_PAGE_TEXT_READ_LIMIT = 25;
 
 const QUERY_PROJECTION_UNSUPPORTED_PROPERTY_TYPES =
-  new Set<DocumentPropertyType>(["rollup"]);
+  new Set<DocumentPropertyType>(["rollup", "form_response"]);
 
 function boundedTableQueryProjectionPropertyIds(
   query: ContentDatabaseTableQuery,
@@ -277,6 +281,7 @@ type DocumentListRow = Omit<
   | "updatedBy"
   | "creationRequestDigest"
   | "creationCreativeContext"
+  | "fullWidth"
 >;
 
 export const contentDatabaseListDocumentSelection = {
@@ -1057,7 +1062,7 @@ export async function getContentDatabasePageResponse(
       candidateItems,
       databaseProperties,
       serverTableQuery,
-      { timeZone: getRequestTimezone() },
+      { timeZone: getRequestTimezone(), viewerEmail: getRequestUserEmail() },
     );
     boundedTableQueryTotal = constrainedCandidates.length;
     const pageItemIds = new Set(
@@ -1310,7 +1315,10 @@ export async function getContentDatabasePageResponse(
           serializedCandidateItems,
           responseProperties,
           serverTableQuery,
-          { timeZone: getRequestTimezone() },
+          {
+            timeZone: getRequestTimezone(),
+            viewerEmail: getRequestUserEmail(),
+          },
         )
       : serializedCandidateItems;
   const serializedItems =
@@ -1497,6 +1505,7 @@ export async function getContentDatabaseResponse(
     accessRole?: ResolvedAccess["role"] | null;
     /** See `getContentDatabasePageResponse`. */
     pageText?: "include" | "omit";
+    onScreen?: boolean;
   } = {},
 ): Promise<ContentDatabaseResponse> {
   const db = getDb();
@@ -1530,7 +1539,7 @@ export async function getContentDatabaseResponse(
         ),
       ),
   ]);
-  const [page, contextPath, contracts] = await Promise.all([
+  const [page, contextPath, contracts, contextPathLeftOut] = await Promise.all([
     getContentDatabasePageResponse(database.id, {
       ...options,
       database,
@@ -1566,10 +1575,13 @@ export async function getContentDatabaseResponse(
           ),
         }))
       : undefined,
+    options.onScreen
+      ? pagesAboveLeftOut()
+      : pagesAboveLeftOutFor(database.documentId),
   ]);
   return {
     database: serializeDatabase(database, databaseDocument?.description ?? ""),
-    contextPath,
+    contextPath: contextPathLeftOut ? [] : contextPath,
     properties: page.properties,
     items: page.items,
     source: page.source,

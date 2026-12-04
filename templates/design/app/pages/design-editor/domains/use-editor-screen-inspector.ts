@@ -137,7 +137,6 @@ export function useEditorScreenInspector({
     setMode,
     setActiveTool,
     viewMode,
-    setViewMode,
     viewModeRef,
     selectedElement,
     setSelectedElement,
@@ -183,8 +182,6 @@ export function useEditorScreenInspector({
     boardFileId,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScopeRef,
-    persistActiveBreakpoint,
     screenContentNaturalHeightByIdRef,
     screenContentNaturalHeights,
     enqueueFrameGeometryDataSave,
@@ -706,15 +703,14 @@ export function useEditorScreenInspector({
       }
       setCanvasBackgroundDraft(null);
       const trimmed = value.trim();
+      const previousData = designDataJsonRef.current;
+      if (getDesignCanvasBackground(previousData) === (trimmed || null)) return;
       const operations: DesignDataOperation[] = [
         trimmed
           ? { op: "set", path: ["canvasBackground"], value: trimmed }
           : { op: "delete", path: ["canvasBackground"] },
       ];
-      const nextData = applyDesignDataOperations(
-        designDataJsonRef.current,
-        operations,
-      );
+      const nextData = applyDesignDataOperations(previousData, operations);
       designDataJsonRef.current = nextData;
       queryClient.setQueryData(
         designMetadataQueryKey(id),
@@ -723,9 +719,30 @@ export function useEditorScreenInspector({
           return { ...old, data: JSON.stringify(nextData) };
         },
       );
-      enqueueFrameGeometryDataSave(operations);
+      const accepted = enqueueFrameGeometryDataSave(operations);
+      const historyFileId = boardFileId ?? activeFile?.id;
+      if (accepted && historyFileId) {
+        const content = getScreenContent(historyFileId);
+        recordContentHistoryEntry({
+          fileId: historyFileId,
+          before: content,
+          after: content,
+          designDataChange: {
+            undo: invertDesignDataOperations(previousData, operations),
+            redo: operations,
+          },
+        });
+      }
     },
-    [enqueueFrameGeometryDataSave, id, queryClient],
+    [
+      activeFile?.id,
+      boardFileId,
+      enqueueFrameGeometryDataSave,
+      getScreenContent,
+      id,
+      queryClient,
+      recordContentHistoryEntry,
+    ],
   );
 
   const handleScreenGeometryChange = useCallback(
@@ -1354,9 +1371,6 @@ export function useEditorScreenInspector({
       if (breakpointId === "auto") {
         activeBreakpointWidthStateRef.current = undefined;
         setActiveBreakpointWidthState(undefined);
-        if (id) {
-          persistActiveBreakpoint("auto", responsiveEditScopeRef.current);
-        }
         return;
       }
       const bp =
@@ -1365,19 +1379,9 @@ export function useEditorScreenInspector({
       if (!bp) return;
       activeBreakpointWidthStateRef.current = bp.widthPx;
       setActiveBreakpointWidthState(bp.widthPx);
-      if (id) {
-        persistActiveBreakpoint(breakpointId, responsiveEditScopeRef.current);
-      }
     },
-    [id, persistActiveBreakpoint, statesPanelBreakpoints],
+    [statesPanelBreakpoints],
   );
-
-  const handleStatesPanelAddBreakpoint = useCallback(() => {
-    if (viewMode !== "overview") {
-      viewModeRef.current = "overview";
-      setViewMode("overview");
-    }
-  }, [viewMode]);
 
   const statesPanelProps = useMemo(() => {
     if (!id) return undefined;
@@ -1387,7 +1391,6 @@ export function useEditorScreenInspector({
       breakpoints: statesPanelBreakpoints,
       onStateSelect: handleDesignStateSelect,
       onBreakpointSelect: handleStatesPanelBreakpointSelect,
-      onAddBreakpoint: handleStatesPanelAddBreakpoint,
     };
   }, [
     id,
@@ -1396,7 +1399,6 @@ export function useEditorScreenInspector({
     statesPanelBreakpoints,
     handleDesignStateSelect,
     handleStatesPanelBreakpointSelect,
-    handleStatesPanelAddBreakpoint,
   ]);
 
   const handleOpenDesignPreview = useCallback(() => {

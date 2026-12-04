@@ -126,4 +126,49 @@ describe("no approvals mode", () => {
       }),
     ).toBe(false);
   });
+
+  it("still asks before a locked action, from the setting or the app config", async () => {
+    const lockedDelete = defineAction({
+      description: "Delete an account.",
+      schema: z.object({ id: z.string() }),
+      needsApproval: true,
+      allowPersistentApproval: false,
+      run: async ({ id }) => ({ deleted: id }),
+    });
+    const lockedDirect = defineAction({
+      description: "Send a payment.",
+      schema: z.object({ id: z.string() }),
+      userTurn: "direct",
+      needsApproval: () => true,
+      allowPersistentApproval: false,
+      run: async ({ id }) => ({ id }),
+    });
+    const deleteCall = await actionCallIntent(lockedDelete, { id: "a1" });
+    const directCall = await actionCallIntent(lockedDirect, { id: "p1" });
+    if (!deleteCall.valid || !directCall.valid) {
+      throw new Error("invalid fixture call");
+    }
+    const ctx = { caller: "mcp" as const, userEmail: "demo@example.test" };
+
+    getUserSetting.mockResolvedValue({ enabled: true });
+    expect(await needsApproval("demo@example.test")).toBe(false);
+    expect(await preparedCallNeedsApproval(lockedDelete, deleteCall, ctx)).toBe(
+      true,
+    );
+    expect(await preparedCallClearsReview(lockedDirect, directCall, ctx)).toBe(
+      false,
+    );
+
+    getUserSetting.mockResolvedValue(null);
+    getAppConfig.mockReturnValue({
+      agent: { noApprovalsEmails: ["demo@example.test"] },
+    });
+    expect(await needsApproval("demo@example.test")).toBe(false);
+    expect(await preparedCallNeedsApproval(lockedDelete, deleteCall, ctx)).toBe(
+      true,
+    );
+    expect(await preparedCallClearsReview(lockedDirect, directCall, ctx)).toBe(
+      false,
+    );
+  });
 });

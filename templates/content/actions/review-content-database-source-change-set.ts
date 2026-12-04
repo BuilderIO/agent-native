@@ -44,6 +44,7 @@ export default defineAction({
       .describe("Local review decision to record"),
     note: z.string().optional().describe("Optional local review note"),
   }),
+  mcpTool: "search",
   run: async (
     args: ReviewContentDatabaseSourceChangeSetRequest,
     context,

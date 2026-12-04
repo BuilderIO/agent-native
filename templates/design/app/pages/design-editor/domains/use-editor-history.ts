@@ -21,6 +21,7 @@ import {
 import { type StyleChangeMeta } from "@/components/design/EditPanel";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
 import type { ElementInfo } from "@/components/design/types";
+import { isDesignHotkeyEditableTarget } from "@/hooks/useDesignHotkeys";
 import {
   type DesignHostMessage,
   getDesignHostChannel,
@@ -653,7 +654,11 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   useEffect(() => {
     if (isMobileViewport) {
       minimalUiBeforePhoneRef.current = minimalUiRequestedRef.current;
-      setMinimalUi(true);
+      const focusedElement = document.activeElement;
+      const editingInSidebar =
+        leftSidebarContentRef.current?.contains(focusedElement) &&
+        isDesignHotkeyEditableTarget(focusedElement);
+      if (!editingInSidebar) setMinimalUi(true);
       return;
     }
     const before = minimalUiBeforePhoneRef.current;
@@ -956,7 +961,11 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       const activeHistoryFileId = activeFileIdForUndoRef.current;
       if (
         activeHistoryFileId &&
-        changes.some((change) => change.fileId === activeHistoryFileId)
+        changes.some(
+          (change) =>
+            change.fileId === activeHistoryFileId &&
+            change.before !== change.after,
+        )
       ) {
         undoManagerRef.current?.clear(true, false);
         localContentUndoStackRef.current =

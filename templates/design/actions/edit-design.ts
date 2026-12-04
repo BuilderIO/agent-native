@@ -93,27 +93,48 @@ function findUniqueStableIdAgnosticSpan(
   editIndex: number,
 ): { start: number; end: number } | null {
   const strippedContent = stripStableNodeIdAttributes(content);
-  const strippedSearch = stripStableNodeIdAttributes(search).content;
+  const searchProjection = stripStableNodeIdAttributes(search);
+  const strippedSearch = searchProjection.content;
   if (!strippedSearch) return null;
 
-  const first = strippedContent.content.indexOf(strippedSearch);
-  if (first === -1) return null;
-  const ambiguous =
-    strippedContent.content.indexOf(strippedSearch, first + 1) !== -1 ||
-    findWhitespaceFlexibleMatches(strippedContent.content, strippedSearch)
-      .length > 1;
-  if (ambiguous) {
+  const firstExact = strippedContent.content.indexOf(strippedSearch);
+  if (firstExact === -1) return null;
+  if (strippedContent.content.indexOf(strippedSearch, firstExact + 1) !== -1) {
     throw new ApplyEditConflictError(
-      `Edit ${editIndex + 1}: "search" matched multiple places once stable IDs are ignored — add more surrounding context so it matches exactly one location.`,
+      `Edit ${editIndex + 1}: "search" matched multiple places (exact) — add more surrounding context so it matches exactly one location.`,
       "ambiguous",
     );
   }
-
-  const lastMatched = first + strippedSearch.length - 1;
-  return {
-    start: strippedContent.indexMap[first] ?? 0,
-    end: (strippedContent.indexMap[lastMatched] ?? content.length - 1) + 1,
-  };
+  const matches = findWhitespaceFlexibleMatches(
+    strippedContent.content,
+    strippedSearch,
+  );
+  if (matches.length > 1) {
+    throw new ApplyEditConflictError(
+      `Edit ${editIndex + 1}: "search" matched ${matches.length} places (whitespace-insensitive) — add more surrounding context so it matches exactly one location.`,
+      "ambiguous",
+    );
+  }
+  const start = firstExact;
+  const end = start + strippedSearch.length;
+  const originalStart = strippedContent.indexMap[start] ?? 0;
+  const originalEnd =
+    (strippedContent.indexMap[end - 1] ?? content.length - 1) + 1;
+  const previousEnd =
+    start === 0 ? 0 : (strippedContent.indexMap[start - 1] ?? -1) + 1;
+  const nextStart = strippedContent.indexMap[end] ?? content.length;
+  if (
+    originalStart !== previousEnd ||
+    originalEnd !== nextStart ||
+    searchProjection.indexMap[0] !== 0 ||
+    searchProjection.indexMap[strippedSearch.length - 1] !== search.length - 1
+  ) {
+    throw new ApplyEditConflictError(
+      `Edit ${editIndex + 1}: "search" matched at a stable-ID boundary that could belong to several places. Read the current file (get-design-snapshot) and include the complete element in the search.`,
+      "ambiguous",
+    );
+  }
+  return { start: originalStart, end: originalEnd };
 }
 
 function applyOneEditWithStableIdFallback(

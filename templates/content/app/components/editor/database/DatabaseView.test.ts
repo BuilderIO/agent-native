@@ -406,11 +406,20 @@ describe("Builder required publishing fields", () => {
     ).toEqual(["data.author"]);
   });
 
-  it("does not offer field materialization for another Builder model", () => {
+  it("offers field materialization for the real blog model too", () => {
     expect(
       builderMissingRequiredFields({
         ...source,
         sourceTable: "blog-article",
+      }).map((field) => field.sourceFieldKey),
+    ).toEqual(["data.author"]);
+  });
+
+  it("does not offer field materialization for another Builder model", () => {
+    expect(
+      builderMissingRequiredFields({
+        ...source,
+        sourceTable: "docs-content",
       }),
     ).toEqual([]);
   });

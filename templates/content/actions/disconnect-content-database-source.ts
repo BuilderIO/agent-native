@@ -1,4 +1,8 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray, ne } from "drizzle-orm";
 import { z } from "zod";
@@ -234,6 +238,8 @@ export default defineAction({
         "Specific source to disconnect (e.g. a federated secondary). Defaults to the primary source.",
       ),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (
     args: DisconnectContentDatabaseSourceRequest,
     context,

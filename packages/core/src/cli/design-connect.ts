@@ -4032,10 +4032,13 @@ export async function startDesignConnectBridge(
               });
               return;
             }
-            const installsSupportedDesignBridge =
+            const installsEditorBridge =
               script.includes("agent-native:editor-chrome-ready") ||
               script.includes("embedded-canvas-pan");
-            if (!installsSupportedDesignBridge) {
+            const installsCaptureBridge = script.includes(
+              "agent-native:interact-capture-ready",
+            );
+            if (!installsEditorBridge && !installsCaptureBridge) {
               sendJson(res, 400, {
                 ok: false,
                 error:
@@ -4053,7 +4056,7 @@ export async function startDesignConnectBridge(
               });
               return;
             }
-            liveEditBridgeScript = script;
+            if (installsEditorBridge) liveEditBridgeScript = script;
             if (bridgeKey) {
               liveEditBridgeScripts.delete(bridgeKey);
               liveEditBridgeScripts.set(bridgeKey, script);

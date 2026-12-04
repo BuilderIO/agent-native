@@ -3,10 +3,13 @@ import { describe, expect, it } from "vitest";
 import {
   computeInteractZoomToFit,
   DEFAULT_INTERACT_DEVICE_PRESET,
+  DEFAULT_INTERACT_FORMAT,
   findSelectableInteractDevicePreset,
   formatInteractZoom,
   INTERACT_CUSTOM_DEVICE_NAME,
   resolveInteractDeviceForScreen,
+  resolveInteractFixedSize,
+  resolveInteractPreviewSize,
   SELECTABLE_INTERACT_DEVICE_PRESETS,
 } from "./responsive-interact";
 
@@ -125,5 +128,93 @@ describe("Interact device choices", () => {
     expect(
       resolveInteractDeviceForScreen({ width: 403, height: 874 }),
     ).toMatchObject({ name: INTERACT_CUSTOM_DEVICE_NAME, width: 403 });
+  });
+});
+
+describe("Interact format", () => {
+  const available = { width: 1104, height: 848 };
+
+  it("defaults to Fixed, the device's exact size, as Interact did before Format", () => {
+    expect(DEFAULT_INTERACT_FORMAT).toBe("fixed");
+    expect(
+      resolveInteractPreviewSize({
+        format: "fixed",
+        category: "phone",
+        device: { width: 402, height: 874 },
+        available,
+      }),
+    ).toEqual({ width: 402, height: 874 });
+  });
+
+  it("fills the space in Responsive Desktop and for a Custom screen", () => {
+    for (const category of ["desktop", "custom"] as const) {
+      expect(
+        resolveInteractPreviewSize({
+          format: "responsive",
+          category,
+          device: { width: 1440, height: 900 },
+          available,
+        }),
+      ).toEqual(available);
+    }
+  });
+
+  it("keeps the device's width in Responsive Tablet and Mobile, never wider than the space, and fills the height", () => {
+    expect(
+      resolveInteractPreviewSize({
+        format: "responsive",
+        category: "phone",
+        device: { width: 402, height: 874 },
+        available,
+      }),
+    ).toEqual({ width: 402, height: 848 });
+    expect(
+      resolveInteractPreviewSize({
+        format: "responsive",
+        category: "tablet",
+        device: { width: 1194, height: 834 },
+        available,
+      }),
+    ).toEqual({ width: 1104, height: 848 });
+  });
+
+  it("uses the device size in Responsive until the space is measured", () => {
+    expect(
+      resolveInteractPreviewSize({
+        format: "responsive",
+        category: "desktop",
+        device: { width: 1440, height: 900 },
+        available: null,
+      }),
+    ).toEqual({ width: 1440, height: 900 });
+  });
+
+  it("applies a typed W or H, keeping the other side, and names the preset it lands on", () => {
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { width: 1000 }),
+    ).toEqual({
+      name: INTERACT_CUSTOM_DEVICE_NAME,
+      category: "custom",
+      width: 1000,
+      height: 874,
+    });
+    expect(
+      resolveInteractFixedSize({ width: 440, height: 874 }, { height: 956 }),
+    ).toMatchObject({ name: "iPhone 17 Pro Max", width: 440, height: 956 });
+  });
+
+  it("clamps typed sizes to 240-3840 wide and 240-4000 tall, rounding to whole pixels", () => {
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { width: 10 }),
+    ).toMatchObject({ width: 240, height: 874 });
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { width: 9000 }),
+    ).toMatchObject({ width: 3840 });
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { height: 9000 }),
+    ).toMatchObject({ height: 4000 });
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { height: 700.6 }),
+    ).toMatchObject({ height: 701 });
   });
 });

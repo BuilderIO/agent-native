@@ -3,7 +3,13 @@ import {
   getTemplate,
 } from "@agent-native/core/cli/templates-meta";
 import { isTruthyRuntimeValue } from "@agent-native/core/shared/runtime-config";
-import { normalizeWorkspaceAppHomePath } from "@agent-native/core/shared/workspace-app-audience";
+import {
+  type DispatchPage,
+  findDispatchApp,
+  resolveWorkspaceLink,
+  type WorkspaceLinkApp,
+  type WorkspaceLinkContext,
+} from "@agent-native/core/shared/workspace-links";
 import { useEffect, useMemo, useState } from "react";
 
 export interface OrgSwitcherAppLink {
@@ -14,6 +20,8 @@ export interface OrgSwitcherAppLink {
   icon?: string;
   isDispatch: boolean;
   status?: "ready" | "pending";
+  /** Registry facts every href is resolved from. */
+  workspaceApp?: WorkspaceLinkApp;
 }
 
 export interface VisibleOrgAppLinks {
@@ -25,6 +33,12 @@ type RuntimeEnv = Record<string, string | boolean | undefined>;
 
 const DISPATCH_ID = "dispatch";
 export const ORG_SWITCHER_MAX_APP_LINKS = 9;
+
+const DEFAULT_DISPATCH_APP: WorkspaceLinkApp = {
+  id: DISPATCH_ID,
+  path: "/dispatch",
+  isDispatch: true,
+};
 
 function runtimeEnv(): RuntimeEnv {
   return (
@@ -64,68 +78,23 @@ function titleCase(value: string): string {
     .join(" ");
 }
 
-function stripTrailingSlash(value: string): string {
-  return value.replace(/\/+$/, "");
-}
-
-function appendPath(base: string, path: string): string {
-  const segment = path.replace(/^\/+/, "");
-  try {
-    const url = new URL(base);
-    url.pathname = `${stripTrailingSlash(url.pathname)}/${segment}`.replace(
-      /\/+/g,
-      "/",
-    );
-    return url.toString();
-  } catch {
-    return `${stripTrailingSlash(base)}/${segment}`;
-  }
-}
-
-function dispatchBaseHref(href: string): string {
-  try {
-    const url = new URL(href);
-    url.pathname = url.pathname.replace(/\/(?:overview|apps)\/?$/, "") || "/";
-    url.search = "";
-    url.hash = "";
-    return stripTrailingSlash(url.toString());
-  } catch {
-    return stripTrailingSlash(
-      href.replace(/\/(?:overview|apps)\/?$/, "") || "/dispatch",
-    );
-  }
-}
-
-function isAbsoluteUrl(value: string): boolean {
-  try {
-    new URL(value);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function workspaceHref(
-  pathValue: string,
-  explicitUrl: string | null | undefined,
+function workspaceLinkContext(
+  apps: readonly WorkspaceLinkApp[],
   env: RuntimeEnv,
-): string {
-  const url = explicitUrl?.trim();
-  if (url) {
-    if (url.startsWith("/")) return workspaceHref(url, null, env);
-    if (isAbsoluteUrl(url)) return url;
-    return url;
-  }
-
-  const path = pathValue.startsWith("/") ? pathValue : `/${pathValue}`;
+): WorkspaceLinkContext {
   const gatewayUrl = envString(env, "VITE_WORKSPACE_GATEWAY_URL");
-  if (!gatewayUrl) return path;
-
-  try {
-    return new URL(path, `${stripTrailingSlash(gatewayUrl)}/`).toString();
-  } catch {
-    return path;
+  let fallbackOrigin = "same-origin";
+  if (gatewayUrl) {
+    try {
+      fallbackOrigin = new URL(gatewayUrl).origin;
+    } catch {
+      // coercion-ok: a malformed gateway URL falls back to same-origin links.
+    }
   }
+  return {
+    apps: findDispatchApp(apps) ? apps : [...apps, DEFAULT_DISPATCH_APP],
+    fallbackOrigin,
+  };
 }
 
 function appEntryToLink(
@@ -137,28 +106,50 @@ function appEntryToLink(
   const id = typeof record.id === "string" ? record.id.trim() : "";
   if (!id) return null;
 
-  const pathValue =
-    typeof record.path === "string" && record.path.trim()
-      ? record.path.trim()
-      : `/${id}`;
-  const explicitUrl =
-    typeof record.url === "string" && record.url.trim()
-      ? record.url.trim()
-      : typeof record.builderUrl === "string" && record.builderUrl.trim()
-        ? record.builderUrl.trim()
-        : null;
-  const baseHref = workspaceHref(pathValue, explicitUrl, env);
   const isDispatch =
     typeof record.isDispatch === "boolean"
       ? record.isDispatch
       : id === DISPATCH_ID;
+  const parsed: WorkspaceLinkApp = {
+    id,
+    path:
+      typeof record.path === "string" && record.path.trim()
+        ? record.path.trim()
+        : `/${id}`,
+    url:
+      typeof record.url === "string" && record.url.trim()
+        ? record.url.trim()
+        : null,
+    ...(typeof record.homePath === "string"
+      ? { homePath: record.homePath }
+      : {}),
+    isDispatch,
+  };
+  const context = workspaceLinkContext([parsed], env);
+  const base = resolveWorkspaceLink(context, { kind: "app-base", appId: id });
+  const workspaceApp: WorkspaceLinkApp =
+    base.ok && !parsed.url && /^https?:/i.test(base.url)
+      ? { ...parsed, url: base.url }
+      : parsed;
+  const status = record.status === "pending" ? "pending" : "ready";
+  const builderUrl =
+    typeof record.builderUrl === "string" && record.builderUrl.trim()
+      ? record.builderUrl.trim()
+      : null;
+  const resolved =
+    status === "pending" && builderUrl
+      ? ({ ok: true, url: builderUrl } as const)
+      : resolveWorkspaceLink(
+          workspaceLinkContext([workspaceApp], env),
+          isDispatch
+            ? { kind: "dispatch-page", page: "overview" }
+            : { kind: "app-home", appId: id },
+        );
+  if (!resolved.ok) return null;
   const icon =
     typeof record.icon === "string" && record.icon.trim()
       ? record.icon.trim()
       : getTemplate(id)?.icon;
-  const explicitHomePath =
-    typeof record.homePath === "string" ? record.homePath.trim() : "";
-  const homePath = normalizeWorkspaceAppHomePath(record.homePath);
 
   return {
     id,
@@ -166,20 +157,15 @@ function appEntryToLink(
       typeof record.name === "string" && record.name.trim()
         ? record.name.trim()
         : titleCase(id),
-    href: isDispatch
-      ? appendPath(baseHref, "overview")
-      : homePath === "/"
-        ? baseHref
-        : explicitUrl && !explicitHomePath
-          ? baseHref
-          : appendPath(baseHref, homePath),
+    href: resolved.url,
     description:
       typeof record.description === "string" && record.description.trim()
         ? record.description.trim()
         : undefined,
     ...(icon ? { icon } : {}),
     isDispatch,
-    status: record.status === "pending" ? "pending" : "ready",
+    status,
+    workspaceApp,
   };
 }
 
@@ -236,20 +222,35 @@ export function parseWorkspaceAppLinksJson(
 
 export function defaultOrgAppLinks(): OrgSwitcherAppLink[] {
   return sortAppLinks(
-    coreTemplates()
-      .filter((template) => !template.hidden && template.prodUrl)
-      .map((template) => ({
+    coreTemplates().flatMap((template) => {
+      if (template.hidden || !template.prodUrl) return [];
+      const isDispatch = template.name === DISPATCH_ID;
+      const workspaceApp: WorkspaceLinkApp = {
         id: template.name,
-        name: template.label,
-        href:
-          template.name === DISPATCH_ID
-            ? appendPath(template.prodUrl!, "overview")
-            : template.prodUrl!,
-        description: template.hint,
-        icon: template.icon,
-        isDispatch: template.name === DISPATCH_ID,
-        status: "ready" as const,
-      })),
+        url: template.prodUrl,
+        homePath: "/",
+        isDispatch,
+      };
+      const resolved = resolveWorkspaceLink(
+        { apps: [workspaceApp] },
+        isDispatch
+          ? { kind: "dispatch-page", page: "overview" }
+          : { kind: "app-home", appId: template.name },
+      );
+      if (!resolved.ok) return [];
+      return [
+        {
+          id: template.name,
+          name: template.label,
+          href: resolved.url,
+          description: template.hint,
+          icon: template.icon,
+          isDispatch,
+          status: "ready" as const,
+          workspaceApp,
+        },
+      ];
+    }),
   );
 }
 
@@ -266,18 +267,25 @@ export function isWorkspaceAppEnvironment(
 
 function dispatchPageHref(
   apps: OrgSwitcherAppLink[],
-  page:
-    | "overview"
-    | "apps"
-    | "vault"
-    | "workspace"
-    | "settings/integrations"
-    | "settings/api-keys",
+  page: DispatchPage,
   env: RuntimeEnv,
 ): string {
-  const dispatch = apps.find((app) => app.isDispatch);
-  if (dispatch) return appendPath(dispatchBaseHref(dispatch.href), page);
-  return appendPath(workspaceHref("/dispatch", null, env), page);
+  const registry = apps.flatMap((app) =>
+    app.workspaceApp ? [app.workspaceApp] : [],
+  );
+  const resolved = resolveWorkspaceLink(workspaceLinkContext(registry, env), {
+    kind: "dispatch-page",
+    page,
+  });
+  if (resolved.ok) return resolved.url;
+  const fallback = resolveWorkspaceLink(workspaceLinkContext([], env), {
+    kind: "dispatch-page",
+    page,
+  });
+  if (!fallback.ok) {
+    throw new Error(`Cannot resolve the Dispatch ${page} page`);
+  }
+  return fallback.url;
 }
 
 export function dispatchOverviewHref(
@@ -339,11 +347,12 @@ function initialWorkspaceLinks(env: RuntimeEnv): OrgSwitcherAppLink[] {
     {
       id: DISPATCH_ID,
       name: "Dispatch",
-      href: appendPath(workspaceHref("/dispatch", null, env), "overview"),
+      href: dispatchPageHref([], "overview", env),
       description: "Workspace hub",
       icon: getTemplate(DISPATCH_ID)?.icon,
       isDispatch: true,
       status: "ready",
+      workspaceApp: DEFAULT_DISPATCH_APP,
     },
   ];
 }
@@ -363,12 +372,7 @@ export function workspaceAppFetchUrls(env: RuntimeEnv): string[] {
         "::1",
       ].includes(gateway.hostname.replace(/^\[|\]$/g, "").toLowerCase());
       if (localGateway) {
-        urls.push(
-          new URL(
-            "/_workspace/apps",
-            `${stripTrailingSlash(gatewayUrl)}/`,
-          ).toString(),
-        );
+        urls.push(new URL("/_workspace/apps", gateway).toString());
       }
     } catch {
       // coercion-ok: malformed gateway URL leaves the authenticated action as

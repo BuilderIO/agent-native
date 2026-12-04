@@ -183,6 +183,25 @@ describe("nfm registry blocks — inline round-trip", () => {
     expect(data.description).toContain("Creates a widget.");
   });
 
+  it("parseRegistryBlockData keeps the indentation of template-literal code", async () => {
+    const code = L("if (ready) {", "  run({", "    step: 1,", "  });", "}");
+    const raw = L(
+      "<CodeTabs",
+      '  id="t1"',
+      "  tabs={[",
+      "    {",
+      '      id: "ts",',
+      '      label: "TypeScript",',
+      `      code: \`${code}\`,`,
+      "    },",
+      "  ]}",
+      "/>",
+    );
+    const parsed = await parseRegistryBlockData(raw);
+    expect(parsed?.type).toBe("code-tabs");
+    expect(parsed?.data).toMatchObject({ tabs: [{ code }] });
+  });
+
   it("round-trips inline database references byte-exact", async () => {
     const raw = serializeRegistryBlockToMdx("inline-database", {
       id: "inline-db-block-1",

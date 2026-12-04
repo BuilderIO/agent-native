@@ -19,7 +19,7 @@
     --control-line-height: var(--control-line-height-3);
     --_height: var(--control-height-3);
     --_icon: var(--control-icon-size-3);
-    --_radius: var(--radius-3);
+    --_radius: var(--radius-2);
     --_padding: var(--space-2);
 
     display: inline-flex;
@@ -65,7 +65,6 @@
   /* ---- sizes ---- */
 
   .toggle[data-size="sm"] {
-    --_radius: var(--radius-2);
     --control-font-size: var(--control-font-size-2);
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);

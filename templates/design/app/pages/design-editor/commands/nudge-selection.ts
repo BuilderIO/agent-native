@@ -31,6 +31,7 @@ import {
 import type { DesignEditorPreferences } from "@/pages/design-editor/editor-preferences";
 import {
   invertLinear,
+  offsetStylePatch,
   planSharedMoves,
   type MeasuredAlignNode,
 } from "@/pages/design-editor/layout-operations";
@@ -118,18 +119,22 @@ export function resolveNudgeTarget(
         selectedElement?.sourceId === target.layerId ||
         selectedElement?.sourceId === target.node.id,
     ) ??
-    selectedLayerTargets[0];
-  return (
-    (selectedLayerTarget
-      ? renderedElementInfoByLayerKey.get(
-          `${selectedLayerTarget.fileId}:${selectedLayerTarget.layerId}`,
-        )
-      : undefined) ??
-    (selectedElement?.selector
-      ? selectedElement
-      : selectedLayerTarget?.elementInfo) ??
-    null
-  );
+    (selectedLayerTargets.length > 0 ? selectedLayerTargets[0] : undefined);
+  const selected = selectedElement?.selector ? selectedElement : null;
+  if (!selectedLayerTarget) return selected;
+  const { fileId, layerId, elementInfo } = selectedLayerTarget;
+  const rendered = renderedElementInfoByLayerKey.get(`${fileId}:${layerId}`);
+  if (!rendered) return selected ?? elementInfo;
+  const flexDirection = elementInfo.parentLayout?.flexDirection;
+  if (rendered.parentLayout?.flexDirection || !flexDirection) {
+    return rendered;
+  }
+  const parentDisplay = rendered.parentDisplay ?? elementInfo.parentDisplay;
+  return {
+    ...rendered,
+    ...(parentDisplay !== undefined ? { parentDisplay } : {}),
+    parentLayout: { ...rendered.parentLayout, flexDirection },
+  };
 }
 
 export function runNudgeSelection(
@@ -291,13 +296,12 @@ export function runNudgeSelection(
         (candidate) => candidate.id === node.id,
       );
       const position = measuredNudgePosition(node);
+      if (!chain || !sourceNode || !position) return node;
+      const sourceMatches = Object.entries(chain.styles).every(
+        ([key, value]) => sourceNode.style[key] === value,
+      );
       if (
-        !chain ||
-        !sourceNode ||
-        !position ||
-        !Object.entries(chain.styles).every(
-          ([key, value]) => sourceNode.style[key] === value,
-        ) ||
+        !sourceMatches ||
         !chain.positions.some((previous) => samePosition(previous, position))
       )
         return node;
@@ -325,7 +329,8 @@ export function runNudgeSelection(
       return;
     }
     hideSelectionChromeForNudge();
-    if (!commitNodePositions(content, plan.patches, source).applied) {
+    const committed = commitNodePositions(content, plan.patches, source);
+    if (!committed.applied) {
       refuseMove("commit-failed");
       return;
     }
@@ -410,44 +415,22 @@ export function runNudgeSelection(
     return;
   }
 
-  if (isRunningAppSource && canEditLiveScreen) {
-    const transform = nudgeTarget.positionContainingBlockTransform;
-    const local = invertLinear(transform ?? { a: 1, b: 0, c: 0, d: 1 }, {
-      dx,
-      dy,
-    });
-    if (!local) {
-      refuseMove("unsupported-position");
-      return;
-    }
-    hideSelectionChromeForNudge();
-    const left = parseFloat(nudgeTarget.computedStyles.left || "0") || 0;
-    const top = parseFloat(nudgeTarget.computedStyles.top || "0") || 0;
-    commitVisualStyles(
-      nudgeTarget.selector,
-      {
-        position:
-          nudgeTarget.computedStyles.position === "static"
-            ? "relative"
-            : nudgeTarget.computedStyles.position || "relative",
-        left: `${keepsPixelGrid(transform) ? Math.round(left + local.dx) : Number((left + local.dx).toFixed(6))}px`,
-        top: `${keepsPixelGrid(transform) ? Math.round(top + local.dy) : Number((top + local.dy).toFixed(6))}px`,
-      },
-      { elementInfo: nudgeTarget },
-    );
-    return;
-  }
-
-  const intent = resolveElementNudgeIntent({
-    content: activeFile ? getFreshActiveContent() : "",
-    source: activeFile
-      ? { kind: "design-file", fileId: activeFile.id }
-      : undefined,
-    selectedElement: nudgeTarget,
-    direction,
-    largeStep,
-    amounts: nudgeAmounts,
-  });
+  const liveNudge = isRunningAppSource && canEditLiveScreen;
+  const content = liveNudge ? "" : getFreshActiveContent();
+  const source = { kind: "design-file" as const, fileId: activeFile.id };
+  const projection = content
+    ? buildCodeLayerProjection(content, { source })
+    : undefined;
+  const intent = liveNudge
+    ? { kind: "translate" as const, dx, dy }
+    : resolveElementNudgeIntent({
+        content,
+        ...(projection ? { projection } : {}),
+        selectedElement: nudgeTarget,
+        direction,
+        largeStep,
+        amounts: nudgeAmounts,
+      });
   if (intent.kind === "none") return;
   if (intent.kind === "reorder") {
     if (
@@ -492,56 +475,90 @@ export function runNudgeSelection(
       ) ??
       resolveCodeLayerNodeFromElementInfo(patch.projection, selectedElement);
     if (movedNode) {
-      setSelectedElement(elementInfoFromCodeLayerNode(movedNode));
+      const movedElement = elementInfoFromCodeLayerNode(movedNode);
+      setSelectedElement({
+        ...movedElement,
+        ...(nudgeTarget.parentDisplay !== undefined
+          ? { parentDisplay: nudgeTarget.parentDisplay }
+          : {}),
+        ...(nudgeTarget.parentLayout !== undefined
+          ? { parentLayout: nudgeTarget.parentLayout }
+          : {}),
+      });
       setSelectedLayerIdsState([movedNode.id]);
     }
     return;
   }
 
+  const sourceNode =
+    projection && resolveCodeLayerNodeFromElementInfo(projection, nudgeTarget);
+  const measure = sourceNode ? measureAlignSelection([sourceNode]) : undefined;
+  const layout =
+    measure?.status === "measured" ? measure.nodes[0]?.layout : undefined;
+  const offset = layout?.kind === "offset" ? layout : undefined;
   const transform = nudgeTarget.positionContainingBlockTransform;
   const local = invertLinear(transform ?? { a: 1, b: 0, c: 0, d: 1 }, intent);
   if (!local) {
     refuseMove("unsupported-position");
     return;
   }
-  hideSelectionChromeForNudge();
   const rendered = {
-    left: parseFloat(nudgeTarget.computedStyles.left || "0") || 0,
-    top: parseFloat(nudgeTarget.computedStyles.top || "0") || 0,
+    left:
+      offset?.left ?? (parseFloat(nudgeTarget.computedStyles.left || "0") || 0),
+    top:
+      offset?.top ?? (parseFloat(nudgeTarget.computedStyles.top || "0") || 0),
   };
-  const chain = continuedTranslateNudgeChain(
-    nudgeTarget.selector,
-    intent.sourcePosition,
-    rendered,
-  );
+  const key = `${activeFile.id}:${nudgeTarget.selector}`;
+  const sourceStyles = sourceNode?.style;
+  const chain = continuedTranslateNudgeChain(key, sourceStyles, rendered);
   const base = chain?.positions[chain.positions.length - 1] ?? rendered;
-  const next = {
-    left: keepsPixelGrid(transform)
-      ? Math.round(base.left + local.dx)
-      : Number((base.left + local.dx).toFixed(6)),
-    top: keepsPixelGrid(transform)
-      ? Math.round(base.top + local.dy)
-      : Number((base.top + local.dy).toFixed(6)),
-  };
-  commitVisualStyles(
-    nudgeTarget.selector,
-    {
-      position:
-        nudgeTarget.computedStyles.position === "static"
-          ? "relative"
-          : nudgeTarget.computedStyles.position || "relative",
-      left: `${next.left}px`,
-      top: `${next.top}px`,
-    },
-    { elementInfo: nudgeTarget },
-  );
-  translateNudgeChain = {
-    selector: nudgeTarget.selector,
-    positions:
-      chain && !samePosition(rendered, base)
-        ? [...chain.positions, next]
-        : [rendered, next],
-  };
+  const pixelGrid = keepsPixelGrid(transform);
+  const format = (value: number) =>
+    `${pixelGrid ? Math.round(value) : Number(value.toFixed(6))}px`;
+  const threshold = pixelGrid ? 0.5 : 1e-6;
+  const position = nudgeTarget.computedStyles.position;
+  const newlyPositioned = position === "static" || !position;
+  const styles: Record<string, string> = offset
+    ? Object.fromEntries(
+        offsetStylePatch({ ...offset, ...base }, local, transform),
+      )
+    : {
+        ...(newlyPositioned ? { position: "relative" } : {}),
+        ...(newlyPositioned || Math.abs(local.dx) >= threshold
+          ? { left: format(base.left + local.dx) }
+          : {}),
+        ...(newlyPositioned || Math.abs(local.dy) >= threshold
+          ? { top: format(base.top + local.dy) }
+          : {}),
+      };
+  if (Object.keys(styles).length === 0) return;
+  hideSelectionChromeForNudge();
+  commitVisualStyles(nudgeTarget.selector, styles, {
+    elementInfo: nudgeTarget,
+  });
+  if (sourceStyles) {
+    const positionStyles: Partial<Record<string, string>> = styles;
+    const { left, top } = positionStyles;
+    const next = {
+      left: left === undefined ? base.left : parseFloat(left),
+      top: top === undefined ? base.top : parseFloat(top),
+    };
+    translateNudgeChain = {
+      key,
+      styles: Object.fromEntries(
+        ["position", "left", "right", "top", "bottom", "width", "height"].map(
+          (property) => [
+            property,
+            positionStyles[property] ?? sourceStyles[property],
+          ],
+        ),
+      ),
+      positions:
+        chain && !samePosition(rendered, base)
+          ? [...chain.positions, next]
+          : [rendered, next],
+    };
+  }
 }
 
 function measuredNudgePosition(node: MeasuredAlignNode): NudgePosition | null {
@@ -565,7 +582,8 @@ interface NudgePosition {
 }
 
 interface TranslateNudgeChain {
-  selector: string;
+  key: string;
+  styles: Partial<Record<string, string>>;
   positions: NudgePosition[];
 }
 
@@ -581,18 +599,18 @@ const samePosition = (a: NudgePosition, b: NudgePosition) =>
 let translateNudgeChain: TranslateNudgeChain | null = null;
 
 function continuedTranslateNudgeChain(
-  selector: string,
-  sourcePosition: NudgePosition | undefined,
+  key: string,
+  sourceStyles: Partial<Record<string, string>> | undefined,
   rendered: NudgePosition,
 ): TranslateNudgeChain | null {
   const chain = translateNudgeChain;
-  const last = chain?.positions[chain.positions.length - 1];
   if (
     !chain ||
-    !last ||
-    chain.selector !== selector ||
-    !sourcePosition ||
-    !samePosition(sourcePosition, last)
+    chain.key !== key ||
+    !sourceStyles ||
+    !Object.entries(chain.styles).every(
+      ([property, value]) => sourceStyles[property] === value,
+    )
   ) {
     return null;
   }

@@ -2,6 +2,20 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "العناصر الفرعية",
+  subItemsParentColumnName: "العنصر الأصل",
+  addSubItem: "إضافة عنصر فرعي",
+  newSubItemTitle: "عنوان العنصر الفرعي الجديد",
+  openSubItemsOf: "إظهار العناصر الفرعية لـ {{title}}",
+  closeSubItemsOf: "إخفاء العناصر الفرعية لـ {{title}}",
+  subItemsContextRow: "معروض لأن أحد عناصره الفرعية مطابق",
+  failedToAddSubItem: "تعذرت إضافة العنصر الفرعي",
+  subItemAddedAtTopLevel: "أُضيف الصف، لكن ليس كعنصر فرعي",
+  subItemLoop: "لا يمكن وضع صف تحت نفسه أو تحت أحد عناصره الفرعية.",
+  subItemOneParent: "يمكن أن يكون للصف عنصر أصل واحد فقط.",
+  failedToTurnOnSubItems: "تعذر تشغيل العناصر الفرعية",
+  searchForAParent: "البحث عن عنصر أصل",
+  removeParent: "إزالة العنصر الأصل",
   fitToWidth: "ملاءمة العرض",
   githubLinkTitle: "ربط مجلد GitHub",
   githubNewCollectionTitle: "مجموعة جديدة من مجلد GitHub",
@@ -388,6 +402,8 @@ const database = {
   checksOnly: "عمليات التحقق فقط",
   pushed: "تم الدفع",
   ready: "جاهز",
+  openFullScreen: "فتح بملء الشاشة",
+  closeFullScreen: "إغلاق ملء الشاشة",
   openAsFullPage: "فتح كصفحة كاملة",
   pick: "واختيار",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -711,6 +727,13 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "نسخ العمل المحلية",
+  workingCopyAdded: "أُضيفت {{time}}",
+  workingCopyUnavailable: "لم تعد نسخة العمل متاحة",
+  workingCopyMediaUnavailable:
+    "لا يمكن إضافة الصور والوسائط إلى صفحة نسخة العمل.",
+  workingCopyLocalMediaHidden: "لا تُعرض الوسائط المحلية في نسخة العمل.",
+  workingCopyBlockHidden: "لا تُعرض هذه الكتلة في نسخة العمل.",
   interruptedPicker:
     "لم يكتمل منتقي المجلدات في المرة السابقة، لذلك تم تعطيله في ملف تعريف المتصفح هذا. استخدم Agent-Native Desktop أو Chrome أو Edge أو متصفح Chromium آخر.",
   unsupportedElectron:
@@ -772,6 +795,8 @@ const editor = {
     "بعض التفاصيل في هذه الصفحة تأتي من قاعدة بيانات {{name}} في Notion وهي للعرض فقط هنا.",
   syncedPageSourceUnreadable: "تعذّر التحقق من مصدر هذه الصفحة.",
   syncedPageCheckAgain: "إعادة المحاولة",
+  localFileMissing:
+    "لم يعد الملف متاحًا. نُقل أو حُذف على القرص، لذلك لا يمكن تعديل هذه الصفحة.",
   textColor: "لون النص",
   resizeColumns: "تغيير حجم الأعمدة",
   backgroundColor: "لون الخلفية",
@@ -1108,6 +1133,8 @@ const editor = {
     noMatchingOptions: "لا توجد خيارات مطابقة",
     noMatchingPropertyTypes: "لا توجد أنواع عقارات مطابقة",
     typeChangeUnavailable: "لا يمكن تغيير نوع الخاصية لحماية القيم الحالية.",
+    propertyChangedElsewhere:
+      "تغيّرت هذه الخاصية في مكان آخر، لذا لم يُحفظ تغييرك. تظهر الآن أحدث إعداداتها.",
     notMappedToBuilder: "لم يتم تعيينه إلى Builder.",
     onlyBlocksPropertyWarning:
       "هذه هي خاصية الكتل الوحيدة الموجودة في هذا النوع من الكائنات. سيؤدي هذا إلى حذف المحتوى الرئيسي (النص) لجميع الكائنات من هذا النوع.",
@@ -1213,6 +1240,12 @@ const editor = {
     collapsibleBlockDescription: "كتلة قابلة للطي",
     database: "المجموعة",
     databaseDescription: "مجموعة مضمنة في هذه الصفحة",
+    linkedView: "عرض مرتبط لمجموعة",
+    linkedViewDescription: "اعرض مجموعة موجودة هنا بعلامات تبويب خاصة بها",
+    linkedViewSearch: "ابحث في المجموعات…",
+    linkedViewLoading: "جارٍ تحميل المجموعات…",
+    linkedViewLoadFailed: "تعذر تحميل المجموعات",
+    linkedViewEmpty: "لم يتم العثور على مجموعات",
     collectionInline: "مجموعة — مضمنة",
     collectionInlineDescription: "إضافة مجموعة داخل هذه الصفحة",
     collectionFullPage: "مجموعة — صفحة كاملة",
@@ -1322,6 +1355,8 @@ const editor = {
     orgLinkCanView: "يمكن لأي شخص في مؤسستك لديه الرابط العرض",
     pin: "تثبيت",
     unpin: "إلغاء التثبيت",
+    fullWidth: "عرض كامل",
+    fullWidthUpdateFailed: "تعذّر تغيير عرض الصفحة.",
     printDialogOpened: "تم فتح مربع حوار الطباعة",
     printDialogOpenedDescription: "اختر حفظ بتنسيق PDF لإنهاء عملية التصدير.",
     pulledFromNotion: "منقول من فكرة.",
@@ -1601,6 +1636,7 @@ const reference = {
 const sidebarPinned = {
   recent: "الأخيرة",
   customizeSidebar: "تخصيص الشريط الجانبي",
+  sections: "أقسام الشريط الجانبي",
   noRecentVisits: "لا توجد زيارات حديثة",
   noPinnedItems: "لا توجد عناصر مثبتة",
   showMore: "عرض المزيد",
@@ -1784,6 +1820,45 @@ const history = {
   historyGroupGitHub: "تمت المزامنة من GitHub",
   historyGroupOperation: "عملية",
   historyGroupRestore: "استعادة",
+  historyGroupNamed: "إصدار مُسمّى",
+  historyAllChanges: "كل التغييرات",
+  historyCompareIdentical: "هذا الإصدار مطابق للصفحة الحالية.",
+  historyCompareLabel: "التغييرات من هذا الإصدار إلى الصفحة الحالية",
+  historyCompareLoadError: "تعذّرت المقارنة بالصفحة الحالية.",
+  historyCompareTitle: "العنوان",
+  historyCompareWithCurrent: "قارن بالحالي",
+  historyNameCurrentVersion: "سمِّ الإصدار الحالي",
+  historyNameVersion: "سمِّ هذا الإصدار",
+  historyNamedVersions: "الإصدارات المُسمّاة",
+  historyPreview: "معاينة",
+  historyRemoveVersionName: "إزالة الاسم",
+  historyRenameVersion: "إعادة التسمية",
+  historySaveVersionName: "حفظ الاسم",
+  historyVersionNameFailed: "تعذّرت تسمية هذا الإصدار.",
+  historyVersionNameLabel: "اسم الإصدار",
+  historyVersionNameRemoved: "تمت إزالة الاسم.",
+  historyVersionNameTaken: "توجد نسخة أخرى من هذه الصفحة باسم «{{name}}».",
+  historyVersionNamed: "حُفظ باسم «{{name}}».",
+  historyViewMode: "عرض",
+  historyGroupUndo: "تراجع",
+  historyGroupAgentUndo: "تراجع الوكيل",
+  historyViewChanges: "عرض التغييرات",
+  historyChangesLoadError: "تعذر تحميل هذه التغييرات.",
+  historyChangesNone: "لا توجد تغييرات لعرضها.",
+  historyChangesInParts:
+    "عدّل شخص آخر الصفحة في الأثناء، لذا تظهر هذه التغييرات على أجزاء.",
+  historyChangesMore: "يتم عرض أول 100 تغيير.",
+  historyUndoChanges: "تراجع عن هذه التغييرات",
+  historyUndoingChanges: "جارٍ التراجع…",
+  historyUndoTooMany:
+    "التغييرات كثيرة جدًا للتراجع عنها دفعة واحدة. استعد نقطة حفظ بدلًا من ذلك.",
+  historyUndoFailed: "تعذر التراجع عن هذه التغييرات.",
+  historyChangesUndone: "تم التراجع عن التغييرات.",
+  historyUndoAlreadyDone: "تم التراجع عن هذه التغييرات بالفعل.",
+  historyUndoPartly:
+    "تم التراجع، باستثناء الكتل التي عدّلها أحدهم بعد ذلك، فهي تبقى كما هي. إليك ما فعلته هذه التغييرات بها.",
+  historyUndoNothing:
+    "لم يتم التراجع عن شيء: عدّل أحدهم كل كتلة متغيرة بعد ذلك، لذا تبقى كما هي. إليك ما فعلته هذه التغييرات بها.",
   historyLoadError: "تعذر تحميل سجل الإصدارات.",
   historyLoadMore: "تحميل المزيد",
   historyLinkedLocalRestoreUnavailable:
@@ -1968,6 +2043,12 @@ const overrides = {
     labCreativeContext: "السياق الإبداعي",
     labCreativeContextDescription:
       "ربط سياق المرجع الخاضع للإدارة وإعادة استخدامه في Content.",
+    labRules: "القواعد",
+    labRulesDescription:
+      "اضبط عمودًا في المجموعة تلقائيًا عند إضافة صف أو تغيّر عمود آخر.",
+    labSubItems: "العناصر الفرعية",
+    labSubItemsDescription:
+      "يضع صفوف المجموعة تحت صف أصل في طريقتي عرض الجدول والقائمة، ويعرض العناصر الفرعية لكل صف في صفحته.",
     labSlashAdvancedCode: "كتل التعليمات البرمجية المتقدمة",
     labSlashAdvancedCodeDescription:
       "أضف كتل التعليمات البرمجية وعلامات تبويبها إلى قائمة الشرطة المائلة.",
@@ -1997,6 +2078,9 @@ const overrides = {
     pageMissing: "هذه الصفحة غير موجودة",
     pageInTrash: "هذه الصفحة في المهملات",
     pageInTrashAskOwner: "اطلب من المالك استعادتها.",
+    pageInTrashFileDeleted:
+      "حُذف ملفها أو نُقل خارج المجلد، لذلك نُقلت هذه الصفحة إلى المهملات. استعادتها لن تعيد إنشاء الملف.",
+    localFileGone: "لم يعد الملف متاحًا",
     openTrash: "فتح المهملات",
     goToMyPages: "الانتقال إلى صفحاتي",
     noPageDescription: "اختر صفحة من الشريط الجانبي أو أنشئ واحدة جديدة.",

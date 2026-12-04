@@ -183,6 +183,7 @@ import {
   hydrateStructuredHistoryImageReferences,
   isResumableStreamFailure,
   trimOldToolResults,
+  turnHasVisibleText,
   type ActionEntry,
   type AgentActionSurfaceDetails,
   type AgentLoopFinalResponseGuardContext,
@@ -27054,16 +27055,24 @@ describe("runAgentLoop", () => {
       type: "text",
       text: "Waiting for your approval to run send-email.",
     });
-    const waitingTextIndex = events.findIndex(
+    const waitingIndex = events.findIndex(
       (event) =>
         event.type === "text" &&
         event.text === "Waiting for your approval to run send-email.",
     );
+    const toolStartIndex = events.findIndex(
+      (event) => event.type === "tool_start",
+    );
+    const approvalIndex = events.findIndex(
+      (event) => event.type === "approval_required",
+    );
     const approvalResultIndex = events.findIndex(
       (event) => event.type === "tool_done" && event.approvalPause === true,
     );
-    expect(waitingTextIndex).toBeGreaterThanOrEqual(0);
-    expect(waitingTextIndex).toBeLessThan(approvalResultIndex);
+    expect(waitingIndex).toBeGreaterThanOrEqual(0);
+    expect(waitingIndex).toBeLessThan(toolStartIndex);
+    expect(waitingIndex).toBeLessThan(approvalIndex);
+    expect(waitingIndex).toBeLessThan(approvalResultIndex);
     expect(
       events.filter(
         (event) =>
@@ -27280,6 +27289,268 @@ describe("runAgentLoop", () => {
           "after an earlier action stopped or paused this turn",
         ),
       }),
+    );
+  });
+
+  it("sends the waiting copy once when the same tool pauses twice in one batch", async () => {
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "first" },
+            },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-2",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const writeNote = vi.fn(async () => "noted");
+    const events: AgentChatEvent[] = [];
+    const messages = [
+      {
+        role: "user" as const,
+        content: [{ type: "text" as const, text: "go" }],
+      },
+    ];
+    let releaseFirstNote = () => {};
+    const firstNoteDelivered = new Promise<void>((resolve) => {
+      releaseFirstNote = resolve;
+    });
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages,
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false, parallelSafe: true }),
+          run: writeNote,
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => {
+        events.push(event);
+        if (event.type === "tool_done" && event.id === "approval-call-2") {
+          releaseFirstNote();
+        }
+        return event.type === "text" &&
+          events.filter((sent) => sent.type === "text").length === 1
+          ? firstNoteDelivered
+          : undefined;
+      },
+      signal: new AbortController().signal,
+    });
+
+    expect(writeNote).not.toHaveBeenCalled();
+    expect(
+      events.filter((event) => event.type === "approval_required"),
+    ).toHaveLength(2);
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text),
+    ).toEqual(["Waiting for your approval to run write-note."]);
+  });
+
+  it("starts the waiting copy on a new paragraph after text streamed before the paused call", async () => {
+    const reply = "The first note is saved. I'll write the second one now.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield { type: "text-delta", text: reply };
+        yield {
+          type: "assistant-content",
+          parts: [
+            { type: "text" as const, text: reply },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const writeNote = vi.fn(async () => "noted");
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false }),
+          run: writeNote,
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(writeNote).not.toHaveBeenCalled();
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text)
+        .join(""),
+    ).toBe(`${reply}\n\nWaiting for your approval to run write-note.`);
+  });
+
+  it("starts the waiting copy on a new paragraph after unstreamed text the turn already showed", async () => {
+    const reply = "The first note is saved. I'll write the second one now.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            { type: "text" as const, text: reply },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false }),
+          run: vi.fn(async () => "noted"),
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => events.push(event),
+      hasVisibleTurnText: () => turnHasVisibleText(events),
+      signal: new AbortController().signal,
+    });
+
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text)
+        .join(""),
+    ).toBe(`${reply}\n\nWaiting for your approval to run write-note.`);
+  });
+
+  it("shows the message of an action stop that asks for approval itself", async () => {
+    const message =
+      "The finance team has to approve this refund before it is issued.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: "refund-1",
+              name: "issue-refund",
+              input: {},
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+    const outcomes: AgentLoopOutcome[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "issue-refund": {
+          ...actionEntry({}),
+          run: vi.fn(async () => {
+            throw new AgentActionStopError(message, {
+              errorCode: "needs-approval",
+            });
+          }),
+        },
+      },
+      send: (event) => events.push(event),
+      onOutcome: (outcome) => outcomes.push(outcome),
+      signal: new AbortController().signal,
+    });
+
+    expect(events).toContainEqual({ type: "text", text: message });
+    expect(outcomes).toContainEqual(
+      expect.objectContaining({ state: "input_required", message }),
     );
   });
 
@@ -27958,7 +28229,7 @@ describe("runAgentLoop model fallback", () => {
 
     await runAgentLoop({
       engine,
-      model: "claude-fable-5",
+      model: "claude-haiku-4-5-20251001",
       systemPrompt: "system",
       tools: [],
       messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
@@ -27967,7 +28238,7 @@ describe("runAgentLoop model fallback", () => {
       signal: new AbortController().signal,
     });
 
-    expect(modelsUsed).toEqual([BUILDER_MODEL_CONFIG.defaultModel]);
+    expect(modelsUsed).toEqual(["claude-haiku-5-5"]);
   });
 
   it("uses the rate-limit retry budget before switching to the fallback model", async () => {

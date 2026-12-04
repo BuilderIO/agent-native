@@ -64,6 +64,7 @@ export function selectRegistryBlockNode({
   editable,
   allowInteractiveChild,
   target,
+  container,
   getPos,
   view,
   preventDefault,
@@ -72,12 +73,19 @@ export function selectRegistryBlockNode({
   editable: boolean;
   allowInteractiveChild: boolean;
   target: EventTarget | null;
+  container?: EventTarget | null;
   getPos: (() => number | undefined) | boolean;
   view: NodeViewProps["editor"]["view"];
   preventDefault: () => void;
   stopPropagation: () => void;
 }): boolean {
   if (!editable) return false;
+  if (
+    container instanceof Element &&
+    target instanceof Element &&
+    !container.contains(target)
+  )
+    return false;
   if (
     !allowInteractiveChild &&
     target instanceof HTMLElement &&
@@ -152,6 +160,7 @@ export function RegistryBlockNodeView(props: NodeViewProps) {
       editable,
       allowInteractiveChild,
       target: event.target,
+      container: event.currentTarget,
       getPos: props.getPos,
       view: props.editor.view,
       preventDefault: () => event.preventDefault(),

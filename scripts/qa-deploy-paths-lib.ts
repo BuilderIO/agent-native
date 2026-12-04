@@ -88,7 +88,7 @@ export const DEPLOY_DOC_CONTRACTS: Record<
         'npx netlify env:set BETTER_AUTH_SECRET "$BETTER_AUTH_SECRET"',
         "pnpm migrate:production",
         "NITRO_PRESET=netlify pnpm build",
-        "npx netlify deploy --prod --dir=dist --functions=.netlify/functions-internal",
+        "npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal",
       ],
     },
   ],

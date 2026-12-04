@@ -5,6 +5,10 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  DesignModeTab,
+  DesignToolbarButton,
+  DesignToolbarMenuTool,
+  DesignToolbarOverflowMenu,
   DesignToolbarTool,
   type DesignToolbarOption,
 } from "./toolbar-controls";
@@ -15,6 +19,9 @@ vi.mock("@/components/ui/tooltip", () => ({
   TooltipContent: ({ children }: { children?: ReactNode }) => (
     <span data-tooltip>{children}</span>
   ),
+}));
+vi.mock("@/hooks/use-shortcut-label", () => ({
+  useApplePlatform: () => true,
 }));
 
 let container: HTMLDivElement;
@@ -77,6 +84,30 @@ async function openMenu() {
 }
 
 describe("DesignToolbarTool", () => {
+  it("is disabled with the reason as its help line, and does not run", async () => {
+    const onPrimary = vi.fn();
+    await renderTool({
+      label: "Select to edit",
+      onPrimary,
+      description: "Click an element to edit it",
+      disabled: true,
+      disabledReason: "Open a design screen to use this",
+    });
+
+    const tool = must(
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="Select to edit"]',
+      ),
+    );
+    expect(tool.disabled).toBe(true);
+    await act(async () => tool.click());
+    expect(onPrimary).not.toHaveBeenCalled();
+    const tooltip = must(container.querySelector("[data-tooltip]"));
+    expect(tooltip.textContent).toBe(
+      "Select to editOpen a design screen to use this",
+    );
+  });
+
   it("is a 32px tool and a 16px chevron on a 1px seam", async () => {
     await renderTool();
 
@@ -144,6 +175,25 @@ describe("DesignToolbarTool", () => {
     );
   });
 
+  it("shows the shortcut as keycaps and a line of help under the name", async () => {
+    await renderTool({
+      label: "Arrow",
+      primaryShortcut: "shift+l",
+      description: "Drag to draw a line with an arrowhead",
+    });
+
+    const tooltip = container.querySelector("[data-tooltip]");
+    if (!tooltip) throw new Error("Tooltip missing");
+    expect(
+      Array.from(tooltip.querySelectorAll('[data-slot="kbd"]')).map(
+        (kbd) => kbd.textContent,
+      ),
+    ).toEqual(["⇧", "L"]);
+    expect(tooltip.textContent).toBe(
+      "Arrow⇧LDrag to draw a line with an arrowhead",
+    );
+  });
+
   it("opens a menu that lists the items, draws a divider where asked, and dims without disabling", async () => {
     const onSelect = vi.fn();
     await renderTool({
@@ -174,5 +224,225 @@ describe("DesignToolbarTool", () => {
     expect(items[0]!.textContent).toContain("F");
     await act(async () => dimmed.click());
     expect(onSelect).toHaveBeenCalledOnce();
+  });
+});
+
+describe("DesignModeTab", () => {
+  it("names the mode in its tooltip with a line of help", async () => {
+    await act(async () =>
+      root.render(
+        <DesignModeTab
+          active
+          label="Interact"
+          description="Use the running app"
+          icon={null}
+          onClick={vi.fn()}
+        />,
+      ),
+    );
+
+    expect(container.querySelector("[data-tooltip]")?.textContent).toBe(
+      "InteractUse the running app",
+    );
+    expect(
+      container
+        .querySelector('button[aria-label="Interact"]')
+        ?.getAttribute("aria-pressed"),
+    ).toBe("true");
+  });
+});
+
+function must<T>(value: T | null | undefined): T {
+  if (value == null) throw new Error("expected element is missing");
+  return value;
+}
+
+describe("DesignToolbarButton", () => {
+  it("runs its action, and neither runs nor looks live while disabled", async () => {
+    const onClick = vi.fn();
+    await act(async () =>
+      root.render(
+        <>
+          <DesignToolbarButton label="Back" icon={null} onClick={onClick} />
+          <DesignToolbarButton
+            label="Forward"
+            icon={null}
+            disabled
+            onClick={onClick}
+          />
+        </>,
+      ),
+    );
+    const back = must(
+      container.querySelector<HTMLButtonElement>('button[aria-label="Back"]'),
+    );
+    const forward = must(
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="Forward"]',
+      ),
+    );
+    expect(back.hasAttribute("aria-pressed")).toBe(false);
+    expect(forward.disabled).toBe(true);
+    await act(async () => {
+      back.click();
+      forward.click();
+    });
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+});
+
+describe("DesignToolbarMenuTool", () => {
+  it("opens its menu from the tool itself, under a heading", async () => {
+    const onSelect = vi.fn();
+    await act(async () =>
+      root.render(
+        <DesignToolbarMenuTool
+          groupId="capture"
+          label="Capture to the canvas"
+          icon={null}
+          heading="Capture to the canvas"
+          options={[option("page", { onSelect }), option("visible")]}
+        />,
+      ),
+    );
+    const tool = must(
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="Capture to the canvas"]',
+      ),
+    );
+    await act(async () => {
+      tool.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    const menu = document.body.querySelector('[role="menu"]');
+    expect(menu?.firstElementChild?.textContent).toBe("Capture to the canvas");
+    const items = Array.from(
+      document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    );
+    expect(items.map((item) => item.dataset.option)).toEqual([
+      "page",
+      "visible",
+    ]);
+    await act(async () => must(items[0]).click());
+    expect(onSelect).toHaveBeenCalledOnce();
+  });
+});
+
+describe("DesignToolbarOverflowMenu", () => {
+  it("lists a disabled row with its reason on hover, and does not run it", async () => {
+    const onSelect = vi.fn();
+    await act(async () =>
+      root.render(
+        <DesignToolbarOverflowMenu
+          label="More tools"
+          entries={[
+            {
+              key: "select",
+              label: "Select to edit",
+              icon: null,
+              shortcut: "V",
+              disabled: true,
+              disabledReason: "Open a design screen to use this",
+              onSelect,
+            },
+          ]}
+        />,
+      ),
+    );
+    const trigger = must(
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="More tools"]',
+      ),
+    );
+    await act(async () => {
+      trigger.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+
+    const row = must(
+      document.body.querySelector<HTMLElement>(
+        '[data-overflow-entry="select"]',
+      ),
+    );
+    expect(row.getAttribute("data-disabled")).not.toBeNull();
+    expect(
+      Array.from(document.body.querySelectorAll("[data-tooltip]")).map(
+        (tooltip) => tooltip.textContent,
+      ),
+    ).toContain("Open a design screen to use this");
+    await act(async () => row.click());
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it("is a More tools menu button whose rows carry the shortcut and a check while on", async () => {
+    const onComment = vi.fn();
+    await act(async () =>
+      root.render(
+        <DesignToolbarOverflowMenu
+          label="More tools"
+          entries={[
+            {
+              key: "select",
+              label: "Select to edit",
+              icon: null,
+              shortcut: "V",
+              active: true,
+              onSelect: vi.fn(),
+            },
+            {
+              key: "comment",
+              label: "Comment",
+              icon: null,
+              shortcut: "C",
+              onSelect: onComment,
+            },
+            {
+              key: "capture",
+              label: "Capture to the canvas",
+              icon: null,
+              options: [option("page"), option("visible"), option("pick")],
+            },
+          ]}
+        />,
+      ),
+    );
+    const trigger = must(
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="More tools"]',
+      ),
+    );
+    expect(container.querySelector("[data-tooltip]")?.textContent).toBe(
+      "More tools",
+    );
+    expect(trigger.getAttribute("aria-haspopup")).toBe("menu");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+
+    await act(async () => {
+      trigger.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    const rows = Array.from(
+      document.body.querySelectorAll<HTMLElement>("[data-overflow-entry]"),
+    );
+    expect(rows.map((row) => row.dataset.overflowEntry)).toEqual([
+      "select",
+      "comment",
+      "capture",
+    ]);
+    const [select, comment, capture] = rows;
+    expect(must(select).getAttribute("aria-current")).toBe("true");
+    expect(must(select).querySelector("svg")).not.toBeNull();
+    expect(must(select).textContent).toBe("Select to editV");
+    expect(must(comment).getAttribute("aria-current")).toBeNull();
+    expect(must(comment).querySelector("svg")).toBeNull();
+    expect(must(capture).getAttribute("aria-haspopup")).toBe("menu");
+
+    await act(async () => must(comment).click());
+    expect(onComment).toHaveBeenCalledOnce();
   });
 });
