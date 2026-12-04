@@ -1135,6 +1135,12 @@ export async function listPropertiesForDatabaseDocuments(
                 ),
               })
             : parsePropertyValue(storedValue?.valueJson);
+      const blocksField =
+        blocksFieldIdentityById && isBlocksPropertyType(propertyDefinition.type)
+          ? blocksFieldIdentityById.get(
+              blocksFieldId(document.id, definition.id),
+            )
+          : undefined;
       return {
         definition: propertyDefinition,
         value,
@@ -1153,14 +1159,7 @@ export async function listPropertiesForDatabaseDocuments(
         )
           ? { sourceWriteback: true }
           : {}),
-        ...(blocksFieldIdentityById &&
-        isBlocksPropertyType(propertyDefinition.type)
-          ? {
-              blocksField: blocksFieldIdentityById.get(
-                blocksFieldId(document.id, definition.id),
-              ),
-            }
-          : {}),
+        ...(blocksField ? { blocksField } : {}),
       };
     }),
   );
