@@ -976,6 +976,75 @@ export function canRefreshLocallyBlockedBuilderReview(
   );
 }
 
+function builderChangeSetFamilyId(changeSetId: string) {
+  const revisionAt = changeSetId.indexOf("-revision-");
+  return revisionAt === -1 ? changeSetId : changeSetId.slice(0, revisionAt);
+}
+
+function builderChangeSetCarries(
+  later: Pick<ContentDatabaseSourceChangeSet, "fieldChanges" | "bodyChange">,
+  earlier: Pick<ContentDatabaseSourceChangeSet, "fieldChanges" | "bodyChange">,
+) {
+  return (
+    (!earlier.bodyChange || !!later.bodyChange) &&
+    earlier.fieldChanges.every((field) =>
+      later.fieldChanges.some(
+        (carried) =>
+          carried.localFieldKey === field.localFieldKey &&
+          stableValueString(carried.proposedValue) ===
+            stableValueString(field.proposedValue),
+      ),
+    )
+  );
+}
+
+export function withoutReplacedBuilderChangeSets<
+  T extends Pick<
+    ContentDatabaseSourceChangeSet,
+    | "id"
+    | "documentId"
+    | "direction"
+    | "state"
+    | "pushMode"
+    | "createdAt"
+    | "fieldChanges"
+    | "bodyChange"
+  >,
+>(
+  changeSets: T[],
+  executionRowsByChangeSetId: ReadonlyMap<
+    string,
+    Array<{ state: string; payloadJson: string; attemptToken?: string | null }>
+  >,
+): T[] {
+  const applied = changeSets.filter(
+    (changeSet) =>
+      changeSet.state === "applied" ||
+      (executionRowsByChangeSetId.get(changeSet.id) ?? []).some(
+        (execution) => execution.state === "succeeded",
+      ),
+  );
+  if (applied.length === 0) return changeSets;
+  return changeSets.filter((changeSet) => {
+    if (changeSet.direction !== "outbound" || changeSet.state !== "approved") {
+      return true;
+    }
+    const executions = executionRowsByChangeSetId.get(changeSet.id) ?? [];
+    if (!canRefreshLocallyBlockedBuilderReview(executions)) return true;
+    const familyId = builderChangeSetFamilyId(changeSet.id);
+    const createdAt = Date.parse(changeSet.createdAt);
+    return !applied.some(
+      (later) =>
+        later.id !== changeSet.id &&
+        later.documentId === changeSet.documentId &&
+        later.pushMode === changeSet.pushMode &&
+        builderChangeSetFamilyId(later.id) === familyId &&
+        Date.parse(later.createdAt) >= createdAt &&
+        builderChangeSetCarries(later, changeSet),
+    );
+  });
+}
+
 export const CANCELLED_BUILDER_EXECUTION_SUMMARY =
   "Cancelled before Builder dispatch.";
 export const CANCELLED_BUILDER_REVIEW_NOTE_PREFIX =
@@ -6067,6 +6136,21 @@ async function loadSourceSnapshot(
   }
   const isBuilderSource =
     normalizeSourceType(source.sourceType) === "builder-cms";
+  const executionRowsByChangeSetId = new Map<
+    string,
+    ContentDatabaseSourceExecutionRowDb[]
+  >();
+  for (const execution of executionRows) {
+    const rows = executionRowsByChangeSetId.get(execution.changeSetId) ?? [];
+    rows.push(execution);
+    executionRowsByChangeSetId.set(execution.changeSetId, rows);
+  }
+  if (isBuilderSource) {
+    storedChangeSets = withoutReplacedBuilderChangeSets(
+      storedChangeSets,
+      executionRowsByChangeSetId,
+    );
+  }
   const {
     rowRows,
     databaseItemRows,
@@ -6248,15 +6332,6 @@ async function loadSourceSnapshot(
   }
 
   if (isBuilderSource && bodyChangeByDocumentId.size > 0) {
-    const executionRowsByChangeSetId = new Map<
-      string,
-      ContentDatabaseSourceExecutionRowDb[]
-    >();
-    for (const execution of executionRows) {
-      const rows = executionRowsByChangeSetId.get(execution.changeSetId) ?? [];
-      rows.push(execution);
-      executionRowsByChangeSetId.set(execution.changeSetId, rows);
-    }
     storedChangeSets = storedChangeSets.map((changeSet) => {
       if (changeSet.state !== "approved") return changeSet;
       const currentBody = changeSet.documentId
@@ -6279,15 +6354,6 @@ async function loadSourceSnapshot(
       )
       .map((review) => review.changeSetId),
   );
-  const executionRowsByChangeSetId = new Map<
-    string,
-    ContentDatabaseSourceExecutionRowDb[]
-  >();
-  for (const execution of executionRows) {
-    const rows = executionRowsByChangeSetId.get(execution.changeSetId) ?? [];
-    rows.push(execution);
-    executionRowsByChangeSetId.set(execution.changeSetId, rows);
-  }
   const cancelledRejectedChangeSetIds = new Set(
     storedChangeSets
       .filter((changeSet) => {
