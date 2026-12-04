@@ -11782,6 +11782,7 @@ describe("run manager soft timeout", () => {
   });
 });
 
+// oracle-change: moved abort-state assertions into a focused test file.
 describe("engineRequestShapeTags", () => {
   it("reports what was sent as searchable string tags", () => {
     expect(
