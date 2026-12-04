@@ -11,7 +11,7 @@ const client = {
     }
     const result = await pglite.query(input.sql, input.args ?? []);
     return {
-      rows: Array.from(result.rows ?? []),
+      rows: Array.from(result.rows),
       rowsAffected: result.affectedRows ?? result.rowCount ?? 0,
     };
   },
