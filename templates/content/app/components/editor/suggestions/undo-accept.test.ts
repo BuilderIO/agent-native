@@ -4,6 +4,7 @@ import {
   acceptedPieces,
   forgetAccept,
   rememberAccept,
+  reopenFailureIsFinal,
   settleAccept,
   undoAfterAccept,
   type UndoableAccept,
@@ -112,5 +113,31 @@ describe("Ctrl+Z after Accept", () => {
     expect(accepts.map((remembered) => remembered.key).slice(0, 1)).toEqual([
       "accept-5",
     ]);
+  });
+
+  it("forgets an accept only when its undo was refused for good", () => {
+    const failure = (status?: number, errorCode?: string) =>
+      Object.assign(new Error("reopen failed"), { status, errorCode });
+    for (const final of [
+      failure(409, "suggestion_stale"),
+      failure(409, "suggestion_not_accepted"),
+      failure(409, "suggestion_reopen_unavailable"),
+      failure(422, "suggestion_reopen_unavailable"),
+      failure(403, "forbidden"),
+      failure(404),
+    ])
+      expect(reopenFailureIsFinal(final)).toBe(true);
+    for (const passing of [
+      failure(409, "suggestion_conflict"),
+      failure(409, "DOCUMENT_METADATA_SCOPE_CHANGED"),
+      failure(409),
+      failure(429),
+      failure(500),
+      failure(503),
+      failure(),
+      new TypeError("Failed to fetch"),
+      undefined,
+    ])
+      expect(reopenFailureIsFinal(passing)).toBe(false);
   });
 });

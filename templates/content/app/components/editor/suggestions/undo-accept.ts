@@ -13,6 +13,21 @@ export interface UndoableAccept {
 
 const REMEMBERED_ACCEPTS = 20;
 
+const FINAL_REOPEN_CONFLICTS: ReadonlySet<unknown> = new Set([
+  "suggestion_stale",
+  "suggestion_not_accepted",
+  "suggestion_reopen_unavailable",
+  "idempotency_conflict",
+]);
+
+export function reopenFailureIsFinal(error: unknown): boolean {
+  const { status, errorCode } =
+    (error as { status?: unknown; errorCode?: unknown } | null) ?? {};
+  if (typeof status !== "number" || status >= 500 || status === 429)
+    return false;
+  return status !== 409 || FINAL_REOPEN_CONFLICTS.has(errorCode);
+}
+
 export function acceptedPieces(
   suggestions: readonly (AcceptedPiece & { status: string })[],
 ): AcceptedPiece[] {

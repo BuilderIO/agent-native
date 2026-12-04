@@ -847,7 +847,7 @@ function failReopenUnavailable(): never {
 // guard:allow-no-output-schema — returns the same suggestion and decision records as decide-resource-suggestion, which declares no output schema
 export const reopenResourceSuggestion = defineAction({
   description:
-    "Undo accepting a suggestion, which needs edit access: put back the words it replaced and make it pending again as its next revision, with its comment thread open. Fails with 409 `suggestion_stale`, changing nothing, when those words have been edited since the accept, and with 409 `suggestion_reopen_unavailable` when the suggestion's kind of edit can't be undone.",
+    "Undo accepting a suggestion, which needs edit access: put back the words it replaced and make it pending again as its next revision, with its comment thread open. Fails with 409 `suggestion_stale`, changing nothing, when those words have been edited since the accept, with 409 `suggestion_reopen_unavailable` when the suggestion's kind of edit can't be undone, and with 409 `suggestion_not_accepted` when it isn't accepted, or was accepted again at a revision other than `observedRevision`.",
   schema: z.object({
     id: z.string().min(1),
     observedRevision: z
@@ -856,7 +856,7 @@ export const reopenResourceSuggestion = defineAction({
       .positive()
       .optional()
       .describe(
-        "The revision you saw accepted; when the suggestion has been reopened or accepted again since, the reopen fails with 409 `suggestion_conflict`",
+        "The revision you saw accepted; when the suggestion has been reopened or accepted again since, the reopen fails with 409 `suggestion_not_accepted`",
       ),
     idempotencyKey: z
       .string()
@@ -933,7 +933,7 @@ export const reopenResourceSuggestion = defineAction({
       if (current.status !== "accepted")
         fail("Only an accepted suggestion can be reopened", {
           statusCode: 409,
-          errorCode: "suggestion_conflict",
+          errorCode: "suggestion_not_accepted",
         });
       if (
         args.observedRevision !== undefined &&
@@ -943,7 +943,7 @@ export const reopenResourceSuggestion = defineAction({
           "The suggestion was decided again since; refresh before reopening",
           {
             statusCode: 409,
-            errorCode: "suggestion_conflict",
+            errorCode: "suggestion_not_accepted",
           },
         );
       const currentAdapter = getSuggestionAdapter(current.adapterKind);

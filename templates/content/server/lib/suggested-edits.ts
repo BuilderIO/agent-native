@@ -586,7 +586,7 @@ function failLiveCopyRefusal(
   if (reopening && reason !== "suggestion_stale")
     fail(UNPLACEABLE_REOPEN_MESSAGE, {
       statusCode: reason === "suggestion_structure_unsupported" ? 422 : 409,
-      errorCode: reason,
+      errorCode: "suggestion_reopen_unavailable",
     });
   switch (reason) {
     case "suggestion_stale":
@@ -1327,10 +1327,10 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
         parseSuggestionPlacement(context.placement) !== null ||
         (await openInEditor(tx, context.resourceId))
       ) {
+        if (context.reopening)
+          throw suggestionStaleError(EDITED_REOPEN_MESSAGE);
         fail(
-          context.reopening
-            ? EDITED_REOPEN_MESSAGE
-            : "The words this suggestion changes were just edited, so it wasn't accepted. It's still pending: try again in a moment, or reject it and make the edit yourself.",
+          "The words this suggestion changes were just edited, so it wasn't accepted. It's still pending: try again in a moment, or reject it and make the edit yourself.",
           { statusCode: 409, errorCode: "suggestion_conflict" },
         );
       }

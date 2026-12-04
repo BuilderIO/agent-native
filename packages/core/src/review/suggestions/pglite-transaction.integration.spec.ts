@@ -912,7 +912,7 @@ describe("suggestion actions on native PGlite transactions", () => {
       reopen(suggestion.id, `reopen-again-${id}`),
     ).rejects.toMatchObject({
       statusCode: 409,
-      errorCode: "suggestion_conflict",
+      errorCode: "suggestion_not_accepted",
     });
   });
 
@@ -962,7 +962,7 @@ describe("suggestion actions on native PGlite transactions", () => {
       reopenSeen(`reopen-first-${id}`, suggestion.revision),
     ).rejects.toMatchObject({
       statusCode: 409,
-      errorCode: "suggestion_conflict",
+      errorCode: "suggestion_not_accepted",
     });
     expect((await getSuggestion(suggestion.id))?.status).toBe("accepted");
     expect(await bodyOf(id)).toBe("After");

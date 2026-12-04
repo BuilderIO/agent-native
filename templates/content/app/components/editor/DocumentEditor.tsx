@@ -476,6 +476,7 @@ import {
   acceptedPieces,
   forgetAccept,
   rememberAccept,
+  reopenFailureIsFinal,
   settleAccept,
   undoAfterAccept,
   type UndoableAccept,
@@ -11525,20 +11526,17 @@ function PageEditorSessionBody({
           break;
         }
       }
-      const { status, errorCode } =
-        (failure?.error as { status?: unknown; errorCode?: unknown } | null) ??
-        {};
-      const refused = status === 409;
       undoableAcceptsRef.current = settleAccept(
         undoableAcceptsRef.current,
         accept.key,
-        refused ? [] : left,
+        failure && reopenFailureIsFinal(failure.error) ? [] : left,
       );
       if (failure)
         toast.error(t("editor.suggestionUndoAcceptFailed"), {
           description: isSuggestionStaleActionError(failure.error)
             ? t("editor.suggestionUndoAcceptEdited")
-            : errorCode === "suggestion_conflict"
+            : (failure.error as { errorCode?: unknown } | null)?.errorCode ===
+                "suggestion_not_accepted"
               ? t("editor.suggestionUndoAcceptDecidedAgain")
               : (actionErrorMessage(failure.error) ?? t("empty.genericError")),
         });
@@ -12378,15 +12376,19 @@ function PageEditorSessionBody({
                 : editorHistoryState.canUndo)
             }
             canRedo={
-              isSuggesting
+              !reopeningAccept &&
+              (isSuggesting
                 ? editorHistoryStateRef.current.canRedo
-                : editorHistoryState.canRedo
+                : editorHistoryState.canRedo)
             }
             onUndo={() => {
               if (!undoBeforeHistoryRef.current())
                 editorHistoryControllerRef.current?.undo();
             }}
-            onRedo={() => editorHistoryControllerRef.current?.redo()}
+            onRedo={() => {
+              if (!reopeningAcceptRef.current)
+                editorHistoryControllerRef.current?.redo();
+            }}
             canSuggest={canSuggest}
             suggesting={isSuggesting}
             editorEscapeTargetRef={editorEscapeTargetRef}
