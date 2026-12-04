@@ -15,7 +15,6 @@
   },
   "dependencies": {
     "@agent-native/core": "workspace:*",
-    "@agent-native/design-system": "workspace:*",
     "@agent-native/dispatch": "workspace:*",
     "@agent-native/otel": "workspace:*",
     "@agent-native/toolkit": "workspace:*",

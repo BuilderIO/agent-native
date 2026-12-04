@@ -2,7 +2,6 @@
 
 @import "tailwindcss";
 @import "@agent-native/toolkit/styles.css";
-@import "@agent-native/design-system/themes/dispatch.css";
 @import "@agent-native/dispatch/styles/dispatch.css";
 
 @source "./**/*.{ts,tsx}";

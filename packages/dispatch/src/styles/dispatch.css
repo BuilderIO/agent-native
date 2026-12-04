@@ -1,3 +1,4 @@
+@import "@agent-native/design-system/themes/dispatch.css";
 @import "./shell.css";
 @import "./home.css";
 @import "./conversation.css";
