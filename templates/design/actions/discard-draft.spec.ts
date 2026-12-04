@@ -65,6 +65,14 @@ describe("discard-draft", () => {
     );
   });
 
+  it("retries past an old draft that an earlier attempt already archived", async () => {
+    mocks.archive.mockRejectedValue(new Error("Branch is already archived"));
+    await expect(action.run({ designId: "d1" }, {})).resolves.toMatchObject({
+      branchName: "draft-2",
+    });
+    expect(mocks.create).toHaveBeenCalledTimes(1);
+  });
+
   it("creates no next branch when archiving the old draft fails", async () => {
     mocks.archive.mockRejectedValue(new Error("archive failed"));
     await expect(action.run({ designId: "d1" }, {})).rejects.toThrow();

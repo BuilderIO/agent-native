@@ -16,6 +16,10 @@ import { failureMessage } from "../server/lib/fusion-errors.js";
 import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import { readFusionApp, writeFusionApp } from "../shared/full-app.js";
 
+function isAlreadyArchived(error: unknown): boolean {
+  return error instanceof Error && /already archived/i.test(error.message);
+}
+
 export default defineAction({
   mcpTool: false,
   mcpAnnotations: {
@@ -61,10 +65,12 @@ export default defineAction({
         archiveFusionBranch(draftBranchId),
       );
     } catch (error) {
-      fail(failureMessage(error), {
-        errorCode: "fusion_discard_failed",
-        statusCode: 502,
-      });
+      if (!isAlreadyArchived(error)) {
+        fail(failureMessage(error), {
+          errorCode: "fusion_discard_failed",
+          statusCode: 502,
+        });
+      }
     }
 
     let next: Awaited<ReturnType<typeof createFusionBranch>>;
