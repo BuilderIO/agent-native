@@ -19,8 +19,10 @@ vi.mock("react-router", async (importOriginal) => ({
   useLocation: () => ({ pathname: mocks.pathname }),
 }));
 
-vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
+vi.mock("@agent-native/core/client/use-db-sync", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/use-db-sync")
+  >()),
   useDbSync: mocks.useDbSync,
 }));
 

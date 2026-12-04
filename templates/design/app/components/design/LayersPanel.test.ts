@@ -65,6 +65,8 @@ function row(
     node: { id, name: id, selectable },
     rowKey: id,
     depth: ancestorIds.length,
+    positionInSet: 1,
+    setSize: 1,
     ancestorIds,
     hasChildren: false,
     canAcceptChildren: false,
@@ -296,6 +298,29 @@ describe("BUG-LAYERS-MULTISELECT — computeLayerMultiSelectIds (Cmd/Ctrl+Click 
     expect(nextAnchor).toBe("b");
   });
 
+  it("Shift+Click with no anchor selects the clicked row and makes it the anchor for the next Shift+Click", () => {
+    const first = computeLayerMultiSelectIds({
+      id: "b",
+      additive: false,
+      range: true,
+      currentSelectedIds: [],
+      anchor: null,
+      selectableVisibleIds: VISIBLE_IDS,
+      visibleRows: rows,
+    });
+    expect(first.nextAnchor).toBe("b");
+    const second = computeLayerMultiSelectIds({
+      id: "d",
+      additive: false,
+      range: true,
+      currentSelectedIds: first.nextIds,
+      anchor: first.nextAnchor,
+      selectableVisibleIds: VISIBLE_IDS,
+      visibleRows: rows,
+    });
+    expect(second.nextIds).toEqual(["b", "c", "d"]);
+  });
+
   it("Cmd/Ctrl+Click (additive, no shift) ADDS an unselected row to the selection", () => {
     const { nextIds, nextAnchor } = computeLayerMultiSelectIds({
       id: "c",
@@ -415,7 +440,7 @@ describe("BUG-LAYERS-MULTISELECT — computeLayerMultiSelectIds (Cmd/Ctrl+Click 
       visibleRows: rows,
     });
     expect(nextIds).toEqual(["c"]);
-    expect(nextAnchor).toBeNull();
+    expect(nextAnchor).toBe("c");
   });
 
   it("drops a selected descendant whose ancestor is also swept into a range (normalization still applies to range selections)", () => {
@@ -479,6 +504,27 @@ describe("LayersPanel row order convention (L5)", () => {
       "parent",
       "child-b",
       "child-a",
+    ]);
+  });
+
+  it("numbers each row among its own siblings in display order", () => {
+    const nodes: LayersPanelNode[] = [
+      {
+        id: "parent",
+        name: "parent",
+        children: [
+          { id: "child-a", name: "child-a" },
+          { id: "child-b", name: "child-b" },
+        ],
+      },
+      { id: "sibling", name: "sibling" },
+    ];
+    const rows = flattenRows(nodes, new Set(["parent"]), false);
+    expect(rows.map((r) => [r.node.id, r.positionInSet, r.setSize])).toEqual([
+      ["sibling", 1, 2],
+      ["parent", 2, 2],
+      ["child-b", 1, 2],
+      ["child-a", 2, 2],
     ]);
   });
 

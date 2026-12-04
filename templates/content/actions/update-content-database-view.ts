@@ -115,6 +115,8 @@ const viewSchema = z
     tableColumnOrderIds: z.array(z.string()).optional(),
     collapsedGroupIds: z.array(z.string()).default([]),
     hideEmptyGroups: z.boolean().default(false),
+    nestSubItems: z.boolean().optional(),
+    collapsedSubItemIds: z.array(z.string()).optional(),
     calculations: z.record(z.string(), columnCalculationSchema).default({}),
     wrapCells: z.boolean().default(false),
     columnWrapOverrides: z.record(z.string().min(1), z.boolean()).optional(),
@@ -154,7 +156,7 @@ const guardedViewReplacementSchema = setupGuardSchema
 
 export default defineAction({
   description:
-    "Create a table view, sparsely update a saved view, or use operation copy-settings to make a target table view match sourceViewId with explicit replacement filters and filterMode while keeping the target's name and icon. Prefer copy-settings for matching views: it copies the saved settings on the server without repeating optional patch fields. List views support name, icon, and row layout (itemLayout, itemLayoutPreset). Use stable IDs, fresh schema and configuration revisions, and an idempotency key.",
+    "Create a table view, sparsely update a saved view, or use operation copy-settings to make a target table view match sourceViewId with explicit replacement filters and filterMode while keeping the target's name and icon. Prefer copy-settings for matching views: it copies the saved settings on the server without repeating optional patch fields. List views support name, icon, row layout (itemLayout, itemLayoutPreset) and nestSubItems. Use stable IDs, fresh schema and configuration revisions, and an idempotency key.",
   mcpTool: true,
   mcpApp: { structuredContent: true },
   agentInputSchema: updateContentDatabaseViewAgentSchema,

@@ -242,6 +242,9 @@ importers:
       concurrently:
         specifier: ^9.1.0
         version: 9.2.1
+      everystate:
+        specifier: 0.4.6
+        version: 0.4.6
       mdast-util-from-markdown:
         specifier: 2.1.0
         version: 2.1.0
@@ -309,8 +312,8 @@ importers:
         specifier: ^3.0.39
         version: 3.0.39(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -550,8 +553,8 @@ importers:
         specifier: ^3.0.39
         version: 3.0.39(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -791,8 +794,8 @@ importers:
         specifier: ^3.0.39
         version: 3.0.39(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -1032,8 +1035,8 @@ importers:
         specifier: ^3.0.39
         version: 3.0.39(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -1273,8 +1276,8 @@ importers:
         specifier: ^3.0.39
         version: 3.0.39(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -1514,8 +1517,8 @@ importers:
         specifier: ^3.0.39
         version: 3.0.39(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -1755,8 +1758,8 @@ importers:
         specifier: ^3.0.39
         version: 3.0.39(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -1996,8 +1999,8 @@ importers:
         specifier: ^3.0.39
         version: 3.0.39(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -2237,8 +2240,8 @@ importers:
         specifier: ^3.0.39
         version: 3.0.39(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -2847,8 +2850,8 @@ importers:
         specifier: ^3.0.71
         version: 3.0.86(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -5279,8 +5282,8 @@ importers:
         specifier: ^3.0.39
         version: 3.0.39(zod@4.4.3)
       '@ai-sdk/google':
-        specifier: ^3.0.64
-        version: 3.0.83(zod@4.4.3)
+        specifier: ^3.0.152
+        version: 3.0.152(zod@4.4.3)
       '@ai-sdk/groq':
         specifier: ^3.0.35
         version: 3.0.42(zod@4.4.3)
@@ -5667,6 +5670,9 @@ importers:
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.1(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.21.0)(yaml@2.9.0))
+      '@tiptap/core':
+        specifier: 'catalog:'
+        version: 3.31.4(@tiptap/pm@3.31.4)
       '@types/node':
         specifier: ^24.2.1
         version: 24.13.2
@@ -5896,7 +5902,7 @@ importers:
     dependencies:
       '@agent-native/core':
         specifier: ^0.219.0
-        version: 0.219.0(60346bf48d03c13a50b9bb6a6aecbc24)
+        version: 0.219.0(8f5db89024ba9dced1e320d25b45562b)
       postgres:
         specifier: ^3.4.9
         version: 3.4.9
@@ -6452,6 +6458,9 @@ importers:
       react-router:
         specifier: ^8.1.0
         version: 8.1.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      sharp:
+        specifier: ^0.35.3
+        version: 0.35.3(@types/node@24.13.2)
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
@@ -7316,11 +7325,11 @@ importers:
         specifier: ^2.2.15
         version: 2.3.1(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@radix-ui/react-dialog':
-        specifier: ^1.1.14
-        version: 1.1.15(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 'catalog:'
+        version: 1.1.19(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@radix-ui/react-dropdown-menu':
-        specifier: ^2.1.15
-        version: 2.1.16(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 'catalog:'
+        version: 2.1.20(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@radix-ui/react-hover-card':
         specifier: ^1.1.14
         version: 1.1.17(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -7334,8 +7343,8 @@ importers:
         specifier: ^1.2.13
         version: 1.2.16(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@radix-ui/react-popover':
-        specifier: ^1.1.14
-        version: 1.1.17(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 'catalog:'
+        version: 1.1.19(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@radix-ui/react-progress':
         specifier: ^1.1.7
         version: 1.1.10(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -7373,8 +7382,8 @@ importers:
         specifier: ^1.1.10
         version: 1.1.13(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@radix-ui/react-tooltip':
-        specifier: ^1.2.7
-        version: 1.2.10(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 'catalog:'
+        version: 1.2.12(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@react-router/dev':
         specifier: ^8.1.0
         version: 8.1.0(babel-plugin-macros@3.1.0)(react-router@8.1.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(typescript@6.0.3)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.1)(tsx@4.21.0)(yaml@2.9.0))(wrangler@4.81.0)
@@ -8569,8 +8578,8 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/google@3.0.83':
-    resolution: {integrity: sha512-Pz7aCX0dy+5x+r4K/37HbLZNaPtPL4q2NduzJW64VffLv5sI9Nb478wAd7PlH2r2asiypJsz/Jerf9draTciUA==}
+  '@ai-sdk/google@3.0.152':
+    resolution: {integrity: sha512-T61nXuTWG1rk8OLRMqP0UGR1pbVCn1o/B3OWNHP5whY4rPdni8Sx/TeqqOaI/BggI78mMvASkGfApngEe/ZeIA==}
     engines: {node: '>=18'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -8617,6 +8626,12 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
+  '@ai-sdk/provider-utils@4.0.69':
+    resolution: {integrity: sha512-j4coUNodGSDug1pGqmBOdRJKSoJ+QwbVs+gsfufLUx6YPuO87b3Q5ryUfsk1G5xL7IvGLFH+SNih26Oh8Ucv2Q==}
+    engines: {node: '>=18.17'}
+    peerDependencies:
+      zod: ^3.25.76 || ^4.1.8
+
   '@ai-sdk/provider-utils@5.0.33':
     resolution: {integrity: sha512-TfjJqJmRsQyxAlb+3hGmP1o1xLUIT79yhOgtJuTF4hqsB37IC3CufGsuFhU04EeTOg7R9iptQ6Bzm0MW0n/c3g==}
     engines: {node: '>=22'}
@@ -8635,6 +8650,10 @@ packages:
 
   '@ai-sdk/provider@3.0.15':
     resolution: {integrity: sha512-XeZW1CcDF2GMbH4wejW6xBRI2QCOgnkVYUnxoeDadB1mf85riL2bMUeDoh+6gJ/r4mjNfzUPW8OjLjvwTP0u1Q==}
+    engines: {node: '>=18'}
+
+  '@ai-sdk/provider@3.0.19':
+    resolution: {integrity: sha512-5lWq7zSfRaU5ylDESn3sDQjgGl2AI1vjZKO/6JY3aFW70ct4zcP1kN+ZUYOuTXr28fVsYbyu2YFhddLdIgQFZQ==}
     engines: {node: '>=18'}
 
   '@ai-sdk/provider@4.0.17':
@@ -20600,9 +20619,18 @@ packages:
     resolution: {integrity: sha512-kJezFj9YFAMLeORyi7aCLxLbD5/qWMQnoMVlVPyHIll7lgRJCc3JVln9Vgl9nwQi0YkMnhdGTMNn7CkRRAptMg==}
     engines: {node: '>=18.0.0'}
 
+  eventsource-parser@3.1.1:
+    resolution: {integrity: sha512-EKN1vKAMcZ8MlYMpaNuxN6R9yakzH6uajHcHVTqWJzvu5pWw9DyhbP35HH8MVBQ+dZjAfDxk+A8NiR9KWaXiyQ==}
+    engines: {node: '>=18.0.0'}
+
   eventsource@3.0.7:
     resolution: {integrity: sha512-CRT1WTyuQoD771GW56XEZFQ/ZoSfWid1alKGDYMmkt2yl8UXrVR4pspqWNEcqKvVIzg6PAltWjxcSSPrboA4iA==}
     engines: {node: '>=18.0.0'}
+
+  everystate@0.4.6:
+    resolution: {integrity: sha512-F3hYKL4Bwme4twBvSo5rJQMqZGMjXxG8Ov7jO9Qhirvgi8qJ6Ugp3cGcG4oTlRqR1qr3EQZU0XMMq8OIVVQlqw==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   exit-hook@5.1.0:
     resolution: {integrity: sha512-INjr2xyxHo7bhAqf5ong++GZPPnpcuBcaXUKt03yf7Fie9yWD7FapL4teOU0+awQazGs5ucBh7xWs/AD+6nhog==}
@@ -26365,7 +26393,7 @@ snapshots:
       '@ag-ui/core': 0.0.59
       '@noble/hashes': 2.4.0
 
-  '@agent-native/core@0.219.0(60346bf48d03c13a50b9bb6a6aecbc24)':
+  '@agent-native/core@0.219.0(8f5db89024ba9dced1e320d25b45562b)':
     dependencies:
       '@agent-native/agentkit': 0.219.0
       '@agent-native/recap-cli': 0.5.88(playwright@1.63.0)
@@ -26422,7 +26450,7 @@ snapshots:
     optionalDependencies:
       '@ai-sdk/anthropic': 3.0.86(zod@4.6.7)
       '@ai-sdk/cohere': 3.0.39(zod@4.6.7)
-      '@ai-sdk/google': 3.0.83(zod@4.6.7)
+      '@ai-sdk/google': 3.0.152(zod@4.6.7)
       '@ai-sdk/groq': 3.0.42(zod@4.6.7)
       '@ai-sdk/mistral': 3.0.40(zod@4.6.7)
       '@ai-sdk/openai': 4.0.70(zod@4.6.7)
@@ -26578,16 +26606,16 @@ snapshots:
       zod: 4.6.7
     optional: true
 
-  '@ai-sdk/google@3.0.83(zod@4.4.3)':
+  '@ai-sdk/google@3.0.152(zod@4.4.3)':
     dependencies:
-      '@ai-sdk/provider': 3.0.10
-      '@ai-sdk/provider-utils': 4.0.30(zod@4.4.3)
+      '@ai-sdk/provider': 3.0.19
+      '@ai-sdk/provider-utils': 4.0.69(zod@4.4.3)
       zod: 4.4.3
 
-  '@ai-sdk/google@3.0.83(zod@4.6.7)':
+  '@ai-sdk/google@3.0.152(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 3.0.10
-      '@ai-sdk/provider-utils': 4.0.30(zod@4.6.7)
+      '@ai-sdk/provider': 3.0.19
+      '@ai-sdk/provider-utils': 4.0.69(zod@4.6.7)
       zod: 4.6.7
     optional: true
 
@@ -26665,6 +26693,23 @@ snapshots:
       undici: 7.28.0
       zod: 4.4.3
 
+  '@ai-sdk/provider-utils@4.0.69(zod@4.4.3)':
+    dependencies:
+      '@ai-sdk/provider': 3.0.19
+      '@standard-schema/spec': 1.1.0
+      eventsource-parser: 3.1.1
+      undici: 7.28.0
+      zod: 4.4.3
+
+  '@ai-sdk/provider-utils@4.0.69(zod@4.6.7)':
+    dependencies:
+      '@ai-sdk/provider': 3.0.19
+      '@standard-schema/spec': 1.1.0
+      eventsource-parser: 3.1.1
+      undici: 7.28.0
+      zod: 4.6.7
+    optional: true
+
   '@ai-sdk/provider-utils@5.0.33(zod@4.4.3)':
     dependencies:
       '@ai-sdk/provider': 4.0.8
@@ -26698,6 +26743,10 @@ snapshots:
       json-schema: 0.4.0
 
   '@ai-sdk/provider@3.0.15':
+    dependencies:
+      json-schema: 0.4.0
+
+  '@ai-sdk/provider@3.0.19':
     dependencies:
       json-schema: 0.4.0
 
@@ -33941,7 +33990,7 @@ snapshots:
   '@react-native/codegen@0.86.0(@babel/core@7.29.7)':
     dependencies:
       '@babel/core': 7.29.7
-      '@babel/parser': 7.29.7
+      '@babel/parser': 7.29.15
       hermes-parser: 0.36.0
       invariant: 2.2.4
       nullthrows: 1.1.1
@@ -39941,9 +39990,13 @@ snapshots:
 
   eventsource-parser@3.1.0: {}
 
+  eventsource-parser@3.1.1: {}
+
   eventsource@3.0.7:
     dependencies:
       eventsource-parser: 3.1.0
+
+  everystate@0.4.6: {}
 
   exit-hook@5.1.0: {}
 
@@ -42624,7 +42677,7 @@ snapshots:
   metro-source-map@0.84.4:
     dependencies:
       '@babel/traverse': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.15
       flow-enums-runtime: 0.0.6
       invariant: 2.2.4
       metro-symbolicate: 0.84.4
@@ -42697,8 +42750,8 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7
       '@babel/generator': 7.29.7
-      '@babel/parser': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.15
       flow-enums-runtime: 0.0.6
       metro: 0.84.4
       metro-babel-transformer: 0.84.4
@@ -42738,10 +42791,10 @@ snapshots:
       '@babel/code-frame': 7.29.7
       '@babel/core': 7.29.7
       '@babel/generator': 7.29.7
-      '@babel/parser': 7.29.7
+      '@babel/parser': 7.29.15
       '@babel/template': 7.29.7
       '@babel/traverse': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.15
       accepts: 2.0.0
       ci-info: 2.0.0
       connect: 3.7.0

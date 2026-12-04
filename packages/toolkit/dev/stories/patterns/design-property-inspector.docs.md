@@ -10,7 +10,7 @@ Responsive fields show **Mixed** when values differ or a layer has no rule. Addi
 
 Use `renderPositionAction` to place a constraints picker beside the X and Y fields. It receives the same editable selection as the property fields.
 
-Set `--inspector-inset-start` for the field edge and `--inspector-inset-end` for the trailing action area. Property rows share two equal field columns and a trailing action column. Position uses two equal columns between the field insets for its alignment and rotation rows. The transform group extends to the action inset. A wide field can span both field columns. Use `--inspector-gap` for field spacing and `--inspector-action-width` for each trailing button slot. Responsive rule fields share a width of up to 11rem, configurable with `--inspector-rule-width`. The remove button follows the field. The grid mirrors in RTL. [Custom grid](?path=/story/patterns-design-property-inspector--custom-grid)
+Set `--inspector-inset-start` for the field edge and `--inspector-inset-end` for the trailing action area. Property rows share two equal field columns and a trailing action column. Position uses two equal columns between the field insets for its alignment and rotation rows. The transform group extends to the action inset. A wide field can span both field columns. Use `--inspector-gap` for field spacing and `--inspector-action-width` for each trailing button slot. The grid mirrors in RTL. [Custom grid](?path=/story/patterns-design-property-inspector--custom-grid)
 
 Pass an element in `sections` to replace a group, or `null` to hide it. The inspector skips the built-in group’s calculations in both cases. Supply children for additional groups. For a different set of properties, assemble `DesignPropertyInspector`, `DesignSelectionHeader` and `DesignPropertySection` directly. Give each inspector a distinct accessible name when several panels share the screen.
 
@@ -19,7 +19,7 @@ import { DesignSelectionProperties } from "@agent-native/toolkit/ui/base-ui/desi
 
 <DesignSelectionProperties
   {...selectionProps}
-  sections={{ fill: customFillSection, responsive: null }}
+  sections={{ fill: customFillSection, effects: null }}
   exportSection={exportControls}
 />;
 ```

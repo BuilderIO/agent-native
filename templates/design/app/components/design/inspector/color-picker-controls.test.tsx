@@ -215,6 +215,57 @@ describe("SaturationBrightnessField pointer resilience", () => {
   });
 });
 
+describe("a drag whose control closes before pointerup", () => {
+  const drag = (selector: string) => {
+    const control = requireElement<HTMLDivElement>(container, selector);
+    act(() => {
+      control.dispatchEvent(
+        makePointerEvent("pointerdown", { clientX: 100, clientY: 100 }),
+      );
+      control.dispatchEvent(
+        makePointerEvent("pointermove", { clientX: 160, clientY: 40 }),
+      );
+    });
+  };
+
+  it("commits the previewed color from the square and from a track", () => {
+    const onSquareCommit = vi.fn();
+    const onTrackCommit = vi.fn();
+    act(() => {
+      root.render(
+        <>
+          <SaturationBrightnessField
+            hsv={{ h: 200, s: 50, v: 50, a: 1 }}
+            label="Saturation and brightness"
+            disabled={false}
+            onChange={() => {}}
+            onCommit={onSquareCommit}
+          />
+          <ColorTrack
+            label="Hue"
+            value={50}
+            min={0}
+            max={360}
+            disabled={false}
+            backgroundImage="none"
+            onChange={() => {}}
+            onCommit={onTrackCommit}
+          />
+        </>,
+      );
+    });
+
+    drag('[aria-label="Saturation and brightness"]');
+    drag('[role="slider"]');
+    expect(onSquareCommit).not.toHaveBeenCalled();
+    expect(onTrackCommit).not.toHaveBeenCalled();
+    act(() => root.render(null));
+
+    expect(onSquareCommit).toHaveBeenCalledTimes(1);
+    expect(onTrackCommit).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("ColorTrack pointer resilience", () => {
   it("commits once on lostpointercapture and ignores subsequent hover moves", () => {
     const onChange = vi.fn();

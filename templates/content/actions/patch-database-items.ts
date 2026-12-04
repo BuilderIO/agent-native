@@ -22,6 +22,10 @@ import {
   rowPatchReceiptLocator,
 } from "./_database-row-mutation.js";
 import { expectedPropertyGenerationsSchema } from "./_property-generations.js";
+import {
+  rowPatchNeedsApproval,
+  rowPatchScriptApproval,
+} from "./_row-patch-script-approval.js";
 
 const rowPatchSchema = z.object({
   itemId: z
@@ -86,6 +90,8 @@ export default defineAction({
     fence: fenceRowPatchReceipt,
     destructive: true,
   },
+  needsApproval: rowPatchNeedsApproval,
+  mcpScriptApproval: rowPatchScriptApproval,
   audit: {
     recordInputs: false,
     target: (args) => ({

@@ -1,3 +1,5 @@
+import type { AgentNativeWebMcpPageHelper } from "@agent-native/core/client/webmcp";
+
 import enUS from "../app/i18n/en-US";
 import { FIXTURE_HTML, SEED_TITLE } from "./global-setup";
 import {
@@ -63,27 +65,71 @@ async function expectBoxNear(actual: Box | null, expected: Box | null) {
   }
 }
 
+test("the signed-in editor exposes computed layer styles through WebMCP", async ({
+  app,
+}) => {
+  const designId = await openFixture(app, HEADINGS);
+  const title = app.node("title");
+  await expect(title).toHaveCSS("font-size", "40px");
+  const fileId = await title.evaluate((node) =>
+    node.ownerDocument.defaultView?.frameElement?.getAttribute(
+      "data-screen-iframe-id",
+    ),
+  );
+  if (!fileId) throw new Error("The rendered title has no screen ID");
+
+  await expect
+    .poll(() =>
+      app.page.evaluate(
+        async ({ designId, fileId }) => {
+          const helper = (
+            window as Window & {
+              __agentNativeWebMcp?: AgentNativeWebMcpPageHelper;
+            }
+          ).__agentNativeWebMcp;
+          return helper?.call("read-rendered-layer-style", {
+            designId,
+            fileId,
+            nodeId: "title",
+            properties: ["font-size"],
+          });
+        },
+        { designId, fileId },
+      ),
+    )
+    .toMatchObject({
+      ok: true,
+      result: {
+        designId,
+        fileId,
+        nodeId: "title",
+        values: { "font-size": "40px" },
+      },
+    });
+});
+
 test("editor renders the toolbar and the design iframe content", async ({
   app,
 }) => {
   await openFixture(app);
   const page = app.page;
   const toolbar = page.locator("[data-design-bottom-toolbar]");
+  // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so it is listed instead of asserted absent.
   for (const tool of [
     "Move",
     "Frame",
     "Rectangle",
     "Text",
     "Pen",
-    "Pin comment",
+    "Ask agent",
+    "Comment",
   ]) {
     await expect(
       toolbar.getByRole("button", { name: tool, exact: true }),
     ).toBeVisible();
   }
-  await expect(toolbar.getByRole("button", { name: /agent/i })).toHaveCount(0);
   await expect(
-    toolbar.getByRole("button", { name: "Edit", exact: true }),
+    toolbar.getByRole("button", { name: "Design", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(
     toolbar.getByRole("button", { name: "Interact", exact: true }),
@@ -285,7 +331,7 @@ test("visual-edit route has no top bar and keeps Share, zoom and the mode tabs",
       .getByRole("button", { name: /^\d+%$/ }),
   ).toBeVisible();
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  for (const tab of ["Edit", "Interact"]) {
+  for (const tab of ["Interact", "Design"]) {
     await expect(
       toolbar.getByRole("button", { name: tab, exact: true }),
     ).toBeVisible();
@@ -343,8 +389,9 @@ test("column heads are 48px and keep Share in the right head and zoom in the bot
   );
   await page.reload();
   await expect(rightHead).toBeVisible();
+  // oracle-change: the inspector's minimum width dropped from 280 to 240 (ENG-14611), so a stored 240 is kept instead of clamped up.
   expect(must(await rightHead.boundingBox(), "right head").width).toBeCloseTo(
-    280,
+    240,
     0,
   );
   await expect(page.locator("[data-design-comments-toggle]")).toBeVisible();
@@ -352,150 +399,7 @@ test("column heads are 48px and keep Share in the right head and zoom in the bot
     await rightHead.evaluate((node) => node.scrollWidth - node.clientWidth),
   ).toBeLessThanOrEqual(1);
 });
-
-test("screen overview adds, targets and removes breakpoints from the unified control and saves each set", async ({
-  app,
-}) => {
-  const page = app.page;
-  const savedWidths = async (designId: string) => {
-    const data = (await app.savedRecord(designId)).data as {
-      breakpointSet?: { breakpoints: { widthPx: number }[] };
-    };
-    return (data.breakpointSet?.breakpoints ?? []).map(
-      (breakpoint) => breakpoint.widthPx,
-    );
-  };
-  let notifyFirstAdd: () => void = () => {};
-  let releaseFirstAdd: () => void = () => {};
-  const firstAddStarted = new Promise<void>(
-    (resolve) => (notifyFirstAdd = resolve),
-  );
-  const firstAddGate = new Promise<void>(
-    (resolve) => (releaseFirstAdd = resolve),
-  );
-  let holdFirstAdd = true;
-  await page.route("**/_agent-native/actions/add-breakpoint", async (route) => {
-    const response = await route.fetch();
-    if (holdFirstAdd) {
-      holdFirstAdd = false;
-      notifyFirstAdd();
-      await firstAddGate;
-    }
-    await route.fulfill({ response });
-  });
-
-  const id = await app.seed(FIXTURE_HTML);
-  await page.setViewportSize({ width: 1800, height: 1000 });
-  await page.goto(appPath(`/design/${id}?view=overview&zoom=24`), {
-    waitUntil: "domcontentloaded",
-  });
-  await expect(page.locator("[data-screen-card]")).toBeVisible();
-  await openPageOverview(page);
-  // oracle-change: the All screens row is gone; selecting a page row in the Pages list shows the same breakpoint control.
-  await page.locator("[data-screen-row]").first().click();
-  const control = page.locator("[data-breakpoint-device-control]");
-  const base = control.getByRole("button", { name: "Base" });
-  await expect(base).toHaveAttribute("aria-pressed", "true");
-
-  await control.getByRole("button", { name: "Add breakpoint" }).click();
-  await page.getByRole("button", { name: /Tablet\s+810/ }).click();
-  const tablet = control.getByRole("button", { name: "810" });
-  await expect(page.locator("[data-breakpoint-frame]")).toHaveCount(1);
-  await tablet.click();
-  await expect(tablet).toHaveAttribute("aria-pressed", "true");
-  await base.click();
-  await expect(base).toHaveAttribute("aria-pressed", "true");
-
-  await firstAddStarted;
-  await control.getByRole("button", { name: "Add breakpoint" }).click();
-  await page.getByPlaceholder("Custom width").fill("700");
-  const addCustom = page.getByRole("button", { name: "Add", exact: true });
-  await expect(addCustom).toBeDisabled();
-  releaseFirstAdd();
-  await expect(addCustom).toBeEnabled();
-  await addCustom.click();
-  const custom = control.getByRole("button", { name: "700" });
-  await expect(page.locator("[data-breakpoint-frame]")).toHaveCount(2);
-  await expect.poll(() => savedWidths(id)).toStrictEqual([700, 810]);
-
-  await custom.click();
-  await control.getByRole("button", { name: "Breakpoint options" }).click();
-  await page.getByRole("menuitem", { name: "Remove breakpoint" }).click();
-  await expect(page.locator("[data-breakpoint-frame]")).toHaveCount(1);
-  await expect.poll(() => savedWidths(id)).toStrictEqual([810]);
-
-  await tablet.click();
-  await control.getByRole("button", { name: "Breakpoint options" }).click();
-  await page.getByRole("menuitem", { name: "Remove breakpoint" }).click();
-  await expect(page.locator("[data-breakpoint-frame]")).toHaveCount(0);
-  await expect.poll(() => savedWidths(id)).toStrictEqual([]);
-});
-
-test("the frame + offers the next built-in breakpoint and skips one equal to the screen's own width", async ({
-  app,
-}) => {
-  const page = app.page;
-  const id = await app.seed(FIXTURE_HTML, {
-    files: { "laptop.html": FIXTURE_HTML },
-  });
-  const record = await app.savedRecord(id);
-  const fileId = (name: string) =>
-    record.files.find((file) => file.filename === name)!.id;
-  const post = async (name: string, data: Record<string, unknown>) =>
-    expect(
-      (
-        await page.request.post(appPath(`/_agent-native/actions/${name}`), {
-          data,
-        })
-      ).ok(),
-    ).toBe(true);
-  await post("update-design", {
-    id,
-    dataOperations: [
-      {
-        op: "set",
-        path: ["screenMetadata", fileId("index.html")],
-        value: { sourceType: "inline", width: 1440, height: 900 },
-      },
-      {
-        op: "set",
-        path: ["canvasFrames", fileId("index.html")],
-        value: { x: 0, y: 0, width: 1440, height: 900, z: 0 },
-      },
-      {
-        op: "set",
-        path: ["screenMetadata", fileId("laptop.html")],
-        value: { sourceType: "inline", width: 1280, height: 900 },
-      },
-      {
-        op: "set",
-        path: ["canvasFrames", fileId("laptop.html")],
-        value: { x: 0, y: 2000, width: 1280, height: 900, z: 1 },
-      },
-    ],
-  });
-  for (const breakpoint of [
-    { label: "Mobile", widthPx: 390 },
-    { label: "Tablet", widthPx: 768 },
-  ]) {
-    await post("add-breakpoint", { designId: id, ...breakpoint });
-  }
-  await page.setViewportSize({ width: 1800, height: 1000 });
-  await page.goto(appPath(`/design/${id}?view=overview&zoom=24`), {
-    waitUntil: "domcontentloaded",
-  });
-  await expect(page.locator("[data-breakpoint-frame]")).toHaveCount(4);
-
-  await expect(
-    page.locator('button[title$="breakpoint (1280px) to all pages"]'),
-  ).toHaveCount(1);
-  await expect(
-    page.locator('button[title^="Add "][title$=" to all pages"]'),
-  ).toHaveCount(1);
-  await expect(
-    page.locator('button[title$="breakpoint (1280px) to all pages"]'),
-  ).toHaveAttribute("title", "Add Desktop breakpoint (1280px) to all pages");
-});
+// oracle-change: the breakpoint add, target and remove controls were removed from the canvas and inspector
 
 test("screen overview keeps frame labels contained when header space is tight", async ({
   app,

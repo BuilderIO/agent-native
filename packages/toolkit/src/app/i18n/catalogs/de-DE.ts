@@ -68,6 +68,26 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Zeit abgelaufen",
   "agent.failureReason.response": "Kein brauchbares Ergebnis",
   "agent.closed": "wurde geschlossen",
+  "approvals.noApprovals": "Keine Genehmigungen",
+  "approvals.noApprovalsDescription":
+    "Aktionen ohne Nachfrage ausführen, im Chat dieser App und für Agenten, die du von außen verbindest. Gesperrte Aktionen fragen weiterhin, und externe Agenten gehen weiterhin über die Prüfseite, wo eine Aktion sie verlangt.",
+  "approvals.actionsTitle": "Aktionen, die nachfragen können",
+  "approvals.actionsDescription":
+    "Wähle, welche Aktionen im Chat dieser App vor dem Ausführen nachfragen. Agenten, die du von außen verbindest, wie Claude Code, fragen weiterhin, außer „Keine Genehmigungen“ ist an.",
+  "approvals.ask": "Fragen",
+  "approvals.dontAsk": "Nicht fragen",
+  "approvals.someCalls": "Fragt bei manchen Aufrufen",
+  "approvals.locked": "Gesperrt",
+  "approvals.lockedReason":
+    "Die App lässt dich das nicht ausschalten. Sie fragt jedes Mal, wenn diese Aktion eine Genehmigung braucht.",
+  "approvals.coveredByNoApprovals":
+    "Fragt nicht, solange „Keine Genehmigungen“ an ist.",
+  "approvals.saveError":
+    "Diese Auswahl konnte nicht gespeichert werden. Versuche es erneut.",
+  "approvals.loadError": "Die Aktionen konnten nicht geladen werden.",
+  "approvals.retry": "Erneut versuchen",
+  "approvals.empty": "Keine Aktion in dieser App fragt nach einer Genehmigung.",
+  "approvals.askLabel": "Vor dem Ausführen von {{action}} fragen",
   "approval.alwaysAllow": "Immer erlauben",
   "approval.alwaysAllowHint":
     "Diesen exakten Befehl genehmigen und immer erlauben",
@@ -141,6 +161,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Noch keine Zusammenfassung angezeigt. Du kannst es erneut versuchen, aber der Agent arbeitet möglicherweise noch.",
   "onboarding.back": "Zurück",
+  "onboarding.authSocialSignInLabel": "Social-Login auf dem Host konfigurieren",
+  "onboarding.authSocialSignInDescription":
+    "Setze GOOGLE_SIGN_IN_CLIENT_ID und GOOGLE_SIGN_IN_CLIENT_SECRET oder GOOGLE_CLIENT_ID und GOOGLE_CLIENT_SECRET für die Anmeldung mit Google. Setze GITHUB_CLIENT_ID und GITHUB_CLIENT_SECRET für die Anmeldung mit GitHub.",
   "onboarding.chooseRole": "Wähle deine Rolle",
   "onboarding.customizeRole": "Wir passen das für dich an.",
   "onboarding.roleQuestion":
@@ -3001,6 +3024,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Einstellungsmenü öffnen",
   "settingsShell.page.apiKeys": "API-Schlüssel",
   "settingsShell.page.appGeneral": "Allgemein",
+  "settingsShell.page.approvals": "Genehmigungen",
   "settingsShell.page.apps": "Apps",
   "settingsShell.page.audit": "Audit-Protokoll",
   "settingsShell.page.auth": "Authentifizierung",
@@ -3450,7 +3474,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "Deine Markierungen gehen an T3 Code auf deinem Computer. Deine Anmeldungen bei Claude Code und Codex bleiben dort; diese App sieht sie nie.",
   "settingsModel.t3CodeDialogStep1":
-    "Öffne in T3 Code Settings › Environments, dann das Menü dieses Computers, und wähle Copy MCP URL.",
+    "Öffne auf dem Computer, auf dem deine Agents laufen sollen, in T3 Code Settings › Sharing & access, wähle Use in another app (MCP), dann Something else…, und kopiere die URL.",
   "settingsModel.t3CodeDialogStep2":
     "Füge sie hier ein. T3 Connect muss an sein, damit diese App deinen Computer erreicht.",
   "settingsModel.t3CodeAddressLabel": "MCP-URL von T3 Code",
@@ -3921,9 +3945,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "Verwendet das Standardmodell",
   "composer.modelDescription.claude-opus-5-5":
     "Leistungsstärkstes Claude-Modell für komplexe Aufgaben",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "Leistungsstärkstes GPT-Modell für komplexes Schlussfolgern",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "Leistungsstärkstes Gemini-Modell für komplexe Aufgaben",
   "composer.modelDescription.claude-sonnet-5-5":
     "Ausgewogene Geschwindigkeit und Leistung für den Alltag",
@@ -3933,7 +3957,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Schnellstes Claude-Modell für kurze Aufgaben",
   "composer.modelDescription.gpt-6-luna":
     "Schnelles, günstigeres GPT-Modell für alltägliche Aufgaben",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Schnelles Gemini-Modell für alltägliche Aufgaben",
   "composer.modelDescription.gpt-5-4-mini": "Kleines, günstiges GPT-Modell",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4297,6 +4321,12 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "Mit deinem Agenten verbinden",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Zeigt einen Ein-Klick-Prompt an, um diese App in Claude, ChatGPT, Codex, Cursor oder CLI-Agenten zu öffnen und zu steuern.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Widerrufen",
+  "settingsShell.appGroup.googleBrokerAccount": "Google-Konto auswählen",
+  "settingsShell.appGroup.googleBrokerAllow": "Auflisten von IDs erlauben",
+  "settingsShell.appGroup.googleBroker": "Appübergreifender Google-Zugriff",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Erlaube genehmigten Apps, Google-Dienste über Dispatch zu nutzen.",
   "settingsShell.appGroup.googleSuiteConnect": "Google einmal verbinden",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "Beim Verbinden von Gmail oder Kalender werden beide Berechtigungen zusammen angefragt, sodass dasselbe Google-Konto in Mail und Kalender ohne zweite Anmeldung funktioniert.",
@@ -4313,6 +4343,23 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt kopiert — in Claude, ChatGPT, Codex oder deinen Agenten einfügen",
   "connectAgent.pillAriaLabel":
     "Prompt kopieren, um diese App mit deinem Agenten zu verbinden",
+  "approvalsTab.askBeforeRowChanges": "Fragen, bevor Agenten Zeilen ändern",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Agenten fragen dich, bevor sie Zeilen in einer Sammlung ändern.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "„Keine Genehmigungen“ ist an, daher fragen Agenten nicht.",
+  "notifications.title": "Benachrichtigungen",
+  "notifications.markAllRead": "Alle als gelesen markieren",
+  "notifications.empty": "Noch keine Benachrichtigungen.",
+  "notifications.browserPrompt":
+    "Erhalte bei neuen Benachrichtigungen einen Systemhinweis.",
+  "notifications.enableBrowser": "Aktivieren",
+  "notifications.dismiss": "Benachrichtigung ausblenden",
+  "notifications.unread_one": "{{count}} ungelesen",
+  "notifications.unread_other": "{{count}} ungelesen",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Warnung",
+  "notifications.severity.critical": "Kritisch",
 };
 
 export default messages;

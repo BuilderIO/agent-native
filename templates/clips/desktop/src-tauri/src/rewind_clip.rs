@@ -89,6 +89,56 @@ pub(crate) fn is_active(app: &AppHandle) -> bool {
         .unwrap_or(false)
 }
 
+/// Whether an explicit Clip is being prepared, is prepared, or is recording
+/// on the shared Rewind producer. Screen Memory asks this while holding its
+/// own transition lock, and Clip code can hold these locks while it calls into
+/// Screen Memory, so it never blocks: a lock held elsewhere counts as a Clip,
+/// which only defers a passive cadence transition.
+pub(crate) fn is_prepared_or_active(app: &AppHandle) -> bool {
+    let Some(state) = app.try_state::<RewindClipState>() else {
+        return false;
+    };
+    clip_slots_attached(&state.0, &state.1)
+}
+
+/// Read both Clip slots as one snapshot. The `active` guard stays held while
+/// `pending` is read: promotion locks `active` before `pending` and clears
+/// `pending` only after filling `active`, so a Clip being promoted can never
+/// fall between the two reads.
+fn clip_slots_attached<A, P>(active: &Mutex<Option<A>>, pending: &Mutex<Option<P>>) -> bool {
+    let Ok(active) = active.try_lock() else {
+        return clip_attached(None, None);
+    };
+    let pending = pending.try_lock().map(|pending| pending.is_some()).ok();
+    clip_attached(Some(active.is_some()), pending)
+}
+
+/// `None` means that state's lock was busy.
+fn clip_attached(active: Option<bool>, pending: Option<bool>) -> bool {
+    active.unwrap_or(true) || pending.unwrap_or(true)
+}
+
+/// After a Clip lets go of the shared producer, apply a passive cadence flag
+/// change that waited for it. The sync takes Screen Memory's transition lock,
+/// which a rotation can hold for seconds while it waits for a fragment fence,
+/// so it runs off the caller's thread and a Clip's stop or cancel never waits
+/// for it. It re-checks the Clip slots and cadence demand under that lock, so a
+/// Clip prepared in the meantime still defers it.
+fn sync_passive_cadence_after_clip(app: &AppHandle) {
+    let app = app.clone();
+    run_off_caller_thread(move || {
+        if let Err(error) = screen_memory::sync_remote_capture_profile(&app) {
+            crate::logfile::diagnostic(&format!(
+                "[capture-profile] code=rewind-passive-post-clip-apply-failed error={error}"
+            ));
+        }
+    });
+}
+
+fn run_off_caller_thread(work: impl FnOnce() + Send + 'static) {
+    drop(tauri::async_runtime::spawn_blocking(work));
+}
+
 struct ActiveRewindClip {
     startup_id: String,
     activated: bool,
@@ -267,6 +317,9 @@ pub(crate) fn rewind_clip_prepare(
                 include_mic,
                 include_system_audio,
                 has_camera,
+                24,
+                None,
+                None,
                 true,
                 crate::config::feature_config(&app).voice_cleanup_enabled && include_mic,
             ) {
@@ -596,7 +649,7 @@ fn close_direct_clip_interval(
     #[cfg(target_os = "macos")]
     active
         .shared_sink
-        .as_ref()
+        .as_mut()
         .ok_or_else(|| "active Rewind Clip sink is missing".to_string())?
         .deactivate();
     if let Some(lease_id) = active.lease_id.take() {
@@ -618,6 +671,7 @@ fn release_active_resources(app: &AppHandle, active: &mut ActiveRewindClip) {
         let _ = screen_memory::unpin_segment(app, &segment_id, &active.pin_id);
     }
     release_temporary_audio(app, active.temporary_audio.take());
+    sync_passive_cadence_after_clip(app);
 }
 
 fn artifact_path(app: &AppHandle, label: &str) -> Result<PathBuf, String> {
@@ -1411,6 +1465,9 @@ fn materialize(
                 include_mic,
                 include_system_audio,
                 has_camera,
+                24,
+                None,
+                None,
                 true,
                 false,
             )?;
@@ -1445,6 +1502,7 @@ fn materialize(
         let _ = screen_memory::unpin_segment(app, segment_id, &active.pin_id);
     }
     release_temporary_audio(app, active.temporary_audio);
+    sync_passive_cadence_after_clip(app);
     outcome
 }
 
@@ -2121,6 +2179,58 @@ mod tests {
             ),
         ];
         assert!(validate_and_plan_wall_clock(&segments, started, ended).is_err());
+    }
+
+    #[test]
+    fn a_busy_or_present_clip_defers_passive_cadence_transitions() {
+        assert!(!clip_attached(Some(false), Some(false)));
+        assert!(clip_attached(Some(true), Some(false)));
+        assert!(clip_attached(Some(false), Some(true)));
+        assert!(clip_attached(None, Some(false)));
+        assert!(clip_attached(Some(false), None));
+    }
+
+    #[test]
+    fn clip_slots_read_as_one_snapshot_and_count_a_busy_slot_as_attached() {
+        let active: Mutex<Option<u8>> = Mutex::new(None);
+        let pending: Mutex<Option<u8>> = Mutex::new(None);
+        assert!(!clip_slots_attached(&active, &pending));
+
+        *pending.lock().unwrap() = Some(1);
+        assert!(clip_slots_attached(&active, &pending));
+
+        {
+            let mut active_guard = active.lock().unwrap();
+            assert!(clip_slots_attached(&active, &pending));
+            *active_guard = Some(1);
+        }
+        *pending.lock().unwrap() = None;
+        assert!(clip_slots_attached(&active, &pending));
+
+        *active.lock().unwrap() = None;
+        let pending_guard = pending.lock().unwrap();
+        assert!(clip_slots_attached(&active, &pending));
+        drop(pending_guard);
+        assert!(!clip_slots_attached(&active, &pending));
+    }
+
+    #[test]
+    fn post_clip_cadence_sync_never_holds_up_clip_cleanup() {
+        let transition = std::sync::Arc::new(Mutex::new(()));
+        let rotation = transition.lock().unwrap();
+        let (ran, finished) = std::sync::mpsc::channel();
+        let worker_transition = std::sync::Arc::clone(&transition);
+        run_off_caller_thread(move || {
+            let _transition = worker_transition.lock().unwrap();
+            ran.send(()).unwrap();
+        });
+        assert!(finished
+            .recv_timeout(std::time::Duration::from_millis(50))
+            .is_err());
+        drop(rotation);
+        finished
+            .recv_timeout(std::time::Duration::from_secs(5))
+            .expect("the deferred sync runs once the transition lock is free");
     }
 
     #[test]

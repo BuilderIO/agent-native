@@ -70,6 +70,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "انتهى الوقت",
   "agent.failureReason.response": "لا توجد نتيجة صالحة",
   "agent.closed": "أغلق",
+  "approvals.noApprovals": "بدون موافقات",
+  "approvals.noApprovalsDescription":
+    "شغّل الإجراءات دون سؤال، في دردشة هذا التطبيق وللوكلاء الذين تربطهم من الخارج. تظل الإجراءات المقفلة تسأل، ويظل الوكلاء الخارجيون يمرون بصفحة المراجعة حيث يتطلبها الإجراء.",
+  "approvals.actionsTitle": "الإجراءات التي يمكنها السؤال",
+  "approvals.actionsDescription":
+    "اختر الإجراءات التي تسأل قبل تشغيلها في دردشة هذا التطبيق. يظل الوكلاء الذين تربطهم من الخارج، مثل Claude Code، يسألون ما لم يكن خيار «بدون موافقات» مفعّلًا.",
+  "approvals.ask": "اسأل",
+  "approvals.dontAsk": "لا تسأل",
+  "approvals.someCalls": "يسأل في بعض الاستدعاءات",
+  "approvals.locked": "مقفل",
+  "approvals.lockedReason":
+    "لا يتيح لك التطبيق إيقاف هذا. يسأل كلما احتاج هذا الإجراء إلى موافقة.",
+  "approvals.coveredByNoApprovals": "لا يسأل ما دام خيار «بدون موافقات» مفعّلًا.",
+  "approvals.saveError": "تعذّر حفظ هذا الاختيار. حاول مرة أخرى.",
+  "approvals.loadError": "تعذّر تحميل الإجراءات.",
+  "approvals.retry": "إعادة المحاولة",
+  "approvals.empty": "لا يوجد إجراء في هذا التطبيق يطلب الموافقة.",
+  "approvals.askLabel": "اسأل قبل تشغيل {{action}}",
   "approval.alwaysAllow": "السماح دائمًا",
   "approval.alwaysAllowHint": "الموافقة على هذا الأمر المحدد والسماح به دائمًا",
   "approval.alwaysAllowAction": "السماح بهذا الإجراء دائمًا",
@@ -139,6 +157,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "لم يظهر ملخص بعد. يمكنك إعادة المحاولة، لكن قد يكون الوكيل لا يزال يعمل.",
   "onboarding.back": "رجوع",
+  "onboarding.authSocialSignInLabel": "إعداد تسجيل الدخول الاجتماعي على المضيف",
+  "onboarding.authSocialSignInDescription":
+    "عيّن GOOGLE_SIGN_IN_CLIENT_ID وGOOGLE_SIGN_IN_CLIENT_SECRET، أو GOOGLE_CLIENT_ID و GOOGLE_CLIENT_SECRET، لتسجيل الدخول عبر Google. عيّن GITHUB_CLIENT_ID و GITHUB_CLIENT_SECRET لتسجيل الدخول عبر GitHub.",
   "onboarding.chooseRole": "اختر دورك",
   "onboarding.customizeRole": "لنخصص هذه التجربة لك.",
   "onboarding.roleQuestion": "ما الوصف الأفضل لدورك؟",
@@ -2985,6 +3006,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "فتح قائمة الإعدادات",
   "settingsShell.page.apiKeys": "مفاتيح API",
   "settingsShell.page.appGeneral": "عام",
+  "settingsShell.page.approvals": "الموافقات",
   "settingsShell.page.apps": "التطبيقات",
   "settingsShell.page.audit": "سجل التدقيق",
   "settingsShell.page.auth": "المصادقة",
@@ -3460,7 +3482,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "تُرسل إشاراتك إلى T3 Code على جهازك. تبقى عمليات تسجيل دخولك إلى Claude Code وCodex هناك، ولا يراها هذا التطبيق أبدًا.",
   "settingsModel.t3CodeDialogStep1":
-    "في T3 Code، افتح Settings › Environments، ثم قائمة هذا الجهاز، واختر Copy MCP URL.",
+    "على الجهاز الذي ستعمل عليه وكلاؤك، افتح Settings › Sharing & access في T3 Code، واختر Use in another app (MCP)، ثم Something else…، وانسخ الرابط.",
   "settingsModel.t3CodeDialogStep2":
     "الصقه هنا. يجب أن يكون T3 Connect مفعّلًا ليتمكن هذا التطبيق من الوصول إلى جهازك.",
   "settingsModel.t3CodeAddressLabel": "عنوان MCP الخاص بـ T3 Code",
@@ -3920,8 +3942,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "يستخدم النموذج الافتراضي",
   "composer.modelDescription.claude-opus-5-5":
     "أقوى نموذج Claude للمهام المعقدة",
-  "composer.modelDescription.gpt-6-1-sol": "أقوى نموذج GPT للاستدلال المعقد",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "أقوى نموذج GPT للاستدلال المعقد",
+  "composer.modelDescription.gemini-4-carbon":
     "أقوى نموذج Gemini للمهام المعقدة",
   "composer.modelDescription.claude-sonnet-5-5":
     "توازن بين السرعة والقدرة للعمل اليومي",
@@ -3931,7 +3953,7 @@ const messages: ToolkitAgentChatTranslation = {
     "أسرع نموذج Claude للمهام السريعة",
   "composer.modelDescription.gpt-6-luna":
     "نموذج GPT سريع وأقل تكلفة للمهام اليومية",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "نموذج Gemini سريع للمهام اليومية",
   "composer.modelDescription.gpt-5-4-mini": "نموذج GPT صغير ومنخفض التكلفة",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4280,6 +4302,12 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "الاتصال بوكيلك",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "عرض مطالبة بنقرة واحدة لفتح هذا التطبيق والتحكم به من Claude أو ChatGPT أو Codex أو Cursor أو وكلاء سطر الأوامر.",
+  "settingsShell.appGroup.googleBrokerRevoke": "إلغاء الإذن",
+  "settingsShell.appGroup.googleBrokerAccount": "اختيار حساب Google",
+  "settingsShell.appGroup.googleBrokerAllow": "السماح بعرض المعرّفات",
+  "settingsShell.appGroup.googleBroker": "الوصول إلى Google عبر التطبيقات",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "اسمح للتطبيقات المعتمدة باستخدام خدمات Google عبر Dispatch.",
   "settingsShell.appGroup.googleSuiteConnect": "اربط Google مرة واحدة",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "عند ربط Gmail أو التقويم يتم طلب الإذنين معًا، فيعمل حساب Google نفسه في البريد والتقويم دون تسجيل دخول ثانٍ.",
@@ -4295,6 +4323,27 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "تم نسخ المطالبة — الصقها في Claude أو ChatGPT أو Codex أو وكيلك",
   "connectAgent.pillAriaLabel": "نسخ المطالبة لربط هذا التطبيق بوكيلك",
+  "approvalsTab.askBeforeRowChanges": "السؤال قبل أن يغيّر الوكلاء الصفوف",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "يسألك الوكلاء قبل تغيير الصفوف في مجموعة.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "خيار «بدون موافقات» مُشغّل، لذا لا يسأل الوكلاء.",
+  "notifications.title": "الإشعارات",
+  "notifications.markAllRead": "تعليم الكل كمقروء",
+  "notifications.empty": "لا توجد إشعارات بعد.",
+  "notifications.browserPrompt":
+    "احصل على تنبيه من النظام عند وصول إشعارات جديدة.",
+  "notifications.enableBrowser": "تفعيل",
+  "notifications.dismiss": "تجاهل الإشعار",
+  "notifications.unread_zero": "{{count}} غير مقروءة",
+  "notifications.unread_one": "{{count}} إشعار غير مقروء",
+  "notifications.unread_two": "{{count}} إشعاران غير مقروءين",
+  "notifications.unread_few": "{{count}} إشعارات غير مقروءة",
+  "notifications.unread_many": "{{count}} إشعارًا غير مقروء",
+  "notifications.unread_other": "{{count}} إشعار غير مقروء",
+  "notifications.severity.info": "معلومات",
+  "notifications.severity.warning": "تحذير",
+  "notifications.severity.critical": "حرج",
 };
 
 export default messages;

@@ -21,6 +21,10 @@ on:
       - "templates/design/app/components/MultiScreenCanvas.tsx"
       - "templates/design/app/components/design/design-canvas/**"
       - "templates/design/app/components/design/multi-screen/**"
+      - "templates/design/app/components/design/LayersPanel.tsx"
+      - "templates/design/app/components/design/MultiScreenCanvas.tsx"
+      - "templates/design/app/components/design/bridge/animation-pause.bridge.ts"
+      - "templates/design/app/global.css"
       - "templates/design/app/pages/DesignEditor.tsx"
       - "templates/design/app/pages/design-editor/**"
       - "templates/design/e2e/base-url.ts"
@@ -30,6 +34,8 @@ on:
       - "templates/design/e2e/rails.ts"
       - "templates/design/e2e/sql-inline-bytes-scan.ts"
       - "templates/design/public/**"
+      - "templates/design/e2e/fixtures/seed-perf-stress-design.ts"
+      - "templates/design/scripts/canvas-bench/make-sweep-source.ts"
       - "templates/design/scripts/runtime-budget.json"
       - "templates/design/scripts/runtime-budget.ts"
       - "templates/design/scripts/design-export-validation/lib/compare.ts"
@@ -71,8 +77,8 @@ jobs:
       fail-fast: false
       matrix:
         shard: ${{ github.event_name == 'pull_request' && fromJSON('[1]') || fromJSON('[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]') }}
-        # Heap, blanked screens and the live-editor pool on a production build;
-        # the gates and their reasons are in templates/design/scripts/runtime-budget.json.
+        # Heap, blanked screens, the live-editor pool and the big-board counts
+        # on a production build; the gates and their reasons are in templates/design/scripts/runtime-budget.json.
         include:
           - shard: runtime-budget
     services:
@@ -217,6 +223,15 @@ jobs:
           pnpm perf:runtime-budget --base-url "$APP_URL" \
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify board focus loss in full Chromium
+        if: matrix.shard == 'runtime-budget' && github.event_name != 'pull_request'
+        working-directory: templates/design
+        env:
+          E2E_BROWSER_CHANNEL: chromium
+          E2E_DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
+          E2E_RUN_ID: design-native-focus-${{ github.run_id }}-${{ github.run_attempt }}
+        run: pnpm exec playwright test --grep @native-window-focus
 
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}

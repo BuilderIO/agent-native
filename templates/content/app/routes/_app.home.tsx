@@ -59,6 +59,17 @@ export function meta() {
   ];
 }
 
+function landingSearch(
+  search: string,
+  target: Pick<ContentLandingResult, "databaseId" | "viewId">,
+) {
+  if (!target.databaseId) return search;
+  const params = new URLSearchParams(search);
+  params.set("databaseId", target.databaseId);
+  if (target.viewId) params.set("viewId", target.viewId);
+  return `?${params.toString()}`;
+}
+
 // The landing draws the page placeholder, so a page that opens here keeps its
 // title and body where they were. Anything else gets the app header back.
 function HomeMessage({ children }: { children: ReactNode }) {
@@ -213,7 +224,7 @@ export default function HomeRoute() {
       void navigate(
         {
           pathname: `/page/${result.documentId}`,
-          search: location.search,
+          search: landingSearch(location.search, result),
           hash: location.hash,
         },
         { replace: true },

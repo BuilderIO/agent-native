@@ -29,10 +29,12 @@ import {
   startingContentDatabaseItemLayout,
 } from "../shared/database-item-layout.js";
 import {
+  CONTENT_DATABASE_FILTER_ME,
   contentDatabaseChangedDateFilterValueError,
   contentDatabaseFilterOperatorsForType,
 } from "../shared/database-query.js";
 import {
+  isSubItemsParentProperty,
   normalizePropertyVisibility,
   parsePropertyOptions,
   type DocumentPropertyType,
@@ -62,7 +64,11 @@ const filterSchema = z
         `Operators depend on the property's type. For multi_select use ${contentDatabaseFilterOperatorsForType("multi_select").join(", ")}. ` +
           'To exclude several options, use one does_not_equal condition per option and explicitly set filterMode to "and" (patch.filterMode alongside patch.filters for update). does_not_contain applies to text.',
       ),
-    value: z.string(),
+    value: z
+      .string()
+      .describe(
+        `For a person property, "${CONTENT_DATABASE_FILTER_ME}" means whoever reads the view, so one saved view shows each person their own rows; an email means that one person.`,
+      ),
     filterGroupId: z.string().max(200).optional(),
     parentFilterGroupId: z.string().max(200).optional(),
     filterGroupMode: z.enum(["and", "or"]).optional(),
@@ -110,6 +116,12 @@ const tablePatchFields = {
     .optional(),
   rowDensity: z.enum(["compact", "default", "comfortable"]).optional(),
   openPagesIn: z.enum(["preview", "full_page"]).optional(),
+  nestSubItems: z
+    .boolean()
+    .optional()
+    .describe(
+      "Table and list views: true shows each row under its parent from the collection's Parent column (a relation property with options.relation.parent), indented, with sub-items that can be opened and closed. Needs that Parent column; create one with configure-document-property.",
+    ),
 };
 
 const itemLayoutPropertyIdSchema = z.string().trim().min(1).max(200);
@@ -182,6 +194,7 @@ const listPatchFields = {
 const LIST_VIEW_PATCH_KEYS = new Set([
   "name",
   "icon",
+  "nestSubItems",
   ...Object.keys(listPatchFields),
 ]);
 
@@ -273,6 +286,27 @@ export const updateContentDatabaseViewAgentSchema = z.discriminatedUnion(
 export type UpdateContentDatabaseViewAgentInput = z.infer<
   typeof updateContentDatabaseViewAgentSchema
 >;
+
+function assertCanNestSubItems(
+  nestSubItems: boolean | undefined,
+  definitions: ReadonlyArray<{ type: string; optionsJson: string | null }>,
+) {
+  if (
+    nestSubItems === true &&
+    !definitions.some((definition) =>
+      isSubItemsParentProperty({
+        type: definition.type,
+        options: parsePropertyOptions(definition.optionsJson),
+      }),
+    )
+  ) {
+    setupError(
+      "INVALID_VIEW_REFERENCE",
+      "This collection has no Parent column to nest rows by. Create one first with configure-document-property (a relation to this collection with parent: true).",
+      400,
+    );
+  }
+}
 
 function uniqueReferences(values: readonly string[], field: string) {
   if (new Set(values).size !== values.length) {
@@ -594,7 +628,7 @@ function parseRawConfig(value: string | null) {
   }
 }
 
-function defaultTableView(
+export function defaultTableView(
   id: string,
   name: string,
   patch: z.infer<typeof boundedTablePatchSchema> = {},
@@ -617,6 +651,7 @@ function defaultTableView(
     frozenThroughColumnId: patch.frozenThroughColumnId,
     rowDensity: patch.rowDensity ?? "default",
     openPagesIn: patch.openPagesIn ?? "preview",
+    ...(patch.nestSubItems === true ? { nestSubItems: true } : {}),
   };
 }
 
@@ -707,6 +742,10 @@ export async function runUpdateContentDatabaseView(
           context.definitions,
           normalized.views.flatMap((view) => view.filters),
         );
+        assertCanNestSubItems(
+          input.view.config?.nestSubItems,
+          context.definitions,
+        );
         viewId = nanoid();
         nextViews = [
           ...rawViews,
@@ -756,6 +795,7 @@ export async function runUpdateContentDatabaseView(
         } else {
           inputPatch = input.patch;
         }
+        assertCanNestSubItems(inputPatch.nestSubItems, context.definitions);
         const patchKeys = Object.keys(inputPatch);
         let patch: Record<string, unknown> = inputPatch;
         if (existing.type === "list") {
@@ -765,7 +805,7 @@ export async function runUpdateContentDatabaseView(
           if (unsupported) {
             setupError(
               "UNSUPPORTED_SCHEMA_CHANGE",
-              `List views accept only name, icon, itemLayout, and itemLayoutPreset here, not ${unsupported}.`,
+              `List views accept only name, icon, itemLayout, itemLayoutPreset and nestSubItems here, not ${unsupported}.`,
               400,
             );
           }

@@ -2594,6 +2594,7 @@ const zhCN = {
     internationalization: "国际化",
     localFileMode: "本地文件模式",
     fileUploads: "文件上传",
+    stagedUploads: "分阶段上传",
     deployment: "部署",
     deploymentOverview: "概览",
     deploymentProviders: "托管服务商",
