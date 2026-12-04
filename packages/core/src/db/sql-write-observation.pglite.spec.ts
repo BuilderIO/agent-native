@@ -332,6 +332,107 @@ describe("a failed action over a real database", () => {
     return invocationEffect(action, outcome, { failed: { error } });
   }
 
+  it.each(["getDbExec", "Drizzle"] as const)(
+    "does not start a %s update after cancellation while a read result is delayed",
+    async (via) => {
+      const id = `cancelled-${via}`;
+      const exec = getDbExec();
+      await exec.execute({
+        sql: "INSERT INTO write_observation_probe (id, note) VALUES (?, ?)",
+        args: [id, "before"],
+      });
+
+      let releaseRead!: () => void;
+      const readReleased = new Promise<void>((resolve) => {
+        releaseRead = resolve;
+      });
+      let readCompleted!: () => void;
+      const readFinished = new Promise<void>((resolve) => {
+        readCompleted = resolve;
+      });
+      const executeOriginal = exec.execute.bind(exec);
+      const execute = vi.spyOn(exec, "execute").mockImplementation(async (statement) => {
+        const result = await executeOriginal(statement);
+        const statementSql =
+          typeof statement === "string"
+            ? statement
+            : "sql" in statement
+              ? statement.sql
+              : "";
+        if (statementSql.includes("SELECT note FROM write_observation_probe")) {
+          readCompleted();
+          await readReleased;
+        }
+        return result;
+      });
+      const controller = new AbortController();
+      const action = defineAction({
+        description: "Read before updating a probe row.",
+        schema: z.object({}),
+        run: async () => {
+          await exec.execute({
+            sql: "SELECT note FROM write_observation_probe WHERE id = ?",
+            args: [id],
+          });
+          if (via === "getDbExec") {
+            await exec.execute({
+              sql: "UPDATE write_observation_probe SET note = ? WHERE id = ?",
+              args: ["after", id],
+            });
+          } else {
+            await (await getDb())
+              .update(probe)
+              .set({ note: "after" })
+              .where(eq(probe.id, id));
+          }
+        },
+      });
+      const outcome: ActionExecutionOutcome = { refused: false };
+      const actionPromise = runActionWithExecutionOutcome(
+        action.run,
+        {},
+        { ...tool, signal: controller.signal },
+        outcome,
+        action,
+      );
+      void actionPromise.catch(() => {});
+
+      try {
+        await readFinished;
+        const interrupted = new Promise<never>((_resolve, reject) => {
+          controller.signal.addEventListener(
+            "abort",
+            () => reject(controller.signal.reason),
+            { once: true },
+          );
+        });
+        controller.abort();
+        await expect(Promise.race([actionPromise, interrupted])).rejects.toMatchObject({
+          name: "AbortError",
+        });
+        releaseRead();
+        const actionOutcome = await actionPromise.then(
+          () => "completed",
+          (error: unknown) =>
+            error instanceof Error ? error.name : "rejected",
+        );
+        const note = (
+          await exec.execute({
+            sql: "SELECT note FROM write_observation_probe WHERE id = ?",
+            args: [id],
+          })
+        ).rows[0]?.note;
+        expect({ actionOutcome, note }).toEqual({
+          actionOutcome: "AbortError",
+          note: "before",
+        });
+      } finally {
+        releaseRead();
+        execute.mockRestore();
+      }
+    },
+  );
+
   const createFile = (
     via: "drizzle" | "exec",
     id: string,
