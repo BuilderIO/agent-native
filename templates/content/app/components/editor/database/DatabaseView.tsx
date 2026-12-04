@@ -458,6 +458,7 @@ import {
   databaseRowOpenTargetAt,
   isDatabasePreviewPortalInteraction,
 } from "./row-open-target";
+import { useRowSizeGuess } from "./row-size-guess";
 import type { DatabaseRowView } from "./row-view-layout";
 import { scopedDatabaseRowTitleUpdateRequest } from "./scoped-row-write";
 import { databaseSortDirectionLabel } from "./sort-direction";
@@ -17209,6 +17210,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
   const inWidget = useIsMcpAppWidgetEmbed();
   const t = useT();
   const { engaged, rowProps } = useTableRowEngagement();
+  useRowSizeGuess(rowProps.ref);
   const columnWrap = (id: string, kind: DatabaseTableColumnKind) =>
     databaseColumnWraps(
       { wrapCells, columnWrapOverrides },
@@ -17222,6 +17224,10 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
       className={cn(
         "group grid border-t border-border/35 transition-colors [@media(any-hover:none)]:select-none [@media(any-hover:none)]:[-webkit-touch-callout:none] [&_input]:select-text",
         databaseTableRowDensityClass(rowDensity),
+        "[content-visibility:auto]",
+        rowDensity === "comfortable"
+          ? "[contain-intrinsic-height:auto_var(--database-row-size-guess,3rem)]"
+          : "[contain-intrinsic-height:auto_var(--database-row-size-guess,2rem)]",
         selected && "bg-muted",
         previewOpen &&
           "bg-[color-mix(in_srgb,var(--color-database-blue)_8%,hsl(var(--background)))] dark:bg-[color-mix(in_srgb,var(--color-database-blue)_16%,hsl(var(--background)))]",
@@ -17230,6 +17236,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
       )}
       data-database-row-id={item.id}
       data-database-row-preview-open={previewOpen ? "" : undefined}
+      sizedToColumns
       propertyIds={properties.map((property) => property.definition.id)}
       widths={Object.fromEntries(
         ["name", ...properties.map((property) => property.definition.id)].map(

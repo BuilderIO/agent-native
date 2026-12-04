@@ -182,4 +182,39 @@ describe("table column DOM projection", () => {
       host.remove();
     }
   });
+
+  it("gives a row sized to its columns their total width, and leaves other grids unsized", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    async function render(sizedToColumns: boolean) {
+      await act(async () =>
+        root.render(
+          <DatabaseTableGrid
+            className="grid"
+            sizedToColumns={sizedToColumns}
+            propertyIds={["text", "number"]}
+            widths={{ name: 220, text: 180, number: 96 }}
+            actionWidth={36}
+            nameCell="Name"
+            propertyCells={["Text", "Number"]}
+            actions={<button>Actions</button>}
+          />,
+        ),
+      );
+    }
+    try {
+      await render(true);
+      const row = host.firstElementChild as HTMLElement;
+      expect(row.style.width).toBe("588px");
+      expect(row.style.minWidth).toBe("100%");
+
+      await render(false);
+      expect(row.style.width).toBe("");
+      expect(row.style.minWidth).toBe("");
+    } finally {
+      await act(async () => root.unmount());
+      host.remove();
+    }
+  });
 });

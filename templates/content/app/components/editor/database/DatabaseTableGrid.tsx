@@ -38,6 +38,7 @@ export function DatabaseTableGrid({
   propertyCells,
   actions,
   actionWidth = 36,
+  sizedToColumns = false,
   ...props
 }: HTMLAttributes<HTMLElement> & {
   ref?: Ref<HTMLElement>;
@@ -52,6 +53,7 @@ export function DatabaseTableGrid({
   propertyCells: ReactNode[];
   actions?: ReactNode;
   actionWidth?: number;
+  sizedToColumns?: boolean;
 }) {
   const Cell = as === "button" ? "span" : "div";
   const order = databaseTableColumnIds(
@@ -73,6 +75,11 @@ export function DatabaseTableGrid({
     propertyIds.map((id, index) => [id, propertyCells[index]]),
   );
   let stickyLeft = gutterWidth;
+  const tracks = [
+    `${gutterWidth}px`,
+    ...order.map((id) => `${widths[id]}px`),
+    ...(actions ? [`${actionWidth}px`] : []),
+  ];
   return createElement(
     as,
     {
@@ -80,11 +87,13 @@ export function DatabaseTableGrid({
       className: cn("bg-background", className),
       style: {
         ...props.style,
-        gridTemplateColumns: [
-          `${gutterWidth}px`,
-          ...order.map((id) => `${widths[id]}px`),
-          ...(actions ? [`${actionWidth}px`] : []),
-        ].join(" "),
+        gridTemplateColumns: tracks.join(" "),
+        ...(sizedToColumns
+          ? {
+              width: `${tracks.reduce((sum, track) => sum + parseFloat(track), 0)}px`,
+              minWidth: "100%",
+            }
+          : {}),
       },
     },
     <Cell
