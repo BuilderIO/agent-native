@@ -3,7 +3,6 @@ import path from "node:path";
 
 import type { ViteUserConfig } from "vitest/config";
 
-import { generateActionRegistryForProject } from "./vite/action-types-plugin.js";
 import { boundedTaskSourcePlugin } from "./vite/bounded-task-plugin.js";
 
 const DEFAULT_MAX_WORKERS = "25%";
@@ -50,17 +49,18 @@ const WEBSTORAGE_OFF = "--no-experimental-webstorage";
 export function actionRegistryPlugin() {
   return {
     name: "agent-native-test-action-registry",
-    configResolved(config: { root: string }) {
-      if (fs.existsSync(path.join(config.root, "actions"))) {
-        generateActionRegistryForProject(config.root);
-      }
+    async configResolved(config: { root: string }) {
+      if (!fs.existsSync(path.join(config.root, "actions"))) return;
+      const { generateActionRegistryForProject } = (await import(
+        new URL("./vite/action-types-plugin.js", import.meta.url).href
+      )) as typeof import("./vite/action-types-plugin.js");
+      generateActionRegistryForProject(config.root);
     },
   };
 }
 
 const vitestBaseConfig: ViteUserConfig = {
-  // App tests import server modules that load `?bounded-task` sources and the
-  // generated action registry.
+  // App tests import server modules that load `?bounded-task` sources.
   plugins: [boundedTaskSourcePlugin(), actionRegistryPlugin()],
   test: {
     maxWorkers: resolveMaxWorkers(),
