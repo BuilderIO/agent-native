@@ -1380,7 +1380,7 @@ const BUILDER_BODY_HYDRATION_RUN_BUDGET_MS = 20 * 1000;
 const BUILDER_BODY_HYDRATION_POSTGRES_BULK_LIMIT = 200;
 const BUILDER_BODY_HYDRATION_MAX_BOUND_PARAMS_PER_ROW = 8;
 const BUILDER_BODY_HYDRATION_CODEC_VERSION =
-  "readable-native-images-authoritative-raw-baseline-v9";
+  "readable-native-images-authoritative-raw-baseline-v10";
 const BUILDER_CMS_REFRESH_INITIAL_PAGES = 1;
 const BUILDER_BODY_NOT_AVAILABLE_ERROR = "body not yet available from Builder";
 
@@ -2441,6 +2441,7 @@ export function builderBodyReadSourceValues(
     existing: rowValues,
     incomingFilledFromRow: true,
     builderValues,
+    builderRawEntry: entry.rawEntry,
   });
 }
 
@@ -2559,6 +2560,7 @@ async function processBuilderBodyHydrationJob(
     builderCmsBodyStillSavedOver(
       unpublishedChanges.changes,
       entryWithBody.sourceValues,
+      entryWithBody.rawEntry,
     );
   if (
     !isCodecMigration &&
@@ -7703,6 +7705,7 @@ export function sourceValuesForSeededSourceRow(args: {
       incoming: values,
       existing: existingSourceValues,
       builderValues: args.builderEntry.sourceValues,
+      builderRawEntry: args.builderEntry.rawEntry,
     });
   }
   if (existingSourceValues) return existingSourceValues;

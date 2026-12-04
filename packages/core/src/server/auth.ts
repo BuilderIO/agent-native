@@ -280,6 +280,8 @@ import {
   getOrigin,
   encodeOAuthState,
   decodeOAuthState,
+  desktopOAuthHandoffPage,
+  workspaceOAuthFlowCookieName,
   logOAuthStateDecodeFailure,
   createOAuthSession,
   oauthCallbackResponse,
@@ -3723,6 +3725,30 @@ function netlifyPreviewGoogleOAuthCallbackRelayResponse(
   });
 }
 
+export function desktopOAuthHandoffResponse(
+  event: H3Event,
+): Response | undefined {
+  const { rawPath, search } = getRequestPathAndSearch(event);
+  if (stripAppBasePath(rawPath) !== "/_agent-native/google/callback") {
+    return undefined;
+  }
+  const query = search.startsWith("?") ? search.slice(1) : search;
+  const state = decodeOAuthState(
+    new URLSearchParams(query).get("state") ?? undefined,
+    "",
+  );
+  if (
+    !state.ok ||
+    !state.handoffScheme ||
+    !state.flowId ||
+    !isWorkspaceGoogleOAuthProvider(state.provider) ||
+    getCookie(event, workspaceOAuthFlowCookieName(state.provider, state.flowId))
+  ) {
+    return undefined;
+  }
+  return desktopOAuthHandoffPage(state.handoffScheme, query);
+}
+
 function workspaceOAuthCallbackRelayResponse(
   event: H3Event,
 ): Response | undefined {
@@ -4448,6 +4474,8 @@ function createAuthGuardFn(
     const previewCallbackRelay =
       await netlifyPreviewGoogleOAuthCallbackRelayResponse(event);
     if (previewCallbackRelay) return previewCallbackRelay;
+    const desktopHandoff = desktopOAuthHandoffResponse(event);
+    if (desktopHandoff) return desktopHandoff;
     const callbackRelay = workspaceOAuthCallbackRelayResponse(event);
     if (callbackRelay) return callbackRelay;
 
@@ -5954,7 +5982,7 @@ function getCustomAuthRequiredHtml(): string {
 <head>
 <meta charset="UTF-8">
 ${documentBuildIdMetaTag()}
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Authentication required</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -6243,6 +6271,8 @@ async function mountBetterAuthRoutes(
         const previewCallbackRelay =
           await netlifyPreviewGoogleOAuthCallbackRelayResponse(event);
         if (previewCallbackRelay) return previewCallbackRelay;
+        const desktopHandoff = desktopOAuthHandoffResponse(event);
+        if (desktopHandoff) return desktopHandoff;
         const callbackRelay = workspaceOAuthCallbackRelayResponse(event);
         if (callbackRelay) return callbackRelay;
         let callbackFlowId: string | undefined;
@@ -6674,11 +6704,12 @@ async function mountBetterAuthRoutes(
           email: entry.email,
         });
       }
+      const expiresAt = Date.now() + sessionMaxAge * 1000;
       if (isElectronRequest(event)) {
         await writeDesktopSso({
           email: entry.email,
           token: entry.token,
-          expiresAt: Date.now() + sessionMaxAge * 1000,
+          expiresAt,
         });
       }
       setResponseHeader(event, "Referrer-Policy", "no-referrer");
@@ -6686,7 +6717,7 @@ async function mountBetterAuthRoutes(
         flowId,
         emailDomain: entry.email.split("@")[1] || "",
       });
-      return { token: entry.token, email: entry.email };
+      return { token: entry.token, email: entry.email, expiresAt };
     }),
   );
 

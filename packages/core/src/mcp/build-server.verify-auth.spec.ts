@@ -40,6 +40,13 @@ vi.mock("./credential-membership.js", () => ({
     checkCredentialEmailRetirementMock(...a),
 }));
 
+const getOAuthGrantStandingMock = vi.fn(async (_grant: unknown) => "active");
+vi.mock("./oauth-store.js", async (importActual) => ({
+  ...(await importActual<typeof import("./oauth-store.js")>()),
+  getOAuthGrantStanding: (grant: unknown) => getOAuthGrantStandingMock(grant),
+  recordOAuthClientActivity: async () => {},
+}));
+
 const isLoopbackRequestMock = vi.fn(
   (event: H3Event) => (event as { loopback?: boolean }).loopback === true,
 );
@@ -1874,6 +1881,57 @@ describe("verifyAuth — a credential for an address an email change retired", (
   });
   afterEach(() => {
     delete process.env.A2A_SECRET;
+  });
+
+  it("refuses an access token whose OAuth grant was revoked, however long its TTL", async () => {
+    const signed = () =>
+      signMcpOAuthAccessToken({
+        ownerEmail: "gone@example.com",
+        orgId: null,
+        orgDomain: null,
+        clientId: "client-123",
+        scope: "mcp:read",
+        resource,
+        issuer: "https://mail.agent-native.com",
+      });
+    const token = await signed();
+    getOAuthGrantStandingMock.mockResolvedValue("active");
+    expect(
+      (
+        await verifyAuth(`Bearer ${token}`, undefined, {
+          resourceUrl: resource,
+        })
+      ).authed,
+    ).toBe(true);
+
+    getOAuthGrantStandingMock.mockResolvedValue("revoked");
+    expect(
+      await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl: resource }),
+    ).toEqual({ authed: false, refusal: "revoked" });
+    expect(getOAuthGrantStandingMock).toHaveBeenLastCalledWith({
+      clientId: "client-123",
+      email: "gone@example.com",
+      orgId: null,
+      resource,
+    });
+    getOAuthGrantStandingMock.mockResolvedValue("active");
+  });
+
+  it("answers 503, not an auth challenge, when the grant check cannot run", async () => {
+    getOAuthGrantStandingMock.mockRejectedValue(new Error("db down"));
+    const token = await signMcpOAuthAccessToken({
+      ownerEmail: "a@example.com",
+      orgId: null,
+      orgDomain: null,
+      clientId: "client-123",
+      scope: "mcp:read",
+      resource,
+      issuer: "https://mail.agent-native.com",
+    });
+    expect(
+      await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl: resource }),
+    ).toEqual({ authed: false, unavailable: true });
+    getOAuthGrantStandingMock.mockResolvedValue("active");
   });
 
   it("refuses a Personal OAuth token signed before its address was renamed away", async () => {
