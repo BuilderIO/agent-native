@@ -4,6 +4,7 @@
  */
 export * from "./agent-chat/index.js";
 export * from "./desktop-local-code-change.js";
+export * from "./host-chat.js";
 export * from "./hooks/index.js";
 export * from "./navigation/index.js";
 export * from "./host/index.js";
