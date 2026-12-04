@@ -6,7 +6,11 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { shouldUseSourceFallback, supportsNodeVersion } from "./launcher.js";
+import {
+  CLI_FRESHNESS_PAIRS,
+  shouldUseSourceFallback,
+  supportsNodeVersion,
+} from "./launcher.js";
 
 if (!supportsNodeVersion(process.versions.node)) {
   console.error(
@@ -19,13 +23,10 @@ if (!supportsNodeVersion(process.versions.node)) {
 const binDir = dirname(fileURLToPath(import.meta.url));
 const distEntry = join(binDir, "../dist/cli/index.js");
 const sourceEntry = join(binDir, "../src/cli/index.ts");
-const freshnessChecks = [
-  [sourceEntry, distEntry],
-  [
-    join(binDir, "../src/cli/design-connect.ts"),
-    join(binDir, "../dist/cli/design-connect.js"),
-  ],
-];
+const freshnessChecks = CLI_FRESHNESS_PAIRS.map(([source, dist]) => [
+  join(binDir, "..", source),
+  join(binDir, "..", dist),
+]);
 
 const isSourceCheckout = existsSync(join(binDir, "../tsconfig.cli.json"));
 
