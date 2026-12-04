@@ -1400,6 +1400,16 @@ export default {
     },
     collaborators: "协作者",
     share: "分享",
+    code: {
+      menu: "查看代码",
+      title: "代码",
+      empty: "没有文件",
+      unavailable: "代理工作时无法查看代码。请在其完成后重试。",
+      loadError: "无法加载代码",
+      notViewable: "无法查看",
+      binary: "二进制文件",
+      select: "选择一个文件",
+    },
     build: {
       trigger: "构建",
       dismiss: "放弃更改",

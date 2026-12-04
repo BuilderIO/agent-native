@@ -1474,6 +1474,17 @@ export default {
     },
     collaborators: "Mitwirkende",
     share: "Teilen",
+    code: {
+      menu: "Code ansehen",
+      title: "Code",
+      empty: "Keine Dateien",
+      unavailable:
+        "Der Code ist nicht verfügbar, solange der Agent arbeitet. Versuche es erneut, wenn er fertig ist.",
+      loadError: "Der Code konnte nicht geladen werden",
+      notViewable: "Nicht anzeigbar",
+      binary: "Binärdatei",
+      select: "Wähle eine Datei aus",
+    },
     build: {
       trigger: "Build",
       dismiss: "Änderung verwerfen",

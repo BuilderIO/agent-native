@@ -1458,6 +1458,17 @@ export default {
     },
     collaborators: "共同編集者",
     share: "共有",
+    code: {
+      menu: "コードを表示",
+      title: "コード",
+      empty: "ファイルがありません",
+      unavailable:
+        "エージェントの作業中はコードを表示できません。完了後にもう一度お試しください。",
+      loadError: "コードを読み込めませんでした",
+      notViewable: "表示できません",
+      binary: "バイナリファイル",
+      select: "ファイルを選択",
+    },
     build: {
       trigger: "ビルド",
       dismiss: "変更を破棄",

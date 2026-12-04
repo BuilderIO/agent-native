@@ -1466,6 +1466,17 @@ export default {
     },
     collaborators: "Colaboradores",
     share: "Compartir",
+    code: {
+      menu: "Ver código",
+      title: "Código",
+      empty: "Sin archivos",
+      unavailable:
+        "El código no está disponible mientras el agente trabaja. Inténtalo de nuevo cuando termine.",
+      loadError: "No se pudo cargar el código",
+      notViewable: "No se puede ver",
+      binary: "Archivo binario",
+      select: "Selecciona un archivo",
+    },
     build: {
       trigger: "Build",
       dismiss: "Descartar cambio",

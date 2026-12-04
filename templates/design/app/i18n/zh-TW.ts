@@ -1612,6 +1612,16 @@ export default {
     },
     collaborators: "協作者",
     share: "分享",
+    code: {
+      menu: "檢視程式碼",
+      title: "程式碼",
+      empty: "沒有檔案",
+      unavailable: "代理工作時無法檢視程式碼。請在完成後重試。",
+      loadError: "無法載入程式碼",
+      notViewable: "無法檢視",
+      binary: "二進位檔案",
+      select: "選擇一個檔案",
+    },
     build: {
       trigger: "建置",
       dismiss: "捨棄變更",
