@@ -1012,9 +1012,6 @@ export async function handleWorkspaceProviderOAuthCallback(
             `Google did not grant the ${provider.label} access this app needs. Connect again and allow every permission Google lists.`,
           );
         }
-        // Google's consent screen lists each service with a checkbox, so a
-        // first-time user can continue with one unticked. Ask once more on the
-        // account just chosen instead of landing on "not connected".
         const accountEmail = identities[0]?.accountId;
         const retry = new URLSearchParams({
           appId: flow.appId,
