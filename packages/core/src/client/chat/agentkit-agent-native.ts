@@ -1414,8 +1414,10 @@ function reconcileDurableMessages(
     const writerRunIds = [...assistantIdsByRun].flatMap(([runId, ids]) =>
       ids.size === 1 && ids.has(message.id) ? [runId] : [],
     );
-    const finisherRunIds = writerRunIds.filter((runId) =>
-      completedAssistantIdsByRun.get(runId)?.has(message.id),
+    const finisherRunIds = writerRunIds.filter(
+      (runId) =>
+        completedAssistantIdsByRun.get(runId)?.has(message.id) &&
+        runs?.some((run) => run.id === runId && run.status === "completed"),
     );
     const pausedReplies = writerRunIds.flatMap((runId) => {
       const reply = durableByRun.get(runId);
@@ -1683,7 +1685,15 @@ function reconcileDurableMessages(
       return withRefusedTurnMetadata(reconciled, stored);
     }
     if (message.role !== "assistant") return message;
-    if (durableIdBeforeSnapshotId.has(message.id)) return message;
+    const pausedReplyId = durableIdBeforeSnapshotId.get(message.id);
+    const messageRunId = snapshotRunId(message);
+    if (
+      pausedReplyId &&
+      messageRunId &&
+      durableByRun.get(messageRunId)?.id === pausedReplyId
+    ) {
+      return message;
+    }
     const representedRootId = rootMessageIdsBySnapshotMessageId.get(message.id);
     const representedRoot = representedRootId
       ? durableById.get(representedRootId)

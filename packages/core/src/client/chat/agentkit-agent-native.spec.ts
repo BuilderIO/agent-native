@@ -5852,136 +5852,147 @@ describe("createAgentNativeAgentKitTransport", () => {
     },
   );
 
-  it("uses the completed durable answer when a failed retry also opened the reply", async () => {
-    const threadId = "thread-failed-retry-answer";
-    const runId = "run-failed-retry-answer";
-    const retryRunId = "run-failed-retry";
-    const finalAnswer = "The final answer.";
-    const staleAnswer = "An earlier version of the answer.";
-    const transport = createAgentNativeAgentKitTransport({
-      fetch: vi.fn(async (input: string | URL | Request) => {
-        const url = String(input);
-        if (url.includes(`/runs/active?threadId=${threadId}`)) {
-          return json({ active: false, status: "completed", runId });
-        }
-        if (url.includes("/runs/latest?")) {
-          return json({ runId, turnId: "turn-1", status: "completed" });
-        }
-        if (url.endsWith(`/threads/${threadId}`)) {
-          const assistantEvent = (
-            id: string,
-            eventRunId: string,
-            type: string,
-            sequence: number,
-          ) => ({
-            id: `${eventRunId}:${sequence}`,
-            type,
-            sequence,
-            threadId,
-            runId: eventRunId,
-            occurredAt: "2026-10-12T00:00:00.000Z",
-            message: {
-              id,
-              role: "assistant",
-              status: "complete",
-              parts: [{ type: "text", text: staleAnswer }],
-            },
-          });
-          return json({
-            id: threadId,
-            threadData: JSON.stringify({
-              messages: [
-                {
-                  message: {
-                    id: "server-user",
-                    role: "user",
-                    content: [{ type: "text", text: "Answer the question" }],
-                    metadata: {
-                      custom: {
-                        agentKitMessageId: "snapshot-user",
-                        submittedRunId: runId,
-                        submittedTurnId: "turn-1",
+  const failedRetryStaleAnswer = "An earlier version of the answer.";
+  it.each([
+    [
+      "opened the reply and moved on",
+      [
+        ["snapshot-assistant", "original", "message.created", 1],
+        ["snapshot-assistant", "original", "message.completed", 2],
+        ["snapshot-assistant", "retry", "message.created", 1],
+        ["message-retry", "retry", "message.created", 2],
+      ],
+      undefined,
+    ],
+    [
+      "ended the reply empty",
+      [["snapshot-assistant", "retry", "message.completed", 1]],
+      "snapshot-assistant",
+    ],
+  ] as const)(
+    "uses the completed durable answer when a failed retry %s",
+    async (_shape, eventSpecs, originalActiveMessageId) => {
+      const threadId = "thread-failed-retry-answer";
+      const runIds = {
+        original: "run-failed-retry-answer",
+        retry: "run-failed-retry",
+      };
+      const runId = runIds.original;
+      const finalAnswer = "The final answer.";
+      const events = eventSpecs.map(([id, run, type, sequence]) => ({
+        id: `${runIds[run]}:${sequence}`,
+        type,
+        sequence,
+        threadId,
+        runId: runIds[run],
+        occurredAt: "2026-10-12T00:00:00.000Z",
+        message: {
+          id,
+          role: "assistant",
+          ...(run === "retry" && type === "message.completed"
+            ? { status: "error", parts: [] }
+            : {
+                status: "complete",
+                parts: [{ type: "text", text: failedRetryStaleAnswer }],
+              }),
+        },
+      }));
+      const lastSequence = (run: keyof typeof runIds) =>
+        Math.max(
+          0,
+          ...eventSpecs.flatMap(([, eventRun, , sequence]) =>
+            eventRun === run ? [sequence] : [],
+          ),
+        );
+      const transport = createAgentNativeAgentKitTransport({
+        fetch: vi.fn(async (input: string | URL | Request) => {
+          const url = String(input);
+          if (url.includes(`/runs/active?threadId=${threadId}`)) {
+            return json({ active: false, status: "completed", runId });
+          }
+          if (url.includes("/runs/latest?")) {
+            return json({ runId, turnId: "turn-1", status: "completed" });
+          }
+          if (url.endsWith(`/threads/${threadId}`)) {
+            return json({
+              id: threadId,
+              threadData: JSON.stringify({
+                messages: [
+                  {
+                    message: {
+                      id: "server-user",
+                      role: "user",
+                      content: [{ type: "text", text: "Answer the question" }],
+                      metadata: {
+                        custom: {
+                          agentKitMessageId: "snapshot-user",
+                          submittedRunId: runId,
+                          submittedTurnId: "turn-1",
+                        },
                       },
                     },
                   },
+                  {
+                    message: {
+                      id: "server-assistant",
+                      role: "assistant",
+                      status: { type: "complete" },
+                      content: [{ type: "text", text: finalAnswer }],
+                      metadata: { runId, custom: { turnId: "turn-1" } },
+                    },
+                  },
+                ],
+                agentKit: {
+                  messages: [
+                    {
+                      id: "snapshot-user",
+                      role: "user",
+                      parts: [{ type: "text", text: "Answer the question" }],
+                    },
+                    {
+                      id: "snapshot-assistant",
+                      role: "assistant",
+                      status: "complete",
+                      parts: [{ type: "text", text: failedRetryStaleAnswer }],
+                      metadata: { runId },
+                    },
+                  ],
+                  events,
+                  runs: [
+                    {
+                      id: runId,
+                      threadId,
+                      status: "completed",
+                      ...(originalActiveMessageId
+                        ? { activeMessageId: originalActiveMessageId }
+                        : {}),
+                      lastSequence: lastSequence("original"),
+                    },
+                    {
+                      id: runIds.retry,
+                      threadId,
+                      status: "failed",
+                      lastSequence: lastSequence("retry"),
+                    },
+                  ],
                 },
-                {
-                  message: {
-                    id: "server-assistant",
-                    role: "assistant",
-                    status: { type: "complete" },
-                    content: [{ type: "text", text: finalAnswer }],
-                    metadata: { runId, custom: { turnId: "turn-1" } },
-                  },
-                },
-              ],
-              agentKit: {
-                messages: [
-                  {
-                    id: "snapshot-user",
-                    role: "user",
-                    parts: [{ type: "text", text: "Answer the question" }],
-                  },
-                  {
-                    id: "snapshot-assistant",
-                    role: "assistant",
-                    status: "complete",
-                    parts: [{ type: "text", text: staleAnswer }],
-                    metadata: { runId },
-                  },
-                ],
-                events: [
-                  assistantEvent(
-                    "snapshot-assistant",
-                    runId,
-                    "message.created",
-                    1,
-                  ),
-                  assistantEvent(
-                    "snapshot-assistant",
-                    runId,
-                    "message.completed",
-                    2,
-                  ),
-                  assistantEvent(
-                    "snapshot-assistant",
-                    retryRunId,
-                    "message.created",
-                    1,
-                  ),
-                  assistantEvent(
-                    "message-retry",
-                    retryRunId,
-                    "message.created",
-                    2,
-                  ),
-                ],
-                runs: [
-                  { id: runId, threadId, status: "completed", lastSequence: 2 },
-                  {
-                    id: retryRunId,
-                    threadId,
-                    status: "failed",
-                    lastSequence: 2,
-                  },
-                ],
-              },
-            }),
-          });
-        }
-        return json({ error: "Not found" }, 404);
-      }) as typeof fetch,
-    });
+              }),
+            });
+          }
+          return json({ error: "Not found" }, 404);
+        }) as typeof fetch,
+      });
 
-    const snapshot = await transport.getThreadSnapshot?.({ threadId });
-    expect(
-      snapshot?.messages
-        .filter((message) => message.role === "assistant")
-        .flatMap((message) => message.parts)
-        .flatMap((part) => (part.type === "text" ? [part.text] : [])),
-    ).toEqual([finalAnswer]);
-    await transport.dispose();
-  });
+      const snapshot = await transport.getThreadSnapshot?.({ threadId });
+      expect(
+        snapshot?.messages
+          .filter((message) => message.role === "assistant")
+          .flatMap((message) => message.parts)
+          .flatMap((part) => (part.type === "text" ? [part.text] : [])),
+      ).toEqual([finalAnswer]);
+      await transport.dispose();
+    },
+  );
 
   const streamedDraft = "Here are the main answers so you can pick.";
   it.each([
