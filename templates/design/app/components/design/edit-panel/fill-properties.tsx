@@ -404,10 +404,14 @@ export function FillProperties({
         styles.fill ||
         ""
       : styles.backgroundColor || "";
-  const authoredFillValue = isVectorFillElement
+  const inlineFillValue = isVectorFillElement
     ? (element.inlineStyles?.["--an-vector-fill-gradient"] ??
       element.inlineStyles?.[fillProperty])
     : element.inlineStyles?.[fillProperty];
+  const authoredFillValue =
+    inlineFillValue !== undefined && isMixedValue(inlineFillValue)
+      ? undefined
+      : inlineFillValue;
   const storedPaint = readGradientFillOpacity([
     { color: authoredFillValue ?? renderedFillValue },
   ]);
