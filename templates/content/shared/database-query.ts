@@ -763,9 +763,10 @@ export function applyContentDatabaseTableQuery(
   query: ContentDatabaseTableQuery,
   options: {
     /** The caller's time zone; defaults to this machine's. */
-    timeZone?: string;
+    timeZone?: string | undefined;
     /** The day relative date filters count from; defaults to today in `timeZone`. */
     today?: string;
+    viewerEmail?: string | null | undefined;
   } = {},
 ) {
   const search = query.search.trim().toLowerCase();
@@ -803,7 +804,14 @@ export function applyContentDatabaseTableQuery(
     ? searched.filter((item) =>
         reduceContentDatabaseFilterTree(
           filterTree,
-          (filter) => itemMatchesFilter(item, properties, filter, dateMatches),
+          (filter) =>
+            itemMatchesFilter(
+              item,
+              properties,
+              filter,
+              dateMatches,
+              options.viewerEmail,
+            ),
           combineMatches,
         ),
       )
@@ -1054,6 +1062,7 @@ function itemMatchesFilter(
     current: string,
     filter: ContentDatabaseDateComparisonFilter,
   ) => boolean,
+  viewerEmail: string | null | undefined,
 ) {
   const value = itemFilterValue(item, properties, filter.key);
   const property = itemFilterProperty(item, properties, filter.key);
@@ -1085,9 +1094,12 @@ function itemMatchesFilter(
     properties,
     filter.key,
   ).map((candidate) => candidate.trim().toLowerCase());
-  const selectedValues = selectedFilterValues(filter.value).map((candidate) =>
-    candidate.trim().toLowerCase(),
-  );
+  const selectedValues =
+    property?.definition.type === "person"
+      ? contentDatabasePersonFilterValues(filter.value, viewerEmail)
+      : selectedFilterValues(filter.value).map((candidate) =>
+          candidate.trim().toLowerCase(),
+        );
   const normalizedValue = value.trim().toLowerCase();
   const normalizedFilter = selectedValues[0] ?? "";
   const usesDiscreteValues =
@@ -1185,6 +1197,28 @@ function compareDateToBound(
     contentDatabaseFilterInstant(current, timeZone) -
       new Date(bound.instant).getTime(),
   );
+}
+
+export const CONTENT_DATABASE_FILTER_ME = "@me";
+
+export function contentDatabaseFilterValueIsMe(value: string) {
+  return value.trim().toLowerCase() === CONTENT_DATABASE_FILTER_ME;
+}
+
+export function contentDatabasePersonFilterValues(
+  value: string,
+  viewerEmail: string | null | undefined,
+) {
+  const viewer = viewerEmail?.trim().toLowerCase() ?? "";
+  const people = new Set<string>();
+  for (const selected of selectedFilterValues(value)) {
+    if (contentDatabaseFilterValueIsMe(selected)) {
+      if (viewer) people.add(viewer);
+      continue;
+    }
+    people.add(selected.trim().toLowerCase());
+  }
+  return [...people];
 }
 
 export function selectedFilterValues(value: string) {

@@ -7,6 +7,7 @@ import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
 import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
+import { contentRulesMessagesByLocale } from "./content-rules-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
 import {
   discussionMessages,
@@ -22,6 +23,21 @@ import { trashMessagesByLocale } from "./trash-messages";
 import { trashRetentionMessagesByLocale } from "./trash-retention-messages";
 
 const databaseMessages = {
+  subItems: "Sub-items",
+  subItemsParentColumnName: "Parent",
+  addSubItem: "Add sub-item",
+  newSubItemTitle: "New sub-item title",
+  openSubItemsOf: "Show sub-items of {{title}}",
+  closeSubItemsOf: "Hide sub-items of {{title}}",
+  subItemsContextRow: "Shown because a sub-item matches",
+  failedToAddSubItem: "Couldn’t add the sub-item",
+  subItemAddedAtTopLevel: "The row was added, but not as a sub-item",
+  subItemLoop:
+    "A row can't be nested under itself or under one of its own sub-items.",
+  subItemOneParent: "A row can have only one parent.",
+  failedToTurnOnSubItems: "Couldn’t turn on sub-items",
+  searchForAParent: "Search for a parent",
+  removeParent: "Remove parent",
   githubLinkTitle: "Link a GitHub folder",
   githubNewCollectionTitle: "New collection from a GitHub folder",
   githubLinkDescription:
@@ -1540,6 +1556,13 @@ const localFilesMessages = {
   lastSync: "Last sync",
   localFolders: "Folders",
   mainFolder: "Main folder",
+  localWorkingCopies: "Local working copies",
+  workingCopyAdded: "Added {{time}}",
+  workingCopyUnavailable: "Working copy no longer available",
+  workingCopyMediaUnavailable:
+    "Images and media can't be added to a working copy page.",
+  workingCopyLocalMediaHidden: "Local media isn't shown in a working copy.",
+  workingCopyBlockHidden: "This block isn't shown in a working copy.",
   metaTitle: "Local files - Content",
   noFoldersLinked: "No folders linked",
   previewReady: "Preview ready",
@@ -1680,6 +1703,12 @@ const enUS = {
     labCreativeContext: "Creative Context",
     labCreativeContextDescription:
       "Connect and reuse governed reference context in Content.",
+    labRules: "Rules",
+    labRulesDescription:
+      "Set a collection column automatically when a row is added or another column changes.",
+    labSubItems: "Sub-items",
+    labSubItemsDescription:
+      "Nest a collection’s rows under a parent row in Table and List views, and list each row’s sub-items on its page.",
     labSlashAdvancedCode: "Advanced code blocks",
     labSlashAdvancedCodeDescription:
       "Add structured code and code-tabs blocks to the slash menu.",
@@ -2463,6 +2492,7 @@ const enUS = {
     pinned: "Pinned",
     recent: "Recent",
     customizeSidebar: "Customize sidebar",
+    sections: "Sidebar sections",
     noRecentVisits: "No recent visits",
     noPinnedItems: "No pinned items",
     showMore: "Show more",
@@ -2654,6 +2684,7 @@ const enUS = {
   formShare: formShareMessagesByLocale["en-US"],
   formInline: formInlineMessagesByLocale["en-US"],
   pageChecks: pageCheckMessagesByLocale["en-US"],
+  contentRules: contentRulesMessagesByLocale["en-US"],
   backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
@@ -2729,6 +2760,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     formShare: enUS.formShare,
     formInline: enUS.formInline,
     pageChecks: enUS.pageChecks,
+    contentRules: enUS.contentRules,
     backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
@@ -3262,6 +3294,7 @@ function mergeMessagesForLocale(
     formShare: formShareMessagesByLocale[locale],
     formInline: formInlineMessagesByLocale[locale],
     pageChecks: pageCheckMessagesByLocale[locale],
+    contentRules: contentRulesMessagesByLocale[locale],
     backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],

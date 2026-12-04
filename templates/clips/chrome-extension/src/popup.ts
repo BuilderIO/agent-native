@@ -14,13 +14,11 @@ import { captureExtensionError, initExtensionSentry } from "./sentry";
 initExtensionSentry("popup");
 
 type CaptureSurface = "browser" | "window" | "monitor" | "camera";
-type CaptureQuality = "normal" | "motion";
 type RecordingModeChoice = "screen-camera" | "screen" | "camera";
 
 type ExtensionSettings = {
   clipsBaseUrl: string;
   captureSurface: CaptureSurface;
-  captureQuality: CaptureQuality;
   includeCamera: boolean;
   includeMicrophone: boolean;
   includeDeveloperLogs: boolean;
@@ -75,6 +73,7 @@ type PopupStatusResponse = {
   arming?: boolean;
   error?: string;
   agentArmed?: boolean;
+  agentArmError?: string | null;
 };
 
 type AuthStatus = "checking" | "signed-in" | "signed-out" | "unavailable";
@@ -114,27 +113,35 @@ export function recordingControlVisibility(
   };
 }
 
-export function agentCaptureControlVisibility(
-  authStatus: AuthStatus,
+export function agentCaptureLine(
   agentArmed: boolean,
   recordingActive: boolean,
-): { armHidden: boolean; disarmHidden: boolean } {
-  return {
-    armHidden: agentArmed || recordingActive || authStatus !== "signed-in",
-    disarmHidden: !agentArmed,
-  };
-}
-
-export function normalizeCaptureQuality(value: unknown): CaptureQuality {
-  return value === "motion" ? "motion" : "normal";
-}
-
-export function captureQualityControlDisabled(
-  agentArmed: boolean,
-  recordingActive: boolean,
-  arming: boolean,
-): boolean {
-  return agentArmed || recordingActive || arming;
+  armError: string | null,
+): {
+  hidden: boolean;
+  message: string;
+  isError: boolean;
+  disarmHidden: boolean;
+} {
+  if (agentArmed) {
+    return {
+      hidden: false,
+      message: recordingActive
+        ? "Agent capture is recording."
+        : "Armed for one agent capture.",
+      isError: false,
+      disarmHidden: false,
+    };
+  }
+  if (armError) {
+    return {
+      hidden: false,
+      message: armError,
+      isError: true,
+      disarmHidden: true,
+    };
+  }
+  return { hidden: true, message: "", isError: false, disarmHidden: true };
 }
 
 export function popupStartAuthDecision(
@@ -164,7 +171,6 @@ type FeedbackFormSchema = {
 const DEFAULT_SETTINGS: ExtensionSettings = {
   clipsBaseUrl: "https://clips.agent-native.com",
   captureSurface: "browser",
-  captureQuality: "normal",
   includeCamera: true,
   includeMicrophone: true,
   includeDeveloperLogs: true,
@@ -176,11 +182,6 @@ const SOURCE_LABELS: Record<Exclude<CaptureSurface, "camera">, string> = {
   browser: "Browser tab",
   window: "Window",
   monitor: "Full screen",
-};
-
-const QUALITY_LABELS: Record<CaptureQuality, string> = {
-  normal: "Normal · 24 fps",
-  motion: "Motion · 60 fps",
 };
 
 const FEEDBACK_URL =
@@ -358,7 +359,6 @@ function readSettings(): Promise<ExtensionSettings> {
             ? value.clipsBaseUrl.trim()
             : DEFAULT_SETTINGS.clipsBaseUrl,
         captureSurface: normalizeSurface(value.captureSurface),
-        captureQuality: normalizeCaptureQuality(value.captureQuality),
         includeCamera:
           typeof value.includeCamera === "boolean"
             ? value.includeCamera
@@ -715,22 +715,6 @@ function renderSource(settings: ExtensionSettings): void {
   }
 }
 
-function renderQuality(settings: ExtensionSettings): void {
-  byId<HTMLSpanElement>("quality-label").textContent =
-    QUALITY_LABELS[settings.captureQuality];
-  for (const button of document.querySelectorAll<HTMLButtonElement>(
-    ".row-menu-item[data-quality]",
-  )) {
-    const selected =
-      normalizeCaptureQuality(button.dataset.quality) ===
-      settings.captureQuality;
-    button.classList.toggle("selected", selected);
-    button.setAttribute("aria-checked", selected ? "true" : "false");
-    const check = button.querySelector<HTMLSpanElement>(".row-menu-check");
-    if (check) check.textContent = selected ? "✓" : "";
-  }
-}
-
 let inputDevices: InputDevices = {
   cameras: [],
   microphones: [],
@@ -847,7 +831,6 @@ function renderDevicePickers(settings: ExtensionSettings): void {
 function render(settings: ExtensionSettings): void {
   renderMode(settings);
   renderSource(settings);
-  renderQuality(settings);
   renderDevicePickers(settings);
   const includeCamera = byId<HTMLButtonElement>("include-camera");
   const includeMicrophone = byId<HTMLButtonElement>("include-microphone");
@@ -961,8 +944,6 @@ async function init(): Promise<void> {
   }
   const sourceButton = byId<HTMLButtonElement>("source-button");
   const sourceMenu = byId<HTMLDivElement>("source-menu");
-  const qualityButton = byId<HTMLButtonElement>("quality-button");
-  const qualityMenu = byId<HTMLDivElement>("quality-menu");
   const cameraDeviceButton = byId<HTMLButtonElement>("camera-device-button");
   const cameraDeviceMenu = byId<HTMLDivElement>("camera-device-menu");
   const microphoneDeviceButton = byId<HTMLButtonElement>(
@@ -972,7 +953,8 @@ async function init(): Promise<void> {
   const includeCamera = byId<HTMLButtonElement>("include-camera");
   const includeMicrophone = byId<HTMLButtonElement>("include-microphone");
   const start = byId<HTMLButtonElement>("start");
-  const agentArm = byId<HTMLButtonElement>("agent-arm");
+  const agentCapture = byId<HTMLParagraphElement>("agent-capture");
+  const agentCaptureMessage = byId<HTMLSpanElement>("agent-capture-message");
   const agentDisarm = byId<HTMLButtonElement>("agent-disarm");
   const stop = byId<HTMLButtonElement>("stop");
   const discard = byId<HTMLButtonElement>("discard");
@@ -1086,7 +1068,6 @@ async function init(): Promise<void> {
   const closeDeviceMenus = (): void => {
     cameraDeviceMenu.hidden = true;
     microphoneDeviceMenu.hidden = true;
-    qualityMenu.hidden = true;
   };
 
   const activeTab = await queryActiveTab();
@@ -1101,21 +1082,19 @@ async function init(): Promise<void> {
     });
   }
   let agentArmed = false;
+  let agentArmError: string | null = null;
   const renderAgentCapture = (): void => {
-    const visibility = agentCaptureControlVisibility(
-      authStatus,
+    const line = agentCaptureLine(
       agentArmed,
       Boolean(activeRecording),
+      agentArmError,
     );
-    agentArm.hidden = visibility.armHidden;
-    agentDisarm.hidden = visibility.disarmHidden;
+    agentCapture.hidden = line.hidden;
+    agentCapture.dataset.kind = line.isError ? "error" : "info";
+    agentCapture.setAttribute("role", line.isError ? "alert" : "status");
+    agentCaptureMessage.textContent = line.message;
+    agentDisarm.hidden = line.disarmHidden;
     if (agentArmed) start.disabled = true;
-    qualityButton.disabled = captureQualityControlDisabled(
-      agentArmed,
-      Boolean(activeRecording),
-      arming,
-    );
-    if (qualityButton.disabled) qualityMenu.hidden = true;
   };
   const refreshActiveRecording = async (): Promise<void> => {
     const status =
@@ -1123,6 +1102,8 @@ async function init(): Promise<void> {
     activeRecording = status.activeRecording ?? null;
     arming = Boolean(status.arming);
     agentArmed = status.agentArmed === true;
+    if (status.agentArmError) agentArmError = status.agentArmError;
+    if (agentArmed) agentArmError = null;
     renderActiveRecording(activeRecording, arming, authStatus);
     renderAgentCapture();
   };
@@ -1150,24 +1131,6 @@ async function init(): Promise<void> {
     sourceMenu.hidden = !sourceMenu.hidden;
   });
 
-  qualityButton.addEventListener("click", () => {
-    const opening = qualityMenu.hidden;
-    closeDeviceMenus();
-    sourceMenu.hidden = true;
-    qualityMenu.hidden = !opening;
-  });
-
-  for (const button of document.querySelectorAll<HTMLButtonElement>(
-    ".row-menu-item[data-quality]",
-  )) {
-    button.addEventListener("click", () => {
-      settings.captureQuality = normalizeCaptureQuality(button.dataset.quality);
-      qualityMenu.hidden = true;
-      render(settings);
-      void saveSettings(settings);
-    });
-  }
-
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     ".row-menu-item[data-surface]",
   )) {
@@ -1182,7 +1145,6 @@ async function init(): Promise<void> {
 
   cameraDeviceButton.addEventListener("click", () => {
     sourceMenu.hidden = true;
-    qualityMenu.hidden = true;
     microphoneDeviceMenu.hidden = true;
     cameraDeviceMenu.hidden = !cameraDeviceMenu.hidden;
   });
@@ -1200,7 +1162,6 @@ async function init(): Promise<void> {
 
   microphoneDeviceButton.addEventListener("click", () => {
     sourceMenu.hidden = true;
-    qualityMenu.hidden = true;
     cameraDeviceMenu.hidden = true;
     microphoneDeviceMenu.hidden = !microphoneDeviceMenu.hidden;
   });
@@ -1225,13 +1186,6 @@ async function init(): Promise<void> {
       !sourceButton.contains(target)
     ) {
       sourceMenu.hidden = true;
-    }
-    if (
-      !qualityMenu.hidden &&
-      !qualityMenu.contains(target) &&
-      !qualityButton.contains(target)
-    ) {
-      qualityMenu.hidden = true;
     }
     if (
       !cameraDeviceMenu.hidden &&
@@ -1408,22 +1362,6 @@ async function init(): Promise<void> {
     if (authStatus !== "signed-in" && !arming) void refreshAuth();
   });
 
-  const armAgentCapture = async (): Promise<void> => {
-    agentArm.disabled = true;
-    const result = await sendRuntimeMessage<{ ok?: boolean; hostId?: string }>({
-      type: "CLIPS_AGENT_ARM",
-      settings,
-    });
-    agentArm.disabled = false;
-    agentArmed = result.ok === true;
-    renderAgentCapture();
-    setStatus(
-      result.ok
-        ? "Surface armed for one agent capture. Disarm to release it."
-        : result.error || "Could not arm capture.",
-      result.ok ? undefined : "error",
-    );
-  };
   const disarmAgentCapture = async (): Promise<void> => {
     agentDisarm.disabled = true;
     const result = await sendRuntimeMessage<{ ok?: boolean }>({
@@ -1442,9 +1380,6 @@ async function init(): Promise<void> {
       result.ok ? undefined : "error",
     );
   };
-  agentArm.addEventListener("click", () => {
-    void armAgentCapture();
-  });
   agentDisarm.addEventListener("click", () => {
     void disarmAgentCapture();
   });

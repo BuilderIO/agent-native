@@ -21,6 +21,7 @@ import {
   DOCUMENT_PROPERTY_VISIBILITIES,
   defaultPropertyOptions,
   isBlocksPropertyType,
+  isSubItemsParentProperty,
   parsePropertyOptions,
   serializePropertyOptions,
   normalizePropertyVisibility,
@@ -139,6 +140,12 @@ const createDefinitionSchema = z.discriminatedUnion("type", [
         .min(1)
         .describe(
           "Exact ID of the collection this relation links to, in the same Content space (may be this collection)",
+        ),
+      parent: z
+        .boolean()
+        .optional()
+        .describe(
+          "true makes this the collection's Parent column for sub-items (needs the Sub-items Lab): relatedDatabaseId must be this collection, each row gets at most one parent, and a link that would nest a row under itself or one of its own sub-items is refused. A collection has at most one Parent column; turn nesting on for a view with update-content-database-view patch.nestSubItems.",
         ),
     })
     .strict(),
@@ -640,6 +647,36 @@ export async function lockRowsAndAssertAgentsMayEditTabs(
   );
 }
 
+function assertSubItemsParentAllowed(
+  context: {
+    database: { id: string };
+    definitions: ReadonlyArray<{ type: string; optionsJson: string | null }>;
+  },
+  relatedDatabaseId: string,
+) {
+  if (relatedDatabaseId !== context.database.id) {
+    setupError(
+      "UNSUPPORTED_SCHEMA_CHANGE",
+      "A Parent column links rows of its own collection: relatedDatabaseId must be this collection.",
+      400,
+    );
+  }
+  if (
+    context.definitions.some((definition) =>
+      isSubItemsParentProperty({
+        type: definition.type,
+        options: parsePropertyOptions(definition.optionsJson),
+      }),
+    )
+  ) {
+    setupError(
+      "UNSUPPORTED_SCHEMA_CHANGE",
+      "This collection already has a Parent column.",
+      400,
+    );
+  }
+}
+
 export async function runConfigureDocumentProperty(
   input: ConfigureDocumentPropertyAgentInput,
   provenance: CallProvenance | undefined,
@@ -689,6 +726,9 @@ export async function runConfigureDocumentProperty(
             context.database.id,
             provenance,
           );
+        if (definition.type === "relation" && definition.parent === true) {
+          assertSubItemsParentAllowed(context, definition.relatedDatabaseId);
+        }
         const options: DocumentPropertyOptions =
           definition.type === "relation"
             ? {
@@ -699,6 +739,7 @@ export async function runConfigureDocumentProperty(
                       targetDatabaseId: definition.relatedDatabaseId,
                     })
                   ).id,
+                  ...(definition.parent === true ? { parent: true } : {}),
                 },
               }
             : definition.type === "blocks"

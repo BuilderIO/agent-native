@@ -322,8 +322,11 @@ the recorder recreates it on every start.
 
 ## Agent capture
 
-An agent can record only through a host a person armed in Clips Desktop or the
-Chrome extension: `get-capture-capabilities`, `start-capture`, `mark-capture`,
+An agent can record only through a host a person armed in Clips Desktop
+(Settings → Recording → Agent capture; the recorder shows a status line while
+it's armed) or the Chrome extension's toolbar icon (right-click → Arm agent
+capture, or Arm agent capture for Motion (60 fps); the popup shows a status line
+while it's armed): `get-capture-capabilities`, `start-capture`, `mark-capture`,
 `get-capture-session` and `stop-capture`. Arming does not start a recording,
 queued, starting or beginning is not READY, and an agent stops only its own
 session. The recorder begins only after the server's begin gate (`starting` to
@@ -336,10 +339,12 @@ the take as `cancelled` with no Clip, and a stop after READY keeps it.
   `region_capture_unsupported`), and the native recorder refuses a window or
   region request that carries an agent duration bound.
 - Motion (60 fps) takes record without the Rich recordings tracks. The lab
-  setting stays on for the next Normal take, the desktop shows a note while
-  Motion is selected, the native recorder refuses a request that asks for
-  both, and the Chrome extension records a Motion take without its page
-  track.
+  setting stays on for the next Normal take, the native recorder refuses a
+  request that asks for both, and the Chrome extension records a Motion take
+  without its page track. Neither recorder offers a person a Normal or Motion
+  choice: a person's recordings are Normal. A desktop agent take records at the
+  `captureMode` it asked for; an extension agent take records at the quality of
+  the menu item the person armed with, so ask for Motion before they arm.
 - Every agent-capture reply has a plain `message` with the state and the next
   step. One arm covers one take; after any take ends, the person arms again.
 - During an agent take the Chrome extension keeps its recording toolbar off
@@ -350,14 +355,14 @@ the take as `cancelled` with no Clip, and a stop after READY keeps it.
 
 ## Error recovery
 
-| Failure                        | Handling                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------- |
-| Permission denied              | Mark the recording row `status: "failed"`, `failureReason: "permission"`.             |
-| Transient chunk upload failure | Pause delivery; replay the in-memory source only while the current tab remains open.  |
+| Failure                                             | Handling                                                                                                                                                                                                                                                                                                                  |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Permission denied                                   | Mark the recording row `status: "failed"`, `failureReason: "permission"`.                                                                                                                                                                                                                                                 |
+| Transient chunk upload failure                      | Pause delivery; replay the in-memory source only while the current tab remains open.                                                                                                                                                                                                                                      |
 | Gateway 500/502/503/504 at upload start or finalize | The Builder gateway calls retry with bounded backoff (3 attempts at start, 4 at finalize; never after finalize's own timeout), then fail as `BuilderGatewayError`; the `recording_failed` event carries `gateway_step`, `gateway_attempts` and `gateway_trace_id`, which finds the request in the upload function's logs. |
-| `IndexedDB` write failure      | Continue capture and upload; the local backup is unavailable for that specific chunk. |
-| `MediaRecorder` error event    | Stop, finalize what we have, set `failureReason`; let the user retry.                 |
-| User closes tab mid-recording  | No background resend or closed-tab recovery is promised.                              |
+| `IndexedDB` write failure                           | Continue capture and upload; the local backup is unavailable for that specific chunk.                                                                                                                                                                                                                                     |
+| `MediaRecorder` error event                         | Stop, finalize what we have, set `failureReason`; let the user retry.                                                                                                                                                                                                                                                     |
+| User closes tab mid-recording                       | No background resend or closed-tab recovery is promised.                                                                                                                                                                                                                                                                  |
 
 Failure events carry facts, not a verdict: `recorder_stage` (the recorder's state when it aborted; `pickingSources` covers the countdown) and `status_at_timeout` (on `upload_timed_out`). Classify user dropoff vs. technical failure from those in analytics, so a changed rule reclassifies history.
 

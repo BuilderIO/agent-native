@@ -95,6 +95,7 @@ function StrokeLayerControl({
   width,
   styleValue,
   outlineOffset,
+  otherStrokeExists,
   onStyleChange,
   onStylesChange,
   onRemove,
@@ -109,6 +110,7 @@ function StrokeLayerControl({
   width: string;
   styleValue: string;
   outlineOffset?: string;
+  otherStrokeExists: boolean;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
   onRemove: () => void;
@@ -271,6 +273,10 @@ function StrokeLayerControl({
                     key={option.value}
                     value={option.value}
                     className="!text-[11px]"
+                    disabled={
+                      otherStrokeExists &&
+                      (option.value === "inside") !== (kind === "border")
+                    }
                   >
                     {option.label}
                   </SelectItem>
@@ -524,6 +530,7 @@ export function StrokeProperties({
           ) : borderExists ? (
             <StrokeLayerControl
               kind="border"
+              otherStrokeExists={outlineExists}
               visible={borderVisible || cssBorderGradientVisible}
               color={
                 inlineStyles["--an-css-border-solid-color"] ||
@@ -553,6 +560,7 @@ export function StrokeProperties({
           {outlineExists ? (
             <StrokeLayerControl
               kind="outline"
+              otherStrokeExists={borderExists}
               visible={outlineVisible}
               color={
                 styles.outlineColor ||

@@ -31,6 +31,7 @@ export default defineAction({
       height: 680,
     }),
   },
+  mcpTool: false,
   run: async (args) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

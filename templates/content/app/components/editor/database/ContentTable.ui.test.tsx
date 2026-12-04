@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, useState } from "react";
+import { act, memo, useContext, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -13,7 +13,7 @@ import {
 (
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
-import { DatabaseTableGrid } from "./DatabaseTableGrid";
+import { DatabaseTableGrid, DatabaseTableLayout } from "./DatabaseTableGrid";
 
 describe("shared Content table composition", () => {
   let host: HTMLDivElement;
@@ -68,6 +68,30 @@ describe("shared Content table composition", () => {
     expect(
       host.querySelector('[data-table-column="name"]')?.className,
     ).toContain("sticky");
+  });
+
+  it("keeps drawn rows still when more rows load", async () => {
+    let rowDraws = 0;
+    const DrawnRow = memo(function DrawnRow() {
+      useContext(DatabaseTableLayout);
+      rowDraws += 1;
+      return <div>Row</div>;
+    });
+    const surface = (rows: { id: string }[]) => (
+      <ContentTableSurface
+        columnOrder={["name"]}
+        frozenThroughColumnId="name"
+        viewportWidth={500}
+        rows={rows}
+        columns={[{ id: "name", width: 240 }]}
+        columnWidths={{ name: 240 }}
+        getRowId={(row) => row.id}
+        renderBody={() => <DrawnRow />}
+      />
+    );
+    await act(async () => root.render(surface([{ id: "one" }])));
+    await act(async () => root.render(surface([{ id: "one" }, { id: "two" }])));
+    expect(rowDraws).toBe(1);
   });
 
   it("shares search open, focus, typing, clear, and Escape behavior", async () => {

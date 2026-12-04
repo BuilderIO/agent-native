@@ -359,9 +359,10 @@ match the page's current text exactly once. Content builds the tracked change
 and anchor server-side; the page stays unchanged until a reviewer accepts.
 The action separates disjoint punctuation and word changes into independent
 review edits. Its result gives the first `suggestionId`, all `suggestionIds`,
-and a `proposalId`. To add another
-find/replace call to that proposal, pass its `proposalId`, the same `summary`,
-and a fresh `idempotencyKey`. Retry the same call with its original key.
+a `proposalId`, and the review's `summary` (Content writes one when you leave
+it out). To add another find/replace call to that review, pass its
+`proposalId`, that `summary` unchanged, and a fresh `idempotencyKey`; each
+edit's card names its own change. Retry the same call with its original key.
 An unchanged replacement creates no suggestion and reports an error.
 Inside tables, callouts, toggles, and columns, suggest text: edit a cell, or
 edit or add a paragraph in a callout, toggle, or column. Keep each `find`
