@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   type GradientStopValue,
+  gradientToCss,
   nearestStopId,
+  parseGradientCss,
   parseStopPositionDraft,
 } from "./GradientEditor";
 
@@ -59,5 +61,62 @@ describe("nearestStopId", () => {
   it("falls back to the leftmost stop when no removed position is known", () => {
     const remaining = stops.filter((s) => s.id !== "mid");
     expect(nearestStopId(remaining, undefined)).toBe("left");
+  });
+});
+
+describe("authored gradient geometry", () => {
+  const rewritten = (css: string) => {
+    const gradient = parseGradientCss(css);
+    if (!gradient) throw new Error(`unparsed gradient: ${css}`);
+    return gradientToCss(gradient);
+  };
+  const stops = "#ff0000 0%, #0000ff 100%";
+
+  it("keeps a side or corner direction when a stop is rewritten", () => {
+    expect(rewritten(`linear-gradient(to right, ${stops})`)).toBe(
+      `linear-gradient(90deg, ${stops})`,
+    );
+    expect(rewritten(`linear-gradient(to left in oklab, ${stops})`)).toBe(
+      `linear-gradient(270deg in oklab, ${stops})`,
+    );
+    expect(rewritten(`linear-gradient(to right bottom, ${stops})`)).toBe(
+      `linear-gradient(to bottom right, ${stops})`,
+    );
+  });
+
+  it("replaces a corner direction once the angle changes", () => {
+    const gradient = parseGradientCss(
+      `linear-gradient(to top right, ${stops})`,
+    );
+    if (!gradient) throw new Error("unparsed gradient");
+    expect(gradient.angle).toBe(45);
+    expect(gradientToCss({ ...gradient, angle: 135 })).toBe(
+      `linear-gradient(135deg, ${stops})`,
+    );
+  });
+
+  it("keeps radial shapes and radial or conic positions", () => {
+    for (const css of [
+      `radial-gradient(circle at 20% 30%, ${stops})`,
+      `radial-gradient(farthest-side, ${stops})`,
+      `radial-gradient(${stops})`,
+      `radial-gradient(closest-corner at 50% 50%, ${stops})`,
+      `conic-gradient(from 45deg at 25% 25%, ${stops})`,
+    ]) {
+      expect(rewritten(css)).toBe(css);
+    }
+    expect(rewritten(`conic-gradient(at 25% 25%, ${stops})`)).toBe(
+      `conic-gradient(from 0deg at 25% 25%, ${stops})`,
+    );
+  });
+
+  it("drops the authored geometry when the gradient type changes", () => {
+    const gradient = parseGradientCss(
+      `radial-gradient(circle at 20% 30%, ${stops})`,
+    );
+    if (!gradient) throw new Error("unparsed gradient");
+    expect(gradientToCss({ ...gradient, kind: "diamond" })).toBe(
+      `radial-gradient(ellipse closest-side at center, ${stops})`,
+    );
   });
 });

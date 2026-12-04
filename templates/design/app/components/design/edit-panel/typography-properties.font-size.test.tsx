@@ -251,3 +251,47 @@ describe("typography font size field", () => {
     expect(input.value).toBe(MIXED_VALUE);
   });
 });
+
+describe("Text resize mode on several layers", () => {
+  it.each([
+    [
+      "differing widths",
+      { width: MIXED_VALUE, height: "20px" },
+      { height: "auto", whiteSpace: "normal" },
+    ],
+    [
+      "auto widths",
+      { width: "auto", height: "auto" },
+      { height: "auto", whiteSpace: "normal" },
+    ],
+  ])("leaves each layer its own width with %s", (_name, size, expected) => {
+    const onStylesChange = vi.fn();
+    const element = textElement("16px");
+    act(() =>
+      root.render(
+        <TooltipProvider>
+          <TypographyProperties
+            element={{
+              ...element,
+              computedStyles: { ...element.computedStyles, ...size },
+            }}
+            onStyleChange={vi.fn()}
+            onStylesChange={onStylesChange}
+            isMultiSelection
+          />
+        </TooltipProvider>,
+      ),
+    );
+    const click = (label: string) => {
+      const button = document.querySelector<HTMLButtonElement>(
+        `button[aria-label="${label}"]`,
+      );
+      if (!button) throw new Error(`missing button: ${label}`);
+      act(() => button.click());
+    };
+    click("Typography details");
+    click("editPanel.textResize.autoHeight");
+
+    expect(onStylesChange.mock.calls[0]?.[0]).toEqual(expected);
+  });
+});
