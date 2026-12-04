@@ -79,6 +79,7 @@ import {
 } from "./action-query-foreground.js";
 import {
   ACTION_RESOURCES_META_KEY,
+  ACTION_SELF_REFRESHING_META_KEY,
   actionQueryAffectedByResources,
   type ActionScopedQuery,
 } from "./action-query-scope.js";
@@ -256,6 +257,23 @@ type ActionParams<T extends string> = T extends keyof ActionRegistry
   : Record<string, any>;
 
 export type ClientActionMethod = "GET" | "POST" | "PUT" | "DELETE";
+
+export function actionQueryDescriptor<TName extends ActionName>(
+  actionName: TName,
+  params?: ActionParams<TName>,
+  options?: {
+    queryKeyScope?: readonly unknown[] | undefined;
+    resources?: readonly string[] | undefined;
+    meta?: Record<string, unknown> | undefined;
+  },
+): { queryKey: QueryKey; meta?: Record<string, unknown> | undefined } {
+  return {
+    queryKey: ["action", actionName, params, ...(options?.queryKeyScope ?? [])],
+    meta: options?.resources
+      ? { ...options.meta, [ACTION_RESOURCES_META_KEY]: options.resources }
+      : options?.meta,
+  };
+}
 
 export interface ClientActionCallOptions {
   /** Bind imperative calls to an isolated app catalog; hooks bind their provider automatically. */
@@ -800,7 +818,11 @@ async function performActionFetch<T>(
   // keepalive bodies pass its limit, so the default shares the page budget the
   // explicit keepalive writes use and goes without keepalive when it doesn't fit.
   let releaseImplicitKeepalive: (() => void) | undefined;
-  if (implicitKeepalive && typeof init.body === "string") {
+  if (
+    implicitKeepalive &&
+    typeof init.body === "string" &&
+    init.body.length <= KEEPALIVE_BODY_LIMIT_BYTES
+  ) {
     const bodyBytes = new TextEncoder().encode(init.body).length;
     if (bodyBytes <= KEEPALIVE_BODY_LIMIT_BYTES) {
       releaseImplicitKeepalive = reserveKeepaliveBytes("action", bodyBytes);
@@ -1950,7 +1972,11 @@ export function useActionQuery<
     retryUiCapability,
     ...restOptions
   } = options ?? {};
-  const queryKey = ["action", actionName, params, ...(queryKeyScope ?? [])];
+  const { queryKey, meta } = actionQueryDescriptor(actionName, params, {
+    queryKeyScope,
+    resources,
+    meta: restOptions.meta,
+  });
   const queryClient = useQueryClient();
   const errorI18n = (
     useContext(I18nContext) as { i18n: I18nInstance } | undefined
@@ -2094,17 +2120,11 @@ export function useActionQuery<
         ? callerEnabled(query)
         : callerEnabled !== false;
     },
-    ...(resources || batchRefetches === false
-      ? {
-          meta: {
-            ...restOptions.meta,
-            ...(resources ? { [ACTION_RESOURCES_META_KEY]: resources } : {}),
-            ...(batchRefetches === false
-              ? { [UNBATCHED_REFETCHES_META_KEY]: true }
-              : {}),
-          },
-        }
-      : {}),
+    ...(batchRefetches === false
+      ? { meta: { ...meta, [UNBATCHED_REFETCHES_META_KEY]: true } }
+      : meta === undefined
+        ? {}
+        : { meta }),
     ...(refetchInterval !== undefined
       ? { refetchInterval: guardActionQueryRefetchInterval(refetchInterval) }
       : {}),
@@ -2176,7 +2196,12 @@ export type ActionReadState<T> =
  * refreshes every action query.
  */
 function actionQueryInvalidation(resources: readonly string[] | undefined) {
-  if (!resources?.length) return { queryKey: ["action"] };
+  if (!resources?.length)
+    return {
+      queryKey: ["action"],
+      predicate: (query: ActionScopedQuery) =>
+        query.meta?.[ACTION_SELF_REFRESHING_META_KEY] !== true,
+    };
   const changed = new Set(resources);
   return {
     predicate: (query: ActionScopedQuery) =>
@@ -2633,6 +2658,12 @@ function useNormalActionMutation<
     ) => void;
     /** The resource types this write changes; see `useActionQuery`. */
     resources?: readonly string[];
+    resolveResources?: (
+      data: TData extends undefined ? ActionResult<TName> : TData,
+      variables: TVariables extends undefined
+        ? ActionParams<TName>
+        : TVariables,
+    ) => readonly string[] | undefined;
     timeoutMs?: number;
     /** Set when the action is declared `uiOnly`, so its first request carries the UI capability. */
     uiOnly?: boolean;
@@ -2678,6 +2709,7 @@ function useNormalActionMutation<
     beforeInvalidate,
     resolveResult,
     resources,
+    resolveResources,
     timeoutMs,
     uiOnly,
     interactive = false,
@@ -2686,7 +2718,7 @@ function useNormalActionMutation<
     errorNotification = "auto",
     errorLabel,
     ...restOptions
-  } = options ?? ({} as any);
+  } = options ?? {};
   const method = methodOpt ?? "POST";
   const observesProviderWrites = resolveResult !== undefined;
 
@@ -2815,14 +2847,14 @@ function useNormalActionMutation<
       }
       return data;
     },
-    onSuccess: (...args: [any, any, any]) => {
+    onSuccess: (...args) => {
       // A write that succeeded may have fixed whatever was failing reads.
       resetActionFailureCircuits();
       if (typeof window !== "undefined") {
         window.dispatchEvent(new Event("agentNative:syncActivity"));
       }
       try {
-        beforeInvalidate?.(...args);
+        beforeInvalidate?.(args[0], args[1], args[2]);
       } catch {
         console.warn("Action mutation projection observer failed");
       }
@@ -2831,13 +2863,22 @@ function useNormalActionMutation<
       if (!skipActionQueryInvalidation) {
         if (advanceMutationEpoch()) ownEpoch = readMutationEpoch();
         else revokeActionQueryCacheForClient(queryClient);
+        let changedResources = resources;
+        if (resolveResources) {
+          try {
+            changedResources = resolveResources(args[0], args[1]);
+          } catch {
+            changedResources = undefined;
+            console.warn("Action mutation resource resolver failed");
+          }
+        }
         refetched = invalidateForegroundActionQueries(
           queryClient,
-          actionQueryInvalidation(resources),
+          actionQueryInvalidation(changedResources),
           interactive,
         );
       }
-      const result = (onSuccess as Function | undefined)?.(...args);
+      const result = onSuccess?.(...args);
       void Promise.allSettled([result, refetched]).then(() =>
         requestActionCacheFlush(ownEpoch),
       );

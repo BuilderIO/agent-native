@@ -2,6 +2,7 @@ import { chromium, type Page } from "@playwright/test";
 import { describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
+import { embeddedWheelBridgeScript } from "../../../../.generated/bridge/embedded-wheel.generated";
 
 const SCREEN_ID = "board-file";
 
@@ -21,10 +22,19 @@ function hydratedEditorChromeBridgeScript(): string {
     .replace(/__INITIAL_SOURCE_HEAD__/g, '""');
 }
 
-async function startFrame(page: Page): Promise<void> {
+async function startFrame(page: Page, withPanBridge = false): Promise<void> {
   await page.setContent(
     '<!doctype html><html><head></head><body data-agent-native-node-id="an-body"></body></html>',
   );
+  if (withPanBridge) {
+    await page.addScriptTag({
+      content: embeddedWheelBridgeScript
+        .replace("__EMBEDDED_WHEEL_FORWARDING_ENABLED__", "true")
+        .replace("__EMBEDDED_SPACE_KEY_FORWARDING_ENABLED__", "true")
+        .replace("__EDITING_SAFETY_ENABLED__", "true")
+        .replace("__INTERACTION_MODE__", "false"),
+    });
+  }
   await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
   await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
   await page.evaluate(() => {
@@ -74,6 +84,104 @@ function results(page: Page) {
 }
 
 describe("the frame reports whether handed-over text landed", () => {
+  it("retains the new empty edit through a transient blur before buffered text arrives", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await startFrame(page, true);
+      await mountTextNode(page, "text-blur");
+      await page.evaluate(() =>
+        window.postMessage(
+          {
+            type: "begin-text-edit",
+            nodeId: "text-blur",
+            force: true,
+            isTextCreation: true,
+          },
+          "*",
+        ),
+      );
+      const editable = page.locator('[data-agent-native-node-id="text-blur"]');
+      await page.waitForFunction(() =>
+        document.activeElement?.hasAttribute("data-agent-native-text-editing"),
+      );
+      await editable.evaluate((element) => {
+        (element as HTMLElement).blur();
+        document.body.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: " ",
+            code: "Space",
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      });
+      await postInsertText(page, "text-blur", "my");
+      await page.waitForFunction(
+        () =>
+          ((window as Window & { __results?: unknown[] }).__results ?? [])
+            .length > 0,
+      );
+      expect(await results(page)).toContainEqual({
+        type: "text-edit-insert-result",
+        nodeId: "text-blur",
+        inserted: true,
+      });
+      await page.keyboard.type("page");
+      await page.keyboard.press("Escape");
+      expect(await editable.textContent()).toBe("my page");
+      expect(
+        await editable.getAttribute("data-agent-native-text-editing"),
+      ).toBeNull();
+    } finally {
+      await browser.close();
+    }
+  });
+
+  it("keeps typed text and Escape when activation is retried as the node mounts", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await startFrame(page);
+      const layer = page.locator('[data-agent-native-node-id="text-late"]');
+      await page.evaluate(() => {
+        const begin = (insertText = "") =>
+          window.dispatchEvent(
+            new MessageEvent("message", {
+              source: window.parent,
+              data: {
+                type: "begin-text-edit",
+                nodeId: "text-late",
+                insertText,
+                force: true,
+              },
+            }),
+          );
+        begin();
+        for (const key of ["a", "g", "e", "Escape"]) {
+          document.dispatchEvent(
+            new KeyboardEvent("keydown", {
+              key,
+              bubbles: true,
+              cancelable: true,
+            }),
+          );
+        }
+        const node = document.createElement("div");
+        node.setAttribute("data-agent-native-node-id", "text-late");
+        node.setAttribute("data-an-primitive", "text");
+        document.body.appendChild(node);
+        begin("my p");
+      });
+      expect(await layer.textContent()).toBe("my page");
+      expect(
+        await layer.getAttribute("data-agent-native-text-editing"),
+      ).toBeNull();
+    } finally {
+      await browser.close();
+    }
+  });
+
   it(
     "answers inserted for a live session and dropped for a missing one",
     { timeout: 30_000 },

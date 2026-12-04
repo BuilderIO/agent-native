@@ -3,10 +3,115 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
-## 2026-11-24
+## 2026-11-30
+
+### Added
+
+- Have an Automation run on each new record in a collection you own, such as each answer to its form: ask Content's agent for one and say what it should do.
+- Put a collection's form on any page so its readers answer it there, see which form each record came through, and filter a view to one form's answers.
+- Share a collection's form by link: choose who's answering and the thank-you message, and anyone the link lets in answers it on a page that shows only the form.
+- Show an existing collection on any page as a linked view, with its own tabs, filters and sorts, and open it full screen on the tab you're looking at.
+
+### Improved
+
+- On a page with many commented passages, comment cards that would pile up far below their text now fold into a stack beside it, so each comment stays near what it's about.
 
 ### Fixed
 
+- Clicking a commented passage or posting a comment no longer scrolls the page; only the margin moves to line the comment up with its text.
+- A collection's Filter menu no longer closes the moment it opens when the collection sits inside a page.
+
+## 2026-11-28
+
+### Added
+
+- A collection's form is now a page you write in Content's editor, with questions among your headings, text, images and clips; each new question becomes a column named after its wording.
+- Wiki links in imported Markdown, such as `[[Note]]`, `[[Note|label]]` and `![[diagram.png]]`, now open the page they name, whether it came in the same import or is already in the workspace. A link to a page that isn't in Content yet stays greyed with a dashed underline, and exporting the page writes it back as `[[Note]]`.
+
+### Improved
+
+- Collection table columns now fit what they hold: checkbox and option columns open narrow and shrink to their checkbox or widest option, double-clicking a column's edge fits it to its values, long text wraps by default while links stay on one line, and the row checkboxes take less room when rows can't be dragged.
+- The agent's message box now says what goes with your message: "Agent gets", the open page by name, and how many more things go with it. Open it to see one short line for each, in the order the agent gets them, such as the page, the pages it's in, and your instructions, and click a line for the detail. It replaces the "Document" chip.
+
+### Fixed
+
+- A comment card in a collection row's preview now stays below the preview's controls at the top right, so its resolve and close buttons are never hidden behind them.
+- When a file from a linked local folder changes outside Content while it's open, the change now shows in place and your cursor, focus and scroll stay where they were. A file in a folder chosen in the browser shows the change when you come back to the page.
+- A page from a folder on another computer now shows each version that computer syncs while you have it open, instead of keeping the text it opened with until you reload.
+- When a folder on your computer is the primary copy of a space, its pages can be changed only from the device that holds the folder, and each page saves only to its own file.
+
+### Changed
+
+- When a file in a folder linked from your computer is deleted, its page moves to Trash and says the file is no longer available, and it comes back if the file returns.
+
+## 2026-11-27
+
+### Added
+
+- See the pages that link to or mention a page in its Info panel, under Linked from. The count by the page's title opens the list.
+
+### Improved
+
+- Inline code now takes the color of the text around it instead of red, code colors are easier to read in light mode, and a code block whose lines run past its edge fades there until you scroll to the end.
+- A collection row's preview now keeps its controls in one small group at its top right and shows the title once, and the table tints the row that's open.
+
+### Fixed
+
+- An HTML block's hidden source no longer opens on its own when you leave full screen or click beside the block.
+
+## 2026-11-26
+
+### Added
+
+- Checks can look at each section on its own, and Only where narrows each section or each paragraph to the ones under a heading you name, like headings that start with "Step", or headings at one level. The add box says how many match before you save.
+
+### Improved
+
+- A collection's form now lists every answer that needs fixing at once, and refuses values the collection itself wouldn't take, such as an email address with no @.
+- Empty Trash now lists the workspaces with nothing to delete on one line, instead of a 0 eligible, 0 blocked line for each.
+- The block menu now opens beside the block instead of on top of it, and it looks like the slash menu.
+
+## 2026-11-25
+
+### Added
+
+- Checks can ask a yes/no question too, like "Opens with something that happened to a developer". Content shows the question it will ask and the model that answers it before you save, lets you choose how sure it must be before it marks a place, and never switches models on you.
+- A Mail notes collection in your Personal space holds the notes you write about people in Mail, one private page per person with a dated line for each note.
+- Put a check on a page, like "Under 120 words", and Content marks each part that doesn't pass with a dot in the margin. Checks count words, sentences and paragraphs, run a few seconds after you stop typing, and never change your text.
+
+### Improved
+
+- Sorts and filters now live in the toolbar's Sort and Filter menus instead of a row of tiles above the table.
+- Each bulleted, numbered and to-do item is now a block of its own, with its own handle and menu, as in Notion. Drag one item, or drop any block between two items. Turn into, colors, comments and Markdown shortcuts change just that item, the selection toolbar can make lists, Ctrl+Enter ticks a to-do, and Tab tucks the line below a list into its last item.
+- The agent reads the pages above a page before it drafts there, so writing rules on a folder page apply to the pages inside it.
+- Trash now works like a collection: it fills the page, filters with the same chips (people, workspace, location, deleted date), restores pages from a hover arrow or several at once, opens a real row menu, and empties every workspace in one step.
+
+### Fixed
+
+- AI answers follow-up questions in a comment thread again, and Retry works after someone replies while it was working.
+- Overlapping comments each keep their own highlight. Clicking words two comments share opens the smaller one, and the paragraph's stack lists every comment there.
+- Ticking a check mark on a phone or tablet no longer scrolls the page to the top.
+
+### Changed
+
+- A daily job now permanently deletes pages that have been in Trash for over 30 days; pages already in Trash get 30 days from this update.
+
+## 2026-11-24
+
+### Added
+
+- Put something to click or play with on a page: an Interactive HTML block runs a small web page in a sealed frame, such as a calculator, a chart with controls or a game. Ask an agent to make one or write the HTML yourself, open it full screen, send its own link, and read or copy its source. On pages other people share with you it waits until you click Run.
+
+### Improved
+
+- Review diff now opens as soon as you click it, even on large collections.
+
+### Fixed
+
+- Links published to Builder keep the underscores and asterisks in their addresses, which used to turn into italics and break the link.
+- Refreshing a Builder collection no longer gets in the way of new articles. A page Builder doesn't have yet can still save on its own after a refresh. A page with the same title as an existing article is no longer linked to it, so its edits can't save over that article. An article saved while a refresh is running stays linked to its own Builder entry.
+- A new Builder article now saves the body you write after its first automatic save. Before, an article first saved with only a title kept showing "Saved" while its body never reached Builder. If Content hasn't read the article's body from Builder yet, the row now shows "Waiting" and says why. If that read failed, it shows "Save failed" with a Retry.
+- Files navigation remains consistent while linked folders are syncing.
 - Find more available destinations when moving pages.
 - Linked files in subfolders stay in their source folders when browsing grouped views.
 - Linked folder files no longer offer invalid moves when revealed in grouped Files.
@@ -15,7 +120,13 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Improved
 
+- Suggestion cards in the margin now say each change as a sentence, such as Replace “five” with “seven”, and quote a rewritten passage whole: the old words struck through, then the new ones.
 - When you ask the agent to address a page's comments with suggested edits, each suggestion now links back to the comment it answers, like an Ask AI suggestion does.
+
+### Fixed
+
+- Review messages now accurately report when an AI operation reaches its attempt limit.
+- Saving a page from a local folder now changes only the lines you edited. The rest of the file keeps its own Markdown, blank lines and frontmatter.
 
 ## 2026-11-21
 
@@ -92,6 +203,8 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Improved
 
+- Agents connected to Content over MCP can now see what one History entry changed on a page and undo just that entry, such as another agent's edits, while every change made since stays. Blocks a later edit touched are left as they are and listed in the reply, and the undo shows in History as an entry of its own, so it can be undone too.
+- History can now show what an entry changed: expand it and choose View changes to see the page before and after, with the differences marked. An agent's changes can be undone from there while everything written since stays. Blocks someone edited after the agent are left as they are, and History shows what the agent had changed in them.
 - Code blocks now have a bar at the top, which shows when you hover over one or put the cursor in it. Pick the block's language from a searchable list, or leave it on Auto to have the colors guessed; turn on line wrapping so long lines stay in view; or copy the whole block. Readers of a page get the Copy button too. The language and the wrapping are saved with the block. Markdown export keeps both; Notion keeps the language only.
 - Move to and your first pin now show in the sidebar the moment you click, instead of a second or two later, and a move that fails puts the page back where it was.
 - Every block's menu now has Insert block above and Ask agent, which opens the agent with the block attached and sends nothing until you write. Columns, synced blocks, components and Notion embeds now say what they are in the menu's title, and on a phone the menu opens as a sheet from the bottom of the screen with rows big enough to tap, where Turn into and Color open in place with a Back button.
@@ -1227,82 +1340,5 @@ time from the command menu (Cmd+K → "What's new").
 
 - Trash actions now preserve independent archived pages, enforce access, and restore database rows in order
 - Workspace toggles now stay independently open or closed, and nested pages remain grouped beneath their parents.
-
-## 2026-07-19
-
-### Improved
-
-- Favorites is now a full, filterable database with per-user membership, and compact breadcrumbs make workspace and sibling navigation easier.
-- Files databases now start unfiltered, sidebar rows exactly follow the active filter and sort, and Favorites can be collapsed.
-- Workspace file databases now use the workspace name, open as tables, appear at the start of page breadcrumbs, nest and align child pages beneath their parents, rename sidebar rows immediately, truncate long workspace names, and provide working page actions.
-
-### Fixed
-
-- Pages now move to a reversible Trash, the organization picker is restored, and sidebar disclosure icons behave consistently.
-- Sidebar page trees now open only when expanded, remember their state across devices, and keep renamed titles intact when icons change.
-- Workspace navigation now stays stable on hover, uses folder icons, and links each Files database back to Workspaces.
-- Workspace rows now use folder icons, and deleting a user-created workspace removes it cleanly instead of failing.
-- Workspaces can be created without leaving the Workspaces database, and renamed workspaces update everywhere immediately.
-
-## 2026-07-18
-
-### Added
-
-- Create named workspaces, each with its own private Files database
-
-### Improved
-
-- Favorites align with workspace and file rows in the sidebar
-- Made Content workspaces independently expandable, restored organization switching, and added local folders as workspace sources.
-- Page details now live in a shared Info and Comments rail, databases stay focused on their data, and Favorites update immediately.
-- Workspace navigation now aligns Favorites with workspace pages, supports named workspaces, and gives every Files database filterable Kind, Parent, and Source fields.
-
-### Fixed
-
-- Local folder selection avoids unsafe embedded pickers, remembers picker attempts that never returned so they cannot cause a crash loop, and continues to support Agent-Native Desktop and native folder access in Chrome, Edge, and other Chromium browsers.
-- Workspace database views now control sidebar workspace navigation, and local folders attach to the correct Files database.
-
-## 2026-07-17
-
-### Added
-
-- Resources can be added to Creative Context from their action menus.
-- You can add exact, approved artifact versions to governed Creative Contexts for safe reuse.
-
-### Improved
-
-- Library now flags published documents with newer versions and lets you submit the update in place.
-- Workspaces now stay independently expanded as compact sidebar headers above their pages, with instant new pages, clear active titles, contextual page actions, and the Page or Database choice in the editor body.
-
-### Fixed
-
-- Creating a database now completes reliably in hosted workspaces
-- Slack-created database entries now record Slack as their submission source when the intake form supports it.
-- The agent chat sidebar stays closed until you open it or start a chat handoff.
-- Workspace files now stay in a loading state until automatic setup finishes, with a retry when setup fails
-- Workspace switching now opens the selected Files database, preserves the choice across reloads, provisions organization Files for every member, and creates new pages in the selected workspace.
-
-## 2026-07-16
-
-### Added
-
-- The Agent workspace now includes a Library for reusing verified creative context and choosing when it applies to content.
-- Organize every workspace through a customizable Files database and sync local folders into the same database-backed experience.
-
-### Fixed
-
-- Content callout blocks now convert into safe Builder text callouts instead of blocking the publication review.
-- Heading 5 and Heading 6 are available from the editor slash menu.
-- Slack corrections now preserve newer Content values unless you explicitly change or clear them.
-
-## 2026-07-15
-
-### Improved
-
-- Page and database descriptions now start compactly and wrap naturally as they grow.
-
-### Fixed
-
-- Selected Builder reviews now load only the chosen rows, avoiding production timeouts on large collections.
 
 For the full list of updates, see the [changelog folder](./changelog/).

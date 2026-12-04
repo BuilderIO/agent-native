@@ -13,6 +13,15 @@ import { parseArgs, promisify } from "node:util";
 import { chromium, type Page } from "@playwright/test";
 
 import { pnpmCommand } from "../../../../scripts/lib/pnpm-command.ts";
+import { postUiAction } from "../ui-action.ts";
+import { alignBoardCorner } from "./actions/pan-zoomed.ts";
+import {
+  FrameTraceWindow,
+  analyzeTraceWindow,
+  mergePresented,
+  removeTrace,
+  type PresentedMetrics,
+} from "./frame-trace.ts";
 import {
   BenchLockHeld,
   CHECKPOINT_LOAD_WAIT_MS,
@@ -24,6 +33,7 @@ import {
   READY_TIMEOUT_MS,
   SanityFailure,
   VIEWPORT,
+  parseViewport,
   acquireBenchLock,
   findBrowserPid,
   median,
@@ -37,6 +47,8 @@ import {
   readClearArea,
   readVisibleScreens,
   round,
+  waitForCameraRest,
+  zoomTo,
   summarizeOsFocus,
   type ActionContext,
   type ActionResult,
@@ -55,7 +67,7 @@ async function deleteSeededDesign() {
   if (!seededDesignId) return;
   const id = seededDesignId;
   seededDesignId = undefined;
-  await postAction("delete-design", { id });
+  await postUiAction(baseUrl, "delete-design", { id });
 }
 async function deleteSeededDesignOrReport(): Promise<string | null> {
   const id = seededDesignId;
@@ -98,8 +110,40 @@ const { values } = parseArgs({
     video: { type: "boolean", default: false },
     "inject-jank": { type: "string" },
     "break-input": { type: "boolean", default: false },
+    trace: { type: "string" },
+    "trace-window": { type: "string" },
+    "trace-wheel-delta": { type: "string", default: "120" },
+    viewport: { type: "string", default: "1280x720" },
+    "frame-trace": { type: "boolean", default: false },
+    "url-param": { type: "string", multiple: true },
+    zoom: { type: "string" },
+    "keep-trace": { type: "boolean", default: false },
   },
 });
+Object.assign(VIEWPORT, parseViewport(values.viewport));
+const frameTrace = values["frame-trace"];
+const startZoomPct = values.zoom === undefined ? null : Number(values.zoom);
+if (
+  startZoomPct !== null &&
+  (!Number.isFinite(startZoomPct) || startZoomPct <= 0)
+) {
+  throw new Error(`--zoom must be a positive percentage, got ${values.zoom}`);
+}
+const urlParams = new URLSearchParams();
+for (const pair of values["url-param"] ?? []) {
+  const at = pair.indexOf("=");
+  if (at < 1) throw new Error(`--url-param needs key=value, got ${pair}`);
+  urlParams.append(pair.slice(0, at), pair.slice(at + 1));
+}
+if (values["keep-trace"] && !frameTrace) {
+  throw new Error("--keep-trace needs --frame-trace");
+}
+const traceWheelDelta = Number(values["trace-wheel-delta"]);
+if (!Number.isFinite(traceWheelDelta) || traceWheelDelta <= 0) {
+  throw new Error(
+    `--trace-wheel-delta must be a positive number, got ${values["trace-wheel-delta"]}`,
+  );
+}
 const rawBaseUrl = values["base-url"]?.replace(/\/$/, "");
 if (!rawBaseUrl) {
   throw new Error(
@@ -202,6 +246,15 @@ try {
   console.error(error instanceof Error ? error.message : error);
   process.exit(2);
 }
+const navigationOwners = actions
+  .filter((action) => action.ownsNavigation)
+  .map((action) => action.name);
+if (navigationOwners.length && (frameTrace || startZoomPct !== null)) {
+  console.error(
+    `${navigationOwners.join(", ")} navigates and samples on its own, so --frame-trace and --zoom do not apply to it`,
+  );
+  process.exit(2);
+}
 const mutating = actions.filter((action) => action.mutatesDesign);
 if (values.design !== undefined && mutating.length) {
   console.error(
@@ -283,24 +336,6 @@ async function seedDesign(url: string): Promise<string> {
   if (!id) throw new Error(`seeding printed no design id:\n${output}`);
   seededDesignId = id;
   return id;
-}
-
-async function postAction(name: string, input: unknown): Promise<unknown> {
-  const response = await fetch(`${baseUrl}/_agent-native/actions/${name}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Agent-Native-CSRF": "1",
-      Connection: "close",
-    },
-    body: JSON.stringify(input),
-  });
-  if (!response.ok) {
-    throw new Error(
-      `${name} failed: ${response.status} ${await response.text()}`,
-    );
-  }
-  return response.json();
 }
 
 let designId: string;
@@ -402,7 +437,7 @@ async function findReusableDesign(): Promise<string | null> {
   if (!problem) return cached.designId;
   console.warn(`cached design ${cached.designId} ${problem}; seeding fresh`);
   if (state) {
-    await postAction("delete-design", { id: cached.designId });
+    await postUiAction(baseUrl, "delete-design", { id: cached.designId });
   }
   writeDesignCache((cache) => {
     delete cache[designCacheKey];
@@ -492,6 +527,7 @@ const initScript = () => {
       longFrames: number[];
       frames: number[];
       sampling: boolean;
+      firstFrameAt: number | null;
       focus: { lostFocus: boolean; hidden: boolean; blurs: number };
       clearArea: () => ClearArea | null;
     };
@@ -500,6 +536,7 @@ const initScript = () => {
     longFrames: [],
     frames: [],
     sampling: false,
+    firstFrameAt: null,
     focus: { lostFocus: false, hidden: false, blurs: 0 },
     clearArea: () => {
       const surface = document.querySelector(
@@ -562,6 +599,9 @@ const initScript = () => {
     if (w.__bench.sampling) {
       if (document.visibilityState !== "visible") w.__bench.focus.hidden = true;
       if (!document.hasFocus()) w.__bench.focus.lostFocus = true;
+    }
+    if (w.__bench.sampling && last === undefined) {
+      w.__bench.firstFrameAt = now;
     }
     if (w.__bench.sampling && last !== undefined) {
       w.__bench.frames.push(now - last);
@@ -703,6 +743,7 @@ const sampler = (page: Page) => ({
       if (!bench) return false;
       bench.frames = [];
       bench.longFrames = [];
+      bench.firstFrameAt = null;
       bench.sampling = true;
       return true;
     });
@@ -884,6 +925,21 @@ async function ensureDesignIntact() {
   designCheckMs += Date.now() - checkStartedAt;
 }
 
+async function reseedAfterDirtyDesign(actionName: string) {
+  const dirtyId = designId;
+  try {
+    await postUiAction(baseUrl, "delete-design", { id: dirtyId });
+    seededDesignId = undefined;
+    designId = await seedAndMaybeKeep();
+    screenCount = await readScreenCount(designId);
+    designReused = false;
+    designReseeds.push(`${dirtyId} left edited by ${actionName}`);
+  } catch (error) {
+    throw new DesignUnavailable(
+      `${actionName} edited design ${dirtyId} and replacing it failed, so no clean design is left to measure (${dirtyId} may still exist): ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
+}
 const failureScreenshots = new Map<string, string>();
 
 async function measureAction(
@@ -901,6 +957,7 @@ async function measureAction(
   });
   const page = await context.newPage();
   let videoPath: string | null = null;
+  const osFocus = osFocusMonitor(osFocusSetup);
   try {
     await page.addInitScript("globalThis.__name = (fn) => fn;");
     await page.addInitScript(initScript);
@@ -911,7 +968,7 @@ async function measureAction(
       });
     }
 
-    const designUrl = `${baseUrl}/design/${designId}`;
+    const designUrl = `${baseUrl}/design/${designId}${urlParams.size ? `?${urlParams}` : ""}`;
     const checkpoints: Checkpoint[] = [];
     const timings: ActionTimings = {
       contextNavigationMs: 0,
@@ -930,9 +987,16 @@ async function measureAction(
     function fail(message: string): never {
       throw new SanityFailure(`${label}: ${message}`);
     }
+    type TraceWindowRef = {
+      window: FrameTraceWindow;
+      file: string;
+      mark: string;
+      markPageMs: number;
+    };
+    const traceOpen: TraceWindowRef[] = [];
+    const traceWindows: TraceWindowRef[] = [];
     let pageFocus: PageFocus = { lostFocus: false, hidden: false };
     const focusRead = { done: false };
-    const osFocus = osFocusMonitor(osFocusSetup);
     const ctx: ActionContext = {
       page,
       designId,
@@ -946,6 +1010,9 @@ async function measureAction(
         headless: values.headless,
         screenshots: screenshotMode,
         video,
+        trace: values.trace ?? null,
+        traceWindow: values["trace-window"],
+        traceWheelDelta,
       },
       constants: CONSTANTS,
       readBoardExtent: () => readBoardExtent(page),
@@ -955,12 +1022,29 @@ async function measureAction(
       screenCount,
       sampler: {
         start: async () => {
+          if (frameTrace) {
+            const index = traceWindows.length + traceOpen.length;
+            const file = `${runDir}/run-${run}-${name}-frames-${index}.trace.json`;
+            const mark = `${run}-${name}-${index}-${Date.now()}`;
+            const opened = await FrameTraceWindow.start(browser, file, mark);
+            const entry = { window: opened, file, mark, markPageMs: 0 };
+            traceOpen.push(entry);
+            entry.markPageMs = await page.evaluate(
+              (markName) => performance.mark(markName).startTime,
+              opened.pidMark,
+            );
+          }
           sampledStartedAt = Date.now();
           osFocus.start();
           await sampler(page).start();
         },
         stop: async () => {
           const sampled = await sampler(page).stop();
+          const opened = traceOpen.pop();
+          if (opened) {
+            traceWindows.push(opened);
+            await opened.window.stopToFile();
+          }
           await osFocus.stop();
           pageFocus = await readFocus(page);
           focusRead.done = true;
@@ -1038,10 +1122,21 @@ async function measureAction(
       );
       const area = await ctx.clearArea();
       if (!area) fail("no canvas area to aim the wheel at");
-      await page.mouse.move(
-        (area.left + area.right) / 2,
-        (area.top + area.bottom) / 2,
-      );
+      const parkMouse = () =>
+        page.mouse.move(
+          (area.left + area.right) / 2,
+          (area.top + area.bottom) / 2,
+        );
+      await parkMouse();
+
+      if (startZoomPct !== null) {
+        await alignBoardCorner(ctx);
+        await zoomTo(ctx, startZoomPct / 100);
+        await alignBoardCorner(ctx);
+        await waitForCameraRest(page);
+        await waitReady();
+        await parkMouse();
+      }
 
       const idleProbeStartedAt = Date.now();
       idleFrameMs = await measureIdleFrameMs(page);
@@ -1054,8 +1149,54 @@ async function measureAction(
 
     if (action.ownsNavigation) osFocus.start();
     const actionStartedAt = Date.now();
-    const { frames, longFrames, extra } = await action.run(ctx);
+    let outcome: ActionResult;
+    const discardTraces = () => {
+      if (!values["keep-trace"]) {
+        for (const traced of traceWindows) removeTrace(traced.file);
+      }
+    };
+    try {
+      outcome = await action.run(ctx);
+    } catch (error) {
+      discardTraces();
+      throw error;
+    } finally {
+      for (const open of traceOpen.splice(0)) await open.window.abort();
+    }
+    const { frames, longFrames, extra } = outcome;
     timings.actionMs = Date.now() - actionStartedAt;
+    if (frameTrace) {
+      const stats = [];
+      try {
+        for (const traced of traceWindows) {
+          stats.push(
+            await analyzeTraceWindow(
+              traced.file,
+              traced.window.pidMark,
+              traced.markPageMs,
+            ),
+          );
+        }
+      } finally {
+        discardTraces();
+      }
+      const samplerStart = extra.samplerStartPageMs;
+      const bursts = extra.wheelBurstsMs;
+      const inputBursts: [number, number][] | undefined =
+        typeof samplerStart === "number" && Array.isArray(bursts)
+          ? Array.from({ length: Math.floor(bursts.length / 2) }, (_, i) => [
+              samplerStart + (bursts[2 * i] as number),
+              samplerStart + (bursts[2 * i + 1] as number),
+            ])
+          : undefined;
+      extra.presented = mergePresented(
+        stats,
+        inputBursts,
+      ) satisfies PresentedMetrics;
+      if (values["keep-trace"]) {
+        extra.presentedTraceFiles = traceWindows.map((t) => t.file);
+      }
+    }
     await osFocus.stop();
     if (!focusRead.done) pageFocus = await readFocus(page);
     const os = osFocus.summary();
@@ -1110,6 +1251,15 @@ async function measureAction(
         .map(([key, value]) => `${key} ${Math.round(value)}`)
         .join(" ")} (${result.frameCount} frames)`,
     );
+    const presented = extra.presented as PresentedMetrics | undefined;
+    if (presented) {
+      const lt = presented.longTasks;
+      const tasks = (t: typeof lt.pageMain) =>
+        t.found ? `${t.count}/${t.totalMs}ms` : "n/a";
+      console.log(
+        `${label} presented: ${presented.presentedCount} frames, dropped ${presented.droppedCount}, interval p50 ${presented.presentedIntervalP50Ms}ms p95 ${presented.presentedIntervalP95Ms}ms worst ${presented.presentedIntervalWorstMs}ms gaps >50ms ${presented.presentedGapsOver50Ms} >100ms ${presented.presentedGapsOver100Ms}; long tasks page ${tasks(lt.pageMain)} screens ${tasks(lt.screensProcess)} gpu ${tasks(lt.gpuMain)}`,
+      );
+    }
     console.log(
       `${label} timings: context+nav ${timings.contextNavigationMs}ms ready ${fmtMs(timings.waitReadyMs)} idle probe ${fmtMs(timings.idleProbeMs)} action ${timings.actionMs}ms (sampled ${timings.sampledMs}ms, checkpoints ${timings.checkpointMs}ms of which screenshots ${timings.screenshotMs}ms)`,
     );
@@ -1127,6 +1277,7 @@ async function measureAction(
     }
     throw error;
   } finally {
+    await osFocus.stop();
     const recording = page.video();
     const closeStartedAt = Date.now();
     await context.close();
@@ -1193,6 +1344,11 @@ try {
           message,
           screenshot: failureScreenshots.get(`${run}:${action.name}`) ?? null,
         });
+      }
+      const measuredLast =
+        run === runs && action === actions[actions.length - 1];
+      if (action.leavesDesignDirty && !measuredLast) {
+        await reseedAfterDirtyDesign(action.name);
       }
     }
     results.push(result);
@@ -1310,6 +1466,9 @@ writeFileSync(
       debug: video,
       injectedJank,
       breakInput,
+      frameTrace,
+      urlParams: urlParams.toString(),
+      startZoomPct,
       timings,
       designReused: designReused && !designReseeds.length,
       designKept: keepDesign,

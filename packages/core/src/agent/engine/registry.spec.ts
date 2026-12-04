@@ -717,7 +717,10 @@ describe("AgentEngine registry", () => {
         "claude-haiku-5-5",
       );
       expect(normalizeModelForEngine(engine, "gpt-6.1-sol")).toBe(
-        "gpt-6-1-sol",
+        "gpt-6-2-sol",
+      );
+      expect(normalizeModelForEngine(engine, "gemini-3-1-pro")).toBe(
+        "gemini-4-argon",
       );
     });
 
@@ -2127,6 +2130,10 @@ describe("AgentEngine registry", () => {
       delete process.env.AGENT_ENGINE_PREFER_BYO_KEY;
     });
 
+    afterEach(() => {
+      vi.doUnmock("../../settings/org-settings.js");
+    });
+
     it("returns null when no request user is set", async () => {
       vi.doMock("../../server/request-context.js", () => ({
         getRequestContext: () => undefined,
@@ -2170,19 +2177,23 @@ describe("AgentEngine registry", () => {
         getRequestUserEmail: () => "tim@example.com",
         getRequestOrgId: () => "builder_org",
       }));
+      vi.doMock("../../settings/org-settings.js", async (importOriginal) => ({
+        ...(await importOriginal<
+          typeof import("../../settings/org-settings.js")
+        >()),
+        getOrgSetting: vi.fn(async () => null),
+      }));
+      const storageError = new Error("db query timed out after 12000ms");
       const readAppSecret = vi.fn(async () => {
-        throw new Error("db query timed out after 12000ms");
+        throw storageError;
       });
       vi.doMock("../../secrets/storage.js", () => ({
         readAppSecret,
         readAppSecrets: readAppSecret,
       }));
 
-      const {
-        registerAgentEngine,
-        detectEngineFromUserSecrets,
-        listAgentEngines,
-      } = await import("./registry.js");
+      const { registerAgentEngine, detectEngineFromUserSecrets } =
+        await import("./registry.js");
       registerAgentEngine({
         name: "anthropic",
         label: "Anthropic",
@@ -2194,9 +2205,11 @@ describe("AgentEngine registry", () => {
         create: vi.fn() as any,
       });
 
-      await expect(detectEngineFromUserSecrets()).rejects.toThrow(
-        /could not read/i,
-      );
+      await expect(detectEngineFromUserSecrets()).rejects.toMatchObject({
+        message: expect.stringMatching(/could not read/i),
+        statusCode: 503,
+        cause: storageError,
+      });
     });
 
     it("batch-loads candidate provider keys once per scope before the per-engine sweep", async () => {
@@ -4124,6 +4137,65 @@ describe("AgentEngine registry", () => {
       expect(create).not.toHaveBeenCalled();
     });
 
+    it("accepts a stored CGNAT-resolved OpenAI endpoint in a trusted self-hosted runtime", async () => {
+      vi.doMock("node:dns/promises", () => ({
+        lookup: vi.fn(async () => [{ address: "100.64.0.5", family: 4 }]),
+      }));
+      vi.doMock("../../server/request-context.js", () => ({
+        getRequestContext: () => undefined,
+        getRequestUserEmail: () => "steve@example.com",
+        getRequestOrgId: () => undefined,
+      }));
+      vi.doMock("../../secrets/storage.js", () => {
+        const readAppSecret = vi.fn(async ({ key }: { key: string }) =>
+          key === "OPENAI_BASE_URL"
+            ? { key, value: "https://gateway.example/v1" }
+            : null,
+        );
+        return {
+          readAppSecret,
+          readAppSecrets: readAppSecretsFromSingles(readAppSecret),
+        };
+      });
+      vi.doMock(
+        "../../server/credential-provider.js",
+        async (importOriginal) => ({
+          ...(await importOriginal<
+            typeof import("../../server/credential-provider.js")
+          >()),
+          isTrustedSelfHostedRuntime: () => true,
+        }),
+      );
+      const { registerAgentEngine, resolveEngine } =
+        await import("./registry.js");
+      const engine = { name: "ai-sdk:openai", stream: vi.fn() };
+      const create = vi.fn().mockReturnValue(engine);
+      registerAgentEngine({
+        name: "ai-sdk:openai",
+        label: "OpenAI",
+        description: "",
+        capabilities: {} as never,
+        defaultModel: "gpt-5.4",
+        supportedModels: [],
+        requiredEnvVars: ["OPENAI_API_KEY"],
+        create,
+      });
+
+      await expect(
+        resolveEngine({
+          engineOption: "ai-sdk:openai",
+          apiKey: "sk-e2e",
+          apiKeyProvenance: {
+            scope: "user",
+            scopeId: "steve@example.com",
+          },
+        }),
+      ).resolves.toBe(engine);
+      expect(create).toHaveBeenCalledWith(
+        expect.objectContaining({ baseUrl: "https://gateway.example/v1" }),
+      );
+    });
+
     it("guards Ollama's implicit loopback endpoint outside trusted self-hosted runtimes", async () => {
       vi.stubEnv("OLLAMA_BASE_URL", "");
       vi.doMock(
@@ -4232,6 +4304,7 @@ describe("AgentEngine registry", () => {
         getProviderCredentialAuthFailure: vi.fn(async () => null),
         prefetchSecrets: vi.fn(async () => {}),
         readDeployCredentialEnv: vi.fn(() => "https://deploy.example/v1"),
+        isTrustedSelfHostedRuntime: vi.fn(() => false),
         resolveBuilderCredentialsDetailed: vi.fn(async () => ({
           privateKey: null,
           publicKey: null,

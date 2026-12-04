@@ -69,6 +69,67 @@ describe("sanitizeMarkup", () => {
     const input = '<div class="hero"><p>Hello world</p></div>';
     expect(sanitizeMarkup(input)).toBe(input);
   });
+
+  it("strips data: image sources by default", () => {
+    const input =
+      '<img src="data:image/png;base64,AAAA">' +
+      '<svg><image href="data:image/png;base64,BBBB"></image></svg>';
+    expect(sanitizeMarkup(input)).toBe("<img><svg><image></image></svg>");
+  });
+});
+
+describe("sanitizeMarkup with allowDataImages", () => {
+  const allow = { allowDataImages: true, keepStyleElements: true };
+
+  it("keeps inlined images on image elements", () => {
+    const input =
+      '<img src="data:image/png;base64,AAAA" alt="logo">' +
+      '<img srcset="data:image/webp;base64,BB,BB 1x, data:image/avif;base64,CC 2x">' +
+      '<picture><source srcset="data:image/jpeg;base64,DD"><img src="data:image/gif;base64,EE"></picture>' +
+      '<svg><image href="data:image/svg+xml,%3Csvg%2F%3E"></image><image xlink:href="data:image/png;base64,FF"></image></svg>';
+    expect(sanitizeMarkup(input, allow)).toBe(input);
+  });
+
+  it("keeps data: images in style elements and style attributes", () => {
+    const input =
+      '<style>.hero{background:url("data:image/png;base64,AAAA")}</style>' +
+      '<div style="background:url(data:image/png;base64,BBBB)">hero</div>';
+    expect(sanitizeMarkup(input, allow)).toBe(input);
+  });
+
+  it("strips data: URLs that are not images", () => {
+    const input =
+      '<img src="data:text/html,<script>alert(1)</script>">' +
+      '<img srcset="data:image/png;base64,AA 1x, data:text/html,x 2x">' +
+      '<svg><image href="data:text/html;base64,BB"></image></svg>';
+    expect(sanitizeMarkup(input, allow)).toBe(
+      "<img><img><svg><image></image></svg>",
+    );
+  });
+
+  it("strips data: images outside image elements", () => {
+    const input =
+      '<a href="data:image/svg+xml,%3Csvg%2F%3E">open</a>' +
+      '<form action="data:image/png;base64,AA"><button formaction="data:image/png;base64,BB">go</button></form>' +
+      '<video poster="data:image/png;base64,CC"></video>' +
+      '<video><source src="data:image/png;base64,DD"></video>' +
+      '<svg><use href="data:image/svg+xml,%3Csvg%2F%3E"></use></svg>' +
+      '<noscript><a href="data:image/png;base64,EE">x</a></noscript>';
+    expect(sanitizeMarkup(input, allow)).toBe(
+      "<a>open</a><form><button>go</button></form><video></video>" +
+        "<video><source></video><svg><use></use></svg>" +
+        "<noscript><a>x</a></noscript>",
+    );
+  });
+
+  it("still strips script URLs on image elements", () => {
+    const input =
+      '<img src="javascript:alert(1)"><img srcset="vbscript:x 1x">' +
+      '<svg><image href="javascript:alert(2)"></image></svg>';
+    expect(sanitizeMarkup(input, allow)).toBe(
+      "<img><img><svg><image></image></svg>",
+    );
+  });
 });
 
 describe("looksLikeMarkup", () => {

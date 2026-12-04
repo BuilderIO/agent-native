@@ -28,7 +28,6 @@ import { normalizeDesignSourceType } from "@shared/source-mode";
 import { useTheme } from "next-themes";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { toast } from "sonner";
-import * as Y from "yjs";
 
 import { componentInstanceHasLocalOverrides } from "@/components/design/edit-panel/component-section";
 import { findCanvasIframeForScreen } from "@/components/design/multi-screen/iframe-targeting";
@@ -39,6 +38,7 @@ import {
   resolveSelectedCodeLayerNode,
 } from "../code-layer-state";
 import type { RuntimeLayerSnapshot } from "../command-types";
+import { ContentUndoManager } from "../content-undo-manager";
 import { isRadixOverlayOpen } from "../dom-guards";
 import { LOCAL_EDIT_ORIGIN } from "../editor-session";
 import {
@@ -332,7 +332,7 @@ export function useEditorLiveEditsAndPresence({
       return;
     }
     const ytext = ydoc.getText("content");
-    const um = new Y.UndoManager(ytext, {
+    const um = new ContentUndoManager(ytext, {
       trackedOrigins: new Set([LOCAL_EDIT_ORIGIN]),
       captureTimeout: 800,
     });

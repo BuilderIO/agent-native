@@ -422,6 +422,8 @@ const database = {
   checksOnly: "Nur Prüfungen",
   pushed: "Übertragen",
   ready: "Bereit",
+  openFullScreen: "Im Vollbild öffnen",
+  closeFullScreen: "Vollbild schließen",
   openAsFullPage: "Als vollständige Seite öffnen",
   pick: "und auswählen",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -506,6 +508,7 @@ const database = {
   newProperty: "Neue Eigenschaft",
   newViewName: "Name der neuen Ansicht",
   nextDatabasePage: "Nächste Sammlungsseite",
+  previewPosition: "{{index}} von {{total}}",
   nextMonth: "Nächster Monat",
   nextTimelineRange: "Nächster Zeitachsenbereich",
   noRowsMatchThisView: "Keine Zeilen entsprechen dieser Ansicht",
@@ -521,6 +524,26 @@ const database = {
   resizeNameColumn: "Namensspalte anpassen",
   search: "Suchen",
   saveForEveryone: "Für alle speichern",
+  notSaved: "Nicht gespeichert",
+  notSavedNote: "Nur du siehst diese Änderungen.",
+  resetToSavedView: "Auf gespeicherte Ansicht zurücksetzen",
+  savedForEveryone: "Für alle gespeichert",
+  undo: "Rückgängig",
+  undoSaveSavedSince:
+    "Inzwischen hat jemand diese Ansicht gespeichert, daher bleibt sie so, wie diese Person sie hinterlassen hat.",
+  sortedBy: "Sortiert nach",
+  sortDragHandle: "{{sort}} ziehen",
+  removeSortLine: "Sortierung entfernen: {{sort}}",
+  filterShowingWhere: "Angezeigt werden Zeilen, bei denen",
+  filterRowShown: "{{count}} Zeile angezeigt",
+  filterRowsShown: "{{count}} Zeilen angezeigt",
+  filterNone: "Keine Filter. Alle Zeilen werden angezeigt.",
+  filterAnd: "und",
+  filterNoRowsMatchSearch:
+    "Keine Zeilen in dieser Ansicht passen zu „{{search}}“",
+  filterRowHiddenBy: "„{{row}}“ passt, aber ein Filter blendet es aus:",
+  filterAGroup: "eine Filtergruppe",
+  filterAndMore: "und {{count}} weitere",
   filterRows: "Zeilen",
   searchBuilderModels: "Builder-Modelle suchen",
   searchGroupProperties: "Gruppeneigenschaften suchen",
@@ -630,7 +653,6 @@ const databaseExactEnglish = {
   calendarBy: "Calendario por",
   checkingBuilderConnection: "Comprobando conexión de Builder",
   clearAll: "Borrar todo",
-  clearFilters: "Borrar filtros",
   clearSearchAndFilters: "Borrar búsqueda y filtros",
   clearSorts: "Borrar ordenaciones",
   clearSort: "Borrar ordenación",
@@ -802,6 +824,8 @@ const editor = {
   syncedPageSourceUnreadable:
     "Es konnte nicht geprüft werden, woher diese Seite stammt.",
   syncedPageCheckAgain: "Erneut versuchen",
+  localFileMissing:
+    "Datei nicht mehr verfügbar. Sie wurde auf dem Datenträger verschoben oder gelöscht, daher kann diese Seite nicht bearbeitet werden.",
   textColor: "Textfarbe",
   resizeColumns: "Spaltenbreite ändern",
   backgroundColor: "Hintergrundfarbe",
@@ -1158,6 +1182,8 @@ const editor = {
     noMatchingPropertyTypes: "Keine passenden Immobilientypen",
     typeChangeUnavailable:
       "Der Eigenschaftstyp kann zum Schutz bestehender Werte nicht geändert werden.",
+    propertyChangedElsewhere:
+      "Diese Eigenschaft wurde an anderer Stelle geändert, daher wurde deine Änderung nicht gespeichert. Jetzt werden ihre neuesten Einstellungen angezeigt.",
     notMappedToBuilder: "Nicht dem Builder zugeordnet.",
     onlyBlocksPropertyWarning:
       "Dies ist die einzige Blockeigenschaft, die in diesem Objekttyp vorhanden ist. Dadurch wird der Hauptinhalt (Body) für alle Objekte dieses Typs gelöscht.",
@@ -1210,6 +1236,10 @@ const editor = {
     remove: "Entfernen",
     removeFileOrMedia: "Entfernen Sie {{name}}",
     removeOption: "Entfernen Sie die Option {{name}}",
+    optionInUse:
+      "{{name}} wird noch verwendet. Verschieben Sie die Zeilen zu einer anderen Option und entfernen Sie {{name}} aus Ansichtsfiltern. Danach können Sie die Option entfernen.",
+    optionKeptByRule:
+      "Eine Regel hängt von {{name}} ab, daher kann die Option erst entfernt werden, wenn die Regel geändert wird.",
     removePerson: "Entfernen Sie {{name}}",
     renameOption: "Benennen Sie die Option {{name}} um",
     reorderOption: "Option {{name}} neu anordnen",
@@ -1236,6 +1266,7 @@ const editor = {
       "In jeder Zeile, für alle. Eine Ansicht kann sie trotzdem ausblenden.",
   },
   slash: {
+    ai: "KI",
     audio: "Audio [de-DE]",
     audioDescription: "Audio hochladen oder einbetten",
     basicBlocks: "Grundblöcke",
@@ -1250,6 +1281,8 @@ const editor = {
     fourColumns: "4 Spalten",
     codeBlock: "Codeblock",
     codeBlockDescription: "Codeausschnitt",
+    interactiveHtml: "Interaktives HTML",
+    interactiveHtmlDescription: "HTML, das auf der Seite läuft",
     toggleHeading1: "Aufklappbare Überschrift 1",
     toggleHeading2: "Aufklappbare Überschrift 2",
     toggleHeading3: "Aufklappbare Überschrift 3",
@@ -1257,6 +1290,13 @@ const editor = {
     collapsibleBlockDescription: "Zusammenklappbarer Block",
     database: "Sammlung",
     databaseDescription: "Inline-Sammlung auf dieser Seite",
+    linkedView: "Verknüpfte Ansicht einer Sammlung",
+    linkedViewDescription:
+      "Eine vorhandene Sammlung hier mit eigenen Tabs zeigen",
+    linkedViewSearch: "Sammlungen suchen…",
+    linkedViewLoading: "Sammlungen werden geladen…",
+    linkedViewLoadFailed: "Sammlungen konnten nicht geladen werden",
+    linkedViewEmpty: "Keine Sammlungen gefunden",
     collectionInline: "Sammlung — eingebettet",
     collectionInlineDescription: "Eine Sammlung in dieser Seite hinzufügen",
     collectionFullPage: "Sammlung — ganze Seite",
@@ -1375,6 +1415,8 @@ const editor = {
       "Jeder in Ihrer Organisation, der über den Link verfügt, kann ihn ansehen",
     pin: "Anheften",
     unpin: "Lösen",
+    fullWidth: "Volle Breite",
+    fullWidthUpdateFailed: "Die Seitenbreite konnte nicht geändert werden.",
     printDialogOpened: "Druckdialog geöffnet",
     printDialogOpenedDescription:
       "Wählen Sie Als PDF speichern, um den Export abzuschließen.",
@@ -1708,6 +1750,21 @@ const exactEnglish = {
       editDiagram: "Diagramm bearbeiten",
       cantDraw: "Dieses Diagramm kann nicht gezeichnet werden",
     },
+    interactiveHtml: {
+      untitled: "Interaktives HTML",
+      showSource: "Quelltext anzeigen",
+      hideSource: "Quelltext ausblenden",
+      copyHtml: "HTML kopieren",
+      copied: "HTML kopiert",
+      copyFailed: "HTML konnte nicht kopiert werden",
+      copyLink: "Link zu diesem Block kopieren",
+      fullScreen: "Vollbild",
+      closeFullScreen: "Vollbild schließen",
+      run: "Ausführen",
+      runHint:
+        "Dieser Block führt eigenen Code in einem abgeschotteten Rahmen aus.",
+      runsOnPage: "Auf der Seite ausführen",
+    },
     failedToCreatePage: "Seite konnte nicht erstellt werden",
     slash: {
       blockEquation: "Blockgleichung",
@@ -1815,6 +1872,47 @@ const history = {
   historyGroupGitHub: "Aus GitHub synchronisiert",
   historyGroupOperation: "Vorgang",
   historyGroupRestore: "Wiederherstellung",
+  historyGroupNamed: "Benannte Version",
+  historyAllChanges: "Alle Änderungen",
+  historyCompareIdentical: "Diese Version entspricht der aktuellen Seite.",
+  historyCompareLabel: "Änderungen von dieser Version zur aktuellen Seite",
+  historyCompareLoadError: "Vergleich mit der aktuellen Seite fehlgeschlagen.",
+  historyCompareTitle: "Titel",
+  historyCompareWithCurrent: "Mit aktueller Version vergleichen",
+  historyNameCurrentVersion: "Aktuelle Version benennen",
+  historyNameVersion: "Diese Version benennen",
+  historyNamedVersions: "Benannte Versionen",
+  historyPreview: "Vorschau",
+  historyRemoveVersionName: "Namen entfernen",
+  historyRenameVersion: "Umbenennen",
+  historySaveVersionName: "Namen speichern",
+  historyVersionNameFailed: "Diese Version konnte nicht benannt werden.",
+  historyVersionNameLabel: "Versionsname",
+  historyVersionNameRemoved: "Name entfernt.",
+  historyVersionNameTaken:
+    "Eine andere Version dieser Seite heißt bereits „{{name}}“.",
+  historyVersionNamed: "Als „{{name}}“ gespeichert.",
+  historyViewMode: "Anzeigen",
+  historyGroupUndo: "Rückgängig",
+  historyGroupAgentUndo: "Rückgängig durch Agent",
+  historyViewChanges: "Änderungen anzeigen",
+  historyChangesLoadError: "Diese Änderungen konnten nicht geladen werden.",
+  historyChangesNone: "Hier gibt es keine Änderungen.",
+  historyChangesInParts:
+    "Zwischendurch hat jemand anderes die Seite bearbeitet, daher erscheinen diese Änderungen in Teilen.",
+  historyChangesMore: "Die ersten 100 Änderungen werden angezeigt.",
+  historyUndoChanges: "Diese Änderungen rückgängig machen",
+  historyUndoingChanges: "Wird rückgängig gemacht…",
+  historyUndoTooMany:
+    "Zu viele Änderungen für einen Schritt. Stellen Sie stattdessen einen Prüfpunkt wieder her.",
+  historyUndoFailed:
+    "Diese Änderungen konnten nicht rückgängig gemacht werden.",
+  historyChangesUndone: "Änderungen rückgängig gemacht.",
+  historyUndoAlreadyDone: "Diese Änderungen sind bereits rückgängig gemacht.",
+  historyUndoPartly:
+    "Rückgängig gemacht, außer Blöcken, die seitdem jemand bearbeitet hat. Sie bleiben, wie sie sind. So hatten diese Änderungen sie verändert.",
+  historyUndoNothing:
+    "Nichts rückgängig gemacht: Jeder geänderte Block wurde seitdem bearbeitet und bleibt, wie er ist. So hatten diese Änderungen sie verändert.",
   historyLoadError: "Versionsverlauf konnte nicht geladen werden.",
   historyLoadMore: "Mehr laden",
   historyLinkedLocalRestoreUnavailable:
@@ -2013,6 +2111,9 @@ const overrides = {
     labCreativeContext: "Kreativer Kontext",
     labCreativeContextDescription:
       "Verbinden und Wiederverwenden von geregeltem Referenzkontext in Content.",
+    labRules: "Regeln",
+    labRulesDescription:
+      "Setzt eine Spalte einer Sammlung automatisch, wenn eine Zeile hinzukommt oder sich eine andere Spalte ändert.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",
@@ -2042,6 +2143,9 @@ const overrides = {
     pageMissing: "Diese Seite gibt es nicht",
     pageInTrash: "Diese Seite liegt im Papierkorb",
     pageInTrashAskOwner: "Bitte den Eigentümer, sie wiederherzustellen.",
+    pageInTrashFileDeleted:
+      "Ihre Datei wurde gelöscht oder aus dem Ordner verschoben, daher liegt diese Seite im Papierkorb. Beim Wiederherstellen wird die Datei nicht neu erstellt.",
+    localFileGone: "Datei nicht mehr verfügbar",
     openTrash: "Papierkorb öffnen",
     goToMyPages: "Zu meinen Seiten",
     noPageDescription:
@@ -2176,6 +2280,26 @@ const overrides = {
     mentionPeople: "Personen",
     mentionPeopleLoadFailed: "Personen konnten nicht geladen werden.",
     mentionAgents: "Agenten",
+    mentionYourAgents: "Deine Agenten",
+    t3AgentDescription: "Dein Abo, über T3 Code",
+    t3AgentAuthor: "{{agent}}, für {{name}}",
+    t3PickThread: "Thread wählen, in dem {{agent}} antwortet",
+    t3SearchThreads: "Threads von {{agent}} durchsuchen",
+    t3NewThread: "Neuer Thread",
+    t3PickedThread: "Gewählter Thread",
+    t3LastAnsweredHere: "Hat zuletzt auf dieser Seite geantwortet",
+    t3OtherThreads: "Letzte Threads",
+    t3NoThreads: "Keine passenden Threads.",
+    t3ThreadsLoadFailed:
+      "T3 Code war nicht erreichbar, um Threads aufzulisten.",
+    t3Sending: "Wird an {{agent}} gesendet…",
+    t3Working: "{{agent}} arbeitet in {{thread}}…",
+    t3NeedsYou: "{{agent}} wartet in T3 Code auf dich.",
+    t3OpenInT3: "In T3 Code öffnen",
+    t3Failed: "{{agent}} konnte nicht antworten: {{reason}}",
+    t3FailedUnknown: "Etwas ist schiefgelaufen.",
+    t3Unreachable:
+      "T3 Code ist gerade nicht erreichbar. Content versucht es weiter, solange diese Seite offen ist.",
     identityPerson: "Person",
     identityEffort: "Denkaufwand",
     acceptEdits_one: "{{count}} Änderung annehmen",
@@ -2255,11 +2379,30 @@ const overrides = {
     aiCancelled: "KI-Anfrage gestoppt",
     aiStop: "Stoppen",
     aiStopping: "Wird gestoppt…",
+    aiSuggestionReady: "Hat eine Änderung vorgeschlagen",
+    aiBusyInThread:
+      "Die KI arbeitet noch in diesem Thread. Warte auf ihre Antwort oder stoppe sie und sende dann erneut.",
+    aiFailedNoReason: "Die KI hat aufgehört, ohne einen Grund zu nennen.",
+    aiStoppedEarly: "Die KI hat aufgehört, bevor sie fertig war.",
+    aiStoppedRateLimited:
+      "Der KI-Anbieter begrenzt gerade Anfragen. Warte eine Minute und versuche es dann erneut.",
+    aiStoppedTimeLimit:
+      "Die KI hat ihr Zeitlimit erreicht, bevor sie fertig war.",
+    aiSignInToUse: "Zum Verwenden anmelden",
     aiReplyToAi: "Der KI antworten",
     aiReplyingToAi: "Antwort an die KI",
     aiOpenConversation: "KI-Unterhaltung öffnen",
     aiConversationPrefill: "Diese Kommentarunterhaltung fortsetzen…",
     aiConversationUnavailable: "Diese KI-Unterhaltung ist nicht verfügbar.",
+    aiRetryRefusedNewer:
+      "Die KI beantwortet bereits eine neuere Nachricht in diesem Thread.",
+    aiRetryRefusedStarted: "Diese KI-Anfrage wurde bereits neu gestartet.",
+    aiRetryRefusedResolved:
+      "Öffne den Thread wieder, um es erneut zu versuchen.",
+    aiRetryRefusedEditApplied:
+      "Die KI hat die Seite für diese Nachricht bereits geändert. Prüfe die Änderung, statt es erneut zu versuchen.",
+    aiRetryRefusedViewOnly:
+      "Agenten können diese Seite nur ansehen, daher kann die KI hier nicht auf Kommentare antworten.",
     aiFollowUpYou: "Du",
     aiFollowUpIncomplete: "Diese Antwort wurde vorzeitig beendet.",
     aiRequestCouldNotBeConfirmed:

@@ -210,7 +210,7 @@ export function renderEditorCanvasArea({
   } = editorEditCommands;
   const { responsiveInteractActive, handlePinToolToggle } = editorModes;
   const {
-    layersPanelRef,
+    handleBeginLayerRename,
     handleCopyAsPng,
     handleCopyCodingHandoff,
     handleSendCodingHandoff,
@@ -230,9 +230,10 @@ export function renderEditorCanvasArea({
     selectedLayersInActiveFile,
     activeLayerLocked,
     activeLayerHidden,
-    activeLayerId,
-    handleToggleLayerLocked,
-    handleToggleLayerHidden,
+    canToggleLockedForSelection,
+    canToggleHiddenForSelection,
+    handleToggleLockedForSelection,
+    handleToggleHiddenForSelection,
     handleCopyLayerLink,
   } = editorLayerActions;
   const { handleBooleanSubtractSelection } = editorSourceAndSync;
@@ -381,6 +382,7 @@ export function renderEditorCanvasArea({
         bringToFront: t("layersPanel.bringToFront"),
         sendBackward: t("layersPanel.sendBackward"),
         sendToBack: t("layersPanel.sendToBack"),
+        arrangeUnavailable: t("layersPanel.arrangeUnavailable"),
         frameSelection: t("layersPanel.frameSelection"),
         rename: t("layersPanel.menuRename"),
         lock: t("layersPanel.menuLock"),
@@ -452,9 +454,10 @@ export function renderEditorCanvasArea({
         Boolean(getSingleSelectedRenamableLayerId())
       }
       canToggleLocked={
-        (canEditDesign || canEditSelectedLiveLayer) && Boolean(activeLayerId)
+        (canEditDesign || canEditSelectedLiveLayer) &&
+        canToggleLockedForSelection
       }
-      canToggleHidden={canEditActiveVisualScreen && Boolean(activeLayerId)}
+      canToggleHidden={canEditActiveVisualScreen && canToggleHiddenForSelection}
       canCopyProps={Boolean(selectedElement)}
       canPasteProps={
         canEditActiveVisualScreen &&
@@ -502,6 +505,35 @@ export function renderEditorCanvasArea({
         )
       }
       canSuggestAutoLayout={canSuggestAutoLayout}
+      disabledReasons={{
+        ...(canEditDesign && !hasCanvasClipboard
+          ? {
+              "paste-over": t("canvasMenu.pasteUnavailable"),
+              ...(hasSystemClipboardImages
+                ? {}
+                : { "paste-here": t("canvasMenu.pasteUnavailable") }),
+            }
+          : {}),
+        ...(canEditDesign &&
+        selectedElement &&
+        menuClipboardFilesRef.current.length !== 1 &&
+        getCanvasClipboardEntries().length !== 1
+          ? {
+              "paste-to-replace": t("canvasMenu.pasteToReplaceUnavailable"),
+            }
+          : {}),
+        ...(canEditActiveVisualScreen && selectedElement && !hasPropsClipboard
+          ? { "paste-props": t("canvasMenu.pastePropsUnavailable") }
+          : {}),
+        ...(canEditDesign &&
+        selectedLayersInActiveFile &&
+        !selectedElement?.isFlexContainer &&
+        !selectedElement?.isGridContainer
+          ? {
+              "remove-auto-layout": t("canvasMenu.removeAutoLayoutUnavailable"),
+            }
+          : {}),
+      }}
       isUiHidden={uiHidden}
       isCommentsHidden={commentsHidden}
       getCanvasPoint={getContextCanvasPoint}
@@ -517,18 +549,10 @@ export function renderEditorCanvasArea({
       onSendToBack={() => changeSelectedZIndex("back")}
       onRename={() => {
         const layerId = getSingleSelectedRenamableLayerId();
-        if (layerId) layersPanelRef.current?.beginRename(layerId);
+        if (layerId) handleBeginLayerRename(layerId);
       }}
-      onToggleLocked={() => {
-        if (activeLayerId) {
-          handleToggleLayerLocked(activeLayerId, !activeLayerLocked);
-        }
-      }}
-      onToggleHidden={() => {
-        if (activeLayerId) {
-          handleToggleLayerHidden(activeLayerId, !activeLayerHidden);
-        }
-      }}
+      onToggleLocked={handleToggleLockedForSelection}
+      onToggleHidden={handleToggleHiddenForSelection}
       onCopyProps={handleCopyProps}
       onPasteProps={handlePasteProps}
       onCopyAsPng={() => void handleCopyAsPng()}

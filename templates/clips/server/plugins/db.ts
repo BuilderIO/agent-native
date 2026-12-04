@@ -12,11 +12,12 @@ import { z } from "zod";
 
 import "../db/index.js";
 import * as schema from "../db/schema.js";
-import { orderMigrationsByVersion } from "../lib/migration-order.js";
 import {
-  copyRecordingCommentsToReviewKit,
-  type RecordingCommentCopyReport,
-} from "../lib/recording-comment-mirror.js";
+  captureMarkersMigration,
+  captureSessionPendingOutcomeMigration,
+  captureTablesMigration,
+} from "../lib/capture-tables-schema.js";
+import { orderMigrationsByVersion } from "../lib/migration-order.js";
 import { recordingMediaCleanupMigration } from "../lib/recording-media-cleanup-schema.js";
 import {
   uploadLeaseExpiry,
@@ -197,7 +198,12 @@ async function backfillRecordingOrgIdsInBatches(): Promise<void> {
 
 function scheduleRecordingOrgIdBackfill(): void {
   const timer = setTimeout(() => {
-    void backfillRecordingOrgIdsInBatches();
+    backfillRecordingOrgIdsInBatches().catch((err) => {
+      console.warn(
+        "[db] recording org-id backfill failed; it will retry in a later process:",
+        err instanceof Error ? err.message : err,
+      );
+    });
   }, 1_000);
   if (typeof timer.unref === "function") timer.unref();
 }
@@ -211,6 +217,24 @@ const mediaCleanupMigration = {
   name: "recording-durable-media-cleanup",
   sql: recordingMediaCleanupMigration,
 }; // raw-sql-ok: fixed additive DDL with no runtime interpolation; the shared definition is exercised on PostgreSQL and PGlite.
+
+const captureTablesMigrationEntry = {
+  version: 111,
+  name: "clips-agent-motion-capture",
+  sql: captureTablesMigration,
+}; // raw-sql-ok: fixed additive DDL with no runtime interpolation; motion-capture.test.ts runs the same definition on PGlite.
+
+const captureSessionPendingOutcomeEntry = {
+  version: 112,
+  name: "clips-capture-session-pending-outcome",
+  sql: captureSessionPendingOutcomeMigration,
+}; // raw-sql-ok: fixed additive DDL with no runtime interpolation; db.spec.ts and motion-capture.test.ts apply it on PGlite.
+
+const captureMarkersMigrationEntry = {
+  version: 113,
+  name: "clips-capture-markers",
+  sql: captureMarkersMigration,
+}; // raw-sql-ok: fixed additive DDL with no runtime interpolation; db.spec.ts and motion-capture.test.ts apply it on PGlite.
 
 export const migrations = runMigrations(
   orderMigrationsByVersion([
@@ -1467,52 +1491,31 @@ export const migrations = runMigrations(
       version: 106,
       name: "recording-comments-copy-to-review-kit",
       sql: {},
-      run: copyRecordingCommentsOnce,
+      run: async () => {},
     },
     {
       version: 107,
       name: "recording-comments-copy-to-review-kit-again",
       sql: {},
-      run: copyRecordingCommentsOnce,
+      run: async () => {},
     },
+    {
+      version: 109,
+      name: "recording-comments-add-missing-to-review-kit",
+      sql: {},
+      run: async () => {},
+    },
+    {
+      version: 110,
+      name: "recording-capture-metadata",
+      sql: `ALTER TABLE recordings ADD COLUMN IF NOT EXISTS capture_metadata_json TEXT`,
+    },
+    captureTablesMigrationEntry,
+    captureSessionPendingOutcomeEntry,
+    captureMarkersMigrationEntry,
   ]),
   { table: "clips_migrations" },
 );
-
-async function copyRecordingCommentsOnce(): Promise<MigrationRunResult> {
-  let report: RecordingCommentCopyReport;
-  try {
-    report = await copyRecordingCommentsToReviewKit();
-  } catch (error) {
-    console.error(
-      "[db] Couldn't copy recording comments to the review kit; it runs again on the next start:",
-      error instanceof Error ? error.message : error,
-    );
-    return deferMigration();
-  }
-  const summary = `[db] Copied ${report.comments} comment(s) on ${report.recordings} recording(s) to the review kit: ${report.replies} replies, ${report.repliesWithoutParent} replies without a parent, ${report.resolved} resolved, ${report.reactions} reactions`;
-  if (report.kitWrittenComments.length > 0) {
-    console.warn(
-      `[db] Kept ${report.kitWrittenComments.length} recording comment(s) that were written through the review kit's own actions and aren't in Clips:`,
-      report.kitWrittenComments.slice(0, 20),
-    );
-  }
-  if (report.orphanedReplies.length > 0) {
-    console.warn(
-      `[db] Deleted ${report.orphanedReplies.length} recording comment(s) written through the review kit's own actions in a thread Clips deleted:`,
-      report.orphanedReplies.slice(0, 20),
-    );
-  }
-  if (report.differences.length > 0 || report.failedRecordings.length > 0) {
-    console.warn(
-      `${summary}; ${report.failedRecordings.length} recording(s) failed and ${report.differences.length} comment(s) still differ:`,
-      report.failedRecordings.slice(0, 20),
-      report.differences.slice(0, 20),
-    );
-    return deferMigration();
-  }
-  console.log(summary);
-}
 
 async function syncWorkspacesToOrganizations(): Promise<MigrationRunResult> {
   const exec = getDbExec();

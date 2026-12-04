@@ -69,6 +69,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "時間切れになりました",
   "agent.failureReason.response": "使える結果がありません",
   "agent.closed": "終了しました",
+  "approvals.noApprovals": "承認なし",
+  "approvals.noApprovalsDescription":
+    "このアプリのチャットと、外部から接続したエージェントで、確認せずにアクションを実行します。ロックされたアクションは引き続き確認し、アクションが求める場合、外部エージェントは引き続きレビューページを経由します。",
+  "approvals.actionsTitle": "確認できるアクション",
+  "approvals.actionsDescription":
+    "このアプリのチャットで、実行前に確認するアクションを選びます。Claude Code など外部から接続したエージェントは、「承認なし」がオンでない限り引き続き確認します。",
+  "approvals.ask": "確認する",
+  "approvals.dontAsk": "確認しない",
+  "approvals.someCalls": "一部の呼び出しで確認",
+  "approvals.locked": "ロック中",
+  "approvals.lockedReason":
+    "アプリによりオフにできません。この操作に承認が必要なときは毎回確認します。",
+  "approvals.coveredByNoApprovals": "「承認なし」がオンの間は確認しません。",
+  "approvals.saveError":
+    "この選択を保存できませんでした。もう一度お試しください。",
+  "approvals.loadError": "アクションを読み込めませんでした。",
+  "approvals.retry": "再試行",
+  "approvals.empty": "このアプリには承認を求めるアクションがありません。",
+  "approvals.askLabel": "{{action}} の実行前に確認する",
   "approval.alwaysAllow": "常に許可",
   "approval.alwaysAllowHint":
     "この完全に同じコマンドを承認し、今後も常に許可します",
@@ -139,6 +158,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "まだ要約が表示されていません。再試行できますが、エージェントが処理中の可能性があります。",
   "onboarding.back": "戻る",
+  "onboarding.authSocialSignInLabel": "ホストでソーシャルサインインを設定する",
+  "onboarding.authSocialSignInDescription":
+    "Google サインインには、GOOGLE_SIGN_IN_CLIENT_ID と GOOGLE_SIGN_IN_CLIENT_SECRET、または GOOGLE_CLIENT_ID と GOOGLE_CLIENT_SECRET を設定してください。GitHub サインインには、GITHUB_CLIENT_ID と GITHUB_CLIENT_SECRET を設定してください。",
   "onboarding.chooseRole": "役割を選択",
   "onboarding.customizeRole": "あなた向けにカスタマイズしましょう。",
   "onboarding.roleQuestion": "あなたの役割に最も当てはまるものは？",
@@ -2857,6 +2879,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "設定メニューを開く",
   "settingsShell.page.apiKeys": "API キー",
   "settingsShell.page.appGeneral": "一般",
+  "settingsShell.page.approvals": "承認",
   "settingsShell.page.apps": "アプリ",
   "settingsShell.page.audit": "監査ログ",
   "settingsShell.page.auth": "認証",
@@ -3264,6 +3287,45 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptReconnect": "再接続",
   "settingsModel.chatgptSelectAccount": "ChatGPTアカウント",
   "settingsModel.chatgptUsageLimit": "ChatGPTプランの使用上限に達しました。",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "コメントで Claude Code と Codex をメンションできます。T3 Code を通じて、あなたのコンピューター上で、あなた自身のプランで動作します。",
+  "settingsModel.t3CodeConnect": "接続",
+  "settingsModel.t3CodeReadOnly": "読み取り専用",
+  "settingsModel.t3CodeCanStart": "スレッドを開始可能",
+  "settingsModel.t3CodeReadOnlyHint":
+    "読み取り専用ではスレッドを開始できません。再接続して Supervised 以上を選ぶと、エージェントが返信できます。",
+  "settingsModel.t3CodeNoAgents":
+    "T3 Code に Claude Code も Codex もサインインしていません。",
+  "settingsModel.t3CodeSignInAgain":
+    "{{date}} に T3 から再サインインを求められます。",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code がこのサインインを終了しました。再接続すると、もう一度エージェントをメンションできます。",
+  "settingsModel.t3CodeUnreachable":
+    "T3 Code に接続できません。起動していること、このコンピューターで T3 Connect がオンになっていることを確認してください。",
+  "settingsModel.t3CodeDialogTitle": "T3 Code を接続",
+  "settingsModel.t3CodeDialogDescription":
+    "メンションはあなたのコンピューター上の T3 Code に送られます。Claude Code と Codex のサインイン情報はそこに残り、このアプリからは見えません。",
+  "settingsModel.t3CodeDialogStep1":
+    "エージェントを動かすコンピューターの T3 Code で Settings › Sharing & access を開き、Use in another app (MCP)、Something else… の順に選んで URL をコピーします。",
+  "settingsModel.t3CodeDialogStep2":
+    "ここに貼り付けます。このアプリがコンピューターに届くよう、T3 Connect をオンにしておく必要があります。",
+  "settingsModel.t3CodeAddressLabel": "T3 Code の MCP URL",
+  "settingsModel.t3CodeAccessHint":
+    "次に、このアプリに何を許可するかを T3 Code が尋ねます。エージェントが返信できるよう Supervised 以上を選んでください。",
+  "settingsModel.t3CodeContinue": "T3 Code へ進む",
+  "settingsModel.t3CodeChecking": "確認中…",
+  "settingsModel.t3CodeAddressHttp":
+    "T3 Connect の https アドレスを使ってください。http のアドレスではサインインを完了できません。",
+  "settingsModel.t3CodeAddressInvalid":
+    "Web アドレスではありません。T3 Code の Copy MCP URL でコピーしてください。",
+  "settingsModel.t3CodeAddressNotMcp":
+    "アドレスは /mcp で終わる必要があります。T3 Code の Copy MCP URL でコピーしてください。",
+  "settingsModel.t3CodeAddressUnreachable":
+    "そのアドレスで T3 Code に接続できません。T3 Code でこのコンピューターの T3 Connect をオンにし、Copy MCP URL のアドレスを使ってください。",
+  "settingsModel.t3CodeDisconnectTitle": "T3 Code の接続を解除しますか？",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code と Codex が @ メニューから消え、T3 Code にこのサインインの終了を依頼します。いつでも再接続できます。",
   "settingsModel.checkAgain": "もう一度確認",
   "settingsModel.checkedJustNow": "たった今確認しました。",
   "settingsModel.checkedOn": "{{date}} に確認しました。",
@@ -3695,9 +3757,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "デフォルトのモデルを使用",
   "composer.modelDescription.claude-opus-5-5":
     "複雑な作業に最も高性能な Claude モデル",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "複雑な推論に最も高性能な GPT モデル",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "複雑な作業に最も高性能な Gemini モデル",
   "composer.modelDescription.claude-sonnet-5-5":
     "日常の作業に速度と性能のバランスが取れたモデル",
@@ -3707,7 +3769,7 @@ const messages: ToolkitAgentChatTranslation = {
     "短いタスク向けの最速の Claude モデル",
   "composer.modelDescription.gpt-6-luna":
     "日常タスク向けの高速で低コストな GPT モデル",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "日常タスク向けの高速な Gemini モデル",
   "composer.modelDescription.gpt-5-4-mini": "小型で低コストな GPT モデル",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4016,6 +4078,93 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.views.yours": "自分のビュー",
   "filters.views.team": "全員と共有中",
   "filters.views.menu": "{{name}} のオプション",
+  "filters.menu.title": "フィルター",
+  "filters.menu.where": "条件",
+  "filters.menu.either": "いずれか",
+  "filters.menu.both": "両方",
+  "filters.menu.allOf": "すべて",
+  "filters.menu.wholeGroup": "グループ全体",
+  "filters.menu.everyLine": "すべての行",
+  "filters.menu.joinLabel": "{{line}} の前の「{{word}}」。変更",
+  "filters.menu.theGroup": "グループ",
+  "filters.menu.nowWord": "「{{word}}」になりました",
+  "filters.menu.nowWordWhole": "{{scope}}で「{{word}}」になりました",
+  "filters.menu.boxEither": "グループ: いずれか 1 つに合えばよい",
+  "filters.menu.boxAll": "グループ: すべての行に合う必要がある",
+  "filters.menu.addFilter": "フィルターを追加",
+  "filters.menu.addGroup": "グループを追加",
+  "filters.menu.addToGroup": "グループに追加",
+  "filters.menu.already": "{{field}} はすでにフィルターです",
+  "filters.menu.closeLine": "このフィルターを閉じる",
+  "filters.menu.removeLine": "フィルターを削除: {{line}}",
+  "filters.menu.removed": "{{line}} を削除しました",
+  "filters.menu.cleared": "フィルターをクリアしました",
+  "filters.menu.moreFor": "{{line}} のその他の操作",
+  "filters.menu.moreForGroup": "このグループのその他の操作",
+  "filters.menu.turnIntoGroup": "グループにする",
+  "filters.menu.groupWith": "{{line}} とグループにする",
+  "filters.menu.takeOut": "グループから出す",
+  "filters.menu.takenOut": "グループから出しました",
+  "filters.menu.ungroup": "グループを解除",
+  "filters.menu.ungrouped": "グループを解除しました",
+  "filters.menu.removeGroup": "グループを削除",
+  "filters.menu.duplicated": "複製しました",
+  "filters.menu.dragHandle": "{{line}} をドラッグ",
+  "filters.menu.dragStart": "{{line}} を持ち上げました",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "{{line}} の前",
+  "filters.menu.dragEndOfList": "末尾",
+  "filters.menu.dragEndOfGroup": "グループの末尾",
+  "filters.menu.dragEnd": "{{line}} をドロップしました",
+  "filters.menu.dragCancel": "{{line}} を元の場所に戻しました",
+  "filters.menu.cantMoveThere":
+    "グループは 2 階層までのため、そこには移動できません",
+  "filters.menu.clear": "フィルターをクリア",
+  "filters.menu.remove": "削除",
+  "filters.menu.duplicate": "複製",
+  "filters.menu.none": "フィルターはありません。",
+  "settingsShell.appGroup.connectToYourAgent": "エージェントに接続",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude、ChatGPT、Codex、Cursor、CLI エージェントからこのアプリを開いて操作するためのワンクリックプロンプトを表示します。",
+  "settingsShell.appGroup.googleBrokerRevoke": "取り消す",
+  "settingsShell.appGroup.googleBrokerAccount": "Google アカウントを選択",
+  "settingsShell.appGroup.googleBrokerAllow": "ID の一覧表示を許可",
+  "settingsShell.appGroup.googleBroker": "アプリ間の Google アクセス",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "承認済みアプリが Dispatch 経由で Google サービスを使用できるようにします。",
+  "settingsShell.appGroup.googleSuiteConnect": "Googleを一度だけ接続",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "GmailまたはカレンダーをつなぐとMailとカレンダーの両方の権限をまとめて確認するため、同じGoogleアカウントで再ログインなしに両方を使えます。",
+  "googleServices.ready": "利用可能",
+  "googleServices.allow": "許可",
+  "googleServices.reconnect": "再接続",
+  "googleServices.retry": "再試行",
+  "googleServices.loadFailed": "Googleのアクセス状況を確認できませんでした。",
+  "connectAgent.pillLabel": "エージェントに接続",
+  "connectAgent.copiedLabel": "プロンプトをコピーしました",
+  "connectAgent.copyFailed": "プロンプトをコピーできませんでした",
+  "connectAgent.menuItem": "エージェントに接続",
+  "connectAgent.copiedToast":
+    "プロンプトをコピーしました — Claude、ChatGPT、Codex、またはエージェントに貼り付けてください",
+  "connectAgent.pillAriaLabel":
+    "このアプリをエージェントに接続するプロンプトをコピー",
+  "approvalsTab.askBeforeRowChanges": "エージェントが行を変更する前に確認する",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "エージェントはコレクションの行を変更する前に確認します。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "「承認なし」がオンのため、エージェントは確認しません。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "すべて既読にする",
+  "notifications.empty": "通知はまだありません。",
+  "notifications.browserPrompt":
+    "新しい通知をシステムのポップアップで受け取ります。",
+  "notifications.enableBrowser": "有効にする",
+  "notifications.dismiss": "通知を閉じる",
+  "notifications.unread_one": "未読 {{count}} 件",
+  "notifications.unread_other": "未読 {{count}} 件",
+  "notifications.severity.info": "情報",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "重大",
 };
 
 export default messages;

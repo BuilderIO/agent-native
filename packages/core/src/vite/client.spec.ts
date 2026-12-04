@@ -2222,7 +2222,7 @@ describe("route warmup config", () => {
     expect(defineConfig().build?.rolldownOptions?.output).toBeUndefined();
   });
 
-  it("warms workspace routes on intent without competing with initial app data", () => {
+  it("enables viewport warmup for workspace child apps by default while respecting overrides", () => {
     vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
     try {
       const config = defineConfig();
@@ -2230,16 +2230,16 @@ describe("route warmup config", () => {
         String(config.define?.__AGENT_NATIVE_ROUTE_WARMUP_CONFIG__),
       );
       expect(warmup).toMatchObject({
-        strategy: "intent",
+        strategy: "viewport",
         data: true,
         modules: true,
       });
-      const explicit = defineConfig({ routeWarmup: "viewport" });
+      const explicit = defineConfig({ routeWarmup: "intent" });
       expect(
         JSON.parse(
           String(explicit.define?.__AGENT_NATIVE_ROUTE_WARMUP_CONFIG__),
         ).strategy,
-      ).toBe("viewport");
+      ).toBe("intent");
       const disabled = defineConfig({ routeWarmup: false });
       expect(
         JSON.parse(
@@ -3134,6 +3134,38 @@ describe("agentNative Vite plugin preset", () => {
     });
   });
 
+  it("binds the dev server to loopback while AUTH_DISABLED is on", async () => {
+    const plugins = flatPlugins(agentNative());
+    const configPlugin = plugins.find((p) => p?.name === "agent-native-config");
+    const serverHost = async (host?: string) => {
+      const previousCwd = process.cwd();
+      process.chdir(path.join(repositoryRoot(), "templates/chat"));
+      try {
+        const config = await configPlugin.config(
+          host === undefined ? {} : { server: { host } },
+          { command: "serve", mode: "development" },
+        );
+        return config.server.host;
+      } finally {
+        process.chdir(previousCwd);
+      }
+    };
+
+    vi.stubEnv("AUTH_DISABLED", "");
+    vi.stubEnv("FUSION_ENVIRONMENT", "");
+    vi.stubEnv("FUSION_POD_UID", "");
+    try {
+      expect(await serverHost()).toBe("::");
+      vi.stubEnv("AUTH_DISABLED", "true");
+      expect(await serverHost()).toBe("127.0.0.1");
+      expect(await serverHost("0.0.0.0")).toBe("0.0.0.0");
+      vi.stubEnv("FUSION_POD_UID", "pod-1");
+      expect(await serverHost()).toBe("::");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("denies the served roots' .agent-native state, scoped to those roots", async () => {
     const plugins = flatPlugins(agentNative());
     const configPlugin = plugins.find((p) => p?.name === "agent-native-config");
@@ -3267,6 +3299,31 @@ describe("agentNative Vite plugin preset", () => {
     } finally {
       fs.rmSync(home, { recursive: true, force: true });
     }
+  });
+
+  it("resolves the app's aliases before its own, so one can replace an @/ module", async () => {
+    const plugins = flatPlugins(
+      agentNative({
+        aliases: { "@/design-system": "/tmp/alternate/design-system.ts" },
+      }),
+    );
+    const configPlugin = plugins.find((p) => p?.name === "agent-native-config");
+
+    const previousCwd = process.cwd();
+    let config: { resolve: { alias: { find: unknown }[] } };
+    process.chdir(path.join(repositoryRoot(), "templates/chat"));
+    try {
+      config = await configPlugin.config(
+        {},
+        { command: "build", mode: "production" },
+      );
+    } finally {
+      process.chdir(previousCwd);
+    }
+
+    const finds = config.resolve.alias.map((alias) => alias.find);
+    expect(finds.indexOf("@/design-system")).toBeGreaterThanOrEqual(0);
+    expect(finds.indexOf("@/design-system")).toBeLessThan(finds.indexOf("@"));
   });
 
   it("leaves build.sourcemap off and adds no Sentry plugin without upload config", async () => {

@@ -3,6 +3,7 @@ import * as React from "react";
 
 import { isComposingKey } from "../is-composing-key.js";
 import { Badge } from "./badge.js";
+import { InspectorSelectPopup } from "./inspector.js";
 import {
   bindPropertyToken,
   findPropertyToken,
@@ -12,7 +13,6 @@ import {
 import {
   Select,
   SelectItem,
-  SelectPopup,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
@@ -96,7 +96,7 @@ export function PropertyTokenField<T>({
   mixed?: { label: string; detach: () => void };
   detachLabel?: string;
   missingLabel?: string;
-  container?: React.ComponentProps<typeof SelectPopup>["container"];
+  container?: React.ComponentProps<typeof InspectorSelectPopup>["container"];
 }) {
   const description = React.useId();
   const trigger = React.useRef<HTMLButtonElement>(null);
@@ -173,7 +173,7 @@ export function PropertyTokenField<T>({
                   <span>{text}</span>
                 ) : (
                   <Badge
-                    variant="surface"
+                    variant="outline"
                     color="gray"
                     className="property-token-badge"
                     title={text}
@@ -187,7 +187,7 @@ export function PropertyTokenField<T>({
               </SelectValue>
             )}
           </SelectTrigger>
-          <SelectPopup
+          <InspectorSelectPopup
             container={container}
             finalFocus={trigger}
             className="property-token-popup"
@@ -205,7 +205,7 @@ export function PropertyTokenField<T>({
             )}
             {bound && tokens.length > 0 && <SelectSeparator />}
             <TokenOptions tokens={tokens} format={format} swatch={swatch} />
-          </SelectPopup>
+          </InspectorSelectPopup>
         </Select>
       )}
     </div>

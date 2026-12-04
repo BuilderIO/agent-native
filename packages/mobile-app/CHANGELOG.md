@@ -33,6 +33,174 @@
 - An invalid Clips library response shows an error instead of an empty
   library.
 
+## 0.1.219
+
+### Patch Changes
+
+- Updated dependencies [533f6ed]
+- Updated dependencies [c003319]
+- Updated dependencies
+- Updated dependencies [2452408]
+  - @agent-native/core@0.237.2
+  - @agent-native/agentkit@0.237.2
+
+## 0.1.218
+
+### Patch Changes
+
+- Updated dependencies [c8cc164]
+- Updated dependencies [b3da817]
+- Updated dependencies
+- Updated dependencies [7ec3179]
+  - @agent-native/core@0.237.1
+  - @agent-native/agentkit@0.237.1
+
+## 0.1.217
+
+### Patch Changes
+
+- Updated dependencies [b2684e1]
+- Updated dependencies [42d4504]
+- Updated dependencies [496f077]
+- Updated dependencies [2583c3a]
+- Updated dependencies [79faf9a]
+- Updated dependencies [c770674]
+- Updated dependencies [8fc9b6b]
+- Updated dependencies [b2684e1]
+- Updated dependencies [69e2298]
+- Updated dependencies [6ad3f7a]
+- Updated dependencies [839a2ee]
+- Updated dependencies [28f803a]
+- Updated dependencies [7d14c2a]
+- Updated dependencies
+- Updated dependencies [75904e1]
+- Updated dependencies [91eea85]
+- Updated dependencies [82fa8bb]
+- Updated dependencies [4465d33]
+- Updated dependencies [f5f7949]
+- Updated dependencies [25d183c]
+- Updated dependencies [28528c9]
+  - @agent-native/core@0.237.0
+  - @agent-native/agentkit@0.237.0
+
+## 0.1.216
+
+### Patch Changes
+
+- Updated dependencies [9506dbd]
+- Updated dependencies [7fb3c47]
+- Updated dependencies [5b4dafb]
+- Updated dependencies [4916392]
+- Updated dependencies [378cc07]
+- Updated dependencies [ef3cfe6]
+- Updated dependencies [ffa5724]
+- Updated dependencies [6c84762]
+- Updated dependencies [c874ba0]
+- Updated dependencies [876f962]
+- Updated dependencies [ac6021e]
+- Updated dependencies [8df34ec]
+- Updated dependencies [44df68a]
+- Updated dependencies [a1af52d]
+- Updated dependencies [dd0b659]
+- Updated dependencies [21d839a]
+- Updated dependencies
+- Updated dependencies [30026a8]
+- Updated dependencies [5a4163d]
+- Updated dependencies [7b3b58c]
+- Updated dependencies [4ed2641]
+- Updated dependencies [040332c]
+- Updated dependencies [8cda728]
+- Updated dependencies [d92bb25]
+- Updated dependencies [b1e9f0e]
+- Updated dependencies [bc41fc8]
+- Updated dependencies [8dcf062]
+- Updated dependencies [88b36c0]
+  - @agent-native/core@0.236.0
+  - @agent-native/agentkit@0.236.0
+
+## 0.1.215
+
+### Patch Changes
+
+- Updated dependencies [ccbd078]
+- Updated dependencies [b0dbd8b]
+- Updated dependencies [67fbc39]
+- Updated dependencies [6c648b3]
+- Updated dependencies
+- Updated dependencies [c1b7403]
+- Updated dependencies [d70dc40]
+- Updated dependencies [b29387a]
+- Updated dependencies [c34a832]
+- Updated dependencies [d74c9e8]
+- Updated dependencies [c5ea04e]
+- Updated dependencies [52757ad]
+  - @agent-native/core@0.235.1
+  - @agent-native/agentkit@0.235.1
+
+## 0.1.214
+
+### Patch Changes
+
+- Updated dependencies [0a08ec4]
+- Updated dependencies [4ce600d]
+- Updated dependencies [a3032a6]
+- Updated dependencies [e2b0256]
+- Updated dependencies [4c03a31]
+- Updated dependencies [9a8fff4]
+- Updated dependencies [581bf53]
+- Updated dependencies [f0dadea]
+- Updated dependencies [8c8475a]
+- Updated dependencies [3cf91b8]
+- Updated dependencies [dbbbd2d]
+- Updated dependencies [890321f]
+- Updated dependencies [5a5160b]
+- Updated dependencies
+- Updated dependencies [fbb491e]
+- Updated dependencies [415f03e]
+- Updated dependencies [4827e48]
+- Updated dependencies [4827e48]
+- Updated dependencies [4827e48]
+- Updated dependencies [e792a5e]
+  - @agent-native/core@0.235.0
+  - @agent-native/agentkit@0.235.0
+
+## 0.1.213
+
+### Patch Changes
+
+- Updated dependencies [4a34f01]
+- Updated dependencies [33e0e8c]
+- Updated dependencies [7210d1c]
+- Updated dependencies [1c54a03]
+- Updated dependencies [f3976d7]
+- Updated dependencies [e466d90]
+- Updated dependencies [feadc42]
+- Updated dependencies [2573f75]
+- Updated dependencies [135e0a3]
+- Updated dependencies [1419c5a]
+- Updated dependencies [14b0089]
+- Updated dependencies [fa3a0fd]
+- Updated dependencies [fe85161]
+- Updated dependencies
+- Updated dependencies [bf2d0b4]
+- Updated dependencies [f7de4d5]
+- Updated dependencies [7f630e8]
+- Updated dependencies [e023573]
+- Updated dependencies [d1f5fae]
+- Updated dependencies [309bd05]
+- Updated dependencies [d114e46]
+- Updated dependencies [8b8f1a3]
+- Updated dependencies [0315ffa]
+- Updated dependencies [124141d]
+- Updated dependencies [e11a707]
+- Updated dependencies [559944d]
+- Updated dependencies [343d243]
+- Updated dependencies [2a4c4f5]
+- Updated dependencies [a07c17a]
+- Updated dependencies [971ad70]
+  - @agent-native/core@0.234.0
+  - @agent-native/agentkit@0.234.0
+
 ## 0.1.212
 
 ### Patch Changes
@@ -3058,79 +3226,5 @@
 - Updated dependencies [557e694]
 - Updated dependencies [318819b]
   - @agent-native/core@0.175.4
-
-## 0.1.120
-
-### Patch Changes
-
-- Updated dependencies [c30393d]
-  - @agent-native/core@0.175.3
-
-## 0.1.119
-
-### Patch Changes
-
-- Updated dependencies [96d0181]
-- Updated dependencies [462f53c]
-- Updated dependencies
-- Updated dependencies [84ab540]
-  - @agent-native/core@0.175.2
-
-## 0.1.118
-
-### Patch Changes
-
-- Updated dependencies [5a045bf]
-- Updated dependencies
-  - @agent-native/core@0.175.1
-
-## 0.1.117
-
-### Patch Changes
-
-- Updated dependencies [73ff8c5]
-- Updated dependencies [da836e2]
-- Updated dependencies
-- Updated dependencies [de5ba2d]
-- Updated dependencies [cf473dc]
-- Updated dependencies [6c71a21]
-  - @agent-native/core@0.175.0
-
-## 0.1.116
-
-### Patch Changes
-
-- Updated dependencies [bb282b1]
-- Updated dependencies [a9aa623]
-- Updated dependencies
-- Updated dependencies [615c5d5]
-  - @agent-native/core@0.174.2
-
-## 0.1.115
-
-### Patch Changes
-
-- Updated dependencies [5e57bc6]
-- Updated dependencies [7d90274]
-- Updated dependencies [7d5cce0]
-- Updated dependencies [a63c4b3]
-- Updated dependencies
-- Updated dependencies [a026821]
-  - @agent-native/core@0.174.1
-
-## 0.1.114
-
-### Patch Changes
-
-- Updated dependencies [d9e978f]
-- Updated dependencies [b4c3864]
-- Updated dependencies [b4c3864]
-- Updated dependencies [b4c3864]
-- Updated dependencies [536e193]
-- Updated dependencies
-- Updated dependencies [b4c3864]
-- Updated dependencies [f22b29b]
-- Updated dependencies [eae6742]
-  - @agent-native/core@0.174.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

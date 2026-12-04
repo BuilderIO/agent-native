@@ -282,6 +282,7 @@ import {
   CONTINUE_UNAVAILABLE_CODE,
   type ContinueTrigger,
 } from "./auto-continue.js";
+import { ensureBuilderModelKnown } from "./builder-gateway-models.js";
 import { clipHead } from "./clip-text.js";
 import {
   connectionRequiredMessage,
@@ -293,6 +294,7 @@ import {
   buildSystemManifestSections,
   readContextXraySystemSections,
 } from "./context-xray/manifest.js";
+import { loadLeaveOutForRun } from "./context-xray/run-leave-out.js";
 import { AGENT_INTERNAL_CONTINUE_PROMPT } from "./continuation-prompt.js";
 import {
   AGENT_CHAT_BROWSER_SESSION_ID_FIELD,
@@ -454,6 +456,7 @@ import {
   incompleteAgentRunFailure,
   PRIVATE_HISTORY_UNRECOVERABLE_ERROR_CODE,
   RUN_RATE_LIMITED_MESSAGE,
+  stoppedRunSummary,
   TOOL_CALL_JOURNAL_UNREADABLE_ERROR_CODE,
   TOOL_CALL_JOURNAL_UNREADABLE_MESSAGE,
 } from "./run-errors.js";
@@ -1439,6 +1442,8 @@ export interface ActionEntry {
   mcpScript?: "read" | "write";
   /** See `mcpScriptWrite` in `defineAction`. */
   mcpScriptWrite?: import("../action.js").McpScriptWriteContract;
+  /** See `mcpScriptApproval` in `defineAction`. */
+  mcpScriptApproval?: import("../action.js").McpScriptApprovalContract;
   mcpOutputContract?: import("../action-output-contract.js").ActionMcpOutputContract;
   /** Hints the framework supplies for an action that declares none, such as a
    *  file a dev server discovers. MCP advertises them only when
@@ -3568,7 +3573,8 @@ function engineStopError(
         ((event.statusCode === undefined ||
           event.statusCode === 400 ||
           event.statusCode === 422) &&
-          isInvalidAttachmentProviderMessage(error))));
+          (event.attachmentRejection === true ||
+            isInvalidAttachmentProviderMessage(error)))));
   const names = parts.flatMap((part) =>
     part.type === "file" && part.filename ? [`"${part.filename}"`] : [],
   );
@@ -7765,7 +7771,7 @@ export async function confirmQueuedRunInterrupt(input: {
   return "pending";
 }
 
-export async function runAgentLoop(opts: {
+async function runAgentLoopInternal(opts: {
   engine: AgentEngine;
   model: string;
   systemPrompt: string;
@@ -7866,7 +7872,9 @@ export async function runAgentLoop(opts: {
   /** Unattended MCP runs require approval for every prepared write call. */
   requireWriteApproval?: boolean;
   processors?: Processor[];
+  lateOutcomes: Set<Promise<void>>;
 }): Promise<AgentLoopUsage> {
+  const { lateOutcomes } = opts;
   const {
     engine,
     systemPrompt: providedSystemPrompt,
@@ -7961,6 +7969,9 @@ export async function runAgentLoop(opts: {
     });
   };
   if (followUpRunId) send({ type: "suggestions", suggestions: [] });
+  if (engine.name === "builder") {
+    await ensureBuilderModelKnown(opts.model);
+  }
   let model = normalizeModelForEngine(engine, opts.model);
   let settlementCandidate = false;
   let settledEmptyFinal = false;
@@ -9353,7 +9364,12 @@ export async function runAgentLoop(opts: {
           }
           throw new EngineError(
             "Conversation has grown too long. The agent tried to recover automatically but the context is still too large. You can continue in a new chat, or ask the agent to summarize the conversation and continue.",
-            { errorCode: "context_length_exceeded" },
+            {
+              errorCode: "context_length_exceeded",
+              ...(err instanceof EngineError
+                ? { requestId: err.requestId, requestShape: err.requestShape }
+                : {}),
+            },
           );
         }
         const retryAfterMs =
@@ -11480,6 +11496,12 @@ export async function runAgentLoop(opts: {
         input: liveToolInput as Record<string, string>,
       });
 
+      const lateOutcomeDecision = new AbortController();
+      const lateOutcomeReady = new Promise<void>((resolve) => {
+        lateOutcomeDecision.signal.addEventListener("abort", () => resolve(), {
+          once: true,
+        });
+      });
       try {
         const cacheKey =
           actionIsReadOnly && actionEntry.dedupe !== false
@@ -11809,8 +11831,9 @@ export async function runAgentLoop(opts: {
             };
             const zombieLedgerPromise = actionPromise.then(
               async (zombieRaw: unknown) => {
+                lateOutcomes.add(zombieLedgerPromise);
                 try {
-                  await new Promise<void>((resolve) => setTimeout(resolve, 0));
+                  await lateOutcomeReady;
                   if (!toolResultLost) return;
                   // A call is recovered only when it may have written.
                   if (ranEffect({}).effect === "none") return;
@@ -11900,8 +11923,8 @@ export async function runAgentLoop(opts: {
                 }
               },
               async (error: unknown) => {
-                // Let the race record which rejection it actually handled.
-                await new Promise<void>((resolve) => setTimeout(resolve, 0));
+                lateOutcomes.add(zombieLedgerPromise);
+                await lateOutcomeReady;
                 if (
                   !actionRaceFailure ||
                   Object.is(actionRaceFailure.error, error) ||
@@ -11932,6 +11955,10 @@ export async function runAgentLoop(opts: {
                   "late-action-rejection",
                 );
               },
+            );
+            void zombieLedgerPromise.then(
+              () => lateOutcomes.delete(zombieLedgerPromise),
+              () => lateOutcomes.delete(zombieLedgerPromise),
             );
             void retainRequestDbPoolScope(zombieLedgerPromise);
           }
@@ -12303,6 +12330,7 @@ export async function runAgentLoop(opts: {
           executionStepFinalizationAttempted = false;
           executionStepOutcomeRecorded = true;
         }
+        lateOutcomeDecision.abort();
 
         toolDonePersistenceFailed = true;
         unknownOutcomeCause = toolResultLost
@@ -12375,6 +12403,7 @@ export async function runAgentLoop(opts: {
             : {}),
         };
       } finally {
+        lateOutcomeDecision.abort();
         if (!toolDoneEmitted && !toolDonePersistenceFailed) {
           const result = `Error running ${toolCall.name}: tool execution ended before returning a result.`;
           unknownOutcomeCause = "interruption";
@@ -12747,6 +12776,34 @@ export async function runAgentLoop(opts: {
     reportOutcome({ state: "completed" });
   }
   return usage;
+}
+
+export async function runAgentLoop(
+  opts: Omit<Parameters<typeof runAgentLoopInternal>[0], "lateOutcomes">,
+): Promise<AgentLoopUsage> {
+  const lateOutcomes = new Set<Promise<void>>();
+  try {
+    return await runAgentLoopInternal({ ...opts, lateOutcomes });
+  } finally {
+    await Promise.resolve();
+    if (lateOutcomes.size > 0) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const lateWait = { timedOut: false };
+      const deadline = new Promise<void>((resolve) => {
+        timer = setTimeout(() => {
+          lateWait.timedOut = true;
+          resolve();
+        }, 1_000);
+      });
+      try {
+        while (!lateWait.timedOut && lateOutcomes.size > 0) {
+          await Promise.race([Promise.allSettled([...lateOutcomes]), deadline]);
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  }
 }
 
 function backgroundChatProgressRunId(turnId: string): string {
@@ -13154,6 +13211,20 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       // coercion-ok: outcome observers cannot change run completion.
       // Outcome observers are telemetry/protocol adapters and cannot alter the run.
     }
+    const completedTools: string[] = [];
+    const failedTools: string[] = [];
+    for (const event of localTurnEvents) {
+      if (event.type !== "tool_done") continue;
+      (event.isError === true ? failedTools : completedTools).push(event.tool);
+    }
+    await send({
+      type: "text",
+      text: stoppedRunSummary({
+        completedTools,
+        failedTools,
+        reason: failure.message,
+      }),
+    });
     throw new IncompleteAgentRunError(failure, usage);
   }
   return usage;
@@ -16739,6 +16810,9 @@ export function createProductionAgentHandler(
       }),
     );
     workerStep("model_done");
+    if (engine.name === "builder") {
+      await ensureBuilderModelKnown(modelSelection.model);
+    }
     const model = normalizeModelForEngine(engine, modelSelection.model);
     let effectiveModel = model;
     let modelSelectionSource: AgentModelSelectionSource | "experiment" =
@@ -16920,6 +16994,10 @@ export function createProductionAgentHandler(
       if (ownerEmail && !promptRunContext.owner) {
         promptRunContext.owner = ownerEmail;
       }
+      promptRunContext.contextLeaveOut = await loadLeaveOutForRun(
+        ownerEmail,
+        threadId,
+      );
     }
 
     const isChainedBackgroundContinuation =

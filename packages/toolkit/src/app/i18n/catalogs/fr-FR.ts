@@ -69,6 +69,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Temps écoulé",
   "agent.failureReason.response": "Résultat inutilisable",
   "agent.closed": "a fermé",
+  "approvals.noApprovals": "Aucune approbation",
+  "approvals.noApprovalsDescription":
+    "Exécuter les actions sans demander, dans le chat de cette app et pour les agents que vous connectez de l’extérieur. Les actions verrouillées demandent toujours, et les agents externes passent toujours par la page de vérification quand une action l’exige.",
+  "approvals.actionsTitle": "Actions qui peuvent demander",
+  "approvals.actionsDescription":
+    "Choisissez quelles actions demandent avant de s’exécuter dans le chat de cette app. Les agents que vous connectez de l’extérieur, comme Claude Code, demandent toujours, sauf si « Aucune approbation » est activé.",
+  "approvals.ask": "Demander",
+  "approvals.dontAsk": "Ne pas demander",
+  "approvals.someCalls": "Demande pour certains appels",
+  "approvals.locked": "Verrouillée",
+  "approvals.lockedReason":
+    "L’app ne vous permet pas de le désactiver. Elle demande chaque fois que cette action nécessite une approbation.",
+  "approvals.coveredByNoApprovals":
+    "Ne demande pas tant que « Aucune approbation » est activé.",
+  "approvals.saveError": "Impossible d’enregistrer ce choix. Réessayez.",
+  "approvals.loadError": "Impossible de charger les actions.",
+  "approvals.retry": "Réessayer",
+  "approvals.empty": "Aucune action de cette app ne demande d’approbation.",
+  "approvals.askLabel": "Demander avant l’exécution de {{action}}",
   "approval.alwaysAllow": "Toujours autoriser",
   "approval.alwaysAllowHint":
     "Approuver et toujours autoriser cette commande exacte",
@@ -142,6 +161,10 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Aucun résumé n’est encore apparu. Vous pouvez réessayer, mais l’agent est peut-être toujours en train de travailler.",
   "onboarding.back": "Retour",
+  "onboarding.authSocialSignInLabel":
+    "Configurer la connexion sociale sur l’hôte",
+  "onboarding.authSocialSignInDescription":
+    "Définissez GOOGLE_SIGN_IN_CLIENT_ID et GOOGLE_SIGN_IN_CLIENT_SECRET, ou GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET, pour la connexion avec Google. Définissez GITHUB_CLIENT_ID et GITHUB_CLIENT_SECRET pour la connexion avec GitHub.",
   "onboarding.chooseRole": "Choisissez votre rôle",
   "onboarding.customizeRole": "Personnalisons cette expérience pour vous.",
   "onboarding.roleQuestion": "Quel choix décrit le mieux votre rôle ?",
@@ -3051,6 +3074,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Ouvrir le menu des paramètres",
   "settingsShell.page.apiKeys": "Clés API",
   "settingsShell.page.appGeneral": "Général",
+  "settingsShell.page.approvals": "Approbations",
   "settingsShell.page.apps": "Applications",
   "settingsShell.page.audit": "Journal d’audit",
   "settingsShell.page.auth": "Authentification",
@@ -3502,6 +3526,45 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptSelectAccount": "Compte ChatGPT",
   "settingsModel.chatgptUsageLimit":
     "La limite d’utilisation de votre forfait ChatGPT a été atteinte.",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "Mentionnez Claude Code et Codex dans les commentaires. Ils fonctionnent avec vos propres forfaits, sur votre ordinateur, via T3 Code.",
+  "settingsModel.t3CodeConnect": "Connecter",
+  "settingsModel.t3CodeReadOnly": "Lecture seule",
+  "settingsModel.t3CodeCanStart": "Peut démarrer des fils",
+  "settingsModel.t3CodeReadOnlyHint":
+    "La lecture seule ne permet pas de démarrer des fils. Reconnectez-vous et choisissez Supervised ou plus pour que vos agents puissent répondre.",
+  "settingsModel.t3CodeNoAgents":
+    "Aucun Claude Code ni Codex n’est connecté dans T3 Code.",
+  "settingsModel.t3CodeSignInAgain":
+    "T3 vous demandera de vous reconnecter le {{date}}.",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code a mis fin à cette connexion. Reconnectez-vous pour mentionner à nouveau vos agents.",
+  "settingsModel.t3CodeUnreachable":
+    "Impossible de joindre T3 Code. Vérifiez qu’il est lancé et que T3 Connect est activé pour cet ordinateur.",
+  "settingsModel.t3CodeDialogTitle": "Connecter T3 Code",
+  "settingsModel.t3CodeDialogDescription":
+    "Vos mentions vont à T3 Code sur votre ordinateur. Vos connexions à Claude Code et Codex y restent ; cette app ne les voit jamais.",
+  "settingsModel.t3CodeDialogStep1":
+    "Sur l'ordinateur où tourneront vos agents, ouvrez Settings › Sharing & access dans T3 Code, choisissez Use in another app (MCP), puis Something else…, et copiez l'URL.",
+  "settingsModel.t3CodeDialogStep2":
+    "Collez-la ici. T3 Connect doit être activé pour que cette app puisse joindre votre ordinateur.",
+  "settingsModel.t3CodeAddressLabel": "URL MCP de T3 Code",
+  "settingsModel.t3CodeAccessHint":
+    "Ensuite, T3 Code demande ce que cette app peut faire. Choisissez Supervised ou plus pour que vos agents puissent répondre.",
+  "settingsModel.t3CodeContinue": "Continuer vers T3 Code",
+  "settingsModel.t3CodeChecking": "Vérification…",
+  "settingsModel.t3CodeAddressHttp":
+    "Utilisez l’adresse https fournie par T3 Connect. Une simple adresse http ne permet pas de terminer la connexion.",
+  "settingsModel.t3CodeAddressInvalid":
+    "Ce n’est pas une adresse web. Copiez-la avec Copy MCP URL dans T3 Code.",
+  "settingsModel.t3CodeAddressNotMcp":
+    "L’adresse doit se terminer par /mcp. Copiez-la avec Copy MCP URL dans T3 Code.",
+  "settingsModel.t3CodeAddressUnreachable":
+    "Impossible de joindre T3 Code à cette adresse. Activez T3 Connect pour cet ordinateur dans T3 Code et utilisez l’adresse donnée par Copy MCP URL.",
+  "settingsModel.t3CodeDisconnectTitle": "Déconnecter T3 Code ?",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code et Codex quittent votre menu @, et T3 Code est invité à mettre fin à cette connexion. Vous pouvez vous reconnecter à tout moment.",
   "settingsModel.checkAgain": "Vérifier à nouveau",
   "settingsModel.checkedJustNow": "Vérifiée à l’instant.",
   "settingsModel.checkedOn": "Vérifiée le {{date}}.",
@@ -3957,9 +4020,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "Utilise le modèle par défaut",
   "composer.modelDescription.claude-opus-5-5":
     "Le modèle Claude le plus performant pour les tâches complexes",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "Le modèle GPT le plus performant pour le raisonnement complexe",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "Le modèle Gemini le plus performant pour les tâches complexes",
   "composer.modelDescription.claude-sonnet-5-5":
     "Vitesse et capacité équilibrées pour le travail quotidien",
@@ -3969,7 +4032,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Le modèle Claude le plus rapide pour les tâches courtes",
   "composer.modelDescription.gpt-6-luna":
     "Modèle GPT rapide et moins cher pour les tâches courantes",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Modèle Gemini rapide pour les tâches courantes",
   "composer.modelDescription.gpt-5-4-mini": "Petit modèle GPT peu coûteux",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4283,6 +4346,97 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.views.yours": "Vos vues",
   "filters.views.team": "Partagées avec tous",
   "filters.views.menu": "Options de {{name}}",
+  "filters.menu.title": "Filtrer",
+  "filters.menu.where": "Où",
+  "filters.menu.either": "soit",
+  "filters.menu.both": "les deux",
+  "filters.menu.allOf": "toutes",
+  "filters.menu.wholeGroup": "pour tout le groupe",
+  "filters.menu.everyLine": "pour chaque ligne",
+  "filters.menu.joinLabel": "« {{word}} » avant {{line}}. Modifier",
+  "filters.menu.theGroup": "le groupe",
+  "filters.menu.nowWord": "Désormais « {{word}} »",
+  "filters.menu.nowWordWhole": "Désormais « {{word}} » {{scope}}",
+  "filters.menu.boxEither": "Groupe : une seule suffit",
+  "filters.menu.boxAll": "Groupe : chaque ligne doit être vraie",
+  "filters.menu.addFilter": "Ajouter un filtre",
+  "filters.menu.addGroup": "Ajouter un groupe",
+  "filters.menu.addToGroup": "Ajouter au groupe",
+  "filters.menu.already": "{{field}} est déjà un filtre",
+  "filters.menu.closeLine": "Fermer ce filtre",
+  "filters.menu.removeLine": "Retirer le filtre : {{line}}",
+  "filters.menu.removed": "{{line}} retiré",
+  "filters.menu.cleared": "Filtres effacés",
+  "filters.menu.moreFor": "Plus pour {{line}}",
+  "filters.menu.moreForGroup": "Plus pour ce groupe",
+  "filters.menu.turnIntoGroup": "Transformer en groupe",
+  "filters.menu.groupWith": "Grouper {{line}} avec",
+  "filters.menu.takeOut": "Sortir du groupe",
+  "filters.menu.takenOut": "Sorti du groupe",
+  "filters.menu.ungroup": "Dégrouper",
+  "filters.menu.ungrouped": "Dégroupé",
+  "filters.menu.removeGroup": "Retirer le groupe",
+  "filters.menu.duplicated": "Dupliqué",
+  "filters.menu.dragHandle": "Faire glisser {{line}}",
+  "filters.menu.dragStart": "{{line}} saisi",
+  "filters.menu.dragOver": "{{line}} : {{place}}",
+  "filters.menu.dragBefore": "avant {{line}}",
+  "filters.menu.dragEndOfList": "à la fin",
+  "filters.menu.dragEndOfGroup": "à la fin du groupe",
+  "filters.menu.dragEnd": "{{line}} déposé",
+  "filters.menu.dragCancel": "{{line}} remis à sa place",
+  "filters.menu.cantMoveThere":
+    "Les groupes ont au plus deux niveaux, il ne peut donc pas aller là",
+  "filters.menu.clear": "Effacer les filtres",
+  "filters.menu.remove": "Retirer",
+  "filters.menu.duplicate": "Dupliquer",
+  "filters.menu.none": "Aucun filtre.",
+  "settingsShell.appGroup.connectToYourAgent": "Connecter à votre agent",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Affiche une invite en un clic pour ouvrir et piloter cette application depuis Claude, ChatGPT, Codex, Cursor ou un agent CLI.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Révoquer",
+  "settingsShell.appGroup.googleBrokerAccount": "Choisir un compte Google",
+  "settingsShell.appGroup.googleBrokerAllow":
+    "Autoriser la liste des identifiants",
+  "settingsShell.appGroup.googleBroker": "Accès à Google entre applications",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Autoriser les applications approuvées à utiliser les services Google via Dispatch.",
+  "settingsShell.appGroup.googleSuiteConnect":
+    "Connecter Google une seule fois",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Connecter Gmail ou Agenda demande les deux accès ensemble : le même compte Google fonctionne dans Mail et Agenda sans nouvelle connexion.",
+  "googleServices.ready": "Prêt",
+  "googleServices.allow": "Autoriser",
+  "googleServices.reconnect": "Reconnecter",
+  "googleServices.retry": "Réessayer",
+  "googleServices.loadFailed": "Impossible de vérifier l’accès à Google.",
+  "connectAgent.pillLabel": "Connecter à votre agent",
+  "connectAgent.copiedLabel": "Invite copiée",
+  "connectAgent.copyFailed": "Impossible de copier l’invite",
+  "connectAgent.menuItem": "Connecter à votre agent",
+  "connectAgent.copiedToast":
+    "Invite copiée — collez-la dans Claude, ChatGPT, Codex ou votre agent",
+  "connectAgent.pillAriaLabel":
+    "Copier l’invite pour connecter cette application à votre agent",
+  "approvalsTab.askBeforeRowChanges":
+    "Demander avant que les agents modifient des lignes",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Les agents vous demandent avant de modifier des lignes d’une collection.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "« Aucune approbation » est activé, donc les agents ne demandent pas.",
+  "notifications.title": "Notifications",
+  "notifications.markAllRead": "Tout marquer comme lu",
+  "notifications.empty": "Aucune notification pour l’instant.",
+  "notifications.browserPrompt":
+    "Recevez une alerte système pour chaque nouvelle notification.",
+  "notifications.enableBrowser": "Activer",
+  "notifications.dismiss": "Ignorer la notification",
+  "notifications.unread_one": "{{count}} non lue",
+  "notifications.unread_many": "{{count}} non lues",
+  "notifications.unread_other": "{{count}} non lues",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Avertissement",
+  "notifications.severity.critical": "Critique",
 };
 
 export default messages;

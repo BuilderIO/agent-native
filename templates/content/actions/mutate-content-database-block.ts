@@ -27,6 +27,7 @@ export default defineAction({
         : "Mutated Content database block";
     },
   },
+  mcpTool: "search",
   run: async (args, ctx) => {
     const result = await mutateDatabaseBlock(args, ctx);
     await writeAppState("refresh-signal", { ts: Date.now() });

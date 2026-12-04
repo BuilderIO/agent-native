@@ -45,6 +45,49 @@ function title(page: Page, nodeId: string) {
   return designFrame(page).locator(`[data-agent-native-node-id="${nodeId}"]`);
 }
 
+test("single-line ellipsis reveals the entire text while editing", async ({
+  app,
+  page,
+}, testInfo) => {
+  const text = "A long line of text with a hidden suffix";
+  const designId = await app.seed(`<!doctype html><html><head><style>
+    body { margin: 0; width: 600px; height: 430px; }
+    p { margin: 100px 80px; width: 175px; white-space: nowrap; text-overflow: ellipsis; font: 24px/32px Arial; }
+  </style></head><body>
+    <p data-agent-native-node-id="ellipsis" style="overflow-x: clip !important">${text}</p>
+  </body></html>`);
+  await page.setViewportSize({ width: 1760, height: 1000 });
+  await app.open(designId);
+  await app.zoomToFit();
+  const before = await app.savedNodes(designId);
+  const layer = app.node("ellipsis");
+  await expect(layer).toHaveCSS("overflow-x", "clip");
+  const rect = await app.designRect("ellipsis");
+  const start = await app.pagePoint(rect.x + 20, rect.y + rect.height / 2);
+  await page.mouse.dblclick(start.x, start.y);
+  await expect(layer).toHaveAttribute("contenteditable", "true");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.insertText("!");
+  await expect(layer).toHaveText(`${text}!`);
+  await expect(layer).toHaveCSS("width", "175px");
+  await cdpScreenshot(
+    page,
+    testInfo.outputPath("single-line-ellipsis-editing.png"),
+  );
+  await expect(layer).toHaveCSS("overflow-x", "visible");
+  await page.keyboard.press("Escape");
+  await expect(layer).not.toHaveAttribute("contenteditable", "true");
+  await expect(layer).toHaveCSS("overflow-x", "clip");
+  await expect(layer).toHaveCSS("text-overflow", "ellipsis");
+  await app.settled();
+  const after = await app.savedNodes(designId);
+  expect(after.get("ellipsis")?.text).toBe(`${text}!`);
+  expect(after.get("ellipsis")?.attrs.style).toBe(
+    before.get("ellipsis")?.attrs.style,
+  );
+  expectOnlyChanged(before, after, ["ellipsis"]);
+});
+
 async function openTruncationBasics(page: Page) {
   await page.getByRole("button", { name: "Typography details" }).click();
   await page.getByRole("tab", { name: "Basics" }).click();

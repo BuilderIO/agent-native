@@ -19,6 +19,7 @@ import {
 } from "../../shared/canvas-dimensions";
 
 export interface GeneratingDesignPreview {
+  key: string;
   html: string;
   width: number;
   height: number;
@@ -172,5 +173,5 @@ export function useGeneratingDesignPreview({
     },
   });
   if (!preview) return null;
-  return { ...preview.value, status: preview.status };
+  return { ...preview.value, key: preview.key, status: preview.status };
 }

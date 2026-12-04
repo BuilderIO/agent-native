@@ -21,8 +21,14 @@ import { CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE } from "../server/credential-
 import { readDeployCredentialEnv } from "../server/credential-provider.js";
 import { publicFrameworkPath } from "../server/framework-route-prefix.js";
 import { readBody } from "../server/h3-helpers.js";
+import {
+  assertLocalDevCredentialIssuable,
+  LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE,
+  refusesLocalDevCredential,
+} from "../server/local-dev-identity.js";
 import { FRAMEWORK_INTERNAL_ROUTE_PREFIX } from "../shared/framework-route-prefix.js";
 import {
+  buildConnectAgentLlmsTxt,
   buildMcpInstallLink,
   derivedMcpServerBaseName,
   getMcpConnectGuides,
@@ -75,11 +81,11 @@ const DEVICE_POLL_INTERVAL_S = 3;
 const USER_CODE_RE = /^[A-Z2-7]{4}-[A-Z2-7]{4}$/;
 
 export interface McpConnectRouteOptions {
-  appId?: string;
-  appName?: string;
-  serverName?: string;
+  appId?: string | undefined;
+  appName?: string | undefined;
+  serverName?: string | undefined;
   /** False when only the identity route is mounted (`mcp.connect: false`). */
-  connect?: boolean;
+  connect?: boolean | undefined;
 }
 
 function json(body: unknown, status = 200): Response {
@@ -345,6 +351,7 @@ export async function mintOrgServiceToken(params: {
   serviceEmail: string;
   ttlDays: number;
 }> {
+  assertLocalDevCredentialIssuable(params.createdBy, "request-context");
   const serviceName = normalizeServiceName(params.serviceName);
   const serviceEmail = serviceIdentityEmail(serviceName, params.orgId);
   const orgDomain = await resolveOrgDomain(params.orgId);
@@ -1532,11 +1539,30 @@ export async function handleMcpConnect(
     return json(resolveIdentity());
   }
 
+  if (sub === "/llms.txt") {
+    if (method !== "GET" && method !== "HEAD") {
+      return json({ error: "Method not allowed" }, 405);
+    }
+    const body =
+      method === "HEAD" ? null : buildConnectAgentLlmsTxt(resolveIdentity());
+    return new Response(body, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Cache-Control": "public, max-age=300",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
+  }
+
   if (sub === "/token") {
     if (method !== "POST") return json({ error: "Method not allowed" }, 405);
     const identity = resolveIdentity();
     const session = await getSession(event);
     if (!session?.email) return json({ error: "Unauthorized" }, 401);
+    if (refusesLocalDevCredential(session.email, event)) {
+      return json({ error: LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE }, 403);
+    }
     if (
       !readDeployCredentialEnv("A2A_SECRET")?.trim() &&
       canUseDevOpenConnect(event)
@@ -1658,6 +1684,9 @@ export async function handleMcpConnect(
     if (method !== "POST") return json({ error: "Method not allowed" }, 405);
     const session = await getSession(event);
     if (!session?.email) return json({ error: "Unauthorized" }, 401);
+    if (refusesLocalDevCredential(session.email, event)) {
+      return json({ error: LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE }, 403);
+    }
     const body = ((await readBody(event).catch(() => ({}))) ?? {}) as {
       user_code?: unknown;
       org_id?: unknown;
@@ -1735,6 +1764,12 @@ export async function handleMcpConnect(
       !row.ownerEmail
     ) {
       return json({ status: "pending" });
+    }
+    if (refusesLocalDevCredential(row.ownerEmail, event)) {
+      return json(
+        { status: "error", error: LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE },
+        403,
+      );
     }
     try {
       const devOpen =

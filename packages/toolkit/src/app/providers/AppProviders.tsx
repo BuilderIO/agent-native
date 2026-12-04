@@ -122,6 +122,9 @@ export interface AppProvidersProps {
   /** See `RequireSessionProps.signedOutHref`. */
   signedOutHref?: () => string | null;
 
+  /** See `RequireSessionProps.revealWhileLoading`. */
+  revealWhileLoading?: () => boolean;
+
   skipFirstRunOnboarding?: boolean;
 
   /** Opt in to the app-specific, consented Builder signup experiment. */
@@ -694,6 +697,10 @@ function ProvidersInner({
       ) : null}
       <WriteFailureToaster />
       {toaster}
+      <RuntimeConfigNotice />
+      {showEnvironmentBadge ? (
+        <EnvironmentBadge showProduction={showProductionEnvironmentBadge} />
+      ) : null}
     </>
   );
   const localizedChildren =
@@ -723,11 +730,7 @@ function ProvidersInner({
       {ownsDocument ? (
         <DocumentTitleGuard fallbackTitle={documentTitleFallback} />
       ) : null}
-      <RuntimeConfigNotice />
       <RoutedAppEnhancements settingsShortcut={settingsShortcut} />
-      {showEnvironmentBadge ? (
-        <EnvironmentBadge showProduction={showProductionEnvironmentBadge} />
-      ) : null}
     </TooltipProvider>
   );
 
@@ -769,6 +772,7 @@ export function AppProviders({
   skeletonLayout,
   sessionBypass = false,
   signedOutHref,
+  revealWhileLoading,
   skipFirstRunOnboarding = false,
   builderSignupExperiment,
   builderSignupHostedHosts,
@@ -838,6 +842,7 @@ export function AppProviders({
       bypass={sessionBypass}
       fallback={fallback}
       signedOutHref={signedOutHref}
+      revealWhileLoading={revealWhileLoading}
     >
       {sessionBypass ? (
         <>

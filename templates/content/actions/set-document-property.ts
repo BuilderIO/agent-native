@@ -7,6 +7,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
+import {
+  enqueuePropertyChangeRuleRuns,
+  scheduleContentRuleRuns,
+} from "../server/lib/content-rule-outbox.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
@@ -15,7 +19,9 @@ import {
   parseDocumentRevisionToken,
 } from "../server/lib/document-revision.js";
 import { firstRow } from "../server/lib/first-row.js";
+import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { syncPrivateMediaReferences } from "../server/lib/private-media-references.js";
 import { assertNoNewlySharedVideoIds } from "../server/lib/video-block-ids.js";
 import { CONTENT_LIVE_COPY_EDITS } from "../server/live-copy/binding.js";
@@ -61,7 +67,11 @@ import {
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
 import { assertAgentsMayEditPageText } from "./_document-agent-lock.js";
 import { assertEditableDocument } from "./_document-edit-mutation.js";
-import { NFM_CONTAINER_SYNTAX } from "./_nfm-syntax.js";
+import { assertLocalFolderAllowsPageEdit } from "./_document-source.js";
+import {
+  NFM_CONTAINER_SYNTAX,
+  NFM_INTERACTIVE_HTML_SYNTAX,
+} from "./_nfm-syntax.js";
 import {
   assertPropertyGenerations,
   propertyChangeIdOf,
@@ -138,6 +148,7 @@ async function setPrimaryBlocksThroughLiveCopy(args: {
     });
   }
   assertNoNewlySharedVideoIds(current.content, args.content);
+  assertInteractiveHtmlBlocks(args.ctx, current.content, args.content);
   if (baseRevision !== undefined) assertPageRevision(baseRevision, current);
   if (args.expectedRevision !== undefined) {
     const { revision } = await readBlocksFieldIdentity({
@@ -299,7 +310,7 @@ export default defineAction({
       .unknown()
       .describe(
         "Value for the property type; Blocks fields take an NFM string: one block per line, <br> for hard breaks, <empty-block/> for empty paragraphs. " +
-          NFM_CONTAINER_SYNTAX,
+          `${NFM_CONTAINER_SYNTAX} ${NFM_INTERACTIVE_HTML_SYNTAX}`,
       ),
     expectedBlocksFieldRevision: z
       .number()
@@ -448,6 +459,9 @@ export default defineAction({
           },
         );
       }
+      if (target === "document_body") {
+        await assertLocalFolderAllowsPageEdit(document);
+      }
       const fieldRevision =
         baseRevision === undefined ? expectedBlocksFieldRevision : undefined;
       await assertAccess("document", documentId, "editor");
@@ -503,6 +517,8 @@ export default defineAction({
           .select({
             trashedAt: schema.documents.trashedAt,
             agentTextLocked: schema.documents.agentTextLocked,
+            sourceMode: schema.documents.sourceMode,
+            sourceKind: schema.documents.sourceKind,
           })
           .from(schema.documents)
           .where(eq(schema.documents.id, documentId));
@@ -566,10 +582,16 @@ export default defineAction({
               content,
               expectedRevision: expectedBlocksFieldRevision,
               now,
+              ctx,
             },
           );
           return;
         }
+        await assertLocalFolderAllowsPageEdit(
+          { id: documentId, ...lockedPage },
+          "edit",
+          tx as unknown as ReturnType<typeof getDb>,
+        );
         const legacy = await lockLegacyBodyWrites(tx, [documentId], {
           operation: "set-document-property",
           content,
@@ -594,6 +616,7 @@ export default defineAction({
         }
         const previousContent = currentDocument.content;
         assertNoNewlySharedVideoIds(previousContent, content);
+        assertInteractiveHtmlBlocks(ctx, previousContent, content);
         await tx
           .update(schema.documents)
           .set({
@@ -614,6 +637,11 @@ export default defineAction({
           tx as unknown as ReturnType<typeof getDb>,
           { documentId, before: previousContent, after: content },
         );
+        await syncPageLinks(tx as unknown as ReturnType<typeof getDb>, {
+          documentId,
+          before: previousContent,
+          after: content,
+        });
         if (
           !primaryBlocksFields.some((field) => field.propertyId === propertyId)
         ) {
@@ -640,6 +668,7 @@ export default defineAction({
 
     let valueJson = normalizedValueJson(type, value);
     let webhookEvents = 0;
+    let ruleRuns = 0;
     let generation = 0;
     let changeId: number | null = null;
     await db.transaction(async (tx) => {
@@ -884,24 +913,29 @@ export default defineAction({
             ne(schema.contentDatabaseItemKeyClaims.keyValueJson, valueJson),
           ),
         );
+      const propertyChanges = {
+        databaseId: database.id,
+        rows: [
+          {
+            documentId,
+            changes: [
+              {
+                definition: lockedDefinition,
+                oldValueJson: existing?.valueJson,
+                newValueJson: valueJson,
+              },
+            ],
+          },
+        ],
+        actor: contentChangeActor(ctx),
+      };
       webhookEvents = await enqueuePropertyChangeWebhooks(
         tx as unknown as ReturnType<typeof getDb>,
-        {
-          databaseId: database.id,
-          rows: [
-            {
-              documentId,
-              changes: [
-                {
-                  definition: lockedDefinition,
-                  oldValueJson: existing?.valueJson,
-                  newValueJson: valueJson,
-                },
-              ],
-            },
-          ],
-          actor: contentChangeActor(ctx),
-        },
+        propertyChanges,
+      );
+      ruleRuns = await enqueuePropertyChangeRuleRuns(
+        tx as unknown as ReturnType<typeof getDb>,
+        propertyChanges,
       );
       // Read before commit, while this write still holds the value's row, so
       // a later writer's generation can't be returned as this one's.
@@ -923,6 +957,7 @@ export default defineAction({
       );
     });
     if (webhookEvents) scheduleContentWebhookDelivery();
+    if (ruleRuns) scheduleContentRuleRuns();
 
     // `generation` and `changeId` are this write's. The page is read after
     // commit, so it carries its own maps from the same read; a write that

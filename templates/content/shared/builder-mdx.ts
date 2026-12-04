@@ -92,6 +92,7 @@ type MdxNode = {
   type: string;
   name?: string;
   value?: string;
+  lang?: string | null;
   depth?: number;
   ordered?: boolean | null;
   children?: MdxNode[];
@@ -1338,10 +1339,7 @@ async function builderBlockToReadableMdx(
   }
 
   if (name === "Code Block" || name === "Blog Code Block") {
-    const language =
-      typeof options.language === "string" ? options.language.trim() : "";
-    const code = textValue(options.code).trimEnd();
-    return code ? `\`\`\`${language}\n${code}\n\`\`\`` : "";
+    return readableCodeBlockMarkdown(options);
   }
 
   if (name === "Image") {
@@ -1450,9 +1448,22 @@ function readableSemanticNodeKind(node: MdxNode) {
 
 function fencedCodeFromMarkdown(markdown: string) {
   const trimmed = markdown.trim();
-  const match = trimmed.match(/^```[^\n]*\n([\s\S]*?)\n```$/);
-  if (match) return match[1];
-  return trimmed;
+  const match = trimmed.match(
+    /^(?<fence>(?<mark>[`~])\k<mark>{2,})[^\n]*\n(?:(?<code>[\s\S]*?)\n)?[ \t]*\k<fence>\k<mark>*$/,
+  );
+  if (!match) return trimmed;
+  return match.groups?.code ?? "";
+}
+
+function codeFence(code: string, language: string) {
+  const mark = language.includes("`") ? "~" : "`";
+  const longestRun = Math.max(
+    0,
+    ...(code.match(mark === "`" ? /`+/g : /~+/g) ?? []).map(
+      (run) => run.length,
+    ),
+  );
+  return mark.repeat(Math.max(3, longestRun + 1));
 }
 
 interface ReadableEditableSegment {
@@ -1465,7 +1476,8 @@ function readableCodeBlockMarkdown(options: Record<string, unknown>) {
   const language =
     typeof options.language === "string" ? options.language.trim() : "";
   const code = textValue(options.code).trimEnd();
-  return code ? `\`\`\`${language}\n${code}\n\`\`\`` : "";
+  const fence = codeFence(code, language);
+  return code ? `${fence}${language}\n${code}\n${fence}` : "";
 }
 
 function collectReadableEditableSegments(
@@ -1688,7 +1700,8 @@ async function mergeReadableBodyToBuilderBlocks(args: {
 
   let offset = 0;
   for (let index = 0; index < segments.length; index += 1) {
-    const segment = segments[index];
+    const segment = itemAt(segments, index);
+    if (!segment) continue;
     const count = baselineUnitCounts[index];
     const nextMarkdown = currentUnits
       .slice(offset, offset + count)
@@ -1707,8 +1720,15 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       }
       segment.block.label = match[1].trim();
     } else if (segment.kind === "text") {
-      const options = ensureComponentOptions(segment.block, "Text");
-      options.text = markdownToBuilderTextHtml(nextMarkdown);
+      const nextHtml = markdownToBuilderTextHtml(nextMarkdown);
+      if (
+        normalizeMarkdownForCompare(nextMarkdown) !==
+          normalizeMarkdownForCompare(segment.baseline) &&
+        nextHtml !== markdownToBuilderTextHtml(segment.baseline)
+      ) {
+        const options = ensureComponentOptions(segment.block, "Text");
+        options.text = nextHtml;
+      }
     } else if (segment.kind === "table") {
       const table = await validatedNativeTableHtml(nextMarkdown);
       if (!table) {
@@ -1750,7 +1770,10 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       const options = ensureComponentOptions(segment.block, "Video");
       Object.keys(options).forEach((key) => delete options[key]);
       Object.assign(options, componentOptions(converted));
-    } else {
+    } else if (
+      fencedCodeFromMarkdown(nextMarkdown) !==
+      fencedCodeFromMarkdown(segment.baseline)
+    ) {
       const options = ensureComponentOptions(
         segment.block,
         componentName(segment.block) ?? "Code Block",
@@ -2320,6 +2343,249 @@ function freshTableBlock(node: MdxNode, raw: string): unknown {
   };
 }
 
+const CONTENT_TABLE_ATTRIBUTES: Partial<Record<string, ReadonlySet<string>>> = {
+  table: new Set(["header-row", "header-column", "fit-page-width"]),
+  colgroup: new Set<string>(),
+  col: new Set(["color", "width"]),
+  tr: new Set(["color"]),
+  td: new Set(["color", "align"]),
+  th: new Set(["color", "align"]),
+};
+
+function jsxAttributeValue(node: MdxNode, name: string) {
+  const attribute = node.attributes?.find(
+    (candidate) =>
+      candidate.type === "mdxJsxAttribute" && candidate.name === name,
+  );
+  return typeof attribute?.value === "string" ? attribute.value : null;
+}
+
+function hasContentTableHeaderRow(node: MdxNode) {
+  return jsxAttributeValue(node, "header-row") === "true";
+}
+
+function hasContentTableAttributes(node: MdxNode): boolean {
+  if (
+    (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") &&
+    (node.attributes ?? []).some(
+      (attribute) =>
+        attribute.type === "mdxJsxAttribute" &&
+        !!attribute.name &&
+        CONTENT_TABLE_ATTRIBUTES[node.name?.toLowerCase() ?? ""]?.has(
+          attribute.name,
+        ),
+    )
+  ) {
+    return true;
+  }
+  return (node.children ?? []).some(hasContentTableAttributes);
+}
+
+function assertSafeContentTableNode(node: MdxNode) {
+  if (
+    node.type === "mdxFlowExpression" ||
+    node.type === "mdxTextExpression" ||
+    node.type === "mdxjsEsm"
+  ) {
+    throw new Error("Unsupported dynamic syntax inside Builder table.");
+  }
+  if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") {
+    const tag = node.name?.toLowerCase() ?? "";
+    const allowed = CONTENT_TABLE_ATTRIBUTES[tag];
+    if (!allowed) {
+      if (tag !== "br") {
+        throw new Error(
+          `Unsupported Builder table component: <${node.name || "unknown"}>.`,
+        );
+      }
+    }
+    for (const attribute of node.attributes ?? []) {
+      if (
+        attribute.type !== "mdxJsxAttribute" ||
+        !attribute.name ||
+        (attribute.value !== null && typeof attribute.value !== "string")
+      ) {
+        throw new Error("Builder table attributes must be literal values.");
+      }
+      if (!allowed?.has(attribute.name)) {
+        throw new Error(
+          `Unsupported Builder table attribute: ${tag}.${attribute.name}.`,
+        );
+      }
+    }
+    if (tag === "td" || tag === "th") return;
+  }
+  for (const child of node.children ?? []) {
+    assertSafeContentTableNode(child);
+  }
+}
+
+function contentTableRows(table: MdxNode): MdxNode[][] {
+  const rows: MdxNode[][] = [];
+  const collectCells = (node: MdxNode, cells: MdxNode[]) => {
+    for (const child of node.children ?? []) {
+      const tag = child.name?.toLowerCase();
+      if (tag === "td" || tag === "th") cells.push(child);
+      else collectCells(child, cells);
+    }
+  };
+  const visit = (node: MdxNode) => {
+    for (const child of node.children ?? []) {
+      if (child.name?.toLowerCase() === "tr") {
+        const cells: MdxNode[] = [];
+        collectCells(child, cells);
+        rows.push(cells);
+      } else if (child.name?.toLowerCase() !== "colgroup") {
+        visit(child);
+      }
+    }
+  };
+  visit(table);
+  return rows;
+}
+
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return index >= 0 && index < items.length ? items[index] : undefined;
+}
+
+function contentTableCellMarkdown(body: string, cell: MdxNode | undefined) {
+  if (!cell) return "";
+  const raw = nodeSlice(body, cell);
+  const openEnd = findMdxOpeningTagEnd(raw);
+  if (openEnd === -1 || raw[openEnd - 1] === "/") return "";
+  return raw
+    .slice(openEnd + 1)
+    .replace(/<\/t[dh]>$/i, "")
+    .trim();
+}
+
+function contentTableCellHtml(markdown: string) {
+  return inlineMarkdownToHtml(markdown.trim(), { breaks: true });
+}
+
+function htmlToPlainText(html: string) {
+  return decodeHtmlEntities(
+    html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, ""),
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function freshMaterialTableBlock(
+  body: string,
+  node: MdxNode,
+  raw: string,
+): unknown {
+  assertSafeContentTableNode(node);
+  const [headerCells = [], ...bodyRows] = contentTableRows(node);
+  if (!headerCells.length) {
+    throw new Error("Builder table needs at least one header cell.");
+  }
+  const tableId = stableHash(
+    `${raw}\n@source:${node.position?.start?.offset ?? 0}`,
+  ).slice(0, 16);
+  const columnCount = Math.max(
+    headerCells.length,
+    ...bodyRows.map((cells) => cells.length),
+  );
+  const cellBlock = (html: string, rowIndex: number, columnIndex: number) => ({
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id: `builder-mdx-cell-${stableHash(`${tableId}:${rowIndex}:${columnIndex}`).slice(0, 16)}`,
+    component: {
+      name: "Text",
+      options: { text: `<p>${html}</p>` },
+    },
+  });
+  return {
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id: `builder-mdx-table-${tableId}`,
+    component: {
+      name: "Material Table",
+      options: {
+        headColumns: Array.from({ length: columnCount }, (_, index) => ({
+          label: htmlToPlainText(
+            contentTableCellHtml(
+              contentTableCellMarkdown(body, itemAt(headerCells, index)),
+            ),
+          ),
+        })),
+        bodyRows: bodyRows.map((cells, rowIndex) => ({
+          columns: Array.from({ length: columnCount }, (_, columnIndex) => ({
+            content: [
+              cellBlock(
+                contentTableCellHtml(
+                  contentTableCellMarkdown(body, itemAt(cells, columnIndex)),
+                ),
+                rowIndex,
+                columnIndex,
+              ),
+            ],
+          })),
+        })),
+        density: "comfortable",
+      },
+    },
+    responsiveStyles: {
+      large: {
+        marginTop: "20px",
+      },
+    },
+  };
+}
+
+const BUILDER_CODE_BLOCK_LANGUAGE_ALIASES: Record<string, string> = {
+  "": "plain",
+  text: "plain",
+  txt: "plain",
+  plaintext: "plain",
+  js: "javascript",
+  ts: "typescript",
+  sh: "bash",
+  shell: "bash",
+  zsh: "bash",
+  console: "bash",
+  yml: "yaml",
+  md: "markdown",
+  ps1: "powershell",
+  pwsh: "powershell",
+};
+
+function builderCodeBlockLanguage(lang: string | null | undefined) {
+  const info = (lang ?? "").trim().toLowerCase();
+  const language = info.startsWith("{") ? "" : info;
+  return BUILDER_CODE_BLOCK_LANGUAGE_ALIASES[language] ?? language;
+}
+
+function freshCodeBlock(node: MdxNode, raw: string): unknown {
+  return {
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id: `builder-mdx-code-${stableHash(`${raw}\n@source:${node.position?.start?.offset ?? 0}`).slice(0, 16)}`,
+    component: {
+      name: "Code Block",
+      options: {
+        code: node.value ?? "",
+        language: builderCodeBlockLanguage(node.lang),
+        dark: true,
+      },
+    },
+    responsiveStyles: {
+      large: {
+        marginTop: "20px",
+        paddingLeft: "20px",
+        borderRadius: "4px",
+        paddingRight: "20px",
+        // guard:allow-raw-color — Builder's blog styles its code blocks with these values
+        backgroundColor: "rgba(40,44,52,1)",
+        // guard:allow-raw-color — Builder's blog styles its code blocks with these values
+        boxShadow: "0 2px 6px 0 rgba(0,0,0,0.27)",
+      },
+    },
+  };
+}
+
 function freshImageBlock(markdown: string): Record<string, unknown> | null {
   const image = parseMarkdownImage(markdown);
   if (!image?.src) {
@@ -2839,6 +3105,15 @@ export async function builderMdxBodyToBuilderBlocks(
         continue;
       }
       if (child.name === "table") {
+        if (hasContentTableHeaderRow(child)) {
+          blocks.push(freshMaterialTableBlock(body, child, raw));
+          continue;
+        }
+        if (hasContentTableAttributes(child)) {
+          throw new Error(
+            "Builder tables need a header row. Turn on the table's header row in Content before saving.",
+          );
+        }
         blocks.push(freshTableBlock(child, raw));
         continue;
       }
@@ -2864,6 +3139,10 @@ export async function builderMdxBodyToBuilderBlocks(
       throw new Error(
         "Unsupported Builder MDX component: <empty-block>. Only an attribute-free, self-closing Content editor sentinel can be omitted.",
       );
+    }
+    if (child.type === "code") {
+      blocks.push(freshCodeBlock(child, raw));
+      continue;
     }
     const splitBlocks = nodeBlocksWithStandaloneImages(body, child);
     if (splitBlocks) {
@@ -2903,14 +3182,20 @@ export async function builderMdxToBuilderBlocks(args: {
   };
 }
 
+const HTML_ENTITY_TEXT: Record<string, string> = {
+  nbsp: " ",
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  "#39": "'",
+};
+
 function decodeHtmlEntities(value: string) {
-  return value
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+  return value.replace(
+    /&(nbsp|amp|lt|gt|quot|#39);/g,
+    (entity, name: string) => HTML_ENTITY_TEXT[name] ?? entity,
+  );
 }
 
 function stripHtml(value: string) {
@@ -3088,27 +3373,151 @@ function escapeHtml(value: string) {
     .replace(/"/g, "&quot;");
 }
 
-function inlineMarkdownToHtml(value: string) {
-  return escapeHtml(value)
+const INLINE_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+const INLINE_HELD_PLACEHOLDER = /\uE000(\d+)\uE001|\uE002(\d+)\uE003/g;
+const INLINE_HELD_MARKER = /[\uE000-\uE003]/;
+const ESCAPABLE_MARKDOWN_CHARACTER =
+  /^(?:&(?:amp|lt|gt|quot);|[!#$%'()*+,\-./:;=?@[\\\]^_`{|}~])/;
+const CONTENT_INLINE_SPAN =
+  /&lt;span((?:\s+(?:color|bg_color|underline)=&quot;[^&]*&quot;)*)\s*&gt;([\s\S]*?)&lt;\/span&gt;/g;
+
+interface HeldInlineCode {
+  html: string;
+  source: string;
+}
+
+function backtickRunLength(value: string, start: number) {
+  let end = start;
+  while (value.charAt(end) === "`") end += 1;
+  return end - start;
+}
+
+function closingBacktickRun(value: string, from: number, length: number) {
+  for (let index = from; index < value.length; ) {
+    const run = backtickRunLength(value, index);
+    if (run === length) return index;
+    index += Math.max(run, 1);
+  }
+  return -1;
+}
+
+function codeSpanText(value: string) {
+  return value.length > 2 &&
+    value.startsWith(" ") &&
+    value.endsWith(" ") &&
+    value.trim()
+    ? value.slice(1, -1)
+    : value;
+}
+
+function holdInlineCodeAndEscapes(value: string) {
+  const code: HeldInlineCode[] = [];
+  const escapes: string[] = [];
+  let text = "";
+  for (let index = 0; index < value.length; ) {
+    const escaped =
+      value.charAt(index) === "\\"
+        ? ESCAPABLE_MARKDOWN_CHARACTER.exec(value.slice(index + 1))?.[0]
+        : undefined;
+    const character = value.charAt(index);
+    if (INLINE_HELD_MARKER.test(character)) {
+      escapes.push(character);
+      text += `\uE002${escapes.length - 1}\uE003`;
+      index += 1;
+      continue;
+    }
+    if (escaped) {
+      escapes.push(escaped);
+      text += `\uE002${escapes.length - 1}\uE003`;
+      index += escaped.length + 1;
+      continue;
+    }
+    const run = backtickRunLength(value, index);
+    if (run) {
+      const close = closingBacktickRun(value, index + run, run);
+      if (close === -1) {
+        text += value.slice(index, index + run);
+        index += run;
+      } else {
+        code.push({
+          html: `<code>${codeSpanText(value.slice(index + run, close))}</code>`,
+          source: value.slice(index, close + run),
+        });
+        text += `\uE000${code.length - 1}\uE001`;
+        index = close + run;
+      }
+      continue;
+    }
+    text += value.charAt(index);
+    index += 1;
+  }
+  return { text, code, escapes };
+}
+
+function restoreHeldInline(
+  value: string,
+  held: { code: readonly HeldInlineCode[]; escapes: readonly string[] },
+  codePart: keyof HeldInlineCode,
+) {
+  return value.replace(
+    INLINE_HELD_PLACEHOLDER,
+    (_match, codeIndex: string | undefined, escapeIndex: string | undefined) =>
+      codeIndex === undefined
+        ? (itemAt(held.escapes, Number(escapeIndex)) ?? "")
+        : (itemAt(held.code, Number(codeIndex))?.[codePart] ?? ""),
+  );
+}
+
+function inlineMarkdownToHtml(
+  value: string,
+  options: { breaks?: boolean } = {},
+) {
+  const held = holdInlineCodeAndEscapes(escapeHtml(value));
+  const linked = held.text.replace(
+    INLINE_LINK,
+    (_match, label: string, destination: string) =>
+      `[${label}](${destination.replace(/[*_]/g, (mark) => `&#${mark.charCodeAt(0)};`)})`,
+  );
+  const html = (
+    options.breaks ? linked.replace(/\s*&lt;br\s*\/?&gt;\s*/gi, "<br>") : linked
+  )
+    .replace(CONTENT_INLINE_SPAN, (_match, attributes: string, inner: string) =>
+      /\bunderline=&quot;true&quot;/.test(attributes)
+        ? `<u>${inner}</u>`
+        : inner,
+    )
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/_([^_]+)_/g, "<em>$1</em>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, destination) => {
-      const href = destination.trim();
+    .replace(/\*([^*\s](?:[^*]*[^*\s])?)\*/g, "<em>$1</em>")
+    .replace(
+      /(^|[^\p{L}\p{N}_])_([^_\s](?:[^_]*[^_\s])?)_(?![\p{L}\p{N}_])/gu,
+      "$1<em>$2</em>",
+    )
+    .replace(/~~([^~\s](?:[^~]*[^~\s])?)~~/g, "<s>$1</s>")
+    .replace(INLINE_LINK, (_match, label: string, destination: string) => {
+      const href = restoreHeldInline(
+        destination.trim(),
+        held,
+        "source",
+      ).replace(/&#(42|95);/g, (_entity: string, code: string) =>
+        String.fromCharCode(Number(code)),
+      );
       const hasScheme = /^[a-z][a-z\d+.-]*:/i.test(href);
       const hasSafeScheme = /^(?:https?:\/\/|mailto:|tel:)/i.test(href);
-      const isNetworkPath = /^(?:\/\/|\\\\)/.test(href);
+      const isNetworkPath = /^[\\/][\\/]/.test(href);
       const hasControlCharacter = /[\u0000-\u001f\u007f]/.test(href);
+      const hasPlaceholder = /[\uE000-\uE003]/.test(href);
       if (
         !href ||
         isNetworkPath ||
         hasControlCharacter ||
+        hasPlaceholder ||
         (hasScheme && !hasSafeScheme)
       ) {
         return label;
       }
       return `<a href="${href}">${label}</a>`;
     });
+  return restoreHeldInline(html, held, "html");
 }
 
 type MarkdownListNode = {

@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { CommandMenu } from "@agent-native/toolkit/app/shared";
+import { STARRED_MAIL_PATH } from "@shared/mail-routes";
 import {
   IconHierarchy2,
   IconInbox,
@@ -62,7 +63,7 @@ const navCommands = [
   {
     labelKey: "commandPalette.goToStarred",
     icon: IconStar,
-    route: "/starred",
+    route: STARRED_MAIL_PATH,
     shortcut: "G S",
   },
   {
@@ -203,6 +204,7 @@ export function CommandPalette({
         [t("mail.actions.archive"), "E"],
         [t("mail.actions.moveToTrash"), "# / D"],
         [t("commandPalette.toggleReadState"), "U"],
+        [t("mail.summary.summarize"), "I"],
         [t("mail.mobileActions.star"), "S"],
         [t("mail.actions.labelAs"), "L"],
         [t("mail.actions.moveTo"), "V"],

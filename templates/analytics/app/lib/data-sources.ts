@@ -848,30 +848,34 @@ export const dataSources: DataSource[] = [
   {
     id: "twitter",
     name: "X / Twitter",
-    description: "Tweet engagement and social metrics",
+    description:
+      "Views, likes, reposts and replies for chosen accounts' posts, through TwitterAPI.io",
     category: "communication",
     icon: IconBrandX,
     envKeys: ["TWITTER_BEARER_TOKEN"],
-    docsUrl: "https://developer.x.com/en/docs",
+    docsUrl: "https://docs.twitterapi.io/",
     walkthroughSteps: [
       {
-        title: "Apply for a Developer Account",
+        title: "Get a TwitterAPI.io API key",
         description:
-          "Go to the X Developer Portal and apply for access (or sign in if you already have it).",
-        url: "https://developer.x.com/en/portal/dashboard",
-        linkText: "X Developer Portal",
+          "Collection reads public X posts through TwitterAPI.io, a third-party X data service, not X's own API. Sign in to the TwitterAPI.io dashboard, add credits, and copy your API key. No X account has to sign in.",
+        url: "https://twitterapi.io/dashboard",
+        linkText: "TwitterAPI.io dashboard",
       },
       {
-        title: "Create a project and app",
+        title: "Know what it costs",
         description:
-          "Create a new project and app in the developer portal. Generate a Bearer Token under Keys and Tokens.",
+          "TwitterAPI.io charges $0.15 per 1,000 posts it returns, with at least one post's worth on every request. The Content dashboard stops its own reads before $25 in each UTC calendar month, but that cap covers only this workspace's Content collection; anything else using the same key spends from the same TwitterAPI.io credits.",
+        url: "https://twitterapi.io/pricing",
+        linkText: "TwitterAPI.io pricing",
       },
       {
-        title: "Enter your Bearer Token",
-        description: "Paste the Bearer Token from your app settings.",
+        title: "Enter your API key",
+        description:
+          "Paste the TwitterAPI.io API key. Testing the connection asks TwitterAPI.io for your account's remaining credits, which returns no posts. Then ask the agent to turn on X collection for the Content dashboard and name the accounts to follow. It takes an organization owner or admin.",
         inputKey: "TWITTER_BEARER_TOKEN",
-        inputLabel: "Bearer Token",
-        inputPlaceholder: "AAAA...",
+        inputLabel: "TwitterAPI.io API key",
+        inputPlaceholder: "Enter API key",
         inputType: "password",
       },
     ],

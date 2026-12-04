@@ -2,10 +2,21 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+import {
+  ActionError,
+  defineAction as definePortableAction,
+  fail as portableFail,
+  isActionError,
+} from "@agent-native/actions/contract";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 
 import { workspaceRoot } from "../../vitest.workspace-root.js";
-import { isActionDefinitionError } from "../action.js";
+import {
+  ActionContractError,
+  isActionContractError,
+  isActionDefinitionError,
+} from "../action.js";
 import {
   filterFrameworkToolGroups,
   resolveFrameworkTools,
@@ -1013,6 +1024,21 @@ describe("action discovery", () => {
     expect(CORE_ACTION_GROUPS["import-resource-pack"]).toBe("resources");
   });
 
+  it("merges the member role and invitation cancel actions into org administration", async () => {
+    const registry: Parameters<typeof mergeCoreSharingActions>[0] = {};
+    await mergeCoreSharingActions(registry);
+
+    for (const name of [
+      "change-organization-member-role",
+      "cancel-organization-invitation",
+    ]) {
+      expect(registry[name]).toBeDefined();
+      expect(typeof registry[name].run).toBe("function");
+      expect(registry[name].needsApproval).toBe(true);
+      expect(CORE_ACTION_GROUPS[name]).toBe("orgAdministration");
+    }
+  });
+
   it("merges toolkit history and review actions", async () => {
     const registry: Record<string, any> = {};
     await mergeCoreSharingActions(registry);
@@ -1039,6 +1065,19 @@ describe("action discovery", () => {
     }
     expect(registry["list-resource-history"].readOnly).toBe(true);
     expect(registry["list-review-comments"].readOnly).toBe(true);
+  });
+
+  it("merges the Leave out actions, which only the person can call", async () => {
+    const registry: Parameters<typeof mergeCoreSharingActions>[0] = {};
+    await mergeCoreSharingActions(registry);
+
+    expect(registry["context-leave-out-list"]).toMatchObject({
+      readOnly: true,
+      toolCallable: false,
+    });
+    expect(registry["context-leave-out-set"]).toMatchObject({
+      toolCallable: false,
+    });
   });
 
   it("classifies every merged core action as grouped or explicitly always-on", async () => {
@@ -1155,5 +1194,90 @@ describe("listDevActionFiles", () => {
     fs.writeFileSync(path.join(cwd, "scripts", "takedown.ts"), "export {};\n");
 
     expect(await listDevActionFiles(cwd)).toEqual([]);
+  });
+});
+
+describe("@agent-native/actions contract interop", () => {
+  it("discovers and runs portable @agent-native/actions definitions with shared error identity", async () => {
+    const portableGet = definePortableAction({
+      description: "Fetch a portable item",
+      schema: z.object({ id: z.string() }),
+      http: { method: "GET" },
+      readOnly: true,
+      run: async ({ id }) => {
+        if (id === "missing") {
+          portableFail("Item not found", {
+            statusCode: 404,
+            errorCode: "not_found",
+          });
+        }
+        return { id, ok: true };
+      },
+    });
+
+    const registry = loadActionsFromStaticRegistry({
+      "get-item": { default: portableGet },
+    });
+
+    const entry = registry["get-item"];
+    expect(entry).toBeDefined();
+    expect(entry.readOnly).toBe(true);
+    expect(entry.http).toEqual({ method: "GET" });
+
+    const okResult = await entry.run({ id: "abc" }, { caller: "tool" });
+    expect(okResult).toEqual({ id: "abc", ok: true });
+
+    const caught = await entry.run({ id: "missing" }, { caller: "tool" }).then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    expect(isActionContractError(caught)).toBe(true);
+    expect(isActionError(caught)).toBe(true);
+
+    const coreErr = new ActionContractError("Conflict", {
+      errorCode: "conflict",
+      statusCode: 409,
+    });
+    expect(coreErr).toBeInstanceOf(ActionError);
+    expect(isActionError(coreErr)).toBe(true);
+  });
+
+  it("preserves destructive MCP annotations, toolSchema fallback, authorize, and needsApproval", async () => {
+    const portableDelete = definePortableAction({
+      description: "Delete a portable item",
+      toolSchema: {
+        type: "object",
+        properties: { id: { type: "string" } },
+        required: ["id"],
+      },
+      destructive: true,
+      retrySafe: false,
+      needsApproval: true,
+      authorize: (_input, ctx) => Boolean(ctx),
+      run: async (input) => ({ deleted: (input as { id: string }).id }),
+    });
+
+    const registry = loadActionsFromStaticRegistry({
+      "delete-item": { default: portableDelete },
+    });
+
+    const entry = registry["delete-item"];
+    expect(entry).toBeDefined();
+    expect(entry.mcpAnnotations).toEqual({
+      readOnlyHint: false,
+      destructiveHint: true,
+      openWorldHint: false,
+      idempotentHint: false,
+    });
+    expect(entry.tool.parameters).toEqual({
+      type: "object",
+      properties: { id: { type: "string" } },
+      required: ["id"],
+    });
+    expect(entry.needsApproval).toBe(true);
+    await expect(entry.run({ id: "x1" })).rejects.toThrow();
+    expect(await entry.run({ id: "x1" }, { caller: "tool" })).toEqual({
+      deleted: "x1",
+    });
   });
 });

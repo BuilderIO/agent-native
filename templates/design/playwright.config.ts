@@ -120,6 +120,7 @@ const config = defineConfig({
     attachmentStorageControlPort: ATTACHMENT_STORAGE_CONTROL_PORT,
   },
   testDir: "./e2e",
+  grepInvert: BROWSER_CHANNEL ? undefined : /@native-window-focus/,
   testIgnore: SHOW_SECONDARY_PANELS_IN_E2E ? [] : ADVANCED_PANEL_SPEC_FILES,
   timeout: 90_000,
   expect: { timeout: 15_000 },

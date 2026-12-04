@@ -69,6 +69,10 @@ import {
 import type { UploadedFont } from "@/lib/font-upload";
 import { cn } from "@/lib/utils";
 import { runInIdleSlices } from "@/pages/design-editor/idle-slices";
+import {
+  PngCaptureError,
+  type PngCaptureErrorCode,
+} from "@/pages/design-editor/png-export-render";
 import type { EditorMode } from "@/pages/design-editor/types";
 
 import { AppearanceProperties } from "./edit-panel/appearance-properties";
@@ -381,7 +385,6 @@ interface EditPanelProps {
   onAddLocalhostScreen?: () => void;
   onRemoveScreen?: () => void;
   screenSourcePending?: boolean;
-  screenBreakpointControls?: ReactNode;
   pageStyles?: Record<string, string>;
   selectedScreenElement?: ElementInfo | null;
   onSelectedScreenStyleChange?: StyleChangeHandler;
@@ -488,8 +491,6 @@ interface EditPanelProps {
     breakpointWidths: readonly number[];
     baseWidthPx: number;
     activeWidthPx: number | null;
-    upperBoundPx?: number | null;
-    lowerBoundPx?: number | null;
     html: string;
   };
 }
@@ -884,7 +885,7 @@ function SelectionHeader({
   return (
     <div
       data-design-inspector-header
-      className="sticky top-0 z-10 bg-[var(--design-editor-panel-bg)] border-b border-border/90 px-2"
+      className="sticky top-0 z-10 bg-[var(--design-editor-panel-bg)] border-b border-border/90 px-[var(--design-inspector-section-padding-inline)]"
     >
       <InspectorGrid className="min-h-8 items-center" layout="header-actions">
         {/* Node-type label. Rename lives in the layers panel and device sizing
@@ -958,7 +959,7 @@ function ScreenSelectionHeader({
   return (
     <div
       data-design-inspector-header
-      className="sticky top-0 z-10 bg-[var(--design-editor-panel-bg)] border-b border-border/90 px-2"
+      className="sticky top-0 z-10 bg-[var(--design-editor-panel-bg)] border-b border-border/90 px-[var(--design-inspector-section-padding-inline)]"
     >
       <InspectorGrid className="min-h-8 items-center" layout="header-actions">
         <InspectorGridCell span={20}>
@@ -1034,7 +1035,6 @@ function ScreenGeometryProperties({
   onAddLocalhostScreen,
   onRemoveScreen,
   screenSourcePending = false,
-  screenBreakpointControls,
 }: {
   screen: ScreenGeometrySelection;
   onGeometryChange?: (
@@ -1065,7 +1065,6 @@ function ScreenGeometryProperties({
   onAddLocalhostScreen?: () => void;
   onRemoveScreen?: () => void;
   screenSourcePending?: boolean;
-  screenBreakpointControls?: ReactNode;
 }) {
   const t = useT();
   const noop = useCallback(() => {}, []);
@@ -1073,6 +1072,8 @@ function ScreenGeometryProperties({
   const sourceEditable = Boolean(onScreenSourceChange);
   const urlEditable = sourceEditable || Boolean(onScreenUrlChange);
   const persistedSourceType = selectedScreenSource?.sourceType ?? "static";
+  const showSource =
+    persistedSourceType === "url" || localhostConnections.length > 0;
   const heightMode = screen.heightMode ?? "auto";
   const [sourceMode, setSourceMode] = useState<"static" | "url">(
     persistedSourceType,
@@ -1168,133 +1169,140 @@ function ScreenGeometryProperties({
           ) : undefined
         }
       >
-        <div className="design-sidebar-property-group space-y-2">
-          <SubsectionLabel>{t("editPanel.screenSource.title")}</SubsectionLabel>
-          <Tabs
-            value={sourceMode}
-            activationMode="manual"
-            onValueChange={(value) => {
-              const nextMode = value as "static" | "url";
-              if (nextMode === "url") {
+        {showSource ? (
+          <div className="design-sidebar-property-group space-y-2">
+            <SubsectionLabel>
+              {t("editPanel.screenSource.title")}
+            </SubsectionLabel>
+            <Tabs
+              value={sourceMode}
+              activationMode="manual"
+              onValueChange={(value) => {
+                const nextMode = value as "static" | "url";
+                if (nextMode === "url") {
+                  setSourceMode("url");
+                  return;
+                }
+                if (persistedSourceType === "static") {
+                  setSourceMode("static");
+                  return;
+                }
+                if (
+                  screenSourcePending ||
+                  staticSourceTransitionInFlightRef.current
+                ) {
+                  return;
+                }
+                staticSourceTransitionInFlightRef.current = true;
                 setSourceMode("url");
-                return;
-              }
-              if (persistedSourceType === "static") {
-                setSourceMode("static");
-                return;
-              }
-              if (
-                screenSourcePending ||
-                staticSourceTransitionInFlightRef.current
-              ) {
-                return;
-              }
-              staticSourceTransitionInFlightRef.current = true;
-              setSourceMode("url");
-              onScreenSourceChange?.(
-                screen.id,
-                { sourceType: "static" },
-                () => {
-                  staticSourceTransitionInFlightRef.current = false;
-                },
-              );
-            }}
-            className="w-full"
-          >
-            <TabsList className="h-7 w-full justify-start gap-0.5 rounded-md bg-[var(--design-editor-control-bg)] p-0.5">
-              <TabsTrigger
-                value="static"
-                disabled={!sourceEditable || screenSourcePending}
-                className="h-6 min-w-0 flex-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-[var(--design-editor-panel-bg)] data-[state=active]:text-[var(--design-editor-accent-color)] data-[state=active]:shadow-[inset_0_0_0_1px_var(--design-editor-control-border)]"
-              >
-                {t("editPanel.positionOptions.static")}
-              </TabsTrigger>
-              <TabsTrigger
-                value="url"
-                disabled={!sourceEditable || screenSourcePending}
-                className="h-6 min-w-0 flex-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-[var(--design-editor-panel-bg)] data-[state=active]:text-[var(--design-editor-accent-color)] data-[state=active]:shadow-[inset_0_0_0_1px_var(--design-editor-control-border)]"
-              >
-                {t("editPanel.screenSource.url")}
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
-          {sourceMode === "url" ? (
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5">
-                <Input
-                  value={sourceUrlDraft}
-                  onChange={(event) => setSourceUrlDraft(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") {
-                      event.preventDefault();
-                      commitUrl();
-                    }
-                    if (event.key === "Escape") {
-                      setSourceUrlDraft(selectedScreenSource?.url ?? "");
-                      event.currentTarget.blur();
-                    }
-                  }}
-                  placeholder={t("editPanel.screenSource.urlPlaceholder")}
-                  aria-label={t("editPanel.screenSource.urlLabel")}
-                  disabled={!urlEditable || screenSourcePending}
-                  className="h-6 min-w-0 flex-1 text-[11px]"
-                />
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="secondary"
-                  className="h-6 shrink-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-2 text-[11px] shadow-none hover:bg-[var(--design-editor-panel-raised-bg)]"
-                  disabled={
-                    !urlEditable ||
-                    screenSourcePending ||
-                    !sourceUrlDraft.trim()
-                  }
-                  onClick={() => commitUrl()}
-                >
-                  {screenSourcePending
-                    ? "…"
-                    : t("editPanel.screenSource.update")}
-                </Button>
-              </div>
-              {localhostConnections.length > 1 ||
-              (!selectedScreenSource?.connectionId &&
-                localhostConnections.length > 0) ? (
-                <Select
-                  value={connectionDraft}
-                  onValueChange={(next) => {
-                    setConnectionDraft(next);
-                    if (persistedSourceType === "url") commitUrl(next);
-                  }}
+                onScreenSourceChange?.(
+                  screen.id,
+                  { sourceType: "static" },
+                  () => {
+                    staticSourceTransitionInFlightRef.current = false;
+                  },
+                );
+              }}
+              className="w-full"
+            >
+              {/* guard:allow-part-geometry unchanged 24px inspector classes, re-indented only to hide Source */}
+              <TabsList className="h-7 w-full justify-start gap-0.5 rounded-md bg-[var(--design-editor-control-bg)] p-0.5">
+                <TabsTrigger
+                  value="static"
                   disabled={!sourceEditable || screenSourcePending}
+                  className="h-6 min-w-0 flex-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-[var(--design-editor-panel-bg)] data-[state=active]:text-[var(--design-editor-accent-color)] data-[state=active]:shadow-[inset_0_0_0_1px_var(--design-editor-control-border)]"
                 >
-                  <SelectTrigger className="h-6 w-full min-w-0 text-[11px]">
-                    <SelectValue
-                      placeholder={t("editPanel.screenSource.chooseLocalApp")}
-                    />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {localhostConnections.map((connection) => (
-                      <SelectItem
-                        key={connection.id}
-                        value={connection.id}
-                        className="text-[11px]"
-                      >
-                        {connection.name ||
-                          connection.devServerUrl ||
-                          connection.id}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
-        {screenBreakpointControls}
+                  {t("editPanel.positionOptions.static")}
+                </TabsTrigger>
+                <TabsTrigger
+                  value="url"
+                  disabled={!sourceEditable || screenSourcePending}
+                  className="h-6 min-w-0 flex-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground shadow-none transition-colors hover:text-foreground data-[state=active]:bg-[var(--design-editor-panel-bg)] data-[state=active]:text-[var(--design-editor-accent-color)] data-[state=active]:shadow-[inset_0_0_0_1px_var(--design-editor-control-border)]"
+                >
+                  {t("editPanel.screenSource.url")}
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+            {sourceMode === "url" ? (
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5">
+                  <Input
+                    value={sourceUrlDraft}
+                    onChange={(event) => setSourceUrlDraft(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") {
+                        event.preventDefault();
+                        commitUrl();
+                      }
+                      if (event.key === "Escape") {
+                        setSourceUrlDraft(selectedScreenSource?.url ?? "");
+                        event.currentTarget.blur();
+                      }
+                    }}
+                    placeholder={t("editPanel.screenSource.urlPlaceholder")}
+                    aria-label={t("editPanel.screenSource.urlLabel")}
+                    disabled={!urlEditable || screenSourcePending}
+                    // guard:allow-part-geometry unchanged 24px inspector classes, re-indented only to hide Source
+                    className="h-6 min-w-0 flex-1 text-[11px]"
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    // guard:allow-part-geometry unchanged 24px inspector classes, re-indented only to hide Source
+                    className="h-6 shrink-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-2 text-[11px] shadow-none hover:bg-[var(--design-editor-panel-raised-bg)]"
+                    disabled={
+                      !urlEditable ||
+                      screenSourcePending ||
+                      !sourceUrlDraft.trim()
+                    }
+                    onClick={() => commitUrl()}
+                  >
+                    {screenSourcePending
+                      ? "…"
+                      : t("editPanel.screenSource.update")}
+                  </Button>
+                </div>
+                {localhostConnections.length > 1 ||
+                (!selectedScreenSource?.connectionId &&
+                  localhostConnections.length > 0) ? (
+                  <Select
+                    value={connectionDraft}
+                    onValueChange={(next) => {
+                      setConnectionDraft(next);
+                      if (persistedSourceType === "url") commitUrl(next);
+                    }}
+                    disabled={!sourceEditable || screenSourcePending}
+                  >
+                    {/* guard:allow-part-geometry unchanged 24px inspector classes, re-indented only to hide Source */}
+                    <SelectTrigger className="h-6 w-full min-w-0 text-[11px]">
+                      <SelectValue
+                        placeholder={t("editPanel.screenSource.chooseLocalApp")}
+                      />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {localhostConnections.map((connection) => (
+                        <SelectItem
+                          key={connection.id}
+                          value={connection.id}
+                          // guard:allow-part-geometry unchanged 24px inspector classes, re-indented only to hide Source
+                          className="text-[11px]"
+                        >
+                          {connection.name ||
+                            connection.devServerUrl ||
+                            connection.id}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </PanelSection>
       <PanelSection title={t("editPanel.sections.positionLayout")}>
         <div className="design-sidebar-property-group">
-          <SubsectionLabel>{t("editPanel.labels.position")}</SubsectionLabel>
           <InspectorActionPairGrid
             className="items-center"
             left={
@@ -1318,7 +1326,6 @@ function ScreenGeometryProperties({
           />
         </div>
         <div className="design-sidebar-property-group">
-          <SubsectionLabel>{t("editPanel.labels.rotation")}</SubsectionLabel>
           <InspectorActionPairGrid
             className="items-center"
             left={
@@ -1361,9 +1368,6 @@ function ScreenGeometryProperties({
           />
         </div>
         <div className="design-sidebar-property-group">
-          <SubsectionLabel>
-            {"Size" /* i18n-ignore design inspector label */}
-          </SubsectionLabel>
           <InspectorActionPairGrid
             className="items-center"
             left={
@@ -1581,6 +1585,20 @@ function PageProperties({
   );
 }
 
+const EXPORT_PREVIEW_FAILURE_KEYS = {
+  "no-preview": "editPanel.exportPreview.noPreview",
+  "external-preview": "editPanel.exportPreview.externalPreview",
+  "read-only-preview": "editPanel.exportPreview.readOnlyPreview",
+  "selection-unresolved": "editPanel.exportPreview.selectionUnresolved",
+  "blob-failed": "editPanel.exportPreview.failed",
+} as const satisfies Record<PngCaptureErrorCode, string>;
+
+export function exportPreviewFailureKey(reason: PngCaptureErrorCode | null) {
+  return reason
+    ? EXPORT_PREVIEW_FAILURE_KEYS[reason]
+    : ("editPanel.exportPreview.failed" as const);
+}
+
 function ExportPreview({
   element,
   onRender,
@@ -1604,7 +1622,7 @@ function ExportPreview({
     | { status: "idle" }
     | { status: "loading" }
     | { status: "ready"; url: string }
-    | { status: "failed" }
+    | { status: "failed"; reason: PngCaptureErrorCode | null }
   >({ status: "idle" });
 
   useEffect(() => {
@@ -1622,8 +1640,12 @@ function ExportPreview({
         objectUrl = URL.createObjectURL(blob);
         setState({ status: "ready", url: objectUrl });
       })
-      .catch(() => {
-        if (!cancelled) setState({ status: "failed" });
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        setState({
+          status: "failed",
+          reason: error instanceof PngCaptureError ? error.code : null,
+        });
       });
     return () => {
       cancelled = true;
@@ -1659,7 +1681,7 @@ function ExportPreview({
         ) : (
           <div className="flex size-full items-center justify-center rounded border border-[var(--design-editor-control-border)] bg-[var(--design-editor-panel-bg)] px-2 text-center !text-[10px] text-muted-foreground">
             {state.status === "failed"
-              ? t("editPanel.exportPreview.failed")
+              ? t(exportPreviewFailureKey(state.reason))
               : t("editPanel.exportPreview.rendering")}
           </div>
         )}
@@ -2089,7 +2111,6 @@ export const EditPanel = memo(function EditPanel({
   onAddLocalhostScreen,
   onRemoveScreen,
   screenSourcePending,
-  screenBreakpointControls,
   pageStyles = {},
   selectedScreenElement,
   onSelectedScreenStyleChange,
@@ -2191,14 +2212,8 @@ export const EditPanel = memo(function EditPanel({
         fileId: element.sourceLayerIdentity?.screenId ?? "",
         layerId: element.sourceLayerIdentity?.nodeId ?? "",
         elementInfo: element,
-        upperBoundPx: breakpointContext?.upperBoundPx ?? null,
-        lowerBoundPx: breakpointContext?.lowerBoundPx ?? null,
       })),
-    [
-      breakpointContext?.lowerBoundPx,
-      breakpointContext?.upperBoundPx,
-      effectiveSelectedElements,
-    ],
+    [effectiveSelectedElements],
   );
   const sharedSelectionRotation = useMemo(
     () =>
@@ -2694,14 +2709,14 @@ export const EditPanel = memo(function EditPanel({
                       el.tabIndex !== -1 &&
                       !el.closest('[aria-hidden="true"]'),
                   );
-                  if (focusable.length === 0) return;
-                  e.preventDefault();
                   const current = document.activeElement as HTMLElement | null;
                   const idx = current ? focusable.indexOf(current) : -1;
-                  const next = e.shiftKey
-                    ? focusable[(idx - 1 + focusable.length) % focusable.length]
-                    : focusable[(idx + 1) % focusable.length];
-                  next?.focus();
+                  const nextIdx = e.shiftKey ? idx - 1 : idx + 1;
+                  const next: HTMLElement | undefined =
+                    idx === -1 ? undefined : focusable[nextIdx];
+                  if (!next) return;
+                  e.preventDefault();
+                  next.focus();
                 }}
               >
                 <SelectionHeader
@@ -2861,7 +2876,6 @@ export const EditPanel = memo(function EditPanel({
                         {...(screenSourcePending !== undefined
                           ? { screenSourcePending }
                           : {})}
-                        screenBreakpointControls={screenBreakpointControls}
                       />
                       {onLayoutGridChange ? (
                         <LayoutGridProperties
@@ -3183,12 +3197,6 @@ export const EditPanel = memo(function EditPanel({
                           ? { shaderContext }
                           : {})}
                       />
-                      {/* The breakpoint control also sits in the Screen section; an
-                      element's responsive edits need it within reach too. */}
-                      <PanelSection title={t("editPanel.sections.responsive")}>
-                        {screenBreakpointControls}
-                      </PanelSection>
-
                       <SelectionColorsProperties
                         elements={effectiveSelectedElements}
                         scopes={selectionColorScopes}

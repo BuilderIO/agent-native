@@ -95,4 +95,45 @@ describe("EffectsProperties shadow row", () => {
       expect(row.children[1]!.contains(field)).toBe(true);
     }
   });
+
+  it("uses the shadow controls supported by the selected layer", async () => {
+    const client = new QueryClient();
+    const box = shadowElement("0px 4px 8px 0px rgba(0, 0, 0, 0.25)");
+    const text: ElementInfo = {
+      ...box,
+      tagName: "p",
+      computedStyles: { textShadow: "0px 4px 8px rgba(0, 0, 0, 0.25)" },
+    };
+    async function openShadow(element: ElementInfo) {
+      await act(async () =>
+        root.render(
+          <QueryClientProvider client={client}>
+            <EffectsProperties
+              key={element.tagName}
+              element={element}
+              onStyleChange={vi.fn()}
+            />
+          </QueryClientProvider>,
+        ),
+      );
+      const trigger = Array.from(container.querySelectorAll("button")).find(
+        (button) => button.textContent === "editPanel.labels.dropShadow",
+      );
+      expect(trigger).toBeDefined();
+      await act(async () => trigger?.click());
+    }
+
+    await openShadow(box);
+    const spread = 'input[aria-label="editPanel.labels.spread value"]';
+    const shadowType = 'button[aria-label="Change shadow type"]';
+    expect(document.body.querySelector(spread)).not.toBeNull();
+    expect(document.body.querySelector(shadowType)).not.toBeNull();
+
+    await openShadow(text);
+    expect(
+      document.body.querySelector('input[aria-label="X value"]'),
+    ).not.toBeNull();
+    expect(document.body.querySelector(spread)).toBeNull();
+    expect(document.body.querySelector(shadowType)).toBeNull();
+  });
 });

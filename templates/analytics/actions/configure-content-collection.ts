@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -15,6 +15,9 @@ import {
   searchConsoleSiteSchema,
   signupsSettingsUpdateSchema,
   storedSearchConsoleSiteSchema,
+  xAccountsSchema,
+  xLinkTargetSchema,
+  xTermSchema,
   youtubeChannelSchema,
 } from "../server/lib/content-metrics/config.js";
 import { readContentCollectionStatus } from "../server/lib/content-metrics/status.js";
@@ -107,7 +110,33 @@ export default defineAction({
       .describe(
         'YouTube channels to collect, replacing the saved list, each a channel ID or @handle, e.g. ["@Builderio"]. A run reads at most 10,000 videos in all.',
       ),
+    x: cliBoolean
+      .optional()
+      .describe(
+        "Collect posts from xAccounts once a day through TwitterAPI.io, a third-party X data service: each new post when first seen, then its views, likes, reposts and replies again at 1, 3, 7 and 30 days old, for the posts that count. Needs a TwitterAPI.io API key under Data Sources (saved as TWITTER_BEARER_TOKEN). TwitterAPI.io bills $0.15 per 1,000 posts it returns, at least one post a request, so the step stops before $25 of reads in a UTC calendar month.",
+      ),
+    xAccounts: xAccountsSchema
+      .optional()
+      .describe(
+        'X accounts to collect, replacing the saved list. With allPosts every post counts; otherwise a post counts only when it links under xLinks or names one of xTerms. Reposts and replies are never collected. E.g. [{"handle":"@builderio","allPosts":true},{"handle":"@Steve8708"}].',
+      ),
+    xLinks: z
+      .array(xLinkTargetSchema)
+      .max(20)
+      .optional()
+      .describe(
+        'Links that make a post count, replacing the saved list: a host and optional path, matched on the full address a link points to, subdomains included, e.g. ["builder.io/blog","agent-native.com"].',
+      ),
+    xTerms: z
+      .array(xTermSchema)
+      .max(20)
+      .optional()
+      .describe(
+        'Words that make a post count when its text names them as a whole word, replacing the saved list. A term with anything besides letters and spaces, such as "@", "." or "-", matches any case, and an @handle also matches a link to that account or one of its posts, as a quote post carries; other terms match their exact case. Hyphens match the Unicode hyphens U+2010 and U+2011. E.g. ["Builder.io","@builderio","Agent-Native"].',
+      ),
   }),
+  mcpTool: "search",
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   run: async (
     {
       enabled,
@@ -124,6 +153,10 @@ export default defineAction({
       agentNativeSignups,
       youtube,
       youtubeChannels,
+      x,
+      xAccounts,
+      xLinks,
+      xTerms,
     },
     ctx,
   ) => {
@@ -164,6 +197,12 @@ export default defineAction({
       youtube: {
         enabled: youtube ?? saved.youtube.enabled,
         channels: youtubeChannels ?? saved.youtube.channels,
+      },
+      x: {
+        enabled: x ?? saved.x.enabled,
+        accounts: xAccounts ?? saved.x.accounts,
+        links: xLinks ?? saved.x.links,
+        terms: xTerms ?? saved.x.terms,
       },
     });
     if (enabled && config.searchConsole.enabled) {

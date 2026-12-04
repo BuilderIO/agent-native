@@ -60,6 +60,7 @@ import {
   MCP_ROUTE_PREFIXES,
   joinMcpRoute,
 } from "./route-paths.js";
+import { sweepScriptApprovals } from "./script-approval-store.js";
 import { recoverScriptWrites } from "./script-writes.js";
 import {
   hasUserTurnActions,
@@ -256,6 +257,8 @@ const directoryLogMethods = new Set([
   "resources/list",
   "resources/templates/list",
   "resources/read",
+  "skills/list",
+  "skills/get",
   "prompts/list",
   "prompts/get",
   "ping",
@@ -629,6 +632,7 @@ export function mountMCP(
         actions: config.productionActions ?? config.actions,
         deadlineAt,
       });
+      await sweepScriptApprovals(scriptLedgerAppId);
     },
   );
   for (const routePath of routePaths) {

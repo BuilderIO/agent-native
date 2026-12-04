@@ -19,6 +19,7 @@ vi.mock("node:child_process", async (importOriginal) => ({
   spawnSync: spawnSyncMock,
 }));
 
+import { workspaceAppAddressProblem } from "../shared/workspace-links.js";
 import {
   DEFAULT_PROXY_READY_TIMEOUT_MS,
   initialWorkspaceAppIds,
@@ -200,6 +201,26 @@ describe("workspace dev startup", () => {
         openBrowser: false,
       }),
     ).rejects.toThrow(/loopback/i);
+  });
+
+  it("sends each app's own address in the workspace app list", async () => {
+    tmpDir = makeWorkspace(["dispatch", "notes-app"]);
+    handle = await runWorkspaceDev({
+      root: tmpDir,
+      env: testEnv(),
+      spawnProcess: fakeSpawn().spawnProcess,
+      openBrowser: false,
+    });
+    const { url } = await handle.ready;
+    const apps = (await (
+      await fetch(`${url}/_workspace/apps`)
+    ).json()) as Array<{ id: string; path: string; url: string }>;
+    expect(apps.map((app) => app.url)).toEqual(
+      apps.map((app) => `${url}${app.path}`),
+    );
+    for (const app of apps) {
+      expect(workspaceAppAddressProblem(app)).toBeNull();
+    }
   });
 
   it("uses manifest display names in workspace app responses", async () => {
@@ -1705,11 +1726,23 @@ describe("pnpmSpawnTarget", () => {
     expect(shell).toBe(true);
   });
 
-  it("refuses Windows args containing percent signs or quotes", () => {
-    expect(() => pnpmSpawnTarget(["C:\\%TEMP%\\x"], "win32")).toThrow(
+  it("refuses Windows args containing quotes", () => {
+    expect(() => pnpmSpawnTarget(['C:\\x"y'], "win32")).toThrow(
       /path contains/,
     );
     expect(() => pnpmSpawnTarget(['a"b'], "win32")).toThrow(/path contains/);
+  });
+
+  it("passes a Windows arg with percent signs through an environment variable", () => {
+    const dir = "C:\\Users\\%USERNAME%\\x";
+    const [command, args, shell, shimEnv] = pnpmSpawnTarget(
+      ["--dir", dir],
+      "win32",
+    );
+    expect(command).toBe('pnpm --dir "%AGENT_NATIVE_SHIM_ARG_1%"');
+    expect(args).toEqual([]);
+    expect(shell).toBe(true);
+    expect(shimEnv).toEqual({ AGENT_NATIVE_SHIM_ARG_1: dir });
   });
 
   it("doubles trailing backslashes so they cannot escape the closing quote", () => {

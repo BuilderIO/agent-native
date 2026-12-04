@@ -24,9 +24,11 @@ evidence:
     "../../../server/db/schema.ts",
     "../../../app/components/sidebar/DocumentSidebar.tsx",
     "../../../app/components/sidebar/DocumentSidebar.layout.test.ts",
+    "../../../actions/content-spaces.db.test.ts",
+    "../../../actions/content-space-provisioning.db.test.ts",
   ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Content spaces and Files
@@ -62,7 +64,7 @@ Given a stale link to an organization-backed item, when a person without current
 
 ## Current evidence
 
-Implementation evidence: `server/db/schema.ts`, `app/components/sidebar/DocumentSidebar.tsx`, and `app/components/sidebar/DocumentSidebar.layout.test.ts` cover database-backed sidebar/Files behavior and source handling. The cited tests support the present atomic contract; Feature-level arrival proof remains separate.
+Each person has a Personal space, one space for each organization they belong to, and any private workspaces they create, each with one canonical Files collection; a connected local folder becomes its own source-backed space. Files is a projection over Content pages, and personal pins live in a per-person Favorites collection that never changes Files membership or parentage. Database tests cover idempotent provisioning, organization membership reconciliation and first-login setup, owner-only deletion of user workspaces, delegated members held to viewer access, stale catalog references that grant nothing, and favorites limited to documents the person can see. Sidebar layout tests cover the rendered tree. These tests support the present atomic contract; Feature-level arrival proof remains separate.
 
 ## Proof plan
 

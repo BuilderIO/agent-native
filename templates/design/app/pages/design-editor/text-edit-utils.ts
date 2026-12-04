@@ -1,4 +1,7 @@
-import { requestTextEditFromOwner } from "@/components/design/design-canvas/pending-text-capture";
+import {
+  isPendingTextRequestLive,
+  requestTextEditFromOwner,
+} from "@/components/design/design-canvas/pending-text-capture";
 import {
   BEGIN_TEXT_EDIT_ACTIVATION_CONFIRM_DELAY_MS,
   BEGIN_TEXT_EDIT_RETRY_DELAYS_MS,
@@ -140,7 +143,13 @@ async function requestTextEdit(
   );
   if (!iframe?.contentWindow) return "no-iframe";
   iframe.contentWindow.postMessage(
-    { type: "begin-text-edit", nodeId, force: true, repeat },
+    {
+      type: "begin-text-edit",
+      nodeId,
+      force: true,
+      repeat,
+      isTextCreation: !!screenId && isPendingTextRequestLive(screenId, nodeId),
+    },
     "*",
   );
   return "activation-requested";

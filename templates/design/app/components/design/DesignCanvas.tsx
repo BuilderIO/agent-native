@@ -19,6 +19,7 @@ import type { ReviewComment } from "@agent-native/core/review";
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 import { type ReviewThread } from "@agent-native/toolkit/app/review";
 import { isLoopbackPreviewAllowed } from "@shared/builder-preview-url";
+import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
   DEFAULT_CANVAS_MAX_ZOOM,
   DEFAULT_CANVAS_MIN_ZOOM,
@@ -26,6 +27,7 @@ import {
 } from "@shared/canvas-math";
 import { editedStableSourceElement } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
+import { memoizeByContent } from "@shared/memoize-by-content";
 import {
   decodeMotionPrototypeTransitionAttribute,
   type MotionPrototypeTransitionDecodeResult,
@@ -98,7 +100,10 @@ import {
 } from "@/lib/route-path";
 import { cn } from "@/lib/utils";
 import { penPathScreenContentOffset } from "@/pages/design-editor/clone-and-pen-edit";
-import type { TextCommitStatus } from "@/pages/design-editor/command-types";
+import type {
+  LiveScreenSnapshot,
+  TextCommitStatus,
+} from "@/pages/design-editor/command-types";
 import {
   commitAfterPaint,
   flushCommitsAfterPaint,
@@ -122,6 +127,12 @@ import type {
 import { isTrustedCanvasBridgeMessage } from "./bridge-security";
 import { hydrateInitialSourceTokens } from "./bridge/source-token-hydration";
 import { isCanvasOverlayInteractionTarget } from "./canvas-interactions/review-overlay-interaction";
+import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
+import {
+  canvasImageBootstrapMarkup,
+  withCanvasImageBootstrap,
+  withCanvasRenderSources,
+} from "./design-canvas/canvas-image-sources";
 import { appendContentSizeReporter } from "./design-canvas/content-size-report";
 import {
   getScreenContentPointFromClient,
@@ -178,7 +189,10 @@ import {
   filterPastedMediaFiles,
   hasSkippedImagePaste,
 } from "./design-canvas/image-paste-files";
-import { buildInteractPreviewDocument } from "./design-canvas/interact-document";
+import {
+  buildInteractPreviewDocument,
+  INTERACT_CAPTURE_BRIDGE_SCRIPT,
+} from "./design-canvas/interact-document";
 import {
   inlineDesignStylesheets,
   useDesignStylesheets,
@@ -507,6 +521,7 @@ const EDITOR_BRIDGE_VAR_NAMES = [
   "--design-editor-component-strong-color",
   "--design-editor-component-contrast-color",
   "--design-editor-measure-color",
+  "--design-editor-spacing-fuchsia",
 ];
 
 let editorBridgeThemeVarsCache: {
@@ -647,12 +662,8 @@ interface DesignCanvasProps {
   externalSnapshotHtml?: string;
   snapshotOnly?: boolean;
   blockPreviewInteraction?: boolean;
-  onExternalContentSnapshot?: (snapshot: {
-    url: string;
-    html: string;
-    status?: number;
-    contentType?: string;
-  }) => void;
+  writableSourcePath?: string;
+  onExternalContentSnapshot?: (snapshot: LiveScreenSnapshot) => void;
   onRuntimeLayerSnapshot?: (snapshot: {
     html: string;
     nodeCount: number;
@@ -1245,67 +1256,85 @@ function sourceHeadInnerHtml(html: string): string {
   return /<head\b[^>]*>([\s\S]*?)<\/head\s*>/i.exec(html)?.[1] ?? "";
 }
 
-function initialSourceOwnershipJson(html: string): string {
-  if (typeof DOMParser === "undefined") return "";
-  try {
-    const body = new DOMParser().parseFromString(html, "text/html").body;
-    const sourceNodeIds = new Map<string, number>();
-    const keyedNodes = new Map<
-      string,
-      {
-        tagName: string;
-        meta: { attrs: string[]; className: string; style: string };
+const initialSourceOwnershipJson = memoizeByContent(
+  32,
+  (html: string): string => {
+    if (typeof DOMParser === "undefined") return "";
+    try {
+      const body = new DOMParser().parseFromString(html, "text/html").body;
+      const bodyMeta = {
+        attrs: Array.from(body.attributes, (attribute) => attribute.name),
+        className: body.getAttribute("class") ?? "",
+        style: body.getAttribute("style") ?? "",
+      };
+      if (!html.includes("data-agent-native-node-id")) {
+        return JSON.stringify({
+          body: bodyMeta,
+          sourceNodeIds: [],
+          nodes: [],
+        });
       }
-    >();
-    const sourceElements: Element[] = [];
-    const collectSourceElements = (node: Node) => {
-      if (node.nodeType !== 1) return;
-      const element = node as Element;
-      sourceElements.push(element);
-      const templateContent =
-        element.tagName === "TEMPLATE"
-          ? (element as HTMLTemplateElement).content
-          : null;
-      const children = templateContent?.childNodes ?? element.childNodes;
-      Array.from(children).forEach(collectSourceElements);
-    };
-    collectSourceElements(body);
-    sourceElements.forEach((element) => {
-      const nodeId = element.getAttribute("data-agent-native-node-id") ?? "";
-      if (!nodeId) return;
-      sourceNodeIds.set(nodeId, (sourceNodeIds.get(nodeId) ?? 0) + 1);
-    });
-    sourceElements.forEach((element) => {
-      const nodeId = element.getAttribute("data-agent-native-node-id") ?? "";
-      if (!nodeId || element === body || sourceNodeIds.get(nodeId) !== 1)
-        return;
-      keyedNodes.set(nodeId, {
-        tagName: element.tagName.toLowerCase(),
-        meta: {
-          attrs: Array.from(element.attributes, (attribute) => attribute.name),
-          className: element.getAttribute("class") ?? "",
-          style: element.getAttribute("style") ?? "",
-        },
+      const sourceNodeIds = new Map<string, number>();
+      const keyedNodes = new Map<
+        string,
+        {
+          tagName: string;
+          meta: { attrs: string[]; className: string; style: string };
+        }
+      >();
+      const stack: Node[] = [body];
+      while (stack.length > 0) {
+        const node = stack.pop();
+        if (!node || node.nodeType !== 1) continue;
+        const element = node as Element;
+        const nodeId = element.getAttribute("data-agent-native-node-id") ?? "";
+        if (nodeId) {
+          const nextCount = (sourceNodeIds.get(nodeId) ?? 0) + 1;
+          sourceNodeIds.set(nodeId, nextCount);
+          if (element !== body) {
+            if (nextCount === 1) {
+              keyedNodes.set(nodeId, {
+                tagName: element.tagName.toLowerCase(),
+                meta: {
+                  attrs: Array.from(
+                    element.attributes,
+                    (attribute) => attribute.name,
+                  ),
+                  className: element.getAttribute("class") ?? "",
+                  style: element.getAttribute("style") ?? "",
+                },
+              });
+            } else {
+              keyedNodes.delete(nodeId);
+            }
+          }
+        }
+        const childParent =
+          element.tagName === "TEMPLATE"
+            ? (element as HTMLTemplateElement).content
+            : element;
+        for (
+          let child = childParent.lastChild;
+          child;
+          child = child.previousSibling
+        ) {
+          stack.push(child);
+        }
+      }
+      return JSON.stringify({
+        body: bodyMeta,
+        sourceNodeIds: Array.from(sourceNodeIds.keys()),
+        nodes: Array.from(keyedNodes, ([nodeId, node]) => ({
+          nodeId,
+          ...node,
+        })),
       });
-    });
-    const bodyMeta = {
-      attrs: Array.from(body.attributes, (attribute) => attribute.name),
-      className: body.getAttribute("class") ?? "",
-      style: body.getAttribute("style") ?? "",
-    };
-    return JSON.stringify({
-      body: bodyMeta,
-      sourceNodeIds: Array.from(sourceNodeIds.keys()),
-      nodes: Array.from(keyedNodes, ([nodeId, node]) => ({
-        nodeId,
-        ...node,
-      })),
-    });
-  } catch {
-    console.warn("Design could not capture initial source ownership");
-    return "";
-  }
-}
+    } catch {
+      console.warn("Design could not capture initial source ownership");
+      return "";
+    }
+  },
+);
 
 const NO_SELECTORS = Object.freeze([]) as unknown as string[];
 const NO_SELECTOR_GROUPS = Object.freeze([]) as unknown as string[][];
@@ -1481,6 +1510,7 @@ export function DesignCanvas({
   snapshotOnly = false,
   blockPreviewInteraction = false,
   onExternalContentSnapshot,
+  writableSourcePath,
   onRuntimeLayerSnapshot,
   onRuntimeLayerSnapshotReadinessChange,
   onReserveVisualEditSnapshot,
@@ -1576,7 +1606,7 @@ export function DesignCanvas({
   hiddenSelectors = NO_SELECTORS,
   onExitPinMode,
   registerRuntimeBridge = true,
-  registerLiveEditPreview = registerRuntimeBridge,
+  registerLiveEditPreview: registerLiveEditPreviewProp = registerRuntimeBridge,
   designId,
   publicVisualEdit = false,
   reviewCanPost = false,
@@ -2193,7 +2223,7 @@ export function DesignCanvas({
         target.readOnly ||
         !isInspectorTarget(target) ||
         target.closest(
-          '[role="menu"], [role="listbox"], [role="combobox"], [role="dialog"], [data-radix-popper-content-wrapper], [data-slot="popover-content"]',
+          '[role="menu"], [role="listbox"], [role="combobox"][aria-expanded="true"], [role="dialog"], [data-radix-popper-content-wrapper], [data-slot="popover-content"]',
         )
       ) {
         return;
@@ -2439,6 +2469,7 @@ export function DesignCanvas({
   );
   const embeddedGestureBridgeForCurrentState = useMemo(
     () =>
+      ANIMATION_PAUSE_BRIDGE_SCRIPT +
       EMBEDDED_WHEEL_BRIDGE_SCRIPT.replace(
         "__EMBEDDED_WHEEL_FORWARDING_ENABLED__",
         "false",
@@ -2452,6 +2483,7 @@ export function DesignCanvas({
   // bridge at all (see buildInteractPreviewDocument).
   const embeddedGestureBridgeForSrcdoc = useMemo(
     () =>
+      ANIMATION_PAUSE_BRIDGE_SCRIPT +
       EMBEDDED_WHEEL_BRIDGE_SCRIPT.replace(
         "__EMBEDDED_WHEEL_FORWARDING_ENABLED__",
         isEmbeddedFrame ? "true" : "false",
@@ -2464,6 +2496,7 @@ export function DesignCanvas({
   const includeLiveEditEditorChrome = !readOnly;
   const liveEditBridgeScript = useMemo(() => {
     if (!urlBackedFrame) return "";
+    if (interactMode) return INTERACT_CAPTURE_BRIDGE_SCRIPT;
     return (
       LIVE_ROUTE_BRIDGE_SCRIPT +
       (includeLiveEditEditorChrome
@@ -2482,6 +2515,7 @@ export function DesignCanvas({
     editorChromeBridgeForCurrentState,
     embeddedGestureBridgeForCurrentState,
     includeLiveEditEditorChrome,
+    interactMode,
     urlBackedFrame,
   ]);
   const liveEditBridgeKey = useMemo(
@@ -2492,12 +2526,15 @@ export function DesignCanvas({
     bridgeUrl,
     liveEditBridgeKey,
   );
-  // Interact hands a page to itself: the editor injects nothing into it, so a
-  // running app loads from its own address instead of through the editor bridge.
   const usesLiveEditInjectedBridge =
-    !interactMode &&
+    (!interactMode ||
+      Boolean(
+        effectiveLiveEditRegistrationCapability ?? effectiveLiveEditCapability,
+      )) &&
     sourceType === "localhost" &&
     Boolean(bridgeUrl && effectivePreviewToken && rawExternalPreviewUrl);
+  const registerLiveEditPreview =
+    registerLiveEditPreviewProp || (interactMode && usesLiveEditInjectedBridge);
   // Only markup the editor owns runs the theme bridge. A URL or running app is
   // another page's document, so its screen has no theme override.
   usePreviewThemeChannel({
@@ -2525,6 +2562,7 @@ export function DesignCanvas({
   const usesLiveEditEditorBridge =
     usesLiveEditInjectedBridge &&
     includeLiveEditEditorChrome &&
+    !interactMode &&
     !bridgeRegistrationFailedForCurrentKey;
   const effectiveRegisteredLiveEditBridgeKey =
     registeredLiveEditBridgeKey ??
@@ -2541,16 +2579,16 @@ export function DesignCanvas({
     previewUrl: rawExternalPreviewUrl,
     hasSnapshotConsumer: Boolean(onExternalContentSnapshot),
   });
-  const liveEditExternalPreviewUrl = interactMode
-    ? null
-    : resolveLiveEditPreviewUrl({
+  const liveEditExternalPreviewUrl = usesLiveEditInjectedBridge
+    ? resolveLiveEditPreviewUrl({
         sourceType,
         bridgeUrl,
         previewToken: effectivePreviewToken,
         previewUrl: rawExternalPreviewUrl,
         bridgeKey: liveEditBridgeKey,
         registeredBridgeKey: effectiveRegisteredLiveEditBridgeKey,
-      });
+      })
+    : null;
   const useCurrentIframeContent =
     interactMode ||
     (sourceType !== "localhost" &&
@@ -2674,6 +2712,7 @@ export function DesignCanvas({
     !liveEditBridgeRegistered;
   const showProactiveLocalNetworkAccessPrompt =
     allowLocalNetworkAccessPrompt &&
+    !interactMode &&
     usesLiveEditInjectedBridge &&
     localNetworkAccessPermissionState === "prompt" &&
     !liveEditBridgeRegistered &&
@@ -2701,9 +2740,9 @@ export function DesignCanvas({
   runtimeReplacementKeyRef.current = runtimeReplacementKey;
 
   // A page served from another origin is handed the editor bridge to install.
-  // Interact never does: the page is left as it is.
   const containerPreview = useMemo(() => {
-    if (interactMode || usesLiveEditInjectedBridge) return false;
+    if (usesLiveEditInjectedBridge) return false;
+    if (interactMode && sourceType !== "fusion") return false;
     if (!externalPreviewUrl || typeof window === "undefined") return false;
     try {
       return (
@@ -2714,10 +2753,17 @@ export function DesignCanvas({
     } catch {
       return false;
     }
-  }, [externalPreviewUrl, interactMode, usesLiveEditInjectedBridge]);
+  }, [
+    externalPreviewUrl,
+    interactMode,
+    sourceType,
+    usesLiveEditInjectedBridge,
+  ]);
   const installedBridgeKeyRef = useRef<string | null>(null);
   const sendBridgeToContainer = useCallback(() => {
-    if (!containerPreview || !includeLiveEditEditorChrome) return;
+    if (!containerPreview || (!interactMode && !includeLiveEditEditorChrome)) {
+      return;
+    }
     const target = iframeRef.current?.contentWindow;
     if (!target || !externalPreviewUrl) return;
     if (installedBridgeKeyRef.current === liveEditBridgeKey) return;
@@ -2752,6 +2798,7 @@ export function DesignCanvas({
     containerPreview,
     externalPreviewUrl,
     includeLiveEditEditorChrome,
+    interactMode,
     liveEditBridgeKey,
     liveEditBridgeScript,
   ]);
@@ -3445,6 +3492,27 @@ export function DesignCanvas({
     setExternalSnapshotState({ url: previewUrl, status: "loading" });
     void (async () => {
       try {
+        let sourceRevision: LiveScreenSnapshot["sourceRevision"];
+        let sourceReadError: string | undefined;
+        if (designId && connectionId && writableSourcePath) {
+          try {
+            const source = await callAction<{ versionHash: string }>(
+              "read-local-file",
+              { designId, connectionId, path: writableSourcePath },
+              { method: "GET", signal: controller.signal },
+            );
+            sourceRevision = {
+              designId,
+              connectionId,
+              path: writableSourcePath,
+              versionHash: source.versionHash,
+            };
+          } catch (error) {
+            sourceReadError =
+              error instanceof Error ? error.message : String(error);
+          }
+          if (controller.signal.aborted) return;
+        }
         const response = await fetch(endpoint, {
           method: "GET",
           headers: {
@@ -3511,6 +3579,8 @@ export function DesignCanvas({
         onExternalContentSnapshotRef.current?.({
           url: previewUrl,
           html: stamped,
+          sourceRevision,
+          sourceReadError,
           status: payload.status,
           contentType: payload.contentType,
         });
@@ -3533,6 +3603,10 @@ export function DesignCanvas({
     };
   }, [
     bridgeUrl,
+    designId,
+    connectionId,
+    writableSourcePath,
+    previewReloadNonce,
     externalSnapshotRetryNonce,
     rawExternalPreviewUrl,
     requiresExternalSourceSnapshot,
@@ -3639,7 +3713,9 @@ export function DesignCanvas({
       });
       return inlineDesignStylesheets(interactDocument, designStylesheets);
     }
-    const localizedContent = withLocalRuntimes(iframeRenderContent);
+    const localizedContent = withCanvasRenderSources(
+      withLocalRuntimes(iframeRenderContent),
+    );
     const frameContent = getEmbeddedFrameDocumentContent({
       content: localizedContent,
       embeddedFrameBackground,
@@ -3709,7 +3785,7 @@ export function DesignCanvas({
     let frameDocument: string;
     if (/<\/(?:body|html)\s*>/i.test(frameContent)) {
       frameDocument = injectDocumentMarkup(
-        injectCanvasContextRecorder(frameContent),
+        injectCanvasContextRecorder(withCanvasImageBootstrap(frameContent)),
         bridgeToInject,
       );
     } else {
@@ -3723,7 +3799,7 @@ export function DesignCanvas({
           embeddedFrame?.contentOffsetY ?? 0,
         ),
       ].join("");
-      frameDocument = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${frameStyle}${CANVAS_CONTEXT_RECORDER_SCRIPT}</head><body>${localizedContent}${bridgeToInject}</body></html>`;
+      frameDocument = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${frameStyle}${canvasImageBootstrapMarkup()}${CANVAS_CONTEXT_RECORDER_SCRIPT}</head><body>${localizedContent}${bridgeToInject}</body></html>`;
     }
     frameDocument = inlineDesignStylesheets(frameDocument, designStylesheets);
     if (isEmbeddedFrame) {
@@ -3951,6 +4027,7 @@ export function DesignCanvas({
   const sameOriginBridgePending =
     containerPreview &&
     includeLiveEditEditorChrome &&
+    !interactMode &&
     readyIframeDocumentIdentity !== iframeDocumentIdentity;
 
   useEffect(() => {
@@ -3973,6 +4050,7 @@ export function DesignCanvas({
           allowedOrigins: canvasBridgeAllowedOrigins,
         });
       if (trustedRuntimeVerificationFrame) {
+        restoreCanvasImageUrlsInMessage(e.data, window.location.origin);
         if (e.data?.type === "agent-native:runtime-layer-snapshot-error") {
           onRuntimeStructureInsertRejected?.(
             e.data.payload?.reason === "snapshot-too-large"
@@ -4034,6 +4112,7 @@ export function DesignCanvas({
       if (!trusted) {
         return;
       }
+      restoreCanvasImageUrlsInMessage(e.data, window.location.origin);
       // The live route ref, onRoutePathChange and every stored routePath compare
       // against this one key-free value; stripping the bridge key anywhere
       // later would make keyed frames drop pending style, text and rename replays.
@@ -4618,6 +4697,9 @@ export function DesignCanvas({
           runtimeReloadingFromDocumentIdRef.current = undefined;
           onRuntimeReload?.();
         }
+        if (readyRuntimeLayerDocumentIdRef.current !== documentId) {
+          iframePointerSelectionGenerationRef.current = undefined;
+        }
         readyRuntimeLayerDocumentIdRef.current = documentId;
         bridgeReadyRef.current = true;
         editorChromeReadyRef.current = true;
@@ -4646,6 +4728,10 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-select") {
+        if (e.data.hostEcho === true && !selectedSelectorRef.current) return;
+        const generation = e.data.selectionGeneration;
+        iframePointerSelectionGenerationRef.current =
+          typeof generation === "number" ? generation : undefined;
         const activePreviewFrame = iframeRef.current;
         const reported = e.data.payload as
           | { selector?: string; sourceId?: string; runtimeSourceId?: string }
@@ -5500,6 +5586,7 @@ export function DesignCanvas({
           sourceId:
             typeof e.data.sourceId === "string" ? e.data.sourceId : undefined,
           hasRange: Boolean(e.data.hasRange),
+          dirty: e.data.dirty === true,
           computedStyles:
             e.data.computedStyles &&
             typeof e.data.computedStyles === "object" &&
@@ -5805,6 +5892,9 @@ export function DesignCanvas({
   // Mirror the selection down only when it changes, so stale re-posts can't
   // race a fast click and re-highlight the old element.
   const lastSelectionMirrorSignatureRef = useRef<string | null>(null);
+  const iframePointerSelectionGenerationRef = useRef<number | undefined>(
+    undefined,
+  );
   const forceSelectionMirrorResyncRef = useRef(true);
   const suppressMirrorSelectorsRef = useRef<string[] | null>(null);
   const iframeClearedSelectorRef = useRef<string | null>(null);
@@ -5824,6 +5914,11 @@ export function DesignCanvas({
     iframe.contentWindow?.postMessage(
       {
         type: "set-editor-chrome-scale",
+        spacingLabels: {
+          padding: t("editPanel.labels.padding"),
+          margin: t("editPanel.labels.margin"),
+          gap: t("editPanel.labels.gap"),
+        },
         scaleX: effectiveEditorChromeScaleX,
         scaleY: effectiveEditorChromeScaleY,
       },
@@ -5897,6 +5992,9 @@ export function DesignCanvas({
               type: "select-element",
               selector: selectedSelector,
               selectorCandidates: selectedSelectorCandidates,
+              mirror: true,
+              afterSelectionGeneration:
+                iframePointerSelectionGenerationRef.current,
             }
           : { type: "clear-selection" },
         "*",
@@ -5941,6 +6039,7 @@ export function DesignCanvas({
       "*",
     );
   }, [
+    t,
     handToolActive,
     effectiveEditorChromeScaleX,
     effectiveEditorChromeScaleY,
@@ -6245,6 +6344,7 @@ export function DesignCanvas({
       const iframe = iframeRef.current;
       if (!iframe?.contentWindow || !nodeId) return false;
       const owner = capturedOwnerRef.current;
+      const isTextCreation = !!owner && isPendingTextRequestLive(owner, nodeId);
       const adopted = owner ? takePendingTextCapture(owner, nodeId) : null;
       if (pendingTextEditRef.current?.nodeId !== nodeId) {
         pendingTextEditRef.current = {
@@ -6276,6 +6376,7 @@ export function DesignCanvas({
           type: "begin-text-edit",
           nodeId,
           force: true,
+          isTextCreation,
           insertText,
           ...(commitImmediately ? { commitImmediately: true } : {}),
         });
@@ -6300,6 +6401,7 @@ export function DesignCanvas({
             type: "begin-text-edit",
             nodeId,
             force: true,
+            isTextCreation,
           });
         },
         { afterPointerGesture: options?.afterPointerGesture },
@@ -7057,7 +7159,7 @@ export function DesignCanvas({
         : rawNextContent;
       const replaced = replacePreviewContent(
         getEmbeddedFrameDocumentContent({
-          content: withLocalRuntimes(nextContent),
+          content: withCanvasRenderSources(withLocalRuntimes(nextContent)),
           embeddedFrameBackground,
           transparentBackground,
           contentOffsetX: embeddedFrame?.contentOffsetX ?? 0,
@@ -7125,7 +7227,7 @@ export function DesignCanvas({
         : rawNextContent;
       return replacePreviewContent(
         getEmbeddedFrameDocumentContent({
-          content: withLocalRuntimes(nextContent),
+          content: withCanvasRenderSources(withLocalRuntimes(nextContent)),
           embeddedFrameBackground,
           transparentBackground,
           contentOffsetX: embeddedFrame?.contentOffsetX ?? 0,
@@ -8257,6 +8359,7 @@ export function DesignCanvas({
         />
       ) : null}
       {bridgeRegistrationFailedForCurrentKey &&
+      !interactMode &&
       !showProactiveLocalNetworkAccessPrompt &&
       localNetworkAccessDismissedForKey !== liveEditBridgeKey ? (
         <LocalNetworkAccessPrompt
@@ -8461,6 +8564,7 @@ export function DesignCanvas({
       return (
         <div
           ref={scrollContainerRef}
+          data-hotkeys-scope="canvas"
           tabIndex={-1}
           onPointerEnter={handleCanvasPointerEnter}
           onMouseEnter={handleCanvasPointerEnter}
@@ -8479,6 +8583,7 @@ export function DesignCanvas({
     return (
       <div
         ref={scrollContainerRef}
+        data-hotkeys-scope="canvas"
         tabIndex={-1}
         onPointerEnter={handleCanvasPointerEnter}
         onMouseEnter={handleCanvasPointerEnter}
@@ -8533,6 +8638,7 @@ export function DesignCanvas({
   return (
     <div
       ref={scrollContainerRef}
+      data-hotkeys-scope="canvas"
       tabIndex={-1}
       onPointerEnter={handleCanvasPointerEnter}
       onMouseEnter={handleCanvasPointerEnter}
