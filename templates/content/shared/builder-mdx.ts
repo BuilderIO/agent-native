@@ -1417,9 +1417,10 @@ async function readableSemanticUnits(markdown: string) {
 class ReadableSemanticParseError extends Error {}
 
 async function readableSemanticNodes(markdown: string) {
-  const normalized = markdown.replace(/\r\n?/g, "\n");
+  let normalized = markdown.replace(/\r\n?/g, "\n");
   let root: MdxNode;
   try {
+    normalized = await contentLineBreaksAsMdx(normalized);
     root = await parseMdxRoot(normalized);
   } catch (error) {
     throw new ReadableSemanticParseError(
@@ -1739,6 +1740,7 @@ async function mergeReadableBodyToBuilderBlocks(args: {
           ],
         };
       }
+      if (table === (await contentLineBreaksAsMdx(segment.baseline))) continue;
       const options = ensureComponentOptions(segment.block, "Text");
       options.text = table;
     } else if (segment.kind === "image") {
@@ -2013,6 +2015,75 @@ export function normalizeBuilderMetadata(
     published:
       typeof builder.published === "string" ? builder.published : undefined,
   };
+}
+
+const HTML_LINE_BREAK_TAG = /<br(?=[\s/>])([^<>]*)>(?!\s*<\/br\s*>)/gi;
+
+function collectMdxLineBreakOffsets(node: MdxNode, offsets: Set<number>) {
+  const start = node.position?.start?.offset;
+  if (
+    (node.type === "mdxJsxTextElement" || node.type === "mdxJsxFlowElement") &&
+    node.name === "br" &&
+    typeof start === "number"
+  ) {
+    offsets.add(start);
+  }
+  for (const child of node.children ?? []) {
+    collectMdxLineBreakOffsets(child, offsets);
+  }
+  return offsets;
+}
+
+async function contentLineBreaksAsMdx(markdown: string) {
+  const tags: Array<{
+    start: number;
+    end: number;
+    selfClosing: string;
+    rewrittenStart: number;
+  }> = [];
+  let shift = 0;
+  HTML_LINE_BREAK_TAG.lastIndex = 0;
+  for (
+    let match = HTML_LINE_BREAK_TAG.exec(markdown);
+    match;
+    match = HTML_LINE_BREAK_TAG.exec(markdown)
+  ) {
+    const tag = match[0];
+    const attributes = tag.slice(3, -1).trimEnd();
+    if (attributes.endsWith("/")) continue;
+    const selfClosing = `<br${attributes}/>`;
+    tags.push({
+      start: match.index,
+      end: match.index + tag.length,
+      selfClosing,
+      rewrittenStart: match.index + shift,
+    });
+    shift += selfClosing.length - tag.length;
+  }
+  if (!tags.length) return markdown;
+  const rewrite = (keep: (tag: (typeof tags)[number]) => boolean) => {
+    let result = "";
+    let cursor = 0;
+    for (const tag of tags) {
+      result += markdown.slice(cursor, tag.start);
+      result += keep(tag)
+        ? tag.selfClosing
+        : markdown.slice(tag.start, tag.end);
+      cursor = tag.end;
+    }
+    return result + markdown.slice(cursor);
+  };
+  const everyTag = rewrite(() => true);
+  let offsets: Set<number>;
+  try {
+    offsets = collectMdxLineBreakOffsets(
+      await parseMdxRoot(everyTag),
+      new Set(),
+    );
+  } catch {
+    return markdown;
+  }
+  return rewrite((tag) => offsets.has(tag.rewrittenStart));
 }
 
 async function parseMdxRoot(body: string): Promise<MdxNode> {
@@ -2316,7 +2387,7 @@ function possibleNativeTableHtml(value: string) {
 async function validatedNativeTableHtml(value: string) {
   const candidate = possibleNativeTableHtml(value);
   if (!candidate) return null;
-  const root = await parseMdxRoot(candidate);
+  const root = await parseMdxRoot(await contentLineBreaksAsMdx(candidate));
   const children = root.children ?? [];
   if (children.length !== 1 || children[0]?.name !== "table") return null;
   assertSafeBuilderTableNode(children[0]);
@@ -3085,9 +3156,10 @@ async function blockFromMdxComponent(
 }
 
 export async function builderMdxBodyToBuilderBlocks(
-  body: string,
+  source: string,
   sidecars: Record<string, string>,
 ) {
+  const body = await contentLineBreaksAsMdx(source);
   const root = await parseMdxRoot(body);
   const blocks: unknown[] = [];
   for (const [childIndex, child] of (root.children ?? []).entries()) {
@@ -3479,7 +3551,7 @@ function inlineMarkdownToHtml(
       `[${label}](${destination.replace(/[*_]/g, (mark) => `&#${mark.charCodeAt(0)};`)})`,
   );
   const html = (
-    options.breaks ? linked.replace(/\s*&lt;br\s*\/?&gt;\s*/gi, "<br>") : linked
+    options.breaks ? linked.replace(/\s*&lt;br\s*\/&gt;\s*/gi, "<br>") : linked
   )
     .replace(CONTENT_INLINE_SPAN, (_match, attributes: string, inner: string) =>
       /\bunderline=&quot;true&quot;/.test(attributes)
@@ -3526,20 +3598,26 @@ type MarkdownListNode = {
   children: MarkdownListNode[];
 };
 
+function builderTextInlineHtml(value: string | undefined) {
+  return inlineMarkdownToHtml(value ?? "", { breaks: true });
+}
+
 function renderMarkdownListNodes(nodes: MarkdownListNode[]): string {
   const html: string[] = [];
-  for (let index = 0; index < nodes.length; ) {
-    const type = nodes[index].type;
-    const items: string[] = [];
-    while (index < nodes.length && nodes[index].type === type) {
-      const node = nodes[index];
-      items.push(
-        `<li>${inlineMarkdownToHtml(node.value)}${renderMarkdownListNodes(node.children)}</li>`,
-      );
-      index += 1;
+  let list: { type: MarkdownListNode["type"]; items: string[] } | undefined;
+  const closeList = () => {
+    if (list) html.push(`<${list.type}>${list.items.join("")}</${list.type}>`);
+  };
+  for (const node of nodes) {
+    if (list?.type !== node.type) {
+      closeList();
+      list = { type: node.type, items: [] };
     }
-    html.push(`<${type}>${items.join("")}</${type}>`);
+    list.items.push(
+      `<li>${builderTextInlineHtml(node.value)}${renderMarkdownListNodes(node.children)}</li>`,
+    );
   }
+  closeList();
   return html.join("");
 }
 
@@ -3585,14 +3663,14 @@ export function markdownToBuilderTextHtml(markdown: string) {
     if (heading) {
       flushList();
       const level = heading[1].length;
-      html.push(`<h${level}>${inlineMarkdownToHtml(heading[2])}</h${level}>`);
+      html.push(`<h${level}>${builderTextInlineHtml(heading[2])}</h${level}>`);
       continue;
     }
     const quote = trimmed.match(/^>\s?(.*)$/);
     if (quote) {
       flushList();
       html.push(
-        `<blockquote><p>${inlineMarkdownToHtml(quote[1])}</p></blockquote>`,
+        `<blockquote><p>${builderTextInlineHtml(quote[1])}</p></blockquote>`,
       );
       continue;
     }
@@ -3607,7 +3685,7 @@ export function markdownToBuilderTextHtml(markdown: string) {
       continue;
     }
     flushList();
-    html.push(`<p>${inlineMarkdownToHtml(trimmed)}</p>`);
+    html.push(`<p>${builderTextInlineHtml(trimmed)}</p>`);
   }
   flushList();
   return html.join("\n");
