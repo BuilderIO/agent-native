@@ -18,6 +18,7 @@ export interface AgentContextPage {
 export type AgentContextRowKey =
   | "page"
   | "pages-above"
+  | "your-pages"
   | "workspace"
   | "instructions"
   | "memory";
@@ -172,6 +173,22 @@ function pagesAboveRow(
   };
 }
 
+function yourPagesRow(
+  pagesAboveLeftOut: boolean,
+  t: Translate,
+): AgentContextRow {
+  return {
+    key: "your-pages",
+    name: t("agentContext.yourPages"),
+    meta: t("agentContext.yourPagesMeta"),
+    detail: t(
+      pagesAboveLeftOut
+        ? "agentContext.yourPagesDetailPagesAboveLeftOut"
+        : "agentContext.yourPagesDetail",
+    ),
+  };
+}
+
 export function buildAgentContextRows(
   page: AgentContextPage,
   preview: Pick<ContextPreview, "sections"> | null | undefined,
@@ -179,9 +196,13 @@ export function buildAgentContextRows(
 ): [AgentContextRow, ...AgentContextRow[]] {
   const rows: [AgentContextRow, ...AgentContextRow[]] = [pageRow(page, t)];
   const above = pagesAbove(page);
-  if (above.length)
-    rows.push(withLeaveOut(pagesAboveRow(above, t), leftOut, t));
-  else if (page.parentNotShared) rows.push(lockedPagesAboveRow(t));
+  let aboveLeftOut = false;
+  if (above.length) {
+    const aboveRow = withLeaveOut(pagesAboveRow(above, t), leftOut, t);
+    aboveLeftOut = aboveRow.leftOut === true;
+    rows.push(aboveRow);
+  } else if (page.parentNotShared) rows.push(lockedPagesAboveRow(t));
+  rows.push(yourPagesRow(aboveLeftOut, t));
   const sections = preview?.sections ?? [];
   if (sections.some(isWorkspaceInstruction)) {
     rows.push({
