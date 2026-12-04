@@ -431,6 +431,9 @@ const overrides = {
     suggestionRejectFailed: "無法拒絕此建議",
     proposalAcceptFailed: "無法接受這些建議",
     proposalRejectFailed: "無法拒絕這些建議",
+    suggestionUndoAcceptFailed: "無法撤銷接受此建議",
+    suggestionUndoAcceptEdited:
+      "接受後其文字已被編輯，因此仍維持已接受。請自行改回文字。",
     suggestionDecisionReverted: "它已恢復為待處理。之後輸入的內容都已保留。",
     proposalDecisionReverted: "它們已恢復為待處理。之後輸入的內容都已保留。",
     suggestionAmendmentFailed: "無法儲存建議",

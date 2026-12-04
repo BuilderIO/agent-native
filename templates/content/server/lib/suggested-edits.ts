@@ -54,6 +54,7 @@ import {
   applyMarkdownSuggestionWithSiblings,
   markdownPayload,
   parseSuggestionMarkdown,
+  reopenMarkdownSuggestionOperation,
   suggestionEditorSchema,
   supportedSuggestionStructure,
 } from "../../shared/suggestion-apply.js";
@@ -80,6 +81,7 @@ import {
   acceptOnLiveCopy,
   isLiveCopyDecision,
   LiveCopyAcceptUnavailable,
+  suggestionWriteIntentId,
   type LiveCopyDecision,
 } from "./suggestion-live-accept.js";
 
@@ -135,7 +137,9 @@ async function acceptOnLegacyWriter<T>(
   const sync = await prepareTransactionalChange({
     source: "action",
     type: "change",
-    key: "decide-resource-suggestion",
+    key: context.reopening
+      ? "reopen-resource-suggestion"
+      : "decide-resource-suggestion",
     owner: context.suggestion.ownerEmail ?? undefined,
     orgId: context.suggestion.orgId ?? undefined,
     resourceType: context.resourceType,
@@ -419,6 +423,10 @@ const UNSUPPORTED_ACCEPT_MESSAGE =
   "This suggestion changes a table's rows or cells, a callout's icon, a toggle's title, a column layout, an image, or other content or formatting that suggestions do not support yet, so it cannot be accepted.";
 const INLINE_DATABASE_ACCEPT_MESSAGE =
   "Pages containing inline databases cannot accept suggestions yet.";
+const UNPLACEABLE_REOPEN_MESSAGE =
+  "This accepted suggestion can't be undone without changing other parts of the Page, so it's still accepted. Edit the text back yourself.";
+const EDITED_REOPEN_MESSAGE =
+  "The words this suggestion changed were just edited, so it wasn't undone. It's still accepted: edit the text back yourself.";
 
 /** Core turns this into a 409 `suggestion_stale` and keeps it pending. */
 export function suggestionStaleError(message: string) {
@@ -571,7 +579,15 @@ export async function reanchorSourceComment(
   });
 }
 
-function failLiveCopyRefusal(reason: ApplySuggestionRefusalReason): never {
+function failLiveCopyRefusal(
+  reason: ApplySuggestionRefusalReason,
+  reopening: boolean | undefined,
+): never {
+  if (reopening && reason !== "suggestion_stale")
+    fail(UNPLACEABLE_REOPEN_MESSAGE, {
+      statusCode: reason === "suggestion_structure_unsupported" ? 422 : 409,
+      errorCode: reason,
+    });
   switch (reason) {
     case "suggestion_stale":
       throw suggestionStaleError(STALE_ACCEPT_MESSAGE);
@@ -590,9 +606,11 @@ function failLiveCopyRefusal(reason: ApplySuggestionRefusalReason): never {
   }
 }
 
-function failDecisionMoved(): never {
+function failDecisionMoved(reopening?: boolean): never {
   fail(
-    "The suggestion changed while it was being accepted; refresh before deciding",
+    reopening
+      ? "The suggestion changed while it was being undone; refresh and try again"
+      : "The suggestion changed while it was being accepted; refresh before deciding",
     { statusCode: 409, errorCode: "suggestion_conflict" },
   );
 }
@@ -607,16 +625,17 @@ async function applyOnLiveCopy(
   context: SuggestionContext,
   coordination: LiveCopyDecision,
 ) {
-  if (coordination.liveCopy === "replaying") failDecisionMoved();
+  if (coordination.liveCopy === "replaying")
+    failDecisionMoved(context.reopening);
   if (coordination.liveCopy === "refused")
-    failLiveCopyRefusal(coordination.reason);
+    failLiveCopyRefusal(coordination.reason, context.reopening);
   validateOperations(context.operations);
   const step = coordination.steps.get(context.suggestion.id);
   if (
     !step ||
     JSON.stringify(step.operation) !== JSON.stringify(context.operations[0])
   )
-    failDecisionMoved();
+    failDecisionMoved(context.reopening);
   const tx = context.transaction as DbExec;
   // guard:allow-unscoped — core's decide action asserted edit access to this Page before applying.
   const current = (
@@ -852,6 +871,7 @@ async function commitAcceptedContent(input: {
   ctx: Record<string, unknown> | undefined;
   orgId: string | null;
   operationId: string;
+  operation: "accept-suggestion" | "reopen-suggestion";
   now: string;
   /** Receives the Markdown the live copy now holds. */
   afterWrite: (collabContent: string) => Promise<void>;
@@ -894,7 +914,7 @@ async function commitAcceptedContent(input: {
       // The Page may have switched since the gate chose this writer. The
       // decision's transaction is not `getDbExec()`, so the lock reads on `tx`.
       await lockLegacyBodyWrites(identityTx, [documentId], {
-        operation: "accept-suggestion",
+        operation: input.operation,
         routed: true,
         content: null,
         exec: tx,
@@ -963,7 +983,7 @@ async function commitAcceptedContent(input: {
         afterBodyRevision: nextBodyRevision,
         cause: {
           ctx: input.ctx as ActionRunContext | undefined,
-          operation: "accept-suggestion",
+          operation: input.operation,
           origin: "suggestion",
         },
         now,
@@ -1231,6 +1251,7 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
       ctx: proposal.ctx,
       orgId: proposal.orgId,
       operationId: proposal.operationId,
+      operation: "accept-suggestion",
       now: proposal.now,
       afterWrite: async (collabContent) => {
         await coordination.ydoc.persist(tx, collabContent);
@@ -1239,10 +1260,11 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
     });
   },
   async apply(context) {
-    await refuseHalfOfStaleUnit(
-      context.transaction as DbExec,
-      context.suggestion,
-    );
+    if (!context.reopening)
+      await refuseHalfOfStaleUnit(
+        context.transaction as DbExec,
+        context.suggestion,
+      );
     if (isLiveCopyDecision(context.coordination))
       return applyOnLiveCopy(context, context.coordination);
     const operations = validateOperations(context.operations);
@@ -1306,7 +1328,9 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
         (await openInEditor(tx, context.resourceId))
       ) {
         fail(
-          "The words this suggestion changes were just edited, so it wasn't accepted. It's still pending: try again in a moment, or reject it and make the edit yourself.",
+          context.reopening
+            ? EDITED_REOPEN_MESSAGE
+            : "The words this suggestion changes were just edited, so it wasn't accepted. It's still pending: try again in a moment, or reject it and make the edit yourself.",
           { statusCode: 409, errorCode: "suggestion_conflict" },
         );
       }
@@ -1344,7 +1368,9 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
         document: nextDocument,
         ctx: placed?.ctx ?? context.ctx,
         orgId: placed?.orgId ?? context.suggestion.orgId ?? null,
-        operationId: placed?.operationId ?? context.suggestion.id,
+        operationId:
+          placed?.operationId ??
+          suggestionWriteIntentId(context.suggestion, context.reopening),
         now,
       };
       return { resourceId: context.resourceId };
@@ -1359,7 +1385,11 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
       ydoc: coordination.ydoc,
       ctx: context.ctx,
       orgId: context.suggestion.orgId ?? null,
-      operationId: context.suggestion.id,
+      operationId: suggestionWriteIntentId(
+        context.suggestion,
+        context.reopening,
+      ),
+      operation: context.reopening ? "reopen-suggestion" : "accept-suggestion",
       now,
       afterWrite: async (collabContent) => {
         await reanchorSourceComment(
@@ -1375,6 +1405,13 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
         await coordination.sync.persist(tx);
       },
     });
+  },
+  reopenOperations({ suggestion }) {
+    const operation = validateOperations(suggestion.operations).pop();
+    const reopening = operation
+      ? reopenMarkdownSuggestionOperation(operation)
+      : null;
+    return reopening ? [reopening] : null;
   },
   describeOperation(operation) {
     return operation.kind.split("_").join(" ");

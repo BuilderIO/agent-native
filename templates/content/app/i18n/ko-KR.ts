@@ -1700,6 +1700,9 @@ const exactEnglish = {
     suggestionRejectFailed: "제안을 거부하지 못했습니다",
     proposalAcceptFailed: "이 제안들을 수락하지 못했습니다",
     proposalRejectFailed: "이 제안들을 거부하지 못했습니다",
+    suggestionUndoAcceptFailed: "이 제안의 수락을 취소하지 못했습니다",
+    suggestionUndoAcceptEdited:
+      "수락한 뒤 해당 텍스트가 수정되어 수락 상태로 유지됩니다. 텍스트를 직접 되돌려 주세요.",
     suggestionDecisionReverted:
       "다시 대기 중입니다. 그 이후에 입력한 내용은 유지됩니다.",
     proposalDecisionReverted:

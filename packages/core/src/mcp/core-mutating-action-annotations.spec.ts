@@ -36,6 +36,7 @@ import {
   createResourceSuggestionProposal,
   decideResourceSuggestion,
   decideResourceSuggestionProposal,
+  reopenResourceSuggestion,
   updateResourceSuggestion,
 } from "../review/suggestions/actions.js";
 import deleteApiKey from "../secrets/actions/delete-api-key.js";
@@ -94,6 +95,7 @@ const reviewedActions = [
   ["manage-service-providers", manageServiceProviders, false, false],
   ["manage-usage-alert", manageUsageAlert, false, false],
   ["react-to-review-comment", reactToReviewComment, false, false],
+  ["reopen-resource-suggestion", reopenResourceSuggestion, true, false, true],
   ["reply-review-comment", replyReviewComment, false, true],
   ["resolve-review-thread", resolveReviewThread, true, false],
   ["restore-resource-version", restoreResourceVersion, true, false],
@@ -123,8 +125,8 @@ const reviewedActions = [
 
 describe("shared core action MCP annotations", () => {
   it("declares the reviewed hints for every mutating shared action", () => {
-    expect(reviewedActions).toHaveLength(44);
-    expect(new Set(reviewedActions.map(([name]) => name)).size).toBe(44);
+    expect(reviewedActions).toHaveLength(45);
+    expect(new Set(reviewedActions.map(([name]) => name)).size).toBe(45);
 
     for (const reviewedAction of reviewedActions) {
       const [name, action, destructiveHint, openWorldHint] = reviewedAction;

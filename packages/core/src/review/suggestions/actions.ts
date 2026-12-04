@@ -13,6 +13,7 @@ import {
   insertReviewCommentWithClient,
   resolveReviewThreadWithClient,
 } from "../store.js";
+import type { ReviewResourceContext } from "../types.js";
 import {
   suggestionActorKind,
   suggestionActorKindMatchesReceipt,
@@ -31,6 +32,7 @@ import {
   getSuggestionByCreationKey,
   recordSuggestionCreation,
   updateSuggestionStatus,
+  reopenAcceptedSuggestion,
   getSuggestionAmendment,
   amendSuggestion,
   deleteUnclaimedSuggestion,
@@ -747,7 +749,12 @@ export const decideResourceSuggestion = defineAction({
         outcome: args.decision,
         detail: null,
       });
-      if (!prior.duplicate && args.decision === "accepted") {
+      if (prior.duplicate)
+        fail("The suggestion changed; refresh before deciding", {
+          statusCode: 409,
+          errorCode: "suggestion_conflict",
+        });
+      if (args.decision === "accepted") {
         try {
           await currentAdapter.apply({
             resourceType: current.resourceType,
@@ -775,18 +782,16 @@ export const decideResourceSuggestion = defineAction({
           throw error;
         }
       }
-      if (!prior.duplicate) {
-        await resolveReviewThreadWithClient(
-          tx,
-          current.threadId,
-          (ctx as any)?.userEmail ?? null,
-          {
-            resourceType: current.resourceType,
-            resourceId: current.resourceId,
-          },
-          args.decision,
-        );
-      }
+      await resolveReviewThreadWithClient(
+        tx,
+        current.threadId,
+        (ctx as ReviewResourceContext | undefined)?.userEmail ?? null,
+        {
+          resourceType: current.resourceType,
+          resourceId: current.resourceId,
+        },
+        args.decision,
+      );
       const decided = await getSuggestion(current.id, tx);
       if (!decided) throw new Error("Decided suggestion disappeared");
       return { suggestion: decided, decision: prior.record };
@@ -813,6 +818,197 @@ export const decideResourceSuggestion = defineAction({
       );
     }
     return decide();
+  },
+  audit: {
+    target: (_args, result) => {
+      const suggestion = (result as { suggestion?: ResourceSuggestion })
+        .suggestion;
+      return suggestion
+        ? {
+            type: suggestion.resourceType,
+            id: suggestion.resourceId,
+            ownerEmail: suggestion.ownerEmail,
+            orgId: suggestion.orgId,
+            visibility: suggestion.visibility,
+          }
+        : undefined;
+    },
+  },
+  changeResource: (_input, result) => decisionChangeResource(result),
+});
+
+function failReopenUnavailable(): never {
+  fail("This suggestion's accept can't be undone", {
+    statusCode: 409,
+    errorCode: "suggestion_reopen_unavailable",
+  });
+}
+
+// guard:allow-no-output-schema — returns the same suggestion and decision records as decide-resource-suggestion, which declares no output schema
+export const reopenResourceSuggestion = defineAction({
+  description:
+    "Undo accepting a suggestion, which needs edit access: put back the words it replaced and make it pending again as its next revision, with its comment thread open. Fails with 409 `suggestion_stale`, changing nothing, when those words have been edited since the accept, and with 409 `suggestion_reopen_unavailable` when the suggestion's kind of edit can't be undone.",
+  schema: z.object({
+    id: z.string().min(1),
+    idempotencyKey: z
+      .string()
+      .min(1)
+      .max(200)
+      .describe(
+        "Caller-generated key; a retry with the same key returns the first reopen instead of reopening again",
+      ),
+  }),
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    openWorldHint: false,
+    idempotentHint: true,
+  },
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
+  run: async (args, ctx) => {
+    const actionCtx = ctx as ReviewResourceContext | undefined;
+    const suggestion = await getSuggestion(args.id);
+    if (!suggestion) throw new Error("Suggestion not found");
+    const access = await assertReviewableResourceAccess(
+      suggestion.resourceType,
+      suggestion.resourceId,
+      actionCtx,
+      "editor",
+    );
+    const db = getDbExec();
+    const transaction = db.transaction?.bind(db);
+    if (!transaction)
+      throw new Error(
+        "Suggestion decisions require an atomic database transaction",
+      );
+    const adapter = getSuggestionAdapter(suggestion.adapterKind);
+    if (!adapter || adapter.version !== suggestion.adapterVersion)
+      throw new Error("Suggestion adapter version is unavailable");
+    const reviewer = actionCtx?.userEmail ?? null;
+    const reopening = (current: ResourceSuggestion) => {
+      const operations = adapter.reopenOperations?.({
+        resourceType: current.resourceType,
+        resourceId: current.resourceId,
+        suggestion: current,
+      });
+      if (!operations?.length) failReopenUnavailable();
+      return { suggestion: { ...current, operations }, operations };
+    };
+    const replayReopen = async (tx: DbExec) => {
+      const decision = await getDecision(tx, args.idempotencyKey);
+      const latest = await getSuggestion(args.id, tx);
+      if (
+        !decision ||
+        !latest ||
+        decision.suggestionId !== args.id ||
+        decision.reviewer !== reviewer ||
+        decision.decision !== "reopened"
+      ) {
+        fail("Idempotency key was already used for a different decision", {
+          statusCode: 409,
+          errorCode: "idempotency_conflict",
+        });
+      }
+      return { suggestion: latest, decision };
+    };
+    const reopenIn = async (tx: DbExec, coordination: unknown) => {
+      const current = await getSuggestion(args.id, tx);
+      if (!current) throw new Error("Suggestion not found");
+      const reopenAccess = await assertReviewableResourceAccess(
+        current.resourceType,
+        current.resourceId,
+        { ...actionCtx, transaction: tx },
+        "editor",
+      );
+      if (await getDecision(tx, args.idempotencyKey)) return replayReopen(tx);
+      if (current.status !== "accepted")
+        fail("Only an accepted suggestion can be reopened", {
+          statusCode: 409,
+          errorCode: "suggestion_conflict",
+        });
+      const currentAdapter = getSuggestionAdapter(current.adapterKind);
+      if (!currentAdapter || currentAdapter.version !== current.adapterVersion)
+        throw new Error("Suggestion adapter version is unavailable");
+      const reopened = reopening(current);
+      if (!(await reopenAcceptedSuggestion(tx, current.id, current.revision))) {
+        if (await getDecision(tx, args.idempotencyKey)) return replayReopen(tx);
+        fail("The suggestion changed; refresh before reopening", {
+          statusCode: 409,
+          errorCode: "suggestion_conflict",
+        });
+      }
+      const record = await recordDecision(tx, {
+        suggestionId: current.id,
+        idempotencyKey: args.idempotencyKey,
+        reviewer,
+        decision: "reopened",
+        observedBase: current.baseRevision,
+        outcome: "reopened",
+        detail: null,
+      });
+      try {
+        await currentAdapter.apply({
+          resourceType: current.resourceType,
+          resourceId: current.resourceId,
+          suggestion: reopened.suggestion,
+          operations: reopened.operations,
+          access: reopenAccess,
+          ctx: {
+            ...actionCtx,
+            suggestionAccess: reopenAccess,
+            transaction: tx,
+          },
+          transaction: tx,
+          coordination,
+          reopening: true,
+        });
+      } catch (error) {
+        if (error instanceof Error && error.name === "SuggestionStaleError")
+          fail(
+            "The words this suggestion changed have been edited since it was accepted, so it wasn't reopened.",
+            { statusCode: 409, errorCode: "suggestion_stale" },
+          );
+        throw error;
+      }
+      await resolveReviewThreadWithClient(
+        tx,
+        current.threadId,
+        reviewer,
+        {
+          resourceType: current.resourceType,
+          resourceId: current.resourceId,
+        },
+        undefined,
+        "open",
+      );
+      const latest = await getSuggestion(current.id, tx);
+      if (!latest) throw new Error("Reopened suggestion disappeared");
+      return { suggestion: latest, decision: record.record };
+    };
+    const reopen = (
+      coordination?: unknown,
+      options: SuggestionDecisionRunOptions = {},
+    ) =>
+      options.transaction
+        ? reopenIn(options.transaction as DbExec, coordination)
+        : transaction((tx) => reopenIn(tx, coordination));
+    if (suggestion.status !== "accepted" || !adapter.coordinateDecision)
+      return reopen();
+    const reopened = reopening(suggestion);
+    return adapter.coordinateDecision(
+      {
+        resourceType: suggestion.resourceType,
+        resourceId: suggestion.resourceId,
+        suggestion: reopened.suggestion,
+        operations: reopened.operations,
+        decision: "accepted",
+        reopening: true,
+        access,
+        ctx: { ...actionCtx, suggestionAccess: access },
+      },
+      reopen,
+    );
   },
   audit: {
     target: (_args, result) => {

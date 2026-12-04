@@ -6,7 +6,12 @@ import { eq } from "drizzle-orm";
 import { pgTable, text } from "drizzle-orm/pg-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { closeDbExec, createDbExec, getDbExec } from "../../db/client.js";
+import {
+  closeDbExec,
+  createDbExec,
+  getDbExec,
+  type DbExec,
+} from "../../db/client.js";
 import { createGetDb } from "../../db/create-get-db.js";
 import { resolveAccess } from "../../sharing/access.js";
 import { registerShareableResource } from "../../sharing/registry.js";
@@ -22,6 +27,7 @@ import {
   createResourceSuggestionProposal,
   decideResourceSuggestionProposal,
   decideResourceSuggestion,
+  reopenResourceSuggestion,
   updateResourceSuggestion,
 } from "./actions.js";
 import {
@@ -31,6 +37,7 @@ import {
 import {
   __resetSuggestionTablesForTests,
   ensureSuggestionTables,
+  getDecision,
   getSuggestion,
   insertSuggestion,
   listSuggestions,
@@ -63,6 +70,7 @@ let previousDatabaseUrl: string | undefined;
 let independentClientsDirectory: string | undefined;
 const coordinatedApplies: string[][] = [];
 const appliedPlacements: unknown[] = [];
+const reopenableApplies: boolean[] = [];
 
 beforeAll(async () => {
   previousDatabaseUrl = process.env.DATABASE_URL;
@@ -143,6 +151,37 @@ beforeAll(async () => {
       if (after?.markdown === "__fail__")
         throw new Error("Adapter rejected member");
       (coordination as string[]).push(suggestion.id);
+    },
+  });
+  registerSuggestionAdapter({
+    kind: "pglite-review-reopenable-adapter",
+    version: 1,
+    validateProposal: ({ operations }) => operations,
+    reopenOperations: ({ suggestion }) =>
+      suggestion.operations.map((operation) => ({
+        ...operation,
+        before: operation.after,
+        after: operation.before,
+      })),
+    apply: async ({
+      operations,
+      resourceId: targetId,
+      transaction,
+      reopening,
+    }) => {
+      reopenableApplies.push(reopening === true);
+      const { before, after } = operations[0] as unknown as {
+        before: { markdown: string };
+        after: { markdown: string };
+      };
+      const updated = await (transaction as DbExec).execute({
+        sql: "UPDATE pglite_review_resources SET body = ? WHERE id = ? AND body = ?",
+        args: [after.markdown, targetId, before.markdown],
+      });
+      if (updated.rowsAffected !== 1)
+        throw Object.assign(new Error("The words changed"), {
+          name: "SuggestionStaleError",
+        });
     },
   });
   __resetSuggestionTablesForTests();
@@ -787,5 +826,177 @@ describe("suggestion actions on native PGlite transactions", () => {
     expect(
       (await listSuggestions(resourceType, id)).map((member) => member.status),
     ).toEqual(["pending", "pending"]);
+  });
+
+  async function acceptedSuggestion(adapterKind: string) {
+    const id = await coordinatedResource("Before");
+    const suggestion = await insertSuggestion({
+      resourceType,
+      resourceId: id,
+      adapterKind,
+      adapterVersion: 1,
+      threadId: `review-thread-${id}`,
+      authorEmail: ownerEmail,
+      actorKind: "human",
+      baseRevision,
+      status: "pending",
+      summary: "Reopenable suggestion",
+      ownerEmail,
+      orgId: null,
+      visibility: "private",
+      metadata: null,
+      operations: [originalOperation],
+    });
+    await insertReviewComment({
+      resourceType,
+      resourceId: id,
+      threadId: suggestion.threadId,
+      targetId: suggestion.id,
+      body: suggestion.summary,
+      authorEmail: ownerEmail,
+      ownerEmail,
+    });
+    const accepted = await decideResourceSuggestion.run(
+      {
+        id: suggestion.id,
+        decision: "accepted",
+        idempotencyKey: `accept-${id}`,
+        observedBase: baseRevision,
+        observedRevision: 1,
+      },
+      { userEmail: ownerEmail },
+    );
+    expect(accepted.suggestion.status).toBe("accepted");
+    expect(await bodyOf(id)).toBe("After");
+    return { id, suggestion };
+  }
+
+  async function threadStatus(id: string, threadId: string) {
+    const comments = await queryReviewComments({
+      resourceType,
+      resourceId: id,
+      scope: { userEmail: ownerEmail },
+      includeResolved: true,
+    });
+    return comments.find((comment) => comment.threadId === threadId)?.status;
+  }
+
+  const reopen = (id: string, idempotencyKey: string, userEmail = ownerEmail) =>
+    reopenResourceSuggestion.run({ id, idempotencyKey }, { userEmail });
+
+  it("puts an accepted suggestion's words back, makes it pending, and opens its thread", async () => {
+    const { id, suggestion } = await acceptedSuggestion(
+      "pglite-review-reopenable-adapter",
+    );
+    expect(await threadStatus(id, suggestion.threadId)).toBe("resolved");
+    reopenableApplies.length = 0;
+
+    const reopened = await reopen(suggestion.id, `reopen-${id}`);
+    expect(reopened.suggestion).toMatchObject({
+      status: "pending",
+      revision: suggestion.revision + 1,
+    });
+    expect(reopened.decision).toMatchObject({
+      decision: "reopened",
+      reviewer: ownerEmail,
+    });
+    expect(await bodyOf(id)).toBe("Before");
+    expect(await threadStatus(id, suggestion.threadId)).toBe("open");
+    expect(reopenableApplies).toEqual([true]);
+
+    expect(
+      (await reopen(suggestion.id, `reopen-${id}`)).suggestion.status,
+    ).toBe("pending");
+    expect(reopenableApplies).toEqual([true]);
+    await expect(
+      reopen(suggestion.id, `reopen-again-${id}`),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "suggestion_conflict",
+    });
+  });
+
+  it("refuses a retry of the undone accept, and accepts the reopened revision under a new key", async () => {
+    const { id, suggestion } = await acceptedSuggestion(
+      "pglite-review-reopenable-adapter",
+    );
+    const reopened = (await reopen(suggestion.id, `reopen-${id}`)).suggestion;
+    const accept = (idempotencyKey: string, observedRevision: number) =>
+      decideResourceSuggestion.run(
+        {
+          id: suggestion.id,
+          decision: "accepted",
+          idempotencyKey,
+          observedBase: baseRevision,
+          observedRevision,
+        },
+        { userEmail: ownerEmail },
+      );
+
+    for (const [idempotencyKey, observedRevision] of [
+      [`accept-${id}`, suggestion.revision],
+      [`accept-again-${id}`, suggestion.revision],
+    ] as const) {
+      await expect(
+        accept(idempotencyKey, observedRevision),
+      ).rejects.toMatchObject({
+        statusCode: 409,
+        errorCode: "suggestion_conflict",
+      });
+    }
+    expect((await getSuggestion(suggestion.id))?.status).toBe("pending");
+    expect(await bodyOf(id)).toBe("Before");
+
+    expect(
+      (await accept(`accept-again-${id}`, reopened.revision)).suggestion.status,
+    ).toBe("accepted");
+    expect(await bodyOf(id)).toBe("After");
+    expect(await threadStatus(id, suggestion.threadId)).toBe("resolved");
+  });
+
+  it("keeps the suggestion accepted when its words changed since", async () => {
+    const { id, suggestion } = await acceptedSuggestion(
+      "pglite-review-reopenable-adapter",
+    );
+    await getDbExec().execute({
+      sql: "UPDATE pglite_review_resources SET body = ? WHERE id = ?",
+      args: ["Edited since", id],
+    });
+
+    await expect(reopen(suggestion.id, `reopen-${id}`)).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "suggestion_stale",
+    });
+    expect((await getSuggestion(suggestion.id))?.status).toBe("accepted");
+    expect(await threadStatus(id, suggestion.threadId)).toBe("resolved");
+    expect(await bodyOf(id)).toBe("Edited since");
+    expect(await getDecision(getDbExec(), `reopen-${id}`)).toBeNull();
+  });
+
+  it("refuses an accept its adapter can't undo, and a reader without edit access", async () => {
+    const { id, suggestion } = await acceptedSuggestion(
+      "pglite-review-transaction-adapter",
+    );
+    await expect(reopen(suggestion.id, `reopen-${id}`)).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "suggestion_reopen_unavailable",
+    });
+    const reopenable = await acceptedSuggestion(
+      "pglite-review-reopenable-adapter",
+    );
+    await expect(
+      reopen(
+        reopenable.suggestion.id,
+        `reopen-${reopenable.id}`,
+        "stranger@example.com",
+      ),
+    ).rejects.toThrow();
+    for (const [resource, accepted] of [
+      [id, suggestion],
+      [reopenable.id, reopenable.suggestion],
+    ] as const) {
+      expect((await getSuggestion(accepted.id))?.status).toBe("accepted");
+      expect(await bodyOf(resource)).toBe("After");
+    }
   });
 });

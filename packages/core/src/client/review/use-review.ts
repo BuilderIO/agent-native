@@ -267,6 +267,10 @@ export interface DecideResourceSuggestionInput {
   /** Where the resource's editor showed the suggestion; editors set it. */
   placement?: unknown;
 }
+export interface ReopenResourceSuggestionInput {
+  id: string;
+  idempotencyKey: string;
+}
 export interface CreateResourceSuggestionProposalInput {
   resourceType: string;
   resourceId: string;
@@ -1237,6 +1241,18 @@ export function useDecideResourceSuggestion() {
         }),
     };
   });
+}
+
+/**
+ * Undoes accepting a suggestion: puts back the words it replaced and makes it
+ * pending again. Lists show it once they refetch; nothing changes before the
+ * server answers, since the words may have been edited since.
+ */
+export function useReopenResourceSuggestion() {
+  return useActionMutation<
+    { suggestion: ResourceSuggestion; decision: unknown },
+    ReopenResourceSuggestionInput
+  >("reopen-resource-suggestion");
 }
 
 export function useUpdateResourceSuggestion() {

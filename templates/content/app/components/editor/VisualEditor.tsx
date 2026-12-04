@@ -186,6 +186,8 @@ import { reportEditorMerge } from "./editor-merge-telemetry";
 import { observeEditorMount } from "./editor-mount-telemetry";
 import {
   EDITOR_NON_EDIT_META,
+  currentEditorUndoMarker,
+  editorUndoMarker,
   isActiveSlashCommandDraft,
   runPersistableHistoryCommand,
 } from "./editor-transaction-meta";
@@ -2082,6 +2084,7 @@ interface VisualEditorProps {
     controller: VisualEditorHistoryController | null,
   ) => void;
   onHistoryStateChange?: (state: VisualEditorHistoryState) => void;
+  onUndoBeforeHistory?: () => boolean;
   onSelectionControllerChange?: (
     controller: VisualEditorSelectionController | null,
   ) => void;
@@ -2112,6 +2115,8 @@ export interface VisualEditorHistoryState {
 export interface VisualEditorHistoryController {
   undo: () => boolean;
   redo: () => boolean;
+  undoMarker: () => unknown;
+  currentUndoMarker: () => unknown;
   replaceWithAuthoritativeContent: (snapshot: {
     content: string;
     contentUpdatedAt: string;
@@ -4056,6 +4061,7 @@ export function VisualEditor({
   notionPageId,
   onHistoryControllerChange,
   onHistoryStateChange,
+  onUndoBeforeHistory,
   onSelectionControllerChange,
   onPersistenceControllerChange,
   onSuggestionPlacementsChange,
@@ -4246,6 +4252,8 @@ export function VisualEditor({
   );
   const onHistoryStateChangeRef = useRef(onHistoryStateChange);
   onHistoryStateChangeRef.current = onHistoryStateChange;
+  const onUndoBeforeHistoryRef = useRef(onUndoBeforeHistory);
+  onUndoBeforeHistoryRef.current = onUndoBeforeHistory;
   const historyStateNotificationRef = useRef<VisualEditorHistoryState | null>(
     null,
   );
@@ -5011,12 +5019,21 @@ export function VisualEditor({
       },
       handleDOMEvents: {
         beforeinput(view, event) {
-          if (
-            (event.inputType === "historyUndo" ||
-              event.inputType === "historyRedo") &&
-            suggestionDecisionHoldsHistory(view.state)
-          ) {
+          const historyInput =
+            event.inputType === "historyUndo" ||
+            event.inputType === "historyRedo";
+          if (historyInput && suggestionDecisionHoldsHistory(view.state)) {
             event.preventDefault();
+            return true;
+          }
+          if (historyInput && view.editable && historyEditorRef.current) {
+            event.preventDefault();
+            const undo = event.inputType === "historyUndo";
+            if (undo && onUndoBeforeHistoryRef.current?.()) return true;
+            runPersistableHistoryCommand(
+              historyEditorRef.current,
+              undo ? "undo" : "redo",
+            );
             return true;
           }
           if (view.editable) markUserEditIntent();
@@ -5042,6 +5059,8 @@ export function VisualEditor({
             historyEditorRef.current
           ) {
             event.preventDefault();
+            if (!event.shiftKey && onUndoBeforeHistoryRef.current?.())
+              return true;
             runPersistableHistoryCommand(
               historyEditorRef.current,
               event.shiftKey ? "redo" : "undo",
@@ -5424,8 +5443,12 @@ export function VisualEditor({
       return;
     }
     onHistoryControllerChange?.({
-      undo: () => runPersistableHistoryCommand(editor, "undo"),
+      undo: () =>
+        onUndoBeforeHistoryRef.current?.() ||
+        runPersistableHistoryCommand(editor, "undo"),
       redo: () => runPersistableHistoryCommand(editor, "redo"),
+      undoMarker: () => editorUndoMarker(editor),
+      currentUndoMarker: () => currentEditorUndoMarker(editor),
       replaceWithAuthoritativeContent: (snapshot) => {
         const parsed = parseNfmForCollabReconcile(editor, snapshot.content);
         if (!parsed) return false;

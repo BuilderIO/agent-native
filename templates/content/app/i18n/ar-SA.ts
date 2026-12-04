@@ -1689,6 +1689,9 @@ const exactEnglish = {
     suggestionRejectFailed: "تعذر رفض الاقتراح",
     proposalAcceptFailed: "تعذر قبول الاقتراحات",
     proposalRejectFailed: "تعذر رفض الاقتراحات",
+    suggestionUndoAcceptFailed: "تعذر التراجع عن قبول هذا الاقتراح",
+    suggestionUndoAcceptEdited:
+      "تم تعديل نصه بعد قبوله، لذا لا يزال مقبولاً. أعد النص بنفسك.",
     suggestionDecisionReverted:
       "عاد الاقتراح معلّقًا. يُحتفظ بكل ما كتبته بعد ذلك.",
     proposalDecisionReverted:
