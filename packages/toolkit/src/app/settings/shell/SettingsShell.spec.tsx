@@ -235,6 +235,7 @@ describe("SettingsShell", () => {
         label: "Agent",
         pages: [
           "model",
+          "approvals",
           "instructions",
           "personalization",
           "memory",

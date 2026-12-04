@@ -233,6 +233,15 @@ describe("provider corpus jobs", () => {
     _resetProviderCorpusJobsStoreForTests();
   });
 
+  it("is not served to outside agents over MCP", () => {
+    const action = createProviderCorpusJobAction({
+      appId: "analytics",
+      getRuntime: () => ({ executeRequest: vi.fn() }),
+    });
+
+    expect(action.mcpTool).toBe(false);
+  });
+
   it("refuses to start a HubSpot write job before any request runs", async () => {
     const executeRequest = vi.fn();
     const action = createProviderCorpusJobAction({

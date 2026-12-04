@@ -69,6 +69,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "時間切れになりました",
   "agent.failureReason.response": "使える結果がありません",
   "agent.closed": "終了しました",
+  "approvals.noApprovals": "承認なし",
+  "approvals.noApprovalsDescription":
+    "このアプリのチャットと、外部から接続したエージェントで、確認せずにアクションを実行します。ロックされたアクションは引き続き確認し、アクションが求める場合、外部エージェントは引き続きレビューページを経由します。",
+  "approvals.actionsTitle": "確認できるアクション",
+  "approvals.actionsDescription":
+    "このアプリのチャットで、実行前に確認するアクションを選びます。Claude Code など外部から接続したエージェントは、「承認なし」がオンでない限り引き続き確認します。",
+  "approvals.ask": "確認する",
+  "approvals.dontAsk": "確認しない",
+  "approvals.someCalls": "一部の呼び出しで確認",
+  "approvals.locked": "ロック中",
+  "approvals.lockedReason":
+    "アプリによりオフにできません。この操作に承認が必要なときは毎回確認します。",
+  "approvals.coveredByNoApprovals": "「承認なし」がオンの間は確認しません。",
+  "approvals.saveError":
+    "この選択を保存できませんでした。もう一度お試しください。",
+  "approvals.loadError": "アクションを読み込めませんでした。",
+  "approvals.retry": "再試行",
+  "approvals.empty": "このアプリには承認を求めるアクションがありません。",
+  "approvals.askLabel": "{{action}} の実行前に確認する",
   "approval.alwaysAllow": "常に許可",
   "approval.alwaysAllowHint":
     "この完全に同じコマンドを承認し、今後も常に許可します",
@@ -2863,6 +2882,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "設定メニューを開く",
   "settingsShell.page.apiKeys": "API キー",
   "settingsShell.page.appGeneral": "一般",
+  "settingsShell.page.approvals": "承認",
   "settingsShell.page.apps": "アプリ",
   "settingsShell.page.audit": "監査ログ",
   "settingsShell.page.auth": "認証",
@@ -4131,7 +4151,6 @@ const messages: ToolkitAgentChatTranslation = {
     "プロンプトをコピーしました — Claude、ChatGPT、Codex、またはエージェントに貼り付けてください",
   "connectAgent.pillAriaLabel":
     "このアプリをエージェントに接続するプロンプトをコピー",
-  "approvalsTab.noApprovals": "承認なし",
   "approvalsTab.askBeforeRowChanges": "エージェントが行を変更する前に確認する",
   "approvalsTab.askBeforeRowChangesDescription":
     "エージェントはコレクションの行を変更する前に確認します。",

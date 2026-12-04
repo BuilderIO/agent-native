@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import { readDashboardForPlacement } from "../server/lib/dashboard-annotation-reads.js";
@@ -108,6 +108,8 @@ export default defineAction({
         "The note's updatedAt from list-data-notes when the edit was made; refuses the edit if it changed since",
       ),
   }),
+  mcpTool: "search",
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   run: async ({ dashboardId, ...input }) => {
     const scope = requireDataNoteScope();
     const check = dashboardId

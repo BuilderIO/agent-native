@@ -61,7 +61,11 @@ import {
 } from "@agent-native/toolkit/app/chat/ownership-history";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { NotificationsBell } from "@agent-native/toolkit/app/notifications";
-import { InvitationBanner, OrgSwitcher } from "@agent-native/toolkit/app/org";
+import {
+  type AccountMenuUtilityLink,
+  InvitationBanner,
+  OrgSwitcher,
+} from "@agent-native/toolkit/app/org";
 import { RunsTray } from "@agent-native/toolkit/app/progress";
 import { isSettingsPathname } from "@agent-native/toolkit/app/settings";
 import {
@@ -222,6 +226,8 @@ export interface DispatchNavItem {
 export interface DispatchExtensionConfig {
   chatFirst?: boolean;
   navItems?: readonly DispatchNavItem[];
+  /** App-owned downloads listed in the account menu. */
+  utilityLinks?: readonly AccountMenuUtilityLink[];
   queryKeys?: readonly string[];
 }
 
@@ -1201,6 +1207,7 @@ function DispatchStandardNav({
               compact={collapsed}
               reserveSpace
               currentAppId="dispatch"
+              utilityLinks={extensions?.utilityLinks}
               className={cn(
                 "!bg-transparent !text-foreground hover:!bg-accent/60 hover:!text-foreground",
                 collapsed ? "!size-9 !p-0 [&>svg]:!size-4" : "min-w-0 flex-1",

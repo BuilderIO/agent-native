@@ -66,6 +66,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "已超出時限",
   "agent.failureReason.response": "沒有可用的結果",
   "agent.closed": "已關閉",
+  "approvals.noApprovals": "無需核准",
+  "approvals.noApprovalsDescription":
+    "在此應用程式的聊天中，以及你從外部連接的代理中，不經詢問即可執行動作。已鎖定的動作仍會詢問；若動作要求，外部代理仍需經過審查頁面。",
+  "approvals.actionsTitle": "可能詢問的動作",
+  "approvals.actionsDescription":
+    "選擇哪些動作在此應用程式的聊天中執行前詢問。你從外部連接的代理（例如 Claude Code）仍會詢問，除非已開啟「無需核准」。",
+  "approvals.ask": "詢問",
+  "approvals.dontAsk": "不詢問",
+  "approvals.someCalls": "部分呼叫時詢問",
+  "approvals.locked": "已鎖定",
+  "approvals.lockedReason":
+    "此應用程式不允許關閉此項。每當此動作需要核准時都會詢問。",
+  "approvals.coveredByNoApprovals": "「無需核准」開啟期間不詢問。",
+  "approvals.saveError": "無法儲存此選擇。請再試一次。",
+  "approvals.loadError": "無法載入動作。",
+  "approvals.retry": "重試",
+  "approvals.empty": "此應用程式中沒有需要核准的動作。",
+  "approvals.askLabel": "執行 {{action}} 前詢問",
   "approval.alwaysAllow": "一律允許",
   "approval.alwaysAllowHint": "核准並一律允許這個完全相同的命令",
   "approval.alwaysAllowAction": "一律允許此動作",
@@ -2618,6 +2636,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "開啟設定選單",
   "settingsShell.page.apiKeys": "API 金鑰",
   "settingsShell.page.appGeneral": "一般",
+  "settingsShell.page.approvals": "核准",
   "settingsShell.page.apps": "應用程式",
   "settingsShell.page.audit": "稽核記錄",
   "settingsShell.page.auth": "驗證",
@@ -3803,7 +3822,6 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "已複製提示詞 — 貼到 Claude、ChatGPT、Codex 或你的代理程式中",
   "connectAgent.pillAriaLabel": "複製提示詞以將此應用程式連線到你的代理程式",
-  "approvalsTab.noApprovals": "無需核准",
   "approvalsTab.askBeforeRowChanges": "代理程式變更資料列前先詢問",
   "approvalsTab.askBeforeRowChangesDescription":
     "代理程式在變更集合中的資料列之前會先詢問你。",

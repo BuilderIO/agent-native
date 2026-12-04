@@ -170,6 +170,10 @@ import {
   type ThreadAnnotationSnapshotConflict,
 } from "../agent/thread-data-builder.js";
 import { appendThreadDebugHistory } from "../agent/thread-debug-history.js";
+import {
+  createListToolApprovalPoliciesEntry,
+  LIST_TOOL_APPROVAL_POLICIES_ACTION,
+} from "../agent/tool-approval-list.js";
 import { denyAgentToolApproval } from "../agent/tool-approval-store.js";
 import { attachToolSearch } from "../agent/tool-search.js";
 import type {
@@ -4076,7 +4080,10 @@ export function createAgentChatPlugin(
       // HTTP/frontend surface keeps the full `*All` sets so actions with
       // `agentTool: false` (hidden from every agent tool list) remain callable
       // via `useActionMutation` / `callAction` / `/_agent-native/actions/<name>`.
+      let approvalListActions: Record<string, ActionEntry> = {};
       const httpActions: Record<string, ActionEntry> = {
+        [LIST_TOOL_APPROVAL_POLICIES_ACTION]:
+          createListToolApprovalPoliciesEntry(() => approvalListActions),
         ...discoveredActionsAll,
         ...templateScriptsAll,
         ...engineScripts,
@@ -5553,6 +5560,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           : "";
 
       const prodHandlerActions = leanPrompt ? leanActions : prodActions;
+      approvalListActions = prodHandlerActions;
       const prodHandler = createProductionAgentHandler({
         assertAiSetupReady: requireAgentChatAiSetup,
         actions: prodHandlerActions,
