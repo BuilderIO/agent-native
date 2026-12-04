@@ -316,8 +316,8 @@ export function validateNetlifyPrPreviewWorkflow(
   const jobs = asRecord(workflow.jobs);
   const issueComment = asRecord(triggers?.issue_comment);
   const issueCommentTypes = issueComment?.types;
-  const pullRequestTarget = asRecord(triggers?.pull_request_target);
-  const pullRequestTargetTypes = pullRequestTarget?.types;
+  const pullRequestClosed = asRecord(triggers?.pull_request);
+  const pullRequestClosedTypes = pullRequestClosed?.types;
   const authorize = asRecord(jobs?.authorize);
   const authorizeSteps =
     (authorize?.steps as Array<Record<string, unknown>> | undefined) ?? [];
@@ -402,14 +402,13 @@ export function validateNetlifyPrPreviewWorkflow(
     );
   }
   if (
-    asRecord(triggers?.pull_request) ||
-    source.includes("pull_request:") ||
-    !pullRequestTarget ||
-    !Array.isArray(pullRequestTargetTypes) ||
-    pullRequestTargetTypes.length !== 1 ||
-    pullRequestTargetTypes[0] !== "closed" ||
-    !Array.isArray(pullRequestTarget.branches) ||
-    !pullRequestTarget.branches.includes("main")
+    triggers?.pull_request_target !== undefined ||
+    !pullRequestClosed ||
+    !Array.isArray(pullRequestClosedTypes) ||
+    pullRequestClosedTypes.length !== 1 ||
+    pullRequestClosedTypes[0] !== "closed" ||
+    !Array.isArray(pullRequestClosed.branches) ||
+    !pullRequestClosed.branches.includes("main")
   ) {
     issues.push(
       `${pullRequestPath} must disable automatic PR previews and retain only closed-PR cleanup`,
