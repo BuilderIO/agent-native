@@ -267,7 +267,7 @@ describe("VisualFontFamilyPicker searchable", () => {
     expect(animate).not.toHaveBeenCalled();
     await loadLate(false);
     expect(animate).toHaveBeenCalledWith(
-      [{ opacity: 0.35 }, { opacity: 1 }],
+      [{ opacity: 0.65 }, { opacity: 1 }],
       expect.objectContaining({ duration: 120 }),
     );
     Reflect.deleteProperty(HTMLElement.prototype, "animate");

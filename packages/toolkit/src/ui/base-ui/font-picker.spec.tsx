@@ -355,7 +355,6 @@ describe("FontPicker tokens", () => {
       ).toBeTruthy();
       expect(animationFrames).toHaveLength(1);
       const initialOpacity = Number(animationFrames[0]?.[0]?.opacity);
-      // These are the dark Storybook popover and its gray-a3 highlighted row.
       expect(
         contrastRatio("#e6e6e6", "#353535", initialOpacity),
       ).toBeGreaterThanOrEqual(4.5);
