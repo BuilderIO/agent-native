@@ -66,3 +66,12 @@ export {
   getPrivateStorageReadinessForUser,
   type PrivateStorageReadinessStatus,
 } from "./storage-readiness.js";
+export {
+  createOwnedAttachmentHydrationBudget,
+  hydrateOwnedImageUrl,
+  MAX_OWNED_IMAGE_FETCH_BYTES,
+  type OwnedAttachmentHydrationBudget,
+  type OwnedImageHydrationResult,
+  type OwnedImageReadFailureCode,
+  type OwnedUrlReadFailureCode,
+} from "./owned-attachment.js";

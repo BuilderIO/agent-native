@@ -18,7 +18,7 @@ const HIGHER_IS_BETTER = new Set([
   "achievedTicksPerSecond",
 ]);
 const LOWER_IS_BETTER =
-  /(Ms|Mb|Count)$|^(longTasks|inputToFrameMs.*|returnedErrorPx|persistedErrorWorldPx)$/;
+  /(Ms|Mb|Count)$|\.count$|DuringInput$|^(longTasks|inputToFrameMs.*|returnedErrorPx|persistedErrorWorldPx)$/;
 const NEUTRAL = new Set([
   "durationMs",
   "dropWindowMs",
@@ -33,8 +33,16 @@ const NEUTRAL = new Set([
   "liveScreensDistinct",
   "cameraMovedPx",
   "drop.frameCount",
+  "samplerStartPageMs",
+  "pauseMs",
+  "tickIntervalMs",
+  "presented.windows",
+  "presented.tracedMs",
+  "presented.presentedCount",
+  "presented.noUpdateDesiredCount",
+  "presented.longTaskThresholdMs",
 ]);
-const FLATTENED_EXTRAS = ["drop"];
+const FLATTENED_EXTRAS = ["drop", "presented"];
 
 type ActionEntry = Record<string, unknown> & {
   extra?: Record<string, unknown>;
@@ -45,6 +53,9 @@ type Bench = {
   numbersValid: boolean;
   injectedJank?: { busyMs: number; everyMs: number } | null;
   breakInput?: boolean;
+  frameTrace?: boolean;
+  startZoomPct?: number | null;
+  urlParams?: string;
   numbersInvalidReasons?: string[];
   failures?: { run: number; action: string; message: string }[];
   osFocusCheck?: string;
@@ -87,31 +98,35 @@ const load = (arg: string): { path: string; bench: Bench } => {
   return { path, bench };
 };
 
-const extraValue = (entry: ActionEntry, metric: string): unknown => {
-  const extra = entry.extra ?? {};
-  const dot = metric.indexOf(".");
-  if (dot === -1) return extra[metric];
-  const nested = extra[metric.slice(0, dot)];
-  return nested && typeof nested === "object"
-    ? (nested as Record<string, unknown>)[metric.slice(dot + 1)]
-    : undefined;
-};
+const extraValue = (entry: ActionEntry, metric: string): unknown =>
+  metric
+    .split(".")
+    .reduce<unknown>(
+      (value, key) =>
+        value && typeof value === "object"
+          ? (value as Record<string, unknown>)[key]
+          : undefined,
+      entry.extra ?? {},
+    );
+
+const numericPaths = (value: unknown, prefix: string): string[] =>
+  typeof value === "number"
+    ? [prefix]
+    : value && typeof value === "object" && !Array.isArray(value)
+      ? Object.entries(value).flatMap(([key, inner]) =>
+          numericPaths(inner, `${prefix}.${key}`),
+        )
+      : [];
 
 const extraKeys = (bench: Bench, action: string): string[] =>
   bench.runs.flatMap(({ actions }) =>
-    Object.entries(actions[action]?.extra ?? {}).flatMap(([key, value]) => {
-      if (typeof value === "number") return [key];
-      if (
-        FLATTENED_EXTRAS.includes(key) &&
-        value &&
-        typeof value === "object"
-      ) {
-        return Object.entries(value)
-          .filter((entry) => typeof entry[1] === "number")
-          .map(([name]) => `${key}.${name}`);
-      }
-      return [];
-    }),
+    Object.entries(actions[action]?.extra ?? {}).flatMap(([key, value]) =>
+      FLATTENED_EXTRAS.includes(key)
+        ? numericPaths(value, key)
+        : typeof value === "number"
+          ? [key]
+          : [],
+    ),
   );
 
 const series = (bench: Bench, action: string, metric: string): number[] =>
@@ -159,6 +174,11 @@ const actionNames = (bench: Bench) =>
 const subject = (bench: Bench): "design" | "source" | "seeded" =>
   bench.source ? "source" : bench.copies === null ? "design" : "seeded";
 
+const replayFingerprint = (bench: Bench, name: string) => {
+  const trace = bench.runs[0]?.actions[name]?.extra?.trace;
+  return trace === undefined ? null : JSON.stringify(trace);
+};
+
 const assertComparable = (base: Bench, change: Bench) => {
   const problems: string[] = [];
   if (subject(base) !== subject(change)) {
@@ -183,6 +203,21 @@ const assertComparable = (base: Bench, change: Bench) => {
     }
   } else if (base.copies !== change.copies) {
     problems.push(`copies ${base.copies} vs ${change.copies}`);
+  }
+  if ((base.frameTrace ?? false) !== (change.frameTrace ?? false)) {
+    problems.push(
+      `frameTrace ${base.frameTrace ?? false} vs ${change.frameTrace ?? false}: tracing adds overhead, so traced and untraced results cannot be compared`,
+    );
+  }
+  if ((base.startZoomPct ?? null) !== (change.startZoomPct ?? null)) {
+    problems.push(
+      `starting zoom ${base.startZoomPct ?? "default"} vs ${change.startZoomPct ?? "default"}`,
+    );
+  }
+  if ((base.urlParams ?? "") !== (change.urlParams ?? "")) {
+    problems.push(
+      `url params "${base.urlParams ?? ""}" vs "${change.urlParams ?? ""}"`,
+    );
   }
   if (base.screenCount !== change.screenCount) {
     problems.push(`screenCount ${base.screenCount} vs ${change.screenCount}`);
@@ -212,6 +247,11 @@ const assertComparable = (base: Bench, change: Bench) => {
     if (baseMethod !== changeMethod) {
       problems.push(
         `[${name}] pan method ${baseMethod ?? "unversioned"} vs ${changeMethod ?? "unversioned"} (re-run the baseline with the same bench)`,
+      );
+    }
+    if (replayFingerprint(base, name) !== replayFingerprint(change, name)) {
+      problems.push(
+        `[${name}] replayed a different trace, window or wheel magnitude`,
       );
     }
     const baseCount = medianOrNull(series(base, name, "visibleScreenCount"));

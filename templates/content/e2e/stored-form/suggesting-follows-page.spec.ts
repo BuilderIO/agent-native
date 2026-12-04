@@ -7,6 +7,7 @@ import {
   expectEditorReady,
   getDocument,
   gotoEditor,
+  READ_RETRIES,
   typeAtParagraphEnd,
 } from "../helpers";
 import { enterGateArm } from "../live-body-gate";
@@ -47,6 +48,7 @@ async function pendingSuggestions(page: Page, id: string) {
     {
       params: { resourceType: "document", resourceId: id },
       headers: ACTION_HEADERS,
+      maxRetries: READ_RETRIES,
     },
   );
   const text = await response.text();

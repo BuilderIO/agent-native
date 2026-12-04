@@ -23,7 +23,7 @@
   :is(.button, .icon-button) {
     --control-font-size: var(--control-font-size-3);
     --control-line-height: var(--control-line-height-3);
-    --_radius: var(--radius-3);
+    --_radius: var(--radius-2);
     position: relative;
     display: inline-flex;
     flex-shrink: 0;
@@ -67,7 +67,6 @@
   :is(.button, .icon-button)[data-size="sm"] {
     --control-font-size: var(--control-font-size-2);
     --control-line-height: var(--control-line-height-2);
-    --_radius: var(--radius-2);
     --_button-height: var(--control-height-2);
     padding-inline: var(--space-2);
   }

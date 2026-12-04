@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
+  createContext,
   type MutableRefObject,
   useContext,
   useEffect,
@@ -60,6 +61,9 @@ const NO_THREADS: CommentThread[] = [];
 // which would replace the row's saved draft with an empty one.
 const cardsHoldingText = new Set<MutableRefObject<boolean>>();
 
+export const DatabaseCellCommentsContainerContext =
+  createContext<HTMLElement | null>(null);
+
 /** Who can start, and who can resolve, Comments on a row's Page. */
 export function databaseItemCommentAccess(item: ContentDatabaseItem) {
   const { document } = item;
@@ -91,6 +95,88 @@ function isEditableTarget(target: EventTarget | null) {
  * reading, replying, and starting a thread happen without leaving the table.
  * Without a provider, cells show no Comment controls.
  */
+const CELL_COMMENT_START_CLASS =
+  "pointer-events-none absolute end-full top-0 flex size-6 items-center justify-center rounded bg-background text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within/cell:pointer-events-auto group-focus-within/cell:opacity-100 group-hover/cell:pointer-events-auto group-hover/cell:opacity-100 [@media(any-hover:none)]:hidden";
+const CELL_COMMENT_START_SELECTED_CLASS =
+  "[@media(any-hover:none)]:pointer-events-auto [@media(any-hover:none)]:flex [@media(any-hover:none)]:opacity-100";
+
+export function DatabaseCellCommentButtons({
+  item,
+  property,
+  rowSelected,
+  besideEditButton,
+  t,
+}: {
+  item: ContentDatabaseItem;
+  property: DocumentProperty;
+  rowSelected: boolean;
+  besideEditButton: boolean;
+  t: ReturnType<typeof useT>;
+}) {
+  const openComments = useContext(DatabaseItemCommentsContext);
+  if (!openComments) return null;
+  const { canComment } = databaseItemCommentAccess(item);
+  const name = property.definition.name;
+  const summary = item.comments?.properties[property.definition.id];
+  if (!summary && !canComment) return null;
+  const atStart = property.definition.type === "number";
+  return (
+    <>
+      <span
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+      <span
+        className={cn(
+          "relative flex min-h-6 shrink-0 items-center",
+          atStart ? "order-first" : "ms-auto",
+        )}
+      >
+        {canComment ? (
+          <button
+            type="button"
+            className={cn(
+              CELL_COMMENT_START_CLASS,
+              atStart
+                ? "end-auto start-full ms-0.5"
+                : besideEditButton
+                  ? "me-6"
+                  : "me-0.5",
+              rowSelected && CELL_COMMENT_START_SELECTED_CLASS,
+            )}
+            aria-label={t("comments.commentOnProperty", { name })}
+            aria-haspopup="dialog"
+            aria-expanded={false}
+            data-state="closed"
+            data-database-cell-comment-start
+            data-database-light-control
+          >
+            <IconMessagePlus className="size-3.5" aria-hidden="true" />
+          </button>
+        ) : null}
+        {summary ? (
+          <button
+            type="button"
+            className={databaseCommentMarkerClassName}
+            aria-label={t("comments.openPropertyComments", {
+              count: summary.open,
+              name,
+            })}
+            aria-haspopup="dialog"
+            aria-expanded={false}
+            data-state="closed"
+            data-database-cell-comments={summary.open}
+            data-database-light-control
+          >
+            <IconMessage className="size-3.5" aria-hidden="true" />
+            {summary.open > 1 ? summary.open : null}
+          </button>
+        ) : null}
+      </span>
+    </>
+  );
+}
+
 export function DatabaseCellComments({
   item,
   property,
@@ -115,6 +201,7 @@ export function DatabaseCellComments({
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const controlsRef = useRef<HTMLSpanElement>(null);
   const startRef = useRef<HTMLButtonElement>(null);
+  const atStart = property.definition.type === "number";
   // Set while the card holds unsent text, so a stray click or Escape keeps it.
   const keepOpenRef = useRef(false);
   // Set when focus belongs elsewhere once the card closes: wherever the user
@@ -132,6 +219,7 @@ export function DatabaseCellComments({
     measure();
     return () => observer.disconnect();
   }, [layer, card?.key]);
+  const cardContainer = useContext(DatabaseCellCommentsContainerContext);
 
   if (!openComments) return null;
   const { canComment, canResolve } = databaseItemCommentAccess(item);
@@ -149,7 +237,7 @@ export function DatabaseCellComments({
     }
     // Switching an open card to a new comment remounts only the card, so
     // the composer takes focus once the clicked button lets go of it.
-    if (card && mode === "start") opener.blur();
+    if (card && mode === "start") layer?.focus({ preventScroll: true });
     openerRef.current = opener;
     skipFocusReturnRef.current = false;
     setCard({ mode, key: ++cardKeyRef.current });
@@ -185,7 +273,10 @@ export function DatabaseCellComments({
       </PopoverPrimitive.Anchor>
       <span
         ref={controlsRef}
-        className="relative ms-auto flex min-h-6 shrink-0 items-center"
+        className={cn(
+          "relative flex min-h-6 shrink-0 items-center",
+          atStart ? "order-first" : "ms-auto",
+        )}
       >
         {canComment ? (
           <Tooltip>
@@ -194,11 +285,14 @@ export function DatabaseCellComments({
                 ref={startRef}
                 type="button"
                 className={cn(
-                  "pointer-events-none absolute end-full top-0 flex size-6 items-center justify-center rounded bg-background text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within/cell:pointer-events-auto group-focus-within/cell:opacity-100 group-hover/cell:pointer-events-auto group-hover/cell:opacity-100 [@media(any-hover:none)]:hidden",
-                  besideEditButton ? "me-6" : "me-0.5",
+                  CELL_COMMENT_START_CLASS,
+                  atStart
+                    ? "end-auto start-full ms-0.5"
+                    : besideEditButton
+                      ? "me-6"
+                      : "me-0.5",
                   card?.mode === "start" && "pointer-events-auto opacity-100",
-                  rowSelected &&
-                    "[@media(any-hover:none)]:pointer-events-auto [@media(any-hover:none)]:flex [@media(any-hover:none)]:opacity-100",
+                  rowSelected && CELL_COMMENT_START_SELECTED_CLASS,
                 )}
                 aria-label={startLabel}
                 aria-haspopup="dialog"
@@ -248,21 +342,22 @@ export function DatabaseCellComments({
           </Tooltip>
         ) : null}
       </span>
-      <PopoverPrimitive.Portal>
+      <PopoverPrimitive.Portal container={cardContainer}>
         <PopoverPrimitive.Content
           ref={setLayer}
           align="end"
           sideOffset={4}
           collisionPadding={12}
+          collisionBoundary={cardContainer ?? []}
           className="database-cell-comment-card"
+          aria-label={t("comments.commentTitle")}
           data-database-cell-comment-card={card?.mode}
           data-overflowing={overflowing ? "" : undefined}
           onOpenAutoFocus={(event) => {
             if (card?.mode !== "start") return;
-            // The composer takes focus once it mounts, but only from the page.
             event.preventDefault();
-            if (globalThis.document.activeElement instanceof HTMLElement) {
-              globalThis.document.activeElement.blur();
+            if (event.target instanceof HTMLElement) {
+              event.target.focus({ preventScroll: true });
             }
           }}
           onCloseAutoFocus={(event) => {
@@ -307,6 +402,7 @@ export function DatabaseCellComments({
                 currentUserEmail={session?.email ?? undefined}
                 currentUserOrgId={session?.orgId ?? undefined}
                 keepOpenRef={keepOpenRef}
+                wrapper={layer}
                 onClose={close}
                 onSettled={settle}
                 onOpenRow={(threadId) => {
@@ -334,6 +430,7 @@ function DatabaseCellCommentCard({
   currentUserEmail,
   currentUserOrgId,
   keepOpenRef,
+  wrapper,
   onClose,
   onSettled,
   onOpenRow,
@@ -346,6 +443,7 @@ function DatabaseCellCommentCard({
   currentUserEmail?: string;
   currentUserOrgId?: string;
   keepOpenRef: MutableRefObject<boolean>;
+  wrapper: HTMLDivElement | null;
   onClose: () => void;
   onSettled: () => void;
   onOpenRow: (threadId: string) => void;
@@ -355,7 +453,11 @@ function DatabaseCellCommentCard({
   const documentId = item.document.id;
   const propertyId = property.definition.id;
   useT3AgentRequestSync(documentId);
-  const { data: threads, isLoading, refetch } = useComments(documentId);
+  const {
+    data: threads,
+    isLoading,
+    refetch,
+  } = useComments(documentId, currentUserEmail);
   // The marker can be newer than this row's cached threads, so a card opened
   // from it reads the threads again before deciding the cell has none.
   const [listedSinceOpen, setListedSinceOpen] = useState(mode === "start");
@@ -485,9 +587,16 @@ function DatabaseCellCommentCard({
       onPendingChange={changePendingComment}
       onPendingDone={(id, threadId) => {
         if (!completePendingComment(id)) return;
-        if (threadId) setPostedThreadId(threadId);
-        else onClose();
+        if (!threadId) {
+          onClose();
+          return;
+        }
+        if (wrapper?.contains(document.activeElement)) {
+          wrapper.focus({ preventScroll: true });
+        }
+        setPostedThreadId(threadId);
       }}
+      pendingFocusHolder={wrapper}
       currentUserEmail={currentUserEmail}
       currentUserOrgId={currentUserOrgId}
       canComment={canComment}

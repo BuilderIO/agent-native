@@ -55,7 +55,7 @@ import {
   IconX,
   IconPencil,
 } from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutationState, useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
 import {
   useState,
@@ -123,6 +123,7 @@ import {
 } from "@/home-suggestions";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
+  parseDesignFilter,
   readStoredDesignFilter,
   writeStoredDesignFilter,
   type DesignFilter,
@@ -168,7 +169,28 @@ interface DesignListResult {
 }
 
 const DESIGN_PAGE_SIZE = 50;
+const DELETE_DESIGN_MUTATION_KEY = ["design-home", "delete-design"];
+const RENAME_DESIGN_MUTATION_KEY = ["design-home", "rename-design"];
+const DESIGN_SEARCH_MAX_LENGTH = 200;
 const HOME_TEMPLATE_LIMIT = 8;
+const RETURNING_DESIGN_PROMPT_TITLES = [
+  "home.designNextPromptTitle",
+  "home.designSomethingNewPromptTitle",
+  "home.designTodayPromptTitle",
+  "home.designNextAppPromptTitle",
+] as const;
+
+const HOME_TEMPLATE_PREVIEW_PARAM = "previewTemplateId";
+
+function designMutationId(variables: unknown) {
+  return (variables as { id: string } | undefined)?.id;
+}
+
+function readDesignSearchFilter(search: string, urlFilter?: DesignFilter) {
+  if (urlFilter) return urlFilter;
+  const stored = readStoredDesignFilter() ?? "mine";
+  return search.trim() && stored === "mine" ? "all" : stored;
+}
 
 export default function Index() {
   const t = useT();
@@ -176,16 +198,17 @@ export default function Index() {
   const navigationType = useNavigationType();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const previewTemplateId = searchParams.get(HOME_TEMPLATE_PREVIEW_PARAM);
   const isSaveTemplateGettingStarted =
     searchParams.get("gettingStarted") === "save-template";
   const queryClient = useQueryClient();
   const urlSearch = searchParams.get("search") ?? "";
-  const lastUrlSearchRef = useRef(urlSearch);
+  const urlFilter = parseDesignFilter(searchParams.get("filter"));
+  const lastUrlSearchRef = useRef({ search: urlSearch, filter: urlFilter });
   const [search, setSearch] = useState(urlSearch);
-  const [designFilter, setDesignFilter] = useState<DesignFilter>(() => {
-    const stored = readStoredDesignFilter() ?? "mine";
-    return urlSearch.trim() && stored === "mine" ? "all" : stored;
-  });
+  const [designFilter, setDesignFilter] = useState(() =>
+    readDesignSearchFilter(urlSearch, urlFilter),
+  );
   const [page, setPage] = useState(1);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
@@ -208,7 +231,7 @@ export default function Index() {
     hash: location.hash,
     key: location.key,
   });
-  const designFilterWasSelectedRef = useRef(false);
+  const designFilterWasSelectedRef = useRef(urlFilter !== undefined);
   const composerRef = useRef<TiptapComposerHandle>(null);
   const focusComposer = useCallback(() => composerRef.current?.focus(), []);
   const [quickStartPending, setQuickStartPending] = useState(false);
@@ -284,7 +307,7 @@ export default function Index() {
     new Map<string, { key: string; id: string }>(),
   );
 
-  const normalizedSearch = search.trim();
+  const normalizedSearch = search.trim().slice(0, DESIGN_SEARCH_MAX_LENGTH);
   const listDesignsParams = useMemo(
     () => ({
       page,
@@ -331,6 +354,18 @@ export default function Index() {
     compact: "true",
     includePreview: "false",
   });
+  const [returningPromptTitle] = useState(() => {
+    const utcDay = Math.floor(Date.now() / 86_400_000);
+    return (
+      RETURNING_DESIGN_PROMPT_TITLES[
+        utcDay % RETURNING_DESIGN_PROMPT_TITLES.length
+      ] ?? RETURNING_DESIGN_PROMPT_TITLES[0]
+    );
+  });
+  const homePromptTitle =
+    ownedDesignsSummary.isSuccess && ownedDesignsSummary.data.totalCount === 0
+      ? "home.designTodayPromptTitle"
+      : returningPromptTitle;
   const hasSearchResultsSection = normalizedSearch.length > 0;
   const revealRecentSearch = useCallback(() => {
     homeLibraryTabWasSelectedRef.current = true;
@@ -381,15 +416,41 @@ export default function Index() {
     "create-design-from-template",
   );
   const createFusionAppMutation = useActionMutation("create-builder-app");
+  const refreshDesigns = useCallback(
+    () =>
+      queryClient.invalidateQueries({ queryKey: ["action", "list-designs"] }),
+    [queryClient],
+  );
   const deleteMutation = useActionMutation("delete-design", {
     errorNotification: "shared",
+    mutationKey: DELETE_DESIGN_MUTATION_KEY,
+    onSettled: refreshDesigns,
+  });
+  const deletingDesignIds = useMutationState({
+    filters: { mutationKey: DELETE_DESIGN_MUTATION_KEY, status: "pending" },
+    select: (mutation) => designMutationId(mutation.state.variables),
   });
   const duplicateMutation = useActionMutation("duplicate-design", {
     errorNotification: "shared",
   });
   const updateMutation = useActionMutation("update-design", {
     errorNotification: "shared",
+    mutationKey: RENAME_DESIGN_MUTATION_KEY,
+    onSettled: refreshDesigns,
   });
+  const renamingDesignIds = useMutationState({
+    filters: { mutationKey: RENAME_DESIGN_MUTATION_KEY, status: "pending" },
+    select: (mutation) => designMutationId(mutation.state.variables),
+  });
+  const isRenamePending = useCallback(
+    (id: string) =>
+      queryClient.isMutating({
+        mutationKey: RENAME_DESIGN_MUTATION_KEY,
+        predicate: (mutation) =>
+          designMutationId(mutation.state.variables) === id,
+      }) > 0,
+    [queryClient],
+  );
   const generateTitleMutation = useActionMutation("generate-design-title");
   const userRenamedDesignIdsRef = useRef<Set<string>>(new Set());
   const agentEngine = useAgentEngineConfigured();
@@ -555,10 +616,12 @@ export default function Index() {
     },
   );
 
-  const designs = useMemo(
-    () => designsData?.designs ?? [],
-    [designsData?.designs],
-  );
+  const designs = useMemo(() => {
+    const items = designsData?.designs ?? [];
+    if (deletingDesignIds.length === 0) return items;
+    const deletingIds = new Set(deletingDesignIds);
+    return items.filter((design) => !deletingIds.has(design.id));
+  }, [deletingDesignIds, designsData?.designs]);
   const templateOptions = useMemo<PromptTemplateOption[]>(
     () =>
       (templatesData?.templates ?? []).map((template) => ({
@@ -580,6 +643,14 @@ export default function Index() {
         .slice(0, HOME_TEMPLATE_LIMIT),
     [templateOptions],
   );
+  const hasTemplatePreview = homeTemplates.some(
+    (template) => template.id === previewTemplateId,
+  );
+  useEffect(() => {
+    if (!hasTemplatePreview) return;
+    homeLibraryTabWasSelectedRef.current = true;
+    setHomeSection("templates");
+  }, [hasTemplatePreview]);
   const selectedTemplate =
     templateOptions.find((template) => template.id === newTemplateId) ?? null;
 
@@ -668,6 +739,26 @@ export default function Index() {
     });
   }, [designs]);
 
+  const syncDesignSearch = useCallback(
+    (query: string, filter: DesignFilter) => {
+      const next = new URLSearchParams(searchParams);
+      if (query) {
+        next.set("search", query);
+        next.set("filter", filter);
+      } else {
+        next.delete("search");
+        next.delete("filter");
+      }
+      if (next.toString() === searchParams.toString()) return;
+      lastUrlSearchRef.current = {
+        search: query,
+        filter: query ? filter : undefined,
+      };
+      setSearchParams(next, { replace: true });
+    },
+    [searchParams, setSearchParams],
+  );
+
   const handleSearchChange = useCallback(
     (query: string) => {
       setSearch(query);
@@ -676,30 +767,24 @@ export default function Index() {
       setSelectedDesignIds((current) =>
         current.size === 0 ? current : new Set(),
       );
-      lastUrlSearchRef.current = query;
-      const next = new URLSearchParams(searchParams);
-      if (query) next.set("search", query);
-      else next.delete("search");
-      if (next.toString() !== searchParams.toString()) {
-        setSearchParams(next, { replace: true });
-      }
+      syncDesignSearch(query, designFilter);
     },
-    [searchParams, setSearchParams],
+    [designFilter, syncDesignSearch],
   );
 
   useEffect(() => {
-    if (lastUrlSearchRef.current === urlSearch) return;
-    lastUrlSearchRef.current = urlSearch;
+    const previous = lastUrlSearchRef.current;
+    if (previous.search === urlSearch && previous.filter === urlFilter) return;
+    lastUrlSearchRef.current = { search: urlSearch, filter: urlFilter };
     setSearch(urlSearch);
-    if (urlSearch.trim()) {
-      setDesignFilter((current) => (current === "mine" ? "all" : current));
-    }
+    if (urlFilter) designFilterWasSelectedRef.current = true;
+    setDesignFilter(readDesignSearchFilter(urlSearch, urlFilter));
     if (urlSearch.trim()) setHomeSection("recent");
     setPage(1);
     setSelectedDesignIds((current) =>
       current.size === 0 ? current : new Set(),
     );
-  }, [urlSearch]);
+  }, [urlFilter, urlSearch]);
 
   const handleDesignFilterChange = useCallback(
     (next: "all" | "mine" | "shared") => {
@@ -707,12 +792,13 @@ export default function Index() {
       const nextFilter: DesignFilter = next === "shared" ? "not-mine" : next;
       setDesignFilter(nextFilter);
       writeStoredDesignFilter(nextFilter);
+      syncDesignSearch(search, nextFilter);
       setPage(1);
       setSelectedDesignIds((current) =>
         current.size === 0 ? current : new Set(),
       );
     },
-    [],
+    [search, syncDesignSearch],
   );
 
   useEffect(() => {
@@ -726,14 +812,12 @@ export default function Index() {
     ) {
       return;
     }
-    designFilterWasSelectedRef.current = true;
-    setDesignFilter("all");
-    writeStoredDesignFilter("all");
-    setPage(1);
+    handleDesignFilterChange("all");
   }, [
     accessibleDesignsSummary.data?.totalCount,
     accessibleDesignsSummary.isSuccess,
     designFilter,
+    handleDesignFilterChange,
     ownedDesignsSummary.data?.totalCount,
     ownedDesignsSummary.isSuccess,
   ]);
@@ -1108,91 +1192,15 @@ export default function Index() {
 
   const handleDelete = useCallback(() => {
     if (!deleteId) return;
-    const id = deleteId;
-
-    queryClient.setQueryData(
-      ["action", "list-designs", listDesignsParams],
-      (old: any) => {
-        if (!old) return old;
-        const designs = old.designs ?? [];
-        if (!designs.some((design: Design) => design.id === id)) return old;
-        const totalCount = Math.max(
-          (old.totalCount ?? old.count ?? designs.length) - 1,
-          0,
-        );
-        const pageSize = old.pageSize ?? DESIGN_PAGE_SIZE;
-        const totalPages = Math.max(Math.ceil(totalCount / pageSize), 1);
-        return {
-          ...old,
-          count: totalCount,
-          totalCount,
-          totalPages,
-          hasMore: page < totalPages,
-          designs: designs.filter((design: Design) => design.id !== id),
-        };
-      },
-    );
-
     setDeleteId(null);
-
-    deleteMutation.mutate({ id } as any, {
-      onSuccess: () => {
-        void queryClient.invalidateQueries({
-          queryKey: ["action", "list-designs"],
-        });
-      },
-      onError: () => {
-        void queryClient.invalidateQueries({
-          queryKey: ["action", "list-designs"],
-        });
-      },
-    });
-  }, [deleteId, listDesignsParams, page, queryClient, deleteMutation]);
+    deleteMutation.mutate({ id: deleteId });
+  }, [deleteId, deleteMutation]);
 
   const handleBulkDelete = useCallback(() => {
-    const ids = Array.from(selectedDesignIds);
-    if (ids.length === 0) return;
-
-    const idsToDelete = new Set(ids);
-
-    queryClient.setQueryData(
-      ["action", "list-designs", listDesignsParams],
-      (old: any) => {
-        if (!old) return old;
-        const designs = old.designs ?? [];
-        const nextDesigns = designs.filter(
-          (design: Design) => !idsToDelete.has(design.id),
-        );
-        const deletedCount = designs.length - nextDesigns.length;
-        if (deletedCount === 0) return old;
-        const totalCount = Math.max(
-          (old.totalCount ?? old.count ?? designs.length) - deletedCount,
-          0,
-        );
-        const pageSize = old.pageSize ?? DESIGN_PAGE_SIZE;
-        const totalPages = Math.max(Math.ceil(totalCount / pageSize), 1);
-        return {
-          ...old,
-          count: totalCount,
-          totalCount,
-          totalPages,
-          hasMore: page < totalPages,
-          designs: nextDesigns,
-        };
-      },
-    );
-
     setBulkDeleteOpen(false);
     setSelectedDesignIds(new Set());
-
-    void Promise.allSettled(
-      ids.map((id) => deleteMutation.mutateAsync({ id } as any)),
-    ).then(() => {
-      void queryClient.invalidateQueries({
-        queryKey: ["action", "list-designs"],
-      });
-    });
-  }, [listDesignsParams, page, selectedDesignIds, queryClient, deleteMutation]);
+    for (const id of selectedDesignIds) deleteMutation.mutate({ id });
+  }, [selectedDesignIds, deleteMutation]);
 
   const handleDuplicate = useCallback(
     (id: string) => {
@@ -1220,14 +1228,18 @@ export default function Index() {
     [duplicateMutation, newDesignHandoffPending, queryClient, navigate],
   );
 
-  const startRename = useCallback((design: Design) => {
-    renameOriginalTitleRef.current = design.title;
-    setRenameId(design.id);
-    setRenameDraft(design.title);
-  }, []);
+  const startRename = useCallback(
+    (design: Design) => {
+      if (isRenamePending(design.id)) return;
+      renameOriginalTitleRef.current = design.title;
+      setRenameId(design.id);
+      setRenameDraft(design.title);
+    },
+    [isRenamePending],
+  );
 
   const commitRename = useCallback(() => {
-    if (!renameId) return;
+    if (!renameId || isRenamePending(renameId)) return;
     const id = renameId;
     const next = renameDraft.trim();
     if (!next) return;
@@ -1250,19 +1262,8 @@ export default function Index() {
       },
     );
 
-    updateMutation.mutate({ id, title: next } as any, {
-      onSuccess: () => {
-        void queryClient.invalidateQueries({
-          queryKey: ["action", "list-designs"],
-        });
-      },
-      onError: () => {
-        void queryClient.invalidateQueries({
-          queryKey: ["action", "list-designs"],
-        });
-      },
-    });
-  }, [renameId, renameDraft, queryClient, updateMutation]);
+    updateMutation.mutate({ id, title: next });
+  }, [renameId, isRenamePending, renameDraft, queryClient, updateMutation]);
 
   const formatDate = (dateStr?: string) => {
     if (!dateStr) return "";
@@ -1286,6 +1287,7 @@ export default function Index() {
         placeholder={t("home.searchPlaceholder")}
         aria-label={t("home.searchPlaceholder")}
         data-home-search="true"
+        maxLength={DESIGN_SEARCH_MAX_LENGTH}
         className="h-9 w-full pe-3 ps-8"
       />
     </div>
@@ -1295,7 +1297,7 @@ export default function Index() {
       {newDesignHandoffPending ? <NewDesignHandoffOverlay /> : null}
       {homeContext.dialogs}
       <PromptHome
-        title={t("home.designPromptTitle")}
+        title={t(homePromptTitle)}
         focusComposer={focusComposer}
         connectionAttached={agentEngine.state !== "configured"}
         connection={
@@ -1449,7 +1451,8 @@ export default function Index() {
           </div>
         }
       >
-        {accessibleDesignsSummary.isError ? (
+        {accessibleDesignsSummary.isError &&
+        !(homeSection === "recent" && isError) ? (
           <QueryErrorState
             onRetry={() => void accessibleDesignsSummary.refetch()}
             retrying={accessibleDesignsSummary.isFetching}
@@ -1458,9 +1461,11 @@ export default function Index() {
         <ClientOnly>
           <DesignHomeLibrary
             value={
-              hasAccessibleDesigns && !homeLibraryTabWasSelectedRef.current
-                ? "recent"
-                : homeSection
+              previewTemplateId && (templatesLoading || hasTemplatePreview)
+                ? "templates"
+                : hasAccessibleDesigns && !homeLibraryTabWasSelectedRef.current
+                  ? "recent"
+                  : homeSection
             }
             onValueChange={(value) => {
               homeLibraryTabWasSelectedRef.current = true;
@@ -1501,7 +1506,7 @@ export default function Index() {
                 <DesignTemplateLibrary
                   templates={homeTemplates}
                   loading={templatesLoading}
-                  previewParam="previewTemplateId"
+                  previewParam={HOME_TEMPLATE_PREVIEW_PARAM}
                 />
               )
             }
@@ -1511,7 +1516,12 @@ export default function Index() {
                   <DesignRecentSkeleton />
                 ) : isError ? (
                   <QueryErrorState
-                    onRetry={() => void refetch()}
+                    onRetry={() => {
+                      void refetch();
+                      if (accessibleDesignsSummary.isError) {
+                        void accessibleDesignsSummary.refetch();
+                      }
+                    }}
                     retrying={isFetching}
                   />
                 ) : designs.length === 0 ? (
@@ -1659,6 +1669,9 @@ export default function Index() {
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
                                 <DropdownMenuItem
+                                  disabled={renamingDesignIds.includes(
+                                    design.id,
+                                  )}
                                   onClick={() =>
                                     setTimeout(() => startRename(design))
                                   }

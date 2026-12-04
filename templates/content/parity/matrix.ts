@@ -929,6 +929,30 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "header.page-full-width",
+    surface: "header",
+    label: "Turn a page's Full width layout on or off",
+    uiEntrypoints: [
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/components/editor/use-page-full-width.ts",
+    ],
+    durableEffect:
+      "The setting is stored on the page, so everyone who opens it sees the same layout. On, the page's text and tables use the page's whole width; off, its text keeps the reading width.",
+    uiImplementation:
+      "The page's ••• menu has a Full width switch that calls the set-document-full-width Action and redraws the open page at once.",
+    status: "action-backed",
+    actions: ["set-document-full-width"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/set-document-full-width.db.test.ts",
+      "app/components/editor/DocumentToolbar.full-width.ui.test.tsx",
+    ],
+  },
+  {
     id: "header.import-markdown-files",
     surface: "header",
     label: "Import Markdown files as pages and undo the import",
@@ -938,11 +962,11 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/ContentImportDialog.tsx",
     ],
     durableEffect:
-      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash.",
+      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash. Each page records the file name and aliases it answers to in [[wiki links]], and greyed links elsewhere in the space connect to it when it arrives; set-page-names records those names on a page already in Content.",
     uiImplementation:
       "The page menu and a dropped .md file open one dialog that previews with dryRun, applies, and offers Undo through the import actions.",
     status: "action-backed",
-    actions: ["import-content", "undo-content-import"],
+    actions: ["import-content", "undo-content-import", "set-page-names"],
     exception: null,
     reliabilityRisk: "none",
     spinePriority: "P1",
@@ -1062,11 +1086,15 @@ export const parityMatrix: ParityRow[] = [
     surface: "database",
     label:
       "Submit a collection's form as a new row, from its Form view or a form link",
-    uiEntrypoints: ["app/components/editor/database/FormView.tsx"],
+    uiEntrypoints: [
+      "app/components/editor/database/FormView.tsx",
+      "app/components/form-link/FormLinkPage.tsx",
+      "app/routes/form.$token.tsx",
+    ],
     durableEffect:
       "One submission engine checks every answer against the collection's rules, then creates the row page, its property values and a receipt together; resending the same key returns the first receipt instead of a second row.",
     uiImplementation:
-      "The Form view calls the same submission action exposed to agents. An agent reads a form link's questions with get-content-form and sends its person's answers with submit-content-form, which go through the same engine.",
+      "The Form view calls the same submission action exposed to agents. The page a form's link opens reads the form with get-content-form and sends its answers with submit-content-form under one idempotency key, written to the browser's draft with the exact answers before each send, the same pair an agent uses for its person. A form without a page is answered from the questions get-content-form returns. While a form isn't accepting answers, get-content-form returns only its title, the form_closed refusal and the signed-in sender's own receipts, for the page and agents alike. The page names who it shows as answering (answeringAs: anonymous or the signed-in email) on its read, its Submit and every draft save and read; when the form would now record or show someone else, the action refuses with sender_changed before reading or writing anything, and the page reads the session and form again, keeps the browser's answers under the account that typed them, says so, and sends nothing more until the person acts. A send whose outcome isn't known keeps its exact answers and key in the browser and is retried unchanged until it settles, even if the form's questions change meanwhile.",
     status: "action-backed",
     actions: [
       "submit-content-database-form",
@@ -1081,6 +1109,8 @@ export const parityMatrix: ParityRow[] = [
     coverageRefs: [
       "actions/submit-content-database-form.db.test.ts",
       "actions/content-forms.db.test.ts",
+      "actions/content-form-link.db.test.ts",
+      "app/components/form-link/FormLinkPage.test.tsx",
     ],
   },
   {
@@ -1088,11 +1118,15 @@ export const parityMatrix: ParityRow[] = [
     surface: "database",
     label:
       "Set who may answer a collection's form through its link, and its thank-you message",
-    uiEntrypoints: [],
+    uiEntrypoints: [
+      "app/components/editor/form-canvas/ShareFormPanel.tsx",
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/components/editor/form-canvas/FormCanvasView.tsx",
+    ],
     durableEffect:
       "content_forms stores one Form view's link token, who may answer (anonymous, signed in, or the collection's organization), whether it accepts answers, one answer per person, the thank-you message and the form's page.",
     uiImplementation:
-      "No UI yet: agents and MCP clients set up a form's link through the actions; the form's sharing panel will call the same actions.",
+      "The form's page is set when a Form view is added or written as a page (database.form-page). The Share form panel, opened beside Share on the form's page or from the collection's Form view, reads the settings with get-content-form-settings and changes who's answering, one answer per person, accepting answers, the thank-you message and the link with configure-content-form, as agents do. The panel sends one change at a time per form, folding changes made meanwhile into the next, so the last choice made is the one stored and shown.",
     status: "action-backed",
     actions: ["configure-content-form", "get-content-form-settings"],
     exception: null,
@@ -1100,17 +1134,74 @@ export const parityMatrix: ParityRow[] = [
     spinePriority: "P1",
     testCoverage: "covered",
     followUpPR: null,
-    coverageRefs: ["actions/content-forms.db.test.ts"],
+    coverageRefs: [
+      "actions/content-forms.db.test.ts",
+      "actions/content-form-link.db.test.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-page",
+    surface: "database",
+    label:
+      "Add a form to a collection as one plain page whose question blocks ask for its columns",
+    uiEntrypoints: [
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/form-canvas/FormCanvasView.tsx",
+      "app/components/editor/form-canvas/FormPageProvider.tsx",
+    ],
+    durableEffect:
+      "A page inside the collection (not one of its rows, with the collection's owner) holds the form's question blocks among ordinary blocks, and content_forms points the Form view at it; the Form view then asks exactly the page's questions.",
+    uiImplementation:
+      "Adding a Form view makes its page with create-content-form-page and opens it in Content's editor; a Form view without a page offers to write one. The editor finds the form behind a page with get-content-form-page, and the Form view renders the page read-only with live answer fields that submit through submit-content-database-form.",
+    status: "action-backed",
+    actions: ["create-content-form-page", "get-content-form-page"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-page.db.test.ts",
+      "app/components/editor/form-canvas/FormCanvasView.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-questions",
+    surface: "database",
+    label:
+      "Ask a new question or an existing column on a form's page, and rename, require, explain or retype it",
+    uiEntrypoints: [
+      "app/components/editor/form-canvas/FormQuestionBlock.tsx",
+      "app/components/editor/SlashCommandMenu.tsx",
+    ],
+    durableEffect:
+      "A new question makes its column at once, named after its wording; renaming a question changes only that column's name; a question's required flag, help and placeholder live in its block on the page; its kind of answer is its column's type, changed only while the column holds no answers. Removing a question's block keeps its column and answers.",
+    uiImplementation:
+      "The slash menu inserts a question block and creates its column with add-content-form-question, or brings in a column the collection has. The block renames its column with update-content-form-question, one rename at a time, and edits required, help and placeholder in place on the page; agents set those with update-content-form-question and edit the rest of the page with edit-document.",
+    status: "action-backed",
+    actions: ["add-content-form-question", "update-content-form-question"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-page.db.test.ts",
+      "app/components/editor/form-canvas/FormQuestionBlock.test.tsx",
+      "app/components/editor/form-canvas/form-slash-items.test.ts",
+      "app/components/editor/form-canvas/latest-wins-queue.test.ts",
+    ],
   },
   {
     id: "database.form-drafts",
     surface: "database",
     label: "Keep a signed-in sender's unsent answers to a form",
-    uiEntrypoints: [],
+    uiEntrypoints: ["app/components/form-link/FormLinkPage.tsx"],
     durableEffect:
       "content_form_drafts holds one signed-in sender's unsent answers per form until they submit, clear them, or the draft expires.",
     uiImplementation:
-      "No UI yet: the form's answering page will save, read and clear a draft through these actions.",
+      "The page a form's link opens keeps answers in the browser under whoever is answering (a signed-in account, or signed out) and restores nothing until the session is known; signing in from the link page moves the signed-out answers to that account once. For a signed-in sender it reads their draft with get-content-form-draft and saves it with save-content-form-draft as they type, one save at a time, each naming the account it saves for (answeringAs) so a session changed under the page is refused with sender_changed instead of reading or writing another account's draft. Submit waits for the first draft read to land and the last save; if the read fails the page says so and offers to try again or go on with the answers shown. Submitting clears the draft. save-content-form-draft refuses with form_closed while the form isn't accepting answers.",
     status: "action-backed",
     actions: [
       "save-content-form-draft",
@@ -1123,7 +1214,105 @@ export const parityMatrix: ParityRow[] = [
     spinePriority: "P2",
     testCoverage: "covered",
     followUpPR: null,
-    coverageRefs: ["actions/content-forms.db.test.ts"],
+    coverageRefs: [
+      "actions/content-forms.db.test.ts",
+      "actions/content-form-link.db.test.ts",
+      "app/components/form-link/FormLinkPage.test.tsx",
+      "app/components/form-link/form-link-drafts.test.ts",
+    ],
+  },
+  {
+    id: "database.form-inline",
+    surface: "database",
+    label:
+      "Put a collection's form on any page, where the page's readers answer it in place",
+    uiEntrypoints: [
+      "app/components/editor/form-inline/ContentFormBlock.tsx",
+      "app/components/editor/form-inline/content-form-paste.ts",
+      "app/components/form-link/FormLinkPage.tsx",
+    ],
+    durableEffect:
+      "The page's body holds a ContentForm block with only the form link's token; answers go through the form's own submission action and rules, and the page shows the form and nothing else of its collection.",
+    uiImplementation:
+      "Pasting a form's link from this app on its own line in a page turns it into the form; pasting it on a form's page leaves it a link. The block reads and answers the form with get-content-form and submit-content-form, the pair the form's link page uses, so it has the same answer fields, drafts, Submit, thank-you, What you sent and refusals, and stays answerable while the page is edited. For someone who can edit the collection, get-content-form-location names the collection, Form view and page behind the link, and the block offers Edit form and Share form. A replaced link shows page editors why and takes the new link in the block's settings; a removed form shows a plain notice. Agents put a form on a page by writing <ContentForm link=\"<form link>\" /> with edit-document.",
+    status: "action-backed",
+    actions: [
+      "get-content-form",
+      "submit-content-form",
+      "get-content-form-location",
+      "edit-document",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-inline.db.test.ts",
+      "app/components/editor/form-inline/ContentFormBlock.test.tsx",
+      "app/components/editor/form-inline/content-form-paste.test.ts",
+      "shared/content-form-block.spec.ts",
+      "app/components/form-link/FormLinkPage.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-provenance",
+    surface: "database",
+    label:
+      "See which form a record came through and how its sender was known, and filter a view to one form",
+    uiEntrypoints: [
+      "app/components/editor/DocumentProperties.tsx",
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/database/filter-kit.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.tsx",
+    ],
+    durableEffect:
+      "A built-in Form column (type form_response) reads each record's content_form_submissions row: the Form view it came through, that view's name, and its sender, the signed-in email or anonymous. A saved view filter on that column keeps one form's answers.",
+    uiImplementation:
+      "Making a form's page adds the Form column once. The table and the record's properties show the form's name and sender, anonymous for an anonymous answer; the filter menu offers the collection's forms. See answers in the Share form panel calls show-content-form-answers, which reuses or adds a table view filtered to that form, and opens it. Agents add the column with configure-document-property (type form_response) and filter a view with update-content-database-view, or call show-content-form-answers.",
+    status: "action-backed",
+    actions: [
+      "show-content-form-answers",
+      "configure-document-property",
+      "update-content-database-view",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-inline.db.test.ts",
+      "app/components/editor/DocumentProperties.scalar.ui.test.tsx",
+      "app/components/editor/database/filter-kit.test.ts",
+      "shared/database-query.test.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-link-media",
+    surface: "database",
+    label:
+      "Show the images and Clips on a form's page to whoever its link lets in",
+    uiEntrypoints: [
+      "app/components/form-link/FormLinkPage.tsx",
+      "app/components/editor/clip-embed/use-clip-playback.ts",
+    ],
+    durableEffect: null,
+    uiImplementation:
+      "get-content-form returns hour-long links to the private images the form's page itself shows and that are bound to it, drops any other private image, and drops links, bookmarks and cards that point into Content (a link keeps its words). The Clip block on the link page plays through get-content-form-clip-playback, which checks the link lets the reader in, the form is accepting answers and the form's page shows that Clip as the Clip player reads it.",
+    status: "action-backed",
+    actions: ["get-content-form", "get-content-form-clip-playback"],
+    exception:
+      "get-content-form-clip-playback is hidden with agentTool: false: it returns short-lived video URLs for a browser's player, while agents get the form's own text and image links from get-content-form.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-link.db.test.ts",
+      "shared/form-link-canvas.spec.ts",
+    ],
   },
   {
     id: "database.rows",
@@ -1268,6 +1457,37 @@ export const parityMatrix: ParityRow[] = [
     coverageRefs: [
       "server/lib/column-fill.db.test.ts",
       "app/components/editor/database/column-fill.ui.test.tsx",
+    ],
+  },
+  {
+    id: "database.rules",
+    surface: "database",
+    label:
+      "Add, change, turn off, and delete collection rules that set a column when a row is added or a column changes, and read their runs",
+    uiEntrypoints: [
+      "app/components/editor/database/ContentRulesDialog.tsx",
+      "app/components/editor/DocumentToolbar.tsx",
+    ],
+    durableEffect:
+      "content_rules stores each rule's trigger, condition, and the column it sets. A write that adds a row or changes a watched column records a content_rule_runs row in the same transaction; a worker runs it right after commit, and the recurring sweep retries it on the webhook schedule. The rule's change is a keyed row update made as the rule's owner, so a retry after a crash finds the receipt and changes nothing, and a rule's own change records no runs.",
+    uiImplementation:
+      "The collection page's menu opens Rules, behind the Rules Lab. Its Rules tab adds, edits, turns off, and deletes rules with the app's own selects, and its Runs tab lists each run with its row, who started it, and done, skipped, waiting, or failed; all of it goes through the same Actions the agent calls.",
+    status: "action-backed",
+    actions: [
+      "create-content-rule",
+      "delete-content-rule",
+      "list-content-rule-runs",
+      "list-content-rules",
+      "update-content-rule",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "server/lib/content-rules.db.test.ts",
+      "app/components/editor/database/ContentRulesDialog.ui.test.tsx",
     ],
   },
   {
@@ -1819,15 +2039,16 @@ export const parityMatrix: ParityRow[] = [
   {
     id: "versions.history-and-restore",
     surface: "versions",
-    label: "Open version history and restore a previous document version",
+    label:
+      "Open version history, name versions, compare one with the current page, and restore a previous document version",
     uiEntrypoints: [
       "app/components/editor/VersionHistoryPanel.tsx",
       "app/hooks/use-document-versions.ts",
     ],
     durableEffect:
-      "Document versions are listed and selected versions can restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
+      "Document versions are listed with named ones first, can be named or unnamed, compare with the current page, and restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
     uiImplementation:
-      "Version panel reads and restores through document version actions.",
+      "Version panel reads, names, compares, and restores through document version actions.",
     status: "action-backed",
     actions: [
       "list-document-versions",
@@ -1835,6 +2056,8 @@ export const parityMatrix: ParityRow[] = [
       "list-document-history-checkpoints",
       "get-document-history-checkpoint",
       "get-document-history-change",
+      "name-document-version",
+      "compare-document-versions",
       "restore-document-version",
       "undo-document-change",
     ],

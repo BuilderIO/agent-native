@@ -67,12 +67,15 @@ import {
 import { resolveSecret } from "./credential-provider.js";
 import { canonicalFrameworkPathname } from "./framework-route-prefix.js";
 import {
+  DESKTOP_OAUTH_HANDOFF_HEADER,
   decodeOAuthState,
+  desktopOAuthHandoffScheme,
   encodeOAuthState,
   getAppUrl,
   logOAuthStateDecodeFailure,
   oauthErrorPage,
   resolveOAuthRedirectUri,
+  workspaceOAuthFlowCookieName,
   type OAuthStatePayload,
 } from "./google-oauth.js";
 import { queryEchoSafeRedirect } from "./query-echo-safe-redirect.js";
@@ -518,7 +521,14 @@ export async function handleWorkspaceProviderOAuthStart(
         orgId,
         app: appId,
         scope: orgContext.oauthScope,
-        ...(useRootGoogleCallback ? { provider: providerId } : {}),
+        ...(useRootGoogleCallback
+          ? {
+              provider: providerId,
+              handoffScheme: desktopOAuthHandoffScheme(
+                getRequestHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
+              ),
+            }
+          : {}),
         flowId,
       });
       const flow: WorkspaceProviderOAuthFlow = {
@@ -749,7 +759,9 @@ export async function handleWorkspaceProviderOAuthCallback(
         }
         [clientId, clientSecret] = credentials;
       }
-      const tokens = await exchangeWorkspaceProviderOAuthCode({
+      const exchangeInput: Parameters<
+        typeof exchangeWorkspaceProviderOAuthCode
+      >[0] = {
         providerId,
         provider,
         clientId,
@@ -774,7 +786,18 @@ export async function handleWorkspaceProviderOAuthCallback(
               },
             }
           : {}),
-      });
+      };
+      let tokens: Record<string, unknown>;
+      try {
+        tokens = await exchangeWorkspaceProviderOAuthCode(exchangeInput);
+      } catch (error) {
+        if (!isGoogleWorkspaceOAuthProvider(providerId)) throw error;
+        return oauthFlowFailure(
+          event,
+          502,
+          `${provider.label} could not complete the OAuth token exchange. Start the connection again.`,
+        );
+      }
       const personalGrant =
         isPersonalProviderOAuth(providerId) &&
         resolvePersonalGrant(provider, flow, tokens);
@@ -898,7 +921,7 @@ export async function handleWorkspaceProviderOAuthCallback(
             tokenScopes(
               tokens,
               mergeWorkspaceOAuthValues(
-                flow.requestedScopes ?? provider.oauth.scopes,
+                flow.requestedScopes ?? defaultAuthorizationScopes(provider),
                 flow.optionalScopes ?? [],
               ),
             ),
@@ -2176,9 +2199,11 @@ function isPersonalProviderOAuth(
 }
 
 function defaultAuthorizationScopes(provider: WorkspaceConnectionProvider) {
-  return provider.id === "slack"
-    ? SLACK_PUBLIC_HISTORY_OAUTH_SCOPES
-    : (provider.oauth?.scopes ?? []);
+  if (provider.id === "slack") return SLACK_PUBLIC_HISTORY_OAUTH_SCOPES;
+  const scopes = provider.oauth?.scopes ?? [];
+  return provider.id === "bigquery"
+    ? (provider.oauth?.requiredScopes ?? scopes)
+    : scopes;
 }
 
 function resolvePersonalGrant(
@@ -2246,7 +2271,8 @@ function resolveGoogleGrant(
   flow: WorkspaceProviderOAuthFlow,
   provider: ReturnType<typeof requiredProvider>,
 ) {
-  const requested = flow.requestedScopes ?? provider.oauth.scopes;
+  const requested =
+    flow.requestedScopes ?? defaultAuthorizationScopes(provider);
   const optional = flow.optionalScopes ?? [];
   if (tokens.scope !== undefined && typeof tokens.scope !== "string") {
     throw new Error("Google returned an invalid OAuth scope.");
@@ -2460,7 +2486,7 @@ function flowCookieName(
   provider: GenericWorkspaceOAuthProvider,
   flowId: string,
 ): string {
-  return `an_workspace_oauth_${provider}_${flowId}`;
+  return workspaceOAuthFlowCookieName(provider, flowId);
 }
 
 function legacyFlowCookieName(provider: GenericWorkspaceOAuthProvider): string {

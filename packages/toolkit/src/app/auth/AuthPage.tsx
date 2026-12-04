@@ -3,6 +3,7 @@ import {
   getAnalyticsAnonymousId,
   getAnalyticsSessionId,
 } from "@agent-native/core/client/analytics";
+import { postAnalyticsBeacon } from "@agent-native/core/client/analytics-beacon";
 import { frameworkRoutePrefix } from "@agent-native/core/client/api-path";
 import {
   identityBootstrapCallbackHref,
@@ -338,13 +339,7 @@ function trackAuth(
           sessionId,
           timestamp,
         });
-        if (navigator.sendBeacon?.(endpoint, body)) continue;
-        void fetch(endpoint, {
-          method: "POST",
-          body,
-          keepalive: true,
-          headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        }).catch(() => undefined);
+        postAnalyticsBeacon(endpoint, body);
       }
     });
   } catch {

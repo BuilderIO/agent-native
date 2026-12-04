@@ -9,6 +9,8 @@ import {
   patchAuthoredInlineStyles,
 } from "@/components/design/edit-panel/interaction-state-helpers";
 import {
+  flipScale,
+  isFlipProperty,
   mergeRotationValue,
   parseRotationValue,
 } from "@/components/design/edit-panel/transform-helpers";
@@ -24,7 +26,6 @@ import {
   codeLayerNodeMatchesBridgeTarget,
   preferredCodeLayerSelector,
 } from "@/pages/design-editor/code-layer-state";
-import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import {
   applyRelativeDeltaToStyleValue,
   applyRelativeExpressionToStyleValue,
@@ -41,8 +42,6 @@ import {
 
 export interface CommitRelativeStyleDeltaToSelectedLayersArgs {
   activeCanvasSourceType?: "inline" | "localhost" | "fusion";
-  activeBreakpointUpperBoundPx: number | null;
-  activeBreakpointWidthStateRef: RefObject<number | undefined>;
   activeContent: string;
   activeFile: DesignFile;
   applyFileContentUpdate: (
@@ -85,7 +84,6 @@ export interface CommitRelativeStyleDeltaToSelectedLayersArgs {
   getProjectionContentForScreen?: (screenId: string) => string;
   lastLocalContentRef: RefObject<string | null>;
   latestActiveContentRef: RefObject<string | null>;
-  responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   selectedLayerTargetsRef: RefObject<SelectedLayerTarget[]>;
   reportLinkedEditUnavailable?: (
     reason: "scope" | "source" | "targets",
@@ -125,8 +123,6 @@ export function applyRelativeRotationToTransform(
 export function runCommitRelativeStyleDeltaToSelectedLayers(
   {
     activeCanvasSourceType,
-    activeBreakpointUpperBoundPx,
-    activeBreakpointWidthStateRef,
     activeContent,
     activeFile,
     applyFileContentUpdate,
@@ -138,7 +134,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     getProjectionContentForScreen,
     lastLocalContentRef,
     latestActiveContentRef,
-    responsiveEditScopeRef,
     selectedLayerTargetsRef,
     reportLinkedEditUnavailable,
     setSelectedElement,
@@ -185,6 +180,13 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
           : (target.elementInfo.computedStyles[
               property as keyof typeof target.elementInfo.computedStyles
             ] as string | undefined);
+      if (isFlipProperty(property)) {
+        styles.scale = flipScale(
+          target.elementInfo.computedStyles.scale,
+          property,
+        );
+        continue;
+      }
       const nextValue =
         property === "rotation"
           ? applyRelativeRotationToTransform(currentValue, operation)
@@ -252,14 +254,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     });
   });
   if (includesLinkedTarget) {
-    const lowerBoundPx =
-      responsiveEditScopeRef.current === "only"
-        ? (activeBreakpointWidthStateRef.current ?? null)
-        : null;
-    if (activeBreakpointUpperBoundPx !== null || lowerBoundPx !== null) {
-      reportLinkedEditUnavailable?.("scope");
-      return true;
-    }
     if (
       !targetsResolved ||
       styleTargets.length !== targets.length ||
@@ -328,7 +322,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     });
     return true;
   }
-  if (targets.length <= 1) return false;
+  if (targets.length <= 1 && !properties.some(isFlipProperty)) return false;
 
   const targetsByFile = new Map<string, SelectedLayerTarget[]>();
   targets.forEach((target) => {
@@ -377,11 +371,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
           property: writeProperty,
           value,
           source,
-          upperBoundPx: activeBreakpointUpperBoundPx,
-          lowerBoundPx:
-            responsiveEditScopeRef.current === "only"
-              ? activeBreakpointWidthStateRef.current
-              : null,
         });
         if (patch.result.status !== "applied") return;
         targetNextContent = patch.content;

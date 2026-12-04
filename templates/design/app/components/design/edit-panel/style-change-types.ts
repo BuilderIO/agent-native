@@ -15,8 +15,6 @@ export interface CapturedStyleTarget {
   fileId: string;
   layerId: string;
   elementInfo: ElementInfo;
-  upperBoundPx: number | null;
-  lowerBoundPx: number | null;
 }
 
 export interface CapturedSelectionColorScopeIdentity {

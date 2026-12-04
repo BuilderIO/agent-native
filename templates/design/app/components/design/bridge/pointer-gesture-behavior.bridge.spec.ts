@@ -204,6 +204,77 @@ describe("pointer gesture behavior", () => {
     }
   });
 
+  it.each([
+    {
+      behavior: "the axis lock",
+      modifier: "Shift",
+      dx: 73,
+      left: "176px",
+      top: "481px",
+    },
+    {
+      behavior: "the alignment guide",
+      modifier: null,
+      dx: 47,
+      left: "149px",
+      top: "480px",
+    },
+    {
+      behavior: "the grid bypass modifier",
+      modifier: "ControlOrMeta",
+      dx: 47,
+      left: "147px",
+      top: "483px",
+    },
+  ])(
+    "honors $behavior when dragging on a 16px grid",
+    async ({ modifier, dx, left, top }) => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage({
+          viewport: { width: 800, height: 650 },
+        });
+        await page.setContent(`<!doctype html><html><body style="margin:0">
+        <div id="target" data-agent-native-node-id="target" style="position:absolute;left:100px;top:481px;width:120px;height:80px;background:#334155"></div>
+        <div data-agent-native-node-id="guide" style="position:absolute;left:149px;top:380px;width:120px;height:80px;background:#475569"></div>
+      </body></html>`);
+        await page.addScriptTag({ content: hydratedBridge() });
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) => {
+              const handled = (event: MessageEvent) => {
+                if (event.data?.type !== "set-layout-grid-step") return;
+                window.removeEventListener("message", handled);
+                resolve();
+              };
+              window.addEventListener("message", handled);
+              window.postMessage(
+                { type: "set-layout-grid-step", step: 16 },
+                "*",
+              );
+            }),
+        );
+        await page.mouse.click(160, 521);
+        await page.waitForSelector(
+          '[data-agent-native-edit-overlay="selection"]',
+        );
+        await page.mouse.down();
+        if (modifier) await page.keyboard.down(modifier);
+        await page.mouse.move(160 + dx, 523, { steps: 16 });
+        await page.mouse.up();
+        if (modifier) await page.keyboard.up(modifier);
+
+        const position = await page.locator("#target").evaluate((element) => ({
+          left: element.style.left,
+          top: element.style.top,
+        }));
+        expect(position).toEqual({ left, top });
+      } finally {
+        await browser.close();
+      }
+    },
+  );
+
   it("omits portable snapshots during resize previews and cancel, and keeps them on commit", async () => {
     const browser = await chromium.launch({ headless: true });
     try {
@@ -287,6 +358,92 @@ describe("pointer gesture behavior", () => {
       expect(
         commit.payload?.portableStyleSnapshot?.nodes?.length,
       ).toBeGreaterThan(0);
+    } finally {
+      await browser.close();
+    }
+  }, 60_000);
+
+  it("keeps the opposite edge of a rotated layer fixed during resize", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 700, height: 500 },
+      });
+      await page.setContent(`<!doctype html><html><body style="margin:0">
+        <div id="target" data-agent-native-node-id="target" style="position:absolute;left:190px;top:170px;width:120px;height:80px;transform:rotate(90deg);transform-origin:25% 75%;background:#334155"></div>
+      </body></html>`);
+      await page.addScriptTag({ content: hydratedBridge() });
+      await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+
+      const layer = page.locator("#target");
+      const before = await layer.boundingBox();
+      if (!before) throw new Error("Missing rotated layer bounds");
+      await page.mouse.click(
+        before.x + before.width / 2,
+        before.y + before.height / 2,
+      );
+      const edge = page.locator('[data-agent-native-edge-handle="e"]');
+      await edge.waitFor({ state: "visible" });
+      const handle = await edge.boundingBox();
+      if (!handle) throw new Error("Missing east resize handle bounds");
+      const x = handle.x + handle.width / 2;
+      const y = handle.y + handle.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + 40, { steps: 4 });
+      await page.mouse.up();
+
+      expect(await layer.boundingBox()).toEqual({
+        x: before.x,
+        y: before.y,
+        width: before.width,
+        height: before.height + 40,
+      });
+    } finally {
+      await browser.close();
+    }
+  }, 60_000);
+
+  it("leaves normal-flow layers and their children unchanged when a group handle is clicked", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 700, height: 450 },
+      });
+      await page.setContent(`<!doctype html><html><body style="margin:0;position:relative">
+        <div style="padding:80px 0 0 90px">
+          <div id="first" data-agent-native-node-id="first" style="width:100px;height:70px;background:#334155">
+            <span id="child" style="position:absolute;top:80px;right:100px;width:24px;height:24px;background:#0369a1"></span>
+          </div>
+          <div id="second" data-agent-native-node-id="second" style="width:100px;height:70px;background:#475569"></div>
+        </div>
+      </body></html>`);
+      await page.addScriptTag({ content: hydratedBridge() });
+      await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+      await page.mouse.click(140, 115);
+      await page.waitForSelector(
+        '[data-agent-native-edit-overlay="selection"]',
+      );
+      await page.evaluate(() => {
+        window.postMessage(
+          { type: "select-elements", selectorGroups: [["#second"]] },
+          "*",
+        );
+      });
+      const corner = page.locator(
+        '[data-agent-native-multi-selection-bounds] [data-corner="se"]',
+      );
+      await corner.waitFor({ state: "visible" });
+      const child = page.locator("#child");
+      const before = await child.boundingBox();
+      await corner.click();
+
+      expect(await child.boundingBox()).toEqual(before);
+      expect(
+        await page.locator("#first").evaluate((element) => {
+          return getComputedStyle(element).position;
+        }),
+      ).toBe("static");
     } finally {
       await browser.close();
     }

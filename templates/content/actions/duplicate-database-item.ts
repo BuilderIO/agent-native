@@ -6,6 +6,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
+import {
   documentCreationAttribution,
   requireDocumentRequestActor,
 } from "../server/lib/document-attribution.js";
@@ -36,6 +40,7 @@ export default defineAction({
     documentId: z.string().optional().describe("Collection row document ID"),
     title: z.string().optional().describe("Optional title for the duplicate"),
   }),
+  mcpTool: "search",
   run: async ({ itemId, documentId, title }, ctx) => {
     if (!itemId && !documentId) {
       throw new Error("Either itemId or documentId is required.");
@@ -240,6 +245,7 @@ export default defineAction({
         position: nextPosition,
         isFavorite: 0,
         hideFromSearch: lockedRow.document.hideFromSearch,
+        fullWidth: lockedRow.document.fullWidth,
         visibility: lockedRow.document.visibility,
         ...documentCreationAttribution(actor),
         createdAt: now,
@@ -310,6 +316,16 @@ export default defineAction({
 
       await ensureDocumentFilesMembership(tx, nextDocumentId, now);
     });
+    await announceContentRecordsCreated(
+      [
+        {
+          database: row.database,
+          itemId: nextItemId,
+          documentId: nextDocumentId,
+        },
+      ],
+      contentRecordOrigin(ctx, "duplicate"),
+    );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
 
