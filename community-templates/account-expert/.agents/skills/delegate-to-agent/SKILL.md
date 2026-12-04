@@ -45,6 +45,20 @@ Reserve `background: true` with `openSidebar: false` for work the product
 intentionally runs silently, such as a system-initiated task. A button that
 asks the user to do AI work should open the sidebar.
 
+## Embedded in a host chat
+
+When the app runs inside a host chat (the Agent-Native desktop pane, or Claude
+or Codex as an MCP App), it has no chat of its own. `useHostChat()` reports the
+host; the shared sidebar, toggle button, and chat shortcuts render nothing; and
+`sendToAgentChat()` hands every prompt to the host and submits it. A host that
+does not take it shows a visible error, never the in-app chat.
+
+- Send every prompt through `sendToAgentChat()`. An app-owned prompt bar,
+  inline chat, or chat route checks `useHostChat()` and sends there instead of
+  opening its own chat; never add a per-app host check beside it.
+- MCP Apps has no draft API, so `submit: false` shows an error there.
+- The host owns the model, so hide app model pickers in host mode.
+
 ## Keep the boundary clear
 
 - Use focused actions for provider reads, validation, deterministic
