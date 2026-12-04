@@ -123,6 +123,6 @@ describe("resolveDesktopAssetDownloadUrl", () => {
     const url = await resolveDesktopAssetDownloadUrl(
       "Agent-Native-0.2.682-arm64.dmg",
     );
-    expect(url).toBe(sampleRelease.assets[0].browser_download_url);
+    expect(url).toBe(sampleRelease.assets[0]?.browser_download_url);
   });
 });
