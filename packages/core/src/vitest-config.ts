@@ -1,5 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import type { ViteUserConfig } from "vitest/config";
 
+import { generateActionRegistryForProject } from "./vite/action-types-plugin.js";
 import { boundedTaskSourcePlugin } from "./vite/bounded-task-plugin.js";
 
 const DEFAULT_MAX_WORKERS = "25%";
@@ -43,9 +47,21 @@ export function resolveMaxWorkers(
 // --localstorage-file, and it shadows jsdom's so specs lose storage.
 const WEBSTORAGE_OFF = "--no-experimental-webstorage";
 
+export function actionRegistryPlugin() {
+  return {
+    name: "agent-native-test-action-registry",
+    configResolved(config: { root: string }) {
+      if (fs.existsSync(path.join(config.root, "actions"))) {
+        generateActionRegistryForProject(config.root);
+      }
+    },
+  };
+}
+
 const vitestBaseConfig: ViteUserConfig = {
-  // App tests import server modules that load `?bounded-task` sources.
-  plugins: [boundedTaskSourcePlugin()],
+  // App tests import server modules that load `?bounded-task` sources and the
+  // generated action registry.
+  plugins: [boundedTaskSourcePlugin(), actionRegistryPlugin()],
   test: {
     maxWorkers: resolveMaxWorkers(),
     clearMocks: false,
