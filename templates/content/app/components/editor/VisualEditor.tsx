@@ -5886,6 +5886,7 @@ export function VisualEditor({
       ydoc && editable && documentId ? requestSnapshotAdoption : undefined,
     onInitialSeedError,
     overlapPolicy: "prefer-live",
+    keepTrailingBlankLine: !suggesting,
     editable,
     isEditorFocused: isVisualEditorFocused,
     getMarkdown: getCollabMarkdown,
