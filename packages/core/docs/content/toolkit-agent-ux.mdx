@@ -105,6 +105,8 @@ the chat shortcuts render nothing, and `sendToAgentChat()` passes each prompt
 to `submitToHostChat()`, which posts it to the host and submits it. If the host
 does not take it, the app shows an error instead of opening its own chat. MCP
 Apps has no draft API, so `submit: false` is reported as an error there.
+`PromptComposer` hides its model picker and skips the AI connection check,
+since the host owns the model.
 
 ## What's next
 
