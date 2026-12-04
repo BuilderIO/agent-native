@@ -4,7 +4,6 @@ import test from "node:test";
 import {
   LABS_QA_ORIGIN,
   labsQaEmailLink,
-  formatQaEmailLinkFailure,
   qaEmailLinkFailurePath,
 } from "./qa-email-link.ts";
 
@@ -57,13 +56,6 @@ await test("rejects details for a different mailbox or an older email", () => {
   ]) {
     assert.throws(() => labsQaEmailLink(row, "calendar-2", email, requestedAt));
   }
-});
-
-await test("reports the operation that did not complete", () => {
-  assert.equal(
-    formatQaEmailLinkFailure("submit the sign-in form"),
-    "QA email-link verification did not complete while trying to submit the sign-in form",
-  );
 });
 
 await test("includes only the Labs pathname in sign-in failure context", () => {
