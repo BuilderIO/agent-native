@@ -902,6 +902,25 @@ export async function withRelationTargets(
     );
   }
 
+  const unresolvedDependencyIds = new Map<string, Set<string>>();
+  for (const properties of propertyLists) {
+    for (const property of properties) {
+      const targetId = property.definition.options.relation?.databaseId;
+      if (!targetId || !isDependencyProperty(property.definition)) continue;
+      const resolved = resolvedByTarget.get(targetId);
+      for (const id of normalizeRelationIds(property.value)) {
+        if (resolved?.has(id)) continue;
+        let ids = unresolvedDependencyIds.get(targetId);
+        if (!ids) unresolvedDependencyIds.set(targetId, (ids = new Set()));
+        ids.add(id);
+      }
+    }
+  }
+  const trashedByTarget = new Map<string, Set<string>>();
+  for (const [targetId, ids] of unresolvedDependencyIds) {
+    trashedByTarget.set(targetId, await trashedMembers(db, targetId, [...ids]));
+  }
+
   return propertyLists.map((properties) =>
     properties.map((property) => {
       if (property.definition.type !== "relation") return property;
@@ -912,6 +931,10 @@ export async function withRelationTargets(
         JSON.stringify([targetId, property.definition.id]),
       );
       const nearestAncestorId = parentId ? ancestors?.get(parentId) : undefined;
+      const trashed = targetId ? trashedByTarget.get(targetId) : undefined;
+      const linksInTrash = trashed
+        ? normalizeRelationIds(property.value).filter((id) => trashed.has(id))
+        : [];
       return {
         ...property,
         relationTargets: normalizeRelationIds(property.value).flatMap((id) => {
@@ -921,7 +944,14 @@ export async function withRelationTargets(
         ...(parentId && nearestAncestorId !== undefined
           ? { subItemParentInTrash: { parentId, nearestAncestorId } }
           : {}),
+        ...(linksInTrash.length > 0 && isDependencyProperty(property.definition)
+          ? { dependencyLinksInTrash: linksInTrash }
+          : {}),
       };
     }),
   );
+}
+
+function isDependencyProperty(definition: DocumentProperty["definition"]) {
+  return isBlockedByProperty(definition) || isBlockingProperty(definition);
 }

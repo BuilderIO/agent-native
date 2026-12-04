@@ -523,7 +523,8 @@ export function displayValue(
   }
 
   if (type === "relation") {
-    const ids = relationItems(value);
+    const inTrash = new Set(property.dependencyLinksInTrash ?? []);
+    const ids = relationItems(value).filter((id) => !inTrash.has(id));
     if (ids.length === 0) {
       return <span className="text-muted-foreground/70">{empty}</span>;
     }
@@ -3554,7 +3555,9 @@ function RelationValueEditor({
     !!needle &&
     (parentRelation || selected.length < MAX_RELATION_TARGETS) &&
     !rows.some((row) => row.title.trim().toLowerCase() === needle);
-  const visibleSelected = selected.filter((id) => {
+  const inTrash = new Set(property.dependencyLinksInTrash ?? []);
+  const shownSelected = selected.filter((id) => !inTrash.has(id));
+  const visibleSelected = shownSelected.filter((id) => {
     if (!needle) return true;
     const title = known.get(id)?.title ?? "";
     return title.toLowerCase().includes(needle);
@@ -3594,7 +3597,7 @@ function RelationValueEditor({
           <>
             <div className="px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground">
               {t("editor.properties.selectedCount", {
-                count: selected.length,
+                count: shownSelected.length,
               })}
             </div>
             <DndContext
@@ -3626,13 +3629,13 @@ function RelationValueEditor({
             </DndContext>
           </>
         ) : null}
-        {selected.length > 0 &&
+        {shownSelected.length > 0 &&
         !needle &&
         !search.isLoading &&
         unselectedRows.length === 0 ? null : (
           <>
             <div className="px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground">
-              {selected.length > 0 && !parentRelation
+              {shownSelected.length > 0 && !parentRelation
                 ? t("editor.properties.selectMore")
                 : t("editor.properties.selectAPage")}
             </div>

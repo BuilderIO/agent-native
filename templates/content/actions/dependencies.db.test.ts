@@ -620,6 +620,7 @@ describe("dependencies", () => {
     await asOwner(() => deleteDocument.run({ id: design } as never));
     const whileTrashed = await propertyOf(launch, blockingId);
     expect(whileTrashed.relationTargets ?? []).toEqual([]);
+    expect(whileTrashed.dependencyLinksInTrash).toEqual([design]);
 
     await setBlocking(launch, [budget]);
     expect(await blockedByOf(budget)).toEqual([launch]);
@@ -636,6 +637,26 @@ describe("dependencies", () => {
       "Design",
       "Budget",
     ]);
+    expect(restored.dependencyLinksInTrash).toBeUndefined();
+
+    await asOwner(() => deleteDocument.run({ id: launch } as never));
+    const blockerTrashed = await propertyOf(budget, blockedById);
+    expect(blockerTrashed.value).toEqual([launch]);
+    expect(blockerTrashed.dependencyLinksInTrash).toEqual([launch]);
+    const tableRead = await asOwner(() =>
+      getDatabase.run({ databaseId: tasks.id }),
+    );
+    if (!("items" in tableRead)) throw new Error("Expected collection rows");
+    expect(
+      tableRead.items
+        .find((item) => item.document.id === budget)
+        ?.properties.find((property) => property.definition.id === blockedById)
+        ?.dependencyLinksInTrash,
+    ).toEqual([launch]);
+    await asOwner(() => restoreDocument.run({ id: launch } as never));
+    expect(
+      (await propertyOf(budget, blockedById)).dependencyLinksInTrash,
+    ).toBeUndefined();
     await setBlocking(launch, [design]);
   });
 
