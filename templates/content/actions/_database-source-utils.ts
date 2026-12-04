@@ -2441,6 +2441,7 @@ export function builderBodyReadSourceValues(
     existing: rowValues,
     incomingFilledFromRow: true,
     builderValues,
+    builderRawEntry: entry.rawEntry,
   });
 }
 
@@ -2559,6 +2560,7 @@ async function processBuilderBodyHydrationJob(
     builderCmsBodyStillSavedOver(
       unpublishedChanges.changes,
       entryWithBody.sourceValues,
+      entryWithBody.rawEntry,
     );
   if (
     !isCodecMigration &&
@@ -7703,6 +7705,7 @@ export function sourceValuesForSeededSourceRow(args: {
       incoming: values,
       existing: existingSourceValues,
       builderValues: args.builderEntry.sourceValues,
+      builderRawEntry: args.builderEntry.rawEntry,
     });
   }
   if (existingSourceValues) return existingSourceValues;
