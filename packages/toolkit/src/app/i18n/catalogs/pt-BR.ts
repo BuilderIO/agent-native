@@ -3,6 +3,10 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "Somente administradores podem convidar outras pessoas. Peça ajuda ao seu administrador para convidá-las ou peça que ele também torne você administrador.",
+  "settingsOrg.onlyAdminsCanInvite":
+    "Somente administradores podem convidar membros",
+  "settingsOrg.invitationPolicyInvalid":
+    "A configuração de convites salva é inválida, então só administradores podem convidar. Escolha uma opção para repará-la.",
   "settingsApiKeys.approvedOrigins": "Origens aprovadas",
   "settingsApiKeys.originsHint":
     "Uma origem HTTPS exata por linha. Vazio bloqueia o encaminhamento. HTTP local é permitido.",
@@ -1342,6 +1346,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "Agentes Conectados",
   "mentions.sections.files": "Arquivos",
   "mentions.sections.other": "Outro",
+  "mentions.keyHintClose": "esc fechar",
+  "mentions.keyHintMove": "↑↓ mover",
+  "mentions.keyHintPick": "↵ marcar",
   "mentions.skills": "Habilidades",
   "mentions.typeToSearch": "Digite para pesquisar...",
   "pastedText.characters": "{{formattedCount}} caracteres",

@@ -1,6 +1,14 @@
 import { createHash } from "node:crypto";
 
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  beforeAll,
+  beforeEach,
+  afterEach,
+  vi,
+} from "vitest";
 
 vi.mock("../../server/builder-oauth.js", () => ({
   BUILDER_OAUTH_SCOPE: "builder:ai:invoke",
@@ -96,6 +104,12 @@ function mockOpenAiEndpointCredentials(options: {
 }
 
 describe("AgentEngine registry", () => {
+  beforeAll(async () => {
+    await import("./registry.js");
+    const { ensureTable } = await import("../../settings/store.js");
+    await ensureTable();
+  });
+
   beforeEach(async () => {
     vi.resetModules();
     const builderOAuth = await import("../../server/builder-oauth.js");

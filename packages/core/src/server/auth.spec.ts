@@ -1272,6 +1272,7 @@ describe("server/auth", () => {
       ).resolves.toEqual({
         token: "magic-session-token",
         email: "owner@example.com",
+        expiresAt: expect.any(Number),
       });
       expect(mockExecute).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -7887,15 +7888,20 @@ describe("server/auth", () => {
           poll(event()),
           poll(event()),
         ]);
-        const expected =
+        const numericExpiry = expect.any(Number);
+        const expectedCompletion =
           completion === "token"
-            ? { token: "qa-test-session", email: "qa-test@example.test" }
+            ? {
+                token: "qa-test-session",
+                email: "qa-test@example.test",
+                expiresAt: numericExpiry,
+              }
             : {
                 error: "QA test denied",
                 message: "QA test denied",
                 code: "qa_test_denied",
               };
-        expect([first, second]).toContainEqual(expected);
+        expect([first, second]).toContainEqual(expectedCompletion);
         expect([first, second]).toContainEqual({
           pending: true,
           flow: flowId.slice(-10),
@@ -7953,7 +7959,8 @@ describe("server/auth", () => {
 
       const { autoMountAuth, SESSION_HINT_COOKIE } = await import("./auth.js");
       const app = createMockApp();
-      await autoMountAuth(app);
+      const sessionMaxAge = 7 * 24 * 60 * 60;
+      await autoMountAuth(app, { maxAge: sessionMaxAge });
 
       const exchangeHandler = app.use.mock.calls.find(
         (call: any[]) => call[0] === "/_agent-native/auth/desktop-exchange",
@@ -7976,12 +7983,18 @@ describe("server/auth", () => {
         query: { flow_id: "flow-1" },
         headers: { "x-agent-native-desktop-verifier": verifier },
       });
-      const result = await exchangeHandler(event);
-
-      expect(result).toEqual({
-        token: "session-token-abc",
-        email: "user@gmail.com",
-      });
+      const now = Date.UTC(2026, 0, 15, 12);
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(now);
+      try {
+        await expect(exchangeHandler(event)).resolves.toEqual({
+          token: "session-token-abc",
+          email: "user@gmail.com",
+          expiresAt: now + sessionMaxAge * 1000,
+        });
+      } finally {
+        vi.useRealTimers();
+      }
       expect(event.res.headers.get("set-cookie")).toContain(
         "session-token-abc",
       );
@@ -8094,6 +8107,7 @@ describe("server/auth", () => {
       ).resolves.toEqual({
         token: "session-token-persisted",
         email: "user@gmail.com",
+        expiresAt: expect.any(Number),
       });
       await expect(
         exchangeHandler(
@@ -8175,16 +8189,16 @@ describe("server/auth", () => {
         exchangeHandler(makeEvent()),
       ]);
       expect(results).toHaveLength(2);
-      expect(
-        results.filter(
-          (result: unknown) =>
-            JSON.stringify(result) ===
-            JSON.stringify({
-              token: "session-token-concurrent",
-              email: "user@gmail.com",
-            }),
-        ),
-      ).toHaveLength(1);
+      const tokenResults = results.filter(
+        (result: unknown) =>
+          typeof result === "object" && result !== null && "token" in result,
+      );
+      expect(tokenResults).toHaveLength(1);
+      expect(tokenResults[0]).toEqual({
+        token: "session-token-concurrent",
+        email: "user@gmail.com",
+        expiresAt: expect.any(Number),
+      });
       expect(
         results.filter(
           (result: unknown) =>

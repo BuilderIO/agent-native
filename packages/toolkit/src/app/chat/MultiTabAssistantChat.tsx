@@ -103,7 +103,10 @@ import {
   type AssistantChatSnapshotSaveSource,
   type AssistantChatSendOptions,
 } from "./chat/surface-types.js";
-import { fallbackChatTitle } from "./fallback-chat-title.js";
+import {
+  chatTitleSourceText,
+  fallbackChatTitle,
+} from "./fallback-chat-title.js";
 import {
   OwnershipChatHistoryRail,
   ownDraftRows,
@@ -3715,8 +3718,9 @@ export function MultiTabAssistantChat({
       message: string,
       selection: { engine?: string; model?: string },
     ) => {
-      void generateTitle(threadId, message, selection).then((title) => {
-        const resolvedTitle = title ?? fallbackChatTitle(message);
+      const titleText = chatTitleSourceText(message);
+      void generateTitle(threadId, titleText, selection).then((title) => {
+        const resolvedTitle = title ?? fallbackChatTitle(titleText);
         if (!resolvedTitle) return;
         void saveThreadDataForTab(threadId, {
           threadData: "",

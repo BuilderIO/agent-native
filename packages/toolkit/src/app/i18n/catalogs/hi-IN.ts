@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "केवल व्यवस्थापक ही दूसरों को आमंत्रित कर सकते हैं। दूसरों को आमंत्रित करने में अपने व्यवस्थापक से मदद माँगें या उनसे आपको भी व्यवस्थापक बनाने के लिए कहें।",
+  "settingsOrg.onlyAdminsCanInvite": "केवल एडमिन सदस्यों को आमंत्रित कर सकते हैं",
+  "settingsOrg.invitationPolicyInvalid":
+    "सहेजी गई आमंत्रण सेटिंग अमान्य है, इसलिए केवल एडमिन आमंत्रित कर सकते हैं। इसे ठीक करने के लिए कोई सेटिंग चुनें।",
   "settingsApiKeys.approvedOrigins": "स्वीकृत मूल",
   "settingsApiKeys.originsHint":
     "प्रति पंक्ति एक सटीक HTTPS मूल। खाली रहने पर भेजना रुकता है। स्थानीय HTTP की अनुमति है।",
@@ -619,6 +622,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "कनेक्ट किए गए एजेंट",
   "mentions.sections.files": "फ़ाइलें",
   "mentions.sections.other": "अन्य",
+  "mentions.keyHintClose": "esc बंद करें",
+  "mentions.keyHintMove": "↑↓ चुनें",
+  "mentions.keyHintPick": "↵ टैग करें",
   "mentions.skills": "स्किल",
   "mentions.typeToSearch": "खोजने के लिए टाइप करें...",
   "pastedText.characters": "{{formattedCount}} अक्षर",

@@ -11,6 +11,7 @@ import {
   IconStack2,
   IconUser,
 } from "@tabler/icons-react";
+import { createContext, useContext, type ReactNode } from "react";
 
 import { useComposerRuntimeAdapters } from "./runtime-adapters.js";
 import type { MentionItemMedia as MentionItemMediaValue } from "./types.js";
@@ -24,6 +25,24 @@ const TEXT_SIZE = {
   lg: "size-5 text-xs font-medium",
 } as const;
 const IMAGE_SIZE = { sm: "size-2", md: "size-3", lg: "size-5" } as const;
+
+/**
+ * Draws a mention's media in place of the built-in icon. Return undefined to
+ * keep the built-in one, for example for a mention kind the host does not own.
+ */
+export type MentionMediaRenderer = (input: {
+  icon?: string | undefined;
+  media?: MentionItemMediaValue | null | undefined;
+  size: "sm" | "md" | "lg";
+}) => ReactNode | undefined;
+
+const MentionMediaRendererContext = createContext<MentionMediaRenderer | null>(
+  null,
+);
+
+/** Lets a host draw mention media (popover rows, inline chips, sent messages). */
+export const MentionMediaRendererProvider =
+  MentionMediaRendererContext.Provider;
 
 export interface MentionItemMediaProps {
   icon?: string;
@@ -76,6 +95,9 @@ export function MentionItemMedia({
   fallbackIcon = "file",
 }: MentionItemMediaProps) {
   const { resolvePath = (path) => path } = useComposerRuntimeAdapters();
+  const renderHostMedia = useContext(MentionMediaRendererContext);
+  const hostMedia = renderHostMedia?.({ icon, media, size });
+  if (hostMedia !== undefined) return <>{hostMedia}</>;
   if (media?.type === "none") return null;
   const backgroundColor =
     typeof media?.backgroundColor === "string"

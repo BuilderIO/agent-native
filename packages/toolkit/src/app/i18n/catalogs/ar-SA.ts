@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "يمكن للمشرفين فقط دعوة الآخرين. اطلب المساعدة من مشرفك لدعوة الآخرين، أو اطلب منه أن يجعلك مشرفًا أيضًا.",
+  "settingsOrg.onlyAdminsCanInvite": "يمكن للمسؤولين فقط دعوة الأعضاء",
+  "settingsOrg.invitationPolicyInvalid":
+    "إعداد الدعوات المحفوظ غير صالح، لذلك لا يمكن إلا للمسؤولين الدعوة. اختر إعدادًا لإصلاحه.",
   "settingsApiKeys.approvedOrigins": "المصادر المعتمدة",
   "settingsApiKeys.originsHint":
     "مصدر HTTPS محدد واحد في كل سطر. يمنع الحقل الفارغ الإرسال. يُسمح بـ HTTP المحلي.",
@@ -621,6 +624,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "الوكلاء المتصلون",
   "mentions.sections.files": "الملفات",
   "mentions.sections.other": "أخرى",
+  "mentions.keyHintClose": "esc إغلاق",
+  "mentions.keyHintMove": "↑↓ تنقّل",
+  "mentions.keyHintPick": "↵ إشارة",
   "mentions.skills": "المهارات",
   "mentions.typeToSearch": "اكتب للبحث...",
   "pastedText.characters": "{{formattedCount}} حرفًا",

@@ -925,22 +925,22 @@ describe("createAgentNativeAgentKitTransport", () => {
     resetAgentEngineReadinessForTests();
   });
 
-  it("starts the send deadline before resolving async auth headers and recovers", async () => {
+  it("starts the send deadline before resolving async auth headers and recovers", async ({
+    onTestFinished,
+  }) => {
     vi.useFakeTimers();
     resetAgentEngineReadinessForTests();
-    let resolveHeaders!: (value: HeadersInit) => void;
-    const pendingHeaders = new Promise<HeadersInit>((resolve) => {
-      resolveHeaders = resolve;
+    onTestFinished(() => {
+      vi.useRealTimers();
+      resetAgentEngineReadinessForTests();
     });
-    const headers = vi.fn(() => pendingHeaders);
-    let resolveFetchStarted!: () => void;
-    const fetchStarted = new Promise<void>((resolve) => {
-      resolveFetchStarted = resolve;
-    });
-    const fetcher = vi.fn(async () => {
-      resolveFetchStarted();
-      return json({ configured: true, chatEligible: true });
-    });
+    const headers = vi
+      .fn<() => Promise<HeadersInit>>()
+      .mockImplementationOnce(() => new Promise(() => {}))
+      .mockResolvedValue({ Authorization: "Bearer test" });
+    const fetcher = vi.fn(async () =>
+      json({ configured: true, chatEligible: true }),
+    );
     const transport = createAgentNativeAgentKitTransportImplementation({
       apiUrl: "https://headers.example.test/_agent-native/agent-chat",
       engine: "openai",
@@ -948,32 +948,27 @@ describe("createAgentNativeAgentKitTransport", () => {
       headers,
     });
 
-    try {
-      const firstCheck = transport.assertAiSetupReady?.({
-        threadId: "thread-header-timeout",
-      });
-      const timedOutCheck = expect(firstCheck).rejects.toMatchObject({
+    const settled = vi.fn();
+    void transport
+      .assertAiSetupReady?.({ threadId: "thread-header-timeout" })
+      .then(settled, settled);
+    await vi.advanceTimersByTimeAsync(14_999);
+    expect(settled).not.toHaveBeenCalled();
+    expect(headers).toHaveBeenCalledOnce();
+    expect(fetcher).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(1);
+    expect(settled).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
         name: AgentChatAiSetupRequiredError.name,
         state: "unavailable",
-      });
-      await vi.advanceTimersByTimeAsync(10_000);
-      await timedOutCheck;
-      expect(headers).toHaveBeenCalledOnce();
-      expect(fetcher).not.toHaveBeenCalled();
-
-      resolveHeaders({ Authorization: "Bearer test" });
-      await fetchStarted;
-      await expect(
-        transport.assertAiSetupReady?.({
-          threadId: "thread-header-timeout",
-        }),
-      ).resolves.toBeUndefined();
-      expect(headers).toHaveBeenCalledOnce();
-      expect(fetcher).toHaveBeenCalledOnce();
-    } finally {
-      resetAgentEngineReadinessForTests();
-      vi.useRealTimers();
-    }
+      }),
+    );
+    await expect(
+      transport.assertAiSetupReady?.({ threadId: "thread-header-timeout" }),
+    ).resolves.toBeUndefined();
+    expect(headers).toHaveBeenCalledTimes(2);
+    expect(fetcher).toHaveBeenCalledOnce();
   });
 
   it("creates a missing thread when its first snapshot races the user-message save", async () => {
