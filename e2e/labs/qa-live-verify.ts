@@ -9,7 +9,11 @@ import {
   type QaBuildWitness,
 } from "./qa-build-evidence.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
-import { LABS_QA_ORIGIN, labsQaEmailLink } from "./qa-email-link.ts";
+import {
+  formatQaEmailLinkFailure,
+  LABS_QA_ORIGIN,
+  labsQaEmailLink,
+} from "./qa-email-link.ts";
 import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
@@ -326,20 +330,25 @@ function qaSlotEmail(qaSlot = slot): string {
 
 async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
   const email = qaSlotEmail(qaSlot);
-  let stage = "open the sign-in form";
+  let stage = "navigate to the sign-in page";
   try {
     await page.goto(`${appBase}/sign-in`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
+    stage = "verify the sign-in page origin";
     if (new URL(page.url()).origin !== origin)
       throw new Error("unexpected sign-in origin");
+    stage = "wait for the sign-in form";
     await page
       .locator("#magic-link-form")
       .waitFor({ state: "visible", timeout: 30_000 });
+    stage = "fill the sign-in email";
     await page.locator("#m-email").fill(email);
     const requestedAt = Date.now();
+    stage = "submit the sign-in form";
     await page.locator("#magic-link-submit").click();
+    stage = "wait for the magic-link confirmation";
     await page
       .locator("#magic-link-success")
       .waitFor({ state: "visible", timeout: 30_000 });
@@ -350,14 +359,17 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
       usedMessages,
     );
     usedMessages.add(message.id);
+    stage = "validate the QA email link";
     const link = labsQaEmailLink(message, target.app, email, requestedAt);
-    stage = "redeem the QA email link";
+    stage = "open the QA email link";
     const response = await page.goto(link.href, {
       waitUntil: "domcontentloaded",
       timeout: 30_000,
     });
+    stage = "verify the QA email-link landing";
     if (!response?.ok() || new URL(page.url()).origin !== origin)
       throw new Error("QA email-link landing refused");
+    stage = "complete sign-in from the email link";
     await page.locator('form button[type="submit"]').click();
     await page.waitForURL(
       (url) =>
@@ -368,8 +380,8 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     );
     stage = "verify the QA browser identity";
     await assertQaIdentity(page, email);
-  } catch {
-    throw new Error("QA email-link verification could not " + stage);
+  } catch (error) {
+    throw new Error(formatQaEmailLinkFailure(stage, error));
   }
 }
 

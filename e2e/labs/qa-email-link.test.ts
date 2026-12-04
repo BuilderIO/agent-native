@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { LABS_QA_ORIGIN, labsQaEmailLink } from "./qa-email-link.ts";
+import {
+  LABS_QA_ORIGIN,
+  labsQaEmailLink,
+  formatQaEmailLinkFailure,
+} from "./qa-email-link.ts";
 
 const landing = "/_agent-native/auth/email-link/landing";
 const query = "?kind=magic-link&token=fixture";
@@ -52,4 +56,25 @@ await test("rejects details for a different mailbox or an older email", () => {
   ]) {
     assert.throws(() => labsQaEmailLink(row, "calendar-2", email, requestedAt));
   }
+});
+
+await test("reports the failed email-link operation without exposing its error message", () => {
+  const timeout = new Error("request included private sign-in details");
+  timeout.name = "TimeoutError";
+
+  assert.equal(
+    formatQaEmailLinkFailure("submit the sign-in form", timeout),
+    "QA email-link verification timed out while trying to submit the sign-in form",
+  );
+  assert.equal(
+    formatQaEmailLinkFailure(
+      "wait for the sign-in form",
+      new Error("request included private sign-in details"),
+    ),
+    "QA email-link verification failed while trying to wait for the sign-in form",
+  );
+  assert.doesNotMatch(
+    formatQaEmailLinkFailure("submit the sign-in form", timeout),
+    /private sign-in details/,
+  );
 });
