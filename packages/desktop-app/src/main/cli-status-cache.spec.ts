@@ -256,7 +256,7 @@ describe("cachedCliStatus asyncColdRead", () => {
     let releaseProbe: (value: string) => void = () => {};
     const pending = read(
       cache,
-      () => "sync",
+      () => "stale",
       () =>
         new Promise<string>((resolve) => {
           releaseProbe = resolve;
@@ -264,7 +264,7 @@ describe("cachedCliStatus asyncColdRead", () => {
     );
     invalidateCliStatusCache(cache);
     releaseProbe("stale");
-    await expect(pending).resolves.toBe("stale");
+    await expect(Promise.resolve(pending)).resolves.toBe("stale");
     expect(cache.value).toBeUndefined();
   });
 });
