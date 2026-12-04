@@ -2113,14 +2113,10 @@ describe("AgentChat lifecycle", () => {
       tree.container.querySelectorAll(".agentkit-activities"),
     ).toHaveLength(1);
     expect(tree.container.querySelectorAll("article")).toHaveLength(0);
-    expect(work.querySelectorAll("[data-thought]")).toHaveLength(2);
-    expect(work.querySelector("[data-thought]")?.textContent).toContain(
-      "First thought",
-    );
-    expect(
-      work.querySelector('[data-thought][data-thought$="assistant-2:0:0"]')
-        ?.textContent,
-    ).toContain("Second thought");
+    // The run called a tool, so its model reasoning stays out of the work.
+    expect(work.querySelectorAll("[data-thought]")).toHaveLength(0);
+    expect(tree.container.textContent).not.toContain("First thought");
+    expect(tree.container.textContent).not.toContain("Second thought");
     expect(work.querySelector("[data-protocol-reasoning]")?.textContent).toBe(
       "Checking assumptions",
     );
@@ -2239,19 +2235,19 @@ describe("AgentChat lifecycle", () => {
       answer.querySelector(".agentkit-message-content [data-thought]"),
     ).toBeNull();
     expect(settled.closest('[data-message-id="assistant-2"]')).toBe(answer);
-    expect(settled.querySelectorAll("[data-thought]")).toHaveLength(2);
+    expect(settled.querySelectorAll("[data-thought]")).toHaveLength(0);
     await act(async () =>
       settled
         .querySelector<HTMLElement>(".agentkit-disclosure-summary")!
         .click(),
     );
     expect(settled.dataset.open).toBe("true");
-    expect(settled.querySelectorAll("[data-thought]")).toHaveLength(2);
+    expect(settled.querySelectorAll("[data-thought]")).toHaveLength(0);
     expect(
       settled.querySelector("[data-protocol-reasoning]")?.textContent,
     ).toBe("Checking assumptions");
-    expect(settled.textContent).toContain("First thought");
-    expect(settled.textContent).toContain("Second thought");
+    expect(settled.textContent).not.toContain("First thought");
+    expect(settled.textContent).not.toContain("Second thought");
     expect(settled.textContent).not.toContain("Hidden thought");
     await act(async () =>
       settled

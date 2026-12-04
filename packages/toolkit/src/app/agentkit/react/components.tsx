@@ -2954,9 +2954,25 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
       latestEventOrder.set(event.toolCallId, eventOrder);
     }
   }
-  const foldedReasoning = foldedReasoningMessageId
-    ? messagesById.get(foldedReasoningMessageId)?.message
-    : undefined;
+  const run = runId ? thread.runs[runId] : undefined;
+  const hasTerminalRunEvent = runEvents.some(
+    (event) =>
+      event.runId === runId &&
+      (event.type === "run.completed" ||
+        event.type === "run.failed" ||
+        event.type === "run.cancelled"),
+  );
+  const runFinished = run
+    ? ["completed", "failed", "cancelled"].includes(run.status)
+    : hasTerminalRunEvent;
+  // A run that took action lists its calls, not the reasoning around them, and
+  // a live run shows none, since its first call would take it away again.
+  // Reasoning shows only on a finished run that only thought.
+  const showsReasoning = runFinished && usefulActivities.size === 0;
+  const foldedReasoning =
+    foldedReasoningMessageId && showsReasoning
+      ? messagesById.get(foldedReasoningMessageId)?.message
+      : undefined;
   const callIdOf = (event: AgentEvent): string | undefined => {
     if (
       event.type === "activity.started" ||
@@ -2982,6 +2998,7 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
     events: runEvents,
     callIdOf,
     reasoningOf: (event) => {
+      if (!showsReasoning) return undefined;
       const id =
         event.type === "reasoning.delta"
           ? event.messageId
@@ -3087,7 +3104,6 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
       : current;
   }, undefined);
   const running = items.some((item) => item.status === "running");
-  const run = runId ? thread.runs[runId] : undefined;
   const segmentStartedEvent = firstWorkEvents(runEvents).find(
     (event) =>
       runId === undefined ||
@@ -3116,13 +3132,6 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
     (Number.isFinite(startedAt) && Number.isFinite(completedAt)
       ? Math.max(0, completedAt - startedAt)
       : undefined);
-  const hasTerminalRunEvent = runEvents.some(
-    (event) =>
-      event.runId === runId &&
-      (event.type === "run.completed" ||
-        event.type === "run.failed" ||
-        event.type === "run.cancelled"),
-  );
   // A local run, such as voice chat's, never starts on the server, so it
   // stays queued while it works; its own events show it is working.
   const localRunWorking =
@@ -3209,9 +3218,6 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
     durableToolResults.length === 0 &&
     !activelyWorking
   ) {
-    const runFinished = run
-      ? ["completed", "failed", "cancelled"].includes(run.status)
-      : hasTerminalRunEvent;
     // Untimed or under a second, a bare "Worked" would read as instant.
     if (
       !summarizesTurn ||
@@ -3884,15 +3890,13 @@ function AgentWorkStepList({
   const [expanded, setExpanded] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
   const plain = steps.length === 1 && steps.every((step) => !step.title);
-  // Past the preview, the running step and any step with a failure stay in
-  // view after the Show more row.
-  const kept = (step: AgentWorkStep, index: number) =>
-    step.failedCount > 0 || (running && index === steps.length - 1);
+  // Past the preview, the running step stays in view after the Show more row.
+  const kept = (index: number) => running && index === steps.length - 1;
   const requestFocus = useRevealFocus(
     listRef,
     expanded,
     steps.findIndex(
-      (step, index) => index >= WORK_STEP_PREVIEW_COUNT && !kept(step, index),
+      (_step, index) => index >= WORK_STEP_PREVIEW_COUNT && !kept(index),
     ),
   );
   const head = expanded ? steps : steps.slice(0, WORK_STEP_PREVIEW_COUNT);
@@ -3900,7 +3904,7 @@ function AgentWorkStepList({
     ? []
     : steps
         .slice(WORK_STEP_PREVIEW_COUNT)
-        .filter((step, index) => kept(step, index + WORK_STEP_PREVIEW_COUNT));
+        .filter((_step, index) => kept(index + WORK_STEP_PREVIEW_COUNT));
   const hiddenCount = steps.length - head.length - tail.length;
   const renderStep = (step: AgentWorkStep) => (
     <AgentWorkStepItem
