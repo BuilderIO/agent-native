@@ -2,6 +2,20 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "العناصر الفرعية",
+  subItemsParentColumnName: "العنصر الأصل",
+  addSubItem: "إضافة عنصر فرعي",
+  newSubItemTitle: "عنوان العنصر الفرعي الجديد",
+  openSubItemsOf: "إظهار العناصر الفرعية لـ {{title}}",
+  closeSubItemsOf: "إخفاء العناصر الفرعية لـ {{title}}",
+  subItemsContextRow: "معروض لأن أحد عناصره الفرعية مطابق",
+  failedToAddSubItem: "تعذرت إضافة العنصر الفرعي",
+  subItemAddedAtTopLevel: "أُضيف الصف، لكن ليس كعنصر فرعي",
+  subItemLoop: "لا يمكن وضع صف تحت نفسه أو تحت أحد عناصره الفرعية.",
+  subItemOneParent: "يمكن أن يكون للصف عنصر أصل واحد فقط.",
+  failedToTurnOnSubItems: "تعذر تشغيل العناصر الفرعية",
+  searchForAParent: "البحث عن عنصر أصل",
+  removeParent: "إزالة العنصر الأصل",
   fitToWidth: "ملاءمة العرض",
   githubLinkTitle: "ربط مجلد GitHub",
   githubNewCollectionTitle: "مجموعة جديدة من مجلد GitHub",
@@ -713,6 +727,13 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "نسخ العمل المحلية",
+  workingCopyAdded: "أُضيفت {{time}}",
+  workingCopyUnavailable: "لم تعد نسخة العمل متاحة",
+  workingCopyMediaUnavailable:
+    "لا يمكن إضافة الصور والوسائط إلى صفحة نسخة العمل.",
+  workingCopyLocalMediaHidden: "لا تُعرض الوسائط المحلية في نسخة العمل.",
+  workingCopyBlockHidden: "لا تُعرض هذه الكتلة في نسخة العمل.",
   interruptedPicker:
     "لم يكتمل منتقي المجلدات في المرة السابقة، لذلك تم تعطيله في ملف تعريف المتصفح هذا. استخدم Agent-Native Desktop أو Chrome أو Edge أو متصفح Chromium آخر.",
   unsupportedElectron:
@@ -1615,6 +1636,7 @@ const reference = {
 const sidebarPinned = {
   recent: "الأخيرة",
   customizeSidebar: "تخصيص الشريط الجانبي",
+  sections: "أقسام الشريط الجانبي",
   noRecentVisits: "لا توجد زيارات حديثة",
   noPinnedItems: "لا توجد عناصر مثبتة",
   showMore: "عرض المزيد",
@@ -2024,6 +2046,9 @@ const overrides = {
     labRules: "القواعد",
     labRulesDescription:
       "اضبط عمودًا في المجموعة تلقائيًا عند إضافة صف أو تغيّر عمود آخر.",
+    labSubItems: "العناصر الفرعية",
+    labSubItemsDescription:
+      "يضع صفوف المجموعة تحت صف أصل في طريقتي عرض الجدول والقائمة، ويعرض العناصر الفرعية لكل صف في صفحته.",
     labSlashAdvancedCode: "كتل التعليمات البرمجية المتقدمة",
     labSlashAdvancedCodeDescription:
       "أضف كتل التعليمات البرمجية وعلامات تبويبها إلى قائمة الشرطة المائلة.",

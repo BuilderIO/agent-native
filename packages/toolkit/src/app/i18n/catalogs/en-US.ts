@@ -64,6 +64,24 @@ const messages = {
   "agent.failureReason.budget": "Ran out of time",
   "agent.failureReason.response": "No usable result",
   "agent.closed": "closed",
+  "approvals.noApprovals": "No approvals",
+  "approvals.noApprovalsDescription":
+    "Run actions without asking, in this app's chat and for agents you connect from outside. Locked actions still ask, and outside agents still go through the review page where an action requires it.",
+  "approvals.actionsTitle": "Actions that can ask",
+  "approvals.actionsDescription":
+    "Choose which actions ask before they run in this app's chat. Agents you connect from outside, like Claude Code, still ask unless No approvals is on.",
+  "approvals.ask": "Ask",
+  "approvals.dontAsk": "Don't ask",
+  "approvals.someCalls": "Asks for some calls",
+  "approvals.locked": "Locked",
+  "approvals.lockedReason":
+    "The app doesn't let you turn this off. It asks whenever this action needs approval.",
+  "approvals.coveredByNoApprovals": "Not asking while No approvals is on.",
+  "approvals.saveError": "Couldn't save this choice. Try again.",
+  "approvals.loadError": "Couldn't load the actions.",
+  "approvals.retry": "Retry",
+  "approvals.empty": "No action in this app asks for approval.",
+  "approvals.askLabel": "Ask before {{action}} runs",
   "approval.alwaysAllow": "Always allow",
   "approval.alwaysAllowHint": "Approve and always allow this exact command",
   "approval.alwaysAllowAction": "Always allow this action",
@@ -2865,6 +2883,7 @@ const messages = {
   "settingsShell.openNav": "Open settings menu",
   "settingsShell.page.apiKeys": "API keys",
   "settingsShell.page.appGeneral": "General",
+  "settingsShell.page.approvals": "Approvals",
   "settingsShell.page.apps": "Apps",
   "settingsShell.page.audit": "Audit log",
   "settingsShell.page.auth": "Authentication",
@@ -4133,7 +4152,6 @@ const messages = {
   "connectAgent.copiedToast":
     "Prompt copied — paste into Claude, ChatGPT, Codex, or your agent",
   "connectAgent.pillAriaLabel": "Copy prompt to connect this app to your agent",
-  "approvalsTab.noApprovals": "No approvals",
   "approvalsTab.askBeforeRowChanges": "Ask before agents change rows",
   "approvalsTab.askBeforeRowChangesDescription":
     "Agents ask you before they change rows in a collection.",

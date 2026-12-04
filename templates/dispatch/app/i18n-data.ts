@@ -1,9 +1,14 @@
 import { type LocaleCode } from "@agent-native/core/client/i18n";
 
 import { chatFirstPageTranslations } from "./chat-first-pages";
+import {
+  desktopDownloadEnglish,
+  desktopDownloadMessages,
+} from "./desktop-download-i18n";
 import zhTW from "./i18n/zh-TW";
 
 const enUS = {
+  desktopDownload: desktopDownloadEnglish,
   root: {
     builderWorkspaceNotice: "Builder team apps are in the Builder workspace.",
     openBuilderWorkspace: "Open Builder workspace",
@@ -1225,6 +1230,10 @@ function mergeMessages(
   locale: LocaleCode = "en-US",
 ): Messages {
   return {
+    desktopDownload: {
+      ...enUS.desktopDownload,
+      ...desktopDownloadMessages(locale),
+    },
     root: { ...enUS.root, ...overrides.root },
     routeTitles: { ...enUS.routeTitles, ...overrides.routeTitles },
     settings: { ...enUS.settings, ...overrides.settings },

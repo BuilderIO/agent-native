@@ -258,6 +258,13 @@ import {
   legacyContentFilesGrantId,
   persistentContentFilesGrantId,
 } from "./content-files/grant-ids";
+import {
+  contentFolderState,
+  resolveContentFolderPath,
+  sameContentFolderPath,
+  settleContentFilesGrants,
+  withoutTemporaryGrantsAt,
+} from "./content-files/grant-store";
 import { deriveContentFilesRepositoryIdentity } from "./content-files/local-identity";
 import { readCookieHeaderForUrl } from "./cookie-header.js";
 import { DesktopDesignPreviewManager } from "./design-preview-manager";
@@ -5808,7 +5815,7 @@ async function initializeDesktopComputerMcpBridge(): Promise<void> {
       const grant = attachTemporaryContentFilesWorkingCopy(folder, name);
       void sendDesktopShortcutActivation({
         app: "content",
-        path: `/local-files?workingCopyId=${encodeURIComponent(grant.id)}`,
+        path: `/working-copy#working-copy=${encodeURIComponent(grant.id)}`,
       });
       const { path: _path, ...safeFolder } = contentFilesFolderInfo(grant);
       return {
@@ -6438,6 +6445,15 @@ async function spawnCodeAgentApprovalRunner(
   const { command, args } = invocation;
 
   try {
+    await ensureDesktopComputerMcpBridge().catch((error) => {
+      console.warn(
+        "[computer-control] bridge unavailable for code-agent approval:",
+        error instanceof Error ? error.message : error,
+      );
+    });
+    const mcpEnvironment = await desktopCodeAgentMcpEnvironment(cwd, {
+      includeWorkspaceApps: true,
+    });
     const computerEnv = desktopComputerChildEnv(
       runId,
       normalizedPermissionMode,
@@ -6453,6 +6469,7 @@ async function spawnCodeAgentApprovalRunner(
           AGENT_NATIVE_CODE_AGENT_PERMISSION_MODE: normalizedPermissionMode,
         },
         invocation.env,
+        mcpEnvironment.env,
         computerEnv,
         managedBuilder.env,
       ),
@@ -9542,7 +9559,7 @@ function watchContentFilesGrant(grant: ContentFilesGrant): void {
         grant.id,
         setTimeout(() => {
           contentFilesChangeTimers.delete(grant.id);
-          const missing = !resolveUsableContentFolder(grant.path);
+          const missing = contentFolderStateAt(grant.path) === "gone";
           if (missing && grant.kind === "temporary") {
             stopContentFilesWatcher(grant.id);
             clearContentFilesGrant(grant.id);
@@ -9553,7 +9570,7 @@ function watchContentFilesGrant(grant: ContentFilesGrant): void {
     });
     const wasUnavailable = contentFilesWatcherUnavailable.delete(grant.id);
     watcher.on("error", () => {
-      const missing = !resolveUsableContentFolder(grant.path);
+      const missing = contentFolderStateAt(grant.path) === "gone";
       stopContentFilesWatcher(grant.id);
       if (grant.kind === "temporary" && missing) {
         clearContentFilesGrant(grant.id);
@@ -9569,7 +9586,7 @@ function watchContentFilesGrant(grant: ContentFilesGrant): void {
     contentFilesWatchers.set(grant.id, watcher);
     if (wasUnavailable) emitContentFilesChange(grant.id, false, "attached");
   } catch {
-    const missing = !resolveUsableContentFolder(grant.path);
+    const missing = contentFolderStateAt(grant.path) === "gone";
     if (grant.kind === "temporary" && missing) {
       emitContentFilesChange(grant.id, true);
       return;
@@ -9624,15 +9641,15 @@ function contentFilesStorePath(): string {
 }
 
 function resolveUsableContentFolder(value: unknown): string | null {
-  const folder = resolveUsableDirectory(value);
-  if (!folder) return null;
-  try {
-    const stat = fs.lstatSync(folder);
-    if (stat.isSymbolicLink() || !stat.isDirectory()) return null;
-    return folder;
-  } catch {
-    return null;
-  }
+  return resolveContentFolderPath(
+    typeof value === "string" ? expandPathCandidate(value) : null,
+  );
+}
+
+function contentFolderStateAt(value: unknown) {
+  return contentFolderState(
+    typeof value === "string" ? expandPathCandidate(value) : null,
+  );
 }
 
 function contentFilesSourcePrefixBase(name: string): string {
@@ -9740,33 +9757,25 @@ function loadContentFilesStore(): ContentFilesStore {
     }
     const legacyGrant = normalizeContentFilesGrant(raw.grant, grants);
     if (legacyGrant) grants[legacyGrant.id] = legacyGrant;
-    let removedTemporaryGrant = false;
-    for (const [id, grant] of Object.entries(grants)) {
-      if (
-        grant.kind === "temporary" &&
-        !resolveUsableContentFolder(grant.path)
-      ) {
-        delete grants[id];
-        removedTemporaryGrant = true;
-      }
-    }
-    const grantIds = Object.keys(grants);
-    if (grantIds.length === 0) {
-      const store = { version: 1 as const, grants: {} };
-      if (removedTemporaryGrant) saveContentFilesStore(store);
-      return store;
-    }
-    const activeGrantId =
-      firstStringValue(raw.activeGrantId) &&
-      grants[firstStringValue(raw.activeGrantId)!]
-        ? firstStringValue(raw.activeGrantId)
-        : grantIds[0];
-    const store: ContentFilesStore = {
-      version: 1,
-      activeGrantId,
+    const storedActiveGrantId = firstStringValue(raw.activeGrantId);
+    const settled = settleContentFilesGrants(
       grants,
-    };
-    if (removedTemporaryGrant) saveContentFilesStore(store);
+      storedActiveGrantId,
+      contentFolderStateAt,
+    );
+    for (const id of settled.removedAliases) stopContentFilesWatcher(id);
+    const changed =
+      settled.removedAliases.length > 0 || settled.removedTemporary.length > 0;
+    const store: ContentFilesStore = Object.keys(settled.grants).length
+      ? {
+          version: 1,
+          ...(settled.activeGrantId
+            ? { activeGrantId: settled.activeGrantId }
+            : {}),
+          grants: settled.grants,
+        }
+      : { version: 1, grants: {} };
+    if (changed) saveContentFilesStore(store);
     return store;
   } catch {
     return { version: 1, grants: {} };
@@ -9787,6 +9796,7 @@ function contentFilesFolderInfo(
     repository: grant.repository,
     contentSource: grant.contentSource,
     sourcePrefix: grant.sourcePrefix,
+    createdAt: grant.createdAt,
     updatedAt: grant.updatedAt,
   };
 }
@@ -9857,7 +9867,9 @@ function setContentFilesGrant(folder: string): {
   grants: ContentFilesGrant[];
 } {
   const store = loadContentFilesStore();
-  const grants = { ...(store.grants ?? {}) };
+  const { grants: withoutCopies, removed: replacedCopies } =
+    withoutTemporaryGrantsAt({ ...(store.grants ?? {}) }, folder);
+  const grants = { ...withoutCopies };
   const id = persistentContentFilesGrantId(
     folder,
     grants,
@@ -9883,7 +9895,21 @@ function setContentFilesGrant(folder: string): {
   };
   grants[id] = grant;
   saveContentFilesStore({ version: 1, activeGrantId: id, grants });
+  for (const copyId of replacedCopies) {
+    stopContentFilesWatcher(copyId);
+    emitContentFilesChange(copyId, true);
+  }
   return { grant, grants: Object.values(grants) };
+}
+
+function touchContentFilesGrant(grant: ContentFilesGrant): {
+  grant: ContentFilesGrant;
+  grants: ContentFilesGrant[];
+} {
+  if (grant.kind === "temporary") {
+    return { grant, grants: getContentFilesGrants() };
+  }
+  return setContentFilesGrant(grant.path);
 }
 
 export function attachTemporaryContentFilesWorkingCopy(
@@ -9897,8 +9923,8 @@ export function attachTemporaryContentFilesWorkingCopy(
   }
   const store = loadContentFilesStore();
   const grants = { ...(store.grants ?? {}) };
-  const existing = Object.values(grants).find(
-    (candidate) => candidate.path === resolved,
+  const existing = Object.values(grants).find((candidate) =>
+    sameContentFolderPath(candidate.path, resolved),
   );
   const id = existing?.id ?? `folder-${randomUUID()}`;
   if (existing && existing.kind !== "temporary") {
@@ -9994,6 +10020,7 @@ function requireContentFilesWebviewAccess(
   console.warn("[content-files] rejected webview request", { denialReason });
   return {
     ok: false,
+    code: "denied",
     error: "Content local files are only available to the Content desktop app.",
   };
 }
@@ -10130,7 +10157,11 @@ function getRequiredContentFilesGrant(folderId?: string): ContentFilesGrant {
   }
   const folder = resolveUsableContentFolder(grant.path);
   if (!folder) {
-    throw new Error("The linked local folder no longer exists.");
+    throw new Error(
+      contentFolderStateAt(grant.path) === "gone"
+        ? "The linked local folder no longer exists."
+        : "The linked local folder can't be read right now.",
+    );
   }
   return { ...grant, path: folder };
 }
@@ -10691,7 +10722,7 @@ async function writeContentFilesForRequest(
       expectedRevisions,
     );
     emitContentFilesChange(grant.id);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10735,7 +10766,7 @@ async function writeContentFileForRequest(
       file.expectedRevision,
     );
     emitContentFilesChange(grant.id);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10783,7 +10814,7 @@ async function deleteContentFileForRequest(
       file.expectedRevision,
     );
     emitContentFilesChange(grant.id);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10825,7 +10856,7 @@ async function revealContentFileForRequest(
     });
     await fs.promises.access(target, fs.constants.F_OK);
     shell.showItemInFolder(target);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10863,7 +10894,7 @@ async function readContentFilesForRequest(
         createHash("sha256").update(content, "utf-8").digest("hex"),
       ]),
     );
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),

@@ -2,6 +2,21 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Sous-éléments",
+  subItemsParentColumnName: "Parent",
+  addSubItem: "Ajouter un sous-élément",
+  newSubItemTitle: "Titre du nouveau sous-élément",
+  openSubItemsOf: "Afficher les sous-éléments de {{title}}",
+  closeSubItemsOf: "Masquer les sous-éléments de {{title}}",
+  subItemsContextRow: "Affiché car un sous-élément correspond",
+  failedToAddSubItem: "Impossible d’ajouter le sous-élément",
+  subItemAddedAtTopLevel: "La ligne a été ajoutée, mais pas comme sous-élément",
+  subItemLoop:
+    "Une ligne ne peut pas être imbriquée sous elle-même ni sous l’un de ses propres sous-éléments.",
+  subItemOneParent: "Une ligne ne peut avoir qu’un seul parent.",
+  failedToTurnOnSubItems: "Impossible d’activer les sous-éléments",
+  searchForAParent: "Rechercher un parent",
+  removeParent: "Retirer le parent",
   fitToWidth: "Ajuster à la largeur",
   githubLinkTitle: "Lier un dossier GitHub",
   githubNewCollectionTitle: "Nouvelle collection à partir d’un dossier GitHub",
@@ -760,6 +775,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Copies de travail locales",
+  workingCopyAdded: "Ajoutée {{time}}",
+  workingCopyUnavailable: "Copie de travail plus disponible",
+  workingCopyMediaUnavailable:
+    "Impossible d’ajouter des images ou des médias à une page de copie de travail.",
+  workingCopyLocalMediaHidden:
+    "Les médias locaux ne s’affichent pas dans une copie de travail.",
+  workingCopyBlockHidden: "Ce bloc ne s’affiche pas dans une copie de travail.",
   interruptedPicker:
     "Le sélecteur de dossiers ne s’est pas terminé la dernière fois. Il a donc été désactivé dans ce profil de navigateur. Utilisez Agent-Native Desktop, Chrome, Edge ou un autre navigateur Chromium.",
   unsupportedElectron:
@@ -1685,6 +1708,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Récents",
   customizeSidebar: "Personnaliser la barre latérale",
+  sections: "Sections de la barre latérale",
   noRecentVisits: "Aucune visite récente",
   noPinnedItems: "Aucun élément épinglé",
   showMore: "Afficher plus",
@@ -2116,6 +2140,9 @@ const overrides = {
     labRules: "Règles",
     labRulesDescription:
       "Remplit automatiquement une colonne de la collection quand une ligne est ajoutée ou qu'une autre colonne change.",
+    labSubItems: "Sous-éléments",
+    labSubItemsDescription:
+      "Imbrique les lignes d’une collection sous une ligne parente dans les vues Tableau et Liste, et affiche les sous-éléments de chaque ligne sur sa page.",
     labSlashAdvancedCode: "Blocs de code avancés",
     labSlashAdvancedCodeDescription:
       "Ajoutez des blocs de code et d’onglets de code au menu slash.",

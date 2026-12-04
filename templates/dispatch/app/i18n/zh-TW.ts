@@ -1,6 +1,8 @@
 import { chatFirstPageTranslations } from "../chat-first-pages";
+import { desktopDownloadTranslations } from "../desktop-download-i18n";
 
 const messages = {
+  desktopDownload: desktopDownloadTranslations["zh-TW"],
   root: {
     builderWorkspaceNotice:
       "Builder \u5718\u968a\u61c9\u7528\u7a0b\u5f0f\u4f4d\u65bc Builder \u5de5\u4f5c\u5340\u3002",

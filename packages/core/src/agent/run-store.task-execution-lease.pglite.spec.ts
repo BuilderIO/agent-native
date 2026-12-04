@@ -197,7 +197,7 @@ describe("task execution leases", () => {
     await insertRun(retryRunId, threadId, turnId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
         WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -755,7 +755,7 @@ describe("task execution leases", () => {
     await insertRun(secondRunId, threadId, turnId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
         WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -977,7 +977,7 @@ describe("task execution leases", () => {
     await insertRun(secondRunId, threadId, turnId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
         WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -1025,7 +1025,7 @@ describe("task execution leases", () => {
 
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -1080,7 +1080,7 @@ describe("task execution leases", () => {
     await insertRun(secondRunId, threadId, turnId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -1118,7 +1118,7 @@ describe("task execution leases", () => {
     const firstFence = await claimTurnExecutionLease(threadId, turnId, runId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -1169,7 +1169,7 @@ describe("task execution leases", () => {
     await insertRun(secondRunId, threadId, turnId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -1240,7 +1240,7 @@ describe("task execution leases", () => {
 
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [taskThreadId, taskTurnId],
     );
@@ -1283,7 +1283,7 @@ describe("task execution leases", () => {
     );
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [taskThreadId, taskTurnId],
     );
@@ -1370,7 +1370,7 @@ describe("task execution leases", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+         SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
          WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(threadId, turnId);
@@ -1613,7 +1613,7 @@ describe("task execution leases", () => {
     );
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ? AND generation = CAST(? AS BIGINT)`,
       [threadId, turnId, fence.generation],
     );
@@ -1708,7 +1708,7 @@ describe("task execution leases", () => {
 
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );
@@ -1749,7 +1749,7 @@ describe("run event batches", () => {
     const staleFence = await claimTurnExecutionLease(threadId, turnId, runId);
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );

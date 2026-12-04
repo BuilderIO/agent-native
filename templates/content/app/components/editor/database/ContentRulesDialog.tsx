@@ -1,3 +1,4 @@
+import { useAgentEngineConfigured } from "@agent-native/core/client/agent-chat";
 import {
   actionErrorMessage,
   callAction,
@@ -8,12 +9,16 @@ import type {
   ContentDatabaseResponse,
   DocumentPropertyType,
 } from "@shared/api";
+import { COLUMN_FILL_INSTRUCTION_MAX_LENGTH } from "@shared/column-fill";
 import {
+  CONTENT_RULE_DAILY_FILL_LIMIT,
   isContentRuleChoiceType,
+  isContentRuleFillType,
   isContentRuleSetType,
   type ContentRule,
   type ContentRuleAction,
   type ContentRuleCondition,
+  type ContentRuleFilledValue,
   type ContentRuleRun,
   type ContentRuleSkipReason,
   type ContentRuleTrigger,
@@ -37,6 +42,7 @@ import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
 
 const SELECT_CLASS =
   "h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -55,6 +61,8 @@ interface RuleColumn {
 
 type ValueKind = "fixed" | "today" | "actor" | "empty";
 
+type ThenKind = ContentRuleAction["kind"];
+
 interface Draft {
   ruleId: string | null;
   version: number | null;
@@ -64,9 +72,11 @@ interface Draft {
   onlyIf: boolean;
   conditionId: string;
   conditionValue: string;
+  then: ThenKind;
   setId: string;
   valueKind: ValueKind;
   fixed: string;
+  instruction: string;
 }
 
 const REASON_KEYS: Record<ContentRuleSkipReason, string> = {
@@ -80,7 +90,23 @@ const REASON_KEYS: Record<ContentRuleSkipReason, string> = {
   "condition-false": "contentRules.reasonConditionFalse",
   "already-set": "contentRules.reasonAlreadySet",
   "no-actor": "contentRules.reasonNoActor",
+  "nothing-to-fill": "contentRules.reasonNothingToFill",
+  "daily-limit": "contentRules.reasonDailyLimit",
 };
+
+function openAgentPanel() {
+  window.dispatchEvent(
+    new CustomEvent("agent-panel:open", { detail: { focus: true } }),
+  );
+}
+
+function isSettable(column: RuleColumn) {
+  return column.writable && isContentRuleSetType(column.type);
+}
+
+function isFillable(column: RuleColumn) {
+  return column.writable && isContentRuleFillType(column.type);
+}
 
 function ruleColumns(data: ContentDatabaseResponse | undefined): RuleColumn[] {
   if (!data) return [];
@@ -136,9 +162,7 @@ function valueKindsFor(column: RuleColumn | undefined): ValueKind[] {
 
 function emptyDraft(columns: RuleColumn[]): Draft {
   const watch = columns.find((column) => isContentRuleChoiceType(column.type));
-  const settable = columns.filter(
-    (column) => column.writable && isContentRuleSetType(column.type),
-  );
+  const settable = columns.filter(isSettable);
   const target =
     settable.find((column) => column.type === "date") ?? firstOf(settable);
   return {
@@ -150,9 +174,11 @@ function emptyDraft(columns: RuleColumn[]): Draft {
     onlyIf: false,
     conditionId: watch?.id ?? "",
     conditionValue: "",
+    then: "set",
     setId: target?.id ?? "",
     valueKind: firstOf(valueKindsFor(target)) ?? "fixed",
     fixed: "",
+    instruction: "",
   };
 }
 
@@ -166,7 +192,8 @@ function fixedText(value: unknown): string {
 }
 
 function draftFromRule(rule: ContentRule): Draft {
-  const value = rule.action.value;
+  const action = rule.action;
+  const value = action.kind === "set" ? action.value : null;
   return {
     ruleId: rule.id,
     version: rule.version,
@@ -180,9 +207,11 @@ function draftFromRule(rule: ContentRule): Draft {
     onlyIf: rule.condition !== null,
     conditionId: rule.condition?.propertyId ?? "",
     conditionValue: rule.condition?.anyOf[0] ?? "",
-    setId: rule.action.propertyId,
-    valueKind: value.kind,
-    fixed: value.kind === "fixed" ? fixedText(value.value) : "",
+    then: action.kind,
+    setId: action.propertyId,
+    valueKind: value?.kind ?? "fixed",
+    fixed: value?.kind === "fixed" ? fixedText(value.value) : "",
+    instruction: action.kind === "fill-ai" ? action.instruction : "",
   };
 }
 
@@ -214,14 +243,21 @@ function draftToRule(draft: Draft, columns: RuleColumn[]) {
     draft.onlyIf && draft.conditionId && draft.conditionValue
       ? { propertyId: draft.conditionId, anyOf: [draft.conditionValue] }
       : null;
-  const action: ContentRuleAction = {
-    kind: "set",
-    propertyId: draft.setId,
-    value:
-      draft.valueKind === "fixed"
-        ? { kind: "fixed", value: fixedValue(target, draft.fixed) }
-        : { kind: draft.valueKind },
-  };
+  const action: ContentRuleAction =
+    draft.then === "fill-ai"
+      ? {
+          kind: "fill-ai",
+          propertyId: draft.setId,
+          instruction: draft.instruction.trim(),
+        }
+      : {
+          kind: "set",
+          propertyId: draft.setId,
+          value:
+            draft.valueKind === "fixed"
+              ? { kind: "fixed", value: fixedValue(target, draft.fixed) }
+              : { kind: draft.valueKind },
+        };
   return { trigger, condition, action };
 }
 
@@ -241,7 +277,7 @@ function changedParts(
 }
 
 function valueLabel(
-  action: ContentRuleAction,
+  action: Extract<ContentRuleAction, { kind: "set" }>,
   column: RuleColumn | undefined,
   t: T,
 ) {
@@ -299,11 +335,27 @@ export function contentRuleSentence(
           .join(", "),
       })
     : null;
-  const set = t("contentRules.sentenceSet", {
-    column: named(rule.action.propertyId),
-    value: valueLabel(rule.action, byId(rule.action.propertyId), t),
-  });
-  return [when, condition, set].filter(Boolean).join(", ");
+  const action = rule.action;
+  const then =
+    action.kind === "fill-ai"
+      ? t("contentRules.sentenceFill", {
+          column: named(action.propertyId),
+          instruction: action.instruction,
+        })
+      : t("contentRules.sentenceSet", {
+          column: named(action.propertyId),
+          value: valueLabel(action, byId(action.propertyId), t),
+        });
+  return [when, condition, then].filter(Boolean).join(", ");
+}
+
+function filledValueText(
+  value: ContentRuleFilledValue,
+  column: RuleColumn | undefined,
+  t: T,
+): string {
+  const parts = Array.isArray(value) ? value : [value];
+  return parts.map((part) => choiceName(column, String(part), t)).join(", ");
 }
 
 function RuleEditor({
@@ -330,9 +382,12 @@ function RuleEditor({
   const choiceColumns = columns.filter((column) =>
     isContentRuleChoiceType(column.type),
   );
-  const settable = columns.filter(
-    (column) => column.writable && isContentRuleSetType(column.type),
-  );
+  const settable = columns.filter(isSettable);
+  const fillable = columns.filter(isFillable);
+  const filling = draft.then === "fill-ai";
+  const agentEngine = useAgentEngineConfigured(filling);
+  const targets = filling ? fillable : settable;
+  const needsAiSetup = filling && agentEngine.missing;
   const watch = columns.find((column) => column.id === draft.watchId);
   const condition = columns.find((column) => column.id === draft.conditionId);
   const target = columns.find((column) => column.id === draft.setId);
@@ -349,11 +404,16 @@ function RuleEditor({
   const canSave =
     !saving &&
     Boolean(draft.setId) &&
+    targets.some((column) => column.id === draft.setId) &&
     (draft.when === "row.added" || Boolean(draft.watchId)) &&
     (!draft.onlyIf || Boolean(draft.conditionValue)) &&
-    (draft.valueKind !== "fixed" ||
-      draft.fixed.trim() !== "" ||
-      target?.type === "text");
+    (filling
+      ? draft.instruction.trim() !== "" &&
+        !needsAiSetup &&
+        agentEngine.state !== "unknown"
+      : draft.valueKind !== "fixed" ||
+        draft.fixed.trim() !== "" ||
+        target?.type === "text");
 
   return (
     <form
@@ -476,59 +536,154 @@ function RuleEditor({
           ) : null}
         </div>
       ) : null}
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="grid gap-1.5">
-          <Label htmlFor={`${id}-set`}>{t("contentRules.thenSet")}</Label>
-          <select
-            id={`${id}-set`}
-            className={SELECT_CLASS}
-            value={draft.setId}
-            onChange={(event) => {
-              const next = columns.find(
-                (column) => column.id === event.currentTarget.value,
-              );
-              set({
-                setId: event.currentTarget.value,
-                valueKind: valueKindsFor(next)[0] ?? "fixed",
-                fixed: "",
-              });
-            }}
-          >
-            {settable.map((column) => (
-              <option key={column.id} value={column.id}>
-                {column.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor={`${id}-kind`}>{t("contentRules.to")}</Label>
-          <select
-            id={`${id}-kind`}
-            className={SELECT_CLASS}
-            value={draft.valueKind}
-            onChange={(event) =>
-              set({
-                valueKind: event.currentTarget.value as ValueKind,
-                fixed: "",
-              })
-            }
-          >
-            {kinds.map((kind) => (
-              <option key={kind} value={kind}>
-                {kind === "today"
-                  ? t("contentRules.valueToday")
-                  : kind === "actor"
-                    ? t("contentRules.valueActor")
-                    : kind === "empty"
-                      ? t("contentRules.valueEmpty")
-                      : t("contentRules.valueFixed")}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div className="grid gap-1.5">
+        <Label htmlFor={`${id}-then`}>{t("contentRules.then")}</Label>
+        <select
+          id={`${id}-then`}
+          className={SELECT_CLASS}
+          value={draft.then}
+          onChange={(event) => {
+            const then = event.currentTarget.value as ThenKind;
+            const options = then === "fill-ai" ? fillable : settable;
+            const next = options.some((column) => column.id === draft.setId)
+              ? columns.find((column) => column.id === draft.setId)
+              : firstOf(options);
+            set({
+              then,
+              setId: next?.id ?? "",
+              valueKind: valueKindsFor(next)[0] ?? "fixed",
+              fixed: "",
+            });
+          }}
+        >
+          <option value="set">{t("contentRules.thenSetColumn")}</option>
+          <option value="fill-ai" disabled={!fillable.length}>
+            {t("contentRules.thenFillWithAi")}
+          </option>
+        </select>
       </div>
-      {draft.valueKind === "fixed" && target ? (
+      {filling ? (
+        <div className="grid gap-3" data-content-rule-fill>
+          <div className="grid gap-1.5">
+            <Label htmlFor={`${id}-fill`}>
+              {t("contentRules.columnToFill")}
+            </Label>
+            <select
+              id={`${id}-fill`}
+              className={SELECT_CLASS}
+              value={draft.setId}
+              onChange={(event) => set({ setId: event.currentTarget.value })}
+            >
+              {fillable.map((column) => (
+                <option key={column.id} value={column.id}>
+                  {column.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor={`${id}-instruction`}>
+              {t("contentRules.instruction")}
+            </Label>
+            <Textarea
+              id={`${id}-instruction`}
+              rows={3}
+              value={draft.instruction}
+              maxLength={COLUMN_FILL_INSTRUCTION_MAX_LENGTH}
+              placeholder={t("contentRules.instructionPlaceholder")}
+              aria-describedby={`${id}-fill-note`}
+              onChange={(event) =>
+                set({ instruction: event.currentTarget.value })
+              }
+              onKeyDown={(event) => {
+                if (
+                  event.key === "Enter" &&
+                  (event.metaKey || event.ctrlKey) &&
+                  canSave
+                ) {
+                  event.preventDefault();
+                  onSave();
+                }
+              }}
+            />
+            <p id={`${id}-fill-note`} className="text-xs text-muted-foreground">
+              {t("contentRules.fillNote", {
+                limit: CONTENT_RULE_DAILY_FILL_LIMIT,
+              })}
+            </p>
+          </div>
+          {needsAiSetup ? (
+            <div
+              role="alert"
+              className="flex items-center justify-between gap-3 rounded-md border px-3 py-2 text-sm"
+            >
+              <span>{t("contentRules.needsAiSetup")}</span>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={openAgentPanel}
+              >
+                {t("contentRules.setUpAi")}
+              </Button>
+            </div>
+          ) : null}
+        </div>
+      ) : (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-1.5">
+            <Label htmlFor={`${id}-set`}>{t("contentRules.columnToSet")}</Label>
+            <select
+              id={`${id}-set`}
+              className={SELECT_CLASS}
+              value={draft.setId}
+              onChange={(event) => {
+                const next = columns.find(
+                  (column) => column.id === event.currentTarget.value,
+                );
+                set({
+                  setId: event.currentTarget.value,
+                  valueKind: valueKindsFor(next)[0] ?? "fixed",
+                  fixed: "",
+                });
+              }}
+            >
+              {settable.map((column) => (
+                <option key={column.id} value={column.id}>
+                  {column.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor={`${id}-kind`}>{t("contentRules.to")}</Label>
+            <select
+              id={`${id}-kind`}
+              className={SELECT_CLASS}
+              value={draft.valueKind}
+              onChange={(event) =>
+                set({
+                  valueKind: event.currentTarget.value as ValueKind,
+                  fixed: "",
+                })
+              }
+            >
+              {kinds.map((kind) => (
+                <option key={kind} value={kind}>
+                  {kind === "today"
+                    ? t("contentRules.valueToday")
+                    : kind === "actor"
+                      ? t("contentRules.valueActor")
+                      : kind === "empty"
+                        ? t("contentRules.valueEmpty")
+                        : t("contentRules.valueFixed")}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      )}
+      {!filling && draft.valueKind === "fixed" && target ? (
         fixedChoices ? (
           <select
             aria-label={t("contentRules.value")}
@@ -574,17 +729,33 @@ function RuleEditor({
   );
 }
 
-function runStatus(run: ContentRuleRun, t: T): string {
+function runStatus(
+  run: ContentRuleRun,
+  column: RuleColumn | undefined,
+  t: T,
+): string {
+  if (run.status === "filling") return t("contentRules.runFilling");
   if (run.status === "done") {
+    if (run.value !== null) {
+      return t("contentRules.runDoneValue", {
+        value: filledValueText(run.value, column, t),
+      });
+    }
     return run.repeat ? t("contentRules.runRepeat") : t("contentRules.runDone");
   }
   if (run.status === "skipped") {
-    return t("contentRules.runSkipped", {
-      reason: run.reason ? t(REASON_KEYS[run.reason]) : "",
-    });
+    const reason = run.reason ? t(REASON_KEYS[run.reason]) : "";
+    return run.error
+      ? t("contentRules.runSkippedDetail", { reason, detail: run.error })
+      : t("contentRules.runSkipped", { reason });
   }
   if (run.status === "failed") {
     return t("contentRules.runFailed", { error: run.error ?? "" });
+  }
+  if (run.reason === "daily-limit" && run.nextAttemptAt) {
+    return t("contentRules.runWaitingLimit", {
+      time: new Date(run.nextAttemptAt).toLocaleString(),
+    });
   }
   if (run.error && run.nextAttemptAt) {
     return t("contentRules.runRetrying", {
@@ -657,9 +828,7 @@ export function ContentRulesDialog({
   );
   const ruleList = rules.data?.rules ?? [];
   const rulesById = new Map(ruleList.map((rule) => [rule.id, rule]));
-  const hasSettable = columns.some(
-    (column) => column.writable && isContentRuleSetType(column.type),
-  );
+  const hasSettable = columns.some(isSettable);
   const synced =
     Boolean(collection.data?.source) ||
     Boolean(collection.data?.sources?.length);
@@ -810,6 +979,19 @@ export function ContentRulesDialog({
                             {t("contentRules.paused")}
                           </p>
                         ) : null}
+                        {rule.dailyFills?.resumesAt ? (
+                          <p
+                            className="text-xs text-muted-foreground"
+                            data-content-rule-daily-limit
+                          >
+                            {t("contentRules.atDailyLimit", {
+                              limit: rule.dailyFills.limit,
+                              time: new Date(
+                                rule.dailyFills.resumesAt,
+                              ).toLocaleString(),
+                            })}
+                          </p>
+                        ) : null}
                         <div className="flex gap-2">
                           <Button
                             type="button"
@@ -879,6 +1061,11 @@ export function ContentRulesDialog({
               <ul className="grid gap-2">
                 {(runs.data?.runs ?? []).map((run) => {
                   const rule = rulesById.get(run.ruleId);
+                  const column = rule
+                    ? columns.find(
+                        (entry) => entry.id === rule.action.propertyId,
+                      )
+                    : undefined;
                   return (
                     <li
                       key={run.id}
@@ -914,7 +1101,7 @@ export function ContentRulesDialog({
                             : "text-xs"
                         }
                       >
-                        {runStatus(run, t)}
+                        {runStatus(run, column, t)}
                       </span>
                     </li>
                   );

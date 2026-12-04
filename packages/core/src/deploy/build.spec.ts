@@ -6,7 +6,15 @@ import os from "os";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import {
   AGENT_CHAT_PROCESS_RUN_PATH,
@@ -2102,6 +2110,8 @@ const corePackageRoot = path.resolve(
   "../..",
 );
 
+const COLD_SETUP_TIMEOUT_MS = 120_000;
+
 function linkCorePackageForWorker(dir: string): void {
   // The plain Node worker needs built exports, which Stryker's sandbox omits.
   const packageRootForWorker = corePackageRoot.includes(
@@ -2429,6 +2439,14 @@ export function createRequestHandler() {
 }
 
 describe("generateWorkerEntry", () => {
+  beforeAll(async () => {
+    await import(
+      /* @vite-ignore */ pathToFileURL(
+        path.join(corePackageRoot, "dist/server/edge.js"),
+      ).href
+    );
+  }, COLD_SETUP_TIMEOUT_MS);
+
   beforeEach(() => {
     resetAppConfigForTests();
     defineAppConfig({ app: { homePath: "/home" } });
