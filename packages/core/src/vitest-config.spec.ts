@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import vitestBaseConfig, { actionRegistryPlugin } from "./vitest-config.js";
+import vitestBaseConfig from "./vitest-config.js";
 
 describe("vitest base config", () => {
   it("turns the Node webstorage global off only where the runtime knows the flag", () => {
@@ -21,6 +21,12 @@ describe("vitest base config", () => {
   });
 
   it("writes an app's action registry before its tests import it, and leaves projects without actions alone", () => {
+    const registryPlugin = vitestBaseConfig.plugins?.find(
+      (plugin) =>
+        (plugin as { name?: string } | null)?.name ===
+        "agent-native-test-action-registry",
+    ) as { configResolved: (config: { root: string }) => void };
+    expect(registryPlugin).toBeDefined();
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "vitest-registry-"));
     try {
       fs.mkdirSync(path.join(root, "actions"));
@@ -28,7 +34,7 @@ describe("vitest base config", () => {
         path.join(root, "actions", "list-items.ts"),
         `import { defineAction } from "@agent-native/core";\nexport default defineAction({ run: async () => [] });\n`,
       );
-      actionRegistryPlugin().configResolved({ root });
+      registryPlugin.configResolved({ root });
       const registry = fs.readFileSync(
         path.join(root, ".generated", "actions-registry.ts"),
         "utf8",
@@ -37,7 +43,7 @@ describe("vitest base config", () => {
 
       const bare = path.join(root, "bare");
       fs.mkdirSync(bare);
-      actionRegistryPlugin().configResolved({ root: bare });
+      registryPlugin.configResolved({ root: bare });
       expect(fs.existsSync(path.join(bare, ".generated"))).toBe(false);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });

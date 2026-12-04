@@ -47,7 +47,7 @@ export function resolveMaxWorkers(
 // --localstorage-file, and it shadows jsdom's so specs lose storage.
 const WEBSTORAGE_OFF = "--no-experimental-webstorage";
 
-export function actionRegistryPlugin() {
+function actionRegistryPlugin() {
   return {
     name: "agent-native-test-action-registry",
     configResolved(config: { root: string }) {
