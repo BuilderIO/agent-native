@@ -436,7 +436,7 @@ describe("opt-out", () => {
   });
 });
 
-// oracle-change: the isTestFilePath cases moved with the predicate to scripts/lib/guard-source.test.ts
+// oracle-change: the hasTestFileSuffix cases moved with the predicate to scripts/lib/guard-source.test.ts
 describe("real-time waits", () => {
   it("flags loops that stop on a clock, not loops bounded by the test", () => {
     const source = [

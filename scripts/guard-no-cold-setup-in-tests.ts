@@ -9,7 +9,7 @@ import {
 } from "./lib/changed-lines.mjs";
 import {
   MIN_OPT_OUT_REASON_LENGTH,
-  isTestFilePath,
+  hasTestFileSuffix,
   readGuardSource,
   scriptKind,
   touchesAdded,
@@ -177,7 +177,7 @@ export function findColdSetupInTests(
   addedLines: Set<number> | null,
 ): ColdSetupFinding[] {
   if (
-    !/\b(?:launch|launchPersistentContext|launchServer|createJiti|createServer)\s*\(|lease_expires_at/.test(
+    !/\b(?:launch|launchPersistentContext|launchServer|createJiti|createServer)\b|lease_expires_at/.test(
       source,
     )
   ) {
@@ -260,7 +260,7 @@ function main(): void {
   const findings: ColdSetupFinding[] = [];
   for (const [absPath, lineNumbers] of added) {
     const rel = path.relative(rootDir, absPath).replace(/\\/g, "/");
-    if (!isTestFilePath(rel)) continue;
+    if (!hasTestFileSuffix(rel)) continue;
     inspected += 1;
     findings.push(
       ...findColdSetupInTests(

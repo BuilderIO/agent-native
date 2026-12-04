@@ -7,7 +7,10 @@ import {
   GUARD_EXIT_COULD_NOT_RUN,
   requireAddedLines,
 } from "./lib/changed-lines.mjs";
-import { MIN_OPT_OUT_REASON_LENGTH } from "./lib/guard-source.ts";
+import {
+  BUILD_OUTPUT_PATH,
+  MIN_OPT_OUT_REASON_LENGTH,
+} from "./lib/guard-source.ts";
 
 const GUARD_NAME = "guard:no-part-class-redefinition";
 const rootDir = path.resolve(import.meta.dirname, "..");
@@ -15,8 +18,6 @@ const rootDir = path.resolve(import.meta.dirname, "..");
 const IN_SCOPE = /^(?:templates|packages)\/.+\.s?css$/;
 const OWNED_BY_DESIGN_SYSTEM =
   /^packages\/design-system\/css\/|^packages\/toolkit\/\.storybook\//;
-const SKIPPED_PATH =
-  /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.generated)\//;
 const PRAGMA = /guard:allow-part-class\s+(.*?)\s*(?:\*\/)?$/;
 
 export interface PartClassFinding {
@@ -30,7 +31,7 @@ export function isInScope(relPath: string): boolean {
   return (
     IN_SCOPE.test(relPath) &&
     !OWNED_BY_DESIGN_SYSTEM.test(relPath) &&
-    !SKIPPED_PATH.test(relPath)
+    !BUILD_OUTPUT_PATH.test(relPath)
   );
 }
 

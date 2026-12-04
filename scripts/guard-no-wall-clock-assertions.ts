@@ -11,7 +11,7 @@ import {
 } from "./lib/changed-lines.mjs";
 import {
   MIN_OPT_OUT_REASON_LENGTH,
-  isTestFilePath,
+  hasTestFileSuffix,
   readGuardSource,
   scriptKind,
 } from "./lib/guard-source.ts";
@@ -2098,7 +2098,7 @@ function runDiffScoped(): void {
   const findings: WallClockFinding[] = [];
   for (const [absPath, lineNumbers] of added) {
     const rel = path.relative(rootDir, absPath).replace(/\\/g, "/");
-    if (!isTestFilePath(rel)) continue;
+    if (!hasTestFileSuffix(rel)) continue;
     inspected += 1;
     findings.push(
       ...findWallClockAssertions(
@@ -2131,7 +2131,7 @@ function runAll(): void {
     encoding: "utf8",
     maxBuffer: 256 * 1024 * 1024,
   });
-  const files = listing.split("\0").filter((file) => isTestFilePath(file));
+  const files = listing.split("\0").filter((file) => hasTestFileSuffix(file));
   if (files.length === 0) {
     console.error(`${GUARD_NAME} --all: git listed no test files.`);
     process.exit(GUARD_EXIT_COULD_NOT_RUN);

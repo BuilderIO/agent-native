@@ -48,15 +48,18 @@ export function isHandwrittenSource(relativeFile: string): boolean {
 export const MIN_OPT_OUT_REASON_LENGTH = 10;
 
 const TEST_FILE = /\.(?:spec|test)\.[cm]?[jt]sx?$/;
-const SKIPPED_PATH =
+export const BUILD_OUTPUT_PATH =
   /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.generated)\//;
 
-export function isTestFilePath(relPath: string): boolean {
-  return TEST_FILE.test(relPath) && !SKIPPED_PATH.test(relPath);
+export function hasTestFileSuffix(relPath: string): boolean {
+  return TEST_FILE.test(relPath) && !BUILD_OUTPUT_PATH.test(relPath);
 }
 
 export function scriptKind(file: string): ts.ScriptKind {
-  return /\.[cm]?[jt]sx$/i.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+  if (/\.[cm]?tsx$/.test(file)) return ts.ScriptKind.TSX;
+  if (/\.[cm]?ts$/.test(file)) return ts.ScriptKind.TS;
+  if (/\.jsx$/.test(file)) return ts.ScriptKind.JSX;
+  return ts.ScriptKind.JS;
 }
 
 export function readGuardSource(

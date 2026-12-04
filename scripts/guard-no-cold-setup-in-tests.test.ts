@@ -85,6 +85,17 @@ void describe("findColdSetupInTests", () => {
     );
   });
 
+  void it("follows an aliased Vite createServer into a test body", () => {
+    const source = [
+      'import { createServer as createVite } from "vite";',
+      'it("x", async () => { await createVite(); });',
+    ].join("\n");
+
+    assert.deepEqual(kinds(source), [
+      { line: 2, kind: "Vite server started inside a test" },
+    ]);
+  });
+
   void it("does not take another library's createServer for Vite's", () => {
     const source = [
       'import { createServer } from "node:http";',

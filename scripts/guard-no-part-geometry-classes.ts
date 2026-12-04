@@ -8,7 +8,10 @@ import {
   GUARD_EXIT_COULD_NOT_RUN,
   requireAddedLines,
 } from "./lib/changed-lines.mjs";
-import { MIN_OPT_OUT_REASON_LENGTH } from "./lib/guard-source.ts";
+import {
+  BUILD_OUTPUT_PATH,
+  MIN_OPT_OUT_REASON_LENGTH,
+} from "./lib/guard-source.ts";
 
 const GUARD_NAME = "guard:no-part-geometry-classes";
 const rootDir = path.resolve(import.meta.dirname, "..");
@@ -45,8 +48,6 @@ const NOT_PRODUCT_CODE =
   /\.(?:test|spec|stories)\.[cm]?[jt]sx?$|(?:^|\/)stories\//;
 const OWNED_BY_DESIGN_SYSTEM =
   /^packages\/toolkit\/src\/ui\/base-ui\/|^packages\/design-system\//;
-const SKIPPED_PATH =
-  /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.generated)\//;
 const PRAGMA = /guard:allow-part-geometry\s+(.*?)\s*(?:\*\/\s*\}?)?$/;
 
 const TEXT_SIZES = "xs|sm|base|lg|xl|[2-9]xl";
@@ -74,7 +75,7 @@ export function isInScope(relPath: string): boolean {
     MIGRATED_ROOTS.some((root) => relPath.startsWith(root)) &&
     !NOT_PRODUCT_CODE.test(relPath) &&
     !OWNED_BY_DESIGN_SYSTEM.test(relPath) &&
-    !SKIPPED_PATH.test(relPath)
+    !BUILD_OUTPUT_PATH.test(relPath)
   );
 }
 

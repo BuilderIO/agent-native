@@ -70,7 +70,7 @@ import {
   removedLines,
   requireAddedLines,
 } from "./lib/changed-lines.mjs";
-import { MIN_OPT_OUT_REASON_LENGTH } from "./lib/guard-source.ts";
+import { MIN_OPT_OUT_REASON_LENGTH, scriptKind } from "./lib/guard-source.ts";
 
 const GUARD_NAME = "guard:no-oracle-loosening";
 export const FIX_HINT =
@@ -168,13 +168,6 @@ export interface OracleViolation {
 
 export function isTestFile(relPath: string): boolean {
   return TEST_FILE.test(relPath);
-}
-
-function scriptKind(file: string): ts.ScriptKind {
-  if (/\.[cm]?tsx$/.test(file)) return ts.ScriptKind.TSX;
-  if (/\.[cm]?ts$/.test(file)) return ts.ScriptKind.TS;
-  if (/\.jsx$/.test(file)) return ts.ScriptKind.JSX;
-  return ts.ScriptKind.JS;
 }
 
 function lineOf(sourceFile: ts.SourceFile, node: ts.Node): number {

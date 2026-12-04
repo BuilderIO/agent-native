@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { isTestFilePath } from "./guard-source.ts";
+import { hasTestFileSuffix } from "./guard-source.ts";
 
-void describe("isTestFilePath", () => {
+void describe("hasTestFileSuffix", () => {
   void it("covers spec and test files in every package", () => {
     for (const rel of [
       "packages/core/src/db/pool-self-deadlock.spec.ts",
@@ -12,7 +12,7 @@ void describe("isTestFilePath", () => {
       "templates/design/e2e/imported-html-export.spec.ts",
       "scripts/qa-deploy-paths-cloud.test.ts",
     ]) {
-      assert.equal(isTestFilePath(rel), true, rel);
+      assert.equal(hasTestFileSuffix(rel), true, rel);
     }
   });
 
@@ -23,7 +23,7 @@ void describe("isTestFilePath", () => {
       "packages/core/dist/db/client.spec.js",
       "templates/content/node_modules/x/a.test.ts",
     ]) {
-      assert.equal(isTestFilePath(rel), false, rel);
+      assert.equal(hasTestFileSuffix(rel), false, rel);
     }
   });
 });
