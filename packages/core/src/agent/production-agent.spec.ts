@@ -27334,6 +27334,10 @@ describe("runAgentLoop", () => {
         content: [{ type: "text" as const, text: "go" }],
       },
     ];
+    let releaseFirstNote = () => {};
+    const firstNoteDelivered = new Promise<void>((resolve) => {
+      releaseFirstNote = resolve;
+    });
 
     await runAgentLoop({
       engine,
@@ -27348,7 +27352,16 @@ describe("runAgentLoop", () => {
         },
       },
       requireWriteApproval: true,
-      send: (event) => events.push(event),
+      send: (event) => {
+        events.push(event);
+        if (event.type === "tool_done" && event.id === "approval-call-2") {
+          releaseFirstNote();
+        }
+        return event.type === "text" &&
+          events.filter((sent) => sent.type === "text").length === 1
+          ? firstNoteDelivered
+          : undefined;
+      },
       signal: new AbortController().signal,
     });
 
