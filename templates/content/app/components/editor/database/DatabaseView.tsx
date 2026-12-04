@@ -17564,7 +17564,10 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
   const inWidget = useIsMcpAppWidgetEmbed();
   const t = useT();
   const { engaged, rowProps } = useTableRowEngagement();
-  useRowSizeGuess(rowProps.ref);
+  useRowSizeGuess(
+    rowProps.ref,
+    `${rowDensity}:${wrapCells}:${JSON.stringify(columnWrapOverrides)}`,
+  );
   const columnWrap = (id: string, kind: DatabaseTableColumnKind) =>
     databaseColumnWraps(
       { wrapCells, columnWrapOverrides },

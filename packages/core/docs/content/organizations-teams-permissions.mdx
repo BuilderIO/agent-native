@@ -518,9 +518,11 @@ and [Security → A2A Identity Verification](/docs/security#a2a-identity). The
 variables below are CLI/agent-identity fallbacks specific to running outside a
 browser session:
 
+{/* i18n-copy-ignore: locale pages omit this variable table; the changed text is a default value */}
+
 | Variable                     | What it does                                                                                              |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `MCP_OAUTH_ACCESS_TOKEN_TTL` | Lifetime for MCP OAuth access tokens; defaults to `30d`.                                                  |
+| `MCP_OAUTH_ACCESS_TOKEN_TTL` | Lifetime for MCP OAuth access tokens; defaults to `365d`.                                                 |
 | `AGENT_USER_EMAIL`           | CLI-only user identity fallback when no request context exists. It does not impersonate browser requests. |
 | `AGENT_USER_NAME`            | CLI-only display-name fallback.                                                                           |
 | `AGENT_ORG_ID`               | CLI-only active-org fallback when no request context exists. It does not override a browser session.      |

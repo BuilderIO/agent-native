@@ -1941,6 +1941,48 @@ describe("Builder article autosave", () => {
     expect(status.autosave?.state).not.toBe("saved");
   });
 
+  it("saves over a body Builder's editor only re-saved with its empty isRSC fields", async () => {
+    const { executeWrite, ids, live, run } = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    await run("2026-06-29T15:00:40.000Z");
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    const [, [save]] = executeWrite.mock.calls as unknown as [
+      { request: { body: { data: { blocks: unknown[] } } } },
+    ][];
+    const editorSaved = JSON.parse(
+      JSON.stringify(save.request.body.data.blocks, (key, value: unknown) =>
+        key === "component" && value && typeof value === "object"
+          ? { ...value, isRSC: null }
+          : value,
+      ),
+    ) as unknown[];
+    expect(JSON.stringify(editorSaved)).toContain('"isRSC":null');
+    live.blocksHash = builderBlocksHash(editorSaved);
+    live.lastUpdated = LAST_UPDATED_MS + 60_000;
+    live.hasAutosaves = true;
+    await getDb()
+      .update(schema.documents)
+      .set({
+        content:
+          "Typed after the title was saved. Added after Builder's editor saved.",
+        updatedAt: "2026-06-29T15:00:50.000Z",
+      })
+      .where(eq(schema.documents.id, ids.rowDocumentId));
+    await age(ids.sourceId);
+
+    const status = await run("2026-06-29T15:01:40.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(3);
+    const [, , [next]] = executeWrite.mock.calls as unknown as [
+      { request: { body: { data: { blocks: unknown[] } } } },
+    ][];
+    expect(JSON.stringify(next.request.body.data.blocks)).toContain(
+      "Added after Builder's editor saved.",
+    );
+    expect(status.autosave).toMatchObject({ state: "saved", reason: null });
+  });
+
   it("won't save over that body on a retry that has refreshed the row", async () => {
     const { executeWrite, ids, live, refreshSource, run } =
       await createFromTitleThenType("Typed after the title was saved.");
