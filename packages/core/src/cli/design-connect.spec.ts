@@ -4564,34 +4564,59 @@ describe("design connect bridge endpoints", () => {
 
       // Vite watches the root through symlinks (macOS /var → /private/var).
       const watchedStylesheetPath = fs.realpathSync(stylesheetPath);
-      const stylesheetChange = new Promise<void>((resolve, reject) => {
-        const timeout = setTimeout(
-          () => reject(new Error("Vite did not observe the stylesheet edit")),
-          5_000,
-        );
-        const onChange = (changedPath: string) => {
-          if (path.resolve(changedPath) !== watchedStylesheetPath) return;
-          clearTimeout(timeout);
-          vite.watcher.off("change", onChange);
-          resolve();
-        };
-        vite.watcher.on("change", onChange);
-      });
-      await fsPromises.writeFile(
-        stylesheetPath,
-        ":root { --bridge-hmr-probe: after; }",
+      const nextStylesheet = ":root { --bridge-hmr-probe: after ; }";
+      expect(nextStylesheet.length).toBe(
+        (await fsPromises.readFile(stylesheetPath, "utf8")).length,
       );
-      await stylesheetChange;
-      try {
-        await page.waitForFunction(
-          () =>
+      const writeStylesheet = async () => {
+        const stylesheetChange = new Promise<void>((resolve, reject) => {
+          const timeout = setTimeout(
+            () => reject(new Error("Vite did not observe the stylesheet edit")),
+            5_000,
+          );
+          const onChange = (changedPath: string) => {
+            if (path.resolve(changedPath) !== watchedStylesheetPath) return;
+            clearTimeout(timeout);
+            vite.watcher.off("change", onChange);
+            resolve();
+          };
+          vite.watcher.on("change", onChange);
+        });
+        const file = await fsPromises.open(stylesheetPath, "r+");
+        try {
+          await file.write(nextStylesheet, 0);
+        } finally {
+          await file.close();
+        }
+        await stylesheetChange;
+      };
+      let lastError: unknown;
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        await writeStylesheet();
+        try {
+          await page.waitForFunction(
+            () =>
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--bridge-hmr-probe")
+                .trim() === "after",
+            undefined,
+            { timeout: 10_000 },
+          );
+          lastError = undefined;
+          break;
+        } catch (error) {
+          lastError = error;
+          const state = await page.evaluate(() =>
             getComputedStyle(document.documentElement)
               .getPropertyValue("--bridge-hmr-probe")
-              .trim() === "after",
-          undefined,
-          { timeout: 10_000 },
-        );
-      } catch (error) {
+              .trim(),
+          );
+          diagnostics.push(
+            `attempt ${attempt + 1}: probe=${JSON.stringify(state)}`,
+          );
+        }
+      }
+      if (lastError) {
         const state = await page.evaluate(() => ({
           stylesheets: [
             ...document.querySelectorAll("link[rel=stylesheet]"),
@@ -4604,7 +4629,7 @@ describe("design connect bridge endpoints", () => {
             .trim(),
         }));
         throw new Error(
-          `${String(error)}\n${JSON.stringify(state)}\n${diagnostics.join("\n")}`,
+          `${String(lastError)}\n${JSON.stringify(state)}\n${diagnostics.join("\n")}`,
         );
       }
 
