@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Return a 4xx action refusal's authored message from `actionErrorMessage()` while still withholding unexpected server failures.
+Return explicitly authored 4xx refusal messages from `actionErrorMessage()` while withholding text from framework denials and unexpected server failures.

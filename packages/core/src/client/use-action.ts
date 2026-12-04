@@ -222,24 +222,8 @@ export function actionErrorMessage(
     return actionErrorMessage(error.cause) ?? fallback;
   }
   if (error instanceof ActionError) {
-    // Only a 4xx refusal's authored text is safe to show; the server stamps an
-    // unexpected failure's body with a generic message under this code.
-    const { actionMessage: authored, requestId } = (error.cause ?? {}) as {
-      actionMessage?: unknown;
-      requestId?: unknown;
-    };
-    if (
-      requestId &&
-      typeof error.status === "number" &&
-      error.status >= 400 &&
-      error.status < 500 &&
-      error.code !== "action_execution_failed" &&
-      typeof authored === "string" &&
-      authored
-    ) {
-      return authored;
-    }
-    return error.catalogMessage ?? fallback;
+    const cause = error.cause as { actionMessage?: string } | undefined;
+    return cause?.actionMessage ?? error.catalogMessage ?? fallback;
   }
   const value = (error as { actionMessage?: unknown } | undefined)
     ?.actionMessage;
@@ -1071,16 +1055,10 @@ async function performActionFetch<T>(
           ? data.message
           : undefined;
     const requestId = res.headers.get("x-agent-native-request-id");
-    // Only a typed refusal the server marked as such (`error` + `errorCode`, a
-    // Core request id, and the action-message header) is action-authored;
-    // validation, proxy, and framework JSON bodies can share that shape.
+    const hasAuthoredMessage =
+      res.headers.get("x-agent-native-action-message") === "1";
     const actionAuthored =
-      typeof data?.error === "string" &&
-      data.error &&
-      typeof data.errorCode === "string" &&
-      data.errorCode &&
-      requestId &&
-      res.headers.get("x-agent-native-action-message") === "1"
+      hasAuthoredMessage && typeof data?.error === "string" && data.error
         ? data.error
         : undefined;
     const message =
@@ -1089,7 +1067,7 @@ async function performActionFetch<T>(
       res.statusText ||
       `HTTP ${res.status}`;
 
-    if (res.status === 405) {
+    if (res.status === 405 && !hasAuthoredMessage) {
       const requiredMethod = /\bUse (GET|POST|PUT|DELETE)\b/.exec(message)?.[1];
       // A read asked for with the hook's default GET against an action that only answers POST
       // is a false empty state, not a caller mistake, so re-send the same read with POST once.

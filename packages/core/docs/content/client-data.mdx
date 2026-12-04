@@ -354,7 +354,7 @@ try {
 }
 ```
 
-The toast text depends on the failure. A cancelled request shows nothing. Being offline or a timeout shows a short translated message under the title. A `5xx` shows only the title, because the server hides its own error text. A typed, caller-readable `4xx` error from `fail()` or an explicit access denial can show its message; see [Failing an action](/docs/actions-defining#failing). A generic `401`, `403`, or framework denial never exposes server text and uses translated catalog or fallback copy instead.
+The toast text depends on the failure. A cancelled request shows nothing. Being offline or a timeout shows a short translated message under the title. A `5xx` shows only the title, because the server hides its own error text. A typed, caller-readable `4xx` error from `fail()` can show its message; see [Failing an action](/docs/actions-defining#failing). A generic `401`, `403`, or framework denial never exposes server text and uses translated catalog or fallback copy instead.
 
 `AppProviders` always mounts the component that listens for these failures, `WriteFailureToaster`. It shows its toast through the app's `Toaster`, so an app that passes `toaster={null}` must render its own. An app that does not use `AppProviders` renders `<WriteFailureToaster />` from `@agent-native/toolkit/app/shared` inside its `QueryClientProvider` and next to its `Toaster`. Without it, no toast is shown.
 

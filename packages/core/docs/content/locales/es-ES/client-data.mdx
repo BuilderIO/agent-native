@@ -355,7 +355,7 @@ try {
 }
 ```
 
-El texto de la notificación depende del fallo. Una solicitud cancelada no muestra nada. Estar sin conexión o un tiempo de espera muestra un mensaje breve traducido bajo el título. Un `5xx` muestra solo el título, porque el servidor oculta su propio texto de error. Un error `4xx` tipado y legible para quien llama, procedente de `fail()`, o una denegación de acceso explícita, puede mostrar su mensaje; consulta [Hacer fallar una acción](/docs/actions-defining#failing). Un `401`, `403` o denegación del framework genéricos nunca exponen texto del servidor y usan en su lugar texto traducido del catálogo o de reserva.
+El texto de la notificación depende del fallo. Una solicitud cancelada no muestra nada. Estar sin conexión o un tiempo de espera muestra un mensaje breve traducido bajo el título. Un `5xx` muestra solo el título, porque el servidor oculta su propio texto de error. Un error `4xx` tipado y legible para quien llama, procedente de `fail()` puede mostrar su mensaje; consulta [Hacer fallar una acción](/docs/actions-defining#failing). Un `401`, `403` o denegación del framework genéricos nunca exponen texto del servidor y usan en su lugar texto traducido del catálogo o de reserva.
 
 `AppProviders` siempre monta el componente que escucha estos fallos, `WriteFailureToaster`. Este muestra su notificación a través del `Toaster` de la app, así que una app que pasa `toaster={null}` debe renderizar el suyo propio. Una app que no usa `AppProviders` renderiza `<WriteFailureToaster />` de `@agent-native/toolkit/app/shared` dentro de su `QueryClientProvider` y junto a su `Toaster`. Sin él, no se muestra ninguna notificación.
 

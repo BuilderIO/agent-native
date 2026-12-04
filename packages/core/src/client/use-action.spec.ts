@@ -1608,21 +1608,23 @@ describe("actionErrorMessage", () => {
     expect(error.message).toBe("Something went wrong. Try again.");
   });
 
-  it("returns a marked 403 access explanation", async () => {
-    vi.stubGlobal("fetch", async () =>
-      jsonResponse(
-        { error: "No access to this resource.", errorCode: "action_http_403" },
-        { status: 403, headers: actionServerHeaders },
-      ),
-    );
+  it.each([403, 405])(
+    "returns marked %i text without an error code or request ID",
+    async (status) => {
+      vi.stubGlobal("fetch", async () =>
+        jsonResponse(
+          { error: "No access to this resource." },
+          { status, headers: { "X-Agent-Native-Action-Message": "1" } },
+        ),
+      );
 
-    const error: any = await callAction("get-meeting").catch((err) => err);
+      const error = await callAction("get-meeting").catch((err) => err);
 
-    expect(error.status).toBe(403);
-    expect(actionErrorMessage(error, "fallback")).toBe(
-      "No access to this resource.",
-    );
-  });
+      expect(actionErrorMessage(error, "fallback")).toBe(
+        "No access to this resource.",
+      );
+    },
+  );
 
   it("prefers trusted authored 4xx text over a mapped catalog message", async () => {
     const errorI18n = await catalogInstance({
@@ -1727,53 +1729,6 @@ describe("actionErrorMessage", () => {
     expect(actionErrorMessage(error)).toBeUndefined();
   });
 
-  it("returns the catalog message for action_execution_failed on a marked 4xx", async () => {
-    const errorI18n = await catalogInstance({
-      action_execution_failed: "Could not complete that.",
-    });
-    vi.stubGlobal("fetch", async () =>
-      jsonResponse(
-        {
-          error: "Internal server error",
-          errorCode: "action_execution_failed",
-        },
-        { status: 409, headers: actionServerHeaders },
-      ),
-    );
-
-    const error: any = await callAction("create-room", undefined, {
-      errorI18n,
-    }).catch((err) => err);
-
-    expect(error.cause.actionMessage).toBe("Internal server error");
-    expect(actionErrorMessage(error, "fallback")).toBe(
-      "Could not complete that.",
-    );
-  });
-
-  it("returns the catalog message for action_execution_failed on a marked 5xx", async () => {
-    const errorI18n = await catalogInstance({
-      action_execution_failed: "Could not complete that.",
-    });
-    vi.stubGlobal("fetch", async () =>
-      jsonResponse(
-        {
-          error: "Internal server error",
-          errorCode: "action_execution_failed",
-        },
-        { status: 503, headers: actionServerHeaders },
-      ),
-    );
-
-    const error: any = await callAction("create-room", undefined, {
-      errorI18n,
-    }).catch((err) => err);
-
-    expect(actionErrorMessage(error, "fallback")).toBe(
-      "Could not complete that.",
-    );
-  });
-
   it("falls back for an unexpected server failure", async () => {
     vi.stubGlobal("fetch", async () =>
       jsonResponse(
@@ -1781,13 +1736,13 @@ describe("actionErrorMessage", () => {
           error: "Internal server error",
           errorCode: "action_execution_failed",
         },
-        { status: 503, headers: unmarkedActionHeaders },
+        { status: 500, headers: unmarkedActionHeaders },
       ),
     );
 
     const error: any = await callAction("create-room").catch((err) => err);
 
-    expect(actionErrorMessage(error)).not.toBe("Internal server error");
+    expect(actionErrorMessage(error)).toBeUndefined();
     expect(actionErrorMessage(error, "fallback")).toBe("fallback");
   });
 
@@ -1795,7 +1750,7 @@ describe("actionErrorMessage", () => {
     vi.stubGlobal("fetch", async () =>
       jsonResponse(
         { statusCode: 400, message: "Invalid payload for upstream route" },
-        { status: 400, headers: actionServerHeaders },
+        { status: 400, headers: unmarkedActionHeaders },
       ),
     );
 

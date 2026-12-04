@@ -7,8 +7,6 @@ import type { ActionRunContext } from "../action.js";
 import { defineAction } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import { McpOAuthRefreshUnavailableError } from "../mcp-client/oauth-client.js";
-import { SAVE_CONFLICT_ERROR_CODE } from "../save-conflict/index.js";
-import { UI_CAPABILITY_REQUIRED_ERROR_CODE } from "../shared/action-error-codes.js";
 import type { AuthSession } from "./auth.js";
 import {
   getRequestContext,
@@ -1658,7 +1656,8 @@ describe("mountActionRoutes", () => {
     expect(observedAuthUserId).toBeUndefined();
   });
 
-  it("preserves typed action contract conflicts without exposing arbitrary errors", async () => {
+  it("preserves a framework contract conflict without marking it as authored", async () => {
+    mockResolveOrgScopeForEmail.mockResolvedValue({ status: "personal" });
     const { ActionContractError } = await import("../action.js");
     const { mountActionRoutes } = await import("./action-routes.js");
     const mounted: Array<{ path: string; handler: any }> = [];
@@ -1689,9 +1688,9 @@ describe("mountActionRoutes", () => {
       errorCode: "SCHEMA_REVISION_CONFLICT",
       details: { expected: "before", actual: "after" },
     });
-    expect((event as any)._responseHeaders).toMatchObject({
-      "x-agent-native-action-message": "1",
-    });
+    expect((event as any)._responseHeaders).not.toHaveProperty(
+      "x-agent-native-action-message",
+    );
   });
 
   it("types a transaction conflict as a 409 without marking its text as user-authored", async () => {
@@ -1730,7 +1729,7 @@ describe("mountActionRoutes", () => {
   });
 
   describe("action-message marker", () => {
-    async function failWith(thrower: () => never) {
+    async function failWith(run: () => unknown) {
       mockResolveOrgScopeForEmail.mockResolvedValue({ status: "personal" });
       const { mountActionRoutes } = await import("./action-routes.js");
       const mounted: Array<{ path: string; handler: any }> = [];
@@ -1742,7 +1741,7 @@ describe("mountActionRoutes", () => {
         },
         {
           updateItem: {
-            run: vi.fn(async () => thrower()),
+            run: vi.fn(async () => run()),
             http: { method: "POST" as const },
           },
         } as any,
@@ -1753,71 +1752,120 @@ describe("mountActionRoutes", () => {
       return {
         result,
         status: event._status,
-        marked: Boolean(
-          event._responseHeaders?.["x-agent-native-action-message"],
-        ),
+        headers: event._responseHeaders as Record<string, string>,
       };
     }
 
-    it("marks fail() and explicit access explanations as authored", async () => {
-      const { ForbiddenError } = await import("../sharing/errors.js");
-      const { fail } = await import("../scripts/utils.js");
+    async function expectHiddenDenial(run: () => unknown, message: string) {
+      const { actionErrorMessage, callAction } =
+        await import("../client/use-action.js");
+      const { result, status, headers } = await failWith(run);
+      expect(status).toBe(403);
+      expect(result).toEqual({ error: message, errorCode: "action_http_403" });
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
 
-      await expect(
-        failWith(() =>
-          fail("No such meeting", { errorCode: "not_found", statusCode: 404 }),
-        ),
-      ).resolves.toMatchObject({ status: 404, marked: true });
-      await expect(
-        failWith(() => {
-          throw new ForbiddenError("No access to this resource.");
+      vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+        Response.json(result, { status, headers }),
+      );
+      const error = await callAction("updateItem").catch((err) => err);
+      expect(actionErrorMessage(error, "Could not update the item.")).toBe(
+        "Could not update the item.",
+      );
+    }
+
+    it("leaves a resource access denial from inside the run unmarked", async () => {
+      const { pgTable, text } = await import("drizzle-orm/pg-core");
+      const { assertAccess } = await import("../sharing/access.js");
+      const { registerShareableResource } =
+        await import("../sharing/registry.js");
+      const type = "action-message-test-resource";
+      registerShareableResource({
+        type,
+        resourceTable: pgTable("action_message_test_resources", { id: text() }),
+        sharesTable: pgTable("action_message_test_shares", { id: text() }),
+        displayName: "Test resource",
+        getDb: () => ({
+          select: () => ({ from: () => ({ where: async () => [] }) }),
         }),
-      ).resolves.toEqual({
-        result: {
-          error: "No access to this resource.",
-          errorCode: "action_http_403",
-        },
-        status: 403,
-        marked: true,
       });
+
+      await expectHiddenDenial(
+        () => assertAccess(type, "missing-resource"),
+        `No access to ${type} missing-resource`,
+      );
     });
 
-    it("leaves a default ForbiddenError unmarked", async () => {
-      const { ForbiddenError } = await import("../sharing/errors.js");
-
-      await expect(
-        failWith(() => {
-          throw new ForbiddenError();
-        }),
-      ).resolves.toEqual({
-        result: { error: "Forbidden", errorCode: "action_http_403" },
-        status: 403,
-        marked: false,
-      });
+    it("leaves an action access policy denial from inside the run unmarked", async () => {
+      const { assertActionAccess } =
+        await import("../authorization/check-action.js");
+      await expectHiddenDenial(
+        () =>
+          assertActionAccess(
+            {
+              scope: "resource",
+              resource: { type: "design", idFrom: "designId" },
+            },
+            {},
+          ),
+        "The action did not provide designId for design.",
+      );
     });
 
-    it.each([
-      ["transaction_conflict", 409],
-      [SAVE_CONFLICT_ERROR_CODE, 409],
-      ["approval_required", 409],
-      [UI_CAPABILITY_REQUIRED_ERROR_CODE, 403],
-      ["invalid_action_request_body", 400],
-      ["mcp_widget_query_too_large", 400],
-    ])("leaves a typed %s refusal unmarked", async (errorCode, statusCode) => {
+    it("does not mark framework contract errors with new codes", async () => {
       const { ActionContractError } = await import("../action.js");
-
-      await expect(
-        failWith(() => {
-          throw new ActionContractError("Written for the agent.", {
-            errorCode,
-            statusCode,
-          });
-        }),
-      ).resolves.toMatchObject({
-        result: { error: "Written for the agent.", errorCode },
-        status: statusCode,
-        marked: false,
+      const { status, headers } = await failWith(() => {
+        throw new ActionContractError("Configure BUILDER_PUBLIC_KEY.", {
+          errorCode: "builder_legacy_public_key_required",
+          statusCode: 400,
+        });
       });
+      expect(status).toBe(400);
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
+    });
+
+    it("marks declared no-write refusals but not an unmarked NoWriteError", async () => {
+      const { defineActionErrors, NoWriteError } = await import("../action.js");
+      const errors = defineActionErrors("name_taken");
+      const authored = await failWith(() =>
+        errors.noWrite("That name is taken.", "name_taken"),
+      );
+      expect(authored.headers).toHaveProperty(
+        "x-agent-native-action-message",
+        "1",
+      );
+
+      const unmarked = await failWith(() => {
+        throw new NoWriteError("Framework refusal", {
+          errorCode: "name_taken",
+        });
+      });
+      expect(unmarked.headers).not.toHaveProperty(
+        "x-agent-native-action-message",
+      );
+    });
+
+    it("does not mark a fail() 5xx with a validation-like message", async () => {
+      const { fail } = await import("../action.js");
+      const { status, headers } = await failWith(() =>
+        fail("Invalid action parameters for upstream service", {
+          statusCode: 503,
+        }),
+      );
+      expect(status).toBe(503);
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
+    });
+
+    it("does not let fail() opt in with the reserved unexpected failure code", async () => {
+      const { fail } = await import("../action.js");
+      const { result, status, headers } = await failWith(() =>
+        fail("Not caller-facing.", { errorCode: "action_execution_failed" }),
+      );
+      expect(status).toBe(500);
+      expect(result).toEqual({
+        error: "Internal server error",
+        errorCode: "action_execution_failed",
+      });
+      expect(headers).not.toHaveProperty("x-agent-native-action-message");
     });
   });
 

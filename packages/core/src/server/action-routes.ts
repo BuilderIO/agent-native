@@ -25,6 +25,7 @@ import {
   isActionContractError,
   isActionExposedToExternalAgents,
   isAgentActionStopError,
+  isAuthoredActionError,
   failedCallEmitsChange,
   recordInvalidActionCall,
   preparedCallArguments,
@@ -60,7 +61,6 @@ import {
   workspaceAppAccessUnavailableBody,
 } from "../org/workspace-app-access-outcome.js";
 import { checkWorkspaceAppAccessForRequest } from "../org/workspace-app-access-request.js";
-import { SAVE_CONFLICT_ERROR_CODE } from "../save-conflict/index.js";
 import {
   ACTION_BROWSER_PERSIST_ALLOW,
   ACTION_BROWSER_PERSIST_HEADER,
@@ -70,6 +70,7 @@ import {
   ACTION_CHANGE_MARKER_HEADER,
 } from "../shared/action-change-marker-header.js";
 import {
+  ACTION_EXECUTION_FAILED_ERROR_CODE,
   LLM_PROVIDER_MISSING_ERROR_CODE,
   LLM_PROVIDER_MISSING_STATUS,
   UI_CAPABILITY_REQUIRED_ERROR_CODE,
@@ -99,7 +100,6 @@ import {
   shouldAllowMcpEmbedCredentials,
 } from "../shared/mcp-embed-headers.js";
 import { PRIVATE_ACTION_SCOPE_HEADER } from "../shared/private-action-scope.js";
-import { ForbiddenError } from "../sharing/errors.js";
 import {
   countActionFailure,
   countCredentialState,
@@ -152,17 +152,6 @@ import {
   isVisualEditCapability,
   isVisualEditCapabilityAction,
 } from "./visual-edit-capability.js";
-
-// Typed 4xx errors Core raises with text written for the agent or the
-// framework, not for the person at the UI. Everything else typed is marked.
-const UNAUTHORED_ACTION_ERROR_CODES: ReadonlySet<string> = new Set([
-  "transaction_conflict",
-  SAVE_CONFLICT_ERROR_CODE,
-  "approval_required",
-  UI_CAPABILITY_REQUIRED_ERROR_CODE,
-  "invalid_action_request_body",
-  "mcp_widget_query_too_large",
-]);
 
 declare const __AGENT_NATIVE_BUILD_ID__: string | undefined;
 declare const __AGENT_NATIVE_CLIENT_COMPATIBILITY_VERSION__: string | undefined;
@@ -1877,9 +1866,11 @@ function mountActionRoutesInternal(
                 );
               }
               const msg = err?.message ?? String(err);
+              const authoredRefusal = isAuthoredActionError(err);
               const pgNulByteError = isPgInvalidNulByteError(err);
               const isValidationError =
-                msg.startsWith("Invalid action parameters") || pgNulByteError;
+                !authoredRefusal &&
+                (msg.startsWith("Invalid action parameters") || pgNulByteError);
               const explicitStatus =
                 typeof err?.statusCode === "number"
                   ? err.statusCode
@@ -1972,23 +1963,7 @@ function mountActionRoutesInternal(
                   isActionContractError(err) ||
                   isAgentActionStopError(err) ||
                   markedExpected;
-                // Only typed refusals vouch for their text; validation and
-                // arbitrary explicit-status errors share this body shape. The
-                // client only surfaces 4xx authored messages, so typed 5xx
-                // responses stay unmarked. A `ForbiddenError` vouches for its
-                // text only when it carries one beyond the default and came
-                // from a run: earlier denials are framework-raised.
-                const authoredRefusal =
-                  isContractError ||
-                  (err instanceof ForbiddenError &&
-                    runContext !== undefined &&
-                    err.message !== "Forbidden");
-                if (
-                  authoredRefusal &&
-                  status >= 400 &&
-                  status < 500 &&
-                  !UNAUTHORED_ACTION_ERROR_CODES.has(err?.errorCode)
-                ) {
+                if (authoredRefusal && status >= 400 && status < 500) {
                   setResponseHeader(
                     event,
                     "X-Agent-Native-Action-Message",
@@ -2046,7 +2021,7 @@ function mountActionRoutesInternal(
               });
               return {
                 error: "Internal server error",
-                errorCode: "action_execution_failed",
+                errorCode: ACTION_EXECUTION_FAILED_ERROR_CODE,
               };
             }
           },
