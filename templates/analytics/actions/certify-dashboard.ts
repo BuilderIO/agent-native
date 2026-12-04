@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -13,6 +13,8 @@ export default defineAction({
   description:
     "Certify a saved SQL Analytics dashboard for its current version. Requires organization owner/admin access; later dashboard edits make the certification stale.",
   schema: z.object({ id: z.string().min(1).describe("The dashboard ID") }),
+  mcpTool: "search",
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   run: async ({ id }) => {
     const admin = await requireAnalyticsAdminContext({
       userEmail: getRequestUserEmail(),

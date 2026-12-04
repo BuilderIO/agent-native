@@ -662,7 +662,9 @@ describe("handleMcpConnect", () => {
       getSessionMock.mockResolvedValue({ email: "u@example.com" });
       const res = await handleMcpConnect(ev({ acceptLanguage: "es-ES" }), "/");
       const body = await res.text();
-      expect(body).toContain("Haz clic en Añadir a Claude.");
+      expect(body).toContain(
+        "Selecciona Añadir a Claude para abrir Connectors.",
+      );
       expect(body).not.toContain("Click Add to Claude.");
       expect(body).toContain("Tu URL de MCP");
       expect(body).toContain("Conexiones existentes");
@@ -705,7 +707,9 @@ describe("handleMcpConnect", () => {
         "/",
       );
       const body = await res.text();
-      expect(body).toContain("Haz clic en Añadir a Claude.");
+      expect(body).toContain(
+        "Selecciona Añadir a Claude para abrir Connectors.",
+      );
       expect(body).not.toContain("Click Add to Claude.");
       expect(body).toContain('<html lang="es-ES" dir="ltr">');
     });
@@ -2045,5 +2049,28 @@ describe("connect identity", () => {
     expect(claude.searchParams.get("connectorUrl")).toBe(
       "https://beta.mail.agent-native.com/mcp",
     );
+  });
+
+  it("serves public app-aware llms.txt instructions for external agents", async () => {
+    vi.stubEnv("APP_URL", "https://fleet.agent-native.com");
+    defineAppConfig({ app: { id: "fleet" } });
+    const res = await handleMcpConnect(ev({ method: "GET" }), "/llms.txt", {
+      appName: "Fleet",
+    });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/markdown");
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+    const text = await res.text();
+    expect(text).toContain("# Connect to Fleet");
+    expect(text).toContain("https://fleet.agent-native.com/mcp");
+    expect(text).toContain("agent-native-fleet");
+    expect(text).toContain("ChatGPT Web & Claude Web");
+
+    const headRes = await handleMcpConnect(ev({ method: "HEAD" }), "/llms.txt");
+    expect(headRes.status).toBe(200);
+    expect(await headRes.text()).toBe("");
+
+    const postRes = await handleMcpConnect(ev({ method: "POST" }), "/llms.txt");
+    expect(postRes.status).toBe(405);
   });
 });

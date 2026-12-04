@@ -81,6 +81,7 @@ const {
   denyAgentToolApproval,
   hashAgentToolApprovalKey,
   isAgentToolAlwaysAllowed,
+  listAgentToolApprovalPolicies,
   resolveAgentToolApprovalTurnId,
   setAgentToolApprovalPolicy,
 } = await import("./tool-approval-store.js");
@@ -742,5 +743,64 @@ describe("tool approvals bound to a revision", () => {
 
     await expect(allowed("r1")).resolves.toBe(false);
     await expect(allowed()).resolves.toBe(false);
+  });
+});
+
+describe("saved choices the Approvals list reads", () => {
+  const choose = (
+    binding: { ownerEmail?: string; orgId?: string | null; toolName: string },
+    enabled: boolean,
+    approvalId?: string,
+  ) =>
+    setAgentToolApprovalPolicy({
+      binding: { ...scope, ...binding },
+      enabled,
+      ...(approvalId ? { approvalId } : {}),
+    });
+  const byTool = <T extends { toolName: string }>(rows: T[]) =>
+    [...rows].sort((a, b) => a.toolName.localeCompare(b.toolName));
+
+  it("lists one person's choices in one organization, on or off, with their revisions", async () => {
+    await choose({ toolName: "send-email" }, true);
+    await choose({ toolName: "delete-draft" }, false);
+    await choose(
+      { toolName: call.toolName },
+      true,
+      await createAgentToolApproval({ ...call, toolRevision: "r1" }),
+    );
+    await choose(
+      { ownerEmail: "other@example.com", toolName: "archive-thread" },
+      true,
+    );
+    await choose({ orgId: "org-2", toolName: "archive-thread" }, true);
+    await choose({ orgId: null, toolName: "publish-page" }, true);
+
+    expect(
+      byTool(
+        await listAgentToolApprovalPolicies({
+          ownerEmail: " Owner@Example.com ",
+          orgId: scope.orgId,
+        }),
+      ),
+    ).toEqual([
+      { toolName: "delete-draft", toolRevision: null, enabled: false },
+      { toolName: call.toolName, toolRevision: "r1", enabled: true },
+      { toolName: "legacy-tool", toolRevision: null, enabled: true },
+      { toolName: "send-email", toolRevision: null, enabled: true },
+    ]);
+    expect(
+      await listAgentToolApprovalPolicies({
+        ownerEmail: scope.ownerEmail,
+        orgId: null,
+      }),
+    ).toEqual([
+      { toolName: "publish-page", toolRevision: null, enabled: true },
+    ]);
+  });
+
+  it("refuses a read without an owner", async () => {
+    await expect(
+      listAgentToolApprovalPolicies({ ownerEmail: "  " }),
+    ).rejects.toThrow("Approval policy owner is required.");
   });
 });

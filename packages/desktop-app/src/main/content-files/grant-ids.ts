@@ -2,6 +2,8 @@ import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
+import { sameContentFolderPath } from "./grant-store";
+
 const ID_KEY_FILE = "content-file-id-key";
 const ID_KEY_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 
@@ -45,7 +47,8 @@ export function persistentContentFilesGrantId(
 ): string {
   const resolved = path.resolve(folder);
   const existing = Object.values(grants).find(
-    (grant) => grant.kind !== "temporary" && grant.path === resolved,
+    (grant) =>
+      grant.kind !== "temporary" && sameContentFolderPath(grant.path, resolved),
   );
   if (existing) return existing.id;
   const digest = createHmac("sha256", key).update(resolved).digest("base64url");

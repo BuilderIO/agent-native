@@ -16,12 +16,14 @@ import {
 } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
+import { announceContentRecordsCreated } from "../server/lib/content-record-events.js";
 import {
   assertUnswitchedCollectionRows,
   isUnsupportedBodyWriter,
   lockLegacyBodyWrites,
 } from "../server/lib/document-body-revision.js";
 import { firstRow } from "../server/lib/first-row.js";
+import { syncPageLinks, syncPageLinksMany } from "../server/lib/page-links.js";
 import type {
   ContentDatabase,
   ContentDatabaseBodyHydration,
@@ -149,6 +151,7 @@ import {
   withBuilderCmsEditConflicts,
 } from "./_builder-cms-unpublished-changes.js";
 import {
+  builderCmsWriteModeConfirmed,
   builderCmsWriteSettingsFromJson,
   mergeBuilderCmsWriteSettingsIntoJson,
 } from "./_builder-cms-write-settings.js";
@@ -254,6 +257,7 @@ type SourceMetadataRecord = {
   pushModeLabel?: string | null;
   pushModeDescription?: string | null;
   writeMode?: ContentDatabaseSource["metadata"]["writeMode"];
+  writeModeModel?: string | null;
   allowPublicationTransitions?: boolean;
   notes?: string | null;
   readMode?: string | null;
@@ -361,6 +365,7 @@ export async function mutateContentDatabaseSourceMetadata(args: {
       .where(
         and(
           eq(schema.contentDatabaseSources.id, args.sourceId),
+          eq(schema.contentDatabaseSources.sourceTable, current.sourceTable),
           eq(
             schema.contentDatabaseSources.capabilitiesJson,
             current.capabilitiesJson,
@@ -997,7 +1002,7 @@ function maxRisk(
 function stagedPublicationTransitionForRow(args: {
   source: Pick<
     ContentDatabaseSourceRowDb,
-    "sourceType" | "capabilitiesJson" | "metadataJson"
+    "sourceType" | "sourceTable" | "capabilitiesJson" | "metadataJson"
   >;
   row:
     | Pick<ContentDatabaseSourceRecordRowDb, "sourceValuesJson">
@@ -2983,6 +2988,13 @@ async function processBuilderBodyHydrationJob(
         .where(and(eq(schema.documents.id, row.documentId), contentCas))
         .returning({ id: schema.documents.id });
       wroteBody = Boolean(updatedDocument);
+      if (wroteBody) {
+        await syncPageLinks(tx as unknown as ReturnType<typeof getDb>, {
+          documentId: row.documentId,
+          before: currentContent,
+          after: nextContent,
+        });
+      }
     }
     if (shouldWriteBody && !wroteBody) {
       await leaveBuilderBodyHydrationPending(tx, {
@@ -3530,6 +3542,14 @@ async function persistPristineBuilderBodyHydrationsInBulk(
             "Builder body hydration document changed.",
           );
         }
+        await syncPageLinksMany(
+          tx as unknown as ReturnType<typeof getDb>,
+          batch.map((row) => ({
+            documentId: row.job.documentId,
+            before: row.documentContent,
+            after: row.content,
+          })),
+        );
 
         const updatedSourceRows = await tx
           .update(schema.contentDatabaseSourceRows)
@@ -4564,13 +4584,49 @@ function htmlMediaAttribute(tag: string, name: string) {
   return match?.[1] ?? match?.[2] ?? null;
 }
 
+function normalizeUnsourcedBuilderCreateProseImages(prose: string) {
+  return prose.replace(
+    /(`+)(?:(?!\n[ \t]*\n)[\s\S])*?\1|<img\b[^>]*\/?\s*>/gi,
+    (tag) => {
+      if (tag.startsWith("`")) return tag;
+      const src = htmlMediaAttribute(tag, "src");
+      if (!src) return tag;
+      const alt = htmlMediaAttribute(tag, "alt") ?? "";
+      return `![${alt.replace(/]/g, "\\]")}](${src.replace(/\)/g, "%29")})`;
+    },
+  );
+}
+
 function normalizeUnsourcedBuilderCreateMdx(content: string) {
-  return content.replace(/<img\b[^>]*\/?\s*>/gi, (tag) => {
-    const src = htmlMediaAttribute(tag, "src");
-    if (!src) return tag;
-    const alt = htmlMediaAttribute(tag, "alt") ?? "";
-    return `![${alt.replace(/]/g, "\\]")}](${src.replace(/\)/g, "%29")})`;
-  });
+  const output: string[] = [];
+  let prose: string[] = [];
+  let fence: { mark: string; length: number } | null = null;
+  const flushProse = () => {
+    if (!prose.length) return;
+    output.push(normalizeUnsourcedBuilderCreateProseImages(prose.join("\n")));
+    prose = [];
+  };
+  for (const line of content.split("\n")) {
+    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence) {
+      output.push(line);
+      if (
+        marker?.charAt(0) === fence.mark &&
+        marker.length >= fence.length &&
+        line.trim() === marker
+      ) {
+        fence = null;
+      }
+    } else if (marker) {
+      flushProse();
+      output.push(line);
+      fence = { mark: marker.charAt(0), length: marker.length };
+    } else {
+      prose.push(line);
+    }
+  }
+  flushProse();
+  return output.join("\n");
 }
 
 export async function builderBodyChangeForUnsourcedLocalCreate(args: {
@@ -6296,14 +6352,18 @@ async function loadSourceSnapshot(
     ),
   ];
   const metadata = parseObject<SourceMetadataRecord>(source.metadataJson) ?? {};
-  const normalizedWriteMode =
-    metadata.writeMode === "read_only" ||
-    metadata.writeMode === "stage_only" ||
-    metadata.writeMode === "publish_updates"
+  const sourceType = normalizeSourceType(source.sourceType);
+  const writeModeUnconfirmed =
+    sourceType === "builder-cms" &&
+    !builderCmsWriteModeConfirmed(source.sourceTable, metadata);
+  const normalizedWriteMode = writeModeUnconfirmed
+    ? "read_only"
+    : metadata.writeMode === "read_only" ||
+        metadata.writeMode === "stage_only" ||
+        metadata.writeMode === "publish_updates"
       ? metadata.writeMode
       : undefined;
   const capabilities = normalizeCapabilities(source.capabilitiesJson);
-  const sourceType = normalizeSourceType(source.sourceType);
   if (sourceType === LOCAL_FOLDER_SOURCE_TYPE) {
     capabilities.liveWritesEnabled =
       metadata.liveBridgeEnabled === true &&
@@ -6344,12 +6404,16 @@ async function loadSourceSnapshot(
       primaryKey: metadata.primaryKey ?? "id",
       titleField: metadata.titleField ?? "title",
       naturalKeyField: metadata.naturalKeyField ?? null,
-      pushMode: metadata.pushMode ?? "none",
-      pushModeLabel: metadata.pushModeLabel ?? null,
-      pushModeDescription: metadata.pushModeDescription ?? null,
+      pushMode: writeModeUnconfirmed ? "none" : (metadata.pushMode ?? "none"),
+      pushModeLabel: writeModeUnconfirmed
+        ? null
+        : (metadata.pushModeLabel ?? null),
+      pushModeDescription: writeModeUnconfirmed
+        ? null
+        : (metadata.pushModeDescription ?? null),
       writeMode: normalizedWriteMode,
       allowPublicationTransitions:
-        metadata.allowPublicationTransitions === true,
+        !writeModeUnconfirmed && metadata.allowPublicationTransitions === true,
       notes: metadata.notes ?? null,
       readMode: metadata.readMode ?? null,
       connectionId: metadata.connectionId ?? null,
@@ -8908,6 +8972,14 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
                 },
               };
             });
+          await announceContentRecordsCreated(
+            importedItems.map((item) => ({
+              database: args.database,
+              itemId: item.id,
+              documentId: item.document.id,
+            })),
+            "sync",
+          );
           return {
             imported: insertedItemIds.size,
             importedEntriesByDocumentId,
@@ -9829,11 +9901,18 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
         capabilitiesJson: schema.contentDatabaseSources.capabilitiesJson,
         metadataJson: schema.contentDatabaseSources.metadataJson,
         lastSourceUpdatedAt: schema.contentDatabaseSources.lastSourceUpdatedAt,
+        sourceTable: schema.contentDatabaseSources.sourceTable,
       })
       .from(schema.contentDatabaseSources)
       .where(eq(schema.contentDatabaseSources.id, args.sourceId))
       .limit(1);
     if (!currentSource) throw new Error("Builder source not found.");
+    if (currentSource.sourceTable !== args.sourceTable) {
+      fail(
+        "Builder source now reads a different model; this read is out of date.",
+        { errorCode: "builder_source_model_changed", statusCode: 409 },
+      );
+    }
     const currentMetadata = parseObject<SourceMetadataRecord>(
       currentSource.metadataJson,
     );
@@ -9893,6 +9972,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
       .where(
         and(
           eq(schema.contentDatabaseSources.id, args.sourceId),
+          eq(schema.contentDatabaseSources.sourceTable, args.sourceTable),
           currentSource.metadataJson === null
             ? isNull(schema.contentDatabaseSources.metadataJson)
             : eq(

@@ -3,6 +3,7 @@ import { appPath } from "@agent-native/core/client/api-path";
 import { type CollabUser } from "@agent-native/core/client/collab";
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { useLabState } from "@agent-native/core/client/labs";
 import {
   openMcpAppHostLink,
   useIsMcpAppWidgetEmbed,
@@ -33,6 +34,8 @@ import type {
   Document,
   DocumentSourceInfo,
 } from "@shared/api";
+import { isCollectionFormPage } from "@shared/form-page-schemas";
+import { CONTENT_RULES } from "@shared/labs";
 import {
   IconArrowBarDown,
   IconArrowBarUp,
@@ -83,6 +86,8 @@ import {
   designShareDetail,
 } from "./design-screen/design-screen-share";
 import { useDesignScreenShareCheck } from "./design-screen/use-design-screen-share";
+import { useFormCanvas } from "./form-canvas/form-canvas-context";
+import { ShareFormButton } from "./form-canvas/ShareFormPanel";
 
 const NO_CHARTS: AnalyticsChartData[] = [];
 // A widget can't make a page public when that would carry sub-pages: core
@@ -168,6 +173,7 @@ import { cn } from "@/lib/utils";
 
 import { type AgentLevel, AgentLevelNote, useAgentLevel } from "./AgentLevel";
 import { AutoSyncToggle } from "./AutoSyncToggle";
+import { ContentRulesDialog } from "./database/ContentRulesDialog";
 import {
   DatabaseExportDialog,
   type DatabaseExportContext,
@@ -177,7 +183,9 @@ import {
   leaveEscapeToPagePanel,
 } from "./document-page-panel-state";
 import { DocumentPanelTabs } from "./DocumentPanelTabs";
+import { MenuSwitchItem } from "./MenuSwitchItem";
 import { usePreviewControls } from "./preview-controls";
+import { usePageFullWidth } from "./use-page-full-width";
 import {
   VersionHistoryPanel,
   type HistoryRestoreApplyResult,
@@ -900,6 +908,7 @@ interface DocumentToolbarProps {
   onDelete?: () => Promise<void>;
   isFavorite?: boolean;
   onToggleFavorite?: (isFavorite: boolean) => void;
+  fullWidth?: boolean;
   utilityPanel: DocumentPagePanelTab | null;
   pageChecksCount?: ReactNode;
   checksToLookAt?: number;
@@ -1076,6 +1085,7 @@ export function DocumentToolbar({
   onDelete,
   isFavorite = false,
   onToggleFavorite,
+  fullWidth,
   utilityPanel,
   pageChecksCount,
   checksToLookAt = 0,
@@ -1147,6 +1157,21 @@ export function DocumentToolbar({
   // A widget shares only through a write grant, and not a document its
   // viewer cannot edit; the app shares everything it does not hold read-only.
   const shareAvailable = canShare && (inWidget ? writeWidget : !readOnly);
+  const formCanvas = useFormCanvas();
+  const formPage = formCanvas?.mode === "edit" ? formCanvas.form : null;
+  const shareFormTarget = useMemo(
+    () =>
+      formPage &&
+      isCollectionFormPage(formPage) &&
+      formPage.canEdit &&
+      !inWidget &&
+      !floating &&
+      !readOnly
+        ? { databaseId: formPage.databaseId, viewId: formPage.viewId }
+        : null,
+    [floating, formPage, inWidget, readOnly],
+  );
+  const [shareFormOpen, setShareFormOpen] = useState(false);
   const pageActionsButtonRef = useRef<HTMLButtonElement | null>(null);
   const floatShareTriggerRef = useRef<HTMLButtonElement | null>(null);
   const shareClosedByTriggerRef = useRef(false);
@@ -1342,6 +1367,7 @@ export function DocumentToolbar({
   const [shareInitialTab, setShareInitialTab] = useState("share");
   const shareActionRef = useRef<ShareButtonActionHandle>(null);
   const agentLevel = useAgentLevel(documentId, savedAgentLevel);
+  const setPageFullWidth = usePageFullWidth(documentId, fullWidth === true);
   const [autoSync, setAutoSync] = useLocalStorage(
     `notion-auto-sync:${documentId}`,
     false,
@@ -1400,6 +1426,10 @@ export function DocumentToolbar({
   >(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [databaseExportOpen, setDatabaseExportOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const rulesLab = useLabState(CONTENT_RULES);
+  const showRules =
+    Boolean(databaseExportContext) && canEdit && !readOnly && rulesLab.enabled;
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -2076,6 +2106,19 @@ export function DocumentToolbar({
               onOpen={handleOpenAgentsTab}
             />
           ) : null}
+          {shareFormTarget ? (
+            <ShareFormButton
+              form={shareFormTarget}
+              formName={
+                formPage && isCollectionFormPage(formPage)
+                  ? formPage.viewName
+                  : undefined
+              }
+              open={shareFormOpen}
+              onOpenChange={setShareFormOpen}
+              hideTrigger={shareInMenu}
+            />
+          ) : null}
           {shareAvailable ? (
             isLocalFileDocument ? (
               shareInMenu ? null : (
@@ -2448,6 +2491,11 @@ export function DocumentToolbar({
               ) : shareInMenu ? (
                 <>
                   <DropdownMenuGroup>
+                    {shareFormTarget ? (
+                      <DropdownMenuItem onSelect={() => setShareFormOpen(true)}>
+                        {t("formShare.shareForm")}
+                      </DropdownMenuItem>
+                    ) : null}
                     {!isLocalFileDocument ? (
                       <DropdownMenuItem
                         onSelect={() => setShareRequested(true)}
@@ -2508,15 +2556,25 @@ export function DocumentToolbar({
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
-              {!readOnly && onToggleFavorite ? (
+              {fullWidth !== undefined || (!readOnly && onToggleFavorite) ? (
                 <>
-                  <DropdownMenuItem
-                    onSelect={() => onToggleFavorite(!isFavorite)}
-                  >
-                    {isFavorite
-                      ? t("editor.toolbar.unpin")
-                      : t("editor.toolbar.pin")}
-                  </DropdownMenuItem>
+                  {fullWidth !== undefined ? (
+                    <MenuSwitchItem
+                      checked={fullWidth}
+                      onToggle={() => void setPageFullWidth(!fullWidth)}
+                    >
+                      {t("editor.toolbar.fullWidth")}
+                    </MenuSwitchItem>
+                  ) : null}
+                  {!readOnly && onToggleFavorite ? (
+                    <DropdownMenuItem
+                      onSelect={() => onToggleFavorite(!isFavorite)}
+                    >
+                      {isFavorite
+                        ? t("editor.toolbar.unpin")
+                        : t("editor.toolbar.pin")}
+                    </DropdownMenuItem>
+                  ) : null}
                   <DropdownMenuSeparator />
                 </>
               ) : null}
@@ -2555,6 +2613,11 @@ export function DocumentToolbar({
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
+                  {showRules ? (
+                    <DropdownMenuItem onSelect={() => setRulesOpen(true)}>
+                      {t("contentRules.menuItem")}
+                    </DropdownMenuItem>
+                  ) : null}
                   {databaseExportContext ? (
                     <DropdownMenuItem
                       onSelect={() => setDatabaseExportOpen(true)}
@@ -2983,6 +3046,13 @@ export function DocumentToolbar({
             open={databaseExportOpen}
             onOpenChange={setDatabaseExportOpen}
           />
+          {showRules ? (
+            <ContentRulesDialog
+              documentId={documentId}
+              open={rulesOpen}
+              onOpenChange={setRulesOpen}
+            />
+          ) : null}
         </>
       )}
     </>

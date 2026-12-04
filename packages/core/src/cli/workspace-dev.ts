@@ -1617,6 +1617,7 @@ export async function runWorkspaceDev(
             name: app.name,
             description: app.description,
             path: `/${app.id}`,
+            url: `${gatewayUrl}/${app.id}`,
             audience: app.audience,
             publicPaths: app.publicPaths,
             protectedPaths: app.protectedPaths,

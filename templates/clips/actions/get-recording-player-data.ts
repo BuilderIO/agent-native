@@ -1,4 +1,4 @@
-import { defineAction, embedApp } from "@agent-native/core";
+import { defineAction } from "@agent-native/core";
 import { readAppState } from "@agent-native/core/application-state";
 import { buildDeepLink, signShortLivedToken } from "@agent-native/core/server";
 import { resolveAccess, ForbiddenError } from "@agent-native/core/sharing";
@@ -9,7 +9,7 @@ import {
   recordingEmbedProvider,
 } from "@shared/embed-provider";
 import { isImageRecording, resolveRecordingKind } from "@shared/recording-kind";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { trimsRevisionOf } from "../app/lib/timestamp-mapping.js";
@@ -147,16 +147,7 @@ export default defineAction({
     recordingId: z.string().describe("Recording ID"),
     transcriptOffset: z.coerce.number().int().min(0).optional(),
   }),
-  mcpApp: {
-    compactCatalog: true,
-    resource: embedApp({
-      title: "Clip player",
-      description: "Open this recording in the real Clips player.",
-      iframeTitle: "Agent-Native Clips",
-      openLabel: "Open clip",
-      height: 680,
-    }),
-  },
+  mcpApp: { compactCatalog: true },
   http: { method: "GET" },
   run: async (args, ctx) => {
     const access = await resolveAccess("recording", args.recordingId);
@@ -264,6 +255,35 @@ export default defineAction({
         ? await listRecordingComments(args.recordingId)
         : [];
     const hydratedComments = await hydrateCommentAuthorNames(comments);
+
+    const captureMarkerRows =
+      access.role === "owner"
+        ? await db
+            .select({
+              id: schema.captureMarkers.id,
+              label: schema.captureMarkers.label,
+              kind: schema.captureMarkers.kind,
+              requestedAt: schema.captureMarkers.requestedAt,
+              mediaTimeMs: schema.captureMarkers.mediaTimeMs,
+              uncertaintyMs: schema.captureMarkers.uncertaintyMs,
+            })
+            .from(schema.captureMarkers)
+            .innerJoin(
+              schema.captureSessions,
+              eq(schema.captureMarkers.sessionId, schema.captureSessions.id),
+            )
+            .where(
+              and(
+                eq(schema.captureSessions.recordingId, args.recordingId),
+                eq(schema.captureSessions.ownerEmail, rec.ownerEmail),
+              ),
+            )
+            .orderBy(
+              asc(schema.captureMarkers.requestedAt),
+              asc(schema.captureMarkers.id),
+            )
+            .limit(200)
+        : [];
 
     const reactions = await db
       .select()
@@ -464,6 +484,7 @@ export default defineAction({
         mediaUpdatedAt: rec.mediaUpdatedAt ?? null,
         width: rec.width,
         height: rec.height,
+        captureMetadata: safeJsonObject(rec.captureMetadataJson),
         hasAudio: Boolean(rec.hasAudio),
         hasCamera: Boolean(rec.hasCamera),
         status: rec.status,
@@ -543,6 +564,14 @@ export default defineAction({
           }
         : null,
       builderCredits,
+      captureMarkers: captureMarkerRows.map((marker) => ({
+        id: marker.id,
+        label: marker.label,
+        kind: marker.kind,
+        requestedAt: marker.requestedAt,
+        mediaTimeMs: marker.mediaTimeMs,
+        uncertaintyMs: marker.uncertaintyMs,
+      })),
       comments: hydratedComments.map((c) => ({
         id: c.id,
         recordingId: c.recordingId,

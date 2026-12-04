@@ -6,7 +6,7 @@ name: "Page Discussion"
 user_promise: "Every Page has one Discussion that holds all of its comments: on the whole Page, on its text, and on its Properties."
 primary_user_job: "Talk about a Page as a whole, and find every conversation about it in one place, without losing the exact text or value a comment concerns."
 kind: "primitive"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies:
@@ -25,9 +25,13 @@ proof_requirements:
     "Page order, Newest activity, and Oldest first, plus Status, Type, Points at, Who, Tab, and search filters that persist per person",
     "Replies, mentions, reactions, AI, notification links, Actions, and access on page comments",
   ]
-evidence: []
+evidence:
+  [
+    "../../../app/components/editor/CommentsSidebar.discussion.test.tsx",
+    "../../../app/components/editor/discussion-panel.test.ts",
+  ]
 superseded_by: null
-last_reviewed: "2026-11-11"
+last_reviewed: "2026-12-01"
 ---
 
 # Page Discussion
@@ -82,7 +86,9 @@ Given a Page with page, Property, and text comments, the panel opens in page ord
 
 ## Current evidence
 
-Page comments use the existing `document_comments` storage: a root with no quoted text, no Block, and no Property. Collection row counts already count every open root, so page comments add to them with no new storage. The panel, composer, sort, filters, counts, naming, and email links are being built and tested; this remains `approved_shape` until that lands and Version cursors are designed.
+The Discussion panel has replaced the Comments panel. Its composer starts a page comment with nothing quoted, which stays out of the margin; threads are filed under Properties, In the text, and On the page; and each names the Property or quotes the text it is about. Filter chips, a search, and sorts are remembered for each reader, a Comment link opens its thread even when filters would hide it, and a page comment just posted stays in view. Agents start page comments with the same Comment Action. Component tests cover ordering, filters, linked threads, posting and failed posts, and highlight states.
+
+Missing: Version cursors are not designed, and the whole panel lacks real-interface acceptance across Collections and Blocks fields. This Capability is `in_progress`.
 
 ## Proof plan
 

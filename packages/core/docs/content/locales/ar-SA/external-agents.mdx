@@ -99,11 +99,7 @@ search: "Claude Anthropic ChatGPT OpenAI Claude الكود Codex المؤشر Cl
 https://<your-app>.agent-native.com/mcp
 ```
 
-في التطبيق، افتح **Settings → Connections → Integrations** وابحث باسم المضيف الذي تعرفه:
-Claude أو Claude Cowork أو Claude Code أو Anthropic أو ChatGPT أو OpenAI أو Codex
-أو Grok أو xAI. تفتح النتيجة الوحيدة للمضيف الخارجي **Settings → MCP server** مع تحديد
-الدليل الأقرب. انسخ **MCP server URL** والصقه في مضيف الذكاء الاصطناعي. العنوان هو
-عنوان URL الأساسي للتطبيق المنشور مع إضافة `/mcp`.
+افتح **Settings → MCP server** في التطبيق واختر العميل الذي تستخدمه. انسخ **MCP server URL** والصقه في العميل. يتكوّن العنوان من عنوان التطبيق الأساسي متبوعًا بـ `/mcp`.
 
 للعمل في مساحة العمل أو عبر التطبيقات، استخدم Dispatch:
 
@@ -150,12 +146,13 @@ https://<your-app>.agent-native.com/mcp
 
 ### Claude وChatGPT OAuth {#oauth}
 
-Claude / Claude Desktop: يفتح **إضافة إلى Claude** صفحة **Customize →
-Connectors** مع نافذة **Add custom connector** وقد عُبّئ فيها اسم التطبيق وعنوان
-MCP مسبقًا. اختر **Add**، وسجّل الدخول بحساب Agent-Native، ووافق على نطاقات MCP،
-وفعّل الموصل في محادثة. يستخدم Claude Code العنوان نفسه: شغّل
-`claude mcp add --transport http --scope user <server-name> <mcp-url>` ليصبح
-الخادم متاحًا في كل المشاريع، ثم شغّل `/mcp` واختر **Authenticate**.
+في Claude وClaude Desktop، يفتح خيار **إضافة إلى Claude** صفحة **Customize → Connectors**. إذا كان النموذج فارغًا، أضف موصّلًا مخصّصًا وأدخل اسم التطبيق وعنوان MCP. سجّل الدخول إلى Agent-Native ووافق على الوصول ثم فعّل الموصّل في محادثة.
+
+في Claude Code، شغّل الأمر أدناه ثم شغّل `claude mcp get <server-name>` في الطرفية نفسها للتحقّق من التسجيل. افتح جلسة Claude Code جديدة وشغّل `/mcp` واختر **Authenticate**.
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT: تتطلب تطبيقات MCP المخصصة مساحة عمل مدعومة على ChatGPT web. إذا كان
 لديك وصول، افتح **Settings → Apps → Advanced settings**، وفعّل وضع المطور عند

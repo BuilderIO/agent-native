@@ -105,6 +105,7 @@ export default defineAction({
       ),
   }),
   needsApproval: ({ mode }) => mode !== "check",
+  mcpTool: false,
   run: async ({ mode, table }, context) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) {

@@ -40,7 +40,21 @@ export interface EmbedAppOptions {
   baseUriDomains?: string[];
   frameDomains?: string[];
   height?: number;
+  /**
+   * `"fullscreen"` (the default) is the whole app: Claude opens it in its side
+   * panel, and a ChatGPT directory widget shows a launcher that fills the pane
+   * once opened. `"inline"` is one piece of the app, such as a clip's player or
+   * one chart: it stays in the chat at its own `height`, with the Open button
+   * for the rest. A read-only action may only show a piece (see
+   * mcp-read-app-views.spec.ts).
+   */
+  display?: EmbedAppDisplay;
 }
+
+export type EmbedAppDisplay = "fullscreen" | "inline";
+
+/** What `embedApp()` asks the host for when `display` is left out. */
+export const DEFAULT_EMBED_APP_DISPLAY: EmbedAppDisplay = "fullscreen";
 
 function attr(value: string | undefined): string {
   return String(value ?? "")
@@ -58,6 +72,7 @@ export function embedApp(
   const openLabel = options.openLabel ?? "Open in app";
   const startToolName = options.startToolName ?? "create_embed_session";
   const embedByDefault = options.embedByDefault !== false;
+  const display = options.display ?? DEFAULT_EMBED_APP_DISPLAY;
   const height = Math.max(
     320,
     Math.min(900, options.height ?? DEFAULT_MCP_APP_SHELL_HEIGHT),
@@ -73,11 +88,14 @@ export function embedApp(
     requiresEmbedSession: true,
     // Claude reads this from the resources/read content item and moves the
     // view to its side panel; hosts that do not know the field ignore it.
-    _meta: { ui: { preferredDisplayMode: "fullscreen" } },
+    ...(display === "fullscreen"
+      ? { _meta: { ui: { preferredDisplayMode: "fullscreen" } } }
+      : {}),
     ...(options.description ? { description: options.description } : {}),
     html: (ctx) => {
       const remoteBridgeFallbackEnabled = ctx.catalogMode !== "directory";
-      const fillsPane = ctx.catalogMode === "directory";
+      const fillsPane =
+        display === "fullscreen" && ctx.catalogMode === "directory";
       return `<!doctype html>
 <html lang="en">
 <head>
@@ -936,13 +954,24 @@ export function embedApp(
         }
         return url.toString();
       }
+      function isPublicStaticAssetRequest(value) {
+        if (typeof value !== "string" || !URL.canParse(value, location.href)) {
+          return false;
+        }
+        var pathname = new URL(value, location.href).pathname || "";
+        if (/(?:^|\\/)(?:_agent-native|api)\\//i.test(pathname)) return false;
+        return /(?:^|\\/)assets\\/[^/]+\\.(?:m?js|css|map|woff2?|ttf|otf|svg|png|jpe?g|gif|webp|avif|ico)$/i.test(
+          pathname
+        );
+      }
       function authHeaders(input, init) {
         var active = activeConfig();
         var authorizedTarget = authorizedTargetPath();
         var requestUrl = input instanceof Request ? input.url : input;
         if (
           authorizedTarget !== null &&
-          !requestBelongsToTargetMount(requestUrl, authorizedTarget)
+          (isPublicStaticAssetRequest(requestUrl) ||
+            !requestBelongsToTargetMount(requestUrl, authorizedTarget))
         ) {
           authorizedTarget = null;
         }

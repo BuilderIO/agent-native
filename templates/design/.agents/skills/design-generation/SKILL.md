@@ -212,7 +212,7 @@ Pick a preset by `projectType`:
 - Body text ≥ 16px, labels ≥ 12px.
 - Big type-scale jumps for hierarchy (don't rely on tiny size deltas).
 - WCAG contrast: 4.5:1 normal text, 3:1 large text. Verify accent-on-background.
-- Mobile-first breakpoints; never ship a layout that breaks under 640px.
+- Intrinsic responsive layout (wrap, fill, min/max sizes, auto-fit grids); never ship a layout that breaks under 640px.
 - No arbitrary one-off Tailwind values where a scale step exists.
 - **Token grounding is non-negotiable:** every color/font/radius references a
   `:root` CSS variable. Never hardcode `text-white` / `bg-black` / hex literals
@@ -348,15 +348,15 @@ Favor choice-first questions (2-5 concrete options, `allowOther: true`, and a
 combining multiple answers — stacking multi-select questions multiplies
 follow-up ambiguity instead of resolving it.
 
-**Carry the form-factor answer through to generation — do not just ask and discard it.** Map the answer to the design's device SET, not to separate per-device screen files. Device widths of the SAME page are breakpoint frames of one document (see the `responsive-breakpoints` skill), never a `mobile.html` + `desktop.html` pair. Pass the answer through `generate-design`'s `devices` param — `("mobile"|"tablet"|"desktop")[]`, default `["desktop","mobile"]`:
+**Carry the form-factor answer through to generation — do not just ask and discard it.** Map the answer to the design's device SET, not to separate per-device screen files. Device widths of the SAME page are width-preview frames of one document (see the `responsive-layout` skill), never a `mobile.html` + `desktop.html` pair. Pass the answer through `generate-design`'s `devices` param — `("mobile"|"tablet"|"desktop")[]`, default `["desktop","mobile"]`:
 
 - An exact pixel size in the original user request defines one fixed-size canvas. Use those exact dimensions and pass `fixedCanvas: true` unless the user explicitly asks for device variants; then preserve exactly those requested devices. `present-design-variants` takes the same `fixedCanvas: true` for a single fixed canvas. An empty `devices` list is the same as leaving it out, never a fixed canvas. Keep each action prompt to one distinct exact canvas size; make separate calls scoped to each screen when a request names different sizes.
-- Ads, banners, social posts/stories, flyers, posters, logos, and other static artwork are fixed canvases, not responsive apps. Do not add mobile or tablet breakpoints unless the user explicitly asks for device variants; if they do, preserve exactly those choices and add no others. If a `present-design-variants` chat caption is generic, pass the original request separately as `brief` so its size and output type stay attached to the variants.
-- For a follow-up on an existing fixed artboard, read its exact frame geometry first. Content-only edits keep that size. When regenerating it for a resize or named-format follow-up (for example, “make it taller” or “now a story version”), target the same file with `generate-design`, pass `fixedCanvas: true`, and include one `canvasFrames` entry with exact numeric `width` and `height` plus its current placement. Preserve the unchanged dimension and resolve the new one from the conversation or the named format's canonical preset (Instagram Story is 1080×1920). Never let device defaults add breakpoints.
+- Ads, banners, social posts/stories, flyers, posters, logos, and other static artwork are fixed canvases, not responsive apps. Do not add mobile or tablet frames unless the user explicitly asks for device variants; if they do, preserve exactly those choices and add no others. If a `present-design-variants` chat caption is generic, pass the original request separately as `brief` so its size and output type stay attached to the variants.
+- For a follow-up on an existing fixed artboard, read its exact frame geometry first. Content-only edits keep that size. When regenerating it for a resize or named-format follow-up (for example, “make it taller” or “now a story version”), target the same file with `generate-design`, pass `fixedCanvas: true`, and include one `canvasFrames` entry with exact numeric `width` and `height` plus its current placement. Preserve the unchanged dimension and resolve the new one from the conversation or the named format's canonical preset (Instagram Story is 1080×1920). Never let device defaults add frames.
 - If the prompt/answer names specific devices, generate EXACTLY those, deduped ("mobile" only → one mobile frame; "mobile, tablet, desktop" → all three).
 - If no exact pixel size or form factor is specified — or the answer is "Both / responsive" or "Decide for me" — default to `["desktop","mobile"]`: a Desktop base + a Mobile frame only. Never auto-add a tablet, a redundant desktop, or a stray duplicate frame.
 
-The WIDEST requested device is the base/primary frame; narrower devices become breakpoint frames (never at the primary width). Device frame sizes: mobile 390×844, tablet 768×1024, desktop 1440×900. `present-design-variants` takes explicit `width`/`height` per variant to size its exploration screens (see Phase 2). Pass the original request in `brief` when the chat caption is generic; dimensions and output intent come from that brief, never variant labels or feature text.
+The WIDEST requested device is the base/primary frame; narrower devices become width-preview frames of the same document (never at the primary width). Device frame sizes: mobile 390×844, tablet 768×1024, desktop 1440×900. `present-design-variants` takes explicit `width`/`height` per variant to size its exploration screens (see Phase 2). Pass the original request in `brief` when the chat caption is generic; dimensions and output intent come from that brief, never variant labels or feature text.
 
 ### Phase 2 — Generate side-by-side variations (2-5, three by default)
 
@@ -442,7 +442,7 @@ order:
 Write a single component, a fixed-format artwork, an email, or an edit to an
 existing screen in one pass.
 
-Pass the `devices` param (`("mobile"|"tablet"|"desktop")[]`, default `["desktop","mobile"]`) so a new design renders the right device frames: the widest device becomes the primary `canvasFrames` placement and each narrower device is added as a breakpoint frame of the SAME document — not an extra file. Default to Desktop + Mobile when the form factor is unspecified; never auto-add a tablet or a redundant desktop. When you also pass `canvasFrames` explicitly, size the primary to the widest device (mobile ≈ 390×844, tablet ≈ 768×1024, desktop ≈ 1440×900) — a screen saved without a placement falls back to a generic default that won't match the intended device. For genuinely distinct screens generated together (Home / Dashboard / Checkout — NOT per-device copies of one page), call `generate-screens` first; it returns the matching `canvasFrame` to forward to each `generate-design` call.
+Pass the `devices` param (`("mobile"|"tablet"|"desktop")[]`, default `["desktop","mobile"]`) so a new design renders the right device frames: the widest device becomes the primary `canvasFrames` placement and each narrower device is added as a width-preview frame of the SAME document — not an extra file. Default to Desktop + Mobile when the form factor is unspecified; never auto-add a tablet or a redundant desktop. When you also pass `canvasFrames` explicitly, size the primary to the widest device (mobile ≈ 390×844, tablet ≈ 768×1024, desktop ≈ 1440×900) — a screen saved without a placement falls back to a generic default that won't match the intended device. For genuinely distinct screens generated together (Home / Dashboard / Checkout — NOT per-device copies of one page), call `generate-screens` first; it returns the matching `canvasFrame` to forward to each `generate-design` call.
 
 #### Non-web sizes — ad units, print one-pagers, social sizes
 
@@ -537,6 +537,8 @@ multiple screens or artboard placement — it's the primary editing surface for
 selecting, moving, resizing, and entering focused single-screen editing via a
 frame's Interact button. Reserve single-screen mode as the default landing
 view only when the user asked to focus one specific screen.
+
+Interact's Capture to the canvas saves the running page of an HTML screen as a new screen beside it through `capture-screen-to-canvas`, which needs the live page's `html` from that preview and fails with `capture_needs_live_page` without it; a running app or URL page cannot be captured.
 
 ## HTML Structure Requirements
 
@@ -871,8 +873,8 @@ A prototype with more than one screen is **multiple files** in the same design
 (e.g. `index.html`, `dashboard.html`, `checkout.html`). The editor shows them
 all in the artboard/overview and as screen tabs. This is only for genuinely
 distinct screens — the mobile and desktop views of the *same* page are
-breakpoint frames of ONE document (the `devices` param + the
-`responsive-breakpoints` model), never a second file.
+width-preview frames of ONE document (the `devices` param + the
+`responsive-layout` skill), never a second file.
 
 The preview renders each file in a sandboxed `srcdoc` iframe. A real
 `<a href="/pricing">` or `<a href="page.html">` resolves against the *app* URL
@@ -993,20 +995,14 @@ own slightly-different palette. Consistency is not sameness — keep structure
 and layout varied per screen (see "Building on existing code" above) while the
 token layer, typography, nav, and footer stay identical.
 
-## Breakpoints & screen states
+## Responsive layout & screen states
 
-- **Breakpoints**: `add-breakpoint` adds a device-width frame (Framer
-  defaults Phone 390 / Tablet 810 / Desktop 1200, or a custom width) to the
-  design's breakpoint set stored in `designs.data`; duplicate widths are
-  ignored. `remove-breakpoint` removes one by id. `set-active-breakpoint`
-  sets which frame is the current edit scope. Breakpoint frames are ONE
-  document rendered at different widths with a Framer-style cascade: the
-  primary (widest) frame is the base, and edits at a narrower active
-  breakpoint persist as width-scoped overrides (`max-[<bound>px]:` classes
-  or managed `@media` rules) that cascade down. Always check the active
-  breakpoint before a responsive-only edit, and pass `activeFrameWidthPx`
-  to `apply-visual-edit` so the write lands at the right scope. Read the
-  `responsive-breakpoints` skill for the full model.
+- **Responsive layout**: a screen adapts to width through its own layout,
+  never through per-width overrides. Use wrap, fill/hug, min/max sizes, and
+  auto-fit grid columns (`repeat(auto-fit, minmax(<min>px, 1fr))`). Device
+  frames are previews of the same document, so an edit in any frame applies
+  at every width. Read the `responsive-layout` skill, including how to remove
+  width-scoped overrides an older design still has.
 - **Design states**: `create-design-state` creates a named alternate
   DOM/Alpine snapshot (`kind: "state"` — Loading, Empty, Error), a static data
   fixture (`kind: "fixture"`), or a placeholder for a live capture
@@ -1093,11 +1089,12 @@ tokened SVG/CSS, not photos.
   an asset is chosen) instead of `<img>` placeholder URLs or colored-div
   stand-ins — for raster generation, restyling, or editing existing
   screenshots/photos. Always pass `callerAppId: "design"`. If no Assets MCP
-  tool is available, use the first-party Assets app via `call-agent` with
-  agent `"assets"` when available. If the user attached an image, use its
-  hosted chat-attachment URL or call `upload-image` to create one before
-  delegating. If no image/upload provider is configured, say that specific
-  setup is needed and continue any non-image Design work separately.
+  tool is available, Assets is not connected for this organization: say so
+  (an org owner or admin can run `connect-assets-mcp`) and do not try to reach
+  another app. If the user attached an image, use its hosted chat-attachment
+  URL or call `upload-image` to create one before passing it to Assets. If no
+  image/upload provider is configured, say that specific setup is needed and
+  continue any non-image Design work separately.
 - **Write image prompts as art direction, not a one-line label.** Specify
   subject, composition, lens/framing, lighting, and palette, and tie the
   palette/mood back to the design's own `:root` tokens so the image reads as

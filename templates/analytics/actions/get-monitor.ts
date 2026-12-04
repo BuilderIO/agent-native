@@ -16,6 +16,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   grounding: true,
+  mcpTool: "search",
   run: async ({ id }, ctx) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

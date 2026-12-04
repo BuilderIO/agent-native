@@ -258,6 +258,146 @@ function documentOperations(
   return operations;
 }
 
+interface StoredUnconfirmedComment {
+  operationId: string;
+  email: string;
+  comment: Comment;
+}
+
+interface StoredUnconfirmedComments {
+  version: 1;
+  comments: StoredUnconfirmedComment[];
+}
+
+const UNCONFIRMED_COMMENTS_VERSION = 1;
+const MAX_UNCONFIRMED_COMMENTS = 20;
+
+export function unconfirmedCommentsStorageKey(documentId: string) {
+  return `content-unconfirmed-comments:${JSON.stringify({ version: UNCONFIRMED_COMMENTS_VERSION, documentId })}`;
+}
+
+function isStoredUnconfirmedComment(
+  value: unknown,
+  documentId: string,
+): value is StoredUnconfirmedComment {
+  if (!value || typeof value !== "object") return false;
+  const entry = value as Partial<StoredUnconfirmedComment>;
+  const comment = entry.comment as Partial<Comment> | undefined;
+  return (
+    typeof entry.operationId === "string" &&
+    typeof entry.email === "string" &&
+    !!comment &&
+    typeof comment === "object" &&
+    comment.id === `optimistic-${entry.operationId}` &&
+    comment.thread_id === comment.id &&
+    comment.document_id === documentId &&
+    comment.parent_id === null &&
+    typeof comment.content === "string" &&
+    Array.isArray(comment.mentions)
+  );
+}
+
+function readUnconfirmedComments(
+  documentId: string,
+): StoredUnconfirmedComment[] {
+  if (typeof window === "undefined") return [];
+  let parsed: Partial<StoredUnconfirmedComments> | null;
+  try {
+    const raw = window.localStorage.getItem(
+      unconfirmedCommentsStorageKey(documentId),
+    );
+    parsed =
+      raw === null
+        ? null
+        : (JSON.parse(raw) as Partial<StoredUnconfirmedComments>);
+  } catch {
+    // coercion-ok: blocked or unreadable storage has no unconfirmed comment to bring back
+    return [];
+  }
+  if (
+    parsed?.version !== UNCONFIRMED_COMMENTS_VERSION ||
+    !Array.isArray(parsed.comments)
+  ) {
+    return [];
+  }
+  return parsed.comments.filter((entry) =>
+    isStoredUnconfirmedComment(entry, documentId),
+  );
+}
+
+function writeUnconfirmedComments(
+  documentId: string,
+  comments: StoredUnconfirmedComment[],
+) {
+  if (typeof window === "undefined") return;
+  const key = unconfirmedCommentsStorageKey(documentId);
+  const record: StoredUnconfirmedComments = {
+    version: UNCONFIRMED_COMMENTS_VERSION,
+    comments: comments.slice(-MAX_UNCONFIRMED_COMMENTS),
+  };
+  try {
+    if (comments.length === 0) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, JSON.stringify(record));
+  } catch {
+    // coercion-ok: full or blocked storage keeps the unconfirmed card for this visit only
+  }
+}
+
+function rememberUnconfirmedComment(
+  operation: Extract<ActiveCommentOperation, { kind: "create" }>,
+  email: string | null | undefined,
+) {
+  const author = email?.trim().toLowerCase();
+  const { mutation: _mutation, ...comment } = operation.comment;
+  if (!author || comment.parent_id !== null) return;
+  writeUnconfirmedComments(comment.document_id, [
+    ...readUnconfirmedComments(comment.document_id).filter(
+      (entry) => entry.operationId !== operation.operationId,
+    ),
+    { operationId: operation.operationId, email: author, comment },
+  ]);
+}
+
+function forgetUnconfirmedComment(documentId: string, operationId: string) {
+  const stored = readUnconfirmedComments(documentId);
+  if (!stored.some((entry) => entry.operationId === operationId)) return;
+  writeUnconfirmedComments(
+    documentId,
+    stored.filter((entry) => entry.operationId !== operationId),
+  );
+}
+
+const recoveredByClient = new WeakMap<object, Set<string>>();
+
+function recoverUnconfirmedComments(
+  queryClient: ReturnType<typeof useQueryClient>,
+  documentId: string,
+  email: string | null | undefined,
+) {
+  const author = email?.trim().toLowerCase();
+  if (!author) return;
+  let recovered = recoveredByClient.get(queryClient);
+  if (!recovered) {
+    recovered = new Set();
+    recoveredByClient.set(queryClient, recovered);
+  }
+  const key = JSON.stringify([author, documentId]);
+  if (recovered.has(key)) return;
+  recovered.add(key);
+  const operations = documentOperations(queryClient, documentId);
+  for (const entry of readUnconfirmedComments(documentId)) {
+    if (entry.email !== author || operations.has(entry.operationId)) continue;
+    operations.set(entry.operationId, {
+      operationId: entry.operationId,
+      sequence: nextOperationSequence++,
+      kind: "create",
+      status: "error",
+      ambiguous: true,
+      comment: entry.comment,
+    });
+  }
+}
+
 function mutationState(
   operation: ActiveCommentOperation,
 ): CommentMutationState {
@@ -635,8 +775,14 @@ function groupCommentThreads(data: unknown): CommentThread[] {
   return Array.from(threadMap.values());
 }
 
-export function useComments(documentId: string | null) {
+export function useComments(
+  documentId: string | null,
+  currentUserEmail?: string | null,
+) {
   const queryClient = useQueryClient();
+  if (documentId) {
+    recoverUnconfirmedComments(queryClient, documentId, currentUserEmail);
+  }
   return useActionQuery<CommentThread[]>(
     "list-comments",
     documentId ? { documentId } : undefined,
@@ -740,6 +886,10 @@ export function useCreateComment(author: CommentAuthor = {}) {
       );
       const operation = operations.get(context.operationId);
       operations.delete(context.operationId);
+      forgetUnconfirmedComment(
+        context.queryKey[2].documentId,
+        context.operationId,
+      );
       queryClient.setQueryData<CommentListResponse>(
         context.queryKey,
         (response) =>
@@ -796,14 +946,20 @@ export function useCreateComment(author: CommentAuthor = {}) {
       );
       const operation = operations.get(context.operationId);
       if (ambiguous && operation?.kind === "create") {
-        operations.set(context.operationId, {
+        const unconfirmed = {
           ...operation,
-          status: "error",
+          status: "error" as const,
           error,
           ambiguous: true,
-        });
+        };
+        operations.set(context.operationId, unconfirmed);
+        rememberUnconfirmedComment(unconfirmed, author.email);
       } else {
         operations.delete(context.operationId);
+        forgetUnconfirmedComment(
+          context.queryKey[2].documentId,
+          context.operationId,
+        );
       }
       queryClient.setQueryData<CommentListResponse>(
         context.queryKey,
@@ -861,6 +1017,7 @@ export function useCreateComment(author: CommentAuthor = {}) {
     );
     if (matches.length === 1) {
       operations.delete(operationId);
+      forgetUnconfirmedComment(documentId, operationId);
       queryClient.setQueryData<CommentListResponse>(queryKey, (response) =>
         updateComments(response, (comments) =>
           comments.filter(({ id }) => id !== optimistic.id),

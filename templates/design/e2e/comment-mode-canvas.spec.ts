@@ -19,7 +19,7 @@ test("comment mode keeps pan, hover and popover focus off the design below", asy
   await app.open(await app.seed(COMMENT_SCREEN));
   await app.zoomToFit();
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Pin comment"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Comment"]')
     .click();
 
   const frame = page.locator("iframe").first();
@@ -143,7 +143,7 @@ test("a pin on a repeated instance stays on that instance when the canvas pans",
   await app.open(await app.seed(REPEATED_SCREEN));
   await app.zoomToFit();
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Pin comment"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Comment"]')
     .click();
 
   const liveFrame = page

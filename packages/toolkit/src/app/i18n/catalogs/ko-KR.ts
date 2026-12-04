@@ -67,6 +67,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "시간이 부족했습니다",
   "agent.failureReason.response": "사용할 수 있는 결과가 없습니다",
   "agent.closed": "종료했습니다",
+  "approvals.noApprovals": "승인 없음",
+  "approvals.noApprovalsDescription":
+    "이 앱의 채팅과 외부에서 연결한 에이전트에서 묻지 않고 작업을 실행합니다. 잠긴 작업은 계속 묻고, 작업이 요구하는 경우 외부 에이전트는 계속 검토 페이지를 거칩니다.",
+  "approvals.actionsTitle": "물어볼 수 있는 작업",
+  "approvals.actionsDescription":
+    "이 앱의 채팅에서 실행 전에 물어볼 작업을 선택하세요. Claude Code처럼 외부에서 연결한 에이전트는 '승인 없음'이 켜져 있지 않으면 계속 묻습니다.",
+  "approvals.ask": "묻기",
+  "approvals.dontAsk": "묻지 않기",
+  "approvals.someCalls": "일부 호출에서 묻기",
+  "approvals.locked": "잠김",
+  "approvals.lockedReason":
+    "앱에서 끌 수 없습니다. 이 작업에 승인이 필요할 때마다 묻습니다.",
+  "approvals.coveredByNoApprovals":
+    "'승인 없음'이 켜져 있는 동안 묻지 않습니다.",
+  "approvals.saveError": "이 선택을 저장하지 못했습니다. 다시 시도하세요.",
+  "approvals.loadError": "작업을 불러오지 못했습니다.",
+  "approvals.retry": "다시 시도",
+  "approvals.empty": "이 앱에는 승인을 요청하는 작업이 없습니다.",
+  "approvals.askLabel": "{{action}} 실행 전에 묻기",
   "approval.alwaysAllow": "항상 허용",
   "approval.alwaysAllowHint":
     "이 명령과 정확히 일치하는 명령을 승인하고 항상 허용합니다",
@@ -135,6 +154,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "아직 요약이 표시되지 않았습니다. 다시 시도할 수 있지만 에이전트가 계속 작업 중일 수 있습니다.",
   "onboarding.back": "뒤로",
+  "onboarding.authSocialSignInLabel": "호스트에서 소셜 로그인 구성",
+  "onboarding.authSocialSignInDescription":
+    "Google 로그인을 사용하려면 GOOGLE_SIGN_IN_CLIENT_ID와 GOOGLE_SIGN_IN_CLIENT_SECRET 또는 GOOGLE_CLIENT_ID와 GOOGLE_CLIENT_SECRET을 설정하세요. GitHub 로그인을 사용하려면 GITHUB_CLIENT_ID와 GITHUB_CLIENT_SECRET을 설정하세요.",
   "onboarding.chooseRole": "역할 선택",
   "onboarding.customizeRole": "맞춤 설정을 시작해 보세요.",
   "onboarding.roleQuestion": "현재 역할을 가장 잘 설명하는 것은 무엇인가요?",
@@ -2806,6 +2828,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "설정 메뉴 열기",
   "settingsShell.page.apiKeys": "API 키",
   "settingsShell.page.appGeneral": "일반",
+  "settingsShell.page.approvals": "승인",
   "settingsShell.page.apps": "앱",
   "settingsShell.page.audit": "감사 로그",
   "settingsShell.page.auth": "인증",
@@ -3233,7 +3256,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "태그는 내 컴퓨터의 T3 Code로 전달됩니다. Claude Code와 Codex 로그인 정보는 그곳에 남고, 이 앱은 볼 수 없습니다.",
   "settingsModel.t3CodeDialogStep1":
-    "T3 Code에서 Settings › Environments를 열고, 이 컴퓨터의 메뉴에서 Copy MCP URL을 선택하세요.",
+    "에이전트를 실행할 컴퓨터의 T3 Code에서 Settings › Sharing & access를 열고 Use in another app (MCP)를 선택한 다음 Something else…를 골라 URL을 복사하세요.",
   "settingsModel.t3CodeDialogStep2":
     "여기에 붙여 넣으세요. 이 앱이 내 컴퓨터에 닿으려면 T3 Connect가 켜져 있어야 합니다.",
   "settingsModel.t3CodeAddressLabel": "T3 Code의 MCP URL",
@@ -3671,8 +3694,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "기본 모델 사용",
   "composer.modelDescription.claude-opus-5-5":
     "복잡한 작업에 가장 뛰어난 Claude 모델",
-  "composer.modelDescription.gpt-6-1-sol": "복잡한 추론에 가장 뛰어난 GPT 모델",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "복잡한 추론에 가장 뛰어난 GPT 모델",
+  "composer.modelDescription.gemini-4-carbon":
     "복잡한 작업에 가장 뛰어난 Gemini 모델",
   "composer.modelDescription.claude-sonnet-5-5":
     "일상 작업에 맞게 속도와 성능의 균형을 갖춘 모델",
@@ -3682,7 +3705,7 @@ const messages: ToolkitAgentChatTranslation = {
     "빠른 작업에 가장 빠른 Claude 모델",
   "composer.modelDescription.gpt-6-luna":
     "일상 작업을 위한 빠르고 저렴한 GPT 모델",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "일상 작업을 위한 빠른 Gemini 모델",
   "composer.modelDescription.gpt-5-4-mini": "소형 저비용 GPT 모델",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4033,6 +4056,46 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "제거",
   "filters.menu.duplicate": "복제",
   "filters.menu.none": "필터가 없습니다.",
+  "settingsShell.appGroup.connectToYourAgent": "에이전트에 연결",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude, ChatGPT, Codex, Cursor 또는 CLI 에이전트에서 이 앱을 열고 제어할 수 있는 원클릭 프롬프트를 표시합니다.",
+  "settingsShell.appGroup.googleBrokerRevoke": "취소",
+  "settingsShell.appGroup.googleBrokerAccount": "Google 계정 선택",
+  "settingsShell.appGroup.googleBrokerAllow": "ID 목록 조회 허용",
+  "settingsShell.appGroup.googleBroker": "앱 간 Google 액세스",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "승인된 앱이 Dispatch를 통해 Google 서비스를 사용하도록 허용합니다.",
+  "settingsShell.appGroup.googleSuiteConnect": "Google 한 번만 연결",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Gmail 또는 캘린더를 연결하면 두 권한을 함께 요청하므로 같은 Google 계정을 다시 로그인하지 않고 Mail과 캘린더에서 사용할 수 있습니다.",
+  "googleServices.ready": "준비됨",
+  "googleServices.allow": "허용",
+  "googleServices.reconnect": "다시 연결",
+  "googleServices.retry": "다시 시도",
+  "googleServices.loadFailed": "Google 액세스를 확인하지 못했습니다.",
+  "connectAgent.pillLabel": "에이전트에 연결",
+  "connectAgent.copiedLabel": "프롬프트 복사됨",
+  "connectAgent.copyFailed": "프롬프트를 복사할 수 없습니다",
+  "connectAgent.menuItem": "에이전트에 연결",
+  "connectAgent.copiedToast":
+    "프롬프트가 복사되었습니다 — Claude, ChatGPT, Codex 또는 에이전트에 붙여 넣으세요",
+  "connectAgent.pillAriaLabel": "이 앱을 에이전트에 연결하는 프롬프트 복사",
+  "approvalsTab.askBeforeRowChanges": "에이전트가 행을 변경하기 전에 확인",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "에이전트가 컬렉션의 행을 변경하기 전에 먼저 확인합니다.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "'승인 없음'이 켜져 있어 에이전트가 확인하지 않습니다.",
+  "notifications.title": "알림",
+  "notifications.markAllRead": "모두 읽음으로 표시",
+  "notifications.empty": "아직 알림이 없습니다.",
+  "notifications.browserPrompt": "새 알림을 시스템 팝업으로 받습니다.",
+  "notifications.enableBrowser": "사용",
+  "notifications.dismiss": "알림 닫기",
+  "notifications.unread_one": "읽지 않음 {{count}}개",
+  "notifications.unread_other": "읽지 않음 {{count}}개",
+  "notifications.severity.info": "정보",
+  "notifications.severity.warning": "경고",
+  "notifications.severity.critical": "심각",
 };
 
 export default messages;

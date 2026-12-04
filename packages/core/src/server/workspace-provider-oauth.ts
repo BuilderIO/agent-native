@@ -20,11 +20,22 @@ import {
   type WorkspaceConnectionProvider,
 } from "../connections/catalog.js";
 import {
+  GOOGLE_SUITE_DEFAULT_PROVIDER_IDS,
+  googleSuiteScopes,
+  isGoogleSuiteProviderId,
+  isGoogleSuiteScopeSet,
+  parseGoogleSuiteProviderIds,
+  type GoogleSuiteProviderId,
+} from "../connections/google-suite.js";
+import {
   isSigmaApiBaseUrl,
   normalizeSigmaApiBaseUrl,
   SIGMA_DEFAULT_API_BASE_URL,
 } from "../connections/sigma-api.js";
 import { getDbExec, withDbExec } from "../db/client.js";
+import { GOOGLE_SUITE_LAB } from "../labs/core-labs.js";
+import { registerLabs } from "../labs/registry.js";
+import { getUserLabEnabled } from "../labs/store.js";
 import {
   OAuthAccountOwnedByOtherUserError,
   getOAuthTokens,
@@ -39,6 +50,7 @@ import {
   readAppSecretMeta,
   writeAppSecret,
 } from "../secrets/storage.js";
+import { reconcileGoogleSuiteConnections } from "../workspace-connections/google-account.js";
 import {
   getWorkspaceConnectionAppAccess,
   getWorkspaceConnectionGrant,
@@ -174,6 +186,12 @@ export interface WorkspaceProviderOAuthFlow {
   scope: WorkspaceProviderOAuthScope;
   requestedScopes?: string[];
   optionalScopes?: string[];
+  /**
+   * Google services this consent also covers. Their scopes ride on the same
+   * request, but only the connection being made records them; the others are
+   * reconciled from what the token actually holds.
+   */
+  suiteProviders?: GoogleSuiteProviderId[];
   targetAccountEmail?: string;
   returnUrl?: string;
   salesforceLoginUrl?: string;
@@ -221,6 +239,9 @@ function isWorkspaceProviderOAuthFlow(
         flow.optionalScopes.every(
           (scope) => typeof scope === "string" && scope.length > 0,
         ))) &&
+    (flow.suiteProviders === undefined ||
+      (Array.isArray(flow.suiteProviders) &&
+        flow.suiteProviders.every(isGoogleSuiteProviderId))) &&
     (flow.targetAccountEmail === undefined ||
       isTargetAccountEmail(flow.targetAccountEmail)) &&
     (flow.returnUrl === undefined || typeof flow.returnUrl === "string") &&
@@ -393,6 +414,31 @@ export async function handleWorkspaceProviderOAuthStart(
       "Optional OAuth scopes are invalid or unsupported.",
     );
   }
+  const requestedSuite = parseGoogleSuiteProviderIds(text(query.suite));
+  if (requestedSuite === null) {
+    return oauthFlowFailure(
+      event,
+      400,
+      "Google suite must name Gmail, Google Calendar, or Google Drive.",
+    );
+  }
+  if (
+    requestedSuite &&
+    (requestedScope !== "user" || !isGoogleSuiteProviderId(provider.id))
+  ) {
+    return oauthFlowFailure(
+      event,
+      400,
+      "A Google suite connection must be a personal Gmail, Calendar, or Drive connection.",
+    );
+  }
+  const suiteProviders = await resolveGoogleSuiteRequest({
+    provider,
+    requestedSuite,
+    scope: orgContext.oauthScope,
+    email: session.email,
+    orgId,
+  });
   const targetAccountEmail = text(query.targetAccountEmail);
   if (targetAccountEmail && !isTargetAccountEmail(targetAccountEmail)) {
     return oauthFlowFailure(event, 400, "Target account email is invalid.");
@@ -486,6 +532,7 @@ export async function handleWorkspaceProviderOAuthStart(
         scope: orgContext.oauthScope,
         ...(requestedScopes ? { requestedScopes } : {}),
         ...(optionalScopes ? { optionalScopes } : {}),
+        ...(suiteProviders ? { suiteProviders } : {}),
         ...(targetAccountEmail ? { targetAccountEmail } : {}),
         ...(returnUrl ? { returnUrl } : {}),
         ...(salesforceLoginUrl ? { salesforceLoginUrl } : {}),
@@ -554,6 +601,9 @@ export async function handleWorkspaceProviderOAuthStart(
         // account can never be chosen.
         loginHint: targetAccountEmail,
         includeGrantedScopes: sharesGoogleTokenRow(provider),
+        ...(suiteProviders
+          ? { suiteScopes: googleSuiteScopes(suiteProviders) }
+          : {}),
         ...(requestedScopes || optionalScopes
           ? {
               requestedScopes:
@@ -699,7 +749,9 @@ export async function handleWorkspaceProviderOAuthCallback(
         }
         [clientId, clientSecret] = credentials;
       }
-      const tokens = await exchangeWorkspaceProviderOAuthCode({
+      const exchangeInput: Parameters<
+        typeof exchangeWorkspaceProviderOAuthCode
+      >[0] = {
         providerId,
         provider,
         clientId,
@@ -724,7 +776,18 @@ export async function handleWorkspaceProviderOAuthCallback(
               },
             }
           : {}),
-      });
+      };
+      let tokens: Record<string, unknown>;
+      try {
+        tokens = await exchangeWorkspaceProviderOAuthCode(exchangeInput);
+      } catch (error) {
+        if (!isGoogleWorkspaceOAuthProvider(providerId)) throw error;
+        return oauthFlowFailure(
+          event,
+          502,
+          `${provider.label} could not complete the OAuth token exchange. Start the connection again.`,
+        );
+      }
       const personalGrant =
         isPersonalProviderOAuth(providerId) &&
         resolvePersonalGrant(provider, flow, tokens);
@@ -848,7 +911,7 @@ export async function handleWorkspaceProviderOAuthCallback(
             tokenScopes(
               tokens,
               mergeWorkspaceOAuthValues(
-                flow.requestedScopes ?? provider.oauth.scopes,
+                flow.requestedScopes ?? defaultAuthorizationScopes(provider),
                 flow.optionalScopes ?? [],
               ),
             ),
@@ -917,6 +980,25 @@ export async function handleWorkspaceProviderOAuthCallback(
             googleGrant.heldScopes,
           );
         }
+        if (
+          googleGrant?.explicitScope &&
+          flow.scope === "user" &&
+          isGoogleSuiteProviderId(providerId)
+        ) {
+          const reconciled = await reconcileGoogleSuiteConnections({
+            accountId,
+            accountLabel: identity.label,
+            ownerEmail: session.email,
+            heldScopes: googleGrant.heldScopes,
+            exceptProviderId: providerId,
+          });
+          if (!reconciled.ok) {
+            console.warn(
+              "[agent-native][google-suite] sibling connections not recorded:",
+              reconciled.error,
+            );
+          }
+        }
       }
       const returnPath =
         flow.returnUrl ??
@@ -945,6 +1027,7 @@ export function buildWorkspaceProviderAuthorizationUrl(input: {
   includeGrantedScopes?: boolean;
   requestedScopes?: readonly string[];
   optionalScopes?: readonly string[];
+  suiteScopes?: readonly string[];
   resource?: string;
 }): string {
   const oauth = getWorkspaceConnectionOAuth(input.provider);
@@ -962,10 +1045,20 @@ export function buildWorkspaceProviderAuthorizationUrl(input: {
   ) {
     throw new Error("Requested OAuth scopes are invalid or unsupported.");
   }
+  const suiteScopes = input.suiteScopes ?? [];
+  if (
+    suiteScopes.length > 0 &&
+    (!isGoogleSuiteProviderId(input.provider.id) ||
+      !isGoogleSuiteScopeSet(suiteScopes))
+  ) {
+    throw new Error(
+      "Requested Google suite scopes are invalid or unsupported.",
+    );
+  }
   // The callback identifies the account through OIDC userinfo, even for an
   // API-only consent request.
   const scopes = isGoogleWorkspaceOAuthProvider(input.provider.id)
-    ? [...new Set(["openid", "email", ...requestedScopes])]
+    ? [...new Set(["openid", "email", ...requestedScopes, ...suiteScopes])]
     : requestedScopes;
   const url = new URL(input.authorizationUrl ?? oauth.authorizationUrl);
   url.searchParams.set("client_id", input.clientId);
@@ -2096,9 +2189,11 @@ function isPersonalProviderOAuth(
 }
 
 function defaultAuthorizationScopes(provider: WorkspaceConnectionProvider) {
-  return provider.id === "slack"
-    ? SLACK_PUBLIC_HISTORY_OAUTH_SCOPES
-    : (provider.oauth?.scopes ?? []);
+  if (provider.id === "slack") return SLACK_PUBLIC_HISTORY_OAUTH_SCOPES;
+  const scopes = provider.oauth?.scopes ?? [];
+  return provider.id === "bigquery"
+    ? (provider.oauth?.requiredScopes ?? scopes)
+    : scopes;
 }
 
 function resolvePersonalGrant(
@@ -2125,6 +2220,34 @@ function sharesGoogleTokenRow(provider: WorkspaceConnectionProvider): boolean {
   return provider.oauth?.provider === "google";
 }
 
+async function resolveGoogleSuiteRequest(input: {
+  provider: WorkspaceConnectionProvider;
+  requestedSuite: GoogleSuiteProviderId[] | undefined;
+  scope: WorkspaceProviderOAuthScope;
+  email: string;
+  orgId: string;
+}): Promise<GoogleSuiteProviderId[] | undefined> {
+  const { provider } = input;
+  if (!isGoogleSuiteProviderId(provider.id) || input.scope !== "user") {
+    return undefined;
+  }
+  if (input.requestedSuite) {
+    return mergeWorkspaceOAuthValues(
+      [provider.id],
+      input.requestedSuite,
+    ) as GoogleSuiteProviderId[];
+  }
+  const inDefaultSuite = (
+    GOOGLE_SUITE_DEFAULT_PROVIDER_IDS as readonly string[]
+  ).includes(provider.id);
+  if (!inDefaultSuite) return undefined;
+  registerLabs([GOOGLE_SUITE_LAB]);
+  const enabled = await getUserLabEnabled(input.email, GOOGLE_SUITE_LAB, {
+    orgId: input.orgId,
+  });
+  return enabled ? [...GOOGLE_SUITE_DEFAULT_PROVIDER_IDS] : undefined;
+}
+
 /**
  * Gmail, Calendar and every other `google` connection for an account share one
  * token row, so each connect must return the account's whole grant
@@ -2138,7 +2261,8 @@ function resolveGoogleGrant(
   flow: WorkspaceProviderOAuthFlow,
   provider: ReturnType<typeof requiredProvider>,
 ) {
-  const requested = flow.requestedScopes ?? provider.oauth.scopes;
+  const requested =
+    flow.requestedScopes ?? defaultAuthorizationScopes(provider);
   const optional = flow.optionalScopes ?? [];
   if (tokens.scope !== undefined && typeof tokens.scope !== "string") {
     throw new Error("Google returned an invalid OAuth scope.");

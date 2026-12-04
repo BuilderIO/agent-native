@@ -153,6 +153,20 @@ say so instead of deploying it.
   `vercel deploy --prebuilt`. Guide:
   https://www.agent-native.com/docs/workspace-deployment
 
+- **Builder, for an app built here:** when the person wants this app on
+  Builder, run `npx @agent-native/core@latest builder-import` from the app's
+  folder. It opens Builder's sign-in in their browser; tell them to pick the
+  space for the app and click Authorize. It then sends the app without its
+  `.env` or git-ignored files, revokes the sign-in, and prints the Builder
+  project link: report that link. Builder's agent moves the app onto its
+  starter, which uses Builder credits, and Publish then appears in the project
+  on plans that include hosting. `--dry-run` lists what would be sent. The
+  sign-in only finishes in a browser on the machine running the command, so
+  from a cloud sandbox use a Builder personal access token with write scope
+  instead: set `BUILDER_PERSONAL_ACCESS_TOKEN` in the environment (never on the
+  command line or in the report) and pass `--space <space id>`. Without one,
+  give the person the command rather than asking them to paste a token.
+
 Missing provider authentication, a production secret, or a hosting decision is
 a pending step, not a failure to hide: report it and stop short of claiming a
 deployment.

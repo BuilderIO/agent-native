@@ -1,3 +1,4 @@
+import { useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { parseIconValue, serializeIconValue } from "@agent-native/core/icons";
 import type { IconValue } from "@agent-native/core/icons";
@@ -957,6 +958,9 @@ export function ContentFilesSidebarView({
     viewConfig.views.find((view) => view.id === selectedViewId) ??
     activeDatabaseView(viewConfig);
   const [constraintsCleared, setConstraintsCleared] = useState(false);
+  const { session } = useSession();
+  const viewerEmail =
+    typeof session?.email === "string" ? session.email.trim() : "";
   const activeFilterKey = JSON.stringify(activeView.filters);
   useEffect(() => {
     setConstraintsCleared(false);
@@ -969,6 +973,7 @@ export function ContentFilesSidebarView({
         constraintsCleared ? [] : activeView.filters,
         sidebarOrder ? [] : activeView.sorts,
         activeView.filterMode ?? "and",
+        viewerEmail,
       )
     : [];
   const items =
@@ -1695,7 +1700,7 @@ function DatabaseSidebarRow({
                     : undefined
                 }
                 onMoveToTrash={
-                  canManage && onDeleteItem
+                  canManage && onDeleteItem && !isLocalFile
                     ? () => onDeleteItem(item)
                     : undefined
                 }
@@ -1881,7 +1886,7 @@ export function databaseSidebarRowIndent(
   return depth * (drawer ? 20 : 18);
 }
 
-function SidebarDepthGuides({ depth }: { depth: number }) {
+export function SidebarDepthGuides({ depth }: { depth: number }) {
   const drawer = useSidebarDrawer();
   if (depth <= 0) return null;
   return (

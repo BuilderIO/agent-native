@@ -99,11 +99,7 @@ Cada aplicación Agent-Native expone una URL MCP canónica:
 https://<your-app>.agent-native.com/mcp
 ```
 
-En la aplicación, abra **Settings → Connections → Integrations** y busque el nombre del host
-que ya conoce: Claude, Claude Cowork, Claude Code, Anthropic, ChatGPT, OpenAI,
-Codex, Grok o xAI. El único resultado de host externo abre **Settings → MCP server**
-con la guía más adecuada seleccionada. Copie la **MCP server URL** y péguela en
-el host de IA. La URL es la URL base de la aplicación desplegada más `/mcp`.
+En la aplicación, abre **Settings → MCP server** y selecciona tu cliente. Copia la **MCP server URL** y pégala en el cliente. La URL es la dirección base de la aplicación seguida de `/mcp`.
 
 Para trabajos en espacios de trabajo o entre aplicaciones, utilice Dispatch:
 
@@ -151,14 +147,13 @@ de conexión completa. Use **Settings → MCP server** como punto de partida o a
 
 ### Claude y ChatGPT OAuth {#oauth}
 
-Claude / Claude Desktop: **Añadir a Claude** abre **Customize → Connectors** con
-el cuadro de diálogo **Add custom connector** ya rellenado con el nombre de la
-aplicación y la URL de MCP. Seleccione **Add**, inicie sesión con su cuenta de
-Agent-Native, apruebe los ámbitos de MCP y active el conector en un chat. Claude
-Code usa la misma URL: ejecute
-`claude mcp add --transport http --scope user <server-name> <mcp-url>` para que
-el servidor esté disponible en todos los proyectos y, después, ejecute `/mcp` y
-elija **Authenticate**.
+Claude y Claude Desktop: **Añadir a Claude** abre **Customize → Connectors**. Si el formulario está vacío, añade un conector personalizado con el nombre de la aplicación y la URL MCP. Inicia sesión en Agent-Native, autoriza el acceso y habilita el conector en un chat.
+
+Claude Code: ejecuta el comando de abajo y después `claude mcp get <server-name>` en la misma terminal para comprobar el registro. Abre una sesión nueva, ejecuta `/mcp` y elige **Authenticate**.
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT: las aplicaciones MCP personalizadas requieren un espacio de trabajo web
 de ChatGPT compatible. Si tiene acceso, abra **Settings → Apps → Advanced

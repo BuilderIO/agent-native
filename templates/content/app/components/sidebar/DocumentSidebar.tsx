@@ -37,7 +37,6 @@ import {
   IconChevronDown,
   IconChevronRight,
   IconTrash,
-  IconGitBranch,
   IconSearch,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -148,10 +147,7 @@ import { useLocalStorage } from "@/hooks/use-local-storage";
 import { usePendingTrash } from "@/hooks/use-pending-trash";
 import { workspaceReferenceErrorMessage } from "@/lib/content-action-errors";
 import { openContentCommandMenu } from "@/lib/content-command-menu";
-import {
-  getDesktopContentFiles,
-  type DesktopContentFilesFolder,
-} from "@/lib/desktop-content-files";
+import type { DesktopContentFilesFolder } from "@/lib/desktop-content-files";
 import { documentQueryKey } from "@/lib/document-query";
 import {
   cachedFilesRootDocumentIds,
@@ -166,10 +162,8 @@ import {
   rememberPagedFilesRoot,
 } from "@/lib/files-root-hint";
 import {
-  consumeLiveLocalFolderActivation,
+  liveLocalFolderDatabaseId,
   liveLocalFolderSourceId,
-  pendingLiveLocalFolderActivation,
-  subscribeLiveLocalFolderActivation,
 } from "@/lib/local-folder-live-sync";
 import {
   clearDocumentCreationConfirmed,
@@ -203,6 +197,13 @@ import {
 } from "@/lib/sidebar-layout-hint";
 import { startupAnchor } from "@/lib/startup-timing";
 import { cn } from "@/lib/utils";
+import {
+  WORKING_COPY_ROUTE,
+  isWorkingCopyRoute,
+  selectWorkingCopy,
+  useWorkingCopies,
+  workingCopyRepresentation,
+} from "@/lib/working-copies";
 
 import {
   navigationAfterConfirmedDelete,
@@ -210,7 +211,6 @@ import {
   stillOnPageOpenedForDelete,
 } from "./document-sidebar-actions";
 import {
-  firstLocalSourceDocumentId,
   localSourceItemIdentity,
   projectLocalSourceHierarchy,
 } from "./local-source-hierarchy";
@@ -240,6 +240,11 @@ import {
   type SidebarPageActions,
 } from "./SidebarRowActions";
 import { useMovePageDialog } from "./use-move-page-dialog";
+import {
+  WorkingCopyFilesTree,
+  WorkingCopySwitcher,
+  useWorkingCopyMainFolderPath,
+} from "./WorkingCopySidebar";
 import {
   WorkspaceSourceMenu,
   type CreatedWorkspace,
@@ -747,64 +752,22 @@ function WorkspaceSidebarItem({
   onFilesBranchShown?: (documentId: string, shown: SidebarRowsHint) => void;
 }) {
   const t = useT();
-  const [localWorkingCopies, setLocalWorkingCopies] = useState<
-    DesktopContentFilesFolder[]
-  >([]);
-  const [selectedWorkingCopyId, setSelectedWorkingCopyId] = useState<
-    string | null
-  >(null);
-  useEffect(() => {
-    const desktop = getDesktopContentFiles();
-    if (!desktop) return;
-    let active = true;
-    const refresh = async (preferFolderId?: string) => {
-      const result = await desktop.getFolder(
-        preferFolderId ? { folderId: preferFolderId } : undefined,
-      );
-      if (!active || !result.ok) return;
-      const folders = result.folders ?? [result.folder];
-      const main = folders.find((folder) => folder.kind !== "temporary");
-      const repositoryId = main?.repository?.localId;
-      const related = repositoryId
-        ? folders.filter(
-            (folder) => folder.repository?.localId === repositoryId,
-          )
-        : folders;
-      setLocalWorkingCopies(related);
-      setSelectedWorkingCopyId((current) =>
-        preferFolderId && related.some((folder) => folder.id === preferFolderId)
-          ? preferFolderId
-          : current && related.some((folder) => folder.id === current)
-            ? current
-            : (main?.id ?? related[0]?.id ?? null),
-      );
-      if (
-        preferFolderId &&
-        related.some((folder) => folder.id === preferFolderId)
-      ) {
-        consumeLiveLocalFolderActivation(preferFolderId);
-      }
-    };
-    void refresh(pendingLiveLocalFolderActivation() ?? undefined);
-    const remove = desktop.onChange?.((event) => {
-      void refresh(event.reason === "attached" ? event.folderId : undefined);
-    });
-    const removeActivation = subscribeLiveLocalFolderActivation((folderId) => {
-      void refresh(folderId);
-    });
-    return () => {
-      active = false;
-      remove?.();
-      removeActivation();
-    };
-  }, []);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const workingCopies = useWorkingCopies();
+  const localFolders = workingCopies.folders;
   const deferredFilesDatabase = useDeferredFilesDatabaseId(
     space.filesDatabaseId,
     expanded,
     deferInitialReadUntilDocumentId,
   );
   // The paged tree draws cloud Files; only local-source matching needs rows.
-  const needsFilesRows = localFileMode || localWorkingCopies.length > 0;
+  const needsFilesRows =
+    localFileMode ||
+    localFolders.some(
+      (folder) =>
+        folder.kind !== "temporary" && !liveLocalFolderDatabaseId(folder),
+    );
   const filesDatabase = useContentDatabaseById(
     deferredFilesDatabase.databaseId,
     {
@@ -828,77 +791,57 @@ function WorkspaceSidebarItem({
       return rootPath ? [rootPath] : [];
     }) ?? [],
   );
-  const relatedWorkingCopies = localWorkingCopies.filter((folder) => {
+  const isSpaceMainFolder = (folder: DesktopContentFilesFolder) => {
+    const databaseId = liveLocalFolderDatabaseId(folder);
+    if (databaseId) return databaseId === space.filesDatabaseId;
     const sourceId = folder.id ? liveLocalFolderSourceId(folder.id) : null;
-    const rootPath =
-      folder.kind === "temporary"
-        ? folder.name
-        : (folder.sourcePrefix ?? folder.name);
+    const rootPath = folder.sourcePrefix ?? folder.name;
     return (
       (typeof sourceId === "string" && workspaceSourceIds.has(sourceId)) ||
       workspaceRootPaths.has(folder.id ?? rootPath) ||
       workspaceRootPaths.has(rootPath)
     );
-  });
-  const selectedWorkingCopy =
-    relatedWorkingCopies.find(
-      (folder) => folder.id === selectedWorkingCopyId,
-    ) ??
-    relatedWorkingCopies.find((folder) => folder.kind !== "temporary") ??
-    relatedWorkingCopies[0];
-  const selectedSourceRoot = selectedWorkingCopy
-    ? (selectedWorkingCopy.id ??
-      (selectedWorkingCopy.kind === "temporary"
-        ? selectedWorkingCopy.name
-        : (selectedWorkingCopy.sourcePrefix ?? selectedWorkingCopy.name)))
-    : undefined;
-  const selectedSourceId = selectedWorkingCopy?.id
-    ? liveLocalFolderSourceId(selectedWorkingCopy.id)
-    : undefined;
-  const workingCopySourceIds = new Set(
-    relatedWorkingCopies.flatMap((folder) => {
-      const sourceId = folder.id ? liveLocalFolderSourceId(folder.id) : null;
-      return sourceId ? [sourceId] : [];
-    }),
+  };
+  const onWorkingCopyRoute = isWorkingCopyRoute(location.pathname);
+  const {
+    main: mainFolder,
+    workingCopies: spaceWorkingCopies,
+    selected: selectedWorkingCopy,
+  } = workingCopyRepresentation(
+    localFolders,
+    onWorkingCopyRoute ? workingCopies.selectedId : null,
+    isSpaceMainFolder,
   );
-  const hasRelatedLocalFiles = filesDatabaseData?.items.some(
-    (item) =>
-      item.document.source?.mode === "local-files" &&
-      (workingCopySourceIds.has(localSourceItemIdentity(item) ?? "") ||
-        relatedWorkingCopies.some(
-          (folder) =>
-            item.document.source?.rootPath ===
-            (folder.id ??
-              (folder.kind === "temporary"
-                ? folder.name
-                : (folder.sourcePrefix ?? folder.name))),
-        )),
-  );
+  const workingCopyMainFolderPath =
+    useWorkingCopyMainFolderPath(selectedWorkingCopy);
+  const selectRepresentation = (folder: DesktopContentFilesFolder | null) => {
+    if (folder?.id) {
+      selectWorkingCopy(folder.id);
+      void navigate(WORKING_COPY_ROUTE, { replace: onWorkingCopyRoute });
+      return;
+    }
+    selectWorkingCopy(null);
+    if (!onWorkingCopyRoute) return;
+    if (mainFolder && isSpaceMainFolder(mainFolder)) onActivate(space);
+    else void navigate(workingCopyMainFolderPath);
+  };
   const visibleFilesDatabaseData = filesDatabaseData
     ? {
         ...filesDatabaseData,
-        items: projectLocalSourceHierarchy(filesDatabaseData.items, {
-          sourceId: selectedSourceId,
-          rootPath: selectedSourceRoot,
-        }),
+        items: projectLocalSourceHierarchy(
+          filesDatabaseData.items,
+          mainFolder
+            ? {
+                sourceId: mainFolder.id
+                  ? (liveLocalFolderSourceId(mainFolder.id) ?? null)
+                  : null,
+                rootPath:
+                  mainFolder.id ?? mainFolder.sourcePrefix ?? mainFolder.name,
+              }
+            : {},
+        ),
       }
     : undefined;
-  const openedWorkingCopyIdRef = useRef<string | null>(null);
-  useEffect(() => {
-    if (
-      selectedWorkingCopy?.kind !== "temporary" ||
-      !selectedWorkingCopy.id ||
-      openedWorkingCopyIdRef.current === selectedWorkingCopy.id
-    ) {
-      return;
-    }
-    const firstDocumentId = firstLocalSourceDocumentId(
-      visibleFilesDatabaseData?.items ?? [],
-    );
-    if (!firstDocumentId) return;
-    openedWorkingCopyIdRef.current = selectedWorkingCopy.id;
-    onActivate(space, firstDocumentId);
-  }, [onActivate, selectedWorkingCopy, space, visibleFilesDatabaseData]);
   const resolvedFilesDatabaseId = localFileMode
     ? (filesDatabaseData?.database.id ?? null)
     : space.filesDatabaseId;
@@ -1095,62 +1038,22 @@ function WorkspaceSidebarItem({
       )}
       {expanded ? (
         <div className={cn("min-w-0 pb-1", !compact && "ps-4")}>
-          {relatedWorkingCopies.some((folder) => folder.kind === "temporary") &&
-          selectedWorkingCopy &&
-          hasRelatedLocalFiles ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="mb-1 flex min-h-8 w-full min-w-0 items-center gap-2 rounded-md px-2 text-start text-xs hover:bg-accent/40"
-                  title={selectedWorkingCopy.updatedAt}
-                  data-working-copy-switcher
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">
-                      {selectedWorkingCopy.kind === "temporary"
-                        ? selectedWorkingCopy.name
-                        : t("localFiles.mainFolder")}
-                    </span>
-                    {selectedWorkingCopy.repository?.branch ||
-                    selectedWorkingCopy.repository?.commit ? (
-                      <span className="flex items-center gap-1 truncate font-mono text-[10px] text-muted-foreground">
-                        <IconGitBranch size={11} />
-                        {selectedWorkingCopy.repository.branch ??
-                          selectedWorkingCopy.repository.commit?.slice(0, 8)}
-                      </span>
-                    ) : null}
-                  </span>
-                  <IconChevronDown size={13} className="shrink-0" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-64">
-                {relatedWorkingCopies.map((folder) => (
-                  <DropdownMenuItem
-                    key={folder.id}
-                    onSelect={() => setSelectedWorkingCopyId(folder.id ?? null)}
-                    title={folder.updatedAt}
-                  >
-                    <span className="min-w-0">
-                      <span className="block truncate">
-                        {folder.kind === "temporary"
-                          ? folder.name
-                          : t("localFiles.mainFolder")}
-                      </span>
-                      {folder.repository?.branch ||
-                      folder.repository?.commit ? (
-                        <span className="flex items-center gap-1 truncate font-mono text-[10px] text-muted-foreground">
-                          {folder.repository.branch ??
-                            folder.repository.commit?.slice(0, 8)}
-                        </span>
-                      ) : null}
-                    </span>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+          {mainFolder && spaceWorkingCopies.length > 0 ? (
+            <WorkingCopySwitcher
+              main={mainFolder}
+              workingCopies={spaceWorkingCopies}
+              selected={selectedWorkingCopy}
+              onSelect={selectRepresentation}
+            />
           ) : null}
-          {failed ? (
+          {selectedWorkingCopy?.id ? (
+            <WorkingCopyFilesTree
+              key={selectedWorkingCopy.id}
+              folderId={selectedWorkingCopy.id}
+              activePath={workingCopies.activePath}
+              navigationLabel={`${selectedWorkingCopy.name} ${t("sidebar.files")}`}
+            />
+          ) : failed ? (
             <QueryErrorState
               compact
               onRetry={() => {

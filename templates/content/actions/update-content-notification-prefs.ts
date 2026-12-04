@@ -27,6 +27,7 @@ export default defineAction({
         ),
     })
     .strict(),
+  mcpTool: false,
   run: async (args, ctx): Promise<ContentNotificationPreferences> => {
     if (!ctx?.userEmail) fail("Not authenticated.", { statusCode: 401 });
     // Merge so the write never drops preferences stored beside this one.

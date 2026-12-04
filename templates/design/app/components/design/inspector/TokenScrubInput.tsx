@@ -323,7 +323,9 @@ function TokenCombobox({
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey;
     if (!open) {
-      if (event.key === "ArrowDown" && plain) {
+      const listHasSomethingToShow =
+        rows.length > 0 || source?.tokens.status === "error";
+      if (event.key === "ArrowDown" && plain && listHasSomethingToShow) {
         event.preventDefault();
         openList();
         return true;
@@ -342,8 +344,11 @@ function TokenCombobox({
       return false;
     }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!rows.length) {
+        closeList();
+        return false;
+      }
       event.preventDefault();
-      if (!rows.length) return true;
       const step = event.key === "ArrowDown" ? 1 : rows.length - 1;
       setActive((activeIndex + step) % rows.length);
       return true;
