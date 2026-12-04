@@ -39,9 +39,22 @@ export interface MentionPopoverRef {
   activateRetry: () => boolean;
 }
 
+/** The composer box the popover opens against, in viewport px. */
+export interface ComposerPopoverPosition {
+  top: number;
+  left: number;
+  width?: number;
+  /** The composer's bottom edge; the popover opens below it when above has no room. */
+  bottom?: number;
+  /** Where the trigger character starts. */
+  caretLeft?: number;
+}
+
 interface MentionPopoverProps {
   type: "@" | "/";
-  position: { top: number; left: number; width?: number } | null;
+  position: ComposerPopoverPosition | null;
+  /** Starts the popover at the trigger character instead of the composer's left edge. */
+  alignToCaret?: boolean;
   mentionItems: MentionItem[];
   skills: SkillResult[];
   commands?: SlashCommand[];
@@ -81,23 +94,55 @@ interface MentionPopoverProps {
 const iconProps = { size: 16, className: "shrink-0 text-muted-foreground" };
 const COMPOSER_POPOVER_GAP = 8;
 const COMPOSER_POPOVER_EDGE = 16;
+const CARET_POPOVER_EDGE = 8;
+const CARET_POPOVER_INSET = 8;
+const COMPOSER_POPOVER_MAX_HEIGHT_REM = 27.5;
+
+function clamp(value: number, min: number, max: number) {
+  return Math.max(min, Math.min(value, Math.max(min, max)));
+}
+
+/**
+ * The side the popover opens on, chosen from its max height rather than its
+ * current content: above when that fits, below when only that fits, else the
+ * roomier side.
+ */
+export function composerPopoverSide(input: {
+  top: number;
+  bottom: number;
+  viewportHeight: number;
+  maxHeight: number;
+}): "top" | "bottom" {
+  const reach = COMPOSER_POPOVER_GAP + COMPOSER_POPOVER_EDGE;
+  const above = input.top - reach;
+  const below = input.viewportHeight - input.bottom - reach;
+  if (above >= input.maxHeight) return "top";
+  if (below >= input.maxHeight) return "bottom";
+  return above >= below ? "top" : "bottom";
+}
+
+function composerPopoverMaxHeight() {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return COMPOSER_POPOVER_MAX_HEIGHT_REM * (Number.isFinite(rem) ? rem : 16);
+}
 
 function composerAnchorRect(
-  position: { top: number; left: number; width?: number } | null,
+  left: number,
+  top: number,
+  bottom: number,
+  width: number,
 ): DOMRect {
-  const left = position?.left ?? 0;
-  const top = position?.top ?? 0;
-  const width = position?.width ?? 0;
+  const height = bottom - top;
   return {
     x: left,
     y: top,
     left,
     top,
     width,
-    height: 0,
+    height,
     right: left + width,
-    bottom: top,
-    toJSON: () => ({ left, top, width, height: 0 }),
+    bottom,
+    toJSON: () => ({ left, top, width, height }),
   } as DOMRect;
 }
 
@@ -199,6 +244,7 @@ export const MentionPopover = forwardRef<
   const {
     type,
     position,
+    alignToCaret = false,
     mentionItems,
     skills,
     commands = [],
@@ -382,11 +428,43 @@ export const MentionPopover = forwardRef<
     },
   }));
 
+  const width = position
+    ? Math.min(
+        position.width ?? 640,
+        window.innerWidth - COMPOSER_POPOVER_EDGE * 2,
+      )
+    : 0;
+  const left = !position
+    ? 0
+    : alignToCaret
+      ? clamp(
+          (position.caretLeft ?? position.left) - CARET_POPOVER_INSET,
+          CARET_POPOVER_EDGE,
+          window.innerWidth - CARET_POPOVER_EDGE - width,
+        )
+      : clamp(
+          position.left,
+          COMPOSER_POPOVER_EDGE,
+          window.innerWidth - COMPOSER_POPOVER_EDGE - width,
+        );
+  const top = position?.top ?? 0;
+  const bottom = position?.bottom ?? top;
+
+  const sideRef = useRef<"top" | "bottom" | null>(null);
+  if (!position) sideRef.current = null;
+  else
+    sideRef.current ??= composerPopoverSide({
+      top,
+      bottom,
+      viewportHeight: window.innerHeight,
+      maxHeight: composerPopoverMaxHeight(),
+    });
+
   const anchorRef = useRef<{ getBoundingClientRect: () => DOMRect }>({
-    getBoundingClientRect: () => composerAnchorRect(null),
+    getBoundingClientRect: () => composerAnchorRect(0, 0, 0, 0),
   });
   anchorRef.current = {
-    getBoundingClientRect: () => composerAnchorRect(position),
+    getBoundingClientRect: () => composerAnchorRect(left, top, bottom, width),
   };
 
   if (!position) return null;
@@ -401,10 +479,11 @@ export const MentionPopover = forwardRef<
       <PopoverAnchor virtualRef={anchorRef} />
       <PopoverContent
         ref={containerRef}
-        side="top"
+        side={sideRef.current ?? "top"}
         align="start"
         sideOffset={COMPOSER_POPOVER_GAP}
         collisionPadding={COMPOSER_POPOVER_EDGE}
+        avoidCollisions={false}
         data-agent-native-composer-popover="true"
         data-agent-native-mention-popover="true"
         // Focus stays in the editor, which owns the arrow keys and Enter.
@@ -422,10 +501,7 @@ export const MentionPopover = forwardRef<
         }}
         className={`overflow-y-auto p-1 ${COMPOSER_POPOVER_SURFACE_CLASS}`}
         style={{
-          width: Math.min(
-            position.width ?? 640,
-            window.innerWidth - COMPOSER_POPOVER_EDGE * 2,
-          ),
+          width,
           maxHeight: `min(27.5rem, var(--radix-popover-content-available-height, 27.5rem))`,
         }}
       >

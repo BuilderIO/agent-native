@@ -6,6 +6,7 @@ import {
   appIdFromToolCall,
   appsUsedByReplyTo,
   firstTaggedAppId,
+  isListedAppAgent,
   rankAppMentionItems,
 } from "./app-mentions";
 
@@ -150,5 +151,51 @@ describe("rankAppMentionItems", () => {
     expect(labels("team c")).toEqual(["Team Chat"]);
     expect(labels("tmch")).toEqual(["Team Chat"]);
     expect(labels("zz")).toEqual([]);
+  });
+});
+
+describe("listed app agents", () => {
+  const agent = (refId: string, refPath: string) => ({
+    id: `agent:${refId}`,
+    label: refId,
+    source: "agent",
+    refType: "agent",
+    refId,
+    refPath,
+  });
+  const apps = [
+    { id: "mail", url: "https://mail.example.test/inbox" },
+    { id: "slides", url: null },
+  ];
+
+  it("drops an agent that is a listed app by id or by URL origin", () => {
+    expect(isListedAppAgent(agent("mail", "https://other.test"), apps)).toBe(
+      true,
+    );
+    expect(
+      isListedAppAgent(agent("mail-v2", "https://mail.example.test"), apps),
+    ).toBe(true);
+    expect(isListedAppAgent(agent("slides", "not a url"), apps)).toBe(true);
+  });
+
+  it("keeps agents that aren't listed apps and non-agent items", () => {
+    expect(
+      isListedAppAgent(
+        agent("calendar", "https://calendar.example.test"),
+        apps,
+      ),
+    ).toBe(false);
+    expect(
+      isListedAppAgent(
+        {
+          id: "file:mail",
+          label: "Mail",
+          source: "file",
+          refType: "file",
+          refId: "mail",
+        },
+        apps,
+      ),
+    ).toBe(false);
   });
 });

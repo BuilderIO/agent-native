@@ -65,6 +65,8 @@ export interface MentionPopoverOptions {
    * case-insensitive substring matching with an exact name first.
    */
   matchItems?: (items: MentionItem[], query: string) => MentionItem[];
+  /** Drops a default-search item, such as an agent the host already lists as its own item. */
+  hideDefaultItem?: (item: MentionItem) => boolean;
 }
 
 export interface Reference {

@@ -1,10 +1,15 @@
 // @vitest-environment happy-dom
 
+import { waitFor } from "@testing-library/react";
 import { act, createRef, type ComponentProps, type Ref } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { MentionPopover, type MentionPopoverRef } from "./MentionPopover.js";
+import {
+  composerPopoverSide,
+  MentionPopover,
+  type MentionPopoverRef,
+} from "./MentionPopover.js";
 import { ComposerRuntimeAdaptersProvider } from "./runtime-adapters.js";
 import type { MentionItem } from "./types.js";
 
@@ -143,6 +148,142 @@ describe("host popover options", () => {
     expect(
       document.querySelector('[aria-selected="true"] [data-mention-key-hint]'),
     ).not.toBeNull();
+  });
+});
+
+describe("placement", () => {
+  const manyItems: MentionItem[] = Array.from({ length: 26 }, (_, i) => ({
+    id: `file:${i}`,
+    label: `File ${i}`,
+    source: "host",
+    refType: "file",
+    section: "Files",
+  }));
+
+  beforeEach(() => {
+    vi.spyOn(window, "innerHeight", "get").mockReturnValue(800);
+    vi.spyOn(window, "innerWidth", "get").mockReturnValue(1280);
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
+  async function renderAt(
+    position: NonNullable<ComponentProps<typeof MentionPopover>["position"]>,
+    mentionItems: MentionItem[],
+    alignToCaret = false,
+  ) {
+    await act(async () => {
+      root.render(
+        <MentionPopover
+          type="@"
+          position={position}
+          alignToCaret={alignToCaret}
+          mentionItems={mentionItems}
+          skills={[]}
+          isLoading={false}
+          query="m"
+          onSelectMention={() => undefined}
+          onSelectSkill={() => undefined}
+          onClose={() => undefined}
+        />,
+      );
+    });
+    return waitFor(() => {
+      const panel = document.querySelector<HTMLElement>(
+        '[data-agent-native-mention-popover="true"]',
+      );
+      const match = panel?.parentElement?.style.transform.match(
+        /translate\((-?[\d.]+)px, (-?[\d.]+)px\)/,
+      );
+      if (!panel || !match) throw new Error("the popover is not placed yet");
+      return {
+        side: panel.getAttribute("data-side"),
+        x: Number(match[1]),
+        y: Number(match[2]),
+      };
+    });
+  }
+
+  function close() {
+    act(() => {
+      root.render(
+        <MentionPopover
+          type="@"
+          position={null}
+          mentionItems={[]}
+          skills={[]}
+          isLoading={false}
+          query=""
+          onSelectMention={() => undefined}
+          onSelectSkill={() => undefined}
+          onClose={() => undefined}
+        />,
+      );
+    });
+  }
+
+  it("picks a side from the max height: above when it fits, else the roomier side", () => {
+    const maxHeight = 440;
+    expect(
+      composerPopoverSide({
+        top: 696,
+        bottom: 776,
+        viewportHeight: 800,
+        maxHeight,
+      }),
+    ).toBe("top");
+    expect(
+      composerPopoverSide({
+        top: 40,
+        bottom: 120,
+        viewportHeight: 800,
+        maxHeight,
+      }),
+    ).toBe("bottom");
+    expect(
+      composerPopoverSide({
+        top: 242,
+        bottom: 358,
+        viewportHeight: 800,
+        maxHeight,
+      }),
+    ).toBe("bottom");
+    expect(
+      composerPopoverSide({
+        top: 380,
+        bottom: 460,
+        viewportHeight: 800,
+        maxHeight,
+      }),
+    ).toBe("top");
+  });
+
+  it("doesn't flip when the item count changes while open", async () => {
+    const home = { top: 242, bottom: 358, left: 380, width: 300 };
+    const opened = await renderAt(home, items);
+    expect(opened.side).toBe("bottom");
+    expect(opened.y).toBe(358 + 8);
+    expect((await renderAt(home, manyItems)).side).toBe("bottom");
+    expect((await renderAt(home, items.slice(0, 1))).side).toBe("bottom");
+
+    close();
+    const docked = { top: 696, bottom: 776, left: 296, width: 300 };
+    expect((await renderAt(docked, items.slice(0, 1))).side).toBe("top");
+    expect((await renderAt(docked, manyItems)).side).toBe("top");
+  });
+
+  it("starts at the trigger character, clamped to the viewport", async () => {
+    const at = (caretLeft: number) =>
+      renderAt(
+        { top: 696, bottom: 776, left: 296, width: 300, caretLeft },
+        items,
+        true,
+      );
+    expect((await at(500)).x).toBe(492);
+    close();
+    expect((await at(1200)).x).toBe(1280 - 308);
+    close();
+    expect((await at(4)).x).toBe(8);
   });
 });
 

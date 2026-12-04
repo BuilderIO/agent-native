@@ -56,13 +56,27 @@ export function rankAppMentionItems(
   return [...prefix, ...fuzzy];
 }
 
-const APP_MENTION_POPOVER_OPTIONS: MentionPopoverOptions = {
-  hostSectionsFirst: true,
-  maxRowsPerSection: 7,
-  showKeyHints: true,
-  width: 300,
-  matchItems: rankAppMentionItems,
-};
+function urlOrigin(url: string | null | undefined): string | null {
+  return url && URL.canParse(url) ? new URL(url).origin : null;
+}
+
+/**
+ * Whether a default-search item is the A2A agent of an app the @ list already
+ * shows as an app. Tagging an app never calls it over A2A, so only the app row
+ * stays. Matched by app id or by the app's URL origin.
+ */
+export function isListedAppAgent(
+  item: MentionItem,
+  apps: readonly Pick<WorkspaceAppSummary, "id" | "url">[],
+): boolean {
+  if (item.refType !== "agent") return false;
+  const origin = urlOrigin(item.refPath);
+  return apps.some(
+    (app) =>
+      app.id === item.refId ||
+      (origin !== null && urlOrigin(app.url) === origin),
+  );
+}
 
 /**
  * A tagged app is sent as `@[Name|app:<id>]`, so the agent, the sent bubble
@@ -236,6 +250,21 @@ export function useDispatchAppMentionProps(): Pick<
     );
   }, [apps, t]);
 
+  const composerMentionPopoverOptions = useMemo<MentionPopoverOptions>(() => {
+    const listed = composerMentionItems.flatMap((item) => {
+      const app = item.refId ? appsById.get(item.refId) : undefined;
+      return app ? [app] : [];
+    });
+    return {
+      hostSectionsFirst: true,
+      maxRowsPerSection: 7,
+      showKeyHints: true,
+      width: 300,
+      matchItems: rankAppMentionItems,
+      hideDefaultItem: (item) => isListedAppAgent(item, listed),
+    };
+  }, [appsById, composerMentionItems]);
+
   const renderMentionMedia = useCallback<MentionMediaRenderer>(
     ({ icon, size }) => {
       const id = appIdFromMentionIcon(icon);
@@ -275,7 +304,7 @@ export function useDispatchAppMentionProps(): Pick<
 
   return {
     composerMentionItems,
-    composerMentionPopoverOptions: APP_MENTION_POPOVER_OPTIONS,
+    composerMentionPopoverOptions,
     renderMentionMedia,
     userMessageMentionPlacement: "above",
     renderUserMessageMentions,
