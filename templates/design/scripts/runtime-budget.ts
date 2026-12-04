@@ -1056,9 +1056,7 @@ async function readBigBoardCounts(
     const shells = [...document.querySelectorAll("[data-screen-shell]")];
     let offscreenPainted = 0;
     for (const shell of shells) {
-      if (shell.getAttribute("data-screen-paint-suppressed") === "true") {
-        continue;
-      }
+      if (getComputedStyle(shell).visibility === "hidden") continue;
       if (shell.querySelector("iframe[data-design-preview-iframe]")) continue;
       const box = shell.getBoundingClientRect();
       const far =

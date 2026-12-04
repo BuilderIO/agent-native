@@ -29,7 +29,7 @@
     },
     "bigBoardOffscreenPainted": {
       "max": 0,
-      "why": "Screens without a live editor, more than three viewports from the canvas, that are not paint-suppressed (#9935). The active screen and warm editors stay painted by design. Measured 0 on a 700-screen board; a pre-fix build painted 479 to 700."
+      "why": "Screens without a live editor, more than three viewports from the canvas, that are not hidden by paint suppression (#9935); it reads computed visibility, so a missing CSS rule counts too. The active screen and warm editors stay painted by design. Measured 0 on a 700-screen board; a pre-fix build painted 479 to 700."
     },
     "bigBoardDomNodesPerScreen": {
       "max": 20,
