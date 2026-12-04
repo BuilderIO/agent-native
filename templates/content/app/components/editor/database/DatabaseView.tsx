@@ -58,9 +58,11 @@ import { contentRecentHref } from "@shared/content-personal-navigation";
 import { contentDatabaseFormQuestions } from "@shared/database-form";
 import { contentDatabaseItemLayoutField } from "@shared/database-item-layout";
 import {
+  CONTENT_DATABASE_FILTER_ME,
   applyContentDatabaseTableQuery,
   contentDatabaseFilterDateBound,
   contentDatabaseFilterIsActive,
+  contentDatabaseFilterValueIsMe,
   contentDatabaseFilterToday,
   contentDatabaseRequiredFilters,
 } from "@shared/database-query";
@@ -1534,11 +1536,10 @@ function DatabaseTable({
             property.definition.id,
             orderedProperties,
             items,
-            currentUserEmail,
             formChoices,
           ),
       }),
-    [orderedProperties, items, currentUserEmail, formChoices],
+    [orderedProperties, items, formChoices],
   );
   const filterKit = useContentFilterKitState({
     filters,
@@ -1560,7 +1561,12 @@ function DatabaseTable({
     [orderedProperties],
   );
   const workspaceCreationPropertyValues = isWorkspaceCatalog
-    ? databasePropertyValuesForNewItem(filters, properties, filterMode)
+    ? databasePropertyValuesForNewItem(
+        filters,
+        properties,
+        filterMode,
+        currentUserEmail,
+      )
     : undefined;
   // Rebuilt with the view as well, and every memoized table row reads them.
   const columnWidths = useStableRecord(activeView.columnWidths);
@@ -1694,8 +1700,17 @@ function DatabaseTable({
         filters,
         sorts,
         filterMode,
+        currentUserEmail,
       ),
-    [items, properties, searchQuery, filters, sorts, filterMode],
+    [
+      items,
+      properties,
+      searchQuery,
+      filters,
+      sorts,
+      filterMode,
+      currentUserEmail,
+    ],
   );
   const screenVisibleItems = useMemo(
     () =>
@@ -1782,9 +1797,11 @@ function DatabaseTable({
       fields: filterFields,
       state: filterKit.state,
       nameLabel: DATABASE_NAME_PICKER_OPTION.label,
+      viewerEmail: currentUserEmail,
       onOpenLine: (id) => setFilterLineToOpen({ id, at: Date.now() }),
     };
   }, [
+    currentUserEmail,
     filterFields,
     filterKit.state,
     properties,
@@ -2515,7 +2532,12 @@ function DatabaseTable({
       return null;
     }
     const propertyValues = {
-      ...databasePropertyValuesForNewItem(filters, properties, filterMode),
+      ...databasePropertyValuesForNewItem(
+        filters,
+        properties,
+        filterMode,
+        currentUserEmail,
+      ),
       ...propertyValueOverrides,
     };
     try {
@@ -16461,13 +16483,19 @@ export function applyDatabaseView(
   filters: DatabaseFilter[],
   sorts: DatabaseSort[],
   filterMode: DatabaseFilterMode = "and",
+  viewerEmail = "",
 ) {
-  return applyContentDatabaseTableQuery(items, properties, {
-    search: searchQuery,
-    filters,
-    sorts,
-    filterMode,
-  });
+  return applyContentDatabaseTableQuery(
+    items,
+    properties,
+    {
+      search: searchQuery,
+      filters,
+      sorts,
+      filterMode,
+    },
+    { viewerEmail },
+  );
 }
 
 export function upsertDatabaseSort(
@@ -16630,6 +16658,7 @@ export function databasePropertyValuesForNewItem(
   filters: DatabaseFilter[],
   properties: DocumentProperty[],
   filterMode: DatabaseFilterMode = "and",
+  viewerEmail = "",
 ): Record<string, DocumentPropertyValue> {
   const propertyValues: Record<string, DocumentPropertyValue> = {};
   // A rule under an "or" with other members is optional, so seeding it would
@@ -16649,7 +16678,11 @@ export function databasePropertyValuesForNewItem(
     if (!property?.editable) continue;
     if (isComputedPropertyType(property.definition.type)) continue;
 
-    const value = databaseFilterDefaultValueForNewItem(filter, property);
+    const value = databaseFilterDefaultValueForNewItem(
+      filter,
+      property,
+      viewerEmail,
+    );
     if (value === undefined) continue;
     const current = propertyValues[property.definition.id];
     if (current === undefined) {
@@ -16669,6 +16702,7 @@ export function databasePropertyValuesForNewItem(
 function databaseFilterDefaultValueForNewItem(
   filter: DatabaseFilter,
   property: DocumentProperty,
+  viewerEmail: string,
 ): DocumentPropertyValue | undefined {
   if (filter.operator === "is_checked") {
     return property.definition.type === "checkbox" ? true : undefined;
@@ -16687,8 +16721,18 @@ function databaseFilterDefaultValueForNewItem(
         databasePropertyOptionIdForFilterValue(property, value) ?? value,
     );
   }
-  if (property.definition.type === "person" && filter.operator === "contains") {
-    const values = databaseFilterSelectedValues(filter.value);
+  if (
+    property.definition.type === "person" &&
+    (filter.operator === "contains" || filter.operator === "equals")
+  ) {
+    const viewer = viewerEmail.trim();
+    const values = databaseFilterSelectedValues(filter.value).flatMap((value) =>
+      contentDatabaseFilterValueIsMe(value)
+        ? viewer
+          ? [viewer]
+          : []
+        : [value],
+    );
     return values.length > 0 ? values : undefined;
   }
 
@@ -16799,33 +16843,23 @@ export function databaseFilterOptionChoices(
   key: string,
   properties: DocumentProperty[],
   items: ContentDatabaseItem[] = [],
-  currentUserEmail = "",
   forms: ReadonlyArray<{ id: string; name: string }> = [],
-): DatabaseFilterChoice[] {
+): DocumentPropertyOption[] {
   const property = databaseFilterPropertyForKey(key, properties);
   if (property?.definition.type === "form_response") {
     return forms.map((form) => ({ ...form, color: "gray" }));
   }
   if (property?.definition.type === "person") {
-    return databaseFilterPersonChoices(
-      property.definition.id,
-      items,
-      currentUserEmail,
-    );
+    return databaseFilterPersonChoices(property.definition.id, items);
   }
   const optionProperty = databaseFilterOptionPropertyForKey(key, properties);
   return optionProperty?.definition.options.options ?? [];
 }
 
-type DatabaseFilterChoice = DocumentPropertyOption & {
-  filterValue?: string;
-};
-
 function databaseFilterPersonChoices(
   propertyId: string,
   items: ContentDatabaseItem[],
-  currentUserEmail = "",
-) {
+): DocumentPropertyOption[] {
   const people = new Map<string, string>();
   for (const item of items) {
     const property = item.properties.find(
@@ -16836,32 +16870,14 @@ function databaseFilterPersonChoices(
       if (!people.has(key)) people.set(key, person);
     }
   }
-  const choices: DatabaseFilterChoice[] = [];
-  const currentUserLabel = currentUserEmail
-    ? personLabel(currentUserEmail)
-    : "";
-  if (currentUserEmail) {
-    const matchingPerson =
-      Array.from(people.values()).find(
-        (person) =>
-          person.toLowerCase() === currentUserEmail.toLowerCase() ||
-          personLabel(person).toLowerCase() === currentUserLabel.toLowerCase(),
-      ) ?? currentUserEmail;
-    choices.push({
-      id: `__current_user__:${matchingPerson}`,
-      name: "Me",
-      color: "gray" as const,
-      filterValue: matchingPerson,
-    });
-  }
-  choices.push(
-    ...Array.from(people.values()).map((person) => ({
+  return [
+    { id: CONTENT_DATABASE_FILTER_ME, name: "Me", color: "gray" },
+    ...Array.from(people.values(), (person) => ({
       id: person,
       name: personLabel(person),
       color: "gray" as const,
     })),
-  );
-  return choices;
+  ];
 }
 
 export function databaseFilterOptionPropertyForKey(
