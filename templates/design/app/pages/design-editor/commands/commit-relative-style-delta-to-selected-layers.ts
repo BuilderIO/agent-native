@@ -26,7 +26,6 @@ import {
   codeLayerNodeMatchesBridgeTarget,
   preferredCodeLayerSelector,
 } from "@/pages/design-editor/code-layer-state";
-import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import {
   applyRelativeDeltaToStyleValue,
   applyRelativeExpressionToStyleValue,
@@ -44,8 +43,6 @@ import {
 
 export interface CommitRelativeStyleDeltaToSelectedLayersArgs {
   activeCanvasSourceType?: "inline" | "localhost" | "fusion";
-  activeBreakpointUpperBoundPx: number | null;
-  activeBreakpointWidthStateRef: RefObject<number | undefined>;
   activeContent: string;
   activeFile: DesignFile;
   applyFileContentUpdate: (
@@ -88,7 +85,6 @@ export interface CommitRelativeStyleDeltaToSelectedLayersArgs {
   getProjectionContentForScreen?: (screenId: string) => string;
   lastLocalContentRef: RefObject<string | null>;
   latestActiveContentRef: RefObject<string | null>;
-  responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   selectedLayerTargetsRef: RefObject<SelectedLayerTarget[]>;
   reportLinkedEditUnavailable?: (
     reason: "scope" | "source" | "targets",
@@ -128,8 +124,6 @@ export function applyRelativeRotationToTransform(
 export function runCommitRelativeStyleDeltaToSelectedLayers(
   {
     activeCanvasSourceType,
-    activeBreakpointUpperBoundPx,
-    activeBreakpointWidthStateRef,
     activeContent,
     activeFile,
     applyFileContentUpdate,
@@ -141,7 +135,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     getProjectionContentForScreen,
     lastLocalContentRef,
     latestActiveContentRef,
-    responsiveEditScopeRef,
     selectedLayerTargetsRef,
     reportLinkedEditUnavailable,
     setSelectedElement,
@@ -265,14 +258,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     });
   });
   if (includesLinkedTarget) {
-    const lowerBoundPx =
-      responsiveEditScopeRef.current === "only"
-        ? (activeBreakpointWidthStateRef.current ?? null)
-        : null;
-    if (activeBreakpointUpperBoundPx !== null || lowerBoundPx !== null) {
-      reportLinkedEditUnavailable?.("scope");
-      return true;
-    }
     if (
       !targetsResolved ||
       styleTargets.length !== targets.length ||
@@ -390,11 +375,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
           property: writeProperty,
           value,
           source,
-          upperBoundPx: activeBreakpointUpperBoundPx,
-          lowerBoundPx:
-            responsiveEditScopeRef.current === "only"
-              ? activeBreakpointWidthStateRef.current
-              : null,
         });
         if (patch.result.status !== "applied") return;
         targetNextContent = patch.content;

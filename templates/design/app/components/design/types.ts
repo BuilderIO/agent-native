@@ -250,6 +250,7 @@ export interface ElementInfo {
   };
   parentLayout?: {
     display?: string;
+    direction?: string;
     flexDirection?: string;
     alignItems?: string;
     justifyContent?: string;

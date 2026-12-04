@@ -40,7 +40,7 @@ evidence:
     "templates/content/app/components/editor/database/GitHubSourceStatusLine.ui.test.tsx",
   ]
 superseded_by: null
-last_reviewed: "2026-11-14"
+last_reviewed: "2026-12-01"
 ---
 
 # Source sync policy
@@ -183,6 +183,8 @@ and audit records remain useful donor machinery. No Source yet offers **Keep
 in sync** or **Review before write-back**, and nothing proves ownership-aware
 routing, conflict handling, or receipts for outbound writes. This Capability
 is therefore `in_progress`.
+
+Since mid-November, Collections synced from GitHub, Builder, or Notion show their sync state the same way: one status line, a Sources panel, a page banner, and Unlink. Builder body sync picks up rows a stopped run left claimed, a disconnected source's rows stop showing as syncing, local-file saves change only the lines an edit owns, the Files tree refreshes when a live folder adds or removes files, and a deleted local file's page moves to Trash rather than becoming a cloud page.
 
 ## Proof plan
 

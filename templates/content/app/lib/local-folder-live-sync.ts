@@ -4,9 +4,6 @@ import type { DesktopContentFilesFolder } from "./desktop-content-files";
 import { getDesktopContentFiles } from "./desktop-content-files";
 
 const REGISTRY_KEY = "content-local-folder-live-sources-v1";
-const ACTIVATION_EVENT = "content-local-folder-working-copy-activation";
-
-let requestedWorkingCopyId: string | null = null;
 
 interface SyncedLocalFile {
   id: string;
@@ -18,6 +15,7 @@ export interface LiveLocalFolderSyncResult {
   created: SyncedLocalFile[];
   updated: SyncedLocalFile[];
   removed: SyncedLocalFile[];
+  retired?: SyncedLocalFile[];
 }
 
 interface LiveLocalFolderSource {
@@ -83,105 +81,30 @@ export function liveLocalFolderSourceId(folderId: string) {
   return readRegistry().find((entry) => entry.folderId === folderId)?.sourceId;
 }
 
-export function requestLiveLocalFolderActivation(folderId: string) {
-  requestedWorkingCopyId = folderId;
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(
-      new CustomEvent(ACTIVATION_EVENT, { detail: folderId }),
-    );
-  }
-}
-
-export function pendingLiveLocalFolderActivation() {
-  return requestedWorkingCopyId;
-}
-
-export function consumeLiveLocalFolderActivation(folderId: string) {
-  if (requestedWorkingCopyId === folderId) requestedWorkingCopyId = null;
-}
-
-export function subscribeLiveLocalFolderActivation(
-  callback: (folderId: string) => void,
-) {
-  if (typeof window === "undefined") return () => {};
-  const listener = (event: Event) => {
-    const folderId = (event as CustomEvent<unknown>).detail;
-    if (typeof folderId === "string") callback(folderId);
-  };
-  window.addEventListener(ACTIVATION_EVENT, listener);
-  return () => window.removeEventListener(ACTIVATION_EVENT, listener);
-}
-
-export async function connectTemporaryLocalFolder(
-  folder: DesktopContentFilesFolder,
-) {
-  if (!folder.id || folder.kind !== "temporary") return null;
-  const existing = readRegistry().find((entry) => entry.folderId === folder.id);
-  if (
-    existing?.repositoryId &&
-    existing.repositoryId === folder.repository?.localId
-  ) {
-    return existing.sourceId;
-  }
-  if (existing) forgetLiveLocalFolderSource(folder.id);
-  const persistent = readRegistry().find(
-    (entry) =>
-      entry.databaseId &&
-      entry.repositoryId &&
-      entry.repositoryId === folder.repository?.localId,
+export function liveLocalFolderDatabaseId(folder: DesktopContentFilesFolder) {
+  return (
+    folder.contentSource?.databaseId ??
+    readRegistry().find((entry) => entry.folderId === folder.id)?.databaseId
   );
-  if (!persistent?.databaseId) return null;
-  const connection = await callAction<{
-    sourceId: string | null;
-    filesDatabaseId: string | null;
-  }>(
-    "connect-local-folder-source" as never,
-    {
-      connectionId: folder.id,
-      label: folder.name,
-      databaseId: persistent.databaseId,
-      truthPolicy: "source_primary",
-      connectionMetadata: {
-        liveBridgeEnabled: true,
-        repository: folder.repository
-          ? { localId: folder.repository.localId }
-          : undefined,
-        workingCopy: {
-          id: folder.id,
-          repositoryId: folder.repository?.localId,
-          kind: "temporary",
-          name: folder.name,
-          branch: folder.repository?.branch,
-          commit: folder.repository?.commit,
-          deviceId: "agent-native-desktop",
-        },
-      },
-      dryRun: false,
-    } as never,
-  );
-  if (!connection.sourceId) return null;
-  await rememberLiveLocalFolderSource(
-    folder,
-    connection.sourceId,
-    connection.filesDatabaseId,
-  );
-  return connection.sourceId;
 }
 
-export async function syncLiveLocalFolder(folderId: string) {
-  let sourceId = liveLocalFolderSourceId(folderId);
-  if (!sourceId) {
-    const folderResult = await getDesktopContentFiles()?.getFolder({
-      folderId,
-    });
-    if (folderResult?.ok && folderResult.folder.contentSource?.sourceId) {
-      sourceId = folderResult.folder.contentSource.sourceId;
-      await rememberLiveLocalFolderSource(
-        folderResult.folder,
-        sourceId,
-        folderResult.folder.contentSource.databaseId,
-      );
+export async function syncLiveLocalFolder(folder: DesktopContentFilesFolder) {
+  const folderId = folder.id;
+  if (!folderId) return { synced: false as const, reason: "unregistered" };
+  if (folder.kind === "temporary") {
+    if (liveLocalFolderSourceId(folderId)) {
+      forgetLiveLocalFolderSource(folderId);
     }
+    return { synced: false as const, reason: "temporary" };
+  }
+  let sourceId = liveLocalFolderSourceId(folderId);
+  if (!sourceId && folder.contentSource?.sourceId) {
+    sourceId = folder.contentSource.sourceId;
+    await rememberLiveLocalFolderSource(
+      folder,
+      sourceId,
+      folder.contentSource.databaseId,
+    );
   }
   if (!sourceId) return { synced: false as const, reason: "unregistered" };
 

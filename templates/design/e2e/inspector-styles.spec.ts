@@ -413,9 +413,9 @@ test("typography edits update size and spacing inputs", async ({ app }) => {
     'input[aria-label="Letter spacing" i]',
   );
 
-  await expect(typography.getByRole("button", { name: "Font" })).toContainText(
-    /\S/,
-  );
+  await expect(
+    typography.getByRole("button", { name: "Font", exact: true }),
+  ).toContainText(/\S/);
   await expect(
     typography.getByRole("button", { name: "Auto width" }),
   ).toHaveCount(0);
@@ -497,7 +497,10 @@ test("search selects Lato Medium and keeps custom font names offline", async ({
   const id = await openInspector(app);
   await select(app, "heading");
   const typography = inspectorSection(page, "Typography");
-  const fontPicker = typography.getByRole("button", { name: "Font" });
+  const fontPicker = typography.getByRole("button", {
+    name: "Font",
+    exact: true,
+  });
   const latoMediumUrl =
     "https://raw.githubusercontent.com/google/fonts/809e4d8b8d7e9364a914909bb777679606c178b8/ofl/lato/Lato-Medium.ttf";
 

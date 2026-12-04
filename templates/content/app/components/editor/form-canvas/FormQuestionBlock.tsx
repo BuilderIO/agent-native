@@ -300,12 +300,13 @@ function FillQuestion({
   blockId: string;
 }) {
   const t = useT();
+  const instance = useId();
   const form = useFormCanvas();
   const fill = form?.mode === "fill" ? form : null;
   const asked = fill?.questions.get(blockId);
   const column = asked ? fill?.columns.get(asked.key) : undefined;
   if (!fill || !asked || !column) return null;
-  const inputId = `form-answer-${asked.key}`;
+  const inputId = `${instance}form-answer-${asked.key}`;
   const errorId = `${inputId}-error`;
   const labelId = `${inputId}-label`;
   const helpId = data.help?.trim() ? `${inputId}-help` : undefined;

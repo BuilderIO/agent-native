@@ -2,6 +2,21 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Subelementos",
+  subItemsParentColumnName: "Elemento principal",
+  addSubItem: "Añadir subelemento",
+  newSubItemTitle: "Título del nuevo subelemento",
+  openSubItemsOf: "Mostrar subelementos de {{title}}",
+  closeSubItemsOf: "Ocultar subelementos de {{title}}",
+  subItemsContextRow: "Se muestra porque coincide un subelemento",
+  failedToAddSubItem: "No se pudo añadir el subelemento",
+  subItemAddedAtTopLevel: "Se añadió la fila, pero no como subelemento",
+  subItemLoop:
+    "Una fila no puede anidarse en sí misma ni en uno de sus propios subelementos.",
+  subItemOneParent: "Una fila solo puede tener un elemento principal.",
+  failedToTurnOnSubItems: "No se pudieron activar los subelementos",
+  searchForAParent: "Buscar un elemento principal",
+  removeParent: "Quitar elemento principal",
   githubLinkTitle: "Vincular una carpeta de GitHub",
   githubNewCollectionTitle: "Nueva colección desde una carpeta de GitHub",
   githubLinkDescription:
@@ -421,6 +436,8 @@ const database = {
   checksOnly: "Solo comprobaciones",
   pushed: "Enviado",
   ready: "Listo",
+  openFullScreen: "Abrir en pantalla completa",
+  closeFullScreen: "Cerrar pantalla completa",
   openAsFullPage: "Abrir como página completa",
   pick: "y elegir",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -750,6 +767,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Copias de trabajo locales",
+  workingCopyAdded: "Añadida {{time}}",
+  workingCopyUnavailable: "La copia de trabajo ya no está disponible",
+  workingCopyMediaUnavailable:
+    "No se pueden añadir imágenes ni archivos multimedia a una página de una copia de trabajo.",
+  workingCopyLocalMediaHidden:
+    "Los archivos multimedia locales no se muestran en una copia de trabajo.",
+  workingCopyBlockHidden: "Este bloque no se muestra en una copia de trabajo.",
   interruptedPicker:
     "El selector de carpetas no terminó la última vez, por lo que se ha desactivado en este perfil del navegador. Usa Agent-Native Desktop, Chrome, Edge u otro navegador Chromium.",
   unsupportedElectron:
@@ -1274,6 +1299,13 @@ const editor = {
     collapsibleBlockDescription: "bloque plegable",
     database: "Colección",
     databaseDescription: "Colección integrada en esta página",
+    linkedView: "Vista vinculada de una colección",
+    linkedViewDescription:
+      "Muestra aquí una colección existente con sus propias pestañas",
+    linkedViewSearch: "Buscar colecciones…",
+    linkedViewLoading: "Cargando colecciones…",
+    linkedViewLoadFailed: "No se pudieron cargar las colecciones",
+    linkedViewEmpty: "No se encontraron colecciones",
     collectionInline: "Colección — integrada",
     collectionInlineDescription: "Añade una colección dentro de esta página",
     collectionFullPage: "Colección — página completa",
@@ -1390,6 +1422,8 @@ const editor = {
       "Cualquier persona de su organización que tenga el enlace puede ver",
     pin: "Fijar",
     unpin: "Desfijar",
+    fullWidth: "Ancho completo",
+    fullWidthUpdateFailed: "No se pudo cambiar el ancho de la página.",
     printDialogOpened: "Se abrió el cuadro de diálogo Imprimir",
     printDialogOpenedDescription:
       "Elija Guardar como PDF para finalizar la exportación.",
@@ -1910,6 +1944,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Recientes",
   customizeSidebar: "Personalizar barra lateral",
+  sections: "Secciones de la barra lateral",
   noRecentVisits: "No hay visitas recientes",
   noPinnedItems: "No hay elementos fijados",
   showMore: "Mostrar más",
@@ -2097,6 +2132,27 @@ const history = {
   historyGroupGitHub: "Sincronizado desde GitHub",
   historyGroupOperation: "Operación",
   historyGroupRestore: "Restauración",
+  historyGroupNamed: "Versión con nombre",
+  historyAllChanges: "Todos los cambios",
+  historyCompareIdentical: "Esta versión coincide con la página actual.",
+  historyCompareLabel: "Cambios de esta versión a la página actual",
+  historyCompareLoadError: "No se pudo comparar con la página actual.",
+  historyCompareTitle: "Título",
+  historyCompareWithCurrent: "Comparar con la actual",
+  historyNameCurrentVersion: "Poner nombre a la versión actual",
+  historyNameVersion: "Poner nombre a esta versión",
+  historyNamedVersions: "Versiones con nombre",
+  historyPreview: "Vista previa",
+  historyRemoveVersionName: "Quitar nombre",
+  historyRenameVersion: "Cambiar nombre",
+  historySaveVersionName: "Guardar nombre",
+  historyVersionNameFailed: "No se pudo poner nombre a esta versión.",
+  historyVersionNameLabel: "Nombre de la versión",
+  historyVersionNameRemoved: "Nombre quitado.",
+  historyVersionNameTaken:
+    "Otra versión de esta página ya se llama «{{name}}».",
+  historyVersionNamed: "Guardada como «{{name}}».",
+  historyViewMode: "Mostrar",
   historyGroupUndo: "Deshacer",
   historyGroupAgentUndo: "Deshecho por el agente",
   historyViewChanges: "Ver cambios",
@@ -2311,6 +2367,12 @@ const overrides = {
     labCreativeContext: "Contexto creativo",
     labCreativeContextDescription:
       "Conecta y reutiliza contexto de referencia regulado en Content.",
+    labRules: "Reglas",
+    labRulesDescription:
+      "Rellena una columna de la colección automáticamente cuando se añade una fila o cambia otra columna.",
+    labSubItems: "Subelementos",
+    labSubItemsDescription:
+      "Anida las filas de una colección bajo una fila principal en las vistas de tabla y lista, y muestra los subelementos de cada fila en su página.",
     labSlashAdvancedCode: "Bloques de código avanzados",
     labSlashAdvancedCodeDescription:
       "Añade bloques de código y pestañas de código al menú de comandos.",

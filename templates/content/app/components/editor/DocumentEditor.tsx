@@ -299,6 +299,7 @@ import {
 } from "./displaced-typing";
 import { shouldUseLiveDocumentCollaboration } from "./document-collaboration";
 import {
+  DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
   DOCUMENT_EDITOR_COLUMN_CONTAINER_CLASS_NAME,
   DOCUMENT_EDITOR_DATABASE_TITLE_SIZE_CLASS_NAME,
   DOCUMENT_EDITOR_PAGE_TITLE_SIZE_CLASS_NAME,
@@ -7143,13 +7144,17 @@ function PageEditorSessionBody({
       unansweredTitleRef.current = { title: newTitle };
       if (host === "page") {
         refreshLandingTitleHintCache(queryClient, documentId, newTitle);
-        void rememberContentLandingDocument(documentId, newTitle).catch(
-          () => {},
-        );
+        void rememberContentLandingDocument({
+          documentId,
+          ...(newTitle.trim() ? { title: newTitle } : {}),
+          ...(databaseId ? { databaseId } : {}),
+          ...(viewId ? { viewId } : {}),
+        }).catch(() => {});
       }
       debouncedSave(newTitle, localContentRef.current);
     },
     [
+      databaseId,
       debouncedSave,
       documentId,
       editorCanEdit,
@@ -7159,6 +7164,7 @@ function PageEditorSessionBody({
       queryClient,
       retainActiveRecoveryDraft,
       updateReconcileDraft,
+      viewId,
     ],
   );
 
@@ -9500,6 +9506,7 @@ function PageEditorSessionBody({
     refetch: refetchComments,
   } = useComments(
     !isLocalFileDocument && !mcpDirectoryWidgetReadOnly ? documentId : null,
+    session?.email,
   );
   // The Clips placed in the page show their own comments, saved in Clips,
   // in the margin beside the page's.
@@ -11948,6 +11955,8 @@ function PageEditorSessionBody({
   );
   const defaultIconKind = documentEditorDefaultIconKind(document);
   const isDatabasePage = Boolean(document.database);
+  const pageFullWidth =
+    host === "page" && !isDatabasePage && Boolean(document.fullWidth);
   const showNewPageStartingPoints =
     host === "page" &&
     !isDatabasePage &&
@@ -12152,6 +12161,14 @@ function PageEditorSessionBody({
             onDelete={handleDeleteDocument}
             isFavorite={document.isFavorite}
             onToggleFavorite={handleToggleFavorite}
+            fullWidth={
+              host === "page" &&
+              !isDatabasePage &&
+              canEdit &&
+              !mcpDirectoryWidgetReadOnly
+                ? pageFullWidth
+                : undefined
+            }
             utilityPanel={openPanelTab}
             pageChecksCount={<PageChecksPill />}
             checksToLookAt={
@@ -12414,12 +12431,16 @@ function PageEditorSessionBody({
                   className={documentEditorTitleRegionClassName(
                     Boolean(document.database),
                     host,
+                    pageFullWidth,
                   )}
                 >
                   <div
                     className={cn(
                       documentEditorIconRowClassName(host),
                       "flex items-end justify-between gap-2",
+                      iconRow === "add" &&
+                        !defaultIcon &&
+                        DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
                     )}
                   >
                     {documentCanonicalMutationsEnabled(
@@ -12597,8 +12618,15 @@ function PageEditorSessionBody({
                 {!isDatabasePage ? (
                   <div
                     {...(host === "page" ? startupAnchor("body") : {})}
+                    data-content-page-body={host === "page" ? "" : undefined}
+                    data-full-width={pageFullWidth ? "" : undefined}
+                    data-review-margin={
+                      host === "page" && reserveInlineReviewSpace
+                        ? ""
+                        : undefined
+                    }
                     className={cn(
-                      documentEditorBodyClassName(host),
+                      documentEditorBodyClassName(host, pageFullWidth),
                       showNewPageStartingPoints && "content-new-page-body",
                     )}
                     onClick={(e) => {

@@ -953,6 +953,65 @@ export const editorChromeBridgeScript: string = `"use strict";
     return text && findCompleteDesignToolMarker(text) ? text : "";
   }
 
+  // shared/canvas-image-url.ts
+  var CANVAS_IMAGE_ROUTE = "/api/canvas-image";
+  function isCanvasImagePath(pathname) {
+    return pathname.endsWith(CANVAS_IMAGE_ROUTE);
+  }
+  var RELATIVE_BASE = "http://canvas-image.invalid";
+  function fromCanvasImageUrl(url, origin) {
+    if (typeof url !== "string" || !url.includes(CANVAS_IMAGE_ROUTE)) return null;
+    if (!URL.canParse(url, RELATIVE_BASE)) return null;
+    const parsed = new URL(url, RELATIVE_BASE);
+    if (parsed.origin !== RELATIVE_BASE && parsed.origin !== origin) return null;
+    if (!isCanvasImagePath(parsed.pathname)) return null;
+    return parsed.searchParams.get("src");
+  }
+  var ATTRS = \`(?:"[^"]*"|'[^']*'|[^>"'])*\`;
+  var MARKUP_RE = new RegExp(
+    \`<!--[\\\\s\\\\S]*?-->|<script\\\\b[\\\\s\\\\S]*?<\\\\/script\\\\s*>|(<style\\\\b\${ATTRS}>)([\\\\s\\\\S]*?)(<\\\\/style\\\\s*>)|<([a-zA-Z][^\\\\s/>]*)(\${ATTRS})>\`,
+    "gi"
+  );
+  var RESTORE_RE = new RegExp(
+    \`(https?:\\\\/\\\\/[^\\\\s"'()<>\\\\/]+)?(?:\\\\/[^\\\\s"'()<>?\\\\/]+)*\${CANVAS_IMAGE_ROUTE.replace(/[.*+?^\${}()|[\\]\\\\\\/]/g, "\\\\$&")}\\\\?src=([^&\\\\s"'()<>]*)&(amp;)?w=\\\\d+(?:&(?:amp;)?u=[\\\\w-]+&(?:amp;)?exp=\\\\d+&(?:amp;)?t=[\\\\w-]+)?\`,
+    "g"
+  );
+  function restoreCanvasImageUrls(html, origin) {
+    if (!html.includes(CANVAS_IMAGE_ROUTE)) return html;
+    return html.replace(
+      RESTORE_RE,
+      (match, matchedOrigin, encoded, amp) => {
+        if (matchedOrigin !== void 0 && matchedOrigin !== origin) return match;
+        return restoreMatch(match, encoded, amp);
+      }
+    );
+  }
+  function restoreMatch(match, encoded, amp) {
+    let original;
+    try {
+      original = decodeURIComponent(encoded);
+    } catch {
+      return match;
+    }
+    return amp ? escapeAttrUrl(original) : original;
+  }
+  var ATTR_URL_ESCAPES = {
+    "&": "&amp;",
+    '"': "&quot;",
+    "'": "&#39;",
+    "<": "&lt;",
+    ">": "&gt;",
+    " ": "&#32;",
+    "	": "&#9;",
+    "\\n": "&#10;",
+    "\\f": "&#12;",
+    "\\r": "&#13;"
+  };
+  function escapeAttrUrl(value) {
+    return value.replace(/[&"'<> \\t\\n\\f\\r]/g, (c) => ATTR_URL_ESCAPES[c] ?? c);
+  }
+  var SCRIPT_CLOSE = ["</", "script>"].join("");
+
   // shared/export-image-source.ts
   var EXPORT_IMAGE_NATURAL_WIDTH = "data-agent-native-export-image-natural-width";
   function isResponsiveExportImage(image) {
@@ -980,22 +1039,48 @@ export const editorChromeBridgeScript: string = `"use strict";
       signal.removeEventListener("abort", onAbort);
     }
   }
+  function canvasImageOrigin(document2) {
+    return document2.querySelector("script[data-agent-native-canvas-image-bootstrap]")?.getAttribute("data-origin") ?? void 0;
+  }
+  function restoreCanvasImageSources(root, origin) {
+    const elements = Array.from(
+      root.querySelectorAll("img,source,style,[style]")
+    );
+    if (root.nodeType === Node.ELEMENT_NODE) elements.unshift(root);
+    for (const element of elements) {
+      for (const name of ["src", "srcset", "style"]) {
+        const value = element.getAttribute(name);
+        if (!value) continue;
+        const restored = restoreCanvasImageUrls(value, origin);
+        if (restored !== value) element.setAttribute(name, restored);
+      }
+      if (element.localName === "style" && element.textContent) {
+        const restored = restoreCanvasImageUrls(element.textContent, origin);
+        if (restored !== element.textContent) element.textContent = restored;
+      }
+    }
+  }
   async function prepareExportImageSource(source, signal) {
     let image = source;
-    if (source.loading === "lazy" && !source.complete) {
+    const origin = canvasImageOrigin(source.ownerDocument);
+    const proxied = origin !== void 0 && fromCanvasImageUrl(source.currentSrc, origin) !== null;
+    if (proxied || source.loading === "lazy" && !source.complete) {
       const picture = source.closest("picture");
+      let clonedRoot;
       if (picture) {
         const sourceImages = Array.from(picture.querySelectorAll("img"));
         const imageIndex = sourceImages.indexOf(source);
-        const clonedImages = picture.cloneNode(true).querySelectorAll("img");
-        const clonedImage = clonedImages[imageIndex];
+        clonedRoot = picture.cloneNode(true);
+        const clonedImage = clonedRoot.querySelectorAll("img")[imageIndex];
         if (!clonedImage) {
           throw new Error("Export image source is unavailable.");
         }
         image = clonedImage;
       } else {
         image = source.cloneNode(true);
+        clonedRoot = image;
       }
+      if (origin !== void 0) restoreCanvasImageSources(clonedRoot, origin);
       image.loading = "eager";
     }
     await decodeExportImage(image, signal);
@@ -1150,41 +1235,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     return inFlow && isAutoLayoutDisplay(context.parentDisplay);
   }
 
-  // shared/srcset.ts
-  function parseSrcset(value) {
-    const candidates = [];
-    let position = 0;
-    while (position < value.length) {
-      while (position < value.length && /[\\s,]/.test(value[position]))
-        position += 1;
-      if (position >= value.length) break;
-      const urlStart = position;
-      while (position < value.length && !/\\s/.test(value[position]))
-        position += 1;
-      let url = value.slice(urlStart, position);
-      const hasTrailingSeparator = url.endsWith(",");
-      while (url.endsWith(",")) url = url.slice(0, -1);
-      let descriptor = "";
-      if (!hasTrailingSeparator) {
-        while (position < value.length && /\\s/.test(value[position]))
-          position += 1;
-        const descriptorStart = position;
-        let parentheses = 0;
-        while (position < value.length) {
-          const character = value[position];
-          if (character === "(") parentheses += 1;
-          if (character === ")" && parentheses > 0) parentheses -= 1;
-          if (character === "," && parentheses === 0) break;
-          position += 1;
-        }
-        descriptor = value.slice(descriptorStart, position).trim();
-        if (value[position] === ",") position += 1;
-      }
-      if (url) candidates.push({ url, descriptor });
-    }
-    return candidates;
-  }
-
   // shared/svg-shape-offset.ts
   var MOVABLE_SVG_SHAPE_TAGS = /* @__PURE__ */ new Set([
     "circle",
@@ -1334,8 +1384,8 @@ export const editorChromeBridgeScript: string = `"use strict";
   var VISUAL_LAYER_SCAN_MAX_ELEMENTS = 6e3;
   var MIN_LAYER_EXTENT_PX = 2;
   var CANVAS_CONTEXT_KINDS_KEY = "__agentNativeCanvasContextKinds";
-  var SCRIPT_CLOSE = ["</", "script>"].join("");
-  var CANVAS_CONTEXT_RECORDER_SCRIPT = \`<script data-agent-native-canvas-context-recorder>(function(){try{var p=window.HTMLCanvasElement&&HTMLCanvasElement.prototype;if(!p||p.__agentNativeContextRecorder)return;var kinds=new WeakMap();window.\${CANVAS_CONTEXT_KINDS_KEY}=kinds;var original=p.getContext;p.getContext=function(type){var ctx=original.apply(this,arguments);if(ctx&&!kinds.has(this))kinds.set(this,String(type));return ctx;};p.__agentNativeContextRecorder=true;}catch(e){console.error("[agent-native] canvas context recorder failed",e);}})();\${SCRIPT_CLOSE}\`;
+  var SCRIPT_CLOSE2 = ["</", "script>"].join("");
+  var CANVAS_CONTEXT_RECORDER_SCRIPT = \`<script data-agent-native-canvas-context-recorder>(function(){try{var p=window.HTMLCanvasElement&&HTMLCanvasElement.prototype;if(!p||p.__agentNativeContextRecorder)return;var kinds=new WeakMap();window.\${CANVAS_CONTEXT_KINDS_KEY}=kinds;var original=p.getContext;p.getContext=function(type){var ctx=original.apply(this,arguments);if(ctx&&!kinds.has(this))kinds.set(this,String(type));return ctx;};p.__agentNativeContextRecorder=true;}catch(e){console.error("[agent-native] canvas context recorder failed",e);}})();\${SCRIPT_CLOSE2}\`;
   function recordedCanvasContextKind(canvas) {
     const view = canvas.ownerDocument.defaultView;
     const kinds = view ? view[CANVAS_CONTEXT_KINDS_KEY] : void 0;
@@ -1508,10 +1558,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (area <= 0 || exclude(el)) return;
       const match = matchFor(el, rect);
       if (!match) return;
-      const relation = target.contains(el) ? "inside" : comparePaintOrder(el, target) > 0 ? "above" : "behind";
       results.push({
         ...match,
-        relation,
         coverage: Math.round(area / targetArea * 100) / 100
       });
     });
@@ -1519,12 +1567,936 @@ export const editorChromeBridgeScript: string = `"use strict";
     results.sort(function(a, b) {
       return effectRank(b) - effectRank(a) || b.coverage - a.coverage;
     });
-    return { layers: results.slice(0, limit), truncated };
+    return {
+      layers: results.slice(0, limit).map(
+        (layer) => ({
+          ...layer,
+          relation: target.contains(layer.element) ? "inside" : comparePaintOrder(layer.element, target) > 0 ? "above" : "behind"
+        })
+      ),
+      truncated
+    };
+  }
+
+  // app/components/design/multi-screen/handle-hit-zones.ts
+  var HANDLE_MAX_INWARD_FRACTION = 0.25;
+  function clampHandleInwardReach(nominalInward, frameDimension) {
+    if (!Number.isFinite(frameDimension) || frameDimension <= 0) {
+      return nominalInward;
+    }
+    return Math.min(nominalInward, frameDimension * HANDLE_MAX_INWARD_FRACTION);
+  }
+  var CORNER_HIT_REACH_PX = 11;
+  var ROTATE_HANDLE_RADIUS = {
+    nw: "18% 0 0 0",
+    ne: "0 18% 0 0",
+    se: "0 0 18% 0",
+    sw: "0 0 0 18%"
+  };
+  var ROTATE_HIT_REACH_PX = 34;
+  function getCornerHitGeometry(scaleX, scaleY, width, height) {
+    const outwardX = CORNER_HIT_REACH_PX * scaleX;
+    const outwardY = CORNER_HIT_REACH_PX * scaleY;
+    return {
+      width: outwardX + clampHandleInwardReach(outwardX, width),
+      height: outwardY + clampHandleInwardReach(outwardY, height),
+      outwardX,
+      outwardY
+    };
+  }
+  function watchOuterHandlePriority(overlay, handleSelector, isNeighbor) {
+    const doc = overlay.ownerDocument;
+    let yielding = false;
+    function update(event) {
+      if (event.buttons || !(event.target instanceof Element)) return;
+      if (!yielding && !(overlay.contains(event.target) && event.target.matches(handleSelector)))
+        return;
+      const next = isNeighbor(
+        doc.elementsFromPoint(event.clientX, event.clientY),
+        { x: event.clientX, y: event.clientY }
+      );
+      if (next !== yielding) {
+        yielding = next;
+        overlay.toggleAttribute("data-yield-outer-handles", next);
+      }
+    }
+    doc.addEventListener("pointermove", update, true);
+    return () => {
+      doc.removeEventListener("pointermove", update, true);
+      overlay.removeAttribute("data-yield-outer-handles");
+    };
   }
 
   // app/components/design/bridge/native-region-export.ts
   var NATIVE_REGION_EXPORT_ATTRIBUTE = "data-an-native-region-export";
   var NATIVE_EDITOR_VIEWPORT_CLIP_RULE = \`html:not([data-agent-native-interact]):not([\${NATIVE_REGION_EXPORT_ATTRIBUTE}]){overflow:clip}\`;
+
+  // shared/item-at.ts
+  function itemAt(list, index) {
+    const resolved = index < 0 ? list.length + index : index;
+    return resolved >= 0 && resolved < list.length ? list[resolved] : void 0;
+  }
+
+  // app/components/design/bridge/runtime-layer-snapshot.ts
+  var RUNTIME_LAYER_SNAPSHOT_MAX_CHARS = 2e6;
+  function serializeRuntimeLayerSnapshot(hooks, options = {}) {
+    var excludedRoot = options.excludedRoot;
+    var preparedImageSources = options.preparedImageSources;
+    var unavailableImageSources = options.unavailableImageSources;
+    var body = document.querySelector("body");
+    if (!body) return { ok: false, reason: "snapshot-unavailable" };
+    var snapshotFailures = [];
+    function cloneRuntimeStylesheet(sourceNode2, cloneNode2) {
+      try {
+        if (!sourceNode2.sheet) throw new Error("stylesheet unavailable");
+        var cssText = Array.from(sourceNode2.sheet.cssRules, function(rule) {
+          return rule.cssText;
+        }).join("\\n");
+        if (sourceNode2 instanceof HTMLStyleElement) {
+          cloneNode2.textContent = cssText;
+          return cloneNode2;
+        }
+        var style = document.createElement("style");
+        Array.from(cloneNode2.attributes).forEach(function(attribute) {
+          if (!/^(?:href|rel|crossorigin|integrity|referrerpolicy|fetchpriority|as)$/i.test(
+            attribute.name
+          )) {
+            style.setAttribute(attribute.name, attribute.value);
+          }
+        });
+        style.setAttribute("data-agent-native-stylesheet-base", sourceNode2.href);
+        style.textContent = cssText;
+        return style;
+      } catch (error) {
+        if (sourceNode2 instanceof HTMLLinkElement && sourceNode2.href && error instanceof DOMException && error.name === "SecurityError") {
+          return cloneNode2;
+        }
+        if (!snapshotFailures.includes("stylesheet-cssom-unavailable")) {
+          snapshotFailures.push("stylesheet-cssom-unavailable");
+        }
+        return cloneNode2;
+      }
+    }
+    var sourceNodes = Array.prototype.slice.call(
+      body.querySelectorAll("*")
+    );
+    var cloneBody = body.cloneNode(true);
+    var cloneNodes = Array.prototype.slice.call(
+      cloneBody.querySelectorAll("*")
+    );
+    var nodeCount = 0;
+    for (var index = 0; index < sourceNodes.length && index < cloneNodes.length; index += 1) {
+      var sourceNode = itemAt(sourceNodes, index);
+      var cloneNode = itemAt(cloneNodes, index);
+      if (!sourceNode || !cloneNode) break;
+      var sourceIsStylesheet = sourceNode instanceof HTMLStyleElement || sourceNode instanceof HTMLLinkElement && sourceNode.relList.contains("stylesheet");
+      if (excludedRoot?.contains(sourceNode) || !hooks.isVisualNode(sourceNode) && !sourceIsStylesheet) {
+        cloneNode.setAttribute("data-an-runtime-layer-remove", "true");
+        continue;
+      }
+      if (!hooks.isVisualNode(sourceNode)) {
+        if (sourceNode instanceof HTMLStyleElement || sourceNode instanceof HTMLLinkElement) {
+          var clonedStylesheet = cloneRuntimeStylesheet(sourceNode, cloneNode);
+          if (clonedStylesheet !== cloneNode)
+            cloneNode.replaceWith(clonedStylesheet);
+        }
+        continue;
+      }
+      var runtimeNodeId = hooks.nodeIdFor(sourceNode);
+      cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
+      cloneNode.removeAttribute("data-agent-native-runtime-locked");
+      if (sourceNode instanceof HTMLInputElement && cloneNode instanceof HTMLInputElement) {
+        if (sourceNode.type === "file") {
+          if (sourceNode.files?.length) {
+            snapshotFailures.push("form-state-unavailable");
+          }
+        } else if (sourceNode.type !== "hidden") {
+          var inputValue = sourceNode.type === "password" ? "x".repeat(sourceNode.value.length) : sourceNode.value;
+          cloneNode.setAttribute("value", inputValue);
+          if (sourceNode.checked) cloneNode.setAttribute("checked", "");
+          else cloneNode.removeAttribute("checked");
+          if (sourceNode.indeterminate) {
+            snapshotFailures.push("form-state-unavailable");
+          }
+        }
+      } else if (sourceNode instanceof HTMLTextAreaElement && cloneNode instanceof HTMLTextAreaElement) {
+        cloneNode.textContent = sourceNode.value;
+      } else if (sourceNode instanceof HTMLOptionElement && cloneNode instanceof HTMLOptionElement) {
+        if (sourceNode.selected) cloneNode.setAttribute("selected", "");
+        else cloneNode.removeAttribute("selected");
+      }
+      if (sourceNode instanceof HTMLVideoElement || sourceNode instanceof HTMLAudioElement && sourceNode.controls) {
+        snapshotFailures.push("visual-media");
+      }
+      if (sourceNode instanceof HTMLCanvasElement) {
+        snapshotFailures.push("canvas-unavailable");
+      }
+      if (sourceNode instanceof HTMLIFrameElement) {
+        snapshotFailures.push("embedded-document-unavailable");
+      }
+      if (sourceNode.localName === "foreignobject") {
+        snapshotFailures.push("foreign-object-unavailable");
+      }
+      if (sourceNode instanceof HTMLImageElement && cloneNode instanceof HTMLImageElement) {
+        var preparedImage = preparedImageSources?.get(sourceNode);
+        copyExportImageSource(preparedImage || sourceNode, cloneNode);
+        if (unavailableImageSources?.has(sourceNode)) {
+          snapshotFailures.push("image-unavailable");
+        }
+      }
+      hooks.decorateClone?.(sourceNode, cloneNode, runtimeNodeId);
+      nodeCount += 1;
+    }
+    cloneBody.querySelectorAll("[data-an-runtime-layer-remove]").forEach(function(node) {
+      node.remove();
+    });
+    cloneBody.querySelectorAll(
+      "script,template,noscript,meta,title,iframe,object,embed,base,foreignObject,video,audio,source,track,animate,set,link:not([rel~='stylesheet'])"
+    ).forEach(function(node) {
+      node.remove();
+    });
+    [cloneBody].concat(
+      Array.prototype.slice.call(cloneBody.querySelectorAll("*"))
+    ).forEach(function(node) {
+      Array.prototype.slice.call(node.attributes).forEach(function(attribute) {
+        var name = String(attribute.name || "").toLowerCase();
+        var value = String(attribute.value || "");
+        if (name.indexOf("on") === 0 || name === "srcdoc" || name === "autofocus" || name === "action" || name === "formaction" || /javascript\\s*:/i.test(value)) {
+          node.removeAttribute(attribute.name);
+        }
+      });
+    });
+    cloneBody.setAttribute("data-agent-native-node-id", hooks.nodeIdFor(body));
+    cloneBody.setAttribute("data-an-runtime-layer-snapshot", "true");
+    var cloneHtml = document.documentElement.cloneNode(false);
+    var cloneHead = document.createElement("head");
+    Array.from(document.querySelector("head")?.children ?? []).forEach(
+      function(node) {
+        if (node instanceof HTMLStyleElement && hooks.isBridgeHeadStyle(node)) {
+          return;
+        }
+        if (node instanceof HTMLStyleElement || node instanceof HTMLLinkElement && node.relList.contains("stylesheet")) {
+          if (node instanceof HTMLStyleElement && node.sheet?.disabled || node instanceof HTMLLinkElement && node.disabled) {
+            return;
+          }
+          var cloneNode2 = node.cloneNode(true);
+          cloneHead.appendChild(cloneRuntimeStylesheet(node, cloneNode2));
+        }
+      }
+    );
+    Array.from(
+      "adoptedStyleSheets" in document ? document.adoptedStyleSheets : []
+    ).forEach(function(sheet) {
+      try {
+        var adoptedStyle = document.createElement("style");
+        adoptedStyle.textContent = Array.from(sheet.cssRules, function(rule) {
+          return rule.cssText;
+        }).join("\\n");
+        cloneHead.appendChild(adoptedStyle);
+      } catch {
+        snapshotFailures.push("adopted-stylesheet-unavailable");
+      }
+    });
+    if (snapshotFailures.length > 0) {
+      cloneHtml.setAttribute(
+        "data-agent-native-export-resource-failures",
+        snapshotFailures.join(",")
+      );
+    }
+    cloneHtml.appendChild(cloneHead);
+    cloneHtml.appendChild(cloneBody);
+    var html = "<!doctype html>" + cloneHtml.outerHTML;
+    if (html.length > RUNTIME_LAYER_SNAPSHOT_MAX_CHARS)
+      return { ok: false, reason: "snapshot-too-large" };
+    return { ok: true, html, nodeCount };
+  }
+
+  // shared/export-limits.ts
+  var MAX_EXPORT_TOTAL_BYTES = 100 * 1024 * 1024;
+  var MAX_EXPORT_RESOURCE_BYTES = 25 * 1024 * 1024;
+  var MAX_EXPORT_RESOURCES = 256;
+  var MAX_EXPORT_REQUEST_BYTES = Math.ceil(MAX_EXPORT_TOTAL_BYTES * 4 / 3) + 8 * 1024 * 1024;
+  var EXPORT_RENDER_MAX_PIXELS = 64 * 1024 * 1024;
+  var EXPORT_EMBEDDED_IMAGE_MAX_PIXELS = 32 * 1024 * 1024;
+  var EXPORT_RESOURCE_PLACEHOLDER_PREFIX = "https://export.invalid/r/";
+  var EXPORT_RESOURCE_KEY_PATTERN = /^[a-z0-9]{1,16}$/;
+  function exportResourcePlaceholder(key) {
+    return EXPORT_RESOURCE_PLACEHOLDER_PREFIX + key;
+  }
+  function exportResourceKeyFromUrl(url) {
+    if (!url.startsWith(EXPORT_RESOURCE_PLACEHOLDER_PREFIX)) return null;
+    const [key = ""] = url.slice(EXPORT_RESOURCE_PLACEHOLDER_PREFIX.length).split(/[?#]/, 1);
+    return EXPORT_RESOURCE_KEY_PATTERN.test(key) ? key : null;
+  }
+
+  // shared/srcset.ts
+  function parseSrcset(value) {
+    const candidates = [];
+    let position = 0;
+    while (position < value.length) {
+      while (position < value.length && /[\\s,]/.test(value[position]))
+        position += 1;
+      if (position >= value.length) break;
+      const urlStart = position;
+      while (position < value.length && !/\\s/.test(value[position]))
+        position += 1;
+      let url = value.slice(urlStart, position);
+      const hasTrailingSeparator = url.endsWith(",");
+      while (url.endsWith(",")) url = url.slice(0, -1);
+      let descriptor = "";
+      if (!hasTrailingSeparator) {
+        while (position < value.length && /\\s/.test(value[position]))
+          position += 1;
+        const descriptorStart = position;
+        let parentheses = 0;
+        while (position < value.length) {
+          const character = value[position];
+          if (character === "(") parentheses += 1;
+          if (character === ")" && parentheses > 0) parentheses -= 1;
+          if (character === "," && parentheses === 0) break;
+          position += 1;
+        }
+        descriptor = value.slice(descriptorStart, position).trim();
+        if (value[position] === ",") position += 1;
+      }
+      if (url) candidates.push({ url, descriptor });
+    }
+    return candidates;
+  }
+
+  // app/components/design/bridge/runtime-snapshot-resources.ts
+  var LEGACY_INLINE_LIMITS = {
+    maxResourceBytes: 4e6,
+    maxTotalBytes: 8e6
+  };
+  var EXPORT_RESOURCE_LIMITS = {
+    maxResourceBytes: MAX_EXPORT_RESOURCE_BYTES,
+    maxTotalBytes: MAX_EXPORT_TOTAL_BYTES,
+    maxResources: MAX_EXPORT_RESOURCES,
+    extractDataUrlsOverChars: 64 * 1024
+  };
+  var PLACEHOLDER_PATTERN = new RegExp(
+    EXPORT_RESOURCE_PLACEHOLDER_PREFIX.replace(/[.*+?^\${}()|[\\]\\\\/]/g, "\\\\$&") + "[a-z0-9]+",
+    "g"
+  );
+  function blobDataUrl(blob) {
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function() {
+        var result = typeof reader.result === "string" ? reader.result : "";
+        if (result) resolve(result);
+        else reject(new Error("resource encoding failed"));
+      };
+      reader.onerror = function() {
+        reject(reader.error || new Error("resource encoding failed"));
+      };
+      reader.readAsDataURL(blob);
+    });
+  }
+  function isStylesheetResource(resource) {
+    return /^text\\/css(?:;|$)/i.test(resource.mimeType);
+  }
+  async function materializeRuntimeSnapshot(html, resources) {
+    var byKey = new Map(
+      resources.map(function(resource) {
+        return [resource.key, resource];
+      })
+    );
+    var dataUrls = /* @__PURE__ */ new Map();
+    function dataUrlFor(resource) {
+      var pending = dataUrls.get(resource.key);
+      if (pending) return pending;
+      pending = (async function() {
+        if (!isStylesheetResource(resource)) return blobDataUrl(resource.blob);
+        var css = await substitute(await resource.blob.text());
+        return blobDataUrl(new Blob([css], { type: resource.blob.type }));
+      })();
+      dataUrls.set(resource.key, pending);
+      return pending;
+    }
+    async function substitute(text) {
+      var placeholders = /* @__PURE__ */ new Map();
+      for (var match of text.matchAll(PLACEHOLDER_PATTERN)) {
+        var resource = byKey.get(exportResourceKeyFromUrl(match[0]) ?? "");
+        if (resource) placeholders.set(match[0], resource);
+      }
+      if (placeholders.size === 0) return text;
+      var replacements = /* @__PURE__ */ new Map();
+      for (var [placeholder, placeholderResource] of placeholders) {
+        replacements.set(placeholder, await dataUrlFor(placeholderResource));
+      }
+      return text.replace(PLACEHOLDER_PATTERN, function(placeholder2) {
+        return replacements.get(placeholder2) ?? placeholder2;
+      });
+    }
+    return substitute(html);
+  }
+  async function collectRuntimeSnapshotResources(html, limits = EXPORT_RESOURCE_LIMITS) {
+    var collected = await collectResources(html, limits);
+    return {
+      html: collected.serialize(true),
+      complete: collected.complete(),
+      resources: collected.resources,
+      ...collected.errorCode()
+    };
+  }
+  async function inlineRuntimeSnapshotResources(html, maxSerializedRequestBytes) {
+    var collected = await collectResources(html, LEGACY_INLINE_LIMITS);
+    var outputHtml = await materializeRuntimeSnapshot(
+      collected.serialize(false),
+      collected.resources
+    );
+    if (maxSerializedRequestBytes !== void 0) {
+      var requestBody = JSON.stringify({
+        html: outputHtml,
+        width: Number.MAX_SAFE_INTEGER,
+        height: Number.MAX_SAFE_INTEGER,
+        scale: 4
+      });
+      if (new TextEncoder().encode(requestBody).byteLength > maxSerializedRequestBytes) {
+        collected.markTooLarge("export-request-size-limit");
+      }
+    }
+    if (!collected.complete()) {
+      outputHtml = await materializeRuntimeSnapshot(
+        collected.serialize(true),
+        collected.resources
+      );
+    }
+    return {
+      html: outputHtml,
+      complete: collected.complete(),
+      ...collected.errorCode()
+    };
+  }
+  async function collectResources(html, limits) {
+    var resourceAbortController = new AbortController();
+    var resourceSignal = resourceAbortController.signal;
+    var resourceState = { timedOut: false, budgetExceeded: false };
+    var resourceTimeoutSignal = AbortSignal.timeout(15e3);
+    resourceTimeoutSignal.addEventListener(
+      "abort",
+      function() {
+        resourceState.timedOut = true;
+        resourceAbortController.abort();
+      },
+      { once: true }
+    );
+    var parsed = new DOMParser().parseFromString(
+      restoreCanvasImageUrls(html, canvasImageOrigin(document)),
+      "text/html"
+    );
+    var resources = [];
+    var resourceKeys = /* @__PURE__ */ new Map();
+    var resourceRequests = /* @__PURE__ */ new Map();
+    var objectUrls = /* @__PURE__ */ new Map();
+    var totalBytes = 0;
+    var maxResourceBytes = limits.maxResourceBytes;
+    var maxTotalBytes = limits.maxTotalBytes;
+    var failures = (parsed.documentElement.getAttribute(
+      "data-agent-native-export-resource-failures"
+    ) || "").split(",").filter(Boolean);
+    var complete = failures.length === 0;
+    var tooLarge = false;
+    function markFailure(reason) {
+      complete = false;
+      if (!failures.includes(reason)) failures.push(reason);
+    }
+    function exceedsBudget() {
+      resourceState.budgetExceeded = true;
+      markFailure("export-resource-size-limit");
+      resourceAbortController.abort();
+      return null;
+    }
+    function addResource(sourceUrl, blob, mimeType) {
+      if (limits.maxResources !== void 0 && resources.length >= limits.maxResources) {
+        tooLarge = true;
+        markFailure("export-resource-count-limit");
+        return null;
+      }
+      var key = "r" + resources.length.toString(36);
+      resources.push({
+        key,
+        sourceUrl,
+        mimeType,
+        blob
+      });
+      return key;
+    }
+    function objectUrlFor(reference2) {
+      var key = exportResourceKeyFromUrl(reference2);
+      if (!key) return reference2;
+      var objectUrl = objectUrls.get(key);
+      var resource = resources.find(function(candidate) {
+        return candidate.key === key;
+      });
+      if (!objectUrl && resource) {
+        objectUrl = URL.createObjectURL(resource.blob);
+        objectUrls.set(key, objectUrl);
+      }
+      return objectUrl ?? reference2;
+    }
+    async function readBoundedBody(response) {
+      if (!response.body) return new Blob([]);
+      var reader = response.body.getReader();
+      var chunks = [];
+      var resourceBytes = 0;
+      try {
+        for (; ; ) {
+          var result = await reader.read();
+          if (result.done) break;
+          var chunk = result.value;
+          if (resourceBytes + chunk.byteLength > maxResourceBytes || totalBytes + chunk.byteLength > maxTotalBytes) {
+            resourceState.budgetExceeded = true;
+            markFailure("export-resource-size-limit");
+            try {
+              await reader.cancel();
+            } catch {
+              markFailure("resource-cancel");
+            }
+            resourceAbortController.abort();
+            return null;
+          }
+          resourceBytes += chunk.byteLength;
+          totalBytes += chunk.byteLength;
+          chunks.push(
+            chunk.buffer.slice(
+              chunk.byteOffset,
+              chunk.byteOffset + chunk.byteLength
+            )
+          );
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      return new Blob(chunks, {
+        type: response.headers.get("content-type") || ""
+      });
+    }
+    function cssCodeMask(css) {
+      var mask = new Uint8Array(css.length);
+      for (var index = 0; index < css.length; index += 1) {
+        var character = css[index];
+        if (character === "/" && css[index + 1] === "*") {
+          var commentEnd = css.indexOf("*/", index + 2);
+          index = commentEnd < 0 ? css.length : commentEnd + 1;
+        } else if (character === "'" || character === '"') {
+          var quote = character;
+          for (index += 1; index < css.length; index += 1) {
+            if (css[index] === "\\\\") index += 1;
+            else if (css[index] === quote) break;
+          }
+        } else if (character === "\\\\") {
+          index += 1;
+        } else {
+          mask[index] = 1;
+        }
+      }
+      return mask;
+    }
+    function cssNameCharacter(character) {
+      return !!character && /[\\w-\\\\]/.test(character);
+    }
+    function findCssUrlTokens(css) {
+      var codeMask = cssCodeMask(css);
+      var tokens = [];
+      for (var index = 0; index < css.length; index += 1) {
+        if (!codeMask[index] || css.slice(index, index + 3).toLowerCase() !== "url" || cssNameCharacter(css[index - 1]) || css[index + 3] !== "(") {
+          continue;
+        }
+        var quote = "";
+        var end = -1;
+        for (var cursor = index + 4; cursor < css.length; cursor += 1) {
+          var character = css[cursor];
+          if (character === "/" && css[cursor + 1] === "*") {
+            var commentEnd = css.indexOf("*/", cursor + 2);
+            if (commentEnd < 0) break;
+            cursor = commentEnd + 1;
+          } else if (quote) {
+            if (character === "\\\\") cursor += 1;
+            else if (character === quote) quote = "";
+          } else if (character === "'" || character === '"') {
+            quote = character;
+          } else if (character === "\\\\") {
+            cursor += 1;
+          } else if (character === ")") {
+            end = cursor + 1;
+            break;
+          }
+        }
+        if (end < 0) continue;
+        var value = css.slice(index + 4, end - 1).trim();
+        if (value.startsWith("'") || value.startsWith('"')) {
+          var valueQuote = value[0];
+          var valueEnd = -1;
+          for (var valueIndex = 1; valueIndex < value.length; valueIndex += 1) {
+            if (value[valueIndex] === "\\\\") valueIndex += 1;
+            else if (value[valueIndex] === valueQuote) {
+              valueEnd = valueIndex;
+              break;
+            }
+          }
+          if (valueEnd < 0 || value.slice(valueEnd + 1).trim()) continue;
+          value = value.slice(1, valueEnd);
+        } else {
+          value = value.replace(/\\/\\*[\\s\\S]*?\\*\\//g, "").trim();
+        }
+        if (value) tokens.push({ start: index, end, value });
+        index = end - 1;
+      }
+      return tokens;
+    }
+    function extractsDataUrl(rawUrl) {
+      return limits.extractDataUrlsOverChars !== void 0 && rawUrl.length > limits.extractDataUrlsOverChars && /^data:/i.test(rawUrl);
+    }
+    async function extractDataUrl(dataUrl) {
+      var known = resourceKeys.get(dataUrl);
+      if (known) return exportResourcePlaceholder(known);
+      try {
+        var blob = await (await fetch(dataUrl, { signal: resourceSignal })).blob();
+        if (blob.size > maxResourceBytes || totalBytes + blob.size > maxTotalBytes) {
+          return exceedsBudget();
+        }
+        totalBytes += blob.size;
+        var key = addResource(
+          "data:",
+          blob,
+          blob.type || "application/octet-stream"
+        );
+        if (!key) return null;
+        resourceKeys.set(dataUrl, key);
+        return exportResourcePlaceholder(key);
+      } catch {
+        markFailure(
+          resourceState.timedOut ? "resource-timeout" : "resource-data-url"
+        );
+        return null;
+      }
+    }
+    async function resourceReference(rawUrl, baseUrl) {
+      var url;
+      try {
+        url = new URL(rawUrl, baseUrl);
+      } catch {
+        markFailure("resource-url-invalid");
+        return null;
+      }
+      if (url.protocol === "data:" && extractsDataUrl(rawUrl)) {
+        return extractDataUrl(rawUrl);
+      }
+      if (url.protocol === "data:" || rawUrl.startsWith("#")) return rawUrl;
+      if (url.protocol !== "http:" && url.protocol !== "https:" && url.protocol !== "blob:") {
+        markFailure("resource-protocol-unsupported");
+        return null;
+      }
+      var resourceKind = /\\.(?:woff2?|ttf|otf)(?:$|\\?)/i.test(url.pathname) ? "font" : /\\.(?:png|jpe?g|gif|webp|avif|svg)(?:$|\\?)/i.test(url.pathname) ? "image" : /\\.css(?:$|\\?)/i.test(url.pathname) ? "stylesheet" : "other";
+      var fragment = url.hash;
+      url.hash = "";
+      var key = url.href;
+      var cached = resourceKeys.get(key);
+      if (cached) return exportResourcePlaceholder(cached) + fragment;
+      var pendingRequest = resourceRequests.get(key);
+      if (!pendingRequest) {
+        pendingRequest = (async function() {
+          try {
+            var response = await fetch(key, {
+              credentials: "same-origin",
+              signal: resourceSignal
+            });
+            if (!response.ok) throw new Error("resource unavailable");
+            var body = await readBoundedBody(response);
+            if (!body) return null;
+            return addResource(
+              key,
+              body,
+              body.type || "application/octet-stream"
+            );
+          } catch {
+            markFailure(
+              resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "resource-fetch-" + resourceKind
+            );
+            return null;
+          }
+        })();
+        resourceRequests.set(key, pendingRequest);
+      }
+      try {
+        var resourceKey = await pendingRequest;
+        if (!resourceKey) return null;
+        resourceKeys.set(key, resourceKey);
+        return exportResourcePlaceholder(resourceKey) + fragment;
+      } finally {
+        if (resourceRequests.get(key) === pendingRequest)
+          resourceRequests.delete(key);
+      }
+    }
+    async function inlineCssUrls(css, baseUrl) {
+      var matches = findCssUrlTokens(css);
+      var resourceGroups = /* @__PURE__ */ new Map();
+      var groupKeys = [];
+      var resourceFragments = [];
+      for (var urlToken of matches) {
+        var rawUrl = urlToken.value;
+        if (extractsDataUrl(rawUrl)) {
+          resourceGroups.set(rawUrl, rawUrl);
+          groupKeys.push(rawUrl);
+          resourceFragments.push("");
+          continue;
+        }
+        if (!rawUrl || rawUrl.startsWith("#") || /^(?:data|about):/i.test(rawUrl)) {
+          groupKeys.push(null);
+          resourceFragments.push("");
+          continue;
+        }
+        try {
+          var resourceUrl = new URL(rawUrl, baseUrl);
+          var fragment = resourceUrl.hash;
+          resourceUrl.hash = "";
+          var key = resourceUrl.href;
+          resourceGroups.set(key, key);
+          groupKeys.push(key);
+          resourceFragments.push(fragment);
+        } catch {
+          var invalidKey = "invalid:" + rawUrl;
+          resourceGroups.set(invalidKey, rawUrl);
+          groupKeys.push(invalidKey);
+          resourceFragments.push("");
+        }
+      }
+      var resourceEntries = Array.from(resourceGroups.entries());
+      var resourceResults = /* @__PURE__ */ new Map();
+      var nextResourceIndex = 0;
+      var resourceWorkers = Array.from(
+        { length: Math.min(4, resourceEntries.length) },
+        async function() {
+          while (nextResourceIndex < resourceEntries.length) {
+            var entry = itemAt(resourceEntries, nextResourceIndex++);
+            if (!entry) break;
+            resourceResults.set(
+              entry[0],
+              await resourceReference(entry[1], baseUrl)
+            );
+          }
+        }
+      );
+      await Promise.all(resourceWorkers);
+      var replacements = matches.map(function(_match, index2) {
+        var key2 = groupKeys[index2];
+        if (!key2) return null;
+        var reference2 = resourceResults.get(key2);
+        return reference2 ? { reference: reference2 + resourceFragments[index2] } : null;
+      });
+      var result = "";
+      var cursor = 0;
+      for (var index = 0; index < matches.length; index += 1) {
+        var match = itemAt(matches, index);
+        if (!match) break;
+        var replacement = replacements[index];
+        result += css.slice(cursor, match.start);
+        result += replacement ? 'url("' + replacement.reference + '")' : css.slice(match.start, match.end);
+        cursor = match.end;
+      }
+      return result + css.slice(cursor);
+    }
+    async function inlineStylesheet(css, baseUrl, importedFrom, depth) {
+      if (depth > 8) {
+        markFailure("stylesheet-import-depth");
+        return css;
+      }
+      var codeMask = cssCodeMask(css);
+      var importExpression = /@import\\s+(?:url\\(\\s*)?(['"]?)([^'")\\s]+)\\1\\s*\\)?\\s*([^;]*);/gi;
+      var imports = Array.from(css.matchAll(importExpression)).filter(
+        function(match) {
+          var start2 = match.index;
+          return codeMask[start2] === 1 && !cssNameCharacter(css[start2 - 1]);
+        }
+      );
+      if (imports.length === 0) return inlineCssUrls(css, baseUrl);
+      var result = "";
+      var cursor = 0;
+      for (var importMatch of imports) {
+        var start = importMatch.index;
+        result += css.slice(cursor, start);
+        var rawUrl = String(importMatch[2] || "").trim();
+        if (!rawUrl || /^(?:data|about):/i.test(rawUrl)) {
+          result += importMatch[0];
+          cursor = start + importMatch[0].length;
+          continue;
+        }
+        try {
+          var importedUrl = new URL(rawUrl, baseUrl);
+          importedUrl.hash = "";
+          if (importedFrom.indexOf(importedUrl.href) !== -1) {
+            throw new Error("cyclic stylesheet import");
+          }
+          var importedResponse = await fetch(importedUrl.href, {
+            credentials: "same-origin",
+            signal: resourceSignal
+          });
+          if (!importedResponse.ok) throw new Error("stylesheet unavailable");
+          var importedBlob = await readBoundedBody(importedResponse);
+          if (!importedBlob) {
+            result += importMatch[0];
+            cursor = start + importMatch[0].length;
+            continue;
+          }
+          var importedCss = await inlineStylesheet(
+            await importedBlob.text(),
+            importedUrl.href,
+            importedFrom.concat(importedUrl.href),
+            depth + 1
+          );
+          var importedKey = addResource(
+            importedUrl.href,
+            new Blob([importedCss], { type: "text/css;charset=utf-8" }),
+            "text/css;charset=utf-8"
+          );
+          if (!importedKey) {
+            result += importMatch[0];
+            cursor = start + importMatch[0].length;
+            continue;
+          }
+          var importQualifier = String(importMatch[3] || "").trim();
+          result += '@import url("' + exportResourcePlaceholder(importedKey) + '")' + (importQualifier ? " " + importQualifier : "") + ";";
+        } catch {
+          markFailure(
+            resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "stylesheet-import"
+          );
+          result += importMatch[0];
+        }
+        cursor = start + importMatch[0].length;
+      }
+      result += css.slice(cursor);
+      return inlineCssUrls(result, baseUrl);
+    }
+    var externalStylesheets = Array.from(
+      parsed.querySelectorAll("link[rel~='stylesheet']")
+    );
+    for (var link of externalStylesheets) {
+      var replacementStyle = parsed.createElement("style");
+      if (link.media) replacementStyle.media = link.media;
+      if (link.title) replacementStyle.title = link.title;
+      try {
+        var sheetUrl = new URL(link.getAttribute("href") || "", document.baseURI);
+        var sheetResponse = await fetch(sheetUrl.href, {
+          credentials: "same-origin",
+          signal: resourceSignal
+        });
+        if (!sheetResponse.ok) throw new Error("stylesheet unavailable");
+        var sheetBlob = await readBoundedBody(sheetResponse);
+        if (!sheetBlob) {
+          link.replaceWith(replacementStyle);
+          continue;
+        }
+        replacementStyle.textContent = await inlineStylesheet(
+          await sheetBlob.text(),
+          sheetUrl.href,
+          [sheetUrl.href],
+          0
+        );
+      } catch {
+        markFailure(
+          resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "stylesheet-link"
+        );
+      }
+      link.replaceWith(replacementStyle);
+    }
+    var styledNodes = Array.from(
+      parsed.querySelectorAll("[style], style")
+    );
+    for (var styledNode of styledNodes) {
+      if (styledNode.localName === "style") {
+        var stylesheetBaseUrl = styledNode.getAttribute("data-agent-native-stylesheet-base") || document.baseURI;
+        styledNode.removeAttribute("data-agent-native-stylesheet-base");
+        styledNode.textContent = await inlineStylesheet(
+          styledNode.textContent || "",
+          stylesheetBaseUrl,
+          [],
+          0
+        );
+      } else {
+        styledNode.setAttribute(
+          "style",
+          await inlineCssUrls(
+            styledNode.getAttribute("style") || "",
+            document.baseURI
+          )
+        );
+      }
+    }
+    var imageNodes = Array.from(
+      parsed.querySelectorAll(
+        "img[src], img[data-agent-native-export-image-natural-width], image[href], image[xlink\\\\:href]"
+      )
+    );
+    try {
+      for (var image of imageNodes) {
+        var markedResponsiveImage = image.localName === "img" && image.hasAttribute("data-agent-native-export-image-natural-width");
+        var responsiveSrcset = markedResponsiveImage && !image.hasAttribute("src") ? parseSrcset(image.getAttribute("srcset") || "")[0] : null;
+        var attribute = responsiveSrcset ? "srcset" : image.hasAttribute("src") ? "src" : image.hasAttribute("href") ? "href" : "xlink:href";
+        var source = responsiveSrcset ? responsiveSrcset.url : image.getAttribute(attribute);
+        if (!source) {
+          if (markedResponsiveImage) markFailure("image-unavailable");
+          continue;
+        }
+        var reference = /^(?:data|about):/i.test(source) && !extractsDataUrl(source) ? source : await resourceReference(source, document.baseURI);
+        if (reference) {
+          image.setAttribute(
+            attribute,
+            responsiveSrcset ? \`\${reference} \${responsiveSrcset.descriptor}\` : reference
+          );
+        } else markFailure("image-fetch");
+        if (image.localName === "img") {
+          try {
+            if (reference) {
+              var decodable = objectUrlFor(reference);
+              await resolveExportImageSource(image, decodable, resourceSignal);
+              var srcset = image.getAttribute("srcset");
+              if (decodable !== reference && srcset) {
+                image.setAttribute(
+                  "srcset",
+                  srcset.replace(decodable, reference)
+                );
+              }
+            }
+          } catch {
+            markFailure(
+              resourceState.timedOut ? "resource-timeout" : "image-unavailable"
+            );
+          }
+        }
+      }
+    } finally {
+      objectUrls.forEach(function(objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+      });
+    }
+    return {
+      resources,
+      complete: function() {
+        return complete;
+      },
+      markTooLarge: function(reason) {
+        tooLarge = true;
+        markFailure(reason);
+      },
+      errorCode: function() {
+        if (complete) return {};
+        return {
+          errorCode: tooLarge || failures.includes("export-resource-size-limit") ? "export_too_large" : "export_resources_unavailable"
+        };
+      },
+      serialize: function(withFailures) {
+        if (withFailures && !complete) {
+          parsed.documentElement.setAttribute(
+            "data-agent-native-export-resource-failures",
+            failures.join(",")
+          );
+        }
+        return "<!doctype html>" + parsed.documentElement.outerHTML;
+      }
+    };
+  }
 
   // app/components/design/bridge/editor-chrome.bridge.ts
   (function() {
@@ -2125,7 +3097,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       // restyles the whole document, deferred into the next time it scrolls in.
       '@property --agent-native-editor-chrome-scale-x{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-scale-y{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-line-scale{syntax:"<number>";inherits:false;initial-value:1}' + // A clipped root is a hidden viewport: the wheel reaches a live page in
       // Interact and moves nothing. Interact owns scrolling, so it is released.
-      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:border-width 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{border-color:transparent!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
+      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:border-width 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{border-color:transparent!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
       (document.head || document.documentElement).appendChild(
         chromeTransitionStyle
       );
@@ -3037,714 +4009,104 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       return !(isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]"));
     }
-    function serializeRuntimeLayerSnapshot(excludedRoot, preparedImageSources, unavailableImageSources) {
-      if (!document.body) return { ok: false, reason: "snapshot-unavailable" };
-      var snapshotFailures = [];
-      function cloneRuntimeStylesheet(sourceNode2, cloneNode2) {
-        try {
-          if (!sourceNode2.sheet) throw new Error("stylesheet unavailable");
-          var cssText = Array.from(sourceNode2.sheet.cssRules, function(rule) {
-            return rule.cssText;
-          }).join("\\n");
-          if (sourceNode2 instanceof HTMLStyleElement) {
-            cloneNode2.textContent = cssText;
-            return cloneNode2;
-          }
-          var style = document.createElement("style");
-          Array.from(cloneNode2.attributes).forEach(function(attribute) {
-            if (!/^(?:href|rel|crossorigin|integrity|referrerpolicy|fetchpriority|as)$/i.test(
-              attribute.name
-            )) {
-              style.setAttribute(attribute.name, attribute.value);
-            }
-          });
-          style.setAttribute(
-            "data-agent-native-stylesheet-base",
-            sourceNode2.href
-          );
-          style.textContent = cssText;
-          return style;
-        } catch (error) {
-          if (sourceNode2 instanceof HTMLLinkElement && sourceNode2.href && error instanceof DOMException && error.name === "SecurityError") {
-            return cloneNode2;
-          }
-          if (!snapshotFailures.includes("stylesheet-cssom-unavailable")) {
-            snapshotFailures.push("stylesheet-cssom-unavailable");
-          }
-          return cloneNode2;
-        }
-      }
-      var sourceNodes = Array.prototype.slice.call(
-        document.body.querySelectorAll("*")
-      );
-      var cloneBody = document.body.cloneNode(true);
-      var cloneNodes = Array.prototype.slice.call(
-        cloneBody.querySelectorAll("*")
-      );
-      var nodeCount = 0;
-      for (var index = 0; index < sourceNodes.length && index < cloneNodes.length; index += 1) {
-        var sourceNode = sourceNodes[index];
-        var cloneNode = cloneNodes[index];
-        var sourceIsStylesheet = sourceNode instanceof HTMLStyleElement || sourceNode instanceof HTMLLinkElement && sourceNode.relList.contains("stylesheet");
-        if (excludedRoot?.contains(sourceNode) || !isRuntimeLayerVisualNode(sourceNode) && !sourceIsStylesheet) {
-          cloneNode.setAttribute("data-an-runtime-layer-remove", "true");
-          continue;
-        }
-        if (!isRuntimeLayerVisualNode(sourceNode)) {
-          if (sourceNode instanceof HTMLStyleElement || sourceNode instanceof HTMLLinkElement) {
-            var clonedStylesheet = cloneRuntimeStylesheet(sourceNode, cloneNode);
-            if (clonedStylesheet !== cloneNode)
-              cloneNode.replaceWith(clonedStylesheet);
-          }
-          continue;
-        }
-        var runtimeNodeId = ensureRuntimeLayerNodeId(sourceNode);
-        cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
-        cloneNode.removeAttribute("data-agent-native-runtime-locked");
-        if (sourceNode instanceof HTMLInputElement && cloneNode instanceof HTMLInputElement) {
-          if (sourceNode.type === "file") {
-            if (sourceNode.files?.length) {
-              snapshotFailures.push("form-state-unavailable");
-            }
-          } else if (sourceNode.type !== "hidden") {
-            var inputValue = sourceNode.type === "password" ? "x".repeat(sourceNode.value.length) : sourceNode.value;
-            cloneNode.setAttribute("value", inputValue);
-            if (sourceNode.checked) cloneNode.setAttribute("checked", "");
-            else cloneNode.removeAttribute("checked");
-            if (sourceNode.indeterminate) {
-              snapshotFailures.push("form-state-unavailable");
-            }
-          }
-        } else if (sourceNode instanceof HTMLTextAreaElement && cloneNode instanceof HTMLTextAreaElement) {
-          cloneNode.textContent = sourceNode.value;
-        } else if (sourceNode instanceof HTMLOptionElement && cloneNode instanceof HTMLOptionElement) {
-          if (sourceNode.selected) cloneNode.setAttribute("selected", "");
-          else cloneNode.removeAttribute("selected");
-        }
-        if (sourceNode instanceof HTMLVideoElement || sourceNode instanceof HTMLAudioElement && sourceNode.controls) {
-          snapshotFailures.push("visual-media");
-        }
-        if (sourceNode instanceof HTMLCanvasElement) {
-          snapshotFailures.push("canvas-unavailable");
-        }
-        if (sourceNode instanceof HTMLIFrameElement) {
-          snapshotFailures.push("embedded-document-unavailable");
-        }
-        if (sourceNode.localName === "foreignobject") {
-          snapshotFailures.push("foreign-object-unavailable");
-        }
-        if (sourceNode instanceof HTMLImageElement && cloneNode instanceof HTMLImageElement) {
-          var preparedImage = preparedImageSources?.get(sourceNode);
-          copyExportImageSource(preparedImage || sourceNode, cloneNode);
-          if (unavailableImageSources?.has(sourceNode)) {
-            snapshotFailures.push("image-unavailable");
-          }
-        }
-        var provenance = elementDebugProvenance(sourceNode);
-        if (provenance.sourceFile) {
-          if (provenance.framework) {
-            cloneNode.setAttribute("data-source-framework", provenance.framework);
-          }
-          cloneNode.setAttribute("data-source-file", provenance.sourceFile);
-          cloneNode.setAttribute("data-source-line", String(provenance.line));
-          if (provenance.method) {
-            cloneNode.setAttribute("data-source-method", provenance.method);
-          }
-          if (provenance.column) {
-            cloneNode.setAttribute(
-              "data-source-column",
-              String(provenance.column)
-            );
-          }
-          if (provenance.component) {
-            cloneNode.setAttribute("data-component-name", provenance.component);
-          }
-          var runtimeComponent = runtimeComponentIdentityForElement(
-            sourceNode,
-            provenance,
-            runtimeNodeId
-          );
-          if (runtimeComponent) {
-            cloneNode.setAttribute(
-              "data-agent-native-runtime-component-id",
-              runtimeComponent.componentId
-            );
-            cloneNode.setAttribute(
-              "data-agent-native-runtime-instance-id",
-              runtimeComponent.instanceId
-            );
-            cloneNode.setAttribute(
-              "data-agent-native-runtime-component-capability",
-              runtimeComponent.writeCapability
-            );
-          }
-          if (provenance.ownerSourceFile) {
-            cloneNode.setAttribute(
-              "data-source-owner-file",
-              provenance.ownerSourceFile
-            );
-            cloneNode.setAttribute(
-              "data-source-owner-line",
-              String(provenance.ownerLine)
-            );
-            if (provenance.ownerColumn) {
-              cloneNode.setAttribute(
-                "data-source-owner-column",
-                String(provenance.ownerColumn)
-              );
-            }
-            if (provenance.ownerComponentName) {
-              cloneNode.setAttribute(
-                "data-source-owner-component",
-                provenance.ownerComponentName
-              );
-            }
-            if (provenance.ownerMethod) {
-              cloneNode.setAttribute(
-                "data-source-owner-method",
-                provenance.ownerMethod
-              );
-            }
-          }
-          if (provenance.ownerKey) {
-            cloneNode.setAttribute("data-source-owner-key", provenance.ownerKey);
-          }
-        } else if (provenance.unavailableReason) {
-          cloneNode.setAttribute(
-            "data-source-unavailable",
-            provenance.unavailableReason
-          );
-        }
-        nodeCount += 1;
-      }
-      cloneBody.querySelectorAll("[data-an-runtime-layer-remove]").forEach(function(node) {
-        node.remove();
-      });
-      cloneBody.querySelectorAll(
-        "script,template,noscript,meta,title,iframe,object,embed,base,foreignObject,video,audio,source,track,animate,set,link:not([rel~='stylesheet'])"
-      ).forEach(function(node) {
-        node.remove();
-      });
-      [cloneBody].concat(
-        Array.prototype.slice.call(
-          cloneBody.querySelectorAll("*")
-        )
-      ).forEach(function(node) {
-        Array.prototype.slice.call(node.attributes).forEach(function(attribute) {
-          var name = String(attribute.name || "").toLowerCase();
-          var value = String(attribute.value || "");
-          if (name.indexOf("on") === 0 || name === "srcdoc" || name === "autofocus" || name === "action" || name === "formaction" || /javascript\\s*:/i.test(value)) {
-            node.removeAttribute(attribute.name);
-          }
-        });
-      });
-      cloneBody.setAttribute(
-        "data-agent-native-node-id",
-        ensureRuntimeLayerNodeId(document.body)
-      );
-      cloneBody.setAttribute("data-an-runtime-layer-snapshot", "true");
-      var cloneHtml = document.documentElement.cloneNode(false);
-      var cloneHead = document.createElement("head");
-      Array.from(document.head?.children ?? []).forEach(function(node) {
-        if (node instanceof HTMLStyleElement && (node.hasAttribute("data-agent-native-editor-chrome-style") || node.hasAttribute("data-agent-native-runtime-state-previews") || node.hasAttribute("data-agent-native-editing-safety-style"))) {
-          return;
-        }
-        if (node instanceof HTMLStyleElement || node instanceof HTMLLinkElement && node.relList.contains("stylesheet")) {
-          if (node instanceof HTMLStyleElement && node.sheet?.disabled || node instanceof HTMLLinkElement && node.disabled) {
-            return;
-          }
-          var cloneNode2 = node.cloneNode(true);
-          cloneHead.appendChild(cloneRuntimeStylesheet(node, cloneNode2));
-        }
-      });
-      Array.from(document.adoptedStyleSheets ?? []).forEach(function(sheet) {
-        try {
-          var adoptedStyle = document.createElement("style");
-          adoptedStyle.textContent = Array.from(sheet.cssRules, function(rule) {
-            return rule.cssText;
-          }).join("\\n");
-          cloneHead.appendChild(adoptedStyle);
-        } catch {
-          snapshotFailures.push("adopted-stylesheet-unavailable");
-        }
-      });
-      if (snapshotFailures.length > 0) {
-        cloneHtml.setAttribute(
-          "data-agent-native-export-resource-failures",
-          snapshotFailures.join(",")
-        );
-      }
-      cloneHtml.appendChild(cloneHead);
-      cloneHtml.appendChild(cloneBody);
-      var html = "<!doctype html>" + cloneHtml.outerHTML;
-      if (html.length > 2e6)
-        return { ok: false, reason: "snapshot-too-large" };
-      return {
-        ok: true,
-        html,
-        nodeCount,
-        documentId: runtimeDocumentId
-      };
-    }
-    async function inlineRuntimeSnapshotResources(html, maxSerializedRequestBytes) {
-      var resourceAbortController = new AbortController();
-      var resourceSignal = resourceAbortController.signal;
-      var resourceTimedOut = false;
-      var resourceBudgetExceeded = false;
-      var resourceTimeoutSignal = AbortSignal.timeout(15e3);
-      resourceTimeoutSignal.addEventListener(
-        "abort",
-        function() {
-          resourceTimedOut = true;
-          resourceAbortController.abort();
-        },
-        { once: true }
-      );
-      var parsed = new DOMParser().parseFromString(html, "text/html");
-      var resourceData = /* @__PURE__ */ new Map();
-      var resourceRequests = /* @__PURE__ */ new Map();
-      var totalBytes = 0;
-      var maxResourceBytes = 4e6;
-      var maxTotalBytes = 8e6;
-      var failures = (parsed.documentElement.getAttribute(
-        "data-agent-native-export-resource-failures"
-      ) || "").split(",").filter(Boolean);
-      var complete = failures.length === 0;
-      function markFailure(reason) {
-        complete = false;
-        if (!failures.includes(reason)) failures.push(reason);
-      }
-      async function readBoundedBody(response) {
-        if (!response.body) return new Blob([]);
-        var reader = response.body.getReader();
-        var chunks = [];
-        var resourceBytes = 0;
-        try {
-          while (true) {
-            var result = await reader.read();
-            if (result.done) break;
-            var chunk = result.value;
-            if (resourceBytes + chunk.byteLength > maxResourceBytes || totalBytes + chunk.byteLength > maxTotalBytes) {
-              resourceBudgetExceeded = true;
-              markFailure("export-resource-size-limit");
-              try {
-                await reader.cancel();
-              } catch {
-                markFailure("resource-cancel");
+    function serializeRuntimeLayerSnapshot2(excludedRoot, preparedImageSources, unavailableImageSources) {
+      var snapshot = serializeRuntimeLayerSnapshot(
+        {
+          isVisualNode: isRuntimeLayerVisualNode,
+          nodeIdFor: ensureRuntimeLayerNodeId,
+          isBridgeHeadStyle: function(style) {
+            return style.hasAttribute("data-agent-native-editor-chrome-style") || style.hasAttribute("data-agent-native-runtime-state-previews") || style.hasAttribute("data-agent-native-editing-safety-style") || style.hasAttribute("data-agent-native-animations-paused");
+          },
+          decorateClone: function(source, clone, nodeId) {
+            var provenance = elementDebugProvenance(source);
+            if (provenance.sourceFile) {
+              if (provenance.framework) {
+                clone.setAttribute("data-source-framework", provenance.framework);
               }
-              resourceAbortController.abort();
-              return null;
-            }
-            resourceBytes += chunk.byteLength;
-            totalBytes += chunk.byteLength;
-            chunks.push(
-              chunk.buffer.slice(
-                chunk.byteOffset,
-                chunk.byteOffset + chunk.byteLength
-              )
-            );
-          }
-        } finally {
-          reader.releaseLock();
-        }
-        return new Blob(chunks, {
-          type: response.headers.get("content-type") || ""
-        });
-      }
-      function cssCodeMask(css) {
-        var mask = new Uint8Array(css.length);
-        for (var index = 0; index < css.length; index += 1) {
-          var character = css[index];
-          if (character === "/" && css[index + 1] === "*") {
-            var commentEnd = css.indexOf("*/", index + 2);
-            index = commentEnd < 0 ? css.length : commentEnd + 1;
-          } else if (character === "'" || character === '"') {
-            var quote = character;
-            for (index += 1; index < css.length; index += 1) {
-              if (css[index] === "\\\\") index += 1;
-              else if (css[index] === quote) break;
-            }
-          } else if (character === "\\\\") {
-            index += 1;
-          } else {
-            mask[index] = 1;
-          }
-        }
-        return mask;
-      }
-      function cssNameCharacter(character) {
-        return !!character && /[\\w-\\\\]/.test(character);
-      }
-      function findCssUrlTokens(css) {
-        var codeMask = cssCodeMask(css);
-        var tokens = [];
-        for (var index = 0; index < css.length; index += 1) {
-          if (!codeMask[index] || css.slice(index, index + 3).toLowerCase() !== "url" || cssNameCharacter(css[index - 1]) || css[index + 3] !== "(") {
-            continue;
-          }
-          var quote = "";
-          var end = -1;
-          for (var cursor = index + 4; cursor < css.length; cursor += 1) {
-            var character = css[cursor];
-            if (character === "/" && css[cursor + 1] === "*") {
-              var commentEnd = css.indexOf("*/", cursor + 2);
-              if (commentEnd < 0) break;
-              cursor = commentEnd + 1;
-            } else if (quote) {
-              if (character === "\\\\") cursor += 1;
-              else if (character === quote) quote = "";
-            } else if (character === "'" || character === '"') {
-              quote = character;
-            } else if (character === "\\\\") {
-              cursor += 1;
-            } else if (character === ")") {
-              end = cursor + 1;
-              break;
-            }
-          }
-          if (end < 0) continue;
-          var value = css.slice(index + 4, end - 1).trim();
-          if (value.startsWith("'") || value.startsWith('"')) {
-            var valueQuote = value[0];
-            var valueEnd = -1;
-            for (var valueIndex = 1; valueIndex < value.length; valueIndex += 1) {
-              if (value[valueIndex] === "\\\\") valueIndex += 1;
-              else if (value[valueIndex] === valueQuote) {
-                valueEnd = valueIndex;
-                break;
+              clone.setAttribute("data-source-file", provenance.sourceFile);
+              clone.setAttribute("data-source-line", String(provenance.line));
+              if (provenance.method) {
+                clone.setAttribute("data-source-method", provenance.method);
               }
-            }
-            if (valueEnd < 0 || value.slice(valueEnd + 1).trim()) continue;
-            value = value.slice(1, valueEnd);
-          } else {
-            value = value.replace(/\\/\\*[\\s\\S]*?\\*\\//g, "").trim();
-          }
-          if (value) tokens.push({ start: index, end, value });
-          index = end - 1;
-        }
-        return tokens;
-      }
-      async function resourceDataUrl(rawUrl, baseUrl) {
-        var url;
-        try {
-          url = new URL(rawUrl, baseUrl);
-        } catch {
-          markFailure("resource-url-invalid");
-          return null;
-        }
-        if (url.protocol === "data:" || rawUrl.startsWith("#")) return rawUrl;
-        if (url.protocol !== "http:" && url.protocol !== "https:" && url.protocol !== "blob:") {
-          markFailure("resource-protocol-unsupported");
-          return null;
-        }
-        var resourceKind = /\\.(?:woff2?|ttf|otf)(?:$|\\?)/i.test(url.pathname) ? "font" : /\\.(?:png|jpe?g|gif|webp|avif|svg)(?:$|\\?)/i.test(url.pathname) ? "image" : /\\.css(?:$|\\?)/i.test(url.pathname) ? "stylesheet" : "other";
-        var fragment = url.hash;
-        url.hash = "";
-        var key = url.href;
-        var cached = resourceData.get(key);
-        if (cached) return cached + fragment;
-        var pendingRequest = resourceRequests.get(key);
-        if (!pendingRequest) {
-          pendingRequest = (async function() {
-            try {
-              var response = await fetch(key, {
-                credentials: "same-origin",
-                signal: resourceSignal
-              });
-              if (!response.ok) throw new Error("resource unavailable");
-              var blob = await readBoundedBody(response);
-              if (!blob) return null;
-              var dataUrl2 = await new Promise(function(resolve, reject) {
-                var reader = new FileReader();
-                reader.onload = function() {
-                  resolve(typeof reader.result === "string" ? reader.result : "");
-                };
-                reader.onerror = function() {
-                  reject(reader.error || new Error("resource encoding failed"));
-                };
-                reader.readAsDataURL(blob);
-              });
-              if (!dataUrl2) throw new Error("resource encoding failed");
-              return dataUrl2;
-            } catch {
-              markFailure(
-                resourceTimedOut ? "resource-timeout" : resourceBudgetExceeded ? "export-resource-size-limit" : "resource-fetch-" + resourceKind
-              );
-              return null;
-            }
-          })();
-          resourceRequests.set(key, pendingRequest);
-        }
-        try {
-          var dataUrl = await pendingRequest;
-          if (!dataUrl) return null;
-          resourceData.set(key, dataUrl);
-          return dataUrl + fragment;
-        } finally {
-          if (resourceRequests.get(key) === pendingRequest)
-            resourceRequests.delete(key);
-        }
-      }
-      async function inlineCssUrls(css, baseUrl) {
-        var matches = findCssUrlTokens(css);
-        var resourceGroups = /* @__PURE__ */ new Map();
-        var resourceKeys = [];
-        var resourceFragments = [];
-        for (var matchIndex = 0; matchIndex < matches.length; matchIndex += 1) {
-          var rawUrl = matches[matchIndex].value;
-          if (!rawUrl || rawUrl.startsWith("#") || /^(?:data|about):/i.test(rawUrl)) {
-            resourceKeys.push(null);
-            resourceFragments.push("");
-            continue;
-          }
-          try {
-            var resourceUrl = new URL(rawUrl, baseUrl);
-            var fragment = resourceUrl.hash;
-            resourceUrl.hash = "";
-            var key = resourceUrl.href;
-            resourceGroups.set(key, key);
-            resourceKeys.push(key);
-            resourceFragments.push(fragment);
-          } catch {
-            var invalidKey = "invalid:" + rawUrl;
-            resourceGroups.set(invalidKey, rawUrl);
-            resourceKeys.push(invalidKey);
-            resourceFragments.push("");
-          }
-        }
-        var resourceEntries = Array.from(resourceGroups.entries());
-        var resourceResults = /* @__PURE__ */ new Map();
-        var nextResourceIndex = 0;
-        var resourceWorkers = Array.from(
-          { length: Math.min(4, resourceEntries.length) },
-          async function() {
-            while (nextResourceIndex < resourceEntries.length) {
-              var resourceIndex = nextResourceIndex++;
-              var entry = resourceEntries[resourceIndex];
-              resourceResults.set(
-                entry[0],
-                await resourceDataUrl(entry[1], baseUrl)
-              );
-            }
-          }
-        );
-        await Promise.all(resourceWorkers);
-        var replacements = matches.map(function(_match, index2) {
-          var key2 = resourceKeys[index2];
-          if (!key2) return null;
-          var dataUrl = resourceResults.get(key2);
-          return dataUrl ? { dataUrl: dataUrl + resourceFragments[index2] } : null;
-        });
-        var result = "";
-        var cursor = 0;
-        for (var index = 0; index < matches.length; index += 1) {
-          var match = matches[index];
-          var replacement = replacements[index];
-          result += css.slice(cursor, match.start);
-          result += replacement ? 'url("' + replacement.dataUrl + '")' : css.slice(match.start, match.end);
-          cursor = match.end;
-        }
-        return result + css.slice(cursor);
-      }
-      async function inlineStylesheet(css, baseUrl, importedFrom, depth) {
-        if (depth > 8) {
-          markFailure("stylesheet-import-depth");
-          return css;
-        }
-        var codeMask = cssCodeMask(css);
-        var importExpression = /@import\\s+(?:url\\(\\s*)?(['"]?)([^'")\\s]+)\\1\\s*\\)?\\s*([^;]*);/gi;
-        var imports = Array.from(css.matchAll(importExpression)).filter(
-          function(match) {
-            var start2 = match.index ?? 0;
-            return codeMask[start2] === 1 && !cssNameCharacter(css[start2 - 1]);
-          }
-        );
-        if (imports.length === 0) return inlineCssUrls(css, baseUrl);
-        var result = "";
-        var cursor = 0;
-        for (var importIndex = 0; importIndex < imports.length; importIndex += 1) {
-          var importMatch = imports[importIndex];
-          var start = importMatch.index ?? cursor;
-          result += css.slice(cursor, start);
-          var rawUrl = String(importMatch[2] || "").trim();
-          if (!rawUrl || /^(?:data|about):/i.test(rawUrl)) {
-            result += importMatch[0];
-            cursor = start + importMatch[0].length;
-            continue;
-          }
-          try {
-            var importedUrl = new URL(rawUrl, baseUrl);
-            importedUrl.hash = "";
-            if (importedFrom.indexOf(importedUrl.href) !== -1) {
-              throw new Error("cyclic stylesheet import");
-            }
-            var importedResponse = await fetch(importedUrl.href, {
-              credentials: "same-origin",
-              signal: resourceSignal
-            });
-            if (!importedResponse.ok) throw new Error("stylesheet unavailable");
-            var importedBlob = await readBoundedBody(importedResponse);
-            if (!importedBlob) {
-              result += importMatch[0];
-              cursor = start + importMatch[0].length;
-              continue;
-            }
-            var importedCss = await inlineStylesheet(
-              await importedBlob.text(),
-              importedUrl.href,
-              importedFrom.concat(importedUrl.href),
-              depth + 1
-            );
-            var importedDataUrl = await new Promise(
-              function(resolve, reject) {
-                var reader = new FileReader();
-                reader.onload = function() {
-                  resolve(typeof reader.result === "string" ? reader.result : "");
-                };
-                reader.onerror = function() {
-                  reject(reader.error || new Error("stylesheet encoding failed"));
-                };
-                reader.readAsDataURL(
-                  new Blob([importedCss], { type: "text/css;charset=utf-8" })
+              if (provenance.column) {
+                clone.setAttribute(
+                  "data-source-column",
+                  String(provenance.column)
                 );
               }
-            );
-            if (!importedDataUrl) throw new Error("stylesheet encoding failed");
-            var importQualifier = String(importMatch[3] || "").trim();
-            result += '@import url("' + importedDataUrl + '")' + (importQualifier ? " " + importQualifier : "") + ";";
-          } catch {
-            markFailure(
-              resourceTimedOut ? "resource-timeout" : resourceBudgetExceeded ? "export-resource-size-limit" : "stylesheet-import"
-            );
-            result += importMatch[0];
-          }
-          cursor = start + importMatch[0].length;
-        }
-        result += css.slice(cursor);
-        return inlineCssUrls(result, baseUrl);
-      }
-      var externalStylesheets = Array.from(
-        parsed.querySelectorAll("link[rel~='stylesheet']")
-      );
-      for (var sheetIndex = 0; sheetIndex < externalStylesheets.length; sheetIndex += 1) {
-        var link = externalStylesheets[sheetIndex];
-        var replacementStyle = parsed.createElement("style");
-        if (link.media) replacementStyle.media = link.media;
-        if (link.title) replacementStyle.title = link.title;
-        try {
-          var sheetUrl = new URL(
-            link.getAttribute("href") || "",
-            document.baseURI
-          );
-          var sheetResponse = await fetch(sheetUrl.href, {
-            credentials: "same-origin",
-            signal: resourceSignal
-          });
-          if (!sheetResponse.ok) throw new Error("stylesheet unavailable");
-          var sheetBlob = await readBoundedBody(sheetResponse);
-          if (!sheetBlob) {
-            link.replaceWith(replacementStyle);
-            continue;
-          }
-          replacementStyle.textContent = await inlineStylesheet(
-            await sheetBlob.text(),
-            sheetUrl.href,
-            [sheetUrl.href],
-            0
-          );
-        } catch {
-          markFailure(
-            resourceTimedOut ? "resource-timeout" : resourceBudgetExceeded ? "export-resource-size-limit" : "stylesheet-link"
-          );
-        }
-        link.replaceWith(replacementStyle);
-      }
-      var styledNodes = Array.from(
-        parsed.querySelectorAll("[style], style")
-      );
-      for (var styleIndex = 0; styleIndex < styledNodes.length; styleIndex += 1) {
-        var styledNode = styledNodes[styleIndex];
-        if (styledNode.localName === "style") {
-          var stylesheetBaseUrl = styledNode.getAttribute("data-agent-native-stylesheet-base") || document.baseURI;
-          styledNode.removeAttribute("data-agent-native-stylesheet-base");
-          styledNode.textContent = await inlineStylesheet(
-            styledNode.textContent || "",
-            stylesheetBaseUrl,
-            [],
-            0
-          );
-        } else {
-          styledNode.setAttribute(
-            "style",
-            await inlineCssUrls(
-              styledNode.getAttribute("style") || "",
-              document.baseURI
-            )
-          );
-        }
-      }
-      var imageNodes = Array.from(
-        parsed.querySelectorAll(
-          "img[src], img[data-agent-native-export-image-natural-width], image[href], image[xlink\\\\:href]"
-        )
-      );
-      for (var imageIndex = 0; imageIndex < imageNodes.length; imageIndex += 1) {
-        var image = imageNodes[imageIndex];
-        var markedResponsiveImage = image.localName === "img" && image.hasAttribute("data-agent-native-export-image-natural-width");
-        var responsiveSrcset = markedResponsiveImage && !image.hasAttribute("src") ? parseSrcset(image.getAttribute("srcset") || "")[0] : null;
-        var attribute = responsiveSrcset ? "srcset" : image.hasAttribute("src") ? "src" : image.hasAttribute("href") ? "href" : "xlink:href";
-        var source = responsiveSrcset ? responsiveSrcset.url : image.getAttribute(attribute);
-        if (!source) {
-          if (markedResponsiveImage) markFailure("image-unavailable");
-          continue;
-        }
-        var dataSource = /^(?:data|about):/i.test(source) ? source : await resourceDataUrl(source, document.baseURI);
-        if (dataSource) {
-          image.setAttribute(
-            attribute,
-            responsiveSrcset ? \`\${dataSource} \${responsiveSrcset.descriptor}\` : dataSource
-          );
-        } else markFailure("image-fetch");
-        if (image.localName === "img") {
-          try {
-            if (dataSource) {
-              await resolveExportImageSource(image, dataSource, resourceSignal);
+              if (provenance.component) {
+                clone.setAttribute("data-component-name", provenance.component);
+              }
+              var runtimeComponent = runtimeComponentIdentityForElement(
+                source,
+                provenance,
+                nodeId
+              );
+              if (runtimeComponent) {
+                clone.setAttribute(
+                  "data-agent-native-runtime-component-id",
+                  runtimeComponent.componentId
+                );
+                clone.setAttribute(
+                  "data-agent-native-runtime-instance-id",
+                  runtimeComponent.instanceId
+                );
+                clone.setAttribute(
+                  "data-agent-native-runtime-component-capability",
+                  runtimeComponent.writeCapability
+                );
+              }
+              if (provenance.ownerSourceFile) {
+                clone.setAttribute(
+                  "data-source-owner-file",
+                  provenance.ownerSourceFile
+                );
+                clone.setAttribute(
+                  "data-source-owner-line",
+                  String(provenance.ownerLine)
+                );
+                if (provenance.ownerColumn) {
+                  clone.setAttribute(
+                    "data-source-owner-column",
+                    String(provenance.ownerColumn)
+                  );
+                }
+                if (provenance.ownerComponentName) {
+                  clone.setAttribute(
+                    "data-source-owner-component",
+                    provenance.ownerComponentName
+                  );
+                }
+                if (provenance.ownerMethod) {
+                  clone.setAttribute(
+                    "data-source-owner-method",
+                    provenance.ownerMethod
+                  );
+                }
+              }
+              if (provenance.ownerKey) {
+                clone.setAttribute("data-source-owner-key", provenance.ownerKey);
+              }
+            } else if (provenance.unavailableReason) {
+              clone.setAttribute(
+                "data-source-unavailable",
+                provenance.unavailableReason
+              );
             }
-          } catch {
-            markFailure(
-              resourceTimedOut ? "resource-timeout" : "image-unavailable"
-            );
           }
+        },
+        {
+          excludedRoot,
+          preparedImageSources,
+          unavailableImageSources
         }
-      }
-      var tooLarge = failures.includes("export-resource-size-limit");
-      var outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
-      if (maxSerializedRequestBytes !== void 0) {
-        var requestBody = JSON.stringify({
-          html: outputHtml,
-          width: Number.MAX_SAFE_INTEGER,
-          height: Number.MAX_SAFE_INTEGER,
-          scale: 4
-        });
-        tooLarge = tooLarge || new TextEncoder().encode(requestBody).byteLength > maxSerializedRequestBytes;
-        if (tooLarge && !failures.includes("export-request-size-limit")) {
-          failures.push("export-request-size-limit");
-          complete = false;
-        }
-      }
-      if (!complete) {
-        parsed.documentElement.setAttribute(
-          "data-agent-native-export-resource-failures",
-          failures.join(",")
-        );
-        outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
-      }
+      );
+      if (!snapshot.ok) return snapshot;
       return {
-        html: outputHtml,
-        complete,
-        ...!complete ? {
-          errorCode: tooLarge ? "export_too_large" : "export_resources_unavailable"
-        } : {}
+        ok: true,
+        html: snapshot.html,
+        nodeCount: snapshot.nodeCount,
+        documentId: runtimeDocumentId
       };
     }
     function postRuntimeLayerSnapshot(reservationToken, requestId, readinessRequestId) {
@@ -3811,7 +4173,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             runtimeLayerImageSource(preparedImageSources.get(image) || image)
           );
         });
-        var snapshot = serializeRuntimeLayerSnapshot(
+        var snapshot = serializeRuntimeLayerSnapshot2(
           void 0,
           preparedImageSources,
           unavailableImageSources
@@ -6944,19 +7306,22 @@ export const editorChromeBridgeScript: string = `"use strict";
         "*"
       );
     }
-    function postElementSelect(el, e) {
+    function postElementSelect(el, e, hostEcho) {
       var selectionGenerationAtPost = ++selectionGeneration;
       rememberLiveVisualEditOriginalStyles(el);
       var intent = e ? selectionIntentFromEvent(e) : void 0;
+      var pointerGeneration = e?.isTrusted && intent?.source === "pointer" ? ++pointerSelectionGeneration : void 0;
       var payload = getElementInfo(el);
       var effects = effectCandidatesForElement(el);
       payload.effectCandidates = effects.candidates;
       if (effects.truncated) payload.effectCandidatesTruncated = true;
       var message = {
         type: "element-select",
-        payload
+        payload,
+        selectionGeneration: pointerGeneration
       };
       if (intent) message.intent = intent;
+      if (hostEcho) message.hostEcho = true;
       if (e?.isTrusted && intent?.source === "pointer") {
         message.trustedPointer = true;
         message.focusSafe = !activeTextEditEl && isCanvasFocusTransferSafe();
@@ -6974,7 +7339,12 @@ export const editorChromeBridgeScript: string = `"use strict";
             remapped.effectCandidatesTruncated = true;
           }
           window.parent.postMessage(
-            { type: "element-select", payload: remapped },
+            {
+              type: "element-select",
+              payload: remapped,
+              selectionGeneration: pointerGeneration,
+              hostEcho: hostEcho === true || void 0
+            },
             "*"
           );
           remapReactDocumentProvenance();
@@ -7139,21 +7509,11 @@ export const editorChromeBridgeScript: string = `"use strict";
     ["nw", "ne", "se", "sw"].forEach(function(pos) {
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-edit-handle", pos);
-      var cursor = pos === "n" || pos === "s" ? "ns-resize" : pos === "e" || pos === "w" ? "ew-resize" : pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
-      handle.style.cssText = "position:absolute;z-index:1;width:7px;height:7px;border:1px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);pointer-events:auto;cursor:" + cursor + ";";
-      if (pos.length === 2) handle.style.zIndex = "4";
-      if (pos.indexOf("n") !== -1) handle.style.top = "-4px";
-      if (pos.indexOf("s") !== -1) handle.style.bottom = "-4px";
-      if (pos.indexOf("w") !== -1) handle.style.left = "-4px";
-      if (pos.indexOf("e") !== -1) handle.style.right = "-4px";
-      if (pos === "n" || pos === "s") {
-        handle.style.left = "50%";
-        handle.style.transform = "translateX(-50%)";
-      }
-      if (pos === "e" || pos === "w") {
-        handle.style.top = "50%";
-        handle.style.transform = "translateY(-50%)";
-      }
+      handle.style.cssText = "position:absolute;z-index:4;pointer-events:auto;";
+      handle.style.cursor = pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
+      var mark = document.createElement("span");
+      mark.style.cssText = "position:absolute;pointer-events:none;box-sizing:border-box;border:solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);";
+      handle.appendChild(mark);
       selectionOverlay.appendChild(handle);
     });
     (function() {
@@ -7165,12 +7525,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       ["nw", "ne", "se", "sw"].forEach(function(pos) {
         var handle = document.createElement("span");
         handle.setAttribute("data-agent-native-rotate-handle", pos);
-        handle.style.cssText = "position:absolute;width:28px;height:28px;border-radius:999px;pointer-events:auto;";
+        handle.style.cssText = "position:absolute;pointer-events:auto;";
+        handle.style.borderRadius = ROTATE_HANDLE_RADIUS[pos];
         handle.style.cursor = rotateCursorUri(baseAngles[pos]);
-        if (pos.indexOf("n") !== -1) handle.style.top = "-34px";
-        if (pos.indexOf("s") !== -1) handle.style.bottom = "-34px";
-        if (pos.indexOf("w") !== -1) handle.style.left = "-34px";
-        if (pos.indexOf("e") !== -1) handle.style.right = "-34px";
         selectionOverlay.appendChild(handle);
       });
     })();
@@ -7204,6 +7561,42 @@ export const editorChromeBridgeScript: string = `"use strict";
     spacingOverlay.style.cssText = "position:absolute;inset:0;display:none;pointer-events:none;";
     selectionOverlay.appendChild(spacingOverlay);
     appendEditorChromeNode(selectionOverlay);
+    watchOuterHandlePriority(
+      selectionOverlay,
+      "[data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]",
+      function(stack, point) {
+        if (!selectedEl || stack.some(function(entry) {
+          return selectedEl.contains(entry);
+        }))
+          return false;
+        var hit = stack.find(function(entry) {
+          return !isOverlayElement(entry);
+        });
+        if (hit?.contains(selectedEl)) {
+          if (!hasStableOwnSource(hit) || isBoardRootMarqueeSurface(hit))
+            return false;
+          var bounds = selectedEl.getBoundingClientRect();
+          var line = chromeLineScale();
+          var towardX = Math.sign(bounds.left + bounds.width / 2 - point.x);
+          var towardY = Math.sign(bounds.top + bounds.height / 2 - point.y);
+          if (document.elementsFromPoint(
+            point.x + towardX * line,
+            point.y + towardY * line
+          ).some(function(entry) {
+            return selectedEl.contains(entry);
+          }))
+            return false;
+        }
+        return !!(hit && !Array.from(
+          selectionOverlay.querySelectorAll(
+            "[data-agent-native-edit-handle] > span"
+          )
+        ).some(function(mark) {
+          var rect = mark.getBoundingClientRect();
+          return point.x >= rect.left && point.x < rect.right && point.y >= rect.top && point.y < rect.bottom;
+        }) && !isDocumentRootElement(hit) && !isLayerInteractionBlocked(hit));
+      }
+    );
     if (readOnly) setSelectionOverlayResizeChromeVisible(false);
     var gradientOverlay = document.createElement("div");
     gradientOverlay.setAttribute("data-agent-native-edit-overlay", "gradient");
@@ -7257,6 +7650,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     transformBadge.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;border:1px solid rgba(255,255,255,0.16);border-radius:4px;background:rgba(24,24,27,0.96);color:rgba(255,255,255,0.96);font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;padding:3px 5px;box-shadow:0 8px 20px rgba(0,0,0,0.28);";
     appendEditorChromeNode(transformBadge);
+    var spacingLabels = {};
     var spacingBadge = document.createElement("div");
     spacingBadge.setAttribute("data-agent-native-spacing-badge", "");
     spacingBadge.setAttribute("data-agent-native-edit-overlay", "spacing-badge");
@@ -7394,7 +7788,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         overlay.style.background = "transparent";
       }
       overlay.querySelectorAll(
-        "[data-agent-native-edit-handle],[data-agent-native-edit-overlay='multi-selection-handle']"
+        "[data-agent-native-edit-handle] > span,[data-agent-native-edit-overlay='multi-selection-handle']"
       ).forEach(function(node) {
         if (!(node instanceof HTMLElement)) return;
         node.style.borderColor = color;
@@ -7473,6 +7867,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var enteredContainerElement = null;
     var hostSelectedEl = null;
     var selectionGeneration = 0;
+    var pointerSelectionGeneration = 0;
     var selectionChromeHidden = false;
     var hoveredEl = null;
     var measurementModifierActive = false;
@@ -7881,8 +8276,13 @@ export const editorChromeBridgeScript: string = `"use strict";
       return true;
     }
     function setPassiveSelectionElements(elements, style = "default") {
-      var nextPassiveEls = elements.filter(function(el, index, all) {
-        return el && el !== selectedEl && document.documentElement.contains(el) && all.indexOf(el) === index;
+      var seenPassiveEls = /* @__PURE__ */ new Set();
+      var nextPassiveEls = elements.filter(function(el) {
+        if (el === selectedEl || !document.documentElement.contains(el) || seenPassiveEls.has(el)) {
+          return false;
+        }
+        seenPassiveEls.add(el);
+        return true;
       });
       if (style === passiveSelectionOverlayPoolStyle && passiveSelectionOverlays.length === nextPassiveEls.length && samePassiveSelectionElements(passiveSelectionEls, nextPassiveEls)) {
         passiveSelectionEls = nextPassiveEls;
@@ -7897,14 +8297,27 @@ export const editorChromeBridgeScript: string = `"use strict";
       passiveSelectionOverlayRects = passiveSelectionEls.map(function(el) {
         return el.getBoundingClientRect();
       });
+      var repositioned = [];
       passiveSelectionEls.forEach(function(el, index) {
         var overlay = passiveSelectionOverlays[index];
         var previousRect = previousPassiveRects[index];
         var nextRect = passiveSelectionOverlayRects[index];
         var boundsChanged = !previousRect || previousRect.left !== nextRect.left || previousRect.top !== nextRect.top || previousRect.width !== nextRect.width || previousRect.height !== nextRect.height;
         if (overlay && (poolStyleChanged || previousPassiveEls[index] !== el || boundsChanged)) {
-          positionOverlay(overlay, el);
+          repositioned.push({
+            overlay,
+            el,
+            placement: readOverlayPlacement(el)
+          });
         }
+      });
+      repositioned.forEach(function(entry) {
+        if (entry.placement.kind === "hidden") {
+          entry.overlay.style.display = "none";
+          return;
+        }
+        writeOverlayPlacement(entry.overlay, entry.placement);
+        applyElementOverlayChrome(entry.overlay, entry.el);
       });
       positionMultiSelectionBounds();
     }
@@ -8674,6 +9087,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             "script[data-agent-native-preview-theme-bridge]",
             "script[data-agent-native-hit-test-bridge]",
             "script[data-agent-native-embedded-wheel-bridge]",
+            "script[data-agent-native-animation-pause-bridge]",
             "script[data-agent-native-editor-theme]",
             "script[data-agent-native-editor-chrome-bridge]",
             "script[data-agent-native-content-size-bridge]"
@@ -8899,11 +9313,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       });
     }
     function spacingColor(kind) {
-      return kind === "gap" ? "#ff4fd8" : "var(--design-editor-accent-color)";
+      return kind === "padding" ? "var(--design-editor-accent-color)" : "var(--design-editor-spacing-fuchsia, fuchsia)";
     }
     function spacingFill(kind, orientation) {
-      var tint = kind === "gap" ? "rgba(255, 79, 216, 0.28)" : "rgba(46, 168, 255, 0.24)";
-      var stripe = kind === "gap" ? "rgba(255, 79, 216, 0.58)" : "rgba(46, 168, 255, 0.52)";
+      var color = spacingColor(kind);
+      var tint = "color-mix(in srgb," + color + " 24%,transparent)";
+      var stripe = "color-mix(in srgb," + color + " 56%,transparent)";
       var angle = orientation === "vertical" ? "135deg" : "45deg";
       var scale = chromeLineScale();
       return "repeating-linear-gradient(" + angle + ", " + stripe + " 0 " + 1 * scale + "px, " + tint + " " + 1 * scale + "px " + 4 * scale + "px, transparent " + 4 * scale + "px " + 7 * scale + "px)";
@@ -8913,7 +9328,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (!Number.isFinite(rounded)) return 0;
       return Math.max(allowNegative ? -999 : 0, Math.min(999, rounded));
     }
-    var PADDING_HANDLE_HIT_TOLERANCE_BASE = 4;
+    var PADDING_HANDLE_HIT_TOLERANCE_BASE = 6;
     function hitRectForPaddingHandle(line, region, tolerance) {
       if (!line) return region;
       var minX = Math.min(line.x, region.x);
@@ -8979,6 +9394,26 @@ export const editorChromeBridgeScript: string = `"use strict";
         config.side || "",
         config.elementRect || { width: 0, height: 0 }
       ) : roundedRegion;
+      if (config.kind === "padding" || config.kind === "margin") {
+        var axis = config.orientation === "vertical" ? "x" : "y";
+        var extent = axis === "x" ? "width" : "height";
+        var near = config.side === "top" || config.side === "left";
+        var boundary = config.kind === "padding" ? roundedRegion[axis] + (near ? 0 : roundedRegion[extent]) : near ? 0 : config.elementRect[extent];
+        var positive = config.line[axis] + config.line[extent] / 2 > boundary;
+        var band = chromeLineScale();
+        var end = hit[axis] + hit[extent];
+        if (positive) hit[axis] = Math.max(hit[axis], boundary + band);
+        else end = Math.min(end, boundary - band);
+        if (config.kind === "padding" && config.elementRect) {
+          var reach = Math.min(
+            4 * band,
+            config.elementRect[extent] * HANDLE_MAX_INWARD_FRACTION - band
+          );
+          if (positive) end = Math.max(end, boundary + band + reach);
+          else hit[axis] = Math.min(hit[axis], boundary - band - reach);
+        }
+        hit[extent] = Math.max(0, end - hit[axis]);
+      }
       return {
         key: config.key,
         groupKey: config.groupKey || config.key,
@@ -9032,6 +9467,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:top",
             kind: "padding",
+            elementRect: rect,
             property: "paddingTop",
             oppositeProperty: "paddingBottom",
             side: "top",
@@ -9057,6 +9493,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:bottom",
             kind: "padding",
+            elementRect: rect,
             property: "paddingBottom",
             oppositeProperty: "paddingTop",
             side: "bottom",
@@ -9082,6 +9519,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:left",
             kind: "padding",
+            elementRect: rect,
             property: "paddingLeft",
             oppositeProperty: "paddingRight",
             side: "left",
@@ -9107,6 +9545,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:right",
             kind: "padding",
+            elementRect: rect,
             property: "paddingRight",
             oppositeProperty: "paddingLeft",
             side: "right",
@@ -9369,9 +9808,11 @@ export const editorChromeBridgeScript: string = `"use strict";
         x = rect.left + handle.region.x + handle.region.width / 2;
         y = rect.top + handle.region.y + handle.region.height / 2;
       }
-      spacingBadge.textContent = handle.kind === "margin" && handle.valueLabel === "auto" && value === handle.value ? "auto" : String(clampSpacingValue(value, handle.kind === "margin")) + "px";
+      var spacingValue = handle.kind === "margin" && handle.valueLabel === "auto" && value === handle.value ? "auto" : String(clampSpacingValue(value, handle.kind === "margin")) + "px";
       spacingBadge.style.display = "block";
-      spacingBadge.style.background = spacingColor(handle.kind);
+      var label = spacingLabels[handle.kind];
+      spacingBadge.textContent = label ? label + " " + spacingValue : spacingValue;
+      spacingBadge.style.background = "color-mix(in srgb," + spacingColor(handle.kind) + " 65%, black)";
       spacingBadge.style.fontSize = 10 * line + "px";
       spacingBadge.style.padding = 2 * line + "px " + 4 * line + "px";
       spacingBadge.style.borderRadius = 3 * line + "px";
@@ -9421,7 +9862,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       regionNode.style.display = "block";
       regionNode.style.boxSizing = "border-box";
       regionNode.style.pointerEvents = "auto";
-      regionNode.style.zIndex = handle.kind === "padding" ? "3" : handle.kind === "margin" ? "1" : "0";
+      regionNode.style.zIndex = handle.kind === "padding" || handle.kind === "margin" ? "3" : "0";
       regionNode.style.backgroundSize = hatchTile + " " + hatchTile;
       regionNode.style.cursor = handle.orientation === "vertical" ? "ew-resize" : "ns-resize";
       var hitRect = handle.kind === "padding" || handle.kind === "margin" ? handle.hit : handle.region;
@@ -9599,7 +10040,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       var spacingKey = spacingKeyFromTarget(
         e.target && e.target.nodeType === 1 ? e.target : null
       );
-      if (!spacingKey) return;
+      if (!spacingKey) {
+        if (hoveredSpacingHandleKey) {
+          clearSpacingHoverTimer();
+          hoveredSpacingHandleKey = "";
+          updateSpacingOverlay(selectedEl);
+        }
+        return;
+      }
       if (e.altKey) {
         handleShieldPointerMove(e);
         return;
@@ -9607,43 +10055,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       stopNativeInteraction(e);
       activateSpacingHandle(spacingKey);
     }
-    function spacingHandleKeyAtPoint(clientX, clientY) {
-      if (!selectedEl || !document.documentElement.contains(selectedEl)) {
-        return "";
-      }
-      var rect = selectedEl.getBoundingClientRect();
-      var localX = clientX - rect.left;
-      var localY = clientY - rect.top;
-      var keys = Object.keys(spacingHandleStateByKey);
-      for (var i = 0; i < keys.length; i += 1) {
-        var handle = spacingHandleStateByKey[keys[i]];
-        if (!handle) continue;
-        var hit = handle.hit || handle.region;
-        if (!hit) continue;
-        if (localX >= hit.x && localX <= hit.x + hit.width && localY >= hit.y && localY <= hit.y + hit.height) {
-          return handle.key;
-        }
-      }
-      return "";
-    }
-    function spacingRegionFromPoint(clientX, clientY) {
-      var targets = document.elementsFromPoint ? document.elementsFromPoint(clientX, clientY) : [document.elementFromPoint(clientX, clientY)];
-      for (var i = 0; i < targets.length; i += 1) {
-        var target = targets[i];
-        if (!target || target.nodeType !== 1 || !target.closest) continue;
-        var region = target.closest("[data-agent-native-spacing-region]");
-        if (region) return region;
-      }
-      return null;
-    }
     function selectedSpacingSurfaceContainsPoint(clientX, clientY) {
       if (!selectedEl || !document.documentElement.contains(selectedEl))
         return false;
-      var region = spacingRegionFromPoint(clientX, clientY);
-      if (region) {
-        var spacingKey = region.getAttribute ? region.getAttribute("data-spacing-key") : "";
-        if (spacingKey) activateSpacingHandle(spacingKey);
-        setHoverToSelectedElementFromSpacingSurface();
+      var spacingKey = spacingKeyFromTarget(
+        document.elementFromPoint(clientX, clientY)
+      );
+      if (spacingKey) {
+        activateSpacingHandle(spacingKey);
         return true;
       }
       var hit = elementFromEditorPoint(clientX, clientY);
@@ -9677,7 +10096,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       return false;
     }
-    var HANDLE_MAX_INWARD_FRACTION = 0.25;
     function isAxisAlignedTransform(transform) {
       if (!transform || transform === "none") return true;
       var matrixMatch = /^matrix\\(([^)]+)\\)$/.exec(transform);
@@ -9693,15 +10111,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       return matrix3dValues.length === 16 && matrix3dValues.every(function(value) {
         return Number.isFinite(value);
       }) && Math.abs(matrix3dValues[1]) < 1e-3 && Math.abs(matrix3dValues[2]) < 1e-3 && Math.abs(matrix3dValues[3]) < 1e-3 && Math.abs(matrix3dValues[4]) < 1e-3 && Math.abs(matrix3dValues[6]) < 1e-3 && Math.abs(matrix3dValues[7]) < 1e-3 && Math.abs(matrix3dValues[8]) < 1e-3 && Math.abs(matrix3dValues[9]) < 1e-3 && Math.abs(matrix3dValues[11]) < 1e-3 && Math.abs(matrix3dValues[10] - 1) < 1e-3 && Math.abs(matrix3dValues[15] - 1) < 1e-3;
-    }
-    function clampHandleInwardReach(nominalInward, elementDimension) {
-      if (!Number.isFinite(elementDimension) || elementDimension <= 0) {
-        return nominalInward;
-      }
-      return Math.min(
-        nominalInward,
-        elementDimension * HANDLE_MAX_INWARD_FRACTION
-      );
     }
     var lastHandleGeometryTargetEl = null;
     var hoveredRadiusHandleKey = "";
@@ -10025,10 +10434,11 @@ export const editorChromeBridgeScript: string = `"use strict";
     function cornerRadiusHandleKeys(el) {
       if (!el || el.nodeType !== 1) return [];
       var kind = (el.getAttribute("data-an-primitive") || el.getAttribute("data-agent-native-primitive") || "").toLowerCase();
-      if (kind !== "rectangle" && kind !== "polygon" && kind !== "star")
+      if (kind !== "frame" && kind !== "rectangle" && kind !== "polygon" && kind !== "star")
         return [];
       if (!cornerRadiusHasVisiblePaint(el)) return [];
-      if (kind === "rectangle") return ["nw", "ne", "se", "sw"];
+      if (kind === "frame" || kind === "rectangle")
+        return ["nw", "ne", "se", "sw"];
       var path = radiusPathData(el);
       if (!path || path.malformed) return [];
       if (kind === "star") return ["vertex-0"];
@@ -10226,25 +10636,18 @@ export const editorChromeBridgeScript: string = `"use strict";
       });
       selectionOverlay.querySelectorAll("[data-agent-native-edit-handle]").forEach(function(handle) {
         var pos = handle.getAttribute("data-agent-native-edit-handle") || "";
-        var sizeX = 7 * line;
-        var sizeY = 7 * line;
-        var inwardX = clampHandleInwardReach(sizeX - 4 * line, elWidth);
-        var inwardY = clampHandleInwardReach(sizeY - 4 * line, elHeight);
-        handle.style.width = sizeX + "px";
-        handle.style.height = sizeY + "px";
-        handle.style.borderWidth = 1 * line + "px";
-        if (pos.indexOf("n") !== -1) {
-          handle.style.top = inwardY - sizeY + "px";
-        }
-        if (pos.indexOf("s") !== -1) {
-          handle.style.bottom = inwardY - sizeY + "px";
-        }
-        if (pos.indexOf("w") !== -1) {
-          handle.style.left = inwardX - sizeX + "px";
-        }
-        if (pos.indexOf("e") !== -1) {
-          handle.style.right = inwardX - sizeX + "px";
-        }
+        var hit = getCornerHitGeometry(sx, sy, elWidth, elHeight);
+        var vertical = pos.includes("n") ? "top" : "bottom";
+        var horizontal = pos.includes("w") ? "left" : "right";
+        handle.style.width = hit.width + "px";
+        handle.style.height = hit.height + "px";
+        handle.style[horizontal] = -hit.outwardX + "px";
+        handle.style[vertical] = -hit.outwardY + "px";
+        var mark = handle.firstElementChild;
+        mark.style.width = mark.style.height = 7 * line + "px";
+        mark.style.borderWidth = line + "px";
+        mark.style[horizontal] = hit.outwardX - 4 * line + "px";
+        mark.style[vertical] = hit.outwardY - 4 * line + "px";
       });
       var radiusHandleKeys = cornerRadiusHandleKeys(el);
       ensureCornerRadiusHandles(radiusHandleKeys);
@@ -10346,8 +10749,55 @@ export const editorChromeBridgeScript: string = `"use strict";
         var yLength = Math.hypot(matrix.c, matrix.d) || 1;
         var signX = west ? 1 : -1;
         var signY = north ? 1 : -1;
-        targetPoint.x += 4 * line * (signX * matrix.a / xLength + signY * matrix.c / yLength);
-        targetPoint.y += 4 * line * (signX * matrix.b / xLength + signY * matrix.d / yLength);
+        var sine = Math.abs(matrix.a * matrix.d - matrix.b * matrix.c) / (xLength * yLength);
+        var widthNormal = box.width * xLength * sine;
+        var heightNormal = box.height * yLength * sine;
+        var discClearance = size / 2 + selectionOverlay.clientLeft + 0.5 * line;
+        var clearance = CORNER_HIT_REACH_PX * Math.max(sx, sy) + discClearance;
+        if (radiusPrimitiveKind(el) === "frame") {
+          var frameInset = Math.max(
+            clearance,
+            Math.min(radii.x * xLength, radii.y * yLength) * (1 - Math.SQRT1_2)
+          );
+          var frameX = Math.min(frameInset, (widthNormal - size) / 2);
+          var frameY = Math.min(frameInset, (heightNormal - size) / 2);
+          if (Math.min(frameX, frameY) < 5 * line + discClearance || Math.max(frameX, frameY) < clearance) {
+            handle.style.display = "none";
+            return;
+          }
+          targetPoint = radiusLocalBoxPointToViewport(
+            targetGeometry,
+            west ? frameX / (xLength * sine) : box.width - frameX / (xLength * sine),
+            north ? frameY / (yLength * sine) : box.height - frameY / (yLength * sine)
+          );
+        } else {
+          if (Math.min(widthNormal, heightNormal) < 2 * (clearance + size / 2)) {
+            handle.style.display = "none";
+            return;
+          }
+          if (isNewSelectionTarget || !isRadiusHandleVisible || handle.radiusInset === void 0) {
+            var radiusX = radii.x * xLength * sine;
+            var radiusY = radii.y * yLength * sine;
+            var edgeClearance = 5 * Math.max(sx, sy) + discClearance;
+            var desiredInset = Math.max(
+              4 * line * sine,
+              clearance - Math.max(radiusX, radiusY),
+              edgeClearance - Math.min(radiusX, radiusY)
+            );
+            var inset = Math.min(
+              desiredInset,
+              Math.min(widthNormal - radiusX, heightNormal - radiusY) - clearance
+            );
+            handle.radiusInset = {
+              x: Math.max(edgeClearance - radiusX, inset) / (sine * line),
+              y: Math.max(edgeClearance - radiusY, inset) / (sine * line)
+            };
+          }
+          var insetX = handle.radiusInset.x * line;
+          var insetY = handle.radiusInset.y * line;
+          targetPoint.x += insetX * signX * matrix.a / xLength + insetY * signY * matrix.c / yLength;
+          targetPoint.y += insetX * signX * matrix.b / xLength + insetY * signY * matrix.d / yLength;
+        }
         var overlayBox = borderBoxDimensions(
           window.getComputedStyle(selectionOverlay)
         );
@@ -10365,8 +10815,8 @@ export const editorChromeBridgeScript: string = `"use strict";
           handle.style.display = "none";
           return;
         }
-        handle.style.left = overlayPoint.x - size / 2 + "px";
-        handle.style.top = overlayPoint.y - size / 2 + "px";
+        handle.style.left = overlayPoint.x - selectionOverlay.clientLeft - size / 2 + "px";
+        handle.style.top = overlayPoint.y - selectionOverlay.clientTop - size / 2 + "px";
       });
       syncLineEndpointChrome(el);
       if (isNewSelectionTarget) {
@@ -10386,8 +10836,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (activeRadiusHandleKey) return;
       var nextHoveredKey = "";
       if (!readOnly && !activeTextEditEl && !selectionChromeHidden && selectedEl && document.documentElement.contains(selectedEl)) {
-        var threshold = 16 * chromeLineScale();
-        var nearestDistance = threshold;
+        var threshold = 22 * chromeLineScale();
+        var bounds = selectionOverlay.getBoundingClientRect();
+        var insideFrame = radiusPrimitiveKind(selectedEl) === "frame" && e.clientX >= bounds.left && e.clientX <= bounds.right && e.clientY >= bounds.top && e.clientY <= bounds.bottom;
+        var nearestDistance = insideFrame ? Infinity : threshold;
         selectionOverlay.querySelectorAll("[data-agent-native-radius-handle]").forEach(function(handle) {
           var rect = handle.getBoundingClientRect();
           if (!(rect.width > 0) || !(rect.height > 0)) return;
@@ -10431,32 +10883,67 @@ export const editorChromeBridgeScript: string = `"use strict";
           handle.style.top = -22 * sy + "px";
           return;
         }
-        var size = Math.min(sx, sy);
-        handle.style.width = 28 * size + "px";
-        handle.style.height = 28 * size + "px";
-        if (pos.indexOf("n") !== -1) handle.style.top = -34 * sy + "px";
-        if (pos.indexOf("s") !== -1) handle.style.bottom = -34 * sy + "px";
-        if (pos.indexOf("w") !== -1) handle.style.left = -34 * sx + "px";
-        if (pos.indexOf("e") !== -1) handle.style.right = -34 * sx + "px";
+        var reachX = ROTATE_HIT_REACH_PX * sx;
+        var reachY = ROTATE_HIT_REACH_PX * sy;
+        handle.style.width = reachX + 2 * sx + "px";
+        handle.style.height = reachY + 2 * sy + "px";
+        handle.style[pos.includes("n") ? "top" : "bottom"] = -reachY + "px";
+        handle.style[pos.includes("w") ? "left" : "right"] = -reachX + "px";
       });
     }
-    function positionOverlayForRotatedLocalBox(overlay, el) {
+    function readOverlayPlacement(el) {
+      if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
+        return { kind: "hidden" };
+      }
       var elCs = window.getComputedStyle(el);
       var elW = readFinitePx(el.style.width || elCs.width);
       var elH = readFinitePx(el.style.height || elCs.height);
       var elRot = currentRotation(el);
-      if (Math.abs(elRot) < 0.01 || elW === null || elH === null) return false;
-      var rect = el.getBoundingClientRect();
-      var cx = rect.left + rect.width / 2;
-      var cy = rect.top + rect.height / 2;
+      if (Math.abs(elRot) >= 0.01 && elW !== null && elH !== null) {
+        var projected = radiusViewportLinearTransform(el);
+        if (projected) {
+          var xLength = Math.hypot(projected.a, projected.b);
+          var yLength = Math.hypot(projected.c, projected.d);
+          var dot = projected.a * projected.c + projected.b * projected.d;
+          if (xLength && yLength && Math.abs(dot) < 1e-4 * xLength * yLength) {
+            var borderBox = borderBoxDimensions(elCs);
+            elW = borderBox.width * xLength;
+            elH = borderBox.height * yLength;
+            elRot = Math.atan2(projected.b, projected.a) * 180 / Math.PI;
+          }
+        }
+        var rotatedRect = el.getBoundingClientRect();
+        return {
+          kind: "rotated",
+          left: rotatedRect.left + rotatedRect.width / 2 - elW / 2,
+          top: rotatedRect.top + rotatedRect.height / 2 - elH / 2,
+          width: elW,
+          height: elH,
+          rotation: elRot
+        };
+      }
+      return {
+        kind: "box",
+        rect: el.getBoundingClientRect(),
+        box: selectableBounds(el)
+      };
+    }
+    function writeOverlayPlacement(overlay, placement) {
       overlay.style.display = "block";
-      overlay.style.left = cx - elW / 2 + "px";
-      overlay.style.top = cy - elH / 2 + "px";
-      overlay.style.width = elW + "px";
-      overlay.style.height = elH + "px";
-      overlay.style.transform = "rotate(" + elRot + "deg)";
-      overlay.style.transformOrigin = "50% 50%";
-      return true;
+      if (placement.kind === "rotated") {
+        overlay.style.left = placement.left + "px";
+        overlay.style.top = placement.top + "px";
+        overlay.style.width = placement.width + "px";
+        overlay.style.height = placement.height + "px";
+        overlay.style.transform = "rotate(" + placement.rotation + "deg)";
+        overlay.style.transformOrigin = "50% 50%";
+        return;
+      }
+      overlay.style.top = placement.box.top + "px";
+      overlay.style.left = placement.box.left + "px";
+      overlay.style.width = placement.box.width + "px";
+      overlay.style.height = placement.box.height + "px";
+      overlay.style.transform = "";
     }
     function ensureMultiSelectionBoundsOverlay() {
       if (multiSelectionBoundsOverlay) return multiSelectionBoundsOverlay;
@@ -10593,7 +11080,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       scalePassiveSelectionOverlay(overlay);
     }
     function positionOverlay(overlay, el) {
-      if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
+      var placement = readOverlayPlacement(el);
+      if (placement.kind === "hidden") {
         overlay.style.display = "none";
         if (overlay === selectionOverlay) {
           hideSelectionOverlay();
@@ -10601,17 +11089,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         return;
       }
-      var placedRotatedLocalBox = positionOverlayForRotatedLocalBox(overlay, el);
-      if (!placedRotatedLocalBox) {
-        var rect = overlay === selectionOverlay ? el.getBoundingClientRect() : void 0;
-        var box = selectableBounds(el);
-        overlay.style.display = "block";
-        overlay.style.top = box.top + "px";
-        overlay.style.left = box.left + "px";
-        overlay.style.width = box.width + "px";
-        overlay.style.height = box.height + "px";
-        overlay.style.transform = "";
-      }
+      var rect = overlay === selectionOverlay && placement.kind === "box" ? placement.rect : void 0;
+      writeOverlayPlacement(overlay, placement);
       if (overlay === selectionOverlay) {
         paintRepeatInstances(el);
         applySelectionChrome(el);
@@ -12354,6 +12833,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         window.cancelAnimationFrame(activeMarqueeSelection.moveFrame);
         activeMarqueeSelection.moveFrame = null;
       }
+      activeMarqueeSelection.removePointerCancelListeners();
       document.removeEventListener(
         activeMarqueeSelection.move,
         activeMarqueeSelection.onMove,
@@ -12496,6 +12976,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (e.button !== 0) return;
       if (activeTextEditEl && !exitStaleTextEditSession()) return;
       clearActiveMarqueeSelection();
+      var lastPointerEvent = e;
       var events = dragEventNames(e);
       var selectedBefore = selectedEl;
       var passiveBefore = passiveSelectionEls;
@@ -12532,6 +13013,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       function onMove(ev) {
         if (!activeMarqueeSelection) return;
+        lastPointerEvent = ev;
         if (!activeMarqueeSelection.moved && Math.hypot(
           ev.clientX - activeMarqueeSelection.startX,
           ev.clientY - activeMarqueeSelection.startY
@@ -12586,6 +13068,10 @@ export const editorChromeBridgeScript: string = `"use strict";
         pointerId: e.pointerId,
         move: events.move,
         up: events.up,
+        removePointerCancelListeners: listenForPointerDragCancellation(
+          e.pointerId ?? null,
+          () => onUp(lastPointerEvent)
+        ),
         onMove,
         onUp,
         onCancel
@@ -14418,22 +14904,25 @@ export const editorChromeBridgeScript: string = `"use strict";
       var computed = window.getComputedStyle(el);
       return rotationFromTransform(computed.transform || "") + independentRotation(computed.rotate || "");
     }
-    function mergeAbsoluteRotation(transform, degrees, computedTransform) {
-      var rotatePattern = /rotate(?:Z)?\\((-?\\d+(?:\\.\\d+)?)deg\\)/i;
-      if (rotatePattern.test(transform)) {
-        return transform.replace(rotatePattern, "rotate(" + degrees + "deg)").trim();
-      }
-      if (/^matrix(?:3d)?\\(/i.test(transform.trim())) {
-        var sourceMatrix = new DOMMatrixReadOnly(
-          computedTransform === "none" ? void 0 : computedTransform
+    function rotateTransformBy(transform, computedTransform, delta) {
+      var round = (angle) => Math.round(angle * 1e3) / 1e3;
+      var rotation = /rotate(?:Z)?\\((-?\\d+(?:\\.\\d+)?)deg\\)/i;
+      if (rotation.test(transform)) {
+        return transform.replace(
+          rotation,
+          (_, degrees) => "rotate(" + round(Number(degrees) + delta) + "deg)"
         );
-        var currentDegrees = Math.atan2(sourceMatrix.b, sourceMatrix.a) * 180 / Math.PI;
-        var rotatedMatrix = new DOMMatrix().rotate(degrees - currentDegrees).multiply(sourceMatrix);
-        rotatedMatrix.m41 = sourceMatrix.m41;
-        rotatedMatrix.m42 = sourceMatrix.m42;
-        return rotatedMatrix.toString();
       }
-      return ((transform && transform !== "none" ? transform + " " : "") + "rotate(" + degrees + "deg)").trim();
+      if (!transform || transform === "none")
+        return "rotate(" + round(delta) + "deg)";
+      var matrix = new DOMMatrix(computedTransform);
+      if (matrix.is2D && Math.abs(Math.hypot(matrix.a, matrix.b) - 1) < 1e-5 && matrix.a === matrix.d && matrix.b === -matrix.c && !matrix.e && !matrix.f) {
+        return "rotate(" + round(rotationFromTransform(transform) + delta) + "deg)";
+      }
+      var rotated = new DOMMatrix().rotate(delta).multiply(matrix);
+      rotated.m41 = matrix.m41;
+      rotated.m42 = matrix.m42;
+      return rotated.toString();
     }
     function readScalePair(value) {
       if (!value || value === "none") return { x: 1, y: 1 };
@@ -21686,8 +22175,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       var originFontSize = readPx(resizeEl.style.fontSize || cs.fontSize);
       var svgViewBoxScalesFont = resizeEl instanceof SVGSVGElement && resizeEl.hasAttribute("viewBox") || isInsideScaledSvgViewBox(resizeEl);
       var origin = {
-        left: readPx(resizeEl.style.left || cs.left),
-        top: readPx(resizeEl.style.top || cs.top),
+        left: readPx(cs.left),
+        top: readPx(cs.top),
         width: originW,
         height: originH,
         ratio: originW / Math.max(1, originH)
@@ -21698,8 +22187,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var resizeCos = Math.cos(resizeTheta);
       var resizeSin = Math.sin(resizeTheta);
       var ownScale = resizeScale(cs);
-      var originalPivot = cs.transformOrigin.split(" ");
-      var originTranslation = resizeTranslation(resizeEl, cs);
+      var initialBounds = resizeEl.getBoundingClientRect();
+      var initialBox = borderBoxDimensions(cs);
+      var parentMatrix = resizeEl.parentElement ? radiusViewportLinearTransform(resizeEl.parentElement) : null;
+      function parentDelta(x, y) {
+        return radiusInverseLinearDelta(parentMatrix, x, y) || { x, y };
+      }
       var resizeGestureViewport = bridgeGestureViewport();
       var RESIZE_DRAG_THRESHOLD = 3;
       var bridgeResizeController = createCanvasGestureController({
@@ -21747,22 +22240,19 @@ export const editorChromeBridgeScript: string = `"use strict";
         return scaledStyleTargetsCache;
       }
       function nextRect(ev) {
-        var screenDx = ev.clientX - startX;
-        var screenDy = ev.clientY - startY;
+        var pointerDelta = parentDelta(ev.clientX - startX, ev.clientY - startY);
+        var screenDx = pointerDelta.x;
+        var screenDy = pointerDelta.y;
         var dx = (screenDx * resizeCos + screenDy * resizeSin) / ownScale.x;
         var dy = (-screenDx * resizeSin + screenDy * resizeCos) / ownScale.y;
-        var left = origin.left;
-        var top = origin.top;
         var width = origin.width;
         var height = origin.height;
         var grow = ev.altKey ? 2 : 1;
         if (handle.indexOf("w") !== -1) {
-          left = origin.left + dx;
           width = origin.width - dx * grow;
         }
         if (handle.indexOf("e") !== -1) width = origin.width + dx * grow;
         if (handle.indexOf("n") !== -1) {
-          top = origin.top + dy;
           height = origin.height - dy * grow;
         }
         if (handle.indexOf("s") !== -1) height = origin.height + dy * grow;
@@ -21786,30 +22276,16 @@ export const editorChromeBridgeScript: string = `"use strict";
             else width = height * origin.ratio;
           }
         }
-        var anchorLeft = handle.indexOf("w") !== -1 ? origin.left + origin.width : origin.left;
-        var anchorTop = handle.indexOf("n") !== -1 ? origin.top + origin.height : origin.top;
-        var movingLeft = handle.indexOf("w") !== -1 ? anchorLeft - width : anchorLeft + width;
-        var movingTop = handle.indexOf("n") !== -1 ? anchorTop - height : anchorTop + height;
-        var widthCrossed = width < 0;
-        var heightCrossed = height < 0;
-        var flipX = widthCrossed;
-        var flipY = heightCrossed;
-        left = Math.min(anchorLeft, movingLeft);
-        width = Math.max(1, Math.abs(movingLeft - anchorLeft));
-        top = Math.min(anchorTop, movingTop);
-        height = Math.max(1, Math.abs(movingTop - anchorTop));
+        var flipX = width < 0;
+        var flipY = height < 0;
+        width = Math.max(1, Math.abs(width));
+        height = Math.max(1, Math.abs(height));
         var handlesWidth = handle.indexOf("w") !== -1 || handle.indexOf("e") !== -1;
         var handlesHeight = handle.indexOf("n") !== -1 || handle.indexOf("s") !== -1;
         var aspectLocked = !!(ev.shiftKey || scaleToolEnabled);
         var touchesWidth = handlesWidth || aspectLocked && handlesHeight;
         var touchesHeight = handlesHeight || aspectLocked && handlesWidth;
-        if (touchesWidth && (ev.altKey || !handlesWidth))
-          left = origin.left - (width - origin.width) / 2;
-        if (touchesHeight && (ev.altKey || !handlesHeight))
-          top = origin.top - (height - origin.height) / 2;
         return {
-          left,
-          top,
           width,
           height,
           touchesWidth,
@@ -21828,22 +22304,13 @@ export const editorChromeBridgeScript: string = `"use strict";
         var rect = nextRect(ev);
         if (rect.touchesWidth) widthTouched = true;
         if (rect.touchesHeight) heightTouched = true;
-        if (widthTouched)
-          resizeEl.style.width = quantizeToLayoutGrid(rect.width) + "px";
-        if (heightTouched)
-          resizeEl.style.height = quantizeToLayoutGrid(rect.height) + "px";
-        if (resizeTheta || ownScale.x !== 1 || ownScale.y !== 1) {
-          var pivot = cs.transformOrigin.split(" ");
-          var pivotDx = rect.left - origin.left + readPx(pivot[0]) - readPx(originalPivot[0]);
-          var pivotDy = rect.top - origin.top + readPx(pivot[1]) - readPx(originalPivot[1]);
-          rect.left += (resizeCos * ownScale.x - 1) * pivotDx - resizeSin * ownScale.y * pivotDy;
-          rect.top += resizeSin * ownScale.x * pivotDx + (resizeCos * ownScale.y - 1) * pivotDy;
+        function snapResize(value, start) {
+          return value === start || layoutGridStep <= 1 ? start + Math.round(value - start) : quantizeToLayoutGrid(value);
         }
-        var translation = resizeTranslation(resizeEl, cs);
-        rect.left -= translation.x - originTranslation.x;
-        rect.top -= translation.y - originTranslation.y;
-        resizeEl.style.left = quantizeToLayoutGrid(rect.left) + "px";
-        resizeEl.style.top = quantizeToLayoutGrid(rect.top) + "px";
+        if (widthTouched)
+          resizeEl.style.width = snapResize(rect.width, origin.width) + "px";
+        if (heightTouched)
+          resizeEl.style.height = snapResize(rect.height, origin.height) + "px";
         if (rect.flipX || rect.flipY) {
           if (mirrorUsesScale) {
             scaleTouched = true;
@@ -21872,6 +22339,20 @@ export const editorChromeBridgeScript: string = `"use strict";
           }
           applyKScaleStyleTargets(kScaleTargetsForMove || [], kScaleFactor);
         }
+        var bounds = resizeEl.getBoundingClientRect();
+        var box = borderBoxDimensions(cs);
+        var actualShift = parentDelta(
+          bounds.left - initialBounds.left + (bounds.width - initialBounds.width) / 2,
+          bounds.top - initialBounds.top + (bounds.height - initialBounds.height) / 2
+        );
+        var halfWidthChange = ((rect.flipX ? -box.width : box.width) - initialBox.width) / 2;
+        var halfHeightChange = ((rect.flipY ? -box.height : box.height) - initialBox.height) / 2;
+        var shiftX = ev.altKey ? 0 : (handle.includes("w") ? -1 : handle.includes("e") ? 1 : 0) * halfWidthChange * ownScale.x;
+        var shiftY = ev.altKey ? 0 : (handle.includes("n") ? -1 : handle.includes("s") ? 1 : 0) * halfHeightChange * ownScale.y;
+        var left = readPx(cs.left) + resizeCos * shiftX - resizeSin * shiftY - actualShift.x;
+        var top = readPx(cs.top) + resizeSin * shiftX + resizeCos * shiftY - actualShift.y;
+        resizeEl.style.left = left + "px";
+        resizeEl.style.top = top + "px";
         var previewStyles = {
           position: resizeEl.style.position,
           left: resizeEl.style.left,
@@ -22349,6 +22830,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         y: rect.top + rect.height / 2
       };
       var originAngle = Math.atan2(e.clientY - center.y, e.clientX - center.x) * 180 / Math.PI;
+      var startX = e.clientX;
+      var startY = e.clientY;
       var rotateEl = selectedEl;
       var originalInlineTransform = rotateEl.style.transform;
       var originalComputedStyle = window.getComputedStyle(rotateEl);
@@ -22361,15 +22844,16 @@ export const editorChromeBridgeScript: string = `"use strict";
       function onMove(ev) {
         if (!rotateEl) return;
         var pointerAngle = Math.atan2(ev.clientY - center.y, ev.clientX - center.x) * 180 / Math.PI;
-        var next = originRotation + pointerAngle - originAngle;
-        if (ev.shiftKey) next = Math.round(next / 15) * 15;
-        next = Math.round(next);
-        rotateEl.style.transform = mergeAbsoluteRotation(
-          baseTransform,
-          next - independentAngle,
-          originalComputedTransform
+        var delta = (pointerAngle - originAngle + 540) % 360 - 180;
+        if (ev.shiftKey && (ev.clientX !== startX || ev.clientY !== startY)) {
+          delta = Math.round((originRotation + delta) / 15) * 15 - originRotation;
+        }
+        rotateEl.style.transform = delta ? rotateTransformBy(baseTransform, originalComputedTransform, delta) : originalInlineTransform;
+        showTransformBadge(
+          Math.round(originRotation + delta) + "deg",
+          ev.clientX,
+          ev.clientY
         );
-        showTransformBadge(next + "deg", ev.clientX, ev.clientY);
         refreshOverlays();
       }
       function cleanupRotateDrag() {
@@ -22398,7 +22882,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       function onUp() {
         cleanupRotateDrag();
         hideTransformBadge();
-        if (!rotateEl) return;
+        if (rotateEl.style.transform === originalInlineTransform) return;
         var styles = { transform: rotateEl.style.transform };
         window.parent.postMessage(
           {
@@ -22417,7 +22901,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       document.addEventListener("keydown", onRotateKeyDown, true);
       setActiveDragCancel(cancelRotateDrag);
     }
-    function listenForRadiusDragCancellation(pointerId, cancel) {
+    function listenForPointerDragCancellation(pointerId, cancel) {
       if (pointerId === null) return function() {
       };
       var pointerEndedNormally = false;
@@ -22469,7 +22953,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var radii = normalizeCornerRadiusMap(authoredRadii, elWidthPx, elHeightPx);
       var radiiWereNormalized = radii !== authoredRadii;
       var originRadius = radii[corner] || { x: 0, y: 0 };
-      var wholeShape = radiusPrimitiveKind(radiusEl) === "rectangle" && !e.altKey;
+      var wholeShape = !e.altKey && ["rectangle", "frame"].includes(radiusPrimitiveKind(radiusEl));
       var maxRadius = wholeShape && radiiWereNormalized ? uniformCornerRadiusMaximums(corner, radii, elWidthPx, elHeightPx) : radiusDragMaximums(
         corner,
         radii,
@@ -22649,7 +23133,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       document.addEventListener(events.move, onMove, true);
       document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onRadiusKeyDown, true);
-      removePointerCancelListeners = listenForRadiusDragCancellation(
+      removePointerCancelListeners = listenForPointerDragCancellation(
         radiusPointerId,
         cancelRadiusDrag
       );
@@ -22775,7 +23259,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       document.addEventListener(events.move, onMove, true);
       document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onRadiusKeyDown, true);
-      removePointerCancelListeners = listenForRadiusDragCancellation(
+      removePointerCancelListeners = listenForPointerDragCancellation(
         radiusPointerId,
         cancelVectorRadiusDrag
       );
@@ -23145,6 +23629,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       "pointerdown",
       function(e) {
         if (readOnly || e.button !== 0) return;
+        if ((e.metaKey || e.ctrlKey) && spacingKeyFromTarget(e.target)) {
+          beginPotentialShieldDrag(e);
+          return;
+        }
         if (rerouteStaleSelectionHandleHitToMove(e)) return;
         if (e.pointerId !== void 0 && e.target && e.target.getAttribute && e.target.getAttribute("data-agent-native-radius-handle")) {
           activeRadiusPointerId = e.pointerId;
@@ -23439,7 +23927,10 @@ export const editorChromeBridgeScript: string = `"use strict";
               }
               try {
                 activeTextEditEl.focus();
-                collapseSelectionIntoContents(activeTextEditEl);
+                if (collapseSelectionIntoContents(activeTextEditEl) && e.key.length === 1 && !e.ctrlKey && !e.metaKey && insertPlainTextAtSelection(e.key)) {
+                  stopNativeInteraction(e);
+                  return;
+                }
               } catch (_err) {
               }
               e.stopPropagation();
@@ -23479,8 +23970,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       true
     );
     try {
-      var parentDocument = window.parent.document;
-      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || /* @__PURE__ */ new WeakMap();
+      var parentWindow = window.parent;
+      var parentDocument = parentWindow.document;
+      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || new parentWindow.WeakMap();
       parentDocument.__agentNativeDesignModifierListeners = modifierListenerWindows;
       modifierListenerWindows.get(window)?.cleanup();
       var onParentModifierKeyDown = function(e) {
@@ -23998,9 +24490,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       finishActiveTextEdit = finish;
       var emptyProgrammaticRefocusScheduled = false;
       function refocusEmptyProgrammaticEdit() {
-        if (emptyProgrammaticRefocusScheduled || !isTextCreation || (target.textContent || "").trim()) {
+        if (!isTextCreation || (target.textContent || "").trim()) {
           return false;
         }
+        if (emptyProgrammaticRefocusScheduled) return true;
         emptyProgrammaticRefocusScheduled = true;
         window.setTimeout(function() {
           emptyProgrammaticRefocusScheduled = false;
@@ -24245,7 +24738,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
         pendingBeginTextEdit.isTextCreation || (pendingBeginTextEdit.isTextCreation = isTextCreation);
         pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
-        if (insertText) pendingBeginTextEdit.buffer += insertText;
+        if (insertText)
+          pendingBeginTextEdit.buffer = insertText + pendingBeginTextEdit.buffer;
         if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
         return;
       }
@@ -24382,7 +24876,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           clearSpacingHoverTimer();
           lastSpacingPointerPoint = { x: e.clientX, y: e.clientY };
           updateSpacingOverlay(selectedEl);
-          var pointSpacingKey = spacingHandleKeyAtPoint(e.clientX, e.clientY);
+          var pointSpacingKey = spacingKeyFromTarget(e.target);
           if (pointSpacingKey) {
             activateSpacingHandle(pointSpacingKey);
           } else if (hoveredSpacingHandleKey) {
@@ -24781,6 +25275,15 @@ export const editorChromeBridgeScript: string = `"use strict";
           postTextEditPending(nodeId, true);
           return;
         }
+        if (pendingBeginTextEdit?.nodeId === nodeId && sameBeginTextEditRepeat(
+          pendingBeginTextEdit.repeat,
+          beginTextEditRepeat
+        )) {
+          beginInsertText += pendingBeginTextEdit.buffer;
+          beginCommitImmediately || (beginCommitImmediately = pendingBeginTextEdit.commitImmediately);
+          forceBeginTextEdit || (forceBeginTextEdit = pendingBeginTextEdit.force);
+          isTextCreation || (isTextCreation = pendingBeginTextEdit.isTextCreation);
+        }
         cancelPendingBeginTextEdit();
         activateProgrammaticTextEdit(textTarget, forceBeginTextEdit, {
           isTextCreation
@@ -24833,6 +25336,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         return;
       }
       if (e.data.type === "set-editor-chrome-scale") {
+        if (e.data.spacingLabels) spacingLabels = e.data.spacingLabels;
         editorChromeScaleX = Math.max(0.05, Number(e.data.scaleX) || 1);
         editorChromeScaleY = Math.max(
           0.05,
@@ -24990,6 +25494,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             type: "agent-native:selection-measured",
             correlationId: typeof e.data.correlationId === "string" ? e.data.correlationId : "",
             screenId: designCanvasScreenId,
+            ready: document.readyState === "complete",
             payload: !measureTarget ? null : measureAtMoveOrigin ? measureAtMoveOrigin(measureTarget, function() {
               return getElementInfo(measureTarget);
             }) : getElementInfo(measureTarget)
@@ -25145,6 +25650,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         if (!target) return;
         var selectionChangedByHost = target !== selectedEl;
+        if (selectionChangedByHost && typeof e.data.afterSelectionGeneration === "number" && e.data.afterSelectionGeneration < pointerSelectionGeneration) {
+          return;
+        }
         if (suspendedTextEditRange && !matchesExactSelectorList(suspendedTextEditRange.target, candidates)) {
           clearSuspendedTextEditRange();
         }
@@ -25167,7 +25675,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         positionMultiSelectionBounds();
         if (hoveredEl === selectedEl) highlightOverlay.style.display = "none";
         if (selectionChangedByHost) {
-          postElementSelect(target);
+          postElementSelect(target, void 0, e.data.mirror === true);
         }
         return;
       }
@@ -25489,7 +25997,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           }
           var replaceNextSibling = insertAnchor.nextSibling;
           replaceParent.insertBefore(parsedInsertEl, insertAnchor);
-          var replacementSnapshot = serializeRuntimeLayerSnapshot(insertAnchor);
+          var replacementSnapshot = serializeRuntimeLayerSnapshot2(insertAnchor);
           if (!replacementSnapshot.ok) {
             parsedInsertEl.remove();
             rejectInsert("replacement-" + replacementSnapshot.reason);
@@ -26121,8 +26629,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         observeEditorChromeHost();
         repairEditorChromeHost();
       },
-      inlineExportResources: function(html) {
-        return inlineRuntimeSnapshotResources(html, 5e6);
+      collectExportResources: function(html) {
+        return collectRuntimeSnapshotResources(html);
       },
       collectPortableStyleSnapshot: function(screenId, selector, instanceIndex) {
         if (screenId !== designCanvasScreenId) return null;

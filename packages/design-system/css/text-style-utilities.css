@@ -80,6 +80,14 @@
   font-weight: var(--font-weight-medium);
 }
 
+@utility type-label-strong {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-1);
+  line-height: var(--line-height-1);
+  letter-spacing: var(--letter-spacing-1);
+  font-weight: var(--font-weight-strong);
+}
+
 @utility type-label-small {
   font-family: var(--font-family-sans);
   font-size: var(--font-size-0);

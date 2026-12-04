@@ -278,6 +278,7 @@ import {
   CONTINUE_UNAVAILABLE_CODE,
   type ContinueTrigger,
 } from "./auto-continue.js";
+import { ensureBuilderModelKnown } from "./builder-gateway-models.js";
 import { clipHead } from "./clip-text.js";
 import {
   connectionRequiredMessage,
@@ -289,6 +290,7 @@ import {
   buildSystemManifestSections,
   readContextXraySystemSections,
 } from "./context-xray/manifest.js";
+import { loadLeaveOutForRun } from "./context-xray/run-leave-out.js";
 import { AGENT_INTERNAL_CONTINUE_PROMPT } from "./continuation-prompt.js";
 import {
   AGENT_CHAT_BROWSER_SESSION_ID_FIELD,
@@ -1436,6 +1438,8 @@ export interface ActionEntry {
   mcpScript?: "read" | "write";
   /** See `mcpScriptWrite` in `defineAction`. */
   mcpScriptWrite?: import("../action.js").McpScriptWriteContract;
+  /** See `mcpScriptApproval` in `defineAction`. */
+  mcpScriptApproval?: import("../action.js").McpScriptApprovalContract;
   mcpOutputContract?: import("../action-output-contract.js").ActionMcpOutputContract;
   /** Hints the framework supplies for an action that declares none, such as a
    *  file a dev server discovers. MCP advertises them only when
@@ -7940,6 +7944,9 @@ async function runAgentLoopInternal(opts: {
     });
   };
   if (followUpRunId) send({ type: "suggestions", suggestions: [] });
+  if (engine.name === "builder") {
+    await ensureBuilderModelKnown(opts.model);
+  }
   let model = normalizeModelForEngine(engine, opts.model);
   let settlementCandidate = false;
   let settledEmptyFinal = false;
@@ -10726,6 +10733,17 @@ async function runAgentLoopInternal(opts: {
           const approvalLabel = isPrivateCall()
             ? undefined
             : preparedCallApprovalLabel(actionEntry, intent, approvalContext);
+          const waitingMessage = `Waiting for your approval to run ${toolCall.name}.`;
+          if (!sentApprovalTranscriptTexts.has(waitingMessage)) {
+            sentApprovalTranscriptTexts.add(waitingMessage);
+            await send({
+              type: "text",
+              text:
+                opts.hasVisibleTurnText?.() || attemptHasText()
+                  ? `\n\n${waitingMessage}`
+                  : waitingMessage,
+            });
+          }
           await send({
             type: "tool_start",
             id: toolCall.id,
@@ -10773,7 +10791,7 @@ async function runAgentLoopInternal(opts: {
             `approved; do not retry it before then. Once approved, re-emit ` +
             `this exact call once so it can run, then summarize its result.`;
           requestedActionStop ??= {
-            message: `Waiting for your approval to run ${toolCall.name}.`,
+            message: waitingMessage,
             errorCode: "needs-approval",
           };
           const transcriptText = `Waiting for your approval to run ${toolCall.name}.`;
@@ -10784,10 +10802,6 @@ async function runAgentLoopInternal(opts: {
               text: transcriptText,
             });
             approvalTranscriptCallIds.add(toolCall.id);
-          }
-          if (!sentApprovalTranscriptTexts.has(transcriptText)) {
-            await send({ type: "text", text: transcriptText });
-            sentApprovalTranscriptTexts.add(transcriptText);
           }
           requestedActionStopTranscriptSent = true;
           await emitToolDone({
@@ -16718,6 +16732,9 @@ export function createProductionAgentHandler(
       }),
     );
     workerStep("model_done");
+    if (engine.name === "builder") {
+      await ensureBuilderModelKnown(modelSelection.model);
+    }
     const model = normalizeModelForEngine(engine, modelSelection.model);
     let effectiveModel = model;
     let modelSelectionSource: AgentModelSelectionSource | "experiment" =
@@ -16899,6 +16916,10 @@ export function createProductionAgentHandler(
       if (ownerEmail && !promptRunContext.owner) {
         promptRunContext.owner = ownerEmail;
       }
+      promptRunContext.contextLeaveOut = await loadLeaveOutForRun(
+        ownerEmail,
+        threadId,
+      );
     }
 
     const isChainedBackgroundContinuation =

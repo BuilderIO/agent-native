@@ -6,6 +6,7 @@ import {
 } from "../../shared/code-layer";
 import { resolveVisualStyleCommitContent } from "./design-editor/pending-edits";
 
+// oracle-change: breakpoint-scoped writes were removed, so their cases go with them
 describe("resolveVisualStyleCommitContent (fail-loud contract)", () => {
   it("returns the scoped content when the scoped patch applied", () => {
     expect(
@@ -13,20 +14,8 @@ describe("resolveVisualStyleCommitContent (fail-loud contract)", () => {
         scopedContent: "<body>scoped</body>",
         scopedFailure: null,
         legacyFallbackContent: "<body>legacy</body>",
-        breakpointScoped: false,
       }),
     ).toEqual({ content: "<body>scoped</body>" });
-  });
-
-  it("hard-errors on breakpoint scope even when a legacy fallback exists (never widen a scoped edit)", () => {
-    expect(
-      resolveVisualStyleCommitContent({
-        scopedContent: "<body>unused</body>",
-        scopedFailure: "did not match a code layer node",
-        legacyFallbackContent: "<body>legacy</body>",
-        breakpointScoped: true,
-      }),
-    ).toEqual({ error: "did not match a code layer node" });
   });
 
   it("uses the legacy unique-selector fallback on base scope", () => {
@@ -35,7 +24,6 @@ describe("resolveVisualStyleCommitContent (fail-loud contract)", () => {
         scopedContent: "<body>unused</body>",
         scopedFailure: "did not match a code layer node",
         legacyFallbackContent: "<body>legacy</body>",
-        breakpointScoped: false,
       }),
     ).toEqual({ content: "<body>legacy</body>" });
   });
@@ -46,7 +34,6 @@ describe("resolveVisualStyleCommitContent (fail-loud contract)", () => {
         scopedContent: "<body>unused</body>",
         scopedFailure: "The selected element no longer exists in this screen.",
         legacyFallbackContent: null,
-        breakpointScoped: false,
       }),
     ).toEqual({
       error: "The selected element no longer exists in this screen.",

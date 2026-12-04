@@ -125,7 +125,7 @@ function toolButton(page: Page, name: string): Locator {
 }
 
 function modeButton(page: Page, mode: "edit" | "interact"): Locator {
-  const label = mode === "edit" ? "Edit" : "Interact";
+  const label = mode === "edit" ? "Design" : "Interact";
   return page.locator(
     `[data-design-bottom-toolbar] button[aria-label="${label}"]`,
   );
@@ -1209,9 +1209,7 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
 
   await modeButton(page, "interact").click();
   await expect(
-    page.locator(
-      "[data-design-interact-floating-bar] [data-design-interact-route]",
-    ),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
   // oracle-change: Interact keeps the bottom toolbar for its mode switch and zoom; only the tool groups leave, and return with Design.
   const toolbarGroups = () =>
@@ -1220,7 +1218,10 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
       .evaluateAll((groups) =>
         groups.map((group) => group.getAttribute("data-design-toolbar-group")),
       );
-  await expect.poll(toolbarGroups).toEqual([]);
+  // oracle-change: Interact brings its own Select, Ask agent, Comment and Capture controls (ENG-14611) in place of the Design tool groups.
+  await expect
+    .poll(toolbarGroups)
+    .toEqual(["select", "ask-agent", "comment", "capture"]);
   await modeButton(page, "edit").click();
   await expect(modeButton(page, "edit")).toHaveAttribute(
     "aria-pressed",
@@ -1234,7 +1235,15 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
     .toEqual(homeBox);
   await expect
     .poll(toolbarGroups)
-    .toEqual(["move", "frame", "shapes", "text", "pen", "comment"]);
+    .toEqual([
+      "move",
+      "frame",
+      "shapes",
+      "text",
+      "pen",
+      "ask-agent",
+      "comment",
+    ]);
 });
 
 test.describe("compact project title menu", () => {
@@ -1250,7 +1259,8 @@ test.describe("compact project title menu", () => {
     const dialog = page.getByRole("alertdialog");
     const cancel = dialog.getByRole("button", { name: "Cancel", exact: true });
     const confirm = dialog.getByRole("button", { name: "Delete", exact: true });
-    const textTool = toolButton(page, "Text");
+    // oracle-change: at 390px Text folds into More tools, so the dialog's swallowed T shortcut is checked on Move, which stays in the toolbar and keeps the pointer.
+    const moveTool = toolButton(page, "Move");
     await title.focus();
     for (const close of ["Escape", "Cancel"]) {
       await page.keyboard.press("Enter");
@@ -1265,7 +1275,7 @@ test.describe("compact project title menu", () => {
       await page.keyboard.press("Tab");
       await expect(cancel).toBeFocused();
       await page.keyboard.press("t");
-      await expect(textTool).toHaveAttribute("aria-pressed", "false");
+      await expect(moveTool).toHaveAttribute("aria-pressed", "true");
       await expect(cancel).toBeFocused();
       await page.keyboard.press(close === "Cancel" ? "Enter" : "Escape");
       await expect(page.locator('[role="alertdialog"]')).toHaveCount(0);

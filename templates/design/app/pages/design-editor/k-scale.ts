@@ -156,7 +156,6 @@ export function applyKScaleStyleChanges(
         property,
         value,
         source,
-        upperBoundPx: null,
       });
       if (patch.result.status !== "applied") {
         return {

@@ -13,6 +13,7 @@ export default defineAction({
     databaseId: z.string().describe("Collection ID"),
   }),
   http: { method: "GET" },
+  mcpTool: false,
   run: async ({ databaseId }, ctx) => {
     if (!ctx?.userEmail) throw new Error("Not authenticated.");
     await assertContentDatabaseViewerAccess(databaseId);

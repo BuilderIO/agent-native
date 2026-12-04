@@ -672,6 +672,11 @@ const messages = {
     couldNotRemoveEarlierAudio: "開始前の音声を削除できませんでした",
     generateNotesFailed:
       "要約を生成できませんでした。もう一度やり直してください。",
+    notesSetupTitle: "要約を生成するには Builder.io を接続してください",
+    notesSetupDescription:
+      "Clips は Builder.io を使って文字起こしから要約とアクションアイテムを作成します。無料クレジットが含まれています。",
+    notesBuilderFailed:
+      "Builder.io は接続されていますが、要約が返されませんでした。もう一度お試しください。",
     attendee_one: "{{count}} 出席者",
     attendee_other: "{{count}} 出席者",
     joinCall: "通話に参加する",
@@ -1464,6 +1469,21 @@ const messages = {
     unresolve: "再開",
     delete: "削除",
     moreActions: "{{author}}のコメントのその他の操作",
+    addEmoji: "絵文字を追加",
+    mention: "メンションする",
+    noMatchingMembers: "一致する組織メンバーはいません。",
+    format: {
+      toolbar: "書式",
+      bold: "太字",
+      italic: "斜体",
+      strike: "取り消し線",
+      code: "コード",
+      link: "リンク",
+      linkField: "リンクのアドレス",
+      linkPlaceholder: "リンクを貼り付け",
+      applyLink: "リンクを適用",
+      removeLink: "リンクを削除",
+    },
   },
   shareMeeting: {
     pageTitle: "会議メモ · Clips",

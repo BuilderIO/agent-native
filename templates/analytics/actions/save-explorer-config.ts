@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
@@ -20,6 +20,8 @@ export default defineAction({
       .describe("The config object to persist (or a JSON string)"),
   }),
   http: { method: "POST" },
+  mcpTool: "search",
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   run: async (args) => {
     const scope = resolveRequestScope();
     await putScopedSettingRecord(

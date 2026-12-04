@@ -662,6 +662,11 @@ const messages = {
       "스크립트에서 삭제하고 요약, 작업 항목, 클립 설명을 다시 만듭니다. 설명을 직접 작성한 경우에도 다시 만들어집니다. 자동 생성 제목도 다시 만들어지지만 직접 선택한 제목은 유지됩니다. 챕터도 삭제됩니다.",
     couldNotRemoveEarlierAudio: "시작 전 오디오를 삭제할 수 없습니다",
     generateNotesFailed: "요약을 생성할 수 없습니다. 다시 시도해 보세요.",
+    notesSetupTitle: "요약을 생성하려면 Builder.io를 연결하세요",
+    notesSetupDescription:
+      "Clips는 Builder.io로 전사본에서 요약과 작업 항목을 작성합니다. 무료 크레딧이 포함되어 있습니다.",
+    notesBuilderFailed:
+      "Builder.io가 연결되어 있지만 요약을 반환하지 않았습니다. 다시 시도해 보세요.",
     attendee_one: "{{count}} 참석자",
     attendee_other: "{{count}} 참석자",
     joinCall: "통화에 참여",
@@ -1440,6 +1445,21 @@ const messages = {
     unresolve: "다시 열기",
     delete: "삭제",
     moreActions: "{{author}}님의 댓글에 대한 추가 작업",
+    addEmoji: "이모지 추가",
+    mention: "사람 멘션",
+    noMatchingMembers: "일치하는 조직 멤버가 없습니다.",
+    format: {
+      toolbar: "서식",
+      bold: "굵게",
+      italic: "기울임꼴",
+      strike: "취소선",
+      code: "코드",
+      link: "링크",
+      linkField: "링크 주소",
+      linkPlaceholder: "링크 붙여넣기",
+      applyLink: "링크 적용",
+      removeLink: "링크 제거",
+    },
   },
   shareMeeting: {
     pageTitle: "회의 노트 · Clips",

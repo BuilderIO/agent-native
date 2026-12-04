@@ -3,10 +3,82 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
-## 2026-11-30
+## 2026-12-02
 
 ### Fixed
 
+- Design home greets returning users with a new prompt
+
+## 2026-12-01
+
+### Added
+
+- Grids can use Auto columns with a minimum width, so they fit as many columns as there's room for
+
+### Improved
+
+- Large boards stay responsive: screens in view always load, off-screen and overview screens stop animating, and marquee selection and the layers panel no longer slow down as designs grow
+- Design holds less memory while editing large boards
+- Design releases more memory after you close the editor
+- Uses less memory when you duplicate screens and undo the copies.
+
+### Fixed
+
+- Frame corner radius, spacing, and edge resize handles are easier to grab on the canvas.
+- Alignment moves Auto Layout children to the intended edge in reversed and right-to-left layouts.
+- Alt-dragging a screen resize handle keeps the screen centered when it snaps
+- Arrow keys on a focused panel handle or collapsed layer no longer move the selected screen
+- Fixed arrow-key nudging in right-to-left layouts
+- Marquee selection skips layers outside the visible area of a screen
+- One Undo now restores every layer after resizing a multi-selection
+- Photos on the canvas no longer turn into blank blocks with initials after the image resize change.
+- Pressing an arrow key while dragging a screen no longer saves the unfinished position
+- Resizing several layers that include a thin divider no longer makes them jump to several times their size
+- Screen moves and resizes snap to the visible edges of content-fit screens
+- The font upload button in Typography is labeled Upload font and opens its storage prompt right next to it
+
+### Removed
+
+- Breakpoints are removed, and edits in any frame now apply at every width. Designs that already have breakpoints keep them.
+
+## 2026-11-30
+
+### Improved
+
+- Dense designs retain less memory while keeping recently opened screens ready
+- Design opens large HTML fragments with many top-level layers faster
+- Design uses less memory in long editing sessions on large boards.
+
+### Fixed
+
+- A new design now opens with its first frame fully in view between the side panels.
+- Align and distribute on the overview now line up rotated screens by their visible edges
+- Aligning, distributing or tidying layers picked from two screens no longer moves only some of them.
+- Arrow keys follow the visible direction of flex layouts when reordering layers.
+- Canvas selection stays on the latest layer when editor replies arrive late.
+- Design can fit very large canvas selections without running into browser limits
+- Cancelling a drag or clicking a resize handle no longer changes the height of a screen that fits its content.
+- Flipping a scaled layer keeps its scale, and flipping several layers flips each one from its own state
+- Image drops land at the pointer on rotated screens, image uploads respect newer URL edits, and Figma frames load on the first try.
+- Long pasted text creates a short layer name while keeping the full text in the design.
+- Keep loaded canvas previews visible while screen sources reload.
+- Keyboard nudge, align, distribute, tidy up and reorder no longer move locked layers.
+- Layer drags respect axis locks, alignment guides, and the grid bypass shortcut.
+- Layers preserves keyboard focus, stops drag scrolling when the pointer leaves the panel, keeps moved layers in place, and protects locked layers from deletion.
+- Links between screens now work in presentation mode, and Space activates the focused button instead of changing screens.
+- Marquee selection reaches nested groups, skips invisible layers, and keeps the original selection when Shift is released before the drag ends.
+- Paste to Replace keeps your current selection when you select something else while its image is still uploading
+- Pasting several screens now places, selects and undoes all of them together.
+- Previews avoid source-tracking errors on screens with very wide or deeply nested layer trees.
+- Reduced the memory Design holds after closing the canvas
+- Resize handles follow the pointer on layers that have a CSS scale
+- Resizing a layer centred with a percentage translate keeps the opposite corner still, alone or in a multi-selection
+- Rotating a screen past the half turn now shows and saves the angle you turned it to
+- Select all now leaves out locked and hidden layers and screens.
+- Shader previews continue working in deeply nested HTML documents
+- Shader previews preserve HTML structure around Unicode text
+- The model picker now opens right below its button when there's room, instead of far above the composer.
+- Tidy up no longer pushes rotated screens further on every press.
 - Clearing the text of a table cell keeps the cell instead of shifting the rest of its row
 - Coding handoffs no longer include the hidden board file.
 - Download HTML and ZIP now include the tweaks you saved on the canvas.
@@ -24,13 +96,31 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ## 2026-11-29
 
+### Added
+
+- Read computed CSS values for a layer in the primary screen or a mounted responsive preview through the Design browser tool.
+
 ### Improved
 
+- Duplicate layers faster in large Design documents without linked components
+- Editing text or styles without shifting later layers now uses less memory in large screens.
+- Grab either side of a selection corner to resize, or move farther outside to rotate. The radius knob sits diagonally inside the corner, clear of both resize edges.
+- Large multiline pastes into empty text layers finish faster and keep the caret on the final line
+- Large screens use less memory when building the layer list.
+- Open Design documents use less memory when preparing canvas previews.
+- Reduce memory used by layer selectors when opening nested HTML designs.
+- Reduce memory used by layers that share CSS classes on the same screen.
+- Select layers faster when many visual effects overlap
 - Design edits provide clearer recovery guidance when a batch conflicts
 - Disabled paste, auto layout, and view menu items now explain why they are unavailable when you hover them.
 
 ### Fixed
 
+- Keep shader previews rendering when one preview replaces another
+- Option-drag keeps the original layer in place when dropping onto a screen row
+- Release old HTML documents held by inline and class-based style tokens during server-side design editing.
+- The Layers panel preserves automatic names and active rename drafts, respects locks when grouping, and deletes multi-selections that contain layers with native effects
+- Undo restores the surviving variant group when you delete two screens in succession.
 - Adding or drawing several screens in quick succession keeps every screen listed and undoable.
 - Alignment respects the selected responsive breakpoint and edit scope.
 - Alt-dragging pixel fields changes them in fine steps, pressing Escape during a color drag saves the color shown on the canvas, and opacity saves without long decimals
@@ -69,20 +159,50 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ## 2026-11-28
 
+### Added
+
+- Inspect where a shared CSS variable is declared in an HTML screen, including its breakpoint overrides and exact source ranges.
+- Source edits can insert, read and move static HTML paragraphs by a persistent node ID.
+
 ### Improved
 
+- Dragging large screens avoids repeated layout stalls while the editor checks for animations.
+- Large boards use less memory as you move between screen previews.
+- Leaving the last open editor releases cached screen layer trees and parsed source.
+- Visiting and editing screens releases preview callbacks that the canvas can no longer reuse.
 - Dragging a layer inside a screen stays smooth on high-rate pointers
 - Faster recovery of queued saves on boards with thousands of screens.
 - Opening screens with deeply nested layers spends less time identifying editable elements.
 
 ### Fixed
 
+- Apply to source preserves edits made on disk while the local file preview or its write confirmation is open.
+- Avoid a pause when panning past densely layered screens.
+- Panning or zooming a large board keeps mounted previews from losing their source while the camera moves.
+- Canvas tools and zoom stay within reach on small screens and between open panels.
+- Canvas zoom no longer jumps back when a previous wheel gesture finishes updating the zoom control.
+- Coding handoffs preserve JSX and TSX source when a design has applied tokens.
+- Editing a layer after a source insertion now preserves the neighboring layer.
+- Figma file imports recover the saved screens when the final upload response is interrupted.
+- Horizontal distribution spaces selected layers evenly on the overview canvas.
+- Long editing sessions release the contents of discarded Redo steps when you make a new edit.
+- New text layers keep what you typed when the editor retries opening them.
+- Layers near the edge of a zoomed-out screen are easier to select.
+- Standalone HTML exports render authored React screens with their styles and interactions.
+- Switching windows cancels an unfinished board move, and losing pointer capture finishes a marquee selection.
+- Tab and Shift+Tab now select sibling layers after a canvas click.
+- The editor releases cached layer trees for closed screen copies that share markup with an open screen.
+- Undo and redo now preserve an independently edited caption when you move its layer between containers.
 - Design no longer drops an open design into an error page when an idle tab's first request times out.
 - Dragging an inspector control no longer floods the app with selection updates.
 - Keyboard focus stays inside the delete confirmation and returns to the project title when you cancel.
 - Rapid Undo and Redo save the final edit without queuing a separate file request for every keystroke.
 
 ## 2026-11-27
+
+### Added
+
+- Agents connected to Design through MCP can now find and use its tools for imports, exports, components, design states, versions, source edits, a connected localhost app's files, remix boards, templates and Builder app screens, and they ask you first before deleting a design, state or template, undoing a Figma import, starting a Builder branch, sending changes to or deploying a Builder app, publishing a preview, turning on shared live previews or uploading replay screenshots to public storage.
 
 ### Improved
 
@@ -97,6 +217,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Responsive layouts now come from the layout itself: grids can auto-fit their columns to a minimum width, and width-specific breakpoint editing is gone.
 - Arrange items in the right-click menu now explain why they are disabled.
 - The layers panel now lists the components in your design, and each one opens its
   component. Export preview now says why it cannot render instead of always
@@ -116,8 +237,13 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ## 2026-11-24
 
+### Improved
+
+- Large photos no longer make the canvas stutter while panning
+
 ### Fixed
 
+- Image and slide requests no longer fail by trying to call other apps; images go through Assets when it is connected.
 - Opening visual edit from an external agent now opens the design overview.
 - Long design titles stay clear of the sidebar controls, with the full title available on hover or keyboard focus.
 - Opening a localhost app in Design from an agent no longer fails with a view-move refusal.
@@ -2056,21 +2182,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - The Agent sidebar now links to the full Agent workspace so its context, resources, connections, automations, and access tabs remain reachable.
 - The export panel no longer stacks a duplicate Export block on every inspector update.
 - Screens no longer blink out and back in while zooming a multi-screen canvas.
-
-## 2026-08-01
-
-### Added
-
-- Review comments, replies, and mentions now send an email to the people involved
-
-## 2026-07-31
-
-### Improved
-
-- Clicking the Agent-Native logo now toggles the app sidebar.
-
-### Fixed
-
-- Design-system indexing keeps your chosen name when you upload a Figma file and shares new organization systems with teammates.
 
 For the full list of updates, see the [changelog folder](./changelog/).

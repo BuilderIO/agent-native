@@ -689,6 +689,11 @@ const messages = {
       "Se quitará de la transcripción y se volverán a generar el resumen, las tareas y la descripción del clip, aunque hayas escrito tú esa descripción. También se regenerará un título generado automáticamente; el que hayas elegido se conserva. También se eliminarán los capítulos.",
     couldNotRemoveEarlierAudio: "No se pudo quitar el audio anterior",
     generateNotesFailed: "No se pudo generar el resumen. Intentar otra vez.",
+    notesSetupTitle: "Conecta Builder.io para generar el resumen",
+    notesSetupDescription:
+      "Clips escribe el resumen y las tareas a partir de tu transcripción con Builder.io, que incluye créditos gratuitos.",
+    notesBuilderFailed:
+      "Builder.io está conectado, pero no devolvió ningún resumen. Inténtalo de nuevo.",
     attendee_one: "asistente {{count}}",
     attendee_other: "asistentes {{count}}",
     joinCall: "Unirse a la llamada",
@@ -1493,6 +1498,21 @@ const messages = {
     unresolve: "Reabrir",
     delete: "Eliminar",
     moreActions: "Más acciones para el comentario de {{author}}",
+    addEmoji: "Añadir emoji",
+    mention: "Mencionar a alguien",
+    noMatchingMembers: "No hay miembros de la organización coincidentes.",
+    format: {
+      toolbar: "Formato",
+      bold: "Negrita",
+      italic: "Cursiva",
+      strike: "Tachado",
+      code: "Código",
+      link: "Enlace",
+      linkField: "Dirección del enlace",
+      linkPlaceholder: "Pega un enlace",
+      applyLink: "Aplicar enlace",
+      removeLink: "Quitar enlace",
+    },
   },
   shareMeeting: {
     pageTitle: "Notas de reunión · Clips",

@@ -929,6 +929,30 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "header.page-full-width",
+    surface: "header",
+    label: "Turn a page's Full width layout on or off",
+    uiEntrypoints: [
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/components/editor/use-page-full-width.ts",
+    ],
+    durableEffect:
+      "The setting is stored on the page, so everyone who opens it sees the same layout. On, the page's text and tables use the page's whole width; off, its text keeps the reading width.",
+    uiImplementation:
+      "The page's ••• menu has a Full width switch that calls the set-document-full-width Action and redraws the open page at once.",
+    status: "action-backed",
+    actions: ["set-document-full-width"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/set-document-full-width.db.test.ts",
+      "app/components/editor/DocumentToolbar.full-width.ui.test.tsx",
+    ],
+  },
+  {
     id: "header.import-markdown-files",
     surface: "header",
     label: "Import Markdown files as pages and undo the import",
@@ -938,11 +962,11 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/ContentImportDialog.tsx",
     ],
     durableEffect:
-      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash.",
+      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash. Each page records the file name and aliases it answers to in [[wiki links]], and greyed links elsewhere in the space connect to it when it arrives; set-page-names records those names on a page already in Content.",
     uiImplementation:
       "The page menu and a dropped .md file open one dialog that previews with dryRun, applies, and offers Undo through the import actions.",
     status: "action-backed",
-    actions: ["import-content", "undo-content-import"],
+    actions: ["import-content", "undo-content-import", "set-page-names"],
     exception: null,
     reliabilityRisk: "none",
     spinePriority: "P1",
@@ -1198,6 +1222,74 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "database.form-inline",
+    surface: "database",
+    label:
+      "Put a collection's form on any page, where the page's readers answer it in place",
+    uiEntrypoints: [
+      "app/components/editor/form-inline/ContentFormBlock.tsx",
+      "app/components/editor/form-inline/content-form-paste.ts",
+      "app/components/form-link/FormLinkPage.tsx",
+    ],
+    durableEffect:
+      "The page's body holds a ContentForm block with only the form link's token; answers go through the form's own submission action and rules, and the page shows the form and nothing else of its collection.",
+    uiImplementation:
+      "Pasting a form's link from this app on its own line in a page turns it into the form; pasting it on a form's page leaves it a link. The block reads and answers the form with get-content-form and submit-content-form, the pair the form's link page uses, so it has the same answer fields, drafts, Submit, thank-you, What you sent and refusals, and stays answerable while the page is edited. For someone who can edit the collection, get-content-form-location names the collection, Form view and page behind the link, and the block offers Edit form and Share form. A replaced link shows page editors why and takes the new link in the block's settings; a removed form shows a plain notice. Agents put a form on a page by writing <ContentForm link=\"<form link>\" /> with edit-document.",
+    status: "action-backed",
+    actions: [
+      "get-content-form",
+      "submit-content-form",
+      "get-content-form-location",
+      "edit-document",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-inline.db.test.ts",
+      "app/components/editor/form-inline/ContentFormBlock.test.tsx",
+      "app/components/editor/form-inline/content-form-paste.test.ts",
+      "shared/content-form-block.spec.ts",
+      "app/components/form-link/FormLinkPage.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-provenance",
+    surface: "database",
+    label:
+      "See which form a record came through and how its sender was known, and filter a view to one form",
+    uiEntrypoints: [
+      "app/components/editor/DocumentProperties.tsx",
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/database/filter-kit.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.tsx",
+    ],
+    durableEffect:
+      "A built-in Form column (type form_response) reads each record's content_form_submissions row: the Form view it came through, that view's name, and its sender, the signed-in email or anonymous. A saved view filter on that column keeps one form's answers.",
+    uiImplementation:
+      "Making a form's page adds the Form column once. The table and the record's properties show the form's name and sender, anonymous for an anonymous answer; the filter menu offers the collection's forms. See answers in the Share form panel calls show-content-form-answers, which reuses or adds a table view filtered to that form, and opens it. Agents add the column with configure-document-property (type form_response) and filter a view with update-content-database-view, or call show-content-form-answers.",
+    status: "action-backed",
+    actions: [
+      "show-content-form-answers",
+      "configure-document-property",
+      "update-content-database-view",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-inline.db.test.ts",
+      "app/components/editor/DocumentProperties.scalar.ui.test.tsx",
+      "app/components/editor/database/filter-kit.test.ts",
+      "shared/database-query.test.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.test.tsx",
+    ],
+  },
+  {
     id: "database.form-link-media",
     surface: "database",
     label:
@@ -1365,6 +1457,37 @@ export const parityMatrix: ParityRow[] = [
     coverageRefs: [
       "server/lib/column-fill.db.test.ts",
       "app/components/editor/database/column-fill.ui.test.tsx",
+    ],
+  },
+  {
+    id: "database.rules",
+    surface: "database",
+    label:
+      "Add, change, turn off, and delete collection rules that set a column when a row is added or a column changes, and read their runs",
+    uiEntrypoints: [
+      "app/components/editor/database/ContentRulesDialog.tsx",
+      "app/components/editor/DocumentToolbar.tsx",
+    ],
+    durableEffect:
+      "content_rules stores each rule's trigger, condition, and the column it sets. A write that adds a row or changes a watched column records a content_rule_runs row in the same transaction; a worker runs it right after commit, and the recurring sweep retries it on the webhook schedule. The rule's change is a keyed row update made as the rule's owner, so a retry after a crash finds the receipt and changes nothing, and a rule's own change records no runs.",
+    uiImplementation:
+      "The collection page's menu opens Rules, behind the Rules Lab. Its Rules tab adds, edits, turns off, and deletes rules with the app's own selects, and its Runs tab lists each run with its row, who started it, and done, skipped, waiting, or failed; all of it goes through the same Actions the agent calls.",
+    status: "action-backed",
+    actions: [
+      "create-content-rule",
+      "delete-content-rule",
+      "list-content-rule-runs",
+      "list-content-rules",
+      "update-content-rule",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "server/lib/content-rules.db.test.ts",
+      "app/components/editor/database/ContentRulesDialog.ui.test.tsx",
     ],
   },
   {
@@ -1916,15 +2039,16 @@ export const parityMatrix: ParityRow[] = [
   {
     id: "versions.history-and-restore",
     surface: "versions",
-    label: "Open version history and restore a previous document version",
+    label:
+      "Open version history, name versions, compare one with the current page, and restore a previous document version",
     uiEntrypoints: [
       "app/components/editor/VersionHistoryPanel.tsx",
       "app/hooks/use-document-versions.ts",
     ],
     durableEffect:
-      "Document versions are listed and selected versions can restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
+      "Document versions are listed with named ones first, can be named or unnamed, compare with the current page, and restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
     uiImplementation:
-      "Version panel reads and restores through document version actions.",
+      "Version panel reads, names, compares, and restores through document version actions.",
     status: "action-backed",
     actions: [
       "list-document-versions",
@@ -1932,6 +2056,8 @@ export const parityMatrix: ParityRow[] = [
       "list-document-history-checkpoints",
       "get-document-history-checkpoint",
       "get-document-history-change",
+      "name-document-version",
+      "compare-document-versions",
       "restore-document-version",
       "undo-document-change",
     ],

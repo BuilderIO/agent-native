@@ -20,7 +20,6 @@ import {
   findCodeLayerSiblingOrder,
   preferredCodeLayerSelector,
 } from "@/pages/design-editor/code-layer-state";
-import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import { applyScopedVisualStyleEdit } from "@/pages/design-editor/pending-edits";
 import type { DesignFile } from "@/pages/design-editor/types";
 
@@ -47,7 +46,6 @@ export type ZOrderRefusal =
   | "runtime-only"
   | "repeat-anchor"
   | "linked-component"
-  | "responsive-scope"
   | "patch"
   | "publication";
 
@@ -60,8 +58,6 @@ interface CodeLayerOwner {
 
 export interface ChangeSelectedZIndexArgs {
   applyLinkedComponentEdit?: ApplyLinkedComponentEdit;
-  activeBreakpointUpperBoundPx?: number | null;
-  activeBreakpointWidthStateRef?: RefObject<number | undefined>;
   activeFile: DesignFile | undefined;
   applyLocalContentUpdate: (
     nextContent: string,
@@ -102,7 +98,6 @@ export interface ChangeSelectedZIndexArgs {
         ) => ApplyLocalContentUpdateResult | { status: "deferred" };
       }
     | undefined;
-  responsiveEditScopeRef?: RefObject<ResponsiveEditScope>;
   unfocusedScreen?: boolean;
   selectedElement: ElementInfo | null;
   selectedLayerIdsState: string[];
@@ -445,8 +440,6 @@ function applyStyleWrites(
   projection: CodeLayerProjection,
   writes: StyleWrite[],
   source: CodeLayerSource,
-  upperBoundPx: number | null,
-  lowerBoundPx: number | null,
 ): { content: string; projection: CodeLayerProjection } | null {
   let nextContent = content;
   let nextProjection = projection;
@@ -459,8 +452,6 @@ function applyStyleWrites(
       property: write.property,
       value: write.value,
       source,
-      upperBoundPx,
-      lowerBoundPx,
     });
     if (patch.result.status !== "applied") return null;
     nextContent = patch.content;
@@ -566,8 +557,6 @@ export function runChangeSelectedZIndex(
     }
   }
   const {
-    activeBreakpointUpperBoundPx = null,
-    activeBreakpointWidthStateRef,
     activeFile,
     applyLinkedComponentEdit,
     applyLocalContentUpdate,
@@ -577,7 +566,6 @@ export function runChangeSelectedZIndex(
     getFreshActiveContent,
     renderedElementInfoByLayerKeyRef,
     reportRefusal,
-    responsiveEditScopeRef,
     selectedElement,
     selectedLayerIdsState,
     setSelectedElement,
@@ -598,12 +586,6 @@ export function runChangeSelectedZIndex(
   const initialProjection = buildCodeLayerProjection(baseContent, { source });
   const byId = new Map(initialProjection.nodes.map((node) => [node.id, node]));
   const owners = codeLayerOwnerByNodeIdRef.current;
-  const lowerBoundPx =
-    responsiveEditScopeRef?.current === "only"
-      ? (activeBreakpointWidthStateRef?.current ?? null)
-      : null;
-  const hasResponsiveBounds =
-    activeBreakpointUpperBoundPx !== null || lowerBoundPx !== null;
   const targets: TargetPlan[] = [];
 
   for (const selectedId of selectedLayerIdsState) {
@@ -640,7 +622,6 @@ export function runChangeSelectedZIndex(
       (level) => level > currentPaintLevel,
     );
     const reorder =
-      !hasResponsiveBounds &&
       hasReorderableSibling &&
       !hasExplicitZIndex(info, node) &&
       !hasHigherPaintSibling &&
@@ -732,7 +713,6 @@ export function runChangeSelectedZIndex(
   }
 
   if (linkedRoots.size > 0 && styles.length > 0) {
-    if (hasResponsiveBounds) return refuse("responsive-scope");
     if (targets.length > 1 || intents.length > 0 || styles.length > 2) {
       return refuse("linked-component");
     }
@@ -836,8 +816,6 @@ export function runChangeSelectedZIndex(
       nextProjection,
       styles,
       source,
-      activeBreakpointUpperBoundPx,
-      lowerBoundPx,
     );
     if (!patchedStyles) return refuse("patch");
     nextContent = patchedStyles.content;

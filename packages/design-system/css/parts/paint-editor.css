@@ -15,15 +15,18 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) repeat(
         2,
-        var(--inspector-action-width, var(--size-4))
+        var(--inspector-action-width, var(--control-height-3))
       );
+    column-gap: var(--space-1);
     align-items: center;
     justify-items: center;
   }
   .paint-editor-trigger {
     justify-self: stretch;
     min-inline-size: 0;
-    margin-inline-end: var(--inspector-gap, var(--space-2));
+    margin-inline-end: calc(
+      var(--inspector-gap, var(--space-2)) - var(--space-1)
+    );
   }
   .paint-editor-chip {
     flex: none;

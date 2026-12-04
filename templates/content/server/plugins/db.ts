@@ -2050,6 +2050,91 @@ export const runContentMigrations = runMigrations(
       CREATE INDEX IF NOT EXISTS content_page_name_key_idx
         ON content_page_names (name_key)`,
     },
+    {
+      version: 152,
+      name: "content-document-full-width",
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS full_width INTEGER NOT NULL DEFAULT 0`,
+    },
+    {
+      version: 153,
+      name: "content-document-version-names",
+      sql: `ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS name TEXT;
+      ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS named_by TEXT;
+      ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS named_at TEXT;
+      CREATE UNIQUE INDEX IF NOT EXISTS document_versions_owner_document_name_unique
+        ON document_versions (owner_email, document_id, lower(name))
+        WHERE name IS NOT NULL`,
+    },
+    {
+      version: 154,
+      name: "content-rules",
+      sql: `CREATE TABLE IF NOT EXISTS content_rules (
+        id TEXT PRIMARY KEY,
+        owner_email TEXT NOT NULL,
+        org_id TEXT,
+        database_id TEXT NOT NULL,
+        database_document_id TEXT NOT NULL,
+        enabled BOOLEAN NOT NULL DEFAULT TRUE,
+        version INTEGER NOT NULL DEFAULT 1,
+        trigger_json TEXT NOT NULL,
+        condition_json TEXT,
+        action_json TEXT NOT NULL,
+        paused_reason TEXT,
+        created_by TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),
+        updated_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+      );
+      CREATE INDEX IF NOT EXISTS content_rules_database_idx
+        ON content_rules (database_id, created_at);
+      CREATE TABLE IF NOT EXISTS content_rule_runs (
+        id TEXT PRIMARY KEY,
+        rule_id TEXT NOT NULL,
+        rule_version INTEGER NOT NULL,
+        database_id TEXT NOT NULL,
+        document_id TEXT NOT NULL,
+        event_type TEXT NOT NULL,
+        actor_email TEXT,
+        actor_kind TEXT NOT NULL,
+        timezone TEXT,
+        status TEXT NOT NULL DEFAULT 'pending',
+        reason TEXT,
+        last_error TEXT,
+        repeat BOOLEAN NOT NULL DEFAULT FALSE,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        next_attempt_at TEXT NOT NULL,
+        -- guard:allow-plaintext-secret-column — the claim a worker holds on one rule run, random per claim and cleared when the run settles; it grants no access
+        lease_token TEXT,
+        lease_expires_at TEXT,
+        created_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),
+        updated_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),
+        settled_at TEXT
+      );
+      CREATE INDEX IF NOT EXISTS content_rule_runs_due_idx
+        ON content_rule_runs (status, next_attempt_at);
+      CREATE INDEX IF NOT EXISTS content_rule_runs_rule_idx
+        ON content_rule_runs (rule_id, created_at);
+      CREATE INDEX IF NOT EXISTS content_rule_runs_database_idx
+        ON content_rule_runs (database_id, created_at);
+      CREATE INDEX IF NOT EXISTS content_rule_runs_settled_idx
+        ON content_rule_runs (status, updated_at)`,
+    },
+    {
+      version: 155,
+      name: "content-rule-fills",
+      sql: `ALTER TABLE content_column_fills ADD COLUMN IF NOT EXISTS rule_id TEXT;
+      ALTER TABLE content_column_fills ADD COLUMN IF NOT EXISTS rule_run_id TEXT;
+      ALTER TABLE content_rule_runs ADD COLUMN IF NOT EXISTS result_json TEXT;
+      CREATE UNIQUE INDEX IF NOT EXISTS content_column_fills_hand_active_idx
+        ON content_column_fills (database_id, property_id)
+        WHERE status IN ('running', 'stopping') AND rule_run_id IS NULL;
+      DROP INDEX IF EXISTS content_column_fills_active_idx;
+      CREATE UNIQUE INDEX IF NOT EXISTS content_column_fills_rule_run_idx
+        ON content_column_fills (rule_run_id)
+        WHERE rule_run_id IS NOT NULL;
+      CREATE INDEX IF NOT EXISTS content_column_fills_rule_idx
+        ON content_column_fills (rule_id, created_at)
+        WHERE rule_id IS NOT NULL`,
+    },
   ],
   { table: "content_migrations" },
 );

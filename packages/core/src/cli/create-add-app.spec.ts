@@ -4,7 +4,15 @@ import os from "os";
 import path from "path";
 
 import { createJiti } from "jiti";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 const clack = vi.hoisted(() => ({
   cancel: vi.fn(),
@@ -19,6 +27,8 @@ vi.mock("@clack/prompts", () => clack);
 
 import { addAppToWorkspace } from "./create.js";
 import { coreTemplates } from "./templates-meta.js";
+
+const COLD_SETUP_TIMEOUT_MS = 120_000;
 
 let originalCwd: string;
 let workspaceRoot: string;
@@ -87,6 +97,36 @@ describe("workspace add-app selection feedback", () => {
 });
 
 describe("workspace chat starter", () => {
+  const coreDir = path.resolve(import.meta.dirname, "..");
+  const require = createRequire(import.meta.url);
+  const jiti = createJiti(import.meta.url, {
+    alias: {
+      "@agent-native/core/action": path.join(coreDir, "action.ts"),
+      "@agent-native/core/application-state": path.join(
+        coreDir,
+        "application-state/index.ts",
+      ),
+      "@agent-native/core/command-navigation": path.join(
+        coreDir,
+        "command-navigation/index.ts",
+      ),
+      zod: require.resolve("zod"),
+    },
+  });
+  let store: typeof import("../application-state/store.js");
+  let requestContext: typeof import("../server/request-context.js");
+
+  beforeAll(async () => {
+    store = await jiti.import(path.join(coreDir, "application-state/store.ts"));
+    requestContext = await jiti.import(
+      path.join(coreDir, "server/request-context.ts"),
+    );
+    await jiti.import(path.join(coreDir, "application-state/index.ts"));
+    await jiti.import(path.join(coreDir, "command-navigation/index.ts"));
+    await jiti.import(path.join(coreDir, "action.ts"));
+    await store.appStateGet("cold-setup@example.test", "navigation:warm");
+  }, COLD_SETUP_TIMEOUT_MS);
+
   it("scaffolds its capability manifest and runs tab-scoped screen and navigation actions", async () => {
     vi.stubEnv("AGENT_NATIVE_CREATE_USE_LOCAL_CORE", "0");
     clack.cancel.mockImplementationOnce((message: string) => {
@@ -95,22 +135,6 @@ describe("workspace chat starter", () => {
     await addAppToWorkspace("team-inbox", { template: "chat" });
 
     const appDir = path.join(workspaceRoot, "apps", "team-inbox");
-    const coreDir = path.resolve(import.meta.dirname, "..");
-    const require = createRequire(import.meta.url);
-    const jiti = createJiti(import.meta.url, {
-      alias: {
-        "@agent-native/core/action": path.join(coreDir, "action.ts"),
-        "@agent-native/core/application-state": path.join(
-          coreDir,
-          "application-state/index.ts",
-        ),
-        "@agent-native/core/command-navigation": path.join(
-          coreDir,
-          "command-navigation/index.ts",
-        ),
-        zod: require.resolve("zod"),
-      },
-    });
     const manifest = await jiti.import(path.join(appDir, "app.manifest.ts"), {
       default: true,
     });
@@ -135,12 +159,8 @@ describe("workspace chat starter", () => {
       "Skip production build and extra test suites",
     );
 
-    const { appStateGet, appStatePut } = await jiti.import<
-      typeof import("../application-state/store.js")
-    >(path.join(coreDir, "application-state/store.ts"));
-    const { runWithRequestContext } = await jiti.import<
-      typeof import("../server/request-context.js")
-    >(path.join(coreDir, "server/request-context.ts"));
+    const { appStateGet, appStatePut } = store;
+    const { runWithRequestContext } = requestContext;
     const view = await jiti.import<{
       run: (args: Record<string, never>) => Promise<unknown>;
     }>(path.join(appDir, "actions/view-screen.ts"), { default: true });

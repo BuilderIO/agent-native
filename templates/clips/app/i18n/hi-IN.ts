@@ -647,6 +647,11 @@ const messages = {
       "इससे यह ट्रांसक्रिप्ट से हट जाएगा और सारांश, एक्शन आइटम और क्लिप का विवरण फिर से बनेंगे, भले ही वह विवरण आपने खुद लिखा हो। जनरेट किया गया शीर्षक भी फिर से बनेगा; आपका चुना हुआ शीर्षक बना रहेगा। सभी अध्याय भी हटा दिए जाएँगे।",
     couldNotRemoveEarlierAudio: "पहले का ऑडियो नहीं हटाया जा सका",
     generateNotesFailed: "सारांश जनरेट नहीं किया जा सका. पुनः प्रयास करें।",
+    notesSetupTitle: "सारांश जनरेट करने के लिए Builder.io कनेक्ट करें",
+    notesSetupDescription:
+      "Clips आपके ट्रांसक्रिप्ट से सारांश और कार्य आइटम Builder.io के साथ लिखता है, जिसमें मुफ़्त क्रेडिट शामिल हैं।",
+    notesBuilderFailed:
+      "Builder.io कनेक्ट है, लेकिन उसने कोई सारांश नहीं लौटाया। पुनः प्रयास करें।",
     attendee_one: "{{count}} सहभागी",
     attendee_other: "{{count}} उपस्थितगण",
     joinCall: "कॉल में शामिल हों",
@@ -1422,6 +1427,21 @@ const messages = {
     unresolve: "फिर से खोलें",
     delete: "हटाएँ",
     moreActions: "{{author}} की टिप्पणी के लिए और कार्रवाइयाँ",
+    addEmoji: "इमोजी जोड़ें",
+    mention: "किसी को मेंशन करें",
+    noMatchingMembers: "कोई मेल खाता संगठन सदस्य नहीं मिला।",
+    format: {
+      toolbar: "फ़ॉर्मैटिंग",
+      bold: "बोल्ड",
+      italic: "इटैलिक",
+      strike: "स्ट्राइकथ्रू",
+      code: "कोड",
+      link: "लिंक",
+      linkField: "लिंक का पता",
+      linkPlaceholder: "लिंक पेस्ट करें",
+      applyLink: "लिंक लागू करें",
+      removeLink: "लिंक हटाएँ",
+    },
   },
   shareMeeting: {
     pageTitle: "मीटिंग नोट्स · Clips",

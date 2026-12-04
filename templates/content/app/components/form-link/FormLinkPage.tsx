@@ -17,7 +17,6 @@ import {
   type ContentFormReceipt,
 } from "@shared/content-forms";
 import { formPageFillBlocks } from "@shared/form-canvas";
-import { withContentFormMediaLinks } from "@shared/form-link-canvas";
 import {
   IconCheck,
   IconLink,
@@ -25,9 +24,11 @@ import {
   IconUsersGroup,
 } from "@tabler/icons-react";
 import {
+  createContext,
   lazy,
   Suspense,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -41,6 +42,10 @@ import {
   FormCanvasContext,
   type FormCanvasFillValue,
 } from "@/components/editor/form-canvas/form-canvas-context";
+import {
+  formMediaLinks,
+  FormMediaLinksContext,
+} from "@/components/editor/form-canvas/form-media-links";
 import {
   createLatestWinsQueue,
   type LatestWinsQueue,
@@ -76,7 +81,12 @@ const VisualEditor = lazy(async () => {
 
 const SERVER_DRAFT_DELAY_MS = 800;
 
-const UNSETTLED_REFUSALS: ReadonlySet<string> = new Set([
+const MEDIA_LINK_REFRESH_LEAD_MS = 5 * 60_000;
+const MEDIA_LINK_REFRESH_MIN_MS = 60_000;
+const MEDIA_LINK_RETRY_FIRST_MS = 15_000;
+const MEDIA_LINK_RETRY_MAX_MS = 5 * 60_000;
+
+const FORM_REFUSALS: ReadonlySet<string> = new Set([
   "form_not_found",
   "form_unavailable",
   "sign_in_required",
@@ -113,7 +123,40 @@ function formatDate(iso: string, locale: string | undefined) {
   return new Date(iso).toLocaleDateString(locale, { dateStyle: "medium" });
 }
 
-function FormLinkFrame({ children }: { children: ReactNode }) {
+export type FormLinkLayout = "page" | "inline";
+
+const FormLinkLayoutContext = createContext<FormLinkLayout>("page");
+const FormLinkEditSpaceContext = createContext(false);
+
+export function FormLinkInline({ children }: { children: ReactNode }) {
+  return (
+    <FormLinkLayoutContext.Provider value="inline">
+      {children}
+    </FormLinkLayoutContext.Provider>
+  );
+}
+
+export const FORM_LINK_INLINE_FRAME =
+  "not-prose my-2 rounded-lg border border-border bg-card px-4 py-4 text-card-foreground sm:px-5 sm:py-5";
+
+function FormLinkFrame({
+  children,
+  label,
+}: {
+  children: ReactNode;
+  label?: string | undefined;
+}) {
+  if (useContext(FormLinkLayoutContext) === "inline") {
+    return (
+      <section
+        aria-label={label}
+        data-content-form-inline=""
+        className={FORM_LINK_INLINE_FRAME}
+      >
+        {children}
+      </section>
+    );
+  }
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
@@ -124,12 +167,13 @@ function FormLinkFrame({ children }: { children: ReactNode }) {
 }
 
 function FormLinkSkeleton() {
+  const inline = useContext(FormLinkLayoutContext) === "inline";
   return (
     <FormLinkFrame>
-      <div className="grid gap-6" aria-busy="true">
-        <Skeleton className="h-9 w-2/3" />
+      <div className={inline ? "grid gap-4" : "grid gap-6"} aria-busy="true">
+        <Skeleton className={inline ? "h-6 w-1/2" : "h-9 w-2/3"} />
         <Skeleton className="h-4 w-full" />
-        {[0, 1, 2].map((index) => (
+        {(inline ? [0, 1] : [0, 1, 2]).map((index) => (
           <div key={index} className="grid gap-2">
             <Skeleton className="h-5 w-1/3" />
             <Skeleton className="h-9 w-full" />
@@ -141,7 +185,7 @@ function FormLinkSkeleton() {
   );
 }
 
-function FormLinkNotice({
+export function FormLinkNotice({
   icon,
   message,
   detail,
@@ -152,6 +196,26 @@ function FormLinkNotice({
   detail?: string | undefined;
   action?: ReactNode;
 }) {
+  if (useContext(FormLinkLayoutContext) === "inline") {
+    return (
+      <div
+        role="status"
+        data-content-form-inline=""
+        className="not-prose my-2 flex items-start gap-3 rounded-lg border border-border bg-muted/30 px-4 py-3 text-foreground"
+      >
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
+          {icon}
+        </div>
+        <div className="grid min-w-0 flex-1 gap-1.5">
+          <p className="text-sm font-medium">{message}</p>
+          {detail ? (
+            <p className="text-xs text-muted-foreground">{detail}</p>
+          ) : null}
+          {action ? <div className="pt-0.5">{action}</div> : null}
+        </div>
+      </div>
+    );
+  }
   return (
     <main className="min-h-screen bg-background text-foreground">
       <section className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
@@ -170,9 +234,11 @@ function FormLinkNotice({
 
 function SignInButton({ token }: { token: string }) {
   const t = useT();
+  const inline = useContext(FormLinkLayoutContext) === "inline";
   return (
     <Button
       type="button"
+      {...(inline ? { size: "sm" as const } : {})}
       onClick={() => {
         markFormLinkSignIn(formLinkTabStorage(), token);
         window.location.assign(formLinkSignInHref());
@@ -183,8 +249,65 @@ function SignInButton({ token }: { token: string }) {
   );
 }
 
+export type FormLinkUnreadable = "form_not_found" | "form_unavailable";
+
+export interface FormLinkHost {
+  documentId: string;
+  formPage: ReactNode;
+}
+
 export function FormLinkPage({ token }: { token: string }) {
+  return <FormLinkView token={token} />;
+}
+
+export function FormLinkView({
+  token,
+  layout = "page",
+  unreadable,
+  controls,
+  reserveEditSpace = false,
+  host,
+  laterCopy,
+}: {
+  token: string;
+  layout?: FormLinkLayout | undefined;
+  unreadable?: ((code: FormLinkUnreadable) => ReactNode) | undefined;
+  controls?: ReactNode;
+  reserveEditSpace?: boolean | undefined;
+  host?: FormLinkHost | undefined;
+  laterCopy?: ReactNode;
+}) {
+  return (
+    <FormLinkLayoutContext.Provider value={layout}>
+      <FormLinkEditSpaceContext.Provider value={reserveEditSpace}>
+        <FormLinkRead
+          key={token}
+          token={token}
+          unreadable={unreadable}
+          controls={controls}
+          host={host}
+          laterCopy={laterCopy}
+        />
+      </FormLinkEditSpaceContext.Provider>
+    </FormLinkLayoutContext.Provider>
+  );
+}
+
+function FormLinkRead({
+  token,
+  unreadable,
+  controls,
+  host,
+  laterCopy,
+}: {
+  token: string;
+  unreadable: ((code: FormLinkUnreadable) => ReactNode) | undefined;
+  controls: ReactNode;
+  host: FormLinkHost | undefined;
+  laterCopy: ReactNode;
+}) {
   const t = useT();
+  const layout = useContext(FormLinkLayoutContext);
   const { session, status, retry } = useSession();
   const known = status === "authenticated" || status === "unauthenticated";
   const signedInEmail =
@@ -195,6 +318,7 @@ export function FormLinkPage({ token }: { token: string }) {
     {
       link: token,
       answeringAs: signedInEmail ?? CONTENT_FORM_ANSWERING_ANONYMOUSLY,
+      ...(host ? { hostDocumentId: host.documentId } : {}),
     },
     {
       enabled: known,
@@ -206,8 +330,37 @@ export function FormLinkPage({ token }: { token: string }) {
   );
   const title = read.data?.title;
   useEffect(() => {
-    if (title) document.title = title;
-  }, [title]);
+    if (title && layout === "page") document.title = title;
+  }, [layout, title]);
+  const mediaExpiresAt = read.data?.media?.expiresAt;
+  const refetchRead = read.refetch;
+  useEffect(() => {
+    if (!mediaExpiresAt) return;
+    const expiresAt = Date.parse(mediaExpiresAt);
+    if (!Number.isFinite(expiresAt)) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const refresh = async (retryMs: number) => {
+      const result = await refetchRead();
+      if (cancelled || !result.isError) return;
+      if (FORM_REFUSALS.has(errorCodeOf(result.error) ?? "")) return;
+      timer = setTimeout(
+        () => void refresh(Math.min(retryMs * 2, MEDIA_LINK_RETRY_MAX_MS)),
+        retryMs,
+      );
+    };
+    timer = setTimeout(
+      () => void refresh(MEDIA_LINK_RETRY_FIRST_MS),
+      Math.max(
+        expiresAt - Date.now() - MEDIA_LINK_REFRESH_LEAD_MS,
+        MEDIA_LINK_REFRESH_MIN_MS,
+      ),
+    );
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [mediaExpiresAt, refetchRead]);
 
   const [senderChange, setSenderChange] = useState<SenderChange | null>(null);
   const [refreshingSender, setRefreshingSender] = useState(false);
@@ -232,6 +385,10 @@ export function FormLinkPage({ token }: { token: string }) {
   }, [read, senderRefreshes]);
   const readMoved =
     read.isError && errorCodeOf(read.error) === "sender_changed";
+  const shown =
+    read.isError && FORM_REFUSALS.has(errorCodeOf(read.error) ?? "")
+      ? undefined
+      : read.data;
   const hadForm = read.data !== undefined;
   const [movedFor, setMovedFor] = useState<string | null>(null);
   useEffect(() => {
@@ -242,9 +399,9 @@ export function FormLinkPage({ token }: { token: string }) {
 
   if (status === "unavailable") {
     return (
-      <main className="flex min-h-screen bg-background">
+      <QueryErrorFrame>
         <QueryErrorState onRetry={retry} retrying={false} />
-      </main>
+      </QueryErrorFrame>
     );
   }
   if (
@@ -254,8 +411,14 @@ export function FormLinkPage({ token }: { token: string }) {
   ) {
     return <FormLinkSkeleton />;
   }
-  if (read.isError) {
+  if (read.isError && shown === undefined) {
     const code = errorCodeOf(read.error);
+    if (
+      unreadable &&
+      (code === "form_not_found" || code === "form_unavailable")
+    ) {
+      return unreadable(code);
+    }
     if (code === "form_not_found") {
       return (
         <FormLinkNotice
@@ -295,20 +458,24 @@ export function FormLinkPage({ token }: { token: string }) {
       );
     }
     return (
-      <main className="flex min-h-screen bg-background">
+      <QueryErrorFrame>
         <QueryErrorState
           onRetry={() => (readMoved ? senderMoved(null) : void read.refetch())}
           retrying={read.isFetching || refreshingSender}
         />
-      </main>
+      </QueryErrorFrame>
     );
   }
+  if (shown === undefined) return <FormLinkSkeleton />;
+  if (host && shown.hostIsFormPage) return host.formPage;
+  if (laterCopy) return laterCopy;
   return (
     <FormLinkAnswering
       key={owner}
+      controls={controls}
       token={token}
       owner={owner}
-      read={read.data}
+      read={shown}
       signedInEmail={signedInEmail}
       reload={() => void read.refetch()}
       senderChange={senderChange}
@@ -316,6 +483,20 @@ export function FormLinkPage({ token }: { token: string }) {
       onSend={() => setSenderChange(null)}
     />
   );
+}
+
+function QueryErrorFrame({ children }: { children: ReactNode }) {
+  if (useContext(FormLinkLayoutContext) === "inline") {
+    return (
+      <div
+        data-content-form-inline=""
+        className="not-prose my-2 flex rounded-lg border border-border"
+      >
+        {children}
+      </div>
+    );
+  }
+  return <main className="flex min-h-screen bg-background">{children}</main>;
 }
 
 type Failure =
@@ -336,7 +517,7 @@ function ReceiptAnswers({ receipt }: { receipt: ContentFormReceipt }) {
   const t = useT();
   return (
     <section className="grid w-full gap-2 text-start">
-      <h2 className="text-sm font-medium text-foreground">
+      <h2 className="content-form-inline-label text-sm font-medium text-foreground">
         {t("formShare.whatYouSent")}
       </h2>
       <dl className="grid gap-3 rounded-lg border border-border p-4">
@@ -409,6 +590,7 @@ interface DraftSaveRequest {
 
 function FormLinkAnswering({
   token,
+  controls,
   owner,
   read,
   signedInEmail,
@@ -418,6 +600,7 @@ function FormLinkAnswering({
   onSend,
 }: {
   token: string;
+  controls: ReactNode;
   owner: string;
   read: ContentFormRead;
   signedInEmail: string | null;
@@ -571,16 +754,13 @@ function FormLinkAnswering({
         : null),
     [read.canvas, read.questions],
   );
-  const canvas = useMemo(
-    () =>
-      page === null
-        ? null
-        : withContentFormMediaLinks(page, read.media?.links ?? []),
-    [page, read.media],
+  const mediaLinks = useMemo(
+    () => formMediaLinks(read.media?.links ?? []),
+    [read.media],
   );
   const placed = useMemo(
-    () => (canvas === null ? null : formPageFillBlocks(canvas)),
-    [canvas],
+    () => (page === null ? null : formPageFillBlocks(page)),
+    [page],
   );
   const questions = useMemo(
     () =>
@@ -631,6 +811,10 @@ function FormLinkAnswering({
       saveTimer.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (receipt) thanksRef.current?.focus();
+  }, [receipt]);
 
   const keep = useCallback(
     (
@@ -756,7 +940,6 @@ function FormLinkAnswering({
         setReceipt(result.receipt);
         reload();
         if (serverDrafts) void serverDraft.refetch();
-        requestAnimationFrame(() => thanksRef.current?.focus());
         return;
       }
       settle(key);
@@ -782,7 +965,7 @@ function FormLinkAnswering({
       const outcomeUnknown =
         typeof failed.status !== "number" ||
         failed.status >= 500 ||
-        (carried && UNSETTLED_REFUSALS.has(code ?? ""));
+        (carried && FORM_REFUSALS.has(code ?? ""));
       if (!outcomeUnknown) settle(key);
       if (code === "sender_changed") {
         onSenderChanged(
@@ -843,7 +1026,18 @@ function FormLinkAnswering({
     setGeneration((current) => current + 1);
   }
 
-  const title = (
+  const inline = useContext(FormLinkLayoutContext) === "inline";
+  const editSpace = useContext(FormLinkEditSpaceContext);
+  const title = inline ? (
+    <div
+      className={`flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:flex-nowrap${editSpace ? " pe-9" : ""}`}
+    >
+      <h2 className="content-form-inline-title min-w-0 break-words font-semibold tracking-tight text-foreground">
+        {read.title}
+      </h2>
+      {controls}
+    </div>
+  ) : (
     <h1 className="break-words text-3xl font-semibold tracking-tight text-foreground">
       {read.title}
     </h1>
@@ -852,19 +1046,22 @@ function FormLinkAnswering({
   if (receipt) {
     const thanks =
       receipt.thankYouMessage.trim() || t("formShare.defaultThanks");
+    const ThanksHeading = inline ? "h2" : "h1";
     return (
-      <FormLinkFrame>
-        <div className="grid justify-items-center gap-4 py-10 text-center">
+      <FormLinkFrame label={read.title}>
+        <div
+          className={`grid justify-items-center gap-4 text-center ${inline ? "py-4" : "py-10"}`}
+        >
           <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
             <IconCheck className="size-5" aria-hidden />
           </div>
-          <h1
+          <ThanksHeading
             ref={thanksRef}
             tabIndex={-1}
-            className="whitespace-pre-line break-words text-lg font-medium text-foreground outline-none"
+            className={`${inline ? "content-form-inline-title " : ""}whitespace-pre-line break-words text-lg font-medium text-foreground outline-none`}
           >
             {thanks}
-          </h1>
+          </ThanksHeading>
           <SentLine receipt={receipt} />
           {receipt.sender.kind === "signed_in" ? (
             <ReceiptAnswers receipt={receipt} />
@@ -887,8 +1084,8 @@ function FormLinkAnswering({
   if (refusal?.code === "already_answered") {
     const [latest = null] = read.sent;
     return (
-      <FormLinkFrame>
-        <div className="grid gap-6">
+      <FormLinkFrame label={read.title}>
+        <div className={inline ? "grid gap-4" : "grid gap-6"}>
           {title}
           <p className="text-sm text-muted-foreground">
             {latest
@@ -905,8 +1102,8 @@ function FormLinkAnswering({
 
   if (refusal?.code === "form_closed") {
     return (
-      <FormLinkFrame>
-        <div className="grid gap-6">
+      <FormLinkFrame label={read.title}>
+        <div className={inline ? "grid gap-4" : "grid gap-6"}>
           {title}
           <p className="rounded-lg border border-border bg-muted/35 p-4 text-sm text-muted-foreground">
             {t("formShare.closed")}
@@ -938,31 +1135,33 @@ function FormLinkAnswering({
   const noQuestions = read.questions.length === 0;
 
   return (
-    <FormLinkFrame>
+    <FormLinkFrame label={read.title}>
       <div ref={rootRef} className="grid gap-4">
         {title}
         <ClipFormLinkContext.Provider value={token}>
           <FormCanvasContext.Provider value={fill}>
-            <BlockRegistryProvider
-              registry={formLinkBlockRegistry}
-              ctx={blockContext}
-            >
-              <div
-                className="form-canvas--fill min-w-0"
-                inert={pending || attempt !== null}
+            <FormMediaLinksContext.Provider value={mediaLinks}>
+              <BlockRegistryProvider
+                registry={formLinkBlockRegistry}
+                ctx={blockContext}
               >
-                {canvas !== null ? (
-                  <Suspense fallback={<Skeleton className="h-24 w-full" />}>
-                    <VisualEditor
-                      key={`${generation}:${canvas}`}
-                      content={placed?.content ?? canvas}
-                      onChange={() => {}}
-                      editable={false}
-                    />
-                  </Suspense>
-                ) : null}
-              </div>
-            </BlockRegistryProvider>
+                <div
+                  className="form-canvas--fill min-w-0"
+                  inert={pending || attempt !== null}
+                >
+                  {page !== null ? (
+                    <Suspense fallback={<Skeleton className="h-24 w-full" />}>
+                      <VisualEditor
+                        key={`${generation}:${page}`}
+                        content={placed?.content ?? page}
+                        onChange={() => {}}
+                        editable={false}
+                      />
+                    </Suspense>
+                  ) : null}
+                </div>
+              </BlockRegistryProvider>
+            </FormMediaLinksContext.Provider>
           </FormCanvasContext.Provider>
         </ClipFormLinkContext.Provider>
         <form
@@ -1030,7 +1229,7 @@ function FormLinkAnswering({
             </div>
           )}
           {noQuestions || !questions ? null : (
-            <p className="text-xs text-muted-foreground" aria-live="polite">
+            <p role="status" className="text-xs text-muted-foreground">
               {identity} {kept}
             </p>
           )}
