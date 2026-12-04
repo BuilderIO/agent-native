@@ -10736,7 +10736,10 @@ async function runAgentLoopInternal(opts: {
           const waitingMessage = `Waiting for your approval to run ${toolCall.name}.`;
           if (!sentApprovalTranscriptTexts.has(waitingMessage)) {
             sentApprovalTranscriptTexts.add(waitingMessage);
-            await send({ type: "text", text: waitingMessage });
+            await send({
+              type: "text",
+              text: attemptHasText() ? `\n\n${waitingMessage}` : waitingMessage,
+            });
           }
           await send({
             type: "tool_start",

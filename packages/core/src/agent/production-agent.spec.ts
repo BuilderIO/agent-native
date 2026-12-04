@@ -27358,6 +27358,66 @@ describe("runAgentLoop", () => {
     ).toEqual(["Waiting for your approval to run write-note."]);
   });
 
+  it("starts the waiting copy on a new paragraph after text streamed before the paused call", async () => {
+    const reply = "The first note is saved. I'll write the second one now.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield { type: "text-delta", text: reply };
+        yield {
+          type: "assistant-content",
+          parts: [
+            { type: "text" as const, text: reply },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const writeNote = vi.fn(async () => "noted");
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false }),
+          run: writeNote,
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(writeNote).not.toHaveBeenCalled();
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text)
+        .join(""),
+    ).toBe(`${reply}\n\nWaiting for your approval to run write-note.`);
+  });
+
   it("requires fresh approval before shared resource and organization-memory writes", async () => {
     const entries = await createResourceScriptEntries();
     const cases = [
