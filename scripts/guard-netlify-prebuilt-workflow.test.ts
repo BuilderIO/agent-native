@@ -1109,6 +1109,14 @@ describe("Netlify PR preview workflow guard", () => {
       ["created: `>=${recentSince}`,", ""],
       ["types: [closed]", "types: [opened]"],
       [
+        "  pull_request:\n    branches: [main]",
+        "  pull_request_target:\n    branches: [main]",
+      ],
+      [
+        "  pull_request:\n    branches: [main]\n    types: [closed]",
+        "  pull_request:\n    branches: [main]\n    types: [closed]\n  pull_request_target:\n    types: [closed]",
+      ],
+      [
         "      pull-requests: read\n    steps:\n      - name: Confirm the authorized PR head is still current",
         "      pull-requests: write\n    steps:\n      - name: Confirm the authorized PR head is still current",
       ],
