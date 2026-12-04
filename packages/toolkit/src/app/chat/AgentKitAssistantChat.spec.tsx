@@ -2,6 +2,10 @@
 
 // The shared node_modules link can resolve AgentKit from another worktree.
 // Exercise this checkout's controller when testing the chat bridge.
+vi.mock("./ConnectToYourAgent.js", () => ({
+  ConnectToYourAgentPill: () => null,
+}));
+
 vi.mock(
   "@agent-native/agentkit/client",
   () => import("../../../../agentkit/src/client/index.js"),

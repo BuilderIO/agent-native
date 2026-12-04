@@ -242,6 +242,7 @@ import {
   ToolCallDisplay,
 } from "./chat/tool-call-display.js";
 import { resolveAgentKitToolSource } from "./chat/tool-integration.js";
+import { ConnectToYourAgentPill } from "./ConnectToYourAgent.js";
 import { ExternalAgentNudge } from "./external-agent-host.js";
 import { fallbackChatTitle } from "./fallback-chat-title.js";
 import { formatFeedbackReport } from "./feedback-report.js";
@@ -6533,6 +6534,11 @@ function AgentKitComposerSurface({
           </ComposerNotice>
         ) : null}
         <ExternalAgentNudge variant="prompt" />
+        <ConnectToYourAgentPill
+          variant={
+            props.composerLayoutVariant === "hero" ? "hero" : "sidebar-empty"
+          }
+        />
       </div>
       {showAfterComposerSuggestions ? (
         <AgentKitSuggestedPrompts
