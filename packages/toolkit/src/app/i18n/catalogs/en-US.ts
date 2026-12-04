@@ -311,6 +311,13 @@ const messages = {
   "common.agent": "Agent",
   "common.you": "You",
   "agentPanel.mode": "Mode",
+  "agentPanel.hostChatFailed": "Couldn't send this to the chat. Try again.",
+  "agentPanel.hostChatDraft":
+    "This chat can't hold a draft. Type your request in the chat.",
+  "agentPanel.hostChatAttachments":
+    "This chat can't receive these attachments.",
+  "agentPanel.hostChatTextOnly":
+    "Sent the text only. This chat can't receive attachments.",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "Key scope",
   "agentPanel.personalKeyScope": "Personal",

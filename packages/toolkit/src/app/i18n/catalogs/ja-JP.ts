@@ -322,6 +322,14 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "エージェント",
   "common.you": "あなた",
   "agentPanel.mode": "モード",
+  "agentPanel.hostChatFailed":
+    "チャットに送信できませんでした。もう一度お試しください。",
+  "agentPanel.hostChatDraft":
+    "このチャットは下書きを保持できません。チャットにリクエストを入力してください。",
+  "agentPanel.hostChatAttachments":
+    "このチャットはこれらの添付ファイルを受け取れません。",
+  "agentPanel.hostChatTextOnly":
+    "テキストのみ送信しました。このチャットは添付ファイルを受け取れません。",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "キーの範囲",
   "agentPanel.personalKeyScope": "個人",

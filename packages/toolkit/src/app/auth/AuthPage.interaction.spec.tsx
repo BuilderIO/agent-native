@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { getOnboardingHtml } from "@agent-native/core/server/onboarding-html";
+import { within } from "@testing-library/react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -48,6 +49,60 @@ describe("AuthPage interactions", () => {
     container.remove();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it("exposes one submit button per mode and supports keyboard tab switching", async () => {
+    window.history.replaceState({}, "", "/signup");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({ available: false }),
+      })),
+    );
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(
+            getOnboardingHtml({
+              requestHost: "127.0.0.1",
+              requestPath: "/signup",
+            }),
+          )}
+          initialView="signup"
+          googleOnly={false}
+        />,
+      );
+    });
+    const page = within(container);
+    const signupTab = page.getByRole("tab", {
+      name: "Create account",
+      selected: true,
+    });
+    expect(
+      page
+        .getByRole("tabpanel", { name: "Create account" })
+        .contains(
+          page.getByRole("button", { name: "Create account", exact: true }),
+        ),
+    ).toBe(true);
+
+    signupTab.focus();
+    await act(async () =>
+      signupTab.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+      ),
+    );
+    const loginTab = page.getByRole("tab", { name: "Sign in", selected: true });
+    expect(document.activeElement).toBe(loginTab);
+    expect(
+      page
+        .getByRole("tabpanel", { name: "Sign in" })
+        .contains(page.getByRole("button", { name: "Sign in", exact: true })),
+    ).toBe(true);
+    expect(
+      page.queryByRole("button", { name: "Create account", exact: true }),
+    ).toBeNull();
   });
 
   it.each(
