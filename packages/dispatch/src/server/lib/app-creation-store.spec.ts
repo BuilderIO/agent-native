@@ -2590,6 +2590,29 @@ describe("listWorkspaceApps", () => {
     });
   });
 
+  it("limits access checks to the requested workspace app", async () => {
+    stubNoPendingContext();
+    stubManifest([
+      { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+      { id: "analytics", name: "Analytics", path: "/analytics" },
+      { id: "brain", name: "Brain", path: "/brain" },
+    ]);
+
+    const apps = await runWithRequestContext(
+      { userEmail: "viewer@example.test" },
+      () =>
+        listWorkspaceApps({
+          includeAgentCards: false,
+          appId: "analytics",
+        }),
+    );
+
+    expect(apps.map((app) => app.id)).toEqual(["analytics"]);
+    expect(mocks.resolveAccess.mock.calls.map(([, appId]) => appId)).toEqual([
+      "analytics",
+    ]);
+  });
+
   it("filters workspace apps by audience", async () => {
     stubNoPendingContext();
     vi.stubEnv(
@@ -2667,7 +2690,11 @@ describe("listWorkspaceApps", () => {
 
     const memberApps = await runWithRequestContext(
       { userEmail: "member@example.test", orgId: "org-123" },
-      () => listWorkspaceApps({ includeAgentCards: false }),
+      () =>
+        listWorkspaceApps({
+          includeAgentCards: false,
+          appId: "disabled-app",
+        }),
     );
     expect(memberApps.map((app) => app.id)).toEqual([]);
   });

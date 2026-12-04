@@ -317,6 +317,7 @@ export interface ListWorkspaceAppsOptions {
   includeAgentCards?: boolean;
   includeArchived?: boolean;
   audience?: WorkspaceAppAudience | "all";
+  appId?: string;
 }
 
 export interface AvailableWorkspaceTemplate {
@@ -2616,7 +2617,10 @@ async function listWorkspaceAppsWithPrincipal(
     apps: WorkspaceAppSummary[],
     { persist = true }: FinalizeWorkspaceAppsOptions = {},
   ) => {
-    const annotated = await applyArchivedAndPending(apps);
+    const targetedApps = options.appId
+      ? apps.filter((app) => app.id === options.appId)
+      : apps;
+    const annotated = await applyArchivedAndPending(targetedApps);
     const recorded = await ensureWorkspaceAppRecords(annotated, {
       persist: persist && currentOrgId() !== null,
     });

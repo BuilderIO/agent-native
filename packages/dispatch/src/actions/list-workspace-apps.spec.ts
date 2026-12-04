@@ -76,6 +76,20 @@ describe("list-workspace-apps", () => {
     expect(mocks.listWorkspaceApps).toHaveBeenCalledTimes(5);
   });
 
+  it("passes a requested app id to workspace app discovery", async () => {
+    mocks.listWorkspaceApps.mockResolvedValue([]);
+
+    await action.run(
+      { ...input, appId: "analytics" },
+      context("member@example.com", "org-1"),
+    );
+
+    expect(mocks.listWorkspaceApps).toHaveBeenCalledWith({
+      ...input,
+      appId: "analytics",
+    });
+  });
+
   it("returns mounted workspace apps regardless of the built-in app config", async () => {
     vi.stubEnv(
       "AGENT_NATIVE_BUILTIN_AGENTS_JSON",
