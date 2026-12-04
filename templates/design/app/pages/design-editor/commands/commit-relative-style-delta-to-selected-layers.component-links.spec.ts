@@ -344,8 +344,6 @@ it("stops a padding or gap nudge at zero on the layers that reach it", () => {
 
   runCommitRelativeStyleDeltaToSelectedLayers(
     {
-      activeBreakpointUpperBoundPx: null,
-      activeBreakpointWidthStateRef: { current: undefined },
       activeCanvasSourceType: "inline",
       activeContent: main,
       activeFile: {
@@ -365,7 +363,6 @@ it("stops a padding or gap nudge at zero on the layers that reach it", () => {
       getScreenContent: () => main,
       lastLocalContentRef: { current: null },
       latestActiveContentRef: { current: null },
-      responsiveEditScopeRef: { current: "cascade-smaller" },
       selectedLayerTargetsRef: {
         current: targetsFor(main, "main-file", ["linked-child", "plain-child"]),
       },
