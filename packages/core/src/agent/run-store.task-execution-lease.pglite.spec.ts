@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import type { DbExec } from "../db/client.js";
+import { finalizeClaimedAgentChatProcessRunFailure } from "../server/agent-chat/process-run-failure.js";
 import {
   currentExecutionFence,
   withExecutionFence,
@@ -74,6 +75,7 @@ vi.mock("../db/ddl-guard.js", () => ({
 }));
 
 const {
+  abortRunAfterExecutionLeaseClaimFailure,
   AgentRunEventNotPersistedError,
   beginAgentExecutionStep,
   privateExecutionStepInputJson,
@@ -85,6 +87,7 @@ const {
   completeAgentExecutionStep,
   finalizeClaimedBackgroundRunFailure,
   getRunById,
+  getRunStatus,
   getLastTerminalRunEvent,
   CHECKPOINT_TERMINAL_EVENT_SEQ,
   ensureTerminalRunEvent,
@@ -696,6 +699,55 @@ describe("task execution leases", () => {
         markRunAbortedAtSafeBoundary("missing-safe-abort-fence"),
       ),
     ).rejects.toMatchObject({ code: "missing_execution_fence" });
+  });
+
+  it.each([false, true])(
+    "only aborts failed lease startup before a generation exists (claimed=%s)",
+    async (claimed) => {
+      const runId = `run-failed-lease-startup-${claimed}`;
+      const threadId = `thread-failed-lease-startup-${claimed}`;
+      await insertRun(runId, threadId, runId);
+      if (claimed) await claimTurnExecutionLease(threadId, runId, runId);
+
+      await expect(
+        withExecutionLeaseRequested(() =>
+          abortRunAfterExecutionLeaseClaimFailure(
+            runId,
+            "execution-lease-claim-failed",
+          ),
+        ),
+      ).resolves.toBe(!claimed);
+      await expect(getRunStatus(runId)).resolves.toBe(
+        claimed ? "running" : "aborted",
+      );
+      const terminal = await getLastTerminalRunEvent(runId);
+      const errorCode =
+        terminal?.event.type === "error" ? terminal.event.errorCode : undefined;
+      expect(errorCode).toBe(
+        claimed ? undefined : "aborted_execution-lease-claim-failed",
+      );
+    },
+  );
+
+  it("finalizes a claimed background request that fails before a fence is active", async () => {
+    const runId = "run-process-failure-before-fence";
+    await insertRun(runId, "thread-process-failure-before-fence", runId, {
+      dispatchMode: "background",
+    });
+    expect(await claimBackgroundRun(runId)).toBe(true);
+
+    await expect(
+      withExecutionLeaseRequested(() =>
+        finalizeClaimedAgentChatProcessRunFailure(
+          runId,
+          new Error("database timeout during lease claim"),
+        ),
+      ),
+    ).resolves.toBe(true);
+    await expect(getRunStatus(runId)).resolves.toBe("errored");
+    await expect(getLastTerminalRunEvent(runId)).resolves.toMatchObject({
+      event: { type: "error", errorCode: "background_worker_failed" },
+    });
   });
 
   it("rejects execution-lease fence reads when the fence is missing", () => {

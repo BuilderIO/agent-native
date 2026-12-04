@@ -5364,9 +5364,6 @@ function AgentKitAssistantEmptyState({ threadId }: { threadId: string }) {
         </AgentKitEmptyState>
       ) : null}
       {surface.props.emptyStateAddon}
-      {!surface.props.centerComposerWhenEmpty ? (
-        <ConnectToYourAgentPill variant="sidebar-empty" />
-      ) : null}
       {surface.props.emptyStateFooter}
     </div>
   );
@@ -6537,11 +6534,11 @@ function AgentKitComposerSurface({
           </ComposerNotice>
         ) : null}
         <ExternalAgentNudge variant="prompt" />
-        {props.composerLayoutVariant === "hero" &&
-        !hasRenderedMessages &&
-        threadRestore.status === "ready" ? (
-          <ConnectToYourAgentPill variant="hero" />
-        ) : null}
+        <ConnectToYourAgentPill
+          variant={
+            props.composerLayoutVariant === "hero" ? "hero" : "sidebar-empty"
+          }
+        />
       </div>
       {showAfterComposerSuggestions ? (
         <AgentKitSuggestedPrompts
