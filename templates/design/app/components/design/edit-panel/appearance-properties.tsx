@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { parseScrubRelativeExpression } from "@agent-native/toolkit/design-tweaks";
 import {
   IconBorderCorners,
   IconBorderRadius,
@@ -67,12 +68,16 @@ function cssRadiusUnit(value: string | undefined): "px" | "%" {
   return /^\s*-?(?:\d+\.?\d*|\.\d+)%/.test(value ?? "") ? "%" : "px";
 }
 
-const CORNER_RADIUS_PROPERTIES = [
-  "borderTopLeftRadius",
-  "borderTopRightRadius",
-  "borderBottomRightRadius",
-  "borderBottomLeftRadius",
-];
+const CORNER_RADIUS_FIELDS = [
+  ["topLeft", "borderTopLeftRadius"],
+  ["topRight", "borderTopRightRadius"],
+  ["bottomRight", "borderBottomRightRadius"],
+  ["bottomLeft", "borderBottomLeftRadius"],
+] as const;
+
+const CORNER_RADIUS_PROPERTIES = CORNER_RADIUS_FIELDS.map(
+  ([, property]) => property as string,
+);
 
 export function cornerRadiusChangeMeta(
   meta: ScrubInputChangeMeta | undefined,
@@ -195,12 +200,10 @@ export function CornerRadiusControl({
   const [showIndependentCorners, setShowIndependentCorners] =
     useState(cornersDiffer);
   const radiusMixed =
-    anyCornerMixed || (!cornersDiffer && isMixedValue(styles.borderRadius));
+    anyCornerMixed || cornersDiffer || isMixedValue(styles.borderRadius);
   const radius = radiusMixed
     ? 0
-    : cornersDiffer
-      ? corners.topLeft
-      : cssLengthNumber(styles.borderRadius || String(corners.topLeft));
+    : cssLengthNumber(styles.borderRadius || String(corners.topLeft));
   const writeRadius = (next: string, meta?: ScrubInputChangeMeta) => {
     const patch = {
       borderRadius: next,
@@ -218,8 +221,29 @@ export function CornerRadiusControl({
       onStyleChange(property, style, changeMeta),
     );
   };
-  const commitRadius = (value: number, meta?: ScrubInputChangeMeta) =>
+  const commitRadius = (value: number, meta?: ScrubInputChangeMeta) => {
+    const relative = cornerRadiusChangeMeta(meta)?.relativeExpression;
+    if (relative && cornersDiffer && !anyCornerMixed) {
+      const patch: Record<string, string> = {};
+      for (const [corner, property] of CORNER_RADIUS_FIELDS) {
+        const next = parseScrubRelativeExpression(
+          relative.expression,
+          corners[corner],
+          { unit: cornerUnits[corner], min: 0, precision: 0 },
+        );
+        if (!next) return;
+        patch[property] = `${next.value}${cornerUnits[corner]}`;
+      }
+      const phaseMeta = meta?.phase ? { phase: meta.phase } : undefined;
+      if (onStylesChange) onStylesChange(patch, phaseMeta);
+      else
+        Object.entries(patch).forEach(([property, style]) =>
+          onStyleChange(property, style, phaseMeta),
+        );
+      return;
+    }
     writeRadius(`${Math.max(0, Math.round(value))}${radiusUnit}`, meta);
+  };
   const radiusTokenBinding: TokenFieldBinding | undefined =
     element && !cornersDiffer
       ? {
@@ -230,13 +254,6 @@ export function CornerRadiusControl({
             resolved ? writeRadius(resolved) : commitRadius(radius),
         }
       : undefined;
-  const toggleIndependentCorners = () => {
-    if (showIndependentCorners && cornersDiffer && !radiusMixed) {
-      commitRadius(radius);
-    }
-    setShowIndependentCorners(!showIndependentCorners);
-  };
-
   const uniformField = (
     <div className="group/field relative">
       <AppearanceScrubField
@@ -301,7 +318,7 @@ export function CornerRadiusControl({
           )}
           aria-label={independentCornersLabel}
           aria-pressed={showIndependentCorners}
-          onClick={toggleIndependentCorners}
+          onClick={() => setShowIndependentCorners(!showIndependentCorners)}
         >
           <IconBorderCorners className="size-3.5" />
         </Button>
