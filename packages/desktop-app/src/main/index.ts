@@ -11984,7 +11984,6 @@ function getLocalCodexCliStatus(
 function getLocalCodexCliStatusAsync(): Promise<LocalCodexCliStatus> {
   return cachedCliStatusAsync(
     localCodexCliStatusCache,
-    probeLocalCodexCliStatusSync,
     probeLocalCodexCliStatusAsync,
   );
 }
@@ -12091,7 +12090,6 @@ function getLocalClaudeCliStatus(
 function getLocalClaudeCliStatusAsync(): Promise<LocalClaudeCliStatus> {
   return cachedCliStatusAsync(
     localClaudeCliStatusCache,
-    probeLocalClaudeCliStatusSync,
     probeLocalClaudeCliStatusAsync,
   );
 }
@@ -12183,20 +12181,12 @@ function getLocalCliAvailabilityAsync(
   label: string,
   cache: CliStatusCache<LocalCliAvailability>,
 ): Promise<LocalCliAvailability> {
-  return cachedCliStatusAsync(
-    cache,
-    () =>
-      parseLocalCliAvailability(
-        command,
-        label,
-        runCliSync(command, ["--version"]),
-      ),
-    async () =>
-      parseLocalCliAvailability(
-        command,
-        label,
-        await runCliAsync(command, ["--version"]),
-      ),
+  return cachedCliStatusAsync(cache, async () =>
+    parseLocalCliAvailability(
+      command,
+      label,
+      await runCliAsync(command, ["--version"]),
+    ),
   );
 }
 

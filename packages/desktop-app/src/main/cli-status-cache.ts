@@ -65,14 +65,19 @@ export function cachedCliStatus<T>(
 // Cold reads probe off the event loop; concurrent cold callers share one probe.
 export async function cachedCliStatusAsync<T>(
   cache: CliStatusCache<T>,
-  probeSync: () => T,
   probeAsync: () => Promise<T>,
   now: () => number = Date.now,
   ttlMs: number = CLI_STATUS_TTL_MS,
   options: { refresh?: boolean } = {},
 ): Promise<T> {
   if (cache.value !== undefined) {
-    return cachedCliStatus(cache, probeSync, probeAsync, now, ttlMs, options);
+    if (
+      options.refresh ||
+      (!cache.refreshing && now() - cache.probedAt >= ttlMs)
+    ) {
+      startCliStatusRefresh(cache, probeAsync, now);
+    }
+    return cache.value;
   }
   if (!cache.pending) {
     const generation = cache.generation;

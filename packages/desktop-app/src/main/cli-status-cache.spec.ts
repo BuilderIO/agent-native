@@ -214,9 +214,6 @@ describe("cachedCliStatusAsync", () => {
     const cache = createCliStatusCache<string>();
     let releaseProbe: (value: string) => void = () => {};
     let asyncProbes = 0;
-    const probeSync = () => {
-      throw new Error("cold async read must not probe synchronously");
-    };
     const probeAsync = () => {
       asyncProbes += 1;
       return new Promise<string>((resolve) => {
@@ -224,8 +221,8 @@ describe("cachedCliStatusAsync", () => {
       });
     };
 
-    const first = cachedCliStatusAsync(cache, probeSync, probeAsync);
-    const second = cachedCliStatusAsync(cache, probeSync, probeAsync);
+    const first = cachedCliStatusAsync(cache, probeAsync);
+    const second = cachedCliStatusAsync(cache, probeAsync);
     await new Promise<void>((resolve) => setTimeout(resolve, 0));
     expect(asyncProbes).toBe(1);
 
@@ -241,7 +238,6 @@ describe("cachedCliStatusAsync", () => {
     let releaseProbe: (value: string) => void = () => {};
     const pending = cachedCliStatusAsync(
       cache,
-      () => "sync",
       () =>
         new Promise<string>((resolve) => {
           releaseProbe = resolve;
