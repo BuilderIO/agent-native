@@ -3,6 +3,7 @@ import path from "node:path";
 
 import type { ViteUserConfig } from "vitest/config";
 
+import { generateActionRegistryForProject } from "./vite/action-types-plugin.js";
 import { boundedTaskSourcePlugin } from "./vite/bounded-task-plugin.js";
 
 const DEFAULT_MAX_WORKERS = "25%";
@@ -49,12 +50,10 @@ const WEBSTORAGE_OFF = "--no-experimental-webstorage";
 export function actionRegistryPlugin() {
   return {
     name: "agent-native-test-action-registry",
-    async configResolved(config: { root: string }) {
-      if (!fs.existsSync(path.join(config.root, "actions"))) return;
-      const { generateActionRegistryForProject } = (await import(
-        new URL("./vite/action-types-plugin.js", import.meta.url).href
-      )) as typeof import("./vite/action-types-plugin.js");
-      generateActionRegistryForProject(config.root);
+    configResolved(config: { root: string }) {
+      if (fs.existsSync(path.join(config.root, "actions"))) {
+        generateActionRegistryForProject(config.root);
+      }
     },
   };
 }

@@ -20,7 +20,7 @@ describe("vitest base config", () => {
     expect(vitestBaseConfig.test?.clearMocks).toBe(false);
   });
 
-  it("writes an app's action registry before its tests import it, and leaves projects without actions alone", async () => {
+  it("writes an app's action registry before its tests import it, and leaves projects without actions alone", () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "vitest-registry-"));
     try {
       fs.mkdirSync(path.join(root, "actions"));
@@ -28,7 +28,7 @@ describe("vitest base config", () => {
         path.join(root, "actions", "list-items.ts"),
         `import { defineAction } from "@agent-native/core";\nexport default defineAction({ run: async () => [] });\n`,
       );
-      await actionRegistryPlugin().configResolved({ root });
+      actionRegistryPlugin().configResolved({ root });
       const registry = fs.readFileSync(
         path.join(root, ".generated", "actions-registry.ts"),
         "utf8",
@@ -37,7 +37,7 @@ describe("vitest base config", () => {
 
       const bare = path.join(root, "bare");
       fs.mkdirSync(bare);
-      await actionRegistryPlugin().configResolved({ root: bare });
+      actionRegistryPlugin().configResolved({ root: bare });
       expect(fs.existsSync(path.join(bare, ".generated"))).toBe(false);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });

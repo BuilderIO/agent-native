@@ -149,6 +149,10 @@ jobs:
         with:
           install: no-scripts
 
+      - name: Build Actions for targeted lane planning
+        if: needs.change-scope.outputs.full != 'true'
+        run: pnpm --filter @agent-native/actions build
+
       - name: Partition test packages into sharded lanes
         id: lanes
         env:
