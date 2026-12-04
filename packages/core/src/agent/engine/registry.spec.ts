@@ -2120,7 +2120,7 @@ describe("AgentEngine registry", () => {
     });
   });
 
-  describe("detectEngineFromUserSecrets", { timeout: 15_000 }, () => {
+  describe("detectEngineFromUserSecrets", () => {
     beforeEach(() => {
       vi.resetModules();
       vi.doUnmock("../../settings/store.js");
