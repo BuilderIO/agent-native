@@ -2969,7 +2969,15 @@ export function PropertyValueTrigger({
   return (
     <>
       {propertyValueHasLinks(property) ? (
-        <div className={PROPERTY_VALUE_LINKS_ROW_CLASS}>
+        <div
+          className={PROPERTY_VALUE_LINKS_ROW_CLASS}
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a, button")) return;
+            event.currentTarget
+              .querySelector<HTMLElement>(":scope > button")
+              ?.click();
+          }}
+        >
           <div className="min-w-0 flex-1">{children}</div>
           <button {...button} className={PROPERTY_VALUE_LINKS_EDIT_CLASS}>
             <IconEdit className="size-3.5" />

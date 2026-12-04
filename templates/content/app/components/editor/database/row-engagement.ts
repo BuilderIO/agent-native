@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -6,6 +7,7 @@ import {
   type FocusEvent,
   type MouseEvent,
 } from "react";
+import { flushSync } from "react-dom";
 
 const SCROLL_CONTAINER = "[data-data-grid-scroll-container]";
 const NEAR_VIEW_MARGIN = "100% 0px";
@@ -37,8 +39,15 @@ function observerFor(root: Element | null) {
   return observer;
 }
 
+function verticalScroller(row: Element) {
+  const scroller = row.closest(SCROLL_CONTAINER);
+  return scroller && scroller.scrollHeight > scroller.clientHeight + 1
+    ? scroller
+    : null;
+}
+
 function watchNearView(row: Element, onNear: () => void) {
-  const observer = observerFor(row.closest(SCROLL_CONTAINER));
+  const observer = observerFor(verticalScroller(row));
   callbacks.set(row, onNear);
   observer.observe(row);
   return () => {
@@ -53,12 +62,18 @@ export function useTableRowEngagement() {
     () => typeof IntersectionObserver === "undefined",
   );
   const pendingControl = useRef<{ index: number; click: boolean } | null>(null);
+  const press = useRef<{ deferred: boolean } | null>(null);
+
+  const engage = useCallback(() => {
+    if (press.current) press.current.deferred = true;
+    else setEngaged(true);
+  }, []);
 
   useEffect(() => {
     const row = rowRef.current;
     if (engaged || !row) return;
-    return watchNearView(row, () => setEngaged(true));
-  }, [engaged]);
+    return watchNearView(row, engage);
+  }, [engaged, engage]);
 
   useLayoutEffect(() => {
     const pending = pendingControl.current;
@@ -89,19 +104,43 @@ export function useTableRowEngagement() {
     engaged,
     rowProps: {
       ref: rowRef,
-      onPointerEnter: () => setEngaged(true),
-      onFocus: (event: FocusEvent<HTMLElement>) =>
-        engageFrom(event.target, false),
+      onPointerEnter: () => {
+        if (engaged || press.current) return;
+        flushSync(() => setEngaged(true));
+      },
+      onPointerDownCapture: () => {
+        if (engaged || press.current) return;
+        const current = { deferred: false };
+        press.current = current;
+        const end = () => {
+          window.removeEventListener("pointerup", end, true);
+          window.removeEventListener("pointercancel", end, true);
+          setTimeout(() => {
+            if (press.current !== current) return;
+            press.current = null;
+            if (current.deferred) setEngaged(true);
+          });
+        };
+        window.addEventListener("pointerup", end, true);
+        window.addEventListener("pointercancel", end, true);
+      },
+      onFocus: (event: FocusEvent<HTMLElement>) => {
+        if (press.current) press.current.deferred = true;
+        else engageFrom(event.target, false);
+      },
       onClickCapture: (event: MouseEvent<HTMLElement>) => {
+        if (engaged) return;
+        const deferred = press.current?.deferred ?? false;
+        press.current = null;
         if (
-          engaged ||
-          !(event.target instanceof Element) ||
-          !event.target.closest(LIGHT_CONTROL)
+          event.target instanceof Element &&
+          event.target.closest(LIGHT_CONTROL)
         ) {
-          return;
+          event.stopPropagation();
+          engageFrom(event.target, true);
+        } else if (deferred) {
+          setEngaged(true);
         }
-        event.stopPropagation();
-        engageFrom(event.target, true);
       },
     },
   };
