@@ -112,6 +112,7 @@ describe("ConnectToYourAgent", () => {
     expect(container.querySelector("button")).toBeNull();
   });
 
+  // oracle-change: Removing the lab gate makes the pill visible by default without a query provider.
   it("renders the pill by default and copies the llms.txt connect prompt on click", async () => {
     render(<ConnectToYourAgentPill variant="hero" />);
 

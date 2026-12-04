@@ -126,7 +126,9 @@ function ConnectToYourAgentPillInner({
 }: ConnectToYourAgentPillProps) {
   const enabled = useConnectToYourAgentEnabled();
   const t = useT();
-  const { status, copyPrompt } = useCopyConnectAgentPrompt({ currentPath });
+  const { status, copyPrompt } = useCopyConnectAgentPrompt(
+    currentPath === undefined ? undefined : { currentPath },
+  );
 
   if (!enabled) return null;
 
