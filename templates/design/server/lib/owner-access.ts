@@ -11,7 +11,7 @@ import { isAnStudioEnabled } from "./an-studio.js";
 export async function withOwnerBuilderAccess<T>(
   designId: string,
   fn: (caller: string | undefined) => Promise<T>,
-  options: { minRole?: "editor" | "commenter" } = {},
+  options: { minRole?: "editor" | "commenter" | "viewer" } = {},
 ): Promise<T> {
   if (!(await isAnStudioEnabled(designId))) return fn(getRequestUserEmail());
   await assertAccess(

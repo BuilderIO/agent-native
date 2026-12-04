@@ -1470,6 +1470,17 @@ export default {
     },
     collaborators: "Collaborateurs",
     share: "Partager",
+    code: {
+      menu: "Voir le code",
+      title: "Code",
+      empty: "Aucun fichier",
+      unavailable:
+        "Le code n'est pas disponible pendant que l'agent travaille. Réessaie quand il a terminé.",
+      loadError: "Impossible de charger le code",
+      notViewable: "Non affichable",
+      binary: "Fichier binaire",
+      select: "Sélectionne un fichier",
+    },
     build: {
       trigger: "Build",
       dismiss: "Ignorer la modification",

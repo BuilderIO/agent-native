@@ -2,10 +2,12 @@ import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
 import { withBuilderUtmTrackingParams } from "@agent-native/core/shared";
 import { PlayIcon } from "@radix-ui/react-icons";
 import {
   IconCloudUpload,
+  IconCode,
   IconExternalLink,
   IconRocket,
   IconWand,
@@ -28,7 +30,10 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useAnStudioEnabled } from "@/lib/an-studio";
 import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
+
+import { CodeViewDialog } from "./CodeViewDialog";
 
 const EDITS_REFETCH_INTERVAL_MS = 10000;
 const DEPLOY_POLL_INTERVAL_MS = 6000;
@@ -65,6 +70,9 @@ export function FusionAppMenu({
   editorUrl,
   deployedUrl,
 }: FusionAppMenuProps) {
+  const t = useT();
+  const anStudioEnabled = useAnStudioEnabled();
+  const [codeOpen, setCodeOpen] = useState(false);
   const reportLimit = useReportAnStudioLimit();
   const applyEditsMutation = useActionMutation("apply-builder-edits");
   const pushMutation = useActionMutation("push-builder-app");
@@ -255,6 +263,12 @@ export function FusionAppMenu({
             {"Open live app" /* i18n-ignore flag-gated full-app feature */}
           </DropdownMenuItem>
         ) : null}
+        {anStudioEnabled ? (
+          <DropdownMenuItem onSelect={() => setCodeOpen(true)}>
+            <IconCode className="size-4" />
+            {t("designEditor.code.menu")}
+          </DropdownMenuItem>
+        ) : null}
         {editorUrl ? (
           <DropdownMenuItem
             onSelect={() =>
@@ -273,6 +287,13 @@ export function FusionAppMenu({
           </DropdownMenuItem>
         ) : null}
       </DropdownMenuContent>
+      {anStudioEnabled ? (
+        <CodeViewDialog
+          designId={designId}
+          open={codeOpen}
+          onOpenChange={setCodeOpen}
+        />
+      ) : null}
     </DropdownMenu>
   );
 }

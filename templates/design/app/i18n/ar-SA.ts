@@ -1426,6 +1426,17 @@ export default {
     },
     collaborators: "المتعاونون",
     share: "مشاركة",
+    code: {
+      menu: "عرض الكود",
+      title: "الكود",
+      empty: "لا توجد ملفات",
+      unavailable:
+        "الكود غير متاح أثناء عمل الوكيل. حاول مرة أخرى عند انتهائه.",
+      loadError: "تعذر تحميل الكود",
+      notViewable: "غير قابل للعرض",
+      binary: "ملف ثنائي",
+      select: "اختر ملفًا",
+    },
     build: {
       trigger: "تنفيذ",
       dismiss: "تجاهل التغيير",

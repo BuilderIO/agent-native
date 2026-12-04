@@ -1429,6 +1429,17 @@ export default {
     },
     collaborators: "सहयोगी",
     share: "साझा करें",
+    code: {
+      menu: "कोड देखें",
+      title: "कोड",
+      empty: "कोई फ़ाइल नहीं",
+      unavailable:
+        "एजेंट के काम करते समय कोड उपलब्ध नहीं है। उसके पूरा होने पर फिर कोशिश करें।",
+      loadError: "कोड लोड नहीं हो सका",
+      notViewable: "देखा नहीं जा सकता",
+      binary: "बाइनरी फ़ाइल",
+      select: "एक फ़ाइल चुनें",
+    },
     build: {
       trigger: "बिल्ड",
       dismiss: "बदलाव हटाएं",

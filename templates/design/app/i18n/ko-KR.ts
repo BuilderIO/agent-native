@@ -1440,6 +1440,17 @@ export default {
     },
     collaborators: "공동 작업자",
     share: "공유",
+    code: {
+      menu: "코드 보기",
+      title: "코드",
+      empty: "파일 없음",
+      unavailable:
+        "에이전트가 작업 중일 때는 코드를 볼 수 없습니다. 작업이 끝나면 다시 시도하세요.",
+      loadError: "코드를 불러오지 못했습니다",
+      notViewable: "볼 수 없음",
+      binary: "바이너리 파일",
+      select: "파일을 선택하세요",
+    },
     build: {
       trigger: "빌드",
       dismiss: "변경 취소",
