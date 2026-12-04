@@ -1024,6 +1024,133 @@ describe("workspace dev startup", () => {
     }
   });
 
+  it("shares one readiness probe among concurrent non-HTML requests to a cold app", async () => {
+    tmpDir = makeWorkspace(["dispatch"]);
+    const fake = fakeSpawn();
+    handle = await runWorkspaceDev({
+      root: tmpDir,
+      env: { ...testEnv(), WORKSPACE_PROXY_READY_TIMEOUT_MS: "5000" },
+      spawnProcess: fake.spawnProcess,
+      openBrowser: false,
+    });
+    const { url } = await handle.ready;
+    const app = handle.apps.find((candidate) => candidate.id === "dispatch");
+    if (!app) throw new Error("dispatch app missing");
+
+    const requests = Array.from({ length: 10 }, () =>
+      fetch(`${url}/dispatch/api/ping`),
+    );
+    await waitUntil(() => app.readinessProbe !== undefined);
+
+    let probes = 0;
+    const upstream = http.createServer((req, res) => {
+      if (req.url === "/dispatch") probes += 1;
+      res.writeHead(200, { "content-type": "text/plain" });
+      res.end("pong");
+    });
+    await new Promise<void>((resolve) => {
+      upstream.listen(app.port, "127.0.0.1", resolve);
+    });
+    try {
+      const answers = await Promise.all(requests);
+      expect(answers.map((r) => r.status)).toEqual(Array(10).fill(200));
+      expect(probes).toBe(1);
+    } finally {
+      await new Promise<void>((resolve) => upstream.close(() => resolve()));
+    }
+  });
+
+  it("stops waiting for a cold app when its client disconnects", async () => {
+    tmpDir = makeWorkspace(["dispatch"]);
+    const fake = fakeSpawn();
+    handle = await runWorkspaceDev({
+      root: tmpDir,
+      env: { ...testEnv(), WORKSPACE_PROXY_READY_TIMEOUT_MS: "5000" },
+      spawnProcess: fake.spawnProcess,
+      openBrowser: false,
+    });
+    const { url } = await handle.ready;
+    const app = handle.apps.find((candidate) => candidate.id === "dispatch");
+    if (!app) throw new Error("dispatch app missing");
+
+    const abandoned = new AbortController();
+    const gone = fetch(`${url}/dispatch/api/abandoned`, {
+      signal: abandoned.signal,
+    }).catch(() => undefined);
+    await waitUntil(() => app.readinessProbe !== undefined);
+    abandoned.abort();
+    await gone;
+    // fixed-sleep-ok: the gateway sees the disconnect only after the socket closes, with no event to await
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    const paths: string[] = [];
+    const upstream = http.createServer((req, res) => {
+      paths.push(req.url ?? "");
+      res.writeHead(200, { "content-type": "text/plain" });
+      res.end("ok");
+    });
+    await new Promise<void>((resolve) => {
+      upstream.listen(app.port, "127.0.0.1", resolve);
+    });
+    try {
+      await waitUntil(() => app.ready === true);
+      const kept = await fetch(`${url}/dispatch/api/kept`);
+      expect(kept.status).toBe(200);
+      expect(paths).toContain("/dispatch/api/kept");
+      expect(paths).not.toContain("/dispatch/api/abandoned");
+    } finally {
+      await new Promise<void>((resolve) => upstream.close(() => resolve()));
+    }
+  });
+
+  it("gives each readiness probe attempt WORKSPACE_PROXY_PROBE_TIMEOUT_MS, not one second", async () => {
+    for (const [probeTimeout, status] of [
+      [undefined, 200],
+      ["300", 502],
+    ] as const) {
+      tmpDir = makeWorkspace(["dispatch"]);
+      const fake = fakeSpawn();
+      handle = await runWorkspaceDev({
+        root: tmpDir,
+        env: {
+          ...testEnv(),
+          WORKSPACE_PROXY_READY_TIMEOUT_MS: "2500",
+          ...(probeTimeout
+            ? { WORKSPACE_PROXY_PROBE_TIMEOUT_MS: probeTimeout }
+            : {}),
+        },
+        spawnProcess: fake.spawnProcess,
+        openBrowser: false,
+      });
+      const { url } = await handle.ready;
+      const app = handle.apps.find((candidate) => candidate.id === "dispatch");
+      if (!app) throw new Error("dispatch app missing");
+      const upstream = http.createServer((req, res) => {
+        setTimeout(
+          () => {
+            res.writeHead(200, { "content-type": "text/plain" });
+            res.end("ok");
+          },
+          req.url === "/dispatch" ? 1_200 : 0,
+        );
+      });
+      await new Promise<void>((resolve) => {
+        upstream.listen(app.port, "127.0.0.1", resolve);
+      });
+      try {
+        const answer = await fetch(`${url}/dispatch/api/ping`);
+        expect(answer.status).toBe(status);
+      } finally {
+        upstream.closeAllConnections();
+        await new Promise<void>((resolve) => upstream.close(() => resolve()));
+        handle.shutdown();
+        handle = undefined;
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+        tmpDir = undefined;
+      }
+    }
+  });
+
   it("runs a workspace install before starting a newly generated app without installed bins", async () => {
     tmpDir = makeWorkspace(["dispatch"]);
     const fake = fakeSpawn();
