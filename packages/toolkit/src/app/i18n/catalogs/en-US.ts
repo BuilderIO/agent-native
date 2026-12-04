@@ -1,6 +1,9 @@
 const messages = {
   "settingsOrg.inviteAdminExplanation":
     "Only admins can invite others. Ask your admin for help inviting others, or have them make you an admin too.",
+  "settingsOrg.onlyAdminsCanInvite": "Only admins can invite members",
+  "settingsOrg.invitationPolicyInvalid":
+    "The saved invitation setting is invalid, so only admins can invite. Choose a setting to repair it.",
   "settingsApiKeys.approvedOrigins": "Approved origins",
   "settingsApiKeys.originsHint":
     "One exact HTTPS origin per line. Empty blocks forwarding. Local loopback HTTP is allowed.",
@@ -308,6 +311,13 @@ const messages = {
   "common.agent": "Agent",
   "common.you": "You",
   "agentPanel.mode": "Mode",
+  "agentPanel.hostChatFailed": "Couldn't send this to the chat. Try again.",
+  "agentPanel.hostChatDraft":
+    "This chat can't hold a draft. Type your request in the chat.",
+  "agentPanel.hostChatAttachments":
+    "This chat can't receive these attachments.",
+  "agentPanel.hostChatTextOnly":
+    "Sent the text only. This chat can't receive attachments.",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "Key scope",
   "agentPanel.personalKeyScope": "Personal",
@@ -629,6 +639,9 @@ const messages = {
   "mentions.sections.connectedAgents": "Connected Agents",
   "mentions.sections.files": "Files",
   "mentions.sections.other": "Other",
+  "mentions.keyHintClose": "esc close",
+  "mentions.keyHintMove": "↑↓ move",
+  "mentions.keyHintPick": "↵ tag",
   "mentions.skills": "Skills",
   "mentions.typeToSearch": "Type to search...",
   "pastedText.characters": "{{formattedCount}} chars",

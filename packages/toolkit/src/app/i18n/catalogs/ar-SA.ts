@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "يمكن للمشرفين فقط دعوة الآخرين. اطلب المساعدة من مشرفك لدعوة الآخرين، أو اطلب منه أن يجعلك مشرفًا أيضًا.",
+  "settingsOrg.onlyAdminsCanInvite": "يمكن للمسؤولين فقط دعوة الأعضاء",
+  "settingsOrg.invitationPolicyInvalid":
+    "إعداد الدعوات المحفوظ غير صالح، لذلك لا يمكن إلا للمسؤولين الدعوة. اختر إعدادًا لإصلاحه.",
   "settingsApiKeys.approvedOrigins": "المصادر المعتمدة",
   "settingsApiKeys.originsHint":
     "مصدر HTTPS محدد واحد في كل سطر. يمنع الحقل الفارغ الإرسال. يُسمح بـ HTTP المحلي.",
@@ -309,6 +312,12 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "الوكيل",
   "common.you": "أنت",
   "agentPanel.mode": "الوضع",
+  "agentPanel.hostChatFailed": "تعذّر الإرسال إلى الدردشة. حاول مرة أخرى.",
+  "agentPanel.hostChatDraft":
+    "لا يمكن لهذه الدردشة حفظ مسودة. اكتب طلبك في الدردشة.",
+  "agentPanel.hostChatAttachments": "لا يمكن لهذه الدردشة استلام هذه المرفقات.",
+  "agentPanel.hostChatTextOnly":
+    "تم إرسال النص فقط. لا يمكن لهذه الدردشة استلام المرفقات.",
   "agentPanel.uiMode": "واجهة المستخدم",
   "agentPanel.keyScope": "نطاق المفتاح",
   "agentPanel.personalKeyScope": "شخصي",
@@ -621,6 +630,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "الوكلاء المتصلون",
   "mentions.sections.files": "الملفات",
   "mentions.sections.other": "أخرى",
+  "mentions.keyHintClose": "esc إغلاق",
+  "mentions.keyHintMove": "↑↓ تنقّل",
+  "mentions.keyHintPick": "↵ إشارة",
   "mentions.skills": "المهارات",
   "mentions.typeToSearch": "اكتب للبحث...",
   "pastedText.characters": "{{formattedCount}} حرفًا",

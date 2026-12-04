@@ -5,6 +5,8 @@ const UNCLOSED_CONTEXT_PATTERN =
 const STRAY_CONTEXT_CLOSE_PATTERN = /<\/context>/gi;
 const ENCODED_CONTEXT_ATTRIBUTE =
   /\bdata-agentkit-context-encoding=(['"])entities-v1\1/i;
+const APPENDED_CONTEXT_PATTERN =
+  /^([\s\S]*)\n\n<context data-agentkit-context-encoding="entities-v1">\n([\s\S]*)\n<\/context>$/;
 
 function escapeContextMarkup(text: string): string {
   return text.replaceAll("&", "&amp;").replace(/<(?=\/?context\b)/gi, "&lt;");
@@ -25,7 +27,20 @@ export function appendAgentChatContextToMessage(
 ): string {
   const trimmedContext = context.trim();
   if (!trimmedContext) return message;
-  return `${escapeContextMarkup(message)}\n\n<context data-agentkit-context-encoding="entities-v1">\n${escapeContextMarkup(trimmedContext)}\n</context>`;
+  const appended = APPENDED_CONTEXT_PATTERN.exec(message);
+  const authored = appended ? appended[1] : escapeContextMarkup(message);
+  const parts = [appended?.[2], escapeContextMarkup(trimmedContext)].filter(
+    (part): part is string => Boolean(part),
+  );
+  const titled = parts.some((part) => part.startsWith("## "));
+  const body = parts
+    .map((part) =>
+      titled && !part.startsWith("## ")
+        ? `## Active app context\n${part}`
+        : part,
+    )
+    .join("\n\n");
+  return `${authored}\n\n<context data-agentkit-context-encoding="entities-v1">\n${body}\n</context>`;
 }
 
 export function splitAgentKitMessageContext(

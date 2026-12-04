@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "只有管理员可以邀请其他人。请向管理员寻求邀请帮助，或请管理员也将你设为管理员。",
+  "settingsOrg.onlyAdminsCanInvite": "仅管理员可以邀请成员",
+  "settingsOrg.invitationPolicyInvalid":
+    "已保存的邀请设置无效，因此只有管理员可以邀请。请选择一个设置来修复。",
   "settingsApiKeys.approvedOrigins": "已批准的来源",
   "settingsApiKeys.originsHint":
     "每行填写一个准确的 HTTPS 来源。留空将阻止转发。允许本地 HTTP。",
@@ -295,6 +298,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "智能体",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "无法发送到聊天。请重试。",
+  "agentPanel.hostChatDraft": "此聊天无法保存草稿。请在聊天中输入你的请求。",
+  "agentPanel.hostChatAttachments": "此聊天无法接收这些附件。",
+  "agentPanel.hostChatTextOnly": "仅发送了文本。此聊天无法接收附件。",
   "agentPanel.uiMode": "界面",
   "agentPanel.keyScope": "密钥范围",
   "agentPanel.personalKeyScope": "个人",
@@ -594,6 +601,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "已连接的智能体",
   "mentions.sections.files": "文件",
   "mentions.sections.other": "其他",
+  "mentions.keyHintClose": "esc 关闭",
+  "mentions.keyHintMove": "↑↓ 移动",
+  "mentions.keyHintPick": "↵ 标记",
   "mentions.skills": "技能",
   "mentions.typeToSearch": "输入以搜索...",
   "pastedText.characters": "{{formattedCount}} 个字符",

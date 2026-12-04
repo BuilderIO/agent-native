@@ -4,6 +4,7 @@ import {
   requestAgentChatThreadOpen,
   sendToAgentChat,
   setAgentChatContextItem,
+  useHostChat,
 } from "@agent-native/core/client/agent-chat";
 import { useVoiceProviderStatus } from "@agent-native/core/client/agent-chat";
 import { SIDEBAR_STATE_CHANGE_EVENT } from "@agent-native/core/client/agent-chat";
@@ -92,6 +93,10 @@ function ProviderSettingsLink() {
   );
 }
 
+function useComposerHostChat(): boolean {
+  return useHostChat() !== null;
+}
+
 export const coreComposerAdapters: CoreComposerRuntimeAdapters = {
   resolvePath: resolveComposerPath,
   models: {
@@ -102,6 +107,7 @@ export const coreComposerAdapters: CoreComposerRuntimeAdapters = {
   },
   agentChat: {
     sendToAgentChat,
+    useHostChat: useComposerHostChat,
     setContextItem: setAgentChatContextItem,
     requestThreadOpen: requestAgentChatThreadOpen,
     formatContextItems: (items) =>

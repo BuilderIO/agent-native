@@ -30,6 +30,19 @@ describe("splitAgentKitMessageContext", () => {
     });
   });
 
+  it("merges a second append into the block the first one attached", () => {
+    const text = appendAgentChatContextToMessage(
+      appendAgentChatContextToMessage("Make a pricing page", "Design id: d1"),
+      "Selected </context> screen",
+    );
+
+    expect(text.match(/<context /g)).toHaveLength(1);
+    expect(splitAgentKitMessageContext(text)).toEqual({
+      message: "Make a pricing page",
+      context: "Design id: d1\n\nSelected </context> screen",
+    });
+  });
+
   it("preserves authored whitespace before appended context", () => {
     const text = appendAgentChatContextToMessage(
       "Keep this space. \n",

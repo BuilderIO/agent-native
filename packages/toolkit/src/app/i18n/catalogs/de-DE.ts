@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "Nur Administratoren können andere einladen. Bitte deinen Administrator um Hilfe beim Einladen oder darum, dich ebenfalls zum Administrator zu machen.",
+  "settingsOrg.onlyAdminsCanInvite": "Nur Admins können Mitglieder einladen",
+  "settingsOrg.invitationPolicyInvalid":
+    "Die gespeicherte Einladungseinstellung ist ungültig, daher können nur Admins einladen. Wähle eine Einstellung, um sie zu reparieren.",
   "settingsApiKeys.approvedOrigins": "Genehmigte Ursprünge",
   "settingsApiKeys.originsHint":
     "Ein exakter HTTPS-Ursprung pro Zeile. Leer sperrt die Weitergabe. Lokales HTTP ist erlaubt.",
@@ -325,6 +328,14 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agent",
   "common.you": "Du",
   "agentPanel.mode": "Modus",
+  "agentPanel.hostChatFailed":
+    "Konnte nicht an den Chat gesendet werden. Versuche es erneut.",
+  "agentPanel.hostChatDraft":
+    "Dieser Chat kann keinen Entwurf aufnehmen. Gib deine Anfrage im Chat ein.",
+  "agentPanel.hostChatAttachments":
+    "Dieser Chat kann diese Anhänge nicht empfangen.",
+  "agentPanel.hostChatTextOnly":
+    "Nur der Text wurde gesendet. Dieser Chat kann keine Anhänge empfangen.",
   "agentPanel.uiMode": "Benutzeroberfläche",
   "agentPanel.keyScope": "Schlüsselbereich",
   "agentPanel.personalKeyScope": "Persönlich",
@@ -1361,6 +1372,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "Verbundene Agenten",
   "mentions.sections.files": "Dateien",
   "mentions.sections.other": "Andere",
+  "mentions.keyHintClose": "esc schließen",
+  "mentions.keyHintMove": "↑↓ bewegen",
+  "mentions.keyHintPick": "↵ markieren",
   "mentions.skills": "Skills",
   "mentions.typeToSearch": "Zum Suchen eingeben...",
   "pastedText.characters": "{{formattedCount}} Zeichen",

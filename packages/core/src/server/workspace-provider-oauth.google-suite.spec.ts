@@ -185,8 +185,16 @@ async function connectWith(
   if (options.requestedScopes) {
     url.searchParams.set("requestedScopes", options.requestedScopes.join(" "));
   }
+  return runFlow(url.href, provider, options.untick ?? []);
+}
+
+async function runFlow(
+  startUrl: string,
+  provider: "gmail" | "google_calendar" | "google_drive",
+  untick: string[],
+) {
   const started = (await handleWorkspaceProviderOAuthStart(
-    event(url.href),
+    event(startUrl),
     provider,
   )) as Response;
   expect(started).toBeInstanceOf(Response);
@@ -206,7 +214,7 @@ async function connectWith(
     includeGranted:
       location.searchParams.get("include_granted_scopes") === "true",
     requested,
-    untick: options.untick ?? [],
+    untick,
   });
   const callback = new URL(
     required(location.searchParams.get("redirect_uri"), "redirect_uri"),
@@ -216,11 +224,11 @@ async function connectWith(
     "state",
     required(location.searchParams.get("state"), "state"),
   );
-  await handleWorkspaceProviderOAuthCallback(
+  const response = await handleWorkspaceProviderOAuthCallback(
     event(callback.href, cookie),
     provider,
   );
-  return { requested };
+  return { requested, location, response };
 }
 
 function required<T>(value: T | null | undefined, name: string): T {
@@ -400,6 +408,49 @@ describe("one Google account across Mail, Calendar and Drive", () => {
     expect(account.services.find((s) => s.providerId === "gmail")?.state).toBe(
       "connected",
     );
+  });
+
+  it("asks Google once more on the same account when Gmail is left unticked", async () => {
+    const first = await connect("gmail", { untick: [GMAIL_API] });
+
+    expect(await readyFor("mail", "gmail")).toBe(false);
+    const retry = new URL(
+      required(
+        (first.response as Response).headers.get("Location"),
+        "retry Location",
+      ),
+    );
+    expect(retry.pathname).toBe("/_agent-native/connections/oauth/gmail/start");
+    expect(retry.searchParams.get("targetAccountEmail")).toBe(OWNER);
+
+    const second = await runFlow(retry.href, "gmail", []);
+
+    expect(second.location.searchParams.get("login_hint")).toBe(OWNER);
+    expect(second.location.searchParams.get("prompt")).toContain("consent");
+    expect(await readyFor("mail", "gmail")).toBe(true);
+    expect(
+      new URL(
+        required(
+          (second.response as Response).headers.get("Location"),
+          "return Location",
+        ),
+      ).pathname,
+    ).not.toContain("/oauth/");
+  });
+
+  it("reports a failure when the second consent still leaves Gmail unticked", async () => {
+    const first = await connect("gmail", { untick: [GMAIL_API] });
+    const retry = required(
+      (first.response as Response).headers.get("Location"),
+      "retry Location",
+    );
+
+    const second = await runFlow(retry, "gmail", [GMAIL_API]);
+
+    expect(second.response).toEqual({
+      error: expect.stringContaining("Google did not grant the Gmail access"),
+    });
+    expect(await readyFor("mail", "gmail")).toBe(false);
   });
 
   it("hands a desktop-started consent from the system browser back to the app session", async () => {
