@@ -2649,6 +2649,7 @@ const arSA = {
     internationalization: "التدويل",
     localFileMode: "Local File Mode",
     fileUploads: "تحميلات الملفات",
+    stagedUploads: "تحميلات مرحلية",
     deployment: "Deployment",
     deploymentOverview: "نظرة عامة",
     deploymentProviders: "موفرو الاستضافة",

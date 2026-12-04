@@ -84,6 +84,9 @@ import {
   restoreFileContentHistoryOrderToken,
 } from "@/pages/design-editor/history";
 import {
+  remapContentHistory,
+  remapGeometryHistory,
+  remapHistoryChange,
   resolveHistorySelection,
   resolveLocalHistorySelection,
 } from "@/pages/design-editor/history-identity";
@@ -1773,6 +1776,24 @@ export function runRedo({
           return committedEntry;
         });
         entries.splice(0, entries.length, ...remappedEntries);
+        const redoHistory = remapContentHistory(
+          contentRedoStackRef.current,
+          contentRedoSelectionStackRef.current,
+          contentHistorySelectionAfterRef.current,
+          recreatedFileIdRemap,
+        );
+        contentRedoStackRef.current = redoHistory.stack;
+        contentRedoSelectionStackRef.current = redoHistory.selections;
+        geometryRedoStackRef.current = geometryRedoStackRef.current.map(
+          (item) => remapGeometryHistory(item, recreatedFileIdRemap),
+        );
+        localContentRedoStackRef.current = localContentRedoStackRef.current.map(
+          (item) => remapHistoryChange(item, recreatedFileIdRemap),
+        );
+        clipboardPasteRedoStackRef.current =
+          clipboardPasteRedoStackRef.current.map((item) =>
+            remapHistoryChange(item, recreatedFileIdRemap),
+          );
         const remapStackEntry = (item: FileCreationHistoryEntry) => {
           const index = indexByEntry.get(item);
           return index === undefined

@@ -137,7 +137,6 @@ export function useEditorScreenInspector({
     setMode,
     setActiveTool,
     viewMode,
-    setViewMode,
     viewModeRef,
     selectedElement,
     setSelectedElement,
@@ -183,8 +182,6 @@ export function useEditorScreenInspector({
     boardFileId,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScopeRef,
-    persistActiveBreakpoint,
     screenContentNaturalHeightByIdRef,
     screenContentNaturalHeights,
     enqueueFrameGeometryDataSave,
@@ -1374,9 +1371,6 @@ export function useEditorScreenInspector({
       if (breakpointId === "auto") {
         activeBreakpointWidthStateRef.current = undefined;
         setActiveBreakpointWidthState(undefined);
-        if (id) {
-          persistActiveBreakpoint("auto", responsiveEditScopeRef.current);
-        }
         return;
       }
       const bp =
@@ -1385,19 +1379,9 @@ export function useEditorScreenInspector({
       if (!bp) return;
       activeBreakpointWidthStateRef.current = bp.widthPx;
       setActiveBreakpointWidthState(bp.widthPx);
-      if (id) {
-        persistActiveBreakpoint(breakpointId, responsiveEditScopeRef.current);
-      }
     },
-    [id, persistActiveBreakpoint, statesPanelBreakpoints],
+    [statesPanelBreakpoints],
   );
-
-  const handleStatesPanelAddBreakpoint = useCallback(() => {
-    if (viewMode !== "overview") {
-      viewModeRef.current = "overview";
-      setViewMode("overview");
-    }
-  }, [viewMode]);
 
   const statesPanelProps = useMemo(() => {
     if (!id) return undefined;
@@ -1407,7 +1391,6 @@ export function useEditorScreenInspector({
       breakpoints: statesPanelBreakpoints,
       onStateSelect: handleDesignStateSelect,
       onBreakpointSelect: handleStatesPanelBreakpointSelect,
-      onAddBreakpoint: handleStatesPanelAddBreakpoint,
     };
   }, [
     id,
@@ -1416,7 +1399,6 @@ export function useEditorScreenInspector({
     statesPanelBreakpoints,
     handleDesignStateSelect,
     handleStatesPanelBreakpointSelect,
-    handleStatesPanelAddBreakpoint,
   ]);
 
   const handleOpenDesignPreview = useCallback(() => {

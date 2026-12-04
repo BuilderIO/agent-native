@@ -5200,7 +5200,7 @@ it("repairs a stale remote body hash without overwriting a locally diverged docu
   expect(repairedValues[BUILDER_CMS_BODY_SIDECARS_KEY]).toBeTruthy();
   expect(after.status).toBe("hydrated");
   expect(after.version).toBe(
-    `${canonicalHash}:readable-native-images-authoritative-raw-baseline-v9`,
+    `${canonicalHash}:readable-native-images-authoritative-raw-baseline-v10`,
   );
   expect(after.queued).toBeNull();
   expect(builderReadMock.singleEntryCalls).toContainEqual({
@@ -5291,7 +5291,7 @@ it("preserves local content and the source baseline when Builder returns a confl
     documentId,
     position: 0,
     bodyHydrationStatus: "pending",
-    bodyHydrationVersion: `${publishedHash}:readable-native-images-authoritative-raw-baseline-v9`,
+    bodyHydrationVersion: `${publishedHash}:readable-native-images-authoritative-raw-baseline-v10`,
     createdAt: now,
     updatedAt: now,
   });

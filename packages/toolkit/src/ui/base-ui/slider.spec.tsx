@@ -1,13 +1,25 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Slider, type SliderProps } from "./slider.js";
 
-afterEach(cleanup);
+beforeEach(function measureEdgeAlignedThumbsWithoutLayout() {
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
+    function (this: Element) {
+      const width = this.classList.contains("slider-thumb") ? 18 : 200;
+      return new DOMRect(0, 0, width, 18);
+    },
+  );
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 describe("Slider part", () => {
-  it("renders the part structure and one named thumb for a number", () => {
+  it("renders the part structure and one named thumb for a number", async () => {
     const { container } = render(
       <Slider defaultValue={40} thumbLabel="Volume" />,
     );
@@ -17,20 +29,20 @@ describe("Slider part", () => {
     expect(root?.hasAttribute("data-color")).toBe(false);
     expect(root?.querySelector(".slider-control .slider-track")).not.toBeNull();
     expect(root?.querySelector(".slider-indicator")).not.toBeNull();
-    const thumbs = screen.getAllByRole("slider");
+    const thumbs = await screen.findAllByRole("slider");
     expect(thumbs).toHaveLength(1);
     expect(screen.getByRole("slider", { name: "Volume" })).toBeTruthy();
     expect(thumbs[0]?.getAttribute("aria-valuenow")).toBe("40");
   });
 
-  it("renders a thumb per value for a range, named by index", () => {
+  it("renders a thumb per value for a range, named by index", async () => {
     render(
       <Slider
         defaultValue={[20, 80]}
         thumbLabel={(index) => (index === 0 ? "Minimum" : "Maximum")}
       />,
     );
-    expect(screen.getByRole("slider", { name: "Minimum" })).toBeTruthy();
+    expect(await screen.findByRole("slider", { name: "Minimum" })).toBeTruthy();
     expect(screen.getByRole("slider", { name: "Maximum" })).toBeTruthy();
   });
 
@@ -59,7 +71,7 @@ describe("Slider part", () => {
     ).toThrow(/variant="classic" is not one of/);
   });
 
-  it("steps with the arrow keys and reports the value", () => {
+  it("steps with the arrow keys and reports the value", async () => {
     const onValueChange = vi.fn();
     render(
       <Slider
@@ -69,7 +81,7 @@ describe("Slider part", () => {
         onValueChange={onValueChange}
       />,
     );
-    fireEvent.keyDown(screen.getByRole("slider", { name: "Zoom" }), {
+    fireEvent.keyDown(await screen.findByRole("slider", { name: "Zoom" }), {
       key: "ArrowRight",
     });
     expect(onValueChange).toHaveBeenCalledWith(55, expect.anything());

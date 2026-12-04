@@ -1,3 +1,6 @@
+import { actionErrorCode } from "@agent-native/core/client/use-action";
+import { SUB_ITEM_ERROR_CODES } from "@shared/properties";
+
 type Write = { propertyId: string; promise: Promise<unknown> };
 const pending = new Map<string, Set<Write>>();
 const latest = new Map<string, Write>();
@@ -24,6 +27,10 @@ export function trackDocumentPropertyWrite<T>(
       },
       (error: unknown) => {
         if (latest.get(key) !== write) throw error;
+        const code = actionErrorCode(error);
+        if (code !== undefined && SUB_ITEM_ERROR_CODES.includes(code)) {
+          throw error;
+        }
         const errors = failures.get(documentId) ?? new Map<string, unknown>();
         errors.set(propertyId, error);
         failures.set(documentId, errors);

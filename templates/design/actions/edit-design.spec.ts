@@ -154,7 +154,24 @@ describe("edit-design action schema", () => {
     const search = '<p data-agent-native-node-id="old" >One</p>';
     expect(() =>
       applySearchReplaceEdits(content, [{ search, replace: "X" }]),
-    ).toThrow(/matched multiple places/);
+    ).toThrow(/matched .* places/);
+  });
+
+  it("words a stable-id boundary rejection so the review agent reads it as ambiguous", () => {
+    const content = '<p data-agent-native-node-id="live" class="old">Hi</p>';
+    const search = ' data-agent-native-node-id="stale" class="old"';
+    expect(() =>
+      applySearchReplaceEdits(content, [{ search, replace: ' class="new"' }]),
+    ).toThrow(/matched .* places/);
+  });
+
+  it("rejects a whitespace-only stable-id fallback match", () => {
+    const content =
+      '<main><p data-agent-native-node-id="live"  class="item">Hi</p><aside>Keep</aside></main>';
+    const search = '<p data-agent-native-node-id="old" class="item">Hi</p>';
+    expect(() =>
+      applySearchReplaceEdits(content, [{ search, replace: "<p>Updated</p>" }]),
+    ).toThrow(/search text was not found/);
   });
 
   it("tells the agent a rejected batch was not saved and how to recover", () => {
@@ -263,5 +280,23 @@ describe("edit-design action schema", () => {
         "backslash escapes such as \\n where the file has real line breaks, tabs, or quotes (line 2)",
       ),
     });
+  });
+});
+
+describe("stable-id fallback boundaries", () => {
+  it("does not use stable-id fallback to resolve an ambiguous match", () => {
+    const current = `<i data-agent-native-node-id="aa">aa</i>`;
+    expect(() =>
+      applySearchReplaceEdits(current, [{ search: `aa`, replace: `b` }]),
+    ).toThrow(/matched 2 places/);
+  });
+
+  it("does not cut through a stable id attribute during fallback", () => {
+    const current = `<input data-agent-native-node-id="live">`;
+    expect(() =>
+      applySearchReplaceEdits(current, [
+        { search: `input data-agent-native-node-id="old"`, replace: `section` },
+      ]),
+    ).toThrow(/stable-ID boundary/);
   });
 });

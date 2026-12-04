@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { DEFAULT_MODEL } from "../agent/default-model.js";
+import { MODEL_CATALOG } from "../agent/model-catalog.js";
 import {
   upgradeModelForProvider,
   type ModelEngineConfig,
@@ -200,6 +201,9 @@ export async function loadChatModelCatalog(): Promise<ChatModelCatalogLoad> {
               : {}),
             ...(engine.preserveCustomModels
               ? { preserveCustomModels: true }
+              : {}),
+            ...(engine.keepsUnlistedModels
+              ? { keepsUnlistedModels: true }
               : {}),
           },
         ],
@@ -605,7 +609,10 @@ export function useChatModels({
             finish();
             return;
           }
-          applyFallback(true);
+          const savedModelIsKnown =
+            !!selection.selectedEngine &&
+            MODEL_CATALOG.some((entry) => entry.id === selection.selectedModel);
+          applyFallback(!savedModelIsKnown);
           finish();
         })
         .catch(() => {

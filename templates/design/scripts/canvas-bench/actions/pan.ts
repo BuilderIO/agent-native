@@ -8,13 +8,14 @@ import {
   readCamera,
   readShellOrigins,
   round,
+  trackScreenLoads,
   type ActionContext,
   type ActionResult,
   type BoardExtent,
   type CanvasBenchAction,
 } from "../lib.ts";
 
-const PAN_METHOD = 2;
+const PAN_METHOD = 3;
 
 const MIN_LEG_TRAVEL_FRACTION = 0.8;
 const RETURN_TOLERANCE_FRACTION = 0.1;
@@ -71,7 +72,10 @@ async function wheelLeg(
   }
 }
 
-async function calibratePxPerTick(ctx: ActionContext, options: PanOptions) {
+export async function calibratePxPerTick(
+  ctx: ActionContext,
+  options: PanOptions,
+) {
   const horizontal = options.axis === "x";
   const delta = options.wheelDelta ?? WHEEL_DELTA_Y;
   if (
@@ -275,6 +279,7 @@ export async function runPan(
     if (!startCamera) ctx.fail(`run ${run}: canvas camera is unavailable`);
     const expectedTravelPx = ticks * pxPerTick;
     const startOrigins = await readShellOrigins(page);
+    const loadTracker = await trackScreenLoads(ctx);
     const forward = await pan(ctx, "forward", ticks, expectedTravelPx, options);
     const afterForward = await ctx.checkpoint("after-forward");
     if (!afterForward.visible) {
@@ -320,6 +325,7 @@ export async function runPan(
     const sustainedLegs: Leg[] = sweeps
       ? [await sustainedPan(ctx, ticks, sweeps, options)]
       : [];
+    const screenLoads = await loadTracker.finish();
     const endCamera = await readCamera(page);
     if (!endCamera)
       ctx.fail(`run ${run}: canvas camera vanished after the back leg`);
@@ -344,6 +350,7 @@ export async function runPan(
       longFrames: legs.flatMap((leg) => leg.longFrames),
       extra: {
         panMethod: PAN_METHOD,
+        ...screenLoads.extra,
         cameraDistancePx: legs.reduce((sum, leg) => sum + leg.travelPx, 0),
         liveIframesAtEnd: await page
           .locator("iframe[data-design-preview-iframe]")

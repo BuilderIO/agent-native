@@ -1,6 +1,14 @@
 import { createHash } from "node:crypto";
 
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  beforeAll,
+  beforeEach,
+  afterEach,
+  vi,
+} from "vitest";
 
 vi.mock("../../server/builder-oauth.js", () => ({
   BUILDER_OAUTH_SCOPE: "builder:ai:invoke",
@@ -96,6 +104,12 @@ function mockOpenAiEndpointCredentials(options: {
 }
 
 describe("AgentEngine registry", () => {
+  beforeAll(async () => {
+    await import("./registry.js");
+    const { ensureTable } = await import("../../settings/store.js");
+    await ensureTable();
+  });
+
   beforeEach(async () => {
     vi.resetModules();
     const builderOAuth = await import("../../server/builder-oauth.js");
@@ -717,7 +731,10 @@ describe("AgentEngine registry", () => {
         "claude-haiku-5-5",
       );
       expect(normalizeModelForEngine(engine, "gpt-6.1-sol")).toBe(
-        "gpt-6-1-sol",
+        "gpt-6-2-sol",
+      );
+      expect(normalizeModelForEngine(engine, "gemini-3-1-pro")).toBe(
+        "gemini-4-argon",
       );
     });
 
@@ -2117,7 +2134,7 @@ describe("AgentEngine registry", () => {
     });
   });
 
-  describe("detectEngineFromUserSecrets", { timeout: 15_000 }, () => {
+  describe("detectEngineFromUserSecrets", () => {
     beforeEach(() => {
       vi.resetModules();
       vi.doUnmock("../../settings/store.js");
