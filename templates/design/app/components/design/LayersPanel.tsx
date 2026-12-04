@@ -1223,7 +1223,6 @@ function LayersPanelImpl(
         source: "keyboard" | "pointer";
       },
     ) => {
-      // A search filter only hides selected rows; a collapsed group drops them.
       const shownIds = new Set(
         visibleRowsRef.current.map((row) => row.node.id),
       );
