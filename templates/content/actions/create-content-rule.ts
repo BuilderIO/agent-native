@@ -15,7 +15,7 @@ import { contentRuleOutput } from "./_content-rule-output.js";
 export default defineAction({
   searchHints: ["automation", "automate", "when this then that", "trigger"],
   description:
-    "Create an automation rule on a collection. It runs when a row is added, or when a chosen column changes (optionally only to chosen status, select or checkbox values), and sets one column of that row to a fixed value, today's date, the person who made the change, or empty. An optional condition limits it to rows whose status, select or checkbox column has chosen values. The rule runs as you, for every change from the table, a row's page, or an agent, within seconds; a rule's own change starts no other rule. Requires edit access to the collection and the Rules Lab.",
+    "Create an automation rule on a collection. It runs when a row is added, or when a chosen column changes (optionally only to chosen status, select or checkbox values), and either sets one column of that row to a fixed value, today's date, the person who made the change, or empty, or fills one empty text, number, URL, select or multi-select cell with AI from the row's page, following an instruction. An optional condition limits it to rows whose status, select or checkbox column has chosen values. The rule runs as you, for every change from the table, a row's page, or an agent, within seconds; a rule's own change starts no other rule. A Fill with AI rule needs AI set up, never replaces a value, and fills at most 200 cells a day. Requires edit access to the collection and the Rules Lab.",
   mcpTool: true,
   mcpAnnotations: {
     readOnlyHint: false,
@@ -30,7 +30,9 @@ export default defineAction({
       .nullable()
       .optional()
       .describe("Only run for rows whose column has one of these values"),
-    action: contentRuleActionSchema.describe("The column to set and its value"),
+    action: contentRuleActionSchema.describe(
+      "The column to set and its value, or the column to fill with AI and the instruction",
+    ),
     enabled: z
       .boolean()
       .optional()

@@ -147,6 +147,7 @@ export default defineAction({
     enabled: z.boolean().optional().describe("Whether the monitor is active."),
   }),
   http: { method: "POST" },
+  mcpTool: false,
   run: async (args, ctx) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

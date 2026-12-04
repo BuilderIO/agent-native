@@ -2,6 +2,22 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "サブアイテム",
+  subItemsParentColumnName: "親アイテム",
+  addSubItem: "サブアイテムを追加",
+  newSubItemTitle: "新しいサブアイテムのタイトル",
+  openSubItemsOf: "{{title}} のサブアイテムを表示",
+  closeSubItemsOf: "{{title}} のサブアイテムを非表示",
+  subItemsContextRow: "一致するサブアイテムがあるため表示されています",
+  failedToAddSubItem: "サブアイテムを追加できませんでした",
+  subItemAddedAtTopLevel:
+    "行は追加されましたが、サブアイテムにはなりませんでした",
+  subItemLoop:
+    "行をそれ自体やそのサブアイテムの下に入れ子にすることはできません。",
+  subItemOneParent: "行に設定できる親アイテムは 1 つだけです。",
+  failedToTurnOnSubItems: "サブアイテムをオンにできませんでした",
+  searchForAParent: "親アイテムを検索",
+  removeParent: "親アイテムを外す",
   fitToWidth: "幅に合わせる",
   githubLinkTitle: "GitHub フォルダーをリンク",
   githubNewCollectionTitle: "GitHub フォルダーから新しいコレクションを作成",
@@ -738,6 +754,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "ローカル作業コピー",
+  workingCopyAdded: "{{time}}に追加",
+  workingCopyUnavailable: "作業コピーは利用できなくなりました",
+  workingCopyMediaUnavailable:
+    "作業コピーのページには画像やメディアを追加できません。",
+  workingCopyLocalMediaHidden:
+    "作業コピーではローカルのメディアは表示されません。",
+  workingCopyBlockHidden: "このブロックは作業コピーでは表示されません。",
   interruptedPicker:
     "前回フォルダーピッカーが完了しなかったため、このブラウザプロフィールでは無効になっています。Agent-Native Desktop、Chrome、Edge、または別の Chromium ブラウザを使用してください。",
   unsupportedElectron:
@@ -1637,6 +1661,7 @@ const reference = {
 const sidebarPinned = {
   recent: "最近の閲覧",
   customizeSidebar: "サイドバーをカスタマイズ",
+  sections: "サイドバーのセクション",
   noRecentVisits: "最近の閲覧はありません",
   noPinnedItems: "固定された項目はありません",
   showMore: "もっと見る",
@@ -2059,6 +2084,9 @@ const overrides = {
     labRules: "ルール",
     labRulesDescription:
       "行が追加されたときや別の列が変わったときに、コレクションの列を自動で設定します。",
+    labSubItems: "サブアイテム",
+    labSubItemsDescription:
+      "テーブルビューとリストビューでコレクションの行を親の行の下に入れ子にし、各行のページにサブアイテムを一覧表示します。",
     labSlashAdvancedCode: "高度なコードブロック",
     labSlashAdvancedCodeDescription:
       "スラッシュメニューにコードとコードタブのブロックを追加します。",

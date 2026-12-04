@@ -407,9 +407,9 @@ if (!email) {
 }
 ```
 
-瀏覽器會收到 `{ error, errorCode, details }`。`useActionQuery()`、`useActionMutation()` 與 `callAction()` 都會把它暴露成帶有 `status`、`errorCode`、`details` 與 `actionMessage` 的 `Error`。
+瀏覽器會收到 `{ error, errorCode, details }`。`useActionQuery()`、`useActionMutation()` 與 `callAction()` 都會把它暴露成帶有 `status`、`errorCode` 與 `details` 的 `Error`。請使用下文介紹的 `actionErrorMessage()` 顯示其訊息。
 
-`error.message` 會保留 `Action <name> failed:` 前綴，它適合出現在主控台，放進 toast 則讀起來彆扭。`actionErrorMessage()` 只回傳 action 寫下的文字，若無人撰寫則回傳 `undefined`：
+`error.message` 會保留 `Action <name> failed:` 前綴，它適合出現在主控台，放進 toast 則讀起來彆扭。`actionErrorMessage()` 依下列順序選擇訊息。可信、具型別且呼叫端可讀的 4xx 拒絕（例如 `fail()`）會回傳其自身的訊息。沒有時，回傳應用程式已知的目錄文案。否則回傳你傳入的 fallback，未傳入時回傳 `undefined`：
 
 ```tsx
 import {
@@ -423,7 +423,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-網路中斷、代理伺服器回傳的 HTML 錯誤頁，以及單純的狀態行都沒有撰寫訊息，因此它們回傳 `undefined`，而不是一段 UI 會誤顯示的字串。請務必搭配你自己的文案使用。
+非預期的伺服器故障（`action_execution_failed`）、5xx 回應、網路中斷、驗證錯誤、代理伺服器回傳的 HTML 或 JSON 錯誤，以及單純的狀態行，都不會把伺服器或代理伺服器的文字當作 action 撰寫的訊息公開。框架為 agent（`transaction_conflict`、`save_conflict`、`approval_required`、`ui_capability_required`）或請求驗證（`invalid_action_request_body`、`mcp_widget_query_too_large`）撰寫的訊息，同樣不算 action 撰寫的文字。請務必搭配你自己的文案使用。
 
 ### 每種拋出會產生什麼 {#failure-shapes}
 

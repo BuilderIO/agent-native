@@ -24,12 +24,15 @@ import { getDb, schema } from "../db/index.js";
 
 type Db = ReturnType<typeof getDb>;
 
-export interface ContentRuleWrite {
-  ruleId: string;
-  ruleVersion: number;
-  runId: string;
-  leaseToken: string;
-}
+export type ContentRuleWrite =
+  | {
+      kind: "set";
+      ruleId: string;
+      ruleVersion: number;
+      runId: string;
+      leaseToken: string;
+    }
+  | { kind: "fill"; runId: string };
 
 const ruleWriteScope = new AsyncLocalStorage<ContentRuleWrite>();
 
@@ -52,6 +55,20 @@ export function runAsContentRuleWrite<T>(
 }
 
 async function assertRuleRunHeld(db: Db, write: ContentRuleWrite) {
+  if (write.kind === "fill") {
+    const filling = await db
+      .select({ id: schema.contentRuleRuns.id })
+      .from(schema.contentRuleRuns)
+      .where(
+        and(
+          eq(schema.contentRuleRuns.id, write.runId),
+          eq(schema.contentRuleRuns.status, "filling"),
+        ),
+      )
+      .for("update");
+    if (!filling.length) throw new ContentRuleRunSuperseded();
+    return;
+  }
   const rule = await db
     .select({ id: schema.contentRules.id })
     .from(schema.contentRules)

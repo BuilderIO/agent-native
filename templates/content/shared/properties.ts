@@ -50,6 +50,24 @@ export function normalizeRelationIds(value: unknown): string[] {
   return ids;
 }
 
+export function isSubItemsParentProperty(definition: {
+  type: string;
+  options: DocumentPropertyOptions;
+}): boolean {
+  return (
+    definition.type === "relation" &&
+    definition.options.relation?.parent === true
+  );
+}
+
+export const SUB_ITEM_LOOP_MESSAGE =
+  "A row can't be nested under itself or under one of its own sub-items.";
+
+export const SUB_ITEM_ERROR_CODES: readonly string[] = [
+  "SUB_ITEM_LOOP",
+  "SUB_ITEM_ONE_PARENT",
+];
+
 export const CREATABLE_DOCUMENT_PROPERTY_TYPES = [
   "text",
   "number",
@@ -136,6 +154,7 @@ export interface DocumentPropertyOptions {
   formula?: string;
   relation?: {
     databaseId?: string | null;
+    parent?: boolean;
   };
   blocks?: {
     primary?: boolean;
@@ -374,6 +393,7 @@ export function parsePropertyOptions(
                 typeof parsed.relation.databaseId === "string"
                   ? parsed.relation.databaseId
                   : null,
+              ...(parsed.relation.parent === true ? { parent: true } : {}),
             }
           : undefined,
       blocks:

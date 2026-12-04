@@ -368,6 +368,9 @@ const overrides = {
       "在 Content 中連接並重複使用受管治的參考上下文。",
     labRules: "規則",
     labRulesDescription: "在新增列或其他欄位變更時，自動設定集合中的某個欄位。",
+    labSubItems: "子項目",
+    labSubItemsDescription:
+      "在表格和清單檢視中將集合的行巢狀置於父行之下，並在每一行的頁面上列出其子項目。",
     labSlashAdvancedCode: "進階程式碼區塊",
     labSlashAdvancedCodeDescription: "在斜線選單中加入程式碼和程式碼分頁區塊。",
     labSlashLayouts: "版面配置區塊",
@@ -1554,6 +1557,20 @@ const overrides = {
     agentHelp: "請幫忙處理這個。",
   },
   database: {
+    subItems: "子項目",
+    subItemsParentColumnName: "父項目",
+    addSubItem: "新增子項目",
+    newSubItemTitle: "新子項目標題",
+    openSubItemsOf: "展開 {{title}} 的子項目",
+    closeSubItemsOf: "收合 {{title}} 的子項目",
+    subItemsContextRow: "因有子項目相符而顯示",
+    failedToAddSubItem: "無法新增子項目",
+    subItemAddedAtTopLevel: "已新增該行，但未能將其設為子項目",
+    subItemLoop: "行不能巢狀置於自身或其子項目之下。",
+    subItemOneParent: "一行只能有一個父項目。",
+    failedToTurnOnSubItems: "無法開啟子項目",
+    searchForAParent: "搜尋父項目",
+    removeParent: "移除父項目",
     githubLinkTitle: "連結 GitHub 資料夾",
     githubNewCollectionTitle: "從 GitHub 資料夾建立新集合",
     githubLinkDescription:
@@ -2386,6 +2403,12 @@ const overrides = {
     fillStoppedAnnouncement: "已停止填入{{name}}。",
   },
   localFiles: {
+    localWorkingCopies: "本機工作副本",
+    workingCopyAdded: "{{time}}新增",
+    workingCopyUnavailable: "工作副本已無法使用",
+    workingCopyMediaUnavailable: "無法在工作副本頁面中加入圖片和媒體。",
+    workingCopyLocalMediaHidden: "工作副本中不會顯示本機媒體。",
+    workingCopyBlockHidden: "工作副本中不會顯示此區塊。",
     interruptedPicker:
       "上次資料夾選擇器未能完成，因此已在此瀏覽器設定檔中停用。請使用 Agent-Native Desktop、Chrome、Edge 或其他 Chromium 瀏覽器。",
     unsupportedElectron:
@@ -2467,6 +2490,7 @@ const overrides = {
     pinned: "已釘選",
     recent: "最近瀏覽",
     customizeSidebar: "自訂側邊欄",
+    sections: "側邊欄區塊",
     noRecentVisits: "尚無最近瀏覽記錄",
     noPinnedItems: "尚無已釘選項目",
     showMore: "顯示更多",

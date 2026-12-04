@@ -4,6 +4,7 @@ import { ActionContractError } from "@agent-native/core";
 import { getUserLabEnabled } from "@agent-native/core/labs/server";
 import {
   getRequestOrgId,
+  isAgentChatAiSetupReady,
   recordChange,
   runWithRequestContext,
 } from "@agent-native/core/server";
@@ -18,6 +19,7 @@ import {
   asc,
   desc,
   eq,
+  gt,
   inArray,
   isNull,
   lt,
@@ -42,6 +44,9 @@ import {
 } from "../../actions/_database-row-mutation.js";
 import { getDatabaseById } from "../../actions/_property-utils.js";
 import {
+  CONTENT_RULE_DAILY_FILL_LIMIT,
+  CONTENT_RULE_FILL_CONCURRENCY,
+  CONTENT_RULE_FILL_WINDOW_MS,
   CONTENT_RULE_MAX_PER_COLLECTION,
   CONTENT_RULE_RUNS_LIMIT,
   contentRuleActionSchema,
@@ -49,11 +54,14 @@ import {
   contentRuleConditionSchema,
   contentRuleTriggerSchema,
   isContentRuleChoiceType,
+  isContentRuleFillType,
   isContentRuleSetType,
   type ContentRule,
   type ContentRuleAction,
   type ContentRuleCondition,
+  type ContentRuleDailyFills,
   type ContentRuleEventType,
+  type ContentRuleFilledValue,
   type ContentRulePausedReason,
   type ContentRuleRun,
   type ContentRuleRunStatus,
@@ -62,10 +70,16 @@ import {
 } from "../../shared/content-rules.js";
 import { CONTENT_RULES } from "../../shared/labs.js";
 import {
+  isEmptyPropertyValue,
   parsePropertyOptions,
   parsePropertyValue,
 } from "../../shared/properties.js";
 import { getDb, schema } from "../db/index.js";
+import {
+  advanceColumnFill,
+  insertRuleColumnFill,
+  ruleFillIdForRun,
+} from "./column-fill.js";
 import {
   ContentRuleRunSuperseded,
   runAsContentRuleWrite,
@@ -77,6 +91,8 @@ type ContentDatabaseRow = typeof schema.contentDatabases.$inferSelect;
 type RuleRow = typeof schema.contentRules.$inferSelect;
 type RunRow = typeof schema.contentRuleRuns.$inferSelect;
 type DefinitionRow = typeof schema.documentPropertyDefinitions.$inferSelect;
+type SetAction = Extract<ContentRuleAction, { kind: "set" }>;
+type FillAction = Extract<ContentRuleAction, { kind: "fill-ai" }>;
 
 const LEASE_MS = 60_000;
 const CLAIM_BATCH = 20;
@@ -84,6 +100,9 @@ const SETTLED_RETENTION_MS = 7 * 24 * 60 * 60_000;
 const FAILED_RETENTION_MS = 30 * 24 * 60 * 60_000;
 const PURGE_BATCH = 1_000;
 const MAX_ERROR_CHARS = 500;
+const FILL_PACE_MS = 20_000;
+const FILLING_RECONCILE_AFTER_MS = 2 * 60_000;
+const FILLING_RECONCILE_BATCH = 50;
 
 function nowIso() {
   return new Date().toISOString();
@@ -101,6 +120,14 @@ function invalidRule(message: string): ActionContractError {
     errorCode: "CONTENT_RULE_INVALID",
     statusCode: 400,
   });
+}
+
+async function requireAiSetup(): Promise<void> {
+  if (await isAgentChatAiSetupReady()) return;
+  throw new ActionContractError(
+    "Set up AI before saving a rule that fills a column with AI.",
+    { errorCode: "AI_SETUP_REQUIRED", statusCode: 403 },
+  );
 }
 
 function currentUserEmail(): string {
@@ -152,7 +179,10 @@ function parseRule(row: RuleRow): ParsedRule | null {
   return { row, trigger, condition, action };
 }
 
-function serializeContentRule(parsed: ParsedRule): ContentRule {
+function serializeContentRule(
+  parsed: ParsedRule,
+  dailyFills: ContentRuleDailyFills | null = null,
+): ContentRule {
   return {
     id: parsed.row.id,
     databaseId: parsed.row.databaseId,
@@ -164,6 +194,7 @@ function serializeContentRule(parsed: ParsedRule): ContentRule {
     action: parsed.action,
     pausedReason: (parsed.row.pausedReason ??
       null) as ContentRulePausedReason | null,
+    dailyFills,
     createdBy: parsed.row.createdBy,
     createdAt: parsed.row.createdAt,
     updatedAt: parsed.row.updatedAt,
@@ -285,18 +316,31 @@ async function validateRule(
       "condition",
     );
   }
-  const target = definitions.find(
-    (entry) => entry.id === rule.action.propertyId,
-  );
-  if (!target) throw invalidRule("The column to set doesn't exist.");
+  const action = rule.action;
+  const target = definitions.find((entry) => entry.id === action.propertyId);
+  if (!target) {
+    throw invalidRule(
+      action.kind === "fill-ai"
+        ? "The column to fill doesn't exist."
+        : "The column to set doesn't exist.",
+    );
+  }
   const contract = await getDatabaseMutationContract(mutationTarget(database));
   const writable = contract.properties.find(
     (property) => property.id === target.id,
   )?.writable;
+  if (action.kind === "fill-ai") {
+    if (!writable || target.systemRole || !isContentRuleFillType(target.type)) {
+      throw invalidRule(
+        `Fill with AI fills text, number, URL, select and multi-select columns, so a rule can't fill the "${target.name}" column.`,
+      );
+    }
+    return;
+  }
   if (!writable || !isContentRuleSetType(target.type)) {
     throw invalidRule(`A rule can't set the "${target.name}" column.`);
   }
-  const value = rule.action.value;
+  const value = action.value;
   if (value.kind === "today" && target.type !== "date") {
     throw invalidRule("Only a date column can be set to today.");
   }
@@ -333,10 +377,52 @@ export async function listContentRules(databaseId: string) {
     .from(schema.contentRules)
     .where(eq(schema.contentRules.databaseId, database.id))
     .orderBy(asc(schema.contentRules.createdAt), asc(schema.contentRules.id));
-  return rows.flatMap((row) => {
+  const result: ContentRule[] = [];
+  for (const row of rows) {
     const parsed = parseRule(row);
-    return parsed ? [serializeContentRule(parsed)] : [];
-  });
+    if (!parsed) continue;
+    result.push(
+      serializeContentRule(
+        parsed,
+        parsed.action.kind === "fill-ai" ? await ruleDailyFills(row.id) : null,
+      ),
+    );
+  }
+  return result;
+}
+
+async function ruleDailyFills(
+  ruleId: string,
+  db: ReturnType<typeof getDb> = getDb(),
+): Promise<ContentRuleDailyFills> {
+  const fills = schema.contentColumnFills;
+  const recent = await db
+    .select({ createdAt: fills.createdAt })
+    .from(fills)
+    .where(
+      and(
+        eq(fills.ruleId, ruleId),
+        gt(
+          fills.createdAt,
+          new Date(Date.now() - CONTENT_RULE_FILL_WINDOW_MS).toISOString(),
+        ),
+      ),
+    )
+    .orderBy(desc(fills.createdAt))
+    .limit(CONTENT_RULE_DAILY_FILL_LIMIT);
+  const oldest =
+    recent.length >= CONTENT_RULE_DAILY_FILL_LIMIT
+      ? recent[recent.length - 1]
+      : undefined;
+  return {
+    used: recent.length,
+    limit: CONTENT_RULE_DAILY_FILL_LIMIT,
+    resumesAt: oldest
+      ? new Date(
+          Date.parse(oldest.createdAt) + CONTENT_RULE_FILL_WINDOW_MS,
+        ).toISOString()
+      : null,
+  };
 }
 
 export async function createContentRule(input: {
@@ -354,6 +440,9 @@ export async function createContentRule(input: {
     action: input.action,
   };
   await validateRule(database, rule);
+  if (rule.action.kind === "fill-ai" && (input.enabled ?? true)) {
+    await requireAiSetup();
+  }
   const counted = firstRow(
     await getDb()
       .select({ count: sql<number>`count(*)` })
@@ -385,7 +474,11 @@ export async function createContentRule(input: {
     updatedAt: now,
   };
   await getDb().insert(schema.contentRules).values(row);
-  return serializeContentRule(requireParsed(row));
+  const parsed = requireParsed(row);
+  return serializeContentRule(
+    parsed,
+    parsed.action.kind === "fill-ai" ? await ruleDailyFills(row.id) : null,
+  );
 }
 
 export async function updateContentRule(input: {
@@ -425,6 +518,9 @@ export async function updateContentRule(input: {
     input.condition !== undefined ||
     input.action !== undefined;
   if (definitionChanged) await validateRule(database, next);
+  if (next.action.kind === "fill-ai" && (input.enabled ?? existing.enabled)) {
+    await requireAiSetup();
+  }
   const now = nowIso();
   const row = firstRow(
     await getDb()
@@ -454,7 +550,11 @@ export async function updateContentRule(input: {
       { errorCode: "CONTENT_RULE_VERSION_CONFLICT", statusCode: 409 },
     );
   }
-  return serializeContentRule(requireParsed(row));
+  const parsed = requireParsed(row);
+  return serializeContentRule(
+    parsed,
+    parsed.action.kind === "fill-ai" ? await ruleDailyFills(row.id) : null,
+  );
 }
 
 export async function deleteContentRule(ruleId: string): Promise<void> {
@@ -471,6 +571,25 @@ export async function deleteContentRule(ruleId: string): Promise<void> {
   });
 }
 
+function runValue(run: RunRow): ContentRuleFilledValue | null {
+  if (!run.resultJson) return null;
+  let value: unknown;
+  try {
+    value = JSON.parse(run.resultJson);
+    // coercion-ok: a value this module wrote that won't parse shows as no value; the run's status still says what happened
+  } catch {
+    return null;
+  }
+  if (typeof value === "string" || typeof value === "number") return value;
+  if (
+    Array.isArray(value) &&
+    value.every((entry) => typeof entry === "string")
+  ) {
+    return value;
+  }
+  return null;
+}
+
 function serializeRun(run: RunRow, rowTitle: string | null): ContentRuleRun {
   return {
     id: run.id,
@@ -484,6 +603,7 @@ function serializeRun(run: RunRow, rowTitle: string | null): ContentRuleRun {
     status: run.status as ContentRuleRunStatus,
     reason: (run.reason ?? null) as ContentRuleSkipReason | null,
     error: run.lastError,
+    value: runValue(run),
     repeat: run.repeat,
     attempts: run.attempts,
     nextAttemptAt: run.status === "pending" ? run.nextAttemptAt : null,
@@ -536,7 +656,10 @@ export async function listContentRuleRuns(input: {
 
 type RunOutcome =
   | { status: "done"; repeat: boolean }
-  | { status: "skipped"; reason: ContentRuleSkipReason };
+  | { status: "skipped"; reason: ContentRuleSkipReason }
+  | { status: "failed"; error: string }
+  | { status: "filling" }
+  | { status: "waiting"; until: string; reason: ContentRuleSkipReason | null };
 
 function columnMissing(message: string): ActionContractError {
   return new ActionContractError(message, {
@@ -597,10 +720,7 @@ async function pauseRule(rule: RuleRow, reason: ContentRulePausedReason) {
     );
 }
 
-function ruleValue(
-  action: ContentRuleAction,
-  run: RunRow,
-): { value: unknown } | null {
+function ruleValue(action: SetAction, run: RunRow): { value: unknown } | null {
   switch (action.value.kind) {
     case "fixed":
       return { value: action.value.value };
@@ -666,18 +786,44 @@ async function applyRule(parsed: ParsedRule, run: RunRow): Promise<RunOutcome> {
       return skip("condition-false");
     }
   }
+  const action = parsed.action;
   const definition = context.definitions.find(
-    (entry) => entry.id === parsed.action.propertyId,
+    (entry) => entry.id === action.propertyId,
   );
-  if (!definition)
-    throw columnMissing("The column this rule sets was deleted.");
-  const resolved = ruleValue(parsed.action, run);
+  if (!definition) {
+    throw columnMissing(
+      action.kind === "fill-ai"
+        ? "The column this rule fills was deleted."
+        : "The column this rule sets was deleted.",
+    );
+  }
+  if (action.kind === "fill-ai") {
+    const stored = parsePropertyValue(
+      snapshot.values.get(definition.id) ?? null,
+    );
+    if (!isEmptyPropertyValue(stored)) return skip("already-set");
+    if (definition.systemRole || !isContentRuleFillType(definition.type)) {
+      return {
+        status: "failed",
+        error: `Fill with AI can't fill the "${definition.name}" column.`,
+      };
+    }
+    if (!(await isAgentChatAiSetupReady())) {
+      return {
+        status: "failed",
+        error: "AI isn't set up for the person who saved this rule.",
+      };
+    }
+    return startRuleFill(parsed, action, run, database);
+  }
+  const resolved = ruleValue(action, run);
   if (!resolved) return skip("no-actor");
   const normalized = await strictValue(definition, resolved.value);
   const stored = snapshot.values.get(definition.id) ?? "null";
   if (JSON.stringify(normalized) === stored) return skip("already-set");
   const contract = await getDatabaseMutationContract(target);
   const write = {
+    kind: "set" as const,
     ruleId: rule.id,
     ruleVersion: rule.version,
     runId: run.id,
@@ -706,6 +852,150 @@ async function applyRule(parsed: ParsedRule, run: RunRow): Promise<RunOutcome> {
     });
   }
   return { status: "done", repeat: false };
+}
+
+async function startRuleFill(
+  parsed: ParsedRule,
+  action: FillAction,
+  run: RunRow,
+  database: ContentDatabaseRow,
+): Promise<RunOutcome> {
+  const rule = parsed.row;
+  const fills = schema.contentColumnFills;
+  const runs = schema.contentRuleRuns;
+  const started = await getDb().transaction(
+    async (tx): Promise<RunOutcome | { status: "started"; fillId: string }> => {
+      const held = await tx
+        .select({ id: schema.contentRules.id })
+        .from(schema.contentRules)
+        .where(
+          and(
+            eq(schema.contentRules.id, rule.id),
+            eq(schema.contentRules.version, rule.version),
+            eq(schema.contentRules.enabled, true),
+            isNull(schema.contentRules.pausedReason),
+          ),
+        )
+        .for("update");
+      const claimed = await tx
+        .select({ id: runs.id })
+        .from(runs)
+        .where(
+          and(
+            eq(runs.id, run.id),
+            eq(runs.leaseToken, run.leaseToken ?? ""),
+            eq(runs.status, "pending"),
+          ),
+        )
+        .for("update");
+      if (!held.length || !claimed.length) {
+        throw new ContentRuleRunSuperseded();
+      }
+      const active = firstRow(
+        await tx
+          .select({ count: sql<number>`count(*)` })
+          .from(fills)
+          .where(
+            and(
+              eq(fills.ruleId, rule.id),
+              inArray(fills.status, ["running", "stopping"]),
+            ),
+          ),
+      );
+      if (Number(active?.count ?? 0) >= CONTENT_RULE_FILL_CONCURRENCY) {
+        return {
+          status: "waiting",
+          until: new Date(Date.now() + FILL_PACE_MS).toISOString(),
+          reason: null,
+        };
+      }
+      const daily = await ruleDailyFills(
+        rule.id,
+        tx as unknown as ReturnType<typeof getDb>,
+      );
+      if (daily.resumesAt) {
+        return {
+          status: "waiting",
+          until: daily.resumesAt,
+          reason: "daily-limit",
+        };
+      }
+      const fillId = await insertRuleColumnFill(
+        tx as unknown as ReturnType<typeof getDb>,
+        {
+          ruleId: rule.id,
+          runId: run.id,
+          ownerEmail: rule.ownerEmail,
+          orgId: rule.orgId,
+          databaseId: database.id,
+          databaseDocumentId: database.documentId,
+          propertyId: action.propertyId,
+          instruction: action.instruction,
+          documentId: run.documentId,
+        },
+      );
+      await tx
+        .update(runs)
+        .set({
+          status: "filling",
+          reason: null,
+          lastError: null,
+          leaseToken: null,
+          leaseExpiresAt: null,
+          updatedAt: nowIso(),
+        })
+        .where(eq(runs.id, run.id));
+      return { status: "started", fillId };
+    },
+  );
+  if (started.status !== "started") return started;
+  await advanceColumnFill(started.fillId);
+  for (const documentId of [database.documentId, run.documentId]) {
+    recordChange({
+      source: "action",
+      type: "change",
+      key: "start-column-fill",
+      owner: database.ownerEmail,
+      ...documentChangeResource(documentId),
+    });
+  }
+  return { status: "filling" };
+}
+
+export async function reconcileFillingContentRuleRuns(): Promise<number> {
+  const runs = schema.contentRuleRuns;
+  const stale = await getDb()
+    .select({ id: runs.id })
+    .from(runs)
+    .where(
+      and(
+        eq(runs.status, "filling"),
+        lt(
+          runs.updatedAt,
+          new Date(Date.now() - FILLING_RECONCILE_AFTER_MS).toISOString(),
+        ),
+      ),
+    )
+    .orderBy(asc(runs.updatedAt))
+    .limit(FILLING_RECONCILE_BATCH);
+  for (const run of stale) {
+    const fillId = await ruleFillIdForRun(run.id);
+    if (fillId) {
+      await advanceColumnFill(fillId);
+      continue;
+    }
+    const now = nowIso();
+    await getDb()
+      .update(runs)
+      .set({
+        status: "failed",
+        lastError: "The fill this run started is gone.",
+        settledAt: now,
+        updatedAt: now,
+      })
+      .where(and(eq(runs.id, run.id), eq(runs.status, "filling")));
+  }
+  return stale.length;
 }
 
 async function ruleGate(
@@ -766,23 +1056,44 @@ export async function executeContentRuleRun(run: RunRow): Promise<void> {
   try {
     const outcome = await runOnce(run);
     const now = nowIso();
-    await settle(
-      run,
-      outcome.status === "done"
-        ? {
-            status: "done",
-            reason: null,
-            repeat: outcome.repeat,
-            lastError: null,
-            settledAt: now,
-          }
-        : {
-            status: "skipped",
-            reason: outcome.reason,
-            lastError: null,
-            settledAt: now,
-          },
-    );
+    switch (outcome.status) {
+      case "filling":
+        return;
+      case "waiting":
+        await settle(run, {
+          status: "pending",
+          reason: outcome.reason,
+          lastError: null,
+          attempts: Math.max(run.attempts - 1, 0),
+          nextAttemptAt: outcome.until,
+        });
+        return;
+      case "failed":
+        await settle(run, {
+          status: "failed",
+          reason: null,
+          lastError: errorText(outcome.error),
+          settledAt: now,
+        });
+        return;
+      case "done":
+        await settle(run, {
+          status: "done",
+          reason: null,
+          repeat: outcome.repeat,
+          lastError: null,
+          settledAt: now,
+        });
+        return;
+      case "skipped":
+        await settle(run, {
+          status: "skipped",
+          reason: outcome.reason,
+          lastError: null,
+          settledAt: now,
+        });
+        return;
+    }
   } catch (error) {
     const gate = await ruleGate(run);
     if ("skip" in gate) {
@@ -952,6 +1263,15 @@ export async function purgeSettledContentRuleRuns(): Promise<number> {
   return old.length + orphaned.length;
 }
 
+export async function sweepContentRuleRuns(context: {
+  deadlineAt: number;
+  signal?: AbortSignal;
+}): Promise<void> {
+  await drainContentRuleRuns(context);
+  await reconcileFillingContentRuleRuns();
+  await purgeSettledContentRuleRuns();
+}
+
 export async function nextContentRuleRunDueAt(): Promise<number | null> {
   const runs = schema.contentRuleRuns;
   const next = firstRow(
@@ -962,5 +1282,17 @@ export async function nextContentRuleRunDueAt(): Promise<number | null> {
       .orderBy(asc(runs.nextAttemptAt))
       .limit(1),
   );
-  return next ? Math.max(Date.parse(next.nextAttemptAt), Date.now()) : null;
+  const filling = firstRow(
+    await getDb()
+      .select({ updatedAt: runs.updatedAt })
+      .from(runs)
+      .where(eq(runs.status, "filling"))
+      .orderBy(asc(runs.updatedAt))
+      .limit(1),
+  );
+  const due = [
+    next ? Date.parse(next.nextAttemptAt) : null,
+    filling ? Date.parse(filling.updatedAt) + FILLING_RECONCILE_AFTER_MS : null,
+  ].filter((at): at is number => at !== null);
+  return due.length ? Math.max(Math.min(...due), Date.now()) : null;
 }
