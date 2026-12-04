@@ -29,8 +29,18 @@ export function appendAgentChatContextToMessage(
   if (!trimmedContext) return message;
   const appended = APPENDED_CONTEXT_PATTERN.exec(message);
   const authored = appended ? appended[1] : escapeContextMarkup(message);
-  const body = [appended?.[2], escapeContextMarkup(trimmedContext)]
-    .filter(Boolean)
+  const parts = [appended?.[2], escapeContextMarkup(trimmedContext)].filter(
+    (part): part is string => Boolean(part),
+  );
+  // Readers split a block into items at "## " headings, so an untitled item
+  // needs one of its own before it can share a block with titled items.
+  const titled = parts.some((part) => part.startsWith("## "));
+  const body = parts
+    .map((part) =>
+      titled && !part.startsWith("## ")
+        ? `## Active app context\n${part}`
+        : part,
+    )
     .join("\n\n");
   return `${authored}\n\n<context data-agentkit-context-encoding="entities-v1">\n${body}\n</context>`;
 }
