@@ -338,10 +338,13 @@ export interface AgentActionStopOptions {
 
 export { ActionPostCommitError, isActionError, isActionPostCommitError };
 
+const authoredActionErrors = new WeakSet<object>();
+
 export interface ActionContractErrorOptions {
   errorCode: string;
   details?: Record<string, unknown>;
   statusCode?: number;
+  authored?: boolean;
 }
 
 export class ActionContractError extends PortableActionError {
@@ -352,6 +355,14 @@ export class ActionContractError extends PortableActionError {
       ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "ActionContractError";
+    if (options.authored === true) {
+      if (this.errorCode === ACTION_EXECUTION_FAILED_ERROR_CODE) {
+        throw new TypeError(
+          `${ACTION_EXECUTION_FAILED_ERROR_CODE} is reserved for unexpected action failures.`,
+        );
+      }
+      authoredActionErrors.add(this);
+    }
   }
 }
 
@@ -369,8 +380,6 @@ export function isActionContractError(
   );
 }
 
-const authoredActionErrors = new WeakSet<object>();
-
 export function isAuthoredActionError(error: unknown): boolean {
   return (
     typeof error === "object" &&
@@ -379,26 +388,15 @@ export function isAuthoredActionError(error: unknown): boolean {
   );
 }
 
-function throwAuthoredActionError(error: ActionContractError): never {
-  if (error.errorCode === ACTION_EXECUTION_FAILED_ERROR_CODE) {
-    throw new TypeError(
-      `${ACTION_EXECUTION_FAILED_ERROR_CODE} is reserved for unexpected action failures.`,
-    );
-  }
-  authoredActionErrors.add(error);
-  throw error;
-}
-
 export type FailOptions = ActionFailOptions;
 
 export function fail(message: string, options: FailOptions = {}): never {
-  throwAuthoredActionError(
-    new ActionContractError(message, {
-      errorCode: options.errorCode ?? "action_failed",
-      statusCode: options.statusCode ?? options.status ?? 400,
-      ...(options.details === undefined ? {} : { details: options.details }),
-    }),
-  );
+  throw new ActionContractError(message, {
+    errorCode: options.errorCode ?? "action_failed",
+    statusCode: options.statusCode ?? options.status ?? 400,
+    ...(options.details === undefined ? {} : { details: options.details }),
+    authored: true,
+  });
 }
 
 /**
@@ -429,10 +427,13 @@ export function defineActionErrors<const TCode extends string>(
     codes: base.codes,
     fail: (message, errorCode, options = {}) =>
       fail(message, { ...options, errorCode }),
-    noWrite: (message, errorCode, options = {}) =>
-      throwAuthoredActionError(
-        new NoWriteError(message, { ...options, errorCode }),
-      ),
+    noWrite: (message, errorCode, options = {}) => {
+      throw new NoWriteError(message, {
+        ...options,
+        errorCode,
+        authored: true,
+      });
+    },
   };
   return Object.freeze(errors);
 }
@@ -450,11 +451,14 @@ export function defineActionErrors<const TCode extends string>(
 export class NoWriteError extends ActionContractError {
   readonly noWrite = true;
 
-  constructor(message: string, options: FailOptions = {}) {
+  constructor(
+    message: string,
+    options: FailOptions & Pick<ActionContractErrorOptions, "authored"> = {},
+  ) {
     super(message, {
+      ...options,
       errorCode: options.errorCode ?? "action_failed",
       statusCode: options.statusCode ?? 400,
-      ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "NoWriteError";
   }
@@ -939,13 +943,12 @@ function withCommittedEffect(error: unknown): unknown {
   if (actionFailureEffect(error) !== "none") return error;
   // Its claim holds only for the call that raised it.
   if (isNoWriteError(error)) {
-    const copy = new ActionContractError(error.message, {
+    return new ActionContractError(error.message, {
       errorCode: error.errorCode,
       statusCode: error.statusCode,
       ...(error.details === undefined ? {} : { details: error.details }),
+      authored: isAuthoredActionError(error),
     });
-    if (isAuthoredActionError(error)) authoredActionErrors.add(copy);
-    return copy;
   }
   if (isActionOutputContractError(error)) {
     return new ActionOutputContractError({

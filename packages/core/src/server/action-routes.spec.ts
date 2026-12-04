@@ -1844,6 +1844,32 @@ describe("mountActionRoutes", () => {
       );
     });
 
+    it.each([false, true])(
+      "marks a nameTaken() refusal and shows the suggested name (noWrite: %s)",
+      async (noWrite) => {
+        const { nameTaken } = await import("../free-name/server.js");
+        const { actionErrorMessage, callAction } =
+          await import("../client/use-action.js");
+        const { result, status, headers } = await failWith(() => {
+          throw nameTaken("file", "x.html", "x-2.html", { noWrite });
+        });
+        expect(status).toBe(409);
+        expect(result).toMatchObject({
+          errorCode: "name_taken",
+          details: { name: "x.html", suggestion: "x-2.html" },
+        });
+        expect(headers).toHaveProperty("x-agent-native-action-message", "1");
+
+        vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+          Response.json(result, { status, headers }),
+        );
+        const error = await callAction("updateItem").catch((err) => err);
+        expect(actionErrorMessage(error, "Could not update the item.")).toBe(
+          'A file named "x.html" already exists. Pick another name, such as "x-2.html", which is free.',
+        );
+      },
+    );
+
     it("does not mark a fail() 5xx with a validation-like message", async () => {
       const { fail } = await import("../action.js");
       const { status, headers } = await failWith(() =>
