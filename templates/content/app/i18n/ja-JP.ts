@@ -1661,6 +1661,7 @@ const reference = {
 const sidebarPinned = {
   recent: "最近の閲覧",
   customizeSidebar: "サイドバーをカスタマイズ",
+  sections: "サイドバーのセクション",
   noRecentVisits: "最近の閲覧はありません",
   noPinnedItems: "固定された項目はありません",
   showMore: "もっと見る",

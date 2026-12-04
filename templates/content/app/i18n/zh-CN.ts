@@ -1681,6 +1681,7 @@ const reference = {
 const sidebarPinned = {
   recent: "最近访问",
   customizeSidebar: "自定义侧边栏",
+  sections: "侧边栏分区",
   noRecentVisits: "暂无最近访问记录",
   noPinnedItems: "暂无已固定项目",
   showMore: "显示更多",

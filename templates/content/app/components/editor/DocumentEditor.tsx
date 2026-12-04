@@ -299,6 +299,7 @@ import {
 } from "./displaced-typing";
 import { shouldUseLiveDocumentCollaboration } from "./document-collaboration";
 import {
+  DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
   DOCUMENT_EDITOR_COLUMN_CONTAINER_CLASS_NAME,
   DOCUMENT_EDITOR_DATABASE_TITLE_SIZE_CLASS_NAME,
   DOCUMENT_EDITOR_PAGE_TITLE_SIZE_CLASS_NAME,
@@ -12437,6 +12438,9 @@ function PageEditorSessionBody({
                     className={cn(
                       documentEditorIconRowClassName(host),
                       "flex items-end justify-between gap-2",
+                      iconRow === "add" &&
+                        !defaultIcon &&
+                        DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
                     )}
                   >
                     {documentCanonicalMutationsEnabled(

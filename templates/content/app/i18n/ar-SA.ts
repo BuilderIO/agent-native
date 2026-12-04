@@ -1636,6 +1636,7 @@ const reference = {
 const sidebarPinned = {
   recent: "الأخيرة",
   customizeSidebar: "تخصيص الشريط الجانبي",
+  sections: "أقسام الشريط الجانبي",
   noRecentVisits: "لا توجد زيارات حديثة",
   noPinnedItems: "لا توجد عناصر مثبتة",
   showMore: "عرض المزيد",

@@ -2490,6 +2490,7 @@ const overrides = {
     pinned: "已釘選",
     recent: "最近瀏覽",
     customizeSidebar: "自訂側邊欄",
+    sections: "側邊欄區塊",
     noRecentVisits: "尚無最近瀏覽記錄",
     noPinnedItems: "尚無已釘選項目",
     showMore: "顯示更多",

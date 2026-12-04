@@ -1707,6 +1707,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Zuletzt besucht",
   customizeSidebar: "Seitenleiste anpassen",
+  sections: "Seitenleistenbereiche",
   noRecentVisits: "Keine letzten Besuche",
   noPinnedItems: "Keine angehefteten Elemente",
   showMore: "Mehr anzeigen",
