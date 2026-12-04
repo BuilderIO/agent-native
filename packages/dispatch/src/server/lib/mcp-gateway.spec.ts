@@ -4358,6 +4358,7 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
     ).rejects.toMatchObject({
       errorCode: "workspace_org_domain_unavailable",
       statusCode: 409,
+      noWrite: true,
       message: "Workspace organization domain is unavailable.",
     });
     expect(mocks.managerConstructor).not.toHaveBeenCalled();
