@@ -795,6 +795,13 @@ export async function handleWorkspaceProviderOAuthCallback(
       try {
         tokens = await exchangeWorkspaceProviderOAuthCode(exchangeInput);
       } catch (error) {
+        if (error instanceof OAuthTokenExchangeError && error.isClientError) {
+          return oauthFlowFailure(
+            event,
+            400,
+            error.message + " Start the connection again.",
+          );
+        }
         if (!isGoogleWorkspaceOAuthProvider(providerId)) throw error;
         return oauthFlowFailure(
           event,
@@ -1163,6 +1170,16 @@ export function buildWorkspaceProviderAuthorizationUrl(input: {
   return url.href;
 }
 
+class OAuthTokenExchangeError extends Error {
+  readonly isClientError: boolean;
+
+  constructor(providerLabel: string, status: number, providerError: unknown) {
+    super(`${providerLabel} OAuth token exchange failed (${status}).`);
+    this.isClientError =
+      providerError === "invalid_client" || (status >= 400 && status < 500);
+  }
+}
+
 export async function exchangeWorkspaceProviderOAuthCode(input: {
   providerId: GenericWorkspaceOAuthProvider;
   provider: WorkspaceConnectionProvider;
@@ -1217,8 +1234,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
       !Number.isFinite(expiresIn) ||
       expiresIn <= 0
     ) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        body.error,
       );
     }
     return {
@@ -1255,8 +1274,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
     );
     const accessToken = text(body.access_token);
     if (!response.ok || !accessToken) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        body.error,
       );
     }
     return {
@@ -1285,8 +1306,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
     );
     const accessToken = text(body.access_token);
     if (!response.ok || !accessToken) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        body.error,
       );
     }
     return {
@@ -1315,8 +1338,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
     );
     const accessToken = text(body.access_token);
     if (!response.ok || !accessToken) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        body.error,
       );
     }
     const expiresIn = Number(body.expires_in);
@@ -1346,8 +1371,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
     const tokenBody = record(body) ?? {};
     const accessToken = text(tokenBody.access_token);
     if (!response.ok || !accessToken) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        tokenBody.error,
       );
     }
     const expiresIn = Number(tokenBody.expires_in);
@@ -1394,8 +1421,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
       !text(grant?.access_token) ||
       (rotating && (!hasExpiry || !text(grant?.refresh_token)))
     ) {
-      throw new Error(
-        `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+      throw new OAuthTokenExchangeError(
+        input.provider.label,
+        response.status,
+        body.error,
       );
     }
     return {
@@ -1456,8 +1485,10 @@ export async function exchangeWorkspaceProviderOAuthCode(input: {
   );
   const accessToken = text(body.access_token);
   if (!response.ok || !accessToken) {
-    throw new Error(
-      `${input.provider.label} OAuth token exchange failed (${response.status}).`,
+    throw new OAuthTokenExchangeError(
+      input.provider.label,
+      response.status,
+      body.error,
     );
   }
   const expiresIn = Number(body.expires_in);
