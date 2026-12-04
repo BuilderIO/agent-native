@@ -784,7 +784,7 @@ describe("database source helpers", () => {
         },
       }),
     ).toBe(
-      "blocks-hash-1:readable-native-images-authoritative-raw-baseline-v9",
+      "blocks-hash-1:readable-native-images-authoritative-raw-baseline-v10",
     );
   });
 
@@ -800,7 +800,7 @@ describe("database source helpers", () => {
         },
       }),
     ).toBe(
-      "1783976416742:readable-native-images-authoritative-raw-baseline-v9",
+      "1783976416742:readable-native-images-authoritative-raw-baseline-v10",
     );
   });
 
@@ -816,7 +816,7 @@ describe("database source helpers", () => {
     expect(
       builderBodyHydrationNeedsLiveBaseline({
         bodyHydrationVersion:
-          "old-hash:readable-native-images-authoritative-raw-baseline-v9",
+          "old-hash:readable-native-images-authoritative-raw-baseline-v10",
         storedBlocksHash: "old-hash",
         rebuiltBlocksHash: "rebuilt-hash",
       }),
@@ -824,7 +824,7 @@ describe("database source helpers", () => {
     expect(
       builderBodyHydrationNeedsLiveBaseline({
         bodyHydrationVersion:
-          "stable-hash:readable-native-images-authoritative-raw-baseline-v9",
+          "stable-hash:readable-native-images-authoritative-raw-baseline-v10",
         storedBlocksHash: "stable-hash",
         rebuiltBlocksHash: "stable-hash",
       }),
@@ -832,14 +832,14 @@ describe("database source helpers", () => {
     expect(
       builderBodyHydrationNeedsLiveBaseline({
         bodyHydrationVersion:
-          "stable-hash:readable-native-images-authoritative-raw-baseline-v9",
+          "stable-hash:readable-native-images-authoritative-raw-baseline-v10",
         storedBlocksHash: "stable-hash",
         rebuiltBlocksHash: null,
       }),
     ).toBe(true);
   });
 
-  it("allows a bad v8 hash to migrate once while keeping v9 conflicts fail-closed", () => {
+  it("allows a bad v8 hash to migrate once while keeping v10 conflicts fail-closed", () => {
     expect(
       builderBodyHydrationIsCodecMigration(
         "2abdywxepbd:readable-native-images-fresh-raw-baseline-v8",
@@ -847,7 +847,7 @@ describe("database source helpers", () => {
     ).toBe(true);
     expect(
       builderBodyHydrationIsCodecMigration(
-        "15ed04whkyf:readable-native-images-authoritative-raw-baseline-v9",
+        "15ed04whkyf:readable-native-images-authoritative-raw-baseline-v10",
       ),
     ).toBe(false);
   });
@@ -1829,6 +1829,37 @@ describe("database source helpers", () => {
     });
   });
 
+  it("keeps image tags inside code as code when a new article is created", async () => {
+    const tag = '<img src="https://example.com/demo.png" alt="Example" />';
+    const bodyChange = await builderBodyChangeForUnsourcedLocalCreate({
+      documentId: "doc-1",
+      localContent: [
+        "```jsx",
+        tag,
+        "```",
+        "",
+        `Inline \`${tag}\` stays code.`,
+        "",
+        tag,
+      ].join("\n"),
+    });
+    const blocks = JSON.parse(bodyChange?.proposedBlocksJson ?? "[]") as Array<{
+      component?: { name?: string; options?: Record<string, unknown> };
+    }>;
+    const named = (name: string) =>
+      blocks.find((block) => block.component?.name === name)?.component
+        ?.options;
+
+    expect(bodyChange?.warnings).toEqual([]);
+    expect(named("Code Block")).toMatchObject({ code: tag, language: "jsx" });
+    expect(named("Text")?.text).toContain(
+      "<code>&lt;img src=&quot;https://example.com/demo.png&quot;",
+    );
+    expect(named("Image")).toMatchObject({
+      image: "https://example.com/demo.png",
+      altText: "Example",
+    });
+  });
   it("sends Builder a link in place of an interactive block it can't run", async () => {
     const localContent =
       "Intro\n```html interactive\n<title>Tap counter</title>\n<button>0</button>\n```";

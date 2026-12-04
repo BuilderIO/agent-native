@@ -155,6 +155,13 @@ export async function withContentWebhookDelivery<T>(
   run: () => Promise<T>,
 ): Promise<T> {
   if (deliveryScope.getStore()) return run();
+  return withOwnContentWebhookDelivery(ctx, run);
+}
+
+export async function withOwnContentWebhookDelivery<T>(
+  ctx: Pick<ActionRunContext, "caller" | "userEmail"> | undefined,
+  run: () => Promise<T>,
+): Promise<T> {
   const scope: DeliveryScope = {
     actor: contentChangeActor(ctx),
     enqueued: false,
@@ -164,7 +171,7 @@ export async function withContentWebhookDelivery<T>(
   return result;
 }
 
-function currentActor(): ContentChangeActor {
+export function currentContentChangeActor(): ContentChangeActor {
   return deliveryScope.getStore()?.actor ?? contentChangeActor();
 }
 
@@ -351,7 +358,7 @@ export async function enqueuePropertyChangeWebhooks(
     )
   ).filter((webhook) => webhookEvents(webhook).includes("property.changed"));
   if (!webhooks.length) return 0;
-  const actor = args.actor ?? currentActor();
+  const actor = args.actor ?? currentContentChangeActor();
   const now = new Date().toISOString();
   // Read after the values are stored, so each event names the generation and
   // change ID its change produced.
@@ -474,7 +481,7 @@ export async function enqueueCommentWebhooks(
     databaseIds,
   );
   if (!webhooks.length) return 0;
-  const actor = args.actor ?? currentActor();
+  const actor = args.actor ?? currentContentChangeActor();
   const now = new Date().toISOString();
   const contentText = commentPlainText(args.comment.content);
   // Plain text can run longer than the Markdown, as a table's cells gain

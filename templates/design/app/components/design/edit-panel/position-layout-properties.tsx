@@ -91,7 +91,7 @@ import {
   mergeTranslateFunction,
   normalizeRotationDegrees,
   parseRotationValue,
-  parseScaleValue,
+  flipScale,
 } from "./transform-helpers";
 
 export function definiteAuthoredOffset(
@@ -188,12 +188,15 @@ export function authoredPositionPatch(
     axis === "x" || Math.abs(leftDelta) > 1e-8 || Math.abs(matrix.c) > 1e-8;
   const writeTop =
     axis === "y" || Math.abs(topDelta) > 1e-8 || Math.abs(matrix.b) > 1e-8;
+  const unauthored = (coordinate: "x" | "y") =>
+    authoredOffset(coordinate) === undefined &&
+    !isMixedValue(element.computedStyles[coordinate === "x" ? "left" : "top"]);
   const offset = (value: number) =>
     `${(keepsPixelGrid(matrix) ? Math.round(value) : Number(value.toFixed(2))) || 0}px`;
-  if (writeLeft || authoredOffset("x") === undefined) {
+  if (writeLeft || unauthored("x")) {
     patch.left = offset(currentOffset("x") + leftDelta);
   }
-  if (writeTop || authoredOffset("y") === undefined) {
+  if (writeTop || unauthored("y")) {
     patch.top = offset(currentOffset("y") + topDelta);
   }
   return patch;
@@ -946,19 +949,17 @@ export function PositionLayoutProperties({
                 </InspectorIconButton>
                 <InspectorIconButton
                   label={t("editPanel.labels.flipHorizontal")}
-                  onClick={() => {
-                    const [sx, sy] = parseScaleValue(styles.scale);
-                    onStyleChange("scale", `${sx === -1 ? 1 : -1} ${sy}`);
-                  }}
+                  onClick={() =>
+                    onStyleChange("flipX", flipScale(styles.scale, "flipX"))
+                  }
                 >
                   <IconFlipHorizontal className="size-4" />
                 </InspectorIconButton>
                 <InspectorIconButton
                   label={t("editPanel.labels.flipVertical")}
-                  onClick={() => {
-                    const [sx, sy] = parseScaleValue(styles.scale);
-                    onStyleChange("scale", `${sx} ${sy === -1 ? 1 : -1}`);
-                  }}
+                  onClick={() =>
+                    onStyleChange("flipY", flipScale(styles.scale, "flipY"))
+                  }
                 >
                   <IconFlipVertical className="size-4" />
                 </InspectorIconButton>

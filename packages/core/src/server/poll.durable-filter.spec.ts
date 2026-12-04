@@ -393,6 +393,7 @@ describe("events for resource types this app never registered", () => {
   it("bounds unreadable counts at cursorLimited boundaries in durable and combined reads", async () => {
     vi.mocked(recordUnreadableSyncEvent).mockClear();
     const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.useFakeTimers({ toFake: ["Date"] });
     try {
       const makeRows = (count: number, sameLastVersion: boolean) =>
         Array.from({ length: count }, (_, index) => {
@@ -469,20 +470,14 @@ describe("events for resource types this app never registered", () => {
           return true;
         },
       });
-      state.getChangeVisibilityForUser(
-        { resourceType: "doc", resourceId: "bad" },
-        "a@x.test",
-        "o",
-      );
-      await vi.waitFor(() =>
-        expect(
-          state.getChangeVisibilityForUser(
-            { resourceType: "doc", resourceId: "bad" },
-            "a@x.test",
-            "o",
-          ),
-        ).toBe("unreadable"),
-      );
+      await expect(
+        state.resolveChangeVisibilityForUser(
+          { resourceType: "doc", resourceId: "bad" },
+          "a@x.test",
+          "o",
+          1_000,
+        ),
+      ).resolves.toBe("unreadable");
 
       vi.mocked(recordUnreadableSyncEvent).mockClear();
       const overflowSame = await state.getDurableChangesSinceForUser(
@@ -553,6 +548,7 @@ describe("events for resource types this app never registered", () => {
       expect(combinedWithCursor.cursorLimited).toBe(true);
       expect(recordUnreadableSyncEvent).toHaveBeenCalledTimes(1);
     } finally {
+      vi.useRealTimers();
       errors.mockRestore();
     }
   });

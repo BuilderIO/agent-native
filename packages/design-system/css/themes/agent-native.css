@@ -1264,6 +1264,11 @@
     --sidebar-ring: var(--theme-sidebar-ring);
     --theme-radius: 0.75rem;
     --radius: var(--theme-radius);
+    --dispatch-faint: initial;
+    --dispatch-side-icon: initial;
+    --dispatch-icon: initial;
+    --dispatch-icon-strong: initial;
+    --dispatch-working: initial;
     --success: initial;
     --font-sans: var(--font-family-sans);
     --font-wordmark: var(--font-family-wordmark);
@@ -1404,6 +1409,11 @@
     --radius: var(--theme-radius);
     --shadow-composer: 0 8px 30px var(--shadow-tint-a2);
     --agent-kit-composer-elevation: var(--shadow-composer);
+    --dispatch-faint: initial;
+    --dispatch-side-icon: initial;
+    --dispatch-icon: initial;
+    --dispatch-icon-strong: initial;
+    --dispatch-working: initial;
     --success: initial;
   }
 
@@ -1525,6 +1535,11 @@
     --radius: var(--theme-radius);
     --shadow-composer: 0 8px 15px var(--shadow-tint-a1);
     --agent-kit-composer-elevation: var(--shadow-composer);
+    --dispatch-faint: initial;
+    --dispatch-side-icon: initial;
+    --dispatch-icon: initial;
+    --dispatch-icon-strong: initial;
+    --dispatch-working: initial;
     --success: initial;
   }
 

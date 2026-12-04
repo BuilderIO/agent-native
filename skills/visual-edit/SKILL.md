@@ -411,7 +411,7 @@ overrides `defaultWidth`/`defaultHeight`. With no `routes`/`paths`, it expands
 every route in the localhost manifest, which is usually far more frames than
 the user wants — name the paths.
 
-### Managing screens and breakpoints manually
+### Managing screens manually
 
 Select a screen and use the right-rail **Screen** section to switch between
 Static HTML and URL-backed modes, edit its route/path, choose a localhost
@@ -419,8 +419,7 @@ connection, add another URL screen, or remove the selected screen. URL mode
 keeps the iframe live; switching to Static stores a sanitized snapshot of the
 current frame, including its current client state when the page can provide it.
 The same operations are available to a page-capable agent through
-`add-localhost-screens`, `update-screen-source`, `add-breakpoint`, and
-`remove-breakpoint`.
+`add-localhost-screens` and `update-screen-source`.
 
 ### Adding more page frames later
 
@@ -577,9 +576,9 @@ are always excluded.
   something else in the authored file. Preview first (omit `persist`), inspect
   `proposedDiff`, then call with `persist: true`.
 - Reparenting, grouping/ungrouping, wrappers, dynamic expressions, repeated
-  `.map()` instances, shared components, breakpoint-scoped edits, and
-  cross-file changes go through the coding agent with complete subject/target
-  anchors and their runtime relationship. `apply-visual-edit` refuses these
+  `.map()` instances, shared components, and cross-file changes go through
+  the coding agent with complete subject/target anchors and their runtime
+  relationship. `apply-visual-edit` refuses these
   with `status: "needsAgent"` rather than guessing.
 - Before each write, read the file and pass its exact `versionHash` to
   `write-local-file` with `requireExpectedVersionHash: true`; on conflict,

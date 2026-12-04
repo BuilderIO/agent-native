@@ -6,7 +6,7 @@ name: "Agent-run automation"
 user_promise: "AI work composes Event → expression/query → action → mutation → Event"
 primary_user_job: "Automate bounded AI work while preserving an accountable owner, visible context, and a recoverable causal chain."
 kind: "primitive"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies: ["content.rule.deterministic", "content.agent.action-parity"]
@@ -21,7 +21,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Agent-run automation
@@ -54,7 +54,9 @@ Given a dry run, when the automation evaluates its context, then it returns prop
 
 ## Current evidence
 
-No complete owner, context, limit, dry-run, receipt, and recovery proof is recorded. This Capability remains `approved_shape`.
+One bounded form of agent-run work has shipped. Fill with AI on a text, number, URL, select, or multi-select column starts one quiet agent run per row of the current view, five at a time, on the server. Each run reads only its row's page and saves only that row's cell through a shared Action, with an allowlist of Actions kept inside its parent's. Runs belong to the person who started them: rows they can't edit are skipped, and a fill stops when they lose edit access. The header shows progress with Stop, and each cell shows waiting, filling, or failed with Try again. Comment AI similarly runs an agent when someone addresses it in a comment and reports its state in the thread.
+
+Missing for the full contract: runs start only when a person starts them, never from an Event or Rule; there is no dry run, cost or chain limit, causal receipt, disable control, or Undo across a run's changes. This Capability is `in_progress`.
 
 ## Proof plan
 

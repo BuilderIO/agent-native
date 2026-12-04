@@ -4,12 +4,12 @@ import {
   getRequestOrgId,
 } from "@agent-native/core/server/request-context";
 import { resolveAccess } from "@agent-native/core/sharing";
-import { eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { designDataForAccessRole } from "../server/lib/design-data-access.js";
+import { readDesignFilesInEditorOrder } from "../server/lib/design-file-order.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import { trackDesignCreated } from "./_design-tracking.js";
@@ -25,6 +25,7 @@ export default defineAction({
       .optional()
       .describe("Title for the copy (defaults to 'Copy of ...')"),
   }),
+  mcpTool: "search",
   run: async ({ id, title }, ctx) => {
     const access = await resolveAccess("design", id);
     if (!access) {
@@ -37,13 +38,11 @@ export default defineAction({
     const source = access.resource;
     const db = getDb();
     const newId = nanoid();
-    const now = new Date().toISOString();
+    const now = new Date();
+    const timestamp = now.toISOString();
     const newTitle = title || `Copy of ${source.title}`;
 
-    const files = await db
-      .select()
-      .from(schema.designFiles)
-      .where(eq(schema.designFiles.designId, id));
+    const files = await readDesignFilesInEditorOrder(db, id);
 
     const idMap = new Map<string, string>(
       files.map((file) => [file.id, nanoid()]),
@@ -94,20 +93,21 @@ export default defineAction({
         ownerEmail,
         orgId,
         visibility: orgId ? "org" : "private",
-        createdAt: now,
-        updatedAt: now,
+        createdAt: timestamp,
+        updatedAt: timestamp,
       });
 
       if (files.length > 0) {
+        const firstFileCreatedAt = now.getTime() - files.length + 1;
         await tx.insert(schema.designFiles).values(
-          files.map((file) => ({
+          files.map((file, index) => ({
             id: idMap.get(file.id)!,
             designId: newId,
             filename: file.filename,
             fileType: file.fileType,
             content: annotateScreenHtmlForPersist(file.content, file.fileType),
-            createdAt: now,
-            updatedAt: now,
+            createdAt: new Date(firstFileCreatedAt + index).toISOString(),
+            updatedAt: timestamp,
           })),
         );
       }

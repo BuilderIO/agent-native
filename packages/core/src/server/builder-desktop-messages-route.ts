@@ -7,13 +7,11 @@ import {
 } from "h3";
 import type { H3Event } from "h3";
 
+import { getBuilderGatewayBaseUrl } from "../agent/builder-gateway-models.js";
 import { getBuilderGatewayRequestHeaders } from "../agent/engine/builder-gateway-headers.js";
 import { getOrgContext } from "../org/context.js";
 import { getSession, type AuthSession } from "./auth.js";
-import {
-  getBuilderGatewayBaseUrl,
-  resolveBuilderGatewayAuth,
-} from "./credential-provider.js";
+import { resolveBuilderGatewayAuth } from "./credential-provider.js";
 import { runWithRequestContext } from "./request-context.js";
 import { isSameOriginRequest } from "./request-origin.js";
 

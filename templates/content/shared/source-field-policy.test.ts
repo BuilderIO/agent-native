@@ -70,7 +70,7 @@ describe("Content source field write policy", () => {
     ).toEqual(new Set(["shared"]));
   });
 
-  it("saves edits to Builder entry fields only on the Builder test model", () => {
+  it("saves edits to Builder entry fields only on Builder's blog article models", () => {
     const author = {
       writeOwner: "source",
       readOnly: 0,
@@ -81,6 +81,12 @@ describe("Content source field write policy", () => {
       sourceMetadataJson: "{}",
     };
     expect(contentDatabaseSourceFieldSavesEditsToSource(author)).toBe(true);
+    expect(
+      contentDatabaseSourceFieldSavesEditsToSource({
+        ...author,
+        sourceTable: "blog-article",
+      }),
+    ).toBe(true);
     expect(
       contentDatabaseSourceFieldSavesEditsToSource({
         ...author,
@@ -105,7 +111,7 @@ describe("Content source field write policy", () => {
       { ...author, sourceMetadataJson: "null" },
       { ...author, sourceMetadataJson: null },
       { ...author, sourceMetadataJson: undefined },
-      { ...author, sourceTable: "blog-article" },
+      { ...author, sourceTable: "docs-content" },
       { ...author, sourceType: "notion-database" },
       { ...author, readOnly: 1 },
       { ...author, writeOwner: "derived" },
@@ -145,7 +151,7 @@ describe("Content source field write policy", () => {
           ...builderField,
           propertyId: "shared",
           sourceFieldKey: "data.topic",
-          sourceTable: "blog-article",
+          sourceTable: "docs-content",
         },
         { propertyId: "notes", writeOwner: "local", readOnly: 0 },
       ]),

@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { maskRemoteUrl } from "./remote-url.js";
+import {
+  allowDesktopChildComputerMcpLoopback,
+  isDesktopChildComputerMcpOrigin,
+  maskRemoteUrl,
+} from "./remote-url.js";
 
 describe("maskRemoteUrl", () => {
   it.each([
@@ -71,5 +75,74 @@ describe("maskRemoteUrl", () => {
   it("hides a URL that cannot be read instead of passing it through", () => {
     expect(maskRemoteUrl("https://example-fake-key@")).toBe("[hidden]");
     expect(maskRemoteUrl("not a url with example-fake-key")).toBe("[hidden]");
+  });
+});
+
+describe("isDesktopChildComputerMcpOrigin", () => {
+  const bridgeOrigin = "http://127.0.0.1:43123";
+
+  beforeEach(() => {
+    vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+    vi.stubEnv("NODE_ENV", "test");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", `${bridgeOrigin}/mcp`);
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", "x".repeat(43));
+    allowDesktopChildComputerMcpLoopback(true);
+  });
+
+  afterEach(() => {
+    allowDesktopChildComputerMcpLoopback(false);
+    vi.unstubAllEnvs();
+  });
+
+  it("allows the exact bridge origin Desktop handed a packaged run", () => {
+    expect(isDesktopChildComputerMcpOrigin(bridgeOrigin)).toBe(true);
+  });
+
+  it("refuses the bridge origin when Desktop's runner didn't allow it", () => {
+    allowDesktopChildComputerMcpLoopback(false);
+    expect(isDesktopChildComputerMcpOrigin(bridgeOrigin)).toBe(false);
+  });
+
+  it.each([
+    ["another loopback port", "http://127.0.0.1:43124"],
+    ["localhost on the bridge port", "http://localhost:43123"],
+    ["IPv6 loopback on the bridge port", "http://[::1]:43123"],
+    ["https on the bridge port", "https://127.0.0.1:43123"],
+  ])("refuses %s", (_name, origin) => {
+    expect(isDesktopChildComputerMcpOrigin(origin)).toBe(false);
+  });
+
+  it("refuses the bridge origin outside a Desktop child", () => {
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "");
+    expect(isDesktopChildComputerMcpOrigin(bridgeOrigin)).toBe(false);
+  });
+
+  it("refuses a bridge handed without a usable token", () => {
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", "short");
+    expect(isDesktopChildComputerMcpOrigin(bridgeOrigin)).toBe(false);
+  });
+
+  it.each([
+    [
+      "a non-loopback host",
+      "http://10.0.0.8:43123/mcp",
+      "http://10.0.0.8:43123",
+    ],
+    ["another path", `${bridgeOrigin}/other`, bridgeOrigin],
+  ])("refuses a bridge URL on %s", (_name, url, origin) => {
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", url);
+    expect(isDesktopChildComputerMcpOrigin(origin)).toBe(false);
+  });
+
+  it.each([
+    ["Netlify", "NETLIFY", "true"],
+    ["Vercel", "VERCEL", "1"],
+    ["AWS Lambda", "AWS_LAMBDA_FUNCTION_NAME", "agent-native"],
+    ["a self-run production server", "NODE_ENV", "production"],
+    ["a hosted workspace", "AGENT_NATIVE_WORKSPACE", "true"],
+  ])("refuses the bridge origin on %s", (_name, key, value) => {
+    vi.stubEnv(key, value);
+    expect(isDesktopChildComputerMcpOrigin(bridgeOrigin)).toBe(false);
   });
 });

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildCompactSkillsSummary,
   promptResourceBlock,
+  promptResourceManifestSections,
   type PromptSection,
   resourceScopeForOwner,
   selectPromptSectionsWithinBudget,
@@ -163,6 +164,26 @@ describe("resourceScopeForOwner", () => {
 });
 
 describe("promptResourceBlock", () => {
+  it("records each injected skill as a required context-xray source", () => {
+    const path = "skills/reporting/SKILL.md";
+    const block = promptResourceBlock({
+      name: "reporting",
+      scope: "workspace",
+      path,
+      content: "Check the original query.",
+      requiredSkill: true,
+    });
+
+    expect(promptResourceManifestSections(block ?? "")).toEqual([
+      expect.objectContaining({
+        label: "Required skill: reporting",
+        governance: "required",
+        content: "\nCheck the original query.\n",
+        sourceRef: { scope: "workspace", path },
+      }),
+    ]);
+  });
+
   it("breaks a closing tag smuggled into the body", () => {
     const block = promptResourceBlock({
       name: "LEARNINGS.md",

@@ -307,6 +307,31 @@ describe("AISDKEngine Google Gemini thinking config", () => {
     );
   });
 
+  it("routes Gemini 4 through the Google provider with thinkingLevel", async () => {
+    const { streamText } = mockAiSdk();
+    const { provider } = mockGoogleProvider();
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    const engine = createAISDKEngine("google", { apiKey: "key" });
+
+    await drain(
+      engine.stream({
+        ...BASE_STREAM_OPTIONS,
+        model: "gemini-4-neon",
+        reasoningEffort: "high",
+      }),
+    );
+
+    expect(provider).toHaveBeenCalledWith("gemini-4-neon");
+    expect(streamText).toHaveBeenCalledWith(
+      expect.objectContaining({
+        providerOptions: expect.objectContaining({
+          google: { thinkingConfig: { thinkingLevel: "high" } },
+        }),
+      }),
+    );
+  });
+
   it("uses thinkingLevel 'medium' for Gemini 3.x medium effort", async () => {
     const { streamText } = mockAiSdk();
     mockGoogleProvider();
@@ -832,6 +857,55 @@ describe("AISDKEngine OpenAI model selection", () => {
 
     const call = streamText.mock.calls[0]?.[0];
     expect(call.providerOptions?.openai?.reasoningEffort).toBe("none");
+  });
+
+  it.each([undefined, "auto", "none"] as const)(
+    "sends reasoning effort 'none' with tools on a forced Chat Completions base URL when effort is %s",
+    async (reasoningEffort) => {
+      const { streamText } = mockAiSdk();
+      const { provider, chatModel } = mockOpenAIProvider();
+
+      const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+      const engine = createAISDKEngine("openai", {
+        apiKey: "sk-test",
+        baseUrl: "http://127.0.0.1:43123/v1",
+      });
+
+      await drain(
+        engine.stream({
+          ...BASE_STREAM_OPTIONS,
+          model: "gpt-6-luna",
+          tools: [TEST_TOOL],
+          ...(reasoningEffort ? { reasoningEffort } : {}),
+        }),
+      );
+
+      const call = streamText.mock.calls[0]?.[0];
+      expect(provider.chat).toHaveBeenCalledWith("gpt-6-luna");
+      expect(call.model).toBe(chatModel);
+      expect(call.providerOptions?.openai).toMatchObject({
+        forceReasoning: true,
+        reasoningEffort: "none",
+      });
+    },
+  );
+
+  it("sends no reasoning effort on a forced Chat Completions base URL when effort is unset and there are no tools", async () => {
+    const { streamText } = mockAiSdk();
+    mockOpenAIProvider();
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    const engine = createAISDKEngine("openai", {
+      apiKey: "sk-test",
+      baseUrl: "http://127.0.0.1:43123/v1",
+    });
+
+    await drain(
+      engine.stream({ ...BASE_STREAM_OPTIONS, model: "gpt-6-luna", tools: [] }),
+    );
+
+    const call = streamText.mock.calls[0]?.[0];
+    expect(call.providerOptions?.openai?.reasoningEffort).toBeUndefined();
   });
 
   it("still applies reasoning effort on a forced Chat Completions base URL when there are no tools", async () => {

@@ -1,3 +1,5 @@
+import { ok } from "node:assert/strict";
+
 import { type Locator, type Page } from "@playwright/test";
 
 import { childrenOf, expect, expectOnlyChanged, test, type App } from "./rails";
@@ -265,6 +267,13 @@ test.describe("layers menu structure operations", () => {
     expect(locked.get("beta")?.attrs["data-agent-native-locked"]).toBe("true");
     expectOnlyChanged(before, locked, ["beta"]);
 
+    const lockedHtml = await app.savedHtml(id);
+    await layerRowButton(page, "Beta Button").click();
+    await page.keyboard.press("Delete");
+    await app.settled();
+    expect(await app.savedHtml(id)).toBe(lockedHtml);
+    expect(await app.selectedLayers()).toEqual(["Beta Button"]);
+
     await layerRowButton(page, "Alpha Button").click();
     await layerRowButton(page, "Beta Button").click({ modifiers: [MOD] });
     await expect
@@ -272,6 +281,14 @@ test.describe("layers menu structure operations", () => {
         message: "a locked layer can still be selected in Layers",
       })
       .toEqual(["Alpha Button", "Beta Button"]);
+
+    await page.keyboard.press(`${MOD}+g`);
+    await app.settled();
+    expect(childrenOf(await app.savedNodes(id), "row")).toEqual([
+      "alpha",
+      "beta",
+    ]);
+    expect(await app.selectedLayers()).toEqual(["Alpha Button", "Beta Button"]);
 
     await layerRowButton(page, "Alpha Button").click();
     await expect.poll(() => app.selectedLayers()).toEqual(["Alpha Button"]);
@@ -288,6 +305,50 @@ test.describe("layers menu structure operations", () => {
     expect(await app.savedHtml(id)).toBe(seededHtml);
     await clickCanvas(app, BETA);
     await expect.poll(() => app.selectedLayers()).toEqual(["Beta Button"]);
+
+    await page.keyboard.press("Delete");
+    await app.settled();
+    const after = await app.savedNodes(id);
+    expect(after.has("beta")).toBe(false);
+    expectOnlyChanged(before, after, ["beta", ...childrenOf(before, "beta")]);
+  });
+
+  test("Ungroup preserves a locked group until it is unlocked", async ({
+    app,
+  }) => {
+    const page = app.page;
+    const id = await openSeeded(app);
+    await layerRowButton(page, "Alpha Button").click();
+    await layerRowButton(page, "Beta Button").click({ modifiers: [MOD] });
+    await page.keyboard.press(`${MOD}+g`);
+    await expect.poll(() => app.selectedLayers()).toEqual(["Group"]);
+
+    await clickLayerAction(page, "Group", "Lock layer");
+    await app.settled();
+    const lockedHtml = await app.savedHtml(id);
+    const lockedNodes = await app.savedNodes(id);
+    const [groupId] = childrenOf(lockedNodes, "row");
+    ok(groupId, "the row contains the created group");
+    expect(lockedNodes.get(groupId)?.attrs).toMatchObject({
+      "data-agent-native-group": "true",
+      "data-agent-native-locked": "true",
+    });
+
+    await page.keyboard.press(`${MOD}+Shift+g`);
+    await app.settled();
+    expect(await app.savedHtml(id)).toBe(lockedHtml);
+    expect(await app.selectedLayers()).toEqual(["Group"]);
+
+    await clickLayerAction(page, "Group", "Unlock layer");
+    await page.keyboard.press(`${MOD}+Shift+g`);
+    await app.settled();
+    expect(childrenOf(await app.savedNodes(id), "row")).toEqual([
+      "alpha",
+      "beta",
+    ]);
+    await expect
+      .poll(() => app.selectedLayers())
+      .toEqual(["Alpha Button", "Beta Button"]);
   });
 
   test("hiding a layer keeps panel selection but blocks canvas selection until restored", async ({

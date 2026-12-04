@@ -296,6 +296,43 @@ describe("home landing route optimistic title", () => {
     expect(peekLandingTitleHint("doc-2")).toBeNull();
   });
 
+  it("opens the saved collection view a personal landing restores", async () => {
+    resolveLanding.mutateAsync.mockResolvedValue({
+      documentId: "doc-1",
+      databaseId: "database-1",
+      viewId: "board",
+      resolution: "restored",
+    });
+    renderHome(root);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(navigate).toHaveBeenCalledWith(
+      {
+        pathname: "/page/doc-1",
+        search: "?databaseId=database-1&viewId=board",
+        hash: "",
+      },
+      { replace: true },
+    );
+  });
+
+  it("opens a restored collection without a view when none was saved", async () => {
+    resolveLanding.mutateAsync.mockResolvedValue({
+      documentId: "doc-1",
+      databaseId: "database-1",
+      resolution: "restored",
+    });
+    renderHome(root);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(navigate).toHaveBeenCalledWith(
+      { pathname: "/page/doc-1", search: "?databaseId=database-1", hash: "" },
+      { replace: true },
+    );
+  });
+
   it("never hands a title forward when the resolver restores another page", async () => {
     useLastLocationTitleHint.mockReturnValue({
       documentId: "doc-1",

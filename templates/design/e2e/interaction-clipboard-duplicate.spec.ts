@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import { type APIRequestContext, type Page } from "@playwright/test";
 
 import { appPath, expandAllLayers } from "./helpers";
@@ -460,6 +462,85 @@ test.describe("clipboard + duplicate (single-screen editor)", () => {
 });
 
 test.describe("clipboard + duplicate (overview / board objects, cross-screen)", () => {
+  test("a delayed image replacement preserves the selection on another screen", async ({
+    app,
+    context,
+  }) => {
+    const page = app.page;
+    const { designId, fileIds } = await createDesign(
+      app,
+      CONTAINER_AND_SOURCE_HTML,
+      2,
+    );
+    const [firstFileId, secondFileId] = fileIds;
+    if (!firstFileId || !secondFileId) throw new Error("Expected two screens");
+    await openOverview(app, designId, 2);
+    await app.zoomToFit();
+    const before = await app.savedNodes(designId);
+    const secondBefore = await app.savedNodes(designId, "screen-2.html");
+    const first = await app.pagePoint(800, 280, { fileId: firstFileId });
+    await page.mouse.click(first.x, first.y);
+    await expect.poll(() => app.selectedLayers()).toEqual(["Container"]);
+
+    const png = await readFile(
+      new URL("./fixtures/async-image-upload-probe.png", import.meta.url),
+    );
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.evaluate(
+      async (bytes) => {
+        const image = new Blob([new Uint8Array(bytes)], { type: "image/png" });
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": image }),
+        ]);
+      },
+      [...png],
+    );
+
+    const assetUrl = "/e2e-assets/delayed-replacement.png";
+    await page.route(`**${assetUrl}`, (route) =>
+      route.fulfill({ contentType: "image/png", body: png }),
+    );
+    let releaseUpload!: () => void;
+    const uploadGate = new Promise<void>((resolve) => {
+      releaseUpload = resolve;
+    });
+    const upload = "**/_agent-native/actions/upload-image";
+    await page.route(upload, async (route) => {
+      await uploadGate;
+      await route.fulfill({ json: { url: assetUrl } });
+    });
+    try {
+      await Promise.all([
+        page.waitForRequest(upload),
+        page.keyboard.press("ControlOrMeta+Shift+r"),
+      ]);
+      const second = await app.pagePoint(365, 90, { fileId: secondFileId });
+      await page.mouse.click(second.x, second.y);
+      await expect.poll(() => app.selectedLayers()).toEqual(["Source"]);
+      const activeScreen = () => new URL(page.url()).searchParams.get("screen");
+      await expect.poll(activeScreen).toBe(secondFileId);
+
+      releaseUpload();
+      await expect
+        .poll(async () => (await app.savedNodes(designId)).has("container"))
+        .toBe(false);
+      const after = await app.savedNodes(designId);
+      const replacement = [...after.values()].find(
+        (node) => node.tag === "img",
+      );
+      if (!replacement) throw new Error("The replacement was not saved");
+      expect(replacement.attrs.src).toBe(assetUrl);
+      expectOnlyChanged(before, after, ["container", replacement.id]);
+      expect(await app.savedNodes(designId, "screen-2.html")).toEqual(
+        secondBefore,
+      );
+      await expect.poll(() => app.selectedLayers()).toEqual(["Source"]);
+      await expect.poll(activeScreen).toBe(secondFileId);
+    } finally {
+      releaseUpload();
+    }
+  });
+
   test("Cmd+C then Cmd+V pastes the selected screen 32px down and right of it, stacked above it, at its own size with the same content", async ({
     app,
   }) => {

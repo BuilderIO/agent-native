@@ -1,9 +1,16 @@
 // @vitest-environment happy-dom
 
 import { getOnboardingHtml } from "@agent-native/core/server/onboarding-html";
+import { within } from "@testing-library/react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const beacon = vi.hoisted(() => ({ post: vi.fn() }));
+
+vi.mock("@agent-native/core/client/analytics-beacon", () => ({
+  postAnalyticsBeacon: beacon.post,
+}));
 
 import { AuthPage, type AuthPageProps } from "./AuthPage.js";
 
@@ -42,6 +49,60 @@ describe("AuthPage interactions", () => {
     container.remove();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it("exposes one submit button per mode and supports keyboard tab switching", async () => {
+    window.history.replaceState({}, "", "/signup");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({ available: false }),
+      })),
+    );
+    await act(async () => {
+      root.render(
+        <AuthPage
+          {...propsFromHtml(
+            getOnboardingHtml({
+              requestHost: "127.0.0.1",
+              requestPath: "/signup",
+            }),
+          )}
+          initialView="signup"
+          googleOnly={false}
+        />,
+      );
+    });
+    const page = within(container);
+    const signupTab = page.getByRole("tab", {
+      name: "Create account",
+      selected: true,
+    });
+    expect(
+      page
+        .getByRole("tabpanel", { name: "Create account" })
+        .contains(
+          page.getByRole("button", { name: "Create account", exact: true }),
+        ),
+    ).toBe(true);
+
+    signupTab.focus();
+    await act(async () =>
+      signupTab.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+      ),
+    );
+    const loginTab = page.getByRole("tab", { name: "Sign in", selected: true });
+    expect(document.activeElement).toBe(loginTab);
+    expect(
+      page
+        .getByRole("tabpanel", { name: "Sign in" })
+        .contains(page.getByRole("button", { name: "Sign in", exact: true })),
+    ).toBe(true);
+    expect(
+      page.queryByRole("button", { name: "Create account", exact: true }),
+    ).toBeNull();
   });
 
   it.each(
@@ -848,11 +909,7 @@ describe("AuthPage interactions", () => {
 
   it("stores no visitor id on the sign-in page before analytics consent", async () => {
     const originalHref = window.location.href;
-    const sendBeacon = vi.fn(() => true);
-    Object.defineProperty(navigator, "sendBeacon", {
-      value: sendBeacon,
-      configurable: true,
-    });
+    beacon.post.mockClear();
     window.happyDOM.setURL("https://clips.agent-native.com/signup");
     // Earlier renders in this file already settled the region.
     Reflect.deleteProperty(
@@ -894,8 +951,8 @@ describe("AuthPage interactions", () => {
         email!.dispatchEvent(new Event("input", { bubbles: true }));
       });
 
-      expect(sendBeacon).toHaveBeenCalled();
-      for (const [, body] of sendBeacon.mock.calls as unknown as [
+      expect(beacon.post).toHaveBeenCalled();
+      for (const [, body] of beacon.post.mock.calls as unknown as [
         string,
         string,
       ][]) {
@@ -915,18 +972,13 @@ describe("AuthPage interactions", () => {
         globalThis,
         Symbol.for("agent-native.client.consent"),
       );
-      Reflect.deleteProperty(navigator, "sendBeacon");
       window.happyDOM.setURL(originalHref);
     }
   });
 
   it("sends a beta app's sign-up events to beta Analytics", async () => {
     const originalHref = window.location.href;
-    const sendBeacon = vi.fn(() => true);
-    Object.defineProperty(navigator, "sendBeacon", {
-      value: sendBeacon,
-      configurable: true,
-    });
+    beacon.post.mockClear();
     window.happyDOM.setURL("https://beta.clips.agent-native.com/signup");
     window.localStorage.setItem("agent-native.anonymous_id", "anon_1");
     (
@@ -962,10 +1014,10 @@ describe("AuthPage interactions", () => {
         email!.dispatchEvent(new Event("input", { bubbles: true }));
       });
 
-      expect(sendBeacon).toHaveBeenCalled();
+      expect(beacon.post).toHaveBeenCalled();
       const sessionId = window.localStorage.getItem("agent-native.session_id");
       expect(sessionId).toBeTruthy();
-      for (const [url, body] of sendBeacon.mock.calls as unknown as [
+      for (const [url, body] of beacon.post.mock.calls as unknown as [
         string,
         string,
       ][]) {
@@ -979,7 +1031,6 @@ describe("AuthPage interactions", () => {
       delete (window as Window & { __AGENT_NATIVE_CONFIG__?: unknown })
         .__AGENT_NATIVE_CONFIG__;
       window.localStorage.removeItem("agent-native.anonymous_id");
-      Reflect.deleteProperty(navigator, "sendBeacon");
       window.happyDOM.setURL(originalHref);
     }
   });

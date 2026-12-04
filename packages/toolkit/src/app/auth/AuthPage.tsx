@@ -3,6 +3,7 @@ import {
   getAnalyticsAnonymousId,
   getAnalyticsSessionId,
 } from "@agent-native/core/client/analytics";
+import { postAnalyticsBeacon } from "@agent-native/core/client/analytics-beacon";
 import { frameworkRoutePrefix } from "@agent-native/core/client/api-path";
 import {
   identityBootstrapCallbackHref,
@@ -338,13 +339,7 @@ function trackAuth(
           sessionId,
           timestamp,
         });
-        if (navigator.sendBeacon?.(endpoint, body)) continue;
-        void fetch(endpoint, {
-          method: "POST",
-          body,
-          keepalive: true,
-          headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        }).catch(() => undefined);
+        postAnalyticsBeacon(endpoint, body);
       }
     });
   } catch {
@@ -733,6 +728,7 @@ export function AuthPage(props: AuthPageProps) {
   React.useEffect(() => setBrowserLocationReady(true), []);
   const [localeMenuOpen, setLocaleMenuOpen] = React.useState(false);
   const [view, setView] = React.useState<AuthView>(props.initialView);
+  const loginTabSelected = view === "login" || view === "forgot";
   const builderSignupExposure = React.useRef<string | null>(null);
   React.useEffect(() => {
     if (
@@ -2919,6 +2915,34 @@ export function AuthPage(props: AuthPageProps) {
           <div
             className="tabs"
             id="auth-tabs"
+            role="tablist"
+            onKeyDown={(event) => {
+              const tabs = Array.from(
+                event.currentTarget.querySelectorAll<HTMLButtonElement>(
+                  '[role="tab"]',
+                ),
+              );
+              const focused = tabs.findIndex((tab) => tab === event.target);
+              if (focused < 0) return;
+              let next: number;
+              switch (event.key) {
+                case "ArrowLeft":
+                case "ArrowRight":
+                  next = (focused + 1) % tabs.length;
+                  break;
+                case "Home":
+                  next = 0;
+                  break;
+                case "End":
+                  next = tabs.length - 1;
+                  break;
+                default:
+                  return;
+              }
+              event.preventDefault();
+              tabs[next]?.click();
+              tabs[next]?.focus();
+            }}
             hidden={
               view === "magicLink" ||
               view === "magicLinkSent" ||
@@ -2928,6 +2952,11 @@ export function AuthPage(props: AuthPageProps) {
             <button
               className={`tab ${view === "signup" ? "active" : ""}`}
               type="button"
+              id="auth-signup-tab"
+              role="tab"
+              aria-selected={view === "signup"}
+              aria-controls="auth-signup-panel"
+              tabIndex={view === "signup" ? 0 : -1}
               data-tab="signup"
               data-i18n="createAccount"
               onClick={() => {
@@ -2940,6 +2969,11 @@ export function AuthPage(props: AuthPageProps) {
             <button
               className={`tab ${view === "login" || view === "forgot" ? "active" : ""}`}
               type="button"
+              id="auth-login-tab"
+              role="tab"
+              aria-selected={loginTabSelected}
+              aria-controls={view === "forgot" ? "forgot-form" : "login-form"}
+              tabIndex={loginTabSelected ? 0 : -1}
               data-tab="login"
               data-i18n="signIn"
               onClick={() => {
@@ -2952,7 +2986,14 @@ export function AuthPage(props: AuthPageProps) {
           </div>
         ) : null}
         {!googleOnly ? (
-          signupForm
+          <div
+            id="auth-signup-panel"
+            role="tabpanel"
+            aria-labelledby="auth-signup-tab"
+            hidden={view !== "signup"}
+          >
+            {signupForm}
+          </div>
         ) : builderLegalNote ? (
           <p className="legal-note">{builderLegalNote}</p>
         ) : null}
@@ -3080,6 +3121,9 @@ export function AuthPage(props: AuthPageProps) {
         </form>
         <form
           id="login-form"
+          role={googleOnly ? undefined : "tabpanel"}
+          aria-labelledby={googleOnly ? undefined : "auth-login-tab"}
+          hidden={view !== "login"}
           className={`form ${view === "login" ? "active" : ""}`}
           onSubmit={handleLogin}
         >
@@ -3163,6 +3207,9 @@ export function AuthPage(props: AuthPageProps) {
         </form>
         <form
           id="forgot-form"
+          role={googleOnly ? undefined : "tabpanel"}
+          aria-labelledby={googleOnly ? undefined : "auth-login-tab"}
+          hidden={view !== "forgot"}
           className={`form ${view === "forgot" ? "active" : ""}`}
           onSubmit={handleForgot}
         >

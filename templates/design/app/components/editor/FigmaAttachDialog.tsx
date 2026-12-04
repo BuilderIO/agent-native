@@ -121,6 +121,7 @@ export function FigmaAttachDialog({
   const fileInput = useRef<HTMLInputElement>(null);
   const linkInput = useRef<HTMLInputElement>(null);
   const loadVersion = useRef(0);
+  const linkLoadTimer = useRef<number | undefined>(undefined);
 
   const resetLink = () => {
     loadVersion.current += 1;
@@ -143,6 +144,7 @@ export function FigmaAttachDialog({
   }, [open]);
 
   const load = async (url: string) => {
+    window.clearTimeout(linkLoadTimer.current);
     const version = ++loadVersion.current;
     setNotice(null);
     setTree(null);
@@ -153,10 +155,11 @@ export function FigmaAttachDialog({
       setTree(result);
       setSelected(new Set(result.preselected));
       setSelectedPages(new Set(result.preselectedPages));
+      const onlyPage = result.pages.length === 1 ? result.pages[0] : undefined;
       setExpanded(
         new Set(
-          result.pages.length === 1
-            ? result.pages.map((page) => page.id)
+          onlyPage && onlyPage.frames !== null
+            ? [onlyPage.id]
             : result.expandedPages,
         ),
       );
@@ -195,6 +198,7 @@ export function FigmaAttachDialog({
       () => void loadRef.current(url),
       LINK_LOAD_DELAY_MS,
     );
+    linkLoadTimer.current = timer;
     return () => window.clearTimeout(timer);
   }, [link, figmaConnected]);
 
@@ -528,7 +532,10 @@ export function FigmaAttachDialog({
                     <FigmaPageRow
                       key={page.id}
                       page={page}
-                      open={Boolean(search) || expanded.has(page.id)}
+                      open={
+                        expanded.has(page.id) ||
+                        (Boolean(search) && page.frames !== null)
+                      }
                       onOpenChange={(isOpen) => toggleExpanded(page, isOpen)}
                       loadingFrames={loadingPages.has(page.id)}
                       state={pageState(page)}

@@ -8,7 +8,7 @@ order: 31
 roadmap_status: "partially_implemented"
 summary: "Mount and edit the same canonical Content object inside an authorized host without forking identity or permissions."
 example_workflow: "A planner mounts the canonical project brief inside another Agent-Native app, edits it through the same Actions, and sees the change, history, and permissions remain identical when opening it later in Content."
-works_today: "The ChatGPT Content widget opens an editable canonical document with the app's document layout, top bar, formatting toolbar, and Share controls. Artifact-scoped write grants and scoped read tickets support that editor, with load and access fixes across the widget path (#6856, #6909, #6913, #6918, #6923, #6945, #7149, #7257, #7317)."
+works_today: "The ChatGPT Content widget opens an editable canonical document with the app's document layout, top bar, formatting toolbar, and Share controls, through artifact-scoped write grants and scoped read tickets. App views also open in Claude's side panel with tools to read and navigate them, agents' suggestions can be reviewed inline in MCP App hosts, and embed sessions are scoped to their embed."
 remains: "The widget still needs real-host and full lifecycle proof. A general Page or View mount contract, host grants across applications, viewer-scoped authorization, shared history and concurrent-update parity, responsive navigation, and broader MCP App compatibility remain unproven."
 required_capabilities:
   [
@@ -20,7 +20,7 @@ enhancing_capabilities: ["content.embed.mcp-app", "content.layout.responsive"]
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-10-12"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 31: Work on Content inside another application

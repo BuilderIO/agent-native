@@ -46,6 +46,7 @@ describe("loadDesktopWorkspaceApps", () => {
               name: "Alpha",
               description: "Workspace tool",
               path: "/alpha",
+              homePath: "/inbox",
               workspaceSso: true,
               status: "ready",
             },
@@ -66,7 +67,7 @@ describe("loadDesktopWorkspaceApps", () => {
         expect.objectContaining({
           id: "alpha",
           name: "Alpha",
-          url: "https://dispatch.example.com/alpha",
+          url: "https://dispatch.example.com/alpha/inbox",
           enabled: true,
           isBuiltIn: false,
           mode: "prod",
@@ -198,7 +199,7 @@ describe("loadDesktopWorkspaceApps", () => {
         apps: [
           expect.objectContaining({
             id: "alpha",
-            url: "https://dispatch.example.com/alpha",
+            url: "https://dispatch.example.com/alpha/home",
           }),
         ],
       });
