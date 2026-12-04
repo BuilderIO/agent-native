@@ -68,7 +68,6 @@ export default defineAction({
       .string()
       .trim()
       .min(1)
-      .max(64)
       .nullish()
       .describe("Return only the workspace app with this exact id."),
   }),

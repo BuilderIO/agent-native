@@ -78,15 +78,16 @@ describe("list-workspace-apps", () => {
 
   it("passes a requested app id to workspace app discovery", async () => {
     mocks.listWorkspaceApps.mockResolvedValue([]);
+    const appId = "a".repeat(65);
 
     await action.run(
-      { ...input, appId: "analytics" },
+      { ...input, appId },
       context("member@example.com", "org-1"),
     );
 
     expect(mocks.listWorkspaceApps).toHaveBeenCalledWith({
       ...input,
-      appId: "analytics",
+      appId,
     });
   });
 

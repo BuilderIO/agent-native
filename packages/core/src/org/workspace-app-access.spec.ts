@@ -948,7 +948,6 @@ describe("isWorkspaceAppAccessAllowed", () => {
       "AGENT_NATIVE_ORG_DIRECTORY_URL",
       "https://dispatch.example.test",
     );
-    // Each registry request answers one app, while the claim remains a separate write.
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(
