@@ -41,14 +41,21 @@ async function deleteSeededDesigns() {
   }
   if (!baseUrl) return;
   const url = baseUrl;
-  const ids = [seededDesignId, bigBoardDesignId].filter(
-    (id): id is string => id !== undefined,
-  );
-  seededDesignId = undefined;
-  bigBoardDesignId = undefined;
-  await Promise.all(
-    ids.map((id) => postUiAction(url, "delete-design", { id })),
-  );
+  const deleteOne = async (id: string | undefined, forget: () => void) => {
+    if (id === undefined) return;
+    await postUiAction(url, "delete-design", { id });
+    forget();
+  };
+  const results = await Promise.allSettled([
+    deleteOne(seededDesignId, () => {
+      seededDesignId = undefined;
+    }),
+    deleteOne(bigBoardDesignId, () => {
+      bigBoardDesignId = undefined;
+    }),
+  ]);
+  const failed = results.find((result) => result.status === "rejected");
+  if (failed) throw failed.reason;
 }
 // A throw outside a measured step means the session never ran, not that it was over budget.
 process.on("uncaughtException", async (error) => {
@@ -104,27 +111,46 @@ function runPnpm(args: string[]): string {
   );
 }
 
-function seedDesign(url: string, title: string, source: string[]): string {
-  const output = runPnpm([
-    "exec",
-    "tsx",
-    "e2e/fixtures/seed-perf-stress-design.ts",
-    "--base-url",
-    url,
-    ...source,
-    "--title",
-    title,
-  ]);
-  const id = /^design (\S+) /m.exec(output)?.[1];
+const SEEDED_DESIGN_LINE = /^design (\S+) /m;
+
+function seedDesign(
+  url: string,
+  title: string,
+  source: string[],
+  remember: (id: string) => void,
+): void {
+  let output: string;
+  try {
+    output = runPnpm([
+      "exec",
+      "tsx",
+      "e2e/fixtures/seed-perf-stress-design.ts",
+      "--base-url",
+      url,
+      ...source,
+      "--title",
+      title,
+    ]);
+  } catch (error) {
+    const stdout = String((error as { stdout?: unknown }).stdout ?? "");
+    const id = SEEDED_DESIGN_LINE.exec(stdout)?.[1];
+    if (id) remember(id);
+    throw error;
+  }
+  const id = SEEDED_DESIGN_LINE.exec(output)?.[1];
   if (!id) throw new Error(`seeding printed no design id:\n${output}`);
-  return id;
+  remember(id);
 }
 
 if (!values.design) {
-  seededDesignId = seedDesign(baseUrl, "Runtime budget", [
-    "--copies",
-    String(budgets.copies),
-  ]);
+  seedDesign(
+    baseUrl,
+    "Runtime budget",
+    ["--copies", String(budgets.copies)],
+    (id) => {
+      seededDesignId = id;
+    },
+  );
 }
 const designId = values.design ?? seededDesignId!;
 const sessionStartedAt = Date.now();
@@ -1104,10 +1130,14 @@ async function measureBigBoard() {
       "--out",
       source,
     ]);
-    bigBoardDesignId = seedDesign(serverUrl, "Runtime budget big board", [
-      "--source",
-      source,
-    ]);
+    seedDesign(
+      serverUrl,
+      "Runtime budget big board",
+      ["--source", source],
+      (id) => {
+        bigBoardDesignId = id;
+      },
+    );
     const bigContext = await browser.newContext({
       viewport: { width: 1280, height: 720 },
       deviceScaleFactor: 2,
@@ -1165,9 +1195,8 @@ async function measureBigBoard() {
       `bigBoard (${String(error).split("\n")[0]?.slice(0, 160)})`,
     );
   } finally {
-    await deleteSeededDesigns().catch((error) =>
-      console.error("could not delete the seeded designs", error),
-    );
+    rmSync(dir, { recursive: true, force: true });
+    bigBoardDir = undefined;
   }
 }
 
