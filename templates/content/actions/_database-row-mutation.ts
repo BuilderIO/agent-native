@@ -18,6 +18,11 @@ import {
   type ContentRecordOriginContext,
 } from "../server/lib/content-record-events.js";
 import {
+  enqueuePropertyChangeRuleRuns,
+  enqueueRowAddedRuleRuns,
+  withContentRuleRuns,
+} from "../server/lib/content-rule-outbox.js";
+import {
   documentCreationAttribution,
   documentEditAttribution,
   requireDocumentRequestActor,
@@ -1323,9 +1328,11 @@ async function withMutationLocks<T>(
   database: DatabaseRow,
   run: () => Promise<T>,
 ): Promise<T> {
-  return withPositionLock(
-    documentsPositionScope(database.ownerEmail, database.documentId),
-    () => withPositionLock(databaseItemsPositionScope(database.id), run),
+  return withContentRuleRuns(() =>
+    withPositionLock(
+      documentsPositionScope(database.ownerEmail, database.documentId),
+      () => withPositionLock(databaseItemsPositionScope(database.id), run),
+    ),
   );
 }
 
@@ -1457,6 +1464,10 @@ async function createInsideTransaction(
     documentId,
     values: args.values,
     now,
+  });
+  await enqueueRowAddedRuleRuns(tx, {
+    databaseId: context.database.id,
+    documentIds: [documentId],
   });
   const snapshot = await rowSnapshot(
     tx,
@@ -1640,7 +1651,7 @@ async function updateInsideTransaction(
     values: args.values,
     now,
   });
-  await enqueuePropertyChangeWebhooks(tx, {
+  const propertyChanges = {
     databaseId: context.database.id,
     rows: [
       {
@@ -1653,7 +1664,9 @@ async function updateInsideTransaction(
         ),
       },
     ],
-  });
+  };
+  await enqueuePropertyChangeWebhooks(tx, propertyChanges);
+  await enqueuePropertyChangeRuleRuns(tx, propertyChanges);
   const after = await rowSnapshot(
     tx,
     context.database.id,
@@ -2824,7 +2837,7 @@ async function patchRowsInsideTransaction(
     "Some rows claim a natural key that is already in use or cannot change; nothing was written.",
     await claimNaturalKeys(tx, context, rows, patches, now),
   );
-  await enqueuePropertyChangeWebhooks(tx, {
+  const propertyChanges = {
     databaseId: context.database.id,
     rows: planned.map((plan) => ({
       documentId: plan.documentId,
@@ -2835,7 +2848,9 @@ async function patchRowsInsideTransaction(
         plan.changedValues,
       ),
     })),
-  });
+  };
+  await enqueuePropertyChangeWebhooks(tx, propertyChanges);
+  await enqueuePropertyChangeRuleRuns(tx, propertyChanges);
 
   const after = await rowSnapshots(tx, context.database.id, rows, revisionIds);
   return rows.map((row, index) => {

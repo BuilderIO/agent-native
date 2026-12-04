@@ -10,6 +10,7 @@ export interface ContentAudioOptions {
   HTMLAttributes: Record<string, unknown>;
   documentId?: string;
   canMutateMedia?: () => boolean;
+  refuseUpload?: () => boolean;
   /** Starts a comment on the whole audio clip at `pos` in `view`. */
   onAudioComment?: (view: EditorView, pos: number, offsetTop: number) => void;
 }
@@ -63,6 +64,7 @@ export const AudioNode = Node.create<ContentAudioOptions>({
       HTMLAttributes: {},
       documentId: undefined,
       canMutateMedia: undefined,
+      refuseUpload: undefined,
       onAudioComment: undefined,
     };
   },

@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import {
   defineAction,
   fail,
+  isActionContractError,
   type ActionRunContext,
 } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
@@ -54,6 +55,7 @@ import {
   retryRestoreOnMembershipChange,
   trashDocumentSubtree,
 } from "./delete-document.js";
+import disconnectLocalFolderSource from "./disconnect-local-folder-source.js";
 
 const MAX_SOURCE_FILES = 500;
 const MAX_SOURCE_FILE_BYTES = 2 * 1024 * 1024;
@@ -377,9 +379,75 @@ async function settleRemovedFiles(
   return settled;
 }
 
+async function retireTemporaryWorkingCopies(
+  db: Db,
+  args: Omit<RemovedFile, "row" | "stillMissing" | "sourceRootPath"> & {
+    ownerEmail: string;
+  },
+) {
+  const sources = await db
+    .select()
+    .from(schema.contentDatabaseSources)
+    .where(
+      and(
+        eq(schema.contentDatabaseSources.databaseId, args.filesDatabaseId),
+        eq(schema.contentDatabaseSources.sourceType, LOCAL_FOLDER_SOURCE_TYPE),
+      ),
+    );
+  const retired: LinkedFileRow[] = [];
+  for (const source of sources) {
+    const identity = localFolderSourceIdentityFromMetadata(
+      parseJson(source.metadataJson).localIdentity,
+    );
+    if (identity?.workingCopy.kind !== "temporary") continue;
+    const owned = await db
+      .select({ row: schema.contentDatabaseSourceRows })
+      .from(schema.contentDatabaseSourceRows)
+      .innerJoin(
+        schema.documents,
+        eq(schema.documents.id, schema.contentDatabaseSourceRows.documentId),
+      )
+      .where(
+        and(
+          eq(schema.contentDatabaseSourceRows.sourceId, source.id),
+          eq(schema.documents.ownerEmail, args.ownerEmail),
+        ),
+      );
+    retired.push(
+      ...(await settleRemovedFiles(
+        db,
+        owned.map(({ row }: { row: LinkedFileRow }) => row),
+        { ...args, sourceRootPath: source.sourceTable },
+      )),
+    );
+    const remaining = await db
+      .select({ id: schema.contentDatabaseSourceRows.id })
+      .from(schema.contentDatabaseSourceRows)
+      .where(eq(schema.contentDatabaseSourceRows.sourceId, source.id))
+      .limit(1);
+    if (remaining.length === 0) await disconnectRetiredSource(source.id);
+  }
+  return retired;
+}
+
+async function disconnectRetiredSource(sourceId: string) {
+  try {
+    await disconnectLocalFolderSource.run({ sourceId });
+  } catch (error) {
+    if (
+      isActionContractError(error) &&
+      (error.errorCode === "LOCAL_FOLDER_SOURCE_NOT_FOUND" ||
+        error.errorCode === "LOCAL_FOLDER_SOURCE_DISCONNECTED")
+    ) {
+      return;
+    }
+    throw error;
+  }
+}
+
 export default defineAction({
   description:
-    "Refresh a connected local-folder source through the trusted browser/Desktop bridge, materializing Markdown/MDX as normal SQL-backed Content pages and recording safe source identity and conflicts. When the folder is the source of truth, a page whose file left it moves to Trash (or, when pages that stay sit under it, becomes an ordinary page), and comes back if a file with its id, or one at its old path, returns. A read that lists no files changes no page.",
+    "Refresh a connected local-folder source through the trusted browser/Desktop bridge, materializing Markdown/MDX as normal SQL-backed Content pages and recording safe source identity and conflicts. When the folder is the source of truth, a page whose file left it moves to Trash (or, when pages that stay sit under it, becomes an ordinary page), and comes back if a file with its id, or one at its old path, returns. A read that lists no files changes no page. Temporary working copies never sync; pages an earlier release made for one in this Files collection move to Trash and are listed as `retired`.",
   schema: z.object({
     sourceId: z.string().min(1),
     files: z
@@ -456,6 +524,16 @@ export default defineAction({
       throw new Error(`Local folder source "${sourceId}" not found`);
     }
     await resolveContentSpaceAccess(target.database.spaceId, "editor");
+    if (
+      localFolderSourceIdentityFromMetadata(
+        parseJson(target.source.metadataJson).localIdentity,
+      )?.workingCopy.kind === "temporary"
+    ) {
+      fail(
+        "A temporary working copy stays in Agent-Native Desktop on the computer that opened it, so Content doesn't sync it to the server.",
+        { errorCode: "LOCAL_WORKING_COPY_STAYS_LOCAL", statusCode: 409 },
+      );
+    }
     if (!dryRun) await provisionContentSpaces(db, userEmail);
     const targetSpaceId = target.database.spaceId;
 
@@ -686,10 +764,6 @@ export default defineAction({
         }
       }
 
-      const explicitIdOf = (file: (typeof valid)[number]) =>
-        file.id && localIdentity.workingCopy.kind === "temporary"
-          ? opaqueId("content_local_file", `${sourceId}:${file.id}`)
-          : file.id;
       const knownRow = (file: (typeof valid)[number]) => {
         const identity = fileIdentities[file.path];
         return (
@@ -699,16 +773,13 @@ export default defineAction({
       };
       const movedRows = rowsByMovedFile(
         snapshot,
-        valid.filter((file) => !explicitIdOf(file) && !knownRow(file)),
-        new Set(
-          valid.map((file) => explicitIdOf(file) ?? knownRow(file)?.documentId),
-        ),
+        valid.filter((file) => !file.id && !knownRow(file)),
+        new Set(valid.map((file) => file.id ?? knownRow(file)?.documentId)),
       );
       const claimedIds = new Set(
         valid.map(
           (file) =>
-            explicitIdOf(file) ??
-            (knownRow(file) ?? movedRows.get(file))?.documentId,
+            file.id ?? (knownRow(file) ?? movedRows.get(file))?.documentId,
         ),
       );
       const trashedPageAt = (path: string) => {
@@ -720,7 +791,7 @@ export default defineAction({
         const incomingBridgeFileIdentity = fileIdentities[file.path];
         const incomingHash = contentHash(file.content);
         const pathRow = knownRow(file) ?? movedRows.get(file);
-        const explicitId = explicitIdOf(file);
+        const explicitId = file.id;
         const id =
           explicitId ??
           pathRow?.documentId ??
@@ -919,6 +990,7 @@ export default defineAction({
     };
 
     let removedRows: SourceRow[] = [];
+    let retiredRows: SourceRow[] = [];
     if (dryRun) {
       // The sync refuses as a whole when it would link a page switched to its
       // live copy, so its preview does too.
@@ -1429,6 +1501,13 @@ export default defineAction({
           ctx,
         });
       }
+      retiredRows = await retireTemporaryWorkingCopies(db, {
+        filesDatabaseId: target.database.id,
+        spaceId: targetSpaceId,
+        ownerEmail: userEmail,
+        now,
+        ctx,
+      });
       await writeAppState("refresh-signal", { ts: Date.now() });
     }
 
@@ -1465,6 +1544,10 @@ export default defineAction({
       conflicts,
       outbound,
       removed: removedRows.map((row) => ({
+        id: row.documentId,
+        path: deletedFilePath(row),
+      })),
+      retired: retiredRows.map((row) => ({
         id: row.documentId,
         path: deletedFilePath(row),
       })),

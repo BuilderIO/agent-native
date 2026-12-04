@@ -6147,6 +6147,26 @@ async function admitIssuedMcpCredential(
     stored,
     credential.issuedAt,
   );
+  if (
+    admitted.authed &&
+    credential.oauthClientId &&
+    credential.oauthResource &&
+    !credential.connect
+  ) {
+    try {
+      const { getOAuthGrantStanding } = await import("./oauth-store.js");
+      const standing = await getOAuthGrantStanding({
+        clientId: credential.oauthClientId,
+        email: credential.userEmail,
+        orgId: credential.orgId ?? null,
+        resource: credential.oauthResource,
+      });
+      if (standing === "revoked") return { authed: false, refusal: "revoked" };
+    } catch (error) {
+      console.error("[mcp] OAuth grant standing check failed:", error);
+      return { authed: false, unavailable: true };
+    }
+  }
   if (admitted.authed && credential.connect) {
     await markConnectTokenUsed(credential.connect.jti);
     if (

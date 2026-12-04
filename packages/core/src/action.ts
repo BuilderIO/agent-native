@@ -96,6 +96,7 @@ import {
   isProviderInteractiveScope,
   runWithProviderInteractiveScope,
 } from "./provider-api/interactive-scope.js";
+import { ACTION_EXECUTION_FAILED_ERROR_CODE } from "./shared/action-error-codes.js";
 import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
 
@@ -337,10 +338,13 @@ export interface AgentActionStopOptions {
 
 export { ActionPostCommitError, isActionError, isActionPostCommitError };
 
+const authoredActionErrors = new WeakSet<object>();
+
 export interface ActionContractErrorOptions {
   errorCode: string;
   details?: Record<string, unknown>;
   statusCode?: number;
+  authored?: boolean;
 }
 
 export class ActionContractError extends PortableActionError {
@@ -351,6 +355,14 @@ export class ActionContractError extends PortableActionError {
       ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "ActionContractError";
+    if (options.authored === true) {
+      if (this.errorCode === ACTION_EXECUTION_FAILED_ERROR_CODE) {
+        throw new TypeError(
+          `${ACTION_EXECUTION_FAILED_ERROR_CODE} is reserved for unexpected action failures.`,
+        );
+      }
+      authoredActionErrors.add(this);
+    }
   }
 }
 
@@ -368,6 +380,14 @@ export function isActionContractError(
   );
 }
 
+export function isAuthoredActionError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    authoredActionErrors.has(error)
+  );
+}
+
 export type FailOptions = ActionFailOptions;
 
 export function fail(message: string, options: FailOptions = {}): never {
@@ -375,6 +395,7 @@ export function fail(message: string, options: FailOptions = {}): never {
     errorCode: options.errorCode ?? "action_failed",
     statusCode: options.statusCode ?? options.status ?? 400,
     ...(options.details === undefined ? {} : { details: options.details }),
+    authored: true,
   });
 }
 
@@ -407,7 +428,11 @@ export function defineActionErrors<const TCode extends string>(
     fail: (message, errorCode, options = {}) =>
       fail(message, { ...options, errorCode }),
     noWrite: (message, errorCode, options = {}) => {
-      throw new NoWriteError(message, { ...options, errorCode });
+      throw new NoWriteError(message, {
+        ...options,
+        errorCode,
+        authored: true,
+      });
     },
   };
   return Object.freeze(errors);
@@ -426,11 +451,14 @@ export function defineActionErrors<const TCode extends string>(
 export class NoWriteError extends ActionContractError {
   readonly noWrite = true;
 
-  constructor(message: string, options: FailOptions = {}) {
+  constructor(
+    message: string,
+    options: FailOptions & Pick<ActionContractErrorOptions, "authored"> = {},
+  ) {
     super(message, {
+      ...options,
       errorCode: options.errorCode ?? "action_failed",
       statusCode: options.statusCode ?? 400,
-      ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "NoWriteError";
   }
@@ -919,6 +947,7 @@ function withCommittedEffect(error: unknown): unknown {
       errorCode: error.errorCode,
       statusCode: error.statusCode,
       ...(error.details === undefined ? {} : { details: error.details }),
+      authored: isAuthoredActionError(error),
     });
   }
   if (isActionOutputContractError(error)) {
@@ -1578,6 +1607,10 @@ interface DefineActionWithSchema<
    * the page, so `defineAction` refuses the two together.
    */
   approvalProof?: "review-page";
+  /**
+   * `false`: every call the `needsApproval` rule asks about asks again. The
+   * card offers no "Always allow", and no-approvals mode does not skip it.
+   */
   allowPersistentApproval?: boolean;
   /**
    * Authorization gate that runs before `run()` on **every** caller — agent
@@ -3930,7 +3963,13 @@ export interface ApprovalDecisionOptions {
   noApprovalsMode?: false;
 }
 
-async function isNoApprovalsForCall(ctx: ActionRunContext): Promise<boolean> {
+async function isNoApprovalsForCall(
+  entry: { allowPersistentApproval?: boolean },
+  ctx: ActionRunContext,
+  options: ApprovalDecisionOptions,
+): Promise<boolean> {
+  if (options.noApprovalsMode === false) return false;
+  if (entry.allowPersistentApproval === false) return false;
   const { isNoApprovalsMode } = await import("./approval/no-approvals-mode.js");
   return isNoApprovalsMode(ctx.userEmail);
 }
@@ -3938,13 +3977,16 @@ async function isNoApprovalsForCall(ctx: ActionRunContext): Promise<boolean> {
 /**
  * Whether `call` needs a person's approval before it runs, by the action's
  * `needsApproval`. Every surface that can run an action decides with this, so
- * a predicate means the same thing to the agent loop, MCP, and HTTP.
+ * a predicate means the same thing to the agent loop, MCP, and HTTP. Pass the
+ * whole entry: its `allowPersistentApproval` keeps no-approvals mode from
+ * skipping the question.
  */
 export async function preparedCallNeedsApproval(
   entry: {
     needsApproval?:
       | boolean
       | ((args: any, ctx?: ActionRunContext) => boolean | Promise<boolean>);
+    allowPersistentApproval?: boolean;
   },
   call: PreparedActionCall,
   ctx: ActionRunContext,
@@ -3952,9 +3994,7 @@ export async function preparedCallNeedsApproval(
 ): Promise<boolean> {
   const gate = entry.needsApproval;
   if (typeof gate !== "function" && gate !== true) return false;
-  if (options.noApprovalsMode !== false && (await isNoApprovalsForCall(ctx))) {
-    return false;
-  }
+  if (await isNoApprovalsForCall(entry, ctx, options)) return false;
   if (typeof gate !== "function") return true;
   try {
     return Boolean(await gate(preparedCallArguments(call), ctx));
@@ -3966,23 +4006,23 @@ export async function preparedCallNeedsApproval(
 
 /**
  * Whether the action's `needsApproval` predicate clears `call` of review: only
- * an answer of exactly `false` (or no-approvals mode). Anything else, a throw
- * or a non-boolean included, leaves the call to review, so a direct write
- * never runs on a predicate that could not decide.
+ * an answer of exactly `false` (or no-approvals mode, for an action that
+ * allows it). Anything else, a throw or a non-boolean included, leaves the
+ * call to review, so a direct write never runs on a predicate that could not
+ * decide.
  */
 export async function preparedCallClearsReview(
   entry: {
     needsApproval?:
       | boolean
       | ((args: never, ctx?: ActionRunContext) => unknown);
+    allowPersistentApproval?: boolean;
   },
   call: PreparedActionCall,
   ctx: ActionRunContext,
   options: ApprovalDecisionOptions = {},
 ): Promise<boolean> {
-  if (options.noApprovalsMode !== false && (await isNoApprovalsForCall(ctx))) {
-    return true;
-  }
+  if (await isNoApprovalsForCall(entry, ctx, options)) return true;
   const gate = entry.needsApproval;
   if (typeof gate !== "function") return false;
   try {

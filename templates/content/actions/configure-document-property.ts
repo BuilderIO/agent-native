@@ -2,6 +2,7 @@ import { ActionContractError } from "@agent-native/core";
 import { defineAction } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { iconValueSchema, serializeIconValue } from "@agent-native/core/icons";
+import { assertLabEnabled } from "@agent-native/core/labs/server";
 import { buildDeepLink } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
@@ -15,6 +16,7 @@ import {
   syncPrivateIconReference,
   verifyPrivateIconAssignment,
 } from "../server/lib/private-icon-references.js";
+import { CONTENT_SUB_ITEMS } from "../shared/labs.js";
 import {
   CREATABLE_DOCUMENT_PROPERTY_TYPES,
   DOCUMENT_PROPERTY_TYPES,
@@ -22,6 +24,7 @@ import {
   isBlocksPropertyType,
   isComputedPropertyType,
   isPrimaryBlocksField,
+  isSubItemsParentProperty,
   parsePropertyOptions,
   serializePropertyOptions,
   normalizePropertyVisibility,
@@ -209,7 +212,10 @@ const legacyConfigureDocumentPropertySchema = z
           .optional(),
         formula: z.string().optional(),
         relation: z
-          .object({ databaseId: z.string().nullable().optional() })
+          .object({
+            databaseId: z.string().nullable().optional(),
+            parent: z.boolean().optional(),
+          })
           .strict()
           .optional(),
         rollup: z
@@ -273,6 +279,13 @@ export default defineAction({
       configureDocumentPropertyAgentSchema.parse(args);
     }
     if ("operation" in args) {
+      if (
+        args.operation === "create" &&
+        args.definition.type === "relation" &&
+        args.definition.parent === true
+      ) {
+        await assertLabEnabled(CONTENT_SUB_ITEMS, context);
+      }
       const result = await runConfigureDocumentProperty(args, context);
       await refreshAfterSetup(result.receipt);
       return result;
@@ -307,7 +320,20 @@ export default defineAction({
         orgId: database.orgId,
       });
     }
-    let requestedRelationTarget = args.options?.relation?.databaseId;
+    const createsParent =
+      !args.id &&
+      type === "relation" &&
+      args.options?.relation?.parent === true;
+    if (createsParent) await assertLabEnabled(CONTENT_SUB_ITEMS, context);
+    let requestedRelationTarget = createsParent
+      ? (args.options?.relation?.databaseId ?? database.id)
+      : args.options?.relation?.databaseId;
+    if (createsParent && requestedRelationTarget !== database.id) {
+      throw new ActionContractError(
+        "A Parent column links rows of its own collection.",
+        { errorCode: "UNSUPPORTED_SCHEMA_CHANGE", statusCode: 400 },
+      );
+    }
     if (type === "relation" && !requestedRelationTarget && args.id) {
       // Metadata-only updates (rename, visibility) keep the existing target.
       const [current] = await db
@@ -340,7 +366,10 @@ export default defineAction({
         : null;
     if (relationTarget) {
       optionsJson = serializePropertyOptions({
-        relation: { databaseId: relationTarget.id },
+        relation: {
+          databaseId: relationTarget.id,
+          ...(createsParent ? { parent: true } : {}),
+        },
       });
     }
     if (args.naturalKey === true && type !== "text") {
@@ -439,6 +468,17 @@ export default defineAction({
           lockedDefinition.type === "relation"
             ? (lockedOptions.relation?.databaseId ?? null)
             : null;
+        if (
+          type === "relation" &&
+          isSubItemsParentProperty({
+            type: lockedDefinition.type,
+            options: lockedOptions,
+          })
+        ) {
+          optionsJson = serializePropertyOptions({
+            relation: { databaseId: lockedRelationTarget, parent: true },
+          });
+        }
         if (
           relationTarget &&
           lockedRelationTarget &&
@@ -652,6 +692,33 @@ export default defineAction({
               database,
               relationTarget,
             );
+            if (createsParent) {
+              const definitions = await tx
+                .select({
+                  type: schema.documentPropertyDefinitions.type,
+                  optionsJson: schema.documentPropertyDefinitions.optionsJson,
+                })
+                .from(schema.documentPropertyDefinitions)
+                .where(
+                  eq(
+                    schema.documentPropertyDefinitions.databaseId,
+                    database.id,
+                  ),
+                );
+              if (
+                definitions.some((definition) =>
+                  isSubItemsParentProperty({
+                    type: definition.type,
+                    options: parsePropertyOptions(definition.optionsJson),
+                  }),
+                )
+              ) {
+                throw new ActionContractError(
+                  "This collection already has a Parent column.",
+                  { errorCode: "UNSUPPORTED_SCHEMA_CHANGE", statusCode: 400 },
+                );
+              }
+            }
             // A new Blocks field adds a tab to every row.
             if (isBlocksPropertyType(type))
               await lockRowsAndAssertAgentsMayEditTabs(

@@ -2018,6 +2018,7 @@ interface VisualEditorProps {
    * and load only for people who can open the page.
    */
   privateImageUploads?: boolean;
+  mediaUploadsBlockedMessage?: string;
   localFilePath?: string | null;
   referenceDepth?: number;
   drawDiagrams?: boolean;
@@ -2447,6 +2448,7 @@ interface VisualEditorExtensionOptions {
   usesPrivateImageUploads?: () => boolean;
   onPickedImageFile?: ContentImageOptions["onPickedImageFile"];
   canMutateMedia?: () => boolean;
+  refuseMediaUpload?: () => boolean;
   isSuggesting?: () => boolean;
   onSuggestionRefused?: () => void;
   onJoinTitle?: (text: string) => void;
@@ -3521,6 +3523,7 @@ export function createVisualEditorExtensions({
   usesPrivateImageUploads,
   onPickedImageFile,
   canMutateMedia,
+  refuseMediaUpload,
   isSuggesting,
   onSuggestionRefused,
   onJoinTitle,
@@ -3590,6 +3593,7 @@ export function createVisualEditorExtensions({
         usesPrivateImageUploads,
         onPickedImageFile,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       VideoNode.configure({
         HTMLAttributes: { class: "content-video" },
@@ -3597,6 +3601,7 @@ export function createVisualEditorExtensions({
         onVideoComment,
         canCommentOnVideo,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       VideoBlockIds.configure({
         isEdit: isLocalEditorEdit,
@@ -3608,6 +3613,7 @@ export function createVisualEditorExtensions({
         documentId,
         onAudioComment: onMediaComment,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       MediaSourceCommit.configure({ onMediaSourceCommitted }),
       ImageUploadRemovals,
@@ -4013,6 +4019,7 @@ export function VisualEditor({
   widgetLoadDiagnosticsActive = false,
   localFileMode = false,
   privateImageUploads = false,
+  mediaUploadsBlockedMessage,
   localFilePath,
   referenceDepth,
   drawDiagrams = true,
@@ -4097,6 +4104,14 @@ export function VisualEditor({
   const [isDraggingMedia, setIsDraggingMedia] = useState(false);
   const suggestingRef = useRef(suggesting);
   suggestingRef.current = suggesting;
+  const mediaUploadsBlockedRef = useRef(mediaUploadsBlockedMessage);
+  mediaUploadsBlockedRef.current = mediaUploadsBlockedMessage;
+  const refuseBlockedMediaUpload = useCallback(() => {
+    const message = mediaUploadsBlockedRef.current;
+    if (!message) return false;
+    toast(message, { id: "media-uploads-blocked" });
+    return true;
+  }, []);
   const privateImageTargetRef = useRef<{ documentId: string } | null>(null);
   privateImageTargetRef.current =
     privateImageUploads && documentId ? { documentId } : null;
@@ -4372,6 +4387,11 @@ export function VisualEditor({
     (request: PendingImagePicker) => {
       runIfMediaCreationAllowed(suggestingRef.current, () => {
         if (pendingImagePickerRef.current) return;
+        if (refuseBlockedMediaUpload()) {
+          const view = historyEditorRef.current?.view;
+          if (view) restorePendingImagePicker(view, request);
+          return;
+        }
         if (
           !privateImageTargetRef.current &&
           fileStorageStateRef.current !== "configured"
@@ -4562,6 +4582,7 @@ export function VisualEditor({
         usesPrivateImageUploads,
         onPickedImageFile,
         canMutateMedia,
+        refuseMediaUpload: refuseBlockedMediaUpload,
         isSuggesting,
         onSuggestionRefused,
         onJoinTitle,
@@ -4649,6 +4670,7 @@ export function VisualEditor({
       usesPrivateImageUploads,
       onPickedImageFile,
       canMutateMedia,
+      refuseBlockedMediaUpload,
       isSuggesting,
       onSuggestionRefused,
       onJoinTitle,
@@ -4687,6 +4709,15 @@ export function VisualEditor({
   // The Page text sent up for each version of the editor's document, so the
   // highlights can tell whether the Page's drafts have caught up with it.
   const sentContentRef = useRef(new WeakMap<ProseMirrorNode, string>());
+  const lastLocalFileEmissionRef = useRef<{
+    content: string;
+    markdown: string;
+  } | null>(null);
+  const lastLocalFileContentRef = useRef(content);
+  if (lastLocalFileContentRef.current !== content) {
+    lastLocalFileContentRef.current = content;
+    lastLocalFileEmissionRef.current = null;
+  }
   const markUserEditIntent = useCallback(() => {
     lastUserEditIntentAtRef.current = Date.now();
     hasUserEditIntentRef.current = true;
@@ -4716,7 +4747,16 @@ export function VisualEditor({
           normalized,
           editorDocBlockIds(editorToPersist.state.doc),
         );
-        if (localFileMode && normalized === content && options?.strict !== true)
+        const lastLocalFileEmission = lastLocalFileEmissionRef.current;
+        const localFileBody =
+          lastLocalFileEmission?.content === content
+            ? lastLocalFileEmission.markdown
+            : content;
+        if (
+          localFileMode &&
+          normalized === localFileBody &&
+          options?.strict !== true
+        )
           return "unchanged" as const;
         if (
           !shouldPersistEffectivelyEmptyEditorUpdate({
@@ -4727,10 +4767,12 @@ export function VisualEditor({
           return "unchanged" as const;
         }
         if (options?.immediate && onSaveContentRef.current) {
+          lastLocalFileEmissionRef.current = { content, markdown: normalized };
           return onSaveContentRef.current(normalized);
         }
         if (options?.immediate) return "failed" as const;
         if (!guards.registerEmitted(normalized)) return "unchanged" as const;
+        lastLocalFileEmissionRef.current = { content, markdown: normalized };
         const generation = draftEmissionGenerationRef.current;
         pendingDraftEmissionsRef.current.push(() => {
           if (generation === draftEmissionGenerationRef.current)
@@ -4843,6 +4885,10 @@ export function VisualEditor({
         ) {
           return false;
         }
+        if (refuseBlockedMediaUpload()) {
+          event.preventDefault();
+          return true;
+        }
         return runIfMediaCreationAllowed(suggestingRef.current, () => {
           event.preventDefault();
           const coords = view.posAtCoords({
@@ -4907,6 +4953,10 @@ export function VisualEditor({
           audioFiles.length === 0
         ) {
           return false;
+        }
+        if (refuseBlockedMediaUpload()) {
+          event.preventDefault();
+          return true;
         }
         return runIfMediaCreationAllowed(suggestingRef.current, () => {
           event.preventDefault();
@@ -5016,7 +5066,7 @@ export function VisualEditor({
           return runIfMediaCreationAllowed(suggestingRef.current, () => {
             event.preventDefault();
             event.dataTransfer!.dropEffect = "copy";
-            setIsDraggingMedia(true);
+            if (!mediaUploadsBlockedRef.current) setIsDraggingMedia(true);
           });
         },
         dragleave(view, event) {
@@ -5563,6 +5613,10 @@ export function VisualEditor({
       onStorageUnavailable?: () => void,
     ) => {
       if (suggestingRef.current) return;
+      if (refuseBlockedMediaUpload()) {
+        restorePendingImagePicker(editor.view, request);
+        return;
+      }
       if (
         !privateImageTargetRef.current &&
         fileStorageStateRef.current !== "configured"
@@ -5595,7 +5649,13 @@ export function VisualEditor({
       });
       if (!editor.isDestroyed) announceImageUpload(outcome, options.messages);
     },
-    [editor, imageUploadOptions, imageUploadOwner, uploadBodyImage],
+    [
+      editor,
+      imageUploadOptions,
+      imageUploadOwner,
+      refuseBlockedMediaUpload,
+      uploadBodyImage,
+    ],
   );
   persistUploadedImageRef.current = async () => {
     // The page doesn't save while another of this editor's images is still on
@@ -5826,6 +5886,7 @@ export function VisualEditor({
       ydoc && editable && documentId ? requestSnapshotAdoption : undefined,
     onInitialSeedError,
     overlapPolicy: "prefer-live",
+    keepTrailingBlankLine: !suggesting,
     editable,
     isEditorFocused: isVisualEditorFocused,
     getMarkdown: getCollabMarkdown,

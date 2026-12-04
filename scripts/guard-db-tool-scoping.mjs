@@ -54,6 +54,8 @@ const INTENTIONAL_RAW_DB_DENYLIST = {
     "webhook delivery outbox sent by the Content webhook sweep; list-content-webhooks shows delivery status to admins",
   "content:content_column_fill_cells":
     "each row's progress in a column fill; the fill actions read and change it only through the fill, which they check belongs to the caller",
+  "content:content_rule_runs":
+    "each collection rule's receipts; the rule actions read them for the collection's editors, and only the rule runner changes them",
   "content:content_page_checks":
     "checks a page holds; the check actions read them for the page's commenters and change them for its editors",
   "content:content_page_check_results":

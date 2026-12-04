@@ -66,7 +66,7 @@ endpoint title, count, or inference leaks through dependency presentation.
 
 ## Current evidence
 
-Collections can now link rows to another Collection in the same space through a one-way relation Property, including a Collection to itself for sub-rows. There is no paired parent and subtask or blocked and blocking relationship, no cycle protection, and no View or rule that uses dependencies. This Capability remains `approved_shape`.
+Collections can now link rows to another Collection in the same space through a one-way relation Property, including a Collection to itself for sub-rows. Behind the Sub-items Lab, a Collection can mark one relation to itself as its Parent column. Each row then has at most one parent, and a link that would put a row under itself or under one of its own sub-items is refused wherever links are saved: the app, bulk edits, forms and agent Actions. Table and List Views can nest rows under their parents, and each row's page lists its sub-items. There is still no blocked and blocking relationship, no declared inverse, and no expression, rollup or planning View that uses these edges. This Capability remains `approved_shape`.
 
 ## Proof plan
 
