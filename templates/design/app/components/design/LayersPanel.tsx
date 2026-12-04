@@ -1212,6 +1212,8 @@ function LayersPanelImpl(
   const scrollRowIntoViewRef = useRef(scrollRowIntoView);
   scrollRowIntoViewRef.current = scrollRowIntoView;
 
+  const searchQueryRef = useRef(searchQuery);
+  searchQueryRef.current = searchQuery;
   const selectNode = useCallback(
     (
       id: string,
@@ -1221,12 +1223,19 @@ function LayersPanelImpl(
         source: "keyboard" | "pointer";
       },
     ) => {
+      // A search filter only hides selected rows; a collapsed group drops them.
+      const shownIds = new Set(
+        visibleRowsRef.current.map((row) => row.node.id),
+      );
+      const keptIds = searchQueryRef.current.trim()
+        ? selectedIdsRef.current
+        : selectedIdsRef.current.filter((selected) => shownIds.has(selected));
       const { nextIds, nextAnchor } = computeLayerMultiSelectIds({
         id,
         additive: options.additive,
         range: options.range,
         currentSelectedIds: getTreeOrderedLayerIds(
-          selectedIdsRef.current,
+          keptIds,
           visibleRowsRef.current,
         ),
         anchor: lastSelectionAnchorRef.current,
