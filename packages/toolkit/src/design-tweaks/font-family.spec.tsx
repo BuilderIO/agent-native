@@ -103,11 +103,7 @@ it("keeps loaded font previews above AA contrast during their fade", async () =>
     if (previousAnimate) {
       Object.defineProperty(HTMLElement.prototype, "animate", previousAnimate);
     } else {
-      delete (
-        HTMLElement.prototype as HTMLElement["prototype"] & {
-          animate?: HTMLElement["animate"];
-        }
-      ).animate;
+      Reflect.deleteProperty(HTMLElement.prototype, "animate");
     }
   }
 });
