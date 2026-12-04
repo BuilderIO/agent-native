@@ -4590,33 +4590,17 @@ describe("design connect bridge endpoints", () => {
         }
         await stylesheetChange;
       };
-      let lastError: unknown;
-      for (let attempt = 0; attempt < 3; attempt += 1) {
-        await writeStylesheet();
-        try {
-          await page.waitForFunction(
-            () =>
-              getComputedStyle(document.documentElement)
-                .getPropertyValue("--bridge-hmr-probe")
-                .trim() === "after",
-            undefined,
-            { timeout: 10_000 },
-          );
-          lastError = undefined;
-          break;
-        } catch (error) {
-          lastError = error;
-          const state = await page.evaluate(() =>
+      await writeStylesheet();
+      try {
+        await page.waitForFunction(
+          () =>
             getComputedStyle(document.documentElement)
               .getPropertyValue("--bridge-hmr-probe")
-              .trim(),
-          );
-          diagnostics.push(
-            `attempt ${attempt + 1}: probe=${JSON.stringify(state)}`,
-          );
-        }
-      }
-      if (lastError) {
+              .trim() === "after",
+          undefined,
+          { timeout: 10_000 },
+        );
+      } catch (error) {
         const state = await page.evaluate(() => ({
           stylesheets: [
             ...document.querySelectorAll("link[rel=stylesheet]"),
@@ -4629,7 +4613,8 @@ describe("design connect bridge endpoints", () => {
             .trim(),
         }));
         throw new Error(
-          `${String(lastError)}\n${JSON.stringify(state)}\n${diagnostics.join("\n")}`,
+          `${String(error)}\n${JSON.stringify(state)}\n${diagnostics.join("\n")}`,
+          { cause: error },
         );
       }
 
