@@ -55,6 +55,7 @@ import {
   resolveWorkspaceConnectionForApp,
   upsertWorkspaceConnection,
 } from "../workspace-connections/store.js";
+import { desktopOAuthHandoffResponse } from "./auth.js";
 import { runWithRequestContext } from "./request-context.js";
 import {
   handleWorkspaceProviderOAuthCallback,
@@ -117,11 +118,47 @@ function stubGoogle(input: {
   );
 }
 
-function event(url: string, cookie?: string) {
+function event(
+  url: string,
+  cookie?: string,
+  headers: Record<string, string> = {},
+) {
   return {
-    req: new Request(url, cookie ? { headers: { cookie } } : undefined),
+    url: new URL(url),
+    req: new Request(url, {
+      headers: { ...headers, ...(cookie ? { cookie } : {}) },
+    }),
     res: { status: 200, headers: new Headers() },
   } as never;
+}
+
+async function startFromDesktop(handoff: string) {
+  const started = (await handleWorkspaceProviderOAuthStart(
+    event(
+      "https://example.test/_agent-native/connections/oauth/gmail/start?appId=mail&scope=user",
+      undefined,
+      { "x-agent-native-oauth-handoff": handoff },
+    ),
+    "gmail",
+  )) as Response;
+  const location = new URL(
+    required(started.headers.get("Location"), "Location header"),
+  );
+  const cookie = required(
+    started.headers
+      .getSetCookie()
+      .find((c) => c.startsWith("an_workspace_oauth_")),
+    "flow cookie",
+  ).split(";", 1)[0];
+  const callback = new URL(
+    required(location.searchParams.get("redirect_uri"), "redirect_uri"),
+  );
+  callback.searchParams.set("code", "stub-code");
+  callback.searchParams.set(
+    "state",
+    required(location.searchParams.get("state"), "state"),
+  );
+  return { location, cookie, callback };
 }
 
 async function connect(
@@ -414,6 +451,43 @@ describe("one Google account across Mail, Calendar and Drive", () => {
       error: expect.stringContaining("Google did not grant the Gmail access"),
     });
     expect(await readyFor("mail", "gmail")).toBe(false);
+  });
+
+  it("hands a desktop-started consent from the system browser back to the app session", async () => {
+    const { location, cookie, callback } = await startFromDesktop("t3code");
+    expect(callback.pathname).toBe("/_agent-native/google/callback");
+
+    const handoff = required(
+      desktopOAuthHandoffResponse(event(callback.href)),
+      "handoff page",
+    );
+    const html = await handoff.text();
+    expect(handoff.headers.get("Cache-Control")).toBe("no-store");
+    expect(html).toContain(
+      `t3code://app/oauth-callback?${callback.search.slice(1).replaceAll("&", "&amp;")}`,
+    );
+
+    expect(desktopOAuthHandoffResponse(event(callback.href, cookie))).toBe(
+      undefined,
+    );
+    stubGoogle({
+      includeGranted: true,
+      requested: required(location.searchParams.get("scope"), "scope").split(
+        " ",
+      ),
+      untick: [],
+    });
+    await handleWorkspaceProviderOAuthCallback(
+      event(callback.href, cookie),
+      "gmail",
+    );
+    expect(await readyFor("mail", "gmail")).toBe(true);
+  });
+
+  it("never hands off to a link scheme outside the desktop app's own", async () => {
+    const { callback } = await startFromDesktop("javascript");
+
+    expect(desktopOAuthHandoffResponse(event(callback.href))).toBe(undefined);
   });
 
   it("leaves a connection the user disabled alone", async () => {
