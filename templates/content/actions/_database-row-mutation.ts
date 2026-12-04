@@ -1027,6 +1027,7 @@ function snapshotProperties(context: MutationContext) {
       id: definition.id,
       type: definition.type as DocumentPropertyType,
       systemRole: definition.systemRole,
+      optionsJson: definition.optionsJson,
     },
   }));
 }

@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { runWithRequestContext } from "@agent-native/core/server";
+import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { DEPENDENCY_LOOP_MESSAGE } from "../shared/properties.js";
@@ -38,6 +39,7 @@ let updateView: typeof import("./update-content-database-view.js").default;
 let deleteDocument: typeof import("./delete-document.js").default;
 let restoreDocument: typeof import("./restore-document.js").default;
 let updateItem: typeof import("./update-database-item.js").default;
+let submitForm: typeof import("./submit-content-database-form.js").default;
 let getDb: typeof import("../server/db/index.js").getDb;
 let schema: typeof import("../server/db/index.js").schema;
 
@@ -220,6 +222,7 @@ beforeAll(async () => {
   deleteDocument = (await import("./delete-document.js")).default;
   restoreDocument = (await import("./restore-document.js")).default;
   updateItem = (await import("./update-database-item.js")).default;
+  submitForm = (await import("./submit-content-database-form.js")).default;
   getDb = db.getDb;
   schema = db.schema;
   const spaces = await import("./_content-spaces.js");
@@ -316,6 +319,38 @@ describe("dependencies", () => {
     const table = await tableValues(blockingId);
     expect(table.get(launch)).toEqual([design, sketches]);
     expect(table.get(design)).toBeNull();
+  });
+
+  it("works out a formula on Blocking after Blocking is filled in", async () => {
+    const formulaId = `blocking-formula-${Date.now()}`;
+    const now = new Date().toISOString();
+    await getDb()
+      .insert(schema.documentPropertyDefinitions)
+      .values({
+        id: formulaId,
+        ownerEmail: owner,
+        databaseId: tasks.id,
+        name: "Holds up",
+        type: "formula",
+        optionsJson: JSON.stringify({
+          formula: 'concat("Holds up ", {Blocking})',
+        }),
+        position: 90,
+        createdAt: now,
+        updatedAt: now,
+      });
+    try {
+      const onPage = (await propertyOf(launch, formulaId)).value;
+      const inTable = (await tableValues(formulaId)).get(launch);
+      for (const value of [onPage, inTable]) {
+        expect(value).toEqual(expect.stringContaining(design));
+        expect(value).toEqual(expect.stringContaining(sketches));
+      }
+    } finally {
+      await getDb()
+        .delete(schema.documentPropertyDefinitions)
+        .where(eq(schema.documentPropertyDefinitions.id, formulaId));
+    }
   });
 
   it("writes Blocked by on the other rows when Blocking is set on one row", async () => {
@@ -477,7 +512,15 @@ describe("dependencies", () => {
 
   it("keeps a row's revision when another row's Blocked by names it", async () => {
     expect(await blockingOf(launch)).toEqual([design]);
-    await expect(rename(launch, "Launch day")).resolves.toBeTruthy();
+    await expect(rename(launch, "Launch day")).resolves.toMatchObject({
+      receipt: {
+        readback: {
+          propertyGenerations: expect.not.objectContaining({
+            [blockingId]: expect.anything(),
+          }),
+        },
+      },
+    });
     await expect(rename(launch, "Launch")).resolves.toBeTruthy();
   });
 
@@ -501,7 +544,7 @@ describe("dependencies", () => {
     expect(saved.generation).toBeUndefined();
   });
 
-  it("changes another row's Blocked by only for someone who can edit that row", async () => {
+  it("changes a row's Blocked by, from either side, only for someone who can edit that row", async () => {
     await share(tasks.documentId, "editor");
     await share(sketches, "editor");
     await share(budget, "viewer");
@@ -516,7 +559,57 @@ describe("dependencies", () => {
         }),
       ),
     ).rejects.toMatchObject({ errorCode: "DEPENDENCY_ROW_NOT_EDITABLE" });
+    await expect(
+      asCollaborator(() =>
+        setProperty.run({
+          documentId: budget,
+          databaseId: tasks.id,
+          propertyId: blockedById,
+          value: [sketches],
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "DEPENDENCY_ROW_NOT_EDITABLE" });
     expect(await blockedByOf(budget)).toEqual(before);
+  });
+
+  it("leaves Blocking out of a collection form, so a form can't store it", async () => {
+    const [stored] = await getDb()
+      .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
+      .from(schema.contentDatabases)
+      .where(eq(schema.contentDatabases.id, tasks.id));
+    if (!stored) throw new Error("Expected the collection");
+    const config = JSON.parse(stored.viewConfigJson) as {
+      views?: unknown[];
+    };
+    await getDb()
+      .update(schema.contentDatabases)
+      .set({
+        viewConfigJson: JSON.stringify({
+          ...config,
+          views: [
+            ...(config.views ?? []),
+            { id: "dependency-form", name: "Ask", type: "form" },
+          ],
+        }),
+      })
+      .where(eq(schema.contentDatabases.id, tasks.id));
+    try {
+      await expect(
+        asOwner(() =>
+          submitForm.run({
+            databaseId: tasks.id,
+            viewId: "dependency-form",
+            title: "From the form",
+            propertyEntries: [{ property: blockingId, value: null }],
+          }),
+        ),
+      ).rejects.toThrow(/not enabled in this form/);
+    } finally {
+      await getDb()
+        .update(schema.contentDatabases)
+        .set({ viewConfigJson: stored.viewConfigJson })
+        .where(eq(schema.contentDatabases.id, tasks.id));
+    }
   });
 
   it("hides a trashed row from Blocking and keeps its link, and shows it again on restore", async () => {

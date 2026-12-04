@@ -127,6 +127,20 @@ async function blockedByDefinitionOf(
   return blockedBy;
 }
 
+async function assertDependencyRowEditable(documentId: string) {
+  const rowAccess = await resolveContentDocumentAccess(documentId);
+  if (!rowAccess || ROLE_RANK[rowAccess.role] < ROLE_RANK.editor) {
+    throw new ActionContractError(
+      "You can't edit one of the rows this would change.",
+      {
+        errorCode: "DEPENDENCY_ROW_NOT_EDITABLE",
+        details: { documentId },
+        statusCode: 403,
+      },
+    );
+  }
+}
+
 function assertPageRevision(
   baseRevision: string,
   page: { content: string; bodyRevision: number },
@@ -701,12 +715,15 @@ export default defineAction({
       return blocksResult(content);
     }
 
+    const dependencyColumn = {
+      type,
+      options: parsePropertyOptions(definition.optionsJson),
+    };
     const writesBlocking =
-      type === "relation" &&
-      isBlockingProperty({
-        type,
-        options: parsePropertyOptions(definition.optionsJson),
-      });
+      type === "relation" && isBlockingProperty(dependencyColumn);
+    if (type === "relation" && isBlockedByProperty(dependencyColumn)) {
+      await assertDependencyRowEditable(documentId);
+    }
     const checkedBlockingRows = new Set<string>();
     if (writesBlocking && expectedGeneration !== undefined) {
       throw new ActionContractError(
@@ -726,17 +743,7 @@ export default defineAction({
         nextValue: value,
       });
       for (const change of changes) {
-        const rowAccess = await resolveContentDocumentAccess(change.documentId);
-        if (!rowAccess || ROLE_RANK[rowAccess.role] < ROLE_RANK.editor) {
-          throw new ActionContractError(
-            "You can't edit one of the rows this would change.",
-            {
-              errorCode: "DEPENDENCY_ROW_NOT_EDITABLE",
-              details: { documentId: change.documentId },
-              statusCode: 403,
-            },
-          );
-        }
+        await assertDependencyRowEditable(change.documentId);
         checkedBlockingRows.add(change.documentId);
       }
     }

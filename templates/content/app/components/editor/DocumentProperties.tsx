@@ -3340,6 +3340,7 @@ function RelationValueEditor({
   const targetDatabaseId = property.definition.options.relation?.databaseId;
   const parentRelation = isSubItemsParentProperty(property.definition);
   const dependencyRelation = dependencyRole(property.definition) !== null;
+  const derivedOrder = dependencyRole(property.definition) === "blocking";
   // Every pick and removal saves at once. Saves run one at a time and always
   // send the latest list, so a slow or failed save can't undo a newer one.
   // `savedRef` is the last value the server accepted, for rolling back.
@@ -3616,7 +3617,7 @@ function RelationValueEditor({
                       }
                       icon={row?.icon ?? null}
                       // Reordering a filtered list would be ambiguous.
-                      dragDisabled={!!needle}
+                      dragDisabled={!!needle || derivedOrder}
                       onRemove={() => remove(id)}
                     />
                   );
