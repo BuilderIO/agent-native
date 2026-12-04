@@ -40,11 +40,11 @@ function startCliStatusRefresh<T>(
     });
 }
 
-export interface CliStatusReadOptions {
+interface CliStatusReadOptions {
   refresh?: boolean;
 }
 
-export interface CliStatusAsyncReadOptions extends CliStatusReadOptions {
+interface CliStatusAsyncReadOptions extends CliStatusReadOptions {
   asyncColdRead: true;
 }
 

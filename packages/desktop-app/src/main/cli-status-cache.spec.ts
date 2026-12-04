@@ -237,7 +237,7 @@ describe("cachedCliStatus asyncColdRead", () => {
     const first = read(cache, probeSync, probeAsync);
     const second = read(cache, probeSync, probeAsync);
     const winner = await Promise.race([
-      first.then(() => "probe"),
+      Promise.resolve(first).then(() => "probe"),
       new Promise<string>((resolve) => setTimeout(() => resolve("timer"), 0)),
     ]);
     expect(winner).toBe("timer");
