@@ -1,12 +1,25 @@
+export interface AcceptedPiece {
+  id: string;
+  revision: number;
+}
+
 export interface UndoableAccept {
   key: string;
   documentId: string;
-  suggestionIds: readonly string[];
+  pieces: readonly AcceptedPiece[];
   marker: unknown;
   saving: boolean;
 }
 
 const REMEMBERED_ACCEPTS = 20;
+
+export function acceptedPieces(
+  suggestions: readonly (AcceptedPiece & { status: string })[],
+): AcceptedPiece[] {
+  return suggestions
+    .filter((suggestion) => suggestion.status === "accepted")
+    .map(({ id, revision }) => ({ id, revision }));
+}
 
 export function rememberAccept(
   accepts: readonly UndoableAccept[],
@@ -18,16 +31,15 @@ export function rememberAccept(
 export function settleAccept(
   accepts: readonly UndoableAccept[],
   key: string,
-  acceptedIds: readonly string[],
+  pieces: readonly AcceptedPiece[],
   marker?: unknown,
 ): UndoableAccept[] {
-  if (!acceptedIds.length)
-    return accepts.filter((accept) => accept.key !== key);
+  if (!pieces.length) return accepts.filter((accept) => accept.key !== key);
   return accepts.map((accept) =>
     accept.key === key
       ? {
           ...accept,
-          suggestionIds: acceptedIds,
+          pieces,
           saving: false,
           ...(marker === undefined ? {} : { marker }),
         }

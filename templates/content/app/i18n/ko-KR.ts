@@ -1703,6 +1703,8 @@ const exactEnglish = {
     suggestionUndoAcceptFailed: "이 제안의 수락을 취소하지 못했습니다",
     suggestionUndoAcceptEdited:
       "수락한 뒤 해당 텍스트가 수정되어 수락 상태로 유지됩니다. 텍스트를 직접 되돌려 주세요.",
+    suggestionUndoAcceptDecidedAgain:
+      "그 이후 다시 열리거나 다시 수락되어 현재 상태 그대로 유지됩니다.",
     suggestionDecisionReverted:
       "다시 대기 중입니다. 그 이후에 입력한 내용은 유지됩니다.",
     proposalDecisionReverted:

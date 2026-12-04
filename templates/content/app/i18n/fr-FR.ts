@@ -1765,6 +1765,8 @@ const exactEnglish = {
       "Impossible d'annuler l'acceptation de cette suggestion",
     suggestionUndoAcceptEdited:
       "Son texte a été modifié après son acceptation, elle reste donc acceptée. Rétablissez le texte vous-même.",
+    suggestionUndoAcceptDecidedAgain:
+      "Elle a été rouverte ou acceptée de nouveau depuis, elle reste donc telle quelle.",
     suggestionDecisionReverted:
       "Elle est de nouveau en attente. Tout ce que vous avez saisi depuis est conservé.",
     proposalDecisionReverted:

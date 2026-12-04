@@ -850,6 +850,14 @@ export const reopenResourceSuggestion = defineAction({
     "Undo accepting a suggestion, which needs edit access: put back the words it replaced and make it pending again as its next revision, with its comment thread open. Fails with 409 `suggestion_stale`, changing nothing, when those words have been edited since the accept, and with 409 `suggestion_reopen_unavailable` when the suggestion's kind of edit can't be undone.",
   schema: z.object({
     id: z.string().min(1),
+    observedRevision: z
+      .number()
+      .int()
+      .positive()
+      .optional()
+      .describe(
+        "The revision you saw accepted; when the suggestion has been reopened or accepted again since, the reopen fails with 409 `suggestion_conflict`",
+      ),
     idempotencyKey: z
       .string()
       .min(1)
@@ -927,6 +935,17 @@ export const reopenResourceSuggestion = defineAction({
           statusCode: 409,
           errorCode: "suggestion_conflict",
         });
+      if (
+        args.observedRevision !== undefined &&
+        current.revision !== args.observedRevision
+      )
+        fail(
+          "The suggestion was decided again since; refresh before reopening",
+          {
+            statusCode: 409,
+            errorCode: "suggestion_conflict",
+          },
+        );
       const currentAdapter = getSuggestionAdapter(current.adapterKind);
       if (!currentAdapter || currentAdapter.version !== current.adapterVersion)
         throw new Error("Suggestion adapter version is unavailable");

@@ -1748,6 +1748,8 @@ const exactEnglish = {
       "Não foi possível desfazer a aceitação desta sugestão",
     suggestionUndoAcceptEdited:
       "O texto foi editado depois que você a aceitou, então ela continua aceita. Edite o texto de volta você mesmo.",
+    suggestionUndoAcceptDecidedAgain:
+      "Ela foi reaberta ou aceita de novo desde então, por isso continua como está.",
     suggestionDecisionReverted:
       "Ela voltou a ficar pendente. Tudo o que você digitou depois foi mantido.",
     proposalDecisionReverted:

@@ -2141,6 +2141,7 @@ export interface VisualEditorSelectionController {
   preserveSelection: (snapshot: VisualEditorSelectionSnapshot) => boolean;
   releaseSelectionPreservation: () => void;
   restoreSelection: (snapshot: VisualEditorSelectionSnapshot) => boolean;
+  focus: () => boolean;
 }
 
 const visualEditorDocJsonCache = new WeakMap<ProseMirrorNode, string>();
@@ -5606,6 +5607,11 @@ export function VisualEditor({
         editor.view.focus();
         lastFocusedSelectionRef.current = snapshot;
         return true;
+      },
+      focus: () => {
+        if (editor.isDestroyed || !editor.isEditable) return false;
+        editor.view.focus();
+        return editor.isFocused;
       },
     });
     return () => {

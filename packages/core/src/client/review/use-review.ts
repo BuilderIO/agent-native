@@ -269,6 +269,7 @@ export interface DecideResourceSuggestionInput {
 }
 export interface ReopenResourceSuggestionInput {
   id: string;
+  observedRevision?: number;
   idempotencyKey: string;
 }
 export interface CreateResourceSuggestionProposalInput {

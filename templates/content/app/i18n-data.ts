@@ -1775,6 +1775,8 @@ const enUS = {
     suggestionUndoAcceptFailed: "Couldn't undo accepting this suggestion",
     suggestionUndoAcceptEdited:
       "Its words were edited after you accepted it, so it's still accepted. Edit the text back yourself.",
+    suggestionUndoAcceptDecidedAgain:
+      "It was reopened or accepted again since, so it's left as it is.",
     suggestionDecisionReverted:
       "It's back to pending. Anything you typed since is kept.",
     proposalDecisionReverted:

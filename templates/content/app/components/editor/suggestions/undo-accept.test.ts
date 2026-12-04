@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  acceptedPieces,
   forgetAccept,
   rememberAccept,
   settleAccept,
@@ -19,7 +20,7 @@ function accept(
   return {
     key,
     documentId: "page-a",
-    suggestionIds: [`${key}-suggestion`],
+    pieces: [{ id: `${key}-suggestion`, revision: 1 }],
     marker,
     saving: false,
     ...overrides,
@@ -66,17 +67,41 @@ describe("Ctrl+Z after Accept", () => {
 
   it("uses the marker read once the accept shows, and drops one that accepted nothing", () => {
     let accepts = [accept("first", typed, { saving: true })];
-    accepts = settleAccept(accepts, "first", ["saved-id"], typedSince);
-    expect(accepts).toEqual([
-      accept("first", typedSince, { suggestionIds: ["saved-id"] }),
-    ]);
+    const saved = [{ id: "saved-id", revision: 2 }];
+    accepts = settleAccept(accepts, "first", saved, typedSince);
+    expect(accepts).toEqual([accept("first", typedSince, { pieces: saved })]);
     expect(settleAccept(accepts, "first", [])).toEqual([]);
+  });
+
+  it("keeps the pieces an undo didn't reach, in place, for the next Ctrl+Z", () => {
+    const pieces = [
+      { id: "a", revision: 1 },
+      { id: "b", revision: 1 },
+    ];
+    let accepts = [
+      accept("first", typed, { pieces }),
+      accept("second", typedSince),
+    ];
+    accepts = settleAccept(accepts, "first", pieces.slice(0, 1));
+    expect(accepts).toEqual([
+      accept("first", typed, { pieces: pieces.slice(0, 1) }),
+      accept("second", typedSince),
+    ]);
   });
 
   it("ignores accepts on other pages, and an editor with no history yet", () => {
     const accepts = [accept("first", 0, { documentId: "page-b" })];
     expect(undoAfterAccept(accepts, "page-a", 0).kind).toBe("history");
     expect(undoAfterAccept([], "page-a", null).kind).toBe("history");
+  });
+
+  it("remembers each accepted piece at the revision it was accepted", () => {
+    expect(
+      acceptedPieces([
+        { id: "a", revision: 3, status: "accepted" },
+        { id: "b", revision: 1, status: "pending" },
+      ]),
+    ).toEqual([{ id: "a", revision: 3 }]);
   });
 
   it("remembers only the newest accepts", () => {

@@ -916,7 +916,7 @@ describe("suggestion actions on native PGlite transactions", () => {
     });
   });
 
-  it("refuses a retry of the undone accept, and accepts the reopened revision under a new key", async () => {
+  it("refuses a retry of the undone accept, accepts the reopened revision under a new key, and undoes only the accept the caller saw", async () => {
     const { id, suggestion } = await acceptedSuggestion(
       "pglite-review-reopenable-adapter",
     );
@@ -952,6 +952,24 @@ describe("suggestion actions on native PGlite transactions", () => {
     ).toBe("accepted");
     expect(await bodyOf(id)).toBe("After");
     expect(await threadStatus(id, suggestion.threadId)).toBe("resolved");
+
+    const reopenSeen = (idempotencyKey: string, observedRevision: number) =>
+      reopenResourceSuggestion.run(
+        { id: suggestion.id, idempotencyKey, observedRevision },
+        { userEmail: ownerEmail },
+      );
+    await expect(
+      reopenSeen(`reopen-first-${id}`, suggestion.revision),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "suggestion_conflict",
+    });
+    expect((await getSuggestion(suggestion.id))?.status).toBe("accepted");
+    expect(await bodyOf(id)).toBe("After");
+    expect(
+      (await reopenSeen(`reopen-second-${id}`, reopened.revision)).suggestion,
+    ).toMatchObject({ status: "pending", revision: reopened.revision + 1 });
+    expect(await bodyOf(id)).toBe("Before");
   });
 
   it("keeps the suggestion accepted when its words changed since", async () => {

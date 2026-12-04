@@ -473,6 +473,7 @@ import {
   type SuggestionPresentationTransitions,
 } from "./suggestions/presentation-rebase";
 import {
+  acceptedPieces,
   forgetAccept,
   rememberAccept,
   settleAccept,
@@ -3821,6 +3822,8 @@ function PageEditorSessionBody({
     useRef<VisualEditorHistoryController | null>(null);
   const undoableAcceptsRef = useRef<UndoableAccept[]>([]);
   const reopeningAcceptRef = useRef(false);
+  const [reopeningAccept, setReopeningAccept] = useState(false);
+  const focusAfterReopenRef = useRef(false);
   const undoBeforeHistoryRef = useRef<() => boolean>(() => false);
   const handleUndoBeforeHistory = useCallback(
     () => undoBeforeHistoryRef.current(),
@@ -3843,6 +3846,13 @@ function PageEditorSessionBody({
   }, [host, pageEditorOwner, queryClient]);
   const editorSelectionControllerRef =
     useRef<VisualEditorSelectionController | null>(null);
+  useEffect(() => {
+    if (reopeningAccept || !focusAfterReopenRef.current) return;
+    focusAfterReopenRef.current = false;
+    const active = window.document.activeElement;
+    if (!active || active === window.document.body)
+      editorSelectionControllerRef.current?.focus();
+  }, [reopeningAccept]);
   const pageActionsSelectionRef = useRef<VisualEditorSelectionSnapshot | null>(
     null,
   );
@@ -11314,14 +11324,12 @@ function PageEditorSessionBody({
       editorHistoryControllerDocumentIdRef.current !== documentId
     )
       return;
-    const suggestionIds = (saved ?? [])
-      .filter((suggestion) => suggestion.status === "accepted")
-      .map((suggestion) => suggestion.id);
-    if (saved && !suggestionIds.length) return;
+    const pieces = acceptedPieces(saved ?? []);
+    if (saved && !pieces.length) return;
     undoableAcceptsRef.current = rememberAccept(undoableAcceptsRef.current, {
       key,
       documentId,
-      suggestionIds,
+      pieces,
       marker: controller.undoMarker(),
       saving: !saved,
     });
@@ -11341,9 +11349,7 @@ function PageEditorSessionBody({
         undoableAcceptsRef.current = settleAccept(
           undoableAcceptsRef.current,
           entry.key,
-          decided
-            .filter((suggestion) => suggestion.status === "accepted")
-            .map((suggestion) => suggestion.id),
+          acceptedPieces(decided),
         );
       if (
         entry.decision === "accepted" &&
@@ -11497,45 +11503,70 @@ function PageEditorSessionBody({
     );
   };
   const reopenAcceptInEditor = async (accept: UndoableAccept) => {
+    focusAfterReopenRef.current =
+      editorSelectionControllerRef.current?.captureSelection() != null;
     reopeningAcceptRef.current = true;
-    undoableAcceptsRef.current = forgetAccept(
-      undoableAcceptsRef.current,
-      accept.key,
-    );
-    const reopened: ResourceSuggestion[] = [];
+    setReopeningAccept(true);
     try {
-      for (const id of [...accept.suggestionIds].reverse()) {
-        const result = await reopenSuggestion.mutateAsync({
-          id,
-          idempotencyKey: `${accept.key}:${id}`,
-        });
-        reopened.push(result.suggestion);
+      const left = [...accept.pieces];
+      const reopened: ResourceSuggestion[] = [];
+      let failure: { error: unknown } | null = null;
+      for (let piece = left.pop(); piece; piece = left.pop()) {
+        try {
+          const result = await reopenSuggestion.mutateAsync({
+            id: piece.id,
+            observedRevision: piece.revision,
+            idempotencyKey: `${accept.key}:${piece.id}`,
+          });
+          reopened.push(result.suggestion);
+        } catch (error) {
+          left.push(piece);
+          failure = { error };
+          break;
+        }
       }
-    } catch (error) {
-      toast.error(t("editor.suggestionUndoAcceptFailed"), {
-        description: isSuggestionStaleActionError(error)
-          ? t("editor.suggestionUndoAcceptEdited")
-          : (actionErrorMessage(error) ?? t("empty.genericError")),
+      const { status, errorCode } =
+        (failure?.error as { status?: unknown; errorCode?: unknown } | null) ??
+        {};
+      const refused = status === 409;
+      undoableAcceptsRef.current = settleAccept(
+        undoableAcceptsRef.current,
+        accept.key,
+        refused ? [] : left,
+      );
+      if (failure)
+        toast.error(t("editor.suggestionUndoAcceptFailed"), {
+          description: isSuggestionStaleActionError(failure.error)
+            ? t("editor.suggestionUndoAcceptEdited")
+            : errorCode === "suggestion_conflict"
+              ? t("editor.suggestionUndoAcceptDecidedAgain")
+              : (actionErrorMessage(failure.error) ?? t("empty.genericError")),
+        });
+      if (reopened.length)
+        setLocallyCreatedSuggestions((current) => {
+          const byId = new Map(current.map((item) => [item.id, item]));
+          for (const suggestion of reopened)
+            byId.set(suggestion.id, suggestion);
+          return [...byId.values()];
+        });
+      void suggestionsQuery.refetch();
+      void queryClient.invalidateQueries({
+        queryKey: [
+          "action",
+          "list-comments",
+          { documentId: accept.documentId },
+        ],
       });
+      if (!reopened.length || accept.documentId !== documentId) return;
+      if (isSuggesting) {
+        suggestionDecisionGenerationRef.current += 1;
+        await refreshSuggestionDecisionDocument(true, "single-other");
+      } else if ((await requestCollabSync()).status !== "synced")
+        void queryClient.invalidateQueries(documentQueryFilter(documentId));
     } finally {
       reopeningAcceptRef.current = false;
+      setReopeningAccept(false);
     }
-    if (reopened.length)
-      setLocallyCreatedSuggestions((current) => {
-        const byId = new Map(current.map((item) => [item.id, item]));
-        for (const suggestion of reopened) byId.set(suggestion.id, suggestion);
-        return [...byId.values()];
-      });
-    void suggestionsQuery.refetch();
-    void queryClient.invalidateQueries({
-      queryKey: ["action", "list-comments", { documentId: accept.documentId }],
-    });
-    if (!reopened.length || accept.documentId !== documentId) return;
-    if (isSuggesting) {
-      suggestionDecisionGenerationRef.current += 1;
-      await refreshSuggestionDecisionDocument(true, "single-other");
-    } else if ((await requestCollabSync()).status !== "synced")
-      void queryClient.invalidateQueries(documentQueryFilter(documentId));
   };
   const nextAcceptUndo = (): UndoAfterAccept => {
     const controller = editorHistoryControllerRef.current;
@@ -13093,7 +13124,8 @@ function PageEditorSessionBody({
                                   !isStartingSuggestion &&
                                   !isSubmittingSuggestions &&
                                   !pendingSuggestionDecision &&
-                                  !pendingProposalDecision
+                                  !pendingProposalDecision &&
+                                  !reopeningAccept
                                 }
                                 directoryWidgetEditing={
                                   mcpDirectoryWidgetReadOnly &&
