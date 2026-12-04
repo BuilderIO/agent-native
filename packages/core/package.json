@@ -783,7 +783,8 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsc && tsc -p tsconfig.cli.json && node scripts/finalize-build.mjs && node scripts/check-dist-imports.mjs",
+    "build": "node scripts/generate-mcp-app-embed-resolver.mjs --check && tsc && tsc -p tsconfig.cli.json && node scripts/finalize-build.mjs && node scripts/check-dist-imports.mjs",
+    "generate:mcp-app-embed-resolver": "node scripts/generate-mcp-app-embed-resolver.mjs",
     "dev": "tsc --watch",
     "typecheck": "tsgo --noEmit && tsgo --noEmit -p tsconfig.cli.json && tsgo -p tsconfig.type-tests.json",
     "test": "vitest --run --dir src",

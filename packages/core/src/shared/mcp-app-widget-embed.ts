@@ -4,6 +4,7 @@ import {
   EMBED_TOKEN_QUERY_PARAM,
   MCP_APP_CHAT_BRIDGE_QUERY_PARAM,
 } from "./embed-auth.js";
+import { MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE } from "./mcp-app-widget-embed-source.js";
 import { EXTERNAL_EMBED_WINDOW_KEY } from "./route-chunk-recovery-bootstrap.js";
 
 export const EMBED_TOKEN_STORAGE_KEY = "agent-native:embed-auth-token";
@@ -19,10 +20,7 @@ export interface WorkspaceAppMountPathOptions {
   workspaceAppPath?: unknown;
 }
 
-/**
- * Self-contained so its source can safely be embedded in browser scripts.
- * Keep both paths here: a serialized function cannot close over module locals.
- */
+// This function must not close over module locals.
 export function resolveMcpAppEmbedBasePath(
   mode: "workspace-path" | "external-target",
   value: unknown,
@@ -242,7 +240,7 @@ export function getMcpAppWidgetEmbedBootScriptBody(
     var runtimeConfig = appConfig.runtime && typeof appConfig.runtime === "object"
       ? appConfig.runtime
       : {};
-    var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};
+    var resolveMcpAppEmbedBasePath = ${MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE};
     var workspaceOptions = {
       workspaceAppPath: appConfig.workspaceAppPath,
       workspaceAppMountPaths: appConfig.workspaceAppMountPaths,
