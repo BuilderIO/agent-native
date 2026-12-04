@@ -1097,7 +1097,9 @@ export function SlashCommandMenu({
         options,
         t("agentChat.composer.submitFailed"),
       );
-      const content = (editor.storage as any).markdown.getMarkdown();
+      const content = (
+        editor.storage as unknown as { markdown: { getMarkdown: () => string } }
+      ).markdown.getMarkdown();
       const allowed = runGeneratePromptIfAllowed(suggestingRef.current, () => {
         setGenerateOpen(false);
         send({

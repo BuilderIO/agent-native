@@ -1,6 +1,5 @@
 // @vitest-environment happy-dom
 
-import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -14,6 +13,8 @@ import {
   shouldCheckModelStatus,
   type PromptComposerFile,
 } from "./PromptComposer.js";
+
+const ATTACHMENT_ONLY_MESSAGE = "Use the attached context.";
 
 let container: HTMLDivElement;
 let root: Root;

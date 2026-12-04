@@ -1,4 +1,3 @@
-import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 import {
   AssistantRuntimeProvider,
   ThreadPrimitive,
@@ -93,6 +92,7 @@ import type {
   SlashCommand,
 } from "./types.js";
 
+const ATTACHMENT_ONLY_MESSAGE = "Use the attached context.";
 const MAX_INLINE_TEXT_FILE_CHARS = 60_000;
 
 /**
