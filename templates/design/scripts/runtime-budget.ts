@@ -3,7 +3,15 @@
 // runtime-budget.json. Exit 0 within budget, 1 over budget, 2 when a step did
 // not take effect.
 import { execFileSync } from "node:child_process";
-import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -18,26 +26,46 @@ import { postUiAction } from "./ui-action.ts";
 type BudgetFile = {
   copies: number;
   iterations: number;
+  bigBoardScreens: number;
   gates: Record<string, { max: number; why: string }>;
   reported: string[];
 };
 
 let seededDesignId: string | undefined;
-async function deleteSeededDesign() {
-  if (!seededDesignId || !baseUrl) return;
-  const id = seededDesignId;
-  seededDesignId = undefined;
-  await postUiAction(baseUrl, "delete-design", { id });
+let bigBoardDesignId: string | undefined;
+let bigBoardDir: string | undefined;
+async function deleteSeededDesigns() {
+  if (bigBoardDir) {
+    rmSync(bigBoardDir, { recursive: true, force: true });
+    bigBoardDir = undefined;
+  }
+  if (!baseUrl) return;
+  const url = baseUrl;
+  const deleteOne = async (id: string | undefined, forget: () => void) => {
+    if (id === undefined) return;
+    await postUiAction(url, "delete-design", { id });
+    forget();
+  };
+  const results = await Promise.allSettled([
+    deleteOne(seededDesignId, () => {
+      seededDesignId = undefined;
+    }),
+    deleteOne(bigBoardDesignId, () => {
+      bigBoardDesignId = undefined;
+    }),
+  ]);
+  const failed = results.find((result) => result.status === "rejected");
+  if (failed) throw failed.reason;
 }
 // A throw outside a measured step means the session never ran, not that it was over budget.
 process.on("uncaughtException", async (error) => {
   console.error(error);
-  await deleteSeededDesign().catch(() => {});
+  await deleteSeededDesigns().catch(() => {});
   process.exit(2);
 });
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.on(signal, async () => {
-    await deleteSeededDesign().catch(() => {});
+    await deleteSeededDesigns().catch(() => {});
     process.exit(2);
   });
 }
@@ -58,23 +86,13 @@ if (!baseUrl) {
     "--base-url is required; point it at a production build started with AUTH_DISABLED=1",
   );
 }
+const serverUrl: string = baseUrl;
 const designRoot = fileURLToPath(new URL("..", import.meta.url));
 const budgets = JSON.parse(
   readFileSync(new URL("./runtime-budget.json", import.meta.url), "utf8"),
 ) as BudgetFile;
 
-function seedDesign(url: string): string {
-  const args = [
-    "exec",
-    "tsx",
-    "e2e/fixtures/seed-perf-stress-design.ts",
-    "--base-url",
-    url,
-    "--copies",
-    String(budgets.copies),
-    "--title",
-    "Runtime budget",
-  ];
+function runPnpm(args: string[]): string {
   // pnpm is a pnpm.cmd shim on Windows, which Node starts only through a
   // shell. Quote each argument there so the title stays one argument. cmd.exe
   // still expands %NAME% inside quotes, can't escape a quote and ends a line at
@@ -83,20 +101,57 @@ function seedDesign(url: string): string {
   const unsafe = windows ? args.find((arg) => /["%\r\n]/.test(arg)) : undefined;
   if (unsafe !== undefined) {
     throw new Error(
-      `cmd.exe would change ${JSON.stringify(unsafe)}: pass a --base-url without a quote, percent sign or line break on Windows.`,
+      `cmd.exe would change ${JSON.stringify(unsafe)}: on Windows an argument can't contain a quote, percent sign or line break.`,
     );
   }
-  const output = execFileSync(
+  return execFileSync(
     windows ? ["pnpm", ...args].map((arg) => `"${arg}"`).join(" ") : "pnpm",
     windows ? [] : args,
     { cwd: designRoot, encoding: "utf8", shell: windows },
   );
-  const id = /^design (\S+) /m.exec(output)?.[1];
-  if (!id) throw new Error(`seeding printed no design id:\n${output}`);
-  return id;
 }
 
-if (!values.design) seededDesignId = seedDesign(baseUrl);
+const SEEDED_DESIGN_LINE = /^design (\S+) /m;
+
+function seedDesign(
+  url: string,
+  title: string,
+  source: string[],
+  remember: (id: string) => void,
+): void {
+  let output: string;
+  try {
+    output = runPnpm([
+      "exec",
+      "tsx",
+      "e2e/fixtures/seed-perf-stress-design.ts",
+      "--base-url",
+      url,
+      ...source,
+      "--title",
+      title,
+    ]);
+  } catch (error) {
+    const stdout = String((error as { stdout?: unknown }).stdout ?? "");
+    const id = SEEDED_DESIGN_LINE.exec(stdout)?.[1];
+    if (id) remember(id);
+    throw error;
+  }
+  const id = SEEDED_DESIGN_LINE.exec(output)?.[1];
+  if (!id) throw new Error(`seeding printed no design id:\n${output}`);
+  remember(id);
+}
+
+if (!values.design) {
+  seedDesign(
+    baseUrl,
+    "Runtime budget",
+    ["--copies", String(budgets.copies)],
+    (id) => {
+      seededDesignId = id;
+    },
+  );
+}
 const designId = values.design ?? seededDesignId!;
 const sessionStartedAt = Date.now();
 
@@ -967,6 +1022,182 @@ async function runSession() {
   }
 }
 
+const BIG_BOARD_MARGIN_VIEWPORTS = 3;
+const BIG_BOARD_OVERVIEW_MAX_SCALE = 0.25;
+const SCREEN_FRAMES =
+  "iframe[data-design-preview-iframe], iframe[data-screen-static-preview]";
+
+type BigBoardCounts = {
+  scale: number;
+  domNodesPerScreen: number;
+  shells: number;
+  offscreenPainted: number;
+  layerRows: number;
+  screenFrames: number;
+  unpausedFrames: number;
+};
+
+async function readBigBoardCounts(
+  bigPage: Page,
+  screens: number,
+): Promise<BigBoardCounts> {
+  const dom = await bigPage.evaluate((marginViewports) => {
+    const world = document.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-world]",
+    );
+    const scale = world
+      ? new DOMMatrixReadOnly(world.style.transform).a
+      : Number.NaN;
+    const area = document.querySelector(
+      "[data-multi-screen-canvas-world]",
+    )?.parentElement;
+    const rect = area?.getBoundingClientRect();
+    if (!rect) return null;
+    const shells = [...document.querySelectorAll("[data-screen-shell]")];
+    let offscreenPainted = 0;
+    for (const shell of shells) {
+      if (getComputedStyle(shell).visibility === "hidden") continue;
+      if (shell.querySelector("iframe[data-design-preview-iframe]")) continue;
+      const box = shell.getBoundingClientRect();
+      const far =
+        box.right < rect.left - marginViewports * rect.width ||
+        box.left > rect.right + marginViewports * rect.width ||
+        box.bottom < rect.top - marginViewports * rect.height ||
+        box.top > rect.bottom + marginViewports * rect.height;
+      if (far) offscreenPainted += 1;
+    }
+    return {
+      scale,
+      shells: shells.length,
+      offscreenPainted,
+      domNodes: document.querySelectorAll("*").length,
+      layerRows: document.querySelectorAll('[role="treeitem"]').length,
+    };
+  }, BIG_BOARD_MARGIN_VIEWPORTS);
+  if (!dom) throw new Error("the canvas area is not on the page");
+  let unpausedFrames = 0;
+  let screenFrames = 0;
+  for (const frame of bigPage.frames()) {
+    if (frame === bigPage.mainFrame()) continue;
+    try {
+      const element = await frame.frameElement();
+      if (
+        !(await element.evaluate(
+          (el, sel) => el instanceof Element && el.matches(sel),
+          SCREEN_FRAMES,
+        ))
+      ) {
+        continue;
+      }
+      const paused = await frame.evaluate(
+        () =>
+          document.querySelector(
+            "style[data-agent-native-animations-paused]",
+          ) !== null,
+      );
+      screenFrames += 1;
+      if (!paused) unpausedFrames += 1;
+    } catch (error) {
+      if (frame.isDetached()) continue;
+      throw error;
+    }
+  }
+  return {
+    scale: dom.scale,
+    domNodesPerScreen: dom.domNodes / screens,
+    shells: dom.shells,
+    offscreenPainted: dom.offscreenPainted,
+    layerRows: dom.layerRows,
+    screenFrames,
+    unpausedFrames,
+  };
+}
+
+async function measureBigBoard() {
+  const screens = budgets.bigBoardScreens;
+  const dir = mkdtempSync(join(tmpdir(), "runtime-budget-"));
+  bigBoardDir = dir;
+  try {
+    const source = join(dir, `screens-${screens}.json`);
+    runPnpm([
+      "exec",
+      "tsx",
+      "scripts/canvas-bench/make-sweep-source.ts",
+      "--screens",
+      String(screens),
+      "--out",
+      source,
+    ]);
+    seedDesign(
+      serverUrl,
+      "Runtime budget big board",
+      ["--source", source],
+      (id) => {
+        bigBoardDesignId = id;
+      },
+    );
+    const bigContext = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+      deviceScaleFactor: 2,
+    });
+    try {
+      const bigPage = await bigContext.newPage();
+      await bigPage.goto(`${serverUrl}/design/${bigBoardDesignId}`, {
+        waitUntil: "domcontentloaded",
+      });
+      await bigPage
+        .getByRole("button", { name: "Move", exact: true })
+        .waitFor({ timeout: 180_000 });
+      await bigPage.waitForTimeout(8000);
+      const atLoad = await readBigBoardCounts(bigPage, screens);
+      const cameraY = () =>
+        bigPage.evaluate(() => {
+          const world = document.querySelector<HTMLElement>(
+            "[data-multi-screen-canvas-world]",
+          );
+          return world ? new DOMMatrixReadOnly(world.style.transform).m42 : NaN;
+        });
+      const yBefore = await cameraY();
+      await bigPage.mouse.move(640, 360);
+      for (let tick = 0; tick < 60; tick += 1) {
+        await bigPage.mouse.wheel(0, 120);
+        await bigPage.waitForTimeout(16);
+      }
+      await bigPage.waitForTimeout(3000);
+      const afterPan = await readBigBoardCounts(bigPage, screens);
+      const checkpoints = [atLoad, afterPan];
+      if (!(Math.abs((await cameraY()) - yBefore) > 100)) {
+        failedSteps.push("bigBoardPan");
+      }
+      for (const counts of checkpoints) {
+        if (counts.shells !== screens) failedSteps.push("bigBoardScreens");
+        if (counts.layerRows === 0) failedSteps.push("bigBoardNoLayerRows");
+        if (counts.screenFrames === 0)
+          failedSteps.push("bigBoardNoScreenFrames");
+        if (!(counts.scale < BIG_BOARD_OVERVIEW_MAX_SCALE)) {
+          failedSteps.push("bigBoardOverview");
+        }
+      }
+      const worst = (pick: (counts: BigBoardCounts) => number) =>
+        Math.max(...checkpoints.map(pick));
+      metrics.bigBoardOffscreenPainted = worst((c) => c.offscreenPainted);
+      metrics.bigBoardDomNodesPerScreen = worst((c) => c.domNodesPerScreen);
+      metrics.bigBoardLayerRows = worst((c) => c.layerRows);
+      metrics.bigBoardUnpausedFrames = worst((c) => c.unpausedFrames);
+    } finally {
+      await bigContext.close();
+    }
+  } catch (error) {
+    console.error("big board phase failed", error);
+    failedSteps.push(
+      `bigBoard (${String(error).split("\n")[0]?.slice(0, 160)})`,
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    bigBoardDir = undefined;
+  }
+}
+
 try {
   await runSession();
 } catch (error) {
@@ -1034,8 +1265,10 @@ if (end) {
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
+await context.close();
+await measureBigBoard();
 await browser.close();
-await deleteSeededDesign();
+await deleteSeededDesigns();
 console.log(
   `session took ${Math.round((Date.now() - sessionStartedAt) / 1000)}s`,
 );
