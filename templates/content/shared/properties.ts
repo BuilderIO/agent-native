@@ -24,6 +24,7 @@ export const COMPUTED_DOCUMENT_PROPERTY_TYPES = [
   "created_by",
   "last_edited_time",
   "last_edited_by",
+  "form_response",
 ] as const;
 
 export const DOCUMENT_PROPERTY_TYPES = [
@@ -49,6 +50,24 @@ export function normalizeRelationIds(value: unknown): string[] {
   return ids;
 }
 
+export function isSubItemsParentProperty(definition: {
+  type: string;
+  options: DocumentPropertyOptions;
+}): boolean {
+  return (
+    definition.type === "relation" &&
+    definition.options.relation?.parent === true
+  );
+}
+
+export const SUB_ITEM_LOOP_MESSAGE =
+  "A row can't be nested under itself or under one of its own sub-items.";
+
+export const SUB_ITEM_ERROR_CODES: readonly string[] = [
+  "SUB_ITEM_LOOP",
+  "SUB_ITEM_ONE_PARENT",
+];
+
 export const CREATABLE_DOCUMENT_PROPERTY_TYPES = [
   "text",
   "number",
@@ -70,6 +89,7 @@ export const CREATABLE_DOCUMENT_PROPERTY_TYPES = [
   "created_by",
   "last_edited_time",
   "last_edited_by",
+  "form_response",
 ] as const satisfies readonly DocumentPropertyType[];
 
 export const FILES_PROPERTY_TYPES = [
@@ -134,6 +154,7 @@ export interface DocumentPropertyOptions {
   formula?: string;
   relation?: {
     databaseId?: string | null;
+    parent?: boolean;
   };
   blocks?: {
     primary?: boolean;
@@ -204,6 +225,7 @@ export const DOCUMENT_PROPERTY_TYPE_LABELS: Record<
   created_by: "Created by",
   last_edited_time: "Last edited time",
   last_edited_by: "Last edited by",
+  form_response: "Form",
 };
 
 export const DOCUMENT_PROPERTY_VISIBILITY_LABELS: Record<
@@ -214,6 +236,26 @@ export const DOCUMENT_PROPERTY_VISIBILITY_LABELS: Record<
   hide_when_empty: "Hide when empty",
   always_hide: "Always hide",
 };
+
+export const CONTENT_FORM_RESPONSE_ANONYMOUS = "anonymous";
+
+export interface ContentFormResponse {
+  viewId: string;
+  form: string;
+  sender: string;
+}
+
+export function contentFormResponseValue(response: ContentFormResponse) {
+  return [response.viewId, response.form, response.sender];
+}
+
+export function readContentFormResponse(
+  value: DocumentPropertyValue | undefined,
+): ContentFormResponse | null {
+  if (!Array.isArray(value) || value.length !== 3) return null;
+  const [viewId, form, sender] = value as [string, string, string];
+  return viewId && sender ? { viewId, form, sender } : null;
+}
 
 export function isComputedPropertyType(
   type: DocumentPropertyType,
@@ -351,6 +393,7 @@ export function parsePropertyOptions(
                 typeof parsed.relation.databaseId === "string"
                   ? parsed.relation.databaseId
                   : null,
+              ...(parsed.relation.parent === true ? { parent: true } : {}),
             }
           : undefined,
       blocks:

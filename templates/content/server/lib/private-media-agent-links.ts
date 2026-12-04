@@ -72,7 +72,19 @@ export async function privateMediaAgentLinks(input: {
   for (const text of await documentTextOutsideBody(getDb(), input.documentId)) {
     for (const id of privateMediaIdsInContent(text)) found.add(id);
   }
-  const ids = [...found];
+  return boundPrivateMediaAgentLinks({
+    documentId: input.documentId,
+    mediaIds: found,
+    ...(input.origin ? { origin: input.origin } : {}),
+  });
+}
+
+export async function boundPrivateMediaAgentLinks(input: {
+  documentId: string;
+  mediaIds: Iterable<string>;
+  origin?: string;
+}): Promise<PrivateMediaAgentLinks | undefined> {
+  const ids = [...new Set(input.mediaIds)];
   if (ids.length === 0) return undefined;
   const rows = await getDb()
     .select({ mediaId: schema.privateMediaReferences.mediaId })

@@ -17,9 +17,18 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
+import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
+import {
+  enqueueRowAddedRuleRuns,
+  scheduleContentRuleRuns,
+} from "../server/lib/content-rule-outbox.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { firstRow } from "../server/lib/first-row.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { syncPrivateMediaReferences } from "../server/lib/private-media-references.js";
 import type {
   ContentDatabaseView,
@@ -57,6 +66,7 @@ import {
   assertNoContentFormSubmission,
   assertSameContentFormSubmission,
   contentFormAnswersDigest,
+  contentFormOverHourlyLimit,
   ContentFormSubmissionExists,
   deleteContentFormDraftRow,
   findContentFormSubmission,
@@ -452,6 +462,7 @@ async function normalizeSubmittedPropertyValue(
       ? null
       : validateRelationWrite(getDb(), {
           definition,
+          documentId: null,
           nextValue: normalized,
           previousValue: null,
         });
@@ -721,6 +732,7 @@ export async function writeCollectionFormRecord<TInserted>(input: {
   const itemId = nanoid();
   const now = new Date().toISOString();
   const db = getDb();
+  let ruleRuns = 0;
 
   const inserted = await db.transaction(async (tx) => {
     const lockedDb = tx as unknown as ContentDb;
@@ -798,6 +810,7 @@ export async function writeCollectionFormRecord<TInserted>(input: {
       if (definition?.type !== "relation" || value === null) continue;
       await validateRelationWrite(lockedDb, {
         definition,
+        documentId: null,
         nextValue: value,
         previousValue: null,
       });
@@ -878,6 +891,10 @@ export async function writeCollectionFormRecord<TInserted>(input: {
       documentId,
       after: documentContent,
     });
+    await syncPageLinks(lockedDb, {
+      documentId,
+      after: documentContent,
+    });
     await tx.insert(schema.contentDatabaseItems).values({
       id: itemId,
       ownerEmail: database.ownerEmail,
@@ -929,6 +946,14 @@ export async function writeCollectionFormRecord<TInserted>(input: {
     }
 
     await ensureDocumentFilesMembership(tx, documentId, now);
+    ruleRuns = await enqueueRowAddedRuleRuns(lockedDb, {
+      databaseId,
+      documentIds: [documentId],
+      actor: {
+        kind: "human",
+        email: input.createdBy?.trim().toLowerCase() || null,
+      },
+    });
 
     const savedDocument = firstRow(
       await tx
@@ -1018,6 +1043,7 @@ export async function writeCollectionFormRecord<TInserted>(input: {
     }
     return input.afterInsert(lockedDb, { documentId, itemId, now });
   });
+  if (ruleRuns) scheduleContentRuleRuns();
   return { documentId, itemId, now, inserted };
 }
 
@@ -1069,6 +1095,7 @@ export default defineAction({
       height: 900,
     }),
   },
+  mcpTool: "search",
   run: async (
     {
       databaseId,
@@ -1191,7 +1218,10 @@ export default defineAction({
     }
     const { record } = prepared;
     let created: CollectionFormRecordCreated & {
-      inserted: ContentFormSubmissionRow;
+      inserted: {
+        submission: ContentFormSubmissionRow;
+        overHourlyLimit: boolean;
+      };
     };
     try {
       created = await writeCollectionFormRecord({
@@ -1246,7 +1276,13 @@ export default defineAction({
             },
           });
           if (actor) await deleteContentFormDraftRow(tx, form, actor);
-          return submission;
+          const overHourlyLimit = await contentFormOverHourlyLimit(
+            tx,
+            form,
+            settings?.audience ?? null,
+            inserted.now,
+          );
+          return { submission, overHourlyLimit };
         },
       });
     } catch (error) {
@@ -1255,6 +1291,15 @@ export default defineAction({
       }
       throw error;
     }
+    await announceContentRecordsCreated(
+      [{ database, itemId: created.itemId, documentId: created.documentId }],
+      contentRecordOrigin(ctx, "form"),
+      {
+        viewId: formView.id,
+        sender: sender.kind,
+        overHourlyLimit: created.inserted.overHourlyLimit,
+      },
+    );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
     return submitContentDatabaseFormResponse({

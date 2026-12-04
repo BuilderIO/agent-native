@@ -10,16 +10,20 @@ import {
 } from "./qa-build-evidence.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import { LABS_QA_ORIGIN, labsQaEmailLink } from "./qa-email-link.ts";
+import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
 } from "./qa-read-only.ts";
+import { runSharedObject } from "./qa-shared-object.ts";
+import { validateSharedObjectTarget } from "./qa-shared-target.ts";
 
 type Step =
   | { goto: string }
   | { click: string }
   | { press: string }
   | { reload: true }
+  | { history: "back" | "forward" }
   | { freshSignIn: true }
   | { ifVisible: string; then: Step[] }
   | { expectUrl: string }
@@ -41,7 +45,8 @@ interface Target {
   app: string;
   ref?: string;
   path?: string;
-  write?: "forms" | "app-state" | "none";
+  write?: "forms" | "app-state" | "none" | "shared-object";
+  sharedObject?: { peerSlot: string };
   steps?: Step[];
   verify?: Step[];
   cleanup?: { action: string; input?: Record<string, unknown> }[];
@@ -117,6 +122,7 @@ if (
     "QA email-link verification requires Labs and an approved QA user slot",
   );
 }
+validateSharedObjectTarget(target, slot, emailLinkMode, origin);
 const appBase = `${origin}/${target.app}`;
 const ref = target.ref || process.env.QA_REF?.trim() || target.app;
 const outDir = path.resolve(
@@ -310,16 +316,16 @@ async function assertQaIdentity(page: Page, email: string) {
 }
 
 const usedMessages = new Set<string>();
-function qaSlotEmail(): string {
+function qaSlotEmail(qaSlot = slot): string {
   const serverId = process.env.MAILOSAUR_SERVER_ID?.trim();
   if (!serverId || !/^[a-z0-9][a-z0-9-]{1,62}$/i.test(serverId)) {
     throw new Error("QA mailbox server is unavailable");
   }
-  return `qa-fleet-${slot}@${serverId}.mailosaur.net`.toLowerCase();
+  return `qa-fleet-${qaSlot}@${serverId}.mailosaur.net`.toLowerCase();
 }
 
-async function signInWithQaEmailLink(page: Page) {
-  const email = qaSlotEmail();
+async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
+  const email = qaSlotEmail(qaSlot);
   let stage = "open the sign-in form";
   try {
     await page.goto(`${appBase}/sign-in`, {
@@ -401,6 +407,7 @@ async function runStep(page: Page, step: Step): Promise<void> {
   } else if ("click" in s)
     await page.locator(s.click).first().click({ timeout: 20_000 });
   else if ("press" in s) await page.keyboard.press(s.press);
+  else if ("history" in s) await runQaHistoryNavigation(page, s.history);
   else if ("freshSignIn" in s) {
     if (!repeatSignIn) throw new Error("QA sign-in is unavailable");
     await page.context().clearCookies();
@@ -613,11 +620,17 @@ async function main() {
     } else {
       browser = await chromium.launch({ headless: true });
     }
-    const context = readOnlyMode
-      ? await browser.newContext({ serviceWorkers: "block" })
-      : (browser.contexts()[0] ?? (await browser.newContext()));
+    const context =
+      readOnlyMode || target.sharedObject
+        ? await browser.newContext({ serviceWorkers: "block" })
+        : (browser.contexts()[0] ?? (await browser.newContext()));
     const page = context.pages()[0] ?? (await context.newPage());
     activePage = page;
+    const pageErrors: string[] = [];
+    receipt.pageErrors = pageErrors;
+    page.on("pageerror", (error) => {
+      if (pageErrors.length < 50) pageErrors.push(error.message);
+    });
     await page.setViewportSize({ width: 1280, height: 800 });
     let signingIn = true;
     if (readOnlyMode) {
@@ -680,7 +693,19 @@ async function main() {
         runStep(page, step),
       );
     }
-    if (!readOnlyMode) {
+    if (target.sharedObject) {
+      await runSharedObject(browser, {
+        app: target.app,
+        appBase,
+        primaryPage: page,
+        slots: [slot, target.sharedObject.peerSlot],
+        email: qaSlotEmail,
+        signIn: signInWithQaEmailLink,
+        record: timed,
+        screenshot: shot,
+      });
+    }
+    if (!readOnlyMode && !target.sharedObject) {
       let readback: Readback | undefined;
       await timed("qa-tmp write + reload + read back", async () => {
         const result = await writeAndReadBack(page);

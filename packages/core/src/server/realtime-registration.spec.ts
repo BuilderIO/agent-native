@@ -25,8 +25,6 @@ vi.mock("./deploy-environment.js", () => ({
   resolveDeployEnvironment: mockDeployEnv,
 }));
 vi.mock("./credential-provider.js", () => ({
-  getBuilderGatewayBaseUrl: () =>
-    "https://api.builder.io/agent-native/gateway/v1",
   readDeployCredentialEnv: (key: string) => process.env[key] || undefined,
   isHostedWorkspaceRuntime: mockHostedWorkspace,
   hasPlatformRuntimeMarker: mockPlatformMarker,

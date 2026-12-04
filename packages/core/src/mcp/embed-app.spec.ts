@@ -715,6 +715,18 @@ describe("embedApp", () => {
       "/deck/reports",
     );
 
+    await installedFetch("/deck/assets/auth-client.js?__an_build=abc123");
+    const staticAssetHeaders = new Headers(forwarded.pop()?.init?.headers);
+    expect(staticAssetHeaders.get("Authorization")).toBeNull();
+    expect(staticAssetHeaders.get("X-Agent-Native-Embed-Target")).toBeNull();
+
+    await installedFetch("/deck/api/assets/logo.png");
+    const apiAssetHeaders = new Headers(forwarded.pop()?.init?.headers);
+    expect(apiAssetHeaders.get("Authorization")).toBe("Bearer deck-token");
+    expect(apiAssetHeaders.get("X-Agent-Native-Embed-Target")).toBe(
+      "/deck/reports",
+    );
+
     const sameMountXhr = new MockXMLHttpRequest();
     sameMountXhr.open("GET", "/deck/_agent-native/actions/action");
     sameMountXhr.send();
@@ -2821,6 +2833,33 @@ return (src) => { renderFrame(src); return appFrame; };`,
       expect(resource._meta).toEqual({
         ui: { preferredDisplayMode: "fullscreen" },
       });
+    });
+
+    it("keeps a piece inline in the chat instead of asking for the side panel", () => {
+      const resource = embedApp({ title: "Clip", display: "inline" });
+      expect(resource._meta).toBeUndefined();
+      expect(resource.requiresEmbedSession).toBe(true);
+    });
+
+    it("sizes a piece to its content in a directory host, never the launcher", () => {
+      const render = (display: "fullscreen" | "inline") => {
+        const resource = embedApp({ title: "Clip", display, height: 480 });
+        return typeof resource.html === "function"
+          ? resource.html({
+              actionName: "show-recording",
+              catalogMode: "directory",
+            })
+          : resource.html;
+      };
+
+      const piece = render("inline");
+      expect(piece).toContain('data-widget-mode="content"');
+      expect(piece).toContain("const fillsPane = false;");
+      expect(piece).toContain("--agent-native-shell-height: 480px;");
+
+      const wholeApp = render("fullscreen");
+      expect(wholeApp).toContain('data-widget-mode="inline"');
+      expect(wholeApp).toContain("const fillsPane = true;");
     });
   });
 

@@ -36,6 +36,7 @@ import {
   type AutoLayoutSizingAxis,
   type ScrubInputChangeMeta,
 } from "../inspector";
+import { DEFAULT_AUTO_COLUMN_MIN_WIDTH } from "../inspector/AutoLayoutMatrix";
 import { IconLayoutSettings } from "../inspector/design-icons";
 import type { TokenFieldBinding } from "../inspector/TokenScrubInput";
 import type { ElementInfo } from "../types";
@@ -79,7 +80,7 @@ import {
   PropSelect,
   SubsectionLabel,
 } from "./panel-primitives";
-import { compactCssValue, fourValuesEqual } from "./position-helpers";
+import { compactCssValue } from "./position-helpers";
 import { isMixedValue } from "./selection-helpers";
 import type {
   BreakpointOverrideFieldContext,
@@ -194,12 +195,19 @@ function splitGridTracks(template: string): string[] {
   return tracks;
 }
 
+const AUTO_REPEAT_TEMPLATE =
+  /^repeat\(\s*(auto-fit|auto-fill)\s*,\s*minmax\(\s*(\d+(?:\.\d+)?)px\s*,\s*1fr\s*\)\s*\)$/i;
+
 export function parseGridTemplate(template: string): {
   count: number;
   sizing: AutoLayoutGridTrackSizing;
   fixedSize?: number;
 } {
   const normalized = template.trim();
+  const autoRepeat = normalized.match(AUTO_REPEAT_TEMPLATE);
+  if (autoRepeat) {
+    return { count: 1, sizing: "auto", fixedSize: Number(autoRepeat[2]) };
+  }
   const repeat = normalized.match(/^repeat\(\s*(\d+)\s*,\s*(.+)\)$/i);
   const count = repeat
     ? Math.max(1, Number.parseInt(repeat[1], 10))
@@ -229,6 +237,15 @@ export function gridTemplateForTracks(
 ): string {
   const safeCount = Math.max(1, Math.round(count));
   if (sizing === "custom" && authoredTemplate) return authoredTemplate;
+  if (sizing === "auto") {
+    const keyword =
+      authoredTemplate
+        ?.trim()
+        .match(AUTO_REPEAT_TEMPLATE)?.[1]
+        ?.toLowerCase() ?? "auto-fit";
+    const min = Math.max(0, fixedSize ?? DEFAULT_AUTO_COLUMN_MIN_WIDTH);
+    return `repeat(${keyword}, minmax(${min}px, 1fr))`;
+  }
   if (sizing === "hug") return `repeat(${safeCount}, max-content)`;
   if (sizing === "fixed") {
     return `repeat(${safeCount}, ${Math.max(0, fixedSize ?? 100)}px)`;
@@ -261,11 +278,18 @@ export function gridTemplatePatchForChange(
     );
   };
   if (changed("column") && !skipAxis("column")) {
+    const columnSizing =
+      next.columnSizing === "auto" &&
+      previous?.columnSizing === "auto" &&
+      previous.columns !== next.columns
+        ? "fill"
+        : next.columnSizing;
     patch.gridTemplateColumns = gridTemplateForTracks(
       next.columns,
-      next.columnSizing,
+      columnSizing,
       next.columnSize,
-      next.columnSizing === "custom" && previous?.columns === next.columns
+      (columnSizing === "custom" && previous?.columns === next.columns) ||
+        columnSizing === "auto"
         ? next.columnTemplate
         : undefined,
     );
@@ -315,7 +339,16 @@ function gridAxisValue(
       mixed: true,
     };
   }
-  if (authored) return { ...parseGridTemplate(authored), template: authored };
+  if (authored) {
+    const parsed = parseGridTemplate(authored);
+    if (parsed.sizing === "auto" && computed && !isMixedValue(computed)) {
+      const visibleTracks = splitGridTracks(computed.trim()).filter(
+        (track) => !/^0(?:px)?$/.test(track),
+      );
+      if (visibleTracks.length > 0) parsed.count = visibleTracks.length;
+    }
+    return { ...parsed, template: authored };
+  }
   if (isMixedValue(computed)) {
     return {
       count: 1,
@@ -430,9 +463,13 @@ export function gridChangePatch(
   return {
     ...(isGrid ? {} : { display: "grid" }),
     ...gridTemplatePatchForChange(previous, next),
-    ...(isGrid ? {} : { gridAutoFlow: "row" }),
-    columnGap: `${next.columnGap}px`,
-    rowGap: `${next.rowGap}px`,
+    ...(isGrid
+      ? {}
+      : {
+          gridAutoFlow: "row",
+          columnGap: `${next.columnGap}px`,
+          rowGap: `${next.rowGap}px`,
+        }),
   };
 }
 
@@ -480,6 +517,12 @@ function FlexContainerControls({
   }, [styles.justifyContent]);
   const mainGapAxis =
     flexDirection === "horizontal" ? "horizontal" : "vertical";
+  const mainGapProperty = isMixedValue(styles.flexDirection)
+    ? "gap"
+    : mainGapAxis === "horizontal"
+      ? "columnGap"
+      : "rowGap";
+  const mainGap = styles[mainGapProperty] || styles.gap || "0";
   const ensureFlex = () => {
     if (!isFlex) onStyleChange("display", "flex");
   };
@@ -508,10 +551,11 @@ function FlexContainerControls({
     bottom: isMixedValue(styles.paddingBottom),
     left: isMixedValue(styles.paddingLeft),
   };
-  const allPaddingEqual =
+  const paddingAxesSymmetric =
     !Object.values(paddingMixed).some(Boolean) &&
-    fourValuesEqual([padding.top, padding.right, padding.bottom, padding.left]);
-  const [paddingLinked, setPaddingLinked] = useState(allPaddingEqual);
+    padding.top === padding.bottom &&
+    padding.left === padding.right;
+  const [paddingLinked, setPaddingLinked] = useState(paddingAxesSymmetric);
 
   const autoLayoutValue: AutoLayoutMatrixValue = {
     direction: flexDirection,
@@ -526,8 +570,8 @@ function FlexContainerControls({
       styles.alignContent,
       ...(isGrid ? [styles.justifyItems] : []),
     ].some(isMixedValue),
-    gap: parseNumericValue(styles.gap || "0"),
-    gapMixed: isMixedValue(styles.gap),
+    gap: parseNumericValue(mainGap),
+    gapMixed: isMixedValue(mainGap),
     gapModeMixed: isMixedValue(styles.justifyContent),
     padding,
     paddingMixed,
@@ -642,7 +686,9 @@ function FlexContainerControls({
           );
           onStyleChange("alignItems", verticalToAlign(alignment.vertical));
         }}
-        onGapChange={(gap, meta) => onStyleChange("gap", `${gap}px`, meta)}
+        onGapChange={(gap, meta, gridGapProperty) =>
+          onStyleChange(gridGapProperty ?? mainGapProperty, `${gap}px`, meta)
+        }
         onPaddingChange={(nextPadding, meta, changedSides) => {
           const patch = spacingStylesForSides(
             "padding",

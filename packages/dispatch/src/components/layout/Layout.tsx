@@ -62,7 +62,12 @@ import {
   useOwnershipChatHistory,
 } from "@agent-native/toolkit/app/chat/ownership-history";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
-import { InvitationBanner, OrgSwitcher } from "@agent-native/toolkit/app/org";
+import { NotificationsBell } from "@agent-native/toolkit/app/notifications";
+import {
+  type AccountMenuUtilityLink,
+  InvitationBanner,
+  OrgSwitcher,
+} from "@agent-native/toolkit/app/org";
 import { RunsTray } from "@agent-native/toolkit/app/progress";
 import { isSettingsPathname } from "@agent-native/toolkit/app/settings";
 import {
@@ -140,6 +145,7 @@ import {
   workspaceAppInitialPathFromPathname,
   workspaceAppDirectHref,
   workspaceAppDirectLaunchHref,
+  workspaceAppHref,
   workspaceAppRoute,
   workspaceAppTargetPath,
   type WorkspaceAppSummary,
@@ -216,6 +222,8 @@ export interface DispatchNavItem {
 export interface DispatchExtensionConfig {
   chatFirst?: boolean;
   navItems?: readonly DispatchNavItem[];
+  /** App-owned downloads listed in the account menu. */
+  utilityLinks?: readonly AccountMenuUtilityLink[];
   queryKeys?: readonly string[];
 }
 
@@ -500,6 +508,7 @@ const DISPATCH_CHAT_FIRST_COPY_KEYS: Record<string, string> = {
   workspaceApps: "chatFirstWorkspaceApps",
   createWorkspaceApp: "chatFirstCreateWorkspaceApp",
   openApp: "chatFirstOpenApp",
+  openInNewTab: "chatFirstOpenInNewTab",
   appsLoadError: "chatFirstAppsLoadError",
   noWorkspaceApps: "chatFirstNoWorkspaceApps",
   createApp: "chatFirstCreateApp",
@@ -1248,6 +1257,14 @@ export function NavContent({
         )}
       >
         {BOTTOM_NAV_ITEMS.map(renderNavItem)}
+        <li>
+          <NotificationsBell
+            pollMs={30_000}
+            side={collapsible ? "right" : "top"}
+            variant="sidebar"
+            collapsed={collapsed}
+          />
+        </li>
       </ul>
     </nav>
   );
@@ -1312,6 +1329,7 @@ export function NavContent({
               compact={collapsed}
               reserveSpace
               currentAppId="dispatch"
+              utilityLinks={extensions?.utilityLinks}
               className={cn(
                 "!bg-transparent !text-primary hover:!bg-accent/60 hover:!text-primary",
                 collapsed ? "!size-9 !p-0 [&>svg]:!size-4" : "min-w-0 flex-1",
@@ -1592,6 +1610,7 @@ function DispatchLayout({
         id: app.id,
         name: app.name,
         source: app.source ?? "workspace",
+        href: workspaceAppHref(app),
       })),
     [chatFirstWorkspaceApps],
   );

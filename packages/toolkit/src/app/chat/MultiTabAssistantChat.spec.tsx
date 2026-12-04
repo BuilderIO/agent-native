@@ -14,6 +14,7 @@ import {
   getAgentChatSubmitTarget,
   isAgentChatSubmitCancelled,
   listAgentChatContext,
+  publishAgentChatContextItems,
   removeAgentChatContextItem,
   reportAgentChatSubmitResult,
   requestAgentChatThreadOpen,
@@ -5775,6 +5776,30 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
       dispatchEventSpy.mockRestore();
     },
   );
+
+  it("keeps the staging identity when a passive local selection reaches the composer", () => {
+    const item = {
+      key: "selected-element",
+      title: "Selection",
+      context: "Selected text",
+      stagingId: "local-selection",
+    };
+    act(() => {
+      publishAgentChatContextItems([item]);
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          source: window,
+          origin: window.location.origin,
+          data: {
+            type: "agentNative.setChatContext",
+            data: { ...item, focus: false, openSidebar: false },
+          },
+        }),
+      );
+    });
+    expect(chatHandleMocks.setComposerContextItem).not.toHaveBeenCalled();
+    expect(listAgentChatContext()).toContainEqual(item);
+  });
 
   it("removes keyed context from the active composer", () => {
     act(() => {

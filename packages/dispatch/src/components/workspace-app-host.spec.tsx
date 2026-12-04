@@ -423,7 +423,7 @@ describe("WorkspaceAppKeepAlive", () => {
     // Labs 11/5: 0 of 16 action calls returned 200 and the app rendered
     // "Couldn't load content"; the same app framed directly returned 16 of 16).
     // A same-origin app shares the workspace cookie, so it now loads directly.
-    "loads %s directly at its own home path when its registry url is this Dispatch's page",
+    "loads %s directly at its own home path when it shares Dispatch's origin",
     async (id, homePath, expectedPath) => {
       await act(async () => {
         root.render(
@@ -433,7 +433,7 @@ describe("WorkspaceAppKeepAlive", () => {
               name: id,
               path: `/${id}`,
               homePath,
-              url: `${window.location.origin}/dispatch/apps/${id}`,
+              url: `${window.location.origin}/${id}`,
             }}
           />,
         );
@@ -446,7 +446,9 @@ describe("WorkspaceAppKeepAlive", () => {
         document
           .querySelector("[data-chat-first-app-embed-url]")
           ?.getAttribute("data-chat-first-app-embed-url"),
-      ).toBe(`/${id}${expectedPath}`.replace(/\/+$/, ""));
+      ).toBe(
+        `${window.location.origin}/${id}${expectedPath}`.replace(/\/+$/, ""),
+      );
     },
   );
 
@@ -459,7 +461,7 @@ describe("WorkspaceAppKeepAlive", () => {
             name: "Docs",
             path: "/docs",
             homePath: "/home",
-            url: `${window.location.origin}/dispatch/apps/docs`,
+            url: `${window.location.origin}/docs`,
           }}
           initialPath="/settings/integrations/notion"
         />,
@@ -473,10 +475,10 @@ describe("WorkspaceAppKeepAlive", () => {
       document
         .querySelector("[data-chat-first-app-embed-url]")
         ?.getAttribute("data-chat-first-app-embed-url"),
-    ).toBe("/docs/settings/integrations/notion");
+    ).toBe(`${window.location.origin}/docs/settings/integrations/notion`);
   });
 
-  it("never falls back to framing this Dispatch's own page for the app", async () => {
+  it("never falls back to an embed session for a same-origin app", async () => {
     clientState.legacyMutateError = new Error("Embed failed");
     clientState.legacyErrorMutateAsync.mockRejectedValue(
       clientState.legacyMutateError,
@@ -491,7 +493,7 @@ describe("WorkspaceAppKeepAlive", () => {
             name: "Onboarding",
             path: "/onboarding",
             homePath: "/accounts",
-            url: `${window.location.origin}/dispatch/apps/onboarding`,
+            url: `${window.location.origin}/onboarding`,
           }}
         />,
       );
@@ -503,7 +505,7 @@ describe("WorkspaceAppKeepAlive", () => {
       container
         .querySelector("[data-chat-first-app-embed-url]")
         ?.getAttribute("data-chat-first-app-embed-url"),
-    ).toBe("/onboarding/accounts");
+    ).toBe(`${window.location.origin}/onboarding/accounts`);
   });
 
   it("keeps a Dispatch page url on another origin as the app url", async () => {
@@ -1177,8 +1179,11 @@ describe("WorkspaceAppKeepAlive", () => {
     ).toBe("Workspace SSO is temporarily unavailable");
   });
 
-  it("keeps a normal iframe app inline", async () => {
-    const topWindow = { location: { href: "" } } as unknown as Window;
+  it("opens the standalone app in the current frame instead of nesting inside an external iframe", async () => {
+    const originalHref = window.location.href;
+    const topWindow = {
+      location: { href: "https://claude.ai/chat" },
+    } as unknown as Window;
     Object.defineProperty(window, "parent", {
       configurable: true,
       value: {},
@@ -1188,22 +1193,59 @@ describe("WorkspaceAppKeepAlive", () => {
       value: topWindow,
     });
 
-    await act(async () => {
-      root.render(
-        <WorkspaceAppFrame app={{ id: "mail", name: "Mail", path: "/mail" }} />,
-      );
-      await Promise.resolve();
-      await Promise.resolve();
-      await Promise.resolve();
+    try {
+      await act(async () => {
+        root.render(
+          <WorkspaceAppFrame
+            app={{ id: "mail", name: "Mail", path: "/mail" }}
+          />,
+        );
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+
+      expect(topWindow.location.href).toBe("https://claude.ai/chat");
+      expect(window.location.pathname).toBe("/mail/home");
+      expect(clientState.legacyMutateAsync).not.toHaveBeenCalled();
+      expect(container.querySelector("iframe")).toBeNull();
+    } finally {
+      window.history.replaceState({}, "", originalHref);
+    }
+  });
+
+  it("keeps explicit ?embedded=1 host routes inline even when framed", async () => {
+    const originalHref = window.location.href;
+    window.history.replaceState({}, "", "/apps/mail?embedded=1");
+    Object.defineProperty(window, "parent", {
+      configurable: true,
+      value: {},
+    });
+    Object.defineProperty(window, "top", {
+      configurable: true,
+      value: {},
     });
 
-    expect(topWindow.location.href).toBe("");
-    expect(clientState.legacyMutateAsync).toHaveBeenCalledWith({
-      app: "mail",
-      path: "/mail/home",
-      chrome: "minimal",
-    });
-    expect(container.querySelector("iframe")).not.toBeNull();
+    try {
+      await act(async () => {
+        root.render(
+          <WorkspaceAppFrame
+            app={{ id: "mail", name: "Mail", path: "/mail" }}
+          />,
+        );
+        await Promise.resolve();
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+
+      expect(clientState.legacyMutateAsync).toHaveBeenCalledWith({
+        app: "mail",
+        path: "/mail/home",
+        chrome: "minimal",
+      });
+      expect(container.querySelector("iframe")).not.toBeNull();
+    } finally {
+      window.history.replaceState({}, "", originalHref);
+    }
   });
 
   it("opens the app in the top window for a native desktop host", async () => {
@@ -1362,7 +1404,7 @@ describe("WorkspaceAppKeepAlive", () => {
         name: "Docs",
         path: "/docs",
         homePath: "/home",
-        url: `${window.location.origin}/dispatch/apps/docs`,
+        url: `${window.location.origin}/docs`,
         status: "ready",
       },
     ];
@@ -1382,7 +1424,7 @@ describe("WorkspaceAppKeepAlive", () => {
       container
         .querySelector("[data-chat-first-app-embed-url]")
         ?.getAttribute("data-chat-first-app-embed-url"),
-    ).toBe("/docs/settings/integrations/notion");
+    ).toBe(`${window.location.origin}/docs/settings/integrations/notion`);
   });
 
   it("gives the kept-alive pane the deep route it is showing", async () => {
@@ -1392,7 +1434,7 @@ describe("WorkspaceAppKeepAlive", () => {
         name: "Docs",
         path: "/docs",
         homePath: "/home",
-        url: `${window.location.origin}/dispatch/apps/docs`,
+        url: `${window.location.origin}/docs`,
         status: "ready",
       },
     ];
@@ -1411,7 +1453,7 @@ describe("WorkspaceAppKeepAlive", () => {
       container
         .querySelector("[data-chat-first-app-embed-url]")
         ?.getAttribute("data-chat-first-app-embed-url"),
-    ).toBe("/docs/settings/integrations/notion");
+    ).toBe(`${window.location.origin}/docs/settings/integrations/notion`);
   });
 
   it("keeps a neighbour's route when another app becomes active", async () => {
@@ -1421,7 +1463,7 @@ describe("WorkspaceAppKeepAlive", () => {
         name: "Docs",
         path: "/docs",
         homePath: "/home",
-        url: `${window.location.origin}/dispatch/apps/docs`,
+        url: `${window.location.origin}/docs`,
         status: "ready",
       },
       {
@@ -1429,7 +1471,7 @@ describe("WorkspaceAppKeepAlive", () => {
         name: "Mail",
         path: "/mail",
         homePath: "/inbox",
-        url: `${window.location.origin}/dispatch/apps/mail`,
+        url: `${window.location.origin}/mail`,
         status: "ready",
       },
     ];
@@ -1461,7 +1503,9 @@ describe("WorkspaceAppKeepAlive", () => {
           ?.getAttribute("data-chat-first-app-embed-url"),
       ].join("="),
     );
-    expect(urls).toContain("docs=/docs/settings/integrations/notion");
-    expect(urls).toContain("mail=/mail/threads/42");
+    expect(urls).toContain(
+      `docs=${window.location.origin}/docs/settings/integrations/notion`,
+    );
+    expect(urls).toContain(`mail=${window.location.origin}/mail/threads/42`);
   });
 });

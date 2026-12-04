@@ -2,6 +2,20 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "子项",
+  subItemsParentColumnName: "父项",
+  addSubItem: "添加子项",
+  newSubItemTitle: "新子项标题",
+  openSubItemsOf: "展开 {{title}} 的子项",
+  closeSubItemsOf: "收起 {{title}} 的子项",
+  subItemsContextRow: "因有子项匹配而显示",
+  failedToAddSubItem: "无法添加子项",
+  subItemAddedAtTopLevel: "已添加该行，但未能将其设为子项",
+  subItemLoop: "行不能嵌套在自身或其子项之下。",
+  subItemOneParent: "一行只能有一个父项。",
+  failedToTurnOnSubItems: "无法开启子项",
+  searchForAParent: "搜索父项",
+  removeParent: "移除父项",
   githubLinkTitle: "关联 GitHub 文件夹",
   githubNewCollectionTitle: "从 GitHub 文件夹新建集合",
   githubLinkDescription:
@@ -367,6 +381,8 @@ const database = {
   checksOnly: "仅检查",
   pushed: "已推送",
   ready: "就绪",
+  openFullScreen: "全屏打开",
+  closeFullScreen: "退出全屏",
   openAsFullPage: "作为完整页面打开",
   pick: "并选择",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -682,6 +698,12 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "本地工作副本",
+  workingCopyAdded: "{{time}}添加",
+  workingCopyUnavailable: "工作副本已不可用",
+  workingCopyMediaUnavailable: "无法向工作副本页面添加图片和媒体。",
+  workingCopyLocalMediaHidden: "工作副本中不显示本地媒体。",
+  workingCopyBlockHidden: "工作副本中不显示此块。",
   interruptedPicker:
     "上次文件夹选择器未能完成，因此已在此浏览器配置文件中停用。请使用 Agent-Native Desktop、Chrome、Edge 或其他 Chromium 浏览器。",
   unsupportedElectron:
@@ -743,6 +765,8 @@ const editor = {
     "此页面上的部分详细信息来自 Notion 中的 {{name}} 数据库，在这里仅供查看。",
   syncedPageSourceUnreadable: "无法确认此页面的来源。",
   syncedPageCheckAgain: "重试",
+  localFileMissing:
+    "文件已不可用。它已在磁盘上被移动或删除，因此无法编辑此页面。",
   textColor: "文本颜色",
   resizeColumns: "调整列宽",
   backgroundColor: "背景颜色",
@@ -1071,6 +1095,8 @@ const editor = {
     noMatchingOptions: "没有匹配的选项",
     noMatchingPropertyTypes: "没有匹配的属性类型",
     typeChangeUnavailable: "为保护现有值，无法更改属性类型。",
+    propertyChangedElsewhere:
+      "此属性已在其他地方更改，所以你的更改没有保存。现在显示的是它的最新设置。",
     notMappedToBuilder: "未映射到生成器。",
     onlyBlocksPropertyWarning:
       "这是此对象类型中存在的唯一块属性。这将删除该类型的所有对象的主要内容（主体）。",
@@ -1175,6 +1201,12 @@ const editor = {
     collapsibleBlockDescription: "可折叠块",
     database: "集合",
     databaseDescription: "在此页面中插入内联集合",
+    linkedView: "集合的链接视图",
+    linkedViewDescription: "在此处显示现有集合，并带有自己的标签页",
+    linkedViewSearch: "搜索集合…",
+    linkedViewLoading: "正在加载集合…",
+    linkedViewLoadFailed: "无法加载集合",
+    linkedViewEmpty: "未找到集合",
     collectionInline: "集合 — 内联",
     collectionInlineDescription: "在此页面中添加集合",
     collectionFullPage: "集合 — 整页",
@@ -1279,6 +1311,8 @@ const editor = {
     orgLinkCanView: "您组织中知道该链接的任何人都可以查看",
     pin: "固定",
     unpin: "取消固定",
+    fullWidth: "全宽",
+    fullWidthUpdateFailed: "无法更改页面宽度。",
     printDialogOpened: "打印对话框打开",
     printDialogOpenedDescription: "选择另存为 PDF 以完成导出。",
     pulledFromNotion: "从概念中拉出来。",
@@ -1826,6 +1860,43 @@ const history = {
   historyGroupGitHub: "从 GitHub 同步",
   historyGroupOperation: "操作",
   historyGroupRestore: "恢复",
+  historyGroupNamed: "命名版本",
+  historyAllChanges: "所有更改",
+  historyCompareIdentical: "此版本与当前页面相同。",
+  historyCompareLabel: "从此版本到当前页面的更改",
+  historyCompareLoadError: "无法与当前页面比较。",
+  historyCompareTitle: "标题",
+  historyCompareWithCurrent: "与当前版本比较",
+  historyNameCurrentVersion: "命名当前版本",
+  historyNameVersion: "命名此版本",
+  historyNamedVersions: "已命名的版本",
+  historyPreview: "预览",
+  historyRemoveVersionName: "移除名称",
+  historyRenameVersion: "重命名",
+  historySaveVersionName: "保存名称",
+  historyVersionNameFailed: "无法命名此版本。",
+  historyVersionNameLabel: "版本名称",
+  historyVersionNameRemoved: "已移除名称。",
+  historyVersionNameTaken: "此页面的另一个版本已命名为“{{name}}”。",
+  historyVersionNamed: "已保存为“{{name}}”。",
+  historyViewMode: "显示",
+  historyGroupUndo: "撤销",
+  historyGroupAgentUndo: "代理撤销",
+  historyViewChanges: "查看更改",
+  historyChangesLoadError: "无法加载这些更改。",
+  historyChangesNone: "没有可显示的更改。",
+  historyChangesInParts: "期间有其他人编辑了页面，因此这些更改分段显示。",
+  historyChangesMore: "显示前 100 项更改。",
+  historyUndoChanges: "撤销这些更改",
+  historyUndoingChanges: "正在撤销…",
+  historyUndoTooMany: "更改太多，无法一次撤销。请改为恢复一个检查点。",
+  historyUndoFailed: "无法撤销这些更改。",
+  historyChangesUndone: "已撤销更改。",
+  historyUndoAlreadyDone: "这些更改已撤销。",
+  historyUndoPartly:
+    "已撤销，但之后有人编辑过的块保持不变。以下是这些更改对它们做的修改。",
+  historyUndoNothing:
+    "未撤销任何内容：每个更改过的块之后都有人编辑过，因此保持不变。以下是这些更改对它们做的修改。",
   historyLoadError: "无法加载版本历史。",
   historyLoadMore: "加载更多",
   historyLinkedLocalRestoreUnavailable:
@@ -2001,6 +2072,11 @@ const overrides = {
     labCreativeContext: "创意上下文",
     labCreativeContextDescription:
       "在 Content 中连接并复用受管控的参考上下文。",
+    labRules: "规则",
+    labRulesDescription: "在添加行或其他列发生变化时，自动设置集合中的某一列。",
+    labSubItems: "子项",
+    labSubItemsDescription:
+      "在表格和列表视图中将集合的行嵌套在父行之下，并在每一行的页面上列出其子项。",
     labSlashAdvancedCode: "高级代码块",
     labSlashAdvancedCodeDescription: "在斜杠菜单中添加代码和代码标签页块。",
     labSlashLayouts: "布局块",
@@ -2026,6 +2102,9 @@ const overrides = {
     pageMissing: "此页面不存在",
     pageInTrash: "此页面在回收站中",
     pageInTrashAskOwner: "请让所有者恢复它。",
+    pageInTrashFileDeleted:
+      "它的文件已被删除或移出文件夹，因此此页面已移到回收站。恢复它不会重新创建文件。",
+    localFileGone: "文件已不可用",
     openTrash: "打开回收站",
     goToMyPages: "前往我的页面",
     noPageDescription: "从侧边栏选择页面，或创建新页面开始。",

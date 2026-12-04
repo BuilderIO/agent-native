@@ -36,16 +36,22 @@ export function renderRightSidebarActions({
   reviewUnreadCount: number;
 }) {
   const { t, hostEmbeddedEditor, sessionResolved, isSignedIn } = editorCore;
-  const { rightSidebarWidth, commentsPanelOpen, setCommentsPanelOpen } =
-    editorHistory;
+  const {
+    rightSidebarWidth,
+    commentsPanelOpen,
+    setCommentsPanelOpen,
+    isMobileViewport,
+  } = editorHistory;
 
-  const rightToolbarCompact = rightSidebarWidth < 320;
+  const rightToolbarCompact = isMobileViewport || rightSidebarWidth < 320;
   const hasUnreadComments = reviewUnreadCount > 0;
   const reviewFeedbackControl = renderReviewFeedbackControl(
-    rightSidebarWidth < 360,
+    isMobileViewport || rightSidebarWidth < 360,
   );
   const commentsLabelVisible =
-    rightSidebarWidth >= 280 && reviewFeedbackControl === null;
+    !isMobileViewport &&
+    rightSidebarWidth >= 280 &&
+    reviewFeedbackControl === null;
   const commentsLabel = t("designEditor.columnHead.comments");
   const unreadCommentsLabel = t("designEditor.columnHead.unreadComments");
   const commentsAccessibleName = hasUnreadComments

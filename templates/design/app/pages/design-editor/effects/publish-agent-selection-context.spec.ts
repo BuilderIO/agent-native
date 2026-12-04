@@ -64,6 +64,7 @@ function argsFor({
     hoveredElement: null,
     id: "design-1",
     interactDevice: { name: 'MacBook Air 13"', width: 1440, height: 900 },
+    interactFormat: "fixed",
     interactTheme: "light",
     isSignedIn: true,
     selectionPublishFailedLabel:
@@ -73,7 +74,6 @@ function argsFor({
     persistedSelectionContextRef: { current: null },
     persistedSelectionStateRef: { current: null },
     persistedSelectionWriteTimerRef: { current: null },
-    responsiveEditScope: "base" as Args["responsiveEditScope"],
     reviewThreadId: null,
     screens: summarizeAgentSelectionScreens(files, {}, new Map()),
     selectedElement: null,
@@ -98,16 +98,19 @@ describe("runPublishAgentSelectionContext Interact state", () => {
       .__designSelection;
   });
 
-  it("publishes the device and theme the user chose while previewing", () => {
+  // oracle-change: Interact gained a Responsive | Fixed format, published beside the device so the agent knows whether the preview is the device's exact size
+  it("publishes the device, format and theme the user chose while previewing", () => {
     runPublishAgentSelectionContext(
       argsFor({
         mode: "interact" as Args["mode"],
         interactDevice: { name: "iPhone 17", width: 402, height: 874 },
+        interactFormat: "responsive",
         interactTheme: "dark",
       }),
     );
     expect(publishedSelection().interact).toEqual({
       device: { name: "iPhone 17", width: 402, height: 874 },
+      format: "responsive",
       theme: "dark",
     });
   });
@@ -782,5 +785,42 @@ describe("runPublishAgentSelectionContext geometry coalescing", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("runPublishAgentSelectionContext inspector drag write budget", () => {
+  const dragElement = (width: number): ElementInfo =>
+    ({
+      tagName: "div",
+      sourceId: "node-1",
+      selector: '[data-agent-native-node-id="node-1"]',
+      classes: [`w-[${width}px]`],
+      computedStyles: { width: `${width}px` },
+      boundingRect: { x: 0, y: 0, width, height: 10 },
+      isFlexChild: false,
+      isFlexContainer: false,
+    }) as ElementInfo;
+
+  afterEach(() => vi.useRealTimers());
+
+  it("collapses a 60-tick class-writing drag into one trailing write", () => {
+    vi.useFakeTimers();
+    vi.mocked(setClientAppState).mockClear();
+    const base = argsFor({ selectedElement: dragElement(0) });
+    runPublishAgentSelectionContext(base);
+    vi.advanceTimersByTime(1_000);
+    const baseline = vi.mocked(setClientAppState).mock.calls.length;
+    for (let width = 1; width <= 60; width++) {
+      runPublishAgentSelectionContext({
+        ...base,
+        selectedElement: dragElement(width),
+      });
+      vi.advanceTimersByTime(16);
+    }
+    vi.advanceTimersByTime(1_000);
+    const writes = vi.mocked(setClientAppState).mock.calls.length - baseline;
+    expect(writes).toBeLessThanOrEqual(2);
+    const last = writtenSelection().selectedElement as { classes: string[] };
+    expect(last.classes).toEqual(["w-[60px]"]);
   });
 });
