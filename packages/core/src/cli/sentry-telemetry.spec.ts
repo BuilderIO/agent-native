@@ -2,7 +2,15 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 const userHome = os.homedir();
 
@@ -13,6 +21,13 @@ afterEach(() => {
 
 describe("CLI Sentry telemetry", () => {
   let home: string;
+
+  // The real-SDK test imports @sentry/node, which pulls in the whole
+  // OpenTelemetry tree. Cold, on a loaded CI runner that import alone can pass
+  // the 30 s test budget, so pay it once here against the hook budget.
+  beforeAll(async () => {
+    await import("@sentry/node");
+  }, 120_000);
 
   beforeEach(() => {
     home = fs.mkdtempSync(path.join(os.tmpdir(), "an-cli-sentry-"));
