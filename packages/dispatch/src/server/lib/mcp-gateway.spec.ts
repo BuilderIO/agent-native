@@ -4355,7 +4355,11 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
         },
         () => createWorkspaceSsoEmbedSession({ app: "clips", path: "/" }),
       ),
-    ).rejects.toThrow("Workspace organization domain is unavailable.");
+    ).rejects.toMatchObject({
+      errorCode: "workspace_org_domain_unavailable",
+      statusCode: 409,
+      message: "Workspace organization domain is unavailable.",
+    });
     expect(mocks.managerConstructor).not.toHaveBeenCalled();
   });
 
