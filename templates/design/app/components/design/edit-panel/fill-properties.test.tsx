@@ -1129,3 +1129,40 @@ describe("FillProperties layer sizing", () => {
     host.remove();
   });
 });
+
+describe("FillProperties on layers that author a shared color differently", () => {
+  it("hides them with the computed color, never the Mixed placeholder", async () => {
+    const color = "rgb(17, 17, 17)";
+    const selected = mixedElementFromSelection([
+      element({ tagName: "P", computedStyles: { color }, inlineStyles: {} }),
+      element({
+        tagName: "P",
+        computedStyles: { color },
+        inlineStyles: { color: "#111111" },
+      }),
+    ]);
+    if (!selected) throw new Error("missing merged selection");
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    const onStyleChange = vi.fn();
+
+    await act(async () => {
+      root.render(
+        createElement(FillProperties, { element: selected, onStyleChange }),
+      );
+    });
+    const hide = host.querySelector<HTMLButtonElement>(
+      'button[aria-label="editPanel.labels.hideLayer"]',
+    );
+    if (!hide) throw new Error("missing hide button");
+    await act(async () => hide.click());
+
+    expect(onStyleChange).toHaveBeenCalledWith(
+      "color",
+      `color-mix(in srgb, ${color} 0%, transparent)`,
+    );
+    await act(async () => root.unmount());
+    host.remove();
+  });
+});
