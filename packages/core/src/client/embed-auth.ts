@@ -971,7 +971,13 @@ export function ensureEmbedAuthFetchInterceptor(): void {
     input: RequestInfo | URL,
     init?: RequestInit,
   ): Promise<Response> => {
-    if (!sameOrigin(input, win)) return originalFetch(input, init);
+    let isSameOrigin: boolean;
+    try {
+      isSameOrigin = sameOrigin(input, win);
+    } catch (error) {
+      return Promise.reject(error);
+    }
+    if (!isSameOrigin) return originalFetch(input, init);
     return (async () => {
       if (isMcpDirectoryWidgetReadOnlyEmbed()) {
         const url = inputUrl(input, win);
