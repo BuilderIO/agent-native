@@ -374,7 +374,6 @@ export async function runUploadReceiptCleanupOnce(options?: {
       continue;
     }
 
-    // Receipt expiry ends deduplication. Only explicit rollback deletes an upload.
     if (await appStateCompareAndSet(row.sessionId, row.key, row.value, null)) {
       released += 1;
     }
