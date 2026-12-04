@@ -2993,7 +2993,7 @@ describe("createTiptapComposerExtensions", () => {
         },
         1,
       ),
-    ).toEqual({ top: 180, left: 24, width: 640 });
+    ).toEqual({ top: 180, bottom: 260, left: 24, width: 640, caretLeft: 96 });
 
     root.remove();
   });

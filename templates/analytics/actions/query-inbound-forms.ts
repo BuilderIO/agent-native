@@ -9,6 +9,7 @@ export default defineAction({
   schema: z.object({}),
   http: false,
   grounding: true,
+  mcpTool: false,
   run: async () => {
     const sql = `
 SELECT

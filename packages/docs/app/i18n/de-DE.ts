@@ -2698,6 +2698,7 @@ const deDE = {
     internationalization: "Internationalisierung",
     localFileMode: "Lokaler Dateimodus",
     fileUploads: "Datei-Uploads",
+    stagedUploads: "Gestaffelte Uploads",
     deployment: "Deployment",
     deploymentOverview: "Überblick",
     deploymentProviders: "Hosting-Anbieter",

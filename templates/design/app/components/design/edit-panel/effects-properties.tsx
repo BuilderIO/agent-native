@@ -198,7 +198,7 @@ export function setBlurFilterValue(
   blur: number,
 ): string {
   const blurFn = `blur(${Math.max(0, roundToOneDecimal(blur))}px)`;
-  const existing = compactCssValue(value, "");
+  const existing = isMixedValue(value) ? "" : compactCssValue(value, "");
   return existing.includes("blur(")
     ? existing.replace(/blur\([^)]*\)/, blurFn)
     : existing && existing !== "none"

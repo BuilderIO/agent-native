@@ -2704,6 +2704,7 @@ const frFR = {
     internationalization: "Internationalisation",
     localFileMode: "Mode fichiers locaux",
     fileUploads: "Téléversements",
+    stagedUploads: "Téléversements par étapes",
     deployment: "Déploiement",
     deploymentOverview: "Vue d’ensemble",
     deploymentProviders: "Fournisseurs d’hébergement",

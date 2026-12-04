@@ -13,6 +13,7 @@ import {
   type ExecuteBuilderSourceExecutionRequest,
 } from "../shared/api";
 import { builderBlocksHash } from "../shared/builder-mdx";
+import { BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS } from "./_builder-article-autosave-rules";
 import type { BuilderCmsEntryLiveState } from "./_builder-cms-read-client";
 import { normalizeBuilderCmsApiEntry } from "./_builder-cms-source-adapter";
 import type { BuilderCmsWriteResult } from "./_builder-cms-write-client";
@@ -936,11 +937,65 @@ describe("Builder article autosave", () => {
     ).rejects.toThrow(/published in Builder/);
   });
 
-  it("waits while Builder's editor holds changes Content didn't make", async () => {
+  it("waits while Builder's editor is saving the draft, then saves once it goes quiet", async () => {
     const ids = await seedArticle();
+    const builderSavedAt = Date.parse("2026-06-29T15:00:30.000Z");
+    let now = builderSavedAt + 30_000;
     const { deps, executeWrite } = harness({
       entryId: ids.entryId,
-      live: { ...liveDraft(ids.entryId), hasAutosaves: true },
+      live: {
+        ...liveDraft(ids.entryId),
+        hasAutosaves: true,
+        lastUpdated: builderSavedAt,
+      },
+      executionDeps: { now: () => new Date(now).toISOString() },
+    });
+    const run = () =>
+      asOwner(() =>
+        autosave.runBuilderArticleAutosaveWithDeps(
+          { documentId: ids.rowDocumentId },
+          deps,
+        ),
+      );
+
+    const waiting = await run();
+
+    expect(executeWrite).not.toHaveBeenCalled();
+    expect(waiting.autosave).toMatchObject({
+      enabled: true,
+      state: "waiting",
+      reason: "builder_editor_changes",
+    });
+
+    now = builderSavedAt + BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS;
+    await age(ids.sourceId);
+    const saved = await run();
+
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    expect(saved.autosave).toMatchObject({
+      enabled: true,
+      state: "saved",
+      reason: null,
+    });
+  });
+
+  it("saves a draft Builder still marks with editor changes once Content has read them", async () => {
+    const ids = await seedArticle();
+    const builderSavedAt = Date.parse("2026-06-29T15:00:30.000Z");
+    await getDb()
+      .update(schema.contentDatabaseSourceRows)
+      .set({ lastSourceUpdatedAt: String(builderSavedAt) })
+      .where(eq(schema.contentDatabaseSourceRows.sourceId, ids.sourceId));
+    const { deps, executeWrite } = harness({
+      entryId: ids.entryId,
+      live: {
+        ...liveDraft(ids.entryId),
+        hasAutosaves: true,
+        lastUpdated: builderSavedAt,
+      },
+      executionDeps: {
+        now: () => new Date(builderSavedAt + 30_000).toISOString(),
+      },
     });
 
     const status = await asOwner(() =>
@@ -950,12 +1005,8 @@ describe("Builder article autosave", () => {
       ),
     );
 
-    expect(executeWrite).not.toHaveBeenCalled();
-    expect(status.autosave).toMatchObject({
-      enabled: true,
-      state: "waiting",
-      reason: "builder_editor_changes",
-    });
+    expect(executeWrite).toHaveBeenCalledTimes(1);
+    expect(status.autosave).toMatchObject({ state: "saved", reason: null });
   });
 
   it("keeps a good save through the switch, and clears a stop", async () => {
@@ -1888,6 +1939,48 @@ describe("Builder article autosave", () => {
 
     expect(executeWrite).toHaveBeenCalledTimes(1);
     expect(status.autosave?.state).not.toBe("saved");
+  });
+
+  it("saves over a body Builder's editor only re-saved with its empty isRSC fields", async () => {
+    const { executeWrite, ids, live, run } = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    await run("2026-06-29T15:00:40.000Z");
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    const [, [save]] = executeWrite.mock.calls as unknown as [
+      { request: { body: { data: { blocks: unknown[] } } } },
+    ][];
+    const editorSaved = JSON.parse(
+      JSON.stringify(save.request.body.data.blocks, (key, value: unknown) =>
+        key === "component" && value && typeof value === "object"
+          ? { ...value, isRSC: null }
+          : value,
+      ),
+    ) as unknown[];
+    expect(JSON.stringify(editorSaved)).toContain('"isRSC":null');
+    live.blocksHash = builderBlocksHash(editorSaved);
+    live.lastUpdated = LAST_UPDATED_MS + 60_000;
+    live.hasAutosaves = true;
+    await getDb()
+      .update(schema.documents)
+      .set({
+        content:
+          "Typed after the title was saved. Added after Builder's editor saved.",
+        updatedAt: "2026-06-29T15:00:50.000Z",
+      })
+      .where(eq(schema.documents.id, ids.rowDocumentId));
+    await age(ids.sourceId);
+
+    const status = await run("2026-06-29T15:01:40.000Z");
+
+    expect(executeWrite).toHaveBeenCalledTimes(3);
+    const [, , [next]] = executeWrite.mock.calls as unknown as [
+      { request: { body: { data: { blocks: unknown[] } } } },
+    ][];
+    expect(JSON.stringify(next.request.body.data.blocks)).toContain(
+      "Added after Builder's editor saved.",
+    );
+    expect(status.autosave).toMatchObject({ state: "saved", reason: null });
   });
 
   it("won't save over that body on a retry that has refreshed the row", async () => {

@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+import {
+  COLUMN_FILL_CONCURRENCY,
+  COLUMN_FILL_INSTRUCTION_MAX_LENGTH,
+  COLUMN_FILL_PROPERTY_TYPES,
+} from "./column-fill.js";
 import type { DocumentPropertyType } from "./properties.js";
 
 export const CONTENT_RULE_CHOICE_TYPES: readonly DocumentPropertyType[] = [
@@ -22,7 +27,16 @@ export const CONTENT_RULE_SET_TYPES: readonly DocumentPropertyType[] = [
   "person",
 ];
 
+export const CONTENT_RULE_FILL_TYPES: readonly DocumentPropertyType[] =
+  COLUMN_FILL_PROPERTY_TYPES;
+
 export const CONTENT_RULE_MAX_PER_COLLECTION = 50;
+
+export const CONTENT_RULE_DAILY_FILL_LIMIT = 200;
+
+export const CONTENT_RULE_FILL_WINDOW_MS = 24 * 60 * 60_000;
+
+export const CONTENT_RULE_FILL_CONCURRENCY = COLUMN_FILL_CONCURRENCY;
 
 export const CONTENT_RULE_RUNS_LIMIT = 100;
 
@@ -69,11 +83,30 @@ export const contentRuleSetValueSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("empty") }),
 ]);
 
-export const contentRuleActionSchema = z.object({
-  kind: z.literal("set"),
-  propertyId: z.string().min(1).describe("Column the rule sets"),
-  value: contentRuleSetValueSchema,
-});
+export const contentRuleActionSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("set"),
+    propertyId: z.string().min(1).describe("Column the rule sets"),
+    value: contentRuleSetValueSchema,
+  }),
+  z.object({
+    kind: z.literal("fill-ai"),
+    propertyId: z
+      .string()
+      .min(1)
+      .describe(
+        "Text, number, URL, select or multi-select column the rule fills with AI",
+      ),
+    instruction: z
+      .string()
+      .trim()
+      .min(1)
+      .max(COLUMN_FILL_INSTRUCTION_MAX_LENGTH)
+      .describe(
+        "What to fill the cell with, as you would tell Fill with AI, such as 'a one-line summary of the page'",
+      ),
+  }),
+]);
 
 export type ContentRuleTrigger = z.infer<typeof contentRuleTriggerSchema>;
 export type ContentRuleCondition = z.infer<typeof contentRuleConditionSchema>;
@@ -84,6 +117,7 @@ export type ContentRulePausedReason = "owner-lost-access";
 
 export const CONTENT_RULE_RUN_STATUSES = [
   "pending",
+  "filling",
   "done",
   "skipped",
   "failed",
@@ -102,11 +136,21 @@ export const CONTENT_RULE_SKIP_REASONS = [
   "condition-false",
   "already-set",
   "no-actor",
+  "nothing-to-fill",
+  "daily-limit",
 ] as const;
 
 export type ContentRuleSkipReason = (typeof CONTENT_RULE_SKIP_REASONS)[number];
 
 export type ContentRuleEventType = "row.added" | "property.changed";
+
+export interface ContentRuleDailyFills {
+  used: number;
+  limit: number;
+  resumesAt: string | null;
+}
+
+export type ContentRuleFilledValue = string | number | string[];
 
 export interface ContentRule {
   id: string;
@@ -118,6 +162,7 @@ export interface ContentRule {
   condition: ContentRuleCondition | null;
   action: ContentRuleAction;
   pausedReason: ContentRulePausedReason | null;
+  dailyFills: ContentRuleDailyFills | null;
   createdBy: string;
   createdAt: string;
   updatedAt: string;
@@ -135,6 +180,7 @@ export interface ContentRuleRun {
   status: ContentRuleRunStatus;
   reason: ContentRuleSkipReason | null;
   error: string | null;
+  value: ContentRuleFilledValue | null;
   repeat: boolean;
   attempts: number;
   nextAttemptAt: string | null;
@@ -148,6 +194,10 @@ export function isContentRuleChoiceType(type: string): boolean {
 
 export function isContentRuleSetType(type: string): boolean {
   return (CONTENT_RULE_SET_TYPES as readonly string[]).includes(type);
+}
+
+export function isContentRuleFillType(type: string): boolean {
+  return (CONTENT_RULE_FILL_TYPES as readonly string[]).includes(type);
 }
 
 export function contentRuleChoiceOf(value: unknown): string | null {

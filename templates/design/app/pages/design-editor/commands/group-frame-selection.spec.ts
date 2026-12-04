@@ -22,10 +22,18 @@ const CONTENT = `<!doctype html><html><body>
   <div data-agent-native-node-id="two" data-agent-native-layer-name="Two" style="position:absolute;left:110px;top:10px;width:80px;height:40px;background:#f97316"></div>
 </body></html>`;
 
-function makeSelectionArgs() {
-  let content = CONTENT;
+const GROUPED_CONTENT = CONTENT.replace(
+  "<body>",
+  '<body><div data-agent-native-node-id="group" data-agent-native-group="true">',
+).replace("</body>", "</div></body>");
+
+function makeSelectionArgs(
+  selectedIds = ["one", "two"],
+  initialContent = CONTENT,
+) {
+  let content = initialContent;
   let selectedElement: ElementInfo | null = null;
-  let selectedLayerIds: string[] = ["one", "two"];
+  let selectedLayerIds = selectedIds;
   const args = {
     activeBreakpointWidthState: undefined,
     activeFile: { id: "file" } as DesignFile,
@@ -81,6 +89,50 @@ describe("group and frame selection markers", () => {
     expect(wrapper).toBeDefined();
     expect(state.selectedElement()?.isGroup).toBe(true);
     expect(buildCodeLayerTree(projection)[0]?.type).toBe("group");
+  });
+
+  it.each([
+    { name: "group", run: runGroupSelection, id: "one", content: CONTENT },
+    {
+      name: "ungroup",
+      run: runUngroupSelection,
+      id: "group",
+      content: GROUPED_CONTENT,
+    },
+  ])("$name preserves a selection spanning screens", ({ run, id, content }) => {
+    const foreignFileId = "other-screen";
+    const foreign = buildCodeLayerProjection(
+      content.replace(`"${id}"`, '"other"'),
+      {
+        source: { kind: "design-file", fileId: foreignFileId },
+      },
+    ).nodes.find(
+      (node) => node.dataAttributes["data-agent-native-node-id"] === "other",
+    );
+    if (!foreign) throw new Error("Missing layer in the second screen fixture");
+    const state = makeSelectionArgs([id, foreign.id], content);
+
+    run({
+      ...state.args,
+      selectedElement: state.selectedElement(),
+      codeLayerOwnerByNodeIdRef: {
+        current: new Map([
+          [
+            foreign.id,
+            {
+              fileId: foreignFileId,
+              node: foreign,
+              tree: [],
+              runtimeOnly: false,
+            },
+          ],
+        ]),
+      },
+      sendRuntimeLayerSemanticHandoff: () => false,
+    });
+
+    expect(state.content()).toBe(content);
+    expect(state.selectedLayerIds()).toEqual([id, foreign.id]);
   });
 
   it("keeps Cmd+Option+G wrappers as frames", () => {

@@ -2594,6 +2594,7 @@ const messages = {
     internationalization: "國際化",
     localFileMode: "本機檔案模式",
     fileUploads: "檔案上傳",
+    stagedUploads: "分階段上傳",
     deployment: "部署",
     deploymentOverview: "總覽",
     deploymentProviders: "託管服務提供者",

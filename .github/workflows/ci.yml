@@ -2673,6 +2673,10 @@ jobs:
         if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:no-new-mcp-parity-gaps
 
+      - name: Test read app view baseline guard
+        if: needs.change-scope.outputs.full == 'true'
+        run: pnpm test:no-new-read-app-views
+
       - name: Test blocker-safe module names guard
         if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:blocker-safe-module-names

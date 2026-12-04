@@ -32,6 +32,12 @@ vi.mock("./credential-provider.js", async (importOriginal) => ({
   resolveSecret: (...args: unknown[]) => resolveSecret(...args),
   resolveBuilderGatewayAuth: (...args: unknown[]) =>
     resolveBuilderGatewayAuth(...args),
+}));
+
+vi.mock("../agent/builder-gateway-models.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../agent/builder-gateway-models.js")
+  >()),
   getBuilderGatewayBaseUrl: () => gatewayBaseUrl.value,
 }));
 
