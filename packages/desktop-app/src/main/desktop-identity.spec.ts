@@ -2791,25 +2791,12 @@ describe("DesktopIdentityBroker", () => {
     await expect(ceremony).resolves.toBe(false);
   });
 
-  it("polls the system-browser OAuth exchange before completing the parent session", async () => {
+  async function beginDesktopOAuthExchange(...responses: Response[]) {
     const authority = authorityFixture();
     const identityCookies = cookieStore();
-    const expiresAt = Date.now() + 60_000;
-    const identityFetch = vi
-      .fn<() => Promise<Response>>()
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify({ pending: true }), { status: 200 }),
-      )
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            token: "desktop-session",
-            email: "steve@example.com",
-            expiresAt,
-          }),
-          { status: 200 },
-        ),
-      );
+    const identityFetch = vi.fn<() => Promise<Response>>();
+    for (const response of responses)
+      identityFetch.mockResolvedValueOnce(response);
     const webContents = {
       on: vi.fn(),
       setWindowOpenHandler: vi.fn(),
@@ -2850,6 +2837,31 @@ describe("DesktopIdentityBroker", () => {
       `https://accounts.google.com/o/oauth2/v2/auth?state=${state}&verifier=magic-link-verifier`,
     );
 
+    return {
+      authority,
+      identityCookies,
+      identityFetch,
+      signIn,
+      closedListener,
+    };
+  }
+
+  it("polls the system-browser OAuth exchange before completing the parent session", async () => {
+    const expiresAt = Date.now() + 60_000;
+    const {
+      authority,
+      identityCookies,
+      identityFetch,
+      signIn,
+      closedListener,
+    } = await beginDesktopOAuthExchange(
+      Response.json({ pending: true }),
+      Response.json({
+        token: "desktop-session",
+        email: "steve@example.com",
+        expiresAt,
+      }),
+    );
     await vi.waitFor(() => expect(identityFetch).toHaveBeenCalledTimes(1));
     closedListener?.();
 
@@ -2866,14 +2878,69 @@ describe("DesktopIdentityBroker", () => {
       }),
     );
     expect(identityFetch).toHaveBeenCalledTimes(2);
-    expect(identityCookies.set).toHaveBeenCalledWith(
-      expect.objectContaining({
-        name: "an_session_dispatch",
-        value: "desktop-session",
-        expirationDate: expiresAt / 1000,
-      }),
+    expect(identityCookies.set.mock.calls.map(([cookie]) => cookie)).toEqual(
+      authority.cookieNames.map((name) =>
+        expect.objectContaining({
+          name,
+          value: "desktop-session",
+          expirationDate: expiresAt / 1000,
+        }),
+      ),
     );
   });
+
+  it("completes a legacy Desktop exchange with session-only cookies", async () => {
+    const { authority, identityCookies, signIn } =
+      await beginDesktopOAuthExchange(
+        Response.json({ token: "desktop-session", email: "steve@example.com" }),
+      );
+
+    await expect(signIn).resolves.toBe(true);
+    expect(identityCookies.set.mock.calls.map(([cookie]) => cookie)).toEqual(
+      authority.cookieNames.map((name) => ({
+        url: authority.origin,
+        name,
+        value: "desktop-session",
+        path: "/",
+        httpOnly: true,
+        secure: true,
+      })),
+    );
+  });
+
+  it.each([
+    { label: "zero", expiry: () => 0 },
+    { label: "NaN", expiry: () => NaN },
+    { label: "a past date", expiry: () => Date.now() - 60_000 },
+    { label: "null", expiry: () => null },
+  ])(
+    "rejects a Desktop exchange with an expiry of $label",
+    async ({ expiry }) => {
+      const response = new Response();
+      vi.spyOn(response, "json").mockResolvedValue({
+        token: "desktop-session",
+        email: "steve@example.com",
+        expiresAt: expiry(),
+      });
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      try {
+        const { identityCookies, signIn } =
+          await beginDesktopOAuthExchange(response);
+
+        await expect(signIn).resolves.toBe(false);
+        expect(identityCookies.set).not.toHaveBeenCalled();
+        expect(warn).toHaveBeenCalledWith(
+          "[desktop-identity] desktop OAuth exchange failed",
+          expect.objectContaining({
+            reason:
+              "The desktop sign-in exchange returned an invalid session expiry.",
+          }),
+        );
+      } finally {
+        warn.mockRestore();
+      }
+    },
+  );
 
   it("retries a transient 502 from the exchange gateway instead of failing the ceremony", async () => {
     const authority = authorityFixture();

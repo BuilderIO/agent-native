@@ -7888,35 +7888,20 @@ describe("server/auth", () => {
           poll(event()),
           poll(event()),
         ]);
-        const completionResult = [first, second].find(
-          (result: unknown) =>
-            typeof result === "object" &&
-            result !== null &&
-            !("pending" in result),
-        );
-        const normalizedResult =
-          typeof completionResult === "object" &&
-          completionResult !== null &&
-          "token" in completionResult
-            ? {
-                token: completionResult.token,
-                email: completionResult.email,
-                expiresAt: typeof completionResult.expiresAt === "number",
-              }
-            : completionResult;
-        const expectedResult =
+        const numericExpiry = expect.any(Number);
+        const expectedCompletion =
           completion === "token"
             ? {
                 token: "qa-test-session",
                 email: "qa-test@example.test",
-                expiresAt: true,
+                expiresAt: numericExpiry,
               }
             : {
                 error: "QA test denied",
                 message: "QA test denied",
                 code: "qa_test_denied",
               };
-        expect(normalizedResult).toEqual(expectedResult);
+        expect([first, second]).toContainEqual(expectedCompletion);
         expect([first, second]).toContainEqual({
           pending: true,
           flow: flowId.slice(-10),
@@ -7974,7 +7959,8 @@ describe("server/auth", () => {
 
       const { autoMountAuth, SESSION_HINT_COOKIE } = await import("./auth.js");
       const app = createMockApp();
-      await autoMountAuth(app);
+      const sessionMaxAge = 7 * 24 * 60 * 60;
+      await autoMountAuth(app, { maxAge: sessionMaxAge });
 
       const exchangeHandler = app.use.mock.calls.find(
         (call: any[]) => call[0] === "/_agent-native/auth/desktop-exchange",
@@ -7997,13 +7983,18 @@ describe("server/auth", () => {
         query: { flow_id: "flow-1" },
         headers: { "x-agent-native-desktop-verifier": verifier },
       });
-      const result = await exchangeHandler(event);
-
-      expect(result).toEqual({
-        token: "session-token-abc",
-        email: "user@gmail.com",
-        expiresAt: expect.any(Number),
-      });
+      const now = Date.UTC(2026, 0, 15, 12);
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(now);
+      try {
+        await expect(exchangeHandler(event)).resolves.toEqual({
+          token: "session-token-abc",
+          email: "user@gmail.com",
+          expiresAt: now + sessionMaxAge * 1000,
+        });
+      } finally {
+        vi.useRealTimers();
+      }
       expect(event.res.headers.get("set-cookie")).toContain(
         "session-token-abc",
       );
