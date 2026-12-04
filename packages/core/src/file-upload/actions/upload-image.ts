@@ -189,9 +189,8 @@ async function reserveUploadReceipt(
 
 async function deleteReceiptProviderObject(
   receipt: UploadReceipt & { url: string; provider: string },
-  sessionId?: string,
 ): Promise<boolean> {
-  const ownerEmail = receipt.ownerEmail ?? sessionId;
+  const ownerEmail = receipt.ownerEmail;
   return await runWithRequestContext(
     {
       ...(ownerEmail ? { userEmail: ownerEmail } : {}),
@@ -355,7 +354,6 @@ export async function runUploadReceiptCleanupOnce(options?: {
     UPLOAD_RECEIPT_PREFIX,
     options?.limit ?? UPLOAD_RECEIPT_CLEANUP_BATCH_SIZE,
   );
-  let deleted = 0;
   let released = 0;
   let failed = 0;
 
@@ -369,26 +367,6 @@ export async function runUploadReceiptCleanupOnce(options?: {
     }
     if (receipt.expiresAt > now) continue;
 
-    if (receipt.status === "pending") {
-      if (
-        await appStateCompareAndSet(row.sessionId, row.key, row.value, null)
-      ) {
-        released += 1;
-      }
-      continue;
-    }
-    if (receipt.status === "committed") {
-      if (
-        await appStateCompareAndSet(row.sessionId, row.key, row.value, null)
-      ) {
-        released += 1;
-      }
-      continue;
-    }
-    if (!receiptHasProviderData(receipt)) {
-      failed += 1;
-      continue;
-    }
     if (
       receipt.status === "deleting" &&
       (receipt.leaseExpiresAt ?? receipt.expiresAt) > now
@@ -396,58 +374,15 @@ export async function runUploadReceiptCleanupOnce(options?: {
       continue;
     }
 
-    const leaseExpiresAt = now + UPLOAD_RECEIPT_DELETE_LEASE_MS;
-    const deleting: UploadReceipt = {
-      ...receipt,
-      status: "deleting",
-      expiresAt: leaseExpiresAt,
-      leaseExpiresAt,
-    };
-    if (
-      !(await appStateCompareAndSet(
-        row.sessionId,
-        row.key,
-        row.value,
-        deleting,
-      ))
-    ) {
-      continue;
-    }
-
-    let objectDeleted = false;
-    try {
-      objectDeleted = await deleteReceiptProviderObject(receipt, row.sessionId);
-    } catch (error) {
-      console.error(
-        "[file-upload] Failed to delete an expired upload receipt:",
-        error,
-      );
-    }
-    if (objectDeleted) {
-      if (await appStateCompareAndSet(row.sessionId, row.key, deleting, null)) {
-        deleted += 1;
-      }
-      continue;
-    }
-
-    failed += 1;
-    try {
-      await appStateCompareAndSet(row.sessionId, row.key, deleting, {
-        ...receipt,
-        status: "staged",
-        expiresAt: now + UPLOAD_RECEIPT_RETRY_DELAY_MS,
-      });
-    } catch (error) {
-      console.error(
-        "[file-upload] Failed to requeue an expired upload receipt:",
-        error,
-      );
+    // Receipt expiry ends deduplication. Only explicit rollback deletes an upload.
+    if (await appStateCompareAndSet(row.sessionId, row.key, row.value, null)) {
+      released += 1;
     }
   }
 
   return {
     scanned: rows.length,
-    deleted,
+    deleted: 0,
     released,
     failed,
     skipped: false,
