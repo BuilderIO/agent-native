@@ -710,6 +710,13 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "स्थानीय कार्यशील प्रतियां",
+  workingCopyAdded: "{{time}} जोड़ी गई",
+  workingCopyUnavailable: "कार्यशील प्रति अब उपलब्ध नहीं है",
+  workingCopyMediaUnavailable:
+    "कार्यशील प्रति के पेज में छवियां और मीडिया नहीं जोड़े जा सकते।",
+  workingCopyLocalMediaHidden: "कार्यशील प्रति में स्थानीय मीडिया नहीं दिखाया जाता।",
+  workingCopyBlockHidden: "यह ब्लॉक कार्यशील प्रति में नहीं दिखाया जाता।",
   interruptedPicker:
     "पिछली बार फ़ोल्डर पिकर पूरा नहीं हुआ था, इसलिए इसे इस ब्राउज़र प्रोफ़ाइल में बंद कर दिया गया है। Agent-Native Desktop, Chrome, Edge या किसी अन्य Chromium ब्राउज़र का उपयोग करें।",
   unsupportedElectron:

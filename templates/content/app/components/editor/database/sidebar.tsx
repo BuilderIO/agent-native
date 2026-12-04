@@ -1767,7 +1767,7 @@ export function databaseSidebarRowIndent(depth: number, _hasChildren: boolean) {
   return depth * 18;
 }
 
-function SidebarDepthGuides({ depth }: { depth: number }) {
+export function SidebarDepthGuides({ depth }: { depth: number }) {
   if (depth <= 0) return null;
   return (
     <>

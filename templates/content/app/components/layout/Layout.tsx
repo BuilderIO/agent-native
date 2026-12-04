@@ -74,7 +74,7 @@ import {
 
 // `/home` draws the page placeholder, with its own toolbar, until it opens the
 // landing page.
-const NO_HEADER_PREFIXES = ["/page/", "/extensions", "/home"];
+const NO_HEADER_PREFIXES = ["/page/", "/working-copy", "/extensions", "/home"];
 
 function loadSidebarWidth(): number {
   try {

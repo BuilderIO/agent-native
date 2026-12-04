@@ -730,6 +730,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "로컬 작업 사본",
+  workingCopyAdded: "{{time}} 추가됨",
+  workingCopyUnavailable: "작업 사본을 더 이상 사용할 수 없습니다",
+  workingCopyMediaUnavailable:
+    "작업 사본 페이지에는 이미지와 미디어를 추가할 수 없습니다.",
+  workingCopyLocalMediaHidden:
+    "작업 사본에서는 로컬 미디어가 표시되지 않습니다.",
+  workingCopyBlockHidden: "이 블록은 작업 사본에서 표시되지 않습니다.",
   interruptedPicker:
     "지난번에 폴더 선택기가 완료되지 않아 이 브라우저 프로필에서 비활성화되었습니다. Agent-Native Desktop, Chrome, Edge 또는 다른 Chromium 브라우저를 사용하세요.",
   unsupportedElectron:

@@ -1541,6 +1541,13 @@ const localFilesMessages = {
   lastSync: "Last sync",
   localFolders: "Folders",
   mainFolder: "Main folder",
+  localWorkingCopies: "Local working copies",
+  workingCopyAdded: "Added {{time}}",
+  workingCopyUnavailable: "Working copy no longer available",
+  workingCopyMediaUnavailable:
+    "Images and media can't be added to a working copy page.",
+  workingCopyLocalMediaHidden: "Local media isn't shown in a working copy.",
+  workingCopyBlockHidden: "This block isn't shown in a working copy.",
   metaTitle: "Local files - Content",
   noFoldersLinked: "No folders linked",
   previewReady: "Preview ready",
