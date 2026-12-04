@@ -679,13 +679,13 @@ describe("get-document context and properties", () => {
 
   it("lists the pages in a space, and still counts a collection's rows without naming them", async () => {
     await addCollection({
-      id: "space-files",
-      documentId: "space-files-page",
+      id: "inspace-files",
+      documentId: "inspace-files-page",
       systemRole: "files",
     });
     await addCollection({
-      id: "space-favorites",
-      documentId: "space-favorites-page",
+      id: "inspace-favorites",
+      documentId: "inspace-favorites-page",
       systemRole: "favorites",
     });
     await getDb()
@@ -693,38 +693,38 @@ describe("get-document context and properties", () => {
       .set({ description: "" })
       .where(
         inArray(schema.documents.id, [
-          "space-files-page",
-          "space-favorites-page",
+          "inspace-files-page",
+          "inspace-favorites-page",
         ]),
       );
-    await addDocument({ id: "space-page" });
-    await addDocument({ id: "space-child", parentId: "space-page" });
+    await addDocument({ id: "inspace-page" });
+    await addDocument({ id: "inspace-child", parentId: "inspace-page" });
     await addCollection({
-      id: "space-tracker",
-      documentId: "space-tracker-page",
-      parentId: "space-page",
+      id: "inspace-tracker",
+      documentId: "inspace-tracker-page",
+      parentId: "inspace-page",
     });
-    await addDocument({ id: "space-row", parentId: "space-tracker-page" });
-    await addDocument({ id: "space-row-child", parentId: "space-row" });
+    await addDocument({ id: "inspace-row", parentId: "inspace-tracker-page" });
+    await addDocument({ id: "inspace-row-child", parentId: "inspace-row" });
     const createdAt = "2026-02-01T00:00:00.000Z";
     await addItem({
-      id: "space-page-item",
-      databaseId: "space-files",
-      documentId: "space-page",
+      id: "inspace-page-item",
+      databaseId: "inspace-files",
+      documentId: "inspace-page",
       position: 0,
       createdAt,
     });
     await addItem({
-      id: "space-page-favorite",
-      databaseId: "space-favorites",
-      documentId: "space-page",
+      id: "inspace-page-favorite",
+      databaseId: "inspace-favorites",
+      documentId: "inspace-page",
       position: 0,
       createdAt,
     });
     await addItem({
-      id: "space-row-item",
-      databaseId: "space-tracker",
-      documentId: "space-row",
+      id: "inspace-row-item",
+      databaseId: "inspace-tracker",
+      documentId: "inspace-row",
       position: 0,
       createdAt,
     });
@@ -745,25 +745,25 @@ describe("get-document context and properties", () => {
     };
 
     try {
-      onScreen.navigation = { documentId: "space-row" };
+      onScreen.navigation = { documentId: "inspace-row" };
       const everything = await pageListWith([]);
       const listed = everything.items.map((item) => item.id);
       expect(listed).toEqual(
         expect.arrayContaining([
-          "space-files-page",
-          "space-page",
-          "space-child",
-          "space-tracker-page",
+          "inspace-files-page",
+          "inspace-page",
+          "inspace-child",
+          "inspace-tracker-page",
         ]),
       );
-      expect(listed).not.toContain("space-row");
-      expect(listed).not.toContain("space-row-child");
+      expect(listed).not.toContain("inspace-row");
+      expect(listed).not.toContain("inspace-row-child");
       expect(everything.containedDatabaseItemCount).toBeGreaterThanOrEqual(2);
 
       const leftOut = await pageListWith(["pages-above"]);
       expect(leftOut.items.map((item) => item.id)).toEqual(
         listed.filter(
-          (id) => id !== "space-page" && id !== "space-tracker-page",
+          (id) => id !== "inspace-page" && id !== "inspace-tracker-page",
         ),
       );
     } finally {
