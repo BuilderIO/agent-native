@@ -68,13 +68,14 @@ function Live(props: FontPickerProps) {
   );
 }
 
-// Each label fades in from opacity 0.35 once its face loads, and axe blends that.
 const settled = (canvasElement: HTMLElement) =>
   waitFor(
-    () => {
+    async () => {
       const doc = canvasElement.ownerDocument;
-      expect(doc.querySelector('[data-font-preview="pending"]')).toBeNull();
-      expect(doc.getAnimations()).toHaveLength(0);
+      await expect(
+        doc.querySelector('[data-font-preview="pending"]'),
+      ).toBeNull();
+      await expect(doc.getAnimations()).toHaveLength(0);
     },
     { timeout: 8000 },
   );
