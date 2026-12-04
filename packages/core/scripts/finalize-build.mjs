@@ -13,7 +13,7 @@ import {
 } from "node:fs";
 import { join, relative } from "node:path";
 
-import { markCliDistFresh } from "../bin/launcher.js";
+import { CLI_FRESHNESS_PAIRS } from "../bin/launcher.js";
 
 function pruneSpecArtifacts(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -190,4 +190,8 @@ writeFileSync(
   JSON.stringify(collectFrameworkPackageVersions(".."), null, 2) + "\n",
 );
 
-markCliDistFresh({ existsSync, utimesSync }, (path) => path, new Date());
+const packageRoot = join(import.meta.dirname, "..");
+const builtAt = new Date();
+for (const [, dist] of CLI_FRESHNESS_PAIRS) {
+  utimesSync(join(packageRoot, dist), builtAt, builtAt);
+}

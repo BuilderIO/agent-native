@@ -14,18 +14,6 @@ export const CLI_FRESHNESS_PAIRS = [
 ];
 
 /**
- * @param {{ existsSync: (path: string) => boolean, utimesSync: (path: string, atime: Date, mtime: Date) => void }} fs
- * @param {(relativePath: string) => string} resolve
- * @param {Date} builtAt
- */
-export function markCliDistFresh(fs, resolve, builtAt) {
-  for (const [, dist] of CLI_FRESHNESS_PAIRS) {
-    const path = resolve(dist);
-    if (fs.existsSync(path)) fs.utimesSync(path, builtAt, builtAt);
-  }
-}
-
-/**
  * @param {object} input
  * @param {boolean} input.isSourceCheckout Whether we run from a monorepo checkout.
  * @param {boolean} input.sourceEntryExists Whether the .ts CLI entry exists.
