@@ -1389,6 +1389,8 @@ const messages = {
     titleLabel: "제목",
     combining:
       "ffmpeg.wasm으로 결합 중 — {{progress}}%. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
+    combiningWithoutProgress:
+      "ffmpeg.wasm으로 결합 중입니다. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
     combine: "결합",
   },
   inviteDialog: {

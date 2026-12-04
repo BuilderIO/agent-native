@@ -1318,6 +1318,8 @@ const messages = {
     titleLabel: "标题",
     combining:
       "正在用 ffmpeg.wasm 合并 — {{progress}}%。大型拼接可能需要一分钟。",
+    combiningWithoutProgress:
+      "正在用 ffmpeg.wasm 合并。大型拼接可能需要一分钟。",
     combine: "合并",
   },
   inviteDialog: {

@@ -1444,6 +1444,8 @@ const messages = {
     titleLabel: "Titel",
     combining:
       "Kombinieren mit ffmpeg.wasm — {{progress}} %. Große Zusammenfügungen können eine Minute dauern.",
+    combiningWithoutProgress:
+      "Kombinieren mit ffmpeg.wasm. Große Zusammenfügungen können eine Minute dauern.",
     combine: "Kombinieren",
   },
   inviteDialog: {

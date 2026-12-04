@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 let lastExecArgs: string[] = [];
 let ffmpegExitCode = 0;
+let ffmpegProgressValues = [0.42];
 let readFileCount = 0;
 let deletedFiles: string[] = [];
 let deleteFileFailure: Error | null = null;
@@ -25,7 +26,9 @@ class FakeFfmpeg {
   async exec(args: string[]): Promise<number> {
     lastExecArgs = args;
     this.handlers.get("log")?.({ message: "frame=12 fps=30" });
-    this.handlers.get("progress")?.({ progress: 0.42 });
+    for (const progress of ffmpegProgressValues) {
+      this.handlers.get("progress")?.({ progress });
+    }
     return ffmpegExitCode;
   }
 
@@ -59,6 +62,7 @@ const originalWindow = (globalThis as { window?: unknown }).window;
 afterEach(() => {
   lastExecArgs = [];
   ffmpegExitCode = 0;
+  ffmpegProgressValues = [0.42];
   readFileCount = 0;
   deletedFiles = [];
   deleteFileFailure = null;
@@ -156,6 +160,35 @@ describe("exportConcat", () => {
     expect(lastExecArgs).not.toContain("-r");
   });
 
+  it("reports invalid progress ratios as unavailable", async () => {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {},
+    });
+    ffmpegProgressValues = [
+      -0.42,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      1.7,
+      0.6,
+    ];
+    const updates: ExportProgress[] = [];
+
+    await exportConcat(
+      [
+        { url: "/one.webm", width: 1280, height: 720 },
+        { url: "/two.webm", width: 1280, height: 720 },
+      ],
+      (progress) => updates.push(progress),
+    );
+
+    expect(
+      updates
+        .filter((progress) => progress.stage === "encoding")
+        .map((progress) => progress.progress),
+    ).toEqual([null, null, null, null, 0.6]);
+  });
+
   it("uses supplied dimensions for fragmented MP4 sources", async () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
@@ -204,8 +237,16 @@ describe("exportMp4 progress", () => {
     );
 
     expect(updates.some((progress) => progress.message)).toBe(true);
-    expect(updates.every((progress) => progress.progress >= 0)).toBe(true);
-    expect(updates.every((progress) => progress.progress <= 1)).toBe(true);
+    expect(
+      updates.every(
+        (progress) => progress.progress !== null && progress.progress >= 0,
+      ),
+    ).toBe(true);
+    expect(
+      updates.every(
+        (progress) => progress.progress !== null && progress.progress <= 1,
+      ),
+    ).toBe(true);
     expect(updates.find((progress) => progress.message)?.progress).toBe(0);
   });
 

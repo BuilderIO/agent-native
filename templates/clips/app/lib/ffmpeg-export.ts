@@ -6,7 +6,7 @@ import {
 } from "./timestamp-mapping";
 
 export interface ExportProgress {
-  progress: number;
+  progress: number | null;
   stage: "loading-ffmpeg" | "preparing" | "encoding" | "finalizing";
   message?: string;
 }
@@ -424,7 +424,11 @@ export async function exportConcat(
   }
 
   const handleProgress = ({ progress }: { progress: number }) => {
-    onProgress?.({ progress, stage: "encoding" });
+    const validProgress =
+      Number.isFinite(progress) && progress >= 0 && progress <= 1
+        ? progress
+        : null;
+    onProgress?.({ progress: validProgress, stage: "encoding" });
   };
   ffmpeg.on("progress", handleProgress);
 
