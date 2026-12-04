@@ -618,6 +618,10 @@ const messages = {
       "这会将其从转录中移除，并重新生成摘要、待办事项和片段描述，即使描述是你自己写的也一样。自动生成的标题也会重新生成；你选择的标题会保留。章节也会被删除。",
     couldNotRemoveEarlierAudio: "无法移除开始前的音频",
     generateNotesFailed: "无法生成摘要。再试一次。",
+    notesSetupTitle: "连接 Builder.io 以生成摘要",
+    notesSetupDescription:
+      "Clips 使用 Builder.io 根据你的转录内容撰写摘要和待办事项，其中包含免费额度。",
+    notesBuilderFailed: "Builder.io 已连接，但没有返回摘要。请重试。",
     attendee_one: "{{count}} 与会者",
     attendee_other: "{{count}} 与会者",
     joinCall: "加入通话",

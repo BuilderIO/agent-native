@@ -3,6 +3,10 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "Somente administradores podem convidar outras pessoas. Peça ajuda ao seu administrador para convidá-las ou peça que ele também torne você administrador.",
+  "settingsOrg.onlyAdminsCanInvite":
+    "Somente administradores podem convidar membros",
+  "settingsOrg.invitationPolicyInvalid":
+    "A configuração de convites salva é inválida, então só administradores podem convidar. Escolha uma opção para repará-la.",
   "settingsApiKeys.approvedOrigins": "Origens aprovadas",
   "settingsApiKeys.originsHint":
     "Uma origem HTTPS exata por linha. Vazio bloqueia o encaminhamento. HTTP local é permitido.",
@@ -68,6 +72,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Tempo esgotado",
   "agent.failureReason.response": "Sem resultado útil",
   "agent.closed": "encerrou",
+  "approvals.noApprovals": "Sem aprovações",
+  "approvals.noApprovalsDescription":
+    "Executar ações sem perguntar, no chat deste app e para agentes que você conecta de fora. Ações bloqueadas continuam perguntando, e agentes externos continuam passando pela página de revisão quando uma ação exige.",
+  "approvals.actionsTitle": "Ações que podem perguntar",
+  "approvals.actionsDescription":
+    "Escolha quais ações perguntam antes de rodar no chat deste app. Agentes que você conecta de fora, como o Claude Code, continuam perguntando, a menos que “Sem aprovações” esteja ativado.",
+  "approvals.ask": "Perguntar",
+  "approvals.dontAsk": "Não perguntar",
+  "approvals.someCalls": "Pergunta em algumas chamadas",
+  "approvals.locked": "Bloqueada",
+  "approvals.lockedReason":
+    "O app não deixa você desativar isso. Ele pergunta sempre que esta ação precisa de aprovação.",
+  "approvals.coveredByNoApprovals":
+    "Não pergunta enquanto “Sem aprovações” estiver ativado.",
+  "approvals.saveError": "Não foi possível salvar esta escolha. Tente de novo.",
+  "approvals.loadError": "Não foi possível carregar as ações.",
+  "approvals.retry": "Tentar de novo",
+  "approvals.empty": "Nenhuma ação deste app pede aprovação.",
+  "approvals.askLabel": "Perguntar antes de executar {{action}}",
   "approval.alwaysAllow": "Sempre permitir",
   "approval.alwaysAllowHint": "Aprovar e sempre permitir este comando exato",
   "approval.alwaysAllowAction": "Sempre permitir esta ação",
@@ -1323,6 +1346,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "Agentes Conectados",
   "mentions.sections.files": "Arquivos",
   "mentions.sections.other": "Outro",
+  "mentions.keyHintClose": "esc fechar",
+  "mentions.keyHintMove": "↑↓ mover",
+  "mentions.keyHintPick": "↵ marcar",
   "mentions.skills": "Habilidades",
   "mentions.typeToSearch": "Digite para pesquisar...",
   "pastedText.characters": "{{formattedCount}} caracteres",
@@ -3011,6 +3037,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Abrir menu de configurações",
   "settingsShell.page.apiKeys": "Chaves de API",
   "settingsShell.page.appGeneral": "Geral",
+  "settingsShell.page.approvals": "Aprovações",
   "settingsShell.page.apps": "Aplicativos",
   "settingsShell.page.audit": "Log de auditoria",
   "settingsShell.page.auth": "Autenticação",
@@ -4343,7 +4370,6 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt copiado — cole no Claude, ChatGPT, Codex ou no seu agente",
   "connectAgent.pillAriaLabel":
     "Copiar prompt para conectar este app ao seu agente",
-  "approvalsTab.noApprovals": "Sem aprovações",
   "approvalsTab.askBeforeRowChanges":
     "Perguntar antes que agentes alterem linhas",
   "approvalsTab.askBeforeRowChangesDescription":

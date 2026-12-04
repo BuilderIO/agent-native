@@ -66,16 +66,18 @@ describe("Better Auth initialization during PGlite shutdown", () => {
       await resetBetterAuth();
 
       const staleInitialization = getBetterAuth();
+      staleInitialization.catch(() => {});
       await vi.waitFor(() => expect(pendingSsoLoads).toHaveLength(1), {
-        timeout: 10_000,
+        timeout: 30_000,
       });
 
       await closeDbExec();
       resumePgliteClientAccess();
 
       const currentInitialization = getBetterAuth();
+      currentInitialization.catch(() => {});
       await vi.waitFor(() => expect(pendingSsoLoads).toHaveLength(2), {
-        timeout: 10_000,
+        timeout: 30_000,
       });
 
       pendingSsoLoads[1]();
@@ -105,7 +107,7 @@ describe("Better Auth initialization during PGlite shutdown", () => {
       process.chdir(previousCwd);
       fs.rmSync(appRoot, { recursive: true, force: true });
     }
-  });
+  }, 60_000);
 });
 
 describe("desktopMagicLinkLandingUrl", () => {

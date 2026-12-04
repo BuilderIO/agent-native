@@ -66,6 +66,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  mcpTool: "search",
   run: async (args): Promise<SetBuilderEntryStatusResponse> => {
     const database = await resolveDatabaseForSourceMutation({
       databaseId: args.databaseId,

@@ -160,6 +160,7 @@ export default defineAction({
         "The image's alt text when this request started, exactly as given (an empty string for none). When set, the alt text is written only if it is still that, so alt text the user typed in the meantime is kept.",
       ),
   }),
+  mcpTool: "search",
   run: async (
     { documentId, imageUrl, altText, imageOccurrence, expectedAltText },
     ctx,

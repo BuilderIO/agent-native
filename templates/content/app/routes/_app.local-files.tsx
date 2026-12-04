@@ -49,12 +49,7 @@ import {
   syncLocalControlResources,
   type LocalControlResourceFiles,
 } from "@/lib/local-control-resources";
-import {
-  connectTemporaryLocalFolder,
-  rememberLiveLocalFolderSource,
-  requestLiveLocalFolderActivation,
-  syncLiveLocalFolder,
-} from "@/lib/local-folder-live-sync";
+import { rememberLiveLocalFolderSource } from "@/lib/local-folder-live-sync";
 import {
   hasInterruptedNativeFolderPickerAttempt,
   isUserCancelledFolderPickerError,
@@ -71,6 +66,7 @@ import {
   refreshFilesAfterLocalFolderDisconnect,
 } from "@/lib/local-folder-sync-refresh";
 import { cn } from "@/lib/utils";
+import { WORKING_COPY_ROUTE, openWorkingCopyPage } from "@/lib/working-copies";
 
 type PermissionState = "granted" | "denied" | "prompt";
 type LocalWritable = {
@@ -730,7 +726,6 @@ export default function LocalFilesRoute() {
   const [restoringDirectory, setRestoringDirectory] = useState(false);
   const supported = useMemo(supportsLocalFolderSync, []);
   const manifestBootstrapRef = useRef<string | null>(null);
-  const workingCopyBootstrapRef = useRef<string | null>(null);
   const documentSourceDirectories = useMemo(
     () =>
       directories.length === 0
@@ -818,56 +813,9 @@ export default function LocalFilesRoute() {
 
   useEffect(() => {
     if (!workingCopyId) return;
-    if (workingCopyBootstrapRef.current === workingCopyId) return;
-    workingCopyBootstrapRef.current = workingCopyId;
-    const desktopFiles = getDesktopContentFiles();
-    if (!desktopFiles) return;
-    setBusy("choose");
-    void desktopFiles
-      .getFolder({ folderId: workingCopyId })
-      .then(async (folderResult) => {
-        if (!folderResult.ok || folderResult.folder.kind !== "temporary") {
-          throw new Error(
-            folderResult.ok
-              ? t("localFiles.chooseAnotherFolder")
-              : folderResult.error,
-          );
-        }
-        const sourceId = await connectTemporaryLocalFolder(folderResult.folder);
-        if (!sourceId) throw new Error(t("localFiles.chooseAnotherFolder"));
-        const outcome = await syncLiveLocalFolder(workingCopyId);
-        if (!outcome.synced) {
-          throw new Error(t("localFiles.chooseAnotherFolder"));
-        }
-        const result = outcome.result as ImportContentSourceResult;
-        const firstDocument = [
-          ...result.created,
-          ...result.updated,
-          ...result.unchanged,
-        ][0];
-        if (!firstDocument)
-          throw new Error(t("localFiles.chooseAnotherFolder"));
-        requestLiveLocalFolderActivation(workingCopyId);
-        await Promise.all([
-          queryClient.invalidateQueries({
-            queryKey: ["action", "list-documents"],
-          }),
-          queryClient.invalidateQueries({
-            queryKey: ["action", "get-content-database"],
-          }),
-        ]);
-        void navigate(`/page/${firstDocument.id}`, { replace: true });
-      })
-      .catch((err) => {
-        workingCopyBootstrapRef.current = null;
-        setStatus({
-          kind: "error",
-          title: t("localFiles.pullFailed"),
-          detail: err instanceof Error ? err.message : t("localFiles.tryAgain"),
-        });
-      })
-      .finally(() => setBusy(null));
-  }, [navigate, queryClient, t, workingCopyId]);
+    openWorkingCopyPage(workingCopyId, null);
+    void navigate(WORKING_COPY_ROUTE, { replace: true });
+  }, [navigate, workingCopyId]);
 
   useEffect(() => {
     if (!supported) return;
@@ -882,13 +830,15 @@ export default function LocalFilesRoute() {
           result.folders && result.folders.length > 0
             ? result.folders
             : [result.folder]
-        ).reduce<SelectedDirectory[]>(
-          (items, folder) => [
-            ...items,
-            desktopDirectoryFromFolder(folder, items),
-          ],
-          [],
-        );
+        )
+          .filter((folder) => folder.kind !== "temporary")
+          .reduce<SelectedDirectory[]>(
+            (items, folder) => [
+              ...items,
+              desktopDirectoryFromFolder(folder, items),
+            ],
+            [],
+          );
         setDirectories(restoredDirectories);
         setStatus({
           kind: "success",

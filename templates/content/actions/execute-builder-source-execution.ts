@@ -2,6 +2,7 @@ import {
   defineAction,
   fail,
   isActionContractError,
+  isOutsideAgentCall,
 } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import {
@@ -788,18 +789,17 @@ function livePreflightBlockMessage(args: {
       }));
   const written = builderCmsWrittenSourceFields(args.request);
   const baselineBlocksHash = args.bodyChange?.currentHash ?? null;
-  if (
-    liveTimestampsDiffer({
-      liveLastUpdated: args.liveState.lastUpdated,
-      baselineLastUpdated: args.baselineLastUpdated,
-    })
-  ) {
+  const liveValues = args.liveState.values;
+  const timestampsDiffer = liveTimestampsDiffer({
+    liveLastUpdated: args.liveState.lastUpdated,
+    baselineLastUpdated: args.baselineLastUpdated,
+  });
+  if (timestampsDiffer) {
     // A save sends only the fields it changes, so an edit elsewhere in the
     // entry is no conflict. Publication changes still need a fresh review.
     const fieldLevel =
       isBuilderCmsUnpublishedSaveEffect(args.effect) ||
       args.effect === "update_in_place";
-    const liveValues = args.liveState.values;
     // The body check below skips a missing hash, which is only safe while
     // the timestamps still vouch for the body.
     const bodyUnverifiable =
@@ -962,6 +962,16 @@ export function builderCmsReconciledSourceRowPatch(args: {
     args.writeResult,
     args.now,
   );
+  const reviewedLastUpdated = args.plan.payload.target.reviewedLastUpdated;
+  const checkedLastUpdated = args.plan.payload.livePreflight?.lastUpdated;
+  const savedOverBuilderChange =
+    Boolean(reviewedLastUpdated) &&
+    checkedLastUpdated !== undefined &&
+    checkedLastUpdated !== null &&
+    liveTimestampsDiffer({
+      liveLastUpdated: checkedLastUpdated,
+      baselineLastUpdated: reviewedLastUpdated,
+    });
 
   return {
     sourceRowId: entryId,
@@ -977,7 +987,7 @@ export function builderCmsReconciledSourceRowPatch(args: {
     syncState: "idle",
     freshness: "fresh",
     lastSyncedAt: args.now,
-    lastSourceUpdatedAt: sourceUpdatedAt,
+    ...(savedOverBuilderChange ? {} : { lastSourceUpdatedAt: sourceUpdatedAt }),
     updatedAt: args.now,
   };
 }
@@ -2384,7 +2394,12 @@ export async function executeBuilderSourceExecutionWithDeps(
         changeSet,
       )?.sourceValues;
       const automaticStop = options.automatic
-        ? builderArticleAutosaveLiveStop({ liveState, baselineValues })
+        ? builderArticleAutosaveLiveStop({
+            liveState,
+            baselineValues,
+            baselineLastUpdated,
+            now,
+          })
         : null;
       if (automaticStop) {
         await releaseClaim({
@@ -2619,6 +2634,8 @@ export default defineAction({
       .optional()
       .describe("Required explicit confirmation for unpublish transitions"),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (
     args: ExecuteBuilderSourceExecutionRequest,
     context,

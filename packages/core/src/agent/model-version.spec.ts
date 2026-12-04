@@ -6,6 +6,7 @@ import {
   BUILDER_MODEL_CONFIG,
 } from "./model-config.js";
 import {
+  getBuilderModelOptionLabel,
   getModelOptionLabel,
   normalizeModelForEngine,
   upgradeBuilderModelAlias,
@@ -203,7 +204,7 @@ describe("normalizeModelForEngine", () => {
       "gemini-4-hydrogen",
     );
     expect(normalizeModelForEngine(builderEngine, "totally-removed")).toBe(
-      BUILDER_MODEL_CONFIG.defaultModel,
+      "totally-removed",
     );
   });
 
@@ -258,31 +259,28 @@ describe("getModelOptionLabel", () => {
     ).toBe("GPT-5.6 Luna → Claude Sonnet 5.5 · Anthropic");
   });
 
-  it("makes an unsupported saved model's Builder fallback explicit", () => {
-    expect(
-      getModelOptionLabel(
-        "claude-fable-5",
-        {
-          name: "builder",
-          label: "Builder.io Gateway",
-          ...BUILDER_MODEL_CONFIG,
-        },
-        "Builder fallback",
-      ),
-    ).toBe("Claude Fable 5 → GPT-6 Luna · Builder fallback");
-  });
-
-  it("does not invent untranslated fallback copy when no label is provided", () => {
+  it("labels a saved Builder model it doesn't list as itself, since Builder runs it as-is", () => {
     expect(
       getModelOptionLabel("claude-fable-5", {
         name: "builder",
         label: "Builder.io Gateway",
         ...BUILDER_MODEL_CONFIG,
       }),
-    ).toBe("Claude Fable 5 → GPT-6 Luna");
+    ).toBe("Claude Fable 5");
+    expect(getBuilderModelOptionLabel("gpt-6-3-sol")).toBe("GPT-6.3 Sol");
   });
 
-  it("does not show a Builder fallback for an Anthropic-supported model", () => {
+  it("labels a retired Builder model as old → new, without an engine suffix", () => {
+    expect(
+      getModelOptionLabel("claude-haiku-4-5-20251001", {
+        name: "builder",
+        label: "Builder.io Gateway",
+        ...BUILDER_MODEL_CONFIG,
+      }),
+    ).toBe("Claude Haiku 4.5 → Claude Haiku 5.5");
+  });
+
+  it("labels a model Anthropic supports as itself", () => {
     expect(
       getModelOptionLabel("claude-fable-5", {
         name: "anthropic",

@@ -17,6 +17,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: "search",
   run: async ({ id, trashRootOnly }) => {
     // Through the space too, like get-document: a space member can open the
     // space's Pages without a share of their own.

@@ -6,6 +6,7 @@ import {
   PAGE_LINKS_MAX_PER_PAGE,
   pageIdFromHref,
   pageLinkReferencesInBody,
+  wikiPageLinkTarget,
 } from "./page-links-in-body";
 
 const NOTION_KEY = "0123456789abcdef0123456789abcdef";
@@ -62,6 +63,23 @@ describe("pageLinkReferencesInBody", () => {
 
     expect(targets(body).sort()).toEqual(
       ["child", NOTION_TARGET, "plan", "published"].sort(),
+    );
+  });
+
+  it("WL-6: reads greyed links as the page name they wait for", () => {
+    const body = [
+      "See [Plan B](/wiki/Plan%20B), [its goals](/wiki/plan%20%20b#Goals)",
+      "and [a path](/wiki/Notes%2FDaily%20Log), next to [a page](/page/abc).",
+      "",
+      "Not [a dot path](/wiki/.%2Fx), nor [Wikipedia](https://en.wikipedia.org/wiki/Plan).",
+    ].join("\n");
+
+    expect(targets(body).sort()).toEqual(
+      [
+        "abc",
+        wikiPageLinkTarget("daily log"),
+        wikiPageLinkTarget("plan b"),
+      ].sort(),
     );
   });
 
@@ -162,6 +180,7 @@ describe("mayHoldPageLinks", () => {
       "[a](https://www.notion.so/a)",
       "[a](https://team.notion.site/a)",
       "[a](https://WWW.NOTION.SO/a)",
+      "[a](/wiki/a)",
     ]) {
       expect(mayHoldPageLinks(body)).toBe(true);
     }

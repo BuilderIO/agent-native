@@ -149,6 +149,7 @@ export default defineAction({
   }),
   mcpApp: { compactCatalog: true },
   http: { method: "GET" },
+  mcpScript: "read",
   run: async (args, ctx) => {
     const access = await resolveAccess("recording", args.recordingId);
     if (!access) {

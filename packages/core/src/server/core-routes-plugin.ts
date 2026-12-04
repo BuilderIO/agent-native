@@ -101,14 +101,11 @@ import {
 import { ssrfSafeFetch } from "../extensions/url-safety.js";
 import {
   BUILDER_CREDIT_USAGE_REPORTING_FLAG,
-  CONNECT_TO_YOUR_AGENT_FLAG,
   registerFeatureFlags,
 } from "../feature-flags/registry.js";
 import { uploadFile } from "../file-upload/index.js";
 import { ensureS3FileUploadProvider } from "../file-upload/s3.js";
 import { getFileUploadStatusForRequest } from "../file-upload/status.js";
-import { CONNECT_TO_YOUR_AGENT_LAB } from "../labs/core-labs.js";
-import { registerLabs } from "../labs/registry.js";
 import { mcpSettingsMessagesForLocale } from "../localization/mcp-settings-messages.js";
 import { resolveLocaleFromRequest } from "../localization/server.js";
 import { handleMcpConnect } from "../mcp/connect-route.js";
@@ -181,6 +178,7 @@ import {
   shouldAllowMcpEmbedCredentials,
 } from "../shared/mcp-embed-headers.js";
 import { getRuntimeConfigReport } from "../shared/runtime-config.js";
+import { startStagedUploadSweep } from "../staged-upload/sweep.js";
 import { captureException } from "../tracking/error-capture.js";
 import { track } from "../tracking/index.js";
 import { registerBuiltinProviders } from "../tracking/providers.js";
@@ -3417,11 +3415,7 @@ export function createCoreRoutesPlugin(
     options.googleOAuthManagedConnection ?? "unknown";
   return async (nitroApp: any) => {
     markDefaultPluginProvided(nitroApp, "core-routes");
-    registerFeatureFlags([
-      BUILDER_CREDIT_USAGE_REPORTING_FLAG,
-      CONNECT_TO_YOUR_AGENT_FLAG,
-    ]);
-    registerLabs([CONNECT_TO_YOUR_AGENT_LAB]);
+    registerFeatureFlags([BUILDER_CREDIT_USAGE_REPORTING_FLAG]);
     // No-op when called from inside the bootstrap (auto-mount path).
     // Otherwise wait so other default plugins finish mounting first.
     let resolveInit: () => void = () => {};
@@ -6723,6 +6717,16 @@ export function createCoreRoutesPlugin(
           };
         }),
       );
+
+      getH3App(nitroApp).use(
+        `${P}/staged-uploads`,
+        lazyRouteHandler(async () => {
+          const { createStagedUploadHandler } =
+            await import("../staged-upload/route.js");
+          return createStagedUploadHandler();
+        }),
+      );
+      nitroApp.hooks?.hook?.("close", startStagedUploadSweep());
 
       // ─── Voice transcription (Whisper) ───────────────────────────────
       // POST /_agent-native/transcribe-voice — multipart audio → text

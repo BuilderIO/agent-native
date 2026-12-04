@@ -15,10 +15,15 @@ import {
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared";
 import { CommandMenu } from "@agent-native/toolkit/app/shared";
-import { IconHierarchy2, IconSun, IconMoon } from "@tabler/icons-react";
+import {
+  IconDownload,
+  IconHierarchy2,
+  IconSun,
+  IconMoon,
+} from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "next-themes";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Links,
   Meta,
@@ -42,6 +47,7 @@ import {
 import { BuilderWorkspaceNotice } from "./builder-workspace-notice";
 import { dispatchExtensions } from "./dispatch-extensions";
 import { i18nCatalog } from "./i18n";
+import { isStandalonePublicPath } from "./public-paths";
 
 import stylesheet from "./global.css?url";
 
@@ -61,7 +67,7 @@ const LOCALE_INIT_SCRIPT = getLocaleInitScript();
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-app-theme="dispatch" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta
@@ -194,6 +200,26 @@ function PrivateAppShell() {
   const navigate = useNavigate();
   const location = useLocation();
   const commandMenuOpenRef = useRef(false);
+  const [isDesktopApp, setIsDesktopApp] = useState(true);
+  useEffect(() => {
+    setIsDesktopApp(/Electron/i.test(navigator.userAgent));
+  }, []);
+  const extensions = useMemo(
+    () => ({
+      ...dispatchExtensions,
+      utilityLinks: isDesktopApp
+        ? []
+        : [
+            {
+              id: "desktop-app",
+              label: t("desktopDownload.menuLabel"),
+              href: appPath("/download"),
+              icon: <IconDownload />,
+            },
+          ],
+    }),
+    [isDesktopApp, t],
+  );
   const openCommandMenu = useCallback(() => {
     if (!commandMenuOpenRef.current) {
       trackEvent("dispatch_command_menu_opened", {
@@ -249,7 +275,7 @@ function PrivateAppShell() {
         </CommandMenu.Group>
       </CommandMenu>
       <AppLayout
-        extensions={dispatchExtensions}
+        extensions={extensions}
         notice={<BuilderWorkspaceNotice />}
         agentPageHref="/settings/agent"
       >
@@ -260,7 +286,9 @@ function PrivateAppShell() {
 }
 
 export default function Root() {
+  const location = useLocation();
   const [queryClient] = useState(() => createAgentNativeQueryClient());
+  const isPublicPath = isStandalonePublicPath(location.pathname);
   return (
     <AppToolkitProvider>
       <AppProviders
@@ -268,6 +296,7 @@ export default function Root() {
         builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
         queryClient={queryClient}
         skeletonLayout="launchpad"
+        isPublicPath={isPublicPath}
         toaster={
           <Toaster
             richColors
@@ -279,7 +308,7 @@ export default function Root() {
         }
         i18n={{ catalog: i18nCatalog }}
       >
-        <PrivateAppContent />
+        {isPublicPath ? <Outlet /> : <PrivateAppContent />}
       </AppProviders>
     </AppToolkitProvider>
   );

@@ -162,6 +162,18 @@ describe("measuredPositionValue", () => {
 });
 
 describe("authoredPositionPatch", () => {
+  it("leaves the other axis alone when selected layers disagree on it", () => {
+    const selection = element({
+      computedStyles: { position: "absolute", left: "Mixed", top: "Mixed" },
+      boundingRect: { x: 40, y: 40, width: 460, height: 340 },
+    });
+
+    expect(authoredPositionPatch(selection, "x", 100)).toEqual({
+      left: "100px",
+    });
+    expect(authoredPositionPatch(selection, "y", 90)).toEqual({ top: "90px" });
+  });
+
   it("converts Frame-relative X/Y back to a Group's local CSS offset", () => {
     const selected = element({
       boundingRect: { x: 100, y: 100, width: 80, height: 80 },

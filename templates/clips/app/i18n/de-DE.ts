@@ -693,6 +693,11 @@ const messages = {
     couldNotRemoveEarlierAudio: "Früherer Ton konnte nicht entfernt werden",
     generateNotesFailed:
       "Zusammenfassung konnte nicht generiert werden. Versuchen Sie es erneut.",
+    notesSetupTitle: "Verbinde Builder.io, um die Zusammenfassung zu erstellen",
+    notesSetupDescription:
+      "Clips erstellt die Zusammenfassung und die Aufgaben aus deinem Transkript mit Builder.io. Kostenlose Credits sind enthalten.",
+    notesBuilderFailed:
+      "Builder.io ist verbunden, hat aber keine Zusammenfassung zurückgegeben. Versuche es erneut.",
     attendee_one: "{{count}}-Teilnehmer",
     attendee_other: "{{count}}-Teilnehmer",
     joinCall: "Nehmen Sie am Anruf teil",

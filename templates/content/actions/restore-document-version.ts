@@ -26,6 +26,7 @@ export default defineAction({
       .describe("Current document updatedAt observed before choosing restore"),
   }),
   changeResource: (input) => documentChangeResource(input.documentId),
+  mcpTool: "search",
   run: async (args, ctx) => {
     if (!args.documentId)
       fail("--documentId is required", {

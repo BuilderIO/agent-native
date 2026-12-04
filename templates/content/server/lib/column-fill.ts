@@ -16,7 +16,18 @@ import {
   currentAccess,
   ForbiddenError,
 } from "@agent-native/core/sharing";
-import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gt,
+  inArray,
+  isNotNull,
+  isNull,
+  or,
+  sql,
+} from "drizzle-orm";
 
 import { readPropertyGenerations } from "../../actions/_property-generations.js";
 import { getDatabaseById, nanoid } from "../../actions/_property-utils.js";
@@ -31,6 +42,10 @@ import {
   type ColumnFillCellStatus,
   type ColumnFillStatus,
 } from "../../shared/column-fill.js";
+import type {
+  ContentRuleFilledValue,
+  ContentRuleSkipReason,
+} from "../../shared/content-rules.js";
 import {
   isEmptyPropertyValue,
   normalizePropertyValue,
@@ -42,6 +57,10 @@ import {
 } from "../../shared/properties.js";
 import { COLUMN_FILL_SCOPE_TYPE } from "../../shared/quiet-agent-runs.js";
 import { getDb, schema } from "../db/index.js";
+import {
+  ContentRuleRunSuperseded,
+  runAsContentRuleWrite,
+} from "./content-rule-outbox.js";
 import { firstRow } from "./first-row.js";
 
 export const FILL_COLUMN_CELL_ACTION = "fill-column-cell";
@@ -51,6 +70,12 @@ const FILL_AGENT_ACTIONS = ["get-document", FILL_COLUMN_CELL_ACTION];
 const UNSTARTED_CELL_TIMEOUT_MS = 2 * 60 * 1000;
 
 const SWEEP_FILL_LIMIT = 20;
+
+const NOTHING_TO_FILL = "Nothing to fill from the page";
+
+const RULE_FILL_LIST_WINDOW_MS = 24 * 60 * 60_000;
+
+const RULE_FILL_LIST_LIMIT = 200;
 
 type FillRow = typeof schema.contentColumnFills.$inferSelect;
 type CellRow = typeof schema.contentColumnFillCells.$inferSelect;
@@ -520,7 +545,15 @@ export async function advanceColumnFill(
   budget?: SweepBudget,
 ): Promise<void> {
   const fill = await loadFill(fillId);
-  if (!fill || !isColumnFillActive(fill.status as ColumnFillStatus)) return;
+  if (!fill) return;
+  if (isColumnFillActive(fill.status as ColumnFillStatus)) {
+    await advanceActiveFill(fill, budget);
+  }
+  if (fill.ruleRunId) await syncRuleRun(fill);
+}
+
+async function advanceActiveFill(fill: FillRow, budget?: SweepBudget) {
+  const fillId = fill.id;
   await runWithRequestContext(
     {
       userEmail: fill.ownerEmail,
@@ -561,6 +594,7 @@ function toColumnFill(fill: FillRow, cells: CellRow[]): ColumnFill {
     propertyId: fill.propertyId,
     instruction: fill.instruction,
     rewrite: fill.rewrite,
+    ruleId: fill.ruleId,
     status: fill.status as ColumnFillStatus,
     total: fill.total,
     settled: cells.filter((cell) =>
@@ -611,6 +645,7 @@ export async function startColumnFill(args: {
           eq(schema.contentColumnFills.databaseId, database.id),
           eq(schema.contentColumnFills.propertyId, definition.id),
           inArray(schema.contentColumnFills.status, ["running", "stopping"]),
+          isNull(schema.contentColumnFills.ruleRunId),
         ),
       ),
   );
@@ -768,6 +803,20 @@ export async function retryColumnFillCell(args: {
       ),
   );
   if (!cell) throw fillNotFound();
+  if (cell.status === "failed" && fill.ruleRunId) {
+    const run = firstRow(
+      await getDb()
+        .select({ id: schema.contentRuleRuns.id })
+        .from(schema.contentRuleRuns)
+        .where(eq(schema.contentRuleRuns.id, fill.ruleRunId)),
+    );
+    if (!run) {
+      throw new ActionContractError(
+        "The rule that started this fill was deleted, so it can't fill this cell again.",
+        { errorCode: "CONTENT_RULE_NOT_FOUND", statusCode: 409 },
+      );
+    }
+  }
   if (cell.status === "failed") {
     const generations = await readPropertyGenerations(
       getDb(),
@@ -895,9 +944,7 @@ export async function fillColumnCell(
       cell,
       {
         status: "failed",
-        error: reason
-          ? `Nothing to fill from the page: ${reason}`
-          : "Nothing to fill from the page.",
+        error: reason ? `${NOTHING_TO_FILL}: ${reason}` : `${NOTHING_TO_FILL}.`,
       },
       "running",
     );
@@ -929,7 +976,7 @@ export async function fillColumnCell(
     await advanceColumnFill(fill.id);
     return { status: "failed", message };
   }
-  try {
+  const save = async () =>
     await setDocumentProperty.run(
       {
         documentId: cell.documentId,
@@ -942,7 +989,27 @@ export async function fillColumnCell(
       },
       ctx,
     );
+  try {
+    await (fill.ruleRunId && !followUp
+      ? runAsContentRuleWrite({ kind: "fill", runId: fill.ruleRunId }, save)
+      : save());
   } catch (error) {
+    if (error instanceof ContentRuleRunSuperseded) {
+      await setCell(
+        cell,
+        {
+          status: "failed",
+          error: "The rule that started this fill was deleted.",
+        },
+        "running",
+      );
+      await advanceColumnFill(fill.id);
+      return {
+        status: "failed",
+        message:
+          "The rule that started this fill was deleted, so nothing was saved.",
+      };
+    }
     if (
       error instanceof ActionContractError &&
       error.errorCode === "PROPERTY_GENERATION_CONFLICT"
@@ -972,9 +1039,13 @@ export async function listColumnFills(
   if (!database) return [];
   await assertAccess("document", database.documentId, "viewer");
   const ownerEmail = currentUserEmail();
-  const owned = and(
+  const ownedInCollection = and(
     eq(schema.contentColumnFills.databaseId, database.id),
     sql`LOWER(${schema.contentColumnFills.ownerEmail}) = LOWER(${ownerEmail})`,
+  );
+  const owned = and(
+    ownedInCollection,
+    isNull(schema.contentColumnFills.ruleRunId),
   );
   const active = await getDb()
     .select()
@@ -995,11 +1066,212 @@ export async function listColumnFills(
   for (const fill of [...active, ...recent]) {
     if (!latest.has(fill.propertyId)) latest.set(fill.propertyId, fill);
   }
-  const result: ColumnFill[] = [];
-  for (const fill of latest.values()) {
-    result.push(await readColumnFill(fill.id));
+  const ruleFills = await getDb()
+    .select()
+    .from(schema.contentColumnFills)
+    .where(
+      and(
+        ownedInCollection,
+        isNotNull(schema.contentColumnFills.ruleRunId),
+        or(
+          inArray(schema.contentColumnFills.status, ["running", "stopping"]),
+          gt(
+            schema.contentColumnFills.updatedAt,
+            new Date(Date.now() - RULE_FILL_LIST_WINDOW_MS).toISOString(),
+          ),
+        ),
+      ),
+    )
+    .orderBy(desc(schema.contentColumnFills.createdAt))
+    .limit(RULE_FILL_LIST_LIMIT);
+  const fills = [...latest.values(), ...ruleFills];
+  const cells = fills.length
+    ? await getDb()
+        .select()
+        .from(schema.contentColumnFillCells)
+        .where(
+          inArray(
+            schema.contentColumnFillCells.fillId,
+            fills.map((fill) => fill.id),
+          ),
+        )
+        .orderBy(asc(schema.contentColumnFillCells.position))
+    : [];
+  return fills.map((fill) =>
+    toColumnFill(
+      fill,
+      cells.filter((cell) => cell.fillId === fill.id),
+    ),
+  );
+}
+
+export async function insertRuleColumnFill(
+  tx: ReturnType<typeof getDb>,
+  args: {
+    ruleId: string;
+    runId: string;
+    ownerEmail: string;
+    orgId: string | null;
+    databaseId: string;
+    databaseDocumentId: string;
+    propertyId: string;
+    instruction: string;
+    documentId: string;
+  },
+): Promise<string> {
+  const generations = await readPropertyGenerations(tx, [args.documentId], {
+    propertyIds: [args.propertyId],
+  });
+  const fillId = nanoid(16);
+  const stamp = nowIso();
+  await tx.insert(schema.contentColumnFills).values({
+    id: fillId,
+    ownerEmail: args.ownerEmail,
+    orgId: args.orgId,
+    databaseId: args.databaseId,
+    databaseDocumentId: args.databaseDocumentId,
+    propertyId: args.propertyId,
+    instruction: args.instruction,
+    rewrite: false,
+    status: "running",
+    total: 1,
+    ruleId: args.ruleId,
+    ruleRunId: args.runId,
+    createdAt: stamp,
+    updatedAt: stamp,
+  });
+  await tx.insert(schema.contentColumnFillCells).values({
+    fillId,
+    documentId: args.documentId,
+    position: 0,
+    status: "waiting",
+    baseGeneration: generations.of(args.documentId, args.propertyId),
+    updatedAt: stamp,
+  });
+  return fillId;
+}
+
+export async function ruleFillIdForRun(runId: string): Promise<string | null> {
+  const fill = firstRow(
+    await getDb()
+      .select({ id: schema.contentColumnFills.id })
+      .from(schema.contentColumnFills)
+      .where(eq(schema.contentColumnFills.ruleRunId, runId)),
+  );
+  return fill?.id ?? null;
+}
+
+function filledValue(
+  valueJson: string | undefined,
+): ContentRuleFilledValue | null {
+  const value = valueJson === undefined ? null : parsePropertyValue(valueJson);
+  if (typeof value === "string" || typeof value === "number") return value;
+  if (
+    Array.isArray(value) &&
+    value.every((entry) => typeof entry === "string")
+  ) {
+    return value;
   }
-  return result;
+  return null;
+}
+
+interface RuleRunSettlement {
+  status: "done" | "skipped" | "failed";
+  reason: ContentRuleSkipReason | null;
+  lastError: string | null;
+  resultJson: string | null;
+}
+
+async function ruleRunOutcome(
+  fill: FillRow,
+  cell: CellRow,
+): Promise<RuleRunSettlement> {
+  const settled = { reason: null, lastError: null, resultJson: null };
+  switch (cell.status as ColumnFillCellStatus) {
+    case "filled": {
+      const stored = firstRow(
+        await getDb()
+          .select({ valueJson: schema.documentPropertyValues.valueJson })
+          .from(schema.documentPropertyValues)
+          .where(
+            and(
+              eq(schema.documentPropertyValues.documentId, cell.documentId),
+              eq(schema.documentPropertyValues.propertyId, fill.propertyId),
+            ),
+          ),
+      );
+      const value = filledValue(stored?.valueJson);
+      return {
+        ...settled,
+        status: "done",
+        resultJson: value === null ? null : JSON.stringify(value),
+      };
+    }
+    case "kept":
+      return { ...settled, status: "skipped", reason: "already-set" };
+    case "skipped":
+      return {
+        ...settled,
+        status: "failed",
+        lastError: "The fill was stopped before it ran.",
+      };
+    case "failed":
+    case "running":
+    case "waiting": {
+      const error = cell.error ?? "";
+      if (error.startsWith(NOTHING_TO_FILL)) {
+        const detail = error
+          .slice(NOTHING_TO_FILL.length)
+          .replace(/^[:.]\s*/, "");
+        return {
+          ...settled,
+          status: "skipped",
+          reason: "nothing-to-fill",
+          lastError: detail || null,
+        };
+      }
+      return {
+        ...settled,
+        status: "failed",
+        lastError: error || "The agent couldn't fill the cell.",
+      };
+    }
+  }
+}
+
+async function syncRuleRun(fill: FillRow): Promise<void> {
+  const runId = fill.ruleRunId;
+  if (!runId) return;
+  const cell = firstRow(
+    await getDb()
+      .select()
+      .from(schema.contentColumnFillCells)
+      .where(eq(schema.contentColumnFillCells.fillId, fill.id)),
+  );
+  if (!cell) return;
+  const runs = schema.contentRuleRuns;
+  const stamp = nowIso();
+  if (!isColumnFillCellSettled(cell.status as ColumnFillCellStatus)) {
+    await getDb()
+      .update(runs)
+      .set({
+        status: "filling",
+        reason: null,
+        lastError: null,
+        resultJson: null,
+        settledAt: null,
+        updatedAt: stamp,
+      })
+      .where(
+        and(eq(runs.id, runId), inArray(runs.status, ["skipped", "failed"])),
+      );
+    return;
+  }
+  const outcome = await ruleRunOutcome(fill, cell);
+  await getDb()
+    .update(runs)
+    .set({ ...outcome, settledAt: stamp, updatedAt: stamp })
+    .where(and(eq(runs.id, runId), eq(runs.status, "filling")));
 }
 
 async function activeFillIds(limit: number): Promise<string[]> {

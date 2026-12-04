@@ -1798,7 +1798,13 @@ export default {
       pngSaveError: "Could not save PNG",
       pngExportError: "Could not export PNG",
       exportTooLarge:
-        "Export is too large. Requests are limited to 5 MB; reduce embedded assets or raster dimensions and try again.",
+        "Export is too large. Keep embedded images and fonts under 100 MB in total, or reduce the export dimensions, and try again.",
+      exportFileTooLarge:
+        "An image or font in this export is over the {{limit}} MB per-file limit. Use a smaller file and try again.",
+      exportStorageUnavailable:
+        "This export is too large to send without file storage. Connect file storage, or reduce embedded images and fonts, and try again.",
+      exportDownloadBlocked:
+        "The exported PNG could not be downloaded from file storage. Allow cross-origin GET requests from this app on the storage bucket (CORS), then try again.",
       exportResourcesUnavailable:
         "The export could not be rendered accurately because one or more images, fonts, or stylesheets are unavailable. Check those resources and try again.",
       exportTimedOut:

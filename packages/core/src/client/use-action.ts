@@ -218,7 +218,13 @@ export function actionErrorMessage(
   error: unknown,
   fallback?: string,
 ): string | undefined {
-  if (error instanceof ActionError) return error.catalogMessage ?? fallback;
+  if (isActionCircuitOpenError(error)) {
+    return actionErrorMessage(error.cause) ?? fallback;
+  }
+  if (error instanceof ActionError) {
+    const cause = error.cause as { actionMessage?: string } | undefined;
+    return cause?.actionMessage ?? error.catalogMessage ?? fallback;
+  }
   const value = (error as { actionMessage?: unknown } | undefined)
     ?.actionMessage;
   return typeof value === "string" ? value : fallback;
@@ -1048,13 +1054,20 @@ async function performActionFetch<T>(
         : typeof data?.message === "string" && data.message
           ? data.message
           : undefined;
+    const requestId = res.headers.get("x-agent-native-request-id");
+    const hasAuthoredMessage =
+      res.headers.get("x-agent-native-action-message") === "1";
+    const actionAuthored =
+      hasAuthoredMessage && typeof data?.error === "string" && data.error
+        ? data.error
+        : undefined;
     const message =
       authored ||
       (raw && raw.slice(0, 200)) ||
       res.statusText ||
       `HTTP ${res.status}`;
 
-    if (res.status === 405) {
+    if (res.status === 405 && !hasAuthoredMessage) {
       const requiredMethod = /\bUse (GET|POST|PUT|DELETE)\b/.exec(message)?.[1];
       // A read asked for with the hook's default GET against an action that only answers POST
       // is a false empty state, not a caller mistake, so re-send the same read with POST once.
@@ -1095,13 +1108,13 @@ async function performActionFetch<T>(
     ) {
       (error as any).retryAfterMs = retryAfterSeconds * 1000;
     }
-    if (authored !== undefined) (error as any).actionMessage = authored;
+    if (actionAuthored !== undefined)
+      (error as any).actionMessage = actionAuthored;
     if (typeof data?.errorCode === "string") {
       (error as any).errorCode = data.errorCode;
     }
     // The id the server stamps on every response; it is also on the server's
     // own capture of this failure, so a report that quotes it opens that event.
-    const requestId = res.headers.get("x-agent-native-request-id");
     if (requestId) (error as any).requestId = requestId;
     if (
       data?.details &&
