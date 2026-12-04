@@ -29,6 +29,12 @@ const en = {
   memoryMeta: "what it has saved about you",
   memoryDetail:
     "What the agent saved from your earlier chats, such as your name or how you like to write.",
+  yourPages: "Your pages",
+  yourPagesMeta: "titles only",
+  yourPagesDetail:
+    "The titles of the pages you can open, as in your sidebar, so it can find a page you name. Not their text. In a big workspace, only the first ones go.",
+  yourPagesDetailPagesAboveLeftOut:
+    "The titles of the pages you can open, as in your sidebar, so it can find a page you name. Not their text. In a big workspace, only the first ones go. The pages it’s in are left out of it too.",
   pagesAboveLocked: "Pages it’s in",
   pagesAboveLockedMeta: "not read: one isn’t shared with you",
   pagesAboveLockedDetail:
@@ -81,6 +87,12 @@ const translations: Record<
     memoryMeta: "lo que ha guardado sobre ti",
     memoryDetail:
       "Lo que el agente guardó de tus chats anteriores, como tu nombre o cómo te gusta escribir.",
+    yourPages: "Tus páginas",
+    yourPagesMeta: "solo los títulos",
+    yourPagesDetail:
+      "Los títulos de las páginas que puedes abrir, como en tu barra lateral, para que encuentre una página que nombres. No su texto. En un espacio de trabajo grande, solo van las primeras.",
+    yourPagesDetailPagesAboveLeftOut:
+      "Los títulos de las páginas que puedes abrir, como en tu barra lateral, para que encuentre una página que nombres. No su texto. En un espacio de trabajo grande, solo van las primeras. Las páginas en las que está también quedan fuera de esa lista.",
     pagesAboveLocked: "Páginas en las que está",
     pagesAboveLockedMeta: "sin leer: una no está compartida contigo",
     pagesAboveLockedDetail:
@@ -126,6 +138,12 @@ const translations: Record<
     memoryMeta: "ce qu’il a retenu de vous",
     memoryDetail:
       "Ce que l’agent a retenu de vos conversations précédentes, comme votre nom ou votre façon d’écrire.",
+    yourPages: "Vos pages",
+    yourPagesMeta: "titres seulement",
+    yourPagesDetail:
+      "Les titres des pages que vous pouvez ouvrir, comme dans votre barre latérale, pour qu’il trouve une page que vous nommez. Pas leur texte. Dans un grand espace de travail, seuls les premiers sont envoyés.",
+    yourPagesDetailPagesAboveLeftOut:
+      "Les titres des pages que vous pouvez ouvrir, comme dans votre barre latérale, pour qu’il trouve une page que vous nommez. Pas leur texte. Dans un grand espace de travail, seuls les premiers sont envoyés. Les pages qui la contiennent n’y figurent pas non plus.",
     pagesAboveLocked: "Pages où elle se trouve",
     pagesAboveLockedMeta: "non lues : l’une n’est pas partagée avec vous",
     pagesAboveLockedDetail:
@@ -169,6 +187,12 @@ const translations: Record<
     memoryMeta: "was er über dich gespeichert hat",
     memoryDetail:
       "Was der Agent aus deinen früheren Chats gespeichert hat, etwa deinen Namen oder wie du gern schreibst.",
+    yourPages: "Deine Seiten",
+    yourPagesMeta: "nur Titel",
+    yourPagesDetail:
+      "Die Titel der Seiten, die du öffnen kannst, wie in deiner Seitenleiste, damit er eine Seite findet, die du nennst. Nicht ihr Text. In einem großen Workspace gehen nur die ersten mit.",
+    yourPagesDetailPagesAboveLeftOut:
+      "Die Titel der Seiten, die du öffnen kannst, wie in deiner Seitenleiste, damit er eine Seite findet, die du nennst. Nicht ihr Text. In einem großen Workspace gehen nur die ersten mit. Die Seiten, in denen sie liegt, fehlen darin ebenfalls.",
     pagesAboveLocked: "Seiten, in denen sie liegt",
     pagesAboveLockedMeta: "nicht gelesen: eine ist nicht für dich freigegeben",
     pagesAboveLockedDetail:
@@ -214,6 +238,12 @@ const translations: Record<
     memoryMeta: "o que ele guardou sobre você",
     memoryDetail:
       "O que o agente guardou dos seus chats anteriores, como seu nome ou como você gosta de escrever.",
+    yourPages: "Suas páginas",
+    yourPagesMeta: "só os títulos",
+    yourPagesDetail:
+      "Os títulos das páginas que você pode abrir, como na sua barra lateral, para ele achar uma página que você citar. Não o texto delas. Num espaço de trabalho grande, só as primeiras vão.",
+    yourPagesDetailPagesAboveLeftOut:
+      "Os títulos das páginas que você pode abrir, como na sua barra lateral, para ele achar uma página que você citar. Não o texto delas. Num espaço de trabalho grande, só as primeiras vão. As páginas em que ela está também ficam fora dessa lista.",
     pagesAboveLocked: "Páginas em que ela está",
     pagesAboveLockedMeta: "não lidas: uma não foi compartilhada com você",
     pagesAboveLockedDetail:
@@ -252,6 +282,12 @@ const translations: Record<
     memoryMeta: "它保存的关于你的信息",
     memoryDetail:
       "智能体从你之前的聊天中保存的信息，例如你的名字或你喜欢的写作方式。",
+    yourPages: "你的页面",
+    yourPagesMeta: "仅标题",
+    yourPagesDetail:
+      "你能打开的页面的标题，和侧边栏里一样，方便它找到你提到的页面。不含正文。工作区很大时，只发送前面的一部分。",
+    yourPagesDetailPagesAboveLeftOut:
+      "你能打开的页面的标题，和侧边栏里一样，方便它找到你提到的页面。不含正文。工作区很大时，只发送前面的一部分。它所在的页面也不在其中。",
     pagesAboveLocked: "它所在的页面",
     pagesAboveLockedMeta: "未读取：其中一个页面未与你共享",
     pagesAboveLockedDetail:
@@ -290,6 +326,12 @@ const translations: Record<
     memoryMeta: "它儲存的關於你的資訊",
     memoryDetail:
       "代理程式從你先前的聊天中儲存的資訊，例如你的名字或你喜歡的寫作方式。",
+    yourPages: "你的頁面",
+    yourPagesMeta: "僅標題",
+    yourPagesDetail:
+      "你能開啟的頁面的標題，和側邊欄裡一樣，方便它找到你提到的頁面。不含內文。工作區很大時，只傳送前面的一部分。",
+    yourPagesDetailPagesAboveLeftOut:
+      "你能開啟的頁面的標題，和側邊欄裡一樣，方便它找到你提到的頁面。不含內文。工作區很大時，只傳送前面的一部分。它所在的頁面也不在其中。",
     pagesAboveLocked: "它所在的頁面",
     pagesAboveLockedMeta: "未讀取：其中一個頁面未與你共用",
     pagesAboveLockedDetail:
@@ -329,6 +371,12 @@ const translations: Record<
     memoryMeta: "あなたについて保存した内容",
     memoryDetail:
       "エージェントが以前のチャットから保存した内容です。たとえば、あなたの名前や好みの書き方など。",
+    yourPages: "あなたのページ",
+    yourPagesMeta: "タイトルのみ",
+    yourPagesDetail:
+      "あなたが開けるページのタイトルです（サイドバーと同じ）。名前を挙げたページを見つけるためのもので、本文は含みません。大きなワークスペースでは、最初のほうのページだけが送られます。",
+    yourPagesDetailPagesAboveLeftOut:
+      "あなたが開けるページのタイトルです（サイドバーと同じ）。名前を挙げたページを見つけるためのもので、本文は含みません。大きなワークスペースでは、最初のほうのページだけが送られます。このページを含むページも、ここから除かれます。",
     pagesAboveLocked: "このページがあるページ",
     pagesAboveLockedMeta: "未読：共有されていないページがあります",
     pagesAboveLockedDetail:
@@ -367,6 +415,12 @@ const translations: Record<
     memoryMeta: "나에 대해 저장한 내용",
     memoryDetail:
       "에이전트가 이전 채팅에서 저장한 내용입니다. 예를 들어 이름이나 선호하는 글쓰기 방식 등입니다.",
+    yourPages: "내 페이지",
+    yourPagesMeta: "제목만",
+    yourPagesDetail:
+      "열 수 있는 페이지의 제목으로, 사이드바와 같습니다. 이름을 말한 페이지를 찾는 데 씁니다. 본문은 포함하지 않습니다. 워크스페이스가 크면 앞쪽 페이지만 보냅니다.",
+    yourPagesDetailPagesAboveLeftOut:
+      "열 수 있는 페이지의 제목으로, 사이드바와 같습니다. 이름을 말한 페이지를 찾는 데 씁니다. 본문은 포함하지 않습니다. 워크스페이스가 크면 앞쪽 페이지만 보냅니다. 이 페이지가 속한 페이지도 여기서 빠집니다.",
     pagesAboveLocked: "이 페이지가 속한 페이지",
     pagesAboveLockedMeta: "읽지 않음: 공유되지 않은 페이지가 있음",
     pagesAboveLockedDetail:
@@ -409,6 +463,12 @@ const translations: Record<
     memoryMeta: "इसने आपके बारे में क्या सहेजा है",
     memoryDetail:
       "एजेंट ने आपकी पिछली चैट से जो सहेजा है, जैसे आपका नाम या आपको कैसे लिखना पसंद है।",
+    yourPages: "आपके पेज",
+    yourPagesMeta: "सिर्फ़ शीर्षक",
+    yourPagesDetail:
+      "उन पेजों के शीर्षक जिन्हें आप खोल सकते हैं, जैसे आपके साइडबार में, ताकि आप जिस पेज का नाम लें उसे यह ढूँढ सके। उनका टेक्स्ट नहीं। बड़े वर्कस्पेस में, सिर्फ़ पहले वाले जाते हैं।",
+    yourPagesDetailPagesAboveLeftOut:
+      "उन पेजों के शीर्षक जिन्हें आप खोल सकते हैं, जैसे आपके साइडबार में, ताकि आप जिस पेज का नाम लें उसे यह ढूँढ सके। उनका टेक्स्ट नहीं। बड़े वर्कस्पेस में, सिर्फ़ पहले वाले जाते हैं। जिन पेजों में यह है, वे भी इसमें शामिल नहीं हैं।",
     pagesAboveLocked: "जिन पेजों में यह है",
     pagesAboveLockedMeta: "नहीं पढ़े गए: एक आपके साथ शेयर नहीं है",
     pagesAboveLockedDetail:
@@ -462,6 +522,12 @@ const translations: Record<
     memoryMeta: "ما حفظه عنك",
     memoryDetail:
       "ما حفظه الوكيل من محادثاتك السابقة، مثل اسمك أو الطريقة التي تحب أن تكتب بها.",
+    yourPages: "صفحاتك",
+    yourPagesMeta: "العناوين فقط",
+    yourPagesDetail:
+      "عناوين الصفحات التي يمكنك فتحها، كما في الشريط الجانبي، ليجد الصفحة التي تذكرها. لا نصوصها. في مساحة عمل كبيرة، تُرسل الأولى منها فقط.",
+    yourPagesDetailPagesAboveLeftOut:
+      "عناوين الصفحات التي يمكنك فتحها، كما في الشريط الجانبي، ليجد الصفحة التي تذكرها. لا نصوصها. في مساحة عمل كبيرة، تُرسل الأولى منها فقط. والصفحات التي تضمها مستبعدة منها أيضًا.",
     pagesAboveLocked: "الصفحات التي تقع فيها",
     pagesAboveLockedMeta: "لم تُقرأ: إحداها غير مشتركة معك",
     pagesAboveLockedDetail:
