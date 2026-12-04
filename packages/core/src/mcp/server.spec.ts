@@ -416,6 +416,7 @@ const mockOAuthClients = vi.hoisted(() => new Map<string, any>());
 vi.mock("./oauth-store.js", () => ({
   MCP_OAUTH_ACCESS_TOKEN_TTL: "30d",
   MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS: 30 * 86400,
+  getOAuthGrantStanding: vi.fn(async () => "active"),
   getOAuthClient: vi.fn(async (clientId: string) => {
     return mockOAuthClients.get(clientId) ?? null;
   }),

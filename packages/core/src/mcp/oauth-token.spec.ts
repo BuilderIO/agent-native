@@ -404,16 +404,16 @@ describe("MCP_OAUTH_ACCESS_TOKEN_TTL default and env override", () => {
     process.env = ORIGINAL_ENV;
   });
 
-  it("default TTL is 30d (2592000 seconds)", () => {
-    expect(MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS).toBe(30 * 86400);
+  it("default TTL is 365d (31536000 seconds)", () => {
+    expect(MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS).toBe(365 * 86400);
   });
 
-  it("minted token with default TTL has ~30d lifetime", async () => {
+  it("minted token with default TTL has ~365d lifetime", async () => {
     vi.spyOn(Date, "now").mockReturnValue(1_700_000_000_000);
     const token = await signMcpOAuthAccessToken(baseSign);
     const decoded = jose.decodeJwt(token) as any;
     const lifetimeDays = (decoded.exp - decoded.iat) / 86400;
-    expect(Math.round(lifetimeDays)).toBe(30);
+    expect(Math.round(lifetimeDays)).toBe(365);
   });
 });
 

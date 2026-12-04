@@ -634,6 +634,32 @@ describe("MCP OAuth route", () => {
     });
   });
 
+  it("counts token-endpoint refusals by reason and client kind without the token", async () => {
+    const response = await handleMcpOAuth(
+      event({
+        method: "POST",
+        body: {
+          grant_type: "refresh_token",
+          client_id: "https://client.example.com/metadata.json",
+          refresh_token: "secret-refresh-token-value",
+        },
+      }),
+      "/token",
+    );
+    expect(response.status).toBe(400);
+    const calls = trackedCalls((name) => name === "$mcp_token_grant");
+    expect(calls).toHaveLength(1);
+    expect(calls[0][1]).toMatchObject({
+      $mcp_oauth_grant_type: "refresh_token",
+      $mcp_oauth_outcome: "invalid_grant",
+      $mcp_oauth_reason: "unknown_or_revoked_refresh_token",
+      $mcp_client_kind: "cimd",
+    });
+    expect(JSON.stringify(trackMock.mock.calls)).not.toContain(
+      "secret-refresh-token-value",
+    );
+  });
+
   it("does not record OAuth consent, invalid grants or failed issuance", async () => {
     await openConsent();
     expect(agentConnectedCalls()).toEqual([]);
