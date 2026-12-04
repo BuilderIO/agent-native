@@ -1708,6 +1708,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Récents",
   customizeSidebar: "Personnaliser la barre latérale",
+  sections: "Sections de la barre latérale",
   noRecentVisits: "Aucune visite récente",
   noPinnedItems: "Aucun élément épinglé",
   showMore: "Afficher plus",

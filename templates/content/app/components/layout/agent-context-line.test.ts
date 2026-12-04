@@ -38,13 +38,19 @@ function section(
 const shortPage = { title: "Office hours are back", content: "We meet again." };
 
 describe("buildAgentContextRows", () => {
-  it("lists only the page when nothing else is sent", () => {
+  it("lists the page and the titles of your pages when nothing else is sent", () => {
     expect(buildAgentContextRows(shortPage, undefined, { t })).toEqual([
       {
         key: "page",
         name: "Office hours are back",
         meta: "agentContext.pageAll",
         detail: "agentContext.pageAllDetail",
+      },
+      {
+        key: "your-pages",
+        name: "agentContext.yourPages",
+        meta: "agentContext.yourPagesMeta",
+        detail: "agentContext.yourPagesDetail",
       },
     ]);
   });
@@ -131,7 +137,9 @@ describe("buildAgentContextRows", () => {
         { ...shortPage, contextPath, spaceDatabaseId: "files" },
         undefined,
         { t },
-      ).map((row) => row.name);
+      )
+        .filter((row) => row.key !== "your-pages")
+        .map((row) => row.name);
     expect(rowsFor([space])).toEqual(["Office hours are back"]);
     expect(rowsFor([blog, space])).toEqual(["Office hours are back", "Blog"]);
     expect(rowsFor([blog, { ...space, description: "Team notes." }])).toEqual([
@@ -160,6 +168,7 @@ describe("buildAgentContextRows", () => {
     });
     expect(rows.map((row) => [row.key, row.name])).toEqual([
       ["page", "Office hours are back"],
+      ["your-pages", "agentContext.yourPages"],
       ["workspace", "Pinecone Planner"],
       ["instructions", "agentContext.instructions"],
       ["memory", "agentContext.memory"],
@@ -189,7 +198,7 @@ describe("buildAgentContextRows", () => {
     };
     expect(
       buildAgentContextRows(shortPage, preview, { t }).map((row) => row.key),
-    ).toEqual(["page"]);
+    ).toEqual(["page", "your-pages"]);
   });
 
   it("falls back to a generic workspace name", () => {
@@ -205,8 +214,7 @@ describe("buildAgentContextRows", () => {
       t,
       workspaceName: "  ",
     });
-    expect(rows[1]).toMatchObject({
-      key: "workspace",
+    expect(rows.find((row) => row.key === "workspace")).toMatchObject({
       name: "agentContext.workspace",
     });
   });
@@ -222,7 +230,7 @@ describe("buildAgentContextRows", () => {
     };
     expect(
       buildAgentContextRows(shortPage, preview, { t }).map((row) => row.key),
-    ).toEqual(["page"]);
+    ).toEqual(["page", "your-pages"]);
   });
 });
 
@@ -246,12 +254,13 @@ describe("leaving things out of a chat", () => {
     expect(rows.map((row) => [row.key, row.leaveOutItem])).toEqual([
       ["page", undefined],
       ["pages-above", "pages-above"],
+      ["your-pages", undefined],
       ["workspace", undefined],
       ["instructions", "personal-instructions"],
       ["memory", "memory"],
     ]);
     expect(summarizeAgentContextRows(rows)).toEqual({
-      more: 4,
+      more: 5,
       left: 0,
       pagesNotRead: false,
     });
@@ -267,12 +276,13 @@ describe("leaving things out of a chat", () => {
     ).toEqual([
       ["page", false, "agentContext.pageAll"],
       ["pages-above", true, "agentContext.leftOut"],
+      ["your-pages", false, "agentContext.yourPagesMeta"],
       ["workspace", false, "agentContext.workspaceMeta"],
       ["instructions", false, "agentContext.instructionsMeta"],
       ["memory", true, "agentContext.leftOut"],
     ]);
     expect(summarizeAgentContextRows(rows)).toEqual({
-      more: 2,
+      more: 3,
       left: 2,
       pagesNotRead: false,
     });
@@ -292,9 +302,13 @@ describe("leaving things out of a chat", () => {
       locked: true,
     });
     expect(summarizeAgentContextRows(rows)).toEqual({
-      more: 0,
+      more: 1,
       left: 0,
       pagesNotRead: true,
+    });
+    expect(rows[2]).toMatchObject({
+      key: "your-pages",
+      detail: "agentContext.yourPagesDetail",
     });
   });
 
@@ -306,6 +320,34 @@ describe("leaving things out of a chat", () => {
     );
     expect(rows[1]).toMatchObject({ key: "pages-above", name: "Blog" });
     expect(rows[1]).not.toHaveProperty("locked");
+  });
+
+  it("lists the titles of your pages right after the pages it’s in, with no Leave out", () => {
+    const rows = buildAgentContextRows(page, preview, { t });
+    expect(rows[2]).toEqual({
+      key: "your-pages",
+      name: "agentContext.yourPages",
+      meta: "agentContext.yourPagesMeta",
+      detail: "agentContext.yourPagesDetail",
+    });
+  });
+
+  it("says the pages it’s in are out of your pages’ titles once this chat left them out", () => {
+    const detailWith = (leftOut: string[]) =>
+      buildAgentContextRows(page, preview, {
+        t,
+        leftOut: new Set(leftOut),
+      }).find((row) => row.key === "your-pages")?.detail;
+    expect(detailWith(["pages-above"])).toBe(
+      "agentContext.yourPagesDetailPagesAboveLeftOut",
+    );
+    expect(detailWith(["memory"])).toBe("agentContext.yourPagesDetail");
+    expect(
+      buildAgentContextRows(shortPage, preview, {
+        t,
+        leftOut: new Set(["pages-above"]),
+      }).find((row) => row.key === "your-pages")?.detail,
+    ).toBe("agentContext.yourPagesDetail");
   });
 });
 

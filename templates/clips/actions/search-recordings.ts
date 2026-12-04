@@ -111,6 +111,7 @@ export default defineAction({
   }),
   mcpApp: { compactCatalog: true },
   http: { method: "GET" },
+  mcpScript: "read",
   run: async (args, ctx) => {
     const db = getDb();
     const pattern = buildCaseInsensitiveSearchPattern(args.query);

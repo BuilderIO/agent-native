@@ -119,19 +119,29 @@ export function DatabaseCellCommentButtons({
   const name = property.definition.name;
   const summary = item.comments?.properties[property.definition.id];
   if (!summary && !canComment) return null;
+  const atStart = property.definition.type === "number";
   return (
     <>
       <span
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
-      <span className="relative ms-auto flex min-h-6 shrink-0 items-center">
+      <span
+        className={cn(
+          "relative flex min-h-6 shrink-0 items-center",
+          atStart ? "order-first" : "ms-auto",
+        )}
+      >
         {canComment ? (
           <button
             type="button"
             className={cn(
               CELL_COMMENT_START_CLASS,
-              besideEditButton ? "me-6" : "me-0.5",
+              atStart
+                ? "end-auto start-full ms-0.5"
+                : besideEditButton
+                  ? "me-6"
+                  : "me-0.5",
               rowSelected && CELL_COMMENT_START_SELECTED_CLASS,
             )}
             aria-label={t("comments.commentOnProperty", { name })}
@@ -191,6 +201,7 @@ export function DatabaseCellComments({
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const controlsRef = useRef<HTMLSpanElement>(null);
   const startRef = useRef<HTMLButtonElement>(null);
+  const atStart = property.definition.type === "number";
   // Set while the card holds unsent text, so a stray click or Escape keeps it.
   const keepOpenRef = useRef(false);
   // Set when focus belongs elsewhere once the card closes: wherever the user
@@ -262,7 +273,10 @@ export function DatabaseCellComments({
       </PopoverPrimitive.Anchor>
       <span
         ref={controlsRef}
-        className="relative ms-auto flex min-h-6 shrink-0 items-center"
+        className={cn(
+          "relative flex min-h-6 shrink-0 items-center",
+          atStart ? "order-first" : "ms-auto",
+        )}
       >
         {canComment ? (
           <Tooltip>
@@ -272,7 +286,11 @@ export function DatabaseCellComments({
                 type="button"
                 className={cn(
                   CELL_COMMENT_START_CLASS,
-                  besideEditButton ? "me-6" : "me-0.5",
+                  atStart
+                    ? "end-auto start-full ms-0.5"
+                    : besideEditButton
+                      ? "me-6"
+                      : "me-0.5",
                   card?.mode === "start" && "pointer-events-auto opacity-100",
                   rowSelected && CELL_COMMENT_START_SELECTED_CLASS,
                 )}

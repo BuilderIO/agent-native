@@ -1647,6 +1647,7 @@ const reference = {
 const sidebarPinned = {
   recent: "최근 방문",
   customizeSidebar: "사이드바 사용자 지정",
+  sections: "사이드바 섹션",
   noRecentVisits: "최근 방문 기록 없음",
   noPinnedItems: "고정된 항목 없음",
   showMore: "더 보기",

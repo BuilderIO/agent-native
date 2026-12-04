@@ -327,7 +327,7 @@ describe("tool approvals bound to the arguments that run", () => {
 
     await pglite.query(
       `UPDATE agent_execution_leases
-          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond'
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       [threadId, turnId],
     );

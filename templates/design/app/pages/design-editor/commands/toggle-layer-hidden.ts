@@ -43,9 +43,9 @@ export interface ToggleLayerHiddenArgs {
   >;
   designSourceType: "inline" | "localhost" | "fusion";
   files: DesignFile[];
-  getFreshActiveContent: () => string;
+  getScreenContent: (screenId: string) => string;
   hiddenLayerIds: Set<string>;
-  liveScreenSnapshotsById: Record<string, LiveScreenSnapshot>;
+  liveScreenSnapshotsById: Partial<Record<string, LiveScreenSnapshot>>;
   overviewScreens: OverviewScreen[];
   recordPendingLiveLayerStateEdit: (
     layerId: string,
@@ -76,7 +76,7 @@ export function runToggleLayerHidden(
     codeLayerOwnerByNodeId,
     designSourceType,
     files,
-    getFreshActiveContent,
+    getScreenContent,
     hiddenLayerIds,
     liveScreenSnapshotsById,
     overviewScreens,
@@ -137,12 +137,7 @@ export function runToggleLayerHidden(
             nodeIdAttr,
         )
       : undefined;
-  const sourceFile = files.find((file) => file.id === owner.fileId);
-  const sourceContent =
-    liveSnapshot?.html ??
-    (owner.fileId === activeFile?.id
-      ? getFreshActiveContent()
-      : (sourceFile?.content ?? ""));
+  const sourceContent = liveSnapshot?.html ?? getScreenContent(owner.fileId);
   const targetNode = liveSnapshot ? liveNode : node;
   if (sourceContent && targetNode) {
     const nextContent = setCodeLayerAttributeInHtml(

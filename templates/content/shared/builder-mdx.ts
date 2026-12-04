@@ -399,11 +399,14 @@ function stripBuilderTrackingPixels(value: unknown): unknown {
   );
 }
 
-function canonicalBuilderBodyHashValue(value: unknown): unknown {
+function canonicalBuilderBodyHashValue(
+  value: unknown,
+  keepEditorDefaults = false,
+): unknown {
   if (isBuilderTrackingPixelBlock(value)) return undefined;
   if (Array.isArray(value)) {
     return value
-      .map((item) => canonicalBuilderBodyHashValue(item))
+      .map((item) => canonicalBuilderBodyHashValue(item, keepEditorDefaults))
       .filter((item) => item !== undefined);
   }
   if (!isRecord(value)) return value;
@@ -417,14 +420,30 @@ function canonicalBuilderBodyHashValue(value: unknown): unknown {
     if (isReference && key === "value") continue;
     if (isBuilderElement && key === "id") continue;
     if (isSymbolContent && key === "rev") continue;
-    const next = canonicalBuilderBodyHashValue(child);
+    const next = canonicalBuilderBodyHashValue(
+      isBuilderElement && key === "component" && !keepEditorDefaults
+        ? withoutBuilderEditorComponentDefaults(child)
+        : child,
+      keepEditorDefaults,
+    );
     if (next !== undefined) canonical[key] = next;
   }
   return canonical;
 }
 
+function withoutBuilderEditorComponentDefaults(component: unknown): unknown {
+  if (!isRecord(component) || component.isRSC !== null) return component;
+  return Object.fromEntries(
+    Object.entries(component).filter(([key]) => key !== "isRSC"),
+  );
+}
+
 export function builderBlocksHash(blocks: unknown[]) {
   return stableHash(canonicalBuilderBodyHashValue(blocks));
+}
+
+export function builderBlocksHashWithEditorDefaults(blocks: unknown[]) {
+  return stableHash(canonicalBuilderBodyHashValue(blocks, true));
 }
 
 export function builderSourceHash(entry: BuilderContentEntry) {

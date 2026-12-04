@@ -144,6 +144,8 @@ export default function DownloadPage() {
     }
   };
   const extension = (asset: ReleaseAsset) => asset.name.split(".").pop();
+  const downloadHref = (asset: ReleaseAsset) =>
+    appApiPath(`/api/desktop-download?asset=${encodeURIComponent(asset.name)}`);
   const primaryAssets = primary
     ? assetsForKinds(release, primary.variant.kinds)
     : [];
@@ -192,8 +194,8 @@ export default function DownloadPage() {
               {primary ? (
                 <Button asChild size="lg" className="h-10 min-w-[252px] gap-2">
                   <a
-                    href={primary.asset.url}
-                    download
+                    href={downloadHref(primary.asset)}
+                    download={primary.asset.name}
                     onClick={() => setStarted(true)}
                   >
                     {started ? (
@@ -226,8 +228,8 @@ export default function DownloadPage() {
 
               {primary && alternative ? (
                 <a
-                  href={alternative.url}
-                  download
+                  href={downloadHref(alternative)}
+                  download={alternative.name}
                   className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {assetLabel(alternative)}
@@ -237,9 +239,8 @@ export default function DownloadPage() {
               {started && primary ? (
                 <p aria-live="polite" className="text-xs text-muted-foreground">
                   <a
-                    href={primary.asset.url}
-                    target="_blank"
-                    rel="noreferrer"
+                    href={downloadHref(primary.asset)}
+                    download={primary.asset.name}
                     className="underline underline-offset-2 hover:text-foreground"
                   >
                     {t("desktopDownload.downloadAgain")}
@@ -288,9 +289,8 @@ export default function DownloadPage() {
                       {assetsForKinds(release, variant.kinds).map((asset) => (
                         <a
                           key={asset.url}
-                          href={asset.url}
-                          target="_blank"
-                          rel="noreferrer"
+                          href={downloadHref(asset)}
+                          download={asset.name}
                           className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                         >
                           <span>{assetLabel(asset)}</span>

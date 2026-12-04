@@ -569,11 +569,27 @@ export function commitElementSizingForAxes(
     return;
   }
   if (write.children.size === 0) {
+    const styles = definedStyles(write.frame);
+    const relative =
+      meta?.relativeDelta !== undefined ||
+      meta?.relativeExpression !== undefined;
+    const resized = (["horizontal", "vertical"] as const)
+      .filter((axis) => px?.[axis] !== undefined)
+      .map((axis) => (axis === "horizontal" ? "width" : "height"))
+      .filter((property) => property in styles);
     commitStylePatch(
-      definedStyles(write.frame),
+      styles,
       onStyleChange,
       onStylesChange,
-      meta,
+      relative
+        ? {
+            ...meta,
+            relativeDeltaProperties: resized,
+            relativeConstantProperties: Object.keys(styles).filter(
+              (property) => !resized.some((size) => size === property),
+            ),
+          }
+        : meta,
     );
     return;
   }

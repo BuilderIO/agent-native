@@ -4,9 +4,9 @@ Clips supplies recording control and visual evidence. Drive the application unde
 
 ## Recording lifecycle
 
-A person first selects a surface and arms one capture in Clips Desktop (Settings → Recording → Agent capture) or the Chrome extension's popup. The host stays bound to that surface and signed-in owner. Screen permissions remain visible OS/browser decisions. Arming does not start recording. A disconnected, consumed, or released surface needs rearming.
+A person first selects a surface and arms one capture in Clips Desktop (Settings → Recording → Agent capture) or from the Chrome extension's toolbar icon (right-click → Arm agent capture). The host stays bound to that surface and signed-in owner. Screen permissions remain visible OS/browser decisions. Arming does not start recording. A disconnected, consumed, or released surface needs rearming.
 
-One arm covers one capture: after a take ends, however it ends, ask the person to arm again before the next one. A host's `expiresAt` is a short lease the recorder renews while it stays armed, not a deadline for the take. The Chrome extension records at the quality the person chose before arming; a `captureMode` that doesn't match fails the take with a message asking the person to choose that quality and arm again. Clips Desktop records at the requested `captureMode`.
+One arm covers one capture: after a take ends, however it ends, ask the person to arm again before the next one. A host's `expiresAt` is a short lease the recorder renews while it stays armed, not a deadline for the take. The Chrome extension records at the quality it was armed for: "Arm agent capture" is Normal and "Arm agent capture for Motion (60 fps)" is Motion. A `captureMode` that doesn't match fails the take with a message naming the menu item to arm with instead. Clips Desktop records at the requested `captureMode`.
 
 Every reply from `start-capture`, `get-capture-session`, `stop-capture` and `mark-capture` has a `message` that names the state in plain words and the next step.
 
