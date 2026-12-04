@@ -32,8 +32,6 @@ export function appendAgentChatContextToMessage(
   const parts = [appended?.[2], escapeContextMarkup(trimmedContext)].filter(
     (part): part is string => Boolean(part),
   );
-  // Readers split a block into items at "## " headings, so an untitled item
-  // needs one of its own before it can share a block with titled items.
   const titled = parts.some((part) => part.startsWith("## "));
   const body = parts
     .map((part) =>
