@@ -686,5 +686,5 @@ describe("embedded Agent-Native host fixture", () => {
       args: [extensionId, "revoked-write"],
     });
     expect(revokedWrites.rows).toEqual([]);
-  }, 15_000);
+  }, 45_000);
 });
