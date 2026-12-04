@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const onScreen = vi.hoisted(() => ({
@@ -135,7 +135,7 @@ async function addCollection(args: {
   documentId: string;
   ownerEmail?: string;
   parentId?: string | null;
-  systemRole?: "files";
+  systemRole?: "files" | "favorites";
 }) {
   await addDocument({
     id: args.documentId,
@@ -672,6 +672,100 @@ describe("get-document context and properties", () => {
         .set({ description: "" })
         .where(eq(schema.documents.id, "list-files-page"));
       expect(await listedWithPagesAboveLeftOut()).toContain("list-files-page");
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("lists the pages in a space, and still counts a collection's rows without naming them", async () => {
+    await addCollection({
+      id: "space-files",
+      documentId: "space-files-page",
+      systemRole: "files",
+    });
+    await addCollection({
+      id: "space-favorites",
+      documentId: "space-favorites-page",
+      systemRole: "favorites",
+    });
+    await getDb()
+      .update(schema.documents)
+      .set({ description: "" })
+      .where(
+        inArray(schema.documents.id, [
+          "space-files-page",
+          "space-favorites-page",
+        ]),
+      );
+    await addDocument({ id: "space-page" });
+    await addDocument({ id: "space-child", parentId: "space-page" });
+    await addCollection({
+      id: "space-tracker",
+      documentId: "space-tracker-page",
+      parentId: "space-page",
+    });
+    await addDocument({ id: "space-row", parentId: "space-tracker-page" });
+    await addDocument({ id: "space-row-child", parentId: "space-row" });
+    const createdAt = "2026-02-01T00:00:00.000Z";
+    await addItem({
+      id: "space-page-item",
+      databaseId: "space-files",
+      documentId: "space-page",
+      position: 0,
+      createdAt,
+    });
+    await addItem({
+      id: "space-page-favorite",
+      databaseId: "space-favorites",
+      documentId: "space-page",
+      position: 0,
+      createdAt,
+    });
+    await addItem({
+      id: "space-row-item",
+      databaseId: "space-tracker",
+      documentId: "space-row",
+      position: 0,
+      createdAt,
+    });
+    type PageList = {
+      count: number;
+      containedDatabaseItemCount: number;
+      items: { id: string }[];
+    };
+    const pageListWith = async (contextLeaveOut: string[]) => {
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        () => viewScreenAction.run({}),
+      )) as { documentTree: PageList };
+      return screen.documentTree;
+    };
+
+    try {
+      onScreen.navigation = { documentId: "space-row" };
+      const everything = await pageListWith([]);
+      const listed = everything.items.map((item) => item.id);
+      expect(listed).toEqual(
+        expect.arrayContaining([
+          "space-files-page",
+          "space-page",
+          "space-child",
+          "space-tracker-page",
+        ]),
+      );
+      expect(listed).not.toContain("space-row");
+      expect(listed).not.toContain("space-row-child");
+      expect(everything.containedDatabaseItemCount).toBeGreaterThanOrEqual(2);
+
+      const leftOut = await pageListWith(["pages-above"]);
+      expect(leftOut.items.map((item) => item.id)).toEqual(
+        listed.filter(
+          (id) => id !== "space-page" && id !== "space-tracker-page",
+        ),
+      );
     } finally {
       onScreen.navigation = null;
     }
