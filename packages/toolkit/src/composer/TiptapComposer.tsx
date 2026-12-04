@@ -107,6 +107,7 @@ import {
 } from "./runtime-adapters.js";
 import type {
   MentionItem,
+  MentionPopoverOptions,
   SkillResult,
   Reference,
   SlashCommand,
@@ -1352,6 +1353,8 @@ export interface TiptapComposerProps {
   onRetryMentionItems?: () => void;
   mentionPopoverDensity?: "default" | "stacked";
   includeDefaultMentionSearch?: boolean;
+  /** Opt-in popover tweaks; leaving it out keeps the default popover. */
+  mentionPopoverOptions?: MentionPopoverOptions;
   onReferencesChange?: (references: Reference[]) => void;
   onEscape?: () => void;
   /**
@@ -3275,6 +3278,7 @@ function TiptapComposerSurface({
   onRetryMentionItems,
   mentionPopoverDensity = "default",
   includeDefaultMentionSearch = true,
+  mentionPopoverOptions,
   onReferencesChange,
   onEscape,
   onRecallLastMessage,
@@ -3479,12 +3483,18 @@ function TiptapComposerSurface({
     includeDefaultMentionSearch && popover?.type === "@",
   );
   const mentionQuery = popover?.type === "@" ? popover.query : "";
+  const matchHostMentionItems =
+    mentionPopoverOptions?.matchItems ?? mentionItemsForQuery;
+  const hostMentionSections = useMemo(
+    () => [...new Set(hostMentionItems.map((item) => item.section || "Other"))],
+    [hostMentionItems],
+  );
   const filteredMentionItems = useMemo(
     () =>
       filterMentionItemsForSlots(
         [
           // Host items arrive unfiltered; the default search filters itself.
-          ...mentionItemsForQuery(hostMentionItems, mentionQuery),
+          ...matchHostMentionItems(hostMentionItems, mentionQuery),
           ...mentionItems,
         ].filter(
           (item, index, items) =>
@@ -3492,7 +3502,13 @@ function TiptapComposerSurface({
         ),
         slotReferences,
       ),
-    [hostMentionItems, mentionItems, mentionQuery, slotReferences],
+    [
+      hostMentionItems,
+      matchHostMentionItems,
+      mentionItems,
+      mentionQuery,
+      slotReferences,
+    ],
   );
   const inlineMentionItems = useMemo(() => {
     if (
@@ -6952,7 +6968,7 @@ function TiptapComposerSurface({
                 })
               : [];
           const entries = [
-            ...mentionItemsForQuery(hostMentionItems, search),
+            ...matchHostMentionItems(hostMentionItems, search),
             ...remote,
           ].filter((item) =>
             filter
@@ -7040,6 +7056,7 @@ function TiptapComposerSurface({
   }, [
     contextMenuItems,
     hostMentionItems,
+    matchHostMentionItems,
     includeDefaultMentionSearch,
     adapters.resolvePath,
     insertReference,
@@ -7449,8 +7466,19 @@ function TiptapComposerSurface({
         ref={popoverRef}
         density={mentionPopoverDensity}
         keepSectionOrder={!includeDefaultMentionSearch}
+        leadingSections={
+          mentionPopoverOptions?.hostSectionsFirst
+            ? hostMentionSections
+            : undefined
+        }
+        maxRowsPerSection={mentionPopoverOptions?.maxRowsPerSection}
+        showKeyHints={mentionPopoverOptions?.showKeyHints}
         type={popover?.type ?? "@"}
-        position={popover?.position ?? null}
+        position={
+          popover?.position && mentionPopoverOptions?.width !== undefined
+            ? { ...popover.position, width: mentionPopoverOptions.width }
+            : (popover?.position ?? null)
+        }
         mentionItems={inlineMentionItems}
         skills={filteredSkills}
         commands={filteredCommands}

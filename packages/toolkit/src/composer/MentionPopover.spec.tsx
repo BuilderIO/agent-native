@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 
-import { act, createRef } from "react";
+import { act, createRef, type ComponentProps, type Ref } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -73,6 +73,76 @@ describe("mention sections", () => {
 
   it("keeps a host's own order, even for a section named Agents", () => {
     expect(rowLabels(true)).toEqual(["Alice", "Claude Haiku 5.5"]);
+  });
+});
+
+describe("host popover options", () => {
+  const appItems: MentionItem[] = [
+    ...["Mail", "Calendar", "Docs"].map((label) => ({
+      id: `app:${label}`,
+      label,
+      source: "host",
+      refType: "app",
+      section: "Apps",
+    })),
+    ...items,
+  ];
+
+  function renderWith(
+    props: Partial<ComponentProps<typeof MentionPopover>> & {
+      ref?: Ref<MentionPopoverRef>;
+    },
+  ) {
+    act(() => {
+      root.render(
+        <MentionPopover
+          type="@"
+          position={{ top: 400, left: 0, width: 320 }}
+          mentionItems={appItems}
+          skills={[]}
+          isLoading={false}
+          query=""
+          onSelectMention={() => undefined}
+          onSelectSkill={() => undefined}
+          onClose={() => undefined}
+          {...props}
+        />,
+      );
+    });
+    return [...document.querySelectorAll("[data-mention-index]")].map(
+      (row) => row.textContent,
+    );
+  }
+
+  it("draws leading sections before the default search's agents", () => {
+    expect(renderWith({ leadingSections: ["Apps"] })).toEqual([
+      "Mail",
+      "Calendar",
+      "Docs",
+      "Claude Haiku 5.5",
+      "Alice",
+    ]);
+  });
+
+  it("caps each section and lets the arrow keys reach only the shown rows", () => {
+    const ref = createRef<MentionPopoverRef>();
+    expect(
+      renderWith({ leadingSections: ["Apps"], maxRowsPerSection: 2, ref }),
+    ).toEqual(["Mail", "Calendar", "Claude Haiku 5.5", "Alice"]);
+    act(() => ref.current?.moveUp());
+    expect(ref.current?.getSelectedMention()?.label).toBe("Alice");
+  });
+
+  it("shows key hints only when asked", () => {
+    renderWith({});
+    expect(document.querySelector("[data-mention-key-hints]")).toBeNull();
+    renderWith({ showKeyHints: true });
+    expect(
+      document.querySelector("[data-mention-key-hints]")?.textContent,
+    ).toBe("↑↓ move↵ tagesc close");
+    expect(
+      document.querySelector('[aria-selected="true"] [data-mention-key-hint]'),
+    ).not.toBeNull();
   });
 });
 

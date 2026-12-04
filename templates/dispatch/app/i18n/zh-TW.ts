@@ -1,4 +1,7 @@
 import { chatFirstPageTranslations } from "../chat-first-pages";
+import { mvpHomeMessages } from "../mvp-home";
+import { mvpMentionsMessages } from "../mvp-mentions";
+import { mvpShellMessages } from "../mvp-shell";
 
 const messages = {
   root: {
@@ -514,6 +517,9 @@ const messages = {
         "儲存的 Agent-Native.com 託管應用程式設定無效。儲存一個值即可取代它。",
     },
   },
+  mvpShell: mvpShellMessages["zh-TW"],
+  mvpHome: mvpHomeMessages["zh-TW"],
+  mvpMentions: mvpMentionsMessages["zh-TW"],
 };
 
 export default messages;

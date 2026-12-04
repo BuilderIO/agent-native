@@ -49,7 +49,6 @@ const clientState = vi.hoisted(() => ({
   connectedApps: [] as Array<Record<string, unknown>>,
   connectedAppsError: null as Error | null,
   connectedAppsLoading: false,
-  railRenders: 0,
   appState: {} as Record<string, unknown>,
   appStatePromises: {} as Record<string, Promise<unknown>>,
   basePath: "",
@@ -157,18 +156,6 @@ vi.mock("@agent-native/toolkit/app/chat/AgentSidebar", () => ({
 vi.mock("../deferred-chat-components.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../deferred-chat-components.js")>()),
   AgentChatSurface: () => null,
-  ChatFirstAppsRail: await (async () => {
-    const { createElement, memo } = await import("react");
-    const { ChatFirstAppsRail: Rail } =
-      await import("../../../../toolkit/src/app/chat/chat-first/apps-rail.tsx");
-    return memo(function CountedRail(props: Parameters<typeof Rail>[0]) {
-      clientState.railRenders += 1;
-      return createElement(Rail, props);
-    });
-  })(),
-  ChatFirstChatHistory: (
-    await import("../../../../toolkit/src/app/chat/chat-first/chat-history.tsx")
-  ).ChatFirstChatHistory,
 }));
 
 vi.mock("@agent-native/core/client/api-path", () => ({
@@ -581,7 +568,7 @@ describe("Dispatch NavContent", () => {
       await act(async () => {
         container
           .querySelector<HTMLButtonElement>(
-            'button[data-chat-first-app][data-app-id="mail"]',
+            '[data-dispatch-rail] button[data-app-id="mail"], [data-dispatch-app-row][data-app-id="mail"] > button',
           )
           ?.click();
       });
@@ -1616,10 +1603,10 @@ describe("Dispatch NavContent", () => {
     });
 
     expect(
-      container.querySelector('[data-chat-first-app][data-app-id="notes"]'),
+      container.querySelector('[data-dispatch-app-row][data-app-id="notes"]'),
     ).not.toBeNull();
     expect(
-      container.querySelector('[data-chat-first-app][data-app-id="clips"]'),
+      container.querySelector('[data-dispatch-app-row][data-app-id="clips"]'),
     ).toBeNull();
 
     await act(async () => {
@@ -1707,7 +1694,7 @@ describe("Dispatch NavContent", () => {
       );
     });
     const pinAlpha = container.querySelector<HTMLButtonElement>(
-      '[data-chat-first-app][data-app-id="alpha"] button[aria-pressed]',
+      '[data-dispatch-app-row][data-app-id="alpha"] button[aria-pressed]',
     );
     expect(pinAlpha).not.toBeNull();
     await act(async () => pinAlpha!.click());
@@ -1747,7 +1734,7 @@ describe("Dispatch NavContent", () => {
     expect(
       container
         .querySelector(
-          '[data-chat-first-app][data-app-id="beta"] button[aria-pressed]',
+          '[data-dispatch-app-row][data-app-id="beta"] button[aria-pressed]',
         )
         ?.getAttribute("aria-pressed"),
     ).toBe("true");
@@ -1888,7 +1875,7 @@ describe("Dispatch NavContent", () => {
     });
     await act(async () => {
       const clipsApp = container.querySelector<HTMLElement>(
-        '[data-chat-first-app][data-app-id="clips"]',
+        '[data-dispatch-app-row][data-app-id="clips"]',
       );
       const openButton =
         clipsApp?.querySelector<HTMLButtonElement>("button") ??
@@ -2028,8 +2015,6 @@ describe("Dispatch NavContent", () => {
   it.each([
     { mode: "standard", chatFirstMode: false, collapsed: false },
     { mode: "standard", chatFirstMode: false, collapsed: true },
-    { mode: "chat-first", chatFirstMode: true, collapsed: false },
-    { mode: "chat-first", chatFirstMode: true, collapsed: true },
   ])(
     "keeps footer controls flush with the bottom in the $mode desktop footer when collapsed is $collapsed",
     async ({ mode, chatFirstMode, collapsed }) => {
@@ -2067,9 +2052,7 @@ describe("Dispatch NavContent", () => {
       expect(footer?.className).toContain("mt-auto");
       expect(footer?.className).toContain("shrink-0");
       expect(footer?.className).not.toContain("pb-10");
-      if (mode === "standard") {
-        expect(footer?.closest(".overflow-y-auto")).toBeNull();
-      }
+      expect(footer?.closest(".overflow-y-auto")).toBeNull();
       expect(adminLink).not.toBeNull();
       expect(settingsLink).not.toBeNull();
       expect(organization).toBeDefined();
@@ -2087,33 +2070,6 @@ describe("Dispatch NavContent", () => {
       expect(collapse).not.toBeNull();
     },
   );
-
-  it("keeps chat-first primary actions in the collapsed sidebar", async () => {
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent
-              chatFirstMode
-              collapsed
-              chatFirstApps={[{ id: "mail", name: "Mail" }]}
-            />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    for (const label of ["New chat", "Integrations", "Search"]) {
-      expect(
-        [...container.querySelectorAll("button")].find(
-          (button) => button.textContent?.trim() === label,
-        ),
-      ).toBeDefined();
-    }
-    expect(
-      container.querySelector("[data-chat-first-apps-rail]"),
-    ).not.toBeNull();
-  });
 
   it("keeps management routes out of the primary navigation", async () => {
     await act(async () => {
@@ -2282,270 +2238,6 @@ describe("Dispatch NavContent", () => {
     expect(collapsedBrandLink?.textContent?.trim()).toBe("");
   });
 
-  it("keeps Admin above Settings in the chat-first left sidebar", async () => {
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent chatFirstMode />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    const adminLink = container.querySelector('a[href="/admin"]');
-    const settingsLink = container.querySelector('a[href="/settings"]');
-    const organization = [...container.querySelectorAll("div")].find(
-      (element) => element.textContent?.trim() === "Organization",
-    );
-
-    expect(adminLink).not.toBeNull();
-    expect(settingsLink).not.toBeNull();
-    expect(organization).toBeDefined();
-    expect(adminLink!.compareDocumentPosition(settingsLink!)).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
-    expect(settingsLink!.compareDocumentPosition(organization!)).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    );
-  });
-
-  it("keeps an All apps destination below the chat-first app list", async () => {
-    const paths: string[] = [];
-    const apps = Array.from({ length: 6 }, (_, index) => ({
-      id: `app-${index}`,
-      name: `App ${index}`,
-    }));
-
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent chatFirstMode chatFirstApps={apps} />
-            <LocationProbe onChange={(path) => paths.push(path)} />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    expect(container.querySelectorAll("[data-chat-first-app]")).toHaveLength(3);
-    expect(
-      container.querySelector('[data-chat-first-app-section="apps"]')
-        ?.textContent,
-    ).toContain("Apps");
-    expect(
-      container.querySelector('[data-chat-first-app][draggable="true"]'),
-    ).toBeNull();
-    expect(
-      container.querySelector(
-        "[data-chat-first-apps-rail] button[aria-expanded]",
-      ),
-    ).toBeNull();
-
-    const allApps = container.querySelector<HTMLButtonElement>(
-      "[data-chat-first-all-apps]",
-    );
-    expect(allApps?.textContent?.trim()).toBe("All apps");
-    await act(async () => {
-      allApps?.click();
-    });
-    expect(paths.at(-1)).toBe("/apps");
-  });
-
-  describe.each([false, true])(
-    "the chat-first rail's apps (collapsed %s)",
-    (collapsed) => {
-      const workspace = ["zeta", "eta", "beta", "delta", "alpha"].map((id) => ({
-        id,
-        name: id[0]!.toUpperCase() + id.slice(1),
-      }));
-      const hosted = ["mail", "clips", "slides", "design"].map((id) => ({
-        id,
-        name: id,
-        source: "builtin" as const,
-      }));
-      async function renderRail(
-        apps: Array<{ id: string; name: string; source?: "builtin" }>,
-        pinnedIds: string[],
-        activeAppId?: string,
-      ) {
-        await act(async () => {
-          root.render(
-            <MemoryRouter initialEntries={["/chat"]}>
-              <TooltipProvider>
-                <NavContent
-                  chatFirstMode
-                  collapsed={collapsed}
-                  chatFirstApps={apps}
-                  chatFirstAppLayout={{ pinnedIds, orderedIds: [] }}
-                  {...(activeAppId
-                    ? { chatFirstActiveAppId: activeAppId }
-                    : {})}
-                />
-              </TooltipProvider>
-            </MemoryRouter>,
-          );
-        });
-        const sections = [
-          ...container.querySelectorAll<HTMLElement>(
-            "[data-chat-first-app-section]",
-          ),
-        ].map((section) => section.dataset.chatFirstAppSection);
-        return {
-          sections,
-          ids: [
-            ...container.querySelectorAll<HTMLElement>("[data-chat-first-app]"),
-          ].map((row) => row.dataset.appId),
-        };
-      }
-
-      it("shows only pins, in pin order, once something is pinned", async () => {
-        const rail = await renderRail(
-          [...workspace, ...hosted],
-          ["clips", "beta"],
-        );
-        expect(rail.ids).toEqual(["clips", "beta"]);
-        if (!collapsed) {
-          expect(rail.sections).toEqual(["pinned"]);
-          expect(
-            container
-              .querySelector("[data-chat-first-app-section]")
-              ?.getAttribute("aria-label"),
-          ).toBe("dispatch.pages.pinnedApps");
-        }
-      });
-
-      it("suggests the first three workspace apps A to Z with no pins", async () => {
-        const rail = await renderRail([...workspace, ...hosted], []);
-        expect(rail.ids).toEqual(["alpha", "beta", "delta"]);
-        if (!collapsed) expect(rail.sections).toEqual(["apps"]);
-      });
-
-      it("suggests hosted apps when the workspace has none", async () => {
-        const rail = await renderRail(hosted, []);
-        expect(rail.ids).toEqual(["clips", "design", "mail"]);
-      });
-
-      it("adds the open app when it is not shown", async () => {
-        const rail = await renderRail(
-          [...workspace, ...hosted],
-          ["clips"],
-          "zeta",
-        );
-        expect(rail.ids).toEqual(["clips", "zeta"]);
-      });
-    },
-  );
-
-  it.each([
-    ["loading", false],
-    ["error", false],
-    ["ready", true],
-  ] as const)(
-    "says there are no apps only once the list arrived (%s)",
-    async (status, saysEmpty) => {
-      await act(async () => {
-        root.render(
-          <MemoryRouter initialEntries={["/chat"]}>
-            <TooltipProvider>
-              <NavContent
-                chatFirstMode
-                chatFirstApps={[]}
-                chatFirstAppsStatus={status}
-              />
-            </TooltipProvider>
-          </MemoryRouter>,
-        );
-      });
-
-      const appsText =
-        container.querySelector('[data-chat-first-app-section="apps"]')
-          ?.textContent ?? "";
-      if (saysEmpty) expect(appsText).toContain("No apps yet");
-      else expect(appsText).not.toContain("No apps yet");
-    },
-  );
-
-  it("does not re-render the apps rail when the sidebar re-renders with the same apps", async () => {
-    const apps = [
-      { id: "alpha", name: "Alpha" },
-      { id: "mail", name: "Mail", source: "builtin" as const },
-    ];
-    const layout = { pinnedIds: [], orderedIds: [] };
-    const renderNav = () =>
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent
-              chatFirstMode
-              chatFirstApps={apps}
-              chatFirstAppLayout={layout}
-            />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-
-    await act(async () => renderNav());
-    const rendersAfterMount = clientState.railRenders;
-    expect(rendersAfterMount).toBeGreaterThan(0);
-    await act(async () => renderNav());
-
-    expect(clientState.railRenders).toBe(rendersAfterMount);
-  });
-
-  it("omits the Chats section when chat-first has no chats", async () => {
-    clientState.threads = [];
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent
-              chatFirstMode
-              collapsible
-              chatFirstApps={[{ id: "mail", name: "Mail" }]}
-            />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    expect(container.textContent).not.toContain("Chats");
-    expect(container.querySelector("[data-chat-first-app]")).not.toBeNull();
-    expect(
-      container.querySelector("[data-chat-first-app] span[style]"),
-    ).not.toBeNull();
-    expect(container.textContent).toContain("Feedback");
-    expect(
-      container.querySelector(
-        'button[aria-label="Expand sidebar"], button[aria-label="Collapse sidebar"]',
-      ),
-    ).not.toBeNull();
-  });
-
-  it("opens a workspace app in the main app route from the left rail", async () => {
-    const paths: string[] = [];
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat"]}>
-          <TooltipProvider>
-            <NavContent
-              chatFirstMode
-              chatFirstApps={[{ id: "mail", name: "Mail" }]}
-              onChatFirstAppOpen={(app) => paths.push(`/apps/${app.id}`)}
-            />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    await act(async () => {
-      container
-        .querySelector<HTMLButtonElement>("[data-chat-first-app] button")
-        ?.click();
-    });
-    expect(paths).toEqual(["/apps/mail"]);
-  });
-
   async function renderHistory(
     chatFirstMode = false,
     path = "/chat/active-thread",
@@ -2561,27 +2253,551 @@ describe("Dispatch NavContent", () => {
     });
   }
 
+  function must<T>(value: T | null | undefined): T {
+    if (value === null || value === undefined) throw new Error("Missing node");
+    return value;
+  }
+
   async function clickText(scope: ParentNode, text: string) {
-    const button = [
-      ...scope.querySelectorAll<HTMLElement>('button, [role="menuitem"]'),
-    ].find((button) => button.textContent?.trim() === text);
-    expect(button, text).toBeDefined();
+    const button = must(
+      [
+        ...scope.querySelectorAll<HTMLElement>('button, [role="menuitem"]'),
+      ].find((button) => button.textContent.trim() === text),
+    );
     await act(async () => {
-      button!.click();
+      button.click();
     });
   }
 
   async function openThreadMenu(title: string) {
-    const row = [
-      ...container.querySelectorAll<HTMLElement>(".an-chat-history-row"),
-    ].find((row) => row.textContent?.includes(title));
-    expect(row).toBeDefined();
+    const row = must(
+      [...container.querySelectorAll<HTMLElement>(".an-chat-history-row")].find(
+        (row) => row.textContent.includes(title),
+      ),
+    );
     await act(async () => {
-      row!.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }));
+      row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true }));
     });
   }
 
-  it.each([false, true])(
+  function setInputValue(input: HTMLInputElement, value: string) {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!setter) throw new Error("No value setter");
+    setter.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  async function renderChatFirst(
+    props: Partial<React.ComponentProps<typeof NavContent>> = {},
+    path = "/chat",
+  ) {
+    await act(async () => {
+      root.render(
+        <MemoryRouter initialEntries={[path]}>
+          <TooltipProvider>
+            <NavContent chatFirstMode collapsible {...props} />
+          </TooltipProvider>
+        </MemoryRouter>,
+      );
+    });
+  }
+
+  const sectionOf = (id: string) =>
+    container.querySelector<HTMLElement>(
+      `[data-dispatch-side-section="${id}"]`,
+    );
+  const groupIds = (kind: string) =>
+    [
+      ...container.querySelectorAll<HTMLElement>(
+        `[data-dispatch-app-group="${kind}"] [data-dispatch-app-row]`,
+      ),
+    ].map((row) => row.dataset.appId);
+  const chatRow = (id: string) =>
+    container.querySelector<HTMLElement>(
+      `[data-dispatch-chat-row][data-chat-id="${id}"]`,
+    );
+
+  async function openChatMenu(id: string) {
+    const row = must(chatRow(id));
+    await act(async () => {
+      row.dispatchEvent(
+        new MouseEvent("contextmenu", { bubbles: true, cancelable: true }),
+      );
+    });
+  }
+
+  function menuLabels() {
+    return [...document.body.querySelectorAll('[role="menuitem"]')].map(
+      (item) => item.textContent.trim(),
+    );
+  }
+
+  it("keeps Settings, Usage and Refresh in the chat-first footer and folds into the rail", async () => {
+    const onCollapsedChange = vi.fn();
+    await renderChatFirst({
+      chatFirstApps: [{ id: "mail", name: "Mail" }],
+      onCollapsedChange,
+    });
+
+    const footer = container.querySelector(
+      '[data-dispatch-sidebar-footer="chat-first"]',
+    );
+    const settings = footer?.querySelector('a[href="/settings"]');
+    const usage = footer?.querySelector('a[href="/admin/metrics"]');
+    const refresh = footer?.querySelector(
+      'button[aria-label="mvpShell.refresh"]',
+    );
+    expect(settings).not.toBeNull();
+    expect(usage).not.toBeNull();
+    expect(refresh).not.toBeNull();
+    expect(must(settings).compareDocumentPosition(must(usage))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    const footerLinks = [
+      ...(footer?.querySelectorAll<HTMLAnchorElement>(
+        "a[data-dispatch-footer-link]",
+      ) ?? []),
+    ].map((link) => [
+      link.getAttribute("href"),
+      link.getAttribute("aria-label"),
+    ]);
+    expect(footerLinks).toEqual([
+      ["/admin/integrations", "Integrations"],
+      ["/admin/automations", "Scheduled"],
+      ["/admin", "Admin"],
+    ]);
+    expect(
+      sectionOf("apps")
+        ?.querySelector('.dispatch-side-sec a[href="/apps"]')
+        ?.getAttribute("aria-label"),
+    ).toBe("All apps");
+    const bell = must(footer?.querySelector(".dispatch-side-bell"));
+    const account = must(
+      [...(footer?.querySelectorAll("div") ?? [])].find(
+        (element) => element.textContent.trim() === "Organization",
+      ),
+    );
+    expect(must(usage).compareDocumentPosition(bell)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(must(refresh).compareDocumentPosition(account)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(footer?.closest(".dispatch-side-scroll")).toBeNull();
+
+    await act(async () => {
+      must(
+        container.querySelector<HTMLButtonElement>(
+          'button[aria-label="mvpShell.collapseSidebar"]',
+        ),
+      ).click();
+    });
+    expect(onCollapsedChange).toHaveBeenCalledWith(true);
+  });
+
+  it("keeps new chat, search, chats and apps in the collapsed rail", async () => {
+    const onCollapsedChange = vi.fn();
+    await renderChatFirst({
+      collapsed: true,
+      onCollapsedChange,
+      chatFirstApps: [
+        { id: "mail", name: "Mail" },
+        { id: "clips", name: "Clips", source: "builtin" },
+      ],
+      chatFirstAppLayout: { pinnedIds: ["clips"], orderedIds: [] },
+    });
+
+    const rail = must(container.querySelector("[data-dispatch-rail]"));
+    for (const label of [
+      "mvpShell.expandSidebar",
+      "mvpShell.newChat",
+      "mvpShell.search",
+      "mvpShell.chats",
+    ]) {
+      expect(
+        rail.querySelector(`button[aria-label="${label}"]`),
+      ).not.toBeNull();
+    }
+    expect(
+      [...rail.querySelectorAll<HTMLElement>("button[data-app-id]")].map(
+        (button) => button.dataset.appId,
+      ),
+    ).toEqual(["clips", "mail"]);
+    expect(rail.querySelector('a[href="/settings"]')).not.toBeNull();
+    expect(rail.querySelector('a[href="/admin/metrics"]')).not.toBeNull();
+    for (const href of [
+      "/admin/integrations",
+      "/admin/automations",
+      "/admin",
+    ]) {
+      expect(rail.querySelector(`a[href="${href}"]`)).not.toBeNull();
+    }
+    expect(rail.querySelector(".dispatch-side-bell")).not.toBeNull();
+    expect(rail.textContent).toContain("Organization");
+    expect(container.querySelector("[data-dispatch-chat-row]")).toBeNull();
+
+    await act(async () => {
+      must(
+        rail.querySelector<HTMLButtonElement>(
+          'button[aria-label="mvpShell.search"]',
+        ),
+      ).click();
+    });
+    expect(onCollapsedChange).toHaveBeenCalledWith(false);
+  });
+
+  it("groups apps into Pinned in pin order, the workspace, then Agent-Native", async () => {
+    const workspace = ["zeta", "beta", "alpha"].map((id) => ({
+      id,
+      name: id.charAt(0).toUpperCase() + id.slice(1),
+    }));
+    const hosted = ["mail", "clips"].map((id) => ({
+      id,
+      name: id,
+      source: "builtin" as const,
+    }));
+    await renderChatFirst({
+      chatFirstApps: [...workspace, ...hosted],
+      chatFirstAppLayout: { pinnedIds: ["clips", "beta"], orderedIds: [] },
+      onChatFirstTogglePinned: vi.fn(),
+    });
+
+    expect(
+      [
+        ...container.querySelectorAll<HTMLElement>("[data-dispatch-app-group]"),
+      ].map((group) => group.dataset.dispatchAppGroup),
+    ).toEqual(["pinned", "workspace", "hosted"]);
+    expect(groupIds("pinned")).toEqual(["clips", "beta"]);
+    expect(groupIds("workspace")).not.toContain("beta");
+    expect(groupIds("hosted")).toEqual(["mail"]);
+    expect(
+      container
+        .querySelector(
+          '[data-dispatch-app-row][data-app-id="clips"] button[aria-pressed]',
+        )
+        ?.getAttribute("aria-pressed"),
+    ).toBe("true");
+    expect(
+      container.querySelector(
+        '[data-dispatch-app-group="pinned"] a[href="/apps"]',
+      ),
+    ).toBeNull();
+    expect(
+      container.querySelector(
+        '[data-dispatch-app-group="workspace"] a[href="/apps"]',
+      ),
+    ).not.toBeNull();
+  });
+
+  it("toggles an app pin from its sidebar row", async () => {
+    const onChatFirstTogglePinned = vi.fn();
+    await renderChatFirst({
+      chatFirstApps: [{ id: "mail", name: "Mail" }],
+      onChatFirstTogglePinned,
+    });
+
+    const pin = must(
+      container.querySelector<HTMLButtonElement>(
+        '[data-dispatch-app-row][data-app-id="mail"] button[aria-pressed]',
+      ),
+    );
+    expect(pin.getAttribute("aria-pressed")).toBe("false");
+    expect(pin.getAttribute("aria-label")).toBe("mvpShell.pinApp");
+    await act(async () => pin.click());
+    expect(onChatFirstTogglePinned).toHaveBeenCalledWith("mail");
+  });
+
+  it.each(["loading", "error"] as const)(
+    "does not say there are no apps before the list arrived (%s)",
+    async (status) => {
+      await renderChatFirst({ chatFirstApps: [], chatFirstAppsStatus: status });
+
+      expect(sectionOf("apps")?.textContent ?? "").not.toContain(
+        "mvpHome.emptyNoApps",
+      );
+    },
+  );
+
+  it("says there are no apps once an empty list arrived", async () => {
+    await renderChatFirst({ chatFirstApps: [], chatFirstAppsStatus: "ready" });
+
+    expect(sectionOf("apps")?.textContent ?? "").toContain(
+      "mvpHome.emptyNoApps",
+    );
+  });
+
+  it("says every app is pinned when a group's apps all moved to Pinned", async () => {
+    await renderChatFirst({
+      chatFirstApps: [{ id: "mail", name: "Mail" }],
+      chatFirstAppLayout: { pinnedIds: ["mail"], orderedIds: [] },
+    });
+
+    expect(
+      container.querySelector('[data-dispatch-app-group="workspace"]')
+        ?.textContent,
+    ).toContain("mvpHome.emptyAllPinned");
+  });
+
+  it("says there are no chats when chat-first has none", async () => {
+    clientState.threads = [];
+    await renderChatFirst({ chatFirstApps: [{ id: "mail", name: "Mail" }] });
+
+    expect(sectionOf("chats")?.textContent).toContain("mvpShell.noChats");
+    expect(
+      container.querySelector('[data-dispatch-app-row][data-app-id="mail"]'),
+    ).not.toBeNull();
+  });
+
+  it("filters chats by title and apps by name from the search field", async () => {
+    await renderChatFirst(
+      {
+        chatFirstApps: [
+          { id: "mail", name: "Mail" },
+          { id: "notes", name: "Notes" },
+        ],
+      },
+      "/chat/active-thread",
+    );
+    const search = must(
+      container.querySelector<HTMLInputElement>('input[type="search"]'),
+    );
+    const type = async (value: string) =>
+      act(async () => {
+        setInputValue(search, value);
+      });
+
+    await type("earlier");
+    expect(chatRow("older-thread")).not.toBeNull();
+    expect(chatRow("active-thread")).toBeNull();
+    expect(
+      container.querySelector('[data-dispatch-app-row][data-app-id="mail"]'),
+    ).toBeNull();
+
+    await type("mai");
+    expect(sectionOf("chats")?.textContent).toContain(
+      "mvpShell.noMatchingChats",
+    );
+    expect(
+      container.querySelector('[data-dispatch-app-row][data-app-id="mail"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('[data-dispatch-app-row][data-app-id="notes"]'),
+    ).toBeNull();
+  });
+
+  it("opens a workspace app from its sidebar row", async () => {
+    const paths: string[] = [];
+    await renderChatFirst({
+      chatFirstApps: [{ id: "mail", name: "Mail" }],
+      onChatFirstAppOpen: (app) => paths.push(`/apps/${app.id}`),
+    });
+
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>(
+          '[data-dispatch-app-row][data-app-id="mail"] > button',
+        )
+        ?.click();
+    });
+    expect(paths).toEqual(["/apps/mail"]);
+  });
+
+  it("lists chats above apps, as links that open the chat", async () => {
+    await renderChatFirst(
+      { chatFirstApps: [{ id: "alpha", name: "Alpha" }] },
+      "/chat/active-thread",
+    );
+
+    const chats = must(sectionOf("chats"));
+    const apps = must(sectionOf("apps"));
+    expect(
+      chats.compareDocumentPosition(apps) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(chatRow("active-thread")?.getAttribute("aria-current")).toBe("page");
+    expect(chatRow("older-thread")?.getAttribute("href")).toBe(
+      "/chat/older-thread",
+    );
+
+    await act(async () => {
+      must(chatRow("older-thread")).dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }),
+      );
+    });
+    expect(clientState.switchThread).toHaveBeenCalledWith("older-thread");
+
+    await act(async () => {
+      must(
+        container.querySelector<HTMLButtonElement>(
+          '[data-dispatch-side-section="chats"] button[aria-label="mvpShell.newChat"]',
+        ),
+      ).click();
+    });
+    expect(clientState.createThread).toHaveBeenCalledOnce();
+    expect(clientState.switchThread).toHaveBeenCalledWith("new-thread");
+  });
+
+  it("keeps the proven-owned active empty chat and hides inactive blanks (chat-first)", async () => {
+    clientState.mineThreads = [];
+    clientState.threads = clientState.threads.map((thread) => ({
+      ...thread,
+      messageCount: 0,
+    }));
+    await renderChatFirst({}, "/chat");
+
+    expect(container.querySelectorAll("[data-dispatch-chat-row]")).toHaveLength(
+      1,
+    );
+    expect(container.textContent).toContain("Current Dispatch work");
+    expect(container.textContent).not.toContain("Earlier Dispatch work");
+    expect(clientState.switchThread).not.toHaveBeenCalled();
+    expect(clientState.lifecycleOptions).toHaveBeenLastCalledWith({
+      autoCreate: false,
+      includeExternal: false,
+    });
+  });
+
+  it("honors the stored external-chats preference and toggles it from the Chats header (chat-first)", async () => {
+    localStorage.setItem("dispatch.chat-history.source", "all");
+    await renderChatFirst({}, "/chat/active-thread");
+
+    const toggle = must(
+      sectionOf("chats")?.querySelector<HTMLButtonElement>(
+        ".dispatch-side-sec [data-dispatch-chat-source-toggle]",
+      ),
+    );
+    expect(toggle.getAttribute("aria-pressed")).toBe("true");
+    expect(toggle.getAttribute("aria-label")).toBe("Show local chats");
+    for (const ownership of ["mine", "shared"]) {
+      expect(clientState.listQueries).toHaveBeenCalledWith(
+        expect.objectContaining({ ownership, includeExternal: true }),
+      );
+    }
+
+    clientState.listQueries.mockClear();
+    await act(async () => toggle.click());
+    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    for (const ownership of ["mine", "shared"]) {
+      expect(clientState.listQueries).toHaveBeenCalledWith(
+        expect.objectContaining({ ownership, includeExternal: false }),
+      );
+    }
+    expect(localStorage.getItem("dispatch.chat-history.source")).toBe("local");
+  });
+
+  it("lists shared chats with a viewer-only menu and loads more (chat-first)", async () => {
+    clientState.sharedThreads = Array.from({ length: 6 }, (_, index) => ({
+      id: `shared-${index}`,
+      title: `Shared work ${index}`,
+      preview: "",
+      messageCount: 1,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      ownerEmail: "colleague@example.com",
+      accessBasis: index === 0 ? "direct" : "organization",
+      visibility: "organization",
+    }));
+    clientState.sharedHasMore = true;
+    await renderChatFirst({}, "/chat/shared-0");
+
+    for (let index = 0; index < 6; index += 1) {
+      expect(chatRow(`shared-${index}`), `shared-${index}`).not.toBeNull();
+    }
+    expect(chatRow("shared-0")?.getAttribute("aria-current")).toBe("page");
+    await clickText(container, "mvpShell.loadMore");
+    expect(clientState.loadMore).toHaveBeenCalledOnce();
+
+    await openChatMenu("shared-0");
+    const labels = menuLabels();
+    expect(labels).toEqual(
+      expect.arrayContaining(["mvpShell.pinChat", "mvpShell.copy"]),
+    );
+    for (const ownerAction of [
+      "mvpShell.renameChat",
+      "mvpShell.archiveChat",
+      "mvpShell.delete",
+    ]) {
+      expect(labels).not.toContain(ownerAction);
+    }
+  });
+
+  it("archives the active owned chat before opening New chat (chat-first)", async () => {
+    let settle!: (value: boolean) => void;
+    clientState.archiveThread.mockReturnValue(
+      new Promise<boolean>((resolve) => {
+        settle = resolve;
+      }),
+    );
+    await renderChatFirst({}, "/chat/active-thread");
+    await openChatMenu("active-thread");
+    await clickText(document.body, "mvpShell.archiveChat");
+    expect(clientState.archiveThread).toHaveBeenCalledWith("active-thread");
+    expect(clientState.createThread).not.toHaveBeenCalled();
+    await act(async () => settle(true));
+    expect(clientState.createThread).toHaveBeenCalledOnce();
+    expect(clientState.switchThread).toHaveBeenCalledWith("new-thread");
+  });
+
+  it("rolls back a failed archive, toasts once and keeps the active chat (chat-first)", async () => {
+    vi.mocked(toast.error).mockClear();
+    clientState.archiveThread.mockResolvedValue(false);
+    await renderChatFirst({}, "/chat/active-thread");
+    await openChatMenu("active-thread");
+    await clickText(document.body, "mvpShell.archiveChat");
+    expect(chatRow("active-thread")).not.toBeNull();
+    expect(clientState.createThread).not.toHaveBeenCalled();
+    expect(clientState.switchThread).not.toHaveBeenCalled();
+    expect(toast.error).toHaveBeenCalledExactlyOnceWith("Failed to save");
+  });
+
+  it("pins and renames owned rows through the adapter (chat-first)", async () => {
+    await renderChatFirst({}, "/chat/active-thread");
+    await openChatMenu("older-thread");
+    expect(menuLabels()).toEqual([
+      "mvpShell.pinChat",
+      "mvpShell.renameChat",
+      "mvpShell.copy",
+      "mvpShell.watchSession",
+      "mvpShell.archiveChat",
+      "mvpShell.delete",
+    ]);
+    await clickText(document.body, "mvpShell.pinChat");
+    expect(clientState.pinThread).toHaveBeenCalledWith("older-thread", true);
+
+    await openChatMenu("older-thread");
+    await clickText(document.body, "mvpShell.renameChat");
+    const input = must(
+      container.querySelector<HTMLInputElement>(".dispatch-side-rename"),
+    );
+    await act(async () => {
+      setInputValue(input, "Revised work");
+    });
+    await act(async () => {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    expect(clientState.renameThread).toHaveBeenCalledWith(
+      "older-thread",
+      "Revised work",
+    );
+    expect(clientState.createThread).not.toHaveBeenCalled();
+  });
+
+  it("asks before deleting a chat and cancels without deleting", async () => {
+    await renderChatFirst({}, "/chat/active-thread");
+    await openChatMenu("older-thread");
+    await clickText(document.body, "mvpShell.delete");
+
+    const dialog = must(document.body.querySelector('[role="alertdialog"]'));
+    expect(dialog.textContent).toContain("mvpShell.deleteTitle");
+    await clickText(dialog, "mvpShell.cancel");
+    expect(chatRow("older-thread")).not.toBeNull();
+  });
+
+  it.each([false])(
     "keeps the proven-owned active empty chat and hides inactive blanks (chat-first %s)",
     async (chatFirstMode) => {
       clientState.mineThreads = [];
@@ -2633,7 +2849,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it.each([false, true])(
+  it.each([false])(
     "renders server Shared attribution, five-row disclosure and paging (chat-first %s)",
     async (chatFirstMode) => {
       clientState.sharedThreads = Array.from({ length: 6 }, (_, index) => ({
@@ -2714,42 +2930,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it("lists chats above the apps rail", async () => {
-    await act(async () => {
-      root.render(
-        <MemoryRouter initialEntries={["/chat/active-thread"]}>
-          <TooltipProvider>
-            <NavContent
-              chatFirstMode
-              chatFirstApps={[{ id: "alpha", name: "Alpha" }]}
-            />
-          </TooltipProvider>
-        </MemoryRouter>,
-      );
-    });
-
-    const chat = [...container.querySelectorAll("button, a")].find((node) =>
-      node.textContent?.includes("Current Dispatch work"),
-    );
-    const rail = container.querySelector("[data-chat-first-apps-rail]");
-    expect(chat).toBeDefined();
-    expect(rail).not.toBeNull();
-    expect(
-      chat!.compareDocumentPosition(rail!) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-  });
-
-  it("puts the chat source toggle in the first chat section header", async () => {
-    await renderHistory(true);
-
-    const toggles = container.querySelectorAll(
-      "[data-dispatch-chat-source-toggle]",
-    );
-    expect(toggles).toHaveLength(1);
-    expect(toggles[0]!.parentElement!.textContent).toBe("My chats");
-  });
-
-  it.each([false, true])(
+  it.each([false])(
     "passes the persisted external source toggle to both ownership queries (chat-first %s)",
     async (chatFirstMode) => {
       await renderHistory(chatFirstMode);
@@ -2767,7 +2948,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it.each([false, true])(
+  it.each([false])(
     "archives the active owned chat before opening New chat (chat-first %s)",
     async (chatFirstMode) => {
       let settle!: (value: boolean) => void;
@@ -2787,7 +2968,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it.each([false, true])(
+  it.each([false])(
     "rolls back a failed archive, toasts once and keeps the active chat (chat-first %s)",
     async (chatFirstMode) => {
       vi.mocked(toast.error).mockClear();
@@ -2802,7 +2983,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it.each([false, true])(
+  it.each([false])(
     "pins and renames owned rows through the adapter (chat-first %s)",
     async (chatFirstMode) => {
       await renderHistory(chatFirstMode);
@@ -2835,7 +3016,7 @@ describe("Dispatch NavContent", () => {
     },
   );
 
-  it.each([false, true])(
+  it.each([false])(
     "renders app row actions as text-only menu items (chat-first %s)",
     async (chatFirstMode) => {
       await renderHistory(chatFirstMode);

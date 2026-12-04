@@ -67,6 +67,12 @@ interface MentionPopoverProps {
    * otherwise jump to the top.
    */
   keepSectionOrder?: boolean;
+  /** Sections drawn before every other section, in this order. */
+  leadingSections?: readonly string[];
+  /** Shows at most this many rows in each section; typing narrows the rest. */
+  maxRowsPerSection?: number;
+  /** Shows the move / pick / close keys under the @ list and on the highlighted row. */
+  showKeyHints?: boolean;
   /** The editor keeps focus and points here with aria-controls and aria-activedescendant. */
   listboxId?: string;
   onActiveOptionChange?: (optionId: string | undefined) => void;
@@ -207,6 +213,9 @@ export const MentionPopover = forwardRef<
     onClose,
     density = "default",
     keepSectionOrder = false,
+    leadingSections,
+    maxRowsPerSection,
+    showKeyHints = false,
     listboxId: listboxIdProp,
     onActiveOptionChange,
   } = props;
@@ -239,13 +248,12 @@ export const MentionPopover = forwardRef<
           defaultValue: "Other",
         });
       default:
+        if (leadingSections?.includes(section)) return section;
         // A provider label is usually an app catalog key; a plain one comes back as itself.
         return t(section, { defaultValue: section });
     }
   };
 
-  const itemCount =
-    type === "@" ? mentionItems.length : commands.length + skills.length;
   // Focus stays in the editor, so Retry is a row above the items, at -1,
   // for the arrow keys to reach.
   const retryable = type === "@" && !!error && !!onRetry;
@@ -263,12 +271,23 @@ export const MentionPopover = forwardRef<
     const groups = new Map<string, MentionItem[]>();
     for (const item of mentionItems) {
       const section = item.section || "Other";
-      if (!groups.has(section)) groups.set(section, []);
-      groups.get(section)!.push(item);
+      const items = groups.get(section) ?? [];
+      groups.set(section, items);
+      if (maxRowsPerSection === undefined || items.length < maxRowsPerSection)
+        items.push(item);
+    }
+    const sorted: { section: string; items: MentionItem[] }[] = [];
+    for (const section of leadingSections ?? []) {
+      const items = groups.get(section);
+      if (!items) continue;
+      sorted.push({ section, items });
+      groups.delete(section);
     }
     if (keepSectionOrder)
-      return [...groups].map(([section, items]) => ({ section, items }));
-    const sorted: { section: string; items: MentionItem[] }[] = [];
+      return [
+        ...sorted,
+        ...[...groups].map(([section, items]) => ({ section, items })),
+      ];
     const knownSections = new Set([
       "Agents",
       "Connected Agents",
@@ -298,11 +317,19 @@ export const MentionPopover = forwardRef<
       sorted.push({ section: "Other", items: groups.get("Other")! });
     }
     return sorted;
-  }, [type, mentionItems, keepSectionOrder]);
+  }, [
+    type,
+    mentionItems,
+    keepSectionOrder,
+    leadingSections,
+    maxRowsPerSection,
+  ]);
 
   const flatMentionItems = React.useMemo(() => {
     return groupedMentions.flatMap((g) => g.items);
   }, [groupedMentions]);
+  const itemCount =
+    type === "@" ? flatMentionItems.length : commands.length + skills.length;
 
   useEffect(() => {
     setSelectedIndex((current) => (current === 0 ? current : 0));
@@ -537,6 +564,15 @@ export const MentionPopover = forwardRef<
                                 )}
                               </>
                             )}
+                            {showKeyHints && idx === selectedIndex ? (
+                              <span
+                                aria-hidden="true"
+                                data-mention-key-hint
+                                className="ms-auto shrink-0 text-[0.6875rem] leading-4 text-muted-foreground"
+                              >
+                                ↵
+                              </span>
+                            ) : null}
                           </button>
                         );
                       })}
@@ -662,6 +698,27 @@ export const MentionPopover = forwardRef<
                 })()}
           </div>
         )}
+        {type === "@" && showKeyHints ? (
+          <div
+            aria-hidden="true"
+            data-mention-key-hints
+            className="mt-1 flex items-center gap-3 border-t border-border px-2 pt-1.5 pb-0.5 text-[0.6875rem] leading-4 text-muted-foreground"
+          >
+            <span>
+              {t("agentChat.mentions.keyHintMove", {
+                defaultValue: "↑↓ move",
+              })}
+            </span>
+            <span>
+              {t("agentChat.mentions.keyHintPick", { defaultValue: "↵ tag" })}
+            </span>
+            <span>
+              {t("agentChat.mentions.keyHintClose", {
+                defaultValue: "esc close",
+              })}
+            </span>
+          </div>
+        ) : null}
       </PopoverContent>
     </Popover>
   );

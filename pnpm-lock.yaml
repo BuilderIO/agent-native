@@ -6660,6 +6660,9 @@ importers:
       '@agent-native/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@agent-native/design-system':
+        specifier: workspace:*
+        version: link:../../packages/design-system
       '@agent-native/dispatch':
         specifier: workspace:*
         version: link:../../packages/dispatch
