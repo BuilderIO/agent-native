@@ -67,12 +67,15 @@ import {
 import { resolveSecret } from "./credential-provider.js";
 import { canonicalFrameworkPathname } from "./framework-route-prefix.js";
 import {
+  DESKTOP_OAUTH_HANDOFF_HEADER,
   decodeOAuthState,
+  desktopOAuthHandoffScheme,
   encodeOAuthState,
   getAppUrl,
   logOAuthStateDecodeFailure,
   oauthErrorPage,
   resolveOAuthRedirectUri,
+  workspaceOAuthFlowCookieName,
   type OAuthStatePayload,
 } from "./google-oauth.js";
 import { queryEchoSafeRedirect } from "./query-echo-safe-redirect.js";
@@ -518,7 +521,14 @@ export async function handleWorkspaceProviderOAuthStart(
         orgId,
         app: appId,
         scope: orgContext.oauthScope,
-        ...(useRootGoogleCallback ? { provider: providerId } : {}),
+        ...(useRootGoogleCallback
+          ? {
+              provider: providerId,
+              handoffScheme: desktopOAuthHandoffScheme(
+                getRequestHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
+              ),
+            }
+          : {}),
         flowId,
       });
       const flow: WorkspaceProviderOAuthFlow = {
@@ -2476,7 +2486,7 @@ function flowCookieName(
   provider: GenericWorkspaceOAuthProvider,
   flowId: string,
 ): string {
-  return `an_workspace_oauth_${provider}_${flowId}`;
+  return workspaceOAuthFlowCookieName(provider, flowId);
 }
 
 function legacyFlowCookieName(provider: GenericWorkspaceOAuthProvider): string {
