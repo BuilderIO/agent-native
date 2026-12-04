@@ -5,6 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   decodeOAuthState,
   decodeNetlifyPreviewGoogleOAuthRelayState,
+  DESKTOP_OAUTH_HANDOFF_SCHEMES,
+  desktopOAuthHandoffPage,
+  desktopOAuthHandoffScheme,
   encodeOAuthState,
   encodeNetlifyPreviewGoogleOAuthRelayState,
   AGENT_NATIVE_GOOGLE_OAUTH_RELAY_SECRET_ENV,
@@ -15,6 +18,7 @@ import {
   OAUTH_STATE_MAX_AGE_SECONDS,
   oauthCallbackOwner,
   resolveOAuthOwner,
+  workspaceOAuthFlowCookieName,
 } from "./google-oauth.js";
 
 const sessionMock = vi.hoisted(() => ({
@@ -490,5 +494,75 @@ describe("resolveOAuthOwner", () => {
       owner: "signed-in@example.com",
       hasProductionSession: true,
     });
+  });
+});
+
+describe("desktop OAuth handoff state", () => {
+  it("accepts only the desktop app's own link schemes", () => {
+    for (const scheme of DESKTOP_OAUTH_HANDOFF_SCHEMES) {
+      expect(desktopOAuthHandoffScheme(scheme)).toBe(scheme);
+    }
+    for (const value of ["javascript", "https", "", undefined, 1, ["t3code"]]) {
+      expect(desktopOAuthHandoffScheme(value)).toBeUndefined();
+    }
+  });
+
+  it("signs an allowed scheme into the state and drops any other", () => {
+    const marked = encodeOAuthState({
+      redirectUri: FALLBACK_URI,
+      handoffScheme: "t3code-dev",
+    });
+    const unknown = encodeOAuthState({
+      redirectUri: FALLBACK_URI,
+      handoffScheme: "javascript",
+    });
+    const forged = signRawState(
+      Buffer.from(
+        JSON.stringify({
+          n: "n",
+          r: FALLBACK_URI,
+          t: Math.floor(Date.now() / 1000),
+          hs: "javascript",
+        }),
+      ).toString("base64url"),
+    );
+
+    expect(decodeOAuthState(marked, FALLBACK_URI)).toMatchObject({
+      ok: true,
+      handoffScheme: "t3code-dev",
+    });
+    expect(decodeOAuthState(unknown, FALLBACK_URI)).toMatchObject({
+      ok: true,
+      handoffScheme: undefined,
+    });
+    expect(decodeOAuthState(forged, FALLBACK_URI)).toMatchObject({
+      ok: true,
+      handoffScheme: undefined,
+    });
+  });
+
+  it("names the flow cookie the callback checks", () => {
+    expect(workspaceOAuthFlowCookieName("gmail", "flow-1")).toBe(
+      "an_workspace_oauth_gmail_flow-1",
+    );
+  });
+
+  it("renders an uncached, escaped link back to the app", async () => {
+    const response = desktopOAuthHandoffPage("t3code", 'code=a&state=b"<x');
+    const html = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Type")).toBe(
+      "text/html; charset=utf-8",
+    );
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+    const href = "t3code://app/oauth-callback?code=a&amp;state=b&quot;&lt;x";
+    expect(html).toContain(
+      `<meta http-equiv="refresh" content="0;url=${href}">`,
+    );
+    expect(html).toContain(`<a href="${href}"`);
+    expect(html).toContain("Return to Agent-Native");
+    expect(html).not.toContain('b"<x');
   });
 });
