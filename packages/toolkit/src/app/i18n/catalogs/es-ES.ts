@@ -327,6 +327,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agente",
   "common.you": "Tú",
   "agentPanel.mode": "Modo",
+  "agentPanel.hostChatFailed": "No se pudo enviar al chat. Inténtalo de nuevo.",
+  "agentPanel.hostChatDraft":
+    "Este chat no admite borradores. Escribe tu solicitud en el chat.",
+  "agentPanel.hostChatAttachments":
+    "Este chat no puede recibir estos archivos adjuntos.",
+  "agentPanel.hostChatTextOnly":
+    "Solo se envió el texto. Este chat no puede recibir archivos adjuntos.",
   "agentPanel.uiMode": "Interfaz de usuario",
   "agentPanel.keyScope": "Ámbito de la clave",
   "agentPanel.personalKeyScope": "Personal",

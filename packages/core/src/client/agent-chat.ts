@@ -35,6 +35,7 @@ import {
   isInFrame,
   isTrustedFrameMessage,
 } from "./frame.js";
+import { getHostChat, submitToHostChat } from "./host-chat.js";
 import {
   isOpenAiMcpAppHost,
   sendMcpAppHostMessage,
@@ -1409,10 +1410,10 @@ function submitsMessage(opts: AgentChatMessage): boolean {
   return opts.submit !== false && !!opts.message.trim();
 }
 
-/** A submitted prompt that leaves this page for Builder or an MCP host. */
+/** A submitted prompt that leaves this page for Builder or a host chat. */
 function trackRoutedSend(
   opts: AgentChatMessage,
-  routedTo: "builder" | "mcp_host",
+  routedTo: "builder" | "mcp_host" | "desktop_host",
   submitMessageId: string | undefined,
   requestMode: string | undefined,
 ): void {
@@ -1427,11 +1428,47 @@ function trackRoutedSend(
   });
 }
 
+function submitToHostChatFromAgentChat(
+  opts: AgentChatMessage,
+  tabId: string,
+  submitMessageId: string | undefined,
+) {
+  const host = getHostChat();
+  const requestMode = normalizeAgentChatRequestMode(
+    opts.requestMode ?? opts.mode,
+  );
+  trackRoutedSend(
+    opts,
+    host === "desktop" ? "desktop_host" : "mcp_host",
+    submitMessageId,
+    requestMode,
+  );
+  return submitToHostChat({
+    message: opts.message,
+    context: opts.context,
+    contextLabel: opts.contextLabel,
+    submit: opts.submit,
+    images: opts.images,
+    attachments: opts.attachments,
+    mode: requestMode,
+    background: opts.background,
+    openSidebar: opts.openSidebar,
+    submitMessageId,
+    tabId,
+  });
+}
+
 function sendToAgentChatInternal(
   opts: AgentChatMessage,
   forceMcpAppWrapperRelay = false,
 ): string {
   const tabId = opts.tabId ?? generateTabId();
+  // An app embedded in a host chat has no chat of its own; every prompt goes
+  // to the host, and a host that does not take it shows an error.
+  if (getHostChat()) {
+    void submitToHostChatFromAgentChat(opts, tabId, opts.submitMessageId);
+    return tabId;
+  }
   const actionScope =
     opts.actionScope === undefined
       ? undefined
@@ -1655,6 +1692,13 @@ export function sendToAgentChatAndConfirm(
   const tabId = opts.tabId ?? generateTabId();
   if (typeof window === "undefined") {
     return Promise.resolve({ tabId, delivered: false, reason: "no-window" });
+  }
+  if (getHostChat()) {
+    return submitToHostChatFromAgentChat(
+      opts,
+      tabId,
+      options?.submitMessageId,
+    ).then((result) => ({ tabId, ...result }));
   }
   if (
     (opts.chatTarget !== "local" &&

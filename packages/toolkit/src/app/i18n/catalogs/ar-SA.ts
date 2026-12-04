@@ -309,6 +309,12 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "الوكيل",
   "common.you": "أنت",
   "agentPanel.mode": "الوضع",
+  "agentPanel.hostChatFailed": "تعذّر الإرسال إلى الدردشة. حاول مرة أخرى.",
+  "agentPanel.hostChatDraft":
+    "لا يمكن لهذه الدردشة حفظ مسودة. اكتب طلبك في الدردشة.",
+  "agentPanel.hostChatAttachments": "لا يمكن لهذه الدردشة استلام هذه المرفقات.",
+  "agentPanel.hostChatTextOnly":
+    "تم إرسال النص فقط. لا يمكن لهذه الدردشة استلام المرفقات.",
   "agentPanel.uiMode": "واجهة المستخدم",
   "agentPanel.keyScope": "نطاق المفتاح",
   "agentPanel.personalKeyScope": "شخصي",

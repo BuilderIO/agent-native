@@ -326,6 +326,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agent",
   "common.you": "Vous",
   "agentPanel.mode": "Mode",
+  "agentPanel.hostChatFailed": "Impossible d'envoyer au chat. Réessayez.",
+  "agentPanel.hostChatDraft":
+    "Ce chat ne peut pas contenir de brouillon. Saisissez votre demande dans le chat.",
+  "agentPanel.hostChatAttachments":
+    "Ce chat ne peut pas recevoir ces pièces jointes.",
+  "agentPanel.hostChatTextOnly":
+    "Seul le texte a été envoyé. Ce chat ne peut pas recevoir de pièces jointes.",
   "agentPanel.uiMode": "Interface utilisateur",
   "agentPanel.keyScope": "Portée de la clé",
   "agentPanel.personalKeyScope": "Personnelle",

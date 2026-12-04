@@ -304,6 +304,11 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "एजेंट",
   "common.you": "आप",
   "agentPanel.mode": "मोड",
+  "agentPanel.hostChatFailed": "चैट पर नहीं भेजा जा सका। फिर से कोशिश करें।",
+  "agentPanel.hostChatDraft":
+    "यह चैट ड्राफ़्ट नहीं रख सकता। अपना अनुरोध चैट में टाइप करें।",
+  "agentPanel.hostChatAttachments": "यह चैट ये अटैचमेंट नहीं ले सकता।",
+  "agentPanel.hostChatTextOnly": "केवल टेक्स्ट भेजा गया। यह चैट अटैचमेंट नहीं ले सकता।",
   "agentPanel.uiMode": "यूआई",
   "agentPanel.keyScope": "कुंजी का दायरा",
   "agentPanel.personalKeyScope": "व्यक्तिगत",

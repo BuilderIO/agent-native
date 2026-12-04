@@ -309,6 +309,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "에이전트",
   "common.you": "사용자",
   "agentPanel.mode": "모드",
+  "agentPanel.hostChatFailed": "채팅으로 보내지 못했습니다. 다시 시도하세요.",
+  "agentPanel.hostChatDraft":
+    "이 채팅은 초안을 보관할 수 없습니다. 채팅에 요청을 입력하세요.",
+  "agentPanel.hostChatAttachments":
+    "이 채팅은 이 첨부 파일을 받을 수 없습니다.",
+  "agentPanel.hostChatTextOnly":
+    "텍스트만 보냈습니다. 이 채팅은 첨부 파일을 받을 수 없습니다.",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "키 범위",
   "agentPanel.personalKeyScope": "개인",
