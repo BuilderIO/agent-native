@@ -3,6 +3,18 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-03
+
+### Added
+
+- Agents connected to Analytics through MCP can now read monitors, status pages, usage stats, SEO reports and the dbt repository and index schedule, and find and use its tools for explorer views, session reports, data notes and key dates, the Content view's collection setup, dashboard copies and certification, and GitHub folder sync. They ask you first before saving a data note, key date or explorer view, updating a session report, setting up the Content view's collection, certifying a dashboard, or applying or exporting a dashboard folder's GitHub sync. Deleting things, setting up alerts, monitors and status pages, editing the data dictionary, relinking a folder to GitHub and running the Content view's collection stay in the app.
+
+## 2026-12-02
+
+### Fixed
+
+- X collection on the Content view now reads posts through TwitterAPI.io with the saved TwitterAPI.io API key, still stopping before $25 a month.
+
 ## 2026-11-26
 
 ### Added
@@ -1313,25 +1325,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 - Notion content calendars now discover the matching database by schema instead of relying on one workspace's database ID.
 - Pylon dashboard reads now use the paginated issue search API while preserving existing dashboard compatibility.
 - Slack reads no longer join channels automatically, resolve message authors in bulk, and report pagination coverage explicitly.
-
-## 2026-07-16
-
-### Improved
-
-- Dashboard lists load in one stable order without popping between intermediate results
-- Recurring signed-in users can now be viewed as weekly bars by template.
-
-### Fixed
-
-- Dashboard filter defaults can now be changed reliably without unrelated chart errors blocking the edit.
-- Fixed dashboard filter dropdown text alignment
-- The Analytics agent can now duplicate a chart and place the copy beside it in one edit.
-
-## 2026-07-15
-
-### Fixed
-
-- Daily dashboard emails now include the complete dashboard screenshot
-- Fixed the agent discarding a successful dashboard edit and replacing it with an unrelated data-source message
 
 For the full list of updates, see the [changelog folder](./changelog/).

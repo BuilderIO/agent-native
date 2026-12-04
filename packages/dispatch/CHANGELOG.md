@@ -1,5 +1,28 @@
 # @agent-native/dispatch
 
+## 0.43.9
+
+### Patch Changes
+
+- 11352a0: Let a Dispatch app list app-owned downloads in its account menu through `extensions.utilityLinks`.
+- 9e998e5: Show notifications in a Notifications row in the Dispatch sidebar, and archive dismissed notifications through a new `archive-notification` action (also available to the agent) instead of deleting them. `NotificationsBell` now shows its text in the reader's language, which changes its English empty state to "No notifications yet." and its accessible name to "Notifications, N unread", and accepts `variant="sidebar"`, `collapsed` and `side`.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [98823be]
+- Updated dependencies [21437af]
+- Updated dependencies [d30a932]
+- Updated dependencies [b9fefec]
+- Updated dependencies [8af2e00]
+- Updated dependencies [9f8c305]
+- Updated dependencies [9e998e5]
+- Updated dependencies [3b409d4]
+- Updated dependencies
+- Updated dependencies [22fbd60]
+- Updated dependencies [f248dca]
+- Updated dependencies [ecef7f0]
+- Updated dependencies [a367a63]
+  - @agent-native/toolkit@0.238.0
+  - @agent-native/agentkit@0.238.0
+
 ## 0.43.8
 
 ### Patch Changes
@@ -1786,15 +1809,5 @@
 - Updated dependencies [db91905]
 - Updated dependencies
   - @agent-native/toolkit@0.17.3
-
-## 0.31.24
-
-### Patch Changes
-
-- 65a3b88: Keep shared feedback controls clear of the environment badge and editor chrome.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [65a3b88]
-- Updated dependencies
-  - @agent-native/toolkit@0.17.2
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

@@ -1,5 +1,26 @@
 # @agent-native/toolkit
 
+## 0.238.0
+
+### Patch Changes
+
+- 98823be: Settings has an Approvals page again, in the Agent group (`/settings/approvals`; old `/agent#approvals` links land there). The redesigned Settings had dropped the Agent page's Approvals tab, so the No approvals switch could not be reached. The page now also lists the actions the app's own agent can ask about before running, each with its plain name, what it does, and whether it asks. A switch on each row sets or undoes the same "Always allow" the approval card saves. Actions declared with `allowPersistentApproval: false` show as locked, and their switch stays on. No approvals no longer skips their approval, in the app's agent or over MCP, and the page says which actions it covers. A new `list-tool-approval-policies` action, callable only from the app's own signed-in page, backs the list.
+- 21437af: Add the per-user `ask-before-reversible-writes` setting, off by default. The reversible-write approval rule (`reversibleWriteNeedsApproval`, `createReversibleWriteApprovalPolicy`) now asks only when it is on and no-approvals mode is off, instead of when `no-approvals` was turned on and then off again. The Agent settings Approvals tab gets an "Ask before agents change rows" switch for it, shown only in apps with an action that uses the rule (reported by the agent-chat capabilities route as `x-agent-native-ask-before-row-changes`) or while the setting is on.
+- d30a932: Link automation creation cards directly to the accessible automation details.
+- b9fefec: Let a Builder.io connect button choose which side its chooser opens on, so a button near the right edge of a narrow screen keeps the chooser on screen.
+- 8af2e00: Builder no longer swaps a model id it doesn't list for an older model or the default; it still upgrades a retired id to its newer version, and the gateway rejects an unknown one itself. Model labels show such an id as it will run, and the "Builder fallback" label is removed (Builder no longer falls back): `getModelOptionLabel` and `getBuilderModelOptionLabel` drop their fallback-label argument, and `ResourceEditor` drops its `builderFallbackLabel` prop. Saving a Builder model (the app model default, saved model selections, `set-agent-engine` and `manage-agent-engine set-app-default`) now fails with "doesn't offer" when the gateway's list lacks it, and with "can't be read right now" (503) when that list can't be read, instead of judging it against the bundled list. Saved selections keep their Builder ids while the list can't be read. The `BUILDER_SUPPORTED_MODELS` export is removed: use `engine.supportedModels` for the live list, or `BUILDER_MODEL_CONFIG.supportedModels` for the bundled one.
+- 9f8c305: A `Dialog` or `AlertDialog` that mounts closed and has never been open no longer scans the page for open layers. Pages that mount many closed dialogs, such as a Content table with menus and pickers in every row, no longer freeze for a moment each time such a table appears.
+- 9e998e5: Show notifications in a Notifications row in the Dispatch sidebar, and archive dismissed notifications through a new `archive-notification` action (also available to the agent) instead of deleting them. `NotificationsBell` now shows its text in the reader's language, which changes its English empty state to "No notifications yet." and its accessible name to "Notifications, N unread", and accepts `variant="sidebar"`, `collapsed` and `side`.
+- 3b409d4: Make the copyable external-agent setup prompt available by default in chat and in MCP settings.
+- Release all public npm packages with a patch version bump.
+- 22fbd60: Point social sign-in setup to deployment environment variables instead of storing credentials that sign-in cannot read.
+- f248dca: Add a `keepTrailingBlankLine` option to `useCollabReconcile` and `applyDocSurgically`. Set it false when the editor shows a draft built from the incoming value, so another writer's text in the page's empty last line replaces that line instead of landing above it.
+- ecef7f0: `useCollabReconcile` recognises a value the editor already shows even when the editor's text differs from it only in ways applying it wouldn't change, such as the empty paragraph kept at the end. It used to schedule an apply of that value for the next tick, and anything typed in between was replaced by it. Now, when the text doesn't match, the hook parses the value and asks the surgical apply whether it would change the doc; if not, it records the value as applied and schedules nothing. It skips that parse while someone is typing.
+- a367a63: `StreamingHtmlFrame` accepts `headMarkup`, app-owned markup placed in the frame's head ahead of the streaming script.
+- Updated dependencies
+  - @agent-native/agentkit@0.238.0
+  - @agent-native/design-system@0.238.0
+
 ## 0.237.2
 
 ### Patch Changes
@@ -1882,13 +1903,6 @@
 ### Patch Changes
 
 - db91905: Standardize Agent-Native product naming while preserving compatibility aliases for existing releases and profiles.
-- Release all public npm packages with a patch version bump.
-
-## 0.17.2
-
-### Patch Changes
-
-- 65a3b88: Keep shared feedback controls clear of the environment badge and editor chrome.
 - Release all public npm packages with a patch version bump.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

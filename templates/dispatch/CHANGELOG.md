@@ -3,6 +3,18 @@
 All notable user-facing changes to Agent-Native Dispatch are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-03
+
+### Added
+
+- Added a public download page for the Agent-Native desktop app, linked from the account menu.
+
+## 2026-11-30
+
+### Added
+
+- Notifications, including usage alerts, now appear under Notifications in the sidebar, next to Admin and Settings.
+
 ## 2026-11-29
 
 ### Added
