@@ -67,6 +67,17 @@ function detectPlatform(): PlatformId | null {
   return null;
 }
 
+function assetsForKinds(
+  release: DesktopRelease | undefined,
+  kinds: readonly string[],
+): ReleaseAsset[] {
+  if (!release) return [];
+  return kinds.flatMap((kind) => {
+    const asset = release.assets.find((a) => a.kind === kind);
+    return asset ? [asset] : [];
+  });
+}
+
 function pickAsset(
   release: DesktopRelease | undefined,
   kinds: readonly string[],
@@ -115,12 +126,29 @@ export default function DownloadPage() {
       ? detectedLabel
       : null;
 
-  const archLabel = (asset: ReleaseAsset) =>
-    asset.kind === "mac-arm64"
-      ? t("desktopDownload.appleSilicon")
-      : asset.kind === "mac-x64"
-        ? t("desktopDownload.intel")
-        : null;
+  const assetLabel = (asset: ReleaseAsset) => {
+    switch (asset.kind) {
+      case "mac-arm64":
+        return t("desktopDownload.appleSilicon");
+      case "mac-x64":
+        return t("desktopDownload.intel");
+      case "mac-universal":
+      case "linux-appimage":
+        return t("desktopDownload.universal");
+      case "linux-deb":
+        return t("desktopDownload.debian");
+      case "linux-rpm":
+        return t("desktopDownload.rpm");
+      default:
+        return t("desktopDownload.installer");
+    }
+  };
+  const extension = (asset: ReleaseAsset) => asset.name.split(".").pop();
+  const primaryAssets = primary
+    ? assetsForKinds(release, primary.variant.kinds)
+    : [];
+  const alternative =
+    primaryAssets.find((a) => a.url !== primary?.asset.url) ?? null;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -156,6 +184,9 @@ export default function DownloadPage() {
             <h1 className="text-[28px] font-medium tracking-tight sm:text-[56px] sm:leading-[1.05]">
               {t("desktopDownload.title")}
             </h1>
+            <p className="mt-6 max-w-[560px] text-base leading-snug text-muted-foreground sm:text-lg">
+              {t("desktopDownload.subtitle")}
+            </p>
 
             <div className="mt-10 flex flex-col items-center gap-3">
               {primary ? (
@@ -173,7 +204,10 @@ export default function DownloadPage() {
                     {started
                       ? t("desktopDownload.downloadStarted")
                       : t("desktopDownload.downloadFor", {
-                          platform: primary.variant.label,
+                          platform:
+                            primary.asset.kind === "mac-arm64"
+                              ? t("desktopDownload.appleSilicon")
+                              : primary.variant.label,
                         })}
                   </a>
                 </Button>
@@ -190,16 +224,14 @@ export default function DownloadPage() {
                 <Skeleton className="h-10 w-[252px] rounded-md" />
               )}
 
-              {primary ? (
-                <p className="text-xs text-muted-foreground">
-                  {[
-                    t("desktopDownload.version", { version: release?.version }),
-                    archLabel(primary.asset),
-                    primary.asset.name.split(".").pop(),
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
+              {primary && alternative ? (
+                <a
+                  href={alternative.url}
+                  download
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {assetLabel(alternative)}
+                </a>
               ) : null}
 
               {started && primary ? (
@@ -226,15 +258,15 @@ export default function DownloadPage() {
           </div>
         </section>
 
-        {available.length > 1 ? (
+        {available.length > 0 ? (
           <section>
             <div className="mx-auto flex max-w-[1300px] items-center border-x border-b border-border/40 px-6 py-5 sm:px-8">
               <span className="font-mono text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
                 {t("desktopDownload.allPlatforms")}
               </span>
             </div>
-            <div className="mx-auto grid max-w-[1300px] grid-cols-1 border-x border-b border-border/40 sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
-              {available.map(({ variant, asset }, index) => {
+            <div className="mx-auto grid max-w-[1300px] grid-cols-1 border-x border-b border-border/40 sm:grid-cols-3">
+              {available.map(({ variant }, index) => {
                 const Icon = variant.icon;
                 return (
                   <div
@@ -252,21 +284,22 @@ export default function DownloadPage() {
                       aria-hidden="true"
                     />
                     <h2 className="text-lg font-medium">{variant.label}</h2>
-                    <a
-                      href={asset.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-auto flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      <span>
-                        {t("desktopDownload.downloadFor", {
-                          platform: variant.label,
-                        })}
-                      </span>
-                      <span className="font-mono text-[11px] text-muted-foreground/70">
-                        {asset.name.split(".").pop()}
-                      </span>
-                    </a>
+                    <div className="-mx-3 flex flex-col items-stretch gap-0.5">
+                      {assetsForKinds(release, variant.kinds).map((asset) => (
+                        <a
+                          key={asset.url}
+                          href={asset.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                          <span>{assetLabel(asset)}</span>
+                          <span className="font-mono text-[11px] text-muted-foreground/70">
+                            {extension(asset)}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 );
               })}
