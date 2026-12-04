@@ -10,6 +10,7 @@ vi.mock("@agent-native/core/org", () => ({}));
 vi.mock("@agent-native/core/server", () => ({}));
 vi.mock("@agent-native/core/server/request-context", () => ({}));
 vi.mock("../../shared/builder-app.js", () => ({}));
+vi.mock("./an-studio.js", () => ({ isAnStudioEnabled: async () => false }));
 vi.mock("./an-studio-limits.js", () => ({}));
 vi.mock("./owner-access.js", () => ({}));
 vi.mock("./app-runs.js", () => ({ runFusionAgent: mocks.run }));
