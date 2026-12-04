@@ -66,11 +66,12 @@ await test("reports the failed operation without exposing private details", () =
   );
 });
 
-await test("includes only the pathname in sign-in failure context", () => {
+await test("includes only the Labs pathname in sign-in failure context", () => {
   assert.equal(
     qaEmailLinkFailurePath(
       "https://labs.agent-native.com/meeting-notes-2/sign-in?token=private",
     ),
     "/meeting-notes-2/sign-in",
   );
+  assert.equal(qaEmailLinkFailurePath("about:blank"), null);
 });

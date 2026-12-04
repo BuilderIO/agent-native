@@ -331,9 +331,10 @@ function qaSlotEmail(qaSlot = slot): string {
 }
 
 async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
-  const email = qaSlotEmail(qaSlot);
-  let stage = "navigate to the sign-in page";
+  let stage = "prepare the QA mailbox";
   try {
+    const email = qaSlotEmail(qaSlot);
+    stage = "navigate to the sign-in page";
     await page.goto(`${appBase}/sign-in`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
@@ -349,7 +350,7 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     await page.locator("#m-email").fill(email);
     const requestedAt = Date.now();
     stage = "submit the sign-in form";
-    await page.locator("#magic-link-submit").click();
+    await page.locator("#magic-link-submit").click({ timeout: 30_000 });
     stage = "wait for the magic-link confirmation";
     await page
       .locator("#magic-link-success")
@@ -372,7 +373,7 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     if (!response?.ok() || new URL(page.url()).origin !== origin)
       throw new Error("QA email-link landing refused");
     stage = "submit the email-link confirmation";
-    await page.locator('form button[type="submit"]').click();
+    await page.locator('form button[type="submit"]').click({ timeout: 30_000 });
     stage = "wait for the signed-in redirect";
     await page.waitForURL(
       (url) =>
@@ -613,6 +614,7 @@ async function main() {
   let activePage: Page | undefined;
   let sessionId: string | undefined;
   let failure: string | undefined;
+  let setupStage = "prepare the QA browser";
   let identityVerified = false;
   const cleanups: (() => Promise<void>)[] = [];
   try {
@@ -620,6 +622,7 @@ async function main() {
     repeatSignIn = signIn;
 
     if (provider === "browserbase") {
+      setupStage = "start the Browserbase session";
       const session = await bb<BrowserbaseSession>(
         "POST",
         "/sessions",
@@ -631,10 +634,13 @@ async function main() {
       console.log(`BB-SESSION-START: ${session.id}`);
       if (!session.connectUrl)
         throw new Error("Browserbase session has no connectUrl");
+      setupStage = "connect to the Browserbase session";
       browser = await chromium.connectOverCDP(session.connectUrl);
     } else {
+      setupStage = "launch the local browser";
       browser = await chromium.launch({ headless: true });
     }
+    setupStage = "prepare the browser page";
     const context =
       readOnlyMode || target.sharedObject
         ? await browser.newContext({ serviceWorkers: "block" })
@@ -766,7 +772,7 @@ async function main() {
     );
     failure =
       emailLinkMode && !identityVerified && !signInFailed
-        ? "QA email-link browser setup could not finish"
+        ? formatQaEmailLinkFailure(setupStage)
         : detail;
     const page = activePage;
     if (page && signInFailed) {

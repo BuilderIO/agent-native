@@ -49,6 +49,7 @@ export function formatQaEmailLinkFailure(stage: string): string {
   return `QA email-link verification did not complete while trying to ${stage}`;
 }
 
-export function qaEmailLinkFailurePath(pageUrl: string): string {
-  return new URL(pageUrl).pathname;
+export function qaEmailLinkFailurePath(pageUrl: string): string | null {
+  const url = new URL(pageUrl);
+  return url.origin === LABS_QA_ORIGIN ? url.pathname : null;
 }
