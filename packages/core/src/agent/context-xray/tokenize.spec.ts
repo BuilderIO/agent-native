@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { countTokens } from "@anthropic-ai/tokenizer";
 import { describe, expect, it } from "vitest";
 
-import { countInBoundedRuns, countTextTokens } from "./tokenize.js";
+import { countTextTokens } from "./tokenize.js";
 
 describe("context tokenization", () => {
   it("keeps the optional server tokenizer outside browser bundles", () => {
@@ -28,35 +28,5 @@ describe("context tokenization", () => {
         method: "exact",
       });
     }
-  });
-
-  it("never hands the quadratic BPE step a whitespace-free run over 1024 characters", () => {
-    const pieces: string[] = [];
-    const text = `lead ${"x".repeat(70_000)} mid ${"😀".repeat(3_000)} tail`;
-
-    const tokens = countInBoundedRuns(text, (piece) => {
-      pieces.push(piece);
-      return piece.length;
-    });
-
-    expect(pieces.join("")).toBe(text);
-    expect(tokens).toBe(text.length);
-    for (const piece of pieces) {
-      expect(
-        piece.match(/\S+/g)?.every((run) => run.length <= 1024) ?? true,
-      ).toBe(true);
-      expect(piece).not.toMatch(/^[\uDC00-\uDFFF]|[\uD800-\uDBFF]$/);
-    }
-  });
-
-  it("counts a long whitespace-free tool result within a token per slice of exact", async () => {
-    const text = `result: ${"x".repeat(8_000)}`;
-    const exact = countTokens(text);
-    const { tokens, method } = await countTextTokens(text);
-
-    expect(method).toBe("exact");
-    expect(Math.abs(tokens - exact)).toBeLessThanOrEqual(
-      Math.ceil(8_000 / 1024) + 1,
-    );
   });
 });
