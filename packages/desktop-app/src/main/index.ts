@@ -195,6 +195,7 @@ import { isClaudeSubscriptionAuthMethod } from "./claude-subscription.js";
 import {
   CLI_STATUS_TTL_MS,
   cachedCliStatus,
+  cachedCliStatusAsync,
   createCliStatusCache,
   type CliStatusCache,
 } from "./cli-status-cache.js";
@@ -6164,7 +6165,7 @@ async function spawnCodeAgentRunner(
     reclaimTerminalCodeAgentWorktree(readCodeAgentRunRecord(runId));
     return;
   }
-  const provider = ensureCodeAgentLlmProvider();
+  const provider = await ensureCodeAgentLlmProvider();
   if (!provider.ok) {
     appendCodeAgentStatusEvent(
       runId,
@@ -6404,7 +6405,7 @@ async function spawnCodeAgentApprovalRunner(
       error: managedBuilder.error,
     };
   }
-  const provider = ensureCodeAgentLlmProvider();
+  const provider = await ensureCodeAgentLlmProvider();
   if (!provider.ok) {
     appendCodeAgentStatusEvent(runId, "Could not start the approval command.", {
       source: "desktop-approval-runner",
@@ -7162,7 +7163,7 @@ async function createCodeAgentRun(
       error: builderConnection.error,
     };
   }
-  const provider = ensureCodeAgentLlmProvider();
+  const provider = await ensureCodeAgentLlmProvider();
   if (
     requiresConfiguredCodeAgentProvider({
       providerConfigured: provider.ok,
@@ -7901,7 +7902,7 @@ async function appendCodeAgentFollowUp(
       error: builderConnection.error,
     };
   }
-  const provider = ensureCodeAgentLlmProvider();
+  const provider = await ensureCodeAgentLlmProvider();
   if (!provider.ok) {
     return {
       ok: false,
@@ -11724,20 +11725,28 @@ function getCodeAgentLlmProviderStatus(): NonNullable<
   };
 }
 
-function hasRuntimeCodeAgentLlmProvider(): boolean {
+async function hasRuntimeCodeAgentLlmProvider(): Promise<boolean> {
   if (hasRuntimeNonCodexCodeAgentLlmProvider()) return true;
-  if (getLocalCodexCliStatus().authenticated) return true;
-  if (getLocalClaudeCliStatus().authenticated) return true;
+  if ((await getLocalCodexCliStatusAsync()).authenticated) return true;
+  if ((await getLocalClaudeCliStatusAsync()).authenticated) return true;
   if (
-    getLocalCliAvailability("pi", "Pi", localPiCliAvailabilityCache).available
+    (
+      await getLocalCliAvailabilityAsync(
+        "pi",
+        "Pi",
+        localPiCliAvailabilityCache,
+      )
+    ).available
   ) {
     return true;
   }
   if (
-    getLocalCliAvailability(
-      "opencode",
-      "OpenCode",
-      localOpenCodeCliAvailabilityCache,
+    (
+      await getLocalCliAvailabilityAsync(
+        "opencode",
+        "OpenCode",
+        localOpenCodeCliAvailabilityCache,
+      )
     ).available
   ) {
     return true;
@@ -11779,14 +11788,14 @@ function normalizeCodeAgentRequestedEngine(
   return undefined;
 }
 
-function ensureCodeAgentLlmProvider(): {
+async function ensureCodeAgentLlmProvider(): Promise<{
   ok: boolean;
   error?: string;
-} {
+}> {
   if (process.env.AGENT_NATIVE_CODE_AGENT_FAKE_RESPONSE !== undefined) {
     return { ok: true };
   }
-  if (hasRuntimeCodeAgentLlmProvider()) return { ok: true };
+  if (await hasRuntimeCodeAgentLlmProvider()) return { ok: true };
 
   const providerEnv = AppStore.getCodeAgentProviderProcessEnv(process.env);
   if (hasRuntimeNonCodexCodeAgentLlmProvider(providerEnv)) return { ok: true };
@@ -11941,30 +11950,42 @@ type CliStatusReadOptions = { refresh?: boolean };
 
 const localCodexCliStatusCache = createCliStatusCache<LocalCodexCliStatus>();
 
+function probeLocalCodexCliStatusSync(): LocalCodexCliStatus {
+  const version = runCliSync("codex", ["--version"]);
+  if (version.error) return parseLocalCodexCliStatus(version, null);
+  return parseLocalCodexCliStatus(
+    version,
+    runCliSync("codex", ["login", "status"]),
+  );
+}
+
+async function probeLocalCodexCliStatusAsync(): Promise<LocalCodexCliStatus> {
+  const version = await runCliAsync("codex", ["--version"]);
+  if (version.error) return parseLocalCodexCliStatus(version, null);
+  return parseLocalCodexCliStatus(
+    version,
+    await runCliAsync("codex", ["login", "status"]),
+  );
+}
+
 function getLocalCodexCliStatus(
   options?: CliStatusReadOptions,
 ): LocalCodexCliStatus {
   return cachedCliStatus(
     localCodexCliStatusCache,
-    () => {
-      const version = runCliSync("codex", ["--version"]);
-      if (version.error) return parseLocalCodexCliStatus(version, null);
-      return parseLocalCodexCliStatus(
-        version,
-        runCliSync("codex", ["login", "status"]),
-      );
-    },
-    async () => {
-      const version = await runCliAsync("codex", ["--version"]);
-      if (version.error) return parseLocalCodexCliStatus(version, null);
-      return parseLocalCodexCliStatus(
-        version,
-        await runCliAsync("codex", ["login", "status"]),
-      );
-    },
+    probeLocalCodexCliStatusSync,
+    probeLocalCodexCliStatusAsync,
     Date.now,
     CLI_STATUS_TTL_MS,
     options,
+  );
+}
+
+function getLocalCodexCliStatusAsync(): Promise<LocalCodexCliStatus> {
+  return cachedCliStatusAsync(
+    localCodexCliStatusCache,
+    probeLocalCodexCliStatusSync,
+    probeLocalCodexCliStatusAsync,
   );
 }
 
@@ -12036,30 +12057,42 @@ interface LocalClaudeCliStatus {
 
 const localClaudeCliStatusCache = createCliStatusCache<LocalClaudeCliStatus>();
 
+function probeLocalClaudeCliStatusSync(): LocalClaudeCliStatus {
+  const version = runCliSync("claude", ["--version"]);
+  if (version.error) return parseLocalClaudeCliStatus(version, null);
+  return parseLocalClaudeCliStatus(
+    version,
+    runCliSync("claude", ["auth", "status", "--json"]),
+  );
+}
+
+async function probeLocalClaudeCliStatusAsync(): Promise<LocalClaudeCliStatus> {
+  const version = await runCliAsync("claude", ["--version"]);
+  if (version.error) return parseLocalClaudeCliStatus(version, null);
+  return parseLocalClaudeCliStatus(
+    version,
+    await runCliAsync("claude", ["auth", "status", "--json"]),
+  );
+}
+
 function getLocalClaudeCliStatus(
   options?: CliStatusReadOptions,
 ): LocalClaudeCliStatus {
   return cachedCliStatus(
     localClaudeCliStatusCache,
-    () => {
-      const version = runCliSync("claude", ["--version"]);
-      if (version.error) return parseLocalClaudeCliStatus(version, null);
-      return parseLocalClaudeCliStatus(
-        version,
-        runCliSync("claude", ["auth", "status", "--json"]),
-      );
-    },
-    async () => {
-      const version = await runCliAsync("claude", ["--version"]);
-      if (version.error) return parseLocalClaudeCliStatus(version, null);
-      return parseLocalClaudeCliStatus(
-        version,
-        await runCliAsync("claude", ["auth", "status", "--json"]),
-      );
-    },
+    probeLocalClaudeCliStatusSync,
+    probeLocalClaudeCliStatusAsync,
     Date.now,
     CLI_STATUS_TTL_MS,
     options,
+  );
+}
+
+function getLocalClaudeCliStatusAsync(): Promise<LocalClaudeCliStatus> {
+  return cachedCliStatusAsync(
+    localClaudeCliStatusCache,
+    probeLocalClaudeCliStatusSync,
+    probeLocalClaudeCliStatusAsync,
   );
 }
 
@@ -12142,6 +12175,28 @@ function getLocalCliAvailability(
     Date.now,
     CLI_STATUS_TTL_MS,
     options,
+  );
+}
+
+function getLocalCliAvailabilityAsync(
+  command: string,
+  label: string,
+  cache: CliStatusCache<LocalCliAvailability>,
+): Promise<LocalCliAvailability> {
+  return cachedCliStatusAsync(
+    cache,
+    () =>
+      parseLocalCliAvailability(
+        command,
+        label,
+        runCliSync(command, ["--version"]),
+      ),
+    async () =>
+      parseLocalCliAvailability(
+        command,
+        label,
+        await runCliAsync(command, ["--version"]),
+      ),
   );
 }
 

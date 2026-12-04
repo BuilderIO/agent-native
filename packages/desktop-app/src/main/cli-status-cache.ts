@@ -5,6 +5,7 @@ export interface CliStatusCache<T> {
   probedAt: number;
   refreshing: boolean;
   generation: number;
+  pending?: Promise<T>;
 }
 
 export function createCliStatusCache<T>(): CliStatusCache<T> {
@@ -15,6 +16,7 @@ export function invalidateCliStatusCache<T>(cache: CliStatusCache<T>): void {
   cache.value = undefined;
   cache.probedAt = 0;
   cache.refreshing = false;
+  cache.pending = undefined;
   cache.generation += 1;
 }
 
@@ -58,4 +60,34 @@ export function cachedCliStatus<T>(
     startCliStatusRefresh(cache, probeAsync, now);
   }
   return cache.value;
+}
+
+// Cold reads probe off the event loop; concurrent cold callers share one probe.
+export async function cachedCliStatusAsync<T>(
+  cache: CliStatusCache<T>,
+  probeSync: () => T,
+  probeAsync: () => Promise<T>,
+  now: () => number = Date.now,
+  ttlMs: number = CLI_STATUS_TTL_MS,
+  options: { refresh?: boolean } = {},
+): Promise<T> {
+  if (cache.value !== undefined) {
+    return cachedCliStatus(cache, probeSync, probeAsync, now, ttlMs, options);
+  }
+  if (!cache.pending) {
+    const generation = cache.generation;
+    const pending = probeAsync()
+      .then((value) => {
+        if (cache.generation === generation) {
+          cache.value = value;
+          cache.probedAt = now();
+        }
+        return value;
+      })
+      .finally(() => {
+        if (cache.pending === pending) cache.pending = undefined;
+      });
+    cache.pending = pending;
+  }
+  return cache.pending;
 }

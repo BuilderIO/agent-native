@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   CLI_STATUS_TTL_MS,
   cachedCliStatus,
+  cachedCliStatusAsync,
   createCliStatusCache,
   invalidateCliStatusCache,
 } from "./cli-status-cache.js";
@@ -205,5 +206,50 @@ describe("cachedCliStatus", () => {
         1000,
       ),
     ).toBe("explicit refresh");
+  });
+});
+
+describe("cachedCliStatusAsync", () => {
+  it("lets timers run while the cold probe is pending and shares one probe", async () => {
+    const cache = createCliStatusCache<string>();
+    let releaseProbe: (value: string) => void = () => {};
+    let asyncProbes = 0;
+    const probeSync = () => {
+      throw new Error("cold async read must not probe synchronously");
+    };
+    const probeAsync = () => {
+      asyncProbes += 1;
+      return new Promise<string>((resolve) => {
+        releaseProbe = resolve;
+      });
+    };
+
+    const first = cachedCliStatusAsync(cache, probeSync, probeAsync);
+    const second = cachedCliStatusAsync(cache, probeSync, probeAsync);
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    expect(asyncProbes).toBe(1);
+
+    releaseProbe("codex");
+    await expect(first).resolves.toBe("codex");
+    await expect(second).resolves.toBe("codex");
+    expect(cache.value).toBe("codex");
+    expect(cache.pending).toBeUndefined();
+  });
+
+  it("does not store a result probed before invalidation", async () => {
+    const cache = createCliStatusCache<string>();
+    let releaseProbe: (value: string) => void = () => {};
+    const pending = cachedCliStatusAsync(
+      cache,
+      () => "sync",
+      () =>
+        new Promise<string>((resolve) => {
+          releaseProbe = resolve;
+        }),
+    );
+    invalidateCliStatusCache(cache);
+    releaseProbe("stale");
+    await expect(pending).resolves.toBe("stale");
+    expect(cache.value).toBeUndefined();
   });
 });
