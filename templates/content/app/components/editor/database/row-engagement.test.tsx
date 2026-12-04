@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act } from "react";
+import { act, type Ref } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -48,9 +48,12 @@ beforeAll(() => {
 });
 
 function Row({ onEdit }: { onEdit: () => void }) {
-  const { engaged, rowProps } = useTableRowEngagement();
+  const {
+    engaged,
+    rowProps: { ref, ...handlers },
+  } = useTableRowEngagement();
   return (
-    <div {...rowProps} data-row="">
+    <div {...handlers} ref={ref as Ref<HTMLDivElement>} data-row="">
       <a href="#page">Page</a>
       {engaged ? (
         <button type="button" onClick={onEdit}>
