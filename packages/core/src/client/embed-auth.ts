@@ -656,14 +656,8 @@ function currentAppOrigin(win: Window): string | null {
 
 function inputUrl(input: RequestInfo | URL, win: Window): URL | null {
   try {
-    const requestUrl =
-      input instanceof Request
-        ? input.url
-        : typeof input === "object" && input && "url" in input
-          ? (input as Request).url
-          : null;
-    return requestUrl !== null
-      ? new URL(requestUrl)
+    return input instanceof Request
+      ? new URL(input.url)
       : new URL(String(input), currentUrl(win)?.href ?? win.location.href);
   } catch {
     return null;
