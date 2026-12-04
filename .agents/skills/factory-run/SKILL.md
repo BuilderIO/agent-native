@@ -570,7 +570,10 @@ another for the report. Queue code changes from later replies with
    lacks the proof line, `### Root cause`, or `## Reports` listing every
    report the branch covers (attached ones included), fix it with
    `gh pr edit <prUrl> --body-file tmp/factory/pr-<slug>.md`. If the branch
-   fixed it but sent no PR (`PR: none`), ask it to with `factory-branch message`.
+   fixed it but sent no PR (`PR: none`), ask it to with `factory-branch message`,
+   pointing at fix-branch.md step 5: without a `SendPullRequest` tool it
+   pushes and runs `gh pr create` itself. A missing PR tool is never a
+   `needs-person` ask, and never tell a branch not to use `gh pr create`.
    Never open a second PR for a branch.
 2. **Reply once** in each report's thread, linking the fix as in review
    ("once this <url|fix> merges, …; it's in review now"), never "fixed" before
