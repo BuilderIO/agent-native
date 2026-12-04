@@ -119,6 +119,11 @@
     --theme-sidebar-ring: initial;
     --theme-radius: initial;
     --radius: initial;
+    --dispatch-faint: initial;
+    --dispatch-side-icon: initial;
+    --dispatch-icon: initial;
+    --dispatch-icon-strong: initial;
+    --dispatch-working: initial;
   }
 
   :where(:scope)[data-app-theme="baseline"] {
@@ -251,6 +256,11 @@
     --theme-sidebar-ring: initial;
     --theme-radius: initial;
     --radius: initial;
+    --dispatch-faint: initial;
+    --dispatch-side-icon: initial;
+    --dispatch-icon: initial;
+    --dispatch-icon-strong: initial;
+    --dispatch-working: initial;
   }
 
   :scope:where([data-app-theme="baseline"]) .light,
@@ -370,6 +380,11 @@
     --theme-sidebar-ring: initial;
     --theme-radius: initial;
     --radius: initial;
+    --dispatch-faint: initial;
+    --dispatch-side-icon: initial;
+    --dispatch-icon: initial;
+    --dispatch-icon-strong: initial;
+    --dispatch-working: initial;
   }
 
   :where(:scope)[data-app-theme="baseline"]:not([data-palette], [data-palette] *),

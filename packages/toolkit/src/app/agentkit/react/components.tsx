@@ -107,6 +107,7 @@ import {
   ComposerNoticeScope,
 } from "../../../composer/composer-notice.js";
 import { mergeHiddenComposerContextItems } from "../../../composer/context-items.js";
+import { MentionChip } from "../../../composer/MentionChip.js";
 import { useComposerRuntimeAdapters } from "../../../composer/runtime-adapters.js";
 import { Dialog, Tooltip } from "../../../design-system/index.js";
 import { useTableColumnGlide } from "../../../table-column-glide.js";
@@ -5595,14 +5596,108 @@ function renderUserMessageText(text: string): ReactNode[] {
   return parts;
 }
 
+/** A mention the composer serialized into a sent message as `@[label|icon]`. */
+export interface AgentUserMessageMention {
+  label: string;
+  icon: string;
+}
+
+/**
+ * The mentions in a sent message, each once, and the message text with them
+ * taken out (each becomes a space, then runs of spaces collapse).
+ */
+export function splitAgentUserMessageMentions(text: string): {
+  mentions: AgentUserMessageMention[];
+  text: string;
+} {
+  const mentions: AgentUserMessageMention[] = [];
+  const seen = new Set<string>();
+  const rest = text.replace(
+    /@\[([^\]|]+)\|([^\]]+)\]/g,
+    (_token, label: string, icon: string) => {
+      const key = `${label}\0${icon}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        mentions.push({ label, icon });
+      }
+      return " ";
+    },
+  );
+  return {
+    mentions,
+    text: rest
+      .split("\n")
+      .map((line) => line.replace(/[ \t]+/g, " ").trim())
+      .join("\n")
+      .trim(),
+  };
+}
+
+export interface AgentUserMessageMentionsRenderInput {
+  mentions: AgentUserMessageMention[];
+  threadId: string;
+  messageId: string;
+}
+
+/**
+ * Set for a sent user message whose mentions are drawn as a row above its
+ * text instead of inline. `render` replaces the default chip row.
+ */
+export interface AgentUserMessageMentionsValue {
+  threadId: string;
+  messageId: string;
+  render?:
+    | ((input: AgentUserMessageMentionsRenderInput) => ReactNode)
+    | undefined;
+}
+
+export const AgentUserMessageMentionsContext =
+  createContext<AgentUserMessageMentionsValue | null>(null);
+
+function AgentUserMessageMentionRow({
+  host,
+  mentions,
+}: {
+  host: AgentUserMessageMentionsValue;
+  mentions: AgentUserMessageMention[];
+}) {
+  const custom = host.render?.({
+    mentions,
+    threadId: host.threadId,
+    messageId: host.messageId,
+  });
+  if (host.render && (custom === null || custom === undefined)) return null;
+  if (!host.render && !mentions.length) return null;
+  return (
+    <div className="agentkit-user-message-mentions">
+      {host.render
+        ? custom
+        : mentions.map((mention) => (
+            <MentionChip
+              key={`${mention.label}\0${mention.icon}`}
+              className="mx-0"
+              label={mention.label}
+              icon={mention.icon}
+            />
+          ))}
+    </div>
+  );
+}
+
 function AgentUserMessageText({ text }: { text: string }) {
   const { labels } = useAgentKit();
+  const mentionsHost = useContext(AgentUserMessageMentionsContext);
   const [expanded, setExpanded] = useState(false);
   const [expandable, setExpandable] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const message = splitAgentKitMessageContext(text).message;
+  const split = useMemo(
+    () => (mentionsHost ? splitAgentUserMessageMentions(message) : null),
+    [mentionsHost, message],
+  );
   const content = useMemo(
-    () => renderUserMessageText(splitAgentKitMessageContext(text).message),
-    [text],
+    () => (split ? [split.text] : renderUserMessageText(message)),
+    [message, split],
   );
 
   useLayoutEffect(() => {
@@ -5618,7 +5713,14 @@ function AgentUserMessageText({ text }: { text: string }) {
 
   return (
     <div className="agentkit-user-message-text">
+      {mentionsHost && split ? (
+        <AgentUserMessageMentionRow
+          host={mentionsHost}
+          mentions={split.mentions}
+        />
+      ) : null}
       <div
+        hidden={split !== null && !split.text}
         className="agentkit-user-message-text-clip"
         data-clamped={!expanded && expandable ? "true" : undefined}
       >
@@ -7482,6 +7584,8 @@ export interface AgentKitComposerProps extends Omit<
     | "mentionItems"
     | "mentionItemsError"
     | "mentionPopoverDensity"
+    | "includeDefaultMentionSearch"
+    | "mentionPopoverOptions"
     | "attachmentAdapter"
     | "inlineTextAttachments"
     | "extraActionButton"
@@ -7560,6 +7664,8 @@ export function AgentKitComposer({
   mentionItems,
   mentionItemsError,
   mentionPopoverDensity,
+  includeDefaultMentionSearch,
+  mentionPopoverOptions,
   plusMenuMode,
   richTextEnabled,
   textBlockSeparator,
@@ -8506,6 +8612,8 @@ export function AgentKitComposer({
             mentionItems,
             mentionItemsError,
             mentionPopoverDensity,
+            includeDefaultMentionSearch,
+            mentionPopoverOptions,
             inlineTextAttachments,
             disabled,
             isReferenceTarget,

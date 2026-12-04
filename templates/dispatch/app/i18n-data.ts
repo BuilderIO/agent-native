@@ -6,6 +6,9 @@ import {
   desktopDownloadMessages,
 } from "./desktop-download-i18n";
 import zhTW from "./i18n/zh-TW";
+import { mvpHomeMessages } from "./mvp-home";
+import { mvpMentionsMessages } from "./mvp-mentions";
+import { mvpShellMessages } from "./mvp-shell";
 
 const enUS = {
   desktopDownload: desktopDownloadEnglish,
@@ -617,6 +620,9 @@ const enUS = {
       chatFirstAgentChatSession: "Agent chat session",
     },
   },
+  mvpShell: mvpShellMessages["en-US"],
+  mvpHome: mvpHomeMessages["en-US"],
+  mvpMentions: mvpMentionsMessages["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -1224,6 +1230,13 @@ const appProfilePageTranslations: Record<
   },
 };
 
+function messagesFor<M>(
+  byLocale: Readonly<Record<string, M>>,
+  locale: LocaleCode,
+): M | undefined {
+  return byLocale[locale];
+}
+
 function mergeMessages(
   overrides: PartialMessages,
   localizedIntegrations: Partial<Messages["integrations"]> = {},
@@ -1305,6 +1318,12 @@ function mergeMessages(
         )?.pages,
         ...appProfilePageTranslations[locale],
       },
+    },
+    mvpShell: { ...enUS.mvpShell, ...messagesFor(mvpShellMessages, locale) },
+    mvpHome: { ...enUS.mvpHome, ...messagesFor(mvpHomeMessages, locale) },
+    mvpMentions: {
+      ...enUS.mvpMentions,
+      ...messagesFor(mvpMentionsMessages, locale),
     },
   };
 }
