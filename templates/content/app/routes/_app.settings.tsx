@@ -12,6 +12,7 @@ import {
 } from "@agent-native/toolkit/app/settings";
 import {
   CONTENT_CREATIVE_CONTEXT,
+  CONTENT_DEPENDENCIES,
   CONTENT_LABS,
   CONTENT_RULES,
   CONTENT_SLASH_ADVANCED_CODE,
@@ -98,7 +99,14 @@ export default function SettingsRoute() {
                             "settings.labSlashDeveloperDocsDescription",
                           ),
                         }
-                      : {}),
+                      : lab.key === CONTENT_DEPENDENCIES.key
+                        ? {
+                            displayName: t("settings.labDependencies"),
+                            description: t(
+                              "settings.labDependenciesDescription",
+                            ),
+                          }
+                        : {}),
       })),
     [t],
   );

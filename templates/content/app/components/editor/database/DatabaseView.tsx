@@ -88,7 +88,7 @@ import {
 } from "@shared/database-table-columns";
 import { GITHUB_PULL_REQUESTS_SOURCE_TYPE } from "@shared/github-pull-requests";
 import { GITHUB_SOURCE_TYPE } from "@shared/github-source";
-import { CONTENT_SUB_ITEMS } from "@shared/labs";
+import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "@shared/labs";
 import {
   type DocumentPropertyOptionColor,
   countWords,
@@ -98,6 +98,7 @@ import {
   formulaValueText,
   isComputedPropertyType,
   isEmptyPropertyValue,
+  isBlockedByProperty,
   isPrimaryBlocksField,
   isSubItemsParentProperty,
 } from "@shared/properties";
@@ -266,6 +267,7 @@ import {
 import {
   propertyReadPrecondition,
   useConfigureDocumentProperty,
+  useDeleteDocumentProperty,
   useSetDocumentProperty,
   useUpdateDatabaseItems,
 } from "@/hooks/use-document-properties";
@@ -426,6 +428,11 @@ import {
   DATABASE_VIEW_TABS_ROW_CLASS_NAME,
   DatabaseViewSkeleton,
 } from "./DatabaseViewSkeleton";
+import {
+  databaseDependencyColumns,
+  dependencyErrorMessage,
+  withDependencyColumnsForLab,
+} from "./dependencies";
 import {
   BuilderDetailsSourcePanel,
   NotionDetailsSourcePanel,
@@ -1172,6 +1179,7 @@ function DatabaseTable({
     [viewConfig],
   );
   const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
+  const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
   const viewNestsSubItems =
     subItemsLab &&
     activeView.nestSubItems === true &&
@@ -1241,6 +1249,14 @@ function DatabaseTable({
     document.id,
   );
   const [turningOnSubItems, setTurningOnSubItems] = useState(false);
+  const deleteProperty = useDeleteDocumentProperty(
+    document.id,
+    expectedDatabaseId,
+    document.id,
+  );
+  const [changingDependencies, setChangingDependencies] = useState(false);
+  const [confirmDependenciesOffOpen, setConfirmDependenciesOffOpen] =
+    useState(false);
   const attachPreviewActive = Boolean(data?.attachPreview);
   const effectiveCanEdit = canEdit && !attachPreviewActive;
   const isWorkspaceCatalog = data?.database.systemRole === "workspaces";
@@ -1249,7 +1265,12 @@ function DatabaseTable({
   const canCreateItems = databaseCanCreateItems(createTarget);
   const isCreatingDatabaseItem = addItem.isPending || createDocument.isPending;
   const isDatabaseInitialLoading = database.isLoading && !data;
-  const properties = data?.properties ?? [];
+  const allProperties = data?.properties;
+  const properties = useMemo(
+    () => withDependencyColumnsForLab(allProperties ?? [], dependenciesLab),
+    [allProperties, dependenciesLab],
+  );
+  const dependencyColumns = databaseDependencyColumns(allProperties ?? []);
   const items = data?.items ?? [];
   const totalItemCount = data?.pagination?.totalItems ?? items.length;
   const hasMoreItems =
@@ -3219,6 +3240,85 @@ function DatabaseTable({
     setInlineTitleFocusDocumentId(createdItem.document.id);
   }
 
+  async function reloadDatabaseSetup() {
+    await queryClient.invalidateQueries(
+      contentDatabaseQueryFilter(document.id),
+    );
+    const refreshed = databaseViewSetupRevision(
+      queryClient
+        .getQueriesData<ContentDatabaseResponse>({
+          ...contentDatabaseQueryFilter(document.id),
+          type: "active",
+        })
+        .map(([, value]) => value)
+        .find(
+          (value) =>
+            !!value &&
+            !isContentDatabaseUnavailable(value) &&
+            value.database.id === databaseId,
+        ),
+    );
+    if (refreshed) viewSetupRevisionRef.current = refreshed;
+  }
+
+  async function turnOnDependencies() {
+    setChangingDependencies(true);
+    try {
+      if (!dependencyColumns.blockedBy) {
+        await configureProperty.mutateAsync({
+          documentId: document.id,
+          name: dbText("dependenciesBlockedByColumnName"),
+          type: "relation",
+          options: { relation: { databaseId, dependency: "blocked_by" } },
+        });
+      }
+      if (!dependencyColumns.blocking) {
+        await configureProperty.mutateAsync({
+          documentId: document.id,
+          name: dbText("dependenciesBlockingColumnName"),
+          type: "relation",
+          options: { relation: { databaseId, dependency: "blocking" } },
+        });
+      }
+      await reloadDatabaseSetup();
+    } catch (err) {
+      void queryClient.invalidateQueries(
+        contentDatabaseQueryFilter(document.id),
+      );
+      toast.error(dbText("failedToTurnOnDependencies"), {
+        description:
+          err instanceof Error ? err.message : dbText("somethingWentWrong"),
+      });
+    } finally {
+      setChangingDependencies(false);
+    }
+  }
+
+  async function turnOffDependencies() {
+    setChangingDependencies(true);
+    try {
+      for (const column of [
+        dependencyColumns.blocking,
+        dependencyColumns.blockedBy,
+      ]) {
+        if (!column) continue;
+        await deleteProperty.mutateAsync({
+          documentId: document.id,
+          propertyId: column.definition.id,
+        });
+      }
+      await reloadDatabaseSetup();
+      setConfirmDependenciesOffOpen(false);
+    } catch (err) {
+      toast.error(dbText("failedToTurnOffDependencies"), {
+        description:
+          err instanceof Error ? err.message : dbText("somethingWentWrong"),
+      });
+    } finally {
+      setChangingDependencies(false);
+    }
+  }
+
   async function setSubItemsNested(nested: boolean) {
     if (nested && !subItemsParentProperty) {
       setTurningOnSubItems(true);
@@ -3229,24 +3329,7 @@ function DatabaseTable({
           type: "relation",
           options: { relation: { databaseId, parent: true } },
         });
-        await queryClient.invalidateQueries(
-          contentDatabaseQueryFilter(document.id),
-        );
-        const refreshed = databaseViewSetupRevision(
-          queryClient
-            .getQueriesData<ContentDatabaseResponse>({
-              ...contentDatabaseQueryFilter(document.id),
-              type: "active",
-            })
-            .map(([, value]) => value)
-            .find(
-              (value) =>
-                !!value &&
-                !isContentDatabaseUnavailable(value) &&
-                value.database.id === databaseId,
-            ),
-        );
-        if (refreshed) viewSetupRevisionRef.current = refreshed;
+        await reloadDatabaseSetup();
       } catch (err) {
         toast.error(dbText("failedToTurnOnSubItems"), {
           description:
@@ -4870,6 +4953,19 @@ function DatabaseTable({
               }
             : null
         }
+        dependencies={
+          dependenciesLab && canEdit
+            ? {
+                checked:
+                  !!dependencyColumns.blockedBy && !!dependencyColumns.blocking,
+                disabled: changingDependencies,
+                onCheckedChange: (on) => {
+                  if (on) void turnOnDependencies();
+                  else setConfirmDependenciesOffOpen(true);
+                },
+              }
+            : null
+        }
         onClose={closeDatabaseSettings}
         onPanelChange={changeDatabaseSettingsPanel}
         onAttachBuilderSource={(model, relationshipMode) =>
@@ -5004,6 +5100,38 @@ function DatabaseTable({
         onHideEmptyGroupsChange={setHideEmptyGroups}
         onGroupsCollapsedChange={setGroupsCollapsed}
       />
+      <AlertDialog
+        open={confirmDependenciesOffOpen}
+        onOpenChange={(open) => {
+          if (!changingDependencies) setConfirmDependenciesOffOpen(open);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {dbText("turnOffDependenciesQuestion")}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {dbText("turnOffDependenciesDescription")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={changingDependencies}>
+              {dbText("cancel")}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              disabled={changingDependencies}
+              onClick={(event) => {
+                event.preventDefault();
+                void turnOffDependencies();
+              }}
+            >
+              {dbText("turnOff")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <BuilderReviewOpeningPanel
         ref={builderReviewOpeningRef}
@@ -5376,7 +5504,10 @@ export function databaseSelectionCapabilities(args: {
 
 export function databaseBulkEditableProperties(
   properties: DocumentProperty[],
-  { subItemsParent = false }: { subItemsParent?: boolean } = {},
+  {
+    subItemsParent = false,
+    blockedBy = false,
+  }: { subItemsParent?: boolean; blockedBy?: boolean } = {},
 ) {
   return properties.filter(
     (property) =>
@@ -5384,7 +5515,8 @@ export function databaseBulkEditableProperties(
       !isComputedPropertyType(property.definition.type) &&
       // Row mutations do not accept relation values yet.
       (property.definition.type !== "relation" ||
-        (subItemsParent && isSubItemsParentProperty(property.definition))),
+        (subItemsParent && isSubItemsParentProperty(property.definition)) ||
+        (blockedBy && isBlockedByProperty(property.definition))),
   );
 }
 
@@ -6942,8 +7074,10 @@ function DatabaseTableView({
     isWorkspaceCatalog,
   }).canRemoveSelected;
   const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
+  const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
   const bulkEditableProperties = databaseBulkEditableProperties(properties, {
     subItemsParent: subItemsLab,
+    blockedBy: dependenciesLab,
   });
   const rowItems = nesting ? nesting.items : items;
   const groups = databaseVisibleGroups(
@@ -7470,7 +7604,9 @@ function DatabaseTableView({
             .flatMap((response) => response.results)
             .find((result) => !result.success && result.error);
           const rowError = failedRow
-            ? (subItemErrorMessage(failedRow.errorCode) ?? failedRow.error)
+            ? (subItemErrorMessage(failedRow.errorCode) ??
+              dependencyErrorMessage(failedRow.errorCode) ??
+              failedRow.error)
             : undefined;
           toast.error(dbText("failedToUpdateEverySelectedRow"), {
             description: rowError
@@ -7518,11 +7654,17 @@ function DatabaseTableView({
     const updatedCount = results.length - failedCount;
 
     if (failedCount > 0) {
+      const refusal = results.find((result) => result.status === "rejected");
+      const reason =
+        refusal?.status === "rejected"
+          ? dependencyErrorMessage(refusal.reason)
+          : undefined;
+      const summary =
+        updatedCount > 0
+          ? `${updatedCount} updated, ${failedCount} failed.`
+          : "No rows were updated.";
       toast.error(dbText("failedToUpdateEverySelectedRow"), {
-        description:
-          updatedCount > 0
-            ? `${updatedCount} updated, ${failedCount} failed.`
-            : "No rows were updated.",
+        description: reason ? `${summary} ${reason}` : summary,
       });
     }
   }
@@ -8136,6 +8278,7 @@ function DatabaseSettingsPanelSheet({
   hiddenCount,
   groupIds,
   subItems,
+  dependencies,
   onClose,
   onPanelChange,
   onAttachBuilderSource,
@@ -8182,6 +8325,7 @@ function DatabaseSettingsPanelSheet({
   hiddenCount: number;
   groupIds: string[];
   subItems: DatabaseSubItemsSetting | null;
+  dependencies: DatabaseSubItemsSetting | null;
   onClose: () => void;
   onPanelChange: (panel: DatabaseSettingsPanel) => void;
   onAttachBuilderSource: (
@@ -8349,6 +8493,7 @@ function DatabaseSettingsPanelSheet({
               propertyCount={properties.length}
               hiddenCount={hiddenCount}
               subItems={subItems}
+              dependencies={dependencies}
               onPanelChange={onPanelChange}
             />
           ) : panel === "source" ? (
@@ -8449,6 +8594,7 @@ function DatabaseSettingsMainPanel({
   propertyCount,
   hiddenCount,
   subItems,
+  dependencies,
   onPanelChange,
 }: {
   activeView: ContentDatabaseView;
@@ -8457,6 +8603,7 @@ function DatabaseSettingsMainPanel({
   propertyCount: number;
   hiddenCount: number;
   subItems: DatabaseSubItemsSetting | null;
+  dependencies: DatabaseSubItemsSetting | null;
   onPanelChange: (panel: DatabaseSettingsPanel) => void;
 }) {
   const groupLabel = activeView.groupByPropertyId ? "On" : "";
@@ -8509,6 +8656,14 @@ function DatabaseSettingsMainPanel({
             checked={subItems.checked}
             disabled={subItems.disabled}
             onCheckedChange={subItems.onCheckedChange}
+          />
+        ) : null}
+        {dependencies ? (
+          <DatabaseSettingsSwitch
+            label={dbText("dependencies")}
+            checked={dependencies.checked}
+            disabled={dependencies.disabled}
+            onCheckedChange={dependencies.onCheckedChange}
           />
         ) : null}
       </div>
@@ -15821,6 +15976,18 @@ function DatabaseBulkPropertyValueEditor({
     );
   }
 
+  if (isBlockedByProperty(property.definition)) {
+    return (
+      <DatabaseBulkParentValueEditor
+        choices={parentChoices}
+        selectedItems={selectedItems}
+        disabled={disabled}
+        blockedBy
+        onApply={onApply}
+      />
+    );
+  }
+
   if (type === "checkbox") {
     return (
       <div className="grid gap-2">
@@ -15896,13 +16063,18 @@ function DatabaseBulkParentValueEditor({
   choices,
   selectedItems,
   disabled,
+  blockedBy = false,
   onApply,
 }: {
   choices: ContentDatabaseItem[];
   selectedItems: ContentDatabaseItem[];
   disabled: boolean;
+  blockedBy?: boolean;
   onApply: (operation: DatabaseBulkPropertyValueOperation) => Promise<void>;
 }) {
+  const searchLabel = blockedBy
+    ? dbText("searchForABlocker")
+    : dbText("searchForAParent");
   const [query, setQuery] = useState("");
   const selectedIds = new Set(selectedItems.map((item) => item.document.id));
   const wanted = query.trim().toLowerCase();
@@ -15917,8 +16089,8 @@ function DatabaseBulkParentValueEditor({
     <div className="grid gap-2">
       <Input
         value={query}
-        aria-label={dbText("searchForAParent")}
-        placeholder={dbText("searchForAParent")}
+        aria-label={searchLabel}
+        placeholder={searchLabel}
         className="h-8 text-sm"
         onChange={(event) => setQuery(event.target.value)}
       />
@@ -15930,7 +16102,11 @@ function DatabaseBulkParentValueEditor({
             disabled={disabled}
             className="flex h-8 min-w-0 items-center gap-2 rounded px-2 text-left text-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onClick={() =>
-              void onApply({ kind: "set", value: [item.document.id] })
+              void onApply(
+                blockedBy
+                  ? { kind: "multi_select_add", optionIds: [item.document.id] }
+                  : { kind: "set", value: [item.document.id] },
+              )
             }
           >
             <DatabaseItemPageIcon
@@ -15957,7 +16133,7 @@ function DatabaseBulkParentValueEditor({
         disabled={disabled}
         onClick={() => void onApply({ kind: "set", value: null })}
       >
-        {dbText("removeParent")}
+        {blockedBy ? dbText("clearBlockedBy") : dbText("removeParent")}
       </Button>
     </div>
   );

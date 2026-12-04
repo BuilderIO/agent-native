@@ -37,6 +37,7 @@ import type {
   ContentDatabaseRowPatchReceipt,
 } from "../shared/api.js";
 import {
+  isBlockingProperty,
   isBlocksPropertyType,
   isComputedPropertyType,
   isUrlPropertyValue,
@@ -1059,7 +1060,11 @@ export function revisionPropertyIds(context: MutationContext) {
       .filter(
         (definition) =>
           !isBlocksPropertyType(definition.type as DocumentPropertyType) &&
-          !isComputedPropertyType(definition.type as DocumentPropertyType),
+          !isComputedPropertyType(definition.type as DocumentPropertyType) &&
+          !isBlockingProperty({
+            type: definition.type,
+            options: parsePropertyOptions(definition.optionsJson),
+          }),
       )
       .map((definition) => definition.id),
   );

@@ -72,6 +72,7 @@ import {
 } from "./_property-generations.js";
 import {
   resolveSubItemTargets,
+  withBlockingValues,
   withRelationTargets,
 } from "./_relation-values.js";
 
@@ -935,7 +936,10 @@ export async function listPropertiesForDatabase(
         : property,
     );
   }
-  const [withRollups = []] = await withRollupValues([evaluatedProperties]);
+  const [withBlocking = []] = await withBlockingValues(db, [
+    { documentId: valueDocument.id, properties: evaluatedProperties },
+  ]);
+  const [withRollups = []] = await withRollupValues([withBlocking]);
   const [withTargets = []] = await withRelationTargets(db, [withRollups]);
   return Promise.all(
     withTargets.map(async (property) =>
@@ -1175,9 +1179,16 @@ export async function listPropertiesForDatabaseDocuments(
     );
   });
 
+  const withBlocking = await withBlockingValues(
+    db,
+    valueDocuments.map((document, index) => ({
+      documentId: document.id,
+      properties: propertyLists[index] ?? [],
+    })),
+  );
   const withTargets = await withRelationTargets(
     db,
-    await withRollupValues(propertyLists),
+    await withRollupValues(withBlocking),
   );
   valueDocuments.forEach((document, index) => {
     result.set(document.id, withTargets[index]!);

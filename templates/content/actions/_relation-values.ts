@@ -19,8 +19,11 @@ import type {
   DocumentPropertyRelationTarget,
 } from "../shared/api.js";
 import {
+  DEPENDENCY_LOOP_MESSAGE,
   MAX_RELATION_TARGETS,
   SUB_ITEM_LOOP_MESSAGE,
+  isBlockedByProperty,
+  isBlockingProperty,
   isSubItemsParentProperty,
   normalizeRelationIds,
   parsePropertyOptions,
@@ -228,17 +231,52 @@ export async function validateRelationWrite(
       `A relation can link to at most ${MAX_RELATION_TARGETS} pages`,
     );
   }
-  const parentRelation =
-    parsePropertyOptions(definition.optionsJson).relation?.parent === true;
+  const options = parsePropertyOptions(definition.optionsJson);
+  const relationOptions = { type: "relation", options };
+  if (isBlockingProperty(relationOptions)) {
+    relationError(
+      "DEPENDENCY_BLOCKING_DERIVED",
+      "Blocking is worked out from each row's Blocked by, so it can't be stored here. Set Blocked by on the other rows, or set Blocking on one row with set-document-property.",
+    );
+  }
+  const parentRelation = options.relation?.parent === true;
   if (parentRelation && ids.length > 1) {
     relationError("SUB_ITEM_ONE_PARENT", "A row can have only one parent.", {
       documentId,
     });
   }
+  const blockedBy = isBlockedByProperty(relationOptions);
+  if (blockedBy && documentId && ids.includes(documentId)) {
+    dependencyLoopError(documentId, [documentId]);
+  }
   const previous = new Set(normalizeRelationIds(previousValue));
   const added = ids.filter((id) => !previous.has(id));
   if (added.length === 0) return ids;
 
+  await assertLiveRowsOf(db, targetDatabaseId, added);
+  const [parentId] = ids;
+  if (parentRelation && documentId && parentId) {
+    await assertNoSubItemLoop(db, {
+      propertyId: definition.id,
+      documentId,
+      parentId,
+    });
+  }
+  if (blockedBy && documentId) {
+    await assertNoDependencyLoop(db, {
+      propertyId: definition.id,
+      documentId,
+      blockerIds: added,
+    });
+  }
+  return ids;
+}
+
+async function assertLiveRowsOf(
+  db: Db,
+  targetDatabaseId: string,
+  ids: string[],
+) {
   const target = await liveDatabase(db, targetDatabaseId);
   if (
     !target ||
@@ -248,11 +286,11 @@ export async function validateRelationWrite(
     relationError(
       "INVALID_RELATION_TARGET",
       "The related database is not available",
-      { invalidIds: added },
+      { invalidIds: ids },
     );
   }
   const found = new Set<string>();
-  for (const chunk of chunks(added, 200)) {
+  for (const chunk of chunks(ids, 200)) {
     const rows = await db
       .select({ id: schema.documents.id })
       .from(schema.documents)
@@ -269,7 +307,7 @@ export async function validateRelationWrite(
       );
     for (const row of rows) found.add(row.id);
   }
-  const invalidIds = added.filter((id) => !found.has(id));
+  const invalidIds = ids.filter((id) => !found.has(id));
   if (invalidIds.length > 0) {
     relationError(
       "INVALID_RELATION_TARGET",
@@ -277,15 +315,70 @@ export async function validateRelationWrite(
       { invalidIds },
     );
   }
-  const [parentId] = ids;
-  if (parentRelation && documentId && parentId) {
-    await assertNoSubItemLoop(db, {
-      propertyId: definition.id,
-      documentId,
-      parentId,
-    });
+}
+
+async function storedRelationIds(
+  db: Db,
+  propertyId: string,
+  documentIds: string[],
+): Promise<Map<string, string[]>> {
+  const result = new Map<string, string[]>();
+  for (const chunk of chunks(documentIds, 200)) {
+    const rows: Array<{ documentId: string; valueJson: string | null }> =
+      await db
+        .select({
+          documentId: schema.documentPropertyValues.documentId,
+          valueJson: schema.documentPropertyValues.valueJson,
+        })
+        .from(schema.documentPropertyValues)
+        .where(
+          and(
+            eq(schema.documentPropertyValues.propertyId, propertyId),
+            inArray(schema.documentPropertyValues.documentId, chunk),
+          ),
+        );
+    for (const row of rows) {
+      result.set(
+        row.documentId,
+        normalizeRelationIds(parsePropertyValue(row.valueJson)),
+      );
+    }
   }
-  return ids;
+  return result;
+}
+
+async function relationReaches(
+  db: Db,
+  {
+    propertyId,
+    startIds,
+    targetId,
+    firstLinkOnly,
+  }: {
+    propertyId: string;
+    startIds: string[];
+    targetId: string;
+    firstLinkOnly: boolean;
+  },
+): Promise<boolean> {
+  const seen = new Set<string>();
+  let frontier = normalizeRelationIds(startIds);
+  while (frontier.length > 0) {
+    if (frontier.includes(targetId)) return true;
+    for (const id of frontier) seen.add(id);
+    const stored = await storedRelationIds(db, propertyId, frontier);
+    const next: string[] = [];
+    for (const id of frontier) {
+      const linked = stored.get(id) ?? [];
+      for (const linkedId of firstLinkOnly ? linked.slice(0, 1) : linked) {
+        if (seen.has(linkedId)) continue;
+        seen.add(linkedId);
+        next.push(linkedId);
+      }
+    }
+    frontier = next;
+  }
+  return false;
 }
 
 async function assertNoSubItemLoop(
@@ -296,28 +389,249 @@ async function assertNoSubItemLoop(
     parentId,
   }: { propertyId: string; documentId: string; parentId: string },
 ) {
-  const seen = new Set<string>();
-  let current: string | undefined = parentId;
-  while (current && !seen.has(current)) {
-    if (current === documentId) {
-      relationError("SUB_ITEM_LOOP", SUB_ITEM_LOOP_MESSAGE, {
-        documentId,
-        parentId,
+  if (
+    await relationReaches(db, {
+      propertyId,
+      startIds: [parentId],
+      targetId: documentId,
+      firstLinkOnly: true,
+    })
+  ) {
+    relationError("SUB_ITEM_LOOP", SUB_ITEM_LOOP_MESSAGE, {
+      documentId,
+      parentId,
+    });
+  }
+}
+
+function dependencyLoopError(documentId: string, blockerIds: string[]): never {
+  relationError("DEPENDENCY_LOOP", DEPENDENCY_LOOP_MESSAGE, {
+    documentId,
+    blockerIds,
+  });
+}
+
+async function assertNoDependencyLoop(
+  db: Db,
+  {
+    propertyId,
+    documentId,
+    blockerIds,
+  }: { propertyId: string; documentId: string; blockerIds: string[] },
+) {
+  if (blockerIds.includes(documentId)) {
+    dependencyLoopError(documentId, blockerIds);
+  }
+  if (
+    await relationReaches(db, {
+      propertyId,
+      startIds: blockerIds,
+      targetId: documentId,
+      firstLinkOnly: false,
+    })
+  ) {
+    dependencyLoopError(documentId, blockerIds);
+  }
+}
+
+export async function blockingRowIds(
+  db: Db,
+  {
+    databaseId,
+    blockedByPropertyId,
+    documentIds,
+  }: {
+    databaseId: string;
+    blockedByPropertyId: string;
+    documentIds: string[];
+  },
+): Promise<Map<string, string[]>> {
+  const result = new Map<string, string[]>();
+  const wanted = new Set(normalizeRelationIds(documentIds));
+  if (wanted.size === 0) return result;
+  for (const id of wanted) result.set(id, []);
+  const mentions =
+    wanted.size <= 20
+      ? or(
+          ...[...wanted].map((id) =>
+            like(schema.documentPropertyValues.valueJson, `%${id}%`),
+          ),
+        )
+      : undefined;
+  const rows: Array<{ documentId: string; valueJson: string | null }> = await db
+    .select({
+      documentId: schema.documentPropertyValues.documentId,
+      valueJson: schema.documentPropertyValues.valueJson,
+    })
+    .from(schema.documentPropertyValues)
+    .innerJoin(
+      schema.contentDatabaseItems,
+      and(
+        eq(
+          schema.contentDatabaseItems.documentId,
+          schema.documentPropertyValues.documentId,
+        ),
+        eq(schema.contentDatabaseItems.databaseId, databaseId),
+      ),
+    )
+    .where(
+      and(
+        eq(schema.documentPropertyValues.propertyId, blockedByPropertyId),
+        ...(mentions ? [mentions] : []),
+      ),
+    )
+    .orderBy(
+      asc(schema.contentDatabaseItems.position),
+      asc(schema.contentDatabaseItems.id),
+    );
+  for (const row of rows) {
+    for (const blockerId of normalizeRelationIds(
+      parsePropertyValue(row.valueJson),
+    )) {
+      if (blockerId === row.documentId) continue;
+      const blocked = result.get(blockerId);
+      if (blocked && !blocked.includes(row.documentId)) {
+        blocked.push(row.documentId);
+      }
+    }
+  }
+  return result;
+}
+
+export async function withBlockingValues(
+  db: Db,
+  rows: Array<{ documentId: string; properties: DocumentProperty[] }>,
+): Promise<DocumentProperty[][]> {
+  const groups = new Map<
+    string,
+    { databaseId: string; blockedByPropertyId: string; documentIds: string[] }
+  >();
+  const blockedByIdOf = (properties: DocumentProperty[], databaseId: string) =>
+    properties.find(
+      (property) =>
+        property.definition.databaseId === databaseId &&
+        isBlockedByProperty(property.definition),
+    )?.definition.id ?? null;
+  for (const { documentId, properties } of rows) {
+    for (const property of properties) {
+      const databaseId = property.definition.databaseId;
+      if (!databaseId || !isBlockingProperty(property.definition)) continue;
+      const blockedByPropertyId = blockedByIdOf(properties, databaseId);
+      if (!blockedByPropertyId) continue;
+      const key = JSON.stringify([databaseId, blockedByPropertyId]);
+      let group = groups.get(key);
+      if (!group) {
+        group = { databaseId, blockedByPropertyId, documentIds: [] };
+        groups.set(key, group);
+      }
+      group.documentIds.push(documentId);
+    }
+  }
+  const blockingByKey = new Map<string, Map<string, string[]>>();
+  for (const [key, group] of groups) {
+    blockingByKey.set(key, await blockingRowIds(db, group));
+  }
+  return rows.map(({ documentId, properties }) =>
+    properties.map((property) => {
+      const databaseId = property.definition.databaseId;
+      if (!databaseId || !isBlockingProperty(property.definition)) {
+        return property;
+      }
+      const blockedByPropertyId = blockedByIdOf(properties, databaseId);
+      const blocking = blockedByPropertyId
+        ? blockingByKey
+            .get(JSON.stringify([databaseId, blockedByPropertyId]))
+            ?.get(documentId)
+        : undefined;
+      return {
+        ...property,
+        value: blocking && blocking.length > 0 ? blocking : null,
+      };
+    }),
+  );
+}
+
+export type BlockingWriteChange = {
+  documentId: string;
+  previousValue: unknown;
+  ids: string[] | null;
+};
+
+export async function planBlockingWrite(
+  db: Db,
+  {
+    databaseId,
+    blockedByDefinition,
+    documentId,
+    nextValue,
+  }: {
+    databaseId: string;
+    blockedByDefinition: { id: string; optionsJson?: string | null };
+    documentId: string;
+    nextValue: unknown;
+  },
+): Promise<BlockingWriteChange[]> {
+  const next = normalizeRelationIds(nextValue);
+  if (next.length > MAX_RELATION_TARGETS) {
+    relationError(
+      "RELATION_LIMIT_EXCEEDED",
+      `A relation can link to at most ${MAX_RELATION_TARGETS} pages`,
+    );
+  }
+  if (next.includes(documentId)) dependencyLoopError(documentId, [documentId]);
+  const current =
+    (
+      await blockingRowIds(db, {
+        databaseId,
+        blockedByPropertyId: blockedByDefinition.id,
+        documentIds: [documentId],
+      })
+    ).get(documentId) ?? [];
+  const visible = await resolveRelationTargets(db, {
+    targetDatabaseId: databaseId,
+    documentIds: current,
+  });
+  const nextSet = new Set(next);
+  const currentSet = new Set(current);
+  const added = next.filter((id) => !currentSet.has(id));
+  const removed = current.filter((id) => visible.has(id) && !nextSet.has(id));
+  if (added.length > 0) {
+    await assertLiveRowsOf(db, databaseId, [...added, documentId]);
+    for (const id of added) {
+      await assertNoDependencyLoop(db, {
+        propertyId: blockedByDefinition.id,
+        documentId: id,
+        blockerIds: [documentId],
       });
     }
-    seen.add(current);
-    const [stored] = await db
-      .select({ valueJson: schema.documentPropertyValues.valueJson })
-      .from(schema.documentPropertyValues)
-      .where(
-        and(
-          eq(schema.documentPropertyValues.documentId, current),
-          eq(schema.documentPropertyValues.propertyId, propertyId),
-        ),
-      )
-      .limit(1);
-    [current] = normalizeRelationIds(parsePropertyValue(stored?.valueJson));
   }
+  const stored = await storedRelationIds(db, blockedByDefinition.id, [
+    ...added,
+    ...removed,
+  ]);
+  const changes: BlockingWriteChange[] = [];
+  for (const id of added) {
+    const previous = stored.get(id) ?? [];
+    const ids = [...previous, documentId];
+    if (ids.length > MAX_RELATION_TARGETS) {
+      relationError(
+        "RELATION_LIMIT_EXCEEDED",
+        `A relation can link to at most ${MAX_RELATION_TARGETS} pages`,
+        { documentId: id },
+      );
+    }
+    changes.push({ documentId: id, previousValue: previous, ids });
+  }
+  for (const id of removed) {
+    const previous = stored.get(id) ?? [];
+    const ids = previous.filter((blockerId) => blockerId !== documentId);
+    changes.push({
+      documentId: id,
+      previousValue: previous,
+      ids: ids.length > 0 ? ids : null,
+    });
+  }
+  return changes;
 }
 
 async function trashedMembers(

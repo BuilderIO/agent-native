@@ -17,6 +17,22 @@ const database = {
   failedToTurnOnSubItems: "Não foi possível ativar os subitens",
   searchForAParent: "Buscar um item pai",
   removeParent: "Remover item pai",
+  dependencies: "Dependências",
+  dependenciesBlockedByColumnName: "Bloqueado por",
+  dependenciesBlockingColumnName: "Bloqueando",
+  dependencyLoop:
+    "Uma linha não pode ser bloqueada por ela mesma nem por uma linha que ela já bloqueia, diretamente ou por meio de outras linhas.",
+  dependencyRowNotEditable:
+    "Você não pode editar uma dessas linhas, então o “Bloqueado por” dela não pode mudar.",
+  dependencyChanged: "Essas linhas mudaram enquanto salvávamos. Tente de novo.",
+  failedToTurnOnDependencies: "Não foi possível ativar as dependências",
+  turnOffDependenciesQuestion: "Desativar as dependências?",
+  turnOffDependenciesDescription:
+    "Isso exclui as colunas “Bloqueado por” e “Bloqueando” e todos os vínculos nelas. Não dá para desfazer.",
+  turnOff: "Desativar",
+  failedToTurnOffDependencies: "Não foi possível desativar as dependências",
+  searchForABlocker: "Buscar uma linha que bloqueia estas",
+  clearBlockedBy: "Limpar “Bloqueado por”",
   fitToWidth: "Ajustar à largura",
   githubLinkTitle: "Vincular uma pasta do GitHub",
   githubNewCollectionTitle: "Nova coleção a partir de uma pasta do GitHub",
@@ -2123,6 +2139,9 @@ const overrides = {
     labSubItems: "Subitens",
     labSubItemsDescription:
       "Aninha as linhas de uma coleção sob uma linha pai nas visualizações de Tabela e Lista e mostra os subitens de cada linha na página dela.",
+    labDependencies: "Dependências",
+    labDependenciesDescription:
+      "Dá a uma coleção as colunas “Bloqueado por” e “Bloqueando”, para que uma linha possa dizer por quais linhas ela espera.",
     labSlashAdvancedCode: "Blocos de código avançados",
     labSlashAdvancedCodeDescription:
       "Adiciona blocos de código e abas de código ao menu de comandos.",

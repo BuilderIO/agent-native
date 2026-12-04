@@ -29,7 +29,7 @@ import type {
   DocumentProperty,
   DocumentPropertyRelationTarget,
 } from "@shared/api";
-import { CONTENT_SUB_ITEMS } from "@shared/labs";
+import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "@shared/labs";
 import { privateMediaIdFromSrc } from "@shared/private-media";
 import {
   CONTENT_FORM_RESPONSE_ANONYMOUS,
@@ -42,6 +42,7 @@ import {
   documentPropertyDatePart,
   isAppLinkUrl,
   isEmptyPropertyValue,
+  dependencyRole,
   isComputedPropertyType,
   isOnlyBlocksFieldDeletion,
   isSubItemsParentProperty,
@@ -186,6 +187,7 @@ import {
   useColumnFillCell,
 } from "./database/column-fill";
 import { ColumnPresentationMenuItems } from "./database/DatabaseColumnPresentation";
+import { withDependencyColumnsForLab } from "./database/dependencies";
 import {
   clearDatabaseFiltersForColumn,
   clearDatabaseSort,
@@ -1154,8 +1156,12 @@ export function DocumentProperties({
     (schemaRowsExpected &&
       ((!dataUpdatedAt && !isError) ||
         (loaded && data.canManageSchema === true)));
-  const properties = (loaded ? data.properties : []).filter(
-    (property) => property.definition.type !== "blocks",
+  const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
+  const properties = withDependencyColumnsForLab(
+    (loaded ? data.properties : []).filter(
+      (property) => property.definition.type !== "blocks",
+    ),
+    dependenciesLab,
   );
   const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
   const subItemsProperty = subItemsLab
@@ -3333,6 +3339,7 @@ function RelationValueEditor({
   );
   const targetDatabaseId = property.definition.options.relation?.databaseId;
   const parentRelation = isSubItemsParentProperty(property.definition);
+  const dependencyRelation = dependencyRole(property.definition) !== null;
   // Every pick and removal saves at once. Saves run one at a time and always
   // send the latest list, so a slow or failed save can't undo a newer one.
   // `savedRef` is the last value the server accepted, for rolling back.
@@ -3478,7 +3485,11 @@ function RelationValueEditor({
       if (id !== documentId && current[0] !== id) commit([id]);
       return;
     }
-    if (current.includes(id) || current.length >= MAX_RELATION_TARGETS) {
+    if (
+      current.includes(id) ||
+      current.length >= MAX_RELATION_TARGETS ||
+      (dependencyRelation && id === documentId)
+    ) {
       return;
     }
     commit([...current, id]);
@@ -3530,7 +3541,10 @@ function RelationValueEditor({
   const unselectedRows = rows.filter(
     (row) =>
       !selected.includes(row.documentId) &&
-      !(parentRelation && row.documentId === documentId),
+      !(
+        (parentRelation || dependencyRelation) &&
+        row.documentId === documentId
+      ),
   );
   const needle = query.trim().toLowerCase();
   const canCreate =
