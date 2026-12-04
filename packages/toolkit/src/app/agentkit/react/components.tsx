@@ -111,6 +111,7 @@ import { useComposerRuntimeAdapters } from "../../../composer/runtime-adapters.j
 import { Dialog, Tooltip } from "../../../design-system/index.js";
 import { useTableColumnGlide } from "../../../table-column-glide.js";
 import { Skeleton } from "../../../ui/skeleton.js";
+import { ConnectToYourAgentPill } from "../../chat/ConnectToYourAgent.js";
 import {
   ApprovalCard,
   approvalOptionDecision,
@@ -8667,6 +8668,9 @@ export function AgentKitComposer({
             <span {...SESSION_REPLAY_MASK_PROPS}>{stopError}</span>
           </ComposerNotice>
         ) : null}
+        <ConnectToYourAgentPill
+          variant={layoutVariant === "hero" ? "hero" : "sidebar-empty"}
+        />
       </div>
     </ComposerNoticeScope>
   );

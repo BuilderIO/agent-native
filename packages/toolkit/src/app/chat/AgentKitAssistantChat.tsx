@@ -242,7 +242,6 @@ import {
   ToolCallDisplay,
 } from "./chat/tool-call-display.js";
 import { resolveAgentKitToolSource } from "./chat/tool-integration.js";
-import { ConnectToYourAgentPill } from "./ConnectToYourAgent.js";
 import { ExternalAgentNudge } from "./external-agent-host.js";
 import { fallbackChatTitle } from "./fallback-chat-title.js";
 import { formatFeedbackReport } from "./feedback-report.js";
@@ -5364,9 +5363,6 @@ function AgentKitAssistantEmptyState({ threadId }: { threadId: string }) {
         </AgentKitEmptyState>
       ) : null}
       {surface.props.emptyStateAddon}
-      {!surface.props.centerComposerWhenEmpty ? (
-        <ConnectToYourAgentPill variant="sidebar-empty" />
-      ) : null}
       {surface.props.emptyStateFooter}
     </div>
   );
@@ -6537,11 +6533,6 @@ function AgentKitComposerSurface({
           </ComposerNotice>
         ) : null}
         <ExternalAgentNudge variant="prompt" />
-        {props.composerLayoutVariant === "hero" &&
-        !hasRenderedMessages &&
-        threadRestore.status === "ready" ? (
-          <ConnectToYourAgentPill variant="hero" />
-        ) : null}
       </div>
       {showAfterComposerSuggestions ? (
         <AgentKitSuggestedPrompts
