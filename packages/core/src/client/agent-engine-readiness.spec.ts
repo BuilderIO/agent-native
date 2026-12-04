@@ -7,12 +7,6 @@ import {
   requireAgentEngineConfiguredForDispatch,
 } from "./agent-engine-readiness";
 
-/**
- * The client gate that blocks a chat turn before any agent call.
- *
- * A status request that exceeds its deadline is unavailable, while a later valid answer within the
- * probe window must still allow dispatch. Missing and unavailable answers remain distinct.
- */
 const status = (body: unknown) =>
   (async () =>
     new Response(JSON.stringify(body), {
@@ -112,12 +106,12 @@ describe("the chat readiness gate", () => {
     const readiness = requireAgentEngineConfiguredForDispatch({
       source: { fetch: neverAnswers },
     });
-    const failure = expect(readiness).rejects.toMatchObject({
-      name: AgentChatAiSetupRequiredError.name,
-      state: "unavailable",
-    });
-
-    await vi.advanceTimersByTimeAsync(15_000);
-    await failure;
+    await Promise.all([
+      expect(readiness).rejects.toMatchObject({
+        name: AgentChatAiSetupRequiredError.name,
+        state: "unavailable",
+      }),
+      vi.advanceTimersByTimeAsync(15_000),
+    ]);
   });
 });
