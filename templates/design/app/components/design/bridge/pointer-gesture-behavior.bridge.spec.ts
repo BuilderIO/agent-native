@@ -149,16 +149,31 @@ describe("pointer gesture behavior", () => {
     }
   });
 
-  it("preserves the existing translation and scale when dragging a stylesheet-transformed layer's rotation handle", async () => {
+  it.each([
+    {
+      source: "stylesheet",
+      stylesheetTransform: "translate(40px, 25px) rotate(15deg) scale(2)",
+      inlineTransform: "",
+      expectedAngle: 105,
+    },
+    {
+      source: "inline turn",
+      stylesheetTransform: "none",
+      inlineTransform:
+        "transform: translate(40px, 25px) rotate(.125turn) scale(2);",
+      expectedAngle: 135,
+    },
+  ])("rotating $source preserves scale and translation", async (testCase) => {
+    const { stylesheetTransform, inlineTransform, expectedAngle } = testCase;
     const browser = await chromium.launch({ headless: true });
     try {
       const page = await browser.newPage({
         viewport: { width: 800, height: 600 },
       });
       await page.setContent(`<!doctype html><html>
-        <head><style>.transformed { transform: translate(40px, 25px) rotate(15deg) scale(2); }</style></head>
+        <head><style>.transformed { transform: ${stylesheetTransform}; }</style></head>
         <body style="margin:0">
-          <div id="target" data-agent-native-node-id="target" class="transformed" style="position:absolute;left:200px;top:200px;width:120px;height:80px;background:#334155"></div>
+          <div id="target" data-agent-native-node-id="target" class="transformed" style="position:absolute;left:200px;top:200px;width:120px;height:80px;background:#334155;${inlineTransform}"></div>
         </body>
       </html>`);
       await page.addScriptTag({ content: hydratedBridge() });
@@ -198,7 +213,11 @@ describe("pointer gesture behavior", () => {
           translation: [matrix.e, matrix.f],
         };
       });
-      expect(result).toEqual({ angle: 105, scale: 2, translation: [40, 25] });
+      expect(result).toEqual({
+        angle: expectedAngle,
+        scale: 2,
+        translation: [40, 25],
+      });
     } finally {
       await browser.close();
     }

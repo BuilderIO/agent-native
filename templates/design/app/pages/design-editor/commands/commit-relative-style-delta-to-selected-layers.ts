@@ -141,6 +141,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
   property: string | string[],
   operation: number | ScrubRelativeExpression,
   pendingUndoGestureId?: string,
+  constantStyles?: Record<string, string>,
 ) {
   if (!canEditDesign) return false;
   const effectiveLayerState = effectiveCodeLayerStateRef.current;
@@ -169,7 +170,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     Record<string, string>
   >();
   const stylesForTarget = (target: SelectedLayerTarget) => {
-    const styles: Record<string, string> = {};
+    const styles: Record<string, string> = { ...constantStyles };
     for (const property of mirroredProperty ? [properties[0]!] : properties) {
       const writeProperty = property === "rotation" ? "transform" : property;
       const currentValue =

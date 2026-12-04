@@ -50,6 +50,25 @@ export interface MentionItem {
   relatedReferences?: MentionReferenceInsert[];
 }
 
+/** Opt-in tweaks to the @ popover for a host that supplies its own items. */
+export interface MentionPopoverOptions {
+  /** Draw the host's own sections before the default search's sections. */
+  hostSectionsFirst?: boolean;
+  /** Shows at most this many rows in each section. */
+  maxRowsPerSection?: number;
+  /** Shows the move / pick / close keys under the list. */
+  showKeyHints?: boolean;
+  /** Popover width in px; defaults to the composer's width. */
+  width?: number;
+  /**
+   * Picks and orders the host's items for a query. Defaults to
+   * case-insensitive substring matching with an exact name first.
+   */
+  matchItems?: (items: MentionItem[], query: string) => MentionItem[];
+  /** Drops a default-search item, such as an agent the host already lists as its own item. */
+  hideDefaultItem?: (item: MentionItem) => boolean;
+}
+
 export interface Reference {
   type: "file" | "skill" | "mention" | "agent" | "custom-agent";
   path: string;

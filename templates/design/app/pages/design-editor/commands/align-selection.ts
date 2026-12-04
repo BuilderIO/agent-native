@@ -176,7 +176,7 @@ export function alignSelectionAvailability(
 
 export type AlignSelectionPlan =
   | { kind: "refused"; refusal: LayoutMoveRefusal }
-  | { kind: "offsets"; patches: Map<string, StylePatch> }
+  | { kind: "offsets" | "child-alignment"; patches: Map<string, StylePatch> }
   | { kind: "parent-alignment"; patch: StylePatch };
 
 /**
@@ -193,14 +193,16 @@ export function planAlignSelection(
   if (blocker) return { kind: "refused", refusal: blocker };
   const sole = nodes.length === 1 ? nodes[0]! : null;
   if (sole?.layout.kind === "auto-layout-child") {
-    return {
-      kind: "parent-alignment",
-      patch: autoLayoutAlignmentPatch(
-        sole.layout.parent,
-        edge,
-        sole.layout.fillsCrossAxis,
-      ),
-    };
+    const patch = autoLayoutAlignmentPatch(
+      sole.layout.parent,
+      edge,
+      sole.layout.fillsCrossAxis,
+      sole.layout,
+    );
+    const property = patch[0]?.[0];
+    return property === "align-self" || property === "justify-self"
+      ? { kind: "child-alignment", patches: new Map([[sole.id, patch]]) }
+      : { kind: "parent-alignment", patch };
   }
   const bounds = sole
     ? sole.parentBox!
@@ -214,10 +216,58 @@ export function planAlignSelection(
     : { kind: "refused", refusal: plan.blocker };
 }
 
-export interface AlignSelectionArgs {
-  activeFile: DesignFile;
+export interface OverviewArrangementArgs {
   boardFileId: string | undefined;
   boardFrameGeometry: FrameGeometry | undefined;
+  overviewScreenGeometryById?: CanvasFrameGeometryById;
+  overviewScreens: OverviewScreen[];
+  overviewSelectedScreenIds: string[];
+}
+
+export function getOverviewArrangementRects(
+  {
+    boardFileId,
+    boardFrameGeometry,
+    overviewScreenGeometryById,
+    overviewScreens,
+    overviewSelectedScreenIds,
+  }: OverviewArrangementArgs,
+  before: CanvasFrameGeometryById,
+): Array<AlignableRect & { frame: { x: number; y: number } }> {
+  const rects: Array<AlignableRect & { frame: { x: number; y: number } }> = [];
+  for (const id of overviewSelectedScreenIds) {
+    const index = overviewScreens.findIndex((screen) => screen.id === id);
+    const screen = index >= 0 ? overviewScreens[index] : undefined;
+    const fallback = screen
+      ? getInitialFrameGeometry(index, {
+          width: screen.width ?? 1280,
+          height: screen.height ?? 2560,
+        })
+      : boardFileId === id
+        ? boardFrameGeometry
+        : undefined;
+    if (!fallback) continue;
+    const frame = { ...fallback, ...before[id] };
+    const rendered = overviewScreenGeometryById?.[id];
+    const visible = getRotatedFrameAABB({
+      ...frame,
+      width: rendered?.width ?? frame.width,
+      height: rendered?.height ?? frame.height,
+    });
+    rects.push({
+      id,
+      x: visible.left,
+      y: visible.top,
+      width: visible.width,
+      height: visible.height,
+      frame: { x: frame.x, y: frame.y },
+    });
+  }
+  return rects;
+}
+
+export interface AlignSelectionArgs extends OverviewArrangementArgs {
+  activeFile: DesignFile;
   canEditDesign: boolean;
   commitNodePositions: CommitNodeStylePatches;
   designDataJsonRef: RefObject<Record<string, unknown>>;
@@ -230,8 +280,6 @@ export interface AlignSelectionArgs {
     options?: { source?: "pointer" | "keyboard" },
   ) => void;
   measureSelection: MeasureAlignSelection;
-  overviewScreens: OverviewScreen[];
-  overviewSelectedScreenIds: string[];
   selectedElement: ElementInfo | null;
   selectedLayerIdsState: string[];
   t: (key: string) => string;
@@ -239,10 +287,11 @@ export interface AlignSelectionArgs {
 }
 
 export function runAlignSelection(
-  {
+  args: AlignSelectionArgs,
+  edge: DesignHotkeyAlignEdge,
+) {
+  const {
     activeFile,
-    boardFileId,
-    boardFrameGeometry,
     canEditDesign,
     commitNodePositions,
     designDataJsonRef,
@@ -251,15 +300,12 @@ export function runAlignSelection(
     getFreshActiveContent,
     handleGeometryCommit,
     measureSelection,
-    overviewScreens,
     overviewSelectedScreenIds,
     selectedElement,
     selectedLayerIdsState,
     t,
     viewModeRef,
-  }: AlignSelectionArgs,
-  edge: DesignHotkeyAlignEdge,
-) {
+  } = args;
   const abandon = (reason: string, data?: Record<string, unknown>) => {
     trace("structure", "align-abandoned", { reason, edge, ...data });
   };
@@ -331,39 +377,7 @@ export function runAlignSelection(
     })
   ) {
     const before = getCanvasFrameGeometry(designDataJsonRef.current);
-    const screenRects: Array<
-      AlignableRect & { frame: { x: number; y: number } }
-    > = [];
-    overviewSelectedScreenIds.forEach((screenId) => {
-      const screenIndex = overviewScreens.findIndex(
-        (screen) => screen.id === screenId,
-      );
-      const screen =
-        screenIndex >= 0 ? overviewScreens[screenIndex] : undefined;
-      const fallbackGeometry =
-        screenIndex >= 0
-          ? getInitialFrameGeometry(screenIndex, {
-              width: screen?.width ?? 1280,
-              height: screen?.height ?? 2560,
-            })
-          : boardFileId === screenId
-            ? boardFrameGeometry
-            : undefined;
-      if (!fallbackGeometry) {
-        abandon("overview: screen has no geometry", { screenId });
-        return;
-      }
-      const geometry = { ...fallbackGeometry, ...before[screenId] };
-      const visible = getRotatedFrameAABB(geometry);
-      screenRects.push({
-        id: screenId,
-        x: visible.left,
-        y: visible.top,
-        width: visible.width,
-        height: visible.height,
-        frame: { x: geometry.x, y: geometry.y },
-      });
-    });
+    const screenRects = getOverviewArrangementRects(args, before);
     if (screenRects.length < 2) {
       return abandon("overview: fewer than 2 measurable screens", {
         measured: screenRects.length,

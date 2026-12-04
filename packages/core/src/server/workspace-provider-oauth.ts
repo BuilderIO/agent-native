@@ -196,6 +196,8 @@ export interface WorkspaceProviderOAuthFlow {
    */
   suiteProviders?: GoogleSuiteProviderId[];
   targetAccountEmail?: string;
+  /** This flow re-asks Google for access a previous consent left unticked. */
+  consentRetry?: true;
   returnUrl?: string;
   salesforceLoginUrl?: string;
   sigmaApiBaseUrl?: string;
@@ -247,6 +249,7 @@ function isWorkspaceProviderOAuthFlow(
         flow.suiteProviders.every(isGoogleSuiteProviderId))) &&
     (flow.targetAccountEmail === undefined ||
       isTargetAccountEmail(flow.targetAccountEmail)) &&
+    (flow.consentRetry === undefined || flow.consentRetry === true) &&
     (flow.returnUrl === undefined || typeof flow.returnUrl === "string") &&
     (flow.salesforceLoginUrl === undefined ||
       typeof flow.salesforceLoginUrl === "string") &&
@@ -544,6 +547,7 @@ export async function handleWorkspaceProviderOAuthStart(
         ...(optionalScopes ? { optionalScopes } : {}),
         ...(suiteProviders ? { suiteProviders } : {}),
         ...(targetAccountEmail ? { targetAccountEmail } : {}),
+        ...(query.consentRetry === "1" ? { consentRetry: true as const } : {}),
         ...(returnUrl ? { returnUrl } : {}),
         ...(salesforceLoginUrl ? { salesforceLoginUrl } : {}),
         expiresAt: Date.now() + FLOW_TTL_SECONDS * 1_000,
@@ -1009,6 +1013,45 @@ export async function handleWorkspaceProviderOAuthCallback(
             );
           }
         }
+      }
+      if (googleGrant?.missingRequired) {
+        if (flow.consentRetry) {
+          return oauthFlowFailure(
+            event,
+            403,
+            `Google did not grant the ${provider.label} access this app needs. Connect again and allow every permission Google lists.`,
+          );
+        }
+        const accountEmail = identities[0]?.accountId;
+        const retry = new URLSearchParams({
+          appId: flow.appId,
+          scope: flow.scope,
+          consentRetry: "1",
+        });
+        if (flow.requestedScopes?.length) {
+          retry.set("requestedScopes", flow.requestedScopes.join(" "));
+        }
+        if (flow.optionalScopes?.length) {
+          retry.set("optionalScopes", flow.optionalScopes.join(" "));
+        }
+        if (flow.suiteProviders?.length) {
+          retry.set("suite", flow.suiteProviders.join(","));
+        }
+        if (isTargetAccountEmail(accountEmail)) {
+          retry.set("targetAccountEmail", accountEmail);
+        }
+        const retryReturn = flow.returnUrl ?? state.returnUrl;
+        if (retryReturn) retry.set("return", retryReturn);
+        return queryEchoSafeRedirect(
+          event,
+          redirectWithStagedCookies(
+            event,
+            getAppUrl(
+              event,
+              `${workspaceProviderOAuthPath(providerId, "start")}?${retry}`,
+            ),
+          ),
+        );
       }
       const returnPath =
         flow.returnUrl ??
