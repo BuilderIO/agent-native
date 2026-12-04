@@ -2374,6 +2374,9 @@ describe("Dispatch NavContent", () => {
         ?.querySelector('.dispatch-side-sec a[href="/apps"]')
         ?.getAttribute("aria-label"),
     ).toBe("All apps");
+    expect(
+      container.querySelector("a.dispatch-side-brand")?.getAttribute("href"),
+    ).toBe("/chat");
     const bell = must(footer?.querySelector(".dispatch-side-bell"));
     const account = must(
       [...(footer?.querySelectorAll("div") ?? [])].find(

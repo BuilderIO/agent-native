@@ -46,6 +46,7 @@ const NO_FOOTER_LINKS: readonly SidebarFooterLink[] = [];
 export interface DispatchSidebarProps {
   brandName: ReactNode;
   brandIcon?: ReactNode;
+  brandHref: string;
   collapsed: boolean;
   /** Desktop: folds the sidebar into the rail and back. */
   onCollapsedChange?: ((collapsed: boolean) => void) | undefined;
@@ -83,6 +84,7 @@ export interface DispatchSidebarProps {
 export function DispatchSidebar({
   brandName,
   brandIcon,
+  brandHref,
   collapsed,
   onCollapsedChange,
   onClose,
@@ -216,7 +218,7 @@ export function DispatchSidebar({
             </button>
           </ShellTooltip>
         ) : null}
-        <span className="dispatch-side-brand">
+        <Link to={brandHref} className="dispatch-side-brand">
           {brandIcon ?? (
             <AgentNativeIcon
               aria-hidden="true"
@@ -224,7 +226,7 @@ export function DispatchSidebar({
             />
           )}
           <span className="dispatch-side-brand-name">{brandName}</span>
-        </span>
+        </Link>
         {onCollapsedChange ? (
           <ShellTooltip label={t("mvpShell.collapseSidebar")} side="bottom">
             <button

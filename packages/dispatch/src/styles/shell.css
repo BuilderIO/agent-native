@@ -29,11 +29,14 @@
 
 .dispatch-side-brand {
   display: flex;
-  flex: 1;
   min-width: 0;
   align-items: center;
   gap: 7px;
+  margin-inline-end: auto;
+  border-radius: 6px;
+  color: inherit;
   font-weight: 550;
+  text-decoration: none;
 }
 
 .dispatch-side-brand-mark {

@@ -885,6 +885,7 @@ function DispatchChatFirstNav({
     <DispatchSidebar
       brandName={brandName}
       brandIcon={brandIcon}
+      brandHref={dispatchNavLinkTarget("/chat")}
       collapsed={collapsed}
       onCollapsedChange={onCollapsedChange}
       onClose={onClose}
