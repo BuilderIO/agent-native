@@ -114,6 +114,7 @@ describe("group and frame selection markers", () => {
 
     run({
       ...state.args,
+      selectedElement: state.selectedElement(),
       codeLayerOwnerByNodeIdRef: {
         current: new Map([
           [
