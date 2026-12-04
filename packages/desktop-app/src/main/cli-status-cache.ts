@@ -5,7 +5,7 @@ export interface CliStatusCache<T> {
   probedAt: number;
   refreshing: boolean;
   generation: number;
-  pending?: Promise<T>;
+  pending?: Promise<T> | undefined;
 }
 
 export function createCliStatusCache<T>(): CliStatusCache<T> {
@@ -72,7 +72,7 @@ export function cachedCliStatus<T>(
   ttlMs: number = CLI_STATUS_TTL_MS,
   options: CliStatusReadOptions | CliStatusAsyncReadOptions = {},
 ): T | Promise<T> {
-  if ("asyncColdRead" in options && options.asyncColdRead) {
+  if ("asyncColdRead" in options) {
     return readCliStatusAsync(cache, probeAsync, now, ttlMs, options);
   }
   if (options.refresh && cache.value !== undefined) {
@@ -89,7 +89,6 @@ export function cachedCliStatus<T>(
   return cache.value;
 }
 
-// Cold reads probe off the event loop; concurrent cold callers share one probe.
 async function readCliStatusAsync<T>(
   cache: CliStatusCache<T>,
   probeAsync: () => Promise<T>,
