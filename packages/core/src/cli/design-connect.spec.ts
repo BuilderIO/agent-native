@@ -4568,29 +4568,26 @@ describe("design connect bridge endpoints", () => {
       expect(nextStylesheet.length).toBe(
         (await fsPromises.readFile(stylesheetPath, "utf8")).length,
       );
-      const writeStylesheet = async () => {
-        const stylesheetChange = new Promise<void>((resolve, reject) => {
-          const timeout = setTimeout(
-            () => reject(new Error("Vite did not observe the stylesheet edit")),
-            5_000,
-          );
-          const onChange = (changedPath: string) => {
-            if (path.resolve(changedPath) !== watchedStylesheetPath) return;
-            clearTimeout(timeout);
-            vite.watcher.off("change", onChange);
-            resolve();
-          };
-          vite.watcher.on("change", onChange);
-        });
-        const file = await fsPromises.open(stylesheetPath, "r+");
-        try {
-          await file.write(nextStylesheet, 0);
-        } finally {
-          await file.close();
-        }
-        await stylesheetChange;
-      };
-      await writeStylesheet();
+      const stylesheetChange = new Promise<void>((resolve, reject) => {
+        const timeout = setTimeout(
+          () => reject(new Error("Vite did not observe the stylesheet edit")),
+          5_000,
+        );
+        const onChange = (changedPath: string) => {
+          if (path.resolve(changedPath) !== watchedStylesheetPath) return;
+          clearTimeout(timeout);
+          vite.watcher.off("change", onChange);
+          resolve();
+        };
+        vite.watcher.on("change", onChange);
+      });
+      const file = await fsPromises.open(stylesheetPath, "r+");
+      try {
+        await file.write(nextStylesheet, 0);
+      } finally {
+        await file.close();
+      }
+      await stylesheetChange;
       try {
         await page.waitForFunction(
           () =>
