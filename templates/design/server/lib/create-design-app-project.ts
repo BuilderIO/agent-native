@@ -11,6 +11,7 @@ import {
   type DesignFusionApp,
 } from "../../shared/full-app.js";
 import { releaseAnStudioApp, reserveAnStudioApp } from "./an-studio-limits.js";
+import { isAnStudioEnabled } from "./an-studio.js";
 import { runFusionAgent } from "./app-runs.js";
 import { mutateDesignData } from "./design-data-mutation.js";
 import {
@@ -37,7 +38,7 @@ export async function createDesignAppProject({
   const builderStatus = await withOwnerBuilderAccess(designId, () =>
     resolveBuilderStatus(),
   );
-  if (!builderStatus.connected) {
+  if (!builderStatus.connected && !(await isAnStudioEnabled(designId))) {
     return {
       status: "not-configured" as const,
       designId,
