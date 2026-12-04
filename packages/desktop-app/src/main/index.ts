@@ -11920,8 +11920,12 @@ function runCliAsync(command: string, args: string[]): Promise<CliRun> {
       args,
       { encoding: "utf-8", timeout: CLI_PROBE_TIMEOUT_MS },
       (error, stdout, stderr) => {
-        const errno = error as NodeJS.ErrnoException | null;
-        const spawnFailed = Boolean(errno && typeof errno.code === "string");
+        const errno = error as
+          | (NodeJS.ErrnoException & { killed?: boolean })
+          | null;
+        const spawnFailed = Boolean(
+          errno && (typeof errno.code === "string" || errno.killed),
+        );
         resolve({
           status: errno
             ? typeof errno.code === "number"
