@@ -40,14 +40,41 @@ function startCliStatusRefresh<T>(
     });
 }
 
+export interface CliStatusReadOptions {
+  refresh?: boolean;
+}
+
+export interface CliStatusAsyncReadOptions extends CliStatusReadOptions {
+  asyncColdRead: true;
+}
+
+export function cachedCliStatus<T>(
+  cache: CliStatusCache<T>,
+  probeSync: () => T,
+  probeAsync: () => Promise<T>,
+  now: () => number,
+  ttlMs: number,
+  options: CliStatusAsyncReadOptions,
+): Promise<T>;
+export function cachedCliStatus<T>(
+  cache: CliStatusCache<T>,
+  probeSync: () => T,
+  probeAsync: () => Promise<T>,
+  now?: () => number,
+  ttlMs?: number,
+  options?: CliStatusReadOptions,
+): T;
 export function cachedCliStatus<T>(
   cache: CliStatusCache<T>,
   probeSync: () => T,
   probeAsync: () => Promise<T>,
   now: () => number = Date.now,
   ttlMs: number = CLI_STATUS_TTL_MS,
-  options: { refresh?: boolean } = {},
-): T {
+  options: CliStatusReadOptions | CliStatusAsyncReadOptions = {},
+): T | Promise<T> {
+  if ("asyncColdRead" in options && options.asyncColdRead) {
+    return readCliStatusAsync(cache, probeAsync, now, ttlMs, options);
+  }
   if (options.refresh && cache.value !== undefined) {
     startCliStatusRefresh(cache, probeAsync, now);
   }
@@ -63,12 +90,12 @@ export function cachedCliStatus<T>(
 }
 
 // Cold reads probe off the event loop; concurrent cold callers share one probe.
-export async function cachedCliStatusAsync<T>(
+async function readCliStatusAsync<T>(
   cache: CliStatusCache<T>,
   probeAsync: () => Promise<T>,
-  now: () => number = Date.now,
-  ttlMs: number = CLI_STATUS_TTL_MS,
-  options: { refresh?: boolean } = {},
+  now: () => number,
+  ttlMs: number,
+  options: CliStatusReadOptions,
 ): Promise<T> {
   if (cache.value !== undefined) {
     if (

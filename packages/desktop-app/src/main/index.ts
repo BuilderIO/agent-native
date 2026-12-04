@@ -195,7 +195,6 @@ import { isClaudeSubscriptionAuthMethod } from "./claude-subscription.js";
 import {
   CLI_STATUS_TTL_MS,
   cachedCliStatus,
-  cachedCliStatusAsync,
   createCliStatusCache,
   type CliStatusCache,
 } from "./cli-status-cache.js";
@@ -11982,9 +11981,13 @@ function getLocalCodexCliStatus(
 }
 
 function getLocalCodexCliStatusAsync(): Promise<LocalCodexCliStatus> {
-  return cachedCliStatusAsync(
+  return cachedCliStatus(
     localCodexCliStatusCache,
+    probeLocalCodexCliStatusSync,
     probeLocalCodexCliStatusAsync,
+    Date.now,
+    CLI_STATUS_TTL_MS,
+    { asyncColdRead: true },
   );
 }
 
@@ -12088,9 +12091,13 @@ function getLocalClaudeCliStatus(
 }
 
 function getLocalClaudeCliStatusAsync(): Promise<LocalClaudeCliStatus> {
-  return cachedCliStatusAsync(
+  return cachedCliStatus(
     localClaudeCliStatusCache,
+    probeLocalClaudeCliStatusSync,
     probeLocalClaudeCliStatusAsync,
+    Date.now,
+    CLI_STATUS_TTL_MS,
+    { asyncColdRead: true },
   );
 }
 
@@ -12181,12 +12188,23 @@ function getLocalCliAvailabilityAsync(
   label: string,
   cache: CliStatusCache<LocalCliAvailability>,
 ): Promise<LocalCliAvailability> {
-  return cachedCliStatusAsync(cache, async () =>
-    parseLocalCliAvailability(
-      command,
-      label,
-      await runCliAsync(command, ["--version"]),
-    ),
+  return cachedCliStatus(
+    cache,
+    () =>
+      parseLocalCliAvailability(
+        command,
+        label,
+        runCliSync(command, ["--version"]),
+      ),
+    async () =>
+      parseLocalCliAvailability(
+        command,
+        label,
+        await runCliAsync(command, ["--version"]),
+      ),
+    Date.now,
+    CLI_STATUS_TTL_MS,
+    { asyncColdRead: true },
   );
 }
 

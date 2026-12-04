@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   CLI_STATUS_TTL_MS,
   cachedCliStatus,
-  cachedCliStatusAsync,
   createCliStatusCache,
   invalidateCliStatusCache,
 } from "./cli-status-cache.js";
@@ -209,11 +208,25 @@ describe("cachedCliStatus", () => {
   });
 });
 
-describe("cachedCliStatusAsync", () => {
+describe("cachedCliStatus asyncColdRead", () => {
+  const read = <T>(
+    cache: ReturnType<typeof createCliStatusCache<T>>,
+    probeSync: () => T,
+    probeAsync: () => Promise<T>,
+  ) =>
+    cachedCliStatus(cache, probeSync, probeAsync, Date.now, CLI_STATUS_TTL_MS, {
+      asyncColdRead: true,
+    });
+
   it("lets timers run while the cold probe is pending and shares one probe", async () => {
     const cache = createCliStatusCache<string>();
     let releaseProbe: (value: string) => void = () => {};
     let asyncProbes = 0;
+    let syncProbes = 0;
+    const probeSync = () => {
+      syncProbes += 1;
+      return "sync";
+    };
     const probeAsync = () => {
       asyncProbes += 1;
       return new Promise<string>((resolve) => {
@@ -221,9 +234,14 @@ describe("cachedCliStatusAsync", () => {
       });
     };
 
-    const first = cachedCliStatusAsync(cache, probeAsync);
-    const second = cachedCliStatusAsync(cache, probeAsync);
-    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    const first = read(cache, probeSync, probeAsync);
+    const second = read(cache, probeSync, probeAsync);
+    const winner = await Promise.race([
+      first.then(() => "probe"),
+      new Promise<string>((resolve) => setTimeout(() => resolve("timer"), 0)),
+    ]);
+    expect(winner).toBe("timer");
+    expect(syncProbes).toBe(0);
     expect(asyncProbes).toBe(1);
 
     releaseProbe("codex");
@@ -236,8 +254,9 @@ describe("cachedCliStatusAsync", () => {
   it("does not store a result probed before invalidation", async () => {
     const cache = createCliStatusCache<string>();
     let releaseProbe: (value: string) => void = () => {};
-    const pending = cachedCliStatusAsync(
+    const pending = read(
       cache,
+      () => "sync",
       () =>
         new Promise<string>((resolve) => {
           releaseProbe = resolve;
