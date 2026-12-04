@@ -120,44 +120,50 @@ export function DatabaseCellCommentButtons({
   const summary = item.comments?.properties[property.definition.id];
   if (!summary && !canComment) return null;
   return (
-    <span className="relative ms-auto flex min-h-6 shrink-0 items-center">
-      {canComment ? (
-        <button
-          type="button"
-          className={cn(
-            CELL_COMMENT_START_CLASS,
-            besideEditButton ? "me-6" : "me-0.5",
-            rowSelected && CELL_COMMENT_START_SELECTED_CLASS,
-          )}
-          aria-label={t("comments.commentOnProperty", { name })}
-          aria-haspopup="dialog"
-          aria-expanded={false}
-          data-state="closed"
-          data-database-cell-comment-start
-          data-database-light-control
-        >
-          <IconMessagePlus className="size-3.5" aria-hidden="true" />
-        </button>
-      ) : null}
-      {summary ? (
-        <button
-          type="button"
-          className={databaseCommentMarkerClassName}
-          aria-label={t("comments.openPropertyComments", {
-            count: summary.open,
-            name,
-          })}
-          aria-haspopup="dialog"
-          aria-expanded={false}
-          data-state="closed"
-          data-database-cell-comments={summary.open}
-          data-database-light-control
-        >
-          <IconMessage className="size-3.5" aria-hidden="true" />
-          {summary.open > 1 ? summary.open : null}
-        </button>
-      ) : null}
-    </span>
+    <>
+      <span
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+      <span className="relative ms-auto flex min-h-6 shrink-0 items-center">
+        {canComment ? (
+          <button
+            type="button"
+            className={cn(
+              CELL_COMMENT_START_CLASS,
+              besideEditButton ? "me-6" : "me-0.5",
+              rowSelected && CELL_COMMENT_START_SELECTED_CLASS,
+            )}
+            aria-label={t("comments.commentOnProperty", { name })}
+            aria-haspopup="dialog"
+            aria-expanded={false}
+            data-state="closed"
+            data-database-cell-comment-start
+            data-database-light-control
+          >
+            <IconMessagePlus className="size-3.5" aria-hidden="true" />
+          </button>
+        ) : null}
+        {summary ? (
+          <button
+            type="button"
+            className={databaseCommentMarkerClassName}
+            aria-label={t("comments.openPropertyComments", {
+              count: summary.open,
+              name,
+            })}
+            aria-haspopup="dialog"
+            aria-expanded={false}
+            data-state="closed"
+            data-database-cell-comments={summary.open}
+            data-database-light-control
+          >
+            <IconMessage className="size-3.5" aria-hidden="true" />
+            {summary.open > 1 ? summary.open : null}
+          </button>
+        ) : null}
+      </span>
+    </>
   );
 }
 
