@@ -6438,6 +6438,15 @@ async function spawnCodeAgentApprovalRunner(
   const { command, args } = invocation;
 
   try {
+    await ensureDesktopComputerMcpBridge().catch((error) => {
+      console.warn(
+        "[computer-control] bridge unavailable for code-agent approval:",
+        error instanceof Error ? error.message : error,
+      );
+    });
+    const mcpEnvironment = await desktopCodeAgentMcpEnvironment(cwd, {
+      includeWorkspaceApps: true,
+    });
     const computerEnv = desktopComputerChildEnv(
       runId,
       normalizedPermissionMode,
@@ -6453,6 +6462,7 @@ async function spawnCodeAgentApprovalRunner(
           AGENT_NATIVE_CODE_AGENT_PERMISSION_MODE: normalizedPermissionMode,
         },
         invocation.env,
+        mcpEnvironment.env,
         computerEnv,
         managedBuilder.env,
       ),
