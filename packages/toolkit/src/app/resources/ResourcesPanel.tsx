@@ -481,7 +481,6 @@ function CreateMenu({
   const effectiveModelEngine = modelEngineLoad.engine;
   const modelLabels = {
     defaultModel: t("agentResources.defaultModel"),
-    builderFallback: t("agentResources.builderModelFallback"),
   };
   const agentModelOptions = getCustomAgentModelOptions(
     effectiveModelEngine,
@@ -1143,7 +1142,6 @@ The job will run automatically on the schedule. Make the instructions specific â
                         {getModelOptionLabel(
                           agentModel,
                           effectiveModelEngine ?? undefined,
-                          modelLabels.builderFallback,
                         )}
                       </option>
                     )}
@@ -1662,7 +1660,7 @@ export function ResourcesPanel({
         ? `${parentPath}/${normalizedName}`
         : normalizedName;
       createResource.mutate(
-        { path, content: "", shared: scope === "shared" },
+        { path, content: "", shared: scope === "shared", uniquePath: true },
         {
           onSuccess: (data) => {
             setSelectedResourceId(data.id);
@@ -1694,6 +1692,7 @@ export function ResourcesPanel({
           path: normalizedName,
           content: "",
           shared: targetScope === "shared",
+          uniquePath: true,
         },
         {
           onSuccess: (data) => {
@@ -2393,7 +2392,6 @@ export function ResourcesPanel({
                 hideToolbar
                 readOnly={selectedResourceReadOnly}
                 modelEngine={effectiveModelEngine}
-                builderFallbackLabel={t("agentResources.builderModelFallback")}
               />
             </div>
           ) : resourceQuery.isError ? (

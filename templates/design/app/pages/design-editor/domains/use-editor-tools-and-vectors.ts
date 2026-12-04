@@ -1,3 +1,4 @@
+import { registerBeforeAgentTurnFlush } from "@agent-native/core/client/navigation";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type { ReviewComment } from "@agent-native/core/review";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
@@ -79,13 +80,18 @@ import {
   getCreatedScreenNavigationPlan,
 } from "../created-screen-navigation";
 import { resolveUrlScreen } from "../derive/url-screen";
+import { pageHasWebMcpHost } from "../design-editor-shared";
 import {
   EMPTY_TEXT_CLEANUP_MAX_ATTEMPTS,
   EMPTY_TEXT_CLEANUP_RETRY_MS,
 } from "../editor-constants";
 import { buildSignInHrefForComment } from "../editor-helpers";
-import { runMirrorSelectionToAgentChat } from "../effects/mirror-selection-to-agent-chat";
 import {
+  flushPendingMirroredSelectionToAgentChat,
+  runMirrorSelectionToAgentChat,
+} from "../effects/mirror-selection-to-agent-chat";
+import {
+  flushPendingAgentSelectionContext,
   runPublishAgentSelectionContext,
   summarizeAgentSelectionScreens,
   type ScreenFrameTypeCache,
@@ -98,6 +104,8 @@ import {
   type ContentUndoStackTop,
 } from "../history";
 import { resolveScreenTitle } from "../interact-routes";
+import { agentPanelAvailable, visibleLeftPanel } from "../left-panel-tabs";
+import { isCommentsPanelShown } from "../minimal-inspector";
 import { getScreenFrameOriginCanvas } from "../overview-camera";
 import { blurActiveDesignEditableTarget } from "../png-export-render";
 import {
@@ -192,10 +200,17 @@ export function useEditorToolsAndVectors({
     setHoveredElement,
     activeFileId,
     setActiveFileId,
+    hostOwnsChrome,
+    hostEmbeddedEditor,
+    isVisualEditSurface,
   } = editorCore;
   const {
     activeLeftPanel,
     setActiveLeftPanel,
+    commentsPanelOpen,
+    designLeftPanel,
+    minimalUi,
+    isMobileViewport,
     selectedLayerIdsState,
     setSelectedLayerIdsState,
     codeLayerOwnerByNodeIdRef,
@@ -250,11 +265,11 @@ export function useEditorToolsAndVectors({
     remoteVisualEditPending,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScope,
     activeFile,
     handleBreakpointBarSelect,
     interactDeviceName,
     interactDeviceSize,
+    interactFormat,
     interactTheme,
     setCameraCommand,
     cameraCommandNonceRef,
@@ -272,11 +287,13 @@ export function useEditorToolsAndVectors({
     zoom,
     activeProjectionContent,
     selectedCodeLayerNode,
+    initialGenerationChromeLimited,
   } = editorLiveEditsAndPresence;
   const {
     applyLocalContentUpdate,
     applyFileContentUpdate,
     contentHistorySelectionAfterRef,
+    uiHidden,
   } = editorContentAndComponents;
 
   const [shapeTool, setShapeTool] = useState<ShapeTool>("rect");
@@ -1643,6 +1660,26 @@ export function useEditorToolsAndVectors({
     ],
   );
 
+  const canChatWithAgent =
+    canEditDesign && (isSignedIn || hostEmbeddedEditor || pageHasWebMcpHost());
+  const shownLeftPanel = visibleLeftPanel(
+    mode,
+    designLeftPanel,
+    agentPanelAvailable({
+      hostEmbeddedEditor,
+      isVisualEditSurface,
+      canChatWithAgent,
+    }),
+  );
+  const commentsPanelShown = isCommentsPanelShown({
+    commentsPanelOpen,
+    commentsAvailable: reviewCommentsPanelProps !== undefined,
+    hostOwnsChrome,
+    isMobileViewport,
+    uiHidden,
+    initialGenerationChromeLimited,
+    minimalUi,
+  });
   const selectionPublishFailedLabel = t("designEditor.selectionPublishFailed");
   const screenFrameTypeCacheRef = useRef<ScreenFrameTypeCache>(new Map());
   const agentSelectionScreens = useMemo(
@@ -1659,7 +1696,8 @@ export function useEditorToolsAndVectors({
       runPublishAgentSelectionContext({
         activeBreakpointWidthState,
         activeFile,
-        activeLeftPanel,
+        activeLeftPanel: shownLeftPanel,
+        commentsPanelShown,
         activeTool,
         design,
         designDataJson,
@@ -1672,6 +1710,7 @@ export function useEditorToolsAndVectors({
           width: interactDeviceSize.width,
           height: interactDeviceSize.height,
         },
+        interactFormat,
         interactTheme,
         isSignedIn,
         selectionPublishFailedLabel,
@@ -1680,7 +1719,6 @@ export function useEditorToolsAndVectors({
         persistedSelectionContextRef,
         persistedSelectionStateRef,
         persistedSelectionWriteTimerRef,
-        responsiveEditScope,
         reviewThreadId: openReviewThreadId,
         screens: agentSelectionScreens,
         selectedElement,
@@ -1699,12 +1737,12 @@ export function useEditorToolsAndVectors({
       hoveredElement,
       mode,
       activeTool,
-      activeLeftPanel,
+      shownLeftPanel,
+      commentsPanelShown,
       overviewSelectedScreenIds,
       viewMode,
       zoom,
       activeBreakpointWidthState,
-      responsiveEditScope,
       designDataJson,
       layoutGrids,
       selectedStateId,
@@ -1714,6 +1752,7 @@ export function useEditorToolsAndVectors({
       interactDeviceName,
       interactDeviceSize.width,
       interactDeviceSize.height,
+      interactFormat,
       interactTheme,
     ],
   );
@@ -1722,6 +1761,41 @@ export function useEditorToolsAndVectors({
   const mirroredExcerptRef = useRef<string | null>(null);
   const sentSelectionIdRef = useRef<string | null>(null);
   const composerContextHasOurKeyRef = useRef(true);
+  const mirrorDebounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
+  const pendingMirroredItemRef = useRef<{
+    key: string;
+    title: string;
+    context: string;
+    openSidebar: boolean;
+    focus: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    const unregister = registerBeforeAgentTurnFlush(() => {
+      flushPendingMirroredSelectionToAgentChat({
+        debounceTimerRef: mirrorDebounceTimerRef,
+        pendingItemRef: pendingMirroredItemRef,
+        composerContextHasOurKeyRef,
+      });
+      return flushPendingAgentSelectionContext({
+        pendingPersistedSelectionWriteRef,
+        persistedSelectionStateRef,
+        persistedSelectionContextRef,
+        persistedSelectionWriteTimerRef,
+        selectionPublishFailedLabel,
+      });
+    });
+    return () => {
+      unregister();
+      if (mirrorDebounceTimerRef.current !== null) {
+        globalThis.clearTimeout(mirrorDebounceTimerRef.current);
+        mirrorDebounceTimerRef.current = null;
+      }
+      pendingMirroredItemRef.current = null;
+    };
+  }, [selectionPublishFailedLabel]);
 
   useEffect(
     () =>
@@ -1737,6 +1811,9 @@ export function useEditorToolsAndVectors({
         selectedCodeLayerNode,
         selectedElement,
         sentSelectionIdRef,
+        excerptDebounceMs: 300,
+        debounceTimerRef: mirrorDebounceTimerRef,
+        pendingItemRef: pendingMirroredItemRef,
       }),
     [
       activeFile,
@@ -1749,28 +1826,6 @@ export function useEditorToolsAndVectors({
     ],
   );
 
-  // PF8: rare, discrete interactions (add/activate a breakpoint) — not a
-  // per-frame gesture path. addBreakpointMutation/setActiveBreakpointMutation
-  // are useActionMutation(...) results (packages/core/src/client/use-action.ts),
-  // which return a fresh object every render (untyped passthrough of
-  // TanStack Query's useMutation with an inline mutationFn/onSuccess), so
-  // these deps still change every render — same as the ~24 other
-  // useCallback([...Mutation...]) call sites already in this file. Hoisting
-  // still centralizes the closure and keeps the JSX prop list declarative;
-  // full stabilization would require a latest-ref wrapper around
-  // useActionMutation itself, out of scope for a call-site-only fix.
-  // (handleBreakpointBarSelect itself now lives up near designBreakpoints'
-  // own declaration — see the comment there — so handleEscapeHotkey, which
-  // is defined earlier in this component than this line, can reference it.)
-  // BP-DEEP item 5 — Framer-style click-to-target: picking a BASE screen
-  // frame (a regular Screen, not one of its breakpoint sub-frames) always
-  // returns the active edit target to Base. This mirrors clicking the Base
-  // chip in BreakpointBar (handleBreakpointBarSelect(undefined)) so the two
-  // entry points ("click the frame" vs "click the chip") stay in sync
-  // instead of leaving activeBreakpointWidthState pointed at a breakpoint
-  // that's no longer the visibly-focused frame. Only resets when a
-  // breakpoint is ACTUALLY active, so plain screen-to-screen picking while
-  // already on Base doesn't fire a redundant mutation on every click.
   // PF8: onPick has no unstable deps (state setters + refs + a
   // zero-dep useCallback) — hoisting removes a fresh-arrow-per-render prop
   // on MultiScreenCanvas without changing behavior.
@@ -1872,6 +1927,9 @@ export function useEditorToolsAndVectors({
     handleDispatchCommentToAgent,
     handleSendReviewThreadToAgent,
     reviewCommentsPanelProps,
+    canChatWithAgent,
+    shownLeftPanel,
+    commentsPanelShown,
     handleCreatePrimitive,
     handlePrimitiveCreated,
     handleOverviewCreatePrimitive,

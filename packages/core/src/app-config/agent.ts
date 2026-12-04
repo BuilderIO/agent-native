@@ -3,6 +3,18 @@ import { z } from "zod";
 export const agentConfig = z.object({
   promptSkills: z
     .object({
+      maxEntries: z.number().int().positive().max(500).default(40).meta({
+        doc: "Maximum included entries per bounded prompt skill listing, including supporting files when enabled.",
+      }),
+      maxDescriptionChars: z
+        .number()
+        .int()
+        .positive()
+        .max(1000)
+        .default(180)
+        .meta({
+          doc: "Character limit for normalized prompt skill descriptions before sentence punctuation.",
+        }),
       includeSupportingFiles: z.boolean().default(true).meta({
         doc: "Include supporting files, such as references and scripts, when presenting skills to the agent.",
       }),
@@ -54,6 +66,14 @@ export const agentConfig = z.object({
     .optional()
     .meta({
       doc: "App-specific settings for the reusable question-intake experiment. Only new users created while enabled receive an assignment.",
+    }),
+  builderGatewayBaseUrl: z
+    .string()
+    .url()
+    .optional()
+    .meta({
+      env: ["BUILDER_GATEWAY_BASE_URL"],
+      doc: "Base URL of the Builder.io LLM gateway. Unset uses https://api.builder.io/agent-native/gateway/v1.",
     }),
   builtInEngines: z
     .array(z.string().min(1))
@@ -135,7 +155,25 @@ export const agentConfig = z.object({
     .optional()
     .meta({
       env: ["AGENT_RUN_SOFT_TIMEOUT_MS"],
-      doc: "Soft timeout for an agent run, in milliseconds. 0 disables it.",
+      doc: "Soft timeout for an agent run, in milliseconds. 0 disables it. On a hosted (serverless) runtime a foreground run is clamped to hostedRunSoftTimeoutCeilingMs.",
+    }),
+  hostedRunSoftTimeoutCeilingMs: z
+    .number()
+    .int()
+    .positive()
+    .optional()
+    .meta({
+      env: ["AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS"],
+      doc: "Longest foreground run soft timeout on a hosted runtime, in milliseconds, and the default there when runSoftTimeoutMs is unset. Unset keeps 40000. Raise it on hosts that allow long requests, such as Google Cloud Run.",
+    }),
+  maxAutoContinuesPerTurn: z
+    .number()
+    .int()
+    .positive()
+    .default(3)
+    .meta({
+      env: ["AGENT_MAX_AUTO_CONTINUES_PER_TURN"],
+      doc: "Automatic continuations of one user turn after the server stopped it at its run time limit. Past it the turn waits for the user to press Continue. The turn wall-clock limit still ends a runaway turn.",
     }),
   completedRunRetentionMs: z
     .number()
@@ -177,6 +215,9 @@ export const agentConfig = z.object({
       env: ["AGENT_NATIVE_NO_APPROVALS_EMAILS"],
       doc: "User emails for which no-approvals mode defaults on unless overridden by their stored setting.",
     }),
+  detailRoutes: z.array(z.string().trim().min(1)).optional().meta({
+    doc: "Optional per-app route patterns (for example `/tasks/:id` or `/apps/:appId/*`) that mark item detail pages for agent navigation checks. When set, pathname matching uses these patterns instead of the generic multi-segment rule; item ID keys and query parameters still apply.",
+  }),
   sharedMemoryDir: z
     .string()
     .trim()

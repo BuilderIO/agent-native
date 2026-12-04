@@ -276,6 +276,7 @@ vi.mock("@agent-native/toolkit/app-shell", async (importOriginal) => ({
 }));
 
 vi.mock("@tanstack/react-query", () => ({
+  useMutationState: () => [],
   useQueryClient: () => mocks.queryClient,
 }));
 
@@ -467,6 +468,62 @@ it("offers the reference sources and creates designs with no system link", async
 
 // oracle-change: replace generator loading, cache and timeout states with fixed prompt pools.
 describe("Index skip to editor", () => {
+  it("filters the home list by the search in the URL", async () => {
+    await act(async () => root.unmount());
+    mocks.queryString = "search=checkout";
+    mocks.ownCount = 1;
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({
+      createdBy: "all",
+      search: "checkout",
+    });
+  });
+
+  it("writes typed home search into the URL so the view can be shared and restored", async () => {
+    await act(async () => root.unmount());
+    mocks.ownCount = 1;
+    mocks.ownedCount = 1;
+    root = createRoot(container);
+    await act(async () => root.render(<Index />));
+    const input = container.querySelector<HTMLInputElement>(
+      "input[data-home-search]",
+    );
+    if (!input) throw new Error("home search input not rendered");
+
+    await act(async () => {
+      const valueSetter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set;
+      valueSetter?.call(input, "checkout");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    const written = mocks.setSearchParams.mock.calls
+      .map((call) => call[0])
+      .filter(
+        (value): value is URLSearchParams => value instanceof URLSearchParams,
+      );
+    expect(written.map((params) => params.get("search"))).toContain("checkout");
+    expect(mocks.listParams).toMatchObject({
+      createdBy: "me",
+      search: "checkout",
+    });
+
+    await act(async () => root.unmount());
+    mocks.queryString = written[written.length - 1]?.toString() ?? "";
+    root = createRoot(container);
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({
+      createdBy: "me",
+      search: "checkout",
+    });
+  });
+
   it("keeps home suggestions enabled before and after connection", async () => {
     mocks.agentEngine = { state: "missing", missing: true, canChat: false };
     await act(async () => root.render(<Index />));
@@ -1038,6 +1095,28 @@ describe("Index skip to editor", () => {
     await act(async () => {
       await skipPromise;
     });
+  });
+});
+
+describe("Design home heading", () => {
+  it("uses a neutral heading whenever no owned designs remain", async () => {
+    mocks.ownedCount = 0;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designTodayPromptTitle");
+
+    mocks.ownedCount = 1;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toMatch(/^home\.design(?:Next|SomethingNew|Today|NextApp)PromptTitle$/);
+
+    mocks.ownedCount = 0;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designTodayPromptTitle");
   });
 });
 

@@ -1,23 +1,43 @@
 // @vitest-environment happy-dom
 
+import assert from "node:assert/strict";
+
+import {
+  QueryClient,
+  QueryClientProvider,
+  useMutation,
+  type UseMutationOptions,
+} from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import Index from "./Index";
 
+type DesignMutationOptions = Pick<
+  UseMutationOptions<unknown, Error, Record<string, unknown>>,
+  "mutationKey" | "onSettled"
+>;
+
 const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
+  updateDesign: vi.fn(),
   setSearchParams: vi.fn(),
   queryClient: {
     setQueryData: vi.fn(),
     setQueriesData: vi.fn(),
     invalidateQueries: vi.fn(),
+    isMutating: (...args: Parameters<QueryClient["isMutating"]>) =>
+      mutationClient.isMutating(...args),
   },
   promptPopoverProps: undefined as Record<string, unknown> | undefined,
 }));
 
 vi.mock("@agent-native/core/client/labs", () => ({
+  useLab: () => false,
+}));
+
+vi.mock("@agent-native/core/client/labs/use-lab", () => ({
   useLab: () => false,
 }));
 
@@ -92,12 +112,18 @@ vi.mock("@agent-native/core/client/hooks", () => ({
     if (name === "list-designs") {
       return {
         data: {
-          count: 1,
-          totalCount: 1,
+          count: 2,
+          totalCount: 2,
           designs: [
             {
               id: "design-1",
               title: "Untitled Design",
+              projectType: "prototype",
+              updatedAt: "2026-08-01T00:00:00.000Z",
+            },
+            {
+              id: "design-2",
+              title: "Another Design",
               projectType: "prototype",
               updatedAt: "2026-08-01T00:00:00.000Z",
             },
@@ -109,10 +135,12 @@ vi.mock("@agent-native/core/client/hooks", () => ({
     }
     return { data: undefined, isLoading: false };
   },
-  useActionMutation: () => ({
-    mutateAsync: vi.fn().mockResolvedValue(undefined),
-    mutate: vi.fn(),
-  }),
+  useActionMutation: (name: string, options?: DesignMutationOptions) =>
+    useMutation({
+      ...options,
+      mutationFn:
+        name === "update-design" ? mocks.updateDesign : async () => undefined,
+    }),
   useSession: () => ({ session: null, isLoading: false }),
   useAvatarUrl: () => null,
   useChangeVersion: () => 0,
@@ -136,7 +164,8 @@ vi.mock("@agent-native/toolkit/app-shell", async (importOriginal) => ({
   useSetPageTitle: () => {},
 }));
 
-vi.mock("@tanstack/react-query", () => ({
+vi.mock("@tanstack/react-query", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@tanstack/react-query")>()),
   useQueryClient: () => mocks.queryClient,
   useQuery: () => ({
     data: undefined,
@@ -196,14 +225,16 @@ vi.mock("@/components/ui/dropdown-menu", () => ({
   ),
   DropdownMenuItem: ({
     children,
+    disabled,
     onClick,
   }: {
     children?: React.ReactNode;
+    disabled?: boolean;
     onClick?: () => void;
   }) => (
-    <div role="menuitem" onClick={onClick}>
+    <button type="button" role="menuitem" disabled={disabled} onClick={onClick}>
       {children}
-    </div>
+    </button>
   ),
 }));
 
@@ -219,19 +250,17 @@ vi.mock("@/components/ui/tooltip", () => ({
 
 let container: HTMLDivElement;
 let root: Root;
+let mutationClient: QueryClient;
 
-beforeEach(async () => {
-  (
-    globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
-  ).IS_REACT_ACT_ENVIRONMENT = true;
-  vi.clearAllMocks();
-  mocks.promptPopoverProps = undefined;
-  container = document.createElement("div");
-  document.body.append(container);
-  root = createRoot(container);
+async function renderIndex(show: boolean) {
   await act(async () => {
-    root.render(<Index />);
+    root.render(
+      <QueryClientProvider client={mutationClient}>
+        {show ? <Index /> : null}
+      </QueryClientProvider>,
+    );
   });
+  if (!show) return;
   const recentTab = Array.from(
     container.querySelectorAll<HTMLElement>('[role="tab"]'),
   ).find((tab) => tab.textContent === "home.recent");
@@ -240,10 +269,25 @@ beforeEach(async () => {
       new MouseEvent("mousedown", { bubbles: true, button: 0 }),
     );
   });
+}
+
+beforeEach(async () => {
+  (
+    globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
+  ).IS_REACT_ACT_ENVIRONMENT = true;
+  vi.clearAllMocks();
+  mocks.updateDesign.mockReset().mockResolvedValue(undefined);
+  mocks.promptPopoverProps = undefined;
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+  mutationClient = new QueryClient();
+  await renderIndex(true);
 });
 
 afterEach(async () => {
   await act(async () => root.unmount());
+  mutationClient.clear();
   container.remove();
   document.body.replaceChildren();
 });
@@ -291,6 +335,69 @@ describe("Index rename dialog accessibility", () => {
     );
     expect(search).toBeTruthy();
     expect(resolveAccessibleName(search!)).toBeTruthy();
+  });
+
+  it("blocks another rename of the saving project after returning to Home", async () => {
+    let finishSave: (() => void) | undefined;
+    const pendingSave = new Promise<void>((resolve) => {
+      finishSave = resolve;
+    });
+    mocks.updateDesign.mockReturnValueOnce(pendingSave);
+    const renameItems = () =>
+      Array.from(
+        container.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'),
+      ).filter((item) => item.textContent === "home.rename");
+
+    vi.useFakeTimers();
+    try {
+      await act(async () => {
+        renameItems()[0]?.click();
+        await vi.advanceTimersByTimeAsync(0);
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+    const input = document.body.querySelector<HTMLInputElement>(
+      'input[aria-label="home.designName"]',
+    );
+    assert.ok(input);
+    await act(async () => {
+      expect(
+        Reflect.set(HTMLInputElement.prototype, "value", "New name", input),
+      ).toBe(true);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const save = Array.from(document.body.querySelectorAll("button")).find(
+      (button) => button.textContent === "home.save",
+    );
+    assert.ok(save);
+    await act(async () => save.click());
+    expect(mocks.updateDesign).toHaveBeenCalledTimes(1);
+    expect(mocks.updateDesign.mock.calls[0]?.[0]).toEqual({
+      id: "design-1",
+      title: "New name",
+    });
+    try {
+      expect(renameItems()[0]?.disabled).toBe(true);
+      expect(renameItems()[1]?.disabled).toBe(false);
+
+      await renderIndex(false);
+      await renderIndex(true);
+      expect(renameItems()[0]?.disabled).toBe(true);
+      expect(renameItems()[1]?.disabled).toBe(false);
+    } finally {
+      vi.useFakeTimers();
+      try {
+        await act(async () => {
+          assert.ok(finishSave);
+          finishSave();
+          await vi.advanceTimersByTimeAsync(0);
+        });
+      } finally {
+        vi.useRealTimers();
+      }
+    }
+    expect(renameItems()[0]?.disabled).toBe(false);
   });
   // oracle-change: Creative context removed from Design; its assertions no longer apply
 });

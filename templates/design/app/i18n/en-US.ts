@@ -1,7 +1,15 @@
 import { enUSJourneyCanvasMessages } from "../../shared/journey-canvas-messages.js";
 
 export default {
+  renderedLayerStyle: {
+    title: "Read computed layer styles",
+    description:
+      "Read CSS properties for a layer by its persistent ID. Omit breakpointWidth for the primary screen or specify a mounted breakpoint. Returns viewport size, focus and hover state.",
+  },
   journeyCanvas: enUSJourneyCanvasMessages,
+  responseGuard: {
+    noDesignChangesSaved: "No design changes were saved in this turn.",
+  },
   composer: { menu: { integrations: "Integrations" } },
   root: {
     commandActions: "Actions",
@@ -185,7 +193,7 @@ export default {
     pageHelpDescription:
       "Edit typography, spacing, sizing, borders and fill for whatever you select. Page defaults below.",
     sections: {
-      page: "Screen",
+      page: "Page",
       canvas: "Canvas",
       typography: "Typography",
       autoLayout: "Auto layout",
@@ -198,7 +206,6 @@ export default {
       fill: "Fill",
       stroke: "Stroke",
       effects: "Effects",
-      responsive: "Responsive",
       codeConfidence: "Code",
       export: "Export",
     },
@@ -261,6 +268,8 @@ export default {
       removeGrid: "Remove grid",
       showGrid: "Show grid",
       hideGrid: "Hide grid",
+      gridColumnsAuto: "Auto",
+      gridColumnMinWidth: "Min width",
       reorderLayer: "Reorder layer",
       linkSides: "Link sides",
       unlinkSides: "Unlink sides",
@@ -288,6 +297,8 @@ export default {
       blur: "Blur",
       spread: "Spread",
       rotation3d: "3D rotation",
+      constraints: "Constraints",
+      absolutePosition: "Absolute position",
       rotationX: "Rotate X",
       rotationY: "Rotate Y",
       perspective: "Perspective",
@@ -341,7 +352,7 @@ export default {
       addRecordRow: "Add {{item}}",
       recordRowLabel: "{{item}} {{index}}",
       removeRecordRow: "Remove {{item}} {{index}}",
-      selectElementFirst: "Select a screen element first",
+      selectElementFirst: "Select an element on the page first",
       selectCanvasElementFirst: "Select an element on the canvas first",
       saveFailed: "Could not save the shader",
       custom: "Custom",
@@ -660,6 +671,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "Couldn't load the full font library.",
+      uploadFont: "Upload font",
     },
     fontFamilies: {
       inherit: "Inherit",
@@ -762,11 +774,11 @@ export default {
     screenSource: {
       title: "Source",
       url: "URL",
-      urlLabel: "Screen URL",
+      urlLabel: "Page URL",
       urlPlaceholder: "/plans or http://localhost:5173/plans",
       update: "Update",
       chooseLocalApp: "Choose local app",
-      remove: "Remove screen",
+      remove: "Remove page",
     },
     borderStyleOptions: {
       none: "None",
@@ -778,6 +790,10 @@ export default {
     exportPreview: {
       rendering: "Rendering preview…",
       failed: "Preview unavailable",
+      noPreview: "No screen to preview",
+      externalPreview: "Preview needs the live app",
+      readOnlyPreview: "Preview unavailable in read-only mode",
+      selectionUnresolved: "Selection not found on this screen",
     },
     framePresets: {
       title: "Frame",
@@ -811,6 +827,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "One HTML file; external assets may require a connection.",
     livePreview: {
       share: "Share live preview",
       instructions:
@@ -842,7 +860,7 @@ export default {
       original: "Try original page",
     },
 
-    sourceLoadFailed: "Could not load this screen.",
+    sourceLoadFailed: "Could not load this page.",
     selectionPublishFailed:
       "The agent may not see your latest selection. Select it again.",
     liveCollaboration: {
@@ -959,30 +977,54 @@ export default {
       collapse: "Collapse sidebar",
       expand: "Expand sidebar",
     },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Edit base width",
-      addBreakpoint: "Add breakpoint",
-      remove: "Remove breakpoint",
-      options: "Breakpoint options",
-      changeWidth: "Change width",
-      customWidth: "Custom width",
-      add: "Add",
-      showAllBreakpoints: "Show all breakpoints",
-      desktop: "Desktop",
-      tablet: "Tablet",
-      phone: "Phone",
-      scope: {
-        label: "Responsive edit scope",
-        cascadeSmaller: "This breakpoint and smaller",
-        only: "This breakpoint only",
-        firstEditGuidance:
-          "Responsive edits affect this breakpoint and smaller sizes by default. Change the scope beside the breakpoint control.",
-      },
+    leftTabs: {
+      label: "Side panel",
+      agent: "Agent",
+      file: "File",
+      library: "Library",
+    },
+    columnHead: {
+      comments: "Comments",
+      unreadComments: "Unread comments",
+      shareAndPeople: "Share and people",
+      resizeLeftPanel: "Resize left panel",
+      resizeInspector: "Resize inspector",
+      whatsNew: "What’s new",
+      viewAllUpdates: "View all updates",
+      search: "Search",
+      hideFilePanel: "Hide file panel",
+      showFilePanel: "Show file panel",
+      switchPage: "Switch page",
     },
     responsiveInteract: {
       device: "Device",
       deviceCustom: "Custom · {{width}}×{{height}}",
+      deviceScreen: "Screen",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "Device preset",
+      deviceDesktop: "Desktop",
+      deviceTablet: "Tablet",
+      devicePhone: "Mobile",
+      format: "Format",
+      formatResponsive: "Responsive",
+      formatFixed: "Fixed",
+      size: "Size",
+      width: "Width",
+      widthShort: "W",
+      height: "Height",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "Theme",
+      goTo: "Go to",
+      goToPage: "Go to a page",
+      selectToEdit: "Select to edit",
+      selectToEditHint: "Pick something on the page to change it",
+      capture: "Capture to the canvas",
+      captureHint: "Copy part of the page onto the canvas to design with",
+      captureWholePage: "Whole page",
+      captureVisible: "What's on screen",
+      capturePick: "Pick a part",
       theme: "Preview theme",
       themeLight: "Light",
       themeDark: "Dark",
@@ -991,7 +1033,7 @@ export default {
       themeSystem: "System",
       themeSystemHint:
         "Shows the design as authored (uses your system setting)",
-      screen: "Screen",
+      screen: "Page",
       back: "Back",
       forward: "Forward",
       reload: "Reload preview",
@@ -1001,9 +1043,27 @@ export default {
       zoomToPreset: "Zoom to {{percent}}%",
       zoomFit: "Scaled to fit the canvas",
       zoomFitOption: "Fit",
-      exit: "Exit responsive preview",
-      noScreens: "This design has no screens to preview.",
-      unknownScreen: "That screen is not part of this design.",
+      noScreens: "This design has no pages to preview.",
+      unknownScreen: "That page is not part of this design.",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "Select and Capture work on HTML screens. This page loads from another site, which Design can't read.",
+      noScreen: "Open a screen to use Select or Capture.",
+      notLoaded: "The page hasn't finished loading. Try again in a moment.",
+      tooLarge:
+        "This page is too large to capture. Try What's on screen or Pick a part.",
+      nothingPicked: "Pick a part of the page first.",
+      unreadable: "Couldn't read the page to capture it.",
+      failed: "Couldn't capture to the canvas.",
+      captured: "Captured to the canvas as {{name}}",
+      capturedPageTop:
+        "Captured the top {{max}}px of a {{height}}px page as {{name}}",
+      pickPrompt: "Click the part of the page to capture",
+      layersLoading:
+        "This screen's layers are still loading. Pick again in a moment.",
+      noLayer: "That part of the page isn't a layer of this screen.",
+      pickPath: "Picked layer path",
     },
     applyToSource: "Apply to source",
     applyToSourcePath: "Apply to source ({{path}})",
@@ -1061,10 +1121,16 @@ export default {
         opacity: "Opacity",
       },
       editColor: "Edit color for {{name}}",
+      field: {
+        open: "Tokens",
+        detach: "Detach token",
+        primitives: "{{group}} primitives",
+        loading: "Loading tokens…",
+      },
     },
     import: {
       description:
-        "Bring in Figma clipboard HTML or standalone HTML as Design screens.",
+        "Bring in Figma clipboard HTML or standalone HTML as Design pages.",
       figmaUrlLabel: "Figma frame or file URL",
       figmaUrlPlaceholder: "https://www.figma.com/design/…",
       figmaTokenLabel: "Figma access token",
@@ -1129,10 +1195,10 @@ export default {
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:
-        "Paste or upload standalone HTML. Design stores it as a new screen without injecting it into this editor UI.",
+        "Paste or upload standalone HTML. Design stores it as a new page without injecting it into this editor UI.",
       allSupportedFiles: "All supported files",
       githubDescription:
-        "Coming soon: import screens and components directly from a repository.",
+        "Coming soon: import pages and components directly from a repository.",
       localDescription: "Connect any running local app with /visual-edit.",
       warningsToast: "Import completed with warnings",
       pasteUnreadable: "The copied layers could not be read.",
@@ -1146,7 +1212,7 @@ export default {
         "Images that may stop loading because they could not be confirmed as saved: {{count}}",
       pasteNeedsEditAccess: "You need edit access to paste into this design.",
       pastePartialImport:
-        "The paste failed and some screens may have been created. Check your screens.",
+        "The paste failed and some pages may have been created. Check your pages.",
       figmaSuccess: "Figma paste imported",
       htmlSuccess: "HTML imported",
       uploadSuccess: "File imported",
@@ -1194,20 +1260,22 @@ export default {
     signInToRequestAccessTitle: "Sign in to request access",
     signInToRequestAccessDescription:
       "Sign in or create an account to request access from the owner.",
+    designLoadFailed: "Could not load this design.",
     accessCheckFailed: "Could not check access to this design.",
     retryAccessCheck: "Try again",
     saveAsTemplate: "Save as template…",
     saveTemplateDescription:
-      "Capture the current screens, dimensions, defaults, and locked layers as a reusable starting point.",
+      "Capture the current pages, dimensions, defaults, and locked layers as a reusable starting point.",
     templateName: "Template name",
     templateDescription: "Description",
     templateCategory: "Category",
     templateSnapshotSummary:
-      "{{screens}} screen(s) · {{locks}} locked layer(s) will be preserved",
+      "{{screens}} page(s) · {{locks}} locked layer(s) will be preserved",
     saveTemplate: "Save template",
     templateSaved: "Template saved to library",
     templateSaveFailed: "Could not save this template",
     appMenu: {
+      backToDashboard: "Back to dashboard",
       file: "File",
       preferences: "Preferences",
       newDesign: "New design",
@@ -1221,6 +1289,10 @@ export default {
       help: "Help",
       docs: "Docs",
       joinDiscord: "Join Discord",
+    },
+    versionHistory: {
+      loadListError: "Couldn't load version history",
+      loadVersionError: "Couldn't load this version",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1252,7 +1324,7 @@ export default {
       comment: "Comment",
       edit: "Edit",
       interact: "Interact",
-      screens: "Screens",
+      screens: "Pages",
     },
     topBar: {
       modeDesign: "Design",
@@ -1263,7 +1335,7 @@ export default {
     tools: {
       move: "Move",
       frame: "Frame",
-      screen: "Screen",
+      screen: "Page",
       shapes: "Shapes",
       rect: "Rectangle",
       line: "Line",
@@ -1276,7 +1348,41 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Ask agent",
+      more: "More tools",
       options: "{{tool}} options",
+    },
+    toolHelp: {
+      move: "Select, move and resize things",
+      hand: "Drag to pan around the canvas",
+      scale: "Resize things along with everything inside them",
+      frame: "A box that holds other things, like a section or a card",
+      screen: "A whole page of your app, sized for a device",
+      rect: "Drag to draw a box",
+      ellipse: "Drag to draw a circle or an oval",
+      line: "Drag to draw a straight line",
+      arrow: "Drag to draw a line with an arrowhead",
+      polygon: "Drag to draw a shape with straight sides",
+      star: "Drag to draw a star",
+      text: "Click where the words should go",
+      pen: "Draw your own shape point by point",
+      askAgent: "Ask the agent anything, or give it context from the canvas",
+      comment: "Leave a note on anything for a teammate or the agent",
+      interact: "Use the running app",
+      design: "Edit on the canvas",
+    },
+    askAgentBar: {
+      placeholder: "Ask agent, or select layers first",
+      placeholderSelection_one: "What should the agent do with this?",
+      placeholderSelection_other:
+        "What should the agent do with these {{count}}?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "Agent is on it",
+      onItWithLayers: "Agent is on it · {{layers}}",
+      openChat: "Open chat",
+      sendFailed:
+        "Couldn't send that to the agent. Your prompt is back in the bar.",
     },
     keyboardShortcuts: {
       title: "Keyboard shortcuts",
@@ -1286,7 +1392,7 @@ export default {
       categoriesLabel: "Shortcut categories",
       empty: "No shortcuts match “{{query}}”",
       codeContext: "Code",
-      screenContext: "Screen",
+      screenContext: "Page",
       nudgeAmount: {
         title: "Nudge amount",
         small: "Small nudge",
@@ -1372,8 +1478,8 @@ export default {
         enterSelection: "Enter selection",
         nextSibling: "Next sibling",
         previousSibling: "Previous sibling",
-        nextScreen: "Next screen",
-        previousScreen: "Previous screen",
+        nextScreen: "Next page",
+        previousScreen: "Previous page",
         toggleLayoutGrids: "Show or hide layout grids",
         toggleRulers: "Show or hide rulers",
         nudge: "Nudge",
@@ -1426,10 +1532,13 @@ export default {
     duplicate: "Duplicate",
     delete: "Delete",
     view: "View",
-    returnToCurrentScreen: "Return to current screen",
-    openScreenOverview: "Open screen overview",
-    currentScreen: "Current screen",
-    screenOverview: "Screen overview",
+    returnToCurrentScreen: "Return to current page",
+    openScreenOverview: "Open page overview",
+    currentScreen: "Current page",
+    viewSettingOverviewOnly: "Available in page overview",
+    viewSettingPageOnly: "Available when a page is open",
+    layoutGrids: "Layout grids",
+    screenOverview: "Page overview",
     devicePreview: "Device preview",
     devices: {
       responsive: "Responsive",
@@ -1459,7 +1568,7 @@ export default {
     downloadSvg: "Download SVG",
     downloadFigmaSvg: "Download for Figma (SVG)",
     downloadZip: "Download ZIP",
-    downloadPdfAllScreens: "Download PDF (all screens)",
+    downloadPdfAllScreens: "Download PDF (all pages)",
     publishApp: "Publish app",
     exportOptions: "Export options",
     exportHtml: "Export HTML",
@@ -1485,7 +1594,7 @@ export default {
     addTweakControls: "Add tweak controls",
     closeTweaks: "Close tweaks",
     tweaksHelp:
-      "Tweaks are breakpoint- and state-specific visual overrides layered on the base design. Reset a control to return to the inherited value.",
+      "Tweaks are state-specific visual overrides layered on the base design. Reset a control to return to the inherited value.",
     tweaksDocs: "Learn more.",
     noTweakControls: "No tweak controls yet.",
     extensions: "Extensions",
@@ -1530,13 +1639,13 @@ export default {
       rollback: "Rollback",
       keep: "Keep",
       selectorMissing:
-        "The selected element has no editable match in this screen's source. If a component renders it, apply the change through the agent.",
+        "The selected element has no editable match in this page's source. If a component renders it, apply the change through the agent.",
       noRenderedBox:
         "The selected layer has no rendered box, so the style change was not applied.",
       clientRenderedShell:
-        "This screen is client-rendered, so the HTML it serves contains no app markup to patch. Ask the agent to apply this change to the component source.",
+        "This page is client-rendered, so the HTML it serves contains no app markup to patch. Ask the agent to apply this change to the component source.",
       snapshotNotLoaded:
-        "This screen's source has not loaded yet, so the edit was not written. Wait for the screen to finish loading and try again.",
+        "This page's source has not loaded yet, so the edit was not written. Wait for the page to finish loading and try again.",
       selectorAmbiguous:
         "This element is one of {{count}} identical instances in the source, so the change was not written. Ask the agent to scope it to this instance.",
       status: {
@@ -1590,17 +1699,17 @@ export default {
       leave: "Leave without applying",
     },
     addLocalhostScreen: {
-      title: "Add a screen from your app",
+      title: "Add a page from your app",
       description: "Pick a route to add as a new frame, or type a path.",
       searchPlaceholder: "Search routes…",
       noRoutes: "No matching routes",
       noDiscoveredRoutes:
-        "This app has no discovered routes. Type a path to add a screen.",
+        "This app has no discovered routes. Type a path to add a page.",
       useCustomPath: 'Add "{{path}}"',
       viewportDesktop: "Desktop",
       viewportMobile: "Mobile",
-      added: "Screen added",
-      addFailed: "Could not add screen",
+      added: "Page added",
+      addFailed: "Could not add page",
     },
     localhostConsent: {
       approvedTitle: "Approved — run the edit again",
@@ -1674,7 +1783,7 @@ export default {
       zipCreateError: "Could not create ZIP download",
       zipDownloaded: "ZIP downloaded",
       zipExportError: "Could not export ZIP",
-      openScreenPng: "Open a screen before exporting PNG",
+      openScreenPng: "Open a page before exporting PNG",
       pngCreateError: "Could not create PNG download",
       pngDownloaded: "PNG downloaded",
       pngCopied: "PNG copied to clipboard",
@@ -1689,7 +1798,13 @@ export default {
       pngSaveError: "Could not save PNG",
       pngExportError: "Could not export PNG",
       exportTooLarge:
-        "Export is too large. Requests are limited to 5 MB; reduce embedded assets or raster dimensions and try again.",
+        "Export is too large. Keep embedded images and fonts under 100 MB in total, or reduce the export dimensions, and try again.",
+      exportFileTooLarge:
+        "An image or font in this export is over the {{limit}} MB per-file limit. Use a smaller file and try again.",
+      exportStorageUnavailable:
+        "This export is too large to send without file storage. Connect file storage, or reduce embedded images and fonts, and try again.",
+      exportDownloadBlocked:
+        "The exported PNG could not be downloaded from file storage. Allow cross-origin GET requests from this app on the storage bucket (CORS), then try again.",
       exportResourcesUnavailable:
         "The export could not be rendered accurately because one or more images, fonts, or stylesheets are unavailable. Check those resources and try again.",
       exportTimedOut:
@@ -1699,8 +1814,8 @@ export default {
         "Export is unavailable because the renderer could not start. Try again later.",
       pdfExportError: "Could not export PDF",
       pdfDownloaded: "PDF downloaded",
-      pdfAllScreensDownloaded: "PDF downloaded (all screens)",
-      openScreenSvg: "Open a screen before exporting SVG",
+      pdfAllScreensDownloaded: "PDF downloaded (all pages)",
+      openScreenSvg: "Open a page before exporting SVG",
       svgDownloaded: "SVG downloaded",
       svgExportError: "Could not export SVG",
       figmaSvgCopied: "Copied as Figma SVG",
@@ -1711,16 +1826,16 @@ export default {
       figmaSvgWriteError: "Could not copy SVG to the clipboard",
       figmaSvgRenderError: "Could not create the Figma SVG",
       figmaSvgExportError: "Could not export Figma SVG",
-      screenDuplicated: "Screen duplicated",
-      screenDuplicateError: "Could not duplicate screen",
+      screenDuplicated: "Page duplicated",
+      screenDuplicateError: "Could not duplicate page",
       copied: "Copied",
       pasted: "Pasted",
       deleted: "Deleted",
       propsCopied: "Properties copied",
       propsPasted: "Properties pasted",
-      primitiveInsertFailed: "Could not add that layer to the screen",
+      primitiveInsertFailed: "Could not add that layer to the page",
       designStateLiveScreen:
-        "Design states can't preview on a live screen — its content is the running app, not a document.",
+        "Design states can't preview on a live page: its content is the running app, not a document.",
       layerMoveFailed: "Could not move that layer",
       groupFillApplyFailed:
         "Could not apply this fill to every layer in the group.",
@@ -1745,11 +1860,9 @@ export default {
       undoSkippedConcurrentEdit: "Skipped an undo — someone else moved that",
       redoSkippedConcurrentEdit: "Skipped a redo — someone else moved that",
       saveConflict:
-        "This screen changed elsewhere. Your last edit was not saved.",
-      versionHistoryUnavailable:
-        "Version history is unavailable for this design. Your edit was still saved.",
+        "This page changed elsewhere. Your last edit was not saved.",
       removeAutoLayoutFailed: "Couldn't remove auto layout",
-      autoLayoutScreensUnsupported: "Add auto layout doesn't apply to screens",
+      autoLayoutScreensUnsupported: "Add auto layout doesn't apply to pages",
       booleanSubtractUnsupported:
         "Select adjacent rectangles or ellipses with solid fills to subtract them.",
       booleanSubtractFailed: "Could not subtract those layers.",
@@ -1759,8 +1872,8 @@ export default {
         "This app doesn't expose source locations to the editor, so this layer can't be traced back to a line. Ask the agent to make the change.",
       sourceLocationSnapshotFailed:
         "Could not check source locations for this preview.",
-      screenSourceUpdated: "Screen source updated",
-      screenSourceUpdateFailed: "Could not update screen source",
+      screenSourceUpdated: "Page source updated",
+      screenSourceUpdateFailed: "Could not update page source",
       vectorEditUnsupported:
         "Vector editing isn't available for this shape or transform.",
       imageUploading: "Uploading image…",
@@ -1781,7 +1894,7 @@ export default {
       swapFillStrokeLayeredFill:
         "Multiple or image fills can't move to a stroke yet",
       alignNeedsTwoLayers: "Select two or more layers to align them",
-      alignNeedsTwoScreens: "Select two or more screens to align them",
+      alignNeedsTwoScreens: "Select two or more pages to align them",
       layoutUnmeasurable:
         "Couldn't measure a selected layer. Make sure it's visible on the canvas and try again.",
       layoutAutoLayoutChildren:
@@ -1826,15 +1939,20 @@ export default {
     toggleCommentsHide: "Hide comments",
     sendTo: "Send to",
     sendToAgents: "Agents",
+    pasteUnavailable: "Copy a layer or image to paste it",
+    pasteToReplaceUnavailable:
+      "Copy one layer or image to replace the selection",
+    pastePropsUnavailable: "Copy properties from a layer to paste them",
+    removeAutoLayoutUnavailable: "The selection doesn't use auto layout",
     copyAgentPrompt: "Copy agent prompt",
   },
   layersPanel: {
     title: "Layers",
-    screens: "Screens",
-    resizeScreens: "Resize screens section",
-    allScreens: "All screens",
+    screens: "Pages",
+    components: "Components",
+    resizeScreens: "Resize pages section",
     thumbnail: "Thumbnail",
-    addScreen: "Add screen",
+    addScreen: "Add page",
     searchPlaceholder: "Search layers",
     empty: "No layers",
     noMatches: "No layers match",
@@ -1861,6 +1979,7 @@ export default {
     bringToFront: "Bring to front",
     sendBackward: "Send backward",
     sendToBack: "Send to back",
+    arrangeUnavailable: "Select a layer in an editable design to reorder it",
     pasteToReplace: "Paste to replace",
     frameSelection: "Frame selection",
     flipHorizontal: "Flip horizontal",
@@ -1879,7 +1998,7 @@ export default {
   },
   designCanvas: {
     localBridge: {
-      permissionPromptTitle: "Connect your local screens",
+      permissionPromptTitle: "Connect your local pages",
       permissionPromptDescription:
         "Choose Allow in Chrome's prompt to enable live editing.",
       permissionPromptNoPrompt: "No Chrome prompt?",
@@ -1889,9 +2008,9 @@ export default {
       previewCredentialsUnavailableTitle:
         "Local preview credentials are unavailable",
       previewCredentialsUnavailableDescription:
-        "Reconnect this Screen's localhost connection in the inspector, then retry.",
+        "Reconnect this page's localhost connection in the inspector, then retry.",
       publicPreviewUnavailableDescription:
-        "Localhost previews are not shared with public viewers. Open this Design as a collaborator to view this Screen.",
+        "Localhost previews are not shared with public viewers. Open this Design as a collaborator to view this page.",
       previewCredentialsRetry: "Retry credentials",
       confirmationRetryExhausted:
         "Live editor bridge did not confirm after several attempts.",
@@ -1900,8 +2019,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Add {{label}} breakpoint ({{width}}px) to all screens",
     preparingLiveEditor: "Preparing the live editor…",
     duplicate: "Duplicate",
     fork: "Fork",
@@ -2284,6 +2401,10 @@ export default {
     starterPricingPrompt:
       "A three-tier pricing page with a monthly/annual toggle, feature checklists, and a highlighted recommended tier.",
     designPromptTitle: "Let's create your first design",
+    designNextPromptTitle: "What do you want to design next?",
+    designSomethingNewPromptTitle: "Let's create something new",
+    designTodayPromptTitle: "What are we creating today?",
+    designNextAppPromptTitle: "Let's bring your next app to life",
     recent: "Recent",
     browseAllTemplates: "Browse all",
     connectBuilderIo: "Use Builder.io",
@@ -2436,10 +2557,10 @@ export default {
     openDesign: "Open Design",
     templatesCta: "Browse templates",
     previewLabel: "Local preview",
-    layoutLabel: "Screen layout ready to save",
+    layoutLabel: "Page layout ready to save",
   },
   templatesPage: {
-    previewEmpty: "No previewable screens in this template.",
+    previewEmpty: "No previewable pages in this template.",
     loading: "Loading templates",
     title: "Templates",
     description:
@@ -2502,8 +2623,8 @@ export default {
     commentsTab: "Comments · {{count}}",
     commentsTitle: "Review comments",
     commentNumber: "Review comment {{count}}",
-    thisScreen: "This screen",
-    allScreens: "All screens",
+    thisScreen: "This page",
+    allScreens: "All pages",
     signInToComment: "Sign in to comment",
     panelTitle: "Feedback",
     placeholder: "Leave feedback…",
@@ -2652,7 +2773,7 @@ export default {
         permission: "You no longer have edit access",
         threadUnavailable: "This thread is no longer open",
         targetChanged: "The design changed while the agent worked",
-        applyUnavailable: "An agent can’t edit this screen",
+        applyUnavailable: "An agent can’t edit this page",
         applyIncomplete:
           "The design was edited but the thread wasn’t resolved. Review the change.",
         cancelledAfterEdit:

@@ -76,12 +76,14 @@ export default defineAction({
     "negative coordinates), stores boardFileId in designs.data, and nulls " +
     "boardObjects. Idempotent — returns immediately if boardFileId is already " +
     "set. Requires editor access on the design.",
+  automatic: true,
   schema: z.object({
     designId: z
       .string()
       .describe("Design project ID to migrate board objects for."),
   }),
   capabilityScopes: ["visual-edit"],
+  mcpTool: "search",
   run: async ({ designId }, context) => {
     await assertAccess("design", designId, "editor");
     await snapshotDesignBeforeAgentEdit(designId, context);

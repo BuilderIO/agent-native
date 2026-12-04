@@ -51,6 +51,28 @@ let dbDir: string;
 let previousDatabaseUrl: string | undefined;
 let previousPlanDatabaseUrl: string | undefined;
 
+const mirrorMock = vi.hoisted(() => ({
+  comments: vi.fn(async (..._args: unknown[]) => undefined),
+  deleted: vi.fn(async (..._args: unknown[]) => undefined),
+}));
+
+vi.mock("@agent-native/core/review", () => ({
+  ensureReviewTables: vi.fn(async () => undefined),
+}));
+
+vi.mock("../server/lib/plan-comment-mirror.js", () => ({
+  mirrorPlanComments: mirrorMock.comments,
+  deleteMirroredPlanComments: mirrorMock.deleted,
+}));
+
+const countPlanComments = vi.hoisted(() =>
+  vi.fn(
+    async (planIds: readonly string[]) =>
+      new Map(planIds.map((id) => [id, { comments: 2, open: 1 }])),
+  ),
+);
+vi.mock("../server/lib/plan-comments.js", () => ({ countPlanComments }));
+
 vi.mock("@agent-native/core/collab", () => ({
   deleteCollabState: async (docId: string) => {
     await client?.query(
@@ -379,7 +401,7 @@ describe("delete-visual-plan", () => {
       mode: "hard",
       hardDeleted: true,
       deletedCounts: {
-        comments: 1,
+        comments: 2,
         editionStories: 1,
         sections: 1,
         reports: 1,
@@ -390,7 +412,9 @@ describe("delete-visual-plan", () => {
       },
     });
     expect(await countRows("plans", "id")).toBe(0);
+    expect(countPlanComments).toHaveBeenCalledWith([PLAN_ID]);
     expect(await countRows("plan_comments")).toBe(0);
+    expect(mirrorMock.deleted).toHaveBeenCalledWith(PLAN_ID, "all", OWNER);
     expect(await countRows("plan_sections")).toBe(0);
     expect(await countRows("plan_events")).toBe(0);
     expect(await countRows("plan_reports")).toBe(0);

@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 
+import { getAppConfig } from "../app-config/index.js";
 import {
   MAX_BACKGROUND_RUN_CONTINUATIONS,
   TURN_RUN_LEDGER_SLACK,
@@ -219,8 +220,15 @@ export function __resetNoRunningRunsProbeForTests(): void {
   _noRunningRunsUntil = 0;
 }
 
-async function hasRunningRuns(): Promise<boolean> {
-  if (Date.now() < _noRunningRunsUntil) return false;
+/**
+ * Whether any agent run is still running. A "no" is cached for a few seconds
+ * because hot paths probe on every request; `fresh` skips that cache for a
+ * caller about to act on the answer.
+ */
+export async function hasRunningRuns(
+  options: { fresh?: boolean } = {},
+): Promise<boolean> {
+  if (!options.fresh && Date.now() < _noRunningRunsUntil) return false;
   const { rows } = await getDbExec().execute({
     sql: `SELECT id FROM agent_runs WHERE status = 'running' LIMIT 1`,
     args: [],
@@ -2513,6 +2521,8 @@ export async function tryClaimRunSlot(
               turn,
               stoppedRunId: continueOf.runId,
               nowMs: now,
+              maxAutoContinuesPerTurn:
+                getAppConfig().agent.maxAutoContinuesPerTurn,
             })
           : admitManualContinue({
               turn,
@@ -3428,6 +3438,23 @@ async function reapSingleStaleRun(
     if (lease?.isLive && generationMatches) {
       return { reaped: false, outcome: null };
     }
+    if (
+      typeof maxStaleMs !== "number" &&
+      lease &&
+      generationMatches &&
+      (await ownsLapsedTurnLease(
+        tx,
+        {
+          threadId: runScope.thread_id as string,
+          turnId: runScope.turn_id as string,
+          runId,
+          generation: lease.generation,
+        },
+        { lapsedWithinMs: TURN_EXECUTION_LEASE_MS },
+      ))
+    ) {
+      return { reaped: false, outcome: null };
+    }
     const repaired = await reconcileTerminalRunInRecoveryTransaction(tx, runId);
     if (repaired) {
       if (generationMatches && lease) {
@@ -4085,6 +4112,14 @@ export async function markRunAborted(
   return updateRunAborted(runId, reason, false, stop);
 }
 
+/** Abort a failed lease startup only while the run has no worker generation. */
+export async function abortRunAfterExecutionLeaseClaimFailure(
+  runId: string,
+  reason: string,
+): Promise<boolean> {
+  return updateRunAborted(runId, reason, false, undefined, true);
+}
+
 /** Abort only when no model or tool work has crossed its dispatch boundary. */
 export async function markRunAbortedAtSafeBoundary(
   runId: string,
@@ -4099,9 +4134,12 @@ async function updateRunAborted(
   reason: string | undefined,
   requireSafeBoundary: boolean,
   stop?: UserStopOptions,
+  requireUnclaimed = false,
 ): Promise<boolean> {
   await ensureRunTables();
-  const fence = currentExecutionFenceForScope({ runId });
+  const fence = requireUnclaimed
+    ? undefined
+    : currentExecutionFenceForScope({ runId });
   const client = getDbExec();
   if (!client.transaction) {
     throw new Error("Atomic run cancellation requires transaction support");
@@ -4134,6 +4172,12 @@ async function updateRunAborted(
         String(lockedRun.worker_generation) !== fence.generation)
     ) {
       throw new StaleExecutionFenceError(fence);
+    }
+    if (
+      requireUnclaimed &&
+      (!lockedRun || lockedRun.worker_generation != null)
+    ) {
+      return { rowsAffected: 0, appendTerminalEvent: false };
     }
     if (requireSafeBoundary) {
       if (lockedRun) {

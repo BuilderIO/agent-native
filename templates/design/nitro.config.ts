@@ -1,3 +1,3 @@
 export default {
-  traceDeps: ["css-tree"],
+  traceDeps: ["css-tree", "typescript"],
 };

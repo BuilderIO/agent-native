@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -373,6 +373,9 @@ export default defineAction({
     limit: z.coerce.number().int().min(1).max(500).default(100),
     offset: z.coerce.number().int().min(0).default(0),
   }),
+  needsApproval: ({ relationshipMode, mode }, ctx) =>
+    relationshipMode === undefined && mode !== "add" && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (
     args,
     context,
@@ -626,11 +629,9 @@ export default defineAction({
               sourceTable,
               now,
               existingRows: [],
+              importedEntriesByDocumentId,
             })
           : undefined;
-      for (const [documentId, entry] of importedEntriesByDocumentId) {
-        additionalEntriesByDocumentId?.set(documentId, entry);
-      }
       await seedMockSourceFields({
         sourceId: additionalSourceId,
         ownerEmail: database.ownerEmail,
@@ -759,11 +760,9 @@ export default defineAction({
             sourceTable,
             now,
             existingRows: existingSourceRows,
+            importedEntriesByDocumentId,
           })
         : undefined;
-    for (const [documentId, entry] of importedEntriesByDocumentId) {
-      builderEntriesByDocumentId?.set(documentId, entry);
-    }
 
     await (async () => {
       await seedMockSourceFields({

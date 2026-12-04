@@ -95,28 +95,25 @@ describe("isOptedInDesignHistoryHotkey", () => {
 });
 
 describe("isDesignHotkeyBlockedByOpenLayer", () => {
-  it("blocks canvas keys while a menu or popover is open", () => {
-    const target = document.createElement("div");
-    const menu = document.createElement("div");
-    menu.setAttribute("role", "menu");
-    menu.setAttribute("data-state", "open");
-    document.body.append(target, menu);
+  it.each(["menu", "listbox", "dialog", "alertdialog"])(
+    "blocks canvas keys when an open %s owns focus",
+    (role) => {
+      const layer = document.createElement("div");
+      const button = document.createElement("button");
+      layer.setAttribute("role", role);
+      layer.setAttribute("data-state", "open");
+      layer.append(button);
+      document.body.append(layer);
 
-    expect(isDesignHotkeyBlockedByOpenLayer(target)).toBe(true);
+      expect(isDesignHotkeyBlockedByOpenLayer(button)).toBe(true);
+      expect(isDesignHotkeyBlockedByOpenLayer(document.body)).toBe(true);
 
-    menu.setAttribute("data-state", "closed");
-    const popover = document.createElement("div");
-    popover.setAttribute("role", "dialog");
-    popover.setAttribute("data-state", "open");
-    document.body.append(popover);
-    expect(isDesignHotkeyBlockedByOpenLayer(target)).toBe(true);
-
-    popover.setAttribute("data-state", "closed");
-    expect(isDesignHotkeyBlockedByOpenLayer(target)).toBe(false);
-    target.remove();
-    menu.remove();
-    popover.remove();
-  });
+      layer.setAttribute("data-state", "closed");
+      expect(isDesignHotkeyBlockedByOpenLayer(button)).toBe(false);
+      expect(isDesignHotkeyBlockedByOpenLayer(document.body)).toBe(false);
+      layer.remove();
+    },
+  );
 });
 
 describe("isNativeKeyboardActivationTarget", () => {

@@ -8,7 +8,7 @@ import type { InlineDatabaseData } from "@shared/inline-database-block";
 import { IconDatabase } from "@tabler/icons-react";
 import { lazy, Suspense } from "react";
 
-import { useDocument } from "@/hooks/use-documents";
+import { useCollectionSource } from "./use-collection-source";
 
 const InlineDatabaseView = lazy(async () => {
   const module = await import("@/components/editor/database/DatabaseView");
@@ -24,22 +24,17 @@ export function InlineDatabaseRead({
   data,
   ctx,
 }: BlockReadProps<InlineDatabaseData>) {
-  const documentQuery = useDocument(data.databaseDocumentId || null);
-  const document = documentQuery.data;
-
-  if (!data.databaseId || !data.databaseDocumentId) {
-    return <InlineDatabaseUnavailable />;
-  }
-
-  if (
-    documentQuery.isError ||
-    (document &&
-      (!document.database || document.database.id !== data.databaseId))
-  ) {
-    return <InlineDatabaseUnavailable />;
-  }
-
   const contentCtx = ctx as ContentBlockRenderContext;
+  const canEdit = contentCtx.canEdit ?? true;
+  const { unavailable } = useCollectionSource(
+    data.databaseId,
+    data.databaseDocumentId,
+  );
+
+  if (unavailable || !data.databaseId || !data.databaseDocumentId) {
+    return <InlineDatabaseUnavailable />;
+  }
+
   const hostDocumentId = contentCtx.documentId ?? data.databaseDocumentId;
 
   return (
@@ -49,14 +44,14 @@ export function InlineDatabaseRead({
         databaseDocumentId={data.databaseDocumentId}
         hostDocumentId={hostDocumentId}
         renderMode="inline"
-        canEdit={contentCtx.canEdit ?? true}
+        canEdit={canEdit}
         isActive={false}
       />
     </Suspense>
   );
 }
 
-function InlineDatabaseUnavailable() {
+export function InlineDatabaseUnavailable() {
   return (
     <div
       data-plan-interactive

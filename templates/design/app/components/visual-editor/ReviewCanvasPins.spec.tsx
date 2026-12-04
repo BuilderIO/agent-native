@@ -6,6 +6,7 @@ import {
   useReviewCommentImageUpload,
   type ReviewCommentImage,
 } from "@agent-native/toolkit/app/review";
+import { itemAt } from "@shared/item-at";
 import { act, Profiler, useRef, useState } from "react";
 import type { TextareaHTMLAttributes } from "react";
 import { flushSync } from "react-dom";
@@ -1256,6 +1257,51 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       expect(pinOwner?.style.left).toBe("700px");
     } finally {
       frameShell.remove();
+    }
+  });
+
+  it("repositions an overview pin when the world pans inside a fixed canvas", async () => {
+    const world = document.createElement("div");
+    world.setAttribute("data-multi-screen-canvas-world", "");
+    world.style.transform = "translate(0px, 0px) scale(1)";
+    canvas.appendChild(world);
+    reviewComments = [
+      {
+        ...comment,
+        targetId: null,
+        anchor: {
+          point: { xPct: 25, yPct: 50 },
+          canvasPoint: { x: 100, y: 100 },
+        },
+      },
+    ];
+    await act(async () => {
+      root.render(
+        <ReviewCanvasPins
+          active={false}
+          onClose={vi.fn()}
+          canvasSelector=".review-test-canvas"
+          resourceType="design"
+          resourceId="design-1"
+          targetId={null}
+          canPost
+          canResolve
+        />,
+      );
+    });
+    const pinOwner =
+      document.querySelector<HTMLElement>("[data-review-pin]")?.parentElement;
+    const left = () => Number.parseFloat(pinOwner?.style.left ?? "");
+    const before = left();
+    expect(Number.isFinite(before)).toBe(true);
+
+    for (const x of [100, 300]) {
+      await act(async () => {
+        world.style.transform = `translate(${x}px, 0px) scale(1)`;
+        // fixed-sleep-ok: the subject is a frame-timed bump racing the settle timer
+        await new Promise((resolve) => window.setTimeout(resolve, 40));
+      });
+      expect(left()).toBe(before + x);
     }
   });
 
@@ -3613,6 +3659,224 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     expect(document.body.textContent).not.toContain("review.sendToAgent");
   });
 
+  function crossOriginFrame() {
+    const iframe = document.createElement("iframe");
+    iframe.setAttribute("data-design-preview-iframe", "");
+    iframe.getBoundingClientRect = () =>
+      ({
+        x: 0,
+        y: 0,
+        left: 0,
+        top: 0,
+        right: 800,
+        bottom: 600,
+        width: 800,
+        height: 600,
+        toJSON: () => ({}),
+      }) as DOMRect;
+    Object.defineProperty(iframe, "clientWidth", { value: 800 });
+    Object.defineProperty(iframe, "clientHeight", { value: 600 });
+    canvas.appendChild(iframe);
+    Object.defineProperty(iframe, "contentDocument", {
+      configurable: true,
+      value: null,
+    });
+    const postMessage = vi.fn();
+    Object.defineProperty(iframe.contentWindow, "postMessage", {
+      configurable: true,
+      value: postMessage,
+    });
+    const fromFrame = (data: Record<string, unknown>) =>
+      window.dispatchEvent(
+        new MessageEvent("message", { source: iframe.contentWindow, data }),
+      );
+    const requests = (type: string) =>
+      postMessage.mock.calls
+        .map(([message]) => message as Record<string, unknown>)
+        .filter((message) => message.type === type);
+    return { iframe, fromFrame, requests };
+  }
+
+  it("anchors a comment on a page it cannot read to the bridge's element, at the spot clicked", async () => {
+    const { fromFrame, requests } = crossOriginFrame();
+    await act(async () => {
+      root.render(
+        <ReviewCanvasPins
+          active
+          onClose={vi.fn()}
+          canvasSelector=".review-test-canvas"
+          resourceType="design"
+          resourceId="design-1"
+          targetId="screen-1"
+          canPost
+          canResolve
+          sourceType="localhost"
+        />,
+      );
+    });
+    await act(async () => {
+      document
+        .querySelector<HTMLElement>("[data-review-click-plane]")
+        ?.dispatchEvent(
+          new MouseEvent("click", {
+            bubbles: true,
+            clientX: 150,
+            clientY: 175,
+          }),
+        );
+    });
+    const request = itemAt(requests("agent-native:review-anchor-at-point"), -1);
+    expect(request).toMatchObject({ x: 150, y: 175 });
+    await act(async () => {
+      fromFrame({
+        type: "agent-native:review-anchor-at-point-result",
+        correlationId: request?.correlationId,
+        nodeId: "capture-card",
+        hitSelector: "source-equivalent:v1:body > main > div:nth-of-type(3)",
+        tagName: "div",
+        rect: { left: 100, top: 150, width: 200, height: 100 },
+        viewportWidth: 800,
+        viewportHeight: 600,
+      });
+      document
+        .querySelector<HTMLButtonElement>("[data-review-test-type]")
+        ?.click();
+    });
+    await act(async () => {
+      document
+        .querySelector<HTMLButtonElement>("[data-review-test-submit]")
+        ?.click();
+    });
+    expect(mocks.createMutate.mock.calls[0]?.[0]).toMatchObject({
+      targetId: "screen-1",
+      anchor: {
+        nodeId: "capture-card",
+        selector: "source-equivalent:v1:body > main > div:nth-of-type(3)",
+        relativePoint: { xPct: 25, yPct: 25 },
+      },
+    });
+  });
+
+  it("moves a pin on a page it cannot read with the boxes the bridge reports", async () => {
+    const { fromFrame, requests } = crossOriginFrame();
+    reviewComments = [
+      {
+        ...comment,
+        anchor: {
+          nodeId: "capture-card",
+          selector: "source-equivalent:v1:body > main > div:nth-of-type(3)",
+          point: { xPct: 5, yPct: 5 },
+          relativePoint: { xPct: 50, yPct: 50 },
+        },
+      },
+    ];
+    await act(async () => {
+      root.render(
+        <ReviewCanvasPins
+          active={false}
+          onClose={vi.fn()}
+          canvasSelector=".review-test-canvas"
+          resourceType="design"
+          resourceId="design-1"
+          targetId="screen-1"
+          screenId="screen-1"
+          canPost
+          canResolve
+          sourceType="localhost"
+        />,
+      );
+    });
+    const pinOwner = () =>
+      document.querySelector<HTMLElement>("[data-review-pin]")?.parentElement;
+    expect(pinOwner()?.style.left).toBe("40px");
+    expect(
+      itemAt(requests("agent-native:review-node-rects"), -1),
+    ).toMatchObject({
+      nodeIds: ["capture-card"],
+    });
+
+    await act(async () => {
+      fromFrame({
+        type: "agent-native:review-node-rects-result",
+        rects: {
+          "capture-card": { left: 100, top: 200, width: 200, height: 100 },
+        },
+        viewportWidth: 800,
+        viewportHeight: 600,
+      });
+    });
+    expect(pinOwner()?.style.left).toBe("200px");
+    expect(pinOwner()?.style.top).toBe("250px");
+
+    await act(async () => {
+      fromFrame({
+        type: "agent-native:review-node-rects-result",
+        rects: {
+          "capture-card": { left: 100, top: 50, width: 200, height: 100 },
+        },
+        viewportWidth: 800,
+        viewportHeight: 600,
+      });
+    });
+    expect(pinOwner()?.style.top).toBe("100px");
+  });
+
+  it("finds a pin's element by its selector when the page names it differently", async () => {
+    const { fromFrame, requests } = crossOriginFrame();
+    const selector = "source-equivalent:v1:body > main > div:nth-of-type(3)";
+    reviewComments = [
+      {
+        ...comment,
+        anchor: {
+          nodeId: "capture-card",
+          selector,
+          point: { xPct: 5, yPct: 5 },
+          relativePoint: { xPct: 50, yPct: 50 },
+        },
+      },
+    ];
+    await act(async () => {
+      root.render(
+        <ReviewCanvasPins
+          active={false}
+          onClose={vi.fn()}
+          canvasSelector=".review-test-canvas"
+          resourceType="design"
+          resourceId="design-1"
+          targetId="screen-1"
+          screenId="screen-1"
+          canPost
+          canResolve
+          sourceType="localhost"
+        />,
+      );
+    });
+    await act(async () => {
+      fromFrame({
+        type: "agent-native:review-node-rects-result",
+        rects: {},
+        viewportWidth: 800,
+        viewportHeight: 600,
+      });
+    });
+    const request = itemAt(requests("agent-native:review-selector-rects"), -1);
+    expect(request).toMatchObject({ selector });
+    await act(async () => {
+      fromFrame({
+        type: "agent-native:review-selector-rects-result",
+        correlationId: request?.correlationId,
+        selectorStatus: "matched",
+        rect: { left: 300, top: 300, width: 100, height: 100 },
+        viewportWidth: 800,
+        viewportHeight: 600,
+      });
+    });
+    const pinOwner =
+      document.querySelector<HTMLElement>("[data-review-pin]")?.parentElement;
+    expect(pinOwner?.style.left).toBe("350px");
+    expect(pinOwner?.style.top).toBe("350px");
+  });
+
   it("clears a structural guess when the bridge resolves a source-location ID", async () => {
     const iframe = document.createElement("iframe");
     iframe.setAttribute("data-design-preview-iframe", "");
@@ -5129,6 +5393,10 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         await openFirstThread();
         await openCommentMenu("reply-1");
         await act(async () => menuItem("review.deleteComment")?.click());
+        await act(async () => {
+          // fixed-sleep-ok: Delete waits for the closed menu's zero-delay focus timer
+          await new Promise((resolve) => setTimeout(resolve, 0));
+        });
 
         const dialog = document.querySelector('[role="alertdialog"]');
         expect(dialog?.textContent).toContain("review.deleteCommentTitle");
@@ -7698,5 +7966,140 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         expect(popover?.style.left).toBe("12px");
       });
     });
+  });
+});
+
+describe("ReviewCanvasPins chrome observation", () => {
+  let container: HTMLDivElement;
+  let canvas: HTMLDivElement;
+  let root: Root;
+  let observed: Element[];
+
+  beforeEach(() => {
+    vi.useFakeTimers({
+      toFake: [
+        "setTimeout",
+        "clearTimeout",
+        "requestAnimationFrame",
+        "cancelAnimationFrame",
+      ],
+    });
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    observed = [];
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe(element: Element) {
+          observed.push(element);
+        }
+        disconnect() {}
+      },
+    );
+    canvas = document.createElement("div");
+    canvas.className = "review-chrome-canvas";
+    document.body.appendChild(canvas);
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    container.remove();
+    canvas.remove();
+    document
+      .querySelectorAll("[data-design-chrome-region]")
+      .forEach((region) => region.remove());
+    reviewComments = [comment];
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it("finds chrome mounted mid-pan once the camera settles, not on each frame", async () => {
+    await act(async () => {
+      root.render(
+        <ReviewCanvasPins
+          active={false}
+          onClose={vi.fn()}
+          canvasSelector=".review-chrome-canvas"
+          resourceType="design"
+          resourceId="design-1"
+          targetId="screen-1"
+          canPost
+          canResolve
+        />,
+      );
+    });
+    const region = document.createElement("div");
+    region.setAttribute("data-design-chrome-region", "right-panel");
+    document.body.appendChild(region);
+
+    for (let frame = 0; frame < 5; frame += 1) {
+      await act(async () => {
+        window.dispatchEvent(new Event("scroll"));
+        await vi.advanceTimersByTimeAsync(20);
+      });
+    }
+    expect(observed).not.toContain(region);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300);
+    });
+    expect(observed).toContain(region);
+  });
+
+  it("re-measures anchored pins when they are shown again after the camera moved while hidden", async () => {
+    const iframe = document.createElement("iframe");
+    iframe.setAttribute("data-design-preview-iframe", "");
+    canvas.appendChild(iframe);
+    const postMessage = vi.fn();
+    Object.defineProperty(iframe.contentWindow, "postMessage", {
+      configurable: true,
+      value: postMessage,
+    });
+    reviewComments = [
+      {
+        ...comment,
+        targetId: null,
+        anchor: {
+          nodeId: "src:pin",
+          relativePoint: { xPct: 50, yPct: 50 },
+          point: { xPct: 50, yPct: 50 },
+        },
+      },
+    ];
+    const pins = (hidden: boolean) => (
+      <ReviewCanvasPins
+        active={false}
+        hidden={hidden}
+        onClose={vi.fn()}
+        canvasSelector=".review-chrome-canvas"
+        resourceType="design"
+        resourceId="design-1"
+        targetId={null}
+        canPost
+        canResolve
+      />
+    );
+    const rectRequests = () =>
+      postMessage.mock.calls.filter(
+        ([message]) => message?.type === "agent-native:review-node-rects",
+      ).length;
+
+    await act(async () => {
+      root.render(pins(true));
+    });
+    await act(async () => {
+      window.dispatchEvent(new Event("scroll"));
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const requestsWhileHidden = rectRequests();
+
+    await act(async () => {
+      root.render(pins(false));
+      await vi.advanceTimersByTimeAsync(100);
+    });
+
+    expect(rectRequests()).toBeGreaterThan(requestsWhileHidden);
   });
 });

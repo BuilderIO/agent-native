@@ -139,7 +139,12 @@ export function PublicReader({
   signedIn,
   children,
 }: {
-  document: { id: string; title: string; updatedAt: string };
+  document: {
+    id: string;
+    title: string;
+    updatedAt: string;
+    fullWidth?: boolean;
+  };
   reader: PublicReaderContext;
   basePath: string;
   signedIn: boolean;
@@ -197,7 +202,12 @@ export function PublicReader({
           </div>
         </div>
       </header>
-      <article className="mx-auto w-full max-w-3xl px-6 pb-16 pt-14 sm:px-8 lg:pb-24">
+      <article
+        className={cn(
+          "mx-auto w-full px-6 pb-16 pt-14 sm:px-8 lg:pb-24",
+          document.fullWidth ? "max-w-none" : "max-w-3xl",
+        )}
+      >
         {reader.icon ? <ContentIcon value={reader.icon} size={52} /> : null}
         <h1
           className={cn(

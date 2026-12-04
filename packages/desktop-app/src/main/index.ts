@@ -146,6 +146,7 @@ import {
   type WebContents,
 } from "electron";
 
+import { resolveBuilderSupportedModels } from "../../../core/src/agent/builder-gateway-models.js";
 import {
   AI_SDK_MODEL_CONFIG,
   ANTHROPIC_MODEL_CONFIG,
@@ -247,6 +248,23 @@ import {
   SwiftDesktopHelperClient,
 } from "./computer-control";
 import { contentFilesWebviewDenialReason } from "./content-files-webview-access.js";
+import {
+  ContentFileRestoreError,
+  putClaimedContentFileBack,
+  waitForContentFileHandlesToClose,
+} from "./content-files/file-handles";
+import {
+  contentFilesIdKey,
+  legacyContentFilesGrantId,
+  persistentContentFilesGrantId,
+} from "./content-files/grant-ids";
+import {
+  contentFolderState,
+  resolveContentFolderPath,
+  sameContentFolderPath,
+  settleContentFilesGrants,
+  withoutTemporaryGrantsAt,
+} from "./content-files/grant-store";
 import { deriveContentFilesRepositoryIdentity } from "./content-files/local-identity";
 import { readCookieHeaderForUrl } from "./cookie-header.js";
 import { DesktopDesignPreviewManager } from "./design-preview-manager";
@@ -341,7 +359,10 @@ import {
   createOAuthPopupCloser,
   watchOAuthSystemBrowserReturnForContents,
 } from "./oauth-popup-close";
-import { routeOAuthToBoundSession } from "./oauth-session";
+import {
+  isTrustedBuilderConnectUrl,
+  routeOAuthToBoundSession,
+} from "./oauth-session";
 import { registerOnboardingIdentityIpc } from "./onboarding-identity.js";
 import {
   isQuickPromptActive,
@@ -362,6 +383,11 @@ import {
 } from "./webview-background-throttling.js";
 import { installWebviewNavigationListeners } from "./webview-navigation";
 import { installWindowDragController } from "./window-drag";
+import {
+  createWindowStateStore,
+  installWindowStateTracker,
+  resolveInitialWindowBounds,
+} from "./window-state";
 import { loadDesktopWorkspaceApps } from "./workspace-apps.js";
 
 initializeDesktopStartup({
@@ -1016,12 +1042,6 @@ function resolveDesktopIdentityAuthority(): DesktopIdentityApp | null {
 
 function listDesktopIdentityCleanupApps(): DesktopIdentityApp[] {
   return listDesktopIdentityApps({ forCleanup: true });
-}
-
-async function isDesktopIdentityAvailable(
-  authorityApp: DesktopIdentityApp,
-): Promise<boolean> {
-  return fetchDesktopIdentityAvailability(authorityApp, authorityApp.session);
 }
 
 function getOAuthInjectionTarget(
@@ -1851,7 +1871,7 @@ function ensureDesktopIdentityBroker(): DesktopIdentityBroker | null {
   desktopIdentityBroker = new DesktopIdentityBroker({
     identitySession: session.fromPartition(DESKTOP_IDENTITY_PARTITION),
     userAgent: app.userAgentFallback,
-    isAvailable: isDesktopIdentityAvailable,
+    isAvailable: fetchDesktopIdentityAvailability,
     resolveApp: (appId) =>
       resolveDesktopIdentityApp(appId, {
         allowDisabled: appId === "dispatch",
@@ -1920,9 +1940,24 @@ function createWindow(): BrowserWindow {
 
   const isMac = process.platform === "darwin";
 
+  const windowStateStore = createWindowStateStore(
+    path.join(app.getPath("userData"), "window-state.json"),
+  );
+  const savedWindowState = windowStateStore.read();
+  if (savedWindowState.status === "unreadable") {
+    console.warn(
+      "[window-state] ignoring unreadable saved window state:",
+      savedWindowState.reason,
+    );
+  }
+  const initialBounds = resolveInitialWindowBounds(
+    savedWindowState.status === "ok" ? savedWindowState.state : null,
+    screen.getAllDisplays().map((display) => display.workArea),
+    { width: 1280, height: 800, minWidth: 960, minHeight: 600 },
+  );
+
   const win = new BrowserWindow({
-    width: 1280,
-    height: 800,
+    ...initialBounds,
     minWidth: 960,
     minHeight: 600,
 
@@ -1953,7 +1988,19 @@ function createWindow(): BrowserWindow {
   desktopDesignPreviewManager?.destroy();
   desktopDesignPreviewManager = new DesktopDesignPreviewManager(win);
 
-  win.once("ready-to-show", () => win.show());
+  installWindowStateTracker(win, windowStateStore, (error) => {
+    console.warn(
+      "[window-state] could not save window state:",
+      error instanceof Error ? error.message : "unknown error",
+    );
+  });
+  win.once("ready-to-show", () => {
+    if (savedWindowState.status === "ok") {
+      if (savedWindowState.state.isMaximized) win.maximize();
+      if (savedWindowState.state.isFullScreen) win.setFullScreen(true);
+    }
+    win.show();
+  });
   win.webContents.on("will-navigate", (event, url) => {
     if (IS_DEV || isDesktopRendererEntryUrl(url)) return;
     let protocol: string;
@@ -5768,7 +5815,7 @@ async function initializeDesktopComputerMcpBridge(): Promise<void> {
       const grant = attachTemporaryContentFilesWorkingCopy(folder, name);
       void sendDesktopShortcutActivation({
         app: "content",
-        path: `/local-files?workingCopyId=${encodeURIComponent(grant.id)}`,
+        path: `/working-copy#working-copy=${encodeURIComponent(grant.id)}`,
       });
       const { path: _path, ...safeFolder } = contentFilesFolderInfo(grant);
       return {
@@ -6398,6 +6445,15 @@ async function spawnCodeAgentApprovalRunner(
   const { command, args } = invocation;
 
   try {
+    await ensureDesktopComputerMcpBridge().catch((error) => {
+      console.warn(
+        "[computer-control] bridge unavailable for code-agent approval:",
+        error instanceof Error ? error.message : error,
+      );
+    });
+    const mcpEnvironment = await desktopCodeAgentMcpEnvironment(cwd, {
+      includeWorkspaceApps: true,
+    });
     const computerEnv = desktopComputerChildEnv(
       runId,
       normalizedPermissionMode,
@@ -6413,6 +6469,7 @@ async function spawnCodeAgentApprovalRunner(
           AGENT_NATIVE_CODE_AGENT_PERMISSION_MODE: normalizedPermissionMode,
         },
         invocation.env,
+        mcpEnvironment.env,
         computerEnv,
         managedBuilder.env,
       ),
@@ -9502,7 +9559,7 @@ function watchContentFilesGrant(grant: ContentFilesGrant): void {
         grant.id,
         setTimeout(() => {
           contentFilesChangeTimers.delete(grant.id);
-          const missing = !resolveUsableContentFolder(grant.path);
+          const missing = contentFolderStateAt(grant.path) === "gone";
           if (missing && grant.kind === "temporary") {
             stopContentFilesWatcher(grant.id);
             clearContentFilesGrant(grant.id);
@@ -9513,7 +9570,7 @@ function watchContentFilesGrant(grant: ContentFilesGrant): void {
     });
     const wasUnavailable = contentFilesWatcherUnavailable.delete(grant.id);
     watcher.on("error", () => {
-      const missing = !resolveUsableContentFolder(grant.path);
+      const missing = contentFolderStateAt(grant.path) === "gone";
       stopContentFilesWatcher(grant.id);
       if (grant.kind === "temporary" && missing) {
         clearContentFilesGrant(grant.id);
@@ -9529,7 +9586,7 @@ function watchContentFilesGrant(grant: ContentFilesGrant): void {
     contentFilesWatchers.set(grant.id, watcher);
     if (wasUnavailable) emitContentFilesChange(grant.id, false, "attached");
   } catch {
-    const missing = !resolveUsableContentFolder(grant.path);
+    const missing = contentFolderStateAt(grant.path) === "gone";
     if (grant.kind === "temporary" && missing) {
       emitContentFilesChange(grant.id, true);
       return;
@@ -9584,19 +9641,15 @@ function contentFilesStorePath(): string {
 }
 
 function resolveUsableContentFolder(value: unknown): string | null {
-  const folder = resolveUsableDirectory(value);
-  if (!folder) return null;
-  try {
-    const stat = fs.lstatSync(folder);
-    if (stat.isSymbolicLink() || !stat.isDirectory()) return null;
-    return folder;
-  } catch {
-    return null;
-  }
+  return resolveContentFolderPath(
+    typeof value === "string" ? expandPathCandidate(value) : null,
+  );
 }
 
-function contentFilesGrantId(folder: string): string {
-  return `folder-${Buffer.from(path.resolve(folder)).toString("base64url")}`;
+function contentFolderStateAt(value: unknown) {
+  return contentFolderState(
+    typeof value === "string" ? expandPathCandidate(value) : null,
+  );
 }
 
 function contentFilesSourcePrefixBase(name: string): string {
@@ -9635,7 +9688,8 @@ function normalizeContentFilesGrant(
   if (!storedPath || storedPath.includes("\0")) return null;
   const folder = path.resolve(expandPathCandidate(storedPath) ?? storedPath);
   if (isFilesystemRoot(folder)) return null;
-  const id = firstStringValue(value.id)?.trim() || contentFilesGrantId(folder);
+  const id =
+    firstStringValue(value.id)?.trim() || legacyContentFilesGrantId(folder);
   const existing = grants[id];
   const prefixBase = contentFilesSourcePrefixBase(
     path.basename(folder) || folder,
@@ -9703,33 +9757,25 @@ function loadContentFilesStore(): ContentFilesStore {
     }
     const legacyGrant = normalizeContentFilesGrant(raw.grant, grants);
     if (legacyGrant) grants[legacyGrant.id] = legacyGrant;
-    let removedTemporaryGrant = false;
-    for (const [id, grant] of Object.entries(grants)) {
-      if (
-        grant.kind === "temporary" &&
-        !resolveUsableContentFolder(grant.path)
-      ) {
-        delete grants[id];
-        removedTemporaryGrant = true;
-      }
-    }
-    const grantIds = Object.keys(grants);
-    if (grantIds.length === 0) {
-      const store = { version: 1 as const, grants: {} };
-      if (removedTemporaryGrant) saveContentFilesStore(store);
-      return store;
-    }
-    const activeGrantId =
-      firstStringValue(raw.activeGrantId) &&
-      grants[firstStringValue(raw.activeGrantId)!]
-        ? firstStringValue(raw.activeGrantId)
-        : grantIds[0];
-    const store: ContentFilesStore = {
-      version: 1,
-      activeGrantId,
+    const storedActiveGrantId = firstStringValue(raw.activeGrantId);
+    const settled = settleContentFilesGrants(
       grants,
-    };
-    if (removedTemporaryGrant) saveContentFilesStore(store);
+      storedActiveGrantId,
+      contentFolderStateAt,
+    );
+    for (const id of settled.removedAliases) stopContentFilesWatcher(id);
+    const changed =
+      settled.removedAliases.length > 0 || settled.removedTemporary.length > 0;
+    const store: ContentFilesStore = Object.keys(settled.grants).length
+      ? {
+          version: 1,
+          ...(settled.activeGrantId
+            ? { activeGrantId: settled.activeGrantId }
+            : {}),
+          grants: settled.grants,
+        }
+      : { version: 1, grants: {} };
+    if (changed) saveContentFilesStore(store);
     return store;
   } catch {
     return { version: 1, grants: {} };
@@ -9750,6 +9796,7 @@ function contentFilesFolderInfo(
     repository: grant.repository,
     contentSource: grant.contentSource,
     sourcePrefix: grant.sourcePrefix,
+    createdAt: grant.createdAt,
     updatedAt: grant.updatedAt,
   };
 }
@@ -9820,8 +9867,14 @@ function setContentFilesGrant(folder: string): {
   grants: ContentFilesGrant[];
 } {
   const store = loadContentFilesStore();
-  const grants = { ...(store.grants ?? {}) };
-  const id = contentFilesGrantId(folder);
+  const { grants: withoutCopies, removed: replacedCopies } =
+    withoutTemporaryGrantsAt({ ...(store.grants ?? {}) }, folder);
+  const grants = { ...withoutCopies };
+  const id = persistentContentFilesGrantId(
+    folder,
+    grants,
+    contentFilesIdKey(app.getPath("userData")),
+  );
   const existing = grants[id];
   const prefixBase = contentFilesSourcePrefixBase(
     path.basename(folder) || folder,
@@ -9842,7 +9895,21 @@ function setContentFilesGrant(folder: string): {
   };
   grants[id] = grant;
   saveContentFilesStore({ version: 1, activeGrantId: id, grants });
+  for (const copyId of replacedCopies) {
+    stopContentFilesWatcher(copyId);
+    emitContentFilesChange(copyId, true);
+  }
   return { grant, grants: Object.values(grants) };
+}
+
+function touchContentFilesGrant(grant: ContentFilesGrant): {
+  grant: ContentFilesGrant;
+  grants: ContentFilesGrant[];
+} {
+  if (grant.kind === "temporary") {
+    return { grant, grants: getContentFilesGrants() };
+  }
+  return setContentFilesGrant(grant.path);
 }
 
 export function attachTemporaryContentFilesWorkingCopy(
@@ -9856,8 +9923,8 @@ export function attachTemporaryContentFilesWorkingCopy(
   }
   const store = loadContentFilesStore();
   const grants = { ...(store.grants ?? {}) };
-  const existing = Object.values(grants).find(
-    (candidate) => candidate.path === resolved,
+  const existing = Object.values(grants).find((candidate) =>
+    sameContentFolderPath(candidate.path, resolved),
   );
   const id = existing?.id ?? `folder-${randomUUID()}`;
   if (existing && existing.kind !== "temporary") {
@@ -9953,6 +10020,7 @@ function requireContentFilesWebviewAccess(
   console.warn("[content-files] rejected webview request", { denialReason });
   return {
     ok: false,
+    code: "denied",
     error: "Content local files are only available to the Content desktop app.",
   };
 }
@@ -10025,7 +10093,7 @@ function noFollowOpenFlags(): number {
 
 function readContentMarkdownFileWithoutSymlink(
   filePath: string,
-): string | null {
+): { content: string } | "skipped" | "gone" {
   let fd: number | null = null;
   try {
     const stat = fs.lstatSync(filePath);
@@ -10034,7 +10102,7 @@ function readContentMarkdownFileWithoutSymlink(
       !stat.isFile() ||
       stat.size > CONTENT_SOURCE_FILE_MAX_BYTES
     ) {
-      return null;
+      return "skipped";
     }
 
     fd = fs.openSync(filePath, noFollowOpenFlags());
@@ -10043,14 +10111,13 @@ function readContentMarkdownFileWithoutSymlink(
       !openedStat.isFile() ||
       openedStat.size > CONTENT_SOURCE_FILE_MAX_BYTES
     ) {
-      return null;
+      return "skipped";
     }
-    return fs.readFileSync(fd, "utf-8");
+    return { content: fs.readFileSync(fd, "utf-8") };
   } catch (err) {
     const code = (err as NodeJS.ErrnoException).code;
-    if (code === "ENOENT" || code === "ENOTDIR" || code === "ELOOP") {
-      return null;
-    }
+    if (code === "ENOENT" || code === "ENOTDIR") return "gone";
+    if (code === "ELOOP") return "skipped";
     throw err;
   } finally {
     if (fd !== null) fs.closeSync(fd);
@@ -10090,7 +10157,11 @@ function getRequiredContentFilesGrant(folderId?: string): ContentFilesGrant {
   }
   const folder = resolveUsableContentFolder(grant.path);
   if (!folder) {
-    throw new Error("The linked local folder no longer exists.");
+    throw new Error(
+      contentFolderStateAt(grant.path) === "gone"
+        ? "The linked local folder no longer exists."
+        : "The linked local folder can't be read right now.",
+    );
   }
   return { ...grant, path: folder };
 }
@@ -10142,6 +10213,7 @@ async function collectContentMarkdownFiles(
   prefix = "",
   identities?: Record<string, string>,
   identitySalt = "",
+  skipped: string[] = [],
 ): Promise<Record<string, string>> {
   const files: Record<string, string> = {};
   let entries: fs.Dirent[];
@@ -10154,8 +10226,11 @@ async function collectContentMarkdownFiles(
   }
 
   for (const entry of entries) {
-    if (entry.isSymbolicLink()) continue;
     const sourcePath = `${prefix}${entry.name}`;
+    if (entry.isSymbolicLink()) {
+      if (isContentSourceMarkdownPath(sourcePath)) skipped.push(sourcePath);
+      continue;
+    }
     const filePath = assertInsideContentFolder(
       folder,
       path.join(folder, entry.name),
@@ -10177,15 +10252,19 @@ async function collectContentMarkdownFiles(
           `${sourcePath}/`,
           identities,
           identitySalt,
+          skipped,
         ),
       );
       continue;
     }
 
-    if (!entry.isFile() || !isContentSourceMarkdownPath(sourcePath)) continue;
-    const content = readContentMarkdownFileWithoutSymlink(filePath);
-    if (content !== null) {
-      files[sourcePath] = content;
+    if (!isContentSourceMarkdownPath(sourcePath)) continue;
+    const read = entry.isFile()
+      ? readContentMarkdownFileWithoutSymlink(filePath)
+      : "skipped";
+    if (read === "skipped") skipped.push(sourcePath);
+    if (typeof read === "object") {
+      files[sourcePath] = read.content;
       if (identities) {
         const stat = await fs.promises.stat(filePath);
         identities[sourcePath] = createHash("sha256")
@@ -10250,27 +10329,31 @@ async function writeContentSourceFile(
     await fs.promises.chmod(temporary, existingStat.mode);
     await fs.promises.rename(target, backup);
     if (!(await waitForContentFileHandlesToClose(backup))) {
-      await fs.promises.rename(backup, target);
+      const keptPreviousAt = await putClaimedContentFileBack(backup, target);
       throw new ContentFilesRevisionConflict(
         normalized,
         expectedRevision,
         await contentSourceFileRevision(target),
+        keptPreviousAt,
       );
     }
     const claimedRevision = await contentSourceFileRevision(backup);
     if (claimedRevision !== expectedRevision) {
-      await fs.promises.rename(backup, target);
+      const keptPreviousAt = await putClaimedContentFileBack(backup, target);
       throw new ContentFilesRevisionConflict(
         normalized,
         expectedRevision,
         claimedRevision,
+        keptPreviousAt,
       );
     }
     try {
       await fs.promises.link(temporary, target);
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST") {
-        await fs.promises.rename(backup, target).catch(() => undefined);
+        if (await putClaimedContentFileBack(backup, target, error)) {
+          throw new ContentFileRestoreError(target, backup, error, undefined);
+        }
         throw error;
       }
       const competingRevision = await contentSourceFileRevision(target);
@@ -10288,26 +10371,18 @@ async function writeContentSourceFile(
   return normalized;
 }
 
-async function waitForContentFileHandlesToClose(filePath: string) {
-  if (process.platform !== "darwin") return false;
-  for (let attempt = 0; attempt < 20; attempt += 1) {
-    const handles = spawnSync("lsof", ["-t", "--", filePath], {
-      encoding: "utf-8",
-      stdio: ["ignore", "pipe", "ignore"],
-    });
-    if (handles.status !== 0 || !handles.stdout.trim()) return true;
-    await new Promise((resolve) => setTimeout(resolve, 25));
-  }
-  return false;
-}
-
 class ContentFilesRevisionConflict extends Error {
   constructor(
     readonly filePath: string,
     readonly expectedRevision: string | null,
     readonly actualRevision?: string,
+    readonly keptPreviousAt?: string,
   ) {
-    super("The local file changed before Content could save it.");
+    super(
+      keptPreviousAt
+        ? `The local file changed before Content could save it. Its previous version is at ${keptPreviousAt}.`
+        : "The local file changed before Content could save it.",
+    );
   }
 }
 
@@ -10331,20 +10406,22 @@ async function deleteContentSourceFile(
   const claimed = `${target}.${randomUUID()}.delete-claim`;
   await fs.promises.rename(target, claimed);
   if (!(await waitForContentFileHandlesToClose(claimed))) {
-    await fs.promises.rename(claimed, target);
+    const keptPreviousAt = await putClaimedContentFileBack(claimed, target);
     throw new ContentFilesRevisionConflict(
       normalized,
       expectedRevision,
       await contentSourceFileRevision(target),
+      keptPreviousAt,
     );
   }
   const claimedRevision = await contentSourceFileRevision(claimed);
   if (claimedRevision !== expectedRevision) {
-    await fs.promises.rename(claimed, target);
+    const keptPreviousAt = await putClaimedContentFileBack(claimed, target);
     throw new ContentFilesRevisionConflict(
       normalized,
       expectedRevision,
       claimedRevision,
+      keptPreviousAt,
     );
   }
   const competingRevision = await contentSourceFileRevision(target);
@@ -10645,7 +10722,7 @@ async function writeContentFilesForRequest(
       expectedRevisions,
     );
     emitContentFilesChange(grant.id);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10689,12 +10766,17 @@ async function writeContentFileForRequest(
       file.expectedRevision,
     );
     emitContentFilesChange(grant.id);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
       folders: contentFilesFoldersInfo(grants),
       files: [written],
+      revisions: {
+        [written]: createHash("sha256")
+          .update(file.content, "utf-8")
+          .digest("hex"),
+      },
       controlResources: await collectLocalControlResources(updatedGrant.path),
     };
   } catch (err) {
@@ -10732,7 +10814,7 @@ async function deleteContentFileForRequest(
       file.expectedRevision,
     );
     emitContentFilesChange(grant.id);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10774,7 +10856,7 @@ async function revealContentFileForRequest(
     });
     await fs.promises.access(target, fs.constants.F_OK);
     shell.showItemInFolder(target);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10798,11 +10880,13 @@ async function readContentFilesForRequest(
     const root = await contentReadRoot(grant.path);
     await assertUsableContentFolder(root.folder);
     const identities: Record<string, string> = {};
+    const skipped: string[] = [];
     const sources = await collectContentMarkdownFiles(
       root.folder,
       root.prefix,
       identities,
       grant.id,
+      skipped,
     );
     const revisions = Object.fromEntries(
       Object.entries(sources).map(([filePath, content]) => [
@@ -10810,7 +10894,7 @@ async function readContentFilesForRequest(
         createHash("sha256").update(content, "utf-8").digest("hex"),
       ]),
     );
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10818,6 +10902,7 @@ async function readContentFilesForRequest(
       sources,
       revisions,
       identities,
+      skipped,
       controlResources: await collectLocalControlResources(updatedGrant.path),
     };
   } catch (err) {
@@ -12234,7 +12319,7 @@ async function getCodeAgentModelList(
       pushCodeAgentModelOptions(models, {
         engine: "builder",
         engineLabel: "Builder.io",
-        supportedModels: BUILDER_MODEL_CONFIG.supportedModels,
+        supportedModels: await resolveBuilderSupportedModels(),
         configured: true,
       });
     }
@@ -13159,14 +13244,9 @@ const OAUTH_PROVIDERS: OAuthProvider[] = [
   },
   {
     name: "builder",
-    matches: (u) => {
+    matches: (u, context) => {
       const host = u.hostname.toLowerCase();
-      const isLocalhost =
-        host === "localhost" || host === "127.0.0.1" || host === "[::1]";
-      if (
-        isLocalhost &&
-        u.pathname.endsWith("/_agent-native/builder/connect")
-      ) {
+      if (isTrustedBuilderConnectUrl(u, context?.sourceUrl)) {
         return true;
       }
       return isBuilderAppHost(host) && u.pathname.startsWith("/cli-auth");
@@ -13706,6 +13786,16 @@ function handleWindowOpenForContents(
     !mainWindow.webContents.isDestroyed() &&
     contents.id === mainWindow.webContents.id,
   );
+  const appId = desktopWebviewAppIds.get(contents) ?? null;
+  if (
+    contents.getType() === "webview" &&
+    appId === "decks-2" &&
+    url === "about:blank" &&
+    isTrustedPermissionRequest(contents, appId)
+  ) {
+    return { action: "allow" as const };
+  }
+
   if (isTrustedShell && handleDesktopProtocolUrl(url)) {
     return { action: "deny" as const };
   }
@@ -13820,6 +13910,12 @@ app.on("web-contents-created", (_event, contents) => {
   installDesktopWebviewHealthLogging(contents);
   installWebviewReloadGuard(contents);
   installWebviewOAuthNavigationHandler(contents);
+
+  contents.on("did-create-window", (child, details) => {
+    if (details.url !== "about:blank") return;
+    child.webContents.on("will-navigate", (event) => event.preventDefault());
+    child.webContents.on("will-redirect", (event) => event.preventDefault());
+  });
 
   contents.setWindowOpenHandler(({ url }) => {
     return handleWindowOpenForContents(contents, url);

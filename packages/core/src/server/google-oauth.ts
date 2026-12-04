@@ -23,7 +23,7 @@ import {
   hasBetterAuthUserEmail,
   trackSignupEvent,
 } from "./better-auth-instance.js";
-import { requestAllowsConsentCategory } from "./consent-route.js";
+import { requestConsentCategoryState } from "./consent-route.js";
 import { getWorkspaceA2ADerivedSecret } from "./derived-secret.js";
 import { writeDesktopSso } from "./desktop-sso.js";
 import { getPublicFrameworkPathname } from "./framework-request-context.js";
@@ -629,6 +629,51 @@ export function resolveOAuthRedirectUri(
   return getDefaultOAuthRedirectUrl(event, defaultPath, options);
 }
 
+/**
+ * Link schemes of the Agent-Native desktop app. A flow it starts runs consent
+ * in the system browser and returns through this link, so the app's own
+ * session (which holds the flow cookie) finishes it.
+ */
+export const DESKTOP_OAUTH_HANDOFF_SCHEMES = [
+  "t3code",
+  "t3code-dev",
+  "agent-native-proof",
+] as const;
+export const DESKTOP_OAUTH_HANDOFF_HEADER = "x-agent-native-oauth-handoff";
+
+export function desktopOAuthHandoffScheme(value: unknown): string | undefined {
+  return typeof value === "string" &&
+    (DESKTOP_OAUTH_HANDOFF_SCHEMES as readonly string[]).includes(value)
+    ? value
+    : undefined;
+}
+
+export function workspaceOAuthFlowCookieName(
+  provider: string,
+  flowId: string,
+): string {
+  return `an_workspace_oauth_${provider}_${flowId}`;
+}
+
+/** Sends the system browser's callback query back to the desktop app. */
+export function desktopOAuthHandoffPage(
+  scheme: string,
+  query: string,
+): Response {
+  const href = escapeHtml(`${scheme}://app/oauth-callback?${query}`);
+  return new Response(
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta http-equiv="refresh" content="0;url=${href}"><title>Return to Agent-Native</title></head><body style="background:Canvas;color:CanvasText;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;text-align:center"><p style="font-size:16px;margin:0 0 12px 0"><a href="${href}" style="color:inherit">Return to Agent-Native</a></p><p style="font-size:13px;color:GrayText;margin:0">You can close this tab.</p></body></html>`,
+    {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+      },
+    },
+  );
+}
+
 export interface OAuthStatePayload {
   redirectUri: string;
   owner?: string;
@@ -645,6 +690,7 @@ export interface OAuthStatePayload {
   desktopVerifierHash?: string;
   desktopBrowserBindingHash?: string;
   desktopWebview?: boolean;
+  handoffScheme?: string;
   builderSignupAttemptId?: string;
   signupAttribution?: Record<string, string | undefined>;
   signupAnonymousId?: string;
@@ -708,6 +754,7 @@ export interface EncodeOAuthStateOptions {
   desktopVerifierHash?: string;
   desktopBrowserBindingHash?: string;
   desktopWebview?: boolean;
+  handoffScheme?: string;
   builderSignupAttemptId?: string;
   signupAttribution?: Record<string, string | undefined>;
   signupAnonymousId?: string;
@@ -785,6 +832,8 @@ export function encodeOAuthState(
   if (opts.desktopBrowserBindingHash)
     payload.bh = opts.desktopBrowserBindingHash;
   if (opts.desktopWebview) payload.dw = true;
+  const handoffScheme = desktopOAuthHandoffScheme(opts.handoffScheme);
+  if (handoffScheme) payload.hs = handoffScheme;
   if (opts.builderSignupAttemptId) payload.bs = opts.builderSignupAttemptId;
   if (opts.signupAttribution) payload.ft = opts.signupAttribution;
   const signupAnonymousId = normalizeAnalyticsAnonymousId(
@@ -875,6 +924,7 @@ export function decodeOAuthState(
       desktopBrowserBindingHash:
         typeof parsed.bh === "string" ? parsed.bh : undefined,
       desktopWebview: parsed.dw === true,
+      handoffScheme: desktopOAuthHandoffScheme(parsed.hs),
       builderSignupAttemptId:
         typeof parsed.bs === "string" && parsed.bs.length <= 128
           ? parsed.bs
@@ -1029,11 +1079,12 @@ export async function createOAuthSession(
     }
     if (shouldTrackSignup && opts.trackSignup) {
       const signupCookieHeader = getHeader(event, "cookie") ?? null;
-      const performanceAllowed = requestAllowsConsentCategory(
-        event,
-        "performance",
-      );
-      const targetingAllowed = requestAllowsConsentCategory(event, "targeting");
+      const consent = {
+        performance: requestConsentCategoryState(event, "performance"),
+        targeting: requestConsentCategoryState(event, "targeting"),
+      };
+      const performanceAllowed = consent.performance === "allowed";
+      const targetingAllowed = consent.targeting === "allowed";
       const baseAttribution = targetingAllowed
         ? (opts.trackSignup.attribution ??
           signupAttributionFromCookieHeader(signupCookieHeader))
@@ -1073,6 +1124,7 @@ export async function createOAuthSession(
         attribution,
         anonymousId,
         sessionId,
+        consent,
       });
     }
     // Desktop SSO: record this session in the home-dir broker file so

@@ -96,11 +96,12 @@ import {
   AgentPanelTabCloseButton,
   closeAgentPanelTabOnKey,
 } from "./AgentPanelThreadTabs.js";
-import type {
-  AssistantChatProps,
-  AssistantChatHandle,
-  AssistantChatSnapshotSaveSource,
-  AssistantChatSendOptions,
+import {
+  AGENT_RESOURCE_CONTEXT_KEY,
+  type AssistantChatProps,
+  type AssistantChatHandle,
+  type AssistantChatSnapshotSaveSource,
+  type AssistantChatSendOptions,
 } from "./chat/surface-types.js";
 import { fallbackChatTitle } from "./fallback-chat-title.js";
 import {
@@ -475,7 +476,7 @@ function buildResourceContextItem(
   const label = scope.label?.trim();
   const marker = `Resource context: ${scope.type}:${scope.id}`;
   return {
-    key: scope.contextKey?.trim() || "agent-current-resource-context",
+    key: scope.contextKey?.trim() || AGENT_RESOURCE_CONTEXT_KEY,
     title: label || type.replace(/^./, (character) => character.toUpperCase()),
     ...(contextNamespace ? { contextNamespace } : {}),
     context: [
@@ -995,6 +996,8 @@ export type MultiTabAssistantChatProps = Omit<
    * preserves the existing behaviour for every caller.
    */
   historyShowNewChat?: boolean;
+  /** Title shown for a chat that has no name yet. */
+  newChatTitle?: string;
   /** Group the switcher's chats under date headings (Today, Yesterday, …). */
   historyGroupByDate?: boolean;
   /** Show one history entry per edited chat lineage. Defaults to false. */
@@ -1056,6 +1059,7 @@ export function MultiTabAssistantChat({
   showTabBar = true,
   renderHeader,
   renderOverlay,
+  newChatTitle,
   contentHidden = false,
   apiUrl = agentNativePath("/_agent-native/agent-chat"),
   storageKey,
@@ -2139,6 +2143,7 @@ export function MultiTabAssistantChat({
     // are removed from the sidebar on load but remain accessible via history.
     const now = Date.now();
     const isStale = (id: string) => {
+      if (id === urlThreadIdRef.current) return false;
       const thread = threadMap.get(id);
       return thread
         ? now - thread.updatedAt > STALE_THREAD_THRESHOLD_MS
@@ -2201,6 +2206,7 @@ export function MultiTabAssistantChat({
     const activeThread = threads.find((thread) => thread.id === activeThreadId);
     if (
       activeThread &&
+      activeThreadId !== urlThreadIdRef.current &&
       Date.now() - activeThread.updatedAt > STALE_THREAD_THRESHOLD_MS
     ) {
       return;
@@ -2589,6 +2595,19 @@ export function MultiTabAssistantChat({
         // passive context (e.g. a canvas selection) so staging never steals
         // focus from an in-progress inline editor.
         const focus = (event.data.data?.focus as boolean | undefined) !== false;
+        if (!focus && event.source === window && item.stagingId) {
+          const staged = getAgentChatContextState().items.find(
+            (candidate) => candidate.key === item.key,
+          );
+          if (
+            staged?.stagingId === item.stagingId &&
+            staged.context === item.context &&
+            staged.title === item.title &&
+            staged.contextNamespace === item.contextNamespace &&
+            staged.targetThreadId === item.targetThreadId
+          )
+            return;
+        }
         setContextInTab(currentTabId, item, { focus });
         return;
       }
@@ -3857,7 +3876,8 @@ export function MultiTabAssistantChat({
       );
       return {
         id,
-        label: t?.title || translate("agentChat.tabs.newChat"),
+        label:
+          t?.title || (newChatTitle ?? translate("agentChat.tabs.newChat")),
         status:
           agentTeamStatus ??
           (runningThreads.has(id)
@@ -3879,7 +3899,7 @@ export function MultiTabAssistantChat({
           subAgentNames[id] ||
           (parentMap[id]
             ? translate("agentChat.tabs.subAgent")
-            : translate("agentChat.tabs.newChat")),
+            : (newChatTitle ?? translate("agentChat.tabs.newChat"))),
         status:
           chatTabStatusFromAgentTeamStatus(subAgentStatuses[id]) ??
           ("running" as const),

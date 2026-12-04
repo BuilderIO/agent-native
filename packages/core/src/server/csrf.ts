@@ -74,6 +74,11 @@ import { getConfiguredAppBasePath } from "./app-base-path.js";
  */
 const CSRF_PROTECTED_PREFIXES = [
   "/auth/logout-all",
+  "/auth/two-factor/",
+  "/integrations/scopes",
+  "/integrations/budgets",
+  "/integrations/memory",
+  "/integrations/installations",
   // Remote-device relay. The device's own routes (poll/result/heartbeat)
   // authenticate with a bearer token and send no cookies, so they never reach
   // the check; the sibling routes (register, enqueue, computer/approvals,
@@ -103,6 +108,50 @@ const CSRF_ALLOWLIST_PREFIXES = [
 ];
 
 const STATE_CHANGING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+
+const CSRF_EXEMPT_API_PATHS = new Set<string>();
+
+const EXACT_API_PATH = /^\/api(?:\/[A-Za-z0-9._~-]+)+$/;
+
+/**
+ * Exempts one exact app `/api/*` path from the CSRF check. No patterns,
+ * parameters, prefixes, or trailing slash. Requests to an exempt path reach
+ * the handler without cookies or a session, so it must authenticate on the
+ * request itself, such as a public ingestion key or a signature. Where the
+ * runtime's request headers are immutable, a cookie-carrying request to an
+ * exempt path is refused with 403 instead.
+ */
+export function registerCsrfExemptPath(path: string): void {
+  if (
+    !EXACT_API_PATH.test(path) ||
+    path.split("/").some((segment) => segment === "." || segment === "..")
+  ) {
+    throw new Error(
+      `registerCsrfExemptPath: "${path}" must be one exact /api/* path, with no patterns, parameters, or trailing slash.`,
+    );
+  }
+  CSRF_EXEMPT_API_PATHS.add(path);
+}
+
+function deleteCookieHeader(headers: Headers): boolean {
+  try {
+    headers.delete("cookie");
+  } catch (error) {
+    if (error instanceof TypeError) return false;
+    throw error;
+  }
+  return !headers.has("cookie");
+}
+
+function isCsrfExemptApiPath(pathname: string): boolean {
+  if (CSRF_EXEMPT_API_PATHS.has(pathname)) return true;
+  const basePath = getConfiguredAppBasePath();
+  return (
+    Boolean(basePath) &&
+    pathname.startsWith(`${basePath}/`) &&
+    CSRF_EXEMPT_API_PATHS.has(pathname.slice(basePath.length))
+  );
+}
 
 function looksFirstParty(event: any): boolean {
   const sfs = getRequestHeader(event, "sec-fetch-site");
@@ -144,6 +193,9 @@ function isOnAllowlist(pathname: string, frameworkPrefix: string): boolean {
   const sub = pathname.slice(frameworkPrefix.length);
   for (const protectedPrefix of CSRF_PROTECTED_PREFIXES) {
     if (sub.startsWith(protectedPrefix)) return false;
+  }
+  if (/^\/integrations\/[^/]+\/(?:enable|disable|setup)\/?$/.test(sub)) {
+    return false;
   }
   const webhookToken = sub.match(/^\/automations\/webhook\/([^/]+)$/)?.[1];
   if (webhookToken && isAutomationWebhookToken(webhookToken)) return true;
@@ -197,6 +249,14 @@ export function createCsrfMiddleware(
       if (isOnAllowlist(pathname, matchingPrefix)) return undefined;
     } else if (!isTemplateApiPath(pathname)) {
       return undefined;
+    } else if (isCsrfExemptApiPath(pathname)) {
+      if (!requestHasCookies(event)) return undefined;
+      if (deleteCookieHeader(event.req.headers)) return undefined;
+      setResponseStatus(event, 403);
+      return {
+        error:
+          'CSRF check failed: this route accepts no cookies, and this runtime could not remove them. Send the request with credentials: "omit".',
+      };
     }
 
     if (!requestHasCookies(event)) return undefined;

@@ -8,7 +8,7 @@ Read `.agents/skills/<name>/SKILL.md` as needed:
 - `design-generation` — web prototype generation and readiness.
 - `hubspot-email` — email creation, alignment, personalization, conversion and handoff.
 - `design-templates` — reusing existing Design work.
-- `responsive-breakpoints` — breakpoint editing.
+- `responsive-layout` — responsive layout and width previews.
 - `design-tokens` — tokens, brand extraction, or Figma.
 - `design-review-feedback` — persisted review comments.
 - `export-handoff` — exports, HubSpot email HTML validation, and coding handoffs.
@@ -41,12 +41,11 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 | `open-visual-edit` | Open localhost screens |
 | `get-visual-edit-collaboration` / `update-visual-edit-collaboration` | Share links and previews |
 | `update-visual-edit-preview` | Set/remove public preview URL per screen |
-| `add-localhost-screens` / `update-screen-source` | Add screens; change source mode |
+| `add-localhost-screens` / `update-screen-source` / `capture-screen-to-canvas` | Add screens; change source mode; Interact capture |
 | `add-session-replay-screenshots-to-board` | Place private replay captures |
 | `stage-journey-canvas-frames` | Stage storyboard PNGs |
 | `discard-journey-canvas-frame-import` | Discard staged storyboard import |
 | `create-journey-canvas` | Create storyboard; see journey-storyboards |
-| `add-breakpoint` / `remove-breakpoint` | Manage responsive frames |
 | `edit-design` | Adapt a design/screen |
 | `apply-visual-edit` | Apply deterministic layer edits |
 | clear-edits | Discard pending edits |
@@ -89,3 +88,9 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 Before building common workspace or agent UI, read `agent-native-toolkit`; read `customizing-agent-native` before adapting shared UI. Editor behavior lives in `app/pages/design-editor/commands/*.ts`; read `design-editor-architecture` before changing it.
 
 Search with `rg --hidden --follow`.
+
+## Actions for outside agents
+
+| Action | Purpose |
+| --- | --- |
+| `read-link-summary` | A design link's title for another app's link card, only if the caller can open it |

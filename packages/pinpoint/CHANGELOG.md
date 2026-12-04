@@ -1,5 +1,61 @@
 # @agent-native/pinpoint
 
+## 0.1.127
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.126
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.125
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.124
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.123
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+- 52757ad: Upgrade Vitest and `@vitest/*` packages to `5.1.2` and align workspace packages onto the pnpm catalog.
+
+## 0.1.122
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.121
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.120
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.119
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.1.118
 
 ### Patch Changes
@@ -549,62 +605,5 @@
 ### Patch Changes
 
 - Release all public npm packages with a patch version bump.
-
-## 0.1.27
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.26
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.25
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.24
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.23
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.22
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.21
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.20
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.19
-
-### Patch Changes
-
-- f499dff: Add `@agent-native/core/vitest-config`, a base vitest config that caps a suite's
-  worker pool so concurrent test runs no longer oversubscribe the CPU. Defaults to
-  25% of cores; override with `VITEST_CONCURRENCY`. Every template and package
-  config merges it in.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

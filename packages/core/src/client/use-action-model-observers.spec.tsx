@@ -269,7 +269,12 @@ describe("useActionQuery model observers", () => {
       status?: number;
     };
     expect(error.status).toBe(403);
-    expect(error.message).toContain("Forbidden");
+    // oracle-change: the observer preserves the diagnostic cause and catalog copy.
+    expect(error).toHaveProperty(
+      "cause.message",
+      expect.stringContaining("Forbidden"),
+    );
+    expect(error.message).toBe("Something went wrong. Try again.");
     expect(error).not.toBe(observerFailure);
     expect(warn).toHaveBeenCalledWith("Action read error observer failed");
     expect(warn).not.toHaveBeenCalledWith(expect.stringContaining("secret"));
@@ -401,7 +406,14 @@ describe("useActionQuery model observers", () => {
   it("waits for the post-write refetch before requesting the action cache flush", async () => {
     const events: string[] = [];
     const refetch = deferred<Response>();
-    const onFlush = () => events.push("flush");
+    const onFlush = () => {
+      const cached = queryClient.getQueryData<{ title?: string }>([
+        "action",
+        "get-task",
+        undefined,
+      ]);
+      events.push(`flush:${cached?.title}`);
+    };
     window.addEventListener("agentNative:actionCacheFlush", onFlush);
     let reads = 0;
     vi.stubGlobal(
@@ -448,8 +460,8 @@ describe("useActionQuery model observers", () => {
       await act(async () => {
         refetch.resolve(jsonResponse({ title: "after" }));
       });
-      await vi.waitFor(() => expect(events).toEqual(["flush"]));
-      expect(title).toBe("after");
+      await vi.waitFor(() => expect(events).toEqual(["flush:after"]));
+      await vi.waitFor(() => expect(title).toBe("after"));
     } finally {
       window.removeEventListener("agentNative:actionCacheFlush", onFlush);
     }
