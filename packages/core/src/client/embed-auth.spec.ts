@@ -1372,7 +1372,7 @@ describe("embed auth client", () => {
     rejectFetch(failure);
     await expect(response).rejects.toBe(failure);
     expect(originalFetch).toHaveBeenCalledWith(url, init);
-    const [, forwardedInit] = originalFetch.mock.calls[0]!;
+    const forwardedInit = originalFetch.mock.calls.at(0)?.[1];
     const headers = new Headers(forwardedInit?.headers);
     expect(headers.has("Authorization")).toBe(false);
     expect(headers.has(EMBED_TARGET_HEADER)).toBe(false);

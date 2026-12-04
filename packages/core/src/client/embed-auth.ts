@@ -1016,7 +1016,7 @@ export function ensureEmbedAuthFetchInterceptor(): void {
 
       let response = firstRequest
         ? await originalFetch(firstRequest)
-        : await originalFetch(fetchInput as any, fetchInit as any);
+        : await originalFetch(fetchInput, fetchInit);
       if (response.status === 401 && canRenewWidgetSession) {
         const sessionExpired =
           response.headers.get(MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER) ===
@@ -1030,7 +1030,7 @@ export function ensureEmbedAuthFetchInterceptor(): void {
               token,
               win,
             );
-            response = await originalFetch(retryInput as any, retryInit as any);
+            response = await originalFetch(retryInput, retryInit);
           }
         }
       }
