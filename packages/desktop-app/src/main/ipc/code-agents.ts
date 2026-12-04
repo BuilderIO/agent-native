@@ -114,7 +114,7 @@ export interface CodeAgentsIpcDeps {
   retryCodeAgentRun: (input: unknown) => CodeAgentRetryRunResult;
   rerunCodeAgentRun: (input: unknown) => Promise<CodeAgentRerunResult>;
   controlCodeAgentRun: (input: unknown) => Promise<CodeAgentControlResult>;
-  getCodeAgentHostMetadata: () => CodeAgentHostMetadata;
+  getCodeAgentHostMetadata: () => Promise<CodeAgentHostMetadata>;
   getBundledChromeExtensionPath: () => string;
   prepareBrowserSetup: () => Promise<void>;
   getCodeAgentProviderSettings: () => Promise<CodeAgentProviderSettings>;
@@ -432,7 +432,7 @@ export function registerCodeAgentsIpc(deps: CodeAgentsIpcDeps): void {
 
   ipcMain.handle(
     IPC.CODE_AGENTS_GET_HOST_METADATA,
-    (): CodeAgentHostMetadata => getCodeAgentHostMetadata(),
+    (): Promise<CodeAgentHostMetadata> => getCodeAgentHostMetadata(),
   );
 
   ipcMain.handle(

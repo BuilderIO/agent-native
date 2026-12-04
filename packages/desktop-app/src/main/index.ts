@@ -11677,8 +11677,8 @@ function withDesktopBuilderProviderStatus(
   };
 }
 
-function getCodeAgentLlmProviderStatus(): NonNullable<
-  CodeAgentHostMetadata["llmProvider"]
+async function getCodeAgentLlmProviderStatus(): Promise<
+  NonNullable<CodeAgentHostMetadata["llmProvider"]>
 > {
   if (process.env.AGENT_NATIVE_CODE_AGENT_FAKE_RESPONSE !== undefined) {
     return {
@@ -11690,14 +11690,16 @@ function getCodeAgentLlmProviderStatus(): NonNullable<
   }
 
   const settings = AppStore.getCodeAgentProviderSettingsStatus();
-  const codex = getLocalCodexCliStatus();
-  const claude = getLocalClaudeCliStatus();
-  const pi = getLocalCliAvailability("pi", "Pi", localPiCliAvailabilityCache);
-  const opencode = getLocalCliAvailability(
-    "opencode",
-    "OpenCode",
-    localOpenCodeCliAvailabilityCache,
-  );
+  const [codex, claude, pi, opencode] = await Promise.all([
+    getLocalCodexCliStatusAsync(),
+    getLocalClaudeCliStatusAsync(),
+    getLocalCliAvailabilityAsync("pi", "Pi", localPiCliAvailabilityCache),
+    getLocalCliAvailabilityAsync(
+      "opencode",
+      "OpenCode",
+      localOpenCodeCliAvailabilityCache,
+    ),
+  ]);
   const configuredCredentialKeys = new Set(
     settings.providers.flatMap((provider) => provider.configuredKeys),
   );
@@ -11980,14 +11982,16 @@ function getLocalCodexCliStatus(
   );
 }
 
-function getLocalCodexCliStatusAsync(): Promise<LocalCodexCliStatus> {
+function getLocalCodexCliStatusAsync(
+  options?: CliStatusReadOptions,
+): Promise<LocalCodexCliStatus> {
   return cachedCliStatus(
     localCodexCliStatusCache,
     probeLocalCodexCliStatusSync,
     probeLocalCodexCliStatusAsync,
     Date.now,
     CLI_STATUS_TTL_MS,
-    { asyncColdRead: true },
+    { ...options, asyncColdRead: true },
   );
 }
 
@@ -12090,14 +12094,16 @@ function getLocalClaudeCliStatus(
   );
 }
 
-function getLocalClaudeCliStatusAsync(): Promise<LocalClaudeCliStatus> {
+function getLocalClaudeCliStatusAsync(
+  options?: CliStatusReadOptions,
+): Promise<LocalClaudeCliStatus> {
   return cachedCliStatus(
     localClaudeCliStatusCache,
     probeLocalClaudeCliStatusSync,
     probeLocalClaudeCliStatusAsync,
     Date.now,
     CLI_STATUS_TTL_MS,
-    { asyncColdRead: true },
+    { ...options, asyncColdRead: true },
   );
 }
 
@@ -12157,36 +12163,11 @@ const localPiCliAvailabilityCache =
 const localOpenCodeCliAvailabilityCache =
   createCliStatusCache<LocalCliAvailability>();
 
-function getLocalCliAvailability(
-  command: string,
-  label: string,
-  cache: CliStatusCache<LocalCliAvailability>,
-  options?: CliStatusReadOptions,
-): LocalCliAvailability {
-  return cachedCliStatus(
-    cache,
-    () =>
-      parseLocalCliAvailability(
-        command,
-        label,
-        runCliSync(command, ["--version"]),
-      ),
-    async () =>
-      parseLocalCliAvailability(
-        command,
-        label,
-        await runCliAsync(command, ["--version"]),
-      ),
-    Date.now,
-    CLI_STATUS_TTL_MS,
-    options,
-  );
-}
-
 function getLocalCliAvailabilityAsync(
   command: string,
   label: string,
   cache: CliStatusCache<LocalCliAvailability>,
+  options?: CliStatusReadOptions,
 ): Promise<LocalCliAvailability> {
   return cachedCliStatus(
     cache,
@@ -12204,7 +12185,7 @@ function getLocalCliAvailabilityAsync(
       ),
     Date.now,
     CLI_STATUS_TTL_MS,
-    { asyncColdRead: true },
+    { ...options, asyncColdRead: true },
   );
 }
 
@@ -12239,10 +12220,10 @@ async function getCodeAgentProviderSettings(): Promise<CodeAgentProviderSettings
   );
 }
 
-function withLocalCodexProviderStatus(
+async function withLocalCodexProviderStatus(
   settings: CodeAgentProviderSettings,
-): CodeAgentProviderSettings {
-  const codex = getLocalCodexCliStatus();
+): Promise<CodeAgentProviderSettings> {
+  const codex = await getLocalCodexCliStatusAsync();
   if (!codex.available) return settings;
   const provider = {
     id: "codex" as const,
@@ -12340,24 +12321,26 @@ async function getCodeAgentModelList(
     const cliStatusOptions = refreshLocalCliStatus
       ? { refresh: true }
       : undefined;
-    const codex = getLocalCodexCliStatus(cliStatusOptions);
+    const [codex, claude, pi, opencode] = await Promise.all([
+      getLocalCodexCliStatusAsync(cliStatusOptions),
+      getLocalClaudeCliStatusAsync(cliStatusOptions),
+      getLocalCliAvailabilityAsync(
+        "pi",
+        "Pi",
+        localPiCliAvailabilityCache,
+        cliStatusOptions,
+      ),
+      getLocalCliAvailabilityAsync(
+        "opencode",
+        "OpenCode",
+        localOpenCodeCliAvailabilityCache,
+        cliStatusOptions,
+      ),
+    ]);
     const settings = await getCodeAgentProviderSettings();
     const models: CodeAgentModelOption[] = [];
     const builderConfigured = Boolean(
       providerStatusById(settings, "builder")?.configured,
-    );
-    const claude = getLocalClaudeCliStatus(cliStatusOptions);
-    const pi = getLocalCliAvailability(
-      "pi",
-      "Pi",
-      localPiCliAvailabilityCache,
-      cliStatusOptions,
-    );
-    const opencode = getLocalCliAvailability(
-      "opencode",
-      "OpenCode",
-      localOpenCodeCliAvailabilityCache,
-      cliStatusOptions,
     );
     const anthropicConfigured = Boolean(
       providerStatusById(settings, "anthropic")?.configured,
@@ -12488,7 +12471,7 @@ async function getCodeAgentModelList(
   }
 }
 
-function getCodeAgentHostMetadata(): CodeAgentHostMetadata {
+async function getCodeAgentHostMetadata(): Promise<CodeAgentHostMetadata> {
   try {
     return {
       status: "ok",
@@ -12497,7 +12480,7 @@ function getCodeAgentHostMetadata(): CodeAgentHostMetadata {
       storeRoot: codeAgentStoreRoot(),
       runsDir: codeAgentRunsDir(),
       transcriptsDir: codeAgentEventsDir(),
-      llmProvider: getCodeAgentLlmProviderStatus(),
+      llmProvider: await getCodeAgentLlmProviderStatus(),
       computerControl: getDesktopComputerControlMetadata(),
       capabilities: {
         fileBackedRuns: true,
@@ -12525,7 +12508,7 @@ function getCodeAgentHostMetadata(): CodeAgentHostMetadata {
       storeRoot: codeAgentStoreRoot(),
       runsDir: codeAgentRunsDir(),
       transcriptsDir: codeAgentEventsDir(),
-      llmProvider: getCodeAgentLlmProviderStatus(),
+      llmProvider: await getCodeAgentLlmProviderStatus(),
       computerControl: getDesktopComputerControlMetadata(),
       capabilities: {
         fileBackedRuns: true,
