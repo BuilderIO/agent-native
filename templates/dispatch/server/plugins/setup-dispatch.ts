@@ -16,6 +16,7 @@ export default setupDispatch({
       "/_agent-native/identity/organization",
       "/_agent-native/org/apps",
       "/api/desktop-latest.json",
+      "/api/desktop-download",
     ],
   },
 });

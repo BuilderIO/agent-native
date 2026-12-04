@@ -144,3 +144,58 @@ export function resetDesktopReleaseCache(): void {
   inFlight = null;
   retryAfter = 0;
 }
+
+function isDirectDownloadHost(url: string): boolean {
+  if (!URL.canParse(url)) return false;
+  const parsed = new URL(url);
+  return (
+    parsed.protocol === "https:" &&
+    (parsed.hostname === "githubusercontent.com" ||
+      parsed.hostname.endsWith(".githubusercontent.com"))
+  );
+}
+
+export async function resolveDesktopAssetDownloadUrl(
+  assetName: string,
+  waitUntil?: (promise: Promise<unknown>) => void,
+): Promise<string> {
+  const release = await getDesktopRelease(waitUntil);
+  const asset = release.assets.find((item) => item.name === assetName);
+  if (!asset) {
+    throw new DesktopReleaseError(404, "Desktop installer asset not found");
+  }
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const res = await fetch(asset.url, {
+        method: "HEAD",
+        redirect: "manual",
+        headers: {
+          "user-agent": "agent-native-dispatch-download-page",
+        },
+        signal: AbortSignal.timeout(8_000),
+      });
+      if (res.status >= 500 && attempt === 0) {
+        continue;
+      }
+      const location = res.headers.get("location");
+      if (
+        res.status >= 300 &&
+        res.status < 400 &&
+        location &&
+        isDirectDownloadHost(location)
+      ) {
+        return location;
+      }
+      break;
+    } catch (error) {
+      if (attempt === 0) continue;
+      console.warn(
+        "[desktop-release] HEAD redirect lookup failed, falling back to asset URL:",
+        error,
+      );
+    }
+  }
+
+  return asset.url;
+}
