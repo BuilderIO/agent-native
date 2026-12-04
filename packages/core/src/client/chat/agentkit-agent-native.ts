@@ -1428,7 +1428,7 @@ function reconcileDurableMessages(
         : [];
     });
     if (finisherRunIds.length === 0 || pausedReplies.length !== 1) continue;
-    const pausedReply = pausedReplies[0]!;
+    const pausedReply = pausedReplies[0];
     continuedSnapshotIds.add(message.id);
     if (!textOf(message.parts).startsWith(textOf(pausedReply.parts))) {
       durableIdBeforeSnapshotId.set(message.id, pausedReply.id);
