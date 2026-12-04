@@ -87,6 +87,11 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ),
   [".github/workflows/ci.yml", "scripts/feedback-fix-proof.test.ts"],
   ["scripts/fix-proof.ts", "scripts/fix-proof.test.ts"],
+  ...[
+    ".agents/skills/factory-run/SKILL.md",
+    ".agents/skills/factory-run/references/fix-branch.md",
+    ".agents/skills/factory-run/references/refactor-branch.md",
+  ].map((path) => [path, "scripts/factory-branch-pr-route.test.ts"] as const),
   ["scripts/feedback-fix-proof.ts", "scripts/feedback-fix-proof.test.ts"],
   ["scripts/ci-run-script-tests.ts", "scripts/ci-run-script-tests.test.ts"],
   ["scripts/ci-wait.ts", "scripts/ci-wait.test.ts"],
