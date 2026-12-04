@@ -573,10 +573,12 @@ describe("dependencies", () => {
   });
 
   it("leaves Blocking out of a collection form, so a form can't store it", async () => {
-    const [stored] = await getDb()
-      .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
-      .from(schema.contentDatabases)
-      .where(eq(schema.contentDatabases.id, tasks.id));
+    const stored = (
+      await getDb()
+        .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
+        .from(schema.contentDatabases)
+        .where(eq(schema.contentDatabases.id, tasks.id))
+    ).at(0);
     if (!stored) throw new Error("Expected the collection");
     const config = JSON.parse(stored.viewConfigJson) as {
       views?: unknown[];
