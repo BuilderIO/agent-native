@@ -1,11 +1,11 @@
 import type { AgentThreadState } from "@agent-native/agentkit/client";
 import { describe, expect, it } from "vitest";
 
+import { firstTaggedAppId } from "../lib/chat-app-marks";
 import {
   appIdFromMentionIcon,
   appIdFromToolCall,
   appsUsedByReplyTo,
-  firstTaggedAppId,
   isListedAppAgent,
   rankAppMentionItems,
 } from "./app-mentions";

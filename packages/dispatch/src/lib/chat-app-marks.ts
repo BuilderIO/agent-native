@@ -21,6 +21,16 @@ export type ChatAppMarksState =
 
 export type RecordChatAppMarkResult = "recorded" | "already-set";
 
+const APP_MENTION_TOKEN = /@\[[^\]|]+\|app:([a-z0-9][a-z0-9-]{0,63})\]/;
+
+/**
+ * The first app tagged in a sent message's text, or null. A tagged app is
+ * sent as `@[Name|app:<id>]`.
+ */
+export function firstTaggedAppId(text: string): string | null {
+  return APP_MENTION_TOKEN.exec(text)?.[1] ?? null;
+}
+
 const LOADING: ChatAppMarksState = { status: "loading" };
 
 let state: ChatAppMarksState = LOADING;

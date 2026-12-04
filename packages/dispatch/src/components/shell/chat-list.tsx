@@ -6,6 +6,7 @@ import { Link } from "react-router";
 
 import { AppMark } from "../app-mark";
 import { ChatRowMenu, type ChatRowActions } from "./chat-row-menu";
+import { ChatTitle } from "./chat-title";
 import type { SidebarChat } from "./use-sidebar-chats";
 
 const MINUTE = 60_000;
@@ -193,7 +194,11 @@ function ChatRow({
         }}
       >
         {leading}
-        <span className="dispatch-side-row-title">{chat.title}</span>
+        <ChatTitle
+          className="dispatch-side-row-title"
+          title={chat.title}
+          naming={chat.naming}
+        />
         {trailing}
       </Link>
     </ChatRowMenu>

@@ -5,18 +5,24 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconLayoutSidebar, IconX } from "@tabler/icons-react";
+import { IconEdit, IconLayoutSidebar, IconX } from "@tabler/icons-react";
 
 import { AppMark } from "../app-mark";
 import type { ChatPaneApp } from "./chat-pane-context";
+import { ChatTitle } from "./chat-title";
 import { LabeledIconButton } from "./labeled-icon-button";
+import { useSidebarChat } from "./use-sidebar-chats";
 
 export interface ChatHeaderProps {
   /** The open chat, or null on a new chat. */
   threadId: string | null;
   /** An app is open beside the chat, so the chat can be closed. */
   paneOpen: boolean;
+  /** The app open beside the chat, which a new chat started here keeps. */
+  paneApp: ChatPaneApp | null;
   onCloseChat: () => void;
+  /** Starts a new chat in place, keeping `paneApp` open. */
+  onNewChat: () => void;
   /** The app to bring back once the pane is closed; null when the chat has none. */
   reopenApp: ChatPaneApp | null;
   onReopenApp: (app: ChatPaneApp) => void;
@@ -24,11 +30,13 @@ export interface ChatHeaderProps {
   onOpenSidebar: () => void;
 }
 
-/** The bar over the chat column: title, then Close chat or the reopen-app button. */
+/** The bar over the chat column: title, New chat, then Close chat or the reopen-app button. */
 export function ChatHeader({
   threadId,
   paneOpen,
+  paneApp,
   onCloseChat,
+  onNewChat,
   reopenApp,
   onReopenApp,
   onOpenSidebar,
@@ -38,8 +46,14 @@ export function ChatHeader({
     autoCreate: false,
     restoreActiveThread: false,
   });
+  const sidebarChat = useSidebarChat(threadId);
   const title = threadId
-    ? (threads.find((thread) => thread.id === threadId)?.title ?? "")
+    ? (sidebarChat?.title ??
+      threads.find((thread) => thread.id === threadId)?.title ??
+      "")
+    : t("mvpHome.newChat");
+  const newChatLabel = paneApp
+    ? t("mvpHome.newChatWithApp", { name: paneApp.name })
     : t("mvpHome.newChat");
   return (
     <header className="dispatch-chat-header" data-dispatch-chat-header>
@@ -49,7 +63,20 @@ export function ChatHeader({
         icon={<IconLayoutSidebar size={16} aria-hidden="true" />}
         onClick={onOpenSidebar}
       />
-      <span className="dispatch-chat-header__title">{title}</span>
+      <ChatTitle
+        className="dispatch-chat-header__title"
+        title={title}
+        naming={sidebarChat?.naming === true}
+      />
+      {threadId ? (
+        <LabeledIconButton
+          className="text-dispatch-icon-strong"
+          label={newChatLabel}
+          icon={<IconEdit size={16} aria-hidden="true" />}
+          onClick={onNewChat}
+          data-dispatch-chat-header-new-chat
+        />
+      ) : null}
       {paneOpen ? (
         <LabeledIconButton
           className="text-dispatch-icon-strong"

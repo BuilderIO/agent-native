@@ -37,6 +37,8 @@ const clientState = vi.hoisted(() => ({
   archiveThread: vi.fn().mockResolvedValue(true),
   isNewThread: () => false,
   mineThreads: null as Array<Record<string, unknown>> | null,
+  runningThreadIds: new Set<string>(),
+  titleGenerations: new Map<string, string | null>(),
   sharedThreads: [] as Array<Record<string, unknown>>,
   sharedHasMore: false,
   loadMore: vi.fn().mockResolvedValue(undefined),
@@ -81,6 +83,10 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
     path: string,
   ) => navigate(path),
   useAgentChatHomeHandoff: () => false,
+  useAgentChatRunningThreads: () => ({
+    runningThreadIds: clientState.runningThreadIds,
+  }),
+  useChatTitleGenerations: () => clientState.titleGenerations,
   useAgentChatHomeHandoffLinks: vi.fn(),
   useChatModels: () => ({
     availableModels: [],
@@ -438,6 +444,8 @@ describe("Dispatch NavContent", () => {
     clientState.archiveThread.mockReset().mockResolvedValue(true);
     clientState.sharedThreads = [];
     clientState.mineThreads = null;
+    clientState.runningThreadIds = new Set();
+    clientState.titleGenerations = new Map();
     clientState.sharedHasMore = false;
     clientState.loadMore.mockClear();
     clientState.listQueries.mockClear();
@@ -921,6 +929,70 @@ describe("Dispatch NavContent", () => {
       await route.answer();
       expect(appTabs("route-skips")).toEqual([]);
       expect(container.textContent).not.toContain("not opened");
+    });
+
+    it("starts a new chat from the header with the open app kept, and marks the chat with it", async () => {
+      const paths: string[] = [];
+      await renderChat(
+        "/chat/route-new-here",
+        <LocationProbe onChange={(path) => paths.push(path)} />,
+      );
+      const route = routeTo({
+        status: "ok",
+        app: "mail",
+        confidence: 1,
+        explicit: true,
+      });
+      await send("show my inbox");
+      await route.answer();
+      const newChat = () =>
+        container.querySelector<HTMLButtonElement>(
+          "[data-dispatch-chat-header-new-chat]",
+        );
+      expect(newChat()?.getAttribute("aria-label")).toBe(
+        "mvpHome.newChatWithApp",
+      );
+
+      await act(async () => newChat()?.click());
+      expect(paths.at(-1)).toBe("/chat");
+      expect(appTabs("new").map((tab) => tab.appId)).toEqual(["mail"]);
+      expect(
+        container.querySelector("[data-chat-first-app-pane]"),
+      ).not.toBeNull();
+      expect(newChat()).toBeNull();
+
+      routeTo({ status: "ok", app: "mail", confidence: 1, explicit: true });
+      await act(async () => {
+        reportAgentChatComposerSubmit({
+          text: "what's new",
+          threadId: "carried-thread",
+          queued: false,
+        });
+      });
+      expect(
+        (
+          clientState.appState["dispatch-chat-app-marks"] as {
+            marks: Record<string, string>;
+          }
+        ).marks["carried-thread"],
+      ).toBe("mail");
+    });
+
+    it("starts a plain new chat from the header when no app is open", async () => {
+      const paths: string[] = [];
+      await renderChat(
+        "/chat/route-new-plain",
+        <LocationProbe onChange={(path) => paths.push(path)} />,
+      );
+      const newChat = must(
+        container.querySelector<HTMLButtonElement>(
+          "[data-dispatch-chat-header-new-chat]",
+        ),
+      );
+      expect(newChat.getAttribute("aria-label")).toBe("mvpHome.newChat");
+      await act(async () => newChat.click());
+      expect(paths.at(-1)).toBe("/chat");
+      expect(appTabs("new")).toEqual([]);
     });
 
     it("leaves the pane closed when the route call rejects", async () => {
@@ -2640,6 +2712,52 @@ describe("Dispatch NavContent", () => {
     });
     expect(clientState.createThread).toHaveBeenCalledOnce();
     expect(clientState.switchThread).toHaveBeenCalledWith("new-thread");
+  });
+
+  it("reads New chat while the AI names a chat, then shows the title it gave (chat-first)", async () => {
+    clientState.threads = [
+      ...clientState.threads,
+      {
+        ownerEmail: "probe@example.com",
+        accessBasis: "owner",
+        visibility: "private",
+        id: "fresh-thread",
+        title: "Plan a short team offsite agenda",
+        preview: "Plan a short team offsite agenda",
+        messageCount: 1,
+        updatedAt: Date.now(),
+        createdAt: Date.now(),
+      },
+    ];
+    const rowTitle = (id: string) =>
+      chatRow(id)?.querySelector(".dispatch-side-row-title");
+
+    clientState.runningThreadIds = new Set(["fresh-thread"]);
+    clientState.titleGenerations = new Map([["fresh-thread", null]]);
+    await renderChatFirst({}, "/chat/fresh-thread");
+    expect(rowTitle("fresh-thread")?.textContent).toBe("mvpHome.newChat");
+    expect(
+      rowTitle("fresh-thread")?.hasAttribute("data-chat-title-naming"),
+    ).toBe(true);
+    expect(chatRow("fresh-thread")?.textContent).toContain("mvpShell.working");
+    expect(rowTitle("active-thread")?.textContent).toBe(
+      "Current Dispatch work",
+    );
+    expect(
+      rowTitle("active-thread")?.hasAttribute("data-chat-title-naming"),
+    ).toBe(false);
+
+    clientState.titleGenerations = new Map([
+      ["fresh-thread", "Offsite agenda"],
+    ]);
+    await renderChatFirst({}, "/chat/fresh-thread");
+    expect(rowTitle("fresh-thread")?.textContent).toBe("Offsite agenda");
+    expect(
+      rowTitle("fresh-thread")?.hasAttribute("data-chat-title-naming"),
+    ).toBe(false);
+    expect(
+      rowTitle("fresh-thread")?.hasAttribute("data-chat-title-named"),
+    ).toBe(true);
   });
 
   it("keeps the proven-owned active empty chat and hides inactive blanks (chat-first)", async () => {

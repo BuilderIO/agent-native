@@ -15,13 +15,12 @@ import {
 import { useCallback, useEffect, useMemo } from "react";
 
 import { buildAppGroups } from "../lib/app-groups";
-import { recordChatAppMark } from "../lib/chat-app-marks";
+import { firstTaggedAppId, recordChatAppMark } from "../lib/chat-app-marks";
 import type { WorkspaceAppSummary } from "../lib/workspace-apps";
 import { AppMark } from "./app-mark";
 import { useDispatchWorkspaceAppLauncher } from "./layout/Layout";
 
 const APP_MENTION_ICON_PREFIX = "app:";
-const APP_MENTION_TOKEN = /@\[[^\]|]+\|app:([a-z0-9][a-z0-9-]{0,63})\]/;
 const APP_TOOL_NAMES = new Set(["ask_app", "call_app_action", "open_app"]);
 const APP_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
 function isSubsequence(query: string, label: string): boolean {
@@ -86,11 +85,6 @@ export function appIdFromMentionIcon(icon: string | undefined): string | null {
   if (!icon?.startsWith(APP_MENTION_ICON_PREFIX)) return null;
   const id = icon.slice(APP_MENTION_ICON_PREFIX.length);
   return APP_ID_PATTERN.test(id) ? id : null;
-}
-
-/** The first app tagged in a sent message's text, or null. */
-export function firstTaggedAppId(text: string): string | null {
-  return APP_MENTION_TOKEN.exec(text)?.[1] ?? null;
 }
 
 /** The app a tool call works in, for the tools that take an `app` id. */

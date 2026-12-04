@@ -2,6 +2,7 @@ import {
   navigateWithAgentChatViewTransition,
   useAgentChatRunningThreads,
   useChatThreads,
+  useChatTitleGenerations,
 } from "@agent-native/core/client/agent-chat";
 import { appPath } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
@@ -10,7 +11,7 @@ import {
   useOwnershipChatHistory,
 } from "@agent-native/toolkit/app/chat/ownership-history";
 import type { ReactNode } from "react";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
@@ -21,6 +22,8 @@ export interface SidebarChat {
   pinned: boolean;
   unread: boolean;
   running: boolean;
+  /** The AI is naming it: reads "New chat" until the title arrives. */
+  naming: boolean;
   /** Last activity, ms since epoch; absent for a draft with no saved time. */
   updatedAt?: number;
   /** Someone else's chat: it can be opened and pinned, not renamed or removed. */
@@ -62,6 +65,36 @@ export interface UseSidebarChatsOptions {
 
 const RUN_POLL_MS = 5_000;
 
+const NO_CHATS: readonly SidebarChat[] = [];
+let publishedChats: readonly SidebarChat[] = NO_CHATS;
+const publishedListeners = new Set<() => void>();
+
+function publishChats(chats: readonly SidebarChat[]) {
+  if (chats === publishedChats) return;
+  publishedChats = chats;
+  for (const listener of publishedListeners) listener();
+}
+
+function subscribePublished(listener: () => void) {
+  publishedListeners.add(listener);
+  return () => {
+    publishedListeners.delete(listener);
+  };
+}
+
+/**
+ * The sidebar's row for a chat, for surfaces outside the sidebar (the chat
+ * header) that must show the same title and naming state as its row.
+ */
+export function useSidebarChat(threadId: string | null): SidebarChat | null {
+  const chats = useSyncExternalStore(
+    subscribePublished,
+    () => publishedChats,
+    () => NO_CHATS,
+  );
+  return threadId ? (chats.find((chat) => chat.id === threadId) ?? null) : null;
+}
+
 export function chatThreadPath(threadId: string | null): string {
   return threadId ? `/chat/${encodeURIComponent(threadId)}` : "/chat";
 }
@@ -93,6 +126,7 @@ export function useSidebarChats({
     autoCreate: false,
     includeExternal,
   });
+  const titleGenerations = useChatTitleGenerations();
   const { runningThreadIds } = useAgentChatRunningThreads({
     pollIntervalMs: RUN_POLL_MS,
   });
@@ -144,9 +178,11 @@ export function useSidebarChats({
     return sections.flatMap((section) =>
       section.items.map((item): SidebarChat => {
         const time = updatedAt(item.id);
+        const generation = titleGenerations.get(item.id);
         return {
           id: item.id,
           title:
+            generation ??
             item.titleText ??
             (typeof item.title === "string"
               ? item.title
@@ -155,13 +191,24 @@ export function useSidebarChats({
           pinned: item.pinned === true,
           unread: item.unread === true,
           running: runningThreadIds.has(item.id),
+          naming: generation === null,
           ...(time === undefined ? {} : { updatedAt: time }),
           readOnly: item.readOnly === true,
           hideActions: item.hideActions === true,
         };
       }),
     );
-  }, [findMine, navTarget, runningThreadIds, sections, sharedRows, t]);
+  }, [
+    findMine,
+    navTarget,
+    runningThreadIds,
+    sections,
+    sharedRows,
+    t,
+    titleGenerations,
+  ]);
+
+  useEffect(() => publishChats(chats), [chats]);
 
   const pager = sections.find(
     (section) => section.hasMore && section.onLoadMore,

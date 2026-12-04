@@ -107,7 +107,11 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import { useIsMobile } from "../../hooks/use-mobile";
-import { useChatAppMarks } from "../../lib/chat-app-marks";
+import {
+  firstTaggedAppId,
+  recordChatAppMark,
+  useChatAppMarks,
+} from "../../lib/chat-app-marks";
 import {
   chatFirstPaneSignature,
   planChatFirstAppRoute,
@@ -1375,6 +1379,21 @@ function DispatchLayout({
       }
       const threadId = detail.threadId;
       if (!threadId) return;
+      const draft = getChatFirstSurfaceTabsStore("new").getSnapshot();
+      const draftApp = draft.tabs.find(
+        (tab) =>
+          tab.id ===
+          visibleChatFirstSurfaceTabId(draft.tabs, draft.activeTabId),
+      );
+      if (
+        draftApp?.kind === "app" &&
+        draftApp.appId &&
+        !firstTaggedAppId(detail.text)
+      ) {
+        recordChatAppMark(threadId, draftApp.appId).catch((error: unknown) => {
+          console.error("[dispatch] could not record the chat's app", error);
+        });
+      }
       setSentNewChat((current) =>
         current?.locationKey === newChatLocationKey &&
         current.threadId === threadId &&
@@ -2217,6 +2236,7 @@ function DispatchLayout({
     pendingChatFirstPaneRestore,
   ]);
 
+  const carriedChatFirstPaneRef = useRef<DispatchChatFirstPane | null>(null);
   const draftPaneClearedRef = useRef(false);
   useEffect(() => {
     if (draftPaneClearedRef.current) return;
@@ -2240,6 +2260,12 @@ function DispatchLayout({
     setChatFirstSurfacePanelOpen(false);
     closeChatFirstSessionWatch();
     setChatColumnHidden(false);
+    const carried = carriedChatFirstPaneRef.current;
+    carriedChatFirstPaneRef.current = null;
+    if (carried && chatFirstSurfaceScope === "new") {
+      openChatFirstPane(carried, "side", false, true);
+      return;
+    }
     if (!chatGainedItsId) return;
     const draftTabs = getChatFirstSurfaceTabsStore("new");
     const draft = draftTabs.getSnapshot();
@@ -2889,6 +2915,24 @@ function DispatchLayout({
         : chatAppMarks.status === "ready"
           ? (chatAppMarks.marks.get(chatFirstSurfaceScope) ?? null)
           : null;
+  const startChatInPlace = () => {
+    carriedChatFirstPaneRef.current = chatPaneAppTab?.appId
+      ? {
+          appId: chatPaneAppTab.appId,
+          ...(chatPaneAppTab.path ? { path: chatPaneAppTab.path } : {}),
+          ...(chatPaneAppTab.view ? { view: chatPaneAppTab.view } : {}),
+        }
+      : null;
+    if (!carriedChatFirstPaneRef.current) {
+      closeChatFirstSessionWatch();
+      chatFirstSurfaceTabsStore.closeAll();
+      setChatFirstSurfacePanelOpen(false);
+    }
+    navigateWithAgentChatViewTransition(
+      navigate,
+      dispatchNavLinkTarget("/chat"),
+    );
+  };
   const closeChatPaneApp = () => {
     if (chatPaneAppTab?.appId) {
       setLastClosedPaneApp({
@@ -3128,7 +3172,9 @@ function DispatchLayout({
             <ChatHeader
               threadId={chatFirstHasActiveChat ? chatFirstSurfaceScope : null}
               paneOpen={chatPaneShown}
+              paneApp={chatPaneApp}
               onCloseChat={() => setChatColumnHidden(true)}
+              onNewChat={startChatInPlace}
               reopenApp={reopenAppId ? chatPaneAppFor(reopenAppId) : null}
               onReopenApp={(app) =>
                 openChatFirstPane({ appId: app.id }, "side", false, true)

@@ -16,6 +16,13 @@ vi.mock("@agent-native/core/client/agent-chat", () => ({
   useChatThreads: () => ({ threads: threadsState.threads }),
 }));
 
+const sidebarState = vi.hoisted(() => ({
+  chat: null as { title: string; naming: boolean } | null,
+}));
+vi.mock("./use-sidebar-chats", () => ({
+  useSidebarChat: () => sidebarState.chat,
+}));
+
 import { AppPaneHeader } from "./app-pane-header";
 import {
   APP_PANE_WIDTH_MIN,
@@ -41,6 +48,8 @@ describe("app pane chrome", () => {
     act(() => root.unmount());
     container.remove();
     vi.unstubAllGlobals();
+    vi.useRealTimers();
+    sidebarState.chat = null;
   });
 
   const button = (label: string) =>
@@ -95,7 +104,9 @@ describe("app pane chrome", () => {
         <ChatHeader
           threadId="thread-1"
           paneOpen={paneOpen}
+          paneApp={paneOpen ? calendar : null}
           onCloseChat={onCloseChat}
+          onNewChat={vi.fn()}
           reopenApp={calendar}
           onReopenApp={onReopenApp}
           onOpenSidebar={vi.fn()}
@@ -120,7 +131,9 @@ describe("app pane chrome", () => {
         <ChatHeader
           threadId={null}
           paneOpen={false}
+          paneApp={null}
           onCloseChat={vi.fn()}
+          onNewChat={vi.fn()}
           reopenApp={null}
           onReopenApp={vi.fn()}
           onOpenSidebar={vi.fn()}
@@ -128,6 +141,73 @@ describe("app pane chrome", () => {
       ),
     );
     expect(container.textContent).toContain("mvpHome.newChat");
+    expect(button("mvpHome.newChat")).toBeNull();
+  });
+
+  it("starts a new chat with the open app, or a plain one, just before Close chat", async () => {
+    const onNewChat = vi.fn();
+    const render = (paneApp: typeof calendar | null) =>
+      root.render(
+        <ChatHeader
+          threadId="thread-1"
+          paneOpen={paneApp !== null}
+          paneApp={paneApp}
+          onCloseChat={vi.fn()}
+          onNewChat={onNewChat}
+          reopenApp={calendar}
+          onReopenApp={vi.fn()}
+          onOpenSidebar={vi.fn()}
+        />,
+      );
+
+    await act(async () => render(calendar));
+    const withApp = button("mvpHome.newChatWithApp:Calendar");
+    expect(withApp?.nextElementSibling?.getAttribute("aria-label")).toBe(
+      "mvpHome.closeChat",
+    );
+    await act(async () => withApp?.click());
+    expect(onNewChat).toHaveBeenCalledOnce();
+
+    await act(async () => render(null));
+    expect(button("mvpHome.newChatWithApp:Calendar")).toBeNull();
+    const plain = button("mvpHome.newChat");
+    expect(plain?.nextElementSibling?.getAttribute("aria-label")).toBe(
+      "mvpHome.openApp:Calendar",
+    );
+    await act(async () => plain?.click());
+    expect(onNewChat).toHaveBeenCalledTimes(2);
+  });
+
+  it("reads New chat while the chat is being named, then fades its title in", async () => {
+    vi.useFakeTimers();
+    const render = () =>
+      root.render(
+        <ChatHeader
+          threadId="thread-1"
+          paneOpen={false}
+          paneApp={null}
+          onCloseChat={vi.fn()}
+          onNewChat={vi.fn()}
+          reopenApp={null}
+          onReopenApp={vi.fn()}
+          onOpenSidebar={vi.fn()}
+        />,
+      );
+    const title = () => container.querySelector(".dispatch-chat-header__title");
+
+    sidebarState.chat = { title: "Plan the offsite", naming: true };
+    await act(async () => render());
+    expect(title()?.textContent).toBe("mvpHome.newChat");
+    expect(title()?.hasAttribute("data-chat-title-naming")).toBe(true);
+
+    sidebarState.chat = { title: "Offsite agenda", naming: false };
+    await act(async () => render());
+    expect(title()?.textContent).toBe("Offsite agenda");
+    expect(title()?.hasAttribute("data-chat-title-naming")).toBe(false);
+    expect(title()?.hasAttribute("data-chat-title-named")).toBe(true);
+
+    await act(async () => vi.advanceTimersByTime(700));
+    expect(title()?.hasAttribute("data-chat-title-named")).toBe(false);
   });
 });
 
