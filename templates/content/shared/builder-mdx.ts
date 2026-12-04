@@ -417,6 +417,7 @@ function canonicalBuilderBodyHashValue(value: unknown): unknown {
     if (isReference && key === "value") continue;
     if (isBuilderElement && key === "id") continue;
     if (isSymbolContent && key === "rev") continue;
+    if (child === null) continue;
     const next = canonicalBuilderBodyHashValue(child);
     if (next !== undefined) canonical[key] = next;
   }

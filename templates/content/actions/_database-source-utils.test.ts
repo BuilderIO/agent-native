@@ -784,7 +784,7 @@ describe("database source helpers", () => {
         },
       }),
     ).toBe(
-      "blocks-hash-1:readable-native-images-authoritative-raw-baseline-v9",
+      "blocks-hash-1:readable-native-images-authoritative-raw-baseline-v10",
     );
   });
 
@@ -800,7 +800,7 @@ describe("database source helpers", () => {
         },
       }),
     ).toBe(
-      "1783976416742:readable-native-images-authoritative-raw-baseline-v9",
+      "1783976416742:readable-native-images-authoritative-raw-baseline-v10",
     );
   });
 
@@ -816,7 +816,7 @@ describe("database source helpers", () => {
     expect(
       builderBodyHydrationNeedsLiveBaseline({
         bodyHydrationVersion:
-          "old-hash:readable-native-images-authoritative-raw-baseline-v9",
+          "old-hash:readable-native-images-authoritative-raw-baseline-v10",
         storedBlocksHash: "old-hash",
         rebuiltBlocksHash: "rebuilt-hash",
       }),
@@ -824,7 +824,7 @@ describe("database source helpers", () => {
     expect(
       builderBodyHydrationNeedsLiveBaseline({
         bodyHydrationVersion:
-          "stable-hash:readable-native-images-authoritative-raw-baseline-v9",
+          "stable-hash:readable-native-images-authoritative-raw-baseline-v10",
         storedBlocksHash: "stable-hash",
         rebuiltBlocksHash: "stable-hash",
       }),
@@ -832,7 +832,7 @@ describe("database source helpers", () => {
     expect(
       builderBodyHydrationNeedsLiveBaseline({
         bodyHydrationVersion:
-          "stable-hash:readable-native-images-authoritative-raw-baseline-v9",
+          "stable-hash:readable-native-images-authoritative-raw-baseline-v10",
         storedBlocksHash: "stable-hash",
         rebuiltBlocksHash: null,
       }),
@@ -847,7 +847,7 @@ describe("database source helpers", () => {
     ).toBe(true);
     expect(
       builderBodyHydrationIsCodecMigration(
-        "15ed04whkyf:readable-native-images-authoritative-raw-baseline-v9",
+        "15ed04whkyf:readable-native-images-authoritative-raw-baseline-v10",
       ),
     ).toBe(false);
   });

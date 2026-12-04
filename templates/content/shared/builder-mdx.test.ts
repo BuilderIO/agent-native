@@ -346,6 +346,91 @@ describe("Builder MDX conversion", () => {
     expect(builderBlocksHash(changedNestedText)).not.toBe(baseline);
   });
 
+  it("hashes a body Builder's editor saved, with its null defaults, the same as the body Content wrote", () => {
+    const textBlock = (id: string, text: string) => ({
+      "@type": "@builder.io/sdk:Element",
+      "@version": 2,
+      id,
+      component: { name: "Text", options: { text } },
+      responsiveStyles: {
+        large: {
+          display: "flex",
+          flexDirection: "column",
+          position: "relative",
+        },
+      },
+    });
+    const cell = (id: string, text: string) => ({
+      content: [
+        {
+          "@type": "@builder.io/sdk:Element",
+          "@version": 2,
+          id,
+          component: { name: "Text", options: { text } },
+        },
+      ],
+    });
+    const written = [
+      textBlock(
+        "builder-mdx-2g9ut30zyfx",
+        "<p>First line of the paragraph.<br>Second line after Shift+Enter.</p>",
+      ),
+      {
+        "@type": "@builder.io/sdk:Element",
+        "@version": 2,
+        id: "builder-mdx-table-1mio8yh9ski",
+        component: {
+          name: "Material Table",
+          options: {
+            headColumns: [{ label: "Tool" }, { label: "Use" }],
+            bodyRows: [
+              {
+                columns: [
+                  cell("builder-mdx-cell-0yoryrcwwde", "<p>Content</p>"),
+                  cell(
+                    "builder-mdx-cell-1hnrn4ishlj",
+                    "<p>Writing<br>and editing</p>",
+                  ),
+                ],
+              },
+              {
+                columns: [
+                  cell("builder-mdx-cell-2exisuqd144", "<p>Builder</p>"),
+                  cell("builder-mdx-cell-2e9mq0d6qho", "<p>Publishing</p>"),
+                ],
+              },
+            ],
+            density: "comfortable",
+          },
+        },
+        responsiveStyles: { large: { marginTop: "20px" } },
+      },
+      textBlock("builder-mdx-1smm3al78un", "<p>The last paragraph.</p>"),
+    ];
+    const editorSaved = JSON.parse(
+      JSON.stringify(written, (key, value: unknown) =>
+        key === "component" && value && typeof value === "object"
+          ? { ...value, isRSC: null }
+          : value,
+      ),
+    ) as typeof written;
+    expect(JSON.stringify(editorSaved).match(/"isRSC":null/g)).toHaveLength(7);
+    const baseline = builderBlocksHash(written);
+
+    expect(builderBlocksHash(editorSaved)).toBe(baseline);
+
+    const editedInBuilder = structuredClone(editorSaved);
+    editedInBuilder[2]!.component.options.text =
+      "<p>The last paragraph, edited in Builder.</p>";
+    expect(builderBlocksHash(editedInBuilder)).not.toBe(baseline);
+
+    const clearedInBuilder = structuredClone(editorSaved) as unknown as Array<{
+      component: { options: { text: string | null } };
+    }>;
+    clearedInBuilder[2]!.component.options.text = null;
+    expect(builderBlocksHash(clearedInBuilder)).not.toBe(baseline);
+  });
+
   it("ignores regenerated Builder element ids and symbol revisions", () => {
     const blocks = [
       {
