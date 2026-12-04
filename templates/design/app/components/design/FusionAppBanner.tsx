@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 
+import { useAnStudioEnabled } from "../../lib/an-studio";
+
 const SYNC_POLL_INTERVAL_MS = 8000;
 
 export interface FusionAppBannerProps {
@@ -32,32 +34,37 @@ export function FusionAppBanner({
   const syncMutateRef = useRef(syncMutation.mutate);
   syncMutateRef.current = syncMutation.mutate;
   const syncInFlightRef = useRef(false);
-  const runSync = useCallback((): void => {
-    if (syncInFlightRef.current) return;
-    syncInFlightRef.current = true;
-    syncMutateRef.current(
-      { designId },
-      {
-        onSettled: () => {
-          syncInFlightRef.current = false;
+  const anStudioEnabled = useAnStudioEnabled();
+  const pollWake = !anStudioEnabled;
+  const runSync = useCallback(
+    (wake: boolean): void => {
+      if (syncInFlightRef.current) return;
+      syncInFlightRef.current = true;
+      syncMutateRef.current(
+        { designId, wake },
+        {
+          onSettled: () => {
+            syncInFlightRef.current = false;
+          },
         },
-      },
-    );
-  }, [designId]);
+      );
+    },
+    [designId],
+  );
   // A container saved as ready may have gone to sleep since: check it once
   // on open. One that is starting is then polled until it is up.
   useEffect(() => {
-    if (canSync) runSync();
+    if (canSync) runSync(true);
   }, [canSync, runSync]);
   useEffect(() => {
     if (!canSync || status !== "building") return;
-    runSync();
+    runSync(pollWake);
     const interval = window.setInterval(() => {
       if (document.hidden) return;
-      runSync();
+      runSync(pollWake);
     }, SYNC_POLL_INTERVAL_MS);
     return () => window.clearInterval(interval);
-  }, [canSync, runSync, status]);
+  }, [canSync, pollWake, runSync, status]);
 
   // A check that failed for this editor (e.g. no Builder access) isn't saved
   // to the app, so it shows only in this editor's banner.
@@ -105,7 +112,7 @@ export function FusionAppBanner({
             variant="outline"
             className="h-6 shrink-0 cursor-pointer gap-1 px-2 !text-[11px]"
             disabled={syncMutation.isPending}
-            onClick={runSync}
+            onClick={() => runSync(true)}
           >
             {syncMutation.isPending ? (
               <Spinner className="size-3" />
