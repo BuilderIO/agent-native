@@ -5614,18 +5614,40 @@ describe("createAgentNativeAgentKitTransport", () => {
 
   const approvedReply = "Created the shared skill at `skills/pop-songwriting`.";
   const approvalWaiting = "Waiting for your approval to run resources.";
+  const pausedReasoning = "Reading the workspace instructions.";
+  const continuationReasoning = "Writing the approved skill.";
   it.each([
     [
       "the waiting line and the reply",
       [
+        { type: "reasoning", text: pausedReasoning },
         { type: "text", text: approvalWaiting },
         { type: "text", text: approvedReply },
       ],
+      false,
+      [pausedReasoning],
     ],
-    ["only the reply", [{ type: "text", text: approvedReply }]],
+    [
+      "only the reply",
+      [
+        { type: "reasoning", text: continuationReasoning },
+        { type: "text", text: approvedReply },
+      ],
+      false,
+      [pausedReasoning, continuationReasoning],
+    ],
+    [
+      "only the reply, opened by the paused run",
+      [
+        { type: "reasoning", text: continuationReasoning },
+        { type: "text", text: approvedReply },
+      ],
+      true,
+      [pausedReasoning, continuationReasoning],
+    ],
   ])(
     "keeps an approval continuation's reply after a reload when the snapshot holds %s",
-    async (_shape, snapshotParts) => {
+    async (_shape, snapshotParts, pausedRunOpenedReply, reasoning) => {
       const threadId = "thread-approval-reload";
       const pausedRunId = "run-approval-paused";
       const continuationRunId = "run-approval-continuation";
@@ -5680,6 +5702,7 @@ describe("createAgentNativeAgentKitTransport", () => {
                       role: "assistant",
                       status: { type: "complete", reason: "stop" },
                       content: [
+                        { type: "reasoning", text: pausedReasoning },
                         {
                           type: "tool-call",
                           toolCallId: "call-read",
@@ -5727,6 +5750,23 @@ describe("createAgentNativeAgentKitTransport", () => {
                     },
                   ],
                   events: [
+                    ...(pausedRunOpenedReply
+                      ? [
+                          {
+                            id: `${pausedRunId}:1`,
+                            type: "message.created",
+                            sequence: 1,
+                            threadId,
+                            runId: pausedRunId,
+                            occurredAt: "2026-12-04T01:46:27.285Z",
+                            message: {
+                              id: assistantId,
+                              role: "assistant",
+                              parts: [],
+                            },
+                          },
+                        ]
+                      : []),
                     {
                       id: `${continuationRunId}:1`,
                       type: "message.completed",
@@ -5795,14 +5835,153 @@ describe("createAgentNativeAgentKitTransport", () => {
       });
 
       const snapshot = await transport.getThreadSnapshot?.({ threadId });
-      const assistantText = snapshot?.messages
+      const assistantParts = snapshot?.messages
         .filter((message) => message.role === "assistant")
-        .flatMap((message) => message.parts)
-        .flatMap((part) => (part.type === "text" ? [part.text] : []));
-      expect(assistantText).toEqual([approvalWaiting, approvedReply]);
+        .flatMap((message) => message.parts);
+      expect(
+        assistantParts?.flatMap((part) =>
+          part.type === "text" ? [part.text] : [],
+        ),
+      ).toEqual([approvalWaiting, approvedReply]);
+      expect(
+        assistantParts?.flatMap((part) =>
+          part.type === "reasoning" ? [part.text] : [],
+        ),
+      ).toEqual(reasoning);
       await transport.dispose();
     },
   );
+
+  it("uses the completed durable answer when a failed retry also opened the reply", async () => {
+    const threadId = "thread-failed-retry-answer";
+    const runId = "run-failed-retry-answer";
+    const retryRunId = "run-failed-retry";
+    const finalAnswer = "The final answer.";
+    const staleAnswer = "An earlier version of the answer.";
+    const transport = createAgentNativeAgentKitTransport({
+      fetch: vi.fn(async (input: string | URL | Request) => {
+        const url = String(input);
+        if (url.includes(`/runs/active?threadId=${threadId}`)) {
+          return json({ active: false, status: "completed", runId });
+        }
+        if (url.includes("/runs/latest?")) {
+          return json({ runId, turnId: "turn-1", status: "completed" });
+        }
+        if (url.endsWith(`/threads/${threadId}`)) {
+          const assistantEvent = (
+            id: string,
+            eventRunId: string,
+            type: string,
+            sequence: number,
+          ) => ({
+            id: `${eventRunId}:${sequence}`,
+            type,
+            sequence,
+            threadId,
+            runId: eventRunId,
+            occurredAt: "2026-10-12T00:00:00.000Z",
+            message: {
+              id,
+              role: "assistant",
+              status: "complete",
+              parts: [{ type: "text", text: staleAnswer }],
+            },
+          });
+          return json({
+            id: threadId,
+            threadData: JSON.stringify({
+              messages: [
+                {
+                  message: {
+                    id: "server-user",
+                    role: "user",
+                    content: [{ type: "text", text: "Answer the question" }],
+                    metadata: {
+                      custom: {
+                        agentKitMessageId: "snapshot-user",
+                        submittedRunId: runId,
+                        submittedTurnId: "turn-1",
+                      },
+                    },
+                  },
+                },
+                {
+                  message: {
+                    id: "server-assistant",
+                    role: "assistant",
+                    status: { type: "complete" },
+                    content: [{ type: "text", text: finalAnswer }],
+                    metadata: { runId, custom: { turnId: "turn-1" } },
+                  },
+                },
+              ],
+              agentKit: {
+                messages: [
+                  {
+                    id: "snapshot-user",
+                    role: "user",
+                    parts: [{ type: "text", text: "Answer the question" }],
+                  },
+                  {
+                    id: "snapshot-assistant",
+                    role: "assistant",
+                    status: "complete",
+                    parts: [{ type: "text", text: staleAnswer }],
+                    metadata: { runId },
+                  },
+                ],
+                events: [
+                  assistantEvent(
+                    "snapshot-assistant",
+                    runId,
+                    "message.created",
+                    1,
+                  ),
+                  assistantEvent(
+                    "snapshot-assistant",
+                    runId,
+                    "message.completed",
+                    2,
+                  ),
+                  assistantEvent(
+                    "snapshot-assistant",
+                    retryRunId,
+                    "message.created",
+                    1,
+                  ),
+                  assistantEvent(
+                    "message-retry",
+                    retryRunId,
+                    "message.created",
+                    2,
+                  ),
+                ],
+                runs: [
+                  { id: runId, threadId, status: "completed", lastSequence: 2 },
+                  {
+                    id: retryRunId,
+                    threadId,
+                    status: "failed",
+                    lastSequence: 2,
+                  },
+                ],
+              },
+            }),
+          });
+        }
+        return json({ error: "Not found" }, 404);
+      }) as typeof fetch,
+    });
+
+    const snapshot = await transport.getThreadSnapshot?.({ threadId });
+    expect(
+      snapshot?.messages
+        .filter((message) => message.role === "assistant")
+        .flatMap((message) => message.parts)
+        .flatMap((part) => (part.type === "text" ? [part.text] : [])),
+    ).toEqual([finalAnswer]);
+    await transport.dispose();
+  });
 
   const streamedDraft = "Here are the main answers so you can pick.";
   it.each([

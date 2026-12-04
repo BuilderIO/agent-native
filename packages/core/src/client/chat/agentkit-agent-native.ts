@@ -1407,7 +1407,33 @@ function reconcileDurableMessages(
     candidates.push(message);
     snapshotAssistantsByRun.set(runId, candidates);
   }
+  const continuedSnapshotIds = new Set<string>();
   const durableIdBeforeSnapshotId = new Map<string, string>();
+  for (const message of messages) {
+    if (message.role !== "assistant") continue;
+    const writerRunIds = [...assistantIdsByRun].flatMap(([runId, ids]) =>
+      ids.size === 1 && ids.has(message.id) ? [runId] : [],
+    );
+    const finisherRunIds = writerRunIds.filter((runId) =>
+      completedAssistantIdsByRun.get(runId)?.has(message.id),
+    );
+    const pausedReplies = writerRunIds.flatMap((runId) => {
+      const reply = durableByRun.get(runId);
+      return !finisherRunIds.includes(runId) &&
+        reply?.role === "assistant" &&
+        reply.status === "complete" &&
+        durableRunIds(reply).length === 1 &&
+        !representedDurableAssistantIds.has(reply.id)
+        ? [reply]
+        : [];
+    });
+    if (finisherRunIds.length === 0 || pausedReplies.length !== 1) continue;
+    const pausedReply = pausedReplies[0]!;
+    continuedSnapshotIds.add(message.id);
+    if (!textOf(message.parts).startsWith(textOf(pausedReply.parts))) {
+      durableIdBeforeSnapshotId.set(message.id, pausedReply.id);
+    }
+  }
   for (const [runId, candidates] of snapshotAssistantsByRun) {
     const durableReply = durableByRun.get(runId);
     const snapshotReply = candidates[0];
@@ -1438,16 +1464,10 @@ function reconcileDurableMessages(
       snapshotText.length > 0 &&
       durableText.length > 0 &&
       snapshotText !== durableText &&
-      !representedDurableAssistantIds.has(durableReply.id)
+      !representedDurableAssistantIds.has(durableReply.id) &&
+      !continuedSnapshotIds.has(snapshotReply.id)
     ) {
-      const claimingRuns = [...assistantIdsByRun.values()].filter((ids) =>
-        ids.has(snapshotReply.id),
-      ).length;
-      if (claimingRuns === 1) {
-        supersededSnapshotMessageIds.add(snapshotReply.id);
-      } else {
-        durableIdBeforeSnapshotId.set(snapshotReply.id, durableReply.id);
-      }
+      supersededSnapshotMessageIds.add(snapshotReply.id);
     }
   }
   const rootMessageIdsBySnapshotMessageId = new Map(
@@ -1663,6 +1683,7 @@ function reconcileDurableMessages(
       return withRefusedTurnMetadata(reconciled, stored);
     }
     if (message.role !== "assistant") return message;
+    if (durableIdBeforeSnapshotId.has(message.id)) return message;
     const representedRootId = rootMessageIdsBySnapshotMessageId.get(message.id);
     const representedRoot = representedRootId
       ? durableById.get(representedRootId)
