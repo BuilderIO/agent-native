@@ -330,6 +330,7 @@ import {
   AddProperty,
   PropertyManagementPopover,
   PropertyValuePopover,
+  PropertyValueTrigger,
   OPTION_COLORS,
   OPTION_COLOR_CLASSES,
   TYPE_ICONS,
@@ -382,6 +383,7 @@ import {
 } from "./ContentTable";
 import { databaseCanCreateItems, databaseCreateTarget } from "./create-target";
 import {
+  DatabaseCellCommentButtons,
   DatabaseCellComments,
   DatabaseCellCommentsContainerContext,
   databaseItemCommentAccess,
@@ -449,6 +451,7 @@ import {
   databaseItemHasViewerAccess,
   databaseItemIsSourceBacked,
 } from "./row-access";
+import { useTableRowEngagement } from "./row-engagement";
 import {
   DATABASE_ROW_NESTED_CONTROL_SELECTOR,
   databaseRowOpenTarget,
@@ -17204,6 +17207,8 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
 }) {
   const longPress = useContentTableLongPress(() => onToggleSelected(item.id));
   const inWidget = useIsMcpAppWidgetEmbed();
+  const t = useT();
+  const { engaged, rowProps } = useTableRowEngagement();
   const columnWrap = (id: string, kind: DatabaseTableColumnKind) =>
     databaseColumnWraps(
       { wrapCells, columnWrapOverrides },
@@ -17213,6 +17218,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
   return (
     <DatabaseTableGrid
       {...longPress}
+      {...rowProps}
       className={cn(
         "group grid border-t border-border/35 transition-colors [@media(any-hover:none)]:select-none [@media(any-hover:none)]:[-webkit-touch-callout:none] [&_input]:select-text",
         databaseTableRowDensityClass(rowDensity),
@@ -17298,6 +17304,10 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
           canEdit &&
           itemProperty.editable &&
           itemProperty.definition.type === "checkbox";
+        const besideEditButton =
+          canEdit &&
+          itemProperty.editable &&
+          propertyValueHasLinks(itemProperty);
 
         return (
           <div
@@ -17326,13 +17336,23 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
             ) : itemProperty.definition.type === "blocks" ? (
               value
             ) : canEdit && itemProperty.editable ? (
-              <PropertyValuePopover
-                property={itemProperty}
-                documentId={item.document.id}
-                databaseDocumentId={databaseDocumentId}
-              >
-                {value}
-              </PropertyValuePopover>
+              engaged ? (
+                <PropertyValuePopover
+                  property={itemProperty}
+                  documentId={item.document.id}
+                  databaseDocumentId={databaseDocumentId}
+                >
+                  {value}
+                </PropertyValuePopover>
+              ) : (
+                <PropertyValueTrigger
+                  property={itemProperty}
+                  documentId={item.document.id}
+                  t={t}
+                >
+                  {value}
+                </PropertyValueTrigger>
+              )
             ) : (
               value
             )}
@@ -17343,16 +17363,22 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
                 canEdit={canEdit}
               />
             ) : null}
-            <DatabaseCellComments
-              item={item}
-              property={itemProperty}
-              rowSelected={selected}
-              besideEditButton={
-                canEdit &&
-                itemProperty.editable &&
-                propertyValueHasLinks(itemProperty)
-              }
-            />
+            {engaged ? (
+              <DatabaseCellComments
+                item={item}
+                property={itemProperty}
+                rowSelected={selected}
+                besideEditButton={besideEditButton}
+              />
+            ) : (
+              <DatabaseCellCommentButtons
+                item={item}
+                property={itemProperty}
+                rowSelected={selected}
+                besideEditButton={besideEditButton}
+                t={t}
+              />
+            )}
             <ColumnFillCellBadge
               propertyId={property.definition.id}
               documentId={item.document.id}

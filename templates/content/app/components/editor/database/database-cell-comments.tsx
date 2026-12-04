@@ -95,6 +95,78 @@ function isEditableTarget(target: EventTarget | null) {
  * reading, replying, and starting a thread happen without leaving the table.
  * Without a provider, cells show no Comment controls.
  */
+const CELL_COMMENT_START_CLASS =
+  "pointer-events-none absolute end-full top-0 flex size-6 items-center justify-center rounded bg-background text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within/cell:pointer-events-auto group-focus-within/cell:opacity-100 group-hover/cell:pointer-events-auto group-hover/cell:opacity-100 [@media(any-hover:none)]:hidden";
+const CELL_COMMENT_START_SELECTED_CLASS =
+  "[@media(any-hover:none)]:pointer-events-auto [@media(any-hover:none)]:flex [@media(any-hover:none)]:opacity-100";
+
+export function DatabaseCellCommentButtons({
+  item,
+  property,
+  rowSelected,
+  besideEditButton,
+  t,
+}: {
+  item: ContentDatabaseItem;
+  property: DocumentProperty;
+  rowSelected: boolean;
+  besideEditButton: boolean;
+  t: ReturnType<typeof useT>;
+}) {
+  const openComments = useContext(DatabaseItemCommentsContext);
+  if (!openComments) return null;
+  const { canComment } = databaseItemCommentAccess(item);
+  const name = property.definition.name;
+  const summary = item.comments?.properties[property.definition.id];
+  if (!summary && !canComment) return null;
+  return (
+    <>
+      <span
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+      <span className="relative ms-auto flex min-h-6 shrink-0 items-center">
+        {canComment ? (
+          <button
+            type="button"
+            className={cn(
+              CELL_COMMENT_START_CLASS,
+              besideEditButton ? "me-6" : "me-0.5",
+              rowSelected && CELL_COMMENT_START_SELECTED_CLASS,
+            )}
+            aria-label={t("comments.commentOnProperty", { name })}
+            aria-haspopup="dialog"
+            aria-expanded={false}
+            data-state="closed"
+            data-database-cell-comment-start
+            data-database-light-control
+          >
+            <IconMessagePlus className="size-3.5" aria-hidden="true" />
+          </button>
+        ) : null}
+        {summary ? (
+          <button
+            type="button"
+            className={databaseCommentMarkerClassName}
+            aria-label={t("comments.openPropertyComments", {
+              count: summary.open,
+              name,
+            })}
+            aria-haspopup="dialog"
+            aria-expanded={false}
+            data-state="closed"
+            data-database-cell-comments={summary.open}
+            data-database-light-control
+          >
+            <IconMessage className="size-3.5" aria-hidden="true" />
+            {summary.open > 1 ? summary.open : null}
+          </button>
+        ) : null}
+      </span>
+    </>
+  );
+}
+
 export function DatabaseCellComments({
   item,
   property,
@@ -199,11 +271,10 @@ export function DatabaseCellComments({
                 ref={startRef}
                 type="button"
                 className={cn(
-                  "pointer-events-none absolute end-full top-0 flex size-6 items-center justify-center rounded bg-background text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within/cell:pointer-events-auto group-focus-within/cell:opacity-100 group-hover/cell:pointer-events-auto group-hover/cell:opacity-100 [@media(any-hover:none)]:hidden",
+                  CELL_COMMENT_START_CLASS,
                   besideEditButton ? "me-6" : "me-0.5",
                   card?.mode === "start" && "pointer-events-auto opacity-100",
-                  rowSelected &&
-                    "[@media(any-hover:none)]:pointer-events-auto [@media(any-hover:none)]:flex [@media(any-hover:none)]:opacity-100",
+                  rowSelected && CELL_COMMENT_START_SELECTED_CLASS,
                 )}
                 aria-label={startLabel}
                 aria-haspopup="dialog"

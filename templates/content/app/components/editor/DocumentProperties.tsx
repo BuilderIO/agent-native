@@ -2835,6 +2835,13 @@ function PropertyOptionSettingsRow({
   );
 }
 
+const PROPERTY_VALUE_LINKS_ROW_CLASS =
+  "group flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-1 rounded px-1 hover:bg-accent";
+const PROPERTY_VALUE_LINKS_EDIT_CLASS =
+  "shrink-0 rounded p-0.5 text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within:opacity-100 group-hover:opacity-100 aria-expanded:opacity-100";
+const PROPERTY_VALUE_TRIGGER_CLASS =
+  "flex min-h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
 export function PropertyValuePopover({
   property,
   documentId,
@@ -2871,7 +2878,7 @@ export function PropertyValuePopover({
         // button semantics.
         <PopoverAnchor asChild>
           <div
-            className="group flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-1 rounded px-1 hover:bg-accent"
+            className={PROPERTY_VALUE_LINKS_ROW_CLASS}
             onClick={(event) => {
               // Mouse convenience only: keyboard and assistive tech use the
               // trigger button, and the links keep their own behaviour.
@@ -2885,7 +2892,7 @@ export function PropertyValuePopover({
                 type="button"
                 aria-label={editLabel}
                 aria-describedby={describedBy}
-                className="shrink-0 rounded p-0.5 text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within:opacity-100 group-hover:opacity-100 aria-expanded:opacity-100"
+                className={PROPERTY_VALUE_LINKS_EDIT_CLASS}
               >
                 <IconEdit className="size-3.5" />
               </button>
@@ -2898,7 +2905,7 @@ export function PropertyValuePopover({
             type="button"
             aria-label={editLabel}
             aria-describedby={describedBy}
-            className="flex min-h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={PROPERTY_VALUE_TRIGGER_CLASS}
           >
             {children}
           </button>
@@ -2928,6 +2935,65 @@ export function PropertyValuePopover({
         />
       </PopoverContent>
     </Popover>
+  );
+}
+
+export function PropertyValueTrigger({
+  property,
+  documentId,
+  t,
+  children,
+}: {
+  property: DocumentProperty;
+  documentId: string;
+  t: ReturnType<typeof useT>;
+  children: React.ReactNode;
+}) {
+  const fillStatusId = useId();
+  const fillCell = useColumnFillCell(property.definition.id, documentId);
+  const fillStatus = fillCell
+    ? columnFillCellLabel(t, fillCell.cell.status)
+    : null;
+  const button = {
+    type: "button",
+    "aria-label": t("editor.properties.editProperty", {
+      name: property.definition.name,
+    }),
+    "aria-describedby": fillStatus ? fillStatusId : undefined,
+    "aria-haspopup": "dialog",
+    "aria-expanded": false,
+    "data-state": "closed",
+    "data-database-light-control": "",
+  } as const;
+
+  return (
+    <>
+      {propertyValueHasLinks(property) ? (
+        <div
+          className={PROPERTY_VALUE_LINKS_ROW_CLASS}
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a, button")) return;
+            event.currentTarget
+              .querySelector<HTMLElement>(":scope > button")
+              ?.click();
+          }}
+        >
+          <div className="min-w-0 flex-1">{children}</div>
+          <button {...button} className={PROPERTY_VALUE_LINKS_EDIT_CLASS}>
+            <IconEdit className="size-3.5" />
+          </button>
+        </div>
+      ) : (
+        <button {...button} className={PROPERTY_VALUE_TRIGGER_CLASS}>
+          {children}
+        </button>
+      )}
+      {fillStatus ? (
+        <span id={fillStatusId} className="sr-only">
+          {fillStatus}
+        </span>
+      ) : null}
+    </>
   );
 }
 
