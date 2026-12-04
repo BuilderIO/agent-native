@@ -13,6 +13,7 @@ import {
   formatQaEmailLinkFailure,
   LABS_QA_ORIGIN,
   labsQaEmailLink,
+  qaEmailLinkFailurePath,
 } from "./qa-email-link.ts";
 import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
 import {
@@ -113,6 +114,7 @@ if (!["legacy-password", "qa-email-link"].includes(authMethod)) {
   throw new Error("Unsupported QA verify authentication mode");
 }
 const emailLinkMode = authMethod === "qa-email-link";
+const qaEmailLinkSignInStep = "sign-in (QA email link)";
 const readOnlyMode = target.write === "none";
 if (readOnlyMode) assertReadOnlyQaTarget(target, emailLinkMode);
 const origin = `https://${host}`;
@@ -369,8 +371,9 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     stage = "verify the QA email-link landing";
     if (!response?.ok() || new URL(page.url()).origin !== origin)
       throw new Error("QA email-link landing refused");
-    stage = "complete sign-in from the email link";
+    stage = "submit the email-link confirmation";
     await page.locator('form button[type="submit"]').click();
+    stage = "wait for the signed-in redirect";
     await page.waitForURL(
       (url) =>
         url.origin === origin &&
@@ -380,8 +383,8 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     );
     stage = "verify the QA browser identity";
     await assertQaIdentity(page, email);
-  } catch (error) {
-    throw new Error(formatQaEmailLinkFailure(stage, error));
+  } catch {
+    throw new Error(formatQaEmailLinkFailure(stage));
   }
 }
 
@@ -677,7 +680,7 @@ async function main() {
     };
 
     await timed(
-      emailLinkMode ? "sign-in (QA email link)" : "sign-in (browser UI)",
+      emailLinkMode ? qaEmailLinkSignInStep : "sign-in (browser UI)",
       () => signIn(page),
     );
     identityVerified = true;
@@ -758,13 +761,17 @@ async function main() {
     }
   } catch (err) {
     const detail = err instanceof Error ? err.message : String(err);
+    const signInFailed = steps.some(
+      (step) => step.step === qaEmailLinkSignInStep && !step.ok,
+    );
     failure =
-      emailLinkMode &&
-      !identityVerified &&
-      !detail.startsWith("sign-in (QA email link):")
+      emailLinkMode && !identityVerified && !signInFailed
         ? "QA email-link browser setup could not finish"
         : detail;
     const page = activePage;
+    if (page && signInFailed) {
+      receipt.signInFailurePath = qaEmailLinkFailurePath(page.url());
+    }
     if (page && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {
         console.log(`failure screenshot not taken: ${String(shotErr)}`);

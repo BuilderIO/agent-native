@@ -5,6 +5,7 @@ import {
   LABS_QA_ORIGIN,
   labsQaEmailLink,
   formatQaEmailLinkFailure,
+  qaEmailLinkFailurePath,
 } from "./qa-email-link.ts";
 
 const landing = "/_agent-native/auth/email-link/landing";
@@ -58,23 +59,18 @@ await test("rejects details for a different mailbox or an older email", () => {
   }
 });
 
-await test("reports the failed email-link operation without exposing its error message", () => {
-  const timeout = new Error("request included private sign-in details");
-  timeout.name = "TimeoutError";
+await test("reports the failed operation without exposing private details", () => {
+  assert.equal(
+    formatQaEmailLinkFailure("submit the sign-in form"),
+    "QA email-link verification did not complete while trying to submit the sign-in form",
+  );
+});
 
+await test("includes only the pathname in sign-in failure context", () => {
   assert.equal(
-    formatQaEmailLinkFailure("submit the sign-in form", timeout),
-    "QA email-link verification timed out while trying to submit the sign-in form",
-  );
-  assert.equal(
-    formatQaEmailLinkFailure(
-      "wait for the sign-in form",
-      new Error("request included private sign-in details"),
+    qaEmailLinkFailurePath(
+      "https://labs.agent-native.com/meeting-notes-2/sign-in?token=private",
     ),
-    "QA email-link verification failed while trying to wait for the sign-in form",
-  );
-  assert.doesNotMatch(
-    formatQaEmailLinkFailure("submit the sign-in form", timeout),
-    /private sign-in details/,
+    "/meeting-notes-2/sign-in",
   );
 });

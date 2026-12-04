@@ -45,13 +45,10 @@ export function labsQaEmailLink(
   return link;
 }
 
-export function formatQaEmailLinkFailure(
-  stage: string,
-  error: unknown,
-): string {
-  const outcome =
-    error instanceof Error && error.name === "TimeoutError"
-      ? "timed out"
-      : "failed";
-  return `QA email-link verification ${outcome} while trying to ${stage}`;
+export function formatQaEmailLinkFailure(stage: string): string {
+  return `QA email-link verification did not complete while trying to ${stage}`;
+}
+
+export function qaEmailLinkFailurePath(pageUrl: string): string {
+  return new URL(pageUrl).pathname;
 }
