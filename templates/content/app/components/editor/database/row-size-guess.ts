@@ -1,47 +1,45 @@
 import { useEffect, type RefObject } from "react";
 
 export const ROW_SIZE_GUESS = "--database-row-size-guess";
-const RECENT_ROWS = 48;
-const MIN_CHANGE = 0.05;
+const TABLE = "[data-database-scroll-surface]";
 
-type Guess = { heights: number[]; next: number; frame: number | null };
-
-const guesses = new WeakMap<HTMLElement, Guess>();
+const pending = new WeakMap<HTMLElement, number[]>();
+const guessed = new WeakSet<HTMLElement>();
 let observer: ResizeObserver | undefined;
 let rowsCanSkip: boolean | undefined;
 
-function writeGuess(container: HTMLElement, guess: Guess) {
-  guess.frame = null;
-  const size = Math.round(
-    guess.heights.reduce((sum, height) => sum + height, 0) /
-      guess.heights.length,
-  );
-  const current = parseFloat(container.style.getPropertyValue(ROW_SIZE_GUESS));
-  if (Math.abs(size - current) < current * MIN_CHANGE) return;
-  container.style.setProperty(ROW_SIZE_GUESS, `${size}px`);
+function tableOf(cell: Element) {
+  const row = cell.parentElement;
+  return row?.closest<HTMLElement>(TABLE) ?? row?.parentElement ?? null;
 }
 
-function measure(entries: ResizeObserverEntry[]) {
+function writeGuess(table: HTMLElement, heights: number[]) {
+  pending.delete(table);
+  guessed.add(table);
+  const size = Math.round(
+    heights.reduce((sum, height) => sum + height, 0) / heights.length,
+  );
+  table.style.setProperty(ROW_SIZE_GUESS, `${size}px`);
+}
+
+function measure(entries: ResizeObserverEntry[], watching: ResizeObserver) {
   for (const entry of entries) {
-    const container = entry.target.parentElement?.parentElement;
     const height = entry.borderBoxSize.reduce(
       (sum, size) => sum + size.blockSize,
       0,
     );
-    if (!container || !height) continue;
-    let guess = guesses.get(container);
-    if (!guess) {
-      guess = { heights: [], next: 0, frame: null };
-      guesses.set(container, guess);
+    if (!height) continue;
+    watching.unobserve(entry.target);
+    const table = tableOf(entry.target);
+    if (!table || guessed.has(table)) continue;
+    let heights = pending.get(table);
+    if (!heights) {
+      const batch: number[] = [];
+      heights = batch;
+      pending.set(table, batch);
+      requestAnimationFrame(() => writeGuess(table, batch));
     }
-    guess.heights[guess.next] = height;
-    guess.next = (guess.next + 1) % RECENT_ROWS;
-    if (guess.frame === null) {
-      const pending = guess;
-      pending.frame = requestAnimationFrame(() =>
-        writeGuess(container, pending),
-      );
-    }
+    heights.push(height);
   }
 }
 
@@ -57,6 +55,8 @@ export function useRowSizeGuess(rowRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const cell = rowRef.current?.firstElementChild;
     if (!cell || !canSkipRows()) return;
+    const table = tableOf(cell);
+    if (table && guessed.has(table)) return;
     observer ??= new ResizeObserver(measure);
     const current = observer;
     current.observe(cell);
