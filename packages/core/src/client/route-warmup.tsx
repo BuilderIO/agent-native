@@ -261,50 +261,30 @@ function dataRouteUrlsForHref(href: string): string[] {
   });
   if (loaderRoutes.length === 0) return [];
 
-  const serverLoaderRoutes = loaderRoutes.filter((match) => {
-    const routeId = match.route.id;
-    const route = routeId ? routes[routeId] : undefined;
-    if (!route) return false;
-    return !route.hasClientLoader && !route.clientLoaderModule;
-  });
-  const clientLoaderRoutes = loaderRoutes.filter((match) => {
-    const routeId = match.route.id;
+  // A clientLoader decides at navigation time whether to call serverLoader,
+  // and most app clientLoaders never do, so their server data is not
+  // prefetched (React Router's PrefetchPageLinks skips them the same way).
+  // Each skipped request would otherwise occupy a serverless instance.
+  const isClientLoaderRoute = (routeId: string | undefined) => {
     const route = routeId ? routes[routeId] : undefined;
     return (
       route?.hasClientLoader === true || Boolean(route?.clientLoaderModule)
     );
-  });
-
-  const routeDataUrls: string[] = [];
-  const addRouteDataUrl = (routeIds?: string[]) => {
-    const routeDataUrl = new URL(dataUrl);
-    stripEmptyIndexParams(routeDataUrl);
-    if (routeIds?.length) {
-      routeDataUrl.searchParams.set("_routes", routeIds.join(","));
-    }
-    routeDataUrls.push(routeDataUrl.href);
   };
-
-  if (serverLoaderRoutes.length > 0) {
-    addRouteDataUrl(
-      clientLoaderRoutes.length > 0
-        ? serverLoaderRoutes
-            .map((match) => match.route.id)
-            .filter((routeId): routeId is string => Boolean(routeId))
-        : undefined,
+  const serverLoaderRouteIds = loaderRoutes
+    .map((match) => match.route.id)
+    .filter(
+      (routeId): routeId is string =>
+        Boolean(routeId) && !isClientLoaderRoute(routeId),
     );
-  }
+  if (serverLoaderRouteIds.length === 0) return [];
 
-  for (const match of clientLoaderRoutes) {
-    const routeId = match.route.id;
-    if (!routeId) continue;
-    const routeDataUrl = new URL(dataUrl);
-    stripEmptyIndexParams(routeDataUrl);
-    routeDataUrl.searchParams.set("_routes", routeId);
-    routeDataUrls.push(routeDataUrl.href);
+  const routeDataUrl = new URL(dataUrl);
+  stripEmptyIndexParams(routeDataUrl);
+  if (serverLoaderRouteIds.length < loaderRoutes.length) {
+    routeDataUrl.searchParams.set("_routes", serverLoaderRouteIds.join(","));
   }
-
-  return routeDataUrls;
+  return [routeDataUrl.href];
 }
 
 function stripEmptyIndexParams(url: URL): void {

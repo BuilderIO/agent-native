@@ -5161,6 +5161,16 @@ export function nitroServerCodeSplittingGroupsForPreset(targetPreset: string) {
           priority: 20,
         })),
         {
+          // Everything the entry imports statically goes in one file: a cold
+          // serverless instance pays for every file it opens before it can
+          // answer. Dynamic imports keep their own chunks. Ranked below
+          // drizzle-orm, which must stay whole.
+          name: () => "server-initial",
+          debugName: "server-initial",
+          tags: ["$initial" as const],
+          priority: 10,
+        },
+        {
           test: NITRO_AGENT_NATIVE_SERVER_CHUNK_RE,
           name: () => "agent-native-core",
           debugName: "agent-native-core",

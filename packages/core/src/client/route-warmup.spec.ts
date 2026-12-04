@@ -50,7 +50,7 @@ describe("route warmup runtime helpers", () => {
     );
   });
 
-  it("matches React Router's per-loader data URLs, including index routes", () => {
+  it("prefetches only server loaders, skipping clientLoader routes like React Router", () => {
     window.__reactRouterManifest = {
       routes: {
         root: {
@@ -85,20 +85,18 @@ describe("route warmup runtime helpers", () => {
         const url = new URL(href);
         return `${url.pathname}?${url.searchParams.toString()}`;
       }),
-    ).toEqual([
-      "/docs/_.data?tab=cloud&_routes=root",
-      "/docs/_.data?tab=cloud&_routes=routes%2Fdocs._index",
-    ]);
+    ).toEqual(["/docs/_.data?tab=cloud&_routes=root"]);
 
     expect(
       dataRouteUrlsForHref("/docs/getting-started?tab=cloud").map((href) => {
         const url = new URL(href);
         return `${url.pathname}?${url.searchParams.toString()}`;
       }),
-    ).toEqual([
-      "/docs/getting-started.data?tab=cloud&_routes=root",
-      "/docs/getting-started.data?tab=cloud&_routes=routes%2Fdocs.%24slug",
-    ]);
+    ).toEqual(["/docs/getting-started.data?tab=cloud&_routes=root"]);
+
+    window.__reactRouterManifest.routes.root!.hasLoader = false;
+    expect(dataRouteUrlsForHref("/docs/getting-started")).toEqual([]);
+    window.__reactRouterManifest.routes.root!.hasLoader = true;
 
     expect(
       new URL(dataRouteUrlsForHref("/docs/?index")[0]!).searchParams.has(
