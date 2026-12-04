@@ -1364,15 +1364,24 @@ describe("embed auth client", () => {
     ensureEmbedAuthFetchInterceptor();
 
     const response = window.fetch("https://example.com/api/emails");
+    const crossRealmRequest = {
+      url: "https://example.com/api/emails",
+      method: "POST",
+      headers: new Headers(),
+    } as Request;
+    const requestResponse = window.fetch(crossRealmRequest);
 
     expect(response).toBe(fetchResponse);
+    expect(requestResponse).toBe(fetchResponse);
     const failure = new TypeError("Failed to fetch");
     rejectFetch(failure);
     await expect(response).rejects.toBe(failure);
-    expect(originalFetch).toHaveBeenCalledTimes(1);
-    const [, init] = originalFetch.mock.calls[0]!;
-    const headers = new Headers(init?.headers);
-    expect(headers.has("Authorization")).toBe(false);
-    expect(headers.has(EMBED_TARGET_HEADER)).toBe(false);
+    await expect(requestResponse).rejects.toBe(failure);
+    expect(originalFetch).toHaveBeenCalledTimes(2);
+    for (const [, init] of originalFetch.mock.calls) {
+      const headers = new Headers(init?.headers);
+      expect(headers.has("Authorization")).toBe(false);
+      expect(headers.has(EMBED_TARGET_HEADER)).toBe(false);
+    }
   });
 });
