@@ -1094,6 +1094,7 @@ function orderMessagesByDurableSequence(
   durableMessages: AgentMessage[],
   durableIndexById: Map<string, number>,
   durableIdBySnapshotId: Map<string, string>,
+  durableIdBeforeSnapshotId: Map<string, string>,
 ): AgentMessage[] {
   const messageByDurableId = new Map(
     missingMessages.map((message) => [message.id, message]),
@@ -1142,8 +1143,19 @@ function orderMessagesByDurableSequence(
     const message = snapshotMessages[index]!;
     if (durableIndexBySnapshotId.has(message.id)) continue;
 
-    let insertionIndex: number | undefined;
-    for (let next = index + 1; next < snapshotMessages.length; next += 1) {
+    const precedingDurableId = durableIdBeforeSnapshotId.get(message.id);
+    const precedingDurableIndex = precedingDurableId
+      ? durableIndexById.get(precedingDurableId)
+      : undefined;
+    let insertionIndex =
+      precedingDurableIndex === undefined
+        ? undefined
+        : precedingDurableIndex + 1;
+    for (
+      let next = index + 1;
+      insertionIndex === undefined && next < snapshotMessages.length;
+      next += 1
+    ) {
       const durableIndex = durableIndexBySnapshotId.get(
         snapshotMessages[next]!.id,
       );
@@ -1395,6 +1407,7 @@ function reconcileDurableMessages(
     candidates.push(message);
     snapshotAssistantsByRun.set(runId, candidates);
   }
+  const durableIdBeforeSnapshotId = new Map<string, string>();
   for (const [runId, candidates] of snapshotAssistantsByRun) {
     const durableReply = durableByRun.get(runId);
     const snapshotReply = candidates[0];
@@ -1427,7 +1440,14 @@ function reconcileDurableMessages(
       snapshotText !== durableText &&
       !representedDurableAssistantIds.has(durableReply.id)
     ) {
-      supersededSnapshotMessageIds.add(snapshotReply.id);
+      const claimingRuns = [...assistantIdsByRun.values()].filter((ids) =>
+        ids.has(snapshotReply.id),
+      ).length;
+      if (claimingRuns === 1) {
+        supersededSnapshotMessageIds.add(snapshotReply.id);
+      } else {
+        durableIdBeforeSnapshotId.set(snapshotReply.id, durableReply.id);
+      }
     }
   }
   const rootMessageIdsBySnapshotMessageId = new Map(
@@ -1629,6 +1649,7 @@ function reconcileDurableMessages(
     durable,
     durableIndexById,
     durableIdBySnapshotId,
+    durableIdBeforeSnapshotId,
   );
   const reconciledMessages = projectedMessages.map((message) => {
     if (message.role === "user") {
