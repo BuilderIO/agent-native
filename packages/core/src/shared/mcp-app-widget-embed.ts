@@ -20,10 +20,7 @@ export interface WorkspaceAppMountPathOptions {
   workspaceAppPath?: unknown;
 }
 
-/**
- * Keep both paths here and in `MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE`
- * (`mcp-app-widget-embed-source.ts`), which the browser scripts embed: neither can close over module locals.
- */
+// This function must not close over module locals.
 export function resolveMcpAppEmbedBasePath(
   mode: "workspace-path" | "external-target",
   value: unknown,
