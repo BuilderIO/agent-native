@@ -3,15 +3,11 @@ import {
   shouldDisableInProcessSweeps,
   startIntervalJob,
 } from "@agent-native/core/server";
-import type {
-  IntervalJobHandle,
-  RecurringSweepContext,
-} from "@agent-native/core/server";
+import type { IntervalJobHandle } from "@agent-native/core/server";
 
 import {
-  drainContentRuleRuns,
   nextContentRuleRunDueAt,
-  purgeSettledContentRuleRuns,
+  sweepContentRuleRuns,
 } from "../lib/content-rules.js";
 
 const SWEEP_INTERVAL_MS = 60_000;
@@ -33,11 +29,6 @@ function unrefTimer(timer: unknown): void {
   }
 }
 
-async function runContentRuleSweep(context: RecurringSweepContext) {
-  await drainContentRuleRuns(context);
-  await purgeSettledContentRuleRuns();
-}
-
 interface NitroAppCloseHook {
   hooks?: { hook?: (name: "close", handler: () => void) => unknown };
 }
@@ -45,7 +36,7 @@ interface NitroAppCloseHook {
 export default function registerContentRuleRuns(nitroApp?: NitroAppCloseHook) {
   unregisterRecurringSweepHandler ??= registerRecurringSweepHandler(
     "content-rule-runs",
-    runContentRuleSweep,
+    sweepContentRuleRuns,
     { nextDueAt: nextContentRuleRunDueAt },
   );
 
@@ -54,7 +45,7 @@ export default function registerContentRuleRuns(nitroApp?: NitroAppCloseHook) {
       sweepStartTimer = undefined;
       inProcessSweep = startIntervalJob(
         (signal) =>
-          runContentRuleSweep({
+          sweepContentRuleRuns({
             deadlineAt: Date.now() + SWEEP_TIMEOUT_MS,
             signal,
           }),
