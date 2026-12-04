@@ -2,7 +2,10 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { T3CodeToolError } from "@agent-native/core/mcp-client";
+import {
+  T3CodeToolError,
+  T3CodeUnreachableError,
+} from "@agent-native/core/mcp-client";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
@@ -199,8 +202,25 @@ function fakeThread(threadId: string) {
   const items: Array<{ runId: string; type: string; text: string }> = [];
   const notices: Array<{ itemId: string; runId: string; type: string }> = [];
   const sends: Array<Record<string, unknown>> = [];
-  const state = { waiting: false, endBeforeSend: null as string | null };
+  const receipts = new Map<
+    string,
+    { result: Record<string, unknown> } | { rejected: string }
+  >();
+  const state = {
+    waiting: false,
+    endBeforeSend: null as string | null,
+    endAsSteerLands: null as string | null,
+    stopping: false,
+    loseReply: false,
+    hold: null as Promise<void> | null,
+  };
   const running = () => runs.find((run) => run.status === "running");
+  const newRun = (status: string) => {
+    ordinal += 1;
+    const run = { runId: `run-${ordinal}`, ordinal, status };
+    runs.push(run);
+    return run;
+  };
   const finish = (answer: string) => {
     const run = running();
     if (!run) throw new Error("No turn is running");
@@ -214,9 +234,7 @@ function fakeThread(threadId: string) {
     if (!run) throw new Error("No turn is running");
     run.status = "cancelled";
     run.completedAt = new Date().toISOString();
-    ordinal += 1;
-    const resumed = { runId: `run-${ordinal}`, ordinal, status: "running" };
-    runs.push(resumed);
+    const resumed = newRun("running");
     notices.push({
       itemId: continuationItem(run.runId),
       runId: resumed.runId,
@@ -228,34 +246,61 @@ function fakeThread(threadId: string) {
     sends,
     finish,
     restart,
-    send(args: Record<string, unknown>) {
+    async send(args: Record<string, unknown>) {
       sends.push(args);
+      const hold = state.hold;
+      state.hold = null;
+      if (hold) await hold;
+      const key = String(args.clientRequestId);
+      const receipt = receipts.get(key);
+      if (receipt && "rejected" in receipt)
+        throw new T3CodeToolError(
+          `Unable to send to thread ${threadId}: Command ${key} was previously rejected: ${receipt.rejected}`,
+        );
+      if (receipt) return receipt.result;
       if (state.endBeforeSend) {
         finish(state.endBeforeSend);
         state.endBeforeSend = null;
       }
       const current = running();
+      let result: Record<string, unknown>;
       if (args.mode === "steer") {
         if (!current)
           throw new T3CodeToolError(
             `Thread ${threadId} has no running turn that can be steered.`,
           );
-        return { threadId, runId: current.runId, delivery: "steered" };
+        if (state.stopping) {
+          receipts.set(key, {
+            rejected: `Failed to dispatch orchestration command message.dispatch (${key}).`,
+          });
+          throw new T3CodeToolError(
+            `Unable to send to thread ${threadId}: Target run ${current.runId} is stopping and cannot be steered.`,
+          );
+        }
+        if (state.endAsSteerLands) {
+          finish(state.endAsSteerLands);
+          state.endAsSteerLands = null;
+          const run = newRun("running");
+          result = { threadId, runId: run.runId, delivery: "started" };
+        } else {
+          result = { threadId, runId: current.runId, delivery: "steered" };
+        }
+      } else {
+        const busy =
+          Boolean(current) || runs.some((run) => run.status === "queued");
+        const run = newRun(busy ? "queued" : "running");
+        result = {
+          threadId,
+          runId: run.runId,
+          delivery: busy ? "queued" : "started",
+        };
       }
-      const busy =
-        Boolean(current) || runs.some((run) => run.status === "queued");
-      ordinal += 1;
-      const run = {
-        runId: `run-${ordinal}`,
-        ordinal,
-        status: busy ? "queued" : "running",
-      };
-      runs.push(run);
-      return {
-        threadId,
-        runId: run.runId,
-        delivery: busy ? "queued" : "started",
-      };
+      receipts.set(key, { result });
+      if (state.loseReply) {
+        state.loseReply = false;
+        throw new T3CodeUnreachableError();
+      }
+      return result;
     },
     read(args: Record<string, unknown>) {
       if (args.itemId)
@@ -555,7 +600,7 @@ it("steers the turn answering a discussion with a follow-up from that discussion
   expect(thread.sends.map((send) => [send.mode, send.clientRequestId])).toEqual(
     [
       ["queue", asked.id],
-      ["steer", `${added.id}:steer`],
+      ["steer", added.id],
     ],
   );
   const steered = String(thread.sends[1]?.message);
@@ -596,7 +641,7 @@ it("gives a follow-up its own turn when the turn it would steer ends first", asy
   expect(
     thread.sends.slice(1).map((send) => [send.mode, send.clientRequestId]),
   ).toEqual([
-    ["steer", `${added.id}:steer`],
+    ["steer", added.id],
     ["queue", added.id],
   ]);
   expect(String(thread.sends[2]?.message)).toContain(
@@ -632,8 +677,8 @@ it("gives a follow-up its own turn when its steer lands in the next discussion's
   expect(
     thread.sends.slice(2).map((send) => [send.mode, send.clientRequestId]),
   ).toEqual([
-    ["steer", `${added.id}:steer`],
-    ["queue", added.id],
+    ["steer", added.id],
+    ["queue", `${added.id}:queue`],
   ]);
   expect(added).toMatchObject({ status: "working", t3RunId: "run-4" });
 
@@ -646,6 +691,136 @@ it("gives a follow-up its own turn when its steer lands in the next discussion's
   ]);
   expect(await replyTo(other.id)).toEqual(["Sam owns the docs."]);
   expect(await replyTo(followUp.id)).toEqual(["Friday works too."]);
+});
+
+it("sends a follow-up once when T3 starts it as a new turn because the turn it steered just ended", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    picked,
+  );
+  thread.state.endAsSteerLands = "Thursday, because the docs aren't ready.";
+  await sync();
+
+  const [added] = await requestsFor(followUp.id);
+  expect(
+    thread.sends.slice(1).map((send) => [send.mode, send.clientRequestId]),
+  ).toEqual([["steer", added.id]]);
+  expect(added).toMatchObject({ status: "working", t3RunId: "run-3" });
+
+  thread.finish("Friday works too.");
+  await sync();
+  expect(await replyTo(first.id)).toEqual([
+    "Thursday, because the docs aren't ready.",
+  ]);
+  expect(await replyTo(followUp.id)).toEqual(["Friday works too."]);
+});
+
+it("gives a follow-up its own turn when T3 won't steer a turn that's stopping", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    picked,
+  );
+  thread.state.stopping = true;
+  await sync();
+
+  const [added] = await requestsFor(followUp.id);
+  expect(
+    thread.sends.slice(1).map((send) => [send.mode, send.clientRequestId]),
+  ).toEqual([
+    ["steer", added.id],
+    ["queue", `${added.id}:queue`],
+  ]);
+  expect(added).toMatchObject({ status: "working", t3RunId: "run-3" });
+
+  thread.finish("Thursday, because the docs aren't ready.");
+  await sync();
+  thread.finish("Friday works too.");
+  await sync();
+  expect(await replyTo(first.id)).toEqual([
+    "Thursday, because the docs aren't ready.",
+  ]);
+  expect(await replyTo(followUp.id)).toEqual(["Friday works too."]);
+});
+
+it("doesn't send a follow-up again when T3 took the steer but its answer never reached Content", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    picked,
+  );
+  thread.state.loseReply = true;
+  await sync();
+  expect((await requestsFor(followUp.id))[0].status).toBe("sending");
+
+  thread.finish("Thursday, and Friday works too.");
+  await sync();
+  await sync();
+
+  const [added] = await requestsFor(followUp.id);
+  expect(
+    thread.sends.slice(1).map((send) => [send.mode, send.clientRequestId]),
+  ).toEqual([
+    ["steer", added.id],
+    ["queue", added.id],
+  ]);
+  const [asked] = await requestsFor(first.id);
+  expect(added).toMatchObject({
+    status: "answered",
+    t3RunId: "run-2",
+    replyCommentId: asked.replyCommentId,
+  });
+  expect(await replyTo(first.id)).toEqual(["Thursday, and Friday works too."]);
+  expect(await replyTo(followUp.id)).toEqual([]);
+});
+
+it("leaves a newer start alone when an older start of the same tag fails late", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const human = await tag("@Claude Code why Thursday?", {
+    ...claudeCode,
+    thread: "t3-picked",
+  });
+  let drop!: () => void;
+  thread.state.hold = new Promise<void>((_resolve, reject) => {
+    drop = () => reject(new T3CodeUnreachableError());
+  });
+  const firstTab = sync();
+  await vi.waitFor(() => expect(thread.sends).toHaveLength(1));
+  const [request] = await requestsFor(human.id);
+  await dbModule
+    .getDb()
+    .update(dbModule.schema.t3AgentRequests)
+    .set({ updatedAt: new Date(Date.now() - 120_000).toISOString() })
+    .where(eq(dbModule.schema.t3AgentRequests.id, request.id));
+
+  await sync();
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "working",
+    t3RunId: "run-2",
+  });
+  drop();
+  await firstTab;
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "working",
+    t3RunId: "run-2",
+  });
 });
 
 it("moves a discussion's steered tags together when a restart resumes their turn, and posts one reply", async () => {
@@ -816,6 +991,38 @@ it("waits a few minutes for T3 to resume a turn its restart stopped, then says i
   expect((await requestsFor(human.id))[0]).toMatchObject({
     status: "failed",
     error: expect.stringContaining("stopped"),
+  });
+});
+
+it("keeps a tag working when T3 says it resumed the turn but the resumed turn isn't in the read yet", async () => {
+  const human = await startRunSeven("@Claude Code check the dates");
+
+  t3.reads.push(
+    {
+      thread: { title: "Launch planning", status: "running" },
+      recentRuns: [
+        {
+          runId: "run-7",
+          ordinal: 7,
+          status: "cancelled",
+          completedAt: new Date(Date.now() - 6 * 60_000).toISOString(),
+        },
+      ],
+    },
+    {
+      items: [
+        {
+          itemId: continuationItem("run-7"),
+          runId: "run-8",
+          type: "notification",
+        },
+      ],
+    },
+  );
+  await asAlice(() => syncRequests.run({ documentId }, ctx));
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "working",
+    t3RunId: "run-7",
   });
 });
 
