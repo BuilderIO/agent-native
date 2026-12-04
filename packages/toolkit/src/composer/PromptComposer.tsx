@@ -862,7 +862,7 @@ function PromptComposerInner({
   draftScope,
   preserveDraftOnSubmit = false,
   clearOnSubmitImmediately,
-  showModelSelector = true,
+  showModelSelector: showModelSelectorProp = true,
   enterSubmitMode = "default",
   modelSelectorOpen,
   modelTriggerNamesSelectionOnly = false,
@@ -945,6 +945,8 @@ function PromptComposerInner({
   const t = adapters.translate!;
   const modelsAdapter = adapters.models!;
   const BuilderSetupCard = modelsAdapter.BuilderSetupCard;
+  const hostChat = adapters.agentChat.useHostChat?.() ?? false;
+  const showModelSelector = showModelSelectorProp && !hostChat;
   const localRef = useRef<TiptapComposerHandle>(null);
   // Keep our own copy of the handle so autofocus and held submits work when
   // the caller passes a callback ref instead of a ref object.
@@ -1030,7 +1032,7 @@ function PromptComposerInner({
     : undefined;
   const readinessEngine = selectedEngine ?? models.selectedEngine;
   const engineStatusChecksEnabled =
-    requireAgentEngine && !isLocalRuntimeEngine(readinessEngine);
+    requireAgentEngine && !hostChat && !isLocalRuntimeEngine(readinessEngine);
   const agentEngineConfigured = modelsAdapter.useAgentEngineConfigured!(
     engineStatusChecksEnabled,
   );
