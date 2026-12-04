@@ -69,7 +69,7 @@ export default defineAction({
       .trim()
       .min(1)
       .max(64)
-      .optional()
+      .nullish()
       .describe("Return only the workspace app with this exact id."),
   }),
   http: { method: "GET" },

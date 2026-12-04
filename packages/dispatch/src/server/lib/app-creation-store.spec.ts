@@ -880,6 +880,12 @@ describe("listWorkspaceApps", () => {
             path: "/atlas",
             url: "https://agent-workspace.builder.io/atlas",
           },
+          {
+            id: "other",
+            name: "Other",
+            path: "/other",
+            url: "https://agent-workspace.builder.io/other",
+          },
         ]),
         { headers: { "content-type": "application/json" } },
       );
@@ -890,12 +896,12 @@ describe("listWorkspaceApps", () => {
 
     const apps = await runWithRequestContext(
       { userEmail: "dev@example.test" },
-      () => listWorkspaceApps({ includeAgentCards: false }),
+      () => listWorkspaceApps({ includeAgentCards: false, appId: "atlas" }),
     );
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://agent-workspace.builder.io/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "https://agent-workspace.builder.io/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=atlas",
     );
     expect(fetchMock.mock.calls[0]?.[1]).toEqual(
       expect.objectContaining({
@@ -2597,6 +2603,12 @@ describe("listWorkspaceApps", () => {
       { id: "analytics", name: "Analytics", path: "/analytics" },
       { id: "brain", name: "Brain", path: "/brain" },
     ]);
+    mocks.settings.set(
+      "dispatch-app-creation-settings:user:viewer@example.test",
+      {
+        pendingApps: [pendingApp("other-pending", { visibility: "org" })],
+      },
+    );
 
     const apps = await runWithRequestContext(
       { userEmail: "viewer@example.test" },
