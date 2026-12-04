@@ -479,9 +479,6 @@ export function AgentSidebar({
   const resolvedBrowserTabId =
     browserTabId ??
     (typeof window === "undefined" ? undefined : getBrowserTabId());
-  // Embedded in a host chat (desktop pane, Claude/Codex MCP App), the app has
-  // no chat of its own: no panel, toggle, or shortcut, and every prompt goes to
-  // the host through sendToAgentChat.
   const hostChat = useHostChat();
   useRegisterAgentChatSurface(enabled && !hostChat);
   const desktopHostedHarnessConfigured =

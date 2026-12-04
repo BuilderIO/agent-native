@@ -1410,7 +1410,7 @@ function submitsMessage(opts: AgentChatMessage): boolean {
   return opts.submit !== false && !!opts.message.trim();
 }
 
-/** A submitted prompt that leaves this page for Builder or a host chat. */
+/** A submitted prompt that leaves this page for Builder or an MCP host. */
 function trackRoutedSend(
   opts: AgentChatMessage,
   routedTo: "builder" | "mcp_host" | "desktop_host",
@@ -1463,8 +1463,6 @@ function sendToAgentChatInternal(
   forceMcpAppWrapperRelay = false,
 ): string {
   const tabId = opts.tabId ?? generateTabId();
-  // An app embedded in a host chat has no chat of its own; every prompt goes
-  // to the host, and a host that does not take it shows an error.
   if (getHostChat()) {
     void submitToHostChatFromAgentChat(opts, tabId, opts.submitMessageId);
     return tabId;

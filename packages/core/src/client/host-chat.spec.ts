@@ -57,7 +57,7 @@ describe("host chat", () => {
     });
     await vi.advanceTimersByTimeAsync(0);
     const submit = posted.find(
-      (data) => data?.type === "agentNative.submitChat",
+      (data) => data.type === "agentNative.submitChat",
     );
     expect(submit?.data).toMatchObject({
       message: "Summarize this note",
@@ -75,7 +75,7 @@ describe("host chat", () => {
     markDesktop();
     sendToAgentChat({ message: "Write a follow-up", submit: true });
     await vi.advanceTimersByTimeAsync(0);
-    const id = posted.find((data) => data?.type === "agentNative.submitChat")
+    const id = posted.find((data) => data.type === "agentNative.submitChat")
       ?.data?.submitMessageId;
     window.dispatchEvent(
       new CustomEvent("agentNative.chatSubmitResult", {

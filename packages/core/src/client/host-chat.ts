@@ -29,8 +29,6 @@ export const HOST_CHAT_ERROR_EVENT = "agentNative.hostChatError";
 const HOST_CHAT_STORAGE_KEY = "agent-native:host-chat";
 const DESKTOP_SUBMIT_MESSAGE_TYPE = "agentNative.submitChat";
 const DESKTOP_SUBMIT_RESULT_EVENT = "agentNative.chatSubmitResult";
-// The desktop bridge answers within a frame of its console wake-up; a missing
-// answer means no bridge is listening.
 const DESKTOP_SUBMIT_TIMEOUT_MS = 5000;
 
 export type HostChatFailureReason =
@@ -49,16 +47,16 @@ export interface HostChatError {
 
 export interface HostChatSubmission {
   message: string;
-  context?: string;
-  contextLabel?: string;
-  submit?: boolean;
-  images?: string[];
-  attachments?: AgentChatAttachment[];
-  mode?: "act" | "plan";
-  background?: boolean;
-  openSidebar?: boolean;
-  submitMessageId?: string;
-  tabId?: string;
+  context?: string | undefined;
+  contextLabel?: string | undefined;
+  submit?: boolean | undefined;
+  images?: string[] | undefined;
+  attachments?: AgentChatAttachment[] | undefined;
+  mode?: "act" | "plan" | undefined;
+  background?: boolean | undefined;
+  openSidebar?: boolean | undefined;
+  submitMessageId?: string | undefined;
+  tabId?: string | undefined;
 }
 
 export interface HostChatSubmitResult {
@@ -72,6 +70,7 @@ const desktopListeners = new Set<() => void>();
 function isTopLevelWindow(): boolean {
   try {
     return window.top === window;
+    // coercion-ok: reading a cross-origin top throws, which means this is a frame.
   } catch {
     return false;
   }
@@ -80,30 +79,27 @@ function isTopLevelWindow(): boolean {
 function latchDesktop(): void {
   if (desktopLatched) return;
   desktopLatched = true;
-  document.documentElement?.setAttribute(HOST_CHAT_ATTRIBUTE, "desktop");
+  document.documentElement.setAttribute(HOST_CHAT_ATTRIBUTE, "desktop");
   try {
     window.sessionStorage.setItem(HOST_CHAT_STORAGE_KEY, "desktop");
-  } catch {
-    // The attribute still holds for this document; a reload waits for the bridge again.
-  }
+    // coercion-ok: without storage the attribute still holds; a reload waits for the bridge.
+  } catch {}
   for (const listener of desktopListeners) listener();
 }
 
-// The desktop pane is a top-level webview. Its bridge marks the document after
-// it loads, so the session copy is what lets a reload render without a chat
-// from its first paint.
 function isDesktopHostChat(): boolean {
   if (desktopLatched) return true;
   if (typeof window === "undefined" || !isTopLevelWindow()) return false;
   let stored = false;
   try {
     stored = window.sessionStorage.getItem(HOST_CHAT_STORAGE_KEY) === "desktop";
+    // coercion-ok: unreadable storage falls back to the bridge's attribute.
   } catch {
     stored = false;
   }
   if (
     stored ||
-    document.documentElement?.getAttribute(HOST_CHAT_ATTRIBUTE) === "desktop"
+    document.documentElement.getAttribute(HOST_CHAT_ATTRIBUTE) === "desktop"
   ) {
     latchDesktop();
   }
@@ -177,9 +173,7 @@ function submitToDesktop(
     const onResult = (event: Event) => {
       const detail = (
         event as CustomEvent<
-          HostChatSubmitResult & {
-            submitMessageId?: string;
-          }
+          (HostChatSubmitResult & { submitMessageId?: string }) | undefined
         >
       ).detail;
       if (detail?.submitMessageId !== submitMessageId) return;
@@ -261,14 +255,12 @@ function mcpAppContent(
 async function submitToMcpApp(
   submission: HostChatSubmission,
 ): Promise<HostChatSubmitResult> {
-  // MCP Apps has `ui/message`, which the host answers with a turn, and no way
-  // to stage a draft in its composer.
   if (submission.submit === false) return fail("draft-unsupported");
   const content = mcpAppContent(submission);
   if (!content) return fail("attachments-unsupported");
   const sent = sendMcpAppHostMessage({
     message: submission.message,
-    context: submission.context,
+    ...(submission.context ? { context: submission.context } : {}),
     content,
     ...(submission.mode
       ? { mode: submission.mode, requestMode: submission.mode }
@@ -294,7 +286,6 @@ export async function submitToHostChat(
 ): Promise<HostChatSubmitResult> {
   const host = getHostChat();
   if (!host) return fail("host-unavailable");
-  // Opening the chat with nothing in it is a no-op: the host chat is already there.
   if (!submission.message.trim()) return { delivered: false, reason: "empty" };
   if (host === "mcp-app") return submitToMcpApp(submission);
   const hasAttachments = Boolean(

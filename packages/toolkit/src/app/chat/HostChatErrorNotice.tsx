@@ -7,13 +7,14 @@ import { IconAlertTriangle, IconX } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
 function messageKey(error: HostChatError) {
-  if (error.reason === "draft-unsupported") return "agentPanel.hostChatDraft";
+  if (error.reason === "draft-unsupported")
+    return "agentChat.agentPanel.hostChatDraft";
   if (error.reason === "attachments-unsupported") {
     return error.partial
-      ? "agentPanel.hostChatTextOnly"
-      : "agentPanel.hostChatAttachments";
+      ? "agentChat.agentPanel.hostChatTextOnly"
+      : "agentChat.agentPanel.hostChatAttachments";
   }
-  return "agentPanel.hostChatFailed";
+  return "agentChat.agentPanel.hostChatFailed";
 }
 
 /** The visible end of a prompt the surrounding host chat did not take. */
@@ -23,8 +24,7 @@ export function HostChatErrorNotice() {
 
   useEffect(() => {
     const onError = (event: Event) => {
-      const detail = (event as CustomEvent<HostChatError>).detail;
-      if (detail) setError(detail);
+      setError((event as CustomEvent<HostChatError>).detail);
     };
     window.addEventListener(HOST_CHAT_ERROR_EVENT, onError);
     return () => window.removeEventListener(HOST_CHAT_ERROR_EVENT, onError);
@@ -45,7 +45,7 @@ export function HostChatErrorNotice() {
       <p className="min-w-0 flex-1">{t(messageKey(error))}</p>
       <button
         type="button"
-        aria-label={t("common.dismiss")}
+        aria-label={t("agentChat.common.dismiss")}
         onClick={() => setError(null)}
         className="inline-flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
