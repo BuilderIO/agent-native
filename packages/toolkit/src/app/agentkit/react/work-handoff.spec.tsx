@@ -341,9 +341,10 @@ describe("a reply that narrates between steps", () => {
     await render(observableController(snapshotOf(saved, 0)).controller);
     await flush();
 
-    expect(rows()).toHaveLength(1);
-    expect(rows()[0]!.dataset.running).toBe("true");
-    expect(rows()[0]!.textContent).not.toContain("Weighing the two bikes.");
+    const workRows = rows();
+    expect(workRows).toHaveLength(1);
+    expect(workRows[0]?.dataset.running).toBe("true");
+    expect(workRows[0]?.textContent).not.toContain("Weighing the two bikes.");
   });
 
   it("keeps a live thinking-only reply's reasoning out of the row until it finishes", async () => {
@@ -360,7 +361,7 @@ describe("a reply that narrates between steps", () => {
     await flush();
 
     expect(rows()).toHaveLength(1);
-    expect(rows()[0]!.dataset.running).toBe("true");
+    expect(rows()[0]?.dataset.running).toBe("true");
     expect(container.textContent).not.toContain("Weighing the two bikes.");
 
     const done = reduce(
@@ -384,7 +385,7 @@ describe("a reply that narrates between steps", () => {
     await act(async () => observable.update(snapshotOf(done, 1)));
     await flush();
 
-    expect(rows()[0]!.textContent).toContain("Weighing the two bikes.");
+    expect(rows()[0]?.textContent).toContain("Weighing the two bikes.");
   });
 
   it("shows a live row for a step whose only output is a result card", async () => {

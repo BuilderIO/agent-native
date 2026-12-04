@@ -273,14 +273,12 @@ describe("AgentKit disclosures", () => {
         ".agentkit-activities-row > .agentkit-disclosure-summary",
       ),
     );
-    const timeline = container.querySelector<HTMLElement>(
-      ".agentkit-work-steps",
-    )!;
+    const timeline = container.querySelector(".agentkit-work-steps");
     for (const index of [0, 1, 2]) {
-      expect(timeline.textContent).toContain(`Read file ${index}`);
+      expect(timeline?.textContent).toContain(`Read file ${index}`);
     }
     for (const thought of ["note alpha", "note beta", "note gamma"]) {
-      expect(timeline.textContent).not.toContain(thought);
+      expect(timeline?.textContent).not.toContain(thought);
     }
     const finalAnswer = container.querySelector(
       '[data-message-id="assistant-1"] .agentkit-message-content',
@@ -309,25 +307,21 @@ describe("AgentKit disclosures", () => {
         ".agentkit-activities-row > .agentkit-disclosure-summary",
       ),
     );
-    const groups = container.querySelector<HTMLElement>(
-      ".agentkit-work-groups",
-    )!;
-    // The failed final action stays in view past the four-group preview.
-    expect(groups.textContent).toContain("Read file 0");
-    expect(groups.textContent).not.toContain("Read file 4");
-    expect(groups.textContent).toContain("Read file 8");
-    const more = groups.querySelector<HTMLButtonElement>(
+    const groups = container.querySelector(".agentkit-work-groups");
+    expect(groups?.textContent).toContain("Read file 0");
+    expect(groups?.textContent).not.toContain("Read file 4");
+    expect(groups?.textContent).toContain("Read file 8");
+    const more = groups?.querySelector<HTMLButtonElement>(
       "button.agentkit-work-more",
     );
     expect(more?.textContent).toBe("Mostrar 4 más");
 
     more?.focus();
     await click(more);
-    expect(groups.querySelector("button.agentkit-work-more")).toBeNull();
-    expect(groups.children).toHaveLength(9);
-    expect(groups.textContent).toContain("Read file 4");
-    expect(groups.children[8]?.textContent).toContain("Read file 8");
-    // Focus lands on the first group the click revealed.
+    expect(groups?.querySelector("button.agentkit-work-more")).toBeNull();
+    expect(groups?.children).toHaveLength(9);
+    expect(groups?.textContent).toContain("Read file 4");
+    expect(groups?.children[8]?.textContent).toContain("Read file 8");
     expect(document.activeElement?.textContent).toContain("Read file 4");
   });
 
@@ -578,7 +572,6 @@ describe("AgentKit disclosures", () => {
       const steps = disclosures[0]?.querySelectorAll(
         ".agentkit-work-steps > li",
       );
-      // The call's summary stays; the reasoning around it does not.
       expect(steps).toHaveLength(1);
       expect(steps?.[0]?.textContent).toContain("Searched 1 query");
       expect(disclosures[0]?.textContent).not.toContain("note alpha");
@@ -622,15 +615,15 @@ describe("AgentKit disclosures", () => {
       expect(steps.every((step) => step.dataset.open === "false")).toBe(true);
       expect(disclosure.textContent).not.toContain("**");
 
-      const toggle = steps[0]!.querySelector<HTMLButtonElement>(
+      const firstStep = steps.at(0);
+      const toggle = firstStep?.querySelector<HTMLButtonElement>(
         "button.agentkit-work-step-title",
-      )!;
-      expect(toggle.getAttribute("aria-expanded")).toBe("false");
-      await act(async () => toggle.click());
-      expect(steps[0]!.dataset.open).toBe("true");
-      expect(toggle.getAttribute("aria-expanded")).toBe("true");
-      // Inline bold in the body renders as markdown, not literal asterisks.
-      expect(steps[0]!.querySelector("strong")?.textContent).toBe("key");
+      );
+      expect(toggle?.getAttribute("aria-expanded")).toBe("false");
+      await act(async () => toggle?.click());
+      expect(firstStep?.dataset.open).toBe("true");
+      expect(toggle?.getAttribute("aria-expanded")).toBe("true");
+      expect(firstStep?.querySelector("strong")?.textContent).toBe("key");
     });
 
     it("keeps one Worked disclosure for a reply that only reasoned", async () => {
@@ -921,7 +914,7 @@ describe("work before a message sent into the running turn", () => {
       ).toBeNull();
       expect(rows).toHaveLength(2);
       expect(rows[0]!.closest(".agentkit-message-actions")).toBeNull();
-      expect(rows[0]!.textContent).not.toContain("Greeting each name.");
+      expect(rows[0]?.textContent).not.toContain("Greeting each name.");
       expect(
         rows[1]!.closest(
           `[data-message-id="${reply.id}"] .agentkit-message-actions`,

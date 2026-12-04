@@ -2965,9 +2965,6 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
   const runFinished = run
     ? ["completed", "failed", "cancelled"].includes(run.status)
     : hasTerminalRunEvent;
-  // A run that took action lists its calls, not the reasoning around them, and
-  // a live run shows none, since its first call would take it away again.
-  // Reasoning shows only on a finished run that only thought.
   const showsReasoning = runFinished && usefulActivities.size === 0;
   const foldedReasoning =
     foldedReasoningMessageId && showsReasoning
@@ -3890,7 +3887,6 @@ function AgentWorkStepList({
   const [expanded, setExpanded] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
   const plain = steps.length === 1 && steps.every((step) => !step.title);
-  // Past the preview, the running step stays in view after the Show more row.
   const kept = (index: number) => running && index === steps.length - 1;
   const requestFocus = useRevealFocus(
     listRef,

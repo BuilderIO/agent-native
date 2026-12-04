@@ -2113,7 +2113,6 @@ describe("AgentChat lifecycle", () => {
       tree.container.querySelectorAll(".agentkit-activities"),
     ).toHaveLength(1);
     expect(tree.container.querySelectorAll("article")).toHaveLength(0);
-    // The run called a tool, so its model reasoning stays out of the work.
     expect(work.querySelectorAll("[data-thought]")).toHaveLength(0);
     expect(tree.container.textContent).not.toContain("First thought");
     expect(tree.container.textContent).not.toContain("Second thought");
