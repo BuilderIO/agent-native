@@ -1062,7 +1062,7 @@ export async function getContentDatabasePageResponse(
       candidateItems,
       databaseProperties,
       serverTableQuery,
-      { timeZone: getRequestTimezone() },
+      { timeZone: getRequestTimezone(), viewerEmail: getRequestUserEmail() },
     );
     boundedTableQueryTotal = constrainedCandidates.length;
     const pageItemIds = new Set(
@@ -1315,7 +1315,10 @@ export async function getContentDatabasePageResponse(
           serializedCandidateItems,
           responseProperties,
           serverTableQuery,
-          { timeZone: getRequestTimezone() },
+          {
+            timeZone: getRequestTimezone(),
+            viewerEmail: getRequestUserEmail(),
+          },
         )
       : serializedCandidateItems;
   const serializedItems =

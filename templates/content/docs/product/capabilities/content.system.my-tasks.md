@@ -61,7 +61,7 @@ or preview inference disappear from the person and agent context.
 
 ## Current evidence
 
-No My Tasks View exists. A person filter lists the viewer as Me among its options, but the saved filter keeps that one person rather than following whoever opens the View, and no query gathers assigned rows across every Collection and membership a person can read. This Capability remains `approved_shape`.
+No My Tasks View exists yet. Within one Collection, a person filter can pick Me, which the View saves as itself rather than as one person's email. The app, the sidebar, and agent reads resolve it to whoever opens the View, and a row added there is assigned to them; with nobody signed in, Me matches no one. No query yet gathers assigned rows across every Collection and membership a person can read, so this Capability remains `approved_shape`.
 
 ## Proof plan
 

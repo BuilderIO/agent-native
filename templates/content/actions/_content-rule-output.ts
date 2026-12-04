@@ -18,6 +18,13 @@ export const contentRuleOutput = z.object({
   condition: contentRuleConditionSchema.nullable(),
   action: contentRuleActionSchema,
   pausedReason: z.enum(["owner-lost-access"]).nullable(),
+  dailyFills: z
+    .object({
+      used: z.number(),
+      limit: z.number(),
+      resumesAt: z.string().nullable(),
+    })
+    .nullable(),
   createdBy: z.string(),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -35,6 +42,7 @@ export const contentRuleRunOutput = z.object({
   status: z.enum(CONTENT_RULE_RUN_STATUSES),
   reason: z.enum(CONTENT_RULE_SKIP_REASONS).nullable(),
   error: z.string().nullable(),
+  value: z.union([z.string(), z.number(), z.array(z.string())]).nullable(),
   repeat: z.boolean(),
   attempts: z.number(),
   nextAttemptAt: z.string().nullable(),

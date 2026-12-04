@@ -322,8 +322,9 @@ the recorder recreates it on every start.
 
 ## Agent capture
 
-An agent can record only through a host a person armed in Clips Desktop or the
-Chrome extension: `get-capture-capabilities`, `start-capture`, `mark-capture`,
+An agent can record only through a host a person armed in Clips Desktop
+(Settings → Recording → Agent capture; the recorder shows a status line while
+it's armed) or the Chrome extension's popup: `get-capture-capabilities`, `start-capture`, `mark-capture`,
 `get-capture-session` and `stop-capture`. Arming does not start a recording,
 queued, starting or beginning is not READY, and an agent stops only its own
 session. The recorder begins only after the server's begin gate (`starting` to
@@ -336,10 +337,11 @@ the take as `cancelled` with no Clip, and a stop after READY keeps it.
   `region_capture_unsupported`), and the native recorder refuses a window or
   region request that carries an agent duration bound.
 - Motion (60 fps) takes record without the Rich recordings tracks. The lab
-  setting stays on for the next Normal take, the desktop shows a note while
-  Motion is selected, the native recorder refuses a request that asks for
-  both, and the Chrome extension records a Motion take without its page
-  track.
+  setting stays on for the next Normal take, the native recorder refuses a
+  request that asks for both, and the Chrome extension records a Motion take
+  without its page track. The desktop recorder has no Normal or Motion choice
+  of its own: a person's recordings are Normal, and an agent take records at
+  the `captureMode` it asked for.
 - Every agent-capture reply has a plain `message` with the state and the next
   step. One arm covers one take; after any take ends, the person arms again.
 - During an agent take the Chrome extension keeps its recording toolbar off
