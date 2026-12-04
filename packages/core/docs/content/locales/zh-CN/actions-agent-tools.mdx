@@ -92,6 +92,14 @@ export default createAgentChatPlugin({
 
 生产环境的 `run-code` 评估器使用强化的 QuickJS,而不是 Node 子进程。它不是操作系统容器:主机函数仍是受信任的能力并负责身份验证和授权,评估器则限制来宾代码资源和桥接调用。
 
+### 只读工具编排 {#tool-orchestration}
+
+`sandboxed` 和 `trusted` 模式都会在注册 `run-code` 的同时注册 `tool-orchestration` 和 `get-code-execution`。在开发环境中启用 Code 模式也可以使用这些工具。
+
+使用 `tool-orchestration` 可以合并并汇总多次读取的结果，不必把每个中间结果都返回到聊天中。与 `run-code` 不同，它只调用符合条件的只读工具。可为应用操作设置 `readOnly: true`、使用会被推断为只读的 HTTP `GET` 路由，或将 `planMode` 的效果设为 `"read"`。需要审批或设置了 `agentTool: false`、`uiOnly: true`、`toolCallable: false` 或 `allowInPlanMode: false` 的操作会被排除。写入操作应直接通过原生工具调用。要同时关闭内置数据库工具，请设置 `frameworkTools: { database: "off" }`。
+
+编排沙箱提供以下函数： `toolSearch`, `toolCall`, `appAction`, `providerFetch`, `providerFetchAll`, `providerSearchAll`, `webFetch`, `webRead`, `workspaceRead`, `workspaceReadMeta`, `workspaceList`. 默认限制为 32 次子工具调用、60 秒和 50,000 个输出字符；上限为 128 次调用、120 秒和 100,000 个字符。每次 `providerFetchAll` 调用最多读取 20 页。
+
 ## 下一步
 
 - [**Actions: Access & Authorization**](/docs/actions-access-control) — 本页工具层面的门控所补充的、逐个 action 的访问控制维度
