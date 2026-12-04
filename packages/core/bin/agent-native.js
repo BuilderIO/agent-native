@@ -1,16 +1,12 @@
 #!/usr/bin/env node
 
 import { spawn } from "node:child_process";
-import { existsSync, statSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import {
-  CLI_FRESHNESS_PAIRS,
-  shouldUseSourceFallback,
-  supportsNodeVersion,
-} from "./launcher.js";
+import { resolveCliLaunch, supportsNodeVersion } from "./launcher.js";
 
 if (!supportsNodeVersion(process.versions.node)) {
   console.error(
@@ -20,41 +16,9 @@ if (!supportsNodeVersion(process.versions.node)) {
   process.exit(1);
 }
 
-const binDir = dirname(fileURLToPath(import.meta.url));
-const distEntry = join(binDir, "../dist/cli/index.js");
-const sourceEntry = join(binDir, "../src/cli/index.ts");
-const freshnessChecks = CLI_FRESHNESS_PAIRS.map(([source, dist]) => [
-  join(binDir, "..", source),
-  join(binDir, "..", dist),
-]);
-
-const isSourceCheckout = existsSync(join(binDir, "../tsconfig.cli.json"));
-
-function statMtimeMs(path) {
-  try {
-    return statSync(path).mtimeMs;
-  } catch {
-    return 0;
-  }
-}
-
-const freshness = freshnessChecks.map(([source, dist]) => {
-  const sourceExists = existsSync(source);
-  const distExists = existsSync(dist);
-  return {
-    sourceExists,
-    distExists,
-    sourceMtimeMs: sourceExists ? statMtimeMs(source) : 0,
-    distMtimeMs: distExists ? statMtimeMs(dist) : 0,
-  };
-});
-
-const useSourceFallback = shouldUseSourceFallback({
-  isSourceCheckout,
-  sourceEntryExists: existsSync(sourceEntry),
-  distEntryExists: existsSync(distEntry),
-  freshness,
-});
+const { distEntry, sourceEntry, useSourceFallback } = resolveCliLaunch(
+  join(dirname(fileURLToPath(import.meta.url)), ".."),
+);
 
 if (!useSourceFallback) {
   if (!existsSync(distEntry)) {
