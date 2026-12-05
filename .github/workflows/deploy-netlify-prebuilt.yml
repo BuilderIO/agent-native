@@ -3158,6 +3158,12 @@ jobs:
               );
               const currentId = site.published_deploy?.id || "";
               if (!currentId) {
+                if (!originalId) {
+                  console.log(
+                    "Netlify beta site has no published deploy and no rollback baseline; nothing to pin.",
+                  );
+                  return;
+                }
                 throw new Error("Netlify beta failure cleanup found no published deploy to pin.");
               }
               if (currentId === originalId && !originalWasLocked) {
