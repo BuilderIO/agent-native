@@ -1935,7 +1935,7 @@ export default {
       applySharedEdits: "편집 내용 적용",
       reviewSuggestion: "제안 검토",
       previewLabel: "시각적 편집",
-      description: "적용하면 이 변경 사항이 소스에 기록됩니다",
+      description: "변경 사항을 소스에 적용",
       applyDesignUpdates: "적용",
       applying: "적용 중…",
       verifying: "소스와 런타임 확인 중…",

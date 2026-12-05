@@ -1874,7 +1874,7 @@ export default {
       applySharedEdits: "Apply edits",
       reviewSuggestion: "Review suggestion",
       previewLabel: "Visual edits",
-      description: "Apply to write these changes to your source",
+      description: "Apply changes to source",
       applyDesignUpdates: "Apply",
       applying: "Applying…",
       verifying: "Verifying source and runtime…",

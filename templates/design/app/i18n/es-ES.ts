@@ -1971,7 +1971,7 @@ export default {
       applySharedEdits: "Aplicar ediciones",
       reviewSuggestion: "Revisar sugerencia",
       previewLabel: "Ediciones visuales",
-      description: "Aplicar escribe estos cambios en tu código fuente",
+      description: "Aplicar cambios al código fuente",
       applyDesignUpdates: "Aplicar",
       applying: "Aplicando…",
       verifying: "Verificando el código y el runtime…",

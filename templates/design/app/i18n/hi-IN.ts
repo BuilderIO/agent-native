@@ -1927,7 +1927,7 @@ export default {
       applySharedEdits: "संपादन लागू करें",
       reviewSuggestion: "सुझाव की समीक्षा करें",
       previewLabel: "विज़ुअल संपादन",
-      description: "लागू करने पर ये बदलाव आपके सोर्स में लिखे जाएँगे",
+      description: "बदलाव सोर्स पर लागू करें",
       applyDesignUpdates: "लागू करें",
       applying: "लागू किया जा रहा है…",
       verifying: "Source और runtime सत्यापित हो रहे हैं…",
