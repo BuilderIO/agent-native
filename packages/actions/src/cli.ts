@@ -689,11 +689,49 @@ export async function runActionCli(argv: readonly string[]): Promise<number> {
   }
 }
 
+const UNUSABLE_ENTRY_ERRORS = new Set([
+  "ENOENT",
+  "ENOTDIR",
+  "ENAMETOOLONG",
+  "EACCES",
+  "ELOOP",
+  "EINVAL",
+]);
+const VIRTUAL_MODULE_ERRORS = new Set([
+  "ENOENT",
+  "ENOTDIR",
+  "ERR_INVALID_URL_SCHEME",
+]);
+
+function isDirectExecutionPath(entry: string): boolean {
+  let entryReal: string;
+  try {
+    entryReal = fs.realpathSync(entry);
+  } catch (error) {
+    if (
+      UNUSABLE_ENTRY_ERRORS.has((error as NodeJS.ErrnoException).code ?? "")
+    ) {
+      return false;
+    }
+    throw error;
+  }
+
+  try {
+    return entryReal === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch (error) {
+    if (
+      VIRTUAL_MODULE_ERRORS.has((error as NodeJS.ErrnoException).code ?? "")
+    ) {
+      return false;
+    }
+    throw error;
+  }
+}
+
 const isDirectExecution =
   typeof process !== "undefined" &&
   process.argv[1] !== undefined &&
-  path.resolve(process.argv[1]) ===
-    path.resolve(fileURLToPath(import.meta.url));
+  isDirectExecutionPath(process.argv[1]);
 
 if (isDirectExecution) {
   runActionCli(process.argv.slice(2))
