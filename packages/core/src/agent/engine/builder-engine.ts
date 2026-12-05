@@ -402,6 +402,11 @@ class BuilderEngine implements AgentEngine {
           ? mapReasoningEffort(thinkingBudget)
           : undefined),
     );
+    // The gateway rejects this parameter on tool requests for this model.
+    const requestReasoningEffort =
+      tools.length > 0 && /^gpt-6-luna$/i.test(model)
+        ? undefined
+        : reasoningEffort;
     const maxOutputTokens = resolveMaxOutputTokensForEngine(
       this.name,
       opts.maxOutputTokens,
@@ -472,7 +477,9 @@ class BuilderEngine implements AgentEngine {
       ...(samplingAllowed && typeof opts.temperature === "number"
         ? { temperature: opts.temperature }
         : {}),
-      ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
+      ...(requestReasoningEffort
+        ? { reasoning_effort: requestReasoningEffort }
+        : {}),
     };
 
     const payload = JSON.stringify(body);
