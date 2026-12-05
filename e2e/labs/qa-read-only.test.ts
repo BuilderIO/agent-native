@@ -8,29 +8,21 @@ import {
 
 await test("read-only QA allows authenticated workspace navigation and explicit GET actions", () => {
   assert.doesNotThrow(() =>
-    assertReadOnlyQaTarget(
-      {
-        app: "decks-2",
-        steps: [
-          { goto: "/settings" },
-          { action: "get-workspace-settings", method: "GET" },
-        ],
-        verify: [{ reload: true }, { expectText: "Basic info" }],
-      },
-      true,
-    ),
+    assertReadOnlyQaTarget({
+      app: "decks-2",
+      steps: [
+        { goto: "/settings" },
+        { action: "get-workspace-settings", method: "GET" },
+      ],
+      verify: [{ reload: true }, { expectText: "Basic info" }],
+    }),
   );
 });
 
 await test("read-only QA rejects unsafe methods, cleanup, and extra auth steps", () => {
   const app = "decks-2";
-  assert.throws(() => assertReadOnlyQaTarget({ app }, false), /email-link/);
   assert.throws(
-    () =>
-      assertReadOnlyQaTarget(
-        { app, cleanup: [{ action: "delete-deck" }] },
-        true,
-      ),
+    () => assertReadOnlyQaTarget({ app, cleanup: [{ action: "delete-deck" }] }),
     /no cleanup/,
   );
   for (const step of [
@@ -40,7 +32,7 @@ await test("read-only QA rejects unsafe methods, cleanup, and extra auth steps",
     { freshSignIn: true },
     { ifVisible: "button", then: [{ action: "create-deck" }] },
   ]) {
-    assert.throws(() => assertReadOnlyQaTarget({ app, steps: [step] }, true));
+    assert.throws(() => assertReadOnlyQaTarget({ app, steps: [step] }));
   }
 });
 
@@ -64,12 +56,15 @@ await test("read-only QA permits only same-origin email-link POSTs during sign-i
   const landing = "/_agent-native/auth/email-link/landing";
   const signIn = "/_agent-native/auth/magic-link";
   const request = "/_agent-native/auth/ba/sign-in/magic-link";
+  const password = "/_agent-native/auth/login";
   for (const method of ["GET", "HEAD", "OPTIONS"])
     assert.equal(allows(method, "/decks-2/settings"), true);
   for (const path of [
     landing,
     signIn,
     request,
+    password,
+    "/" + app + password,
     "/" + app + landing,
     "/" + app + signIn,
     "/" + app + request,
