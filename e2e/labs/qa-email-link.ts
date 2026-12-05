@@ -76,6 +76,41 @@ export type QaEmailLinkFailureStage =
   | SignInStage
   | (typeof QA_BROWSER_SETUP_STAGES)[number];
 
+export class QaSignInError extends Error {
+  diagnostics?: Record<string, unknown>;
+  constructor(message: string, diagnostics?: Record<string, unknown>) {
+    super(message);
+    this.diagnostics = diagnostics;
+  }
+}
+
+export function qaEmailLinkFailureDiagnostics(
+  stage: SignInStage,
+  error: unknown,
+  pageUrl: string,
+) {
+  return {
+    stage,
+    cause: (error instanceof Error ? error.message : String(error))
+      .split("\n")[0]
+      .slice(0, 300),
+    url: qaEmailLinkFailurePath(pageUrl),
+  };
+}
+
+export function recordQaEmailLinkFailureDiagnostics(
+  receipt: Record<string, unknown>,
+  error: unknown,
+) {
+  if (
+    error instanceof Error &&
+    error.cause instanceof QaSignInError &&
+    error.cause.diagnostics
+  ) {
+    receipt.signInDiagnostics = error.cause.diagnostics;
+  }
+}
+
 export function formatQaEmailLinkFailure(
   stage: QaEmailLinkFailureStage,
 ): string {

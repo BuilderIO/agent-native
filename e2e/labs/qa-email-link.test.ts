@@ -4,7 +4,10 @@ import test from "node:test";
 import {
   LABS_QA_ORIGIN,
   labsQaEmailLink,
+  QaSignInError,
+  qaEmailLinkFailureDiagnostics,
   qaEmailLinkFailurePath,
+  recordQaEmailLinkFailureDiagnostics,
 } from "./qa-email-link.ts";
 
 const landing = "/_agent-native/auth/email-link/landing";
@@ -70,4 +73,40 @@ await test("includes only the Labs pathname in sign-in failure context", () => {
     null,
   );
   assert.equal(qaEmailLinkFailurePath("about:blank"), null);
+});
+
+await test("records diagnostics from wrapped fresh and peer sign-in failures", () => {
+  for (const [label, pageUrl, expectedPath] of [
+    [
+      'verify 2 {"freshSignIn":true}',
+      `${LABS_QA_ORIGIN}/forms-2/sign-in?token=private`,
+      "/forms-2/sign-in",
+    ],
+    [
+      "shared object: sign in peer user",
+      `${LABS_QA_ORIGIN}/meeting-notes-2/sign-in?token=private`,
+      "/meeting-notes-2/sign-in",
+    ],
+  ]) {
+    const diagnostics = qaEmailLinkFailureDiagnostics(
+      "wait for the sign-in form",
+      new Error("form timeout"),
+      pageUrl,
+    );
+    const error = new Error(label, {
+      cause: new QaSignInError(
+        "QA email-link verification failed",
+        diagnostics,
+      ),
+    });
+    const receipt: Record<string, unknown> = {};
+
+    recordQaEmailLinkFailureDiagnostics(receipt, error);
+
+    assert.deepEqual(receipt.signInDiagnostics, {
+      stage: "wait for the sign-in form",
+      cause: "form timeout",
+      url: expectedPath,
+    });
+  }
 });

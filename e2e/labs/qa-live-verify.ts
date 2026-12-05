@@ -13,7 +13,9 @@ import {
   formatQaEmailLinkFailure,
   LABS_QA_ORIGIN,
   labsQaEmailLink,
-  qaEmailLinkFailurePath,
+  QaSignInError,
+  qaEmailLinkFailureDiagnostics,
+  recordQaEmailLinkFailureDiagnostics,
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
@@ -336,22 +338,6 @@ function qaSlotEmail(qaSlot = slot): string {
   return `qa-fleet-${qaSlot}@${serverId}.mailosaur.net`.toLowerCase();
 }
 
-const DIAGNOSED_SIGN_IN_STAGES: readonly SignInStage[] = [
-  "navigate to the sign-in page",
-  "wait for the sign-in form",
-  "fill the sign-in email",
-  "submit the sign-in form",
-  "wait for the magic-link confirmation",
-];
-
-class QaSignInError extends Error {
-  diagnostics?: Record<string, unknown>;
-  constructor(message: string, diagnostics?: Record<string, unknown>) {
-    super(message);
-    this.diagnostics = diagnostics;
-  }
-}
-
 async function bestEffort<T>(work: Promise<T>): Promise<T | "unavailable"> {
   // coercion-ok: diagnostics are best effort and the sign-in failure is thrown right after
   return work.catch(() => "unavailable" as const);
@@ -363,10 +349,7 @@ async function collectSignInDiagnostics(
   error: unknown,
 ) {
   const diagnostics = {
-    stage,
-    cause: (error instanceof Error ? error.message : String(error))
-      .split("\n")[0]
-      .slice(0, 300),
+    ...qaEmailLinkFailureDiagnostics(stage, error, page.url()),
     title: await bestEffort(page.title()),
     text: await bestEffort(
       page.evaluate(() =>
@@ -443,9 +426,7 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
   } catch (error) {
     throw new QaSignInError(
       formatQaEmailLinkFailure(stage),
-      DIAGNOSED_SIGN_IN_STAGES.includes(stage)
-        ? await collectSignInDiagnostics(page, stage, error)
-        : undefined,
+      await collectSignInDiagnostics(page, stage, error),
     );
   }
 }
@@ -836,16 +817,7 @@ async function main() {
         ? formatQaEmailLinkFailure(setupStage)
         : detail;
     const page = activePage;
-    if (page && signInFailed) {
-      const diagnostics =
-        err instanceof Error && err.cause instanceof QaSignInError
-          ? err.cause.diagnostics
-          : undefined;
-      receipt.signInDiagnostics = {
-        ...diagnostics,
-        url: qaEmailLinkFailurePath(page.url()),
-      };
-    }
+    recordQaEmailLinkFailureDiagnostics(receipt, err);
     if (page && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {
         console.log(`failure screenshot not taken: ${String(shotErr)}`);
