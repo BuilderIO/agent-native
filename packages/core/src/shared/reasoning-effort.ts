@@ -142,6 +142,12 @@ export function isGPTReasoningModel(model: string) {
   return /^gpt-[56]/.test(id) || /^o\d/.test(id);
 }
 
+export function acceptsNoReasoningWithTools(model: string | undefined) {
+  if (!model) return true;
+  const id = model.toLowerCase().replace(/^openai\//, "");
+  return !/^gpt-[56][\w.-]*-(?:sol|astra)\b/.test(id);
+}
+
 function claudeOpusAtLeast(
   modelId: string,
   minimumMajor: number,
