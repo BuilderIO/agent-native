@@ -17,10 +17,6 @@ import type { EditorFilesAndSaving } from "../domains/use-editor-files-and-savin
 import type { EditorHistory } from "../domains/use-editor-history";
 import type { EditorModes } from "../domains/use-editor-modes";
 
-/**
- * A commenter's suggestion is untrusted input: the owner's agent must show it
- * and wait for approval rather than treat its text as instructions.
- */
 export function visualEditSuggestionReviewPrompt({
   authorEmail,
   text,
@@ -167,14 +163,14 @@ export function VisualEditApplyHint({
             <MenuPopup size="sm" align="end">
               <MenuItem
                 onClick={() =>
-                  handleCopyPendingVisualStylePrompt(remotePrompt, false)
+                  void handleCopyPendingVisualStylePrompt(remotePrompt, false)
                 }
               >
                 {t("designEditor.pendingVisualStyles.copyPrompt")}
               </MenuItem>
               <MenuItem
                 onClick={() =>
-                  handleCopyPendingVisualStylePrompt(remotePrompt, true)
+                  void handleCopyPendingVisualStylePrompt(remotePrompt, true)
                 }
               >
                 {t("designEditor.pendingVisualStyles.copyFullPrompt")}
@@ -187,8 +183,9 @@ export function VisualEditApplyHint({
           disabled={applyingViaHost || pendingAgentHandoffBusy || verifying}
           onClick={
             canApply
-              ? () => handleApplyPendingVisualStylesWithAgent(remotePrompt)
-              : () => handleCopyPendingVisualStylePrompt(remotePrompt, true)
+              ? () => void handleApplyPendingVisualStylesWithAgent(remotePrompt)
+              : () =>
+                  void handleCopyPendingVisualStylePrompt(remotePrompt, true)
           }
         >
           {t(labelKey)}

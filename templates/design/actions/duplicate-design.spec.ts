@@ -130,11 +130,11 @@ describe("duplicate-design: fresh ids + node-id annotation", () => {
     await action.run({ id: "design-src" });
 
     const [, pageCall, fileCall] = mocks.insertValues.mock.calls;
-    const pages = pageCall?.[0] as Array<{
+    const pages = pageCall[0] as Array<{
       id: string;
       name: string;
     }>;
-    const files = fileCall?.[0] as Array<{
+    const files = fileCall[0] as Array<{
       filename: string;
       pageId: string | null;
     }>;

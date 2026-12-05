@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 
-import { act } from "react";
+import { act, type ComponentProps } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -50,17 +50,15 @@ function editors(overrides: { showClear?: boolean; shellMode?: boolean }) {
         handleCopyPendingVisualStylePrompt: copy,
       },
       canApplyPendingVisualEditsWithAgent: true,
-    } as never,
+    } as unknown as ComponentProps<typeof VisualEditApplyHint>,
   };
 }
 
-async function mount(props: never) {
+async function mount(props: ComponentProps<typeof VisualEditApplyHint>) {
   const host = document.createElement("div");
   document.body.appendChild(host);
   const root = createRoot(host);
-  await act(async () =>
-    root.render(<VisualEditApplyHint {...(props as object)} />),
-  );
+  await act(async () => root.render(<VisualEditApplyHint {...props} />));
   roots.push(async () => {
     await act(async () => root.unmount());
     host.remove();
