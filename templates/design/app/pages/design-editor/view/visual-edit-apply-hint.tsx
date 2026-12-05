@@ -1,16 +1,9 @@
-import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
-import {
-  Menu,
-  MenuItem,
-  MenuPopup,
-  MenuTrigger,
-} from "@agent-native/toolkit/ui/base-ui/menu";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   ToolHint,
   ToolHintActions,
   ToolHintLabel,
 } from "@agent-native/toolkit/ui/base-ui/tool-hint";
-import { ChevronDownIcon } from "@radix-ui/react-icons";
 
 import type { EditorCore } from "../domains/use-editor-core";
 import type { EditorExportAndHandoff } from "../domains/use-editor-export-and-handoff";
@@ -124,8 +117,6 @@ export function VisualEditApplyHint({
     hasLocalClearableEdits ||
     Boolean(remoteVisualEditPending && remoteEdit?.canClear);
 
-  const showCopy = !(shellMode && canApply);
-
   const labelKey = applyingViaHost
     ? "designEditor.pendingVisualStyles.applying"
     : verifying
@@ -149,6 +140,15 @@ export function VisualEditApplyHint({
         {t("designEditor.pendingVisualStyles.previewLabel")}
       </ToolHintLabel>
       <ToolHintActions>
+        {showClear ? (
+          <Button
+            variant="ghost"
+            color="gray"
+            onClick={() => void handleClearPendingVisualEdits()}
+          >
+            {t("designEditor.pendingVisualStyles.clearEdits")}
+          </Button>
+        ) : null}
         <Button
           title={remoteVisualEditSuggestion?.authorEmail ?? undefined}
           disabled={applyingViaHost || pendingAgentHandoffBusy || verifying}
@@ -161,53 +161,6 @@ export function VisualEditApplyHint({
         >
           {t(labelKey)}
         </Button>
-        {showCopy || showClear ? (
-          <Menu>
-            <MenuTrigger
-              render={
-                <IconButton
-                  variant="soft"
-                  aria-label={t("designEditor.tools.options", {
-                    tool: t("designEditor.pendingVisualStyles.previewLabel"),
-                  })}
-                />
-              }
-            >
-              <ChevronDownIcon aria-hidden="true" />
-            </MenuTrigger>
-            <MenuPopup size="sm" align="end">
-              {showCopy ? (
-                <>
-                  <MenuItem
-                    onClick={() =>
-                      void handleCopyPendingVisualStylePrompt(
-                        remotePrompt,
-                        false,
-                      )
-                    }
-                  >
-                    {t("designEditor.pendingVisualStyles.copyPrompt")}
-                  </MenuItem>
-                  <MenuItem
-                    onClick={() =>
-                      void handleCopyPendingVisualStylePrompt(
-                        remotePrompt,
-                        true,
-                      )
-                    }
-                  >
-                    {t("designEditor.pendingVisualStyles.copyFullPrompt")}
-                  </MenuItem>
-                </>
-              ) : null}
-              {showClear ? (
-                <MenuItem onClick={() => void handleClearPendingVisualEdits()}>
-                  {t("designEditor.pendingVisualStyles.clearEdits")}
-                </MenuItem>
-              ) : null}
-            </MenuPopup>
-          </Menu>
-        ) : null}
       </ToolHintActions>
     </ToolHint>
   );

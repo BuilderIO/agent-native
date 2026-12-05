@@ -83,23 +83,18 @@ describe("VisualEditApplyHint", () => {
     expect(apply).toHaveBeenCalledOnce();
   });
 
-  it("keeps Clear edits and the prompt copies in the chevron menu, not in the bar", async () => {
-    const { props, clear } = editors({ showClear: true });
-    const host = await mount(props);
-    expect(host.textContent).not.toContain(
+  it("offers Clear edits as a ghost button only when there is something local to clear", async () => {
+    const without = await mount(editors({}).props);
+    expect(without.textContent).not.toContain(
       "designEditor.pendingVisualStyles.clearEdits",
     );
-    const chevron = host.querySelector<HTMLElement>(
-      '[aria-label="designEditor.tools.options"]',
-    );
-    await act(async () => chevron?.click());
-    const item = Array.from(
-      document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
-    ).find(
+    const { props, clear } = editors({ showClear: true });
+    const host = await mount(props);
+    const button = Array.from(host.querySelectorAll("button")).find(
       (candidate) =>
         candidate.textContent === "designEditor.pendingVisualStyles.clearEdits",
     );
-    await act(async () => item?.click());
+    await act(async () => button?.click());
     expect(clear).toHaveBeenCalledOnce();
   });
 
