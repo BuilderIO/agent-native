@@ -18,6 +18,24 @@ const database = {
   failedToTurnOnSubItems: "Unterelemente konnten nicht aktiviert werden",
   searchForAParent: "Übergeordnete Zeile suchen",
   removeParent: "Übergeordnete Zeile entfernen",
+  dependencies: "Abhängigkeiten",
+  dependenciesBlockedByColumnName: "Blockiert durch",
+  dependenciesBlockingColumnName: "Blockiert",
+  dependencyLoop:
+    "Eine Zeile kann nicht durch sich selbst blockiert werden und auch nicht durch eine Zeile, die sie direkt oder über andere Zeilen bereits blockiert.",
+  dependencyRowNotEditable:
+    "Du kannst eine dieser Zeilen nicht bearbeiten, deshalb kann sich ihr „Blockiert durch“ nicht ändern.",
+  dependencyChanged:
+    "Diese Zeilen haben sich beim Speichern geändert. Versuch es noch einmal.",
+  failedToTurnOnDependencies: "Abhängigkeiten konnten nicht aktiviert werden",
+  turnOffDependenciesQuestion: "Abhängigkeiten deaktivieren?",
+  turnOffDependenciesDescription:
+    "Dadurch werden die Spalten „Blockiert durch“ und „Blockiert“ mit allen ihren Verknüpfungen gelöscht. Das lässt sich nicht rückgängig machen.",
+  turnOff: "Deaktivieren",
+  failedToTurnOffDependencies:
+    "Abhängigkeiten konnten nicht deaktiviert werden",
+  searchForABlocker: "Zeile suchen, die diese blockiert",
+  clearBlockedBy: "„Blockiert durch“ leeren",
   fitToWidth: "An Breite anpassen",
   githubLinkTitle: "GitHub-Ordner verknüpfen",
   githubNewCollectionTitle: "Neue Sammlung aus einem GitHub-Ordner",
@@ -2143,6 +2161,9 @@ const overrides = {
     labSubItems: "Unterelemente",
     labSubItemsDescription:
       "Ordnet die Zeilen einer Sammlung in Tabellen- und Listenansichten unter einer übergeordneten Zeile an und listet die Unterelemente jeder Zeile auf ihrer Seite auf.",
+    labDependencies: "Abhängigkeiten",
+    labDependenciesDescription:
+      "Gibt einer Sammlung die Spalten „Blockiert durch“ und „Blockiert“, damit eine Zeile angeben kann, auf welche Zeilen sie wartet.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",

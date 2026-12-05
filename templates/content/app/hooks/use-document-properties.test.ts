@@ -515,6 +515,55 @@ describe("useUpdateDatabaseItems optimistic edits", () => {
     }
   });
 
+  it("rereads every row after a Blocked by edit, because another row's Blocking changes with it", async () => {
+    const { queryClient, cell } = useBulkEditSetup();
+    const queryFn = vi.fn(async () => queryClient.getQueryData(databaseKey));
+    const unsubscribe = new QueryObserver(queryClient, {
+      queryKey: databaseKey,
+      queryFn,
+      staleTime: Infinity,
+    }).subscribe(() => {});
+    const turnEdit = {
+      documentId: "row-3",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    };
+    const blockedByEdit = {
+      documentId: "row-3",
+      databaseId: "database-1",
+      propertyId: "blocked-by",
+      value: ["row-1"],
+    };
+    const blockedBy = {
+      definition: {
+        id: "blocked-by",
+        type: "relation",
+        options: {
+          relation: { databaseId: "database-1", dependency: "blocked_by" },
+        },
+      },
+      value: ["row-1"],
+    };
+
+    try {
+      const turnContext = await cell.onMutate(turnEdit);
+      cell.onSuccess({ properties: [turn("sarah")] }, turnEdit, turnContext);
+      cell.onSettled();
+      await Promise.resolve();
+      expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(false);
+      expect(queryFn).not.toHaveBeenCalled();
+
+      const context = await cell.onMutate(blockedByEdit);
+      cell.onSuccess({ properties: [blockedBy] }, blockedByEdit, context);
+      cell.onSettled();
+      await vi.waitFor(() => expect(queryFn).toHaveBeenCalledTimes(1));
+    } finally {
+      unsubscribe();
+      queryClient.clear();
+    }
+  });
+
   it("rereads a filtered view whose first read started before the last write saved", async () => {
     const { queryClient, bulk } = useBulkEditSetup();
     const filteredKey = [

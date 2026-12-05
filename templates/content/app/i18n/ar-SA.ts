@@ -16,6 +16,22 @@ const database = {
   failedToTurnOnSubItems: "تعذر تشغيل العناصر الفرعية",
   searchForAParent: "البحث عن عنصر أصل",
   removeParent: "إزالة العنصر الأصل",
+  dependencies: "التبعيات",
+  dependenciesBlockedByColumnName: "محجوب بواسطة",
+  dependenciesBlockingColumnName: "يحجب",
+  dependencyLoop:
+    "لا يمكن أن يُحجب صف بنفسه، أو بصف يحجبه بالفعل مباشرةً أو عبر صفوف أخرى.",
+  dependencyRowNotEditable:
+    "لا يمكنك تعديل أحد هذه الصفوف، لذا لا يمكن تغيير «محجوب بواسطة» فيه.",
+  dependencyChanged: "تغيّرت هذه الصفوف أثناء الحفظ. حاول مرة أخرى.",
+  failedToTurnOnDependencies: "تعذر تشغيل التبعيات",
+  turnOffDependenciesQuestion: "هل تريد إيقاف التبعيات؟",
+  turnOffDependenciesDescription:
+    "سيؤدي هذا إلى حذف عمودي «محجوب بواسطة» و«يحجب» وكل الروابط فيهما. لا يمكن التراجع عن ذلك.",
+  turnOff: "إيقاف",
+  failedToTurnOffDependencies: "تعذر إيقاف التبعيات",
+  searchForABlocker: "البحث عن صف يحجب هذه الصفوف",
+  clearBlockedBy: "مسح «محجوب بواسطة»",
   fitToWidth: "ملاءمة العرض",
   githubLinkTitle: "ربط مجلد GitHub",
   githubNewCollectionTitle: "مجموعة جديدة من مجلد GitHub",
@@ -2049,6 +2065,9 @@ const overrides = {
     labSubItems: "العناصر الفرعية",
     labSubItemsDescription:
       "يضع صفوف المجموعة تحت صف أصل في طريقتي عرض الجدول والقائمة، ويعرض العناصر الفرعية لكل صف في صفحته.",
+    labDependencies: "التبعيات",
+    labDependenciesDescription:
+      "يضيف إلى المجموعة عمودي «محجوب بواسطة» و«يحجب»، ليتمكن كل صف من تحديد الصفوف التي ينتظرها.",
     labSlashAdvancedCode: "كتل التعليمات البرمجية المتقدمة",
     labSlashAdvancedCodeDescription:
       "أضف كتل التعليمات البرمجية وعلامات تبويبها إلى قائمة الشرطة المائلة.",

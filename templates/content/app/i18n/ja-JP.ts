@@ -18,6 +18,23 @@ const database = {
   failedToTurnOnSubItems: "サブアイテムをオンにできませんでした",
   searchForAParent: "親アイテムを検索",
   removeParent: "親アイテムを外す",
+  dependencies: "依存関係",
+  dependenciesBlockedByColumnName: "ブロック元",
+  dependenciesBlockingColumnName: "ブロック先",
+  dependencyLoop:
+    "行をそれ自体や、直接または他の行を介してすでにブロックしている行でブロックすることはできません。",
+  dependencyRowNotEditable:
+    "これらの行のいずれかを編集できないため、その「ブロック元」は変更できません。",
+  dependencyChanged:
+    "保存中にこれらの行が変更されました。もう一度お試しください。",
+  failedToTurnOnDependencies: "依存関係をオンにできませんでした",
+  turnOffDependenciesQuestion: "依存関係をオフにしますか？",
+  turnOffDependenciesDescription:
+    "「ブロック元」と「ブロック先」の列と、その中のすべてのリンクが削除されます。この操作は元に戻せません。",
+  turnOff: "オフにする",
+  failedToTurnOffDependencies: "依存関係をオフにできませんでした",
+  searchForABlocker: "これらをブロックする行を検索",
+  clearBlockedBy: "「ブロック元」をクリア",
   fitToWidth: "幅に合わせる",
   githubLinkTitle: "GitHub フォルダーをリンク",
   githubNewCollectionTitle: "GitHub フォルダーから新しいコレクションを作成",
@@ -2087,6 +2104,9 @@ const overrides = {
     labSubItems: "サブアイテム",
     labSubItemsDescription:
       "テーブルビューとリストビューでコレクションの行を親の行の下に入れ子にし、各行のページにサブアイテムを一覧表示します。",
+    labDependencies: "依存関係",
+    labDependenciesDescription:
+      "コレクションに「ブロック元」と「ブロック先」の列を追加し、各行がどの行を待っているかを示せるようにします。",
     labSlashAdvancedCode: "高度なコードブロック",
     labSlashAdvancedCodeDescription:
       "スラッシュメニューにコードとコードタブのブロックを追加します。",
