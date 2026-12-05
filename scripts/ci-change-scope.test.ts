@@ -4473,23 +4473,25 @@ test("keeps workspace selectors when instructions change with a template", () =>
   assert.equal(scope.checks.qa_static, true);
 });
 
-test("runs guard scripts and root script tests in the guards job only", () => {
-  for (const path of [
-    "scripts/guard-no-drizzle-push.mjs",
-    "scripts/guard-agentkit-stream-ownership.test.ts",
-    "scripts/lib/guard-run-summary.ts",
-    "scripts/neon-transfer-alert.spec.ts",
-    "scripts/trusted-acceptance/controller.spec.ts",
-    "scripts/serverless-function-baseline.json",
-  ]) {
+test("scopes guard scripts and root script tests", () => {
+  for (const [path, typecheck] of [
+    ["scripts/guard-no-drizzle-push.mjs", false],
+    ["scripts/guard-mobile-build-paths.ts", true],
+    ["scripts/guard-agentkit-stream-ownership.test.ts", true],
+    ["scripts/lib/guard-run-summary.ts", true],
+    ["scripts/neon-transfer-alert.spec.ts", true],
+    ["scripts/trusted-acceptance/controller.spec.ts", true],
+    ["scripts/serverless-function-baseline.json", false],
+  ] as const) {
     assert.equal(isGuardScopedScriptPath(path), true, path);
     const scope = classifyChangedPaths([path]);
     assert.equal(scope.full, false, path);
+    assert.equal(scope.checks.typecheck, typecheck, path);
     assert.deepEqual(
       Object.entries(scope.checks)
         .filter(([, enabled]) => enabled)
         .map(([name]) => name),
-      ["lint", "guards"],
+      typecheck ? ["lint", "typecheck", "guards"] : ["lint", "guards"],
       path,
     );
   }
