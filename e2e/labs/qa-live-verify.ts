@@ -324,6 +324,43 @@ function qaSlotEmail(qaSlot = slot): string {
   return `qa-fleet-${qaSlot}@${serverId}.mailosaur.net`.toLowerCase();
 }
 
+/**
+ * What the browser saw instead of the sign-in form. Recorded before the QA
+ * email is requested, so no token or session value can be on the page.
+ */
+let signInFormDiagnostics: Record<string, unknown> | undefined;
+async function recordSignInFormDiagnostics(page: Page, error: unknown) {
+  const url = (() => {
+    try {
+      const u = new URL(page.url());
+      return u.origin + u.pathname;
+    } catch {
+      return "unknown";
+    }
+  })();
+  signInFormDiagnostics = {
+    url,
+    cause: (error instanceof Error ? error.message : String(error))
+      .split("\n")[0]
+      .slice(0, 300),
+    title: await page.title().catch(() => null),
+    text: await page
+      .evaluate(() =>
+        document.body?.innerText.replace(/\s+/g, " ").slice(0, 400),
+      )
+      .catch(() => null),
+    ids: await page
+      .evaluate(() =>
+        ["magic-link-form", "m-email", "magic-link-submit"].map((id) => [
+          id,
+          !!document.getElementById(id),
+        ]),
+      )
+      .catch(() => null),
+  };
+  await shot(page, "sign-in-form-missing").catch(() => undefined);
+}
+
 async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
   const email = qaSlotEmail(qaSlot);
   let stage = "open the sign-in form";
@@ -368,7 +405,10 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     );
     stage = "verify the QA browser identity";
     await assertQaIdentity(page, email);
-  } catch {
+  } catch (error) {
+    if (stage === "open the sign-in form") {
+      await recordSignInFormDiagnostics(page, error);
+    }
     throw new Error("QA email-link verification could not " + stage);
   }
 }
@@ -828,6 +868,7 @@ async function main() {
   if (emailLinkMode) receipt.buildEvidence = buildEvidence;
   receipt.actionReadbacks = actionReadbacks;
   receipt.screenshots = shots;
+  if (signInFormDiagnostics) receipt.signInFormDiagnostics = signInFormDiagnostics;
   receipt.wallSec = Math.round((Date.now() - started) / 1000);
   receipt.result = failure || cleanFailed ? "FAIL" : "PASS";
   if (failure) receipt.error = failure;
