@@ -2966,11 +2966,23 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
   const runFinished = run
     ? ["completed", "failed", "cancelled"].includes(run.status)
     : hasTerminalRunEvent;
-  const showsReasoning = runFinished && usefulActivities.size === 0;
-  const foldedReasoning =
-    foldedReasoningMessageId && showsReasoning
-      ? messagesById.get(foldedReasoningMessageId)?.message
-      : undefined;
+  const timelineReasoning = (messageId: string | undefined) => {
+    if (!runFinished || !messageId) return undefined;
+    const message = messagesById.get(messageId)?.message;
+    if (message?.role !== "assistant") return undefined;
+    if (usefulActivities.size === 0) {
+      return hasVisibleReasoning(message) ? message : undefined;
+    }
+    // Keep the reasoning attached to tool calls in this timeline segment.
+    const parts = message.parts.filter(
+      (part) =>
+        isVisibleReasoningPart(part) &&
+        part.type === "reasoning" &&
+        part.toolCallIds?.some((id) => toolMap.has(id)),
+    );
+    return parts.length > 0 ? { ...message, parts } : undefined;
+  };
+  const foldedReasoning = timelineReasoning(foldedReasoningMessageId);
   const callIdOf = (event: AgentEvent): string | undefined => {
     if (
       event.type === "activity.started" ||
@@ -2996,15 +3008,11 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
     events: runEvents,
     callIdOf,
     reasoningOf: (event) => {
-      if (!showsReasoning) return undefined;
-      const id =
+      return timelineReasoning(
         event.type === "reasoning.delta"
           ? event.messageId
-          : reasoningMessageId(event);
-      const message = id ? messagesById.get(id)?.message : undefined;
-      return message?.role === "assistant" && hasVisibleReasoning(message)
-        ? message
-        : undefined;
+          : reasoningMessageId(event),
+      );
     },
     includes:
       runId === undefined
