@@ -86,7 +86,7 @@ function AppAccessRows({ browseHref }: { browseHref: string | null }) {
         </EmptyHeader>
         {browseHref ? (
           <EmptyContent>
-            <BrowseAppsAction href={browseHref} />
+            <CreateAppAction href={browseHref} />
           </EmptyContent>
         ) : null}
       </Empty>
@@ -155,6 +155,18 @@ function BrowseAppsAction({ href }: { href: string }) {
           replacing the page the reader is working in. */}
       <a href={href} target="_blank" rel="noopener noreferrer">
         {t("agentChat.settingsOrg.apps.browse")}
+        <IconArrowUpRight />
+      </a>
+    </Button>
+  );
+}
+
+function CreateAppAction({ href }: { href: string }) {
+  const t = useT();
+  return (
+    <Button asChild size="sm">
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        {t("agentChat.chatFirst.createApp")}
         <IconArrowUpRight />
       </a>
     </Button>
