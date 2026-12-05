@@ -21,6 +21,7 @@ await test("read-only QA allows authenticated workspace navigation and explicit 
 
 await test("read-only QA rejects unsafe methods, cleanup, and extra auth steps", () => {
   const app = "decks-2";
+  assert.doesNotThrow(() => assertReadOnlyQaTarget({ app }));
   assert.throws(
     () => assertReadOnlyQaTarget({ app, cleanup: [{ action: "delete-deck" }] }),
     /no cleanup/,
