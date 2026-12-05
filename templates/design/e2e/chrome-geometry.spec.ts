@@ -234,7 +234,7 @@ async function assertLayersChrome(page: Page): Promise<void> {
   expect(iconGeometry.height).toBe(APP_GEOMETRY_CONTRACT.layerRowIconSize);
   const level = Number(await row.getAttribute("aria-level"));
   expect(level).toBeGreaterThan(1);
-  expect(Number.parseFloat(rowGeometry.styles["padding-left"])).toBe(
+  expect(Number.parseFloat(rowGeometry.styles["padding-left"] ?? "")).toBe(
     APP_GEOMETRY_CONTRACT.layerRowInset +
       (level - 1) * APP_GEOMETRY_CONTRACT.layerIndentWidth,
   );

@@ -217,11 +217,12 @@ test("gradient fill trigger stays inside its cell and opens from one click", asy
   expect(handleBox!.x + handleBox!.width).toBeLessThanOrEqual(
     triggerBox!.x + 0.5,
   );
-  if (!triggerBox || !rowBox) throw new Error("fill row boxes are missing");
+  if (!triggerBox || !rowBox || !cellBox)
+    throw new Error("fill row boxes are missing");
   // oracle-change: ENG-14616 widens the inspector's side margin, and the row handle that fills it, from 8px to 16px; the handle now sits in the margin beside the row, so the picker cell starts at the row edge.
-  expect(cellBox!.x - rowBox.x).toBeCloseTo(0, 0);
+  expect(cellBox.x - rowBox.x).toBeCloseTo(0, 0);
   expect(triggerBox!.x + triggerBox!.width).toBeLessThanOrEqual(
-    cellBox!.x + cellBox!.width + 0.5,
+    cellBox.x + cellBox.width + 0.5,
   );
   expect(triggerBox!.x + triggerBox!.width).toBeLessThanOrEqual(
     eyeBox!.x + 0.5,

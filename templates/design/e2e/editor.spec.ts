@@ -253,7 +253,9 @@ test("share dialog uses editor panel chrome", async ({ app }) => {
   // oracle-change: the share panel is one body without a Share options tab strip or Share link tab, so the dialog itself is measured
   const dialog = page.getByRole("dialog", { name: "Share", exact: true });
   await expect(dialog).toBeVisible();
-  expect((await dialog.boundingBox())!.width).toBeLessThanOrEqual(650);
+  const dialogBox = await dialog.boundingBox();
+  if (!dialogBox) throw new Error("share dialog is not visible");
+  expect(dialogBox.width).toBeLessThanOrEqual(650);
 
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {
     origin: new URL(page.url()).origin,
@@ -278,7 +280,8 @@ test("share dialog uses editor panel chrome", async ({ app }) => {
     .first();
   await expect(accessOption).toBeVisible();
   await expect(dialog).toBeVisible();
-  const optionBox = (await accessOption.boundingBox())!;
+  const optionBox = await accessOption.boundingBox();
+  if (!optionBox) throw new Error("access option is not visible");
   expect(
     await accessOption.evaluate(
       (node, point) =>

@@ -34,7 +34,6 @@ async function sectionTitles(page: Page): Promise<string[]> {
     .allTextContents();
 }
 
-// A text layer's sections, top to bottom.
 // oracle-change: the Responsive section was removed from the inspector
 // oracle-change: the rebuilt inspector merges Position and Auto layout into one Layout section
 const TEXT_LAYER_SECTIONS = [
@@ -126,10 +125,15 @@ test("puts the header and every section header on one shared grid box", async ({
       elements.map((element) => element.getBoundingClientRect().width),
     );
   expect(titleEdges.length).toBeGreaterThan(TEXT_LAYER_SECTIONS.length);
+  const [firstEdge] = titleEdges;
+  const [firstWidth] = sectionWidths;
+  if (firstEdge === undefined || firstWidth === undefined) {
+    throw new Error("no inspector section headers were measured");
+  }
   for (const edge of titleEdges) {
-    expect(edge).toBeCloseTo(titleEdges[0]!, 0);
+    expect(edge).toBeCloseTo(firstEdge, 0);
   }
   for (const width of sectionWidths) {
-    expect(width).toBeCloseTo(sectionWidths[0]!, 0);
+    expect(width).toBeCloseTo(firstWidth, 0);
   }
 });

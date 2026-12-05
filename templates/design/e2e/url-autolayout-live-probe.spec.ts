@@ -1564,7 +1564,6 @@ test.describe("URL-backed live auto-layout probe", () => {
     expect(await groupAMarginTop()).toBe("4px");
     expect(await liveFlowOrder(page)).toStrictEqual(["v1", "v2", "v3"]);
 
-    // Style preview: Group A's top margin.
     // oracle-change: Group A is a block layer without auto layout, so the inspector offers its margin and not its padding.
     const groupABox = await groupA.boundingBox();
     if (!groupABox) throw new Error("Group A has no box");

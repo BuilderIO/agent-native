@@ -883,9 +883,9 @@ test.describe("groups", () => {
         }
         const { left, top, width, height } = element.getBoundingClientRect();
         // The knob's centre, and the pointer's value, stop half a knob short of each end.
-        const knob = element
-          .querySelector(".color-slider-thumb")!
-          .getBoundingClientRect();
+        const thumb = element.querySelector(".color-slider-thumb");
+        if (!thumb) throw new Error("opacity slider has no thumb");
+        const knob = thumb.getBoundingClientRect();
         return { x: left, y: top, width, height, inset: knob.width / 2 };
       });
       const y = rect.y + rect.height / 2;
