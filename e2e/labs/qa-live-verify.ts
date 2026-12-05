@@ -24,7 +24,12 @@ import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
+  shouldPrepareCalendarQaFixture,
 } from "./qa-read-only.ts";
+import {
+  prepareCalendarQaFixture,
+  type CalendarQaFixtureSeedResult,
+} from "./qa-calendar-fixture.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
 import {
@@ -793,6 +798,41 @@ async function main() {
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
     });
+    if (shouldPrepareCalendarQaFixture(target.app, readOnlyMode)) {
+      await timed("prepare Calendar-2 QA calendar", async () => {
+        const settings = await callAction<{
+          displayTimeZones?: { id: string; role: string }[];
+        }>(page, "get-calendar-view-settings", {}, "GET");
+        const calendarFixture = await prepareCalendarQaFixture({
+          now: new Date(),
+          displayTimeZone:
+            settings.displayTimeZones?.find(({ role }) => role === "primary")
+              ?.id ?? null,
+          browserTimeZone: await page.evaluate(
+            () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+          ),
+          seed: (input) =>
+            callAction<CalendarQaFixtureSeedResult>(
+              page,
+              "seed-demo-calendar",
+              input,
+            ),
+          reload: async () => {
+            await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+            await page
+              .locator('button[aria-label="Calendar view"]')
+              .first()
+              .waitFor({ state: "visible", timeout: 30_000 });
+          },
+        });
+        receipt.calendarFixture = {
+          created: calendarFixture.created,
+          calendarCount: calendarFixture.calendarCount,
+          eventCount: calendarFixture.eventCount,
+          refused: calendarFixture.refused,
+        };
+      });
+    }
     buildEvidence.before = await readQaBuildEvidence(
       page,
       appBase,

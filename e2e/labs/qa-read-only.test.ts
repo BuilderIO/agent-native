@@ -4,7 +4,14 @@ import test from "node:test";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
+  shouldPrepareCalendarQaFixture,
 } from "./qa-read-only.ts";
+
+await test("Calendar-2 fixtures prepare every writable QA target", () => {
+  assert.equal(shouldPrepareCalendarQaFixture("calendar-2", false), true);
+  assert.equal(shouldPrepareCalendarQaFixture("calendar-2", true), false);
+  assert.equal(shouldPrepareCalendarQaFixture("forms-2", false), false);
+});
 
 await test("read-only QA allows authenticated workspace navigation and explicit GET actions", () => {
   assert.doesNotThrow(() =>
