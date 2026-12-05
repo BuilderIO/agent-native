@@ -65,5 +65,9 @@ await test("includes only the Labs pathname in sign-in failure context", () => {
     ),
     "/meeting-notes-2/sign-in",
   );
+  assert.equal(
+    qaEmailLinkFailurePath("https://example.test/sign-in?token=private"),
+    null,
+  );
   assert.equal(qaEmailLinkFailurePath("about:blank"), null);
 });

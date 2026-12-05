@@ -45,7 +45,40 @@ export function labsQaEmailLink(
   return link;
 }
 
-export function formatQaEmailLinkFailure(stage: string): string {
+const SIGN_IN_STAGES = [
+  "prepare the QA mailbox",
+  "navigate to the sign-in page",
+  "verify the sign-in page origin",
+  "wait for the sign-in form",
+  "fill the sign-in email",
+  "submit the sign-in form",
+  "wait for the magic-link confirmation",
+  "receive the QA email",
+  "validate the QA email link",
+  "open the QA email link",
+  "verify the QA email-link landing",
+  "submit the email-link confirmation",
+  "wait for the signed-in redirect",
+  "verify the QA browser identity",
+] as const;
+
+export type SignInStage = (typeof SIGN_IN_STAGES)[number];
+
+const QA_BROWSER_SETUP_STAGES = [
+  "prepare the QA browser",
+  "start the Browserbase session",
+  "connect to the Browserbase session",
+  "launch the local browser",
+  "prepare the browser page",
+] as const;
+
+export type QaEmailLinkFailureStage =
+  | SignInStage
+  | (typeof QA_BROWSER_SETUP_STAGES)[number];
+
+export function formatQaEmailLinkFailure(
+  stage: QaEmailLinkFailureStage,
+): string {
   return `QA email-link verification did not complete while trying to ${stage}`;
 }
 

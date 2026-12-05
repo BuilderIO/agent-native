@@ -14,6 +14,8 @@ import {
   LABS_QA_ORIGIN,
   labsQaEmailLink,
   qaEmailLinkFailurePath,
+  type QaEmailLinkFailureStage,
+  type SignInStage,
 } from "./qa-email-link.ts";
 import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
 import {
@@ -334,7 +336,7 @@ function qaSlotEmail(qaSlot = slot): string {
   return `qa-fleet-${qaSlot}@${serverId}.mailosaur.net`.toLowerCase();
 }
 
-const DIAGNOSED_SIGN_IN_STAGES = [
+const DIAGNOSED_SIGN_IN_STAGES: readonly SignInStage[] = [
   "navigate to the sign-in page",
   "wait for the sign-in form",
   "fill the sign-in email",
@@ -357,20 +359,11 @@ async function bestEffort<T>(work: Promise<T>): Promise<T | "unavailable"> {
 
 async function collectSignInDiagnostics(
   page: Page,
-  stage: string,
+  stage: SignInStage,
   error: unknown,
 ) {
-  const url = (() => {
-    try {
-      const u = new URL(page.url());
-      return u.origin + u.pathname;
-    } catch {
-      return "unknown";
-    }
-  })();
   const diagnostics = {
     stage,
-    url,
     cause: (error instanceof Error ? error.message : String(error))
       .split("\n")[0]
       .slice(0, 300),
@@ -394,7 +387,7 @@ async function collectSignInDiagnostics(
 }
 
 async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
-  let stage = "prepare the QA mailbox";
+  let stage: SignInStage = "prepare the QA mailbox";
   try {
     const email = qaSlotEmail(qaSlot);
     stage = "navigate to the sign-in page";
@@ -682,7 +675,7 @@ async function main() {
   let activePage: Page | undefined;
   let sessionId: string | undefined;
   let failure: string | undefined;
-  let setupStage = "prepare the QA browser";
+  let setupStage: QaEmailLinkFailureStage = "prepare the QA browser";
   let identityVerified = false;
   const cleanups: (() => Promise<void>)[] = [];
   try {
@@ -838,16 +831,20 @@ async function main() {
     const signInFailed = steps.some(
       (step) => step.step === qaEmailLinkSignInStep && !step.ok,
     );
-    if (err instanceof Error && err.cause instanceof QaSignInError) {
-      receipt.signInDiagnostics = err.cause.diagnostics;
-    }
     failure =
       emailLinkMode && !identityVerified && !signInFailed
         ? formatQaEmailLinkFailure(setupStage)
         : detail;
     const page = activePage;
     if (page && signInFailed) {
-      receipt.signInFailurePath = qaEmailLinkFailurePath(page.url());
+      const diagnostics =
+        err instanceof Error && err.cause instanceof QaSignInError
+          ? err.cause.diagnostics
+          : undefined;
+      receipt.signInDiagnostics = {
+        ...diagnostics,
+        url: qaEmailLinkFailurePath(page.url()),
+      };
     }
     if (page && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {
