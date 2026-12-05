@@ -1686,7 +1686,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   h1 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; color: #fff; }
   .subtitle { font-size: 0.8125rem; color: #888; margin-bottom: 1.5rem; }
   .local-dev-available .subtitle { margin-bottom: 0.75rem; }
-  .tabs {
+  :is(.tabs, .auth-tabs) {
     display: inline-flex;
     width: 100%;
     padding: 4px;
@@ -1694,7 +1694,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     background: rgba(255,255,255,0.06);
     border-radius: 8px;
   }
-  .tabs[hidden] { display: none; }
+  :is(.tabs, .auth-tabs)[hidden] { display: none; }
   .tab {
     flex: 1;
     padding: 0.5rem 0.75rem;
@@ -1714,7 +1714,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   .tab:hover:not(.active) { color: #bbb; }
   .form:not(.auth-fields) { display: none; }
   .form.active { display: block; }
-  .card.verifying .tabs,
+  .card.verifying :is(.tabs, .auth-tabs),
   .card.verifying #google-btn,
   .card.verifying #google-err,
   .card.verifying #auth-divider,

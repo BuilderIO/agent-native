@@ -14,13 +14,13 @@ body:has(.hosted-sign-in) {
   padding: var(--space-9) var(--space-4);
 }
 
-.hosted-sign-in :is(.auth-centered, .form-panel) > .sign-in-form {
+.hosted-sign-in .hosted-sign-in-card {
   max-width: calc(var(--space-9) * 6);
   margin-inline: auto;
   align-self: center;
 }
 
-.hosted-sign-in .form-panel > .sign-in-form {
+.hosted-sign-in .form-panel > .hosted-sign-in-card {
   margin-block: auto;
 }
 
@@ -29,7 +29,7 @@ body:has(.hosted-sign-in) {
   flex: none;
 }
 
-.hosted-sign-in .sign-in-form h1 {
+.hosted-sign-in .hosted-sign-in-card h1 {
   margin: 0;
   color: var(--fg-default);
   text-align: center;
@@ -38,7 +38,7 @@ body:has(.hosted-sign-in) {
   overflow-wrap: anywhere;
 }
 
-.hosted-sign-in .sign-in-form .subtitle {
+.hosted-sign-in .hosted-sign-in-card .subtitle {
   margin: 0;
   color: var(--fg-muted);
   text-align: center;
@@ -57,11 +57,7 @@ body:has(.hosted-sign-in) {
   display: none;
 }
 
-.hosted-sign-in .auth-fields .input {
-  width: 100%;
-}
-
-.hosted-sign-in .tabs {
+.hosted-sign-in .auth-tabs {
   background: var(--fill-neutral);
   margin: 0;
 }
@@ -76,33 +72,28 @@ body:has(.hosted-sign-in) {
   box-shadow: var(--shadow-1);
 }
 
-.hosted-sign-in .sign-in-form :is(.auth-mode-switch, .legal-note) {
+.hosted-sign-in .hosted-sign-in-card :is(.auth-mode-switch, .legal-note) {
   margin: 0;
   text-align: center;
 }
 
 .hosted-sign-in
-  .sign-in-form
+  .hosted-sign-in-card
   :is(.link-button, .legal-note, .legal-note a, .magic-link-success-copy) {
   color: var(--fg-muted);
 }
 
-.hosted-sign-in .sign-in-form :is(.link-button, .legal-note a):hover {
+.hosted-sign-in .hosted-sign-in-card :is(.link-button, .legal-note a):hover {
   color: var(--fg-default);
   text-decoration: underline;
 }
 
-.hosted-sign-in .sign-in-form :is(.msg.error, .google-error) {
+.hosted-sign-in .hosted-sign-in-card :is(.msg.error, .google-error) {
   color: var(--fg-danger);
 }
 
-.hosted-sign-in .sign-in-form .msg.success {
+.hosted-sign-in .hosted-sign-in-card .msg.success {
   color: var(--status-success-fg);
-}
-
-.hosted-sign-in .google-signin > .button svg {
-  width: var(--control-icon-size-4);
-  height: var(--control-icon-size-4);
 }
 
 .hosted-sign-in .hosted-sign-in-pending {
@@ -129,22 +120,22 @@ body:has(.hosted-sign-in) {
   filter: grayscale(1) brightness(0) invert(1);
 }
 
-.hosted-sign-in .card label:not(.field-label) {
+.hosted-sign-in .hosted-sign-in-card .auth-legacy-form label {
   color: var(--fg-muted);
 }
 
-.hosted-sign-in .card input:not(.input-control) {
+.hosted-sign-in .hosted-sign-in-card .auth-legacy-form input {
   background: var(--fill-field);
   color: var(--fg-default);
   border-color: var(--line-strong);
 }
 
-.hosted-sign-in .card input:not(.input-control):focus {
+.hosted-sign-in .hosted-sign-in-card .auth-legacy-form input:focus {
   outline: var(--focus-ring-width) solid var(--line-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
-.hosted-sign-in .card input:not(.input-control)::placeholder {
+.hosted-sign-in .hosted-sign-in-card .auth-legacy-form input::placeholder {
   color: var(--fg-subtle);
 }
 

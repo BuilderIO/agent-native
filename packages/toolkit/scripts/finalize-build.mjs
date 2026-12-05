@@ -43,8 +43,6 @@ for (const outputFile of walk("dist")) {
   const source = readFileSync(outputFile, "utf8");
   const rewritten = source
     .replace(/(["'])(\.\.?\/[^"']+\.wgsl)\?raw\1/g, "$1$2.js$1")
-    // Vite handles these imports from source. The published Node renderer
-    // needs the same styles even when the host does not run Vite.
     .replace(
       /^import (\w+) from "([^"]+\.css)\?raw";$/gm,
       (_match, name, specifier) => {

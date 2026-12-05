@@ -11,7 +11,6 @@ import signInForm from "@agent-native/design-system/parts/sign-in-form.css?raw";
 import theme from "@agent-native/design-system/themes/baseline.css?raw";
 import tokens from "@agent-native/design-system/tokens.css?raw";
 
-// Auth has its own document, outside the app's styles and theme provider.
 export function syncHostedSignInTheme() {
   const media = matchMedia("(prefers-color-scheme: dark)");
   const apply = () =>

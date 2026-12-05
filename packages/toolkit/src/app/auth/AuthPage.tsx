@@ -2508,6 +2508,7 @@ export function AuthPage(props: AuthPageProps) {
       view === "magicLink" ||
       view === "googleOnly");
   const cardClassName = [
+    "hosted-sign-in-card",
     localDevAvailable ? "local-dev-available" : "",
     view === "verification" ? "verifying" : "",
     view === "magicLinkSent" ? "magic-link-complete" : "",
@@ -2598,7 +2599,7 @@ export function AuthPage(props: AuthPageProps) {
     <PreHydrationFieldset ready={mounted}>
       <AuthForm
         id="signup-form"
-        {...(view === "signup" ? { className: "active" } : {})}
+        className={`auth-legacy-form ${view === "signup" ? "active" : ""}`}
         onSubmit={(event) => void handleSignup(event)}
         fields={[
           {
@@ -2805,7 +2806,7 @@ export function AuthPage(props: AuthPageProps) {
         {organizationSsoEnabled && !googleOnly ? (
           <form
             id="organization-sso-form"
-            className="sso-signin"
+            className="sso-signin auth-legacy-form"
             onSubmit={handleOrganizationSso}
           >
             <PreHydrationFieldset ready={mounted}>
@@ -2897,7 +2898,7 @@ export function AuthPage(props: AuthPageProps) {
         ) : null}
         {!googleOnly ? (
           <div
-            className="tabs"
+            className="auth-tabs"
             id="auth-tabs"
             role="tablist"
             onKeyDown={(event) => {
@@ -3060,7 +3061,7 @@ export function AuthPage(props: AuthPageProps) {
         </div>
         <form
           id="two-factor-form"
-          className={`form ${view === "twoFactor" ? "active" : ""}`}
+          className={`form auth-legacy-form ${view === "twoFactor" ? "active" : ""}`}
           onSubmit={handleTwoFactor}
         >
           <PreHydrationFieldset ready={mounted}>
@@ -3197,7 +3198,7 @@ export function AuthPage(props: AuthPageProps) {
           role={googleOnly ? undefined : "tabpanel"}
           aria-labelledby={googleOnly ? undefined : "auth-login-tab"}
           hidden={view !== "forgot"}
-          className={`form ${view === "forgot" ? "active" : ""}`}
+          className={`form auth-legacy-form ${view === "forgot" ? "active" : ""}`}
           onSubmit={handleForgot}
         >
           <PreHydrationFieldset ready={mounted}>

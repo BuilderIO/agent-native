@@ -49,8 +49,6 @@ export function SignInFormField({
   return (
     <Field name={props.name}>
       <FieldLabel htmlFor={controlId}>{label}</FieldLabel>
-      {/* Base UI registers the explicit ID after hydration. Keep its first
-          markup associated with the visible label too. */}
       <Input
         size="lg"
         id={controlId}
