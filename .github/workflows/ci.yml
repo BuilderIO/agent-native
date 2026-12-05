@@ -2722,6 +2722,9 @@ jobs:
           scripts/guard-no-unscoped-queries.test.ts
           scripts/guard-no-heavy-dashboard-list-reads.test.ts
 
+      - name: Test live QA sign-in guards
+        run: node --test e2e/labs/qa-sign-in-selectors.test.ts e2e/labs/qa-email-link.test.ts
+
       - name: Restore fast-guards Rust binary cache
         id: fast-guards-cache
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3

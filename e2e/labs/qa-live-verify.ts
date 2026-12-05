@@ -20,6 +20,7 @@ import { validateSharedObjectTarget } from "./qa-shared-target.ts";
 import {
   QA_SIGN_IN_PATH,
   QA_SIGN_IN_SELECTORS,
+  signInRefusalNotice,
 } from "./qa-sign-in-selectors.ts";
 
 type Step =
@@ -436,11 +437,15 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     stage = "verify the QA browser identity";
     await assertQaIdentity(page, email);
   } catch (error) {
+    const diagnostics = DIAGNOSED_SIGN_IN_STAGES.includes(stage)
+      ? await collectSignInDiagnostics(page, stage, error)
+      : undefined;
+    const notice = signInRefusalNotice(diagnostics?.text);
     throw new QaSignInError(
-      "QA email-link verification could not " + stage,
-      DIAGNOSED_SIGN_IN_STAGES.includes(stage)
-        ? await collectSignInDiagnostics(page, stage, error)
-        : undefined,
+      "QA email-link verification could not " +
+        stage +
+        (notice ? ` (Labs refused to send the link: "${notice}")` : ""),
+      diagnostics,
     );
   }
 }

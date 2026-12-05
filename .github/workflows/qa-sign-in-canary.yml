@@ -1,0 +1,45 @@
+name: QA sign-in canary
+run-name: QA sign-in canary (QA email link)
+# The one place the live QA email-link path runs on a schedule. Every other
+# live verify signs in with the QA password: each email-link sign-in sends a
+# real email, and hundreds of them a day exhausted the provider.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-sign-in-canary
+  cancel-in-progress: false
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MAILOSAUR_API_KEY: ${{ secrets.MAILOSAUR_API_KEY }}
+      MAILOSAUR_SERVER_ID: ${{ secrets.MAILOSAUR_SERVER_ID }}
+      BROWSERBASE_API_KEY: ${{ secrets.BROWSERBASE_API_KEY }}
+      QA_TARGET: mail-2
+      QA_PROVIDER: browserbase
+      QA_VERIFY_AUTH: qa-email-link
+      QA_SLOT: "5"
+      QA_HOST: labs.agent-native.com
+      QA_REF: sign-in-canary
+      QA_OUT_DIR: artifacts/qa-sign-in-canary
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Install Playwright
+        run: npm install --prefix e2e/labs --no-save --no-package-lock --ignore-scripts @playwright/test@1.63.0
+      - name: Sign in with a QA email link
+        run: node e2e/labs/qa-live-verify.ts
+      - name: Upload receipt
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: qa-sign-in-canary
+          path: artifacts/qa-sign-in-canary
+          if-no-files-found: error
