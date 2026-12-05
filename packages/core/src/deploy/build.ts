@@ -131,6 +131,10 @@ import {
   IMMUTABLE_ASSET_CACHE_HEADERS,
   prefixAssetPath,
 } from "./immutable-assets.js";
+import {
+  buildLazyActionRegistry,
+  lazyActionRegistryPlugin,
+} from "./lazy-action-registry.js";
 import { writeNetlifyStaticHeaders } from "./netlify-static-headers.js";
 import {
   discoverPlugins,
@@ -6743,6 +6747,10 @@ export default bundle;
   const pathAliases: Record<string, string> = {};
   if (fs.existsSync(appDir)) pathAliases["@"] = appDir;
   if (fs.existsSync(sharedDir)) pathAliases["@shared"] = sharedDir;
+  const lazyActionRegistryPath = await buildLazyActionRegistry(
+    cwd,
+    pathAliases,
+  );
 
   const providedPluginsNitroPlugin = await writeProvidedPluginsNitroPlugin();
   const awsLambdaStreaming = isAwsLambdaStreamingBuild(
@@ -6829,6 +6837,9 @@ export default bundle;
         ? { external: ["yjs", ...optionalPeerExternals] }
         : {}),
       plugins: [
+        ...(lazyActionRegistryPath
+          ? [lazyActionRegistryPlugin(cwd, lazyActionRegistryPath)]
+          : []),
         ...(preset.startsWith("cloudflare")
           ? [createCloudflareModuleStubPlugin()]
           : []),
