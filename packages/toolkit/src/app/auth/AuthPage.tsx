@@ -2591,7 +2591,7 @@ export function AuthPage(props: AuthPageProps) {
     <PreHydrationFieldset ready={browserLocationReady}>
       <AuthForm
         id="signup-form"
-        className={view === "signup" ? "active" : undefined}
+        {...(view === "signup" ? { className: "active" } : {})}
         onSubmit={(event) => void handleSignup(event)}
         fields={[
           {
