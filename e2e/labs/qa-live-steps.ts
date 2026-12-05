@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 
 import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
-import { QA_SIGN_IN_PATH, runFreshQaSignIn } from "./qa-sign-in-selectors.ts";
+import { QA_SIGN_IN_PATH } from "./qa-sign-in-selectors.ts";
 
 export type QaStep =
   | { goto: string }
@@ -41,13 +41,19 @@ export type QaStepRuntime = {
   shot: (page: Page, name: string) => Promise<void>;
 };
 
-export async function signInThroughUi(
-  page: Page,
-  appBase: string,
-  email: string,
-  password: string,
-  assertIdentity: (page: Page, email: string) => Promise<void>,
-): Promise<void> {
+export async function signInThroughUi({
+  page,
+  appBase,
+  email,
+  password,
+  assertIdentity,
+}: {
+  page: Page;
+  appBase: string;
+  email: string;
+  password: string;
+  assertIdentity: (page: Page, email: string) => Promise<void>;
+}): Promise<void> {
   await page.goto(`${appBase}${QA_SIGN_IN_PATH}`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
@@ -103,7 +109,9 @@ export async function runStep(
   else if ("freshSignIn" in s) {
     const signIn = runtime.repeatSignIn;
     if (!signIn) throw new Error("QA sign-in is unavailable");
-    await runFreshQaSignIn(page, () => signIn(page));
+    await page.goto("about:blank");
+    await page.context().clearCookies();
+    await signIn(page);
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   else if ("expectUrl" in s)

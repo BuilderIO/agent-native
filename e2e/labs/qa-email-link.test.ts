@@ -58,13 +58,13 @@ await test("password sign-in navigates directly to the sign-in route", async () 
   } as unknown as Page;
 
   await assert.rejects(
-    signInThroughUi(
+    signInThroughUi({
       page,
-      "https://labs.agent-native.com/analytics-2",
-      "qa@example.test",
-      "password",
-      async () => {},
-    ),
+      appBase: "https://labs.agent-native.com/analytics-2",
+      email: "qa@example.test",
+      password: "password",
+      assertIdentity: async () => {},
+    }),
     /stop before page interaction/,
   );
 

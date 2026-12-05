@@ -463,7 +463,13 @@ async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
   await prepareUser(slot, { readOnly: readOnlyMode });
   const { email, password } = qaIdentity(slot);
   return (page) =>
-    signInThroughUi(page, appBase, email, password, assertQaIdentity);
+    signInThroughUi({
+      page,
+      appBase,
+      email,
+      password,
+      assertIdentity: assertQaIdentity,
+    });
 }
 
 interface Readback {

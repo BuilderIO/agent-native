@@ -1,16 +1,5 @@
 export const QA_SIGN_IN_PATH = "/sign-in";
 
-export async function runFreshQaSignIn(
-  page: {
-    goto(url: string): Promise<unknown>;
-    context(): { clearCookies(): Promise<void> };
-  },
-  signIn: () => Promise<void>,
-): Promise<void> {
-  await page.goto("about:blank");
-  await page.context().clearCookies();
-  await signIn();
-}
 export const QA_SIGN_IN_SELECTORS = {
   form: "#magic-link-form",
   email: "#m-email",
