@@ -4,6 +4,10 @@ import {
   invalidateClientStatusRequest,
   type ClientStatusResult,
 } from "./client-status-requests.js";
+import {
+  subscribeSessionInvalidation,
+  subscribeSessionScope,
+} from "./session-identity.js";
 
 export type AgentEngineConfiguredState =
   | "unknown"
@@ -65,10 +69,12 @@ interface ReadinessSubscriber {
 
 interface AgentEngineReadinessStore {
   key: string;
+  setupHintKey: string;
   statusUrl: string;
   source?: AgentEngineReadinessSource;
   state: AgentEngineConfiguredState;
   resolvedAt: number;
+  answerRevision: number;
   lastUsedAt: number;
   inFlight: Promise<AgentEngineConfiguredState> | null;
   revision: number;
@@ -76,6 +82,7 @@ interface AgentEngineReadinessStore {
 }
 
 const stores = new Map<string, AgentEngineReadinessStore>();
+const lastAnswersByKey = new Map<string, "configured" | "missing">();
 const pendingRefreshStores = new Set<AgentEngineReadinessStore>();
 let eventsInstalled = false;
 let invalidationQueued = false;
@@ -161,6 +168,30 @@ function normalizedHeaderEntries(headers: HeadersInit): [string, string[]][] {
     .map(([name, values]) => [name, values]);
 }
 
+function setupHintKeyFor(
+  statusUrl: string,
+  source: AgentEngineReadinessSource | undefined,
+  storeKey: string,
+): string {
+  if (
+    typeof window === "undefined" ||
+    (source?.fetch && source.fetch !== globalThis.fetch) ||
+    source?.headers ||
+    source?.credentials === "omit"
+  ) {
+    return storeKey;
+  }
+  const canonicalUrl = canonicalStatusUrl(statusUrl);
+  try {
+    if (new URL(canonicalUrl).origin === window.location.origin) {
+      return `same-origin:${canonicalUrl}`;
+    }
+  } catch {
+    return storeKey;
+  }
+  return storeKey;
+}
+
 function readinessSourceKey(
   statusUrl: string,
   source?: AgentEngineReadinessSource,
@@ -225,14 +256,17 @@ function storeFor(
   const statusUrl =
     source?.statusUrl ?? agentNativePath(AGENT_ENGINE_STATUS_PATH);
   const key = readinessSourceKey(statusUrl, source);
+  const setupHintKey = setupHintKeyFor(statusUrl, source, key);
   let store = stores.get(key);
   if (!store) {
     store = {
       key,
+      setupHintKey,
       statusUrl,
       ...(source ? { source } : {}),
       state: "unknown",
       resolvedAt: 0,
+      answerRevision: 0,
       lastUsedAt: now,
       inFlight: null,
       revision: 0,
@@ -247,11 +281,26 @@ function storeFor(
   return store;
 }
 
+function rememberLastAnswer(
+  store: AgentEngineReadinessStore,
+  answer: "configured" | "missing",
+): void {
+  lastAnswersByKey.delete(store.setupHintKey);
+  lastAnswersByKey.set(store.setupHintKey, answer);
+  store.answerRevision += 1;
+  while (lastAnswersByKey.size > MAX_READINESS_STORES) {
+    const oldestKey = lastAnswersByKey.keys().next().value;
+    if (oldestKey === undefined) break;
+    lastAnswersByKey.delete(oldestKey);
+  }
+}
+
 function publish(
   store: AgentEngineReadinessStore,
   nextState: AgentEngineConfiguredState,
+  force = false,
 ): void {
-  if (store.state === nextState) return;
+  if (store.state === nextState && !force) return;
   store.state = nextState;
   for (const listener of store.listeners.keys()) listener();
 }
@@ -297,6 +346,18 @@ function refreshStores(scope?: { tabId?: unknown; threadId?: unknown }): void {
 function installInvalidationEvents(): void {
   if (eventsInstalled || typeof window === "undefined") return;
   eventsInstalled = true;
+  const resetSessionReadiness = () => {
+    lastAnswersByKey.clear();
+    pendingRefreshStores.clear();
+    invalidationQueued = false;
+    for (const store of stores.values()) {
+      invalidateStore(store);
+      store.answerRevision += 1;
+      publish(store, "unknown");
+    }
+  };
+  subscribeSessionInvalidation(resetSessionReadiness);
+  subscribeSessionScope(resetSessionReadiness);
   window.addEventListener("agent-engine:configured-changed", () => {
     for (const store of stores.values()) invalidateStore(store);
     refreshStores();
@@ -479,6 +540,30 @@ export function getAgentEngineReadiness(
   return storeFor(source).state;
 }
 
+/**
+ * Whether a setup affordance should stay visible: the status says setup is
+ * missing, or it is currently unreadable and the last authoritative answer
+ * said missing. It is a UI hint only; `state` and dispatch stay truthful.
+ */
+export function getAgentEngineReadinessAnswerRevision(
+  source?: AgentEngineReadinessSource,
+): number {
+  installInvalidationEvents();
+  return storeFor(source).answerRevision;
+}
+
+export function getAgentEngineSetupHint(
+  source?: AgentEngineReadinessSource,
+): boolean {
+  installInvalidationEvents();
+  const store = storeFor(source);
+  return (
+    store.state === "missing" ||
+    (store.state === "unavailable" &&
+      lastAnswersByKey.get(store.setupHintKey) === "missing")
+  );
+}
+
 export function subscribeAgentEngineReadiness(
   listener: () => void,
   options?: {
@@ -562,8 +647,11 @@ async function ensureStoreReadiness(
         publish(store, "unavailable");
         return nextState;
       }
+      const authoritative =
+        nextState === "configured" || nextState === "missing";
+      if (authoritative) rememberLastAnswer(store, nextState);
       store.resolvedAt = Date.now();
-      publish(store, nextState);
+      publish(store, nextState, authoritative);
       return nextState;
     })
     .finally(() => {
@@ -619,6 +707,7 @@ export function resetAgentEngineReadinessForTests(): void {
     invalidateClientStatusRequest(store.statusUrl);
   }
   stores.clear();
+  lastAnswersByKey.clear();
   pendingRefreshStores.clear();
   invalidationQueued = false;
 }

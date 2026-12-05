@@ -958,7 +958,7 @@ describe("background agent sessions through the agent-chat plugin", () => {
     harness.requireAgentChatAiSetup.mockRejectedValueOnce(
       Object.assign(new Error("Connect AI first"), {
         statusCode: 403,
-        data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED" },
+        data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED", state: "missing" },
       }),
     );
 

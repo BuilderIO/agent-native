@@ -126,6 +126,8 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "agentChat.common.connect": "Connect",
         "agentChat.common.continue": "Continue",
         "agentChat.common.retry": "Retry",
+        "agentChat.setup.providerStatusUnavailable":
+          "Couldn't confirm AI is ready.",
         "agentChat.common.details": "Details",
         "agentChat.common.dismiss": "Dismiss",
         "agentChat.common.copied": "Copied",
@@ -1761,6 +1763,84 @@ describe("run recovery surfaces", () => {
     });
     expect(onRetry).toHaveBeenCalledTimes(1);
     expect((retryButton as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("labels the setup card unavailable and keeps Connect and a repeatable Retry", async () => {
+    const onRetry = vi.fn();
+    const card = (statusUnavailable: boolean) => (
+      <AgentNativeI18nProvider
+        initialLocale="en-US"
+        initialPreference="en-US"
+        persistPreference={false}
+      >
+        <BuilderSetupCard
+          statusUnavailable={statusUnavailable}
+          onRetry={onRetry}
+        />
+      </AgentNativeI18nProvider>
+    );
+    const retryButton = () =>
+      container.querySelector<HTMLButtonElement>('button[aria-label="Retry"]');
+
+    await act(async () => root.render(card(false)));
+    await act(async () => retryButton()?.click());
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    expect(retryButton()?.disabled).toBe(true);
+
+    await act(async () => root.render(card(true)));
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "Couldn't confirm AI is ready.",
+    );
+    expect(container.textContent).not.toContain("Connect AI");
+    expect(
+      [...container.querySelectorAll("button")].some(
+        (button) => button.textContent.trim() === "Use Builder.io",
+      ),
+    ).toBe(true);
+    expect(retryButton()?.disabled).toBe(false);
+
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    expect(onRetry).toHaveBeenCalledTimes(3);
+
+    await act(async () => root.render(card(false)));
+    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(container.textContent).toContain("Connect AI");
+  });
+
+  it("keeps the Connect AI label and a repeatable Retry when only retryRepeatable is set", async () => {
+    const onRetry = vi.fn();
+    const card = (retryRepeatable: boolean) => (
+      <AgentNativeI18nProvider
+        initialLocale="en-US"
+        initialPreference="en-US"
+        persistPreference={false}
+      >
+        <BuilderSetupCard retryRepeatable={retryRepeatable} onRetry={onRetry} />
+      </AgentNativeI18nProvider>
+    );
+    const retryButton = () =>
+      container.querySelector<HTMLButtonElement>('button[aria-label="Retry"]');
+
+    await act(async () => root.render(card(true)));
+    expect(container.textContent).toContain("Connect AI");
+    expect(container.querySelector('[role="status"]')).toBeNull();
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    expect(onRetry).toHaveBeenCalledTimes(2);
+
+    onRetry.mockClear();
+    await act(async () => root.render(card(false)));
+    await act(async () => {
+      retryButton()?.click();
+      retryButton()?.click();
+    });
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    expect(retryButton()?.disabled).toBe(true);
   });
 
   it("keeps the Builder mark out of the shared Use Builder.io button", async () => {

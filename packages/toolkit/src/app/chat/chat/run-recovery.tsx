@@ -563,11 +563,13 @@ export function BuilderSetupContent({
   onConnected,
   onRetry,
   retryDisabled = false,
+  statusUnavailable = false,
   layout = "default",
 }: {
   onConnected?: () => void;
   onRetry?: () => void;
   retryDisabled?: boolean;
+  statusUnavailable?: boolean;
   layout?: BuilderSetupCardLayout;
 }) {
   const t = useT();
@@ -688,9 +690,17 @@ export function BuilderSetupContent({
           on the first line. */}
       <div className="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1.5">
         <div className="agent-builder-setup-card__copy me-auto flex min-h-6 min-w-0 items-center gap-1">
-          <h3 className="truncate text-[13px] font-medium text-foreground">
-            {t("agentPanel.connectAi", { defaultValue: "Connect AI" })}
-          </h3>
+          {statusUnavailable ? (
+            <h3 className="truncate text-[13px] font-medium text-foreground">
+              <span role="status">
+                {t("agentChat.setup.providerStatusUnavailable")}
+              </span>
+            </h3>
+          ) : (
+            <h3 className="truncate text-[13px] font-medium text-foreground">
+              {t("agentPanel.connectAi", { defaultValue: "Connect AI" })}
+            </h3>
+          )}
           {onRetry ? (
             <Button
               type="button"
@@ -728,11 +738,15 @@ export function BuilderSetupCard({
   bouncePulse,
   attached = false,
   fullWidth,
+  statusUnavailable = false,
+  retryRepeatable = false,
   layout = "default",
 }: {
   onConnected?: () => void;
   onDismiss?: () => void;
   onRetry?: () => void;
+  statusUnavailable?: boolean;
+  retryRepeatable?: boolean;
   bouncePulse?: number;
   attached?: boolean;
   fullWidth?: boolean;
@@ -755,12 +769,21 @@ export function BuilderSetupCard({
     );
   }, []);
 
+  const repeatableRetry = statusUnavailable || retryRepeatable;
   const handleRetry = useCallback(() => {
     if (!onRetry || retryRequestedRef.current) return;
-    retryRequestedRef.current = true;
-    setRetryRequested(true);
+    if (!repeatableRetry) {
+      retryRequestedRef.current = true;
+      setRetryRequested(true);
+    }
     onRetry();
-  }, [onRetry]);
+  }, [onRetry, repeatableRetry]);
+
+  useEffect(() => {
+    if (!repeatableRetry) return;
+    retryRequestedRef.current = false;
+    setRetryRequested(false);
+  }, [repeatableRetry]);
 
   const cardRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -801,6 +824,7 @@ export function BuilderSetupCard({
                 onConnected={onConnected}
                 onRetry={onRetry ? handleRetry : undefined}
                 retryDisabled={retryRequested}
+                statusUnavailable={statusUnavailable}
                 layout={layout}
               />
             </div>
@@ -818,6 +842,7 @@ export function BuilderSetupCard({
             onConnected={onConnected}
             onRetry={onRetry ? handleRetry : undefined}
             retryDisabled={retryRequested}
+            statusUnavailable={statusUnavailable}
             layout={layout}
           />
         )}

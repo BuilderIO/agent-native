@@ -137,6 +137,7 @@ const {
   agentEngine: {
     state: "configured",
     missing: false,
+    setupHint: false,
     get canChat() {
       return this.state === "configured" && !this.missing;
     },
@@ -215,15 +216,24 @@ vi.mock(
     BuilderSetupCard: ({
       bouncePulse = 0,
       onConnected,
+      onRetry,
+      statusUnavailable = false,
     }: {
       bouncePulse?: number;
       onConnected?: () => void;
+      onRetry?: () => void;
+      statusUnavailable?: boolean;
     }) => (
       <div data-testid="builder-setup-card" data-bounce-pulse={bouncePulse}>
-        <h3>Connect AI</h3>
+        <h3>{statusUnavailable ? "Status unavailable" : "Connect AI"}</h3>
         <button type="button" onClick={onConnected}>
           Use Builder.io
         </button>
+        {onRetry ? (
+          <button type="button" onClick={onRetry}>
+            Retry
+          </button>
+        ) : null}
         <a href="/settings/keys">Custom keys</a>
       </div>
     ),
@@ -600,6 +610,7 @@ beforeEach(() => {
   signedIn.unreachable = false;
   agentEngine.state = "configured";
   agentEngine.missing = false;
+  agentEngine.setupHint = false;
   headerActions.current = null;
   pageTitle.current = null;
   promptUploads.uploadPromptFiles.mockReset();
@@ -2192,6 +2203,7 @@ describe("Slides prompt-led home", () => {
   it("keeps the attached setup card and composer mounted without a provider", async () => {
     agentEngine.state = "missing";
     agentEngine.missing = true;
+    agentEngine.setupHint = true;
     renderHome();
     const prompt = await screen.findByRole("textbox", {
       name: "Presentation prompt",
@@ -2205,6 +2217,7 @@ describe("Slides prompt-led home", () => {
       screen.getByRole("link", { name: "Custom keys" }).getAttribute("href"),
     ).toBe("/settings/keys");
     expect((prompt as HTMLTextAreaElement).disabled).toBe(false);
+    expect(promptProps.mock.lastCall?.[0].hideProviderStatusNotice).toBe(false);
     expect(promptProps.mock.lastCall![0]).toMatchObject({
       disabled: false,
       requireAgentEngine: true,
@@ -2731,9 +2744,34 @@ describe("Slides prompt-led home", () => {
     },
   );
 
+  it("keeps the setup card labelled unavailable, with Connect and Retry, when status is unreadable after a missing answer", async () => {
+    agentEngine.state = "unavailable";
+    agentEngine.missing = false;
+    agentEngine.setupHint = true;
+    renderHome();
+    expect(
+      await screen.findByRole("heading", { name: "Status unavailable" }),
+    ).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Use Builder.io" })).toBeTruthy();
+    expect(promptProps.mock.lastCall?.[0].hideProviderStatusNotice).toBe(true);
+    const checked = vi.fn();
+    window.addEventListener("agent-engine:configured-changed", checked);
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    window.removeEventListener("agent-engine:configured-changed", checked);
+    expect(checked).toHaveBeenCalledOnce();
+
+    cleanup();
+    agentEngine.setupHint = false;
+    renderHome();
+    await screen.findByRole("textbox", { name: "Presentation prompt" });
+    expect(screen.queryByRole("button", { name: "Use Builder.io" })).toBeNull();
+    expect(promptProps.mock.lastCall?.[0].hideProviderStatusNotice).toBe(false);
+  });
+
   it("prefills and tracks a role suggestion before AI setup", async () => {
     agentEngine.state = "missing";
     agentEngine.missing = true;
+    agentEngine.setupHint = true;
     suggestionQuery.profileRole = "design";
     renderHome();
     await completeFirstRun();

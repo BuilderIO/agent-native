@@ -3,6 +3,8 @@ import { useEffect, useReducer } from "react";
 import {
   ensureAgentEngineReadiness,
   getAgentEngineReadiness,
+  getAgentEngineReadinessAnswerRevision,
+  getAgentEngineSetupHint,
   subscribeAgentEngineReadiness,
   type AgentEngineConfiguredState,
   type AgentEngineReadinessSource,
@@ -19,6 +21,13 @@ export interface UseAgentEngineConfiguredResult {
   canChat: boolean;
   /** True only when the authoritative status says interactive chat is ineligible. */
   missing: boolean;
+  /**
+   * True while setup is missing, and while status is unreadable after this
+   * session's last authoritative answer said missing. For keeping a setup callout actionable;
+   * `state` and `missing` stay truthful.
+   */
+  setupHint?: boolean;
+  answerRevision?: number;
   state: AgentEngineConfiguredState;
 }
 
@@ -105,6 +114,10 @@ export function useAgentEngineConfigured(
   return {
     canChat: enabled && effectiveState === "configured",
     missing: enabled && effectiveState === "missing",
+    setupHint: enabled && getAgentEngineSetupHint(options?.source),
+    answerRevision: enabled
+      ? getAgentEngineReadinessAnswerRevision(options?.source)
+      : 0,
     state: effectiveState,
   };
 }

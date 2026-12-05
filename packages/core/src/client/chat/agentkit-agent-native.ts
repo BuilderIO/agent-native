@@ -66,6 +66,7 @@ import {
 import { PRIVATE_SNAPSHOT_IDENTITY_FIELDS } from "../../shared/private-snapshot.js";
 import { toolInputFingerprint } from "../../shared/tool-inputs.js";
 import {
+  AGENT_CHAT_AI_SETUP_REQUIRED_CODE,
   agentEngineStatusUrlForChatApi,
   requireAgentEngineConfiguredForDispatch,
 } from "../agent-engine-readiness.js";
@@ -3132,6 +3133,7 @@ async function responseError(response: Response): Promise<Error> {
       ? "run_slot_busy"
       : undefined) ||
     httpErrorCode(response.status);
+  const setupState = data?.state ?? payload?.state ?? nestedError?.state;
   const runSlotBusy = response.status === 409 && code === "run_slot_busy";
   const error = runSlotBusy
     ? new AgentKitRunSlotBusyError(
@@ -3145,6 +3147,9 @@ async function responseError(response: Response): Promise<Error> {
   Object.assign(error, {
     ...(nestedMessage ? { message: nestedMessage } : {}),
     code,
+    ...(code === AGENT_CHAT_AI_SETUP_REQUIRED_CODE && setupState === "missing"
+      ? { state: "missing" }
+      : {}),
     status: response.status,
     retryable:
       typeof explicitRetryable === "boolean"

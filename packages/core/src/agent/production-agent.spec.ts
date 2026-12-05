@@ -8762,7 +8762,7 @@ describe("createProductionAgentHandler", () => {
   it("runs the required AI setup gate before a user turn even with a local engine selection", async () => {
     const setupRequired = Object.assign(new Error("AI setup is required"), {
       statusMessage: "Use Builder.io before chatting.",
-      data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED" },
+      data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED", state: "missing" },
     });
     const assertAiSetupReady = vi.fn(async () => {
       throw setupRequired;

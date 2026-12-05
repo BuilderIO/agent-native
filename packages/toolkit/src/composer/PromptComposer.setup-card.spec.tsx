@@ -26,8 +26,26 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function SetupCard({ bouncePulse }: { bouncePulse?: number }) {
-  return <div data-testid="setup-card" data-bounce={bouncePulse ?? 0} />;
+function SetupCard({
+  bouncePulse,
+  statusUnavailable,
+  onRetry,
+}: {
+  bouncePulse?: number;
+  statusUnavailable?: boolean;
+  onRetry?: () => void;
+}) {
+  return (
+    <div
+      data-testid="setup-card"
+      data-bounce={bouncePulse ?? 0}
+      data-status-unavailable={String(statusUnavailable ?? false)}
+    >
+      {onRetry ? (
+        <button type="button" aria-label="Retry" onClick={onRetry} />
+      ) : null}
+    </div>
+  );
 }
 
 async function render({
@@ -35,12 +53,18 @@ async function render({
   configured,
   otherProviderConfigured = false,
   catalogFailed = false,
+  setupHint = false,
+  showMissingApiKeySetup,
+  hideProviderStatusNotice,
   onModelConnectionRequiredChange,
 }: {
   readiness: ComposerAgentEngineState;
   configured: boolean;
   otherProviderConfigured?: boolean;
   catalogFailed?: boolean;
+  setupHint?: boolean;
+  showMissingApiKeySetup?: boolean;
+  hideProviderStatusNotice?: boolean;
   onModelConnectionRequiredChange?: (required: boolean) => void;
 }) {
   await act(async () => {
@@ -50,6 +74,7 @@ async function render({
           models: {
             useAgentEngineConfigured: () => ({
               missing: readiness === "missing",
+              setupHint,
               state: readiness,
             }),
             BuilderSetupCard: SetupCard,
@@ -88,6 +113,8 @@ async function render({
           onModelChange={vi.fn()}
           onConnectProvider={vi.fn()}
           modelListLoading={catalogFailed ? false : undefined}
+          showMissingApiKeySetup={showMissingApiKeySetup}
+          hideProviderStatusNotice={hideProviderStatusNotice}
           onModelConnectionRequiredChange={onModelConnectionRequiredChange}
           includeDefaultMentionSearch={false}
           includeDefaultSlashSkills={false}
@@ -116,15 +143,60 @@ describe("PromptComposer with no AI connected", () => {
     expect(onRequired).toHaveBeenLastCalledWith(true);
   });
 
-  it("lets the setup card own recovery when readiness is unavailable", async () => {
-    await render({ readiness: "unavailable", configured: false });
-    expect(card()).not.toBeNull();
-    expect(container.textContent).not.toContain(
-      "agentChat.setup.providerStatusUnavailable",
-    );
+  it("keeps its setup card and retry available after a missing answer becomes unavailable", async () => {
+    await render({
+      readiness: "missing",
+      configured: false,
+      setupHint: true,
+    });
+    expect(card()?.dataset.statusUnavailable).toBe("false");
+
+    await render({
+      readiness: "unavailable",
+      configured: false,
+      setupHint: true,
+    });
+    expect(card()?.dataset.statusUnavailable).toBe("true");
     expect(
-      container.querySelector('[data-notice-id="provider-status-unavailable"]'),
+      container.querySelector<HTMLButtonElement>('button[aria-label="Retry"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('[data-notice="provider-status-unavailable"]'),
     ).toBeNull();
+  });
+
+  it("hides only its own unavailable notice when the host labels the status", async () => {
+    const notice = () =>
+      container.querySelector('[data-notice="provider-status-unavailable"]');
+
+    await render({
+      readiness: "unavailable",
+      configured: false,
+      showMissingApiKeySetup: false,
+    });
+    expect(notice()).not.toBeNull();
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
+
+    await render({
+      readiness: "unavailable",
+      configured: false,
+      showMissingApiKeySetup: false,
+      hideProviderStatusNotice: true,
+    });
+    expect(notice()).toBeNull();
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
+  });
+
+  it("keeps the prompt editable before connecting when the host owns the card", async () => {
+    await render({
+      readiness: "missing",
+      configured: false,
+      showMissingApiKeySetup: false,
+      hideProviderStatusNotice: true,
+    });
+
+    expect(card()).toBeNull();
+    expect(editor()?.getAttribute("contenteditable")).toBe("true");
   });
 
   it("points a click on the closed prompt at the setup card", async () => {
