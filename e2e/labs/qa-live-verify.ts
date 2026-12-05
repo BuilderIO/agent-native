@@ -383,9 +383,6 @@ async function collectSignInDiagnostics(
       )
       .catch(() => null),
   };
-  await shot(page, `sign-in-${stage.replace(/\W+/g, "-")}-failed`).catch(
-    () => undefined,
-  );
   return diagnostics;
 }
 
