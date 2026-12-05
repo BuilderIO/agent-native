@@ -317,6 +317,7 @@ export interface ListWorkspaceAppsOptions {
   includeAgentCards?: boolean;
   includeArchived?: boolean;
   audience?: WorkspaceAppAudience | "all";
+  appId?: string | null;
 }
 
 export interface AvailableWorkspaceTemplate {
@@ -2071,7 +2072,9 @@ function readWorkspaceAppsFromEnv(): WorkspaceAppSummary[] | null {
   return null;
 }
 
-async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | null> {
+async function readWorkspaceAppsFromGateway(
+  appId?: string | null,
+): Promise<WorkspaceAppDiscovery | null> {
   const configuredBase = getAppConfig().workspace.gatewayUrl?.trim();
   if (!configuredBase) return null;
   const baseUrl = workspaceGatewayBaseUrl();
@@ -2256,6 +2259,7 @@ async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | n
     const actionUrl = gatewayUrl(WORKSPACE_APPS_ACTION_PATH);
     actionUrl.searchParams.set("includeAgentCards", "false");
     actionUrl.searchParams.set("audience", "all");
+    if (appId) actionUrl.searchParams.set("appId", appId);
     const actionResponse = await fetch(actionUrl, {
       headers,
       ...protectedRedirect,
@@ -2616,8 +2620,14 @@ async function listWorkspaceAppsWithPrincipal(
     apps: WorkspaceAppSummary[],
     { persist = true }: FinalizeWorkspaceAppsOptions = {},
   ) => {
-    const annotated = await applyArchivedAndPending(apps);
-    const recorded = await ensureWorkspaceAppRecords(annotated, {
+    const targetedApps = options.appId
+      ? apps.filter((app) => app.id === options.appId)
+      : apps;
+    const annotated = await applyArchivedAndPending(targetedApps);
+    const requestedApps = options.appId
+      ? annotated.filter((app) => app.id === options.appId)
+      : annotated;
+    const recorded = await ensureWorkspaceAppRecords(requestedApps, {
       persist: persist && currentOrgId() !== null,
     });
     const listed = options.includeArchived
@@ -2636,7 +2646,7 @@ async function listWorkspaceAppsWithPrincipal(
   let gatewayDenial: WorkspaceAppsGatewayAuthorizationError | null = null;
   let gatewayApps: WorkspaceAppDiscovery | null = null;
   try {
-    gatewayApps = await readWorkspaceAppsFromGateway();
+    gatewayApps = await readWorkspaceAppsFromGateway(options.appId);
   } catch (error) {
     if (!(error instanceof WorkspaceAppsGatewayAuthorizationError)) throw error;
     gatewayDenial = error;

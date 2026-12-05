@@ -880,6 +880,12 @@ describe("listWorkspaceApps", () => {
             path: "/atlas",
             url: "https://agent-workspace.builder.io/atlas",
           },
+          {
+            id: "other",
+            name: "Other",
+            path: "/other",
+            url: "https://agent-workspace.builder.io/other",
+          },
         ]),
         { headers: { "content-type": "application/json" } },
       );
@@ -890,12 +896,12 @@ describe("listWorkspaceApps", () => {
 
     const apps = await runWithRequestContext(
       { userEmail: "dev@example.test" },
-      () => listWorkspaceApps({ includeAgentCards: false }),
+      () => listWorkspaceApps({ includeAgentCards: false, appId: "atlas" }),
     );
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
-      "https://agent-workspace.builder.io/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
+      "https://agent-workspace.builder.io/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all&appId=atlas",
     );
     expect(fetchMock.mock.calls[0]?.[1]).toEqual(
       expect.objectContaining({
@@ -2590,6 +2596,35 @@ describe("listWorkspaceApps", () => {
     });
   });
 
+  it("limits access checks to the requested workspace app", async () => {
+    stubNoPendingContext();
+    stubManifest([
+      { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+      { id: "analytics", name: "Analytics", path: "/analytics" },
+      { id: "brain", name: "Brain", path: "/brain" },
+    ]);
+    mocks.settings.set(
+      "dispatch-app-creation-settings:user:viewer@example.test",
+      {
+        pendingApps: [pendingApp("other-pending", { visibility: "org" })],
+      },
+    );
+
+    const apps = await runWithRequestContext(
+      { userEmail: "viewer@example.test" },
+      () =>
+        listWorkspaceApps({
+          includeAgentCards: false,
+          appId: "analytics",
+        }),
+    );
+
+    expect(apps.map((app) => app.id)).toEqual(["analytics"]);
+    expect(mocks.resolveAccess.mock.calls.map(([, appId]) => appId)).toEqual([
+      "analytics",
+    ]);
+  });
+
   it("filters workspace apps by audience", async () => {
     stubNoPendingContext();
     vi.stubEnv(
@@ -2667,7 +2702,11 @@ describe("listWorkspaceApps", () => {
 
     const memberApps = await runWithRequestContext(
       { userEmail: "member@example.test", orgId: "org-123" },
-      () => listWorkspaceApps({ includeAgentCards: false }),
+      () =>
+        listWorkspaceApps({
+          includeAgentCards: false,
+          appId: "disabled-app",
+        }),
     );
     expect(memberApps.map((app) => app.id)).toEqual([]);
   });

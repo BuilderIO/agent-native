@@ -76,6 +76,35 @@ describe("list-workspace-apps", () => {
     expect(mocks.listWorkspaceApps).toHaveBeenCalledTimes(5);
   });
 
+  it("passes a requested app id to workspace app discovery", async () => {
+    mocks.listWorkspaceApps.mockResolvedValue([]);
+    const appId = "a".repeat(65);
+
+    await action.run(
+      { ...input, appId },
+      context("member@example.com", "org-1"),
+    );
+
+    expect(mocks.listWorkspaceApps).toHaveBeenCalledWith({
+      ...input,
+      appId,
+    });
+  });
+
+  it("treats a null app filter as omitted", async () => {
+    mocks.listWorkspaceApps.mockResolvedValue([]);
+
+    await action.run(
+      { ...input, appId: null },
+      context("member@example.com", "org-1"),
+    );
+
+    expect(mocks.listWorkspaceApps).toHaveBeenCalledWith({
+      ...input,
+      appId: null,
+    });
+  });
+
   it("returns mounted workspace apps regardless of the built-in app config", async () => {
     vi.stubEnv(
       "AGENT_NATIVE_BUILTIN_AGENTS_JSON",
