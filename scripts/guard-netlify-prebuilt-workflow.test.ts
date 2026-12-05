@@ -3963,6 +3963,91 @@ describe("production Netlify site concurrency guard", () => {
     );
   });
 
+  it("keeps beta failure cleanup safe when there is no published deploy baseline", async () => {
+    const workflow = readWorkflow(
+      ".github/workflows/deploy-netlify-prebuilt.yml",
+    );
+    const steps = (
+      (workflow.jobs as Record<string, Workflow>).deploy
+        .steps as Array<Workflow>
+    ).filter(Boolean);
+    const cleanup = steps.find((step) => step.id === "beta_failure_cleanup");
+    assert(cleanup);
+    const script = String(cleanup.run).match(
+      /node --experimental-strip-types <<'NODE'\n([\s\S]*?)\n\s*NODE/,
+    )?.[1];
+    assert(script);
+    const importStatement =
+      'const { requestNetlifyApi } = await import("./scripts/netlify-api-request.ts");';
+    assert(script.includes(importStatement));
+    const execute = new Function(
+      "process",
+      "console",
+      "requestNetlifyApi",
+      `return ${script.replace(importStatement, "")};`,
+    ) as (
+      process: { env: Record<string, string>; exitCode?: number },
+      logger: {
+        log: (message: string) => void;
+        error: (message: string) => void;
+      },
+      requestNetlifyApi: () => Promise<{
+        ok: boolean;
+        text: () => Promise<string>;
+      }>,
+    ) => Promise<void>;
+    const run = async (
+      baselineDeployId: string,
+      baselineCaptureOutcome = "success",
+    ) => {
+      const errors: string[] = [];
+      const logs: string[] = [];
+      const process = {
+        env: {
+          NETLIFY_AUTH_TOKEN: "fake-token",
+          NETLIFY_SITE_ID: "site",
+          baselineDeployId,
+          baselineWasLocked: "false",
+          baselineCaptureOutcome,
+        },
+      };
+      await execute(
+        process,
+        {
+          log: (message) => logs.push(message),
+          error: (message) => errors.push(message),
+        },
+        async () => ({
+          ok: true,
+          text: async () => JSON.stringify({ published_deploy: null }),
+        }),
+      );
+      return { errors, logs, process };
+    };
+
+    const noBaseline = await run("");
+    assert.equal(noBaseline.process.exitCode, undefined);
+    assert.deepEqual(noBaseline.errors, []);
+    assert.match(
+      noBaseline.logs.join("\n"),
+      /no published deploy and no rollback baseline/,
+    );
+
+    const lostBaseline = await run("previous-deploy");
+    assert.equal(lostBaseline.process.exitCode, 1);
+    assert.match(
+      lostBaseline.errors.join("\n"),
+      /failure cleanup found no published deploy to pin/,
+    );
+
+    const unknownBaseline = await run("", "failure");
+    assert.equal(unknownBaseline.process.exitCode, 1);
+    assert.match(
+      unknownBaseline.errors.join("\n"),
+      /cannot confirm whether a rollback baseline exists/,
+    );
+  });
+
   it("rechecks the production queue immediately before unlocking", () => {
     const unlock = nodeHeredocs[1];
     const finalDrain = unlock.lastIndexOf(
