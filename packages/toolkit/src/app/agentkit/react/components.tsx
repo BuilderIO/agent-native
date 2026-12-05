@@ -2973,7 +2973,6 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
     if (usefulActivities.size === 0) {
       return hasVisibleReasoning(message) ? message : undefined;
     }
-    // Keep the reasoning attached to tool calls in this timeline segment.
     const parts = message.parts.filter(
       (part) =>
         isVisibleReasoningPart(part) &&
