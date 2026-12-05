@@ -37,6 +37,10 @@ function required<T>(value: T | null | undefined, what: string): T {
 
 const state = vi.hoisted(() => {
   vi.stubEnv("APP_URL", "https://clips.example.test");
+  vi.stubEnv(
+    "AGENT_NATIVE_BUILTIN_AGENTS_JSON",
+    '{"mode":"selected","include":["content"],"urls":{"content":"https://content.example.test"}}',
+  );
   vi.stubEnv("A2A_SECRET", "content-clips-test-secret-0123456789abcdef");
   vi.stubEnv(
     "CONTENT_CLIPS_PEER_SECRET",
