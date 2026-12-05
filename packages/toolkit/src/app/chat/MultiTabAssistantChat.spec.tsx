@@ -6673,7 +6673,10 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     );
   });
 
-  it("leaves an app's own thread param alone when switching chats", async () => {
+  it("leaves a thread param the app reserves alone when switching chats", async () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      appQueryParams: ["thread"],
+    });
     let headerProps: MultiTabAssistantChatHeaderProps | null = null;
     threadMocks.threads = [
       ...threadMocks.threads,
@@ -6716,8 +6719,8 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     expect(window.location.search).toBe("?channel=c1&thread=t1");
   });
 
-  it("opens a shared thread link even when URL syncing is not enabled", async () => {
-    window.history.replaceState(null, "", "/overview?agentThread=thread-1");
+  it("opens a legacy shared thread link when the app does not reserve thread", async () => {
+    window.history.replaceState(null, "", "/overview?thread=thread-1");
 
     await act(async () => {
       root.render(<MultiTabAssistantChat storageKey="bridge-test" />);
@@ -7783,7 +7786,7 @@ describe("MultiTabAssistantChat tab close/open lifecycle", () => {
 
   it("replaces an active missing thread with a fresh chat", async () => {
     const replacementId = "thread-replacement";
-    window.history.replaceState({}, "", "/?agentThread=missing-thread");
+    window.history.replaceState({}, "", "/?thread=missing-thread");
     threadMocks.activeThreadId = "missing-thread";
     threadMocks.threads = [makeThread("missing-thread")];
     threadMocks.createThread.mockImplementationOnce(async () => {
@@ -7820,7 +7823,7 @@ describe("MultiTabAssistantChat tab close/open lifecycle", () => {
     });
 
     expect(headerProps?.tabs.map((tab) => tab.id)).toEqual([replacementId]);
-    expect(new URL(window.location.href).searchParams.has("agentThread")).toBe(
+    expect(new URL(window.location.href).searchParams.has("thread")).toBe(
       false,
     );
     expect(chatThreadHookMocks.useChatThreads).toHaveBeenLastCalledWith(

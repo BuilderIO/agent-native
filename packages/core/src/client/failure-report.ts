@@ -1,4 +1,3 @@
-import { AGENT_THREAD_QUERY_PARAM } from "../shared/agent-sidebar-url.js";
 import {
   chatThreadUrl,
   compactFailureContext,
@@ -8,13 +7,13 @@ import {
 import { getActiveRun } from "./active-run-state.js";
 import { appPath } from "./api-path.js";
 import { clientBuildId } from "./build-compatibility.js";
+import { chatThreadIdFromSearch } from "./chat-thread-url.js";
 
 export type { FailureContext } from "../shared/failure-report.js";
 
 function threadFromLocation(): string | undefined {
   try {
-    const params = new URLSearchParams(window.location.search);
-    return params.get(AGENT_THREAD_QUERY_PARAM)?.trim() || undefined;
+    return chatThreadIdFromSearch(window.location.search);
   } catch {
     // coercion-ok: the report names the thread when it can; an unreadable URL
     // just means there is no thread to name.

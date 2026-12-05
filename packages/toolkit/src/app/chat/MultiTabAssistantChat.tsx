@@ -37,6 +37,10 @@ import {
   useChatThreads,
   type ChatThreadScope,
 } from "@agent-native/core/client/agent-chat";
+import {
+  chatThreadIdFromSearch,
+  chatThreadQueryParams,
+} from "@agent-native/core/client/agent-sidebar-state";
 import { agentNativePath, appPath } from "@agent-native/core/client/api-path";
 import { getBrowserTabId } from "@agent-native/core/client/hooks";
 import { useChangeVersion } from "@agent-native/core/client/hooks";
@@ -891,6 +895,11 @@ function resolveThreadUrlSync(
   };
 }
 
+function readDeepLinkedThreadId(): string | null {
+  if (typeof window === "undefined") return null;
+  return normalizeUrlThreadId(chatThreadIdFromSearch(window.location.search));
+}
+
 function readUrlThreadId(paramName: string): string | null {
   if (typeof window === "undefined") return null;
   try {
@@ -1127,7 +1136,7 @@ export function MultiTabAssistantChat({
       : null,
   );
   const [deepLinkedThreadId] = useState<string | null>(() =>
-    threadUrlSyncEnabled ? null : readUrlThreadId(AGENT_THREAD_QUERY_PARAM),
+    threadUrlSyncEnabled ? null : readDeepLinkedThreadId(),
   );
   const [activeDeepLinkedThreadId, setActiveDeepLinkedThreadId] =
     useState(deepLinkedThreadId);
@@ -1164,8 +1173,7 @@ export function MultiTabAssistantChat({
 
   useEffect(() => {
     if (threadUrlSyncEnabled) return;
-    const update = () =>
-      setActiveDeepLinkedThreadId(readUrlThreadId(AGENT_THREAD_QUERY_PARAM));
+    const update = () => setActiveDeepLinkedThreadId(readDeepLinkedThreadId());
     const uninstallHistoryPatch = installHistoryThreadUrlPatch();
     update();
     window.addEventListener("popstate", update);
@@ -1191,7 +1199,9 @@ export function MultiTabAssistantChat({
         setActiveDeepLinkedThreadId(null);
         try {
           const url = new URL(window.location.href);
-          url.searchParams.delete(AGENT_THREAD_QUERY_PARAM);
+          for (const name of chatThreadQueryParams()) {
+            url.searchParams.delete(name);
+          }
           window.history.replaceState(
             window.history.state,
             "",
