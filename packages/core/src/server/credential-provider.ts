@@ -298,6 +298,49 @@ function isAppProvidedDeployCredentialKey(key: string | undefined): boolean {
   return !!key && APP_PROVIDED_DEPLOY_CREDENTIAL_KEYS.has(key);
 }
 
+const MESSAGING_BOT_DEPLOY_CREDENTIAL_PLATFORMS = new Map([
+  ["TELEGRAM_BOT_TOKEN", "telegram"],
+  ["TELEGRAM_WEBHOOK_SECRET", "telegram"],
+  ["WHATSAPP_ACCESS_TOKEN", "whatsapp"],
+  ["WHATSAPP_PHONE_NUMBER_ID", "whatsapp"],
+  ["WHATSAPP_VERIFY_TOKEN", "whatsapp"],
+  ["WHATSAPP_APP_SECRET", "whatsapp"],
+  ["MICROSOFT_TEAMS_APP_ID", "microsoft-teams"],
+  ["MICROSOFT_TEAMS_APP_PASSWORD", "microsoft-teams"],
+  ["MICROSOFT_TEAMS_APP_TENANT_ID", "microsoft-teams"],
+  ["MICROSOFT_TEAMS_ALLOWED_TENANT_IDS", "microsoft-teams"],
+]);
+
+function messagingBotPlatformForKey(key: string | undefined) {
+  return key ? MESSAGING_BOT_DEPLOY_CREDENTIAL_PLATFORMS.get(key) : undefined;
+}
+
+function isMessagingBotIntegrationRun(key: string | undefined): boolean {
+  const platform = messagingBotPlatformForKey(key);
+  const requestContext = getRequestContext();
+  return (
+    !!platform &&
+    !isHostedWorkspaceRuntime() &&
+    requestContext?.isIntegrationCaller === true &&
+    requestContext.integrationTaskPlatform === platform
+  );
+}
+
+async function isMessagingBotIntegrationOwnerRequest(
+  key: string,
+  email: string,
+): Promise<boolean> {
+  const platform = messagingBotPlatformForKey(key);
+  if (!platform || isHostedWorkspaceRuntime()) return false;
+  if (getRequestContext()?.agentRunAnonymous === true) return false;
+  const { getIntegrationConfig } =
+    await import("../integrations/config-store.js");
+  const config = await getIntegrationConfig(platform);
+  const ownerOrgId: unknown = config?.configData.ownerOrgId;
+  if (typeof ownerOrgId === "string") return getRequestOrgId() === ownerOrgId;
+  return email.trim().toLowerCase() === config?.owner?.trim().toLowerCase();
+}
+
 /**
  * Legacy deployment-level credential policy for non-provider call sites.
  * Model-provider env keys use `canUseDeployCredentialFallbackForRequest()` so
@@ -338,6 +381,7 @@ export function canUseDeployCredentialFallbackForRequest(
   const email = getRequestUserEmail();
   if (!email) return true;
   if (isAppProvidedDeployCredentialKey(key)) return true;
+  if (isMessagingBotIntegrationRun(key)) return true;
   if (isHostedWorkspaceRuntime()) return false;
   if (!isProductionLikeRuntime()) return true;
   return isLocalDatabase();
@@ -2851,13 +2895,17 @@ export async function resolveSecretDetailed(
     ) {
       return { value: null, lookupFailed: true, cause };
     }
-    const envFallback = (
-      isBuilderCredentialKey(key)
-        ? canUseBuilderDeployCredentialFallbackForRequest()
-        : canUseDeployCredentialFallbackForRequest(key)
-    )
-      ? process.env[key] || null
-      : null;
+    let envAllowed = isBuilderCredentialKey(key)
+      ? canUseBuilderDeployCredentialFallbackForRequest()
+      : canUseDeployCredentialFallbackForRequest(key);
+    if (!envAllowed && process.env[key]) {
+      try {
+        envAllowed = await isMessagingBotIntegrationOwnerRequest(key, email);
+      } catch (err) {
+        return { value: null, lookupFailed: true, cause: err };
+      }
+    }
+    const envFallback = envAllowed ? process.env[key] || null : null;
     if (traceLookup) {
       console.log(
         `[resolve-secret] key=${key} email=${email} orgId=${getRequestOrgId() ?? "(none)"} scope=${envFallback ? "env-fallback" : "none"} hit=${!!envFallback}`,
