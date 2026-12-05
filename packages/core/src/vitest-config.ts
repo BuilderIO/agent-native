@@ -62,6 +62,7 @@ const vitestBaseConfig: ViteUserConfig = {
   // App tests import server modules that load `?bounded-task` sources.
   plugins: [boundedTaskSourcePlugin(), actionRegistryPlugin()],
   test: {
+    server: { deps: { inline: [/@agent-native\//] } },
     maxWorkers: resolveMaxWorkers(),
     clearMocks: false,
     execArgv: process.allowedNodeEnvironmentFlags.has(WEBSTORAGE_OFF)
