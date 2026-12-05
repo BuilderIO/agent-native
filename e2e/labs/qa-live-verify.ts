@@ -8,6 +8,10 @@ import {
   readQaBuildEvidence,
   type QaBuildWitness,
 } from "./qa-build-evidence.ts";
+import {
+  prepareCalendarQaFixture,
+  type CalendarQaFixtureSeedResult,
+} from "./qa-calendar-fixture.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import {
   formatQaEmailLinkFailure,
@@ -26,10 +30,6 @@ import {
   allowsReadOnlyQaRequest,
   shouldPrepareCalendarQaFixture,
 } from "./qa-read-only.ts";
-import {
-  prepareCalendarQaFixture,
-  type CalendarQaFixtureSeedResult,
-} from "./qa-calendar-fixture.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
 import {
@@ -818,7 +818,10 @@ async function main() {
               input,
             ),
           reload: async () => {
-            await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+            await page.reload({
+              waitUntil: "domcontentloaded",
+              timeout: 60_000,
+            });
             await page
               .locator('button[aria-label="Calendar view"]')
               .first()
