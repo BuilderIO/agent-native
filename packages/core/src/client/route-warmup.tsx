@@ -261,10 +261,6 @@ function dataRouteUrlsForHref(href: string): string[] {
   });
   if (loaderRoutes.length === 0) return [];
 
-  // A clientLoader decides at navigation time whether to call serverLoader,
-  // and most app clientLoaders never do, so their server data is not
-  // prefetched (React Router's PrefetchPageLinks skips them the same way).
-  // Each skipped request would otherwise occupy a serverless instance.
   const isClientLoaderRoute = (routeId: string | undefined) => {
     const route = routeId ? routes[routeId] : undefined;
     return (

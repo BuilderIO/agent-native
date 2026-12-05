@@ -94,10 +94,6 @@ describe("route warmup runtime helpers", () => {
       }),
     ).toEqual(["/docs/getting-started.data?tab=cloud&_routes=root"]);
 
-    window.__reactRouterManifest.routes.root!.hasLoader = false;
-    expect(dataRouteUrlsForHref("/docs/getting-started")).toEqual([]);
-    window.__reactRouterManifest.routes.root!.hasLoader = true;
-
     expect(
       new URL(dataRouteUrlsForHref("/docs/?index")[0]!).searchParams.has(
         "index",
@@ -108,6 +104,23 @@ describe("route warmup runtime helpers", () => {
     expect(new URL(dataRouteUrlsForHref("/dispatch/docs/")[0]!).pathname).toBe(
       "/dispatch/docs/_.data",
     );
+  });
+
+  it("prefetches no data when every loader on the path is a clientLoader", () => {
+    window.__reactRouterManifest = {
+      routes: {
+        root: { id: "root", path: "" },
+        "routes/design.$id": {
+          id: "routes/design.$id",
+          parentId: "root",
+          path: "design/:id",
+          hasLoader: true,
+          hasClientLoader: true,
+        },
+      },
+    };
+
+    expect(dataRouteUrlsForHref("/design/abc")).toEqual([]);
   });
 
   it("never warms paths the server answers, even under a catch-all route", () => {
