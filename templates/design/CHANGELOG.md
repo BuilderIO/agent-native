@@ -5,8 +5,13 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ## 2026-12-02
 
+### Improved
+
+- PNG export now handles designs with large images and returns big PNGs as a download link instead of failing at 5 MB.
+
 ### Fixed
 
+- Dragging a resize handle on a centered control keeps the opposite edge or corner in place.
 - Design home greets returning users with a new prompt
 
 ## 2026-12-01
@@ -17,6 +22,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- The What's New button now opens a compact preview without leaving the editor.
 - Large boards stay responsive: screens in view always load, off-screen and overview screens stop animating, and marquee selection and the layers panel no longer slow down as designs grow
 - Design holds less memory while editing large boards
 - Design releases more memory after you close the editor
@@ -24,6 +30,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- Streaming screen previews now grow to show the full page instead of clipping at the viewport height.
 - Frame corner radius, spacing, and edge resize handles are easier to grab on the canvas.
 - Alignment moves Auto Layout children to the intended edge in reversed and right-to-left layouts.
 - Alt-dragging a screen resize handle keeps the screen centered when it snaps
