@@ -1,5 +1,5 @@
-import { chromium } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { chromium, type Browser } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -25,10 +25,19 @@ const FIXTURE = `<!doctype html><html><head><style>@keyframes pulse{from{opacity
 const MOVES = 40;
 
 describe("a board frame whose shader runtime animates and reports status every frame", () => {
+  let browser: Browser;
+
+  beforeAll(async () => {
+    browser = await chromium.launch({ headless: true });
+  }, 60_000);
+
+  afterAll(async () => {
+    await browser.close();
+  }, 60_000);
+
   it("does not re-post the board selection rect for status writes, idle or mid-move", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
     try {
-      const page = await browser.newPage();
       await page.setContent(FIXTURE);
       await page.evaluate(() => {
         const counts = { rect: 0 };
@@ -104,14 +113,13 @@ describe("a board frame whose shader runtime animates and reports status every f
       expect(idle).toBe(0);
       expect(move).toBe(0);
     } finally {
-      await browser.close();
+      await page.close();
     }
   }, 60000);
 
   it("moves a selected frame dragged by its name label, announcing the move before the frame moves", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
     try {
-      const page = await browser.newPage();
       await page.setContent(FIXTURE);
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.evaluate(() => {
@@ -172,7 +180,7 @@ describe("a board frame whose shader runtime animates and reports status every f
       expect(seen[0]).toBe(`true@${before.left}`);
       expect(seen[seen.length - 1]?.startsWith("false@")).toBe(true);
     } finally {
-      await browser.close();
+      await page.close();
     }
   }, 60000);
 });

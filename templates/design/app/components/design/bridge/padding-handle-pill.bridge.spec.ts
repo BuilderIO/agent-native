@@ -1,5 +1,5 @@
-import { chromium } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { chromium, type Browser } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -34,12 +34,21 @@ const ROW = `<!doctype html><html><head><style>:root{--canvas-accent:blue;--canv
 </body></html>`;
 
 describe("auto-layout padding handles", () => {
+  let browser: Browser;
+
+  beforeAll(async () => {
+    browser = await chromium.launch({ headless: true });
+  }, 60_000);
+
+  afterAll(async () => {
+    await browser.close();
+  }, 60_000);
+
   it("stay hidden at rest and show as an outlined pill on the hovered side, or all of them while Alt is held", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 900, height: 600 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 900, height: 600 },
-      });
       await page.setContent(FIXTURE);
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.evaluate(() => {
@@ -126,16 +135,15 @@ describe("auto-layout padding handles", () => {
       });
       expect(paddingTop).not.toBe("100px");
     } finally {
-      await browser.close();
+      await page.close();
     }
   }, 60000);
 
   it("work like Figma: the whole band and every gap respond to hover, and a drag keeps its band lit", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({
+      viewport: { width: 1080, height: 360 },
+    });
     try {
-      const page = await browser.newPage({
-        viewport: { width: 1080, height: 360 },
-      });
       await page.setContent(ROW);
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.evaluate(() => {
@@ -219,7 +227,7 @@ describe("auto-layout padding handles", () => {
       });
       expect(paddingTop).toBe("40px");
     } finally {
-      await browser.close();
+      await page.close();
     }
   }, 60000);
 });

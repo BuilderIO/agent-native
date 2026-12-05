@@ -1,5 +1,5 @@
-import { chromium } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { chromium, type Browser } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -37,10 +37,19 @@ declare global {
 }
 
 describe("an in-screen layer move does bounded work per pointer tick", () => {
+  let browser: Browser;
+
+  beforeAll(async () => {
+    browser = await chromium.launch({ headless: true });
+  }, 60_000);
+
+  afterAll(async () => {
+    await browser.close();
+  }, 60_000);
+
   it("bounds layout reads, hit tests and host messages and keeps the selection box on the layer", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
     try {
-      const page = await browser.newPage();
       await page.setContent(FIXTURE);
       await page.evaluate(() => {
         const counts: Record<string, number | undefined> = {};
@@ -147,7 +156,7 @@ describe("an in-screen layer move does bounded work per pointer tick", () => {
       );
       expect(Math.max(...lag)).toBeLessThan(2);
     } finally {
-      await browser.close();
+      await page.close();
     }
   }, 60000);
 });

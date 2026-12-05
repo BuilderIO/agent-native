@@ -1,5 +1,5 @@
-import { chromium } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { chromium, type Browser } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -29,10 +29,19 @@ const FIXTURE = `<!doctype html><html><body style="margin:0;height:1400px">
 </body></html>`;
 
 describe("an absolutely positioned child of an auto-layout frame", () => {
+  let browser: Browser;
+
+  beforeAll(async () => {
+    browser = await chromium.launch({ headless: true });
+  }, 60_000);
+
+  afterAll(async () => {
+    await browser.close();
+  }, 60_000);
+
   it("stays absolute in its parent when dragged, even past the parent's edge", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
     try {
-      const page = await browser.newPage();
       await page.setContent(FIXTURE);
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.evaluate(() => {
@@ -81,7 +90,7 @@ describe("an absolutely positioned child of an auto-layout frame", () => {
         top: "120px",
       });
     } finally {
-      await browser.close();
+      await page.close();
     }
   }, 60000);
 });

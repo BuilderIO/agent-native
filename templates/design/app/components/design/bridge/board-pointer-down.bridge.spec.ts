@@ -1,5 +1,5 @@
-import { chromium } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { chromium, type Browser } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -23,10 +23,19 @@ const FIXTURE = `<!doctype html><html><body style="margin:0;height:600px">
 </body></html>`;
 
 describe("a press inside the board iframe", () => {
+  let browser: Browser;
+
+  beforeAll(async () => {
+    browser = await chromium.launch({ headless: true });
+  }, 60_000);
+
+  afterAll(async () => {
+    await browser.close();
+  }, 60_000);
+
   it("is reported to the host once per pointerdown, from trusted input only", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
     try {
-      const page = await browser.newPage();
       await page.setContent(FIXTURE);
       await page.evaluate(() => {
         const seen: unknown[] = [];
@@ -66,7 +75,7 @@ describe("a press inside the board iframe", () => {
       await page.mouse.up();
       expect(await seen()).toHaveLength(2);
     } finally {
-      await browser.close();
+      await page.close();
     }
   }, 30_000);
 });

@@ -1,5 +1,5 @@
-import { chromium } from "@playwright/test";
-import { describe, expect, it } from "vitest";
+import { chromium, type Browser } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -23,10 +23,19 @@ const FIXTURE = `<!doctype html><html><body style="margin:0">
 </body></html>`;
 
 describe("a move drag the browser interrupts leaves nothing painted", () => {
+  let browser: Browser;
+
+  beforeAll(async () => {
+    browser = await chromium.launch({ headless: true });
+  }, 60_000);
+
+  afterAll(async () => {
+    await browser.close();
+  }, 60_000);
+
   it("restores the layer and clears the chrome when the pointer is cancelled mid-drag", async () => {
-    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
     try {
-      const page = await browser.newPage();
       await page.setContent(FIXTURE);
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.evaluate(() => {
@@ -100,7 +109,7 @@ describe("a move drag the browser interrupts leaves nothing painted", () => {
       expect(state.top).toBe("280px");
       expect(state.visibleChrome).toEqual([]);
     } finally {
-      await browser.close();
+      await page.close();
     }
   });
 });
