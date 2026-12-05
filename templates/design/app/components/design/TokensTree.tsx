@@ -167,7 +167,7 @@ export function TokensTree({
         <DesignFileTreeViewport>
           {(height) => (
             <LayerTree
-              className="[--layer-tree-surface:var(--surface-nav)]"
+              className="[--layer-tree-surface:var(--surface-nav)] [&_.layer-tree-disclosure:empty]:hidden"
               aria-label={t("designEditor.tokens.title")}
               viewportHeight={height}
               items={items}
