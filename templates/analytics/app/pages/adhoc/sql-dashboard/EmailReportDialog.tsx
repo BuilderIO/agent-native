@@ -293,7 +293,7 @@ export function EmailReportDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-140 max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-[560px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("sqlDashboard.emailReports")}</DialogTitle>
           <DialogDescription>
@@ -421,7 +421,7 @@ export function EmailReportDialog({
                       placeholder={t(
                         "sqlDashboard.reportRecipientsPlaceholder",
                       )}
-                      className="min-h-19"
+                      className="min-h-[76px]"
                     />
                   </div>
                 ) : null}

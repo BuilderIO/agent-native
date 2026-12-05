@@ -162,7 +162,7 @@ function GuestNotificationDialog({
 
   return (
     <Dialog open={!!request} onOpenChange={(open) => !open && onCancel()}>
-      <DialogContent className="sm:max-w-105">
+      <DialogContent className="sm:max-w-[420px]">
         <DialogHeader>
           <DialogTitle>{copy.title}</DialogTitle>
           <DialogDescription>{copy.description}</DialogDescription>

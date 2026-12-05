@@ -608,7 +608,7 @@ export function FormBuilderPage() {
           <Badge
             variant="outline"
             className={cn(
-              "text-0 shrink-0 hidden sm:inline-flex",
+              "text-[10px] shrink-0 hidden sm:inline-flex",
               form.status === "published"
                 ? "bg-emerald-600/10 text-emerald-600 border-emerald-600/20"
                 : "bg-amber-600/10 text-amber-600 border-amber-600/20",
@@ -1082,7 +1082,7 @@ function BuilderContent({
                     side="right"
                     align="start"
                     sideOffset={12}
-                    className="w-[calc(100vw-2rem)] max-h-[70vh] overflow-auto rounded-lg p-0 shadow-md sm:w-72 sm:max-h-130"
+                    className="w-[calc(100vw-2rem)] max-h-[70vh] overflow-auto rounded-lg p-0 shadow-md sm:w-72 sm:max-h-[520px]"
                     onOpenAutoFocus={(e) => e.preventDefault()}
                     onInteractOutside={(e) => {
                       const target = e.target as HTMLElement;
@@ -1943,7 +1943,7 @@ function IntegrationsEditor({
                   key={type}
                   type="button"
                   onClick={() => addIntegration(type)}
-                  className="min-h-11 cursor-pointer rounded-lg border border-border/60 bg-background p-3 text-start transition-[background-color,border-color,box-shadow] duration-150 ease-out hover:border-primary/30 hover:bg-muted/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring active:scale-[0.96] motion-reduce:active:scale-100"
+                  className="min-h-[44px] cursor-pointer rounded-lg border border-border/60 bg-background p-3 text-start transition-[background-color,border-color,box-shadow] duration-150 ease-out hover:border-primary/30 hover:bg-muted/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring active:scale-[0.96] motion-reduce:active:scale-100"
                 >
                   <div className="flex items-center gap-3">
                     <IntegrationBrandMark type={type} className="h-9 w-9" />
@@ -1985,7 +1985,7 @@ function IntegrationsEditor({
                   <Badge
                     variant="secondary"
                     className={cn(
-                      "rounded-full px-2 py-0 text-0",
+                      "rounded-full px-2 py-0 text-[10px]",
                       integration.enabled
                         ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                         : "text-muted-foreground",
@@ -2085,7 +2085,10 @@ function IntegrationsEditor({
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-medium">{t(meta.labelKey)}</p>
                       {selectedTypes.has(type) && (
-                        <Badge variant="secondary" className="px-2 py-0 text-0">
+                        <Badge
+                          variant="secondary"
+                          className="px-2 py-0 text-[10px]"
+                        >
                           {t("builder.integrations.added")}
                         </Badge>
                       )}

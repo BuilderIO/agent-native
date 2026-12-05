@@ -75,10 +75,10 @@ export function EventCombobox({ value, onChange }: EventComboboxProps) {
           <IconSelector className="ml-2 h-3 w-3 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-90 p-0" align="start">
+      <PopoverContent className="w-[360px] p-0" align="start">
         <Command shouldFilter={true}>
           <CommandInput placeholder={t("explorer.searchEvents")} />
-          <CommandList className="max-h-87.5">
+          <CommandList className="max-h-[350px]">
             <CommandEmpty>
               {isLoading ? (
                 <div className="space-y-1.5 p-1">
@@ -108,7 +108,7 @@ export function EventCombobox({ value, onChange }: EventComboboxProps) {
                     )}
                   />
                   <span className="truncate">{ev.label}</span>
-                  <span className="ml-auto text-0 text-muted-foreground font-mono truncate max-w-[140px]">
+                  <span className="ml-auto text-[10px] text-muted-foreground font-mono truncate max-w-[140px]">
                     {ev.value}
                   </span>
                 </CommandItem>
@@ -136,7 +136,7 @@ export function EventCombobox({ value, onChange }: EventComboboxProps) {
                       )}
                     />
                     <span className="truncate">{ev.value}</span>
-                    <span className="ml-auto text-0 text-muted-foreground">
+                    <span className="ml-auto text-[10px] text-muted-foreground">
                       {ev.count.toLocaleString()}
                     </span>
                   </CommandItem>
@@ -163,7 +163,7 @@ export function EventCombobox({ value, onChange }: EventComboboxProps) {
                       )}
                     />
                     <span className="truncate">{ev.value}</span>
-                    <span className="ml-auto text-0 text-muted-foreground">
+                    <span className="ml-auto text-[10px] text-muted-foreground">
                       {ev.count.toLocaleString()}
                     </span>
                   </CommandItem>

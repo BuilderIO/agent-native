@@ -284,7 +284,7 @@ export function PublicStatusView({
                         heightClassName={compact ? "h-6" : "h-8"}
                         ariaLabel={`${monitor.name} uptime over the last 90 days`}
                       />
-                      <div className="mt-1 flex justify-between text-0 text-muted-foreground">
+                      <div className="mt-1 flex justify-between text-[10px] text-muted-foreground">
                         <span>90 days ago</span>
                         <span>Today</span>
                       </div>
@@ -299,13 +299,13 @@ export function PublicStatusView({
                           Response time
                           {/* i18n-ignore public status page fixed copy */}
                         </span>
-                        <span className="text-0 text-muted-foreground">
+                        <span className="text-[10px] text-muted-foreground">
                           avg {formatLatencyMs(monitor.avgResponseMs)}
                         </span>
                       </div>
                       <ResponseTimeChart
                         series={monitor.responseSeries}
-                        heightClassName="h-35"
+                        heightClassName="h-[140px]"
                       />
                     </div>
                   ) : null}

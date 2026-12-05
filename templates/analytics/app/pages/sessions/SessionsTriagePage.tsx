@@ -350,7 +350,7 @@ export function SessionsTriagePage() {
     eventsLab.isError || (eventsLab.isLoading && labWaitExpired);
   const retryLabState = () => {
     setLabWaitExpired(false);
-    eventsLab.refetch();
+    void eventsLab.refetch();
   };
 
   useEffect(() => {

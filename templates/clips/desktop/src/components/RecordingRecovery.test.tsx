@@ -347,9 +347,9 @@ describe("RecordingRecovery", () => {
       expect(row.querySelectorAll("button")).toHaveLength(2);
     }
     act(() => buttons(copy.retry)[1].click());
-    void openMore(0);
+    openMore(0);
     selectMenu(copy.openFolder);
-    void openMore(1);
+    openMore(1);
     selectMenu(copy.export);
     expect(props.onRetry).toHaveBeenCalledWith(browser);
     expect(props.onOpenFolder).toHaveBeenCalledWith(native);
@@ -361,10 +361,10 @@ describe("RecordingRecovery", () => {
     props.authenticated = false;
     renderPage();
     expect(buttons(copy.retry).every((button) => button.disabled)).toBe(true);
-    void openMore(0);
+    openMore(0);
     selectMenu(copy.openFolder);
     expect(props.onOpenFolder).toHaveBeenCalledWith(native);
-    void openMore(1);
+    openMore(1);
     selectMenu(copy.export);
     expect(props.onExport).toHaveBeenCalledWith(browser);
     expect(
@@ -386,7 +386,7 @@ describe("RecordingRecovery", () => {
       copy.recordingIncomplete,
     );
     expect(buttons(copy.retry)).toHaveLength(0);
-    void openMore();
+    openMore();
     selectMenu(copy.openFolder);
     expect(props.onOpenFolder).toHaveBeenCalledOnce();
   });
@@ -451,7 +451,7 @@ describe("RecordingRecovery", () => {
     expect(description?.getAttribute("aria-describedby")).toBe(
       document.querySelector('[role="tooltip"]')?.id,
     );
-    void openMore();
+    openMore();
     expect(
       Array.from(document.querySelectorAll('[role="menuitem"]')).map(
         (item) => item.textContent,
@@ -476,7 +476,7 @@ describe("RecordingRecovery", () => {
     };
     renderPage();
     expect(host.querySelectorAll('[role="listitem"]')).toHaveLength(1);
-    void openMore();
+    openMore();
     selectMenu(copy.reviewFiles);
     expect(props.onReviewFiles).toHaveBeenCalledWith("native:orphan");
   });
@@ -520,7 +520,7 @@ describe("RecordingRecovery", () => {
     renderPage();
     const event = new MouseEvent("pointermove", { bubbles: true });
     Object.defineProperty(event, "pointerType", { value: "mouse" });
-    void act(() => host.querySelector('[role="status"]')!.dispatchEvent(event));
+    act(() => host.querySelector('[role="status"]')!.dispatchEvent(event));
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 200));
     });
@@ -533,9 +533,9 @@ describe("RecordingRecovery", () => {
     props.uploads = [];
     props.actionErrors = { "failure:no-file": "Writing recording failed" };
     renderPage();
-    void openMore();
+    openMore();
     selectMenu(copy.reviewFiles);
-    void openMore();
+    openMore();
     selectMenu(copy.openLogs);
     expect(props.onReviewFiles).toHaveBeenCalledWith("failure:no-file");
     expect(props.onOpenLogs).toHaveBeenCalledWith("failure:no-file");
@@ -589,7 +589,7 @@ describe("RecordingRecovery", () => {
     props.actionErrors = { "native:native-clip": "Connect storage" };
     renderPage();
     expect(host.textContent).toContain(copy.storageRequired);
-    void openMore();
+    openMore();
     selectMenu(copy.connectStorage);
     expect(props.onConnectStorage).toHaveBeenCalledWith(native);
   });

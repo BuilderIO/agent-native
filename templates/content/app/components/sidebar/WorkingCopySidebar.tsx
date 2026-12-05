@@ -103,7 +103,7 @@ function WorkingCopyRevision({
     folder.repository?.branch ?? folder.repository?.commit?.slice(0, 8);
   if (!revision && !added) return null;
   return (
-    <span className="flex min-w-0 items-center gap-1 text-0 text-muted-foreground">
+    <span className="flex min-w-0 items-center gap-1 text-[10px] text-muted-foreground">
       {revision ? (
         <>
           <IconGitBranch

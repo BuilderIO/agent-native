@@ -1623,7 +1623,7 @@ export function startRun(
           userId: options?.userId,
         });
         if (!pendingTerminalEvent && run.status === "running") {
-          void send(event);
+          send(event);
           persistedCheckpointTerminalEvent = pendingTerminalEvent;
         }
       } catch (error) {
@@ -1679,7 +1679,7 @@ export function startRun(
           persistedCheckpointStatus !== "unknown" &&
           !checkpointStatusReadFailed
         ) {
-          void send({
+          send({
             type: "error",
             error: "The agent could not save its continuation checkpoint.",
             errorCode: "run_checkpoint_persistence_failed",
@@ -2386,7 +2386,7 @@ export function startRun(
       const errorCode = getRunErrorCode(err);
       const details =
         err instanceof EngineError ? getEngineRunErrorDetails(err) : undefined;
-      void send({
+      send({
         type: "error",
         error: errorMessage,
         ...(errorCode ? { errorCode } : {}),

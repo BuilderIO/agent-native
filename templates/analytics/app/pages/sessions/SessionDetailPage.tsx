@@ -498,7 +498,7 @@ function AskSessionPopover({
         <TooltipContent>{t("sessions.askAgentTooltip")}</TooltipContent>
       </Tooltip>
       <PopoverContent
-        className="relative w-[calc(100vw-2rem)] p-3 sm:w-115"
+        className="relative w-[calc(100vw-2rem)] p-3 sm:w-[460px]"
         align="end"
       >
         <div className="px-1 pb-2">
@@ -1511,9 +1511,9 @@ function ReplayPlayer({
               <div
                 ref={stageAreaRef}
                 className={cn(
-                  "relative min-h-50 flex-1 overflow-hidden border bg-white dark:bg-zinc-950",
+                  "relative min-h-[200px] flex-1 overflow-hidden border bg-white dark:bg-zinc-950",
                   currentUrl ? "rounded-b-md" : "rounded-md",
-                  !devToolsOpen && "min-h-80",
+                  !devToolsOpen && "min-h-[320px]",
                 )}
               >
                 <div
@@ -1625,7 +1625,7 @@ function ReplayPlayer({
                 variant="outline"
                 size="sm"
                 disabled={disabled || buffering}
-                onClick={() => saveScreenshot()}
+                onClick={() => void saveScreenshot()}
               >
                 <IconDownload className="me-1.5 h-4 w-4" />
                 {t(
@@ -1723,7 +1723,7 @@ function ReplayPlayer({
                 {t("sessions.devtools")}
                 {devToolsIssueCount > 0 ? (
                   <span
-                    className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 font-mono text-0 font-semibold leading-none text-white"
+                    className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 font-mono text-[10px] font-semibold leading-none text-white"
                     aria-label={t("sessions.devtoolsIssueCount", {
                       count: String(devToolsIssueCount),
                     })}
@@ -1818,7 +1818,7 @@ function ReplayScrubber({
   }
 
   return (
-    <div className="relative min-h-8 min-w-45 flex-1">
+    <div className="relative min-h-8 min-w-[180px] flex-1">
       <input
         type="range"
         className="an-replay-scrub absolute left-0 top-1/2 z-20 w-full -translate-y-1/2"
@@ -1872,7 +1872,9 @@ function ReplayScrubber({
                 aria-label={`${marker.label} ${formatClock(marker.offsetMs)}`}
                 className={cn(
                   "pointer-events-auto absolute top-1/2 h-3 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-sm ring-1 ring-background/80 transition-transform hover:scale-y-125",
-                  marker.severity === "error" ? "bg-destructive" : "bg-brand-9",
+                  marker.severity === "error"
+                    ? "bg-destructive"
+                    : "bg-indigo-500",
                 )}
                 style={{ left: `${left}%` }}
                 onClick={() => onMarkerSeek(marker.offsetMs)}
@@ -1889,13 +1891,13 @@ function ReplayScrubber({
                   : marker.kind === "input"
                     ? "bg-emerald-500"
                     : marker.kind === "click"
-                      ? "bg-brand-8"
+                      ? "bg-sky-500"
                       : marker.kind === "console"
                         ? marker.severity === "error"
                           ? "bg-red-500"
                           : marker.severity === "warn"
                             ? "bg-amber-500"
-                            : "bg-gray-9"
+                            : "bg-slate-400"
                         : "bg-violet-500",
               )}
               style={{ left: `${left}%` }}
@@ -2082,10 +2084,10 @@ function ReplayTimeline({
                           marker.kind === "input" &&
                             "border-emerald-500/35 bg-emerald-500/10 text-emerald-500",
                           marker.kind === "click" &&
-                            "border-brand-8/35 bg-sky-500/10 text-sky-500",
+                            "border-sky-500/35 bg-sky-500/10 text-sky-500",
                           marker.kind === "console" &&
                             marker.severity !== "error" &&
-                            "border-gray-11/35 bg-slate-500/10 text-slate-400",
+                            "border-slate-500/35 bg-slate-500/10 text-slate-400",
                           marker.kind === "console" &&
                             marker.severity === "error" &&
                             "border-red-500/35 bg-red-500/10 text-red-500",
@@ -2093,7 +2095,7 @@ function ReplayTimeline({
                             "border-violet-500/35 bg-violet-500/10 text-violet-500",
                           marker.kind === "event" &&
                             marker.severity !== "error" &&
-                            "border-brand-9/35 bg-indigo-500/10 text-indigo-500",
+                            "border-indigo-500/35 bg-indigo-500/10 text-indigo-500",
                           marker.kind === "event" &&
                             marker.severity === "error" &&
                             "border-destructive/35 bg-destructive/10 text-destructive",
@@ -2173,7 +2175,7 @@ function MarkerDetail({ marker }: { marker: ReplayMarker }) {
         <dl className="grid gap-2 text-xs">
           {marker.fields.map((field) => (
             <div key={`${marker.id}-${field.label}`} className="min-w-0">
-              <dt className="text-0 font-semibold uppercase tracking-wide text-muted-foreground">
+              <dt className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                 {field.label}
               </dt>
               <dd className="mt-0.5 break-all font-mono text-[11px] text-foreground/80">
@@ -2190,8 +2192,8 @@ function MarkerDetail({ marker }: { marker: ReplayMarker }) {
 function DetailSkeleton() {
   return (
     <div className="analytics-session-detail-workbench grid min-h-0 flex-1 gap-3">
-      <Skeleton className="h-full min-h-105 w-full" />
-      <Skeleton className="analytics-session-detail-timeline h-full min-h-105 w-full" />
+      <Skeleton className="h-full min-h-[420px] w-full" />
+      <Skeleton className="analytics-session-detail-timeline h-full min-h-[420px] w-full" />
     </div>
   );
 }

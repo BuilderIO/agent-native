@@ -204,7 +204,7 @@ export function KeyDateSetsDialog({
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent
-          className="flex max-h-[80vh] flex-col overflow-hidden p-0 sm:max-w-130"
+          className="flex max-h-[80vh] flex-col overflow-hidden p-0 sm:max-w-[520px]"
           // While a set is being renamed, Escape cancels the rename and a
           // click outside ends it (the field saves on blur); the next one
           // closes the dialog.

@@ -257,17 +257,17 @@ describe("comment drafts", () => {
   it("clears a submitted draft immediately and restores it only when no newer draft exists", () => {
     render({});
     act(() => currentDraft!.setText("submitted reply"));
-    void act(() => currentDraft!.beginSubmission("operation-a"));
+    act(() => currentDraft!.beginSubmission("operation-a"));
     expect(currentDraft!.draft.text).toBe("");
 
-    void act(() => currentDraft!.restoreSubmittedDraft("operation-a"));
+    act(() => currentDraft!.restoreSubmittedDraft("operation-a"));
     expect(currentDraft!.draft).toMatchObject({ text: "submitted reply" });
     act(() => currentDraft!.finishSubmission("operation-a"));
 
     act(() => currentDraft!.setText("another submitted reply"));
-    void act(() => currentDraft!.beginSubmission("operation-b"));
+    act(() => currentDraft!.beginSubmission("operation-b"));
     act(() => currentDraft!.setText("newer typing"));
-    void act(() => currentDraft!.restoreSubmittedDraft("operation-b"));
+    act(() => currentDraft!.restoreSubmittedDraft("operation-b"));
     expect(currentDraft!.draft.text).toBe("newer typing");
     act(() => currentDraft!.finishSubmission("operation-b"));
   });

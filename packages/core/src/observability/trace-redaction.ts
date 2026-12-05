@@ -54,7 +54,7 @@ function trailingPunctuationStart(value: string): number {
 }
 
 function isSensitiveFieldName(field: string): boolean {
-  return field.split(/[.:/[\]]+/).some((part) => {
+  return field.split(/[.:/\[\]]+/).some((part) => {
     if (SENSITIVE_FIELD_PATTERN.test(part)) return true;
     const normalized = part.toLowerCase().replace(/[^a-z0-9]/g, "");
     return SENSITIVE_FIELD_SUFFIXES.some((field) => normalized.endsWith(field));

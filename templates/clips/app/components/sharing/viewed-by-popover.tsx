@@ -145,7 +145,7 @@ export function ViewerAvatar({
   return (
     <Avatar ref={avatarRef} className="h-6 w-6 shrink-0">
       {avatarUrl ? <AvatarImage src={avatarUrl} alt={label} /> : null}
-      <AvatarFallback className="text-0 bg-primary text-primary-foreground">
+      <AvatarFallback className="text-[10px] bg-primary text-primary-foreground">
         {initials(name || email || "?")}
       </AvatarFallback>
     </Avatar>

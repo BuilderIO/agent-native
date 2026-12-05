@@ -834,7 +834,7 @@ function ChatInitialMessage({
         { replace: true, state: null },
       );
     if (invalidComposerOptions) {
-      void clearRouteState();
+      clearRouteState();
       onFailure(message, {});
       toast.error(t("chat.invalidHandoffOptions"));
       captureException(new Error("Invalid options in initial Chat handoff"), {
@@ -845,7 +845,7 @@ function ChatInitialMessage({
     const options = composerOptions ?? {};
     const persistence = writeFailedChatHandoff(threadId, message, options);
     if (persistence.status !== "stored") {
-      void clearRouteState();
+      clearRouteState();
       onFailure(message, options, persistence);
       if (
         persistence.status !== "invalid" ||
@@ -856,7 +856,7 @@ function ChatInitialMessage({
     } else {
       // Router state survives a reload, so drop it before sending or a refresh
       // cannot distinguish a pending send from a failed one.
-      void clearRouteState();
+      clearRouteState();
     }
     const context = [
       composerOptions?.composerModeContext,

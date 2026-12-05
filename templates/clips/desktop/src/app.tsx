@@ -6306,7 +6306,7 @@ function PermissionRecoveryBanner({
       </span>
       <div className="recovery-alert-copy">
         <AlertTitle className="mb-0">{title}</AlertTitle>
-        <AlertDescription className="recovery-alert-description text-xs leading-tight">
+        <AlertDescription className="recovery-alert-description text-[11px] leading-tight">
           {message}
         </AlertDescription>
         <div className="permission-actions" aria-label="Permission recovery">
@@ -6347,7 +6347,7 @@ function UpdateRestartBanner({ message }: { message: string }) {
       </span>
       <div className="recovery-alert-copy">
         <AlertTitle className="mb-0">Restart to finish updating</AlertTitle>
-        <AlertDescription className="recovery-alert-description text-xs leading-tight">
+        <AlertDescription className="recovery-alert-description text-[11px] leading-tight">
           {message}
         </AlertDescription>
         <div className="permission-actions">
@@ -6405,7 +6405,7 @@ function SessionExpiredBanner({ onReconnect }: { onReconnect: () => void }) {
       </span>
       <div className="recovery-alert-copy">
         <AlertTitle className="mb-0">Session expired</AlertTitle>
-        <AlertDescription className="recovery-alert-description text-xs leading-tight">
+        <AlertDescription className="recovery-alert-description text-[11px] leading-tight">
           Sign in again to start recording.
         </AlertDescription>
         <div className="permission-actions" aria-label="Session recovery">
@@ -6432,7 +6432,7 @@ function ServerUnavailableBanner({ onRetry }: { onRetry: () => void }) {
       </span>
       <div className="recovery-alert-copy">
         <AlertTitle className="mb-0">Clips server unavailable</AlertTitle>
-        <AlertDescription className="recovery-alert-description text-xs leading-tight">
+        <AlertDescription className="recovery-alert-description text-[11px] leading-tight">
           Check your connection, then try starting the recording again.
         </AlertDescription>
         <div className="permission-actions" aria-label="Server recovery">
@@ -8636,7 +8636,7 @@ function Setup({
 
   function renderGeneralSettings() {
     return (
-      <div className="mx-auto grid w-full max-w-155 gap-7 pb-4">
+      <div className="mx-auto grid w-full max-w-[620px] gap-7 pb-4">
         <SettingsGroup label="App">
           <SettingsRow
             label="Open at login"
@@ -8760,7 +8760,7 @@ function Setup({
 
   function renderRecordingSettings() {
     return (
-      <div className="mx-auto grid w-full max-w-155 gap-7 pb-4">
+      <div className="mx-auto grid w-full max-w-[620px] gap-7 pb-4">
         <SettingsGroup>
           <SettingsRow
             label="Voice cleanup"
@@ -8883,7 +8883,7 @@ function Setup({
   function renderRewindSettings() {
     const rewindOn = screenMemory.enabled === true;
     return (
-      <div className="mx-auto grid w-full max-w-155 gap-7 pb-4">
+      <div className="mx-auto grid w-full max-w-[620px] gap-7 pb-4">
         <SettingsGroup>
           {/* A confirmation, so a dialog rather than a takeover: the user is
               answering one question about the screen behind it, not moving to
@@ -9244,7 +9244,7 @@ function Setup({
   function renderLabsSettings() {
     const signedIn = labsSignedIn;
     return (
-      <div className="mx-auto grid w-full max-w-155 gap-7 pb-4">
+      <div className="mx-auto grid w-full max-w-[620px] gap-7 pb-4">
         <SettingsGroup label="Labs">
           {CLIPS_LABS.map((lab) => (
             <SettingsRow
@@ -9280,7 +9280,7 @@ function Setup({
 
   function renderAdvancedSettings() {
     return (
-      <div className="mx-auto grid w-full max-w-155 gap-7 pb-4">
+      <div className="mx-auto grid w-full max-w-[620px] gap-7 pb-4">
         <SettingsGroup label="Connection">
           <SettingsRow
             label="Clips server URL"
@@ -9706,7 +9706,7 @@ function Setup({
 
   function renderMeetingSettings() {
     return (
-      <div className="mx-auto grid w-full max-w-155 gap-7 pb-4">
+      <div className="mx-auto grid w-full max-w-[620px] gap-7 pb-4">
         <SettingsGroup>
           <SettingsRow
             label="Meeting notes"
@@ -9761,7 +9761,7 @@ function Setup({
 
   function renderDictationSettings() {
     return (
-      <div className="mx-auto grid w-full max-w-155 gap-7 pb-4">
+      <div className="mx-auto grid w-full max-w-[620px] gap-7 pb-4">
         <SettingsGroup>
           <SettingsRow
             label="Voice dictation"
@@ -9909,7 +9909,7 @@ function Setup({
   return (
     <div
       data-tw-surface
-      className="flex h-140 w-full flex-col overflow-hidden rounded-[14px] bg-background text-foreground"
+      className="flex h-[560px] w-full flex-col overflow-hidden rounded-[14px] bg-background text-foreground"
     >
       <div className="grid min-h-0 flex-1 grid-cols-[176px_minmax(0,1fr)]">
         <nav
@@ -9950,7 +9950,7 @@ function Setup({
               surface is a macOS System Settings idiom (owner-approved
               mockups), where the pane restating the selected sidebar item is
               the platform convention; a subtitle under it is still banned. */}
-          <h3 className="mx-auto mb-6 max-w-155 text-2xl font-semibold tracking-[-0.02em]">
+          <h3 className="mx-auto mb-6 max-w-[620px] text-2xl font-semibold tracking-[-0.02em]">
             {activeSettingsTab.label}
           </h3>
           {renderSettingsTab()}

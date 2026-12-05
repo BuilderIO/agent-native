@@ -928,7 +928,7 @@ export function ComposeModal({
         isCard
           ? !activeDraft && "hidden"
           : minimized
-            ? "bottom-0 h-11 rounded-t-xl sm:w-135"
+            ? "bottom-0 h-11 rounded-t-xl sm:w-[540px]"
             : isExpanded
               ? "top-0 bottom-0 h-auto rounded-none sm:top-4 sm:bottom-4 sm:w-[min(960px,calc(100vw-var(--compose-right)-1rem))] sm:rounded-xl"
               : "bottom-0 h-[100dvh] sm:h-[min(540px,_calc(100dvh_-_2rem))] md:w-[min(490px,_calc(100vw_-_var(--compose-right)_-_1rem))] sm:rounded-xl",
@@ -968,7 +968,7 @@ export function ComposeModal({
                     key={draft.id}
                     onClick={() => onSetActiveId(draft.id)}
                     className={cn(
-                      "group flex items-center gap-1 rounded-md px-2 py-1 text-xs max-w-[140px] shrink-0 transition-colors",
+                      "group flex items-center gap-1 rounded-md px-2 py-1 text-[12px] max-w-[140px] shrink-0 transition-colors",
                       isActive
                         ? "bg-accent/60 text-foreground font-medium"
                         : "text-muted-foreground hover:text-foreground hover:bg-accent/30",
@@ -1326,11 +1326,11 @@ export function ComposeModal({
                           }
                         }}
                         placeholder={t("mail.compose.agentPromptPlaceholder")}
-                        className="min-h-15 w-full resize-none rounded-md border bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus:ring-1 focus:ring-ring"
+                        className="min-h-[60px] w-full resize-none rounded-md border bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus:ring-1 focus:ring-ring"
                         autoFocus
                       />
                       <div className="flex items-center justify-between">
-                        <span className="text-0 text-muted-foreground">
+                        <span className="text-[10px] text-muted-foreground">
                           <kbd className="kbd-hint">↵</kbd>{" "}
                           {t("mail.compose.toSubmit")}
                         </span>
@@ -1510,7 +1510,7 @@ function ComposeBody({
           {showQuoted && (
             <pre
               data-an-block
-              className="mt-2 whitespace-pre-wrap text-2 text-muted-foreground/60 font-sans leading-relaxed"
+              className="mt-2 whitespace-pre-wrap text-[13px] text-muted-foreground/60 font-sans leading-relaxed"
             >
               {quotedContent.trim()}
             </pre>

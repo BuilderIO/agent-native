@@ -1931,7 +1931,10 @@ export function DocumentToolbar({
   );
 
   const shareLabel = t("editor.toolbar.share");
-  const floatShareClassName = cn("rounded-lg px-2.5", touch ? "h-11" : "h-8");
+  const floatShareClassName = cn(
+    "rounded-[8px] px-2.5",
+    touch ? "h-11" : "h-8",
+  );
   const floatShareTrigger = (
     <span
       className="flex shrink-0"
@@ -2371,7 +2374,7 @@ export function DocumentToolbar({
                       className={cn(
                         "flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground",
                         floating
-                          ? cn("rounded-lg", touch ? "size-11" : "size-8")
+                          ? cn("rounded-[8px]", touch ? "size-11" : "size-8")
                           : phoneBar
                             ? "size-11 rounded-lg"
                             : "size-8 rounded-md",
@@ -2672,7 +2675,7 @@ export function DocumentToolbar({
                         type="button"
                         disabled={notionStatusPending}
                         aria-busy={notionStatusChecking || undefined}
-                        className="flex min-h-7 w-full items-center gap-2 rounded-lg px-2 py-1 text-sm leading-5 text-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
+                        className="flex min-h-7 w-full items-center gap-2 rounded-[8px] px-2 py-1 text-sm leading-5 text-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
                       >
                         <span className="min-w-0 flex-1 truncate text-start">
                           {isLinked || notionStatusPending
@@ -2732,14 +2735,14 @@ export function DocumentToolbar({
                                 {t("editor.toolbar.linkedToNotion")}
                               </span>
                               {autoSync && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-0 font-medium text-emerald-700 dark:text-emerald-300">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
                                   <IconRefresh size={9} />
                                   {t("editor.toolbar.auto")}
                                 </span>
                               )}
                             </div>
                             {syncStatus?.lastSyncedAt && (
-                              <p className="mt-1 text-0 text-muted-foreground">
+                              <p className="mt-1 text-[10px] text-muted-foreground">
                                 {t("editor.toolbar.lastSynced")}{" "}
                                 {new Date(
                                   syncStatus.lastSyncedAt,
@@ -2747,7 +2750,7 @@ export function DocumentToolbar({
                               </p>
                             )}
                             {syncStatus?.lastError && (
-                              <p className="mt-1 text-0 text-destructive">
+                              <p className="mt-1 text-[10px] text-destructive">
                                 {syncStatus.lastError}
                               </p>
                             )}
@@ -2758,7 +2761,7 @@ export function DocumentToolbar({
                                   .map((warning, index) => (
                                     <p
                                       key={`${warning}-${index}`}
-                                      className="text-0 text-muted-foreground"
+                                      className="text-[10px] text-muted-foreground"
                                     >
                                       {warning}
                                     </p>
@@ -2923,13 +2926,13 @@ export function DocumentToolbar({
                                           {page.title}
                                         </p>
                                         {linkingPageId === page.id ? (
-                                          <p className="text-0 text-muted-foreground">
+                                          <p className="text-[10px] text-muted-foreground">
                                             {t(
                                               "editor.toolbar.importingFromNotion",
                                             )}
                                           </p>
                                         ) : page.lastEditedTime ? (
-                                          <p className="text-0 text-muted-foreground">
+                                          <p className="text-[10px] text-muted-foreground">
                                             {t("editor.toolbar.edited")}{" "}
                                             {new Date(
                                               page.lastEditedTime,

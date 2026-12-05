@@ -338,7 +338,7 @@ function parseToolResultJson(result: string): ParsedToolResult {
     if (hasTruncationMarker) return { status: "truncated" };
     if (firstBrace < 0) return { status: "not-json" };
     const jsonish = trimmed.slice(firstBrace);
-    const opens = (jsonish.match(/[[{]/g) ?? []).length;
+    const opens = (jsonish.match(/[\[{]/g) ?? []).length;
     const closes = (jsonish.match(/[\]}]/g) ?? []).length;
     return opens > closes ? { status: "truncated" } : { status: "not-json" };
   }

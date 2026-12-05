@@ -190,7 +190,7 @@ describe("scalar property value editor", () => {
         'input[aria-label="Edit Estimate value"]',
       )!;
       act(() => setControlValue(input, invalid));
-      void act(() =>
+      act(() =>
         input.dispatchEvent(
           new KeyboardEvent("keydown", {
             key: "Enter",

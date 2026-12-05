@@ -232,11 +232,11 @@ function DashboardUsageAdminPanel() {
           <span>{error.message}</span>
         </div>
       ) : isLoading ? (
-        <div className="flex min-h-115 items-center justify-center rounded-lg border bg-background">
+        <div className="flex min-h-[460px] items-center justify-center rounded-lg border bg-background">
           <IconLoader2 className="h-5 w-5 animate-spin text-muted-foreground" />
         </div>
       ) : dashboards.length === 0 ? (
-        <div className="flex min-h-90 items-center justify-center rounded-lg border bg-background p-8 text-center">
+        <div className="flex min-h-[360px] items-center justify-center rounded-lg border bg-background p-8 text-center">
           <div className="max-w-sm">
             <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-muted">
               <IconChartBar className="h-5 w-5 text-muted-foreground" />
@@ -312,7 +312,7 @@ function DashboardUsageAdminPanel() {
                 <TableBody>
                   {sortedDashboards.map((dashboard) => (
                     <TableRow key={dashboard.id}>
-                      <TableCell className="min-w-60">
+                      <TableCell className="min-w-[240px]">
                         <div className="flex min-w-0 flex-col gap-1">
                           <Link
                             to={dashboard.url}
@@ -332,7 +332,7 @@ function DashboardUsageAdminPanel() {
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell className="min-w-45 text-sm text-muted-foreground">
+                      <TableCell className="min-w-[180px] text-sm text-muted-foreground">
                         {dashboard.ownerEmail ?? t("agents.notTracked")}
                       </TableCell>
                       <TableCell>
@@ -361,7 +361,7 @@ function DashboardUsageAdminPanel() {
                       <TableCell>
                         {formatCount(dashboard.uniqueUserCount)}
                       </TableCell>
-                      <TableCell className="min-w-45">
+                      <TableCell className="min-w-[180px]">
                         <div>{formatMaybeDate(dashboard.updatedAt)}</div>
                         <div className="text-xs text-muted-foreground">
                           {dashboard.updatedBy ?? t("agents.notTracked")}
@@ -702,7 +702,7 @@ function AnalyticsDbAdminPanel({
   }
 
   return (
-    <div className="flex min-h-140 flex-1 flex-col gap-3">
+    <div className="flex min-h-[560px] flex-1 flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-sm font-semibold">
@@ -718,7 +718,7 @@ function AnalyticsDbAdminPanel({
               value={selectedConnection?.id ?? ""}
               onValueChange={onSelectConnection}
             >
-              <SelectTrigger className="w-65 max-w-full">
+              <SelectTrigger className="w-[260px] max-w-full">
                 <SelectValue placeholder={t("agents.selectConnection")} />
               </SelectTrigger>
               <SelectContent>
@@ -754,11 +754,11 @@ function AnalyticsDbAdminPanel({
           <span>{error.message}</span>
         </div>
       ) : isLoading ? (
-        <div className="flex min-h-115 items-center justify-center rounded-lg border bg-background">
+        <div className="flex min-h-[460px] items-center justify-center rounded-lg border bg-background">
           <IconLoader2 className="h-5 w-5 animate-spin text-muted-foreground" />
         </div>
       ) : selectedConnection && apiBasePath ? (
-        <div className="min-h-140 flex-1 overflow-hidden rounded-lg border bg-background">
+        <div className="min-h-[560px] flex-1 overflow-hidden rounded-lg border bg-background">
           <DbAdminPage
             apiBasePath={apiBasePath}
             cacheScope={`analytics-db-admin:${selectedConnection.id}`}
@@ -773,7 +773,7 @@ function AnalyticsDbAdminPanel({
           />
         </div>
       ) : (
-        <div className="flex min-h-115 items-center justify-center rounded-lg border bg-background p-8 text-center">
+        <div className="flex min-h-[460px] items-center justify-center rounded-lg border bg-background p-8 text-center">
           <div className="max-w-sm">
             <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-muted">
               <IconDatabase className="h-5 w-5 text-muted-foreground" />

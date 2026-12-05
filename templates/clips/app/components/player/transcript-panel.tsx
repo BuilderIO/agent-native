@@ -889,7 +889,7 @@ function TranscriptSetupCard({
             </div>
             {builderConfigured ? (
               <div className="flex items-center gap-1.5 shrink-0 mt-0.5">
-                <span className="flex items-center gap-1 text-0 text-primary">
+                <span className="flex items-center gap-1 text-[10px] text-primary">
                   <IconCheck className="h-3 w-3" />
                   {t("common.connected")}
                 </span>

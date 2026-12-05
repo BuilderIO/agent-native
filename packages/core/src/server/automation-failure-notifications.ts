@@ -196,7 +196,7 @@ export function createAutomationFailureUnsubscribeHandler() {
         setResponseStatus(event, 400);
         return "Invalid unsubscribe request.";
       }
-      assertBodySize(event, 1024);
+      await assertBodySize(event, 1024);
       formBody = new URLSearchParams((await readRawBody(event, "utf8")) ?? "");
     }
 

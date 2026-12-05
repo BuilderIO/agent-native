@@ -535,7 +535,7 @@ export function AlertRulesSettingsCard() {
                       variant={
                         rule.severity === "critical" ? "destructive" : "outline"
                       }
-                      className="shrink-0 text-0"
+                      className="shrink-0 text-[10px]"
                     >
                       {rule.severity === "critical"
                         ? t("settings.alertSeverityCritical")
@@ -772,7 +772,7 @@ function AlertRuleDialog({
 
   return (
     <Dialog open={!!form} onOpenChange={(open) => !open && setForm(null)}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-170">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[680px]">
         <DialogHeader>
           <DialogTitle>
             {form.id ? t("settings.alertEdit") : t("settings.alertCreate")}
@@ -801,7 +801,7 @@ function AlertRuleDialog({
               id="alert-description"
               value={form.description}
               onChange={(event) => setField("description", event.target.value)}
-              className="min-h-18"
+              className="min-h-[72px]"
             />
           </div>
 
@@ -927,7 +927,7 @@ function AlertRuleDialog({
               id="alert-filters-json"
               value={form.filtersJson}
               onChange={(event) => setField("filtersJson", event.target.value)}
-              className="min-h-26 font-mono text-xs"
+              className="min-h-[104px] font-mono text-xs"
               spellCheck={false}
             />
           </div>
@@ -1014,7 +1014,7 @@ function AlertRuleDialog({
               onChange={(event) =>
                 setField("emailRecipients", event.target.value)
               }
-              className="min-h-18"
+              className="min-h-[72px]"
               placeholder={t("settings.alertEmailRecipientsPlaceholder")}
             />
           </div>

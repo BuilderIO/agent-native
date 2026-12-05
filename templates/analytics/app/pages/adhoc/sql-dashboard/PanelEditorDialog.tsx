@@ -825,7 +825,7 @@ export function PanelEditorDialog(props: PanelEditorDialogProps) {
 
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-160">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[640px]">
         <DialogHeader>
           <DialogTitle>{t("panelEditor.editPanel")}</DialogTitle>
         </DialogHeader>
@@ -864,7 +864,7 @@ export function AddPanelPopover({
         side={side}
         sideOffset={8}
         aria-label={t("panelEditor.addPanel")}
-        className="w-[calc(100vw-2rem)] sm:w-160 max-h-[var(--radix-popover-content-available-height)] overflow-y-auto p-5"
+        className="w-[calc(100vw-2rem)] sm:w-[640px] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto p-5"
       >
         <div className="mb-4">
           <h2 className="text-base font-semibold leading-none tracking-tight">

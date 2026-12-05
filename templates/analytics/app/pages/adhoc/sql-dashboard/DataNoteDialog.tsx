@@ -273,7 +273,7 @@ function DataNoteForm({
     <>
       <Dialog open onOpenChange={(open) => !open && onClose()}>
         <DialogContent
-          className="flex max-h-[90vh] flex-col overflow-hidden p-0 sm:max-w-120"
+          className="flex max-h-[90vh] flex-col overflow-hidden p-0 sm:max-w-[480px]"
           onOpenAutoFocus={(event) => {
             const field = marksFixed(draft)
               ? fixRef.current
@@ -445,7 +445,7 @@ function DataNoteForm({
                       variant="secondary"
                       className="gap-1 pr-1"
                     >
-                      <span className="max-w-45 truncate">{title}</span>
+                      <span className="max-w-[180px] truncate">{title}</span>
                       <button
                         type="button"
                         className="rounded-sm opacity-60 hover:opacity-100"

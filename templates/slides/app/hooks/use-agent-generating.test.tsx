@@ -126,7 +126,7 @@ describe("useAgentGenerating", () => {
     );
     agentChatState.generating = true;
     rerender();
-    void act(() => vi.advanceTimersByTime(GENERATION_NO_PROGRESS_TIMEOUT_MS));
+    act(() => vi.advanceTimersByTime(GENERATION_NO_PROGRESS_TIMEOUT_MS));
 
     expect(result.current.generating).toBe(true);
     expect(result.current.canContinueAfterStall).toBe(true);
@@ -152,7 +152,7 @@ describe("useAgentGenerating", () => {
     );
     agentChatState.generating = true;
     rerender();
-    void act(() => vi.advanceTimersByTime(GENERATION_NO_PROGRESS_TIMEOUT_MS));
+    act(() => vi.advanceTimersByTime(GENERATION_NO_PROGRESS_TIMEOUT_MS));
 
     expect(result.current.canContinueAfterStall).toBe(false);
     await expect(result.current.abortStalledRun()).resolves.toBe(false);
@@ -524,7 +524,7 @@ describe("useAgentGenerating", () => {
 
     agentChatState.generating = true;
     rerender();
-    void act(() => vi.advanceTimersByTime(GENERATION_NO_PROGRESS_TIMEOUT_MS));
+    act(() => vi.advanceTimersByTime(GENERATION_NO_PROGRESS_TIMEOUT_MS));
 
     expect(result.current.generating).toBe(false);
     expect(result.current.timedOut).toBe(true);
@@ -575,19 +575,15 @@ describe("useAgentGenerating", () => {
 
     agentChatState.generating = true;
     rerender();
-    void act(() =>
-      vi.advanceTimersByTime(GENERATION_NO_PROGRESS_TIMEOUT_MS - 1),
-    );
+    act(() => vi.advanceTimersByTime(GENERATION_NO_PROGRESS_TIMEOUT_MS - 1));
     progressToken += 1;
     rerender();
-    void act(() =>
-      vi.advanceTimersByTime(GENERATION_NO_PROGRESS_TIMEOUT_MS - 1),
-    );
+    act(() => vi.advanceTimersByTime(GENERATION_NO_PROGRESS_TIMEOUT_MS - 1));
 
     expect(result.current.timedOut).toBe(false);
     expect(result.current.generating).toBe(true);
 
-    void act(() => vi.advanceTimersByTime(1));
+    act(() => vi.advanceTimersByTime(1));
     expect(result.current.timedOut).toBe(true);
     expect(result.current.generating).toBe(true);
   });

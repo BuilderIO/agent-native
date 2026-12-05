@@ -180,7 +180,7 @@ export function ViewsMenu({ dashboardId, canEdit = true }: ViewsMenuProps) {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="sm" className="text-xs gap-1.5">
                 <IconLayoutGrid className="h-3.5 w-3.5" />
-                <span className="max-w-40 truncate">{triggerLabel}</span>
+                <span className="max-w-[160px] truncate">{triggerLabel}</span>
                 <IconChevronDown className="h-3 w-3 opacity-60" />
               </Button>
             </DropdownMenuTrigger>
@@ -273,7 +273,7 @@ export function ViewsMenu({ dashboardId, canEdit = true }: ViewsMenuProps) {
           }
         }}
       >
-        <DialogContent className="sm:max-w-100">
+        <DialogContent className="sm:max-w-[400px]">
           <DialogHeader>
             <DialogTitle>{t("sqlDashboard.saveView")}</DialogTitle>
           </DialogHeader>

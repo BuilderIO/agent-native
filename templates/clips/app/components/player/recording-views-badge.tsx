@@ -176,7 +176,7 @@ export function RecordingViewsBadge({
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="z-[260] w-115 max-w-[calc(100vw-1rem)] overflow-hidden border-border p-0"
+        className="z-[260] w-[460px] max-w-[calc(100vw-1rem)] overflow-hidden border-border p-0"
         onClick={(e) => e.stopPropagation()}
       >
         <Tabs
@@ -287,17 +287,19 @@ export function RecordingViewsBadge({
                   onRetry={() => void agentViewersQuery.refetch()}
                 />
               ) : agentViewersQuery.isLoading ? (
-                <Skeleton className="h-55 w-full rounded-lg" />
+                <Skeleton className="h-[220px] w-full rounded-lg" />
               ) : (
                 <LazyChunkErrorBoundary
                   fallback={
-                    <div className="flex h-55 items-center justify-center">
+                    <div className="flex h-[220px] items-center justify-center">
                       <LazyChunkRetryFallback />
                     </div>
                   }
                 >
                   <Suspense
-                    fallback={<Skeleton className="h-55 w-full rounded-lg" />}
+                    fallback={
+                      <Skeleton className="h-[220px] w-full rounded-lg" />
+                    }
                   >
                     <LazyInsightsChart
                       views={insightViews}
@@ -396,7 +398,7 @@ export function ViewerAvatar({
   return (
     <Avatar className={cn("h-6 w-6 shrink-0", className)}>
       {avatarUrl ? <AvatarImage src={avatarUrl} alt={label} /> : null}
-      <AvatarFallback className="bg-primary text-0 text-primary-foreground">
+      <AvatarFallback className="bg-primary text-[10px] text-primary-foreground">
         {anonymous ? (
           <IconUser className="h-3 w-3" />
         ) : (

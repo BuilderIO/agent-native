@@ -87,7 +87,7 @@ export function TimePickerPopover({
           variant="ghost"
           size="sm"
           className={cn(
-            "h-auto rounded px-1.5 py-0.5 text-[13px] leading-4.5 font-normal text-foreground hover:bg-muted",
+            "h-auto rounded px-1.5 py-0.5 text-[13px] leading-[18px] font-normal text-foreground hover:bg-muted",
             className,
           )}
           aria-label={label}
@@ -164,7 +164,7 @@ export function DatePickerPopover({
           variant="ghost"
           size="sm"
           className={cn(
-            "h-auto rounded px-1.5 py-0.5 text-[13px] leading-4.5 font-normal text-foreground hover:bg-muted",
+            "h-auto rounded px-1.5 py-0.5 text-[13px] leading-[18px] font-normal text-foreground hover:bg-muted",
             className,
           )}
           aria-label={label}
@@ -218,7 +218,7 @@ export function TimezonePickerPopover({
           className={cn(
             compact
               ? "size-7 rounded-full p-0 text-muted-foreground hover:bg-muted hover:text-foreground"
-              : "h-auto justify-start rounded px-1.5 py-0.5 text-2 leading-[18px] font-normal text-muted-foreground hover:bg-muted hover:text-foreground",
+              : "h-auto justify-start rounded px-1.5 py-0.5 text-[13px] leading-[18px] font-normal text-muted-foreground hover:bg-muted hover:text-foreground",
           )}
           aria-label={label}
           title={compact ? label : undefined}
@@ -339,8 +339,8 @@ export function RepeatPicker({
           className={cn(
             "h-auto font-normal text-muted-foreground hover:bg-muted hover:text-foreground",
             compact
-              ? "rounded px-1.5 py-0.5 text-2 leading-[18px]"
-              : "w-full justify-start rounded-md px-1.5 py-1 text-[13px] leading-4.5",
+              ? "rounded px-1.5 py-0.5 text-[13px] leading-[18px]"
+              : "w-full justify-start rounded-md px-1.5 py-1 text-[13px] leading-[18px]",
           )}
           aria-label={t("eventForm.repeat")}
         >

@@ -6745,7 +6745,7 @@ function PageEditorSessionBody({
             pendingDocumentSaveRef.current = null;
           }
           saveTimeoutRef.current = null;
-          void flushPendingDocumentSave(pending);
+          flushPendingDocumentSave(pending);
         }, 500),
       };
       journalCurrentDraft(title, content, pending.editGeneration, {
@@ -6796,7 +6796,7 @@ function PageEditorSessionBody({
     clearTimeout(pending.timeout);
     saveTimeoutRef.current = null;
     pendingDocumentSaveRef.current = null;
-    void flushPendingDocumentSave(pending);
+    flushPendingDocumentSave(pending);
   }, [canEdit, documentId, flushPendingDocumentSave]);
 
   useEffect(() => {
@@ -6932,7 +6932,7 @@ function PageEditorSessionBody({
       clearTimeout(pending.timeout);
       saveTimeoutRef.current = null;
       pendingDocumentSaveRef.current = null;
-      if (!sendKeepaliveSave(pending)) void flushPendingDocumentSave(pending);
+      if (!sendKeepaliveSave(pending)) flushPendingDocumentSave(pending);
     };
 
     const onVisibilityChange = () => {

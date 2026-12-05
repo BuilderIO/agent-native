@@ -848,7 +848,7 @@ export function AiInboxSetup({
 
   const savePreferences = async (includeArchive: boolean) => {
     if (onboardingPreview) {
-      void onComplete?.();
+      onComplete?.();
       return;
     }
     if (rulesLoading || (!firstRunPreferences && automationSettingsUnknown))
@@ -1034,7 +1034,7 @@ export function AiInboxSetup({
     void runBackfill(ruleIds, destinationsByRuleId);
   };
   const onAdjustRules = async () => {
-    if (await complete()) void navigate("/settings?section=ai-filter");
+    if (await complete()) navigate("/settings?section=ai-filter");
   };
   const undoBackfill = async (undoToken: string) => {
     if (onboardingPreview || !backfillRunId) return;

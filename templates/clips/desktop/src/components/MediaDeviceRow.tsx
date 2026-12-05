@@ -140,7 +140,7 @@ export function MediaDeviceRow({
                 align="start"
                 sideOffset={6}
                 data-popover-resize-overlay="true"
-                className="recorder-menu w-54"
+                className="recorder-menu w-[216px]"
               >
                 <DropdownMenuRadioGroup
                   value={selectedValue}

@@ -126,7 +126,7 @@ export function AppMenu({
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="start"
-          className="w-55"
+          className="w-[220px]"
           onCloseAutoFocus={(event) => {
             if (!openFeedbackOnCloseRef.current) return;
             // Focus returning to the trigger would read as an outside

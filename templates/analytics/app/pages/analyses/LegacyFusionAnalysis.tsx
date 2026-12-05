@@ -167,7 +167,7 @@ export default function LegacyFusionAnalysis({
 
   if (!payload) {
     return (
-      <Card className="border-amber-200 bg-amber-50 text-gray-12 shadow-none">
+      <Card className="border-amber-200 bg-amber-50 text-amber-950 shadow-none">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <IconAlertTriangle className="h-5 w-5" />
@@ -775,7 +775,7 @@ function DealTable({
     return <EmptyState label={t("legacyFusion.noDealsAvailable")} />;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-160 text-sm">
+      <table className="w-full min-w-[640px] text-sm">
         <thead>
           <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
             {columns.map((column) => (
@@ -792,7 +792,7 @@ function DealTable({
               className="border-b last:border-0"
             >
               {columns.map((column) => (
-                <td key={column} className="max-w-80 px-2 py-3 align-top">
+                <td key={column} className="max-w-[320px] px-2 py-3 align-top">
                   {renderDealCell(deal, column, t("legacyFusion.unknown"))}
                 </td>
               ))}
@@ -810,7 +810,7 @@ function PainDealTable({ deals }: { deals: PainDeal[] }) {
     return <EmptyState label={t("legacyFusion.noPainRowsAvailable")} />;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-180 text-sm">
+      <table className="w-full min-w-[720px] text-sm">
         <thead>
           <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
             <th className="px-2 py-2 font-medium">{t("legacyFusion.deal")}</th>
@@ -837,12 +837,12 @@ function PainDealTable({ deals }: { deals: PainDeal[] }) {
               <td className="px-2 py-3 align-top">
                 {formatCurrency(deal.amount)}
               </td>
-              <td className="max-w-90 px-2 py-3 align-top text-muted-foreground">
+              <td className="max-w-[360px] px-2 py-3 align-top text-muted-foreground">
                 {deal.operationalPain ||
                   deal.assessedPainSummary ||
                   t("legacyFusion.unknown")}
               </td>
-              <td className="max-w-90 px-2 py-3 align-top text-muted-foreground">
+              <td className="max-w-[360px] px-2 py-3 align-top text-muted-foreground">
                 {deal.businessPain || t("legacyFusion.unknown")}
               </td>
             </tr>

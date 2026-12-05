@@ -97,7 +97,7 @@ export function SpeakerNotesPanel({
         onPointerDown={startResize}
         onKeyDown={resizeWithKeyboard}
       >
-        <div className="h-0.5 w-12.5 rounded-full bg-muted-foreground/30 transition-colors group-hover:bg-muted-foreground/70" />
+        <div className="h-0.5 w-[50px] rounded-full bg-muted-foreground/30 transition-colors group-hover:bg-muted-foreground/70" />
       </div>
       <div className="flex h-10 flex-shrink-0 items-center justify-between gap-2 px-4">
         <h2 className="text-sm font-medium text-foreground">
@@ -109,7 +109,7 @@ export function SpeakerNotesPanel({
               type="button"
               variant="outline"
               size="sm"
-              className="h-5.5 gap-1 px-2 text-xs"
+              className="h-[22px] gap-1 px-2 text-xs"
               onClick={onGenerate}
             >
               <IconPencil className="size-3" aria-hidden />
@@ -122,7 +122,7 @@ export function SpeakerNotesPanel({
             type="button"
             aria-label={t("speakerNotesPanel.close")}
             onClick={onClose}
-            className="inline-flex size-5.5 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            className="inline-flex size-[22px] items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <IconX className="size-4" aria-hidden />
           </button>

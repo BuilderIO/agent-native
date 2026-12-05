@@ -162,7 +162,7 @@ export function InsightsChart({
           ref={chartContainerRef}
           config={chartConfig}
           aria-label={t("recordingInsights.averageCompletionRate")}
-          className="mx-auto aspect-square h-49 w-full max-w-[220px] sm:h-[220px]"
+          className="mx-auto aspect-square h-[196px] w-full max-w-[220px] sm:h-[220px]"
         >
           <RadialBarChart
             accessibilityLayer

@@ -216,7 +216,7 @@ export default function HistoryPanel({
 
   return (
     <Sheet open={open} onOpenChange={handleClose}>
-      <SheetContent side="right" className="w-[92vw] max-w-160 p-0">
+      <SheetContent side="right" className="w-[92vw] max-w-[640px] p-0">
         <SheetHeader className="px-4 pt-4 pb-0">
           <SheetTitle className="flex items-center gap-2 text-sm font-medium">
             {selectedVersionId ? (
@@ -230,7 +230,7 @@ export default function HistoryPanel({
               </button>
             ) : (
               <>
-                <IconHistory size={16} className="text-brand-8" />
+                <IconHistory size={16} className="text-[#609FF8]" />
                 <span>{t("history.savedVersions")}</span>
               </>
             )}
@@ -378,13 +378,13 @@ export default function HistoryPanel({
                       className="w-full rounded-md px-3 py-2.5 text-left transition-colors hover:bg-accent"
                     >
                       <div className="flex min-w-0 items-start gap-3">
-                        <div className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-brand-8" />
+                        <div className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-[#609FF8]" />
                         <div className="min-w-0 flex-1">
                           <div className="flex min-w-0 items-center gap-2">
                             <p className="truncate text-sm font-medium">
                               {version.title || t("history.untitled")}
                             </p>
-                            <span className="flex-shrink-0 text-0 text-muted-foreground">
+                            <span className="flex-shrink-0 text-[10px] text-muted-foreground">
                               {slideLabel(version, t)}
                             </span>
                           </div>

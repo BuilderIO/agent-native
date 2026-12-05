@@ -507,7 +507,7 @@ function StackFrameRow({
       </div>
       <span
         className={cn(
-          "h-fit rounded px-1.5 py-0.5 text-0 font-medium uppercase tracking-wide sm:justify-self-end",
+          "h-fit rounded px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide sm:justify-self-end",
           frame.inApp
             ? "bg-primary/10 text-primary"
             : "bg-muted text-muted-foreground",
@@ -540,7 +540,7 @@ function SourceContextBlock({
             <span
               className={cn(
                 "select-none px-2 py-0.5 text-end",
-                line.highlight ? "text-gray-8" : "text-muted-foreground/70",
+                line.highlight ? "text-rose-300" : "text-muted-foreground/70",
               )}
             >
               {line.line}

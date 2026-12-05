@@ -1284,7 +1284,7 @@ async function processIncomingMessage(
                           () => {},
                         );
                       }
-                      void send(event);
+                      send(event);
                     },
                     signal,
                     beforeWrite: control.flushEvents,

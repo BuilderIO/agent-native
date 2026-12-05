@@ -222,7 +222,7 @@ export function CommentPreview({
       <div className="flex max-w-full items-start gap-2.5">
         <Avatar aria-hidden="true" className="size-7 shrink-0">
           {avatarUrl ? <AvatarImage src={avatarUrl} alt={author} /> : null}
-          <AvatarFallback className="bg-background/15 text-0 font-semibold text-background dark:bg-foreground/15 dark:text-foreground">
+          <AvatarFallback className="bg-background/15 text-[10px] font-semibold text-background dark:bg-foreground/15 dark:text-foreground">
             {initials(author)}
           </AvatarFallback>
         </Avatar>

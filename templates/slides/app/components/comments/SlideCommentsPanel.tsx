@@ -200,7 +200,7 @@ function ThreadCard({
           type="button"
           data-slide-comment-slide-jump
           onClick={() => onSelectSlide(slideId)}
-          className="mb-2 text-0 text-primary hover:underline"
+          className="mb-2 text-[10px] text-primary hover:underline"
         >
           {t("comments.goToSlide")}
         </button>
@@ -419,7 +419,7 @@ export function SlideCommentsPanel({
     <div className="flex h-full w-[17rem] flex-shrink-0 flex-col bg-[var(--slides-editor-surface)]">
       {/* Header */}
       <div className="flex flex-shrink-0 items-center justify-between px-4 py-3">
-        <span className="text-2 font-medium text-foreground/80">
+        <span className="text-[13px] font-medium text-foreground/80">
           {t("comments.title")}
         </span>
         <div className="flex items-center gap-1">
@@ -603,7 +603,7 @@ export function SlideCommentsPanel({
                 size={28}
                 className="mx-auto mb-2 text-muted-foreground/60"
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[12px] text-muted-foreground">
                 {t("comments.noCommentsYet")}
               </p>
               <p className="text-[11px] text-muted-foreground/70 mt-1">
@@ -616,7 +616,7 @@ export function SlideCommentsPanel({
                 size={28}
                 className="mx-auto mb-2 text-muted-foreground/60"
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[12px] text-muted-foreground">
                 {t("comments.noCommentsYet")}
               </p>
             </div>
@@ -626,7 +626,7 @@ export function SlideCommentsPanel({
                 size={28}
                 className="mx-auto mb-2 text-muted-foreground/60"
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[12px] text-muted-foreground">
                 {t("comments.noCommentsYet")}
               </p>
               <p className="text-[11px] text-muted-foreground/70 mt-1">

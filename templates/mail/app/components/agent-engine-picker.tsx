@@ -74,7 +74,7 @@ function CapBadge({ label, enabled }: { label: string; enabled: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2 py-0.5 text-0 font-medium",
+        "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium",
         enabled
           ? "bg-emerald-500/15 text-emerald-400"
           : "bg-muted/30 text-muted-foreground/30 line-through",
@@ -104,18 +104,18 @@ function EngineCard({
       className={cn(
         "w-full rounded-lg border text-left p-4 transition-colors",
         isSelected
-          ? "border-brand-9/50 bg-indigo-500/5"
+          ? "border-indigo-500/50 bg-indigo-500/5"
           : "border-border/30 bg-card hover:border-border/60",
       )}
     >
       <div className="flex items-start justify-between gap-3 mb-2">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
-            <span className="text-2 font-semibold text-foreground">
+            <span className="text-[13px] font-semibold text-foreground">
               {engine.label}
             </span>
             {isSelected && (
-              <IconCheck className="h-3.5 w-3.5 text-brand-8 shrink-0" />
+              <IconCheck className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
             )}
           </div>
           <p className="text-[11px] text-muted-foreground/60 font-mono">
@@ -124,7 +124,7 @@ function EngineCard({
         </div>
       </div>
 
-      <p className="text-xs text-muted-foreground mb-3 line-clamp-2">
+      <p className="text-[12px] text-muted-foreground mb-3 line-clamp-2">
         {engine.description}
       </p>
 
@@ -209,7 +209,7 @@ export function AgentEnginePicker() {
 
   if (error || !data) {
     return (
-      <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-4 text-2 text-destructive/70">
+      <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-4 text-[13px] text-destructive/70">
         {t("mail.agentEngine.loadFailed")}
       </div>
     );
@@ -246,9 +246,9 @@ export function AgentEnginePicker() {
     <div className="max-w-2xl space-y-6">
       {/* Current status */}
       <div className="flex items-center gap-3 rounded-lg border border-border/30 bg-muted/30 px-4 py-3">
-        <IconCpu className="h-4 w-4 text-brand-8 shrink-0" />
+        <IconCpu className="h-4 w-4 text-indigo-400 shrink-0" />
         <div className="flex-1 min-w-0">
-          <p className="text-xs font-medium text-foreground">
+          <p className="text-[12px] font-medium text-foreground">
             {t("mail.agentEngine.activeEngine")}
           </p>
           <p className="text-[11px] text-muted-foreground font-mono">
@@ -258,7 +258,7 @@ export function AgentEnginePicker() {
         {isDirty && (
           <Badge
             variant="outline"
-            className="text-0 text-amber-400 border-amber-500/30"
+            className="text-[10px] text-amber-400 border-amber-500/30"
           >
             unsaved
           </Badge>
@@ -298,15 +298,15 @@ export function AgentEnginePicker() {
               setTestResult(null);
             }}
           >
-            <SelectTrigger className="w-full max-w-xs text-2">
+            <SelectTrigger className="w-full max-w-xs text-[13px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               {engineEntry.supportedModels.map((m) => (
-                <SelectItem key={m} value={m} className="text-2 font-mono">
+                <SelectItem key={m} value={m} className="text-[13px] font-mono">
                   {m}
                   {m === engineEntry.defaultModel && (
-                    <span className="ml-2 text-0 text-muted-foreground/50">
+                    <span className="ml-2 text-[10px] text-muted-foreground/50">
                       default
                     </span>
                   )}
@@ -321,7 +321,7 @@ export function AgentEnginePicker() {
       {testResult && (
         <div
           className={cn(
-            "flex items-start gap-3 rounded-lg border px-4 py-3 text-2",
+            "flex items-start gap-3 rounded-lg border px-4 py-3 text-[13px]",
             testResult.ok
               ? "border-emerald-500/20 bg-emerald-500/5 text-emerald-300"
               : "border-destructive/20 bg-destructive/5 text-destructive/70",
@@ -378,13 +378,13 @@ export function AgentEnginePicker() {
       </div>
 
       {setEngine.isSuccess && !isDirty && (
-        <p className="text-xs text-emerald-400">
+        <p className="text-[12px] text-emerald-400">
           {t("mail.agentEngine.engineSaved")}
         </p>
       )}
 
       {setEngine.error && (
-        <p className="text-xs text-destructive/70">
+        <p className="text-[12px] text-destructive/70">
           {(setEngine.error as Error).message}
         </p>
       )}

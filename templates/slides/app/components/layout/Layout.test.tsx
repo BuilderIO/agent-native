@@ -219,7 +219,7 @@ describe("Slides Layout", () => {
       renderLayout("/deck/deck-1");
       const props = agentSidebarMock.mock.lastCall![0];
       expect(props.storageKey).toBeUndefined();
-      void act(() => props.onFullscreenRequest(threadId));
+      act(() => props.onFullscreenRequest(threadId));
       expect(navigateChatMock).toHaveBeenCalledWith(expect.any(Function), path);
     },
   );

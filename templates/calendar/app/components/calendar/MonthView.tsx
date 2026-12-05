@@ -204,14 +204,14 @@ export const MonthView = memo(function MonthView({
         }}
       >
         {prefs.showWeekNumbers && (
-          <div className="py-2 text-center text-0 font-medium tracking-wide text-muted-foreground sm:py-2.5 sm:text-xs">
+          <div className="py-2 text-center text-[10px] font-medium tracking-wide text-muted-foreground sm:py-2.5 sm:text-xs">
             {t("calendarView.week")}
           </div>
         )}
         {headers.map((day, i) => (
           <div
             key={`${day}-${i}`}
-            className="py-2 text-center text-0 font-medium text-muted-foreground tracking-wide sm:py-2.5 sm:text-xs"
+            className="py-2 text-center text-[10px] font-medium text-muted-foreground tracking-wide sm:py-2.5 sm:text-xs"
           >
             {day}
           </div>
@@ -246,7 +246,7 @@ export const MonthView = memo(function MonthView({
                       firstWeekContainsDate: 1,
                     }),
                   })}
-                  className="border-b border-r border-border bg-muted/20 px-1 py-2 text-center text-0 font-medium text-muted-foreground sm:text-xs"
+                  className="border-b border-r border-border bg-muted/20 px-1 py-2 text-center text-[10px] font-medium text-muted-foreground sm:text-xs"
                 >
                   {getWeek(day, {
                     weekStartsOn,
@@ -273,7 +273,7 @@ export const MonthView = memo(function MonthView({
                 }}
                 onDrop={(e) => handleDrop(e, day)}
                 className={cn(
-                  "group relative min-h-15 cursor-pointer border-b border-r border-border p-1 transition-colors sm:min-h-[90px] sm:p-1.5",
+                  "group relative min-h-[60px] cursor-pointer border-b border-r border-border p-1 transition-colors sm:min-h-[90px] sm:p-1.5",
                   !inMonth && "opacity-35",
                   isDragTarget
                     ? "bg-primary/10 ring-2 ring-inset ring-primary/50"
@@ -394,7 +394,7 @@ export const MonthView = memo(function MonthView({
                         e.stopPropagation();
                         onDateSelect(day);
                       }}
-                      className="block w-full rounded px-1 py-0.5 text-left text-0 text-muted-foreground hover:bg-accent/50 sm:px-1.5 sm:text-xs"
+                      className="block w-full rounded px-1 py-0.5 text-left text-[10px] text-muted-foreground hover:bg-accent/50 sm:px-1.5 sm:text-xs"
                     >
                       +{dayOccurrences.length - (isMobile ? 2 : 3)} more
                     </button>

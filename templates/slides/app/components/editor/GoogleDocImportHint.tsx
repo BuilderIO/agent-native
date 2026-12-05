@@ -315,12 +315,12 @@ export function GoogleDocImportHint({
           ) : error ? (
             <IconAlertCircle className="h-3.5 w-3.5 text-amber-500" />
           ) : (
-            <IconBrandGoogleDrive className="h-3.5 w-3.5 text-brand-9" />
+            <IconBrandGoogleDrive className="h-3.5 w-3.5 text-[#4285F4]" />
           )}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <p className="truncate text-xs font-medium text-foreground">
+            <p className="truncate text-[12px] font-medium text-foreground">
               {importedDoc
                 ? importedDoc.title
                 : loading
@@ -328,7 +328,7 @@ export function GoogleDocImportHint({
                   : "Google Doc detected"}
             </p>
             {connectedAccount && (
-              <span className="hidden truncate text-0 text-muted-foreground/80 sm:inline">
+              <span className="hidden truncate text-[10px] text-muted-foreground/80 sm:inline">
                 {connectedAccount}
               </span>
             )}

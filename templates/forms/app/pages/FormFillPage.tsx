@@ -363,7 +363,7 @@ export function FormFillPage() {
             onChange={(e) => setHoneypot(e.target.value)}
             tabIndex={-1}
             aria-hidden="true"
-            className="absolute -left-2499.75 opacity-0 pointer-events-none"
+            className="absolute -left-[9999px] opacity-0 pointer-events-none"
             autoComplete="off"
           />
           <div className="space-y-6">

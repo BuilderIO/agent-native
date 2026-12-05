@@ -36,7 +36,7 @@ import { providerIdentity, providerTile } from "./provider-identity";
 import { useWorkflowCanvasStrings } from "./strings";
 
 /** Where a tile's one corner mark sits: 6 px in from the bottom-right corner. */
-const CORNER_MARK = "absolute end-1.5 bottom-[6px]";
+const CORNER_MARK = "absolute end-[6px] bottom-[6px]";
 
 /** The statuses that draw a mark. Running, skipped and unrun steps draw none. */
 const STATUS_MARKS: Partial<Record<StepStatus, { icon: Icon; tone: string }>> =
@@ -228,10 +228,10 @@ function OutputPort({
             event.stopPropagation();
             onAddAfter?.(nodeId, port.id);
           }}
-          className="workflow-plus nodrag absolute top-0 flex size-6 -translate-y-1/2 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="workflow-plus nodrag absolute top-0 flex size-6 -translate-y-1/2 items-center justify-center rounded-[4px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
           style={{ left: lineLength }}
         >
-          <span className="flex size-5 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+          <span className="flex size-5 items-center justify-center rounded-[4px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
             <IconPlus className="size-3" stroke={2} aria-hidden />
           </span>
         </button>
@@ -252,7 +252,7 @@ function TileRing({
     <span
       aria-hidden
       className={cn(
-        "pointer-events-none absolute -inset-1.25 border-2 border-transparent",
+        "pointer-events-none absolute -inset-[5px] border-2 border-transparent",
         trigger ? "rounded-l-[41px] rounded-r-[21px]" : "rounded-[21px]",
         className,
       )}
@@ -326,7 +326,7 @@ function WorkflowNodeCardImpl({
       data-selected={selected}
       className={cn(
         "relative flex items-center justify-center border-[1.5px] border-border shadow-sm transition-opacity",
-        trigger ? "rounded-l-[36px] rounded-r-2xl" : "rounded-2xl",
+        trigger ? "rounded-l-[36px] rounded-r-[16px]" : "rounded-[16px]",
         tile,
         failing && "border-2 border-destructive",
         passed && "border-2 border-success",

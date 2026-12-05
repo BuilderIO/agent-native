@@ -300,7 +300,7 @@ export function FindTimePanel({
             {format(weekStart, "MMM d")} -{" "}
             {format(addDays(weekStart, 6), "MMM d")}
           </span>
-          <Badge variant="secondary" className="text-0">
+          <Badge variant="secondary" className="text-[10px]">
             {durationMinutes} min
           </Badge>
         </div>
@@ -377,7 +377,7 @@ export function FindTimePanel({
         )}
       >
         <div className="min-w-0 overflow-x-auto rounded-md border border-border">
-          <div className="min-w-137">
+          <div className="min-w-[548px]">
             <div className="grid grid-cols-[44px_repeat(7,minmax(72px,1fr))] border-b border-border bg-muted/30">
               <div />
               {days.map((day) => (
@@ -385,7 +385,7 @@ export function FindTimePanel({
                   key={day.toISOString()}
                   className="border-l border-border px-2 py-2 text-center"
                 >
-                  <div className="text-0 font-medium uppercase text-muted-foreground">
+                  <div className="text-[10px] font-medium uppercase text-muted-foreground">
                     {format(day, "EEE")}
                   </div>
                   <div className="text-sm font-semibold text-foreground">
@@ -396,7 +396,7 @@ export function FindTimePanel({
             </div>
             <div
               className={cn(
-                "grid max-h-107.5 grid-cols-[44px_repeat(7,minmax(72px,1fr))] overflow-y-auto",
+                "grid max-h-[430px] grid-cols-[44px_repeat(7,minmax(72px,1fr))] overflow-y-auto",
                 isTakeover && "max-h-[calc(100dvh-250px)]",
               )}
               style={{
@@ -414,7 +414,7 @@ export function FindTimePanel({
                       }}
                     >
                       {i > 0 && (
-                        <span className="absolute -top-2 right-1 text-0 text-muted-foreground">
+                        <span className="absolute -top-2 right-1 text-[10px] text-muted-foreground">
                           {format(
                             new Date(2026, 0, 1, START_HOUR + i, 0),
                             "ha",
@@ -492,7 +492,7 @@ export function FindTimePanel({
                             key={`${slot.start}-${slot.end}`}
                             type="button"
                             className={cn(
-                              "absolute left-1 right-1 rounded border px-1 text-left text-0 font-medium transition-colors",
+                              "absolute left-1 right-1 rounded border px-1 text-left text-[10px] font-medium transition-colors",
                               selected
                                 ? "border-primary bg-primary/20 text-foreground"
                                 : "border-primary/30 bg-primary/10 text-primary hover:bg-primary/20",
@@ -524,7 +524,7 @@ export function FindTimePanel({
                         return (
                           <div
                             key={`${block.participantEmail}-${block.start}-${block.end}-${index}`}
-                            className="absolute overflow-hidden rounded-sm border bg-background/95 px-1 py-0.5 text-0 leading-tight shadow-sm"
+                            className="absolute overflow-hidden rounded-sm border bg-background/95 px-1 py-0.5 text-[10px] leading-tight shadow-sm"
                             style={{
                               top: position.top,
                               height: position.height,

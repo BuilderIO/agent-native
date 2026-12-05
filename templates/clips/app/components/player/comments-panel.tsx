@@ -305,7 +305,10 @@ export function CommentsPanel(props: CommentsPanelProps) {
   const [failedSends, setFailedSends] = useState<FailedSend[]>([]);
   const clearSendFailed = (composer: "comment" | "reply") =>
     setSendFailed((failed) => (failed === composer ? null : failed));
-  const { data: mentionMembers } = useMentionMembers(recordingId, isSignedIn);
+  const { data: mentionMembers = [] } = useMentionMembers(
+    recordingId,
+    isSignedIn,
+  );
   const selectedEditMentions = useMemo(
     () => commentMentions(editDraft, editMentions),
     [editDraft, editMentions],
@@ -1305,7 +1308,7 @@ function InlineReplyComposer({
     <div className="flex items-start gap-2.5">
       <Avatar className="mt-2 size-6 shrink-0">
         {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName} /> : null}
-        <AvatarFallback className="bg-primary/15 text-0 text-primary">
+        <AvatarFallback className="bg-primary/15 text-[10px] text-primary">
           {initials(displayName)}
         </AvatarFallback>
       </Avatar>
@@ -1474,7 +1477,7 @@ function CommentCard({
     <div className="group/comment flex items-start gap-2 pt-2">
       <Avatar className="size-6 shrink-0">
         {avatarUrl ? <AvatarImage src={avatarUrl} alt={commentAuthor} /> : null}
-        <AvatarFallback className="bg-primary text-0 text-primary-foreground">
+        <AvatarFallback className="bg-primary text-[10px] text-primary-foreground">
           {initials(commentAuthor)}
         </AvatarFallback>
       </Avatar>

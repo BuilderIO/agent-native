@@ -201,7 +201,7 @@ export function WorkingLocationEditor({
 
       {isRecurring && !isDraft && (
         <div className="mt-2">
-          <p className="mb-1 text-0 font-medium text-muted-foreground">
+          <p className="mb-1 text-[10px] font-medium text-muted-foreground">
             {t("eventForm.applyTo")}
           </p>
           <RadioGroup

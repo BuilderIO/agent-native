@@ -275,7 +275,7 @@ function ThreadListSidebar({
   useKeyboardShortcuts([{ key: "a", meta: true, handler: selectAllThreads }]);
 
   return (
-    <div className="flex h-full w-55 min-w-0 shrink-0 flex-col overflow-hidden border-e border-border/30 bg-muted/50 dark:bg-[var(--mail-sidebar-surface)]">
+    <div className="flex h-full w-[220px] min-w-0 shrink-0 flex-col overflow-hidden border-e border-border/30 bg-muted/50 dark:bg-[var(--mail-sidebar-surface)]">
       <div className="flex-1 overflow-y-auto">
         {threads.map((thread) => {
           const email = thread.latestMessage;
@@ -304,7 +304,7 @@ function ThreadListSidebar({
                 );
               }}
               className={cn(
-                "w-full text-start px-3 h-9.5 flex items-center border-b border-border/10 transition-colors",
+                "w-full text-start px-3 h-[38px] flex items-center border-b border-border/10 transition-colors",
                 isMultiSelected
                   ? "bg-primary/20 ring-1 ring-inset ring-primary/40"
                   : isActive
@@ -317,11 +317,11 @@ function ThreadListSidebar({
                 className="flex items-center gap-1.5 min-w-0 w-full"
               >
                 {thread.hasUnread && (
-                  <div className="h-1.75 w-[7px] rounded-full bg-primary shrink-0" />
+                  <div className="h-[7px] w-[7px] rounded-full bg-primary shrink-0" />
                 )}
                 <span
                   className={cn(
-                    "max-w-[46%] shrink-0 truncate text-2",
+                    "max-w-[46%] shrink-0 truncate text-[13px]",
                     thread.hasUnread
                       ? "font-semibold text-foreground"
                       : "text-foreground/90",
@@ -331,7 +331,7 @@ function ThreadListSidebar({
                 </span>
                 <span
                   className={cn(
-                    "min-w-0 flex-1 truncate text-2",
+                    "min-w-0 flex-1 truncate text-[13px]",
                     thread.hasUnread
                       ? "font-medium text-foreground"
                       : "text-muted-foreground/90",
@@ -340,7 +340,7 @@ function ThreadListSidebar({
                   {email.subject}
                 </span>
                 {thread.messageCount > 1 && (
-                  <span className="text-0 text-muted-foreground/70 shrink-0">
+                  <span className="text-[10px] text-muted-foreground/70 shrink-0">
                     {thread.messageCount}
                   </span>
                 )}
@@ -1474,7 +1474,7 @@ export function InboxPage() {
             <div
               className={cn(
                 contactPanelDisplay,
-                "w-65 shrink-0 flex-col border-s border-border/30 bg-muted/50 dark:bg-[var(--mail-sidebar-surface)]",
+                "w-[260px] shrink-0 flex-col border-s border-border/30 bg-muted/50 dark:bg-[var(--mail-sidebar-surface)]",
               )}
             >
               {emailListLoading ? (

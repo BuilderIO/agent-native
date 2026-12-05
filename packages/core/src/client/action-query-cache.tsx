@@ -633,7 +633,7 @@ function scopedPersister(scope: string, cacheEpoch: string): ScopedPersister {
         await Promise.all([...writesInFlight]);
         await storage.del(scope);
       })();
-      void trackRevokedScopeDelete(scope, deletion);
+      trackRevokedScopeDelete(scope, deletion);
     },
     blockRestoreAndPersistence() {
       persistBlocked = true;
@@ -686,7 +686,7 @@ function trackRevokedScopeDelete(
       throw error;
     },
   );
-  void trackStorageDelete(trackedDeletion);
+  trackStorageDelete(trackedDeletion);
   void trackedDeletion.catch((error) =>
     console.warn("Unable to delete cached action results", error),
   );

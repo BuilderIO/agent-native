@@ -40,7 +40,7 @@ interface AssetLibraryPanelProps {
   anchorRef?: React.RefObject<HTMLElement | null>;
 }
 
-const SELECTABLE_TILE = "cursor-pointer hover:ring-2 hover:ring-brand-8/50"; // guard:allow-raw-color — the editor's selection accent, used across the slides editor
+const SELECTABLE_TILE = "cursor-pointer hover:ring-2 hover:ring-[#609FF8]/50"; // guard:allow-raw-color — the editor's selection accent, used across the slides editor
 
 export default function AssetLibraryPanel({
   open,
@@ -244,7 +244,7 @@ export default function AssetLibraryPanel({
     <div
       ref={panelRef}
       style={style}
-      className="w-[min(20rem,calc(100vw-24px))] max-h-105 bg-popover border border-border rounded-xl shadow-2xl shadow-black/60 overflow-hidden flex flex-col"
+      className="w-[min(20rem,calc(100vw-24px))] max-h-[420px] bg-popover border border-border rounded-xl shadow-2xl shadow-black/60 overflow-hidden flex flex-col"
     >
       <div className="px-4 pt-3 pb-2 flex items-center justify-between flex-shrink-0">
         <h3 className="text-sm font-semibold text-foreground">

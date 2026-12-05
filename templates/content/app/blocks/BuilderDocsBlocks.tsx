@@ -67,7 +67,7 @@ export function BuilderTextEdit({
       }) ?? (
         <textarea
           data-plan-interactive
-          className="min-h-30 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm leading-6 text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="min-h-[120px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm leading-6 text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           value={data.body}
           disabled={!editable}
           onChange={(event) =>
@@ -94,7 +94,7 @@ export function BuilderCodeBlockRead({
           {data.filename || data.language || data.componentName || "Code block"}
         </span>
       </div>
-      <pre className="max-h-130 overflow-auto p-3 text-xs leading-5">
+      <pre className="max-h-[520px] overflow-auto p-3 text-xs leading-5">
         <code>{data.code}</code>
       </pre>
     </section>

@@ -3093,7 +3093,7 @@ describe("Slides prompt-led home", () => {
   it("uses generic copy for a storage status failure during reference import", async () => {
     renderHome();
     await screen.findByRole("textbox", { name: "Presentation prompt" });
-    void act(() => promptProps.mock.lastCall![0].onSkip?.());
+    act(() => promptProps.mock.lastCall![0].onSkip?.());
     promptUploads.uploadPromptFiles.mockRejectedValue(
       Object.assign(
         new Error("Reference file storage status could not be verified"),
@@ -3127,7 +3127,7 @@ describe("Slides prompt-led home", () => {
     renderHome();
     await screen.findByRole("textbox", { name: "Presentation prompt" });
 
-    void act(() => promptProps.mock.lastCall![0].onSkip?.());
+    act(() => promptProps.mock.lastCall![0].onSkip?.());
     await act(async () => {
       await referenceProps.mock.lastCall![0].onImport([
         new File(["pptx"], "reference.pptx"),

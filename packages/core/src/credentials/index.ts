@@ -87,12 +87,12 @@ export function assertCredentialCanReachEndpoint(
       credential?.connectionId !== endpoint.connectionId)
   ) {
     throw new CredentialEndpointMismatchError(
-      `Refusing to send ${key ? `"${key}"` : "a credential"} to a workspace connection unless it is bound to that exact connection.`,
+      `Refusing to send ${key ? `\"${key}\"` : "a credential"} to a workspace connection unless it is bound to that exact connection.`,
     );
   }
   if (endpoint.scope === "unknown") {
     throw new CredentialEndpointMismatchError(
-      `Refusing to send ${key ? `"${key}"` : "a credential"} to an endpoint with unknown ownership.`,
+      `Refusing to send ${key ? `\"${key}\"` : "a credential"} to an endpoint with unknown ownership.`,
     );
   }
   const soloWorkspaceEndpoint =
@@ -110,7 +110,7 @@ export function assertCredentialCanReachEndpoint(
     if (credentialBelongsToEndpointUser) return;
 
     throw new CredentialEndpointMismatchError(
-      `Refusing to send ${key ? `"${key}"` : "a credential"} to a user-controlled endpoint unless it is saved by the same user.`,
+      `Refusing to send ${key ? `\"${key}\"` : "a credential"} to a user-controlled endpoint unless it is saved by the same user.`,
     );
   }
 
@@ -122,7 +122,7 @@ export function assertCredentialCanReachEndpoint(
     if (credentialBelongsToEndpointWorkspace) return;
 
     throw new CredentialEndpointMismatchError(
-      `Refusing to send ${key ? `"${key}"` : "a credential"} to a shared endpoint unless it is saved by the same organization or workspace.`,
+      `Refusing to send ${key ? `\"${key}\"` : "a credential"} to a shared endpoint unless it is saved by the same organization or workspace.`,
     );
   }
 }

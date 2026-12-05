@@ -1272,7 +1272,7 @@ export function ReviewThreadPanel({
               disabled={!deleteCandidate}
               onClick={(event) => {
                 event.preventDefault();
-                void submitDelete();
+                submitDelete();
               }}
             >
               {confirmDeleteLabel}

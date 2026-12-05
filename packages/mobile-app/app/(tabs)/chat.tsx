@@ -1152,7 +1152,7 @@ export default function ChatTab() {
         onChange={setSettings}
         onClose={() => {
           setSettingsOpen(false);
-          chat.refreshChatEligibility();
+          void chat.refreshChatEligibility();
         }}
       />
 

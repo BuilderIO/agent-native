@@ -169,19 +169,19 @@ describe("Scrubber reaction markers", () => {
     for (const marker of container.querySelectorAll<HTMLButtonElement>(
       "button",
     )) {
-      void act(() =>
+      act(() =>
         marker.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })),
       );
       expect(container.querySelector("[data-player-comment-hover]")).toBeNull();
       act(() => marker.click());
-      void act(() =>
+      act(() =>
         marker.dispatchEvent(new MouseEvent("mouseout", { bubbles: true })),
       );
     }
     expect(onSeek).toHaveBeenCalledWith(1_000);
     expect(onSeek).toHaveBeenCalledWith(3_000);
     expect(onSeek).toHaveBeenCalledWith(5_000);
-    void act(() =>
+    act(() =>
       container.firstElementChild!.dispatchEvent(
         new PointerEvent("pointermove", {
           bubbles: true,

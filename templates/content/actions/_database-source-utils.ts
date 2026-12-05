@@ -2485,7 +2485,7 @@ async function processBuilderBodyHydrationJob(
   let entryWithBody = await refreshBuilderBodySourceValuesFromStoredLossless(
     await withBuilderBodySourceValues(bodyEntry),
   );
-  const [sourceRow] =
+  const [sourceRow = undefined] =
     preloaded?.sourceRow != null
       ? [preloaded.sourceRow]
       : await db

@@ -34,7 +34,7 @@ export function MobileNav({ showNewChat }: { showNewChat?: boolean }) {
             <IconMenu className="h-5 w-5 text-foreground" />
           </button>
         </SheetTrigger>
-        <SheetContent side="left" className="p-0 w-70">
+        <SheetContent side="left" className="p-0 w-[280px]">
           <SheetTitle className="sr-only">
             {t("navigation.navigation")}
           </SheetTitle>

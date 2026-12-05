@@ -164,7 +164,7 @@ export function Layout({ children }: LayoutProps) {
           </div>
         )}
         <Sheet open={mobileSidebarOpen} onOpenChange={setMobileSidebarOpen}>
-          <SheetContent side="left" className="p-0 w-65">
+          <SheetContent side="left" className="p-0 w-[260px]">
             <SheetTitle className="sr-only">
               {t("navigation.navigation")}
             </SheetTitle>

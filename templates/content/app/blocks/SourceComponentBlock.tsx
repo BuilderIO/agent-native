@@ -72,7 +72,7 @@ function SourceImagePreview({ url, alt }: { url: string; alt?: string }) {
         src={url}
         alt={alt || ""}
         loading="lazy"
-        className="max-h-130 w-full object-contain"
+        className="max-h-[520px] w-full object-contain"
       />
       {alt ? (
         <figcaption className="border-t px-2.5 py-2 text-xs leading-5 text-muted-foreground">

@@ -89,7 +89,7 @@ vi.mock("@/components/recorder/pre-record-panel", () => ({
     <button
       type="button"
       onClick={() =>
-        onStart({
+        void onStart({
           mode: "screen",
           displaySurface: "window",
           micDeviceId: "none",

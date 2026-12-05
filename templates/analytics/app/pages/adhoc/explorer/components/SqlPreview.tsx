@@ -54,7 +54,7 @@ export function SqlPreview({ sql }: SqlPreviewProps) {
           <div className="relative">
             <SqlHighlight
               sql={sql}
-              preClassName="p-3 overflow-auto max-h-75 bg-muted/50 rounded-b-lg"
+              preClassName="p-3 overflow-auto max-h-[300px] bg-muted/50 rounded-b-lg"
             />
             <Button
               variant="ghost"

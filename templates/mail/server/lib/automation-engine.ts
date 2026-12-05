@@ -2106,10 +2106,11 @@ async function runAutomationsForAccount(
               );
 
           if (shouldAct) {
-            const { successes, failures, failedActions } = await executeActions(
-              actions,
-              ctx,
-            );
+            const {
+              successes,
+              failures,
+              failedActions = [],
+            } = await executeActions(actions, ctx);
             throwIfAborted(signal);
             result.actionsExecuted += successes;
             result.errors += failures;
@@ -2178,10 +2179,11 @@ async function runAutomationsForAccount(
           continue;
         }
 
-        const { successes, failures, failedActions } = await executeActions(
-          actions,
-          ctx,
-        );
+        const {
+          successes,
+          failures,
+          failedActions = [],
+        } = await executeActions(actions, ctx);
         throwIfAborted(signal);
         result.actionsExecuted += successes;
         result.errors += failures;

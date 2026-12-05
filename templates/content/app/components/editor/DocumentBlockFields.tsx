@@ -1629,7 +1629,7 @@ function MultiBlockFields({
           {deletingField &&
           isPrimaryBlocksField(deletingField.definition.options) ? (
             <div
-              className="mt-3 rounded-md border border-warning-border/40 bg-yellow-500/10 px-3 py-2 text-sm text-yellow-800 dark:text-yellow-200"
+              className="mt-3 rounded-md border border-yellow-500/40 bg-yellow-500/10 px-3 py-2 text-sm text-yellow-800 dark:text-yellow-200"
               data-block-field-body-warning
             >
               {t("editor.deleteBlockFieldBodyWarning", {

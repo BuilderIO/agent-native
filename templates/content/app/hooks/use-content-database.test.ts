@@ -297,7 +297,7 @@ describe("Content database navigation query invalidation", () => {
     expect(queryClient.getQueryState(matchingKey)?.isInvalidated).toBe(true);
     expect(queryClient.getQueryState(tableKey)?.isInvalidated).toBe(true);
 
-    void queryClient.resetQueries();
+    queryClient.resetQueries();
     invalidateContentDatabaseNavigationQueries(queryClient, {
       databaseId: "files",
     });

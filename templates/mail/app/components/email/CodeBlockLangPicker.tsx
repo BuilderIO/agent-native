@@ -121,7 +121,7 @@ export function CodeBlockLangPicker({ editor }: CodeBlockLangPickerProps) {
         }}
       >
         <SelectTrigger
-          className="code-lang-select h-7 w-auto min-w-25 text-xs"
+          className="code-lang-select h-7 w-auto min-w-[100px] text-xs"
           onMouseDown={(e) => e.stopPropagation()}
         >
           <SelectValue placeholder={t("mail.compose.plainText")} />

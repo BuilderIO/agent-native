@@ -129,7 +129,7 @@ function AttendeeAvatar({
     <div
       className={cn(
         sizeClassName,
-        "flex items-center justify-center rounded-full bg-muted-foreground/25 text-0 font-medium text-foreground/80",
+        "flex items-center justify-center rounded-full bg-muted-foreground/25 text-[10px] font-medium text-foreground/80",
       )}
     >
       {initials}
@@ -262,7 +262,7 @@ function RsvpControls({
                   handleRsvp(option.value);
                 }}
                 className={cn(
-                  "min-w-0 flex-1 rounded-md px-3 py-1 text-[13px] leading-4.5 font-medium",
+                  "min-w-0 flex-1 rounded-md px-3 py-1 text-[13px] leading-[18px] font-medium",
                   active
                     ? "bg-background text-foreground shadow-sm ring-1 ring-border"
                     : "text-muted-foreground hover:bg-background/60 hover:text-foreground",
@@ -297,7 +297,7 @@ function RsvpControls({
             title={
               currentNote ? t("eventForm.editNote") : t("eventForm.addNote")
             }
-            className="flex size-7.5 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60"
+            className="flex size-[30px] shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60"
           >
             <IconMessageCircle className="size-3.5" />
           </button>
@@ -398,7 +398,7 @@ function RsvpControls({
                     onChange={(e) => setNoteDraft(e.target.value)}
                     maxLength={1000}
                     placeholder={t("eventForm.addShortNote")}
-                    className="min-h-24 resize-none text-sm"
+                    className="min-h-[96px] resize-none text-sm"
                   />
                 </div>
               </>
@@ -548,7 +548,7 @@ function AttendeeRow({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
                   <span
-                    className="truncate text-2 leading-[18px] text-foreground"
+                    className="truncate text-[13px] leading-[18px] text-foreground"
                     title={attendee.email}
                   >
                     {attendee.displayName || attendee.email}
@@ -558,7 +558,7 @@ function AttendeeRow({
                   </span>
                 </div>
                 {subLabel ? (
-                  <div className="truncate text-2 leading-[18px] text-muted-foreground/70">
+                  <div className="truncate text-[13px] leading-[18px] text-muted-foreground/70">
                     {subLabel}
                   </div>
                 ) : null}
@@ -796,10 +796,10 @@ export function EventAttendeesSection({
     <div className="px-4 py-1">
       {showSummary && (
         <div className="mb-1 flex items-start gap-2">
-          <IconUser className="mt-0.5 size-4.5 shrink-0 text-muted-foreground" />
+          <IconUser className="mt-0.5 size-[18px] shrink-0 text-muted-foreground" />
           <div className="flex-1">
             <div>
-              <div className="text-[13px] leading-4.5 font-medium text-foreground">
+              <div className="text-[13px] leading-[18px] font-medium text-foreground">
                 {t("eventForm.participants", { count: attendeeCount })}
               </div>
               <div className="text-xs text-muted-foreground/60">
@@ -837,7 +837,7 @@ export function EventAttendeesSection({
               <div className="space-y-2">
                 {timeProposals.map(({ attendee, comment }) => (
                   <div key={attendee.email}>
-                    <p className="text-2 font-medium text-foreground">
+                    <p className="text-[13px] font-medium text-foreground">
                       {t("eventForm.newTimeProposedBy", {
                         name: attendee.displayName || attendee.email,
                       })}
@@ -889,7 +889,7 @@ export function EventAttendeesSection({
           <button
             type="button"
             onClick={() => setExpanded(true)}
-            className="flex items-center gap-2 -mx-1 px-1 py-1.5 text-2 leading-[18px] text-muted-foreground transition-colors hover:text-foreground"
+            className="flex items-center gap-2 -mx-1 px-1 py-1.5 text-[13px] leading-[18px] text-muted-foreground transition-colors hover:text-foreground"
           >
             <span className="flex h-8 w-8 items-center justify-center text-lg text-muted-foreground/50">
               ⋮

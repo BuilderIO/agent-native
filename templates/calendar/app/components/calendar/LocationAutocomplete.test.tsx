@@ -118,7 +118,7 @@ describe("LocationAutocomplete", () => {
       bubbles: true,
       cancelable: true,
     });
-    void act(() => input.dispatchEvent(escape));
+    act(() => input.dispatchEvent(escape));
 
     expect(escape.defaultPrevented).toBe(true);
     expect(parentKeydown).not.toHaveBeenCalled();
@@ -146,7 +146,7 @@ describe("LocationAutocomplete", () => {
       bubbles: true,
       cancelable: true,
     });
-    void act(() => input.dispatchEvent(enter));
+    act(() => input.dispatchEvent(enter));
 
     expect(enter.defaultPrevented).toBe(false);
     expect(onFormKeyDown).toHaveBeenCalledTimes(1);

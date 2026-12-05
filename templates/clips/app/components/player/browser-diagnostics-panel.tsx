@@ -246,7 +246,7 @@ function DiagnosticTimeButton({
 function RepeatBadge({ count }: { count: number }) {
   if (count < 2) return null;
   return (
-    <span className="shrink-0 rounded-md border border-border px-1 py-px font-mono text-0 font-normal tabular-nums text-muted-foreground">
+    <span className="shrink-0 rounded-md border border-border px-1 py-px font-mono text-[10px] font-normal tabular-nums text-muted-foreground">
       ×{count}
     </span>
   );
@@ -265,7 +265,7 @@ function OccurrenceTimes({
   if (elapsedTimes.length < 2) return null;
   return (
     <div className="grid gap-1.5">
-      <dt className="text-0 font-semibold uppercase tracking-wide text-muted-foreground">
+      <dt className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
         {t("browserDiagnostics.occurrences")}
       </dt>
       <dd className="m-0 flex flex-wrap gap-2">
@@ -310,7 +310,7 @@ function DiagnosticGroupTrigger({
           {summary}
         </span>
       </AccordionTrigger>
-      <span className="absolute end-9 top-4.5 z-10 -translate-y-1/2">
+      <span className="absolute end-9 top-[18px] z-10 -translate-y-1/2">
         <DiagnosticTimeButton
           elapsedMs={elapsedMs}
           durationMs={durationMs}
@@ -701,7 +701,7 @@ function BrowserDiagnosticsTimelineSection({
       <AccordionTrigger className="min-h-10 px-4 py-2 text-xs hover:no-underline [&>svg]:size-3.5">
         <span className="flex min-w-0 items-center gap-2">
           <span className="truncate">{t("browserDiagnostics.timeline")}</span>
-          <span className="rounded-md border border-border px-1.5 py-px font-mono text-0 font-normal tabular-nums text-muted-foreground">
+          <span className="rounded-md border border-border px-1.5 py-px font-mono text-[10px] font-normal tabular-nums text-muted-foreground">
             {events.length}
           </span>
         </span>
@@ -747,7 +747,7 @@ function BrowserDiagnosticsSection({
       <AccordionTrigger className="min-h-10 px-4 py-2 text-xs hover:no-underline [&>svg]:size-3.5">
         <span className="flex min-w-0 items-center gap-2">
           <span className="truncate">{label}</span>
-          <span className="rounded-md border border-border px-1.5 py-px font-mono text-0 font-normal tabular-nums text-muted-foreground">
+          <span className="rounded-md border border-border px-1.5 py-px font-mono text-[10px] font-normal tabular-nums text-muted-foreground">
             {count}
           </span>
         </span>

@@ -162,7 +162,7 @@ function SlidesFirstPaintLibrary({
         <Button
           variant="ghost"
           size="sm"
-          className="min-w-27.75 justify-center"
+          className="min-w-[111px] justify-center"
           asChild
         >
           <Link to="/templates">

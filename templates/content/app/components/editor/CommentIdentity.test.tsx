@@ -134,12 +134,12 @@ describe("comment identity card", () => {
     act(() => authorName().focus());
 
     press(authorName(), "Enter");
-    void act(() => vi.runOnlyPendingTimers());
+    act(() => vi.runOnlyPendingTimers());
     expect(card()).not.toBeNull();
     expect(card()!.contains(document.activeElement)).toBe(true);
 
     press(document.activeElement!, "Escape");
-    void act(() => vi.runOnlyPendingTimers());
+    act(() => vi.runOnlyPendingTimers());
     expect(card()).toBeNull();
     expect(document.activeElement).toBe(authorName());
   });

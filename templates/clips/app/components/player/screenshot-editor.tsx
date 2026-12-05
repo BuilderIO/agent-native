@@ -1604,7 +1604,7 @@ export function ScreenshotEditor({
 
               {selectionBox ? (
                 <div
-                  className="pointer-events-none absolute rounded-xs border border-dashed border-primary"
+                  className="pointer-events-none absolute rounded-[2px] border border-dashed border-primary"
                   style={selectionBox}
                 />
               ) : null}
@@ -1787,7 +1787,7 @@ function TextBox({
           onDone();
         }
       }}
-      className="absolute z-10 resize-none overflow-hidden rounded-xs border border-dashed border-primary bg-background/40 p-0 outline-none placeholder:text-muted-foreground"
+      className="absolute z-10 resize-none overflow-hidden rounded-[2px] border border-dashed border-primary bg-background/40 p-0 outline-none placeholder:text-muted-foreground"
       style={{
         // The 1px dashed border sits outside the text, so the letters line up
         // with where the saved text is drawn.

@@ -52,7 +52,7 @@ export function RsvpStatusIcon({
   if (status === "accepted") {
     return (
       <IconCheck
-        className={cn(iconClassName, "text-success")}
+        className={cn(iconClassName, "text-emerald-500")}
         aria-label={`RSVP: ${label}`}
       />
     );

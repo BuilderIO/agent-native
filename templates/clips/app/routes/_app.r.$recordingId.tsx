@@ -3100,7 +3100,7 @@ export default function RecordingPage() {
               {unviewedDebugEventCount > 0 ? (
                 <Badge
                   variant="secondary"
-                  className="h-4 min-w-4 justify-center rounded-full px-1 py-0 text-0 leading-none"
+                  className="h-4 min-w-4 justify-center rounded-full px-1 py-0 text-[10px] leading-none"
                   aria-label={t("browserDiagnostics.unviewedCount", {
                     count: unviewedDebugEventCount,
                   })}
@@ -3891,7 +3891,7 @@ export default function RecordingPage() {
                             alt={recording.ownerEmail}
                             fallback={ownerInitial}
                             className="size-7 shrink-0"
-                            fallbackClassName="bg-muted text-0 font-semibold text-muted-foreground"
+                            fallbackClassName="bg-muted text-[10px] font-semibold text-muted-foreground"
                           />
                           <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground">
                             <bdi className="min-w-0 max-w-full truncate font-medium text-foreground">
@@ -3946,7 +3946,7 @@ export default function RecordingPage() {
                         <span className="text-muted-foreground">
                           {t("recordingPage.fromMeeting")}
                         </span>
-                        <span className="font-medium truncate max-w-60">
+                        <span className="font-medium truncate max-w-[240px]">
                           {playerDataQ.data.meeting.title ||
                             t("recordingPage.untitled")}
                         </span>
@@ -4030,7 +4030,7 @@ export default function RecordingPage() {
         {!editing && !isCompactLayout && panel ? (
           <RecordingSidePanel
             className={cn(
-              "hidden lg:col-start-2 lg:row-start-1 lg:flex lg:w-[360px] xl:w-105 2xl:w-[440px]",
+              "hidden lg:col-start-2 lg:row-start-1 lg:flex lg:w-[360px] xl:w-[420px] 2xl:w-[440px]",
               sidePanelCollapsed &&
                 "lg:me-0 lg:h-10 lg:w-10 lg:border-0 lg:bg-transparent lg:shadow-none xl:w-10 2xl:w-10",
             )}
@@ -4101,7 +4101,7 @@ function BuilderCreditsTitleNotice({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "inline-flex max-w-full items-center gap-2 rounded-md border border-amber-300/70 bg-gray-1/80 px-2 py-1 text-[11px] leading-4 text-amber-950 shadow-sm dark:border-amber-400/30 dark:bg-amber-950/25 dark:text-amber-100",
+        "inline-flex max-w-full items-center gap-2 rounded-md border border-amber-300/70 bg-amber-50/80 px-2 py-1 text-[11px] leading-4 text-amber-950 shadow-sm dark:border-amber-400/30 dark:bg-amber-950/25 dark:text-amber-100",
         className,
       )}
     >

@@ -324,7 +324,7 @@ export async function runAgentLoopDirectWithSoftTimeout(
         ...stableOpts,
         send: (event) => {
           directEvents.push(event);
-          void stableOpts.send(event);
+          stableOpts.send(event);
         },
         hasVisibleTurnText: () => turnHasVisibleText(directEvents),
         onOutcome: (outcome) => {
@@ -440,7 +440,7 @@ export async function runAgentLoopDirectWithSoftTimeout(
     const attemptStartIndex = localTurnEvents.length;
     const send = (event: AgentChatEvent) => {
       localTurnEvents.push(event);
-      void opts.send(event);
+      opts.send(event);
     };
 
     try {

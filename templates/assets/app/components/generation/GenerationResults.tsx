@@ -358,7 +358,7 @@ export function GenerationResults({ threadId }: { threadId: string | null }) {
         }
       />
 
-      <section className="mx-auto mb-4 w-full max-w-190 px-4">
+      <section className="mx-auto mb-4 w-full max-w-[760px] px-4">
         <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
           <div className="flex items-start justify-between gap-3 border-b border-border/80 px-3 py-3">
             <div className="flex min-w-0 items-start gap-2.5">

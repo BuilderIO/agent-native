@@ -62,7 +62,9 @@ export function AttendeeStack({
             <TooltipContent side="top" className="text-xs">
               <div className="font-medium">{p.name || p.email}</div>
               {p.name && (
-                <div className="text-muted-foreground text-0">{p.email}</div>
+                <div className="text-muted-foreground text-[10px]">
+                  {p.email}
+                </div>
               )}
             </TooltipContent>
           </Tooltip>

@@ -120,7 +120,7 @@ describe("useEventDrag", () => {
       pendingFrame?.(0);
     });
 
-    void act(() => window.dispatchEvent(new Event("pointerup")));
+    act(() => window.dispatchEvent(new Event("pointerup")));
     expect(onEventTimeChange).toHaveBeenCalledWith(
       event,
       new Date("2026-06-01T11:00:00.000Z"),
@@ -199,7 +199,7 @@ describe("useEventDrag", () => {
       window.dispatchEvent(pointerMove);
       pendingFrame?.(0);
     });
-    void act(() => window.dispatchEvent(new Event("pointerup")));
+    act(() => window.dispatchEvent(new Event("pointerup")));
 
     expect(onEventTimeChange).toHaveBeenCalledWith(
       selected,

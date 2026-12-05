@@ -1077,7 +1077,7 @@ describe("DeckContext fallback polling", () => {
     expect(hasFailedDeckSave("open-deck")).toBe(true);
 
     await act(async () => {
-      result.current.deleteDeck("open-deck");
+      await result.current.deleteDeck("open-deck");
     });
 
     expect(hasFailedDeckSave("open-deck")).toBe(false);

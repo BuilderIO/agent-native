@@ -1493,7 +1493,7 @@ export function EditorLayout({
             <div
               className={
                 // guard:allow-raw-color — the editor preview needs a black video stage
-                "flex min-h-0 min-w-0 flex-1 basis-55 items-center justify-center overflow-hidden bg-black p-4"
+                "flex min-h-0 min-w-0 flex-1 basis-[220px] items-center justify-center overflow-hidden bg-black p-4"
               }
             >
               <Skeleton className="h-full w-full rounded" />
@@ -1614,7 +1614,7 @@ export function EditorLayout({
       >
         <div className="flex min-h-0 min-w-0 flex-col overflow-hidden">
           {/* Row 1: video */}
-          <div className="flex min-h-0 min-w-0 flex-1 basis-55 items-center justify-center overflow-hidden bg-black p-4">
+          <div className="flex min-h-0 min-w-0 flex-1 basis-[220px] items-center justify-center overflow-hidden bg-black p-4">
             {videoUrl ? (
               <div className="relative h-full w-full">
                 <video

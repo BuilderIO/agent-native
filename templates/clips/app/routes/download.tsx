@@ -205,7 +205,7 @@ function primaryDownloadButton(
       <Button
         asChild
         size="lg"
-        className="h-10 min-w-63 gap-2 bg-foreground px-6 text-sm text-background hover:bg-foreground/90"
+        className="h-10 min-w-[252px] gap-2 bg-foreground px-6 text-sm text-background hover:bg-foreground/90"
       >
         <a href={asset.url} download onClick={() => onDownload(asset)}>
           {downloadStarted ? (
@@ -219,7 +219,7 @@ function primaryDownloadButton(
     );
   }
   if (manifest === null && !manifestError) {
-    return <Skeleton className="h-12 w-63 rounded-md" />;
+    return <Skeleton className="h-12 w-[252px] rounded-md" />;
   }
   if (manifestError) {
     if (mountResolutionError) {
@@ -233,7 +233,7 @@ function primaryDownloadButton(
       <Button
         size="lg"
         variant="outline"
-        className="h-12 min-w-63 gap-2 px-6 text-base"
+        className="h-12 min-w-[252px] gap-2 px-6 text-base"
         onClick={onRetry}
       >
         <Icon className="h-5 w-5" />
@@ -245,7 +245,7 @@ function primaryDownloadButton(
     <Button
       size="lg"
       variant="outline"
-      className="h-12 min-w-63 gap-2 px-6 text-base"
+      className="h-12 min-w-[252px] gap-2 px-6 text-base"
       disabled
     >
       <Icon className="h-5 w-5" />
@@ -414,7 +414,7 @@ export default function DownloadPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border/40">
-        <div className="mx-auto flex h-16 max-w-325 items-center gap-3 border-x border-border/40 px-6 sm:px-10">
+        <div className="mx-auto flex h-16 max-w-[1300px] items-center gap-3 border-x border-border/40 px-6 sm:px-10">
           <a
             href={brandHref}
             className="flex items-center gap-2 font-semibold tracking-tight"
@@ -450,7 +450,7 @@ export default function DownloadPage() {
 
       <main>
         <section className="border-b border-border/40">
-          <div className="mx-auto flex max-w-325 flex-col items-center border-x border-border/40 px-6 pb-24 pt-36 text-center sm:px-10">
+          <div className="mx-auto flex max-w-[1300px] flex-col items-center border-x border-border/40 px-6 pb-24 pt-36 text-center sm:px-10">
             <h1 className="text-4xl font-medium tracking-tight sm:text-[56px] sm:leading-[1.05]">
               {t("downloadRoute.clipsDesktop")}
               {channel === "nightly" && (
@@ -505,7 +505,7 @@ export default function DownloadPage() {
         </section>
 
         <section>
-          <div className="mx-auto flex max-w-325 items-center border-x border-b border-border/40 px-6 py-5 sm:px-8">
+          <div className="mx-auto flex max-w-[1300px] items-center border-x border-b border-border/40 px-6 py-5 sm:px-8">
             <span className="font-mono text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
               {t("downloadRoute.allPlatforms")}
             </span>
@@ -516,7 +516,7 @@ export default function DownloadPage() {
             />
           </div>
 
-          <div className="mx-auto grid max-w-325 grid-cols-1 border-x border-b border-border/40 sm:grid-cols-3">
+          <div className="mx-auto grid max-w-[1300px] grid-cols-1 border-x border-b border-border/40 sm:grid-cols-3">
             {VARIANTS.map((variant, index) => {
               const Icon = variant.icon;
               const asset = pickAsset(manifest, variant);
@@ -575,7 +575,7 @@ export default function DownloadPage() {
         </section>
 
         {chromeExtensionEnabled && (
-          <section className="mx-auto max-w-325 border-x border-b border-border/40">
+          <section className="mx-auto max-w-[1300px] border-x border-b border-border/40">
             <div className="flex flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:px-8">
               <IconBrandChrome
                 size={24}

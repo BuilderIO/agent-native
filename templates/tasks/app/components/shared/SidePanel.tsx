@@ -60,7 +60,7 @@ export function SidePanel({
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 right-0 z-[70] flex max-w-[85vw] flex-col overflow-hidden border-l border-border bg-background text-2 leading-[1.2] text-foreground antialiased shadow-2xl transition-transform duration-[260ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:shadow-none",
+        "fixed inset-y-0 right-0 z-[70] flex max-w-[85vw] flex-col overflow-hidden border-l border-border bg-background text-[13px] leading-[1.2] text-foreground antialiased shadow-2xl transition-transform duration-[260ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:shadow-none",
         className,
       )}
       style={{ width }}
@@ -69,7 +69,7 @@ export function SidePanel({
         <div className="relative z-[240] flex h-12 shrink-0 items-center justify-between gap-2 border-b border-border px-2">
           <div className="min-w-0 px-1">
             {title ? (
-              <h2 className="truncate text-2 font-semibold leading-tight">
+              <h2 className="truncate text-[13px] font-semibold leading-tight">
                 {title}
               </h2>
             ) : null}

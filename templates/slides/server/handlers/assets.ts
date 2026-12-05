@@ -52,7 +52,7 @@ async function readBoundedMultipartFormData(
   const h3Event = event as unknown as Parameters<typeof readRawBody>[0];
   const contentType = originalRequest.headers.get("content-type");
 
-  assertBodySize(event, limit);
+  await assertBodySize(event, limit);
   if (
     contentType?.split(";")[0]?.trim().toLowerCase() !== "multipart/form-data"
   ) {

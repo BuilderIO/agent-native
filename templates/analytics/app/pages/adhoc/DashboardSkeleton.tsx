@@ -25,7 +25,7 @@ export function DashboardSkeleton({
                 <DashboardPanelSkeleton className="h-4 w-32" />
               </CardHeader>
               <CardContent className="flex flex-1 flex-col pt-0">
-                <DashboardPanelSkeleton className="w-full flex-1 min-h-62.5" />
+                <DashboardPanelSkeleton className="w-full flex-1 min-h-[250px]" />
               </CardContent>
             </Card>
           </div>

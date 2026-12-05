@@ -539,7 +539,7 @@ export function RecordingPill() {
   function syncWindowToContent() {
     const el = cardRef.current;
     if (!el) return;
-    void resizeWindowTo(el.offsetWidth, el.offsetHeight);
+    resizeWindowTo(el.offsetWidth, el.offsetHeight);
   }
 
   function resetToRest() {
@@ -622,7 +622,7 @@ export function RecordingPill() {
     void stopDispatch.catch((error) =>
       console.error("[record-pill] recorder stop dispatch failed:", error),
     );
-    void resizeWindowTo(340, 180);
+    resizeWindowTo(340, 180);
     setContextRecordingId(
       sessionRef.current.lookbackEnabled
         ? (sessionRef.current.recordingId ?? null)
@@ -1209,7 +1209,7 @@ export function RecordingPill() {
     if (visibleRef.current === visible) return;
     visibleRef.current = visible;
     if (visible) syncWindowToContent();
-    void queueWindowOp(async () => {
+    queueWindowOp(async () => {
       await invoke("toolbar_set_visible", { visible });
     });
   }, [toolbarVisible]);
@@ -1529,7 +1529,7 @@ export function RecordingPill() {
                   type="button"
                   onClick={() => void runCompletionAction("open", viewUrl)}
                   disabled={completionActionBusy}
-                  className="h-8.5 flex-1 rounded-lg bg-[var(--pill-card-ink)] text-[13px] font-semibold text-[var(--pill-on-chrome)]"
+                  className="h-[34px] flex-1 rounded-lg bg-[var(--pill-card-ink)] text-[13px] font-semibold text-[var(--pill-on-chrome)]"
                 >
                   Open
                 </button>
@@ -1537,7 +1537,7 @@ export function RecordingPill() {
                   type="button"
                   onClick={() => void runCompletionAction("copy", viewUrl)}
                   disabled={completionActionBusy}
-                  className="inline-flex h-[34px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--pill-card-border-strong)] bg-[var(--pill-on-chrome)] text-base font-semibold text-[var(--pill-card-ink)]"
+                  className="inline-flex h-[34px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--pill-card-border-strong)] bg-[var(--pill-on-chrome)] text-[13px] font-semibold text-[var(--pill-card-ink)]"
                 >
                   {copied ? (
                     <>

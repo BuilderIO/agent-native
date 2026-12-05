@@ -2747,7 +2747,7 @@ describe("DeckEditor generation signal wiring", () => {
       refreshCountAfterVisibility + 2,
     );
     setVisibilityState("hidden");
-    void act(() => document.dispatchEvent(new Event("visibilitychange")));
+    act(() => document.dispatchEvent(new Event("visibilitychange")));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(60_000);
     });
@@ -3375,7 +3375,7 @@ describe("DeckEditor generation signal wiring", () => {
     expect(
       screen.getByTestId("generating-preview").getAttribute("data-busy"),
     ).toBe("true");
-    void act(() => vi.runOnlyPendingTimers());
+    act(() => vi.runOnlyPendingTimers());
 
     expect(screen.getByRole("alert")).toBeTruthy();
     expect(
@@ -4462,10 +4462,10 @@ describe("DeckEditor generation signal wiring", () => {
 
     const persistedPageHide = new Event("pagehide") as PageTransitionEvent;
     Object.defineProperty(persistedPageHide, "persisted", { value: true });
-    void act(() => window.dispatchEvent(persistedPageHide));
+    act(() => window.dispatchEvent(persistedPageHide));
     expect(trackEvent).not.toHaveBeenCalled();
 
-    void act(() => window.dispatchEvent(new Event("pagehide")));
+    act(() => window.dispatchEvent(new Event("pagehide")));
     expect(trackEvent).toHaveBeenCalledWith(
       "generation_abandoned",
       expect.objectContaining({
@@ -4489,7 +4489,7 @@ describe("DeckEditor generation signal wiring", () => {
     );
 
     render(<RouterProvider router={router} />);
-    void act(() => window.dispatchEvent(new Event("pagehide")));
+    act(() => window.dispatchEvent(new Event("pagehide")));
 
     expect(trackEvent).toHaveBeenCalledWith(
       "generation_outcome_unresolved",

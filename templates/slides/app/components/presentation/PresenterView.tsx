@@ -369,7 +369,7 @@ export default function PresenterView({
   if (safeSlides.length === 0) {
     return (
       // guard:allow-raw-color — matches the presenter's dedicated dark surface used throughout this file, not app chrome
-      <div className="fixed inset-0 flex items-center justify-center bg-gray-12 text-white">
+      <div className="fixed inset-0 flex items-center justify-center bg-[hsl(240,6%,6%)] text-white">
         <button
           type="button"
           onClick={() => window.close()}
@@ -383,7 +383,7 @@ export default function PresenterView({
   }
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-gray-12 text-white">
+    <div className="fixed inset-0 flex flex-col bg-[hsl(240,6%,6%)] text-white">
       <header className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3">
         <span className="font-mono text-sm text-white/50">
           {index + 1} / {safeSlides.length}

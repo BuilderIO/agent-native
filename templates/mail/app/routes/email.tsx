@@ -36,7 +36,7 @@ function MessageCard({ message }: { message: EmailMessage }) {
         <div className="flex items-center gap-2 min-w-0">
           <span
             className={cn(
-              "text-2 font-medium truncate",
+              "text-[13px] font-medium truncate",
               message.isRead ? "text-foreground/80" : "text-foreground",
             )}
           >
@@ -66,7 +66,7 @@ function MessageCard({ message }: { message: EmailMessage }) {
       ) : (
         <pre
           data-an-block
-          className="whitespace-pre-wrap text-2 text-foreground/80 font-sans leading-relaxed"
+          className="whitespace-pre-wrap text-[13px] text-foreground/80 font-sans leading-relaxed"
         >
           {message.body}
         </pre>
@@ -131,13 +131,13 @@ export default function EmailEmbedRoute() {
       <header className="flex shrink-0 items-center gap-2 border-b border-border/50 bg-card/80 px-3 py-2">
         <div className="flex-1 min-w-0">
           {subject ? (
-            <h1 data-an-mask className="text-2 font-semibold truncate">
+            <h1 data-an-mask className="text-[13px] font-semibold truncate">
               {subject}
             </h1>
           ) : isLoading ? (
             <Skeleton className="h-4 w-48" />
           ) : (
-            <h1 className="text-2 font-semibold text-muted-foreground">
+            <h1 className="text-[13px] font-semibold text-muted-foreground">
               {t("mail.routeTitles.emailThread")}
             </h1>
           )}
@@ -146,7 +146,7 @@ export default function EmailEmbedRoute() {
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 shrink-0 gap-1.5 text-xs text-muted-foreground hover:text-foreground px-2"
+            className="h-7 shrink-0 gap-1.5 text-[12px] text-muted-foreground hover:text-foreground px-2"
             onClick={() => postNavigate(`/${view}/${threadId}`)}
           >
             <IconExternalLink className="h-3.5 w-3.5" />

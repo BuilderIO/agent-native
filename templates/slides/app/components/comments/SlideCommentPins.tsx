@@ -523,7 +523,7 @@ export function SlideCommentPins({
           <span className="text-[11px] text-foreground">
             {t("raw.pinDropHint")}
           </span>
-          <span className="ml-1 text-0 text-muted-foreground">
+          <span className="ml-1 text-[10px] text-muted-foreground">
             {t("raw.escExit")}
           </span>
         </div>

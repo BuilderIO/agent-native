@@ -102,7 +102,7 @@ describe("Content structured-block AI prompt readiness gate", () => {
       setValue.call(textarea, "  Add a clear title  ");
       textarea.dispatchEvent(new Event("input", { bubbles: true }));
     });
-    void act(() =>
+    act(() =>
       textarea.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
       ),
@@ -137,7 +137,7 @@ describe("Content structured-block AI prompt readiness gate", () => {
       setValue.call(textarea, "  Add a clear title  ");
       textarea.dispatchEvent(new Event("input", { bubbles: true }));
     });
-    void act(() =>
+    act(() =>
       textarea.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
       ),

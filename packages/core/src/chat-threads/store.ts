@@ -1056,7 +1056,7 @@ function forkThreadData(
       : value;
   const {
     resumeState: _rootResumeState,
-    _steeredQueuedMessages,
+    _steeredQueuedMessages: _steeredQueuedMessages,
     ...retainedRepository
   } = repository;
   const {

@@ -290,7 +290,7 @@ export function SearchModal({
           return;
         }
         if (activeIdx === askAiIndex) {
-          void submitAskAi();
+          submitAskAi();
           return;
         }
         const result = results[activeIdx - resultIndexOffset];

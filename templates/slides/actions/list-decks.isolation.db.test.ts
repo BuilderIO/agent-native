@@ -31,7 +31,7 @@ beforeAll(async () => {
   schema = dbModule.schema;
   listDecks = (await import("./list-decks.js")).default;
   const plugin = (await import("../server/plugins/db.js")).default;
-  plugin(undefined as any);
+  await plugin(undefined as any);
   await getDbExec().execute(`CREATE TABLE IF NOT EXISTS organizations (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, created_by TEXT NOT NULL,
     created_at BIGINT NOT NULL, identity_authority TEXT, identity_id TEXT

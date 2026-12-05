@@ -26,7 +26,7 @@ export const SqlEditor = React.forwardRef<HTMLTextAreaElement, SqlEditorProps>(
     return (
       <div
         className={cn(
-          "relative min-h-50 rounded-md border border-input bg-background ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
+          "relative min-h-[200px] rounded-md border border-input bg-background ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
           disabled && "cursor-not-allowed opacity-50",
           className,
         )}

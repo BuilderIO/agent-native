@@ -540,7 +540,7 @@ export default function ShareRoute() {
   const fireShareCtaClick = useCallback(
     (cta: "signup" | "download" | "try_clips" | "signin") => {
       try {
-        trackEvent("share_cta_click", {
+        void trackEvent("share_cta_click", {
           surface: "clip",
           recording_id: recordingId,
           cta,
@@ -559,13 +559,13 @@ export default function ShareRoute() {
     if (shareViewFiredRef.current) return;
     shareViewFiredRef.current = true;
     try {
-      trackEvent("share_view", {
+      void trackEvent("share_view", {
         surface: "clip",
         recording_id: recordingId,
         ref: attribution.ref,
         via: attribution.via,
       });
-      trackEvent("clip_viewed", {
+      void trackEvent("clip_viewed", {
         app_name: "clips",
         template_name: "clips",
         output_type: "clip",
@@ -1864,7 +1864,7 @@ export default function ShareRoute() {
                       alt={ownerEmail}
                       fallback={ownerInitial}
                       className="size-7 shrink-0"
-                      fallbackClassName="bg-muted text-0 font-semibold text-muted-foreground"
+                      fallbackClassName="bg-muted text-[10px] font-semibold text-muted-foreground"
                     />
                     <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground">
                       {ownerEmail ? (

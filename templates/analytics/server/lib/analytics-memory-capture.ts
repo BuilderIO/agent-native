@@ -148,7 +148,7 @@ async function trackCaptureOutcome(
   try {
     await runWithRequestContext(requestContext(owner, orgId), async () => {
       const { track } = await import("@agent-native/core/tracking");
-      track("analytics_memory_capture", {
+      await track("analytics_memory_capture", {
         status: outcome,
         candidate_count: candidateCount,
         saved_count: savedCount,

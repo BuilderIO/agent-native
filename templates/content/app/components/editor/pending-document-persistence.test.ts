@@ -88,7 +88,7 @@ describe("pending document persistence", () => {
       resolveRequest = resolve;
     });
 
-    void trackPendingDocumentPersistence(
+    trackPendingDocumentPersistence(
       pending,
       request,
       (result) => {
@@ -110,7 +110,7 @@ describe("pending document persistence", () => {
     const request = Promise.reject(new Error("save failed"));
     const errors: unknown[] = [];
 
-    void trackPendingDocumentPersistence(
+    trackPendingDocumentPersistence(
       pending,
       request,
       () => undefined,

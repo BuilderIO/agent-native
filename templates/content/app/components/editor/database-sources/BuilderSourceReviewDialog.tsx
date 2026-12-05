@@ -996,7 +996,7 @@ export function BuilderSourceReviewDialog({
                             </div>
                           ) : null}
                           {showConflict ? (
-                            <div className="flex items-start gap-1.5 rounded border border-amber-300 bg-amber-50 p-2 text-xs text-amber-700 dark:border-warning-foreground dark:bg-amber-950/30 dark:text-amber-300">
+                            <div className="flex items-start gap-1.5 rounded border border-amber-300 bg-amber-50 p-2 text-xs text-amber-700 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
                               <IconAlertTriangle className="mt-0.5 size-3.5 shrink-0" />
                               <span>
                                 {t("database.changedInBuilderSinceSync")}
@@ -1004,7 +1004,7 @@ export function BuilderSourceReviewDialog({
                             </div>
                           ) : null}
                           {effect === "unpublish" ? (
-                            <div className="flex items-start gap-1.5 rounded border border-warning-border bg-amber-50 p-2 text-xs text-amber-700 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+                            <div className="flex items-start gap-1.5 rounded border border-amber-300 bg-amber-50 p-2 text-xs text-amber-700 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
                               <IconAlertTriangle className="mt-0.5 size-3.5 shrink-0" />
                               <span>
                                 {t("database.thisUnpublishesTheLiveEntry")}
@@ -1099,7 +1099,7 @@ export function BuilderSourceReviewDialog({
               ) : null}
 
               {batchResult && batchIssueResults.length > 0 ? (
-                <section className="grid gap-1.5 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800 dark:bg-gray-12/30 dark:text-amber-200">
+                <section className="grid gap-1.5 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
                   <div className="font-medium">
                     {t("database.needsAttentionBeforeFinish")}
                   </div>

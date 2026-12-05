@@ -206,7 +206,7 @@ export default function ModelSettingsPage(_props: SettingsPageProps) {
                 ),
               )
             : null;
-        void navigate(
+        navigate(
           {
             pathname: location.pathname,
             search: location.search,

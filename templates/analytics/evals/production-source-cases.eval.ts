@@ -594,7 +594,7 @@ type RetrievedFindDataMetadata = {
 function normalizedRelationName(value: string): string {
   return value
     .trim()
-    .replace(/^[`"]|[`"]$/g, "")
+    .replace(/^[`\"]|[`\"]$/g, "")
     .toLowerCase();
 }
 

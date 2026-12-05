@@ -281,7 +281,7 @@ export default function TemplatesIndexRoute() {
         open={createOpen}
         onOpenChange={setCreateOpen}
         onCreated={(template) => {
-          if (template?.id) void navigate(`/templates/${template.id}`);
+          if (template?.id) navigate(`/templates/${template.id}`);
         }}
       />
       <AlertDialog
@@ -322,7 +322,7 @@ export default function TemplatesIndexRoute() {
                     onSuccess: (result: any) => {
                       setDuplicateTemplate(null);
                       toast.success(t("templates.created"));
-                      if (result?.id) void navigate(`/templates/${result.id}`);
+                      if (result?.id) navigate(`/templates/${result.id}`);
                     },
                     onError: (error: Error) => toast.error(error.message),
                   },

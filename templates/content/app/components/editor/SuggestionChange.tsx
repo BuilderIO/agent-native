@@ -289,7 +289,7 @@ function operationChange(
   ];
 
   if (removedText && insertedText) {
-    const markdown = /[<>*_~`[\]]/.test(removedText + insertedText);
+    const markdown = /[<>*_~`\[\]]/.test(removedText + insertedText);
     const formatted =
       markdown ||
       styledIn(removedText, removedContext) ||

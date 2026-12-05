@@ -361,7 +361,7 @@ export const AttendeeAutocomplete = forwardRef<
                     {attendee.displayName || attendee.email}
                   </span>
                   {attendee.optional && (
-                    <span className="shrink-0 text-0 text-muted-foreground">
+                    <span className="shrink-0 text-[10px] text-muted-foreground">
                       {t("attendees.optionalBadge")}
                     </span>
                   )}
@@ -439,7 +439,7 @@ export const AttendeeAutocomplete = forwardRef<
                   : t("attendees.addAnotherGuest")
               }
               className={cn(
-                "min-w-30 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60",
+                "min-w-[120px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/60",
                 inputClassName,
               )}
               autoFocus={autoFocus}
@@ -514,7 +514,7 @@ export const AttendeeAutocomplete = forwardRef<
                     {person.email}
                   </span>
                 </span>
-                <span className="flex shrink-0 items-center gap-1 rounded border border-border px-1.5 py-0.5 text-0 text-muted-foreground">
+                <span className="flex shrink-0 items-center gap-1 rounded border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">
                   <SourceIcon source={person.source} />
                   {sourceLabel(t, person.source)}
                 </span>

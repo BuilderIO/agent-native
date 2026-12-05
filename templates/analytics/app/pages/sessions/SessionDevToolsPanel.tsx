@@ -735,7 +735,7 @@ function ConsoleRow({
         selected && "bg-muted/40",
       )}
     >
-      <div className="flex h-8.5 items-center gap-2 px-3">
+      <div className="flex h-[34px] items-center gap-2 px-3">
         <button
           type="button"
           className="flex min-w-0 flex-1 items-center gap-2 text-left"
@@ -750,7 +750,7 @@ function ConsoleRow({
               "h-2 w-2 shrink-0 rounded-full",
               bucket === "error" && "bg-red-500",
               bucket === "warn" && "bg-amber-500",
-              bucket === "info" && "bg-brand-8",
+              bucket === "info" && "bg-sky-500",
               bucket === "log" && "bg-muted-foreground/50",
             )}
             aria-hidden
@@ -767,12 +767,12 @@ function ConsoleRow({
             {entry.message || entry.level}
           </span>
           {entry.repeat > 1 ? (
-            <span className="inline-flex shrink-0 items-center rounded-full bg-muted px-1.5 font-mono text-0 text-muted-foreground">
+            <span className="inline-flex shrink-0 items-center rounded-full bg-muted px-1.5 font-mono text-[10px] text-muted-foreground">
               x{entry.repeat}
             </span>
           ) : null}
           {entry.source !== "console" ? (
-            <span className="hidden shrink-0 rounded border px-1 font-mono text-0 text-muted-foreground sm:inline-flex">
+            <span className="hidden shrink-0 rounded border px-1 font-mono text-[10px] text-muted-foreground sm:inline-flex">
               {entry.source}
             </span>
           ) : null}
@@ -863,7 +863,7 @@ function NetworkRow({
         selected && "bg-muted/40",
       )}
     >
-      <div className="flex h-8.5 items-center gap-2 px-3">
+      <div className="flex h-[34px] items-center gap-2 px-3">
         <button
           type="button"
           className="flex min-w-0 flex-1 items-center gap-2 text-left"
@@ -888,7 +888,7 @@ function NetworkRow({
           <span className="w-12 shrink-0 font-mono text-[11px] text-muted-foreground">
             {entry.method}
           </span>
-          <span className="hidden w-10 shrink-0 font-mono text-0 uppercase text-muted-foreground/70 sm:inline">
+          <span className="hidden w-10 shrink-0 font-mono text-[10px] uppercase text-muted-foreground/70 sm:inline">
             {entry.api === "xhr" ? "XHR" : "fetch"}
           </span>
           <span
@@ -977,7 +977,7 @@ function NetworkRow({
 function DetailValue({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-0 font-semibold uppercase tracking-wide text-muted-foreground">
+      <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
         {label}
       </p>
       <p className="mt-0.5 truncate font-mono text-[11px] text-foreground/80">
@@ -996,7 +996,7 @@ function DetailField({
 }) {
   return (
     <div>
-      <p className="mb-1 text-0 font-semibold uppercase tracking-wide text-muted-foreground">
+      <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
         {label}
       </p>
       {children}

@@ -648,7 +648,7 @@ export async function addCaptureMarker(args: {
 export async function pollCaptureHost(
   id: string,
   secret: string,
-  pending?: { sessionId: string; outcome: CaptureOutcome },
+  pending?: { sessionId: string; outcome: CaptureOutcome } | undefined,
 ) {
   const ownerEmail = captureOwner();
   for (let attempt = 0; attempt < 3; attempt += 1) {

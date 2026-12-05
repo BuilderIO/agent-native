@@ -1099,7 +1099,7 @@ export function EmailThread({
         inlineReplyRef.current?.focusEditor();
         return;
       }
-      if (existing) void compose.discard(existing.id);
+      if (existing) compose.discard(existing.id);
 
       const target = msg ?? email;
       if (!target) return;
@@ -1118,7 +1118,7 @@ export function EmailThread({
         inlineReplyRef.current?.focusEditor();
         return;
       }
-      if (existing) void compose.discard(existing.id);
+      if (existing) compose.discard(existing.id);
 
       const target = msg ?? email;
       if (!target) return;
@@ -1135,7 +1135,7 @@ export function EmailThread({
       const existing = compose.drafts.find(
         (d) => d.inline && d.replyToThreadId === threadId,
       );
-      if (existing) void compose.discard(existing.id);
+      if (existing) compose.discard(existing.id);
       compose.open(buildForwardDraft(msg, myEmails, { inline: true }));
     },
     [compose, myEmails, threadId],
@@ -1466,7 +1466,7 @@ export function EmailThread({
                 aria-label={t("mail.thread.back")}
                 className="mt-0.5 flex h-9 w-9 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
               >
-                <IconArrowLeft className="h-3.5 w-[14px] rtl:-scale-x-100" />
+                <IconArrowLeft className="h-[14px] w-[14px] rtl:-scale-x-100" />
               </button>
             </ActionTooltip>
           )}
@@ -1696,7 +1696,7 @@ export function EmailThread({
                       href={githubPrUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-muted-foreground/50 hover:text-muted-foreground transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground/50 hover:text-muted-foreground transition-colors"
                     >
                       <IconExternalLink className="h-3 w-3" />
                       {t("mail.thread.viewPullRequest")}
@@ -1709,7 +1709,7 @@ export function EmailThread({
                       <button
                         onClick={handleUnsubscribe}
                         disabled={unsubscribing}
-                        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground/50 hover:text-muted-foreground transition-colors disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground/50 hover:text-muted-foreground transition-colors disabled:opacity-50"
                       >
                         <IconMailOff className="h-3 w-3" />
                         {unsubscribing
@@ -1865,7 +1865,9 @@ export function EmailThread({
               className="flex items-center rounded-lg bg-accent/40 px-4 py-3 sm:py-2.5 cursor-text hover:bg-accent/60 transition-colors mt-3"
               onClick={() => handleReply()}
             >
-              <span className="text-2 text-muted-foreground/60">Reply</span>
+              <span className="text-[13px] text-muted-foreground/60">
+                Reply
+              </span>
             </div>
           )}
         </div>
@@ -1939,7 +1941,7 @@ function ThreadLoadingState({
               aria-label={t("mail.thread.back")}
               className="mt-0.5 flex h-9 w-9 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
             >
-              <IconArrowLeft className="h-[14px] w-3.5 rtl:-scale-x-100" />
+              <IconArrowLeft className="h-[14px] w-[14px] rtl:-scale-x-100" />
             </button>
           </ActionTooltip>
 
@@ -1975,19 +1977,19 @@ function ThreadLoadingState({
                 <div className="flex-1 min-w-0 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-2 font-semibold text-foreground truncate">
+                      <span className="text-[13px] font-semibold text-foreground truncate">
                         {preview.from.name || preview.from.email}
                       </span>
-                      <span className="text-xs text-muted-foreground/60 shrink-0">
+                      <span className="text-[12px] text-muted-foreground/60 shrink-0">
                         {formatEmailDate(preview.date)}
                       </span>
                     </div>
                   </div>
-                  <div className="text-xs text-muted-foreground/50">
+                  <div className="text-[12px] text-muted-foreground/50">
                     To: {preview.to.map((r) => r.name || r.email).join(", ")}
                   </div>
                   <div className="space-y-2.5 pt-1">
-                    <p className="text-2 text-foreground/80 leading-relaxed">
+                    <p className="text-[13px] text-foreground/80 leading-relaxed">
                       {preview.snippet}
                     </p>
                     <BodySkeleton />
@@ -2077,13 +2079,13 @@ export const CollapsedMessageRow = forwardRef<
           : "hover:bg-accent/40",
       )}
     >
-      <span className="text-2 font-semibold text-foreground/80 w-[80px] shrink-0 truncate">
+      <span className="text-[13px] font-semibold text-foreground/80 w-[80px] shrink-0 truncate">
         {senderFirst}
       </span>
-      <span className="text-2 text-muted-foreground truncate flex-1">
+      <span className="text-[13px] text-muted-foreground truncate flex-1">
         {email.snippet}
       </span>
-      <span className="text-xs text-muted-foreground/60 tabular-nums shrink-0 ms-2">
+      <span className="text-[12px] text-muted-foreground/60 tabular-nums shrink-0 ms-2">
         {formatEmailDate(email.date)}
       </span>
     </div>
@@ -2178,7 +2180,7 @@ export const ExpandedMessageCard = forwardRef<
       {/* Header */}
       {showDetails ? (
         <div className="mail-message-header px-3 sm:px-4 py-3">
-          <div className="flex flex-col gap-1 text-2">
+          <div className="flex flex-col gap-1 text-[13px]">
             <div className="flex gap-3">
               <span className="w-10 shrink-0 text-muted-foreground/60">
                 {t("mail.thread.from")}
@@ -2249,7 +2251,7 @@ export const ExpandedMessageCard = forwardRef<
                 onContactSelect?.(email.from.email);
                 setShowDetails(true);
               }}
-              className="text-2 font-semibold text-foreground shrink-0 hover:text-foreground/80 transition-colors"
+              className="text-[13px] font-semibold text-foreground shrink-0 hover:text-foreground/80 transition-colors"
             >
               {senderName}
             </button>
@@ -2258,7 +2260,7 @@ export const ExpandedMessageCard = forwardRef<
                 e.stopPropagation();
                 setShowDetails(true);
               }}
-              className="text-xs text-muted-foreground/50 hover:text-muted-foreground transition-colors truncate text-start"
+              className="text-[12px] text-muted-foreground/50 hover:text-muted-foreground transition-colors truncate text-start"
             >
               to {recipients}
             </button>
@@ -2282,7 +2284,7 @@ export const ExpandedMessageCard = forwardRef<
                   aria-label={t("mail.compose.reply")}
                   className="flex h-9 w-9 sm:h-6 sm:w-6 items-center justify-center rounded text-muted-foreground/40 hover:text-foreground transition-colors"
                 >
-                  <IconArrowBackUp className="h-4 w-4 sm:h-[14px] sm:w-3.5 rtl:-scale-x-100" />
+                  <IconArrowBackUp className="h-4 w-4 sm:h-[14px] sm:w-[14px] rtl:-scale-x-100" />
                 </button>
               </ActionTooltip>
               <ActionTooltip
@@ -2300,7 +2302,7 @@ export const ExpandedMessageCard = forwardRef<
                   aria-label={t("mail.mobileActions.replyAll")}
                   className="flex h-9 w-9 sm:h-6 sm:w-6 items-center justify-center rounded text-muted-foreground/40 hover:text-foreground transition-colors"
                 >
-                  <IconArrowBackUpDouble className="h-4 w-4 sm:h-[14px] sm:w-3.5 rtl:-scale-x-100" />
+                  <IconArrowBackUpDouble className="h-4 w-4 sm:h-[14px] sm:w-[14px] rtl:-scale-x-100" />
                 </button>
               </ActionTooltip>
               <ActionTooltip
@@ -2318,13 +2320,13 @@ export const ExpandedMessageCard = forwardRef<
                   aria-label={t("mail.compose.forward")}
                   className="flex h-9 w-9 sm:h-6 sm:w-6 items-center justify-center rounded text-muted-foreground/40 hover:text-foreground transition-colors"
                 >
-                  <IconArrowForwardUp className="h-4 w-4 sm:h-3.5 sm:w-[14px] rtl:-scale-x-100" />
+                  <IconArrowForwardUp className="h-4 w-4 sm:h-[14px] sm:w-[14px] rtl:-scale-x-100" />
                 </button>
               </ActionTooltip>
             </div>
           )}
 
-          <span className="shrink-0 text-xs text-muted-foreground/50 tabular-nums">
+          <span className="shrink-0 text-[12px] text-muted-foreground/50 tabular-nums">
             {formatEmailDate(email.date)}
           </span>
         </div>
@@ -2353,7 +2355,7 @@ export const ExpandedMessageCard = forwardRef<
           />
         ) : email.snippet ? (
           <div className="space-y-2.5">
-            <p className="text-2 text-foreground/80 leading-relaxed">
+            <p className="text-[13px] text-foreground/80 leading-relaxed">
               {email.snippet}
             </p>
             <BodySkeleton />
@@ -2372,7 +2374,7 @@ export const ExpandedMessageCard = forwardRef<
               className="flex items-center gap-2 rounded-lg bg-accent/60 px-3 py-2 text-xs"
             >
               <IconPaperclip className="h-3 w-3 text-muted-foreground shrink-0" />
-              <span className="text-foreground/80 truncate max-w-45">
+              <span className="text-foreground/80 truncate max-w-[180px]">
                 {att.filename}
               </span>
               <span className="text-muted-foreground">
@@ -2410,7 +2412,7 @@ export const ExpandedMessageCard = forwardRef<
                             <img
                               src={url}
                               alt={att.filename}
-                              className="h-32 max-w-50 object-cover"
+                              className="h-32 max-w-[200px] object-cover"
                               loading="lazy"
                             />
                           </a>
@@ -2441,7 +2443,7 @@ export const ExpandedMessageCard = forwardRef<
                     className="flex items-center gap-2 rounded-lg bg-accent/60 px-3 py-2 text-xs hover:bg-accent cursor-pointer"
                   >
                     <IconPaperclip className="h-3 w-3 text-muted-foreground shrink-0" />
-                    <span className="text-foreground/80 truncate max-w-45">
+                    <span className="text-foreground/80 truncate max-w-[180px]">
                       {att.filename}
                     </span>
                     <span className="text-muted-foreground">
@@ -2645,8 +2647,8 @@ function PlainTextBody({
               data-search={isFirstFragment ? match.index : undefined}
               className={
                 match.index === activeLocalIdx
-                  ? "bg-amber-400 text-foreground rounded-xs"
-                  : "bg-yellow-200/25 text-inherit rounded-xs"
+                  ? "bg-amber-400 text-foreground rounded-[2px]"
+                  : "bg-yellow-200/25 text-inherit rounded-[2px]"
               }
             >
               {segment.slice(start, end)}
@@ -3841,7 +3843,7 @@ export function HtmlEmailBody({
   return (
     <div ref={frameHostRef} tabIndex={-1} className="outline-none">
       {showBanner && (
-        <div className="flex items-center gap-2 px-3 py-1.5 mb-2 rounded-md bg-accent/60 text-xs text-muted-foreground">
+        <div className="flex items-center gap-2 px-3 py-1.5 mb-2 rounded-md bg-accent/60 text-[12px] text-muted-foreground">
           <IconPhoto className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
           <span>
             {isEmbedded
@@ -3957,12 +3959,12 @@ function ThreadSearchBar({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={t("mail.thread.searchConversation")}
-        className="flex-1 bg-transparent text-2 text-foreground placeholder:text-muted-foreground/40 outline-none min-w-0"
+        className="flex-1 bg-transparent text-[13px] text-foreground placeholder:text-muted-foreground/40 outline-none min-w-0"
         autoComplete="off"
         spellCheck={false}
       />
       {query && (
-        <span className="text-xs text-muted-foreground/50 tabular-nums shrink-0 select-none">
+        <span className="text-[12px] text-muted-foreground/50 tabular-nums shrink-0 select-none">
           {totalMatches === 0
             ? t("mail.search.noMatches")
             : `${matchIdx + 1} / ${totalMatches}`}

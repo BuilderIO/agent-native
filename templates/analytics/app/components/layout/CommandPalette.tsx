@@ -438,7 +438,7 @@ export function CommandPalette() {
                     <IconLayoutDashboard className="me-2 h-4 w-4 text-muted-foreground" />
                     <span className="truncate">{d.name}</span>
                     {d.hiddenAt ? (
-                      <span className="ms-2 rounded border border-border px-1.5 py-0.5 text-0 font-medium text-muted-foreground">
+                      <span className="ms-2 rounded border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                         {t("commandPalette.hidden")}
                       </span>
                     ) : null}
@@ -466,7 +466,7 @@ export function CommandPalette() {
                     <IconLayoutDashboard className="me-2 h-4 w-4 text-muted-foreground" />
                     <span className="truncate">{d.name}</span>
                     {d.hiddenAt ? (
-                      <span className="ms-2 rounded border border-border px-1.5 py-0.5 text-0 font-medium text-muted-foreground">
+                      <span className="ms-2 rounded border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                         {t("commandPalette.hidden")}
                       </span>
                     ) : null}

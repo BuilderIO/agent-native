@@ -73,9 +73,9 @@ beforeAll(async () => {
     await import("@agent-native/core/review/suggestions/actions/get-resource-suggestion")
   ).default;
   await (await import("../server/plugins/db.js")).default(undefined as never);
-  (await import("../server/plugins/suggested-edits.js")).default(
-    undefined as never,
-  );
+  await (
+    await import("../server/plugins/suggested-edits.js")
+  ).default(undefined as never);
 }, 180_000);
 
 afterAll(() => {

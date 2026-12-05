@@ -344,7 +344,7 @@ describe("BubbleToolbar", () => {
     expect(docToNfm(editor.state.doc.toJSON())).toBe(
       "Echo sample.\nOther paragraph.",
     );
-    void act(() => editor!.commands.setUnderline());
+    act(() => editor!.commands.setUnderline());
     act(() => button!.click());
     expect(docToNfm(editor.state.doc.toJSON())).toBe(
       "Echo sample.\nOther paragraph.",

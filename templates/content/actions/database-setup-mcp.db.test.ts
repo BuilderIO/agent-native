@@ -223,8 +223,8 @@ describe("ordinary database setup through external MCP", () => {
     const sourceSchema = JSON.stringify(
       toolByName.get("get-content-database-source")?.inputSchema,
     );
-    expect(sourceSchema).toContain('"statusOnly"');
-    expect(sourceSchema).toContain('"const":true');
+    expect(sourceSchema).toContain('\"statusOnly\"');
+    expect(sourceSchema).toContain('\"const\":true');
 
     const spaces = await callJson<{
       spaces: Array<{

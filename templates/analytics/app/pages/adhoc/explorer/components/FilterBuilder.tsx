@@ -102,7 +102,7 @@ function FilterRow({
           onChange({ ...filter, operator: op as ExplorerFilter["operator"] })
         }
       >
-        <SelectTrigger className="h-7 w-auto min-w-15 text-xs px-2">
+        <SelectTrigger className="h-7 w-auto min-w-[60px] text-xs px-2">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

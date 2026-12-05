@@ -44,7 +44,13 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   mcpTool: "search",
-  run: async ({ search, category, page, pageSize, includePreview }) => {
+  run: async ({
+    search,
+    category,
+    page = 1,
+    pageSize = 6,
+    includePreview = "false",
+  }) => {
     const query = search?.trim().toLowerCase();
     const matches = listBuiltInDeckTemplateSummaries(
       includePreview === "true",

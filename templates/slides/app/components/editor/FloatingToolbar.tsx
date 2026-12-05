@@ -284,7 +284,7 @@ function ToolGroup<V extends string>({
           <button
             type="button"
             aria-label={menuLabel}
-            className={cn(TOOL_BUTTON, "-ml-1 size-5.5 rounded-md")}
+            className={cn(TOOL_BUTTON, "-ml-1 size-[22px] rounded-md")}
           >
             <IconChevronDown className="size-3" aria-hidden />
           </button>
@@ -293,7 +293,7 @@ function ToolGroup<V extends string>({
           side="top"
           align="start"
           sideOffset={12}
-          className="min-w-37.75"
+          className="min-w-[151px]"
         >
           {items.map((item) => (
             <MenuRow
@@ -419,7 +419,7 @@ export const FloatingToolbar = memo(function FloatingToolbar({
       role="toolbar"
       aria-label={t("floatingToolbar.label")}
       className={cn(
-        "flex items-center gap-0.5 rounded-xl bg-brand-12 p-2 shadow-[0_2px_3px_rgba(0,0,0,0.22)]", // guard:allow-raw-color — fixed dark surface from Figma
+        "flex items-center gap-0.5 rounded-xl bg-[#3c3c3c] p-2 shadow-[0_2px_3px_rgba(0,0,0,0.22)]", // guard:allow-raw-color — fixed dark surface from Figma
         className,
       )}
     >

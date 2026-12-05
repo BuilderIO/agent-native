@@ -261,7 +261,7 @@ function StatusPageRow({
           <span className="truncate text-sm font-medium">{page.title}</span>
           <Badge
             variant={page.published ? "default" : "secondary"}
-            className="shrink-0 text-0"
+            className="shrink-0 text-[10px]"
           >
             {page.published ? t.publishedBadge : t.draftBadge}
           </Badge>

@@ -359,7 +359,7 @@ describe("desktop voice dictation runs", () => {
           isFinal: true,
         });
         recognition.onresult?.({ results: [result] });
-        void recognition.onend?.();
+        recognition.onend?.();
       } else {
         await release();
         emitFinal(started.runId!, "recognized words");
@@ -506,7 +506,7 @@ describe("desktop voice dictation runs", () => {
     });
     const started = await startDictation("browser");
     dispose = started.dispose;
-    void FakeRecognition.instances[0].onend?.();
+    FakeRecognition.instances[0].onend?.();
     await settle();
 
     expect(stateChanges().at(-1)).toMatchObject({
@@ -1717,7 +1717,7 @@ describe("desktop voice dictation runs", () => {
     });
     newRecognition.onresult?.({ results: [result] });
     await release();
-    void oldRecognition.onend?.();
+    oldRecognition.onend?.();
     await dispatch("voice:cancel");
     await vi.advanceTimersByTimeAsync(1_500);
     await settle();

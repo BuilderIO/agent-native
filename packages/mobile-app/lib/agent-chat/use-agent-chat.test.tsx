@@ -181,13 +181,13 @@ function mountAgentChat(onOpenApp?: (event: unknown) => void) {
   const container = document.createElement("div");
   document.body.appendChild(container);
   const root = createRoot(container);
-  void act(() => root.render(createElement(Harness)));
+  act(() => root.render(createElement(Harness)));
   return {
     get chat() {
       return chat;
     },
     cleanup() {
-      void act(() => root.unmount());
+      act(() => root.unmount());
       container.remove();
     },
   };
@@ -355,7 +355,7 @@ describe("useAgentChat approval continuation", () => {
       });
       await vi.waitFor(() => expect(chat?.canChat).toBe(true));
       await act(async () => {
-        void chat?.send("Send the email");
+        chat?.send("Send the email");
         await Promise.resolve();
       });
       await vi.waitFor(() => expect(client.sendMessage).toHaveBeenCalledOnce());
@@ -701,7 +701,7 @@ describe("useAgentChat file uploads", () => {
       },
     ];
     await act(async () => {
-      void chat?.send("Read this file", staged);
+      chat?.send("Read this file", staged);
       await Promise.resolve();
     });
     await vi.waitFor(() => expect(chat?.error).toBe("Storage is unavailable."));

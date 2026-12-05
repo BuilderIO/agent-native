@@ -53,7 +53,7 @@ export default function FactoryRoute() {
     nodeId?: string,
     target?: { runId?: string; version?: number },
   ): void {
-    void navigate(
+    navigate(
       factoryWorkflowUrl(factoryId, {
         workflowId: openId,
         nodeId,
@@ -265,8 +265,8 @@ export default function FactoryRoute() {
             </Card>
           ) : (
             <div className="grid w-full max-w-5xl gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
-              <div className="h-105 animate-pulse rounded-xl bg-card shadow-sm" />
-              <div className="h-105 animate-pulse rounded-xl bg-card shadow-sm" />
+              <div className="h-[420px] animate-pulse rounded-xl bg-card shadow-sm" />
+              <div className="h-[420px] animate-pulse rounded-xl bg-card shadow-sm" />
             </div>
           )}
         </main>

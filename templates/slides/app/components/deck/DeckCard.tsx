@@ -118,7 +118,7 @@ function DeckCard({
               />
             </div>
           )}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gray-12 via-transparent to-transparent opacity-60" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[hsl(240,5%,8%)] via-transparent to-transparent opacity-60" />
         </div>
 
         {/* Info */}

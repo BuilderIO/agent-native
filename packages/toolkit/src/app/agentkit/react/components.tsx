@@ -8349,7 +8349,7 @@ export function AgentKitComposer({
     (item: { id: string }) =>
       void command
         .execute(async () => {
-          if (!prepareHostSubmit()) return;
+          if (!(await prepareHostSubmit())) return;
           await control.steerQueued(item.id, options);
         })
         .catch(() => undefined)

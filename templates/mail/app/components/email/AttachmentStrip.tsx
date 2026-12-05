@@ -75,7 +75,7 @@ export function AttachmentStrip({
               )}
             </div>
             <div className="min-w-0">
-              <div className="max-w-45 truncate font-medium text-foreground/90">
+              <div className="max-w-[180px] truncate font-medium text-foreground/90">
                 {att.originalName}
               </div>
               <div

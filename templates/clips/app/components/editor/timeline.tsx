@@ -116,14 +116,14 @@ export function Timeline({
           return (
             <div
               key={t.ms}
-              className="absolute top-0 h-full flex items-end text-0 text-muted-foreground font-mono select-none"
+              className="absolute top-0 h-full flex items-end text-[10px] text-muted-foreground font-mono select-none"
               style={{ left: x }}
             >
               <div
                 className="w-px bg-border"
                 style={{ height: RULER_HEIGHT - 10 }}
               />
-              <span className="ml-1 mb-0.5">{t.label}</span>
+              <span className="ml-1 mb-[2px]">{t.label}</span>
             </div>
           );
         })}
@@ -190,7 +190,7 @@ export function Timeline({
           }}
         >
           <div
-            className="absolute top-0 -left-0.75 w-2 h-2 rounded-full"
+            className="absolute top-0 -left-[3px] w-2 h-2 rounded-full"
             style={{ background: getBrandColor() }}
           />
         </div>
@@ -210,7 +210,7 @@ export function Timeline({
                   <button
                     type="button"
                     onClick={() => onClickChapter?.(c)}
-                    className="absolute top-0 h-full px-2 text-0 text-foreground/80 hover:bg-foreground/10 flex items-center border-l border-border"
+                    className="absolute top-0 h-full px-2 text-[10px] text-foreground/80 hover:bg-foreground/10 flex items-center border-l border-border"
                     style={{ left: x, maxWidth: 140 }}
                   >
                     <span className="truncate">{c.title}</span>

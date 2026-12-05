@@ -222,11 +222,13 @@ export function IntegrationsSidebar({
       {/* Generic profile if nothing connected */}
       {!anyConnected && (
         <div className="px-4 pt-4 pb-3">
-          <h3 className="text-sm font-semibold text-foreground mb-1 truncate">
+          <h3 className="text-[14px] font-semibold text-foreground mb-1 truncate">
             {displayName}
           </h3>
           {displayName !== email && (
-            <p className="text-xs text-muted-foreground truncate">{email}</p>
+            <p className="text-[12px] text-muted-foreground truncate">
+              {email}
+            </p>
           )}
           <p className="text-[11px] text-muted-foreground/50">
             {email.split("@")[1]}
@@ -416,8 +418,8 @@ function IntegrationRow({
         {def.logo}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-medium text-foreground/80">{def.name}</p>
-        <p className="text-0 text-muted-foreground/70 truncate">
+        <p className="text-[12px] font-medium text-foreground/80">{def.name}</p>
+        <p className="text-[10px] text-muted-foreground/70 truncate">
           {t(def.descriptionKey)}
         </p>
       </div>
@@ -464,7 +466,7 @@ function IntegrationRow({
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => disconnect.mutate()}
-                          className="text-xs text-destructive/80"
+                          className="text-[12px] text-destructive/80"
                         >
                           {t("mail.integrations.disconnect")}
                         </DropdownMenuItem>
@@ -475,13 +477,13 @@ function IntegrationRow({
                   <>
                     <DropdownMenuItem
                       onClick={() => onConfigure()}
-                      className="text-xs text-foreground/70"
+                      className="text-[12px] text-foreground/70"
                     >
                       {t("mail.integrations.updateKey")}
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       onClick={() => disconnect.mutate()}
-                      className="text-xs text-destructive/80"
+                      className="text-[12px] text-destructive/80"
                     >
                       {t("mail.integrations.disconnect")}
                     </DropdownMenuItem>
@@ -528,7 +530,9 @@ function IntegrationKeyEntry({
         <div className="h-6 w-6 rounded-md overflow-hidden shrink-0 bg-accent/30 p-0.5">
           {def.logo}
         </div>
-        <span className="text-2 font-medium text-foreground">{def.name}</span>
+        <span className="text-[13px] font-medium text-foreground">
+          {def.name}
+        </span>
       </div>
 
       <div className="flex gap-1.5 mb-2">
@@ -545,7 +549,7 @@ function IntegrationKeyEntry({
               : def.keyPlaceholder
           }
           autoFocus
-          className="flex-1 min-w-0 rounded-md border border-border bg-background px-2 py-1 text-xs outline-none focus:border-primary/50 placeholder:text-muted-foreground/40"
+          className="flex-1 min-w-0 rounded-md border border-border bg-background px-2 py-1 text-[12px] outline-none focus:border-primary/50 placeholder:text-muted-foreground/40"
         />
         <button
           onClick={() => {
@@ -624,7 +628,7 @@ function IntegrationNotice({
           <div className="h-5 w-5 rounded-md overflow-hidden shrink-0 bg-accent/30 p-0.5">
             {def.logo}
           </div>
-          <span className="text-xs font-medium text-foreground">
+          <span className="text-[12px] font-medium text-foreground">
             Reconnect {def.name}
           </span>
         </div>
@@ -642,7 +646,7 @@ function IntegrationNotice({
                 : def.keyPlaceholder
             }
             autoFocus
-            className="flex-1 min-w-0 rounded-md border border-border bg-background px-2 py-1 text-xs outline-none focus:border-primary/50 placeholder:text-muted-foreground/40"
+            className="flex-1 min-w-0 rounded-md border border-border bg-background px-2 py-1 text-[12px] outline-none focus:border-primary/50 placeholder:text-muted-foreground/40"
           />
           <button
             onClick={() => {
@@ -677,7 +681,9 @@ function IntegrationNotice({
 
   return (
     <div className="px-4 py-3">
-      <p className="text-2 font-medium text-foreground truncate">{email}</p>
+      <p className="text-[13px] font-medium text-foreground truncate">
+        {email}
+      </p>
       {authErr ? (
         <button
           onClick={() => setReconnecting(true)}
@@ -712,7 +718,7 @@ function ApolloSection({ email }: { email: string }) {
   if (!person) {
     return (
       <div className="px-4 pt-4 pb-3">
-        <h3 className="text-sm font-semibold text-foreground truncate">
+        <h3 className="text-[14px] font-semibold text-foreground truncate">
           {email}
         </h3>
         <p className="text-[11px] text-muted-foreground/50">
@@ -746,15 +752,15 @@ function ApolloSection({ email }: { email: string }) {
             referrerPolicy="no-referrer"
           />
         ) : person.photo_url ? (
-          <div className="h-9 w-9 rounded-full bg-primary/15 flex items-center justify-center text-xs font-semibold text-primary shrink-0 mt-0.5">
+          <div className="h-9 w-9 rounded-full bg-primary/15 flex items-center justify-center text-[12px] font-semibold text-primary shrink-0 mt-0.5">
             {name[0]?.toUpperCase()}
           </div>
         ) : null}
         <div className="min-w-0">
-          <h3 className="text-sm font-semibold text-foreground truncate">
+          <h3 className="text-[14px] font-semibold text-foreground truncate">
             {name}
           </h3>
-          <p className="text-xs text-muted-foreground truncate">{email}</p>
+          <p className="text-[12px] text-muted-foreground truncate">{email}</p>
           {person.title && (
             <p className="text-[11px] text-muted-foreground/60 mt-0.5">
               {person.title}
@@ -790,7 +796,7 @@ function ApolloSection({ email }: { email: string }) {
                   {person.organization.name?.[0]?.toUpperCase()}
                 </div>
               )}
-              <span className="text-2 font-medium text-foreground truncate">
+              <span className="text-[13px] font-medium text-foreground truncate">
                 {person.organization.name}
               </span>
             </div>
@@ -908,7 +914,7 @@ function ApolloSection({ email }: { email: string }) {
             <div className="space-y-2">
               {person.employment_history.slice(0, 4).map((job, i) => (
                 <div key={i}>
-                  <p className="text-xs text-foreground/80 truncate">
+                  <p className="text-[12px] text-foreground/80 truncate">
                     {job.title}
                   </p>
                   <p className="text-[11px] text-muted-foreground/50 truncate">
@@ -956,7 +962,7 @@ function HubSpotSection({ email }: { email: string }) {
         />
 
         {name && (
-          <p className="text-xs text-foreground/80 font-medium">{name}</p>
+          <p className="text-[12px] text-foreground/80 font-medium">{name}</p>
         )}
         {contact.title && (
           <p className="text-[11px] text-muted-foreground/60">
@@ -969,7 +975,7 @@ function HubSpotSection({ email }: { email: string }) {
           </p>
         )}
         {contact.lifecycleStage && (
-          <span className="inline-block mt-1.5 px-1.5 py-0.5 rounded text-0 font-medium bg-orange-500/10 text-orange-400/80">
+          <span className="inline-block mt-1.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-orange-500/10 text-orange-400/80">
             {contact.lifecycleStage}
           </span>
         )}
@@ -977,15 +983,15 @@ function HubSpotSection({ email }: { email: string }) {
         {/* Deals */}
         {contact.deals?.length > 0 && (
           <div className="mt-3">
-            <p className="text-0 font-medium text-muted-foreground/40 uppercase tracking-wider mb-1">
+            <p className="text-[10px] font-medium text-muted-foreground/40 uppercase tracking-wider mb-1">
               {t("mail.integrations.deals")}
             </p>
             {contact.deals.map((deal: any) => (
               <div key={deal.id} className="mb-1.5">
-                <p className="text-xs text-foreground/70 truncate">
+                <p className="text-[12px] text-foreground/70 truncate">
                   {deal.name}
                 </p>
-                <div className="flex gap-2 text-0 text-muted-foreground/50">
+                <div className="flex gap-2 text-[10px] text-muted-foreground/50">
                   {deal.amount && (
                     <span>${Number(deal.amount).toLocaleString()}</span>
                   )}
@@ -999,15 +1005,15 @@ function HubSpotSection({ email }: { email: string }) {
         {/* Tickets */}
         {contact.tickets?.length > 0 && (
           <div className="mt-3">
-            <p className="text-0 font-medium text-muted-foreground/40 uppercase tracking-wider mb-1">
+            <p className="text-[10px] font-medium text-muted-foreground/40 uppercase tracking-wider mb-1">
               {t("mail.integrations.tickets")}
             </p>
             {contact.tickets.map((ticket: any) => (
               <div key={ticket.id} className="mb-1.5">
-                <p className="text-xs text-foreground/70 truncate">
+                <p className="text-[12px] text-foreground/70 truncate">
                   {ticket.subject}
                 </p>
-                <div className="flex gap-2 text-0 text-muted-foreground/50">
+                <div className="flex gap-2 text-[10px] text-muted-foreground/50">
                   {ticket.priority && <span>{ticket.priority}</span>}
                   {ticket.stage && <span>{ticket.stage}</span>}
                 </div>
@@ -1058,10 +1064,10 @@ function GongSection({ email }: { email: string }) {
             const mins = call.duration ? Math.round(call.duration / 60) : null;
             return (
               <div key={call.id}>
-                <p className="text-xs text-foreground/70 truncate">
+                <p className="text-[12px] text-foreground/70 truncate">
                   {call.title || "Untitled call"}
                 </p>
-                <div className="flex gap-2 text-0 text-muted-foreground/50">
+                <div className="flex gap-2 text-[10px] text-muted-foreground/50">
                   {date && <span>{date}</span>}
                   {mins && <span>{mins}m</span>}
                   {call.direction && <span>{call.direction}</span>}
@@ -1100,7 +1106,7 @@ function PylonSection({ email }: { email: string }) {
 
         {data.account && (
           <div className="mb-2">
-            <p className="text-xs text-foreground/80 font-medium">
+            <p className="text-[12px] text-foreground/80 font-medium">
               {data.account.name}
             </p>
             {data.account.domain && (
@@ -1109,7 +1115,7 @@ function PylonSection({ email }: { email: string }) {
               </p>
             )}
             {data.account.type && (
-              <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-brand-8/10 text-sky-400/80">
+              <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-sky-500/10 text-sky-400/80">
                 {data.account.type}
               </span>
             )}
@@ -1118,7 +1124,7 @@ function PylonSection({ email }: { email: string }) {
 
         {data.issues?.length > 0 && (
           <div className="mt-2">
-            <p className="text-0 font-medium text-muted-foreground/40 uppercase tracking-wider mb-1">
+            <p className="text-[10px] font-medium text-muted-foreground/40 uppercase tracking-wider mb-1">
               Issues
             </p>
             {data.issues.map((issue: any) => {
@@ -1131,10 +1137,10 @@ function PylonSection({ email }: { email: string }) {
               };
               return (
                 <div key={issue.id} className="mb-1.5">
-                  <p className="text-xs text-foreground/70 truncate">
+                  <p className="text-[12px] text-foreground/70 truncate">
                     {issue.title}
                   </p>
-                  <div className="flex gap-2 text-0 text-muted-foreground/50">
+                  <div className="flex gap-2 text-[10px] text-muted-foreground/50">
                     {issue.state && (
                       <span
                         className={

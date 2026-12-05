@@ -286,7 +286,7 @@ export function PanelDrilldownDialog({
         }
       }}
     >
-      <DialogContent className="flex h-[85vh] w-[95vw] max-w-300 flex-col gap-3">
+      <DialogContent className="flex h-[85vh] w-[95vw] max-w-[1200px] flex-col gap-3">
         <DialogHeader className="shrink-0 pr-8 text-left">
           <DialogTitle className="truncate">{title}</DialogTitle>
         </DialogHeader>
@@ -393,7 +393,7 @@ export function PanelDrilldownDialog({
                     {columns.map((column) => (
                       <TableCell
                         key={column}
-                        className="max-w-80 truncate whitespace-nowrap text-xs"
+                        className="max-w-[320px] truncate whitespace-nowrap text-xs"
                         title={cellText(row[column])}
                       >
                         {cellText(row[column])}

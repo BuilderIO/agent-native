@@ -129,20 +129,20 @@ function QueueList({
             <div className="mb-1 flex items-center justify-between gap-2">
               <span
                 data-an-mask
-                className="truncate text-2 font-semibold text-foreground"
+                className="truncate text-[13px] font-semibold text-foreground"
               >
                 {draft.subject || t("mail.draftQueue.noSubject")}
               </span>
               <span
                 className={cn(
-                  "shrink-0 rounded-full border px-1.5 py-0.5 text-0 font-medium",
+                  "shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] font-medium",
                   statusClassName(draft.status),
                 )}
               >
                 {statusLabel(draft.status, t)}
               </span>
             </div>
-            <p className="truncate text-xs text-muted-foreground">
+            <p className="truncate text-[12px] text-muted-foreground">
               <span data-an-mask>
                 {t("mail.draftQueue.toRecipient", { recipient: draft.to })}
               </span>
@@ -495,7 +495,7 @@ export function DraftQueuePage() {
           <h1 className="text-[15px] font-semibold text-foreground">
             {t("mail.draftQueue.title")}
           </h1>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-[12px] text-muted-foreground">
             {scope === "review"
               ? t("mail.draftQueue.awaitingApprovalCount", {
                   count: queue.count,
@@ -511,7 +511,7 @@ export function DraftQueuePage() {
           <div className="flex rounded-md border border-border/40 p-0.5">
             <button
               className={cn(
-                "rounded px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded px-2.5 py-1 text-[12px] font-medium transition-colors",
                 scope === "review"
                   ? "bg-accent text-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -522,7 +522,7 @@ export function DraftQueuePage() {
             </button>
             <button
               className={cn(
-                "rounded px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded px-2.5 py-1 text-[12px] font-medium transition-colors",
                 scope === "requested"
                   ? "bg-accent text-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -553,7 +553,7 @@ export function DraftQueuePage() {
         </div>
       ) : (
         <div className="flex min-h-0 flex-1 flex-col sm:flex-row">
-          <aside className="h-[34dvh] shrink-0 border-b border-border/30 sm:h-auto sm:w-85 sm:border-b-0 sm:border-e">
+          <aside className="h-[34dvh] shrink-0 border-b border-border/30 sm:h-auto sm:w-[340px] sm:border-b-0 sm:border-e">
             <QueueList
               drafts={queue.drafts}
               selectedId={selectedId}

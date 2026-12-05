@@ -765,7 +765,7 @@ function BoardCardView({
       <div className="flex items-center gap-2">
         <span
           aria-hidden
-          className="grid size-4 shrink-0 place-items-center rounded-full bg-muted text-0 font-medium text-content-secondary ring-1 ring-inset ring-hairline"
+          className="grid size-4 shrink-0 place-items-center rounded-full bg-muted text-[10px] font-medium text-content-secondary ring-1 ring-inset ring-hairline"
         >
           {initials(card.title).slice(0, 1)}
         </span>
@@ -819,7 +819,7 @@ function BoardCardView({
             <>
               <span
                 aria-hidden
-                className="grid size-5 shrink-0 place-items-center rounded-full bg-muted text-0 font-medium text-content-secondary ring-1 ring-inset ring-hairline"
+                className="grid size-5 shrink-0 place-items-center rounded-full bg-muted text-[10px] font-medium text-content-secondary ring-1 ring-inset ring-hairline"
               >
                 {initials(card.owner)}
               </span>

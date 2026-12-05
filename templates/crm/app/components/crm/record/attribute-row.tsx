@@ -78,7 +78,7 @@ export function AttributeRowShell({
       })}
       title={title}
     >
-      <div className="flex min-w-0 items-center gap-1.75">
+      <div className="flex min-w-0 items-center gap-[7px]">
         <AttributeTypeIcon type={type} />
         <span className="min-w-0 break-words text-sm text-content-secondary">
           {label}

@@ -5,7 +5,7 @@ interface DayHeaderProps {
 export function DayHeader({ label }: DayHeaderProps) {
   return (
     <div className="sticky top-0 z-10 -mx-1 bg-background/85 px-1">
-      <div className="text-0 font-semibold uppercase tracking-[0.08em] text-muted-foreground py-1.5">
+      <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground py-1.5">
         {label}
       </div>
     </div>

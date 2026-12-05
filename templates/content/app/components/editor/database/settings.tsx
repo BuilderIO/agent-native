@@ -265,7 +265,7 @@ export function DatabaseSettingsPanelSheet({
 
   return (
     <aside
-      className="fixed bottom-0 right-0 top-12 z-40 flex w-80 max-w-[calc(100vw-1rem)] flex-col border-l border-border bg-background shadow-[-12px_0_32px_rgba(15,23,42,0.06)]"
+      className="fixed bottom-0 right-0 top-12 z-40 flex w-[320px] max-w-[calc(100vw-1rem)] flex-col border-l border-border bg-background shadow-[-12px_0_32px_rgba(15,23,42,0.06)]"
       onClick={(event) => event.stopPropagation()}
       onPointerDown={(event) => event.stopPropagation()}
     >
@@ -1730,7 +1730,7 @@ function SourceRelationshipChoice({
             {dbText("addDetailsToExistingItems")}
           </span>
           {detailsRecommended ? (
-            <span className="w-fit rounded-full bg-foreground px-2 py-0.5 text-0 font-medium text-background">
+            <span className="w-fit rounded-full bg-foreground px-2 py-0.5 text-[10px] font-medium text-background">
               {dbText("recommended")}
             </span>
           ) : null}
@@ -2138,7 +2138,7 @@ function BuilderSpaceModelsView({
                 <IconLayoutGrid className="size-4 shrink-0 text-muted-foreground" />
                 <span className="min-w-0 truncate">{attachedModelName}</span>
               </span>
-              <span className="shrink-0 rounded border border-border px-1.5 py-0.5 text-0 uppercase tracking-wide text-muted-foreground">
+              <span className="shrink-0 rounded border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
                 attached
               </span>
             </div>
@@ -2238,7 +2238,7 @@ function BuilderSpaceModelsView({
           {model.displayName}
         </span>
         {isAttached ? (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border px-1.5 py-0.5 text-0 font-medium text-foreground">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border px-1.5 py-0.5 text-[10px] font-medium text-foreground">
             <IconCheck className="size-3" />
             Attached
           </span>
@@ -2313,7 +2313,7 @@ function SourceChangeSetReviewCard({
         >
           {changeSet.summary}
         </span>
-        <span className="shrink-0 rounded border border-border px-1.5 py-0.5 text-0 uppercase tracking-wide text-muted-foreground">
+        <span className="shrink-0 rounded border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
           {changeSet.state.replace(/_/g, " ")}
         </span>
       </div>
@@ -2442,8 +2442,8 @@ function sourceRiskClass(risk: ContentDatabaseSourceChangeSet["riskLevel"]) {
     risk === "high"
       ? "border-destructive/40 bg-destructive/10 text-destructive"
       : risk === "medium"
-        ? "border-warning-border bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
-        : "border-emerald-300 bg-gray-2 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300",
+        ? "border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
+        : "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300",
   );
 }
 

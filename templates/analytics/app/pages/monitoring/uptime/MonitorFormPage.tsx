@@ -834,7 +834,7 @@ export function MonitorFormPage({
                               </Label>
                               <Textarea
                                 id="monitor-emails"
-                                className="min-h-16"
+                                className="min-h-[64px]"
                                 placeholder={t.fieldEmailRecipientsPlaceholder}
                                 {...register("emailRecipients")}
                               />

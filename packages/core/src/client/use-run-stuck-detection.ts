@@ -474,7 +474,7 @@ export function useRunStuckDetection({
 
     const onVisibilityChange = () => {
       if (document.hidden) {
-        void engine.stop();
+        engine.stop();
       } else {
         engine.start();
         engine.pollNow();
@@ -485,7 +485,7 @@ export function useRunStuckDetection({
     return () => {
       cancelled = true;
       snapshotVersion += 1;
-      void engine.stop();
+      engine.stop();
       if (snapshotTransitionTimer) clearTimeout(snapshotTransitionTimer);
       window.removeEventListener(
         ACTIVE_RUN_STATE_EVENT,

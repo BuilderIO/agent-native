@@ -232,7 +232,7 @@ export function StitchManager({
           </DialogTitle>
         </DialogHeader>
 
-        <div className="grid min-h-80 flex-1 grid-cols-2 gap-3">
+        <div className="grid min-h-[320px] flex-1 grid-cols-2 gap-3">
           <div className="flex min-h-0 min-w-0 flex-col rounded-md border">
             <div className="px-3 py-2 text-xs font-medium border-b">
               {t("navigation.library")}
@@ -296,7 +296,7 @@ export function StitchManager({
                     )}
                   >
                     <IconGripVertical className="w-3.5 h-3.5 text-muted-foreground cursor-grab" />
-                    <span className="w-5 text-0 text-muted-foreground">
+                    <span className="w-5 text-[10px] text-muted-foreground">
                       {i + 1}
                     </span>
                     <div className="flex-1 truncate">{r.title}</div>

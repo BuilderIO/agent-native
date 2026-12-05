@@ -72,7 +72,7 @@ export function TranscriptSegmentRow({
       <span className="min-w-0 flex-1 whitespace-pre-wrap">{children}</span>
       <span
         className={cn(
-          "pointer-events-none w-12 shrink-0 text-right font-mono text-0 tabular-nums text-muted-foreground/80 transition-opacity",
+          "pointer-events-none w-12 shrink-0 text-right font-mono text-[10px] tabular-nums text-muted-foreground/80 transition-opacity",
           gutter === "panel"
             ? "opacity-100"
             : "opacity-0 group-hover/segment:opacity-100 group-focus-visible/segment:opacity-100 [@media(hover:none)]:opacity-100",

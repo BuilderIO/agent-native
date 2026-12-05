@@ -151,7 +151,7 @@ describe("useUploadVideoPicker", () => {
     expect(container.querySelector('[role="dialog"]')).toBeNull();
     const [message, options] = mocks.toast.mock.calls[0];
     expect(message).toBe("preRecord.import");
-    void act(() => options.action.onClick());
+    act(() => options.action.onClick());
     expect(click).toHaveBeenCalledOnce();
     await selectFile(input);
 

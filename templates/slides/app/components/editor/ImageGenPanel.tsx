@@ -238,7 +238,7 @@ export default function ImageGenPanel({
                   className={`relative w-10 h-10 rounded overflow-hidden border transition-all ${
                     disabled
                       ? "border-border opacity-25 grayscale"
-                      : "border-brand-8/40"
+                      : "border-[#609FF8]/40"
                   }`}
                 >
                   <img
@@ -258,7 +258,7 @@ export default function ImageGenPanel({
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="Describe image (optional)..."
-          className="w-full h-16 bg-muted border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:border-brand-8/50 resize-none"
+          className="w-full h-16 bg-muted border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:border-[#609FF8]/50 resize-none"
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
               e.preventDefault();
@@ -270,7 +270,7 @@ export default function ImageGenPanel({
         {/* Generate button */}
         <button
           onClick={handleGenerate}
-          className="w-full px-4 py-2 rounded-lg bg-brand-8 hover:bg-[#7AB2FA] text-black text-sm font-medium transition-colors flex items-center justify-center gap-2"
+          className="w-full px-4 py-2 rounded-lg bg-[#609FF8] hover:bg-[#7AB2FA] text-black text-sm font-medium transition-colors flex items-center justify-center gap-2"
         >
           Generate
         </button>

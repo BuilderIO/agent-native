@@ -4472,7 +4472,7 @@ function createAuthGuardFn(
     const url = `${normalizeRoute(requestUrl.pathname)}${requestUrl.search}`;
     const requestPath = url;
     const previewCallbackRelay =
-      netlifyPreviewGoogleOAuthCallbackRelayResponse(event);
+      await netlifyPreviewGoogleOAuthCallbackRelayResponse(event);
     if (previewCallbackRelay) return previewCallbackRelay;
     const desktopHandoff = desktopOAuthHandoffResponse(event);
     if (desktopHandoff) return desktopHandoff;
@@ -6269,7 +6269,7 @@ async function mountBetterAuthRoutes(
           return { error: "Method not allowed" };
         }
         const previewCallbackRelay =
-          netlifyPreviewGoogleOAuthCallbackRelayResponse(event);
+          await netlifyPreviewGoogleOAuthCallbackRelayResponse(event);
         if (previewCallbackRelay) return previewCallbackRelay;
         const desktopHandoff = desktopOAuthHandoffResponse(event);
         if (desktopHandoff) return desktopHandoff;

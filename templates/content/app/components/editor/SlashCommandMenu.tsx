@@ -1396,7 +1396,7 @@ export function SlashCommandMenu({
         }
         parentPersisted = true;
         toast.success(t("editor.databaseCreated"), { id: toastId });
-        void navigate(`/page/${pageId}`, { flushSync: true });
+        navigate(`/page/${pageId}`, { flushSync: true });
       } catch (error) {
         const pageIdToCleanup = createdPageId;
         const cleanupErrors =
@@ -2074,14 +2074,14 @@ export function SlashCommandMenu({
           <PopoverContent
             align="start"
             side="bottom"
-            className="relative w-[calc(100vw-2rem)] p-3 sm:w-105"
+            className="relative w-[calc(100vw-2rem)] p-3 sm:w-[420px]"
           >
             <p className="px-1 pb-2 text-sm font-semibold text-foreground">
               {t("editor.generateWithAi")}
             </p>
             <React.Suspense
               fallback={
-                <div className="flex h-18 items-center rounded-md border border-input px-3 text-sm text-muted-foreground" />
+                <div className="flex h-[72px] items-center rounded-md border border-input px-3 text-sm text-muted-foreground" />
               }
             >
               <PromptComposer

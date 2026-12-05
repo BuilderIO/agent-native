@@ -2433,7 +2433,7 @@ class CollabDocConnection {
   private async pollOnce(generation: number): Promise<void> {
     if (!this.isPollCurrent(generation)) return;
 
-    void this.flushPendingUpdates();
+    this.flushPendingUpdates();
 
     const pollAbort = new AbortController();
     const pollTimeout = setTimeout(
@@ -2631,7 +2631,7 @@ class CollabDocConnection {
     const visible = document.visibilityState === "visible";
     this.publishVisibility(visible);
     if (visible) {
-      void this.flushPendingUpdates();
+      this.flushPendingUpdates();
       this.pollNow();
     } else if (this.effectivePauseWhenHidden && this.pollTimer) {
       clearTimeout(this.pollTimer);

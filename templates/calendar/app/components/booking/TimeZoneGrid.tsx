@@ -237,7 +237,7 @@ export function TimeZoneGrid({
                         {formatInTimeZone(slot.start, row.timezone)}
                       </span>
                       {crossesDate && (
-                        <span className="block text-0 font-normal leading-tight opacity-70">
+                        <span className="block text-[10px] font-normal leading-tight opacity-70">
                           {formatShortDate(slot.start, row.timezone)}
                         </span>
                       )}

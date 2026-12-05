@@ -249,7 +249,7 @@ export function RedactionOverlay({
                 "absolute",
                 redaction.style === "solid"
                   ? // guard:allow-raw-color — the preview shows what the burn writes into the file, not themed UI.
-                    "bg-gray-12"
+                    "bg-[#0b0f19]"
                   : undefined,
                 "pointer-events-auto",
                 "cursor-move",
@@ -323,7 +323,7 @@ export function RedactionOverlay({
             className={cn(
               "absolute outline outline-2 outline-amber-400",
               // guard:allow-raw-color — as above: the burn's own colour.
-              newStyle === "solid" ? "bg-gray-12" : undefined,
+              newStyle === "solid" ? "bg-[#0b0f19]" : undefined,
             )}
             style={{
               ...framePercent(preview.rect),

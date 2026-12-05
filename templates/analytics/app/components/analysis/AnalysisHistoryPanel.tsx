@@ -84,7 +84,7 @@ export function AnalysisHistoryPanel({
   return (
     <>
       <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetContent side="right" className="w-[85vw] max-w-105 p-0">
+        <SheetContent side="right" className="w-[85vw] max-w-[420px] p-0">
           <SheetHeader className="px-4 pb-0 pt-4">
             <SheetTitle className="flex items-center gap-2 text-sm font-medium">
               <IconHistory size={16} />
@@ -126,7 +126,7 @@ export function AnalysisHistoryPanel({
                         <p className="truncate text-xs font-medium">
                           {revision.name || t("common.untitledAnalysis")}
                         </p>
-                        <p className="mt-0.5 text-0 text-muted-foreground">
+                        <p className="mt-0.5 text-[10px] text-muted-foreground">
                           {formatRelativeTime(revision.createdAt)}
                           {revision.createdBy
                             ? ` by ${revision.createdBy}`

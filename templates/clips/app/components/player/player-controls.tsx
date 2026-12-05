@@ -244,7 +244,7 @@ export function PlayerControls(props: PlayerControlsProps) {
           </Popover>
         </div>
 
-        <span className="shrink-0 whitespace-nowrap px-1 font-mono text-0 leading-none tabular-nums text-white/85 sm:text-[11px]">
+        <span className="shrink-0 whitespace-nowrap px-1 font-mono text-[10px] leading-none tabular-nums text-white/85 sm:text-[11px]">
           {msToClock(currentMs)}
           <span className="text-white/50">/{msToClock(durationMs)}</span>
         </span>
@@ -284,7 +284,7 @@ export function PlayerControls(props: PlayerControlsProps) {
             data-player-ui
             align="end"
             side={docked ? "bottom" : "top"}
-            className="min-w-22.5"
+            className="min-w-[90px]"
             container={menuPortalContainer}
           >
             <DropdownMenuLabel>Speed</DropdownMenuLabel>

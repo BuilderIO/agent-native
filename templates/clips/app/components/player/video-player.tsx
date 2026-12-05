@@ -2230,7 +2230,7 @@ function CenterPlaybackOverlay({
                 <DropdownMenuContent
                   align="center"
                   side="top"
-                  className="min-w-24"
+                  className="min-w-[96px]"
                   container={menuPortalContainer}
                 >
                   <DropdownMenuLabel>Speed</DropdownMenuLabel>

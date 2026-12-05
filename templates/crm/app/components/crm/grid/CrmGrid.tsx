@@ -644,7 +644,7 @@ export function CrmGrid(props: CrmGridProps) {
                   <div
                     onMouseDown={header.getResizeHandler()}
                     onTouchStart={header.getResizeHandler()}
-                    className="absolute -right-0.75 top-0 z-10 flex h-full w-1.5 cursor-col-resize touch-none select-none justify-center"
+                    className="absolute -right-[3px] top-0 z-10 flex h-full w-1.5 cursor-col-resize touch-none select-none justify-center"
                   >
                     {/* The 100ms delay before the handle appears is deliberate:
                         without it, dragging a pointer across the header row
@@ -965,7 +965,7 @@ function GridMessage({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="grid min-h-80 place-items-center p-6">
+    <div className="grid min-h-[320px] place-items-center p-6">
       <div className="max-w-sm text-center">
         <div className="mx-auto grid size-10 place-items-center rounded-full bg-muted text-muted-foreground">
           {icon}

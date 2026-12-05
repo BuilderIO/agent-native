@@ -58,7 +58,7 @@ beforeAll(async () => {
   ({ lockDatabaseMemberships } =
     await import("../../actions/_database-membership-lock.js"));
   await (await import("../plugins/db.js")).default(undefined as never);
-  (await import("../plugins/suggested-edits.js")).default();
+  await (await import("../plugins/suggested-edits.js")).default();
   const { registerFeatureFlags } =
     await import("@agent-native/core/feature-flags");
   const { CONTENT_FEATURE_FLAGS } =

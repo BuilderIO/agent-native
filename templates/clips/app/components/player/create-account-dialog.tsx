@@ -70,7 +70,11 @@ function responseError(data: unknown): string | null {
 
 function GoogleMark() {
   return (
-    <svg aria-hidden="true" className="size-4.5 shrink-0" viewBox="0 0 24 24">
+    <svg
+      aria-hidden="true"
+      className="size-[18px] shrink-0"
+      viewBox="0 0 24 24"
+    >
       <path
         fill={
           "#4285F4" /* guard:allow-raw-color — Google's official brand mark colors. */

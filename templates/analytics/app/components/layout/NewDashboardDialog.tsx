@@ -91,7 +91,7 @@ export function NewDashboardDialog({
         </button>
       </PopoverTrigger>
       <PopoverContent
-        className="relative w-[calc(100vw-2rem)] p-3 sm:w-105"
+        className="relative w-[calc(100vw-2rem)] p-3 sm:w-[420px]"
         side="right"
         align="start"
       >

@@ -545,7 +545,7 @@ export const InlineReplyComposer = forwardRef<
       {draft.mode === "forward" ? (
         <>
           <div className="flex items-center justify-between px-4 pt-3 pb-1">
-            <span className="text-2 font-semibold text-green-400">
+            <span className="text-[13px] font-semibold text-green-400">
               {t("mail.compose.forward")}
             </span>
             <Tooltip>
@@ -569,12 +569,12 @@ export const InlineReplyComposer = forwardRef<
         <>
           <div className="flex items-center justify-between px-4 pt-3 pb-1">
             <div className="flex items-center gap-1.5 min-w-0">
-              <span className="text-2 font-semibold text-green-400">
+              <span className="text-[13px] font-semibold text-green-400">
                 {t("mail.compose.reply")}
               </span>
               <span
                 data-an-mask
-                className="text-2 text-muted-foreground/70 truncate"
+                className="text-[13px] text-muted-foreground/70 truncate"
               >
                 {t("mail.compose.replyTo", { recipient: recipientDisplay })}
               </span>
@@ -600,7 +600,7 @@ export const InlineReplyComposer = forwardRef<
 
       {/* Body */}
       <div
-        className="px-4 pb-2 min-h-20 cursor-text"
+        className="px-4 pb-2 min-h-[80px] cursor-text"
         onClick={(e) => {
           if (e.target === e.currentTarget) {
             editorRef.current?.getEditor()?.commands.focus("end");
@@ -658,7 +658,7 @@ export const InlineReplyComposer = forwardRef<
             {showQuoted && (
               <pre
                 data-an-block
-                className="mt-2 whitespace-pre-wrap text-2 text-muted-foreground/60 font-sans leading-relaxed"
+                className="mt-2 whitespace-pre-wrap text-[13px] text-muted-foreground/60 font-sans leading-relaxed"
               >
                 {quotedContent.trim()}
               </pre>
@@ -780,11 +780,11 @@ export const InlineReplyComposer = forwardRef<
                       }
                     }}
                     placeholder={t("mail.compose.agentPromptPlaceholder")}
-                    className="min-h-15 w-full resize-none rounded-md border bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus:ring-1 focus:ring-ring"
+                    className="min-h-[60px] w-full resize-none rounded-md border bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus:ring-1 focus:ring-ring"
                     autoFocus
                   />
                   <div className="flex items-center justify-between">
-                    <span className="text-0 text-muted-foreground">
+                    <span className="text-[10px] text-muted-foreground">
                       <kbd className="kbd-hint">↵</kbd>{" "}
                       {t("mail.compose.toSubmit")}
                     </span>

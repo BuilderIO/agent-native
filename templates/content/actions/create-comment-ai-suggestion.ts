@@ -271,7 +271,7 @@ export default defineAction({
           documentId: request.documentId,
           threadId: request.threadId,
           parentId: request.rootCommentId,
-          content: `[${payload.summary.replace(/[[\]]/g, "")}](/page/${encodeURIComponent(request.documentId)}?suggestion=${encodeURIComponent(suggestion.id)})`,
+          content: `[${payload.summary.replace(/[\[\]]/g, "")}](/page/${encodeURIComponent(request.documentId)}?suggestion=${encodeURIComponent(suggestion.id)})`,
           clientOperationId: receiptId,
         },
         ctx,

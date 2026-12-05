@@ -57,7 +57,7 @@ function SwitchRow({
     <div className="flex items-center justify-between gap-3 px-3 py-1.5">
       <label
         htmlFor={id}
-        className="min-w-0 flex-1 cursor-pointer truncate text-xs text-foreground/85"
+        className="min-w-0 flex-1 cursor-pointer truncate text-[12px] text-foreground/85"
       >
         {label}
       </label>
@@ -136,7 +136,7 @@ function YourWidgets({
       <button
         type="button"
         onClick={onBuild}
-        className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+        className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground"
       >
         <IconPlus className="h-3.5 w-3.5 shrink-0" />
         <span>{t("mail.contactPanel.buildYourOwn")}</span>
@@ -164,7 +164,7 @@ function BuildYourOwn({
         >
           <IconChevronLeft className="h-3.5 w-3.5 rtl:-scale-x-100" />
         </button>
-        <p className="text-xs font-medium text-foreground">
+        <p className="text-[12px] font-medium text-foreground">
           {t("mail.contactPanel.buildYourOwnTitle")}
         </p>
       </div>
@@ -185,7 +185,7 @@ function BuildYourOwn({
                 }),
               )
             }
-            className="block w-full px-3 py-1.5 text-start text-xs text-foreground/85 hover:bg-accent"
+            className="block w-full px-3 py-1.5 text-start text-[12px] text-foreground/85 hover:bg-accent"
           >
             {t(ideaKey)}
           </button>
@@ -199,7 +199,7 @@ function BuildYourOwn({
               }),
             )
           }
-          className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+          className="flex w-full items-center gap-2 px-3 py-1.5 text-start text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground"
         >
           <IconPlus className="h-3.5 w-3.5 shrink-0" />
           <span>{t("extensions.buildNewWidget")}</span>

@@ -1543,7 +1543,7 @@ export const acceptInvitationHandler = defineEventHandler(
         args: [invitationId],
       });
       if (Number(updated.rowsAffected ?? 0) === 1) {
-        void trackInviteAccepted({
+        trackInviteAccepted({
           email,
           orgId: invOrgId,
           role: inv.role == null ? null : String(inv.role),
@@ -1651,7 +1651,7 @@ export const acceptInvitationHandler = defineEventHandler(
       args: [invitationId],
     });
     if (Number(updated.rowsAffected ?? 0) === 1) {
-      void trackInviteAccepted({
+      trackInviteAccepted({
         email,
         orgId: invOrgId,
         role: inv.role == null ? null : String(inv.role),

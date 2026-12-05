@@ -135,7 +135,7 @@ describe("SearchBar command-menu handoff", () => {
       key: "/",
     });
 
-    void act(() => window.dispatchEvent(event));
+    act(() => window.dispatchEvent(event));
 
     expect(document.activeElement).toBe(input);
     expect(event.defaultPrevented).toBe(true);
@@ -153,7 +153,7 @@ describe("SearchBar command-menu handoff", () => {
       shiftKey: true,
     });
 
-    void act(() => window.dispatchEvent(event));
+    act(() => window.dispatchEvent(event));
 
     expect(document.activeElement).toBe(input);
     expect(event.defaultPrevented).toBe(true);
@@ -171,7 +171,7 @@ describe("SearchBar command-menu handoff", () => {
       key: "/",
     });
 
-    void act(() => otherInput.dispatchEvent(event));
+    act(() => otherInput.dispatchEvent(event));
 
     expect(document.activeElement).toBe(otherInput);
     expect(event.defaultPrevented).toBe(false);
@@ -215,9 +215,9 @@ describe("SearchBar command-menu handoff", () => {
     };
 
     enterQuery("c");
-    void act(() => vi.advanceTimersByTime(100));
+    act(() => vi.advanceTimersByTime(100));
     enterQuery("cl");
-    void act(() => vi.advanceTimersByTime(100));
+    act(() => vi.advanceTimersByTime(100));
     enterQuery("clip");
 
     expect(input?.value).toBe("clip");
@@ -225,10 +225,10 @@ describe("SearchBar command-menu handoff", () => {
     expect(mocks.useRecordingSearch).not.toHaveBeenCalledWith("cl");
     expect(mocks.useRecordingSearch).not.toHaveBeenCalledWith("clip");
 
-    void act(() => vi.advanceTimersByTime(199));
+    act(() => vi.advanceTimersByTime(199));
     expect(mocks.useRecordingSearch).not.toHaveBeenCalledWith("clip");
 
-    void act(() => vi.advanceTimersByTime(1));
+    act(() => vi.advanceTimersByTime(1));
     expect(mocks.useRecordingSearch).toHaveBeenLastCalledWith("clip");
   });
 
@@ -270,7 +270,7 @@ describe("SearchBar command-menu handoff", () => {
       inputValueSetter.call(input, "matching");
       input.dispatchEvent(new Event("input", { bubbles: true }));
     });
-    void act(() => vi.advanceTimersByTime(200));
+    act(() => vi.advanceTimersByTime(200));
 
     expect(container.textContent).toContain("Transcript");
     expect(container.textContent).toContain("Match at 0:02 in video");

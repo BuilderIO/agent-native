@@ -30,9 +30,9 @@ beforeAll(async () => {
   vi.stubEnv("AGENT_NATIVE_SYNC_EVENTS_ENABLE_IN_TESTS", "1");
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as never);
-  (await import("../server/plugins/suggested-edits.js")).default(
-    undefined as never,
-  );
+  await (
+    await import("../server/plugins/suggested-edits.js")
+  ).default(undefined as never);
   createDocument = (await import("./create-document.js")).default;
   getDocument = (await import("./get-document.js")).default;
   updateDocument = (await import("./update-document.js")).default;

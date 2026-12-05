@@ -340,7 +340,7 @@ it("keeps the editor's own draft out of the slot between holding the typing and 
     // The editor's draft stays for the session.
     wait: async () => {},
   });
-  editorDraft;
+  await editorDraft;
 
   expect(filed).toBe(true);
   expect(resolve).toHaveBeenCalledTimes(1);

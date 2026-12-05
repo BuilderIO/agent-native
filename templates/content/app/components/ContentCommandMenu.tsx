@@ -349,7 +349,7 @@ function ScopeChip({
 function KeyHint({ keys, label }: { keys: string; label: string }) {
   return (
     <span className="inline-flex items-center gap-1">
-      <kbd className="rounded border border-border bg-muted px-1 font-sans text-0 leading-4 text-muted-foreground">
+      <kbd className="rounded border border-border bg-muted px-1 font-sans text-[10px] leading-4 text-muted-foreground">
         {keys}
       </kbd>
       {label}

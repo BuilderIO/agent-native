@@ -143,14 +143,14 @@ export function MonitorDetail({
                 variant={
                   monitor.severity === "critical" ? "destructive" : "outline"
                 }
-                className="shrink-0 text-0"
+                className="shrink-0 text-[10px]"
               >
                 {monitor.severity === "critical"
                   ? t.severityCritical
                   : t.severityWarning}
               </Badge>
               {!monitor.enabled ? (
-                <Badge variant="secondary" className="shrink-0 text-0">
+                <Badge variant="secondary" className="shrink-0 text-[10px]">
                   {t.pausedBadge}
                 </Badge>
               ) : null}
@@ -266,14 +266,14 @@ export function MonitorDetail({
           <ResponseTimeChart
             series={stats?.responseSeries ?? []}
             showMinMax
-            heightClassName="h-55"
+            heightClassName="h-[220px]"
             emptyText={t.noChecks}
           />
 
           <div className="mt-5">
             <div className="mb-1.5 flex items-center justify-between">
               <span className="text-xs font-medium">{t.uptimeTimeline90d}</span>
-              <span className="text-0 text-muted-foreground">
+              <span className="text-[10px] text-muted-foreground">
                 {t.uptimeTimelineDaily}
               </span>
             </div>
@@ -283,7 +283,7 @@ export function MonitorDetail({
               ariaLabel={fmt(t.uptimeTimelineAria, { name: monitor.name })}
             />
             {stats && stats.timeline.length > 0 ? (
-              <div className="mt-1 flex justify-between text-0 text-muted-foreground">
+              <div className="mt-1 flex justify-between text-[10px] text-muted-foreground">
                 <span>{t.timelineNinetyDaysAgo}</span>
                 <span>{t.timelineToday}</span>
               </div>
@@ -329,7 +329,11 @@ export function MonitorDetail({
               <span className="text-muted-foreground">{t.configChannels}</span>
               <div className="flex flex-wrap gap-1">
                 {monitor.channels.map((channel) => (
-                  <Badge key={channel} variant="secondary" className="text-0">
+                  <Badge
+                    key={channel}
+                    variant="secondary"
+                    className="text-[10px]"
+                  >
                     {channel}
                   </Badge>
                 ))}
@@ -370,7 +374,7 @@ export function MonitorDetail({
                 {t.noChecks}
               </p>
             ) : (
-              <div className="max-h-80 overflow-y-auto">
+              <div className="max-h-[320px] overflow-y-auto">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -408,7 +412,7 @@ export function MonitorDetail({
                           <TableCell className="text-end text-xs tabular-nums">
                             {formatLatency(result.latencyMs)}
                           </TableCell>
-                          <TableCell className="max-w-55 text-xs text-muted-foreground">
+                          <TableCell className="max-w-[220px] text-xs text-muted-foreground">
                             <div className="space-y-1">
                               {result.failedAssertions.length > 0 ? (
                                 <span className="text-amber-500">
@@ -476,7 +480,7 @@ export function MonitorDetail({
                           variant={
                             incident.resolvedAt ? "secondary" : "destructive"
                           }
-                          className="text-0"
+                          className="text-[10px]"
                         >
                           {incident.resolvedAt ? t.resolved : t.ongoing}
                         </Badge>

@@ -1419,7 +1419,7 @@ function trackRoutedSend(
 ): void {
   // Typed as a string, but JS callers reach this too; a tracker never throws.
   if (typeof opts.message !== "string" || !submitsMessage(opts)) return;
-  void trackRoutedTurnSubmitted({
+  trackRoutedTurnSubmitted({
     routedTo,
     surface: opts.preset ?? DEFAULT_TURN_SURFACE,
     submitMessageId,

@@ -180,7 +180,7 @@ export function selectionHasColorableText(
   return hasText;
 }
 
-const COMPACT_BUTTON = "max-[419px]:p-1.25";
+const COMPACT_BUTTON = "max-[419px]:p-[5px]";
 
 type ToolbarAction = {
   icon: React.ElementType;
@@ -1086,7 +1086,7 @@ export function BubbleToolbar({
                     <button
                       type="button"
                       aria-label={`${t("editor.slash.turnInto")}: ${selectedTextStyle.label}`}
-                      className="flex h-8 min-w-14 items-center justify-between gap-1 rounded px-2 text-sm font-medium text-popover-foreground/85 hover:bg-accent hover:text-accent-foreground max-[419px]:h-6.5 max-[419px]:min-w-0 max-[419px]:px-[5px]"
+                      className="flex h-8 min-w-14 items-center justify-between gap-1 rounded px-2 text-sm font-medium text-popover-foreground/85 hover:bg-accent hover:text-accent-foreground max-[419px]:h-[26px] max-[419px]:min-w-0 max-[419px]:px-[5px]"
                     >
                       <span>{selectedTextStyle.shortLabel}</span>
                       <IconChevronDown size={14} strokeWidth={2} />
@@ -1183,7 +1183,7 @@ export function BubbleToolbar({
                       type="button"
                       aria-label={t("editor.color.label")}
                       className={cn(
-                        "flex size-8 items-center justify-center rounded text-sm font-semibold text-popover-foreground/85 hover:bg-accent hover:text-accent-foreground max-[419px]:size-6.5",
+                        "flex size-8 items-center justify-center rounded text-sm font-semibold text-popover-foreground/85 hover:bg-accent hover:text-accent-foreground max-[419px]:size-[26px]",
                         colorOpen && "bg-accent text-accent-foreground",
                       )}
                     >

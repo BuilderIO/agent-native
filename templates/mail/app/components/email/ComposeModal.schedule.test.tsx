@@ -581,14 +581,14 @@ describe("ComposeModal scheduling", () => {
       ),
     );
     const commands = onRegisterComposeCommands.mock.lastCall?.[0];
-    void act(() => commands?.send());
+    act(() => commands?.send());
 
     expect(onStageForSend).toHaveBeenCalledWith(draft.id);
     expect(mockSendEmailAsync).not.toHaveBeenCalled();
     const undoToast = mockToast.mock.calls.find(
       ([message]) => message === "mail.compose.sending",
     );
-    void act(() => undoToast?.[1]?.action?.onClick());
+    act(() => undoToast?.[1]?.action?.onClick());
     expect(onRestoreAfterSend).toHaveBeenCalledWith(draft.id);
 
     fireEvent.click(
@@ -626,7 +626,7 @@ describe("ComposeModal scheduling", () => {
       ),
     );
     const commands = onRegisterComposeCommands.mock.lastCall?.[0];
-    void act(() => commands?.sendLater());
+    act(() => commands?.sendLater());
 
     expect(getByTestId("schedule-open").textContent).toBe("true");
     expect(mockScheduleEmail).not.toHaveBeenCalled();
@@ -1306,7 +1306,7 @@ describe("ComposeModal scheduling", () => {
       expect.objectContaining({ sendAndMarkDone: expect.any(Function) }),
     );
     const commands = onRegisterComposeCommands.mock.lastCall?.[0];
-    void act(() => commands?.sendAndMarkDone());
+    act(() => commands?.sendAndMarkDone());
     await vi.advanceTimersByTimeAsync(10_000);
     expect(mockSendEmailAsync).toHaveBeenCalledOnce();
     expect(mockArchiveEmail).not.toHaveBeenCalled();

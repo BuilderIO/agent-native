@@ -192,11 +192,11 @@ export function RedactionLane({
     >
       {/* The same two markers the track has, so the lanes line up. */}
       <div
-        className="pointer-events-none absolute top-0 left-0 h-full w-1.25 rounded-full bg-foreground/25"
+        className="pointer-events-none absolute top-0 left-0 h-full w-[5px] rounded-full bg-foreground/25"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute top-0 h-full w-1.25 rounded-full bg-foreground/25"
+        className="pointer-events-none absolute top-0 h-full w-[5px] rounded-full bg-foreground/25"
         style={{ left: Math.max(0, width - 5) }}
         aria-hidden
       />
@@ -221,7 +221,7 @@ export function RedactionLane({
             className={cn(
               "absolute flex items-center rounded-sm",
               // guard:allow-raw-color — the swatch shows the colour the burn writes into the file, so it must not follow the theme.
-              "bg-gray-12 text-white/70",
+              "bg-[#0b0f19] text-white/70",
               disabled ? "cursor-default" : "cursor-pointer",
               selected
                 ? "outline outline-2 outline-amber-400"
@@ -382,7 +382,7 @@ function EdgeGrip({
     >
       <div
         className={cn(
-          "h-full w-0.5 bg-amber-400/80",
+          "h-full w-[2px] bg-amber-400/80",
           side === "start" ? "mr-auto" : "ml-auto",
         )}
       />

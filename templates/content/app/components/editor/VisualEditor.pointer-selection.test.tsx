@@ -155,7 +155,7 @@ describe("suggestion pointer selection handoff", () => {
       const { editor, node, native, select, click, updateActive } =
         await mount();
       await updateActive("s1");
-      void act(() => editor.commands.setTextSelection(4));
+      act(() => editor.commands.setTextSelection(4));
       const paragraph = node.parentElement!.parentElement!;
       select(
         reverse ? node : paragraph,

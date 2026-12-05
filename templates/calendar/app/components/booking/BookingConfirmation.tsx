@@ -12,7 +12,7 @@ interface BookingConfirmationProps {
   onReset?: (() => void) | undefined;
 }
 
-const BRAND_LINK_CLASS = "font-semibold text-brand-8 hover:text-[#33C4FF]";
+const BRAND_LINK_CLASS = "font-semibold text-[#00B5FF] hover:text-[#33C4FF]";
 
 export function BookingConfirmation({
   booking,
@@ -30,7 +30,7 @@ export function BookingConfirmation({
 
   return (
     <div className="flex flex-col items-center text-center space-y-6 py-8">
-      <IconCircleCheck className="h-16 w-16 text-success dark:text-emerald-400" />
+      <IconCircleCheck className="h-16 w-16 text-emerald-600 dark:text-emerald-400" />
 
       <div className="space-y-2">
         <h2 className="text-2xl font-semibold">

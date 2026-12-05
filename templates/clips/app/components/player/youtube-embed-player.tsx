@@ -578,7 +578,7 @@ export const YouTubeEmbedPlayer = forwardRef<
     >
       {/* YouTube requires 200 px of player height; the ratio sizes it in a
           page and the flex fills a theater or fullscreen frame. */}
-      <div className="relative aspect-video min-h-50 w-full flex-auto">
+      <div className="relative aspect-video min-h-[200px] w-full flex-auto">
         {error ? (
           <YouTubeErrorPanel
             message={t(ERROR_MESSAGE_KEYS[error])}

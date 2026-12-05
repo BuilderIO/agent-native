@@ -515,7 +515,7 @@ function DashboardFilterBarContent({
         <DialogContent
           hidden={filtersBusy}
           inert={filtersBusy}
-          className="sm:max-w-100"
+          className="sm:max-w-[400px]"
           onCloseAutoFocus={restoreBusyFocus}
         >
           <DialogHeader>
@@ -1154,7 +1154,10 @@ function FilterControl({
             });
           }}
         >
-          <SelectTrigger size="sm" className="w-35 justify-start gap-2 text-xs">
+          <SelectTrigger
+            size="sm"
+            className="w-[140px] justify-start gap-2 text-xs"
+          >
             <SelectValue className="min-w-0 flex-1 text-left" />
           </SelectTrigger>
           <SelectContent
@@ -1283,7 +1286,7 @@ function FilterControl({
         size="sm"
         value={vars[filter.id] || ""}
         onChange={(e) => setValue({ [filter.id]: e.target.value })}
-        className="w-40 text-xs"
+        className="w-[160px] text-xs"
       />
     </div>
   );

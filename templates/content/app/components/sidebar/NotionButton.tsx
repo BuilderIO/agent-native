@@ -339,11 +339,11 @@ export function NotionButton() {
 
                       {step.showRedirectUri && (
                         <div className="flex items-center gap-1">
-                          <code className="flex-1 rounded bg-muted px-2 py-1 text-0 font-mono text-foreground break-all">
+                          <code className="flex-1 rounded bg-muted px-2 py-1 text-[10px] font-mono text-foreground break-all">
                             {redirectUri}
                           </code>
                           <button
-                            className="shrink-0 rounded px-1.5 py-1 text-0 text-muted-foreground hover:text-foreground hover:bg-accent"
+                            className="shrink-0 rounded px-1.5 py-1 text-[10px] text-muted-foreground hover:text-foreground hover:bg-accent"
                             onClick={() => {
                               void writeClipboardText(redirectUri).then(
                                 (copied) => {
@@ -383,7 +383,7 @@ export function NotionButton() {
                             .map((k) => (
                               <div
                                 key={k.key}
-                                className="flex items-center gap-2 text-0"
+                                className="flex items-center gap-2 text-[10px]"
                               >
                                 {k.configured ? (
                                   <IconCheck
@@ -487,7 +487,7 @@ export function NotionButton() {
                   <p className="text-sm font-medium truncate">
                     {connection?.workspaceName ?? "Notion"}
                   </p>
-                  <p className="text-0 text-muted-foreground">
+                  <p className="text-[10px] text-muted-foreground">
                     {t("sidebar.connectedViaOAuth")}
                   </p>
                 </div>

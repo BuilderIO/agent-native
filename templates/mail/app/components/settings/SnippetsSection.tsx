@@ -56,7 +56,7 @@ function SnippetEditRow({
   };
 
   return (
-    <div className="rounded-lg border border-indigo-500/30 bg-brand-9/5 p-4 space-y-3">
+    <div className="rounded-lg border border-indigo-500/30 bg-indigo-500/5 p-4 space-y-3">
       <div>
         <label className="block text-[11px] font-medium text-muted-foreground uppercase tracking-wider mb-1.5">
           {t("settings.snippetName")}
@@ -66,7 +66,7 @@ function SnippetEditRow({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t("settings.snippetNamePlaceholder")}
-          className="px-3 py-1.5 text-2 placeholder:text-muted-foreground/40"
+          className="px-3 py-1.5 text-[13px] placeholder:text-muted-foreground/40"
         />
       </div>
       <div>
@@ -78,7 +78,7 @@ function SnippetEditRow({
           onChange={(e) => setBody(e.target.value)}
           placeholder={t("settings.snippetBodyPlaceholder")}
           rows={5}
-          className="px-3 py-1.5 text-2 placeholder:text-muted-foreground/40 resize-none"
+          className="px-3 py-1.5 text-[13px] placeholder:text-muted-foreground/40 resize-none"
         />
       </div>
       <div className="flex items-center gap-2 pt-0.5">
@@ -153,10 +153,10 @@ function SnippetRow({
         className="flex items-start gap-3 rounded-lg border border-border/30 bg-card px-4 py-3 group hover:border-border/60"
       >
         <div className="flex-1 min-w-0">
-          <div className="mb-0.5 text-2 font-semibold text-foreground">
+          <div className="mb-0.5 text-[13px] font-semibold text-foreground">
             {snippet.name}
           </div>
-          <p className="text-xs text-muted-foreground line-clamp-2 whitespace-pre-wrap">
+          <p className="text-[12px] text-muted-foreground line-clamp-2 whitespace-pre-wrap">
             {snippet.body}
           </p>
         </div>
@@ -273,7 +273,7 @@ export function SnippetsSection() {
         {!isLoading && snippets.length === 0 && !showNewForm && (
           <div className="rounded-lg border border-border/20 bg-card/50 py-12 text-center">
             <IconMessage2 className="h-8 w-8 text-muted-foreground/20 mx-auto mb-3" />
-            <p className="text-2 text-muted-foreground/50">
+            <p className="text-[13px] text-muted-foreground/50">
               {t("settings.noSnippets")}
             </p>
           </div>

@@ -50,7 +50,7 @@ export default function NotificationsRoute() {
   const [replyFor, setReplyFor] = useState<NotificationItem | null>(null);
   const [replyText, setReplyText] = useState("");
   const [replyMentions, setReplyMentions] = useState<ReviewMention[]>([]);
-  const { data: mentionMembers } = useMentionMembers(
+  const { data: mentionMembers = [] } = useMentionMembers(
     replyFor?.recordingId,
     !!replyFor,
   );

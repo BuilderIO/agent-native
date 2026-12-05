@@ -2259,9 +2259,9 @@ export function useUnarchiveEmail() {
       }
     },
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["emails"] });
-      void qc.invalidateQueries({ queryKey: LABELS_QUERY_KEY });
-      void invalidateInboxThreads(qc);
+      qc.invalidateQueries({ queryKey: ["emails"] });
+      qc.invalidateQueries({ queryKey: LABELS_QUERY_KEY });
+      invalidateInboxThreads(qc);
     },
     meta: surfaceMutationError(),
   });
@@ -2299,9 +2299,9 @@ export function useUntrashEmail() {
       }
     },
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["emails"] });
-      void qc.invalidateQueries({ queryKey: LABELS_QUERY_KEY });
-      void invalidateInboxThreads(qc);
+      qc.invalidateQueries({ queryKey: ["emails"] });
+      qc.invalidateQueries({ queryKey: LABELS_QUERY_KEY });
+      invalidateInboxThreads(qc);
     },
     meta: surfaceMutationError(),
   });

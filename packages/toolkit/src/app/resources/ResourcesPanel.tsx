@@ -574,7 +574,7 @@ function CreateMenu({
     const trimmed = text.trim();
     if (!trimmed) return;
 
-    void requestSkillFromAgent(trimmed, scope);
+    requestSkillFromAgent(trimmed, scope);
 
     setOpen(false);
     onCreated?.();

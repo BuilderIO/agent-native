@@ -125,7 +125,7 @@ export function RecordAvatar({
     <span
       aria-hidden
       className={cn(
-        "inline-flex size-5 shrink-0 items-center justify-center bg-muted text-0 font-medium uppercase leading-none text-content-secondary ring-1 ring-inset ring-hairline",
+        "inline-flex size-5 shrink-0 items-center justify-center bg-muted text-[10px] font-medium uppercase leading-none text-content-secondary ring-1 ring-inset ring-hairline",
         shape === "person" ? "rounded-full" : "rounded-avatar-company",
         className,
       )}
@@ -166,7 +166,7 @@ export function ProvenanceMarker({
           aria-label={t("grid.provenanceOf", { attribute: attributeLabel })}
         >
           <span
-            className={cn("absolute -bottom-[5px] right-0 size-1.25", tint)}
+            className={cn("absolute -bottom-[5px] right-0 size-[5px]", tint)}
             style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
           />
         </span>

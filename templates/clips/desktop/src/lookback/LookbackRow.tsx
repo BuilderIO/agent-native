@@ -145,7 +145,7 @@ export function LookbackRow({
         align="start"
         sideOffset={6}
         data-popover-resize-overlay="true"
-        className="recorder-menu w-54"
+        className="recorder-menu w-[216px]"
         onCloseAutoFocus={(event) => {
           // Runs once the menu has unmounted. Keeping focus here stops Radix
           // from returning it to the trigger over the custom input.
@@ -210,7 +210,7 @@ export function LookbackRow({
         collisionPadding={8}
         sideOffset={6}
         data-popover-resize-overlay="true"
-        className="max-h-[var(--radix-popover-content-available-height)] w-62 overflow-y-auto p-3"
+        className="max-h-[var(--radix-popover-content-available-height)] w-[248px] overflow-y-auto p-3"
       >
         <div
           className="rewind-off-popover-reveal"
@@ -269,7 +269,7 @@ export function LookbackRow({
         side="bottom"
         sideOffset={6}
         data-popover-resize-overlay="true"
-        className="w-62 p-3"
+        className="w-[248px] p-3"
       >
         <form className="grid gap-2" onSubmit={submitCustom}>
           <span className="text-xs font-medium">

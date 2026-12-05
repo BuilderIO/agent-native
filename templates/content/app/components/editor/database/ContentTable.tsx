@@ -250,7 +250,7 @@ export function ContentTableSurface<Row>({
           <DataGrid
             {...props}
             horizontalOverflowAffordance={horizontalOverflowAffordance}
-            contentClassName={cn("min-w-180", contentClassName)}
+            contentClassName={cn("min-w-[720px]", contentClassName)}
             scrollContainerProps={{
               "data-database-scroll-surface": "table",
               tabIndex: 0,

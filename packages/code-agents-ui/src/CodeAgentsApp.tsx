@@ -1899,7 +1899,7 @@ export default function CodeAgentsApp({
     engine.start();
     return () => {
       unsubscribe?.();
-      void engine.stop();
+      engine.stop();
     };
   }, [
     host,

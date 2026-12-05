@@ -435,7 +435,7 @@ export function MovePageDialog({
         {confirming ? (
           <div className="grid gap-4 px-4 pt-2 pb-4" data-move-space-warning>
             <div className="flex gap-3">
-              <IconAlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-warning-border" />
+              <IconAlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
               <div className="grid gap-1 text-sm">
                 <p className="font-medium">
                   {t("sidebar.moveToSpaceTitle", { space: space.name })}

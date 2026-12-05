@@ -498,7 +498,7 @@ export function RecordingToolbar({
             <span
               role="status"
               aria-label={t("preRecord.noAudio")}
-              className="inline-flex size-4.5 items-center justify-center text-current"
+              className="inline-flex size-[18px] items-center justify-center text-current"
               style={{ color: "var(--playhead-rec)" }}
             >
               <IconAlertTriangle aria-hidden className="size-4" />

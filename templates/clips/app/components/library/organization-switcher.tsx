@@ -66,7 +66,7 @@ export function OrganizationSwitcher({ className }: OrganizationSwitcherProps) {
               <div className="text-xs font-semibold text-foreground truncate">
                 {currentName ?? t("organizationSwitcher.noOrganization")}
               </div>
-              <div className="text-0 text-muted-foreground truncate">
+              <div className="text-[10px] text-muted-foreground truncate">
                 {t("organizationSwitcher.organizationCount", {
                   count: orgs.length,
                 })}

@@ -277,7 +277,7 @@ function afterSqlIdentifier(value: string): string | undefined {
   let remainder = afterLeadingSqlComments(
     statement.slice(identifier[0].length),
   );
-  if (!/^[uU]&"/.test(identifier[0])) return remainder;
+  if (!/^[uU]&\"/.test(identifier[0])) return remainder;
 
   const uescape = /^uescape(?![$\p{ID_Continue}])/iu.exec(remainder);
   if (!uescape) return remainder;

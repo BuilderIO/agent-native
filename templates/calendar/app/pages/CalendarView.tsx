@@ -2069,19 +2069,19 @@ export default function CalendarView({
                 <DropdownMenuContent align="start">
                   <DropdownMenuItem onClick={() => setViewMode("day")}>
                     {t("calendarView.day")}
-                    <kbd className="ml-auto text-0 text-muted-foreground">
+                    <kbd className="ml-auto text-[10px] text-muted-foreground">
                       D
                     </kbd>
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setViewMode("week")}>
                     {t("calendarView.week")}
-                    <kbd className="ml-auto text-0 text-muted-foreground">
+                    <kbd className="ml-auto text-[10px] text-muted-foreground">
                       W
                     </kbd>
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setViewMode("month")}>
                     {t("calendarView.month")}
-                    <kbd className="ml-auto text-0 text-muted-foreground">
+                    <kbd className="ml-auto text-[10px] text-muted-foreground">
                       M
                     </kbd>
                   </DropdownMenuItem>
@@ -2187,7 +2187,7 @@ export default function CalendarView({
                 <TooltipContent side="bottom">
                   <p>
                     {t("eventForm.goToToday")}{" "}
-                    <kbd className="ml-1 rounded border border-border bg-muted px-1 font-mono text-0">
+                    <kbd className="ml-1 rounded border border-border bg-muted px-1 font-mono text-[10px]">
                       T
                     </kbd>
                   </p>
@@ -2260,7 +2260,7 @@ export default function CalendarView({
                 <TooltipContent side="bottom">
                   <p>
                     {t("root.commandSearch")}{" "}
-                    <kbd className="ml-1 rounded border border-border bg-muted px-1 font-mono text-0">
+                    <kbd className="ml-1 rounded border border-border bg-muted px-1 font-mono text-[10px]">
                       /
                     </kbd>
                   </p>
@@ -2480,7 +2480,7 @@ export default function CalendarView({
         />
         {guestNotificationDialog}
         <Dialog open={customDaysOpen} onOpenChange={setCustomDaysOpen}>
-          <DialogContent className="sm:max-w-80">
+          <DialogContent className="sm:max-w-[320px]">
             <DialogHeader>
               <DialogTitle>{t("calendarView.numberOfDays")}</DialogTitle>
             </DialogHeader>

@@ -479,7 +479,7 @@ describe("useNewDeckGeneration", () => {
       delivered: true,
     });
     act(() => {
-      void reopened.result.current.submitQuestionContinuation({
+      reopened.result.current.submitQuestionContinuation({
         message: "Answers",
         context: "Continue the original deck generation.",
       });
@@ -585,7 +585,7 @@ describe("useNewDeckGeneration", () => {
         );
       });
       act(() => {
-        void result.current.submitQuestionContinuation({
+        result.current.submitQuestionContinuation({
           message: `Guided question ${choice}`,
           context: "Continue the original deck generation.",
         });
@@ -775,7 +775,7 @@ describe("useNewDeckGeneration", () => {
       delivered: true,
     });
     act(() => {
-      void result.current.submitQuestionContinuation({
+      result.current.submitQuestionContinuation({
         message: "Here are the answers.",
         context: "Continue the original deck generation.",
       });
@@ -904,7 +904,7 @@ describe("useNewDeckGeneration", () => {
       useNewDeckGenerationRun(deckId, true, submitMessageId),
     );
     act(() => {
-      void result.current.submitQuestionContinuation({
+      result.current.submitQuestionContinuation({
         message: "Here are my answers.",
         context: "Continue the original run.",
       });

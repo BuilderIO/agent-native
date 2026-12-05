@@ -315,7 +315,7 @@ function VerificationControls({
           if (!open) setConfirmAction(null);
         }}
       >
-        <DialogContent className="sm:max-w-125">
+        <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               {confirmAction === "verified" ? (

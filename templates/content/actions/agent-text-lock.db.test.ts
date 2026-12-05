@@ -270,9 +270,9 @@ beforeAll(async () => {
   ({ getDb, schema } = await import("../server/db/index.js"));
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as never);
-  (await import("../server/plugins/suggested-edits.js")).default(
-    undefined as never,
-  );
+  await (
+    await import("../server/plugins/suggested-edits.js")
+  ).default(undefined as never);
 }, 60_000);
 
 afterAll(() => {

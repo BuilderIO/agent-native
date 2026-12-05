@@ -616,7 +616,7 @@ export function VersionHistoryPanel({
       <Sheet open={open} onOpenChange={handleClose}>
         <SheetContent
           side="right"
-          className="w-[92vw] max-w-107.5 p-0"
+          className="w-[92vw] max-w-[430px] p-0"
           onEscapeKeyDown={(event) => {
             if (!namingTarget) return;
             event.preventDefault();
@@ -679,7 +679,7 @@ export function VersionHistoryPanel({
                           selectedCheckpoint.title ||
                           t("sidebar.untitled")}
                       </p>
-                      <p className="mt-0.5 text-0 text-muted-foreground">
+                      <p className="mt-0.5 text-[10px] text-muted-foreground">
                         {formatHistoryDate(
                           detail?.createdAt ?? selectedCheckpoint.createdAt,
                           formatters.formatDate,
@@ -844,7 +844,7 @@ export function VersionHistoryPanel({
                 <p className="truncate text-xs font-medium">
                   {historyGroupTitle(selectedChangeGroup, t)}
                 </p>
-                <p className="mt-0.5 truncate text-0 text-muted-foreground">
+                <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
                   {selectedChangeGroup.actorEmail
                     ? `${selectedChangeGroup.actorEmail} · `
                     : ""}
@@ -1219,7 +1219,7 @@ function HistoryGroupRow({
             <span className="block truncate text-xs font-medium">
               {historyGroupTitle(group, t)}
             </span>
-            <span className="mt-0.5 block truncate text-0 text-muted-foreground">
+            <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">
               {group.actorEmail ? `${group.actorEmail} · ` : ""}
               {formatHistoryDate(group.endedAt, formatDate)}
             </span>
@@ -1296,7 +1296,7 @@ function HistoryGroupRow({
                       checkpoint.title ||
                       t("sidebar.untitled")}
                   </span>
-                  <span className="shrink-0 text-0 text-muted-foreground">
+                  <span className="shrink-0 text-[10px] text-muted-foreground">
                     {t(
                       `editor.historyCheckpoint${capitalize(
                         checkpoint.checkpointKind,
@@ -1362,7 +1362,7 @@ function NamedVersionList({
             <span className="block truncate text-xs font-medium">
               {version.name}
             </span>
-            <span className="mt-0.5 block truncate text-0 text-muted-foreground">
+            <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">
               {version.namedBy ? `${version.namedBy} · ` : ""}
               {formatHistoryDate(version.createdAt, formatDate)}
             </span>

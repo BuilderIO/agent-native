@@ -530,7 +530,7 @@ export default function OpsRoute() {
                         ) : null}
                       </div>
                     </TableCell>
-                    <TableCell className="min-w-65">
+                    <TableCell className="min-w-[260px]">
                       <div className="max-w-md">
                         <p className="truncate font-medium">
                           {item.capture.title}

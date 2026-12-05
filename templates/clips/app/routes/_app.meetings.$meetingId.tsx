@@ -299,7 +299,7 @@ function ActionItemsByPerson({
             <span className="text-xs font-medium">
               {who || t("meetingDetail.unassigned")}
             </span>
-            <span className="text-0 text-muted-foreground">
+            <span className="text-[10px] text-muted-foreground">
               {list.filter((x) => x.item.completedAt).length}/{list.length}
             </span>
           </div>
@@ -1152,8 +1152,8 @@ export default function MeetingDetailRoute() {
         <Skeleton className="h-9 w-96 mb-2" />
         <Skeleton className="h-4 w-64 mb-6" />
         <div className="clips-meeting-detail-skeleton-grid grid grid-cols-1 gap-6">
-          <Skeleton className="h-120 w-full" />
-          <Skeleton className="h-120 w-full" />
+          <Skeleton className="h-[480px] w-full" />
+          <Skeleton className="h-[480px] w-full" />
         </div>
       </div>
     );
@@ -1428,7 +1428,7 @@ export default function MeetingDetailRoute() {
         {/* Summary canvas with generated bullets and action items. */}
         <div
           className={cn(
-            "clips-meeting-notes-panel rounded-lg border border-border bg-background min-h-120 overflow-hidden flex flex-col",
+            "clips-meeting-notes-panel rounded-lg border border-border bg-background min-h-[480px] overflow-hidden flex flex-col",
             notesJustArrived && "animate-in fade-in duration-500",
           )}
         >
@@ -1438,7 +1438,7 @@ export default function MeetingDetailRoute() {
             </div>
             <div className="flex items-center gap-2">
               {generatingNotes && (
-                <span className="flex items-center gap-1 text-0 text-muted-foreground">
+                <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
                   <IconLoader2 className="h-3 w-3 animate-spin" />
                   {t("meetingDetail.working")}
                 </span>
@@ -1523,7 +1523,7 @@ export default function MeetingDetailRoute() {
         </div>
 
         {/* Transcript pane — plain agent-chat-style text layout */}
-        <div className="rounded-lg border border-border bg-background min-h-120 lg:min-h-0 overflow-hidden flex flex-col">
+        <div className="rounded-lg border border-border bg-background min-h-[480px] lg:min-h-0 overflow-hidden flex flex-col">
           <TranscriptBubbles
             segments={segments}
             isLive={isLive}
@@ -1551,7 +1551,7 @@ export default function MeetingDetailRoute() {
                       onClick={handleCopyTranscript}
                     >
                       {transcriptCopied ? (
-                        <IconCheck className="h-3.5 w-3.5 text-success" />
+                        <IconCheck className="h-3.5 w-3.5 text-green-600" />
                       ) : (
                         <IconCopy className="h-3.5 w-3.5" />
                       )}

@@ -151,7 +151,7 @@ beforeAll(async () => {
   ).default;
   const plugin = (await import("../plugins/db.js")).default;
   await plugin(undefined as never);
-  (await import("../plugins/suggested-edits.js")).default();
+  await (await import("../plugins/suggested-edits.js")).default();
 
   const { registerFeatureFlags } =
     await import("@agent-native/core/feature-flags");

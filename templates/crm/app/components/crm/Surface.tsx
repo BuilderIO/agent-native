@@ -66,7 +66,7 @@ export function SetupEmptyState({
   actionLabel?: string;
 }) {
   return (
-    <div className="grid min-h-90 place-items-center p-6">
+    <div className="grid min-h-[360px] place-items-center p-6">
       <div className="max-w-sm text-center">
         <div className="mx-auto grid size-10 place-items-center rounded-full bg-muted text-muted-foreground">
           <IconDatabaseOff className="size-5" />

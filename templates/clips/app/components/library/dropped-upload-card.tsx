@@ -13,7 +13,7 @@ export function DroppedUploadCard({ item }: { item: DropUploadItem }) {
     >
       <div className="relative flex aspect-video items-center justify-center bg-muted">
         <IconLoader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-        <div className="absolute top-2 end-2 rounded-full bg-foreground/80 px-2 py-0.5 text-0 font-medium text-background uppercase tracking-wide">
+        <div className="absolute top-2 end-2 rounded-full bg-foreground/80 px-2 py-0.5 text-[10px] font-medium text-background uppercase tracking-wide">
           {t("recordRoute.savingRecording")}
         </div>
         <div className="absolute inset-x-0 bottom-0 h-1 bg-background/40">

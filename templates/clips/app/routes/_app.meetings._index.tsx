@@ -535,7 +535,7 @@ function MeetingsHeader({
           ) : (
             <Kbd
               aria-hidden="true"
-              className="absolute end-1.5 top-1/2 h-5 -translate-y-1/2 px-1 font-mono text-0"
+              className="absolute end-1.5 top-1/2 h-5 -translate-y-1/2 px-1 font-mono text-[10px]"
             >
               {shortcutLabel("cmd+k")}
             </Kbd>

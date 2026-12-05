@@ -2137,7 +2137,7 @@ export async function consumeBuilderRelayRequest(
 export async function readBuilderRelayRequestBody(
   event: H3Event,
 ): Promise<string> {
-  assertBodySize(event, 64 * 1024);
+  await assertBodySize(event, 64 * 1024);
   return (await readRawBody(event, "utf8")) ?? "";
 }
 
@@ -5197,7 +5197,7 @@ export function createCoreRoutesPlugin(
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
-          assertBodySize(event, 64 * 1024);
+          await assertBodySize(event, 64 * 1024);
           const body = await readBody(event).catch(() => ({}) as any);
           const prompt = typeof body?.prompt === "string" ? body.prompt : "";
           if (!prompt.trim()) {

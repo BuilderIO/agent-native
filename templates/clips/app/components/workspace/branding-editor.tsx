@@ -316,7 +316,7 @@ export function BrandingEditor({
                 value={brandColor}
                 onChange={(e) => setBrandColor(e.target.value)}
                 disabled={disabled}
-                className="max-w-30 tabular-nums uppercase"
+                className="max-w-[120px] tabular-nums uppercase"
               />
               <div className="flex items-center gap-1 ms-2">
                 {BRAND_COLOR_PRESETS.map((c) => (
@@ -473,7 +473,7 @@ export function BrandingEditor({
                 />
               ) : (
                 <div
-                  className="h-8 w-8 rounded bg-white/90 flex items-center justify-center font-semibold text-2"
+                  className="h-8 w-8 rounded bg-white/90 flex items-center justify-center font-semibold text-[13px]"
                   style={{ color: brandColor }}
                 >
                   {name.slice(0, 1).toUpperCase() || "C"}
@@ -486,18 +486,18 @@ export function BrandingEditor({
             <div className="text-xs uppercase tracking-wide text-muted-foreground mt-4 mb-2">
               {t("brandingEditor.emailHeaderPreview")}
             </div>
-            <div className="rounded-md border border-gray-12 bg-[#0a0a0c] p-4 flex items-center justify-center gap-2">
+            <div className="rounded-md border border-[#27272a] bg-[#0a0a0c] p-4 flex items-center justify-center gap-2">
               {logoUrl ? (
                 <img src={logoUrl} alt="" className="h-7 w-7 object-contain" />
               ) : (
                 <div
-                  className="h-7 w-7 rounded bg-white/90 flex items-center justify-center font-semibold text-xs"
+                  className="h-7 w-7 rounded bg-white/90 flex items-center justify-center font-semibold text-[12px]"
                   style={{ color: brandColor }}
                 >
                   {name.slice(0, 1).toUpperCase() || "C"}
                 </div>
               )}
-              <span className="font-semibold text-gray-2 truncate">
+              <span className="font-semibold text-[#fafafa] truncate">
                 {name || t("brandingEditor.organizationFallback")}
               </span>
             </div>

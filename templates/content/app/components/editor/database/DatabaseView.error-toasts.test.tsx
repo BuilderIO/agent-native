@@ -776,7 +776,7 @@ describe("DatabaseView UI regressions", () => {
     expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
 
     await act(async () => {
-      void navigateRoute?.("/page/document-1?databaseViewId=numbers", {
+      navigateRoute?.("/page/document-1?databaseViewId=numbers", {
         replace: true,
       });
       await Promise.resolve();
