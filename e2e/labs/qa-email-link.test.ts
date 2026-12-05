@@ -10,6 +10,28 @@ import {
   runQaStepWithFailureDiagnostics,
   SIGN_IN_STAGES,
 } from "./qa-email-link.ts";
+import { runFreshQaSignIn } from "./qa-sign-in-selectors.ts";
+
+await test("fresh sign-in leaves the old document before clearing cookies", async () => {
+  const steps: string[] = [];
+  await runFreshQaSignIn(
+    {
+      goto: async (url) => {
+        steps.push(`navigate:${url}`);
+      },
+      context: () => ({
+        clearCookies: async () => {
+          steps.push("clear cookies");
+        },
+      }),
+    },
+    async () => {
+      steps.push("sign in");
+    },
+  );
+
+  assert.deepEqual(steps, ["navigate:about:blank", "clear cookies", "sign in"]);
+});
 
 const landing = "/_agent-native/auth/email-link/landing";
 const query = "?kind=magic-link&token=fixture";

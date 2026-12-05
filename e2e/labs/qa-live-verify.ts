@@ -32,6 +32,7 @@ import {
   QA_SIGN_IN_SELECTORS,
   needsPersonAnnotation,
   qaAuthMode,
+  runFreshQaSignIn,
 } from "./qa-sign-in-selectors.ts";
 
 type Step =
@@ -296,7 +297,7 @@ async function shot(page: Page, name: string) {
 }
 
 async function signInThroughUi(page: Page, email: string, password: string) {
-  await page.goto(`${appBase}/`, {
+  await page.goto(`${appBase}${QA_SIGN_IN_PATH}`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -525,9 +526,9 @@ async function runStep(page: Page, step: Step): Promise<void> {
   else if ("press" in s) await page.keyboard.press(s.press);
   else if ("history" in s) await runQaHistoryNavigation(page, s.history);
   else if ("freshSignIn" in s) {
-    if (!repeatSignIn) throw new Error("QA sign-in is unavailable");
-    await page.context().clearCookies();
-    await repeatSignIn(page);
+    const signIn = repeatSignIn;
+    if (!signIn) throw new Error("QA sign-in is unavailable");
+    await runFreshQaSignIn(page, () => signIn(page));
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   else if ("expectUrl" in s)
