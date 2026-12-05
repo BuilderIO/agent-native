@@ -569,6 +569,11 @@ function namedNodes(nodes: Map<string, SavedNode>, name: string) {
 
 test.use({ viewport: { width: 1600, height: 1000 } });
 
+// oracle-change: removed the flash color helper test and the frame-recorder test, which exercised only this file's own helper on about:blank
+// oracle-change(templates/design/shared/drag-reflow.test.ts): the module has no importer outside its test, so both are deleted
+// oracle-change(templates/design/app/lib/design-authors.test.ts): the module has no importer outside its test, so both are deleted
+// oracle-change(templates/design/app/pages/design-editor/source-location.test.ts): the module has no importer outside its test, so both are deleted
+// oracle-change(templates/design/e2e/helpers-screen-routing.spec.ts): the spec tested the e2e helpers against a fake iframe, not the product
 test.describe("canvas flash — transient capture, dark theme, multi-screen", () => {
   test("overview canvas never paints a light/white frame across drag-into-container, undo x2, alt-drag-out, new shape, single-screen round trip, and resize", async ({
     app,

@@ -247,6 +247,7 @@ function isActionMutationRequest(request: ActionRequest): boolean {
   );
 }
 
+// oracle-change: removed two cases that only exercised this file's own fake request helper
 test.describe("public visual edit", () => {
   test.beforeAll(async ({ browser }) => {
     visualEditTargetServer = http.createServer((request, response) => {
