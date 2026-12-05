@@ -127,7 +127,7 @@ function getActiveFileId(file: { id: string } | undefined): string | undefined {
   return file?.id;
 }
 
-export function renderDesignEditorView({
+export function useDesignEditorView({
   editorCore,
   editorHistory,
   editorGenerationAndAccess,

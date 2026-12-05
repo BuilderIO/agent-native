@@ -7,6 +7,11 @@ import { getDb, schema } from "../server/db/index.js";
 import { ensureDesignPages } from "../server/lib/design-pages.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description:
     "Set the order of a design's pages. pageIds must list every page exactly once. Requires editor access.",
   schema: z.object({

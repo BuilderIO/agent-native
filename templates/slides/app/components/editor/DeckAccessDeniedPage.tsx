@@ -65,10 +65,10 @@ export function DeckAccessDeniedPage({
       <main className="flex flex-1 items-center justify-center px-4 py-10">
         <form
           onSubmit={submitRequest}
-          className="flex w-full max-w-[875px] flex-col items-center gap-3"
+          className="flex w-full max-w-218.75 flex-col items-center gap-3"
         >
           <div className="flex flex-col items-center gap-7">
-            <div className="flex size-[68px] items-center justify-center rounded-xl border border-border bg-card">
+            <div className="flex size-17 items-center justify-center rounded-xl border border-border bg-card">
               <IconLock className="size-9" />
             </div>
             <p className="font-mono text-sm font-medium uppercase leading-5 text-muted-foreground">
@@ -86,10 +86,10 @@ export function DeckAccessDeniedPage({
             </div>
             <div className="flex w-full flex-col items-center gap-6">
               {canRequestAccess ? (
-                <div className="flex w-full max-w-[287px] flex-col gap-2 py-[3px]">
+                <div className="flex w-full max-w-71.75 flex-col gap-2 py-[3px]">
                   <Label
                     htmlFor="deck-access-request-note"
-                    className="text-[13px] font-normal leading-5 text-muted-foreground"
+                    className="text-2 font-normal leading-5 text-muted-foreground"
                   >
                     {t("deckAccessPage.noteLabel")}
                   </Label>
@@ -103,14 +103,14 @@ export function DeckAccessDeniedPage({
                     placeholder={t("deckAccessPage.notePlaceholder")}
                     maxLength={SLIDES_ACCESS_REQUEST_NOTE_MAX_LENGTH}
                     disabled={locked}
-                    className="h-[66px] min-h-0 resize-none rounded-sm px-2 py-1.5 text-xs"
+                    className="h-16.5 min-h-0 resize-none rounded-sm px-2 py-1.5 text-xs"
                   />
                   {status === "failed" ? (
                     <p
                       role="alert"
                       className="flex items-center gap-2 text-xs text-destructive"
                     >
-                      <IconExclamationCircle className="size-[18px] shrink-0" />
+                      <IconExclamationCircle className="size-4.5 shrink-0" />
                       {t("deckAccessPage.requestFailed")}
                     </p>
                   ) : null}

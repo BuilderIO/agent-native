@@ -95,7 +95,7 @@ export function renderRightSidebarActions({
         data-design-comments-panel
         aria-label={commentsLabel}
         initialFocus={focusFirstCommentThread}
-        className="flex h-[358px] max-h-[var(--available-height)] flex-col overflow-hidden"
+        className="flex h-89.5 max-h-[var(--available-height)] flex-col overflow-hidden"
       >
         {commentsPanel}
       </PopoverPopup>

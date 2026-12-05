@@ -1633,7 +1633,7 @@ function ReviewTab({
     feedbackType: "thumbs_up" | "thumbs_down",
   ) => {
     if (review.readOnly) return;
-    saveFeedback(review.runId, feedbackType);
+    void saveFeedback(review.runId, feedbackType);
     if (feedbackType === "thumbs_down") {
       setReviewFilter("all");
       setSelectedRunId(review.runId);
@@ -2478,7 +2478,7 @@ function ReviewTab({
                                     activeRunId && pendingVotes[activeRunId],
                                   )}
                                   onClick={() => {
-                                    saveFeedback(
+                                    void saveFeedback(
                                       activeRunId ?? selectedReview.runId,
                                       "thumbs_down",
                                     );

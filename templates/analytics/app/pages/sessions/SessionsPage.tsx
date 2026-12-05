@@ -164,7 +164,7 @@ export function EmptySessionsState() {
   return (
     <div className="p-6 lg:p-8">
       {showStorageHint ? <ReplayStorageHint /> : null}
-      <div className="analytics-sessions-empty-grid grid min-h-[380px] gap-6">
+      <div className="analytics-sessions-empty-grid grid min-h-95 gap-6">
         <div className="flex flex-col justify-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-md border bg-muted/40">
             <IconPlayerPlay className="h-5 w-5 text-primary" />
@@ -397,7 +397,7 @@ export function ReplayStorageHint({
               <Button type="button" variant="ghost" size="sm">
                 <IconServer className="h-3.5 w-3.5" />
                 {t("sessions.configureS3")}
-                <Badge variant="outline" className="text-[10px]">
+                <Badge variant="outline" className="text-0">
                   {t("settings.secondary")}
                 </Badge>
                 <IconChevronDown

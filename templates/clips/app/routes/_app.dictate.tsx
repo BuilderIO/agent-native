@@ -280,7 +280,7 @@ function DictationCaptureStatus({
       className="mb-4 rounded-md border border-border bg-accent/20 px-3 py-2"
       aria-live="polite"
     >
-      <div className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase text-muted-foreground">
+      <div className="mb-1 flex items-center gap-2 text-0 font-semibold uppercase text-muted-foreground">
         {listening && (
           <span className="h-1.5 w-1.5 rounded-full bg-destructive" />
         )}

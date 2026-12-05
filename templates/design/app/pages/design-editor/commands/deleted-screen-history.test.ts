@@ -554,7 +554,7 @@ describe("screen deletion history identity", () => {
         },
       );
 
-      runDeleteFiles(
+      void runDeleteFiles(
         {
           activeFile: sourceFile,
           canvasFrameGeometryById: designDataJsonRef.current
@@ -1053,7 +1053,7 @@ describe("screen deletion history identity", () => {
       settleDelete = (deleted, failed) => resolve({ deleted, failed });
     });
 
-    runDeleteFiles(
+    void runDeleteFiles(
       {
         activeFile: remainingScreen,
         canvasFrameGeometryById: designDataJsonRef.current

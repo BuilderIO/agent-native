@@ -212,7 +212,7 @@ export function AgentContextLine({ documentId }: { documentId: string }) {
       {open ? (
         <ul
           id={listId}
-          className="-mx-1.5 max-h-[260px] overflow-y-auto overflow-x-hidden px-1.5 pb-0.5"
+          className="-mx-1.5 max-h-65 overflow-y-auto overflow-x-hidden px-1.5 pb-0.5"
         >
           {rows.map((row) => {
             const expanded = detailKey === row.key;
@@ -220,7 +220,7 @@ export function AgentContextLine({ documentId }: { documentId: string }) {
             const item = row.leaveOutItem;
             return (
               <li key={row.key}>
-                <div className="-mx-1.5 flex h-[26px] min-w-0 items-center gap-1">
+                <div className="-mx-1.5 flex h-6.5 min-w-0 items-center gap-1">
                   <button
                     type="button"
                     aria-expanded={expanded}

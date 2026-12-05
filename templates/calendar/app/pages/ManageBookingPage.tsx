@@ -119,7 +119,7 @@ export function ManageBookingPage() {
   if (isCancelled) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen px-4 text-center">
-        <IconCircleCheck className="h-16 w-16 text-emerald-600 dark:text-emerald-400 mb-4" />
+        <IconCircleCheck className="h-16 w-16 text-success dark:text-emerald-400 mb-4" />
         <h1 className="text-2xl font-semibold">
           {t("manageBooking.cancelled")}
         </h1>

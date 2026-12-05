@@ -384,7 +384,7 @@ export function GoogleConnectBanner({
         <h2 className="text-[15px] font-medium text-foreground">
           {t("googleConnect.connectGoogleCalendar")}
         </h2>
-        <p className="mt-2 max-w-xs text-[13px] text-muted-foreground leading-relaxed">
+        <p className="mt-2 max-w-xs text-2 text-muted-foreground leading-relaxed">
           {t("googleConnect.syncEventsDescription")}
         </p>
         <GoogleServicesCard appId="calendar" className="mt-6" />
@@ -392,7 +392,7 @@ export function GoogleConnectBanner({
           <Button
             size="sm"
             variant="outline"
-            className="mt-6 gap-2 px-4 text-[13px] font-medium"
+            className="mt-6 gap-2 px-4 text-2 font-medium"
             onClick={() => void googleStatus.refetch()}
             disabled={googleStatus.isFetching}
           >
@@ -401,7 +401,7 @@ export function GoogleConnectBanner({
         ) : googleConfigured || canOfferOAuthSetup ? (
           <Button
             size="sm"
-            className="mt-6 gap-2 px-4 text-[13px] font-medium"
+            className="mt-6 gap-2 px-4 text-2 font-medium"
             onClick={handleConnect}
             disabled={
               authUrl.isLoading ||
@@ -542,7 +542,7 @@ export function GoogleConnectBanner({
             <IconCalendarCheck className="h-3 w-3 text-white/40" />
           </div>
           <div className="flex min-w-0 flex-col">
-            <p className="text-[13px] font-medium leading-tight text-foreground/80">
+            <p className="text-2 font-medium leading-tight text-foreground/80">
               {allConfigured
                 ? t("googleConnect.readyToConnect")
                 : t("googleConnect.connectToSync")}
@@ -778,7 +778,7 @@ function SetupWizard({
             <div className="flex items-start gap-2.5">
               <div className="mt-0.5 shrink-0">
                 {isCompleted ? (
-                  <IconCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <IconCheck className="h-3.5 w-3.5 text-success dark:text-emerald-400" />
                 ) : isActive ? (
                   <IconCircle className="h-3.5 w-3.5 text-primary fill-primary" />
                 ) : (
@@ -889,7 +889,7 @@ function SetupWizard({
                     )}
 
                     {step.showUpload && allConfigured && (
-                      <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400">
+                      <div className="flex items-center gap-2 text-xs text-success dark:text-emerald-400">
                         <IconCheck className="h-3.5 w-3.5" />
                         {t("googleConnect.credentialsConfiguredSignIn")}
                       </div>

@@ -391,7 +391,7 @@ function ClipsExtensionAuthBridge() {
   return (
     <Dialog open={showAuthSuccess} onOpenChange={setShowAuthSuccess}>
       <DialogContent className="max-w-sm text-center sm:text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/10 text-emerald-500">
           <IconCheck className="h-9 w-9" strokeWidth={2.5} />
         </div>
         <DialogHeader className="items-center text-center sm:text-center">

@@ -251,7 +251,7 @@ export default function KnowledgeRoute() {
               <TableBody>
                 {filteredRows.map((row) => (
                   <TableRow key={row.id}>
-                    <TableCell className="min-w-[320px]">
+                    <TableCell className="min-w-80">
                       <div>
                         <div className="flex items-center gap-2">
                           <p className="font-medium">{row.title}</p>

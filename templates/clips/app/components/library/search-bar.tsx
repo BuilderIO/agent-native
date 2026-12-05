@@ -248,7 +248,7 @@ export function SearchBar({ className, side = "right" }: SearchBarProps) {
             ) : (
               <Kbd
                 aria-hidden="true"
-                className="absolute end-1.5 top-1/2 h-5 -translate-y-1/2 px-1 font-mono text-[10px]"
+                className="absolute end-1.5 top-1/2 h-5 -translate-y-1/2 px-1 font-mono text-0"
               >
                 /
               </Kbd>
@@ -320,7 +320,7 @@ export function SearchBar({ className, side = "right" }: SearchBarProps) {
                         {highlight(hit.snippet, query)}
                       </div>
                     ) : null}
-                    <div className="mt-1 flex items-center gap-1.5 text-[10px] text-muted-foreground/80">
+                    <div className="mt-1 flex items-center gap-1.5 text-0 text-muted-foreground/80">
                       <span className="uppercase tracking-wide">
                         {matchLabel(hit, t)}
                       </span>

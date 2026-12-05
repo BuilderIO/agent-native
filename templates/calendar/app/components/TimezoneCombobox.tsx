@@ -195,7 +195,7 @@ export function TimezoneCombobox({
       >
         <Command>
           <CommandInput placeholder={t("timezone.searchPlaceholder")} />
-          <CommandList className="max-h-[320px]">
+          <CommandList className="max-h-80">
             <CommandEmpty>{t("timezone.empty")}</CommandEmpty>
             {groups.map((group) => (
               <CommandGroup key={group.region} heading={group.region}>

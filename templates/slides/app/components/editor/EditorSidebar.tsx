@@ -335,10 +335,10 @@ function PresenceAvatarTip({
           )}
         </div>
         <div className="flex flex-col min-w-0">
-          <span className="text-[12px] font-medium text-foreground leading-tight">
+          <span className="text-xs font-medium text-foreground leading-tight">
             {user.name}
           </span>
-          <span className="text-[10px] text-muted-foreground truncate">
+          <span className="text-0 text-muted-foreground truncate">
             {user.email}
           </span>
         </div>
@@ -529,7 +529,7 @@ const SortableSlideThumb = memo(function SortableSlideThumb({
           >
             {/* Index and slide presence share the fixed rail so presence does not resize the row. */}
             <div className="relative flex-shrink-0 w-4 self-stretch">
-              <span className="block text-center text-[10px] font-medium leading-5 text-muted-foreground/70">
+              <span className="block text-center text-0 font-medium leading-5 text-muted-foreground/70">
                 {index + 1}
               </span>
               {(showAiMarker || humanPresenceUsers.length > 0) && (
@@ -694,7 +694,7 @@ function GeneratingSlideSkeleton({
       onClick={onSelect}
     >
       <div className="flex w-full items-start gap-1.5 rounded-lg p-1.5">
-        <span className="flex flex-shrink-0 flex-col items-center gap-1 text-center text-[10px] font-medium leading-5 text-muted-foreground/70">
+        <span className="flex flex-shrink-0 flex-col items-center gap-1 text-center text-0 font-medium leading-5 text-muted-foreground/70">
           {index + 1}
           <AiEditingMarker className="size-4 text-[8px]" />
         </span>

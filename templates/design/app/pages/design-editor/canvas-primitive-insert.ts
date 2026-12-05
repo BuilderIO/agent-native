@@ -1350,7 +1350,7 @@ export function appendCanvasPrimitiveToHtml(
     element.style.position = "absolute";
     element.style.left = `${hostLeft}px`;
     element.style.top = `${hostTop}px`;
-    if (primitive.kind === "text") {
+    if (primitive.kind === "text" && primitive.autoSize) {
       element.style.width = "max-content";
       element.style.height = "auto";
     } else {
@@ -1381,7 +1381,10 @@ export function appendCanvasPrimitiveToHtml(
       );
     } else if (primitive.kind === "text") {
       element.textContent = primitive.text ?? "";
-      element.style.display = "inline-block";
+      element.style.display = primitive.autoSize ? "inline-block" : "flex";
+      if (!primitive.autoSize) {
+        element.style.alignItems = "flex-start";
+      }
       const boardSurfaceIsLight =
         options?.isBoardTarget === true
           ? resolveDestinationBackgroundLightnessOrNull([

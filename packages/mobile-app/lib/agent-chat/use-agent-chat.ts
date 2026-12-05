@@ -1946,7 +1946,7 @@ export function useAgentChat(
       baseUrlRef.current = nextBaseUrl;
       pendingForkRetryRef.current = null;
       pendingQueuedAckRef.current = null;
-      void refreshChatEligibility();
+      refreshChatEligibility();
       setThreadId(nextThreadId);
       setBaseUrl(nextBaseUrl);
       lastPromptRef.current = null;
@@ -2101,7 +2101,7 @@ export function useAgentChat(
       threadIdRef.current = nextThreadId;
       pendingForkRetryRef.current = null;
       pendingQueuedAckRef.current = null;
-      void refreshChatEligibility();
+      refreshChatEligibility();
       setBaseUrl(resolvedBaseUrl);
       setThreadId(nextThreadId);
       lastPromptRef.current = null;
@@ -2372,7 +2372,7 @@ export function useAgentChat(
     newChat,
     openThread,
     clearAuthRequired,
-    refreshChatEligibility: () => void refreshChatEligibility(),
+    refreshChatEligibility: () => refreshChatEligibility(),
     getRunId,
   };
 }

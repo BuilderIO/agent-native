@@ -59,7 +59,7 @@ export function FirstRunStart({
   return (
     <div
       data-design-first-run
-      className="mx-auto flex w-full max-w-[260px] flex-col gap-2 pt-1"
+      className="mx-auto flex w-full max-w-65 flex-col gap-2 pt-1"
       aria-busy={busy}
     >
       {templatesQuery.isLoading

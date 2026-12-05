@@ -309,7 +309,7 @@ describe("collaborative toolbar persistence", () => {
         `button[aria-label="${label}: editor.color.red"]`,
       )!;
       expect(choice).not.toBeNull();
-      act(() =>
+      void act(() =>
         choice.dispatchEvent(
           new PointerEvent("pointerdown", {
             bubbles: true,
@@ -464,10 +464,10 @@ describe("collaborative toolbar persistence", () => {
       act(() => editor.view.dispatch(editor.state.tr.insertText("Local ", 1)));
       await settle();
       expect(observed).toHaveBeenCalledTimes(observedAfterPeer);
-      act(() => editor.commands.undo());
+      void act(() => editor.commands.undo());
       await settle();
       expect(observed).toHaveBeenCalledTimes(observedAfterPeer);
-      act(() => editor.commands.blur());
+      void act(() => editor.commands.blur());
 
       act(() =>
         setAuthoritativeSnapshot(

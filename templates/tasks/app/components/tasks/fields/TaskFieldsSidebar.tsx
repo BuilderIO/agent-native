@@ -150,7 +150,7 @@ function TaskFieldsSidebarPanel({
       </section>
 
       {fields.length === 0 ? (
-        <div className="m-3 rounded-lg border border-dashed border-border p-6 text-center text-[13px] text-muted-foreground">
+        <div className="m-3 rounded-lg border border-dashed border-border p-6 text-center text-2 text-muted-foreground">
           {t("taskFields.noFieldsDefined")}
         </div>
       ) : (
@@ -195,7 +195,7 @@ function TaskFieldEditorSection({
   return (
     <section className="grid gap-2 border-b border-border/70 px-3 py-3 last:border-b-0">
       <div className="flex min-w-0 items-center justify-between gap-2">
-        <Label className="min-w-0 truncate text-[13px] font-medium">
+        <Label className="min-w-0 truncate text-2 font-medium">
           {field.title}
         </Label>
       </div>

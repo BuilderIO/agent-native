@@ -11,6 +11,11 @@ import {
 } from "./_design-spotlight.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description:
     "Stop the spotlight on a design for everyone, which also cancels its pending answers and takeover requests. The spotlighter, or anyone with editor access, can stop it. Returns stopped false when no spotlight was live.",
   schema: z.object({ designId: z.string().min(1).describe("Design ID.") }),

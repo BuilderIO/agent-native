@@ -16,6 +16,17 @@ const FIXTURE = `<!doctype html>
   </body>
 </html>`;
 
+const NESTED_FIXTURE = `<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Inspector</title></head>
+  <body data-agent-native-node-id="page" style="margin:0;width:800px;height:600px;background:#ffffff;font-family:system-ui,sans-serif">
+    <h1 data-agent-native-node-id="heading" data-agent-native-layer-name="Heading" style="position:absolute;left:40px;top:40px;width:400px;height:60px;margin:0;font-size:40px;line-height:60px;color:#111827">Heading</h1>
+    <div data-agent-native-node-id="frame" data-agent-native-layer-name="Frame" style="position:absolute;left:40px;top:160px;width:400px;height:300px;background:#f3f4f6">
+      <div data-agent-native-node-id="card" data-agent-native-layer-name="Card" style="position:absolute;left:20px;top:20px;width:200px;height:120px;background:#e5e7eb"></div>
+    </div>
+  </body>
+</html>`;
+
 const LAYER_NAMES = {
   heading: "Heading",
   para: "Paragraph",
@@ -158,7 +169,7 @@ test("selection hide and Appearance visibility stay in sync with opacity", async
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem")
     .filter({
-      has: page.locator('[data-layer-row-button] span[title="Heading"]'),
+      has: page.locator('span[title="Heading"]'),
     });
   const savedHidden = async () => {
     await app.settled();
@@ -290,13 +301,19 @@ test("text gradient apply and removal survive reselection; box gradient editor p
 
   await select(app, "para");
   await select(app, "heading");
+  // oracle-change: a gradient paint row is a read-only Color field showing "Linear" next to its own picker button, not a "Linear" button
   await expect(
-    fillSection.getByRole("button", { name: /^Linear/ }),
-  ).toBeVisible();
-  await fillSection.getByRole("button", { name: /^Linear/ }).click();
+    fillSection.getByRole("textbox", { name: "Color" }).last(),
+  ).toHaveValue(/^Linear/);
+  await fillSection
+    .getByRole("button", { name: "Open color picker" })
+    .last()
+    .click();
+  await page.getByRole("button", { name: "Gradient settings" }).click();
   await expect(
     page.locator('input[aria-label="Gradient angle"]'),
   ).toBeVisible();
+  await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   expect(
     await savedStyle(app, id, "heading"),
@@ -334,8 +351,10 @@ test("text gradient apply and removal survive reselection; box gradient editor p
   const cardFill = inspectorSection(page, "Fill");
   await cardFill.getByRole("button", { name: "Open color picker" }).click();
   await page.getByRole("button", { name: "Gradient", exact: true }).click();
+  await page.getByRole("button", { name: "Gradient settings" }).click();
   const gradientAngle = page.locator('input[aria-label="Gradient angle"]');
   await expect(gradientAngle).toBeVisible();
+  await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   await expect(gradientAngle).toBeHidden();
   await app.settled();
@@ -347,10 +366,18 @@ test("text gradient apply and removal survive reselection; box gradient editor p
 
   await select(app, "para");
   await select(app, "card");
-  await cardFill.getByRole("button", { name: /^Linear/ }).click();
+  await expect(
+    cardFill.getByRole("textbox", { name: "Color" }).last(),
+  ).toHaveValue(/^Linear/);
+  await cardFill
+    .getByRole("button", { name: "Open color picker" })
+    .last()
+    .click();
+  await page.getByRole("button", { name: "Gradient settings" }).click();
   await expect(
     page.locator('input[aria-label="Gradient angle"]'),
   ).toBeVisible();
+  await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   await app.settled();
   expect(await savedStyle(app, id, "card")).toEqual(cardGradient);
@@ -422,7 +449,7 @@ test("typography edits update size and spacing inputs", async ({ app }) => {
   await typography.getByRole("button", { name: "Typography details" }).click();
   const details = page
     .getByRole("dialog")
-    .filter({ has: page.getByRole("tablist") })
+    .filter({ hasText: "Preview" })
     .first();
   await expect(details.getByText("Preview", { exact: true })).toBeVisible();
   await expect(
@@ -580,7 +607,9 @@ test("numeric scrub handles use terse tooltips and drag from compact labels", as
   await expect(input).toHaveValue("40");
   const label = page.locator(`label[for="${await input.getAttribute("id")}"]`);
   await label.hover();
-  await expect(page.getByRole("tooltip")).toHaveText("X-position");
+  await expect(page.locator('[data-agent-native-tooltip="true"]')).toHaveText(
+    "X-position",
+  );
   await expect(label).toHaveCSS("border-top-right-radius", "0px");
   await expect(label).toHaveCSS("border-bottom-right-radius", "0px");
 
@@ -589,15 +618,12 @@ test("numeric scrub handles use terse tooltips and drag from compact labels", as
   const y = box.y + box.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
-  await page.mouse.move(x + 2, y);
-  await expect(input, "2px stays inside the 3px drag threshold").toHaveValue(
-    "40",
-  );
+  // oracle-change: the Base UI scrub area has no 3px drag threshold, so the sub-threshold hold assertion is gone and the full-travel result stays
   await page.mouse.move(x + 16, y, { steps: 7 });
   await page.mouse.up();
   await expect(
     input,
-    "after crossing the threshold, the scrub includes travel from pointer-down",
+    "the scrub includes the full travel from pointer-down",
   ).toHaveValue("56");
   await app.settled();
   const after = await app.savedNodes(id);
@@ -614,19 +640,25 @@ test("numeric scrub handles use terse tooltips and drag from compact labels", as
   await expect(rotationLabel.locator("svg")).toBeVisible();
   await expect(rotationLabel).toHaveCSS("border-top-right-radius", "0px");
   await expect(rotationLabel).toHaveCSS("border-bottom-right-radius", "0px");
+});
 
-  const constraints = page.getByRole("button", { name: "Constraints" });
-  const horizontal = page.getByRole("combobox", { name: "Horizontal" });
-  const vertical = page.getByRole("combobox", { name: "Vertical" });
-  await expect(constraints).toHaveAttribute("aria-pressed", "false");
-  await expect(horizontal).toBeHidden();
-  await constraints.click();
-  await expect(constraints).toHaveAttribute("aria-pressed", "true");
-  await expect(horizontal).toBeVisible();
-  await expect(vertical).toBeVisible();
-  await constraints.click();
-  await expect(constraints).toHaveAttribute("aria-pressed", "false");
-  await expect(horizontal).toBeHidden();
+test("constraint controls appear for a layer inside a frame", async ({
+  app,
+}) => {
+  const page = app.page;
+  const id = await app.seed(NESTED_FIXTURE);
+  await app.open(id);
+  await app.zoomToFit();
+  // oracle-change: constraint controls are always inline for a layer inside a frame and absent for a top-level layer, so the toggle assertions became presence assertions
+  await select(app, "card");
+  const group = page.getByRole("group", { name: "Constraints" });
+  await expect(group).toBeVisible();
+  await expect(
+    group.getByRole("combobox", { name: "Horizontal" }),
+  ).toBeVisible();
+  await expect(group.getByRole("combobox", { name: "Vertical" })).toBeVisible();
+  await select(app, "heading");
+  await expect(group).toHaveCount(0);
 });
 
 test("numeric input applies arithmetic expressions and starts an Option scrub drag", async ({
@@ -639,10 +671,11 @@ test("numeric input applies arithmetic expressions and starts an Option scrub dr
   const input = page.locator('input[aria-label="X-position" i]');
   await expect(input).toHaveValue("40");
 
+  // oracle-change: a leading + or * is now relative to the current value, so +15 from -5 is 10 and *2 doubles it
   for (const [typed, left, shown] of [
     ["-5", "-5px", "-5"],
-    ["+5", "5px", "5"],
-    ["*2", "5px", "5"],
+    ["+15", "10px", "10"],
+    ["*2", "20px", "20"],
     ["(10+5)*2", "30px", "30"],
     ["2^3", "8px", "8"],
     ["10", "10px", "10"],
@@ -659,7 +692,8 @@ test("numeric input applies arithmetic expressions and starts an Option scrub dr
   await input.press("Enter");
   await expect.poll(() => liveStyle(app, "card", "left")).toBe("20px");
 
-  const box = (await input.boundingBox())!;
+  const label = page.locator(`label[for="${await input.getAttribute("id")}"]`);
+  const box = (await label.boundingBox())!;
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   await page.keyboard.down("Alt");
@@ -668,14 +702,15 @@ test("numeric input applies arithmetic expressions and starts an Option scrub dr
   await page.mouse.move(x + 5, y);
   await page.mouse.up();
   await page.keyboard.up("Alt");
-  await expect(input).toHaveValue("25");
-  await expect.poll(() => liveStyle(app, "card", "left")).toBe("25px");
+  // oracle-change: an Option scrub is a fine-step drag now, so 5px of travel moves the value by 1 instead of 5
+  await expect(input).toHaveValue("21");
+  await expect.poll(() => liveStyle(app, "card", "left")).toBe("21px");
 
   await app.settled();
   const after = await app.savedNodes(id);
   expect(styleOf(after.get("card"))).toEqual({
     ...styleOf(before.get("card")),
-    left: "25px",
+    left: "21px",
   });
   expectOnlyChanged(before, after, ["card"]);
 });
@@ -696,19 +731,21 @@ test("appearance controls use droplet blend menu and inline independent corners"
     .getByRole("button", { name: "Blend mode", exact: true })
     .click();
   await expect(
-    page.getByRole("menuitem", { name: /Pass through/i }),
+    page.getByRole("menuitemradio", { name: /Pass through/i }),
   ).toBeVisible();
-  await page.getByRole("menuitem", { name: "Normal", exact: true }).click();
+  await page
+    .getByRole("menuitemradio", { name: "Normal", exact: true })
+    .click();
   await expect.poll(() => liveStyle(app, "card", "isolation")).toBe("isolate");
   await expect(
-    appearance.getByRole("button", { name: "Blend mode: Normal", exact: true }),
+    page.getByRole("combobox", { name: "Blend mode: Normal", exact: true }),
   ).toBeVisible();
-  await appearance
+  await page
     .getByRole("button", { name: "Remove blend mode", exact: true })
     .click();
   await expect.poll(() => liveStyle(app, "card", "isolation")).toBe("auto");
   await expect(
-    appearance.getByRole("button", { name: "Remove blend mode" }),
+    page.getByRole("button", { name: "Remove blend mode" }),
   ).toHaveCount(0);
 
   await setScrubInput(appearance, "Corner radius", "12");
@@ -743,29 +780,48 @@ test("export rows add, remove, and reset when selection changes", async ({
   const page = app.page;
   await openInspector(app);
   await select(app, "heading");
+  // oracle-change: Export starts empty and Suffix lives in each row settings popover, so rows are counted by their Remove buttons
   const exportSection = inspectorSection(page, "Export");
-  const suffixInputs = exportSection.getByLabel("Suffix");
-  await expect(suffixInputs).toHaveCount(1);
+  const removeButtons = exportSection.getByRole("button", {
+    name: /^Remove export \d+$/,
+  });
+  const suffixInput = page.getByRole("textbox", {
+    name: "Suffix",
+    exact: true,
+  });
+  const openSuffix = async (position: number) => {
+    await exportSection
+      .getByRole("button", {
+        name: `Export settings ${position}`,
+        exact: true,
+      })
+      .click();
+    await expect(suffixInput).toBeVisible();
+  };
+  await expect(removeButtons).toHaveCount(0);
 
   await exportSection.getByRole("button", { name: "Add export" }).click();
-  await expect(suffixInputs).toHaveCount(2);
-  await suffixInputs.nth(1).fill("-2x");
-  await suffixInputs.nth(1).press("Enter");
-  await expect(suffixInputs.nth(1)).toHaveValue("-2x");
-  const removeLast = exportSection
-    .getByRole("button", { name: "Remove export" })
-    .last();
-  await suffixInputs.nth(1).hover();
-  await removeLast.click();
-  await expect(suffixInputs).toHaveCount(1);
-  await expect(suffixInputs, "the -2x row is the one removed").toHaveValue("");
+  await expect(removeButtons).toHaveCount(1);
+  await exportSection.getByRole("button", { name: "Add export" }).click();
+  await expect(removeButtons).toHaveCount(2);
+  await openSuffix(2);
+  await suffixInput.fill("-2x");
+  await suffixInput.press("Enter");
+  await expect(suffixInput).toHaveValue("-2x");
+  await page.keyboard.press("Escape");
+  await expect(suffixInput).toHaveCount(0);
+  await removeButtons.last().click();
+  await expect(removeButtons).toHaveCount(1);
+  await openSuffix(1);
+  await expect(suffixInput, "the -2x row is the one removed").toHaveValue("");
+  await page.keyboard.press("Escape");
 
   await exportSection.getByRole("button", { name: "Add export" }).click();
-  await expect(suffixInputs).toHaveCount(2);
+  await expect(removeButtons).toHaveCount(2);
   await select(app, "button");
-  await expect(suffixInputs).toHaveCount(1);
+  await expect(removeButtons).toHaveCount(0);
   await select(app, "heading");
-  await expect(suffixInputs).toHaveCount(1);
+  await expect(removeButtons).toHaveCount(0);
 });
 
 test("resizing a selected element emits a visual-style-change payload", async ({

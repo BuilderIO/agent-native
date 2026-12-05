@@ -186,11 +186,11 @@ function AliasPopover({
     >
       {/* Header */}
       <div className="flex items-center gap-2 border-b border-border px-3 py-2.5">
-        <IconUsersGroup className="size-4 shrink-0 text-indigo-400" />
-        <span className="flex-1 truncate text-[13px] font-semibold text-foreground">
+        <IconUsersGroup className="size-4 shrink-0 text-brand-8" />
+        <span className="flex-1 truncate text-2 font-semibold text-foreground">
           {alias.name}
         </span>
-        <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-[11px] font-medium text-indigo-300">
+        <span className="rounded-full bg-brand-9/15 px-2 py-0.5 text-[11px] font-medium text-indigo-300">
           {t("mail.recipients.recipientCount", {
             count: alias.emails.length,
           })}
@@ -223,16 +223,16 @@ function AliasPopover({
         </Tooltip>
       </div>
       {/* Email list */}
-      <div className="max-h-[180px] overflow-y-auto p-1.5">
+      <div className="max-h-45 overflow-y-auto p-1.5">
         {alias.emails.map((email) => (
           <div
             key={email}
             className="flex items-center gap-2.5 rounded-lg px-2 py-1.5"
           >
-            <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-[10px] font-semibold uppercase text-indigo-300">
+            <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-9/20 text-[10px] font-semibold uppercase text-indigo-300">
               {email[0]}
             </div>
-            <span className="truncate text-[12px] text-muted-foreground">
+            <span className="truncate text-xs text-muted-foreground">
               {email}
             </span>
           </div>
@@ -263,10 +263,10 @@ function SaveAliasModal({ emails, onClose }: SaveAliasModalProps) {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-sm">
         <DialogHeader>
-          <DialogTitle className="text-[14px]">
+          <DialogTitle className="text-sm">
             {t("mail.recipients.saveAsAlias")}
           </DialogTitle>
-          <DialogDescription className="text-[12px]">
+          <DialogDescription className="text-xs">
             {t("mail.recipients.createReusableGroup", {
               count: emails.length,
             })}
@@ -287,7 +287,7 @@ function SaveAliasModal({ emails, onClose }: SaveAliasModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg px-3 py-1.5 text-[13px] text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="rounded-lg px-3 py-1.5 text-2 text-muted-foreground hover:bg-accent hover:text-foreground"
           >
             {t("mail.compose.cancel")}
           </button>
@@ -295,7 +295,7 @@ function SaveAliasModal({ emails, onClose }: SaveAliasModalProps) {
             type="button"
             onClick={handleSave}
             disabled={!name.trim() || createAlias.isPending}
-            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-[13px] font-medium text-white hover:opacity-90 disabled:opacity-40"
+            className="rounded-lg bg-brand-10 px-3 py-1.5 text-[13px] font-medium text-white hover:opacity-90 disabled:opacity-40"
           >
             {createAlias.isPending
               ? t("mail.recipients.saving")
@@ -607,7 +607,7 @@ export function RecipientInput({
               width: dropdownPos.width,
             }}
           >
-            <div className="max-h-[200px] overflow-y-auto p-1">
+            <div className="max-h-50 overflow-y-auto p-1">
               {filteredAliases.slice(0, 4).map((alias, i) => (
                 <button
                   key={`alias-${alias.id}`}
@@ -617,10 +617,10 @@ export function RecipientInput({
                   aria-selected={i === selectedIndex}
                   type="button"
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-md px-3 py-1.5 text-left text-[13px] transition-colors",
+                    "flex w-full items-center gap-2.5 rounded-md px-3 py-1.5 text-left text-2 transition-colors",
                     i === selectedIndex
-                      ? "bg-indigo-500/12 text-indigo-200"
-                      : "bg-indigo-500/6 hover:bg-indigo-500/12",
+                      ? "bg-brand-9/12 text-indigo-200"
+                      : "bg-indigo-500/6 hover:bg-brand-9/12",
                   )}
                   onMouseEnter={() => setSelectedIndex(i)}
                   onMouseDown={(e) => {
@@ -628,11 +628,11 @@ export function RecipientInput({
                     addAliasToken(alias);
                   }}
                 >
-                  <IconUsersGroup className="size-3.5 shrink-0 text-indigo-400" />
-                  <span className="flex-1 truncate font-medium text-indigo-200">
+                  <IconUsersGroup className="size-3.5 shrink-0 text-brand-8" />
+                  <span className="flex-1 truncate font-medium text-brand-6">
                     {alias.name}
                   </span>
-                  <span className="shrink-0 text-[11px] text-indigo-400/70">
+                  <span className="shrink-0 text-[11px] text-brand-8/70">
                     {t("mail.recipients.peopleCount", {
                       count: alias.emails.length,
                     })}
@@ -652,7 +652,7 @@ export function RecipientInput({
                       aria-selected={globalIndex === selectedIndex}
                       type="button"
                       className={cn(
-                        "flex w-full items-center justify-between gap-4 rounded-md px-3 py-1.5 text-left text-[13px] transition-colors",
+                        "flex w-full items-center justify-between gap-4 rounded-md px-3 py-1.5 text-left text-2 transition-colors",
                         globalIndex === selectedIndex
                           ? "bg-accent text-accent-foreground"
                           : "hover:bg-accent/50",
@@ -672,7 +672,7 @@ export function RecipientInput({
                       {contact.name !== contact.email && (
                         <span
                           data-an-mask
-                          className="truncate text-[12px] text-muted-foreground/60 shrink-0"
+                          className="truncate text-xs text-muted-foreground/60 shrink-0"
                         >
                           {contact.email}
                         </span>
@@ -694,7 +694,7 @@ export function RecipientInput({
       ref={containerRef}
       className={cn(
         "relative flex-1 rounded-md transition-colors",
-        isDropTarget && "bg-indigo-500/8 ring-1 ring-inset ring-indigo-400/50",
+        isDropTarget && "bg-brand-9/8 ring-1 ring-inset ring-indigo-400/50",
       )}
       onDragOver={canDrag ? handleContainerDragOver : undefined}
       onDragLeave={canDrag ? handleContainerDragLeave : undefined}
@@ -716,13 +716,13 @@ export function RecipientInput({
                   canDrag ? (e) => handleChipDragStart(e, r) : undefined
                 }
                 className={cn(
-                  "flex items-center gap-0.5 rounded-md border border-indigo-500/35 bg-indigo-500/18 px-2 py-0.5 text-xs",
+                  "flex items-center gap-0.5 rounded-md border border-brand-9/35 bg-indigo-500/18 px-2 py-0.5 text-xs",
                   canDrag && "cursor-grab active:cursor-grabbing",
                 )}
               >
                 <button
                   type="button"
-                  className="flex items-center gap-1 text-indigo-200 hover:text-indigo-100 transition-colors"
+                  className="flex items-center gap-1 text-brand-6 hover:text-indigo-100 transition-colors"
                   onClick={(e) => {
                     const anchor = e.currentTarget.closest("span");
                     if (alias && anchor instanceof HTMLElement) {
@@ -731,11 +731,11 @@ export function RecipientInput({
                   }}
                 >
                   <IconUsersGroup className="size-3 shrink-0" />
-                  <span className="max-w-[140px] truncate font-medium">
+                  <span className="max-w-35 truncate font-medium">
                     {displayName}
                   </span>
                   {count > 0 && (
-                    <span className="rounded-full bg-indigo-500/25 px-1.5 py-px text-[10px] font-medium text-indigo-300">
+                    <span className="rounded-full bg-brand-9/25 px-1.5 py-px text-[10px] font-medium text-indigo-300">
                       {count}
                     </span>
                   )}
@@ -746,7 +746,7 @@ export function RecipientInput({
                     recipient: displayName,
                   })}
                   onClick={() => removeRecipient(i)}
-                  className="ml-0.5 rounded-sm p-0.5 text-indigo-400 hover:bg-indigo-500/20 transition-colors"
+                  className="ml-0.5 rounded-sm p-0.5 text-brand-8 hover:bg-indigo-500/20 transition-colors"
                 >
                   <IconX className="size-2.5" />
                 </button>
@@ -767,7 +767,7 @@ export function RecipientInput({
                 canDrag && "cursor-grab active:cursor-grabbing",
               )}
             >
-              <span className="max-w-[180px] truncate">{r}</span>
+              <span className="max-w-45 truncate">{r}</span>
               <button
                 type="button"
                 aria-label={t("mail.recipients.removeRecipient", {
@@ -813,7 +813,7 @@ export function RecipientInput({
           onPaste={handlePaste}
           onKeyDown={handleKeyDown}
           placeholder={recipients.length === 0 ? placeholder : ""}
-          className="min-w-[120px] flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          className="min-w-30 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           autoFocus={autoFocus}
         />
         {canSaveAlias && (

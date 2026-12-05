@@ -14188,7 +14188,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           }}
         >
           <div className="flex h-full w-full items-start justify-between rounded-lg bg-fill-neutral/20 p-2">
-            <span className="max-w-[190px] truncate type-label text-fg">
+            <span className="max-w-47.5 truncate type-label text-fg">
               {duplicatePreview.count > 1
                 ? `${duplicatePreview.display} +${duplicatePreview.count - 1}`
                 : duplicatePreview.display}
@@ -14634,7 +14634,7 @@ function PenPathOverlay({
           key={`anchor-${index}`}
           data-pen-anchor
           className={cn(
-            "absolute rounded-[2px] border shadow-sm",
+            "absolute rounded-xs border shadow-sm",
             index === 0 && closeHover
               ? "scale-125 border-fill-brand bg-fill-brand ring-4 ring-fill-brand-subtle"
               : "border-fill-brand bg-fg-on-brand",
@@ -14767,7 +14767,7 @@ function VectorEditOverlay({
           key={`vector-anchor-${index}`}
           data-vector-anchor
           className={cn(
-            "pointer-events-auto absolute rounded-[2px] border shadow-sm border-fill-brand bg-fg-on-brand",
+            "pointer-events-auto absolute rounded-xs border shadow-sm border-fill-brand bg-fg-on-brand",
             selectedAnchorIndex === index && "ring-2 ring-fill-brand",
           )}
           style={{
@@ -14981,7 +14981,7 @@ function GradientEditOverlay({
                 : "Gradient end" /* i18n-ignore */
             }
             aria-valuenow={Math.round(gradient.angle)}
-            className="pointer-events-auto absolute cursor-move rounded-[2px] border bg-fg-on-brand border-fill-brand shadow"
+            className="pointer-events-auto absolute cursor-move rounded-xs border bg-fg-on-brand border-fill-brand shadow"
             style={{
               left: point.x - endpointSize / 2,
               top: point.y - endpointSize / 2,

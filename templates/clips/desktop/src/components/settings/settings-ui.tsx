@@ -57,7 +57,7 @@ export function SettingsRow({
   return (
     <div
       className={cn(
-        "relative grid min-h-[46px] min-w-0 items-center gap-4 px-3.5 py-2.5",
+        "relative grid min-h-11.5 min-w-0 items-center gap-4 px-3.5 py-2.5",
         "after:absolute after:inset-x-3.5 after:bottom-0 after:h-px after:bg-border/50 after:content-[''] last:after:hidden",
         stacked
           ? "grid-cols-[minmax(0,1fr)] items-start gap-2"

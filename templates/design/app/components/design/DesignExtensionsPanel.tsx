@@ -881,7 +881,7 @@ export function AssetLibraryPanel({
           value="media"
           className="m-0 flex min-h-0 flex-1 flex-col overflow-hidden"
         >
-          <div className="relative min-h-[540px] flex-1 overflow-hidden bg-surface-app">
+          <div className="relative min-h-135 flex-1 overflow-hidden bg-surface-app">
             {!assetPickerReady && (
               <div className="absolute inset-0 z-10 p-2.5">
                 <Skeleton />

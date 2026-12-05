@@ -172,7 +172,7 @@ beforeAll(async () => {
   getDb = dbModule.getDb;
   schema = dbModule.schema;
   await (await import("../plugins/db.js")).default(undefined as never);
-  await (await import("../plugins/suggested-edits.js")).default();
+  (await import("../plugins/suggested-edits.js")).default();
   const { registerFeatureFlags } =
     await import("@agent-native/core/feature-flags");
   registerFeatureFlags(

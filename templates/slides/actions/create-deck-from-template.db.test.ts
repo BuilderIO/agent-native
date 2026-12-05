@@ -29,7 +29,7 @@ beforeAll(async () => {
   dbModule = await import("../server/db/index.js");
   create = (await import("./create-deck-from-template.js")).default;
   const plugin = (await import("../server/plugins/db.js")).default;
-  await plugin(undefined as never);
+  plugin(undefined as never);
   await getDbExec().execute(`CREATE TABLE IF NOT EXISTS organizations (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, created_by TEXT NOT NULL,
     created_at BIGINT NOT NULL, identity_authority TEXT, identity_id TEXT

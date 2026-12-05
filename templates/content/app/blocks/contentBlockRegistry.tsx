@@ -326,7 +326,7 @@ function InlinePromptField({
     <div
       data-plan-interactive
       className={cn(
-        "relative inline-flex w-[290px] shrink-0 items-start overflow-hidden rounded-2xl border border-input bg-background shadow-sm transition-colors focus-within:border-ring",
+        "relative inline-flex w-72.5 shrink-0 items-start overflow-hidden rounded-2xl border border-input bg-background shadow-sm transition-colors focus-within:border-ring",
         disabled && "pointer-events-none opacity-40",
       )}
     >
@@ -348,11 +348,11 @@ function InlinePromptField({
             event.currentTarget.blur();
           }
         }}
-        className="max-h-[220px] w-full cursor-text resize-none bg-transparent py-1.5 pl-3 pr-8 text-xs leading-snug text-foreground outline-none placeholder:text-muted-foreground"
+        className="max-h-55 w-full cursor-text resize-none bg-transparent py-1.5 pl-3 pr-8 text-xs leading-snug text-foreground outline-none placeholder:text-muted-foreground"
       />
       <kbd
         aria-hidden
-        className="pointer-events-none absolute right-1.5 top-1.5 rounded border border-border bg-background/80 px-1 font-sans text-[10px] leading-tight text-muted-foreground opacity-60"
+        className="pointer-events-none absolute right-1.5 top-1.5 rounded border border-border bg-background/80 px-1 font-sans text-0 leading-tight text-muted-foreground opacity-60"
       >
         ⏎
       </kbd>

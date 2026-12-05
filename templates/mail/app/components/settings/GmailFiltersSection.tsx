@@ -201,7 +201,7 @@ function FilterSwitch({
 }) {
   return (
     <label className="flex items-center justify-between gap-3 rounded-md border border-border/20 bg-background/40 px-3 py-2">
-      <span className="flex items-center gap-2 text-[13px] text-foreground">
+      <span className="flex items-center gap-2 text-2 text-foreground">
         <Icon className="h-4 w-4 text-muted-foreground" />
         {label}
       </span>
@@ -233,7 +233,7 @@ function FilterEditRow({
   ) => setState((current) => ({ ...current, [key]: value }));
 
   return (
-    <div className="space-y-4 rounded-lg border border-indigo-500/30 bg-indigo-500/5 p-4">
+    <div className="space-y-4 rounded-lg border border-brand-9/30 bg-indigo-500/5 p-4">
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -244,7 +244,7 @@ function FilterEditRow({
             disabled={Boolean(filter) || accounts.length <= 1}
             onValueChange={(value) => setField("account", value)}
           >
-            <SelectTrigger size="sm" className="text-[13px]">
+            <SelectTrigger size="sm" className="text-2">
               <SelectValue placeholder={t("mail.gmailFilters.selectAccount")} />
             </SelectTrigger>
             <SelectContent>
@@ -266,7 +266,7 @@ function FilterEditRow({
             value={state.from}
             onChange={(event) => setField("from", event.target.value)}
             placeholder="alerts@example.com"
-            className="px-3 text-[13px]"
+            className="px-3 text-2"
           />
         </div>
         <div>
@@ -278,7 +278,7 @@ function FilterEditRow({
             value={state.to}
             onChange={(event) => setField("to", event.target.value)}
             placeholder="me@example.com"
-            className="px-3 text-[13px]"
+            className="px-3 text-2"
           />
         </div>
         <div>
@@ -290,7 +290,7 @@ function FilterEditRow({
             value={state.subject}
             onChange={(event) => setField("subject", event.target.value)}
             placeholder="Invoice"
-            className="px-3 text-[13px]"
+            className="px-3 text-2"
           />
         </div>
       </div>
@@ -304,7 +304,7 @@ function FilterEditRow({
           onChange={(event) => setField("query", event.target.value)}
           placeholder='from:alerts@example.com subject:("build failed")'
           rows={2}
-          className="resize-none px-3 py-2 text-[13px]"
+          className="resize-none px-3 py-2 text-2"
         />
       </div>
 
@@ -375,10 +375,10 @@ function FilterEditRow({
             value={state.label}
             onChange={(event) => setField("label", event.target.value)}
             placeholder="Receipts"
-            className="px-3 text-[13px]"
+            className="px-3 text-2"
           />
         </div>
-        <label className="flex items-center gap-2 self-end pb-1.5 text-[12px] text-muted-foreground">
+        <label className="flex items-center gap-2 self-end pb-1.5 text-xs text-muted-foreground">
           <Switch
             checked={state.createLabel}
             onCheckedChange={(value) => setField("createLabel", value)}
@@ -396,7 +396,7 @@ function FilterEditRow({
           value={state.forward}
           onChange={(event) => setField("forward", event.target.value)}
           placeholder="verified-address@example.com"
-          className="px-3 text-[13px]"
+          className="px-3 text-2"
         />
       </div>
 
@@ -452,19 +452,19 @@ function FilterRow({
   return (
     <>
       <div className="group flex items-start gap-3 rounded-lg border border-border/30 bg-card px-4 py-3 hover:border-border/60">
-        <div className="mt-0.5 rounded-md bg-indigo-500/10 p-1.5">
-          <IconFilter className="h-4 w-4 text-indigo-300" />
+        <div className="mt-0.5 rounded-md bg-brand-9/10 p-1.5">
+          <IconFilter className="h-4 w-4 text-brand-7" />
         </div>
         <div className="min-w-0 flex-1">
           <div className="mb-0.5 flex flex-wrap items-center gap-2">
-            <span className="text-[13px] font-semibold text-foreground">
+            <span className="text-2 font-semibold text-foreground">
               {filter.criteriaSummary}
             </span>
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+            <span className="rounded-full bg-muted px-2 py-0.5 text-0 font-medium text-muted-foreground">
               {filter.accountEmail}
             </span>
           </div>
-          <p className="text-[12px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {filter.actionSummary}
           </p>
         </div>
@@ -607,7 +607,7 @@ export function GmailFiltersSection() {
           ))}
 
         {error && !isLoading && (
-          <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-[13px] text-destructive">
+          <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-2 text-destructive">
             {gmailCooldownFromError(error, Date.now())
               ? t("mail.error.rateLimitDescription")
               : (error as Error).message}
@@ -617,7 +617,7 @@ export function GmailFiltersSection() {
         {!isLoading && !error && filters.length === 0 && !showNewForm && (
           <div className="rounded-lg border border-border/20 bg-card/50 py-12 text-center">
             <IconTag className="mx-auto mb-3 h-8 w-8 text-muted-foreground/20" />
-            <p className="text-[13px] text-muted-foreground/50">
+            <p className="text-2 text-muted-foreground/50">
               {t("mail.gmailFilters.noFilters")}
             </p>
           </div>

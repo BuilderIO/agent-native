@@ -114,7 +114,7 @@ async function dragLayerToggle(
   );
   await sourceRow.hover();
   const action = sourceRow
-    .locator('xpath=ancestor::*[@role="treeitem"][1]')
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]')
     .getByRole("button", { name: actionName });
   await expect(action).toBeVisible();
   if (openTooltip) {
@@ -159,7 +159,7 @@ test("Alt-dragging a layer row between two siblings in the Layers panel saves on
   // The panel lists the flex row's children in layout order (Alpha, Beta, Gamma); this drops on the top edge of Gamma's row, between Beta and Gamma.
   const source = (await alphaRow.boundingBox())!;
   const gamma = (await layerRowButton(page, "Gamma Button")
-    .locator('xpath=ancestor::*[@role="treeitem"][1]')
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]')
     .boundingBox())!;
 
   await page.mouse.move(
@@ -340,7 +340,7 @@ test("dragging down the Layers panel's eye column hides every layer the drag cro
   const gammaRow = layerRowButton(page, "Gamma Button");
   await betaRow.hover();
   const betaEye = betaRow
-    .locator('xpath=ancestor::*[@role="treeitem"][1]')
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]')
     .getByRole("button", { name: "Hide layer" });
   await expect(betaEye).toBeVisible();
   const eye = (await betaEye.boundingBox())!;

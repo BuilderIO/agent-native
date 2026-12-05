@@ -590,6 +590,10 @@ export function DesignBottomToolbar({
       onFrameToolDrawsChange("frame");
       onFrame();
     };
+    const selectScreen = () => {
+      onFrameToolDrawsChange("screen");
+      onFrame();
+    };
     return {
       id: "frame",
       active: activeFrameTool !== null,
@@ -606,8 +610,15 @@ export function DesignBottomToolbar({
           label: t("designEditor.tools.frame"),
           icon: <IconFrame />,
           shortcut: shortcut("F"),
-          active: activeFrameTool !== null,
+          active: activeFrameTool === "frame",
           onSelect: selectFrame,
+        },
+        {
+          key: "screen",
+          label: t("designEditor.tools.screen"),
+          icon: <IconDevices />,
+          active: activeFrameTool === "screen",
+          onSelect: selectScreen,
         },
         shapeOption("rect", <IconSquare />, "r"),
         shapeOption("ellipse", <IconOval />, "o"),

@@ -40,7 +40,7 @@ describe("blockFieldSaveRegistry", () => {
     expect(b).toBe(a);
     expect(activeControllerCount()).toBe(1);
 
-    releaseBlockFieldSaveController(key);
+    void releaseBlockFieldSaveController(key);
     const c = acquireBlockFieldSaveController(key, factoryFor(key));
     expect(c).toBe(a);
     expect(activeControllerCount()).toBe(1);
@@ -82,7 +82,7 @@ describe("blockFieldSaveRegistry", () => {
     const controller = acquireBlockFieldSaveController(key, factoryFor(key));
     controller.change("draft");
 
-    releaseBlockFieldSaveController(key);
+    void releaseBlockFieldSaveController(key);
     for (let i = 0; i < 8; i++) await Promise.resolve();
 
     expect(activeControllerCount()).toBe(1);
@@ -98,7 +98,7 @@ describe("blockFieldSaveRegistry", () => {
     const reopened = acquireBlockFieldSaveController(key, factoryFor(key));
     expect(reopened).toBe(controller);
 
-    releaseBlockFieldSaveController(key);
+    void releaseBlockFieldSaveController(key);
     for (let i = 0; i < 8; i++) await Promise.resolve();
 
     expect(saved).toEqual(["draft"]);
@@ -116,7 +116,7 @@ describe("blockFieldSaveRegistry", () => {
     const controller = acquireBlockFieldSaveController(key, factoryFor(key));
     controller.change("unsaved final edit");
 
-    releaseBlockFieldSaveController(key);
+    void releaseBlockFieldSaveController(key);
     for (let i = 0; i < 8; i++) await Promise.resolve();
 
     expect(saved).toContain("unsaved final edit");
@@ -174,7 +174,7 @@ describe("blockFieldSaveRegistry", () => {
     const first = acquireBlockFieldSaveController(key, factoryFor(key));
     first.change("content");
 
-    releaseBlockFieldSaveController(key);
+    void releaseBlockFieldSaveController(key);
     expect(activeControllerCount()).toBe(1);
 
     const second = acquireBlockFieldSaveController(key, factoryFor(key));
@@ -198,7 +198,7 @@ describe("blockFieldSaveRegistry", () => {
     const first = acquireBlockFieldSaveController(key, factoryFor(key));
     first.change("first content");
 
-    releaseBlockFieldSaveController(key);
+    void releaseBlockFieldSaveController(key);
     for (let i = 0; i < 8; i++) await Promise.resolve();
     expect(activeControllerCount()).toBe(0);
     expect(saved).toContain("first content");
@@ -329,7 +329,7 @@ describe("blockFieldSaveRegistry", () => {
     };
     const controller = acquireBlockFieldSaveController(key, factoryFor(key));
     controller.change("typed before the delete");
-    releaseBlockFieldSaveController(key);
+    void releaseBlockFieldSaveController(key);
     for (let i = 0; i < 8; i++) await Promise.resolve();
     await expect(
       flushAllBlockFieldSaveControllersForDocument("doc"),

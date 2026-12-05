@@ -441,7 +441,7 @@ export function RecordingCard({
             {recording.status !== "ready" &&
               !displayFailed &&
               !waitingForStorage && (
-                <div className="absolute top-2 end-2 rounded-full bg-foreground/80 px-2 py-0.5 text-[10px] font-medium text-background uppercase tracking-wide">
+                <div className="absolute top-2 end-2 rounded-full bg-foreground/80 px-2 py-0.5 text-0 font-medium text-background uppercase tracking-wide">
                   {atRiskUpload
                     ? t("clipsFinalRaw.statusStalled")
                     : recording.status}
@@ -456,7 +456,7 @@ export function RecordingCard({
                     <div className="text-[11px] font-medium text-foreground">
                       {t("clipsFinalRaw.uploadAtRisk")}
                     </div>
-                    <div className="line-clamp-2 text-[10px] leading-snug text-muted-foreground">
+                    <div className="line-clamp-2 text-0 leading-snug text-muted-foreground">
                       {t("clipsFinalRaw.uploadAtRiskDetail")}
                     </div>
                   </div>
@@ -488,7 +488,7 @@ export function RecordingCard({
                           ? t("clipsFinalRaw.savedLocally")
                           : t("clipsFinalRaw.uploadFailed")}
                     </div>
-                    <div className="truncate text-[10px] leading-snug text-muted-foreground">
+                    <div className="truncate text-0 leading-snug text-muted-foreground">
                       {waitingForStorage
                         ? t("clipsFinalRaw.connectStorageToFinish")
                         : nativeUploadPaused
@@ -501,7 +501,7 @@ export function RecordingCard({
                         variant="outline"
                         size="sm"
                         onClick={handleOpenDesktopApp}
-                        className="pointer-events-auto mt-1.5 h-7 shrink-0 gap-1 px-2 text-[10px] font-medium"
+                        className="pointer-events-auto mt-1.5 h-7 shrink-0 gap-1 px-2 text-0 font-medium"
                       >
                         <IconExternalLink className="h-3 w-3" />
                         {t("captureInstall.openDesktopApp")}
@@ -513,7 +513,7 @@ export function RecordingCard({
                         size="sm"
                         onClick={handleRetry}
                         disabled={isRetrying}
-                        className="pointer-events-auto mt-1.5 h-7 shrink-0 gap-1 px-2 text-[10px] font-medium"
+                        className="pointer-events-auto mt-1.5 h-7 shrink-0 gap-1 px-2 text-0 font-medium"
                       >
                         <IconRefresh
                           className={cn(
@@ -528,12 +528,12 @@ export function RecordingCard({
                     ) : recoveryCheckFailed && hasBackup ? (
                       <div
                         role="alert"
-                        className="mt-1.5 text-[10px] leading-snug text-muted-foreground"
+                        className="mt-1.5 text-0 leading-snug text-muted-foreground"
                       >
                         {t("clipsFinalRaw.retryCheckFailed")}
                       </div>
                     ) : retryableUpload && hasBackup === false ? (
-                      <div className="mt-1.5 text-[10px] leading-snug text-muted-foreground">
+                      <div className="mt-1.5 text-0 leading-snug text-muted-foreground">
                         {t("clipsFinalRaw.retryUnavailableHere")}
                       </div>
                     ) : null}
@@ -544,7 +544,7 @@ export function RecordingCard({
                       variant="outline"
                       size="sm"
                       onClick={handleRemoveFailed}
-                      className="pointer-events-auto h-7 shrink-0 px-2 text-[10px] font-medium"
+                      className="pointer-events-auto h-7 shrink-0 px-2 text-0 font-medium"
                     >
                       {t("clipsFinalRaw.remove")}
                     </Button>
@@ -736,13 +736,13 @@ export function RecordingCard({
                 {recording.tags.slice(0, 2).map((t) => (
                   <span
                     key={t}
-                    className="rounded-full bg-primary/10 text-primary text-[10px] px-1.5 py-0.5"
+                    className="rounded-full bg-primary/10 text-primary text-0 px-1.5 py-0.5"
                   >
                     {t}
                   </span>
                 ))}
                 {recording.tags.length > 2 && (
-                  <span className="text-[10px] text-muted-foreground">
+                  <span className="text-0 text-muted-foreground">
                     +{recording.tags.length - 2}
                   </span>
                 )}

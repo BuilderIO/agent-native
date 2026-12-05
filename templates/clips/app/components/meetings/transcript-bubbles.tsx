@@ -482,7 +482,7 @@ export function TranscriptBubbles({
             className="h-7 flex-1 text-xs"
           />
           {normalizedQuery && (
-            <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
+            <span className="shrink-0 text-0 tabular-nums text-muted-foreground">
               {matchIndexes.length > 0
                 ? t("transcriptBubbles.searchMatchCount", {
                     current: (matchCursor % matchIndexes.length) + 1,

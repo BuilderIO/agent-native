@@ -3743,7 +3743,7 @@ function attemptedStructuredHistoryImageUrls(
 function safeHistoryImageName(name: string | undefined): string {
   return (
     name
-      ?.replace(/[\u0000-\u001f\u007f\[\]]/g, " ")
+      ?.replace(/[\u0000-\u001f\u007f[\]]/g, " ")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 200) || "image"
@@ -6830,7 +6830,7 @@ export function normalizeToolErrorForBreaker(error: string): string {
       )
       // Providers also use "Received:"; only validation argument echoes can be dropped.
       .replace(
-        /(\bInvalid action parameters\b[\s\S]*?)Received:\s*(?:[\s\S]*?\.\s(?=Expected:|The tool was not executed)|[\[{][\s\S]*?…\.?\s*$)/g,
+        /(\bInvalid action parameters\b[\s\S]*?)Received:\s*(?:[\s\S]*?\.\s(?=Expected:|The tool was not executed)|[[{][\s\S]*?…\.?\s*$)/g,
         "$1",
       )
       .replace(
@@ -7933,7 +7933,7 @@ async function runAgentLoopInternal(opts: {
     if (followUpCompletionFailed) return;
     followUpCompletionFailed = true;
     completedFollowUpSuggestions = undefined;
-    send({
+    void send({
       type: "rich_event",
       event: {
         namespace: "agent-native.follow-up-suggestions",
@@ -7943,7 +7943,7 @@ async function runAgentLoopInternal(opts: {
       },
     });
   };
-  if (followUpRunId) send({ type: "suggestions", suggestions: [] });
+  if (followUpRunId) void send({ type: "suggestions", suggestions: [] });
   if (engine.name === "builder") {
     await ensureBuilderModelKnown(opts.model);
   }
@@ -8702,10 +8702,10 @@ async function runAgentLoopInternal(opts: {
       stop.errorCode === "needs-approval" ||
       stop.errorCode === "awaiting-user-input"
     ) {
-      send({ type: "text", text: stop.transcriptMessage ?? stop.message });
+      void send({ type: "text", text: stop.transcriptMessage ?? stop.message });
       return;
     }
-    send({
+    void send({
       type: "error",
       error: stop.message,
       errorCode: stop.errorCode ?? "tool_failed",
@@ -8744,7 +8744,7 @@ async function runAgentLoopInternal(opts: {
   let tripwire: TripWire | null = null;
   const emitTripwire = (err: TripWire) => {
     tripwire = err;
-    send({
+    void send({
       type: "tripwire",
       reason: err.message,
       ...(err.processor ? { processor: err.processor } : {}),
@@ -8793,7 +8793,7 @@ async function runAgentLoopInternal(opts: {
         failFollowUpCompletion("iteration_limit");
         break;
       }
-      send({ type: "loop_limit", maxIterations });
+      void send({ type: "loop_limit", maxIterations });
       endedAtLoopLimit = true;
       break;
     }
@@ -8987,12 +8987,12 @@ async function runAgentLoopInternal(opts: {
         const openModelStreamBracket = () => {
           if (modelStreamBracketOpen) return;
           modelStreamBracketOpen = true;
-          send({ type: "model_stream", status: "start" });
+          void send({ type: "model_stream", status: "start" });
         };
         const closeModelStreamBracket = () => {
           if (!modelStreamBracketOpen) return;
           modelStreamBracketOpen = false;
-          send({
+          void send({
             type: "model_stream",
             status: "end",
             ...(terminalStopReason ? { reason: terminalStopReason } : {}),
@@ -9019,7 +9019,7 @@ async function runAgentLoopInternal(opts: {
             return;
           }
           lastToolInputActivityAt = now;
-          send({
+          void send({
             type: "activity",
             label: toolInputActivityLabel(toolName),
             ...(toolName ? { tool: toolName } : {}),
@@ -9044,7 +9044,7 @@ async function runAgentLoopInternal(opts: {
           closeModelStreamBracket();
           if (completingFollowUpSuggestions)
             failFollowUpCompletion("interrupted");
-          else send({ type: "auto_continue", reason: "no_progress" });
+          else void send({ type: "auto_continue", reason: "no_progress" });
           endedForNoProgress = true;
         };
         let eventIteratorReturnRequested = false;
@@ -9155,11 +9155,11 @@ async function runAgentLoopInternal(opts: {
             if (event.type === "text-delta") {
               streamedAssistantText += event.text;
               if (!completingFollowUpSuggestions)
-                send({ type: "text", text: event.text });
+                void send({ type: "text", text: event.text });
             } else if (event.type === "thinking-delta") {
               thinkingBuffer += event.text;
               if (!completingFollowUpSuggestions)
-                send({ type: "thinking", text: event.text });
+                void send({ type: "thinking", text: event.text });
             } else if (event.type === "tool-input-start") {
               if (
                 event.name &&
@@ -9178,7 +9178,7 @@ async function runAgentLoopInternal(opts: {
                   event.name === FOLLOW_UP_SUGGESTIONS_TOOL_NAME)
               )
                 continue;
-              send({
+              void send({
                 type: "tool_input_start",
                 ...(event.name ? { tool: event.name } : {}),
                 ...(event.id ? { id: event.id } : {}),
@@ -9211,7 +9211,7 @@ async function runAgentLoopInternal(opts: {
               )
                 continue;
               if (event.text) {
-                send({
+                void send({
                   type: "tool_input_delta",
                   ...(toolName ? { tool: toolName } : {}),
                   ...(event.id ? { id: event.id } : {}),
@@ -9220,7 +9220,7 @@ async function runAgentLoopInternal(opts: {
               }
               sendToolInputActivity(toolName, key, progressBytes);
             } else if (event.type === "gateway-heartbeat") {
-              send({ type: "stream_keepalive" });
+              void send({ type: "stream_keepalive" });
             } else if (event.type === "tool-call") {
               streamedAssistantToolCalls.push({
                 type: "tool-call",
@@ -9315,7 +9315,7 @@ async function runAgentLoopInternal(opts: {
             failFollowUpCompletion("interrupted");
             break;
           }
-          send({ type: "auto_continue", reason: "stream_ended" });
+          void send({ type: "auto_continue", reason: "stream_ended" });
           return usage;
         }
 
@@ -9360,7 +9360,7 @@ async function runAgentLoopInternal(opts: {
           retryWaitStartedAt = streamEndedAt;
           await sendClear();
           if (stalledMs >= VISIBLE_RETRY_THRESHOLD_MS) {
-            send({
+            void send({
               type: "activity",
               label: `Model did not respond — retrying (${retry + 2}/${maxRetriesForError(err, engine) + 1})`,
             });
@@ -9391,7 +9391,7 @@ async function runAgentLoopInternal(opts: {
             fallbackModelAttempted = true;
             retryWaitStartedAt = streamEndedAt;
             await sendClear();
-            send({
+            void send({
               type: "activity",
               label: "Model is rate limited — switching to a backup model",
             });
@@ -9467,7 +9467,7 @@ async function runAgentLoopInternal(opts: {
           failFollowUpCompletion("interrupted");
           break;
         }
-        send({ type: "auto_continue", reason: "stream_ended" });
+        void send({ type: "auto_continue", reason: "stream_ended" });
         return usage;
       }
       assistantContent = [];
@@ -9628,7 +9628,7 @@ async function runAgentLoopInternal(opts: {
     if (loopBreakerCloseout && toolCallParts.length > 0) {
       const finalText = collectTextParts(assistantContentForHistory);
       if (!streamedAssistantText && finalText) {
-        send({ type: "text", text: finalText });
+        void send({ type: "text", text: finalText });
       }
       loopBreakerStopped = true;
       break;
@@ -9669,7 +9669,7 @@ async function runAgentLoopInternal(opts: {
     const flushUnstreamedAssistantText = () => {
       if (streamedAssistantText) return;
       const text = collectTextParts(assistantContentForHistory);
-      if (text) send({ type: "text", text });
+      if (text) void send({ type: "text", text });
     };
 
     if (toolCallParts.length === 0) {
@@ -9763,7 +9763,7 @@ async function runAgentLoopInternal(opts: {
             effectiveReasoningEffort =
               isBuilderGpt && nextEffort === "minimal" ? "low" : nextEffort;
           }
-          send({ type: "clear" });
+          void send({ type: "clear" });
           appendAgentLoopContinuation(
             messages,
             terminalStopReason === "max_tokens"
@@ -9772,7 +9772,7 @@ async function runAgentLoopInternal(opts: {
           );
           continue;
         }
-        send({ type: "clear" });
+        void send({ type: "clear" });
         const strandedTools = [
           ...new Set(
             refusedUnavailableTools
@@ -9827,7 +9827,7 @@ async function runAgentLoopInternal(opts: {
             executionMode: opts.executionMode ?? "act",
           });
         } catch (err) {
-          send({ type: "clear" });
+          void send({ type: "clear" });
           throw err;
         }
       }
@@ -9892,7 +9892,7 @@ async function runAgentLoopInternal(opts: {
           ? finalGuardKeptDraft.current
           : undefined;
         finalGuardKeptDraft.current = undefined;
-        send({
+        void send({
           type: "text",
           text:
             exhaustedDraftPrefix && finalResponseDraftText.trim()
@@ -10750,7 +10750,7 @@ async function runAgentLoopInternal(opts: {
             tool: toolCall.name,
             input: liveToolInput as Record<string, string>,
           });
-          send({
+          void send({
             type: "approval_required",
             tool: toolCall.name,
             input: liveToolInput as Record<string, string>,
@@ -11203,7 +11203,7 @@ async function runAgentLoopInternal(opts: {
           // A call that failed after its changes were saved replays as that
           // failure, not as a success and not as work still to do.
           const replayedFailure = journaled.isError === true;
-          send({
+          void send({
             type: "tool_start",
             id: toolCall.id,
             ...(executionStepId ? { executionStepId } : {}),
@@ -12481,13 +12481,13 @@ async function runAgentLoopInternal(opts: {
       result = `Not executed: ${toolCall.name} was called after an earlier action stopped or paused this turn. ` +
         "Continue with the results already collected.",
     ): EngineContentPart => {
-      send({
+      void send({
         type: "tool_start",
         id: toolCall.id,
         tool: toolCall.name,
         input: toolCall.input as Record<string, string>,
       });
-      send({
+      void send({
         type: "tool_done",
         id: toolCall.id,
         tool: toolCall.name,
@@ -12620,7 +12620,7 @@ async function runAgentLoopInternal(opts: {
       }
       terminalActionStop = stop;
       if (requestedConnection) {
-        send({ type: "connection_required", ...requestedConnection });
+        void send({ type: "connection_required", ...requestedConnection });
       } else if (!hasActionStopTranscript()) {
         sendTerminalActionStop(stop);
       }
@@ -12672,8 +12672,11 @@ async function runAgentLoopInternal(opts: {
       }
     }
     if (followUpRunId && completedFollowUpSuggestions !== undefined)
-      send({ type: "suggestions", suggestions: completedFollowUpSuggestions });
-    send({
+      void send({
+        type: "suggestions",
+        suggestions: completedFollowUpSuggestions,
+      });
+    void send({
       type: "done",
       ...(settledEmptyFinal
         ? { reason: "action_settled" as const }
@@ -13053,7 +13056,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
         continuationReason = event.reason;
         return;
       }
-      opts.send(event);
+      void opts.send(event);
     },
     isPrivateContinuation(opts.messages),
     historyPrivacyState,
@@ -13154,7 +13157,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       continuationReason === "gateway_timeout" &&
       attempt + 1 < maxContinuations
     ) {
-      send({
+      void send({
         type: "activity",
         label: `Model did not respond — retrying (${attempt + 2}/${maxContinuations})`,
       });
@@ -18720,7 +18723,7 @@ export function createProductionAgentHandler(
       async (rawSend, signal, control) => {
         if (backgroundSetupDeadlineExceeded?.()) return;
         const send = (event: AgentChatEvent) => {
-          rawSend(event);
+          void rawSend(event);
           updateTrackedProgressFromEvent(event);
         };
         const interruptQueuedRunAtBoundary =

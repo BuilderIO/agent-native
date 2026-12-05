@@ -163,7 +163,7 @@ function NowMarker() {
   return (
     <div className="my-1 flex items-center gap-2" aria-hidden>
       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-      <span className="text-[10px] font-medium uppercase tracking-[0.08em] text-primary">
+      <span className="text-0 font-medium uppercase tracking-[0.08em] text-primary">
         {t("meetingsRoute.now", { defaultValue: "Now" })}
       </span>
       <span className="h-px flex-1 bg-primary/40" />

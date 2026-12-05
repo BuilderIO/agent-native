@@ -12,6 +12,11 @@ import {
 } from "./_design-spotlight.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description:
     "Answer the live spotlight request on a design as the caller: accepted makes the caller's view follow the spotlighter, denied dismisses it for the caller only. Returns recorded false when no spotlight is asking (it stopped, expired, is still counting down, or the caller is the spotlighter). Requires viewer access.",
   schema: z.object({

@@ -59,7 +59,7 @@ export function ApolloSetupPrompt({ onDone }: { onDone?: () => void }) {
         <div className="h-5 w-5 rounded bg-black p-0.5 shrink-0">
           <ApolloLogo className="h-full w-full" />
         </div>
-        <span className="text-[12px] font-medium text-foreground">
+        <span className="text-xs font-medium text-foreground">
           {t("apollo.connectApollo")}
         </span>
       </div>
@@ -73,7 +73,7 @@ export function ApolloSetupPrompt({ onDone }: { onDone?: () => void }) {
           onChange={(e) => setApiKey(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSave()}
           placeholder={t("apollo.apiKeyPlaceholder")}
-          className="w-full rounded-md border border-border bg-background px-2.5 py-1.5 text-[12px] outline-none focus:border-primary/50 placeholder:text-muted-foreground/40"
+          className="w-full rounded-md border border-border bg-background px-2.5 py-1.5 text-xs outline-none focus:border-primary/50 placeholder:text-muted-foreground/40"
         />
         {canChoose && scope ? (
           <WhoField
@@ -93,7 +93,7 @@ export function ApolloSetupPrompt({ onDone }: { onDone?: () => void }) {
         </button>
       </div>
       <div className="rounded-md bg-muted/50 px-2.5 py-2 space-y-1">
-        <p className="text-[10px] font-medium text-muted-foreground/60 uppercase tracking-wider">
+        <p className="text-0 font-medium text-muted-foreground/60 uppercase tracking-wider">
           {t("apollo.howToGetKey")}
         </p>
         <ol className="text-[11px] text-muted-foreground/50 space-y-0.5 list-decimal pl-3">
@@ -241,7 +241,7 @@ Use the Apollo API (/api/apollo/person?email=...) to look up each attendee and c
       {codeRequiredDialog}
       <button
         onClick={handleResearch}
-        className="flex h-[30px] w-full items-center gap-1.5 rounded-md border border-border bg-muted/30 px-2 text-[13px] font-medium text-foreground/80 transition-colors hover:bg-muted/60 hover:text-foreground"
+        className="flex h-7.5 w-full items-center gap-1.5 rounded-md border border-border bg-muted/30 px-2 text-[13px] font-medium text-foreground/80 transition-colors hover:bg-muted/60 hover:text-foreground"
       >
         <div className="h-4 w-4 rounded bg-black p-0.5 shrink-0">
           <ApolloLogo className="h-full w-full" />

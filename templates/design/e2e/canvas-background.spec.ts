@@ -142,11 +142,9 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     await expect(page.locator("html")).toHaveClass(new RegExp(theme));
     const { x: sampleX, y: sampleY } = await sampleXY(page);
     expect(await pixelAt(page, sampleX, sampleY)).toBe(expectedCanvasRgb);
-    const canvasSection = page
-      .locator("section.design-sidebar-section")
-      .filter({
-        has: page.locator('h3.design-sidebar-section-title:text-is("Canvas")'),
-      });
+    const canvasSection = page.locator("section").filter({
+      has: page.getByRole("heading", { name: "Canvas", exact: true }),
+    });
     await expect(
       canvasSection.getByRole("textbox", { name: "Color" }),
     ).toHaveValue(canvasHex);
@@ -250,7 +248,7 @@ test("undo and redo each distinct Canvas color while retaining earlier board his
   await selectTool(page, "Move");
   await page.mouse.click(x, y);
 
-  const canvasSection = page.locator("section.design-sidebar-section").filter({
+  const canvasSection = page.locator("section").filter({
     has: page.getByRole("heading", { name: "Canvas", exact: true }),
   });
   const color = canvasSection.getByRole("textbox", {

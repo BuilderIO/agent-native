@@ -366,7 +366,7 @@ function StepItem({
                 value={inputValues[step.inputKey] || ""}
                 onChange={(e) => onInputChange(step.inputKey!, e.target.value)}
                 placeholder={isSaved ? "••••••••" : step.inputPlaceholder}
-                className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring/50 min-h-[80px] resize-y font-mono"
+                className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring/50 min-h-20 resize-y font-mono"
               />
             ) : (
               <input
@@ -1003,7 +1003,7 @@ function ConnectedView({
                       }))
                     }
                     placeholder={isPendingClear ? "" : "••••••••"}
-                    className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring/50 min-h-[80px] resize-y font-mono disabled:opacity-50"
+                    className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring/50 min-h-20 resize-y font-mono disabled:opacity-50"
                   />
                 ) : (
                   <input
@@ -1642,7 +1642,7 @@ function AddDataSourceCTA() {
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className="relative w-[calc(100vw-2rem)] p-3 sm:w-[420px]"
+        className="relative w-[calc(100vw-2rem)] p-3 sm:w-105"
         align="end"
       >
         <p className="px-1 pb-1 text-sm font-semibold text-foreground">

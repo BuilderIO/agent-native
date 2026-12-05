@@ -950,7 +950,7 @@ describe("StorageSetupCard", () => {
     }
 
     function openCustomKeys() {
-      act(() =>
+      void act(() =>
         container
           .querySelector<HTMLAnchorElement>(
             'a[href="/settings/general#video-storage"]',
@@ -1110,7 +1110,7 @@ describe("StorageSetupCard", () => {
     it("records the S3 choice without claiming completion", async () => {
       await renderCard();
 
-      act(() =>
+      void act(() =>
         container
           .querySelector<HTMLAnchorElement>(
             'a[href="/settings/general#video-storage"]',

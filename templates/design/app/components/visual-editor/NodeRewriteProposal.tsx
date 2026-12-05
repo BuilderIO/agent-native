@@ -170,9 +170,6 @@ export function NodeRewriteProposal({
   const proposalRef = useRef(proposal);
   proposalRef.current = proposal;
   const [chosenIndex, setChosenIndex] = useState(0);
-  const [previewReadyProposalId, setPreviewReadyProposalId] = useState<
-    string | null
-  >(null);
   const [previewFailedProposalId, setPreviewFailedProposalId] = useState<
     string | null
   >(null);
@@ -217,7 +214,6 @@ export function NodeRewriteProposal({
       ) {
         const previous = proposalRef.current;
         if (previous?.proposalId !== value.proposalId) {
-          setPreviewReadyProposalId(null);
           setPreviewFailedProposalId(null);
         }
         if (
@@ -294,7 +290,6 @@ export function NodeRewriteProposal({
         );
         return;
       }
-      setPreviewReadyProposalId(proposal.proposalId);
       setPreviewFailedProposalId(null);
       setLayoutTick((value) => value + 1);
       window.dispatchEvent(

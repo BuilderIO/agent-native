@@ -140,12 +140,12 @@ export default function BookingsList() {
                 <TableHead>{t("bookingLinks.name")}</TableHead>
                 <TableHead>{t("bookingLinks.email")}</TableHead>
                 <TableHead>{t("eventForm.event")}</TableHead>
-                <TableHead className="min-w-[180px]">
+                <TableHead className="min-w-45">
                   {t("bookingLinks.dateAndTime")}
                 </TableHead>
                 <TableHead>{t("bookingLinks.details")}</TableHead>
                 <TableHead>{t("bookingLinks.status")}</TableHead>
-                <TableHead className="w-[80px]" />
+                <TableHead className="w-20" />
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -156,7 +156,7 @@ export default function BookingsList() {
                     {booking.email}
                   </TableCell>
                   <TableCell>{booking.eventTitle}</TableCell>
-                  <TableCell className="min-w-[180px] whitespace-nowrap text-muted-foreground">
+                  <TableCell className="min-w-45 whitespace-nowrap text-muted-foreground">
                     <div>{format(parseISO(booking.start), "MMM d, yyyy")}</div>
                     <div className="text-xs">
                       {format(parseISO(booking.start), "h:mm a")} -{" "}

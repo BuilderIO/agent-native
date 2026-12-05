@@ -65,7 +65,7 @@ describe("blankScreenHtml", () => {
 
   it("loads the Inter family used by new screens", () => {
     expect(blankScreenHtml("Screen 1")).toMatch(
-      /fonts\.googleapis\.com[^\"]*family=Inter/,
+      /fonts\.googleapis\.com[^"]*family=Inter/,
     );
   });
 });
@@ -194,7 +194,7 @@ describe("appendCanvasPrimitiveToHtml on a URL-backed live screen", () => {
       },
     );
 
-    expect(html).toMatch(/fonts\.googleapis\.com[^\"]*family=Inter/);
+    expect(html).toMatch(/fonts\.googleapis\.com[^"]*family=Inter/);
   });
 
   const withContainer = (kind: "frame" | "rectangle") =>

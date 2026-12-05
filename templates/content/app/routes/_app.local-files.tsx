@@ -1442,7 +1442,7 @@ export default function LocalFilesRoute() {
         )}
 
         <div className="overflow-hidden rounded-md border border-border">
-          <Table className="min-w-[640px] sm:min-w-0">
+          <Table className="min-w-160 sm:min-w-0">
             <TableHeader>
               <TableRow>
                 <TableHead className="whitespace-nowrap">

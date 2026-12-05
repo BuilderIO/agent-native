@@ -477,7 +477,7 @@ export function FirstRunOnboarding({
         onboardingTerminalRef.current = true;
         completionAttemptRef.current = null;
         if (retryRedirect) {
-          navigate(retryRedirect, { replace: true });
+          void navigate(retryRedirect, { replace: true });
         }
         return true;
       } catch {

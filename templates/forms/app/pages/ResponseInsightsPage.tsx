@@ -78,7 +78,7 @@ function SubmissionBars({
 
   return (
     <div className="overflow-x-auto">
-      <div className="flex min-w-[520px] items-end gap-1.5 pt-2">
+      <div className="flex min-w-130 items-end gap-1.5 pt-2">
         {data.map((point, index) => {
           const height = Math.max(
             point.submissions > 0 ? 10 : 3,
@@ -104,7 +104,7 @@ function SubmissionBars({
                   title={`${formatDay(point.date)}: ${point.submissions}`}
                 />
               </div>
-              <div className="h-4 text-[10px] text-muted-foreground">
+              <div className="h-4 text-0 text-muted-foreground">
                 {showLabel ? formatDay(point.date) : ""}
               </div>
             </div>
@@ -194,7 +194,7 @@ export function ResponseInsightsPage() {
                 {formatDay(summary.rangeStart)} - {formatDay(summary.rangeEnd)}
               </span>
               {summary.truncated || summary.scopeCapped ? (
-                <Badge variant="secondary" className="h-5 shrink-0 text-[10px]">
+                <Badge variant="secondary" className="h-5 shrink-0 text-0">
                   Sampled
                 </Badge>
               ) : null}

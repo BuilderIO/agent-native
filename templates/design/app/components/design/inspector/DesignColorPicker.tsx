@@ -1290,6 +1290,7 @@ export function DesignColorPicker({
             custom: t("editPanel.colorPicker.custom"),
             tokens: t("editPanel.colorPicker.libraries"),
             close: t("editPanel.colorPicker.close"),
+            dialog: t("editPanel.colorPicker.dialog"),
           }}
           data-design-chrome-region="right-panel"
           data-design-history-hotkeys={

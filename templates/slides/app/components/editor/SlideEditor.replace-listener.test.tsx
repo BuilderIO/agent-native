@@ -739,7 +739,7 @@ describe("SlideEditor with a newer version of the edited slide", () => {
       cancelable: true,
       button: 2,
     });
-    act(() => canvasWrapper.dispatchEvent(outsideTriggerEvent));
+    void act(() => canvasWrapper.dispatchEvent(outsideTriggerEvent));
     expect(outsideTriggerEvent.defaultPrevented).toBe(true);
 
     const rightClick = () => {
@@ -748,7 +748,7 @@ describe("SlideEditor with a newer version of the edited slide", () => {
         cancelable: true,
         button: 2,
       });
-      act(() => image.dispatchEvent(event));
+      void act(() => image.dispatchEvent(event));
       expect(event.defaultPrevented).toBe(true);
     };
 
@@ -761,7 +761,7 @@ describe("SlideEditor with a newer version of the edited slide", () => {
       bubbles: true,
       cancelable: true,
     });
-    act(() => image.dispatchEvent(dragStart));
+    void act(() => image.dispatchEvent(dragStart));
     expect(dragStart.defaultPrevented).toBe(true);
 
     fireEvent.keyDown(firstMenu, { key: "Escape" });

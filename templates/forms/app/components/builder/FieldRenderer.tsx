@@ -161,7 +161,7 @@ export function FieldRenderer({
               return (
                 <label
                   key={`${opt}-${i}`}
-                  className="flex items-center gap-2.5 text-sm min-h-[44px] py-1"
+                  className="flex items-center gap-2.5 text-sm min-h-11 py-1"
                 >
                   <Checkbox
                     checked={selected.includes(opt)}
@@ -181,7 +181,7 @@ export function FieldRenderer({
         )}
 
         {field.type === "checkbox" && (
-          <label className="flex items-center gap-2.5 text-sm min-h-[44px]">
+          <label className="flex items-center gap-2.5 text-sm min-h-11">
             <Checkbox
               checked={!!value}
               onCheckedChange={handleChange}
@@ -200,7 +200,7 @@ export function FieldRenderer({
             {dedupeRenderableOptions(field.options).map((opt, i) => (
               <div
                 key={`${opt}-${i}`}
-                className="flex items-center gap-2.5 min-h-[44px]"
+                className="flex items-center gap-2.5 min-h-11"
               >
                 <RadioGroupItem value={opt} id={`${field.id}-${opt}-${i}`} />
                 <Label

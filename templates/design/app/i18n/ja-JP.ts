@@ -264,6 +264,7 @@ export default {
       chooseImage: "画像を選択…",
       custom: "カスタム",
       libraries: "トークン",
+      dialog: "カラーピッカー",
       newColor: "新しいカラー",
       colorModel: "カラーモデル",
       copyValue: "値をコピー",

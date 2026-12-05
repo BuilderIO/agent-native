@@ -190,7 +190,7 @@ function slugify(value: string) {
 
 const PRODUCTION_DOMAIN = "calendar.agent-native.com";
 const PREVIEW_COLLAPSED_STORAGE_KEY = "calendar.bookingLinks.previewCollapsed";
-const BRAND_LINK_CLASS = "font-semibold text-[#00B5FF] hover:text-[#33C4FF]";
+const BRAND_LINK_CLASS = "font-semibold text-[#00B5FF] hover:text-brand-8";
 const ICON_ACTION_CLASS =
   "text-muted-foreground hover:bg-accent/60 hover:text-foreground";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -555,7 +555,7 @@ function BookingConferencingSelect({
                       {status === "connected" &&
                         option.type !== "none" &&
                         option.type !== "custom" && (
-                          <span className="text-[10px] text-muted-foreground">
+                          <span className="text-0 text-muted-foreground">
                             {t("common.connected")}
                           </span>
                         )}
@@ -824,7 +824,7 @@ function BookingHostsEditor({
             <CommandInput
               placeholder={t("bookingLinks.overlayHostsPlaceholder")}
             />
-            <CommandList className="max-h-[280px]">
+            <CommandList className="max-h-70">
               <CommandEmpty>{t("bookingLinks.overlayHostsEmpty")}</CommandEmpty>
               {overlayPeople.length > 0 && (
                 <CommandGroup heading={t("bookingLinks.overlayHostsLabel")}>
@@ -2752,7 +2752,7 @@ function BookingPreview({
           </span>
           <div className="flex items-center gap-1">
             {!isActive && (
-              <Badge variant="secondary" className="text-[10px]">
+              <Badge variant="secondary" className="text-0">
                 {t("bookingLinks.hidden")}
               </Badge>
             )}
@@ -2891,7 +2891,7 @@ function BookingPreview({
                     }
                   }}
                   className={cn(
-                    "flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-medium cursor-pointer transition-colors",
+                    "flex h-6 w-6 items-center justify-center rounded-full text-0 font-medium cursor-pointer transition-colors",
                     step === s
                       ? "bg-primary text-primary-foreground"
                       : steps.indexOf(step) > i
@@ -2969,7 +2969,7 @@ function BookingPreview({
                   return (
                     <div
                       key={dayKey}
-                      className="py-0.5 text-center text-[10px] font-medium text-muted-foreground/60"
+                      className="py-0.5 text-center text-0 font-medium text-muted-foreground/60"
                     >
                       {t(`bookingLinks.days.${dayKey}`)}
                     </div>
@@ -3047,7 +3047,7 @@ function BookingPreview({
                   type="button"
                   onClick={() => setShowPreviewTimeZones((prev) => !prev)}
                   // guard:allow-raw-color — matches this page's existing BRAND_LINK_CLASS brand color
-                  className="text-[11px] font-normal text-[#00B5FF] hover:text-[#33C4FF]"
+                  className="text-[11px] font-normal text-brand-8 hover:text-[#33C4FF]"
                 >
                   {showPreviewTimeZones
                     ? t("bookingLinks.hideTimeZones")
@@ -3151,7 +3151,7 @@ function BookingPreview({
             </div>
             {confirmedRange && (
               <div className="rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs">
-                <div className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                <div className="text-0 font-medium uppercase tracking-wide text-muted-foreground">
                   {t("bookingLinks.confirming")}
                 </div>
                 <div className="mt-1 font-medium text-foreground">
@@ -3226,7 +3226,7 @@ function BookingPreview({
 
         {step === "confirmed" && (
           <div className="flex flex-col items-center py-3 text-center">
-            <IconCircleCheck className="h-12 w-12 text-emerald-600 dark:text-emerald-400" />
+            <IconCircleCheck className="h-12 w-12 text-success dark:text-emerald-400" />
             <div className="mt-3 space-y-1">
               <h4 className="text-base font-semibold">
                 {t("bookingLinks.previewConfirmed")}

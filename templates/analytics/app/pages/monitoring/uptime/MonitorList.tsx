@@ -297,7 +297,7 @@ function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col items-end">
       <span className="text-sm font-medium tabular-nums">{value}</span>
-      <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
+      <span className="text-0 uppercase tracking-wide text-muted-foreground">
         {label}
       </span>
     </div>

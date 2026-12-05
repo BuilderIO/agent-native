@@ -737,7 +737,7 @@ const PanelCell = memo(function PanelCell({
     >
       {remoteEditor && (
         <span
-          className="absolute -top-2.5 left-3 px-1.5 text-[10px] font-medium rounded z-10"
+          className="absolute -top-2.5 left-3 px-1.5 text-0 font-medium rounded z-10"
           style={{
             backgroundColor: remoteEditor.color,
             color: "#fff",
@@ -2970,7 +2970,7 @@ function SqlDashboardPageContent({
                   >
                     <IconArrowBackUp className="mr-2 h-3.5 w-3.5" />
                     {t("dashboard.undo")}
-                    <span className="ml-auto text-[10px] text-muted-foreground">
+                    <span className="ml-auto text-0 text-muted-foreground">
                       ⌘Z
                     </span>
                   </DropdownMenuItem>
@@ -2987,7 +2987,7 @@ function SqlDashboardPageContent({
                   >
                     <IconArrowForwardUp className="mr-2 h-3.5 w-3.5" />
                     {t("dashboard.redo")}
-                    <span className="ml-auto text-[10px] text-muted-foreground">
+                    <span className="ml-auto text-0 text-muted-foreground">
                       {/* i18n-ignore keyboard shortcut hint */}
                       ⌘⇧Z
                     </span>
@@ -3242,7 +3242,7 @@ function SqlDashboardPageContent({
       }
     >
       {hiddenAt ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
+        <div className="flex flex-wrap items-center gap-3 rounded-md border border-amber-200 bg-gray-1 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
           <IconEyeOff className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <span className="min-w-0 flex-1">
             {t("sqlDashboard.hiddenDescription")}
@@ -3252,7 +3252,7 @@ function SqlDashboardPageContent({
             variant="outline"
             disabled={unhidePending}
             onClick={() => void handleUnhide()}
-            className="shrink-0 border-amber-300 bg-amber-100 text-amber-950 hover:bg-amber-200 dark:border-amber-800 dark:bg-amber-900/40 dark:text-amber-100 dark:hover:bg-amber-900/70"
+            className="shrink-0 border-amber-300 bg-gray-3 text-amber-950 hover:bg-amber-200 dark:border-amber-800 dark:bg-amber-900/40 dark:text-amber-100 dark:hover:bg-amber-900/70"
           >
             <IconEye className="mr-1.5 h-3.5 w-3.5" />
             {t("sidebar.unhide")}
@@ -3260,17 +3260,17 @@ function SqlDashboardPageContent({
         </div>
       ) : null}
       {showDemoIntro ? (
-        <Alert className="border-cyan-400/50 bg-cyan-400/10 pr-12 text-cyan-950 shadow-sm shadow-cyan-500/10 dark:bg-cyan-400/10 dark:text-cyan-50 [&>svg]:text-cyan-600 dark:[&>svg]:text-cyan-300">
+        <Alert className="border-brand-7/50 bg-cyan-400/10 pr-12 text-cyan-950 shadow-sm shadow-cyan-500/10 dark:bg-cyan-400/10 dark:text-cyan-50 [&>svg]:text-cyan-600 dark:[&>svg]:text-cyan-300">
           <IconInfoCircle className="h-4 w-4" />
           <AlertTitle>{t("sqlDashboard.demoIntroTitle")}</AlertTitle>
-          <AlertDescription className="text-cyan-900/80 dark:text-cyan-100/80">
+          <AlertDescription className="text-brand-12/80 dark:text-cyan-100/80">
             {t("sqlDashboard.demoIntroDescription")}
           </AlertDescription>
           <Button
             type="button"
             variant="ghost"
             size="icon-sm"
-            className="absolute right-2 top-2 text-cyan-900 hover:bg-cyan-400/20 hover:text-cyan-950 dark:text-cyan-100 dark:hover:text-cyan-50"
+            className="absolute right-2 top-2 text-brand-12 hover:bg-cyan-400/20 hover:text-cyan-950 dark:text-cyan-100 dark:hover:text-cyan-50"
             onClick={dismissDemoIntro}
             aria-label={t("sqlDashboard.dismissDemoIntro")}
           >
@@ -3459,7 +3459,7 @@ function SqlDashboardPageContent({
                   >
                     {remoteEditor && (
                       <span
-                        className="absolute -top-2.5 left-3 px-1.5 text-[10px] font-medium rounded z-10"
+                        className="absolute -top-2.5 left-3 px-1.5 text-0 font-medium rounded z-10"
                         style={{
                           backgroundColor: remoteEditor.color,
                           color: "#fff",

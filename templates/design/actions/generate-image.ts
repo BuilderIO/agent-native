@@ -136,6 +136,11 @@ async function generateOne(input: {
 }
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: true,
+  },
   description:
     "Generate images from a prompt with the Builder image gateway and save them to file storage. Pass one or more models to run them in parallel, one image each (the editor's Create image bar passes one). Each result is independent: some can fail while others succeed. Output is PNG, an animated GIF or an editable SVG depending on the model. Place every successful url on the canvas with insert-asset (mediaType image, title from the prompt).",
   schema: z.object({
@@ -148,6 +153,7 @@ export default defineAction({
     aspectRatio: z.enum(IMAGE_ASPECT_RATIOS).default("1:1"),
   }),
   outputSchema: z.object({ results: z.array(resultSchema) }),
+  mcpTool: false, // spends Builder image gateway credits from the editor's Create image bar
   run: async ({ prompt, models, aspectRatio }) => {
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) fail("Sign in to generate images", { statusCode: 401 });

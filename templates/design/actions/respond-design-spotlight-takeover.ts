@@ -17,6 +17,11 @@ import {
 } from "./_design-spotlight.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description:
     "Answer the takeover request waiting on the spotlight, as the current spotlighter. approve ends the caller's spotlight and starts the requester's, with its own countdown; the caller then follows it. Deny drops the request and tells the requester nothing. Returns handled false when no request is waiting. Only the spotlighter may answer. Requires viewer access.",
   schema: z.object({

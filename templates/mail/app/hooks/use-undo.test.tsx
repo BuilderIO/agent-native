@@ -33,13 +33,13 @@ describe("global undo lifecycle", () => {
     const { result } = renderHook(() => useHasUndo());
 
     expect(UNDO_DURATION).toBe(10_000);
-    act(() => setUndoAction(action));
+    void act(() => setUndoAction(action));
     expect(result.current).toBe(true);
 
-    act(() => vi.advanceTimersByTime(UNDO_DURATION - 1));
+    void act(() => vi.advanceTimersByTime(UNDO_DURATION - 1));
     expect(result.current).toBe(true);
 
-    act(() => vi.advanceTimersByTime(1));
+    void act(() => vi.advanceTimersByTime(1));
     expect(result.current).toBe(false);
     act(runUndo);
     expect(action).not.toHaveBeenCalled();
@@ -110,7 +110,7 @@ describe("global undo lifecycle", () => {
     const toastAction = setUndoAction(action);
     setUndoToastId("expired-toast");
 
-    act(() => vi.advanceTimersByTime(UNDO_DURATION + 1));
+    void act(() => vi.advanceTimersByTime(UNDO_DURATION + 1));
     act(toastAction);
 
     expect(action).not.toHaveBeenCalled();

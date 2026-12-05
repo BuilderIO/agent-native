@@ -69,7 +69,7 @@ const AI_TARGET_PREVIEW_LIMIT = 160;
 
 const AI_SEND_BUTTON_CLASS =
   // guard:allow-raw-color — same accent as the link Apply button below.
-  "rounded p-1.5 text-[#609FF8] hover:bg-accent disabled:pointer-events-none disabled:opacity-40";
+  "rounded p-1.5 text-brand-8 hover:bg-accent disabled:pointer-events-none disabled:opacity-40";
 
 export function buildReviseSelectionContext({
   selectedText,
@@ -487,7 +487,7 @@ export function BlockBubbleMenu({
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={applyLink}
-                className="p-1 rounded hover:bg-accent text-[#609FF8]"
+                className="p-1 rounded hover:bg-accent text-brand-8"
               >
                 <IconCheck className="w-3.5 h-3.5" />
               </button>
@@ -536,7 +536,7 @@ function ToolbarButton({
           aria-label={tooltip}
           className={`p-1.5 rounded transition-colors ${
             active
-              ? "bg-[#609FF8]/20 text-[#609FF8]"
+              ? "bg-brand-8/20 text-[#609FF8]"
               : "text-foreground/80 hover:bg-accent hover:text-foreground"
           }`}
         >

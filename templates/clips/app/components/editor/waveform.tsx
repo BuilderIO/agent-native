@@ -380,7 +380,7 @@ export function Waveform({
           className="absolute inset-0 pointer-events-none"
         />
         <div
-          className="absolute top-0 h-full w-[2px] pointer-events-none"
+          className="absolute top-0 h-full w-0.5 pointer-events-none"
           style={{
             left: playheadX,
             background: getBrandColor(),

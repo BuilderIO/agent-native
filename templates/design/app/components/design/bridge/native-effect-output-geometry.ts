@@ -81,7 +81,7 @@ export function supportsNativeOutput2D(
   if (
     style.rotate &&
     style.rotate !== "none" &&
-    !/^[+\-]?(?:\d+(?:\.\d*)?|\.\d+)(?:deg|rad|turn)$/.test(style.rotate)
+    !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:deg|rad|turn)$/.test(style.rotate)
   )
     return false;
   if (
@@ -95,7 +95,7 @@ export function supportsNativeOutput2D(
     if (parts.length > 2) return false;
     if (
       !parts.every((part) =>
-        /^[+\-]?(?:\d+(?:\.\d*)?|\.\d+)(?:px|%)$/.test(part),
+        /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:px|%)$/.test(part),
       )
     )
       return false;

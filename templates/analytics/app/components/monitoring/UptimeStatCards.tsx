@@ -54,7 +54,7 @@ export function UptimeStatCards({
             <span
               className={cn(
                 "uppercase tracking-wide text-muted-foreground",
-                compact ? "text-[10px]" : "text-[11px]",
+                compact ? "text-0" : "text-[11px]",
               )}
             >
               {label}

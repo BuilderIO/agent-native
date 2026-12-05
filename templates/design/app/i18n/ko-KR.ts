@@ -261,6 +261,7 @@ export default {
       chooseImage: "이미지 선택…",
       custom: "사용자 지정",
       libraries: "토큰",
+      dialog: "색상 선택기",
       newColor: "새 색상",
       colorModel: "색상 모델",
       copyValue: "값 복사",

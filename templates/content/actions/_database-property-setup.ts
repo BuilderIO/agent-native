@@ -254,7 +254,7 @@ function validateOptions(options: readonly DocumentPropertyOption[]) {
     if (ids.has(option.id)) {
       setupError(
         "INVALID_INPUT",
-        `Option ID \"${option.id}\" is duplicated.`,
+        `Option ID "${option.id}" is duplicated.`,
         400,
       );
     }
@@ -262,7 +262,7 @@ function validateOptions(options: readonly DocumentPropertyOption[]) {
     if (names.has(name)) {
       setupError(
         "INVALID_INPUT",
-        `Option name \"${option.name}\" is duplicated.`,
+        `Option name "${option.name}" is duplicated.`,
         400,
       );
     }
@@ -293,7 +293,7 @@ function applyOptionEdits(
       if (options.some((option) => option.id === edit.option.id)) {
         setupError(
           "INVALID_INPUT",
-          `Option ID \"${edit.option.id}\" already exists.`,
+          `Option ID "${edit.option.id}" already exists.`,
           400,
         );
       }
@@ -303,7 +303,7 @@ function applyOptionEdits(
       if (index < 0) {
         setupError(
           "INVALID_INPUT",
-          `Option \"${edit.optionId}\" does not exist.`,
+          `Option "${edit.optionId}" does not exist.`,
           400,
         );
       }
@@ -312,7 +312,7 @@ function applyOptionEdits(
       if (!options.some((option) => option.id === edit.optionId)) {
         setupError(
           "INVALID_INPUT",
-          `Option \"${edit.optionId}\" does not exist.`,
+          `Option "${edit.optionId}" does not exist.`,
           400,
         );
       }
@@ -437,7 +437,7 @@ export async function assertRemovedOptionsUnused(
         : null,
     ].filter(Boolean);
     throw new ActionContractError(
-      `Option \"${option.name}\" is still used by ${uses.join(" and ")}. Move those rows to another option and change those filters, then remove it.`,
+      `Option "${option.name}" is still used by ${uses.join(" and ")}. Move those rows to another option and change those filters, then remove it.`,
       {
         errorCode: "OPTION_IN_USE",
         statusCode: 409,

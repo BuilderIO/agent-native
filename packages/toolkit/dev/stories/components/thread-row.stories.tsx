@@ -38,7 +38,7 @@ function Avatars({ names }: { names: string[] }) {
   return (
     <AvatarGroup>
       {names.map((name) => (
-        <Avatar key={name} size="sm">
+        <Avatar key={name} size="md">
           <AvatarFallback>{name}</AvatarFallback>
         </Avatar>
       ))}

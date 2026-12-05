@@ -616,7 +616,7 @@ export function StatusPageEditor({
                 {t.sectionPreview}
               </span>
               {!draft.published ? (
-                <Badge variant="secondary" className="text-[10px]">
+                <Badge variant="secondary" className="text-0">
                   {t.draftBadge}
                 </Badge>
               ) : null}

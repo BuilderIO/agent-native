@@ -33,7 +33,7 @@ function layerRow(app: App, name: string) {
   return app.page
     .getByRole("tree", { name: "Layers" })
     .getByRole("button", { name, exact: true })
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
 }
 
 test.describe("reparenting and reordering", () => {

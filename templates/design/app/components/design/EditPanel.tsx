@@ -52,26 +52,16 @@ import {
 import type { LayoutGrid } from "@shared/layout-grid";
 import {
   IconAngle,
-  IconArrowUpRight,
   IconChevronDown,
   IconChevronRight,
-  IconCircle,
   IconCode,
   IconComponents,
   IconDeviceMobile,
   IconExternalLink,
-  IconFrame,
-  IconLine,
-  IconPhoto,
   IconPlus,
   IconRotateClockwise,
-  IconSquare,
-  IconSquareDashed,
-  IconStar,
   IconTarget,
   IconTrash,
-  IconTriangle,
-  IconVector,
 } from "@tabler/icons-react";
 import {
   memo,
@@ -86,7 +76,6 @@ import {
 
 import type { UploadedFont } from "@/lib/font-upload";
 import { cn } from "@/lib/utils";
-import { runInIdleSlices } from "@/pages/design-editor/idle-slices";
 import {
   PngCaptureError,
   type PngCaptureErrorCode,
@@ -121,7 +110,6 @@ import {
 import { EffectsProperties } from "./edit-panel/effects-properties";
 import {
   elementHasComponentAnnotation,
-  elementIsComponentSelection,
   inspectorObjectTitle,
   isBoxlessText,
   isLineElement,
@@ -185,7 +173,6 @@ import {
   resolveTextStrokeColor,
   roundToOneDecimal,
   strokeHiddenByColor,
-  swatchStyle,
   textStrokeIsVisible,
 } from "./edit-panel/position-helpers";
 import {
@@ -234,7 +221,6 @@ import {
   type ActiveInteractionState,
 } from "./inspector";
 import { colorSwatchPaintFor } from "./inspector/color-picker-swatch";
-import { IconText } from "./inspector/design-icons";
 import { readFillField, showsOpacity } from "./inspector/fill-field-reading";
 import { useRemoveSavedGlslShader } from "./inspector/saved-glsl-shader";
 import { readVisualScrubInputs } from "./inspector/ScrubInput";

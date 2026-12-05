@@ -1011,12 +1011,12 @@ export function CreateEventPopover({
                 placeholder={t("eventForm.eventTitlePlaceholder")}
                 aria-label={t("eventForm.title")}
                 autoFocus
-                className="h-[30px] rounded-md border-0 bg-muted/40 px-2 py-1.5 text-[13px] font-normal shadow-none placeholder:text-muted-foreground/60 focus-visible:ring-0"
+                className="h-[30px] rounded-md border-0 bg-muted/40 px-2 py-1.5 text-2 font-normal shadow-none placeholder:text-muted-foreground/60 focus-visible:ring-0"
               />
             )}
 
             <div className="flex items-start gap-2 pt-1">
-              <IconClock className="mt-1.5 size-[18px] shrink-0 text-muted-foreground" />
+              <IconClock className="mt-1.5 size-4.5 shrink-0 text-muted-foreground" />
               <div className="min-w-0 flex-1">
                 {!allDay ? (
                   <div className="flex flex-wrap items-baseline gap-1">
@@ -1093,7 +1093,7 @@ export function CreateEventPopover({
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="h-[30px] gap-1.5 px-1.5 text-muted-foreground"
+                className="h-7.5 gap-1.5 px-1.5 text-muted-foreground"
                 onClick={() => setFindTimeOpen(true)}
               >
                 <IconCalendarTime className="size-3.5" />
@@ -1104,7 +1104,7 @@ export function CreateEventPopover({
             {!isOutOfOffice && (
               <>
                 <div className="flex items-center gap-2 py-1">
-                  <IconUsers className="size-[18px] shrink-0 text-muted-foreground" />
+                  <IconUsers className="size-4.5 shrink-0 text-muted-foreground" />
                   <AttendeeAutocomplete
                     ref={attendeeAutocompleteRef}
                     attendees={attendees}
@@ -1120,7 +1120,7 @@ export function CreateEventPopover({
                   />
                 </div>
                 {attendees.length > 0 && (
-                  <p className="-mt-2 flex items-center gap-1 pl-7 text-[10px] text-muted-foreground">
+                  <p className="-mt-2 flex items-center gap-1 pl-7 text-0 text-muted-foreground">
                     <IconUsers className="size-3" />
                     {t("eventForm.invitedNotice", {
                       count: attendees.length,
@@ -1129,7 +1129,7 @@ export function CreateEventPopover({
                 )}
 
                 <div className="flex items-center gap-2 py-1">
-                  <IconMapPin className="size-[18px] shrink-0 text-muted-foreground" />
+                  <IconMapPin className="size-4.5 shrink-0 text-muted-foreground" />
                   <LocationAutocomplete
                     id="event-location"
                     value={location}
@@ -1137,12 +1137,12 @@ export function CreateEventPopover({
                     suggestions={locationSuggestions}
                     placeholder={t("eventForm.optionalLocation")}
                     label={t("eventForm.location")}
-                    className="h-[30px] border-0 bg-transparent px-0 shadow-none placeholder:text-muted-foreground/60 focus-visible:ring-0"
+                    className="h-7.5 border-0 bg-transparent px-0 shadow-none placeholder:text-muted-foreground/60 focus-visible:ring-0"
                   />
                 </div>
 
                 <div className="flex items-center gap-2 py-1">
-                  <IconVideo className="size-[18px] shrink-0 text-muted-foreground" />
+                  <IconVideo className="size-4.5 shrink-0 text-muted-foreground" />
                   <Select
                     value={videoProvider === "none" ? "" : videoProvider}
                     onValueChange={(value) => {
@@ -1153,7 +1153,7 @@ export function CreateEventPopover({
                     <SelectTrigger
                       id="event-video-provider"
                       aria-label={t("bookingLinks.conferencing")}
-                      className="h-[30px] flex-1 border-0 bg-transparent px-0 shadow-none focus:ring-0 data-[placeholder]:text-muted-foreground/60"
+                      className="h-7.5 flex-1 border-0 bg-transparent px-0 shadow-none focus:ring-0 data-[placeholder]:text-muted-foreground/60"
                     >
                       <SelectValue
                         placeholder={t("bookingLinks.conferencing")}
@@ -1179,7 +1179,7 @@ export function CreateEventPopover({
                   </Select>
                 </div>
                 {eventType === "default" && (
-                  <div className="flex items-center justify-between gap-2 py-1 ps-[26px]">
+                  <div className="flex items-center justify-between gap-2 py-1 ps-6.5">
                     <Label
                       htmlFor="event-availability"
                       className="text-muted-foreground"
@@ -1194,7 +1194,7 @@ export function CreateEventPopover({
                     >
                       <SelectTrigger
                         id="event-availability"
-                        className="h-[30px] w-28"
+                        className="h-7.5 w-28"
                       >
                         <SelectValue />
                       </SelectTrigger>
@@ -1210,7 +1210,7 @@ export function CreateEventPopover({
                   </div>
                 )}
                 {videoProvider === "zoom" && !zoomStatus.data?.connected && (
-                  <div className="ms-[26px] rounded-md border border-border/60 bg-muted/20 p-2">
+                  <div className="ms-6.5 rounded-md border border-border/60 bg-muted/20 p-2">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs text-muted-foreground">
                         {zoomStatus.data?.configured === false
@@ -1247,7 +1247,7 @@ export function CreateEventPopover({
 
                 {descriptionOpen ? (
                   <div className="flex items-start gap-2 py-1">
-                    <IconMessage className="mt-1.5 size-[18px] shrink-0 text-muted-foreground" />
+                    <IconMessage className="mt-1.5 size-4.5 shrink-0 text-muted-foreground" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start gap-2">
                         <Textarea
@@ -1277,7 +1277,7 @@ export function CreateEventPopover({
                     className="flex w-full items-center gap-2 rounded-md py-1 text-left text-muted-foreground/60 transition-colors hover:bg-muted/50 hover:text-foreground"
                     onClick={() => setDescriptionOpen(true)}
                   >
-                    <IconMessage className="size-[18px] shrink-0" />
+                    <IconMessage className="size-4.5 shrink-0" />
                     {t("eventForm.description")}
                   </button>
                 )}
@@ -1319,7 +1319,7 @@ export function CreateEventPopover({
                         <SelectTrigger
                           id="event-calendar"
                           aria-label={t("navigation.calendar")}
-                          className="h-[30px]"
+                          className="h-7.5"
                         >
                           <SelectValue />
                         </SelectTrigger>
@@ -1367,7 +1367,7 @@ export function CreateEventPopover({
                       handleEventTypeChange(value as EventType)
                     }
                   >
-                    <SelectTrigger id="event-type" className="h-[30px]">
+                    <SelectTrigger id="event-type" className="h-7.5">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1400,7 +1400,7 @@ export function CreateEventPopover({
                     >
                       <SelectTrigger
                         id="working-location-type"
-                        className="h-[30px]"
+                        className="h-7.5"
                       >
                         <SelectValue />
                       </SelectTrigger>
@@ -1430,7 +1430,7 @@ export function CreateEventPopover({
                         value={title}
                         onChange={(event) => setTitle(event.target.value)}
                         placeholder={t("eventForm.outOfOffice")}
-                        className="h-[30px]"
+                        className="h-7.5"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -1445,7 +1445,7 @@ export function CreateEventPopover({
                       >
                         <SelectTrigger
                           id="event-auto-decline"
-                          className="h-[30px]"
+                          className="h-7.5"
                         >
                           <SelectValue />
                         </SelectTrigger>
@@ -1552,7 +1552,7 @@ export function CreateEventPopover({
                       }
                       disabled={eventType === "workingLocation"}
                     >
-                      <SelectTrigger id="event-visibility" className="h-[30px]">
+                      <SelectTrigger id="event-visibility" className="h-7.5">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -1646,7 +1646,7 @@ export function CreateEventPopover({
               type="button"
               variant="ghost"
               size="sm"
-              className="h-[30px]"
+              className="h-7.5"
               onClick={() => {
                 initializedKeyRef.current = null;
                 onOpenChange(false);
@@ -1657,7 +1657,7 @@ export function CreateEventPopover({
             <Button
               type="submit"
               size="sm"
-              className="h-[30px]"
+              className="h-7.5"
               disabled={
                 createEvent.isPending ||
                 !accountEmail ||

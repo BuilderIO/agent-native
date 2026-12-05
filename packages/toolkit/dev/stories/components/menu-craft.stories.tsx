@@ -28,7 +28,7 @@ function MenuPopupSample({ highlighted }: { highlighted: string }) {
       <div className="menu-item" {...hl("Zoom")}>
         Zoom
       </div>
-      <div className="menu-item" data-disabled="">
+      <div className="menu-item" aria-disabled="true" data-disabled="">
         Fill
       </div>
       <div className="menu-separator" />

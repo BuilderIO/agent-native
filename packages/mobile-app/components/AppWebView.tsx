@@ -861,7 +861,7 @@ function AppWebView(
           complete(null);
           return;
         }
-        if (previous) await WebBrowser.dismissAuthSession();
+        if (previous) WebBrowser.dismissAuthSession();
         const googleUrl = await resolveGoogleAuthUrl(startUrl);
         if (webViewOAuthRef.current !== request) return;
         if (

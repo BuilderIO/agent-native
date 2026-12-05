@@ -932,7 +932,7 @@ export function PreRecordPanel({
 
   return (
     <TooltipProvider delayDuration={180}>
-      <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+      <div className="mx-auto w-full max-w-105 overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
         {visibleModeOptions.length > 1 ? (
           <div className="flex justify-center px-4 pb-3 pt-4">
             <ToggleGroup
@@ -943,7 +943,7 @@ export function PreRecordPanel({
               }}
               variant="outline"
               aria-label={t("recordRoute.clipsRecorder")}
-              className="grid w-[240px] grid-cols-3 gap-1 rounded-[var(--recorder-mode-toggle-radius)] border border-border bg-muted p-1"
+              className="grid w-60 grid-cols-3 gap-1 rounded-[var(--recorder-mode-toggle-radius)] border border-border bg-muted p-1"
             >
               {visibleModeOptions.map((option) => {
                 const Icon = option.icon;
@@ -1011,7 +1011,7 @@ export function PreRecordPanel({
                 <DropdownMenuContent
                   align="start"
                   sideOffset={6}
-                  className="w-[216px]"
+                  className="w-54"
                   collisionPadding={8}
                   onPointerDownCapture={markDropdownPointerInteraction}
                   onPointerDownOutside={markDropdownPointerInteraction}
@@ -1298,7 +1298,7 @@ export function PreRecordPanel({
           {microphoneError ? (
             <p
               role="alert"
-              className="px-2 ps-[52px] text-[11px] leading-snug text-destructive"
+              className="px-2 ps-13 text-[11px] leading-snug text-destructive"
             >
               {microphoneError}{" "}
               <CaptureInstallInlineLink className="text-foreground underline-offset-4 hover:underline">
@@ -1308,7 +1308,7 @@ export function PreRecordPanel({
           ) : null}
 
           {enumError ? (
-            <p className="px-2 ps-[52px] text-[11px] text-muted-foreground">
+            <p className="px-2 ps-13 text-[11px] text-muted-foreground">
               {enumError}
             </p>
           ) : null}

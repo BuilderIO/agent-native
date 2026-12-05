@@ -405,7 +405,7 @@ export function EditorToolbar({
             <DropdownMenuContent
               align="start"
               collisionPadding={8}
-              className={cn("min-w-[120px]", CONTENT_SCROLL)}
+              className={cn("min-w-30", CONTENT_SCROLL)}
             >
               <DropdownMenuLabel>
                 {t("editorToolbar.previewSpeed")}
@@ -574,7 +574,7 @@ export function EditorToolbar({
                 </TooltipTrigger>
                 <TooltipContent className="flex items-center gap-1.5">
                   {t("editorToolbar.cutSelectedRange")}
-                  <Kbd className="h-auto min-w-0 px-1 py-0 text-[10px]">
+                  <Kbd className="h-auto min-w-0 px-1 py-0 text-0">
                     {t("editorToolbar.deleteKey")}
                   </Kbd>
                 </TooltipContent>

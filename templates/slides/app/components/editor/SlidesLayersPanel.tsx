@@ -329,7 +329,7 @@ export function SlidesLayersPanel({
           </button>
           <button
             type="button"
-            className="flex size-[22px] items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="flex size-5.5 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
             onClick={onClose}
             aria-label={labels.close}
           >

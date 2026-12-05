@@ -694,7 +694,7 @@ export function SqlChartCard({
                 <span className="block text-xs font-medium text-foreground">
                   {t("sqlDashboard.customBlock")}
                 </span>
-                <span className="block text-[10px] leading-tight text-muted-foreground">
+                <span className="block text-0 leading-tight text-muted-foreground">
                   {t(
                     panel.config?.customBlock?.authoredBy === "agent"
                       ? "sqlDashboard.customBlockAgentProvenance"
@@ -766,7 +766,7 @@ export function SqlChartCard({
           ) : null}
         </div>
         <Dialog open={expanded} onOpenChange={setExpanded}>
-          <DialogContent className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4">
+          <DialogContent className="flex h-[90vh] w-[95vw] max-w-350 flex-col gap-4">
             <DialogHeader className="shrink-0 pr-8 text-left">
               <DialogTitle className="truncate">{panel.title}</DialogTitle>
             </DialogHeader>
@@ -846,7 +846,7 @@ export function SqlChartCard({
             {timeRangeOverrideLabel ? (
               <Badge
                 variant="secondary"
-                className="max-w-20 min-w-0 shrink truncate px-1.5 py-0 text-[10px] font-normal"
+                className="max-w-20 min-w-0 shrink truncate px-1.5 py-0 text-0 font-normal"
                 title={timeRangeOverrideLabel}
               >
                 <span className="sr-only">
@@ -1082,7 +1082,7 @@ export function SqlChartCard({
       ) : null}
 
       <Dialog open={expanded} onOpenChange={setExpanded}>
-        <DialogContent className="flex h-[90vh] w-[95vw] max-w-[1400px] flex-col gap-4">
+        <DialogContent className="flex h-[90vh] w-[95vw] max-w-350 flex-col gap-4">
           <DialogHeader className="shrink-0 pr-8 text-left">
             <DialogTitle className="truncate">{panel.title}</DialogTitle>
           </DialogHeader>

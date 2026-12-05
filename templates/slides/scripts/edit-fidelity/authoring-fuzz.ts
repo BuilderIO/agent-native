@@ -3977,7 +3977,7 @@ export async function runAuthoringFuzz(
         event.inputType === "insertReplacementText" ||
         data === null ||
         data === "" ||
-        /[ \u00a0\-+*_~`\/]/u.test(data);
+        /[ \u00a0\-+*_~`/]/u.test(data);
       if (!relevant) return;
       const lastCodePoint = data?.codePointAt(data.length - 1);
       trace.push({

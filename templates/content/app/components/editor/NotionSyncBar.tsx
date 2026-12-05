@@ -188,7 +188,7 @@ export function NotionSyncBar({ documentId }: NotionSyncBarProps) {
               {t("editor.toolbar.notionSync")}
             </span>
             {knownStatus?.state === "conflict" && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-warning-foreground dark:text-amber-300">
                 <IconAlertTriangle size={12} />
                 {t("editor.toolbar.conflict")}
               </span>
@@ -248,7 +248,7 @@ export function NotionSyncBar({ documentId }: NotionSyncBarProps) {
                   value={pageIdOrUrl}
                   onChange={(e) => setPageIdOrUrl(e.target.value)}
                   placeholder={t("editor.toolbar.notionPageUrlOrId")}
-                  className="w-full sm:w-[260px]"
+                  className="w-full sm:w-65"
                 />
                 <Button
                   size="sm"
@@ -318,7 +318,7 @@ export function NotionSyncBar({ documentId }: NotionSyncBarProps) {
           only: a conflict cached by an earlier visit may have cleared. */}
       {knownStatus?.hasConflict && (
         <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
-          <p className="mr-auto text-xs text-amber-800 dark:text-amber-200">
+          <p className="mr-auto text-xs text-warning-foreground dark:text-amber-200">
             {t("editor.toolbar.localAndNotionChanged")}
           </p>
           <Button

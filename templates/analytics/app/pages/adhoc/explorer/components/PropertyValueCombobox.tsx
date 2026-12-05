@@ -62,7 +62,7 @@ export function PropertyValueCombobox({
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[280px] p-0" align="start">
+      <PopoverContent className="w-70 p-0" align="start">
         <Command shouldFilter={true}>
           <CommandInput
             placeholder={t("explorer.searchOrTypeValue")}
@@ -74,7 +74,7 @@ export function PropertyValueCombobox({
               }
             }}
           />
-          <CommandList className="max-h-[280px]">
+          <CommandList className="max-h-70">
             <CommandEmpty>
               {isLoading ? (
                 <div className="space-y-1.5 p-1">
@@ -114,7 +114,7 @@ export function PropertyValueCombobox({
                       )}
                     />
                     <span className="truncate">{v.value}</span>
-                    <span className="ml-auto text-[10px] text-muted-foreground">
+                    <span className="ml-auto text-0 text-muted-foreground">
                       {v.count.toLocaleString()}
                     </span>
                   </CommandItem>

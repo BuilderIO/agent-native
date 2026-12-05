@@ -261,6 +261,7 @@ export default {
       chooseImage: "छवि चुनें…",
       custom: "कस्टम",
       libraries: "टोकन",
+      dialog: "रंग चयनकर्ता",
       newColor: "नया रंग",
       colorModel: "रंग मॉडल",
       copyValue: "मान कॉपी करें",

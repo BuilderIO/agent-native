@@ -120,7 +120,7 @@ function AliasEditRow({
   };
 
   return (
-    <div className="rounded-lg border border-indigo-500/30 bg-indigo-500/5 p-4 space-y-3">
+    <div className="rounded-lg border border-brand-9/30 bg-indigo-500/5 p-4 space-y-3">
       <div>
         <label className="block text-[11px] font-medium text-muted-foreground uppercase tracking-wider mb-1.5">
           {t("settings.aliasName")}
@@ -130,7 +130,7 @@ function AliasEditRow({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t("settings.aliasNamePlaceholder")}
-          className="px-3 py-1.5 text-[13px] placeholder:text-muted-foreground/40"
+          className="px-3 py-1.5 text-2 placeholder:text-muted-foreground/40"
         />
       </div>
       <div>
@@ -142,7 +142,7 @@ function AliasEditRow({
           onChange={(e) => setEmailsText(e.target.value)}
           placeholder={"alice@example.com\nbob@example.com"}
           rows={4}
-          className="px-3 py-1.5 text-[13px] placeholder:text-muted-foreground/40 resize-none font-mono"
+          className="px-3 py-1.5 text-2 placeholder:text-muted-foreground/40 resize-none font-mono"
         />
       </div>
       <div className="flex items-center gap-2 pt-0.5">
@@ -222,13 +222,10 @@ function AliasRow({
       >
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
-            <span
-              data-an-mask
-              className="text-[13px] font-semibold text-foreground"
-            >
+            <span data-an-mask className="text-2 font-semibold text-foreground">
               {alias.name}
             </span>
-            <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-[11px] font-medium text-indigo-300">
+            <span className="rounded-full bg-brand-9/15 px-2 py-0.5 text-[11px] font-medium text-indigo-300">
               {alias.emails.length}{" "}
               {t(
                 alias.emails.length === 1
@@ -238,10 +235,7 @@ function AliasRow({
               )}
             </span>
           </div>
-          <p
-            data-an-mask
-            className="text-[12px] text-muted-foreground truncate"
-          >
+          <p data-an-mask className="text-xs text-muted-foreground truncate">
             {alias.emails.join(", ")}
           </p>
         </div>
@@ -381,7 +375,7 @@ function AliasesSection() {
         {!isLoading && aliases.length === 0 && !showNewForm && (
           <div className="rounded-lg border border-border/20 bg-card/50 py-12 text-center">
             <IconUsers className="h-8 w-8 text-muted-foreground/20 mx-auto mb-3" />
-            <p className="text-[13px] text-muted-foreground/50">
+            <p className="text-2 text-muted-foreground/50">
               {t("settings.noAliases")}
             </p>
           </div>
@@ -466,7 +460,7 @@ function ActionBuilder({
               }
             }}
           >
-            <SelectTrigger size="sm" className="w-[140px] text-[13px]">
+            <SelectTrigger size="sm" className="w-[140px] text-2">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -486,7 +480,7 @@ function ActionBuilder({
                 updateAction(idx, { type: "label", labelName: e.target.value })
               }
               placeholder={t("settings.labelName")}
-              className="flex-1 px-2 text-[13px] placeholder:text-muted-foreground/40"
+              className="flex-1 px-2 text-2 placeholder:text-muted-foreground/40"
             />
           )}
 
@@ -500,7 +494,7 @@ function ActionBuilder({
       ))}
       <button
         onClick={addAction}
-        className="text-[12px] text-muted-foreground hover:text-foreground transition-colors"
+        className="text-xs text-muted-foreground hover:text-foreground transition-colors"
       >
         {t("settings.addAction")}
       </button>
@@ -550,7 +544,7 @@ function AutomationEditRow({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t("settings.ruleNamePlaceholder")}
-          className="px-3 py-1.5 text-[13px] placeholder:text-muted-foreground/40"
+          className="px-3 py-1.5 text-2 placeholder:text-muted-foreground/40"
         />
       </div>
       <div>
@@ -562,7 +556,7 @@ function AutomationEditRow({
           onChange={(e) => setCondition(e.target.value)}
           placeholder={t("settings.conditionPlaceholder")}
           rows={3}
-          className="px-3 py-1.5 text-[13px] placeholder:text-muted-foreground/40 resize-none"
+          className="px-3 py-1.5 text-2 placeholder:text-muted-foreground/40 resize-none"
         />
       </div>
       <div>
@@ -661,7 +655,7 @@ function AutomationRow({
         <div className="flex items-center gap-2 mb-0.5">
           <span
             className={cn(
-              "text-[13px] font-semibold",
+              "text-2 font-semibold",
               rule.enabled ? "text-foreground" : "text-muted-foreground/50",
             )}
           >
@@ -670,7 +664,7 @@ function AutomationRow({
         </div>
         <p
           className={cn(
-            "text-[12px] mb-1.5",
+            "text-xs mb-1.5",
             rule.enabled ? "text-muted-foreground" : "text-muted-foreground/40",
           )}
         >
@@ -858,7 +852,7 @@ function AutomationsSection() {
     >
       <SelectTrigger
         size="sm"
-        className="w-[260px] text-xs"
+        className="w-65 text-xs"
         aria-label={t("settings.rulesModel")}
       >
         <SelectValue />
@@ -923,10 +917,10 @@ function AutomationsSection() {
       {!isLoading && automationRules.length === 0 && !showNewForm && (
         <div className="rounded-lg border border-border/20 bg-card/50 py-12 text-center">
           <IconBolt className="h-8 w-8 text-muted-foreground/20 mx-auto mb-3" />
-          <p className="text-[13px] text-muted-foreground/50 mb-1">
+          <p className="text-2 text-muted-foreground/50 mb-1">
             {t("settings.noAutomationRules")}
           </p>
-          <p className="text-[12px] text-muted-foreground/30 max-w-sm mx-auto">
+          <p className="text-xs text-muted-foreground/30 max-w-sm mx-auto">
             {t("settings.noAutomationRulesDescription")}
           </p>
         </div>
@@ -1170,7 +1164,7 @@ function DraftingSection() {
       }}
       placeholder={t("settings.signaturePlaceholder")}
       rows={5}
-      className="resize-none px-3 py-2 text-[13px] placeholder:text-muted-foreground/40"
+      className="resize-none px-3 py-2 text-2 placeholder:text-muted-foreground/40"
     />
   );
   const writingStyleInput = (
@@ -1180,7 +1174,7 @@ function DraftingSection() {
       onChange={(event) => setWritingStyle(event.target.value)}
       placeholder={t("settings.writingStylePlaceholder")}
       rows={4}
-      className="resize-none px-3 py-2 text-[13px] placeholder:text-muted-foreground/40"
+      className="resize-none px-3 py-2 text-2 placeholder:text-muted-foreground/40"
     />
   );
   const saveButtons = (

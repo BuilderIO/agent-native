@@ -201,7 +201,7 @@ export function RowDragHandle({
         <span
           className={cn(
             "pointer-events-none absolute inset-x-0 h-px bg-fill-brand",
-            dropIndicator === "before" ? "-top-[3px]" : "-bottom-[3px]",
+            dropIndicator === "before" ? "-top-0.75" : "-bottom-0.75",
           )}
         />
       ) : null}

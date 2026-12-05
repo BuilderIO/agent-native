@@ -1,5 +1,4 @@
 import { useT } from "@agent-native/core/client/i18n";
-import type { ScrubInputApi } from "@agent-native/toolkit/design-tweaks";
 import {
   PropertyTokenCombobox,
   type PropertyTokenOptionGroup,

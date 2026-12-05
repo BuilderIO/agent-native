@@ -1525,6 +1525,7 @@ function LayersPanelImpl(
       const plain = !isSelected && !inSelectedSubtree;
       return {
         "data-layer-node-id": node.id,
+        "data-layer-row-button": "",
         className: cn(
           plain && isActiveScreen && "bg-fill-selected",
           plain &&
@@ -1855,6 +1856,7 @@ function LayersPanelImpl(
                   expanded={openKeys}
                   onExpandedChange={handleExpandedChange}
                   onItemSelect={handleItemSelect}
+                  typeahead={false}
                   onItemChange={handleItemChange}
                   renaming={renamingKey}
                   onRenamingChange={handleRenamingChange}

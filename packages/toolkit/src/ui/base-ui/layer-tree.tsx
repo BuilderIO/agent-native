@@ -102,6 +102,9 @@ export interface LayerTreeProps<T extends LayerRecord> extends Omit<
    * selection. The host updates `selection`. Enter on a selected row and Control or Command + A are
    * left to the host. */
   onItemSelect?: (event: LayerSelectEvent) => void;
+  /** Whether typing characters jumps to the row whose name starts with them. Turn it off when the
+   * host binds plain keys to its own shortcuts. */
+  typeahead?: boolean;
   /** Receives drops instead of `onItemsChange`. Alt+arrow moves apply only when the tree resolves
    * moves itself. */
   onMove?: (move: LayerMoveIntent) => void;
@@ -175,6 +178,7 @@ export function LayerTree<T extends LayerRecord>({
   onItemsChange,
   onItemChange,
   onItemSelect,
+  typeahead = true,
   onMove,
   canMove,
   onDropTargetChange,
@@ -723,7 +727,7 @@ export function LayerTree<T extends LayerRecord>({
         break;
       default: {
         const character = key.normalize();
-        if (command || !/^.$/u.test(character)) return;
+        if (!typeahead || command || !/^.$/u.test(character)) return;
         const now = performance.now();
         const letter = character.toLocaleLowerCase();
         const previous =

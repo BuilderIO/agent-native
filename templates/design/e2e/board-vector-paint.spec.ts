@@ -218,7 +218,7 @@ async function selectLayerRow(page: Page, name: string) {
     .first();
   await expect(button).toBeVisible({ timeout: 20_000 });
   await button.click({ force: true });
-  const row = button.locator('xpath=ancestor::*[@role="treeitem"][1]');
+  const row = button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 

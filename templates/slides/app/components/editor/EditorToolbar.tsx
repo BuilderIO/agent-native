@@ -748,7 +748,7 @@ export default function EditorToolbar({
           : t("editorToolbar.importFile"),
         keywords: ["import", "pptx", "docx", "pdf"],
         icon: importing ? IconLoader2 : IconDownload,
-        run: () => void openFileImport(),
+        run: () => openFileImport(),
       },
       {
         id: "saved-versions",
@@ -839,7 +839,7 @@ export default function EditorToolbar({
           />
         }
         importing={importing}
-        onImportFile={() => void openFileImport()}
+        onImportFile={() => openFileImport()}
         onDuplicateDeck={onDuplicateDeck}
         onDownloadBackup={onDownloadBackup}
         onShowHistory={onShowHistory}
@@ -886,7 +886,7 @@ export default function EditorToolbar({
       <span
         ref={titleMeasureRef}
         aria-hidden="true"
-        className="pointer-events-none fixed -left-[9999px] whitespace-pre text-sm font-medium opacity-0"
+        className="pointer-events-none fixed -left-2499.75 whitespace-pre text-sm font-medium opacity-0"
       >
         {deckTitle || " "}
       </span>
@@ -899,7 +899,7 @@ export default function EditorToolbar({
         onChange={(e) => onTitleChange(e.target.value)}
         aria-label={t("editorToolbar.deckTitle")}
         style={{ width: `${titleInputWidth}px` }}
-        className="min-w-16 max-w-[500px] shrink truncate bg-transparent text-sm font-medium text-foreground/90 outline-none focus:text-foreground"
+        className="min-w-16 max-w-125 shrink truncate bg-transparent text-sm font-medium text-foreground/90 outline-none focus:text-foreground"
         spellCheck={false}
       />
       <DeckPrivacyBadge visibility={visibility} />
@@ -1072,7 +1072,7 @@ export default function EditorToolbar({
                     <IconMessage className="size-4" />
                     {t("editorToolbar.comments")}
                     {unresolvedCommentCount > 0 && (
-                      <span className="ml-auto rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">
+                      <span className="ml-auto rounded-full bg-primary px-1.5 text-0 font-semibold text-primary-foreground">
                         {unresolvedCommentCount > 9
                           ? "9+"
                           : unresolvedCommentCount}

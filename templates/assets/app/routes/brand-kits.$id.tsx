@@ -1437,7 +1437,7 @@ export function BrandKitDetailRoute({
             <TabsTrigger value="drafts" className="gap-1.5">
               {t("library.drafts")}
               {draftsCount > 0 ? (
-                <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] leading-none text-muted-foreground">
+                <span className="rounded-full bg-muted px-1.5 py-0.5 text-0 leading-none text-muted-foreground">
                   {draftsCount}
                 </span>
               ) : null}
@@ -1847,7 +1847,7 @@ function RunReferenceTile({
           {label}
         </div>
         {asset ? (
-          <div className="truncate text-[10px] text-muted-foreground">
+          <div className="truncate text-0 text-muted-foreground">
             {shortId(assetId)}
           </div>
         ) : null}
@@ -3358,7 +3358,7 @@ function SwimLane({
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   {activeItem.status ? (
                     <div className="rounded-md border border-border bg-muted/20 px-2 py-1.5">
-                      <div className="text-[10px] font-medium uppercase text-muted-foreground">
+                      <div className="text-0 font-medium uppercase text-muted-foreground">
                         {t("brandKitDetail.status")}
                       </div>
                       <div className="mt-0.5 truncate">{activeItem.status}</div>
@@ -3366,7 +3366,7 @@ function SwimLane({
                   ) : null}
                   {activeItem.metadata ? (
                     <div className="rounded-md border border-border bg-muted/20 px-2 py-1.5">
-                      <div className="text-[10px] font-medium uppercase text-muted-foreground">
+                      <div className="text-0 font-medium uppercase text-muted-foreground">
                         {t("brandKitDetail.type")}
                       </div>
                       <div className="mt-0.5 truncate">

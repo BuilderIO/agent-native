@@ -545,7 +545,7 @@ describe("FillProperties with a shader fill", () => {
     });
     const drop = new Event("drop", { bubbles: true, cancelable: true });
     Object.defineProperty(drop, "dataTransfer", { value: { dropEffect: "" } });
-    act(() => handle.dispatchEvent(start));
+    void act(() => handle.dispatchEvent(start));
     await act(async () => {
       backRow.dispatchEvent(drop);
       await Promise.resolve();

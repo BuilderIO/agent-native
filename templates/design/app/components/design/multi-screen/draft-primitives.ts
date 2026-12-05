@@ -142,7 +142,7 @@ export function createDraftPrimitive({
       text: toolProps?.text ?? "",
       fill: toolProps?.fill,
       stroke: toolProps?.stroke,
-      autoSize: true,
+      autoSize: !moved,
     };
   }
   if (tool === "line" || tool === "arrow") {

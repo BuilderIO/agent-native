@@ -302,7 +302,7 @@ export function NotesWidget({
                 <li
                   key={line.key}
                   className={cn(
-                    "text-[12px] leading-snug text-foreground/75 break-words",
+                    "text-xs leading-snug text-foreground/75 break-words",
                     line.heading && "font-medium text-foreground/90",
                     line.pending && "opacity-60",
                   )}
@@ -332,7 +332,7 @@ export function NotesWidget({
             placeholder={t("mail.contactPanel.addNote")}
             aria-label={t("mail.contactPanel.addNote")}
             maxLength={2000}
-            className="w-full rounded-md border border-transparent bg-transparent px-0 py-1 text-[12px] text-foreground outline-none placeholder:text-muted-foreground/50 focus:border-border focus:bg-background focus:px-2"
+            className="w-full rounded-md border border-transparent bg-transparent px-0 py-1 text-xs text-foreground outline-none placeholder:text-muted-foreground/50 focus:border-border focus:bg-background focus:px-2"
           />
         </>
       )}
@@ -378,7 +378,7 @@ function MeetingRows({
           const href = webUrl(meeting.url);
           const row = (
             <>
-              <span className="min-w-0 flex-1 truncate text-[12px] text-foreground/75">
+              <span className="min-w-0 flex-1 truncate text-xs text-foreground/75">
                 {name}
               </span>
               <span className="shrink-0 text-[11px] text-muted-foreground/50 tabular-nums">
@@ -585,7 +585,7 @@ export function AttachmentsWidget({ email }: { email: string }) {
                 className="-mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2 rounded px-1.5 py-1 text-start hover:bg-accent/60"
               >
                 <AttachmentIcon mimeType={file.mimeType} />
-                <span className="min-w-0 flex-1 truncate text-[12px] text-foreground/75">
+                <span className="min-w-0 flex-1 truncate text-xs text-foreground/75">
                   {file.filename}
                 </span>
                 <span className="shrink-0 text-[11px] text-muted-foreground/50 tabular-nums">
@@ -651,7 +651,7 @@ export function RecentWidget({
               onClick={() => openThread(email.threadId, email.accountEmail)}
               className="-mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2 rounded px-1.5 py-1 text-start hover:bg-accent/60"
             >
-              <span className="min-w-0 flex-1 truncate text-[12px] text-muted-foreground/80">
+              <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground/80">
                 {email.subject}
               </span>
               <span className="shrink-0 text-[11px] text-muted-foreground/50 tabular-nums">

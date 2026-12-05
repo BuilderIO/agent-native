@@ -32,14 +32,12 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
   IconCamera,
-  IconChevronRight,
   IconDeviceDesktop,
   IconDeviceMobile,
   IconDeviceTablet,
   IconDots,
   IconPlus,
   IconRefresh,
-  IconTrash,
 } from "@tabler/icons-react";
 import { useState } from "react";
 

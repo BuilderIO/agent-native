@@ -118,7 +118,7 @@ import {
 
 const TOOLBAR_DIVIDER = "mx-1 h-4 w-px shrink-0 bg-border";
 const SCRUB_CLASS = "w-24 shrink-0";
-const DIMENSION_CLASS = "w-[76px] shrink-0";
+const DIMENSION_CLASS = "w-19 shrink-0";
 const DIMENSION_INPUT_CLASS = "px-1.5";
 // Every control in the toolbar row is one 24px box with a 16px icon and a
 // 12px chevron, so the row's icons and text share one center line.
@@ -886,7 +886,7 @@ export function SlideContextToolbar({
         }}
         className={cn(
           MENU_TRIGGER_BASE,
-          "h-6 w-auto min-w-[120px] max-w-[200px] justify-between border border-input bg-background px-2 text-xs font-normal shadow-none focus:ring-0 focus:ring-offset-0",
+          "h-6 w-auto min-w-[120px] max-w-50 justify-between border border-input bg-background px-2 text-xs font-normal shadow-none focus:ring-0 focus:ring-offset-0",
         )}
         contentProps={surfaceProps}
         onChange={(value) => onChange({ fontFamily: value })}

@@ -24,7 +24,6 @@ import {
   EmptyIcon,
   EmptyTitle,
 } from "@agent-native/toolkit/ui/base-ui/empty";
-import { Input } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   Menu,
   MenuItem,
@@ -42,9 +41,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { parseCssColorExtended } from "@shared/color-utils";
 import {
-  DESIGN_TOKEN_GROUPS,
   groupDesignTokens,
   tokenGroupForType,
   type DesignToken,
@@ -66,11 +63,10 @@ import {
   IconSpacingHorizontal,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { LeftPanelHeader } from "@/components/design/editor/LeftPanelHeader";
 import { LeftPanelSearchField } from "@/components/design/editor/LeftPanelSearchField";
-import { cn } from "@/lib/utils";
 
 import {
   DESIGN_TOKEN_IMPORT_MAX_FILENAME_CHARS,

@@ -1,6 +1,5 @@
 import { callAction, useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { AspectRatio } from "@agent-native/toolkit/ui/base-ui/aspect-ratio";
 import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Collapsible,
@@ -8,13 +7,6 @@ import {
   CollapsibleTrigger,
 } from "@agent-native/toolkit/ui/base-ui/collapsible";
 import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
-import {
-  ImageCard,
-  ImageCardBody,
-  ImageCardMedia,
-  ImageCardTarget,
-} from "@agent-native/toolkit/ui/base-ui/image-card";
-import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   InspectorGrid,
   InspectorSelectPopup,
@@ -76,7 +68,6 @@ import {
   IconEyeOff,
   IconMinus,
   IconPlus,
-  IconSearch,
   IconSparkles,
   IconWaveSine,
 } from "@tabler/icons-react";

@@ -912,7 +912,7 @@ function commitVisualStylesWithOutcome(
           );
         }
       }
-      queueFileContentSave(activeFile.id, resolvedNextContent, {
+      void queueFileContentSave(activeFile.id, resolvedNextContent, {
         expectedVersionHash: sourceContentHash(latestContent),
         syncCollab: !writeLiveDoc,
       });

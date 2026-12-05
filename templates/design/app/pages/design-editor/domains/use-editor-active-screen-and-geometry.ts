@@ -474,7 +474,7 @@ export function useEditorActiveScreenAndGeometry({
     const normalized = normalizePoisonedBoardNestedCoords(boardFileContent);
     if (!normalized.changed) return;
     warnIfPoisonedBoardCoordsNormalized(boardFileId, normalized);
-    queueFileContentSave(boardFileId, normalized.html, {
+    void queueFileContentSave(boardFileId, normalized.html, {
       expectedVersionHash: sourceContentHash(boardFileContent),
     });
   }, [boardFileContent, boardFileId, canEditDesign, queueFileContentSave]);

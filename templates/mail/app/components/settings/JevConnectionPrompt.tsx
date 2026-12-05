@@ -96,7 +96,7 @@ export function JevConnectionDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[420px]">
+      <DialogContent className="sm:max-w-105">
         <DialogHeader>
           <DialogTitle>{t("mail.aiFilter.connectJev")}</DialogTitle>
         </DialogHeader>

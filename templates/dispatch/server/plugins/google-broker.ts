@@ -58,7 +58,7 @@ const mount: NitroPluginDef = (app) => {
         return rpcError(405, -32600, "Invalid request");
       let body: unknown;
       try {
-        await assertBodySize(event, 4 * 1024);
+        assertBodySize(event, 4 * 1024);
         body = await readBody(event);
       } catch {
         return rpcError(400, -32600, "Invalid request");

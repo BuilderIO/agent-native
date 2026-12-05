@@ -469,7 +469,7 @@ export function TimelineTrack({
                   selected && "opacity-100",
                 )}
               >
-                <span className="whitespace-nowrap rounded-sm bg-destructive px-1.5 py-0.5 font-mono text-[10px] leading-none text-destructive-foreground shadow">
+                <span className="whitespace-nowrap rounded-sm bg-destructive px-1.5 py-0.5 font-mono text-0 leading-none text-destructive-foreground shadow">
                   {formatMs(piece.startMs)} – {formatMs(piece.endMs)} ·{" "}
                   {formatMs(piece.endMs - piece.startMs)}
                 </span>
@@ -547,7 +547,7 @@ export function TimelineTrack({
             width: Math.max(1, toX(selection.endMs) - toX(selection.startMs)),
           }}
         >
-          <span className="whitespace-nowrap rounded-sm bg-primary px-1.5 py-0.5 font-mono text-[10px] leading-none text-primary-foreground shadow">
+          <span className="whitespace-nowrap rounded-sm bg-primary px-1.5 py-0.5 font-mono text-0 leading-none text-primary-foreground shadow">
             {formatMs(selection.startMs)} – {formatMs(selection.endMs)} ·{" "}
             {formatMs(selection.endMs - selection.startMs)}
           </span>
@@ -560,11 +560,11 @@ export function TimelineTrack({
         something with two ends rather than something running off the panel.
       */}
       <div
-        className="pointer-events-none absolute top-0 left-0 h-full w-[5px] rounded-full bg-foreground/45"
+        className="pointer-events-none absolute top-0 left-0 h-full w-1.25 rounded-full bg-foreground/45"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute top-0 h-full w-[5px] rounded-full bg-foreground/45"
+        className="pointer-events-none absolute top-0 h-full w-1.25 rounded-full bg-foreground/45"
         style={{ left: Math.max(0, width - 5) }}
         aria-hidden
       />
@@ -666,7 +666,7 @@ function EdgeHandle({
         className={cn(
           "mx-auto h-full",
           selected ? "bg-amber-400 ring-1 ring-amber-300" : "bg-rose-500",
-          active ? "w-[3px]" : "w-[2px] group-hover:w-[3px]",
+          active ? "w-0.75" : "w-0.5 group-hover:w-[3px]",
         )}
       />
       {/* Which way this edge eats into its own section. */}
@@ -675,8 +675,8 @@ function EdgeHandle({
           "absolute top-1/2 h-0 w-0 -translate-y-1/2 border-y-[4px] border-y-transparent",
           active || !disabled ? "opacity-90" : "opacity-40",
           inward === "left"
-            ? "right-1/2 mr-[2px] border-r-[5px] border-r-rose-500"
-            : "left-1/2 ml-[2px] border-l-[5px] border-l-rose-500",
+            ? "right-1/2 mr-0.5 border-r-[5px] border-r-rose-500"
+            : "left-1/2 ml-0.5 border-l-[5px] border-l-rose-500",
         )}
       />
     </div>

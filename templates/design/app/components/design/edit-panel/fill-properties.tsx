@@ -26,7 +26,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULT_SHAPE_FILL } from "../canvas-primitive-style";
 import {
   DesignColorPicker,
-  ScrubInput,
   imageFillToBackgroundStyles,
   type DesignPaintType,
   type ImageFillValue,
@@ -45,7 +44,6 @@ import {
   fillPaintName,
   GRADIENT_NAMES,
   readFillField,
-  showsChevron,
   showsOpacity,
 } from "../inspector/fill-field-reading";
 import { InspectorControlPopoverContent } from "../inspector/InspectorControlPopover";
@@ -57,7 +55,6 @@ import {
 } from "../inspector/NativeShaderPanel";
 import { PaintField } from "../inspector/PaintField";
 import { useSavedGlslFill } from "../inspector/saved-glsl-shader";
-import type { SubtreeColorStylesRead } from "../multi-screen/read-portable-style-snapshot";
 import type { ShaderEditorContext } from "../shader-source-coordination";
 import type { ElementInfo } from "../types";
 import { useDesignColorTokenSource } from "./design-color-tokens";
@@ -90,11 +87,7 @@ import {
 } from "./inspector-controls";
 import { authoredStyleValue } from "./interaction-state-helpers";
 import { ColorInput, PanelSection } from "./panel-primitives";
-import {
-  colorHasVisibleAlpha,
-  cssColorOrFallback,
-  swatchStyle,
-} from "./position-helpers";
+import { colorHasVisibleAlpha, cssColorOrFallback } from "./position-helpers";
 import { isMixedValue, isVectorShapeSelection } from "./selection-helpers";
 import type { CapturedStyleTarget } from "./style-change-types";
 import type {

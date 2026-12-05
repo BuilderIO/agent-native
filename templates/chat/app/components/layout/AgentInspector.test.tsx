@@ -70,7 +70,7 @@ describe("global chat inspector fullscreen", () => {
         storageKey: "chat",
         browserTabId: "chat-test",
       });
-      act(() => props.onFullscreenRequest(threadId));
+      void act(() => props.onFullscreenRequest(threadId));
       expect(focusChat).toHaveBeenCalledOnce();
       expect(navigateChat).toHaveBeenCalledWith(expect.any(Function), path);
     },

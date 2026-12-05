@@ -161,7 +161,7 @@ describe("RecorderEngine local copy", () => {
     const engine = await startedEngine();
     FakeMediaRecorder.instance!.emitChunk(new Blob(["header"]));
 
-    engine.release();
+    void engine.release();
     await flush(engine);
 
     expect(deleteRecordingBackup).not.toHaveBeenCalled();

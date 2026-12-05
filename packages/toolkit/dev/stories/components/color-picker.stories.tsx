@@ -184,7 +184,7 @@ export const Pointer: Story = {
       "[/MouseLeft]",
     ]);
     await expect(canvas.getByTestId("value")).toHaveTextContent(
-      /^#000000[0-9a-f]{2}$/,
+      /^rgba\(0, 0, 0, 0\.\d+\)$/,
     );
   },
 };

@@ -86,7 +86,7 @@ export function PropertyCombobox({
           <IconSelector className="ml-1 h-3 w-3 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[320px] p-0" align="start">
+      <PopoverContent className="w-80 p-0" align="start">
         <Command shouldFilter={true}>
           <CommandInput
             placeholder={t("explorer.searchOrTypeProperty")}
@@ -102,7 +102,7 @@ export function PropertyCombobox({
               }
             }}
           />
-          <CommandList className="max-h-[350px]">
+          <CommandList className="max-h-87.5">
             <CommandEmpty>
               {isLoading ? (
                 <div className="space-y-1.5 p-1">
@@ -172,7 +172,7 @@ export function PropertyCombobox({
                     <span className="truncate">
                       {formatExplorerPropertyLabel(p.name)}
                     </span>
-                    <span className="ml-auto text-[10px] text-muted-foreground">
+                    <span className="ml-auto text-0 text-muted-foreground">
                       {p.count.toLocaleString()}
                     </span>
                   </CommandItem>

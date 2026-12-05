@@ -197,7 +197,7 @@ function DocsWebMcpNavigationRegistration() {
               throw new Error("Docs navigation must stay on the current site");
             }
             const destination = `${target.pathname}${target.search}${target.hash}`;
-            navigate(destination);
+            void navigate(destination);
             return { path: destination };
           },
         }),

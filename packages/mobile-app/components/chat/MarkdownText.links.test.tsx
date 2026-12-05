@@ -44,7 +44,7 @@ it("sends tapped markdown and plain links to the panel resolver", async () => {
   const onLink = vi.fn();
   const container = document.createElement("div");
   const root = createRoot(container);
-  await act(() =>
+  act(() =>
     root.render(
       createElement(
         AppPanelLinkContext.Provider,
@@ -58,21 +58,21 @@ it("sends tapped markdown and plain links to the panel resolver", async () => {
   const markdownLink = findSpan(container, "Open mail");
   const plainLink = findSpan(container, "https://example.org");
   if (!markdownLink || !plainLink) throw new Error("expected both links");
-  await act(() => markdownLink.click());
-  await act(() => plainLink.click());
+  act(() => markdownLink.click());
+  act(() => plainLink.click());
   expect(onLink.mock.calls).toEqual([
     ["https://mail.example.test/inbox"],
     ["https://example.org"],
   ]);
   expect(openURL).not.toHaveBeenCalled();
-  await act(() => root.unmount());
+  act(() => root.unmount());
 });
 
 it("preserves plain user message formatting while making links tappable", async () => {
   const onLink = vi.fn();
   const container = document.createElement("div");
   const root = createRoot(container);
-  await act(() =>
+  act(() =>
     root.render(
       createElement(
         AppPanelLinkContext.Provider,
@@ -87,22 +87,22 @@ it("preserves plain user message formatting while making links tappable", async 
   expect(container.textContent).toBe("**keep stars** https://example.org");
   const link = findSpan(container, "https://example.org");
   if (!link) throw new Error("expected a link");
-  await act(() => link.click());
+  act(() => link.click());
   expect(onLink).toHaveBeenCalledWith("https://example.org");
-  await act(() => root.unmount());
+  act(() => root.unmount());
 });
 
 it("opens links with the system handler when no panel resolver is mounted", async () => {
   const container = document.createElement("div");
   const root = createRoot(container);
-  await act(() =>
+  act(() =>
     root.render(
       createElement(InlineText, { text: "See https://example.org/docs" }),
     ),
   );
   const link = findSpan(container, "https://example.org/docs");
   if (!link) throw new Error("expected a link");
-  await act(() => link.click());
+  act(() => link.click());
   expect(openURL).toHaveBeenCalledWith("https://example.org/docs");
-  await act(() => root.unmount());
+  act(() => root.unmount());
 });

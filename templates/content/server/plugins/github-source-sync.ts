@@ -71,7 +71,7 @@ export default function registerGitHubSourceSync(nitroApp?: any) {
   nitroApp?.hooks?.hook?.("close", () => {
     if (sweepStartTimer) clearTimeout(sweepStartTimer);
     sweepStartTimer = undefined;
-    inProcessSweep?.stop();
+    void inProcessSweep?.stop();
     inProcessSweep = undefined;
     unregisterRecurringSweepHandler?.();
     unregisterRecurringSweepHandler = undefined;

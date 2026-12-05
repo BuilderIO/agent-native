@@ -688,7 +688,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
         aria-hidden={isMobile && !sidebarOpen ? true : undefined}
         inert={isMobile && !sidebarOpen ? true : undefined}
         className={cn(
-          "agent-layout-left-drawer fixed inset-y-0 start-0 z-50 flex h-full w-[260px] flex-col overflow-hidden border-e border-border bg-sidebar transition-[width,transform] duration-200 ease-out md:static md:z-auto",
+          "agent-layout-left-drawer fixed inset-y-0 start-0 z-50 flex h-full w-65 flex-col overflow-hidden border-e border-border bg-sidebar transition-[width,transform] duration-200 ease-out md:static md:z-auto",
           showCollapsedSidebar && "md:w-14",
           sidebarOpen
             ? "translate-x-0"
@@ -756,7 +756,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
                                     className="flex min-w-0 flex-1 items-center gap-2 text-primary"
                                   >
                                     <div
-                                      className="flex size-4 shrink-0 items-center justify-center rounded text-[10px]"
+                                      className="flex size-4 shrink-0 items-center justify-center rounded text-0"
                                       style={{
                                         background:
                                           s.color ?? "hsl(var(--primary))",

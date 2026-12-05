@@ -184,7 +184,7 @@ async function selectLayer(
   await expect(button).toBeVisible();
   await button.click(additive ? { modifiers: [PRIMARY] } : {});
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
 }
 

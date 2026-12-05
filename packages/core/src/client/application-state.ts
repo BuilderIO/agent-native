@@ -1255,7 +1255,7 @@ export async function compareAndSetClientAppState(
   options: ClientAppStateWriteOptions = {},
 ): Promise<boolean> {
   assertAppStateSessionReady();
-  assertAgentNativeApiEnabled(`compare application state \"${key}\"`);
+  assertAgentNativeApiEnabled(`compare application state "${key}"`);
   return runBarrierMutation(
     key,
     async () => {
@@ -1275,11 +1275,11 @@ export async function compareAndSetClientAppState(
       }
       const result = await parseAppStateResponse<{ changed?: unknown }>(
         response,
-        `Compare application state \"${key}\"`,
+        `Compare application state "${key}"`,
       );
       if (typeof result.changed !== "boolean") {
         throw new Error(
-          `Compare application state \"${key}\" returned an unexpected payload.`,
+          `Compare application state "${key}" returned an unexpected payload.`,
         );
       }
       return result.changed;

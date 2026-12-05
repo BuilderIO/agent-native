@@ -283,7 +283,7 @@ function MiniCalendar({
         {weekdays.map((d) => (
           <div
             key={d}
-            className="flex h-6 items-center justify-center text-[10px] font-medium text-muted-foreground"
+            className="flex h-6 items-center justify-center text-0 font-medium text-muted-foreground"
           >
             {d}
           </div>
@@ -457,7 +457,7 @@ function CalendarRowName({
   return (
     <Tooltip delayDuration={700}>
       <TooltipTrigger asChild>{label}</TooltipTrigger>
-      <TooltipContent side="right" className="max-w-[240px] text-xs">
+      <TooltipContent side="right" className="max-w-60 text-xs">
         {description}
       </TooltipContent>
     </Tooltip>
@@ -554,7 +554,7 @@ function GoogleCalendarsSections({ onClose }: { onClose: () => void }) {
             <div className="mb-1.5 text-xs font-medium">
               {t("eventForm.color")}
             </div>
-            <div className="flex max-w-[132px] flex-wrap gap-1.5">
+            <div className="flex max-w-33 flex-wrap gap-1.5">
               {calendar.primary && (
                 <Tooltip delayDuration={700}>
                   <TooltipTrigger asChild>
@@ -576,7 +576,7 @@ function GoogleCalendarsSections({ onClose }: { onClose: () => void }) {
                       )}
                     </button>
                   </TooltipTrigger>
-                  <TooltipContent side="top" className="max-w-[160px] text-xs">
+                  <TooltipContent side="top" className="max-w-40 text-xs">
                     {t("sidebar.colorByMeetingType")}
                   </TooltipContent>
                 </Tooltip>
@@ -1131,7 +1131,7 @@ export function Sidebar({
                           <span className="min-w-0 flex-1 text-start">
                             {t("sidebar.feedsGroup")}
                           </span>
-                          <span className="text-[10px]">
+                          <span className="text-0">
                             {externalCalendars.length}
                           </span>
                         </button>

@@ -278,7 +278,7 @@ export function SnoozeModal({
         </div>
 
         {/* Options list */}
-        <div className="max-h-[300px] overflow-y-auto overflow-x-hidden p-1">
+        <div className="max-h-75 overflow-y-auto overflow-x-hidden p-1">
           <div className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
             {t("mail.snooze.snoozeUntil")}
           </div>

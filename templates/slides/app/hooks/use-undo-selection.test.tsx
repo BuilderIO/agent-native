@@ -67,18 +67,18 @@ describe("useUndoSelection", () => {
   it("expires a request no editor applied, so later content cannot reuse its paths", () => {
     const { hook, emit, reveal } = setup();
     emit(reveal("slide-1"));
-    act(() => vi.advanceTimersByTime(UNDO_SELECTION_TTL_MS - 1));
+    void act(() => vi.advanceTimersByTime(UNDO_SELECTION_TTL_MS - 1));
     expect(hook.result.current.undoSelection).not.toBeNull();
-    act(() => vi.advanceTimersByTime(1));
+    void act(() => vi.advanceTimersByTime(1));
     expect(hook.result.current.undoSelection).toBeNull();
   });
 
   it("restarts the lifetime for a newer request", () => {
     const { hook, emit, reveal } = setup();
     emit(reveal("slide-1"));
-    act(() => vi.advanceTimersByTime(UNDO_SELECTION_TTL_MS - 100));
+    void act(() => vi.advanceTimersByTime(UNDO_SELECTION_TTL_MS - 100));
     emit(reveal("slide-1"));
-    act(() => vi.advanceTimersByTime(UNDO_SELECTION_TTL_MS - 100));
+    void act(() => vi.advanceTimersByTime(UNDO_SELECTION_TTL_MS - 100));
     expect(hook.result.current.undoSelection?.sequence).toBe(2);
   });
 

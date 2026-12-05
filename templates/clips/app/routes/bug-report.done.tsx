@@ -101,7 +101,7 @@ export default function BugReportDoneRoute() {
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto flex min-h-screen w-full max-w-lg flex-col justify-center px-4 py-5 sm:px-6">
         <section className="rounded-lg border bg-card p-5 text-center shadow-sm">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-emerald-600 text-white">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-success text-white">
             <IconCheck size={24} />
           </div>
           <h1 className="mt-4 text-xl font-semibold">

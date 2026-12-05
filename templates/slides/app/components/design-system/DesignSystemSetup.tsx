@@ -1831,8 +1831,8 @@ function BuilderIndexPreview({
   return (
     <div className="space-y-4 rounded-lg border border-border bg-accent/40 p-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#609FF8]/10">
-          <IconBrandFigma className="h-5 w-5 text-[#609FF8]" />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-8/10">
+          <IconBrandFigma className="h-5 w-5 text-brand-8" />
         </div>
         <div className="min-w-0 flex-1 space-y-1.5">
           <h4 className="text-sm font-medium text-foreground">
@@ -1921,7 +1921,7 @@ function FileList({
         >
           <IconCheck className="w-3.5 h-3.5 text-green-500/70 shrink-0" />
           <span className="truncate flex-1">{f.name}</span>
-          <span className="text-[10px] text-muted-foreground shrink-0">
+          <span className="text-0 text-muted-foreground shrink-0">
             {formatSize(f.size)}
           </span>
           <button

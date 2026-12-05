@@ -1004,7 +1004,7 @@ export async function runA2AAgentLoopWithRunManager(
           signal,
           send: (event) => {
             const persisted = persistEvent(event);
-            runOptions.send(event);
+            void runOptions.send(event);
             return persisted;
           },
           beforeWrite: async () => {

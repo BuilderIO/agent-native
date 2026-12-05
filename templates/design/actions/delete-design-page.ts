@@ -10,6 +10,11 @@ import {
 } from "../server/lib/design-pages.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    openWorldHint: false,
+  },
   description:
     "Delete an empty design page. A design always keeps at least one page, and a page that still holds frames is refused with errorCode page_not_empty: delete or move its frames first (delete-file, move-file-to-page). Requires editor access.",
   schema: z.object({ designId: z.string(), pageId: z.string() }),

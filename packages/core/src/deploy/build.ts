@@ -3651,7 +3651,7 @@ export function copyInstalledExternalSsrPackages(
     const source = fs.readFileSync(filePath, "utf-8");
     // Keep undici opaque to client bundlers, but copy it into the server runtime.
     if (
-      /(\"|'|\x60)undici\1/.test(source) ||
+      /("|'|\x60)undici\1/.test(source) ||
       source.includes(CORE_UNDICI_SPECIFIER)
     ) {
       packagesToCopy.add("undici");
@@ -4725,13 +4725,13 @@ function bareRuntimeImportSpecifiers(
   packageName: string,
 ): string[] {
   const escapedPackageName = packageName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const quote = `["\'\\\`]`;
+  const quote = `["'\\\`]`;
   const staticModuleReference = new RegExp(
-    `(?:^|[;\\n])\\s*(?:import(?:[^;\\n]*?from\\s*|\\s*)|export\\s+[^;\\n]*?from\\s*)(${quote})(${escapedPackageName}(?:/[^"\'\\\`]+)?)\\1`,
+    `(?:^|[;\\n])\\s*(?:import(?:[^;\\n]*?from\\s*|\\s*)|export\\s+[^;\\n]*?from\\s*)(${quote})(${escapedPackageName}(?:/[^"'\\\`]+)?)\\1`,
     "g",
   );
   const dynamicImport = new RegExp(
-    `\\bimport\\s*\\(\\s*(${quote})(${escapedPackageName}(?:/[^"\'\\\`]+)?)\\1`,
+    `\\bimport\\s*\\(\\s*(${quote})(${escapedPackageName}(?:/[^"'\\\`]+)?)\\1`,
     "g",
   );
   return [

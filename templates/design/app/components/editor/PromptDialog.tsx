@@ -889,7 +889,7 @@ export default function PromptPopover({
           finalFocus={false}
           data-agent-native-prompt-popover
           aria-describedby={undefined}
-          className="p-0 max-w-[420px]"
+          className="p-0 max-w-105"
         >
           {content}
         </DialogPopup>

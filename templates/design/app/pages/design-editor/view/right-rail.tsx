@@ -145,7 +145,7 @@ export function renderRightRail({
           {floatingHeadVisible ? (
             <div
               data-design-floating-right-head
-              className="pointer-events-auto min-w-0 max-w-[680px] shrink overflow-hidden rounded-popup border border-line bg-surface-raised shadow-elevation-4"
+              className="pointer-events-auto min-w-0 max-w-170 shrink overflow-hidden rounded-popup border border-line bg-surface-raised shadow-elevation-4"
             >
               {floatingActions}
             </div>
@@ -173,7 +173,7 @@ export function renderRightRail({
             {!rightSidebarVisible || uiHidden ? (
               <div
                 data-design-minimal-bar="right"
-                className="pointer-events-auto min-w-0 max-w-full overflow-hidden rounded-popup border border-line bg-surface-raised shadow-elevation-4 md:max-w-[680px]"
+                className="pointer-events-auto min-w-0 max-w-full overflow-hidden rounded-popup border border-line bg-surface-raised shadow-elevation-4 md:max-w-170"
               >
                 {floatingActions}
               </div>

@@ -15,14 +15,7 @@ import {
 import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { parseCssColor, withCssColorOpacity } from "@shared/color-utils";
-import {
-  Children,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 
 import type { StyleChangeMeta } from "../EditPanel";
 import {

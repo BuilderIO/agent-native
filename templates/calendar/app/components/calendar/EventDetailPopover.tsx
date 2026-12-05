@@ -286,7 +286,7 @@ function MeetingLinkSkeleton({ provider }: { provider: "meet" | "zoom" }) {
         provider:
           provider === "zoom" ? t("eventForm.zoom") : t("eventForm.googleMeet"),
       })}
-      className="relative flex w-full items-center justify-center rounded-xl bg-[#4965E0] px-4 py-2"
+      className="relative flex w-full items-center justify-center rounded-xl bg-brand-11 px-4 py-2"
     >
       <Skeleton className="mr-2 h-5 w-5 rounded-full bg-white/25" />
       <Skeleton className="h-4 w-24 bg-white/30" />
@@ -1842,7 +1842,7 @@ export function EventDetailPopover({
                 disabled={isOverlay}
                 className="flex min-w-0 items-start gap-2 rounded-md py-1.5"
               >
-                <IconClock className="mt-1 size-[18px] shrink-0 text-muted-foreground" />
+                <IconClock className="mt-1 size-4.5 shrink-0 text-muted-foreground" />
                 <div className="min-w-0 flex-1">
                   {isWorkingLocation && (
                     <div className="mb-1 flex items-center gap-2">
@@ -1984,12 +1984,12 @@ export function EventDetailPopover({
 
               {!event.allDay && !isOverlay && !isWorkingLocation && (
                 <div className="flex items-center gap-2 py-1">
-                  <div className="size-[18px] shrink-0" />
+                  <div className="size-4.5 shrink-0" />
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="h-[30px] flex-1 justify-center gap-1.5 px-2 font-medium"
+                    className="h-7.5 flex-1 justify-center gap-1.5 px-2 font-medium"
                     disabled={mutationPending}
                     onClick={() => setFindTimeOpen(true)}
                   >
@@ -2051,7 +2051,7 @@ export function EventDetailPopover({
                 {!isOverlay && (
                   <div className="px-4 py-1">
                     <div className="flex items-center gap-2">
-                      <IconPlus className="size-[18px] shrink-0 text-muted-foreground/40" />
+                      <IconPlus className="size-4.5 shrink-0 text-muted-foreground/40" />
                       <AttendeeAutocomplete
                         selectedEmails={(event.attendees || []).map(
                           (attendee) => attendee.email,
@@ -2149,7 +2149,7 @@ export function EventDetailPopover({
                 <>
                   <div className={eventPopoverDivider} />
                   <div className="px-4 py-1.5">
-                    <div className="flex h-[30px] w-full items-center rounded-md bg-conference pl-2.5 pr-1 text-conference-foreground">
+                    <div className="flex h-7.5 w-full items-center rounded-md bg-conference pl-2.5 pr-1 text-conference-foreground">
                       {pendingConferenceProvider === "zoom" ? (
                         <IconBrandZoom className="mr-2 size-4 opacity-90" />
                       ) : (
@@ -2188,7 +2188,7 @@ export function EventDetailPopover({
                     ) : editingField === "meetingLink" ? (
                       <div className="px-4 py-1.5">
                         <div className="flex items-center gap-2">
-                          <IconVideo className="size-[18px] shrink-0 text-muted-foreground" />
+                          <IconVideo className="size-4.5 shrink-0 text-muted-foreground" />
                           <input
                             ref={meetingLinkRef}
                             value={editMeetingLink}
@@ -2218,7 +2218,7 @@ export function EventDetailPopover({
                             type="button"
                             variant="outline"
                             size="sm"
-                            className="h-[30px] flex-1 justify-center gap-1.5 px-2 text-xs"
+                            className="h-7.5 flex-1 justify-center gap-1.5 px-2 text-xs"
                             disabled={mutationPending}
                             onClick={handleAddGoogleMeet}
                           >
@@ -2229,7 +2229,7 @@ export function EventDetailPopover({
                             type="button"
                             variant="outline"
                             size="sm"
-                            className="h-[30px] flex-1 justify-center gap-1.5 px-2 text-xs"
+                            className="h-7.5 flex-1 justify-center gap-1.5 px-2 text-xs"
                             disabled={mutationPending}
                             onClick={handleAddZoom}
                           >
@@ -2240,7 +2240,7 @@ export function EventDetailPopover({
                             type="button"
                             variant="ghost"
                             size="sm"
-                            className="h-[30px] flex-1 justify-center gap-1.5 px-2 text-xs text-muted-foreground"
+                            className="h-7.5 flex-1 justify-center gap-1.5 px-2 text-xs text-muted-foreground"
                             onClick={() => setEditingField("meetingLink")}
                           >
                             <IconPlus className="h-3.5 w-3.5" />
@@ -2273,7 +2273,7 @@ export function EventDetailPopover({
                   {editingField === "attachments" ? (
                     <div className="px-4 py-1.5">
                       <div className="mb-2 flex items-center gap-2">
-                        <IconPaperclip className="size-[18px] shrink-0 text-muted-foreground" />
+                        <IconPaperclip className="size-4.5 shrink-0 text-muted-foreground" />
                         <span className="font-medium text-foreground">
                           {t("eventForm.attachments")}
                         </span>
@@ -2324,7 +2324,7 @@ export function EventDetailPopover({
                               className="h-4 w-4 shrink-0"
                             />
                           ) : (
-                            <IconFileText className="size-[18px] shrink-0 text-muted-foreground" />
+                            <IconFileText className="size-4.5 shrink-0 text-muted-foreground" />
                           )}
                           <span className="truncate text-foreground">
                             {att.title}
@@ -2355,7 +2355,7 @@ export function EventDetailPopover({
                         setEditingField("attachments");
                       }}
                     >
-                      <IconPaperclip className="size-[18px] shrink-0 text-muted-foreground/40" />
+                      <IconPaperclip className="size-4.5 shrink-0 text-muted-foreground/40" />
                       {t("eventForm.addAttachment")}
                     </button>
                   )}
@@ -2368,7 +2368,7 @@ export function EventDetailPopover({
                 <div className={eventPopoverDivider} />
                 {editingField === "location" ? (
                   <div className="flex items-start gap-2 px-4 py-1.5">
-                    <IconMapPin className="mt-1.5 size-[18px] shrink-0 text-muted-foreground" />
+                    <IconMapPin className="mt-1.5 size-4.5 shrink-0 text-muted-foreground" />
                     <input
                       ref={locationRef}
                       value={editLocation}
@@ -2398,7 +2398,7 @@ export function EventDetailPopover({
                       setEditingField("location");
                     }}
                   >
-                    <IconMapPin className="mt-0.5 size-[18px] shrink-0 text-muted-foreground" />
+                    <IconMapPin className="mt-0.5 size-4.5 shrink-0 text-muted-foreground" />
                     {locationIsUrl ? (
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -2423,7 +2423,7 @@ export function EventDetailPopover({
                 ) : locationIsMeetingLink && meetingLink ? (
                   <>
                     <div className="flex items-start gap-2 px-4 py-1.5 rounded-md">
-                      <IconVideo className="mt-0.5 size-[18px] shrink-0 text-muted-foreground" />
+                      <IconVideo className="mt-0.5 size-4.5 shrink-0 text-muted-foreground" />
                       <div className="min-w-0">
                         <a
                           href={meetingLink.url}
@@ -2446,7 +2446,7 @@ export function EventDetailPopover({
                           setEditingField("location");
                         }}
                       >
-                        <IconMapPin className="size-[18px] shrink-0 text-muted-foreground/40" />
+                        <IconMapPin className="size-4.5 shrink-0 text-muted-foreground/40" />
                         <span className="text-muted-foreground/40">
                           {t("eventForm.addLocation")}
                         </span>
@@ -2463,7 +2463,7 @@ export function EventDetailPopover({
                       setEditingField("location");
                     }}
                   >
-                    <IconMapPin className="size-[18px] shrink-0 text-muted-foreground/40" />
+                    <IconMapPin className="size-4.5 shrink-0 text-muted-foreground/40" />
                     <span className="text-muted-foreground/40">
                       {t("eventForm.addLocation")}
                     </span>
@@ -2477,7 +2477,7 @@ export function EventDetailPopover({
               <>
                 <div className="px-4 py-1.5">
                   <div className="flex items-start gap-2">
-                    <IconAlignLeft className="mt-1.5 size-[18px] shrink-0 text-muted-foreground" />
+                    <IconAlignLeft className="mt-1.5 size-4.5 shrink-0 text-muted-foreground" />
                     <div className="min-w-0 flex-1">
                       {isOverlay ? (
                         event.description ? (
@@ -2525,7 +2525,7 @@ export function EventDetailPopover({
                   <div className={eventPopoverDivider} />
                   <div className="px-4 py-1.5">
                     <div className="mb-2 flex items-center gap-2">
-                      <IconBell className="size-[18px] shrink-0 text-muted-foreground" />
+                      <IconBell className="size-4.5 shrink-0 text-muted-foreground" />
                       <span className="font-medium text-foreground">
                         {t("eventForm.eventAlerts")}
                       </span>
@@ -2566,7 +2566,7 @@ export function EventDetailPopover({
                 <>
                   <div className={eventPopoverDivider} />
                   <div className="flex items-start gap-2 px-4 py-1.5">
-                    <IconBell className="mt-0.5 size-[18px] shrink-0 text-muted-foreground" />
+                    <IconBell className="mt-0.5 size-4.5 shrink-0 text-muted-foreground" />
                     <div className="space-y-0.5">
                       {event.reminders.map((r, i) => (
                         <div key={i} className="text-muted-foreground">
@@ -2602,7 +2602,7 @@ export function EventDetailPopover({
                             }
                             disabled={mutationPending}
                           >
-                            <SelectTrigger className="h-[30px] text-xs">
+                            <SelectTrigger className="h-7.5 text-xs">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -2626,7 +2626,7 @@ export function EventDetailPopover({
                             }
                             disabled={mutationPending}
                           >
-                            <SelectTrigger className="h-[30px] text-xs">
+                            <SelectTrigger className="h-7.5 text-xs">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -2653,7 +2653,7 @@ export function EventDetailPopover({
                             }
                             disabled={mutationPending}
                           >
-                            <SelectTrigger className="h-[30px] text-xs">
+                            <SelectTrigger className="h-7.5 text-xs">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -2746,7 +2746,7 @@ export function EventDetailPopover({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-[26px] text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
+                className="h-6.5 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
                 disabled={mutationPending}
                 onClick={() => {
                   if (isDraft) onDraftDiscard?.(event.id);
@@ -2761,7 +2761,7 @@ export function EventDetailPopover({
                   asChild
                   variant="outline"
                   size="sm"
-                  className="ml-auto h-[26px] gap-1.5"
+                  className="ml-auto h-6.5 gap-1.5"
                 >
                   <a
                     href={event.htmlLink}
@@ -2776,7 +2776,7 @@ export function EventDetailPopover({
               {isDraft && (
                 <Button
                   size="sm"
-                  className="ml-auto h-[26px]"
+                  className="ml-auto h-6.5"
                   disabled={!isWorkingLocationDraftReadyToCreate(event)}
                   onClick={handleCreateDraft}
                 >

@@ -529,7 +529,7 @@ export const EmailListItem = memo(function EmailListItem({
     <div
       className={cn(
         "relative me-2 flex w-5 shrink-0 items-center justify-center",
-        layout === "rich" ? "h-[18px]" : "h-full",
+        layout === "rich" ? "h-4.5" : "h-full",
       )}
     >
       <button
@@ -562,11 +562,11 @@ export const EmailListItem = memo(function EmailListItem({
         )}
       >
         {isUnread ? (
-          <div className="h-[7px] w-[7px] rounded-full bg-primary" />
+          <div className="h-[7px] w-1.75 rounded-full bg-primary" />
         ) : isMultiAccount && email.accountEmail ? (
           <div
             className={cn(
-              "h-[5px] w-[5px] rounded-full opacity-50",
+              "h-1.25 w-[5px] rounded-full opacity-50",
               getAccountColor(email.accountEmail, allAccounts),
             )}
           />
@@ -652,7 +652,7 @@ export const EmailListItem = memo(function EmailListItem({
 
   const actionRail = (
     <div className="row-action-rail">
-      <span className="row-time text-xs text-muted-foreground tabular-nums sm:text-[12px]">
+      <span className="row-time text-xs text-muted-foreground tabular-nums sm:text-xs">
         {formatEmailDate(email.date)}
       </span>
       {importanceScore !== undefined && (
@@ -936,11 +936,11 @@ export const EmailListItem = memo(function EmailListItem({
                 "items-center px-3",
                 !isUncertainScheduled &&
                   !isProcessingScheduled &&
-                  "h-[48px] sm:h-[38px]",
+                  "h-12 sm:h-[38px]",
                 isUncertainScheduled &&
-                  "h-auto min-h-[96px] items-start py-2 sm:min-h-[88px]",
+                  "h-auto min-h-24 items-start py-2 sm:min-h-[88px]",
                 isProcessingScheduled &&
-                  "h-auto min-h-[56px] items-start py-2 sm:min-h-[50px]",
+                  "h-auto min-h-14 items-start py-2 sm:min-h-[50px]",
               ],
           isSelected && "selected",
           isFocused && !isSelected && "focused",
@@ -949,18 +949,18 @@ export const EmailListItem = memo(function EmailListItem({
       >
         {/* Multi-select left border indicator */}
         {(isMultiSelected || (layout === "rich" && isSelected)) && (
-          <div className="absolute start-0 top-0 bottom-0 w-[3px] bg-primary rounded-e" />
+          <div className="absolute start-0 top-0 bottom-0 w-0.75 bg-primary rounded-e" />
         )}
 
         {selectionMarker}
 
         {layout === "rich" ? (
           <div className="min-w-0 flex-1">
-            <div className="flex h-[18px] items-center">
+            <div className="flex h-4.5 items-center">
               <span
                 data-an-mask
                 className={cn(
-                  "min-w-0 flex-1 truncate text-[13px]",
+                  "min-w-0 flex-1 truncate text-2",
                   isUnread
                     ? "font-semibold text-foreground"
                     : "font-normal text-foreground/90",
@@ -977,7 +977,7 @@ export const EmailListItem = memo(function EmailListItem({
               {labelBadges}
               <span
                 className={cn(
-                  "min-w-0 truncate text-[13px]",
+                  "min-w-0 truncate text-2",
                   isUnread
                     ? "font-medium text-foreground"
                     : "font-normal text-foreground/90",
@@ -988,7 +988,7 @@ export const EmailListItem = memo(function EmailListItem({
             </div>
             <p
               data-an-mask
-              className="mt-0.5 line-clamp-2 text-[12.5px] leading-[17px] text-muted-foreground/80"
+              className="mt-0.5 line-clamp-2 text-[12.5px] leading-4.25 text-muted-foreground/80"
             >
               {renderWithHighlight(email.snippet, highlight)}
             </p>
@@ -1003,7 +1003,7 @@ export const EmailListItem = memo(function EmailListItem({
             <span
               data-an-mask
               className={cn(
-                "w-[100px] sm:w-[160px] shrink-0 text-sm sm:text-[13px] truncate me-3",
+                "w-25 sm:w-[160px] shrink-0 text-sm sm:text-[13px] truncate me-3",
                 isUnread
                   ? "font-semibold text-foreground"
                   : "font-normal text-foreground/90",
@@ -1027,7 +1027,7 @@ export const EmailListItem = memo(function EmailListItem({
               >
                 <span
                   className={cn(
-                    "text-sm sm:text-[13px] truncate shrink-0 max-w-[75%]",
+                    "text-sm sm:text-2 truncate shrink-0 max-w-[75%]",
                     isUnread
                       ? "font-medium text-foreground"
                       : "font-normal text-foreground/90",
@@ -1035,7 +1035,7 @@ export const EmailListItem = memo(function EmailListItem({
                 >
                   {renderWithHighlight(email.subject, highlight)}
                 </span>
-                <span className="text-sm sm:text-[13px] text-muted-foreground/80 truncate">
+                <span className="text-sm sm:text-2 text-muted-foreground/80 truncate">
                   {renderWithHighlight(email.snippet, highlight)}
                 </span>
               </div>

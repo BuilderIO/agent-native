@@ -255,7 +255,7 @@ function designFirstPaintCopy(messages: typeof designEnglish) {
     composerFallback: (
       <div data-design-home-composer>
         <Skeleton
-          className="h-[118px]"
+          className="h-29.5"
           style={{ borderRadius: "var(--shape-panel)" }}
         />
       </div>

@@ -174,7 +174,7 @@ function FeedbackPopover({
               aria-hidden="true"
               value={honeypot}
               onChange={(event) => setHoneypot(event.target.value)}
-              className="absolute -start-[10000px]"
+              className="absolute -start-2500"
             />
             <Inline justify="space-between" gap={3}>
               <Text

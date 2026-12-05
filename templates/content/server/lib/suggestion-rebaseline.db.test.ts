@@ -48,7 +48,7 @@ beforeAll(async () => {
     .rebaselinePageForCanonicalBody;
   const plugin = (await import("../plugins/db.js")).default;
   await plugin(undefined as never);
-  await (await import("../plugins/suggested-edits.js")).default();
+  (await import("../plugins/suggested-edits.js")).default();
 }, 60_000);
 
 afterAll(() => {

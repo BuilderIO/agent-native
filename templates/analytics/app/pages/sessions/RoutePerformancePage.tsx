@@ -260,7 +260,7 @@ function RoutePerformanceTableRow({ row }: { row: RoutePerformanceRow }) {
   const t = useT();
   return (
     <TableRow>
-      <TableCell className="max-w-[320px] break-all font-mono text-xs">
+      <TableCell className="max-w-80 break-all font-mono text-xs">
         {row.route}
       </TableCell>
       <TableCell className="text-xs text-muted-foreground">

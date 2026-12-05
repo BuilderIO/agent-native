@@ -144,7 +144,7 @@ export function DatabaseDropIndicator({
     <span
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute bottom-1 top-1 z-20 w-[3px] rounded-full",
+        "pointer-events-none absolute bottom-1 top-1 z-20 w-0.75 rounded-full",
         side === "before" ? "-left-0.5" : "-right-0.5",
       )}
       style={{

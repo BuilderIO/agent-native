@@ -1592,7 +1592,7 @@ function sqlIdentifierName(value: string): string | null {
   return (
     identifier
       .split(".")
-      [identifier.split(".").length - 1]?.replace(/[`\"]/g, "")
+      [identifier.split(".").length - 1]?.replace(/[`"]/g, "")
       .toLowerCase() ?? null
   );
 }
@@ -1730,7 +1730,7 @@ function warehouseQueryMatchesDbtScope(
         /([`"\w.]+)\s*(>=|>|<=|<)\s*(?:DATE\s*)?['"](\d{4}-\d{2}-\d{2})['"]/gi,
       ),
     ].map((match) => ({
-      column: match[1]?.replace(/[`\"]/g, "").toLowerCase(),
+      column: match[1]?.replace(/[`"]/g, "").toLowerCase(),
       operator: match[2],
       date: match[3],
     }));
@@ -5403,7 +5403,7 @@ export default createAgentChatPlugin({
     });
     properties.memory_capture_queued = memoryCaptureQueued;
     const { track } = await import("@agent-native/core/tracking");
-    await track("analytics_agent_run_outcome", properties);
+    track("analytics_agent_run_outcome", properties);
   },
   prepareRequest: async ({
     references: submittedReferences,

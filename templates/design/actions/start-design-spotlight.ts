@@ -18,6 +18,11 @@ import {
 } from "./_design-spotlight.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description:
     "Spotlight me: ask everyone viewing a design to follow the caller's view. The caller sees a short countdown they can cancel, then each viewer is asked to accept or deny; only accepting makes a viewer's page and zoom follow the caller. Only one spotlight runs per design; fails while someone else's is live (use request-design-spotlight-takeover). Starting again as the same person restarts the countdown and clears answers. Ends with stop-design-spotlight or after 30 minutes. Requires viewer access.",
   schema: z.object({

@@ -1253,9 +1253,15 @@ test.describe("overview screen selection vs stale layer selection (Cmd+A)", () =
       record.files.find((file) => file.filename === name)!.id;
     const shell = (name: string) =>
       page.locator(`[data-screen-shell][data-frame-id="${fileId(name)}"]`);
-    const shellOne = (await shell("index.html").boundingBox())!;
     const shellTwo = (await shell("page-two.html").boundingBox())!;
-    const margin = (shellTwo.y - (shellOne.y + shellOne.height)) / 2;
+    const cardOneBox = (await shell("index.html")
+      .locator("[data-screen-card]")
+      .boundingBox())!;
+    const cardTwoBox = (await shell("page-two.html")
+      .locator("[data-screen-card]")
+      .boundingBox())!;
+    const cardOneBottom = cardOneBox.y + cardOneBox.height;
+    const margin = (cardTwoBox.y - cardOneBottom) / 2;
     expect(
       margin,
       "precondition: Screen 2 sits below Screen 1 with a gap",
@@ -1271,7 +1277,7 @@ test.describe("overview screen selection vs stale layer selection (Cmd+A)", () =
 
     await sweep(
       page,
-      { x: shellTwo.x - margin, y: shellTwo.y - margin },
+      { x: shellTwo.x - margin, y: shellTwo.y - 1 },
       {
         x: shellTwo.x + shellTwo.width + margin,
         y: shellTwo.y + shellTwo.height + margin,

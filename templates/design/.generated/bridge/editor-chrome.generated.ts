@@ -973,7 +973,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     "gi"
   );
   var RESTORE_RE = new RegExp(
-    \`(https?:\\\\/\\\\/[^\\\\s"'()<>\\\\/]+)?(?:\\\\/[^\\\\s"'()<>?\\\\/]+)*\${CANVAS_IMAGE_ROUTE.replace(/[.*+?^\${}()|[\\]\\\\\\/]/g, "\\\\$&")}\\\\?src=([^&\\\\s"'()<>]*)&(amp;)?w=\\\\d+(?:&(?:amp;)?u=[\\\\w-]+&(?:amp;)?exp=\\\\d+&(?:amp;)?t=[\\\\w-]+)?\`,
+    \`(https?:\\\\/\\\\/[^\\\\s"'()<>\\\\/]+)?(?:\\\\/[^\\\\s"'()<>?\\\\/]+)*\${CANVAS_IMAGE_ROUTE.replace(/[.*+?^\${}()|[\\]\\\\/]/g, "\\\\$&")}\\\\?src=([^&\\\\s"'()<>]*)&(amp;)?w=\\\\d+(?:&(?:amp;)?u=[\\\\w-]+&(?:amp;)?exp=\\\\d+&(?:amp;)?t=[\\\\w-]+)?\`,
     "g"
   );
   function restoreCanvasImageUrls(html, origin) {
@@ -16228,7 +16228,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           var id = gradient.getAttribute("id");
           var remainingReferences = id ? Array.from(root.querySelectorAll("[style]")).filter(function(el) {
             if (targets.indexOf(el) >= 0) return false;
-            var reference = el.style.getPropertyValue(paintProperty).match(/^url\\(\\s*['\\"]?#([^)'\\"\\s]+)['\\"]?\\s*\\)$/i);
+            var reference = el.style.getPropertyValue(paintProperty).match(/^url\\(\\s*['"]?#([^)'"\\s]+)['"]?\\s*\\)$/i);
             return reference?.[1] === id;
           }) : [];
           if (id && gradientIds[id] && !remainingReferences.length) {
@@ -16262,7 +16262,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         color.remove();
         if (!resolved || resolved === "") return;
         var rgba = resolved.match(/^rgba?\\(([^)]+)\\)$/i);
-        var colorParts = rgba ? rgba[1].split(/[\\s,\\/]+/).filter(Boolean) : [];
+        var colorParts = rgba ? rgba[1].split(/[\\s,/]+/).filter(Boolean) : [];
         if (colorParts.length < 3) return;
         var svgStop = document.createElementNS(svgNs, "stop");
         svgStop.setAttribute(

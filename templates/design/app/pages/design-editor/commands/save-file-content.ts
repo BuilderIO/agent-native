@@ -262,7 +262,7 @@ export function runQueueFileContentSave(
     delete pendingFileSavesRef.current[fileId];
     delete fileSaveTimersRef.current[fileId];
     if (!queued) return;
-    saveFileContent(
+    void saveFileContent(
       queued,
       fileSaveOutboxJournalPromisesRef.current.get(queued),
     );

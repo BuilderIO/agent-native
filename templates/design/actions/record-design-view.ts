@@ -9,6 +9,11 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description:
     "Record that the caller opened a design, so it appears under Previously viewed for others. Called by the editor on open; one row per person, refreshed each time. Requires viewer access.",
   schema: z.object({
@@ -18,6 +23,7 @@ export default defineAction({
   }),
   outputSchema: z.object({ recorded: z.boolean() }),
   http: { method: "POST" },
+  mcpTool: false, // editor-open bookkeeping for the Previously viewed list, not an agent task
   run: async ({ designId, avatarUrl, color }) => {
     await assertAccess("design", designId, "viewer");
     const email = getRequestUserEmail()?.trim().toLowerCase();

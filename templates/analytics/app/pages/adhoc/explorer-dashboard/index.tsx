@@ -612,7 +612,7 @@ export default function ExplorerDashboardPage() {
   return (
     <div className="space-y-4">
       {hiddenAt ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
+        <div className="flex flex-wrap items-center gap-3 rounded-md border border-amber-200 bg-gray-1 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
           <IconEyeOff className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <span className="min-w-0 flex-1">
             {t("explorerDashboard.hiddenDescription")}
@@ -622,7 +622,7 @@ export default function ExplorerDashboardPage() {
             variant="outline"
             disabled={unhidePending}
             onClick={() => void handleUnhide()}
-            className="shrink-0 border-amber-300 bg-amber-100 text-amber-950 hover:bg-amber-200 dark:border-amber-800 dark:bg-amber-900/40 dark:text-amber-100 dark:hover:bg-amber-900/70"
+            className="shrink-0 border-amber-300 bg-gray-3 text-amber-950 hover:bg-amber-200 dark:border-amber-800 dark:bg-amber-900/40 dark:text-amber-100 dark:hover:bg-amber-900/70"
           >
             <IconEye className="mr-1.5 h-3.5 w-3.5" />
             {t("sidebar.unhide")}
@@ -884,7 +884,7 @@ export default function ExplorerDashboardPage() {
             <DialogHeader>
               <DialogTitle>{t("explorerDashboard.addChart")}</DialogTitle>
             </DialogHeader>
-            <div className="max-h-[400px] overflow-auto space-y-1">
+            <div className="max-h-100 overflow-auto space-y-1">
               {savedConfigsQuery.isError ? (
                 <ResourceLoadError
                   inline

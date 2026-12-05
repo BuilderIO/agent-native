@@ -176,7 +176,7 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     });
 
     await act(async () => {
-      await latestHook!.handleSubmit({ q1: "answer" });
+      latestHook!.handleSubmit({ q1: "answer" });
     });
 
     expect(order).toEqual(["clear", "send"]);
@@ -195,7 +195,7 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     });
 
     await act(async () => {
-      await latestHook!.handleSkip();
+      latestHook!.handleSkip();
     });
 
     expect(getPreviousRunBaseline).toHaveBeenCalledWith("existing-tab");
@@ -250,7 +250,7 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
     });
 
     await act(async () => {
-      await latestHook!.handleSubmit({ q1: "Use the existing brand" });
+      latestHook!.handleSubmit({ q1: "Use the existing brand" });
     });
 
     const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]![0] as {

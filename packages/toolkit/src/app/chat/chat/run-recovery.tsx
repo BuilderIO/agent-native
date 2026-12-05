@@ -339,7 +339,7 @@ export function BuilderConnectCta({
   const connectAttemptRef = useRef<BuilderConnectTelemetryAttempt | null>(null);
   const handleConnected = useCallback(async () => {
     try {
-      await onConnected?.();
+      onConnected?.();
     } finally {
       if (!connectAttemptRef.current) return;
       connectAttemptRef.current = null;

@@ -389,7 +389,7 @@ export function ComposeSlashMenu({
       <div className="py-1.5">
         {basicCommands.length > 0 && (
           <>
-            <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <div className="px-3 py-1.5 text-0 font-semibold uppercase tracking-wider text-muted-foreground">
               {t("mail.composeSlash.blocks")}
             </div>
             {basicCommands.map((cmd) => {
@@ -409,7 +409,7 @@ export function ComposeSlashMenu({
         )}
         {mediaCommands.length > 0 && (
           <>
-            <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <div className="px-3 py-1.5 text-0 font-semibold uppercase tracking-wider text-muted-foreground">
               {t("mail.composeSlash.media")}
             </div>
             {mediaCommands.map((cmd) => {
@@ -429,7 +429,7 @@ export function ComposeSlashMenu({
         )}
         {snippetGroup.length > 0 && (
           <>
-            <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <div className="px-3 py-1.5 text-0 font-semibold uppercase tracking-wider text-muted-foreground">
               {t("mail.composeSlash.snippets")}
             </div>
             {snippetGroup.map((cmd) => {
@@ -449,7 +449,7 @@ export function ComposeSlashMenu({
         )}
         {aiCommands.length > 0 && (
           <>
-            <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <div className="px-3 py-1.5 text-0 font-semibold uppercase tracking-wider text-muted-foreground">
               {t("mail.composeSlash.ai")}
             </div>
             {aiCommands.map((cmd) => {

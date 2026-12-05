@@ -22,7 +22,7 @@ export function DesignEditorSkeleton({
     return (
       <div className="flex h-full overflow-hidden bg-surface-canvas">
         {!embedded && (
-          <aside className="hidden w-[320px] min-w-0 shrink-0 flex-col border-e border-line-subtle bg-surface-nav md:flex">
+          <aside className="hidden w-80 min-w-0 shrink-0 flex-col border-e border-line-subtle bg-surface-nav md:flex">
             <div className="flex h-[var(--design-column-head-height)] shrink-0 items-center gap-2 px-4">
               <Ghost className="size-5" />
               <Ghost className="h-4 w-28" />
@@ -58,7 +58,7 @@ export function DesignEditorSkeleton({
   return (
     <div className="flex h-full overflow-hidden bg-surface-app">
       {!embedded && (
-        <aside className="hidden w-[320px] shrink-0 flex-col border-e border-line-subtle bg-surface-nav md:flex">
+        <aside className="hidden w-80 shrink-0 flex-col border-e border-line-subtle bg-surface-nav md:flex">
           <div className="flex h-[var(--design-column-head-height)] shrink-0 items-center gap-2 px-4">
             <Ghost className="size-5" />
             <Ghost className="h-4 w-28" />
@@ -76,7 +76,7 @@ export function DesignEditorSkeleton({
 
       <main className="relative min-w-0 flex-1 overflow-hidden bg-surface-canvas">
         <div className="flex h-full items-center justify-center px-10 pb-28 pt-10">
-          <Ghost className="h-72 w-full max-w-[520px]" />
+          <Ghost className="h-72 w-full max-w-130" />
         </div>
 
         {!embedded && (
@@ -85,7 +85,7 @@ export function DesignEditorSkeleton({
       </main>
 
       {!embedded && (
-        <aside className="hidden w-[280px] shrink-0 flex-col border-s border-line-subtle bg-surface-nav md:flex">
+        <aside className="hidden w-70 shrink-0 flex-col border-s border-line-subtle bg-surface-nav md:flex">
           <div className="flex h-[var(--design-column-head-height)] shrink-0 items-center justify-end px-4">
             <Ghost className="h-6 w-40" />
           </div>

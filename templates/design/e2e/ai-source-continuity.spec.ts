@@ -120,9 +120,20 @@ function layerRowButton(page: Page, name: string) {
 }
 
 function layerRow(page: Page, name: string) {
-  return layerRowButton(page, name).locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
-  );
+  return layerRowButton(page, name);
+}
+
+async function scrollLayerIntoView(page: Page, name: string) {
+  const tree = page.getByRole("tree", { name: "Layers" });
+  const row = layerRowButton(page, name);
+  const extent = await tree.evaluate((el) => el.scrollHeight);
+  for (let top = 0; top <= extent && (await row.count()) === 0; top += 200) {
+    await tree.evaluate((el, next) => {
+      el.scrollTop = next;
+    }, top);
+    await page.waitForTimeout(50);
+  }
+  await expect(row).toBeVisible();
 }
 
 function idByLayerName(nodes: Map<string, SavedNode>, name: string) {
@@ -150,6 +161,7 @@ test("Layers-first editing preserves identity in the AI-generated Orbit source",
   await app.open(designId);
   await expandAllLayers(app.page);
   const titleLayer = layerRow(app.page, "Launch overview");
+  await scrollLayerIntoView(app.page, "Launch overview");
   await layerRowButton(app.page, "Launch overview").click();
   await expect(titleLayer).toHaveAttribute("aria-selected", "true");
   const size = app.page.locator('input[aria-label="Size" i]').first();
@@ -341,8 +353,7 @@ test("duplicate authored IDs are repaired before Layers-first edits and persist 
     layers
       .locator("[data-layer-row-button][data-layer-node-id]")
       .filter({ has: page.locator(`span[title="${name}"]`) })
-      .first()
-      .locator('xpath=ancestor::*[@role="treeitem"][1]');
+      .first();
   const taskLayerButton = (name: string) =>
     layers
       .locator("[data-layer-row-button][data-layer-node-id]")
@@ -350,8 +361,8 @@ test("duplicate authored IDs are repaired before Layers-first edits and persist 
       .first();
   const firstTaskLayer = taskLayer("Refine onboarding flow");
   const secondTaskLayer = taskLayer("Prepare launch brief");
-  await expect(firstTaskLayer).toBeVisible();
-  await expect(secondTaskLayer).toBeVisible();
+  await scrollLayerIntoView(page, "Refine onboarding flow");
+  await scrollLayerIntoView(page, "Prepare launch brief");
   await taskLayerButton("Prepare launch brief").click();
   await expect(secondTaskLayer).toHaveAttribute("aria-selected", "true");
 
@@ -588,10 +599,9 @@ test("edit-design rejects malformed AI CSS without changing the styled canvas", 
   const titleLayer = layers
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.locator('span[title="Launch overview"]') })
-    .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
-  await expect(titleLayer).toBeVisible();
-  await titleLayer.locator("[data-layer-row-button]").click();
+    .first();
+  await scrollLayerIntoView(page, "Launch overview");
+  await titleLayer.click();
   await expect(titleLayer).toHaveAttribute("aria-selected", "true");
 
   const titleSize = page.locator('input[aria-label="Size" i]').first();

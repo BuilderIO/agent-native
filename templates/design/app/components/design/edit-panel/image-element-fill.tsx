@@ -305,10 +305,14 @@ export function ImageElementFill({
             data-design-chrome-region="right-panel"
           >
             <PopoverTitle>{t("editPanel.labels.image")}</PopoverTitle>
-            <div className="w-[252px] space-y-2">
+            <div className="w-63 space-y-2">
               <Select
                 aria-label={t("editPanel.labels.imageScaleMode")}
                 value={mode}
+                items={(Object.keys(labels) as ImageScaleMode[]).map((key) => ({
+                  value: key,
+                  label: labels[key],
+                }))}
                 onValueChange={(next) => {
                   if (next === null) return;
                   commitStylePatch(
@@ -334,7 +338,7 @@ export function ImageElementFill({
                   src={element.imageSource}
                   alt=""
                   className={cn(
-                    "h-[120px] w-full rounded-md border border-line-subtle",
+                    "h-30 w-full rounded-md border border-line-subtle",
                     mode === "fit" ? "object-contain" : "object-cover",
                   )}
                   style={{

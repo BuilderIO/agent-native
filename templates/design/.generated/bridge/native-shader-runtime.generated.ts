@@ -6125,7 +6125,7 @@ export const nativeShaderRuntimeBridgeScript: string = `"use strict";
       if (!matrix || matrix[1].split(",").length !== 6 || matrix[1].split(",").some((value) => !Number.isFinite(Number(value.trim()))))
         return false;
     }
-    if (style.rotate && style.rotate !== "none" && !/^[+\\-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:deg|rad|turn)$/.test(style.rotate))
+    if (style.rotate && style.rotate !== "none" && !/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:deg|rad|turn)$/.test(style.rotate))
       return false;
     if (style.scale && style.scale !== "none" && style.scale.trim().split(/\\s+/).length > 2)
       return false;
@@ -6133,7 +6133,7 @@ export const nativeShaderRuntimeBridgeScript: string = `"use strict";
       const parts = style.translate.trim().split(/\\s+/);
       if (parts.length > 2) return false;
       if (!parts.every(
-        (part) => /^[+\\-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:px|%)$/.test(part)
+        (part) => /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:px|%)$/.test(part)
       ))
         return false;
     }
@@ -28157,7 +28157,7 @@ fn ellipseCoverage(p: vec2f, center: vec2f, radii: vec2f) -> f32 {
         this.textureBytes.set(resources.transparent, 4);
         this.textureBytes.set(resources.white, 4);
         this.allocatedTextureBytes += 8;
-        resources.device.lost.then((reason) => {
+        void resources.device.lost.then((reason) => {
           if (this.disposed || this.device !== resources.device) return;
           const message = reason.message || "The WebGPU device was lost.";
           this.issue("device-lost", message);
@@ -35250,7 +35250,7 @@ fn ellipseCoverage(p: vec2f, center: vec2f, radii: vec2f) -> f32 {
           }
           child.statefulFrame?.abandon();
           child.statefulFrame = null;
-          child.feedbackFrame?.abandon();
+          void child.feedbackFrame?.abandon();
           child.feedbackFrame = null;
           const feedbackCandidate = child.feedbackCandidate;
           child.feedbackCandidate = null;
@@ -35420,7 +35420,7 @@ fn ellipseCoverage(p: vec2f, center: vec2f, radii: vec2f) -> f32 {
           }
           child.statefulFrame?.abandon();
           child.statefulFrame = null;
-          child.feedbackFrame?.abandon();
+          void child.feedbackFrame?.abandon();
           child.feedbackFrame = null;
           const feedbackCandidate = child.feedbackCandidate;
           child.feedbackCandidate = null;
@@ -37188,7 +37188,7 @@ fn ellipseCoverage(p: vec2f, center: vec2f, radii: vec2f) -> f32 {
           staged.mount.statefulCandidate = null;
           if (staged.feedbackFrame) {
             if (submitted) await staged.feedbackFrame.rejectSubmitted(error);
-            else staged.feedbackFrame.abandon();
+            else void staged.feedbackFrame.abandon();
             staged.feedbackFrame = void 0;
           }
           const feedbackCandidate2 = staged.mount.feedbackCandidate;
@@ -37293,7 +37293,7 @@ fn ellipseCoverage(p: vec2f, center: vec2f, radii: vec2f) -> f32 {
           try {
             if (submitted) {
               await feedbackFrame.rejectSubmitted(error);
-            } else feedbackFrame.abandon();
+            } else void feedbackFrame.abandon();
           } catch (cleanupError) {
             feedbackFailure = cleanupError;
           }

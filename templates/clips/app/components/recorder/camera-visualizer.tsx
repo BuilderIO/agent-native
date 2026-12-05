@@ -488,7 +488,7 @@ export const CameraVisualizer = forwardRef<
           aria-live="polite"
           aria-atomic="true"
           className={cn(
-            "flex h-7 min-w-0 flex-1 items-center gap-1 rounded-full border border-border bg-muted/20 px-1.5 text-[10px] font-medium text-muted-foreground",
+            "flex h-7 min-w-0 flex-1 items-center gap-1 rounded-full border border-border bg-muted/20 px-1.5 text-0 font-medium text-muted-foreground",
             error && "border-destructive/40 bg-destructive/10 text-destructive",
           )}
         >

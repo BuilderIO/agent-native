@@ -259,6 +259,7 @@ export default {
       chooseImage: "اختيار صورة…",
       custom: "مخصص",
       libraries: "الرموز",
+      dialog: "أداة اختيار الألوان",
       newColor: "لون جديد",
       colorModel: "نموذج الألوان",
       copyValue: "نسخ القيمة",

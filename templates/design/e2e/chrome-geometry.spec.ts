@@ -135,7 +135,7 @@ async function selectLayer(page: Page, name: string): Promise<void> {
   await expect(button).toBeVisible();
   await button.click({ force: true });
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
 }
 
@@ -201,7 +201,7 @@ async function assertLayersChrome(page: Page): Promise<void> {
   }
 
   const row = layerRow(page, "Auto Card").locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
   const rowContent = row.locator("[data-layer-row-content]");
   const chevron = row.locator("[data-layer-row-chevron]");
@@ -362,7 +362,7 @@ async function assertLayersInteractions(page: Page): Promise<void> {
   await expect.poll(() => screenRows.count(), { timeout: 15_000 }).toBe(2);
 
   const autoCard = layerRow(page, "Auto Card").locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
   const chevron = autoCard.locator("[data-layer-row-chevron]");
   await expect(chevron).toHaveAttribute("data-layer-row-chevron", "expanded");

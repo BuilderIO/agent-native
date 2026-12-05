@@ -112,7 +112,7 @@ export function DeleteEventDialog({
   return (
     <AlertDialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <AlertDialogContent
-        className="max-w-[420px]"
+        className="max-w-105"
         onKeyDown={handleKeyDown}
         onOpenAutoFocus={(event) => {
           event.preventDefault();

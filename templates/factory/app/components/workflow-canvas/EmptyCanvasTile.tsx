@@ -48,18 +48,18 @@ function EmptyChoice({
     <Button
       variant="ghost"
       onClick={onClick}
-      className="group h-auto w-[100px] flex-col gap-2 p-0 font-normal whitespace-normal hover:bg-transparent"
+      className="group h-auto w-25 flex-col gap-2 p-0 font-normal whitespace-normal hover:bg-transparent"
     >
       <span
         aria-hidden
         className={cn(
-          "flex size-[100px] items-center justify-center rounded-lg border-2 border-dashed border-border bg-card text-muted-foreground transition-colors group-hover:bg-muted motion-reduce:transition-none",
+          "flex size-25 items-center justify-center rounded-lg border-2 border-dashed border-border bg-card text-muted-foreground transition-colors group-hover:bg-muted motion-reduce:transition-none",
           active && "ring-[7px] ring-foreground/10",
         )}
       >
         <ChoiceIcon className="size-10" />
       </span>
-      <span className="-mx-2 w-[116px] text-center text-base leading-6 text-foreground">
+      <span className="-mx-2 w-29 text-center text-base leading-6 text-foreground">
         {label}
       </span>
     </Button>
@@ -93,7 +93,7 @@ export function EmptyCanvasTile({
       />
       {onDescribe && (
         <>
-          <span className="flex h-[100px] w-6 items-center justify-center text-base text-muted-foreground">
+          <span className="flex h-25 w-6 items-center justify-center text-base text-muted-foreground">
             {s.canvasActions.or}
           </span>
           <EmptyChoice

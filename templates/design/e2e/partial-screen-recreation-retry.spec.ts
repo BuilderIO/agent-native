@@ -363,7 +363,7 @@ test("partial Screen recreation retry restores each recreated file and membershi
     await expect(betaButton).toBeVisible();
     await alphaButton.click();
     await expect(
-      alphaButton.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+      alphaButton.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
     ).toHaveAttribute("aria-selected", "true");
     await betaButton.click({ modifiers: ["Shift"] });
     await expect

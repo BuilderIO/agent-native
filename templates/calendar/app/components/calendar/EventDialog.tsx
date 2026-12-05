@@ -182,7 +182,7 @@ export function EventDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-        <DialogContent className="sm:max-w-[500px]">
+        <DialogContent className="sm:max-w-125">
           {/* Color accent strip */}
           {color && (
             <div

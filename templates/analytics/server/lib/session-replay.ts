@@ -2248,9 +2248,10 @@ export async function listSessionRecordings(
     return (await listSessionRecordingsPage(scope, filters)).recordings;
   }
   const db = getDb() as any;
-  const associationsReady = Boolean(filters.sessionId || filters.query?.trim())
-    ? await sessionRecordingAssociationsReady(db)
-    : false;
+  const associationsReady =
+    filters.sessionId || filters.query?.trim()
+      ? await sessionRecordingAssociationsReady(db)
+      : false;
   const limit = Math.min(
     MAX_SESSION_RECORDINGS_LIMIT,
     Math.max(1, filters.limit ?? DEFAULT_SESSION_RECORDINGS_LIMIT),
@@ -2692,9 +2693,10 @@ export async function listSessionRecordingsPage(
     );
   }
   const db = getDb() as any;
-  const associationsReady = Boolean(filters.sessionId || filters.query?.trim())
-    ? await sessionRecordingAssociationsReady(db)
-    : false;
+  const associationsReady =
+    filters.sessionId || filters.query?.trim()
+      ? await sessionRecordingAssociationsReady(db)
+      : false;
   const internalDomains = await sessionInternalDomains(scope);
   const visitorDomain = sessionVisitorDomain();
   const conditions: any[] = [

@@ -644,14 +644,6 @@ export function AutoLayoutMatrix({
   );
 }
 
-function resolveSizingOptions(
-  available: AutoLayoutSizing[] | undefined,
-  current: AutoLayoutSizing,
-): AutoLayoutSizing[] {
-  if (!available) return SIZING_OPTIONS;
-  return available.includes(current) ? available : [...available, current];
-}
-
 function GridControls({
   value,
   onChange,
@@ -1571,10 +1563,10 @@ export function SizingField({
               }
             >
               <span>{axis}</span>
-              <span className="min-w-0 flex-1 truncate text-left">
-                {sizeText}
-              </span>
-              {showWord ? <span className="truncate">{modeLabel}</span> : null}
+              <span className="shrink-0 grow text-left">{sizeText}</span>
+              {showWord ? (
+                <span className="min-w-0 truncate">{modeLabel}</span>
+              ) : null}
               <IconChevronDown />
             </TooltipTrigger>
             <TooltipPopup>{`${axis} · ${modeLabel} — click to change sizing mode`}</TooltipPopup>

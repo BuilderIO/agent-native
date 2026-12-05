@@ -153,7 +153,7 @@ function KeyDateForm({
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
-        className="flex max-h-[90vh] flex-col overflow-hidden p-0 sm:max-w-[420px]"
+        className="flex max-h-[90vh] flex-col overflow-hidden p-0 sm:max-w-105"
         // Radix focuses the first control, the Set select, over autoFocus.
         onOpenAutoFocus={(event) => {
           event.preventDefault();

@@ -60,6 +60,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: "search",
   parallelSafe: true,
   run: async (args, ctx) => {
     const access = await assertAccess("design", args.designId, "viewer");

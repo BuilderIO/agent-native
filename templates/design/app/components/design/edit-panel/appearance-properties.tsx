@@ -40,7 +40,6 @@ import {
   useState,
   type CSSProperties,
   type ReactElement,
-  type ReactNode,
 } from "react";
 
 import { type ScrubInputChangeMeta } from "../inspector";

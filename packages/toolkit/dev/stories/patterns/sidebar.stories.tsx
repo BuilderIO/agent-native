@@ -23,7 +23,7 @@ import {
 } from "../../../src/ui/base-ui/app-shell.js";
 import { Avatar, AvatarFallback } from "../../../src/ui/base-ui/avatar.js";
 import { Badge } from "../../../src/ui/base-ui/badge.js";
-import { Button, IconButton } from "../../../src/ui/base-ui/button.js";
+import { Button } from "../../../src/ui/base-ui/button.js";
 import { Card } from "../../../src/ui/base-ui/card.js";
 import {
   Collapsible,

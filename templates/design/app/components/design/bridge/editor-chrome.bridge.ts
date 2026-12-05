@@ -15622,7 +15622,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       for (var i = 0; i < attributes.length; i += 1) {
         try {
           var sourceMatches = document.querySelectorAll(
-            "[" + attributes[i] + '=\"' + escapeAttribute(sourceId) + '\"]',
+            "[" + attributes[i] + '="' + escapeAttribute(sourceId) + '"]',
           );
           for (var j = 0; j < sourceMatches.length; j += 1) {
             matches.add(sourceMatches[j]);
@@ -18736,7 +18736,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               if (targets.indexOf(el) >= 0) return false;
               var reference = (el as HTMLElement).style
                 .getPropertyValue(paintProperty)
-                .match(/^url\(\s*['\"]?#([^)'\"\s]+)['\"]?\s*\)$/i);
+                .match(/^url\(\s*['"]?#([^)'"\s]+)['"]?\s*\)$/i);
               return reference?.[1] === id;
             })
           : [];
@@ -18775,7 +18775,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       color.remove();
       if (!resolved || resolved === "") return;
       var rgba = resolved.match(/^rgba?\(([^)]+)\)$/i);
-      var colorParts = rgba ? rgba[1]!.split(/[\s,\/]+/).filter(Boolean) : [];
+      var colorParts = rgba ? rgba[1]!.split(/[\s,/]+/).filter(Boolean) : [];
       if (colorParts.length < 3) return;
       var svgStop = document.createElementNS(svgNs, "stop");
       svgStop.setAttribute(

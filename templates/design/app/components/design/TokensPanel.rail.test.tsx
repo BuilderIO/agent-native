@@ -215,7 +215,7 @@ describe("Tokens panel header", () => {
   it("adds a typed token from the new-token menu", async () => {
     await openMenu("designEditor.tokens.newToken");
     const item = await findMenuItem("designEditor.tokens.types.opacity");
-    await act(() => item.click());
+    act(() => item.click());
     await vi.waitFor(() =>
       expect(mocks.applyMutateAsync).toHaveBeenCalledWith({
         designId: "design-1",
@@ -241,7 +241,7 @@ describe("Tokens panel list", () => {
     const disclosure = row("Colors")?.querySelector<HTMLButtonElement>(
       ".layer-tree-disclosure button",
     );
-    await act(() => disclosure?.click());
+    act(() => disclosure?.click());
     expect(row("accent")).toBeUndefined();
     expect(row("gap")).toBeDefined();
   });
@@ -258,8 +258,8 @@ describe("Tokens panel editing", () => {
       'input[aria-label="designEditor.tokens.menu.rename"]',
     );
     if (!field) throw new Error("expected a name field");
-    await act(() => setInputValue(field, "brand-red"));
-    await act(() => key(field, "Enter"));
+    act(() => setInputValue(field, "brand-red"));
+    act(() => key(field, "Enter"));
     expect(mocks.renameMutateAsync).toHaveBeenCalledWith({
       designId: "design-1",
       from: "--accent",
@@ -277,8 +277,8 @@ describe("Tokens panel editing", () => {
       'input[aria-label="designEditor.tokens.menu.rename"]',
     );
     if (!field) throw new Error("expected a name field");
-    await act(() => setInputValue(field, "surface"));
-    await act(() => key(field, "Enter"));
+    act(() => setInputValue(field, "surface"));
+    act(() => key(field, "Enter"));
     expect(mocks.renameMutateAsync).not.toHaveBeenCalled();
   });
 
@@ -287,26 +287,26 @@ describe("Tokens panel editing", () => {
       container.querySelector<HTMLButtonElement>(
         'button[aria-label^="designEditor.tokens.valueFor"][aria-label*="gap"]',
       );
-    await act(() => valueButton()?.click());
+    act(() => valueButton()?.click());
     const field = container.querySelector<HTMLInputElement>(
       'input[aria-label^="designEditor.tokens.valueFor"]',
     );
     if (!field) throw new Error("expected a value field");
-    await act(() => setInputValue(field, "12px"));
-    await act(() => key(field, "Enter"));
+    act(() => setInputValue(field, "12px"));
+    act(() => key(field, "Enter"));
     expect(mocks.applyMutateAsync).toHaveBeenCalledWith({
       designId: "design-1",
       edits: [{ cssVar: "--gap", value: "12px" }],
     });
 
     mocks.applyMutateAsync.mockClear();
-    await act(() => valueButton()?.click());
+    act(() => valueButton()?.click());
     const again = container.querySelector<HTMLInputElement>(
       'input[aria-label^="designEditor.tokens.valueFor"]',
     );
     if (!again) throw new Error("expected a value field");
-    await act(() => setInputValue(again, "99px"));
-    await act(() => key(again, "Escape"));
+    act(() => setInputValue(again, "99px"));
+    act(() => key(again, "Escape"));
     expect(mocks.applyMutateAsync).not.toHaveBeenCalled();
   });
 });
@@ -341,12 +341,12 @@ describe("Tokens panel search", () => {
     expect(field.placeholder).toBe("designEditor.tokens.search");
     expect(document.activeElement).toBe(field);
 
-    await act(() => setInputValue(field, "gap"));
+    act(() => setInputValue(field, "gap"));
     expect(row("gap")).toBeDefined();
     expect(row("accent")).toBeUndefined();
 
-    await act(() => setInputValue(field, ""));
-    await act(() => key(field, "Escape"));
+    act(() => setInputValue(field, ""));
+    act(() => key(field, "Escape"));
     expect(container.querySelector('input:not([type="file"])')).toBeNull();
   });
 });

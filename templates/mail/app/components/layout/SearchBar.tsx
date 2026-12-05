@@ -413,7 +413,7 @@ export function SearchBar({
               }}
               placeholder={t("mail.search.placeholder")}
               className={cn(
-                "h-8 sm:h-7 flex-1 min-w-0 bg-transparent border-none px-2.5 text-[13px] text-foreground placeholder:text-muted-foreground/60 outline-none",
+                "h-8 sm:h-7 flex-1 min-w-0 bg-transparent border-none px-2.5 text-2 text-foreground placeholder:text-muted-foreground/60 outline-none",
                 hasActiveSearch && "font-medium",
               )}
             />
@@ -486,7 +486,7 @@ export function SearchBar({
                 }}
                 onMouseEnter={() => setSelectedIndex(i)}
                 className={cn(
-                  "flex w-full items-center gap-3 px-3 py-2 text-start text-[13px]",
+                  "flex w-full items-center gap-3 px-3 py-2 text-start text-2",
                   i === selectedIndex && "bg-accent",
                 )}
               >
@@ -535,7 +535,7 @@ export function SearchBar({
                       }}
                       onMouseEnter={() => setSelectedIndex(combinedIndex)}
                       className={cn(
-                        "flex w-full items-center gap-2 px-3 py-2 text-start text-[13px]",
+                        "flex w-full items-center gap-2 px-3 py-2 text-start text-2",
                         combinedIndex === selectedIndex && "bg-accent",
                       )}
                     >
@@ -561,7 +561,7 @@ export function SearchBar({
             )}
 
             {showLocalResults && remoteSearchPending && (
-              <div className="flex items-center gap-2 border-t border-border/60 px-3 py-2 text-[12px] text-muted-foreground">
+              <div className="flex items-center gap-2 border-t border-border/60 px-3 py-2 text-xs text-muted-foreground">
                 <IconLoader2 className="h-3 w-3 animate-spin" />
                 {t("mail.search.searchingGmail")}
               </div>
@@ -591,7 +591,7 @@ export function SearchBar({
             }}
             className="space-y-3"
           >
-            <label className="text-[12px] text-muted-foreground">
+            <label className="text-xs text-muted-foreground">
               {t("mail.search.saveAsTabPrompt")}
               <Input
                 autoFocus
@@ -601,7 +601,7 @@ export function SearchBar({
               />
             </label>
             {saveError && (
-              <p role="alert" className="text-[12px] text-destructive">
+              <p role="alert" className="text-xs text-destructive">
                 {saveError}
               </p>
             )}

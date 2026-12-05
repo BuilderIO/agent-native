@@ -403,7 +403,7 @@ describe("template artboard preview", () => {
       opacity: "1",
       visibility: "visible",
     } as CSSStyleDeclaration);
-    act(() =>
+    void act(() =>
       frame.dispatchEvent(new Event("transitionend", { bubbles: true })),
     );
     expect(frame.hasAttribute("data-agent-native-session-replay")).toBe(true);

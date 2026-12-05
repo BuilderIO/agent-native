@@ -1560,7 +1560,7 @@ export function MultiTabAssistantChat({
       }
       const ref = chatRefs.current.get(threadId);
       if (ref) {
-        ref.setComposerContextItem(item, options);
+        void ref.setComposerContextItem(item, options);
         return;
       }
       const existing = pendingContextItems.current.get(threadId) ?? [];
@@ -1579,7 +1579,7 @@ export function MultiTabAssistantChat({
   const removeContextInTab = useCallback((threadId: string, key: string) => {
     const ref = chatRefs.current.get(threadId);
     if (ref) {
-      ref.removeComposerContextItem(key);
+      void ref.removeComposerContextItem(key);
       return;
     }
     const existing = pendingContextItems.current.get(threadId);
@@ -2908,7 +2908,7 @@ export function MultiTabAssistantChat({
     for (const [tabId, items] of pendingContextItems.current) {
       const ref = chatRefs.current.get(tabId);
       if (!ref) continue;
-      for (const item of items) ref.setComposerContextItem(item);
+      for (const item of items) void ref.setComposerContextItem(item);
       pendingContextItems.current.delete(tabId);
     }
 

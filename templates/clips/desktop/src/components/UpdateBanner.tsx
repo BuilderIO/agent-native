@@ -35,7 +35,7 @@ export function UpdateBanner() {
         </span>
         <div className="update-banner-copy">
           <AlertTitle className="mb-0">Update check failed</AlertTitle>
-          <AlertDescription className="update-banner-description text-[11px] leading-tight">
+          <AlertDescription className="update-banner-description text-xs leading-tight">
             {status.message}
           </AlertDescription>
         </div>
@@ -73,7 +73,7 @@ export function UpdateBanner() {
         </span>
         <div className="update-banner-copy">
           <AlertTitle className="mb-0">Update available</AlertTitle>
-          <AlertDescription className="update-banner-description text-[11px] leading-tight">
+          <AlertDescription className="update-banner-description text-xs leading-tight">
             Downloading the latest version…
           </AlertDescription>
         </div>
@@ -89,7 +89,7 @@ export function UpdateBanner() {
         </span>
         <div className="update-banner-copy">
           <AlertTitle className="mb-0">Downloading update</AlertTitle>
-          <AlertDescription className="update-banner-description text-[11px] leading-tight">
+          <AlertDescription className="update-banner-description text-xs leading-tight">
             {status.percent}% complete
           </AlertDescription>
         </div>

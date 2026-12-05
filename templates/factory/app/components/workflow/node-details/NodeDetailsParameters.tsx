@@ -114,7 +114,7 @@ export function NodeDetailsParameters({
   return (
     <div
       ref={sectionRef}
-      className="flex min-h-0 w-[420px] min-w-[368px] shrink flex-col border-e border-border"
+      className="flex min-h-0 w-105 min-w-[368px] shrink flex-col border-e border-border"
     >
       <Tabs
         value={tab}

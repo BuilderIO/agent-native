@@ -24,7 +24,7 @@ import {
 
 // Libraries keeps the Custom pane's height and scrolls inside it, so a long
 // token list never grows the popover. 466 + the 40px header is Figma's 506.
-const LIBRARIES_HEIGHT = "h-[466px]";
+const LIBRARIES_HEIGHT = "h-116.5";
 
 /**
  * The picker's Libraries pane: the design's color tokens with a search field.

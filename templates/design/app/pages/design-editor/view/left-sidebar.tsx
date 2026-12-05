@@ -191,7 +191,6 @@ export function renderLeftSidebar({
   const {
     designIsEmpty,
     chatMessageCount,
-    layerPanelFiles,
     overviewLayerPanelFiles,
     singleBlankScreenLayerPanelFiles,
     activeLayerPanelNodes,

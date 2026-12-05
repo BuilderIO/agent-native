@@ -16,6 +16,11 @@ import {
 } from "./_design-spotlight.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description:
     "Ask the person spotlighting a design to hand the spotlight to the caller. Only the current spotlighter sees the request; it lapses after 10 seconds, and a denial or no answer changes nothing for the requester. Requests are answered in order, one at a time (respond-design-spotlight-takeover). Fails when nobody is spotlighting or the caller is. Requires viewer access.",
   schema: z.object({ designId: z.string().min(1).describe("Design ID.") }),

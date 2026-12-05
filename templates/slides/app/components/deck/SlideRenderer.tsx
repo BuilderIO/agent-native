@@ -128,7 +128,7 @@ function LazyImage({
 
   if (src === "PLACEHOLDER_IMAGE" || !safeSrc) {
     return (
-      <div className="w-full max-w-[600px] mx-auto">
+      <div className="w-full max-w-150 mx-auto">
         <Skeleton className="w-full aspect-video rounded-lg bg-white/[0.06]" />
       </div>
     );

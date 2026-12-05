@@ -718,7 +718,7 @@ export function MeetingPill() {
     }
     refreshAskChips();
     openAskSheet();
-    chat.sendMessage(question, undefined, {
+    void chat.sendMessage(question, undefined, {
       requestMode: "act",
       usageLabel: "meeting-pill",
     });
@@ -777,7 +777,7 @@ export function MeetingPill() {
     const mid = ctx.mode === "meeting" ? ctx.meetingId : null;
     const chat = askChatRef.current;
     if (!mid || !chat) return;
-    chat.setComposerContextItem(
+    void chat.setComposerContextItem(
       {
         key: MEETING_CONTEXT_KEY,
         title: ctx.title?.trim() || "Meeting context",
@@ -807,7 +807,7 @@ export function MeetingPill() {
     const chat = chipsChatRef.current;
     if (!request || !chat || chat.isRunning()) return;
     expectedChipsPromptRef.current = request.prompt;
-    chat.sendMessage(request.prompt, undefined, {
+    void chat.sendMessage(request.prompt, undefined, {
       requestMode: "plan",
       usageLabel: "meeting-pill-suggestions",
       hideUserMessage: true,

@@ -144,12 +144,12 @@ export function MobileActionBar({
                 <button
                   onClick={() => setCustomizeOpen(true)}
                   className={cn(
-                    "flex shrink-0 flex-col items-center justify-center gap-0.5 py-2 px-3 min-w-[44px] min-h-[44px]",
+                    "flex shrink-0 flex-col items-center justify-center gap-0.5 py-2 px-3 min-w-11 min-h-[44px]",
                     "text-muted-foreground active:text-foreground active:bg-accent/50 rounded-lg",
                   )}
                 >
                   <IconSettings className="h-5 w-5" />
-                  <span className="text-[10px] leading-tight">
+                  <span className="text-0 leading-tight">
                     {t("mail.mobileActions.settings")}
                   </span>
                 </button>
@@ -177,7 +177,7 @@ export function MobileActionBar({
                     onClick={() => onAction(id)}
                     aria-label={label}
                     className={cn(
-                      "flex shrink-0 flex-col items-center justify-center gap-0.5 py-2 px-3 min-w-[44px] min-h-[44px]",
+                      "flex shrink-0 flex-col items-center justify-center gap-0.5 py-2 px-3 min-w-11 min-h-[44px]",
                       "text-muted-foreground active:text-foreground active:bg-accent/50 rounded-lg",
                     )}
                   >
@@ -188,7 +188,7 @@ export function MobileActionBar({
                           ? isAiFiltered
                           : false,
                     )}
-                    <span className="text-[10px] leading-tight">{label}</span>
+                    <span className="text-0 leading-tight">{label}</span>
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>{label}</TooltipContent>

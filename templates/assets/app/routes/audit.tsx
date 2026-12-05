@@ -590,7 +590,7 @@ function AssetThumb({ asset, label }: { asset: any; label?: string }) {
         ) : null}
       </div>
       {label && (
-        <div className="px-2 py-1 text-[10px] uppercase tracking-wide text-muted-foreground">
+        <div className="px-2 py-1 text-0 uppercase tracking-wide text-muted-foreground">
           {label}
         </div>
       )}
@@ -664,7 +664,7 @@ function SkeletonRows() {
 function EmptyState() {
   const t = useT();
   return (
-    <div className="flex min-h-[320px] flex-col items-center justify-center rounded-md border border-dashed border-border bg-muted/20 p-8 text-center">
+    <div className="flex min-h-80 flex-col items-center justify-center rounded-md border border-dashed border-border bg-muted/20 p-8 text-center">
       <IconShieldCheck className="h-10 w-10 text-muted-foreground" />
       <h2 className="mt-3 text-base font-semibold">{t("audit.noRunsMatch")}</h2>
       <p className="mt-1 max-w-md text-sm text-muted-foreground">

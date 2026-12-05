@@ -9453,7 +9453,7 @@ function SingleScreenCreationOverlay({
         <>
           <div
             data-creation-preview-rect
-            className="pointer-events-none absolute rounded-[2px] border-[1.5px] border-fill-brand bg-fill-brand/10"
+            className="pointer-events-none absolute rounded-xs border-[1.5px] border-fill-brand bg-fill-brand/10"
             style={{
               left: previewRect.x,
               top: previewRect.y,
@@ -9568,7 +9568,7 @@ function SingleScreenPenPathOverlay({
           key={`single-screen-pen-anchor-${index}`}
           data-pen-anchor
           className={cn(
-            "absolute rounded-[2px] border shadow-sm",
+            "absolute rounded-xs border shadow-sm",
             index === 0 && closeHover
               ? "scale-125 border-fill-brand bg-fill-brand ring-4 ring-fill-brand-subtle"
               : "border-fill-brand bg-fg-on-brand",

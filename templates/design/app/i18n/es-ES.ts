@@ -264,6 +264,7 @@ export default {
       chooseImage: "Elegir imagen…",
       custom: "Personalizado",
       libraries: "Tokens",
+      dialog: "Selector de color",
       newColor: "Color nuevo",
       colorModel: "Modelo de color",
       copyValue: "Copiar valor",

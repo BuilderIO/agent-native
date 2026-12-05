@@ -66,7 +66,7 @@ export function usePollLoop(
 
     const onVisibilityChange = (): void => {
       if (isDocumentHidden()) {
-        if (pauseWhenHidden) engine.stop();
+        if (pauseWhenHidden) void engine.stop();
         else engine.reschedule();
       } else if (pauseWhenHidden) {
         engine.start();
@@ -77,7 +77,7 @@ export function usePollLoop(
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
-      engine.stop();
+      void engine.stop();
       pollNowRef.current = () => {};
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };

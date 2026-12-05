@@ -67,18 +67,18 @@ export function NotionConflictBanner({
 
   return (
     <div className="shrink-0 px-4 pt-12 sm:px-8 sm:pt-14 md:px-16">
-      <div className="flex items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-100/80 dark:bg-amber-500/10 px-3 py-1.5">
+      <div className="flex items-center gap-2 rounded-lg border border-amber-500/40 bg-warning/80 dark:bg-amber-500/10 px-3 py-1.5">
         <IconAlertTriangle
           size={14}
-          className="shrink-0 text-amber-600 dark:text-amber-400"
+          className="shrink-0 text-amber-600 dark:text-warning-border"
         />
-        <span className="text-xs text-amber-900 dark:text-amber-100 mr-auto">
+        <span className="text-xs text-warning-foreground dark:text-amber-100 mr-auto">
           {t("editor.notionConflictBothSidesChanged")}
         </span>
         <Button
           size="sm"
           variant="ghost"
-          className="h-6 px-2 text-xs text-amber-900 hover:bg-amber-200/60 dark:text-amber-100 dark:hover:bg-amber-800/40"
+          className="h-6 px-2 text-xs text-warning-foreground hover:bg-amber-200/60 dark:text-amber-100 dark:hover:bg-amber-800/40"
           onClick={() => handleResolve("pull")}
           disabled={isWorking}
         >
@@ -90,7 +90,7 @@ export function NotionConflictBanner({
         <Button
           size="sm"
           variant="ghost"
-          className="h-6 px-2 text-xs text-amber-900 hover:bg-amber-200/60 dark:text-amber-100 dark:hover:bg-amber-800/40"
+          className="h-6 px-2 text-xs text-warning-foreground hover:bg-amber-200/60 dark:text-amber-100 dark:hover:bg-amber-800/40"
           onClick={() => handleResolve("push")}
           disabled={isWorking}
         >

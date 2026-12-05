@@ -115,7 +115,7 @@ export function KpiChart({
       </CardHeader>
       <CardContent>
         {isLoading ? (
-          <Skeleton className="h-[220px] w-full" />
+          <Skeleton className="h-55 w-full" />
         ) : error ? (
           <p className="text-sm text-red-400 py-4 text-center">{error}</p>
         ) : data.length === 0 ? (
@@ -123,7 +123,7 @@ export function KpiChart({
             {t("common.noData")}
           </p>
         ) : (
-          <div className="h-[220px] w-full">
+          <div className="h-55 w-full">
             <ResponsiveContainer width="100%" height="100%">
               {chartType === "bar" ? (
                 <BarChart data={data}>

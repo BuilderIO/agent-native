@@ -58,8 +58,6 @@ import {
   measuredElementSize,
   isContainerElement,
   marginApplies,
-  isParentFlex,
-  isParentGrid,
   readElementMinMax,
   resolvedPxSize,
 } from "./element-classification";

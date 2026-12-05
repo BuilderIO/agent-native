@@ -355,8 +355,8 @@ test.describe("keyboard selection traversal", () => {
   test("Tab selects the next sibling", async ({ app, page }) => {
     const id = await newDesign(app);
     await openEditor(page, id);
-    const first = layerRow(page, "Kid One").locator("[data-layer-row-button]");
-    const second = layerRow(page, "Kid Two").locator("[data-layer-row-button]");
+    const first = layerRow(page, "Kid One");
+    const second = layerRow(page, "Kid Two");
     await first.click();
     await expect(first).toBeFocused();
     await page.keyboard.press("Tab");
@@ -1500,7 +1500,7 @@ test.describe("groups", () => {
     ).toEqual(["loose-a", "loose-b"]);
 
     await layersTree(app.page)
-      .getByRole("button", { name: "Group", exact: true })
+      .getByRole("treeitem", { name: "Group", exact: true })
       .click();
     await expect.poll(() => app.selectedLayers()).toEqual(["Group"]);
     await app.page.keyboard.press(`${MOD}+Shift+g`);

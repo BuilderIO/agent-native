@@ -1070,7 +1070,7 @@ describe("SlideEditor pointer pipeline selection and press fixes", () => {
       // Fake timers go in after mounting, which waits on real ones.
       const editor = await cancelDrag(() => vi.useFakeTimers());
       try {
-        act(() => vi.advanceTimersByTime(5000));
+        void act(() => vi.advanceTimersByTime(5000));
         fireEvent.pointerMove(window, {
           clientX: 125,
           clientY: 330,
@@ -1087,14 +1087,14 @@ describe("SlideEditor pointer pipeline selection and press fixes", () => {
     it("keeps swallowing the release click while the button is held past the timeout", async () => {
       const editor = await cancelDrag(() => vi.useFakeTimers());
       try {
-        act(() => vi.advanceTimersByTime(5000));
+        void act(() => vi.advanceTimersByTime(5000));
         fireEvent.pointerMove(window, {
           clientX: 130,
           clientY: 335,
           pointerId: 1,
           buttons: 1,
         });
-        act(() => vi.advanceTimersByTime(5000));
+        void act(() => vi.advanceTimersByTime(5000));
         editor.release("card", { x: 130, y: 335 });
       } finally {
         vi.useRealTimers();
@@ -1170,14 +1170,14 @@ describe("SlideEditor pointer pipeline selection and press fixes", () => {
     it("keeps swallowing past the timeout while only an unrelated pointer reports no button", async () => {
       const editor = await cancelHeldDrag(() => vi.useFakeTimers());
       try {
-        act(() => vi.advanceTimersByTime(5000));
+        void act(() => vi.advanceTimersByTime(5000));
         fireEvent.pointerMove(window, {
           clientX: 300,
           clientY: 300,
           pointerId: OTHER,
           buttons: 0,
         });
-        act(() => vi.advanceTimersByTime(5000));
+        void act(() => vi.advanceTimersByTime(5000));
         editor.release("card", { x: 125, y: 330 }, { pointerId: HELD });
       } finally {
         vi.useRealTimers();
@@ -1204,7 +1204,7 @@ describe("SlideEditor pointer pipeline selection and press fixes", () => {
     it("releases on the held pointer's move without a button after the timeout", async () => {
       const editor = await cancelHeldDrag(() => vi.useFakeTimers());
       try {
-        act(() => vi.advanceTimersByTime(5000));
+        void act(() => vi.advanceTimersByTime(5000));
         fireEvent.pointerMove(window, {
           clientX: 125,
           clientY: 330,
@@ -1322,7 +1322,7 @@ describe("SlideEditor pointer pipeline selection and press fixes", () => {
     it("does not let a release that never arrives swallow another pointer's tap", async () => {
       const editor = await cancelHeldDrag(() => vi.useFakeTimers());
       try {
-        act(() => vi.advanceTimersByTime(60_000));
+        void act(() => vi.advanceTimersByTime(60_000));
         tap(editor, "callout", CALLOUT, OTHER);
       } finally {
         vi.useRealTimers();

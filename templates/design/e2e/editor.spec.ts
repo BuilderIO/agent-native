@@ -500,11 +500,9 @@ test("left sidebar switches between all screens and focused screens", async ({
   await openFixture(app);
   const page = app.page;
   const sidebar = page.locator("aside").first();
-  const pageRows = sidebar.locator("[data-screen-row]");
-  const currentPageRow = pageRows.locator('[aria-current="page"]');
-  const homeScreen = sidebar
-    .getByRole("button", { name: "Home", exact: true })
-    .first();
+  const pageRows = sidebar.locator('[role="treeitem"][aria-level="1"]');
+  const currentPageRow = pageRows.and(page.locator('[aria-current="page"]'));
+  const homeScreen = pageRows.filter({ hasText: "Home" }).first();
   await expect(currentPageRow).toHaveCount(0);
   await expect(homeScreen).not.toHaveAttribute("aria-current", "page");
 
@@ -634,7 +632,7 @@ test("clicking a Layers row selects that element on the canvas", async ({
 
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name: "Subtitle", exact: true })
+    .getByRole("treeitem", { name: "Subtitle", exact: true })
     .click();
 
   await expect.poll(() => app.selectedLayers()).toStrictEqual(["Subtitle"]);
@@ -669,7 +667,7 @@ test("deeply nested layer rows keep a clickable hit target without scrolling the
   );
   await expandAllLayers(app.page);
   const tree = app.page.getByRole("tree", { name: "Layers" });
-  const deepLayer = tree.getByRole("button", {
+  const deepLayer = tree.getByRole("treeitem", {
     name: "Deep Layer Button",
     exact: true,
   });
@@ -683,7 +681,7 @@ test("deeply nested layer rows keep a clickable hit target without scrolling the
   const treeLeft = (await tree.boundingBox())!.x;
   expect(
     (await tree
-      .getByRole("button", { name: "Home", exact: true })
+      .getByRole("treeitem", { name: "Home", exact: true })
       .boundingBox())!.x,
   ).toBeGreaterThanOrEqual(treeLeft);
   const sidewaysScroll = await tree.evaluate((node) => {

@@ -6,6 +6,11 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description: "Rename a design page. Requires editor access.",
   schema: z.object({
     designId: z.string(),

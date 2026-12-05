@@ -128,7 +128,7 @@ export function ShareRecordingPopover(props: ShareRecordingPopoverProps) {
         <PopoverContent
           align="end"
           {...nestedLayerDismissGuards()}
-          className="z-[260] w-[360px] max-w-[calc(100vw-1rem)] p-0"
+          className="z-[260] w-90 max-w-[calc(100vw-1rem)] p-0"
         >
           <RedactionWarning count={props.pendingRedactions} />
         </PopoverContent>

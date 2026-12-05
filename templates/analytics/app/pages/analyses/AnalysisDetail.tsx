@@ -262,7 +262,7 @@ export default function AnalysisDetail() {
       <div className="space-y-6">
         <Skeleton className="h-8 w-64" />
         <Skeleton className="h-4 w-96" />
-        <Skeleton className="h-[400px] w-full rounded-xl" />
+        <Skeleton className="h-100 w-full rounded-xl" />
       </div>
     );
   }
@@ -352,7 +352,7 @@ export default function AnalysisDetail() {
                 <Badge
                   key={ds}
                   variant="secondary"
-                  className="text-[10px] px-1.5 py-0"
+                  className="text-0 px-1.5 py-0"
                 >
                   <IconDatabase className="h-2.5 w-2.5 mr-1" />
                   {ds}

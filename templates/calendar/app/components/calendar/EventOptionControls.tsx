@@ -88,7 +88,7 @@ export function ReminderControls({
                   )
                 }
               >
-                <SelectTrigger size="sm" className="w-[84px] text-xs">
+                <SelectTrigger size="sm" className="w-21 text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

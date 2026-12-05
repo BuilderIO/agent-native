@@ -140,7 +140,7 @@ export function ViewSqlPopover({
         align="end"
         sideOffset={8}
         aria-label={t("sqlDashboard.viewSql")}
-        className="w-[calc(100vw-2rem)] sm:w-[640px] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto p-4"
+        className="w-[calc(100vw-2rem)] sm:w-160 max-h-[var(--radix-popover-content-available-height)] overflow-y-auto p-4"
         onKeyDown={(e) => {
           if (canEditSql && (e.metaKey || e.ctrlKey) && e.key === "Enter") {
             e.preventDefault();
@@ -151,7 +151,7 @@ export function ViewSqlPopover({
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2 min-w-0">
             <h3 className="text-sm font-semibold leading-none">SQL</h3>
-            <Badge variant="secondary" className="text-[10px] font-normal">
+            <Badge variant="secondary" className="text-0 font-normal">
               {SOURCE_LABELS[panel.source]}
             </Badge>
           </div>
@@ -224,7 +224,7 @@ export function ViewSqlPopover({
             if (canEditSql) setDraft(e.target.value);
           }}
           rows={12}
-          className="min-h-[240px]"
+          className="min-h-60"
           placeholder="SELECT ..."
           readOnly={!canEditSql}
         />

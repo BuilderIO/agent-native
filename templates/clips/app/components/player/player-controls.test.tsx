@@ -73,7 +73,7 @@ describe("docked player controls", () => {
       const marker = container.querySelector<HTMLButtonElement>(
         '[aria-label="1 comment"]',
       )!;
-      act(() =>
+      void act(() =>
         marker.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })),
       );
       expect(!!container.querySelector("[data-player-comment-hover]")).toBe(

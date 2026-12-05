@@ -6,6 +6,11 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description:
     "Restore an archived design so it appears in Home, Files and list-designs again. Requires editor access.",
   schema: z.object({ id: z.string().describe("Design ID to restore") }),

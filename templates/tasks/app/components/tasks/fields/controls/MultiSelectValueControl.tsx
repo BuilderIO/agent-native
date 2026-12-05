@@ -25,7 +25,7 @@ export function MultiSelectValueControl({
         return (
           <label
             key={option.id}
-            className="flex min-h-9 items-center gap-2 rounded-md border border-border/80 bg-background px-2.5 py-2 text-[13px] transition-colors hover:bg-muted/35"
+            className="flex min-h-9 items-center gap-2 rounded-md border border-border/80 bg-background px-2.5 py-2 text-2 transition-colors hover:bg-muted/35"
           >
             <Checkbox
               checked={checked}

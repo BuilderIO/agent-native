@@ -388,7 +388,7 @@ export function InboxZero() {
         <p className="text-[15px] font-medium text-white/90 drop-shadow-lg">
           {t("mail.empty.inboxZeroTitle")}
         </p>
-        <p className="text-[13px] text-white/60 drop-shadow-lg mt-0.5">
+        <p className="text-2 text-white/60 drop-shadow-lg mt-0.5">
           {t("mail.empty.inboxZeroSubtitle")}
         </p>
       </div>
@@ -424,18 +424,18 @@ function MailLoadingRichRows({ count }: { count: number }) {
           key={index}
           className="email-list-row flex items-start border-b border-border/30 py-2.5 ps-3 pe-3.5"
         >
-          <div className="me-2 flex h-[18px] w-5 shrink-0 items-center justify-center">
-            <div className="h-[7px] w-[7px] animate-pulse rounded-full bg-muted" />
+          <div className="me-2 flex h-4.5 w-5 shrink-0 items-center justify-center">
+            <div className="h-1.75 w-[7px] animate-pulse rounded-full bg-muted" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="flex h-[18px] items-center gap-3">
+            <div className="flex h-4.5 items-center gap-3">
               <div className="h-3 w-32 animate-pulse rounded bg-muted" />
               <div className="ms-auto h-3 w-10 animate-pulse rounded bg-muted" />
             </div>
             <div className="mt-0.5 flex h-[19.5px] items-center">
               <div className="h-3 w-3/4 animate-pulse rounded bg-muted" />
             </div>
-            <div className="mt-0.5 flex h-[34px] flex-col justify-center gap-1.5">
+            <div className="mt-0.5 flex h-8.5 flex-col justify-center gap-1.5">
               <div className="h-2.5 w-full animate-pulse rounded bg-muted" />
               <div className="h-2.5 w-2/3 animate-pulse rounded bg-muted" />
             </div>
@@ -452,12 +452,12 @@ function MailLoadingRows({ count }: { count: number }) {
       {Array.from({ length: count }, (_, index) => (
         <div
           key={index}
-          className="email-list-row flex h-[48px] items-center px-3 sm:h-[38px]"
+          className="email-list-row flex h-12 items-center px-3 sm:h-[38px]"
         >
           <div className="me-2 flex h-full w-5 shrink-0 items-center justify-center">
-            <div className="h-[7px] w-[7px] animate-pulse rounded-full bg-muted" />
+            <div className="h-1.75 w-[7px] animate-pulse rounded-full bg-muted" />
           </div>
-          <div className="me-3 flex w-[100px] shrink-0 items-center sm:w-[160px]">
+          <div className="me-3 flex w-25 shrink-0 items-center sm:w-[160px]">
             <div className="h-3 w-3/4 animate-pulse rounded bg-muted" />
           </div>
           {index % 2 === 1 && (
@@ -2765,7 +2765,7 @@ export function EmailList({
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="flex h-7 w-[112px] items-center justify-between rounded-md border border-input bg-transparent px-2.5 text-[11px] text-foreground hover:bg-accent/40"
+                  className="flex h-7 w-28 items-center justify-between rounded-md border border-input bg-transparent px-2.5 text-[11px] text-foreground hover:bg-accent/40"
                   aria-label={`${t("mail.sort.label")} · ⌘I`}
                   aria-busy={isPriorityPending}
                 >

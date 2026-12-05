@@ -1516,7 +1516,7 @@ export default function TemplateEditorRoute() {
         }}
       >
         <PopoverTrigger asChild>{tileButton}</PopoverTrigger>
-        <PopoverContent align="start" className="w-[420px] max-w-[90vw] p-4">
+        <PopoverContent align="start" className="w-105 max-w-[90vw] p-4">
           {renderReferenceEditor(entry, index)}
         </PopoverContent>
       </Popover>

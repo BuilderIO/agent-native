@@ -197,7 +197,7 @@ export function PlayerControls(props: PlayerControlsProps) {
           </Popover>
         </div>
 
-        <span className="shrink-0 whitespace-nowrap px-1 font-mono text-[10px] leading-none tabular-nums text-player-control-foreground/85 sm:text-[11px]">
+        <span className="shrink-0 whitespace-nowrap px-1 font-mono text-0 leading-none tabular-nums text-player-control-foreground/85 sm:text-[11px]">
           {msToClock(currentMs)}
           <span className="text-player-control-foreground/50">
             /{msToClock(durationMs)}
@@ -234,7 +234,7 @@ export function PlayerControls(props: PlayerControlsProps) {
             data-player-ui
             align="end"
             side="bottom"
-            className="min-w-[90px]"
+            className="min-w-22.5"
             container={menuPortalContainer}
           >
             {SPEED_OPTIONS.map((rate) => (

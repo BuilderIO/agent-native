@@ -254,6 +254,7 @@ export default {
       chooseImage: "选择图片…",
       custom: "自定义",
       libraries: "令牌",
+      dialog: "颜色选择器",
       newColor: "新颜色",
       colorModel: "颜色模式",
       copyValue: "复制值",

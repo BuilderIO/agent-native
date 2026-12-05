@@ -427,6 +427,7 @@ export default {
       chooseImage: "選擇圖片…",
       custom: "自訂",
       libraries: "權杖",
+      dialog: "顏色選擇器",
       newColor: "新顏色",
       colorModel: "色彩模式",
       copyValue: "複製值",

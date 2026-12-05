@@ -234,7 +234,7 @@ describe("SearchBar suggestion selection", () => {
     expect(mocks.navigate).toHaveBeenCalledWith(
       "/all/inbox-thread?accountEmail=demo%40example.test",
     );
-    act(() => vi.advanceTimersByTime(500));
+    void act(() => vi.advanceTimersByTime(500));
     expect(mocks.navigate).toHaveBeenCalledTimes(1);
   });
 
@@ -370,7 +370,7 @@ describe("SearchBar suggestion selection", () => {
     const input = screen.getByRole("combobox");
 
     fireEvent.change(input, { target: { value: query } });
-    act(() => vi.advanceTimersByTime(1_000));
+    void act(() => vi.advanceTimersByTime(1_000));
 
     expect(mocks.navigate).not.toHaveBeenCalled();
   });
@@ -381,10 +381,10 @@ describe("SearchBar suggestion selection", () => {
     const input = screen.getByRole("combobox");
 
     fireEvent.change(input, { target: { value: " a b " } });
-    act(() => vi.advanceTimersByTime(399));
+    void act(() => vi.advanceTimersByTime(399));
     expect(mocks.navigate).not.toHaveBeenCalled();
 
-    act(() => vi.advanceTimersByTime(1));
+    void act(() => vi.advanceTimersByTime(1));
     expect(mocks.navigate).toHaveBeenCalledTimes(1);
     expect(mocks.navigate).toHaveBeenCalledWith("/all?q=a%20b");
   });
@@ -400,7 +400,7 @@ describe("SearchBar suggestion selection", () => {
     expect(mocks.navigate).toHaveBeenCalledTimes(1);
     expect(mocks.navigate).toHaveBeenCalledWith("/all?q=a%20b");
 
-    act(() => vi.advanceTimersByTime(400));
+    void act(() => vi.advanceTimersByTime(400));
     expect(mocks.navigate).toHaveBeenCalledTimes(1);
   });
 
@@ -421,7 +421,7 @@ describe("SearchBar suggestion selection", () => {
       bubbles: true,
       cancelable: true,
     });
-    act(() => search.dispatchEvent(shortcutEvent));
+    void act(() => search.dispatchEvent(shortcutEvent));
     expect(shortcutEvent.defaultPrevented).toBe(true);
 
     const commandInput =
@@ -470,7 +470,7 @@ describe("SearchBar suggestion selection", () => {
       bubbles: true,
       cancelable: true,
     });
-    act(() => search.dispatchEvent(shortcutEvent));
+    void act(() => search.dispatchEvent(shortcutEvent));
 
     const commandInput =
       document.querySelector<HTMLInputElement>("[cmdk-input]");
@@ -520,7 +520,7 @@ describe("SearchBar suggestion selection", () => {
       bubbles: true,
       cancelable: true,
     });
-    act(() => search.dispatchEvent(shortcutEvent));
+    void act(() => search.dispatchEvent(shortcutEvent));
 
     const commandInput =
       document.querySelector<HTMLInputElement>("[cmdk-input]");
@@ -536,7 +536,7 @@ describe("SearchBar suggestion selection", () => {
         }),
       );
     });
-    act(() => vi.advanceTimersByTime(120));
+    void act(() => vi.advanceTimersByTime(120));
 
     expect(search.isConnected).toBe(true);
     expect(document.activeElement).toBe(search);

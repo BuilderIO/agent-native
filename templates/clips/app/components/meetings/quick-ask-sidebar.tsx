@@ -183,7 +183,7 @@ export function QuickAskSidebar({
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetContent
         side="right"
-        className="w-[320px] sm:max-w-[320px] p-0 flex flex-col gap-0"
+        className="w-[320px] sm:max-w-80 p-0 flex flex-col gap-0"
       >
         <SheetHeader className="px-4 py-3 border-b border-border">
           <SheetTitle className="flex items-center gap-2 text-sm font-semibold">
@@ -286,7 +286,7 @@ export function QuickAskSidebar({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder={t("quickAsk.placeholder")}
-            className="min-h-[44px] max-h-32 resize-none text-sm"
+            className="min-h-11 max-h-32 resize-none text-sm"
             disabled={!chatReady && readiness !== "unknown"}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {

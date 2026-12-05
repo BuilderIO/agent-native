@@ -114,7 +114,7 @@ function ReferenceFrame({
         </div>
         {open}
       </div>
-      <div className="max-h-[520px] overflow-auto px-3 py-3">{children}</div>
+      <div className="max-h-130 overflow-auto px-3 py-3">{children}</div>
     </section>
   );
 }

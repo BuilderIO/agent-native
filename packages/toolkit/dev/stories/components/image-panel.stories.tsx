@@ -57,20 +57,22 @@ export const WithImage: Story = {
   },
 };
 
+function DropDemo(args: React.ComponentProps<typeof ImagePanel>) {
+  const [name, setName] = React.useState("none");
+  return (
+    <>
+      <ImagePanel
+        {...args}
+        onFiles={(files) => setName(files.at(0)?.name ?? "none")}
+      />
+      <output aria-label="Dropped">{name}</output>
+    </>
+  );
+}
+
 /** Dropping an image file calls onFiles; other files are ignored. */
 export const Drop: Story = {
-  render: (args) => {
-    const [name, setName] = React.useState("none");
-    return (
-      <>
-        <ImagePanel
-          {...args}
-          onFiles={(files) => setName(files.at(0)?.name ?? "none")}
-        />
-        <output aria-label="Dropped">{name}</output>
-      </>
-    );
-  },
+  render: (args) => <DropDemo {...args} />,
   play: async ({ canvas }) => {
     const panel = canvas.getByRole("group", { name: "Image" });
     const file = new File(["x"], "pic.png", { type: "image/png" });

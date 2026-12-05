@@ -146,7 +146,7 @@ export function TranscriptEditor({
         onMouseUp={handleMouseUp}
         onKeyDown={handleKeyDown}
         tabIndex={0}
-        className="flex-1 overflow-auto p-3 text-[14px] leading-relaxed outline-none"
+        className="flex-1 overflow-auto p-3 text-sm leading-relaxed outline-none"
       >
         {segments.length === 0 ? (
           <Empty className="min-h-full gap-2 rounded-none p-4 md:p-6">

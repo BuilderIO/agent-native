@@ -53,6 +53,7 @@ const english = {
   custom: "Custom",
   tokens: "Tokens",
   close: "Close",
+  dialog: "Color picker",
 };
 export type PaintPickerLabels = typeof english;
 
@@ -235,6 +236,7 @@ const PaintPickerPopup = React.forwardRef<
         sideOffset={8}
         collisionPadding={8}
         collisionAvoidance={{ side: "none", align: "shift" }}
+        aria-label={copy.dialog}
         {...rest}
         className={cn("paint-picker", className)}
         style={{ height, ...(typeof style === "object" ? style : {}) }}

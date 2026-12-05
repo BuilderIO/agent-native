@@ -75,7 +75,7 @@ function layerRow(page: Page, name: string) {
 function layerTreeItem(page: Page, name: string) {
   return layerRow(page, name)
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
 }
 
 function svgSourceTag(content: string, marker: string): string {
@@ -598,7 +598,7 @@ test("Subtract creates an editable, transparent mask with undo and unique duplic
   await expect(
     layerRow(page, "Cutter")
       .first()
-      .locator('xpath=ancestor::*[@role="treeitem"][1]'),
+      .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
   await expect(xPosition).toHaveValue("30");
   await expectPositionReadback(yPosition, 35);

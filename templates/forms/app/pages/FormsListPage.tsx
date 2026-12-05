@@ -567,7 +567,7 @@ export function FormsListPage() {
                 <div className="flex items-center md:justify-start">
                   <Badge
                     variant="outline"
-                    className={cn("text-[10px]", statusColors[form.status])}
+                    className={cn("text-0", statusColors[form.status])}
                   >
                     {form.status}
                   </Badge>

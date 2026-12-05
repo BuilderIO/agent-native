@@ -75,7 +75,7 @@ export function TemplatesPanel({
         onOpenChange={setCreateOpen}
         libraryId={libraryId}
         onCreated={(template) => {
-          if (template?.id) navigate(`/templates/${template.id}`);
+          if (template?.id) void navigate(`/templates/${template.id}`);
         }}
       />
     </div>

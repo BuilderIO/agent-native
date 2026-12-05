@@ -22,7 +22,7 @@ export function normalizeWorkspaceAppHomePath(value: unknown): string {
     !raw ||
     !raw.startsWith("/") ||
     raw.startsWith("//") ||
-    /[\u0000-\u0020\u007f\\<\>"'?#]/.test(raw)
+    /[\u0000-\u0020\u007f\\<>"'?#]/.test(raw)
   ) {
     return DEFAULT_WORKSPACE_APP_HOME_PATH;
   }

@@ -12285,7 +12285,7 @@ export default function SlideEditor({
         <div className="absolute top-4 right-4 z-50">
           <button
             onClick={handleApplyUpdates}
-            className="px-4 py-2 rounded-lg bg-[#609FF8] text-black text-sm font-semibold hover:bg-[#7AB2FA] transition-colors shadow-lg"
+            className="px-4 py-2 rounded-lg bg-brand-8 text-black text-sm font-semibold hover:bg-[#7AB2FA] transition-colors shadow-lg"
           >
             Apply Updates ({pendingUpdateCount})
           </button>

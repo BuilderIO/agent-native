@@ -15,7 +15,7 @@ import { useReviewAgentRequests } from "@/lib/review-agent/use-review-agent-requ
 import { AgentChatContextBookkeeping } from "./design-editor/agent-chat-context-bookkeeping";
 import { useDesignAgentSelect } from "./design-editor/design-agent-select";
 import { useDesignEditorBoot } from "./design-editor/design-editor-boot";
-import { renderDesignEditorView } from "./design-editor/design-editor-view";
+import { useDesignEditorView } from "./design-editor/design-editor-view";
 import { useEditorActiveScreenAndGeometry } from "./design-editor/domains/use-editor-active-screen-and-geometry";
 import { useEditorCanvasAndScreens } from "./design-editor/domains/use-editor-canvas-and-screens";
 import { useEditorClipboard } from "./design-editor/domains/use-editor-clipboard";
@@ -307,7 +307,7 @@ function DesignEditor() {
     activeFileId: editorCore.activeFileId,
     sourceLoader: editorGenerationAndAccess.sourceLoader,
   });
-  const view = renderDesignEditorView({
+  const view = useDesignEditorView({
     canvasImagesReady,
     bootLoading: boot.loading,
     editorCore,

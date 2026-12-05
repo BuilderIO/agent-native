@@ -106,7 +106,7 @@ function TableLoadingSkeleton({ heatmap }: { heatmap: boolean }) {
       }`}
     >
       <div className="relative overflow-x-auto">
-        <div className="min-w-[480px]">
+        <div className="min-w-120">
           <div className="grid h-8 grid-cols-4 items-center border-b border-border px-2">
             {columnWidths.map((width, index) => (
               <DashboardPanelSkeleton key={index} className={`h-3 ${width}`} />
@@ -159,7 +159,7 @@ function SqlChartLoadingSkeleton({ panel }: { panel: SqlPanel }) {
     return (
       <DashboardPanelSkeleton
         data-dashboard-report-loading="true"
-        className={`w-full flex-1 ${fill ? "h-full min-h-[250px]" : "min-h-[250px]"}`}
+        className={`w-full flex-1 ${fill ? "h-full min-h-62.5" : "min-h-62.5"}`}
       />
     );
   }
@@ -170,7 +170,7 @@ function SqlChartLoadingSkeleton({ panel }: { panel: SqlPanel }) {
       className={`flex w-full flex-1 flex-col overflow-hidden ${fill ? "h-full" : ""}`}
     >
       <DashboardPanelSkeleton
-        className={`w-full ${fill ? "h-full min-h-[250px] flex-1" : "h-[250px]"}`}
+        className={`w-full ${fill ? "h-full min-h-62.5 flex-1" : "h-62.5"}`}
       />
       <div className="mt-1 flex min-h-6 flex-wrap gap-x-3 gap-y-1 overflow-hidden pr-1">
         {Array.from({ length: 3 }).map((_, index) => (
@@ -459,7 +459,7 @@ function SqlChartContent({
     const slotId = panel.config?.extensionSlotId;
     if (!extensionId && !slotId) {
       return (
-        <div className="flex flex-1 items-center justify-center px-4 py-8 min-h-[120px]">
+        <div className="flex flex-1 items-center justify-center px-4 py-8 min-h-30">
           <p className="text-sm text-muted-foreground text-center">
             {t("sqlDashboard.extensionMissingId")}
           </p>
@@ -503,7 +503,7 @@ function SqlChartContent({
       ? HEATMAP_PANEL_MIN_HEIGHT_CLASS
       : isTableLike
         ? TABLE_PLACEHOLDER_MIN_HEIGHT_CLASS
-        : "min-h-[250px]";
+        : "min-h-62.5";
   const placeholderPadY = isMetric ? "py-2" : "py-8";
 
   if (showsSkeleton) {
@@ -827,7 +827,7 @@ function DashboardExtensionPanel({
   if (slotId) {
     return (
       <div
-        className="relative min-h-[180px] w-full"
+        className="relative min-h-45 w-full"
         aria-busy={!ready}
         data-dashboard-report-loading={ready ? undefined : "true"}
       >
@@ -838,7 +838,7 @@ function DashboardExtensionPanel({
             {...(context === undefined ? {} : { context })}
             showEmptyAffordance
             onReady={() => setReady(true)}
-            className="min-h-[120px] w-full"
+            className="min-h-30 w-full"
             toolClassName="w-full"
           />
         </div>
@@ -848,7 +848,7 @@ function DashboardExtensionPanel({
 
   if (unavailable || !extensionId) {
     return (
-      <div className="flex flex-1 items-center justify-center px-4 py-8 min-h-[120px]">
+      <div className="flex flex-1 items-center justify-center px-4 py-8 min-h-30">
         <p className="text-sm text-muted-foreground text-center">
           {t("sqlDashboard.extensionUnavailable")}
         </p>

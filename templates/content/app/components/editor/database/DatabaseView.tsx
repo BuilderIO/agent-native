@@ -987,7 +987,7 @@ function DatabaseDropIndicator({ side }: { side: DatabaseDropSide | null }) {
     <span
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute bottom-1 top-1 z-20 w-[3px] rounded-full",
+        "pointer-events-none absolute bottom-1 top-1 z-20 w-0.75 rounded-full",
         side === "before" ? "-left-0.5" : "-right-0.5",
       )}
       style={{
@@ -3963,7 +3963,7 @@ function DatabaseTable({
       );
     }
     if (foreground && renderMode === "page" && isActive) {
-      navigate(
+      void navigate(
         contentRecentHref({ documentId: document.id, databaseId, viewId }),
       );
     } else {
@@ -4252,7 +4252,7 @@ function DatabaseTable({
             </Button>
           ) : null}
           {data?.attachPreview ? (
-            <span className="rounded border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+            <span className="rounded border border-border px-1.5 py-0.5 text-0 font-medium text-muted-foreground">
               {data.attachPreview.complete &&
               typeof data.attachPreview.importedItemCount === "number"
                 ? `${data.attachPreview.importedItemCount} rows fetched`
@@ -6286,7 +6286,7 @@ function DatabaseItemPreviewSheet({
           returnFocusRef.current = rowOpenTarget.element;
           onPrepareRow(rowOpenTarget.documentId);
         }}
-        className="flex w-full flex-col gap-0 overflow-hidden p-0 sm:w-[min(72vw,720px)] sm:!max-w-none lg:w-[50vw] lg:!max-w-[860px]"
+        className="flex w-full flex-col gap-0 overflow-hidden p-0 sm:w-[min(72vw,720px)] sm:!max-w-none lg:w-[50vw] lg:!max-w-215"
       >
         {item ? (
           <DatabaseItemPreview
@@ -6492,7 +6492,7 @@ function DatabaseItemPreview({
       </>
     ) : null;
   const controlClassName = cn(
-    "rounded-[8px] text-muted-foreground hover:text-foreground",
+    "rounded-lg text-muted-foreground hover:text-foreground",
     touch && "size-11",
   );
   return (
@@ -8297,7 +8297,7 @@ function DatabaseSettingsPanelSheet({
         showOverlay={false}
         showClose={false}
         aria-describedby={undefined}
-        className="bottom-0 top-12 z-40 flex h-auto w-[320px] max-w-[calc(100%-1rem)] flex-col gap-0 p-0 sm:max-w-[calc(100%-1rem)]"
+        className="bottom-0 top-12 z-40 flex h-auto w-80 max-w-[calc(100%-1rem)] flex-col gap-0 p-0 sm:max-w-[calc(100%-1rem)]"
         onInteractOutside={(event) => event.preventDefault()}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
@@ -10022,7 +10022,7 @@ function SourceRelationshipChoice({
             {dbText("addDetailsToExistingItems")}
           </span>
           {detailsRecommended ? (
-            <span className="w-fit rounded-full bg-foreground px-2 py-0.5 text-[10px] font-medium text-background">
+            <span className="w-fit rounded-full bg-foreground px-2 py-0.5 text-0 font-medium text-background">
               {dbText("recommended")}
             </span>
           ) : null}
@@ -10476,7 +10476,7 @@ function BuilderSpaceModelsView({
                   <IconLayoutGrid className="size-4 shrink-0 text-muted-foreground" />
                   <span className="min-w-0 truncate">{attachedModelName}</span>
                 </span>
-                <span className="shrink-0 rounded border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+                <span className="shrink-0 rounded border border-border px-1.5 py-0.5 text-0 uppercase tracking-wide text-muted-foreground">
                   attached
                 </span>
               </div>
@@ -10578,7 +10578,7 @@ function BuilderSpaceModelsView({
           {model.displayName}
         </span>
         {isAttached ? (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border px-1.5 py-0.5 text-[10px] font-medium text-foreground">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border px-1.5 py-0.5 text-0 font-medium text-foreground">
             <IconCheck className="size-3" />
             Attached
           </span>
@@ -15536,7 +15536,7 @@ function DatabaseNameHeader({
       <DatabaseDropIndicator side={dropSide} />
       {readOnlyPresentation ? (
         <div className="flex h-7 w-full min-w-0 items-center gap-1.5 rounded px-1">
-          <span className="shrink-0 text-[13px] leading-none text-muted-foreground">
+          <span className="shrink-0 text-2 leading-none text-muted-foreground">
             Aa
           </span>
           <span className="truncate">Name</span>
@@ -15556,7 +15556,7 @@ function DatabaseNameHeader({
                 onClick={() => setMenuOpen(true)}
                 className="flex h-7 w-full min-w-0 items-center gap-1.5 rounded px-1 text-left hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="shrink-0 text-[13px] leading-none text-muted-foreground">
+                <span className="shrink-0 text-2 leading-none text-muted-foreground">
                   Aa
                 </span>
                 <span className="truncate">Name</span>
@@ -16620,7 +16620,7 @@ function DatabaseColumnStateIndicators({
     >
       {SortIcon ? <SortIcon className="size-3.5" /> : null}
       {state.activeFilterCount > 0 ? (
-        <span className="inline-flex h-4 min-w-4 items-center justify-center rounded bg-muted px-1 text-[10px] leading-none">
+        <span className="inline-flex h-4 min-w-4 items-center justify-center rounded bg-muted px-1 text-0 leading-none">
           <IconFilter className="size-3" />
           {state.activeFilterCount > 1 ? (
             <span className="ml-0.5">{state.activeFilterCount}</span>

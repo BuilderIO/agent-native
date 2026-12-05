@@ -170,7 +170,7 @@ describe("EventDetailPanel source identity", () => {
       'input[placeholder="eventForm.addTitle"]',
     );
     if (staleTitleInput) {
-      act(() =>
+      void act(() =>
         staleTitleInput.dispatchEvent(
           new FocusEvent("blur", { bubbles: true }),
         ),
@@ -253,14 +253,14 @@ describe("EventDetailPanel source identity", () => {
 
     const lastFocusable = focusable[focusable.length - 1]!;
     lastFocusable.focus();
-    act(() =>
+    void act(() =>
       lastFocusable.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Tab", bubbles: true }),
       ),
     );
     expect(document.activeElement).toBe(focusable[0]);
 
-    act(() =>
+    void act(() =>
       panel!.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
       ),
@@ -304,7 +304,7 @@ describe("EventDetailPanel source identity", () => {
         .querySelector<HTMLElement>('[role="dialog"]')
         ?.getAttribute("aria-label"),
     ).toBe(event.title);
-    act(() =>
+    void act(() =>
       titleInput!.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
       ),

@@ -186,7 +186,7 @@ describe("FillProperties — the picker header through the paint types", () => {
     openBasePicker();
     act(() => paint("Gradient").click());
 
-    act(() =>
+    void act(() =>
       tab("editPanel.colorPicker.libraries").dispatchEvent(
         new MouseEvent("click", { bubbles: true }),
       ),
@@ -245,7 +245,7 @@ describe("FillProperties — the picker header through the paint types", () => {
     );
     openBasePicker();
     act(() => paint("Gradient").click());
-    act(() =>
+    void act(() =>
       tab("editPanel.colorPicker.libraries").dispatchEvent(
         new MouseEvent("click", { bubbles: true }),
       ),

@@ -100,12 +100,12 @@ export function EventCard({
         <EventStatusIcon event={event} />
         <span className="truncate font-medium">{title}</span>
         {isWorkingLocation && (
-          <span className="hidden shrink-0 text-[10px] font-normal text-foreground/65 sm:inline">
+          <span className="hidden shrink-0 text-0 font-normal text-foreground/65 sm:inline">
             {t("eventForm.workingLocation")}
           </span>
         )}
         {isOutOfOffice && (
-          <span className="hidden shrink-0 text-[10px] font-normal text-foreground/65 sm:inline">
+          <span className="hidden shrink-0 text-0 font-normal text-foreground/65 sm:inline">
             {t("eventForm.outOfOffice")}
           </span>
         )}

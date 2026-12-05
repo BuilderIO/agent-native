@@ -140,7 +140,7 @@ export function SaveStatusIndicator({
           {!conflict && saveFailed && errorDetail && (
             <span
               className={cn(
-                "sr-only text-[10px] lg:not-sr-only lg:max-w-40 lg:truncate",
+                "sr-only text-0 lg:not-sr-only lg:max-w-40 lg:truncate",
                 !plainErrorDetail && "font-mono",
               )}
               title={errorDetail}

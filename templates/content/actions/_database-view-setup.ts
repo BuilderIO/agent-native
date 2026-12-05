@@ -345,7 +345,7 @@ function validateTablePatch(
     if (invalid) {
       setupError(
         "INVALID_VIEW_REFERENCE",
-        `${field} references unavailable property \"${invalid}\".`,
+        `${field} references unavailable property "${invalid}".`,
         400,
       );
     }
@@ -384,7 +384,7 @@ function validateTablePatch(
   ) {
     setupError(
       "INVALID_VIEW_REFERENCE",
-      `frozenThroughColumnId references unavailable property \"${patch.frozenThroughColumnId}\".`,
+      `frozenThroughColumnId references unavailable property "${patch.frozenThroughColumnId}".`,
       400,
     );
   }
@@ -394,7 +394,7 @@ function validateTablePatch(
     if (!allowedOperators.includes(filter.operator)) {
       setupError(
         "INVALID_VIEW_REFERENCE",
-        `Filter operator \"${filter.operator}\" is not valid for property \"${filter.key}\" (${type}). Allowed operators: ${allowedOperators.join(", ")}.`,
+        `Filter operator "${filter.operator}" is not valid for property "${filter.key}" (${type}). Allowed operators: ${allowedOperators.join(", ")}.`,
         400,
       );
     }

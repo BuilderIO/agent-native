@@ -156,7 +156,7 @@
   @media (hover: hover) {
     .layer-tree-row:not(:hover, :focus-within)
       .layer-tree-actions
-      > :not([data-persistent]) {
+      > :not([data-persistent], :has([data-persistent])) {
       display: none;
     }
   }

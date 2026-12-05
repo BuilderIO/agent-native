@@ -74,9 +74,9 @@ beforeAll(async () => {
   schema = dbModule.schema;
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as never);
-  await (
-    await import("../server/plugins/suggested-edits.js")
-  ).default(undefined as never);
+  (await import("../server/plugins/suggested-edits.js")).default(
+    undefined as never,
+  );
   suggestDocumentEdit = (await import("./suggest-document-edit.js")).default;
   createDocument = (await import("./create-document.js")).default;
   getDocument = (await import("./get-document.js")).default;

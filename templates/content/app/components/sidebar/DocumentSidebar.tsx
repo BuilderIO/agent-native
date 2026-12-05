@@ -946,7 +946,7 @@ function WorkspaceSidebarItem({
             data-sidebar-reorder-item-id={reorder?.controls.itemId}
             role="link"
             className={cn(
-              "flex h-7 min-w-0 flex-1 items-center pe-2 text-start text-[10px] font-semibold uppercase leading-none tracking-wider",
+              "flex h-7 min-w-0 flex-1 items-center pe-2 text-start text-0 font-semibold uppercase leading-none tracking-wider",
               reorder && "touch-none cursor-pointer select-none",
               reorder?.controls.isDragging && "cursor-grabbing",
             )}
@@ -3584,7 +3584,7 @@ export function DocumentSidebar({
             type="button"
             aria-expanded={!collapsed}
             aria-label={`${collapsed ? t("sidebar.expand") : t("sidebar.collapse")} ${t("sidebar.trash")}`}
-            className="group/trash flex h-7 w-full min-w-0 items-center rounded-md px-1 text-start text-[10px] font-semibold uppercase tracking-wider text-muted-foreground hover:bg-accent/40 hover:text-foreground"
+            className="group/trash flex h-7 w-full min-w-0 items-center rounded-md px-1 text-start text-0 font-semibold uppercase tracking-wider text-muted-foreground hover:bg-accent/40 hover:text-foreground"
             onClick={() => toggleSection("trash")}
           >
             <span className="flex size-7 shrink-0 items-center justify-center">

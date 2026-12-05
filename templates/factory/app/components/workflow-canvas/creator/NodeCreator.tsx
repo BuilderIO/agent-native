@@ -623,7 +623,7 @@ export function NodeCreator({
       aria-label={titleOf(top.view)}
       onKeyDown={onPanelKeyDown}
       onPointerDown={onPanelPointerDown}
-      className="absolute inset-y-0 end-0 z-20 flex w-[385px] max-w-full flex-col overflow-hidden border-s bg-background motion-safe:animate-in motion-safe:slide-in-from-right motion-safe:duration-200"
+      className="absolute inset-y-0 end-0 z-20 flex w-96.25 max-w-full flex-col overflow-hidden border-s bg-background motion-safe:animate-in motion-safe:slide-in-from-right motion-safe:duration-200"
     >
       <div className="relative min-h-0 flex-1">
         {stack.map((frame) =>
@@ -648,7 +648,7 @@ function RowText({
 }) {
   return (
     <span className="min-w-0 flex-1">
-      <span className="block truncate text-sm font-medium leading-[18px]">
+      <span className="block truncate text-sm font-medium leading-4.5">
         {label}
       </span>
       {description && (

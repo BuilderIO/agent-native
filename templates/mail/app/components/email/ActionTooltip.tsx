@@ -42,7 +42,7 @@ export function ActionTooltip({
       <TooltipContent side={side} className="flex items-center gap-1.5">
         {label}
         {keys?.map((key) => (
-          <Kbd key={key} className="h-4 min-w-4 px-1 text-[10px]">
+          <Kbd key={key} className="h-4 min-w-4 px-1 text-0">
             {key}
           </Kbd>
         ))}

@@ -19,7 +19,6 @@ import {
   type DesignFillRow,
   type DesignGradientStop,
   type DesignGradientType,
-  type ExportSettingsValue,
 } from "../inspector";
 import { parseVarReference } from "../inspector/color-picker-tokens";
 import { colorHasVisibleAlpha, cssColorOrFallback } from "./position-helpers";

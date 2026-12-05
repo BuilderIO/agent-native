@@ -276,7 +276,7 @@ function TypographyDetailsPopover({
         sideOffset={8}
         data-design-chrome-region="right-panel"
       >
-        <div className="w-[360px]">
+        <div className="w-90">
           <div className="p-2.5">
             <SegmentedControl
               value={activeTab}

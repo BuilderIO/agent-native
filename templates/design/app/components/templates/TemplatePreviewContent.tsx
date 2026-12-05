@@ -1,6 +1,5 @@
 import { SESSION_REPLAY_IFRAME_ATTRIBUTE } from "@agent-native/core/client/host";
 import { IconTemplate } from "@tabler/icons-react";
-import type { ComponentProps } from "react";
 import {
   useCallback,
   useEffect,

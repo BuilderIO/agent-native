@@ -68,7 +68,7 @@ export function KeyboardShortcutsHelp({
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="sm:max-w-[460px]">
+      <DialogContent className="sm:max-w-115">
         <DialogHeader>
           <DialogTitle>{t("keyboardShortcuts.title")}</DialogTitle>
         </DialogHeader>

@@ -73,9 +73,7 @@ import {
   IconChevronLeft,
   IconChevronRight,
   IconTrash,
-  IconCopy,
   IconX,
-  IconPencil,
 } from "@tabler/icons-react";
 import { useMutationState, useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
@@ -744,18 +742,6 @@ export default function Index() {
   // attachment the context still holds; accepting hands the sent ones over.
   const acceptHomeContext = useRef(homeContext.submissionAccepted);
   acceptHomeContext.current = homeContext.submissionAccepted;
-
-  const toggleDesignSelection = useCallback((id: string) => {
-    setSelectedDesignIds((current) => {
-      const next = new Set(current);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  }, []);
 
   const toggleVisibleSelection = useCallback(() => {
     setSelectedDesignIds((current) => {

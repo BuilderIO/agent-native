@@ -1063,8 +1063,8 @@ export function createAgentNativeBrowserSessionBridge(
       for (const controller of pendingRegistrationControllers) {
         controller.abort();
       }
-      heartbeatEngine.stop();
-      pollEngine.stop();
+      void heartbeatEngine.stop();
+      void pollEngine.stop();
       for (const timer of requestExpiryTimers) clearTimeout(timer);
       requestExpiryTimers.clear();
       if (onVisibility) {

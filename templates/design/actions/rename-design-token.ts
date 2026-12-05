@@ -29,6 +29,11 @@ function renamed<T>(
 }
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description:
     "Rename a design token (CSS custom property) in the design's token data. Refuses with errorCode token_in_use, naming the files, when a design file still uses or defines the old name, so no reference is ever orphaned. Refuses with name_taken when the new name exists. Requires editor access.",
   schema: z.object({

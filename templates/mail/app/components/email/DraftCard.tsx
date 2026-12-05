@@ -195,7 +195,7 @@ export function DraftCard({ draftId }: { draftId: string }) {
             unavailable={thread.status === "unavailable"}
           />
         )}
-        <div className="flex min-h-[220px] flex-1 flex-col gap-2 p-2">
+        <div className="flex min-h-55 flex-1 flex-col gap-2 p-2">
           <ComposeModal
             presentation="card"
             drafts={[draft]}
@@ -433,11 +433,11 @@ function DraftCardHeader({
   return (
     <header className="flex h-11 shrink-0 items-center gap-2 border-b border-border/60 px-3">
       <Icon className="size-4 shrink-0 text-muted-foreground rtl:-scale-x-100" />
-      <span className="shrink-0 text-[13px] font-semibold">{label}</span>
+      <span className="shrink-0 text-2 font-semibold">{label}</span>
       {title && (
         <span
           data-an-mask
-          className="min-w-0 truncate text-[13px] text-muted-foreground"
+          className="min-w-0 truncate text-2 text-muted-foreground"
         >
           {title}
         </span>
@@ -500,7 +500,7 @@ function DraftThreadSection({
       className="relative max-h-[35%] min-h-0 shrink overflow-y-auto border-b border-border/60 px-2 py-2 sm:max-h-[45%]"
     >
       {unavailable ? (
-        <p className="px-2 py-1 text-[13px] text-muted-foreground">
+        <p className="px-2 py-1 text-2 text-muted-foreground">
           {t("mail.draftCard.threadUnavailable")}
         </p>
       ) : (
@@ -509,7 +509,7 @@ function DraftThreadSection({
             <button
               type="button"
               onClick={() => setShowAll(true)}
-              className="rounded px-3 py-2 text-start text-[12px] font-medium text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground"
+              className="rounded px-3 py-2 text-start text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground"
             >
               {t("mail.draftCard.earlierMessages", { count: hiddenCount })}
             </button>

@@ -192,9 +192,7 @@ function topLevelScreenLayerRow(page: Page, name: string): Locator {
 async function topLevelScreenLayerNames(page: Page): Promise<string[]> {
   return page
     .getByRole("tree", { name: "Layers" })
-    .locator(
-      '[role="treeitem"][aria-level="1"] [data-layer-row-button] span[title]',
-    )
+    .locator('[role="treeitem"][aria-level="1"] span[title]')
     .evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("title") ?? ""),
     );
@@ -1218,10 +1216,10 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
       .evaluateAll((groups) =>
         groups.map((group) => group.getAttribute("data-design-toolbar-group")),
       );
-  // oracle-change: Interact brings its own Select, Ask agent, Comment and Capture controls (ENG-14611) in place of the Design tool groups.
+  // oracle-change: Interact brings its own Select, Ask agent, Image, Comment and Capture controls (ENG-14611) in place of the Design tool groups; shapes live in the Frame group.
   await expect
     .poll(toolbarGroups)
-    .toEqual(["select", "ask-agent", "comment", "capture"]);
+    .toEqual(["select", "ask-agent", "image", "comment", "capture"]);
   await modeButton(page, "edit").click();
   await expect(modeButton(page, "edit")).toHaveAttribute(
     "aria-pressed",
@@ -1235,15 +1233,7 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
     .toEqual(homeBox);
   await expect
     .poll(toolbarGroups)
-    .toEqual([
-      "move",
-      "frame",
-      "shapes",
-      "text",
-      "pen",
-      "ask-agent",
-      "comment",
-    ]);
+    .toEqual(["move", "frame", "text", "pen", "image", "ask-agent", "comment"]);
 });
 
 test.describe("compact project title menu", () => {
@@ -1298,6 +1288,11 @@ test("keyboard shortcuts dialog opens without remounting the overview iframe", a
   expect(
     Math.abs(layers.x + layers.width - (left.x + left.width)),
   ).toBeLessThanOrEqual(1);
+
+  const toolbarBottomBefore = await page
+    .locator("[data-design-bottom-toolbar]")
+    .boundingBox()
+    .then((box) => box!.y + box!.height);
 
   const iframe = screenShell(page, "Home")
     .locator("iframe[data-design-preview-iframe]")
@@ -1357,8 +1352,9 @@ test("keyboard shortcuts dialog opens without remounting the overview iframe", a
   const toolbarBox = await page
     .locator("[data-design-bottom-toolbar]")
     .boundingBox();
+  // oracle-change: the toolbar's bottom inset is a design token, so the dialog is checked against where the toolbar sat before it opened
   expect(
-    Math.abs(toolbarBox!.y + toolbarBox!.height - (viewport.height - 16)),
+    Math.abs(toolbarBox!.y + toolbarBox!.height - toolbarBottomBefore),
   ).toBeLessThanOrEqual(1);
 
   // Typing in the search field must not reach the editor hotkeys: "rect"
@@ -1444,14 +1440,18 @@ test("keyboard shortcuts dialog opens without remounting the overview iframe", a
     )
     .toEqual({ identity: "stable-shortcut-frame", loads: 0 });
 
-  await openAppMenuSubmenu(page, "Preferences");
+  // oracle-change: Keyboard shortcuts moved from Preferences to the Help submenu
+  await openAppMenuSubmenu(page, "Help");
   await page.getByRole("menuitem", { name: /Keyboard shortcuts/ }).click();
   await expect(dialog).toBeVisible();
   await expect(search).toBeFocused();
   // oracle-change: the nudge persistence check moved to the nudge amount popup test below.
-  await dialog.locator("[data-keyboard-shortcuts-close]").click();
+  await dialog
+    .getByRole("button", { name: "Close keyboard shortcuts", exact: true })
+    .click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "More" })).toBeFocused();
+  // oracle-change: focus returns to the Agent Native app menu trigger, which replaced the "More" top-bar button
+  await expect(page.locator("[data-design-app-menu-trigger]")).toBeFocused();
 });
 
 test("nudge amount popup opens from Preferences and keeps its values", async ({
@@ -1480,7 +1480,8 @@ test("nudge amount popup opens from Preferences and keeps its values", async ({
 
   await popup.getByRole("button", { name: "Done" }).click();
   await expect(popup).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "More" })).toBeFocused();
+  // oracle-change: focus returns to the Agent Native app menu trigger, which replaced the "More" top-bar button
+  await expect(page.locator("[data-design-app-menu-trigger]")).toBeFocused();
 
   await openAppMenuSubmenu(page, "Preferences");
   await page.getByRole("menuitem", { name: /Nudge amount/ }).click();
@@ -2158,9 +2159,9 @@ test("rectangle insertion keeps the new primitive selected", async ({
   });
   await expect(
     page
-      .locator("section.design-sidebar-section")
+      .locator("section")
       .filter({
-        has: page.locator('h3.design-sidebar-section-title:text-is("Fill")'),
+        has: page.getByRole("heading", { name: "Fill", exact: true }),
       })
       .getByRole("textbox", { name: "Color" }),
   ).toHaveValue("D9D9D9");
@@ -2410,7 +2411,7 @@ test("Shift+A enables auto layout on one overview screen with flash-free undo, r
     .toEqual({ x: 328, width: 784 });
   const homeRow = topLevelScreenLayerRow(page, "Home");
   await expect(homeRow).toBeVisible();
-  await homeRow.locator("[data-layer-row-button]").click();
+  await homeRow.click();
   await expect(homeRow).toHaveAttribute("aria-selected", "true");
 
   const iframe = screenShell(page, "Home")
@@ -2508,7 +2509,7 @@ test("Shift+A leaves a multi-screen overview selection unchanged", async ({
 
   const homeRow = topLevelScreenLayerRow(page, "Home");
   const aboutRow = topLevelScreenLayerRow(page, "About");
-  await homeRow.locator("[data-layer-row-button]").click();
+  await homeRow.click();
   await page.keyboard.press(
     process.platform === "darwin" ? "Meta+A" : "Control+A",
   );
@@ -2543,7 +2544,7 @@ test("screen-row hide and lock state is enforced by the overview canvas", async 
   page,
 }) => {
   const homeRow = homeLayerRow(page).locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
   await expect(homeRow).toBeVisible();
   await expect(screenShell(page)).toBeVisible();
@@ -3228,7 +3229,7 @@ test("pen Escape finishes an open path and Enter selects a new vector on Move", 
     .getByRole("tree", { name: "Layers" })
     .locator('[role="treeitem"]')
     .filter({
-      has: page.locator('[data-layer-row-button] span[title="Vector"]'),
+      has: page.locator('span[title="Vector"]'),
     });
   await expect
     .poll(

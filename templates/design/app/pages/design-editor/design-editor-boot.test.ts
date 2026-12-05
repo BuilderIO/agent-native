@@ -100,9 +100,9 @@ function renderHold(initial: boolean) {
   const container = document.createElement("div");
   const root = createRoot(container);
   const rerender = (loading: boolean) =>
-    void act(() => root.render(createElement(Probe, { loading })));
+    act(() => root.render(createElement(Probe, { loading })));
   rerender(initial);
-  return { result, rerender, unmount: () => void act(() => root.unmount()) };
+  return { result, rerender, unmount: () => act(() => root.unmount()) };
 }
 
 describe("useLoadingScreenHold", () => {

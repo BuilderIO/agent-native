@@ -29,7 +29,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_SHAPE_FILL } from "../canvas-primitive-style";
-import type { SubtreeColorStylesRead } from "../multi-screen/read-portable-style-snapshot";
 import type { ElementInfo } from "../types";
 import {
   baseFillLayerSourceProps,

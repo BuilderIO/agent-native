@@ -30,7 +30,7 @@ export function RequestedDrafts({ drafts }: { drafts: QueuedEmailDraft[] }) {
           <li key={draft.id}>
             <Link
               to={`/draft-queue/${encodeURIComponent(draft.id)}`}
-              className="flex h-[48px] items-center gap-3 px-4 text-[13px] transition-colors hover:bg-accent/40 sm:h-[38px]"
+              className="flex h-12 items-center gap-3 px-4 text-[13px] transition-colors hover:bg-accent/40 sm:h-[38px]"
             >
               <span className="min-w-0 flex-1 truncate">
                 <span data-an-mask className="font-medium text-foreground">
@@ -42,7 +42,7 @@ export function RequestedDrafts({ drafts }: { drafts: QueuedEmailDraft[] }) {
                   {draft.subject || t("mail.draftQueue.noSubject")}
                 </span>
               </span>
-              <span className="shrink-0 rounded-full border border-amber-400/30 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-300">
+              <span className="shrink-0 rounded-full border border-amber-400/30 px-1.5 py-0.5 text-0 font-medium text-amber-600 dark:text-amber-300">
                 {t("mail.draftQueue.toReview")}
               </span>
             </Link>

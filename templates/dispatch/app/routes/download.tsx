@@ -155,7 +155,7 @@ export default function DownloadPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border/40">
-        <div className="mx-auto flex h-16 max-w-[1300px] items-center gap-3 border-x border-border/40 px-6 sm:px-10">
+        <div className="mx-auto flex h-16 max-w-325 items-center gap-3 border-x border-border/40 px-6 sm:px-10">
           <span className="flex items-center gap-2 font-semibold tracking-tight">
             <img
               src={appPath("/agent-native-icon-light.svg")}
@@ -182,17 +182,17 @@ export default function DownloadPage() {
 
       <main>
         <section className="border-b border-border/40">
-          <div className="mx-auto flex max-w-[1300px] flex-col items-center border-x border-border/40 px-6 pb-24 pt-28 text-center sm:px-10 sm:pt-36">
-            <h1 className="text-[28px] font-medium tracking-tight sm:text-[56px] sm:leading-[1.05]">
+          <div className="mx-auto flex max-w-325 flex-col items-center border-x border-border/40 px-6 pb-24 pt-28 text-center sm:px-10 sm:pt-36">
+            <h1 className="text-7 font-medium tracking-tight sm:text-[56px] sm:leading-[1.05]">
               {t("desktopDownload.title")}
             </h1>
-            <p className="mt-6 max-w-[560px] text-base leading-snug text-muted-foreground sm:text-lg">
+            <p className="mt-6 max-w-140 text-base leading-snug text-muted-foreground sm:text-lg">
               {t("desktopDownload.subtitle")}
             </p>
 
             <div className="mt-10 flex flex-col items-center gap-3">
               {primary ? (
-                <Button asChild size="lg" className="h-10 min-w-[252px] gap-2">
+                <Button asChild size="lg" className="h-10 min-w-63 gap-2">
                   <a
                     href={downloadHref(primary.asset)}
                     download={primary.asset.name}
@@ -223,7 +223,7 @@ export default function DownloadPage() {
                   </Button>
                 </div>
               ) : (
-                <Skeleton className="h-10 w-[252px] rounded-md" />
+                <Skeleton className="h-10 w-63 rounded-md" />
               )}
 
               {primary && alternative ? (
@@ -261,12 +261,12 @@ export default function DownloadPage() {
 
         {available.length > 0 ? (
           <section>
-            <div className="mx-auto flex max-w-[1300px] items-center border-x border-b border-border/40 px-6 py-5 sm:px-8">
+            <div className="mx-auto flex max-w-325 items-center border-x border-b border-border/40 px-6 py-5 sm:px-8">
               <span className="font-mono text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
                 {t("desktopDownload.allPlatforms")}
               </span>
             </div>
-            <div className="mx-auto grid max-w-[1300px] grid-cols-1 border-x border-b border-border/40 sm:grid-cols-3">
+            <div className="mx-auto grid max-w-325 grid-cols-1 border-x border-b border-border/40 sm:grid-cols-3">
               {available.map(({ variant }, index) => {
                 const Icon = variant.icon;
                 return (

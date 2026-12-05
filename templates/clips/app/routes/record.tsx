@@ -1046,7 +1046,7 @@ export function RecorderRouteStatus({
       : Math.min(100, Math.max(0, Math.round(progress * 100)));
 
   return (
-    <section className="w-full max-w-[420px] rounded-2xl border border-border bg-card p-5 shadow-sm">
+    <section className="w-full max-w-105 rounded-2xl border border-border bg-card p-5 shadow-sm">
       <div
         role={role}
         aria-live={role === "alert" ? "assertive" : "polite"}
@@ -4209,7 +4209,7 @@ export default function RecordRoute() {
           it renders its own standalone surface for direct visits. */}
       {uiState === "idle" && (
         <RecorderRouteViewport>
-          <div className="mx-auto grid w-full max-w-[420px] gap-2">
+          <div className="mx-auto grid w-full max-w-105 gap-2">
             {hostedStorageUnavailable ? (
               <div
                 className="rounded-lg border border-border bg-card p-3 text-sm text-muted-foreground"

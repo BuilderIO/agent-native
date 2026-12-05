@@ -150,7 +150,7 @@ export function BulletLink({
                   time: timestamp,
                 })}
                 className={cn(
-                  "mt-0.5 inline-flex h-5 shrink-0 items-center rounded px-1 font-mono text-[10px] tabular-nums text-muted-foreground/80 opacity-0 transition-opacity",
+                  "mt-0.5 inline-flex h-5 shrink-0 items-center rounded px-1 font-mono text-0 tabular-nums text-muted-foreground/80 opacity-0 transition-opacity",
                   "group-hover:opacity-100 [@media(hover:none)]:opacity-100",
                   "cursor-pointer hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                 )}
@@ -171,7 +171,7 @@ export function BulletLink({
               <span
                 tabIndex={0}
                 aria-label={t("bulletLink.noMatchingMoment")}
-                className="mt-0.5 inline-flex h-5 shrink-0 cursor-default items-center rounded px-1 font-mono text-[10px] tabular-nums text-muted-foreground/40 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [@media(hover:none)]:opacity-100"
+                className="mt-0.5 inline-flex h-5 shrink-0 cursor-default items-center rounded px-1 font-mono text-0 tabular-nums text-muted-foreground/40 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [@media(hover:none)]:opacity-100"
               >
                 --:--
               </span>

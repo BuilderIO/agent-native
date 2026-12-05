@@ -49,7 +49,7 @@ export function LookbackEditDialog({
 }: LookbackEditDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="max-w-[340px] gap-3 p-5">
+      <AlertDialogContent className="max-w-85 gap-3 p-5">
         <LookbackEditForm
           item={item}
           onOpenChange={onOpenChange}
@@ -375,7 +375,7 @@ function LookbackEditForm({
         </div>
       </AlertDialogFooter>
       <AlertDialog open={confirmingRemove} onOpenChange={setConfirmingRemove}>
-        <AlertDialogContent className="max-w-[300px] gap-3 p-5">
+        <AlertDialogContent className="max-w-75 gap-3 p-5">
           <AlertDialogHeader>
             <AlertDialogTitle>
               {t("lookbackContext.removeConfirmTitle")}

@@ -10,7 +10,6 @@ import {
   IconChevronDown,
   IconCopy,
   IconFileUnknown,
-  IconMessageCircle,
 } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 

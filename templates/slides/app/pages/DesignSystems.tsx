@@ -195,7 +195,7 @@ export default function DesignSystems() {
             </div>
           </>
         ) : error ? (
-          <div className="flex min-h-[360px] items-center justify-center">
+          <div className="flex min-h-90 items-center justify-center">
             <div className="flex max-w-sm flex-col items-center gap-3 text-center">
               <IconAlertTriangle className="size-7 text-destructive/70" />
               <div>
@@ -341,7 +341,7 @@ function EmptyState({ onCreateNew }: { onCreateNew: () => void }) {
   const systemsEnabled = useDesignSystemWorkflows();
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#609FF8]/20 to-[#4080E0]/20 border border-[#609FF8]/20 flex items-center justify-center mb-6">
+      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#609FF8]/20 to-[#4080E0]/20 border border-brand-8/20 flex items-center justify-center mb-6">
         <IconComponents className="w-7 h-7 text-primary" />
       </div>
       <h2 className="text-xl font-semibold text-foreground mb-2">

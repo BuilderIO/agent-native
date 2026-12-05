@@ -397,12 +397,12 @@ const WeekEventCard = memo(function WeekEventCard({
           {allOthersOut && (
             <IconAlertTriangleFilled
               size={10}
-              className="shrink-0 text-current opacity-70 relative top-[1px]"
+              className="shrink-0 text-current opacity-70 relative top-0.25"
             />
           )}
           <EventStatusIcon
             event={event}
-            className="relative top-[1px] shrink-0"
+            className="relative top-0.25 shrink-0"
           />
           <span
             className={cn(
@@ -1006,7 +1006,7 @@ export const WeekView = memo(function WeekView({
               <TooltipContent side="bottom">
                 <p className="text-xs">{tzLong}</p>
                 {tzIana && tzIana !== tzLong ? (
-                  <p className="text-[10px] text-muted-foreground">{tzIana}</p>
+                  <p className="text-0 text-muted-foreground">{tzIana}</p>
                 ) : null}
               </TooltipContent>
             </Tooltip>
@@ -1024,7 +1024,7 @@ export const WeekView = memo(function WeekView({
                   isCurrentDay ? "bg-primary/5" : "hover:bg-accent/40",
                 )}
               >
-                <span className="text-[10px] font-medium text-muted-foreground sm:text-xs">
+                <span className="text-0 font-medium text-muted-foreground sm:text-xs">
                   {isMobile ? format(day, "EEEEE") : format(day, "EEE")}
                 </span>
                 <span
@@ -1086,7 +1086,7 @@ export const WeekView = memo(function WeekView({
                     height: `${allDayCreateRowHeight}px`,
                   }}
                 >
-                  <span className="mr-2 text-[10px] text-muted-foreground">
+                  <span className="mr-2 text-0 text-muted-foreground">
                     {t("eventForm.allDay")}
                   </span>
                 </div>
@@ -1265,7 +1265,7 @@ export const WeekView = memo(function WeekView({
                                     />
                                     {index === 0 && (
                                       <span
-                                        className="relative inline-flex h-3.5 max-w-full items-center gap-0.5 rounded-sm px-1 text-[10px] font-medium leading-none text-foreground"
+                                        className="relative inline-flex h-3.5 max-w-full items-center gap-0.5 rounded-sm px-1 text-0 font-medium leading-none text-foreground"
                                         style={{
                                           backgroundColor: `color-mix(in srgb, ${groupColor} 18%, hsl(var(--background)))`,
                                           boxShadow: `0 0 0 1px color-mix(in srgb, ${groupColor} 28%, transparent)`,
@@ -1436,7 +1436,7 @@ export const WeekView = memo(function WeekView({
                 style={{ height: `${HOUR_HEIGHT}px` }}
               >
                 {i > 0 && (
-                  <span className="absolute -top-[9px] right-1 text-[10px] font-medium text-muted-foreground sm:right-2 sm:text-[11px]">
+                  <span className="absolute -top-2.25 right-1 text-[10px] font-medium text-muted-foreground sm:right-2 sm:text-[11px]">
                     {isMobile
                       ? format(hour, "ha").toLowerCase()
                       : format(hour, "h a")}
@@ -1541,8 +1541,8 @@ export const WeekView = memo(function WeekView({
                     className="pointer-events-none absolute left-0 right-0 z-20 flex items-center"
                     style={{ top: `${nowTop}px` }}
                   >
-                    <div className="-ml-[5px] h-2.5 w-2.5 shrink-0 rounded-full bg-foreground" />
-                    <div className="h-[2px] flex-1 bg-foreground" />
+                    <div className="-ml-1.25 h-2.5 w-2.5 shrink-0 rounded-full bg-foreground" />
+                    <div className="h-0.5 flex-1 bg-foreground" />
                   </div>
                 )}
 

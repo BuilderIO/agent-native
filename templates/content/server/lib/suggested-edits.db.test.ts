@@ -56,7 +56,7 @@ beforeAll(async () => {
   commentThreadDigest = (await import("./comment-ai.js")).commentThreadDigest;
   const plugin = (await import("../plugins/db.js")).default;
   await plugin(undefined as never);
-  await (await import("../plugins/suggested-edits.js")).default();
+  (await import("../plugins/suggested-edits.js")).default();
   await getDbExec().execute(`CREATE TABLE IF NOT EXISTS organizations (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, created_by TEXT NOT NULL, created_at INTEGER NOT NULL,
     identity_authority TEXT, identity_id TEXT

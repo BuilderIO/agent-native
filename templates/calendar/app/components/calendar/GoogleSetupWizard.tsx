@@ -231,7 +231,7 @@ export function GoogleSetupWizard() {
             <div className="flex items-start gap-3">
               <div className="mt-0.5 shrink-0">
                 {isCompleted ? (
-                  <IconCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                  <IconCheck className="h-4 w-4 text-success dark:text-emerald-400" />
                 ) : isActive ? (
                   <IconCircle className="h-4 w-4 text-primary fill-primary" />
                 ) : (
@@ -413,7 +413,7 @@ export function GoogleSetupWizard() {
                     )}
 
                     {step.showUpload && allConfigured && (
-                      <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400">
+                      <div className="flex items-center gap-2 text-xs text-success dark:text-emerald-400">
                         <IconCheck className="h-3.5 w-3.5" />
                         {t("googleConnect.credentialsConfiguredAbove")}
                       </div>

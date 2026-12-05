@@ -1425,7 +1425,7 @@ function CollapsedProperties({
           className={cn(
             "grid gap-0.5",
             !withoutLine &&
-              "ml-[11px] border-l border-border pl-2 [--property-name-inset:20px]",
+              "ml-2.75 border-l border-border pl-2 [--property-name-inset:20px]",
           )}
         >
           {properties.map(renderRow)}
@@ -2676,7 +2676,7 @@ export function PropertyManagementPopover({
             </AlertDialogDescription>
           </AlertDialogHeader>
           {isOnlyBlocksField ? (
-            <div className="rounded-md border border-yellow-500/40 bg-yellow-500/10 px-3 py-2 text-sm text-yellow-800 dark:text-yellow-200">
+            <div className="rounded-md border border-yellow-500/40 bg-yellow-500/10 px-3 py-2 text-sm text-warning-foreground dark:text-yellow-200">
               {t("editor.properties.onlyBlocksPropertyWarning")}
             </div>
           ) : null}

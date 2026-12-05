@@ -309,7 +309,7 @@ export function McpConnectionSuggestion({
     mcpServersQuery.isSuccess && integration && !connected && !dismissed;
 
   useEffect(() => {
-    if (integration && connected) onConnected?.();
+    if (integration && connected) void onConnected?.();
   }, [connected, integration, onConnected]);
 
   useEffect(() => {
@@ -458,7 +458,7 @@ export function McpConnectionSuggestion({
           }));
           saveMcpConnectionResume(variant === "response" ? contextText : text);
           notifyMcpConnectionComplete();
-          onConnected?.();
+          void onConnected?.();
         }}
         integrations={integrations}
       />

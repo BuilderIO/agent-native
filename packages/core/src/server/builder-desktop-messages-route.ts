@@ -252,7 +252,7 @@ export function createBuilderDesktopMessagesHandler(
 
       let rawBody: string;
       try {
-        await assertBodySize(event, MAX_REQUEST_BYTES);
+        assertBodySize(event, MAX_REQUEST_BYTES);
         rawBody = (await readRawBody(event, "utf8")) ?? "";
       } catch (error) {
         const status =

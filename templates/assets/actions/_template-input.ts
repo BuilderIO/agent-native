@@ -44,7 +44,7 @@ export function templateHasPins(settings: Record<string, unknown>) {
         : typeof entry.id === "string" && entry.id
           ? entry.id
           : "unnamed reference";
-    return [`reference \"${name}\"`];
+    return [`reference "${name}"`];
   });
   const skeleton = settings.skeletonSpec ? ["skeletonSpec"] : [];
   return [...pinned, ...skeleton];

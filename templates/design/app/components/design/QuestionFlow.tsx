@@ -126,7 +126,7 @@ export function QuestionFlow({
 
   return (
     <div className="flex h-full w-full items-start justify-center overflow-y-auto px-5 py-8 sm:px-8 lg:px-10">
-      <main className="flex w-full min-w-0 max-w-[820px] flex-col gap-5 pb-16">
+      <main className="flex w-full min-w-0 max-w-205 flex-col gap-5 pb-16">
         <div className="flex flex-col gap-2">
           <Heading as="h2" textStyle="title">
             {title ?? t("questionFlow.defaultTitle")}

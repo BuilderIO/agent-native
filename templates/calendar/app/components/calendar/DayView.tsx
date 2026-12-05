@@ -323,12 +323,12 @@ const DayEventCard = memo(function DayEventCard({
           {allOthersOut && (
             <IconAlertTriangleFilled
               size={12}
-              className="shrink-0 text-current opacity-70 relative top-[1px]"
+              className="shrink-0 text-current opacity-70 relative top-0.25"
             />
           )}
           <EventStatusIcon
             event={event}
-            className="relative top-[1px] shrink-0"
+            className="relative top-0.25 shrink-0"
           />
           <span
             className={cn(
@@ -343,7 +343,7 @@ const DayEventCard = memo(function DayEventCard({
             {getWorkingLocationChipLabel(event, workingLocationLabels)}
           </span>
           {isWorkingLocationEvent(event) && (
-            <span className="shrink-0 text-[10px] font-normal text-foreground/55">
+            <span className="shrink-0 text-0 font-normal text-foreground/55">
               {t("eventForm.workingLocation")}
             </span>
           )}
@@ -372,14 +372,14 @@ const DayEventCard = memo(function DayEventCard({
             </span>
           </div>
           {isWorkingLocationEvent(event) && isStart && (
-            <div className="mt-0.5 truncate text-[10px] leading-tight text-foreground/60">
+            <div className="mt-0.5 truncate text-0 leading-tight text-foreground/60">
               {t("eventForm.workingLocation")}
             </div>
           )}
           {isStart && (
             <div
               className={cn(
-                "mt-0.5 truncate text-[10px] leading-tight",
+                "mt-0.5 truncate text-0 leading-tight",
                 isPast || isDeclined
                   ? "text-muted-foreground/50"
                   : "text-foreground/60",
@@ -767,7 +767,7 @@ export const DayView = memo(function DayView({
             <TooltipContent side="bottom">
               <p className="text-xs">{tzLong}</p>
               {tzIana && tzIana !== tzLong ? (
-                <p className="text-[10px] text-muted-foreground">{tzIana}</p>
+                <p className="text-0 text-muted-foreground">{tzIana}</p>
               ) : null}
             </TooltipContent>
           </Tooltip>
@@ -776,7 +776,7 @@ export const DayView = memo(function DayView({
 
       {/* Working locations and ordinary all-day events */}
       {(allDayEvents.length > 0 || onClickTimeSlot) && (
-        <div className="flex max-h-[88px] flex-col overflow-hidden border-b border-border bg-card/50">
+        <div className="flex max-h-22 flex-col overflow-hidden border-b border-border bg-card/50">
           {onClickTimeSlot && (
             <div className="flex shrink-0 items-center gap-2 border-b border-border/60 px-4 py-1">
               <span className="text-[11px] font-medium uppercase text-muted-foreground">
@@ -801,7 +801,7 @@ export const DayView = memo(function DayView({
           <div className="min-h-0 flex-1 overflow-y-auto">
             {workingLocations.length > 0 && (
               <div data-working-location-lane className="px-4 py-1.5">
-                <p className="mb-1 flex items-center gap-1 text-[10px] font-medium uppercase text-muted-foreground">
+                <p className="mb-1 flex items-center gap-1 text-0 font-medium uppercase text-muted-foreground">
                   <IconMapPin aria-hidden="true" className="size-3" />
                   {t("eventForm.workingLocation")}
                 </p>
@@ -996,7 +996,7 @@ export const DayView = memo(function DayView({
         {/* Positioned events overlay */}
         <div
           data-calendar-create-surface="true"
-          className="absolute left-0 right-0 top-0 ml-[40px] mr-2 sm:ml-[56px] sm:mr-4"
+          className="absolute left-0 right-0 top-0 ml-[40px] mr-2 sm:ml-14 sm:mr-4"
           style={{ height: `${hours.length * HOUR_HEIGHT}px` }}
           onPointerDown={(e) => {
             if ((e.target as HTMLElement).closest("button")) return;

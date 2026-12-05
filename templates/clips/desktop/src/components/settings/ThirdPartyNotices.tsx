@@ -94,7 +94,7 @@ function withLinks(text: string): ReactNode[] {
 function NoticeBlockView({ block }: { block: NoticeBlock }) {
   if (block.kind === "code") {
     return (
-      <pre className="whitespace-pre-wrap break-words rounded-md bg-muted p-3 font-mono text-[11px] leading-relaxed">
+      <pre className="whitespace-pre-wrap break-words rounded-md bg-muted p-3 font-mono text-xs leading-relaxed">
         {block.text}
       </pre>
     );

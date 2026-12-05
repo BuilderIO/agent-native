@@ -1970,12 +1970,12 @@ function historyAttachmentStub(
   const kind = part.type === "image" ? "image" : "file";
   const rawName = part.type === "image" ? part.alt : part.filename;
   const name = rawName
-    ?.replace(/[\u0000-\u001f\u007f\[\]]/g, " ")
+    ?.replace(/[\u0000-\u001f\u007f[\]]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 200);
   const mediaType = part.mediaType
-    ?.replace(/[\u0000-\u001f\u007f\[\]]/g, " ")
+    ?.replace(/[\u0000-\u001f\u007f[\]]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 100);
@@ -2019,12 +2019,12 @@ function historyImageReference(
   if (!url) return undefined;
 
   const name = part.alt
-    ?.replace(/[\u0000-\u001f\u007f\[\]]/g, " ")
+    ?.replace(/[\u0000-\u001f\u007f[\]]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 200);
   const mediaType = part.mediaType
-    ?.replace(/[\u0000-\u001f\u007f\[\]]/g, " ")
+    ?.replace(/[\u0000-\u001f\u007f[\]]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 100);

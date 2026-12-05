@@ -11,7 +11,7 @@ export default defineAction({
   run: async () => {
     try {
       const db = getDb();
-      await db.select({ one: sql<number>`1` });
+      db.select({ one: sql<number>`1` });
 
       return {
         status: "connected",

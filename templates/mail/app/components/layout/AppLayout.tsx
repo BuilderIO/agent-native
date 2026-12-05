@@ -1624,7 +1624,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
                       }
                       onDragEnd={handleTabDragEnd}
                       className={cn(
-                        "flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] transition-colors",
+                        "flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-2 transition-colors",
                         tab.isActive
                           ? "bg-accent text-foreground font-semibold"
                           : "text-muted-foreground font-medium hover:bg-accent/50 hover:text-foreground/80",
@@ -1690,7 +1690,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
 
                 {/* If navigated to an unpinned view (e.g. via keyboard shortcut), show it */}
                 {currentInHidden && (
-                  <span className="flex shrink-0 items-center whitespace-nowrap px-2.5 py-1 text-[13px] text-foreground font-semibold">
+                  <span className="flex shrink-0 items-center whitespace-nowrap px-2.5 py-1 text-2 text-foreground font-semibold">
                     {t(currentHiddenView?.labelKey ?? "mail.views.inbox")}
                   </span>
                 )}
@@ -1735,7 +1735,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
                   <Link
                     to={`${mailSettingsRoute("ai-filter")}#tags`}
                     onClick={() => setTabSettingsOpen(false)}
-                    className="flex items-center gap-2 border-b border-border/30 px-3 py-2 text-[12px] font-medium text-foreground transition-colors hover:bg-accent/50"
+                    className="flex items-center gap-2 border-b border-border/30 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-accent/50"
                   >
                     <IconFilter className="size-3.5 text-primary" />
                     <span className="flex-1">
@@ -1869,7 +1869,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
                 onClick={handleCompose}
                 variant="outline"
                 size="sm"
-                className="h-9 shrink-0 px-3 text-[13px] sm:h-7"
+                className="h-9 shrink-0 px-3 text-2 sm:h-7"
                 aria-label={t("mail.toolbar.composeEmail")}
               >
                 <span>{t("mail.toolbar.compose")}</span>
@@ -2125,7 +2125,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
                               result?.status === "unavailable" ||
                               result?.status === "cancelled"
                             ) {
-                              compose.discard(snapshot.id);
+                              void compose.discard(snapshot.id);
                               continue;
                             }
                             const savedSnapshot = applyDraftSaveResult(
@@ -2336,7 +2336,7 @@ function CheckboxRow({
       </span>
       <span
         data-an-mask={maskLabel ? "" : undefined}
-        className="flex items-center gap-1.5 text-[13px] text-foreground/80"
+        className="flex items-center gap-1.5 text-2 text-foreground/80"
       >
         {color && (
           <span
@@ -2470,7 +2470,7 @@ function TabSettingsPopover({
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t("mail.search.placeholder")}
-            className="w-full bg-transparent text-[13px] text-foreground placeholder:text-muted-foreground/40 outline-none px-1 py-0.5"
+            className="w-full bg-transparent text-2 text-foreground placeholder:text-muted-foreground/40 outline-none px-1 py-0.5"
           />
         </div>
       )}
@@ -2483,7 +2483,7 @@ function TabSettingsPopover({
         <div className="flex items-center justify-between border-b border-border/30 px-3 py-2">
           <label
             htmlFor="all-inbox-tab-toggle"
-            className="text-[13px] text-foreground"
+            className="text-2 text-foreground"
           >
             {t("mail.tabSettings.allTab")}
           </label>
@@ -2496,7 +2496,7 @@ function TabSettingsPopover({
 
         <div className="max-h-72 overflow-y-auto">
           {noResults && (
-            <p className="px-3 py-3 text-[12px] text-muted-foreground/50">
+            <p className="px-3 py-3 text-xs text-muted-foreground/50">
               {t("mail.search.noMatches")}
             </p>
           )}
@@ -2504,7 +2504,7 @@ function TabSettingsPopover({
           {/* AI rule tags stay separate from the Gmail label tree. */}
           {showAiTags && (
             <div>
-              <p className="px-3 pt-2 pb-1 text-[10px] font-medium text-muted-foreground/50 uppercase tracking-wider">
+              <p className="px-3 pt-2 pb-1 text-0 font-medium text-muted-foreground/50 uppercase tracking-wider">
                 {t("mail.aiFilter.aiTagsTitle")}
               </p>
               {filteredAiTags.map((tag) => (
@@ -2523,7 +2523,7 @@ function TabSettingsPopover({
           {/* System views */}
           {showViews && (
             <div>
-              <p className="px-3 pt-2 pb-1 text-[10px] font-medium text-muted-foreground/50 uppercase tracking-wider">
+              <p className="px-3 pt-2 pb-1 text-0 font-medium text-muted-foreground/50 uppercase tracking-wider">
                 {t("mail.tabSettings.views")}
               </p>
               {filteredViews.map((v) => (
@@ -2542,7 +2542,7 @@ function TabSettingsPopover({
             <div>
               <p
                 className={cn(
-                  "px-3 pt-2 pb-1 text-[10px] font-medium text-muted-foreground/50 uppercase tracking-wider",
+                  "px-3 pt-2 pb-1 text-0 font-medium text-muted-foreground/50 uppercase tracking-wider",
                   showViews && "border-t border-border/20 mt-1",
                 )}
               >
@@ -2565,7 +2565,7 @@ function TabSettingsPopover({
             <div>
               <p
                 className={cn(
-                  "px-3 pt-2 pb-1 text-[10px] font-medium text-muted-foreground/50 uppercase tracking-wider",
+                  "px-3 pt-2 pb-1 text-0 font-medium text-muted-foreground/50 uppercase tracking-wider",
                   showViews && "border-t border-border/20 mt-1",
                 )}
               >
@@ -2588,7 +2588,7 @@ function TabSettingsPopover({
             <div>
               <p
                 className={cn(
-                  "px-3 pt-2 pb-1 text-[10px] font-medium text-muted-foreground/50 uppercase tracking-wider",
+                  "px-3 pt-2 pb-1 text-0 font-medium text-muted-foreground/50 uppercase tracking-wider",
                   (showViews || showCategories) &&
                     "border-t border-border/20 mt-1",
                 )}
@@ -2630,7 +2630,7 @@ function TabSettingsPopover({
                               onRename(label.id, editValue.trim());
                               setEditingId(null);
                             }}
-                            className="flex-1 bg-transparent text-[13px] text-foreground outline-none border-b border-primary/50 px-0 py-0.5"
+                            className="flex-1 bg-transparent text-2 text-foreground outline-none border-b border-primary/50 px-0 py-0.5"
                             placeholder={
                               labelDisplayNames.get(label.id) || leafName
                             }
@@ -2655,7 +2655,7 @@ function TabSettingsPopover({
                               setEditingId(label.id);
                               setEditValue(alias || "");
                             }}
-                            className="shrink-0 me-2 px-1 py-0.5 text-[10px] text-muted-foreground/40 hover:text-foreground opacity-0 group-hover:opacity-100 rounded hover:bg-accent/50"
+                            className="shrink-0 me-2 px-1 py-0.5 text-0 text-muted-foreground/40 hover:text-foreground opacity-0 group-hover:opacity-100 rounded hover:bg-accent/50"
                           >
                             {t("mail.tabSettings.rename")}
                           </button>
@@ -2678,7 +2678,7 @@ function TabSettingsPopover({
           <div className="flex items-center justify-between border-t border-border/30 px-3 py-2">
             <label
               htmlFor="split-inbox-toggle"
-              className="text-[13px] text-foreground"
+              className="text-2 text-foreground"
             >
               {t("mail.tabSettings.splitInbox")}
             </label>
@@ -2803,10 +2803,10 @@ function AccountPopover({
                 email={account.email}
                 photoUrl={account.photoUrl}
                 imageClassName="h-6 w-6 rounded-full object-cover shrink-0"
-                fallbackClassName="h-6 w-6 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-semibold text-primary shrink-0"
+                fallbackClassName="h-6 w-6 rounded-full bg-primary/20 flex items-center justify-center text-0 font-semibold text-primary shrink-0"
               />
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-[13px] text-foreground/80">
+                <span className="truncate text-2 text-foreground/80">
                   {account.displayName || account.email}
                 </span>
                 {account.displayName &&
@@ -2844,7 +2844,7 @@ function AccountPopover({
               });
             }}
             disabled={authUrl.isLoading || authUrl.isFetching}
-            className="flex items-center gap-2 w-full text-[13px] text-muted-foreground hover:text-foreground transition-colors py-1"
+            className="flex items-center gap-2 w-full text-2 text-muted-foreground hover:text-foreground transition-colors py-1"
           >
             <IconPlus className="h-3.5 w-3.5" />
             {authUrl.isFetching

@@ -19,6 +19,11 @@ function without(source: Record<string, unknown>, key: string) {
 }
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    openWorldHint: false,
+  },
   description:
     "Delete a design token from the design's token data. When a design file still uses the token it refuses with errorCode token_in_use, naming the files, unless force is true; forcing leaves those references unresolved. Requires editor access.",
   schema: z.object({

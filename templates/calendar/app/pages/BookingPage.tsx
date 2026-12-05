@@ -54,7 +54,7 @@ import { cn } from "@/lib/utils";
 
 type Step = "duration" | "date" | "time" | "info" | "confirmed";
 
-const BRAND_LINK_CLASS = "font-semibold text-[#00B5FF] hover:text-[#33C4FF]";
+const BRAND_LINK_CLASS = "font-semibold text-[#00B5FF] hover:text-brand-8";
 
 function timezoneAbbreviation(date: Date, timeZone: string): string {
   try {
@@ -89,7 +89,7 @@ function BookingPageShell({
         <LanguagePicker variant="ghost-icon" />
         <ThemeToggle />
       </div>
-      <div className="fixed bottom-[21px] left-4 z-50 max-sm:static max-sm:mx-auto max-sm:pt-8 [&_.an-powered-logo]:!h-3.5 [&_.an-powered-logo]:brightness-0 dark:[&_.an-powered-logo]:invert">
+      <div className="fixed bottom-5.25 left-4 z-50 max-sm:static max-sm:mx-auto max-sm:pt-8 [&_.an-powered-logo]:!h-3.5 [&_.an-powered-logo]:brightness-0 dark:[&_.an-powered-logo]:invert">
         <PoweredByBadge variant="plain" embedded />
       </div>
       <div className="relative z-10 min-h-screen overflow-x-hidden p-4">
@@ -683,7 +683,7 @@ export default function BookingPage() {
                   variant="link"
                   size="sm"
                   // guard:allow-raw-color — matches this page's existing BRAND_LINK_CLASS brand color
-                  className="text-xs font-normal text-[#00B5FF] hover:text-[#33C4FF]"
+                  className="text-xs font-normal text-brand-8 hover:text-[#33C4FF]"
                   onClick={() => setShowTimeZones((prev) => !prev)}
                 >
                   {showTimeZones

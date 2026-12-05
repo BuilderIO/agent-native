@@ -9,6 +9,11 @@ import { getDb, schema } from "../server/db/index.js";
 import { ensureDesignPages } from "../server/lib/design-pages.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   description:
     "Add an empty page (a separate infinite canvas) to a design. Frames are added to a page afterwards. Requires editor access.",
   schema: z.object({

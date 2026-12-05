@@ -1054,7 +1054,7 @@ describe("comment stacks in the margin", () => {
     expect(margin()[0]).toBe("stack:a");
 
     act(() => harness.select("b"));
-    act(() =>
+    void act(() =>
       container
         .querySelector<HTMLElement>("[data-comments-sidebar]")!
         .dispatchEvent(new MouseEvent("click", { bubbles: true })),

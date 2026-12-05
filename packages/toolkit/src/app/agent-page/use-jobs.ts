@@ -581,7 +581,7 @@ export function useManageAutomation(scope?: JobsScope) {
         }
       },
       onSuccess: () => {
-        queryClient.invalidateQueries({
+        void queryClient.invalidateQueries({
           queryKey: ["action", "list-automations"],
         });
       },

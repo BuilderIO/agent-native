@@ -14,8 +14,6 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { Fragment, useCallback, useRef } from "react";
 
-import { cn } from "@/lib/utils";
-
 import type { InteractionState } from "../../../../shared/interaction-states";
 
 export type { InteractionState };

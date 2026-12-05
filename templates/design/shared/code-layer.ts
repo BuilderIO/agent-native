@@ -172,7 +172,6 @@ export type VisualStyleProperty =
   | "background-size"
   | "background-repeat"
   | "background-position"
-  | "background-clip"
   | "-webkit-background-clip"
   | "-webkit-box-orient"
   | "-webkit-line-clamp"
@@ -9795,7 +9794,7 @@ function promoteSelectionBackgroundRectangle(
   const children = childFragments.join("");
   if (promotedRoot.selfClosing) {
     const opening = promoted.slice(promotedRoot.start, promotedRoot.openEnd);
-    promoted = `${opening.replace(/\/\>\s*$/, ">")}${children}</${promotedRoot.tag}>`;
+    promoted = `${opening.replace(/\/>\s*$/, ">")}${children}</${promotedRoot.tag}>`;
   } else {
     promoted = `${promoted.slice(0, promotedRoot.contentStart)}${children}${promoted.slice(promotedRoot.contentEnd)}`;
   }

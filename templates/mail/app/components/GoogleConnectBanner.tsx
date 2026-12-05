@@ -825,7 +825,7 @@ export function GoogleConnectBanner({
           <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-primary/10">
             <IconMail className="h-3 w-3 text-primary/70" />
           </div>
-          <p className="text-[13px] font-medium leading-tight text-foreground/80">
+          <p className="text-2 font-medium leading-tight text-foreground/80">
             {allConfigured
               ? t("mail.googleConnect.readyToConnect")
               : t("mail.googleConnect.connectBanner")}

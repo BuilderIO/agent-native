@@ -25,7 +25,7 @@ export function trackLocalRecordingSaved(
   if (reported.has(recordingId)) return;
   reported.add(recordingId);
   try {
-    void trackEvent("clips_local_recording_saved", {
+    trackEvent("clips_local_recording_saved", {
       app_name: "clips",
       template_name: "clips",
       recording_attempt_id: recordingId,

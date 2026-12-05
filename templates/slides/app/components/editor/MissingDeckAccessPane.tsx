@@ -148,7 +148,7 @@ export function MissingDeckAccessPane({
           </div>
         ) : null}
         {noAccess && accessRequestAvailable && accessRequestSent ? (
-          <div className="mt-3 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300">
+          <div className="mt-3 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-sm text-gray-11 dark:text-emerald-300">
             {t(
               accessRequestNotified
                 ? "deckEditor.accessRequestSentDescription"

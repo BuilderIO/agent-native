@@ -12,6 +12,8 @@ const text = (style: string, body = "Hello", extra = "") =>
 describe("migrateOverflowingFixedTextHeightsInHtml", () => {
   it("converts an overflowing fixed height to auto and keeps the width", () => {
     const out = migrate(text("position:absolute;width:180px;height:18px"));
+    expect(flat(out)).toContain("height:auto");
+    expect(flat(out)).toContain("width:180px");
   });
 
   it("leaves a fixed box that fits its content untouched", () => {

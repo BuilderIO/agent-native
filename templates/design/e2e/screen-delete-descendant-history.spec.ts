@@ -164,7 +164,7 @@ async function selectLayerRowById(page: Page, nodeId: string): Promise<void> {
   await expect(row).toBeVisible();
   await row.click({ force: true });
   await expect(
-    row.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    row.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
 }
 
@@ -175,7 +175,7 @@ async function deleteScreenFromLayers(page: Page, screenId: string) {
   await expect(button).toHaveAttribute("data-layer-node-id", screenId);
   await button.click();
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("Delete");
 }

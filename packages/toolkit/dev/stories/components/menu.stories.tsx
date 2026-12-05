@@ -361,6 +361,11 @@ export const Overflow: Story = {
       await expect(popup?.hasAttribute("data-overflow-end")).toBe(true);
       await expect(popup?.hasAttribute("data-overflow-start")).toBe(false);
     });
+    canvasElement.ownerDocument
+      .querySelector<HTMLElement>(
+        ".menu-popup[data-size='sm'] [role='menuitem']",
+      )
+      ?.focus();
   },
 };
 
