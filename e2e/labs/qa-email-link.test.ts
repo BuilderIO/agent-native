@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import type { Page } from "@playwright/test";
+
 import {
   LABS_QA_ORIGIN,
   labsQaEmailLink,
@@ -10,6 +12,64 @@ import {
   runQaStepWithFailureDiagnostics,
   SIGN_IN_STAGES,
 } from "./qa-email-link.ts";
+import {
+  runStep,
+  signInThroughUi,
+  type QaStepRuntime,
+} from "./qa-live-steps.ts";
+
+await test("fresh sign-in leaves the current document before clearing cookies", async () => {
+  const steps: string[] = [];
+  const runtime: QaStepRuntime = {
+    appBase: "https://labs.agent-native.com/analytics-2",
+    vars: {},
+    actionReadbacks: [],
+    interpolate: <T>(value: T) => value,
+    repeatSignIn: async () => {
+      steps.push("sign in");
+    },
+    callAction: async <T>() => ({}) as T,
+    shot: async () => {},
+  };
+  const page = {
+    goto: async (url: string) => {
+      steps.push(`navigate:${url}`);
+    },
+    context: () => ({
+      clearCookies: async () => {
+        steps.push("clear cookies");
+      },
+    }),
+  } as unknown as Page;
+
+  await runStep(page, { freshSignIn: true }, runtime);
+
+  assert.deepEqual(steps, ["navigate:about:blank", "clear cookies", "sign in"]);
+});
+
+await test("password sign-in navigates directly to the sign-in route", async () => {
+  const expected = "https://labs.agent-native.com/analytics-2/sign-in";
+  let navigatedTo = "";
+  const page = {
+    goto: async (url: string) => {
+      navigatedTo = url;
+      throw new Error("stop before page interaction");
+    },
+  } as unknown as Page;
+
+  await assert.rejects(
+    signInThroughUi({
+      page,
+      appBase: "https://labs.agent-native.com/analytics-2",
+      email: "qa@example.test",
+      password: "password",
+      assertIdentity: async () => {},
+    }),
+    /stop before page interaction/,
+  );
+
+  assert.equal(navigatedTo, expected);
+});
 
 const landing = "/_agent-native/auth/email-link/landing";
 const query = "?kind=magic-link&token=fixture";
