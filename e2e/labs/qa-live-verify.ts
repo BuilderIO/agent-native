@@ -17,6 +17,10 @@ import {
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
+import {
+  QA_SIGN_IN_PATH,
+  QA_SIGN_IN_SELECTORS,
+} from "./qa-sign-in-selectors.ts";
 
 type Step =
   | { goto: string }
@@ -365,20 +369,21 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
   const email = qaSlotEmail(qaSlot);
   let stage = "open the sign-in form";
   try {
-    await page.goto(`${appBase}/sign-in`, {
+    await page.goto(`${appBase}${QA_SIGN_IN_PATH}`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
     if (new URL(page.url()).origin !== origin)
       throw new Error("unexpected sign-in origin");
     await page
-      .locator("#magic-link-form")
+      .locator(QA_SIGN_IN_SELECTORS.form)
       .waitFor({ state: "visible", timeout: 30_000 });
-    await page.locator("#m-email").fill(email);
+    stage = "request the QA email link (sign-in form shows no success)";
+    await page.locator(QA_SIGN_IN_SELECTORS.email).fill(email);
     const requestedAt = Date.now();
-    await page.locator("#magic-link-submit").click();
+    await page.locator(QA_SIGN_IN_SELECTORS.submit).click();
     await page
-      .locator("#magic-link-success")
+      .locator(QA_SIGN_IN_SELECTORS.success)
       .waitFor({ state: "visible", timeout: 30_000 });
     stage = "receive the QA email";
     const message = await waitForVerificationEmail(
@@ -406,7 +411,7 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     stage = "verify the QA browser identity";
     await assertQaIdentity(page, email);
   } catch (error) {
-    if (stage === "open the sign-in form") {
+    if (stage === "open the sign-in form" || stage.startsWith("request")) {
       await recordSignInFormDiagnostics(page, error);
     }
     throw new Error("QA email-link verification could not " + stage);
@@ -868,7 +873,8 @@ async function main() {
   if (emailLinkMode) receipt.buildEvidence = buildEvidence;
   receipt.actionReadbacks = actionReadbacks;
   receipt.screenshots = shots;
-  if (signInFormDiagnostics) receipt.signInFormDiagnostics = signInFormDiagnostics;
+  if (signInFormDiagnostics)
+    receipt.signInFormDiagnostics = signInFormDiagnostics;
   receipt.wallSec = Math.round((Date.now() - started) / 1000);
   receipt.result = failure || cleanFailed ? "FAIL" : "PASS";
   if (failure) receipt.error = failure;
