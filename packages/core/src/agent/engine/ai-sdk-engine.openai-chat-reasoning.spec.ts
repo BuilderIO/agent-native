@@ -164,3 +164,61 @@ describe("AISDKEngine OpenAI Chat Completions wire body", () => {
     expect(body).not.toHaveProperty("max_completion_tokens");
   });
 });
+
+describe("AISDKEngine OpenAI Chat Completions with tools on a gateway", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.unstubAllEnvs();
+  });
+
+  const TOOL = {
+    name: "lookup",
+    description: "Look something up",
+    inputSchema: { type: "object", properties: {} },
+  };
+
+  it.each([
+    { model: "gpt-6-luna", effort: undefined, expected: "none" },
+    { model: "gpt-6-luna", effort: "low", expected: "none" },
+    { model: "gpt-6-2-sol", effort: undefined, expected: undefined },
+    { model: "gpt-6-2-sol", effort: "low", expected: undefined },
+    { model: "gpt-6-1-sol", effort: undefined, expected: undefined },
+    { model: "openai/gpt-6-astra", effort: "high", expected: undefined },
+  ])(
+    "sends reasoning effort $expected for $model with requested effort $effort",
+    async ({ model, effort, expected }) => {
+      const { streamText } = mockAiSdk();
+      mockOpenAIProvider();
+
+      const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+      const engine = createAISDKEngine("openai", {
+        apiKey: "sk-test",
+        baseUrl: CUSTOM_BASE_URL,
+      });
+
+      await drain(
+        engine.stream({
+          ...BASE_STREAM_OPTIONS,
+          model,
+          tools: [TOOL],
+          reasoningEffort: effort as never,
+        }),
+      );
+
+      const openai = streamText.mock.calls[0][0].providerOptions?.openai;
+      expect(openai?.reasoningEffort).toBe(expected);
+      expect(openai?.forceReasoning).toBe(true);
+    },
+  );
+
+  it("does not offer none to the models that reject it", async () => {
+    const { acceptsNoReasoningWithTools } =
+      await import("../../shared/reasoning-effort.js");
+    expect(acceptsNoReasoningWithTools("gpt-6-2-sol")).toBe(false);
+    expect(acceptsNoReasoningWithTools("gpt-6-sol")).toBe(false);
+    expect(acceptsNoReasoningWithTools("gpt-6-astra-pro")).toBe(false);
+    expect(acceptsNoReasoningWithTools("gpt-6-luna")).toBe(true);
+    expect(acceptsNoReasoningWithTools("gpt-6-1-terra")).toBe(true);
+    expect(acceptsNoReasoningWithTools(undefined)).toBe(true);
+  });
+});

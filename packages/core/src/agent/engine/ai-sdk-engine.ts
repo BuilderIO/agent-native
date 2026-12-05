@@ -5,6 +5,7 @@ import {
   recordProviderCredentialAuthFailure,
 } from "../../server/credential-provider.js";
 import {
+  acceptsNoReasoningWithTools,
   allowsSamplingParams,
   ANTHROPIC_THINKING_BINDING_BETA,
   anthropicManualThinkingBudget,
@@ -523,9 +524,11 @@ class AISDKEngine implements AgentEngine {
           isCustomOpenAiBaseUrl(this.baseUrl) && aiSdkTools !== undefined;
         providerOpts.openai = {
           ...((providerOpts.openai as object) ?? {}),
-          reasoningEffort: forcedChatCompletionsWithTools
-            ? "none"
-            : reasoningEffort,
+          ...(forcedChatCompletionsWithTools
+            ? acceptsNoReasoningWithTools(opts.model)
+              ? { reasoningEffort: "none" }
+              : {}
+            : { reasoningEffort }),
         };
       } else if (this.provider === "openrouter") {
         providerOpts.openrouter = {
@@ -577,7 +580,9 @@ class AISDKEngine implements AgentEngine {
       providerOpts.openai = {
         ...((providerOpts.openai as object) ?? {}),
         forceReasoning: true,
-        ...(aiSdkTools !== undefined ? { reasoningEffort: "none" } : {}),
+        ...(aiSdkTools !== undefined && acceptsNoReasoningWithTools(opts.model)
+          ? { reasoningEffort: "none" }
+          : {}),
       };
     }
 
