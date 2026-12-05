@@ -103,7 +103,14 @@ function ColorSlider({
       }}
       onKeyDown={(event) => {
         rest.onKeyDown?.(event);
-        if (event.key === "Escape" && gesture.current === "dragging") {
+        const historyChord =
+          (event.metaKey || event.ctrlKey) &&
+          !event.altKey &&
+          (event.key.toLowerCase() === "z" || event.key.toLowerCase() === "y");
+        if (
+          (event.key === "Escape" || historyChord) &&
+          gesture.current === "dragging"
+        ) {
           event.preventDefault();
           event.stopPropagation();
           gesture.current = "cancelled";
