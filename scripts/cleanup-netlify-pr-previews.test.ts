@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import {
@@ -11,6 +13,38 @@ import {
   previewEnvironmentForSite,
 } from "./cleanup-netlify-pr-previews.ts";
 import { previewEligibleSiteNames } from "./netlify-pr-preview-targets.ts";
+
+const scriptPath = fileURLToPath(
+  new URL("./cleanup-netlify-pr-previews.ts", import.meta.url),
+);
+const fetchFixturePath = fileURLToPath(
+  new URL("./cleanup-netlify-pr-previews.fetch-fixture.ts", import.meta.url),
+);
+
+function runClosedPrSweep(deleteBody: string) {
+  return spawnSync(
+    process.execPath,
+    [
+      "--experimental-strip-types",
+      "--import",
+      fetchFixturePath,
+      scriptPath,
+      "--sweep-closed",
+      "--site",
+      "analytics",
+    ],
+    {
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        GITHUB_REPOSITORY: "example/repo",
+        GITHUB_TOKEN: "test-token",
+        NETLIFY_AUTH_TOKEN: "test-token",
+        NETLIFY_DELETE_BODY: deleteBody,
+      },
+    },
+  );
+}
 
 test("limits PR preview cleanup to the requested eligible app", () => {
   assert.deepEqual(cleanupSiteNames("analytics"), ["analytics"]);
@@ -103,4 +137,26 @@ test("sweeps only PRs that still have a GitHub Actions preview deploy", () => {
     ]),
     [7, 12],
   );
+});
+
+test("defers an uploading deploy delete to the next scheduled sweep", () => {
+  const result = runClosedPrSweep(
+    JSON.stringify({
+      code: 405,
+      message: "Cannot delete a deploy in the uploading state",
+    }),
+  );
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /still uploading/i);
+});
+
+test("keeps unrelated deploy delete failures observable", () => {
+  const result = runClosedPrSweep(
+    JSON.stringify({ code: 405, message: "Delete is not permitted" }),
+  );
+
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /failed with 405/);
+  assert.match(result.stderr, /Delete is not permitted/);
 });
