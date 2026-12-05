@@ -2588,79 +2588,80 @@ export function AuthPage(props: AuthPageProps) {
     <p className="legal-note">{builderLegalNote}</p>
   ) : null;
   const signupForm = (
-    <AuthForm
-      id="signup-form"
-      controlsReady={browserLocationReady}
-      className={view === "signup" ? "active" : undefined}
-      onSubmit={handleSignup}
-      fields={[
-        {
-          id: "s-email",
-          label: t("email"),
-          labelProps: { "data-i18n": "email" },
-          inputProps: {
-            type: "email",
-            autoComplete: "email",
-            placeholder: t("emailPlaceholder"),
-            required: true,
-            value: signupEmail,
-            onChange: (event) => setSignupEmail(event.currentTarget.value),
+    <PreHydrationFieldset ready={browserLocationReady}>
+      <AuthForm
+        id="signup-form"
+        className={view === "signup" ? "active" : undefined}
+        onSubmit={(event) => void handleSignup(event)}
+        fields={[
+          {
+            id: "s-email",
+            label: t("email"),
+            labelProps: { "data-i18n": "email" },
+            inputProps: {
+              type: "email",
+              autoComplete: "email",
+              placeholder: t("emailPlaceholder"),
+              required: true,
+              value: signupEmail,
+              onChange: (event) => setSignupEmail(event.currentTarget.value),
+            },
           },
-        },
-        {
-          id: "s-pass",
-          label: t("password"),
-          labelProps: { "data-i18n": "password" },
-          inputProps: {
-            type: "password",
-            autoComplete: "new-password",
-            placeholder: t("passwordMinPlaceholder"),
-            "data-i18n-placeholder": "passwordMinPlaceholder",
-            required: true,
-            minLength: props.passwordMinLength,
-            maxLength: props.passwordMaxLength,
-            value: signupPassword,
-            onChange: (event) => setSignupPassword(event.currentTarget.value),
-            onInvalid: handlePasswordInvalid,
-            onInput: clearPasswordValidity,
+          {
+            id: "s-pass",
+            label: t("password"),
+            labelProps: { "data-i18n": "password" },
+            inputProps: {
+              type: "password",
+              autoComplete: "new-password",
+              placeholder: t("passwordMinPlaceholder"),
+              "data-i18n-placeholder": "passwordMinPlaceholder",
+              required: true,
+              minLength: props.passwordMinLength,
+              maxLength: props.passwordMaxLength,
+              value: signupPassword,
+              onChange: (event) => setSignupPassword(event.currentTarget.value),
+              onInvalid: handlePasswordInvalid,
+              onInput: clearPasswordValidity,
+            },
           },
-        },
-        {
-          id: "s-pass2",
-          label: t("confirmPassword"),
-          labelProps: { "data-i18n": "confirmPassword" },
-          inputProps: {
-            type: "password",
-            autoComplete: "new-password",
-            placeholder: t("confirmPasswordPlaceholder"),
-            "data-i18n-placeholder": "confirmPasswordPlaceholder",
-            required: true,
-            minLength: props.passwordMinLength,
-            maxLength: props.passwordMaxLength,
-            value: signupPasswordConfirmation,
-            onChange: (event) =>
-              setSignupPasswordConfirmation(event.currentTarget.value),
-            onInvalid: handlePasswordInvalid,
-            onInput: clearPasswordValidity,
+          {
+            id: "s-pass2",
+            label: t("confirmPassword"),
+            labelProps: { "data-i18n": "confirmPassword" },
+            inputProps: {
+              type: "password",
+              autoComplete: "new-password",
+              placeholder: t("confirmPasswordPlaceholder"),
+              "data-i18n-placeholder": "confirmPasswordPlaceholder",
+              required: true,
+              minLength: props.passwordMinLength,
+              maxLength: props.passwordMaxLength,
+              value: signupPasswordConfirmation,
+              onChange: (event) =>
+                setSignupPasswordConfirmation(event.currentTarget.value),
+              onInvalid: handlePasswordInvalid,
+              onInput: clearPasswordValidity,
+            },
           },
-        },
-      ]}
-      submitLabel={t("createAccount")}
-      submitProps={{
-        "data-i18n": "createAccount",
-        disabled: submitting === "signup" || !builderSignup,
-      }}
-      footer={
-        <>
-          {legalNote}
+        ]}
+        submitLabel={t("createAccount")}
+        submitProps={{
+          "data-i18n": "createAccount",
+          disabled: submitting === "signup" || !builderSignup,
+        }}
+        footer={
+          <>
+            {legalNote}
 
-          {localModeNote}
-        </>
-      }
-      messageId="s-msg"
-      messageClassName={`msg ${messages.signup ? `${messages.signup.kind} show` : ""}`}
-      message={messages.signup?.text}
-    />
+            {localModeNote}
+          </>
+        }
+        messageId="s-msg"
+        messageClassName={`msg ${messages.signup ? `${messages.signup.kind} show` : ""}`}
+        message={messages.signup?.text}
+      />
+    </PreHydrationFieldset>
   );
   const authCard = (
     <div className={cardClassName}>

@@ -361,11 +361,19 @@ describe("AuthPage", () => {
     for (const authMode of ["magic-link", "password"] as const) {
       const props = propsFromHtml(getOnboardingHtml({ authMode }));
       const html = renderToString(<AuthPage {...props} />);
-      const forms = [...html.matchAll(/<form\b[^>]*>(?:<fieldset\b[^>]*>)?/g)];
+      const disabledFieldset = '<fieldset[^>]*\\sdisabled=""[^>]*>';
+      const forms = [
+        ...html.matchAll(
+          new RegExp(
+            `(${disabledFieldset})?<form\\b[^>]*>(${disabledFieldset})?`,
+            "g",
+          ),
+        ),
+      ];
 
       expect(forms.length).toBeGreaterThan(0);
-      for (const [opening] of forms) {
-        expect(opening).toMatch(/<fieldset\b[^>]*\sdisabled=""/);
+      for (const [, before, inside] of forms) {
+        expect(before || inside).toBeTruthy();
       }
     }
 

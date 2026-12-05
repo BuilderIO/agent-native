@@ -20,7 +20,6 @@ export interface AuthFormProps {
   messageId?: string;
   message?: React.ReactNode;
   messageClassName?: string;
-  controlsReady?: boolean;
 }
 
 export function PreHydrationFieldset({
@@ -51,7 +50,6 @@ export function AuthForm({
   messageId,
   message,
   messageClassName = "msg",
-  controlsReady,
 }: AuthFormProps) {
   const {
     children: _children,
@@ -88,13 +86,7 @@ export function AuthForm({
       className={className ? `form ${className}` : "form"}
       onSubmit={onSubmit}
     >
-      {controlsReady === undefined ? (
-        formBody
-      ) : (
-        <PreHydrationFieldset ready={controlsReady}>
-          {formBody}
-        </PreHydrationFieldset>
-      )}
+      {formBody}
     </form>
   );
 }
