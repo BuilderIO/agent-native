@@ -936,7 +936,6 @@ export default {
       urlPlaceholder: "/plans أو http://localhost:5173/plans",
       update: "تحديث",
       chooseLocalApp: "اختر تطبيقًا محليًا",
-      remove: "إزالة الصفحة",
     },
     strokeSettings: {
       sides: "جوانب الحد",
@@ -2230,8 +2229,6 @@ export default {
     resizeScreens: "تغيير حجم قسم الصفحات",
     thumbnail: "الصورة المصغرة",
     addScreen: "إضافة صفحة",
-    blankPage: "صفحة فارغة",
-    pageFromApp: "من تطبيقك…",
     deletePageTitle: "حذف الصفحة",
     deletePageDescription:
       "سيتم حذف {{name}} والإطارات الـ {{count}} الموجودة عليها.",

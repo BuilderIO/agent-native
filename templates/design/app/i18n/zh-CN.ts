@@ -926,7 +926,6 @@ export default {
       urlPlaceholder: "/plans 或 http://localhost:5173/plans",
       update: "更新",
       chooseLocalApp: "选择本地应用",
-      remove: "移除页面",
     },
     strokeSettings: {
       sides: "描边边",
@@ -2158,8 +2157,6 @@ export default {
     resizeScreens: "调整页面区域大小",
     thumbnail: "缩略图",
     addScreen: "添加页面",
-    blankPage: "空白页面",
-    pageFromApp: "从你的应用…",
     deletePageTitle: "删除页面",
     deletePageDescription: "{{name}} 及其上的 {{count}} 个画框将被删除。",
     filterLayers: "筛选图层",

@@ -866,7 +866,6 @@ export default {
       urlPlaceholder: "/plans or http://localhost:5173/plans",
       update: "Update",
       chooseLocalApp: "Choose local app",
-      remove: "Remove page",
     },
     strokeSettings: {
       sides: "Stroke sides",
@@ -2167,8 +2166,6 @@ export default {
     resizeScreens: "Resize pages section",
     thumbnail: "Thumbnail",
     addScreen: "Add page",
-    blankPage: "Blank page",
-    pageFromApp: "From your app…",
     deletePageTitle: "Delete page",
     deletePageDescription:
       "{{name}} and the {{count}} frames on it will be deleted.",

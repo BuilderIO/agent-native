@@ -935,7 +935,6 @@ export default {
       urlPlaceholder: "/plans या http://localhost:5173/plans",
       update: "अपडेट करें",
       chooseLocalApp: "लोकल ऐप चुनें",
-      remove: "पेज हटाएं",
     },
     strokeSettings: {
       sides: "स्ट्रोक की ओर",
@@ -2212,8 +2211,6 @@ export default {
     resizeScreens: "पेज सेक्शन का आकार बदलें",
     thumbnail: "थंबनेल",
     addScreen: "पेज जोड़ें",
-    blankPage: "खाली पेज",
-    pageFromApp: "आपके ऐप से…",
     deletePageTitle: "पेज हटाएँ",
     deletePageDescription: "{{name}} और उस पर मौजूद {{count}} फ़्रेम हटा दिए जाएँगे।",
     filterLayers: "लेयर फ़िल्टर करें",

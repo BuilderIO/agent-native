@@ -423,7 +423,10 @@ test("Delete removes the last selected Screen", async ({ app, page }) => {
   );
   await expect(screenTitle).toBeVisible();
   await screenTitle.click();
-  await expect(page.getByRole("button", { name: "Remove page" })).toBeVisible();
+  // oracle-change: the inspector no longer carries a remove-frame button; Delete on the canvas is the only path
+  await expect(page.getByRole("button", { name: "Remove page" })).toHaveCount(
+    0,
+  );
 
   await page.keyboard.press("Delete");
   await expect

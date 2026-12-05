@@ -376,8 +376,6 @@ interface EditPanelProps {
     onSettled?: () => void,
   ) => void;
   onScreenUrlChange?: (screenId: string, url: string) => void;
-  onAddLocalhostScreen?: () => void;
-  onRemoveScreen?: () => void;
   screenSourcePending?: boolean;
   pageStyles?: Record<string, string>;
   selectedScreenElement?: ElementInfo | null;
@@ -981,8 +979,6 @@ function ScreenGeometryProperties({
   localhostConnections = [],
   onScreenSourceChange,
   onScreenUrlChange,
-  onAddLocalhostScreen,
-  onRemoveScreen,
   screenSourcePending = false,
 }: {
   screen: ScreenGeometrySelection;
@@ -1011,8 +1007,6 @@ function ScreenGeometryProperties({
     onSettled?: () => void,
   ) => void;
   onScreenUrlChange?: (screenId: string, url: string) => void;
-  onAddLocalhostScreen?: () => void;
-  onRemoveScreen?: () => void;
   screenSourcePending?: boolean;
 }) {
   const t = useT();
@@ -1090,39 +1084,9 @@ function ScreenGeometryProperties({
 
   return (
     <>
-      <PanelSection
-        title={t("editPanel.sections.page")}
-        actions={
-          onAddLocalhostScreen || onRemoveScreen ? (
-            <>
-              {onAddLocalhostScreen ? (
-                <SectionIconButton
-                  label={t("layersPanel.addScreen")}
-                  disabled={!sourceEditable || screenSourcePending}
-                  onClick={onAddLocalhostScreen}
-                >
-                  <IconPlus />
-                </SectionIconButton>
-              ) : null}
-              {onRemoveScreen ? (
-                <SectionIconButton
-                  label={t("editPanel.screenSource.remove")}
-                  className="hover:text-fg-danger"
-                  disabled={!sourceEditable || screenSourcePending}
-                  onClick={onRemoveScreen}
-                >
-                  <IconTrash />
-                </SectionIconButton>
-              ) : null}
-            </>
-          ) : undefined
-        }
-      >
-        {showSource ? (
+      {showSource ? (
+        <PanelSection title={t("editPanel.screenSource.title")}>
           <div className="flex min-w-0 flex-col gap-2">
-            <SubsectionLabel>
-              {t("editPanel.screenSource.title")}
-            </SubsectionLabel>
             <Tabs
               value={sourceMode}
               onValueChange={(value) => {
@@ -1244,8 +1208,8 @@ function ScreenGeometryProperties({
               </div>
             ) : null}
           </div>
-        ) : null}
-      </PanelSection>
+        </PanelSection>
+      ) : null}
       <PanelSection title={t("editPanel.sections.positionLayout")}>
         <div className="flex min-w-0 flex-col gap-1">
           <InspectorGrid className="items-center">
@@ -1981,8 +1945,6 @@ export const EditPanel = memo(function EditPanel({
   localhostConnections,
   onScreenSourceChange,
   onScreenUrlChange,
-  onAddLocalhostScreen,
-  onRemoveScreen,
   screenSourcePending,
   pageStyles = {},
   selectedScreenElement,
@@ -2732,12 +2694,6 @@ export const EditPanel = memo(function EditPanel({
                           : {})}
                         {...(!readOnly && onScreenUrlChange !== undefined
                           ? { onScreenUrlChange }
-                          : {})}
-                        {...(!readOnly && onAddLocalhostScreen !== undefined
-                          ? { onAddLocalhostScreen }
-                          : {})}
-                        {...(!readOnly && onRemoveScreen !== undefined
-                          ? { onRemoveScreen }
                           : {})}
                         {...(screenSourcePending !== undefined
                           ? { screenSourcePending }

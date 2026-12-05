@@ -935,7 +935,6 @@ export default {
       urlPlaceholder: "/plans 또는 http://localhost:5173/plans",
       update: "업데이트",
       chooseLocalApp: "로컬 앱 선택",
-      remove: "페이지 제거",
     },
     strokeSettings: {
       sides: "선 면",
@@ -2229,8 +2228,6 @@ export default {
     resizeScreens: "페이지 섹션 크기 조정",
     thumbnail: "썸네일",
     addScreen: "페이지 추가",
-    blankPage: "빈 페이지",
-    pageFromApp: "내 앱에서…",
     deletePageTitle: "페이지 삭제",
     deletePageDescription:
       "{{name}} 페이지와 그 안의 프레임 {{count}}개가 삭제됩니다.",

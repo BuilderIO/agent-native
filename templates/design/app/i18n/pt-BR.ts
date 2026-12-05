@@ -945,7 +945,6 @@ export default {
       urlPlaceholder: "/plans ou http://localhost:5173/plans",
       update: "Atualizar",
       chooseLocalApp: "Escolher app local",
-      remove: "Remover página",
     },
     strokeSettings: {
       sides: "Lados do traço",
@@ -2269,8 +2268,6 @@ export default {
     resizeScreens: "Redimensionar a seção de páginas",
     thumbnail: "Miniatura",
     addScreen: "Adicionar página",
-    blankPage: "Página em branco",
-    pageFromApp: "Do seu app…",
     deletePageTitle: "Excluir página",
     deletePageDescription:
       "{{name}} e os {{count}} quadros nela serão excluídos.",

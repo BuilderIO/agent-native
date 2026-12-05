@@ -943,7 +943,6 @@ export default {
       urlPlaceholder: "/plans または http://localhost:5173/plans",
       update: "更新",
       chooseLocalApp: "ローカルアプリを選択",
-      remove: "ページを削除",
     },
     strokeSettings: {
       sides: "線の辺",
@@ -2260,8 +2259,6 @@ export default {
     resizeScreens: "ページセクションのサイズを変更",
     thumbnail: "サムネイル",
     addScreen: "ページを追加",
-    blankPage: "空白のページ",
-    pageFromApp: "アプリから…",
     deletePageTitle: "ページを削除",
     deletePageDescription:
       "{{name}} とそこにある {{count}} 個のフレームが削除されます。",

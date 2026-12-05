@@ -373,7 +373,6 @@ export function useDesignEditorView({
   const {
     selectedScreenGeometry,
     selectedScreenSource,
-    handleRemoveSelectedScreen,
     handleScreenSourceChange,
     handleScreenUrlChange,
     handleSelectedScreenStyleChange,
@@ -398,7 +397,6 @@ export function useDesignEditorView({
     pendingInspectorInteractionStateStyles,
     activeLayerHidden,
     activeScreenIsLocalSource,
-    handleOpenAddLocalhostScreen,
     activeLocalhostRelPath,
     activeLocalhostWritablePath,
     activeLocalhostWriteExtension,
@@ -1024,10 +1022,6 @@ export function useDesignEditorView({
     onScreenUrlChange: canEditPublicLiveScreenUrl
       ? handleScreenUrlChange
       : undefined,
-    onAddLocalhostScreen: canEditDesign
-      ? handleOpenAddLocalhostScreen
-      : undefined,
-    onRemoveScreen: canEditDesign ? handleRemoveSelectedScreen : undefined,
     screenSourcePending: updateScreenSourceMutation.isPending,
     pageStyles,
     selectedScreenElement,

@@ -31,7 +31,6 @@ export function renderNodeRewriteAndLocalhostDialogs({
   const {
     addLocalhostScreenOpen,
     setAddLocalhostScreenOpen,
-    addLocalhostScreenPageId,
     addLocalhostScreenFallbackPaths,
   } = editorLayerActions;
 
@@ -60,12 +59,10 @@ export function renderNodeRewriteAndLocalhostDialogs({
           open={addLocalhostScreenOpen}
           onOpenChange={setAddLocalhostScreenOpen}
           designId={id}
-          pageId={addLocalhostScreenPageId ?? currentPageId}
+          pageId={currentPageId}
           connectionId={addLocalhostScreenConnectionId}
           fallbackPaths={addLocalhostScreenFallbackPaths}
-          position={
-            addLocalhostScreenPageId ? undefined : addLocalhostScreenPosition
-          }
+          position={addLocalhostScreenPosition}
         />
       ) : null}
     </>
