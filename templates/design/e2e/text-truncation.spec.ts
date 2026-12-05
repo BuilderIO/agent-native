@@ -90,7 +90,8 @@ test("single-line ellipsis reveals the entire text while editing", async ({
 
 async function openTruncationBasics(page: Page) {
   await page.getByRole("button", { name: "Typography details" }).click();
-  await page.getByRole("tab", { name: "Basics" }).click();
+  // oracle-change: the Basics/Details switch is now a segmented toggle button, not a tab.
+  await page.getByRole("button", { name: "Basics" }).click();
   await expect(
     page.getByRole("switch", { name: "Truncate text" }),
   ).toBeVisible();
@@ -104,8 +105,14 @@ async function closeTypographyDetails(page: Page) {
 }
 
 async function selectLayer(page: Page, layerName: string) {
-  await page.getByRole("button", { name: layerName, exact: true }).click();
-  const row = page.getByRole("treeitem").filter({ hasText: layerName }).last();
+  // oracle-change: a layer's row button is named after the layer's role, so it is found by its title span in the Layers tree
+  const button = page
+    .getByRole("tree", { name: "Layers" })
+    .locator("[data-layer-row-button][data-layer-node-id]")
+    .filter({ has: page.locator(`span[title="${layerName}"]`) })
+    .first();
+  await button.click({ force: true });
+  const row = button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 
@@ -532,7 +539,8 @@ test(
     expect(nodeId).toBeTruthy();
     await page.getByRole("button", { name: "Typography details" }).click();
     const details = page.getByRole("dialog");
-    await details.getByRole("tab", { name: "Basics" }).click();
+    // oracle-change: the Basics/Details switch is now a segmented toggle button, not a tab.
+    await details.getByRole("button", { name: "Basics" }).click();
     const truncate = details.getByRole("switch", {
       name: "Truncate text",
     });

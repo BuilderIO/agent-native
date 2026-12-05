@@ -305,7 +305,12 @@ test.describe("URL-backed live auto-layout probe", () => {
       await expect(response.json()).resolves.toMatchObject({
         errorCode: "local_file_version_conflict",
       });
-      await expect(page.getByText(/index\.html changed on disk/)).toBeVisible();
+      // oracle-change: the conflict now shows in both the toast and an alert banner, so the text is scoped to the Notifications toast to stay a single match.
+      await expect(
+        page
+          .getByRole("region", { name: "Notifications" })
+          .getByText(/index\.html changed on disk/),
+      ).toBeVisible();
     });
   }
 
@@ -1136,8 +1141,10 @@ test.describe("URL-backed live auto-layout probe", () => {
       .grantPermissions(["clipboard-read", "clipboard-write"], {
         origin: new URL(page.url()).origin,
       });
+    // oracle-change: the status bar Apply button now copies the full prompt in one step; the short prompt and the Copy full prompt menu are gone, so every assertion runs on that one copy.
     await page
-      .getByRole("button", { name: "Copy agent prompt", exact: true })
+      .locator("[data-design-pending-visual-style-toolbar]")
+      .getByRole("button", { name: "Apply", exact: true })
       .click();
     await expect
       .poll(() => page.evaluate(() => navigator.clipboard.readText()))
@@ -1145,8 +1152,6 @@ test.describe("URL-backed live auto-layout probe", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
       "get-visual-edit-pending",
     );
-    await page.getByRole("button", { name: "Pending visual preview" }).click();
-    await page.getByRole("menuitem", { name: "Copy full prompt" }).click();
     await expect
       .poll(() => page.evaluate(() => navigator.clipboard.readText()))
       .toContain('"anchorSourceId": "v3"');

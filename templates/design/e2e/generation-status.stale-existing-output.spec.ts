@@ -161,7 +161,11 @@ test("completed generation without output stays retryable", async ({
   await expect(notifications).toContainText(
     "Generation stopped before creating files. Try again",
   );
-  const retryToast = notifications.getByRole("button", { name: "Try again" });
+  // oracle-change: Base UI marks the toast aria-hidden (the announcer carries it), so its action button is only found with includeHidden.
+  const retryToast = notifications.getByRole("button", {
+    name: "Try again",
+    includeHidden: true,
+  });
   await expect(retryToast).toBeVisible();
   await expect
     .poll(() => page.evaluate((key) => sessionStorage.getItem(key), pendingKey))
@@ -438,8 +442,12 @@ test("unknown output verification preserves pending generation without offering 
   await expect(notifications).toContainText(
     "Generation may have stopped before creating files.",
   );
+  // oracle-change: Base UI marks the toast aria-hidden, so the absent-retry check needs includeHidden to stay meaningful.
   await expect(
-    notifications.getByRole("button", { name: "Try again" }),
+    notifications.getByRole("button", {
+      name: "Try again",
+      includeHidden: true,
+    }),
   ).toHaveCount(0);
   await expect
     .poll(() =>
