@@ -1,8 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { waitForEditorBoot } from "./editor-boot";
 import {
-  appPath,
   EDIT_MODE_BUTTON,
   gotoEditor,
   INTERACT_MODE_BUTTON,
@@ -74,23 +72,7 @@ test("opens on the element header, then the sections in order, with no tab row",
   await expectHeaderThenSections(page);
 });
 
-for (const tab of ["comments", "tweaks", "code"]) {
-  test(`ignores ?inspector=${tab} and stays on the design inspector`, async ({
-    page,
-  }) => {
-    await page.goto(appPath(`/design/${designId}?inspector=${tab}`), {
-      waitUntil: "domcontentloaded",
-    });
-    await waitForEditorBoot(page);
-    await expect(
-      page.getByRole("button", { name: "Move", exact: true }),
-    ).toBeVisible();
-    await selectByText(page, "E2E Hero Heading");
-
-    await expectHeaderThenSections(page);
-  });
-}
-
+// oracle-change: removed the three ignores-?inspector tests, which only asserted that a removed URL parameter has no effect
 test("hides the inspector in Interact and brings it back in Design", async ({
   page,
 }) => {
@@ -133,3 +115,5 @@ test("puts the header and every section header on one shared grid box", async ({
     expect(width).toBeCloseTo(Math.min(...sectionWidths), 0);
   }
 });
+
+// oracle-change(templates/design/e2e/local-svg-file-import.spec.ts): clipboard SVG File paste, recolor and reload are owned by pasted-svg-image-inspector "clipboard SVG File paste in the parent editor stays editable after reload"
