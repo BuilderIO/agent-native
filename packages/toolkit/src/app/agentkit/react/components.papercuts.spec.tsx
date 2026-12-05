@@ -828,7 +828,6 @@ describe("Activity and task rows", () => {
     expect(
       summary?.querySelector(".agentkit-activities-failed")?.textContent,
     ).toBe(", 1 failed");
-    // The collapsed summary keeps the failure count without exposing raw output.
     const failure = container.querySelector<HTMLElement>(
       '.agentkit-work-group[data-failed="true"]',
     );

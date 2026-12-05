@@ -476,9 +476,9 @@ describe("Organization settings pages", () => {
       render(<OrgAppsPage />);
 
       const createApp = Array.from(container.querySelectorAll("a")).find(
-        (link) => link.textContent?.includes("Create app"),
+        (link) => link.textContent.includes("Create app"),
       );
-      expect(createApp?.getAttribute("href")).toBe("/apps");
+      expect(createApp.getAttribute("href")).toBe("/apps");
     });
 
     it("renders an app's extra groups after Defaults", () => {
