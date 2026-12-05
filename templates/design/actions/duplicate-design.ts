@@ -133,7 +133,6 @@ export default defineAction({
               : undefined;
             const isPageBoard =
               file.pageId !== null &&
-              file.pageId !== undefined &&
               file.filename === boardFilenameForPage(file.pageId);
             return {
               id: idMap.get(file.id) ?? nanoid(),

@@ -115,6 +115,10 @@ import { renderRightRail } from "./view/right-rail";
 import { renderRightSidebarActions } from "./view/right-sidebar-actions";
 import { ShareControl } from "./view/share-control";
 import { renderSignedOutPersistenceActions } from "./view/signed-out-persistence-actions";
+import {
+  shouldShowVisualEditApplyHint,
+  VisualEditApplyHint,
+} from "./view/visual-edit-apply-hint";
 import { renderZoomMenu } from "./view/zoom-menu";
 import { VisualEditWebMcp } from "./VisualEditWebMcp";
 
@@ -1330,6 +1334,22 @@ export function useDesignEditorView({
             />
             {toolHintTool ? (
               <DesignToolHint tool={toolHintTool} onDone={toolHintDone} />
+            ) : null}
+            {shouldShowVisualEditApplyHint({
+              editorCore,
+              editorFilesAndSaving,
+              editorExportAndHandoff,
+            }) ? (
+              <VisualEditApplyHint
+                editorCore={editorCore}
+                editorHistory={editorHistory}
+                editorFilesAndSaving={editorFilesAndSaving}
+                editorModes={editorModes}
+                editorExportAndHandoff={editorExportAndHandoff}
+                canApplyPendingVisualEditsWithAgent={
+                  canApplyPendingVisualEditsWithAgent
+                }
+              />
             ) : null}
           </DesignToolHintDock>
         ) : null}

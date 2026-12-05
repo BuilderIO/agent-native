@@ -36,7 +36,6 @@ import {
   withDesignSourceMutationTransaction,
   writeInlineSourceFile,
 } from "../server/source-workspace.js";
-import { isBoardFile } from "../shared/board-file.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import createDesign from "./create-design.js";
 import deleteDesign from "./delete-design.js";
@@ -603,7 +602,7 @@ export default defineAction({
           ),
         )
         .limit(1);
-      if (!file || !isBoardFile(file.filename)) {
+      if (!file) {
         // guard:allow-bare-error — invariant: board migration must return a persisted board file.
         throw new Error("The Design board file was not created.");
       }

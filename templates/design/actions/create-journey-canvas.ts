@@ -33,7 +33,6 @@ import {
   readLiveSourceFile,
   type SourceWorkspaceFile,
 } from "../server/source-workspace.js";
-import { isBoardFile } from "../shared/board-file.js";
 import { nextFreeCanvasRowY } from "../shared/canvas-frames.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import {
@@ -486,7 +485,7 @@ export default defineAction({
           ),
         )
         .limit(1);
-      if (!boardFile || !isBoardFile(boardFile.filename)) {
+      if (!boardFile) {
         // guard:allow-bare-error — invariant: board migration must return a persisted board file.
         throw new Error("The Design board file was not created.");
       }
