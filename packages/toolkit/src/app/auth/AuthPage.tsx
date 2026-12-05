@@ -727,8 +727,8 @@ export function AuthPage(props: AuthPageProps) {
   }, [builderSignupEnabled, trackingApp]);
   const [localePreference, setLocalePreference] = React.useState("system");
   const [locale, setLocale] = React.useState(defaultLocale);
-  const [browserLocationReady, setBrowserLocationReady] = React.useState(false);
-  React.useEffect(() => setBrowserLocationReady(true), []);
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
   const [localeMenuOpen, setLocaleMenuOpen] = React.useState(false);
   const [view, setView] = React.useState<AuthView>(props.initialView);
   const loginTabSelected = view === "login" || view === "forgot";
@@ -835,7 +835,7 @@ export function AuthPage(props: AuthPageProps) {
     [apiPath],
   );
   const journey = React.useCallback((): SignInJourney => {
-    if (typeof window === "undefined" || !browserLocationReady) {
+    if (typeof window === "undefined" || !mounted) {
       return signInJourney({
         at: initialResumeHref ?? `${runtimeAppBasePath}/`,
         basePath: runtimeAppBasePath,
@@ -852,7 +852,7 @@ export function AuthPage(props: AuthPageProps) {
       basePath: runtimeAppBasePath,
       homePath,
     });
-  }, [browserLocationReady, homePath, initialResumeHref, runtimeAppBasePath]);
+  }, [mounted, homePath, initialResumeHref, runtimeAppBasePath]);
   const resumeHref = React.useCallback(() => journey().resumeHref, [journey]);
   const identityLoginHref = React.useMemo(
     () =>
@@ -2588,7 +2588,7 @@ export function AuthPage(props: AuthPageProps) {
     <p className="legal-note">{builderLegalNote}</p>
   ) : null;
   const signupForm = (
-    <PreHydrationFieldset ready={browserLocationReady}>
+    <PreHydrationFieldset ready={mounted}>
       <AuthForm
         id="signup-form"
         {...(view === "signup" ? { className: "active" } : {})}
@@ -2796,7 +2796,7 @@ export function AuthPage(props: AuthPageProps) {
               className={`btn-google ${view === "magicLink" && isValidEmail(magicLinkEmail) ? "magic-link-secondary" : ""}`}
               id="google-btn"
               type="button"
-              disabled={googleBusy || !builderSignup || !browserLocationReady}
+              disabled={googleBusy || !builderSignup || !mounted}
               aria-busy={googleBusy}
               onClick={() => void startGoogle()}
             >
@@ -2817,7 +2817,7 @@ export function AuthPage(props: AuthPageProps) {
             className="sso-signin"
             onSubmit={handleOrganizationSso}
           >
-            <PreHydrationFieldset ready={browserLocationReady}>
+            <PreHydrationFieldset ready={mounted}>
               <label htmlFor="sso-email" data-i18n="email">
                 {t("email")}
               </label>
@@ -2853,7 +2853,7 @@ export function AuthPage(props: AuthPageProps) {
             className={`form ${view === "magicLink" ? "active" : ""}`}
             onSubmit={handleMagicLink}
           >
-            <PreHydrationFieldset ready={browserLocationReady}>
+            <PreHydrationFieldset ready={mounted}>
               <label htmlFor="m-email" data-i18n="email">
                 {t("email")}
               </label>
@@ -2966,7 +2966,7 @@ export function AuthPage(props: AuthPageProps) {
               className={`tab ${view === "signup" ? "active" : ""}`}
               type="button"
               id="auth-signup-tab"
-              disabled={!browserLocationReady}
+              disabled={!mounted}
               role="tab"
               aria-selected={view === "signup"}
               aria-controls="auth-signup-panel"
@@ -2984,7 +2984,7 @@ export function AuthPage(props: AuthPageProps) {
               className={`tab ${view === "login" || view === "forgot" ? "active" : ""}`}
               type="button"
               id="auth-login-tab"
-              disabled={!browserLocationReady}
+              disabled={!mounted}
               role="tab"
               aria-selected={loginTabSelected}
               aria-controls={view === "forgot" ? "forgot-form" : "login-form"}
@@ -3094,7 +3094,7 @@ export function AuthPage(props: AuthPageProps) {
           className={`form ${view === "twoFactor" ? "active" : ""}`}
           onSubmit={handleTwoFactor}
         >
-          <PreHydrationFieldset ready={browserLocationReady}>
+          <PreHydrationFieldset ready={mounted}>
             <label htmlFor="two-factor-code" data-i18n="twoFactorCodeLabel">
               {t("twoFactorCodeLabel")}
             </label>
@@ -3144,7 +3144,7 @@ export function AuthPage(props: AuthPageProps) {
           className={`form ${view === "login" ? "active" : ""}`}
           onSubmit={handleLogin}
         >
-          <PreHydrationFieldset ready={browserLocationReady}>
+          <PreHydrationFieldset ready={mounted}>
             <label htmlFor="l-email" data-i18n="email">
               {t("email")}
             </label>
@@ -3232,7 +3232,7 @@ export function AuthPage(props: AuthPageProps) {
           className={`form ${view === "forgot" ? "active" : ""}`}
           onSubmit={handleForgot}
         >
-          <PreHydrationFieldset ready={browserLocationReady}>
+          <PreHydrationFieldset ready={mounted}>
             <label htmlFor="f-email" data-i18n="email">
               {t("email")}
             </label>
