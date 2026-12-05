@@ -1856,6 +1856,7 @@ export default {
       mobile: "Móvil",
     },
     zoom: "Zoom",
+    zoomPercentage: "Porcentaje de zoom",
     zoomOut: "Alejar",
     zoomIn: "Acercar",
     more: "Más",

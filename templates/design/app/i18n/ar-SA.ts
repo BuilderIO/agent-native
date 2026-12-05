@@ -1817,6 +1817,7 @@ export default {
       mobile: "متحرك",
     },
     zoom: "تكبير",
+    zoomPercentage: "نسبة التكبير",
     zoomOut: "تصغير",
     zoomIn: "تكبير",
     more: "أكثر",

@@ -153,7 +153,7 @@ export default defineAction({
     aspectRatio: z.enum(IMAGE_ASPECT_RATIOS).default("1:1"),
   }),
   outputSchema: z.object({ results: z.array(resultSchema) }),
-  mcpTool: false, // spends Builder image gateway credits from the editor's Create image bar
+  mcpTool: false,
   run: async ({ prompt, models, aspectRatio }) => {
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) fail("Sign in to generate images", { statusCode: 401 });

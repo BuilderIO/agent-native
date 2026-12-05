@@ -1822,6 +1822,7 @@ export default {
       mobile: "이동하는",
     },
     zoom: "줌",
+    zoomPercentage: "줌 비율",
     zoomOut: "축소",
     zoomIn: "확대",
     more: "더",

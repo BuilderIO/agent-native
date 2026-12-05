@@ -188,7 +188,7 @@ export function renderZoomMenu({
                 setOpenZoomControl(null);
               }
             }}
-            aria-label={"Zoom percentage" /* i18n-ignore zoom field */}
+            aria-label={t("designEditor.zoomPercentage")}
           >
             <InputSlot side="right" aria-hidden="true">
               %

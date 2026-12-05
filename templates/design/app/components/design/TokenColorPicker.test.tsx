@@ -49,7 +49,7 @@ async function openAndCommitHex(
   onCommit: (value: string) => Promise<void>,
   nextHex: string,
 ) {
-  act(() =>
+  await act(() =>
     root.render(
       <TooltipProvider>
         <TokenColorPicker name="Accent" value="#ff0000" onCommit={onCommit} />
@@ -59,11 +59,11 @@ async function openAndCommitHex(
   const trigger = container.querySelector<HTMLButtonElement>(
     'button[aria-label="Edit color for Accent"]',
   )!;
-  act(() => trigger.click());
+  await act(() => trigger.click());
   const input = document.querySelector<HTMLInputElement>(
     'input[aria-label="Hex"]',
   )!;
-  act(() => {
+  await act(() => {
     input.focus();
     setInputValue(input, nextHex);
   });

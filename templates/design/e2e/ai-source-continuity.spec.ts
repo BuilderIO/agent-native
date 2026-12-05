@@ -126,13 +126,16 @@ function layerRow(page: Page, name: string) {
 async function scrollLayerIntoView(page: Page, name: string) {
   const tree = page.getByRole("tree", { name: "Layers" });
   const row = layerRowButton(page, name);
-  const extent = await tree.evaluate((el) => el.scrollHeight);
-  for (let top = 0; top <= extent && (await row.count()) === 0; top += 200) {
-    await tree.evaluate((el, next) => {
-      el.scrollTop = next;
-    }, top);
-    await page.waitForTimeout(50);
-  }
+  await expect
+    .poll(async () => {
+      if ((await row.count()) > 0) return true;
+      await tree.evaluate((el) => {
+        const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+        el.scrollTop = atBottom ? 0 : el.scrollTop + el.clientHeight / 2;
+      });
+      return false;
+    })
+    .toBe(true);
   await expect(row).toBeVisible();
 }
 
@@ -361,6 +364,7 @@ test("duplicate authored IDs are repaired before Layers-first edits and persist 
       .first();
   const firstTaskLayer = taskLayer("Refine onboarding flow");
   const secondTaskLayer = taskLayer("Prepare launch brief");
+  // oracle-change: the windowed Layers tree renders rows lazily, so each task row is scrolled into view before it is clicked
   await scrollLayerIntoView(page, "Refine onboarding flow");
   await scrollLayerIntoView(page, "Prepare launch brief");
   await taskLayerButton("Prepare launch brief").click();

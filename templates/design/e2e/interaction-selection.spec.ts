@@ -1254,12 +1254,13 @@ test.describe("overview screen selection vs stale layer selection (Cmd+A)", () =
     const shell = (name: string) =>
       page.locator(`[data-screen-shell][data-frame-id="${fileId(name)}"]`);
     const shellTwo = (await shell("page-two.html").boundingBox())!;
-    const cardOneBox = (await shell("index.html")
+    const cardOneBox = await shell("index.html")
       .locator("[data-screen-card]")
-      .boundingBox())!;
-    const cardTwoBox = (await shell("page-two.html")
+      .boundingBox();
+    const cardTwoBox = await shell("page-two.html")
       .locator("[data-screen-card]")
-      .boundingBox())!;
+      .boundingBox();
+    if (!cardOneBox || !cardTwoBox) throw new Error("screen card has no box");
     const cardOneBottom = cardOneBox.y + cardOneBox.height;
     const margin = (cardTwoBox.y - cardOneBottom) / 2;
     expect(

@@ -23,7 +23,7 @@ export default defineAction({
   }),
   outputSchema: z.object({ recorded: z.boolean() }),
   http: { method: "POST" },
-  mcpTool: false, // editor-open bookkeeping for the Previously viewed list, not an agent task
+  mcpTool: false,
   run: async ({ designId, avatarUrl, color }) => {
     await assertAccess("design", designId, "viewer");
     const email = getRequestUserEmail()?.trim().toLowerCase();

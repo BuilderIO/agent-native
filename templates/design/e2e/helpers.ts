@@ -590,7 +590,7 @@ export async function openAppMenuSubmenu(
   page: Page,
   submenu: "File" | "Edit" | "View" | "Preferences" | "Help",
 ): Promise<void> {
-  // oracle-change: the app menu trigger is the Agent Native icon button, not the "More" top-bar button
+  // oracle-change: the app menu trigger is the Agent-Native icon button, not the "More" top-bar button
   await expect(page.locator(".loading-screen")).toHaveCount(0, {
     timeout: 45_000,
   });

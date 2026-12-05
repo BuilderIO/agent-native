@@ -57,7 +57,7 @@ export default defineAction({
     unreadableRows: z.number(),
   }),
   readOnly: true,
-  mcpTool: false, // live presence only matters to the open editor
+  mcpTool: false,
   http: { method: "GET" },
   run: async ({ designIds }) => {
     const requested = designIds

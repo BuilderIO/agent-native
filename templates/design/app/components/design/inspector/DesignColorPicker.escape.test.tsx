@@ -98,13 +98,15 @@ describe("Escape ordering — DesignColorPicker popover vs canvas hotkeys", () =
         </TooltipProvider>
       );
     }
-    act(() => root.render(<PickerHarness />));
-    act(() => container.querySelector<HTMLButtonElement>("button")!.click());
+    await act(() => root.render(<PickerHarness />));
+    await act(() =>
+      container.querySelector<HTMLButtonElement>("button")!.click(),
+    );
     const input = document.querySelector<HTMLInputElement>(
       'input[aria-label="Hex"]',
     )!;
     expect(input).not.toBeNull();
-    act(() => {
+    await act(() => {
       input.focus();
       Object.getOwnPropertyDescriptor(
         HTMLInputElement.prototype,
@@ -146,11 +148,13 @@ describe("Escape ordering — DesignColorPicker popover vs canvas hotkeys", () =
     expect(onCommit).toHaveBeenCalledTimes(1);
     expect(onCanvasEscape).not.toHaveBeenCalled();
 
-    act(() => container.querySelector<HTMLButtonElement>("button")!.click());
+    await act(() =>
+      container.querySelector<HTMLButtonElement>("button")!.click(),
+    );
     const draft = document.querySelector<HTMLInputElement>(
       'input[aria-label="Hex"]',
     )!;
-    act(() => {
+    await act(() => {
       draft.focus();
       Object.getOwnPropertyDescriptor(
         HTMLInputElement.prototype,
@@ -243,14 +247,16 @@ describe("Escape ordering — DesignColorPicker popover vs canvas hotkeys", () =
 describe("DesignColorPicker Hex commit callbacks", () => {
   /** Types a hex into the Hex field, or into the nth gradient stop's own field. */
   async function enterHex(hex: string, stopIndex?: number) {
-    act(() => container.querySelector<HTMLButtonElement>("button")!.click());
+    await act(() =>
+      container.querySelector<HTMLButtonElement>("button")!.click(),
+    );
     const input =
       stopIndex === undefined
         ? document.querySelector<HTMLInputElement>('input[aria-label="Hex"]')!
         : document.querySelectorAll<HTMLInputElement>(
             'input[aria-label="Stop color"]',
           )[stopIndex]!;
-    act(() => {
+    await act(() => {
       input.focus();
       Object.getOwnPropertyDescriptor(
         HTMLInputElement.prototype,
@@ -273,7 +279,7 @@ describe("DesignColorPicker Hex commit callbacks", () => {
     const onChange = vi.fn();
     const onChangeComplete = vi.fn();
 
-    act(() =>
+    await act(() =>
       root.render(
         <TooltipProvider>
           <DesignColorPicker
@@ -295,7 +301,7 @@ describe("DesignColorPicker Hex commit callbacks", () => {
     const onChange = vi.fn();
     const onPaintValueChange = vi.fn();
 
-    act(() =>
+    await act(() =>
       root.render(
         <TooltipProvider>
           <DesignColorPicker
@@ -319,7 +325,7 @@ describe("DesignColorPicker Hex commit callbacks", () => {
     const onPaintValueChange = vi.fn();
     const onChangeComplete = vi.fn();
 
-    act(() =>
+    await act(() =>
       root.render(
         <TooltipProvider>
           <DesignColorPicker
@@ -344,7 +350,7 @@ describe("DesignColorPicker Hex commit callbacks", () => {
     const input = document.querySelectorAll<HTMLInputElement>(
       'input[aria-label="Stop color"]',
     )[stopIndex]!;
-    act(() => {
+    await act(() => {
       input.focus();
       Object.getOwnPropertyDescriptor(
         HTMLInputElement.prototype,
@@ -392,8 +398,8 @@ describe("DesignColorPicker Hex commit callbacks", () => {
       );
     }
 
-    act(() => root.render(<LayeredColorInput />));
-    act(() =>
+    await act(() => root.render(<LayeredColorInput />));
+    await act(() =>
       document
         .querySelector<HTMLButtonElement>('[aria-label="Gradient"]')!
         .click(),
@@ -418,7 +424,7 @@ describe("DesignColorPicker Hex commit callbacks", () => {
     const onChange = vi.fn();
     const onBackgroundImageChange = vi.fn();
 
-    act(() =>
+    await act(() =>
       root.render(
         <TooltipProvider>
           <ColorInput
@@ -433,7 +439,7 @@ describe("DesignColorPicker Hex commit callbacks", () => {
       ),
     );
 
-    act(() =>
+    await act(() =>
       document
         .querySelector<HTMLButtonElement>('button[aria-label="Solid"]')!
         .click(),
@@ -470,8 +476,8 @@ describe("DesignColorPicker Hex commit callbacks", () => {
       );
     }
 
-    act(() => root.render(<NativeVectorPaint />));
-    act(() =>
+    await act(() => root.render(<NativeVectorPaint />));
+    await act(() =>
       document
         .querySelector<HTMLButtonElement>('button[aria-label="Gradient"]')!
         .click(),
@@ -479,7 +485,7 @@ describe("DesignColorPicker Hex commit callbacks", () => {
     expect(writes[0]).toMatch(/^linear-gradient\(/);
     expect(document.querySelector('[aria-label="Solid"]')).not.toBeNull();
 
-    act(() =>
+    await act(() =>
       document
         .querySelector<HTMLButtonElement>('button[aria-label="Solid"]')!
         .click(),
@@ -493,7 +499,7 @@ describe("DesignColorPicker Hex commit callbacks", () => {
   it("edits only the stop whose own field was typed in", async () => {
     const onPaintValueChange = vi.fn();
 
-    act(() =>
+    await act(() =>
       root.render(
         <TooltipProvider>
           <DesignColorPicker
@@ -516,7 +522,7 @@ describe("DesignColorPicker Hex commit callbacks", () => {
   it("falls back to onChange for a solid Hex commit without a completion callback", async () => {
     const onChange = vi.fn();
 
-    act(() =>
+    await act(() =>
       root.render(
         <TooltipProvider>
           <DesignColorPicker value="#ffffff" onChange={onChange} />
@@ -571,8 +577,10 @@ describe("Escape ordering for a color outside sRGB", () => {
         </TooltipProvider>
       );
     }
-    act(() => root.render(<PickerHarness />));
-    act(() => container.querySelector<HTMLButtonElement>("button")!.click());
+    await act(() => root.render(<PickerHarness />));
+    await act(() =>
+      container.querySelector<HTMLButtonElement>("button")!.click(),
+    );
     return { onCanvasEscape, onChange, onCommit, onCancel };
   }
 
@@ -582,7 +590,7 @@ describe("Escape ordering for a color outside sRGB", () => {
       'input[aria-label="L"]',
     )!;
     expect(lightness.value).toBe("70");
-    act(() => {
+    await act(() => {
       lightness.focus();
       setInput(lightness, "80");
     });
@@ -604,7 +612,7 @@ describe("Escape ordering for a color outside sRGB", () => {
     const chroma = document.querySelector<HTMLInputElement>(
       'input[aria-label="C"]',
     )!;
-    act(() => {
+    await act(() => {
       chroma.focus();
       setInput(chroma, "0.1");
     });
@@ -633,7 +641,7 @@ describe("Escape ordering for a color outside sRGB", () => {
       'input[aria-label="Color"]',
     )!;
     expect(inline.value).toBe("OKLCH 70 0.3 150");
-    act(() => {
+    await act(() => {
       inline.focus();
       setInput(inline, "OKLCH 60 0.2 20");
     });
@@ -651,7 +659,7 @@ describe("Escape ordering for a color outside sRGB", () => {
     const inline = container.querySelector<HTMLInputElement>(
       'input[aria-label="Color"]',
     )!;
-    act(() => {
+    await act(() => {
       inline.focus();
       setInput(inline, "OKLCH 60 0.2 20");
     });
@@ -662,7 +670,7 @@ describe("Escape ordering for a color outside sRGB", () => {
     const again = container.querySelector<HTMLInputElement>(
       'input[aria-label="Color"]',
     )!;
-    act(() => {
+    await act(() => {
       again.focus();
       setInput(again, "P3 0.1 0.2 0.3");
     });

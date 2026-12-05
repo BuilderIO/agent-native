@@ -1844,6 +1844,7 @@ export default {
       mobile: "携帯",
     },
     zoom: "ズーム",
+    zoomPercentage: "ズーム率",
     zoomOut: "縮小",
     zoomIn: "拡大",
     more: "もっと",

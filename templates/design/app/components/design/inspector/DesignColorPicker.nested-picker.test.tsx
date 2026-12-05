@@ -96,7 +96,7 @@ async function flush() {
 
 /** A mouse press. Radix dismisses on the click that follows the pointerdown. */
 async function press(target: HTMLElement) {
-  act(() => {
+  await act(() => {
     target.dispatchEvent(
       new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
     );
@@ -135,7 +135,7 @@ async function renderOpen() {
 }
 
 async function typeHex(input: HTMLInputElement, hex: string) {
-  act(() => {
+  await act(() => {
     input.focus();
     Object.getOwnPropertyDescriptor(
       HTMLInputElement.prototype,
@@ -213,7 +213,7 @@ describe("the gradient pane's nested picker", () => {
         ?.color,
     ).toBe("#00ff00");
 
-    escape();
+    await escape();
 
     expect(panels()).toHaveLength(1);
     expect(onOpenChange).not.toHaveBeenCalledWith(false);
@@ -222,7 +222,7 @@ describe("the gradient pane's nested picker", () => {
         ?.color,
     ).toBe("#0000ff");
 
-    escape();
+    await escape();
 
     expect(panels()).toHaveLength(0);
     expect(onOpenChange).toHaveBeenCalledWith(false);
@@ -233,7 +233,7 @@ describe("the gradient pane's nested picker", () => {
     await act(async () => stopSwatch(0).click());
     expect(panels()).toHaveLength(2);
 
-    escape();
+    await escape();
 
     expect(panels()).toHaveLength(1);
     expect(onPaintValueChange).not.toHaveBeenCalled();

@@ -93,10 +93,10 @@ describe("DesignColorPicker active opacity gesture cancellation", () => {
       );
     }
 
-    act(() => root.render(<PickerHarness />));
+    await act(() => root.render(<PickerHarness />));
     const trigger = container.querySelector<HTMLButtonElement>("button");
     if (!trigger) throw new Error("picker trigger not rendered");
-    act(() => trigger.click());
+    await act(() => trigger.click());
     const thumb = document.querySelector<HTMLInputElement>(
       '.color-slider[data-channel="alpha"] input[type="range"]',
     );

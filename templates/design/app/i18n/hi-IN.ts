@@ -1815,6 +1815,7 @@ export default {
       mobile: "गतिमान",
     },
     zoom: "ज़ूम",
+    zoomPercentage: "ज़ूम प्रतिशत",
     zoomOut: "ज़ूम आउट",
     zoomIn: "ज़ूम इन",
     more: "अधिक",

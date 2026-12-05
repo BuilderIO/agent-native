@@ -1289,10 +1289,11 @@ test("keyboard shortcuts dialog opens without remounting the overview iframe", a
     Math.abs(layers.x + layers.width - (left.x + left.width)),
   ).toBeLessThanOrEqual(1);
 
-  const toolbarBottomBefore = await page
+  const toolbarBoxBefore = await page
     .locator("[data-design-bottom-toolbar]")
-    .boundingBox()
-    .then((box) => box!.y + box!.height);
+    .boundingBox();
+  if (!toolbarBoxBefore) throw new Error("bottom toolbar has no box");
+  const toolbarBottomBefore = toolbarBoxBefore.y + toolbarBoxBefore.height;
 
   const iframe = screenShell(page, "Home")
     .locator("iframe[data-design-preview-iframe]")
@@ -1352,9 +1353,10 @@ test("keyboard shortcuts dialog opens without remounting the overview iframe", a
   const toolbarBox = await page
     .locator("[data-design-bottom-toolbar]")
     .boundingBox();
+  if (!toolbarBox) throw new Error("bottom toolbar has no box");
   // oracle-change: the toolbar's bottom inset is a design token, so the dialog is checked against where the toolbar sat before it opened
   expect(
-    Math.abs(toolbarBox!.y + toolbarBox!.height - toolbarBottomBefore),
+    Math.abs(toolbarBox.y + toolbarBox.height - toolbarBottomBefore),
   ).toBeLessThanOrEqual(1);
 
   // Typing in the search field must not reach the editor hotkeys: "rect"
@@ -1450,7 +1452,7 @@ test("keyboard shortcuts dialog opens without remounting the overview iframe", a
     .getByRole("button", { name: "Close keyboard shortcuts", exact: true })
     .click();
   await expect(dialog).toHaveCount(0);
-  // oracle-change: focus returns to the Agent Native app menu trigger, which replaced the "More" top-bar button
+  // oracle-change: focus returns to the Agent-Native app menu trigger, which replaced the "More" top-bar button
   await expect(page.locator("[data-design-app-menu-trigger]")).toBeFocused();
 });
 
@@ -1480,7 +1482,7 @@ test("nudge amount popup opens from Preferences and keeps its values", async ({
 
   await popup.getByRole("button", { name: "Done" }).click();
   await expect(popup).toHaveCount(0);
-  // oracle-change: focus returns to the Agent Native app menu trigger, which replaced the "More" top-bar button
+  // oracle-change: focus returns to the Agent-Native app menu trigger, which replaced the "More" top-bar button
   await expect(page.locator("[data-design-app-menu-trigger]")).toBeFocused();
 
   await openAppMenuSubmenu(page, "Preferences");

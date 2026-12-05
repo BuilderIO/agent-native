@@ -719,8 +719,6 @@ async function waitForLiveEditor(filename: string) {
   );
 }
 async function selectScreenRow(name: string) {
-  // A deep selection expands its screen's whole subtree, burying the other
-  // screens' rows. The menu item disables itself once rows are collapsed.
   await page.locator('[data-layers-panel-action="filter"]').click();
   const collapse = page.getByRole("menuitem", { name: "Collapse all" });
   await collapse.waitFor({ state: "visible" });

@@ -1782,6 +1782,7 @@ export default {
       mobile: "移动的",
     },
     zoom: "缩放",
+    zoomPercentage: "缩放比例",
     zoomOut: "缩小",
     zoomIn: "放大",
     more: "更多的",

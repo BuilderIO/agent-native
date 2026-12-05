@@ -613,7 +613,8 @@ test("numeric scrub handles use terse tooltips and drag from compact labels", as
   await expect(label).toHaveCSS("border-top-right-radius", "0px");
   await expect(label).toHaveCSS("border-bottom-right-radius", "0px");
 
-  const box = (await label.boundingBox())!;
+  const box = await label.boundingBox();
+  if (!box) throw new Error("scrub label has no box");
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   await page.mouse.move(x, y);
