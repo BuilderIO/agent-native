@@ -5,7 +5,7 @@ import { prepareCalendarQaFixture } from "./qa-calendar-fixture.ts";
 
 const now = new Date("2026-12-05T12:00:00.000Z");
 
-test("seeds and reloads a Calendar-2 QA account using its display time zone", async () => {
+await test("seeds and reloads a Calendar-2 QA account using its display time zone", async () => {
   let seedInput: unknown;
   const operations: string[] = [];
   const result = await prepareCalendarQaFixture({
@@ -30,7 +30,7 @@ test("seeds and reloads a Calendar-2 QA account using its display time zone", as
   assert.equal(result.prepared, true);
 });
 
-test("uses the browser time zone when the account has no display zone", async () => {
+await test("uses the browser time zone when the account has no display zone", async () => {
   let seedInput: unknown;
   await prepareCalendarQaFixture({
     now,
@@ -49,7 +49,7 @@ test("uses the browser time zone when the account has no display zone", async ()
   });
 });
 
-test("accepts a connected account without adding sample calendars", async () => {
+await test("accepts a connected account without adding sample calendars", async () => {
   const operations: string[] = [];
   const result = await prepareCalendarQaFixture({
     now,
@@ -73,7 +73,7 @@ test("accepts a connected account without adding sample calendars", async () => 
   assert.equal(result.refused, "connected-account");
 });
 
-test("fails instead of verifying an empty calendar after seeding", async () => {
+await test("fails instead of verifying an empty calendar after seeding", async () => {
   let reloaded = false;
   await assert.rejects(
     prepareCalendarQaFixture({
