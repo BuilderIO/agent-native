@@ -226,7 +226,7 @@ function workspaceAppsFromResponse(
   return apps as WorkspaceAppRegistryEntry[];
 }
 
-function workspaceAppsFromManifest(
+export function workspaceAppsFromManifest(
   appsJson: string | undefined,
 ): WorkspaceAppRegistryEntry[] | null {
   if (appsJson === undefined) return null;
@@ -251,6 +251,79 @@ function workspaceAppsFromManifest(
     );
   }
   return apps;
+}
+
+/**
+ * The Access settings list follows the runtime gateway registry, not only
+ * the startup manifest. Missing discovery must not silently hide live apps.
+ */
+export type WorkspaceAppAccessInventoryEntry = {
+  id: string;
+  name: string;
+  description: string | null;
+  path: string;
+};
+
+function inventoryPresentation(
+  app: WorkspaceAppRegistryEntry,
+): WorkspaceAppAccessInventoryEntry {
+  const id = app.id.trim();
+  if (!id) throw new Error("Workspace app inventory contains an empty app ID.");
+  const name =
+    typeof app.name === "string" && app.name.trim() ? app.name.trim() : id;
+  const path =
+    typeof app.path === "string" && app.path.trim()
+      ? app.path.trim()
+      : `/${encodeURIComponent(id)}`;
+  if (!path.startsWith("/") || path.startsWith("//") || /[?#]/.test(path)) {
+    throw new Error("Workspace app inventory contains an invalid app path.");
+  }
+  return {
+    id,
+    name,
+    description: typeof app.description === "string" ? app.description : null,
+    path,
+  };
+}
+
+export async function currentWorkspaceAppInventoryForAccessList(
+  context: WorkspaceAppAccessContext,
+): Promise<ReadonlyArray<WorkspaceAppAccessInventoryEntry> | null> {
+  const directory = configuredWorkspaceDirectory();
+  if (directory) {
+    const auth = await resolveHostedWorkspaceAppAuth(
+      directory,
+      context,
+      normalizedEmail(context.email),
+    );
+    if (isWorkspaceAppAccessUnavailable(auth)) {
+      throw new Error(`Workspace app inventory unavailable: ${auth.reason}`);
+    }
+    const inventoryUrl = new URL(auth.url);
+    inventoryUrl.searchParams.set("orgAccessInventory", "true");
+    const registry = await getHostedWorkspaceAppRegistry({
+      ...auth,
+      url: inventoryUrl,
+      requestKey: `${auth.requestKey}:org-access-inventory`,
+    });
+    if (registry.status === "unavailable") {
+      throw new Error(
+        `Workspace app inventory unavailable: ${registry.reason}`,
+      );
+    }
+    return registry.apps.map(inventoryPresentation);
+  }
+
+  const manifest = workspaceAppsFromManifest(getAppConfig().workspace.appsJson);
+  return manifest ? manifest.map(inventoryPresentation) : null;
+}
+
+/** Backward-compatible ID-only helper for access checks and existing callers. */
+export async function currentWorkspaceAppIdsForAccessList(
+  context: WorkspaceAppAccessContext,
+): Promise<ReadonlySet<string> | null> {
+  const apps = await currentWorkspaceAppInventoryForAccessList(context);
+  return apps ? new Set(apps.map((app) => app.id)) : null;
 }
 
 function workspaceAppIsDisabled(app: WorkspaceAppRegistryEntry): boolean {
@@ -605,10 +678,22 @@ async function fetchHostedWorkspaceAppRegistry(
         ),
       });
     }
-    const apps = workspaceAppsFromResponse(
+    const body: unknown =
       // coercion-ok: malformed registry JSON is an authorization failure.
-      await response.json().catch(() => null),
-    );
+      await response.json().catch(() => null);
+    if (
+      auth.url.searchParams.get("orgAccessInventory") === "true" &&
+      (!body ||
+        typeof body !== "object" ||
+        Array.isArray(body) ||
+        (body as { inventoryKind?: unknown }).inventoryKind !== "org-access")
+    ) {
+      return workspaceAppAccessUnavailable("registry-malformed-response", {
+        upstreamStatus: response.status,
+        audience: auth.audience,
+      });
+    }
+    const apps = workspaceAppsFromResponse(body);
     return apps
       ? { status: "available", apps }
       : workspaceAppAccessUnavailable("registry-malformed-response", {
