@@ -245,7 +245,7 @@ describe("createBuilderEngine", () => {
     expect(engine.supportedModels).not.toContain("gpt-6.1-sol");
     expect(engine.supportedModels).toContain("gemini-3-1-flash-lite");
     expect(engine.supportedModels).toContain("grok-code-fast");
-    expect(engine.supportedModels).toContain("deepseek-v4-pro");
+    expect(engine.supportedModels).not.toContain("deepseek-v4-pro");
     expect(engine.supportedModels).toContain("deepseek-v4-1-flash");
     expect(engine.supportedModels).toContain("z-ai-glm-4-5");
     expect(engine.supportedModels).toContain("z-ai-glm-5-3-flash");

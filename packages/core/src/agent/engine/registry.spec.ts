@@ -736,6 +736,9 @@ describe("AgentEngine registry", () => {
       expect(normalizeModelForEngine(engine, "gemini-3-1-pro")).toBe(
         "gemini-4-argon",
       );
+      expect(normalizeModelForEngine(engine, "deepseek-v4-pro")).toBe(
+        BUILDER_MODEL_CONFIG.defaultModel,
+      );
     });
 
     it("upgrades retired Claude selections even when the old provider still accepts them", async () => {
