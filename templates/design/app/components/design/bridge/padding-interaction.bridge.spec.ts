@@ -411,6 +411,65 @@ describe("padding interaction bridge", () => {
     }
   });
 
+  it("lights every margin hatch while the inspector previews margin, and clears it", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 800, height: 600 },
+      });
+      await page.setContent(MARGIN_LEAF);
+      await installBridge(page);
+      const item = page.locator("#leaf");
+      const itemBox = (await item.boundingBox())!;
+      await deepSelectAt(
+        page,
+        itemBox.x + itemBox.width / 2,
+        itemBox.y + itemBox.height / 2,
+      );
+      await page.waitForFunction(
+        () =>
+          document.querySelectorAll('[data-spacing-key^="margin:"]').length ===
+          4,
+      );
+      const lit = () =>
+        page.evaluate(
+          () =>
+            Array.from(
+              document.querySelectorAll(
+                '[data-agent-native-spacing-hatch="margin"]',
+              ),
+            ).filter((node) => getComputedStyle(node).backgroundImage !== "none")
+              .length,
+        );
+      expect(await lit()).toBe(0);
+      await page.evaluate(() =>
+        window.postMessage({ type: "set-spacing-preview", kind: "margin" }, "*"),
+      );
+      await page.waitForFunction(
+        () =>
+          Array.from(
+            document.querySelectorAll(
+              '[data-agent-native-spacing-hatch="margin"]',
+            ),
+          ).every((node) => getComputedStyle(node).backgroundImage !== "none"),
+      );
+      expect(await lit()).toBe(4);
+      await page.evaluate(() =>
+        window.postMessage({ type: "set-spacing-preview", kind: "" }, "*"),
+      );
+      await page.waitForFunction(
+        () =>
+          Array.from(
+            document.querySelectorAll(
+              '[data-agent-native-spacing-hatch="margin"]',
+            ),
+          ).every((node) => getComputedStyle(node).backgroundImage === "none"),
+      );
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("shows editable zero margin handles on flex items and commits signed CSS margins", async () => {
     const browser = await chromium.launch({ headless: true });
     try {

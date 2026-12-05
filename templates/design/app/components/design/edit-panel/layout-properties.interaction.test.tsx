@@ -737,15 +737,22 @@ describe("LayoutContextProperties interactions", () => {
       } as ElementInfo;
 
       await act(async () => {
+        // Containers get margin from the Layout section's size rows only; the
+        // auto layout controls no longer repeat it.
         root.render(
-          <InspectorLayout
+          <LayoutSection
             element={element}
             onStyleChange={onStyleChange}
             onStylesChange={onStylesChange}
+            selectionCount={1}
           />,
         );
       });
 
+      const marginFields = container.querySelectorAll(
+        'input[aria-label="editPanel.labels.marginLeft"]',
+      );
+      expect(marginFields).toHaveLength(1);
       const leftMargin = container.querySelector<HTMLInputElement>(
         'input[aria-label="editPanel.labels.marginLeft"]',
       );
