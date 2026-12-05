@@ -59,17 +59,22 @@ export function resolveSelfDispatchBaseUrl(event?: any): string {
  * minted by its function fleet to a different deploy that happens to serve the
  * same public hostname. Fall back to the inbound request headers, then the
  * origin the current request was served on, and finally localhost in dev.
- * On Vercel, which sets none of the Netlify variables, the platform metadata is
- * used only after the configured app URL, so an `APP_URL` still wins.
+ * On Vercel, which sets none of the Netlify variables, a preview deployment
+ * uses its own deployment URL ahead of the configured app URL, so background
+ * work stays on that preview; a production deployment uses the platform
+ * metadata only after the configured app URL, so an `APP_URL` still wins.
  *
  * Throws in production / shared deployments when no env var is set — a silent
  * fallback to a bad host there would drop background work invisibly.
  */
 export function resolveDeploymentBaseUrl(event?: any): string {
+  const isVercelPreview =
+    process.env.VERCEL_ENV?.trim().toLowerCase() === "preview";
   const fromEnv =
     process.env.DEPLOY_PRIME_URL ||
     process.env.DEPLOY_URL ||
     process.env.URL ||
+    (isVercelPreview ? vercelDeploymentUrl() : undefined) ||
     getAppConfig().app.url ||
     vercelDeploymentUrl();
   if (fromEnv) return withConfiguredAppBasePath(String(fromEnv));

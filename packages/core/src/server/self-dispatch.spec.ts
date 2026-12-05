@@ -853,7 +853,16 @@ describe("resolveDeploymentBaseUrl on Vercel", () => {
     expect(resolveDeploymentBaseUrl()).toBe("https://app-abc123.vercel.app");
   });
 
-  it("keeps the configured app URL ahead of the Vercel variables", () => {
+  it("keeps a preview on its own deployment URL even when APP_URL is set", () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+    vi.stubEnv("APP_URL", "https://app.example.com");
+
+    expect(resolveDeploymentBaseUrl()).toBe("https://app-abc123.vercel.app");
+    expect(resolveSelfDispatchBaseUrl()).toBe("https://app-abc123.vercel.app");
+  });
+
+  it("keeps the configured app URL ahead of the Vercel variables in production", () => {
     vi.stubEnv("VERCEL_ENV", "production");
     vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
     vi.stubEnv("APP_URL", "https://custom.example.org");
