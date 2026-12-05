@@ -4894,8 +4894,7 @@ function externalStoreShimPlugin(): Plugin {
     enforce: "pre",
     resolveId: {
       filter: { id: packageIdFilter(["use-sync-external-store"]) },
-      handler(source, _importer, options) {
-        if (options.ssr) return null;
+      handler(source) {
         if (
           source === "use-sync-external-store" ||
           source === "use-sync-external-store/shim" ||
