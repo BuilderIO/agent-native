@@ -3621,7 +3621,6 @@ function AgentWorkGroupRow({
           activity.agentId,
         ]))
       : undefined;
-  const reason = group.reason ? readableText(group.reason) : "";
   return (
     <div
       className="agentkit-work-group"
@@ -3670,17 +3669,8 @@ function AgentWorkGroupRow({
           </>
         }
         meta={
-          reason || group.objects.length || reference ? (
+          group.objects.length || reference ? (
             <span className="agentkit-work-group-meta">
-              {reason ? (
-                // Replays mask text but record attributes, so it gets no title.
-                <span
-                  {...SESSION_REPLAY_MASK_PROPS}
-                  className="agentkit-work-failure-reason"
-                >
-                  {reason}
-                </span>
-              ) : null}
               <AgentWorkObjects objects={group.objects} />
               {reference ? (
                 <ObjectRenderer value={reference} threadId={threadId} />

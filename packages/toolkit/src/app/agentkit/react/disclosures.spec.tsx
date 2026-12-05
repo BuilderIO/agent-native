@@ -440,9 +440,7 @@ describe("AgentKit disclosures", () => {
       // The failure stays in view past the four-group preview.
       "1 failed",
     ]);
-    expect(
-      step.querySelector(".agentkit-work-failure-reason")?.textContent,
-    ).toBe("HTTP 302 Found");
+    expect(step.querySelector(".agentkit-work-failure-reason")).toBeNull();
     const searched = step.querySelector<HTMLElement>(".agentkit-work-group")!;
     expect(
       Array.from(
