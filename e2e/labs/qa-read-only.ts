@@ -6,6 +6,7 @@ type ReadOnlyTarget = {
 };
 
 const authPaths = new Set([
+  "/_agent-native/auth/login",
   "/_agent-native/auth/magic-link",
   "/_agent-native/auth/ba/sign-in/magic-link",
   "/_agent-native/auth/email-link/landing",
@@ -32,14 +33,9 @@ export function allowsReadOnlyQaRequest(
   return authPaths.has(path);
 }
 
-export function assertReadOnlyQaTarget(
-  target: ReadOnlyTarget,
-  emailLinkMode: boolean,
-): void {
-  if (!emailLinkMode || target.cleanup?.length) {
-    throw new Error(
-      "Read-only QA requires email-link authentication and no cleanup actions",
-    );
+export function assertReadOnlyQaTarget(target: ReadOnlyTarget): void {
+  if (target.cleanup?.length) {
+    throw new Error("Read-only QA requires no cleanup actions");
   }
 
   for (const step of [...(target.steps ?? []), ...(target.verify ?? [])]) {

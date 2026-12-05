@@ -20,6 +20,7 @@ import { validateSharedObjectTarget } from "./qa-shared-target.ts";
 import {
   QA_SIGN_IN_PATH,
   QA_SIGN_IN_SELECTORS,
+  qaAuthMode,
 } from "./qa-sign-in-selectors.ts";
 
 type Step =
@@ -108,13 +109,12 @@ const host = (process.env.QA_HOST?.trim() || "labs.agent-native.com").replace(
   /^https?:\/\//,
   "",
 );
-const authMethod = process.env.QA_VERIFY_AUTH?.trim() || "legacy-password";
-if (!["legacy-password", "qa-email-link"].includes(authMethod)) {
-  throw new Error("Unsupported QA verify authentication mode");
-}
-const emailLinkMode = authMethod === "qa-email-link";
+const authMode = qaAuthMode(process.env.QA_VERIFY_AUTH);
+const authMethod = authMode.method;
+const emailLinkMode = authMode.requestsMagicLink;
+const signInLabel = authMode.label;
 const readOnlyMode = target.write === "none";
-if (readOnlyMode) assertReadOnlyQaTarget(target, emailLinkMode);
+if (readOnlyMode) assertReadOnlyQaTarget(target);
 const origin = `https://${host}`;
 if (
   emailLinkMode &&
@@ -339,6 +339,57 @@ const DIAGNOSED_SIGN_IN_STAGES: SignInStage[] = [
   "request the QA email link",
 ];
 
+const MAGIC_LINK_PATH = "/_agent-native/auth/magic-link";
+
+type Settled<T> = { value: T } | { error: unknown };
+
+function settle<T>(work: Promise<T>): Promise<Settled<T>> {
+  return work.then(
+    (value) => ({ value }),
+    (error: unknown) => ({ error }),
+  );
+}
+
+function awaitMagicLinkResponse(page: Page) {
+  return settle(
+    page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        new URL(response.url()).pathname.endsWith(MAGIC_LINK_PATH),
+      { timeout: 30_000 },
+    ),
+  );
+}
+
+function reason(error: unknown): string {
+  return (error instanceof Error ? error.message : String(error))
+    .split("\n")[0]
+    .slice(0, 200);
+}
+
+async function describeMagicLinkRefusal(
+  answered: ReturnType<typeof awaitMagicLinkResponse>,
+): Promise<string> {
+  const result = await answered;
+  if ("error" in result)
+    return ` (no answer to the magic-link request: ${reason(result.error)})`;
+  const response = result.value;
+  if (response.status() < 400) return "";
+  const body = await settle(response.text());
+  const detail = (() => {
+    if ("error" in body) return `body unreadable: ${reason(body.error)}`;
+    try {
+      const parsed: unknown = JSON.parse(body.value);
+      return typeof parsed === "object" && parsed && "error" in parsed
+        ? String(parsed.error)
+        : "no error field";
+    } catch {
+      return body.value;
+    }
+  })();
+  return ` (Labs answered ${response.status()} to the magic-link request: "${detail.slice(0, 200)}")`;
+}
+
 class QaSignInError extends Error {
   diagnostics?: Record<string, unknown>;
   constructor(message: string, diagnostics?: Record<string, unknown>) {
@@ -393,6 +444,7 @@ async function collectSignInDiagnostics(
 async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
   const email = qaSlotEmail(qaSlot);
   let stage: SignInStage = "open the sign-in form";
+  let refusal = "";
   try {
     await page.goto(`${appBase}${QA_SIGN_IN_PATH}`, {
       waitUntil: "domcontentloaded",
@@ -406,10 +458,15 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     stage = "request the QA email link";
     await page.locator(QA_SIGN_IN_SELECTORS.email).fill(email);
     const requestedAt = Date.now();
+    const answered = awaitMagicLinkResponse(page);
     await page.locator(QA_SIGN_IN_SELECTORS.submit).click();
     await page
       .locator(QA_SIGN_IN_SELECTORS.success)
-      .waitFor({ state: "visible", timeout: 30_000 });
+      .waitFor({ state: "visible", timeout: 30_000 })
+      .catch(async (error: unknown) => {
+        refusal = await describeMagicLinkRefusal(answered);
+        throw error;
+      });
     stage = "receive the QA email";
     const message = await waitForVerificationEmail(
       email,
@@ -436,11 +493,12 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     stage = "verify the QA browser identity";
     await assertQaIdentity(page, email);
   } catch (error) {
+    const diagnostics = DIAGNOSED_SIGN_IN_STAGES.includes(stage)
+      ? await collectSignInDiagnostics(page, stage, error)
+      : undefined;
     throw new QaSignInError(
-      "QA email-link verification could not " + stage,
-      DIAGNOSED_SIGN_IN_STAGES.includes(stage)
-        ? await collectSignInDiagnostics(page, stage, error)
-        : undefined,
+      "QA email-link verification could not " + stage + refusal,
+      diagnostics,
     );
   }
 }
@@ -448,8 +506,8 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
 let repeatSignIn: ((page: Page) => Promise<void>) | undefined;
 
 async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
-  const { ensureUser, qaIdentity } = await import("./labs-qa-users.ts");
-  await ensureUser(slot);
+  const { prepareUser, qaIdentity } = await import("./labs-qa-users.ts");
+  await prepareUser(slot, { readOnly: readOnlyMode });
   const { email, password } = qaIdentity(slot);
   return (page) => signInThroughUi(page, email, password);
 }
@@ -677,13 +735,9 @@ async function main() {
     repeatSignIn = signIn;
 
     if (provider === "browserbase") {
-      const session = await bb<BrowserbaseSession>(
-        "POST",
-        "/sessions",
-        emailLinkMode
-          ? { browserSettings: { recordSession: false, logSession: false } }
-          : {},
-      );
+      const session = await bb<BrowserbaseSession>("POST", "/sessions", {
+        browserSettings: { recordSession: false, logSession: false },
+      });
       sessionId = session.id;
       console.log(`BB-SESSION-START: ${session.id}`);
       if (!session.connectUrl)
@@ -736,10 +790,7 @@ async function main() {
       }
     };
 
-    await timed(
-      emailLinkMode ? "sign-in (QA email link)" : "sign-in (browser UI)",
-      () => signIn(page),
-    );
+    await timed(signInLabel, () => signIn(page));
     identityVerified = true;
     signingIn = false;
     await timed("open app", async () => {
@@ -751,14 +802,12 @@ async function main() {
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
     });
-    if (emailLinkMode) {
-      buildEvidence.before = await readQaBuildEvidence(
-        page,
-        appBase,
-        qaSlotEmail(),
-      );
-      if (buildEvidence.before) receipt.servedSha = buildEvidence.before.sha;
-    }
+    buildEvidence.before = await readQaBuildEvidence(
+      page,
+      appBase,
+      qaSlotEmail(),
+    );
+    if (buildEvidence.before) receipt.servedSha = buildEvidence.before.sha;
     await shot(page, "before");
     for (const [i, step] of (target.steps ?? []).entries()) {
       await timed(`step ${i + 1} ${JSON.stringify(step).slice(0, 120)}`, () =>
@@ -794,7 +843,6 @@ async function main() {
     for (const [i, step] of (target.verify ?? []).entries()) {
       const beforeFocus =
         provider === "browserbase" &&
-        emailLinkMode &&
         target.app === "calendar-2" &&
         "expectVisible" in step &&
         step.expectVisible === ".calendar-settings-dialog:focus-within"
@@ -824,7 +872,7 @@ async function main() {
     failure =
       emailLinkMode &&
       !identityVerified &&
-      !detail.startsWith("sign-in (QA email link):")
+      !detail.startsWith(`${signInLabel}:`)
         ? "QA email-link browser setup could not finish"
         : detail;
     const page = activePage;
@@ -864,7 +912,7 @@ async function main() {
       }
     }
     receipt.cleanup = cleaned;
-    if (emailLinkMode && identityVerified && activePage) {
+    if (identityVerified && activePage) {
       buildEvidence.after = await readQaBuildEvidence(
         activePage,
         appBase,
@@ -886,21 +934,14 @@ async function main() {
       startedAt: s.startedAt,
       endedAt: s.endedAt,
       durationSec,
-      replayUrl: emailLinkMode
-        ? null
-        : `https://www.browserbase.com/sessions/${sessionId}`,
+      replayUrl: null,
     };
-    console.log(
-      `BB-SESSION: ${sessionId} ${durationSec}s ${s.status}` +
-        (emailLinkMode
-          ? ""
-          : ` https://www.browserbase.com/sessions/${sessionId}`),
-    );
+    console.log(`BB-SESSION: ${sessionId} ${durationSec}s ${s.status}`);
   }
 
   const cleanFailed = (receipt.cleanup as string[]).some((c) => c !== "ok");
   receipt.steps = steps;
-  if (emailLinkMode) receipt.buildEvidence = buildEvidence;
+  receipt.buildEvidence = buildEvidence;
   receipt.actionReadbacks = actionReadbacks;
   receipt.screenshots = shots;
   receipt.wallSec = Math.round((Date.now() - started) / 1000);
