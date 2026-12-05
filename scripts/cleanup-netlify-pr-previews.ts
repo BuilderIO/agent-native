@@ -304,6 +304,15 @@ async function deleteNetlifyDeploy(input: {
   if (response.status === 404) return;
   if (!response.ok) {
     const body = await response.text();
+    if (
+      response.status === 405 &&
+      body.includes("Cannot delete a deploy in the uploading state")
+    ) {
+      console.warn(
+        `Netlify deleteSiteDeploy ${input.deployId} is still uploading; a later sweep will retry it.`,
+      );
+      return;
+    }
     throw new Error(
       `Netlify deleteSiteDeploy ${input.deployId} failed with ${response.status}: ${body}`,
     );
