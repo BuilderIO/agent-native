@@ -15,6 +15,22 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 import type { ActionExecutionFrame } from "../action-frame.js";
 
+type CancellationQuery = {
+  toQuery: () => { sql: string; params?: unknown[] };
+};
+type CancellationResult = { rows: unknown[]; rowCount: number };
+type CancellationSession = {
+  execute: (query: CancellationQuery) => Promise<CancellationResult>;
+  query: (query: string, params: unknown[]) => Promise<CancellationResult>;
+  queryObjects: (
+    query: string,
+    params: unknown[],
+  ) => Promise<CancellationResult>;
+  prepareQuery: (query: CancellationQuery) => {
+    execute: () => Promise<CancellationResult>;
+  };
+};
+
 describe("createGetDb pooled transaction scoping", () => {
   afterEach(async () => {
     const { closeDbExec } = await import("./client.js");
@@ -67,7 +83,7 @@ describe("createGetDb pooled transaction scoping", () => {
       releaseQuery = resolve;
     });
     const dispatched: string[] = [];
-    const execute = async (query: any) => {
+    const execute = async (query: CancellationQuery) => {
       const compiled = query.toQuery();
       if (compiled.sql.startsWith("WITH previous AS MATERIALIZED")) {
         return {
@@ -82,23 +98,26 @@ describe("createGetDb pooled transaction scoping", () => {
       }
       return { rows: [], rowCount: 0 };
     };
-    const session = {
+    // raw-sql-ok: the test adapter forwards fixed SQL supplied by Drizzle.
+    const session: CancellationSession = {
       execute,
       query: (query: string, params: unknown[]) =>
         execute({ toQuery: () => ({ sql: query, params }) }),
       queryObjects: (query: string, params: unknown[]) =>
         execute({ toQuery: () => ({ sql: query, params }) }),
-      prepareQuery: (query: any) => ({
+      prepareQuery: (query: CancellationQuery) => ({
         execute: () => execute(query),
       }),
     };
     const transaction = {
       session,
-      execute: (query: any) => session.execute(query),
+      execute: (query: CancellationQuery) => session.execute(query),
     };
     const database = scopeDbToPoolTransactions(
       {
-        transaction: (run: (tx: any) => Promise<unknown>) => run(transaction),
+        // raw-sql-ok: this test forwards fixed fixture SQL into the adapter.
+        transaction: (run: (tx: typeof transaction) => Promise<unknown>) =>
+          run(transaction),
       },
       {},
     );
@@ -112,10 +131,10 @@ describe("createGetDb pooled transaction scoping", () => {
       changeEntered: false,
       writeObserved: false,
     };
-    const run = actionExecutionStorage!.run(
+    const run = actionExecutionStorage.run(
       { frame, failures: new WeakMap() },
       () =>
-        database.transaction(async (tx: any) => {
+        database.transaction(async (tx: typeof transaction) => {
           const active = tx.session.query(
             "SELECT cancellation-queue-active",
             [],
@@ -135,7 +154,7 @@ describe("createGetDb pooled transaction scoping", () => {
     expect(dispatched).toContain("SELECT cancellation-queue-active");
     expect(dispatched).not.toContain("UPDATE cancellation_queue SET value = 1");
 
-    await database.transaction((tx: any) =>
+    await database.transaction((tx: typeof transaction) =>
       tx.session.query("SELECT cancellation-queue-control", []),
     );
     expect(dispatched).toContain("SELECT cancellation-queue-control");

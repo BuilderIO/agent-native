@@ -5,12 +5,83 @@ import { join } from "node:path";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 import type { ActionExecutionFrame } from "../action-frame.js";
+import type { DbExec } from "./client.js";
 import { sql as budgetSql, withSqlBudget } from "./sql.js";
 
 async function resetAppConfig(): Promise<void> {
   const { resetAppConfigForTests } = await import("../app-config/store.js");
   resetAppConfigForTests();
 }
+
+function runInActionExecutionFrame<T>(
+  storage: typeof import("../action-frame.js").actionExecutionStorage,
+  frame: ActionExecutionFrame,
+  run: () => T,
+): T {
+  if (!storage) throw new Error("No AsyncLocalStorage.");
+  return storage.run({ frame, failures: new WeakMap() }, run);
+}
+
+function transactionForTest(exec: DbExec): NonNullable<DbExec["transaction"]> {
+  if (!exec.transaction)
+    throw new Error("Database transaction is unavailable.");
+  return exec.transaction.bind(exec);
+}
+
+describe("action cancellation at database dispatch", () => {
+  it("rejects a cancelled query before recording or dispatching its SQL", async () => {
+    const [{ withDbTimeout }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const controller = new AbortController();
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    const dispatch = vi.fn(async () => ({ rows: [] }));
+    controller.abort();
+
+    await expect(
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        withDbTimeout("query", dispatch, 1_000, undefined, {
+          sql: "UPDATE settings SET value = 1",
+        }),
+      ),
+    ).rejects.toMatchObject({ name: "AbortError" });
+    expect(dispatch).not.toHaveBeenCalled();
+    expect(frame.writeObserved).toBe(false);
+  });
+
+  it("does not count timeout setup as an action write", async () => {
+    const [{ withDbTimeout }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool" },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+
+    await runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+      withDbTimeout("query", async () => ({ rows: [] }), 1_000, undefined, {
+        sql: "UPDATE settings SET value = 1",
+        noteStatement: false,
+      }),
+    );
+    expect(frame.writeObserved).toBe(false);
+  });
+});
 
 describe("PGlite dev reloads", () => {
   const processState = process as NodeJS.Process & {
@@ -142,6 +213,36 @@ describe("PGlite dev reloads", () => {
     }
   });
 
+  it("does not begin a PGlite transaction after cancellation", async () => {
+    const transaction = vi.fn(async (run: (tx: unknown) => Promise<unknown>) =>
+      run({ query: vi.fn() }),
+    );
+    const client = { transaction, close: vi.fn(async () => {}) };
+    const [{ pgliteDrizzleClient }, { actionExecutionStorage }] =
+      await Promise.all([import("./client.js"), import("../action-frame.js")]);
+    const controller = new AbortController();
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    controller.abort();
+
+    await expect(
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        pgliteDrizzleClient("pglite:memory", client).transaction(
+          async () => {},
+        ),
+      ),
+    ).rejects.toMatchObject({ name: "AbortError" });
+    expect(transaction).not.toHaveBeenCalled();
+    await client.close();
+  });
+
   it("does not enter a PGlite transaction callback after cancellation", async () => {
     let releaseTransaction!: () => void;
     const transactionReleased = new Promise<void>((resolve) => {
@@ -151,11 +252,13 @@ describe("PGlite dev reloads", () => {
     const transactionStarted = new Promise<void>((resolve) => {
       signalTransactionStarted = resolve;
     });
-    const transaction = vi.fn(async (run: (tx: any) => Promise<unknown>) => {
-      signalTransactionStarted();
-      await transactionReleased;
-      return run({ query: vi.fn(async () => ({ rows: [] })) });
-    });
+    const transaction = vi.fn(
+      async (run: (tx: unknown) => Promise<unknown>) => {
+        signalTransactionStarted();
+        await transactionReleased;
+        return run({ query: vi.fn(async () => ({ rows: [] })) });
+      },
+    );
     const client = { transaction, close: vi.fn(async () => {}) };
     const [{ pgliteDrizzleClient }, { actionExecutionStorage }] =
       await Promise.all([import("./client.js"), import("../action-frame.js")]);
@@ -170,8 +273,9 @@ describe("PGlite dev reloads", () => {
       writeObserved: false,
     };
     let callbackEntered = false;
-    const invocation = actionExecutionStorage!.run(
-      { frame, failures: new WeakMap() },
+    const invocation = runInActionExecutionFrame(
+      actionExecutionStorage,
+      frame,
       () =>
         pgliteDrizzleClient("pglite:memory", client).transaction(async () => {
           callbackEntered = true;
@@ -2352,8 +2456,8 @@ describe("Neon foreground statement budgets", () => {
     };
 
     await expect(
-      actionExecutionStorage!.run({ frame, failures: new WeakMap() }, () =>
-        exec.transaction!(async () => {
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        transactionForTest(exec)(async () => {
           controller.abort();
         }),
       ),
@@ -2406,8 +2510,8 @@ describe("Neon foreground statement budgets", () => {
     };
 
     await expect(
-      actionExecutionStorage!.run({ frame, failures: new WeakMap() }, () =>
-        exec.transaction!(async () => undefined),
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        transactionForTest(exec)(async () => undefined),
       ),
     ).rejects.toMatchObject({ name: "AbortError" });
 
@@ -2456,8 +2560,8 @@ describe("Neon foreground statement budgets", () => {
     let callbackEntered = false;
 
     await expect(
-      actionExecutionStorage!.run({ frame, failures: new WeakMap() }, () =>
-        exec.transaction!(async () => {
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        transactionForTest(exec)(async () => {
           callbackEntered = true;
         }),
       ),
@@ -2517,8 +2621,8 @@ describe("Neon foreground statement budgets", () => {
     };
 
     await expect(
-      actionExecutionStorage!.run({ frame, failures: new WeakMap() }, () =>
-        exec.transaction!((tx) =>
+      runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+        transactionForTest(exec)((tx) =>
           tx.execute({
             sql: "UPDATE settings SET value = 1",
             timeoutMs: 4_000,
@@ -2556,7 +2660,7 @@ describe("Neon foreground statement budgets", () => {
     });
     const pool = {
       options: { max: 2 },
-      begin: vi.fn(async (run: (tx: any) => Promise<unknown>) => {
+      begin: vi.fn(async (run: (tx: unknown) => Promise<unknown>) => {
         beginStarted();
         await beginReleased;
         return run({ unsafe: vi.fn() });
@@ -2583,10 +2687,11 @@ describe("Neon foreground statement budgets", () => {
       writeObserved: false,
     };
     let callbackEntered = false;
-    const invocation = actionExecutionStorage!.run(
-      { frame, failures: new WeakMap() },
+    const invocation = runInActionExecutionFrame(
+      actionExecutionStorage,
+      frame,
       () =>
-        exec.transaction!(async () => {
+        transactionForTest(exec)(async () => {
           callbackEntered = true;
         }),
     );
@@ -2931,7 +3036,7 @@ describe("db/client postgres-js request pool recovery", () => {
     "does not start a %s transaction after cancellation",
     async (runtime) => {
       if (runtime === "worker") vi.stubGlobal("__cf_env", {});
-      const begin = vi.fn(async (run: (tx: any) => Promise<unknown>) =>
+      const begin = vi.fn(async (run: (tx: unknown) => Promise<unknown>) =>
         run({ unsafe: vi.fn() }),
       );
       const pool = Object.assign(() => undefined, {
@@ -2960,8 +3065,8 @@ describe("db/client postgres-js request pool recovery", () => {
       let callbackEntered = false;
 
       await expect(
-        actionExecutionStorage!.run({ frame, failures: new WeakMap() }, () =>
-          exec.transaction!(async () => {
+        runInActionExecutionFrame(actionExecutionStorage, frame, () =>
+          transactionForTest(exec)(async () => {
             callbackEntered = true;
           }),
         ),

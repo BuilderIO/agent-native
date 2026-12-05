@@ -6,13 +6,17 @@ import {
   currentActionAutomation,
   currentActionOriginCaller,
   noteObservedWrite,
+  throwIfCurrentActionAborted,
   observingWrites,
   withoutWriteObservation,
   type ActionExecutionFrame,
 } from "./action-frame.js";
 import { defineAction } from "./action.js";
 
-function frame(parent?: ActionExecutionFrame): ActionExecutionFrame {
+function frame(
+  parent?: ActionExecutionFrame,
+  signal?: AbortSignal,
+): ActionExecutionFrame {
   return {
     key: {},
     run: async () => undefined,
@@ -21,6 +25,7 @@ function frame(parent?: ActionExecutionFrame): ActionExecutionFrame {
     changeEntered: false,
     writeObserved: false,
     ...(parent ? { parent } : {}),
+    ...(signal ? { context: { caller: "tool", signal } } : {}),
   };
 }
 
@@ -33,6 +38,23 @@ function inFrame<T>(current: ActionExecutionFrame, fn: () => T): T {
 }
 
 const pause = () => new Promise((resolve) => setTimeout(resolve, 1));
+
+describe("throwIfCurrentActionAborted", () => {
+  it("checks cancellation through enclosing action frames", () => {
+    const controller = new AbortController();
+    const root = frame(undefined, controller.signal);
+    const nested = frame(root);
+    controller.abort();
+
+    expect(() => inFrame(nested, throwIfCurrentActionAborted)).toThrow(
+      /aborted/i,
+    );
+  });
+
+  it("allows frames without a cancellation signal", () => {
+    expect(() => inFrame(frame(), throwIfCurrentActionAborted)).not.toThrow();
+  });
+});
 
 describe("noteObservedWrite", () => {
   it("does nothing outside an action call", () => {

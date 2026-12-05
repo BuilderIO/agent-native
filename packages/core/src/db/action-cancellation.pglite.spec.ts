@@ -65,6 +65,7 @@ describe("action cancellation at database dispatch", () => {
       const client = await getPgliteClient(databaseUrl);
       const clientQuery = vi.spyOn(client, "query");
       const executeOriginal = exec.execute.bind(exec);
+      // raw-sql-ok: the test observes SQL generated from its fixed fixtures.
       const execute = vi
         .spyOn(exec, "execute")
         .mockImplementation(async (statement) => {

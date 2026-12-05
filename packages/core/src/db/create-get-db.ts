@@ -280,8 +280,6 @@ function scopeDrizzlePreparedQuery(
       ) {
         return (...args: unknown[]) =>
           withDrizzleTransactionQuery(queue, () => {
-            // A driver-level hook cannot see this: inside a transaction the
-            // driver is handed a raw client, so the statement is read here.
             noteSqlStatement(
               (prepareArgs[0] as { sql?: unknown } | undefined)?.sql,
             );
@@ -633,6 +631,7 @@ function drizzleTransactionExec(
     let inFlight: Promise<any> | undefined;
     let result: any;
     try {
+      // raw-sql-ok: forwards a Drizzle-prepared query to the database observer.
       result = await withDbTimeout(
         "query",
         () => {
@@ -730,7 +729,7 @@ function scopeDbExecToDrizzleTransactions<T extends object>(
                               runInActiveDrizzleTransactionScope(
                                 { queue: transactionQueue, transaction },
                                 () =>
-                                  (run as (transaction: any) => unknown)(
+                                  (run as (transaction: unknown) => unknown)(
                                     scopeDbExecToDrizzleTransactions(
                                       transaction,
                                       transactionQueue,
@@ -756,7 +755,7 @@ function scopeDbExecToDrizzleTransactions<T extends object>(
             queryQueue,
             (transaction, nestedQueue) =>
               withDbExec(drizzleTransactionExec(transaction, nestedQueue), () =>
-                (run as (transaction: any) => unknown)(
+                (run as (transaction: unknown) => unknown)(
                   scopeDbExecToDrizzleTransactions(transaction, nestedQueue),
                 ),
               ),

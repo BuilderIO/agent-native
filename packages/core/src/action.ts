@@ -2836,7 +2836,7 @@ function wrapRunWithAudit(
             ...(!omitFromPersistedHistory ? { result } : {}),
           };
       if (ctx?.deferAudit) ctx.deferAudit(audit);
-      else await recordActionAudit(audit);
+      else await runOutsideActionInvocation(() => recordActionAudit(audit));
     } catch {
       // Recorder failed to load/run — never affect the action.
     }

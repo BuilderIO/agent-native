@@ -129,6 +129,28 @@ describe("the public action entry", () => {
 });
 
 describe("throwIfActionAborted", () => {
+  it("checks the active action frame when no context is supplied", async () => {
+    const { actionExecutionStorage } = await import("./action-frame.js");
+    if (!actionExecutionStorage) throw new Error("No AsyncLocalStorage.");
+    const controller = new AbortController();
+    const frame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool" as const, signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    controller.abort();
+
+    expect(() =>
+      actionExecutionStorage.run({ frame, failures: new WeakMap() }, () =>
+        throwIfActionAborted(),
+      ),
+    ).toThrow(/aborted/i);
+  });
+
   it("lets a custom action checkpoint its context after an awaited operation", async () => {
     const controller = new AbortController();
     let actionStarted!: () => void;
