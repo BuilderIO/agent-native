@@ -156,7 +156,13 @@ test("DTCG JSON import updates the token list and shows success feedback", async
   await expect(
     page.getByText("Imported 1 tokens", { exact: true }),
   ).toBeVisible();
+  // oracle-change: token rows are named by their CSS name and the swatch trigger sits in an aria-hidden slot, so the row and its imported value are asserted instead.
+  const row = page.getByRole("treeitem", {
+    name: "color-primary",
+    exact: true,
+  });
+  await expect(row).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Edit Color Primary", exact: true }),
-  ).toBeVisible();
+    row.getByRole("button", { name: "Value of color-primary", exact: true }),
+  ).toHaveText("#2563eb");
 });

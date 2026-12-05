@@ -892,8 +892,9 @@ test.describe("groups", () => {
       const startX = rect.x + rect.width * 0.9;
       const hit = await page.evaluate(
         ({ x, y }) => {
+          // oracle-change: the Opacity slider is the knob's range input, which carries no explicit role attribute
           const slider = document.querySelector<HTMLElement>(
-            '[role="slider"][aria-label="Opacity"]',
+            'input[type="range"][aria-label="Opacity"]',
           );
           const target = document.elementFromPoint(x, y);
           return {
@@ -1204,7 +1205,8 @@ test.describe("groups", () => {
     const startY = box.y + box.height / 2;
     const startHit = await opacityTrack(opacity).evaluate(
       (track, { x, y }) => {
-        const slider = track.querySelector('[role="slider"]');
+        // oracle-change: the Opacity slider is the knob's range input, which carries no explicit role attribute
+        const slider = track.querySelector('input[type="range"]');
         const target = document.elementFromPoint(x, y);
         return {
           sliderHit: Boolean(target && track.contains(target)),
