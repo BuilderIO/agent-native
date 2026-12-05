@@ -180,15 +180,11 @@ describe("AISDKEngine OpenAI Chat Completions with tools on a gateway", () => {
   it.each([
     { model: "gpt-6-luna", effort: undefined, expected: "none" },
     { model: "gpt-6-luna", effort: "low", expected: "none" },
-    { model: "gpt-6-2-sol", effort: undefined, expected: undefined },
-    { model: "gpt-6-2-sol", effort: "low", expected: undefined },
-    { model: "gpt-6-1-sol", effort: undefined, expected: undefined },
-    { model: "openai/gpt-6-astra", effort: "high", expected: undefined },
   ])(
-    "sends reasoning effort $expected for $model with requested effort $effort",
+    "keeps Chat Completions and sends $expected for $model with requested effort $effort",
     async ({ model, effort, expected }) => {
       const { streamText } = mockAiSdk();
-      mockOpenAIProvider();
+      const { provider, chatModel } = mockOpenAIProvider();
 
       const { createAISDKEngine } = await import("./ai-sdk-engine.js");
       const engine = createAISDKEngine("openai", {
@@ -205,9 +201,46 @@ describe("AISDKEngine OpenAI Chat Completions with tools on a gateway", () => {
         }),
       );
 
-      const openai = streamText.mock.calls[0][0].providerOptions?.openai;
-      expect(openai?.reasoningEffort).toBe(expected);
-      expect(openai?.forceReasoning).toBe(true);
+      expect(provider.chat).toHaveBeenCalledWith(model);
+      const call = streamText.mock.calls[0][0];
+      expect(call.model).toBe(chatModel);
+      expect(call.providerOptions?.openai?.reasoningEffort).toBe(expected);
+      expect(call.providerOptions?.openai?.forceReasoning).toBe(true);
+    },
+  );
+
+  it.each([
+    { model: "gpt-6-2-sol", effort: undefined, expected: undefined },
+    { model: "gpt-6-2-sol", effort: "low", expected: "low" },
+    { model: "gpt-6-1-sol", effort: "high", expected: "high" },
+    { model: "openai/gpt-6-astra", effort: "medium", expected: "medium" },
+  ])(
+    "sends $model to the Responses API with requested effort $effort, never none",
+    async ({ model, effort, expected }) => {
+      const { streamText } = mockAiSdk();
+      const { provider, responsesModel } = mockOpenAIProvider();
+
+      const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+      const engine = createAISDKEngine("openai", {
+        apiKey: "sk-test",
+        baseUrl: CUSTOM_BASE_URL,
+      });
+
+      await drain(
+        engine.stream({
+          ...BASE_STREAM_OPTIONS,
+          model,
+          tools: [TOOL],
+          reasoningEffort: effort as never,
+        }),
+      );
+
+      expect(provider).toHaveBeenCalledWith(model);
+      expect(provider.chat).not.toHaveBeenCalled();
+      const call = streamText.mock.calls[0][0];
+      expect(call.model).toBe(responsesModel);
+      expect(call.providerOptions?.openai?.reasoningEffort).toBe(expected);
+      expect(call.providerOptions?.openai?.forceReasoning).toBeUndefined();
     },
   );
 
