@@ -10,6 +10,7 @@ import { withShareLinkAttribution } from "@agent-native/core/client/sharing";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { normalizeDocumentTitle } from "@agent-native/core/shared";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { isBoardFile } from "@shared/board-file";
 import { type CodeLayerSource } from "@shared/code-layer";
 import { assertDesignHtmlEditIntegrity } from "@shared/html-integrity";
 import type { LayoutGrid } from "@shared/layout-grid";
@@ -220,6 +221,8 @@ export function useEditorFilesAndSaving({
     applyTweaksAsync,
     duplicateDesignMutation,
     migrateBoardObjectsMutation,
+    designPages,
+    currentPageId,
     pendingLocalFileContentsSnapshot,
     scheduleVisualEditSnapshotPublication,
   } = editorGenerationAndAccess;
@@ -1478,9 +1481,13 @@ export function useEditorFilesAndSaving({
   }, [canvasFrameGeometryById]);
 
   const boardFileId = useMemo(() => {
+    const pageBoard = files.find((file) => isBoardFile(file.filename));
+    if (pageBoard) return pageBoard.id;
     const raw = (designDataJson as Record<string, unknown>).boardFileId;
-    return typeof raw === "string" && raw.length > 0 ? raw : undefined;
-  }, [designDataJson]);
+    return typeof raw === "string" && raw.length > 0 && designPages.length < 2
+      ? raw
+      : undefined;
+  }, [designDataJson, designPages.length, files]);
   const boardFileIdRef = useRef(boardFileId);
   boardFileIdRef.current = boardFileId;
 
@@ -1489,18 +1496,26 @@ export function useEditorFilesAndSaving({
     // A widget write grant covers only the design's own saves, never this migration.
     if (!id || !canEditDesign || shellMode || widgetEmbed) return;
     if (boardFileId) return;
-    if (migrateBoardTriggeredRef.current === id) return;
-    migrateBoardTriggeredRef.current = id;
-    migrateBoardObjectsMutation.mutate({ designId: id } as any, {
-      onSuccess: () => {
-        void queryClient.invalidateQueries({
-          queryKey: designMetadataQueryKey(id),
-        });
+    const triggerKey = `${id}:${currentPageId ?? ""}`;
+    if (migrateBoardTriggeredRef.current === triggerKey) return;
+    migrateBoardTriggeredRef.current = triggerKey;
+    migrateBoardObjectsMutation.mutate(
+      {
+        designId: id,
+        ...(currentPageId ? { pageId: currentPageId } : {}),
+      } as any,
+      {
+        onSuccess: () => {
+          void queryClient.invalidateQueries({
+            queryKey: designMetadataQueryKey(id),
+          });
+        },
       },
-    });
+    );
   }, [
     boardFileId,
     canEditDesign,
+    currentPageId,
     id,
     migrateBoardObjectsMutation,
     queryClient,

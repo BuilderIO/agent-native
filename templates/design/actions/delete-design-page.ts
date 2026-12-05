@@ -1,6 +1,6 @@
 import { defineAction, fail } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -8,6 +8,7 @@ import {
   effectivePageId,
   ensureDesignPages,
 } from "../server/lib/design-pages.js";
+import { isBoardFile } from "../shared/board-file.js";
 
 export default defineAction({
   mcpAnnotations: {
@@ -33,15 +34,32 @@ export default defineAction({
         statusCode: 409,
       });
     }
-    const files = await getDb()
-      .select({ pageId: schema.designFiles.pageId })
-      .from(schema.designFiles)
-      .where(eq(schema.designFiles.designId, designId));
-    if (files.some((file) => effectivePageId(file.pageId, pages) === pageId)) {
+    const pageFiles = (
+      await getDb()
+        .select({
+          id: schema.designFiles.id,
+          filename: schema.designFiles.filename,
+          pageId: schema.designFiles.pageId,
+        })
+        .from(schema.designFiles)
+        .where(eq(schema.designFiles.designId, designId))
+    ).filter((file) => effectivePageId(file.pageId, pages) === pageId);
+    if (pageFiles.some((file) => !isBoardFile(file.filename))) {
       fail("The page still holds frames", {
         errorCode: "page_not_empty",
         statusCode: 409,
       });
+    }
+    const boardIds = pageFiles.map((file) => file.id);
+    if (boardIds.length > 0) {
+      await getDb()
+        .delete(schema.designFiles)
+        .where(
+          and(
+            eq(schema.designFiles.designId, designId),
+            inArray(schema.designFiles.id, boardIds),
+          ),
+        );
     }
     await getDb()
       .delete(schema.designPages)
