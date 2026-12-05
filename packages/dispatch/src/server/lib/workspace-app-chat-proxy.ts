@@ -1,5 +1,9 @@
 import { createHash } from "node:crypto";
 
+import {
+  ActionContractError,
+  isActionContractError,
+} from "@agent-native/core/action";
 import { getOrgContext } from "@agent-native/core/org";
 import {
   getAppProductionUrl,
@@ -21,6 +25,15 @@ import {
 } from "./mcp-gateway.js";
 
 const TARGET_CHAT_PATH = "/_agent-native/agent-chat";
+
+function isWorkspaceOrganizationDomainUnavailable(
+  error: unknown,
+): error is ActionContractError {
+  return (
+    isActionContractError(error) &&
+    error.errorCode === "workspace_organization_domain_unavailable"
+  );
+}
 /**
  * Browser-supplied document target selectors never cross the chat proxy.
  */
@@ -187,6 +200,7 @@ async function mintChatSession(
   try {
     return await createWorkspaceSsoEmbedSessionForWorkspaceAppChat(appId);
   } catch (ssoError) {
+    if (isWorkspaceOrganizationDomainUnavailable(ssoError)) throw ssoError;
     if (
       ssoError &&
       typeof ssoError === "object" &&
@@ -439,6 +453,9 @@ export function createWorkspaceAppChatProxyHandler(
         fetchImpl,
       });
     } catch (error) {
+      if (isWorkspaceOrganizationDomainUnavailable(error)) {
+        return proxyErrorResponse(error.statusCode, error.message);
+      }
       console.warn("[dispatch] workspace app chat proxy could not connect", {
         app: parsed.appId,
         error: errorMessage(error),

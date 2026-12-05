@@ -1,3 +1,4 @@
+import { ActionContractError } from "@agent-native/core/action";
 import { getRequestContext } from "@agent-native/core/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -472,6 +473,31 @@ describe("workspace app chat proxy", () => {
     const second = await reader.read();
     expect(new TextDecoder().decode(second.value)).toBe("second");
     expect((await reader.read()).done).toBe(true);
+  });
+
+  it("returns the workspace domain conflict without trying the app grant", async () => {
+    const message = "Workspace organization domain is unavailable.";
+    mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat.mockRejectedValue(
+      new ActionContractError(message, {
+        errorCode: "workspace_organization_domain_unavailable",
+        statusCode: 409,
+      }),
+    );
+    const fetchImpl = stubFetch(() => new Response("ok", { status: 200 }));
+    const handler = createWorkspaceAppChatProxyHandler({ fetchImpl });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics", {
+        method: "POST",
+      }),
+    );
+
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({ error: message });
+    expect(
+      mocks.createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat,
+    ).not.toHaveBeenCalled();
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it("falls back to the Dispatch app-grant mint before giving up", async () => {
