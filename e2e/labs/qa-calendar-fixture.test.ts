@@ -26,8 +26,13 @@ let prepareCalendarQaFixture:
       refused?: "connected-account";
     }>)
   | undefined;
+let shouldPrepareCalendarQaFixture:
+  | ((app: string, readOnlyMode: boolean) => boolean)
+  | undefined;
 try {
-  ({ prepareCalendarQaFixture } = await import("./qa-calendar-fixture.ts"));
+  ({ prepareCalendarQaFixture, shouldPrepareCalendarQaFixture } = await import(
+    "./qa-calendar-fixture.ts"
+  ));
 } catch (error) {
   if (
     !(error instanceof Error) ||
@@ -41,6 +46,13 @@ function fixtureHelper() {
   assert.equal(typeof prepareCalendarQaFixture, "function");
   return prepareCalendarQaFixture!;
 }
+
+test("prepares writable Calendar-2 targets and skips unrelated or read-only targets", () => {
+  assert.equal(typeof shouldPrepareCalendarQaFixture, "function");
+  assert.equal(shouldPrepareCalendarQaFixture!("calendar-2", false), true);
+  assert.equal(shouldPrepareCalendarQaFixture!("calendar-2", true), false);
+  assert.equal(shouldPrepareCalendarQaFixture!("forms-2", false), false);
+});
 
 test("seeds an empty QA account using its display time zone and reloads", async () => {
   let seedInput: unknown;

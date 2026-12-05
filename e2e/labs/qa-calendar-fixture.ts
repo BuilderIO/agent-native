@@ -10,6 +10,13 @@ export interface CalendarQaFixtureSeedResult {
   refused?: "connected-account";
 }
 
+export function shouldPrepareCalendarQaFixture(
+  app: string,
+  readOnlyMode: boolean,
+) {
+  return app === "calendar-2" && !readOnlyMode;
+}
+
 export async function prepareCalendarQaFixture(input: {
   now: Date;
   displayTimeZone: string | null;

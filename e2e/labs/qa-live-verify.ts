@@ -10,6 +10,7 @@ import {
 } from "./qa-build-evidence.ts";
 import {
   prepareCalendarQaFixture,
+  shouldPrepareCalendarQaFixture,
   type CalendarQaFixtureSeedResult,
 } from "./qa-calendar-fixture.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
@@ -692,7 +693,7 @@ async function main() {
       if (buildEvidence.before) receipt.servedSha = buildEvidence.before.sha;
     }
     await shot(page, "before");
-    if (emailLinkMode && !readOnlyMode && target.app === "calendar-2") {
+    if (shouldPrepareCalendarQaFixture(target.app, readOnlyMode)) {
       await timed("prepare Calendar-2 QA calendar", async () => {
         const settings = await callAction<{
           displayTimeZones?: { id: string; role: string }[];
