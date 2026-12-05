@@ -809,3 +809,69 @@ describe("resolveSelfDispatchBaseUrl inside a request", () => {
     ).toBe("https://deploy-preview-7--app.example.test");
   });
 });
+
+describe("resolveDeploymentBaseUrl on Vercel", () => {
+  const clearedKeys = [
+    "DEPLOY_PRIME_URL",
+    "DEPLOY_URL",
+    "URL",
+    "APP_URL",
+    "VITE_APP_URL",
+    "BETTER_AUTH_URL",
+    "VITE_BETTER_AUTH_URL",
+    "AGENT_NATIVE_SELF_DISPATCH_URL",
+    "APP_BASE_PATH",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_PROJECT_PRODUCTION_URL",
+    "VERCEL_URL",
+  ];
+
+  beforeEach(() => {
+    for (const key of clearedKeys) vi.stubEnv(key, "");
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL", "1");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("uses the production alias when APP_URL is unset", () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "app.example.com");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+
+    expect(resolveDeploymentBaseUrl()).toBe("https://app.example.com");
+    expect(resolveSelfDispatchBaseUrl()).toBe("https://app.example.com");
+  });
+
+  it("uses this deployment's own URL on a preview", () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "app.example.com");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+
+    expect(resolveDeploymentBaseUrl()).toBe("https://app-abc123.vercel.app");
+  });
+
+  it("keeps the configured app URL ahead of the Vercel variables", () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+    vi.stubEnv("APP_URL", "https://custom.example.org");
+
+    expect(resolveDeploymentBaseUrl()).toBe("https://custom.example.org");
+  });
+
+  it("gets the configured app base path", () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+    vi.stubEnv("APP_BASE_PATH", "/starter");
+
+    expect(resolveDeploymentBaseUrl()).toBe(
+      "https://app-abc123.vercel.app/starter",
+    );
+  });
+
+  it("still throws in production when no URL is known at all", () => {
+    expect(() => resolveDeploymentBaseUrl()).toThrow(/Self-dispatch requires/);
+  });
+});

@@ -74,7 +74,7 @@ function normalizePlatformUrl(value: string | undefined): string | undefined {
   }
 }
 
-function vercelDeploymentUrl(): string | undefined {
+export function vercelDeploymentUrl(): string | undefined {
   const branchUrl = getAppConfig().runtime.vercelBranchUrl;
   const production = resolveDeployEnvironment() === "production";
   const candidates = production
