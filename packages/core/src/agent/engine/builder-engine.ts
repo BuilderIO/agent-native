@@ -402,7 +402,6 @@ class BuilderEngine implements AgentEngine {
           ? mapReasoningEffort(thinkingBudget)
           : undefined),
     );
-    // The gateway rejects this parameter on tool requests for this model.
     const requestReasoningEffort =
       tools.length > 0 && /^gpt-6-luna$/i.test(model)
         ? undefined
