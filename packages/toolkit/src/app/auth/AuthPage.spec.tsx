@@ -338,6 +338,25 @@ describe("AuthPage", () => {
     expect(html).toContain('id="use-password-link"');
   });
 
+  it("renders every selector the live QA harness drives to sign in", async () => {
+    const { QA_SIGN_IN_PATH, QA_SIGN_IN_SELECTORS } =
+      await import("../../../../../e2e/labs/qa-sign-in-selectors.ts");
+    const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
+    const html = renderToString(<AuthPage {...props} />);
+
+    expect(QA_SIGN_IN_PATH).toBe("/sign-in");
+    for (const selector of Object.values(QA_SIGN_IN_SELECTORS)) {
+      expect(selector).toMatch(/^#[\w-]+$/);
+      expect(html).toContain(`id="${selector.slice(1)}"`);
+    }
+    expect(html).toMatch(
+      new RegExp(`<input[^>]*id="${QA_SIGN_IN_SELECTORS.email.slice(1)}"`),
+    );
+    expect(html).toMatch(
+      new RegExp(`<button[^>]*id="${QA_SIGN_IN_SELECTORS.submit.slice(1)}"`),
+    );
+  });
+
   it("keeps the magic-link entry subtitle honest about the controls it renders", () => {
     const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
     const html = renderToString(<AuthPage {...props} />);
