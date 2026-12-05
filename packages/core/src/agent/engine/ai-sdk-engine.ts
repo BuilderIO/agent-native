@@ -580,7 +580,7 @@ class AISDKEngine implements AgentEngine {
       });
       if (openAiEffort) {
         providerOpts.openai = {
-          ...((providerOpts.openai as object) ?? {}),
+          ...(providerOpts.openai as object | undefined),
           reasoningEffort: openAiEffort,
         };
       }
