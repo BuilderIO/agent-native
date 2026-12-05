@@ -357,15 +357,28 @@ describe("AuthPage", () => {
     );
   });
 
-  it("renders the controls a user can reach first disabled until the page hydrates", () => {
-    const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
-    const html = renderToString(<AuthPage {...props} />);
-    const tag = (id: string) =>
-      html.match(new RegExp(`<(?:button|input)[^>]*id="${id}"[^>]*>`))?.[0] ??
-      "";
+  it("renders every sign-in form and tab disabled until the page hydrates", () => {
+    for (const authMode of ["magic-link", "password"] as const) {
+      const props = propsFromHtml(getOnboardingHtml({ authMode }));
+      const html = renderToString(<AuthPage {...props} />);
+      const forms = [...html.matchAll(/<form\b[^>]*>(?:<fieldset\b[^>]*>)?/g)];
 
-    expect(tag("use-password-link")).toMatch(/\sdisabled(?:=|\s|>)/);
-    expect(tag("m-email")).toMatch(/\sreadonly(?:=|\s|>)/i);
+      expect(forms.length).toBeGreaterThan(0);
+      for (const [opening] of forms) {
+        expect(opening).toMatch(/<fieldset\b[^>]*\sdisabled=""/);
+      }
+    }
+
+    const html = renderToString(
+      <AuthPage
+        {...propsFromHtml(getOnboardingHtml({ authMode: "password" }))}
+      />,
+    );
+    for (const id of ["auth-signup-tab", "auth-login-tab"]) {
+      expect(html).toMatch(
+        new RegExp(`<button[^>]*id="${id}"[^>]*\\sdisabled=""`),
+      );
+    }
   });
 
   it("keeps the magic-link entry subtitle honest about the controls it renders", () => {
