@@ -493,7 +493,10 @@ describe("workspace app chat proxy", () => {
     );
 
     expect(response.status).toBe(409);
-    expect(await response.json()).toEqual({ error: message });
+    expect(await response.json()).toEqual({
+      error: message,
+      errorCode: "workspace_organization_domain_unavailable",
+    });
     expect(
       mocks.createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat,
     ).not.toHaveBeenCalled();

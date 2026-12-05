@@ -377,14 +377,21 @@ function upstreamRequestHeaders(
   return headers;
 }
 
-function proxyErrorResponse(status: number, message: string): Response {
-  return new Response(JSON.stringify({ error: message }), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
+function proxyErrorResponse(
+  status: number,
+  message: string,
+  errorCode?: string,
+): Response {
+  return new Response(
+    JSON.stringify({ error: message, ...(errorCode ? { errorCode } : {}) }),
+    {
+      status,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
     },
-  });
+  );
 }
 
 export function createWorkspaceAppChatProxyHandler(
@@ -454,7 +461,11 @@ export function createWorkspaceAppChatProxyHandler(
       });
     } catch (error) {
       if (isWorkspaceOrganizationDomainUnavailable(error)) {
-        return proxyErrorResponse(error.statusCode, error.message);
+        return proxyErrorResponse(
+          error.statusCode,
+          error.message,
+          error.errorCode,
+        );
       }
       console.warn("[dispatch] workspace app chat proxy could not connect", {
         app: parsed.appId,
