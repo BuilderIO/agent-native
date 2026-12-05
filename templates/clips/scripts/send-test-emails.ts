@@ -1,6 +1,9 @@
 import { getEmailProvider, isEmailConfigured } from "@agent-native/core/server";
 
-import { sendClipsTransactionalEmail } from "../server/lib/transactional-email-templates.js";
+import {
+  composeRecapCopy,
+  sendClipsTransactionalEmail,
+} from "../server/lib/transactional-email-templates.js";
 
 function argValue(args: string[], name: string): string | undefined {
   const index = args.indexOf(`--${name}`);
@@ -42,11 +45,19 @@ export default async function main(args: string[]): Promise<void> {
       humanViews: 9,
       agentSessions: 4,
     },
-    copy: {
-      heroLine: "9 people watched your clip. 4 agents read it.",
-      agentBreakdown: "3 from Claude · 1 from ChatGPT",
-      completionNote: "71% average completion · most stopped at 4:12",
-    },
+    copy: composeRecapCopy({
+      humanViews: 9,
+      agentSessions: 4,
+      topClip: {
+        humanViews: 9,
+        completedPct: 71,
+        dropOffMs: 252_000,
+        agentBreakdown: [
+          { agentLabel: "Claude", sessions: 3 },
+          { agentLabel: "ChatGPT", sessions: 1 },
+        ],
+      },
+    }),
   });
   console.log(`Sent monthly-recap to ${to}`);
 }
