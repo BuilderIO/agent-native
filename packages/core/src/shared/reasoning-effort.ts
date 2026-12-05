@@ -142,10 +142,14 @@ export function isGPTReasoningModel(model: string) {
   return /^gpt-[56]/.test(id) || /^o\d/.test(id);
 }
 
+export function isGPTSolOrAstraModel(model: string) {
+  const id = model.toLowerCase().replace(/^openai\//, "");
+  return /^gpt-[56][\w.-]*-(?:sol|astra)\b/.test(id);
+}
+
 export function acceptsNoReasoningWithTools(model: string | undefined) {
   if (!model) return true;
-  const id = model.toLowerCase().replace(/^openai\//, "");
-  return !/^gpt-[56][\w.-]*-(?:sol|astra)\b/.test(id);
+  return !isGPTSolOrAstraModel(model);
 }
 
 function claudeOpusAtLeast(
@@ -271,10 +275,7 @@ function claudeAcceptsSamplingParams(model: string) {
 
 // OpenAI's reasoning models reject temperature and top_p ("Unsupported parameter"); the sol and astra variants keep them.
 function gptAcceptsSamplingParams(model: string) {
-  const id = model.toLowerCase().replace(/^openai\//, "");
-  return (
-    !isGPTReasoningModel(id) || /^gpt-[56][\w.-]*-(?:sol|astra)\b/.test(id)
-  );
+  return !isGPTReasoningModel(model) || isGPTSolOrAstraModel(model);
 }
 
 export function allowsSamplingParams(args: {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  acceptsNoReasoningWithTools,
   allowsSamplingParams,
   DEFAULT_REASONING_EFFORT,
   getReasoningEffortOptionsForModel,
@@ -219,6 +220,19 @@ describe("allowsSamplingParams", () => {
     ]) {
       expect(allowsSamplingParams({ model, thinkingEnabled: false })).toBe(
         false,
+      );
+    }
+  });
+
+  it("treats sol and astra the same way for tools and for sampling", () => {
+    for (const [model, solOrAstra] of [
+      ["gpt-5-sol", true],
+      ["openai/gpt-5.1-astra", true],
+      ["gpt-5", false],
+    ] as const) {
+      expect(acceptsNoReasoningWithTools(model)).toBe(!solOrAstra);
+      expect(allowsSamplingParams({ model, thinkingEnabled: false })).toBe(
+        solOrAstra,
       );
     }
   });
