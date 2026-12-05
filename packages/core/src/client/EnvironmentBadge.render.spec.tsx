@@ -316,7 +316,7 @@ describe("EnvironmentBadge render", () => {
 
     const hideButton = [
       ...document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
-    ].find((item) => item.textContent?.includes("Hide badge")); // oracle-change: the switcher is now a Base UI menu, so Hide badge is a menu item without the button styling
+    ].find((item) => item.textContent.includes("Hide badge")); // oracle-change: the switcher is now a Base UI menu, so Hide badge is a menu item without the button styling
     expect(hideButton).not.toBeUndefined();
 
     act(() => hideButton?.click());
