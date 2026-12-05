@@ -7841,8 +7841,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     lastShieldModifierCycleTarget = null;
   }
   var hoveredSpacingHandleKey = "";
-  // Set while an inspector spacing field is hovered or focused: lights every
-  // handle of that kind on the selected layer without the pointer being on it.
   var spacingPreviewKind = "";
   var spacingHoverClearTimer: ReturnType<typeof setTimeout> | null = null;
   var lastSpacingPointerPoint: { x: number; y: number } | null = null;

@@ -1,6 +1,5 @@
 export type SpacingPreviewKind = "margin" | "padding";
 
-/** Lights a spacing kind on the selected layer in every canvas screen; "" clears it. */
 export function postSpacingPreview(kind: SpacingPreviewKind | ""): void {
   if (typeof document === "undefined") return;
   document

@@ -737,8 +737,6 @@ describe("LayoutContextProperties interactions", () => {
       } as ElementInfo;
 
       await act(async () => {
-        // Containers get margin from the Layout section's size rows only; the
-        // auto layout controls no longer repeat it.
         root.render(
           <LayoutSection
             element={element}

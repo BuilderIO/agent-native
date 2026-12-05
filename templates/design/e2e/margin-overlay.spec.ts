@@ -60,7 +60,8 @@ test("dragging a margin handle writes the inspector value as one undo step", asy
     .node("m-child")
     .locator("xpath=ancestor::html//*[@data-spacing-key='margin:top']");
   await expect(handle).toBeVisible();
-  const box = (await handle.boundingBox())!;
+  const box = await handle.boundingBox();
+  if (!box) throw new Error("margin handle has no box");
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   await app.page.mouse.move(x, y);
