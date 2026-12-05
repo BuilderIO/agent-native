@@ -1956,17 +1956,10 @@ export default {
     pendingVisualStyles: {
       applyAria: "保留中のビジュアルスタイル編集を適用",
       applyButton: "スタイルを適用",
-      applySharedEdits: "編集内容を適用",
-      reviewSuggestion: "提案を確認",
       previewLabel: "ビジュアル編集",
       description: "変更をソースに適用",
       applyDesignUpdates: "適用",
-      applying: "適用中…",
-      verifying: "ソースとランタイムを検証中…",
-      retryWithAgent: "ソース検証を再試行",
       copyPrompt: "エージェントにプロンプトをコピー",
-      copyAgentPrompt: "エージェントプロンプトをコピー",
-      copyFullPrompt: "完全なプロンプトをコピー",
       clearEdits: "破棄",
       abortPreview: "プレビューを中止して操作",
       agentMessage:

@@ -117,20 +117,6 @@ export function VisualEditApplyHint({
     hasLocalClearableEdits ||
     Boolean(remoteVisualEditPending && remoteEdit?.canClear);
 
-  const labelKey = applyingViaHost
-    ? "designEditor.pendingVisualStyles.applying"
-    : verifying
-      ? "designEditor.pendingVisualStyles.verifying"
-      : pendingStructureVerificationStatus === "conflict"
-        ? "designEditor.pendingVisualStyles.retryWithAgent"
-        : !canApply
-          ? "designEditor.pendingVisualStyles.copyAgentPrompt"
-          : remoteVisualEditSuggestion
-            ? "designEditor.pendingVisualStyles.reviewSuggestion"
-            : remotePrompt
-              ? "designEditor.pendingVisualStyles.applySharedEdits"
-              : "designEditor.pendingVisualStyles.applyDesignUpdates";
-
   return (
     <ToolHint
       data-design-pending-visual-style-toolbar
@@ -163,7 +149,7 @@ export function VisualEditApplyHint({
                   void handleCopyPendingVisualStylePrompt(remotePrompt, true)
           }
         >
-          {t(labelKey)}
+          {t("designEditor.pendingVisualStyles.applyDesignUpdates")}
         </Button>
       </ToolHintActions>
     </ToolHint>

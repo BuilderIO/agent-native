@@ -1972,17 +1972,10 @@ export default {
     pendingVisualStyles: {
       applyAria: "Appliquer les modifications visuelles de style en attente",
       applyButton: "Appliquer les styles",
-      applySharedEdits: "Appliquer les modifications",
-      reviewSuggestion: "Examiner la suggestion",
       previewLabel: "Modifications visuelles",
       description: "Appliquer les modifications à la source",
       applyDesignUpdates: "Appliquer",
-      applying: "Application…",
-      verifying: "Vérification de la source et du runtime…",
-      retryWithAgent: "Réessayer la vérification de la source",
       copyPrompt: "Copier le prompt vers votre agent",
-      copyAgentPrompt: "Copier le prompt de l’agent",
-      copyFullPrompt: "Copier le prompt complet",
       clearEdits: "Ignorer",
       abortPreview: "Annuler l’aperçu et interagir",
       agentMessage:

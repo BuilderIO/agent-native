@@ -1977,17 +1977,10 @@ export default {
     pendingVisualStyles: {
       applyAria: "Ausstehende visuelle Stiländerungen anwenden",
       applyButton: "Stile anwenden",
-      applySharedEdits: "Änderungen anwenden",
-      reviewSuggestion: "Vorschlag prüfen",
       previewLabel: "Visuelle Änderungen",
       description: "Änderungen in den Quellcode übernehmen",
       applyDesignUpdates: "Anwenden",
-      applying: "Wird angewendet…",
-      verifying: "Quelle und Laufzeit werden überprüft…",
-      retryWithAgent: "Quellprüfung wiederholen",
       copyPrompt: "Prompt an deinen Agent kopieren",
-      copyAgentPrompt: "Agentenprompt kopieren",
-      copyFullPrompt: "Vollständigen Prompt kopieren",
       clearEdits: "Verwerfen",
       abortPreview: "Vorschau abbrechen und interagieren",
       agentMessage:
