@@ -5494,6 +5494,44 @@ describe("realDataFinalGuard", () => {
     });
   });
 
+  it("leaves dbt date checks out of turns that ran no dbt query", () => {
+    const runStartedAt = Date.parse("2026-11-30T19:00:00.000Z");
+    const firstPartyCall = {
+      name: "query-agent-native-analytics",
+      input: { sql: "SELECT event_date, COUNT(*) AS n FROM analytics_events" },
+    };
+    const firstPartyResult = {
+      name: "query-agent-native-analytics",
+      isError: false,
+      content: JSON.stringify({
+        rows: [{ event_date: "2026-11-01", n: 120 }],
+        schema: [
+          { name: "event_date", type: "STRING" },
+          { name: "n", type: "INTEGER" },
+        ],
+        backend: "bigquery",
+      }),
+    };
+    const result = realDataFinalGuard(
+      guardContext({
+        userText: [
+          "1a. Per day from 1 Nov to today: count of pageview events and",
+          "    distinct sessions with a pageview.",
+          "1b. Give hourly pageview counts for 22–26 Nov.",
+          "1c. Over the same period, count pageviews by `app` and by hostname.",
+          "1d. Before vs after 24 Nov: the share of pageviews by `navigation_type`.",
+          "1e. Show pageviews per day for 20–27 Nov.",
+          "1f. From 10 Dec 2025 to today: list the date ranges with no pageviews.",
+        ].join("\n"),
+        draftText: "There were 120 pageviews on 1 Nov.",
+        runStartedAt,
+        toolCalls: [firstPartyCall],
+        toolResults: [firstPartyResult],
+      }),
+    );
+    expect(result).toBeNull();
+  });
+
   it("requires the dbt result range to match its query input and explicit dates", () => {
     const requestedRange = {
       startDate: "2026-10-05",
@@ -6420,19 +6458,52 @@ describe("realDataFinalGuard", () => {
   });
 
   it("fails closed on invalid explicit dates in a year-ago comparison", () => {
-    const result = realDataFinalGuard(
-      guardContext({
-        userText:
-          "Compare activation rate from 2026-13-01 to 2026-13-07 vs the equivalent period one year ago.",
-        draftText: "The activation rate was 42%.",
-        runStartedAt: Date.UTC(2026, 9, 1, 23, 59),
-        toolCalls: [],
-        toolResults: [],
-      }),
-    );
+    const evaluate = (
+      toolCalls: AgentLoopFinalResponseGuardContext["toolCalls"],
+      toolResults: AgentLoopFinalResponseGuardContext["toolResults"],
+    ) =>
+      realDataFinalGuard(
+        guardContext({
+          userText:
+            "Compare activation rate from 2026-13-01 to 2026-13-07 vs the equivalent period one year ago.",
+          draftText: "The activation rate was 42%.",
+          runStartedAt: Date.UTC(2026, 9, 1, 23, 59),
+          toolCalls,
+          toolResults,
+        }),
+      );
+    const rolledOver = { startDate: "2027-01-01", endDate: "2027-01-07" };
+    const rolledOverYearAgo = {
+      startDate: "2026-01-01",
+      endDate: "2026-01-07",
+    };
 
-    expect(result).toMatchObject({
+    expect(
+      evaluate(
+        [
+          dbtMetricCall(rolledOver, [], "current"),
+          dbtMetricCall(rolledOverYearAgo, [], "year-ago"),
+        ],
+        [
+          dbtMetricResult(
+            { groupBy: [], timeRange: rolledOver },
+            undefined,
+            {},
+            "current",
+          ),
+          dbtMetricResult(
+            { groupBy: [], timeRange: rolledOverYearAgo },
+            undefined,
+            {},
+            "year-ago",
+          ),
+        ],
+      ),
+    ).toMatchObject({
       retryMessage: expect.stringContaining("same bounded date range"),
+    });
+    expect(evaluate([], [])).toMatchObject({
+      retryMessage: expect.stringContaining("no real source query ran"),
     });
   });
 

@@ -22,6 +22,10 @@ import {
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
+import {
+  QA_SIGN_IN_PATH,
+  QA_SIGN_IN_SELECTORS,
+} from "./qa-sign-in-selectors.ts";
 
 type Step =
   | { goto: string }
@@ -330,12 +334,71 @@ function qaSlotEmail(qaSlot = slot): string {
   return `qa-fleet-${qaSlot}@${serverId}.mailosaur.net`.toLowerCase();
 }
 
+const DIAGNOSED_SIGN_IN_STAGES = [
+  "navigate to the sign-in page",
+  "wait for the sign-in form",
+  "fill the sign-in email",
+  "submit the sign-in form",
+  "wait for the magic-link confirmation",
+];
+
+class QaSignInError extends Error {
+  diagnostics?: Record<string, unknown>;
+  constructor(message: string, diagnostics?: Record<string, unknown>) {
+    super(message);
+    this.diagnostics = diagnostics;
+  }
+}
+
+async function bestEffort<T>(work: Promise<T>): Promise<T | "unavailable"> {
+  // coercion-ok: diagnostics are best effort and the sign-in failure is thrown right after
+  return work.catch(() => "unavailable" as const);
+}
+
+async function collectSignInDiagnostics(
+  page: Page,
+  stage: string,
+  error: unknown,
+) {
+  const url = (() => {
+    try {
+      const u = new URL(page.url());
+      return u.origin + u.pathname;
+    } catch {
+      return "unknown";
+    }
+  })();
+  const diagnostics = {
+    stage,
+    url,
+    cause: (error instanceof Error ? error.message : String(error))
+      .split("\n")[0]
+      .slice(0, 300),
+    title: await bestEffort(page.title()),
+    text: await bestEffort(
+      page.evaluate(() =>
+        document.body.innerText.replace(/\s+/g, " ").slice(0, 400),
+      ),
+    ),
+    present: await bestEffort(
+      page.evaluate(
+        (selectors) =>
+          Object.fromEntries(
+            selectors.map((s) => [s, !!document.querySelector(s)]),
+          ),
+        Object.values(QA_SIGN_IN_SELECTORS),
+      ),
+    ),
+  };
+  return diagnostics;
+}
+
 async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
   let stage = "prepare the QA mailbox";
   try {
     const email = qaSlotEmail(qaSlot);
     stage = "navigate to the sign-in page";
-    await page.goto(`${appBase}/sign-in`, {
+    await page.goto(`${appBase}${QA_SIGN_IN_PATH}`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
@@ -344,16 +407,16 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
       throw new Error("unexpected sign-in origin");
     stage = "wait for the sign-in form";
     await page
-      .locator("#magic-link-form")
+      .locator(QA_SIGN_IN_SELECTORS.form)
       .waitFor({ state: "visible", timeout: 30_000 });
     stage = "fill the sign-in email";
-    await page.locator("#m-email").fill(email);
+    await page.locator(QA_SIGN_IN_SELECTORS.email).fill(email);
     const requestedAt = Date.now();
     stage = "submit the sign-in form";
-    await page.locator("#magic-link-submit").click({ timeout: 30_000 });
+    await page.locator(QA_SIGN_IN_SELECTORS.submit).click({ timeout: 30_000 });
     stage = "wait for the magic-link confirmation";
     await page
-      .locator("#magic-link-success")
+      .locator(QA_SIGN_IN_SELECTORS.success)
       .waitFor({ state: "visible", timeout: 30_000 });
     stage = "receive the QA email";
     const message = await waitForVerificationEmail(
@@ -384,8 +447,13 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     );
     stage = "verify the QA browser identity";
     await assertQaIdentity(page, email);
-  } catch {
-    throw new Error(formatQaEmailLinkFailure(stage));
+  } catch (error) {
+    throw new QaSignInError(
+      formatQaEmailLinkFailure(stage),
+      DIAGNOSED_SIGN_IN_STAGES.includes(stage)
+        ? await collectSignInDiagnostics(page, stage, error)
+        : undefined,
+    );
   }
 }
 
@@ -681,7 +749,7 @@ async function main() {
         const msg =
           err instanceof Error ? err.message.split("\n")[0] : String(err);
         steps.push({ step: label, ok: false, ms: Date.now() - t, error: msg });
-        throw new Error(`${label}: ${msg}`);
+        throw new Error(`${label}: ${msg}`, { cause: err });
       }
     };
 
@@ -770,6 +838,9 @@ async function main() {
     const signInFailed = steps.some(
       (step) => step.step === qaEmailLinkSignInStep && !step.ok,
     );
+    if (err instanceof Error && err.cause instanceof QaSignInError) {
+      receipt.signInDiagnostics = err.cause.diagnostics;
+    }
     failure =
       emailLinkMode && !identityVerified && !signInFailed
         ? formatQaEmailLinkFailure(setupStage)

@@ -2723,7 +2723,11 @@ function buildChecks(
 
   return {
     lint: workspaceChanged || instructionsChanged || guardScriptsChanged,
-    typecheck: workspaceChanged,
+    typecheck:
+      workspaceChanged ||
+      changedPaths.some(
+        (path) => path.startsWith("scripts/") && path.endsWith(".ts"),
+      ),
     fast_tests: fastTestsChanged || instructionsChanged,
     content:
       contentChanged ||
