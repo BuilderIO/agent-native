@@ -38,6 +38,11 @@
   .design-property-inspector-section h3 {
     margin: 0;
   }
+  /* An empty section's title is a button that adds its first row; its padding
+     must not move the label off the column the populated title sits on. */
+  .design-property-inspector-section h3 > .button {
+    margin-inline-start: calc(-1 * var(--space-2));
+  }
   .design-property-inspector-property-actions,
   .design-property-inspector-instance-heading,
   .design-property-inspector-instance-heading span,
@@ -104,9 +109,17 @@
     margin-inline-end: var(--_field-end-offset);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .design-property-inspector-section
+    > .inspector-content
+    > .design-property-inspector-triplet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .design-property-inspector-position-pair
     > .design-property-inspector-transform {
     margin-inline-end: calc(-1 * var(--_field-end-offset));
+  }
+  .design-property-inspector .design-property-inspector-triplet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .design-property-inspector .inspector-grid > button:nth-child(3),
   .design-property-inspector .inspector-grid > .col-span-2 + button {

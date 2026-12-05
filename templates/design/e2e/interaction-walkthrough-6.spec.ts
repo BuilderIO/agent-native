@@ -50,18 +50,27 @@ async function selectLayer(app: App, name: string) {
   await expandAllLayers(app.page);
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true })
+    // oracle-change: Layers rows are single treeitem elements, not buttons
+    .getByRole("treeitem", { name, exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual([name]);
 }
 
 async function useTool(page: Page, name: ToolbarTool) {
   await selectTool(page, name);
-  await expect(
-    page
-      .locator("[data-design-bottom-toolbar]")
-      .locator(`button[aria-label="${name}"]`),
-  ).toHaveAttribute("aria-pressed", "true");
+  const frameGroup = page.locator(
+    '[data-design-bottom-toolbar] [data-design-toolbar-group="frame"]',
+  );
+  // oracle-change: Frame arms the group's main button; a shape armed from the Frame menu marks the group's options button
+  if (name === "Frame" || name === "Page") {
+    await expect(
+      frameGroup.getByRole("button", { name: "Frame", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  } else {
+    await expect(
+      frameGroup.locator("[data-toolbar-disclosure]"),
+    ).toHaveAttribute("data-pressed", "");
+  }
 }
 
 /** Page pixels are whole numbers; this returns the design point the pointer really reaches. */
@@ -244,7 +253,8 @@ test("Shift-dragging the Frame tool inside a screen draws a square frame in that
 
   await page
     .getByRole("tree", { name: "Layers" })
-    .locator('[role="treeitem"][aria-selected="true"] [data-layer-row-button]')
+    // oracle-change: the selected Layers row is the treeitem itself
+    .locator('[role="treeitem"][aria-selected="true"]')
     .dblclick();
   const input = page.getByRole("tree", { name: "Layers" }).locator("input");
   await input.fill("Icon grid");
@@ -301,7 +311,14 @@ test("ArrowRight nudges the selected frame 1px right and moves nothing else", as
 }) => {
   const id = await openFixture(app, ICON_GRID_HTML);
   const before = await app.savedNodes(id);
-  await selectLayer(app, "Icon grid");
+  // oracle-change: a focused Layers row owns the arrow keys for tree navigation, so the frame is selected on the canvas to nudge it
+  const rect = await app.designRect("icon-grid");
+  const point = await app.pagePoint(
+    rect.x + rect.width / 2,
+    rect.y + rect.height / 2,
+  );
+  await app.page.mouse.click(point.x, point.y);
+  await expect.poll(() => app.selectedLayers()).toEqual(["Icon grid"]);
 
   await app.page.keyboard.press("ArrowRight");
 

@@ -1,5 +1,20 @@
 import { useT } from "@agent-native/core/client/i18n";
 import type { ReviewComment } from "@agent-native/core/review";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@agent-native/toolkit/ui/base-ui/item";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import type { ReviewAgentRequest } from "@shared/review-agent";
 import {
   IconAlertCircle,
@@ -11,14 +26,6 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import {
   freshResultRemainingMs,
   reviewAgentModelName,
@@ -26,7 +33,6 @@ import {
   statusPresentation,
   type ReviewAgentStatusIcon,
 } from "@/lib/review-agent/review-agent-status";
-import { cn } from "@/lib/utils";
 
 interface ThreadForStatus {
   root: ReviewComment;
@@ -47,52 +53,49 @@ export interface ReviewAgentRequestStatusProps {
   onRetry?: ((request: ReviewAgentRequest) => void) | undefined;
 }
 
-const ICON_CLASS = "size-3.5 shrink-0";
-
 function StatusIcon({ icon }: { icon: ReviewAgentStatusIcon }) {
   switch (icon) {
     case "spinner":
-      return <Spinner className={ICON_CLASS} />;
+      return <Spinner />;
     case "replied":
-      return <IconMessageCheck className={ICON_CLASS} aria-hidden />;
+      return <IconMessageCheck aria-hidden />;
     case "suggested":
-      return <IconBulb className={ICON_CLASS} aria-hidden />;
+      return <IconBulb aria-hidden />;
     case "applied":
-      return <IconCircleCheck className={ICON_CLASS} aria-hidden />;
+      return <IconCircleCheck aria-hidden />;
     case "needs-input":
-      return <IconAlertCircle className={ICON_CLASS} aria-hidden />;
+      return <IconAlertCircle aria-hidden />;
     case "failed":
-      return (
-        <IconAlertTriangle
-          className={`${ICON_CLASS} text-destructive`}
-          aria-hidden
-        />
-      );
+      return <IconAlertTriangle className="text-fg-danger" aria-hidden />;
     case "cancelled":
-      return <IconCircleOff className={ICON_CLASS} aria-hidden />;
+      return <IconCircleOff aria-hidden />;
   }
 }
 
 function StatusFrame({
   status,
   className,
+  icon,
+  title,
   children,
 }: {
   status: string;
   className: string | undefined;
-  children: ReactNode;
+  icon: ReactNode;
+  title: ReactNode;
+  children?: ReactNode;
 }) {
   return (
-    <div
+    <Item
+      size="xs"
       role="status"
       data-review-agent-status={status}
-      className={cn(
-        "flex items-center gap-2 px-3 pt-3 text-xs text-muted-foreground",
-        className,
-      )}
+      className={className}
     >
-      {children}
-    </div>
+      <ItemMedia>{icon}</ItemMedia>
+      <ItemContent>{title}</ItemContent>
+      {children ? <ItemActions>{children}</ItemActions> : null}
+    </Item>
   );
 }
 
@@ -129,14 +132,18 @@ export function ReviewAgentRequestStatus({
 
   if (starting) {
     return (
-      <StatusFrame status="starting" className={className}>
-        <Spinner className={ICON_CLASS} />
-        <span className="min-w-0 flex-1 truncate">
-          {t("review.agent.working", {
-            agent: startingAgentName ?? t("review.agent.fallbackName"),
-          })}
-        </span>
-      </StatusFrame>
+      <StatusFrame
+        status="starting"
+        className={className}
+        icon={<Spinner />}
+        title={
+          <ItemTitle>
+            {t("review.agent.working", {
+              agent: startingAgentName ?? t("review.agent.fallbackName"),
+            })}
+          </ItemTitle>
+        }
+      />
     );
   }
   if (!request || !shouldShowStatus(request, thread, Date.now())) return null;
@@ -147,28 +154,32 @@ export function ReviewAgentRequestStatus({
     ? t(presentation.labelKey, { agent })
     : t(presentation.labelKey);
   return (
-    <StatusFrame status={request.status} className={className}>
-      <StatusIcon icon={presentation.icon} />
-      {presentation.tooltipKey ? (
-        <TooltipProvider delayDuration={300}>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <span className="min-w-0 flex-1 truncate" tabIndex={0}>
+    <StatusFrame
+      status={request.status}
+      className={className}
+      icon={<StatusIcon icon={presentation.icon} />}
+      title={
+        presentation.tooltipKey ? (
+          <TooltipProvider delay={300}>
+            <Tooltip>
+              <TooltipTrigger render={<ItemTitle tabIndex={0} />}>
                 {label}
-              </span>
-            </TooltipTrigger>
-            <TooltipContent>{t(presentation.tooltipKey)}</TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      ) : (
-        <span className="min-w-0 flex-1 truncate">{label}</span>
-      )}
+              </TooltipTrigger>
+              <TooltipPopup>{t(presentation.tooltipKey)}</TooltipPopup>
+            </Tooltip>
+          </TooltipProvider>
+        ) : (
+          <ItemTitle>{label}</ItemTitle>
+        )
+      }
+    >
       {presentation.canRetry && onRetry ? (
         <Button
           type="button"
           variant="ghost"
-          size="xs"
+          size="sm"
           onClick={() => onRetry(request)}
+          color="gray"
         >
           {t("review.agent.retry")}
         </Button>
@@ -177,8 +188,9 @@ export function ReviewAgentRequestStatus({
         <Button
           type="button"
           variant="ghost"
-          size="xs"
+          size="sm"
           onClick={() => onOpen(request)}
+          color="gray"
         >
           {t("review.agent.openChat")}
         </Button>
@@ -187,9 +199,10 @@ export function ReviewAgentRequestStatus({
         <Button
           type="button"
           variant="ghost"
-          size="xs"
+          size="sm"
           disabled={stopping}
           onClick={() => onStop(request)}
+          color="gray"
         >
           {t("review.agent.cancel")}
         </Button>

@@ -144,7 +144,7 @@ function declaration(
 function fontFamilyCss(font: PasteFont): string {
   const name = /^-?[A-Za-z_][\w-]*$/.test(font.family)
     ? font.family
-    : `'${font.family.replace(/['\;{}<>]/g, "")}'`;
+    : `'${font.family.replace(/[';{}<>]/g, "")}'`;
   const rest =
     font.fallback && /^[\w\s,'"-]+$/.test(font.fallback)
       ? font.fallback

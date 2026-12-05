@@ -1,5 +1,7 @@
 A Button runs an action, such as saving a document or adding a row. Its text names what will happen. Inside a form, an explicit `type="submit"` routes activation through the form’s submit handler.
 
+A label wider than its button ellipsizes inside the button’s padding on both sides, and the icon keeps its size. Keep the full text in the accessible name or a tooltip.
+
 During `loading`, the button keeps its name and intrinsic width, displays a spinner and prevents another activation. An icon beside a visible label can be decorative.
 
 ```tsx

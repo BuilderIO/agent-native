@@ -2,6 +2,7 @@
 import {
   act,
   cleanup,
+  createEvent,
   fireEvent,
   render,
   screen,
@@ -11,7 +12,7 @@ import { createRef } from "react";
 import { createPortal } from "react-dom";
 import { afterEach, expect, it, vi } from "vitest";
 
-import { LayerTree } from "./layer-tree.js";
+import { LayerTree, type LayerTreeHandle } from "./layer-tree.js";
 
 afterEach(cleanup);
 
@@ -447,6 +448,427 @@ it("delivers fine scroll events without rendering the same row labels again", ()
     fireEvent.scroll(tree);
     expect(screen.getByRole("treeitem", { name: "Layer 400" })).toBeTruthy();
     expect(screen.queryByRole("treeitem", { name: "Layer 200" })).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it("reports the gesture behind each selection to the host and leaves the result to it", () => {
+  const onItemSelect = vi.fn();
+  const onSelectionChange = vi.fn();
+  render(
+    <LayerTree
+      {...props}
+      expanded={["page"]}
+      selection={["card"]}
+      onItemSelect={onItemSelect}
+      onSelectionChange={onSelectionChange}
+    />,
+  );
+  fireEvent.click(screen.getByText("Footer"), { shiftKey: true });
+  expect(onItemSelect).toHaveBeenLastCalledWith({
+    id: "footer",
+    range: true,
+    additive: false,
+    source: "pointer",
+  });
+  fireEvent.click(screen.getByText("Card"), { metaKey: true });
+  expect(onItemSelect).toHaveBeenLastCalledWith({
+    id: "card",
+    range: false,
+    additive: true,
+    source: "pointer",
+  });
+  const footer = screen.getByRole("treeitem", { name: "Footer" });
+  fireEvent.keyDown(footer, { key: " ", shiftKey: true });
+  expect(onItemSelect).toHaveBeenLastCalledWith({
+    id: "footer",
+    range: true,
+    additive: false,
+    source: "keyboard",
+  });
+  const card = screen.getByRole("treeitem", { name: "Card" });
+  onItemSelect.mockClear();
+  expect(fireEvent.keyDown(card, { key: "Enter" })).toBe(true);
+  expect(onItemSelect).not.toHaveBeenCalled();
+  expect(fireEvent.keyDown(card, { key: "a", ctrlKey: true })).toBe(true);
+  expect(onSelectionChange).not.toHaveBeenCalled();
+});
+
+it("keeps heading rows out of selection while they still expand", () => {
+  const onSelectionChange = vi.fn();
+  const layers = [
+    {
+      id: "head",
+      parentId: null,
+      name: "Code",
+      container: true,
+      selectable: false,
+    },
+    { id: "child", parentId: "head", name: "Child" },
+    { id: "after", parentId: null, name: "After" },
+  ];
+  render(
+    <LayerTree
+      {...props}
+      items={layers}
+      defaultExpanded={["head"]}
+      onSelectionChange={onSelectionChange}
+    />,
+  );
+  const head = screen.getByRole("treeitem", { name: "Code" });
+  expect(head.hasAttribute("aria-selected")).toBe(false);
+  expect(head.hasAttribute("draggable") && head.getAttribute("draggable")).toBe(
+    "false",
+  );
+  fireEvent.click(head);
+  expect(onSelectionChange).not.toHaveBeenCalled();
+  act(() => head.focus());
+  fireEvent.keyDown(head, { key: "ArrowDown" });
+  fireEvent.keyDown(screen.getByRole("treeitem", { name: "Child" }), {
+    key: "ArrowDown",
+    shiftKey: true,
+  });
+  expect(onSelectionChange).toHaveBeenLastCalledWith(["child", "after"]);
+  Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+    configurable: true,
+    value: vi.fn(),
+  });
+  try {
+    fireEvent.keyDown(head, { key: "ArrowLeft" });
+    expect(screen.queryByRole("treeitem", { name: "Child" })).toBeNull();
+  } finally {
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+  }
+});
+
+it("shows a disclosure for pending children and can hide it on empty containers", () => {
+  const layers = [
+    { id: "empty", parentId: null, name: "Empty", container: true },
+    {
+      id: "pending",
+      parentId: null,
+      name: "Pending",
+      container: true,
+      childrenPending: true,
+    },
+  ];
+  const view = render(<LayerTree {...props} items={layers} />);
+  expect(screen.getAllByRole("button", { name: "expand" })).toHaveLength(2);
+  view.rerender(
+    <LayerTree {...props} items={layers} showEmptyDisclosure={false} />,
+  );
+  expect(
+    screen
+      .getByRole("treeitem", { name: "Empty" })
+      .hasAttribute("aria-expanded"),
+  ).toBe(false);
+  expect(screen.getAllByRole("button", { name: "expand" })).toHaveLength(1);
+  fireEvent.keyDown(screen.getByRole("treeitem", { name: "Pending" }), {
+    key: "ArrowRight",
+  });
+  expect(
+    screen
+      .getByRole("treeitem", { name: "Pending" })
+      .getAttribute("aria-expanded"),
+  ).toBe("true");
+});
+
+it("expands or collapses a whole subtree from the disclosure with Alt", () => {
+  const onExpandedChange = vi.fn();
+  const layers = [
+    { id: "a", parentId: null, name: "A", container: true },
+    { id: "b", parentId: "a", name: "B", container: true },
+    { id: "c", parentId: "b", name: "C" },
+    { id: "d", parentId: "a", name: "D" },
+  ];
+  const view = render(
+    <LayerTree
+      {...props}
+      items={layers}
+      expanded={["x"]}
+      onExpandedChange={onExpandedChange}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "expand" }), {
+    altKey: true,
+  });
+  expect(onExpandedChange).toHaveBeenLastCalledWith(["x", "a", "b"]);
+  view.rerender(
+    <LayerTree
+      {...props}
+      items={layers}
+      expanded={["x", "a", "b"]}
+      onExpandedChange={onExpandedChange}
+    />,
+  );
+  const collapse = screen.getAllByRole("button", { name: "collapse" }).at(0);
+  if (!collapse) throw new Error("no collapse button");
+  fireEvent.click(collapse, { altKey: true });
+  expect(onExpandedChange).toHaveBeenLastCalledWith(["x"]);
+});
+
+it("reports hover, leave and context menu gestures with the row's layer", () => {
+  const onItemHover = vi.fn();
+  const onItemLeave = vi.fn();
+  const onItemContextMenu = vi.fn();
+  render(
+    <LayerTree
+      {...props}
+      onItemHover={onItemHover}
+      onItemLeave={onItemLeave}
+      onItemContextMenu={onItemContextMenu}
+    />,
+  );
+  const page = screen.getByRole("treeitem", { name: "Page" });
+  fireEvent.mouseEnter(page);
+  expect(onItemHover).toHaveBeenCalledWith(items[0]);
+  fireEvent.mouseLeave(page);
+  expect(onItemLeave).toHaveBeenCalledWith(items[0]);
+  fireEvent.contextMenu(page);
+  expect(onItemContextMenu).toHaveBeenCalledWith(items[0], expect.anything());
+});
+
+it("hands renames, visibility and locks to onItemChange instead of rewriting the list", () => {
+  const onItemChange = vi.fn();
+  const onItemsChange = vi.fn();
+  render(
+    <LayerTree
+      {...props}
+      onItemsChange={onItemsChange}
+      onItemChange={onItemChange}
+    />,
+  );
+  const page = screen.getByRole("treeitem", { name: "Page" });
+  fireEvent.click(within(page).getByRole("button", { name: "hide" }));
+  fireEvent.click(within(page).getByRole("button", { name: "lock" }));
+  fireEvent.keyDown(page, { key: "F2" });
+  const editor = screen.getByRole<HTMLInputElement>("textbox");
+  fireEvent.change(editor, { target: { value: "Home" } });
+  fireEvent.keyDown(editor, { key: "Enter" });
+  expect(onItemChange.mock.calls).toEqual([
+    [items[0], { hidden: true }],
+    [items[0], { locked: true }],
+    [items[0], { name: "Home" }],
+  ]);
+  expect(onItemsChange).not.toHaveBeenCalled();
+});
+
+it("toggles on mouse down and applies the same value to rows the pointer crosses", () => {
+  const onItemChange = vi.fn();
+  render(<LayerTree {...props} onItemChange={onItemChange} />);
+  const page = screen.getByRole("treeitem", { name: "Page" });
+  const footer = screen.getByRole("treeitem", { name: "Footer" });
+  const eye = within(page).getByRole("button", { name: "hide" });
+  const footerEye = within(footer).getByRole("button", { name: "hide" });
+  vi.spyOn(footerEye, "getBoundingClientRect").mockReturnValue(
+    new DOMRect(10, 0, 20, 20),
+  );
+  fireEvent.mouseDown(eye);
+  expect(onItemChange).toHaveBeenCalledTimes(1);
+  expect(page.getAttribute("draggable")).toBe("false");
+  fireEvent.mouseEnter(footer, { clientX: 100 });
+  expect(onItemChange).toHaveBeenCalledTimes(1);
+  fireEvent.mouseMove(footer, { clientX: 20 });
+  expect(onItemChange).toHaveBeenLastCalledWith(items[3], { hidden: true });
+  fireEvent.mouseUp(window);
+  expect(page.getAttribute("draggable")).toBe("true");
+  fireEvent.click(eye, { detail: 1 });
+  expect(onItemChange).toHaveBeenCalledTimes(2);
+});
+
+it("lets the host resolve drops, vetoing and marking them with the Alt key", () => {
+  const onMove = vi.fn();
+  const onDropTargetChange = vi.fn();
+  const canMove = vi.fn(
+    (move: { targetId: string }) => move.targetId !== "title",
+  );
+  render(
+    <LayerTree
+      {...props}
+      onItemsChange={undefined}
+      expanded={["page", "card"]}
+      onMove={onMove}
+      canMove={canMove}
+      getDropPlacement={() => "before"}
+      onDropTargetChange={onDropTargetChange}
+    />,
+  );
+  const source = screen.getByRole("treeitem", { name: "Footer" });
+  const target = screen.getByRole("treeitem", { name: "Card" });
+  const vetoed = screen.getByRole("treeitem", { name: "Title" });
+  const dataTransfer = { setData: vi.fn() };
+  fireEvent.dragStart(source, { dataTransfer });
+  fireEvent.dragOver(vetoed, { dataTransfer });
+  expect(vetoed.hasAttribute("data-drop")).toBe(false);
+  const withAlt = (event: Event) =>
+    Object.defineProperty(event, "altKey", { value: true });
+  fireEvent(target, withAlt(createEvent.dragOver(target, { dataTransfer })));
+  expect(target.getAttribute("data-drop")).toBe("before");
+  expect(onDropTargetChange).toHaveBeenLastCalledWith({
+    id: "card",
+    placement: "before",
+  });
+  fireEvent(target, withAlt(createEvent.drop(target, { dataTransfer })));
+  expect(onMove).toHaveBeenCalledWith({
+    ids: ["footer"],
+    targetId: "card",
+    placement: "before",
+    duplicate: true,
+  });
+  expect(onDropTargetChange).toHaveBeenLastCalledWith(null);
+});
+
+it("reports the dragged ids so the host can set a drag image", () => {
+  const onItemDragStart = vi.fn();
+  render(
+    <LayerTree
+      {...props}
+      selection={["page", "footer"]}
+      onItemDragStart={onItemDragStart}
+    />,
+  );
+  fireEvent.dragStart(screen.getByRole("treeitem", { name: "Footer" }), {
+    dataTransfer: { setData: vi.fn() },
+  });
+  expect(onItemDragStart).toHaveBeenCalledWith(expect.anything(), [
+    "page",
+    "footer",
+  ]);
+});
+
+it("moves a rename to the sibling the host picks when Tab is pressed", () => {
+  const onRenamingChange = vi.fn();
+  const onItemChange = vi.fn();
+  const renameSibling = vi.fn((_item: unknown, step: number) =>
+    step === 1 ? "footer" : null,
+  );
+  const view = render(
+    <LayerTree
+      {...props}
+      renaming="page"
+      onRenamingChange={onRenamingChange}
+      onItemChange={onItemChange}
+      renameSibling={renameSibling}
+    />,
+  );
+  const editor = screen.getByRole<HTMLInputElement>("textbox");
+  expect(document.activeElement).toBe(editor);
+  fireEvent.change(editor, { target: { value: "Home" } });
+  expect(fireEvent.keyDown(editor, { key: "Tab", shiftKey: true })).toBe(true);
+  expect(onRenamingChange).not.toHaveBeenCalled();
+  expect(fireEvent.keyDown(editor, { key: "Tab" })).toBe(false);
+  expect(onItemChange).toHaveBeenCalledWith(items[0], { name: "Home" });
+  expect(onRenamingChange).toHaveBeenCalledWith("footer");
+  view.rerender(
+    <LayerTree
+      {...props}
+      renaming="footer"
+      onRenamingChange={onRenamingChange}
+      renameSibling={renameSibling}
+    />,
+  );
+  expect(
+    within(screen.getByRole("treeitem", { name: "Footer" })).getByRole(
+      "textbox",
+    ),
+  ).toBeTruthy();
+});
+
+it("takes lock state per row when locks do not cascade", () => {
+  const layers = [
+    { id: "page", parentId: null, name: "Page", container: true, locked: true },
+    { id: "card", parentId: "page", name: "Card" },
+  ];
+  const view = render(
+    <LayerTree {...props} items={layers} defaultExpanded={["page"]} />,
+  );
+  const card = screen.getByRole("treeitem", { name: "Card" });
+  expect(card.getAttribute("draggable")).toBe("false");
+  expect(
+    within(card).getByRole<HTMLButtonElement>("button", { name: "unlock" })
+      .disabled,
+  ).toBe(true);
+  view.rerender(
+    <LayerTree
+      {...props}
+      items={layers}
+      defaultExpanded={["page"]}
+      cascadeLocks={false}
+    />,
+  );
+  expect(card.getAttribute("draggable")).toBe("true");
+  expect(
+    within(card).getByRole<HTMLButtonElement>("button", { name: "lock" })
+      .disabled,
+  ).toBe(false);
+});
+
+it("lets the host decorate rows, override rename and hide toggles per layer", () => {
+  const layers = [
+    {
+      id: "a",
+      parentId: null,
+      name: "A",
+      renamable: true,
+      locked: true,
+      lockable: false,
+    },
+    { id: "b", parentId: null, name: "B", hideable: false },
+  ];
+  render(
+    <LayerTree
+      {...props}
+      items={layers}
+      getRowProps={(item) => ({
+        className: "host-row",
+        "data-host-id": item.id,
+      })}
+    />,
+  );
+  const a = screen.getByRole("treeitem", { name: "A" });
+  expect(a.classList.contains("layer-tree-row")).toBe(true);
+  expect(a.classList.contains("host-row")).toBe(true);
+  expect(a.getAttribute("data-host-id")).toBe("a");
+  fireEvent.keyDown(a, { key: "F2" });
+  expect(screen.getByRole("textbox")).toBeTruthy();
+  expect(within(a).queryByRole("button", { name: /lock/ })).toBeNull();
+  expect(
+    within(screen.getByRole("treeitem", { name: "B" })).queryByRole("button", {
+      name: "hide",
+    }),
+  ).toBeNull();
+});
+
+it("exposes focus and reveal for rows outside the mounted window", () => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
+  try {
+    const layers = Array.from({ length: 1_000 }, (_, i) => ({
+      id: String(i),
+      name: "Layer " + i,
+      parentId: null,
+    }));
+    const handle = createRef<LayerTreeHandle>();
+    render(
+      <LayerTree
+        {...props}
+        items={layers}
+        viewportHeight={320}
+        handle={handle}
+      />,
+    );
+    expect(screen.queryByRole("treeitem", { name: "Layer 700" })).toBeNull();
+    act(() => handle.current?.focusItem("700"));
+    const row = screen.getByRole("treeitem", { name: "Layer 700" });
+    expect(document.activeElement).toBe(row);
+    act(() => handle.current?.revealItem("20"));
+    expect(screen.getByRole("treeitem", { name: "Layer 20" })).toBeTruthy();
   } finally {
     vi.unstubAllGlobals();
   }

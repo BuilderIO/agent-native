@@ -1,10 +1,10 @@
 import { openCommandMenu } from "@agent-native/toolkit/app/shared";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isBoardFile } from "@shared/board-file";
 import type { MotionPrototypeTransitionDecodeResult } from "@shared/motion-prototype-transition";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { visualEditPreviewForViewer } from "@shared/visual-edit-preview";
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "sonner";
 
 import type { IframeHotkeyPayload } from "@/components/design/design-canvas/iframe-events";
 import { recordDesignPerformance } from "@/components/design/design-trace";
@@ -525,12 +525,13 @@ export function useEditorScreenRendering({
         codeLayerSourceForScreen(screenId),
       );
       if (patch.status !== "applied") {
-        toast.error(
-          codeLayerPatchMessage(
+        toast.add({
+          type: "error",
+          title: codeLayerPatchMessage(
             patch.status === "failed" ? patch.reason : null,
             t("designEditor.patchProof.selectorMissing"),
           ),
-        );
+        });
         return false;
       }
       if (patch.content === content) return true;

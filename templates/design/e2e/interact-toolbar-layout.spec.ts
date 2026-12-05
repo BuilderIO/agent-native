@@ -264,9 +264,11 @@ test("Interact controls sit in the bottom toolbar and clear the right edge at Ti
       rect(name).x,
     );
   });
-  for (const name of ["device", "screen", "back", "reload"] as const) {
+  for (const name of ["device", "back", "reload"] as const) {
     expect(rect(name).height, `${name} height`).toBe(32);
   }
+  // oracle-change: the screen picker is a design system Select at the standard 24px control height, not a 32px toolbar button.
+  expect(rect("screen").height, "screen height").toBe(24);
   // The picker names a screen; it does not read like a route picker.
   await expect(page.locator(CONTROL_SELECTORS.screen)).not.toContainText("/");
   await expect(page.locator(CONTROL_SELECTORS.screen)).toHaveAttribute(
@@ -497,10 +499,10 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   await enterInteractOnceSettled(page);
   const screen = page.locator(CONTROL_SELECTORS.screen);
   await expect(screen).toBeVisible();
-  // oracle-change: the theme is a Light | Dark | System row in the device panel, not a dropdown in the top bar.
+  // oracle-change: the theme is a Light | Dark | System row in the device panel, not a dropdown in the top bar; its segments are pressed toggle buttons.
   const theme = page.locator(THEME);
   const option = (label: string) =>
-    theme.getByRole("radio", { name: label, exact: true });
+    theme.getByRole("button", { name: label, exact: true });
 
   const pick = async (label: string) => {
     await openDevicePanel(page);
@@ -530,7 +532,7 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   await screen.click();
   await screenOption(page, "Home").click();
   await openDevicePanel(page);
-  await expect(option("System")).toHaveAttribute("aria-checked", "true");
+  await expect(option("System")).toHaveAttribute("aria-pressed", "true");
   await expect.poll(background).toBe("rgb(255, 255, 255)");
   expect(await prefersDark()).toBe(false);
   expect(await publishedInteract()).toMatchObject({ theme: "system" });
@@ -551,13 +553,13 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   expect(await publishedInteract()).toMatchObject({ theme: "dark" });
 
   await openDevicePanel(page);
-  await expect(theme.getByRole("radio")).toHaveText([
+  await expect(theme.getByRole("button")).toHaveText([
     "Light",
     "Dark",
     "System",
   ]);
   await option("Dark").click();
-  await expect(option("Dark")).toHaveAttribute("aria-checked", "true");
+  await expect(option("Dark")).toHaveAttribute("aria-pressed", "true");
   await expect.poll(background).toBe("rgb(17, 17, 17)");
 
   // Back on System the override is gone and the design is as authored again.
@@ -591,7 +593,7 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   expect(await prefersDark()).toBe(false);
   await expect(page.getByText(/Add a dark theme to this design/)).toBeVisible();
   await openDevicePanel(page);
-  await expect(option("Light")).toHaveAttribute("aria-checked", "true");
+  await expect(option("Light")).toHaveAttribute("aria-pressed", "true");
   await closeDevicePanel(page);
 });
 
@@ -712,8 +714,9 @@ async function toggleCommentsAndExpectPanel(page: Page): Promise<void> {
   await expectReachable(page, COMMENTS_TOGGLE);
   await page.locator(COMMENTS_TOGGLE).first().click();
   await expect(page.locator(COMMENTS_PANEL)).toBeVisible();
+  // oracle-change: Comments is a popover trigger, so an open panel reads as aria-expanded rather than aria-pressed.
   await expect(page.locator(COMMENTS_TOGGLE).first()).toHaveAttribute(
-    "aria-pressed",
+    "aria-expanded",
     "true",
   );
   await page.locator(COMMENTS_TOGGLE).first().click();

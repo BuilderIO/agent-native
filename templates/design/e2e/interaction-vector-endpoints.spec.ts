@@ -69,7 +69,7 @@ async function selectVector(page: Page, nodeId: string) {
     nodeId === "endpoint-line" ? "Endpoint line" : "Endpoint arrow";
   const row = page.getByRole("treeitem").filter({ hasText: layerName }).first();
   await expect(row).toBeVisible();
-  await row.locator("[data-layer-row-button]").click({ force: true });
+  await row.click({ force: true });
   await expect(strokeSection(page)).toBeVisible();
   return vector;
 }
@@ -88,6 +88,7 @@ async function chooseEndpoint(
   await expect(listbox).toBeVisible();
   await listbox.getByRole("option", { name: label, exact: true }).click();
   await expect(trigger).toHaveText(label);
+  await expect(page.getByRole("listbox")).toHaveCount(0);
 }
 
 async function liveEndpoints(page: Page, nodeId: string) {

@@ -273,8 +273,9 @@ test("single-screen PDF download preserves localhost source pixels", async ({
     const rightPanel = exportPage.locator(
       '[data-design-chrome-region="right-panel"]',
     );
+    await rightPanel.getByRole("button", { name: "Add export" }).click();
     await expect(
-      rightPanel.getByRole("button", { name: "Export", exact: true }),
+      rightPanel.getByRole("button", { name: "Export 1 layer" }),
     ).toBeVisible();
     const formatSelect = rightPanel
       .getByRole("combobox")
@@ -283,7 +284,7 @@ test("single-screen PDF download preserves localhost source pixels", async ({
     await exportPage.getByRole("option", { name: "PDF", exact: true }).click();
 
     const pdf = await readDownload(exportPage, () =>
-      rightPanel.getByRole("button", { name: "Export", exact: true }).click(),
+      rightPanel.getByRole("button", { name: "Export 1 layer" }).click(),
     );
     expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
     expect([

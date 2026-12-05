@@ -5,6 +5,7 @@ import { IconUser } from "@tabler/icons-react";
 import {
   Avatar,
   AvatarFallback,
+  AvatarGroup,
   AvatarImage,
 } from "../../../src/ui/base-ui/avatar.js";
 import { propControls } from "../prop-controls.js";
@@ -83,5 +84,31 @@ export const States: Story = {
         </Avatar>
       ))}
     </div>
+  ),
+};
+
+/** `md` is 24px, the default; `lg` is 32px, for rows of people. */
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex items-center gap-3">
+      {avatarProps.size.values.map((size) => (
+        <Avatar key={size} size={size}>
+          <AvatarFallback>{size.toUpperCase()}</AvatarFallback>
+        </Avatar>
+      ))}
+    </div>
+  ),
+};
+
+/** Overlapping avatars, each ringed in the surface they sit on. */
+export const Group: Story = {
+  render: () => (
+    <AvatarGroup aria-label="3 people">
+      {["AL", "GH", "KJ"].map((initials) => (
+        <Avatar key={initials}>
+          <AvatarFallback>{initials}</AvatarFallback>
+        </Avatar>
+      ))}
+    </AvatarGroup>
   ),
 };

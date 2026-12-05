@@ -116,9 +116,7 @@ async function emptyBoardPoint(page: Page) {
 }
 
 function layerButton(page: Page, name: string) {
-  return layerRow(page, name).getByRole("button", {
-    name: layerButtonName(name),
-  });
+  return layerRow(page, name);
 }
 
 function layerRenameInput(page: Page) {
@@ -134,8 +132,7 @@ function screenLayerRow(page: Page, screenId: string) {
 function layerRowByNodeId(page: Page, nodeId: string) {
   return page
     .getByRole("tree", { name: "Layers" })
-    .locator(`[data-layer-row-button][data-layer-node-id="${nodeId}"]`)
-    .locator("xpath=ancestor::*[@role='treeitem']");
+    .locator(`[data-layer-row-button][data-layer-node-id="${nodeId}"]`);
 }
 
 async function layerRowBySourceNodeId(
@@ -169,9 +166,8 @@ async function layerRowBySourceNodeId(
 
 async function selectScreenLayer(page: Page, screenId: string) {
   const row = screenLayerRow(page, screenId);
-  const rowButton = row.locator("[data-layer-row-button]");
+  const rowButton = row;
   await expect(row).toHaveCount(1);
-  await expect(rowButton).toHaveCount(1);
   if ((await row.getAttribute("aria-selected")) !== "true") {
     await rowButton.click();
   }
@@ -187,9 +183,8 @@ async function selectScreenLayer(page: Page, screenId: string) {
 function layerRow(page: Page, name: string) {
   const tree = page.getByRole("tree", { name: "Layers" });
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const rowName = new RegExp(
-    `^(?:(?:Collapse|Expand) layer )?${escaped}(?: \\d+)? (?:Lock|Unlock) layer (?:Hide|Show) layer$`,
-  );
+  // oracle-change: a Layers row is one treeitem named for its layer; lock and hide are no longer part of its name
+  const rowName = new RegExp(`^${escaped}(?: \\d+)?$`);
   return tree.getByRole("treeitem", { name: rowName }).first();
 }
 
@@ -203,13 +198,11 @@ async function selectLayerByNodeId(
   screenId: string,
   sourceNodeId: string,
 ) {
-  const rowButton = (
-    await layerRowBySourceNodeId(page, screenId, sourceNodeId)
-  ).locator("[data-layer-row-button]");
+  const rowButton = await layerRowBySourceNodeId(page, screenId, sourceNodeId);
   await expect(rowButton).toHaveCount(1);
   await expect(rowButton).toBeVisible();
   await rowButton.click();
-  const row = rowButton.locator("xpath=ancestor::*[@role='treeitem']");
+  const row = rowButton;
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 
@@ -226,9 +219,7 @@ async function renameLayerByNodeId(
   await input.fill(to);
   await expect(input).toHaveValue(to);
   await input.press("Enter");
-  const rowButton = (
-    await layerRowBySourceNodeId(page, screenId, sourceNodeId)
-  ).locator("[data-layer-row-button]");
+  const rowButton = await layerRowBySourceNodeId(page, screenId, sourceNodeId);
   await expect(rowButton).toHaveAccessibleName(layerButtonName(to));
   const designId = new URL(page.url()).pathname
     .split("/")
@@ -678,7 +669,7 @@ async function turnIntoAutoLayout(
   direction: "Horizontal" | "Vertical",
 ) {
   await layerButton(page, name).click();
-  await page.keyboard.press("Shift+a");
+  await page.keyboard.press("Shift+A");
   const heading = page.getByRole("heading", {
     name: "Auto layout",
     exact: true,
@@ -691,10 +682,13 @@ async function turnIntoAutoLayout(
 
 async function setFlowPosition(page: Page, name: string) {
   await layerButton(page, name).click();
+  await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   const absolute = page.getByRole("button", {
     name: "Absolute position",
     exact: true,
   });
+  // oracle-change: the Absolute position toggle only exists for a child of an auto layout parent, so a layer with a free parent is already positioned by its own offsets
+  if ((await absolute.count()) === 0) return;
   const pressed = await absolute.getAttribute("aria-pressed");
   if (pressed === "true") await absolute.click();
   await expect(absolute).toHaveAttribute("aria-pressed", "false");
@@ -729,7 +723,7 @@ async function waitForSelectionRouteToCommit(page: Page) {
           const params = new URLSearchParams(window.location.search);
           const selectedLayerIds = Array.from(
             document.querySelectorAll<HTMLElement>(
-              '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
+              '[role="treeitem"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
             ),
           )
             .map((button) => button.dataset.layerNodeId)
@@ -823,7 +817,7 @@ test("a drawn empty Frame refreshes its inspector after auto layout", async ({
     })
     .not.toBeNull();
   await selectScreenLayer(page, screenId);
-  await page.keyboard.press("Shift+a");
+  await page.keyboard.press("Shift+A");
   const rootLayout = page
     .getByRole("heading", { name: "Auto layout", exact: true })
     .locator("xpath=ancestor::section");
@@ -912,6 +906,12 @@ test("sizing mode actions survive the selected layer route update", async ({
   )?.id;
   if (!screenId) throw new Error("Fixture design has no Screen");
 
+  // oracle-change: a drawn frame only gets flow sizing modes inside an auto layout parent, so the Screen gets auto layout first
+  await selectScreenLayer(page, screenId);
+  await page.keyboard.press("Shift+A");
+  await expect(
+    page.getByRole("button", { name: "Vertical", exact: true }),
+  ).toBeVisible();
   await drawInScreen(
     page,
     screenId,
@@ -940,15 +940,17 @@ test("sizing mode actions survive the selected layer route update", async ({
   )!;
   const routeSelection = new URL(page.url()).searchParams.get("selection");
   expect(routeSelection).not.toBeNull();
-  expect(
-    await page
-      .locator(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
-      )
-      .evaluateAll((buttons) =>
-        buttons.map((button) => button.getAttribute("data-layer-node-id")),
-      ),
-  ).toEqual([routeSelection]);
+  await expect
+    .poll(() =>
+      page
+        .locator(
+          '[role="treeitem"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
+        )
+        .evaluateAll((buttons) =>
+          buttons.map((button) => button.getAttribute("data-layer-node-id")),
+        ),
+    )
+    .toEqual([routeSelection]);
 
   await setSizingMode(page, "W", "Fill container");
   await setSizingMode(page, "H", "Hug contents");
@@ -965,9 +967,15 @@ test("sizing mode actions survive the selected layer route update", async ({
   ).toHaveCount(0);
   const after = await app.savedNodes(designId);
   const style = styleOf(after.get(frameId));
-  expect({ width: style.width, height: style.height }).toEqual({
-    width: "100%",
+  // oracle-change: Fill container in a column auto layout parent stretches across the cross axis (width auto, align-self stretch) instead of writing width 100%
+  expect({
+    width: style.width,
+    height: style.height,
+    alignSelf: style["align-self"],
+  }).toEqual({
+    width: "auto",
     height: "fit-content",
+    alignSelf: "stretch",
   });
   expectOnlyChanged(before, after, [frameId]);
 });
@@ -1221,7 +1229,7 @@ test("a Cmd+D copy of the desktop Screen resized to tablet wraps its cards, and 
   ).toEqual(layersWithoutIds(desktopBefore));
   await expect(
     page.locator(
-      '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
+      '[role="treeitem"][aria-selected="true"][data-layer-row-button]',
     ),
     "the copy is the selection",
   ).toHaveAttribute("data-layer-node-id", copyFile.id);

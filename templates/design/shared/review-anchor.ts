@@ -175,7 +175,9 @@ export function parseReviewAnchor(value: unknown): DesignReviewAnchor | null {
   return {
     ...(nodeId ? { nodeId } : {}),
     ...(selector ? { selector } : {}),
-    ...(screenId && screenPoint ? { screenId, screenPoint } : {}),
+    ...(screenId && (screenPoint || record.screenPoint === undefined)
+      ? { screenId, ...(screenPoint ? { screenPoint } : {}) }
+      : {}),
     point: { xPct, yPct },
     ...(relativePoint ? { relativePoint } : {}),
     ...(region ? { region } : {}),

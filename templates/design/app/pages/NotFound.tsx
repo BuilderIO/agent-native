@@ -1,10 +1,11 @@
 import { useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
+import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
+import { Inline, Stack } from "@agent-native/toolkit/ui/base-ui/layout";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { IconArrowLeft, IconLogin2 } from "@tabler/icons-react";
 import { Link } from "react-router";
-
-import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   const t = useT();
@@ -12,27 +13,27 @@ export default function NotFound() {
   const showSignIn = !isLoading && !session?.email;
 
   return (
-    <div className="flex min-h-full w-full flex-col items-center justify-center bg-background px-4 py-12">
-      <h1 className="text-6xl font-bold text-muted-foreground/60 mb-4">404</h1>
-      <p className="text-sm text-muted-foreground mb-6">
+    <Stack
+      align="center"
+      justify="center"
+      gap={4}
+      className="min-h-full w-full px-4 py-12"
+    >
+      <Text as="p" textStyle="title" color="gray">
         {t("pages.notFoundDescription")}
-      </p>
-      <div className="flex flex-wrap items-center justify-center gap-3">
+      </Text>
+      <Inline gap={2} wrap justify="center">
         {showSignIn && (
-          <Button asChild className="cursor-pointer">
-            <a href={buildSignInReturnHref()}>
-              <IconLogin2 className="size-4" />
-              {t("pages.notFoundSignIn")}
-            </a>
-          </Button>
+          <ButtonLink href={buildSignInReturnHref()}>
+            <IconLogin2 />
+            {t("pages.notFoundSignIn")}
+          </ButtonLink>
         )}
-        <Button asChild variant="outline" className="cursor-pointer">
-          <Link to="/home">
-            <IconArrowLeft className="size-4 rtl:-scale-x-100" />
-            {t("pages.notFoundBackToDesigns")}
-          </Link>
-        </Button>
-      </div>
-    </div>
+        <ButtonLink variant="outline" color="gray" render={<Link to="/home" />}>
+          <IconArrowLeft className="rtl:-scale-x-100" />
+          {t("pages.notFoundBackToDesigns")}
+        </ButtonLink>
+      </Inline>
+    </Stack>
   );
 }

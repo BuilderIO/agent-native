@@ -43,6 +43,8 @@ vi.mock("@agent-native/core/client/hooks", () => ({
 import { DesignColorTokensProvider } from "../edit-panel/design-color-tokens";
 import { TokenScrubInput, type TokenFieldBinding } from "./TokenScrubInput";
 
+// oracle-change(templates/design/app/components/design/inspector/ScrubInput.gesture.test.ts): the scrub field is now a Base UI number field that owns pending-commit handling and gestures
+
 let container: HTMLDivElement;
 let root: Root;
 
@@ -114,7 +116,7 @@ function type(input: HTMLInputElement, value: string) {
 function options() {
   return Array.from(
     document.querySelectorAll<HTMLElement>('[role="option"]'),
-  ).map((option) => option.getAttribute("data-token-field-option"));
+  ).map((option) => option.getAttribute("data-property-token-option"));
 }
 
 function headings() {
@@ -167,7 +169,7 @@ describe("TokenScrubInput", () => {
 
     expect(
       container
-        .querySelector("button[data-token-field-chevron]")
+        .querySelector("button[data-property-token-chevron]")
         ?.getAttribute("aria-expanded"),
     ).toBe("true");
     expect(options()).toEqual([
@@ -204,7 +206,7 @@ describe("TokenScrubInput", () => {
     expect(options()[0]).toBe("detach");
     expect(
       document
-        .querySelector('[data-token-field-option="space-page"]')
+        .querySelector('[data-property-token-option="space-page"]')
         ?.getAttribute("aria-selected"),
     ).toBe("true");
 
@@ -227,14 +229,14 @@ describe("TokenScrubInput", () => {
     expect(binding.onBind).not.toHaveBeenCalled();
   });
 
-  it("commits a number typed after ↓ opened the list", () => {
+  it("commits a number typed after ↓ opened the list", async () => {
     const { input, binding, onChange } = render(undefined);
     act(() => input.focus());
     key(input, "ArrowDown");
     type(input, "30");
     key(input, "Enter");
 
-    expect(options()).toEqual([]);
+    await vi.waitFor(() => expect(options()).toEqual([]));
     expect(onChange).toHaveBeenCalledWith(
       30,
       expect.objectContaining({ phase: "commit" }),
@@ -331,7 +333,7 @@ describe("TokenScrubInput", () => {
     const scrolled: string[] = [];
     vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(
       function (this: HTMLElement) {
-        scrolled.push(this.getAttribute("data-token-field-option") ?? "");
+        scrolled.push(this.getAttribute("data-property-token-option") ?? "");
       },
     );
     const { input } = render(undefined);

@@ -3,7 +3,7 @@ import { AGENT_NAVIGATE_MESSAGE_TYPE } from "@agent-native/core/client/navigatio
 import { IconAlertTriangle } from "@tabler/icons-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
-import { Skeleton } from "../../../ui/skeleton.js";
+import { Skeleton } from "../../agentkit/react/controls.js";
 
 export interface IframeEmbedProps {
   src?: string;

@@ -12,7 +12,8 @@ import { openMcpAppHostLink } from "@agent-native/core/client/mcp-app-host";
 import { oauthPopupWaitingUrl } from "@agent-native/core/client/oauth-popup";
 import { applyBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { toast } from "sonner";
+
+import { toast } from "../shared/toast.js";
 
 /**
  * A Builder.io connection: the organization's shared one, or the caller's

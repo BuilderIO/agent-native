@@ -83,6 +83,12 @@
     block-size: var(--control-height-1);
     flex: none;
   }
+  .design-file-panel-section-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-inline-start: auto;
+  }
   .design-file-panel-tools {
     display: grid;
     gap: var(--space-2);
@@ -141,16 +147,13 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .design-file-panel-page-rename {
+    flex: 1;
+    min-inline-size: 0;
+  }
   .design-file-panel-page-icon svg {
     width: var(--control-icon-size-3);
     height: var(--control-icon-size-3);
-  }
-  .design-file-panel .layer-tree-actions {
-    gap: 0;
-  }
-  .design-file-panel .layer-tree-actions > .icon-button {
-    inline-size: var(--control-height-3);
-    block-size: var(--control-height-3);
   }
   .design-file-panel-tree {
     min-block-size: 0;

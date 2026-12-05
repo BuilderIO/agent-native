@@ -23,6 +23,17 @@
     background-color: var(--surface-canvas);
   }
 
+  .page-header-compact {
+    min-height: var(--page-header-compact-height, var(--size-5));
+    padding-block: 0;
+    padding-inline: var(--page-header-compact-inset, var(--space-4))
+      var(--space-3);
+  }
+
+  .page-header-compact .page-header-actions {
+    gap: var(--space-1);
+  }
+
   .page-header-title {
     min-width: 0;
     margin: 0;
@@ -33,6 +44,13 @@
     font-weight: var(--font-weight-semibold);
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .page-header-title-muted {
+    color: var(--fg-muted);
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    font-weight: var(--font-weight-regular);
   }
 
   .page-header-actions {

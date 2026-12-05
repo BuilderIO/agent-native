@@ -8,13 +8,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
 const TOKEN_QUERY = vi.hoisted(() => ({
   isError: true,
   data: undefined as unknown,
@@ -71,9 +64,7 @@ describe("SizingField token menu", () => {
     );
     if (!trigger) throw new Error("missing sizing trigger");
     await act(async () => {
-      trigger.dispatchEvent(
-        new PointerEvent("pointerdown", { bubbles: true, button: 0 }),
-      );
+      trigger.click();
     });
 
     expect(document.body.textContent).toContain(

@@ -21,7 +21,7 @@ const COMPONENT = "rgb(139, 92, 246)";
 const ACCENT = "rgb(59, 130, 246)";
 
 const PAGE = `<!doctype html><html><head><style>
-  :root{--design-editor-component-color:${COMPONENT};--design-editor-component-strong-color:rgb(109,40,217);--design-editor-component-contrast-color:rgb(255,255,255);--design-editor-accent-color:${ACCENT};--design-editor-accent-strong-color:rgb(29,78,216);--design-editor-accent-contrast-color:rgb(255,255,255)}
+  :root{--canvas-component:${COMPONENT};--canvas-component-strong:rgb(109,40,217);--canvas-component-contrast:rgb(255,255,255);--canvas-accent:${ACCENT};--canvas-accent-strong:rgb(29,78,216);--canvas-accent-contrast:rgb(255,255,255)}
   html,body{margin:0;padding:40px}
   button{border-radius:12px;padding:10px 16px;font:14px sans-serif}
 </style></head><body>

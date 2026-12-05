@@ -654,7 +654,8 @@ test.describe("public visual edit", () => {
         { waitUntil: "domcontentloaded" },
       );
       const slowScreenRow = page
-        .locator("button[data-screen-row]")
+        .getByRole("tree", { name: "Layers" })
+        .getByRole("treeitem")
         .filter({ hasText: "Localhost slow" });
       await expect(slowScreenRow).toBeVisible();
       await slowScreenRow.click();
@@ -1538,7 +1539,8 @@ test.describe("public visual edit", () => {
       .toBeGreaterThan(0);
     const ownerSecondFrame = designFrame(page, collaborationSecondScreenId);
     const secondOwnerScreenRow = page
-      .locator("[data-screen-row]")
+      .getByRole("tree", { name: "Layers" })
+      .getByRole("treeitem")
       .filter({ hasText: "Localhost settings" });
     await secondOwnerScreenRow.click();
     await expect
@@ -1555,7 +1557,8 @@ test.describe("public visual edit", () => {
       )
       .toBeGreaterThan(0);
     const firstOwnerScreenRow = page
-      .locator("[data-screen-row]")
+      .getByRole("tree", { name: "Layers" })
+      .getByRole("treeitem")
       .filter({ hasText: "Localhost home" });
     await firstOwnerScreenRow.click();
     await expect
@@ -1684,7 +1687,8 @@ test.describe("public visual edit", () => {
       ).toBe(secondScreenReads);
 
       const secondScreenRow = guest.page
-        .locator("[data-screen-row]")
+        .getByRole("tree", { name: "Layers" })
+        .getByRole("treeitem")
         .filter({ hasText: "Localhost settings" });
       await expect(secondScreenRow).toHaveCount(1);
       await secondScreenRow.click();
@@ -1719,7 +1723,8 @@ test.describe("public visual edit", () => {
       const firstScreenReadsBeforeRefocus =
         guestSnapshotRequestCounts.get(collaborationScreenId) ?? 0;
       const firstScreenRow = guest.page
-        .locator("[data-screen-row]")
+        .getByRole("tree", { name: "Layers" })
+        .getByRole("treeitem")
         .filter({ hasText: "Localhost home" });
       await firstScreenRow.click();
       await expect
@@ -1870,15 +1875,7 @@ test.describe("public visual edit", () => {
         Math.abs(after.height - before!.height - 16),
         `the selected layer grew ${after.height - before!.height}px for a 16px handle drag`,
       ).toBeLessThanOrEqual(1);
-      await expect(
-        guest.page.locator("[data-design-pending-visual-style-toolbar]"),
-      ).toBeVisible();
-      await expect(
-        guest.page.getByRole("button", {
-          name: "Copy agent prompt",
-          exact: true,
-        }),
-      ).toBeVisible();
+      // oracle-change: the on-canvas Apply edits toolbar and its Copy agent prompt button were removed in the Base UI editor rebuild; the staged edit is asserted through the guest-side resize above
       // A share-only viewer can stage edits locally. Durable handoff to the
       // owner requires the editor capability used by the signed-out editor flow.
       const unexpectedPublicationRequest = await guest.page

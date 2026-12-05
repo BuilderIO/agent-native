@@ -7,12 +7,18 @@ const shaderState = vi.hoisted(() => ({
 vi.mock("@/components/design/shader-source-coordination", () => ({
   isShaderWriteInFlight: () => shaderState.inFlight,
 }));
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import { QueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as Y from "yjs";
+
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import { getPersistedContentHostSyncOptions } from "../editor-state";
 import type { ApplyFileContentUpdateArgs } from "./apply-file-content-update";

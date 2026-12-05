@@ -40,7 +40,7 @@ const designLeftPanelSchema = z.preprocess(
 
 export default defineAction({
   description:
-    "Navigate the UI to a specific view or path. Views: list, templates, editor, present, settings. Use --templateId with templates, --designId with editor/present views. Use view=list with --search to land on Design home filtered by that text (for example to show the designs matching a name), from any screen including an open editor. For designs, use editorView=overview to show the infinite screens canvas, or editorView=single with fileId/filename/screen to focus a screen. Use leftPanel=agent|file|library (or assets|tools) to pick the left panel tab: agent is the chat, file is the File tab with pages and the layer tree, library hosts the design tokens (the legacy value tokens is an alias for library); leftPanel=threads opens the Comments panel in the right column in place of the inspector. The inspector has no tabs, so inspectorTab is accepted and ignored; the legacy value extensions still opens Tools. Use tool to activate a design editor tool. In Interact mode, use interactDevice to pick the preview device and interactTheme=light|dark|system to pick the preview color scheme.",
+    "Navigate the UI to a specific view or path. Views: list, templates, editor, present, settings. Use --templateId with templates, --designId with editor/present views. Use view=list with --search to land on Design home filtered by that text (for example to show the designs matching a name), from any screen including an open editor. For designs, use editorView=overview to show the infinite screens canvas, or editorView=single with fileId/filename/screen to focus a screen. Use leftPanel=agent|file|library (or assets|tools) to pick the left panel tab: agent is the chat, file is the File tab with pages and the layer tree, library is the Tokens tab, which hosts the design tokens (tokens is an alias for library); leftPanel=threads opens the Comments panel in the right column in place of the inspector. The inspector has no tabs, so inspectorTab is accepted and ignored; the legacy value extensions still opens Tools. Use tool to activate a design editor tool. In Interact mode, use interactDevice to pick the preview device and interactTheme=light|dark|system to pick the preview color scheme.",
   schema: z
     .object({
       view: z
@@ -74,6 +74,10 @@ export default defineAction({
       panel: designLeftPanelSchema.optional().describe("Alias for leftPanel"),
       fileId: z.string().optional().describe("Design file/screen ID to focus"),
       screenId: z.string().optional().describe("Alias for fileId"),
+      pageId: z
+        .string()
+        .optional()
+        .describe("Design page (list-design-pages) to switch the canvas to"),
       filename: z
         .string()
         .optional()
@@ -170,6 +174,7 @@ export default defineAction({
     if (leftPanel) nav.leftPanel = leftPanel;
     if (args.fileId) nav.fileId = args.fileId;
     if (args.screenId) nav.screenId = args.screenId;
+    if (args.pageId) nav.pageId = args.pageId;
     if (args.filename) nav.filename = args.filename;
     if (args.screen) nav.screen = args.screen;
     if (args.zoom !== undefined) nav.zoom = args.zoom;

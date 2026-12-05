@@ -142,6 +142,8 @@ const REVIEW_POPOVER_EDGE_MARGIN_PX = 8;
 const REVIEW_POPOVER_DOWN_OFFSET_PX = 4;
 const REVIEW_POPOVER_UP_OFFSET_PX = 12;
 
+export const REVIEW_THREAD_PLACEMENT_HEIGHT_PX = 320;
+
 /**
  * Box of a popover opened from a pin. `left` and `top` are offsets of its
  * top-left corner from the pin's center; past `maxHeight` its body scrolls.
@@ -218,7 +220,9 @@ export function getReviewPopoverBox(
   region: ReviewVisibleRegion,
   preferred: ReviewPopoverPlacement,
   height: number,
+  locked = false,
 ): ReviewPopoverBox {
+  if (locked) return reviewPopoverBoxFor(anchor, region, preferred, height);
   const horizontal = preferred.horizontal === "end" ? "start" : "end";
   const vertical = preferred.vertical === "above" ? "below" : "above";
   const placements: ReviewPopoverPlacement[] = [
