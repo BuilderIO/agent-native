@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Calendar are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-11-30
+
+### Improved
+
+- Calendar loads faster when opening the app
+
 ## 2026-11-29
 
 ### Added

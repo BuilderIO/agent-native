@@ -263,7 +263,7 @@ export async function nextRecurringJobWakeAt(
       wakeAt(probeAt);
       continue;
     }
-    if (!meta.enabled || !meta.schedule || !isValidCron(meta.schedule)) {
+    if (!meta.enabled || (!meta.schedule && meta.triggerType === undefined)) {
       continue;
     }
     const expiration = meta.expiresAt ? Date.parse(meta.expiresAt) : NaN;
@@ -271,13 +271,12 @@ export async function nextRecurringJobWakeAt(
       if (expiration <= now) return now;
       wakeAt(expiration);
     }
-    if (!meta.nextRun) return now;
+    if (invalidScheduledJobReason(meta, body) || !meta.nextRun) return now;
     const nextRun = Date.parse(meta.nextRun);
     if (nextRun > now) {
       wakeAt(nextRun);
       continue;
     }
-    if (!body.trim()) continue;
     if (hasRecentIdentityFailure(meta, new Date(now))) {
       wakeAt(Date.parse(meta.lastCheck ?? "") + IDENTITY_FAILURE_RETRY_MS);
       continue;
@@ -514,7 +513,7 @@ async function processRecurringJobsWithLease(
         continue;
       }
 
-      if (!meta.enabled || !meta.schedule || !isValidCron(meta.schedule)) {
+      if (!meta.enabled || (!meta.schedule && meta.triggerType === undefined)) {
         continue;
       }
 
@@ -531,6 +530,16 @@ async function processRecurringJobsWithLease(
         continue;
       }
 
+      const configError = invalidScheduledJobReason(meta, body);
+      if (configError) {
+        await disableAutomation(resource, meta, now, {
+          code: CONFIG_INVALID_ERROR_CODE,
+          message: configError,
+          precondition: true,
+        });
+        continue;
+      }
+
       if (meta.nextRun) {
         const nextRunDate = new Date(meta.nextRun);
         if (nextRunDate > now) continue;
@@ -540,8 +549,6 @@ async function processRecurringJobsWithLease(
         await updateResource(resource, meta, body);
         continue;
       }
-
-      if (!body.trim()) continue;
 
       if (hasRecentIdentityFailure(meta, now)) continue;
 
@@ -876,6 +883,13 @@ async function rejectAutomationRecovery(
     assertCanWrite,
   );
   return { status: "error", error };
+}
+
+function invalidScheduledJobReason(meta: JobFrontmatter, body: string) {
+  if (!isValidCron(meta.schedule))
+    return "This automation needs a valid schedule.";
+  if (!body.trim()) return "This automation needs instructions.";
+  return undefined;
 }
 
 function isPermanentIdentityFailure(code: string | undefined): boolean {

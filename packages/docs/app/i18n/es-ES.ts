@@ -625,6 +625,7 @@ const esES = {
       "Empieza con una app funcional y deja que el agente la evolucione.",
     body: "Puedes personalizarlo todo.",
     firstPartyTitle: "Creado por Agent-Native",
+    viewLegacyApps: "Ver apps anteriores",
     community:
       "¿Prefieres una app en blanco? Empieza desde cero con la guía del framework.",
     createYourOwn: "Empezar desde cero",
@@ -2693,6 +2694,7 @@ const esES = {
     internationalization: "Internacionalización",
     localFileMode: "Modo de archivos locales",
     fileUploads: "Subidas de archivos",
+    stagedUploads: "Subidas escalonadas",
     deployment: "Despliegue",
     deploymentOverview: "Resumen",
     deploymentProviders: "Proveedores de hosting",

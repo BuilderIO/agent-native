@@ -276,6 +276,8 @@ export type AlignNodeLayout =
       parent: AutoLayoutParent;
       /** Stretched across the parent's cross axis, so cross alignment is a no-op. */
       fillsCrossAxis: boolean;
+      alignSelf?: string;
+      justifySelf?: string;
     }
   /** A shape inside an editable SVG, moved by its CSS `translate`. */
   | { kind: "svg-shape"; offset: SvgShapeOffset }
@@ -517,26 +519,32 @@ export function planSharedMoves(
 
 // `normal` packs justify-content at the start but stretches align-items and
 // justify-items, so it only equals flex-start for justify-content.
-function normalizeFlexAlignment(property: string, value: string): string {
+function normalizeFlexAlignment(
+  property: string,
+  value: string,
+  axis: { reversed: boolean; flipped: boolean; horizontal: boolean },
+): string {
   const trimmed = value.trim();
   if (trimmed === "normal") {
     return property === "justify-content" ? "flex-start" : "stretch";
   }
-  if (trimmed === "start" || trimmed === "left") return "flex-start";
-  if (trimmed === "end" || trimmed === "right") return "flex-end";
+  if (trimmed === "start" || trimmed === "end") {
+    return (trimmed === "start") !== axis.reversed ? "flex-start" : "flex-end";
+  }
+  if (trimmed === "left" || trimmed === "right") {
+    const starts = axis.horizontal
+      ? (trimmed === "left") !== axis.flipped
+      : !axis.reversed;
+    return starts ? "flex-start" : "flex-end";
+  }
   return trimmed;
 }
 
-/**
- * A lone auto layout child aligns by changing its frame's alignment:
- * the main axis is `justify-content`, the cross axis `align-items`. Reversed
- * directions, `wrap-reverse`, and right-to-left text flip which value lands on
- * the requested visual edge.
- */
 export function autoLayoutAlignmentPatch(
   parent: AutoLayoutParent,
   edge: DesignHotkeyAlignEdge,
   fillsCrossAxis: boolean,
+  selfAlignment?: { alignSelf?: string; justifySelf?: string },
 ): StylePatch {
   const horizontal = edge === "left" || edge === "center-h" || edge === "right";
   const placement =
@@ -547,30 +555,43 @@ export function autoLayoutAlignmentPatch(
         : "end";
   const rtl = parent.direction === "rtl";
   let property: string;
-  let flipped: boolean;
+  let reversed = false;
   let current: string;
   if (parent.display === "grid") {
     property = horizontal ? "justify-items" : "align-items";
-    flipped = horizontal && rtl;
     current = horizontal ? parent.justifyItems : parent.alignItems;
   } else {
     const row = !parent.flexDirection.startsWith("column");
     const isMainAxis = horizontal === row;
     if (!isMainAxis && fillsCrossAxis) return [];
     property = isMainAxis ? "justify-content" : "align-items";
-    const reversed = isMainAxis
+    reversed = isMainAxis
       ? parent.flexDirection.endsWith("-reverse")
       : parent.flexWrap === "wrap-reverse";
-    flipped = reversed !== (horizontal && rtl);
     current = isMainAxis ? parent.justifyContent : parent.alignItems;
   }
+  const self =
+    property === "align-items"
+      ? selfAlignment?.alignSelf
+      : property === "justify-items"
+        ? selfAlignment?.justifySelf
+        : undefined;
+  if (self && self !== "auto") {
+    property = property === "align-items" ? "align-self" : "justify-self";
+    current = self;
+  }
+  const flipped = reversed !== (horizontal && rtl);
   const value =
     placement === "center"
       ? "center"
       : (placement === "start") !== flipped
         ? "flex-start"
         : "flex-end";
-  return normalizeFlexAlignment(property, current) === value
+  return normalizeFlexAlignment(property, current, {
+    reversed,
+    flipped,
+    horizontal,
+  }) === value
     ? []
     : [[property, value]];
 }
@@ -980,6 +1001,8 @@ function measureAlignNode(
       layout: {
         kind: "auto-layout-child",
         parent: parentLayout,
+        alignSelf: styles.alignSelf,
+        justifySelf: styles.justifySelf,
         fillsCrossAxis: fillsFlexCrossAxis(
           element,
           styles,

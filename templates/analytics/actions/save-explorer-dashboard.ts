@@ -23,6 +23,7 @@ export default defineAction({
       .describe("The dashboard config object to persist (or a JSON string)"),
   }),
   http: { method: "POST" },
+  mcpTool: false,
   run: async (args, actionContext?: ActionRunContext) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

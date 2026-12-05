@@ -686,11 +686,7 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
         new Promise<void>((resolve) => setTimeout(resolve, 5_000)),
       ]);
     }
-    await page.unroute(uploadRoute).catch(() => {});
-    await page.unroute(pollRoute).catch(() => {});
-    await page.unroute(eventsRoute).catch(() => {});
-    await page.unroute(designReadRoute).catch(() => {});
-    await page.unroute(batchedReadRoute).catch(() => {});
+    await page.unrouteAll({ behavior: "wait" });
   }
 });
 test("active Screen upload conflict preserves SQL and live-collaboration source", async ({
@@ -942,9 +938,11 @@ test("active Screen upload conflict preserves SQL and live-collaboration source"
       modeSwitch.locator('button[aria-label="Interact"]'),
     ).toHaveAttribute("aria-pressed", "true");
     await expect(
-      modeSwitch.locator('button[aria-label="Edit"]'),
+      modeSwitch.locator('button[aria-label="Design"]'),
     ).toHaveAttribute("aria-pressed", "false");
-    await expect(modeSwitch.locator('button[aria-label="Edit"]')).toBeEnabled();
+    await expect(
+      modeSwitch.locator('button[aria-label="Design"]'),
+    ).toBeEnabled();
     await expect(
       page.locator(`[data-screen-shell][data-frame-id="${screenBId}"]`),
     ).toHaveAttribute("data-screen-interact-mode", "false");

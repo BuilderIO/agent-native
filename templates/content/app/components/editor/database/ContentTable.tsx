@@ -1,5 +1,8 @@
 import { DataGrid, type DataGridProps } from "@agent-native/toolkit/data-grid";
-import { DATABASE_TABLE_GUTTER_WIDTH } from "@shared/database-table-columns";
+import {
+  DATABASE_TABLE_CHECKBOX_GUTTER_WIDTH,
+  DATABASE_TABLE_GUTTER_WIDTH,
+} from "@shared/database-table-columns";
 import {
   IconCheck,
   IconChevronLeft,
@@ -13,6 +16,7 @@ import {
   forwardRef,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -60,7 +64,10 @@ export function deviceCannotHover() {
  * gives its width back to content until a row is selected or keyboard focus
  * enters it. Spread `containerProps` on an element wrapping every row.
  */
-export function useContentTableSelectionGutter(selecting: boolean) {
+export function useContentTableSelectionGutter(
+  selecting: boolean,
+  rowsCanBeDragged = true,
+) {
   const cannotHover = useSyncExternalStore(
     subscribeToNoHover,
     deviceCannotHover,
@@ -69,7 +76,11 @@ export function useContentTableSelectionGutter(selecting: boolean) {
   const [focused, setFocused] = useState(false);
   return {
     gutterWidth:
-      !cannotHover || selecting || focused ? DATABASE_TABLE_GUTTER_WIDTH : 0,
+      cannotHover && !selecting && !focused
+        ? 0
+        : rowsCanBeDragged
+          ? DATABASE_TABLE_GUTTER_WIDTH
+          : DATABASE_TABLE_CHECKBOX_GUTTER_WIDTH,
     containerProps: {
       onFocus: (event: FocusEvent<HTMLElement>) => {
         if (
@@ -222,14 +233,14 @@ export function ContentTableSurface<Row>({
     return () => observer.disconnect();
   }, [onViewportWidthChange, viewportWidth]);
 
+  const layoutWidth = viewportWidth ?? measuredWidth;
+  const layout = useMemo(
+    () => ({ frozenThroughColumnId, viewportWidth: layoutWidth, gutterWidth }),
+    [frozenThroughColumnId, layoutWidth, gutterWidth],
+  );
+
   return (
-    <DatabaseTableLayout.Provider
-      value={{
-        frozenThroughColumnId,
-        viewportWidth: viewportWidth ?? measuredWidth,
-        gutterWidth,
-      }}
-    >
+    <DatabaseTableLayout.Provider value={layout}>
       <DatabaseTableColumnOrder.Provider value={columnOrder}>
         <div
           ref={frameRef}
@@ -604,7 +615,7 @@ export function ContentTableSelectionControl({
   disabled?: boolean;
   quietUntilHover?: boolean;
   label: string;
-  onToggle: () => void;
+  onToggle: (options: { shiftKey: boolean }) => void;
 }) {
   const quiet = quietUntilHover && !checked && !indeterminate;
   return (
@@ -620,9 +631,12 @@ export function ContentTableSelectionControl({
         quiet &&
           "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 group-hover/name:opacity-100 group-focus-within/name:opacity-100 [[data-table-selecting]_&]:opacity-100",
       )}
+      onMouseDown={(event) => {
+        if (event.shiftKey) event.preventDefault();
+      }}
       onClick={(event) => {
         event.stopPropagation();
-        onToggle();
+        onToggle({ shiftKey: event.shiftKey });
       }}
     >
       <span

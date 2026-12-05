@@ -15,8 +15,6 @@ export interface CapturedStyleTarget {
   fileId: string;
   layerId: string;
   elementInfo: ElementInfo;
-  upperBoundPx: number | null;
-  lowerBoundPx: number | null;
 }
 
 export interface CapturedSelectionColorScopeIdentity {
@@ -77,6 +75,7 @@ export interface StyleChangeMeta {
   relativeDelta?: number;
   relativeExpression?: ScrubRelativeExpression;
   relativeDeltaProperties?: string[];
+  relativeConstantProperties?: string[];
   interactionState?: InteractionState;
   breakpointReset?: { property: string; maxWidthPx: number };
   capturedStyleTargets?: CapturedStyleTarget[];

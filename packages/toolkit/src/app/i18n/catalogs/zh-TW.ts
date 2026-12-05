@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "只有管理員可以邀請其他人。請向管理員尋求邀請協助，或請管理員也將你設為管理員。",
+  "settingsOrg.onlyAdminsCanInvite": "僅管理員可以邀請成員",
+  "settingsOrg.invitationPolicyInvalid":
+    "已儲存的邀請設定無效，因此只有管理員可以邀請。請選擇一個設定來修復。",
   "settingsApiKeys.approvedOrigins": "已核准的來源",
   "settingsApiKeys.originsHint":
     "每行填寫一個確切的 HTTPS 來源。留空會封鎖轉送。允許本機 HTTP。",
@@ -66,6 +69,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "已超出時限",
   "agent.failureReason.response": "沒有可用的結果",
   "agent.closed": "已關閉",
+  "approvals.noApprovals": "無需核准",
+  "approvals.noApprovalsDescription":
+    "在此應用程式的聊天中，以及你從外部連接的代理中，不經詢問即可執行動作。已鎖定的動作仍會詢問；若動作要求，外部代理仍需經過審查頁面。",
+  "approvals.actionsTitle": "可能詢問的動作",
+  "approvals.actionsDescription":
+    "選擇哪些動作在此應用程式的聊天中執行前詢問。你從外部連接的代理（例如 Claude Code）仍會詢問，除非已開啟「無需核准」。",
+  "approvals.ask": "詢問",
+  "approvals.dontAsk": "不詢問",
+  "approvals.someCalls": "部分呼叫時詢問",
+  "approvals.locked": "已鎖定",
+  "approvals.lockedReason":
+    "此應用程式不允許關閉此項。每當此動作需要核准時都會詢問。",
+  "approvals.coveredByNoApprovals": "「無需核准」開啟期間不詢問。",
+  "approvals.saveError": "無法儲存此選擇。請再試一次。",
+  "approvals.loadError": "無法載入動作。",
+  "approvals.retry": "重試",
+  "approvals.empty": "此應用程式中沒有需要核准的動作。",
+  "approvals.askLabel": "執行 {{action}} 前詢問",
   "approval.alwaysAllow": "一律允許",
   "approval.alwaysAllowHint": "核准並一律允許這個完全相同的命令",
   "approval.alwaysAllowAction": "一律允許此動作",
@@ -131,6 +152,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "摘要尚未顯示。你可以重試，但代理程式可能仍在處理。",
   "onboarding.back": "返回",
+  "onboarding.authSocialSignInLabel": "在主機上設定社群登入",
+  "onboarding.authSocialSignInDescription":
+    "為 Google 登入設定 GOOGLE_SIGN_IN_CLIENT_ID 和 GOOGLE_SIGN_IN_CLIENT_SECRET，或設定 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET。為 GitHub 登入設定 GITHUB_CLIENT_ID 和 GITHUB_CLIENT_SECRET。",
   "onboarding.chooseRole": "選擇你的角色",
   "onboarding.customizeRole": "讓我們為你客製化。",
   "onboarding.roleQuestion": "哪一項最符合你的角色？",
@@ -276,6 +300,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "代理",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "無法傳送到聊天。請再試一次。",
+  "agentPanel.hostChatDraft": "此聊天無法保留草稿。請在聊天中輸入你的請求。",
+  "agentPanel.hostChatAttachments": "此聊天無法接收這些附件。",
+  "agentPanel.hostChatTextOnly": "僅傳送了文字。此聊天無法接收附件。",
   "agentPanel.uiMode": "介面",
   "agentPanel.keyScope": "金鑰範圍",
   "agentPanel.personalKeyScope": "個人",
@@ -574,6 +602,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "已連線的代理",
   "mentions.sections.files": "檔案",
   "mentions.sections.other": "其他",
+  "mentions.keyHintClose": "esc 關閉",
+  "mentions.keyHintMove": "↑↓ 移動",
+  "mentions.keyHintPick": "↵ 標記",
   "mentions.skills": "技能",
   "mentions.typeToSearch": "輸入以搜尋...",
   "pastedText.characters": "{{formattedCount}} 個字元",
@@ -2612,6 +2643,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "開啟設定選單",
   "settingsShell.page.apiKeys": "API 金鑰",
   "settingsShell.page.appGeneral": "一般",
+  "settingsShell.page.approvals": "核准",
   "settingsShell.page.apps": "應用程式",
   "settingsShell.page.audit": "稽核記錄",
   "settingsShell.page.auth": "驗證",
@@ -3006,7 +3038,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "你的標記會傳到你電腦上的 T3 Code。你的 Claude Code 和 Codex 登入資訊留在那裡，這個應用程式永遠看不到。",
   "settingsModel.t3CodeDialogStep1":
-    "在 T3 Code 中開啟 Settings › Environments，開啟這台電腦的選單，選擇 Copy MCP URL。",
+    "在執行代理的電腦上，開啟 T3 Code 的 Settings › Sharing & access，選擇 Use in another app (MCP)，再選 Something else…，然後複製網址。",
   "settingsModel.t3CodeDialogStep2":
     "貼到這裡。必須開啟 T3 Connect，這個應用程式才能連到你的電腦。",
   "settingsModel.t3CodeAddressLabel": "T3 Code 的 MCP 網址",
@@ -3422,8 +3454,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "使用預設模型",
   "composer.modelDescription.claude-opus-5-5":
     "最強的 Claude 模型，適合複雜工作",
-  "composer.modelDescription.gpt-6-1-sol": "最強的 GPT 模型，適合複雜推理",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "最強的 GPT 模型，適合複雜推理",
+  "composer.modelDescription.gemini-4-carbon":
     "最強的 Gemini 模型，適合複雜工作",
   "composer.modelDescription.claude-sonnet-5-5": "速度與能力均衡，適合日常工作",
   "composer.modelDescription.gpt-5-6-terra":
@@ -3432,7 +3464,7 @@ const messages: ToolkitAgentChatTranslation = {
     "最快的 Claude 模型，適合快速任務",
   "composer.modelDescription.gpt-6-luna":
     "快速、低成本的 GPT 模型，適合日常任務",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "快速的 Gemini 模型，適合日常任務",
   "composer.modelDescription.gpt-5-4-mini": "小型低成本 GPT 模型",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -3797,6 +3829,22 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "已複製提示詞 — 貼到 Claude、ChatGPT、Codex 或你的代理程式中",
   "connectAgent.pillAriaLabel": "複製提示詞以將此應用程式連線到你的代理程式",
+  "approvalsTab.askBeforeRowChanges": "代理程式變更資料列前先詢問",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "代理程式在變更集合中的資料列之前會先詢問你。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "「無需核准」已開啟，因此代理程式不會詢問。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "全部標為已讀",
+  "notifications.empty": "尚無通知。",
+  "notifications.browserPrompt": "有新通知時顯示系統提醒。",
+  "notifications.enableBrowser": "啟用",
+  "notifications.dismiss": "關閉通知",
+  "notifications.unread_one": "{{count}} 則未讀",
+  "notifications.unread_other": "{{count}} 則未讀",
+  "notifications.severity.info": "資訊",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "嚴重",
 };
 
 export default messages;

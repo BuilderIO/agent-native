@@ -267,6 +267,13 @@ test.describe("layers menu structure operations", () => {
     expect(locked.get("beta")?.attrs["data-agent-native-locked"]).toBe("true");
     expectOnlyChanged(before, locked, ["beta"]);
 
+    const lockedHtml = await app.savedHtml(id);
+    await layerRowButton(page, "Beta Button").click();
+    await page.keyboard.press("Delete");
+    await app.settled();
+    expect(await app.savedHtml(id)).toBe(lockedHtml);
+    expect(await app.selectedLayers()).toEqual(["Beta Button"]);
+
     await layerRowButton(page, "Alpha Button").click();
     await layerRowButton(page, "Beta Button").click({ modifiers: [MOD] });
     await expect
@@ -298,6 +305,12 @@ test.describe("layers menu structure operations", () => {
     expect(await app.savedHtml(id)).toBe(seededHtml);
     await clickCanvas(app, BETA);
     await expect.poll(() => app.selectedLayers()).toEqual(["Beta Button"]);
+
+    await page.keyboard.press("Delete");
+    await app.settled();
+    const after = await app.savedNodes(id);
+    expect(after.has("beta")).toBe(false);
+    expectOnlyChanged(before, after, ["beta", ...childrenOf(before, "beta")]);
   });
 
   test("Ungroup preserves a locked group until it is unlocked", async ({

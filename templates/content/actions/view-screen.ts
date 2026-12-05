@@ -9,6 +9,12 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  agentDatabaseMembership,
+  pagesAboveDocumentIds,
+  pagesAboveLeftOut,
+} from "../server/lib/agent-leave-out.js";
+import { readDocumentContextPath } from "../server/lib/document-context.js";
+import {
   documentDiscoveryFilter,
   parseDocumentFavorite,
   parseDocumentHideFromSearch,
@@ -29,6 +35,7 @@ import {
   isClipRecordingId,
 } from "../shared/clip-embed-block.js";
 import { normalizeContentDatabaseItemLayout } from "../shared/database-item-layout.js";
+import { databaseColumnWrapsByDefault } from "../shared/database-table-column-sizing.js";
 import {
   databaseColumnWraps,
   databaseFrozenColumnIds,
@@ -43,14 +50,15 @@ import {
   formulaValueText,
   isEmptyPropertyValue,
 } from "../shared/properties.js";
+import { documentContentPreview } from "../shared/screen-document-preview.js";
 import {
   filterDatabaseContainedDocuments,
   getContentDatabaseResponse,
   getDatabaseByDocumentId,
   getDatabaseItemByDocumentId,
-  getDocumentContextPath,
   serializeDatabaseMembership,
 } from "./_database-utils.js";
+import { accessibleDocumentIds } from "./_document-access.js";
 import {
   listPropertiesForDocument,
   serializeDatabase,
@@ -225,24 +233,6 @@ function propertyValueTextForScreen(
 }
 
 export const DATABASE_CURRENT_VIEW_VISIBLE_ITEM_LIMIT = 50;
-export const SCREEN_DOCUMENT_PREVIEW_CHARS = 1_200;
-
-export function documentContentPreview(content: string) {
-  const normalized = content.trim();
-  if (normalized.length <= SCREEN_DOCUMENT_PREVIEW_CHARS) {
-    return {
-      contentPreview: normalized,
-      contentLength: content.length,
-      contentTruncated: false,
-    };
-  }
-
-  return {
-    contentPreview: `${normalized.slice(0, SCREEN_DOCUMENT_PREVIEW_CHARS).trimEnd()}... [document body truncated; call get-document for the full content]`,
-    contentLength: content.length,
-    contentTruncated: true,
-  };
-}
 
 interface ContentSelectionAppState {
   documentId?: unknown;
@@ -799,10 +789,22 @@ export function databaseCurrentViewSnapshot(
         tableColumnOrderIds,
         columnWrapOverrides,
         effectiveColumnWrapById: Object.fromEntries(
-          tableColumnOrderIds.map((columnId) => [
-            columnId,
-            databaseColumnWraps({ wrapCells, columnWrapOverrides }, columnId),
-          ]),
+          tableColumnOrderIds.map((columnId) => {
+            const kind =
+              columnId === "name"
+                ? "name"
+                : visibleProperties.find(
+                    (property) => property.definition.id === columnId,
+                  )?.definition.type;
+            return [
+              columnId,
+              databaseColumnWraps(
+                { wrapCells, columnWrapOverrides },
+                columnId,
+                kind !== undefined && databaseColumnWrapsByDefault(kind),
+              ),
+            ];
+          }),
         ),
         frozenThroughColumnId,
         intendedFrozenColumnIds,
@@ -893,7 +895,31 @@ export function databaseCurrentViewSnapshot(
 interface NavigationState {
   view?: string;
   documentId?: string;
+  databaseId?: string;
   databasePreviewDocumentId?: string;
+}
+
+export async function screenContextPath(
+  doc: Pick<typeof schema.documents.$inferSelect, "id" | "parentId">,
+  databaseId?: unknown,
+): Promise<Record<string, unknown>> {
+  if (pagesAboveLeftOut()) return { contextPath: [], pagesAboveLeftOut: true };
+  const { path, parentNotShared } = await readDocumentContextPath(
+    doc,
+    typeof databaseId === "string" && databaseId ? { databaseId } : {},
+  );
+  return {
+    contextPath: path,
+    ...(parentNotShared ? { parentNotShared: true } : {}),
+  };
+}
+
+async function readerCanOpenCollectionOf(
+  membership: { database: { documentId: string } } | null,
+): Promise<boolean> {
+  if (!membership) return true;
+  const { documentId } = membership.database;
+  return (await accessibleDocumentIds([documentId])).has(documentId);
 }
 
 export default defineAction({
@@ -931,6 +957,15 @@ export default defineAction({
     );
     if (selectionSection) screen.selection = selectionSection;
     const db = getDb();
+    const leftOutPagesAbove = new Set<string>();
+    const leaveOutPagesAbove = async (
+      onScreen: Pick<typeof schema.documents.$inferSelect, "id" | "parentId">,
+      databaseId?: unknown,
+    ) => {
+      if (!pagesAboveLeftOut()) return;
+      for (const id of await pagesAboveDocumentIds(onScreen, databaseId))
+        leftOutPagesAbove.add(id);
+    };
 
     if (nav?.view === "local-files") {
       screen.localFiles = {
@@ -951,6 +986,8 @@ export default defineAction({
         const doc = access.resource;
         const database = await getDatabaseByDocumentId(doc.id);
         const databaseMembership = await getDatabaseItemByDocumentId(doc.id);
+        const collectionReadable =
+          await readerCanOpenCollectionOf(databaseMembership);
         const contentSummary = documentContentPreview(doc.content);
         screen.document = {
           id: doc.id,
@@ -967,13 +1004,20 @@ export default defineAction({
             ? serializeDatabase(database, doc.description)
             : undefined,
           databaseMembership: databaseMembership
-            ? serializeDatabaseMembership(databaseMembership)
+            ? agentDatabaseMembership(
+                serializeDatabaseMembership(databaseMembership),
+                {
+                  pagesAboveLeftOut: pagesAboveLeftOut(),
+                  collectionReadable,
+                },
+              )
             : undefined,
           properties: await listPropertiesForDocument(doc),
           createdAt: doc.createdAt,
           updatedAt: doc.updatedAt,
-          contextPath: await getDocumentContextPath(doc),
+          ...(await screenContextPath(doc, nav.databaseId)),
         };
+        await leaveOutPagesAbove(doc, nav.databaseId);
         if (database) {
           const databaseResponse = await getContentDatabaseResponse(
             database.id,
@@ -981,6 +1025,7 @@ export default defineAction({
               limit: DATABASE_CURRENT_VIEW_VISIBLE_ITEM_LIMIT,
               includeSources: false,
               pageText: "omit",
+              onScreen: true,
             },
           );
           screen.database = databaseResponse;
@@ -1031,9 +1076,16 @@ export default defineAction({
                   properties: await listPropertiesForDocument(previewDoc),
                   createdAt: previewDoc.createdAt,
                   updatedAt: previewDoc.updatedAt,
-                  contextPath: await getDocumentContextPath(previewDoc),
+                  ...(await screenContextPath(
+                    previewDoc,
+                    previewMembership.database.id,
+                  )),
                 },
               };
+              await leaveOutPagesAbove(
+                previewDoc,
+                previewMembership.database.id,
+              );
             }
           }
         }
@@ -1070,9 +1122,13 @@ export default defineAction({
             docs.map((doc) => doc.id),
           ),
         );
-      const treeDocs = filterDatabaseContainedDocuments(
+      const listedDocs = filterDatabaseContainedDocuments(
         docs,
         databaseItems.map((item) => item.documentId),
+      );
+      if (nav?.documentId) leftOutPagesAbove.delete(nav.documentId);
+      const treeDocs = listedDocs.filter(
+        (doc) => !leftOutPagesAbove.has(doc.id),
       );
       const treeDatabases =
         treeDocs.length > 0
@@ -1101,7 +1157,7 @@ export default defineAction({
       );
       screen.documentTree = {
         count: treeDocs.length,
-        containedDatabaseItemCount: docs.length - treeDocs.length,
+        containedDatabaseItemCount: docs.length - listedDocs.length,
         items: treeDocs.map((d) =>
           serializeDocumentTreeItemForScreen(
             d,

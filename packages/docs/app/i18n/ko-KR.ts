@@ -614,6 +614,7 @@ const koKR = {
     eyebrow: "작동하는 app에서 시작하고 agent가 발전시키게 하세요.",
     body: "모든 것을 맞춤 설정할 수 있습니다.",
     firstPartyTitle: "Agent-Native가 만든 앱",
+    viewLegacyApps: "이전 앱 보기",
     community:
       "빈 앱에서 시작하고 싶다면 프레임워크 가이드로 처음부터 시작하세요.",
     createYourOwn: "처음부터 시작",
@@ -2641,6 +2642,7 @@ const koKR = {
     internationalization: "국제화",
     localFileMode: "로컬 파일 모드",
     fileUploads: "파일 업로드",
+    stagedUploads: "단계별 업로드",
     deployment: "배포",
     deploymentOverview: "개요",
     deploymentProviders: "호스팅 제공업체",

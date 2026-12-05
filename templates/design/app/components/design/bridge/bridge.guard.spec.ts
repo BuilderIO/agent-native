@@ -598,10 +598,13 @@ describe("source vector stroke overlay reconciliation", () => {
 
 const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "editor-chrome.bridge.ts": [
+    "../../../../shared/canvas-image-url",
+    "../multi-screen/handle-hit-zones",
     "../../../../shared/design-tool-markers",
     "../../../../shared/export-image-source",
-    "../../../../shared/srcset",
     "./native-region-export",
+    "./runtime-layer-snapshot",
+    "./runtime-snapshot-resources",
     "@agent-native/toolkit/canvas-interactions",
     "@jridgewell/trace-mapping",
     "../../../../shared/spacing-handle-rule",
@@ -616,6 +619,11 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "hit-test.bridge.ts": [
     "../../../../shared/text-layer-rule",
     "../../../../shared/source-equivalent-selector",
+  ],
+  "interact-capture.bridge.ts": [
+    "../../../../shared/source-equivalent-selector",
+    "./runtime-layer-snapshot",
+    "./runtime-snapshot-resources",
   ],
   "native-shader-runtime.bridge.ts": [
     "../../../../.generated/bridge/native-builtin-metadata.generated",
@@ -5836,7 +5844,7 @@ it(
 );
 
 it(
-  "editor chrome bridge clamps selection-handle inward hit reach on small elements at low zoom while keeping large-element handle geometry bit-identical",
+  "editor chrome bridge clamps selection-handle inward hit reach on small elements at low zoom while keeping large-element hit zones constant on screen",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -5951,8 +5959,8 @@ it(
         const expected = {
           edgeThickness: ser(10 * s),
           edgeOffset: ser(-5 * s),
-          cornerSize: ser(7 * s),
-          cornerOffset: ser(-4 * s),
+          cornerSize: ser(22 * s),
+          cornerOffset: ser(-11 * s),
         };
         const edges: { pos: string; thickness: string; offset: string }[] = [];
         document
@@ -8178,7 +8186,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(144, 144);
+      await page.mouse.move(124, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8248,7 +8256,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(194, 144);
+      await page.mouse.move(174, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8268,8 +8276,8 @@ it(
         x: before.x + before.width / 2,
         y: before.y + before.height / 2,
       };
-      expect(Math.abs(start.x - 194)).toBeLessThan(1.5);
-      expect(Math.abs(start.y - 144)).toBeLessThan(1.5);
+      expect(Math.abs(start.x - 174)).toBeLessThan(1.5);
+      expect(Math.abs(start.y - 124)).toBeLessThan(1.5);
 
       await page.mouse.move(start.x, start.y);
       await page.keyboard.down("Alt");
@@ -8327,7 +8335,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(194, 144);
+      await page.mouse.move(174, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8347,8 +8355,8 @@ it(
         x: initialBox.x + initialBox.width / 2,
         y: initialBox.y + initialBox.height / 2,
       };
-      expect(Math.abs(start.x - 194)).toBeLessThan(1.5);
-      expect(Math.abs(start.y - 144)).toBeLessThan(1.5);
+      expect(Math.abs(start.x - 174)).toBeLessThan(1.5);
+      expect(Math.abs(start.y - 124)).toBeLessThan(1.5);
 
       await page.mouse.move(start.x, start.y);
       await page.mouse.down();
@@ -11197,7 +11205,7 @@ it(
             '[data-agent-native-edit-overlay="selection"]',
           )!;
           const handle = document.querySelector<HTMLElement>(
-            "[data-agent-native-edit-handle]",
+            "[data-agent-native-edit-handle] > span",
           );
           const badge = document.querySelector<HTMLElement>(
             "[data-agent-native-spacing-badge]",
@@ -12310,7 +12318,7 @@ it(
           } as Response);
         }) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             '<!doctype html><html><body><img src="https://export.test/slow.png"></body></html>',
           );
           return {
@@ -12359,7 +12367,7 @@ it(
             new ReadableStream<Uint8Array>({
               pull(controller) {
                 reads += 1;
-                controller.enqueue(new Uint8Array(4_000_001));
+                controller.enqueue(new Uint8Array(25 * 1024 * 1024 + 1));
               },
               cancel() {
                 canceled = true;
@@ -12368,7 +12376,7 @@ it(
             { headers: { "content-type": "image/png" } },
           )) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             '<!doctype html><html><body><img src="https://export.test/large.png"></body></html>',
           );
           return { ...exportResult, reads, canceled };
@@ -12410,7 +12418,7 @@ it(
                 if (sent) controller.close();
                 else {
                   sent = true;
-                  controller.enqueue(new Uint8Array(3_000_000));
+                  controller.enqueue(new Uint8Array(24_000_000));
                 }
               },
             }),
@@ -12418,9 +12426,9 @@ it(
           );
         }) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>
-.card { background-image: url("https://export.test/one.png"), url("https://export.test/two.png"), url("https://export.test/three.png"); }
+.card { background-image: url("https://export.test/one.png"), url("https://export.test/two.png"), url("https://export.test/three.png"), url("https://export.test/four.png"), url("https://export.test/five.png"); }
 </style></head><body></body></html>`,
           );
           return exportResult;
@@ -12514,7 +12522,7 @@ it(
           });
         }) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>
 /* @import url("https://export.test/comment.css"); url("https://export.test/comment.png") */
 .card { content: "url(https://export.test/string.png)"; background-image: url("https://export.test/image.png"); }
@@ -12538,7 +12546,7 @@ it(
       expect(result.requests).toEqual(["https://export.test/image.png"]);
       expect(result.css).toContain("https://export.test/comment.png");
       expect(result.css).toContain("https://export.test/string.png");
-      expect(result.css).toContain("data:image/png;base64,");
+      expect(result.css).toContain('url("https://export.invalid/r/');
     } finally {
       await browser.close();
     }
@@ -12580,7 +12588,7 @@ it(
           rules.push(
             '.reused { background-image: url("https://export.test/shared.svg#one"), url("https://export.test/shared.svg#two"), url("https://export.test/shared.svg#one"); }',
           );
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>${rules.join("\n")}</style></head><body></body></html>`,
           );
           const doc = new DOMParser().parseFromString(
@@ -12605,8 +12613,8 @@ it(
       ).toHaveLength(1);
       expect(result.maximumActive).toBeGreaterThan(1);
       expect(result.maximumActive).toBeLessThanOrEqual(4);
-      expect(result.css).toContain("data:image/png;base64,cGl4ZWw=#one");
-      expect(result.css).toContain("data:image/png;base64,cGl4ZWw=#two");
+      expect(result.css).toMatch(/https:\/\/export\.invalid\/r\/[a-z0-9]+#one/);
+      expect(result.css).toMatch(/https:\/\/export\.invalid\/r\/[a-z0-9]+#two/);
     } finally {
       await browser.close();
     }
@@ -12632,7 +12640,7 @@ it(
             headers: { "content-type": "text/css" },
           })) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>@import url("https://export.test/theme.css") screen and (min-width: 640px);</style></head><body></body></html>`,
           );
           const doc = new DOMParser().parseFromString(
@@ -12650,7 +12658,7 @@ it(
 
       expect(result.complete).toBe(true);
       expect(result.css).toMatch(/\)\s+screen and \(min-width: 640px\);/);
-      expect(result.css).toContain("data:text/css");
+      expect(result.css).toContain('@import url("https://export.invalid/r/');
     } finally {
       await browser.close();
     }
@@ -18654,6 +18662,20 @@ it(
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
 
+      async function collapseInitialSelection() {
+        await page.keyboard.press("ArrowLeft");
+        await page.waitForFunction(() =>
+          window.__bridgeMessages?.some(
+            (message) =>
+              message.type === "text-editing-state" &&
+              "active" in message &&
+              message.active === true &&
+              "hasRange" in message &&
+              message.hasRange === false,
+          ),
+        );
+      }
+
       await page.evaluate(() => {
         window.postMessage(
           {
@@ -18671,6 +18693,7 @@ it(
       await page.waitForSelector("[data-agent-native-text-editing]", {
         timeout: 5_000,
       });
+      await collapseInitialSelection();
       await page.evaluate(() => {
         (window as any).__bridgeMessages = [];
         const nested = document.querySelector("#nested")!;
@@ -18777,6 +18800,7 @@ it(
       await page.waitForSelector("[data-agent-native-text-editing]", {
         timeout: 5_000,
       });
+      await collapseInitialSelection();
       await page.evaluate(() => {
         (window as any).__bridgeMessages = [];
         const start = document.querySelector("#nested")!.firstChild!;

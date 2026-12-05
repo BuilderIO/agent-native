@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import {
   actionExecutionStorage,
+  currentActionAutomation,
   currentActionOriginCaller,
   noteObservedWrite,
   observingWrites,
@@ -231,5 +232,48 @@ describe("currentActionOriginCaller", () => {
     await outer.run({}, { caller: "mcp" });
     await outer.run({}, { caller: "frontend" });
     expect(seen).toEqual(["mcp", "mcp", "frontend", "frontend"]);
+  });
+});
+
+describe("currentActionAutomation", () => {
+  const run = { triggerId: "trigger-1", triggerName: "Enrich new records" };
+
+  it("is undefined outside an action call", () => {
+    expect(currentActionAutomation()).toBeUndefined();
+  });
+
+  it("names the run a nested call belongs to, whatever caller label the run used", () => {
+    const root = {
+      ...frame(),
+      context: { caller: "mcp" as const, automation: run },
+    };
+    const child = { ...frame(root), context: { caller: "tool" as const } };
+    expect(inFrame(child, () => currentActionAutomation())).toEqual(run);
+  });
+
+  it("is undefined for calls no automation started", () => {
+    const root = { ...frame(), context: { caller: "frontend" as const } };
+    const child = { ...frame(root), context: { caller: "tool" as const } };
+    expect(inFrame(child, () => currentActionAutomation())).toBeUndefined();
+  });
+
+  it("reads the automation the runner passed to the action, through a nested action", async () => {
+    const seen: unknown[] = [];
+    const inner = defineAction({
+      description: "Inner",
+      schema: z.object({}),
+      run: async () => {
+        seen.push(currentActionAutomation());
+        return "inner";
+      },
+    });
+    const outer = defineAction({
+      description: "Outer",
+      schema: z.object({}),
+      run: async () => inner.run({}, { caller: "tool" }),
+    });
+    await outer.run({}, { caller: "automation", automation: run });
+    await outer.run({}, { caller: "frontend" });
+    expect(seen).toEqual([run, undefined]);
   });
 });

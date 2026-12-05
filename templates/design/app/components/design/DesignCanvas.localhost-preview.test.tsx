@@ -1594,8 +1594,8 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     ).toBe("same-preview-token");
   });
 
-  it("loads an Interact preview straight from the page, so a failing editor bridge never reaches it", async () => {
-    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+  it("falls back to the page's own address in Interact when the capture bridge registration fails, and never registers the editor bridge", async () => {
+    const fetchMock = vi.fn((input: RequestInfo | URL, _init?: RequestInit) => {
       const url = requestInfoUrl(input);
       if (url.endsWith("/live-edit-bridge") || url.includes("/snapshot?")) {
         return Promise.resolve(new Response("Unauthorized", { status: 401 }));
@@ -1627,17 +1627,28 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       );
     });
 
-    const iframe = container.querySelector<HTMLIFrameElement>(
-      "iframe[data-design-preview-iframe]",
-    );
-    expect(iframe?.getAttribute("src")).toBe("http://localhost:5173/account");
-    expect(iframe?.style.pointerEvents).toBe("");
-    expect(container.textContent).not.toContain("Reconnect this screen");
-    expect(
-      fetchMock.mock.calls.filter(([input]) =>
-        requestInfoUrl(input).endsWith("/live-edit-bridge"),
+    const iframe = () =>
+      container.querySelector<HTMLIFrameElement>(
+        "iframe[data-design-preview-iframe]",
+      );
+    await vi.waitFor(() =>
+      expect(iframe()?.getAttribute("src")).toBe(
+        "http://localhost:5173/account",
       ),
-    ).toEqual([]);
+    );
+    expect(iframe()?.style.pointerEvents).toBe("");
+    expect(container.textContent).not.toContain("Reconnect this screen");
+    const registrations = fetchMock.mock.calls.filter(([input]) =>
+      requestInfoUrl(input).endsWith("/live-edit-bridge"),
+    );
+    expect(registrations.length).toBeGreaterThan(0);
+    for (const [, init] of registrations) {
+      const script = String(
+        (JSON.parse(String(init?.body)) as { script: string }).script,
+      );
+      expect(script).toContain("data-agent-native-interact-capture-bridge");
+      expect(script).not.toContain("data-agent-native-editor-chrome-bridge");
+    }
   });
 
   it("allows Chrome local-network access on the raw localhost fallback", async () => {

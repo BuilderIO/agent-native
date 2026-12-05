@@ -12,7 +12,13 @@ import {
   normalizeLlmToolInput,
   schemaToJsonSchema,
 } from "../contract.js";
-import { createActions, defineAction, toNodeHandler } from "../index.js";
+import {
+  createActions,
+  defineAction,
+  generateActionArtifacts,
+  toNodeHandler,
+} from "../index.js";
+import { withAgentNativeActions } from "../next-config.js";
 
 const tmpDirs: string[] = [];
 
@@ -66,6 +72,7 @@ describe("CLI init framework detection and next-step hints", () => {
         path.join(dir, "package.json"),
         JSON.stringify({ name: "fixture", dependencies: deps }, null, 2),
       );
+      fs.writeFileSync(path.join(dir, "pnpm-lock.yaml"), "");
 
       const errLogs: string[] = [];
       vi.spyOn(console, "error").mockImplementation((...args) => {
@@ -84,17 +91,116 @@ describe("CLI init framework detection and next-step hints", () => {
       expect(combined).toContain(expectedHint);
     },
   );
+
+  it.each([
+    {
+      name: "a package-lock.json",
+      files: { "package-lock.json": "{}" },
+      pkg: {},
+      expected: "npm install @agent-native/actions zod",
+    },
+    {
+      name: "a yarn.lock",
+      files: { "yarn.lock": "" },
+      pkg: {},
+      expected: "yarn add @agent-native/actions zod",
+    },
+    {
+      name: "a bun.lock",
+      files: { "bun.lock": "" },
+      pkg: {},
+      expected: "bun add @agent-native/actions zod",
+    },
+    {
+      name: "a packageManager field over a lockfile",
+      files: { "package-lock.json": "{}" },
+      pkg: { packageManager: "yarn@4.5.0" },
+      expected: "yarn add @agent-native/actions zod",
+    },
+  ])(
+    "prints the install hint for the package manager named by $name",
+    async ({ files, pkg, expected }) => {
+      const dir = makeTempDir("an-init-pm-");
+      fs.writeFileSync(
+        path.join(dir, "package.json"),
+        JSON.stringify({ name: "fixture", ...pkg }, null, 2),
+      );
+      for (const [file, content] of Object.entries(files)) {
+        fs.writeFileSync(path.join(dir, file), content);
+      }
+
+      const errLogs: string[] = [];
+      vi.spyOn(console, "error").mockImplementation((...args) => {
+        errLogs.push(args.join(" "));
+      });
+
+      expect(await runActionCli(["init", "--cwd", dir])).toBe(0);
+      expect(errLogs.join("\n")).toContain(
+        `Next step: install dependencies: ${expected}`,
+      );
+    },
+  );
 });
 
 describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", () => {
+  it("runs deterministic codegen, next config wrapper, and CLI init/inspect/run", async () => {
+    const dir = makeTempDir("an-actions-cli-");
+    fs.writeFileSync(
+      path.join(dir, "package.json"),
+      JSON.stringify({ name: "sample-next", dependencies: { next: "16.0.0" } }),
+    );
+
+    expect(await runActionCli(["init", "--cwd", dir, "--dry-run"])).toBe(0);
+    expect(fs.existsSync(path.join(dir, "actions/hello.ts"))).toBe(false);
+
+    expect(await runActionCli(["init", "--cwd", dir])).toBe(0);
+    expect(fs.existsSync(path.join(dir, "actions/hello.ts"))).toBe(true);
+    expect(
+      fs.existsSync(path.join(dir, "app/api/agent-native/[...path]/route.ts")),
+    ).toBe(true);
+    expect(fs.existsSync(path.join(dir, ".generated/actions.ts"))).toBe(true);
+    expect(fs.existsSync(path.join(dir, ".generated/action-types.d.ts"))).toBe(
+      true,
+    );
+
+    const cfg = withAgentNativeActions(
+      { reactStrictMode: true },
+      { projectRoot: dir },
+    );
+    expect(cfg).toEqual({ reactStrictMode: true });
+
+    fs.writeFileSync(path.join(dir, "actions/hello.js"), "export default {};");
+    expect(() => generateActionArtifacts({ projectRoot: dir })).toThrow(
+      /Action "hello"/,
+    );
+    fs.rmSync(path.join(dir, "actions/hello.js"));
+
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const code = await runActionCli([
+        "hello",
+        "--cwd",
+        dir,
+        "--name",
+        "Steve",
+      ]);
+      expect(code).toBe(0);
+      expect(logSpy).toHaveBeenCalledWith(
+        JSON.stringify({ message: "Hello, Steve!" }, null, 2),
+      );
+    } finally {
+      logSpy.mockRestore();
+    }
+  });
+
   it("supports positional JSON, --help, inspect, approval gating (exit 2) + --approved", async () => {
     const dir = makeTempDir("an-cli-run-");
-    const actionsIndex = path.resolve(import.meta.dirname, "../index.ts");
+    const actionModule = path.resolve(import.meta.dirname, "../action.ts");
     fs.mkdirSync(path.join(dir, "actions"), { recursive: true });
     fs.writeFileSync(
       path.join(dir, "actions/purge.ts"),
       [
-        `import { defineAction } from ${JSON.stringify(actionsIndex)};`,
+        `import { defineAction } from ${JSON.stringify(actionModule)};`,
         'import { z } from "zod";',
         "export default defineAction({",
         '  description: "Purge old records",',

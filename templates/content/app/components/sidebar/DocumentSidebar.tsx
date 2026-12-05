@@ -37,7 +37,6 @@ import {
   IconChevronDown,
   IconChevronRight,
   IconTrash,
-  IconGitBranch,
   IconSearch,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -85,7 +84,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { afterBodyPointerUnlock } from "@/components/ui/pointer-lock";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
@@ -149,10 +147,7 @@ import { useLocalStorage } from "@/hooks/use-local-storage";
 import { usePendingTrash } from "@/hooks/use-pending-trash";
 import { workspaceReferenceErrorMessage } from "@/lib/content-action-errors";
 import { openContentCommandMenu } from "@/lib/content-command-menu";
-import {
-  getDesktopContentFiles,
-  type DesktopContentFilesFolder,
-} from "@/lib/desktop-content-files";
+import type { DesktopContentFilesFolder } from "@/lib/desktop-content-files";
 import { documentQueryKey } from "@/lib/document-query";
 import {
   cachedFilesRootDocumentIds,
@@ -167,10 +162,8 @@ import {
   rememberPagedFilesRoot,
 } from "@/lib/files-root-hint";
 import {
-  consumeLiveLocalFolderActivation,
+  liveLocalFolderDatabaseId,
   liveLocalFolderSourceId,
-  pendingLiveLocalFolderActivation,
-  subscribeLiveLocalFolderActivation,
 } from "@/lib/local-folder-live-sync";
 import {
   clearDocumentCreationConfirmed,
@@ -204,6 +197,13 @@ import {
 } from "@/lib/sidebar-layout-hint";
 import { startupAnchor } from "@/lib/startup-timing";
 import { cn } from "@/lib/utils";
+import {
+  WORKING_COPY_ROUTE,
+  isWorkingCopyRoute,
+  selectWorkingCopy,
+  useWorkingCopies,
+  workingCopyRepresentation,
+} from "@/lib/working-copies";
 
 import {
   navigationAfterConfirmedDelete,
@@ -211,7 +211,6 @@ import {
   stillOnPageOpenedForDelete,
 } from "./document-sidebar-actions";
 import {
-  firstLocalSourceDocumentId,
   localSourceItemIdentity,
   projectLocalSourceHierarchy,
 } from "./local-source-hierarchy";
@@ -228,6 +227,11 @@ import {
   selectContentSpace,
   toggleExpandedWorkspaceIds,
 } from "./select-content-space";
+import {
+  SidebarDrawerList,
+  SidebarListFrame,
+  useSidebarDrawer,
+} from "./sidebar-drawer";
 import { type SidebarReorderLabels } from "./sidebar-reorder";
 import { SidebarRowsSkeleton } from "./SidebarNavigationRow";
 import { sidebarRowClassName } from "./SidebarNavigationRow";
@@ -236,6 +240,11 @@ import {
   type SidebarPageActions,
 } from "./SidebarRowActions";
 import { useMovePageDialog } from "./use-move-page-dialog";
+import {
+  WorkingCopyFilesTree,
+  WorkingCopySwitcher,
+  useWorkingCopyMainFolderPath,
+} from "./WorkingCopySidebar";
 import {
   WorkspaceSourceMenu,
   type CreatedWorkspace,
@@ -743,64 +752,22 @@ function WorkspaceSidebarItem({
   onFilesBranchShown?: (documentId: string, shown: SidebarRowsHint) => void;
 }) {
   const t = useT();
-  const [localWorkingCopies, setLocalWorkingCopies] = useState<
-    DesktopContentFilesFolder[]
-  >([]);
-  const [selectedWorkingCopyId, setSelectedWorkingCopyId] = useState<
-    string | null
-  >(null);
-  useEffect(() => {
-    const desktop = getDesktopContentFiles();
-    if (!desktop) return;
-    let active = true;
-    const refresh = async (preferFolderId?: string) => {
-      const result = await desktop.getFolder(
-        preferFolderId ? { folderId: preferFolderId } : undefined,
-      );
-      if (!active || !result.ok) return;
-      const folders = result.folders ?? [result.folder];
-      const main = folders.find((folder) => folder.kind !== "temporary");
-      const repositoryId = main?.repository?.localId;
-      const related = repositoryId
-        ? folders.filter(
-            (folder) => folder.repository?.localId === repositoryId,
-          )
-        : folders;
-      setLocalWorkingCopies(related);
-      setSelectedWorkingCopyId((current) =>
-        preferFolderId && related.some((folder) => folder.id === preferFolderId)
-          ? preferFolderId
-          : current && related.some((folder) => folder.id === current)
-            ? current
-            : (main?.id ?? related[0]?.id ?? null),
-      );
-      if (
-        preferFolderId &&
-        related.some((folder) => folder.id === preferFolderId)
-      ) {
-        consumeLiveLocalFolderActivation(preferFolderId);
-      }
-    };
-    void refresh(pendingLiveLocalFolderActivation() ?? undefined);
-    const remove = desktop.onChange?.((event) => {
-      void refresh(event.reason === "attached" ? event.folderId : undefined);
-    });
-    const removeActivation = subscribeLiveLocalFolderActivation((folderId) => {
-      void refresh(folderId);
-    });
-    return () => {
-      active = false;
-      remove?.();
-      removeActivation();
-    };
-  }, []);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const workingCopies = useWorkingCopies();
+  const localFolders = workingCopies.folders;
   const deferredFilesDatabase = useDeferredFilesDatabaseId(
     space.filesDatabaseId,
     expanded,
     deferInitialReadUntilDocumentId,
   );
   // The paged tree draws cloud Files; only local-source matching needs rows.
-  const needsFilesRows = localFileMode || localWorkingCopies.length > 0;
+  const needsFilesRows =
+    localFileMode ||
+    localFolders.some(
+      (folder) =>
+        folder.kind !== "temporary" && !liveLocalFolderDatabaseId(folder),
+    );
   const filesDatabase = useContentDatabaseById(
     deferredFilesDatabase.databaseId,
     {
@@ -824,77 +791,57 @@ function WorkspaceSidebarItem({
       return rootPath ? [rootPath] : [];
     }) ?? [],
   );
-  const relatedWorkingCopies = localWorkingCopies.filter((folder) => {
+  const isSpaceMainFolder = (folder: DesktopContentFilesFolder) => {
+    const databaseId = liveLocalFolderDatabaseId(folder);
+    if (databaseId) return databaseId === space.filesDatabaseId;
     const sourceId = folder.id ? liveLocalFolderSourceId(folder.id) : null;
-    const rootPath =
-      folder.kind === "temporary"
-        ? folder.name
-        : (folder.sourcePrefix ?? folder.name);
+    const rootPath = folder.sourcePrefix ?? folder.name;
     return (
       (typeof sourceId === "string" && workspaceSourceIds.has(sourceId)) ||
       workspaceRootPaths.has(folder.id ?? rootPath) ||
       workspaceRootPaths.has(rootPath)
     );
-  });
-  const selectedWorkingCopy =
-    relatedWorkingCopies.find(
-      (folder) => folder.id === selectedWorkingCopyId,
-    ) ??
-    relatedWorkingCopies.find((folder) => folder.kind !== "temporary") ??
-    relatedWorkingCopies[0];
-  const selectedSourceRoot = selectedWorkingCopy
-    ? (selectedWorkingCopy.id ??
-      (selectedWorkingCopy.kind === "temporary"
-        ? selectedWorkingCopy.name
-        : (selectedWorkingCopy.sourcePrefix ?? selectedWorkingCopy.name)))
-    : undefined;
-  const selectedSourceId = selectedWorkingCopy?.id
-    ? liveLocalFolderSourceId(selectedWorkingCopy.id)
-    : undefined;
-  const workingCopySourceIds = new Set(
-    relatedWorkingCopies.flatMap((folder) => {
-      const sourceId = folder.id ? liveLocalFolderSourceId(folder.id) : null;
-      return sourceId ? [sourceId] : [];
-    }),
+  };
+  const onWorkingCopyRoute = isWorkingCopyRoute(location.pathname);
+  const {
+    main: mainFolder,
+    workingCopies: spaceWorkingCopies,
+    selected: selectedWorkingCopy,
+  } = workingCopyRepresentation(
+    localFolders,
+    onWorkingCopyRoute ? workingCopies.selectedId : null,
+    isSpaceMainFolder,
   );
-  const hasRelatedLocalFiles = filesDatabaseData?.items.some(
-    (item) =>
-      item.document.source?.mode === "local-files" &&
-      (workingCopySourceIds.has(localSourceItemIdentity(item) ?? "") ||
-        relatedWorkingCopies.some(
-          (folder) =>
-            item.document.source?.rootPath ===
-            (folder.id ??
-              (folder.kind === "temporary"
-                ? folder.name
-                : (folder.sourcePrefix ?? folder.name))),
-        )),
-  );
+  const workingCopyMainFolderPath =
+    useWorkingCopyMainFolderPath(selectedWorkingCopy);
+  const selectRepresentation = (folder: DesktopContentFilesFolder | null) => {
+    if (folder?.id) {
+      selectWorkingCopy(folder.id);
+      void navigate(WORKING_COPY_ROUTE, { replace: onWorkingCopyRoute });
+      return;
+    }
+    selectWorkingCopy(null);
+    if (!onWorkingCopyRoute) return;
+    if (mainFolder && isSpaceMainFolder(mainFolder)) onActivate(space);
+    else void navigate(workingCopyMainFolderPath);
+  };
   const visibleFilesDatabaseData = filesDatabaseData
     ? {
         ...filesDatabaseData,
-        items: projectLocalSourceHierarchy(filesDatabaseData.items, {
-          sourceId: selectedSourceId,
-          rootPath: selectedSourceRoot,
-        }),
+        items: projectLocalSourceHierarchy(
+          filesDatabaseData.items,
+          mainFolder
+            ? {
+                sourceId: mainFolder.id
+                  ? (liveLocalFolderSourceId(mainFolder.id) ?? null)
+                  : null,
+                rootPath:
+                  mainFolder.id ?? mainFolder.sourcePrefix ?? mainFolder.name,
+              }
+            : {},
+        ),
       }
     : undefined;
-  const openedWorkingCopyIdRef = useRef<string | null>(null);
-  useEffect(() => {
-    if (
-      selectedWorkingCopy?.kind !== "temporary" ||
-      !selectedWorkingCopy.id ||
-      openedWorkingCopyIdRef.current === selectedWorkingCopy.id
-    ) {
-      return;
-    }
-    const firstDocumentId = firstLocalSourceDocumentId(
-      visibleFilesDatabaseData?.items ?? [],
-    );
-    if (!firstDocumentId) return;
-    openedWorkingCopyIdRef.current = selectedWorkingCopy.id;
-    onActivate(space, firstDocumentId);
-  }, [onActivate, selectedWorkingCopy, space, visibleFilesDatabaseData]);
   const resolvedFilesDatabaseId = localFileMode
     ? (filesDatabaseData?.database.id ?? null)
     : space.filesDatabaseId;
@@ -1091,62 +1038,22 @@ function WorkspaceSidebarItem({
       )}
       {expanded ? (
         <div className={cn("min-w-0 pb-1", !compact && "ps-4")}>
-          {relatedWorkingCopies.some((folder) => folder.kind === "temporary") &&
-          selectedWorkingCopy &&
-          hasRelatedLocalFiles ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="mb-1 flex min-h-8 w-full min-w-0 items-center gap-2 rounded-md px-2 text-start text-xs hover:bg-accent/40"
-                  title={selectedWorkingCopy.updatedAt}
-                  data-working-copy-switcher
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">
-                      {selectedWorkingCopy.kind === "temporary"
-                        ? selectedWorkingCopy.name
-                        : t("localFiles.mainFolder")}
-                    </span>
-                    {selectedWorkingCopy.repository?.branch ||
-                    selectedWorkingCopy.repository?.commit ? (
-                      <span className="flex items-center gap-1 truncate font-mono text-[10px] text-muted-foreground">
-                        <IconGitBranch size={11} />
-                        {selectedWorkingCopy.repository.branch ??
-                          selectedWorkingCopy.repository.commit?.slice(0, 8)}
-                      </span>
-                    ) : null}
-                  </span>
-                  <IconChevronDown size={13} className="shrink-0" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-64">
-                {relatedWorkingCopies.map((folder) => (
-                  <DropdownMenuItem
-                    key={folder.id}
-                    onSelect={() => setSelectedWorkingCopyId(folder.id ?? null)}
-                    title={folder.updatedAt}
-                  >
-                    <span className="min-w-0">
-                      <span className="block truncate">
-                        {folder.kind === "temporary"
-                          ? folder.name
-                          : t("localFiles.mainFolder")}
-                      </span>
-                      {folder.repository?.branch ||
-                      folder.repository?.commit ? (
-                        <span className="flex items-center gap-1 truncate font-mono text-[10px] text-muted-foreground">
-                          {folder.repository.branch ??
-                            folder.repository.commit?.slice(0, 8)}
-                        </span>
-                      ) : null}
-                    </span>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+          {mainFolder && spaceWorkingCopies.length > 0 ? (
+            <WorkingCopySwitcher
+              main={mainFolder}
+              workingCopies={spaceWorkingCopies}
+              selected={selectedWorkingCopy}
+              onSelect={selectRepresentation}
+            />
           ) : null}
-          {failed ? (
+          {selectedWorkingCopy?.id ? (
+            <WorkingCopyFilesTree
+              key={selectedWorkingCopy.id}
+              folderId={selectedWorkingCopy.id}
+              activePath={workingCopies.activePath}
+              navigationLabel={`${selectedWorkingCopy.name} ${t("sidebar.files")}`}
+            />
+          ) : failed ? (
             <QueryErrorState
               compact
               onRetry={() => {
@@ -1267,6 +1174,7 @@ export function DocumentSidebar({
   locationRef.current = location;
   const queryClient = useQueryClient();
   const t = useT();
+  const drawer = useSidebarDrawer();
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const handleOpenSearch = useCallback(() => {
     if (onOpenSearch) {
@@ -3353,7 +3261,11 @@ export function DocumentSidebar({
         <button
           type="button"
           aria-label={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
-          className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+          className={cn(
+            "flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground",
+            drawer &&
+              "relative size-11 before:absolute before:inset-y-0 before:start-0 before:-end-2",
+          )}
           onClick={onToggleCollapsed}
         >
           {collapsed ? (
@@ -3392,12 +3304,16 @@ export function DocumentSidebar({
       ref={searchTriggerRef}
       type="button"
       variant="ghost"
-      className="grid h-8 w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-0 rounded p-0 pe-2 text-sm font-normal text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground !px-0"
+      className={cn(
+        "grid h-8 w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-0 rounded p-0 pe-2 text-sm font-normal text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground !px-0",
+        drawer &&
+          "h-11 grid-cols-[2.5rem_minmax(0,1fr)_auto] rounded-lg border border-border bg-background text-base hover:bg-background !pe-3",
+      )}
       onClick={handleOpenSearch}
     >
       <IconSearch className="size-4 justify-self-center" />
       <span className="min-w-0 truncate text-start">{t("sidebar.search")}</span>
-      <kbd className="font-sans text-[11px] font-normal text-muted-foreground/70">
+      <kbd className="font-sans text-[11px] font-normal text-muted-foreground/70 [@media(hover:none)]:hidden [@media(pointer:coarse)]:hidden">
         {isMac ? "⌘ K" : "Ctrl K"}
       </kbd>
     </Button>
@@ -3405,7 +3321,10 @@ export function DocumentSidebar({
   const contentSpaceSelector = selectedSpace ? (
     <div
       {...startupAnchor("sidebar-space")}
-      className="grid min-w-0 grid-cols-[minmax(0,1fr)_2rem] items-center gap-1 ps-2 pe-2 pt-2"
+      className={cn(
+        "grid min-w-0 grid-cols-[minmax(0,1fr)_2rem] items-center gap-1 ps-2 pe-2 pt-2",
+        drawer && "grid-cols-[minmax(0,1fr)_2.75rem]",
+      )}
     >
       <WorkspaceSourceMenu
         onCreated={handleWorkspaceCreated}
@@ -3437,7 +3356,10 @@ export function DocumentSidebar({
       >
         <Button
           variant="ghost"
-          className="grid h-8 min-w-0 grid-cols-[1.75rem_minmax(0,1fr)_1.75rem] items-center gap-0 p-0 hover:bg-sidebar-accent/60 !px-0"
+          className={cn(
+            "grid h-8 min-w-0 grid-cols-[1.75rem_minmax(0,1fr)_1.75rem] items-center gap-0 p-0 hover:bg-sidebar-accent/60 !px-0",
+            drawer && "h-11 grid-cols-[0.75rem_minmax(0,1fr)_2.5rem] text-base",
+          )}
           aria-label={`${t("sidebar.contentSpace")}: ${selectedSpace.name}`}
         >
           <span className="col-start-2 min-w-0 truncate text-start">
@@ -3451,7 +3373,10 @@ export function DocumentSidebar({
           <Button
             variant="ghost"
             size="icon-sm"
-            className="shrink-0 hover:bg-sidebar-accent/60"
+            className={cn(
+              "shrink-0 hover:bg-sidebar-accent/60",
+              drawer && "size-11",
+            )}
             aria-label={`${t("sidebar.new")} — ${selectedSpace.name}`}
             disabled={createDocument.isPending || createDatabase.isPending}
           >
@@ -3478,13 +3403,20 @@ export function DocumentSidebar({
       aria-hidden="true"
       className="grid min-w-0 grid-cols-[minmax(0,1fr)_2rem] items-center gap-1 ps-3 pe-2 pt-2"
     >
-      <div className="flex h-8 items-center ps-2">
+      <div className={cn("flex h-8 items-center ps-2", drawer && "h-11")}>
         <Skeleton className="h-3.5 w-24 rounded bg-sidebar-foreground/12 dark:bg-sidebar-foreground/10" />
       </div>
     </div>
   ) : null;
   const feedbackButton = (
-    <FeedbackButton variant={collapsed ? "icon" : "sidebar"} side="right" />
+    <FeedbackButton
+      variant={collapsed ? "icon" : "sidebar"}
+      side="right"
+      className={cn(
+        drawer &&
+          "relative min-h-11 text-sm before:absolute before:inset-y-0 before:-inset-x-2",
+      )}
+    />
   );
   const toggleSection = (id: SidebarSectionId) => {
     setStoredCollapsedSections((current) => {
@@ -3612,14 +3544,29 @@ export function DocumentSidebar({
   const renderTrashSection = () => {
     const trashActive = location.pathname.startsWith("/trash");
     return (
-      <div className="shrink-0 border-t border-border/70 px-2 py-2">
+      <div
+        className={cn(
+          "shrink-0 border-t border-border/70 px-2 py-2",
+          drawer && "py-0",
+        )}
+      >
         <Link
           to="/trash"
           aria-current={trashActive ? "page" : undefined}
-          className={cn(sidebarRowClassName(trashActive), "ms-1")}
+          className={cn(
+            sidebarRowClassName(trashActive, drawer),
+            "ms-1",
+            drawer &&
+              "relative ms-0 h-11 min-h-11 gap-2 py-0 ps-2 text-sm before:absolute before:inset-y-0 before:-inset-x-2",
+          )}
           onClick={onNavigate}
         >
-          <span className="flex size-7 shrink-0 items-center justify-center">
+          <span
+            className={cn(
+              "flex size-7 shrink-0 items-center justify-center",
+              drawer && "size-4",
+            )}
+          >
             <IconTrash className="size-4 text-muted-foreground" />
           </span>
           <span className="truncate">{t("sidebar.trash")}</span>
@@ -3907,6 +3854,7 @@ export function DocumentSidebar({
         "agent-layout-left-drawer relative flex h-full min-h-0 flex-col border-e border-border bg-sidebar",
         !isResizing && "transition-[width] duration-200 ease-out",
         width === undefined && "w-full",
+        drawer && "[&>[data-sidebar-footer-feedback-row]]:pb-0",
       )}
       style={width === undefined ? undefined : { width, flexShrink: 0 }}
     >
@@ -3917,127 +3865,128 @@ export function DocumentSidebar({
         brandHref="/home"
         collapsed={false}
         onBrandClick={onToggleCollapsed}
+        className={drawer ? "h-12 [&>a]:min-h-11" : undefined}
       />
       {contentSpaceSelector}
       <div className="shrink-0 ps-2 pe-2 py-2">{searchButton}</div>
 
       <SidebarPageActionsProvider value={sidebarPageActions}>
-        <ScrollArea className="min-h-0 flex-1 [&_[data-radix-scroll-area-viewport]]:!overflow-x-hidden">
-          <div className="w-full min-w-0 py-2">
-            {selectedSpace || contentSpaceState === "loading" ? (
-              <PersonalSidebarSections
-                spaceId={selectedSpaceId}
-                pinnedCount={pinnedCount}
-                pinnedError={
-                  favoritesDatabase.isError || favoritesPersonalView.isError
-                }
-                renderFiles={renderWorkspaceNavigation}
-                activeDocumentId={sidebarActiveDocumentId}
-                onNavigate={onNavigate}
-                onToggleFavorite={handleToggleFavorite}
-                reorderLabels={sidebarReorderLabels}
-                layoutHint={sidebarLayoutHint}
-                onLayoutShown={rememberLayout}
-                seeAllHrefs={
-                  selectedSpace
-                    ? {
-                        pinned: `/favorites?spaceId=${encodeURIComponent(selectedSpace.id)}`,
-                        recent: `/favorites?view=recent&spaceId=${encodeURIComponent(selectedSpace.id)}`,
-                        files: `/page/${selectedSpace.filesDocumentId}`,
-                      }
-                    : null
-                }
-                renderPinned={(limit) => {
-                  const serverOrdered = favoritesOrder.order.mode !== "custom";
-                  const renderedItems = (
-                    serverOrdered
-                      ? favoriteItems
-                      : contentSidebarOrderedItems(
-                          favoriteItems,
-                          favoritesOrder.order,
-                        )
-                  ).slice(0, limit);
-                  return favoritesDatabase.isError ||
-                    favoritesPersonalView.isError ? (
-                    <QueryErrorState
-                      compact
-                      onRetry={() => {
-                        void favoritesDatabase.refetch();
-                        void favoritesPersonalView.refetch();
-                      }}
-                    />
-                  ) : (
-                    <ContentFilesSidebarView
-                      data={
-                        pinnedData
-                          ? {
-                              ...pinnedData,
-                              items: renderedItems,
-                            }
-                          : undefined
-                      }
-                      overrides={favoritesPersonalView.data?.overrides}
-                      sidebarOrder={favoritesOrder.order}
-                      serverOrdered={serverOrdered}
-                      isLoading={
-                        !firstPinsOnly &&
-                        (favoritesDatabase.isLoading ||
-                          favoritesPersonalView.isLoading)
-                      }
-                      activeDocumentId={sidebarActiveDocumentId}
-                      manualReorder={{
-                        labels: sidebarReorderLabels,
-                        onReorder: (itemIds) =>
-                          handlePinnedReorder(
-                            itemIds,
-                            renderedItems.map((item) => item.id),
-                          ),
-                      }}
-                      onOpenItem={(item) => {
-                        const space = contentSpaces.find(
-                          (candidate) =>
-                            candidate.filesDatabaseId ===
-                            item.workspaceFilesDatabaseId,
-                        );
-                        if (!space || selectedSpace?.id === space.id) {
-                          onNavigate?.();
-                          return false;
-                        }
-                        void handleSelectContentSpace(space, item.document.id);
+        <SidebarListFrame>
+          {selectedSpace || contentSpaceState === "loading" ? (
+            <PersonalSidebarSections
+              spaceId={selectedSpaceId}
+              pinnedCount={pinnedCount}
+              pinnedError={
+                favoritesDatabase.isError || favoritesPersonalView.isError
+              }
+              renderFiles={renderWorkspaceNavigation}
+              activeDocumentId={sidebarActiveDocumentId}
+              onNavigate={onNavigate}
+              onToggleFavorite={handleToggleFavorite}
+              reorderLabels={sidebarReorderLabels}
+              layoutHint={sidebarLayoutHint}
+              onLayoutShown={rememberLayout}
+              seeAllHrefs={
+                selectedSpace
+                  ? {
+                      pinned: `/favorites?spaceId=${encodeURIComponent(selectedSpace.id)}`,
+                      recent: `/favorites?view=recent&spaceId=${encodeURIComponent(selectedSpace.id)}`,
+                      files: `/page/${selectedSpace.filesDocumentId}`,
+                    }
+                  : null
+              }
+              renderPinned={(limit) => {
+                const serverOrdered = favoritesOrder.order.mode !== "custom";
+                const renderedItems = (
+                  serverOrdered
+                    ? favoriteItems
+                    : contentSidebarOrderedItems(
+                        favoriteItems,
+                        favoritesOrder.order,
+                      )
+                ).slice(0, limit);
+                return favoritesDatabase.isError ||
+                  favoritesPersonalView.isError ? (
+                  <QueryErrorState
+                    compact
+                    onRetry={() => {
+                      void favoritesDatabase.refetch();
+                      void favoritesPersonalView.refetch();
+                    }}
+                  />
+                ) : (
+                  <ContentFilesSidebarView
+                    data={
+                      pinnedData
+                        ? {
+                            ...pinnedData,
+                            items: renderedItems,
+                          }
+                        : undefined
+                    }
+                    overrides={favoritesPersonalView.data?.overrides}
+                    sidebarOrder={favoritesOrder.order}
+                    serverOrdered={serverOrdered}
+                    isLoading={
+                      !firstPinsOnly &&
+                      (favoritesDatabase.isLoading ||
+                        favoritesPersonalView.isLoading)
+                    }
+                    activeDocumentId={sidebarActiveDocumentId}
+                    manualReorder={{
+                      labels: sidebarReorderLabels,
+                      onReorder: (itemIds) =>
+                        handlePinnedReorder(
+                          itemIds,
+                          renderedItems.map((item) => item.id),
+                        ),
+                    }}
+                    onOpenItem={(item) => {
+                      const space = contentSpaces.find(
+                        (candidate) =>
+                          candidate.filesDatabaseId ===
+                          item.workspaceFilesDatabaseId,
+                      );
+                      if (!space || selectedSpace?.id === space.id) {
                         onNavigate?.();
-                        return true;
-                      }}
-                      onCreateChildPage={(item) =>
-                        void handleCreatePage(item.document.id)
+                        return false;
                       }
-                      onCreateChildDatabase={(item) =>
-                        void handleCreateDatabase(item.document.id)
-                      }
-                      onDeleteItem={(item) =>
-                        requestDelete(
-                          item.document.id,
-                          item.document.title || t("sidebar.untitled"),
-                        )
-                      }
-                      onToggleFavorite={(item) =>
-                        handleToggleFavorite(item.document.id, false)
-                      }
-                      scroll={false}
-                      labels={{
-                        noMatchesLabel: t("database.noRowsMatchThisView"),
-                        clearLabel: t("database.clearSearchAndFilters"),
-                        navigationLabel: t("sidebar.pinned"),
-                        untitledLabel: t("sidebar.untitled"),
-                      }}
-                    />
-                  );
-                }}
-              />
-            ) : (
-              renderWorkspaceNavigation()
-            )}
-          </div>
-        </ScrollArea>
+                      void handleSelectContentSpace(space, item.document.id);
+                      onNavigate?.();
+                      return true;
+                    }}
+                    onCreateChildPage={(item) =>
+                      void handleCreatePage(item.document.id)
+                    }
+                    onCreateChildDatabase={(item) =>
+                      void handleCreateDatabase(item.document.id)
+                    }
+                    onDeleteItem={(item) =>
+                      requestDelete(
+                        item.document.id,
+                        item.document.title || t("sidebar.untitled"),
+                      )
+                    }
+                    onToggleFavorite={(item) =>
+                      handleToggleFavorite(item.document.id, false)
+                    }
+                    scroll={false}
+                    labels={{
+                      noMatchesLabel: t("database.noRowsMatchThisView"),
+                      clearLabel: t("database.clearSearchAndFilters"),
+                      navigationLabel: t("sidebar.pinned"),
+                      untitledLabel: t("sidebar.untitled"),
+                    }}
+                  />
+                );
+              }}
+            />
+          ) : drawer ? (
+            <SidebarDrawerList>{renderWorkspaceNavigation()}</SidebarDrawerList>
+          ) : (
+            renderWorkspaceNavigation()
+          )}
+        </SidebarListFrame>
       </SidebarPageActionsProvider>
 
       {renderTrashSection()}
@@ -4060,10 +4009,17 @@ export function DocumentSidebar({
         collapsed={false}
         collapsible={false}
         feedback={feedbackButton}
+        className={
+          drawer ? "py-0 [&>[data-sidebar-footer-utilities]]:gap-0" : undefined
+        }
         orgSwitcher={
           <OrgSwitcher
             reserveSpace
-            className="min-w-0 flex-1 !bg-transparent !text-primary hover:!bg-accent/60 hover:!text-primary"
+            className={cn(
+              "min-w-0 flex-1 !bg-transparent !text-primary hover:!bg-accent/60 hover:!text-primary",
+              drawer &&
+                "relative min-h-11 before:absolute before:inset-y-0 before:-start-2 before:end-0",
+            )}
           />
         }
         footerExtras={

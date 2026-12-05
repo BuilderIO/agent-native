@@ -9,6 +9,7 @@ import {
   buildCodeLayerTree,
 } from "@shared/code-layer";
 import { safeExportBaseName } from "@shared/export-filename";
+import { MAX_EXPORT_RESOURCE_BYTES } from "@shared/export-limits";
 import { readFusionApp } from "@shared/full-app";
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import { useState, useCallback, useRef, useMemo } from "react";
@@ -212,7 +213,8 @@ export function useEditorExportAndHandoff({
     editorLiveEditsAndPresence;
   const { setUiHidden } = editorContentAndComponents;
   const { selectionRevisionRef, selectedScreenIds } = editorToolsAndVectors;
-  const { getFreshActiveContent } = editorSelectionAndStyles;
+  const { effectiveCodeLayerStateRef, getFreshActiveContent } =
+    editorSelectionAndStyles;
 
   const [pendingAgentHandoffBusy, setPendingAgentHandoffBusy] = useState(false);
   const pendingAgentHandoffBusyRef = useRef(false);
@@ -251,6 +253,8 @@ export function useEditorExportAndHandoff({
 
   const handleSelectAllFrames = useCallback(() => {
     applySelectionChange(() => {
+      const { lockedIds, hiddenIds } = effectiveCodeLayerStateRef.current;
+      const excludedIds = new Set([...lockedIds, ...hiddenIds]);
       const projection = activeFile
         ? buildCodeLayerProjection(getFreshActiveContent(), {
             source: codeLayerSourceForScreen(activeFile.id),
@@ -263,6 +267,7 @@ export function useEditorExportAndHandoff({
             nonLayerIds: new Set(files.map((file) => file.id)),
             fallback:
               viewModeRef.current === "single" ? "top-level-layers" : "screens",
+            excludedIds,
           })
         : ({ kind: "screens" } as const);
       if (projection && decision.kind === "layers") {
@@ -286,7 +291,9 @@ export function useEditorExportAndHandoff({
       setActiveTool("move");
       viewModeRef.current = "overview";
       setViewMode("overview");
-      const selectedScreenIds = overviewScreens.map((screen) => screen.id);
+      const selectedScreenIds = overviewScreens
+        .map((screen) => screen.id)
+        .filter((screenId) => !excludedIds.has(screenId));
       explicitOverviewScreenSelectionRef.current = selectedScreenIds;
       setOverviewSelectedScreenIds(selectedScreenIds);
       setOverviewSelectAllRequest((request) => request + 1);
@@ -299,6 +306,7 @@ export function useEditorExportAndHandoff({
     overviewScreens,
     applySelectionChange,
     selectedLayerIdsState,
+    effectiveCodeLayerStateRef,
   ]);
 
   const handleShowLayersPanel = useCallback(() => {
@@ -1138,6 +1146,12 @@ export function useEditorExportAndHandoff({
         export_render_busy: "designEditor.toasts.exportBusy",
         export_chromium_unavailable:
           "designEditor.toasts.exportChromiumUnavailable",
+        export_storage_unavailable:
+          "designEditor.toasts.exportStorageUnavailable",
+        export_file_too_large: "designEditor.toasts.exportFileTooLarge",
+        export_download_blocked: "designEditor.toasts.exportDownloadBlocked",
+        export_owned_resource_refused:
+          "designEditor.toasts.exportResourcesUnavailable",
       } as const;
       const errorCode =
         error instanceof NativeExportRenderError ? error.code : undefined;
@@ -1147,7 +1161,11 @@ export function useEditorExportAndHandoff({
           : format === "pdf"
             ? "designEditor.toasts.pdfExportError"
             : "designEditor.toasts.pngExportError";
-      toast.error(t(errorKey));
+      toast.error(
+        t(errorKey, {
+          limit: Math.floor(MAX_EXPORT_RESOURCE_BYTES / (1024 * 1024)),
+        }),
+      );
     },
     [t],
   );

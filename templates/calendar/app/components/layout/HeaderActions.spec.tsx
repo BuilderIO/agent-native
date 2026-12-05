@@ -1,5 +1,7 @@
 // @vitest-environment happy-dom
 
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { createToolkitI18nCatalog } from "@agent-native/toolkit/app/i18n";
 import { act, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -42,10 +44,23 @@ describe("Calendar header actions", () => {
   });
 
   it("shows unread notifications sent by the agent or an automation", async () => {
-    await act(async () => root.render(<HeaderActions />));
+    await act(async () =>
+      root.render(
+        <AgentNativeI18nProvider
+          catalog={createToolkitI18nCatalog({ messages: {} })}
+          initialLocale="en-US"
+          initialPreference="en-US"
+          persistPreference={false}
+        >
+          <HeaderActions />
+        </AgentNativeI18nProvider>,
+      ),
+    );
 
     const bell = container.querySelector(".an-notifications-bell__trigger");
-    expect(bell?.getAttribute("aria-label")).toBe("3 unread notifications");
+    await vi.waitFor(() => {
+      expect(bell?.getAttribute("aria-label")).toBe("Notifications, 3 unread");
+    });
     expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
       "/_agent-native/notifications/count",
     );

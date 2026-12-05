@@ -13,6 +13,7 @@ import type {
   DocumentPropertyValue,
 } from "@shared/api";
 import { compactContentDatabaseItems } from "@shared/database-row-properties";
+import { databaseHeaderFitWidth } from "@shared/database-table-column-sizing";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -21,6 +22,7 @@ import {
   databaseNavigationStateFitsKeepaliveBudget,
   fitDatabaseNavigationState,
 } from "./database/navigation-state";
+import { measureDatabaseLabel } from "./database/table-column-widths";
 import {
   addDatabaseView,
   appendDatabaseFilter,
@@ -101,7 +103,10 @@ import {
   normalizeClientDatabaseRowDensity,
   normalizeClientDatabaseViewConfig,
   orderDatabasePropertiesForView,
+  databaseRowBatches,
+  databaseRowSelectionRange,
   pruneDatabaseRowSelection,
+  setDatabaseRowsSelection,
   reconcileDatabaseViewSelection,
   reorderDatabaseView,
   reorderDatabaseViewProperty,
@@ -722,31 +727,28 @@ describe("database view filtering", () => {
 
     expect(databaseFilterOptionChoices("owner", [ownerProperty], rows)).toEqual(
       [
+        { id: "@me", name: "Me", color: "gray" },
         { id: "alice@example.com", name: "Alice", color: "gray" },
         { id: "Apoorva V", name: "Apoorva V", color: "gray" },
         { id: "Alice Moore", name: "Alice Moore", color: "gray" },
         { id: "Dev", name: "Dev", color: "gray" },
       ],
     );
-    expect(
-      databaseFilterOptionChoices(
-        "owner",
-        [ownerProperty],
+    const ownedByMe = (viewerEmail: string) =>
+      applyDatabaseView(
         rows,
-        "alice@example.com",
-      ),
-    ).toEqual([
-      {
-        id: "__current_user__:alice@example.com",
-        name: "Me",
-        color: "gray",
-        filterValue: "alice@example.com",
-      },
-      { id: "alice@example.com", name: "Alice", color: "gray" },
-      { id: "Apoorva V", name: "Apoorva V", color: "gray" },
-      { id: "Alice Moore", name: "Alice Moore", color: "gray" },
-      { id: "Dev", name: "Dev", color: "gray" },
-    ]);
+        [ownerProperty],
+        "",
+        [{ key: "owner", label: "Owner", operator: "contains", value: "@me" }],
+        [],
+        "and",
+        viewerEmail,
+      ).map((row) => row.document.title);
+    expect([
+      ownedByMe("Alice@Example.com"),
+      ownedByMe("dev@example.com"),
+      ownedByMe(""),
+    ]).toEqual([["Alpha"], [], []]);
     expect(
       databaseFilterOptionPropertyForKey("owner", [ownerProperty])?.definition
         .name,
@@ -1574,6 +1576,36 @@ describe("new database item defaults", () => {
     });
   });
 
+  it("assigns a row added in a Me view to whoever adds it", () => {
+    const ownerProperty = property("owner", "Owner", "person");
+    const meFilter = {
+      key: "owner",
+      label: "Owner",
+      operator: "contains" as const,
+      value: JSON.stringify(["@me", "lin@example.com"]),
+    };
+
+    expect([
+      databasePropertyValuesForNewItem(
+        [meFilter],
+        [ownerProperty],
+        "and",
+        "ada@example.com",
+      ),
+      databasePropertyValuesForNewItem([meFilter], [ownerProperty], "and"),
+      databasePropertyValuesForNewItem(
+        [{ ...meFilter, operator: "equals" }],
+        [ownerProperty],
+        "and",
+        "ada@example.com",
+      ),
+    ]).toEqual([
+      { owner: ["ada@example.com", "lin@example.com"] },
+      { owner: ["lin@example.com"] },
+      { owner: ["ada@example.com", "lin@example.com"] },
+    ]);
+  });
+
   it("copies checkbox filters into new row property values", () => {
     const doneProperty = property("done", "Done", "checkbox");
 
@@ -1811,13 +1843,14 @@ describe("new database item defaults", () => {
 });
 
 describe("database column sizing", () => {
-  it("uses saved column widths in the table grid", () => {
+  it("uses saved column widths and opens a checkbox column at its header", () => {
+    const done = databaseHeaderFitWidth("Done", measureDatabaseLabel);
     expect(
       databaseGridColumns(properties, true, {
         name: 300,
         number: 220,
       }),
-    ).toBe("300px 220px 180px 180px 180px 36px");
+    ).toBe(`300px 220px ${done}px 180px 180px 36px`);
   });
 });
 
@@ -2377,6 +2410,63 @@ describe("database item preview", () => {
     );
     const emptySelection: string[] = [];
     expect(pruneDatabaseRowSelection(emptySelection, [])).toBe(emptySelection);
+  });
+
+  it("shift-selects the displayed rows between the last toggled row and the clicked one", () => {
+    const row = (itemId: string, groupId: string | null = null) => ({
+      itemId,
+      groupId,
+    });
+    const order = ["a", "b", "c", "d", "e"].map((id) => row(id));
+
+    expect(databaseRowSelectionRange(order, row("b"), row("d"))).toEqual([
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(databaseRowSelectionRange(order, row("d"), row("b"))).toEqual([
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(databaseRowSelectionRange(order, row("gone"), row("c"))).toEqual([
+      "c",
+    ]);
+
+    const grouped = [
+      row("a", "todo"),
+      row("b", "todo"),
+      row("c", "todo"),
+      row("a", "done"),
+      row("d", "done"),
+      row("e", "done"),
+    ];
+    expect(
+      databaseRowSelectionRange(grouped, row("a", "todo"), row("e", "done")),
+    ).toEqual(["a", "b", "c", "a", "d", "e"]);
+    expect(
+      databaseRowSelectionRange(grouped, row("b", "todo"), row("a", "done")),
+    ).toEqual(["b", "c", "a"]);
+    expect(
+      databaseRowSelectionRange(grouped, row("a", "gone"), row("d", "done")),
+    ).toEqual(["d"]);
+
+    expect(setDatabaseRowsSelection(["e", "b"], ["b", "c", "c"], true)).toEqual(
+      ["e", "b", "c"],
+    );
+    expect(
+      setDatabaseRowsSelection(["a", "b", "c"], ["b", "c"], false),
+    ).toEqual(["a"]);
+  });
+
+  it("splits a bulk edit into batches the server accepts", () => {
+    const rows = Array.from({ length: 250 }, (_, index) => index);
+
+    expect(databaseRowBatches(rows).map((batch) => batch.length)).toEqual([
+      100, 100, 50,
+    ]);
+    expect(databaseRowBatches(rows).flat()).toEqual(rows);
+    expect(databaseRowBatches([])).toEqual([]);
   });
 
   it("keeps bulk-editable selected row properties to editable non-computed fields", () => {

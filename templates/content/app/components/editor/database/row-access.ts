@@ -1,5 +1,19 @@
 import type { ContentDatabaseItem, ContentDatabaseSource } from "@shared/api";
 
+export function databaseAttachedSources(
+  sources: ContentDatabaseSource[] | undefined,
+  primarySource: ContentDatabaseSource | null,
+) {
+  const attached = sources ? [...sources] : [];
+  if (
+    primarySource &&
+    !attached.some((source) => source.id === primarySource.id)
+  ) {
+    attached.unshift(primarySource);
+  }
+  return attached;
+}
+
 export function databaseItemIsSourceBacked(
   item: ContentDatabaseItem,
   sources: ContentDatabaseSource[],

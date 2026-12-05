@@ -4242,6 +4242,11 @@ function dbtMetricTimeScopeMismatch(
   context: AgentLoopFinalResponseGuardContext,
 ): boolean {
   if (!boundedPeriodRequest(userText)) return false;
+  const { toolCalls, toolResults } = context;
+  const turnCalledDbtMetric = [...toolCalls, ...toolResults].some(
+    (entry) => analyticsActionName(entry.name) === "query-dbt-semantic-metric",
+  );
+  if (!turnCalledDbtMetric) return false;
 
   const now = new Date(context.runStartedAt ?? Date.now());
   if (hasUnparsedNaturalDateRange(userText, now)) return true;
@@ -4251,8 +4256,6 @@ function dbtMetricTimeScopeMismatch(
     now,
   );
   if (expectedComparisonRanges?.length === 0) return true;
-  const toolCalls = context.toolCalls ?? [];
-  const toolResults = context.toolResults ?? [];
   const queryResultIndexes = toolResults.flatMap((result, index) =>
     !result.isError &&
     analyticsActionName(result.name) === "query-dbt-semantic-metric"

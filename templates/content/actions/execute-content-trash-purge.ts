@@ -35,6 +35,7 @@ export default defineAction({
       ),
   }),
   needsApproval: true,
+  mcpTool: false,
   run: async ({ planId, scopeToken, idempotencyKey, recover }) => {
     const actorEmail = getRequestUserEmail();
     if (!actorEmail) {

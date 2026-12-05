@@ -9,11 +9,9 @@ interface SyncEventLike {
 // Actions whose `designChangeResource` event only changes the design's files,
 // screens, or breakpoints. Any other action keeps the broad refetch.
 const DESIGN_CONTENT_ACTIONS = new Set([
-  "add-breakpoint",
   "add-localhost-screens",
   "create-file",
   "delete-file",
-  "remove-breakpoint",
   "rename-screen",
   "update-design",
   "update-file",

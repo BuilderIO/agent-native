@@ -61,8 +61,8 @@ import { cn } from "@/lib/utils";
 const POLL_MS = 2_000;
 
 interface ColumnFillEntry {
-  fill: ColumnFill;
-  cells: ReadonlyMap<string, ColumnFillCell>;
+  fill: ColumnFill | undefined;
+  cells: ReadonlyMap<string, { fill: ColumnFill; cell: ColumnFillCell }>;
 }
 
 interface ColumnFillController {
@@ -95,14 +95,28 @@ export function columnFillTargets(
 }
 
 function columnFillEntries(fills: readonly ColumnFill[] | undefined) {
-  const entries = new Map<string, ColumnFillEntry>();
-  for (const fill of fills ?? []) {
-    entries.set(fill.propertyId, {
-      fill,
-      cells: new Map(fill.cells.map((cell) => [cell.documentId, cell])),
-    });
+  const entries = new Map<
+    string,
+    {
+      fill: ColumnFill | undefined;
+      cells: Map<string, { fill: ColumnFill; cell: ColumnFillCell }>;
+    }
+  >();
+  const oldestFirst = [...(fills ?? [])].sort((left, right) =>
+    left.createdAt.localeCompare(right.createdAt),
+  );
+  for (const fill of oldestFirst) {
+    const entry = entries.get(fill.propertyId) ?? {
+      fill: undefined,
+      cells: new Map(),
+    };
+    if (!fill.ruleId) entry.fill = fill;
+    for (const cell of fill.cells) {
+      entry.cells.set(cell.documentId, { fill, cell });
+    }
+    entries.set(fill.propertyId, entry);
   }
-  return entries;
+  return entries as Map<string, ColumnFillEntry>;
 }
 
 function openAgentPanel() {
@@ -166,7 +180,9 @@ export function ColumnFillProvider({
       ).length;
       const seen = seenRef.current.get(fill.id);
       if (seen && filled > seen.filled) filledMore = true;
+      if (!seen && fill.ruleId && filled > 0) filledMore = true;
       if (
+        !fill.ruleId &&
         seen &&
         isColumnFillActive(seen.status as ColumnFill["status"]) &&
         !isColumnFillActive(fill.status)
@@ -242,7 +258,7 @@ export function ColumnFillProvider({
           items={items}
           moreRows={moreRows}
           running={isColumnFillActive(
-            entries.get(dialogProperty.definition.id)?.fill.status,
+            entries.get(dialogProperty.definition.id)?.fill?.status,
           )}
           onClose={() => setDialogPropertyId(null)}
           onStarted={(fill) => {
@@ -260,7 +276,9 @@ export function ColumnFillProvider({
                 fills: [
                   fill,
                   ...(current?.fills ?? []).filter(
-                    (other) => other.propertyId !== fill.propertyId,
+                    (other) =>
+                      Boolean(other.ruleId) ||
+                      other.propertyId !== fill.propertyId,
                   ),
                 ],
               }),
@@ -269,7 +287,7 @@ export function ColumnFillProvider({
           }}
         />
       ) : null}
-      <span className="sr-only" role="status" aria-live="polite">
+      <span className="sr-only" role="status">
         {announcement}
       </span>
     </ColumnFillContext.Provider>
@@ -536,10 +554,9 @@ export function ColumnFillHeaderStatus({
 
 export function useColumnFillCell(propertyId: string, documentId: string) {
   const controller = useContext(ColumnFillContext);
-  const entry = controller?.entry(propertyId);
-  const cell = entry?.cells.get(documentId);
-  if (!controller || !entry || !cell) return null;
-  return { controller, fill: entry.fill, cell };
+  const found = controller?.entry(propertyId)?.cells.get(documentId);
+  if (!controller || !found) return null;
+  return { controller, fill: found.fill, cell: found.cell };
 }
 
 export function ColumnFillCellBadge({

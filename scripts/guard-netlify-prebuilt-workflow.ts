@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 import { parse } from "yaml";
 
@@ -11,6 +11,7 @@ const chatNetlifyPath = "templates/chat/netlify.toml";
 const productionPath = ".github/workflows/deploy-production-sites-prebuilt.yml";
 const betaPath = ".github/workflows/deploy-beta-sites-prebuilt.yml";
 const pullRequestPath = ".github/workflows/deploy-netlify-pr-previews.yml";
+const previewSweepPath = ".github/workflows/sweep-netlify-pr-previews.yml";
 const docsProductionPath = ".github/workflows/deploy-docs-production.yml";
 const manageProductionPath = ".github/workflows/manage-production-sites.yml";
 const promotePath = ".github/workflows/promote-netlify-deploy.yml";
@@ -38,6 +39,9 @@ const pullRequest = readFileSync(pullRequestPath, "utf8");
 const docsProduction = readFileSync(docsProductionPath, "utf8");
 const manageProduction = readFileSync(manageProductionPath, "utf8");
 const promote = readFileSync(promotePath, "utf8");
+const previewSweep = existsSync(previewSweepPath)
+  ? readFileSync(previewSweepPath, "utf8")
+  : "";
 
 const issues: string[] = [];
 const parsedWorkflows = new Map<string, Record<string, unknown>>();
@@ -307,6 +311,26 @@ function validateCleanupPreflight(
   return issues;
 }
 
+export function validateNetlifyPrPreviewSweep(
+  workflow: Record<string, unknown> | undefined,
+): string[] {
+  const triggers = asRecord(workflow?.on);
+  const steps =
+    (asRecord(asRecord(workflow?.jobs)?.sweep)?.steps as
+      | Array<Record<string, unknown>>
+      | undefined) ?? [];
+  const sweeps = steps.some((step) =>
+    String(step.run ?? "").includes(
+      "scripts/cleanup-netlify-pr-previews.ts --sweep-closed",
+    ),
+  );
+  return Array.isArray(triggers?.schedule) && sweeps
+    ? []
+    : [
+        `${previewSweepPath} must sweep closed PRs' previews on a schedule: a pull_request close event never starts for a conflicted PR`,
+      ];
+}
+
 export function validateNetlifyPrPreviewWorkflow(
   workflow: Record<string, unknown>,
   source: string,
@@ -316,8 +340,8 @@ export function validateNetlifyPrPreviewWorkflow(
   const jobs = asRecord(workflow.jobs);
   const issueComment = asRecord(triggers?.issue_comment);
   const issueCommentTypes = issueComment?.types;
-  const pullRequestTarget = asRecord(triggers?.pull_request_target);
-  const pullRequestTargetTypes = pullRequestTarget?.types;
+  const pullRequestClosed = asRecord(triggers?.pull_request);
+  const pullRequestClosedTypes = pullRequestClosed?.types;
   const authorize = asRecord(jobs?.authorize);
   const authorizeSteps =
     (authorize?.steps as Array<Record<string, unknown>> | undefined) ?? [];
@@ -402,14 +426,13 @@ export function validateNetlifyPrPreviewWorkflow(
     );
   }
   if (
-    asRecord(triggers?.pull_request) ||
-    source.includes("pull_request:") ||
-    !pullRequestTarget ||
-    !Array.isArray(pullRequestTargetTypes) ||
-    pullRequestTargetTypes.length !== 1 ||
-    pullRequestTargetTypes[0] !== "closed" ||
-    !Array.isArray(pullRequestTarget.branches) ||
-    !pullRequestTarget.branches.includes("main")
+    triggers?.pull_request_target !== undefined ||
+    !pullRequestClosed ||
+    !Array.isArray(pullRequestClosedTypes) ||
+    pullRequestClosedTypes.length !== 1 ||
+    pullRequestClosedTypes[0] !== "closed" ||
+    !Array.isArray(pullRequestClosed.branches) ||
+    !pullRequestClosed.branches.includes("main")
   ) {
     issues.push(
       `${pullRequestPath} must disable automatic PR previews and retain only closed-PR cleanup`,
@@ -844,6 +867,7 @@ try {
     [docsProductionPath, docsProduction],
     [manageProductionPath, manageProduction],
     [promotePath, promote],
+    [previewSweepPath, previewSweep],
   ] as const) {
     const document = asRecord(parse(source));
     if (!document) {
@@ -888,6 +912,9 @@ issues.push(
     parsedWorkflows.get(pullRequestPath) ?? {},
     pullRequest,
   ),
+);
+issues.push(
+  ...validateNetlifyPrPreviewSweep(parsedWorkflows.get(previewSweepPath)),
 );
 
 if (

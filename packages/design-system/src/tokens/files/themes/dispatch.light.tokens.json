@@ -102,7 +102,7 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [1.0, 1.0, 1.0],
+        "components": [1, 1, 1],
         "alpha": 1,
         "hex": "#ffffff"
       },
@@ -312,7 +312,7 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [1.0, 1.0, 1.0],
+        "components": [1, 1, 1],
         "alpha": 1,
         "hex": "#ffffff"
       },
@@ -375,6 +375,76 @@
       "$extensions": {
         "com.agent-native": {
           "hsl": "0 0% 40%"
+        }
+      }
+    },
+    "dispatch-faint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.54902, 0.54902, 0.54902],
+        "alpha": 1,
+        "hex": "#8c8c8c"
+      },
+      "$extensions": {
+        "com.agent-native": {
+          "hsl": "0 0% 54.9%"
+        }
+      }
+    },
+    "dispatch-side-icon": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.478431, 0.478431, 0.478431],
+        "alpha": 1,
+        "hex": "#7a7a7a"
+      },
+      "$extensions": {
+        "com.agent-native": {
+          "hsl": "0 0% 47.8%"
+        }
+      }
+    },
+    "dispatch-icon": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.45098, 0.45098, 0.45098],
+        "alpha": 1,
+        "hex": "#737373"
+      },
+      "$extensions": {
+        "com.agent-native": {
+          "hsl": "0 0% 45.1%"
+        }
+      }
+    },
+    "dispatch-icon-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.14902, 0.14902, 0.14902],
+        "alpha": 1,
+        "hex": "#262626"
+      },
+      "$extensions": {
+        "com.agent-native": {
+          "hsl": "0 0% 14.9%"
+        }
+      }
+    },
+    "dispatch-working": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.101961, 0.439216, 0.921569],
+        "alpha": 1,
+        "hex": "#1a70eb"
+      },
+      "$extensions": {
+        "com.agent-native": {
+          "hsl": "215.3 83.9% 51.2%"
         }
       }
     }

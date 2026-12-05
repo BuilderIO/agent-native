@@ -2909,13 +2909,6 @@ export function getBuilderProxyOrigin(): string {
   );
 }
 
-export function getBuilderGatewayBaseUrl(): string {
-  return (
-    process.env.BUILDER_GATEWAY_BASE_URL ||
-    "https://api.builder.io/agent-native/gateway/v1"
-  );
-}
-
 export function getBuilderImageGenerationBaseUrl(): string {
   return (
     process.env.BUILDER_IMAGE_GENERATION_BASE_URL ||
