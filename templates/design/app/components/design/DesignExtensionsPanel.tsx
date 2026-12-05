@@ -17,6 +17,40 @@ import {
 } from "@agent-native/core/embedding/react";
 import { BuilderSetupCard } from "@agent-native/toolkit/app/chat/chat/run-recovery";
 import { EmbeddedExtension } from "@agent-native/toolkit/app/extensions";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import {
+  Button,
+  IconButtonLink,
+} from "@agent-native/toolkit/ui/base-ui/button";
+import { Callout, CalloutText } from "@agent-native/toolkit/ui/base-ui/callout";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@agent-native/toolkit/ui/base-ui/item";
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import {
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import {
+  SegmentedTabsList,
+  SegmentedTabsTab,
+  Tabs,
+  TabsPanel,
+} from "@agent-native/toolkit/ui/base-ui/tabs";
+import { TextArea } from "@agent-native/toolkit/ui/base-ui/text-area";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   IconAdjustmentsHorizontal,
   IconAssembly,
@@ -39,24 +73,7 @@ import {
   type FormEvent,
   type DragEvent as ReactDragEvent,
 } from "react";
-import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import { cn } from "@/lib/utils";
 
@@ -330,27 +347,17 @@ function FirstPartyExtRow({
   children,
 }: FirstPartyRowProps) {
   return (
-    <div className="overflow-hidden rounded-md">
-      <button
-        type="button"
-        onClick={onToggle}
-        className="group flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-2.5 text-left transition-colors hover:bg-accent/60 active:bg-accent"
-      >
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border/70 bg-muted/70 text-muted-foreground transition-colors group-hover:border-border group-hover:bg-muted">
-          {icon}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-medium leading-tight text-foreground">
-            {label}
-          </span>
-          <span className="mt-0.5 line-clamp-1 text-xs leading-snug text-muted-foreground">
-            {description}
-          </span>
-        </span>
+    <div>
+      <Item render={<button type="button" />} onClick={onToggle}>
+        <ItemMedia framed>{icon}</ItemMedia>
+        <ItemContent>
+          <ItemTitle>{label}</ItemTitle>
+          <ItemDescription>{description}</ItemDescription>
+        </ItemContent>
         {badge}
-      </button>
+      </Item>
       {isOpen && (
-        <div className="mb-2 mt-1 overflow-hidden rounded-md border border-border/70 bg-background/70">
+        <div className="mb-2 mt-1 overflow-hidden rounded-control border border-line bg-surface-app">
           {children}
         </div>
       )}
@@ -377,30 +384,22 @@ function ToolFilterMenu<T extends string>({
         : `All ${label.toLowerCase()}s`
       : (selected?.label ?? label);
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="h-7 cursor-pointer gap-1 rounded-md bg-transparent px-2 !text-[11px] font-medium"
-        >
-          <IconAdjustmentsHorizontal className="size-3 text-muted-foreground" />
-          <span>{triggerLabel}</span>
-          <IconChevronDown className="size-3 text-muted-foreground" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="min-w-36">
+    <Menu>
+      <MenuTrigger
+        render={<Button type="button" variant="outline" color="gray" />}
+      >
+        <IconAdjustmentsHorizontal />
+        <span>{triggerLabel}</span>
+        <IconChevronDown />
+      </MenuTrigger>
+      <MenuPopup size="sm" align="start">
         {options.map((option) => (
-          <DropdownMenuItem
-            key={option.value}
-            onClick={() => onChange(option.value)}
-          >
+          <MenuItem key={option.value} onClick={() => onChange(option.value)}>
             {option.label}
-          </DropdownMenuItem>
+          </MenuItem>
         ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </MenuPopup>
+    </Menu>
   );
 }
 
@@ -593,7 +592,10 @@ export function AssetLibraryPanel({
 
       const url = pickedAssetImageSource(payload);
       if (!url) {
-        toast.error("No image URL returned from Assets picker.");
+        toast.add({
+          type: "error",
+          title: "No image URL returned from Assets picker.",
+        });
         return;
       }
 
@@ -617,7 +619,10 @@ export function AssetLibraryPanel({
         {
           onSuccess: (result) => {
             notifyAssetInserted(result, title ?? altText ?? "Asset");
-            toast.success("Asset inserted into design.");
+            toast.add({
+              type: "success",
+              title: "Asset inserted into design.",
+            });
           },
           onError: (error) => {
             reportWriteFailure(error, { label: "Failed to insert asset." });
@@ -634,7 +639,10 @@ export function AssetLibraryPanel({
       dropPosition?: { x: number; y: number; screenId?: string },
     ) => {
       if (!context.activeFileId) {
-        toast.error("Open a design screen first to insert assets.");
+        toast.add({
+          type: "error",
+          title: "Open a design screen first to insert assets.",
+        });
         return;
       }
       insertNativeAsset.mutate(
@@ -649,10 +657,16 @@ export function AssetLibraryPanel({
         {
           onSuccess: (result) => {
             notifyAssetInserted(result, asset.title);
-            toast.success(`${asset.title} inserted into design.`);
+            toast.add({
+              type: "success",
+              title: `${asset.title} inserted into design.`,
+            });
           },
           onError: (error) => {
-            toast.error(error.message || "Failed to insert Design asset.");
+            toast.add({
+              type: "error",
+              title: error.message || "Failed to insert Design asset.",
+            });
           },
         },
       );
@@ -722,7 +736,10 @@ export function AssetLibraryPanel({
   const handleInsertFigmaAsset = (asset: FigmaLibraryAsset) => {
     const renderUrl = asset.insertUrl ?? asset.renderUrl ?? asset.thumbnailUrl;
     if (!renderUrl) {
-      toast.error("Figma did not return an insertable render URL.");
+      toast.add({
+        type: "error",
+        title: "Figma did not return an insertable render URL.",
+      });
       return;
     }
     insertFigmaAsset.mutate(
@@ -741,10 +758,16 @@ export function AssetLibraryPanel({
       {
         onSuccess: (result) => {
           notifyAssetInserted(result, asset.name);
-          toast.success("Figma asset inserted into design.");
+          toast.add({
+            type: "success",
+            title: "Figma asset inserted into design.",
+          });
         },
         onError: (error) => {
-          toast.error(error.message || "Failed to insert Figma asset.");
+          toast.add({
+            type: "error",
+            title: error.message || "Failed to insert Figma asset.",
+          });
         },
       },
     );
@@ -753,75 +776,70 @@ export function AssetLibraryPanel({
   return (
     <div ref={panelRef} className="flex min-h-0 flex-1 flex-col">
       <Tabs defaultValue="native" className="flex min-h-0 flex-1 flex-col">
-        <div className="border-b border-border/60 px-2 py-1.5">
-          <TabsList
-            className={cn(
-              "grid h-7 w-full rounded-md p-0.5",
-              SHOW_FIGMA_ASSET_TAB ? "grid-cols-3" : "grid-cols-2",
-            )}
-          >
-            <TabsTrigger value="native" className="h-6 gap-1 px-2 !text-[11px]">
-              <IconLayoutGrid className="size-3" />
+        <div className="border-b border-line-subtle px-2 py-1.5">
+          <SegmentedTabsList className="w-full">
+            <SegmentedTabsTab value="native">
+              <IconLayoutGrid />
               Design
-            </TabsTrigger>
-            <TabsTrigger value="media" className="h-6 gap-1 px-2 !text-[11px]">
-              <IconPhoto className="size-3" />
+            </SegmentedTabsTab>
+            <SegmentedTabsTab value="media">
+              <IconPhoto />
               Media
-            </TabsTrigger>
+            </SegmentedTabsTab>
             {SHOW_FIGMA_ASSET_TAB ? (
-              <TabsTrigger
-                value="figma"
-                className="h-6 gap-1 px-2 !text-[11px]"
-              >
-                <IconBrandFigma className="size-3" />
+              <SegmentedTabsTab value="figma">
+                <IconBrandFigma />
                 Figma
-              </TabsTrigger>
+              </SegmentedTabsTab>
             ) : null}
-          </TabsList>
+          </SegmentedTabsList>
         </div>
 
-        <TabsContent
+        <TabsPanel
           value="native"
-          className="design-inspector-scroll m-0 min-h-0 flex-1 overflow-y-auto p-2.5"
+          className="m-0 min-h-0 flex-1 overflow-y-auto p-2.5"
         >
           {nativeAssets.isLoading && (
-            <div className="space-y-1.5">
+            <div className="flex flex-col gap-1.5">
               {Array.from({ length: 5 }).map((_, index) => (
-                <Skeleton key={index} className="h-16 rounded-md" />
+                <div key={index} className="h-16">
+                  <Skeleton />
+                </div>
               ))}
             </div>
           )}
 
           {nativeAssets.isError && (
-            <p className="rounded border border-destructive/30 bg-destructive/5 px-2 py-1.5 text-[10px] leading-snug text-destructive">
-              {nativeAssets.error.message}
-            </p>
+            <Callout color="warning">
+              <CalloutText>{nativeAssets.error.message}</CalloutText>
+            </Callout>
           )}
 
           {!nativeAssets.isLoading && nativeAssets.data && (
-            <div className="space-y-2">
-              <p className="text-[10px] leading-snug text-muted-foreground">
+            <div className="flex flex-col gap-2">
+              <p className="type-caption text-fg-muted">
                 Drag Design elements into the canvas to add them to the current
                 screen.
               </p>
-              <div className="relative">
-                <IconSearch className="pointer-events-none absolute left-2 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  value={nativeSearchQuery}
-                  onChange={(event) => setNativeSearchQuery(event.target.value)}
-                  placeholder="Search Design assets"
-                  className="h-7 bg-muted/50 pl-7 !text-[11px] shadow-none md:!text-[11px]"
-                />
-              </div>
+              <Input
+                value={nativeSearchQuery}
+                onChange={(event) => setNativeSearchQuery(event.target.value)}
+                placeholder="Search Design assets"
+              >
+                <InputSlot side="left">
+                  <IconSearch />
+                </InputSlot>
+              </Input>
               {filteredNativeAssets.length === 0 ? (
-                <p className="rounded border border-border bg-muted/30 px-2 py-1.5 text-[10px] leading-snug text-muted-foreground">
-                  No Design assets match this search.
-                </p>
+                <Callout color="gray">
+                  <CalloutText>No Design assets match this search.</CalloutText>
+                </Callout>
               ) : (
-                <div role="list" className="space-y-1.5">
+                <div role="list" className="flex flex-col gap-1.5">
                   {filteredNativeAssets.map((asset) => (
-                    <div
+                    <Item
                       key={asset.kind}
+                      variant="outline"
                       role="listitem"
                       aria-disabled={
                         !canInsertNativeAssets || insertNativeAsset.isPending
@@ -834,44 +852,39 @@ export function AssetLibraryPanel({
                       }
                       onDragEnd={clearNativeAssetDrag}
                       className={cn(
-                        "group flex w-full items-start gap-2 rounded-md border border-border bg-background px-2 py-2 text-left transition hover:border-primary/50 hover:bg-accent/30",
                         canInsertNativeAssets && !insertNativeAsset.isPending
                           ? "cursor-grab active:cursor-grabbing"
-                          : "cursor-not-allowed opacity-55",
+                          : "cursor-not-allowed opacity-50",
                       )}
                     >
-                      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md border border-border/70 bg-muted/50 text-muted-foreground group-hover:text-foreground">
-                        <IconLayoutGrid className="size-4" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-1.5">
-                          <span className="truncate !text-[11px] font-medium leading-tight text-foreground">
-                            {asset.title}
-                          </span>
-                          <span className="shrink-0 rounded border border-border/70 px-1 py-0.5 text-[9px] leading-none text-muted-foreground">
+                      <ItemMedia framed>
+                        <IconLayoutGrid />
+                      </ItemMedia>
+                      <ItemContent>
+                        <ItemTitle>
+                          {asset.title}
+                          <Badge variant="outline" color="gray">
                             {NATIVE_ASSET_CATEGORY_LABELS[asset.category]}
-                          </span>
-                        </span>
-                        <span className="mt-1 line-clamp-2 text-[10px] leading-snug text-muted-foreground">
-                          {asset.description}
-                        </span>
-                      </span>
-                    </div>
+                          </Badge>
+                        </ItemTitle>
+                        <ItemDescription>{asset.description}</ItemDescription>
+                      </ItemContent>
+                    </Item>
                   ))}
                 </div>
               )}
             </div>
           )}
-        </TabsContent>
+        </TabsPanel>
 
-        <TabsContent
+        <TabsPanel
           value="media"
           className="m-0 flex min-h-0 flex-1 flex-col overflow-hidden"
         >
-          <div className="relative min-h-[540px] flex-1 overflow-hidden bg-background">
+          <div className="relative min-h-[540px] flex-1 overflow-hidden bg-surface-app">
             {!assetPickerReady && (
               <div className="absolute inset-0 z-10 p-2.5">
-                <Skeleton className="h-full w-full rounded-none" />
+                <Skeleton />
               </div>
             )}
             <EmbeddedApp
@@ -883,49 +896,51 @@ export function AssetLibraryPanel({
               className="h-full w-full"
             />
           </div>
-        </TabsContent>
+        </TabsPanel>
 
         {SHOW_FIGMA_ASSET_TAB ? (
-          <TabsContent
+          <TabsPanel
             value="figma"
-            className="design-inspector-scroll m-0 min-h-0 flex-1 overflow-y-auto p-2.5"
+            className="m-0 min-h-0 flex-1 overflow-y-auto p-2.5"
           >
-            <form className="space-y-1.5" onSubmit={handleBrowseFigma}>
+            <form
+              className="flex flex-col gap-1.5"
+              onSubmit={handleBrowseFigma}
+            >
               <Input
                 value={figmaFileInput}
                 onChange={(event) => setFigmaFileInput(event.target.value)}
                 placeholder="Figma file URL or key"
-                className="h-7 !text-[11px] md:!text-[11px]"
               />
               <div className="flex gap-1.5">
                 <Input
                   value={figmaQueryInput}
                   onChange={(event) => setFigmaQueryInput(event.target.value)}
                   placeholder="Search components"
-                  className="h-7 min-w-0 flex-1 !text-[11px] md:!text-[11px]"
+                  className="min-w-0 flex-1"
                 />
                 <Button
                   type="submit"
-                  size="sm"
-                  className="h-7 cursor-pointer gap-1 px-2 !text-[11px]"
                   disabled={!figmaFileInput.trim() || figmaAssets.isFetching}
                 >
-                  <IconSearch className="size-3" />
+                  <IconSearch />
                   {figmaAssets.isFetching ? "Loading" : "Browse"}
                 </Button>
               </div>
             </form>
 
             {figmaAssets.isError && (
-              <p className="mt-2 rounded border border-destructive/30 bg-destructive/5 px-2 py-1.5 text-[10px] leading-snug text-destructive">
-                {figmaAssets.error.message}
-              </p>
+              <Callout color="warning" className="mt-2">
+                <CalloutText>{figmaAssets.error.message}</CalloutText>
+              </Callout>
             )}
 
             {figmaAssets.isFetching && (
               <div className="mt-2 grid grid-cols-2 gap-1.5">
                 {Array.from({ length: 4 }).map((_, index) => (
-                  <Skeleton key={index} className="aspect-square rounded-md" />
+                  <div key={index} className="aspect-square">
+                    <Skeleton />
+                  </div>
                 ))}
               </div>
             )}
@@ -933,16 +948,18 @@ export function AssetLibraryPanel({
             {!figmaAssets.isFetching &&
               figmaAssets.data &&
               figmaAssets.data.assets.length === 0 && (
-                <p className="mt-2 rounded border border-border bg-muted/30 px-2 py-1.5 text-[10px] leading-snug text-muted-foreground">
-                  No components matched this Figma file and search.
-                </p>
+                <Callout color="gray" className="mt-2">
+                  <CalloutText>
+                    No components matched this Figma file and search.
+                  </CalloutText>
+                </Callout>
               )}
 
             {!figmaAssets.isFetching &&
               figmaAssets.data &&
               figmaAssets.data.assets.length > 0 && (
-                <div className="mt-2 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-[10px] text-muted-foreground">
+                <div className="mt-2 flex flex-col gap-1.5">
+                  <div className="type-caption flex items-center justify-between gap-2 text-fg-muted">
                     <span>
                       {figmaAssets.data.returned} of {figmaAssets.data.total}
                     </span>
@@ -960,11 +977,13 @@ export function AssetLibraryPanel({
                       return (
                         <div
                           key={asset.id}
-                          className="overflow-hidden rounded-md border border-border bg-background"
+                          className="overflow-hidden rounded-control border border-line bg-surface-app"
                         >
-                          <button
+                          <Button
                             type="button"
-                            className="block aspect-square w-full cursor-pointer bg-muted/30"
+                            variant="ghost"
+                            color="gray"
+                            className="aspect-square h-auto w-full"
                             disabled={!canInsert || insertFigmaAsset.isPending}
                             onClick={() => handleInsertFigmaAsset(asset)}
                           >
@@ -976,29 +995,31 @@ export function AssetLibraryPanel({
                                 loading="lazy"
                               />
                             ) : (
-                              <span className="flex size-full items-center justify-center text-muted-foreground">
-                                <IconLayoutGrid className="size-5" />
+                              <span className="flex size-full items-center justify-center text-fg-muted">
+                                <IconLayoutGrid />
                               </span>
                             )}
-                          </button>
-                          <div className="border-t border-border/70 px-1.5 py-1">
+                          </Button>
+                          <div className="border-t border-line-subtle px-1.5 py-1">
                             <div className="flex items-center gap-1">
-                              <span className="min-w-0 flex-1 truncate text-[10px] font-medium leading-tight">
+                              <span className="type-label-small min-w-0 flex-1 truncate">
                                 {asset.name}
                               </span>
                               {asset.sourceUrl && (
-                                <a
+                                <IconButtonLink
                                   href={asset.sourceUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="shrink-0 text-muted-foreground hover:text-foreground"
+                                  variant="ghost"
+                                  color="gray"
+                                  size="sm"
                                   aria-label="Open in Figma"
                                 >
-                                  <IconExternalLink className="size-3" />
-                                </a>
+                                  <IconExternalLink />
+                                </IconButtonLink>
                               )}
                             </div>
-                            <p className="mt-0.5 truncate text-[9px] text-muted-foreground">
+                            <p className="type-caption mt-0.5 truncate text-fg-muted">
                               {asset.kind === "component_set"
                                 ? "Component set"
                                 : "Component"}
@@ -1013,7 +1034,7 @@ export function AssetLibraryPanel({
                   </div>
                 </div>
               )}
-          </TabsContent>
+          </TabsPanel>
         ) : null}
       </Tabs>
 
@@ -1027,8 +1048,8 @@ export function AssetLibraryPanel({
           }}
           onDrop={handleNativeAssetDrop}
         >
-          <div className="pointer-events-none absolute inset-3 flex items-center justify-center rounded-xl border border-dashed border-primary/50 bg-primary/5 text-primary shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]">
-            <div className="rounded-md border border-border bg-background/95 px-3 py-2 text-xs font-medium shadow-sm">
+          <div className="pointer-events-none absolute inset-3 flex items-center justify-center rounded-xl border border-dashed border-fill-brand bg-fill-brand-subtle text-fg-brand">
+            <div className="type-label rounded-control border border-line bg-surface-raised px-3 py-2 shadow-sm">
               Drop to add {draggedNativeAsset.title} to this design
             </div>
           </div>
@@ -1036,9 +1057,11 @@ export function AssetLibraryPanel({
       ) : null}
 
       {!context.activeFileId && (
-        <p className="border-t border-border/60 px-2.5 py-1.5 text-[10px] text-amber-600 dark:text-amber-400">
-          Open a design screen first to insert assets.
-        </p>
+        <Callout color="warning">
+          <CalloutText>
+            Open a design screen first to insert assets.
+          </CalloutText>
+        </Callout>
       )}
     </div>
   );
@@ -1069,22 +1092,17 @@ function TokenAuditorPanel({ context }: TokenAuditorPanelProps) {
 
   return (
     <div className="p-2.5">
-      <p className="mb-2 text-[10px] leading-snug text-muted-foreground">
+      <p className="type-caption mb-2 text-fg-muted">
         Index CSS custom property usage across the active design, surface
         hard-coded colours that should be tokens, and flag clashes.
       </p>
-      <div className="mb-1.5 text-[10px] text-muted-foreground">
+      <div className="type-caption mb-1.5 text-fg-muted">
         Token reads and tweaks are available for all source types. Source
         write-back (globals.css / tailwind.config) is gated on bridge hardening.
       </div>
       <div className="flex flex-wrap gap-1.5">
-        <Button
-          type="button"
-          size="sm"
-          className="h-6 cursor-pointer gap-1 px-2 !text-[11px]"
-          onClick={handleAskAgent}
-        >
-          <IconMessageCircle className="size-3" />
+        <Button type="button" onClick={handleAskAgent}>
+          <IconMessageCircle />
           {t("designEditor.askAgent") || "Ask agent"}
         </Button>
       </div>
@@ -1176,7 +1194,7 @@ export function DesignExtensionsPanel({
       label: "Asset Library",
       description: "Browse & insert assets into the active screen",
       category: "plugins",
-      icon: <IconPhoto className="size-3.5" />,
+      icon: <IconPhoto />,
       panel: <AssetLibraryPanel context={context} />,
     },
     {
@@ -1184,7 +1202,7 @@ export function DesignExtensionsPanel({
       label: "Token Auditor",
       description: "Audit CSS token usage, flag clashes",
       category: "tokens",
-      icon: <IconAssembly className="size-3.5" />,
+      icon: <IconAssembly />,
       panel: <TokenAuditorPanel context={context} />,
     },
   ];
@@ -1237,8 +1255,8 @@ export function DesignExtensionsPanel({
 
   return (
     <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
-      <div className="flex min-h-8 shrink-0 items-center gap-2 border-b border-border/60 px-3">
-        <h3 className="min-w-0 flex-1 truncate text-xs font-semibold text-foreground">
+      <div className="flex min-h-8 shrink-0 items-center gap-2 border-b border-line-subtle px-3">
+        <h3 className="type-label min-w-0 flex-1 truncate text-fg">
           {title ?? t("designEditor.extensions")}
         </h3>
         {enableExtensionDiscovery ? (
@@ -1253,16 +1271,17 @@ export function DesignExtensionsPanel({
         ) : null}
       </div>
 
-      <div className="design-inspector-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-3">
-        <div className="relative mb-3">
-          <IconSearch className="pointer-events-none absolute left-2 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Search all tools"
-            className="h-7 border-0 bg-muted/70 pl-7 !text-[11px] shadow-none focus-visible:ring-1 md:!text-[11px]"
-          />
-        </div>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-3">
+        <Input
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+          placeholder="Search all tools"
+          className="mb-3"
+        >
+          <InputSlot side="left">
+            <IconSearch />
+          </InputSlot>
+        </Input>
 
         <div className="mb-4 flex flex-wrap gap-1.5">
           {enableExtensionDiscovery ? (
@@ -1294,26 +1313,28 @@ export function DesignExtensionsPanel({
 
         {(installsErrored ||
           (enableExtensionDiscovery && availableErrored)) && (
-          <p className="mb-3 rounded border border-destructive/30 bg-destructive/5 px-2 py-1.5 text-[10px] leading-snug text-destructive">
-            Couldn&apos;t load extensions. Built-in tools are still available
-            below — check your connection and try again.
-          </p>
+          <Callout color="warning" className="mb-3">
+            <CalloutText>
+              Couldn&apos;t load extensions. Built-in tools are still available
+              below — check your connection and try again.
+            </CalloutText>
+          </Callout>
         )}
 
         {isLoading ? (
-          <div className="space-y-3">
-            <Skeleton className="h-12 rounded-md" />
-            <Skeleton className="h-12 rounded-md" />
-            <Skeleton className="h-12 rounded-md" />
+          <div className="flex flex-col gap-3">
+            {[0, 1, 2].map((index) => (
+              <div key={index} className="h-12">
+                <Skeleton />
+              </div>
+            ))}
           </div>
         ) : (
           <>
             {visibleInstalls.length > 0 ? (
               <div className="mb-6">
-                <p className="mb-2 text-xs font-medium text-muted-foreground">
-                  Recents
-                </p>
-                <div className="space-y-2">
+                <p className="type-label mb-2 text-fg-muted">Recents</p>
+                <div className="flex flex-col gap-2">
                   {visibleInstalls.map((install) => (
                     <EmbeddedExtension
                       key={install.installId}
@@ -1321,7 +1342,7 @@ export function DesignExtensionsPanel({
                       slotId={slotId}
                       context={context}
                       initialHeight={180}
-                      className="overflow-hidden rounded-md border border-border bg-background"
+                      className="overflow-hidden rounded-control border border-line bg-surface-app"
                     />
                   ))}
                 </div>
@@ -1330,10 +1351,8 @@ export function DesignExtensionsPanel({
 
             {visibleFirstPartyRows.length > 0 ? (
               <div className="mb-6">
-                <p className="mb-2 text-xs font-medium text-muted-foreground">
-                  Suggested
-                </p>
-                <div className="space-y-1">
+                <p className="type-label mb-2 text-fg-muted">Suggested</p>
+                <div className="flex flex-col gap-1">
                   {visibleFirstPartyRows.map((row) => (
                     <FirstPartyExtRow
                       key={row.id}
@@ -1353,37 +1372,33 @@ export function DesignExtensionsPanel({
             ) : null}
 
             {visibleInstallable.length > 0 ? (
-              <div className="border-t border-border/60 pt-4">
-                <p className="mb-2 text-xs font-medium text-muted-foreground">
-                  Available
-                </p>
-                <div className="space-y-1">
+              <div className="border-t border-line-subtle pt-4">
+                <p className="type-label mb-2 text-fg-muted">Available</p>
+                <div className="flex flex-col gap-1">
                   {visibleInstallable.map((extension) => (
-                    <button
+                    <Item
                       key={extension.extensionId}
-                      type="button"
-                      disabled={installingId === extension.extensionId}
+                      render={
+                        <button
+                          type="button"
+                          disabled={installingId === extension.extensionId}
+                        />
+                      }
                       onClick={() => installExtension(extension.extensionId)}
-                      className="group flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-2.5 text-left transition-colors hover:bg-accent/60 active:bg-accent disabled:cursor-default disabled:opacity-50"
                     >
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border/70 bg-muted/70 text-muted-foreground transition-colors group-hover:border-border group-hover:bg-muted">
-                        <IconPuzzle className="size-4" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium leading-tight text-foreground">
-                          {extension.name}
-                        </span>
-                        <span className="mt-0.5 flex items-center gap-1.5 truncate text-xs leading-none text-muted-foreground">
-                          <IconPuzzle className="size-3 shrink-0" />
-                          <span className="truncate">
-                            {extension.description || "Extension"}
-                          </span>
-                        </span>
-                      </span>
-                      <span className="shrink-0 text-xs font-medium text-muted-foreground">
+                      <ItemMedia framed>
+                        <IconPuzzle />
+                      </ItemMedia>
+                      <ItemContent>
+                        <ItemTitle>{extension.name}</ItemTitle>
+                        <ItemDescription>
+                          {extension.description || "Extension"}
+                        </ItemDescription>
+                      </ItemContent>
+                      <Badge variant="soft" color="gray">
                         {t("designEditor.extensionsInstall")}
-                      </span>
-                    </button>
+                      </Badge>
+                    </Item>
                   ))}
                 </div>
               </div>
@@ -1391,15 +1406,15 @@ export function DesignExtensionsPanel({
 
             {!hasAnyVisibleTool ? (
               <div className="py-12 text-center">
-                <div className="mx-auto mb-3 flex size-9 items-center justify-center rounded-md bg-muted/70">
-                  <IconSearch className="size-4 text-muted-foreground" />
+                <div className="mx-auto mb-3 flex size-9 items-center justify-center rounded-control bg-fill-neutral text-fg-muted">
+                  <IconSearch />
                 </div>
-                <p className="text-sm font-medium text-foreground">
+                <p className="type-label text-fg">
                   {showPluginsEmptyState
                     ? "No plugins installed"
                     : "No tools found"}
                 </p>
-                <p className="mx-auto mt-1 max-w-52 text-xs leading-5 text-muted-foreground">
+                <p className="type-body-small mx-auto mt-1 max-w-52 text-fg-muted">
                   {showPluginsEmptyState
                     ? "Create a plugin or clear the Category filter to browse built-in tools."
                     : "Try another search or clear the filters."}
@@ -1441,19 +1456,20 @@ function CreateExtensionPopover({
 
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="h-6 cursor-pointer rounded-md bg-transparent px-2 !text-[11px] font-medium"
-          aria-label={t("designEditor.addExtension")}
-        >
-          Create
-        </Button>
+      <PopoverTrigger
+        render={
+          <Button
+            type="button"
+            variant="outline"
+            color="gray"
+            aria-label={t("designEditor.addExtension")}
+          />
+        }
+      >
+        Create
       </PopoverTrigger>
-      <PopoverContent align="end" sideOffset={8} className="w-80 p-3">
-        <div className="space-y-3">
+      <PopoverPopup align="end" sideOffset={8} className="w-80 p-3">
+        <div className="flex flex-col gap-3">
           {providerReady ? null : providerStatus === "missing" ? (
             <BuilderSetupCard
               fullWidth
@@ -1461,48 +1477,50 @@ function CreateExtensionPopover({
               onConnected={onProviderConnected}
             />
           ) : providerStatus === "unavailable" ? (
-            <div
-              className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/50 px-3 py-2 text-sm text-muted-foreground"
-              role="status"
-            >
-              <span>{t("agentChat.setup.providerStatusUnavailable")}</span>
-              <button
+            <Callout color="gray" role="status">
+              <CalloutText>
+                {t("agentChat.setup.providerStatusUnavailable")}
+              </CalloutText>
+              <Button
                 type="button"
-                className="shrink-0 font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                variant="ghost"
+                color="gray"
+                size="sm"
                 onClick={onRetryProvider}
               >
                 {t("agentChat.common.retry")}
-              </button>
-            </div>
+              </Button>
+            </Callout>
           ) : null}
-          <form onSubmit={handleSubmit} className="space-y-3">
-            <p className="px-0.5 text-sm font-semibold text-foreground">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+            <p className="type-label-large px-0.5 text-fg">
               {t("designEditor.extensionsPromptTitle")}
             </p>
-            <Textarea
+            <TextArea
               autoFocus
               value={draft}
-              onChange={(event) => setDraft(event.target.value)}
+              onValueChange={setDraft}
               placeholder={t("designEditor.extensionsPlaceholder")}
               disabled={!providerReady && providerStatus !== "unknown"}
-              className="min-h-24 resize-none border-border/80 bg-background/80 text-sm shadow-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-0"
+              rows={4}
+              className="resize-none"
             />
             <div className="flex justify-end gap-2">
               <Button
                 type="button"
                 variant="ghost"
-                size="sm"
+                color="gray"
                 onClick={() => onOpenChange(false)}
               >
                 Cancel
               </Button>
-              <Button type="submit" size="sm" disabled={!canSubmit}>
+              <Button type="submit" disabled={!canSubmit}>
                 Create
               </Button>
             </div>
           </form>
         </div>
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }

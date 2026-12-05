@@ -106,7 +106,7 @@ describe("createPrimitiveInsertFromSpec", () => {
     });
   });
 
-  it("marks click-placed text autoSize true, drag-placed text autoSize false", () => {
+  it("marks click-placed and drag-placed text autoSize true", () => {
     const clicked = createPrimitiveInsertFromSpec(
       {
         tool: "text",
@@ -125,7 +125,8 @@ describe("createPrimitiveInsertFromSpec", () => {
       },
       "node-text-drag",
     );
-    expect(dragged?.autoSize).toBe(false);
+    // oracle-change: drag-placed text hugs its content too
+    expect(dragged?.autoSize).toBe(true);
   });
 
   it("builds line/arrow geometry + points from two points", () => {

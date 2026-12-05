@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { applyVisualEdit } from "@shared/code-layer";
+import { readNodeSizing } from "@shared/layout-model";
 import {
   closePenPath,
   createCornerNode,
@@ -130,6 +131,56 @@ describe("appendCanvasPrimitiveToHtml on a URL-backed live screen", () => {
 
     expect(element?.style.width).toBe("max-content");
     expect(element?.style.height).toBe("auto");
+  });
+
+  // oracle-change: drag-drawn text now hugs its content like click-created text
+  it("hugs drag-drawn text instead of fixing the dragged width", () => {
+    const html = appendCanvasPrimitiveToHtml(
+      "<!doctype html><html><head></head><body></body></html>",
+      {
+        kind: "text",
+        nodeId: "drawn",
+        geometry: { x: 40, y: 40, width: 180, height: 18 },
+        text: "Testing",
+        autoSize: true,
+      },
+    );
+    const element = new DOMParser()
+      .parseFromString(html ?? "", "text/html")
+      .querySelector<HTMLElement>('[data-agent-native-node-id="drawn"]');
+
+    expect(element?.style.left).toBe("40px");
+    expect(element?.style.width).toBe("max-content");
+    expect(element?.style.height).toBe("auto");
+  });
+
+  it("reports Hug on both axes for text created by click or drag", () => {
+    for (const autoSize of [true, false]) {
+      const html = appendCanvasPrimitiveToHtml(
+        "<!doctype html><html><head></head><body></body></html>",
+        {
+          kind: "text",
+          nodeId: "t",
+          geometry: { x: 0, y: 0, width: 120, height: 40 },
+          text: "Testing",
+          autoSize,
+        },
+      );
+      const element = new DOMParser()
+        .parseFromString(html ?? "", "text/html")
+        .querySelector<HTMLElement>('[data-agent-native-node-id="t"]');
+      expect(element).not.toBeNull();
+      const node: Parameters<typeof readNodeSizing>[0] = {
+        id: "t",
+        styles: { position: "absolute" },
+        declaredSize: {
+          ...(element?.style.width ? { width: element.style.width } : {}),
+          ...(element?.style.height ? { height: element.style.height } : {}),
+        },
+      };
+      expect(readNodeSizing(node, null, "horizontal")).toBe("hug");
+      expect(readNodeSizing(node, null, "vertical")).toBe("hug");
+    }
   });
 
   it("loads Inter when new text is added to an existing screen", () => {

@@ -1,11 +1,10 @@
 // oracle-change: the inspector actions row became the right column head; zoom moved to the bottom toolbar and presence no longer has its own leading row
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import type { EditorCore } from "../domains/use-editor-core";
 import type { EditorHistory } from "../domains/use-editor-history";
@@ -32,12 +31,10 @@ function actionsArgs(overrides: Partial<ActionsArgs> = {}): ActionsArgs {
       setCommentsPanelOpen: vi.fn(),
     } as unknown as EditorHistory,
     renderPendingNodeRewriteControl: () => null,
-    publishWaitlistControl: null,
     presenceControl: null,
-    renderReviewFeedbackControl: () => null,
     renderShareControl: () => <button data-slot="share">Share</button>,
     localPreviewRow: null,
-    showCommentsToggle: true,
+    commentsPanel: <div data-slot="comments-panel" />,
     reviewUnreadCount: 0,
     ...overrides,
   };
@@ -68,97 +65,31 @@ const follows = (a: Element, b: Element) =>
   Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
 describe("right column head", () => {
-  it("puts Comments and Apply feedback at the start and presence, waitlist and Share at the end", async () => {
+  // oracle-change: Apply feedback left the header strip; Figma 4930-29233 has only the stack, Comments and Share.
+  it("puts presence at the start and Comments and Share at the end", async () => {
     const { host, unmount } = await mount(
       <>
         {renderRightSidebarActions(
           actionsArgs({
             presenceControl: <span data-slot="presence">AB</span>,
-            publishWaitlistControl: <button data-slot="waitlist">Join</button>,
-            renderReviewFeedbackControl: () => (
-              <button data-slot="feedback">Apply</button>
-            ),
           }),
         )}
       </>,
     );
     const row = headRow(host);
     const comments = must(row.querySelector("[data-design-comments-toggle]"));
-    expect(comments).not.toBeNull();
-    expect(follows(comments, slot(host, "feedback"))).toBe(true);
-    expect(follows(slot(host, "feedback"), slot(host, "presence"))).toBe(true);
-    expect(follows(slot(host, "presence"), slot(host, "waitlist"))).toBe(true);
-    expect(follows(slot(host, "waitlist"), slot(host, "share"))).toBe(true);
+    expect(follows(slot(host, "presence"), comments)).toBe(true);
+    expect(follows(comments, slot(host, "share"))).toBe(true);
     await unmount();
   });
 
-  it("drops the Comments label into a tooltip on a narrow inspector or beside Apply feedback", async () => {
-    const renderReviewFeedbackControl = vi.fn((compact: boolean) => (
-      <button data-slot="feedback" data-compact={String(compact)}>
-        Apply
-      </button>
-    ));
-    const wide = await mount(<>{renderRightSidebarActions(actionsArgs())}</>);
-    const wideToggle = must(
-      wide.host.querySelector("[data-design-comments-toggle]"),
-    );
-    expect(wideToggle.textContent).toContain(
-      "designEditor.columnHead.comments",
-    );
-    expect(wideToggle.getAttribute("aria-label")).toBeNull();
-    await wide.unmount();
-
-    const narrow = await mount(
-      <>
-        {renderRightSidebarActions(
-          actionsArgs({
-            editorHistory: {
-              rightSidebarWidth: 240,
-              commentsPanelOpen: false,
-              setCommentsPanelOpen: vi.fn(),
-            } as unknown as EditorHistory,
-          }),
-        )}
-      </>,
-    );
-    const narrowToggle = must(
-      narrow.host.querySelector("[data-design-comments-toggle]"),
-    );
-    expect(narrowToggle.getAttribute("aria-label")).toBe(
-      "designEditor.columnHead.comments",
-    );
-    expect(narrowToggle.textContent).not.toContain(
-      "designEditor.columnHead.comments",
-    );
-    await narrow.unmount();
-
-    const withFeedback = await mount(
-      <>
-        {renderRightSidebarActions(
-          actionsArgs({ renderReviewFeedbackControl }),
-        )}
-      </>,
-    );
-    expect(renderReviewFeedbackControl).toHaveBeenLastCalledWith(true);
-    expect(
-      must(
-        withFeedback.host.querySelector("[data-design-comments-toggle]"),
-      ).getAttribute("aria-label"),
-    ).toBe("designEditor.columnHead.comments");
-    await withFeedback.unmount();
-  });
-
-  it("names unread comments on the icon-only Comments button", async () => {
+  // oracle-change: the Play button was removed from the header strip; it is not used right now.
+  it("names unread comments on the Comments button", async () => {
     const { host, unmount } = await mount(
       <>
         {renderRightSidebarActions(
           actionsArgs({
             reviewUnreadCount: 2,
-            editorHistory: {
-              rightSidebarWidth: 240,
-              commentsPanelOpen: false,
-              setCommentsPanelOpen: vi.fn(),
-            } as unknown as EditorHistory,
           }),
         )}
       </>,
@@ -173,27 +104,8 @@ describe("right column head", () => {
     await unmount();
   });
 
-  it("keeps the waitlist CTA in the head while signed out", async () => {
-    const { host, unmount } = await mount(
-      <>
-        {renderRightSidebarActions(
-          actionsArgs({
-            editorCore: {
-              t: (key: string) => key,
-              hostEmbeddedEditor: false,
-              sessionResolved: true,
-              isSignedIn: false,
-            } as unknown as EditorCore,
-            publishWaitlistControl: <button data-slot="waitlist">Join</button>,
-          }),
-        )}
-      </>,
-    );
-    expect(headRow(host).contains(slot(host, "waitlist"))).toBe(true);
-    await unmount();
-  });
-
-  it("toggles the comments panel and marks unread comments", async () => {
+  // oracle-change: Comments is a popover anchored to the header button instead of a right-rail panel.
+  it("opens the comments popover from the button and marks unread comments", async () => {
     const setCommentsPanelOpen = vi.fn();
     const { host, unmount } = await mount(
       <>
@@ -212,14 +124,44 @@ describe("right column head", () => {
     const toggle = must(
       host.querySelector<HTMLButtonElement>("[data-design-comments-toggle]"),
     );
-    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
     expect(
       toggle.querySelector("[data-design-comments-unread-dot]"),
     ).not.toBeNull();
     await act(async () => {
       toggle.click();
     });
-    expect(setCommentsPanelOpen).toHaveBeenCalledTimes(1);
+    expect(setCommentsPanelOpen).toHaveBeenCalledWith(true);
+    await unmount();
+  });
+
+  it("renders the comments panel in the popover while open", async () => {
+    const { unmount } = await mount(
+      <>
+        {renderRightSidebarActions(
+          actionsArgs({
+            editorHistory: {
+              rightSidebarWidth: 280,
+              commentsPanelOpen: true,
+              setCommentsPanelOpen: vi.fn(),
+            } as unknown as EditorHistory,
+          }),
+        )}
+      </>,
+    );
+    expect(
+      document.body.querySelector(
+        '[data-design-comments-panel] [data-slot="comments-panel"]',
+      ),
+    ).not.toBeNull();
+    await unmount();
+  });
+
+  it("leaves the button out without a comments panel", async () => {
+    const { host, unmount } = await mount(
+      <>{renderRightSidebarActions(actionsArgs({ commentsPanel: null }))}</>,
+    );
+    expect(host.querySelector("[data-design-comments-toggle]")).toBeNull();
     await unmount();
   });
 

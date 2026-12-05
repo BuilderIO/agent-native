@@ -256,6 +256,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io（無料）を使用するか、ご自身の S3 互換オブジェクトストレージを設定してください。",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io を使用",
   "onboarding.fileStorage.custom": "カスタムキーを使用",
+  "onboarding.fileStorage.setUp": "ストレージを設定",
   "onboarding.fileStorage.customDescription":
     "安定した公開URLを持つS3互換バケットを設定します。",
   "onboarding.capability.voiceInput.label": "音声入力",

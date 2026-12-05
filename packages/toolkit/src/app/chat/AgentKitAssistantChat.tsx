@@ -123,7 +123,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@agent-native/toolkit/ui/dropdown-menu";
-import { Spinner } from "@agent-native/toolkit/ui/spinner";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconAlertTriangle,
@@ -145,7 +144,6 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { toast } from "sonner";
 
 import {
   ComposerNotice,
@@ -153,6 +151,7 @@ import {
 } from "../../composer/composer-notice.js";
 import { mergeHiddenComposerContextItems } from "../../composer/context-items.js";
 import { approvalRequestKind } from "../agentkit/react/approval-card.js";
+import { Spinner, toast } from "../agentkit/react/controls.js";
 import {
   AgentKitChat,
   AgentKitComposer,

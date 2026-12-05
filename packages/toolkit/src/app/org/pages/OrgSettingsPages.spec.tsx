@@ -132,7 +132,10 @@ import {
   OrgAuthenticationPage,
   describeSignInMethods,
 } from "./OrgAuthenticationPage.js";
-import { OrgGeneralPage } from "./OrgGeneralPage.js";
+import {
+  OrgGeneralPage,
+  OrgGeneralPageActionsProvider,
+} from "./OrgGeneralPage.js";
 import { OrgMembersPage } from "./OrgMembersPage.js";
 
 function orgInfo(overrides: Partial<OrgInfo> = {}): OrgInfo {
@@ -281,6 +284,27 @@ describe("Organization settings pages", () => {
         container.querySelector("#organization-name")?.textContent,
       ).toContain("Example");
       expect(container.querySelector("#workspace-url")).toBeNull();
+    });
+
+    it("puts no header action on the page without a provider", () => {
+      mocks.org = orgInfo();
+      render(<OrgGeneralPage />);
+
+      expect(mocks.header).not.toHaveBeenCalled();
+    });
+
+    it("hands a provider's actions to the page header", () => {
+      mocks.org = orgInfo();
+      render(
+        <OrgGeneralPageActionsProvider actions={<button>make-org</button>}>
+          <OrgGeneralPage />
+        </OrgGeneralPageActionsProvider>,
+      );
+
+      const header = mocks.header.mock.calls.at(-1)?.[0] as {
+        action: React.ReactNode;
+      };
+      expect(header.action).toEqual(<button>make-org</button>);
     });
 
     it("gives the owner the danger zone", () => {

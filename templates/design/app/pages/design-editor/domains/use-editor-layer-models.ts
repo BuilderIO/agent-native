@@ -2,6 +2,7 @@ import {
   buildDynamicAgentSuggestions,
   type AgentDynamicSuggestionContext,
 } from "@agent-native/core/client/agent-chat";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   cachedCodeLayerNodeById,
@@ -11,7 +12,6 @@ import {
   type CodeLayerTreeNode,
 } from "@shared/code-layer";
 import { useState, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import {
   type LayersPanelFile,
@@ -489,7 +489,10 @@ export function useEditorLayerModels({
     interactionState,
   ) => {
     const failClosed = () => {
-      toast.error(t("designEditor.patchProof.selectorMissing"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.patchProof.selectorMissing"),
+      });
     };
     if (capturedTargets.length === 0) {
       failClosed();

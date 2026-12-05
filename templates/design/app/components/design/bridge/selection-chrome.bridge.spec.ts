@@ -381,6 +381,54 @@ describe("editor chrome selection overlays", () => {
     }
   });
 
+  it("measures the containing block's padding box when its borders differ per side", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 800, height: 600 },
+      });
+      await page.setContent(`<!doctype html><html><head></head><body style="margin:0">
+        <div id="frame" data-agent-native-node-id="frame" style="position:absolute;left:10px;top:10px;box-sizing:border-box;width:330px;height:210px;border-style:solid;border-width:4px 2px 6px 8px">
+          <div id="offset-root" data-agent-native-node-id="offset-root" style="position:absolute;left:0;top:0;width:100px;height:60px"></div>
+        </div>
+        <div id="plain" data-agent-native-node-id="plain" style="position:absolute;left:400px;top:10px;box-sizing:content-box;width:300px;height:200px;padding:10px 20px;border:5px solid">
+          <div id="inner" data-agent-native-node-id="inner" style="position:absolute;width:10px;height:10px"></div>
+        </div>
+      </body></html>`);
+      await page.evaluate(() => {
+        const testWindow = window as PositionMeasurementWindow;
+        testWindow.__positionMeasurements = [];
+        window.addEventListener("message", (event) => {
+          if (event.data?.type === "agent-native:selection-measured") {
+            testWindow.__positionMeasurements?.push({
+              correlationId: event.data.correlationId,
+              payload: event.data.payload,
+            });
+          }
+        });
+      });
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
+      const borderBox = await measurePositionContext(page, "asymmetric");
+      expect(borderBox?.positionContainingBlockSize).toEqual({
+        width: 320,
+        height: 200,
+      });
+      await page.evaluate(() => {
+        document
+          .getElementById("offset-root")
+          ?.setAttribute("id", "offset-root-old");
+        document.getElementById("inner")?.setAttribute("id", "offset-root");
+      });
+      const contentBox = await measurePositionContext(page, "content-box");
+      expect(contentBox?.positionContainingBlockSize).toEqual({
+        width: 340,
+        height: 220,
+      });
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("publishes stylesheet-backed vector gradients on select and refresh", async () => {
     const browser = await chromium.launch({ headless: true });
     try {

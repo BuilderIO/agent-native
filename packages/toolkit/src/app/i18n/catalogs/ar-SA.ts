@@ -247,6 +247,7 @@ const messages: ToolkitAgentChatTranslation = {
     "استخدم Builder.io (مجانًا) أو أعدّ تخزين كائنات متوافقًا مع S3 خاصًا بك.",
   "onboarding.fileStorage.reconnectBuilder": "استخدم Builder.io",
   "onboarding.fileStorage.custom": "استخدم مفاتيح مخصصة",
+  "onboarding.fileStorage.setUp": "إعداد التخزين",
   "onboarding.fileStorage.customDescription":
     "اضبط حاوية متوافقة مع S3 باستخدام عنوان URL عام ثابت.",
   "onboarding.capability.voiceInput.label": "الإدخال الصوتي",

@@ -2,7 +2,7 @@
   .layer-tree {
     min-inline-size: 0;
     color: var(--fg-default);
-    background: var(--surface-raised);
+    background: var(--layer-tree-surface, var(--surface-raised));
   }
   .layer-tree[data-windowed] {
     position: relative;
@@ -87,6 +87,16 @@
     padding: 0;
     color: inherit;
     cursor: pointer;
+    outline: none;
+  }
+  .layer-tree-disclosure button:is(:hover, :active, :focus) {
+    background: transparent;
+    box-shadow: none;
+  }
+  @media (hover: hover) {
+    .layer-tree-disclosure button:hover {
+      color: var(--fg-default);
+    }
   }
   .layer-tree-disclosure svg {
     width: var(--control-icon-size-2);
@@ -119,6 +129,24 @@
   }
   .layer-tree-row[aria-selected="true"] .layer-tree-label {
     color: var(--fg-default);
+  }
+  .layer-tree-value {
+    flex: none;
+    inline-size: calc(var(--size-6) * 2.5);
+    min-inline-size: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--fg-muted);
+    font: inherit;
+    text-align: end;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: text;
+  }
+  .layer-tree-value:focus-visible {
+    outline: var(--focus-ring-width) solid var(--line-focus);
   }
   .layer-tree-actions {
     display: flex;

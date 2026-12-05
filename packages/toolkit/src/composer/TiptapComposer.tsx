@@ -32,8 +32,8 @@ import React, {
   useImperativeHandle,
   useMemo,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../app/agentkit/react/controls.js";
 import { Button } from "../ui/button.js";
 import {
   DropdownMenu,

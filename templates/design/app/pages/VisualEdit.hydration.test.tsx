@@ -11,10 +11,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/button", () => ({
-  Button: ({ children }: { children: ReactNode }) => <>{children}</>,
-}));
-
 let container: HTMLDivElement;
 let root: Root | undefined;
 

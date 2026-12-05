@@ -21,7 +21,7 @@ vi.mock("@agent-native/core/client/uploads", async (importOriginal) => ({
   }),
 }));
 
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 
 import type { ElementInfo } from "../types";
 import { MIXED_VALUE } from "./selection-helpers";
@@ -83,7 +83,7 @@ function renderTypography(fontSize: string) {
 // oracle-change: ENG-14616 makes Size a token combobox; its chevron opens one list, which falls back to the type scale when the design has no font-size tokens.
 function openSizes() {
   const trigger = container.querySelector<HTMLButtonElement>(
-    "button[data-token-field-chevron]",
+    "button[data-property-token-chevron]",
   );
   if (!trigger) throw new Error("missing size list trigger");
   act(() => trigger.click());
@@ -248,6 +248,7 @@ describe("typography font size field", () => {
   it("shows Mixed for a mixed selection", () => {
     const { input } = renderTypography(MIXED_VALUE);
 
-    expect(input.value).toBe(MIXED_VALUE);
+    expect(input.value).toBe("");
+    expect(input.placeholder).toBe(MIXED_VALUE);
   });
 });

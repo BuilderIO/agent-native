@@ -2,7 +2,7 @@ import { type Page, type Route } from "@playwright/test";
 
 import { OVERVIEW_FRAME_LABEL_HEIGHT } from "../shared/canvas-frames";
 import { layerRow, openEditor } from "./drag-and-drop.shared";
-import { appPath } from "./helpers";
+import { appPath, toastLocator } from "./helpers";
 import { expect, expectOnlyChanged, test, type App } from "./rails";
 
 const UNDO = process.platform === "darwin" ? "Meta+z" : "Control+z";
@@ -1069,9 +1069,7 @@ test("failed Screen deletion keeps the explicit Screen target for retry", async 
   await page.keyboard.press("Delete");
   await expect.poll(() => deleteTargets.length).toBe(1);
   expect(deleteTargets[0]).toEqual([secondId]);
-  await expect(
-    page.locator('[data-sonner-toast][data-type="error"]'),
-  ).toHaveCount(1);
+  await expect(toastLocator(page, { error: true })).toHaveCount(1);
   await expect(layerRow(page, "Second")).toHaveCount(1);
   await expect(blueBoxRow).toHaveAttribute("aria-selected", "true");
 

@@ -1,7 +1,15 @@
-import { Skeleton } from "@/components/ui/skeleton";
-import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 
-const panelGhost = "bg-[var(--design-editor-skeleton-panel-ghost-bg)]";
+import { cn } from "@/lib/utils";
+
+function Ghost({ className }: { className: string }) {
+  return (
+    <div className={cn("flex", className)}>
+      <Skeleton />
+    </div>
+  );
+}
 
 export function DesignEditorSkeleton({
   embedded = false,
@@ -12,34 +20,34 @@ export function DesignEditorSkeleton({
 }) {
   if (pendingGeneration) {
     return (
-      <div className="flex h-full overflow-hidden bg-[var(--design-editor-canvas-bg)]">
+      <div className="flex h-full overflow-hidden bg-surface-canvas">
         {!embedded && (
-          <aside className="hidden w-[320px] min-w-0 shrink-0 flex-col border-e border-[var(--design-editor-panel-divider-color)] bg-[var(--design-editor-panel-bg)] md:flex">
+          <aside className="hidden w-[320px] min-w-0 shrink-0 flex-col border-e border-line-subtle bg-surface-nav md:flex">
             <div className="flex h-[var(--design-column-head-height)] shrink-0 items-center gap-2 px-4">
-              <Skeleton className={`size-5 rounded-md ${panelGhost}`} />
-              <Skeleton className={`h-4 w-28 rounded ${panelGhost}`} />
+              <Ghost className="size-5" />
+              <Ghost className="h-4 w-28" />
             </div>
             <div className="flex h-[var(--design-row-height)] shrink-0 items-center px-4">
-              <Skeleton className={`h-6 w-full rounded-md ${panelGhost}`} />
+              <Ghost className="h-6 w-full" />
             </div>
             <div className="flex min-h-0 flex-1 flex-col gap-4 p-4">
-              <Skeleton className={`h-16 w-full rounded-lg ${panelGhost}`} />
-              <Skeleton className={`h-24 w-5/6 rounded-lg ${panelGhost}`} />
-              <div className="mt-auto space-y-2">
-                <Skeleton className={`h-9 w-full rounded-lg ${panelGhost}`} />
-                <Skeleton className={`h-9 w-3/4 rounded-lg ${panelGhost}`} />
+              <Ghost className="h-16 w-full" />
+              <Ghost className="h-24 w-5/6" />
+              <div className="mt-auto flex flex-col gap-2">
+                <Ghost className="h-9 w-full" />
+                <Ghost className="h-9 w-3/4" />
               </div>
             </div>
           </aside>
         )}
 
-        <main className="relative min-w-0 flex-1 overflow-hidden bg-[var(--design-editor-skeleton-canvas-bg)]">
+        <main className="relative min-w-0 flex-1 overflow-hidden bg-surface-canvas">
           <div className="flex h-full min-h-0 items-center justify-center px-8 py-10">
             <div className="flex w-full max-w-md flex-col items-center text-center">
-              <div className="mb-4 flex size-12 items-center justify-center rounded-xl border border-[var(--design-editor-panel-divider-color)] bg-[var(--design-editor-panel-bg)] shadow-[0_18px_50px_-34px_rgba(0,0,0,0.8)]">
-                <Spinner className="size-5 text-foreground/40" />
+              <div className="mb-4 flex size-12 items-center justify-center rounded-control border border-line-subtle bg-surface-app">
+                <Spinner />
               </div>
-              <Skeleton className={`h-4 w-32 rounded ${panelGhost}`} />
+              <Ghost className="h-4 w-32" />
             </div>
           </div>
         </main>
@@ -48,47 +56,42 @@ export function DesignEditorSkeleton({
   }
 
   return (
-    <div className="flex h-full overflow-hidden bg-background">
+    <div className="flex h-full overflow-hidden bg-surface-app">
       {!embedded && (
-        <aside className="hidden w-[320px] shrink-0 flex-col border-e border-[var(--design-editor-panel-divider-color)] bg-[var(--design-editor-panel-bg)] md:flex">
+        <aside className="hidden w-[320px] shrink-0 flex-col border-e border-line-subtle bg-surface-nav md:flex">
           <div className="flex h-[var(--design-column-head-height)] shrink-0 items-center gap-2 px-4">
-            <Skeleton className={`size-5 rounded-md ${panelGhost}`} />
-            <Skeleton className={`h-4 w-28 rounded ${panelGhost}`} />
+            <Ghost className="size-5" />
+            <Ghost className="h-4 w-28" />
           </div>
           <div className="flex h-[var(--design-row-height)] shrink-0 items-center px-4">
-            <Skeleton className={`h-6 w-full rounded-md ${panelGhost}`} />
+            <Ghost className="h-6 w-full" />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
-            <Skeleton className={`h-4 w-full rounded ${panelGhost}`} />
-            <Skeleton className={`h-24 w-full rounded-lg ${panelGhost}`} />
-            <Skeleton className={`h-36 w-4/5 rounded-lg ${panelGhost}`} />
+            <Ghost className="h-4 w-full" />
+            <Ghost className="h-24 w-full" />
+            <Ghost className="h-36 w-4/5" />
           </div>
         </aside>
       )}
 
-      <main className="relative min-w-0 flex-1 overflow-hidden bg-[var(--design-editor-skeleton-canvas-bg)]">
+      <main className="relative min-w-0 flex-1 overflow-hidden bg-surface-canvas">
         <div className="flex h-full items-center justify-center px-10 pb-28 pt-10">
-          <Skeleton
-            aria-hidden="true"
-            className={`h-72 w-full max-w-[520px] rounded-xl ${panelGhost}`}
-          />
+          <Ghost className="h-72 w-full max-w-[520px]" />
         </div>
 
         {!embedded && (
-          <div
-            className={`absolute bottom-4 left-1/2 z-[70] hidden h-11 w-64 -translate-x-1/2 rounded-xl md:block ${panelGhost}`}
-          />
+          <Ghost className="absolute bottom-4 left-1/2 z-[70] hidden h-11 w-64 -translate-x-1/2 md:flex" />
         )}
       </main>
 
       {!embedded && (
-        <aside className="hidden w-[280px] shrink-0 flex-col border-s border-[var(--design-editor-panel-divider-color)] bg-[var(--design-editor-panel-bg)] md:flex">
+        <aside className="hidden w-[280px] shrink-0 flex-col border-s border-line-subtle bg-surface-nav md:flex">
           <div className="flex h-[var(--design-column-head-height)] shrink-0 items-center justify-end px-4">
-            <Skeleton className={`h-6 w-40 rounded-md ${panelGhost}`} />
+            <Ghost className="h-6 w-40" />
           </div>
-          <div className="space-y-4 p-4">
-            <Skeleton className={`h-6 w-24 rounded ${panelGhost}`} />
-            <Skeleton className={`h-36 w-full rounded-lg ${panelGhost}`} />
+          <div className="flex flex-col gap-4 p-4">
+            <Ghost className="h-6 w-24" />
+            <Ghost className="h-36 w-full" />
           </div>
         </aside>
       )}

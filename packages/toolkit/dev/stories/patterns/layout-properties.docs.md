@@ -18,6 +18,8 @@ Drag a numeric prefix one pixel per step for fine adjustments. In `onEdit`, appl
 
 Compose `AutoLayoutControls` when the selection also supports flow, alignment, gaps and padding. Provide full field labels for short visual prefixes such as W and H. The validation example keeps invalid input editable so someone can correct it from the keyboard.
 
+Pass `expressions` to let a `PropertyNumber` read typed text as math: `10+5`, or `+10`, `-5`, `*2` and `/2` against the previous value. It shows the value with its `displayUnit`, takes ArrowUp and ArrowDown itself (Shift for ten, Alt for a tenth), and reports each edit's `source` and `altKey`. A `null` value shows `placeholder` as its mixed state; the first thing typed commits, and a relative expression goes to `onRelativeEdit` for the host to apply to each thing the field stands for. `textValue` and `onTextCommit` let a field show and accept words such as "Auto". [Try expressions](?path=/story/patterns-layout-properties--expressions).
+
 See [Number Field](?path=/docs/components-number-field--docs) for numeric input, stepping and scrubbing.
 
 Pass `locale` to match the user's number format. With `de-DE`, typing `-8,75` commits the number `-8.75`. [Try localized input](?path=/story/patterns-layout-properties--localized-position-field).

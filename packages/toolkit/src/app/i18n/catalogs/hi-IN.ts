@@ -242,6 +242,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io (मुफ़्त) का उपयोग करें या अपना S3-संगत ऑब्जेक्ट स्टोरेज कॉन्फ़िगर करें।",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io इस्तेमाल करें",
   "onboarding.fileStorage.custom": "कस्टम कुंजियों का उपयोग करें",
+  "onboarding.fileStorage.setUp": "स्टोरेज सेट अप करें",
   "onboarding.fileStorage.customDescription":
     "स्थिर सार्वजनिक URL वाला S3-संगत बकेट कॉन्फ़िगर करें।",
   "onboarding.capability.voiceInput.label": "वॉइस इनपुट",

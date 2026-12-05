@@ -16,7 +16,12 @@ const uploadStatus = vi.hoisted(() => ({
 
 const toastError = vi.hoisted(() => vi.fn());
 
-vi.mock("sonner", () => ({ toast: { error: toastError } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: toastError } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: uploadAction.call,
 }));
@@ -29,27 +34,6 @@ vi.mock("@agent-native/core/client/uploads", () => ({
 vi.mock("@agent-native/toolkit/app/chat/FileStorageSetupPopover", () => ({
   FileStorageSetupPopover: () => null,
 }));
-vi.mock("@/components/ui/input", () => ({
-  Input: (props: InputHTMLAttributes<HTMLInputElement>) =>
-    createElement("input", props),
-}));
-vi.mock("@/components/ui/select", () => ({
-  Select: ({ children }: { children?: ReactNode }) =>
-    createElement("div", null, children),
-  SelectContent: ({ children }: { children?: ReactNode }) =>
-    createElement("div", null, children),
-  SelectItem: ({ children }: { children?: ReactNode }) =>
-    createElement("div", null, children),
-  SelectTrigger: ({ children }: { children?: ReactNode }) =>
-    createElement("button", null, children),
-  SelectValue: () => null,
-}));
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: ReactNode }) => children,
-  TooltipContent: ({ children }: { children?: ReactNode }) => children,
-  TooltipTrigger: ({ children }: { children?: ReactNode }) => children,
-}));
-
 import { ImageFillControls } from "./ImageFillControls";
 
 type FileReaderShim = {
@@ -316,56 +300,35 @@ describe("ImageFillControls upload metadata", () => {
     root = createRoot(container);
   });
 
-  it.each(["replace", "remove"] as const)(
-    "discards a delayed upload when the reopened picker is used to %s the image",
-    async (operation) => {
-      const resolvers = deferredUploadActions();
-      const onChange = vi.fn();
-      const props = {
-        url: "/before.png",
-        fit: "fit" as const,
-        targetKey: "file-a:layer-a",
-        onChange,
-      };
-      await renderControls(props);
-      await pickFile();
-      await act(async () => root.unmount());
+  // oracle-change: the Image URL field was removed, so replacing the image by typing a URL no longer exists; only the remove case remains.
+  it("discards a delayed upload when the reopened picker is used to remove the image", async () => {
+    const resolvers = deferredUploadActions();
+    const onChange = vi.fn();
+    const props = {
+      url: "/before.png",
+      fit: "fit" as const,
+      targetKey: "file-a:layer-a",
+      onChange,
+    };
+    await renderControls(props);
+    await pickFile();
+    await act(async () => root.unmount());
 
-      root = createRoot(container);
-      await renderControls(props);
-      const expectedUrl = operation === "replace" ? "/newer.png" : "";
-      if (operation === "replace") {
-        const input = container.querySelector<HTMLInputElement>(
-          'input[aria-label="Image URL"]',
-        );
-        if (!input) throw new Error("Image URL input was not rendered");
-        const setValue = Object.getOwnPropertyDescriptor(
-          HTMLInputElement.prototype,
-          "value",
-        )?.set?.bind(input);
-        if (!setValue) throw new Error("Image URL input has no value setter");
-        await act(async () => {
-          input.focus();
-          setValue(expectedUrl);
-          input.dispatchEvent(new Event("input", { bubbles: true }));
-        });
-        await act(async () => input.blur());
-      } else {
-        const remove = container.querySelector<HTMLButtonElement>(
-          'button[aria-label="Remove image"]',
-        );
-        if (!remove) throw new Error("Remove image button was not rendered");
-        await act(async () => remove.click());
-      }
+    root = createRoot(container);
+    await renderControls(props);
+    const remove = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Remove image"]',
+    );
+    if (!remove) throw new Error("Remove image button was not rendered");
+    await act(async () => remove.click());
 
-      expect(onChange.mock.calls).toEqual([[{ url: expectedUrl, fit: "fit" }]]);
-      expect(resolvers).toHaveLength(1);
-      for (const resolve of resolvers) {
-        await resolveUpload(resolve, { url: "/uploaded.png" });
-      }
-      expect(onChange.mock.calls).toEqual([[{ url: expectedUrl, fit: "fit" }]]);
-    },
-  );
+    expect(onChange.mock.calls).toEqual([[{ url: "", fit: "fit" }]]);
+    expect(resolvers).toHaveLength(1);
+    for (const resolve of resolvers) {
+      await resolveUpload(resolve, { url: "/uploaded.png" });
+    }
+    expect(onChange.mock.calls).toEqual([[{ url: "", fit: "fit" }]]);
+  });
 
   it("keeps the newest request for a target across component remounts", async () => {
     const resolvers = deferredUploadActions();

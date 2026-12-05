@@ -68,7 +68,6 @@ import {
   PopoverAnchor,
   PopoverContent,
 } from "@agent-native/toolkit/ui/popover";
-import { Skeleton } from "@agent-native/toolkit/ui/skeleton";
 import {
   Tooltip,
   TooltipContent,
@@ -84,9 +83,9 @@ import React, {
   useLayoutEffect,
   useCallback,
 } from "react";
-import { toast } from "sonner";
 
 import { AgentKitTranscriptSkeleton } from "../agentkit/react/components.js";
+import { Skeleton, toast } from "../agentkit/react/controls.js";
 import {
   getAgentChatNavigationKey,
   type AgentChatNavigationKey,

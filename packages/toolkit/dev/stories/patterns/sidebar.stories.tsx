@@ -1,20 +1,18 @@
-import { menuPopupProps, propAttributes } from "@agent-native/design-system";
-import { Menu as BaseMenu } from "@base-ui/react/menu";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   IconArchive,
   IconChevronDown,
-  IconFolder,
+  IconCircleCheck,
   IconHome,
+  IconLayoutGrid,
   IconMessageCircle,
-  IconSchool,
-  IconSearch,
-  IconSelector,
+  IconSettings,
+  IconSparkles,
   IconStar,
   IconTemplate,
-  IconTrash,
   IconUsers,
 } from "@tabler/icons-react";
+import * as React from "react";
 
 import { AgentNativeIcon } from "../../../src/app/shared/AgentNativeIcon.js";
 import {
@@ -25,30 +23,28 @@ import {
 } from "../../../src/ui/base-ui/app-shell.js";
 import { Avatar, AvatarFallback } from "../../../src/ui/base-ui/avatar.js";
 import { Badge } from "../../../src/ui/base-ui/badge.js";
-import { IconButton } from "../../../src/ui/base-ui/button.js";
+import { Button, IconButton } from "../../../src/ui/base-ui/button.js";
+import { Card } from "../../../src/ui/base-ui/card.js";
 import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "../../../src/ui/base-ui/collapsible.js";
+import { useIconOnly } from "../../../src/ui/base-ui/icon-only.js";
 import {
-  IconOnlyTooltip,
-  useIconOnly,
-} from "../../../src/ui/base-ui/icon-only.js";
-import { Input, InputSlot } from "../../../src/ui/base-ui/input.js";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "../../../src/ui/base-ui/item.js";
+  Menu,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from "../../../src/ui/base-ui/menu.js";
 import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuText,
 } from "../../../src/ui/base-ui/navigation-menu.js";
 import {
   PageHeader,
@@ -57,7 +53,12 @@ import {
 } from "../../../src/ui/base-ui/page-header.js";
 import { Separator } from "../../../src/ui/base-ui/separator.js";
 import {
+  SidebarSearch,
+  type SidebarSearchResult,
+} from "../../../src/ui/base-ui/sidebar-search.js";
+import {
   Sidebar,
+  SidebarAccount,
   SidebarBrand,
   SidebarContent,
   SidebarFooter,
@@ -77,136 +78,115 @@ const meta = {
 
 export default meta;
 
-function Search() {
-  const iconOnly = useIconOnly();
-  return iconOnly ? (
-    <IconOnlyTooltip
-      trigger={
-        <IconButton
-          variant="soft"
-          color="gray"
-          size="md"
-          aria-label="Search all"
-        >
-          <IconSearch aria-hidden />
-        </IconButton>
-      }
-    >
-      Search all
-    </IconOnlyTooltip>
-  ) : (
-    <Input
-      aria-label="Search all"
-      placeholder="Search all"
-      size="md"
-      variant="soft"
-      color="gray"
-    >
-      <InputSlot>
-        <IconSearch aria-hidden />
-      </InputSlot>
-      <InputSlot side="right">⌘K</InputSlot>
-    </Input>
-  );
-}
-
-function Library() {
-  const iconOnly = useIconOnly();
-  const link = (
-    <NavigationMenuLink leading={<IconFolder />} trailing="33" href="#library">
-      Library
-    </NavigationMenuLink>
-  );
-  if (iconOnly) return <NavigationMenuItem>{link}</NavigationMenuItem>;
-  return (
-    <NavigationMenuItem>
-      <Collapsible defaultOpen>
-        {link}
-        <CollapsibleTrigger
-          render={
-            <IconButton
-              variant="ghost"
-              color="gray"
-              size="sm"
-              aria-label="Show folders"
-            />
-          }
-        >
-          <IconChevronDown className="collapsible-chevron" aria-hidden />
-        </CollapsibleTrigger>
-        <CollapsiblePanel>
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuLink href="#team">Team</NavigationMenuLink>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuLink href="#drafts">Drafts</NavigationMenuLink>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </CollapsiblePanel>
-      </Collapsible>
-    </NavigationMenuItem>
-  );
-}
-
 function Account() {
   const iconOnly = useIconOnly();
-  const avatar = (
-    <Avatar color="gray">
-      <AvatarFallback>A</AvatarFallback>
-    </Avatar>
+  return (
+    <Menu>
+      <MenuTrigger
+        render={
+          <NavigationMenuLink
+            render={<button type="button" />}
+            leading={
+              <Avatar color="gray">
+                <AvatarFallback>AL</AvatarFallback>
+              </Avatar>
+            }
+            trailing={<IconChevronDown aria-hidden />}
+          />
+        }
+      >
+        Ada Lovelace
+      </MenuTrigger>
+      <MenuPopup
+        side={iconOnly ? "right" : "bottom"}
+        align="start"
+        aria-label="Account"
+      >
+        <MenuGroupLabel>Signed in as</MenuGroupLabel>
+        <MenuGroupLabel>ada@example.com</MenuGroupLabel>
+        <MenuSeparator />
+        <MenuItem>Settings</MenuItem>
+        <MenuItem>Log out</MenuItem>
+      </MenuPopup>
+    </Menu>
   );
-  const trigger = iconOnly ? (
-    <IconOnlyTooltip
-      trigger={
-        <BaseMenu.Trigger
-          render={
-            <IconButton
-              variant="ghost"
-              color="gray"
-              size="md"
-              aria-label="Ada Lovelace"
-            />
-          }
-        >
-          {avatar}
-        </BaseMenu.Trigger>
-      }
-    >
-      Ada Lovelace
-    </IconOnlyTooltip>
-  ) : (
-    <BaseMenu.Trigger render={<Item render={<button type="button" />} />}>
-      <ItemMedia>{avatar}</ItemMedia>
-      <ItemContent>
-        <ItemTitle>Ada Lovelace</ItemTitle>
-        <ItemDescription>Acme</ItemDescription>
-      </ItemContent>
-      <ItemActions>
-        <IconSelector aria-hidden />
-      </ItemActions>
-    </BaseMenu.Trigger>
+}
+
+const RECENT_FILES: SidebarSearchResult[] = [
+  { id: "launch", title: "Launch page", subtitle: "Edited 1h ago" },
+  { id: "pricing", title: "Pricing", subtitle: "Edited 3h ago" },
+  { id: "onboarding", title: "Onboarding flow", subtitle: "Edited yesterday" },
+];
+
+function FileSearch() {
+  const [query, setQuery] = React.useState("");
+  const text = query.trim().toLowerCase();
+  const results = RECENT_FILES.filter((file) =>
+    file.title.toLowerCase().includes(text),
   );
   return (
-    <BaseMenu.Root>
-      {trigger}
-      <BaseMenu.Portal>
-        <BaseMenu.Positioner
-          className="menu-positioner"
-          side="top"
-          align="start"
-          sideOffset={4}
-        >
-          <BaseMenu.Popup
-            className="menu-popup"
-            {...propAttributes(menuPopupProps, {})}
-          >
-            <BaseMenu.Item className="menu-item">Settings</BaseMenu.Item>
-            <BaseMenu.Item className="menu-item">Sign out</BaseMenu.Item>
-          </BaseMenu.Popup>
-        </BaseMenu.Positioner>
-      </BaseMenu.Portal>
-    </BaseMenu.Root>
+    <SidebarSearch
+      aria-label="Search"
+      shortcut="⌘F"
+      heading={text ? undefined : "Recents"}
+      results={results}
+      empty="No files match"
+      query={query}
+      onQueryChange={setQuery}
+      onSelect={() => {}}
+    />
+  );
+}
+
+function GettingStarted() {
+  const iconOnly = useIconOnly();
+  if (iconOnly) return null;
+  return (
+    <NavigationMenu orientation="vertical" aria-label="Getting started">
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <Collapsible defaultOpen>
+            <CollapsibleTrigger
+              render={<NavigationMenuLink render={<button type="button" />} />}
+            >
+              Getting started
+            </CollapsibleTrigger>
+            <CollapsiblePanel>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    leading={<IconCircleCheck />}
+                    render={<button type="button" />}
+                  >
+                    Create your first design
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    leading={<IconSparkles />}
+                    render={<button type="button" />}
+                  >
+                    Use your real data
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </CollapsiblePanel>
+          </Collapsible>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  );
+}
+
+function Invite() {
+  const iconOnly = useIconOnly();
+  if (iconOnly) return null;
+  return (
+    <Card>
+      <Button size="md" variant="outline" color="gray">
+        Invite members
+      </Button>
+    </Card>
   );
 }
 
@@ -214,18 +194,23 @@ function Frame({ collapsed }: { collapsed?: boolean }) {
   return (
     <div style={{ height: 680 }}>
       <AppShell defaultSidebarCollapsed={collapsed}>
-        <Sidebar aria-label="App name">
+        <Sidebar aria-label="App name" leadingColumn="media">
           <SidebarHeader>
-            <SidebarBrand
-              href="#home"
-              logo={<AgentNativeIcon />}
-              badge={<Badge variant="solid">BETA</Badge>}
-            >
+            <SidebarBrand href="#home" logo={<AgentNativeIcon />}>
               App name
             </SidebarBrand>
           </SidebarHeader>
+          <SidebarAccount>
+            <NavigationMenu orientation="vertical" aria-label="Account">
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <Account />
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+            <FileSearch />
+          </SidebarAccount>
           <SidebarContent>
-            <Search />
             <NavigationMenu orientation="vertical" aria-label="App name">
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -239,51 +224,59 @@ function Frame({ collapsed }: { collapsed?: boolean }) {
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuLink
-                    leading={<IconSchool />}
-                    trailing={
-                      <Badge color="info" dot>
-                        New
-                      </Badge>
-                    }
-                    href="#learn"
-                  >
-                    Learn
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-              <Separator />
-              <NavigationMenuList>
-                <Library />
-                <NavigationMenuItem>
-                  <NavigationMenuLink
                     leading={<IconTemplate />}
                     href="#templates"
                   >
                     Templates
                   </NavigationMenuLink>
                 </NavigationMenuItem>
+              </NavigationMenuList>
+              <Separator />
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuText
+                    leading={<IconUsers />}
+                    trailing={
+                      <Badge
+                        aria-label="Workspace plan: Pro. Manage plan"
+                        render={<a href="#plan" />}
+                      >
+                        Pro
+                      </Badge>
+                    }
+                  >
+                    Acme
+                  </NavigationMenuText>
+                </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuLink
-                    leading={<IconUsers />}
-                    trailing="3"
-                    href="#shared"
+                    leading={<IconLayoutGrid />}
+                    href="#files"
                   >
-                    Shared with me
+                    Files
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuLink leading={<IconArchive />} href="#archive">
+                    Archive
                   </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuLink
-                    leading={<IconTrash />}
-                    trailing="1"
-                    href="#trash"
+                    leading={<IconSettings />}
+                    href="#settings"
                   >
-                    Trash
+                    Settings
                   </NavigationMenuLink>
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
+            <div style={{ marginTop: "auto" }}>
+              <Invite />
+              <GettingStarted />
+            </div>
           </SidebarContent>
-          <SidebarContent>
+          <SidebarFooter>
             <NavigationMenu orientation="vertical" aria-label="Help">
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -296,9 +289,6 @@ function Frame({ collapsed }: { collapsed?: boolean }) {
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
-          </SidebarContent>
-          <SidebarFooter>
-            <Account />
             <SidebarToggle aria-label="Sidebar" size="md" />
           </SidebarFooter>
         </Sidebar>
@@ -308,9 +298,6 @@ function Frame({ collapsed }: { collapsed?: boolean }) {
             <PageHeaderTitle>Home</PageHeaderTitle>
             <PageHeaderActions>
               <Toolbar aria-label="Page actions">
-                <ToolbarButton aria-label="Archive">
-                  <IconArchive />
-                </ToolbarButton>
                 <ToolbarButton aria-label="Star">
                   <IconStar />
                 </ToolbarButton>
@@ -326,8 +313,8 @@ function Frame({ collapsed }: { collapsed?: boolean }) {
 
 /**
  * The house sidebar, composed from parts: NavigationMenu for places,
- * Collapsible for nested places, Separator, Badge, Input for search, Button
- * for actions and toggles, Menu for the account.
+ * Collapsible for nested places, Separator, Badge, SidebarSearch for finding
+ * files, Button for actions and toggles, Menu for the account.
  */
 export const Expanded: StoryObj = { render: () => <Frame /> };
 

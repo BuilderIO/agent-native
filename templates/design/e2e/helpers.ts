@@ -13,6 +13,13 @@ import { e2eBaseURL } from "./base-url";
 import { waitForEditorBoot } from "./editor-boot";
 import { FIXTURE_HTML, SEED_TITLE } from "./global-setup";
 
+export const TOAST_SELECTOR = ".toast";
+export const ERROR_TOAST_SELECTOR = `${TOAST_SELECTOR}[data-type="error"]`;
+
+export function toastLocator(page: Page, options?: { error?: boolean }) {
+  return page.locator(options?.error ? ERROR_TOAST_SELECTOR : TOAST_SELECTOR);
+}
+
 export async function readSeedDesignId(): Promise<string> {
   const authDir = process.env.E2E_AUTH_DIR
     ? path.resolve(process.env.E2E_AUTH_DIR)

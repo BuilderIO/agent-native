@@ -1,12 +1,13 @@
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { ToggleGroup } from "@agent-native/toolkit/ui/base-ui/toggle-group";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { IconGripVertical } from "@tabler/icons-react";
 import { useRef, useState, type DragEvent, type ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 export function SectionIconButton({
@@ -18,7 +19,7 @@ export function SectionIconButton({
   className,
 }: {
   label: string;
-  onClick?: () => void;
+  onClick?: (() => void) | undefined;
   children: ReactNode;
   activateOnPointerDown?: boolean;
   disabled?: boolean;
@@ -28,43 +29,38 @@ export function SectionIconButton({
 
   return (
     <Tooltip>
-      {/* The span carries the hover, not the Button: a disabled Button stops
-          pointer events, so a disabled control would silently lose the very
-          tooltip that explains why it is disabled. */}
-      <TooltipTrigger asChild>
-        <span className="flex shrink-0">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className={cn(
-              "size-6 shrink-0 cursor-pointer rounded-md text-muted-foreground hover:text-foreground disabled:cursor-not-allowed",
-              className,
-            )}
-            disabled={disabled}
-            onPointerDown={(event) => {
-              if (!activateOnPointerDown || disabled || event.button !== 0) {
-                return;
-              }
-              pointerActivatedRef.current = true;
-              event.preventDefault();
-              event.stopPropagation();
-              onClick?.();
-            }}
-            onClick={() => {
-              if (pointerActivatedRef.current) {
-                pointerActivatedRef.current = false;
-                return;
-              }
-              onClick?.();
-            }}
-            aria-label={label}
-          >
-            {children}
-          </Button>
-        </span>
+      <TooltipTrigger
+        render={<span className="flex shrink-0" />}
+        disabled={false}
+      >
+        <IconButton
+          type="button"
+          variant="ghost"
+          color="gray"
+          className={className}
+          disabled={disabled}
+          onPointerDown={(event) => {
+            if (!activateOnPointerDown || disabled || event.button !== 0) {
+              return;
+            }
+            pointerActivatedRef.current = true;
+            event.preventDefault();
+            event.stopPropagation();
+            onClick?.();
+          }}
+          onClick={() => {
+            if (pointerActivatedRef.current) {
+              pointerActivatedRef.current = false;
+              return;
+            }
+            onClick?.();
+          }}
+          aria-label={label}
+        >
+          {children}
+        </IconButton>
       </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
+      <TooltipPopup>{label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -72,37 +68,36 @@ export function SectionIconButton({
 export function SectionIconToggle({
   label,
   active = false,
+  mixed = false,
   disabled = false,
   onClick,
   children,
 }: {
   label: string;
   active?: boolean;
+  mixed?: boolean;
   disabled?: boolean;
   onClick?: () => void;
   children: ReactNode;
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label={label}
-          aria-pressed={active}
-          disabled={disabled}
-          onClick={onClick}
-          className={cn(
-            "size-6 cursor-pointer rounded-md text-muted-foreground hover:text-foreground",
-            active &&
-              "bg-[var(--design-editor-accent-color)]/15 text-[var(--design-editor-accent-color)] hover:text-[var(--design-editor-accent-color)]",
-          )}
-        >
-          {children}
-        </Button>
+      <TooltipTrigger
+        render={
+          <IconButton
+            type="button"
+            variant={active || mixed ? "soft" : "ghost"}
+            {...(active || mixed ? {} : { color: "gray" as const })}
+            aria-label={label}
+            aria-pressed={mixed ? "mixed" : active}
+            disabled={disabled}
+            onClick={onClick}
+          />
+        }
+      >
+        {children}
       </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
+      <TooltipPopup>{label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -186,26 +181,26 @@ export function RowDragHandle({
   onDragStart: (event: DragEvent<HTMLSpanElement>) => void;
   onDragEnd: () => void;
 }) {
-  // The handle fills the row's gutter column. Neither it nor its cell is
-  // positioned, so the drop line measures against the whole row and stays
-  // visible while the handle is faded. The icon's box is wider than the
-  // column, so it must not take pointer events from the field beside it.
   return (
     <>
-      <span
+      <IconButton
+        render={<span />}
+        nativeButton={false}
+        variant="ghost"
+        color="gray"
+        size="sm"
         draggable={draggable}
         onDragStart={onDragStart}
         onDragEnd={onDragEnd}
-        role="button"
         aria-label={label}
-        className="flex h-6 w-full cursor-grab items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 active:cursor-grabbing"
+        className="cursor-grab opacity-0 group-hover:opacity-100 focus-visible:opacity-100 active:cursor-grabbing"
       >
-        <IconGripVertical className="pointer-events-none size-3.5 shrink-0" />
-      </span>
+        <IconGripVertical className="pointer-events-none" />
+      </IconButton>
       {dropIndicator ? (
         <span
           className={cn(
-            "pointer-events-none absolute inset-x-0 h-px bg-[var(--design-editor-accent-color)]",
+            "pointer-events-none absolute inset-x-0 h-px bg-fill-brand",
             dropIndicator === "before" ? "-top-[3px]" : "-bottom-[3px]",
           )}
         />
@@ -232,41 +227,33 @@ export function InspectorIconButton({
   children: ReactNode;
   shortcut?: string;
 }) {
+  const explainDisabled = Boolean(disabled && disabledReason);
   const button = (
-    <Button
+    <IconButton
       type="button"
-      variant="ghost"
-      size="icon"
+      variant={active ? "soft" : "ghost"}
+      {...(active ? {} : { color: "gray" as const })}
       disabled={disabled}
-      className={cn(
-        "h-6 min-w-6 flex-1 cursor-pointer rounded-none border-r border-border/50 text-muted-foreground first:rounded-l-md last:rounded-r-md last:border-r-0 hover:bg-[var(--design-editor-panel-raised-bg)] hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40",
-        active &&
-          "bg-[var(--design-editor-panel-bg)] text-[var(--design-editor-accent-color)] shadow-[inset_0_0_0_1px_var(--design-editor-control-border)]",
-      )}
       onClick={onClick}
       aria-label={label}
     >
       {children}
-    </Button>
+    </IconButton>
   );
-  const explainDisabled = Boolean(disabled && disabledReason);
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        {explainDisabled ? (
-          // A disabled button gets no pointer events, so the span owns the hover.
-          <span className="flex min-w-6 flex-1">{button}</span>
-        ) : (
-          button
-        )}
+      <TooltipTrigger
+        render={explainDisabled ? <span className="flex" /> : button}
+      >
+        {explainDisabled ? button : null}
       </TooltipTrigger>
-      <TooltipContent>
+      <TooltipPopup>
         {explainDisabled
           ? disabledReason
           : shortcut
             ? `${label}  ${shortcut}`
             : label}
-      </TooltipContent>
+      </TooltipPopup>
     </Tooltip>
   );
 }
@@ -279,13 +266,8 @@ export function InspectorSegment({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "flex w-fit max-w-full min-w-0 overflow-hidden rounded-md bg-[var(--design-editor-control-bg)]",
-        className,
-      )}
-    >
+    <ToggleGroup multiple className={className}>
       {children}
-    </div>
+    </ToggleGroup>
   );
 }

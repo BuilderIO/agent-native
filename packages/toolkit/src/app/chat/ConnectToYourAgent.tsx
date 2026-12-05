@@ -15,8 +15,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../agentkit/react/controls.js";
 import { McpHostMark } from "../resources/McpAccessSettings.js";
 import { useExternalAgentHost } from "./external-agent-host.js";
 

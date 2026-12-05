@@ -34,12 +34,6 @@ interface ParsedGradientLayer {
   stops: DesignGradientStop[];
 }
 
-export const DEFAULT_EXPORT_SETTINGS: ExportSettingsValue = {
-  scale: 1,
-  format: "png",
-  suffix: "",
-};
-
 export function clampNumber(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) return min;
   return Math.max(min, Math.min(max, Math.round(value)));

@@ -16,8 +16,8 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { toast } from "sonner";
 
+import { toast } from "../app/shared/toast.js";
 import { Button } from "../ui/button.js";
 import { Input } from "../ui/input.js";
 import {

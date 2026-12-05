@@ -36,6 +36,9 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
 import { DesignThumbnail } from "../design/DesignThumbnail";
 import { TemplatePreview } from "./TemplatePreview";
 
+await import("../design/DesignThumbnailContent");
+await import("./TemplatePreviewContent");
+
 let container: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
 let intersectionObservers: Array<{

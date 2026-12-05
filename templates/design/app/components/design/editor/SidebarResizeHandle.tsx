@@ -53,7 +53,7 @@ export function SidebarResizeHandle({
       tabIndex={0}
       data-design-sidebar-resize-handle={edge}
       className={cn(
-        "absolute top-0 z-[80] h-full w-1 cursor-col-resize bg-transparent outline-none transition-colors hover:bg-[var(--design-editor-selection-color)] focus-visible:bg-[var(--design-focus-ring-color)]",
+        "absolute top-0 z-[80] h-full w-1 cursor-col-resize bg-transparent outline-none transition-colors hover:bg-fill-brand-subtle focus-visible:bg-line-focus",
         edge === "end" ? "right-[-2px]" : "left-[-2px]",
       )}
       onPointerDown={onPointerDown}

@@ -47,6 +47,10 @@ const menuMinWidth = {
   fallback: "15rem",
   description: "Minimum popup width within the available space.",
 };
+const menuCompactRowHeight = {
+  fallback: "var(--size-3)",
+  description: "Height of a compact option row.",
+};
 const menuRowHeight = {
   fallback: "var(--size-4)",
   description: "Height of a standard option row.",
@@ -55,6 +59,13 @@ const tabsFrameRail = {
   fallback: "var(--gray-4)",
   description: "Background of the framed tab strip.",
 };
+
+export const imagePanelCssInputs = {
+  "--image-panel-src": {
+    fallback: "none",
+    description: "The image drawn in the panel, as a CSS url().",
+  },
+} as const satisfies CssInputs;
 
 export const checkboxCardsCssInputs = {
   "--checkbox-cards-columns": {
@@ -102,6 +113,40 @@ export const designPropertyInspectorCssInputs = {
 
 export const dockWorkspaceCssInputs = {
   "--tabs-frame-rail": tabsFrameRail,
+} as const satisfies CssInputs;
+
+export const fileCardCssInputs = {
+  "--file-card-min-width": {
+    fallback: "18rem",
+    description:
+      "Narrowest a card in the grid gets before it wraps to a new row.",
+  },
+} as const satisfies CssInputs;
+
+export const gridBackdropCssInputs = {
+  "--grid-backdrop-size": {
+    fallback: "var(--space-5)",
+    description: "Width and height of one cell.",
+  },
+  "--grid-backdrop-extent": {
+    fallback: "100%",
+    description:
+      "How far down the container the pattern reaches before it fades out; the calm center sits within it.",
+  },
+  "--grid-backdrop-mask": {
+    fallback:
+      "radial-gradient(ellipse 60% calc(var(--grid-backdrop-extent, 100%) * 0.55) at 50% calc(var(--grid-backdrop-extent, 100%) * 0.4), transparent, var(--fg-default)), linear-gradient(to bottom, var(--fg-default) calc(var(--grid-backdrop-extent, 100%) * 0.5), transparent var(--grid-backdrop-extent, 100%))",
+    description:
+      "Alpha mask that sets where the pattern shows: opaque where it is strongest. The default calms the center and fades the pattern out over the extent.",
+  },
+} as const satisfies CssInputs;
+
+export const loadingScreenCssInputs = {
+  "--loading-screen-delay": {
+    fallback: "200ms",
+    description:
+      "How long the screen stays invisible before it fades in, so a wait that ends sooner shows nothing.",
+  },
 } as const satisfies CssInputs;
 
 export const insetCssInputs = {
@@ -157,6 +202,10 @@ export const layerTreeCssInputs = {
     fallback: "var(--line-focus)",
     description: "Color of the row insertion marker.",
   },
+  "--layer-tree-surface": {
+    fallback: "var(--surface-raised)",
+    description: "Background of the tree; set it to the host panel surface.",
+  },
   "--layer-tree-row-height": layerTreeRowHeight,
 } as const satisfies CssInputs;
 
@@ -178,7 +227,44 @@ export const gridSizePickerCssInputs = {
   },
 } as const satisfies CssInputs;
 
+export const navigationMenuCssInputs = {
+  "--navigation-menu-active-color": {
+    fallback: "var(--accent-text)",
+    description: "Label and icon color of the current link.",
+  },
+} as const satisfies CssInputs;
+
+export const popoverCssInputs = {
+  "--popover-width": {
+    fallback: "18rem",
+    description: "The popover panel's width.",
+  },
+} as const satisfies CssInputs;
+
+export const avatarCssInputs = {
+  "--avatar-group-ring": {
+    fallback: "var(--surface-app)",
+    description: "Ring color separating overlapping avatars in a group.",
+  },
+} as const satisfies CssInputs;
+
+export const toolHintCssInputs = {
+  "--tool-hint-lead-fill": {
+    fallback: "var(--accent-solid)",
+    description: "Fill of the lead initial, such as the person's color.",
+  },
+} as const satisfies CssInputs;
+
 export const menuCssInputs = {
+  "--menu-compact-max-height": {
+    fallback: "24rem",
+    description: "Maximum height of a compact popup before it scrolls.",
+  },
+  "--menu-compact-min-width": {
+    fallback: "11.25rem",
+    description: "Minimum width of a compact popup.",
+  },
+  "--menu-compact-row-height": menuCompactRowHeight,
   "--menu-min-width": menuMinWidth,
   "--menu-row-height": menuRowHeight,
 } as const satisfies CssInputs;
@@ -186,6 +272,46 @@ export const menuCssInputs = {
 export const paintEditorCssInputs = {
   "--inspector-action-width": inspectorActionWidth,
   "--inspector-gap": inspectorGap,
+  "--paint-editor-gradient": {
+    fallback: "none",
+    description:
+      "The ramp the gradient bar draws, with stop offsets inset by --paint-editor-gradient-inset.",
+  },
+  "--paint-editor-stop-color": {
+    fallback: "transparent",
+    description: "The color a stop's pin shows.",
+  },
+} as const satisfies CssInputs;
+
+export const colorAreaCssInputs = {
+  "--color-area-hue": {
+    fallback: "transparent",
+    description: "The pure color of the field's hue.",
+  },
+  "--color-area-color": {
+    fallback: "transparent",
+    description: "The chosen color, drawn inside the thumb.",
+  },
+  "--color-area-x": {
+    fallback: "0",
+    description: "The thumb's distance from the left edge, 0 to 100.",
+  },
+  "--color-area-y": {
+    fallback: "0",
+    description: "The thumb's distance from the bottom edge, 0 to 100.",
+  },
+} as const satisfies CssInputs;
+
+export const colorSliderCssInputs = {
+  "--color-slider-gradient": {
+    fallback: "none",
+    description:
+      "The gradient the track draws, from the channel's start to its end.",
+  },
+  "--color-slider-thumb": {
+    fallback: "transparent",
+    description: "The color drawn inside the thumb.",
+  },
 } as const satisfies CssInputs;
 
 export const progressCssInputs = {
@@ -206,11 +332,14 @@ export const radioCardsCssInputs = {
   },
 } as const satisfies CssInputs;
 
-export const selectCssInputs = {
-  "--menu-compact-row-height": {
-    fallback: "var(--size-3)",
-    description: "Height of a compact option row.",
+export const segmentedControlCssInputs = {
+  "--segmented-control-selected-fill": {
+    fallback: "var(--base-panel)",
+    description: "Fill of the selected segment in the surface variant.",
   },
+} as const satisfies CssInputs;
+
+export const selectCssInputs = {
   "--menu-min-width": {
     fallback: "0px",
     description:
@@ -257,5 +386,36 @@ export const toastCssInputs = {
   "--toast-offset": {
     fallback: "var(--space-4)",
     description: "Space between the stack and the viewport edge.",
+  },
+} as const satisfies CssInputs;
+
+export const pageHeaderCssInputs = {
+  "--page-header-compact-height": {
+    fallback: "var(--size-5)",
+    description: "Minimum height of a compact header.",
+  },
+  "--page-header-compact-inset": {
+    fallback: "var(--space-4)",
+    description: "Inline start spacing of a compact header.",
+  },
+} as const satisfies CssInputs;
+
+export const threadRowCssInputs = {
+  "--thread-row-padding": {
+    fallback: "10px 10px 12px",
+    description: "Padding of one row, in CSS shorthand order.",
+  },
+  "--thread-row-gap": {
+    fallback: "6px",
+    description:
+      "Space between a row's lines and between the items of its meta line.",
+  },
+} as const satisfies CssInputs;
+
+export const inputCssInputs = {
+  "--input-background": {
+    fallback: "var(--fill-field)",
+    description:
+      "Fill of a surface field, for one that sits on a surface the default fill would not stand out from.",
   },
 } as const satisfies CssInputs;

@@ -41,7 +41,6 @@ import React, {
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router";
 
-import { Skeleton } from "../../ui/skeleton.js";
 import { DESKTOP_DOWNLOAD_URL } from "../desktop-download.js";
 import { resolveFeedbackUrl } from "../feedback/FeedbackButton.js";
 import { ErrorReportActions, FeedbackButton } from "../feedback/index.js";
@@ -88,6 +87,10 @@ import { useOnboardingPreviewMode } from "@agent-native/core/client/onboarding";
 import { recoverFromStaleChunkError } from "@agent-native/core/client/route-chunk-recovery";
 import { cn } from "@agent-native/toolkit/utils";
 
+import {
+  Skeleton,
+  useAgentKitControlsAttributes,
+} from "../agentkit/react/controls.js";
 import { useFirstRunOnboardingGateOwnsSurface } from "../onboarding/first-run-startup-gate.js";
 import {
   BuilderConnectPopover,
@@ -1098,6 +1101,7 @@ function AgentPanelInner({
     setActiveCliTab(id);
   }, []);
 
+  const controlsAttributes = useAgentKitControlsAttributes();
   const panelRootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -2341,6 +2345,7 @@ function AgentPanelInner({
       />
       <div
         ref={panelRootRef}
+        {...controlsAttributes}
         data-agent-panel-tab-layout={onCollapse ? sidebarTabLayout : undefined}
         className={cn(
           "agent-panel-root agent-kit-density flex flex-1 flex-col min-h-0 min-w-0 h-full antialiased",

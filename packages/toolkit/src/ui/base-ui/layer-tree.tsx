@@ -26,6 +26,7 @@ import {
   type LayerPlacement,
 } from "./layer-tree-model.js";
 import { activeElementInRoot, surfaceTarget } from "./surface-target.js";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "./tooltip.js";
 
 export type {
   LayerRecord,
@@ -41,6 +42,40 @@ export type LayerAction =
   | "lock"
   | "unlock";
 export type LayerMoveDirection = "up" | "down" | "in" | "out";
+export type LayerChange = Partial<
+  Pick<LayerRecord, "name" | "locked" | "hidden">
+>;
+export interface LayerSelectEvent {
+  id: string;
+  range: boolean;
+  additive: boolean;
+  source: "pointer" | "keyboard";
+}
+/** A drop the host resolves. `duplicate` is set while Alt is held. */
+export interface LayerMoveIntent extends LayerMove {
+  duplicate: boolean;
+}
+export interface LayerDropTarget {
+  id: string;
+  placement: LayerPlacement;
+}
+export interface LayerDropContext<T extends LayerRecord> {
+  item: T;
+  /** Pointer position within the row, from 0 at the top edge to 1 at the bottom. */
+  offset: number;
+  expanded: boolean;
+  hasChildren: boolean;
+}
+export interface LayerTreeHandle {
+  /** Focus a row, scrolling it into the window first when it is not mounted. */
+  focusItem: (id: string) => void;
+  /** Scroll a row into view without moving focus. */
+  revealItem: (id: string) => void;
+}
+export type LayerRowProps = Omit<
+  React.ComponentPropsWithoutRef<"div">,
+  "children"
+> & { [attribute: `data-${string}`]: string | number | boolean | undefined };
 export interface LayerRowCommands {
   rename: () => void;
   canRename: boolean;
@@ -58,7 +93,53 @@ export interface LayerTreeProps<T extends LayerRecord> extends Omit<
   /** On mount focus the selected visible row, or the first row when none is selected. */
   autoFocus?: boolean;
   items: readonly T[];
-  onItemsChange: (items: T[]) => void;
+  /** Receives the next list when the tree resolves edits itself. Omit it when the host handles
+   * each edit through `onItemChange` and `onMove`. */
+  onItemsChange?: (items: T[]) => void;
+  /** Receives rename, visibility and lock edits instead of `onItemsChange`. */
+  onItemChange?: (item: T, change: LayerChange) => void;
+  /** Receives every selection gesture with its modifiers instead of the tree computing the next
+   * selection. The host updates `selection`. Enter on a selected row and Control or Command + A are
+   * left to the host. */
+  onItemSelect?: (event: LayerSelectEvent) => void;
+  /** Receives drops instead of `onItemsChange`. Alt+arrow moves apply only when the tree resolves
+   * moves itself. */
+  onMove?: (move: LayerMoveIntent) => void;
+  /** Whether a drop may happen. It is checked while dragging, and also after the tree's own
+   * checks when it resolves moves itself. */
+  canMove?: (move: LayerMoveIntent) => boolean;
+  /** Reports the row and edge a drag would drop on, or null when there is no target. */
+  onDropTargetChange?: (target: LayerDropTarget | null) => void;
+  /** Chooses where a drop lands from the pointer position. Defaults to edges and the group center. */
+  getDropPlacement?: (context: LayerDropContext<T>) => LayerPlacement;
+  /** Runs when a row drag starts, with the ids it moves. Use it to set a drag image. */
+  onItemDragStart?: (
+    event: React.DragEvent<HTMLDivElement>,
+    ids: readonly string[],
+  ) => void;
+  onItemHover?: (item: T) => void;
+  onItemLeave?: (item: T) => void;
+  onItemContextMenu?: (
+    item: T,
+    event: React.MouseEvent<HTMLDivElement>,
+  ) => void;
+  /** Decorates a row. Its class names merge with the tree's, and data attributes pass through. */
+  getRowProps?: (item: T) => LayerRowProps | undefined;
+  /** The layer being renamed. Pass it with `onRenamingChange` to start a rename from outside. */
+  renaming?: string | null;
+  onRenamingChange?: (id: string | null) => void;
+  /** Tab in the rename field moves the rename to the id it returns. Return null to keep the default. */
+  renameSibling?: (item: T, step: 1 | -1) => string | null;
+  /** Show a disclosure on a container that has no children. Defaults to true. */
+  showEmptyDisclosure?: boolean;
+  /** A locked layer locks everything under it. Set false for locks that only affect their own row. */
+  cascadeLocks?: boolean;
+  /** Label the visibility and lock toggles in tooltips. Needs a TooltipProvider above the tree. */
+  actionTooltips?: boolean;
+  /** Keep the toggles visible on selected rows. */
+  persistSelectedActions?: boolean;
+  /** Exposes imperative focus and scrolling. */
+  handle?: React.Ref<LayerTreeHandle>;
   selection?: readonly string[];
   defaultSelection?: readonly string[];
   onSelectionChange?: (ids: readonly string[]) => void;
@@ -92,6 +173,25 @@ export function LayerTree<T extends LayerRecord>({
   viewportHeight,
   autoFocus,
   onItemsChange,
+  onItemChange,
+  onItemSelect,
+  onMove,
+  canMove,
+  onDropTargetChange,
+  getDropPlacement,
+  onItemDragStart,
+  onItemHover,
+  onItemLeave,
+  onItemContextMenu,
+  getRowProps,
+  renaming,
+  onRenamingChange,
+  renameSibling,
+  showEmptyDisclosure = true,
+  cascadeLocks = true,
+  actionTooltips,
+  persistSelectedActions,
+  handle,
   selection,
   defaultSelection = [],
   onSelectionChange,
@@ -153,7 +253,11 @@ export function LayerTree<T extends LayerRecord>({
     null,
   );
   const elements = React.useRef(new Map<string, HTMLDivElement>());
-  const [editing, setEditing] = React.useState<string | null>(null);
+  const [editing, setEditing] = useControlledValue<string | null>(
+    renaming,
+    null,
+    onRenamingChange,
+  );
   const dragSource = React.useRef<string | null>(null);
   const [dragging, setDragging] = React.useState<readonly string[]>([]);
   const [candidate, setDrop] = React.useState<{
@@ -173,10 +277,23 @@ export function LayerTree<T extends LayerRecord>({
     () => createLayerMovePlanner(index, dragging),
     [index, dragging],
   );
+  const resolvesMoves = onMove === undefined;
   const drop = React.useMemo(() => {
-    if (!candidate || candidate.index === index) return candidate;
+    if (!candidate || candidate.index === index || !resolvesMoves)
+      return candidate;
     return planDrop(candidate.id, candidate.placement) ? candidate : null;
-  }, [candidate, index, planDrop]);
+  }, [candidate, index, planDrop, resolvesMoves]);
+  const dropId = drop?.id;
+  const dropPlacement = drop?.placement;
+  const reportDropTarget = React.useRef(onDropTargetChange);
+  reportDropTarget.current = onDropTargetChange;
+  React.useEffect(() => {
+    reportDropTarget.current?.(
+      dropId === undefined || dropPlacement === undefined
+        ? null
+        : { id: dropId, placement: dropPlacement },
+    );
+  }, [dropId, dropPlacement]);
   const search = React.useRef({ prefix: "", at: 0 });
   const rowMeasure = React.useRef<HTMLDivElement>(null);
   const [rowHeight, setRowHeight] = React.useState(32);
@@ -197,6 +314,16 @@ export function LayerTree<T extends LayerRecord>({
     () => new Map(rows.map((row, i) => [row.item.id, i])),
     [rows],
   );
+  type Row = (typeof rows)[number];
+  const lockedOf = (row: Row) =>
+    cascadeLocks ? row.locked : row.item.locked === true;
+  const canRename = (row: Row) =>
+    row.item.renamable ?? (!row.item.fixed && !lockedOf(row));
+  const expandable = (item: T) =>
+    item.container === true &&
+    (showEmptyDisclosure ||
+      index.children.has(item.id) ||
+      item.childrenPending === true);
   React.useLayoutEffect(() => {
     const previous = focusedPosition.current;
     if (!previous) return;
@@ -239,6 +366,8 @@ export function LayerTree<T extends LayerRecord>({
   React.useLayoutEffect(() => {
     if (dragSource.current !== null && !rowIndices.has(dragSource.current))
       endDrag();
+    if (toggleDrag.current && !rowIndices.has(toggleDrag.current.id))
+      endToggleDrag();
     const detached = detachedFocus.current;
     detachedFocus.current = null;
     const root = tree.current;
@@ -248,7 +377,7 @@ export function LayerTree<T extends LayerRecord>({
       const position = rowIndices.get(editing);
       const row =
         position === undefined ? undefined : requireItem(rows, position);
-      if (!row || row.locked || row.item.fixed) {
+      if (!row || !canRename(row)) {
         setEditing(null);
         if (
           position !== undefined &&
@@ -290,14 +419,7 @@ export function LayerTree<T extends LayerRecord>({
     if (id) elements.current.get(id)?.focus();
     pendingFocus.current = null;
   });
-  function focus(id: string) {
-    setActive(id);
-    const mounted = elements.current.get(id);
-    if (mounted) {
-      mounted.focus();
-      return;
-    }
-    pendingFocus.current = id;
+  function scrollToRow(id: string) {
     const root = tree.current;
     const position = rowIndices.get(id);
     if (windowed && root && position !== undefined) {
@@ -311,18 +433,136 @@ export function LayerTree<T extends LayerRecord>({
       }
     }
   }
-  function toggle(id: string) {
-    setOpened(open.has(id) ? opened.filter((v) => v !== id) : [...opened, id]);
+  function focus(id: string) {
+    setActive(id);
+    const mounted = elements.current.get(id);
+    if (mounted) {
+      mounted.focus();
+      return;
+    }
+    pendingFocus.current = id;
+    scrollToRow(id);
   }
-  function patch(
+  function reveal(id: string) {
+    const mounted = elements.current.get(id);
+    if (mounted)
+      mounted.scrollIntoView({ block: "nearest", inline: "nearest" });
+    else scrollToRow(id);
+  }
+  const api = React.useRef({ focus, reveal });
+  api.current = { focus, reveal };
+  React.useImperativeHandle(
+    handle,
+    () => ({
+      focusItem: (id) => api.current.focus(id),
+      revealItem: (id) => api.current.reveal(id),
+    }),
+    [],
+  );
+  React.useEffect(() => {
+    if (editing !== null && windowed) api.current.reveal(editing);
+  }, [editing, windowed]);
+  function toggle(id: string, subtree = false) {
+    const ids = new Set([id]);
+    if (subtree) {
+      const pending = [id];
+      for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+        for (const child of index.children.get(next) ?? []) {
+          if (!index.children.has(child.id)) continue;
+          ids.add(child.id);
+          pending.push(child.id);
+        }
+      }
+    }
+    setOpened(
+      open.has(id)
+        ? opened.filter((v) => !ids.has(v))
+        : [...opened, ...Array.from(ids).filter((v) => !open.has(v))],
+    );
+  }
+  function patch(id: string, change: LayerChange) {
+    if (onItemChange) {
+      const item = index.byId.get(id);
+      if (item) onItemChange(item, change);
+      return;
+    }
+    onItemsChange?.(items.map((n) => (n.id === id ? { ...n, ...change } : n)));
+  }
+  const toggleDrag = React.useRef<{
+    id: string;
+    kind: "hidden" | "locked";
+    value: boolean;
+    applied: Set<string>;
+    clear: () => void;
+  } | null>(null);
+  const [toggling, setToggling] = React.useState(false);
+  function endToggleDrag() {
+    const drag = toggleDrag.current;
+    if (!drag) return;
+    toggleDrag.current = null;
+    setToggling(false);
+    const view = tree.current?.ownerDocument.defaultView ?? window;
+    for (const type of [
+      "mouseup",
+      "pointerup",
+      "pointercancel",
+      "lostpointercapture",
+      "blur",
+    ])
+      view.removeEventListener(type, drag.clear, true);
+  }
+  React.useEffect(() => endToggleDrag, []);
+  function beginToggleDrag(
+    kind: "hidden" | "locked",
+    value: boolean,
     id: string,
-    change: Partial<Pick<LayerRecord, "name" | "locked" | "hidden">>,
   ) {
-    onItemsChange(items.map((n) => (n.id === id ? { ...n, ...change } : n)));
+    endToggleDrag();
+    const drag = {
+      id,
+      kind,
+      value,
+      applied: new Set([id]),
+      clear: endToggleDrag,
+    };
+    toggleDrag.current = drag;
+    setToggling(true);
+    const view = tree.current?.ownerDocument.defaultView ?? window;
+    for (const type of [
+      "mouseup",
+      "pointerup",
+      "pointercancel",
+      "lostpointercapture",
+      "blur",
+    ])
+      view.addEventListener(type, drag.clear, true);
   }
-  function pick(id: string, range: boolean, add: boolean) {
+  function applyToggleDrag(item: T, row: HTMLElement, clientX: number) {
+    const drag = toggleDrag.current;
+    if (!drag || drag.applied.has(item.id)) return;
+    const button = row.querySelector<HTMLButtonElement>(
+      `[data-layer-toggle="${drag.kind}"]`,
+    );
+    if (!button || button.disabled) return;
+    const bounds = button.getBoundingClientRect();
+    if (bounds.width <= 0 || clientX < bounds.left || clientX > bounds.right)
+      return;
+    drag.applied.add(item.id);
+    if ((item[drag.kind] === true) !== drag.value)
+      patch(item.id, { [drag.kind]: drag.value });
+  }
+  function pick(
+    id: string,
+    range: boolean,
+    add: boolean,
+    source: LayerSelectEvent["source"] = "pointer",
+  ) {
     const to = rowIndices.get(id);
-    if (to === undefined) return;
+    if (to === undefined || index.byId.get(id)?.selectable === false) return;
+    if (onItemSelect) {
+      onItemSelect({ id, range, additive: add, source });
+      return;
+    }
     if (range) {
       let from =
         anchor.current === null ? undefined : rowIndices.get(anchor.current);
@@ -332,8 +572,10 @@ export function LayerTree<T extends LayerRecord>({
       }
       const ids: string[] = [];
       const last = Math.max(from, to);
-      for (let i = Math.min(from, to); i <= last; i++)
-        ids.push(requireItem(rows, i).item.id);
+      for (let i = Math.min(from, to); i <= last; i++) {
+        const { item } = requireItem(rows, i);
+        if (item.selectable !== false) ids.push(item.id);
+      }
       setSelected(add ? [...new Set([...selected, ...ids])] : ids);
     } else {
       anchor.current = id;
@@ -368,11 +610,12 @@ export function LayerTree<T extends LayerRecord>({
     };
   }
   function commitMove(move: LayerMove) {
+    if (canMove?.({ ...move, duplicate: false }) === false) return;
     const next = resolveLayerMove(index, move);
     if (!next) return;
     if (move.placement === "inside" && !open.has(move.targetId))
       setOpened([...opened, move.targetId]);
-    onItemsChange(next);
+    onItemsChange?.(next);
   }
   function ownsRowClick(event: React.MouseEvent<HTMLDivElement>) {
     return (
@@ -393,7 +636,7 @@ export function LayerTree<T extends LayerRecord>({
       return;
     const row = indexedItem(rows, i);
     if (!row) return;
-    const { item, locked } = row;
+    const { item } = row;
     const id = item.id;
     let key = event.key;
     if (
@@ -411,11 +654,12 @@ export function LayerTree<T extends LayerRecord>({
       const direction = arrowMoves.get(key);
       if (!direction || command || event.shiftKey) return;
       event.preventDefault();
-      const move = relativeMove(item, direction);
+      const move = resolvesMoves ? relativeMove(item, direction) : null;
       if (move) commitMove(move);
       return;
     }
     if (
+      !onItemSelect &&
       (key === "a" || key === "A") &&
       event.ctrlKey !== event.metaKey &&
       !event.shiftKey &&
@@ -424,12 +668,15 @@ export function LayerTree<T extends LayerRecord>({
       event.preventDefault();
       search.current.prefix = "";
       anchor.current = id;
+      const selectable = rows
+        .filter((candidate) => candidate.item.selectable !== false)
+        .map((candidate) => candidate.item.id);
       if (
         !event.repeat &&
-        (selectedSet.size !== rows.length ||
+        (selectedSet.size !== selectable.length ||
           selected.some((layer) => !rowIndices.has(layer)))
       )
-        setSelected(Array.from(rowIndices.keys()));
+        setSelected(selectable);
       return;
     }
     let next: T | undefined;
@@ -459,19 +706,20 @@ export function LayerTree<T extends LayerRecord>({
         next = rows.at(-1)?.item;
         break;
       case "ArrowRight":
-        if (item.container && !open.has(id)) toggle(id);
+        if (expandable(item) && !open.has(id)) toggle(id);
         else next = index.children.get(id)?.[0];
         break;
       case "ArrowLeft":
-        if (item.container && open.has(id)) toggle(id);
+        if (expandable(item) && open.has(id)) toggle(id);
         else if (item.parentId !== null) next = index.byId.get(item.parentId);
         break;
       case "Enter":
       case " ":
-        pick(id, event.shiftKey, command);
+        if (onItemSelect && key === "Enter" && selectedSet.has(id)) return;
+        pick(id, event.shiftKey, command, "keyboard");
         break;
       case "F2":
-        if (!locked && !item.fixed) setEditing(id);
+        if (canRename(row)) setEditing(id);
         break;
       default: {
         const character = key.normalize();
@@ -498,18 +746,37 @@ export function LayerTree<T extends LayerRecord>({
     search.current.prefix = "";
     event.preventDefault();
     if (next) {
-      if (event.shiftKey) pick(next.id, true, command);
+      if (event.shiftKey) pick(next.id, true, command, "keyboard");
       focus(next.id);
     }
   }
   function placement(event: React.DragEvent, item: T): LayerPlacement {
     const rect = event.currentTarget.getBoundingClientRect();
     const ratio = (event.clientY - rect.top) / rect.height;
+    if (getDropPlacement)
+      return getDropPlacement({
+        item,
+        offset: ratio,
+        expanded: open.has(item.id),
+        hasChildren: index.children.has(item.id),
+      });
     return item.container && ratio >= 0.25 && ratio <= 0.75
       ? "inside"
       : ratio < 0.5
         ? "before"
         : "after";
+  }
+  function dropAllowed(
+    id: string,
+    placement: LayerPlacement,
+    duplicate: boolean,
+  ) {
+    if (index.byId.get(id)?.selectable === false) return false;
+    if (resolvesMoves ? !planDrop(id, placement) : dragging.includes(id))
+      return false;
+    return (
+      canMove?.({ ids: dragging, targetId: id, placement, duplicate }) !== false
+    );
   }
   function endDrag() {
     dragSource.current = null;
@@ -581,20 +848,81 @@ export function LayerTree<T extends LayerRecord>({
         <div aria-hidden style={{ height: rows.length * rowHeight }} />
       )}
       {Array.from(windowed ? inView : rows.keys(), (i) => {
-        const {
-          item,
-          depth,
-          position,
-          count,
-          locked,
-          parentLocked,
-          selectedAncestor,
-        } = requireItem(rows, i);
+        const row = requireItem(rows, i);
+        const { item, depth, position, count, selectedAncestor } = row;
+        const parentLocked = cascadeLocks && row.parentLocked;
+        const locked = lockedOf(row);
         const id = item.id;
         const edit = editing === id;
         const tab = focusId === id ? 0 : -1;
+        const selectable = item.selectable !== false;
+        const expands = expandable(item);
+        const extra = getRowProps?.(item);
+        const toggles = (kind: "hidden" | "locked") => {
+          const on = kind === "hidden" ? item.hidden === true : locked;
+          const label = getActionLabel(
+            kind === "hidden" ? (on ? "show" : "hide") : on ? "unlock" : "lock",
+            item,
+          );
+          const change = (value: boolean) =>
+            patch(
+              id,
+              kind === "hidden" ? { hidden: value } : { locked: value },
+            );
+          const button = (
+            <IconButton
+              type="button"
+              size="md"
+              variant="ghost"
+              color="gray"
+              tabIndex={tab}
+              aria-label={label}
+              disabled={kind === "locked" && parentLocked}
+              draggable={false}
+              data-layer-toggle={kind}
+              data-persistent={
+                on ||
+                (persistSelectedActions && selectedSet.has(id)) ||
+                undefined
+              }
+              onMouseDown={(event) => {
+                if (event.button !== 0 || event.currentTarget.disabled) return;
+                event.preventDefault();
+                event.stopPropagation();
+                change(!on);
+                beginToggleDrag(kind, !on, id);
+              }}
+              onClick={(event) => {
+                if (event.detail !== 0) return;
+                event.stopPropagation();
+                change(!on);
+              }}
+            >
+              {kind === "hidden" ? (
+                on ? (
+                  <IconEyeOff aria-hidden />
+                ) : (
+                  <IconEye aria-hidden />
+                )
+              ) : on ? (
+                <IconLock aria-hidden />
+              ) : (
+                <IconLockOpen aria-hidden />
+              )}
+            </IconButton>
+          );
+          return actionTooltips ? (
+            <Tooltip>
+              <TooltipTrigger render={button} />
+              <TooltipPopup>{label}</TooltipPopup>
+            </Tooltip>
+          ) : (
+            button
+          );
+        };
         return (
           <div
+            {...extra}
             key={id}
             ref={(el) => {
               if (el) elements.current.set(id, el);
@@ -615,16 +943,17 @@ export function LayerTree<T extends LayerRecord>({
             aria-level={depth + 1}
             aria-posinset={position}
             aria-setsize={count}
-            aria-selected={selectedSet.has(id)}
-            aria-expanded={item.container ? open.has(id) : undefined}
+            aria-selected={selectable ? selectedSet.has(id) : undefined}
+            aria-expanded={expands ? open.has(id) : undefined}
             data-in-selection={
               (hasSelectedAncestor?.(item) ?? selectedAncestor) || undefined
             }
             data-hidden={item.hidden || undefined}
             data-drop={drop?.id === id ? drop.placement : undefined}
-            className="layer-tree-row"
+            className={cn("layer-tree-row", extra?.className)}
             style={
               {
+                ...extra?.style,
                 "--layer-depth": depth,
                 top: windowed ? i * rowHeight : undefined,
               } as React.CSSProperties
@@ -638,20 +967,41 @@ export function LayerTree<T extends LayerRecord>({
             onClick={(e) => {
               if (!ownsRowClick(e)) return;
               focus(id);
-              pick(id, e.shiftKey, e.ctrlKey || e.metaKey);
+              pick(id, e.shiftKey, e.ctrlKey || e.metaKey, "pointer");
             }}
             onDoubleClick={(e) => {
-              if (!locked && !item.fixed && ownsRowClick(e)) setEditing(id);
+              if (canRename(row) && ownsRowClick(e)) setEditing(id);
             }}
-            draggable={!item.fixed && !locked && !edit}
+            onContextMenu={(e) => onItemContextMenu?.(item, e)}
+            onMouseEnter={(e) => {
+              onItemHover?.(item);
+              applyToggleDrag(item, e.currentTarget, e.clientX);
+            }}
+            onMouseMove={(e) =>
+              applyToggleDrag(item, e.currentTarget, e.clientX)
+            }
+            onMouseLeave={() => onItemLeave?.(item)}
+            draggable={
+              (onMove !== undefined || onItemsChange !== undefined) &&
+              selectable &&
+              !item.fixed &&
+              !locked &&
+              !edit &&
+              !toggling
+            }
             onDragStart={(e) => {
+              if (toggleDrag.current) {
+                e.preventDefault();
+                return;
+              }
               if (e.target !== e.currentTarget || e.defaultPrevented) return;
               const ids = moveIds(id);
               e.dataTransfer.effectAllowed = "move";
               e.dataTransfer.setData("text/plain", item.name);
+              onItemDragStart?.(e, ids);
               dragSource.current = id;
               setDragging(ids);
-              if (!selectedSet.has(id)) pick(id, false, false);
+              if (!selectedSet.has(id) && !onItemSelect) pick(id, false, false);
             }}
             onDragEnd={(e) => {
               if (e.target === e.currentTarget) endDrag();
@@ -659,11 +1009,15 @@ export function LayerTree<T extends LayerRecord>({
             onDragOver={(e) => {
               if (!dragging.length) return;
               const p = placement(e, item);
-              if (drop?.id === id && drop.placement === p) {
+              if (
+                drop?.id === id &&
+                drop.placement === p &&
+                (resolvesMoves || !canMove)
+              ) {
                 e.preventDefault();
                 return;
               }
-              if (!planDrop(id, p)) {
+              if (!dropAllowed(id, p, e.altKey)) {
                 setDrop(null);
                 return;
               }
@@ -674,16 +1028,20 @@ export function LayerTree<T extends LayerRecord>({
             onDrop={(e) => {
               if (!dragging.length) return;
               e.preventDefault();
-              commitMove({
+              const move = {
                 ids: dragging,
                 targetId: id,
                 placement: placement(e, item),
-              });
+              };
+              if (onMove) {
+                if (dropAllowed(id, move.placement, e.altKey))
+                  onMove({ ...move, duplicate: e.altKey });
+              } else commitMove(move);
               endDrag();
             }}
           >
             <span className="layer-tree-disclosure">
-              {item.container && (
+              {expands && (
                 <button
                   type="button"
                   tabIndex={-1}
@@ -691,9 +1049,9 @@ export function LayerTree<T extends LayerRecord>({
                     open.has(id) ? "collapse" : "expand",
                     item,
                   )}
-                  onClick={() => {
+                  onClick={(event) => {
                     focus(id);
-                    toggle(id);
+                    toggle(id, event.altKey);
                   }}
                 >
                   <IconChevronRight aria-hidden />
@@ -709,8 +1067,10 @@ export function LayerTree<T extends LayerRecord>({
               <NameEditor
                 item={item}
                 label={getActionLabel("rename", item)}
-                finish={(value, restore) => {
-                  setEditing(null);
+                preventScroll={windowed}
+                step={(direction) => renameSibling?.(item, direction) ?? null}
+                finish={(value, restore, nextId) => {
+                  setEditing(nextId);
                   if (value && value !== item.name) patch(id, { name: value });
                   if (restore) focus(id);
                 }}
@@ -724,11 +1084,12 @@ export function LayerTree<T extends LayerRecord>({
               <span className="layer-tree-actions" data-layer-actions="">
                 {renderActions?.(item, {
                   tabIndex: tab,
-                  canRename: !item.fixed && !locked,
+                  canRename: canRename(row),
                   rename: () => {
-                    if (!item.fixed && !locked) setEditing(id);
+                    if (canRename(row)) setEditing(id);
                   },
                   canMove: (direction) => {
+                    if (!resolvesMoves) return false;
                     const move = relativeMove(item, direction);
                     if (!move) return false;
                     return move.ids === selected
@@ -737,53 +1098,13 @@ export function LayerTree<T extends LayerRecord>({
                       : planLayerMove(index, move) !== null;
                   },
                   move: (direction) => {
+                    if (!resolvesMoves) return;
                     const move = relativeMove(item, direction);
                     if (move) commitMove(move);
                   },
                 })}
-                {!item.fixed && (
-                  <IconButton
-                    type="button"
-                    size="sm"
-                    variant="ghost"
-                    color="gray"
-                    tabIndex={tab}
-                    aria-label={getActionLabel(
-                      item.hidden ? "show" : "hide",
-                      item,
-                    )}
-                    data-persistent={item.hidden || undefined}
-                    onClick={() => patch(id, { hidden: !item.hidden })}
-                  >
-                    {item.hidden ? (
-                      <IconEyeOff aria-hidden />
-                    ) : (
-                      <IconEye aria-hidden />
-                    )}
-                  </IconButton>
-                )}
-                {!item.fixed && (
-                  <IconButton
-                    type="button"
-                    size="sm"
-                    variant="ghost"
-                    color="gray"
-                    tabIndex={tab}
-                    aria-label={getActionLabel(
-                      locked ? "unlock" : "lock",
-                      item,
-                    )}
-                    disabled={parentLocked}
-                    data-persistent={locked || undefined}
-                    onClick={() => patch(id, { locked: !item.locked })}
-                  >
-                    {locked ? (
-                      <IconLock aria-hidden />
-                    ) : (
-                      <IconLockOpen aria-hidden />
-                    )}
-                  </IconButton>
-                )}
+                {!item.fixed && item.hideable !== false && toggles("hidden")}
+                {!item.fixed && item.lockable !== false && toggles("locked")}
               </span>
             )}
           </div>
@@ -796,26 +1117,34 @@ export function LayerTree<T extends LayerRecord>({
 function NameEditor({
   item,
   label,
+  preventScroll,
+  step,
   finish,
 }: {
   item: LayerRecord;
   label: string;
-  finish: (name: string | null, restore: boolean) => void;
+  preventScroll: boolean;
+  step: (direction: 1 | -1) => string | null;
+  finish: (name: string | null, restore: boolean, next: string | null) => void;
 }) {
   const [draft, setDraft] = React.useState<string | null>(null);
   const finished = React.useRef(false);
-  function done(save: boolean, restore: boolean) {
+  const field = React.useRef<HTMLInputElement>(null);
+  React.useLayoutEffect(() => {
+    field.current?.focus({ preventScroll });
+  }, []);
+  function done(save: boolean, restore: boolean, next: string | null = null) {
     if (!finished.current) {
       finished.current = true;
-      finish(save && draft !== null ? draft.trim() : null, restore);
+      finish(save && draft !== null ? draft.trim() : null, restore, next);
     }
   }
   return (
     <Input
+      ref={field}
       aria-label={label}
       dir="auto"
       size="sm"
-      autoFocus
       value={draft ?? item.name}
       onFocus={(e) => e.target.select()}
       onChange={(e) =>
@@ -828,6 +1157,12 @@ function NameEditor({
           e.preventDefault();
           e.stopPropagation();
           done(e.key === "Enter", true);
+        } else if (e.key === "Tab") {
+          const next = step(e.shiftKey ? -1 : 1);
+          if (next === null) return;
+          e.preventDefault();
+          e.stopPropagation();
+          done(true, false, next);
         }
       }}
     />

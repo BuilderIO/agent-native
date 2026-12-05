@@ -1,5 +1,4 @@
 import { buildCodeLayerProjection } from "@shared/code-layer";
-import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
@@ -25,8 +24,14 @@ import type {
   SharedRect,
   StylePatch,
 } from "@/pages/design-editor/layout-operations";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 const HTML = `<!doctype html>
 <html>

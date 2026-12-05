@@ -50,6 +50,7 @@ import {
   svgShapeTranslateAfterMove,
   type SvgLinearMap,
 } from "../../../../shared/svg-shape-offset";
+import { textBaselines } from "../../../../shared/text-baseline";
 import {
   INLINE_TEXT_TAGS,
   padsBox,
@@ -62,12 +63,20 @@ import {
   visualLayersOverlapping,
 } from "../../../../shared/visual-layers";
 import {
+  circularCornerRadius,
+  cornerRadiusFromDrag,
+  FULL_CORNER_RADIUS,
+  inwardDiagonalStep,
+  reachesFullCornerRadius,
+} from "../corner-radius";
+import {
   clampHandleInwardReach,
   CORNER_HIT_REACH_PX,
   getCornerHitGeometry,
   HANDLE_MAX_INWARD_FRACTION,
   ROTATE_HIT_REACH_PX,
   ROTATE_HANDLE_RADIUS,
+  topReachClearOfLabel,
   watchOuterHandlePriority,
 } from "../multi-screen/handle-hit-zones";
 import { NATIVE_EDITOR_VIEWPORT_CLIP_RULE } from "./native-region-export";
@@ -4042,6 +4051,28 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return styles;
   }
 
+  function positionPaddingSize(
+    el: Element,
+    cache: PositionComputedStylesCache,
+  ) {
+    var styles = positionComputedStylesForElement(el, cache);
+    var edges = function (a: string, b: string) {
+      return parseFloat(a) + parseFloat(b);
+    };
+    var borderBox = styles.boxSizing === "border-box";
+    var width = parseFloat(styles.width);
+    var height = parseFloat(styles.height);
+    width += borderBox
+      ? -edges(styles.borderLeftWidth, styles.borderRightWidth)
+      : edges(styles.paddingLeft, styles.paddingRight);
+    height += borderBox
+      ? -edges(styles.borderTopWidth, styles.borderBottomWidth)
+      : edges(styles.paddingTop, styles.paddingBottom);
+    return isFinite(width) && isFinite(height) && width >= 0 && height >= 0
+      ? { width: width, height: height }
+      : undefined;
+  }
+
   function positionContainingBlockForElement(
     el: Element,
     cache: PositionComputedStylesCache,
@@ -4129,6 +4160,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           offset,
         ),
         transform: transform,
+        paddingSize: positionPaddingSize(containingBlock, cache),
         hasContainingBlock: true,
       };
     }
@@ -4151,6 +4183,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         offset,
       ),
       transform: transform,
+      paddingSize: positionPaddingSize(containingBlock, cache),
       hasContainingBlock: true,
     };
   }
@@ -4318,7 +4351,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   var EDITOR_INTERNAL_CSS_VAR_PREFIXES = [
-    "--design-editor-",
+    "--canvas-",
+    "--surface-app",
     "--agent-native-editor-chrome-",
     "--agent-native-",
   ];
@@ -5921,14 +5955,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function chromeColorForElement(el: Element | null): string {
     return elementLooksLikeComponent(el)
-      ? "var(--design-editor-component-color)"
-      : "var(--design-editor-accent-color)";
+      ? "var(--canvas-component)"
+      : "var(--canvas-accent)";
   }
 
   function chromeContrastColorForElement(el: Element | null): string {
     return elementLooksLikeComponent(el)
-      ? "var(--design-editor-component-contrast-color)"
-      : "var(--design-editor-accent-contrast-color)";
+      ? "var(--canvas-component-contrast)"
+      : "var(--canvas-accent-contrast)";
   }
 
   function marginValueIsAuto(
@@ -6564,12 +6598,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       parentBoundingRect: designParent
         ? rectInfoForElement(designParent)
         : undefined,
+      parentIsDocumentRoot:
+        designParent === el.ownerDocument.body ||
+        designParent === el.ownerDocument.documentElement
+          ? true
+          : undefined,
       ...(positionCoordinateContext && positionReferenceRect
         ? {
             positionReferenceRect: positionReferenceRect,
             positionContainingBlockOrigin: positionCoordinateContext.origin,
             positionContainingBlockTransform:
               positionCoordinateContext.transform,
+            positionContainingBlockSize: positionCoordinateContext.paddingSize,
           }
         : {}),
       ...(svgShapeToCanvas !== undefined
@@ -7013,7 +7053,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var highlightOverlay = document.createElement("div");
   highlightOverlay.setAttribute("data-agent-native-edit-overlay", "highlight");
   highlightOverlay.style.cssText =
-    "position:fixed;pointer-events:none;z-index:99997;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;";
+    "position:fixed;pointer-events:none;z-index:99997;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;";
   appendEditorChromeNode(highlightOverlay);
 
   var marqueeSelectionOverlay = document.createElement("div");
@@ -7022,7 +7062,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "marquee-selection",
   );
   marqueeSelectionOverlay.style.cssText =
-    "position:fixed;pointer-events:none;z-index:99995;border:1px solid var(--design-editor-accent-color);background:color-mix(in srgb,var(--design-editor-accent-color) 14%,transparent);display:none;box-sizing:border-box;";
+    "position:fixed;pointer-events:none;z-index:99995;border:1px solid var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
   appendEditorChromeNode(marqueeSelectionOverlay);
 
   var parentAutoLayoutOverlay = document.createElement("div");
@@ -7031,13 +7071,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "parent-auto-layout",
   );
   parentAutoLayoutOverlay.style.cssText =
-    "position:fixed;pointer-events:none;z-index:99996;border:1px dashed var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;border-radius:2px;opacity:0.68;";
+    "position:fixed;pointer-events:none;z-index:99996;border:1px dashed var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;border-radius:2px;opacity:0.68;";
   appendEditorChromeNode(parentAutoLayoutOverlay);
 
   var selectionOverlay = document.createElement("div");
   selectionOverlay.setAttribute("data-agent-native-edit-overlay", "selection");
   selectionOverlay.style.cssText =
-    "position:fixed;pointer-events:none;z-index:99998;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;cursor:default;";
+    "position:fixed;pointer-events:none;z-index:99998;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;cursor:default;";
   ["n", "e", "s", "w"].forEach(function (pos) {
     var edge = document.createElement("span");
     edge.setAttribute("data-agent-native-edge-handle", pos);
@@ -7080,7 +7120,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
     var mark = document.createElement("span");
     mark.style.cssText =
-      "position:absolute;pointer-events:none;box-sizing:border-box;border:solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);";
+      "position:absolute;pointer-events:none;box-sizing:border-box;border:solid var(--canvas-accent);background:var(--canvas-accent-contrast);border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);";
     handle.appendChild(mark);
     selectionOverlay.appendChild(handle);
   });
@@ -7124,17 +7164,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "http://www.w3.org/2000/svg",
     "line",
   );
-  lineEndpointSegmentLine.setAttribute(
-    "stroke",
-    "var(--design-editor-accent-color)",
-  );
+  lineEndpointSegmentLine.setAttribute("stroke", "var(--canvas-accent)");
   lineEndpointSegment.appendChild(lineEndpointSegmentLine);
   selectionOverlay.appendChild(lineEndpointSegment);
   ["start", "end"].forEach(function (end) {
     var handle = document.createElement("span");
     handle.setAttribute("data-agent-native-line-endpoint-handle", end);
     handle.style.cssText =
-      "position:absolute;z-index:4;width:7px;height:7px;border:1px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);pointer-events:auto;cursor:crosshair;";
+      "position:absolute;z-index:4;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:crosshair;";
     selectionOverlay.appendChild(handle);
   });
   var spacingOverlay = document.createElement("div");
@@ -7236,10 +7273,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "http://www.w3.org/2000/svg",
     "line",
   );
-  gradientOverlayLine.setAttribute(
-    "stroke",
-    "var(--design-editor-accent-color)",
-  );
+  gradientOverlayLine.setAttribute("stroke", "var(--canvas-accent)");
   gradientOverlaySvg.appendChild(gradientOverlayLineOutline);
   gradientOverlaySvg.appendChild(gradientOverlayLine);
   gradientOverlay.appendChild(gradientOverlaySvg);
@@ -7251,7 +7285,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "Gradient start" /* i18n-ignore */,
   );
   gradientOverlayStartHandle.style.cssText =
-    "position:absolute;pointer-events:auto;cursor:move;border-radius:2px;box-sizing:border-box;background:var(--design-editor-accent-contrast-color);border:1px solid var(--design-editor-accent-color);box-shadow:0 1px 2px rgba(0,0,0,0.3);";
+    // guard:allow-raw-color — drop shadow under the handle has no canvas token
+    "position:absolute;pointer-events:auto;cursor:move;border-radius:2px;box-sizing:border-box;background:var(--canvas-accent-contrast);border:1px solid var(--canvas-accent);box-shadow:0 1px 2px rgba(0,0,0,0.3);";
   var gradientOverlayEndHandle = document.createElement("span");
   gradientOverlayEndHandle.setAttribute("data-gradient-endpoint", "end");
   gradientOverlayEndHandle.setAttribute("role", "slider");
@@ -7275,7 +7310,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "position:fixed;z-index:100000;display:none;pointer-events:none;border:1px solid rgba(255,255,255,0.16);border-radius:4px;background:rgba(24,24,27,0.96);color:rgba(255,255,255,0.96);font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;padding:3px 5px;box-shadow:0 8px 20px rgba(0,0,0,0.28);";
   appendEditorChromeNode(transformBadge);
 
-  var spacingLabels: Record<string, string> = {};
   var spacingBadge = document.createElement("div");
   spacingBadge.setAttribute("data-agent-native-spacing-badge", "");
   spacingBadge.setAttribute("data-agent-native-edit-overlay", "spacing-badge");
@@ -7295,8 +7329,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var sizeBadge = document.createElement("div");
   sizeBadge.setAttribute("data-agent-native-edit-overlay", "size-badge");
   sizeBadge.style.cssText =
-    "position:fixed;z-index:100000;display:none;pointer-events:none;border-radius:4px;background:var(--design-editor-accent-color);color:var(--design-editor-accent-contrast-color);font:600 11px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;padding:2px 6px;white-space:nowrap;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 15%,transparent);";
+    "position:fixed;z-index:100000;display:none;pointer-events:none;border-radius:4px;background:var(--canvas-accent);color:var(--canvas-accent-contrast);font:600 11px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;padding:2px 6px;white-space:nowrap;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 15%,transparent);";
   appendEditorChromeNode(sizeBadge);
+
+  var textBaselineLayer = document.createElement("div");
+  textBaselineLayer.setAttribute(
+    "data-agent-native-edit-overlay",
+    "text-baseline",
+  );
+  textBaselineLayer.style.cssText =
+    "position:fixed;inset:0;z-index:99999;display:none;pointer-events:none;";
+  appendEditorChromeNode(textBaselineLayer);
 
   var insertionGuide = document.createElement("div");
   insertionGuide.setAttribute("data-agent-native-insertion-guide", "");
@@ -7305,7 +7348,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "insertion-guide",
   );
   insertionGuide.style.cssText =
-    "position:fixed;z-index:100000;display:none;pointer-events:none;background:var(--design-editor-accent-color);border-radius:999px;box-shadow:0 0 0 1px var(--design-editor-accent-color);";
+    "position:fixed;z-index:100000;display:none;pointer-events:none;background:var(--canvas-accent);border-radius:999px;box-shadow:0 0 0 1px var(--canvas-accent);";
   appendEditorChromeNode(insertionGuide);
 
   var snapGuideLayer = document.createElement("div");
@@ -7342,7 +7385,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "measurement",
   );
   measurementOverlay.style.cssText =
-    "position:fixed;inset:0;z-index:100001;display:none;pointer-events:none;color:var(--design-editor-measure-color);font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;";
+    "position:fixed;inset:0;z-index:100001;display:none;pointer-events:none;color:var(--canvas-measure);font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;";
   appendEditorChromeNode(measurementOverlay);
 
   var componentTagOverlay = document.createElement("div");
@@ -7363,10 +7406,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "white-space:nowrap",
       "user-select:none",
       "-webkit-user-select:none",
-      "background:var(--design-editor-component-color)",
-      "color:var(--design-editor-component-contrast-color)",
-      "box-shadow:0 1px 4px color-mix(in srgb,var(--design-editor-component-color) 40%,transparent)",
-      "border:1px solid color-mix(in srgb,var(--design-editor-component-strong-color) 60%,transparent)",
+      "background:var(--canvas-component)",
+      "color:var(--canvas-component-contrast)",
+      "box-shadow:0 1px 4px color-mix(in srgb,var(--canvas-component) 40%,transparent)",
+      "border:1px solid color-mix(in srgb,var(--canvas-component-strong) 60%,transparent)",
       "outline:2px solid transparent",
       "transition:opacity 0.1s",
     ].join(";") + ";";
@@ -7800,6 +7843,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var spacingHandleStateByKey: Record<string, { value: number }> = {};
   var spacingHandleNodesByKey: Record<string, Element> = {};
   var spacingHatchNodesByKey: Record<string, Element> = {};
+  var spacingLineNodesByKey: Record<
+    string,
+    { node: HTMLElement; handle: SpacingPillHandle; lit: boolean } | undefined
+  > = {};
   var spacingOverlayRenderKey = "";
   var activeDragCancel: (() => boolean) | null = null;
   var activeDragStartedAt: number | null = null;
@@ -7970,9 +8017,56 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "-" +
       Math.random().toString(36).slice(2);
     activeDragCancel = cancel;
+    hoveredEl = null;
+    hideHoverOverlay();
     activeDragStartedAt =
       typeof startedAt === "number" ? startedAt : Date.now();
+    detachDragInterruptionListeners();
+    detachDragInterruptionListeners = listenForActiveDragInterruption();
     postEditorDragState(true);
+  }
+
+  var detachDragInterruptionListeners: () => void = function () {};
+
+  function listenForActiveDragInterruption(): () => void {
+    var pointerEnded = false;
+    function interrupt(): void {
+      cancelActiveBridgeDrag();
+    }
+    function onPointerUp(): void {
+      pointerEnded = true;
+    }
+    function onLostPointerCapture(ev: Event): void {
+      var target = ev.target as Node | null;
+      if (pointerEnded || (target && target.isConnected)) return;
+      interrupt();
+    }
+    function onWindowBlur(): void {
+      if (editorWindowLostFocus()) interrupt();
+    }
+    function onVisibilityChange(): void {
+      if (document.visibilityState === "hidden") interrupt();
+    }
+    document.addEventListener("pointerup", onPointerUp, true);
+    document.addEventListener("pointercancel", interrupt, true);
+    document.addEventListener("lostpointercapture", onLostPointerCapture, true);
+    window.addEventListener("blur", onWindowBlur, true);
+    document.addEventListener("visibilitychange", onVisibilityChange, true);
+    return function () {
+      document.removeEventListener("pointerup", onPointerUp, true);
+      document.removeEventListener("pointercancel", interrupt, true);
+      document.removeEventListener(
+        "lostpointercapture",
+        onLostPointerCapture,
+        true,
+      );
+      window.removeEventListener("blur", onWindowBlur, true);
+      document.removeEventListener(
+        "visibilitychange",
+        onVisibilityChange,
+        true,
+      );
+    };
   }
 
   // The editor claims keyboard focus from the canvas iframe on its own; only
@@ -7999,6 +8093,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!activeDragCancel) return;
     activeDragCancel = null;
     activeDragStartedAt = null;
+    detachDragInterruptionListeners();
     postEditorDragState(false);
     activeEditorDragId = "";
   }
@@ -8007,6 +8102,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var cancel = activeDragCancel;
     if (!cancel) return false;
     activeDragCancel = null;
+    detachDragInterruptionListeners();
     postEditorDragState(false);
     activeEditorDragId = "";
     return cancel();
@@ -8163,7 +8259,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       );
       handle.setAttribute("data-corner", pos);
       handle.style.cssText =
-        "position:absolute;z-index:1;width:7px;height:7px;border:1px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:0;pointer-events:auto;cursor:" +
+        "position:absolute;z-index:1;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:0;pointer-events:auto;cursor:" +
         (pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize") +
         ";";
       if (pos.indexOf("n") !== -1) handle.style.top = "-4px";
@@ -8179,7 +8275,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var overlay = document.createElement("div");
     overlay.setAttribute("data-agent-native-edit-overlay", "repeat-instance");
     overlay.style.cssText =
-      "position:fixed;pointer-events:none;z-index:99995;border:1px dashed color-mix(in srgb,var(--design-editor-accent-color) 70%,transparent);background:transparent;display:none;box-sizing:border-box;";
+      "position:fixed;pointer-events:none;z-index:99995;border:1px dashed color-mix(in srgb,var(--canvas-accent) 70%,transparent);background:transparent;display:none;box-sizing:border-box;";
     appendEditorChromeNode(overlay);
     return overlay;
   }
@@ -8227,8 +8323,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     overlay.style.cssText =
       style === "soft"
-        ? "position:fixed;pointer-events:none;z-index:99996;border:1px solid color-mix(in srgb,var(--design-editor-accent-color) 64%,transparent);background:color-mix(in srgb,var(--design-editor-accent-color) 5%,transparent);display:none;box-sizing:border-box;"
-        : "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;";
+        ? "position:fixed;pointer-events:none;z-index:99996;border:1px solid color-mix(in srgb,var(--canvas-accent) 64%,transparent);background:color-mix(in srgb,var(--canvas-accent) 5%,transparent);display:none;box-sizing:border-box;"
+        : "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;";
     appendEditorChromeNode(overlay);
     return overlay;
   }
@@ -9696,6 +9792,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     spacingHandleStateByKey = {};
     spacingHandleNodesByKey = {};
     spacingHatchNodesByKey = {};
+    spacingLineNodesByKey = {};
     spacingOverlayRenderKey = "";
     if (!spacingDrag) spacingBadge.style.display = "none";
   }
@@ -9751,8 +9848,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function spacingColor(kind: string): string {
     return kind === "padding"
-      ? "var(--design-editor-accent-color)"
-      : "var(--design-editor-spacing-fuchsia, fuchsia)";
+      ? "var(--canvas-accent)"
+      : "var(--canvas-spacing, fuchsia)";
   }
 
   function spacingFill(kind: string, orientation: string): string {
@@ -9814,6 +9911,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var hitY = Math.max(minY, line.y - tolerance);
     var hitRight = Math.min(maxX, line.x + line.width + tolerance);
     var hitBottom = Math.min(maxY, line.y + line.height + tolerance);
+    var cornerClearance = 24 * chromeLineScale();
+    if (line.width >= line.height) {
+      var bandLeft = region.x + cornerClearance;
+      var bandRight = region.x + region.width - cornerClearance;
+      if (bandRight - bandLeft > hitRight - hitX) {
+        hitX = bandLeft;
+        hitRight = bandRight;
+      }
+    } else {
+      var bandTop = region.y + cornerClearance;
+      var bandBottom = region.y + region.height - cornerClearance;
+      if (bandBottom - bandTop > hitBottom - hitY) {
+        hitY = bandTop;
+        hitBottom = bandBottom;
+      }
+    }
     return {
       x: hitX,
       y: hitY,
@@ -9921,6 +10034,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         else hit[axis] = Math.min(hit[axis], boundary - band - reach);
       }
       hit[extent] = Math.max(0, end - hit[axis]);
+      if (config.kind === "padding") {
+        var edgeGap = 5 * band;
+        var bandStart = positive ? boundary + edgeGap : roundedRegion[axis];
+        var bandEnd = positive
+          ? roundedRegion[axis] + roundedRegion[extent]
+          : boundary - edgeGap;
+        if (bandEnd - bandStart > hit[extent]) {
+          hit[axis] = bandStart;
+          hit[extent] = bandEnd - bandStart;
+        }
+      }
     }
     return {
       key: config.key,
@@ -10426,12 +10550,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       handle.valueLabel === "auto" &&
       value === handle.value
         ? "auto"
-        : String(clampSpacingValue(value, handle.kind === "margin")) + "px";
+        : String(clampSpacingValue(value, handle.kind === "margin"));
     spacingBadge.style.display = "block";
-    var label = spacingLabels[handle.kind];
-    spacingBadge.textContent = label
-      ? label + " " + spacingValue
-      : spacingValue;
+    spacingBadge.textContent = spacingValue;
     spacingBadge.style.background =
       "color-mix(in srgb," + spacingColor(handle.kind) + " 65%, black)";
     spacingBadge.style.fontSize = 10 * line + "px";
@@ -10469,26 +10590,26 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     lineNode.setAttribute("data-agent-native-spacing-line", handle.kind);
     lineNode.style.position = "absolute";
     lineNode.style.display = "block";
+    lineNode.style.boxSizing = "border-box";
     lineNode.style.pointerEvents = "none";
-    lineNode.style.borderRadius = "999px";
-    lineNode.style.left = handle.line.x + "px";
-    lineNode.style.top = handle.line.y + "px";
-    lineNode.style.width = handle.line.width + "px";
-    lineNode.style.height = handle.line.height + "px";
-    lineNode.style.background = spacingColor(handle.kind);
+    lineNode.style.zIndex = "4";
+    styleSpacingPill(lineNode, handle, active || hovered);
+    spacingLineNodesByKey[handle.key] = {
+      node: lineNode,
+      handle: handle,
+      lit: active || hovered,
+    };
     spacingOverlay.appendChild(lineNode);
 
-    // Visual-only hatch band over the full padding region. Purely decorative
-    // (pointer-events: none) — it must never intercept clicks, since only the
-    // small hit node below is allowed to start a padding drag. Hatch is a
-    // hover affordance only: it shows the band the user is about to resize,
-    // and disappears the instant a drag starts (kind === "padding" only, per
-    // the reported regression; gap handles are out of scope for this fix).
     // Constant-screen-size chrome: tile the hatch pattern at a size that
     // compensates for the host's iframe scale (matches spacingFill's scaled
     // stripe stops — a fixed 6px tile would clip the scaled pattern).
     var hatchTile = 6 * chromeLineScale() + "px";
-    if (handle.kind === "padding" || handle.kind === "margin") {
+    if (
+      handle.kind === "padding" ||
+      handle.kind === "margin" ||
+      handle.kind === "gap"
+    ) {
       var hatchNode = document.createElement("span");
       hatchNode.setAttribute("data-agent-native-spacing-hatch", handle.kind);
       hatchNode.style.position = "absolute";
@@ -10500,9 +10621,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       hatchNode.style.top = handle.region.y + "px";
       hatchNode.style.width = handle.region.width + "px";
       hatchNode.style.height = handle.region.height + "px";
-      hatchNode.style.background = hovered
-        ? spacingFill(handle.kind, handle.orientation)
-        : "transparent";
+      paintSpacingHatch(hatchNode, handle, hovered, active);
       spacingHatchNodesByKey[handle.key] = hatchNode;
       spacingOverlay.appendChild(hatchNode);
     }
@@ -10584,11 +10703,78 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       var hatchNode = spacingHatchNodesByKey[handle.key];
       if (hatchNode) {
-        (hatchNode as HTMLElement).style.background = hovered
-          ? spacingFill(handle.kind, handle.orientation)
-          : "transparent";
+        paintSpacingHatch(hatchNode as HTMLElement, handle, hovered, active);
+      }
+      var pill = spacingLineNodesByKey[handle.key];
+      if (pill) {
+        pill.lit = active || hovered;
+        styleSpacingPill(pill.node, pill.handle, pill.lit);
       }
     });
+  }
+
+  function paintSpacingHatch(
+    node: HTMLElement,
+    handle: { kind: string; orientation: string },
+    hovered: boolean,
+    active: boolean,
+  ): void {
+    var band = handle.kind !== "gap";
+    var filled = band ? hovered || active : hovered && !active;
+    node.style.background = filled
+      ? spacingFill(handle.kind, handle.orientation)
+      : "transparent";
+    node.style.outline =
+      band && active
+        ? chromeLineScale() + "px solid " + spacingColor(handle.kind)
+        : "0";
+    node.style.outlineOffset = -chromeLineScale() + "px";
+  }
+
+  type SpacingPillHandle = {
+    kind: string;
+    line: { x: number; y: number; width: number; height: number } | undefined;
+  };
+
+  function syncSpacingPillVisibility(): void {
+    Object.keys(spacingLineNodesByKey).forEach(function (key) {
+      var pill = spacingLineNodesByKey[key];
+      if (pill) styleSpacingPill(pill.node, pill.handle, pill.lit);
+    });
+  }
+
+  function styleSpacingPill(
+    node: HTMLElement,
+    handle: SpacingPillHandle,
+    emphasized: boolean,
+  ): void {
+    var line = handle.line;
+    if (!line) return;
+    node.style.display =
+      emphasized || measurementModifierActive ? "block" : "none";
+    var scale = chromeLineScale();
+    var horizontal = line.width >= line.height;
+    var tick = Math.max(line.width, line.height) / scale;
+    var length =
+      (Math.min(20, Math.max(8, tick + 2)) + (emphasized ? 4 : 0)) * scale;
+    var thickness = 4 * scale;
+    var width = horizontal ? length : thickness;
+    var height = horizontal ? thickness : length;
+    var color = spacingColor(handle.kind);
+    node.style.left = line.x + line.width / 2 - width / 2 + "px";
+    node.style.top = line.y + line.height / 2 - height / 2 + "px";
+    node.style.width = width + "px";
+    node.style.height = height + "px";
+    node.style.borderRadius = "999px";
+    node.style.background = emphasized
+      ? "color-mix(in srgb," + color + " 80%,black)"
+      : color;
+    node.style.boxShadow =
+      "0 0 0 " +
+      scale +
+      "px var(--canvas-accent-contrast),0 1px 2px color-mix(in srgb," +
+      color +
+      " 25%,transparent)";
   }
 
   function activeSpacingGroupKeys(
@@ -10656,6 +10842,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       hideSpacingOverlay();
       return;
     }
+    var selectionBorder = window.getComputedStyle(selectionOverlay);
+    spacingOverlay.style.inset = [
+      selectionBorder.borderTopWidth,
+      selectionBorder.borderRightWidth,
+      selectionBorder.borderBottomWidth,
+      selectionBorder.borderLeftWidth,
+    ]
+      .map(function (width) {
+        return -(parseFloat(width) || 0) + "px";
+      })
+      .join(" ");
     var activeHandle = spacingDrag ? spacingDrag.handle : null;
     var activeGroupKeys = activeSpacingGroupKeys(handles, activeHandle);
     var hoverGroupKeys = hoverSpacingGroupKeys(handles);
@@ -10700,6 +10897,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     spacingHandleStateByKey = {};
     spacingHandleNodesByKey = {};
     spacingHatchNodesByKey = {};
+    spacingLineNodesByKey = {};
     handles.forEach(function (handle) {
       renderSpacingHandle(handle, activeGroupKeys, hoverGroupKeys);
     });
@@ -11362,7 +11560,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-radius-handle", key);
       handle.style.cssText =
-        "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
+        "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
       selectionOverlay.appendChild(handle);
     });
   }
@@ -11537,10 +11735,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var line = chromeLineScale();
     var elWidth = NaN;
     var elHeight = NaN;
+    var elRect: DOMRect | null = null;
     if (el && document.documentElement.contains(el)) {
-      var elRect = el.getBoundingClientRect();
+      elRect = el.getBoundingClientRect();
       elWidth = elRect.width;
       elHeight = elRect.height;
+    }
+    var ownLabel = frameLabelRectAbove(el);
+    function topReach(left: number, right: number, outward: number): number {
+      return elRect
+        ? topReachClearOfLabel(
+            { left: left, right: right },
+            elRect.top,
+            ownLabel,
+            outward,
+          )
+        : outward;
     }
 
     selectionOverlay
@@ -11548,7 +11758,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       .forEach(function (edge) {
         var pos = edge.getAttribute("data-agent-native-edge-handle");
         if (pos === "n" || pos === "s") {
-          var outwardY = 5 * sy;
+          var outwardY =
+            pos === "n" && elRect
+              ? topReach(elRect.left, elRect.right, 5 * sy)
+              : 5 * sy;
           var inwardY = clampHandleInwardReach(5 * sy, elHeight);
           edge.style.height = outwardY + inwardY + "px";
           edge.style[pos === "n" ? "top" : "bottom"] = -outwardY + "px";
@@ -11566,6 +11779,26 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       .forEach(function (handle) {
         var pos = handle.getAttribute("data-agent-native-edit-handle") || "";
         var hit = getCornerHitGeometry(sx, sy, elWidth, elHeight);
+        if (pos.includes("n") && elRect && ownLabel) {
+          var inwardX = hit.width - hit.outwardX;
+          hit = getCornerHitGeometry(
+            sx,
+            sy,
+            elWidth,
+            elHeight,
+            pos.includes("w")
+              ? topReach(
+                  elRect.left - hit.outwardX,
+                  elRect.left + inwardX,
+                  hit.outwardY,
+                )
+              : topReach(
+                  elRect.right - inwardX,
+                  elRect.right + hit.outwardX,
+                  hit.outwardY,
+                ),
+          );
+        }
         var vertical = pos.includes("n") ? "top" : "bottom";
         var horizontal = pos.includes("w") ? "left" : "right";
         handle.style.width = hit.width + "px";
@@ -11961,7 +12194,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     overlay.setAttribute("data-agent-native-edit-overlay", "multi-selection");
     overlay.setAttribute("data-agent-native-multi-selection-bounds", "true");
     overlay.style.cssText =
-      "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;";
+      "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;";
     appendPassiveSelectionHandles(overlay);
     overlay.addEventListener(
       "mousedown",
@@ -12020,7 +12253,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
   }
 
-  function positionMultiSelectionBounds(): void {
+  function positionMultiSelectionBounds(moving?: boolean): void {
     var members: Element[] = [];
     if (selectedEl && document.documentElement.contains(selectedEl)) {
       members.push(selectedEl);
@@ -12028,9 +12261,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     passiveSelectionEls.forEach(function (el) {
       if (el && document.documentElement.contains(el)) members.push(el);
     });
-    setSelectionOverlayResizeChromeVisible(
-      !readOnly && !activeTextEditEl && members.length < 2,
-    );
+    if (!moving) {
+      setSelectionOverlayResizeChromeVisible(
+        !readOnly && !activeTextEditEl && members.length < 2,
+      );
+    }
     var laidOutMembers = members.filter(hasLayoutBox);
     if (laidOutMembers.length === 0 || selectionChromeHidden) {
       if (multiSelectionBoundsOverlay) {
@@ -12045,7 +12280,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var right = bounds.right;
     var bottom = bounds.bottom;
     if (selectedEl) showSizeBadge(selectedEl);
-    if (designCanvasBoardSurface && selectedEl) {
+    if (!moving && designCanvasBoardSurface && selectedEl) {
       window.parent.postMessage(
         {
           type: "agent-native:board-selection-bounds",
@@ -12065,7 +12300,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         },
         "*",
       );
-    } else if (selectedEl) {
+    } else if (!moving && selectedEl) {
       // The canvas rulers mark the selected layers' extent on the screen.
       window.parent.postMessage(
         {
@@ -12097,7 +12332,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     scalePassiveSelectionOverlay(overlay);
   }
 
-  function positionOverlay(overlay: HTMLElement, el: Element): void {
+  function positionOverlay(
+    overlay: HTMLElement,
+    el: Element,
+    moving?: boolean,
+  ): void {
     var placement = readOverlayPlacement(el);
     if (placement.kind === "hidden") {
       overlay.style.display = "none";
@@ -12115,15 +12354,21 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     writeOverlayPlacement(overlay, placement);
     if (overlay === selectionOverlay) {
       paintRepeatInstances(el);
-      applySelectionChrome(el);
-      applySelectionHandleHitGeometry(el);
-      updateSpacingOverlay(el);
-      updateGridCellOverlay(el);
       refreshFrameNameLabels();
-      updateComponentTag(el, rect);
-      updateParentAutoLayoutOverlay(el);
-      showSizeBadge(el);
-      if (designCanvasBoardSurface) {
+      if (!moving) {
+        applySelectionChrome(el);
+        applySelectionHandleHitGeometry(el);
+        updateSpacingOverlay(el);
+        updateGridCellOverlay(el);
+      }
+      if (!moving) {
+        updateComponentTag(el, rect);
+        updateParentAutoLayoutOverlay(el);
+        showSizeBadge(el);
+        syncTextBaselines(el);
+      }
+      if (designCanvasBoardSurface && !moving) {
+        var ownLabel = frameLabelRectAbove(el);
         window.parent.postMessage(
           {
             type: "agent-native:board-selection-rect",
@@ -12138,6 +12383,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               width: parseFloat(overlay.style.width) || 0,
               height: parseFloat(overlay.style.height) || 0,
             },
+            frameLabelRect: ownLabel
+              ? {
+                  left: ownLabel.left,
+                  top: ownLabel.top,
+                  width: ownLabel.width,
+                  height: ownLabel.height,
+                }
+              : undefined,
             rotationDeg: currentRotation(el),
           },
           "*",
@@ -12473,10 +12726,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       String(slot),
     );
     insertionGuide.style.display = "block";
-    insertionGuide.style.background = "var(--design-editor-accent-color)";
+    insertionGuide.style.background = "var(--canvas-accent)";
     insertionGuide.style.border = "0";
-    insertionGuide.style.boxShadow =
-      "0 0 0 1px var(--design-editor-accent-color)";
+    insertionGuide.style.boxShadow = "0 0 0 1px var(--canvas-accent)";
     if (axis === "row") {
       insertionGuide.style.left = layout.rect.left + "px";
       insertionGuide.style.top = coordinate - line / 2 + "px";
@@ -12541,7 +12793,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       handle.style.borderRadius = "3px";
       handle.style.padding = "0";
       handle.style.background =
-        "color-mix(in srgb, var(--design-editor-accent-color) 16%, transparent)";
+        "color-mix(in srgb, var(--canvas-accent) 16%, transparent)";
       handle.style.cursor = "grab";
       if (axis === "row") {
         handle.style.left = layout.rect.left - 18 * line + "px";
@@ -12834,6 +13086,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var FRAME_PRIMITIVE_SELECTOR = '[data-an-primitive="frame"]';
   var frameLabelRenderKey = "";
   var editingFrameLabel = false;
+  var frameLabelButtons = new Map<Element, HTMLElement>();
+
+  function frameLabelRectAbove(frame: Element | null): DOMRect | null {
+    var label = frame ? frameLabelButtons.get(frame) : undefined;
+    if (!frame || !label || !label.isConnected) return null;
+    var rect = label.getBoundingClientRect();
+    return rect.bottom <= frame.getBoundingClientRect().top ? rect : null;
+  }
 
   function outermostFrameElements(): Element[] {
     if (!designCanvasBoardSurface) return [];
@@ -12920,8 +13180,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (frameLabelRenderKey === nextKey) return;
     frameLabelRenderKey = nextKey;
     frameLabelLayer.innerHTML = "";
+    frameLabelButtons.clear();
     placements.forEach(function (placement) {
       var label = document.createElement("button");
+      frameLabelButtons.set(placement.frame, label);
       label.type = "button";
       label.setAttribute("data-agent-native-frame-label", "");
       label.textContent = placement.text;
@@ -12944,9 +13206,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "px;height:" +
         labelHeight +
         "px;color:" +
-        (placement.selected
-          ? "var(--design-editor-accent-color)"
-          : FRAME_LABEL_IDLE_COLOR);
+        (placement.selected ? "var(--canvas-accent)" : FRAME_LABEL_IDLE_COLOR);
       label.addEventListener("mousedown", function (event) {
         event.stopPropagation();
         if (!interactionMode && !isLayerInteractionBlocked(placement.frame)) {
@@ -12974,7 +13234,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         input.value = placement.text;
         input.style.cssText =
           label.style.cssText +
-          ";border:1px solid var(--design-editor-accent-color);background:var(--background);outline:none;";
+          ";border:1px solid var(--canvas-accent);background:var(--background);outline:none;";
         var finished = false;
         function finish(commit: boolean): void {
           if (finished) return;
@@ -13025,7 +13285,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     });
   }
 
-  function refreshOverlays(): void {
+  function refreshOverlays(moving?: boolean): void {
+    if (moving === undefined) moving = moveDragOwnsOverlays;
     paintRepeatInstances(selectedEl);
     var textEditingEl =
       activeTextEditEl ||
@@ -13052,7 +13313,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (selectionChromeHidden) {
         hideSelectionOverlay();
       } else {
-        positionOverlay(selectionOverlay, selectedEl);
+        positionOverlay(selectionOverlay, selectedEl, moving);
       }
     } else {
       hideParentAutoLayoutOverlay();
@@ -13061,7 +13322,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var overlay = passiveSelectionOverlays[index];
       if (overlay) positionOverlay(overlay, el);
     });
-    positionMultiSelectionBounds();
+    positionMultiSelectionBounds(moving);
     positionGradientOverlay();
     refreshFrameNameLabels();
     refreshMeasurements();
@@ -13070,8 +13331,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   var refreshOverlaysScheduled = false;
   var refreshOverlaysGeneration = 0;
+  var moveDragOwnsOverlays = false;
   function scheduleRefreshOverlays(): void {
-    if (refreshOverlaysScheduled) return;
+    if (refreshOverlaysScheduled || moveDragOwnsOverlays) return;
     refreshOverlaysScheduled = true;
     var generation = refreshOverlaysGeneration;
     window.requestAnimationFrame(function () {
@@ -13130,6 +13392,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       target instanceof Element ? target : target.parentElement;
     if (targetElement && isOverlayElement(targetElement)) return false;
     if (isSvgMetadataNode(target)) return false;
+    if (
+      record.type === "attributes" &&
+      record.attributeName !== null &&
+      record.attributeName.indexOf("data-an-native-") === 0
+    ) {
+      return false;
+    }
     if (record.type === "childList") {
       var changedNodes = Array.prototype.slice
         .call(record.addedNodes)
@@ -13500,10 +13769,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var line = document.createElement("div");
     var scale = chromeLineScale();
     var border =
-      scale +
-      "px " +
-      (dashed ? "dashed" : "solid") +
-      " var(--design-editor-measure-color);";
+      scale + "px " + (dashed ? "dashed" : "solid") + " var(--canvas-measure);";
     if (horizontal) {
       var left = Math.min(x1, x2);
       var width = Math.abs(x2 - x1);
@@ -13541,7 +13807,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       (horizontal ? "translateX(-50%)" : "translateY(-50%)") +
       ";border-radius:" +
       3 * scale +
-      "px;background:var(--design-editor-measure-color);color:white;padding:" +
+      "px;background:var(--canvas-measure);color:white;padding:" +
       1 * scale +
       "px " +
       4 * scale +
@@ -21359,6 +21625,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     excludeEls,
     forceNestedAutoLayout = false,
   ) {
+    if (
+      !(excludeEls && excludeEls.length) &&
+      el?.parentElement &&
+      el.parentElement !== document.body &&
+      isAutoLayoutElement(el.parentElement) &&
+      window.getComputedStyle(el).position === "absolute"
+    ) {
+      return null;
+    }
     var dragged: Element[] = [el].concat(excludeEls || []);
     function isDraggedOrInsideDragged(node) {
       for (var i = 0; i < dragged.length; i += 1) {
@@ -21714,11 +21989,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var insideBorder = 2 * chromeLineScale();
     var rect = target.guideRect || target.anchor.getBoundingClientRect();
     insertionGuide.style.display = "block";
-    insertionGuide.style.background = "var(--design-editor-accent-color)";
+    insertionGuide.style.background = "var(--canvas-accent)";
     insertionGuide.style.border = "0";
     insertionGuide.style.borderRadius = "999px";
-    insertionGuide.style.boxShadow =
-      "0 0 0 1px var(--design-editor-accent-color)";
+    insertionGuide.style.boxShadow = "0 0 0 1px var(--canvas-accent)";
     if (target.guideMode === "grid-line") {
       if (target.axis === "x") {
         var x = target.guidePlacement === "before" ? rect.left : rect.right;
@@ -21741,9 +22015,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       insertionGuide.style.width = rect.width + "px";
       insertionGuide.style.height = rect.height + "px";
       insertionGuide.style.background =
-        "color-mix(in srgb, var(--design-editor-accent-color) 14%, transparent)";
+        "color-mix(in srgb, var(--canvas-accent) 14%, transparent)";
       insertionGuide.style.border =
-        insideBorder + "px solid var(--design-editor-accent-color)";
+        insideBorder + "px solid var(--canvas-accent)";
       insertionGuide.style.borderRadius = "2px";
       insertionGuide.style.boxShadow = "none";
       return;
@@ -21755,9 +22029,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       insertionGuide.style.width = rect.width + "px";
       insertionGuide.style.height = rect.height + "px";
       insertionGuide.style.background =
-        "color-mix(in srgb, var(--design-editor-accent-color) 14%, transparent)";
+        "color-mix(in srgb, var(--canvas-accent) 14%, transparent)";
       insertionGuide.style.border =
-        insideBorder + "px solid var(--design-editor-accent-color)";
+        insideBorder + "px solid var(--canvas-accent)";
       insertionGuide.style.borderRadius = "2px";
       insertionGuide.style.boxShadow = "none";
       return;
@@ -23607,7 +23881,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     var scale = chromeLineScale();
     var line = 1 * scale;
-    var fill = "background:var(--design-editor-measure-color);";
+    var fill = "background:var(--canvas-measure);";
 
     for (var i = 0; i < guides.length; i += 1) {
       var guide = guides[i];
@@ -23771,7 +24045,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "px;font:" +
       10 * scale +
       "px/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;" +
-      "background:var(--design-editor-measure-color);color:white;"
+      "background:var(--canvas-measure);color:white;"
     );
   }
 
@@ -23848,7 +24122,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           length +
           "px;width:0;border-left:") +
       thickness +
-      "px dashed var(--design-editor-accent-color);";
+      "px dashed var(--canvas-accent);";
   }
 
   function showConstraintGuides(el) {
@@ -23978,7 +24252,72 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     sizeBadge.style.transform = "translateX(-50%)";
   }
 
+  var textBaselineCanvas: CanvasRenderingContext2D | null = null;
+
+  function hideTextBaselines() {
+    if (textBaselineLayer.style.display === "none") return;
+    textBaselineLayer.style.display = "none";
+    textBaselineLayer.textContent = "";
+  }
+
+  function syncTextBaselines(el) {
+    if (
+      !(el instanceof HTMLElement) ||
+      !document.documentElement.contains(el) ||
+      !isWholeTextStyleRoot(el) ||
+      passiveSelectionEls.length > 0
+    ) {
+      return hideTextBaselines();
+    }
+    var cs = window.getComputedStyle(el);
+    var fontSize = parseFloat(cs.fontSize);
+    if (!(fontSize > 0)) return hideTextBaselines();
+    if (!textBaselineCanvas) {
+      textBaselineCanvas = document.createElement("canvas").getContext("2d");
+    }
+    if (!textBaselineCanvas) return hideTextBaselines();
+    textBaselineCanvas.font =
+      cs.fontStyle +
+      " " +
+      cs.fontWeight +
+      " " +
+      cs.fontSize +
+      " " +
+      cs.fontFamily;
+    var metrics = textBaselineCanvas.measureText("Hg");
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var rects = Array.prototype.slice.call(range.getClientRects());
+    var lines = textBaselines(
+      rects,
+      metrics.fontBoundingBoxAscent,
+      metrics.fontBoundingBoxDescent,
+    );
+    if (lines.length === 0) return hideTextBaselines();
+    var scale = chromeLineScale();
+    textBaselineLayer.style.display = "block";
+    while (textBaselineLayer.children.length > lines.length) {
+      textBaselineLayer.children[
+        textBaselineLayer.children.length - 1
+      ].remove();
+    }
+    for (var i = 0; i < lines.length; i += 1) {
+      var node = textBaselineLayer.children[i] as HTMLElement | undefined;
+      if (!node) {
+        node = document.createElement("div");
+        node.style.cssText =
+          "position:fixed;background:var(--canvas-accent);opacity:0.7;";
+        textBaselineLayer.appendChild(node);
+      }
+      node.style.left = lines[i].left + "px";
+      node.style.width = Math.max(0, lines[i].right - lines[i].left) + "px";
+      node.style.top = lines[i].y - scale / 2 + "px";
+      node.style.height = scale + "px";
+    }
+  }
+
   function hideSizeBadge() {
+    hideTextBaselines();
     if (sizeBadge.style.display === "none") return;
     sizeBadge.style.display = "none";
     sizeBadgeKey = "";
@@ -25773,23 +26112,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             hideSizeBadge();
             hideConstraintGuides();
           } else {
-            dragChromeSuppressed = false;
-            showSnapGuides(
-              point.snapResult.guides,
-              point.snapResult.spacingGuides,
-              point.snapResult.measurements,
-            );
-            showConstraintGuides(dragEl);
+            restoreDragChromeAfterFlowInsert(point.snapResult);
           }
         } else {
           hideInsertionGuide();
-          dragChromeSuppressed = false;
-          showSnapGuides(
-            point.snapResult.guides,
-            point.snapResult.spacingGuides,
-            point.snapResult.measurements,
-          );
-          showConstraintGuides(dragEl);
+          restoreDragChromeAfterFlowInsert(point.snapResult);
         }
       });
     }
@@ -25852,6 +26179,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           },
         });
       }
+    }
+    function restoreDragChromeAfterFlowInsert(snapResult): void {
+      if (!dragChromeSuppressed) return;
+      dragChromeSuppressed = false;
+      showSnapGuides(
+        snapResult.guides,
+        snapResult.spacingGuides,
+        snapResult.measurements,
+      );
+      showConstraintGuides(dragEl);
     }
     function scheduleCrossScreenDragMove(ev): void {
       crossScreenDragMovePendingEv = {
@@ -26135,7 +26472,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (duplicatedForDrag) {
         showTransformBadge("Duplicate layer", ev.clientX, ev.clientY);
       }
-      scheduleRefreshOverlays();
+      refreshOverlays(true);
     }
     function restoreSourceDragPosition(): void {
       memberStates.forEach(function (state) {
@@ -26147,6 +26484,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionOverlay(selectionOverlay, selectedEl);
     }
     function cleanupMoveDrag() {
+      moveDragOwnsOverlays = false;
       measureAtMoveOrigin = null;
       postLiveDragPosition(null, false);
       setLayerMoveActive(false);
@@ -26155,6 +26493,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       refreshOverlaysScheduled = false;
       detachMoveDrag();
       restoreOverflowOnAncestors(liftedClippingAncestors);
+      scheduleRefreshOverlays();
     }
     function detachMoveDrag() {
       pendingMoveEvent = null;
@@ -26441,6 +26780,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     document.addEventListener("keydown", onMoveKeyDown, true);
     setActiveDragCancel(cancelMoveDrag, gestureStartedAt);
     setLayerMoveActive(true);
+    moveDragOwnsOverlays = true;
     // A listener added mid-dispatch never sees the move that started the drag.
     if (pointerStartParam) onMove(e);
   }
@@ -27926,45 +28266,50 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         }
       });
     }
-    function applyRadius(nextX, nextY) {
-      var x = Math.max(0, Math.min(maxRadiusX, Math.round(nextX * 100) / 100));
-      var y = Math.max(0, Math.min(maxRadiusY, Math.round(nextY * 100) / 100));
-      var value = x === y ? x + "px" : x + "px " + y + "px";
-      if (wholeShape && radiiWereNormalized) {
-        var deltaX = x - originRadius.x;
-        var deltaY = y - originRadius.y;
+    var cornersMatch = Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).every(
+      function (radiusCorner) {
+        return (
+          circularCornerRadius(radii[radiusCorner] || { x: 0, y: 0 }) ===
+          circularCornerRadius(originRadius)
+        );
+      },
+    );
+    function applyRadius(radius) {
+      var value = radius + "px";
+      if (
+        wholeShape &&
+        cornersMatch &&
+        reachesFullCornerRadius(radius, elWidthPx, elHeightPx)
+      ) {
+        radiusEl.style.borderRadius = FULL_CORNER_RADIUS + "px";
+      } else if (wholeShape && radiiWereNormalized) {
+        var delta = radius - circularCornerRadius(originRadius);
         Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
           function (radiusCorner) {
-            var radius = radii[radiusCorner] || { x: 0, y: 0 };
-            var nextCornerX = Math.max(
+            var cornerRadius = Math.max(
               0,
-              Math.round((radius.x + deltaX) * 100) / 100,
+              Math.round(
+                (circularCornerRadius(radii[radiusCorner] || { x: 0, y: 0 }) +
+                  delta) *
+                  100,
+              ) / 100,
             );
-            var nextCornerY = Math.max(
-              0,
-              Math.round((radius.y + deltaY) * 100) / 100,
-            );
-            var cornerValue =
-              nextCornerX === nextCornerY
-                ? nextCornerX + "px"
-                : nextCornerX + "px " + nextCornerY + "px";
             radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] =
-              cornerValue;
+              cornerRadius + "px";
           },
         );
       } else if (wholeShape) {
-        radiusEl.style.borderRadius = x === y ? value : x + "px / " + y + "px";
+        radiusEl.style.borderRadius = value;
       } else if (radiiWereNormalized) {
         Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
           function (radiusCorner) {
-            var radius =
-              radiusCorner === corner ? { x: x, y: y } : radii[radiusCorner];
-            var radiusValue =
-              radius.x === radius.y
-                ? radius.x + "px"
-                : radius.x + "px " + radius.y + "px";
+            var other = radii[radiusCorner];
             radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] =
-              radiusValue;
+              radiusCorner === corner
+                ? value
+                : other.x === other.y
+                  ? other.x + "px"
+                  : other.x + "px " + other.y + "px";
           },
         );
       } else {
@@ -27980,8 +28325,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (!local) return;
       radiusMoved = true;
       applyRadius(
-        originRadius.x + local.x * signX,
-        originRadius.y + local.y * signY,
+        cornerRadiusFromDrag(
+          originRadius,
+          inwardDiagonalStep(
+            local,
+            { x: signX, y: signY },
+            radiusViewportLinearTransform(radiusEl),
+          ),
+          { x: maxRadiusX, y: maxRadiusY },
+        ),
       );
       applySelectionHandleHitGeometry(radiusEl);
       refreshOverlays();
@@ -30265,7 +30617,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   );
   function handleShieldPointerMove(e) {
     if (readOnly || interactionMode) return;
-    measurementModifierActive = Boolean(e.altKey);
+    if (pendingShieldDrag || activeDragCancel) {
+      stopNativeInteraction(e);
+      return;
+    }
+    if (measurementModifierActive !== Boolean(e.altKey)) {
+      measurementModifierActive = Boolean(e.altKey);
+      syncSpacingPillVisibility();
+    }
     var moveKey = [
       e.clientX,
       e.clientY,
@@ -30354,7 +30713,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "pointermove",
     function (e) {
       lastHoverClientPoint = { x: e.clientX, y: e.clientY };
-      updateRadiusHandleHover(e);
+      if (!pendingShieldDrag && !activeDragCancel) updateRadiusHandleHover(e);
       if (isOverlayElement(e.target)) return;
       if (pendingShieldDrag || activeDragCancel) {
         if (e.cancelable) e.preventDefault();
@@ -30369,7 +30728,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "mousemove",
     function (e) {
       lastHoverClientPoint = { x: e.clientX, y: e.clientY };
-      updateRadiusHandleHover(e);
+      if (!pendingShieldDrag && !activeDragCancel) updateRadiusHandleHover(e);
       if (isOverlayElement(e.target)) return;
       if (pendingShieldDrag || activeDragCancel) {
         if (e.cancelable) e.preventDefault();
@@ -30415,6 +30774,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       clearHoverGate();
       measurementModifierActive = false;
+      syncSpacingPillVisibility();
       measurementTargetEl = null;
       if (!spacingDrag) {
         scheduleSpacingHoverClear(e);
@@ -30438,6 +30798,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function (e) {
       if (e.key === "Alt") {
         measurementModifierActive = false;
+        syncSpacingPillVisibility();
         measurementTargetEl = null;
         hideMeasurements();
         syncOverlayObservers();
@@ -30452,6 +30813,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
     },
     true,
+  );
+
+  window.addEventListener(
+    "pointerdown",
+    function (e) {
+      if (!e.isTrusted) return;
+      (window.parent as Window).postMessage(
+        { type: "agent-native:board-pointer-down", pointerType: e.pointerType },
+        "*",
+      );
+    },
+    { capture: true, passive: true },
   );
 
   window.addEventListener("message", function (e) {
@@ -30495,6 +30868,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     if (e.data.type === "measurement-modifier-release") {
       measurementModifierActive = false;
+      syncSpacingPillVisibility();
       measurementTargetEl = null;
       hideMeasurements();
       syncOverlayObservers();
@@ -30626,7 +31000,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       );
       if (interactionMode) hideSelectionOverlay();
       else if (selectedEl?.isConnected)
-        positionOverlay(selectionOverlay, selectedEl);
+        positionOverlay(selectionOverlay, selectedEl, moveDragOwnsOverlays);
       return;
     }
     if (e.data.type === "set-interaction-mode") {
@@ -30665,7 +31039,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         setSelectionOverlayResizeChromeVisible(!readOnly);
         syncShieldPointerEvents();
         if (selectedEl?.isConnected)
-          positionOverlay(selectionOverlay, selectedEl);
+          positionOverlay(selectionOverlay, selectedEl, moveDragOwnsOverlays);
         scheduleRuntimeLayerSnapshot();
         window.setTimeout(reportCanvasFocusState, 0);
       }
@@ -30856,7 +31230,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return;
     }
     if (e.data.type === "set-editor-chrome-scale") {
-      if (e.data.spacingLabels) spacingLabels = e.data.spacingLabels;
       editorChromeScaleX = Math.max(0.05, Number(e.data.scaleX) || 1);
       editorChromeScaleY = Math.max(
         0.05,

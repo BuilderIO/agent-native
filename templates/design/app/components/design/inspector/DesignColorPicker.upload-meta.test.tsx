@@ -37,7 +37,7 @@ vi.mock("./ImageFillControls", () => ({
   parseImageFillCss: () => ({ url: "/existing.png", fit: "fill" }),
 }));
 
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 
 import { DesignColorPicker } from "./DesignColorPicker";
 

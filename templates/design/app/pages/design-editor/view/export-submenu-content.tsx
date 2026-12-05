@@ -1,8 +1,8 @@
 import {
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuSubContent,
-} from "@/components/ui/dropdown-menu";
+  MenuItem,
+  MenuSeparator,
+  MenuSubmenuPopup,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCore } from "../domains/use-editor-core";
@@ -63,7 +63,7 @@ export function ExportMenuItems({
 
   return (
     <>
-      <DropdownMenuItem
+      <MenuItem
         onClick={() => void handleDownloadHtml()}
         disabled={
           !hasExportableScreen ||
@@ -73,16 +73,16 @@ export function ExportMenuItems({
         }
       >
         {t("designEditor.downloadHtml")}
-      </DropdownMenuItem>
-      <DropdownMenuItem
+      </MenuItem>
+      <MenuItem
         onClick={() => void handleDownloadHubspotHtml()}
         disabled={
           !canExportHubspotHtml || exportsUnavailable || hubspotHtmlExporting
         }
       >
         {t("designEditor.exportHubspotHtml")}
-      </DropdownMenuItem>
-      <DropdownMenuItem
+      </MenuItem>
+      <MenuItem
         onClick={() => void handleDownloadPng()}
         disabled={
           !hasExportableScreen ||
@@ -92,8 +92,8 @@ export function ExportMenuItems({
         }
       >
         {t("designEditor.downloadPng")}
-      </DropdownMenuItem>
-      <DropdownMenuItem
+      </MenuItem>
+      <MenuItem
         onClick={() => void handleDownloadSvg()}
         disabled={
           !hasExportableScreen ||
@@ -103,8 +103,8 @@ export function ExportMenuItems({
         }
       >
         {t("designEditor.downloadSvg")}
-      </DropdownMenuItem>
-      <DropdownMenuItem
+      </MenuItem>
+      <MenuItem
         onClick={() => void handleDownloadFigmaSvg()}
         disabled={
           !hasExportableScreen ||
@@ -114,8 +114,8 @@ export function ExportMenuItems({
         }
       >
         {t("designEditor.downloadFigmaSvg")}
-      </DropdownMenuItem>
-      <DropdownMenuItem
+      </MenuItem>
+      <MenuItem
         onClick={() => void handleDownloadZip()}
         disabled={
           !hasExportableScreen ||
@@ -125,9 +125,9 @@ export function ExportMenuItems({
         }
       >
         {t("designEditor.downloadZip")}
-      </DropdownMenuItem>
+      </MenuItem>
       {alwaysShowPdf || canExportAllScreens ? (
-        <DropdownMenuItem
+        <MenuItem
           onClick={() => void handleDownloadAllScreensPdf()}
           disabled={
             !hasExportableScreen ||
@@ -137,10 +137,10 @@ export function ExportMenuItems({
           }
         >
           {t("designEditor.downloadPdfAllScreens")}
-        </DropdownMenuItem>
+        </MenuItem>
       ) : null}
-      <DropdownMenuSeparator />
-      <DropdownMenuItem
+      <MenuSeparator />
+      <MenuItem
         onClick={handleCopyCodingHandoff}
         disabled={
           !hasExportableScreen ||
@@ -150,7 +150,7 @@ export function ExportMenuItems({
         }
       >
         {t("designEditor.copyCodingHandoff")}
-      </DropdownMenuItem>
+      </MenuItem>
     </>
   );
 }
@@ -163,8 +163,8 @@ export function ExportSubmenuContent(props: {
   editorExportAndHandoff: EditorExportAndHandoff;
 }) {
   return (
-    <DropdownMenuSubContent className="design-editor-app-menu-content w-56">
+    <MenuSubmenuPopup>
       <ExportMenuItems {...props} />
-    </DropdownMenuSubContent>
+    </MenuSubmenuPopup>
   );
 }

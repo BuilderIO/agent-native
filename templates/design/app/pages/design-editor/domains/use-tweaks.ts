@@ -2,6 +2,7 @@ import {
   callAction,
   useReconciledState,
 } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { TweakDefinition } from "@shared/api";
 import {
   readTweakSelectionsRevision,
@@ -21,7 +22,6 @@ import {
   type RefObject,
   type SetStateAction,
 } from "react";
-import { toast } from "sonner";
 
 import {
   createDesignSaveOutboxEntry,
@@ -303,10 +303,13 @@ export function useTweaks({
   }, [design?.data]);
   useEffect(() => {
     if (sourceBaseline.status === "unreadable") {
-      toast.warning(t("designEditor.toasts.tweakBaselineUnreadable"), {
-        action: {
-          label: t("designEditor.toasts.resetTweakBaseline"),
+      const baselineToastId = toast.add({
+        color: "warning",
+        title: t("designEditor.toasts.tweakBaselineUnreadable"),
+        actionProps: {
+          children: t("designEditor.toasts.resetTweakBaseline"),
           onClick: () => {
+            toast.close(baselineToastId);
             if (id)
               void callAction("reset-tweak-source-baseline", { designId: id });
           },

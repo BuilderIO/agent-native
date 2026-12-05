@@ -1,9 +1,9 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CodeLayerNode, type CodeLayerTreeNode } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import {
   parseSolidFillLayer,
@@ -619,10 +619,17 @@ export function useEditorLayerActions({
     : undefined;
 
   const [addLocalhostScreenOpen, setAddLocalhostScreenOpen] = useState(false);
-  const handleOpenAddLocalhostScreen = useCallback(
-    () => setAddLocalhostScreenOpen(true),
-    [],
-  );
+  const [addLocalhostScreenPageId, setAddLocalhostScreenPageId] = useState<
+    string | undefined
+  >(undefined);
+  const handleOpenAddLocalhostScreen = useCallback(() => {
+    setAddLocalhostScreenPageId(undefined);
+    setAddLocalhostScreenOpen(true);
+  }, []);
+  const handleOpenAddLocalhostScreenOnPage = useCallback((pageId: string) => {
+    setAddLocalhostScreenPageId(pageId);
+    setAddLocalhostScreenOpen(true);
+  }, []);
   const addLocalhostScreenFallbackPaths = useMemo(() => {
     const paths = new Set<string>();
     for (const screen of overviewScreens) {
@@ -1515,13 +1522,17 @@ export function useEditorLayerActions({
         if (ownerFileId) url.searchParams.set("screen", ownerFileId);
       }
       if (!navigator.clipboard) {
-        toast.error(t("review.copyLinkFailed"));
+        toast.add({ type: "error", title: t("review.copyLinkFailed") });
         return;
       }
       navigator.clipboard
         .writeText(url.toString())
-        .then(() => toast.success(t("review.linkCopied")))
-        .catch(() => toast.error(t("review.copyLinkFailed")));
+        .then(() =>
+          toast.add({ type: "success", title: t("review.linkCopied") }),
+        )
+        .catch(() =>
+          toast.add({ type: "error", title: t("review.copyLinkFailed") }),
+        );
     },
     [codeLayerOwnerByNodeId, files, t],
   );
@@ -1658,6 +1669,8 @@ export function useEditorLayerActions({
     addLocalhostScreenOpen,
     setAddLocalhostScreenOpen,
     handleOpenAddLocalhostScreen,
+    handleOpenAddLocalhostScreenOnPage,
+    addLocalhostScreenPageId,
     addLocalhostScreenFallbackPaths,
     handleAddScreenAffordance,
     activeLocalhostRelPath,

@@ -1,8 +1,34 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { AlignmentPicker } from "@agent-native/toolkit/ui/base-ui/alignment-picker";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
-  IconAdjustmentsHorizontal,
-  IconArrowBackUp,
-  IconArrowsDiagonalMinimize2,
+  GridSizePicker,
+  type GridSize,
+} from "@agent-native/toolkit/ui/base-ui/grid-size-picker";
+import { InspectorGrid } from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  IconArrowForwardUp,
   IconBorderBottom,
   IconBorderLeft,
   IconBorderRight,
@@ -11,9 +37,6 @@ import {
   IconBoxPadding,
   IconCheck,
   IconChevronDown,
-  IconLayoutDistributeHorizontal,
-  IconLayoutDistributeVertical,
-  IconUnlink,
 } from "@tabler/icons-react";
 import {
   Fragment,
@@ -22,61 +45,37 @@ import {
   useState,
 } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-import {
-  INSPECTOR_GRID_ACTION_PAIR_SPAN,
-  INSPECTOR_GRID_PAIR_GUTTER_SPAN,
-  INSPECTOR_GRID_PAIR_SPAN,
-  InspectorGrid,
-  InspectorGridCell,
-} from "../edit-panel/inspector-grid";
+import { SectionIconToggle } from "../edit-panel/inspector-controls";
 import { MIXED_VALUE } from "../edit-panel/selection-helpers";
-import type {
-  AlignmentHorizontal,
-  AlignmentMatrixValue,
-  AlignmentVertical,
-  DistributionAxis,
+import {
+  fromPickerAlignment,
+  toPickerAlignment,
+  type AlignmentMatrixValue,
+  type DistributionAxis,
 } from "./AlignmentMatrix";
 import {
+  FlexSettingsPopover,
+  GridFlowMenu,
+  GridSettingsPopover,
+  type AutoLayoutFlowSettingsValue,
+  type FlowSettingsPatch,
+} from "./AutoLayoutFlowSettings";
+import {
+  IconFlowBlock,
+  IconFlowFlex,
+  IconFlowFreeform,
   IconFlowGrid,
   IconFlowHorizontal,
-  IconFlowNormal,
   IconFlowVertical,
   IconGap,
   IconGapVertical,
   IconPaddingHorizontal,
   IconPaddingVertical,
-  IconSizingFill,
-  IconSizingFixed,
-  IconSizingHug,
   IconSizingMax,
   IconSizingMin,
   IconSizingRemove,
-  IconSizingVariable,
 } from "./design-icons";
 import {
   ScrubInput,
@@ -100,21 +99,7 @@ export type AutoLayoutGridTrackSizing =
   | "auto"
   | "custom";
 
-export const DEFAULT_AUTO_COLUMN_MIN_WIDTH = 160;
-
-const GRID_ROW_SIZING_OPTIONS: AutoLayoutGridTrackSizing[] = [
-  "fill",
-  "hug",
-  "fixed",
-  "custom",
-];
-const GRID_COLUMN_SIZING_OPTIONS: AutoLayoutGridTrackSizing[] = [
-  "fill",
-  "hug",
-  "fixed",
-  "auto",
-  "custom",
-];
+export { DEFAULT_AUTO_COLUMN_MIN_WIDTH } from "./AutoLayoutFlowSettings";
 
 export interface AutoLayoutGridValue {
   columns: number;
@@ -139,7 +124,7 @@ function roundToOneDecimal(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-export type AutoLayoutFlow = "normal" | "vertical" | "horizontal" | "grid";
+export type AutoLayoutFlow = "freeform" | "flex" | "grid" | "block";
 type ResolvedAutoLayoutFlow = AutoLayoutFlow | "mixed";
 
 export interface AutoLayoutPadding {
@@ -212,8 +197,6 @@ export interface AutoLayoutMatrixValue {
   margin?: AutoLayoutMargin;
   marginMixed?: AutoLayoutSidesMixed;
   marginTextValues?: AutoLayoutMarginTextValues;
-  clipContent?: boolean;
-  clipContentMixed?: boolean;
   resolvedSize?: {
     horizontal?: number | null;
     vertical?: number | null;
@@ -223,7 +206,7 @@ export interface AutoLayoutMatrixValue {
     vertical?: boolean;
   };
   gapMixed?: boolean;
-  gapModeMixed?: boolean;
+  gapModeMixed?: boolean | undefined;
   grid?: AutoLayoutGridValue;
   paddingMixed?: {
     top?: boolean;
@@ -239,9 +222,13 @@ export interface AutoLayoutMatrixValue {
     horizontal?: { min?: number | null; max?: number | null };
     vertical?: { min?: number | null; max?: number | null };
   };
-  display?: "flex" | "grid" | "block";
+  display?: "flex" | "grid" | "block" | "freeform";
   flowMixed?: boolean;
+  crossGap?: number;
+  crossGapMixed?: boolean;
+  settings?: AutoLayoutFlowSettingsValue;
   spaceBetween?: boolean;
+  mainAxisFilled?: boolean;
 }
 
 export interface AutoLayoutMatrixLabels {
@@ -271,7 +258,6 @@ export interface AutoLayoutMatrixLabels {
   hug: string;
   fill: string;
   fixed: string;
-  clipContent: string;
   fixedWidth: string;
   fixedHeight: string;
   hugContents: string;
@@ -313,38 +299,13 @@ export interface AutoLayoutMatrixProps {
     meta: ScrubInputChangeMeta | undefined,
     changedSides: Array<keyof AutoLayoutMargin>,
   ) => void;
-  onClipContentChange?: (clipContent: boolean) => void;
-  clipContentSupported?: boolean;
   onDistribute?: (axis: DistributionAxis) => void;
   onGapModeChange?: (mode: "fixed" | "auto", axis: DistributionAxis) => void;
-  onChildSizingChange: (
-    axis: AutoLayoutSizingAxis,
-    sizing: AutoLayoutSizing,
-  ) => void;
-  /** Hugs both axes as one change; without it Resize to fit commits per axis. */
-  onResizeToFit?: () => void;
-  onChildSizeChange?: (
-    axis: AutoLayoutSizingAxis,
-    value: number,
-    meta?: ScrubInputChangeMeta,
-  ) => void;
-  sizeTokenBindings?: Partial<
-    Record<AutoLayoutSizingAxis, Omit<TokenFieldBinding, "extraGroups">>
-  >;
-  onChildMinMaxChange?: (
-    axis: AutoLayoutSizingAxis,
-    kind: "min" | "max",
-    value: number | null,
-    meta?: ScrubInputChangeMeta,
-  ) => void;
-  onApplyVariable?: (axis: AutoLayoutSizingAxis) => void;
   onFlowChange?: (flow: AutoLayoutFlow) => void;
   onDisplayChange?: (display: "flex" | "grid" | "block") => void;
-  availableChildSizing?: Partial<
-    Record<AutoLayoutSizingAxis, AutoLayoutSizing[]>
-  >;
+  onSettingsChange?: (patch: FlowSettingsPatch) => void;
+  onDistributeStretch?: () => void;
   showChildLayoutControls?: boolean;
-  showSizingControls?: boolean;
   labels?: Partial<AutoLayoutMatrixLabels>;
   disabled?: boolean;
   className?: string;
@@ -377,7 +338,6 @@ export const DEFAULT_AUTO_LAYOUT_LABELS: AutoLayoutMatrixLabels = {
   hug: "Hug", // i18n-ignore fallback component label
   fill: "Fill", // i18n-ignore fallback component label
   fixed: "Fixed", // i18n-ignore fallback component label
-  clipContent: "Clip content", // i18n-ignore fallback component label
   fixedWidth: "Fixed width", // i18n-ignore fallback component label
   fixedHeight: "Fixed height", // i18n-ignore fallback component label
   hugContents: "Hug contents", // i18n-ignore fallback component label
@@ -394,14 +354,19 @@ export const DEFAULT_AUTO_LAYOUT_LABELS: AutoLayoutMatrixLabels = {
   removeConstraint: "Remove", // i18n-ignore fallback component label
 };
 
+const CROSS_ALIGN_CSS: Record<string, string> = {
+  start: "flex-start",
+  end: "flex-end",
+};
+
 const SIZING_OPTIONS: AutoLayoutSizing[] = ["hug", "fill", "fixed"];
 
 function getFlowOption(value: AutoLayoutMatrixValue): ResolvedAutoLayoutFlow {
   if (value.flowMixed) return "mixed";
-  if (value.display === "block") return "normal";
+  if (value.display === "freeform") return "freeform";
+  if (value.display === "block") return "block";
   if (value.display === "grid") return "grid";
-  if (value.direction === "vertical") return "vertical";
-  return "horizontal";
+  return "flex";
 }
 
 export function AutoLayoutMatrix({
@@ -414,346 +379,234 @@ export function AutoLayoutMatrix({
   onPaddingChange,
   onPaddingLinkedChange,
   onMarginChange,
-  onClipContentChange,
-  clipContentSupported = true,
   onDistribute,
   onGapModeChange,
-  onChildSizingChange,
-  onResizeToFit,
-  onChildMinMaxChange,
-  onApplyVariable,
   onFlowChange,
   onDisplayChange,
-  onChildSizeChange,
-  sizeTokenBindings,
-  availableChildSizing,
+  onSettingsChange,
+  onDistributeStretch,
   showChildLayoutControls = true,
-  showSizingControls = true,
   labels,
   disabled = false,
   className,
 }: AutoLayoutMatrixProps) {
   const copy = { ...DEFAULT_AUTO_LAYOUT_LABELS, ...labels };
 
+  const t = useT();
   const activeFlow = getFlowOption(value);
-  const isBlock = activeFlow === "normal";
-  const canResizeToFit =
-    (availableChildSizing?.horizontal ?? SIZING_OPTIONS).includes("hug") &&
-    (availableChildSizing?.vertical ?? SIZING_OPTIONS).includes("hug");
+  const isFreeform = activeFlow === "freeform";
+  const isBlock = activeFlow === "block";
+  const isGridFlow = activeFlow === "grid";
+  const isFlex = activeFlow === "flex";
 
   const selectFlow = (flow: AutoLayoutFlow) => {
     if (onFlowChange) {
       onFlowChange(flow);
       return;
     }
-    if (flow === "normal") {
-      onDisplayChange?.("block");
-      return;
-    }
-    onDisplayChange?.(flow === "grid" ? "grid" : "flex");
-    if (flow === "vertical") {
-      onDirectionChange("vertical");
-      onWrapChange("nowrap");
-    } else if (flow === "horizontal") {
-      onDirectionChange("horizontal");
-      onWrapChange("nowrap");
-    } else {
-      // Grid tracks are controlled independently below.
-    }
+    onDisplayChange?.(
+      flow === "grid" ? "grid" : flow === "flex" ? "flex" : "block",
+    );
   };
 
+  const settings = value.settings;
+  const settingsPatch = (patch: FlowSettingsPatch) => onSettingsChange?.(patch);
+  let settingsAction: ReactNode = null;
+  if (onSettingsChange && settings && isFlex) {
+    settingsAction = (
+      <FlexSettingsPopover
+        settings={settings}
+        direction={value.direction}
+        wrap={value.wrap}
+        alignment={value.alignment}
+        disabled={disabled}
+        onSettingsChange={settingsPatch}
+        onDistributionPacked={() =>
+          onGapModeChange
+            ? onGapModeChange("fixed", value.direction)
+            : settingsPatch({ justifyContent: "flex-start" })
+        }
+        onAlignmentChange={onAlignmentChange}
+      />
+    );
+  } else if (onSettingsChange && settings && isGridFlow && value.grid) {
+    const grid = value.grid;
+    settingsAction = (
+      <GridSettingsPopover
+        grid={grid}
+        settings={settings}
+        disabled={disabled || !onGridChange}
+        onSettingsChange={settingsPatch}
+        onGridChange={(patch, meta) =>
+          onGridChange?.({ ...grid, ...patch }, meta)
+        }
+      />
+    );
+  }
+
+  const crossGapProperty =
+    value.direction === "horizontal" ? "rowGap" : "columnGap";
+
   return (
-    <TooltipProvider delayDuration={250}>
+    <TooltipProvider delay={250}>
       <div className={cn("space-y-2", className)}>
         {showChildLayoutControls ? (
-          <InspectorGrid
-            className="design-sidebar-property-grid items-center"
-            layout={value.flowMixed ? "label-field-action" : "field-action"}
-          >
+          <InspectorGrid className="items-center">
             {value.flowMixed ? (
-              <InspectorGridCell span={28}>
-                <span className="!text-[11px] text-muted-foreground">
-                  {MIXED_VALUE}
-                </span>
-              </InspectorGridCell>
-            ) : null}
-            <InspectorGridCell span={24}>
-              <div
-                data-flow-value={activeFlow}
-                className="flex h-6 w-full items-center gap-0.5 rounded-md bg-[var(--design-editor-control-bg)] p-0.5"
-              >
-                <FlowButton
-                  label={"Normal flow" /* i18n-ignore design inspector label */}
-                  active={activeFlow === "normal"}
-                  disabled={disabled}
-                  onClick={() => selectFlow("normal")}
-                >
-                  <IconFlowNormal className="size-4" />
-                </FlowButton>
-                <FlowButton
-                  label={copy.vertical}
-                  active={activeFlow === "vertical"}
-                  disabled={disabled}
-                  onClick={() => selectFlow("vertical")}
-                >
-                  <IconFlowVertical className="size-4" />
-                </FlowButton>
-                <FlowButton
-                  label={copy.horizontal}
-                  active={activeFlow === "horizontal"}
-                  disabled={disabled}
-                  onClick={() => selectFlow("horizontal")}
-                >
-                  <IconFlowHorizontal className="size-4" />
-                </FlowButton>
-                <FlowButton
-                  label={"Grid" /* i18n-ignore design inspector label */}
-                  active={activeFlow === "grid"}
-                  disabled={disabled}
-                  onClick={() => selectFlow("grid")}
-                >
-                  <IconFlowGrid className="size-4" />
-                </FlowButton>
+              <div className="min-w-0 col-span-3">
+                <Text color="gray">{MIXED_VALUE}</Text>
               </div>
-            </InspectorGridCell>
-            <InspectorGridCell span={4} className="flex justify-center">
-              {/* Swap axis: flips between horizontal/vertical flex flow
-                  without forcing a specific direction. Previously this
-                  unconditionally called selectFlow("horizontal"), silently
-                  destroying an authored vertical/grid/normal-flow layout
-                  every time it was clicked regardless of the current state
-                  (there's no stashed "authored" value to restore to, so a
-                  true reset isn't possible) — swapping is the one action
-                  here that's both non-destructive and matches what an
-                  undo/reverse-style icon implies. */}
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    disabled={disabled}
-                    aria-label={
-                      "Swap flow direction" /* i18n-ignore inspector tooltip */
-                    }
-                    onClick={() =>
-                      selectFlow(
-                        activeFlow === "vertical" ? "horizontal" : "vertical",
-                      )
-                    }
-                    className="size-6 shrink-0 rounded-md text-muted-foreground hover:bg-[var(--design-editor-control-bg)] hover:text-foreground"
-                  >
-                    <IconArrowBackUp className="size-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  {"Swap flow direction" /* i18n-ignore inspector tooltip */}
-                </TooltipContent>
-              </Tooltip>
-            </InspectorGridCell>
-          </InspectorGrid>
-        ) : null}
-
-        {showSizingControls ? (
-          <InspectorGrid
-            className="design-sidebar-property-grid items-start"
-            layout={canResizeToFit ? "action-pair" : "pair"}
-          >
-            <InspectorGridCell span={11}>
-              <SizingField
-                axis="W"
-                sizingAxis="horizontal"
-                value={value.childSizing.horizontal}
-                resolvedSize={value.resolvedSize?.horizontal}
-                mixed={Boolean(value.mixedSize?.horizontal)}
-                minMax={value.childMinMax?.horizontal}
-                options={resolveSizingOptions(
-                  availableChildSizing?.horizontal,
-                  value.childSizing.horizontal,
-                )}
-                labels={copy}
-                disabled={disabled}
-                onChange={(next) => onChildSizingChange("horizontal", next)}
-                onSizeChange={
-                  onChildSizeChange
-                    ? (px, meta) => onChildSizeChange("horizontal", px, meta)
-                    : undefined
-                }
-                onMinMaxChange={onChildMinMaxChange}
-                onApplyVariable={onApplyVariable}
-                tokenBinding={sizeTokenBindings?.horizontal}
-              />
-            </InspectorGridCell>
-            <InspectorGridCell span={1} ariaHidden />
-            <InspectorGridCell span={11}>
-              <SizingField
-                axis="H"
-                sizingAxis="vertical"
-                value={value.childSizing.vertical}
-                resolvedSize={value.resolvedSize?.vertical}
-                mixed={Boolean(value.mixedSize?.vertical)}
-                minMax={value.childMinMax?.vertical}
-                options={resolveSizingOptions(
-                  availableChildSizing?.vertical,
-                  value.childSizing.vertical,
-                )}
-                labels={copy}
-                disabled={disabled}
-                onChange={(next) => onChildSizingChange("vertical", next)}
-                onSizeChange={
-                  onChildSizeChange
-                    ? (px, meta) => onChildSizeChange("vertical", px, meta)
-                    : undefined
-                }
-                onMinMaxChange={onChildMinMaxChange}
-                onApplyVariable={onApplyVariable}
-                tokenBinding={sizeTokenBindings?.vertical}
-              />
-            </InspectorGridCell>
-            {canResizeToFit ? <InspectorGridCell span={1} ariaHidden /> : null}
-            {canResizeToFit ? (
-              <InspectorGridCell span={4} className="flex justify-center">
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      disabled={disabled}
-                      aria-label={
-                        "Resize to fit" /* i18n-ignore inspector tooltip */
-                      }
-                      onClick={() => {
-                        if (onResizeToFit) {
-                          onResizeToFit();
-                          return;
-                        }
-                        onChildSizingChange("horizontal", "hug");
-                        onChildSizingChange("vertical", "hug");
-                      }}
-                      className="size-6 rounded-md text-muted-foreground hover:bg-[var(--design-editor-control-bg)] hover:text-foreground"
-                    >
-                      <IconArrowsDiagonalMinimize2 className="size-4" />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    {"Resize to fit" /* i18n-ignore inspector tooltip */}
-                  </TooltipContent>
-                </Tooltip>
-              </InspectorGridCell>
             ) : null}
+            <div className="min-w-0 col-span-2">
+              <SegmentedControl
+                className="w-full"
+                data-flow-value={activeFlow}
+                aria-label={t("editPanel.flowSettings.flow")}
+                value={activeFlow}
+                disabled={disabled}
+                onValueChange={(next) => selectFlow(next as AutoLayoutFlow)}
+              >
+                <FlowItem
+                  value="freeform"
+                  label={t("editPanel.flowSettings.freeform")}
+                >
+                  <IconFlowFreeform />
+                </FlowItem>
+                <FlowItem value="flex" label={t("editPanel.flowSettings.flex")}>
+                  <IconFlowFlex />
+                </FlowItem>
+                <FlowItem value="grid" label={t("editPanel.flowSettings.grid")}>
+                  <IconFlowGrid />
+                </FlowItem>
+                <FlowItem
+                  value="block"
+                  label={t("editPanel.flowSettings.block")}
+                >
+                  <IconFlowBlock />
+                </FlowItem>
+              </SegmentedControl>
+            </div>
+            <div className="flex justify-center">{settingsAction}</div>
           </InspectorGrid>
         ) : null}
 
-        {showChildLayoutControls &&
-        !isBlock &&
-        activeFlow === "grid" &&
-        value.grid ? (
+        {showChildLayoutControls && isGridFlow && value.grid ? (
           <GridControls
             value={value.grid}
             onChange={onGridChange}
             onGapChange={onGapChange}
-            alignment={value.alignment}
-            alignmentMixed={value.alignmentMixed}
-            onAlignmentChange={onAlignmentChange}
-            direction={value.direction}
+            onFlowChange={
+              onSettingsChange
+                ? (gridAutoFlow) => onSettingsChange({ gridAutoFlow })
+                : undefined
+            }
+            gridAutoFlow={value.settings?.styles.gridAutoFlow}
+            gridAutoFlowMixed={Boolean(value.settings?.mixed.gridAutoFlow)}
             disabled={disabled}
           />
         ) : null}
 
-        {showChildLayoutControls && !isBlock && activeFlow !== "grid" ? (
-          <InspectorGrid className="items-start" layout="pair-flow">
-            <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-              <div className="design-sidebar-property-group">
-                <div className="flex items-center justify-between gap-2">
-                  <ControlLabel>
-                    {"Alignment" /* i18n-ignore design inspector label */}
-                  </ControlLabel>
-                  {value.alignmentMixed ? (
-                    <span className="!text-[11px] text-muted-foreground">
-                      {"Mixed" /* i18n-ignore design mixed value */}
-                    </span>
-                  ) : null}
-                </div>
-                <CompactAlignmentMatrix
-                  value={value.alignment}
-                  mixed={value.alignmentMixed}
-                  onChange={onAlignmentChange}
-                  direction={value.direction}
-                  disabled={disabled}
-                  onDistribute={onDistribute}
-                />
-              </div>
-            </InspectorGridCell>
-
-            <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-              <div className="design-sidebar-property-group">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-1">
-                    <ControlLabel>{copy.gap}</ControlLabel>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <kbd
-                      aria-hidden="true"
-                      className="rounded border border-border/60 px-1 font-mono text-[9px] text-muted-foreground/70"
-                    >
-                      A
-                    </kbd>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          disabled={disabled}
-                          aria-label={
-                            "Advanced gap settings" /* i18n-ignore inspector tooltip */
-                          }
-                          onClick={() => onDistribute?.(value.direction)}
-                          className="size-4 shrink-0 rounded text-muted-foreground hover:bg-[var(--design-editor-control-bg)] hover:text-foreground"
-                        >
-                          <IconAdjustmentsHorizontal className="size-3.5" />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        {
-                          "Advanced gap settings" /* i18n-ignore inspector tooltip */
-                        }
-                      </TooltipContent>
-                    </Tooltip>
-                  </div>
-                </div>
+        {showChildLayoutControls && !isFreeform && !isBlock && !isGridFlow ? (
+          <InspectorGrid className="items-start">
+            <div className="row-span-3 min-w-0">
+              <CompactAlignmentMatrix
+                value={value.alignment}
+                mixed={value.alignmentMixed}
+                onChange={onAlignmentChange}
+                direction={value.direction}
+                disabled={disabled}
+                onDistribute={onDistribute}
+                spaceBetween={
+                  Boolean(value.spaceBetween) && !value.gapModeMixed
+                }
+                mainAxisFilled={Boolean(value.mainAxisFilled)}
+                crossStretch={value.settings?.styles.alignItems === "stretch"}
+                onDistributeStretch={onDistributeStretch}
+                onFixedGap={
+                  onGapModeChange
+                    ? () => onGapModeChange("fixed", value.direction)
+                    : undefined
+                }
+                onCrossAlign={
+                  onSettingsChange
+                    ? (align) =>
+                        onSettingsChange({
+                          alignItems: CROSS_ALIGN_CSS[align] ?? align,
+                        })
+                    : undefined
+                }
+              />
+            </div>
+            <SegmentedControl
+              className="min-w-0"
+              aria-label={copy.direction}
+              value={value.direction}
+              disabled={disabled}
+              onValueChange={(next) =>
+                onDirectionChange(next as AutoLayoutDirection)
+              }
+            >
+              <FlowItem value="horizontal" label={copy.horizontal}>
+                <IconFlowHorizontal />
+              </FlowItem>
+              <FlowItem value="vertical" label={copy.vertical}>
+                <IconFlowVertical />
+              </FlowItem>
+            </SegmentedControl>
+            <div className="flex justify-center">
+              <SectionIconToggle
+                label={copy.wrap}
+                active={value.wrap === "wrap"}
+                disabled={disabled}
+                onClick={() =>
+                  onWrapChange(value.wrap === "wrap" ? "nowrap" : "wrap")
+                }
+              >
+                <IconArrowForwardUp />
+              </SectionIconToggle>
+            </div>
+            <div className="col-start-2 min-w-0">
+              <GapField
+                value={value.gap}
+                mixed={value.gapMixed}
+                onGapChange={onGapChange}
+                onDistribute={onDistribute}
+                onGapModeChange={onGapModeChange}
+                label={copy.gap}
+                icon={
+                  value.direction === "horizontal" ? IconGap : IconGapVertical
+                }
+                disabled={disabled}
+                direction={value.direction}
+                gapMode={value.spaceBetween ? "auto" : "fixed"}
+                gapModeMixed={value.gapModeMixed}
+              />
+            </div>
+            {value.wrap === "wrap" && value.crossGap !== undefined ? (
+              <div className="col-start-2 min-w-0">
                 <GapField
-                  value={value.gap}
-                  mixed={value.gapMixed}
-                  onGapChange={onGapChange}
-                  onDistribute={onDistribute}
-                  onGapModeChange={onGapModeChange}
-                  label={copy.gap}
+                  value={value.crossGap}
+                  mixed={value.crossGapMixed}
+                  onGapChange={(gap, meta) =>
+                    onGapChange(gap, meta, crossGapProperty)
+                  }
+                  label={
+                    value.direction === "horizontal"
+                      ? t("editPanel.flowSettings.rowGap")
+                      : t("editPanel.flowSettings.columnGap")
+                  }
+                  icon={
+                    value.direction === "horizontal" ? IconGapVertical : IconGap
+                  }
                   disabled={disabled}
                   direction={value.direction}
-                  gapMode={value.spaceBetween ? "auto" : "fixed"}
-                  gapModeMixed={value.gapModeMixed}
                 />
-                {activeFlow === "horizontal" ? (
-                  <label className="flex items-center gap-2 !text-[11px] text-foreground">
-                    <Checkbox
-                      checked={value.wrap === "wrap"}
-                      disabled={disabled}
-                      onCheckedChange={(checked) =>
-                        onWrapChange(checked === true ? "wrap" : "nowrap")
-                      }
-                      className="size-3.5 rounded-[3px] [&_svg]:size-3"
-                    />
-                    <span>{copy.wrap}</span>
-                  </label>
-                ) : null}
               </div>
-            </InspectorGridCell>
+            ) : null}
           </InspectorGrid>
         ) : null}
 
-        {showChildLayoutControls ? (
+        {showChildLayoutControls && !isFreeform ? (
           <FourSideSpacingProperties
             label={copy.padding}
             value={value.padding}
@@ -774,7 +627,7 @@ export function AutoLayoutMatrix({
           />
         ) : null}
 
-        {showChildLayoutControls && value.margin ? (
+        {showChildLayoutControls && !isFreeform && value.margin ? (
           <MarginProperties
             value={value.margin}
             mixed={value.marginMixed}
@@ -785,28 +638,6 @@ export function AutoLayoutMatrix({
             }
             disabled={disabled}
           />
-        ) : null}
-
-        {showChildLayoutControls && clipContentSupported ? (
-          <InspectorGrid>
-            <InspectorGridCell span={28}>
-              <label className="flex h-6 cursor-pointer items-center gap-2 !text-[11px] text-foreground">
-                <Checkbox
-                  checked={
-                    value.clipContentMixed
-                      ? "indeterminate"
-                      : Boolean(value.clipContent)
-                  }
-                  disabled={disabled}
-                  onCheckedChange={(checked) =>
-                    onClipContentChange?.(checked === true)
-                  }
-                  className="size-3.5 rounded-[3px] [&_svg]:size-3"
-                />
-                <span>{copy.clipContent}</span>
-              </label>
-            </InspectorGridCell>
-          </InspectorGrid>
         ) : null}
       </div>
     </TooltipProvider>
@@ -821,40 +652,26 @@ function resolveSizingOptions(
   return available.includes(current) ? available : [...available, current];
 }
 
-const ALIGNMENT_CELLS: Array<{
-  horizontal: AlignmentHorizontal;
-  vertical: AlignmentVertical;
-}> = [
-  { horizontal: "left", vertical: "top" },
-  { horizontal: "center", vertical: "top" },
-  { horizontal: "right", vertical: "top" },
-  { horizontal: "left", vertical: "middle" },
-  { horizontal: "center", vertical: "middle" },
-  { horizontal: "right", vertical: "middle" },
-  { horizontal: "left", vertical: "bottom" },
-  { horizontal: "center", vertical: "bottom" },
-  { horizontal: "right", vertical: "bottom" },
-];
-
 function GridControls({
   value,
   onChange,
   onGapChange,
-  alignment,
-  alignmentMixed,
-  onAlignmentChange,
-  direction,
+  onFlowChange,
+  gridAutoFlow,
+  gridAutoFlowMixed,
   disabled,
 }: {
   value: AutoLayoutGridValue;
-  onChange?: (value: AutoLayoutGridValue, meta?: ScrubInputChangeMeta) => void;
+  onChange?:
+    | ((value: AutoLayoutGridValue, meta?: ScrubInputChangeMeta) => void)
+    | undefined;
   onGapChange: AutoLayoutMatrixProps["onGapChange"];
-  alignment: AlignmentMatrixValue;
-  alignmentMixed?: boolean;
-  onAlignmentChange: (alignment: AlignmentMatrixValue) => void;
-  direction: AutoLayoutDirection;
+  onFlowChange?: ((gridAutoFlow: string) => void) | undefined;
+  gridAutoFlow?: string | undefined;
+  gridAutoFlowMixed: boolean;
   disabled: boolean;
 }) {
+  const t = useT();
   const locked = disabled || !onChange;
   const update = (
     patch: Partial<AutoLayoutGridValue>,
@@ -862,74 +679,53 @@ function GridControls({
   ) => onChange?.({ ...value, ...patch }, meta);
 
   return (
-    <div className="design-sidebar-property-group">
-      <InspectorGrid className="items-center">
-        <InspectorGridCell span={12}>
-          <ControlLabel>
-            {"Grid" /* i18n-ignore design inspector label */}
-          </ControlLabel>
-        </InspectorGridCell>
-        <InspectorGridCell span={16}>
-          <div className="flex items-center justify-between gap-1.5">
-            <ControlLabel>
-              {"Gap" /* i18n-ignore design inspector label */}
-            </ControlLabel>
-            <GridAdvancedPopover
-              value={value}
-              update={update}
-              alignment={alignment}
-              alignmentMixed={alignmentMixed}
-              onAlignmentChange={onAlignmentChange}
-              direction={direction}
-              disabled={locked}
-            />
-          </div>
-        </InspectorGridCell>
-      </InspectorGrid>
-      <InspectorGrid className="items-start">
-        <InspectorGridCell span={12}>
-          <GridTrackMatrix
-            columns={value.columns}
-            rows={value.rows}
-            mixed={Boolean(value.columnsMixed || value.rowsMixed)}
-            disabled={
-              locked ||
-              Boolean(value.columnSizingUnknown || value.rowSizingUnknown) ||
-              value.columnSizing === "custom" ||
-              value.rowSizing === "custom"
-            }
-            onChange={(columns, rows, meta) => update({ columns, rows }, meta)}
+    <InspectorGrid className="items-start">
+      <div className="row-span-3 min-w-0">
+        <GridTrackMatrix
+          columns={value.columns}
+          rows={value.rows}
+          mixed={Boolean(value.columnsMixed || value.rowsMixed)}
+          disabled={
+            locked ||
+            Boolean(value.columnSizingUnknown || value.rowSizingUnknown) ||
+            value.columnSizing === "custom" ||
+            value.rowSizing === "custom"
+          }
+          onChange={(columns, rows, meta) => update({ columns, rows }, meta)}
+        />
+      </div>
+      <div className="min-w-0">
+        <GridGapField
+          icon={IconGap}
+          label={t("editPanel.flowSettings.columnGap")}
+          value={value.columnGap}
+          mixed={value.columnGapMixed}
+          disabled={disabled}
+          onChange={(gap, meta) => onGapChange(gap, meta, "columnGap")}
+        />
+      </div>
+      <div className="flex justify-center">
+        {onFlowChange ? (
+          <GridFlowMenu
+            value={gridAutoFlow}
+            mixed={gridAutoFlowMixed}
+            disabled={disabled}
+            onChange={onFlowChange}
           />
-        </InspectorGridCell>
-        <InspectorGridCell span={16}>
-          <div className="design-sidebar-property-group">
-            <GridGapField
-              icon={IconGap}
-              label={"Column gap" /* i18n-ignore design inspector label */}
-              value={value.columnGap}
-              mixed={value.columnGapMixed}
-              disabled={disabled}
-              onChange={(gap, meta) => onGapChange(gap, meta, "columnGap")}
-            />
-            <GridGapField
-              icon={IconGapVertical}
-              label={"Row gap" /* i18n-ignore design inspector label */}
-              value={value.rowGap}
-              mixed={value.rowGapMixed}
-              disabled={disabled}
-              onChange={(gap, meta) => onGapChange(gap, meta, "rowGap")}
-            />
-          </div>
-        </InspectorGridCell>
-      </InspectorGrid>
-    </div>
+        ) : null}
+      </div>
+      <div className="col-start-2 min-w-0">
+        <GridGapField
+          icon={IconGapVertical}
+          label={t("editPanel.flowSettings.rowGap")}
+          value={value.rowGap}
+          mixed={value.rowGapMixed}
+          disabled={disabled}
+          onChange={(gap, meta) => onGapChange(gap, meta, "rowGap")}
+        />
+      </div>
+    </InspectorGrid>
   );
-}
-
-const GRID_MATRIX_MAX = 6;
-
-function gridMatrixExtent(count: number): number {
-  return Math.min(GRID_MATRIX_MAX, Math.max(3, Math.round(count) + 1));
 }
 
 function GridTrackMatrix({
@@ -945,69 +741,28 @@ function GridTrackMatrix({
   disabled: boolean;
   onChange: (columns: number, rows: number, meta: ScrubInputChangeMeta) => void;
 }) {
-  const [hovered, setHovered] = useState<{
-    columns: number;
-    rows: number;
-  } | null>(null);
-  const shown = hovered ?? { columns, rows };
-  const columnCount = gridMatrixExtent(Math.max(shown.columns, columns));
-  const rowCount = gridMatrixExtent(Math.max(shown.rows, rows));
-
   return (
-    <div
-      className={cn(
-        "relative w-full max-w-[96px] select-none",
-        disabled && "pointer-events-none opacity-40",
-      )}
-      onPointerLeave={() => setHovered(null)}
-    >
-      <div
-        className="grid overflow-hidden rounded-md border border-border/70 bg-[var(--design-editor-control-bg)]"
-        style={{
-          gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
-        }}
-      >
-        {Array.from({ length: columnCount * rowCount }, (_, index) => {
-          const cellColumn = (index % columnCount) + 1;
-          const cellRow = Math.floor(index / columnCount) + 1;
-          const covered =
-            cellColumn <= shown.columns && cellRow <= shown.rows && !mixed;
-          return (
-            <button
-              key={`${cellColumn}:${cellRow}`}
-              type="button"
-              disabled={disabled}
-              aria-label={
-                `${cellColumn} × ${cellRow}` /* i18n-ignore design inspector label */
-              }
-              className={cn(
-                "aspect-square border-[0.5px] border-border/50",
-                covered
-                  ? "bg-[var(--design-editor-accent-color)]/25"
-                  : "bg-transparent hover:bg-foreground/10",
-              )}
-              onPointerEnter={() =>
-                setHovered({ columns: cellColumn, rows: cellRow })
-              }
-              onClick={() => {
-                setHovered(null);
-                onChange(cellColumn, cellRow, {
-                  source: "commit",
-                  phase: "commit",
-                });
-              }}
-            />
-          );
-        })}
-      </div>
-      <span
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-sm bg-[var(--design-editor-panel-bg)]/90 px-1 !text-[10px] tabular-nums text-foreground"
-        data-grid-track-readout
-      >
-        {mixed
-          ? "Mixed" /* i18n-ignore design mixed value */
-          : `${Math.round(shown.columns)} × ${Math.round(shown.rows)}`}
-      </span>
+    <div className="space-y-1">
+      <GridSizePicker
+        fill
+        disabled={disabled}
+        value={{ columns, rows }}
+        onValueChange={(next: GridSize) =>
+          onChange(
+            next.columns,
+            typeof next.rows === "number" ? next.rows : rows,
+            {
+              source: "commit",
+              phase: "commit",
+            },
+          )
+        }
+      />
+      {mixed ? (
+        <Text color="gray" data-grid-track-readout>
+          {"Mixed"}
+        </Text>
+      ) : null}
     </div>
   );
 }
@@ -1023,7 +778,7 @@ function GridGapField({
   icon: (props: { className?: string }) => ReactNode;
   label: string;
   value: number;
-  mixed?: boolean;
+  mixed?: boolean | undefined;
   disabled: boolean;
   onChange: (value: number, meta: ScrubInputChangeMeta) => void;
 }) {
@@ -1033,6 +788,7 @@ function GridGapField({
       ariaLabel={label}
       tooltipLabel={label}
       icon={icon}
+      prefix="icon"
       value={value}
       mixed={mixed}
       onChange={onChange}
@@ -1041,234 +797,7 @@ function GridGapField({
       step={1}
       precision={0}
       disabled={disabled}
-      className="min-w-0 gap-0 rounded-md bg-[var(--design-editor-control-bg)]"
-      labelClassName="h-6 w-6 shrink-0 justify-center gap-0 rounded-l-md rounded-r-none text-muted-foreground [&>span]:hidden"
-      inputClassName="h-6 border-0 bg-transparent px-1 !text-[11px] shadow-none focus-visible:ring-0"
     />
-  );
-}
-
-function GridAdvancedPopover({
-  value,
-  update,
-  alignment,
-  alignmentMixed,
-  onAlignmentChange,
-  direction,
-  disabled,
-}: {
-  value: AutoLayoutGridValue;
-  update: (
-    patch: Partial<AutoLayoutGridValue>,
-    meta?: ScrubInputChangeMeta,
-  ) => void;
-  alignment: AlignmentMatrixValue;
-  alignmentMixed?: boolean;
-  onAlignmentChange: (alignment: AlignmentMatrixValue) => void;
-  direction: AutoLayoutDirection;
-  disabled: boolean;
-}) {
-  const settingsLabel = "Grid settings" /* i18n-ignore inspector tooltip */;
-  return (
-    <Popover>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <PopoverTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              disabled={disabled}
-              aria-label={settingsLabel}
-              className="size-6 shrink-0 rounded-md text-muted-foreground hover:bg-[var(--design-editor-control-bg)] hover:text-foreground"
-            >
-              <IconAdjustmentsHorizontal className="size-3.5" />
-            </Button>
-          </PopoverTrigger>
-        </TooltipTrigger>
-        <TooltipContent>{settingsLabel}</TooltipContent>
-      </Tooltip>
-      <PopoverContent align="end" sideOffset={6} className="w-56 space-y-2 p-3">
-        <div className="grid grid-cols-2 gap-1.5">
-          <GridNumberField
-            label={"Columns" /* i18n-ignore design inspector label */}
-            value={value.columns}
-            mixed={value.columnsMixed}
-            min={1}
-            max={24}
-            onChange={(columns, meta) => update({ columns }, meta)}
-            disabled={
-              disabled ||
-              Boolean(value.columnSizingUnknown) ||
-              value.columnSizing === "custom"
-            }
-          />
-          <GridNumberField
-            label={"Rows" /* i18n-ignore design inspector label */}
-            value={value.rows}
-            mixed={value.rowsMixed}
-            min={1}
-            max={24}
-            onChange={(rows, meta) => update({ rows }, meta)}
-            disabled={
-              disabled ||
-              Boolean(value.rowSizingUnknown) ||
-              value.rowSizing === "custom"
-            }
-          />
-        </div>
-        <div className="grid grid-cols-2 gap-1.5">
-          <GridTrackPicker
-            label={"Column sizing" /* i18n-ignore design inspector label */}
-            value={value.columnSizing}
-            options={GRID_COLUMN_SIZING_OPTIONS}
-            fixedSize={value.columnSize}
-            disabled={
-              disabled ||
-              Boolean(value.columnsMixed && value.columnSizingUnknown)
-            }
-            onChange={(columnSizing) => update({ columnSizing })}
-            onFixedSizeChange={(columnSize, meta) =>
-              update({ columnSize }, meta)
-            }
-          />
-          <GridTrackPicker
-            label={"Row sizing" /* i18n-ignore design inspector label */}
-            value={value.rowSizing}
-            options={GRID_ROW_SIZING_OPTIONS}
-            fixedSize={value.rowSize}
-            disabled={
-              disabled || Boolean(value.rowsMixed && value.rowSizingUnknown)
-            }
-            onChange={(rowSizing) => update({ rowSizing })}
-            onFixedSizeChange={(rowSize, meta) => update({ rowSize }, meta)}
-          />
-        </div>
-        <div className="space-y-1.5">
-          <ControlLabel>
-            {"Cell alignment" /* i18n-ignore design inspector label */}
-          </ControlLabel>
-          <CompactAlignmentMatrix
-            value={alignment}
-            mixed={alignmentMixed}
-            onChange={onAlignmentChange}
-            direction={direction}
-            disabled={disabled}
-          />
-        </div>
-      </PopoverContent>
-    </Popover>
-  );
-}
-
-function GridNumberField({
-  label,
-  value,
-  mixed,
-  min,
-  max,
-  unit,
-  onChange,
-  disabled,
-}: {
-  label: string;
-  value: number;
-  mixed?: boolean;
-  min: number;
-  max?: number;
-  unit?: string;
-  onChange: (value: number, meta: ScrubInputChangeMeta) => void;
-  disabled: boolean;
-}) {
-  return (
-    <ScrubInput
-      label={label}
-      ariaLabel={label}
-      tooltipLabel={label}
-      value={value}
-      mixed={mixed}
-      onChange={onChange}
-      unit={unit}
-      min={min}
-      max={max}
-      step={1}
-      precision={0}
-      disabled={disabled}
-      className="w-full min-w-0 gap-0 rounded-md bg-[var(--design-editor-control-bg)]"
-      labelClassName="h-6 max-w-[56px] justify-start overflow-hidden px-1.5 !text-[10px] text-muted-foreground [&>svg]:hidden"
-      inputClassName="h-6 border-0 bg-transparent px-1 !text-[11px] shadow-none focus-visible:ring-0"
-    />
-  );
-}
-
-function GridTrackPicker({
-  label,
-  value,
-  options,
-  fixedSize,
-  disabled,
-  onChange,
-  onFixedSizeChange,
-}: {
-  label: string;
-  value: AutoLayoutGridTrackSizing;
-  options: AutoLayoutGridTrackSizing[];
-  fixedSize?: number;
-  disabled: boolean;
-  onChange: (value: AutoLayoutGridTrackSizing) => void;
-  onFixedSizeChange: (value: number, meta: ScrubInputChangeMeta) => void;
-}) {
-  const t = useT();
-  const optionLabel = (option: AutoLayoutGridTrackSizing) =>
-    option === "auto" ? t("editPanel.labels.gridColumnsAuto") : option;
-  const minWidthLabel = t("editPanel.labels.gridColumnMinWidth");
-  return (
-    <div className="min-w-0 space-y-1">
-      <span className="block truncate !text-[10px] text-muted-foreground">
-        {label}
-      </span>
-      <div className="flex h-6 w-full min-w-0 rounded-md bg-[var(--design-editor-control-bg)]">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              disabled={disabled}
-              aria-label={label}
-              className="h-6 min-w-0 flex-1 justify-start rounded-md px-2 !text-[11px] font-normal capitalize"
-            >
-              {optionLabel(value)}
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start">
-            {options.map((option) => (
-              <DropdownMenuItem key={option} onSelect={() => onChange(option)}>
-                <span className="capitalize">{optionLabel(option)}</span>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        {value === "fixed" || value === "auto" ? (
-          <ScrubInput
-            label={value === "auto" ? minWidthLabel : label}
-            ariaLabel={value === "auto" ? minWidthLabel : `${label} size`}
-            tooltipLabel={value === "auto" ? minWidthLabel : undefined}
-            value={
-              fixedSize ??
-              (value === "auto" ? DEFAULT_AUTO_COLUMN_MIN_WIDTH : 100)
-            }
-            onChange={onFixedSizeChange}
-            unit="px"
-            min={0}
-            precision={0}
-            disabled={disabled}
-            className="h-6 w-14 min-w-0 gap-0"
-            labelClassName="hidden"
-            inputClassName="h-6 border-0 bg-transparent px-1 !text-[11px] shadow-none focus-visible:ring-0"
-          />
-        ) : null}
-      </div>
-    </div>
   );
 }
 
@@ -1279,224 +808,77 @@ function CompactAlignmentMatrix({
   direction,
   disabled,
   onDistribute,
+  spaceBetween = false,
+  mainAxisFilled = false,
+  crossStretch = false,
+  onFixedGap,
+  onCrossAlign,
+  onDistributeStretch,
 }: {
   value: AlignmentMatrixValue;
-  mixed?: boolean;
+  mixed?: boolean | undefined;
   onChange: (value: AlignmentMatrixValue) => void;
   direction: AutoLayoutDirection;
   disabled: boolean;
-  onDistribute?: (axis: DistributionAxis) => void;
+  onDistribute?: ((axis: DistributionAxis) => void) | undefined;
+  spaceBetween?: boolean;
+  mainAxisFilled?: boolean;
+  crossStretch?: boolean;
+  onFixedGap?: (() => void) | undefined;
+  onCrossAlign?: ((align: string) => void) | undefined;
+  onDistributeStretch?: (() => void) | undefined;
 }) {
+  const picked = {
+    ...toPickerAlignment(value, direction),
+    ...(crossStretch ? { align: "stretch" as const } : {}),
+  };
+  const mainAxisSpent =
+    (spaceBetween && onDistribute != null) || mainAxisFilled;
   return (
-    <div
-      className={cn("space-y-1", disabled && "pointer-events-none opacity-40")}
-    >
-      <div className="grid w-full max-w-[92px] grid-cols-3 rounded-md bg-[var(--design-editor-control-bg)] p-1">
-        {ALIGNMENT_CELLS.map((cell) => {
-          const active =
-            !mixed &&
-            cell.horizontal === value.horizontal &&
-            cell.vertical === value.vertical;
-          return (
-            <button
-              key={`${cell.horizontal}-${cell.vertical}`}
-              type="button"
-              aria-label={`${cell.vertical} ${cell.horizontal}`}
-              aria-pressed={active}
-              disabled={disabled}
-              onClick={() =>
-                onChange({
-                  horizontal: cell.horizontal,
-                  vertical: cell.vertical,
-                })
-              }
-              className={cn(
-                "flex h-4 min-w-0 w-full items-center justify-center rounded-[3px] transition-colors",
-                "hover:bg-[var(--design-editor-control-bg)]",
-              )}
-            >
-              {active ? (
-                <AlignmentBars
-                  horizontal={cell.horizontal}
-                  vertical={cell.vertical}
-                  direction={direction}
-                />
-              ) : (
-                <span
-                  className="block size-[3px] rounded-full bg-current opacity-25"
-                  aria-hidden="true"
-                />
-              )}
-            </button>
-          );
-        })}
-      </div>
-      {onDistribute != null ? (
-        <div className="flex gap-0.5">
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type="button"
-                aria-label={
-                  "Distribute horizontal spacing" /* i18n-ignore design inspector tooltip */
-                }
-                disabled={disabled}
-                onClick={() => onDistribute("horizontal")}
-                className={cn(
-                  "flex size-[22px] items-center justify-center rounded-[3px] transition-colors",
-                  "text-muted-foreground hover:bg-[var(--design-editor-control-bg)] hover:text-foreground",
-                  "disabled:pointer-events-none disabled:opacity-40",
-                )}
-              >
-                <IconLayoutDistributeHorizontal className="size-3.5" />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent>
-              {
-                "Distribute horizontal spacing" /* i18n-ignore design inspector tooltip */
-              }
-            </TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type="button"
-                aria-label={
-                  "Distribute vertical spacing" /* i18n-ignore design inspector tooltip */
-                }
-                disabled={disabled}
-                onClick={() => onDistribute("vertical")}
-                className={cn(
-                  "flex size-[22px] items-center justify-center rounded-[3px] transition-colors",
-                  "text-muted-foreground hover:bg-[var(--design-editor-control-bg)] hover:text-foreground",
-                  "disabled:pointer-events-none disabled:opacity-40",
-                )}
-              >
-                <IconLayoutDistributeVertical className="size-3.5" />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent>
-              {
-                "Distribute vertical spacing" /* i18n-ignore design inspector tooltip */
-              }
-            </TooltipContent>
-          </Tooltip>
-        </div>
-      ) : null}
+    <div className="space-y-1">
+      {mixed ? <Text color="gray">{MIXED_VALUE}</Text> : null}
+      <AlignmentPicker
+        fill
+        aria-label={"Alignment"}
+        data-mixed={mixed ? "" : undefined}
+        direction={direction === "horizontal" ? "row" : "column"}
+        disabled={disabled}
+        getCellLabel={({ row, column }) =>
+          `${row === "start" ? "top" : row === "end" ? "bottom" : "middle"} ${column === "start" ? "left" : column === "end" ? "right" : "center"}`
+        }
+        value={mainAxisSpent ? { ...picked, justify: "space-between" } : picked}
+        onValueChange={(next) => {
+          if (next.justify === "space-between") {
+            if (mainAxisSpent) onCrossAlign?.(next.align);
+            else if (onDistributeStretch) onDistributeStretch();
+            else onDistribute?.(direction);
+            return;
+          }
+          if (spaceBetween) onFixedGap?.();
+          onChange(fromPickerAlignment(next, direction));
+        }}
+      />
     </div>
   );
 }
 
-function AlignmentBars({
-  horizontal,
-  vertical,
-  direction,
-}: {
-  horizontal: AlignmentHorizontal;
-  vertical: AlignmentVertical;
-  direction: AutoLayoutDirection;
-}) {
-  const accent = "var(--design-editor-accent-color, #18a0fb)";
-  const stack = direction === "vertical";
-  const box = 14;
-  const pad = 2.5;
-  const thickness = 2;
-  const length = 5;
-  const shortLength = 3.5;
-  const gap = 1.5;
-
-  const total = stack ? thickness * 2 + gap : thickness * 2 + gap;
-
-  const along = (h: AlignmentHorizontal | AlignmentVertical, size: number) => {
-    if (h === "left" || h === "top") return pad;
-    if (h === "right" || h === "bottom") return box - pad - size;
-    return (box - size) / 2;
-  };
-
-  const bars = [length, shortLength];
-
-  return (
-    <svg viewBox="0 0 14 14" width={14} height={14} aria-hidden="true">
-      {bars.map((len, i) => {
-        if (stack) {
-          const y = along(vertical, total) + i * (thickness + gap);
-          const x = along(horizontal, len);
-          return (
-            <rect
-              key={i}
-              x={x}
-              y={y}
-              width={len}
-              height={thickness}
-              rx={1}
-              fill={accent}
-            />
-          );
-        }
-        const x = along(horizontal, total) + i * (thickness + gap);
-        const y = along(vertical, len);
-        return (
-          <rect
-            key={i}
-            x={x}
-            y={y}
-            width={thickness}
-            height={len}
-            rx={1}
-            fill={accent}
-          />
-        );
-      })}
-    </svg>
-  );
-}
-
-function ControlLabel({ children }: { children: ReactNode }) {
-  return (
-    <span className="design-sidebar-field-label block text-muted-foreground">
-      {children}
-    </span>
-  );
-}
-
-function FlowButton({
+function FlowItem({
+  value,
   label,
-  active,
-  disabled,
-  onClick,
   children,
 }: {
+  value: string;
   label: string;
-  active: boolean;
-  disabled: boolean;
-  onClick: () => void;
   children: ReactNode;
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          aria-label={label}
-          aria-pressed={active}
-          disabled={disabled}
-          onClick={onClick}
-          className={cn(
-            "flex h-6 flex-1 items-center justify-center rounded-[5px] transition-colors",
-            "text-muted-foreground hover:text-foreground",
-            "disabled:pointer-events-none disabled:opacity-40",
-            active
-              ? [
-                  "bg-[var(--design-editor-panel-bg)] text-foreground",
-                  "shadow-[0_0_0_1px_var(--design-editor-control-border,hsl(var(--border))),0_1px_2px_rgba(0,0,0,0.25)]",
-                ]
-              : "hover:bg-[var(--design-editor-panel-raised-bg)]",
-          )}
-        >
-          {children}
-        </button>
+      <TooltipTrigger
+        render={<SegmentedControlItem value={value} aria-label={label} />}
+      >
+        {children}
       </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
+      <TooltipPopup>{label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -1508,22 +890,28 @@ function GapField({
   onDistribute,
   onGapModeChange,
   label,
+  icon = IconGap,
   disabled,
   direction,
   gapMode = "fixed",
   gapModeMixed = false,
 }: {
   value: number;
-  mixed?: boolean;
+  mixed?: boolean | undefined;
   onGapChange: (gap: number, meta?: ScrubInputChangeMeta) => void;
-  onDistribute?: (axis: DistributionAxis) => void;
-  onGapModeChange?: (mode: "fixed" | "auto", axis: DistributionAxis) => void;
+  onDistribute?: ((axis: DistributionAxis) => void) | undefined;
+  onGapModeChange?:
+    | ((mode: "fixed" | "auto", axis: DistributionAxis) => void)
+    | undefined;
   label: string;
+  icon?: (props: { className?: string }) => ReactNode;
   disabled: boolean;
   direction: AutoLayoutDirection;
   gapMode?: "fixed" | "auto";
-  gapModeMixed?: boolean;
+  gapModeMixed?: boolean | undefined;
 }) {
+  const t = useT();
+  const auto = gapMode === "auto" && !gapModeMixed && !mixed;
   const handleShortcut = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (
       disabled ||
@@ -1545,85 +933,75 @@ function GapField({
   };
 
   return (
-    // [gap-icon] value [▾] in one control surface
-    <div
-      onKeyDown={handleShortcut}
-      className={cn(
-        "flex h-6 w-full min-w-0 items-center rounded-md bg-[var(--design-editor-control-bg)]",
-        disabled && "opacity-40",
-      )}
-    >
+    <div onKeyDown={handleShortcut} className="min-w-0">
       <ScrubInput
         label={label}
         ariaLabel={label}
         tooltipLabel={label}
-        icon={IconGap}
+        icon={icon}
+        prefix="icon"
         value={value}
-        mixed={mixed}
-        onChange={(next, meta) => onGapChange(next, meta)}
+        mixed={mixed || auto}
+        {...(auto && { mixedLabel: t("editPanel.labels.gridColumnsAuto") })}
+        onChange={(next, meta) => {
+          if (auto) onGapModeChange?.("fixed", direction);
+          onGapChange(next, meta);
+        }}
         unit="px"
         min={0}
         step={1}
         precision={1}
         disabled={disabled}
-        className="min-w-0 flex-1 gap-0"
-        labelClassName="h-6 w-6 justify-center gap-0 rounded-l-md rounded-r-none text-muted-foreground [&>span]:hidden"
-        inputClassName="h-6 border-0 bg-transparent px-1 !text-[11px] shadow-none focus-visible:ring-0"
-      />
-      {onDistribute != null ? (
-        <DropdownMenu>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  aria-label={
-                    gapModeMixed
-                      ? "Gap mode: Mixed" /* i18n-ignore inspector tooltip */
-                      : "Gap mode" /* i18n-ignore inspector tooltip */
+        trailing={
+          onDistribute != null ? (
+            <Menu>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <MenuTrigger
+                      render={
+                        <IconButton
+                          type="button"
+                          variant="ghost"
+                          color="gray"
+                          size="sm"
+                          aria-label={
+                            gapModeMixed ? "Gap mode: Mixed" : "Gap mode"
+                          }
+                          disabled={disabled}
+                        />
+                      }
+                    />
                   }
-                  disabled={disabled}
-                  className={cn(
-                    "flex h-6 w-6 shrink-0 items-center justify-center rounded-r-md",
-                    "text-muted-foreground hover:text-foreground",
-                    "disabled:pointer-events-none disabled:opacity-40",
-                    "focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color,hsl(var(--primary)))]",
-                  )}
                 >
-                  <IconChevronDown className="size-2 opacity-70" />
-                </button>
-              </DropdownMenuTrigger>
-            </TooltipTrigger>
-            <TooltipContent>
-              {"Gap mode" /* i18n-ignore inspector tooltip */}
-            </TooltipContent>
-          </Tooltip>
-          <DropdownMenuContent
-            align="end"
-            className="min-w-[110px]"
-            sideOffset={4}
-          >
-            <DropdownMenuCheckboxItem
-              checked={!gapModeMixed && gapMode !== "auto"}
-              onSelect={() => onGapModeChange?.("fixed", direction)}
-            >
-              {"Fixed" /* i18n-ignore design gap mode label */}
-            </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem
-              checked={!gapModeMixed && gapMode === "auto"}
-              onSelect={() => {
-                if (onGapModeChange) {
-                  onGapModeChange("auto", direction);
-                  return;
-                }
-                onDistribute?.(direction);
-              }}
-            >
-              {"Auto" /* i18n-ignore design gap mode label */}
-            </DropdownMenuCheckboxItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ) : null}
+                  <IconChevronDown />
+                </TooltipTrigger>
+                <TooltipPopup>{"Gap mode"}</TooltipPopup>
+              </Tooltip>
+              <MenuPopup size="sm" align="end" sideOffset={4}>
+                <MenuCheckboxItem
+                  checked={!gapModeMixed && gapMode !== "auto"}
+                  onCheckedChange={() => onGapModeChange?.("fixed", direction)}
+                >
+                  {"Fixed"}
+                </MenuCheckboxItem>
+                <MenuCheckboxItem
+                  checked={!gapModeMixed && gapMode === "auto"}
+                  onCheckedChange={() => {
+                    if (onGapModeChange) {
+                      onGapModeChange("auto", direction);
+                      return;
+                    }
+                    onDistribute(direction);
+                  }}
+                >
+                  {"Auto"}
+                </MenuCheckboxItem>
+              </MenuPopup>
+            </Menu>
+          ) : undefined
+        }
+      />
     </div>
   );
 }
@@ -1646,6 +1024,7 @@ interface FourSideSpacingPropertiesProps {
     changedSides: Array<keyof AutoLayoutPadding>,
   ) => void;
   mirrorOppositeOnAlt?: boolean;
+  grid?: "action" | "triplet";
 }
 
 function FourSideSpacingProperties({
@@ -1662,7 +1041,14 @@ function FourSideSpacingProperties({
   onLinkedChange,
   onChange,
   mirrorOppositeOnAlt = false,
+  grid = "action",
 }: FourSideSpacingPropertiesProps) {
+  const gridClass =
+    grid === "triplet"
+      ? "design-property-inspector-triplet items-center"
+      : "items-center";
+  const actionClass =
+    grid === "triplet" ? "flex justify-end" : "flex justify-center";
   const horizontalValue = value.left;
   const verticalValue = value.top;
   const horizontalMixed = Boolean(mixed?.left || mixed?.right);
@@ -1688,11 +1074,11 @@ function FourSideSpacingProperties({
     <div
       role="group"
       aria-label={label}
-      className="design-sidebar-property-group"
+      className="flex min-w-0 flex-col gap-1"
     >
       {linked ? (
-        <InspectorGrid className="items-center" layout="action-pair">
-          <InspectorGridCell span={11}>
+        <InspectorGrid className={gridClass}>
+          <div className="min-w-0">
             <SpacingField
               groupLabel={label}
               icon={IconPaddingHorizontal}
@@ -1706,9 +1092,8 @@ function FourSideSpacingProperties({
               }
               disabled={disabled}
             />
-          </InspectorGridCell>
-          <InspectorGridCell span={1} ariaHidden />
-          <InspectorGridCell span={11}>
+          </div>
+          <div className="min-w-0">
             <SpacingField
               groupLabel={label}
               icon={IconPaddingVertical}
@@ -1722,9 +1107,8 @@ function FourSideSpacingProperties({
               }
               disabled={disabled}
             />
-          </InspectorGridCell>
-          <InspectorGridCell span={1} ariaHidden />
-          <InspectorGridCell span={4} className="flex justify-center">
+          </div>
+          <div className={actionClass}>
             <SpacingLinkButton
               linked
               disabled={disabled}
@@ -1732,55 +1116,47 @@ function FourSideSpacingProperties({
               unlinkLabel={unlinkLabel}
               onToggle={() => onLinkedChange(false)}
             />
-          </InspectorGridCell>
+          </div>
         </InspectorGrid>
       ) : (
-        <InspectorGrid className="items-center" layout="field-action">
-          <InspectorGridCell span={24}>
-            <InspectorGrid className="items-center" layout="pair">
-              {(
-                [
-                  ["top", IconBorderTop],
-                  ["right", IconBorderRight],
-                  ["bottom", IconBorderBottom],
-                  ["left", IconBorderLeft],
-                ] as const
-              ).map(([side, icon], index) => (
-                <Fragment key={side}>
-                  {index % 2 === 1 ? (
-                    <InspectorGridCell
-                      span={INSPECTOR_GRID_PAIR_GUTTER_SPAN}
-                      ariaHidden
-                    />
-                  ) : null}
-                  <InspectorGridCell span={INSPECTOR_GRID_ACTION_PAIR_SPAN}>
-                    <SpacingField
-                      groupLabel={label}
-                      icon={icon}
-                      ariaLabel={sideLabels[side]}
-                      value={value[side]}
-                      textValue={textValues?.[side]}
-                      mixed={mixed?.[side]}
-                      min={min}
-                      onChange={(next, meta) =>
-                        update(side, { ...value, [side]: next }, meta)
-                      }
-                      disabled={disabled}
-                    />
-                  </InspectorGridCell>
-                </Fragment>
-              ))}
-            </InspectorGrid>
-          </InspectorGridCell>
-          <InspectorGridCell span={4} className="flex justify-center">
-            <SpacingLinkButton
-              linked={false}
-              disabled={disabled}
-              linkLabel={linkLabel}
-              unlinkLabel={unlinkLabel}
-              onToggle={() => onLinkedChange(true)}
-            />
-          </InspectorGridCell>
+        <InspectorGrid className={gridClass}>
+          {(
+            [
+              ["top", IconBorderTop],
+              ["right", IconBorderRight],
+              ["bottom", IconBorderBottom],
+              ["left", IconBorderLeft],
+            ] as const
+          ).map(([side, icon], index) => (
+            <Fragment key={side}>
+              <div className="min-w-0">
+                <SpacingField
+                  groupLabel={label}
+                  icon={icon}
+                  ariaLabel={sideLabels[side]}
+                  value={value[side]}
+                  textValue={textValues?.[side]}
+                  mixed={mixed?.[side]}
+                  min={min}
+                  onChange={(next, meta) =>
+                    update(side, { ...value, [side]: next }, meta)
+                  }
+                  disabled={disabled}
+                />
+              </div>
+              {index === 1 ? (
+                <div className={actionClass}>
+                  <SpacingLinkButton
+                    linked={false}
+                    disabled={disabled}
+                    linkLabel={linkLabel}
+                    unlinkLabel={unlinkLabel}
+                    onToggle={() => onLinkedChange(true)}
+                  />
+                </div>
+              ) : null}
+            </Fragment>
+          ))}
         </InspectorGrid>
       )}
     </div>
@@ -1794,7 +1170,9 @@ export function MarginProperties({
   labels,
   onChange,
   disabled = false,
+  grid = "action",
 }: {
+  grid?: "action" | "triplet";
   value: AutoLayoutMargin;
   mixed?: AutoLayoutSidesMixed;
   textValues?: AutoLayoutMarginTextValues;
@@ -1836,6 +1214,7 @@ export function MarginProperties({
       onLinkedChange={setLinked}
       onChange={onChange}
       mirrorOppositeOnAlt
+      grid={grid}
     />
   );
 }
@@ -1855,42 +1234,33 @@ function SpacingField({
   ariaLabel: string;
   groupLabel: string;
   value: number;
-  textValue?: string;
-  mixed?: boolean;
-  min?: number;
+  textValue?: string | undefined;
+  mixed?: boolean | undefined;
+  min?: number | undefined;
   onChange: (value: number, meta?: ScrubInputChangeMeta) => void;
   disabled: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        "flex h-6 min-w-0 items-center rounded-md bg-[var(--design-editor-control-bg)]",
-        disabled && "opacity-40",
-      )}
-    >
-      <ScrubInput
-        label={ariaLabel}
-        ariaLabel={ariaLabel}
-        tooltipLabel={
-          ariaLabel.toLowerCase().includes(groupLabel.toLowerCase())
-            ? ariaLabel
-            : `${groupLabel} · ${ariaLabel}`
-        }
-        icon={Icon}
-        value={value}
-        textValue={textValue}
-        mixed={mixed}
-        onChange={(next, meta) => onChange(next, meta)}
-        unit="px"
-        min={min}
-        step={1}
-        precision={1}
-        disabled={disabled}
-        className="w-full min-w-0 flex-1 gap-0"
-        labelClassName="h-6 w-6 justify-center gap-0 rounded-l-md rounded-r-none text-muted-foreground [&>span]:hidden"
-        inputClassName="h-6 border-0 bg-transparent px-1 !text-[11px] shadow-none focus-visible:ring-0"
-      />
-    </div>
+    <ScrubInput
+      label={ariaLabel}
+      ariaLabel={ariaLabel}
+      tooltipLabel={
+        ariaLabel.toLowerCase().includes(groupLabel.toLowerCase())
+          ? ariaLabel
+          : `${groupLabel} · ${ariaLabel}`
+      }
+      icon={Icon}
+      prefix="icon"
+      value={value}
+      textValue={textValue}
+      mixed={mixed}
+      onChange={(next, meta) => onChange(next, meta)}
+      unit="px"
+      min={min}
+      step={1}
+      precision={1}
+      disabled={disabled}
+    />
   );
 }
 
@@ -1909,29 +1279,21 @@ function SpacingLinkButton({
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          disabled={disabled}
-          aria-label={linked ? unlinkLabel : linkLabel}
-          onClick={onToggle}
-          className={cn(
-            "size-6 shrink-0 rounded-md hover:bg-[var(--design-editor-control-bg)]",
-            linked
-              ? "text-[var(--design-editor-accent-color,hsl(var(--primary)))] hover:text-[var(--design-editor-accent-color,hsl(var(--primary)))]"
-              : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          {linked ? (
-            <IconBoxPadding className="size-4" />
-          ) : (
-            <IconBoxModel2 className="size-4" />
-          )}
-        </Button>
+      <TooltipTrigger
+        render={
+          <IconButton
+            type="button"
+            variant="ghost"
+            color={linked ? "accent" : "gray"}
+            disabled={disabled}
+            aria-label={linked ? unlinkLabel : linkLabel}
+            onClick={onToggle}
+          />
+        }
+      >
+        {linked ? <IconBoxPadding /> : <IconBoxModel2 />}
       </TooltipTrigger>
-      <TooltipContent>{linked ? unlinkLabel : linkLabel}</TooltipContent>
+      <TooltipPopup>{linked ? unlinkLabel : linkLabel}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -2009,7 +1371,7 @@ export function SizingField({
   const minLabel = isWidth ? labels.minWidth : labels.minHeight;
   const maxLabel = isWidth ? labels.maxWidth : labels.maxHeight;
 
-  const isEditableFixed = value === "fixed" && onSizeChange != null;
+  const editableSizeChange = value === "fixed" ? onSizeChange : undefined;
 
   const handleShortcut = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (
@@ -2038,63 +1400,60 @@ export function SizingField({
   };
 
   const dropdownContent = (
-    <DropdownMenuContent align="start" className="min-w-[180px]" sideOffset={4}>
+    <MenuPopup size="sm" align="start" sideOffset={4}>
       {tokenBinding && tokenMenu.boundVar ? (
         <>
           <SizingMenuItem
-            icon={<IconUnlink />}
             label={t("designEditor.tokens.field.detach")}
             onSelect={() => tokenBinding.onDetach(tokenMenu.boundResolved)}
           />
-          <DropdownMenuSeparator />
+          <MenuSeparator />
         </>
       ) : null}
       {tokenBinding &&
       (tokenMenu.status === "loading" || tokenMenu.status === "error") ? (
         <>
-          <DropdownMenuLabel className="text-muted-foreground">
+          <MenuGroupLabel>
             {tokenMenu.status === "loading"
               ? t("designEditor.tokens.field.loading")
               : t("editPanel.colorPicker.tokensFailed")}
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
+          </MenuGroupLabel>
+          <MenuSeparator />
         </>
       ) : null}
       {tokenBinding && tokenMenu.groups.length > 0 ? (
         <>
           {tokenMenu.groups.map((group) => (
-            <DropdownMenuGroup key={group.key}>
+            <MenuGroup key={group.key}>
               {group.label ? (
-                <DropdownMenuLabel>{group.label}</DropdownMenuLabel>
+                <MenuGroupLabel>{group.label}</MenuGroupLabel>
               ) : null}
               {group.options.map((option) => (
-                <DropdownMenuItem
+                <MenuItem
                   key={option.cssVar}
                   data-token-field-option={option.name}
-                  onSelect={() =>
+                  onClick={() =>
                     tokenBinding.onBind(option.cssVar, option.resolved)
                   }
                 >
                   <span className="min-w-0 flex-1 truncate">{option.name}</span>
-                  <span className="shrink-0 tabular-nums text-muted-foreground">
+                  <Text color="gray" className="shrink-0 tabular-nums">
                     {option.value}
-                  </span>
-                </DropdownMenuItem>
+                  </Text>
+                </MenuItem>
               ))}
-            </DropdownMenuGroup>
+            </MenuGroup>
           ))}
-          <DropdownMenuSeparator />
+          <MenuSeparator />
         </>
       ) : null}
       <SizingMenuItem
-        icon={<IconSizingFixed />}
         label={labels.fixed}
         active={!autoMode?.active && value === "fixed"}
         onSelect={() => onChange("fixed")}
       />
       {canHug ? (
         <SizingMenuItem
-          icon={<IconSizingHug />}
           label={labels.hugContents}
           active={!autoMode?.active && value === "hug"}
           onSelect={() => onChange("hug")}
@@ -2102,7 +1461,6 @@ export function SizingField({
       ) : null}
       {canFill ? (
         <SizingMenuItem
-          icon={<IconSizingFill />}
           label={labels.fillContainer}
           active={!autoMode?.active && value === "fill"}
           onSelect={() => onChange("fill")}
@@ -2110,7 +1468,6 @@ export function SizingField({
       ) : null}
       {autoMode ? (
         <SizingMenuItem
-          icon={<IconSizingFixed />}
           label={autoMode.label}
           active={autoMode.active}
           onSelect={autoMode.onSelect}
@@ -2119,16 +1476,14 @@ export function SizingField({
 
       {showAdvancedOptions && onMinMaxChange ? (
         <>
-          <DropdownMenuSeparator />
+          <MenuSeparator />
           <SizingMenuItem
-            icon={<IconSizingMin />}
             label={addMinLabel}
             active={hasMin}
             disabled={hasMin}
             onSelect={() => openEditor("min")}
           />
           <SizingMenuItem
-            icon={<IconSizingMax />}
             label={addMaxLabel}
             active={hasMax}
             disabled={hasMax}
@@ -2139,116 +1494,94 @@ export function SizingField({
 
       {showAdvancedOptions && !tokenBinding ? (
         <>
-          <DropdownMenuSeparator />
+          <MenuSeparator />
           <SizingMenuItem
-            icon={<IconSizingVariable />}
             label={labels.applyVariable}
             disabled={!onApplyVariable}
             onSelect={() => onApplyVariable?.(sizingAxis)}
           />
         </>
       ) : null}
-    </DropdownMenuContent>
+    </MenuPopup>
   );
 
   return (
     <div className="flex min-w-0 flex-col gap-1" onKeyDown={handleShortcut}>
-      {isEditableFixed ? (
-        <DropdownMenu onOpenChange={(open) => open && tokenMenu.request()}>
-          <div
-            className={cn(
-              "flex h-6 w-full items-center overflow-hidden rounded-md",
-              "bg-[var(--design-editor-control-bg)] !text-[11px]",
-              disabled && "pointer-events-none opacity-40",
-            )}
-          >
-            <TokenScrubInput
-              tokenBinding={tokenBinding}
-              showChevron={false}
-              label={axis}
-              ariaLabel={`${axis} size in pixels`}
-              tooltipLabel={`${axis} size`}
-              icon={null}
-              value={mixed ? 0 : Math.round(resolvedSize ?? 0)}
-              onChange={(next, meta) =>
-                onSizeChange!(Math.max(0, Math.round(next)), meta)
-              }
-              mixed={mixed}
-              unit="px"
-              min={0}
-              step={1}
-              precision={0}
-              disabled={disabled}
-              className="min-w-0 flex-1 gap-0"
-              labelClassName="h-6 w-4 justify-center gap-0 rounded-l-md rounded-r-none px-0 text-muted-foreground"
-              inputClassName="h-6 border-0 bg-transparent px-0.5 !text-[11px] shadow-none focus-visible:ring-0"
-            />
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label={`${axis} sizing mode — ${modeLabel}`}
-                    disabled={disabled}
-                    className={cn(
-                      "flex h-6 w-5 shrink-0 items-center justify-center rounded-r-md",
-                      "text-muted-foreground hover:text-foreground",
-                      "focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color,hsl(var(--primary)))]",
-                    )}
-                  >
-                    <IconChevronDown className="size-2 opacity-70" />
-                  </button>
-                </DropdownMenuTrigger>
-              </TooltipTrigger>
-              <TooltipContent>
-                {`${axis} · ${modeLabel} — click to change sizing mode`}
-              </TooltipContent>
-            </Tooltip>
-          </div>
-          {dropdownContent}
-        </DropdownMenu>
-      ) : (
-        <DropdownMenu onOpenChange={(open) => open && tokenMenu.request()}>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  aria-label={`${axis} ${sizeText} ${modeLabel}`}
-                  disabled={disabled}
-                  className={cn(
-                    "flex h-6 w-full items-center overflow-hidden rounded-md px-0.5",
-                    "bg-[var(--design-editor-control-bg)] !text-[11px]",
-                    "hover:bg-[var(--design-editor-panel-raised-bg)]",
-                    "disabled:pointer-events-none disabled:opacity-40",
-                    "focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color,hsl(var(--primary)))]",
-                  )}
+      <Menu onOpenChange={(open) => open && tokenMenu.request()}>
+        {editableSizeChange ? (
+          <TokenScrubInput
+            tokenBinding={tokenBinding}
+            showChevron={false}
+            label={axis}
+            ariaLabel={`${axis} size in pixels`}
+            tooltipLabel={`${axis} size`}
+            icon={null}
+            value={mixed ? 0 : Math.round(resolvedSize ?? 0)}
+            onChange={(next, meta) =>
+              editableSizeChange(Math.max(0, Math.round(next)), meta)
+            }
+            mixed={mixed}
+            unit="px"
+            min={0}
+            step={1}
+            precision={0}
+            disabled={disabled}
+            trailing={
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <MenuTrigger
+                      render={
+                        <IconButton
+                          type="button"
+                          variant="ghost"
+                          color="gray"
+                          size="sm"
+                          aria-label={`${axis} sizing mode — ${modeLabel}`}
+                          disabled={disabled}
+                        />
+                      }
+                    />
+                  }
                 >
-                  <span className="shrink-0 text-muted-foreground">{axis}</span>
-                  <span
-                    className={cn(
-                      "min-w-0 flex-1 truncate pl-0.5 text-left",
-                      mixed ? "text-muted-foreground" : "text-foreground",
-                    )}
-                  >
-                    {sizeText}
-                  </span>
-                  {showWord ? (
-                    <span className="shrink-0 truncate pl-0.5 text-muted-foreground">
-                      {modeLabel}
-                    </span>
-                  ) : null}
-                  <span className="flex shrink-0 items-center text-muted-foreground">
-                    <IconChevronDown className="size-2 opacity-70" />
-                  </span>
-                </button>
-              </DropdownMenuTrigger>
+                  <IconChevronDown />
+                </TooltipTrigger>
+                <TooltipPopup>
+                  {`${axis} · ${modeLabel} — click to change sizing mode`}
+                </TooltipPopup>
+              </Tooltip>
+            }
+          />
+        ) : (
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <MenuTrigger
+                  render={
+                    <Button
+                      type="button"
+                      variant="surface"
+                      color="gray"
+                      aria-label={`${axis} ${sizeText} ${modeLabel}`}
+                      disabled={disabled}
+                      className="w-full justify-between"
+                    />
+                  }
+                />
+              }
+            >
+              <span>{axis}</span>
+              <span className="min-w-0 flex-1 truncate text-left">
+                {sizeText}
+              </span>
+              {showWord ? <span className="truncate">{modeLabel}</span> : null}
+              <IconChevronDown />
             </TooltipTrigger>
-            <TooltipContent>{`${axis} · ${modeLabel} — click to change sizing mode`}</TooltipContent>
+            <TooltipPopup>{`${axis} · ${modeLabel} — click to change sizing mode`}</TooltipPopup>
           </Tooltip>
-          {dropdownContent}
-        </DropdownMenu>
-      )}
+        )}
+        {dropdownContent}
+      </Menu>
 
       {hasMin ? (
         <ConstraintSubRow
@@ -2285,32 +1618,25 @@ export function SizingField({
 }
 
 function SizingMenuItem({
-  icon,
   label,
   active = false,
   disabled = false,
   onSelect,
 }: {
-  icon: ReactNode;
   label: string;
   active?: boolean;
   disabled?: boolean;
   onSelect: () => void;
 }) {
   return (
-    <DropdownMenuItem
+    <MenuItem
       data-design-sizing-menu-item={label}
       disabled={disabled}
-      onSelect={onSelect}
+      onClick={onSelect}
+      trailing={active ? <IconCheck /> : null}
     >
-      <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
-        {icon}
-      </span>
       <span className="min-w-0 flex-1 truncate">{label}</span>
-      <span className="flex size-3.5 shrink-0 items-center justify-center text-[var(--design-editor-accent-color,hsl(var(--primary)))]">
-        {active ? <IconCheck className="size-3" /> : null}
-      </span>
-    </DropdownMenuItem>
+    </MenuItem>
   );
 }
 
@@ -2332,49 +1658,40 @@ function ConstraintSubRow({
   onRemove: () => void;
 }) {
   return (
-    <div
-      className={cn(
-        "flex h-6 min-w-0 items-center rounded-md bg-[var(--design-editor-control-bg)] pl-1",
-        disabled && "opacity-40",
-      )}
-    >
-      <ScrubInput
-        label={label}
-        ariaLabel={label}
-        icon={icon}
-        prefix="icon"
-        value={value}
-        onChange={(next, meta) =>
-          onChange(Math.max(0, roundToOneDecimal(next)), meta)
-        }
-        unit="px"
-        min={0}
-        step={1}
-        precision={1}
-        disabled={disabled}
-        className="min-w-0 flex-1 gap-0"
-        labelClassName="h-6 w-4 justify-center gap-0 rounded-l-md rounded-r-none px-0 text-muted-foreground [&>span]:sr-only"
-        inputClassName="h-5 border-0 bg-transparent px-0.5 !text-[11px] shadow-none focus-visible:ring-0"
-      />
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            aria-label={removeLabel}
-            disabled={disabled}
-            onClick={onRemove}
-            className={cn(
-              "flex h-6 w-5 shrink-0 items-center justify-center rounded-r-md",
-              "text-muted-foreground hover:text-foreground",
-              "focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color,hsl(var(--primary)))]",
-              "disabled:pointer-events-none disabled:opacity-40",
-            )}
+    <ScrubInput
+      label={label}
+      ariaLabel={label}
+      icon={icon}
+      prefix="icon"
+      value={value}
+      onChange={(next, meta) =>
+        onChange(Math.max(0, roundToOneDecimal(next)), meta)
+      }
+      unit="px"
+      min={0}
+      step={1}
+      precision={1}
+      disabled={disabled}
+      trailing={
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <IconButton
+                type="button"
+                variant="ghost"
+                color="gray"
+                size="sm"
+                aria-label={removeLabel}
+                disabled={disabled}
+                onClick={onRemove}
+              />
+            }
           >
-            <IconSizingRemove className="size-3" />
-          </button>
-        </TooltipTrigger>
-        <TooltipContent>{removeLabel}</TooltipContent>
-      </Tooltip>
-    </div>
+            <IconSizingRemove />
+          </TooltipTrigger>
+          <TooltipPopup>{removeLabel}</TooltipPopup>
+        </Tooltip>
+      }
+    />
   );
 }

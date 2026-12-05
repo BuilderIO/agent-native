@@ -38,22 +38,6 @@ vi.mock("./localhost-bridge-proxy.js", () => ({
   readPersistedLocalhostBridgeTransport: mocks.readPersistedTransport,
 }));
 
-vi.mock("@/components/ui/alert-dialog", () => {
-  const passthrough = ({ children }: { children?: ReactNode }) => (
-    <>{children}</>
-  );
-  return {
-    AlertDialog: passthrough,
-    AlertDialogAction: passthrough,
-    AlertDialogCancel: passthrough,
-    AlertDialogContent: passthrough,
-    AlertDialogDescription: passthrough,
-    AlertDialogFooter: passthrough,
-    AlertDialogHeader: passthrough,
-    AlertDialogTitle: passthrough,
-  };
-});
-
 import {
   createOpenVisualEditWebMcpActions,
   OpenVisualEditWebMcp,

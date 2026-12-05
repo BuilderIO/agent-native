@@ -56,6 +56,12 @@ export interface NumberFieldProps
   style?: React.CSSProperties;
   /** A localized unit rendered with the value, such as "degree" or "percent". */
   unit?: string | undefined;
+  /**
+   * The text the field shows, in place of the one it formats from its value.
+   * A host that reads typed text itself (an expression, a keyword) owns it,
+   * along with the key and change handlers it must then keep from Base UI.
+   */
+  inputValue?: string | undefined;
   /** A scrub area, `InputSlot`s and the steppers. */
   children?: React.ReactNode;
 }
@@ -109,8 +115,10 @@ function useNumberFieldContext(part: string): NumberFieldContextValue {
  */
 const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
   (props, ref) => {
-    const [attributes, { className, style, children, unit, ...rest }] =
-      splitProps(numberFieldProps, props);
+    const [
+      attributes,
+      { className, style, children, unit, inputValue, ...rest },
+    ] = splitProps(numberFieldProps, props);
     const rootEntries: Record<string, unknown> = {};
     const inputEntries: Record<string, unknown> = {};
     for (const [name, value] of Object.entries(rest)) {
@@ -191,6 +199,7 @@ const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
             className="input-control"
             data-unit={format.style === "unit" ? format.unit : undefined}
             {...inputProps}
+            {...(inputValue === undefined ? {} : { value: inputValue })}
             onChange={(event) => {
               const field = event.currentTarget;
               if (
@@ -230,6 +239,15 @@ const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
   },
 );
 NumberField.displayName = "NumberField";
+
+const activeScrubs = new Set<() => void>();
+
+/** Cancels every scrub drag in progress, discarding its preview. Returns whether any was active. */
+export function cancelActiveNumberFieldScrubs(): boolean {
+  const active = [...activeScrubs];
+  for (const cancel of active) cancel();
+  return active.length > 0;
+}
 
 export interface NumberFieldScrubAreaProps extends Omit<
   BaseNumberField.ScrubArea.Props,
@@ -320,6 +338,12 @@ const NumberFieldScrubArea = React.forwardRef<
           onScrubCancel?.();
         });
       };
+      activeScrubs.add(cancel);
+      controller.signal.addEventListener(
+        "abort",
+        () => activeScrubs.delete(cancel),
+        { once: true },
+      );
       if (control) {
         scrubControl.current = control;
         const observer = new win.MutationObserver(() => {

@@ -11,9 +11,6 @@ vi.mock("@agent-native/core/client/auth/builder-signup", () => ({
   activateBuilderSignupAssignment: mocks.activate,
   startBuilderSignupActivation: mocks.status,
 }));
-vi.mock("@/components/ui/skeleton", () => ({
-  Skeleton: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
-}));
 
 import {
   BuilderSignupActivationCover,

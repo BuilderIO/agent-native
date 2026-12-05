@@ -88,6 +88,7 @@ vi.mock("@agent-native/core/client/org", async (importOriginal) => ({
 }));
 
 vi.mock("@agent-native/core/client/hooks", () => ({
+  callAction: () => new Promise(() => {}),
   useActionQuery: (name: string) => {
     if (name === "list-designs") {
       return {
@@ -129,6 +130,7 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
     formatNumber: String,
   }),
   useT: () => (key: string) => key,
+  useLocale: () => ({ locale: "en-US" }),
 }));
 
 vi.mock("@agent-native/toolkit/app-shell", async (importOriginal) => ({
@@ -158,9 +160,14 @@ vi.mock("nanoid", () => ({
   nanoid: () => "design-new",
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@/components/editor/PromptDialog", () => ({
   default: (props: Record<string, unknown>) => {
@@ -176,45 +183,6 @@ vi.mock("@/lib/agent-chat", () => ({
 vi.mock("@/lib/pending-generation", () => ({
   writePendingGeneration: vi.fn(),
   clearPendingGeneration: vi.fn(),
-}));
-
-vi.mock("@/components/ui/dropdown-menu", () => ({
-  DropdownMenu: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DropdownMenuTrigger: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DropdownMenuContent: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DropdownMenuRadioGroup: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DropdownMenuRadioItem: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  DropdownMenuItem: ({
-    children,
-    onClick,
-  }: {
-    children?: React.ReactNode;
-    onClick?: () => void;
-  }) => (
-    <div role="menuitem" onClick={onClick}>
-      {children}
-    </div>
-  ),
-}));
-
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
-  TooltipTrigger: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  TooltipContent: ({ children }: { children?: React.ReactNode }) => (
-    <>{children}</>
-  ),
 }));
 
 let container: HTMLDivElement;
@@ -237,7 +205,7 @@ beforeEach(async () => {
   ).find((tab) => tab.textContent === "home.recent");
   await act(async () => {
     recentTab?.dispatchEvent(
-      new MouseEvent("mousedown", { bubbles: true, button: 0 }),
+      new MouseEvent("click", { bubbles: true, button: 0 }),
     );
   });
 });
@@ -267,6 +235,17 @@ function resolveAccessibleName(input: HTMLInputElement): string | null {
 
 describe("Index rename dialog accessibility", () => {
   it("gives the rename text input an accessible name, not just a placeholder", async () => {
+    const card = container.querySelector<HTMLElement>('[role="option"]');
+    await act(async () => {
+      card?.dispatchEvent(
+        new MouseEvent("contextmenu", {
+          bubbles: true,
+          cancelable: true,
+          clientX: 10,
+          clientY: 10,
+        }),
+      );
+    });
     const renameItem = Array.from(
       document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
     ).find((el) => el.textContent === "home.rename");
@@ -285,12 +264,6 @@ describe("Index rename dialog accessibility", () => {
     expect(resolveAccessibleName(input!)).toBeTruthy();
   });
 
-  it("gives the Recent tab search input an accessible name", () => {
-    const search = container.querySelector<HTMLInputElement>(
-      'input[placeholder="home.searchPlaceholder"]',
-    );
-    expect(search).toBeTruthy();
-    expect(resolveAccessibleName(search!)).toBeTruthy();
-  });
+  // oracle-change: the Recent tab search input moved to the sidebar search, covered by DesignSidebarSearch.test.tsx
   // oracle-change: Creative context removed from Design; its assertions no longer apply
 });

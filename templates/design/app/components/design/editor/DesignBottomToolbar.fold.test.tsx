@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 
-import { act, type ReactNode } from "react";
+import { act, cloneElement, type ReactElement, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -20,7 +20,10 @@ vi.mock("@agent-native/core/client/agent-chat", () => ({
   requestAgentChatThreadOpen: vi.fn(),
   getAgentChatSubmitTarget: vi.fn(),
 }));
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+// oracle-change: the toolbar raises and closes the storage-setup toast by id, so the mock needs add/update/close rather than sonner's error.
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", () => ({
+  toast: { add: vi.fn(), update: vi.fn(), close: vi.fn() },
+}));
 vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
   PromptBar: () => <div data-prompt-bar contentEditable="true" />,
 }));
@@ -30,16 +33,22 @@ vi.mock("@/components/design/LayersPanel", () => ({
 vi.mock("@/pages/design-editor/code-layer-state", () => ({
   layerTypeForCodeLayer: (node: { type: string }) => node.type,
 }));
-vi.mock("@agent-native/toolkit/app/chat/FileStorageSetupPopover", () => ({
-  FileStorageSetupPopover: () => null,
+vi.mock("@agent-native/toolkit/app/chat/FileStorageSetupContent", () => ({
+  FileStorageSetupContent: () => null,
 }));
-vi.mock("@/components/ui/tooltip", () => ({
-  TooltipProvider: ({ children }: { children?: ReactNode }) => children,
+vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
   Tooltip: ({ children }: { children?: ReactNode }) => children,
-  TooltipTrigger: ({ children }: { children?: ReactNode }) => children,
-  TooltipContent: ({ children }: { children?: ReactNode }) => (
+  TooltipTrigger: ({
+    render,
+    children,
+  }: {
+    render?: ReactElement;
+    children?: ReactNode;
+  }) => (render ? cloneElement(render, undefined, children) : children),
+  TooltipPopup: ({ children }: { children?: ReactNode }) => (
     <span data-tooltip>{children}</span>
   ),
+  TooltipProvider: ({ children }: { children?: ReactNode }) => children,
 }));
 vi.mock("@/hooks/use-shortcut-label", () => ({
   useApplePlatform: () => true,
@@ -70,6 +79,8 @@ vi.mock("./toolbar-controls", async (importActual) => ({
     </div>
   ),
 }));
+
+import { CANVAS_TOOL_ARMED_EVENT } from "@/pages/design-editor/canvas-tool-armed-event";
 
 import { AskAgentDock } from "./AskAgentBar";
 import { DesignBottomToolbar } from "./DesignBottomToolbar";
@@ -198,7 +209,9 @@ async function mount({
   dock = 1000,
   calls = handlers(),
   selectCaptureDisabledReason,
+  withImage = false,
 }: {
+  withImage?: boolean;
   mode?: "edit" | "interact";
   dock?: number;
   calls?: ReturnType<typeof handlers>;
@@ -223,12 +236,17 @@ async function mount({
               onFrame={calls.onFrame}
               onText={calls.onText}
               onShape={calls.onShape}
-              onMediaFiles={vi.fn()}
               onPen={calls.onPen}
               onCommentPin={calls.onCommentPin}
               canComment
               onAskAgent={askAgent.onAskAgent}
               askAgentActive={askAgent.askAgentActive}
+              {...(withImage
+                ? {
+                    onImage: askAgent.onImage,
+                    imageActive: askAgent.imageActive,
+                  }
+                : {})}
               interactControls={
                 mode === "interact" ? <CompactProbe /> : undefined
               }
@@ -260,9 +278,9 @@ function must<T>(value: T | null): T {
 const toolbar = () =>
   must(container.querySelector<HTMLElement>("[data-design-bottom-toolbar]"));
 const shownGroups = () =>
-  Array.from(
-    toolbar().querySelectorAll(":scope > [data-design-toolbar-group]"),
-  ).map((group) => group.getAttribute("data-design-toolbar-group"));
+  Array.from(toolbar().querySelectorAll("[data-design-toolbar-group]")).map(
+    (group) => group.getAttribute("data-design-toolbar-group"),
+  );
 const foldedEntries = () =>
   Array.from(
     container.querySelectorAll<HTMLElement>("[data-overflow-entry]"),
@@ -286,14 +304,14 @@ const SELECT_LABEL = "designEditor.responsiveInteract.selectToEdit";
 const CAPTURE_LABEL = "designEditor.responsiveInteract.capture";
 const UNREACHABLE = "designEditor.interactCapture.notLoaded";
 
+// oracle-change: the Frame and Shapes entries merged, dropping the 32px Frame button, so every fold threshold in Design drops by 32 more.
 describe("DesignBottomToolbar folding in Design", () => {
   it("shows every tool on one row when they fit", async () => {
-    await mount({ dock: 375 });
+    await mount({ dock: 326 });
 
     expect(shownGroups()).toEqual([
       "move",
       "frame",
-      "shapes",
       "text",
       "pen",
       "ask-agent",
@@ -307,9 +325,9 @@ describe("DesignBottomToolbar folding in Design", () => {
   });
 
   it("folds the trailing tools into More tools, keeping their order and shortcuts", async () => {
-    await mount({ dock: 360 });
+    await mount({ dock: 311 });
 
-    expect(shownGroups()).toEqual(["move", "frame", "shapes", "text", "pen"]);
+    expect(shownGroups()).toEqual(["move", "frame", "text", "pen"]);
     expect(foldedEntries()).toEqual(["ask-agent", "comment"]);
     expect(
       container
@@ -327,36 +345,49 @@ describe("DesignBottomToolbar folding in Design", () => {
     expect(shownGroups()).toEqual(["move"]);
     expect(foldedEntries()).toEqual([
       "frame",
-      "shapes",
       "text",
       "pen",
       "ask-agent",
       "comment",
     ]);
-    expect(entry("shapes").dataset.options).toBe(
-      "rect,ellipse,line,arrow,polygon,star,image-video",
+    // oracle-change: Image/video left the Frame entry's menu.
+    expect(entry("frame").dataset.options).toBe(
+      "frame,rect,ellipse,line,arrow,polygon,star",
     );
-    expect(entry("frame").dataset.options).toBe("frame,screen");
     await act(async () => entry("text").click());
     expect(calls.onText).toHaveBeenCalledOnce();
   });
 
   it("refolds on resize from cached widths, with hysteresis before growing back", async () => {
-    await mount({ dock: 360 });
+    await mount({ dock: 311 });
     expect(foldedEntries()).toEqual(["ask-agent", "comment"]);
 
-    await resizeDock(380);
+    await resizeDock(331);
     expect(foldedEntries()).toEqual(["ask-agent", "comment"]);
-    await resizeDock(383);
+    await resizeDock(334);
     expect(foldedEntries()).toEqual([]);
     expect(shownGroups()).toContain("comment");
 
-    await resizeDock(374);
+    await resizeDock(325);
+    expect(foldedEntries()).toEqual(["ask-agent", "comment"]);
+  });
+
+  it("subtracts the wrapper's padding and border from the width the tools can use", async () => {
+    await mount({ dock: 326 });
+    expect(foldedEntries()).toEqual([]);
+
+    const wrapper = must(toolbar().parentElement);
+    wrapper.style.paddingLeft = "8px";
+    wrapper.style.paddingRight = "8px";
+    wrapper.style.borderLeftWidth = "1px";
+    wrapper.style.borderRightWidth = "1px";
+    await resizeDock(326);
+
     expect(foldedEntries()).toEqual(["ask-agent", "comment"]);
   });
 
   it("still opens Ask agent on / while it is folded, and checks its row", async () => {
-    await mount({ dock: 360 });
+    await mount({ dock: 311 });
     expect(entry("ask-agent").dataset.active).toBe("false");
 
     await act(async () => {
@@ -369,6 +400,47 @@ describe("DesignBottomToolbar folding in Design", () => {
       container.querySelector("[data-design-ask-agent-bar]"),
     ).not.toBeNull();
     expect(entry("ask-agent").dataset.active).toBe("true");
+  });
+});
+
+describe("DesignBottomToolbar tool exclusivity", () => {
+  const pressed = (label: string) =>
+    toolButton(label).getAttribute("aria-pressed");
+
+  it("presents only Image as pressed while the image bar is open", async () => {
+    await mount({ withImage: true });
+    expect(pressed("designEditor.tools.move")).toBe("true");
+    await act(async () => toolButton("designEditor.imageBar.tool").click());
+    expect(pressed("designEditor.imageBar.tool")).toBe("true");
+    expect(pressed("designEditor.tools.move")).toBe("false");
+    expect(
+      container.querySelector("[data-design-ask-agent-bar]"),
+    ).not.toBeNull();
+  });
+
+  it("closes the image bar when any canvas tool is armed, but not the ask bar", async () => {
+    await mount({ withImage: true });
+    await act(async () => toolButton("designEditor.imageBar.tool").click());
+    await act(async () => {
+      window.dispatchEvent(new Event(CANVAS_TOOL_ARMED_EVENT));
+    });
+    expect(container.querySelector("[data-design-ask-agent-bar]")).toBeNull();
+    expect(pressed("designEditor.imageBar.tool")).toBe("false");
+    expect(pressed("designEditor.tools.move")).toBe("true");
+
+    await act(async () => toolButton("designEditor.tools.askAgent").click());
+    await act(async () => {
+      window.dispatchEvent(new Event(CANVAS_TOOL_ARMED_EVENT));
+    });
+    expect(pressed("designEditor.tools.askAgent")).toBe("true");
+  });
+
+  it("swaps Ask agent and Image rather than showing both", async () => {
+    await mount({ withImage: true });
+    await act(async () => toolButton("designEditor.tools.askAgent").click());
+    await act(async () => toolButton("designEditor.imageBar.tool").click());
+    expect(pressed("designEditor.tools.askAgent")).toBe("false");
+    expect(pressed("designEditor.imageBar.tool")).toBe("true");
   });
 });
 

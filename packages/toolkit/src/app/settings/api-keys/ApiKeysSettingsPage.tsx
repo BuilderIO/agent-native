@@ -31,13 +31,13 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { toast } from "sonner";
 
 import {
   SENTENCE_LINK_TOKEN,
   SentenceWithLink,
   SettingsPageLink,
 } from "../../integrations/index.js";
+import { toast } from "../../shared/toast.js";
 import { ReadOnlySettingValue } from "../app-group/ReadOnlySettingValue.js";
 import { ProviderDialog } from "../model/ProviderDialog.js";
 import { SettingsGroup, SettingsRow } from "../SettingsRow.js";

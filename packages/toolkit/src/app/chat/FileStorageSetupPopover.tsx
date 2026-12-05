@@ -8,8 +8,15 @@ import {
 import { IconCloudUpload } from "@tabler/icons-react";
 import { useRef, type RefObject } from "react";
 
+import { getAgentKitControlsRoute } from "../../design-system/agentkit-controls-route.js";
 import { DeferredBuilderConnectPopover as BuilderConnectPopover } from "../settings/deferred-builder-connect-popover.js";
 import { BuilderConnectCard } from "../setup-connections/BuilderConnectCard.js";
+import {
+  FileStorageSetupContent,
+  type FileStorageSetupCloseReason,
+} from "./FileStorageSetupContent.js";
+
+export type { FileStorageSetupCloseReason };
 
 type FileStorageSetupPopoverCommonProps = {
   open: boolean;
@@ -18,8 +25,6 @@ type FileStorageSetupPopoverCommonProps = {
   anchorRef?: RefObject<HTMLElement | null>;
   side?: "top" | "left";
 };
-
-export type FileStorageSetupCloseReason = "dismiss" | "setup" | "connected";
 
 export type FileStorageSetupPopoverProps =
   | (FileStorageSetupPopoverCommonProps & {
@@ -104,7 +109,20 @@ export function FileStorageSetupPopover(props: FileStorageSetupPopoverProps) {
             : "w-[288px] gap-2 p-3"
         }
       >
-        {status === "unavailable" ? (
+        {getAgentKitControlsRoute() === "base-ui" ? (
+          props.status === "unavailable" ? (
+            <FileStorageSetupContent
+              status="unavailable"
+              onRetry={props.onRetry}
+              onClose={(reason) => onOpenChange(false, reason)}
+            />
+          ) : (
+            <FileStorageSetupContent
+              onConnected={onConnected}
+              onClose={(reason) => onOpenChange(false, reason)}
+            />
+          )
+        ) : status === "unavailable" ? (
           <div className="flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-sm font-medium leading-5">
               <IconCloudUpload

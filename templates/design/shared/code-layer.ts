@@ -5414,6 +5414,92 @@ export function migrateMaxWidthClassBoundsInHtml(
   return nextHtml;
 }
 
+const OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT = 1.2;
+const OLD_DRAG_TEXT_DEFAULT_FONT_SIZE = 16;
+
+function declaredPx(value: string | undefined): number | null {
+  const match = /^(\d+(?:\.\d+)?)px$/i.exec((value ?? "").trim());
+  return match?.[1] ? Number(match[1]) : null;
+}
+
+function oneLineHeightPx(parsed: ParsedStyleDeclarations): number {
+  const fontSize =
+    declaredPx(lastDeclarationValue(parsed, "font-size")) ??
+    OLD_DRAG_TEXT_DEFAULT_FONT_SIZE;
+  const lineHeight = (lastDeclarationValue(parsed, "line-height") ?? "")
+    .trim()
+    .toLowerCase();
+  if (/^\d+(\.\d+)?$/.test(lineHeight)) return fontSize * Number(lineHeight);
+  if (/^\d+(\.\d+)?%$/.test(lineHeight)) {
+    return (fontSize * Number.parseFloat(lineHeight)) / 100;
+  }
+  return declaredPx(lineHeight) ?? fontSize * OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT;
+}
+
+export function migrateOverflowingFixedTextHeightsInHtml(html: string): string {
+  if (!html.includes("data-an-primitive")) return html;
+  const elements = parseHtmlElements(html);
+  const updates: Array<{ element: ParsedElement; style: string }> = [];
+  for (const element of elements) {
+    if (
+      element.selfClosing ||
+      attributeValue(element, "data-an-primitive") !== "text"
+    ) {
+      continue;
+    }
+    let locked = false;
+    for (
+      let node: ParsedElement | undefined = element;
+      node;
+      node =
+        node.parentIndex === undefined ? undefined : elements[node.parentIndex]
+    ) {
+      const lock = attributeValue(node, "data-agent-native-locked");
+      if (lock !== null && lock !== "false") locked = true;
+    }
+    if (locked) continue;
+    const content = html.slice(element.contentStart, element.contentEnd);
+    if (content.replace(/<[^>]*>/g, "").trim() === "") continue;
+    const styleAttribute = attributeValue(element, "style");
+    if (styleAttribute === null) continue;
+    let parsed: ParsedStyleDeclarations;
+    try {
+      parsed = parseStyleDeclarations(styleAttribute);
+    } catch (error) {
+      if (error instanceof InvalidInlineStyleError) continue;
+      throw error;
+    }
+    const height = declaredPx(lastDeclarationValue(parsed, "height"));
+    if (height === null) continue;
+    const clips = ["overflow", "overflow-y", "text-overflow", "line-clamp"]
+      .concat("-webkit-line-clamp")
+      .some((property) => {
+        const value = (lastDeclarationValue(parsed, property) ?? "")
+          .trim()
+          .toLowerCase();
+        return value !== "" && value !== "visible" && value !== "none";
+      });
+    if (clips) continue;
+    const lines = 1 + (content.match(/<br\b/gi)?.length ?? 0);
+    if (height >= lines * oneLineHeightPx(parsed)) continue;
+    setStyleDeclaration(parsed, "height", "auto");
+    if (lastDeclarationValue(parsed, "min-height") === undefined) {
+      setStyleDeclaration(parsed, "min-height", "1lh");
+    }
+    updates.push({ element, style: serializeStyleDeclarations(parsed) });
+  }
+  let next = html;
+  for (const update of [...updates].reverse()) {
+    next = replaceOrInsertAttribute(
+      next,
+      update.element,
+      "style",
+      update.style,
+    );
+  }
+  return next;
+}
+
 function removeAttributeFromHtml(
   html: string,
   element: ParsedElement,
