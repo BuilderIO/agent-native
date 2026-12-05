@@ -45,7 +45,7 @@ export function labsQaEmailLink(
   return link;
 }
 
-const SIGN_IN_STAGES = [
+export const SIGN_IN_STAGES = [
   "prepare the QA mailbox",
   "navigate to the sign-in page",
   "verify the sign-in page origin",
@@ -63,6 +63,20 @@ const SIGN_IN_STAGES = [
 ] as const;
 
 export type SignInStage = (typeof SIGN_IN_STAGES)[number];
+
+export const PRE_AUTH_SIGN_IN_STAGES = [
+  "navigate to the sign-in page",
+  "wait for the sign-in form",
+  "fill the sign-in email",
+  "submit the sign-in form",
+  "wait for the magic-link confirmation",
+] as const satisfies readonly SignInStage[];
+
+export function isPreAuthSignInStage(
+  stage: SignInStage,
+): stage is (typeof PRE_AUTH_SIGN_IN_STAGES)[number] {
+  return PRE_AUTH_SIGN_IN_STAGES.some((preAuthStage) => preAuthStage === stage);
+}
 
 const QA_BROWSER_SETUP_STAGES = [
   "prepare the QA browser",
@@ -84,21 +98,31 @@ export class QaSignInError extends Error {
   }
 }
 
+function safeQaEmailLinkCause(error: unknown) {
+  return (error instanceof Error ? error.message : String(error))
+    .split("\n")[0]
+    .replace(/https?:\/\/\S+/g, "[url]")
+    .replace(/[^\s@]+@[^\s@]+/g, "[email]")
+    .slice(0, 300);
+}
+
 export function qaEmailLinkFailureDiagnostics(
   stage: SignInStage,
   error: unknown,
   pageUrl: string,
+  pageDetails?: Record<string, unknown>,
 ) {
-  return {
+  const diagnostics = {
     stage,
-    cause: (error instanceof Error ? error.message : String(error))
-      .split("\n")[0]
-      .slice(0, 300),
+    cause: safeQaEmailLinkCause(error),
     url: qaEmailLinkFailurePath(pageUrl),
   };
+  return isPreAuthSignInStage(stage) && pageDetails
+    ? { ...diagnostics, ...pageDetails }
+    : diagnostics;
 }
 
-export function recordQaEmailLinkFailureDiagnostics(
+function recordQaEmailLinkFailureDiagnostics(
   receipt: Record<string, unknown>,
   error: unknown,
 ) {
@@ -108,6 +132,22 @@ export function recordQaEmailLinkFailureDiagnostics(
     error.cause.diagnostics
   ) {
     receipt.signInDiagnostics = error.cause.diagnostics;
+  }
+}
+
+export async function runQaStepWithFailureDiagnostics<T>(
+  label: string,
+  work: () => Promise<T>,
+  receipt: Record<string, unknown>,
+): Promise<T> {
+  try {
+    return await work();
+  } catch (cause) {
+    const message =
+      cause instanceof Error ? cause.message.split("\n")[0] : String(cause);
+    const error = new Error(`${label}: ${message}`, { cause });
+    recordQaEmailLinkFailureDiagnostics(receipt, error);
+    throw error;
   }
 }
 

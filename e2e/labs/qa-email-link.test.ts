@@ -4,10 +4,13 @@ import test from "node:test";
 import {
   LABS_QA_ORIGIN,
   labsQaEmailLink,
+  isPreAuthSignInStage,
   QaSignInError,
   qaEmailLinkFailureDiagnostics,
   qaEmailLinkFailurePath,
-  recordQaEmailLinkFailureDiagnostics,
+  PRE_AUTH_SIGN_IN_STAGES,
+  runQaStepWithFailureDiagnostics,
+  SIGN_IN_STAGES,
 } from "./qa-email-link.ts";
 
 const landing = "/_agent-native/auth/email-link/landing";
@@ -75,33 +78,96 @@ await test("includes only the Labs pathname in sign-in failure context", () => {
   assert.equal(qaEmailLinkFailurePath("about:blank"), null);
 });
 
-await test("records diagnostics from wrapped fresh and peer sign-in failures", () => {
-  for (const [label, pageUrl, expectedPath] of [
+await test("only pre-auth sign-in stages include page content", () => {
+  assert.deepEqual(
+    SIGN_IN_STAGES.filter(isPreAuthSignInStage),
+    PRE_AUTH_SIGN_IN_STAGES,
+  );
+
+  for (const stage of SIGN_IN_STAGES) {
+    const diagnostics = qaEmailLinkFailureDiagnostics(
+      stage,
+      new Error("sign-in failed"),
+      `${LABS_QA_ORIGIN}/meeting-notes-2/sign-in?token=private`,
+      { title: "private title", text: "private body", present: { form: true } },
+    );
+
+    assert.equal("title" in diagnostics, isPreAuthSignInStage(stage));
+    assert.equal("text" in diagnostics, isPreAuthSignInStage(stage));
+    assert.equal("present" in diagnostics, isPreAuthSignInStage(stage));
+  }
+});
+
+await test("redacts email addresses and URLs from failure causes", () => {
+  const emailCause = qaEmailLinkFailureDiagnostics(
+    "receive the QA email",
+    new Error(
+      "No verification email for qa-fleet-1@abc123.mailosaur.net arrived within 60s.",
+    ),
+    `${LABS_QA_ORIGIN}/sign-in`,
+  ).cause;
+  assert.equal(
+    emailCause,
+    "No verification email for [email] arrived within 60s.",
+  );
+  assert.equal(emailCause.includes("abc123"), false);
+  assert.equal(emailCause.includes("@"), false);
+
+  const urlCause = qaEmailLinkFailureDiagnostics(
+    "open the QA email link",
+    new Error(
+      "page.goto: net::ERR_ABORTED at https://labs.example/auth?token=secret",
+    ),
+    `${LABS_QA_ORIGIN}/sign-in`,
+  ).cause;
+  assert.equal(urlCause, "page.goto: net::ERR_ABORTED at [url]");
+  assert.equal(urlCause.includes("token=secret"), false);
+});
+
+await test("records wrapped fresh and peer sign-in errors from the timed path", async () => {
+  for (const [label, stage, pageUrl, expectedPath] of [
     [
       'verify 2 {"freshSignIn":true}',
+      "wait for the sign-in form",
       `${LABS_QA_ORIGIN}/forms-2/sign-in?token=private`,
       "/forms-2/sign-in",
     ],
     [
       "shared object: sign in peer user",
+      "wait for the sign-in form",
       `${LABS_QA_ORIGIN}/meeting-notes-2/sign-in?token=private`,
       "/meeting-notes-2/sign-in",
     ],
-  ]) {
+  ] as const) {
     const diagnostics = qaEmailLinkFailureDiagnostics(
-      "wait for the sign-in form",
+      stage,
       new Error("form timeout"),
       pageUrl,
     );
-    const error = new Error(label, {
-      cause: new QaSignInError(
-        "QA email-link verification failed",
-        diagnostics,
-      ),
-    });
+    const signInError = new QaSignInError(
+      "QA email-link verification failed",
+      diagnostics,
+    );
     const receipt: Record<string, unknown> = {};
 
-    recordQaEmailLinkFailureDiagnostics(receipt, error);
+    await assert.rejects(
+      runQaStepWithFailureDiagnostics(
+        label,
+        async () => {
+          throw signInError;
+        },
+        receipt,
+      ),
+      (error: unknown) => {
+        assert(error instanceof Error);
+        assert.equal(
+          error.message,
+          `${label}: QA email-link verification failed`,
+        );
+        assert.equal(error.cause, signInError);
+        return true;
+      },
+    );
 
     assert.deepEqual(receipt.signInDiagnostics, {
       stage: "wait for the sign-in form",

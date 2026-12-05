@@ -14,8 +14,9 @@ import {
   LABS_QA_ORIGIN,
   labsQaEmailLink,
   QaSignInError,
+  isPreAuthSignInStage,
   qaEmailLinkFailureDiagnostics,
-  recordQaEmailLinkFailureDiagnostics,
+  runQaStepWithFailureDiagnostics,
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
@@ -359,8 +360,6 @@ function awaitMagicLinkResponse(page: Page) {
   );
 }
 
-// Only a short machine-style error code is surfaced; free-form response text
-// can carry the QA email or other content that must not reach public receipts.
 async function describeMagicLinkRefusal(
   answered: ReturnType<typeof awaitMagicLinkResponse>,
 ): Promise<string> {
@@ -397,25 +396,26 @@ async function collectSignInDiagnostics(
   stage: SignInStage,
   error: unknown,
 ) {
-  const diagnostics = {
-    ...qaEmailLinkFailureDiagnostics(stage, error, page.url()),
-    title: await bestEffort(page.title()),
-    text: await bestEffort(
-      page.evaluate(() =>
-        document.body.innerText.replace(/\s+/g, " ").slice(0, 400),
-      ),
-    ),
-    present: await bestEffort(
-      page.evaluate(
-        (selectors) =>
-          Object.fromEntries(
-            selectors.map((s) => [s, !!document.querySelector(s)]),
+  const pageDetails = isPreAuthSignInStage(stage)
+    ? {
+        title: await bestEffort(page.title()),
+        text: await bestEffort(
+          page.evaluate(() =>
+            document.body.innerText.replace(/\s+/g, " ").slice(0, 400),
           ),
-        Object.values(QA_SIGN_IN_SELECTORS),
-      ),
-    ),
-  };
-  return diagnostics;
+        ),
+        present: await bestEffort(
+          page.evaluate(
+            (selectors) =>
+              Object.fromEntries(
+                selectors.map((s) => [s, !!document.querySelector(s)]),
+              ),
+            Object.values(QA_SIGN_IN_SELECTORS),
+          ),
+        ),
+      }
+    : undefined;
+  return qaEmailLinkFailureDiagnostics(stage, error, page.url(), pageDetails);
 }
 
 async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
@@ -768,13 +768,13 @@ async function main() {
     const timed = async (label: string, fn: () => Promise<void>) => {
       const t = Date.now();
       try {
-        await fn();
+        await runQaStepWithFailureDiagnostics(label, fn, receipt);
         steps.push({ step: label, ok: true, ms: Date.now() - t });
       } catch (err) {
         const msg =
           err instanceof Error ? err.message.split("\n")[0] : String(err);
         steps.push({ step: label, ok: false, ms: Date.now() - t, error: msg });
-        throw new Error(`${label}: ${msg}`, { cause: err });
+        throw err;
       }
     };
 
@@ -862,7 +862,6 @@ async function main() {
         ? formatQaEmailLinkFailure(setupStage)
         : detail;
     const page = activePage;
-    recordQaEmailLinkFailureDiagnostics(receipt, err);
     if (page && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {
         console.log(`failure screenshot not taken: ${String(shotErr)}`);
