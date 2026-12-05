@@ -6673,8 +6673,51 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     );
   });
 
+  it("leaves an app's own thread param alone when switching chats", async () => {
+    let headerProps: MultiTabAssistantChatHeaderProps | null = null;
+    threadMocks.threads = [
+      ...threadMocks.threads,
+      {
+        id: "thread-2",
+        title: "Second thread",
+        preview: "",
+        messageCount: 1,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        scope: null,
+      },
+    ];
+    window.history.replaceState(null, "", "/?channel=c1&thread=t1");
+
+    await act(async () => {
+      root.render(
+        <MultiTabAssistantChat
+          storageKey="bridge-test"
+          renderHeader={(props) => {
+            headerProps = props;
+            return null;
+          }}
+        />,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(chatThreadHookMocks.useChatThreads).toHaveBeenLastCalledWith(
+      expect.any(String),
+      "bridge-test",
+      null,
+      expect.objectContaining({ routeThreadId: undefined }),
+    );
+    act(() => {
+      headerProps?.setActiveTabId("thread-2");
+    });
+    expect(window.location.search).toBe("?channel=c1&thread=t1");
+  });
+
   it("opens a shared thread link even when URL syncing is not enabled", async () => {
-    window.history.replaceState(null, "", "/overview?thread=thread-1");
+    window.history.replaceState(null, "", "/overview?agentThread=thread-1");
 
     await act(async () => {
       root.render(<MultiTabAssistantChat storageKey="bridge-test" />);
@@ -7740,7 +7783,7 @@ describe("MultiTabAssistantChat tab close/open lifecycle", () => {
 
   it("replaces an active missing thread with a fresh chat", async () => {
     const replacementId = "thread-replacement";
-    window.history.replaceState({}, "", "/?thread=missing-thread");
+    window.history.replaceState({}, "", "/?agentThread=missing-thread");
     threadMocks.activeThreadId = "missing-thread";
     threadMocks.threads = [makeThread("missing-thread")];
     threadMocks.createThread.mockImplementationOnce(async () => {
@@ -7777,7 +7820,7 @@ describe("MultiTabAssistantChat tab close/open lifecycle", () => {
     });
 
     expect(headerProps?.tabs.map((tab) => tab.id)).toEqual([replacementId]);
-    expect(new URL(window.location.href).searchParams.has("thread")).toBe(
+    expect(new URL(window.location.href).searchParams.has("agentThread")).toBe(
       false,
     );
     expect(chatThreadHookMocks.useChatThreads).toHaveBeenLastCalledWith(

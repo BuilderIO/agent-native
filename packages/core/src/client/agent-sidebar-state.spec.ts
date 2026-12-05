@@ -135,24 +135,31 @@ describe("getInitialAgentSidebarOpen", () => {
   });
 
   it("recognizes shared chat thread links", () => {
-    window.history.replaceState(null, "", "/overview?thread=thread-1");
-    expect(hasChatThreadDeepLink()).toBe(true);
-
-    window.history.replaceState(null, "", "/overview?threadId=thread-2");
+    window.history.replaceState(null, "", "/overview?agentThread=thread-1");
     expect(hasChatThreadDeepLink()).toBe(true);
 
     window.history.replaceState(null, "", "/overview?from=sidebar");
     expect(hasChatThreadDeepLink()).toBe(false);
   });
 
+  it("leaves an app's own thread params to the app", () => {
+    window.history.replaceState(null, "", "/?channel=c1&thread=t1");
+    expect(hasChatThreadDeepLink()).toBe(false);
+    expect(getInitialAgentSidebarOpen(false)).toBe(false);
+
+    window.history.replaceState(null, "", "/inbox?threadId=t2");
+    expect(hasChatThreadDeepLink()).toBe(false);
+    expect(getInitialAgentSidebarOpen(false)).toBe(false);
+  });
+
   it("opens for a shared chat thread link even when the sidebar defaults closed", () => {
-    window.history.replaceState(null, "", "/overview?thread=thread-1");
+    window.history.replaceState(null, "", "/overview?agentThread=thread-1");
     expect(getInitialAgentSidebarOpen(false)).toBe(true);
 
     window.history.replaceState(
       null,
       "",
-      "/overview?thread=thread-1&agentSidebar=closed",
+      "/overview?agentThread=thread-1&agentSidebar=closed",
     );
     expect(getInitialAgentSidebarOpen(false)).toBe(false);
   });

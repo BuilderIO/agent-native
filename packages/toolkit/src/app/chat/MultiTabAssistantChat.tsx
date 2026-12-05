@@ -48,6 +48,7 @@ import {
   useT,
 } from "@agent-native/core/client/i18n";
 import {
+  AGENT_THREAD_QUERY_PARAM,
   DEFAULT_REASONING_EFFORT,
   isReasoningEffort,
   resolveReasoningEffortSelection,
@@ -897,7 +898,7 @@ function readUrlThreadId(paramName: string): string | null {
     return normalizeUrlThreadId(
       params.get(paramName) ??
         (paramName === DEFAULT_THREAD_URL_PARAM
-          ? params.get("threadId")
+          ? (params.get(AGENT_THREAD_QUERY_PARAM) ?? params.get("threadId"))
           : null),
     );
   } catch {
@@ -1126,7 +1127,7 @@ export function MultiTabAssistantChat({
       : null,
   );
   const [deepLinkedThreadId] = useState<string | null>(() =>
-    threadUrlSyncEnabled ? null : readUrlThreadId(DEFAULT_THREAD_URL_PARAM),
+    threadUrlSyncEnabled ? null : readUrlThreadId(AGENT_THREAD_QUERY_PARAM),
   );
   const [activeDeepLinkedThreadId, setActiveDeepLinkedThreadId] =
     useState(deepLinkedThreadId);
@@ -1164,7 +1165,7 @@ export function MultiTabAssistantChat({
   useEffect(() => {
     if (threadUrlSyncEnabled) return;
     const update = () =>
-      setActiveDeepLinkedThreadId(readUrlThreadId(DEFAULT_THREAD_URL_PARAM));
+      setActiveDeepLinkedThreadId(readUrlThreadId(AGENT_THREAD_QUERY_PARAM));
     const uninstallHistoryPatch = installHistoryThreadUrlPatch();
     update();
     window.addEventListener("popstate", update);
@@ -1190,8 +1191,7 @@ export function MultiTabAssistantChat({
         setActiveDeepLinkedThreadId(null);
         try {
           const url = new URL(window.location.href);
-          url.searchParams.delete(DEFAULT_THREAD_URL_PARAM);
-          url.searchParams.delete("threadId");
+          url.searchParams.delete(AGENT_THREAD_QUERY_PARAM);
           window.history.replaceState(
             window.history.state,
             "",
@@ -1216,6 +1216,9 @@ export function MultiTabAssistantChat({
           }
           if (threadUrlParamName !== "threadId") {
             url.searchParams.delete("threadId");
+          }
+          if (threadUrlParamName !== AGENT_THREAD_QUERY_PARAM) {
+            url.searchParams.delete(AGENT_THREAD_QUERY_PARAM);
           }
           next = `${url.pathname}${url.search}${url.hash}`;
         }
