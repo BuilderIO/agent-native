@@ -94,7 +94,17 @@ vi.mock("../server/lib/dashboards-store", () => ({
       id: string,
       _ctx: unknown,
       mutate: (existing: any) => Promise<{ body: Record<string, unknown> }>,
+      _maxAttempts?: number,
+      guard: { expectedUpdatedAt?: string } = {},
     ) => {
+      if (guard.expectedUpdatedAt !== undefined) {
+        const existing = await read();
+        if (!existing || existing.updatedAt !== guard.expectedUpdatedAt) {
+          throw new mocks.DashboardConflictError(id);
+        }
+        const { body } = await mutate(existing);
+        return write(id, body, existing.updatedAt);
+      }
       for (let attempt = 0; attempt < 3; attempt++) {
         const existing = (await read())!;
         const { body } = await mutate(existing);
@@ -144,6 +154,10 @@ const dashboard = (...panels: Record<string, unknown>[]) => ({
   name: "Growth",
   panels,
 });
+const stored = () => {
+  if (!row) throw new Error("no dashboard is stored");
+  return row;
+};
 const panelIds = () =>
   (row!.config.panels as Array<{ id: string }>).map(({ id }) => id);
 
@@ -267,30 +281,88 @@ describe("update-dashboard saves that outlive their read", () => {
   });
 
   describe("ops", () => {
-    it("re-reads and reapplies the edit when another writer lands during verification", async () => {
+    const retitleFirst = [
+      {
+        op: "set" as const,
+        path: "/panels/0/sql",
+        value: "SELECT week, app, n FROM t2",
+      },
+    ];
+
+    it("rejects an agent's unfenced pointer ops and points it at mutate-dashboard", async () => {
       save(dashboard(panel("a")));
-      mocks.resolvePanel.mockImplementationOnce(async () => {
-        save(concurrent());
-        return result(ROWS);
+      const before = structuredClone(row);
+
+      await expect(
+        updateDashboard.run(
+          { dashboardId: "growth", ops: retitleFirst },
+          agent,
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "expected_updated_at_required",
+        statusCode: 400,
+        message: expect.stringContaining("mutate-dashboard"),
       });
 
-      const saved: any = await updateDashboard.run(
+      expect(row).toEqual(before);
+    });
+
+    it("does not reapply an agent's fenced pointer ops over a dashboard that changed", async () => {
+      save(dashboard(panel("a")));
+      const stale = stored().updatedAt;
+      save(dashboard(panel("inserted-elsewhere"), panel("a")));
+      const concurrentVersion = structuredClone(stored().config);
+
+      await expect(
+        updateDashboard.run(
+          {
+            dashboardId: "growth",
+            ops: retitleFirst,
+            expectedUpdatedAt: stale,
+          },
+          agent,
+        ),
+      ).rejects.toBeInstanceOf(mocks.DashboardConflictError);
+
+      expect(stored().config).toEqual(concurrentVersion);
+    });
+
+    it("applies an agent's fenced pointer ops to the version they were read from", async () => {
+      save(dashboard(panel("a")));
+
+      const saved = await updateDashboard.run(
         {
           dashboardId: "growth",
-          ops: [
-            {
-              op: "set",
-              path: "/panels/0/sql",
-              value: "SELECT week, app, n FROM t2",
-            },
-          ],
+          ops: retitleFirst,
+          expectedUpdatedAt: stored().updatedAt,
         },
         agent,
       );
 
-      expect(saved.verified).toBe(true);
+      expect(saved).toMatchObject({ verified: true });
+      expect((stored().config.panels as Array<{ sql: string }>)[0].sql).toBe(
+        "SELECT week, app, n FROM t2",
+      );
+    });
+
+    it("re-reads and reapplies an in-app edit when another writer lands during verification", async () => {
+      save(dashboard(panel("a")));
+      mocks.dryRunQuery.mockImplementationOnce(async () => {
+        save(concurrent());
+        return null;
+      });
+
+      const saved = await updateDashboard.run(
+        {
+          dashboardId: "growth",
+          ops: retitleFirst,
+        },
+        frontend,
+      );
+
+      expect(saved).toMatchObject({ saved: true });
       expect(panelIds()).toEqual(["a", "added-elsewhere"]);
-      expect((row!.config.panels as Array<{ sql: string }>)[0].sql).toBe(
+      expect((stored().config.panels as Array<{ sql: string }>)[0].sql).toBe(
         "SELECT week, app, n FROM t2",
       );
     });

@@ -606,6 +606,7 @@ describe("in-app dashboard writes are unchanged", () => {
       {
         dashboardId: "d1",
         ops: [{ op: "insert", path: "/panels/1", value: panel("b") }],
+        expectedUpdatedAt: SEED_AT,
       },
       IN_APP,
     );
