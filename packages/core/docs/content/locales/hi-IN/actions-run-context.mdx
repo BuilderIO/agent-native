@@ -164,6 +164,22 @@ export default defineAction({
 
 `run()` backward compatible बना रहता है: मौजूदा 1-argument handlers और वे handlers जो केवल `{ send }` destructure करते हैं, बिना बदलाव के काम करना जारी रखते हैं।
 
+### Cancellation checkpoints {#cancellation}
+
+Framework के `getDb()` और `getDbExec()` से की गई database calls, statement शुरू होने से पहले active action signal को अपने-आप जाँचती हैं। Custom actions, database के बाहर के काम के लिए उसी signal को जाँचने हेतु `throwIfActionAborted(ctx)` का उपयोग कर सकते हैं:
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+किसी awaited operation के बाद और दूसरा side effect शुरू करने से पहले इस checkpoint का उपयोग करें; हर database call के बाद manual check की ज़रूरत नहीं है। Driver द्वारा पहले से स्वीकार किया गया operation इस check से interrupt नहीं होता और पूरा हो सकता है। Cancellation पहले से commit हुए काम को rollback करने की गारंटी नहीं देता। Queue, statement और transaction के व्यवहार के लिए [Database cancellation](/docs/server-database#cancellation) देखें।
+
 ### `caller` union {#caller}
 
 `caller` union है `"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"`:

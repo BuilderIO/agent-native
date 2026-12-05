@@ -164,6 +164,22 @@ export default defineAction({
 
 تبقى `run()` متوافقة مع الإصدارات السابقة: تستمر المعالجات الحالية بوسيطة واحدة، والمعالجات التي تُفكِّك `{ send }` فقط، في العمل دون تغيير.
 
+### نقاط التحقق من الإلغاء {#cancellation}
+
+تتحقق استدعاءات قاعدة البيانات عبر مساعدَي الإطار `getDb()` و`getDbExec()` تلقائيًا من إشارة الـ action النشطة قبل بدء أي عبارة. ويمكن للـ actions المخصصة استخدام الإشارة نفسها للأعمال خارج قاعدة البيانات عبر `throwIfActionAborted(ctx)`:
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+استخدم نقطة التحقق بعد عملية جرى انتظارها وقبل بدء أثر جانبي آخر؛ فلا حاجة إلى فحوص يدوية بعد كل استدعاء لقاعدة البيانات. العملية التي قبلها برنامج تشغيل قاعدة البيانات بالفعل لا يوقفها هذا الفحص، وقد تكتمل. لا يضمن الإلغاء التراجع عن عمل تم اعتماده بالفعل. راجع [إلغاء قاعدة البيانات](/docs/server-database#cancellation) لمعرفة سلوك قوائم الانتظار والعبارات والمعاملات.
+
 ### اتحاد `caller` {#caller}
 
 `caller` هو الاتحاد `"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"`:

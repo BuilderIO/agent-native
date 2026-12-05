@@ -42,6 +42,7 @@ import {
   preparedCallArguments,
   recordInvalidActionCall,
   runPreparedActionCall,
+  throwIfActionAborted,
   validateActionArgs,
 } from "./action.js";
 import * as publicAction from "./action.js";
@@ -117,12 +118,76 @@ describe("the public action entry", () => {
       "holdInvocationEvidence",
       "currentInvocationEvidence",
       "runOutsideActionInvocation",
+      "throwIfCurrentActionAborted",
       "actionExecutionStorage",
     ]) {
       expect(publicAction).not.toHaveProperty(name);
     }
     // No evidence parameter after `entry`.
     expect(runActionWithExecutionOutcome).toHaveLength(5);
+  });
+});
+
+describe("throwIfActionAborted", () => {
+  it("checks the active action frame when no context is supplied", async () => {
+    const { actionExecutionStorage } = await import("./action-frame.js");
+    if (!actionExecutionStorage) throw new Error("No AsyncLocalStorage.");
+    const controller = new AbortController();
+    const frame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool" as const, signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    controller.abort();
+
+    expect(() =>
+      actionExecutionStorage.run({ frame, failures: new WeakMap() }, () =>
+        throwIfActionAborted(),
+      ),
+    ).toThrow(/aborted/i);
+  });
+
+  it("lets a custom action checkpoint its context after an awaited operation", async () => {
+    const controller = new AbortController();
+    let actionStarted!: () => void;
+    const started = new Promise<void>((resolve) => {
+      actionStarted = resolve;
+    });
+    let releaseAction!: () => void;
+    const released = new Promise<void>((resolve) => {
+      releaseAction = resolve;
+    });
+    const action = defineAction({
+      description: "Checkpoint cancellation after a long-running operation.",
+      schema: z.object({}),
+      run: async (_args, ctx) => {
+        actionStarted();
+        await released;
+        throwIfActionAborted(ctx);
+      },
+    });
+    const invocation = dispatch(
+      action,
+      {},
+      {
+        caller: "tool",
+        signal: controller.signal,
+      },
+    );
+
+    try {
+      await started;
+      controller.abort();
+      releaseAction();
+      const { error } = await invocation;
+      expect(error).toMatchObject({ name: "AbortError" });
+    } finally {
+      releaseAction();
+    }
   });
 });
 
