@@ -1980,6 +1980,7 @@ export default {
       applySharedEdits: "Änderungen anwenden",
       reviewSuggestion: "Vorschlag prüfen",
       previewLabel: "Visuelle Änderungen",
+      description: "Anwenden schreibt diese Änderungen in deinen Quellcode",
       applyDesignUpdates: "Anwenden",
       applying: "Wird angewendet…",
       verifying: "Quelle und Laufzeit werden überprüft…",

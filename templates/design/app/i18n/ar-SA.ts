@@ -1930,6 +1930,7 @@ export default {
       applySharedEdits: "تطبيق التعديلات",
       reviewSuggestion: "مراجعة الاقتراح",
       previewLabel: "تعديلات مرئية",
+      description: "يكتب التطبيق هذه التغييرات في المصدر الخاص بك",
       applyDesignUpdates: "تطبيق",
       applying: "جارٍ التطبيق…",
       verifying: "جارٍ التحقق من المصدر ووقت التشغيل…",

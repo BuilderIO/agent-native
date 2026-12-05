@@ -3,6 +3,7 @@ import {
   ToolHint,
   ToolHintActions,
   ToolHintLabel,
+  ToolHintText,
 } from "@agent-native/toolkit/ui/base-ui/tool-hint";
 
 import type { EditorCore } from "../domains/use-editor-core";
@@ -138,6 +139,9 @@ export function VisualEditApplyHint({
       <ToolHintLabel>
         {t("designEditor.pendingVisualStyles.previewLabel")}
       </ToolHintLabel>
+      <ToolHintText>
+        {t("designEditor.pendingVisualStyles.description")}
+      </ToolHintText>
       <ToolHintActions>
         {showClear ? (
           <Button
@@ -149,6 +153,7 @@ export function VisualEditApplyHint({
           </Button>
         ) : null}
         <Button
+          variant="soft"
           title={remoteVisualEditSuggestion?.authorEmail ?? undefined}
           disabled={applyingViaHost || pendingAgentHandoffBusy || verifying}
           onClick={

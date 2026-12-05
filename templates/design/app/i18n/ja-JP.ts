@@ -1959,6 +1959,7 @@ export default {
       applySharedEdits: "編集内容を適用",
       reviewSuggestion: "提案を確認",
       previewLabel: "ビジュアル編集",
+      description: "適用すると、変更がソースに書き込まれます",
       applyDesignUpdates: "適用",
       applying: "適用中…",
       verifying: "ソースとランタイムを検証中…",

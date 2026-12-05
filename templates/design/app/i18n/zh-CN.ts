@@ -1893,6 +1893,7 @@ export default {
       applySharedEdits: "应用修改",
       reviewSuggestion: "查看建议",
       previewLabel: "可视化编辑",
+      description: "应用后，这些更改将写入你的源代码",
       applyDesignUpdates: "应用",
       applying: "正在应用…",
       verifying: "正在验证源文件和运行时…",

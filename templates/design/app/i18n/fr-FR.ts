@@ -1975,6 +1975,7 @@ export default {
       applySharedEdits: "Appliquer les modifications",
       reviewSuggestion: "Examiner la suggestion",
       previewLabel: "Modifications visuelles",
+      description: "Appliquer écrit ces modifications dans votre source",
       applyDesignUpdates: "Appliquer",
       applying: "Application…",
       verifying: "Vérification de la source et du runtime…",

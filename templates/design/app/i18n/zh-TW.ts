@@ -1932,6 +1932,7 @@ export default {
       applySharedEdits: "套用變更",
       reviewSuggestion: "檢視建議",
       previewLabel: "視覺編輯",
+      description: "套用後，這些變更會寫入你的原始碼",
       applyDesignUpdates: "套用",
       applying: "正在套用…",
       verifying: "正在驗證來源與執行階段…",
