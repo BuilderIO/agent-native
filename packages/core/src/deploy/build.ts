@@ -131,6 +131,10 @@ import {
   IMMUTABLE_ASSET_CACHE_HEADERS,
   prefixAssetPath,
 } from "./immutable-assets.js";
+import {
+  buildLazyActionRegistry,
+  lazyActionRegistryPlugin,
+} from "./lazy-action-registry.js";
 import { writeNetlifyStaticHeaders } from "./netlify-static-headers.js";
 import {
   discoverPlugins,
@@ -5161,6 +5165,12 @@ export function nitroServerCodeSplittingGroupsForPreset(targetPreset: string) {
           priority: 20,
         })),
         {
+          name: () => "server-initial",
+          debugName: "server-initial",
+          tags: ["$initial" as const],
+          priority: 10,
+        },
+        {
           test: NITRO_AGENT_NATIVE_SERVER_CHUNK_RE,
           name: () => "agent-native-core",
           debugName: "agent-native-core",
@@ -6737,6 +6747,10 @@ export default bundle;
   const pathAliases: Record<string, string> = {};
   if (fs.existsSync(appDir)) pathAliases["@"] = appDir;
   if (fs.existsSync(sharedDir)) pathAliases["@shared"] = sharedDir;
+  const lazyActionRegistryPath = await buildLazyActionRegistry(
+    cwd,
+    pathAliases,
+  );
 
   const providedPluginsNitroPlugin = await writeProvidedPluginsNitroPlugin();
   const awsLambdaStreaming = isAwsLambdaStreamingBuild(
@@ -6823,6 +6837,9 @@ export default bundle;
         ? { external: ["yjs", ...optionalPeerExternals] }
         : {}),
       plugins: [
+        ...(lazyActionRegistryPath
+          ? [lazyActionRegistryPlugin(cwd, lazyActionRegistryPath)]
+          : []),
         ...(preset.startsWith("cloudflare")
           ? [createCloudflareModuleStubPlugin()]
           : []),

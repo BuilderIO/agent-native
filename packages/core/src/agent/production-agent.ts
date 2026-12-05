@@ -208,6 +208,7 @@ import {
 import { orderCredentialScopes } from "../server/credential-read-order.js";
 import { readBody } from "../server/h3-helpers.js";
 import { resolveHostedHarnessPolicy } from "../server/hosted-harness-policy.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import {
   isPersonalProviderKeyUseRestricted,
   isPersonalProviderPolicyKey,
@@ -7849,6 +7850,7 @@ async function runAgentLoopInternal(opts: {
   processors?: Processor[];
   lateOutcomes: Set<Promise<void>>;
 }): Promise<AgentLoopUsage> {
+  await loadAllLazyActions();
   const { lateOutcomes } = opts;
   const {
     engine,
@@ -19614,6 +19616,7 @@ export function createProductionAgentHandler(
   return defineEventHandler(async (event) => {
     const prepCleanup: PrepCleanupState = { runStarted: false };
     try {
+      await loadAllLazyActions();
       return await handleAgentChatEvent(event, prepCleanup);
     } catch (error) {
       if (
