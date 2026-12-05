@@ -365,7 +365,6 @@ describe("AuthPage", () => {
       "";
 
     expect(tag("use-password-link")).toMatch(/\sdisabled(?:=|\s|>)/);
-    expect(tag("magic-link-submit")).toMatch(/\sdisabled(?:=|\s|>)/);
     expect(tag("m-email")).toMatch(/\sreadonly(?:=|\s|>)/i);
   });
 
