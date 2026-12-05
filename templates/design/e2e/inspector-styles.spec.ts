@@ -694,7 +694,8 @@ test("numeric input applies arithmetic expressions and starts an Option scrub dr
   await expect.poll(() => liveStyle(app, "card", "left")).toBe("20px");
 
   const label = page.locator(`label[for="${await input.getAttribute("id")}"]`);
-  const box = (await label.boundingBox())!;
+  const box = await label.boundingBox();
+  if (!box) throw new Error("scrub label has no box");
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   await page.keyboard.down("Alt");
@@ -903,7 +904,8 @@ test("pointercancel restores a scrubbed value without adding a history step", as
       { capture: true, once: true },
     );
   }, inputId);
-  const box = (await label.boundingBox())!;
+  const box = await label.boundingBox();
+  if (!box) throw new Error("scrub label has no box");
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2 + 32, box.y + box.height / 2, {
