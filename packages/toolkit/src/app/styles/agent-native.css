@@ -152,6 +152,16 @@
   pointer-events: auto;
 }
 
+[data-agentkit-controls="base-ui"] .agent-tab-group .agent-tab-close {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+[data-agentkit-controls="base-ui"]
+  [data-agent-message-queue-handle="true"]:not(:disabled) {
+  opacity: 1;
+}
+
 @media (hover: none) {
   .agent-tab-group .agent-tab-close {
     opacity: 1;
@@ -715,13 +725,15 @@
 /* Templates set display fonts on body; the agent panel keeps the system UI face. */
 .agent-panel-root,
 .agent-sidebar-panel {
-  font-family:
+  font-family: var(
+    --agent-kit-panel-font-family,
     ui-sans-serif,
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
-    sans-serif;
+    sans-serif
+  );
 }
 
 .agent-kit-density {
@@ -1413,6 +1425,13 @@
   background: var(--agent-kit-raised-surface);
 }
 
+/* Notices render above the composer box, where the setup card's tucked lower
+   edge would otherwise cover them. */
+.agent-composer-area--attached-above .agent-composer-notices {
+  position: relative;
+  z-index: 3;
+}
+
 /* A host may offset the stack with `translate`, which creates a stacking
    context and traps the composer root's z-index behind the setup card. Raise
    the stack itself so the box's top edge still hides the card's tucked lower
@@ -1512,12 +1531,18 @@
     --agentkit-composer-primary-control-size,
     var(--agent-kit-composer-control-size)
   );
-  border-radius: var(--agent-kit-radius-sm, 0.5rem);
+  border-radius: var(
+    --agent-kit-composer-send-radius,
+    var(--agent-kit-radius-sm, 0.5rem)
+  );
 }
 
 .agent-composer-root:not(.agent-composer-root--hero)
   .agent-composer-send-button {
-  border-radius: var(--agent-kit-radius-sm, 0.5rem);
+  border-radius: var(
+    --agent-kit-composer-send-radius,
+    var(--agent-kit-radius-sm, 0.5rem)
+  );
 }
 
 /* 12px text: plain muted-foreground misses 4.5:1 on dark composer surfaces. */

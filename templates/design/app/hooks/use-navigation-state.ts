@@ -30,9 +30,10 @@ export interface NavigationState {
   inspectorTab?: string;
   /** Alias for `inspectorTab`. */
   inspector?: string;
-  leftPanel?: DesignLeftPanel;
-  panel?: DesignLeftPanel;
+  leftPanel?: DesignLeftPanel | "tokens";
+  panel?: DesignLeftPanel | "tokens";
   fileId?: string;
+  pageId?: string;
   screenId?: string;
   filename?: string;
   screen?: string;
@@ -42,6 +43,7 @@ export interface NavigationState {
   interactDevice?: string;
   interactTheme?: InteractThemeMode;
   path?: string;
+  search?: string;
 }
 
 export interface DesignEditorCommand {
@@ -136,6 +138,7 @@ export function editorPathFromCommand(cmd: NavigationState): string | null {
   if (leftPanel) params.set("panel", leftPanel);
   const screen = cmd.fileId ?? cmd.screenId ?? cmd.filename ?? cmd.screen;
   if (screen) params.set("screen", screen);
+  if (cmd.pageId) params.set("page", cmd.pageId);
   if (cmd.selection) params.set("selection", cmd.selection);
   if (typeof cmd.zoom === "number" && Number.isFinite(cmd.zoom)) {
     params.set("zoom", String(cmd.zoom));
@@ -147,6 +150,27 @@ export function editorPathFromCommand(cmd: NavigationState): string | null {
 
   const query = params.toString();
   return `/design/${encodeURIComponent(cmd.designId)}${query ? `?${query}` : ""}`;
+}
+
+export function homeSearchFromSearchParams(
+  searchParams: URLSearchParams,
+): string | undefined {
+  return searchParams.get("search")?.trim() || undefined;
+}
+
+export function commandPathFromNavigation(cmd: NavigationState): string {
+  const editorPath = editorPathFromCommand(cmd);
+  if (editorPath) return editorPath;
+  if (cmd.view === "templates") {
+    return cmd.templateId
+      ? `/templates?templateId=${encodeURIComponent(cmd.templateId)}`
+      : "/templates";
+  }
+  if (cmd.view === "present" && cmd.designId) return `/present/${cmd.designId}`;
+  if (cmd.view === "settings") return "/settings";
+  const search = cmd.search?.trim();
+  if (search) return `/home?${new URLSearchParams({ search }).toString()}`;
+  return "/home";
 }
 
 export function editorCommandFromNavigate(
@@ -216,6 +240,7 @@ export function useNavigationState(enabled = true) {
 
   useAgentRouteState<NavigationState>({
     browserTabId,
+    writeDebounceMs: 300,
     getNavigationState: ({ pathname, search }) => {
       const state: NavigationState = { view: "list" };
       const searchParams = new URLSearchParams(search);
@@ -235,6 +260,8 @@ export function useNavigationState(enabled = true) {
         if (screen) state.screen = screen;
         const fileId = searchParams.get("fileId");
         if (fileId) state.fileId = fileId;
+        const pageId = searchParams.get("page");
+        if (pageId) state.pageId = pageId;
         const filename = searchParams.get("filename");
         if (filename) state.filename = filename;
         const selection = searchParams.get("selection");
@@ -258,21 +285,14 @@ export function useNavigationState(enabled = true) {
       const templateId = searchParams.get("templateId");
       if (templateId) state.templateId = templateId;
 
+      if (state.view === "list") {
+        const homeSearch = homeSearchFromSearchParams(searchParams);
+        if (homeSearch) state.search = homeSearch;
+      }
+
       return state;
     },
-    getCommandPath: (cmd) => {
-      const editorPath = editorPathFromCommand(cmd);
-      if (editorPath) return editorPath;
-      if (cmd.view === "templates") {
-        return cmd.templateId
-          ? `/templates?templateId=${encodeURIComponent(cmd.templateId)}`
-          : "/templates";
-      }
-      if (cmd.view === "present" && cmd.designId)
-        return `/present/${cmd.designId}`;
-      if (cmd.view === "settings") return "/settings";
-      return "/home";
-    },
+    getCommandPath: commandPathFromNavigation,
     onNavigate: (cmd, path) => {
       const command = editorCommandFromNavigate(cmd, path);
       if (command) sendDesignEditorCommand(command, browserTabId);

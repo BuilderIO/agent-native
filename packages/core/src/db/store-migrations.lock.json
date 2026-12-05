@@ -453,6 +453,10 @@
     {
       "name": "edit-lineage",
       "checksum": "eccb140e27fc907b"
+    },
+    {
+      "name": "automation-thread-source-app-backfill",
+      "checksum": "4259bccc177a284e"
     }
   ],
   "checkpoints": [
@@ -515,6 +519,10 @@
     {
       "name": "v1203",
       "checksum": "5995dc62534cdd11"
+    },
+    {
+      "name": "context-directives-widen-millisecond-timestamps",
+      "checksum": "ed4780b43c9bf15e"
     }
   ],
   "conversation_scopes": [
@@ -536,6 +544,14 @@
   "data_programs": [
     {
       "name": "baseline",
+      "checksum": null
+    },
+    {
+      "name": "data-program-runs-credential-uses",
+      "checksum": null
+    },
+    {
+      "name": "data-programs-scheduled-refresh",
       "checksum": null
     }
   ],
@@ -659,6 +675,10 @@
     {
       "name": "review-page-columns",
       "checksum": "5219a7b9642c4847"
+    },
+    {
+      "name": "approval-notice",
+      "checksum": "e0e1c1d2c5df1bb3"
     }
   ],
   "mcp_chat_turns": [
@@ -693,6 +713,16 @@
     {
       "name": "client-activity-lookup-index",
       "checksum": "4b5d5edf48a0f71b"
+    }
+  ],
+  "mcp_script_approvals": [
+    {
+      "name": "baseline",
+      "checksum": null
+    },
+    {
+      "name": "sweep-indexes",
+      "checksum": "1b7bc834ab2b5dbb"
     }
   ],
   "mcp_script_ledger": [
@@ -1093,6 +1123,10 @@
     {
       "name": "storage-contract",
       "checksum": "ed0e701a19ad1c15"
+    },
+    {
+      "name": "thread-read-at",
+      "checksum": "d34a0e9d5d3a3af8"
     }
   ],
   "review_suggestions": [
@@ -1190,6 +1224,12 @@
     },
     {
       "name": "source-completeness",
+      "checksum": null
+    }
+  ],
+  "staged_uploads": [
+    {
+      "name": "baseline",
       "checksum": null
     }
   ],

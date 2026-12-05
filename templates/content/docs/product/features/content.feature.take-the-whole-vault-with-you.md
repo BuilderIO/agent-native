@@ -8,7 +8,7 @@ order: 29
 roadmap_status: "partially_implemented"
 summary: "Export the complete authorized vault into open, understandable formats and a lossless Content archive."
 example_workflow: "An organization exports every object the acting administrator can access into an open Markdown, CSV, assets, and manifest vault plus a lossless Content archive, then verifies the package without Content."
-works_today: "Content exports Page bodies as Markdown, HTML, and PDF-shaped output and can export editable Markdown or MDX source, with local-file workflows already proving part of the portability model."
+works_today: "Content exports Page bodies as Markdown, HTML, and PDF-shaped output, can export editable Markdown or MDX source, and renders a page as a PDF file on the server. Mail can attach a page as a PDF or Markdown file, or a Collection as a CSV file, and local-file workflows already prove part of the portability model."
 remains: "Whole-vault export needs CSV, assets, an open manifest, a lossless Content archive, Notion-compatible packaging, authorized dependency closure, resumable jobs, verification, and Desktop backup."
 required_capabilities:
   [
@@ -25,7 +25,7 @@ enhancing_capabilities:
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 29: Take the whole vault with you

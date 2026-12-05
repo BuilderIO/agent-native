@@ -7,6 +7,12 @@ export function loader({ params }: LoaderFunctionArgs) {
   );
 }
 
+export function clientLoader({ params }: LoaderFunctionArgs) {
+  return withSsrHtmlContentType(
+    redirect(`/templates/${encodeURIComponent(params.presetId ?? "")}`),
+  );
+}
+
 export default function LegacyPresetRedirect() {
   return null;
 }

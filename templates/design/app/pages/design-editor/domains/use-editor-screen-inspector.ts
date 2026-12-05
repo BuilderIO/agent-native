@@ -1,6 +1,7 @@
 import { actionErrorMessage } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { useTheme } from "next-themes";
 import { useState, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import { selectionColorTargets } from "@/components/design/edit-panel/document-colors";
 import {
@@ -49,6 +50,7 @@ import {
 } from "../commands/selection-color-change";
 import {
   applyDesignDataOperations,
+  DEFAULT_CANVAS_BACKGROUND,
   getDesignCanvasBackground,
   invertDesignDataOperations,
   sanitizeCanvasBackground,
@@ -137,7 +139,6 @@ export function useEditorScreenInspector({
     setMode,
     setActiveTool,
     viewMode,
-    setViewMode,
     viewModeRef,
     selectedElement,
     setSelectedElement,
@@ -183,8 +184,6 @@ export function useEditorScreenInspector({
     boardFileId,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScopeRef,
-    persistActiveBreakpoint,
     screenContentNaturalHeightByIdRef,
     screenContentNaturalHeights,
     enqueueFrameGeometryDataSave,
@@ -367,15 +366,20 @@ export function useEditorScreenInspector({
             void queryClient.invalidateQueries({
               queryKey: ["action", "get-design"],
             });
-            toast.success(t("designEditor.toasts.screenSourceUpdated"));
+            toast.add({
+              type: "success",
+              title: t("designEditor.toasts.screenSourceUpdated"),
+            });
           },
           onError: (error) => {
-            toast.error(
-              actionErrorMessage(error) ??
+            toast.add({
+              type: "error",
+              title:
+                actionErrorMessage(error) ??
                 (error instanceof Error && error.message
                   ? error.message
                   : t("designEditor.toasts.screenSourceUpdateFailed")),
-            );
+            });
           },
           onSettled,
         },
@@ -688,7 +692,11 @@ export function useEditorScreenInspector({
   const [canvasBackgroundDraft, setCanvasBackgroundDraft] = useState<
     string | null
   >(null);
-  const canvasBackground = canvasBackgroundDraft ?? persistedCanvasBackground;
+  const { resolvedTheme: canvasTheme } = useTheme();
+  const canvasBackground =
+    canvasBackgroundDraft ??
+    persistedCanvasBackground ??
+    (canvasTheme === "dark" ? null : DEFAULT_CANVAS_BACKGROUND);
   const [themedCanvasBackground, setThemedCanvasBackground] = useState<
     string | null
   >(null);
@@ -706,15 +714,14 @@ export function useEditorScreenInspector({
       }
       setCanvasBackgroundDraft(null);
       const trimmed = value.trim();
+      const previousData = designDataJsonRef.current;
+      if (getDesignCanvasBackground(previousData) === (trimmed || null)) return;
       const operations: DesignDataOperation[] = [
         trimmed
           ? { op: "set", path: ["canvasBackground"], value: trimmed }
           : { op: "delete", path: ["canvasBackground"] },
       ];
-      const nextData = applyDesignDataOperations(
-        designDataJsonRef.current,
-        operations,
-      );
+      const nextData = applyDesignDataOperations(previousData, operations);
       designDataJsonRef.current = nextData;
       queryClient.setQueryData(
         designMetadataQueryKey(id),
@@ -723,9 +730,30 @@ export function useEditorScreenInspector({
           return { ...old, data: JSON.stringify(nextData) };
         },
       );
-      enqueueFrameGeometryDataSave(operations);
+      const accepted = enqueueFrameGeometryDataSave(operations);
+      const historyFileId = boardFileId ?? activeFile?.id;
+      if (accepted && historyFileId) {
+        const content = getScreenContent(historyFileId);
+        recordContentHistoryEntry({
+          fileId: historyFileId,
+          before: content,
+          after: content,
+          designDataChange: {
+            undo: invertDesignDataOperations(previousData, operations),
+            redo: operations,
+          },
+        });
+      }
     },
-    [enqueueFrameGeometryDataSave, id, queryClient],
+    [
+      activeFile?.id,
+      boardFileId,
+      enqueueFrameGeometryDataSave,
+      getScreenContent,
+      id,
+      queryClient,
+      recordContentHistoryEntry,
+    ],
   );
 
   const handleScreenGeometryChange = useCallback(
@@ -1132,8 +1160,10 @@ export function useEditorScreenInspector({
         meta,
       );
       if (result.status === "refused" && meta?.phase !== "cancel") {
-        toast.error(t("designEditor.toasts.groupFillApplyFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.groupFillApplyFailed"),
+          timeout: 4000,
           id: "selection-color-apply-failed",
         });
       }
@@ -1354,9 +1384,6 @@ export function useEditorScreenInspector({
       if (breakpointId === "auto") {
         activeBreakpointWidthStateRef.current = undefined;
         setActiveBreakpointWidthState(undefined);
-        if (id) {
-          persistActiveBreakpoint("auto", responsiveEditScopeRef.current);
-        }
         return;
       }
       const bp =
@@ -1365,19 +1392,9 @@ export function useEditorScreenInspector({
       if (!bp) return;
       activeBreakpointWidthStateRef.current = bp.widthPx;
       setActiveBreakpointWidthState(bp.widthPx);
-      if (id) {
-        persistActiveBreakpoint(breakpointId, responsiveEditScopeRef.current);
-      }
     },
-    [id, persistActiveBreakpoint, statesPanelBreakpoints],
+    [statesPanelBreakpoints],
   );
-
-  const handleStatesPanelAddBreakpoint = useCallback(() => {
-    if (viewMode !== "overview") {
-      viewModeRef.current = "overview";
-      setViewMode("overview");
-    }
-  }, [viewMode]);
 
   const statesPanelProps = useMemo(() => {
     if (!id) return undefined;
@@ -1387,7 +1404,6 @@ export function useEditorScreenInspector({
       breakpoints: statesPanelBreakpoints,
       onStateSelect: handleDesignStateSelect,
       onBreakpointSelect: handleStatesPanelBreakpointSelect,
-      onAddBreakpoint: handleStatesPanelAddBreakpoint,
     };
   }, [
     id,
@@ -1396,7 +1412,6 @@ export function useEditorScreenInspector({
     statesPanelBreakpoints,
     handleDesignStateSelect,
     handleStatesPanelBreakpointSelect,
-    handleStatesPanelAddBreakpoint,
   ]);
 
   const handleOpenDesignPreview = useCallback(() => {

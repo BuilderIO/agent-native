@@ -1,15 +1,17 @@
 // @vitest-environment happy-dom
 
-import { act } from "react";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { act, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { must } from "@/lib/design-tool-paste/test-support";
 
 import enUS from "../../../i18n/en-US";
 import {
   DesignColorTokensProvider,
   readColorTokens,
+  useDesignTokenSource,
 } from "./design-color-tokens";
 import { ColorInput } from "./panel-primitives";
 
@@ -156,7 +158,32 @@ function tab(name: string) {
   ).find((candidate) => candidate.textContent === name)!;
 }
 
+function TokenStatus() {
+  const source = useDesignTokenSource();
+  const request = source?.request;
+  useEffect(() => request?.(), [request]);
+  return <output>{source?.tokens.status}</output>;
+}
+
 describe("DesignColorTokensProvider", () => {
+  it("shows a switched-to design's cached tokens instead of staying on loading", () => {
+    queryState.result = { data: INDEXED, isError: false };
+    const render = (designId: string) =>
+      act(() =>
+        root.render(
+          <DesignColorTokensProvider designId={designId}>
+            <TokenStatus />
+          </DesignColorTokensProvider>,
+        ),
+      );
+    render("d1");
+    expect(container.textContent).toBe("ready");
+
+    render("d2");
+
+    expect(container.textContent).toBe("ready");
+  });
+
   it("does not read the design's tokens until a picker opens", () => {
     queryState.result = { data: INDEXED, isError: false };
     mount();
@@ -167,7 +194,7 @@ describe("DesignColorTokensProvider", () => {
     expect(queryState.calls.length).toBeGreaterThan(0);
     expect(queryState.calls[0]).toEqual([
       "index-design-tokens",
-      { designId: "d1" },
+      { designId: "d1", compact: true },
     ]);
   });
 
@@ -197,7 +224,7 @@ describe("ColorInput token binding", () => {
     queryState.result = { data: INDEXED, isError: false };
     const { onChange } = mount();
     openPicker();
-    act(() => tab("Libraries").click());
+    act(() => tab("Tokens").click());
 
     const row = Array.from(
       popover()!.querySelectorAll<HTMLButtonElement>("button[aria-pressed]"),
@@ -206,19 +233,23 @@ describe("ColorInput token binding", () => {
 
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith("var(--link)", { phase: "commit" });
-    expect(popover()).toBeNull();
+    // oracle-change: a closed popover stays mounted with data-closed while its exit transition runs, so closing is no longer an immediate removal
+    expect(must(popover()).hasAttribute("data-closed")).toBe(true);
     expect(
-      trigger().querySelector<HTMLElement>("span.size-3\\.5")!.style
+      must(trigger().querySelector<HTMLElement>(".color-swatch-paint")).style
         .backgroundColor,
     ).toBe("#0a6bd6");
-    expect(trigger().textContent).toContain("Link");
+    expect(
+      document.body.querySelector<HTMLInputElement>('input[aria-label="Color"]')
+        ?.value,
+    ).toBe("Link");
   });
 
   it("lists only color tokens", () => {
     queryState.result = { data: INDEXED, isError: false };
     mount();
     openPicker();
-    act(() => tab("Libraries").click());
+    act(() => tab("Tokens").click());
     const names = Array.from(
       popover()!.querySelectorAll<HTMLButtonElement>("button[aria-pressed]"),
     )
@@ -231,7 +262,7 @@ describe("ColorInput token binding", () => {
     queryState.result = { data: INDEXED, isError: false };
     mount({ boundToken: "--ink" });
     openPicker();
-    expect(tab("Libraries").getAttribute("aria-selected")).toBe("true");
+    expect(tab("Tokens").getAttribute("aria-selected")).toBe("true");
     const active = Array.from(
       popover()!.querySelectorAll<HTMLButtonElement>(
         'button[aria-pressed="true"]',
@@ -244,7 +275,7 @@ describe("ColorInput token binding", () => {
     queryState.result = { data: undefined, isError: true };
     mount();
     openPicker();
-    act(() => tab("Libraries").click());
+    act(() => tab("Tokens").click());
     expect(popover()!.textContent).toContain("Couldn't load design tokens");
   });
 });

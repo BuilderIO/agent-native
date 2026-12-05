@@ -13,6 +13,14 @@ import type { MCPConfig } from "./build-server.js";
 // off the production MCP catalog for other reasons remain; each says why.
 const CARDS_WITHOUT_A_TARGET: Record<string, { why: string; tools: string[] }> =
   {
+    analytics: {
+      why: "Seeding demo and starter dashboards stays in the app, so the actions set mcpTool: false.",
+      tools: [
+        "ensure-demo-dashboards",
+        "ensure-native-v2-dashboards",
+        "ensure-risk-meeting-dashboard",
+      ],
+    },
     design: {
       why: "The action sets mcpTool: false.",
       tools: ["show-design-questions"],
@@ -115,6 +123,30 @@ describe("default template catalogs when organization tools opt in", () => {
     });
     expect(implicit.map((app) => app.appId)).toEqual([]);
   });
+
+  it.each(["brain", "clips"])(
+    "keeps %s's existing default catalog when its policy is explicit",
+    async (appId) => {
+      const app = apps.find((candidate) => candidate.appId === appId);
+      const surface = app?.surfaces[0];
+      if (!surface) throw new Error(`${appId} catalog surface is missing`);
+      const config = surface.config;
+      const { connectorCatalog: _catalog, ...implicit } = config;
+      vi.stubEnv("AGENT_MODE", "production");
+      vi.stubEnv("AGENT_PROD_CODE_EXECUTION", "off");
+      try {
+        const options = { fullCatalog: false, fullSurface: false };
+        const before = await listAdvertised(implicit, options);
+        const after = await listAdvertised(config, options);
+        expect(after.tools.map((tool) => tool.name).sort()).toEqual(
+          before.tools.map((tool) => tool.name).sort(),
+        );
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    },
+    LOAD_TIMEOUT_MS,
+  );
 
   it(
     "keeps each default list exactly, adding only mounted organization tools",

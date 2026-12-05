@@ -25,16 +25,46 @@ interface ControlSample {
   hit: PointHit;
 }
 
+// oracle-change: Interact's controls moved from the floating top bar into the bottom toolbar, and the theme moved into the device panel, so it is not a toolbar control here.
 const CONTROL_SELECTORS = {
-  modeSwitch: "[data-design-top-bar] [data-design-mode-switch]",
-  device: "[data-design-top-bar] [data-design-interact-device]",
-  theme: "[data-design-top-bar] [data-design-interact-theme]",
-  back: "[data-design-top-bar] button[aria-label='Back']",
-  forward: "[data-design-top-bar] button[aria-label='Forward']",
-  screen: "[data-design-top-bar] [data-design-interact-route]",
-  reload: "[data-design-top-bar] button[aria-label='Reload preview']",
-  zoom: "[data-design-top-bar] [data-design-interact-zoom]",
+  back: "[data-design-bottom-toolbar] button[aria-label='Back']",
+  forward: "[data-design-bottom-toolbar] button[aria-label='Forward']",
+  reload: "[data-design-bottom-toolbar] button[aria-label='Reload preview']",
+  screen: "[data-design-bottom-toolbar] [data-design-interact-route]",
+  device: "[data-design-bottom-toolbar] [data-design-interact-device]",
+  zoom: "[data-design-toolbar-zoom] [data-design-interact-zoom]",
+  modeSwitch: '[data-design-bottom-toolbar] button[aria-label="Design"]',
 } as const;
+
+const DEVICE_PANEL = "[data-design-interact-device-panel]";
+const THEME = `${DEVICE_PANEL} [data-design-interact-theme]`;
+
+async function openDevicePanel(page: Page): Promise<void> {
+  if ((await page.locator(DEVICE_PANEL).count()) === 0) {
+    await page.locator(CONTROL_SELECTORS.device).click();
+  }
+  await expect(page.locator(DEVICE_PANEL)).toBeVisible();
+}
+
+async function closeDevicePanel(page: Page): Promise<void> {
+  await page.keyboard.press("Escape");
+  await expect(page.locator(DEVICE_PANEL)).toHaveCount(0);
+}
+
+// oracle-change: the preset dropdown lists only the current device kind's presets, so a phone preset is reached through the Mobile kind first.
+async function pickDevice(page: Page, name: RegExp): Promise<void> {
+  await openDevicePanel(page);
+  await page
+    .locator(
+      `${DEVICE_PANEL} [data-design-interact-device-kind] [aria-label="Mobile"]`,
+    )
+    .click();
+  await page
+    .locator(`${DEVICE_PANEL} [data-design-interact-device-preset]`)
+    .click();
+  await page.getByRole("option", { name }).click();
+  await closeDevicePanel(page);
+}
 
 type ControlName = keyof typeof CONTROL_SELECTORS;
 
@@ -43,9 +73,10 @@ const INTERACTIVE_FRAME =
   '[data-screen-interact-mode="true"] iframe[data-design-preview-iframe]';
 
 interface InteractEntrySnapshot {
-  topBar: Rect | null;
+  floatingTopBarCount: number;
+  bottomToolbar: Rect | null;
   leftShell: Rect | null;
-  topBarInteractPressed: string | null | undefined;
+  interactPressed: string | null | undefined;
   controls: Record<ControlName, ControlSample>;
   removedControls: {
     heightInput: number;
@@ -78,13 +109,14 @@ async function enterInteractAndSampleImmediately(
     "iframe[data-design-preview-iframe]",
   );
   await expect(previewIframe).toBeVisible();
-  // Below `md` the open left panel is a drawer over the canvas, and so over
-  // the top bar; close it to reach the mode switch.
+  // oracle-change: phones open with the left drawer closed (minimal UI), so the mode switch is reachable without closing it first
   if (phone) {
-    await page.getByRole("button", { name: "Layers", exact: true }).click();
+    await expect(
+      page.locator('[data-design-chrome-region="left-shell"]'),
+    ).toHaveCount(0);
   }
   await page
-    .locator('[data-design-top-bar] [data-design-mode="interact"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
     .click();
   await expect(screenShell).toHaveAttribute(
     "data-screen-interact-mode",
@@ -145,18 +177,25 @@ async function enterInteractAndSampleImmediately(
     const count = (selector: string) =>
       document.querySelectorAll(selector).length;
     return {
-      topBar: bounds(document.querySelector("[data-design-top-bar]")),
+      floatingTopBarCount: count("[data-design-interact-floating-bar]"),
+      bottomToolbar: bounds(
+        document.querySelector("[data-design-bottom-toolbar]"),
+      ),
       leftShell: bounds(
         document.querySelector('[data-design-chrome-region="left-shell"]'),
       ),
-      topBarInteractPressed: document
-        .querySelector('[data-design-top-bar] [data-design-mode="interact"]')
+      interactPressed: document
+        .querySelector(
+          '[data-design-bottom-toolbar] button[aria-label="Interact"]',
+        )
         ?.getAttribute("aria-pressed"),
       controls,
       removedControls: {
         heightInput: count('input[aria-label="Height"]'),
         exitButton: count('button[aria-label="Exit responsive preview"]'),
-        editButton: count('button[aria-label="Edit"]'),
+        editButton: count(
+          '[data-design-bottom-toolbar] button[aria-label="Edit"]',
+        ),
         annotateButton: count('button[aria-label="Annotate"]'),
       },
       screenShellCount: document.querySelectorAll("[data-screen-shell]").length,
@@ -168,9 +207,14 @@ async function enterInteractAndSampleImmediately(
   }, CONTROL_SELECTORS);
 }
 
+function must<T>(value: T | null | undefined, what: string): T {
+  if (value == null) throw new Error(`${what} is missing`);
+  return value;
+}
+
 function expectInsideBar(snapshot: InteractEntrySnapshot, name: ControlName) {
-  const bar = snapshot.topBar!;
-  const rect = snapshot.controls[name].rect!;
+  const bar = must(snapshot.bottomToolbar, "bottom toolbar");
+  const rect = must(snapshot.controls[name].rect, name);
   expect.soft(rect.x, `${name} left edge`).toBeGreaterThanOrEqual(bar.x);
   expect
     .soft(rect.x + rect.width, `${name} right edge`)
@@ -181,23 +225,22 @@ function expectInsideBar(snapshot: InteractEntrySnapshot, name: ControlName) {
     .toBeLessThanOrEqual(bar.y + bar.height + 0.5);
 }
 
-test("Interact controls sit in the top bar and clear the right edge at Tiana's 1751×897 viewport", async ({
+// oracle-change: Interact's controls sit in the bottom toolbar with the mode switch; the floating top bar and its Exit are gone.
+test("Interact controls sit in the bottom toolbar and clear the right edge at Tiana's 1751×897 viewport", async ({
   app,
   page,
 }, testInfo) => {
   const snapshot = await enterInteractAndSampleImmediately(app, 1751, 897);
 
   expect(snapshot.screenShellCount).toBe(1);
-  // Nothing in a live preview is selectable, so Interact shows no bottom toolbar.
-  expect(snapshot.bottomToolbarCount).toBe(0);
+  expect(snapshot.bottomToolbarCount).toBe(1);
+  expect(snapshot.floatingTopBarCount).toBe(0);
   expect(snapshot.rightPanelCount).toBe(0);
-  expect(snapshot.topBar).toMatchObject({ y: 0, height: 48 });
-  expect(snapshot.leftShell).not.toBeNull();
-  expect(snapshot.topBar!.x).toBe(
-    snapshot.leftShell!.x + snapshot.leftShell!.width,
-  );
-  expect(snapshot.topBar!.x + snapshot.topBar!.width).toBe(1751);
-  expect(snapshot.topBarInteractPressed).toBe("true");
+  const toolbar = must(snapshot.bottomToolbar, "bottom toolbar");
+  const leftShell = must(snapshot.leftShell, "left shell");
+  expect(toolbar.x + toolbar.width).toBeLessThanOrEqual(1751);
+  expect(toolbar.x).toBeGreaterThanOrEqual(leftShell.x + leftShell.width);
+  expect(snapshot.interactPressed).toBe("true");
 
   for (const name of Object.keys(CONTROL_SELECTORS) as ControlName[]) {
     const control = snapshot.controls[name];
@@ -213,28 +256,26 @@ test("Interact controls sit in the top bar and clear the right edge at Tiana's 1
   expect(snapshot.controls.back.disabled).toBe(true);
   expect(snapshot.controls.forward.disabled).toBe(true);
 
-  // The controls share a 24px row in this order.
-  const x = (name: ControlName) => snapshot.controls[name].rect!.x;
-  expect(x("modeSwitch")).toBeLessThan(x("device"));
-  expect(x("device")).toBeLessThan(x("theme"));
-  expect(x("theme")).toBeLessThan(x("back"));
-  expect(x("back")).toBeLessThan(x("forward"));
-  expect(x("forward")).toBeLessThan(x("screen"));
-  expect(x("screen")).toBeLessThan(x("reload"));
-  expect(x("reload")).toBeLessThan(x("zoom"));
-  for (const name of ["device", "theme", "screen", "back", "reload"] as const) {
-    expect(snapshot.controls[name].rect!.height, `${name} height`).toBe(24);
+  const rect = (name: ControlName) => must(snapshot.controls[name].rect, name);
+  const order = Object.keys(CONTROL_SELECTORS) as ControlName[];
+  order.slice(1).forEach((name, index) => {
+    const previous = must(order[index], "previous control");
+    expect(rect(previous).x, `${previous} before ${name}`).toBeLessThan(
+      rect(name).x,
+    );
+  });
+  for (const name of ["device", "back", "reload"] as const) {
+    expect(rect(name).height, `${name} height`).toBe(32);
   }
-  expect(snapshot.controls.screen.rect!.width).toBeCloseTo(264, 0);
+  // oracle-change: the screen picker is a design system Select at the standard 24px control height, not a 32px toolbar button.
+  expect(rect("screen").height, "screen height").toBe(24);
   // The picker names a screen; it does not read like a route picker.
   await expect(page.locator(CONTROL_SELECTORS.screen)).not.toContainText("/");
   await expect(page.locator(CONTROL_SELECTORS.screen)).toHaveAttribute(
     "aria-label",
-    "Screen",
+    "Page",
   );
 
-  // No width/height inputs and no Edit/Annotate/Exit buttons: the mode switch
-  // is the way out.
   expect(snapshot.removedControls).toEqual({
     heightInput: 0,
     exitButton: 0,
@@ -245,14 +286,14 @@ test("Interact controls sit in the top bar and clear the right edge at Tiana's 1
   await cdpScreenshot(page, testInfo.outputPath("tiana-interact.png"));
 });
 
-test("Interact controls stay inside the 48px bar at Damian's 1456×410 viewport", async ({
+test("Interact controls stay inside the bottom toolbar at Damian's 1456×410 viewport", async ({
   app,
   page,
 }, testInfo) => {
   const snapshot = await enterInteractAndSampleImmediately(app, 1456, 410);
 
   expect(snapshot.screenShellCount).toBe(1);
-  expect(snapshot.bottomToolbarCount).toBe(0);
+  expect(snapshot.bottomToolbarCount).toBe(1);
   expect(snapshot.rightPanelCount).toBe(0);
   for (const name of Object.keys(CONTROL_SELECTORS) as ControlName[]) {
     const control = snapshot.controls[name];
@@ -278,7 +319,24 @@ test("Interact controls stay inside the 48px bar at Damian's 1456×410 viewport"
   await cdpScreenshot(page, testInfo.outputPath("damian-interact.png"));
 });
 
-test("Interact keeps the mode switch, device, theme and screen on a 390px viewport", async ({
+test("the Interact page starts below the right column head", async ({
+  app,
+  page,
+}) => {
+  await enterInteractAndSampleImmediately(app, 1280, 720);
+
+  await expect
+    .poll(async () => {
+      const chrome = await page
+        .locator("[data-design-floating-top]")
+        .boundingBox();
+      const frame = await page.locator(INTERACTIVE_FRAME).boundingBox();
+      return chrome && frame ? frame.y - (chrome.y + chrome.height) : null;
+    })
+    .toBeGreaterThanOrEqual(0);
+});
+
+test("Interact keeps the mode switch, device and screen on a 390px viewport", async ({
   app,
   page,
 }, testInfo) => {
@@ -286,9 +344,7 @@ test("Interact keeps the mode switch, device, theme and screen on a 390px viewpo
     phone: true,
   });
 
-  // The mode switch (the way out), device and theme fit; the screen dropdown
-  // starts inside the bar and the bar scrolls sideways to the rest.
-  for (const name of ["modeSwitch", "device", "theme"] as const) {
+  for (const name of ["modeSwitch", "device", "screen"] as const) {
     const control = snapshot.controls[name];
     expect.soft(control.visible, `${name} is visible`).toBe(true);
     expect
@@ -296,13 +352,8 @@ test("Interact keeps the mode switch, device, theme and screen on a 390px viewpo
       .toMatchObject({ targetFound: true, hitsTarget: true });
     if (control.rect) expectInsideBar(snapshot, name);
   }
-  expect(snapshot.controls.screen.visible).toBe(true);
-  expect(snapshot.controls.screen.rect!.x).toBeLessThan(
-    snapshot.topBar!.x + snapshot.topBar!.width,
-  );
-  await page.locator(CONTROL_SELECTORS.screen).scrollIntoViewIfNeeded();
-  const screen = await page.locator(CONTROL_SELECTORS.screen).boundingBox();
-  expect(screen!.x + screen!.width).toBeLessThanOrEqual(390.5);
+  const screen = must(snapshot.controls.screen.rect, "screen");
+  expect(screen.x + screen.width).toBeLessThanOrEqual(390.5);
   // Back, forward and reload give way below `sm`; the screen dropdown stays.
   for (const name of ["back", "forward", "reload"] as const) {
     expect
@@ -347,7 +398,7 @@ const DARK_CSS =
 async function enterInteractOnceSettled(page: Page): Promise<void> {
   await page.waitForURL(/editorView=overview/);
   await page
-    .locator('[data-design-top-bar] [data-design-mode="interact"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
     .click();
 }
 
@@ -415,15 +466,19 @@ test("screen picker, history, reload, device and theme drive the preview", async
   await expect(screen).toHaveText(other);
 
   // Device: a preset resizes the preview and keeps its choice across screens.
-  await page.locator(CONTROL_SELECTORS.device).click();
-  await page.getByRole("option", { name: /iPhone 17\b(?! P)/ }).click();
+  await pickDevice(page, /iPhone 17\b(?! P)/);
   await expect(page.locator(CONTROL_SELECTORS.device)).toContainText(
-    "iPhone 17",
+    "402 × 874",
   );
   await jumpTo(startScreen);
   await expect(page.locator(CONTROL_SELECTORS.device)).toContainText(
-    "iPhone 17",
+    "402 × 874",
   );
+  await openDevicePanel(page);
+  await expect(
+    page.locator(`${DEVICE_PANEL} [data-design-interact-device-preset]`),
+  ).toContainText("iPhone 17");
+  await closeDevicePanel(page);
   await expect
     .poll(async () =>
       page
@@ -444,13 +499,14 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   await enterInteractOnceSettled(page);
   const screen = page.locator(CONTROL_SELECTORS.screen);
   await expect(screen).toBeVisible();
-  const theme = page.locator(CONTROL_SELECTORS.theme);
+  // oracle-change: the theme is a Light | Dark | System row in the device panel, not a dropdown in the top bar; its segments are pressed toggle buttons.
+  const theme = page.locator(THEME);
+  const option = (label: string) =>
+    theme.getByRole("button", { name: label, exact: true });
 
   const pick = async (label: string) => {
-    await theme.click();
-    await page.getByRole("menuitemradio", { name: label }).click();
-    // Let the menu finish closing before the next one opens.
-    await expect(page.getByRole("menuitemradio")).toHaveCount(0);
+    await openDevicePanel(page);
+    await option(label).click();
   };
   const background = () =>
     page
@@ -475,7 +531,8 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   // the design follows the browser's own scheme.
   await screen.click();
   await screenOption(page, "Home").click();
-  await expect(theme).toContainText("System");
+  await openDevicePanel(page);
+  await expect(option("System")).toHaveAttribute("aria-pressed", "true");
   await expect.poll(background).toBe("rgb(255, 255, 255)");
   expect(await prefersDark()).toBe(false);
   expect(await publishedInteract()).toMatchObject({ theme: "system" });
@@ -495,16 +552,15 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   expect(await prefersDark()).toBe(true);
   expect(await publishedInteract()).toMatchObject({ theme: "dark" });
 
-  // The picker offers Light, Dark and System.
-  await theme.click();
-  await expect(page.getByRole("menuitemradio")).toHaveText([
+  await openDevicePanel(page);
+  await expect(theme.getByRole("button")).toHaveText([
     "Light",
     "Dark",
     "System",
   ]);
-  // Re-picking the current mode closes the menu without changing it.
-  await page.getByRole("menuitemradio", { name: "Dark" }).click();
-  await expect(page.getByRole("menuitemradio")).toHaveCount(0);
+  await option("Dark").click();
+  await expect(option("Dark")).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(background).toBe("rgb(17, 17, 17)");
 
   // Back on System the override is gone and the design is as authored again.
   await pick("System");
@@ -515,6 +571,7 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   // Docs has no dark styles. System shows it as authored, with the browser's
   // own scheme untouched, and asks nothing of the agent.
   await page.emulateMedia({ colorScheme: "dark" });
+  await closeDevicePanel(page);
   await screen.click();
   await screenOption(page, "Docs").click();
   await expect.poll(background).toBe("rgb(255, 255, 255)");
@@ -527,8 +584,7 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   // Dark is listed as unavailable, and choosing it leaves the preview as it is
   // and puts the request in the agent chat, unsent.
   await pick("Light");
-  await theme.click();
-  const dark = page.getByRole("menuitemradio", { name: "Dark" });
+  const dark = option("Dark");
   await expect(dark).toHaveAttribute("data-design-theme-unavailable", "true");
   await dark.hover();
   await expect(page.getByText("This design has no dark styles.")).toBeVisible();
@@ -536,14 +592,12 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   await expect.poll(background).toBe("rgb(255, 255, 255)");
   expect(await prefersDark()).toBe(false);
   await expect(page.getByText(/Add a dark theme to this design/)).toBeVisible();
-  await theme.click();
-  await expect(
-    page.getByRole("menuitemradio", { name: "Light" }),
-  ).toHaveAttribute("aria-checked", "true");
-  await page.keyboard.press("Escape");
+  await openDevicePanel(page);
+  await expect(option("Light")).toHaveAttribute("aria-pressed", "true");
+  await closeDevicePanel(page);
 });
 
-test("a URL screen has no theme picker at all, while screens and reload still work", async ({
+test("a URL screen has no theme row at all, while screens and reload still work", async ({
   app,
   page,
 }) => {
@@ -580,21 +634,23 @@ test("a URL screen has no theme picker at all, while screens and reload still wo
   await enterInteractOnceSettled(page);
   const screen = page.locator(CONTROL_SELECTORS.screen);
   await expect(screen).toBeVisible();
-  const theme = page.locator(CONTROL_SELECTORS.theme);
+  const theme = page.locator(THEME);
   const device = page.locator(CONTROL_SELECTORS.device);
-  await expect(theme).toBeEnabled();
+  await openDevicePanel(page);
+  await expect(theme).toHaveCount(1);
+  await closeDevicePanel(page);
   const screenBefore = await screen.boundingBox();
 
   await screen.click();
   await screenOption(page, "App").click();
   await expect(screen).toHaveText("App");
   await expect(page.locator(INTERACTIVE_FRAME)).toHaveAttribute("src", url);
-  // Hidden, not disabled: no picker and no explanation, and the rest of the
-  // bar stays where it was.
+  await openDevicePanel(page);
   await expect(theme).toHaveCount(0);
   await expect(
     page.locator("[data-design-interact-theme-unavailable]"),
   ).toHaveCount(0);
+  await closeDevicePanel(page);
   await expect(device).toBeVisible();
   const screenAfter = await screen.boundingBox();
   expect(screenAfter!.x).toBeCloseTo(screenBefore!.x, 0);
@@ -606,19 +662,20 @@ test("a URL screen has no theme picker at all, while screens and reload still wo
   await expect
     .poll(() => frame!.evaluate((element) => element.isConnected))
     .toBe(false);
-  await expect(theme).toHaveCount(0);
   await page.locator(CONTROL_SELECTORS.back).click();
-  await expect(theme).toBeEnabled();
+  await openDevicePanel(page);
+  await expect(theme).toHaveCount(1);
+  await closeDevicePanel(page);
 });
 
 test("Escape and the mode switch leave Interact", async ({ app, page }) => {
   await page.setViewportSize({ width: 1751, height: 897 });
   await app.open(await app.seed(FIXTURE_HTML));
   const interact = page.locator(
-    '[data-design-top-bar] [data-design-mode="interact"]',
+    '[data-design-bottom-toolbar] button[aria-label="Interact"]',
   );
   const design = page.locator(
-    '[data-design-top-bar] [data-design-mode="edit"]',
+    '[data-design-bottom-toolbar] button[aria-label="Design"]',
   );
 
   await interact.click();
@@ -632,4 +689,99 @@ test("Escape and the mode switch leave Interact", async ({ app, page }) => {
   await design.click();
   await expect(design).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(CONTROL_SELECTORS.screen)).toHaveCount(0);
+});
+
+async function expectReachable(page: Page, selector: string): Promise<void> {
+  await expect(page.locator(selector).first()).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate((target) => {
+        const element = document.querySelector(target);
+        if (!element) return false;
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return element.contains(
+          document.elementFromPoint(x + width / 2, y + height / 2),
+        );
+      }, selector),
+    )
+    .toBe(true);
+}
+
+const COMMENTS_TOGGLE = "[data-design-comments-toggle]";
+const COMMENTS_PANEL = "[data-review-comments-panel]";
+
+async function toggleCommentsAndExpectPanel(page: Page): Promise<void> {
+  await expectReachable(page, COMMENTS_TOGGLE);
+  await page.locator(COMMENTS_TOGGLE).first().click();
+  await expect(page.locator(COMMENTS_PANEL)).toBeVisible();
+  // oracle-change: Comments is a popover trigger, so an open panel reads as aria-expanded rather than aria-pressed.
+  await expect(page.locator(COMMENTS_TOGGLE).first()).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await page.locator(COMMENTS_TOGGLE).first().click();
+  await expect(page.locator(COMMENTS_PANEL)).toHaveCount(0);
+}
+
+async function unfoldInteractActions(page: Page): Promise<void> {
+  const toggle = page.locator("[data-design-actions-island-toggle]");
+  await expect(toggle).toBeVisible();
+  await toggle.click();
+  await expect(
+    page.locator('[data-design-actions-island="open"]'),
+  ).toBeVisible();
+}
+
+test("a phone opens with the left drawer closed and Share, Comments and the mode switch in reach", async ({
+  app,
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await app.open(await app.seed(FIXTURE_HTML));
+
+  await expect(
+    page.locator('[data-design-chrome-region="left-shell"]'),
+  ).toHaveCount(0);
+  await expectReachable(page, '[data-design-minimal-bar="right"]');
+  await expectReachable(
+    page,
+    '[data-design-bottom-toolbar] button[aria-label="Interact"]',
+  );
+  await toggleCommentsAndExpectPanel(page);
+
+  await page.locator('[data-design-minimal-toggle="ui"]').click();
+  await expect(
+    page.locator('[data-design-chrome-region="left-shell"]'),
+  ).toBeVisible();
+  await expect(page.locator("[data-design-bottom-toolbar]")).toHaveCount(0);
+  await page.locator('[data-design-minimal-toggle="ui"]').click();
+  await expect(
+    page.locator('[data-design-chrome-region="left-shell"]'),
+  ).toHaveCount(0);
+  await expectReachable(
+    page,
+    '[data-design-bottom-toolbar] button[aria-label="Interact"]',
+  );
+});
+
+test("Comments opens a visible panel in Design, Interact and minimal UI", async ({
+  app,
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await app.open(await app.seed(FIXTURE_HTML));
+
+  await toggleCommentsAndExpectPanel(page);
+
+  await enterInteractOnceSettled(page);
+  await expect(page.locator(CONTROL_SELECTORS.screen)).toBeVisible();
+  await unfoldInteractActions(page);
+  await toggleCommentsAndExpectPanel(page);
+  await page
+    .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')
+    .click();
+
+  await page.locator('[data-design-minimal-toggle="ui"]').click();
+  await expect(page.locator("[data-design-minimal-ui]")).toBeVisible();
+  await toggleCommentsAndExpectPanel(page);
 });

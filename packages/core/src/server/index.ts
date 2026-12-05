@@ -352,6 +352,7 @@ export {
   createContextXrayPlugin,
   defaultContextXrayPlugin,
 } from "../agent/context-xray/plugin.js";
+export { isContextLeftOut } from "../agent/context-xray/leave-out.js";
 export {
   createObservationalMemoryPlugin,
   defaultObservationalMemoryPlugin,
@@ -617,8 +618,10 @@ export {
   getRequestRunContext,
   getCredentialContext,
   isIntegrationCallerRequest,
+  normalizeViewportMode,
   type RequestContext,
   type RequestRunContext,
+  type ViewportMode,
 } from "./request-context.js";
 export {
   loadFirstRunBuilderCreditsV2Assignment,
@@ -830,6 +833,7 @@ export {
   BUILDER_CONTENT_WRITE_SCOPE,
   BUILDER_OAUTH_RESOURCE,
   BUILDER_OAUTH_SCOPE,
+  hasOwnStoredBuilderOAuthGrantForUse,
   resolveBuilderOAuthRequestAccessState,
   type BuilderOAuthPermissionScope,
   type BuilderOAuthRequestAccessState,
@@ -994,6 +998,7 @@ export {
   runRecurringSweepHandlers,
   type RecurringSweepContext,
   type RecurringSweepHandler,
+  type RecurringSweepHandlerOptions,
 } from "../jobs/sweep-hooks.js";
 export {
   hasJobRunner,
@@ -1021,6 +1026,7 @@ export {
   normalizeAppBasePath,
   withConfiguredAppBasePath,
 } from "./app-base-path.js";
+export { registerCsrfExemptPath } from "./csrf.js";
 export {
   signShortLivedToken,
   verifyShortLivedToken,
@@ -1075,3 +1081,8 @@ export {
   isProviderPauseOperator,
   type ProviderPauseCaller,
 } from "./provider-pause-operator.js";
+export type {
+  AgentChatRunCompleteOutcome,
+  AgentChatRunNotStartedDetails,
+  AgentChatRunProjectionOutcome,
+} from "./agent-chat/plugin-options.js";

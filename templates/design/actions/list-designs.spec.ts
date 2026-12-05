@@ -9,6 +9,7 @@ interface DesignRow {
   ownerEmail: string;
   createdAt: string;
   updatedAt: string;
+  archivedAt?: string | null;
 }
 
 interface FileRow {
@@ -29,6 +30,7 @@ const mocks = vi.hoisted(() => {
       ownerEmail: "designs.ownerEmail",
       createdAt: "designs.createdAt",
       updatedAt: "designs.updatedAt",
+      archivedAt: "designs.archivedAt",
     },
     designShares: "designShares",
     designFiles: {
@@ -49,6 +51,7 @@ const mocks = vi.hoisted(() => {
     fileWhereCalls: [] as unknown[],
     selectProjections: [] as unknown[],
     pageCalls: [] as Array<{ limit: number; offset: number }>,
+    orderByCalls: [] as unknown[][],
   };
 });
 
@@ -63,7 +66,10 @@ vi.mock("@agent-native/core/sharing", () => ({
 vi.mock("drizzle-orm", () => ({
   and: (...conditions: unknown[]) => ({ kind: "and", conditions }),
   desc: (column: unknown) => ({ kind: "desc", column }),
+  asc: (column: unknown) => ({ kind: "asc", column }),
   eq: (column: unknown, value: unknown) => ({ kind: "eq", column, value }),
+  isNull: (column: unknown) => ({ kind: "isNull", column }),
+  isNotNull: (column: unknown) => ({ kind: "isNotNull", column }),
   inArray: (column: unknown, values: unknown[]) => ({
     kind: "inArray",
     column,
@@ -103,7 +109,9 @@ function predicateValues(value: unknown): unknown[] {
 }
 
 function filteredDesignRows(predicate: unknown): DesignRow[] {
-  let rows = mocks.designRows;
+  let rows = mocks.designRows.filter((row) =>
+    findNode(predicate, "isNotNull") ? !!row.archivedAt : !row.archivedAt,
+  );
   const values = predicateValues(predicate);
   const searchPattern = values.find(
     (value): value is string =>
@@ -144,7 +152,8 @@ const db = {
               return Promise.resolve([{ count: rows.length }]);
             }
             return {
-              orderBy: () => {
+              orderBy: (...order: unknown[]) => {
+                mocks.orderByCalls.push(order);
                 const query = {
                   limit: (limit: number) => ({
                     offset: (offset: number) => {
@@ -211,10 +220,31 @@ beforeEach(() => {
   mocks.fileWhereCalls = [];
   mocks.selectProjections = [];
   mocks.pageCalls = [];
+  mocks.orderByCalls = [];
   vi.clearAllMocks();
 });
 
 describe("list-designs", () => {
+  it("excludes archived designs by default and lists only them when archived is true", async () => {
+    mocks.designRows = [
+      design("live", "Live"),
+      { ...design("old", "Old"), archivedAt: "2026-09-01T00:00:00.000Z" },
+    ];
+
+    const live = await action.run({});
+    expect(live.designs.map((item) => item.id)).toEqual(["live"]);
+
+    const archived = await action.run({ archived: true });
+    expect(archived.designs.map((item) => item.id)).toEqual(["old"]);
+    expect(archived.totalCount).toBe(1);
+  });
+
+  it("points an agent at navigate for showing the matches, since a read cannot move the view", () => {
+    expect(action.tool.description).toMatch(
+      /navigate with view=list and search/,
+    );
+  });
+
   it("returns a bounded page with total count metadata without selecting data", async () => {
     mocks.designRows = [
       design("design-1", "One"),
@@ -382,5 +412,25 @@ describe("list-designs", () => {
     const result = await action.run({ includePreview: "true" });
 
     expect(result.designs[0]?.previewHtml).toBe("<main>Visible screen</main>");
+  });
+
+  it("orders by last modified, newest first, unless told otherwise", async () => {
+    mocks.designRows = [design("one", "Alpha")];
+    await action.run({});
+    expect(
+      mocks.orderByCalls[0]?.map((o) => (o as { kind: string }).kind),
+    ).toEqual(["desc", "desc"]);
+  });
+
+  it("sorts alphabetically ascending by default and honors an explicit order", async () => {
+    mocks.designRows = [design("one", "Alpha")];
+    await action.run({ sortBy: "alphabetical" });
+    await action.run({ sortBy: "created", order: "asc" });
+    expect(
+      mocks.orderByCalls[0]?.map((o) => (o as { kind: string }).kind),
+    ).toEqual(["asc", "asc"]);
+    const created = mocks.orderByCalls[1]?.[0] as { column: unknown };
+    expect(created.column).toBe(mocks.schema.designs.createdAt);
+    expect((mocks.orderByCalls[1]?.[0] as { kind: string }).kind).toBe("asc");
   });
 });

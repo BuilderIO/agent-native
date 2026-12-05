@@ -374,6 +374,25 @@ describe("AgentKitChat", () => {
     expect(html).toContain("Review release summary");
   });
 
+  it("lets a failed source wrap to its whole reason instead of clipping it", () => {
+    const styles = readFileSync(
+      new URL("./styles.css", import.meta.url),
+      "utf8",
+    )
+      .replace(/\r\n/g, "\n")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
+    const rules = Array.from(styles.matchAll(/([^{}]+)\{([^{}]*)\}/g));
+    const rule = (selector: string) =>
+      rules.find(
+        (match) => match[1]?.trim().replace(/\s+/g, " ") === selector,
+      )?.[2];
+    const text = rule(".agentkit-work-source-failure-text");
+
+    expect(text).toContain("overflow-wrap: anywhere;");
+    expect(text).not.toContain("line-clamp");
+    expect(text).not.toContain("overflow: hidden");
+  });
+
   it("ships standalone fallbacks for every internally rendered Toolkit surface", () => {
     const styles = readFileSync(
       new URL("./styles.css", import.meta.url),
@@ -516,8 +535,8 @@ describe("AgentKitChat", () => {
     const narrowToolbarRule = styles.match(
       /@container \(max-width: 24rem\) \{\s*\.agentkit-composer \[data-agent-composer-slot="toolbar"\] \{([^}]*)\}/,
     )?.[1];
-    expect(narrowToolbarRule).toContain(
-      "--agentkit-composer-toolbar-control-gap: 0;",
+    expect(narrowToolbarRule).toMatch(
+      /--agentkit-composer-toolbar-control-gap: var\(\s*--agent-kit-composer-toolbar-control-gap-narrow,\s*0\s*\);/,
     );
     expect(narrowToolbarRule).not.toContain(
       "--agentkit-composer-model-max-width",

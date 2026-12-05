@@ -3,9 +3,9 @@ import {
   actionErrorMessage,
 } from "@agent-native/core/client/hooks";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 import { getOverviewScreenFileIds } from "@shared/design-files";
-import { toast } from "sonner";
 
 import { HistoryPanel } from "@/components/design/editor/HistoryPanel";
 import { MakeRealDialog } from "@/components/design/editor/MakeRealDialog";
@@ -248,17 +248,22 @@ export function renderPromptPopovers({
               ...values,
             });
             setSaveTemplateOpen(false);
-            toast.success(t("designEditor.templateSaved"));
+            toast.add({
+              type: "success",
+              title: t("designEditor.templateSaved"),
+            });
             await queryClient.invalidateQueries({
               queryKey: ["action", "list-design-templates"],
             });
           } catch (error) {
-            toast.error(
-              actionErrorCode(error) === "template_requires_screen"
-                ? t("designEditor.templateRequiresScreen")
-                : (actionErrorMessage(error) ??
+            toast.add({
+              type: "error",
+              title:
+                actionErrorCode(error) === "template_requires_screen"
+                  ? t("designEditor.templateRequiresScreen")
+                  : (actionErrorMessage(error) ??
                     t("designEditor.templateSaveFailed")),
-            );
+            });
           }
         }}
       />

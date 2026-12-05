@@ -1,0 +1,142 @@
+/*
+ * Part: comment-peek
+ *
+ *   <div class="comment-peek" role="tooltip" [data-open]>
+ *     <span class="comment-peek-header">
+ *       <span class="comment-peek-avatar">     the first author
+ *       <span class="comment-peek-author">     their name
+ *       <span class="comment-peek-time">       when they wrote it
+ *     <span class="comment-peek-body">         the first comment, two lines at most
+ *
+ * A comment pin's preview: a card that reads the thread's first comment. The
+ * owner positions it with the same box as the pin's open thread card, so the
+ * pin-side corner stays put when the thread opens in its place. The part
+ * sizes to its content and sits on the pin side of that box:
+ * `data-align-end` pushes it to the inline end, and `data-below` marks a card
+ * that opens downward. The square corner is the one nearest the pin.
+ * `data-open` shows it and makes it a click target that opens the thread; the
+ * owner decides when, on hover and on keyboard focus alike. Mount it only
+ * while shown; it opens from its closed state with `@starting-style`.
+ */
+
+@layer components {
+  .comment-peek {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: calc(var(--space-9) * 4);
+    max-inline-size: calc(var(--space-9) * 5);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-6) var(--radius-6) var(--radius-6) 0;
+    corner-shape: var(--corner-shape, round);
+    background-color: var(--surface-raised);
+    box-shadow:
+      0 0 0 1px var(--line-subtle),
+      var(--shadow-4);
+    color: var(--fg-default);
+    font-size: var(--font-size-2);
+    line-height: var(--line-height-2);
+    pointer-events: none;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.85);
+    transform-origin: bottom left;
+    transition:
+      opacity var(--duration-1) var(--ease-exit),
+      transform var(--duration-1) var(--ease-exit),
+      visibility 0s linear var(--duration-1);
+  }
+
+  .comment-peek[data-align-end] {
+    margin-inline-start: auto;
+    border-radius: var(--radius-6) var(--radius-6) 0 var(--radius-6);
+    transform-origin: bottom right;
+  }
+
+  .comment-peek[data-below] {
+    border-end-start-radius: var(--radius-6);
+    border-start-start-radius: 0;
+    transform-origin: top left;
+  }
+
+  .comment-peek[data-below][data-align-end] {
+    border-start-start-radius: var(--radius-6);
+    border-start-end-radius: 0;
+    border-end-end-radius: var(--radius-6);
+    border-end-start-radius: var(--radius-6);
+    transform-origin: top right;
+  }
+
+  .comment-peek[data-open] {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    transition:
+      opacity var(--duration-1) var(--ease-enter),
+      transform var(--duration-1) var(--ease-enter),
+      visibility 0s;
+  }
+
+  /* A peek mounts only while shown, so it opens from the closed state. */
+  @starting-style {
+    .comment-peek[data-open] {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+
+  .comment-peek-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .comment-peek-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+
+  .comment-peek-author {
+    overflow: hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--font-weight-strong);
+  }
+
+  .comment-peek-time {
+    flex-shrink: 0;
+    color: var(--fg-muted);
+    white-space: nowrap;
+  }
+
+  .comment-peek-body {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .comment-peek,
+    .comment-peek[data-open] {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .comment-peek {
+      border: 1px solid CanvasText;
+    }
+  }
+}

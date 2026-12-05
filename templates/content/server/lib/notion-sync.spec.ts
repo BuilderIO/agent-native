@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { canonicalizeNotionNfm } from "../../shared/nfm.js";
+import { createAndLinkNotionPage } from "./notion-sync.js";
 
 /** A baseline as main hashed it: no prefix, over its own canonical form. */
 function legacyHashForTest(canonical: string): string {
@@ -324,8 +325,6 @@ describe("createAndLinkNotionPage", () => {
   });
 
   it("establishes a pulled baseline after creating the remote page", async () => {
-    const { createAndLinkNotionPage } = await import("./notion-sync.js");
-
     const status = await createAndLinkNotionPage(
       "alice@example.com",
       "doc-1",

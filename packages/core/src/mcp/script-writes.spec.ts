@@ -640,7 +640,7 @@ describe("createScriptWriteGate", () => {
     audits.insert.mockRejectedValueOnce(new Error("audit table locked"));
     await expect(
       writes.settle(begun.ticket, committed, { status: "completed" }),
-    ).resolves.toBeUndefined();
+    ).resolves.toBe("committed");
     const auditItem = async () =>
       (await outbox()).find((item) => item.kind === "audit");
     expect(await auditItem()).toEqual(
@@ -768,7 +768,7 @@ describe("createScriptWriteGate", () => {
     failing = /UPDATE mcp_script_calls/;
     await expect(
       writes.settle(begun.ticket, committed, { status: "completed" }),
-    ).resolves.toBeUndefined();
+    ).resolves.toBe("committed");
     failing = undefined;
     expect((await rows())[0]).toEqual(
       expect.objectContaining({ effect_status: "pending" }),

@@ -285,6 +285,8 @@ const APP_PROVIDED_DEPLOY_CREDENTIAL_KEYS = new Set([
   // signed-in member's connect flow has to read it from the environment.
   "ZOOM_CLIENT_ID",
   "ZOOM_CLIENT_SECRET",
+  "GITHUB_INTEGRATION_CLIENT_ID",
+  "GITHUB_INTEGRATION_CLIENT_SECRET",
   "SLACK_BOT_TOKEN",
   // Signs events from the deployed Slack app, not the integration owner's identity.
   "SLACK_SIGNING_SECRET",
@@ -2904,13 +2906,6 @@ export function getBuilderProxyOrigin(): string {
     process.env.AIR_HOST ||
     process.env.BUILDER_API_HOST ||
     "https://api.builder.io"
-  );
-}
-
-export function getBuilderGatewayBaseUrl(): string {
-  return (
-    process.env.BUILDER_GATEWAY_BASE_URL ||
-    "https://api.builder.io/agent-native/gateway/v1"
   );
 }
 

@@ -41,7 +41,6 @@ import React, {
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router";
 
-import { Skeleton } from "../../ui/skeleton.js";
 import { DESKTOP_DOWNLOAD_URL } from "../desktop-download.js";
 import { resolveFeedbackUrl } from "../feedback/FeedbackButton.js";
 import { ErrorReportActions, FeedbackButton } from "../feedback/index.js";
@@ -52,6 +51,7 @@ import {
   AGENT_PANEL_SET_MODE_EVENT,
 } from "./agent-sidebar-events.js";
 import type { AgentChatSurfaceKind } from "./chat/surface-types.js";
+import { ConnectToYourAgentMenuItem } from "./ConnectToYourAgent.js";
 import {
   MultiTabAssistantChat,
   type MultiTabAssistantChatHeaderCallbackProps,
@@ -87,6 +87,10 @@ import { useOnboardingPreviewMode } from "@agent-native/core/client/onboarding";
 import { recoverFromStaleChunkError } from "@agent-native/core/client/route-chunk-recovery";
 import { cn } from "@agent-native/toolkit/utils";
 
+import {
+  Skeleton,
+  useAgentKitControlsAttributes,
+} from "../agentkit/react/controls.js";
 import { useFirstRunOnboardingGateOwnsSurface } from "../onboarding/first-run-startup-gate.js";
 import {
   BuilderConnectPopover,
@@ -1097,9 +1101,18 @@ function AgentPanelInner({
     setActiveCliTab(id);
   }, []);
 
+  const controlsAttributes = useAgentKitControlsAttributes();
+  const panelRootRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code !== "KeyW" || e.metaKey || e.shiftKey) return;
+      if (
+        !(e.target instanceof Node) ||
+        !panelRootRef.current?.contains(e.target)
+      ) {
+        return;
+      }
       const isCloseAll = e.ctrlKey && e.altKey;
       const isCloseOne = isMac
         ? e.ctrlKey && !e.altKey
@@ -1252,7 +1265,6 @@ function AgentPanelInner({
   );
 
   const [headerMenuOpen, setHeaderMenuOpen] = useState(false);
-  const panelRootRef = useRef<HTMLDivElement>(null);
   const panelWidth = useElementInlineSize(panelRootRef);
   // Only the docked sidebar trades its tabs for a switcher; full-page chat keeps them.
   const sidebarTabLayout = headerHost
@@ -1657,6 +1669,7 @@ function AgentPanelInner({
                 <DropdownMenuSeparator />
               </>
             )}
+            {mode === "chat" ? <ConnectToYourAgentMenuItem /> : null}
             {feedbackEnabled ? (
               <DropdownMenuItem
                 onSelect={(event) =>
@@ -1808,6 +1821,8 @@ function AgentPanelInner({
       const activeTab = activeTabId
         ? tabs.find((tab) => tab.id === activeTabId)
         : undefined;
+      const pageTitle =
+        activeTab?.label || (newUiTabLabel ?? t("agentPanel.newChat"));
       const pageHeaderVisible = shouldShowAgentPanelPageHeader(
         tabs,
         activeTabId,
@@ -1859,8 +1874,11 @@ function AgentPanelInner({
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   {pageHeaderLeadingSlot}
-                  <h1 className="truncate text-xs font-medium text-foreground">
-                    {activeTab?.label || t("agentPanel.newChat")}
+                  <h1
+                    className="truncate text-xs font-medium text-foreground"
+                    title={pageTitle}
+                  >
+                    {pageTitle}
                   </h1>
                   {pageHeaderActions.showPageTitleMenu ? (
                     <DropdownMenu
@@ -1955,6 +1973,7 @@ function AgentPanelInner({
       getChatThreadShareUrl,
       closeHeaderMenuForOverlay,
       headerMenuOpen,
+      newUiTabLabel,
       onAgentShareHandoff,
       onPageHeaderVisibilityChange,
       pageHeaderLeadingSlot,
@@ -2032,7 +2051,7 @@ function AgentPanelInner({
       const chatThreadItems = (): AgentPanelThreadItem[] =>
         mainTabs.map((tab) => ({
           id: tab.id,
-          label: tab.label || t("agentPanel.newChat"),
+          label: tab.label || (newUiTabLabel ?? t("agentPanel.newChat")),
           active: isActiveMainTab(tab),
           running: tab.status === "running",
         }));
@@ -2326,6 +2345,7 @@ function AgentPanelInner({
       />
       <div
         ref={panelRootRef}
+        {...controlsAttributes}
         data-agent-panel-tab-layout={onCollapse ? sidebarTabLayout : undefined}
         className={cn(
           "agent-panel-root agent-kit-density flex flex-1 flex-col min-h-0 min-w-0 h-full antialiased",
@@ -2374,6 +2394,7 @@ function AgentPanelInner({
               agentChatSurface={effectiveAgentChatSurface}
               apiUrl={apiUrl}
               showHeader={false}
+              newChatTitle={newUiTabLabel}
               renderHeader={showHeader ? renderChatHeader : undefined}
               showTabBar={showTabBar}
               renderOverlay={

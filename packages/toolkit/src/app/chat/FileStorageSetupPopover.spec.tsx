@@ -8,6 +8,7 @@ import React, {
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setAgentKitControlsRoute } from "../../design-system/agentkit-controls-route.js";
 import { FileStorageSetupPopover } from "./FileStorageSetupPopover.js";
 
 const setupMocks = vi.hoisted(() => ({
@@ -26,6 +27,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "onboarding.fileStorage.description":
           "Use Builder.io (free) or configure your own S3-compatible object storage.",
         "onboarding.fileStorage.custom": "Use custom keys",
+        "onboarding.fileStorage.setUp": "Set up storage",
         "composer.connectBuilder": "Connect Builder.io",
         "common.cancel": "Cancel",
       }) as Record<string, string>
@@ -65,6 +67,19 @@ vi.mock("@agent-native/toolkit/ui/button", () => ({
       onClick={onClick}
       type={type}
     >
+      {children}
+    </button>
+  ),
+}));
+
+vi.mock("@agent-native/toolkit/ui/base-ui/button", () => ({
+  Button: ({
+    children,
+    disabled,
+    onClick,
+    type,
+  }: ButtonHTMLAttributes<HTMLButtonElement>) => (
+    <button data-base-ui disabled={disabled} onClick={onClick} type={type}>
       {children}
     </button>
   ),
@@ -128,6 +143,7 @@ describe("FileStorageSetupPopover", () => {
     act(() => root.unmount());
     container.remove();
     vi.unstubAllGlobals();
+    setAgentKitControlsRoute(undefined);
   });
 
   it("shows storage guidance with both setup choices when storage is missing", () => {
@@ -169,6 +185,29 @@ describe("FileStorageSetupPopover", () => {
     }
   });
 
+  it("opens beside a small anchor when the host asks for the left side", () => {
+    const anchor = document.createElement("button");
+    container.appendChild(anchor);
+
+    act(() => {
+      root.render(
+        <FileStorageSetupPopover
+          open
+          onOpenChange={vi.fn()}
+          anchorRef={{ current: anchor }}
+          side="left"
+          status="missing"
+        />,
+      );
+    });
+
+    expect(
+      container
+        .querySelector('[aria-label="Connect storage to upload files"]')
+        ?.getAttribute("side"),
+    ).toBe("left");
+  });
+
   it("closes the storage popover immediately when Builder setup is canceled", () => {
     const cancel = vi.fn();
     setupMocks.connectFlow = {
@@ -196,5 +235,25 @@ describe("FileStorageSetupPopover", () => {
 
     expect(cancel).toHaveBeenCalledOnce();
     expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false, "dismiss");
+  });
+
+  it("on the Base UI route puts Set up storage before Connect Builder.io", () => {
+    setAgentKitControlsRoute("base-ui");
+    act(() => {
+      root.render(
+        <FileStorageSetupPopover
+          open
+          onOpenChange={vi.fn()}
+          status="missing"
+        />,
+      );
+    });
+
+    const buttons = [...container.querySelectorAll("button")];
+    expect(buttons.map((b) => b.textContent)).toEqual([
+      "Set up storage",
+      "Connect Builder.io",
+    ]);
+    expect(buttons.every((b) => b.hasAttribute("data-base-ui"))).toBe(true);
   });
 });

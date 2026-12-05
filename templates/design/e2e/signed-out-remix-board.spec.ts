@@ -252,9 +252,10 @@ test.describe("signed-out remix board", () => {
       await page.reload({ waitUntil: "domcontentloaded" });
       for (const screen of screens) {
         await expect(
-          page.locator("button[data-screen-row]").filter({
-            hasText: screen.name,
-          }),
+          // oracle-change: screen rows are single treeitems in the Layers tree
+          page
+            .getByRole("tree", { name: "Layers" })
+            .getByRole("treeitem", { name: screen.name, exact: true }),
         ).toHaveCount(1, { timeout: 30_000 });
       }
       await shot(page, "signed-out-board");
@@ -451,7 +452,9 @@ test.describe("signed-out remix board", () => {
         timeout: 30_000,
       });
       await expect(
-        page.locator("button[data-screen-row]").filter({ hasText: "Remix" }),
+        page
+          .getByRole("tree", { name: "Layers" })
+          .getByRole("treeitem", { name: "Remix", exact: true }),
       ).toHaveCount(1, { timeout: 30_000 });
       // The tab is now the signed-in owner, not the board's old capability.
       await expect(page.getByRole("link", { name: "Sign up" })).toHaveCount(0);

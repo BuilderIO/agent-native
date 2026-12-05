@@ -32,8 +32,8 @@ import React, {
   useImperativeHandle,
   useMemo,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../app/agentkit/react/controls.js";
 import { Button } from "../ui/button.js";
 import {
   DropdownMenu,
@@ -73,7 +73,11 @@ import { FileReference } from "./extensions/FileReference.js";
 import { MentionReference } from "./extensions/MentionReference.js";
 import { SkillReference } from "./extensions/SkillReference.js";
 import { MentionItemMedia } from "./MentionItemMedia.js";
-import { MentionPopover, type MentionPopoverRef } from "./MentionPopover.js";
+import {
+  MentionPopover,
+  type ComposerPopoverPosition,
+  type MentionPopoverRef,
+} from "./MentionPopover.js";
 import { modelMenuRoom } from "./model-menu-room.js";
 import {
   curateModelPickerRows,
@@ -107,6 +111,7 @@ import {
 } from "./runtime-adapters.js";
 import type {
   MentionItem,
+  MentionPopoverOptions,
   SkillResult,
   Reference,
   SlashCommand,
@@ -155,6 +160,8 @@ function stableJson(value: unknown): string {
   return JSON.stringify(value) ?? "null";
 }
 
+const workspacePickerReference = Symbol("workspacePickerReference");
+
 const attachmentFileInstances = new WeakMap<object, number>();
 let nextAttachmentFileInstance = 0;
 
@@ -202,8 +209,12 @@ export function sameComposerDraft(
   );
 }
 
+export interface ComposerFocusOptions {
+  preventScroll?: boolean;
+}
+
 export interface TiptapComposerHandle {
-  focus(): void;
+  focus(options?: ComposerFocusOptions): void;
   /** Add a file through the same attachment pipeline as paste and drop. */
   addAttachment(file: File): Promise<unknown>;
   /** Insert text through the editor's normal input path. */
@@ -218,7 +229,11 @@ export interface TiptapComposerHandle {
    * `text.slice(start, end)`; one that overlaps another or crosses a line
    * break stays text.
    */
-  setText(text: string, references?: readonly ComposerTextReference[]): void;
+  setText(
+    text: string,
+    references?: readonly ComposerTextReference[],
+    options?: ComposerFocusOptions,
+  ): void;
   /** Submit replacement text with the current attachments and context, without editing the draft on failure. */
   submitWithText(text: string): Promise<boolean>;
   /** Submit the current draft as if the person pressed send. */
@@ -232,6 +247,7 @@ export interface TiptapComposerHandle {
     start: number,
     end?: number,
     direction?: ComposerTextSelection["direction"],
+    options?: ComposerFocusOptions,
   ): void;
   dismissPopover(): boolean;
 }
@@ -746,15 +762,22 @@ export function isComposerDocEmpty(doc: {
 export function getComposerPopoverAnchorPosition(
   view: Pick<EditorView, "coordsAtPos" | "dom">,
   pos: number,
-): { top: number; left: number; width?: number } | null {
+): ComposerPopoverPosition | null {
   const position = getComposerPopoverPosition(view, pos);
   if (!position) return null;
   const root = view.dom.closest<HTMLElement>(
     '[data-agent-composer-slot="root"]',
   );
   const rect = root?.getBoundingClientRect();
-  if (!rect || rect.width <= 0) return position;
-  return { top: rect.top, left: rect.left, width: rect.width };
+  if (!rect || rect.width <= 0)
+    return { ...position, caretLeft: position.left };
+  return {
+    top: rect.top,
+    bottom: rect.bottom,
+    left: rect.left,
+    width: rect.width,
+    caretLeft: position.left,
+  };
 }
 
 export function displayableComposerModeMessage(options: {
@@ -1341,6 +1364,8 @@ export interface TiptapComposerProps {
   onRetryMentionItems?: () => void;
   mentionPopoverDensity?: "default" | "stacked";
   includeDefaultMentionSearch?: boolean;
+  /** Opt-in popover tweaks; leaving it out keeps the default popover. */
+  mentionPopoverOptions?: MentionPopoverOptions;
   onReferencesChange?: (references: Reference[]) => void;
   onEscape?: () => void;
   /**
@@ -1609,6 +1634,7 @@ export function isComposerEditorUsable<T extends { isDestroyed?: boolean }>(
 
 export function focusComposerEditorWhenVisible(
   editor: Editor | null | undefined,
+  options?: ComposerFocusOptions,
 ): void {
   if (!isComposerEditorUsable(editor)) return;
   const dom = editor.view.dom;
@@ -1625,13 +1651,18 @@ export function focusComposerEditorWhenVisible(
       }
       if (isInsideHiddenShell(dom)) return;
       disconnect();
-      if (isComposerEditorUsable(editor)) editor.commands.focus("end");
+      if (isComposerEditorUsable(editor))
+        editor.commands.focus("end", focusScroll(options));
     });
     editor.on("destroy", disconnect);
     observer.observe(dom);
     return;
   }
-  editor.commands.focus("end");
+  editor.commands.focus("end", focusScroll(options));
+}
+
+function focusScroll(options: ComposerFocusOptions | undefined) {
+  return { scrollIntoView: !options?.preventScroll };
 }
 
 export function createTiptapComposerExtensions(
@@ -2267,6 +2298,7 @@ function ModelSelector({
   // The model menu sits above its trigger, but the reply box extends further up than the trigger
   // does, so a 6px offset let the menu cover the box. On open, clear the whole
   // composer root instead of only the button.
+  const [modelMenuSide, setModelMenuSide] = useState<"top" | "bottom">("top");
   const [modelMenuOffset, setModelMenuOffset] = useState(6);
   // The space above the trigger is what the menu may occupy. A menu taller than that overflows back
   // over the reply box (re-measured at 102px of overlap with a hit test landing
@@ -2276,19 +2308,32 @@ function ModelSelector({
     null,
   );
   const modelTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modelMenuRef = useRef<HTMLDivElement | null>(null);
   // Measured on every open, whichever path opened it: the keyboard and screen-reader path flips the
   // controlled `open` prop with a bare click, so Radix's onOpenChange never fires for it.
   const measureModelMenuRoom = useCallback(() => {
     const trigger = modelTriggerRef.current;
     if (!trigger) return;
     const root = trigger.closest(".agent-composer-root");
+    const triggerRect = trigger.getBoundingClientRect();
     const room = modelMenuRoom({
-      triggerTop: trigger.getBoundingClientRect().top,
+      triggerTop: triggerRect.top,
+      triggerBottom: triggerRect.bottom,
       composerTop: root ? root.getBoundingClientRect().top : null,
+      viewportHeight: window.innerHeight,
+      menuHeight: modelMenuRef.current?.scrollHeight ?? null,
     });
+    setModelMenuSide(room.side);
     setModelMenuOffset(room.offset);
     setModelMenuMaxHeight(room.maxHeight);
   }, []);
+  const measureMountedModelMenu = useCallback(
+    (menu: HTMLDivElement | null) => {
+      modelMenuRef.current = menu;
+      if (menu) measureModelMenuRoom();
+    },
+    [measureModelMenuRoom],
+  );
   const handleModelMenuOpenChange = (next: boolean) => {
     setPickerOpen(next);
     if (next) measureModelMenuRoom();
@@ -3027,7 +3072,8 @@ function ModelSelector({
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        side="top"
+        ref={measureMountedModelMenu}
+        side={modelMenuSide}
         align="end"
         sideOffset={modelMenuOffset}
         collisionPadding={8}
@@ -3076,7 +3122,7 @@ function ModelSelector({
 
 type PopoverState = {
   type: "@" | "/";
-  position: { top: number; left: number; width?: number };
+  position: ComposerPopoverPosition;
   startPos: number;
   query: string;
 } | null;
@@ -3243,6 +3289,7 @@ function TiptapComposerSurface({
   onRetryMentionItems,
   mentionPopoverDensity = "default",
   includeDefaultMentionSearch = true,
+  mentionPopoverOptions,
   onReferencesChange,
   onEscape,
   onRecallLastMessage,
@@ -3447,20 +3494,40 @@ function TiptapComposerSurface({
     includeDefaultMentionSearch && popover?.type === "@",
   );
   const mentionQuery = popover?.type === "@" ? popover.query : "";
+  const matchHostMentionItems =
+    mentionPopoverOptions?.matchItems ?? mentionItemsForQuery;
+  const hideDefaultMentionItem = mentionPopoverOptions?.hideDefaultItem;
+  const defaultMentionItems = useMemo(
+    () =>
+      hideDefaultMentionItem
+        ? mentionItems.filter((item) => !hideDefaultMentionItem(item))
+        : mentionItems,
+    [hideDefaultMentionItem, mentionItems],
+  );
+  const hostMentionSections = useMemo(
+    () => [...new Set(hostMentionItems.map((item) => item.section || "Other"))],
+    [hostMentionItems],
+  );
   const filteredMentionItems = useMemo(
     () =>
       filterMentionItemsForSlots(
         [
           // Host items arrive unfiltered; the default search filters itself.
-          ...mentionItemsForQuery(hostMentionItems, mentionQuery),
-          ...mentionItems,
+          ...matchHostMentionItems(hostMentionItems, mentionQuery),
+          ...defaultMentionItems,
         ].filter(
           (item, index, items) =>
             items.findIndex((candidate) => candidate.id === item.id) === index,
         ),
         slotReferences,
       ),
-    [hostMentionItems, mentionItems, mentionQuery, slotReferences],
+    [
+      hostMentionItems,
+      matchHostMentionItems,
+      defaultMentionItems,
+      mentionQuery,
+      slotReferences,
+    ],
   );
   const inlineMentionItems = useMemo(() => {
     if (
@@ -4740,18 +4807,18 @@ function TiptapComposerSurface({
 
   useImperativeHandle(focusRef, () => {
     const handle: TiptapComposerHandle = {
-      focus() {
+      focus(options) {
         if (
           !isComposerEditorUsable(editor) ||
           callsBeforeEditorRef.current.length > 0
         ) {
-          callsBeforeEditorRef.current.push((latest) => latest.focus());
+          callsBeforeEditorRef.current.push((latest) => latest.focus(options));
           return;
         }
         // An editor inside a hidden session shell cannot take focus, and
         // nothing re-runs this when the shell is shown. Focus on the first
         // size change.
-        focusComposerEditorWhenVisible(editor);
+        focusComposerEditorWhenVisible(editor, options);
       },
       addAttachment(file: File) {
         return addAttachmentForCurrentScope(file);
@@ -4817,18 +4884,18 @@ function TiptapComposerSurface({
         popoverStateRef.current = state;
         setPopover(state);
       },
-      setText(text: string, references?: readonly ComposerTextReference[]) {
+      setText(text, references, options) {
         if (
           !isComposerEditorUsable(editor) ||
           callsBeforeEditorRef.current.length > 0
         ) {
           callsBeforeEditorRef.current.push((latest) =>
-            latest.setText(text, references),
+            latest.setText(text, references, options),
           );
           return;
         }
         editor.commands.setContent(plainTextToDoc(text, textChips(references)));
-        editor.commands.focus("end");
+        editor.commands.focus("end", focusScroll(options));
         const trimmed = editor.getText({ blockSeparator: "\n" }).trim();
         setEditorHasText(trimmed.length > 0);
         updateSlotReferences([]);
@@ -4925,13 +4992,13 @@ function TiptapComposerSurface({
             anchor === head ? "none" : anchor > head ? "backward" : "forward",
         };
       },
-      setSelection(start, end = start, direction = "none") {
+      setSelection(start, end = start, direction = "none", options) {
         if (
           !isComposerEditorUsable(editor) ||
           callsBeforeEditorRef.current.length > 0
         ) {
           callsBeforeEditorRef.current.push((latest) =>
-            latest.setSelection(start, end, direction),
+            latest.setSelection(start, end, direction, options),
           );
           return;
         }
@@ -4940,7 +5007,7 @@ function TiptapComposerSurface({
         const boundedEnd = Math.max(1, Math.min(end, maxPosition));
         const anchor = direction === "backward" ? boundedEnd : boundedStart;
         const head = direction === "backward" ? boundedStart : boundedEnd;
-        editor.commands.focus();
+        editor.commands.focus(null, focusScroll(options));
         editor.view.dispatch(
           editor.state.tr.setSelection(
             TextSelection.create(editor.state.doc, anchor, head),
@@ -5371,7 +5438,7 @@ function TiptapComposerSurface({
       const ed = editor;
       if (isComposerEditorUsable(ed)) {
         ed.commands.clearContent();
-        ed.commands.focus("end");
+        ed.commands.focus("end", { scrollIntoView: false });
         setEditorHasText(false);
         resetComposerRuntimeState();
       }
@@ -6210,7 +6277,7 @@ function TiptapComposerSurface({
           cancelActiveVoice();
           cancelScheduledDraftPersist();
           ed.commands.clearContent();
-          ed.commands.focus("end");
+          ed.commands.focus("end", { scrollIntoView: false });
           setEditorHasText(false);
           setSlotReferences((current) =>
             current.filter(
@@ -6593,7 +6660,7 @@ function TiptapComposerSurface({
       if (!current || !isComposerEditorUsable(editor)) return;
       const position = getComposerPopoverAnchorPosition(
         editor.view,
-        editor.state.selection.from,
+        current.startPos - 1,
       );
       if (!position) return;
       const updated = { ...current, position };
@@ -6883,9 +6950,13 @@ function TiptapComposerSurface({
     };
     visit(contextMenuItems ?? []);
     const pickerFor = (filter?: { referenceType: string; source: string }) => {
-      const available = new Map<string, MentionItem>();
       return {
         identityScope: "workspace" as const,
+        ...(filter
+          ? {
+              refreshKey: JSON.stringify([filter.source, filter.referenceType]),
+            }
+          : {}),
         presentation: { type: "dialog" as const, mode: "action" as const },
         searchPlaceholder: t("agentChat.composer.menu.searchWorkspace", {
           defaultValue: "Search workspace…",
@@ -6916,7 +6987,7 @@ function TiptapComposerSurface({
                 })
               : [];
           const entries = [
-            ...mentionItemsForQuery(hostMentionItems, search),
+            ...matchHostMentionItems(hostMentionItems, search),
             ...remote,
           ].filter((item) =>
             filter
@@ -6926,10 +6997,10 @@ function TiptapComposerSurface({
           );
           if (signal.aborted)
             throw new DOMException("The operation was aborted.", "AbortError");
-          available.clear();
-          for (const item of entries) available.set(item.id, item);
+          const available = new Map(entries.map((item) => [item.id, item]));
           return {
             items: Array.from(available.values()).map((item) => ({
+              [workspacePickerReference]: item,
               id: item.id,
               title: item.label,
               ...(item.description === undefined
@@ -6957,8 +7028,11 @@ function TiptapComposerSurface({
             })),
           };
         },
-        onSelect: (item: { id: string }) => {
-          const reference = available.get(item.id);
+        onSelect: (item: {
+          id: string;
+          [workspacePickerReference]?: MentionItem;
+        }) => {
+          const reference = item[workspacePickerReference];
           if (!reference)
             throw new Error(
               t("agentChat.composer.contextLoadFailed", {
@@ -7001,6 +7075,7 @@ function TiptapComposerSurface({
   }, [
     contextMenuItems,
     hostMentionItems,
+    matchHostMentionItems,
     includeDefaultMentionSearch,
     adapters.resolvePath,
     insertReference,
@@ -7410,8 +7485,20 @@ function TiptapComposerSurface({
         ref={popoverRef}
         density={mentionPopoverDensity}
         keepSectionOrder={!includeDefaultMentionSearch}
+        leadingSections={
+          mentionPopoverOptions?.hostSectionsFirst
+            ? hostMentionSections
+            : undefined
+        }
+        maxRowsPerSection={mentionPopoverOptions?.maxRowsPerSection}
+        showKeyHints={mentionPopoverOptions?.showKeyHints}
         type={popover?.type ?? "@"}
-        position={popover?.position ?? null}
+        position={
+          popover?.position && mentionPopoverOptions?.width !== undefined
+            ? { ...popover.position, width: mentionPopoverOptions.width }
+            : (popover?.position ?? null)
+        }
+        alignToCaret={mentionPopoverOptions?.width !== undefined}
         mentionItems={inlineMentionItems}
         skills={filteredSkills}
         commands={filteredCommands}

@@ -2,15 +2,20 @@
 
 import { act, createRef } from "react";
 import { createRoot } from "react-dom/client";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
-  layerRowIndentCount,
   LayersPanel,
   type LayersPanelHandle,
   type LayersPanelNode,
 } from "./LayersPanel";
+import {
+  mockTreeLayout,
+  openCollapseAllItem,
+  treeitem,
+} from "./LayersPanel.test-utils";
 
+// oracle-change(templates/design/app/components/design/LayersPanel.spec.ts): the drag-state fallback it covered no longer exists now that LayerTree owns drag state
 (
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
@@ -18,6 +23,9 @@ import {
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
+
+beforeEach(() => mockTreeLayout());
+afterEach(() => vi.restoreAllMocks());
 
 function renderPanel({
   layers: initialLayers = [{ id: "n1", name: "Box", type: "element" }],
@@ -71,14 +79,7 @@ function renderPanel({
   return { onToggleLocked, onToggleHidden, host, root, mount, click };
 }
 
-function layerTreeitem(host: HTMLElement, id: string) {
-  const rowButton = host.querySelector<HTMLElement>(
-    `[data-layer-node-id="${id}"]`,
-  );
-  const row = rowButton?.closest<HTMLElement>('[role="treeitem"]');
-  if (!row) throw new Error(`no row for layer ${id}`);
-  return row;
-}
+const layerTreeitem = treeitem;
 
 function layerToggleButton(
   host: HTMLElement,
@@ -336,7 +337,7 @@ describe("LayersPanel lock/hide toggles", () => {
             }),
           );
         });
-        expect(sourceRow.draggable).toBe(false);
+        expect(sourceRow.getAttribute("draggable")).toBe("false");
         expect(onToggle.mock.calls).toEqual([["source", true]]);
 
         await act(async () => {
@@ -356,7 +357,7 @@ describe("LayersPanel lock/hide toggles", () => {
         await act(async () => {
           window.dispatchEvent(new Event("mouseup"));
         });
-        expect(sourceRow.draggable).toBe(true);
+        expect(sourceRow.getAttribute("draggable")).toBe("true");
       } finally {
         await act(async () => panel.root.unmount());
         panel.host.remove();
@@ -401,12 +402,12 @@ describe("LayersPanel lock/hide toggles", () => {
             }),
           );
         });
-        expect(sourceRow.draggable).toBe(false);
+        expect(sourceRow.getAttribute("draggable")).toBe("false");
 
         await act(async () => {
           window.dispatchEvent(new Event(endEvent));
         });
-        expect(sourceRow.draggable).toBe(true);
+        expect(sourceRow.getAttribute("draggable")).toBe("true");
 
         await act(async () => {
           mouseOver(targetRow, 20);
@@ -445,10 +446,13 @@ describe("LayersPanel lock/hide toggles", () => {
           }),
         );
       });
-      expect(sourceRow.draggable).toBe(false);
+      expect(sourceRow.getAttribute("draggable")).toBe("false");
 
       await panel.mount([target]);
-      expect(sourceRow.draggable).toBe(true);
+      expect(sourceRow.isConnected).toBe(false);
+      expect(
+        layerTreeitem(panel.host, "target").getAttribute("draggable"),
+      ).toBe("true");
       const targetRow = layerTreeitem(panel.host, "target");
       const targetButton = layerToggleButton(panel.host, "target", "hidden");
       expect(targetButton).toBeDefined();
@@ -465,7 +469,7 @@ describe("LayersPanel lock/hide toggles", () => {
 });
 
 describe("LayersPanel selection scrolling", () => {
-  it("uses the layer icon for selection and rename scrolling", async () => {
+  it("scrolls the layer row for selection and rename", async () => {
     let scrollTarget: HTMLElement | null = null;
     const scrollIntoView = vi.fn(function (this: HTMLElement) {
       scrollTarget = this;
@@ -514,11 +518,7 @@ describe("LayersPanel selection scrolling", () => {
       });
 
       await vi.waitFor(() => {
-        expect(scrollTarget).toBe(
-          host.querySelector(
-            '[data-layer-node-id="leaf"] [data-layer-row-icon]',
-          ),
-        );
+        expect(scrollTarget).toBe(treeitem(host, "leaf"));
         expect(scrollIntoView).toHaveBeenCalledWith({
           block: "nearest",
           inline: "nearest",
@@ -531,11 +531,7 @@ describe("LayersPanel selection scrolling", () => {
         expect(ref.current?.beginRename("leaf")).toBe(true);
       });
       await vi.waitFor(() => {
-        expect(scrollTarget).toBe(
-          host.querySelector(
-            '[data-layer-node-id="leaf"] [data-layer-row-icon]',
-          ),
-        );
+        expect(scrollTarget).toBe(treeitem(host, "leaf"));
         expect(scrollIntoView).toHaveBeenCalledWith({
           block: "nearest",
           inline: "nearest",
@@ -592,6 +588,7 @@ describe("LayersPanel rename field", () => {
   });
 });
 
+// oracle-change: the Pages section lists the design's pages (props pages/activePageId), no longer its frames
 describe("LayersPanel search affordance", () => {
   it("opens and closes layer search when the search button is clicked", async () => {
     const panel = renderPanel();
@@ -629,7 +626,7 @@ describe("LayersPanel search affordance", () => {
     await act(async () => {
       root.render(
         <LayersPanel
-          screens={[{ id: "screen-1", name: "Home", type: "file" }]}
+          pages={[{ id: "screen-1", name: "Home" }]}
           layers={[{ id: "layer-1", name: "Hero", type: "element" }]}
           selectedIds={[]}
           expandedIds={[]}
@@ -646,17 +643,17 @@ describe("LayersPanel search affordance", () => {
         button.getAttribute("aria-label") === "layersPanel.searchPlaceholder",
     );
     expect(searchButton).toBeDefined();
-    let header: Element | null = searchButton ?? null;
-    while (header && !header.querySelector("h2")) {
-      header = header.parentElement;
-    }
-    expect(header?.querySelector("h2")?.textContent).toBe("layersPanel.title");
+    const headerOf = (label: string) =>
+      Array.from(
+        host.querySelectorAll<HTMLElement>(".design-file-panel-section-header"),
+      ).find((header) => header.textContent.startsWith(label));
+    expect(headerOf("layersPanel.title")?.contains(searchButton as Node)).toBe(
+      true,
+    );
     expect(
-      Array.from(host.querySelectorAll("h2"))
-        .find((heading) => heading.textContent === "layersPanel.screens")
-        ?.parentElement?.querySelector(
-          'button[aria-label="layersPanel.searchPlaceholder"]',
-        ),
+      headerOf("layersPanel.pages")?.querySelector(
+        'button[aria-label="layersPanel.searchPlaceholder"]',
+      ),
     ).toBeNull();
 
     root.unmount();
@@ -671,10 +668,9 @@ describe("LayersPanel search affordance", () => {
     await act(async () => {
       root.render(
         <LayersPanel
-          screens={Array.from({ length: 8 }, (_, index) => ({
+          pages={Array.from({ length: 8 }, (_, index) => ({
             id: `screen-${index}`,
-            name: `Screen ${index}`,
-            type: "file" as const,
+            name: `Page ${index}`,
           }))}
           layers={[{ id: "layer-1", name: "Hero", type: "element" }]}
           selectedIds={[]}
@@ -716,10 +712,9 @@ describe("LayersPanel search affordance", () => {
     await act(async () => {
       root.render(
         <LayersPanel
-          screens={Array.from({ length: 8 }, (_, index) => ({
+          pages={Array.from({ length: 8 }, (_, index) => ({
             id: `screen-${index}`,
-            name: `Screen ${index}`,
-            type: "file" as const,
+            name: `Page ${index}`,
           }))}
           layers={[{ id: "layer-1", name: "Hero", type: "element" }]}
           selectedIds={[]}
@@ -788,12 +783,11 @@ describe("LayersPanel search affordance", () => {
       await act(async () => {
         root.render(
           <LayersPanel
-            screens={Array.from({ length: 8 }, (_, index) => ({
+            pages={Array.from({ length: 8 }, (_, index) => ({
               id: `screen-${index}`,
-              name: `Screen ${index}`,
-              type: "file" as const,
+              name: `Page ${index}`,
             }))}
-            activeScreenId="screen-7"
+            activePageId="screen-7"
             layers={[{ id: "layer-1", name: "Hero", type: "element" }]}
             selectedIds={[]}
             expandedIds={[]}
@@ -854,20 +848,20 @@ describe("LayersPanel row identity", () => {
       const existingRows = new Map(
         Array.from(host.querySelectorAll<HTMLElement>('[role="treeitem"]')).map(
           (row) => {
-            const id = row.querySelector<HTMLElement>("[data-layer-row-button]")
-              ?.dataset.layerNodeId;
+            const id = row.dataset.layerNodeId;
             if (!id) throw new Error("Layer row is missing its node id");
             return [id, row] as const;
           },
         ),
       );
-      expect(existingRows).toHaveProperty("size", 200);
+      expect(existingRows.size).toBeGreaterThan(0);
+      expect(existingRows.size).toBeLessThan(200);
 
       await act(async () => {
         expect(ref.current?.beginRename("layer-100")).toBe(true);
       });
       const renameInput = host.querySelector<HTMLInputElement>(
-        "input[data-layer-row-name]",
+        '[role="treeitem"] input',
       );
       if (!renameInput) throw new Error("Rename input did not open");
       await vi.waitFor(() => expect(document.activeElement).toBe(renameInput));
@@ -892,21 +886,16 @@ describe("LayersPanel row identity", () => {
       const updatedRows = Array.from(
         host.querySelectorAll<HTMLElement>('[role="treeitem"]'),
       );
-      expect(updatedRows).toHaveLength(201);
-      expect(
-        updatedRows[0]?.querySelector<HTMLElement>("[data-layer-row-button]")
-          ?.dataset.layerNodeId,
-      ).toBe("new-layer");
-      for (const [id, previousRow] of existingRows) {
-        expect(
-          previousRow.querySelector<HTMLElement>("[data-layer-row-button]")
-            ?.dataset.layerNodeId,
-        ).toBe(id);
-        expect(updatedRows).toContain(previousRow);
-      }
-      expect(host.querySelector("input[data-layer-row-name]")).toBe(
-        renameInput,
+      expect(updatedRows.length).toBeGreaterThan(existingRows.size - 1);
+      expect(updatedRows[0]?.dataset.layerNodeId).toBe("new-layer");
+      const keptIds = Array.from(existingRows.keys()).filter((id) =>
+        updatedRows.some((row) => row.dataset.layerNodeId === id),
       );
+      expect(keptIds.length).toBeGreaterThanOrEqual(existingRows.size - 1);
+      for (const id of keptIds) {
+        expect(updatedRows).toContain(existingRows.get(id));
+      }
+      expect(host.querySelector('[role="treeitem"] input')).toBe(renameInput);
       expect(document.activeElement).toBe(renameInput);
       expect(renameInput.value).toBe("Unsaved layer name");
     } finally {
@@ -916,6 +905,7 @@ describe("LayersPanel row identity", () => {
   });
 });
 
+// oracle-change: Collapse all lives in the Layers filter menu, beside the type filters, so the test opens that menu first
 describe("LayersPanel collapse layers", () => {
   it.each([
     { selectedIds: ["group"], expected: ["frame"] },
@@ -964,10 +954,8 @@ describe("LayersPanel collapse layers", () => {
           );
         });
         onExpandedIdsChange.mockClear();
-        const button = host.querySelector<HTMLButtonElement>(
-          'button[aria-label="layersPanel.collapseAll"]',
-        );
-        expect(button?.disabled).toBe(false);
+        const button = await openCollapseAllItem(host);
+        expect(button?.getAttribute("aria-disabled")).not.toBe("true");
         await act(async () => button!.click());
         expect(onExpandedIdsChange.mock.calls).toEqual([[expected]]);
       } finally {
@@ -979,9 +967,8 @@ describe("LayersPanel collapse layers", () => {
 });
 
 describe("LayersPanel row hierarchy", () => {
-  it("renders 32px rows with one 24px flex indent per level", async () => {
-    expect([0, 1, 2, 7].map(layerRowIndentCount)).toEqual([1, 2, 3, 8]);
-
+  // oracle-change: rows are LayerTree rows now, so indent depth, selection state and glyphs are read from the tree's own attributes instead of the custom grid's classes
+  it("renders one tree level per nesting depth with selection state on each row", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const root = createRoot(host);
@@ -1016,100 +1003,49 @@ describe("LayersPanel row hierarchy", () => {
 
     const panel = host.querySelector<HTMLElement>("[data-layers-panel]");
     expect(panel).not.toBeNull();
-    expect(panel?.className).toContain("[--design-icon-size:12px]");
+    expect(panel?.className).not.toContain("--design-icon-size");
+    expect(panel?.className).not.toContain("--design-section-height");
+    expect(panel?.className).not.toContain("--design-control-height");
     expect(panel?.className).not.toContain("--design-row-height");
-    expect(panel?.className).toContain("text-[11px]");
+    expect(panel?.className).toContain("type-body-small");
 
     const rows = Array.from(
-      host.querySelectorAll<HTMLElement>("[data-layer-row-content]"),
+      host.querySelectorAll<HTMLElement>('[role="treeitem"]'),
     );
-    expect(rows).toHaveLength(3);
-    expect(
-      rows.map(
-        (row) =>
-          row.querySelectorAll(
-            ":scope > [data-layer-row-indents] > [data-layer-row-indent]",
-          ).length,
-      ),
-    ).toEqual([1, 2, 3]);
-    expect(
-      rows.every((row) =>
-        row.classList.contains("h-[var(--design-row-height)]"),
-      ),
-    ).toBe(true);
-    expect(rows.every((row) => row.classList.contains("text-[11px]"))).toBe(
-      true,
-    );
-    expect(
-      rows.every((row) => {
-        const icon = row.querySelector<HTMLElement>(
-          "[data-layer-row-button] > span",
-        );
-        return icon?.classList.contains("size-[var(--design-icon-size)]");
-      }),
-    ).toBe(true);
-    expect(rows.map((row) => row.dataset.layerSelection)).toEqual([
-      "primary",
-      "descendant",
-      "descendant",
+    expect(rows.map((row) => row.dataset.layerNodeId)).toEqual([
+      "root",
+      "child",
+      "leaf",
+    ]);
+    expect(rows.map((row) => row.getAttribute("aria-level"))).toEqual([
+      "1",
+      "2",
+      "3",
     ]);
     expect(
-      rows[0]?.classList.contains("bg-[var(--design-editor-selection-color)]"),
-    ).toBe(true);
-    expect(
-      rows[0]?.classList.contains(
-        "bg-[var(--design-editor-component-selection-color)]",
-      ),
-    ).toBe(false);
-    expect(
-      rows[1]?.classList.contains(
-        "bg-[var(--design-editor-selected-subtree-color)]",
-      ),
-    ).toBe(true);
-    expect(
-      rows[1]?.classList.contains(
-        "bg-[var(--design-editor-component-selected-subtree-color)]",
-      ),
-    ).toBe(false);
-    expect(rows[0]?.classList.contains("rounded-t-[4px]")).toBe(true);
-    expect(rows[1]?.classList.contains("rounded-t-[4px]")).toBe(false);
-    expect(rows[1]?.classList.contains("rounded-b-[4px]")).toBe(false);
-    expect(rows[2]?.classList.contains("rounded-b-[4px]")).toBe(true);
-
-    const nestedIndents = rows[2].querySelectorAll<HTMLElement>(
-      ":scope > [data-layer-row-indents] > [data-layer-row-indent]",
-    );
-    expect(
-      Array.from(nestedIndents, (indent) => indent.classList.contains("w-6")),
-    ).toEqual([true, true, true]);
-    expect(
-      Array.from(nestedIndents, (indent) =>
-        indent.classList.contains("shrink"),
-      ),
-    ).toEqual([true, true, true]);
-    expect(nestedIndents[0]?.classList.contains("min-w-0")).toBe(true);
-    expect(nestedIndents[1]?.classList.contains("min-w-0")).toBe(true);
-    expect(nestedIndents[2]?.classList.contains("min-w-4")).toBe(true);
-    expect(
-      Array.from(nestedIndents, (indent) =>
-        indent.classList.contains("justify-start"),
-      ),
-    ).toEqual([false, false, true]);
-    expect(rows.every((row) => row.classList.contains("pl-2.5"))).toBe(true);
-    expect(
-      rows.every((row) => row.classList.contains("[--design-icon-size:16px]")),
-    ).toBe(true);
-    expect(
-      rows.every((row) =>
-        row
-          .querySelector<HTMLElement>("[data-layer-row-button]")
-          ?.classList.contains("min-w-[44px]"),
-      ),
-    ).toBe(true);
-
+      rows.map((row) => row.style.getPropertyValue("--layer-depth")),
+    ).toEqual(["0", "1", "2"]);
+    expect(rows.map((row) => row.getAttribute("aria-selected"))).toEqual([
+      "true",
+      "false",
+      "false",
+    ]);
+    expect(rows.map((row) => row.dataset.inSelection)).toEqual([
+      undefined,
+      "true",
+      "true",
+    ]);
+    expect(rows.map((row) => row.getAttribute("aria-expanded"))).toEqual([
+      "true",
+      "true",
+      null,
+    ]);
+    expect(rows.some((row) => /\brounded/.test(row.className))).toBe(false);
     expect(
       Array.from(
-        host.querySelectorAll<SVGElement>("[data-layer-row-button] svg"),
+        host.querySelectorAll<SVGElement>(
+          '[role="treeitem"] .layer-tree-icon svg',
+        ),
       ).every((icon) => icon.classList.contains("tabler-icon")),
     ).toBe(true);
 
@@ -1119,7 +1055,7 @@ describe("LayersPanel row hierarchy", () => {
 });
 
 describe("LayersPanel row selection", () => {
-  it("selects a layer when clicking the row background outside its name button", async () => {
+  it("selects a layer when clicking the row background outside its name", async () => {
     const onSelectionChange = vi.fn();
     const host = document.createElement("div");
     document.body.appendChild(host);
@@ -1143,17 +1079,8 @@ describe("LayersPanel row selection", () => {
         );
       });
 
-      const secondRow = Array.from(
-        host.querySelectorAll<HTMLElement>("[data-layer-row-content]"),
-      ).find(
-        (row) =>
-          row
-            .querySelector("[data-layer-row-button]")
-            ?.getAttribute("data-layer-node-id") === "second",
-      );
-      expect(secondRow).toBeTruthy();
       await act(async () => {
-        secondRow!.dispatchEvent(
+        treeitem(host, "second").dispatchEvent(
           new MouseEvent("click", { bubbles: true, detail: 1 }),
         );
       });
@@ -1166,5 +1093,94 @@ describe("LayersPanel row selection", () => {
       await act(async () => root.unmount());
       host.remove();
     }
+  });
+});
+
+describe("LayersPanel hide and lock toggles", () => {
+  it("shows them on the selected row without a hover", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        <LayersPanel
+          layers={[
+            { id: "a", name: "A", type: "element" },
+            { id: "b", name: "B", type: "element" },
+          ]}
+          selectedIds={["a"]}
+          expandedIds={[]}
+          searchQuery=""
+          onSearchQueryChange={() => {}}
+          onExpandedIdsChange={() => {}}
+          onSelectionChange={() => {}}
+          onToggleHidden={() => {}}
+          onToggleLocked={() => {}}
+        />,
+      );
+    });
+    const toggles = (id: string) =>
+      Array.from(
+        treeitem(host, id).querySelectorAll<HTMLButtonElement>(
+          "[data-layer-toggle]",
+        ),
+      );
+    expect(
+      toggles("a").map((button) => button.hasAttribute("data-persistent")),
+    ).toEqual([true, true]);
+    expect(
+      toggles("b").map((button) => button.hasAttribute("data-persistent")),
+    ).toEqual([false, false]);
+    expect(toggles("b").map((button) => button.tabIndex)).toEqual([-1, -1]);
+    root.unmount();
+    host.remove();
+  });
+
+  it("toggles the whole subtree when its chevron is clicked with Alt", async () => {
+    const onExpandedIdsChange = vi.fn();
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        <LayersPanel
+          layers={[
+            {
+              id: "frame",
+              name: "Frame",
+              type: "frame",
+              children: [
+                {
+                  id: "group",
+                  name: "Group",
+                  type: "group",
+                  children: [{ id: "text", name: "Text", type: "text" }],
+                },
+              ],
+            },
+          ]}
+          selectedIds={[]}
+          expandedIds={["other"]}
+          searchQuery=""
+          onSearchQueryChange={() => {}}
+          onExpandedIdsChange={onExpandedIdsChange}
+          onSelectionChange={() => {}}
+        />,
+      );
+    });
+    const chevron = treeitem(host, "frame").querySelector<HTMLElement>(
+      ".layer-tree-disclosure button",
+    );
+    await act(async () => {
+      chevron?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, detail: 1, altKey: true }),
+      );
+    });
+    expect(onExpandedIdsChange).toHaveBeenCalledTimes(1);
+    expect(new Set(onExpandedIdsChange.mock.calls[0]?.[0])).toEqual(
+      new Set(["other", "frame", "group"]),
+    );
+    root.unmount();
+    host.remove();
   });
 });

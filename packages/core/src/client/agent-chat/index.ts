@@ -259,6 +259,10 @@ export {
   type UseChatThreadsOptions,
 } from "../use-chat-threads.js";
 export {
+  useChatTitleGenerations,
+  type ChatTitleGenerations,
+} from "../chat-title-generation.js";
+export {
   type AgentCallProgress,
   type ContentPart,
 } from "../sse-event-processor.js";
@@ -335,12 +339,14 @@ export {
   CHAT_FIRST_MODE_STORAGE_KEY,
   CHAT_FIRST_MODE_CHANGED_EVENT,
   CHAT_FIRST_OPEN_APP_EVENT,
+  CHAT_FIRST_OPEN_APP_START_EVENT,
   CHAT_FIRST_OPEN_BROWSER_EVENT,
   CHAT_FIRST_WATCH_SESSION_EVENT,
   CHAT_FIRST_SURFACE_CATALOG,
   chatFirstSurfaceTabId,
   closeChatFirstSessionWatch,
   emitChatFirstOpenApp,
+  emitChatFirstOpenAppStart,
   emitChatFirstOpenBrowser,
   emitChatFirstSessionWatch,
   getChatFirstSessionWatchStore,
@@ -356,6 +362,7 @@ export {
   readChatFirstModeState,
   readChatFirstSurfaceWidth,
   subscribeChatFirstOpenApp,
+  subscribeChatFirstOpenAppStart,
   subscribeChatFirstOpenBrowser,
   subscribeChatFirstSessionWatch,
   useChatFirstSessionWatch,

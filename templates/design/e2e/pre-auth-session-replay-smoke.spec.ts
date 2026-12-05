@@ -188,12 +188,14 @@ test("pre-auth recording stays anonymous through signup and masks abandonment", 
 
     const signupPayloadCount = payloads.length;
     await page.locator("#signup-form button[type='submit']").click();
-    // Design's development config disables first-run onboarding; this smoke
-    // proves the authenticated session starts separately, not the production setup UI.
-    const signedInUserButton = page
-      .getByRole("button")
-      .filter({ hasText: email });
-    await expect(signedInUserButton).toBeVisible({ timeout: 60_000 });
+    await expect(page).toHaveURL(new URL("/home", baseURL).href, {
+      timeout: 60_000,
+    });
+    const sessionResponse = await context.request.get(
+      new URL("/_agent-native/auth/session", baseURL).href,
+    );
+    await expect(sessionResponse).toBeOK();
+    expect(await sessionResponse.json()).toMatchObject({ email });
     const screenshotPath = path.resolve(
       import.meta.dirname,
       "../../../.tmp/pre-auth-session-replay/design-signed-in-after-signup.png",
@@ -202,9 +204,10 @@ test("pre-auth recording stays anonymous through signup and masks abandonment", 
     await page.screenshot({
       path: screenshotPath,
       fullPage: true,
+      caret: "initial",
     });
 
-    await signedInUserButton.click();
+    await page.keyboard.press("Tab");
     await expect
       .poll(() =>
         payloads
@@ -260,7 +263,9 @@ test("pre-auth recording stays anonymous through signup and masks abandonment", 
     ).not.toContain(password);
     expect(browserDiagnostics.consoleErrors).toEqual([]);
     expect(browserDiagnostics.failedResponses).toEqual([]);
-    expect(browserDiagnostics.requestFailures).toEqual([]);
+    await expect
+      .poll(() => browserDiagnostics.requestFailures, { timeout: 15_000 })
+      .toEqual([]);
   } finally {
     await context.close();
   }

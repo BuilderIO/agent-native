@@ -1,8 +1,13 @@
 import { normalizeCanvasHotkeyKey } from "@agent-native/toolkit/canvas-interactions";
-import { cancelActiveScrubInputs } from "@agent-native/toolkit/design-tweaks";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { createDesignCanvasInteractionAdapter } from "@/components/design/canvas-interactions/design-canvas-interactions";
+import { cancelActiveScrubInputs } from "@/components/design/inspector/ScrubInput";
+import {
+  hasOpenOverlay,
+  isOverlayPopupOpen,
+  OVERLAY_POPUP_SELECTOR,
+} from "@/pages/design-editor/dom-guards";
 
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -71,7 +76,9 @@ export type DesignHotkeyToolHandler = (
 export type DesignHotkeyNudgeHandler = (
   details: DesignHotkeyNudgeDetails,
 ) => void;
-export type DesignHotkeyTabHandler = (details: DesignHotkeyTabDetails) => void;
+export type DesignHotkeyTabHandler = (
+  details: DesignHotkeyTabDetails,
+) => boolean | void;
 export type DesignHotkeyOpacityHandler = (
   details: DesignHotkeyOpacityDetails,
 ) => void;
@@ -106,7 +113,6 @@ export interface UseDesignHotkeysProps {
   onCut?: DesignHotkeyHandler;
   onPaste?: DesignHotkeyHandler;
   onPasteOver?: DesignHotkeyHandler;
-  onPlaceImage?: DesignHotkeyHandler;
   onCopyProps?: DesignHotkeyHandler;
   onPasteProps?: DesignHotkeyHandler;
   onDuplicate?: DesignHotkeyHandler;
@@ -233,27 +239,9 @@ export function isDesignHotkeyBlockedByOpenLayer(target: EventTarget | null) {
     return false;
   }
   const targetElement = target instanceof Element ? target : null;
-  const layer = targetElement?.closest(
-    '[role="menu"], [role="listbox"], [role="dialog"], [data-radix-popper-content-wrapper]',
-  );
-  if (
-    layer &&
-    layer.getAttribute("aria-hidden") !== "true" &&
-    !layer.hasAttribute("hidden") &&
-    layer.getAttribute("data-state") !== "closed"
-  ) {
-    return true;
-  }
-  return Boolean(
-    document.querySelector(
-      [
-        '[role="menu"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
-        '[role="listbox"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
-        '[role="dialog"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
-        '[data-radix-popper-content-wrapper] [data-state="open"]',
-      ].join(","),
-    ),
-  );
+  const layer = targetElement?.closest(OVERLAY_POPUP_SELECTOR);
+  if (layer && isOverlayPopupOpen(layer)) return true;
+  return hasOpenOverlay();
 }
 
 export function isDesignHistoryHotkeyTarget(target: EventTarget | null) {
@@ -317,6 +305,7 @@ function isFocusableChromeTarget(target: EventTarget | null) {
   if (target === document.body || target === document.documentElement) {
     return false;
   }
+  if (target.matches('[data-hotkeys-scope="canvas"]')) return false;
   if (target.closest("[data-layer-row-button]")) return false;
   return Boolean(
     target.closest(
@@ -625,7 +614,13 @@ export function handleDesignHotkey(
     return runSharedCanvasCommand();
   }
 
-  if (event.key === "Escape") return run(props.onEscape);
+  if (event.key === "Escape") {
+    if (cancelActiveScrubInputs()) {
+      prevent();
+      return true;
+    }
+    return run(props.onEscape);
+  }
   if (event.key === "Enter") {
     if (
       isNativeKeyboardActivationTarget(event.target) &&
@@ -653,8 +648,9 @@ export function handleDesignHotkey(
     !isFocusableChromeTarget(event.target) &&
     !isDesignHotkeyEditableTarget(document.activeElement)
   ) {
+    if (props.onTab({ ...details, backwards: event.shiftKey }) === false)
+      return false;
     prevent();
-    props.onTab({ ...details, backwards: event.shiftKey });
     return true;
   }
   if ((event.key === "Delete" || event.key === "Backspace") && !primary) {
@@ -739,9 +735,6 @@ export function handleDesignHotkey(
   }
   if (primary && event.shiftKey && key === "r") {
     return run(props.onPasteToReplace);
-  }
-  if (primary && event.shiftKey && !event.altKey && key === "k") {
-    return claim(props.onPlaceImage);
   }
   if (primary && event.shiftKey && key === "h") {
     return claim(props.onToggleHidden);

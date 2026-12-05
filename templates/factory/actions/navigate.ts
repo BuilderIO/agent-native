@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import {
   navigationIntentSchema,
   writeAppStateForCurrentTab,
@@ -22,9 +22,12 @@ export default defineAction({
   http: false,
   // Setting the current view twice is the same view.
   retrySafe: true,
+  mcpTool: "search",
   run: async (args) => {
     if (!args.view && !args.path) {
-      throw new Error("At least --view or --path is required.");
+      fail("At least --view or --path is required.", {
+        errorCode: "action_invalid_parameters",
+      });
     }
     const nav: Record<string, string> = {};
     if (args.view) nav.view = args.view;

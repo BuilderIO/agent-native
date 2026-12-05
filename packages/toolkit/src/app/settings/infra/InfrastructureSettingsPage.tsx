@@ -43,8 +43,8 @@ import {
 } from "@tabler/icons-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../../shared/toast.js";
 import { ServiceKeyDialog } from "../api-keys/ApiKeyDialogs.js";
 import { DeferredBuilderConnectPopover } from "../deferred-builder-connect-popover.js";
 import type { ModelProvidersListing } from "../model/model-page-state.js";

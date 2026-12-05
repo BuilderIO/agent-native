@@ -9,6 +9,7 @@ import { clearEmbedAuthToken } from "@agent-native/core/client/host";
 import { withShareLinkAttribution } from "@agent-native/core/client/sharing";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { normalizeDocumentTitle } from "@agent-native/core/shared";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CodeLayerSource } from "@shared/code-layer";
 import { assertDesignHtmlEditIntegrity } from "@shared/html-integrity";
 import type { LayoutGrid } from "@shared/layout-grid";
@@ -24,7 +25,6 @@ import { sourceContentHash } from "@shared/source-workspace";
 import type { VisualEditHandoffRecord } from "@shared/visual-edit-handoff";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useNavigate } from "react-router";
-import { toast } from "sonner";
 
 import { type DocumentColorSourceFile } from "@/components/design/EditPanel";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
@@ -215,7 +215,7 @@ export function useEditorFilesAndSaving({
     markPendingLocalFileContent,
     clearPendingLocalFileContent,
     rollbackPendingLocalFileContent,
-    updateFileMutation,
+    updateFileMutation: { mutateAsync: updateFile },
     updateDesignMutation,
     applyTweaksAsync,
     duplicateDesignMutation,
@@ -225,6 +225,7 @@ export function useEditorFilesAndSaving({
   } = editorGenerationAndAccess;
 
   const designSaveActorScope = session?.userId ?? "anonymous";
+  const expectedActorEmail = session?.email ?? null;
   const navigate = useNavigate();
   const postAuthIntent = useMemo<PostAuthDesignIntent | null>(() => {
     const value = searchParams.get("intent");
@@ -269,14 +270,18 @@ export function useEditorFilesAndSaving({
   // there and not a lost connection or a lost edit to warn about.
   const warnChangesWillRetry = useCallback(() => {
     if (readOnlyWidget) return;
-    toast.warning(t("visualEditor.changesSaveWhenReconnected"), {
+    toast.add({
+      color: "warning",
+      title: t("visualEditor.changesSaveWhenReconnected"),
       id: "design-save-outbox-warning",
     });
   }, [readOnlyWidget, t]);
 
   const warnChangesDiscarded = useCallback(() => {
     if (readOnlyWidget) return;
-    toast.error(t("visualEditor.changesDiscarded"), {
+    toast.add({
+      type: "error",
+      title: t("visualEditor.changesDiscarded"),
       id: "design-save-outbox-discarded",
     });
   }, [readOnlyWidget, t]);
@@ -287,13 +292,17 @@ export function useEditorFilesAndSaving({
         warnChangesWillRetry,
         showConflict: () => {
           if (readOnlyWidget) return;
-          toast.error(t("designEditor.toasts.saveConflict"), {
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.saveConflict"),
             id: "design-save-error",
           });
         },
         showError: (message) => {
           if (readOnlyWidget) return;
-          toast.error(message ?? t("common.genericError"), {
+          toast.add({
+            type: "error",
+            title: message ?? t("common.genericError"),
             id: "design-save-error",
           });
         },
@@ -448,6 +457,7 @@ export function useEditorFilesAndSaving({
       const result = await drainDesignSaveOutbox({
         designId: id,
         actorScope: designSaveActorScope,
+        expectedActorEmail,
         merge: { readLiveFileContent, mergeContent: mergeReplayedEdit },
         ownOperationSource: designSaveOperationSourceRef.current,
       });
@@ -455,14 +465,18 @@ export function useEditorFilesAndSaving({
       if (
         result.rebased.some(({ entry }) => entry.actionName !== "apply-tweaks")
       ) {
-        toast.error(t("designEditor.toasts.saveConflict"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.saveConflict"),
           id: "design-save-conflict:outbox",
         });
       }
       if (
         result.rebased.some(({ entry }) => entry.actionName === "apply-tweaks")
       ) {
-        toast.error(t("designEditor.toasts.tweakConflict"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.tweakConflict"),
           id: "design-tweak-conflict:outbox",
         });
       }
@@ -558,6 +572,7 @@ export function useEditorFilesAndSaving({
     refreshUnsavedChangeCount,
     resumeWhenWriterCloses,
     readLiveFileContent,
+    expectedActorEmail,
     rollbackPendingLocalFileContent,
     queryClient,
     scheduleOutboxRetry,
@@ -610,10 +625,11 @@ export function useEditorFilesAndSaving({
 
   const createFileSaveOutboxEntry = useCallback(
     (pending: FileContentSaveRequest) => {
-      if (!id || shellMode) return null;
+      const designId = pending.saveScope?.designId ?? id;
+      if (!designId || shellMode) return null;
       const entry = createDesignSaveOutboxEntry({
-        designId: id ?? "",
-        actorScope: designSaveActorScope,
+        designId,
+        actorScope: pending.saveScope?.actorScope ?? designSaveActorScope,
         actionName: "update-file",
         resourceId: pending.id,
         operationSource: pending.operationSource,
@@ -621,6 +637,7 @@ export function useEditorFilesAndSaving({
         payload: {
           id: pending.id,
           content: pending.content,
+          expectedActorEmail: pending.saveScope?.actorEmail,
           syncCollab: pending.syncCollab,
           operationSource: pending.operationSource,
           operationRevision: pending.operationRevision,
@@ -684,10 +701,13 @@ export function useEditorFilesAndSaving({
           getPendingBaseContent: (fileId) =>
             pendingLocalFileContentsRef.current.get(fileId)?.baseContent,
           readLiveFileContent: id ? readLiveFileContent : undefined,
+          onPersistedFileVersion: (fileId, file) => {
+            sourceLoader?.prime(fileId, file);
+          },
           queryClient,
           setPatchProof,
           t,
-          updateFileMutation,
+          updateFileMutation: { mutateAsync: updateFile },
           warnChangesWillRetry,
         },
         pending,
@@ -709,8 +729,9 @@ export function useEditorFilesAndSaving({
       rollbackPendingLocalFileContent,
       markPendingLocalFileContent,
       queryClient,
+      sourceLoader,
       t,
-      updateFileMutation,
+      updateFile,
       warnChangesWillRetry,
     ],
   );
@@ -739,6 +760,13 @@ export function useEditorFilesAndSaving({
           latestFileSaveForUnloadRef,
           markPendingLocalFileContent,
           operationSource: designSaveOperationSourceRef.current,
+          saveScope: id
+            ? {
+                designId: id,
+                actorScope: designSaveActorScope,
+                actorEmail: expectedActorEmail,
+              }
+            : undefined,
           pendingFileSavesRef,
           saveFileContent,
           setTimer: (callback, delayMs) => window.setTimeout(callback, delayMs),
@@ -751,6 +779,9 @@ export function useEditorFilesAndSaving({
     },
     [
       createFileSaveOutboxEntry,
+      id,
+      designSaveActorScope,
+      expectedActorEmail,
       journalOutboxEntry,
       markPendingLocalFileContent,
       saveFileContent,
@@ -1683,7 +1714,12 @@ export function useEditorFilesAndSaving({
     {
       enabled: canEditDesign && Boolean(id) && !shellMode,
       refetchInterval:
-        canEditDesign && Boolean(id) && !shellMode ? 2_000 : false,
+        canEditDesign &&
+        Boolean(id) &&
+        !shellMode &&
+        (isVisualEditSurface || hasLocalhostScreens)
+          ? 2_000
+          : false,
       notifyOnChangeProps: ["data", "error", "status"],
     },
   );
@@ -1742,11 +1778,33 @@ export function useEditorFilesAndSaving({
           existing?.url === snapshot.url &&
           existing.html === snapshot.html &&
           existing.status === snapshot.status &&
-          existing.contentType === snapshot.contentType
+          existing.contentType === snapshot.contentType &&
+          existing.sourceRevision === snapshot.sourceRevision &&
+          existing.sourceReadError === snapshot.sourceReadError
         ) {
           return current;
         }
         return { ...current, [screenId]: snapshot };
+      });
+    },
+    [],
+  );
+  const advanceLocalhostSourceRevision = useCallback(
+    (
+      screenId: string,
+      previous: NonNullable<LiveScreenSnapshot["sourceRevision"]>,
+      versionHash: string,
+    ) => {
+      setLiveScreenSnapshotsById((current) => {
+        const snapshot = screenId in current ? current[screenId] : undefined;
+        if (snapshot?.sourceRevision !== previous) return current;
+        return {
+          ...current,
+          [screenId]: {
+            ...snapshot,
+            sourceRevision: { ...previous, versionHash },
+          },
+        };
       });
     },
     [],
@@ -1825,7 +1883,9 @@ export function useEditorFilesAndSaving({
           fileType: "html",
         });
       } catch (error) {
-        toast.error(designSaveErrorMessage(error) ?? t("common.genericError"), {
+        toast.add({
+          type: "error",
+          title: designSaveErrorMessage(error) ?? t("common.genericError"),
           id: `design-source-integrity:${screenId}`,
         });
         return false;
@@ -2001,6 +2061,7 @@ export function useEditorFilesAndSaving({
     remoteVisualEditPending,
     remoteVisualEditSuggestion,
     handleScreenExternalContentSnapshot,
+    advanceLocalhostSourceRevision,
     handleScreenRuntimeLayerSnapshot,
     getScreenRootComputedStylesCallback,
     updateLiveScreenSnapshotContent,

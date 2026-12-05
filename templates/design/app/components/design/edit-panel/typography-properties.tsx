@@ -1,10 +1,35 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
+import { FONT_SIZE_SCALE } from "@agent-native/toolkit/design-tweaks";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
+import { FontPicker } from "@agent-native/toolkit/ui/base-ui/font-picker";
+import { InspectorGrid } from "@agent-native/toolkit/ui/base-ui/inspector";
+import { InspectorSelectPopup } from "@agent-native/toolkit/ui/base-ui/inspector";
 import {
-  FontSizeField,
-  VisualFontFamilyPicker,
-} from "@agent-native/toolkit/design-tweaks";
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
+import {
+  Select,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@agent-native/toolkit/ui/base-ui/select";
+import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
   IconAlignCenter,
   IconAlignLeft,
@@ -23,48 +48,20 @@ import {
   IconSquare,
   IconStrikethrough,
   IconTextSize,
-  IconUpload,
   IconUnderline,
 } from "@tabler/icons-react";
-import { useEffect, useId, useRef, useState } from "react";
-import { toast } from "sonner";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { formatShortcutLabel } from "@/components/design/keyboard-shortcuts";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { useApplePlatform } from "@/hooks/use-shortcut-label";
 import { uploadFont, type UploadedFont } from "@/lib/font-upload";
-import { cn } from "@/lib/utils";
 
 import { ScrubInput } from "../inspector";
 import { IconLayoutSettings } from "../inspector/design-icons";
+import { TokenScrubInput } from "../inspector/TokenScrubInput";
 import type { ElementInfo } from "../types";
+import { commitStylePatch } from "./field-primitives";
 import { DESIGN_FONT_SIZE_MIN } from "./font-size-scale";
-import { InspectorIconButton, InspectorSegment } from "./inspector-controls";
-import {
-  INSPECTOR_GRID_PAIR_GUTTER_SPAN,
-  INSPECTOR_GRID_PAIR_SPAN,
-  InspectorGrid,
-  InspectorGridCell,
-} from "./inspector-grid";
 import { authoredStyleValue } from "./interaction-state-helpers";
 import { PanelSection } from "./panel-primitives";
 import { isMixedValue, MIXED_VALUE } from "./selection-helpers";
@@ -96,6 +93,82 @@ import {
   type TextResizeMode,
 } from "./typography-helpers";
 
+interface ChoiceItem<Value extends string> {
+  value: Value;
+  label: string;
+  icon: ReactNode;
+  shortcut?: string;
+}
+
+function ChoiceSegmentedControl<Value extends string>({
+  items,
+  value,
+  onValueChange,
+  className,
+}: {
+  items: ChoiceItem<Value>[];
+  value: Value | "";
+  onValueChange: (value: Value) => void;
+  className?: string;
+}) {
+  return (
+    <SegmentedControl
+      value={value}
+      className={className}
+      onValueChange={(next) => onValueChange(next as Value)}
+    >
+      {items.map((item) => (
+        <Tooltip key={item.value}>
+          <TooltipTrigger
+            render={
+              <SegmentedControlItem
+                value={item.value}
+                aria-label={item.label}
+              />
+            }
+          >
+            {item.icon}
+          </TooltipTrigger>
+          <TooltipPopup>
+            {item.shortcut ? `${item.label}  ${item.shortcut}` : item.label}
+          </TooltipPopup>
+        </Tooltip>
+      ))}
+    </SegmentedControl>
+  );
+}
+
+function DecorationToggle({
+  label,
+  shortcut,
+  pressed,
+  onPressedChange,
+  children,
+}: {
+  label: string;
+  shortcut: string;
+  pressed: boolean;
+  onPressedChange: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Toggle
+            aria-label={label}
+            pressed={pressed}
+            onPressedChange={onPressedChange}
+          />
+        }
+      >
+        {children}
+      </TooltipTrigger>
+      <TooltipPopup>{`${label}  ${shortcut}`}</TooltipPopup>
+    </Tooltip>
+  );
+}
+
 function TextResizeControls({
   resizeMode,
   onResizeModeChange,
@@ -106,59 +179,31 @@ function TextResizeControls({
   const t = useT();
 
   return (
-    <InspectorSegment>
-      <InspectorIconButton
-        label={t("editPanel.textResize.autoWidth")}
-        active={resizeMode === "auto-width"}
-        onClick={() => onResizeModeChange("auto-width")}
-      >
-        <IconArrowAutofitWidth className="size-3.5" />
-      </InspectorIconButton>
-      <InspectorIconButton
-        label={t("editPanel.textResize.autoHeight")}
-        active={resizeMode === "auto-height"}
-        onClick={() => onResizeModeChange("auto-height")}
-      >
-        <IconArrowAutofitHeight className="size-3.5" />
-      </InspectorIconButton>
-      <InspectorIconButton
-        label={t("editPanel.textResize.fixed")}
-        active={resizeMode === "fixed"}
-        onClick={() => onResizeModeChange("fixed")}
-      >
-        <IconSquare className="size-3.5" />
-      </InspectorIconButton>
-    </InspectorSegment>
+    <ChoiceSegmentedControl
+      value={resizeMode}
+      onValueChange={onResizeModeChange}
+      items={[
+        {
+          value: "auto-width",
+          label: t("editPanel.textResize.autoWidth"),
+          icon: <IconArrowAutofitWidth />,
+        },
+        {
+          value: "auto-height",
+          label: t("editPanel.textResize.autoHeight"),
+          icon: <IconArrowAutofitHeight />,
+        },
+        {
+          value: "fixed",
+          label: t("editPanel.textResize.fixed"),
+          icon: <IconSquare />,
+        },
+      ]}
+    />
   );
 }
 
 type TypographyDetailsTab = "basics" | "details";
-
-function TypographyDetailsTabButton({
-  label,
-  active,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={active}
-      onClick={onClick}
-      className={cn(
-        "design-sidebar-control-text cursor-pointer rounded px-2.5 py-1 font-medium text-muted-foreground",
-        active &&
-          "bg-[var(--design-editor-panel-raised-bg)] font-semibold text-foreground",
-      )}
-    >
-      {label}
-    </button>
-  );
-}
 
 function TypographyDetailsPopover({
   resizeMode,
@@ -206,161 +251,151 @@ function TypographyDetailsPopover({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <PopoverTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label={"Typography details" /* i18n-ignore design action */}
-              aria-pressed={open}
-              className={cn(
-                "h-6 min-w-6 cursor-pointer rounded-md text-muted-foreground hover:bg-[var(--design-editor-panel-raised-bg)] hover:text-foreground",
-                open &&
-                  "bg-[var(--design-editor-accent-color)]/20 text-[var(--design-editor-accent-color)] hover:text-[var(--design-editor-accent-color)]",
-              )}
-            >
-              <IconLayoutSettings className="size-3.5" />
-            </Button>
-          </PopoverTrigger>
+        <TooltipTrigger
+          render={
+            <PopoverTrigger
+              render={
+                <IconButton
+                  type="button"
+                  variant={open ? "soft" : "ghost"}
+                  size="sm"
+                  aria-label={t("editPanel.typographyDetails.label")}
+                  aria-pressed={open}
+                />
+              }
+            />
+          }
+        >
+          <IconLayoutSettings aria-hidden />
         </TooltipTrigger>
-        <TooltipContent>
-          {"Typography details" /* i18n-ignore design action */}
-        </TooltipContent>
+        <TooltipPopup>{t("editPanel.typographyDetails.label")}</TooltipPopup>
       </Tooltip>
-      <PopoverContent
+      <PopoverPopup
         side="left"
         align="end"
         sideOffset={8}
         data-design-chrome-region="right-panel"
-        className="z-[100010] w-[360px] rounded-xl border-[var(--design-editor-control-border)] bg-[var(--design-editor-panel-bg)] p-0 text-foreground shadow-2xl"
       >
-        <div className="flex items-center gap-1 border-b border-[var(--design-editor-control-border)] p-2.5">
-          <div
-            role="tablist"
-            className="flex rounded-md bg-[var(--design-editor-control-bg)] p-0.5"
-          >
-            <TypographyDetailsTabButton
-              label={t("editPanel.typographyDetails.basicsTab")}
-              active={activeTab === "basics"}
-              onClick={() => setActiveTab("basics")}
-            />
-            <TypographyDetailsTabButton
-              label={t("editPanel.typographyDetails.detailsTab")}
-              active={activeTab === "details"}
-              onClick={() => setActiveTab("details")}
-            />
+        <div className="w-90">
+          <div className="p-2.5">
+            <SegmentedControl
+              value={activeTab}
+              onValueChange={(next) =>
+                setActiveTab(next as TypographyDetailsTab)
+              }
+            >
+              <SegmentedControlItem value="basics">
+                {t("editPanel.typographyDetails.basicsTab")}
+              </SegmentedControlItem>
+              <SegmentedControlItem value="details">
+                {t("editPanel.typographyDetails.detailsTab")}
+              </SegmentedControlItem>
+            </SegmentedControl>
           </div>
+          {activeTab === "basics" ? (
+            <div className="space-y-3 p-4">
+              <div className="flex h-20 items-center justify-center rounded-control border border-line-subtle text-fg-muted">
+                {t("editPanel.typographyDetails.preview")}
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="type-body-small text-fg-muted">
+                  {t("editPanel.typographyDetails.textBox")}
+                </span>
+                <TextResizeControls
+                  resizeMode={resizeMode}
+                  onResizeModeChange={onResizeModeChange}
+                />
+              </div>
+              <Field className="flex items-center justify-between gap-3">
+                <FieldLabel
+                  htmlFor={truncationSwitchId}
+                  className="type-body-small text-fg-muted"
+                >
+                  {t("editPanel.typographyDetails.truncateText")}
+                </FieldLabel>
+                <Switch
+                  id={truncationSwitchId}
+                  aria-label={t("editPanel.typographyDetails.truncateText")}
+                  checked={truncationEnabled && !truncationMixed}
+                  disabled={truncationToggleDisabled}
+                  onCheckedChange={onTruncationEnabledChange}
+                />
+              </Field>
+              {truncationEnabled && !truncationMixed ? (
+                <ScrubInput
+                  label={t("editPanel.typographyDetails.maxLines")}
+                  ariaLabel={t("editPanel.typographyDetails.maxLines")}
+                  value={truncationLineCount}
+                  onChange={onTruncationLineCountChange}
+                  min={1}
+                  max={100}
+                  step={1}
+                  precision={0}
+                  disabled={truncationLineCountDisabled}
+                  className="w-full"
+                />
+              ) : null}
+            </div>
+          ) : (
+            <div className="space-y-3 p-4">
+              <div className="flex items-center justify-between gap-3">
+                <span className="type-body-small text-fg-muted">
+                  {t("editPanel.typographyDetails.decorationLabel")}
+                </span>
+                <div className="flex items-center gap-1">
+                  <DecorationToggle
+                    label={t("editPanel.textDecorations.underline")}
+                    shortcut={shortcut("$mod+u")}
+                    pressed={underlineActive}
+                    onPressedChange={onToggleUnderline}
+                  >
+                    <IconUnderline />
+                  </DecorationToggle>
+                  <DecorationToggle
+                    label={t("editPanel.textDecorations.strikethrough")}
+                    shortcut={shortcut("$mod+shift+x")}
+                    pressed={strikethroughActive}
+                    onPressedChange={onToggleStrikethrough}
+                  >
+                    <IconStrikethrough />
+                  </DecorationToggle>
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="type-body-small text-fg-muted">
+                  {t("editPanel.typographyDetails.caseLabel")}
+                </span>
+                <ChoiceSegmentedControl
+                  value={textCaseIsMixed ? "" : textCase}
+                  onValueChange={onTextCaseChange}
+                  items={[
+                    {
+                      value: "none",
+                      label: t("editPanel.textCases.none"),
+                      icon: <IconLetterCase />,
+                    },
+                    {
+                      value: "uppercase",
+                      label: t("editPanel.textCases.uppercase"),
+                      icon: <IconLetterCaseUpper />,
+                    },
+                    {
+                      value: "lowercase",
+                      label: t("editPanel.textCases.lowercase"),
+                      icon: <IconLetterCaseLower />,
+                    },
+                    {
+                      value: "capitalize",
+                      label: t("editPanel.textCases.capitalize"),
+                      icon: <IconLetterCaseToggle />,
+                    },
+                  ]}
+                />
+              </div>
+            </div>
+          )}
         </div>
-        {activeTab === "basics" ? (
-          <div className="space-y-3 p-4 !text-[11px]">
-            <div className="flex h-20 items-center justify-center rounded-md bg-[var(--design-editor-control-bg)] text-[18px] text-muted-foreground/80">
-              {"Preview" /* i18n-ignore design typography details preview */}
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <span className="design-sidebar-field-label text-muted-foreground">
-                {"Text box" /* i18n-ignore design typography details label */}
-              </span>
-              <TextResizeControls
-                resizeMode={resizeMode}
-                onResizeModeChange={onResizeModeChange}
-              />
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <Label
-                htmlFor={truncationSwitchId}
-                className="design-sidebar-field-label text-muted-foreground"
-              >
-                {t("editPanel.typographyDetails.truncateText")}
-              </Label>
-              <Switch
-                id={truncationSwitchId}
-                aria-label={t("editPanel.typographyDetails.truncateText")}
-                checked={truncationEnabled && !truncationMixed}
-                disabled={truncationToggleDisabled}
-                onCheckedChange={onTruncationEnabledChange}
-              />
-            </div>
-            {truncationEnabled && !truncationMixed ? (
-              <ScrubInput
-                label={t("editPanel.typographyDetails.maxLines")}
-                ariaLabel={t("editPanel.typographyDetails.maxLines")}
-                value={truncationLineCount}
-                onChange={onTruncationLineCountChange}
-                min={1}
-                max={100}
-                step={1}
-                precision={0}
-                disabled={truncationLineCountDisabled}
-                className="w-full gap-0"
-                labelClassName="h-6 min-w-6 justify-center rounded-l-md rounded-r-none border border-r-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] !text-[11px]"
-                inputClassName="h-6 rounded-l-none rounded-r-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
-              />
-            ) : null}
-          </div>
-        ) : (
-          <div className="space-y-3 p-4 !text-[11px]">
-            <div className="flex items-center justify-between gap-3">
-              <span className="design-sidebar-field-label text-muted-foreground">
-                {t("editPanel.typographyDetails.decorationLabel")}
-              </span>
-              <InspectorSegment>
-                <InspectorIconButton
-                  label={t("editPanel.textDecorations.underline")}
-                  shortcut={shortcut("$mod+u")}
-                  active={underlineActive}
-                  onClick={onToggleUnderline}
-                >
-                  <IconUnderline className="size-3.5" />
-                </InspectorIconButton>
-                <InspectorIconButton
-                  label={t("editPanel.textDecorations.strikethrough")}
-                  shortcut={shortcut("$mod+shift+x")}
-                  active={strikethroughActive}
-                  onClick={onToggleStrikethrough}
-                >
-                  <IconStrikethrough className="size-3.5" />
-                </InspectorIconButton>
-              </InspectorSegment>
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <span className="design-sidebar-field-label text-muted-foreground">
-                {t("editPanel.typographyDetails.caseLabel")}
-              </span>
-              <InspectorSegment>
-                <InspectorIconButton
-                  label={t("editPanel.textCases.none")}
-                  active={!textCaseIsMixed && textCase === "none"}
-                  onClick={() => onTextCaseChange("none")}
-                >
-                  <IconLetterCase className="size-3.5" />
-                </InspectorIconButton>
-                <InspectorIconButton
-                  label={t("editPanel.textCases.uppercase")}
-                  active={!textCaseIsMixed && textCase === "uppercase"}
-                  onClick={() => onTextCaseChange("uppercase")}
-                >
-                  <IconLetterCaseUpper className="size-3.5" />
-                </InspectorIconButton>
-                <InspectorIconButton
-                  label={t("editPanel.textCases.lowercase")}
-                  active={!textCaseIsMixed && textCase === "lowercase"}
-                  onClick={() => onTextCaseChange("lowercase")}
-                >
-                  <IconLetterCaseLower className="size-3.5" />
-                </InspectorIconButton>
-                <InspectorIconButton
-                  label={t("editPanel.textCases.capitalize")}
-                  active={!textCaseIsMixed && textCase === "capitalize"}
-                  onClick={() => onTextCaseChange("capitalize")}
-                >
-                  <IconLetterCaseToggle className="size-3.5" />
-                </InspectorIconButton>
-              </InspectorSegment>
-            </div>
-          </div>
-        )}
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }
@@ -371,10 +406,12 @@ export function TypographyProperties({
   onStylesChange,
   designId,
   onFontUploaded,
+  isMultiSelection = false,
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
+  isMultiSelection?: boolean;
   designId?: string;
   onFontUploaded?: (font: UploadedFont) => void | Promise<void>;
 }) {
@@ -383,6 +420,8 @@ export function TypographyProperties({
   const canUploadFonts =
     fileUploadStatus.isSuccess && fileUploadStatus.data.configured === true;
   const fontUploadInputRef = useRef<HTMLInputElement>(null);
+  const fontPickerRef = useRef<HTMLButtonElement>(null);
+  const showFontUpload = Boolean(designId && onFontUploaded);
   const [fontUploading, setFontUploading] = useState(false);
   const [storageSetupOpen, setStorageSetupOpen] = useState(false);
   const fileStorageMissing =
@@ -434,7 +473,10 @@ export function TypographyProperties({
       element.inlineStyles,
     );
     if (!changes) {
-      toast.error(t("editPanel.typographyDetails.restoreError"));
+      toast.add({
+        type: "error",
+        title: t("editPanel.typographyDetails.restoreError"),
+      });
       return;
     }
     onStylesChange?.(changes, meta);
@@ -481,11 +523,13 @@ export function TypographyProperties({
       const uploaded = await uploadFont(file, designId);
       await onFontUploaded(uploaded);
     } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : t("promptDialog.failedToUploadFile"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error
+            ? error.message
+            : t("promptDialog.failedToUploadFile"),
+      });
     } finally {
       setFontUploading(false);
     }
@@ -530,30 +574,33 @@ export function TypographyProperties({
       : !heightIsAuto && !widthIsAuto
         ? "fixed"
         : "auto-height";
-  const currentWidth = resolveFixedResizeDimension(
-    styles.width,
-    widthIsAuto,
-    element.boundingRect.width,
-  );
-  const currentHeight = resolveFixedResizeDimension(
-    styles.height,
-    heightIsAuto,
-    element.boundingRect.height,
-  );
+  const keptSize = (
+    property: "width" | "height",
+    isAuto: boolean,
+  ): Record<string, string> =>
+    isMultiSelection && (isAuto || isMixedValue(styles[property]))
+      ? {}
+      : {
+          [property]: resolveFixedResizeDimension(
+            styles[property],
+            isAuto,
+            element.boundingRect[property],
+          ),
+        };
   const setResizeMode = (mode: TextResizeMode) => {
-    if (mode === "auto-width") {
-      onStyleChange("width", "max-content");
-      onStyleChange("height", "auto");
-      onStyleChange("whiteSpace", "pre-wrap");
-    } else if (mode === "auto-height") {
-      onStyleChange("width", currentWidth);
-      onStyleChange("height", "auto");
-      onStyleChange("whiteSpace", "normal");
-    } else {
-      onStyleChange("width", currentWidth);
-      onStyleChange("height", currentHeight);
-      onStyleChange("whiteSpace", "normal");
-    }
+    commitStylePatch(
+      {
+        ...(mode === "auto-width"
+          ? { width: "max-content" }
+          : keptSize("width", widthIsAuto)),
+        ...(mode === "fixed"
+          ? keptSize("height", heightIsAuto)
+          : { height: "auto" }),
+        whiteSpace: mode === "auto-width" ? "pre-wrap" : "normal",
+      },
+      onStyleChange,
+      onStylesChange,
+    );
   };
 
   const display = (styles.display || "").toLowerCase();
@@ -582,76 +629,80 @@ export function TypographyProperties({
   };
 
   return (
-    <PanelSection title={t("editPanel.sections.typography")}>
-      {/* Row 1: font family full-width.
-          Wrapped in a height-constrained div so the SelectTrigger button's
-          hit-target is exactly h-6 (24 px) and cannot visually or physically
-          overlap the weight/size row below (bug: trigger extended ~12 px into
-          the next row, causing clicks meant for the size input to open this
-          dropdown instead). */}
-      <InspectorGrid layout="field-action">
-        <InspectorGridCell span={28} className="h-6 overflow-hidden">
-          <div className="flex min-w-0 items-center gap-1">
-            <div className="min-w-0 flex-1">
-              <VisualFontFamilyPicker
-                label={t("editPanel.labels.font")}
-                value={fontFamily}
-                options={fontFamilyOptions}
-                mixed={fontFamilyIsMixed}
-                mixedLabel={MIXED_VALUE}
-                searchable
-                searchPlaceholder={t("root.commandSearch")}
-                labels={{
-                  catalogUnavailable: t(
-                    "editPanel.fontPicker.catalogUnavailable",
-                  ),
-                }}
-                contentProps={{
-                  "data-design-chrome-region": "right-panel",
-                }}
-                className="h-6 w-full rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
-                onChange={(value) => onStyleChange("fontFamily", value)}
-              />
-            </div>
-            {designId && onFontUploaded ? (
-              <>
-                <input
-                  ref={fontUploadInputRef}
-                  type="file"
-                  accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf"
-                  className="sr-only"
-                  aria-label={t("promptDialog.uploadFile")}
-                  disabled={!canUploadFonts}
-                  onChange={(event) => {
-                    const file = event.target.files?.[0];
-                    event.target.value = "";
-                    if (file) void handleFontUpload(file);
-                  }}
-                />
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      disabled={fontUploading}
-                      aria-label={t("promptDialog.uploadFile")}
-                      className="size-6 shrink-0"
-                      onClick={requestFontUpload}
-                    >
-                      <IconUpload className="size-3.5" />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    {t("promptDialog.uploadFile")}
-                  </TooltipContent>
-                </Tooltip>
-              </>
-            ) : null}
-          </div>
-        </InspectorGridCell>
+    <PanelSection
+      title={t("editPanel.sections.typography")}
+      actions={
+        <TypographyDetailsPopover
+          resizeMode={resizeMode}
+          onResizeModeChange={setResizeMode}
+          underlineActive={underlineActive}
+          strikethroughActive={strikethroughActive}
+          onToggleUnderline={() => toggleTextDecorationLine("underline")}
+          onToggleStrikethrough={() => toggleTextDecorationLine("line-through")}
+          textCase={textCase}
+          textCaseIsMixed={textTransformIsMixed}
+          onTextCaseChange={setTextCase}
+          truncationEnabled={truncationEnabled}
+          truncationLineCount={truncationLineCount ?? 1}
+          truncationMixed={lineClampIsMixed}
+          truncationToggleDisabled={
+            lineClampIsMixed ||
+            !onStylesChange ||
+            (!truncationEnabled && resizeMode === "fixed")
+          }
+          truncationLineCountDisabled={
+            !onStylesChange || resizeMode === "fixed"
+          }
+          onTruncationEnabledChange={(enabled) =>
+            applyTextTruncation(enabled, truncationLineCount ?? 1)
+          }
+          onTruncationLineCountChange={(value, meta) =>
+            applyTextTruncation(true, value, meta)
+          }
+        />
+      }
+    >
+      <InspectorGrid className="items-center">
+        <div className="col-span-3 min-w-0">
+          <FontPicker
+            ref={fontPickerRef}
+            aria-label={t("editPanel.labels.font")}
+            value={fontFamily}
+            options={fontFamilyOptions}
+            mixed={fontFamilyIsMixed}
+            labels={{
+              popup: t("editPanel.labels.font"),
+              mixed: MIXED_VALUE,
+              search: t("root.commandSearch"),
+              addFont: t("editPanel.fontPicker.uploadFont"),
+              catalogUnavailable: t("editPanel.fontPicker.catalogUnavailable"),
+            }}
+            popupProps={{ "data-design-chrome-region": "right-panel" }}
+            className="w-full"
+            onValueChange={(value) => onStyleChange("fontFamily", value)}
+            {...(showFontUpload && { onUpload: requestFontUpload })}
+            uploading={fontUploading}
+          />
+          {showFontUpload ? (
+            <input
+              ref={fontUploadInputRef}
+              type="file"
+              accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf"
+              className="sr-only"
+              aria-label={t("editPanel.fontPicker.uploadFont")}
+              disabled={!canUploadFonts}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) void handleFontUpload(file);
+              }}
+            />
+          ) : null}
+        </div>
       </InspectorGrid>
       <FileStorageSetupPopover
+        anchorRef={fontPickerRef}
+        side="left"
         open={
           storageSetupOpen &&
           (fileStorageMissing || !fileUploadStatus.isSuccess)
@@ -666,69 +717,105 @@ export function TypographyProperties({
           : { status: "missing" as const })}
       />
 
-      <InspectorGrid className="items-center" layout="action-pair">
-        <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
+      <InspectorGrid className="items-center">
+        <div className="min-w-0">
           <Select
+            aria-label={t("editPanel.labels.weight")}
             value={fontWeightIsMixed ? MIXED_VALUE : currentFontWeight}
-            onValueChange={(v) => onStyleChange("fontWeight", v)}
+            items={
+              fontWeightIsMixed
+                ? [
+                    { value: MIXED_VALUE, label: MIXED_VALUE },
+                    ...fontWeightOptions,
+                  ]
+                : fontWeightOptions
+            }
+            onValueChange={(v) => {
+              if (v !== null) onStyleChange("fontWeight", v);
+            }}
           >
-            <SelectTrigger className="h-6 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]">
+            <SelectTrigger className="w-full">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent data-design-chrome-region="right-panel">
+            <InspectorSelectPopup data-design-chrome-region="right-panel">
               {fontWeightIsMixed ? (
-                <SelectItem
-                  value={MIXED_VALUE}
-                  disabled
-                  className="!text-[11px] text-muted-foreground"
-                >
+                <SelectItem value={MIXED_VALUE} disabled>
                   {MIXED_VALUE}
                 </SelectItem>
               ) : null}
               {fontWeightOptions.map((opt) => (
-                <SelectItem
-                  key={opt.value}
-                  value={opt.value}
-                  className="!text-[11px]"
-                >
+                <SelectItem key={opt.value} value={opt.value}>
                   {opt.label}
                 </SelectItem>
               ))}
-            </SelectContent>
+            </InspectorSelectPopup>
           </Select>
-        </InspectorGridCell>
-        <InspectorGridCell span={INSPECTOR_GRID_PAIR_GUTTER_SPAN} ariaHidden />
-        <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-          <FontSizeField
+        </div>
+        <div className="min-w-0 col-span-2">
+          <TokenScrubInput
             label={t("editPanel.labels.size")}
-            openLabel={t("editPanel.labels.fontSizes")}
+            ariaLabel={t("editPanel.labels.size")}
+            icon={IconTextSize}
             value={
               !fontSizeIsMixed && styles.fontSize
                 ? parseNumericValue(styles.fontSize)
                 : 16
             }
             mixed={fontSizeIsMixed}
-            mixedLabel={MIXED_VALUE}
             onChange={(value, meta) =>
               onStyleChange("fontSize", `${value}px`, meta)
             }
-            scrubIcon={IconTextSize}
-            allowRelativeExpressions
             unit="px"
             min={DESIGN_FONT_SIZE_MIN}
-            contentProps={{ "data-design-chrome-region": "right-panel" }}
-            className="w-full border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] has-[[data-slot=input-group-control]:focus-visible]:ring-[var(--design-editor-accent-color)]"
+            step={1}
+            precision={1}
+            className="w-full"
+            tokenBinding={{
+              accepts: ["font-size"],
+              authored: authoredStyleValue(element, "fontSize"),
+              onBind: (cssVar) => onStyleChange("fontSize", `var(${cssVar})`),
+              onDetach: (resolved) =>
+                onStyleChange(
+                  "fontSize",
+                  resolved ?? (styles.fontSize || "16px"),
+                ),
+              extraGroups: [
+                {
+                  key: "scale",
+                  label: t("editPanel.labels.fontSizes"),
+                  show: "empty",
+                  items: FONT_SIZE_SCALE.filter(
+                    (size) => size >= DESIGN_FONT_SIZE_MIN,
+                  ).map((size) => ({
+                    key: String(size),
+                    label: String(size),
+                    active:
+                      !fontSizeIsMixed &&
+                      parseNumericValue(styles.fontSize || "") === size,
+                    onSelect: () => onStyleChange("fontSize", `${size}px`),
+                  })),
+                },
+              ],
+            }}
           />
-        </InspectorGridCell>
+        </div>
       </InspectorGrid>
 
-      <InspectorGrid className="items-center" layout="action-pair">
-        <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-          <div className="flex flex-col gap-2">
-            <p className="design-sidebar-field-label text-muted-foreground">
-              {t("editPanel.labels.lineHeight")}
-            </p>
-            <ScrubInput
+      <InspectorGrid className="items-center">
+        <div className="min-w-0">
+          <div className="flex flex-col">
+            <TokenScrubInput
+              tokenBinding={{
+                accepts: ["line-height"],
+                authored: authoredStyleValue(element, "lineHeight"),
+                onBind: (cssVar) =>
+                  onStyleChange("lineHeight", `var(${cssVar})`),
+                onDetach: (resolved) =>
+                  onStyleChange(
+                    "lineHeight",
+                    resolved ?? (styles.lineHeight || "normal"),
+                  ),
+              }}
               label={t("editPanel.labels.lineHeight")}
               ariaLabel={t("editPanel.labels.lineHeight")}
               icon={IconLineHeight}
@@ -752,19 +839,24 @@ export function TypographyProperties({
               min={0}
               step={1}
               precision={2}
-              className="w-full gap-0"
-              labelClassName="h-6 w-6 justify-center gap-0 rounded-l-md rounded-r-none border border-r-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] !text-[11px] [&>span]:hidden"
-              inputClassName="h-6 rounded-l-none rounded-r-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
+              className="w-full"
             />
           </div>
-        </InspectorGridCell>
-        <InspectorGridCell span={INSPECTOR_GRID_PAIR_GUTTER_SPAN} ariaHidden />
-        <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-          <div className="flex flex-col gap-2">
-            <p className="design-sidebar-field-label text-muted-foreground">
-              {t("editPanel.labels.tracking")}
-            </p>
-            <ScrubInput
+        </div>
+        <div className="min-w-0 col-span-2">
+          <div className="flex flex-col">
+            <TokenScrubInput
+              tokenBinding={{
+                accepts: ["letter-spacing"],
+                authored: authoredStyleValue(element, "letterSpacing"),
+                onBind: (cssVar) =>
+                  onStyleChange("letterSpacing", `var(${cssVar})`),
+                onDetach: (resolved) =>
+                  onStyleChange(
+                    "letterSpacing",
+                    resolved ?? (styles.letterSpacing || "normal"),
+                  ),
+              }}
               label={t("editPanel.labels.tracking")}
               ariaLabel={t("editPanel.labels.tracking")}
               icon={IconLetterSpacing}
@@ -791,106 +883,69 @@ export function TypographyProperties({
               }}
               unit={letterSpacingField.unit}
               precision={2}
-              className="w-full gap-0"
-              labelClassName="h-6 w-6 justify-center gap-0 rounded-l-md rounded-r-none border border-r-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] !text-[11px] [&>span]:hidden"
-              inputClassName="h-6 rounded-l-none rounded-r-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
+              className="w-full"
             />
           </div>
-        </InspectorGridCell>
+        </div>
       </InspectorGrid>
 
-      <div className="design-sidebar-field-label text-muted-foreground">
-        {t("editPanel.labels.align")}
-      </div>
-
       <InspectorGrid className="items-center">
-        <InspectorGridCell span={13}>
-          <InspectorSegment className="w-full">
-            <InspectorIconButton
-              label={t("editPanel.textAligns.left")}
-              active={textAlign === "left" || textAlign === "start"}
-              onClick={() => onStyleChange("textAlign", "left")}
-            >
-              <IconAlignLeft className="size-3.5" />
-            </InspectorIconButton>
-            <InspectorIconButton
-              label={t("editPanel.textAligns.center")}
-              active={textAlign === "center"}
-              onClick={() => onStyleChange("textAlign", "center")}
-            >
-              <IconAlignCenter className="size-3.5" />
-            </InspectorIconButton>
-            <InspectorIconButton
-              label={t("editPanel.textAligns.right")}
-              active={textAlign === "right" || textAlign === "end"}
-              onClick={() => onStyleChange("textAlign", "right")}
-            >
-              <IconAlignRight className="size-3.5" />
-            </InspectorIconButton>
-          </InspectorSegment>
-        </InspectorGridCell>
-        <InspectorGridCell span={1} ariaHidden />
-        <InspectorGridCell span={10}>
-          <InspectorSegment className="w-full">
-            <InspectorIconButton
-              label={"Align top" /* i18n-ignore design vertical text align */}
-              active={verticalAlign === "top"}
-              onClick={() => setVerticalAlign("top")}
-            >
-              <IconLayoutAlignTop className="size-3.5" />
-            </InspectorIconButton>
-            <InspectorIconButton
-              label={
-                "Align middle" /* i18n-ignore design vertical text align */
-              }
-              active={verticalAlign === "middle"}
-              onClick={() => setVerticalAlign("middle")}
-            >
-              <IconLayoutAlignMiddle className="size-3.5" />
-            </InspectorIconButton>
-            <InspectorIconButton
-              label={
-                "Align bottom" /* i18n-ignore design vertical text align */
-              }
-              active={verticalAlign === "bottom"}
-              onClick={() => setVerticalAlign("bottom")}
-            >
-              <IconLayoutAlignBottom className="size-3.5" />
-            </InspectorIconButton>
-          </InspectorSegment>
-        </InspectorGridCell>
-        <InspectorGridCell span={4} className="flex justify-center">
-          <TypographyDetailsPopover
-            resizeMode={resizeMode}
-            onResizeModeChange={setResizeMode}
-            underlineActive={underlineActive}
-            strikethroughActive={strikethroughActive}
-            onToggleUnderline={() => toggleTextDecorationLine("underline")}
-            onToggleStrikethrough={() =>
-              toggleTextDecorationLine("line-through")
+        <div className="min-w-0">
+          <ChoiceSegmentedControl
+            className="w-full"
+            value={
+              textAlign === "start"
+                ? "left"
+                : textAlign === "end"
+                  ? "right"
+                  : textAlign === "center" || textAlign === "right"
+                    ? textAlign
+                    : "left"
             }
-            textCase={textCase}
-            textCaseIsMixed={textTransformIsMixed}
-            onTextCaseChange={setTextCase}
-            truncationEnabled={truncationEnabled}
-            truncationLineCount={truncationLineCount ?? 1}
-            truncationMixed={lineClampIsMixed}
-            truncationToggleDisabled={
-              lineClampIsMixed ||
-              !onStylesChange ||
-              (!truncationEnabled && resizeMode === "fixed")
-            }
-            truncationLineCountDisabled={
-              !onStylesChange || resizeMode === "fixed"
-            }
-            onTruncationEnabledChange={(enabled) =>
-              applyTextTruncation(enabled, truncationLineCount ?? 1)
-            }
-            onTruncationLineCountChange={(value, meta) =>
-              applyTextTruncation(true, value, meta)
-            }
+            onValueChange={(next) => onStyleChange("textAlign", next)}
+            items={[
+              {
+                value: "left",
+                label: t("editPanel.textAligns.left"),
+                icon: <IconAlignLeft />,
+              },
+              {
+                value: "center",
+                label: t("editPanel.textAligns.center"),
+                icon: <IconAlignCenter />,
+              },
+              {
+                value: "right",
+                label: t("editPanel.textAligns.right"),
+                icon: <IconAlignRight />,
+              },
+            ]}
           />
-        </InspectorGridCell>
+        </div>
+        <div className="min-w-0 col-span-2">
+          <ChoiceSegmentedControl
+            className="w-full"
+            value={verticalAlign}
+            onValueChange={setVerticalAlign}
+            items={[
+              {
+                value: "top",
+                label: t("editPanel.typographyDetails.alignTop"),
+                icon: <IconLayoutAlignTop />,
+              },
+              {
+                value: "middle",
+                label: t("editPanel.typographyDetails.alignMiddle"),
+                icon: <IconLayoutAlignMiddle />,
+              },
+              {
+                value: "bottom",
+                label: t("editPanel.typographyDetails.alignBottom"),
+                icon: <IconLayoutAlignBottom />,
+              },
+            ]}
+          />
+        </div>
       </InspectorGrid>
     </PanelSection>
   );

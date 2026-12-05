@@ -1,3 +1,4 @@
+import { isContextLeftOut } from "../../agent/context-xray/leave-out.js";
 import {
   JEV_TIMEOUT_MS,
   rankJevCandidatesWithStatus,
@@ -36,10 +37,11 @@ import {
   workspaceResourceOwner,
 } from "../../resources/store.js";
 import type { ContextStatus } from "../../shared/context-status.js";
-import type {
-  ContextGovernanceTier,
-  ContextManifestSourceRef,
-  ContextSystemProvenance,
+import {
+  CORE_CONTEXT_LEAVE_OUT_ITEMS,
+  type ContextGovernanceTier,
+  type ContextManifestSourceRef,
+  type ContextSystemProvenance,
 } from "../../shared/context-xray.js";
 import { discoverAgentContextAgentsWithDirectoryStatus } from "../agent-context-agents.js";
 import type {
@@ -62,6 +64,7 @@ import {
 } from "./skill-frontmatter.js";
 
 const SHARED_PROMPT_RESOURCE_MAX_CHARS = 30_000;
+const REQUIRED_SKILL_MAX_CHARS = 100_000;
 export const COMPACT_PROMPT_RESOURCE_MAX_CHARS = 6_000;
 export const COMPACT_PROMPT_RESOURCES_TOTAL_MAX_CHARS = 48_000;
 const PROMPT_CONTEXT_PROVIDER_MAX_CHARS = 8_000;
@@ -167,7 +170,6 @@ export function compactPromptLine(value: string, maxChars: number): string {
 const SHARED_RESOURCE_INDEX_LIMIT = 40;
 const PROMPT_SKILL_SUMMARY_LIMIT = 40;
 const PROMPT_SKILL_READ_BATCH_SIZE = 40;
-const PROMPT_SKILL_MAX_READ_BATCHES = 5;
 const PROMPT_SKILL_READ_BUDGET_MS = 2_000;
 const PROMPT_INSTRUCTION_SUMMARY_LIMIT = 20;
 const PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS = 180;
@@ -285,15 +287,19 @@ export function promptResourceManifestSections(
     const path =
       xmlAttribute(attrs, "path") ?? xmlAttribute(attrs, "name") ?? "";
     const name = xmlAttribute(attrs, "name") ?? (path || "resource");
-    const index = scope.startsWith("workspace")
-      ? workspaceIndex++
-      : scope.startsWith("shared")
-        ? sharedIndex++
-        : 0;
+    const requiredSkill = xmlAttribute(attrs, "required") === "true";
+    const index = requiredSkill
+      ? -1
+      : scope.startsWith("workspace")
+        ? workspaceIndex++
+        : scope.startsWith("shared")
+          ? sharedIndex++
+          : 0;
     const classification = resourceManifestClassification(scope, path, index);
     sections.push({
-      label: name,
       ...classification,
+      label: requiredSkill ? `Required skill: ${name}` : name,
+      governance: requiredSkill ? "required" : classification.governance,
       content: match[2] ?? "",
       sourceRef: {
         ...(path ? { path } : {}),
@@ -445,12 +451,16 @@ function ensureSentence(value: string): string {
 export function buildCompactSkillsSummary(
   skills: ReadonlyArray<{ meta: { name: string; description?: string } }>,
   skillReadTool: string | null,
+  options?: { maxEntries?: number; maxDescriptionChars?: number },
 ): string | null {
   if (skills.length === 0 || !skillReadTool) return null;
-  const listedSkills = skills.slice(0, PROMPT_SKILL_SUMMARY_LIMIT);
+  const listedSkills = skills.slice(
+    0,
+    options?.maxEntries ?? PROMPT_SKILL_SUMMARY_LIMIT,
+  );
   const lines = listedSkills.map((s) => {
     const description = s.meta.description?.trim()
-      ? ` - ${ensureSentence(compactPromptLine(s.meta.description, PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS))}`
+      ? ` - ${ensureSentence(compactPromptLine(s.meta.description, options?.maxDescriptionChars ?? PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS))}`
       : "";
     return `- \`${s.meta.name}\`${description} Read with \`${skillReadTool} --slug "${skillDocsSlug(s.meta.name)}"\` before starting a task it applies to; reuse that page for the rest of the conversation.`;
   });
@@ -494,6 +504,7 @@ export function promptResourceBlock(input: {
   path?: string;
   maxChars?: number;
   readHint?: string | null;
+  requiredSkill?: boolean;
 }): string | null {
   const normalizedPath = input.path
     ? normalizeResourcePathForPrompt(input.path)
@@ -508,8 +519,12 @@ export function promptResourceBlock(input: {
   const pathAttr = normalizedPath
     ? ` path="${escapeXmlAttribute(normalizedPath)}"`
     : "";
-  const fenced = content.replace(/<(?=\s*\/?\s*resource\b)/gi, "&lt;");
-  return `<resource name="${escapeXmlAttribute(input.name)}" scope="${escapeXmlAttribute(input.scope)}"${pathAttr}>\n${fenced}\n</resource>`;
+  const fenced = content.replace(
+    /<(?=\s*\/?\s*(?:resource|required-skills)\b)/gi,
+    "&lt;",
+  );
+  const requiredAttr = input.requiredSkill ? ' required="true"' : "";
+  return `<resource name="${escapeXmlAttribute(input.name)}" scope="${escapeXmlAttribute(input.scope)}"${pathAttr}${requiredAttr}>\n${fenced}\n</resource>`;
 }
 
 export interface PromptSection {
@@ -787,10 +802,15 @@ class RequiredSkillReadError extends Error {
 
 async function loadResourceSkillPromptEntries(
   owner: string,
-  orgId?: string | null,
-  includeSupportingFiles = true,
+  orgId: string | null | undefined,
+  {
+    includeSupportingFiles,
+    maxEntries,
+    maxDescriptionChars,
+  }: ReturnType<typeof getAppConfig>["agent"]["promptSkills"],
 ): Promise<{
   entries: ResourceSkillPromptEntry[];
+  requiredBlocks: string[];
   total: number;
   metadataRead: number;
   hasOmittedSkills: boolean;
@@ -829,22 +849,33 @@ async function loadResourceSkillPromptEntries(
       includeSupportingFiles
         ? resources
         : resources.filter((resource) => isSkillPath(resource.path));
-    const sorted = [
-      ...sortResourceSkills(listed(required), { owner, ...inOrg }),
-      ...sortResourceSkills(listed(rest), { owner, ...inOrg }),
-    ];
-    const requiredIds = new Set(required.map((resource) => resource.id));
+    const requiredSkills = sortResourceSkills(listed(required), {
+      owner,
+      ...inOrg,
+    });
+    const optionalSkills = sortResourceSkills(listed(rest), {
+      owner,
+      ...inOrg,
+    });
+    const sorted = [...requiredSkills, ...optionalSkills];
+    const requiredIds = new Set(requiredSkills.map((resource) => resource.id));
     const seen = new Set<string>();
     const entries: ResourceSkillPromptEntry[] = [];
+    const requiredBlocks: string[] = [];
     let metadataRead = 0;
     let hasOmittedSkills = false;
     const deadlineAt = Date.now() + PROMPT_SKILL_READ_BUDGET_MS;
+    const maxReadBatches =
+      Math.ceil(
+        (requiredSkills.length + maxEntries) / PROMPT_SKILL_READ_BATCH_SIZE,
+      ) + 4;
     for (
       let batch = 0;
-      batch < PROMPT_SKILL_MAX_READ_BATCHES &&
       metadataRead < sorted.length &&
-      entries.length < PROMPT_SKILL_SUMMARY_LIMIT &&
-      (batch === 0 || Date.now() < deadlineAt);
+      (metadataRead < requiredSkills.length ||
+        (batch < maxReadBatches &&
+          entries.length < maxEntries &&
+          (batch === 0 || Date.now() < deadlineAt)));
       batch++
     ) {
       const skillCandidates = sorted.slice(
@@ -889,34 +920,69 @@ async function loadResourceSkillPromptEntries(
             })
         : new Set<string>();
       for (const { resource, full, meta } of parsed) {
-        if (!full?.content || !meta) continue;
+        const isRequired = requiredIds.has(resource.id);
+        if (!full?.content || !meta) {
+          if (isRequired)
+            throw new RequiredSkillReadError(
+              `Missing required skill: ${resource.path}`,
+            );
+          continue;
+        }
         const name = meta.name || getSkillNameFromPath(resource.path);
-        if (!name || seen.has(name)) continue;
+        if (!name || (!isRequired && seen.has(name))) continue;
         // A Required skill holds its name even when it isn't listed, so a
         // same-named one of the person's own stays unused, as references and
         // Settings have it.
-        if (requiredIds.has(resource.id)) seen.add(name);
+        if (isRequired) seen.add(name);
         if (
           !isRuntimeVisibleScope(meta.scope) ||
           (meta.requiresLab && !enabledLabs.has(meta.requiresLab)) ||
-          meta.userInvocable === false
+          (!isRequired && meta.userInvocable === false)
         ) {
           continue;
         }
-        if (entries.length >= PROMPT_SKILL_SUMMARY_LIMIT) {
+        const scope = resourceScopeForOwner(resource.owner, owner);
+        if (isRequired) {
+          const block = promptResourceBlock({
+            name,
+            path: resource.path,
+            scope:
+              resource.owner === SHARED_OWNER
+                ? scope
+                : resource.owner === sharedResourceOwner(orgId)
+                  ? "organization"
+                  : scope,
+            content: parseFrontmatter(full.content)?.body ?? full.content,
+            maxChars: REQUIRED_SKILL_MAX_CHARS,
+            readHint: null,
+            requiredSkill: true,
+          });
+          if (!block)
+            throw new RequiredSkillReadError(
+              `Empty required skill: ${resource.path}`,
+            );
+          requiredBlocks.push(block);
+          continue;
+        }
+        if (entries.length >= maxEntries) {
           hasOmittedSkills = true;
           continue;
         }
         seen.add(name);
-        const scope = resourceScopeForOwner(resource.owner, owner);
         const description = compactPromptLine(
           meta.description || "(no description)",
-          PROMPT_SUMMARY_DESCRIPTION_MAX_CHARS,
+          maxDescriptionChars,
         );
         entries.push({ resource, full, name, description, scope });
       }
     }
-    return { entries, total: sorted.length, metadataRead, hasOmittedSkills };
+    return {
+      entries,
+      requiredBlocks,
+      total: sorted.length,
+      metadataRead,
+      hasOmittedSkills,
+    };
   } catch (error) {
     if (
       error instanceof RequiredSkillLabsReadError ||
@@ -925,25 +991,31 @@ async function loadResourceSkillPromptEntries(
     ) {
       throw error;
     }
-    return { entries: [], total: 0, metadataRead: 0, hasOmittedSkills: false };
+    return {
+      entries: [],
+      requiredBlocks: [],
+      total: 0,
+      metadataRead: 0,
+      hasOmittedSkills: false,
+    };
   }
 }
 
-async function loadResourceSkillsPromptBlock(
-  owner: string,
-  orgId?: string | null,
-  runtimeToolHints = true,
-  includeSupportingFiles = true,
-): Promise<string | null> {
-  const { entries, total, metadataRead, hasOmittedSkills } =
-    await loadResourceSkillPromptEntries(owner, orgId, includeSupportingFiles);
+function buildResourceSkillsCatalog(
+  {
+    entries,
+    total,
+    metadataRead,
+    hasOmittedSkills,
+  }: Awaited<ReturnType<typeof loadResourceSkillPromptEntries>>,
+  runtimeToolHints: boolean,
+): string | null {
   const inspectionLimited = total > metadataRead;
   const inspectionNotice = inspectionLimited
     ? `Skill inspection is incomplete after ${metadataRead} candidate read attempts; uninspected candidates remain.`
     : null;
   if (!runtimeToolHints) {
     const blocks = entries
-      .slice(0, PROMPT_SKILL_SUMMARY_LIMIT)
       .map(({ resource, full, scope }) =>
         promptResourceBlock({
           name: resource.path,
@@ -967,15 +1039,13 @@ async function loadResourceSkillsPromptBlock(
       );
     return blocks.join("\n\n") || null;
   }
-  const lines = entries
-    .slice(0, PROMPT_SKILL_SUMMARY_LIMIT)
-    .map(
-      ({ resource, name, description, scope }) =>
-        `- \`${name}\` at resource \`${resource.path}\` (${scope}) - ${ensureSentence(description)} ${resourceToolHint(
-          "read",
-          `\`path: "${resource.path}"\` and \`scope: "${scope}"\` before starting a task it applies to`,
-        )}`,
-    );
+  const lines = entries.map(
+    ({ resource, name, description, scope }) =>
+      `- \`${name}\` at resource \`${resource.path}\` (${scope}) - ${ensureSentence(description)} ${resourceToolHint(
+        "read",
+        `\`path: "${resource.path}"\` and \`scope: "${scope}"\` before starting a task it applies to`,
+      )}`,
+  );
   if (lines.length === 0 && !inspectionNotice) return null;
   if (inspectionNotice) {
     lines.push(
@@ -1133,11 +1203,15 @@ async function collectJevMemoryPromptCandidates(input: {
   try {
     input.signal.throwIfAborted();
     const indexPaths = [
-      {
-        scope: "personal" as const,
-        owner: input.owner,
-        path: "memory/MEMORY.md",
-      },
+      ...(isContextLeftOut(CORE_CONTEXT_LEAVE_OUT_ITEMS.memory)
+        ? []
+        : [
+            {
+              scope: "personal" as const,
+              owner: input.owner,
+              path: "memory/MEMORY.md",
+            },
+          ]),
       ...(input.orgId
         ? [
             {
@@ -1967,7 +2041,8 @@ export async function loadResourcesForPrompt(
     promptPreloadDeadlineAt?: number;
   },
 ): Promise<string> {
-  const { includeSupportingFiles } = getAppConfig().agent.promptSkills;
+  const promptSkills = getAppConfig().agent.promptSkills;
+  const { includeSupportingFiles } = promptSkills;
   const promptPreloadDeadlineAt =
     opts?.promptPreloadDeadlineAt ?? Date.now() + JEV_PRELOAD_BUDGET_MS;
   await ensurePersonalDefaults(owner);
@@ -2041,7 +2116,9 @@ export async function loadResourcesForPrompt(
     });
     addSection(skillsBlock);
   } else if (skillReadTool) {
-    addSection(buildCompactSkillsSummary(runtimeSkills, skillReadTool));
+    addSection(
+      buildCompactSkillsSummary(runtimeSkills, skillReadTool, promptSkills),
+    );
   } else if (!runtimeToolHints) {
     for (const skill of runtimeSkills) {
       addSection(
@@ -2057,119 +2134,11 @@ export async function loadResourcesForPrompt(
   }
 
   const workspaceOwner = workspaceResourceOwner(orgId);
-  const workspaceAgents = await loadAgentsResourceForPrompt(
-    workspaceOwner,
-    "workspace",
-    promptResourceMaxChars,
-    orgId,
-    resourceReadHint,
-  );
-  addSection(workspaceAgents, "required");
-  addSections(
-    await loadInstructionResourcesForPrompt(
-      workspaceOwner,
-      "workspace-instruction",
-      promptResourceMaxChars,
-      compact && runtimeToolHints,
-      orgId,
-      resourceReadHint,
-    ),
-  );
-
   const organizationOwner = sharedResourceOwner(orgId);
-
-  const appDefaultAgents = await loadAgentsResourceForPrompt(
-    SHARED_OWNER,
-    organizationOwner === SHARED_OWNER ? "shared" : "app-default",
-    promptResourceMaxChars,
-    orgId,
-    resourceReadHint,
-  );
-  addSection(appDefaultAgents, "required");
-  addSections(
-    await loadInstructionResourcesForPrompt(
-      SHARED_OWNER,
-      organizationOwner === SHARED_OWNER
-        ? "shared-instruction"
-        : "app-default-instruction",
-      promptResourceMaxChars,
-      compact && runtimeToolHints,
-      orgId,
-      resourceReadHint,
-    ),
-  );
-
-  if (organizationOwner !== SHARED_OWNER) {
-    const organizationAgents = await loadAgentsResourceForPrompt(
-      organizationOwner,
-      "organization",
-      promptResourceMaxChars,
-      orgId,
-      resourceReadHint,
-    );
-    addSection(organizationAgents, "required");
-    addSections(
-      await loadInstructionResourcesForPrompt(
-        organizationOwner,
-        "organization-instruction",
-        promptResourceMaxChars,
-        compact && runtimeToolHints,
-        orgId,
-        resourceReadHint,
-      ),
-    );
-  }
-
-  if (owner !== SHARED_OWNER && !isWorkspaceResourceOwner(owner)) {
-    const personalAgents = await loadAgentsResourceForPrompt(
-      owner,
-      "personal",
-      promptResourceMaxChars,
-      orgId,
-      resourceReadHint,
-    );
-    addSection(personalAgents, "required");
-    addSections(
-      await loadInstructionResourcesForPrompt(
-        owner,
-        "personal-instruction",
-        promptResourceMaxChars,
-        compact && runtimeToolHints,
-        orgId,
-        resourceReadHint,
-      ),
-      "user",
-    );
-
-    let memoryInstructions: Awaited<ReturnType<typeof resourceGetByPath>>;
-    try {
-      memoryInstructions = await resourceGetByPath(
-        owner,
-        "memory/INSTRUCTIONS.md",
-        { orgId },
-      );
-    } catch (error) {
-      throw new Error(
-        `Unable to read personal memory instructions for ${owner}. The run cannot safely continue without them.`,
-        { cause: error },
-      );
-    }
-    if (memoryInstructions?.content.trim()) {
-      addSection(
-        promptResourceBlock({
-          name: "memory/INSTRUCTIONS.md",
-          scope: "personal",
-          path: "memory/INSTRUCTIONS.md",
-          content: memoryInstructions.content,
-          maxChars: promptResourceMaxChars,
-          readHint: runtimeToolHints
-            ? 'Use the `resources` tool with `action: "read"` and `path: "memory/INSTRUCTIONS.md"` to read the full instructions.'
-            : null,
-        }),
-        "required",
-      );
-    }
-  }
+  const includePersonalResources =
+    owner !== SHARED_OWNER && !isWorkspaceResourceOwner(owner);
+  const includeOrganizationResources = organizationOwner !== SHARED_OWNER;
+  const includePersonalMemoryIndex = owner !== SHARED_OWNER;
 
   const appDiscoveryPromise = frameworkGroupEnabled(
     opts?.disabledFrameworkGroups,
@@ -2200,24 +2169,199 @@ export async function loadResourcesForPrompt(
       })()
     : undefined;
 
-  const resourceSkillsBlock = await loadResourceSkillsPromptBlock(
-    owner,
-    orgId,
-    runtimeToolHints,
-    includeSupportingFiles,
-  );
-  addSection(resourceSkillsBlock);
+  const [
+    workspaceAgents,
+    workspaceInstructions,
+    appDefaultAgents,
+    appDefaultInstructions,
+    organizationAgents,
+    organizationInstructions,
+    personalAgents,
+    personalInstructions,
+    memoryInstructionsResult,
+    resourceSkills,
+    organizationLearningsResult,
+    appDefaultLearnings,
+    memoryIndex,
+    workspaceResourceIndex,
+    appDefaultResourceIndex,
+    organizationResourceIndex,
+    promptContextProviderBlocks,
+  ] = await Promise.all([
+    loadAgentsResourceForPrompt(
+      workspaceOwner,
+      "workspace",
+      promptResourceMaxChars,
+      orgId,
+      resourceReadHint,
+    ),
+    loadInstructionResourcesForPrompt(
+      workspaceOwner,
+      "workspace-instruction",
+      promptResourceMaxChars,
+      compact && runtimeToolHints,
+      orgId,
+      resourceReadHint,
+    ),
+    loadAgentsResourceForPrompt(
+      SHARED_OWNER,
+      includeOrganizationResources ? "app-default" : "shared",
+      promptResourceMaxChars,
+      orgId,
+      resourceReadHint,
+    ),
+    loadInstructionResourcesForPrompt(
+      SHARED_OWNER,
+      includeOrganizationResources
+        ? "app-default-instruction"
+        : "shared-instruction",
+      promptResourceMaxChars,
+      compact && runtimeToolHints,
+      orgId,
+      resourceReadHint,
+    ),
+    includeOrganizationResources
+      ? loadAgentsResourceForPrompt(
+          organizationOwner,
+          "organization",
+          promptResourceMaxChars,
+          orgId,
+          resourceReadHint,
+        )
+      : Promise.resolve(null),
+    includeOrganizationResources
+      ? loadInstructionResourcesForPrompt(
+          organizationOwner,
+          "organization-instruction",
+          promptResourceMaxChars,
+          compact && runtimeToolHints,
+          orgId,
+          resourceReadHint,
+        )
+      : Promise.resolve([]),
+    includePersonalResources
+      ? loadAgentsResourceForPrompt(
+          owner,
+          "personal",
+          promptResourceMaxChars,
+          orgId,
+          resourceReadHint,
+        )
+      : Promise.resolve(null),
+    includePersonalResources
+      ? loadInstructionResourcesForPrompt(
+          owner,
+          "personal-instruction",
+          promptResourceMaxChars,
+          compact && runtimeToolHints,
+          orgId,
+          resourceReadHint,
+        )
+      : Promise.resolve([]),
+    includePersonalResources
+      ? resourceGetByPath(owner, "memory/INSTRUCTIONS.md", { orgId }).then(
+          (value) => ({ ok: true as const, value }),
+          (error) => ({ ok: false as const, error }),
+        )
+      : Promise.resolve({
+          ok: true as const,
+          value: null as Awaited<ReturnType<typeof resourceGetByPath>>,
+        }),
+    loadResourceSkillPromptEntries(owner, orgId, promptSkills),
+    includeOrganizationResources
+      ? resourceGetByPath(organizationOwner, "LEARNINGS.md", { orgId }).then(
+          (value) => ({ ok: true as const, value }),
+          (error) => ({ ok: false as const, error }),
+        )
+      : Promise.resolve({ ok: true as const, value: null }),
+    resourceGetByPath(SHARED_OWNER, "LEARNINGS.md", { orgId }).catch(
+      () => null,
+    ),
+    includePersonalMemoryIndex
+      ? resourceGetByPath(owner, "memory/MEMORY.md", { orgId }).catch(
+          (error) => {
+            console.warn(
+              "[agent-chat] Could not load personal memory index:",
+              error,
+            );
+            return null;
+          },
+        )
+      : Promise.resolve(null),
+    runtimeToolHints
+      ? loadResourceIndexForPrompt(workspaceOwner, "workspace", orgId)
+      : Promise.resolve(null),
+    runtimeToolHints
+      ? loadResourceIndexForPrompt(SHARED_OWNER, "shared", orgId)
+      : Promise.resolve(null),
+    runtimeToolHints && includeOrganizationResources
+      ? loadResourceIndexForPrompt(organizationOwner, "shared", orgId)
+      : Promise.resolve(null),
+    loadPromptContextProviderBlocks({
+      owner,
+      compact,
+      ...(selfAppId !== undefined ? { selfAppId } : {}),
+      orgId,
+    }),
+  ]);
 
-  let sharedLearnings: Awaited<ReturnType<typeof resourceGetByPath>> = null;
-  try {
-    sharedLearnings =
-      (organizationOwner !== SHARED_OWNER
-        ? await resourceGetByPath(organizationOwner, "LEARNINGS.md", {
-            orgId,
-          })
-        : null) ??
-      (await resourceGetByPath(SHARED_OWNER, "LEARNINGS.md", { orgId }));
-  } catch {}
+  if (!memoryInstructionsResult.ok) {
+    throw new Error(
+      `Unable to read personal memory instructions for ${owner}. The run cannot safely continue without them.`,
+      { cause: memoryInstructionsResult.error },
+    );
+  }
+
+  addSection(workspaceAgents, "required");
+  addSections(workspaceInstructions);
+
+  addSection(appDefaultAgents, "required");
+  addSections(appDefaultInstructions);
+
+  if (includeOrganizationResources) {
+    addSection(organizationAgents, "required");
+    addSections(organizationInstructions);
+  }
+
+  if (includePersonalResources) {
+    if (!isContextLeftOut(CORE_CONTEXT_LEAVE_OUT_ITEMS.personalInstructions)) {
+      addSection(personalAgents, "required");
+      addSections(personalInstructions, "user");
+    }
+
+    const memoryInstructions = memoryInstructionsResult.value;
+    if (memoryInstructions?.content.trim()) {
+      addSection(
+        promptResourceBlock({
+          name: "memory/INSTRUCTIONS.md",
+          scope: "personal",
+          path: "memory/INSTRUCTIONS.md",
+          content: memoryInstructions.content,
+          maxChars: promptResourceMaxChars,
+          readHint: runtimeToolHints
+            ? 'Use the `resources` tool with `action: "read"` and `path: "memory/INSTRUCTIONS.md"` to read the full instructions.'
+            : null,
+        }),
+        "required",
+      );
+    }
+  }
+
+  if (resourceSkills.requiredBlocks.length > 0) {
+    addSection(
+      `<required-skills>\nFollow these required skill instructions alongside AGENTS.md.\n\n${resourceSkills.requiredBlocks.join("\n\n")}\n</required-skills>`,
+      "required",
+    );
+  }
+  addSection(buildResourceSkillsCatalog(resourceSkills, runtimeToolHints));
+
+  if (!organizationLearningsResult.ok) {
+    throw new Error("Unable to read organization learnings.", {
+      cause: organizationLearningsResult.error,
+    });
+  }
+  const sharedLearnings =
+    organizationLearningsResult.value ?? appDefaultLearnings;
 
   if (compact) {
     if (sharedLearnings?.content?.trim()) {
@@ -2250,67 +2394,41 @@ export async function loadResourcesForPrompt(
     }
   }
 
-  if (owner !== SHARED_OWNER) {
-    try {
-      const memoryIndex = await resourceGetByPath(owner, "memory/MEMORY.md", {
-        orgId,
+  if (
+    includePersonalMemoryIndex &&
+    memoryIndex &&
+    !isContextLeftOut(CORE_CONTEXT_LEAVE_OUT_ITEMS.memory)
+  ) {
+    const trimmedMemoryIndex = memoryIndex.content.trim();
+    const hasMemoryContent =
+      trimmedMemoryIndex.length > 0 &&
+      (!compact || trimmedMemoryIndex !== "# Memory Index");
+    if (hasMemoryContent) {
+      const block = promptResourceBlock({
+        name: "memory/MEMORY.md",
+        scope: "personal",
+        path: "memory/MEMORY.md",
+        content: memoryIndex.content,
+        maxChars: compact
+          ? COMPACT_PROMPT_RESOURCE_MAX_CHARS
+          : SHARED_PROMPT_RESOURCE_MAX_CHARS,
+        ...(resourceReadHint === undefined
+          ? {}
+          : { readHint: resourceReadHint }),
       });
-      const trimmedMemoryIndex = memoryIndex?.content.trim() ?? "";
-      const hasMemoryContent =
-        trimmedMemoryIndex.length > 0 &&
-        (!compact || trimmedMemoryIndex !== "# Memory Index");
-      if (memoryIndex && hasMemoryContent) {
-        const block = promptResourceBlock({
-          name: "memory/MEMORY.md",
-          scope: "personal",
-          path: "memory/MEMORY.md",
-          content: memoryIndex.content,
-          maxChars: compact
-            ? COMPACT_PROMPT_RESOURCE_MAX_CHARS
-            : SHARED_PROMPT_RESOURCE_MAX_CHARS,
-          ...(resourceReadHint === undefined
-            ? {}
-            : { readHint: resourceReadHint }),
-        });
-        addSection(block, "user");
-      }
-    } catch (error) {
-      console.warn("[agent-chat] Could not load personal memory index:", error);
+      addSection(block, "user");
     }
   }
 
   if (runtimeToolHints) {
-    const workspaceResourceIndex = await loadResourceIndexForPrompt(
-      workspaceOwner,
-      "workspace",
-      orgId,
-    );
     addSection(workspaceResourceIndex);
-
-    const appDefaultResourceIndex = await loadResourceIndexForPrompt(
-      SHARED_OWNER,
-      "shared",
-      orgId,
-    );
     addSection(appDefaultResourceIndex);
-    if (organizationOwner !== SHARED_OWNER) {
-      const organizationResourceIndex = await loadResourceIndexForPrompt(
-        organizationOwner,
-        "shared",
-        orgId,
-      );
+    if (includeOrganizationResources) {
       addSection(organizationResourceIndex);
     }
   }
 
-  addSections(
-    await loadPromptContextProviderBlocks({
-      owner,
-      compact,
-      selfAppId,
-      orgId,
-    }),
-  );
+  addSections(promptContextProviderBlocks);
 
   if (appDiscoveryPromise) {
     const discovery = await appDiscoveryPromise;
@@ -2381,7 +2499,7 @@ export async function loadResourcesForPrompt(
     }
     if (budget.overflowChars > 0) {
       console.warn(
-        `[agent-native] required startup context alone exceeds the compact budget by ${budget.overflowChars.toLocaleString()} characters for ${selfAppId ?? "app"}; sending it over budget rather than truncating required context. Shrink workspace-core AGENTS.md or reduce discovered workspace apps.`,
+        `[agent-native] required startup context alone exceeds the compact budget by ${budget.overflowChars.toLocaleString()} characters for ${selfAppId ?? "app"}; sending it over budget rather than truncating required context. Review the size of required instructions and discovered workspace apps.`,
       );
     }
   }

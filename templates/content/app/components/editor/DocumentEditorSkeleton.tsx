@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 import { DatabaseViewSkeleton } from "./database/DatabaseViewSkeleton";
 import {
+  DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
   DOCUMENT_EDITOR_COLUMN_CONTAINER_CLASS_NAME,
   DOCUMENT_EDITOR_DATABASE_TITLE_SIZE_CLASS_NAME,
   DOCUMENT_EDITOR_PAGE_TITLE_SIZE_CLASS_NAME,
@@ -62,7 +63,14 @@ function PageColumn({
       )}
     >
       <div className={documentEditorTitleRegionClassName(false)}>
-        <div className="mb-1">
+        <div
+          className={cn(
+            "mb-1",
+            iconRow === "add" && DOCUMENT_EDITOR_ADD_ICON_ROW_CLASS_NAME,
+            iconRow === "startup" &&
+              "[@media(hover:none)]:[html:not([data-content-page-icon-row])_&]:hidden",
+          )}
+        >
           {iconRow === "startup" ? (
             <Skeleton className={STARTUP_ICON_ROW_CLASS_NAME} />
           ) : iconRow === "icon" ? (

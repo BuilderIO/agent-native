@@ -1,18 +1,17 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Dialog,
+  DialogDescription,
+  DialogHeader,
+  DialogPopup,
+  DialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/dialog";
 import {
   IconPlugConnected,
   IconPlugConnectedX,
   IconX,
 } from "@tabler/icons-react";
-
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 import type { BridgeRegistrationFailureKind } from "./external-preview";
 
@@ -38,7 +37,7 @@ export function LocalNetworkAccessPrompt({
   const isStalePreviewToken = kind === "stalePreviewToken";
   const title = proactive
     ? t("designCanvas.localBridge.permissionPromptTitle", {
-        defaultValue: "Connect your local screens",
+        defaultValue: "Connect your local pages",
       })
     : isStalePreviewToken
       ? "Reconnect this screen" /* i18n-ignore stale local dev preview token title */
@@ -73,12 +72,12 @@ export function LocalNetworkAccessPrompt({
     },
   );
   const permissionHelp = showPermissionHelp ? (
-    <details className="text-xs text-muted-foreground">
+    <details className="text-xs text-fg-muted">
       <summary className="cursor-pointer">{noPromptLabel}</summary>
       <img
         src="/local-network-access-prompt.png"
         alt={permissionSettingsInstructions}
-        className="mt-3 block w-full rounded-md border border-border"
+        className="mt-3 block w-full rounded-md border border-line"
         width={1300}
         height={780}
         loading="lazy"
@@ -87,7 +86,7 @@ export function LocalNetworkAccessPrompt({
       <img
         src="/local-network-access-settings.png"
         alt={permissionSettingsInstructions}
-        className="mt-3 block w-full rounded-md border border-border"
+        className="mt-3 block w-full rounded-md border border-line"
         width={1660}
         height={948}
         loading="lazy"
@@ -98,25 +97,14 @@ export function LocalNetworkAccessPrompt({
   if (proactive) {
     return (
       <>
-        <Dialog defaultOpen>
-          <DialogContent
-            className="sm:max-w-md"
-            overlayClassName="backdrop-blur-[4px]"
-            hideClose
-            onInteractOutside={(event) => event.preventDefault()}
-            onEscapeKeyDown={(event) => event.preventDefault()}
-          >
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label={t("designEditor.close")}
-              className="absolute end-3 top-3 flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              onClick={onDismiss}
-            >
-              <IconX className="size-4" />
-              <span className="sr-only">{t("designEditor.close")}</span>
-            </Button>
+        <Dialog
+          open
+          onOpenChange={(_open, details) => {
+            if (details.reason === "close-press") onDismiss();
+            else details.cancel();
+          }}
+        >
+          <DialogPopup closeLabel={t("designEditor.close")}>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <IconPlugConnected className="size-4" />
@@ -127,12 +115,12 @@ export function LocalNetworkAccessPrompt({
             <img
               src="/local-network-access-permission.png"
               alt={description}
-              className="block w-full rounded-md border border-border"
+              className="block w-full rounded-md border border-line"
               width={1460}
               height={850}
             />
             {permissionHelp}
-          </DialogContent>
+          </DialogPopup>
         </Dialog>
       </>
     );
@@ -140,31 +128,32 @@ export function LocalNetworkAccessPrompt({
 
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex justify-center px-4">
-      <div className="pointer-events-auto relative flex w-full max-w-[22rem] flex-col items-start gap-3 rounded-lg border bg-card p-4 shadow-md">
-        <Button
+      <div className="pointer-events-auto relative flex w-full max-w-[22rem] flex-col items-start gap-3 rounded-lg border bg-surface-raised p-4 shadow-md">
+        <IconButton
           type="button"
           variant="ghost"
-          size="icon"
-          className="absolute right-1.5 top-1.5 size-6"
+          size="sm"
+          className="absolute right-1.5 top-1.5"
           onClick={onDismiss}
+          color="gray"
         >
-          <IconX className="size-3.5" />
+          <IconX />
           <span className="sr-only">
             {
               "Dismiss" /* i18n-ignore transient local dev connect card dismiss */
             }
           </span>
-        </Button>
-        <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent">
+        </IconButton>
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-fill-brand-subtle">
           {isConfirmedUnreachable || isStalePreviewToken ? (
-            <IconPlugConnectedX className="size-4 text-accent-foreground" />
+            <IconPlugConnectedX className="size-4 text-fg-brand" />
           ) : (
-            <IconPlugConnected className="size-4 text-accent-foreground" />
+            <IconPlugConnected className="size-4 text-fg-brand" />
           )}
         </div>
         <div className="flex flex-col gap-0.5 pr-4">
-          <div className="text-sm font-medium text-foreground">{title}</div>
-          <div className="text-xs text-muted-foreground">{description}</div>
+          <div className="text-sm font-medium text-fg">{title}</div>
+          <div className="text-xs text-fg-muted">{description}</div>
         </div>
         {permissionHelp}
         <Button

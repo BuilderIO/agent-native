@@ -16,13 +16,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "../../../ui/popover.js";
-import { Spinner } from "../../../ui/spinner.js";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "../../../ui/tooltip.js";
+import { Spinner } from "./controls.js";
 
 export const CONTEXT_USAGE_WARNING_FRACTION = 0.8;
 

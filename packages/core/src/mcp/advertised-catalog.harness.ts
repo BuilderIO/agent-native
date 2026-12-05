@@ -153,6 +153,45 @@ export function undecidedMcpActions(app: AppCatalog): string[] {
     .sort();
 }
 
+/**
+ * The template's own read-only actions that outside agents can call and whose
+ * MCP App view asks the host for the side panel, which is how `embedApp()`
+ * opens the whole app (`display: "fullscreen"`, its default). A read answers in
+ * text with a link, or shows one piece of the app (`display: "inline"`).
+ * Framework tools such as `open_app` are left out: opening the app when the
+ * user asks is their job.
+ */
+export function readActionsOpeningWholeApp(app: AppCatalog): string[] {
+  const production = app.surfaces.find(
+    ({ surface }) => !surface.dev && surface.codeExecution === "off",
+  );
+  if (!production) {
+    throw new Error(`${app.appId} has no plain production catalog to check.`);
+  }
+  const { config, catalogs } = production;
+  const allowed = new Set(catalogs.full.map((tool) => tool.name));
+  return Object.entries(config.actions)
+    .filter(
+      ([name, entry]) =>
+        app.templateActionNames.has(name) &&
+        allowed.has(name) &&
+        entry.readOnly === true &&
+        asksForSidePanel(entry),
+    )
+    .map(([name]) => name)
+    .sort();
+}
+
+function asksForSidePanel(entry: ActionEntry): boolean {
+  const ui = entry.mcpApp?.resource?._meta?.ui;
+  return (
+    typeof ui === "object" &&
+    ui !== null &&
+    (ui as { preferredDisplayMode?: unknown }).preferredDisplayMode ===
+      "fullscreen"
+  );
+}
+
 export function templateIdsWithAgentChat(): string[] {
   return fs
     .readdirSync(path.join(repoRoot, "templates"), { withFileTypes: true })
@@ -339,6 +378,7 @@ export async function withCatalogClient<T>(
     fullCatalog: boolean;
     fullSurface: boolean;
     inlineMcpApps?: boolean;
+    oauthScopes?: string[];
   },
   inspect: (client: Client) => Promise<T>,
 ): Promise<T> {
@@ -348,7 +388,7 @@ export async function withCatalogClient<T>(
       userEmail: "catalog-contract@example.com",
       orgDomain: undefined,
       orgId: null,
-      oauthScopes: ["mcp:read", "mcp:write"],
+      oauthScopes: request.oauthScopes ?? ["mcp:read", "mcp:write"],
     },
     {
       transport: "http",
@@ -468,13 +508,43 @@ export async function loadAppCatalogs(
   // overlapping first imports of a mocked module can resolve the real one. The
   // real integrations plugin starts retry timers that outlive each app's
   // database, so resolve its mock once before any plugin runs.
+  await import("../server/framework-request-handler.js");
+  await import("../mcp-client/index.js");
+  await import("../jobs/scheduler.js");
   await import("../integrations/plugin.js");
+  await import("../triggers/dispatcher.js");
+  await import("../chat-threads/migrations.js");
+  await import("../server/social-og-image.js");
+  await import("@agent-native/core/labs/server");
+  await import("@agent-native/core/mcp");
+  await import("../mcp/server.js");
+  await import("@agent-native/core/server");
+  const appIds = templateIdsWithAgentChat().filter(
+    (appId) => !only || only.includes(appId),
+  );
+  for (const appId of appIds) {
+    generateActionRegistryForProject(path.join(repoRoot, "templates", appId));
+  }
+  await Promise.all(
+    appIds.flatMap((appId) => {
+      const projectRoot = path.join(repoRoot, "templates", appId);
+      return [
+        import(
+          pathToFileURL(
+            path.join(projectRoot, ".generated/actions-registry.ts"),
+          ).href
+        ),
+        import(
+          pathToFileURL(path.join(projectRoot, "server/plugins/agent-chat.ts"))
+            .href
+        ),
+      ];
+    }),
+  );
   const results: AppCatalog[] = [];
   try {
-    for (const appId of templateIdsWithAgentChat()) {
-      if (only && !only.includes(appId)) continue;
+    for (const appId of appIds) {
       const projectRoot = path.join(repoRoot, "templates", appId);
-      generateActionRegistryForProject(projectRoot);
       const registry = await import(
         pathToFileURL(path.join(projectRoot, ".generated/actions-registry.ts"))
           .href

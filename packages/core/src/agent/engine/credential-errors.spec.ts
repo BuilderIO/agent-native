@@ -92,7 +92,7 @@ describe("LLM credential error helpers", () => {
   it("formats agent-specific copy without provider env vars", () => {
     const message = formatLlmCredentialErrorMessage({ agentName: "Slides" });
     expect(message).toContain("Slides agent");
-    expect(message).toContain("Settings > Agent > AI providers");
+    expect(message).toContain("connect prompt");
     expect(message).not.toContain("ANTHROPIC_API_KEY");
   });
 });
@@ -115,5 +115,25 @@ describe("provider copy and the run's own reason", () => {
     expect(LLM_NO_OWNER_CONTEXT_MESSAGE).not.toBe(
       LLM_MISSING_CREDENTIALS_MESSAGE,
     );
+  });
+
+  describe("peer not-connected guidance", () => {
+    it("never names a settings menu path for a peer app", () => {
+      const message = formatLlmCredentialErrorMessage({ agentName: "Slides" });
+      expect(message).not.toMatch(/Settings\s*[>\u2192]/i);
+      expect(message).not.toContain("AI providers");
+      expect(message).toContain("Slides");
+      expect(message).toContain("connect prompt");
+    });
+
+    it("deep links to the peer's LLM settings when its URL is known", () => {
+      const message = formatLlmCredentialErrorMessage({
+        agentName: "Mail",
+        connectUrl: "https://mail.example.test/",
+      });
+      expect(message).toContain("https://mail.example.test/settings/model#llm");
+      expect(message).toContain("Settings > Agent > AI providers");
+      expect(message).toContain("Mail app");
+    });
   });
 });

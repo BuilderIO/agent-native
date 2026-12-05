@@ -25,6 +25,8 @@ import {
   isDocsPath,
   isGuardScopedScriptPath,
   isInstructionPath,
+  isRootPackageJsonStandaloneScriptsOnly,
+  isStandaloneToolScriptPath,
   isWorkspacePath,
   normalizeChangedPath,
   runtimeSourceChangesInTestTitledPr,
@@ -144,6 +146,64 @@ test("normalizes paths from git output", () => {
   assert.equal(
     normalizeChangedPath("packages\\docs\\README.md"),
     "packages/docs/README.md",
+  );
+});
+
+test("keeps standalone end-to-end runners on their own checks and retains helper unit coverage", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "standalone-e2e-scope-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const path of [
+    "templates/analytics-2/e2e/thread-layout.ts",
+    "templates/mail/e2e/daily/run.ts",
+    "packages/core/e2e/run.ts",
+    "community-templates/demo/e2e/run.ts",
+  ]) {
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), "console.log(process.argv.slice(2));");
+    const scope = classifyChangedPaths([path], [], root);
+    assert.equal(scope.full, false, path);
+    assert.equal(scope.checks.fast_tests, false, path);
+    assert.equal(scope.checks.lint, true, path);
+    assert.equal(scope.checks.typecheck, true, path);
+    assert.equal(scope.checks.build, true, path);
+    for (const production of [
+      "templates/mail/actions/send-email.ts",
+      "templates/mail/actions/e2e/inspect-catalog.ts",
+      "packages/core/src/mcp/server.ts",
+    ]) {
+      assert.equal(
+        classifyChangedPaths([path, production], [], root).checks.fast_tests,
+        true,
+        production,
+      );
+    }
+  }
+  for (const source of [
+    "export const args = process.argv.slice(2);",
+    "export async function prepare() {}",
+    "console.log('loaded');",
+    "console.log('process.argv');",
+    "/* process.argv */ console.log('loaded');",
+    "console.log(/process.argv/);",
+  ]) {
+    const helper = "templates/mail/e2e/helper.ts";
+    writeFileSync(join(root, helper), source);
+    assert.equal(
+      classifyChangedPaths([helper], [], root).checks.fast_tests,
+      true,
+      source,
+    );
+  }
+  assert.equal(
+    classifyChangedPaths(["templates/mail/e2e/unreadable.ts"], [], root).checks
+      .fast_tests,
+    true,
+  );
+  assert.equal(
+    classifyChangedPaths([
+      "templates/design/e2e/pre-auth-session-replay-smoke.spec.ts",
+    ]).checks.pre_auth_session_replay_e2e,
+    true,
   );
 });
 
@@ -578,6 +638,7 @@ test("keeps slow app lanes scoped on full CI tooling changes", () => {
       "slides_text_surface_e2e",
       "slides_authoring_e2e",
       "slides_oracle",
+      "storybook_tests",
     ] as const) {
       assert.equal(scope.checks[check], false, `${path}: ${check}`);
     }
@@ -2279,12 +2340,23 @@ test("the Design interaction gate runs the bounded regression acceptance cases",
   );
   assert.match(
     changedSpecRegressions,
-    /--shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
+    /playwright-balanced-shard\.ts --shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
     "changed-spec diagnostics must shard across the whole sized matrix",
+  );
+  assert.equal(
+    changedSpecRegressions.match(/--grep-invert "\$dedicated_lane_tests"/g)
+      ?.length,
+    2,
+    "the shard listing and the shard run must both exclude dedicated-lane tests",
+  );
+  assert.match(
+    changedSpecRegressions,
+    /--test-list "\$shard_tests_file"/,
+    "each diagnostic shard must run exactly its balanced test list",
   );
   assert.ok(
     changedSpecRegressions.includes(
-      "--grep-invert '(a drawn empty Frame refreshes its inspector after auto layout|sizing mode actions survive the selected layer route update)$|vertical center and trailing insertion keep held guides and exact reload geometry$'",
+      "dedicated_lane_tests='(a drawn empty Frame refreshes its inspector after auto layout|sizing mode actions survive the selected layer route update)$|vertical center and trailing insertion keep held guides and exact reload geometry$'",
     ),
     "the long music-app and vertical auto-layout tests must run only in dedicated lanes",
   );
@@ -2746,7 +2818,7 @@ test("keeps every changed Design E2E spec in visible diagnostic shards", () => {
   );
   assert.match(
     diagnosticJob,
-    /--shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
+    /playwright-balanced-shard\.ts --shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
     "changed specs must be covered across every shard in the matrix",
   );
   const fastTestsStart = workflow.indexOf("  fast-tests:\n");
@@ -3452,7 +3524,7 @@ test("a deleted Design E2E path runs only changed-spec diagnostics", () => {
     ["pnpm-lock.yaml"],
     [],
     process.cwd(),
-    ["templates/design/e2e/home-system-selection.spec.ts"],
+    ["templates/design/e2e/interaction-landing-page-build.spec.ts"],
   );
   assert.equal(
     fullRunWithDeletedShard.checks.design_canvas_broad_workflows,
@@ -3461,10 +3533,42 @@ test("a deleted Design E2E path runs only changed-spec diagnostics", () => {
   assert.deepEqual(fullRunWithDeletedShard.designCanvasBroadWorkflowShards, [
     "ai-sidebar-loopback",
     "music-app-workflow",
-    "landing-page-build",
     "autolayout-vertical-center-trailing",
   ]);
 });
+
+test(
+  "CI names only E2E specs that exist",
+  { skip: process.env.CI_CHANGE_SCOPE_COLD_FIXTURE === "1" },
+  () => {
+    const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+    const missing: string[] = [];
+    for (const step of workflow.split("\n      - name: ")) {
+      const directory = step.match(/^\s+working-directory: (\S+)$/m)?.[1];
+      if (!directory) continue;
+      for (const [spec] of step.matchAll(
+        /(?<![\w./-])e2e\/[\w.-]+\.spec\.ts/g,
+      )) {
+        if (!existsSync(join(directory, spec))) {
+          missing.push(`.github/workflows/ci.yml: ${directory}/${spec}`);
+        }
+      }
+    }
+    for (const source of [
+      ".github/workflows/ci.yml",
+      "scripts/ci-change-scope.ts",
+    ]) {
+      // source-read-ok: the spec paths CI and the classifier name are the subject, checked against the tree
+      const text = readFileSync(source, "utf8");
+      for (const [spec] of text.matchAll(
+        /(?:templates|packages)\/[\w-]+\/e2e\/[\w.-]+\.spec\.ts/g,
+      )) {
+        if (!existsSync(spec)) missing.push(`${source}: ${spec}`);
+      }
+    }
+    assert.deepEqual(missing, []);
+  },
+);
 
 test("a non-empty selector with only deleted specs resolves to a no-op", () => {
   const removed = "templates/design/e2e/removed-by-this-change.spec.ts";
@@ -3776,6 +3880,7 @@ test("selects the Content two-tab convergence lane for its runtime dependencies"
     "templates/content/server/db/schema.ts",
     "templates/content/server/plugins/auth.ts",
     "templates/content/shared/document-intent-merge.ts",
+    "templates/content/shared/body-rebase.ts",
     "templates/content/shared/content-editor-structural-schema.generated.json",
     "templates/content/agent-native.config.ts",
     "templates/content/package.json",
@@ -3913,6 +4018,20 @@ test("selects the Content two-tab convergence lane for its runtime dependencies"
 test("scopes Content DB tests to Content and shared database runtime changes", () => {
   for (const path of [
     "templates/content/actions/update-document.ts",
+    "templates/content/actions/query-content-database-items.ts",
+    "templates/content/actions/_database-navigation.ts",
+    "templates/content/actions/_content-database-personal-view.ts",
+    "templates/content/actions/_content-space-access.ts",
+    "templates/content/actions/_database-utils.ts",
+    "templates/content/actions/_document-state-restore.ts",
+    "templates/content/actions/get-document-history-change.ts",
+    "templates/content/actions/undo-document-change.ts",
+    "templates/content/shared/body-rebase.ts",
+    "packages/core/src/settings/store.ts",
+    "packages/core/src/settings/index.ts",
+    "packages/core/src/org/federation.ts",
+    "packages/core/src/org/membership.ts",
+    "packages/core/src/org/index.ts",
     "templates/content/server/db/schema.ts",
     "templates/content/actions/update-document.db.test.ts",
     "templates/content/acceptance/one-stored-form.db.test.ts",
@@ -4022,10 +4141,17 @@ test("selects Core integration E2E for its runtime dependencies and specs", () =
     "packages/core/src/server/core-routes-plugin.ts",
     "packages/core/src/server/action-routes.ts",
     "packages/core/src/server/embedded.ts",
+    "packages/core/src/server/ssr-handler.ts",
+    "packages/core/src/shared/cache-control.ts",
+    "packages/core/src/shared/route-chunk-recovery-bootstrap.ts",
     "packages/core/src/extensions/session-replay-iframe.ts",
     "packages/core/src/mcp/script-writes.ts",
+    "packages/core/src/client/route-chunk-recovery.ts",
+    "packages/core/src/client/route-chunk-recovery.e2e.spec.ts",
     "packages/core/src/client/session-replay-iframe.e2e.spec.ts",
     "packages/core/src/mcp/script-receipt-fence.postgres.integration.spec.ts",
+    "packages/core/src/db/leases.postgres.integration.spec.ts",
+    "packages/core/src/application-state/store.ts",
     "packages/core/src/server/embedded.integration.spec.ts",
     "templates/analytics/scripts/journey-capture-iframe-audit.ts",
     "templates/design/app/components/templates/TemplatePreview.tsx",
@@ -4347,23 +4473,25 @@ test("keeps workspace selectors when instructions change with a template", () =>
   assert.equal(scope.checks.qa_static, true);
 });
 
-test("runs guard scripts and root script tests in the guards job only", () => {
-  for (const path of [
-    "scripts/guard-no-drizzle-push.mjs",
-    "scripts/guard-agentkit-stream-ownership.test.ts",
-    "scripts/lib/guard-run-summary.ts",
-    "scripts/neon-transfer-alert.spec.ts",
-    "scripts/trusted-acceptance/controller.spec.ts",
-    "scripts/serverless-function-baseline.json",
-  ]) {
+test("scopes guard scripts and root script tests", () => {
+  for (const [path, typecheck] of [
+    ["scripts/guard-no-drizzle-push.mjs", false],
+    ["scripts/guard-mobile-build-paths.ts", true],
+    ["scripts/guard-agentkit-stream-ownership.test.ts", true],
+    ["scripts/lib/guard-run-summary.ts", true],
+    ["scripts/neon-transfer-alert.spec.ts", true],
+    ["scripts/trusted-acceptance/controller.spec.ts", true],
+    ["scripts/serverless-function-baseline.json", false],
+  ] as const) {
     assert.equal(isGuardScopedScriptPath(path), true, path);
     const scope = classifyChangedPaths([path]);
     assert.equal(scope.full, false, path);
+    assert.equal(scope.checks.typecheck, typecheck, path);
     assert.deepEqual(
       Object.entries(scope.checks)
         .filter(([, enabled]) => enabled)
         .map(([name]) => name),
-      ["lint", "guards"],
+      typecheck ? ["lint", "typecheck", "guards"] : ["lint", "guards"],
       path,
     );
   }
@@ -4468,12 +4596,16 @@ test("selects the release workflow test when the publish workflow changes", () =
   ]);
 });
 
-test("selects the feedback proof workflow test when its workflow changes", () => {
-  const scope = classifyChangedPaths([
-    ".github/workflows/feedback-fix-proof.yml",
-  ]);
+test("scopes qa_static_apps to changed template slugs for template-only edits", () => {
+  const scoped = classifyChangedPaths(["templates/mail/app/routes/home.tsx"]);
+  assert.equal(scoped.checks.qa_static, true);
+  assert.deepEqual(scoped.qaStaticApps, ["mail"]);
 
-  assert.deepEqual(scope.scriptTests, ["scripts/feedback-fix-proof.test.ts"]);
+  const full = classifyChangedPaths([
+    "templates/mail/app/routes/home.tsx",
+    "packages/core/src/index.ts",
+  ]);
+  assert.deepEqual(full.qaStaticApps, []);
 });
 
 test("selects the feedback proof contract test when CI changes", () => {
@@ -4631,6 +4763,82 @@ test("runs the oracle ratchet only for changes that can alter test modes", () =>
   }
 });
 
+void test("runs story tests for the stories, the source they render, and their config", () => {
+  for (const path of [
+    "packages/toolkit/dev/stories/components/button.stories.tsx",
+    "packages/toolkit/dev/foundations/themes.tsx",
+    "packages/toolkit/.storybook/preview.tsx",
+    "packages/toolkit/src/ui/base-ui/table.tsx",
+    "packages/toolkit/src/app/settings/SettingsSection.tsx",
+    "packages/design-system/css/parts/table.css",
+    "packages/design-system/src/index.ts",
+    "packages/toolkit/vitest.storybook.config.ts",
+    "packages/toolkit/package.json",
+  ]) {
+    assert.equal(
+      classifyChangedPaths([path]).checks.storybook_tests,
+      true,
+      path,
+    );
+  }
+  for (const path of [
+    "packages/toolkit/src/ui/base-ui/table.spec.tsx",
+    "packages/design-system/src/palette.test.ts",
+    "packages/toolkit/vitest.config.ts",
+    "packages/core/src/feature-flags/registry.ts",
+    "templates/calendar/app/routes/index.tsx",
+    "packages/design-system/README.md",
+  ]) {
+    assert.equal(
+      classifyChangedPaths([path]).checks.storybook_tests,
+      false,
+      path,
+    );
+  }
+  for (const path of [
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "package.json",
+  ]) {
+    assert.equal(
+      classifyChangedPaths([path]).checks.storybook_tests,
+      true,
+      `full run: ${path}`,
+    );
+  }
+  assert.equal(classifyChangedPaths([]).checks.storybook_tests, true);
+  assert.equal(
+    classifyChangedPaths(["scripts/ci-change-scope.ts"]).checks.storybook_tests,
+    false,
+    "tooling-only full run",
+  );
+  const ownWorkflow = classifyChangedPaths([
+    ".github/workflows/storybook-tests.yml",
+  ]);
+  assert.equal(ownWorkflow.full, true);
+  assert.equal(ownWorkflow.checks.storybook_tests, true, "its own workflow");
+});
+
+void test("the Storybook workflow records on main only paths that run story tests on a PR", () => {
+  // source-read-ok: the workflow's push paths are the subject, checked against the classifier.
+  const workflow = readFileSync(
+    ".github/workflows/storybook-tests.yml",
+    "utf8",
+  );
+  const paths = [...workflow.matchAll(/^ {6}- "([^"]+)"$/gmu)].flatMap(
+    ([, path]) => (path ? [path] : []),
+  );
+  assert.ok(paths.length > 0, "missing push paths");
+  for (const path of paths) {
+    const sample = path.replace(/\*\*$/u, "x/y.tsx");
+    assert.equal(
+      classifyChangedPaths([sample]).checks.storybook_tests,
+      true,
+      `${path} records a baseline on main but runs no story tests on a PR`,
+    );
+  }
+});
+
 test("runs the execution-lease model check for its model, script, and covered code", () => {
   for (const path of [
     "verification/execution-lease/ExecutionLease.tla",
@@ -4740,6 +4948,7 @@ test(
         ".github/workflows/slides-authoring-nightly.yml",
         ".github/workflows/slides-authoring-image.yml",
         ".github/workflows/email-workflow-failures.yml",
+        ".github/workflows/storybook-tests.yml",
         ".github/actions/slides-authoring-shard/action.yml",
         ".github/actions/slides-authoring-image/action.yml",
         "docker/ci-slides-authoring/Dockerfile",
@@ -4813,6 +5022,53 @@ test(
   },
 );
 
+test("Design server lib edits do not select browser E2E shards", () => {
+  const pr10069 = classifyChangedPaths([
+    "templates/design/changelog/2026-11-28-coding-handoffs-preserve-jsx-and-tsx-source-when-a-design-ha.md",
+    "templates/design/server/lib/coding-handoff.test.ts",
+    "templates/design/server/lib/coding-handoff.ts",
+  ]);
+  assert.equal(pr10069.full, false);
+  assert.deepEqual(pr10069.designCanvasE2eSpecs, []);
+  assert.deepEqual(pr10069.designCanvasE2eDiagnosticShards, []);
+  assert.deepEqual(pr10069.designCanvasBroadWorkflowShards, []);
+});
+
+test("Design UI, route, helper, and spec edits still select Design E2E", () => {
+  const allSpecs = readdirSync("templates/design/e2e")
+    .filter((name) => /\.(?:spec|test)\.[cm]?[jt]sx?$/u.test(name))
+    .map((name) => `templates/design/e2e/${name}`)
+    .filter((path) => !path.includes("pre-auth-session-replay-smoke"))
+    .sort();
+  const allShards = designCanvasE2eDiagnosticShardsFor(allSpecs, process.cwd());
+  assert.ok(allSpecs.length > 0 && allShards.length > 0);
+  for (const path of [
+    "templates/design/e2e/helpers.ts",
+    "templates/design/app/components/design/EditPanel.tsx",
+    "templates/design/shared/canvas-math.ts",
+    "templates/design/actions/edit-design.ts",
+    "templates/design/server/handlers/design.ts",
+    "scripts/playwright-balanced-shard.ts",
+  ]) {
+    const scope = classifyChangedPaths([path]);
+    assert.deepEqual(scope.designCanvasE2eSpecs, allSpecs, path);
+    assert.deepEqual(scope.designCanvasE2eDiagnosticShards, allShards, path);
+  }
+  const mixed = classifyChangedPaths([
+    "templates/design/server/lib/coding-handoff.ts",
+    "templates/design/e2e/helpers.ts",
+  ]);
+  assert.deepEqual(mixed.designCanvasE2eSpecs, allSpecs);
+  const spec = classifyChangedPaths([
+    "templates/design/server/lib/coding-handoff.ts",
+    "templates/design/e2e/z-order-behavior.spec.ts",
+  ]);
+  assert.deepEqual(spec.designCanvasE2eSpecs, [
+    "templates/design/e2e/z-order-behavior.spec.ts",
+  ]);
+  assert.equal(spec.designCanvasE2eDiagnosticShards.length, 1);
+});
+
 test("sizes changed-spec diagnostic shards to the selected tests", () => {
   const root = mkdtempSync(join(tmpdir(), "design-diagnostic-shards-"));
   try {
@@ -4850,4 +5106,134 @@ test("sizes changed-spec diagnostic shards to the selected tests", () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("scopes allowlisted standalone tool scripts and isolated root package.json script entries", () => {
+  assert.equal(isStandaloneToolScriptPath("scripts/repo-map.ts"), true);
+  assert.equal(isStandaloneToolScriptPath("scripts/ci-change-scope.ts"), false);
+
+  const scriptOnly = classifyChangedPaths([
+    "scripts/repo-map.ts",
+    "scripts/repo-map.test.ts",
+  ]);
+  assert.equal(scriptOnly.full, false);
+  assert.equal(scriptOnly.checks.lint, true);
+  assert.equal(scriptOnly.checks.guards, true);
+  assert.equal(scriptOnly.checks.fast_tests, false);
+  assert.equal(scriptOnly.checks.verify_execution_lease, false);
+  assert.equal(scriptOnly.checks.design_canvas_core_regression, false);
+
+  const basePkg = JSON.stringify({
+    name: "agent-native",
+    scripts: { build: "pnpm -r build", lint: "oxlint" },
+    devDependencies: { typescript: "^5.8.0" },
+  });
+  const headStandalonePkg = JSON.stringify({
+    name: "agent-native",
+    scripts: {
+      build: "pnpm -r build",
+      lint: "oxlint",
+      "repo-map": "node --experimental-strip-types scripts/repo-map.ts",
+    },
+    devDependencies: { typescript: "^5.8.0" },
+  });
+  assert.equal(
+    isRootPackageJsonStandaloneScriptsOnly(basePkg, headStandalonePkg),
+    true,
+  );
+
+  const scopedWithPkg = classifyChangedPaths(
+    ["package.json", "scripts/repo-map.ts", "scripts/repo-map.test.ts"],
+    [],
+    process.cwd(),
+    [],
+    [],
+    { rootPackageJsonStandaloneScriptsOnly: true },
+  );
+  assert.equal(scopedWithPkg.full, false);
+  assert.equal(scopedWithPkg.checks.lint, true);
+  assert.equal(scopedWithPkg.checks.guards, true);
+  assert.equal(scopedWithPkg.checks.fast_tests, false);
+  assert.equal(scopedWithPkg.checks.verify_execution_lease, false);
+  assert.equal(scopedWithPkg.checks.design_canvas_broad_workflows, false);
+
+  const defaultPkg = classifyChangedPaths([
+    "package.json",
+    "scripts/repo-map.ts",
+  ]);
+  assert.equal(defaultPkg.full, true);
+
+  const headDepChange = JSON.stringify({
+    name: "agent-native",
+    scripts: {
+      build: "pnpm -r build",
+      lint: "oxlint",
+      "repo-map": "node --experimental-strip-types scripts/repo-map.ts",
+    },
+    devDependencies: { typescript: "^5.9.0" },
+  });
+  assert.equal(
+    isRootPackageJsonStandaloneScriptsOnly(basePkg, headDepChange),
+    false,
+  );
+
+  const headBuildScriptChange = JSON.stringify({
+    name: "agent-native",
+    scripts: {
+      build: "node --experimental-strip-types scripts/repo-map.ts",
+      lint: "oxlint",
+    },
+    devDependencies: { typescript: "^5.8.0" },
+  });
+  assert.equal(
+    isRootPackageJsonStandaloneScriptsOnly(basePkg, headBuildScriptChange),
+    false,
+  );
+
+  const headUnknownScript = JSON.stringify({
+    name: "agent-native",
+    scripts: {
+      build: "pnpm -r build",
+      lint: "oxlint",
+      custom: "node scripts/unknown.ts",
+    },
+    devDependencies: { typescript: "^5.8.0" },
+  });
+  assert.equal(
+    isRootPackageJsonStandaloneScriptsOnly(basePkg, headUnknownScript),
+    false,
+  );
+
+  const headShellChain = JSON.stringify({
+    name: "agent-native",
+    scripts: {
+      build: "pnpm -r build",
+      lint: "oxlint",
+      "repo-map": "node scripts/repo-map.ts && rm -rf /",
+    },
+    devDependencies: { typescript: "^5.8.0" },
+  });
+  assert.equal(
+    isRootPackageJsonStandaloneScriptsOnly(basePkg, headShellChain),
+    false,
+  );
+
+  assert.equal(
+    isRootPackageJsonStandaloneScriptsOnly(basePkg, "{not-json"),
+    false,
+  );
+
+  const withLeaseCovered = classifyChangedPaths(
+    [
+      "package.json",
+      "scripts/repo-map.ts",
+      "scripts/verify-execution-lease.ts",
+    ],
+    [],
+    process.cwd(),
+    [],
+    [],
+    { rootPackageJsonStandaloneScriptsOnly: true },
+  );
+  assert.equal(withLeaseCovered.checks.verify_execution_lease, true);
 });

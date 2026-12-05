@@ -50,7 +50,9 @@ export default defineAction({
   http: false,
   run: async (args) => {
     if (!args.view && !args.deckId) {
-      throw new Error("At least --view or --deckId is required.");
+      fail("At least --view or --deckId is required.", {
+        errorCode: "action_invalid_parameters",
+      });
     }
     if (
       args.view === "templates" &&

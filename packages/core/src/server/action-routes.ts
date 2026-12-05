@@ -9,6 +9,7 @@ import {
   getQuery,
   getHeader,
   readBody as readH3Body,
+  type H3Event,
 } from "h3";
 
 import { verifyA2ATokenWithClaims } from "../a2a-claims.js";
@@ -20,9 +21,11 @@ import {
 import {
   actionCallIntent,
   ActionContractError,
+  assertNoNulByteActionArgs,
   isActionContractError,
   isActionExposedToExternalAgents,
   isAgentActionStopError,
+  isAuthoredActionError,
   failedCallEmitsChange,
   recordInvalidActionCall,
   preparedCallArguments,
@@ -67,6 +70,7 @@ import {
   ACTION_CHANGE_MARKER_HEADER,
 } from "../shared/action-change-marker-header.js";
 import {
+  ACTION_EXECUTION_FAILED_ERROR_CODE,
   LLM_PROVIDER_MISSING_ERROR_CODE,
   LLM_PROVIDER_MISSING_STATUS,
   UI_CAPABILITY_REQUIRED_ERROR_CODE,
@@ -294,6 +298,21 @@ function isFrontendActionRequest(event: any): boolean {
   } catch {
     return false;
   }
+}
+
+function isAppPageRequest(
+  event: H3Event,
+  caller: ActionCaller,
+  userEmail: string | undefined,
+  embedded: boolean,
+): boolean {
+  return (
+    caller === "frontend" &&
+    !!userEmail &&
+    !embedded &&
+    !getHeader(event, "authorization") &&
+    hasSameOriginBrowserEvidence(event)
+  );
 }
 
 /**
@@ -546,6 +565,21 @@ const LLM_CREDENTIAL_TERM_RE =
  * absent: the agent engine's broader `isLlmCredentialError` also matches "LLM
  * response missing required field", a real bug that must stay a captured 500.
  */
+function isPgInvalidNulByteError(error: unknown): boolean {
+  if (
+    isActionContractError(error) ||
+    isAgentActionStopError(error) ||
+    isMarkedExpectedError(error)
+  ) {
+    return false;
+  }
+  const codes = [
+    (error as { code?: unknown } | null | undefined)?.code,
+    (error as { cause?: { code?: unknown } } | null | undefined)?.cause?.code,
+  ];
+  return codes.some((code) => code === "22021" || code === "22P05");
+}
+
 function isLlmProviderMissingError(error: unknown): boolean {
   if (
     isActionContractError(error) ||
@@ -830,7 +864,7 @@ function mountActionRoutesInternal(
         setResponseHeader(
           event,
           "Access-Control-Expose-Headers",
-          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
+          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
         );
 
         const isFrontendMutation =
@@ -1423,6 +1457,9 @@ function mountActionRoutesInternal(
             ...(requestId ? { requestId } : {}),
             userEmail,
             provenUiRequest,
+            appPageRequest:
+              provenUiRequest ||
+              isAppPageRequest(event, requestCaller, userEmail, embedded),
             ...(verifiedServiceIdentity &&
             verifiedServiceIdentity.userEmail.trim().toLowerCase() ===
               userEmail?.trim().toLowerCase() &&
@@ -1529,7 +1566,6 @@ function mountActionRoutesInternal(
               callArgs: unknown,
               result: unknown,
             ) => {
-              if (runContext?.caller === "mcp-widget") return;
               const markerLanded = await notifyActionChangeForResponse({
                 actionName: name,
                 ...actionChangeResource(entry, callArgs, result),
@@ -1558,6 +1594,9 @@ function mountActionRoutesInternal(
                   errorCode: "invalid_action_request_body",
                   statusCode: 400,
                 });
+              }
+              if (!entry.schema) {
+                assertNoNulByteActionArgs(params);
               }
               if (directoryWidgetReadAllowed) {
                 const normalizedArgs =
@@ -1827,9 +1866,11 @@ function mountActionRoutesInternal(
                 );
               }
               const msg = err?.message ?? String(err);
-              const isValidationError = msg.startsWith(
-                "Invalid action parameters",
-              );
+              const authoredRefusal = isAuthoredActionError(err);
+              const pgNulByteError = isPgInvalidNulByteError(err);
+              const isValidationError =
+                !authoredRefusal &&
+                (msg.startsWith("Invalid action parameters") || pgNulByteError);
               const explicitStatus =
                 typeof err?.statusCode === "number"
                   ? err.statusCode
@@ -1922,6 +1963,13 @@ function mountActionRoutesInternal(
                   isActionContractError(err) ||
                   isAgentActionStopError(err) ||
                   markedExpected;
+                if (authoredRefusal && status >= 400 && status < 500) {
+                  setResponseHeader(
+                    event,
+                    "X-Agent-Native-Action-Message",
+                    "1",
+                  );
+                }
                 const errorCode =
                   typeof err?.errorCode === "string" && err.errorCode.length > 0
                     ? err.errorCode
@@ -1940,7 +1988,7 @@ function mountActionRoutesInternal(
                     : undefined;
                 return {
                   error:
-                    privateAction && isValidationError
+                    pgNulByteError || (privateAction && isValidationError)
                       ? "Invalid action parameters"
                       : msg,
                   ...(errorCode === undefined ? {} : { errorCode }),
@@ -1973,7 +2021,7 @@ function mountActionRoutesInternal(
               });
               return {
                 error: "Internal server error",
-                errorCode: "action_execution_failed",
+                errorCode: ACTION_EXECUTION_FAILED_ERROR_CODE,
               };
             }
           },

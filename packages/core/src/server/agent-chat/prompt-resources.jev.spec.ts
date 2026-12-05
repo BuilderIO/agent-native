@@ -184,7 +184,268 @@ describe("resource skill reference selection and bounded refill", () => {
     );
   }
 
-  it("filters supporting paths before hydration while preserving flat Markdown skills and invocation-time config", async () => {
+  it.each([true, false])(
+    "inlines every Required skill in compact context with runtime tool hints set to %s",
+    async (runtimeToolHints) => {
+      defineAppConfig({ agent: { promptSkills: { maxEntries: 1 } } });
+      const orgId = "org-1";
+      const organizationSkills = Array.from({ length: 41 }, (_, index) =>
+        candidate(index, "", "__organization__:" + orgId),
+      );
+      const last = candidate(41, "", "__workspace__:__organization__:" + orgId);
+      const required = [...organizationSkills, last];
+      const instructions =
+        "Check source freshness. ".repeat(2200) + "Record the query evidence.";
+      last.content += "\n" + instructions;
+      catalog([...required, candidate(42)]);
+      mocks.readSkillChoices.mockResolvedValue({
+        switches: {},
+        marks: Object.fromEntries(
+          required.map(({ owner, path }) => [
+            (owner === last.owner ? "workspace:" : "organization:") + path,
+            "required",
+          ]),
+        ),
+      });
+
+      const prompt = await loadResourcesForPrompt(
+        "user@example.test",
+        true,
+        undefined,
+        orgId,
+        { runtimeToolHints },
+      );
+      const applied = promptResourceManifestSections(prompt).filter(
+        (section) =>
+          section.governance === "required" &&
+          section.sourceRef?.path?.startsWith("skills/"),
+      );
+      expect(applied.map(({ sourceRef }) => sourceRef?.path)).toEqual(
+        required.map(({ path }) => path),
+      );
+      expect(applied.at(-1)?.content).toContain(instructions);
+      expect(prompt).not.toContain("Body candidate-042");
+    },
+  );
+
+  it.each([1, 3, 60, 240, 500])(
+    "applies a resource ceiling of %i and stops when full",
+    async (maxEntries) => {
+      defineAppConfig({ agent: { promptSkills: { maxEntries } } });
+      const entries = Array.from({ length: maxEntries + 41 }, (_, index) =>
+        candidate(index),
+      );
+      catalog(entries);
+      const prompt = await loadResourcesForPrompt("user@example.test");
+      expect(skillNames(prompt)).toEqual(
+        entries.slice(0, maxEntries).map((entry) => entry.id),
+      );
+      const attempts = Math.ceil(maxEntries / 40) * 40;
+      expect(mocks.resourceGet).toHaveBeenCalledTimes(attempts);
+      expect(prompt).toContain(
+        `incomplete after ${attempts} candidate read attempts`,
+      );
+      expect(prompt.includes("more skills omitted")).toBe(
+        maxEntries % 40 !== 0,
+      );
+    },
+  );
+
+  it.each([
+    [100, 160, 280],
+    [240, 160, 400],
+  ])(
+    "retains refill headroom for target %i after %i exclusions",
+    async (maxEntries, excluded, attempts) => {
+      defineAppConfig({ agent: { promptSkills: { maxEntries } } });
+      const entries = Array.from({ length: attempts }, (_, index) =>
+        candidate(index, index < excluded ? "scope: dev" : ""),
+      );
+      catalog(entries);
+      const prompt = await loadResourcesForPrompt("user@example.test");
+      expect(skillNames(prompt)).toEqual(
+        entries.slice(excluded, excluded + maxEntries).map((entry) => entry.id),
+      );
+      expect(mocks.resourceGet).toHaveBeenCalledTimes(attempts);
+      expect(prompt).not.toContain("uninspected candidates remain");
+      expect(prompt.includes("more skills omitted")).toBe(
+        excluded + maxEntries < attempts,
+      );
+    },
+  );
+
+  it.each([
+    [1, 200],
+    [100, 280],
+    [240, 400],
+  ])(
+    "exhausts the additive guard for target %i at %i attempts",
+    async (maxEntries, attempts) => {
+      defineAppConfig({ agent: { promptSkills: { maxEntries } } });
+      const entries = Array.from({ length: attempts + 41 }, (_, index) =>
+        candidate(index, "scope: dev"),
+      );
+      catalog(entries);
+      const prompt = await loadResourcesForPrompt("user@example.test");
+      expect(mocks.resourceGet).toHaveBeenCalledTimes(attempts);
+      expect(skillNames(prompt)).toEqual([]);
+      expect(prompt).toContain(
+        `incomplete after ${attempts} candidate read attempts; uninspected candidates remain.`,
+      );
+      expect(prompt).not.toContain("more skills omitted");
+      expect(prompt).not.toContain(
+        "The following workspace skills are available",
+      );
+    },
+  );
+
+  it.each([1, 8, 500])(
+    "applies description limit %i to normalized and missing descriptions at invocation time",
+    async (maxDescriptionChars) => {
+      const entries = [candidate(0), candidate(1), candidate(2)];
+      entries[0].content = entries[0].content.replace(
+        "Short workflow.",
+        `  ${"x".repeat(240)}   tail  `,
+      );
+      entries[1].content = entries[1].content.replace(
+        "description: Short workflow.\n",
+        "",
+      );
+      entries[2].content = entries[2].content.replace(
+        "Short workflow.",
+        "Read   this   carefully!",
+      );
+      catalog(entries);
+      const defaultPrompt = await loadResourcesForPrompt("user@example.test");
+      expect(defaultPrompt).toContain(`${"x".repeat(179)}….`);
+      defineAppConfig({
+        agent: { promptSkills: { maxEntries: 3, maxDescriptionChars } },
+      });
+      const prompt = await loadResourcesForPrompt("user@example.test");
+      const expected =
+        maxDescriptionChars === 500
+          ? `${"x".repeat(240)} tail.`
+          : `${"x".repeat(maxDescriptionChars - 1)}….`;
+      expect(prompt).toContain(` - ${expected} Use`);
+      expect(prompt).toContain(
+        maxDescriptionChars === 500
+          ? " - (no description). Use"
+          : maxDescriptionChars === 1
+            ? " - …. Use"
+            : " - (no des…. Use",
+      );
+      expect(prompt).toContain(
+        maxDescriptionChars === 500
+          ? " - Read this carefully! Use"
+          : maxDescriptionChars === 1
+            ? " - …. Use"
+            : " - Read th…. Use",
+      );
+      expect(skillNames(prompt)).toEqual(entries.map((entry) => entry.id));
+    },
+  );
+
+  it("filters supporting paths before the configured ceiling and hydration budget", async () => {
+    defineAppConfig({
+      agent: { promptSkills: { maxEntries: 1, includeSupportingFiles: false } },
+    });
+    const references = Array.from({ length: 240 }, (_, index) => ({
+      ...candidate(index),
+      path: `skills/topic/references/${index}.md`,
+    }));
+    const entry = candidate(240);
+    catalog([...references, entry]);
+    const prompt = await loadResourcesForPrompt("user@example.test");
+    expect(skillNames(prompt)).toEqual([entry.id]);
+    expect(mocks.resourceGet).toHaveBeenCalledExactlyOnceWith(entry.id, {
+      orgId: null,
+    });
+    expect(prompt).not.toContain("uninspected candidates remain");
+  });
+
+  it("keeps readerless bodies above 40 with the independent 6000-character body budget", async () => {
+    defineAppConfig({
+      agent: { promptSkills: { maxEntries: 45, maxDescriptionChars: 1 } },
+    });
+    const entries = Array.from({ length: 46 }, (_, index) => candidate(index));
+    entries[0].content = "a".repeat(6000) + "BODY_TAIL";
+    catalog(entries);
+    const prompt = await loadResourcesForPrompt(
+      "user@example.test",
+      false,
+      undefined,
+      null,
+      { runtimeToolHints: false, skillReadTool: null },
+    );
+    expect(prompt.match(/scope="personal"/g)).toHaveLength(45);
+    expect(prompt).toContain("a".repeat(6000));
+    expect(prompt).toContain("truncated after 6,000 characters");
+    expect(prompt).not.toContain("BODY_TAIL");
+    expect(prompt).toContain(`Body ${entries[44].id}`);
+    expect(prompt).not.toContain(`Body ${entries[45].id}`);
+    expect(prompt).toContain("more skills omitted");
+    expect(prompt).not.toContain("uninspected candidates remain");
+    for (const tool of ["`resources`", "docs-search", "tool-search"])
+      expect(prompt).not.toContain(tool);
+  });
+
+  it("gives compact bundled and resource listings separate configured ceilings and descriptions", async () => {
+    defineAppConfig({
+      agent: { promptSkills: { maxEntries: 2, maxDescriptionChars: 5 } },
+    });
+    mocks.getRuntimeSkillsForUser.mockResolvedValue(
+      Array.from({ length: 3 }, (_, index) => ({
+        meta: { name: `bundled-${index}`, description: "Bundled workflow" },
+      })),
+    );
+    const entries = [candidate(0), candidate(1), candidate(2)];
+    catalog(entries);
+    const prompt = await loadResourcesForPrompt("user@example.test", true);
+    expect([...prompt.matchAll(/^- `bundled-\d`/gm)]).toHaveLength(2);
+    expect(prompt).toContain("Bund….");
+    expect(prompt).toContain("Shor….");
+    expect(prompt).toContain("1 more codebase skills");
+    expect(skillNames(prompt)).toEqual(
+      entries.slice(0, 2).map((entry) => entry.id),
+    );
+  });
+
+  it("leaves full bundled and readerless fallback listings uncapped", async () => {
+    defineAppConfig({
+      agent: { promptSkills: { maxEntries: 1, maxDescriptionChars: 1 } },
+    });
+    const skills = Array.from({ length: 45 }, (_, index) => ({
+      meta: {
+        name: `bundled-${index}`,
+        description: "Full bundled description",
+      },
+      dir: `.agents/skills/bundled-${index}`,
+      content: `BUNDLED_BODY_${index}`,
+      extraFiles: [],
+      files: {},
+    }));
+    mocks.getRuntimeSkillsForUser.mockResolvedValue(skills);
+    const actual = await vi.importActual<typeof import("../agents-bundle.js")>(
+      "../agents-bundle.js",
+    );
+    mocks.generateSkillsPromptBlock.mockImplementation(
+      actual.generateSkillsPromptBlock,
+    );
+    const full = await loadResourcesForPrompt("user@example.test");
+    expect(full.match(/Full bundled description/g)).toHaveLength(45);
+    expect(full).toContain("`bundled-44`");
+    const readerless = await loadResourcesForPrompt(
+      "user@example.test",
+      false,
+      undefined,
+      null,
+      { runtimeToolHints: false, skillReadTool: null },
+    );
+    expect(readerless.match(/scope="template-skill"/g)).toHaveLength(45);
+    expect(readerless).toContain("BUNDLED_BODY_44");
+  });
+
+  it("shares one entry ceiling with supporting files and filters them before hydration when disabled", async () => {
     const reference = {
       ...candidate(0),
       path: "skills/topic/references/guide.md",
@@ -192,24 +453,23 @@ describe("resource skill reference selection and bounded refill", () => {
     const flat = { ...candidate(1), path: "skills/legacy.md" };
     const nested = candidate(2);
     catalog([reference, flat, nested]);
+    defineAppConfig({ agent: { promptSkills: { maxEntries: 2 } } });
     const defaultPrompt = await loadResourcesForPrompt(
       "user@example.test",
       true,
     );
-    expect(skillNames(defaultPrompt)).toEqual([
-      reference.id,
-      flat.id,
-      nested.id,
-    ]);
+    expect(skillNames(defaultPrompt)).toEqual([reference.id, flat.id]);
+    expect(defaultPrompt).toContain("more skills omitted");
     expect(mocks.resourceGet).toHaveBeenCalledTimes(3);
     expect(mocks.generateSkillsPromptBlock).not.toHaveBeenCalled();
 
     defineAppConfig({
-      agent: { promptSkills: { includeSupportingFiles: false } },
+      agent: { promptSkills: { maxEntries: 2, includeSupportingFiles: false } },
     });
     mocks.resourceGet.mockClear();
     const filteredPrompt = await loadResourcesForPrompt("user@example.test");
     expect(skillNames(filteredPrompt)).toEqual([flat.id, nested.id]);
+    expect(filteredPrompt).not.toContain("more skills omitted");
     expect(mocks.resourceGet).toHaveBeenCalledTimes(2);
     expect(mocks.resourceGet).not.toHaveBeenCalledWith(
       reference.id,
@@ -635,6 +895,24 @@ describe("resource skill reference selection and bounded refill", () => {
     );
   });
 
+  it("fails when organization learnings cannot be read instead of substituting defaults", async () => {
+    mocks.requestOrgId.mockReturnValue("org-test");
+    mocks.resourceGetByPath.mockImplementation(
+      async (owner: string, path: string) => {
+        if (owner === "__organization__:org-test" && path === "LEARNINGS.md") {
+          throw new Error("organization read failed");
+        }
+        if (owner === "__shared__" && path === "LEARNINGS.md") {
+          return { content: "Default learnings" };
+        }
+        return null;
+      },
+    );
+    await expect(
+      loadResourcesForPrompt("user@example.test", true),
+    ).rejects.toThrow("Unable to read organization learnings");
+  });
+
   it("fails closed on Lab resolution in a later batch after accepting an earlier skill even after the budget expires", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(0);
@@ -766,6 +1044,7 @@ describe("resource skill reference selection and bounded refill", () => {
 });
 
 describe("preloadJevContextForPrompt", () => {
+  afterEach(() => resetAppConfigForTests());
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.useRealRanker.value = false;
@@ -1354,6 +1633,34 @@ describe("preloadJevContextForPrompt", () => {
     );
     expect(mocks.resourceList).not.toHaveBeenCalled();
     expect(mocks.resourceListAccessible).not.toHaveBeenCalled();
+  });
+
+  it("keeps Jev descriptions at 180 independently of prompt skill options", async () => {
+    defineAppConfig({
+      agent: { promptSkills: { maxEntries: 1, maxDescriptionChars: 1000 } },
+    });
+    mocks.getRuntimeSkills.mockReturnValue([
+      {
+        meta: { name: "long", description: "x".repeat(240) },
+        dir: ".agents/skills/long",
+        content: "Body",
+      },
+    ]);
+    mocks.rankJevCandidates.mockResolvedValue([]);
+    await preloadJevContextForPrompt({
+      request: "long",
+      apiKey: "jev-test-key",
+    });
+    expect(mocks.rankJevCandidates).toHaveBeenCalledWith(
+      expect.objectContaining({
+        candidateStateKey: "candidate_skill",
+        candidates: [
+          expect.objectContaining({
+            description: `long - ${"x".repeat(172)}…`,
+          }),
+        ],
+      }),
+    );
   });
 
   it("filters Lab-gated skills from JEV candidates per user", async () => {
@@ -2675,7 +2982,9 @@ describe("preloadJevContextForPrompt", () => {
 name: ${name}
 description: ${description}
 ---
-# ${name}`,
+# ${name}
+
+${description}`,
     });
     const candidates = [
       skill(
@@ -2743,9 +3052,8 @@ description: ${description}
       email: owner,
       orgId: "org-1",
     });
-    expect(prompt).toContain(
-      "`brand-voice` at resource `skills/brand-voice/SKILL.md`",
-    );
+    expect(prompt).toContain("<required-skills>");
+    expect(prompt).not.toContain("`brand-voice` at resource");
     expect(prompt).toContain("The organization's voice.");
     expect(prompt).not.toContain("My own voice.");
     expect(prompt).not.toContain("My renamed voice.");
@@ -2753,7 +3061,7 @@ description: ${description}
     expect(prompt).not.toContain("meeting-notes");
   });
 
-  it("keeps a person's same-named skill out when a Required one is hidden from the / picker", async () => {
+  it("inlines a Required skill hidden from the / picker and rejects its personal shadow", async () => {
     const owner = "user@example.test";
     const candidates = [
       {
@@ -2765,7 +3073,9 @@ name: brand-voice
 description: The organization's voice.
 user-invocable: false
 ---
-# brand-voice`,
+# brand-voice
+
+Use the organization glossary.`,
       },
       {
         id: "renamed",
@@ -2812,6 +3122,7 @@ description: Meeting notes.
     );
 
     expect(prompt).toContain("Meeting notes.");
+    expect(prompt).toContain("Use the organization glossary.");
     expect(prompt).not.toContain("My renamed voice.");
     expect(prompt).not.toContain("The organization's voice.");
   });
@@ -3016,4 +3327,72 @@ description: My renamed voice.
       ).rejects.toBe(failure);
     },
   );
+
+  it("loads independent prompt resources concurrently while preserving section order", async () => {
+    const targetOrgId = "org_parallel_prompt";
+    const workspaceOwner = `__workspace__:__organization__:${targetOrgId}`;
+    const orgOwner = `__organization__:${targetOrgId}`;
+    const userOwner = "user@example.test";
+
+    let inFlight = 0;
+    let maxInFlight = 0;
+    let releaseBarrier: (() => void) | undefined;
+    const barrier = new Promise<void>((resolve) => {
+      releaseBarrier = resolve;
+    });
+    const byKey = new Map<string, string>([
+      [`${workspaceOwner}::AGENTS.md`, "WORKSPACE_AGENTS_BODY"],
+      [`__shared__::AGENTS.md`, "APP_DEFAULT_AGENTS_BODY"],
+      [`${orgOwner}::AGENTS.md`, "ORG_AGENTS_BODY"],
+      [`${userOwner}::AGENTS.md`, "PERSONAL_AGENTS_BODY"],
+      [`${userOwner}::memory/INSTRUCTIONS.md`, "PERSONAL_MEMORY_INSTRUCTIONS"],
+      [`${orgOwner}::LEARNINGS.md`, "ORG_LEARNINGS_BODY"],
+      [`${userOwner}::memory/MEMORY.md`, "PERSONAL_MEMORY_INDEX_BODY"],
+    ]);
+
+    mocks.resourceGetByPath.mockImplementation(
+      async (owner: string, resourcePath: string) => {
+        inFlight += 1;
+        maxInFlight = Math.max(maxInFlight, inFlight);
+        if (inFlight >= 4) {
+          releaseBarrier?.();
+        }
+        await barrier;
+        inFlight -= 1;
+        const content = byKey.get(`${owner}::${resourcePath}`);
+        if (!content) return null;
+        return {
+          id: `${owner}:${resourcePath}`,
+          owner,
+          path: resourcePath,
+          content,
+          mimeType: "text/markdown",
+        };
+      },
+    );
+
+    const prompt = await loadResourcesForPrompt(
+      userOwner,
+      false,
+      undefined,
+      targetOrgId,
+    );
+
+    expect(maxInFlight).toBeGreaterThanOrEqual(4);
+    const orderedMarkers = [
+      "WORKSPACE_AGENTS_BODY",
+      "APP_DEFAULT_AGENTS_BODY",
+      "ORG_AGENTS_BODY",
+      "PERSONAL_AGENTS_BODY",
+      "PERSONAL_MEMORY_INSTRUCTIONS",
+      "ORG_LEARNINGS_BODY",
+      "PERSONAL_MEMORY_INDEX_BODY",
+    ];
+    let lastIndex = -1;
+    for (const marker of orderedMarkers) {
+      const idx = prompt.indexOf(marker);
+      expect(idx, `expected ${marker} in prompt`).toBeGreaterThan(lastIndex);
+      lastIndex = idx;
+    }
+  });
 });

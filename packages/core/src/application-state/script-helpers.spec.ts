@@ -22,6 +22,7 @@ vi.mock("./store.js", () => ({
 
 const mockDbExecute = vi.fn();
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({ execute: mockDbExecute }),
   isLocalDatabase: () => true,
 }));
@@ -216,6 +217,28 @@ describe("application-state script-helpers", () => {
         { repromptId: "r1" },
         { repromptId: "r2" },
         { requestSource: "agent" },
+      );
+    });
+
+    it("passes the caller's lease through", async () => {
+      process.env.AGENT_USER_EMAIL = "alice@test.com";
+      const { compareAndSetAppState } = await import("./script-helpers.js");
+      mockAppStateCompareAndSet.mockResolvedValue(true);
+      const lease = {
+        table: "leases",
+        key: "job",
+        token: "token-1",
+        expiresAt: 1,
+      };
+
+      await compareAndSetAppState("checkpoint", null, { step: 1 }, { lease });
+
+      expect(mockAppStateCompareAndSet).toHaveBeenCalledWith(
+        "alice@test.com",
+        "checkpoint",
+        null,
+        { step: 1 },
+        { requestSource: "agent", lease },
       );
     });
   });

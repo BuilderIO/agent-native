@@ -1,26 +1,30 @@
-import { IconCheck, IconChevronDown } from "@tabler/icons-react";
-import type { ReactNode } from "react";
-
-import { Button } from "@/components/ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuSeparator,
-  DropdownMenuItem,
-  DropdownMenuShortcut,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
+  Menu,
+  MenuCheckboxItem,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuShortcut,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { ToolbarButton } from "@agent-native/toolkit/ui/base-ui/toolbar";
 import {
   Tooltip,
+  TooltipPopup,
   TooltipTrigger,
-  TooltipContent,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { IconChevronDown } from "@tabler/icons-react";
+import type { ReactNode } from "react";
+
+import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "../domains/use-editor-canvas-and-screens";
 import type { EditorCore } from "../domains/use-editor-core";
+import type { EditorFilesAndSaving } from "../domains/use-editor-files-and-saving";
+import type { EditorGenerationAndAccess } from "../domains/use-editor-generation-and-access";
 import type { EditorLayoutAndStructure } from "../domains/use-editor-layout-and-structure";
 import type { EditorModes } from "../domains/use-editor-modes";
 import type { EditorScreenRendering } from "../domains/use-editor-screen-rendering";
@@ -31,26 +35,45 @@ function ZoomMenuRow({
   checked,
   shortcut,
   disabled,
+  disabledReason,
   onSelect,
 }: {
   label: ReactNode;
   checked?: boolean;
   shortcut?: string;
   disabled?: boolean;
+  disabledReason?: string;
   onSelect: () => void;
 }) {
+  const trailing = shortcut ? <MenuShortcut>{shortcut}</MenuShortcut> : null;
+  const item =
+    checked === undefined ? (
+      <MenuItem
+        onClick={onSelect}
+        disabled={disabled ?? false}
+        trailing={trailing}
+      >
+        {label}
+      </MenuItem>
+    ) : (
+      <MenuCheckboxItem
+        checked={checked}
+        closeOnClick
+        onClick={onSelect}
+        disabled={disabled ?? false}
+        trailing={trailing}
+      >
+        {label}
+      </MenuCheckboxItem>
+    );
+  if (!disabled || !disabledReason) return item;
   return (
-    <DropdownMenuItem onClick={onSelect} disabled={disabled ?? false}>
-      <span className="flex size-4 shrink-0 items-center justify-center">
-        {checked ? <IconCheck className="size-3.5" /> : null}
-      </span>
-      <span className="flex-1">{label}</span>
-      {shortcut ? (
-        <DropdownMenuShortcut className="tracking-normal">
-          {shortcut}
-        </DropdownMenuShortcut>
-      ) : null}
-    </DropdownMenuItem>
+    <Tooltip>
+      <TooltipTrigger render={<span className="block" />}>
+        {item}
+      </TooltipTrigger>
+      <TooltipPopup side="left">{disabledReason}</TooltipPopup>
+    </Tooltip>
   );
 }
 
@@ -58,6 +81,8 @@ export function renderZoomMenu({
   editorCore,
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
+  editorFilesAndSaving,
+  editorGenerationAndAccess,
   editorLayoutAndStructure,
   editorModes,
   editorScreenRendering,
@@ -67,11 +92,13 @@ export function renderZoomMenu({
   editorCore: EditorCore;
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
+  editorFilesAndSaving: EditorFilesAndSaving;
+  editorGenerationAndAccess: EditorGenerationAndAccess;
   editorLayoutAndStructure: EditorLayoutAndStructure;
   editorModes: EditorModes;
   editorScreenRendering: EditorScreenRendering;
   editorSourceAndSync: EditorSourceAndSync;
-  controlId: "toolbar" | "inspector" | "topbar";
+  controlId: "toolbar" | "inspector";
 }) {
   const { t, shortcut, viewMode } = editorCore;
   const { handleZoomIn, handleZoomOut, setZoom } =
@@ -79,6 +106,9 @@ export function renderZoomMenu({
   const { handleZoomToFit } = editorCanvasAndScreens;
   const { handleZoomToSelection } = editorSourceAndSync;
   const { suppressOverviewPopForExplicitZoomRef } = editorModes;
+  const { layoutGrids, handleToggleLayoutGrids } = editorFilesAndSaving;
+  const { canEditDesign } = editorGenerationAndAccess;
+  const layoutGridList = Object.values(layoutGrids);
   const {
     viewSettings: {
       pixelGrid,
@@ -101,7 +131,7 @@ export function renderZoomMenu({
   } = editorScreenRendering;
 
   return (
-    <DropdownMenu
+    <Menu
       open={openZoomControl === controlId}
       onOpenChange={(open) => {
         if (open) {
@@ -115,65 +145,57 @@ export function renderZoomMenu({
       }}
     >
       <Tooltip>
-        <TooltipTrigger asChild>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              className={cn(
-                "h-6 cursor-pointer tabular-nums text-muted-foreground hover:text-foreground",
-                controlId === "topbar"
-                  ? "gap-1 rounded-md border border-border px-2 text-xs font-normal text-foreground"
-                  : "gap-0.5 px-1 text-[10px]",
-              )}
-            >
-              {zoomLabel}
-              <IconChevronDown
-                className={cn(
-                  "opacity-60",
-                  controlId === "topbar" ? "size-3" : "size-2.5",
-                )}
-              />
-            </Button>
-          </DropdownMenuTrigger>
-        </TooltipTrigger>
-        <TooltipContent>{t("designEditor.zoom")}</TooltipContent>
-      </Tooltip>
-      <DropdownMenuContent
-        align="end"
-        className="design-editor-app-menu-content w-52 bg-[var(--design-editor-panel-bg)]"
-      >
-        <div className="px-1 pb-1 pt-0.5">
-          <div className="flex h-7 items-center rounded-[5px] border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-control-bg)] px-2 text-[12px] font-medium tabular-nums text-foreground focus-within:ring-1 focus-within:ring-[var(--design-editor-accent-color)]">
-            <Input
-              autoFocus
-              inputMode="numeric"
-              value={zoomInputValue}
-              onChange={(event) =>
-                setZoomInputValue(
-                  event.target.value.split(/[.,]/)[0].replace(/\D/g, ""),
+        <TooltipTrigger
+          render={
+            <MenuTrigger
+              render={
+                controlId === "toolbar" ? (
+                  <ToolbarButton
+                    render={<Button variant="outline" color="gray" />}
+                  />
+                ) : (
+                  <Button variant="ghost" size="sm" color="gray" />
                 )
               }
-              onFocus={(event) => event.currentTarget.select()}
-              onKeyDown={(event) => {
-                event.stopPropagation();
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  commitZoomInput();
-                } else if (event.key === "Escape") {
-                  event.preventDefault();
-                  setZoomInputValue(zoomInputDigits);
-                  setOpenZoomControl(null);
-                }
-              }}
-              style={{ width: `${Math.max(zoomInputValue.length, 1)}ch` }}
-              className="h-auto min-w-0 rounded-none border-0 bg-transparent p-0 text-[12px] font-medium shadow-none focus-visible:ring-0"
-              aria-label={"Zoom percentage" /* i18n-ignore zoom field */}
             />
-            <span aria-hidden="true">%</span>
-          </div>
+          }
+        >
+          {zoomLabel}
+          <IconChevronDown />
+        </TooltipTrigger>
+        <ShortcutTooltipContent label={t("designEditor.zoom")} />
+      </Tooltip>
+      <MenuPopup size="sm" align="end">
+        <div>
+          <Input
+            autoFocus
+            inputMode="numeric"
+            value={zoomInputValue}
+            onChange={(event) =>
+              setZoomInputValue(
+                event.target.value.replace(/[.,].*$/, "").replace(/\D/g, ""),
+              )
+            }
+            onFocus={(event) => event.currentTarget.select()}
+            onKeyDown={(event) => {
+              event.stopPropagation();
+              if (event.key === "Enter") {
+                event.preventDefault();
+                commitZoomInput();
+              } else if (event.key === "Escape") {
+                event.preventDefault();
+                setZoomInputValue(zoomInputDigits);
+                setOpenZoomControl(null);
+              }
+            }}
+            aria-label={t("designEditor.zoomPercentage")}
+          >
+            <InputSlot side="right" aria-hidden="true">
+              %
+            </InputSlot>
+          </Input>
         </div>
-        <DropdownMenuSeparator />
+        <MenuSeparator />
         <ZoomMenuRow
           label={"Zoom in" /* i18n-ignore */}
           shortcut={shortcut("$mod+=")}
@@ -210,7 +232,7 @@ export function renderZoomMenu({
             }}
           />
         ))}
-        <DropdownMenuSeparator />
+        <MenuSeparator />
         <ZoomMenuRow
           label={"Pixel grid" /* i18n-ignore */}
           checked={pixelGrid}
@@ -220,29 +242,39 @@ export function renderZoomMenu({
           label={"Snap to pixel grid" /* i18n-ignore */}
           checked={snapToPixelGrid}
           disabled={viewMode !== "overview"}
+          disabledReason={t("designEditor.viewSettingOverviewOnly")}
           onSelect={() => toggleViewSetting("snapToPixelGrid")}
+        />
+        <ZoomMenuRow
+          label={t("designEditor.layoutGrids")}
+          checked={layoutGridList.some((grid) => grid.visible)}
+          shortcut={shortcut("ctrl+g")}
+          disabled={!canEditDesign || layoutGridList.length === 0}
+          onSelect={handleToggleLayoutGrids}
         />
         <ZoomMenuRow
           label={"Rulers" /* i18n-ignore */}
           checked={rulers}
           shortcut={shortcut("shift+r")}
           disabled={viewMode !== "overview"}
+          disabledReason={t("designEditor.viewSettingOverviewOnly")}
           onSelect={() => toggleViewSetting("rulers")}
         />
         <ZoomMenuRow
           label={"Multiplayer cursors" /* i18n-ignore */}
           checked={multiplayerCursors}
           disabled={viewMode === "overview"}
+          disabledReason={t("designEditor.viewSettingPageOnly")}
           onSelect={() => toggleViewSetting("multiplayerCursors")}
         />
-        <DropdownMenuSeparator />
+        <MenuSeparator />
         <ZoomMenuRow
           label={"Comments" /* i18n-ignore */}
           checked={!commentsHidden}
           shortcut={shortcut("shift+c")}
           onSelect={handleToggleComments}
         />
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </MenuPopup>
+    </Menu>
   );
 }

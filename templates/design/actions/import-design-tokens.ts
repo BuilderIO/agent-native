@@ -376,7 +376,7 @@ const TOKEN_LABEL_LINE =
   /^(?:[-*]\s*)?(?:\*\*)?([A-Za-z][\w\s/().&'’.-]{1,64}?)(?:\*\*)?\s*[:=]\s*(.+?)\s*$/;
 
 function isStructuralConfigOpeningLine(line: string): boolean {
-  return /^(?:[\w$-]+|"[\w$-]+"|'[\w$-]+')\s*:\s*[\[{]\s*$/.test(line.trim());
+  return /^(?:[\w$-]+|"[\w$-]+"|'[\w$-]+')\s*:\s*[[{]\s*$/.test(line.trim());
 }
 
 function isConfigStructureOpenerValue(value: string): boolean {
@@ -701,7 +701,7 @@ function looksLikePastedJson(content: string): boolean {
       if (!(error instanceof SyntaxError)) throw error;
     }
 
-    return /^\{\s*(?:"[^\"]*"\s*:|})/.test(trimmed);
+    return /^\{\s*(?:"[^"]*"\s*:|})/.test(trimmed);
   }
   if (!trimmed.startsWith("[")) return false;
 
@@ -3417,6 +3417,7 @@ export default defineAction({
     "apply-design-token-edit.",
   schema: tokenImportSchema,
   maxBodyBytes: DESIGN_TOKEN_IMPORT_MAX_BODY_BYTES,
+  mcpTool: "search",
   run: async ({ designId, source, files, text }, context) => {
     await assertAccess("design", designId, "editor");
     await snapshotDesignBeforeAgentEdit(designId, context);

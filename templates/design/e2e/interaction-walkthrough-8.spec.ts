@@ -630,7 +630,7 @@ test("dragging Bio above Skills in the Layers panel reorders the saved children 
       .getByRole("tree", { name: "Layers" })
       .locator("[data-layer-row-button][data-layer-node-id]")
       .filter({ has: app.page.locator(`span[title="${name}"]`) })
-      .locator('xpath=ancestor::*[@role="treeitem"][1]');
+      .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   const skillsBox = await row("Skills").boundingBox();
 
   await row("Bio").dragTo(row("Skills"), {

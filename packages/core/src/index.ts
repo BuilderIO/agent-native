@@ -62,12 +62,16 @@ export {
   isReversibleWriteNoApprovalsMode,
   reversibleWriteNeedsApproval,
   type ReversibleWriteApprovalPredicate,
+  type McpScriptApprovalChange,
+  type McpScriptApprovalContract,
+  type McpScriptReadNote,
 } from "./action.js";
 export { isAgentCaller, isOutsideAgentCall } from "./action-caller.js";
 export * from "./user-profile/index.js";
 export {
   embedApp,
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
+  type EmbedAppDisplay,
   type EmbedAppOptions,
 } from "./mcp/embed-app.js";
 export {
@@ -461,6 +465,7 @@ export * from "./review/index.js";
 export * from "./org-team/index.js";
 export * from "./navigation/index.js";
 export * from "./command-navigation/index.js";
+export * from "./manifest/index.js";
 export * from "./search/index.js";
 export * from "./embeddings/index.js";
 export {

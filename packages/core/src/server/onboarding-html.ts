@@ -107,8 +107,6 @@ function withAppBasePath(path: string, explicitBasePath?: string): string {
 
 const AGENT_NATIVE_TERMS_URL = "https://www.agent-native.com/terms";
 const AGENT_NATIVE_PRIVACY_URL = "https://www.agent-native.com/privacy";
-const BUILDER_PREVIEW_LOCAL_DEV_ENV =
-  "AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV";
 declare const __AGENT_NATIVE_BUILD_ID__: string | undefined;
 
 function authClientBuildId(): string {
@@ -140,10 +138,7 @@ function isBuilderPreviewLocalDevEnabled(): boolean {
   ) {
     return false;
   }
-  const value = process.env[BUILDER_PREVIEW_LOCAL_DEV_ENV]
-    ?.trim()
-    .toLowerCase();
-  return value === "1" || value === "true";
+  return getAppConfig().auth.allowBuilderPreviewLocalDev;
 }
 
 const EN_AUTH_COPY = {
@@ -2142,8 +2137,115 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   }
   .auth-centered {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     width: 100%;
+  }
+  .auth-page [data-agent-native-consent-banner] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: color-mix(in srgb, currentColor 5%, var(--auth-wave-bg));
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    border-radius: 12px;
+    color: inherit;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: start;
+  }
+  .auth-marketing-home .form-panel > [data-agent-native-consent-banner] {
+    width: min(27.5rem, 100%);
+    max-width: 27.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .auth-page [data-agent-native-consent-banner] a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .auth-page [data-agent-native-consent-banner] label {
+    display: inline;
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+  .auth-page [data-consent-settings] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .auth-page [data-consent-settings] > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .auth-page [data-consent-actions] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .auth-page [data-consent-actions] > button {
+    flex: 1 1 0%;
+    min-height: 2rem;
+    padding: 0.375rem 0.75rem;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: 6px;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .auth-page [data-consent-actions] > button:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .auth-page [data-consent-actions] > [data-consent-manage] {
+    border-color: transparent;
+  }
+  .auth-page [data-agent-native-consent-banner] [role="switch"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: 2rem;
+    height: 1.15rem;
+    padding: 1px;
+    background: color-mix(in srgb, currentColor 22%, transparent);
+    border: 0;
+    border-radius: 999px;
+    color: inherit;
+    cursor: pointer;
+  }
+  .auth-page [data-agent-native-consent-banner] [role="switch"][aria-checked="true"] {
+    background: currentColor;
+  }
+  .auth-page [data-agent-native-consent-banner] [role="switch"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .auth-page [data-agent-native-consent-banner] [data-slot="switch-thumb"] {
+    display: block;
+    width: calc(1.15rem - 2px);
+    height: calc(1.15rem - 2px);
+    background: currentColor;
+    border-radius: 999px;
+    transition: transform 150ms;
+  }
+  .auth-page [data-agent-native-consent-banner] [role="switch"][aria-checked="true"] [data-slot="switch-thumb"] {
+    background: var(--auth-wave-bg);
+    transform: translateX(0.85rem);
+  }
+  [dir="rtl"] .auth-page [data-agent-native-consent-banner] [role="switch"][aria-checked="true"] [data-slot="switch-thumb"] {
+    transform: translateX(-0.85rem);
+  }
+  .auth-page [data-agent-native-consent-banner] :is(a, button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
   }
   .auth-marketing-home { width: 100%; padding: 0; position: relative; overflow: clip; }
   .auth-marketing-shell { padding: 0; }
@@ -2550,7 +2652,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     : hasMarketing
       ? "has-marketing"
       : "";
-  return `<!DOCTYPE html><html lang="${DEFAULT_LOCALE}" dir="ltr"><head><meta charset="UTF-8"/>${documentBuildIdMetaTag()}<script data-agent-native-locale-init="">${localeInitScript}</script><script data-agent-native-embedded-init="">${embeddedAuthInitScript}</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>${fontLinks}<title>${escapeHtml(title)}</title><link rel="icon" type="image/svg+xml" href="${escapeHtml(withAppBasePath("/favicon.svg", appBasePath))}"/><link rel="apple-touch-icon" href="${escapeHtml(withAppBasePath("/icon-180.svg", appBasePath))}"/>${marketingMeta}<style>${authDocumentStyles + authPageLayoutStyles}</style>${opts.authHeadHtml ?? ""}<script type="module" src="${escapeHtml(authClientScriptPath)}"></script></head><body${bodyClass ? ` class="${bodyClass}"` : ""}><div id="agent-native-auth-root" class="auth-root"${authPageMarkup === undefined ? ' data-agent-native-auth-fallback="true"' : ""}>${pageMarkup}</div><script type="application/json" id="agent-native-auth-data">${authPageData}</script></body></html>`;
+  return `<!DOCTYPE html><html lang="${DEFAULT_LOCALE}" dir="ltr"><head><meta charset="UTF-8"/>${documentBuildIdMetaTag()}<script data-agent-native-locale-init="">${localeInitScript}</script><script data-agent-native-embedded-init="">${embeddedAuthInitScript}</script><meta name="viewport" content="width=device-width, initial-scale=1"/>${fontLinks}<title>${escapeHtml(title)}</title><link rel="icon" type="image/svg+xml" href="${escapeHtml(withAppBasePath("/favicon.svg", appBasePath))}"/><link rel="apple-touch-icon" href="${escapeHtml(withAppBasePath("/icon-180.svg", appBasePath))}"/>${marketingMeta}<style>${authDocumentStyles + authPageLayoutStyles}</style>${opts.authHeadHtml ?? ""}<script type="module" src="${escapeHtml(authClientScriptPath)}"></script></head><body${bodyClass ? ` class="${bodyClass}"` : ""}><div id="agent-native-auth-root" class="auth-root"${authPageMarkup === undefined ? ' data-agent-native-auth-fallback="true"' : ""}>${pageMarkup}</div><script type="application/json" id="agent-native-auth-data">${authPageData}</script></body></html>`;
 }
 
 const RESET_PASSWORD_STYLES = `
@@ -2595,7 +2697,7 @@ export function getResetPasswordHtml(
   const resetMarkup =
     pageMarkup ??
     '<main class="card"><h1>Reset password</h1><p class="subtitle">Reset your password</p></main>';
-  return `<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8"/>${documentBuildIdMetaTag()}<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/><title>Reset password</title><link rel="icon" type="image/svg+xml" href="${escapeHtml(withAppBasePath("/favicon.svg", appBasePath))}"/><link rel="apple-touch-icon" href="${escapeHtml(withAppBasePath("/icon-180.svg", appBasePath))}"/><style>${RESET_PASSWORD_STYLES}</style><script type="module" src="${escapeHtml(authClientAssetPath(appBasePath))}"></script></head><body><div id="agent-native-auth-root"${pageMarkup === undefined ? ' data-agent-native-auth-fallback="true"' : ""}>${resetMarkup}</div><script type="application/json" id="agent-native-auth-data">${serializeAuthPageData(resetPageProps)}</script></body></html>`;
+  return `<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8"/>${documentBuildIdMetaTag()}<meta name="viewport" content="width=device-width, initial-scale=1"/><title>Reset password</title><link rel="icon" type="image/svg+xml" href="${escapeHtml(withAppBasePath("/favicon.svg", appBasePath))}"/><link rel="apple-touch-icon" href="${escapeHtml(withAppBasePath("/icon-180.svg", appBasePath))}"/><style>${RESET_PASSWORD_STYLES}</style><script type="module" src="${escapeHtml(authClientAssetPath(appBasePath))}"></script></head><body><div id="agent-native-auth-root"${pageMarkup === undefined ? ' data-agent-native-auth-fallback="true"' : ""}>${resetMarkup}</div><script type="application/json" id="agent-native-auth-data">${serializeAuthPageData(resetPageProps)}</script></body></html>`;
 }
 
 // Read only by the server-rendered setup page, so it stays out of the auth

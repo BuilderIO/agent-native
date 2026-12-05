@@ -3,7 +3,15 @@
 // runtime-budget.json. Exit 0 within budget, 1 over budget, 2 when a step did
 // not take effect.
 import { execFileSync } from "node:child_process";
-import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -13,30 +21,51 @@ import {
   readStableZoomUntilAvailable,
   type ZoomSnapshot,
 } from "./runtime-budget-zoom.ts";
+import { postUiAction } from "./ui-action.ts";
 
 type BudgetFile = {
   copies: number;
   iterations: number;
+  bigBoardScreens: number;
   gates: Record<string, { max: number; why: string }>;
   reported: string[];
 };
 
 let seededDesignId: string | undefined;
-async function deleteSeededDesign() {
-  if (!seededDesignId) return;
-  const id = seededDesignId;
-  seededDesignId = undefined;
-  await postAction("delete-design", { id });
+let bigBoardDesignId: string | undefined;
+let bigBoardDir: string | undefined;
+async function deleteSeededDesigns() {
+  if (bigBoardDir) {
+    rmSync(bigBoardDir, { recursive: true, force: true });
+    bigBoardDir = undefined;
+  }
+  if (!baseUrl) return;
+  const url = baseUrl;
+  const deleteOne = async (id: string | undefined, forget: () => void) => {
+    if (id === undefined) return;
+    await postUiAction(url, "delete-design", { id });
+    forget();
+  };
+  const results = await Promise.allSettled([
+    deleteOne(seededDesignId, () => {
+      seededDesignId = undefined;
+    }),
+    deleteOne(bigBoardDesignId, () => {
+      bigBoardDesignId = undefined;
+    }),
+  ]);
+  const failed = results.find((result) => result.status === "rejected");
+  if (failed) throw failed.reason;
 }
 // A throw outside a measured step means the session never ran, not that it was over budget.
 process.on("uncaughtException", async (error) => {
   console.error(error);
-  await deleteSeededDesign().catch(() => {});
+  await deleteSeededDesigns().catch(() => {});
   process.exit(2);
 });
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.on(signal, async () => {
-    await deleteSeededDesign().catch(() => {});
+    await deleteSeededDesigns().catch(() => {});
     process.exit(2);
   });
 }
@@ -57,23 +86,13 @@ if (!baseUrl) {
     "--base-url is required; point it at a production build started with AUTH_DISABLED=1",
   );
 }
+const serverUrl: string = baseUrl;
 const designRoot = fileURLToPath(new URL("..", import.meta.url));
 const budgets = JSON.parse(
   readFileSync(new URL("./runtime-budget.json", import.meta.url), "utf8"),
 ) as BudgetFile;
 
-function seedDesign(url: string): string {
-  const args = [
-    "exec",
-    "tsx",
-    "e2e/fixtures/seed-perf-stress-design.ts",
-    "--base-url",
-    url,
-    "--copies",
-    String(budgets.copies),
-    "--title",
-    "Runtime budget",
-  ];
+function runPnpm(args: string[]): string {
   // pnpm is a pnpm.cmd shim on Windows, which Node starts only through a
   // shell. Quote each argument there so the title stays one argument. cmd.exe
   // still expands %NAME% inside quotes, can't escape a quote and ends a line at
@@ -82,37 +101,57 @@ function seedDesign(url: string): string {
   const unsafe = windows ? args.find((arg) => /["%\r\n]/.test(arg)) : undefined;
   if (unsafe !== undefined) {
     throw new Error(
-      `cmd.exe would change ${JSON.stringify(unsafe)}: pass a --base-url without a quote, percent sign or line break on Windows.`,
+      `cmd.exe would change ${JSON.stringify(unsafe)}: on Windows an argument can't contain a quote, percent sign or line break.`,
     );
   }
-  const output = execFileSync(
+  return execFileSync(
     windows ? ["pnpm", ...args].map((arg) => `"${arg}"`).join(" ") : "pnpm",
     windows ? [] : args,
     { cwd: designRoot, encoding: "utf8", shell: windows },
   );
-  const id = /^design (\S+) /m.exec(output)?.[1];
-  if (!id) throw new Error(`seeding printed no design id:\n${output}`);
-  return id;
 }
 
-async function postAction(name: string, input: unknown): Promise<unknown> {
-  const response = await fetch(`${baseUrl}/_agent-native/actions/${name}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Agent-Native-CSRF": "1",
-    },
-    body: JSON.stringify(input),
-  });
-  if (!response.ok) {
-    throw new Error(
-      `${name} failed: ${response.status} ${await response.text()}`,
-    );
+const SEEDED_DESIGN_LINE = /^design (\S+) /m;
+
+function seedDesign(
+  url: string,
+  title: string,
+  source: string[],
+  remember: (id: string) => void,
+): void {
+  let output: string;
+  try {
+    output = runPnpm([
+      "exec",
+      "tsx",
+      "e2e/fixtures/seed-perf-stress-design.ts",
+      "--base-url",
+      url,
+      ...source,
+      "--title",
+      title,
+    ]);
+  } catch (error) {
+    const stdout = String((error as { stdout?: unknown }).stdout ?? "");
+    const id = SEEDED_DESIGN_LINE.exec(stdout)?.[1];
+    if (id) remember(id);
+    throw error;
   }
-  return response.json();
+  const id = SEEDED_DESIGN_LINE.exec(output)?.[1];
+  if (!id) throw new Error(`seeding printed no design id:\n${output}`);
+  remember(id);
 }
 
-if (!values.design) seededDesignId = seedDesign(baseUrl);
+if (!values.design) {
+  seedDesign(
+    baseUrl,
+    "Runtime budget",
+    ["--copies", String(budgets.copies)],
+    (id) => {
+      seededDesignId = id;
+    },
+  );
+}
 const designId = values.design ?? seededDesignId!;
 const sessionStartedAt = Date.now();
 
@@ -320,6 +359,25 @@ type RendererMemory = {
 };
 // The editor's renderer holds the page and its same-origin live editors;
 // out-of-process frames (the static previews) add renderers of their own.
+function isDetachedTargetError(error: unknown): boolean {
+  const text = String(error);
+  return (
+    text.includes("Target page, context or browser has been closed") ||
+    text.includes("Target closed") ||
+    text.includes("Session closed") ||
+    text.includes("does not have a separate CDP session")
+  );
+}
+
+async function readSessionMemory(
+  session: CDPSession,
+): Promise<{ heapMB: number; documents: number }> {
+  await session.send("HeapProfiler.collectGarbage");
+  const { usedSize } = await session.send("Runtime.getHeapUsage");
+  const { documents } = await session.send("Memory.getDOMCounters");
+  return { heapMB: usedSize / 1e6, documents };
+}
+
 async function readRendererMemory(): Promise<RendererMemory> {
   const frameSessions: CDPSession[] = [];
   for (const frame of page.frames()) {
@@ -327,33 +385,51 @@ async function readRendererMemory(): Promise<RendererMemory> {
     try {
       frameSessions.push(await context.newCDPSession(frame));
     } catch (error) {
-      if (!String(error).includes("does not have a separate CDP session")) {
+      if (!isDetachedTargetError(error)) {
         throw error;
       }
     }
   }
   // Chrome puts every sandboxed preview of a site in one renderer, so many
   // frame sessions report the same isolate; count each isolate once.
-  const sessionByIsolate = new Map<string, CDPSession>();
-  for (const session of [cdp, ...frameSessions]) {
-    const { id } = await session.send("Runtime.getIsolateId");
-    if (!sessionByIsolate.has(id)) sessionByIsolate.set(id, session);
+  try {
+    const sessionByIsolate = new Map<string, CDPSession>();
+    const mainIsolate = await cdp.send("Runtime.getIsolateId");
+    sessionByIsolate.set(mainIsolate.id, cdp);
+    for (const session of frameSessions) {
+      try {
+        const { id } = await session.send("Runtime.getIsolateId");
+        if (!sessionByIsolate.has(id)) sessionByIsolate.set(id, session);
+      } catch (error) {
+        if (!isDetachedTargetError(error)) throw error;
+      }
+    }
+    const editorProcess = await readSessionMemory(cdp);
+    const perProcess = [editorProcess];
+    for (const session of sessionByIsolate.values()) {
+      if (session === cdp) continue;
+      try {
+        perProcess.push(await readSessionMemory(session));
+      } catch (error) {
+        if (!isDetachedTargetError(error)) throw error;
+      }
+    }
+    return {
+      editorHeapMB: editorProcess.heapMB,
+      totalHeapMB: perProcess.reduce((sum, p) => sum + p.heapMB, 0),
+      editorDocuments: editorProcess.documents,
+      totalDocuments: perProcess.reduce((sum, p) => sum + p.documents, 0),
+      processes: perProcess.length,
+    };
+  } finally {
+    await Promise.all(
+      frameSessions.map((session) =>
+        session.detach().catch((error) => {
+          if (!isDetachedTargetError(error)) throw error;
+        }),
+      ),
+    );
   }
-  const perProcess = [];
-  for (const session of sessionByIsolate.values()) {
-    await session.send("HeapProfiler.collectGarbage");
-    const { usedSize } = await session.send("Runtime.getHeapUsage");
-    const { documents } = await session.send("Memory.getDOMCounters");
-    perProcess.push({ heapMB: usedSize / 1e6, documents });
-  }
-  await Promise.all(frameSessions.map((session) => session.detach()));
-  return {
-    editorHeapMB: perProcess[0]!.heapMB,
-    totalHeapMB: perProcess.reduce((sum, p) => sum + p.heapMB, 0),
-    editorDocuments: perProcess[0]!.documents,
-    totalDocuments: perProcess.reduce((sum, p) => sum + p.documents, 0),
-    processes: perProcess.length,
-  };
 }
 const now = () => page.evaluate(() => performance.now());
 function countSince(field: "liveInserts" | "previewRemounts", since: number) {
@@ -643,16 +719,20 @@ async function waitForLiveEditor(filename: string) {
   );
 }
 async function selectScreenRow(name: string) {
-  // A deep selection expands its screen's whole subtree, burying the other
-  // screens' rows. One page call: the button disables itself as rows collapse.
-  await page.evaluate(() =>
-    document
-      .querySelector<HTMLButtonElement>(
-        '[data-layers-panel-action="collapse"]:not(:disabled)',
-      )
-      ?.click(),
-  );
-  await tree.getByRole("button", { name, exact: true }).click();
+  await page.locator('[data-layers-panel-action="filter"]').click();
+  const collapse = page.getByRole("menuitem", { name: "Collapse all" });
+  await collapse.waitFor({ state: "visible" });
+  if (await collapse.isEnabled()) await collapse.click();
+  else await page.keyboard.press("Escape");
+  const row = tree.getByRole("treeitem", { name, exact: true });
+  const extent = await tree.evaluate((el) => el.scrollHeight);
+  for (let top = 0; top <= extent && (await row.count()) === 0; top += 200) {
+    await tree.evaluate((el, next) => {
+      el.scrollTop = next;
+    }, top);
+    await page.waitForTimeout(50);
+  }
+  await row.click();
 }
 async function focusScreen(name: string) {
   await page.keyboard.press("Escape");
@@ -861,21 +941,25 @@ async function runSession() {
         await modeSelect.click();
         await page.getByRole("option", { name: "Hex", exact: true }).click();
       }
-      await hex.fill(iteration % 2 ? "2563EB" : "DC2626");
+      const hexValue = iteration % 2 ? "2563EB" : "DC2626";
+      await hex.fill(hexValue);
       await hex.press("Enter");
-      const applied = (await hex.inputValue())
-        .toUpperCase()
-        .includes(iteration % 2 ? "2563EB" : "DC2626");
       await page.keyboard.press("Escape");
       await page.waitForTimeout(1500);
+      const applied = await heading.evaluate((el, hex) => {
+        const expected = el.ownerDocument.createElement("span").style;
+        expected.color = `#${hex}`;
+        return getComputedStyle(el).color === expected.color;
+      }, hexValue);
       // Choosing Hex rewrites an OKLCH color as a history step of its own, so
       // undo until the heading is back to the color it started with.
       for (let undo = 0; undo < 3; undo += 1) {
         await page.keyboard.press("ControlOrMeta+z");
         await page.waitForTimeout(1500);
-        if ((await heading.evaluate(computedColor)) === originalColor) break;
+        if ((await heading.evaluate(computedColor)) === originalColor)
+          return applied;
       }
-      return applied;
+      return false;
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
@@ -926,7 +1010,7 @@ async function runSession() {
         );
         await page.keyboard.up("ControlOrMeta");
         const selectedRows = tree.locator(
-          '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
+          '[role="treeitem"][aria-selected="true"] .layer-tree-label',
         );
         const selectedInsideScreen = async () =>
           (await selectedRows.count()) > 0 &&
@@ -942,6 +1026,182 @@ async function runSession() {
   }
 }
 
+const BIG_BOARD_MARGIN_VIEWPORTS = 3;
+const BIG_BOARD_OVERVIEW_MAX_SCALE = 0.25;
+const SCREEN_FRAMES =
+  "iframe[data-design-preview-iframe], iframe[data-screen-static-preview]";
+
+type BigBoardCounts = {
+  scale: number;
+  domNodesPerScreen: number;
+  shells: number;
+  offscreenPainted: number;
+  layerRows: number;
+  screenFrames: number;
+  unpausedFrames: number;
+};
+
+async function readBigBoardCounts(
+  bigPage: Page,
+  screens: number,
+): Promise<BigBoardCounts> {
+  const dom = await bigPage.evaluate((marginViewports) => {
+    const world = document.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-world]",
+    );
+    const scale = world
+      ? new DOMMatrixReadOnly(world.style.transform).a
+      : Number.NaN;
+    const area = document.querySelector(
+      "[data-multi-screen-canvas-world]",
+    )?.parentElement;
+    const rect = area?.getBoundingClientRect();
+    if (!rect) return null;
+    const shells = [...document.querySelectorAll("[data-screen-shell]")];
+    let offscreenPainted = 0;
+    for (const shell of shells) {
+      if (getComputedStyle(shell).visibility === "hidden") continue;
+      if (shell.querySelector("iframe[data-design-preview-iframe]")) continue;
+      const box = shell.getBoundingClientRect();
+      const far =
+        box.right < rect.left - marginViewports * rect.width ||
+        box.left > rect.right + marginViewports * rect.width ||
+        box.bottom < rect.top - marginViewports * rect.height ||
+        box.top > rect.bottom + marginViewports * rect.height;
+      if (far) offscreenPainted += 1;
+    }
+    return {
+      scale,
+      shells: shells.length,
+      offscreenPainted,
+      domNodes: document.querySelectorAll("*").length,
+      layerRows: document.querySelectorAll('[role="treeitem"]').length,
+    };
+  }, BIG_BOARD_MARGIN_VIEWPORTS);
+  if (!dom) throw new Error("the canvas area is not on the page");
+  let unpausedFrames = 0;
+  let screenFrames = 0;
+  for (const frame of bigPage.frames()) {
+    if (frame === bigPage.mainFrame()) continue;
+    try {
+      const element = await frame.frameElement();
+      if (
+        !(await element.evaluate(
+          (el, sel) => el instanceof Element && el.matches(sel),
+          SCREEN_FRAMES,
+        ))
+      ) {
+        continue;
+      }
+      const paused = await frame.evaluate(
+        () =>
+          document.querySelector(
+            "style[data-agent-native-animations-paused]",
+          ) !== null,
+      );
+      screenFrames += 1;
+      if (!paused) unpausedFrames += 1;
+    } catch (error) {
+      if (frame.isDetached()) continue;
+      throw error;
+    }
+  }
+  return {
+    scale: dom.scale,
+    domNodesPerScreen: dom.domNodes / screens,
+    shells: dom.shells,
+    offscreenPainted: dom.offscreenPainted,
+    layerRows: dom.layerRows,
+    screenFrames,
+    unpausedFrames,
+  };
+}
+
+async function measureBigBoard() {
+  const screens = budgets.bigBoardScreens;
+  const dir = mkdtempSync(join(tmpdir(), "runtime-budget-"));
+  bigBoardDir = dir;
+  try {
+    const source = join(dir, `screens-${screens}.json`);
+    runPnpm([
+      "exec",
+      "tsx",
+      "scripts/canvas-bench/make-sweep-source.ts",
+      "--screens",
+      String(screens),
+      "--out",
+      source,
+    ]);
+    seedDesign(
+      serverUrl,
+      "Runtime budget big board",
+      ["--source", source],
+      (id) => {
+        bigBoardDesignId = id;
+      },
+    );
+    const bigContext = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+      deviceScaleFactor: 2,
+    });
+    try {
+      const bigPage = await bigContext.newPage();
+      await bigPage.goto(`${serverUrl}/design/${bigBoardDesignId}`, {
+        waitUntil: "domcontentloaded",
+      });
+      await bigPage
+        .getByRole("button", { name: "Move", exact: true })
+        .waitFor({ timeout: 180_000 });
+      await bigPage.waitForTimeout(8000);
+      const atLoad = await readBigBoardCounts(bigPage, screens);
+      const cameraY = () =>
+        bigPage.evaluate(() => {
+          const world = document.querySelector<HTMLElement>(
+            "[data-multi-screen-canvas-world]",
+          );
+          return world ? new DOMMatrixReadOnly(world.style.transform).m42 : NaN;
+        });
+      const yBefore = await cameraY();
+      await bigPage.mouse.move(640, 360);
+      for (let tick = 0; tick < 60; tick += 1) {
+        await bigPage.mouse.wheel(0, 120);
+        await bigPage.waitForTimeout(16);
+      }
+      await bigPage.waitForTimeout(3000);
+      const afterPan = await readBigBoardCounts(bigPage, screens);
+      const checkpoints = [atLoad, afterPan];
+      if (!(Math.abs((await cameraY()) - yBefore) > 100)) {
+        failedSteps.push("bigBoardPan");
+      }
+      for (const counts of checkpoints) {
+        if (counts.shells !== screens) failedSteps.push("bigBoardScreens");
+        if (counts.layerRows === 0) failedSteps.push("bigBoardNoLayerRows");
+        if (counts.screenFrames === 0)
+          failedSteps.push("bigBoardNoScreenFrames");
+        if (!(counts.scale < BIG_BOARD_OVERVIEW_MAX_SCALE)) {
+          failedSteps.push("bigBoardOverview");
+        }
+      }
+      const worst = (pick: (counts: BigBoardCounts) => number) =>
+        Math.max(...checkpoints.map(pick));
+      metrics.bigBoardOffscreenPainted = worst((c) => c.offscreenPainted);
+      metrics.bigBoardDomNodesPerScreen = worst((c) => c.domNodesPerScreen);
+      metrics.bigBoardLayerRows = worst((c) => c.layerRows);
+      metrics.bigBoardUnpausedFrames = worst((c) => c.unpausedFrames);
+    } finally {
+      await bigContext.close();
+    }
+  } catch (error) {
+    console.error("big board phase failed", error);
+    failedSteps.push(
+      `bigBoard (${String(error).split("\n")[0]?.slice(0, 160)})`,
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    bigBoardDir = undefined;
+  }
+}
+
 try {
   await runSession();
 } catch (error) {
@@ -950,7 +1210,7 @@ try {
 }
 
 await page.waitForTimeout(4000);
-metrics.liveEditorsAfterSettle = await page
+const liveEditorsAfterSettle = await page
   .locator("iframe[data-design-preview-iframe]")
   .count();
 // Each refresh is named by the step it happened in, so a failing count points at the change.
@@ -980,32 +1240,39 @@ const refreshes = (
         (window) => refresh.at >= window.start && refresh.at <= window.end,
       )?.name ?? "between steps",
   }));
-metrics.visibleRefreshes = refreshes.length;
-metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
-metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
-const end = heapSeries[heapSeries.length - 1]!;
-metrics.editorHeapEndMB = end.editorHeapMB;
-metrics.totalHeapEndMB = end.totalHeapMB;
-metrics.editorDocumentsEnd = end.editorDocuments;
-metrics.totalDocumentsEnd = end.totalDocuments;
-// The first iteration fills caches; growth after it is what a long session keeps paying.
-const afterWarmUp = heapSeries.slice(2);
-const growthPerIteration = (heapMB: (read: RendererMemory) => number) =>
-  afterWarmUp.length > 1
-    ? (heapMB(afterWarmUp[afterWarmUp.length - 1]!) - heapMB(afterWarmUp[0]!)) /
-      (afterWarmUp.length - 1)
-    : Number.NaN;
-metrics.editorHeapGrowthPerIterationMB = growthPerIteration(
-  (read) => read.editorHeapMB,
+metrics.completedIterations = heapSeries.length - 1;
+const end = heapSeries.find(
+  (_, round) => round > 0 && round === budgets.iterations,
 );
-metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
-  (read) => read.totalHeapMB,
-);
+if (end) {
+  metrics.liveEditorsAfterSettle = liveEditorsAfterSettle;
+  metrics.visibleRefreshes = refreshes.length;
+  metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
+  metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
+  metrics.editorHeapEndMB = end.editorHeapMB;
+  metrics.totalHeapEndMB = end.totalHeapMB;
+  metrics.editorDocumentsEnd = end.editorDocuments;
+  metrics.totalDocumentsEnd = end.totalDocuments;
+  const warmIntervals = metrics.completedIterations - 2;
+  const firstWarmSample = heapSeries.find((_, round) => round === 2);
+  if (firstWarmSample && warmIntervals > 0) {
+    metrics.editorHeapGrowthPerIterationMB =
+      (end.editorHeapMB - firstWarmSample.editorHeapMB) / warmIntervals;
+    metrics.totalHeapGrowthPerIterationMB =
+      (end.totalHeapMB - firstWarmSample.totalHeapMB) / warmIntervals;
+  }
+} else {
+  failedSteps.push(
+    `session completed ${metrics.completedIterations}/${budgets.iterations} iterations`,
+  );
+}
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
+await context.close();
+await measureBigBoard();
 await browser.close();
-await deleteSeededDesign();
+await deleteSeededDesigns();
 console.log(
   `session took ${Math.round((Date.now() - sessionStartedAt) / 1000)}s`,
 );

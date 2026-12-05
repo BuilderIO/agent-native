@@ -347,4 +347,33 @@ describe("property value presentation", () => {
     expect(compact.className).toContain("overflow-hidden");
     expect(compact.className).toContain("flex-nowrap");
   });
+
+  it("shows which form a record came through and how its sender was known, on one line in a cell", () => {
+    const signedIn = renderValue(
+      property("form_response", [
+        "intake",
+        "Sleep study intake",
+        "sam@lab.example",
+      ]),
+      "compact",
+    );
+    expect(signedIn.textContent).toBe("Sleep study intakesam@lab.example");
+    expect(signedIn.className).not.toContain("flex-wrap");
+
+    const anonymous = renderValue(
+      property("form_response", ["intake", "Sleep study intake", "anonymous"]),
+      "wrapped",
+    );
+    expect(anonymous.textContent).toBe("Sleep study intakeanonymous");
+    expect(anonymous.className).toContain("flex-wrap");
+
+    const removed = renderValue(
+      property("form_response", ["gone", "", "anonymous"]),
+      "compact",
+    );
+    expect(removed.textContent).toBe("Removed formanonymous");
+
+    const typed = renderValue(property("form_response", null), "compact");
+    expect(typed.textContent).toBe("Empty");
+  });
 });

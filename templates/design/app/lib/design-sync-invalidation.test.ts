@@ -39,14 +39,24 @@ const DEPENDS_ON_CONTENT = [
   "list-designs",
 ];
 const UNRELATED = [
+  "describe-models",
+  "get-design-access-status",
   "get-lab-states",
   "get-feature-flags",
   "get-agentkit-capabilities",
+  "get-localization-preference",
+  "get-native-shader-approvals",
+  "get-nav-preferences",
+  "get-user-profile",
+  "get-view-settings",
+  "list-design-native-assets",
   "list-localhost-connections",
   "get-localhost-write-consent-request",
   "get-visual-edit-pending",
   "list-resource-shares",
+  "list-review-agent-requests",
   "list-review-comments",
+  "read-brief-titles",
 ];
 
 describe("design sync invalidation", () => {
@@ -156,7 +166,7 @@ describe("design sync invalidation", () => {
   });
 
   it("leaves unrelated reads alone for a batch of design content only", () => {
-    for (const name of UNRELATED) {
+    for (const name of [...UNRELATED, "get-native-render-contexts"]) {
       expect(
         shouldInvalidateDesignQueryForSync(query(name), [fileSave, yjsUpdate]),
       ).toBe(false);
@@ -239,5 +249,25 @@ describe("design sync invalidation", () => {
     expect(
       shouldInvalidateDesignQueryForSync({ queryKey: ["designs"] }, [fileSave]),
     ).toBe(false);
+  });
+
+  it("refetches only the spotlight read for spotlight actions", () => {
+    const events = [
+      {
+        source: "action",
+        key: "respond-design-spotlight",
+        resourceType: "design",
+        resourceId: "d1",
+        requestSource: "tab-b",
+      },
+    ];
+    expect(
+      shouldInvalidateDesignQueryForSync(query("get-design-spotlight"), events),
+    ).toBe(true);
+    for (const name of ["get-design", "list-designs", "get-view-settings"]) {
+      expect(shouldInvalidateDesignQueryForSync(query(name), events)).toBe(
+        false,
+      );
+    }
   });
 });

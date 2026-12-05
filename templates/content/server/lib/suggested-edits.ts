@@ -39,12 +39,14 @@ import {
 } from "../../actions/_document-edit-mutation.js";
 import { hasSuggestionBodyTarget } from "../../actions/_suggestion-eligibility.js";
 import { commentIdForIdempotency } from "../../actions/add-comment.js";
+import { ANALYTICS_CHART_TAG } from "../../shared/analytics-chart-block.js";
 import {
   commentAnchorHoldsOn,
   commentAnchorText,
   reanchoredCommentQuote,
 } from "../../shared/comment-reanchor.js";
 import { mergeDocumentBodyIntents } from "../../shared/document-intent-merge.js";
+import { withListNumbersInOrder } from "../../shared/list-numbers.js";
 import { canonicalizeNfm } from "../../shared/nfm.js";
 import { PRIVATE_MEDIA_PATH_PREFIX } from "../../shared/private-media.js";
 import {
@@ -70,6 +72,7 @@ import { commentThreadDigest } from "./comment-ai.js";
 import { recordDocumentBodyIntent } from "./document-body-intents.js";
 import { lockLegacyBodyWrites } from "./document-body-revision.js";
 import { recordDocumentHistoryTransition } from "./document-history.js";
+import { assertInteractiveHtmlBlocks } from "./interactive-html-blocks.js";
 import { liveBodyWriterGate } from "./live-body-writer.js";
 import { syncPrivateBodyReferences } from "./private-icon-references.js";
 import {
@@ -917,7 +920,9 @@ async function commitAcceptedContent(input: {
       if (
         currentContent.includes("<callout") ||
         nextContent.includes("<callout") ||
-        nextContent.includes(PRIVATE_MEDIA_PATH_PREFIX)
+        nextContent.includes(PRIVATE_MEDIA_PATH_PREFIX) ||
+        currentContent.includes(`<${ANALYTICS_CHART_TAG}`) ||
+        nextContent.includes(`<${ANALYTICS_CHART_TAG}`)
       ) {
         const actorEmail = input.ctx?.userEmail;
         if (typeof actorEmail !== "string" || !actorEmail) {
@@ -1165,6 +1170,11 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
       after.markdown,
       "Suggestions can change text inside tables, callouts, toggles, and columns, but not a table's rows or cells, a callout's icon, a toggle's title, the columns themselves, images, or other content or formatting they do not support yet. Suggest a change to the text instead.",
     );
+    assertInteractiveHtmlBlocks(
+      input.ctx as ActionRunContext | undefined,
+      before.markdown,
+      after.markdown,
+    );
     return operations;
   },
   async coordinateDecision(context, run) {
@@ -1213,7 +1223,7 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
       tx,
       documentId: context.resourceId,
       target: proposal,
-      nextContent: proposal.content,
+      nextContent: withListNumbersInOrder(proposal.content),
       intermediateContents: proposal.intermediateContents,
       blockCountChanged: proposal.blockCountChanged,
       nextDocument: proposal.document,
@@ -1296,7 +1306,7 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
         (await openInEditor(tx, context.resourceId))
       ) {
         fail(
-          "The words this suggestion changes were just edited, so it wasn't accepted.",
+          "The words this suggestion changes were just edited, so it wasn't accepted. It's still pending: try again in a moment, or reject it and make the edit yourself.",
           { statusCode: 409, errorCode: "suggestion_conflict" },
         );
       }
@@ -1339,11 +1349,12 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
       };
       return { resourceId: context.resourceId };
     }
+    const storedContent = withListNumbersInOrder(nextContent);
     return commitAcceptedContent({
       tx,
       documentId: context.resourceId,
       target,
-      nextContent,
+      nextContent: storedContent,
       nextDocument,
       ydoc: coordination.ydoc,
       ctx: context.ctx,
@@ -1356,7 +1367,7 @@ export const contentDocumentSuggestionAdapter: SuggestionAdapter = {
           context.resourceId,
           context.suggestion,
           currentContent,
-          nextContent,
+          storedContent,
           now,
           null,
         );

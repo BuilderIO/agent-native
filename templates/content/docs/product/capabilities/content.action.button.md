@@ -21,7 +21,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Action Buttons
@@ -54,7 +54,7 @@ Given a confirmed reversible Button action, when it succeeds, then Content recor
 
 ## Current evidence
 
-Template and Action substrate exist, but no complete button insertion, authority, confirmation, receipt, and recovery proof is recorded. This Capability remains `approved_shape`.
+No Button Block exists in Content's editor or Collections. Shared Actions with typed inputs, access checks, and receipts exist for many operations, and pages can run sealed interactive HTML blocks, but neither gives an owner-governed Button with confirmation, authority display, receipts, or recovery. This Capability remains `approved_shape`.
 
 ## Proof plan
 

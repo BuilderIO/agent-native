@@ -65,7 +65,6 @@ test("image border and outline remain separate inside and outside strokes", asyn
     .getByRole("treeitem")
     .filter({ hasText: "Dual stroke image" })
     .first()
-    .locator("[data-layer-row-button]")
     .click();
 
   const stroke = page
@@ -99,7 +98,6 @@ test("image border and outline remain separate inside and outside strokes", asyn
     .getByRole("treeitem")
     .filter({ hasText: "Dual stroke image" })
     .first()
-    .locator("[data-layer-row-button]")
     .click();
   const reloadedStroke = page
     .getByRole("heading", { name: "Stroke", exact: true })
@@ -274,11 +272,11 @@ async function recolorNestedPath(page: Page, screenId: string) {
   await groupRow.getByRole("button", { name: "Expand layer" }).click();
   const pathRow = layers
     .getByRole("treeitem", { level: 4 })
-    .filter({ has: page.getByRole("button", { name: "PATH", exact: true }) })
+    .filter({ has: page.locator('span[title="PATH"]') })
     // Layers are stacked in reverse SVG document order.
     .nth(1);
   await expect(pathRow).toBeVisible();
-  await pathRow.locator("[data-layer-row-button]").click();
+  await pathRow.click();
   await expect(pathRow).toHaveAttribute("aria-selected", "true");
   const fill = page
     .getByRole("heading", { name: "Fill", exact: true })
@@ -358,7 +356,7 @@ test("pasted SVG is an editable sized layer and image scale mode writes object-f
     .getByRole("treeitem")
     .filter({ hasText: "Fit target" })
     .first();
-  await imageRow.locator("[data-layer-row-button]").click();
+  await imageRow.click();
   await page.getByRole("button", { name: "Image adjustments" }).click();
   await page.getByRole("combobox", { name: "Image scale mode" }).click();
   await page.getByRole("option", { name: "Crop", exact: true }).click();
@@ -467,7 +465,7 @@ test("pasted SVG is an editable sized layer and image scale mode writes object-f
   );
   await page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name: "Pasted SVG", exact: true })
+    .getByRole("treeitem", { name: "Pasted SVG", exact: true })
     .click();
   const selectionColors = page
     .locator("section")
@@ -510,7 +508,7 @@ test("pasted SVG is an editable sized layer and image scale mode writes object-f
   await expect(groupRow).toHaveAttribute("aria-expanded", "true");
   const pathRow = tree
     .getByRole("treeitem", { level: svgLevel + 2 })
-    .filter({ has: page.getByRole("button", { name: "PATH", exact: true }) });
+    .filter({ has: page.locator('span[title="PATH"]') });
   await expect(pathRow).toBeVisible();
   await clickLayerRowAndAssertSelected(pathRow);
   const fillSection = page
@@ -590,10 +588,10 @@ test("stroke gradient edits stay on the selected nested pasted-SVG shape", async
   const shapeRows = layers.getByRole("treeitem", { level: 4 });
   await expect(shapeRows).toHaveCount(2);
   const shapeNames = await shapeRows
-    .locator("[data-layer-row-name]")
+    .locator("span[title]")
     .evaluateAll((names) => names.map((name) => name.getAttribute("title")));
   expect(shapeNames).toEqual(["Second", "First"]);
-  await shapeRows.nth(0).locator("[data-layer-row-button]").click();
+  await shapeRows.nth(0).click();
   await expect(shapeRows.nth(0)).toHaveAttribute("aria-selected", "true");
 
   const stroke = page
@@ -641,7 +639,7 @@ test("stroke gradient edits stay on the selected nested pasted-SVG shape", async
   const reloadedShapeNames = await page
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem", { level: 4 })
-    .locator("[data-layer-row-name]")
+    .locator("span[title]")
     .evaluateAll((names) => names.map((name) => name.getAttribute("title")));
   expect(reloadedShapeNames).toEqual(["Second", "First"]);
   const reloadedPaint = await reloadedPaths.evaluateAll((elements) =>
@@ -666,7 +664,10 @@ test("stroke gradient edits stay on the selected nested pasted-SVG shape", async
   const reloadedPicker = reloadedStroke.getByRole("button", {
     name: "Open color picker",
   });
-  await expect(reloadedPicker).toContainText("Linear");
+  // oracle-change: the paint type is shown in the read-only Color field beside the picker button, not as the button text
+  await expect(
+    reloadedStroke.getByRole("textbox", { name: "Color" }),
+  ).toHaveValue(/^Linear/);
   await reloadedPicker.click();
   const reloadedPopoverId = await reloadedPicker.getAttribute("aria-controls");
   expect(reloadedPopoverId).toBeTruthy();
@@ -747,14 +748,14 @@ test("pasting a 17 by 9 SVG keeps the selected layer at its copied size", async 
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem")
     .filter({
-      has: page.getByRole("button", { name: "Pasted SVG", exact: true }),
+      has: page.locator('span[title="Pasted SVG"]'),
     });
   await expect(selectedLayer).toHaveAttribute("aria-selected", "true");
   await expect(
-    page.getByRole("textbox", { name: "W size in pixels" }),
+    page.getByRole("combobox", { name: "W size in pixels" }),
   ).toHaveValue("17");
   await expect(
-    page.getByRole("textbox", { name: "H size in pixels" }),
+    page.getByRole("combobox", { name: "H size in pixels" }),
   ).toHaveValue("9");
 });
 
@@ -772,7 +773,7 @@ test("pasting a frame from another design app lands in the selected container wi
     .getByRole("treeitem")
     .filter({ hasText: "Target container" })
     .first();
-  await targetRow.locator("[data-layer-row-button]").click();
+  await targetRow.click();
   await expect(targetRow).toHaveAttribute("aria-selected", "true");
 
   expect(await pasteDesignAppCopy(page)).toBe(true);
@@ -816,10 +817,10 @@ test("pasting a frame from another design app lands in the selected container wi
     .first();
   await expect(pastedRow).toHaveAttribute("aria-selected", "true");
   await expect(
-    page.getByRole("textbox", { name: "W size in pixels" }),
+    page.getByRole("combobox", { name: "W size in pixels" }),
   ).toHaveValue("104");
   await expect(
-    page.getByRole("textbox", { name: "H size in pixels" }),
+    page.getByRole("combobox", { name: "H size in pixels" }),
   ).toHaveValue("72");
   await fillHexInspector(page, "4A70C8");
 
@@ -832,13 +833,13 @@ test("pasting a frame from another design app lands in the selected container wi
     .getByRole("treeitem")
     .filter({ hasText: "Synthetic imported frame" })
     .first();
-  await reloadedRow.locator("[data-layer-row-button]").click();
+  await reloadedRow.click();
   await expect(reloadedRow).toHaveAttribute("aria-selected", "true");
   await expect(
-    page.getByRole("textbox", { name: "W size in pixels" }),
+    page.getByRole("combobox", { name: "W size in pixels" }),
   ).toHaveValue("104");
   await expect(
-    page.getByRole("textbox", { name: "H size in pixels" }),
+    page.getByRole("combobox", { name: "H size in pixels" }),
   ).toHaveValue("72");
   await fillHexInspector(page, "4A70C8");
   expect(await placement()).toMatchObject({
@@ -1013,7 +1014,7 @@ test("pasting a PNG identifies its image inspector and persists Fit, Crop, adjus
     .toContain('data-agent-native-layer-name="clipboard-image.png"');
   expect(await readSource(page, designId, "index.html")).not.toContain("blob:");
 
-  await imageRow.locator("[data-layer-row-button]").click();
+  await imageRow.click();
   const adjustments = page.getByRole("button", { name: "Image adjustments" });
   await expect(adjustments).toBeVisible();
   await adjustments.click();
@@ -1078,7 +1079,6 @@ test("pasting a PNG identifies its image inspector and persists Fit, Crop, adjus
     .getByRole("treeitem")
     .filter({ hasText: "clipboard-image.png" })
     .first()
-    .locator("[data-layer-row-button]")
     .click();
   await expect(
     page.getByRole("button", { name: "Image adjustments" }),
@@ -1089,7 +1089,7 @@ test("pasting a PNG identifies its image inspector and persists Fit, Crop, adjus
   ).toHaveText("Crop");
   await expect(
     fillSection.getByRole("textbox", { name: "Opacity" }),
-  ).toHaveValue("63");
+  ).toHaveValue("63%");
   await expect(
     page.getByRole("slider", { name: "Exposure" }),
   ).not.toHaveAttribute("aria-valuenow", "0");
@@ -1195,6 +1195,6 @@ test("clipboard SVG File paste from the board iframe targets the selected Screen
 });
 
 async function clickLayerRowAndAssertSelected(row: Locator): Promise<void> {
-  await row.locator("[data-layer-row-button]").click();
+  await row.click();
   await expect(row).toHaveAttribute("aria-selected", "true");
 }

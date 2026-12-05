@@ -1,4 +1,5 @@
 import { callAction } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { utf8ByteLength } from "@shared/fig-bytes";
 import type {
   FigmaPasteLayer,
@@ -8,7 +9,6 @@ import { planFigmaPaste } from "@shared/figma-paste-plan";
 import { MAX_FIG_FRAME_HTML_BYTES } from "@shared/import-limits";
 import type { QueryClient } from "@tanstack/react-query";
 import type { NavigateFunction } from "react-router";
-import { toast } from "sonner";
 
 import type { DesignTool, DesignToolPaste } from "@/lib/design-tool-paste";
 import { hostRemoteImages } from "@/lib/design-tool-paste/images";
@@ -193,7 +193,11 @@ export async function runImportDesignToolPasteIntoDesign(
   }: DesignToolPaste,
 ) {
   const failed = (description: string): void => {
-    toast.error(designToolPasteFailureTitle(tool, t), { description });
+    toast.add({
+      type: "error",
+      title: designToolPasteFailureTitle(tool, t),
+      description,
+    });
   };
   if (!canEditDesign) return;
   if (!id) return failed(t("common.genericError"));
@@ -205,7 +209,9 @@ export async function runImportDesignToolPasteIntoDesign(
     }
     const lines = describePasteWarnings(warnings, tool, t);
     if (lines.length === 0) return;
-    toast.warning(t("designEditor.import.warningsToast"), {
+    toast.add({
+      color: "warning",
+      title: t("designEditor.import.warningsToast"),
       description: lines.join(" "),
     });
   };
@@ -261,9 +267,11 @@ export async function runImportDesignToolPasteIntoDesign(
   try {
     let layers = pastedLayers;
     if (remoteImages.length > 0) {
-      const progressId = toast.loading(
-        t("designEditor.import.figUploadProcessing"),
-      );
+      const progressId = toast.add({
+        type: "loading",
+        title: t("designEditor.import.figUploadProcessing"),
+        timeout: 0,
+      });
       try {
         const hosted = await hostRemoteImages(
           pastedLayers,
@@ -295,7 +303,7 @@ export async function runImportDesignToolPasteIntoDesign(
           });
         }
       } finally {
-        toast.dismiss(progressId);
+        toast.close(progressId);
       }
     }
     const plan = planFigmaPaste(layers, scene);
