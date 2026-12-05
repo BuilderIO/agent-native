@@ -6,7 +6,6 @@ import {
   formatRequestedTime,
   formatWallTime,
   mcpApprovalMessagesForLocale,
-  readMcpApprovalId,
   sendMcpApprovalDecision,
   type McpApprovalDecisionResult,
   type McpApprovalField,
@@ -18,7 +17,7 @@ import { useSession } from "@agent-native/core/client/use-session";
 import { Alert, AlertDescription } from "@agent-native/toolkit/ui/alert";
 import { Avatar, AvatarFallback } from "@agent-native/toolkit/ui/avatar";
 import { Button } from "@agent-native/toolkit/ui/button";
-import { Card, CardContent, CardFooter } from "@agent-native/toolkit/ui/card";
+import { CardContent, CardFooter } from "@agent-native/toolkit/ui/card";
 import {
   Collapsible,
   CollapsibleContent,
@@ -34,16 +33,10 @@ import {
   IconClockOff,
   type Icon,
 } from "@tabler/icons-react";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type RefObject,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { Skeleton, Spinner } from "../agentkit/react/controls.js";
-import { AgentNativeIcon } from "../shared/AgentNativeIcon.js";
+import { Spinner } from "../agentkit/react/controls.js";
+import { ReviewFrame, ReviewSkeleton } from "./McpApprovalReviewSkeleton.js";
 
 type TimeStyle = "time" | "date-time" | "date";
 
@@ -76,60 +69,6 @@ const UNDECIDABLE: Record<
   "signed-out": "signInToReview",
   "sign-in-unavailable": "signInUnavailable",
 };
-
-// A review link can be framed by any site that has it, and the app's session
-// cookie can reach a frame, so a decision is only taken in a top-level window,
-// as the framework's own review page only renders in one.
-function isTopLevelWindow(): boolean {
-  return window.top === window.self;
-}
-
-function readApprovalIdFromLocation(): string | undefined {
-  return isTopLevelWindow()
-    ? readMcpApprovalId(window.location.hash)
-    : undefined;
-}
-
-export interface McpApprovalReviewGateProps {
-  appName: string;
-  /** Wraps the review, e.g. in the app's session gate and theme sync. */
-  wrap: (review: ReactNode) => ReactNode;
-  children: ReactNode;
-}
-
-/**
- * Shows the review for the grant the URL fragment names in place of the app,
- * and the app once the reader leaves it. Client only: it reads the window
- * while rendering.
- */
-export function McpApprovalReviewGate({
-  appName,
-  wrap,
-  children,
-}: McpApprovalReviewGateProps) {
-  const [id, setId] = useState(readApprovalIdFromLocation);
-
-  useEffect(() => {
-    const onHashChange = () => setId(readApprovalIdFromLocation());
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, []);
-
-  if (!id) return <>{children}</>;
-  const openApp = () => {
-    const { pathname, search } = window.location;
-    window.history.replaceState(window.history.state, "", pathname + search);
-    setId(undefined);
-  };
-  return wrap(
-    <McpApprovalReviewPage
-      key={id}
-      id={id}
-      appName={appName}
-      onOpenApp={openApp}
-    />,
-  );
-}
 
 export interface McpApprovalReviewPageProps {
   id: string;
@@ -228,15 +167,6 @@ export function McpApprovalReviewPage({
   );
 }
 
-/** Shown while the session and the review load: the same frame and card. */
-export function McpApprovalReviewSkeleton({ appName }: { appName: string }) {
-  return (
-    <ReviewFrame appName={appName}>
-      <ReviewSkeleton />
-    </ReviewFrame>
-  );
-}
-
 function readReview(
   id: string,
   signal: AbortSignal,
@@ -266,58 +196,6 @@ function useDocumentTitle(title: string | undefined) {
       document.title = previous;
     };
   }, [title]);
-}
-
-function ReviewFrame({
-  appName,
-  mainRef,
-  children,
-}: {
-  appName: string;
-  mainRef?: RefObject<HTMLElement | null>;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex min-h-screen flex-col items-center bg-muted/40 px-4 py-10 sm:justify-center">
-      <div className="mb-6 flex items-center gap-1.5 text-sm font-semibold">
-        <AgentNativeIcon
-          aria-hidden="true"
-          className="h-3.5 w-6 text-primary"
-        />
-        {appName}
-      </div>
-      <main
-        ref={mainRef}
-        tabIndex={-1}
-        className="w-full max-w-lg outline-none"
-      >
-        <Card className="border border-border">{children}</Card>
-      </main>
-    </div>
-  );
-}
-
-function ReviewSkeleton() {
-  return (
-    <div aria-hidden="true">
-      <div className="flex flex-col gap-2 p-6">
-        <Skeleton className="h-6 w-4/5" />
-        <Skeleton className="h-6 w-1/2" />
-      </div>
-      <CardContent className="flex flex-col gap-5">
-        <Skeleton className="h-24 w-full rounded-lg" />
-        <div className="flex flex-col gap-2">
-          <Skeleton className="h-4 w-2/3" />
-          <Skeleton className="h-4 w-1/2" />
-          <Skeleton className="h-4 w-3/5" />
-        </div>
-      </CardContent>
-      <CardFooter className="justify-end gap-2">
-        <Skeleton className="h-9 w-16" />
-        <Skeleton className="h-9 w-24" />
-      </CardFooter>
-    </div>
-  );
 }
 
 type FillKey = "client" | "email" | "app" | "action";

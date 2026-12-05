@@ -6,7 +6,6 @@ import {
   loadCoreMessagesForLocale,
 } from "./core-messages.js";
 import { ENVIRONMENT_BADGE_MESSAGES } from "./environment-badge-messages.js";
-import { iconPickerMessagesForLocale } from "./icon-picker-messages.js";
 import { MCP_SETTINGS_MESSAGES } from "./mcp-settings-messages.js";
 import { CONSENT_BANNER_MESSAGES } from "./privacy-choice-messages.js";
 import { PRIVACY_SETTINGS_MESSAGES } from "./privacy-settings-messages.js";
@@ -93,15 +92,6 @@ describe("Core localization", () => {
       const completion = MCP_SETTINGS_MESSAGES[locale].mcpOAuthConnectionDone;
       expect(completion, locale).toEqual(expect.any(String));
       if (locale !== "en-US") expect(completion, locale).not.toBe(connected);
-    }
-  });
-
-  it("loads each locale's icon picker copy from its own catalog", async () => {
-    for (const locale of SUPPORTED_LOCALES) {
-      const messages = await loadCoreMessagesForLocale(locale);
-      expect(messages.iconPicker, locale).toEqual(
-        iconPickerMessagesForLocale(locale),
-      );
     }
   });
 

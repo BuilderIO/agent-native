@@ -2,7 +2,6 @@ import { ACTION_ERROR_MESSAGES } from "./action-error-messages.js";
 import { agentResourcePackMessagesForLocale } from "./agent-resources-messages.js";
 import * as englishSupplementalMessages from "./core-messages/supplemental/en-US.js";
 import { environmentBadgeMessagesForLocale } from "./environment-badge-messages.js";
-import { iconPickerMessagesForLocale } from "./icon-picker-messages.js";
 import { consentBannerMessagesForLocale } from "./privacy-choice-messages.js";
 import { saveConflictMessagesForLocale } from "./save-conflict-messages.js";
 import {
@@ -120,7 +119,7 @@ export async function loadCoreMessagesForLocale(
     agentResources: agentResourcePackMessagesForLocale(locale),
     consentBanner: consentBannerMessagesForLocale(locale),
     environmentBadge: environmentBadgeMessagesForLocale(locale),
-    iconPicker: iconPickerMessagesForLocale(locale),
+    iconPicker: supplementalMessages.iconPickerMessages,
     saveConflict: saveConflictMessagesForLocale(locale),
     writeFailure: writeFailureMessagesForLocale(locale),
     settings: {
@@ -135,7 +134,7 @@ const englishCoreMessages = {
   agentResources: agentResourcePackMessagesForLocale(DEFAULT_LOCALE),
   consentBanner: consentBannerMessagesForLocale(DEFAULT_LOCALE),
   environmentBadge: englishSupplementalMessages.environmentBadgeMessages,
-  iconPicker: iconPickerMessagesForLocale(DEFAULT_LOCALE),
+  iconPicker: englishSupplementalMessages.iconPickerMessages,
   saveConflict: saveConflictMessagesForLocale(DEFAULT_LOCALE),
   writeFailure: writeFailureMessagesForLocale(DEFAULT_LOCALE),
   settings: {

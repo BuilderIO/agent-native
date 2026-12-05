@@ -50,10 +50,8 @@ import React, {
 import { useInRouterContext } from "react-router";
 
 import { RequireSession } from "../auth/RequireSession.js";
-import {
-  McpApprovalReviewGate,
-  McpApprovalReviewSkeleton,
-} from "../mcp-approval/McpApprovalReview.js";
+import { McpApprovalReviewGate } from "../mcp-approval/McpApprovalReviewGate.js";
+import { McpApprovalReviewSkeleton } from "../mcp-approval/McpApprovalReviewSkeleton.js";
 import { getFirstRunFirstPaintScriptBody } from "../onboarding/first-run-first-paint.js";
 import { FirstRunOnboardingStartupGate } from "../onboarding/first-run-startup-gate.js";
 import {

@@ -1301,11 +1301,12 @@ describe("AppProviders MCP approval review", () => {
       .mock.calls.some(([url]) => url === `/_agent-native/mcp/approvals/${ID}`);
   }
 
-  it("shows the review the URL names in place of the app", () => {
+  it("shows the review the URL names in place of the app", async () => {
     useSessionMock.mockReturnValue(SIGNED_IN_SESSION);
 
     renderProviders({ disableWebMcp: true });
 
+    await act(() => vi.dynamicImportSettled());
     expect(reviewShown()).toBe(true);
     expect(container.querySelector('[data-testid="app-content"]')).toBeNull();
   });
@@ -1320,7 +1321,7 @@ describe("AppProviders MCP approval review", () => {
     );
   });
 
-  it("lets a phone decide, where the app itself hands off to a larger screen", () => {
+  it("lets a phone decide, where the app itself hands off to a larger screen", async () => {
     useSessionMock.mockReturnValue(SIGNED_IN_SESSION);
     const matchMedia = window.matchMedia;
     const screen = Object.getOwnPropertyDescriptors(window.screen);
@@ -1355,6 +1356,7 @@ describe("AppProviders MCP approval review", () => {
         );
       });
 
+      await act(() => vi.dynamicImportSettled());
       expect(reviewShown()).toBe(true);
     } finally {
       window.matchMedia = matchMedia;

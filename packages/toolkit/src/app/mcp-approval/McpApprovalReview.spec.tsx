@@ -13,10 +13,8 @@ vi.mock("@agent-native/core/client/use-session", async (importOriginal) => ({
   useSession: () => useSessionMock(),
 }));
 
-import {
-  McpApprovalReviewGate,
-  McpApprovalReviewPage,
-} from "./McpApprovalReview.js";
+import { McpApprovalReviewPage } from "./McpApprovalReview.js";
+import { McpApprovalReviewGate } from "./McpApprovalReviewGate.js";
 
 const ID = "0b7f4c1e-2f4a-4d1c-9a43-5f1e8f0d2c6b";
 const NOW = Date.parse("2026-10-22T16:00:00Z");
@@ -677,8 +675,9 @@ describe("the gate", () => {
     serve(() => respond(404, { error: "Not found" }));
 
     renderGate();
-    await settle();
     expect(container.querySelector('[data-testid="app"]')).toBeNull();
+    await act(() => vi.dynamicImportSettled());
+    await settle();
 
     await click("Open Calendar");
 

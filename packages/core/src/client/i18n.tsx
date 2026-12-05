@@ -69,6 +69,8 @@ export { getLocaleInitScript } from "../localization/server.js";
 
 export type LocaleMessages = Record<string, unknown>;
 
+const EMPTY_MESSAGES: LocaleMessages = {};
+
 export type AgentNativeI18nLocaleLoader = () => Promise<
   LocaleMessages | { default: LocaleMessages }
 >;
@@ -341,7 +343,7 @@ function composeLocaleMessages(
 ): LocaleMessages {
   return mergeLocaleMessages(
     mergeLocaleMessages(defaultEnglishMessages, coreMessages),
-    appMessages ? normalizeCoreMessageOverrides(appMessages) : null,
+    appMessages,
   );
 }
 
@@ -448,7 +450,7 @@ function I18nRuntime({
 }: AgentNativeI18nProviderProps & { sessionAuthenticated: boolean }) {
   const namespace = catalog?.namespace ?? "translation";
   const sourceLocale = catalog?.sourceLocale ?? DEFAULT_LOCALE;
-  const sourceMessages = catalog?.messages ?? {};
+  const sourceMessages = catalog?.messages ?? EMPTY_MESSAGES;
   const loadMessages = catalog?.loadMessages;
   const coreMessageOverrides = catalog?.coreMessageOverrides;
   const localeMetadata = useMemo(
@@ -476,6 +478,11 @@ function I18nRuntime({
   const [locale, setLocale] = useState<LocaleCode>(initialState.locale);
   const [loading, setLoading] = useState(false);
   const i18nRef = useRef<I18nInstance | null>(null);
+  const installedSourceRef = useRef<{
+    locale: LocaleCode;
+    namespace: string;
+    input: LocaleMessages;
+  } | null>(null);
   const appMessagesLoadedRef = useRef<Set<LocaleCode> | null>(null);
   const appMessagesRef = useRef<Map<LocaleCode, LocaleMessages> | null>(null);
   const coreMessagesLoadedRef = useRef<Set<LocaleCode> | null>(null);
@@ -486,25 +493,31 @@ function I18nRuntime({
         ? hydration.messages
         : initialMessages,
     );
-    const resolvedSourceMessages = normalizeCoreMessageOverrides(
+    const sourceInput =
       hydration.locale === sourceLocale && hydration.messages
         ? hydration.messages
-        : sourceMessages,
-    );
+        : sourceMessages;
+    const resolvedSourceMessages = normalizeCoreMessageOverrides(sourceInput);
+    const resolvedInitialMessages =
+      initialState.locale !== sourceLocale && preloadedMessages
+        ? normalizeCoreMessageOverrides(preloadedMessages)
+        : null;
+    installedSourceRef.current = {
+      locale: sourceLocale,
+      namespace,
+      input: sourceInput,
+    };
     i18nRef.current = createI18nInstance({
       namespace,
       sourceLocale,
       messages: resolvedSourceMessages,
       initialLocale: initialState.locale,
-      initialMessages: preloadedMessages,
+      initialMessages: resolvedInitialMessages,
     });
     appMessagesRef.current = new Map([[sourceLocale, resolvedSourceMessages]]);
     appMessagesLoadedRef.current = new Set([sourceLocale]);
-    if (initialState.locale !== sourceLocale && preloadedMessages) {
-      appMessagesRef.current.set(
-        initialState.locale,
-        normalizeCoreMessageOverrides(preloadedMessages),
-      );
+    if (initialState.locale !== sourceLocale && resolvedInitialMessages) {
+      appMessagesRef.current.set(initialState.locale, resolvedInitialMessages);
       appMessagesLoadedRef.current.add(initialState.locale);
     }
     coreMessagesLoadedRef.current = new Set(
@@ -517,18 +530,30 @@ function I18nRuntime({
   const i18n = i18nRef.current;
 
   useEffect(() => {
-    if (i18n.hasResourceBundle(sourceLocale, namespace)) {
-      const normalizedSourceMessages =
-        normalizeCoreMessageOverrides(sourceMessages);
-      appMessagesRef.current?.set(sourceLocale, normalizedSourceMessages);
-      i18n.addResourceBundle(
-        sourceLocale,
-        namespace,
-        normalizedSourceMessages,
-        true,
-        true,
-      );
-    }
+    const installed = installedSourceRef.current;
+    if (
+      (installed?.input === sourceMessages &&
+        installed.locale === sourceLocale &&
+        installed.namespace === namespace) ||
+      !i18n.hasResourceBundle(sourceLocale, namespace)
+    )
+      return;
+    const normalizedSourceMessages =
+      normalizeCoreMessageOverrides(sourceMessages);
+    appMessagesRef.current?.set(sourceLocale, normalizedSourceMessages);
+    i18n.addResourceBundle(
+      sourceLocale,
+      namespace,
+      normalizedSourceMessages,
+      true,
+      true,
+    );
+    installedSourceRef.current = {
+      locale: sourceLocale,
+      namespace,
+      input: sourceMessages,
+    };
+    i18n.emit("languageChanged", i18n.language);
   }, [i18n, namespace, sourceLocale, sourceMessages]);
 
   useEffect(() => {
@@ -547,14 +572,21 @@ function I18nRuntime({
   useEffect(() => {
     let cancelled = false;
 
+    const shouldLoadAppMessages =
+      locale !== sourceLocale && !appMessagesLoadedRef.current?.has(locale);
+    const shouldLoadCoreMessages = !coreMessagesLoadedRef.current?.has(locale);
+    if (
+      !shouldLoadAppMessages &&
+      !shouldLoadCoreMessages &&
+      i18n.language === locale
+    ) {
+      setLoading(false);
+      return;
+    }
+
     async function applyLocale() {
       setLoading(true);
       try {
-        const shouldLoadAppMessages =
-          locale !== sourceLocale && !appMessagesLoadedRef.current?.has(locale);
-        const shouldLoadCoreMessages =
-          !coreMessagesLoadedRef.current?.has(locale);
-
         if (shouldLoadAppMessages || shouldLoadCoreMessages) {
           const preloaded =
             hydration.locale === locale && hydration.messages
@@ -814,7 +846,7 @@ function flattenMessages(
   return out;
 }
 
-const DEFAULT_ENGLISH_MESSAGES = flattenMessages(defaultEnglishMessages);
+let flattenedDefaultEnglishMessages: Record<string, string> | undefined;
 
 function interpolateFallbackMessage(
   template: string,
@@ -840,8 +872,10 @@ function fallbackMessage(key: string, options?: Record<string, unknown>) {
   const count = Number(options?.count);
   const pluralKey =
     Number.isFinite(count) && count === 1 ? `${key}_one` : `${key}_other`;
-  const template =
-    DEFAULT_ENGLISH_MESSAGES[pluralKey] ?? DEFAULT_ENGLISH_MESSAGES[key];
+  const messages = (flattenedDefaultEnglishMessages ??= flattenMessages(
+    defaultEnglishMessages,
+  ));
+  const template = messages[pluralKey] ?? messages[key];
   return template
     ? interpolateFallbackMessage(template, options)
     : humanizeFallbackKey(key);

@@ -1,23 +1,27 @@
 import { describe, expect, it } from "vitest";
 
 import { loadCoreMessagesForLocale } from "./core-messages.js";
-import { ICON_PICKER_MESSAGES } from "./icon-picker-messages.js";
+import { iconPickerMessages as english } from "./core-messages/supplemental/en-US.js";
+import type { IconPickerMessages } from "./icon-picker-messages.js";
+import { SUPPORTED_LOCALES } from "./shared.js";
 
 describe("icon picker translations", () => {
-  it.each(Object.entries(ICON_PICKER_MESSAGES))(
+  it.each(SUPPORTED_LOCALES)(
     "provides colors, categories, and recovery text in %s",
-    async (locale, messages) => {
+    async (locale) => {
+      const { iconPicker } = await loadCoreMessagesForLocale(locale);
+      const messages = iconPicker as IconPickerMessages;
       expect(Object.keys(messages.categoryNames)).toEqual(
-        Object.keys(ICON_PICKER_MESSAGES["en-US"].categoryNames),
+        Object.keys(english.categoryNames),
       );
       expect(Object.keys(messages.categoryNames)).toHaveLength(49);
       expect(Object.keys(messages.colorNames)).toHaveLength(9);
       expect(Object.keys(messages.groupNames)).toEqual(
-        Object.keys(ICON_PICKER_MESSAGES["en-US"].groupNames),
+        Object.keys(english.groupNames),
       );
       expect(Object.keys(messages.groupNames)).toHaveLength(7);
-      expect((await loadCoreMessagesForLocale(locale)).iconPicker).toEqual(
-        messages,
+      expect(messages.allCategories === english.allCategories).toBe(
+        locale === "en-US",
       );
       for (const value of [
         messages.allCategories,
