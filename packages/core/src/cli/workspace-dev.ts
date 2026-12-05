@@ -1219,8 +1219,9 @@ export async function runWorkspaceDev(
   async function waitForHttpReady(
     app: WorkspaceApp,
     deadline: number,
+    current: () => boolean = () => true,
   ): Promise<boolean> {
-    while (Date.now() < deadline) {
+    while (Date.now() < deadline && current()) {
       const timeoutMs = Math.min(
         proxyProbeTimeoutMs,
         Math.max(1, deadline - Date.now()),
@@ -1240,9 +1241,15 @@ export async function runWorkspaceDev(
   }
 
   function ensureReadinessProbe(app: WorkspaceApp): void {
+    const child = app.process;
     if (app.ready || app.readinessProbe || app.installing) return;
-    app.readinessProbe = waitForHttpReady(app, Date.now() + proxyReadyTimeoutMs)
+    const probe: Promise<void> = waitForHttpReady(
+      app,
+      Date.now() + proxyReadyTimeoutMs,
+      () => app.process === child,
+    )
       .then((ready) => {
+        if (app.process !== child) return;
         if (ready) {
           app.ready = true;
           return;
@@ -1250,39 +1257,39 @@ export async function runWorkspaceDev(
         failAppStartupTimeout(app);
       })
       .finally(() => {
-        app.readinessProbe = undefined;
+        if (app.readinessProbe === probe) app.readinessProbe = undefined;
       });
+    app.readinessProbe = probe;
   }
 
   async function waitForSharedReadiness(
     app: WorkspaceApp,
     deadline: number,
-    cancelled: Promise<void>,
+    signal?: AbortSignal,
   ): Promise<"ready" | "timeout" | "cancelled"> {
-    const client = { gone: false };
-    void cancelled.then(() => {
-      client.gone = true;
-    });
     let deadlineTimer: NodeJS.Timeout | undefined;
-    const pastDeadline = new Promise<void>((resolve) => {
+    let onAbort: (() => void) | undefined;
+    const stop = new Promise<void>((resolve) => {
       deadlineTimer = setTimeout(resolve, Math.max(0, deadline - Date.now()));
       deadlineTimer.unref();
+      onAbort = resolve;
+      signal?.addEventListener("abort", onAbort, { once: true });
     });
     try {
       while (!app.ready) {
-        if (client.gone) return "cancelled";
+        if (signal?.aborted) return "cancelled";
         if (Date.now() >= deadline) return "timeout";
         ensureReadinessProbe(app);
         await Promise.race([
           app.readinessProbe ??
             new Promise((r) => setTimeout(r, PROXY_READY_RETRY_DELAY_MS)),
-          cancelled,
-          pastDeadline,
+          stop,
         ]);
       }
       return "ready";
     } finally {
       clearTimeout(deadlineTimer);
+      if (onAbort) signal?.removeEventListener("abort", onAbort);
     }
   }
 
@@ -1400,15 +1407,14 @@ export async function runWorkspaceDev(
       return;
     }
 
-    const clientGone = new Promise<void>((resolve) => {
-      res.once("close", () => {
-        if (!res.writableFinished) resolve();
-      });
+    const client = new AbortController();
+    res.once("close", () => {
+      if (!res.writableFinished) client.abort();
     });
     void waitForSharedReadiness(
       app,
       Date.now() + proxyReadyTimeoutMs,
-      clientGone,
+      client.signal,
     ).then((outcome) => {
       if (outcome === "cancelled") return;
       if (outcome === "timeout") {
@@ -1565,11 +1571,7 @@ export async function runWorkspaceDev(
         if (!app) continue;
         if (app.process && !app.process.killed) continue;
         startApp(app);
-        await waitForSharedReadiness(
-          app,
-          Date.now() + proxyReadyTimeoutMs,
-          new Promise<void>(() => {}),
-        );
+        await waitForSharedReadiness(app, Date.now() + proxyReadyTimeoutMs);
       }
     }
 

@@ -1103,6 +1103,39 @@ describe("workspace dev startup", () => {
     }
   });
 
+  it("never lets a probe armed during a restart kill the restarted app early", async () => {
+    tmpDir = makeWorkspace(["dispatch"]);
+    const fake = fakeSpawn();
+    handle = await runWorkspaceDev({
+      root: tmpDir,
+      env: { ...testEnv(), WORKSPACE_PROXY_READY_TIMEOUT_MS: "1500" },
+      spawnProcess: fake.spawnProcess,
+      openBrowser: false,
+    });
+    const { url } = await handle.ready;
+    const app = handle.apps.find((candidate) => candidate.id === "dispatch");
+    if (!app) throw new Error("dispatch app missing");
+    const hanging = http.createServer(() => {});
+    await new Promise<void>((resolve) => {
+      hanging.listen(app.port, "127.0.0.1", resolve);
+    });
+    try {
+      await fetch(`${url}/dispatch`, { headers: { accept: "text/html" } });
+      await waitUntil(() => fake.calls()[0]?.child.killed === true, 3_000);
+
+      const waiter = fetch(`${url}/dispatch/api/ping`).catch(() => undefined);
+      await waitUntil(() => fake.calls().length === 2, 3_000);
+      const restarted = fake.calls()[1].child;
+      // fixed-sleep-ok: the restarted app must survive past the earlier probe's deadline
+      await new Promise((resolve) => setTimeout(resolve, 1_100));
+      expect(restarted.killed).toBe(false);
+      await waiter;
+    } finally {
+      hanging.closeAllConnections();
+      await new Promise<void>((resolve) => hanging.close(() => resolve()));
+    }
+  }, 10_000);
+
   it("gives each readiness probe attempt WORKSPACE_PROXY_PROBE_TIMEOUT_MS, not one second", async () => {
     for (const [probeTimeout, status] of [
       [undefined, 200],
