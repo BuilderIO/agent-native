@@ -83,12 +83,12 @@ async function ensurePageBoardFile(designId: string, pageId: string) {
       ),
     )
     .limit(1);
-  const existing = existingRows.find(() => true);
-  if (existing) {
+  const existingId = existingRows.at(0)?.id;
+  if (existingId) {
     return {
       designId,
       migrated: false,
-      boardFileId: existing.id,
+      boardFileId: existingId,
       reason: "The page already has its board file.",
       _receipt: designOutputWriteReceipt(designId, 0),
     };
