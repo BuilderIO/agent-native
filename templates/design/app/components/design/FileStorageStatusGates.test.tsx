@@ -703,12 +703,13 @@ describe("DesignBottomToolbar", () => {
     },
   );
 
-  // oracle-change: Image/video left the Create menu (images come in as a fill, a drop or paste, or the image bar), so the menu ends at Star with no divider.
-  it("lists the Create group as Frame then the six shapes with no divider", async () => {
+  // oracle-change: the Frame menu lists Page after Frame so page-drawing stays reachable; Image/video left the Create menu (images come in as a fill, a drop or paste, or the image bar), so the menu ends at Star with no divider.
+  it("lists the Create group as Frame, Page, then the six shapes with no divider", async () => {
     await renderToolbar();
 
     expect(optionKeys("frame")).toEqual([
       "frame",
+      "screen",
       "rect",
       "ellipse",
       "line",

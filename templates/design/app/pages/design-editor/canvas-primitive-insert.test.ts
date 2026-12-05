@@ -154,8 +154,8 @@ describe("appendCanvasPrimitiveToHtml on a URL-backed live screen", () => {
     expect(element?.style.height).toBe("auto");
   });
 
-  it("reports Hug on both axes for text created by click or drag", () => {
-    for (const autoSize of [true, false]) {
+  it("reports Hug on both axes for text created by click", () => {
+    for (const autoSize of [true]) {
       const html = appendCanvasPrimitiveToHtml(
         "<!doctype html><html><head></head><body></body></html>",
         {

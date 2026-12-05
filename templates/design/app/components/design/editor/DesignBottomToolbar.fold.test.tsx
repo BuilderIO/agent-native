@@ -350,9 +350,9 @@ describe("DesignBottomToolbar folding in Design", () => {
       "ask-agent",
       "comment",
     ]);
-    // oracle-change: Image/video left the Frame entry's menu.
+    // oracle-change: Image/video left the Frame entry's menu; Page follows Frame.
     expect(entry("frame").dataset.options).toBe(
-      "frame,rect,ellipse,line,arrow,polygon,star",
+      "frame,screen,rect,ellipse,line,arrow,polygon,star",
     );
     await act(async () => entry("text").click());
     expect(calls.onText).toHaveBeenCalledOnce();

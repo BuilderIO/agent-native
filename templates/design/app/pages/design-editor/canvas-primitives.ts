@@ -55,7 +55,7 @@ export function createPrimitiveInsertFromSpec(
       width: Math.max(1, rect.width),
       height: Math.max(1, rect.height),
     },
-    autoSize: spec.tool === "text" ? true : undefined,
+    autoSize: spec.tool === "text" ? spec.fromClick : undefined,
   };
 }
 

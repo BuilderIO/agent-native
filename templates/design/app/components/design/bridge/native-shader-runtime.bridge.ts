@@ -3958,7 +3958,7 @@ class NativeShaderRuntime {
       this.textureBytes.set(resources.transparent, 4);
       this.textureBytes.set(resources.white, 4);
       this.allocatedTextureBytes += 8;
-      void resources.device.lost.then((reason) => {
+      resources.device.lost.then((reason) => {
         if (this.disposed || this.device !== resources.device) return;
         const message = reason.message || "The WebGPU device was lost.";
         this.issue("device-lost", message);
@@ -13785,7 +13785,7 @@ class NativeShaderRuntime {
         }
         child.statefulFrame?.abandon();
         child.statefulFrame = null;
-        void child.feedbackFrame?.abandon();
+        child.feedbackFrame?.abandon();
         child.feedbackFrame = null;
         const feedbackCandidate = child.feedbackCandidate;
         child.feedbackCandidate = null;
@@ -14006,7 +14006,7 @@ class NativeShaderRuntime {
         }
         child.statefulFrame?.abandon();
         child.statefulFrame = null;
-        void child.feedbackFrame?.abandon();
+        child.feedbackFrame?.abandon();
         child.feedbackFrame = null;
         const feedbackCandidate = child.feedbackCandidate;
         child.feedbackCandidate = null;
@@ -16212,7 +16212,7 @@ class NativeShaderRuntime {
         staged.mount.statefulCandidate = null;
         if (staged.feedbackFrame) {
           if (submitted) await staged.feedbackFrame.rejectSubmitted(error);
-          else void staged.feedbackFrame.abandon();
+          else staged.feedbackFrame.abandon();
           staged.feedbackFrame = undefined;
         }
         const feedbackCandidate = staged.mount.feedbackCandidate;
@@ -16350,7 +16350,7 @@ class NativeShaderRuntime {
         try {
           if (submitted) {
             await feedbackFrame.rejectSubmitted(error);
-          } else void feedbackFrame.abandon();
+          } else feedbackFrame.abandon();
         } catch (cleanupError) {
           feedbackFailure = cleanupError;
         }
