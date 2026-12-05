@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import {
+  createContext,
   useCallback,
   useContext,
   useEffect,
@@ -7,7 +8,9 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type Context,
 } from "react";
+import * as ReactRouter from "react-router";
 import {
   UNSAFE_DataRouterStateContext,
   resolvePath,
@@ -486,6 +489,26 @@ export function useSemanticNavigationState<
   };
 }
 
+interface RouterNavigationValue {
+  navigation?: { state: string };
+  revalidation?: string;
+}
+
+// react-router 8.4 moved `navigation` and `revalidation` off the data router
+// state context into UNSAFE_DataRouterNavigationContext. Read it when the
+// installed react-router exports it; otherwise keep reading the state context.
+const DataRouterNavigationContext: Context<
+  RouterNavigationValue | null | undefined
+> =
+  (
+    ReactRouter as {
+      UNSAFE_DataRouterNavigationContext?: Context<
+        RouterNavigationValue | null | undefined
+      >;
+    }
+  ).UNSAFE_DataRouterNavigationContext ??
+  createContext<RouterNavigationValue | null | undefined>(undefined);
+
 export function useAgentRouteState<
   NavigationState,
   NavigateCommand = NavigationState,
@@ -496,6 +519,7 @@ export function useAgentRouteState<
 
   const location = useLocation();
   const routerState = useContext(UNSAFE_DataRouterStateContext);
+  const routerNavigation = useContext(DataRouterNavigationContext);
   const navigate = useNavigate();
   const defaultTabId = defaultBrowserTabId();
   const explicitTabId = normalizeBrowserTabId(options.browserTabId);
@@ -527,15 +551,24 @@ export function useAgentRouteState<
     )
       return;
     if (currentRouterPath(location) !== pendingAck.url) return;
+    const navigation = routerNavigation?.navigation ?? routerState?.navigation;
+    const revalidation =
+      routerNavigation?.revalidation ?? routerState?.revalidation;
     if (
-      routerState &&
-      (routerState.navigation.state !== "idle" ||
-        routerState.revalidation !== "idle")
+      (navigation && navigation.state !== "idle") ||
+      (revalidation && revalidation !== "idle")
     )
       return;
     ackedWriteId.current = pendingAck.writeId;
     postScreenSettled(pendingAck);
-  }, [browserTabId, location, options.enabled, pendingAck, routerState]);
+  }, [
+    browserTabId,
+    location,
+    options.enabled,
+    pendingAck,
+    routerNavigation,
+    routerState,
+  ]);
   const writeGlobalNavigation = options.writeGlobalNavigation ?? false;
   const readGlobalCommandFallback = options.readGlobalCommandFallback ?? false;
 
