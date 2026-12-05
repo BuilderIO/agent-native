@@ -423,34 +423,6 @@ export function removeUndoRedoOrderKind<T extends UndoRedoOrderKind>(
   return order.filter((entry) => undoRedoOrderKind(entry) !== kind);
 }
 
-export function getUndoRedoPriorityOrder(
-  preferred: UndoRedoOrderKind | undefined,
-): UndoRedoOrderName[] {
-  const preferredKind = undoRedoOrderKind(preferred);
-  if (preferredKind === "clipboard-paste") return ["clipboard-paste"];
-  if (preferredKind === "file-deleted")
-    return [
-      "file-deleted",
-      "file-created",
-      "content",
-      "file-content",
-      "geometry",
-    ];
-  if (preferredKind === "file-created")
-    return [
-      "file-created",
-      "file-deleted",
-      "content",
-      "file-content",
-      "geometry",
-    ];
-  if (preferredKind === "geometry")
-    return ["geometry", "content", "file-content"];
-  if (preferredKind === "file-content")
-    return ["file-content", "content", "geometry"];
-  return ["content", "file-content", "geometry"];
-}
-
 export interface PendingLocalFileContent {
   content: string;
   startedAt: number;
