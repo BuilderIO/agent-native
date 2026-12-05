@@ -46,11 +46,19 @@ import {
   AuthForm,
   PreHydrationFieldset,
 } from "@agent-native/toolkit/onboarding";
-import { IconLoader2 } from "@tabler/icons-react";
 import * as React from "react";
 
+import { Button } from "../../ui/base-ui/button.js";
+import { GridBackdrop } from "../../ui/base-ui/grid-backdrop.js";
+import { LoadingScreen } from "../../ui/base-ui/loading-screen.js";
+import {
+  SignInForm,
+  SignInFormDivider,
+  SignInFormField,
+  SignInFormProvider,
+} from "../../ui/base-ui/sign-in-form.js";
+import { AgentNativeIcon } from "../shared/AgentNativeIcon.js";
 import { ConsentBannerPanel } from "../shared/ConsentBanner.js";
-import { WaveBackground } from "../shared/WaveBackground.js";
 
 export type {
   AuthLegalNotice,
@@ -2500,7 +2508,7 @@ export function AuthPage(props: AuthPageProps) {
       view === "magicLink" ||
       view === "googleOnly");
   const cardClassName = [
-    "card",
+    "hosted-sign-in-card",
     localDevAvailable ? "local-dev-available" : "",
     view === "verification" ? "verifying" : "",
     view === "magicLinkSent" ? "magic-link-complete" : "",
@@ -2591,7 +2599,7 @@ export function AuthPage(props: AuthPageProps) {
     <PreHydrationFieldset ready={mounted}>
       <AuthForm
         id="signup-form"
-        {...(view === "signup" ? { className: "active" } : {})}
+        className={`auth-legacy-form ${view === "signup" ? "active" : ""}`}
         onSubmit={(event) => void handleSignup(event)}
         fields={[
           {
@@ -2664,7 +2672,12 @@ export function AuthPage(props: AuthPageProps) {
     </PreHydrationFieldset>
   );
   const authCard = (
-    <div className={cardClassName}>
+    <SignInForm className={cardClassName}>
+      <AgentNativeIcon
+        className="hosted-sign-in-mark"
+        size={40}
+        aria-hidden="true"
+      />
       <h1
         id="heading"
         data-i18n={usesMarketingWelcome ? "welcomeToApp" : keys.heading}
@@ -2790,31 +2803,10 @@ export function AuthPage(props: AuthPageProps) {
             {t("googleNotConfigured")}
           </p>
         ) : null}
-        {showGoogle ? (
-          <div className="google-signin" id="google-signin">
-            <button
-              className={`btn-google ${view === "magicLink" && isValidEmail(magicLinkEmail) ? "magic-link-secondary" : ""}`}
-              id="google-btn"
-              type="button"
-              disabled={googleBusy || !builderSignup || !mounted}
-              aria-busy={googleBusy}
-              onClick={() => void startGoogle()}
-            >
-              {googleBusy ? (
-                <IconLoader2 className="animate-spin" aria-hidden="true" />
-              ) : (
-                googleSvg()
-              )}
-              <span data-i18n="googleButton">{t("googleButton")}</span>
-            </button>
-            {notice("google")}
-            <p className="google-debug" id="google-debug" />
-          </div>
-        ) : null}
         {organizationSsoEnabled && !googleOnly ? (
           <form
             id="organization-sso-form"
-            className="sso-signin"
+            className="sso-signin auth-legacy-form"
             onSubmit={handleOrganizationSso}
           >
             <PreHydrationFieldset ready={mounted}>
@@ -2842,23 +2834,18 @@ export function AuthPage(props: AuthPageProps) {
             </PreHydrationFieldset>
           </form>
         ) : null}
-        {!googleOnly && showGoogle ? (
-          <div className="divider" id="auth-divider" data-i18n="dividerOr">
-            {t("dividerOr")}
-          </div>
-        ) : null}
         {!googleOnly && authMode === "magic-link" ? (
           <form
             id="magic-link-form"
-            className={`form ${view === "magicLink" ? "active" : ""}`}
+            className="form auth-fields"
+            hidden={view !== "magicLink"}
             onSubmit={handleMagicLink}
           >
             <PreHydrationFieldset ready={mounted}>
-              <label htmlFor="m-email" data-i18n="email">
-                {t("email")}
-              </label>
-              <input
+              <SignInFormField
+                label={t("email")}
                 id="m-email"
+                name="email"
                 type="email"
                 autoComplete="email"
                 placeholder={t("emailPlaceholder")}
@@ -2868,32 +2855,17 @@ export function AuthPage(props: AuthPageProps) {
                   setMagicLinkEmail(event.currentTarget.value)
                 }
               />
-              <button
+              <Button
                 type="submit"
+                size="lg"
                 id="magic-link-submit"
-                className="magic-link-submit"
-                disabled={
-                  !builderSignup ||
-                  magicLinkBusy ||
-                  !isValidEmail(magicLinkEmail)
-                }
+                loading={magicLinkBusy}
+                disabled={!builderSignup || !isValidEmail(magicLinkEmail)}
                 data-i18n="sendMagicLink"
               >
                 {magicLinkBusy ? t("sending") : t("sendMagicLink")}
-              </button>
+              </Button>
               {notice("magic-link")}
-              <p className="auth-mode-switch">
-                <button
-                  type="button"
-                  className="link-button auth-mode-link"
-                  id="use-password-link"
-                  data-i18n="usePasswordInstead"
-                  onClick={() => setView("login")}
-                >
-                  {t("usePasswordInstead")}
-                </button>
-              </p>
-              {legalNote}
             </PreHydrationFieldset>
           </form>
         ) : null}
@@ -2926,7 +2898,7 @@ export function AuthPage(props: AuthPageProps) {
         ) : null}
         {!googleOnly ? (
           <div
-            className="tabs"
+            className="auth-tabs"
             id="auth-tabs"
             role="tablist"
             onKeyDown={(event) => {
@@ -3009,8 +2981,6 @@ export function AuthPage(props: AuthPageProps) {
           >
             {signupForm}
           </div>
-        ) : builderLegalNote ? (
-          <p className="legal-note">{builderLegalNote}</p>
         ) : null}
         <div
           id="verification-step"
@@ -3091,7 +3061,7 @@ export function AuthPage(props: AuthPageProps) {
         </div>
         <form
           id="two-factor-form"
-          className={`form ${view === "twoFactor" ? "active" : ""}`}
+          className={`form auth-legacy-form ${view === "twoFactor" ? "active" : ""}`}
           onSubmit={handleTwoFactor}
         >
           <PreHydrationFieldset ready={mounted}>
@@ -3141,15 +3111,14 @@ export function AuthPage(props: AuthPageProps) {
           role={googleOnly ? undefined : "tabpanel"}
           aria-labelledby={googleOnly ? undefined : "auth-login-tab"}
           hidden={view !== "login"}
-          className={`form ${view === "login" ? "active" : ""}`}
+          className="form auth-fields"
           onSubmit={handleLogin}
         >
           <PreHydrationFieldset ready={mounted}>
-            <label htmlFor="l-email" data-i18n="email">
-              {t("email")}
-            </label>
-            <input
+            <SignInFormField
+              label={t("email")}
               id="l-email"
+              name="email"
               type="email"
               autoComplete="email"
               placeholder={t("emailPlaceholder")}
@@ -3157,11 +3126,10 @@ export function AuthPage(props: AuthPageProps) {
               value={loginEmail}
               onChange={(event) => setLoginEmail(event.currentTarget.value)}
             />
-            <label htmlFor="l-pass" data-i18n="password">
-              {t("password")}
-            </label>
-            <input
+            <SignInFormField
+              label={t("password")}
               id="l-pass"
+              name="password"
               type="password"
               autoComplete="current-password"
               placeholder={t("enterPasswordPlaceholder")}
@@ -3172,13 +3140,14 @@ export function AuthPage(props: AuthPageProps) {
               onInvalid={handlePasswordInvalid}
               onInput={clearPasswordValidity}
             />
-            <button
+            <Button
               type="submit"
+              size="lg"
               data-i18n="signIn"
-              disabled={submitting === "login"}
+              loading={submitting === "login"}
             >
               {submitting === "login" ? t("signingIn") : t("signIn")}
-            </button>
+            </Button>
             {notice("login")}
             <p
               style={{
@@ -3229,7 +3198,7 @@ export function AuthPage(props: AuthPageProps) {
           role={googleOnly ? undefined : "tabpanel"}
           aria-labelledby={googleOnly ? undefined : "auth-login-tab"}
           hidden={view !== "forgot"}
-          className={`form ${view === "forgot" ? "active" : ""}`}
+          className={`form auth-legacy-form ${view === "forgot" ? "active" : ""}`}
           onSubmit={handleForgot}
         >
           <PreHydrationFieldset ready={mounted}>
@@ -3276,8 +3245,63 @@ export function AuthPage(props: AuthPageProps) {
             </p>
           </PreHydrationFieldset>
         </form>
+        {!googleOnly &&
+        showGoogle &&
+        view !== "verification" &&
+        view !== "magicLinkSent" ? (
+          <SignInFormDivider id="auth-divider" data-i18n="dividerOr">
+            {t("dividerOr")}
+          </SignInFormDivider>
+        ) : null}
+        {showGoogle ? (
+          <div className="google-signin" id="google-signin">
+            <SignInFormProvider
+              id="google-btn"
+              disabled={!builderSignup || !mounted}
+              loading={googleBusy}
+              aria-busy={googleBusy}
+              data-i18n="googleButton"
+              onClick={() => void startGoogle()}
+            >
+              {googleSvg()}
+              {t("googleButton")}
+            </SignInFormProvider>
+            {notice("google")}
+            <p className="google-debug" id="google-debug" />
+          </div>
+        ) : null}
+        {googleOnly && builderLegalNote ? (
+          <p className="legal-note">{builderLegalNote}</p>
+        ) : null}
+        {view === "magicLink" ? (
+          <>
+            <p className="auth-mode-switch">
+              <button
+                type="button"
+                className="link-button auth-mode-link"
+                id="use-password-link"
+                disabled={!mounted}
+                data-i18n="usePasswordInstead"
+                onClick={() => setView("login")}
+              >
+                {t("usePasswordInstead")}
+              </button>
+            </p>
+            {legalNote}
+          </>
+        ) : null}
+        {mounted &&
+        !builderSignup &&
+        (view === "signup" || view === "magicLink" || view === "googleOnly") ? (
+          <LoadingScreen
+            className="hosted-sign-in-pending"
+            label={t("checking")}
+          >
+            <AgentNativeIcon />
+          </LoadingScreen>
+        ) : null}
       </div>
-    </div>
+    </SignInForm>
   );
   const marketingContent = marketingCopy ? (
     <div className="marketing-content">
@@ -3439,10 +3463,11 @@ export function AuthPage(props: AuthPageProps) {
   );
   return (
     <div
-      className="auth-page"
+      className="auth-page hosted-sign-in"
+      data-app-theme="baseline"
       data-auth-marketing={marketingCopy && !initialPrompt ? "true" : undefined}
     >
-      <WaveBackground className="auth-wave-background" />
+      <GridBackdrop pattern="grid" />
       <div className="auth-page-content">
         {localePicker}
         {initialPrompt ? (
