@@ -309,6 +309,7 @@ function EnvironmentBadgeContent({
             aria-label={t("environmentBadge.openSwitcher", { title })}
             className={menuBadgeClasses}
             variant={environment === "beta" ? "solid" : "outline"}
+            size="xs"
             color="gray"
             highContrast
           />

@@ -181,6 +181,11 @@ export interface AvatarOwnProps {
 
 export interface BadgeOwnProps {
   /**
+   * Badge height: xs is 16px, sm is 20px.
+   * @default "sm"
+   */
+  size?: "xs" | "sm";
+  /**
    * How the component applies its color.
    * @default "soft"
    */
