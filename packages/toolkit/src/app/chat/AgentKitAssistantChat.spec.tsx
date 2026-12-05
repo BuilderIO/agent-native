@@ -1999,10 +1999,13 @@ describe("AgentKitAssistantChat host behavior", () => {
       group?.querySelector(".agentkit-activity-cluster-items .group\\/tool"),
     ).toBeTruthy();
     expect(group?.querySelector(".agentkit-activity-item")).toBeNull();
-    expect(details?.nextElementSibling?.textContent).not.toContain(
-      "Searching the docs",
-    );
-    expect(chatMocks.reasoningProps).toBeNull();
+    expect(
+      container.querySelector(".agentkit-work-step-label")?.textContent,
+    ).toBe("Searching the docs");
+    expect(chatMocks.reasoningProps).toMatchObject({
+      inline: true,
+      text: "**Searching the docs**\n\nLooking for the page.",
+    });
   });
 
   it.each(["completed", "cancelled"] as const)(
