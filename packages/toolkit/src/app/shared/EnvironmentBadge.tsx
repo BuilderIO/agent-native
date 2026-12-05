@@ -259,7 +259,7 @@ function EnvironmentBadgeContent({
 
   const menuBadgeClasses = cn(
     environmentBadgeLayoutClasses[placement],
-    "uppercase",
+    "font-semibold uppercase",
     environmentBadgeFontClass(label, collapsed),
     className,
   );
