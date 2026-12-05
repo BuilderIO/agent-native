@@ -191,9 +191,7 @@ async function selectLayer(
 async function selectedLayerIds(page: Page): Promise<string[]> {
   return page
     .getByRole("tree", { name: "Layers" })
-    .locator(
-      '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
-    )
+    .locator('[role="treeitem"][aria-selected="true"][data-layer-node-id]')
     .evaluateAll((buttons) =>
       buttons
         .map((button) => button.getAttribute("data-layer-node-id"))

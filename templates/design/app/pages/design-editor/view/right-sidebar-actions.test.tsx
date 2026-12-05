@@ -35,6 +35,7 @@ function actionsArgs(overrides: Partial<ActionsArgs> = {}): ActionsArgs {
     renderShareControl: () => <button data-slot="share">Share</button>,
     localPreviewRow: null,
     commentsPanel: <div data-slot="comments-panel" />,
+    commentsInSheet: false,
     reviewUnreadCount: 0,
     ...overrides,
   };

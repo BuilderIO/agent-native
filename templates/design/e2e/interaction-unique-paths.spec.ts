@@ -119,7 +119,9 @@ async function dragLayerToggle(
   await expect(action).toBeVisible();
   if (openTooltip) {
     await action.hover();
-    await expect(page.getByRole("tooltip")).toHaveText(actionName);
+    await expect(page.locator("[data-agent-native-tooltip]")).toHaveText(
+      actionName,
+    );
   }
   const actionBounds = (await action.boundingBox())!;
   const targetBounds = (await targetRow.boundingBox())!;

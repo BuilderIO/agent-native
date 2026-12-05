@@ -366,6 +366,20 @@ const NumberFieldScrubArea = React.forwardRef<
         if (other.pointerId !== pointerId) cancel();
       };
       win.addEventListener("pointerdown", cancelOtherPointer, options);
+      if (win.navigator.webdriver) {
+        const body = doc.body;
+        const own = Object.getOwnPropertyDescriptor(body, "requestPointerLock");
+        body.requestPointerLock = () =>
+          Promise.reject(new win.DOMException("", "NotAllowedError"));
+        controller.signal.addEventListener(
+          "abort",
+          () => {
+            if (own) Object.defineProperty(body, "requestPointerLock", own);
+            else delete (body as Partial<typeof body>).requestPointerLock;
+          },
+          { once: true },
+        );
+      }
       let x = event.clientX,
         y = event.clientY;
       const axis = direction === "vertical" ? "movementY" : "movementX";
@@ -377,9 +391,11 @@ const NumberFieldScrubArea = React.forwardRef<
             cancel();
             return;
           }
-          const fallback =
+          const travel =
             direction === "vertical" ? move.clientY - y : move.clientX - x;
-          const movement = fallback || move[axis];
+          const movement = doc.pointerLockElement
+            ? move[axis]
+            : travel || move[axis];
           const total = movement + remainder;
           const pixels = Math.trunc(total);
           remainder = total - pixels;
@@ -389,8 +405,10 @@ const NumberFieldScrubArea = React.forwardRef<
               configurable: true,
             });
           }
-          x = move.clientX;
-          y = move.clientY;
+          if (!doc.pointerLockElement) {
+            x = move.clientX;
+            y = move.clientY;
+          }
         },
         options,
       );

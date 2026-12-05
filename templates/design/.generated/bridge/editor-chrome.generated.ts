@@ -25343,6 +25343,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       "pointerdown",
       function(e) {
         if (!e.isTrusted) return;
+        if (activeTextEditEl && e.target instanceof Node && activeTextEditEl.contains(e.target)) {
+          return;
+        }
         window.parent.postMessage(
           { type: "agent-native:board-pointer-down", pointerType: e.pointerType },
           "*"

@@ -722,6 +722,14 @@ export function TypographyProperties({
           <Select
             aria-label={t("editPanel.labels.weight")}
             value={fontWeightIsMixed ? MIXED_VALUE : currentFontWeight}
+            items={
+              fontWeightIsMixed
+                ? [
+                    { value: MIXED_VALUE, label: MIXED_VALUE },
+                    ...fontWeightOptions,
+                  ]
+                : fontWeightOptions
+            }
             onValueChange={(v) => {
               if (v !== null) onStyleChange("fontWeight", v);
             }}

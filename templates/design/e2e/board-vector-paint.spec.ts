@@ -332,10 +332,12 @@ test("Shift+X swaps a board SVG fill and stroke as one undoable edit", async ({
   expect(sourceAfterSwap?.fill).toBe("none");
   expect(sourceAfterSwap?.stroke).toMatch(/218\s+218\s+218|218,\s*218,\s*218/i);
 
-  await page.getByRole("button", { name: "More", exact: true }).click();
-  await page.getByRole("menuitem", { name: /^Edit$/ }).hover();
+  await openAppMenuSubmenu(page, "Edit");
   await expect(page.getByRole("menuitem", { name: /Undo/ })).toBeEnabled();
+  // oracle-change: Escape closes only the innermost menu, so the Edit submenu and then the app menu take one press each.
   await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menuitem", { name: /Undo/ })).toHaveCount(0);
   await page.evaluate(() => {
     (document.activeElement as HTMLElement | null)?.blur();
   });
@@ -479,7 +481,10 @@ test("vector stroke gradient is visible, persisted, undoable, and reloadable", a
     "button",
     { name: "Open color picker" },
   );
-  await expect(reloadedStrokePicker).toContainText("Linear");
+  // oracle-change: the paint row reads its gradient kind in a read-only Color field beside the swatch trigger.
+  await expect(
+    inspectorSection(page, /^Stroke$/i).getByRole("textbox", { name: "Color" }),
+  ).toHaveValue("Linear");
   await reloadedStrokePicker.click();
   const reloadedStrokePopoverId =
     await reloadedStrokePicker.getAttribute("aria-controls");
@@ -573,8 +578,12 @@ test("vector fill gradient renders in the inspector, source, SVG and PNG exports
     .getByRole("button", { name: "Gradient", exact: true })
     .click();
   const gradientDialog = page.getByRole("dialog");
+  // oracle-change: the gradient editor exposes its stops as named sliders on the bar, not as a "Gradient stops" group.
   await expect(
-    gradientDialog.getByRole("group", { name: "Gradient stops" }),
+    gradientDialog.getByRole("slider", { name: "Stop 1" }),
+  ).toBeVisible();
+  await expect(
+    gradientDialog.getByRole("slider", { name: "Stop 2" }),
   ).toBeVisible();
   await expect
     .poll(() => boardVectorFillGradient(page))
@@ -706,10 +715,17 @@ test("vector fill gradient renders in the inspector, source, SVG and PNG exports
   expect(exportedSvg).toContain("linearGradient");
   expect(exportedSvg).toContain("url(#draft-pen-board-1-fill-gradient)");
 
-  const pngExportButton = inspectorSection(page, /^Export$/i).getByRole(
-    "button",
-    { name: "Export", exact: true },
-  );
+  // oracle-change: a selection has no export target until one is added, and the export button is named after the layer.
+  const exportSection = inspectorSection(page, /^Export$/i);
+  const addExport = exportSection.getByRole("button", {
+    name: "Add export",
+    exact: true,
+  });
+  await expect(addExport).toBeVisible();
+  const pngExportButton = exportSection.getByRole("button", {
+    name: /^Export (?!settings)/,
+  });
+  if ((await pngExportButton.count()) === 0) await addExport.click();
   await expect(pngExportButton).toBeEnabled();
   const [pngDownload] = await Promise.all([
     page.waitForEvent("download"),

@@ -24,6 +24,7 @@ export function renderRightSidebarActions({
   renderShareControl,
   localPreviewRow,
   commentsPanel,
+  commentsInSheet,
   reviewUnreadCount,
 }: {
   editorCore: EditorCore;
@@ -33,6 +34,7 @@ export function renderRightSidebarActions({
   renderShareControl: (dense: boolean) => ReactElement | null;
   localPreviewRow: ReactElement | null;
   commentsPanel: ReactElement | null;
+  commentsInSheet: boolean;
   reviewUnreadCount: number;
 }) {
   const { t, hostEmbeddedEditor } = editorCore;
@@ -51,7 +53,7 @@ export function renderRightSidebarActions({
     ? `${commentsLabel}, ${unreadCommentsLabel}`
     : commentsLabel;
 
-  const commentsOpen = commentsPanelOpen && !isMobileViewport;
+  const commentsOpen = commentsPanelOpen && !commentsInSheet;
   const commentsToggle = commentsPanel ? (
     <Popover
       open={commentsOpen}

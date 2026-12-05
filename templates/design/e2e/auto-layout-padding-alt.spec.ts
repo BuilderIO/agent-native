@@ -61,7 +61,11 @@ test("Alt-scrubbing an unlinked padding side mirrors its opposite side", async (
     await expect(layout.getByLabel(side, { exact: true })).toHaveValue("10");
   }
   const before = await app.savedNodes(id);
-  const box = (await top.boundingBox())!;
+  // oracle-change: the rebuilt number field scrubs from its leading icon area, not from the input text
+  const box = (await top
+    .locator("xpath=ancestor::*[contains(@class,'number-field')][1]")
+    .locator(".number-field-scrub-area")
+    .boundingBox())!;
 
   await app.page.keyboard.down("Alt");
   await app.page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);

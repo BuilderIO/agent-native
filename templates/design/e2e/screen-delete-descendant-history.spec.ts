@@ -134,18 +134,15 @@ async function selectedLayerButton(page: Page) {
     .getByRole("tree", { name: "Layers" })
     .locator('[role="treeitem"][aria-selected="true"]');
   await expect(selectedRow).toHaveCount(1);
-  const button = selectedRow.locator(
-    "[data-layer-row-button][data-layer-node-id]",
-  );
-  await expect(button).toHaveCount(1);
-  return button;
+  await expect(selectedRow).toHaveAttribute("data-layer-row-button", "");
+  return selectedRow;
 }
 
 async function selectedLayerNodeId(page: Page): Promise<string | null> {
   const buttons = page
     .getByRole("tree", { name: "Layers" })
     .locator(
-      '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
+      '[role="treeitem"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
     );
   if ((await buttons.count()) !== 1) return null;
   return buttons.getAttribute("data-layer-node-id");

@@ -1559,12 +1559,13 @@ test.describe("URL-backed live auto-layout probe", () => {
       frame.locator('[data-agent-native-edit-overlay="shield"]'),
     ).toBeAttached({ timeout: 30_000 });
     await expect(page.getByText("Preparing the live editor…")).toHaveCount(0);
-    const groupAPaddingTop = () =>
-      groupA.evaluate((element) => getComputedStyle(element).paddingTop);
-    expect(await groupAPaddingTop()).toBe("8px");
+    const groupAMarginTop = () =>
+      groupA.evaluate((element) => getComputedStyle(element).marginTop);
+    expect(await groupAMarginTop()).toBe("4px");
     expect(await liveFlowOrder(page)).toStrictEqual(["v1", "v2", "v3"]);
 
-    // Style preview: Group A's top padding.
+    // Style preview: Group A's top margin.
+    // oracle-change: Group A is a block layer without auto layout, so the inspector offers its margin and not its padding.
     const groupABox = await groupA.boundingBox();
     if (!groupABox) throw new Error("Group A has no box");
     await page.keyboard.down(MOD);
@@ -1574,11 +1575,11 @@ test.describe("URL-backed live auto-layout probe", () => {
     );
     await page.keyboard.up(MOD);
     await expect.poll(() => app.selectedLayers()).toStrictEqual(["Group A"]);
-    await page.locator('button[aria-label="Unlink padding"]').click();
-    const paddingTop = page.locator('input[aria-label="Top"]');
-    await paddingTop.fill("20");
-    await paddingTop.press("Enter");
-    await expect.poll(groupAPaddingTop).toBe("20px");
+    await page.locator('button[aria-label="Unlink margin sides"]').click();
+    const marginTop = page.locator('input[aria-label="Top margin"]');
+    await marginTop.fill("20");
+    await marginTop.press("Enter");
+    await expect.poll(groupAMarginTop).toBe("20px");
 
     // Structure preview: move V1 after V3.
     const v1Box = await v1.boundingBox();
@@ -1684,7 +1685,7 @@ test.describe("URL-backed live auto-layout probe", () => {
       handoffCleared: true,
     });
 
-    await expect.poll(groupAPaddingTop, { timeout: 30_000 }).toBe("8px");
+    await expect.poll(groupAMarginTop, { timeout: 30_000 }).toBe("4px");
     await expect
       .poll(() => liveFlowOrder(page), { timeout: 30_000 })
       .toStrictEqual(["v1", "v2", "v3"]);
@@ -1693,7 +1694,7 @@ test.describe("URL-backed live auto-layout probe", () => {
     await page.waitForResponse((response) =>
       response.url().includes("/_agent-native/actions/get-visual-edit-pending"),
     );
-    expect(await groupAPaddingTop()).toBe("8px");
+    expect(await groupAMarginTop()).toBe("4px");
     expect(await liveFlowOrder(page)).toStrictEqual(["v1", "v2", "v3"]);
     await expect(toolbar).toHaveCount(0);
     expect(await pendingHandoff(page.request, designId)).toMatchObject({

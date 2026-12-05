@@ -164,6 +164,7 @@ export function useLoadingScreenHold(
           ),
         ).some(
           (frame) =>
+            frame.dataset.designSourceType === "localhost" ||
             (frame.contentDocument?.querySelector("body")?.childElementCount ??
               0) > 0,
         ));

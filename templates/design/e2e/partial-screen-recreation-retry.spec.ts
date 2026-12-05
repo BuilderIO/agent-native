@@ -137,10 +137,13 @@ async function zoomTo100(page: Page) {
 }
 
 async function assertUndoReady(page: Page) {
-  await page.getByRole("button", { name: "More" }).click();
+  // oracle-change: the More button became the app menu trigger
+  await page.locator("[data-design-app-menu-trigger]").click();
   await page.getByRole("menuitem", { name: /^Edit$/ }).hover();
   await expect(page.getByRole("menuitem", { name: /Undo/ })).toBeEnabled();
   await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menu")).toHaveCount(0);
 }
 
 test("partial Screen recreation retry restores each recreated file and membership", async ({

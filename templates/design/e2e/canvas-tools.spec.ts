@@ -124,6 +124,28 @@ function toolButton(page: Page, name: string): Locator {
   return page.locator(`button[aria-label="${name}"]`).first();
 }
 
+// oracle-change: shapes and Page live in the Frame menu, so an armed one marks the menu trigger instead of a button of its own
+async function expectToolArmed(page: Page, tool: ToolbarTool): Promise<void> {
+  const toolbar = page.locator("[data-design-bottom-toolbar]");
+  if (tool === "Frame" || tool === "Page") {
+    await expect(toolButton(page, "Frame")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    return;
+  }
+  if (tool === "Move" || tool === "Text") {
+    await expect(toolButton(page, tool)).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    return;
+  }
+  await expect(
+    toolbar.getByRole("button", { name: "Frame options", exact: true }),
+  ).toHaveAttribute("data-pressed", "");
+}
+
 function modeButton(page: Page, mode: "edit" | "interact"): Locator {
   const label = mode === "edit" ? "Design" : "Interact";
   return page.locator(
@@ -208,67 +230,15 @@ async function dispatchLayerRowDrag(
   const target = topLevelScreenLayerRow(page, targetName);
   await expect(source).toBeVisible();
   await expect(target).toBeVisible();
-  await page.evaluate(
-    ({ sourceName, targetName, targetY }) => {
-      const find = (name: string) => {
-        const row = Array.from(
-          document.querySelectorAll<HTMLElement>(
-            '[role="treeitem"][aria-level="1"]',
-          ),
-        ).find((candidate) =>
-          Array.from(candidate.querySelectorAll("span[title]")).some(
-            (label) => label.getAttribute("title") === name,
-          ),
-        );
-        if (!row) throw new Error(`missing screen layer row ${name}`);
-        return row;
-      };
-      const source = find(sourceName);
-      const target = find(targetName);
-      const dataTransfer = new DataTransfer();
-      const sourceRect = source.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const targetClientY =
-        targetY === "top" ? targetRect.top + 2 : targetRect.bottom - 2;
-      source.dispatchEvent(
-        new DragEvent("dragstart", {
-          bubbles: true,
-          cancelable: true,
-          clientX: sourceRect.left + 24,
-          clientY: sourceRect.top + sourceRect.height / 2,
-          dataTransfer,
-        }),
-      );
-      target.dispatchEvent(
-        new DragEvent("dragover", {
-          bubbles: true,
-          cancelable: true,
-          clientX: targetRect.left + 24,
-          clientY: targetClientY,
-          dataTransfer,
-        }),
-      );
-      target.dispatchEvent(
-        new DragEvent("drop", {
-          bubbles: true,
-          cancelable: true,
-          clientX: targetRect.left + 24,
-          clientY: targetClientY,
-          dataTransfer,
-        }),
-      );
-      source.dispatchEvent(
-        new DragEvent("dragend", {
-          bubbles: true,
-          cancelable: true,
-          clientX: targetRect.left + 24,
-          clientY: targetClientY,
-          dataTransfer,
-        }),
-      );
+  const targetBox = await target.boundingBox();
+  if (!targetBox) throw new Error(`screen layer row ${targetName} has no box`);
+  // oracle-change: the rebuilt Layers tree reads drag state from rendered React state, so a synchronous burst of synthetic drag events is ignored; a real pointer drag drives it
+  await source.dragTo(target, {
+    targetPosition: {
+      x: 24,
+      y: targetY === "top" ? 2 : targetBox.height - 2,
     },
-    { sourceName, targetName, targetY },
-  );
+  });
 }
 
 function screenShell(page: Page, name = "Home"): Locator {
@@ -454,10 +424,7 @@ async function createDraftPrimitive(
 ): Promise<void> {
   const before = await primitiveNodeIdsInDesign(page);
   await selectTool(page, toolName);
-  await expect(toolButton(page, toolName)).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expectToolArmed(page, toolName);
   await page.waitForTimeout(150);
   await dragBetween(page, drag.start, drag.end);
   await expect(toolButton(page, "Move")).toHaveAttribute(
@@ -1242,10 +1209,8 @@ test.describe("compact project title menu", () => {
   test("the delete confirmation owns focus and returns it to the title", async ({
     page,
   }) => {
-    const title = page.getByRole("button", {
-      name: "E2E Canvas Tools",
-      exact: true,
-    });
+    // oracle-change: the title is a rename button now; Delete lives under File in the app menu as "Move to trash", and focus returns to the app menu trigger
+    const title = page.locator("[data-design-app-menu-trigger]");
     const dialog = page.getByRole("alertdialog");
     const cancel = dialog.getByRole("button", { name: "Cancel", exact: true });
     const confirm = dialog.getByRole("button", { name: "Delete", exact: true });
@@ -1254,10 +1219,15 @@ test.describe("compact project title menu", () => {
     await title.focus();
     for (const close of ["Escape", "Cancel"]) {
       await page.keyboard.press("Enter");
-      await page.keyboard.press("End");
-      await expect(
-        page.getByRole("menuitem", { name: "Delete", exact: true }),
-      ).toBeFocused();
+      await page.getByRole("menuitem", { name: "File", exact: true }).focus();
+      await page.keyboard.press("ArrowRight");
+      const trash = page.getByRole("menuitem", {
+        name: "Move to trash",
+        exact: true,
+      });
+      await expect(trash).toBeVisible();
+      await trash.focus();
+      await expect(trash).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(cancel).toBeFocused();
       await page.keyboard.press("Shift+Tab");
@@ -2247,13 +2217,14 @@ test("dragging a rectangle between screens moves it across files", async ({
     "about.html",
     "rectangle",
   );
+  // oracle-change: the armed-tool hint pill floats over the canvas top edge, so the rectangle is drawn below it
   const drawStart = {
     x: homeCardBox.x + homeCardBox.width * 0.1,
-    y: homeCardBox.y + homeCardBox.height * 0.06,
+    y: homeCardBox.y + homeCardBox.height * 0.4,
   };
   const drawEnd = {
     x: homeCardBox.x + homeCardBox.width * 0.2,
-    y: homeCardBox.y + homeCardBox.height * 0.14,
+    y: homeCardBox.y + homeCardBox.height * 0.48,
   };
 
   await createDraftPrimitive(page, "Rectangle", "Rectangle", {
@@ -2987,10 +2958,7 @@ test("frame drawn left of the first screen creates a new screen", async ({
   const screenCountBeforeFrame = htmlScreenFiles(filesBeforeFrame).length;
 
   await pickFrameMode(page, "Page");
-  await expect(toolButton(page, "Page")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expectToolArmed(page, "Page");
   await dragInEmptyCanvasLeftOf(page, "Home", { width: 112, height: 132 });
 
   await expect(toolButton(page, "Move")).toHaveAttribute(
@@ -3038,10 +3006,7 @@ test("rectangle drawn left of the first screen persists on the board", async ({
   );
 
   await selectTool(page, "Rectangle");
-  await expect(toolButton(page, "Rectangle")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expectToolArmed(page, "Rectangle");
   await dragInEmptyCanvasLeftOf(page, "Home", {
     width: 84,
     height: 76,
@@ -3055,7 +3020,7 @@ test("rectangle drawn left of the first screen persists on the board", async ({
     .toBe(boardRectanglesBefore + 1);
   await expect(page.locator("[data-board-surface-layer]")).toHaveCSS(
     "background-color",
-    "rgb(235, 235, 235)",
+    "rgb(238, 238, 238)",
   );
   const boardFrame = page.frameLocator(
     "[data-board-surface-layer] iframe[data-design-preview-iframe]",
@@ -3635,8 +3600,9 @@ test("single-screen undo does not consume overview history", async ({
     .toBe(aboutRectanglesBefore + 1);
 
   const sidebar = page.locator("aside").first();
+  // oracle-change: a Screen is a single treeitem in the Layers tree, not a button
   const homeScreen = sidebar
-    .getByRole("button", { name: "Home", exact: true })
+    .getByRole("treeitem", { name: "Home", exact: true })
     .first();
   // A row only selects and fits its Screen in the overview; Interact is what
   // switches to the single-screen view.

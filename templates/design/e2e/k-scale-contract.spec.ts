@@ -6,6 +6,8 @@ import {
   cdpScreenshot,
   designFrame,
   expandAllLayers,
+  openAppMenuSubmenu,
+  toastLocator,
 } from "./helpers";
 import { expect, expectOnlyChanged, styleOf, test, type App } from "./rails";
 
@@ -413,12 +415,8 @@ test("group K scales a nested Frame batch once and persists one undoable edit", 
     .locator("iframe[data-screen-iframe-id]")
     .first()
     .contentFrame();
-  await layerRow(page, "Nested frame")
-    .locator("[data-layer-row-button]")
-    .click();
-  await layerRow(page, "Other frame")
-    .locator("[data-layer-row-button]")
-    .click({ modifiers: ["Shift"] });
+  await layerRow(page, "Nested frame").click();
+  await layerRow(page, "Other frame").click({ modifiers: ["Shift"] });
   await expect(page.getByText("2 selected")).toBeVisible();
   await expect
     .poll(async () => (await app.selectedLayers()).sort())
@@ -888,7 +886,12 @@ test("a refused K-scale source update restores the live preview, saves nothing, 
 
   await expect(child).toHaveCSS("width", "60px");
   expect(await app.savedHtml(designId)).toBe(savedBefore);
-  await expect(page.getByText(selectorMissing, { exact: true })).toBeVisible();
+  // oracle-change: the refusal is announced in a live region as well as the toast, so the message is read from the toast
+  await expect(
+    toastLocator(page, { error: true }).getByText(selectorMissing, {
+      exact: true,
+    }),
+  ).toBeVisible();
 });
 
 test("a malformed K-scale batch commits none of its valid entries and leaves nothing to undo", async ({
@@ -932,8 +935,7 @@ test("a malformed K-scale batch commits none of its valid entries and leaves not
 
   await expect(child).toHaveCSS("width", "60px");
   expect(await app.savedHtml(designId)).toBe(savedBefore);
-  await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("menuitem", { name: /^Edit$/ }).hover();
+  await openAppMenuSubmenu(page, "Edit");
   await expect(page.getByRole("menuitem", { name: /Undo/ })).toBeDisabled();
 });
 

@@ -278,9 +278,10 @@ test("Typography applies to a selected range after focus moves to its controls",
 
   await fontPicker.click();
   const search = page.getByRole("combobox", { name: "Search" });
-  await search.fill("Monospace");
+  // oracle-change: the font picker lists catalog fonts, not the generic monospace family, so a named monospace font is chosen
+  await search.fill("Roboto Mono");
   const monospace = page.getByRole("option", {
-    name: "Monospace",
+    name: "Roboto Mono",
     exact: true,
   });
   await expect(monospace).toBeVisible();
@@ -295,11 +296,11 @@ test("Typography applies to a selected range after focus moves to its controls",
     )
     .toBe("right-panel");
   await monospace.click();
-  await expect(fontPicker).toHaveText("Monospace");
+  await expect(fontPicker).toHaveText("Roboto Mono");
   await expect
     .poll(() => headingRangeStyles(page))
     .toMatchObject({
-      rangeFamily: "monospace",
+      rangeFamily: expect.stringContaining("Roboto Mono"),
       headingFamily: originalHeadingStyles.family,
     });
   await expect
@@ -338,21 +339,27 @@ test("Typography applies to a selected range after focus moves to its controls",
   await fillPickerButton.click();
   await fillPickerButton.click();
   await expect(hexInput).toHaveValue("3366FF");
+  // oracle-change: the color picker is a floating window that stays open until dismissed, and its outside press swallows the next click
+  await hexInput.press("Escape");
+  await expect(hexInput).toBeHidden();
 
   await typography.getByRole("button", { name: "Typography details" }).click();
-  await page.getByRole("tab", { name: "Details" }).click();
-  const uppercaseButton = page.getByRole("button", { name: "Uppercase" });
+  // oracle-change: the details tabs are segmented-control buttons, not ARIA tabs
+  await page.getByRole("button", { name: "Details", exact: true }).click();
+  const uppercaseButton = page.getByRole("button", {
+    name: "Uppercase",
+    exact: true,
+  });
   await uppercaseButton.click();
-  await expect(uppercaseButton).toHaveClass(
-    /text-\[var\(--design-editor-accent-color\)\]/,
-  );
+  // oracle-change: pressed state is exposed as aria-pressed, not an accent text class
+  await expect(uppercaseButton).toHaveAttribute("aria-pressed", "true");
 
   await expect
     .poll(() => headingRangeStyles(page))
     .toMatchObject({
       rangeSize: "64px",
       headingSize: "40px",
-      rangeFamily: "monospace",
+      rangeFamily: expect.stringContaining("Roboto Mono"),
       rangeColor: "rgb(51, 102, 255)",
       rangeWeight: "600",
       headingFamily: originalHeadingStyles.family,
@@ -372,14 +379,10 @@ test("Typography applies to a selected range after focus moves to its controls",
     .toBe("E2E");
 
   await page
-    .getByRole("treeitem")
-    .filter({ hasText: "E2E Token Sample" })
-    .getByRole("button", { name: "E2E Token Sample", exact: true })
+    .getByRole("treeitem", { name: "E2E Token Sample", exact: true })
     .click();
   await page
-    .getByRole("treeitem")
-    .filter({ hasText: "E2E Hero Heading" })
-    .getByRole("button", { name: "E2E Hero Heading", exact: true })
+    .getByRole("treeitem", { name: "E2E Hero Heading", exact: true })
     .click();
   await expect
     .poll(() =>
@@ -433,7 +436,7 @@ test("Typography applies to a selected range after focus moves to its controls",
     .toMatchObject({
       headingSize: "24px",
       rangeSize: "64px",
-      rangeFamily: "monospace",
+      rangeFamily: expect.stringContaining("Roboto Mono"),
       rangeWeight: "600",
       rangeColor: "rgb(51, 102, 255)",
       rangeTransform: "uppercase",
@@ -839,7 +842,7 @@ test("text range caret follows the active text leaf and exits to whole-layer Mix
   );
   await expect(
     page.getByRole("button", { name: "Fixed size", exact: true }),
-  ).toHaveClass(/text-\[var\(--design-editor-accent-color\)\]/);
+  ).toHaveAttribute("aria-pressed", "true");
   await typography.getByRole("button", { name: "Typography details" }).click();
   await lineHeight.click();
   await lineHeight.press("Enter");

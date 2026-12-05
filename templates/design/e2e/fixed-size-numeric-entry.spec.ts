@@ -69,9 +69,8 @@ async function selectLayer(page: Page, name: string) {
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem", { name: new RegExp(`\\b${name}\\b`) })
     .first();
-  const button = row.getByRole("button", { name, exact: true });
-  await expect(button).toHaveCount(1);
-  await button.click();
+  await expect(row).toHaveCount(1);
+  await row.click();
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 

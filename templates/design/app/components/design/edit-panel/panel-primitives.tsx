@@ -782,6 +782,7 @@ export function PanelSection({
   return (
     <DesignPropertySection
       data-design-inspector-section
+      titleLabel={title}
       title={
         onEmptyTitleClick && !hasContent ? (
           <Button

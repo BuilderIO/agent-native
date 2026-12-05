@@ -21,6 +21,12 @@ import {
   type SavedNode,
 } from "./rails";
 
+// oracle-change: the Opacity slider role sits on the knob's input, so pointer gestures target its track
+const opacityTrack = (opacity: Locator) =>
+  opacity.locator(
+    'xpath=ancestor::*[contains(@class,"color-slider-control")][1]',
+  );
+
 const PAGE_W = 1440;
 const PAGE_H = 900;
 const MOD = process.platform === "darwin" ? "Meta" : "Control";
@@ -275,6 +281,8 @@ test.describe("keyboard selection traversal", () => {
         : NaN;
     };
     const before = styleForTarget(stampedHtml);
+    // oracle-change: arrow keys on a focused Layers row navigate the tree, so focus returns to the canvas before nudging
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
     await page.keyboard.press("ArrowRight");
     await expect
       .poll(() => indexHtml(page, id).then(styleForTarget))
@@ -386,10 +394,11 @@ test.describe("keyboard selection traversal", () => {
     await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
 
     const search = page.locator('[data-layers-panel-action="search"]');
-    const collapse = page.locator('[data-layers-panel-action="collapse"]');
+    // oracle-change: Collapse all moved into the filter menu, so the header action after search is Filter
+    const filter = page.locator('[data-layers-panel-action="filter"]');
     await search.focus();
     await page.keyboard.press("Tab");
-    await expect(collapse).toBeFocused();
+    await expect(filter).toBeFocused();
     await page.keyboard.press("Shift+Tab");
     await expect(search).toBeFocused();
     await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
@@ -423,6 +432,8 @@ test.describe("keyboard selection traversal", () => {
     await row.click();
     const before = styleNum(styleOf(await indexHtml(page, id), "wrap"), "left");
 
+    // oracle-change: arrow keys on a focused Layers row navigate the tree, so focus returns to the canvas before nudging
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
     await page.keyboard.press("Shift+ArrowRight");
 
     await expect
@@ -595,7 +606,7 @@ test.describe("groups", () => {
       name: "Opacity",
       exact: true,
     });
-    await opacity.click();
+    await opacityTrack(opacity).click();
     await page.keyboard.press("Escape");
 
     const readPaints = () =>
@@ -626,9 +637,11 @@ test.describe("groups", () => {
       text: "rgba(249, 115, 22, 0.5)",
     });
     await app.settled();
+    await expect
+      .poll(async () => styleOf(await indexHtml(page, id), "fill-a"))
+      .toMatch(/0\.5|50%/);
     const repeatedPreviewCommit = await indexHtml(page, id);
     expect(repeatedPreviewCommit).toContain('data-agent-native-group="true"');
-    expect(styleOf(repeatedPreviewCommit, "fill-a")).toMatch(/0\.5|50%/);
     await page.keyboard.press(`${MOD}+z`);
     await expect.poll(readPaints).toEqual({
       fillA: "rgb(249, 115, 22)",
@@ -725,7 +738,7 @@ test.describe("groups", () => {
       name: "Opacity",
       exact: true,
     });
-    const box = await opacity.boundingBox();
+    const box = await opacityTrack(opacity).boundingBox();
     if (!box) throw new Error("Selection color opacity slider is missing");
     const startX = box.x + box.width - 1;
     const startY = box.y + box.height / 2;
@@ -774,9 +787,11 @@ test.describe("groups", () => {
         }),
       })
       .first();
-    const laterHalfAlpha = section
-      .getByRole("button")
-      .filter({ hasText: "50%" });
+    // oracle-change: the swatch face is named by its color value, and the 50% is a channel of that value
+    const laterHalfAlpha = section.getByRole("button", {
+      name: "rgba(59,130,246,0.5)",
+      exact: true,
+    });
     await expect(laterHalfAlpha).toHaveCount(1);
     await laterHalfAlpha.click();
     const opacity = page.getByRole("slider", {
@@ -787,7 +802,7 @@ test.describe("groups", () => {
     const before = await indexHtml(page, id);
     const beforeOpaqueStyle = styleOf(before, "blue-opaque");
     const beforeAlphaStyle = styleOf(before, "blue-alpha");
-    const box = await opacity.boundingBox();
+    const box = await opacityTrack(opacity).boundingBox();
     if (!box) throw new Error("Selection color opacity slider is missing");
     const y = box.y + box.height / 2;
     await page.mouse.move(box.x + box.width / 2, y);
@@ -852,7 +867,7 @@ test.describe("groups", () => {
     });
 
     const dragFromFullOpacity = async (target: number) => {
-      const rect = await opacity.evaluate(async (element) => {
+      const rect = await opacityTrack(opacity).evaluate(async (element) => {
         let ancestor = element.parentElement;
         while (ancestor) {
           const running = ancestor
@@ -868,7 +883,9 @@ test.describe("groups", () => {
         }
         const { left, top, width, height } = element.getBoundingClientRect();
         // The knob's centre, and the pointer's value, stop half a knob short of each end.
-        const knob = element.querySelector("span")!.getBoundingClientRect();
+        const knob = element
+          .querySelector(".color-slider-thumb")!
+          .getBoundingClientRect();
         return { x: left, y: top, width, height, inset: knob.width / 2 };
       });
       const y = rect.y + rect.height / 2;
@@ -880,7 +897,10 @@ test.describe("groups", () => {
           );
           const target = document.elementFromPoint(x, y);
           return {
-            sliderHit: Boolean(slider && target && slider.contains(target)),
+            sliderHit: Boolean(
+              target &&
+              slider?.closest(".color-slider-control")?.contains(target),
+            ),
             targetTag: target?.tagName ?? null,
             targetRole: target?.getAttribute("role") ?? null,
             value: slider?.getAttribute("aria-valuenow") ?? null,
@@ -1030,9 +1050,11 @@ test.describe("groups", () => {
         }),
       })
       .first();
-    const laterHalfAlpha = section
-      .getByRole("button")
-      .filter({ hasText: "50%" });
+    // oracle-change: the swatch face is named by its color value, and the 50% is a channel of that value
+    const laterHalfAlpha = section.getByRole("button", {
+      name: "rgba(59,130,246,0.5)",
+      exact: true,
+    });
     await expect(laterHalfAlpha).toHaveCount(1);
     await laterHalfAlpha.click();
     const opacity = page.getByRole("slider", {
@@ -1043,7 +1065,7 @@ test.describe("groups", () => {
     const before = await indexHtml(page, id);
     const beforeOpaqueStyle = styleOf(before, "blue-opaque");
     const beforeAlphaStyle = styleOf(before, "blue-alpha");
-    const box = await opacity.boundingBox();
+    const box = await opacityTrack(opacity).boundingBox();
     if (!box) throw new Error("Selection color opacity slider is missing");
     const y = box.y + box.height / 2;
     await page.mouse.move(box.x + box.width / 2, y);
@@ -1175,16 +1197,17 @@ test.describe("groups", () => {
       name: "Opacity",
       exact: true,
     });
-    await opacity.hover({ trial: true });
-    const box = await opacity.boundingBox();
+    await opacityTrack(opacity).hover({ trial: true });
+    const box = await opacityTrack(opacity).boundingBox();
     if (!box) throw new Error("Selection color opacity slider is missing");
     const startX = box.x + box.width * 0.9;
     const startY = box.y + box.height / 2;
-    const startHit = await opacity.evaluate(
-      (slider, { x, y }) => {
+    const startHit = await opacityTrack(opacity).evaluate(
+      (track, { x, y }) => {
+        const slider = track.querySelector('[role="slider"]');
         const target = document.elementFromPoint(x, y);
         return {
-          sliderHit: Boolean(slider && target && slider.contains(target)),
+          sliderHit: Boolean(target && track.contains(target)),
           targetTag: target?.tagName ?? null,
           targetRole: target?.getAttribute("role") ?? null,
           sliderValue: slider?.getAttribute("aria-valuenow") ?? null,
@@ -1717,6 +1740,8 @@ test.describe("frames versus groups", () => {
     const kidLeftBefore = styleNum(styleOf(beforeHtml, "kid-1"), "left");
 
     await selectViaTree(page, "Kid One");
+    // oracle-change: arrow keys on a focused Layers row navigate the tree, so focus returns to the canvas before nudging
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
     for (let i = 0; i < 3; i += 1) {
       await page.keyboard.press("Shift+ArrowRight");
       await page.waitForTimeout(200);

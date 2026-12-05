@@ -32,10 +32,13 @@ async function openScreen(app: App) {
 }
 
 async function waitForTokenOption(page: Page, field: Locator, name: string) {
+  // oracle-change: the token list rows and chevron carry data-property-token-* attributes; the sizing menu keeps data-token-field-option
   const chevron = field.locator(
-    "xpath=following-sibling::button[@data-token-field-chevron]",
+    "xpath=following-sibling::*//button[@data-property-token-chevron]",
   );
-  const option = page.locator(`[data-token-field-option="${name}"]`);
+  const option = page.locator(
+    `[data-property-token-option="${name}"], [data-token-field-option="${name}"]`,
+  );
   if (await chevron.count()) {
     await chevron.click();
     await expect(option).toBeVisible();
@@ -72,7 +75,7 @@ test("W binds to a token from its list, keeps it through reload, and Detach keep
       .map((text) => text.replace(/\s+/g, " ").trim()),
   ).toEqual(["container-sm 640", "space-page 56", "space-14 56"]);
   await list
-    .locator('[data-token-field-option="container-sm"]')
+    .locator('[data-property-token-option="container-sm"]')
     .dispatchEvent("pointerdown");
   await app.settled();
 
@@ -123,7 +126,7 @@ test("H binds to a rem spacing token and a rem radius detaches to its rem value"
   await page.keyboard.press("ArrowDown");
   await page
     .getByRole("listbox")
-    .locator('[data-token-field-option="space-rem"]')
+    .locator('[data-property-token-option="space-rem"]')
     .dispatchEvent("pointerdown");
   await app.settled();
   expect(styleOf((await app.savedNodes(designId)).get("card")).height).toBe(
@@ -164,7 +167,7 @@ test("binding W with proportions locked scales H to match", async ({
   await page.keyboard.press("ArrowDown");
   await page
     .getByRole("listbox")
-    .locator('[data-token-field-option="container-sm"]')
+    .locator('[data-property-token-option="container-sm"]')
     .dispatchEvent("pointerdown");
   await app.settled();
 
@@ -178,7 +181,7 @@ test("binding W with proportions locked scales H to match", async ({
   await page.keyboard.press("ArrowDown");
   await page
     .getByRole("listbox")
-    .locator('[data-token-field-option="space-rem"]')
+    .locator('[data-property-token-option="space-rem"]')
     .dispatchEvent("pointerdown");
   await app.settled();
   const relative = styleOf((await app.savedNodes(designId)).get("photo"));
@@ -201,7 +204,7 @@ test("opacity and font size keep their token names through reload and detach to 
     await page.keyboard.press("ArrowDown");
     await page
       .getByRole("listbox")
-      .locator(`[data-token-field-option="${name}"]`)
+      .locator(`[data-property-token-option="${name}"]`)
       .dispatchEvent("pointerdown");
     await app.settled();
   };

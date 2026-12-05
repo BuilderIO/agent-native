@@ -18693,6 +18693,9 @@ it(
       await collectBridgeMessages(page);
 
       async function collapseInitialSelection() {
+        await page.evaluate(() => {
+          (window as any).__bridgeMessages = [];
+        });
         await page.keyboard.press("ArrowLeft");
         await page.waitForFunction(() =>
           window.__bridgeMessages?.some(

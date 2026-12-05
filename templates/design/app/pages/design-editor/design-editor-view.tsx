@@ -841,6 +841,12 @@ export function useDesignEditorView({
       </div>
     ) : null;
 
+  const commentsInSheet =
+    isMobileViewport &&
+    !minimalUi &&
+    !hostOwnsChrome &&
+    !uiHidden &&
+    Boolean(editorToolsAndVectors.reviewCommentsPanelProps);
   const rightSidebarActions = renderRightSidebarActions({
     editorCore,
     editorHistory,
@@ -856,6 +862,7 @@ export function useDesignEditorView({
           onHide={() => setCommentsPanelOpen(false)}
         />
       ) : null,
+    commentsInSheet,
     reviewUnreadCount,
   });
   const chromeControlsVisible = !initialGenerationChromeLimited;
@@ -1472,11 +1479,7 @@ export function useDesignEditorView({
         }
       />
 
-      {isMobileViewport &&
-      !minimalUi &&
-      !hostOwnsChrome &&
-      !uiHidden &&
-      editorToolsAndVectors.reviewCommentsPanelProps ? (
+      {commentsInSheet && editorToolsAndVectors.reviewCommentsPanelProps ? (
         <MobileCommentsSheet
           open={commentsPanelOpen && !pinMode}
           onClose={() => setCommentsPanelOpen(false)}

@@ -29,11 +29,11 @@ async function openFixture(app: App) {
   return id;
 }
 
+// oracle-change: Layers rows are single treeitem elements with no inner button
 function layerRow(app: App, name: string) {
   return app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true })
-    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
+    .getByRole("treeitem", { name, exact: true });
 }
 
 test.describe("reparenting and reordering", () => {

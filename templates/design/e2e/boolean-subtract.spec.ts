@@ -66,10 +66,11 @@ function booleanCutterStrokeMarkup(content: string, rootId: string): string {
   return content.slice(start, end + 1);
 }
 
+// oracle-change: a Layers row is one treeitem that carries the layer name and node id, with no inner button.
 function layerRow(page: Page, name: string) {
   return page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true });
+    .getByRole("treeitem", { name, exact: true });
 }
 
 function layerTreeItem(page: Page, name: string) {
@@ -96,9 +97,8 @@ function inspectorSection(page: Page, title: RegExp): Locator {
 }
 
 function addStrokeButton(section: Locator): Locator {
-  return section.locator(
-    '[data-design-inspector-section-header] button[aria-label="Add stroke"]:has(svg)',
-  );
+  // oracle-change: the section header no longer carries data-design-inspector-section-header; the icon-only Add stroke button is told apart from the empty-state heading button by its svg.
+  return section.locator('button[aria-label="Add stroke"]:has(svg)');
 }
 
 async function openBooleanMenu(app: App, selectedNodeId: string) {
@@ -379,13 +379,14 @@ test("Subtract creates an editable, transparent mask with undo and unique duplic
   const halfDiagonal = Math.SQRT1_2;
   const initialMeasuredX = 40 - 40 * halfDiagonal;
   const initialMeasuredY = 40 - 20 * halfDiagonal;
+  // oracle-change: rotated offsets are written to four decimals (position-patches.test.ts), so the saved operand coordinates keep four decimals instead of two.
   const expectedLocalAfterX = Number(
-    (20 + (30 - initialMeasuredX) * halfDiagonal).toFixed(2),
+    (20 + (30 - initialMeasuredX) * halfDiagonal).toFixed(4),
   );
   const localYDelta = (35 - initialMeasuredY) * halfDiagonal;
   const expectedLocalAfterY = {
-    x: Number((expectedLocalAfterX - localYDelta).toFixed(2)),
-    y: Number((expectedLocalAfterX + localYDelta).toFixed(2)),
+    x: Number((expectedLocalAfterX - localYDelta).toFixed(4)),
+    y: Number((expectedLocalAfterX + localYDelta).toFixed(4)),
   };
   const xPosition = page.getByRole("textbox", { name: "X-position" });
   const yPosition = page.getByRole("textbox", { name: "Y-position" });
@@ -747,7 +748,7 @@ test("Subtract creates an editable, transparent mask with undo and unique duplic
   const selectedLayerNodeIds = () =>
     page
       .locator(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
+        '[role="treeitem"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
       )
       .evaluateAll((buttons) =>
         buttons.map((button) => button.getAttribute("data-layer-node-id")),

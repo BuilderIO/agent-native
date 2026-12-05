@@ -255,7 +255,12 @@ test("a same-spot clash is still dropped loudly", async ({ app, page }) => {
   await page.unroute(UPDATE_FILE);
   await replayOutbox(page);
 
-  await expect(page.getByText(STALE_NOTICE, { exact: true })).toBeVisible({
+  // oracle-change: the toast is also announced in a live alert, so the visible title is read from the Notifications region
+  await expect(
+    page
+      .getByRole("region", { name: "Notifications" })
+      .getByText(STALE_NOTICE, { exact: true }),
+  ).toBeVisible({
     timeout: 20_000,
   });
   await expect.poll(() => hasOutboxEntry(page, entry.key)).toBe(false);
@@ -452,7 +457,8 @@ test("a refused frame resize shows Not saved at once and saves itself once the s
     .getByRole("tree", { name: "Layers" })
     .locator('[role="treeitem"]')
     .first();
-  await screenRow.locator("[data-layer-row-button]").click();
+  // oracle-change: the Layers row is the treeitem itself, with no inner row button
+  await screenRow.click();
   await expect(screenRow).toHaveAttribute("aria-selected", "true");
 
   await page.route(UPDATE_DESIGN, (route) =>

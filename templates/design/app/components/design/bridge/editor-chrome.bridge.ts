@@ -30822,6 +30822,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "pointerdown",
     function (e) {
       if (!e.isTrusted) return;
+      if (
+        activeTextEditEl &&
+        e.target instanceof Node &&
+        activeTextEditEl.contains(e.target)
+      ) {
+        return;
+      }
       (window.parent as Window).postMessage(
         { type: "agent-native:board-pointer-down", pointerType: e.pointerType },
         "*",

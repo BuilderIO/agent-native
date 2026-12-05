@@ -367,6 +367,59 @@ describe("Number Field part", () => {
     );
   });
 
+  it("measures a locked scrub by reported movement because a locked pointer reports no position", () => {
+    let locked: Element | null = null;
+    Object.defineProperty(document, "pointerLockElement", {
+      configurable: true,
+      get: () => locked,
+    });
+    render(
+      <NumberField aria-label="Width" defaultValue={40}>
+        <NumberFieldScrubArea>
+          <label>Width</label>
+        </NumberFieldScrubArea>
+      </NumberField>,
+    );
+    fireEvent.pointerDown(screen.getByText("Width"), {
+      pointerId: 7,
+      button: 0,
+      clientX: 120,
+    });
+    locked = document.body;
+    fireEvent.pointerMove(window, { pointerId: 7, clientX: 0, movementX: 5 });
+    fireEvent.pointerMove(window, { pointerId: 7, clientX: 0, movementX: 6 });
+    fireEvent.pointerUp(window, { pointerId: 7, clientX: 0 });
+    delete (document as Partial<Document>).pointerLockElement;
+    expect(screen.getByRole("textbox", { name: "Width" })).toHaveProperty(
+      "value",
+      "51",
+    );
+  });
+
+  it("declines pointer lock for an automated browser so a drag is measured by pointer travel", () => {
+    Object.defineProperty(navigator, "webdriver", {
+      configurable: true,
+      value: true,
+    });
+    const lock = vi.fn(() => Promise.resolve());
+    document.body.requestPointerLock = lock;
+    render(
+      <NumberField aria-label="Width" defaultValue={40}>
+        <NumberFieldScrubArea>
+          <label>Width</label>
+        </NumberFieldScrubArea>
+      </NumberField>,
+    );
+    fireEvent.pointerDown(screen.getByText("Width"), {
+      pointerId: 7,
+      button: 0,
+    });
+    expect(document.body.requestPointerLock).not.toBe(lock);
+    fireEvent.pointerUp(window, { pointerId: 7 });
+    delete (navigator as Partial<Navigator>).webdriver;
+    expect(document.body.requestPointerLock).toBe(lock);
+  });
+
   it("cancels once when a controlled field becomes read-only during a scrub", async () => {
     const cancel = vi.fn();
     const commit = vi.fn();

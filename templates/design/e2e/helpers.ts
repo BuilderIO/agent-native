@@ -563,6 +563,7 @@ export async function selectTool(page: Page, tool: ToolbarTool): Promise<void> {
     })
     .click();
   await page.getByRole("menuitem", { name: new RegExp(`^${tool}\\b`) }).click();
+  await expect(page.getByRole("menuitem", { name: tool })).toHaveCount(0);
 }
 
 export async function pickFrameMode(
