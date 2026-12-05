@@ -328,12 +328,31 @@ function qaSlotEmail(qaSlot = slot): string {
   return `qa-fleet-${qaSlot}@${serverId}.mailosaur.net`.toLowerCase();
 }
 
-/**
- * What the browser saw instead of the sign-in form. Recorded before the QA
- * email is requested, so no token or session value can be on the page.
- */
-let signInFormDiagnostics: Record<string, unknown> | undefined;
-async function recordSignInFormDiagnostics(page: Page, error: unknown) {
+type SignInStage =
+  | "open the sign-in form"
+  | "request the QA email link"
+  | "receive the QA email"
+  | "redeem the QA email link"
+  | "verify the QA browser identity";
+const DIAGNOSED_SIGN_IN_STAGES: SignInStage[] = [
+  "open the sign-in form",
+  "request the QA email link",
+];
+
+class QaSignInError extends Error {
+  diagnostics?: Record<string, unknown>;
+  constructor(message: string, diagnostics?: Record<string, unknown>) {
+    super(message);
+    this.diagnostics = diagnostics;
+  }
+}
+
+/** What the page showed when sign-in stopped at the given stage. */
+async function collectSignInDiagnostics(
+  page: Page,
+  stage: SignInStage,
+  error: unknown,
+) {
   const url = (() => {
     try {
       const u = new URL(page.url());
@@ -342,7 +361,8 @@ async function recordSignInFormDiagnostics(page: Page, error: unknown) {
       return "unknown";
     }
   })();
-  signInFormDiagnostics = {
+  const diagnostics = {
+    stage,
     url,
     cause: (error instanceof Error ? error.message : String(error))
       .split("\n")[0]
@@ -353,21 +373,25 @@ async function recordSignInFormDiagnostics(page: Page, error: unknown) {
         document.body?.innerText.replace(/\s+/g, " ").slice(0, 400),
       )
       .catch(() => null),
-    ids: await page
-      .evaluate(() =>
-        ["magic-link-form", "m-email", "magic-link-submit"].map((id) => [
-          id,
-          !!document.getElementById(id),
-        ]),
+    present: await page
+      .evaluate(
+        (selectors) =>
+          Object.fromEntries(
+            selectors.map((s) => [s, !!document.querySelector(s)]),
+          ),
+        Object.values(QA_SIGN_IN_SELECTORS),
       )
       .catch(() => null),
   };
-  await shot(page, "sign-in-form-missing").catch(() => undefined);
+  await shot(page, `sign-in-${stage.replace(/\W+/g, "-")}-failed`).catch(
+    () => undefined,
+  );
+  return diagnostics;
 }
 
 async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
   const email = qaSlotEmail(qaSlot);
-  let stage = "open the sign-in form";
+  let stage: SignInStage = "open the sign-in form";
   try {
     await page.goto(`${appBase}${QA_SIGN_IN_PATH}`, {
       waitUntil: "domcontentloaded",
@@ -378,7 +402,7 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     await page
       .locator(QA_SIGN_IN_SELECTORS.form)
       .waitFor({ state: "visible", timeout: 30_000 });
-    stage = "request the QA email link (sign-in form shows no success)";
+    stage = "request the QA email link";
     await page.locator(QA_SIGN_IN_SELECTORS.email).fill(email);
     const requestedAt = Date.now();
     await page.locator(QA_SIGN_IN_SELECTORS.submit).click();
@@ -411,10 +435,12 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     stage = "verify the QA browser identity";
     await assertQaIdentity(page, email);
   } catch (error) {
-    if (stage === "open the sign-in form" || stage.startsWith("request")) {
-      await recordSignInFormDiagnostics(page, error);
-    }
-    throw new Error("QA email-link verification could not " + stage);
+    throw new QaSignInError(
+      "QA email-link verification could not " + stage,
+      DIAGNOSED_SIGN_IN_STAGES.includes(stage)
+        ? await collectSignInDiagnostics(page, stage, error)
+        : undefined,
+    );
   }
 }
 
@@ -705,7 +731,7 @@ async function main() {
         const msg =
           err instanceof Error ? err.message.split("\n")[0] : String(err);
         steps.push({ step: label, ok: false, ms: Date.now() - t, error: msg });
-        throw new Error(`${label}: ${msg}`);
+        throw new Error(`${label}: ${msg}`, { cause: err });
       }
     };
 
@@ -791,6 +817,9 @@ async function main() {
     }
   } catch (err) {
     const detail = err instanceof Error ? err.message : String(err);
+    if (err instanceof Error && err.cause instanceof QaSignInError) {
+      receipt.signInDiagnostics = err.cause.diagnostics;
+    }
     failure =
       emailLinkMode &&
       !identityVerified &&
@@ -873,8 +902,6 @@ async function main() {
   if (emailLinkMode) receipt.buildEvidence = buildEvidence;
   receipt.actionReadbacks = actionReadbacks;
   receipt.screenshots = shots;
-  if (signInFormDiagnostics)
-    receipt.signInFormDiagnostics = signInFormDiagnostics;
   receipt.wallSec = Math.round((Date.now() - started) / 1000);
   receipt.result = failure || cleanFailed ? "FAIL" : "PASS";
   if (failure) receipt.error = failure;

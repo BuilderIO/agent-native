@@ -351,8 +351,12 @@ describe("AuthPage", () => {
       expect(selector).toMatch(/^#[\w-]+$/);
       expect(html).toContain(`id="${selector.slice(1)}"`);
     }
-    expect(html).toMatch(/<input[^>]*id="m-email"/);
-    expect(html).toMatch(/<button[^>]*id="magic-link-submit"/);
+    expect(html).toMatch(
+      new RegExp(`<input[^>]*id="${QA_SIGN_IN_SELECTORS.email.slice(1)}"`),
+    );
+    expect(html).toMatch(
+      new RegExp(`<button[^>]*id="${QA_SIGN_IN_SELECTORS.submit.slice(1)}"`),
+    );
   });
 
   it("keeps the magic-link entry subtitle honest about the controls it renders", () => {
