@@ -380,7 +380,6 @@
   "grid-layout-frame-labels.spec.ts › picking Grid on a frame of absolute children saves a 2-column grid, flows the children into its cells in order, and paints the cells": 21,
   "grouped-grid-drop.spec.ts › dropping a two-item group on an occupied grid cell keeps every item inside the 4×3 grid without overlap, and undo, redo and reload agree": 38,
   "grouped-grid-drop.spec.ts › grouped span-2 grid drop previews without overlap and persists undo/redo placement": 40,
-  "helpers-screen-routing.spec.ts › screen route aliases target the authored iframe, not a board or neighboring Screen": 134,
   "imported-html-export.spec.ts › static Design document effects-transforms retains its rendered pixels through PNG export": 17,
   "imported-html-export.spec.ts › static Design document effects-transforms retains its rendered pixels through all-screens PDF export": 19,
   "imported-html-export.spec.ts › static Design document image-scale-modes retains its rendered pixels through PNG export": 14,
