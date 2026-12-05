@@ -66,7 +66,6 @@ export function VisualEditApplyHint({
     isVisualEditSurface,
     hostEmbeddedEditor,
     pendingStructureVerificationStatus,
-    shellMode,
     t,
   } = editorCore;
   const { applyingViaHost } = editorHistory;
