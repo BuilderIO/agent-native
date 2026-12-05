@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { qaAppUrl } from "./qa-app-url.ts";
+import * as sharedTarget from "./qa-shared-target.ts";
+
+function qaAppUrl(appBase: string, app: string, route: string): string {
+  const helper = (sharedTarget as Record<string, unknown>).qaAppUrl;
+  assert.equal(typeof helper, "function", "qaAppUrl export is missing");
+  return (helper as typeof qaAppUrl)(appBase, app, route);
+}
 
 const base = "https://labs.agent-native.com/content-2";
 
