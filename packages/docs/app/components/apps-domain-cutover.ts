@@ -34,9 +34,10 @@ export function isAppsDomainCutoverEnabled({
 }: {
   hostname: string;
   search: string;
-  override?: string;
+  override?: string | undefined;
 }) {
-  const normalizedOverride = override?.trim().toLowerCase();
+  const normalizedOverride =
+    typeof override === "string" ? override.trim().toLowerCase() : undefined;
   if (normalizedOverride === "true" || normalizedOverride === "false") {
     return normalizedOverride === "true";
   }
