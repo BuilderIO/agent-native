@@ -1,8 +1,10 @@
+import { ActionContractError } from "@agent-native/core/action";
 import { and, eq } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import { cleanupBuilderPrivatePayload } from "./_builder-cms-blob-custody.js";
 import { resolveContentSpaceAccess } from "./_content-space-access.js";
+import { LOCAL_FOLDER_SOURCE_TYPE } from "./_local-folder-source.js";
 import {
   deleteDocumentRootsRecursive,
   PermanentDeleteScopeChangedError,
@@ -18,9 +20,36 @@ async function deleteUserContentSpaceOnce(db: Db, spaceId: string) {
     const access = await resolveContentSpaceAccess(spaceId, "editor", {
       db: scopedDb,
     });
-    if (access.role !== "owner" || access.space.kind !== "user") {
-      throw new Error("Only user-created workspaces can be deleted");
+    if (access.role !== "owner") {
+      throw new ActionContractError(
+        "Only the workspace owner can delete this Content space.",
+        { errorCode: "FORBIDDEN", statusCode: 403 },
+      );
     }
+    if (access.space.kind !== "user" && access.space.kind !== "source_backed") {
+      throw new ActionContractError(
+        "Personal and organization workspaces cannot be deleted.",
+        { errorCode: "CONTENT_SPACE_NOT_DELETABLE", statusCode: 409 },
+      );
+    }
+
+    await scopedDb
+      .select({ id: schema.contentDatabaseSources.id })
+      .from(schema.contentDatabaseSources)
+      .where(
+        and(
+          eq(
+            schema.contentDatabaseSources.databaseId,
+            access.space.filesDatabaseId,
+          ),
+          eq(
+            schema.contentDatabaseSources.sourceType,
+            LOCAL_FOLDER_SOURCE_TYPE,
+          ),
+        ),
+      )
+      .orderBy(schema.contentDatabaseSources.id)
+      .for("update");
 
     const [mapping] = await scopedDb
       .select()

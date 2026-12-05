@@ -7,7 +7,7 @@ import { deleteUserContentSpace } from "./_delete-content-space.js";
 
 export default defineAction({
   description:
-    "Permanently delete a user-created Content workspace and all content inside it. Personal and organization workspaces cannot be deleted.",
+    "Permanently delete a user-created or local-folder Content workspace and all content inside it. Deleting a local-folder workspace removes its Content copy and stored source metadata; files in the folder are never touched. Personal and organization workspaces cannot be deleted.",
   schema: z.object({
     spaceId: z.string().trim().min(1),
   }),
