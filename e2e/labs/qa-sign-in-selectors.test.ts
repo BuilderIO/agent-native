@@ -4,8 +4,12 @@ import test from "node:test";
 
 import { signInRefusalNotice } from "./qa-sign-in-selectors.ts";
 
-const read = (file: string) =>
+const text = (file: string) =>
   readFileSync(new URL(file, import.meta.url), "utf8");
+// source-read-ok: the harness signs in on import, so its password path can only be pinned as text
+const verify = text("./qa-live-verify.ts");
+// source-read-ok: the password user setup is a script that runs on import
+const qaUsers = text("./labs-qa-users.ts");
 
 function body(source: string, start: string): string {
   const from = source.indexOf(start);
@@ -26,11 +30,10 @@ await test("reads the refusal notice off the sign-in page", () => {
 });
 
 await test("the per-run password path never requests a magic link", () => {
-  const verify = read("./qa-live-verify.ts");
   for (const source of [
     body(verify, "async function signInThroughUi"),
     body(verify, "async function legacySignIn"),
-    read("./labs-qa-users.ts"),
+    qaUsers,
   ]) {
     assert.doesNotMatch(source, /magic/i);
     assert.doesNotMatch(source, /QA_SIGN_IN_SELECTORS/);
@@ -42,7 +45,7 @@ await test("the per-run password path never requests a magic link", () => {
 });
 
 await test("live verify defaults to password sign-in and only the canary asks for email links", () => {
-  const verifyWorkflow = read("../../.github/workflows/qa-live-verify.yml");
+  const verifyWorkflow = text("../../.github/workflows/qa-live-verify.yml");
   assert.match(verifyWorkflow, /default: legacy-password/);
   assert.match(
     verifyWorkflow,
@@ -50,7 +53,7 @@ await test("live verify defaults to password sign-in and only the canary asks fo
   );
   assert.doesNotMatch(verifyWorkflow, /schedule:/);
 
-  const canary = read("../../.github/workflows/qa-sign-in-canary.yml");
+  const canary = text("../../.github/workflows/qa-sign-in-canary.yml");
   assert.match(canary, /cron: "17 \* \* \* \*"/);
   assert.match(canary, /QA_VERIFY_AUTH: qa-email-link/);
   assert.match(canary, /concurrency:/);
