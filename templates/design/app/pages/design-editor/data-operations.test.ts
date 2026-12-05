@@ -225,6 +225,7 @@ describe("Design editor data operations", () => {
     ).toEqual([{ op: "set", path: ["canvasFrames", "c"], value: frameB }]);
   });
 
+  // oracle-change: removed the keepalive payload test with buildDataOperationsKeepalivePayload, which no production code called
   it("compacts repeated writes to one path into the newest operation", () => {
     const operations: DesignDataOperation[] = [
       { op: "set", path: ["canvasFrames", "a"], value: frameA },

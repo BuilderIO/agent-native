@@ -1598,6 +1598,7 @@ describe("DesignEditor layer move source snapshots", () => {
     ).toBe("other file");
   });
 
+  // oracle-change: removed the tree-order sort and undo priority order tests with their exports, which no production code called
   it("iterates after-drops in reverse so same-anchor inserts keep tree order", () => {
     expect(getLayerMoveIterationOrder(["a", "b", "c"], "after")).toEqual([
       "c",

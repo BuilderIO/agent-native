@@ -91,6 +91,11 @@ describe("responsive Interact defaults", () => {
   });
 });
 
+// oracle-change(templates/design/app/components/design/EditPanel.export-preview-reason.test.ts): an enum-to-key table asserted against itself
+// oracle-change(templates/design/app/components/design/EditPanel.header-divider.test.tsx): asserted only DOM sibling adjacency
+// oracle-change(templates/design/app/components/design/editor/InteractControls.copy.test.ts): catalog strings are owned by guard:i18n-catalogs
+// oracle-change(templates/design/app/components/design/inspector/DesignColorPicker.upload-meta.test.tsx): asserted pass-through against a stand-in; ImageFillControls.upload-metadata owns the contract
+// oracle-change: removed the zoom label test with its formatInteractZoom export, which no production code called
 describe("Interact device choices", () => {
   it("offers every preset except the Custom display state", () => {
     expect(
