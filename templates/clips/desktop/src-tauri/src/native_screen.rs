@@ -137,7 +137,10 @@ mod fragment_fence_backend_tests {
             .is_err());
     }
 }
-const NATIVE_CAPTURE_MAX_LONG_EDGE: u32 = 1280;
+/// Whether the signed-in server keeps clips in its own storage, as the
+/// renderer's last storage probe found. False until a probe says so, and on
+/// free hosted storage, where the per-clip cap needs the smaller picture.
+static RECORDING_FOR_OWN_STORAGE: AtomicBool = AtomicBool::new(false);
 const NATIVE_CAPTURE_FPS: u32 = 24;
 const NATIVE_MOTION_CAPTURE_FPS: u32 = 60;
 
@@ -439,6 +442,16 @@ mod capture_request_tests {
     }
 }
 
+/// The longest side recordings are captured at and re-encoded to.
+fn recording_max_long_edge() -> u32 {
+    max_long_edge(RECORDING_FOR_OWN_STORAGE.load(Ordering::Relaxed))
+}
+
+#[tauri::command]
+pub fn native_fullscreen_set_own_storage(own_storage: bool) {
+    RECORDING_FOR_OWN_STORAGE.store(own_storage, Ordering::Relaxed);
+}
+
 #[derive(Clone, Serialize)]
 struct RecorderAudioLevelPayload {
     level: f32,
@@ -481,8 +494,9 @@ mod screen_track;
 mod track_upload;
 mod upload_sizing;
 use upload_sizing::{
-    avconvert_presets, encode_is_worth_uploading, kept_original_expired, transcode_dimensions,
-    transcode_scale_filter, transcode_video_rate_kbps, TRANSCODE_AUDIO_BITRATE_KBPS, TRANSCODE_CRF,
+    avconvert_presets, encode_is_worth_uploading, kept_original_expired, max_long_edge,
+    transcode_dimensions, transcode_h264_level, transcode_scale_filter, transcode_video_rate_kbps,
+    TRANSCODE_AUDIO_BITRATE_KBPS, TRANSCODE_CRF,
 };
 const AVCONVERT_PATH: &str = "/usr/bin/avconvert";
 const AVCONVERT_TIMEOUT: Duration = Duration::from_secs(5 * 60);
@@ -926,6 +940,7 @@ struct RestartInfo {
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    max_long_edge: u32,
     frame_rate: u32,
 }
 
@@ -1343,6 +1358,9 @@ pub(crate) fn start_segmented_custom_screencapturekit_backend_at(
         target_window_id,
         target_window_dimensions,
         capture_region,
+        // Rewind's byte budget is sized for the smaller picture, whatever
+        // storage uploads go to.
+        upload_sizing::HOSTED_MAX_LONG_EDGE,
         defer_recording_output,
         true,
         false,
@@ -5408,6 +5426,7 @@ pub async fn native_fullscreen_recording_resume(
         restart.target_window_id,
         restart.target_window_dimensions,
         restart.capture_region,
+        restart.max_long_edge,
         restart.frame_rate,
         restart.require_target_display,
     );
@@ -5529,6 +5548,7 @@ fn rotate_screencapturekit_segment(
             restart.target_window_id,
             restart.target_window_dimensions,
             restart.capture_region,
+            restart.max_long_edge,
             false,
             None,
             restart.frame_rate,
@@ -5831,6 +5851,7 @@ mod detached_discard_tests {
                 target_window_id: None,
                 target_window_dimensions: None,
                 capture_region: None,
+                max_long_edge: 1280,
                 frame_rate: 24,
             },
             pending_recording_output: false,
@@ -6153,6 +6174,7 @@ fn start_segment_backend(
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    max_long_edge: u32,
     frame_rate: u32,
     require_target_display: bool,
 ) -> Result<(NativeFullscreenBackend, Option<u32>, Option<u32>), String> {
@@ -6175,6 +6197,7 @@ fn start_segment_backend(
                     target_window_id,
                     target_window_dimensions,
                     capture_region,
+                    max_long_edge,
                     false,
                     false,
                     true,
@@ -6198,6 +6221,7 @@ fn start_segment_backend(
                     target_window_id,
                     target_window_dimensions,
                     capture_region,
+                    max_long_edge,
                     false,
                     None,
                     frame_rate,
@@ -6278,6 +6302,7 @@ fn start_segment_backend(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
             require_target_display,
         );
         Err("Native full-screen recording is currently macOS-only.".into())
@@ -6384,6 +6409,7 @@ pub(crate) fn start_screencapturekit_backend_at(
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    max_long_edge: u32,
     defer_recording_output: bool,
     prefetched_content: Option<SCShareableContent>,
     frame_rate: u32,
@@ -6435,7 +6461,12 @@ pub(crate) fn start_screencapturekit_backend_at(
         .as_ref()
         .map(|(_, width, height)| (*width, *height))
         .unwrap_or((source_width, source_height));
-    let (width, height) = native_capture_dimensions(capture_width, capture_height);
+    let (width, height) = capture_dimensions(
+        capture_width,
+        capture_height,
+        capture_pixels_per_point(display),
+        max_long_edge,
+    );
     let (filter, window_source_rect) = if let Some(window) = window.as_ref() {
         selected_window_capture_filter(&content, window, include_camera_overlay)?
     } else {
@@ -8568,6 +8599,7 @@ fn start_screencapturekit_recording(
         Some(display_id) => Some(require_capture_display(prefetched_content, display_id)?),
         None => prefetched_content,
     };
+    let max_long_edge = recording_max_long_edge();
     let (backend, width, height) = if use_custom_sck_pipeline {
         start_custom_screencapturekit_backend_at(
             app,
@@ -8583,6 +8615,7 @@ fn start_screencapturekit_recording(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
             defer_recording_output,
             false,
             true,
@@ -8606,6 +8639,7 @@ fn start_screencapturekit_recording(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
             defer_recording_output,
             prefetched_content,
             frame_rate,
@@ -8635,6 +8669,7 @@ fn start_screencapturekit_recording(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
             frame_rate,
         },
     );
@@ -8705,6 +8740,7 @@ fn start_screencapture_recording(
             target_window_id: None,
             target_window_dimensions: None,
             capture_region,
+            max_long_edge: recording_max_long_edge(),
             frame_rate: NATIVE_CAPTURE_FPS,
         },
     );
@@ -8771,23 +8807,96 @@ pub(crate) fn primary_monitor_size(app: &AppHandle) -> (Option<u32>, Option<u32>
     )
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", test))]
 fn even_dimension(value: u32) -> u32 {
     ((value.max(2)) / 2) * 2
 }
 
+/// How many pixels a display draws per point: 2 on a Retina display. Both
+/// sides come from the display's mode, so a rotated display reads the same.
+/// Falls back to 1, the size in points, when the mode can't be read.
 #[cfg(target_os = "macos")]
-fn native_capture_dimensions(width: u32, height: u32) -> (u32, u32) {
-    let long_side = width.max(height).max(1);
-    let scale = if long_side > NATIVE_CAPTURE_MAX_LONG_EDGE {
-        NATIVE_CAPTURE_MAX_LONG_EDGE as f64 / long_side as f64
+fn display_pixels_per_point(display_id: u32) -> f64 {
+    let Some(mode) = CGDisplay::new(display_id).display_mode() else {
+        eprintln!(
+            "[clips-tray] display {display_id} has no readable mode; capturing at point size"
+        );
+        return 1.0;
+    };
+    let (width_px, width_pt) = (mode.pixel_width() as f64, mode.width() as f64);
+    if width_px > 0.0 && width_pt > 0.0 {
+        (width_px / width_pt).max(1.0)
+    } else {
+        eprintln!(
+            "[clips-tray] display {display_id} reports an empty mode; capturing at point size"
+        );
+        1.0
+    }
+}
+
+/// Pixels per point for what is being captured. A display's size is in
+/// points; a window's already arrives in pixels from the picker
+/// (`SCPickerResult::pixel_size`), so it is not scaled again.
+#[cfg(target_os = "macos")]
+fn capture_pixels_per_point(display: Option<&SCDisplay>) -> f64 {
+    display.map_or(1.0, |display| display_pixels_per_point(display.display_id()))
+}
+
+/// The capture's output size: the source, given in points, at the pixels the
+/// display draws it with, scaled down until its long edge fits `max_long_edge`
+/// and never scaled up past those pixels, with even sides for H.264.
+#[cfg(any(target_os = "macos", test))]
+fn capture_dimensions(
+    width_pt: u32,
+    height_pt: u32,
+    pixels_per_point: f64,
+    max_long_edge: u32,
+) -> (u32, u32) {
+    let pixels_per_point = if pixels_per_point.is_finite() {
+        pixels_per_point.max(1.0)
     } else {
         1.0
     };
+    let width = (f64::from(width_pt.max(1)) * pixels_per_point).round() as u64;
+    let height = (f64::from(height_pt.max(1)) * pixels_per_point).round() as u64;
+    let long_side = width.max(height);
+    let max_long = u64::from(max_long_edge);
+    // Integer math, so a side that should land on 1920 doesn't come out 1918.
+    let (num, den) = if long_side > max_long {
+        (max_long, long_side)
+    } else {
+        (1, 1)
+    };
     (
-        even_dimension((width as f64 * scale).floor() as u32),
-        even_dimension((height as f64 * scale).floor() as u32),
+        even_dimension((width * num / den) as u32),
+        even_dimension((height * num / den) as u32),
     )
+}
+
+#[cfg(test)]
+mod capture_dimensions_tests {
+    use super::capture_dimensions;
+
+    #[test]
+    fn a_retina_display_is_captured_at_its_pixels_up_to_the_cap() {
+        assert_eq!(capture_dimensions(2560, 1440, 2.0, 1920), (1920, 1080));
+        assert_eq!(capture_dimensions(2560, 1440, 2.0, 1280), (1280, 720));
+        assert_eq!(capture_dimensions(1147, 745, 2.0, 1920), (1920, 1246));
+        assert_eq!(capture_dimensions(1147, 745, 2.0, 1280), (1280, 830));
+    }
+
+    #[test]
+    fn a_small_window_keeps_its_own_pixels() {
+        assert_eq!(capture_dimensions(600, 400, 2.0, 1920), (1200, 800));
+        assert_eq!(capture_dimensions(600, 400, 1.0, 1920), (600, 400));
+        assert_eq!(capture_dimensions(1080, 1920, 1.0, 1920), (1080, 1920));
+    }
+
+    #[test]
+    fn an_unreadable_scale_falls_back_to_points() {
+        assert_eq!(capture_dimensions(1470, 956, 0.0, 1920), (1470, 956));
+        assert_eq!(capture_dimensions(1470, 956, f64::NAN, 1280), (1280, 832));
+    }
 }
 
 /// ScreenCaptureKit skips a screen update that comes even slightly sooner than
@@ -11236,7 +11345,8 @@ fn prepare_recording_file(
         return Ok(original);
     }
 
-    let dimensions = transcode_dimensions(width, height);
+    let max_long_edge = recording_max_long_edge();
+    let dimensions = transcode_dimensions(width, height, max_long_edge);
     if let Some(ffmpeg_path) = ffmpeg_path.as_deref() {
         emit_native_upload_progress(
             app,
@@ -11253,6 +11363,7 @@ fn prepare_recording_file(
             path,
             &compressed_path,
             dimensions,
+            max_long_edge,
             duration_ms,
             has_audio,
             downmix_audio,
@@ -11283,7 +11394,7 @@ fn prepare_recording_file(
     }
 
     if std::path::Path::new(AVCONVERT_PATH).exists() {
-        let presets = avconvert_presets(source_bytes, max_upload_bytes());
+        let presets = avconvert_presets(source_bytes, max_upload_bytes(), max_long_edge);
         for (index, preset) in presets.iter().enumerate() {
             emit_native_upload_progress(
                 app,
@@ -11602,6 +11713,7 @@ fn transcode_with_ffmpeg(
     source: &Path,
     output: &Path,
     dimensions: Option<(u32, u32)>,
+    max_long_edge: u32,
     duration_ms: Option<u128>,
     normalize_audio: bool,
     downmix_audio: bool,
@@ -11623,7 +11735,9 @@ fn transcode_with_ffmpeg(
 
     command.arg("-map").arg("0:a?");
 
-    command.arg("-vf").arg(transcode_scale_filter(dimensions));
+    command
+        .arg("-vf")
+        .arg(transcode_scale_filter(dimensions, max_long_edge));
 
     if normalize_audio {
         command.arg("-af").arg(audio_filter_chain(
@@ -11636,7 +11750,8 @@ fn transcode_with_ffmpeg(
     // Sized by the picture. Only a clip too long to fit under the upload limit
     // at that rate gets a lower bitrate, never a smaller picture (see
     // `upload_sizing`).
-    let video_rate_kbps = transcode_video_rate_kbps(dimensions, duration_ms, max_upload_bytes());
+    let video_rate_kbps =
+        transcode_video_rate_kbps(dimensions, duration_ms, max_upload_bytes(), max_long_edge);
     let maxrate = format!("{video_rate_kbps}k");
     let bufsize = format!("{}k", video_rate_kbps * 2);
     let audio_bitrate = format!("{TRANSCODE_AUDIO_BITRATE_KBPS}k");
@@ -11663,7 +11778,7 @@ fn transcode_with_ffmpeg(
         .arg("-profile:v")
         .arg("main")
         .arg("-level:v")
-        .arg("4.0")
+        .arg(transcode_h264_level(dimensions, max_long_edge))
         .arg("-pix_fmt")
         .arg("yuv420p")
         .arg("-maxrate")
@@ -13037,6 +13152,7 @@ mod segment_recovery_tests {
                 target_window_id: None,
                 target_window_dimensions: None,
                 capture_region: None,
+                max_long_edge: 1280,
                 frame_rate: 24,
             },
             pending_recording_output: false,

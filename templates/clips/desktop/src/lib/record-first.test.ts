@@ -19,6 +19,7 @@ import {
   RecordFirstHandoffResetError,
   recordFirstSourceHeadSha256,
   saveRecordFirstFiles,
+  ownStorageAfterIdentityChange,
   shouldPollVideoStorageStatus,
   stageRecordFirstFile,
   stagedIdAfterFailure,
@@ -63,6 +64,21 @@ describe("effectiveLocalRecordingMode", () => {
       expect(effectiveLocalRecordingMode(mode)).toBe(mode);
     },
   );
+});
+
+describe("ownStorageAfterIdentityChange", () => {
+  it("drops the larger size when an account is left for an unprobed server", () => {
+    expect(ownStorageAfterIdentityChange(true, false)).toBe(false);
+  });
+
+  it("leaves the recorder alone on a first load with nothing cached", () => {
+    expect(ownStorageAfterIdentityChange(false, false)).toBeNull();
+  });
+
+  it("uses the last probe's own storage for the new server", () => {
+    expect(ownStorageAfterIdentityChange(true, true)).toBe(true);
+    expect(ownStorageAfterIdentityChange(false, true)).toBe(true);
+  });
 });
 
 describe("shouldPollVideoStorageStatus", () => {
