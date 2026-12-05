@@ -125,8 +125,8 @@ test("puts the header and every section header on one shared grid box", async ({
       elements.map((element) => element.getBoundingClientRect().width),
     );
   expect(titleEdges.length).toBeGreaterThan(TEXT_LAYER_SECTIONS.length);
-  const [firstEdge] = titleEdges;
-  const [firstWidth] = sectionWidths;
+  const firstEdge = titleEdges.at(0);
+  const firstWidth = sectionWidths.at(0);
   if (firstEdge === undefined || firstWidth === undefined) {
     throw new Error("no inspector section headers were measured");
   }
