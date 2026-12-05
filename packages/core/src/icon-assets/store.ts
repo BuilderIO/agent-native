@@ -39,6 +39,17 @@ export interface IconAssetRead {
   mimeType: string;
 }
 
+export class IconAssetStorageUnavailableError extends Error {
+  readonly statusCode = 503;
+
+  constructor() {
+    super(
+      "Private icon storage is unavailable; configure a private blob provider",
+    );
+    this.name = "IconAssetStorageUnavailableError";
+  }
+}
+
 type IconAssetRow = typeof iconAssets.$inferSelect;
 
 function checkedScope(scope: IconAssetScope): IconAssetScope {
@@ -166,10 +177,7 @@ export async function putIconAsset(
     mimeType: input.mimeType,
     ownerEmail: scope.ownerEmail,
   });
-  if (!handle)
-    throw new Error(
-      "Private icon storage is unavailable; configure a private blob provider",
-    );
+  if (!handle) throw new IconAssetStorageUnavailableError();
 
   try {
     const read = await readPrivateBlob(handle);
