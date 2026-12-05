@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 import {
   previewPullRequestNumbers,
@@ -17,9 +17,36 @@ import { previewEligibleSiteNames } from "./netlify-pr-preview-targets.ts";
 const scriptPath = fileURLToPath(
   new URL("./cleanup-netlify-pr-previews.ts", import.meta.url),
 );
-const fetchFixturePath = fileURLToPath(
-  new URL("./cleanup-netlify-pr-previews.fetch-fixture.ts", import.meta.url),
-);
+const fetchFixture = `globalThis.fetch = async (input, options) => {
+  const url = new URL(
+    typeof input === "string" || input instanceof URL ? input : input.url,
+  );
+
+  if (url.hostname === "api.github.com") {
+    if (url.pathname.endsWith("/pulls/1")) {
+      return new Response(JSON.stringify({ state: "closed" }));
+    }
+    return new Response("[]");
+  }
+
+  if (url.hostname === "api.netlify.com") {
+    if (options?.method === "DELETE") {
+      return new Response(process.env.NETLIFY_DELETE_BODY, { status: 405 });
+    }
+    return new Response(
+      JSON.stringify([
+        {
+          id: "deploy-1",
+          branch: "pr-1",
+          title: "GitHub Actions PR preview #1 fixture",
+        },
+      ]),
+    );
+  }
+
+  throw new Error(\`Unexpected fixture request to \${url.hostname}\`);
+};`;
+const fetchFixtureUrl = `data:text/javascript;base64,${Buffer.from(fetchFixture).toString("base64")}`;
 
 function runClosedPrSweep(deleteBody: string) {
   return spawnSync(
@@ -27,7 +54,7 @@ function runClosedPrSweep(deleteBody: string) {
     [
       "--experimental-strip-types",
       "--import",
-      fetchFixturePath,
+      fetchFixtureUrl,
       scriptPath,
       "--sweep-closed",
       "--site",
