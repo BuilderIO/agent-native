@@ -21,7 +21,7 @@ import {
   QA_SIGN_IN_PATH,
   QA_SIGN_IN_SELECTORS,
   qaAuthMode,
-  qaUserProvisioning,
+  prepareQaUser,
 } from "./qa-sign-in-selectors.ts";
 
 type Step =
@@ -341,25 +341,42 @@ const DIAGNOSED_SIGN_IN_STAGES: SignInStage[] = [
 ];
 
 const MAGIC_LINK_PATH = "/_agent-native/auth/magic-link";
-let magicLinkAnswer: { status: number; error: string } | undefined;
 
-async function recordMagicLinkAnswer(response: {
-  status(): number;
-  text(): Promise<string>;
-}) {
-  const status = response.status();
-  const body = await response.text();
+function awaitMagicLinkResponse(page: Page) {
+  const answered = page.waitForResponse(
+    (response) =>
+      response.request().method() === "POST" &&
+      new URL(response.url()).pathname.endsWith(MAGIC_LINK_PATH),
+    { timeout: 30_000 },
+  );
+  // coercion-ok: the answer only explains a failure; waiting for it must never fail the run
+  return answered.then(
+    (response) => response,
+    () => null,
+  );
+}
+
+async function describeMagicLinkRefusal(
+  answered: ReturnType<typeof awaitMagicLinkResponse>,
+): Promise<string> {
+  const response = await answered;
+  if (!response) return " (no answer to the magic-link request)";
+  if (response.status() < 400) return "";
+  const body = await response.text().then(
+    (text) => text,
+    () => "body unreadable",
+  );
   const error = (() => {
     try {
       const parsed: unknown = JSON.parse(body);
       return typeof parsed === "object" && parsed && "error" in parsed
         ? String(parsed.error)
-        : "";
+        : "no error field";
     } catch {
       return body;
     }
   })();
-  if (status >= 400) magicLinkAnswer = { status, error: error.slice(0, 200) };
+  return ` (Labs answered ${response.status()} to the magic-link request: "${error.slice(0, 200)}")`;
 }
 
 class QaSignInError extends Error {
@@ -416,6 +433,7 @@ async function collectSignInDiagnostics(
 async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
   const email = qaSlotEmail(qaSlot);
   let stage: SignInStage = "open the sign-in form";
+  let refusal = "";
   try {
     await page.goto(`${appBase}${QA_SIGN_IN_PATH}`, {
       waitUntil: "domcontentloaded",
@@ -429,17 +447,15 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     stage = "request the QA email link";
     await page.locator(QA_SIGN_IN_SELECTORS.email).fill(email);
     const requestedAt = Date.now();
-    page.on("response", (response) => {
-      if (
-        response.request().method() === "POST" &&
-        new URL(response.url()).pathname.endsWith(MAGIC_LINK_PATH)
-      )
-        void recordMagicLinkAnswer(response);
-    });
+    const answered = awaitMagicLinkResponse(page);
     await page.locator(QA_SIGN_IN_SELECTORS.submit).click();
     await page
       .locator(QA_SIGN_IN_SELECTORS.success)
-      .waitFor({ state: "visible", timeout: 30_000 });
+      .waitFor({ state: "visible", timeout: 30_000 })
+      .catch(async (error: unknown) => {
+        refusal = await describeMagicLinkRefusal(answered);
+        throw error;
+      });
     stage = "receive the QA email";
     const message = await waitForVerificationEmail(
       email,
@@ -470,11 +486,7 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
       ? await collectSignInDiagnostics(page, stage, error)
       : undefined;
     throw new QaSignInError(
-      "QA email-link verification could not " +
-        stage +
-        (magicLinkAnswer
-          ? ` (Labs answered ${magicLinkAnswer.status} to the magic-link request: "${magicLinkAnswer.error}")`
-          : ""),
+      "QA email-link verification could not " + stage + refusal,
       diagnostics,
     );
   }
@@ -485,8 +497,10 @@ let repeatSignIn: ((page: Page) => Promise<void>) | undefined;
 async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
   const { ensureUser, requireUser, qaIdentity } =
     await import("./labs-qa-users.ts");
-  if (qaUserProvisioning(readOnlyMode) === "ensure") await ensureUser(slot);
-  else await requireUser(slot);
+  await prepareQaUser(readOnlyMode, {
+    ensure: () => ensureUser(slot),
+    requireExisting: () => requireUser(slot),
+  });
   const { email, password } = qaIdentity(slot);
   return (page) => signInThroughUi(page, email, password);
 }

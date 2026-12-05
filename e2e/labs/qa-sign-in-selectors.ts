@@ -30,8 +30,9 @@ export function qaAuthMode(raw: string | undefined) {
   };
 }
 
-export function qaUserProvisioning(
+export async function prepareQaUser<T>(
   readOnly: boolean,
-): "ensure" | "existing-only" {
-  return readOnly ? "existing-only" : "ensure";
+  users: { ensure: () => Promise<T>; requireExisting: () => Promise<T> },
+): Promise<T> {
+  return readOnly ? users.requireExisting() : users.ensure();
 }
