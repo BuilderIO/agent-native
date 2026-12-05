@@ -622,6 +622,7 @@ const ptBR = {
     eyebrow: "Comece com uma app funcional e deixe o agente evoluí-la.",
     body: "Você pode personalizar tudo.",
     firstPartyTitle: "Criados pelo Agent-Native",
+    viewLegacyApps: "Ver apps antigas",
     community:
       "Quer uma app em branco? Comece do zero com o guia do framework.",
     createYourOwn: "Começar do zero",
