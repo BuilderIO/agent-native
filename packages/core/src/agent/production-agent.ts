@@ -4830,7 +4830,14 @@ export type AgentLoopFinalResponseGuardResult =
       clearAllText?: boolean;
       maxRetries?: number;
       expandToolSurface?: boolean;
+      /**
+       * Shown to the user while the retry runs: one plain sentence on why the
+       * draft was withdrawn. Never name actions, prompts or data details.
+       */
+      retryNotice?: string;
     };
+
+const DEFAULT_GUARD_RETRY_NOTICE = "Rechecking this answer before finishing.";
 
 export interface FinalGuardKeptDraft {
   current?:
@@ -9870,6 +9877,12 @@ async function runAgentLoopInternal(opts: {
               ? { type: "clear", allText: true }
               : { type: "clear" },
           );
+          await send({
+            type: "activity",
+            label:
+              (typeof guard !== "string" && guard.retryNotice) ||
+              DEFAULT_GUARD_RETRY_NOTICE,
+          });
           messages.push({
             role: "user",
             content: [
