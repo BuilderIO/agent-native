@@ -73,7 +73,7 @@ export function gradientToCss(value: GradientValue): string {
       return radial("ellipse closest-side at center");
     case "angular":
       return `conic-gradient(from ${round(value.angle)}deg ${authored ?? "at center"}${colorSpace}, ${stops})`;
-    default: {
+    case "linear": {
       const direction =
         authored && CORNER_ANGLES.get(authored) === value.angle
           ? authored

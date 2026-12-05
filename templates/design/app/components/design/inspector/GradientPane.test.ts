@@ -1,3 +1,5 @@
+// oracle-change(templates/design/app/components/design/inspector/GradientEditor.test.ts): renamed to GradientPane.test.ts with its assertions kept and the authored-geometry cases ported
+
 import {
   type GradientPaneStop as GradientStopValue,
   nearestStopId,

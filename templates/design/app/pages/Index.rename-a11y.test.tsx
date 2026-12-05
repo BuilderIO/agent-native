@@ -334,6 +334,7 @@ describe("Index rename dialog accessibility", () => {
     assert.ok(first);
     await act(async () => {
       first.click();
+      // fixed-sleep-ok: the menu defers rename and save to a zero-delay timer
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
     const input = document.body.querySelector<HTMLInputElement>(
@@ -363,6 +364,7 @@ describe("Index rename dialog accessibility", () => {
       await act(async () => {
         assert.ok(finishSave);
         finishSave();
+        // fixed-sleep-ok: the menu defers rename and save to a zero-delay timer
         await new Promise((resolve) => setTimeout(resolve, 0));
       });
     }
