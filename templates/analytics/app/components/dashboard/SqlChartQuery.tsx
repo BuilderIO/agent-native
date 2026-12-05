@@ -312,6 +312,17 @@ function SqlChartContent({
   );
 
   const result = resultOverride ?? queryResult;
+  const queryErrorMessage = (error: unknown) => {
+    if (
+      error &&
+      typeof error === "object" &&
+      "errorCode" in error &&
+      error.errorCode === "invalid_panel_sql"
+    ) {
+      return t("common.invalidPanelSql");
+    }
+    return formatSqlChartError(error);
+  };
   const isLoading = resultOverride ? false : queryIsLoading;
   const rawRows = result?.rows ?? [];
   // The last completed result, including a result with no rows, stays on
@@ -339,10 +350,10 @@ function SqlChartContent({
       ? queryError
       : undefined;
   const error = failedOnNewFilters
-    ? formatSqlChartError(failedOnNewFilters)
+    ? queryErrorMessage(failedOnNewFilters)
     : rawRows.length === 0
       ? (result?.error ??
-        (queryError ? formatSqlChartError(queryError) : undefined))
+        (queryError ? queryErrorMessage(queryError) : undefined))
       : undefined;
   const refreshError =
     shouldQuery &&
@@ -350,7 +361,7 @@ function SqlChartContent({
     queryError &&
     !isUpdating &&
     !isShowingPreviousFilters
-      ? formatSqlChartError(queryError)
+      ? queryErrorMessage(queryError)
       : undefined;
   const requestRefresh = () => {
     if (onRefreshRequested) onRefreshRequested();

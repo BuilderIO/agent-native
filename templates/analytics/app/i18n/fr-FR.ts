@@ -468,6 +468,8 @@ export default {
       "Ce tableau de bord est vide. Indiquez à l’assistant IA les graphiques et données que vous souhaitez voir ici, par exemple « montre-moi les inscriptions par source d’attribution sur les 90 derniers jours », et il remplira ce tableau de bord pour vous.",
     editSqlQuery: "Modifier la requête SQL",
     chartUnavailable: "Graphique indisponible",
+    invalidPanelSql:
+      "Le SQL de ce panneau est invalide pour la source de données sélectionnée. Vérifiez les types de colonnes et les fonctions prises en charge.",
     failedToDecodePanel: "Impossible de décoder le panneau",
     untitledAnalysis: "Analyse sans titre",
     untitledDashboard: "Tableau de bord sans titre",

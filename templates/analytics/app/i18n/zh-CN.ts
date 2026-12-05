@@ -428,6 +428,8 @@ export default {
       "此仪表板为空。告诉 AI 助手你想在这里看到哪些图表和数据，例如“显示过去 90 天按归因来源划分的注册数”，它会为你填充此仪表板。",
     editSqlQuery: "编辑 SQL 查询",
     chartUnavailable: "图表不可用",
+    invalidPanelSql:
+      "此面板的 SQL 与所选数据源不兼容。请检查列类型和支持的函数。",
     failedToDecodePanel: "无法解码面板",
     untitledAnalysis: "未命名分析",
     untitledDashboard: "未命名仪表板",
