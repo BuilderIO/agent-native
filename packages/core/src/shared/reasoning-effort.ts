@@ -269,11 +269,22 @@ function claudeAcceptsSamplingParams(model: string) {
   return !claudeOpusAtLeast(id, 4, 7);
 }
 
+// OpenAI's reasoning models reject temperature and top_p ("Unsupported parameter"); the sol and astra variants keep them.
+function gptAcceptsSamplingParams(model: string) {
+  const id = model.toLowerCase().replace(/^openai\//, "");
+  return (
+    !isGPTReasoningModel(id) || /^gpt-[56][\w.-]*-(?:sol|astra)\b/.test(id)
+  );
+}
+
 export function allowsSamplingParams(args: {
   model: string | undefined;
   thinkingEnabled: boolean;
 }): boolean {
   if (!args.model) return true;
   if (args.thinkingEnabled) return false;
-  return claudeAcceptsSamplingParams(args.model);
+  return (
+    claudeAcceptsSamplingParams(args.model) &&
+    gptAcceptsSamplingParams(args.model)
+  );
 }

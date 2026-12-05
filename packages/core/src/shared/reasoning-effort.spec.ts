@@ -223,6 +223,21 @@ describe("allowsSamplingParams", () => {
     }
   });
 
+  it("blocks sampling on the OpenAI reasoning models that reject temperature", () => {
+    for (const model of [
+      "gpt-6-luna",
+      "openai/gpt-6-luna",
+      "gpt-5",
+      "gpt-5-mini",
+      "o3",
+      "o4-mini",
+    ]) {
+      expect(allowsSamplingParams({ model, thinkingEnabled: false })).toBe(
+        false,
+      );
+    }
+  });
+
   it("keeps sampling on thinking-off models that still accept it", () => {
     for (const model of [
       "claude-haiku-4-5-20251001",
@@ -230,6 +245,8 @@ describe("allowsSamplingParams", () => {
       "claude-sonnet-4-6",
       "gpt-5.6-sol",
       "gpt-6-sol",
+      "gpt-6-astra",
+      "gpt-4.1",
       "gemini-3-1-pro",
     ]) {
       expect(allowsSamplingParams({ model, thinkingEnabled: false })).toBe(
