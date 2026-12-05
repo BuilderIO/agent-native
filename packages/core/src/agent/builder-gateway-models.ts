@@ -1,4 +1,4 @@
-import { getBuilderGatewayBaseUrl } from "../server/credential-provider.js";
+import { getAppConfig } from "../app-config/index.js";
 import { BUILDER_MODEL_CONFIG } from "./model-config.js";
 
 const DEFAULT_BUILDER_GATEWAY_BASE_URL =
@@ -61,11 +61,15 @@ function normalizeBaseUrl(raw: string): string {
   return raw.trim().replace(/\/+$/, "");
 }
 
-function resolveGatewayBaseUrl(explicit?: string): string {
-  if (explicit?.trim()) return normalizeBaseUrl(explicit);
-  return normalizeBaseUrl(
-    getBuilderGatewayBaseUrl() || DEFAULT_BUILDER_GATEWAY_BASE_URL,
+export function getBuilderGatewayBaseUrl(): string {
+  return (
+    getAppConfig().agent.builderGatewayBaseUrl ||
+    DEFAULT_BUILDER_GATEWAY_BASE_URL
   );
+}
+
+function resolveGatewayBaseUrl(explicit?: string): string {
+  return normalizeBaseUrl(explicit?.trim() || getBuilderGatewayBaseUrl());
 }
 
 function isTestRuntime(): boolean {

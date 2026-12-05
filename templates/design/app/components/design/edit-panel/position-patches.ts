@@ -112,12 +112,15 @@ export function authoredPositionPatch(
     axis === "x" || Math.abs(leftDelta) > 1e-8 || Math.abs(matrix.c) > 1e-8;
   const writeTop =
     axis === "y" || Math.abs(topDelta) > 1e-8 || Math.abs(matrix.b) > 1e-8;
+  const unauthored = (coordinate: "x" | "y") =>
+    authoredOffset(coordinate) === undefined &&
+    !isMixedValue(element.computedStyles[coordinate === "x" ? "left" : "top"]);
   const offset = (value: number) =>
     `${(keepsPixelGrid(matrix) ? Math.round(value) : Number(value.toFixed(4))) || 0}px`;
-  if (writeLeft || authoredOffset("x") === undefined) {
+  if (writeLeft || unauthored("x")) {
     patch.left = offset(currentOffset("x") + leftDelta);
   }
-  if (writeTop || authoredOffset("y") === undefined) {
+  if (writeTop || unauthored("y")) {
     patch.top = offset(currentOffset("y") + topDelta);
   }
   return patch;

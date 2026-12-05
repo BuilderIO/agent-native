@@ -3006,6 +3006,9 @@ export const EditPanel = memo(function EditPanel({
                           element={
                             stateResolvedInspectorElement ?? inspectorElement
                           }
+                          isMultiSelection={
+                            effectiveSelectedElements.length > 1
+                          }
                           onStyleChange={onStyleChange}
                           {...(onStylesChangeProp !== undefined
                             ? { onStylesChange }

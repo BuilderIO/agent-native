@@ -73,7 +73,11 @@ import { FileReference } from "./extensions/FileReference.js";
 import { MentionReference } from "./extensions/MentionReference.js";
 import { SkillReference } from "./extensions/SkillReference.js";
 import { MentionItemMedia } from "./MentionItemMedia.js";
-import { MentionPopover, type MentionPopoverRef } from "./MentionPopover.js";
+import {
+  MentionPopover,
+  type ComposerPopoverPosition,
+  type MentionPopoverRef,
+} from "./MentionPopover.js";
 import { modelMenuRoom } from "./model-menu-room.js";
 import {
   curateModelPickerRows,
@@ -107,6 +111,7 @@ import {
 } from "./runtime-adapters.js";
 import type {
   MentionItem,
+  MentionPopoverOptions,
   SkillResult,
   Reference,
   SlashCommand,
@@ -757,15 +762,22 @@ export function isComposerDocEmpty(doc: {
 export function getComposerPopoverAnchorPosition(
   view: Pick<EditorView, "coordsAtPos" | "dom">,
   pos: number,
-): { top: number; left: number; width?: number } | null {
+): ComposerPopoverPosition | null {
   const position = getComposerPopoverPosition(view, pos);
   if (!position) return null;
   const root = view.dom.closest<HTMLElement>(
     '[data-agent-composer-slot="root"]',
   );
   const rect = root?.getBoundingClientRect();
-  if (!rect || rect.width <= 0) return position;
-  return { top: rect.top, left: rect.left, width: rect.width };
+  if (!rect || rect.width <= 0)
+    return { ...position, caretLeft: position.left };
+  return {
+    top: rect.top,
+    bottom: rect.bottom,
+    left: rect.left,
+    width: rect.width,
+    caretLeft: position.left,
+  };
 }
 
 export function displayableComposerModeMessage(options: {
@@ -1352,6 +1364,8 @@ export interface TiptapComposerProps {
   onRetryMentionItems?: () => void;
   mentionPopoverDensity?: "default" | "stacked";
   includeDefaultMentionSearch?: boolean;
+  /** Opt-in popover tweaks; leaving it out keeps the default popover. */
+  mentionPopoverOptions?: MentionPopoverOptions;
   onReferencesChange?: (references: Reference[]) => void;
   onEscape?: () => void;
   /**
@@ -3108,7 +3122,7 @@ function ModelSelector({
 
 type PopoverState = {
   type: "@" | "/";
-  position: { top: number; left: number; width?: number };
+  position: ComposerPopoverPosition;
   startPos: number;
   query: string;
 } | null;
@@ -3275,6 +3289,7 @@ function TiptapComposerSurface({
   onRetryMentionItems,
   mentionPopoverDensity = "default",
   includeDefaultMentionSearch = true,
+  mentionPopoverOptions,
   onReferencesChange,
   onEscape,
   onRecallLastMessage,
@@ -3479,20 +3494,40 @@ function TiptapComposerSurface({
     includeDefaultMentionSearch && popover?.type === "@",
   );
   const mentionQuery = popover?.type === "@" ? popover.query : "";
+  const matchHostMentionItems =
+    mentionPopoverOptions?.matchItems ?? mentionItemsForQuery;
+  const hideDefaultMentionItem = mentionPopoverOptions?.hideDefaultItem;
+  const defaultMentionItems = useMemo(
+    () =>
+      hideDefaultMentionItem
+        ? mentionItems.filter((item) => !hideDefaultMentionItem(item))
+        : mentionItems,
+    [hideDefaultMentionItem, mentionItems],
+  );
+  const hostMentionSections = useMemo(
+    () => [...new Set(hostMentionItems.map((item) => item.section || "Other"))],
+    [hostMentionItems],
+  );
   const filteredMentionItems = useMemo(
     () =>
       filterMentionItemsForSlots(
         [
           // Host items arrive unfiltered; the default search filters itself.
-          ...mentionItemsForQuery(hostMentionItems, mentionQuery),
-          ...mentionItems,
+          ...matchHostMentionItems(hostMentionItems, mentionQuery),
+          ...defaultMentionItems,
         ].filter(
           (item, index, items) =>
             items.findIndex((candidate) => candidate.id === item.id) === index,
         ),
         slotReferences,
       ),
-    [hostMentionItems, mentionItems, mentionQuery, slotReferences],
+    [
+      hostMentionItems,
+      matchHostMentionItems,
+      defaultMentionItems,
+      mentionQuery,
+      slotReferences,
+    ],
   );
   const inlineMentionItems = useMemo(() => {
     if (
@@ -6625,7 +6660,7 @@ function TiptapComposerSurface({
       if (!current || !isComposerEditorUsable(editor)) return;
       const position = getComposerPopoverAnchorPosition(
         editor.view,
-        editor.state.selection.from,
+        current.startPos - 1,
       );
       if (!position) return;
       const updated = { ...current, position };
@@ -6952,7 +6987,7 @@ function TiptapComposerSurface({
                 })
               : [];
           const entries = [
-            ...mentionItemsForQuery(hostMentionItems, search),
+            ...matchHostMentionItems(hostMentionItems, search),
             ...remote,
           ].filter((item) =>
             filter
@@ -7040,6 +7075,7 @@ function TiptapComposerSurface({
   }, [
     contextMenuItems,
     hostMentionItems,
+    matchHostMentionItems,
     includeDefaultMentionSearch,
     adapters.resolvePath,
     insertReference,
@@ -7449,8 +7485,20 @@ function TiptapComposerSurface({
         ref={popoverRef}
         density={mentionPopoverDensity}
         keepSectionOrder={!includeDefaultMentionSearch}
+        leadingSections={
+          mentionPopoverOptions?.hostSectionsFirst
+            ? hostMentionSections
+            : undefined
+        }
+        maxRowsPerSection={mentionPopoverOptions?.maxRowsPerSection}
+        showKeyHints={mentionPopoverOptions?.showKeyHints}
         type={popover?.type ?? "@"}
-        position={popover?.position ?? null}
+        position={
+          popover?.position && mentionPopoverOptions?.width !== undefined
+            ? { ...popover.position, width: mentionPopoverOptions.width }
+            : (popover?.position ?? null)
+        }
+        alignToCaret={mentionPopoverOptions?.width !== undefined}
         mentionItems={inlineMentionItems}
         skills={filteredSkills}
         commands={filteredCommands}

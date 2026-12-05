@@ -323,9 +323,17 @@ export function shouldSkipVisualStyleCommitForPreview(args: {
   return args.phase === "preview" && args.selectedLayerCount <= 1;
 }
 
+const NON_NEGATIVE_SPACING =
+  /^(padding(Top|Right|Bottom|Left)?|gap|rowGap|columnGap)$/;
+
+export function relativeDeltaFloor(property: string): number {
+  return NON_NEGATIVE_SPACING.test(property) ? 0 : -Infinity;
+}
+
 export function applyRelativeDeltaToStyleValue(
   currentValue: string | undefined,
   delta: number,
+  min = -Infinity,
 ): string | null {
   if (typeof currentValue !== "string") return null;
   const match = currentValue.trim().match(/^(-?(?:\d+\.?\d*|\.\d+))(.*)$/);
@@ -333,7 +341,7 @@ export function applyRelativeDeltaToStyleValue(
   const [, numeric, unit] = match;
   const base = Number(numeric);
   if (!Number.isFinite(base)) return null;
-  const next = base + delta;
+  const next = Math.max(min, base + delta);
   const rounded = Math.round(next * 1e6) / 1e6;
   return `${Object.is(rounded, -0) ? 0 : rounded}${unit ?? ""}`;
 }

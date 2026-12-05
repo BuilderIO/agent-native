@@ -2038,7 +2038,13 @@ export default {
       pngSaveError: "無法儲存 PNG",
       pngExportError: "無法匯出 PNG",
       exportTooLarge:
-        "匯出內容過大。請求上限為 5 MB；請減少內嵌資源或點陣尺寸後再試一次。",
+        "匯出內容過大。內嵌的圖片和字型總計請保持在 100 MB 以內，或縮小匯出尺寸後再試一次。",
+      exportFileTooLarge:
+        "此匯出中有一個圖片或字型超過每個檔案 {{limit}} MB 的上限。請使用較小的檔案後再試一次。",
+      exportStorageUnavailable:
+        "此匯出內容過大，無法在沒有檔案儲存空間的情況下傳送。請連接檔案儲存空間，或減少內嵌的圖片和字型後再試一次。",
+      exportDownloadBlocked:
+        "無法從檔案儲存空間下載匯出的 PNG。請在儲存桶上允許來自此應用程式的跨來源 GET 請求 (CORS)，然後再試一次。",
       exportResourcesUnavailable:
         "由於一個或多個圖片、字型或樣式表無法使用，因此無法準確轉譯匯出內容。請檢查這些資源後再試一次。",
       exportTimedOut: "匯出逾時。請重試，或縮小設計尺寸。",

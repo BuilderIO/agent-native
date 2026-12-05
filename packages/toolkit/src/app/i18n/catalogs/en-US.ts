@@ -1,6 +1,9 @@
 const messages = {
   "settingsOrg.inviteAdminExplanation":
     "Only admins can invite others. Ask your admin for help inviting others, or have them make you an admin too.",
+  "settingsOrg.onlyAdminsCanInvite": "Only admins can invite members",
+  "settingsOrg.invitationPolicyInvalid":
+    "The saved invitation setting is invalid, so only admins can invite. Choose a setting to repair it.",
   "settingsApiKeys.approvedOrigins": "Approved origins",
   "settingsApiKeys.originsHint":
     "One exact HTTPS origin per line. Empty blocks forwarding. Local loopback HTTP is allowed.",
@@ -64,6 +67,24 @@ const messages = {
   "agent.failureReason.budget": "Ran out of time",
   "agent.failureReason.response": "No usable result",
   "agent.closed": "closed",
+  "approvals.noApprovals": "No approvals",
+  "approvals.noApprovalsDescription":
+    "Run actions without asking, in this app's chat and for agents you connect from outside. Locked actions still ask, and outside agents still go through the review page where an action requires it.",
+  "approvals.actionsTitle": "Actions that can ask",
+  "approvals.actionsDescription":
+    "Choose which actions ask before they run in this app's chat. Agents you connect from outside, like Claude Code, still ask unless No approvals is on.",
+  "approvals.ask": "Ask",
+  "approvals.dontAsk": "Don't ask",
+  "approvals.someCalls": "Asks for some calls",
+  "approvals.locked": "Locked",
+  "approvals.lockedReason":
+    "The app doesn't let you turn this off. It asks whenever this action needs approval.",
+  "approvals.coveredByNoApprovals": "Not asking while No approvals is on.",
+  "approvals.saveError": "Couldn't save this choice. Try again.",
+  "approvals.loadError": "Couldn't load the actions.",
+  "approvals.retry": "Retry",
+  "approvals.empty": "No action in this app asks for approval.",
+  "approvals.askLabel": "Ask before {{action}} runs",
   "approval.alwaysAllow": "Always allow",
   "approval.alwaysAllowHint": "Approve and always allow this exact command",
   "approval.alwaysAllowAction": "Always allow this action",
@@ -291,6 +312,13 @@ const messages = {
   "common.agent": "Agent",
   "common.you": "You",
   "agentPanel.mode": "Mode",
+  "agentPanel.hostChatFailed": "Couldn't send this to the chat. Try again.",
+  "agentPanel.hostChatDraft":
+    "This chat can't hold a draft. Type your request in the chat.",
+  "agentPanel.hostChatAttachments":
+    "This chat can't receive these attachments.",
+  "agentPanel.hostChatTextOnly":
+    "Sent the text only. This chat can't receive attachments.",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "Key scope",
   "agentPanel.personalKeyScope": "Personal",
@@ -612,6 +640,9 @@ const messages = {
   "mentions.sections.connectedAgents": "Connected Agents",
   "mentions.sections.files": "Files",
   "mentions.sections.other": "Other",
+  "mentions.keyHintClose": "esc close",
+  "mentions.keyHintMove": "↑↓ move",
+  "mentions.keyHintPick": "↵ tag",
   "mentions.skills": "Skills",
   "mentions.typeToSearch": "Type to search...",
   "pastedText.characters": "{{formattedCount}} chars",
@@ -2866,6 +2897,7 @@ const messages = {
   "settingsShell.openNav": "Open settings menu",
   "settingsShell.page.apiKeys": "API keys",
   "settingsShell.page.appGeneral": "General",
+  "settingsShell.page.approvals": "Approvals",
   "settingsShell.page.apps": "Apps",
   "settingsShell.page.audit": "Audit log",
   "settingsShell.page.auth": "Authentication",
@@ -4134,7 +4166,6 @@ const messages = {
   "connectAgent.copiedToast":
     "Prompt copied — paste into Claude, ChatGPT, Codex, or your agent",
   "connectAgent.pillAriaLabel": "Copy prompt to connect this app to your agent",
-  "approvalsTab.noApprovals": "No approvals",
   "approvalsTab.askBeforeRowChanges": "Ask before agents change rows",
   "approvalsTab.askBeforeRowChangesDescription":
     "Agents ask you before they change rows in a collection.",

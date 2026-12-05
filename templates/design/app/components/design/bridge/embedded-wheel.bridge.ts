@@ -100,6 +100,7 @@ declare var __INTERACTION_MODE__: boolean;
   var hostAnswersWheels = false;
 
   var pendingAnimationCheck: ResizeObserver | null = null;
+  var awaitingParsedDocument = false;
   var refreshFrozenAnimations = false;
   var frozenAnimationTargets = new Set<Element>();
   // Keyed by selector plus pseudo-element: a host's frozen loop says nothing about its ::after.
@@ -258,7 +259,17 @@ declare var __INTERACTION_MODE__: boolean;
   function checkAnimationsAfterLayout(refreshFrozen: boolean): void {
     if (!editingSafetyEnabled) return;
     refreshFrozenAnimations ||= refreshFrozen;
-    if (pendingAnimationCheck) return;
+    if (pendingAnimationCheck || awaitingParsedDocument) return;
+    if (document.readyState === "loading") {
+      awaitingParsedDocument = true;
+      document.addEventListener("readystatechange", function parsed() {
+        if (document.readyState === "loading") return;
+        document.removeEventListener("readystatechange", parsed);
+        awaitingParsedDocument = false;
+        checkAnimationsAfterLayout(false);
+      });
+      return;
+    }
     if (typeof ResizeObserver === "undefined") {
       refreshFrozenAnimations = false;
       syncEditingSafetyStyle();
@@ -280,12 +291,15 @@ declare var __INTERACTION_MODE__: boolean;
     });
     pendingAnimationCheck.observe(document.documentElement);
   }
-  if (document.readyState === "loading") {
-    syncEditingSafetyStyle(false);
-    checkAnimationsAfterLayout(true);
-  } else {
-    syncEditingSafetyStyle();
+  function refreshEditingSafety(): void {
+    if (document.readyState === "loading") {
+      syncEditingSafetyStyle(false);
+      checkAnimationsAfterLayout(true);
+    } else {
+      syncEditingSafetyStyle();
+    }
   }
+  refreshEditingSafety();
   function inlineAnimationDeclarations(value: string | null): string {
     return (value || "")
       .split(";")
@@ -827,7 +841,7 @@ declare var __INTERACTION_MODE__: boolean;
         }
         if (nextEditingSafetyEnabled !== editingSafetyEnabled) {
           editingSafetyEnabled = nextEditingSafetyEnabled;
-          syncEditingSafetyStyle();
+          refreshEditingSafety();
         }
       }
     }

@@ -757,6 +757,27 @@ describe("commitElementSizing — hug must undo a previous fill", () => {
     ).toBe("auto");
   });
 
+  it("marks only the resized axis as relative when a size is nudged", () => {
+    const onStylesChange = vi.fn();
+    commitFixedElementSizes(
+      makeElement({
+        isFlexChild: true,
+        parentDisplay: "flex",
+        parentLayout: { display: "flex", flexDirection: "row" },
+        computedStyles: { width: "Mixed", height: "80px" },
+      }),
+      { horizontal: 1 },
+      vi.fn(),
+      onStylesChange,
+      { phase: "commit", relativeDelta: 1 },
+    );
+
+    expect(onStylesChange.mock.calls[0]?.[1]).toMatchObject({
+      relativeDelta: 1,
+      relativeDeltaProperties: ["width"],
+    });
+  });
+
   it("commits numeric main-axis dimensions as fixed and preserves cross-axis Fill", () => {
     const onStylesChange = vi.fn();
     const element = makeElement({

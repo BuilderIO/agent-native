@@ -1,6 +1,10 @@
 import { ActionContractError, embedApp } from "@agent-native/core";
 import type { ActionRunContext } from "@agent-native/core/action";
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isActionContractError,
+} from "@agent-native/core/action";
 import { getDbExec } from "@agent-native/core/db";
 import {
   ensureSuggestionTables,
@@ -36,6 +40,7 @@ import {
   markdownSuggestionOperation,
   markdownSuggestionOperationsForFindReplace,
   markdownSuggestionOperationSummary,
+  wellFormedText,
 } from "../shared/suggestion-diff.js";
 import {
   contentSuggestionPath,
@@ -101,6 +106,34 @@ async function answeredComment(
   };
 }
 
+function explainedAppendRefusal(
+  error: unknown,
+  proposalId: string | undefined,
+): unknown {
+  if (
+    !proposalId ||
+    !isActionContractError(error) ||
+    error.errorCode !== "suggestion_conflict" ||
+    error.message !== "Proposal does not match this request"
+  )
+    return error;
+  return new ActionContractError(
+    `This edit can't join review ${proposalId}. A review keeps the summary it started with: pass the summary the call that started it returned, unchanged. Only whoever started the review can add to it, from the same account and as the same kind of caller (agent or person), and only on the same page's body. To start a new review instead, leave proposalId out.`,
+    {
+      errorCode: "SUGGESTION_PROPOSAL_MISMATCH",
+      statusCode: 409,
+      details: { proposalId },
+    },
+  );
+}
+
+function reviewReceiptMessage(proposalId: string, summary: string): string {
+  return `Suggested edit saved in review ${proposalId}. To add another edit to this review, call again with proposalId "${proposalId}" and summary ${JSON.stringify(summary)}, unchanged.`;
+}
+
+const SUMMARY_DESCRIPTION =
+  "One-line title for the review, shown above its edits; each edit's card names its own change. Left out, Content writes one, and the result returns it as summary. To add an edit to a review with proposalId, pass that review's summary unchanged.";
+
 const suggestDocumentEditSchema = z.object({
   id: z
     .string()
@@ -123,7 +156,7 @@ const suggestDocumentEditSchema = z.object({
     .min(1)
     .optional()
     .describe(
-      "Adds this edit to an earlier edit's review: the proposalId (not the suggestionId) an earlier suggest-document-edit call on this page returned. Pass that call's summary too.",
+      "Adds this edit to an earlier edit's review: the proposalId (not the suggestionId) an earlier suggest-document-edit call on this page returned. Pass the summary that call returned too, unchanged.",
     ),
   find: z
     .string()
@@ -137,13 +170,7 @@ const suggestDocumentEditSchema = z.object({
     .describe(
       'Replacement Markdown text; omit or pass "" to suggest deleting the matched text.',
     ),
-  summary: z
-    .string()
-    .max(500)
-    .optional()
-    .describe(
-      "One-line description of the proposed change shown to the reviewer.",
-    ),
+  summary: z.string().max(500).optional().describe(SUMMARY_DESCRIPTION),
   commentId: z
     .string()
     .min(1)
@@ -177,7 +204,7 @@ const externalSuggestDocumentEditSchema = suggestDocumentEditSchema.extend({
     .describe(
       "Exact current text to replace. Must appear exactly once in the page; expand the surrounding text when it is ambiguous.",
     ),
-  summary: z.string().max(500).optional(),
+  summary: z.string().max(500).optional().describe(SUMMARY_DESCRIPTION),
 });
 
 export function buildMarkdownSuggestionOperation(args: {
@@ -490,7 +517,7 @@ export default defineAction({
       fail("--find is required", { errorCode: "action_invalid_parameters" });
     if (args.proposalId && !args.summary?.trim()) {
       throw new ActionContractError(
-        "Appending to a proposal requires the same summary returned by its first suggested edit.",
+        "Adding an edit to a review needs that review's summary, which the call that started it returned as summary. Pass it unchanged.",
         { errorCode: "SUGGESTION_PROPOSAL_SUMMARY_REQUIRED", statusCode: 400 },
       );
     }
@@ -541,9 +568,10 @@ export default defineAction({
         access.authority?.orgId ?? existing.orgId ?? ctx?.orgId ?? undefined,
     };
 
-    const effectiveSummary =
+    const effectiveSummary = wellFormedText(
       args.summary?.trim() ||
-      findReplaceSuggestionSummary(args.find, args.replace ?? "");
+        findReplaceSuggestionSummary(args.find, args.replace ?? ""),
+    );
     if (args.idempotencyKey) {
       await ensureSuggestionTables();
       const receipt = await getSuggestionByCreationKey(
@@ -598,6 +626,7 @@ export default defineAction({
         }
         return {
           suggestionId: receipt.suggestion.id,
+          summary: receipt.suggestion.summary,
           status: receipt.suggestion.status,
           revision: receipt.suggestion.revision,
           threadId: receipt.suggestion.threadId,
@@ -639,6 +668,11 @@ export default defineAction({
           suggestionId: first.id,
           suggestionIds: groupedReceipt.suggestions.map((item) => item.id),
           proposalId: groupedReceipt.proposal.id,
+          summary: groupedReceipt.proposal.summary,
+          message: reviewReceiptMessage(
+            groupedReceipt.proposal.id,
+            groupedReceipt.proposal.summary,
+          ),
           status: first.status,
           revision: first.revision,
           threadId: first.threadId,
@@ -734,6 +768,8 @@ export default defineAction({
             suggestionContext,
           ),
         ),
+    }).catch((error: unknown) => {
+      throw explainedAppendRefusal(error, args.proposalId);
     });
     const first = grouped.suggestions[0]!;
 
@@ -756,6 +792,11 @@ export default defineAction({
       suggestionId: first.id,
       suggestionIds: grouped.suggestions.map((item) => item.id),
       proposalId: grouped.proposal.id,
+      summary: grouped.proposal.summary,
+      message: reviewReceiptMessage(
+        grouped.proposal.id,
+        grouped.proposal.summary,
+      ),
       status: first.status,
       revision: first.revision,
       threadId: first.threadId,

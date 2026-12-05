@@ -14,6 +14,7 @@ import {
   opacityChangeMeta,
   resolveBlendMenuSelection,
 } from "./appearance-properties";
+import type { StylesChangeHandler } from "./style-change-types";
 
 (
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
@@ -239,6 +240,7 @@ describe("Appearance corner radius on boxless text", () => {
     cornerRadiusHidden: boolean,
     styles: Record<string, string> = { borderRadius: "500px" },
     onStyleChange = vi.fn(),
+    onStylesChange?: StylesChangeHandler,
   ) {
     await act(async () => {
       root.render(
@@ -246,6 +248,7 @@ describe("Appearance corner radius on boxless text", () => {
           <AppearanceProperties
             element={element(styles)}
             onStyleChange={onStyleChange}
+            onStylesChange={onStylesChange}
             hidden={false}
             showCornerRadius={!cornerRadiusHidden}
           />
@@ -305,6 +308,50 @@ describe("Appearance corner radius on boxless text", () => {
       "borderRadius",
       "25%",
       expect.objectContaining({ phase: "commit" }),
+    );
+  });
+
+  it("keeps differing corners through the toggle and nudges each one", async () => {
+    const onStylesChange = vi.fn();
+    const onStyleChange = await render(
+      false,
+      {
+        borderRadius: "4px 12px 20px 28px",
+        borderTopLeftRadius: "4px",
+        borderTopRightRadius: "12px",
+        borderBottomRightRadius: "20px",
+        borderBottomLeftRadius: "28px",
+      },
+      vi.fn(),
+      onStylesChange,
+    );
+    const input = radiusInput();
+    const toggle = cornersToggle();
+    if (!input || !toggle) throw new Error("missing corner radius controls");
+    expect(input.value).toBe("");
+    expect(input.placeholder).toBe("Mixed");
+    await act(async () => toggle.click());
+    expect(onStyleChange).not.toHaveBeenCalled();
+    expect(onStylesChange).not.toHaveBeenCalled();
+
+    await act(async () => {
+      input.focus();
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "ArrowUp",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    });
+    expect(onStylesChange).toHaveBeenCalledWith(
+      {
+        borderTopLeftRadius: "5px",
+        borderTopRightRadius: "13px",
+        borderBottomRightRadius: "21px",
+        borderBottomLeftRadius: "29px",
+      },
+      { phase: "commit" },
     );
   });
 

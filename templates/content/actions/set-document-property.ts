@@ -767,6 +767,7 @@ export default defineAction({
           );
         const ids = await validateRelationWrite(tx, {
           definition: lockedDefinition,
+          documentId,
           nextValue: value,
           previousValue: parsePropertyValue(stored?.valueJson),
         });

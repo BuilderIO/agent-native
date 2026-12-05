@@ -10,6 +10,7 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import {
   agentDatabaseMembership,
+  pagesAboveDocumentIds,
   pagesAboveLeftOut,
 } from "../server/lib/agent-leave-out.js";
 import { readDocumentContextPath } from "../server/lib/document-context.js";
@@ -956,6 +957,15 @@ export default defineAction({
     );
     if (selectionSection) screen.selection = selectionSection;
     const db = getDb();
+    const leftOutPagesAbove = new Set<string>();
+    const leaveOutPagesAbove = async (
+      onScreen: Pick<typeof schema.documents.$inferSelect, "id" | "parentId">,
+      databaseId?: unknown,
+    ) => {
+      if (!pagesAboveLeftOut()) return;
+      for (const id of await pagesAboveDocumentIds(onScreen, databaseId))
+        leftOutPagesAbove.add(id);
+    };
 
     if (nav?.view === "local-files") {
       screen.localFiles = {
@@ -1007,6 +1017,7 @@ export default defineAction({
           updatedAt: doc.updatedAt,
           ...(await screenContextPath(doc, nav.databaseId)),
         };
+        await leaveOutPagesAbove(doc, nav.databaseId);
         if (database) {
           const databaseResponse = await getContentDatabaseResponse(
             database.id,
@@ -1071,6 +1082,10 @@ export default defineAction({
                   )),
                 },
               };
+              await leaveOutPagesAbove(
+                previewDoc,
+                previewMembership.database.id,
+              );
             }
           }
         }
@@ -1107,9 +1122,13 @@ export default defineAction({
             docs.map((doc) => doc.id),
           ),
         );
-      const treeDocs = filterDatabaseContainedDocuments(
+      const listedDocs = filterDatabaseContainedDocuments(
         docs,
         databaseItems.map((item) => item.documentId),
+      );
+      if (nav?.documentId) leftOutPagesAbove.delete(nav.documentId);
+      const treeDocs = listedDocs.filter(
+        (doc) => !leftOutPagesAbove.has(doc.id),
       );
       const treeDatabases =
         treeDocs.length > 0
@@ -1138,7 +1157,7 @@ export default defineAction({
       );
       screen.documentTree = {
         count: treeDocs.length,
-        containedDatabaseItemCount: docs.length - treeDocs.length,
+        containedDatabaseItemCount: docs.length - listedDocs.length,
         items: treeDocs.map((d) =>
           serializeDocumentTreeItemForScreen(
             d,

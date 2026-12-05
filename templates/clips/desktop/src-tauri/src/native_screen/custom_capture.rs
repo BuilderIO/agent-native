@@ -1,8 +1,9 @@
 use super::*;
-use crate::capture_pcm::{extract_interleaved_stereo, AudioStreamBasicDescription};
 pub(crate) use crate::capture_pcm::extract_mono_audio;
+use crate::capture_pcm::{extract_interleaved_stereo, AudioStreamBasicDescription};
 use screencapturekit::error::SCError;
 use screencapturekit::stream::delegate_trait::SCStreamDelegateTrait;
+use std::collections::BTreeMap;
 use std::io::{Seek, SeekFrom, Write};
 use std::sync::RwLock;
 use tauri::{AppHandle, Emitter};
@@ -39,6 +40,9 @@ const CAPTURE_FIRST_SAMPLE_TIMEOUT: Duration = Duration::from_secs(4);
 const CAPTURE_FIRST_FRAGMENT_TIMEOUT: Duration = Duration::from_secs(3);
 const AUDIO_FENCE_LOOKBEHIND_SECONDS: f64 = 2.0;
 const CAPTURE_MAX_RESTARTS: u32 = 5;
+/// Window for the effective-fps diagnostic a Rewind producer logs: one line
+/// per window, so an hours-long capture stays a few hundred lines an hour.
+const EFFECTIVE_FPS_WINDOW: Duration = Duration::from_secs(10);
 
 pub(crate) struct CaptureWatch {
     last_activity: Mutex<Instant>,
@@ -49,10 +53,45 @@ pub(crate) struct CaptureWatch {
     usable_screen_samples: AtomicU64,
     system_audio_samples: AtomicU64,
     microphone_samples: AtomicU64,
+    /// Rewind producers measure their delivered cadence; `None` elsewhere.
+    effective_fps: Option<Mutex<EffectiveFpsWindow>>,
+}
+
+/// Counts usable screen samples over a fixed window so the capture log shows
+/// the cadence ScreenCaptureKit actually delivered, not just the one asked for.
+struct EffectiveFpsWindow {
+    started: Instant,
+    samples: u64,
+}
+
+impl EffectiveFpsWindow {
+    fn new(now: Instant) -> Self {
+        Self {
+            started: now,
+            samples: 0,
+        }
+    }
+
+    /// Count one sample; at the end of a window, return its effective fps,
+    /// sample count and length, and start the next window.
+    fn note(&mut self, now: Instant) -> Option<(f64, u64, Duration)> {
+        self.samples = self.samples.saturating_add(1);
+        let elapsed = now.saturating_duration_since(self.started);
+        if elapsed < EFFECTIVE_FPS_WINDOW {
+            return None;
+        }
+        let window = (
+            self.samples as f64 / elapsed.as_secs_f64(),
+            self.samples,
+            elapsed,
+        );
+        *self = Self::new(now);
+        Some(window)
+    }
 }
 
 impl CaptureWatch {
-    fn new() -> Self {
+    fn with_effective_fps(effective_fps: bool) -> Self {
         Self {
             last_activity: Mutex::new(Instant::now()),
             stream_stopped: Mutex::new(None),
@@ -62,6 +101,8 @@ impl CaptureWatch {
             usable_screen_samples: AtomicU64::new(0),
             system_audio_samples: AtomicU64::new(0),
             microphone_samples: AtomicU64::new(0),
+            effective_fps: effective_fps
+                .then(|| Mutex::new(EffectiveFpsWindow::new(Instant::now()))),
         }
     }
 
@@ -85,6 +126,16 @@ impl CaptureWatch {
             let usable = self.usable_screen_samples.fetch_add(1, Ordering::Relaxed) + 1;
             if usable == 1 {
                 crate::logfile::diagnostic("[capture-health] first usable screen sample");
+            }
+            let window = self
+                .effective_fps
+                .as_ref()
+                .and_then(|window| window.lock().ok()?.note(Instant::now()));
+            if let Some((effective_fps, samples, elapsed)) = window {
+                crate::logfile::diagnostic(&format!(
+                    "[capture-profile] effective_fps={effective_fps:.2} usable_samples={samples} window_ms={}",
+                    elapsed.as_millis()
+                ));
             }
         }
     }
@@ -1118,6 +1169,7 @@ pub(crate) fn prepare_clip_sink(
     include_mic: bool,
     include_system_audio: bool,
     voice_cleanup_enabled: bool,
+    frame_rate: u32,
 ) -> Result<PreparedClipSink, String> {
     let mut installed = slot.lock().map_err(|e| e.to_string())?;
     if installed.is_some() {
@@ -1138,7 +1190,7 @@ pub(crate) fn prepare_clip_sink(
         CustomWriterOutput::ClipHls,
         false,
         None,
-        NATIVE_CAPTURE_FPS,
+        frame_rate,
     )?;
     let gate = Arc::new(ClipSinkGate::new());
     install_only_slot(
@@ -2925,7 +2977,6 @@ extern "C" {
         sample_buffer_out: *mut *mut std::ffi::c_void,
     ) -> i32;
 
-
     fn CMSampleBufferCreateCopyWithNewTiming(
         allocator: *const std::ffi::c_void,
         original: *mut std::ffi::c_void,
@@ -3090,8 +3141,7 @@ unsafe fn av_video_output_settings(
         av_number_bool(false).ok_or_else(|| "NSNumber reordering flag failed".to_string())?;
     av_dict_set(&compression, AVVideoAllowFrameReorderingKey, &no_reordering);
 
-    let average_bit_rate =
-        (CAPTURE_VIDEO_BPP * f64::from(width) * f64::from(height) * f64::from(frame_rate)) as i64;
+    let average_bit_rate = capture_video_bit_rate(width, height, frame_rate);
     let bit_rate =
         av_number_i64(average_bit_rate).ok_or_else(|| "NSNumber bit rate failed".to_string())?;
     av_dict_set(&compression, AVVideoAverageBitRateKey, &bit_rate);
@@ -3102,7 +3152,7 @@ unsafe fn av_video_output_settings(
         AVVideoExpectedSourceFrameRateKey,
         &expected_fps,
     );
-    let keyframe_interval = av_number_i64((i64::from(frame_rate) * 3 / 4).max(1))
+    let keyframe_interval = av_number_i64(capture_keyframe_interval(frame_rate))
         .ok_or_else(|| "NSNumber keyframe interval failed".to_string())?;
     av_dict_set(
         &compression,
@@ -3112,6 +3162,17 @@ unsafe fn av_video_output_settings(
 
     av_dict_set(&settings, AVVideoCompressionPropertiesKey, &compression);
     Ok(settings)
+}
+
+/// The writer's video budget at a frame rate: bits per pixel per frame.
+fn capture_video_bit_rate(width: u32, height: u32, frame_rate: u32) -> i64 {
+    (CAPTURE_VIDEO_BPP * f64::from(width) * f64::from(height) * f64::from(frame_rate)) as i64
+}
+
+/// About 0.75 s between keyframes at any frame rate, so every one-second
+/// movie fragment keeps a sync sample.
+fn capture_keyframe_interval(frame_rate: u32) -> i64 {
+    (i64::from(frame_rate) * 3 / 4).max(1)
 }
 
 unsafe fn av_audio_output_settings(
@@ -3251,7 +3312,314 @@ struct RestartParams {
     capture_region: Option<NativeCaptureRegion>,
     width: u32,
     height: u32,
-    frame_rate: u32,
+    /// The producer's cadence. Clones share it, so a cadence change reaches
+    /// pause/resume and watchdog rebuilds.
+    frame_rate: Arc<CaptureFrameRate>,
+}
+
+impl RestartParams {
+    /// The rate a rebuilt stream is built at: the demand-derived target, not
+    /// whatever the live stream last confirmed.
+    fn frame_rate(&self) -> u32 {
+        self.frame_rate.target()
+    }
+}
+
+const UNKNOWN_APPLIED_FRAME_RATE: u32 = 0;
+
+/// A producer's cadence, kept as two rates. `target` is what current demand
+/// asks for; every rebuild (resume, watchdog) builds at it. `applied` is what
+/// the live stream last confirmed. A failed `update_configuration` may have
+/// partly applied, so it leaves `applied` unknown, and the next acquire or
+/// release then always updates instead of skipping on an equality check.
+#[derive(Debug)]
+struct CaptureFrameRate {
+    target: AtomicU32,
+    applied: AtomicU32,
+}
+
+impl CaptureFrameRate {
+    fn new(frame_rate: u32) -> Self {
+        Self {
+            target: AtomicU32::new(frame_rate),
+            applied: AtomicU32::new(frame_rate),
+        }
+    }
+
+    fn target(&self) -> u32 {
+        self.target.load(Ordering::SeqCst)
+    }
+
+    fn set_target(&self, frame_rate: u32) {
+        self.target.store(frame_rate, Ordering::SeqCst);
+    }
+
+    fn applied(&self) -> Option<u32> {
+        match self.applied.load(Ordering::SeqCst) {
+            UNKNOWN_APPLIED_FRAME_RATE => None,
+            frame_rate => Some(frame_rate),
+        }
+    }
+
+    fn mark_applied(&self, frame_rate: u32) {
+        self.applied.store(frame_rate, Ordering::SeqCst);
+    }
+
+    fn mark_unknown(&self) {
+        self.applied
+            .store(UNKNOWN_APPLIED_FRAME_RATE, Ordering::SeqCst);
+    }
+}
+
+#[derive(Debug, Eq, PartialEq)]
+enum CadenceApply {
+    Unchanged,
+    DeferredWhilePaused,
+    Updated,
+}
+
+/// Record `target` and bring the live stream to it with `update`. A paused
+/// producer has no live stream: resume builds its replacement at the target.
+fn apply_cadence_target(
+    rate: &CaptureFrameRate,
+    target: u32,
+    paused: bool,
+    update: impl FnOnce() -> Result<(), String>,
+) -> Result<CadenceApply, String> {
+    rate.set_target(target);
+    if rate.applied() == Some(target) {
+        return Ok(CadenceApply::Unchanged);
+    }
+    if paused {
+        return Ok(CadenceApply::DeferredWhilePaused);
+    }
+    match update() {
+        Ok(()) => {
+            rate.mark_applied(target);
+            Ok(CadenceApply::Updated)
+        }
+        Err(error) => {
+            rate.mark_unknown();
+            Err(error)
+        }
+    }
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(crate) enum CadenceRetry {
+    /// The live stream is confirmed at the target. Always the case with the
+    /// passive flag off, where every demand matches the producer's base rate.
+    NotNeeded,
+    /// A cadence change, pause, resume or watchdog rebuild holds the cadence
+    /// lock. That owner settles the rate; otherwise the next rotation retries.
+    Busy,
+    /// Resume rebuilds the stream at the target.
+    Paused,
+    Updated,
+}
+
+/// Make one attempt to bring a producer whose last live update failed to the
+/// rate its current demand asks for. Callers make at most one attempt per
+/// segment rotation, so repeated failures can't turn into a retry storm.
+/// Returns before taking any lock while the applied rate matches the target,
+/// and never waits for the cadence lock.
+fn retry_cadence_target(
+    rate: &CaptureFrameRate,
+    transition: &Mutex<()>,
+    demand: &Mutex<CadenceDemandState>,
+    base_frame_rate: u32,
+    paused: impl FnOnce() -> bool,
+    apply: impl FnOnce(u32) -> Result<(), String>,
+) -> Result<CadenceRetry, String> {
+    if rate.applied() == Some(rate.target()) {
+        return Ok(CadenceRetry::NotNeeded);
+    }
+    let _transition = match transition.try_lock() {
+        Ok(guard) => guard,
+        Err(std::sync::TryLockError::Poisoned(guard)) => guard.into_inner(),
+        Err(std::sync::TryLockError::WouldBlock) => return Ok(CadenceRetry::Busy),
+    };
+    let target = demand
+        .lock()
+        .map_err(|error| error.to_string())?
+        .target_frame_rate(base_frame_rate);
+    if rate.applied() == Some(target) {
+        rate.set_target(target);
+        return Ok(CadenceRetry::NotNeeded);
+    }
+    if paused() {
+        return Ok(CadenceRetry::Paused);
+    }
+    apply(target)?;
+    Ok(CadenceRetry::Updated)
+}
+
+/// Which explicit consumers need the shared producer faster than its base
+/// rate, and how fast. Owners are idempotent: a duplicate acquire or a stale
+/// release changes nothing.
+#[derive(Debug, Default)]
+struct CadenceDemandState {
+    owners: BTreeMap<String, u32>,
+}
+
+impl CadenceDemandState {
+    /// Record an owner's demand. Returns false when the owner already held one.
+    fn acquire(&mut self, owner: &str, frame_rate: u32) -> bool {
+        if self.owners.contains_key(owner) {
+            return false;
+        }
+        self.owners.insert(owner.to_string(), frame_rate);
+        true
+    }
+
+    fn rollback_acquire(&mut self, owner: &str) {
+        self.owners.remove(owner);
+    }
+
+    /// Drop an owner's demand. Returns false for an owner that held none.
+    fn release(&mut self, owner: &str) -> bool {
+        self.owners.remove(owner).is_some()
+    }
+
+    fn has_demand(&self) -> bool {
+        !self.owners.is_empty()
+    }
+
+    /// The rate the producer should run at: the fastest demand, never slower
+    /// than the producer's own base rate.
+    fn target_frame_rate(&self, base_frame_rate: u32) -> u32 {
+        self.owners
+            .values()
+            .copied()
+            .fold(base_frame_rate, u32::max)
+    }
+}
+
+/// Live cadence control for one custom ScreenCaptureKit producer. Passive
+/// Rewind starts it at its own base rate; an explicit Clip attached to the
+/// producer demands its rate before its countdown ends and releases it when
+/// its interval closes. The `transition` lock orders cadence changes against
+/// pause/resume and watchdog rebuilds, which read the same shared rate.
+#[derive(Clone)]
+pub(crate) struct CustomCaptureCadence {
+    stream: Arc<Mutex<SCStream>>,
+    configuration: Arc<Mutex<SCStreamConfiguration>>,
+    frame_rate: Arc<CaptureFrameRate>,
+    transition: Arc<Mutex<()>>,
+    demand: Arc<Mutex<CadenceDemandState>>,
+    watch: Arc<CaptureWatch>,
+    base_frame_rate: u32,
+}
+
+impl CustomCaptureCadence {
+    pub(crate) fn acquire(&self, owner: &str, frame_rate: u32) -> Result<(), String> {
+        if owner.trim().is_empty() {
+            return Err("capture cadence owner cannot be empty".into());
+        }
+        let _transition = self
+            .transition
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let mut demand = self.demand.lock().map_err(|error| error.to_string())?;
+        if !demand.acquire(owner, frame_rate) {
+            return Ok(());
+        }
+        let target = demand.target_frame_rate(self.base_frame_rate);
+        if let Err(error) = self.apply_locked(target) {
+            demand.rollback_acquire(owner);
+            self.frame_rate
+                .set_target(demand.target_frame_rate(self.base_frame_rate));
+            return Err(error);
+        }
+        Ok(())
+    }
+
+    /// Whether any explicit consumer holds a demand. Never blocks: a demand
+    /// lock held elsewhere is mid-acquire or mid-release, and counts as held.
+    pub(crate) fn has_demand(&self) -> bool {
+        match self.demand.try_lock() {
+            Ok(demand) => demand.has_demand(),
+            Err(std::sync::TryLockError::WouldBlock) => true,
+            Err(std::sync::TryLockError::Poisoned(demand)) => demand.into_inner().has_demand(),
+        }
+    }
+
+    pub(crate) fn release(&self, owner: &str) -> Result<(), String> {
+        let _transition = self
+            .transition
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let mut demand = self.demand.lock().map_err(|error| error.to_string())?;
+        if !demand.release(owner) {
+            return Ok(());
+        }
+        self.apply_locked(demand.target_frame_rate(self.base_frame_rate))
+    }
+
+    /// Retry a live update that failed, such as the downshift to the passive
+    /// rate when the last Clip released. Screen Memory calls this once per
+    /// segment rotation, while holding its own transition lock.
+    pub(crate) fn retry_unapplied_target(&self) -> Result<CadenceRetry, String> {
+        retry_cadence_target(
+            &self.frame_rate,
+            &self.transition,
+            &self.demand,
+            self.base_frame_rate,
+            || self.watch.is_paused(),
+            |target| self.apply_locked(target),
+        )
+    }
+
+    /// Move the live stream to `target`. A failed update leaves the applied
+    /// rate unknown, so the next acquire or release updates the stream again.
+    fn apply_locked(&self, target: u32) -> Result<(), String> {
+        let previous = self.frame_rate.applied().map_or_else(
+            || "unknown".to_string(),
+            |frame_rate| frame_rate.to_string(),
+        );
+        let outcome = apply_cadence_target(
+            &self.frame_rate,
+            target,
+            self.watch.is_paused(),
+            || {
+                let stream = self
+                    .stream
+                    .lock()
+                    .map_err(|error| format!("capture cadence stream lock failed: {error}"))?;
+                let mut configuration = self.configuration.lock().map_err(|error| {
+                    format!("capture cadence configuration lock failed: {error}")
+                })?;
+                configuration.set_fps(native_stream_frame_rate(target));
+                stream.update_configuration(&configuration).map_err(|error| {
+                format!(
+                    "capture-profile-update-failed requested_fps={target} previous_fps={previous}: {error:?}"
+                )
+            })
+            },
+        );
+        match outcome {
+            Ok(CadenceApply::Unchanged) => {}
+            Ok(CadenceApply::DeferredWhilePaused) => {
+                crate::logfile::diagnostic(&format!(
+                    "[capture-profile] applied fps={target} previous_fps={previous} base_fps={} paused=true",
+                    self.base_frame_rate
+                ));
+            }
+            Ok(CadenceApply::Updated) => {
+                crate::logfile::diagnostic(&format!(
+                    "[capture-profile] applied fps={target} previous_fps={previous} base_fps={}",
+                    self.base_frame_rate
+                ));
+            }
+            Err(error) => {
+                crate::logfile::diagnostic(&format!(
+                    "[capture-profile] code={error} applied_fps=unknown"
+                ));
+                return Err(error);
+            }
+        }
+        Ok(())
+    }
 }
 
 #[cfg(target_os = "macos")]
@@ -3299,10 +3667,15 @@ pub(crate) struct CustomCaptureResume {
     handler: CustomScreenCaptureOutputHandler,
     watch: Arc<CaptureWatch>,
     params: RestartParams,
+    transition: Arc<Mutex<()>>,
 }
 
 impl CustomCaptureResume {
     pub(crate) fn pause(&self) -> Result<(), String> {
+        let _transition = self
+            .transition
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
         self.watch.set_paused(true);
         let guard = match self.stream.lock() {
             Ok(guard) => guard,
@@ -3322,10 +3695,15 @@ impl CustomCaptureResume {
     }
 
     pub(crate) fn resume(&self, paused_for: Duration) -> Result<(), String> {
+        let _transition = self
+            .transition
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
         let writer = &self.handler.writer;
         let prev_offset = writer.pause_offset();
 
         let replacement_handler = self.handler.replacement_stream();
+        let built_frame_rate = self.params.frame_rate();
         let (new_stream, new_configuration) =
             build_custom_scstream(&self.params, &replacement_handler, &self.watch, None)?;
 
@@ -3354,6 +3732,7 @@ impl CustomCaptureResume {
         let _ = stream.stop_capture();
         *stream = new_stream;
         *configuration = new_configuration;
+        self.params.frame_rate.mark_applied(built_frame_rate);
         let _ = self.watch.take_stream_stopped();
         self.watch.note_activity();
         self.watch.set_paused(false);
@@ -3463,7 +3842,7 @@ fn build_custom_scstream(
     };
 
     let mut config = fixed_output_stream_configuration(params.width, params.height)
-        .with_fps(native_stream_frame_rate(params.frame_rate))
+        .with_fps(native_stream_frame_rate(params.frame_rate()))
         .with_queue_depth(8)
         .with_shows_cursor(true)
         .with_captures_audio(params.capture_system_audio)
@@ -3632,6 +4011,7 @@ fn spawn_capture_watchdog(
     shutdown: Arc<AtomicBool>,
     configuration: Arc<Mutex<SCStreamConfiguration>>,
     params: RestartParams,
+    transition: Arc<Mutex<()>>,
 ) {
     std::thread::spawn(move || {
         let mut restart_streak: u32 = 0;
@@ -3812,6 +4192,11 @@ fn spawn_capture_watchdog(
                 "[mixer] capture interrupted ({reason}); rebuilding stream (attempt {restart_streak}/{CAPTURE_MAX_RESTARTS})"
             );
 
+            // A rebuild reads the producer's current cadence, so a cadence
+            // change must not land between the old stream stopping and the
+            // replacement being installed.
+            let _transition = transition.lock().unwrap_or_else(|error| error.into_inner());
+            let built_frame_rate = params.frame_rate();
             let replacement_handler = handler.replacement_stream();
             {
                 let guard = stream.lock().unwrap_or_else(|error| {
@@ -3878,6 +4263,7 @@ fn spawn_capture_watchdog(
                                         .take()
                                         .expect("pending watchdog stream is available");
                                     *configuration_guard = new_configuration;
+                                    params.frame_rate.mark_applied(built_frame_rate);
                                 }
                                 decision
                             }
@@ -4008,7 +4394,7 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
         capture_region,
         width,
         height,
-        frame_rate,
+        frame_rate: Arc::new(CaptureFrameRate::new(frame_rate)),
     };
 
     let output = if force_segmented_output {
@@ -4041,7 +4427,7 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
     let recording_enabled = Arc::new(AtomicBool::new(!defer_recording_output));
     let clip_sink = Arc::new(Mutex::new(None));
     let mic_ready = include_audio.then(|| Arc::new(AtomicBool::new(false)));
-    let watch = Arc::new(CaptureWatch::new());
+    let watch = Arc::new(CaptureWatch::with_effective_fps(force_segmented_output));
     let handler = CustomScreenCaptureOutputHandler {
         app: app.clone(),
         writer: writer.clone(),
@@ -4087,12 +4473,23 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
     let stream = Arc::new(Mutex::new(stream));
     let configuration = Arc::new(Mutex::new(configuration));
     let watchdog_shutdown = Arc::new(AtomicBool::new(false));
+    let cadence_transition = Arc::new(Mutex::new(()));
+    let cadence = CustomCaptureCadence {
+        stream: Arc::clone(&stream),
+        configuration: Arc::clone(&configuration),
+        frame_rate: Arc::clone(&params.frame_rate),
+        transition: Arc::clone(&cadence_transition),
+        demand: Arc::new(Mutex::new(CadenceDemandState::default())),
+        watch: Arc::clone(&watch),
+        base_frame_rate: frame_rate,
+    };
     let resume = CustomCaptureResume {
         stream: Arc::clone(&stream),
         configuration: Arc::clone(&configuration),
         handler: handler.clone(),
         watch: Arc::clone(&watch),
         params: params.clone(),
+        transition: Arc::clone(&cadence_transition),
     };
     spawn_capture_watchdog(
         app.clone(),
@@ -4104,6 +4501,7 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
         Arc::clone(&watchdog_shutdown),
         Arc::clone(&configuration),
         params,
+        cadence_transition,
     );
 
     Ok((
@@ -4115,6 +4513,7 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
             watchdog_shutdown,
             resume,
             clip_sink,
+            cadence,
         },
         Some(width),
         Some(height),
@@ -4573,5 +4972,426 @@ mod fragment_fence_tests {
             &second_system,
             &second_microphone,
         ]);
+    }
+}
+
+#[cfg(test)]
+mod capture_cadence_tests {
+    use super::*;
+
+    const PASSIVE: u32 = 5;
+
+    #[test]
+    fn capture_profiles_keep_writer_settings_coherent() {
+        let ordinary = NativeCaptureProfile::rewind(false).fps();
+        let passive = NativeCaptureProfile::rewind(true).fps();
+        assert_eq!(capture_video_bit_rate(1280, 720, ordinary), 3_317_760);
+        assert_eq!(capture_keyframe_interval(ordinary), 18);
+        assert_eq!(capture_video_bit_rate(1280, 720, passive), 691_200);
+        assert_eq!(capture_keyframe_interval(passive), 3);
+        // Every profile keeps a keyframe inside each one-second fragment.
+        for frame_rate in [passive, ordinary, NATIVE_MOTION_CAPTURE_FPS] {
+            let seconds = capture_keyframe_interval(frame_rate) as f64 / f64::from(frame_rate);
+            assert!(seconds < 1.0, "{frame_rate} fps keyframes every {seconds}s");
+        }
+    }
+
+    #[test]
+    fn cadence_demand_transitions_only_on_first_acquire_and_final_release() {
+        let mut demand = CadenceDemandState::default();
+        assert_eq!(demand.target_frame_rate(PASSIVE), PASSIVE);
+        assert!(demand.acquire("clip-a", NATIVE_CAPTURE_FPS));
+        assert_eq!(demand.target_frame_rate(PASSIVE), NATIVE_CAPTURE_FPS);
+        assert!(!demand.acquire("clip-a", NATIVE_CAPTURE_FPS));
+        assert!(demand.acquire("clip-b", NATIVE_CAPTURE_FPS));
+        assert!(demand.release("clip-a"));
+        assert_eq!(demand.target_frame_rate(PASSIVE), NATIVE_CAPTURE_FPS);
+        assert!(!demand.release("clip-a"));
+        assert_eq!(demand.target_frame_rate(PASSIVE), NATIVE_CAPTURE_FPS);
+        assert!(demand.release("clip-b"));
+        assert_eq!(demand.target_frame_rate(PASSIVE), PASSIVE);
+    }
+
+    #[test]
+    fn failed_first_acquire_can_roll_back_without_stranding_demand() {
+        let mut demand = CadenceDemandState::default();
+        assert!(demand.acquire("clip-a", NATIVE_CAPTURE_FPS));
+        demand.rollback_acquire("clip-a");
+        assert_eq!(demand.target_frame_rate(PASSIVE), PASSIVE);
+        assert!(!demand.release("clip-a"));
+        assert!(demand.acquire("clip-b", NATIVE_CAPTURE_FPS));
+        assert_eq!(demand.target_frame_rate(PASSIVE), NATIVE_CAPTURE_FPS);
+    }
+
+    #[test]
+    fn flag_off_demand_never_moves_the_producer_off_its_ordinary_rate() {
+        let base = NativeCaptureProfile::rewind(false).fps();
+        let mut demand = CadenceDemandState::default();
+        assert!(demand.acquire("clip", NATIVE_CAPTURE_FPS));
+        assert_eq!(demand.target_frame_rate(base), base);
+        assert!(demand.release("clip"));
+        assert_eq!(demand.target_frame_rate(base), base);
+    }
+
+    #[test]
+    fn motion_clip_demand_runs_at_sixty_then_returns_to_passive_five() {
+        let base = NativeCaptureProfile::rewind(true).fps();
+        assert_eq!(base, PASSIVE);
+        let mut demand = CadenceDemandState::default();
+        assert!(demand.acquire("motion-clip", NATIVE_MOTION_CAPTURE_FPS));
+        assert_eq!(demand.target_frame_rate(base), NATIVE_MOTION_CAPTURE_FPS);
+        // The live stream asks ScreenCaptureKit for the motion stream rate,
+        // exactly as a motion take that starts its own producer does.
+        assert_eq!(
+            native_stream_frame_rate(demand.target_frame_rate(base)),
+            native_stream_frame_rate(NATIVE_MOTION_CAPTURE_FPS)
+        );
+        assert!(demand.release("motion-clip"));
+        assert_eq!(demand.target_frame_rate(base), PASSIVE);
+        assert_eq!(native_stream_frame_rate(PASSIVE), PASSIVE);
+    }
+
+    #[test]
+    fn nested_normal_and_motion_demands_keep_the_fastest_until_each_releases() {
+        let base = NativeCaptureProfile::rewind(true).fps();
+        let mut demand = CadenceDemandState::default();
+        assert!(demand.acquire("normal-clip", NATIVE_CAPTURE_FPS));
+        assert!(demand.acquire("motion-clip", NATIVE_MOTION_CAPTURE_FPS));
+        assert_eq!(demand.target_frame_rate(base), NATIVE_MOTION_CAPTURE_FPS);
+        assert!(demand.release("motion-clip"));
+        assert_eq!(demand.target_frame_rate(base), NATIVE_CAPTURE_FPS);
+        assert!(demand.release("normal-clip"));
+        assert_eq!(demand.target_frame_rate(base), PASSIVE);
+    }
+
+    #[test]
+    fn flag_off_motion_demand_returns_to_the_ordinary_rate() {
+        let base = NativeCaptureProfile::rewind(false).fps();
+        let mut demand = CadenceDemandState::default();
+        assert!(demand.acquire("motion-clip", NATIVE_MOTION_CAPTURE_FPS));
+        assert_eq!(demand.target_frame_rate(base), NATIVE_MOTION_CAPTURE_FPS);
+        assert!(demand.release("motion-clip"));
+        assert_eq!(demand.target_frame_rate(base), NATIVE_CAPTURE_FPS);
+    }
+
+    fn restart_params(rate: &Arc<CaptureFrameRate>) -> RestartParams {
+        RestartParams {
+            recording_id: None,
+            include_audio: false,
+            capture_system_audio: false,
+            include_camera_overlay: false,
+            emit_recorder_stop: false,
+            mic_device_id: None,
+            mic_device_label: None,
+            target_display_id: None,
+            require_target_display: false,
+            target_window_id: None,
+            target_window_dimensions: None,
+            alignment_generation: 0,
+            capture_region: None,
+            width: 1280,
+            height: 720,
+            frame_rate: Arc::clone(rate),
+        }
+    }
+
+    #[test]
+    fn restart_params_share_the_live_cadence_with_pause_and_watchdog_copies() {
+        let rate = Arc::new(CaptureFrameRate::new(PASSIVE));
+        let params = restart_params(&rate);
+        let resume_copy = params.clone();
+        let watchdog_copy = params.clone();
+        rate.set_target(NATIVE_CAPTURE_FPS);
+        assert_eq!(resume_copy.frame_rate(), NATIVE_CAPTURE_FPS);
+        assert_eq!(watchdog_copy.frame_rate(), NATIVE_CAPTURE_FPS);
+        rate.set_target(PASSIVE);
+        assert_eq!(params.frame_rate(), PASSIVE);
+        assert_eq!(watchdog_copy.frame_rate(), PASSIVE);
+    }
+
+    #[test]
+    fn successful_cadence_updates_record_the_applied_rate_and_skip_repeats() {
+        let rate = CaptureFrameRate::new(PASSIVE);
+        assert_eq!(
+            apply_cadence_target(&rate, NATIVE_CAPTURE_FPS, false, || Ok(())),
+            Ok(CadenceApply::Updated)
+        );
+        assert_eq!(rate.target(), NATIVE_CAPTURE_FPS);
+        assert_eq!(rate.applied(), Some(NATIVE_CAPTURE_FPS));
+        assert_eq!(
+            apply_cadence_target(&rate, NATIVE_CAPTURE_FPS, false, || {
+                panic!("an applied rate needs no update")
+            }),
+            Ok(CadenceApply::Unchanged)
+        );
+    }
+
+    #[test]
+    fn a_failed_downshift_rebuilds_at_the_target_and_never_skips_the_next_update() {
+        let rate = Arc::new(CaptureFrameRate::new(PASSIVE));
+        let watchdog_params = restart_params(&rate);
+        assert_eq!(
+            apply_cadence_target(&rate, NATIVE_CAPTURE_FPS, false, || Ok(())),
+            Ok(CadenceApply::Updated)
+        );
+
+        // The Clip releases; the downshift to the passive rate fails.
+        assert!(
+            apply_cadence_target(&rate, PASSIVE, false, || Err("update failed".into())).is_err()
+        );
+        assert_eq!(rate.applied(), None);
+        // A watchdog rebuild or resume builds at the target, not at the rate
+        // the failed update left behind.
+        assert_eq!(watchdog_params.frame_rate(), PASSIVE);
+
+        // With the applied rate unknown, neither the passive rate nor the
+        // Clip rate is skipped as already applied.
+        let mut updates = 0;
+        assert_eq!(
+            apply_cadence_target(&rate, NATIVE_CAPTURE_FPS, false, || {
+                updates += 1;
+                Err("update failed again".into())
+            }),
+            Err("update failed again".to_string())
+        );
+        assert_eq!(
+            apply_cadence_target(&rate, PASSIVE, false, || {
+                updates += 1;
+                Ok(())
+            }),
+            Ok(CadenceApply::Updated)
+        );
+        assert_eq!(updates, 2);
+        assert_eq!(rate.applied(), Some(PASSIVE));
+    }
+
+    #[test]
+    fn a_rebuild_records_the_rate_it_built_at_as_applied() {
+        let rate = Arc::new(CaptureFrameRate::new(PASSIVE));
+        let params = restart_params(&rate);
+        rate.set_target(NATIVE_CAPTURE_FPS);
+        rate.mark_unknown();
+        let built_frame_rate = params.frame_rate();
+        params.frame_rate.mark_applied(built_frame_rate);
+        assert_eq!(rate.applied(), Some(NATIVE_CAPTURE_FPS));
+        assert_eq!(
+            apply_cadence_target(&rate, NATIVE_CAPTURE_FPS, false, || {
+                panic!("the rebuilt stream already runs at the target")
+            }),
+            Ok(CadenceApply::Unchanged)
+        );
+    }
+
+    #[test]
+    fn a_paused_producer_records_the_target_for_resume_without_updating() {
+        let rate = Arc::new(CaptureFrameRate::new(PASSIVE));
+        let params = restart_params(&rate);
+        assert_eq!(
+            apply_cadence_target(&rate, NATIVE_CAPTURE_FPS, true, || {
+                panic!("a paused producer has no live stream to update")
+            }),
+            Ok(CadenceApply::DeferredWhilePaused)
+        );
+        assert_eq!(params.frame_rate(), NATIVE_CAPTURE_FPS);
+        assert_eq!(rate.applied(), Some(PASSIVE));
+        assert_eq!(
+            apply_cadence_target(&rate, PASSIVE, true, || {
+                panic!("a paused producer has no live stream to update")
+            }),
+            Ok(CadenceApply::Unchanged)
+        );
+        assert_eq!(params.frame_rate(), PASSIVE);
+    }
+
+    fn apply_demand(
+        rate: &CaptureFrameRate,
+        demand: &Mutex<CadenceDemandState>,
+        base: u32,
+        update: impl FnOnce() -> Result<(), String>,
+    ) -> Result<CadenceApply, String> {
+        let target = demand.lock().unwrap().target_frame_rate(base);
+        apply_cadence_target(rate, target, false, update)
+    }
+
+    #[test]
+    fn flag_off_rotations_never_retry_the_cadence() {
+        let base = NativeCaptureProfile::rewind(false).fps();
+        let rate = CaptureFrameRate::new(base);
+        let transition = Mutex::new(());
+        let demand = Mutex::new(CadenceDemandState::default());
+        let rotation_retry = || {
+            retry_cadence_target(
+                &rate,
+                &transition,
+                &demand,
+                base,
+                || false,
+                |_| -> Result<(), String> { panic!("flag off never retries") },
+            )
+        };
+        assert_eq!(rotation_retry(), Ok(CadenceRetry::NotNeeded));
+
+        assert!(demand
+            .lock()
+            .unwrap()
+            .acquire("clip", REWIND_SHARED_CLIP_FPS));
+        assert_eq!(
+            apply_demand(&rate, &demand, base, || panic!(
+                "a Clip demands the base rate"
+            )),
+            Ok(CadenceApply::Unchanged)
+        );
+        assert_eq!(rotation_retry(), Ok(CadenceRetry::NotNeeded));
+
+        assert!(demand.lock().unwrap().release("clip"));
+        assert_eq!(
+            apply_demand(&rate, &demand, base, || panic!(
+                "the release keeps the base rate"
+            )),
+            Ok(CadenceApply::Unchanged)
+        );
+        // The check runs before the cadence lock is even tried.
+        let _held = transition.lock().unwrap();
+        assert_eq!(rotation_retry(), Ok(CadenceRetry::NotNeeded));
+        assert_eq!(rate.applied(), Some(base));
+    }
+
+    #[test]
+    fn a_failed_downshift_is_retried_once_per_rotation_until_it_applies() {
+        let rate = CaptureFrameRate::new(PASSIVE);
+        let transition = Mutex::new(());
+        let demand = Mutex::new(CadenceDemandState::default());
+        assert!(demand.lock().unwrap().acquire("clip", NATIVE_CAPTURE_FPS));
+        assert_eq!(
+            apply_demand(&rate, &demand, PASSIVE, || Ok(())),
+            Ok(CadenceApply::Updated)
+        );
+        assert!(demand.lock().unwrap().release("clip"));
+        assert!(apply_demand(&rate, &demand, PASSIVE, || Err("update failed".into())).is_err());
+        assert_eq!(rate.applied(), None);
+
+        let mut attempts = 0;
+        for _ in 0..3 {
+            let outcome = retry_cadence_target(
+                &rate,
+                &transition,
+                &demand,
+                PASSIVE,
+                || false,
+                |target| {
+                    assert_eq!(target, PASSIVE);
+                    attempts += 1;
+                    apply_cadence_target(&rate, target, false, || Err("update failed again".into()))
+                        .map(|_| ())
+                },
+            );
+            assert_eq!(outcome, Err("update failed again".to_string()));
+        }
+        assert_eq!(attempts, 3, "one attempt per rotation, never a loop");
+        assert_eq!(rate.applied(), None);
+
+        assert_eq!(
+            retry_cadence_target(
+                &rate,
+                &transition,
+                &demand,
+                PASSIVE,
+                || false,
+                |target| apply_cadence_target(&rate, target, false, || Ok(())).map(|_| ()),
+            ),
+            Ok(CadenceRetry::Updated)
+        );
+        assert_eq!(rate.applied(), Some(PASSIVE));
+        assert_eq!(
+            retry_cadence_target(
+                &rate,
+                &transition,
+                &demand,
+                PASSIVE,
+                || false,
+                |_| -> Result<(), String> { panic!("an applied rate needs no retry") },
+            ),
+            Ok(CadenceRetry::NotNeeded)
+        );
+    }
+
+    #[test]
+    fn a_cadence_retry_never_waits_and_follows_current_demand() {
+        let rate = CaptureFrameRate::new(PASSIVE);
+        let transition = Mutex::new(());
+        let demand = Mutex::new(CadenceDemandState::default());
+        rate.mark_unknown();
+        let no_update = |_| -> Result<(), String> { panic!("no update expected") };
+
+        let held = transition.lock().unwrap();
+        assert_eq!(
+            retry_cadence_target(&rate, &transition, &demand, PASSIVE, || false, no_update),
+            Ok(CadenceRetry::Busy)
+        );
+        drop(held);
+
+        assert_eq!(
+            retry_cadence_target(&rate, &transition, &demand, PASSIVE, || true, no_update),
+            Ok(CadenceRetry::Paused)
+        );
+
+        // A Clip that acquired since the failure sets the retry's target.
+        assert!(demand.lock().unwrap().acquire("clip", NATIVE_CAPTURE_FPS));
+        let mut retried_at = None;
+        assert_eq!(
+            retry_cadence_target(
+                &rate,
+                &transition,
+                &demand,
+                PASSIVE,
+                || false,
+                |target| {
+                    retried_at = Some(target);
+                    Ok(())
+                },
+            ),
+            Ok(CadenceRetry::Updated)
+        );
+        assert_eq!(retried_at, Some(NATIVE_CAPTURE_FPS));
+    }
+
+    #[test]
+    fn demand_state_reports_whether_any_clip_holds_a_demand() {
+        let mut demand = CadenceDemandState::default();
+        assert!(!demand.has_demand());
+        assert!(demand.acquire("clip", NATIVE_CAPTURE_FPS));
+        assert!(demand.has_demand());
+        assert!(demand.release("clip"));
+        assert!(!demand.has_demand());
+    }
+
+    #[test]
+    fn effective_fps_window_reports_once_per_window() {
+        let start = Instant::now();
+        let mut window = EffectiveFpsWindow::new(start);
+        for frame in 1..50 {
+            assert!(window
+                .note(start + Duration::from_millis(frame * 200))
+                .is_none());
+        }
+        let (fps, samples, elapsed) = window
+            .note(start + EFFECTIVE_FPS_WINDOW)
+            .expect("the window closes at its length");
+        assert_eq!(samples, 50);
+        assert_eq!(elapsed, EFFECTIVE_FPS_WINDOW);
+        assert!((fps - 5.0).abs() < 1e-9);
+        assert!(window
+            .note(start + EFFECTIVE_FPS_WINDOW + Duration::from_millis(200))
+            .is_none());
+    }
+
+    #[test]
+    fn only_rewind_producers_measure_effective_fps() {
+        assert!(CaptureWatch::with_effective_fps(false)
+            .effective_fps
+            .is_none());
+        assert!(CaptureWatch::with_effective_fps(true)
+            .effective_fps
+            .is_some());
     }
 }

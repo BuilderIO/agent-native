@@ -113,6 +113,7 @@ import {
   type TiptapComposerHandle,
   AGENT_PROMPT_MAX_INLINE_IMAGE_BYTES,
   composerContextFits,
+  MentionMediaRendererProvider,
   readAgentPromptAttachment,
 } from "@agent-native/toolkit/composer";
 import { IconButton } from "@agent-native/toolkit/design-system";
@@ -159,6 +160,7 @@ import {
   AgentKitTranscriptSkeleton,
   AgentApprovalPrompt,
   AgentMessageView,
+  AgentUserMessageMentionsContext,
   useAgentKit,
   useAgentKitBeginPendingSubmission,
   useAgentKitControl,
@@ -2026,7 +2028,7 @@ export const AgentKitAssistantChat = forwardRef<
     [onForkedThread],
   );
 
-  return (
+  const chat = (
     <ThinkingDisplayProvider value={props.thinkingDisplay}>
       <CoreComposerRuntimeProvider>
         <CoreAgentKitRoot
@@ -2089,6 +2091,12 @@ export const AgentKitAssistantChat = forwardRef<
         </CoreAgentKitRoot>
       </CoreComposerRuntimeProvider>
     </ThinkingDisplayProvider>
+  );
+  if (!props.renderMentionMedia) return chat;
+  return (
+    <MentionMediaRendererProvider value={props.renderMentionMedia}>
+      {chat}
+    </MentionMediaRendererProvider>
   );
 });
 
@@ -5363,9 +5371,6 @@ function AgentKitAssistantEmptyState({ threadId }: { threadId: string }) {
         </AgentKitEmptyState>
       ) : null}
       {surface.props.emptyStateAddon}
-      {!surface.props.centerComposerWhenEmpty ? (
-        <ConnectToYourAgentPill variant="sidebar-empty" />
-      ) : null}
       {surface.props.emptyStateFooter}
     </div>
   );
@@ -6473,6 +6478,11 @@ function AgentKitComposerSurface({
           }
           extraActionButton={props.composerExtraActionButton}
           headerSlot={props.composerHeaderSlot}
+          mentionItems={props.composerMentionItems}
+          includeDefaultMentionSearch={
+            props.composerIncludeDefaultMentionSearch
+          }
+          mentionPopoverOptions={props.composerMentionPopoverOptions}
           includeDefaultSlashCommands
           includeDefaultSlashSkills
           onSlashCommand={props.onSlashCommand}
@@ -6536,11 +6546,11 @@ function AgentKitComposerSurface({
           </ComposerNotice>
         ) : null}
         <ExternalAgentNudge variant="prompt" />
-        {props.composerLayoutVariant === "hero" &&
-        !hasRenderedMessages &&
-        threadRestore.status === "ready" ? (
-          <ConnectToYourAgentPill variant="hero" />
-        ) : null}
+        <ConnectToYourAgentPill
+          variant={
+            props.composerLayoutVariant === "hero" ? "hero" : "sidebar-empty"
+          }
+        />
       </div>
       {showAfterComposerSuggestions ? (
         <AgentKitSuggestedPrompts
@@ -6621,6 +6631,20 @@ function AgentKitSuggestedPrompts({
 
 function AgentKitUserMessage(props: AgentKitRenderProps<AgentMessage>) {
   const message = props.value;
+  const surfaceProps = React.useContext(AgentKitSurfaceContext)?.props;
+  const mentionsAbove = surfaceProps?.userMessageMentionPlacement === "above";
+  const renderMentions = surfaceProps?.renderUserMessageMentions;
+  const mentions = useMemo(
+    () =>
+      mentionsAbove
+        ? {
+            threadId: props.threadId,
+            messageId: message.id,
+            render: renderMentions,
+          }
+        : null,
+    [mentionsAbove, message.id, props.threadId, renderMentions],
+  );
   if (message.role !== "user") return <AgentMessageView {...props} />;
   if (message.metadata?.hideUserMessage === true) return null;
   const visible: AgentMessage = {
@@ -6631,7 +6655,12 @@ function AgentKitUserMessage(props: AgentKitRenderProps<AgentMessage>) {
         : part,
     ),
   };
-  return <AgentMessageView {...props} value={visible} />;
+  if (!mentions) return <AgentMessageView {...props} value={visible} />;
+  return (
+    <AgentUserMessageMentionsContext.Provider value={mentions}>
+      <AgentMessageView {...props} value={visible} />
+    </AgentUserMessageMentionsContext.Provider>
+  );
 }
 
 interface AgentKitSuggestionContext extends LatestReplyContext {

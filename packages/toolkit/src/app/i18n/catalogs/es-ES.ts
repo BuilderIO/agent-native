@@ -3,6 +3,10 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "Solo los administradores pueden invitar a otras personas. Pide ayuda a tu administrador para invitarlas o pídele que también te haga administrador.",
+  "settingsOrg.onlyAdminsCanInvite":
+    "Solo los administradores pueden invitar miembros",
+  "settingsOrg.invitationPolicyInvalid":
+    "La configuración de invitaciones guardada no es válida, así que solo los administradores pueden invitar. Elige una opción para repararla.",
   "settingsApiKeys.approvedOrigins": "Orígenes aprobados",
   "settingsApiKeys.originsHint":
     "Un origen HTTPS exacto por línea. Vacío bloquea el envío. Se permite HTTP local.",
@@ -69,6 +73,26 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Se agotó el tiempo",
   "agent.failureReason.response": "Sin resultado útil",
   "agent.closed": "cerró",
+  "approvals.noApprovals": "Sin aprobaciones",
+  "approvals.noApprovalsDescription":
+    "Ejecuta las acciones sin preguntar, en el chat de esta app y para los agentes que conectes desde fuera. Las acciones bloqueadas siguen preguntando, y los agentes externos siguen pasando por la página de revisión cuando una acción lo exige.",
+  "approvals.actionsTitle": "Acciones que pueden preguntar",
+  "approvals.actionsDescription":
+    "Elige qué acciones preguntan antes de ejecutarse en el chat de esta app. Los agentes que conectes desde fuera, como Claude Code, siguen preguntando salvo que «Sin aprobaciones» esté activado.",
+  "approvals.ask": "Preguntar",
+  "approvals.dontAsk": "No preguntar",
+  "approvals.someCalls": "Pregunta en algunas llamadas",
+  "approvals.locked": "Bloqueada",
+  "approvals.lockedReason":
+    "La app no te deja desactivarlo. Pregunta cada vez que esta acción necesita aprobación.",
+  "approvals.coveredByNoApprovals":
+    "No pregunta mientras «Sin aprobaciones» esté activado.",
+  "approvals.saveError":
+    "No se pudo guardar esta elección. Inténtalo de nuevo.",
+  "approvals.loadError": "No se pudieron cargar las acciones.",
+  "approvals.retry": "Reintentar",
+  "approvals.empty": "Ninguna acción de esta app pide aprobación.",
+  "approvals.askLabel": "Preguntar antes de ejecutar {{action}}",
   "approval.alwaysAllow": "Permitir siempre",
   "approval.alwaysAllowHint": "Aprobar y permitir siempre este comando exacto",
   "approval.alwaysAllowAction": "Permitir siempre esta acción",
@@ -308,6 +332,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agente",
   "common.you": "Tú",
   "agentPanel.mode": "Modo",
+  "agentPanel.hostChatFailed": "No se pudo enviar al chat. Inténtalo de nuevo.",
+  "agentPanel.hostChatDraft":
+    "Este chat no admite borradores. Escribe tu solicitud en el chat.",
+  "agentPanel.hostChatAttachments":
+    "Este chat no puede recibir estos archivos adjuntos.",
+  "agentPanel.hostChatTextOnly":
+    "Solo se envió el texto. Este chat no puede recibir archivos adjuntos.",
   "agentPanel.uiMode": "Interfaz de usuario",
   "agentPanel.keyScope": "Ámbito de la clave",
   "agentPanel.personalKeyScope": "Personal",
@@ -1336,6 +1367,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "Agentes conectados",
   "mentions.sections.files": "Archivos",
   "mentions.sections.other": "Otro",
+  "mentions.keyHintClose": "esc cerrar",
+  "mentions.keyHintMove": "↑↓ mover",
+  "mentions.keyHintPick": "↵ etiquetar",
   "mentions.skills": "Habilidades",
   "mentions.typeToSearch": "Escribe para buscar...",
   "pastedText.characters": "{{formattedCount}} caracteres",
@@ -3027,6 +3061,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Abrir menú de configuración",
   "settingsShell.page.apiKeys": "Claves de API",
   "settingsShell.page.appGeneral": "General",
+  "settingsShell.page.approvals": "Aprobaciones",
   "settingsShell.page.apps": "Aplicaciones",
   "settingsShell.page.audit": "Registro de auditoría",
   "settingsShell.page.auth": "Autenticación",
@@ -4356,7 +4391,6 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt copiado — pégalo en Claude, ChatGPT, Codex o tu agente",
   "connectAgent.pillAriaLabel":
     "Copiar prompt para conectar esta aplicación con tu agente",
-  "approvalsTab.noApprovals": "Sin aprobaciones",
   "approvalsTab.askBeforeRowChanges":
     "Preguntar antes de que los agentes cambien filas",
   "approvalsTab.askBeforeRowChangesDescription":

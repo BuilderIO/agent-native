@@ -1,12 +1,8 @@
-import fs from "node:fs";
 import http from "node:http";
-import os from "node:os";
-import path from "node:path";
 
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { runActionCli } from "../cli.js";
 import {
   ActionClientError,
   actionErrorMessage,
@@ -20,7 +16,6 @@ import {
   defineAction,
   defineActionErrors,
   fail,
-  generateActionArtifacts,
   isActionError,
   isActionPostCommitError,
   schemaToJsonSchema,
@@ -29,30 +24,12 @@ import {
   toNodeHandler,
   toOpenAiTools,
 } from "../index.js";
-import { withAgentNativeActions } from "../next-config.js";
 import {
   callNextAction,
   parseFormData,
   runFormAction,
 } from "../next-server.js";
 import { createNextHandler } from "../next.js";
-
-const tempDirs: string[] = [];
-
-function makeTempDir(prefix: string): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
-  tempDirs.push(dir);
-  return dir;
-}
-
-afterEach(() => {
-  while (tempDirs.length > 0) {
-    const dir = tempDirs.pop();
-    if (dir && fs.existsSync(dir)) {
-      fs.rmSync(dir, { recursive: true, force: true });
-    }
-  }
-});
 
 interface TestUserContext {
   caller: string;
@@ -508,7 +485,9 @@ describe("MCP Streamable HTTP & AI SDK adapters", () => {
   });
 });
 
-describe("Next.js adapter, codegen, and CLI", () => {
+// oracle-change: All 11 scaffold assertions moved intact to cli-and-coercion.spec.ts to share Jiti startup.
+
+describe("Next.js adapter", () => {
   it("routes Next.js catch-all params, guards RSC mutations, and parses FormData", async () => {
     const { actions } = createTestRegistry();
     const handlers = createNextHandler(actions);
@@ -535,56 +514,6 @@ describe("Next.js adapter, codegen, and CLI", () => {
       headers: { "x-test-user": "u1" },
     });
     expect(created).toMatchObject({ title: "From FormData" });
-  });
-
-  it("runs deterministic codegen, next config wrapper, and CLI init/inspect/run", async () => {
-    const dir = makeTempDir("an-actions-cli-");
-    fs.writeFileSync(
-      path.join(dir, "package.json"),
-      JSON.stringify({ name: "sample-next", dependencies: { next: "16.0.0" } }),
-    );
-
-    expect(await runActionCli(["init", "--cwd", dir, "--dry-run"])).toBe(0);
-    expect(fs.existsSync(path.join(dir, "actions/hello.ts"))).toBe(false);
-
-    expect(await runActionCli(["init", "--cwd", dir])).toBe(0);
-    expect(fs.existsSync(path.join(dir, "actions/hello.ts"))).toBe(true);
-    expect(
-      fs.existsSync(path.join(dir, "app/api/agent-native/[...path]/route.ts")),
-    ).toBe(true);
-    expect(fs.existsSync(path.join(dir, ".generated/actions.ts"))).toBe(true);
-    expect(fs.existsSync(path.join(dir, ".generated/action-types.d.ts"))).toBe(
-      true,
-    );
-
-    const cfg = withAgentNativeActions(
-      { reactStrictMode: true },
-      { projectRoot: dir },
-    );
-    expect(cfg).toEqual({ reactStrictMode: true });
-
-    fs.writeFileSync(path.join(dir, "actions/hello.js"), "export default {};");
-    expect(() => generateActionArtifacts({ projectRoot: dir })).toThrow(
-      /Action "hello"/,
-    );
-    fs.rmSync(path.join(dir, "actions/hello.js"));
-
-    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
-    try {
-      const code = await runActionCli([
-        "hello",
-        "--cwd",
-        dir,
-        "--name",
-        "Steve",
-      ]);
-      expect(code).toBe(0);
-      expect(logSpy).toHaveBeenCalledWith(
-        JSON.stringify({ message: "Hello, Steve!" }, null, 2),
-      );
-    } finally {
-      logSpy.mockRestore();
-    }
   });
 });
 

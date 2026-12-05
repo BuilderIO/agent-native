@@ -115,6 +115,13 @@ async function restoreRecording(
     },
     windows: { WINDOW_ID_NONE: -1, onFocusChanged: event() },
     action: { onClicked: event(), setBadgeText: async () => undefined },
+    contextMenus: {
+      create: () => undefined,
+      update: (_id: string, _props: object, callback?: () => void) =>
+        callback?.(),
+      removeAll: (callback?: () => void) => callback?.(),
+      onClicked: event(),
+    },
     debugger: {
       attach: (
         { tabId }: { tabId: number },

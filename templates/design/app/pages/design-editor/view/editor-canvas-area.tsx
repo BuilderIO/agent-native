@@ -286,6 +286,7 @@ export function renderEditorCanvasArea({
     canEditDesign &&
     Boolean(activeFile) &&
     selectedDomLayerIds.length >= 1 &&
+    selectedLayersInActiveFile &&
     selectedLayersUseCompatibleSourceBackend;
 
   const overviewScreenContentRenderKey = [

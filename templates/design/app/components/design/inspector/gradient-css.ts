@@ -25,6 +25,7 @@ export interface GradientValue {
   opacity?: number;
   interpolation?: string;
   angle: number;
+  geometry?: { kind: GradientKind; css: string };
   stops: GradientStopValue[];
 }
 
@@ -58,17 +59,27 @@ export function gradientToCss(value: GradientValue): string {
     )
     .join(", ");
 
+  const authored =
+    value.geometry?.kind === value.kind ? value.geometry.css : undefined;
+  const radial = (shape: string) => {
+    const prelude = `${authored ?? shape}${colorSpace}`.trim();
+    return `radial-gradient(${prelude ? `${prelude}, ` : ""}${stops})`;
+  };
+
   switch (value.kind) {
-    case "linear":
-      return `linear-gradient(${round(value.angle)}deg${colorSpace}, ${stops})`;
     case "radial":
-      return `radial-gradient(circle at center${colorSpace}, ${stops})`;
+      return radial("circle at center");
     case "diamond":
-      return `radial-gradient(ellipse closest-side at center${colorSpace}, ${stops})`;
+      return radial("ellipse closest-side at center");
     case "angular":
-      return `conic-gradient(from ${round(value.angle)}deg at center${colorSpace}, ${stops})`;
-    default:
-      return `linear-gradient(${round(value.angle)}deg${colorSpace}, ${stops})`;
+      return `conic-gradient(from ${round(value.angle)}deg ${authored ?? "at center"}${colorSpace}, ${stops})`;
+    default: {
+      const direction =
+        authored && CORNER_ANGLES.get(authored) === value.angle
+          ? authored
+          : `${round(value.angle)}deg`;
+      return `linear-gradient(${direction}${colorSpace}, ${stops})`;
+    }
   }
 }
 
@@ -107,6 +118,27 @@ export function defaultGradient(
 
 const GRADIENT_FN_RE = /^(linear|radial|conic)-gradient\s*\(([\s\S]*)\)\s*$/i;
 const ANGLE_RE = /(-?\d+(?:\.\d+)?)deg/;
+const INTERPOLATION_RE =
+  /\bin\s+[a-z0-9-]+(?:\s+(?:shorter|longer|increasing|decreasing)\s+hue)?/i;
+const SIDE_ANGLES = new Map([
+  ["to top", 0],
+  ["to right", 90],
+  ["to bottom", 180],
+  ["to left", 270],
+]);
+const CORNER_ANGLES = new Map([
+  ["to top right", 45],
+  ["to bottom right", 135],
+  ["to bottom left", 225],
+  ["to top left", 315],
+]);
+
+function normalizeDirection(direction: string): string {
+  const words = direction.toLowerCase().split(/\s+/);
+  const vertical = words.find((word) => word === "top" || word === "bottom");
+  const horizontal = words.find((word) => word === "left" || word === "right");
+  return ["to", vertical, horizontal].filter(Boolean).join(" ");
+}
 function splitTopLevel(input: string): string[] {
   const parts: string[] = [];
   let depth = 0;
@@ -140,9 +172,11 @@ export function parseGradientCss(
   let kind: GradientKind = fallbackKind;
   let angle = fn === "linear" ? 180 : 90;
   let stopStart = 0;
+  let geometryCss: string | undefined;
 
   const first = segments.find((_, index) => index === 0);
   if (first === undefined) return null;
+  const prelude = first.replace(INTERPOLATION_RE, "").trim();
   const looksLikeStop =
     /#|rgb|hsl|^\s*[a-z]+\s+\d/i.test(first) && fn === "linear"
       ? ANGLE_RE.test(first) === false && /%/.test(first)
@@ -154,7 +188,11 @@ export function parseGradientCss(
     if (angleMatch) {
       angle = Number(angleMatch[1]);
       stopStart = 1;
-    } else if (/to\s+/i.test(first)) {
+    } else if (/^to\s+/i.test(prelude)) {
+      const direction = normalizeDirection(prelude);
+      const corner = CORNER_ANGLES.get(direction);
+      angle = SIDE_ANGLES.get(direction) ?? corner ?? angle;
+      if (corner !== undefined) geometryCss = direction;
       stopStart = 1;
     } else if (!looksLikeStop && /^\s*(circle|ellipse|from|at)/i.test(first)) {
       stopStart = 1;
@@ -166,21 +204,19 @@ export function parseGradientCss(
       fallbackKind === "diamond"
         ? "diamond"
         : "radial";
-    if (/circle|ellipse|at\s|closest-/i.test(first)) stopStart = 1;
+    if (/circle|ellipse|at\s|closest-|farthest-/i.test(first)) stopStart = 1;
+    geometryCss = stopStart === 1 || /^in\s/i.test(first) ? prelude : "";
   } else if (fn === "conic") {
     kind = "angular";
     const angleMatch = first.match(ANGLE_RE);
-    if (angleMatch) angle = Number(angleMatch[1]);
+    angle = angleMatch ? Number(angleMatch[1]) : 0;
     if (/from|at\s/i.test(first)) stopStart = 1;
+    if (stopStart === 1) geometryCss = prelude.match(/\bat\s+.+$/i)?.[0];
   }
 
   if (/^in\s/i.test(first)) stopStart = 1;
   const interpolation =
-    stopStart === 1
-      ? first.match(
-          /\bin\s+[a-z0-9-]+(?:\s+(?:shorter|longer|increasing|decreasing)\s+hue)?/i,
-        )?.[0]
-      : undefined;
+    stopStart === 1 ? first.match(INTERPOLATION_RE)?.[0] : undefined;
   const stopSegments = segments.slice(stopStart);
   const stops: GradientStopValue[] = [];
   stopSegments.forEach((seg, index) => {
@@ -198,6 +234,9 @@ export function parseGradientCss(
   return {
     kind,
     angle,
+    ...(geometryCss !== undefined
+      ? { geometry: { kind, css: geometryCss } }
+      : {}),
     stops: fill.stops,
     ...(interpolation ? { interpolation } : {}),
     ...(fill.opacity !== 100 ? { opacity: fill.opacity } : {}),

@@ -276,6 +276,7 @@ vi.mock("@agent-native/toolkit/app-shell", async (importOriginal) => ({
 }));
 
 vi.mock("@tanstack/react-query", () => ({
+  useMutationState: () => [],
   useQueryClient: () => mocks.queryClient,
 }));
 
@@ -480,13 +481,17 @@ describe("Index skip to editor", () => {
 
     await act(async () => root.render(<Index />));
 
-    expect(mocks.listParams).toMatchObject({ search: "checkout" });
+    expect(mocks.listParams).toMatchObject({
+      createdBy: "all",
+      search: "checkout",
+    });
   });
 
   // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): the library row's search moved to the sidebar, so the home page no longer renders or writes a search input.
   it("leaves file search to the sidebar", async () => {
     await act(async () => root.unmount());
     mocks.ownCount = 1;
+    mocks.ownedCount = 1;
     root = createRoot(container);
     await act(async () => root.render(<Index />));
     expect(container.querySelector("input[data-home-search]")).toBeNull();

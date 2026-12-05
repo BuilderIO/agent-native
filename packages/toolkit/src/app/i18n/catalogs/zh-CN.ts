@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "只有管理员可以邀请其他人。请向管理员寻求邀请帮助，或请管理员也将你设为管理员。",
+  "settingsOrg.onlyAdminsCanInvite": "仅管理员可以邀请成员",
+  "settingsOrg.invitationPolicyInvalid":
+    "已保存的邀请设置无效，因此只有管理员可以邀请。请选择一个设置来修复。",
   "settingsApiKeys.approvedOrigins": "已批准的来源",
   "settingsApiKeys.originsHint":
     "每行填写一个准确的 HTTPS 来源。留空将阻止转发。允许本地 HTTP。",
@@ -65,6 +68,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "已超出时限",
   "agent.failureReason.response": "没有可用结果",
   "agent.closed": "已关闭",
+  "approvals.noApprovals": "无需批准",
+  "approvals.noApprovalsDescription":
+    "在此应用的聊天中以及你从外部连接的代理中，无需询问即可运行操作。已锁定的操作仍会询问；若操作要求，外部代理仍需经过审核页面。",
+  "approvals.actionsTitle": "可能询问的操作",
+  "approvals.actionsDescription":
+    "选择哪些操作在此应用的聊天中运行前询问。你从外部连接的代理（如 Claude Code）仍会询问，除非开启了“无需批准”。",
+  "approvals.ask": "询问",
+  "approvals.dontAsk": "不询问",
+  "approvals.someCalls": "部分调用时询问",
+  "approvals.locked": "已锁定",
+  "approvals.lockedReason":
+    "此应用不允许关闭此项。每当此操作需要批准时都会询问。",
+  "approvals.coveredByNoApprovals": "“无需批准”开启期间不询问。",
+  "approvals.saveError": "无法保存此选择。请重试。",
+  "approvals.loadError": "无法加载操作。",
+  "approvals.retry": "重试",
+  "approvals.empty": "此应用中没有需要批准的操作。",
+  "approvals.askLabel": "运行 {{action}} 前询问",
   "approval.alwaysAllow": "始终允许",
   "approval.alwaysAllowHint": "批准并始终允许此完全相同的命令",
   "approval.alwaysAllowAction": "始终允许此操作",
@@ -278,6 +299,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "智能体",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "无法发送到聊天。请重试。",
+  "agentPanel.hostChatDraft": "此聊天无法保存草稿。请在聊天中输入你的请求。",
+  "agentPanel.hostChatAttachments": "此聊天无法接收这些附件。",
+  "agentPanel.hostChatTextOnly": "仅发送了文本。此聊天无法接收附件。",
   "agentPanel.uiMode": "界面",
   "agentPanel.keyScope": "密钥范围",
   "agentPanel.personalKeyScope": "个人",
@@ -577,6 +602,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "已连接的智能体",
   "mentions.sections.files": "文件",
   "mentions.sections.other": "其他",
+  "mentions.keyHintClose": "esc 关闭",
+  "mentions.keyHintMove": "↑↓ 移动",
+  "mentions.keyHintPick": "↵ 标记",
   "mentions.skills": "技能",
   "mentions.typeToSearch": "输入以搜索...",
   "pastedText.characters": "{{formattedCount}} 个字符",
@@ -2602,6 +2630,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "打开设置菜单",
   "settingsShell.page.apiKeys": "API 密钥",
   "settingsShell.page.appGeneral": "常规",
+  "settingsShell.page.approvals": "批准",
   "settingsShell.page.apps": "应用",
   "settingsShell.page.audit": "审计日志",
   "settingsShell.page.auth": "身份验证",
@@ -3782,7 +3811,6 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "已复制提示词 — 粘贴到 Claude、ChatGPT、Codex 或你的代理中",
   "connectAgent.pillAriaLabel": "复制提示词以将此应用连接到你的代理",
-  "approvalsTab.noApprovals": "无需批准",
   "approvalsTab.askBeforeRowChanges": "代理更改数据行前先询问",
   "approvalsTab.askBeforeRowChangesDescription":
     "代理在更改集合中的数据行之前会先询问你。",

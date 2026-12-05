@@ -406,10 +406,12 @@ export function TypographyProperties({
   onStylesChange,
   designId,
   onFontUploaded,
+  isMultiSelection = false,
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
+  isMultiSelection?: boolean;
   designId?: string;
   onFontUploaded?: (font: UploadedFont) => void | Promise<void>;
 }) {
@@ -572,21 +574,28 @@ export function TypographyProperties({
       : !heightIsAuto && !widthIsAuto
         ? "fixed"
         : "auto-height";
-  const currentWidth = resolveFixedResizeDimension(
-    styles.width,
-    widthIsAuto,
-    element.boundingRect.width,
-  );
-  const currentHeight = resolveFixedResizeDimension(
-    styles.height,
-    heightIsAuto,
-    element.boundingRect.height,
-  );
+  const keptSize = (
+    property: "width" | "height",
+    isAuto: boolean,
+  ): Record<string, string> =>
+    isMultiSelection && (isAuto || isMixedValue(styles[property]))
+      ? {}
+      : {
+          [property]: resolveFixedResizeDimension(
+            styles[property],
+            isAuto,
+            element.boundingRect[property],
+          ),
+        };
   const setResizeMode = (mode: TextResizeMode) => {
     commitStylePatch(
       {
-        width: mode === "auto-width" ? "max-content" : currentWidth,
-        height: mode === "fixed" ? currentHeight : "auto",
+        ...(mode === "auto-width"
+          ? { width: "max-content" }
+          : keptSize("width", widthIsAuto)),
+        ...(mode === "fixed"
+          ? keptSize("height", heightIsAuto)
+          : { height: "auto" }),
         whiteSpace: mode === "auto-width" ? "pre-wrap" : "normal",
       },
       onStyleChange,

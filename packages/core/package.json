@@ -179,6 +179,7 @@
     "./client": "./dist/client/index.js",
     "./client/action-query-cache": "./dist/client/action-query-cache.js",
     "./client/chat-errors": "./dist/client/chat-errors.js",
+    "./client/staged-upload": "./dist/client/staged-upload.js",
     "./client/schema-message": "./dist/client/schema-message.js",
     "./client/agent-chat": "./dist/client/agent-chat/index.js",
     "./client/agent-engine-readiness": "./dist/client/agent-engine-readiness.js",
@@ -340,6 +341,7 @@
     "./private-blob": "./dist/private-blob/index.js",
     "./icon-assets": "./dist/icon-assets/index.js",
     "./private-media": "./dist/private-media/index.js",
+    "./staged-upload": "./dist/staged-upload/index.js",
     "./agent/tool-result-images": "./dist/agent/tool-result-images.js",
     "./agent/context-xray/actions/context-manifest-get": "./dist/agent/context-xray/actions/context-manifest-get.js",
     "./agent/context-xray/actions/context-pin": "./dist/agent/context-xray/actions/context-pin.js",
@@ -630,6 +632,7 @@
     "./client/integrations/webhook-url": "./dist/client/integrations/webhook-url.js",
     "./client/labs/use-lab": "./dist/client/labs/use-lab.js",
     "./client/mcp-app-host": "./dist/client/mcp-app-host.js",
+    "./client/host-chat": "./dist/client/host-chat.js",
     "./client/mcp-approval": "./dist/client/mcp-approval.js",
     "./client/motion-text": "./dist/client/motion-text.js",
     "./client/motion-text.css": "./dist/client/motion-text.css",
@@ -781,7 +784,8 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsc && tsc -p tsconfig.cli.json && node scripts/finalize-build.mjs && node scripts/check-dist-imports.mjs",
+    "build": "node scripts/generate-mcp-app-embed-resolver.mjs --check && tsc && tsc -p tsconfig.cli.json && node scripts/finalize-build.mjs && node scripts/check-dist-imports.mjs",
+    "generate:mcp-app-embed-resolver": "node scripts/generate-mcp-app-embed-resolver.mjs",
     "dev": "tsc --watch",
     "typecheck": "tsgo --noEmit && tsgo --noEmit -p tsconfig.cli.json && tsgo -p tsconfig.type-tests.json",
     "test": "vitest --run --dir src",

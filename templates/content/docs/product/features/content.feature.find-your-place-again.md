@@ -27,7 +27,7 @@ enhancing_capabilities:
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-12-01"
+last_reviewed: "2026-12-03"
 ---
 
 # Feature 2: Find your place again

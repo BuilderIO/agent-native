@@ -12,6 +12,7 @@ export function DesignFileMenu({
   archived = false,
   onOpen,
   onRename,
+  renamingIds = [],
   onDuplicate,
   onArchive,
   onRestore,
@@ -21,6 +22,7 @@ export function DesignFileMenu({
   archived?: boolean;
   onOpen: (id: string) => void;
   onRename?: (design: DesignRecentGridItem) => void;
+  renamingIds?: readonly string[];
   onDuplicate?: (id: string) => void;
   onArchive?: (ids: string[]) => void;
   onRestore?: (ids: string[]) => void;
@@ -47,7 +49,10 @@ export function DesignFileMenu({
             {t("home.open")}
           </ContextMenuItem>
           {onRename ? (
-            <ContextMenuItem onClick={() => setTimeout(() => onRename(single))}>
+            <ContextMenuItem
+              disabled={renamingIds.includes(single.id)}
+              onClick={() => setTimeout(() => onRename(single))}
+            >
               {t("home.rename")}
             </ContextMenuItem>
           ) : null}

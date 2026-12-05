@@ -42,6 +42,7 @@ export default defineAction({
       .describe("Which signups step to estimate."),
   }),
   readOnly: true,
+  mcpTool: "search",
   run: async ({ step }, ctx) => {
     const admin = await requireAnalyticsAdminContext({
       userEmail: getRequestUserEmail() || ctx?.userEmail,

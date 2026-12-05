@@ -123,8 +123,9 @@ tool group. `list-organization-members` reads members, and pending invitations
 (with ids) for owners and admins. `invite-organization-member` sends one member invitation through the
 same path as Settings > Members. It emails a real person, so it sets
 `needsApproval: true` with `allowPersistentApproval: false`: every call asks the
-user, and "always allow" is not offered. It cannot grant admin; owners invite
-admins from settings. `change-organization-member-role` and
+user, "always allow" is not offered, and no-approvals mode does not skip it. It
+cannot grant admin; owners invite admins from settings.
+`change-organization-member-role` and
 `cancel-organization-invitation` call the same `changeOrgMemberRole` and
 `cancelOrgInvitation` functions as the Settings routes, with the same approval
 rule. Removal has no agent tool. Keep it that way unless the new tool follows

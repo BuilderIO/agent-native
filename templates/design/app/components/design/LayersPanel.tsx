@@ -162,7 +162,6 @@ export interface LayersPanelSelectionIntent {
   id: string;
   selectedIds: string[];
   additive: boolean;
-  currentSelectedIds?: string[];
   range: boolean;
   source: "keyboard" | "pointer";
 }
@@ -751,7 +750,10 @@ export function computeLayerMultiSelectIds(args: {
         : rangeIds;
       nextIds = dropDescendantsOfSelectedAncestors(merged, visibleRows);
     } else {
-      nextIds = [id];
+      nextIds = additive
+        ? Array.from(new Set([...currentSelectedIds, id]))
+        : [id];
+      nextAnchor = id;
     }
   } else if (additive) {
     nextIds = currentSelectedIdSet.has(id)
@@ -1094,23 +1096,31 @@ function LayersPanelImpl(
     return () => window.cancelAnimationFrame(frame);
   }, [selectedScrollRowKey]);
 
+  const searchQueryRef = useRef(searchQuery);
+  searchQueryRef.current = searchQuery;
   const selectNode = useCallback(
     (
       id: string,
       options: {
         additive: boolean;
-        currentSelectedIds?: string[];
         range: boolean;
         source: "keyboard" | "pointer";
       },
     ) => {
-      const currentSelectedIds =
-        options.currentSelectedIds ?? selectedIdsRef.current;
+      const shownIds = new Set(
+        visibleRowsRef.current.map((row) => row.node.id),
+      );
+      const keptIds = searchQueryRef.current.trim()
+        ? selectedIdsRef.current
+        : selectedIdsRef.current.filter((selected) => shownIds.has(selected));
       const { nextIds, nextAnchor } = computeLayerMultiSelectIds({
         id,
         additive: options.additive,
         range: options.range,
-        currentSelectedIds,
+        currentSelectedIds: getTreeOrderedLayerIds(
+          keptIds,
+          visibleRowsRef.current,
+        ),
         anchor: lastSelectionAnchorRef.current,
         selectableVisibleIds: selectableVisibleIdsRef.current,
         visibleRows: visibleRowsRef.current,
@@ -1131,17 +1141,8 @@ function LayersPanelImpl(
     (event: LayerSelectEvent) => {
       const item = itemByKeyRef.current.get(event.id);
       if (!item) return;
-      const selected = new Set(selectedIdsRef.current);
       selectNode(item.node.id, {
         additive: event.additive,
-        currentSelectedIds: visibleRowsRef.current
-          .filter(
-            ({ node }) =>
-              node.selectable !== false &&
-              selected.has(node.id) &&
-              !node.id.startsWith("__"),
-          )
-          .map(({ node }) => node.id),
         range: event.range,
         source: event.source,
       });
@@ -1220,6 +1221,13 @@ function LayersPanelImpl(
       const found = findNodeWithAncestors(rootsRef.current, layerId);
       if (!found || found.node.renamable === false) return false;
       const { node, ancestorIds } = found;
+      setLayersExpanded(true);
+      if (
+        searchQuery.trim() &&
+        !visibleRowsRef.current.some((row) => row.node.id === layerId)
+      ) {
+        onSearchQueryChange("");
+      }
       setRenameNodeId(node.id);
       const nextExpanded = nextAutoExpandedIds({
         selectedAncestorIds: ancestorIds,
@@ -1228,7 +1236,7 @@ function LayersPanelImpl(
       if (nextExpanded) onExpandedIdsChange(nextExpanded);
       return true;
     },
-    [onExpandedIdsChange, onRename],
+    [onExpandedIdsChange, onRename, onSearchQueryChange, searchQuery],
   );
 
   useImperativeHandle(

@@ -12,6 +12,8 @@ export const BUILDER_ARTICLE_AUTOSAVE_RECHECK_MS = 60_000;
 
 export const BUILDER_ARTICLE_AUTOSAVE_NEW_ROW_WINDOW_MS = 10 * 60_000;
 
+export const BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS = 2 * 60_000;
+
 export const BUILDER_ARTICLE_AUTOSAVE_EFFECTS: readonly BuilderCmsWriteEffect[] =
   ["create_draft", "save_draft"];
 
@@ -52,9 +54,37 @@ export function builderArticleAutosaveExecutionUnsettled(state: string) {
   return BUILDER_ARTICLE_AUTOSAVE_UNSETTLED_EXECUTION_STATES.includes(state);
 }
 
+function timestampMs(value: number | string | null | undefined) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  const trimmed = value?.trim();
+  if (!trimmed) return null;
+  const numeric = Number(trimmed);
+  if (Number.isFinite(numeric)) return numeric;
+  const parsed = Date.parse(trimmed);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function builderEditorSavedRecently(args: {
+  liveLastUpdated: number | string | null;
+  baselineLastUpdated: string | null | undefined;
+  now: string;
+}) {
+  const live = timestampMs(args.liveLastUpdated);
+  const now = timestampMs(args.now);
+  if (live === null || now === null) return false;
+  if (live === timestampMs(args.baselineLastUpdated)) return false;
+  const age = now - live;
+  return (
+    age < BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS &&
+    age > -BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS
+  );
+}
+
 export function builderArticleAutosaveLiveStop(args: {
   liveState: BuilderCmsEntryLiveState;
   baselineValues: Record<string, DocumentPropertyValue> | undefined;
+  baselineLastUpdated: string | null | undefined;
+  now: string;
 }): BuilderArticleAutosaveStop | null {
   if (!args.liveState.exists) return null;
   if (
@@ -71,7 +101,12 @@ export function builderArticleAutosaveLiveStop(args: {
   }
   if (
     args.liveState.hasAutosaves === true &&
-    readBuilderCmsUnpublishedChanges(args.baselineValues).state !== "pending"
+    readBuilderCmsUnpublishedChanges(args.baselineValues).state !== "pending" &&
+    builderEditorSavedRecently({
+      liveLastUpdated: args.liveState.lastUpdated,
+      baselineLastUpdated: args.baselineLastUpdated,
+      now: args.now,
+    })
   ) {
     return {
       errorCode: "builder_autosave_editor_changes",

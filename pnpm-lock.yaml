@@ -3242,6 +3242,9 @@ importers:
       '@agent-native/agentkit':
         specifier: workspace:*
         version: link:../agentkit
+      '@agent-native/design-system':
+        specifier: workspace:*
+        version: link:../design-system
       '@agent-native/toolkit':
         specifier: workspace:*
         version: link:../toolkit
@@ -5902,7 +5905,7 @@ importers:
     dependencies:
       '@agent-native/core':
         specifier: ^0.219.0
-        version: 0.219.0(8f5db89024ba9dced1e320d25b45562b)
+        version: 0.219.0(733dc8aba90458bece27834cd96424ce)
       postgres:
         specifier: ^3.4.9
         version: 3.4.9
@@ -8282,6 +8285,9 @@ packages:
 
   '@agent-native/agentkit@0.219.0':
     resolution: {integrity: sha512-aMCbnImC617tDfQrEyUuSy5gbdaBILacVgnHBIVYF5jikIWqCIUyYHvQMvhNCsMYlrcjkWBL9Y7ETs3ub5Cm5w==}
+
+  '@agent-native/core-corpus@0.237.2':
+    resolution: {integrity: sha512-5zQ0tMLtisuhcVKPRvC9JaK/YfkbqhH6DxFW1tdFGT0G7PTIQ19/1/Zu2xXxEqz+8za74TA1le8J+yw+joy1RQ==}
 
   '@agent-native/core@0.219.0':
     resolution: {integrity: sha512-twQ73+RmBujEvC4O1ezowkADUK83jfMO71E7KMqBbNENWbItZfBmS1czOEtT1MVEgyZOFRtrQ0lyCQBgpSFWTA==}
@@ -26276,7 +26282,10 @@ snapshots:
       '@ag-ui/core': 0.0.59
       '@noble/hashes': 2.4.0
 
-  '@agent-native/core@0.219.0(8f5db89024ba9dced1e320d25b45562b)':
+  '@agent-native/core-corpus@0.237.2':
+    optional: true
+
+  '@agent-native/core@0.219.0(733dc8aba90458bece27834cd96424ce)':
     dependencies:
       '@agent-native/agentkit': 0.219.0
       '@agent-native/recap-cli': 0.5.88(playwright@1.63.0)
@@ -26331,6 +26340,7 @@ snapshots:
       yjs: 13.6.33
       zod: 4.6.7
     optionalDependencies:
+      '@agent-native/core-corpus': 0.237.2
       '@ai-sdk/anthropic': 3.0.86(zod@4.6.7)
       '@ai-sdk/cohere': 3.0.39(zod@4.6.7)
       '@ai-sdk/google': 3.0.152(zod@4.6.7)

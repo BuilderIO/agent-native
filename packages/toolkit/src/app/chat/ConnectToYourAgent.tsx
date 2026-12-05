@@ -1,7 +1,6 @@
+import { appBasePath } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
-import { useLab } from "@agent-native/core/client/labs/use-lab";
 import { useMcpConnectIdentity } from "@agent-native/core/client/mcp-connect-identity";
-import { CONNECT_TO_YOUR_AGENT_LAB } from "@agent-native/core/labs/core-labs";
 import { buildConnectAgentPrompt } from "@agent-native/core/shared/mcp-connect-content";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import { DropdownMenuItem } from "@agent-native/toolkit/ui/dropdown-menu";
@@ -28,7 +27,13 @@ export type ConnectToYourAgentCopyStatus = "idle" | "copied" | "error";
 
 function currentBrowserPath(): string {
   if (typeof window === "undefined") return "/";
-  return `${window.location.pathname}${window.location.search}` || "/";
+  const { pathname, search } = window.location;
+  const basePath = appBasePath();
+  const path =
+    pathname === basePath || pathname.startsWith(`${basePath}/`)
+      ? pathname.slice(basePath.length) || "/"
+      : pathname;
+  return `${path}${search}`;
 }
 
 function fallbackAppName(): string {
@@ -38,17 +43,16 @@ function fallbackAppName(): string {
 
 function fallbackAppUrl(): string {
   if (typeof window === "undefined") return "";
-  return window.location.origin;
+  return `${window.location.origin}${appBasePath()}`;
 }
 
 export function useConnectToYourAgentEnabled(): boolean {
-  const externalHost = useExternalAgentHost();
-  const labEnabled = useLab(CONNECT_TO_YOUR_AGENT_LAB);
-  return externalHost === null && labEnabled;
+  return useExternalAgentHost() === null;
 }
 
 export function useCopyConnectAgentPrompt(options?: {
   notifyToast?: boolean;
+  currentPath?: string;
 }): {
   status: ConnectToYourAgentCopyStatus;
   copyPrompt: () => Promise<boolean>;
@@ -76,7 +80,7 @@ export function useCopyConnectAgentPrompt(options?: {
     const prompt = buildConnectAgentPrompt({
       appName: identityData?.appName || fallbackAppName(),
       appUrl,
-      currentPath: currentBrowserPath(),
+      currentPath: options?.currentPath ?? currentBrowserPath(),
     });
     const copied = await writeClipboardText(prompt);
     if (timerRef.current !== null) {
@@ -98,23 +102,33 @@ export function useCopyConnectAgentPrompt(options?: {
       timerRef.current = null;
     }, COPIED_RESET_MS);
     return copied;
-  }, [identityData?.appName, identityData?.appUrl, options?.notifyToast, t]);
+  }, [
+    identityData?.appName,
+    identityData?.appUrl,
+    options?.currentPath,
+    options?.notifyToast,
+    t,
+  ]);
 
   return { status, copyPrompt };
 }
 
 export interface ConnectToYourAgentPillProps {
   variant?: ConnectToYourAgentPillVariant;
+  currentPath?: string;
   className?: string;
 }
 
 function ConnectToYourAgentPillInner({
   variant = "hero",
+  currentPath,
   className,
 }: ConnectToYourAgentPillProps) {
   const enabled = useConnectToYourAgentEnabled();
   const t = useT();
-  const { status, copyPrompt } = useCopyConnectAgentPrompt();
+  const { status, copyPrompt } = useCopyConnectAgentPrompt(
+    currentPath === undefined ? undefined : { currentPath },
+  );
 
   if (!enabled) return null;
 

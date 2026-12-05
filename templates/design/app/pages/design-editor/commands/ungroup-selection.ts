@@ -111,23 +111,27 @@ export function runUngroupSelection({
 }: UngroupSelectionArgs) {
   trace("structure", "ungroup", { layers: selectedLayerIdsState.length });
   if (!canEditDesign || !activeFile) return;
-  const selectedRuntimeLayerIds = selectedLayerIdsState.filter(
-    (layerId) => codeLayerOwnerByNodeIdRef.current.get(layerId)?.runtimeOnly,
+  const fileIds = new Set(files.map((file) => file.id));
+  const targetIds = selectedLayerIdsState.filter(
+    (id) => !id.startsWith("__") && !fileIds.has(id),
   );
-  if (selectedRuntimeLayerIds.length > 0) {
-    sendRuntimeLayerSemanticHandoff("ungroup", selectedRuntimeLayerIds);
+  if (targetIds.length === 0) return;
+  const owners = targetIds.map((id) =>
+    codeLayerOwnerByNodeIdRef.current.get(id),
+  );
+  if (owners.some((owner) => owner && owner.fileId !== activeFile.id)) return;
+  if (owners.some((owner) => owner?.runtimeOnly)) {
+    if (owners.every((owner) => owner?.runtimeOnly)) {
+      sendRuntimeLayerSemanticHandoff("ungroup", targetIds);
+    }
     return;
   }
   const initialContent = getFreshActiveContent();
   const source = { kind: "design-file" as const, fileId: activeFile.id };
-  const fileIds = new Set(files.map((f) => f.id));
   const activeNodeIdSet = buildActiveFileNodeIdSet(
     buildCodeLayerProjection(initialContent, { source }),
   );
-  const targetIds = selectedLayerIdsState.filter(
-    (id) => !id.startsWith("__") && !fileIds.has(id) && activeNodeIdSet.has(id),
-  );
-  if (targetIds.length === 0) return;
+  if (!targetIds.every((id) => activeNodeIdSet.has(id))) return;
   if (
     dispatchLinkedComponentStructure({
       content: initialContent,

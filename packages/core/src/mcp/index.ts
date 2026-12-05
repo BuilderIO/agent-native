@@ -42,6 +42,7 @@ export {
 export {
   embedApp,
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
+  type EmbedAppDisplay,
   type EmbedAppOptions,
 } from "./embed-app.js";
 export {

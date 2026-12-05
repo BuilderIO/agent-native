@@ -346,6 +346,120 @@ describe("Builder MDX conversion", () => {
     expect(builderBlocksHash(changedNestedText)).not.toBe(baseline);
   });
 
+  it("hashes a body Builder's editor saved, with its empty isRSC fields, the same as the body Content wrote", () => {
+    const textBlock = (id: string, text: string | null) => ({
+      "@type": "@builder.io/sdk:Element",
+      "@version": 2,
+      id,
+      component: { name: "Text", options: { text } },
+      responsiveStyles: {
+        large: {
+          display: "flex",
+          flexDirection: "column",
+          position: "relative",
+        },
+      },
+    });
+    const cell = (id: string, text: string) => ({
+      content: [
+        {
+          "@type": "@builder.io/sdk:Element",
+          "@version": 2,
+          id,
+          component: { name: "Text", options: { text } },
+        },
+      ],
+    });
+    const body = (lastText: string | null) => [
+      textBlock(
+        "builder-mdx-2g9ut30zyfx",
+        "<p>First line of the paragraph.<br>Second line after Shift+Enter.</p>",
+      ),
+      {
+        "@type": "@builder.io/sdk:Element",
+        "@version": 2,
+        id: "builder-mdx-table-1mio8yh9ski",
+        component: {
+          name: "Material Table",
+          options: {
+            headColumns: [{ label: "Tool" }, { label: "Use" }],
+            bodyRows: [
+              {
+                columns: [
+                  cell("builder-mdx-cell-0yoryrcwwde", "<p>Content</p>"),
+                  cell(
+                    "builder-mdx-cell-1hnrn4ishlj",
+                    "<p>Writing<br>and editing</p>",
+                  ),
+                ],
+              },
+              {
+                columns: [
+                  cell("builder-mdx-cell-2exisuqd144", "<p>Builder</p>"),
+                  cell("builder-mdx-cell-2e9mq0d6qho", "<p>Publishing</p>"),
+                ],
+              },
+            ],
+            density: "comfortable",
+          },
+        },
+        responsiveStyles: { large: { marginTop: "20px" } },
+      },
+      textBlock("builder-mdx-1smm3al78un", lastText),
+    ];
+    const savedInEditor = (blocks: unknown[]) =>
+      JSON.parse(
+        JSON.stringify(blocks, (key, value: unknown) =>
+          key === "component" && value && typeof value === "object"
+            ? { ...value, isRSC: null }
+            : value,
+        ),
+      ) as unknown[];
+    const baseline = builderBlocksHash(body("<p>The last paragraph.</p>"));
+    const editorSaved = savedInEditor(body("<p>The last paragraph.</p>"));
+
+    expect(JSON.stringify(editorSaved).match(/"isRSC":null/g)).toHaveLength(7);
+    expect(builderBlocksHash(editorSaved)).toBe(baseline);
+    const edited = body("<p>The last paragraph, edited in Builder.</p>");
+    expect(builderBlocksHash(savedInEditor(edited))).not.toBe(baseline);
+    expect(builderBlocksHash(savedInEditor(body(null)))).not.toBe(baseline);
+  });
+
+  it("still counts a null anywhere but on a Builder component's isRSC", () => {
+    const tableWithRow = (row: Record<string, unknown>) => [
+      {
+        "@type": "@builder.io/sdk:Element",
+        id: "table",
+        component: { name: "Table", options: { rows: [row] } },
+      },
+    ];
+    const authoredNull = tableWithRow({ Name: "A", Notes: null });
+    expect(builderBlocksHash(authoredNull)).not.toBe(
+      builderBlocksHash(tableWithRow({ Name: "A" })),
+    );
+
+    const text = (
+      component: Record<string, unknown>,
+      block: Record<string, unknown> = {},
+    ) => [
+      {
+        "@type": "@builder.io/sdk:Element",
+        id: "text",
+        component: {
+          name: "Text",
+          options: { text: "<p>Hi</p>" },
+          ...component,
+        },
+        ...block,
+      },
+    ];
+    const plain = builderBlocksHash(text({}));
+    expect(builderBlocksHash(text({ isRSC: null }))).toBe(plain);
+    expect(builderBlocksHash(text({ isRSC: true }))).not.toBe(plain);
+    expect(builderBlocksHash(text({}, { isRSC: null }))).not.toBe(plain);
+    expect(builderBlocksHash([null, ...text({})])).not.toBe(plain);
+  });
+
   it("ignores regenerated Builder element ids and symbol revisions", () => {
     const blocks = [
       {
@@ -3316,5 +3430,292 @@ describe("Builder MDX conversion", () => {
 
     expect(result.blocks).toBeNull();
     expect(result.warnings[0]).toContain("changed structure");
+  });
+});
+
+describe("Builder MDX line breaks", () => {
+  const textBlock = (id: string, text: string) => ({
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id,
+    component: { name: "Text", options: { text } },
+  });
+
+  const codeBlock = (id: string, code: string) => ({
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id,
+    component: {
+      name: "Code Block",
+      options: { code, language: "html", dark: true },
+    },
+  });
+
+  async function bundles(blocks: unknown[]) {
+    const article: BuilderContentEntry = {
+      id: "article-line-breaks",
+      model: "blog-article",
+      name: "Article Line Breaks",
+      data: { title: "Article Line Breaks", blocks },
+    };
+    const [readable, lossless] = await Promise.all([
+      builderEntryToReadableMdxBundle(article),
+      builderEntryToMdxBundle(article),
+    ]);
+    const sidecars = Object.fromEntries(
+      Object.entries(lossless.files).filter(
+        ([path]) => path !== lossless.mdx.path,
+      ),
+    );
+    return {
+      readable: readable.mdx.body,
+      lossless: lossless.mdx.body,
+      sidecars,
+    };
+  }
+
+  function texts(blocks: unknown[]) {
+    return blocks.map(
+      (block) =>
+        (block as { component?: { options?: { text?: string } } }).component
+          ?.options?.text,
+    );
+  }
+
+  it("saves a Shift+Enter line break in a paragraph, list, quote and heading", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      [
+        "First line<br>second line",
+        "Two<br><br>breaks and **bold<br>text** and a [link<br>label](https://www.builder.io)",
+        "- one<br>two\n- three",
+        "> quoted<br>reply",
+        "## Heading<br>more",
+        "Spelled <BR> and <br >too",
+      ].join("\n\n"),
+      {},
+    );
+
+    expect(texts(blocks)).toEqual([
+      "<p>First line<br>second line</p>",
+      '<p>Two<br><br>breaks and <strong>bold<br>text</strong> and a <a href="https://www.builder.io">link<br>label</a></p>',
+      "<ul><li>one<br>two</li><li>three</li></ul>",
+      "<blockquote><p>quoted<br>reply</p></blockquote>",
+      "<h2>Heading<br>more</h2>",
+      "<p>Spelled<br>and<br>too</p>",
+    ]);
+  });
+
+  it("keeps a line break typed as text in code, a code fence or an escape", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      [
+        "Inline `a<br>b` code and an escaped \\<br> tag",
+        "```html\n<p>one<br>two</p>\n```",
+        "Code ``` a`<br>`b ``` then prose<br>continues",
+      ].join("\n\n"),
+      {},
+    );
+
+    expect(texts(blocks)[0]).toBe(
+      "<p>Inline <code>a&lt;br&gt;b</code> code and an escaped &lt;br&gt; tag</p>",
+    );
+    expect(blocks[1]).toMatchObject({
+      component: {
+        name: "Code Block",
+        options: { code: "<p>one<br>two</p>", language: "html" },
+      },
+    });
+    expect(texts(blocks)[2]).toContain("&lt;br&gt;");
+    expect(texts(blocks)[2]).toContain("prose<br>continues");
+  });
+
+  it("keeps a <br> MDX reads as text in an expression or a code span over two lines", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      ['a {"<br>"} after', "Use `one\nfoo<br>bar` now<br>here"].join("\n\n"),
+      {},
+    );
+
+    expect(texts(blocks)[0]).toBe("<p>a {&quot;&lt;br&gt;&quot;} after</p>");
+    expect(texts(blocks)[1]).toContain("foo&lt;br&gt;bar");
+    expect(texts(blocks)[1]).toContain("now<br>here");
+  });
+
+  it("saves MDX the rewrite can't parse exactly as before", async () => {
+    await expect(
+      builderMdxBodyToBuilderBlocks("before {/<br>/.source} after", {}),
+    ).resolves.toHaveLength(1);
+  });
+
+  it("keeps a <br> inside a code block's code exactly as written", async () => {
+    const code = "<p>one<br>two</p>\n<p>three<br >four</p>";
+    const { readable, lossless, sidecars } = await bundles([
+      codeBlock("code", code),
+      textBlock("edited", "<p>Old line</p>"),
+    ]);
+
+    const losslessBlocks = await builderMdxBodyToBuilderBlocks(
+      lossless,
+      sidecars,
+    );
+    const merged = await builderReadableBodyToBuilderBlocks({
+      localContent: readable.replace("Old line", "New<br>line"),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(losslessBlocks[0]).toMatchObject({
+      component: { name: "Code Block", options: { code } },
+    });
+    expect(merged.warnings).toEqual([]);
+    expect(merged.blocks?.[0]).toMatchObject({
+      component: { name: "Code Block", options: { code } },
+    });
+    expect(texts(merged.blocks ?? [])[1]).toBe("<p>New<br>line</p>");
+  });
+
+  it("saves a line break in a table cell", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      [
+        '<table header-row="true">',
+        "<tr>",
+        "<td>Name</td>",
+        "</tr>",
+        "<tr>",
+        "<td>first<br>second</td>",
+        "</tr>",
+        "</table>",
+      ].join("\n"),
+      {},
+    );
+
+    expect(blocks).toMatchObject([
+      {
+        component: {
+          name: "Material Table",
+          options: {
+            bodyRows: [
+              {
+                columns: [
+                  {
+                    content: [
+                      {
+                        component: {
+                          options: { text: "<p>first<br>second</p>" },
+                        },
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        },
+      },
+    ]);
+  });
+
+  it("saves a line break in a native Builder table cell in a spelling Content reads back", async () => {
+    const table = (cell: string) =>
+      [
+        "<table>",
+        "<tbody><tr>",
+        `<td>${cell}</td>`,
+        "</tr></tbody>",
+        "</table>",
+      ].join("\n");
+    const first = await bundles([
+      textBlock("table", table("Alpha beta")),
+      textBlock("edited", "<p>Old line</p>"),
+    ]);
+
+    const saved = await builderReadableBodyToBuilderBlocks({
+      localContent: first.readable.replace("Alpha beta", "Alpha<br>beta"),
+      losslessContent: first.lossless,
+      sidecars: first.sidecars,
+    });
+
+    expect(saved.warnings).toEqual([]);
+    expect(texts(saved.blocks ?? [])).toEqual([
+      table("Alpha<br/>beta"),
+      "<p>Old line</p>",
+    ]);
+
+    const synced = await bundles(saved.blocks ?? []);
+    expect(synced.readable).toContain("<td>Alpha<br/>beta</td>");
+    const next = await builderReadableBodyToBuilderBlocks({
+      localContent: synced.readable.replace("Old line", "New line"),
+      losslessContent: synced.lossless,
+      sidecars: synced.sidecars,
+    });
+
+    expect(next.warnings).toEqual([]);
+    expect(texts(next.blocks ?? [])).toEqual([
+      table("Alpha<br/>beta"),
+      "<p>New line</p>",
+    ]);
+  });
+
+  it("keeps a native Builder table with a line break untouched when another block changes", async () => {
+    const table = [
+      "<table>",
+      "<tbody><tr>",
+      "<td>one<br>two</td>",
+      "<td>three<br></br>four</td>",
+      "<td>five<br>\n</br>six</td>",
+      "</tr></tbody>",
+      "</table>",
+    ].join("\n");
+    const { readable, lossless, sidecars } = await bundles([
+      textBlock("table", table),
+      textBlock("edited", "<p>Old line</p>"),
+    ]);
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: readable.replace("Old line", "New line"),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.warnings).toEqual([]);
+    expect(texts(result.blocks ?? [])).toEqual([table, "<p>New line</p>"]);
+  });
+
+  it("saves a line break added to an existing paragraph", async () => {
+    const { readable, lossless, sidecars } = await bundles([
+      textBlock("edited", "<p>Old line</p>"),
+    ]);
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: readable.replace("Old line", "Old<br>line"),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.warnings).toEqual([]);
+    expect(texts(result.blocks ?? [])).toEqual(["<p>Old<br>line</p>"]);
+  });
+
+  it("keeps Builder's own line breaks in blocks Content didn't change", async () => {
+    const kept = [
+      textBlock(
+        "paragraph",
+        '<p class="keep"><strong>Alpha<br>beta</strong></p>',
+      ),
+    ];
+    const { readable, lossless, sidecars } = await bundles([
+      ...kept,
+      textBlock("edited", "<p>Old line</p>"),
+    ]);
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: readable.replace("Old line", "New line"),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.warnings).toEqual([]);
+    expect(texts(result.blocks ?? [])).toEqual([
+      ...texts(kept),
+      "<p>New line</p>",
+    ]);
   });
 });
