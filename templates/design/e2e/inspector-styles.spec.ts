@@ -818,7 +818,9 @@ test("export rows add, remove, and reset when selection changes", async ({
   await expect(suffixInput, "the -2x row is the one removed").toHaveValue("");
   await page.keyboard.press("Escape");
 
-  await exportSection.getByRole("button", { name: "Add export" }).click();
+  const addExport = exportSection.getByRole("button", { name: "Add export" });
+  await addExport.focus();
+  await addExport.press("Enter");
   await expect(removeButtons).toHaveCount(2);
   await select(app, "button");
   await expect(removeButtons).toHaveCount(0);

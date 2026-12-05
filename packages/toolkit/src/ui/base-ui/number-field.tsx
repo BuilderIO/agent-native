@@ -379,8 +379,7 @@ const NumberFieldScrubArea = React.forwardRef<
           }
           const fallback =
             direction === "vertical" ? move.clientY - y : move.clientX - x;
-          const movement =
-            move[axis] || (doc.pointerLockElement ? 0 : fallback);
+          const movement = fallback || move[axis];
           const total = movement + remainder;
           const pixels = Math.trunc(total);
           remainder = total - pixels;

@@ -172,7 +172,7 @@ test("the zoom percentage input updates the overview canvas scale", async ({
   await openScreenAtOrigin(app);
   const zoomControl = page.getByRole("button", { name: /^\d+%$/ }).first();
   await zoomControl.click();
-  const zoomInput = page.getByRole("textbox", { name: "Zoom", exact: true });
+  const zoomInput = page.getByRole("textbox", { name: "Zoom percentage" });
   await zoomInput.fill("25%");
   await zoomInput.press("Enter");
 
@@ -192,7 +192,7 @@ test("clearing the zoom percentage keeps the current overview scale", async ({
   const beforeZoomQuery = new URL(page.url()).searchParams.get("zoom");
   const zoomControl = page.getByRole("button", { name: /^\d+%$/ }).first();
   await zoomControl.click();
-  const zoomInput = page.getByRole("textbox", { name: "Zoom", exact: true });
+  const zoomInput = page.getByRole("textbox", { name: "Zoom percentage" });
   await zoomInput.fill("");
   await zoomInput.press("Enter");
 

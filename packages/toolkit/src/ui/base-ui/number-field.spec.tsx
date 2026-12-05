@@ -337,6 +337,36 @@ describe("Number Field part", () => {
     );
   });
 
+  it("measures a scrub by pointer travel when the reported movement disagrees with it", () => {
+    const commit = vi.fn();
+    render(
+      <NumberField
+        aria-label="Width"
+        defaultValue={40}
+        onValueCommitted={commit}
+      >
+        <NumberFieldScrubArea>
+          <label>Width</label>
+        </NumberFieldScrubArea>
+      </NumberField>,
+    );
+    fireEvent.pointerDown(screen.getByText("Width"), {
+      pointerId: 7,
+      button: 0,
+      clientX: 80,
+    });
+    fireEvent.pointerMove(window, {
+      pointerId: 7,
+      clientX: 85,
+      movementX: -1308,
+    });
+    fireEvent.pointerUp(window, { pointerId: 7, clientX: 85 });
+    expect(screen.getByRole("textbox", { name: "Width" })).toHaveProperty(
+      "value",
+      "45",
+    );
+  });
+
   it("cancels once when a controlled field becomes read-only during a scrub", async () => {
     const cancel = vi.fn();
     const commit = vi.fn();

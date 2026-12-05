@@ -146,7 +146,7 @@ export function useLoadingScreenHold(
     if (phase !== "loading" || startedAt.current === null) return;
     const shown = Date.now() - startedAt.current - LOADING_REVEAL_MS;
     setPhase(shown <= 0 ? "done" : "holding");
-  }, [loading, phase]);
+  });
 
   useEffect(() => {
     if (phase !== "holding" || startedAt.current === null) return;
