@@ -142,10 +142,14 @@ export function isGPTReasoningModel(model: string) {
   return /^gpt-[56]/.test(id) || /^o\d/.test(id);
 }
 
+export function isGPTSolOrAstraModel(model: string) {
+  const id = model.toLowerCase().replace(/^openai\//, "");
+  return /^gpt-[56][\w.-]*-(?:sol|astra)\b/.test(id);
+}
+
 export function acceptsNoReasoningWithTools(model: string | undefined) {
   if (!model) return true;
-  const id = model.toLowerCase().replace(/^openai\//, "");
-  return !/^gpt-[56][\w.-]*-(?:sol|astra)\b/.test(id);
+  return !isGPTSolOrAstraModel(model);
 }
 
 function claudeOpusAtLeast(
@@ -269,11 +273,18 @@ function claudeAcceptsSamplingParams(model: string) {
   return !claudeOpusAtLeast(id, 4, 7);
 }
 
+function gptAcceptsSamplingParams(model: string) {
+  return !isGPTReasoningModel(model) || isGPTSolOrAstraModel(model);
+}
+
 export function allowsSamplingParams(args: {
   model: string | undefined;
   thinkingEnabled: boolean;
 }): boolean {
   if (!args.model) return true;
   if (args.thinkingEnabled) return false;
-  return claudeAcceptsSamplingParams(args.model);
+  return (
+    claudeAcceptsSamplingParams(args.model) &&
+    gptAcceptsSamplingParams(args.model)
+  );
 }
