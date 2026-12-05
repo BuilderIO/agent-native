@@ -612,6 +612,7 @@ export function renderEditorCanvasArea({
         <GenerationStatusCard
           issue={generationIssue}
           retryablePrompt={retryablePrompt?.prompt ?? null}
+          canRetry={Boolean(retryablePrompt)}
           onRetry={handleRetryGeneration}
         />
       ) : viewMode === "overview" || activeFile ? (

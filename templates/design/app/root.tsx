@@ -276,6 +276,7 @@ const designFirstPaintHome: Omit<AppShellFirstPaintHome, "suggestions"> = {
     <div data-design-inline-prompt data-agentkit-composer-size="large">
       <PromptComposer
         {...props}
+        inlineTextAttachments={false}
         autoFocus
         attachmentsEnabled
         className="design-home-prompt-composer-area"

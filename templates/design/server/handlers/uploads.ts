@@ -41,7 +41,7 @@ export function uploadsRootForRuntime(
 }
 
 const UPLOADS_ROOT = uploadsRootForRuntime();
-const MAX_EXTRACTED_TEXT_CHARS = 8_000;
+const MAX_EXTRACTED_TEXT_CHARS = 60_000;
 const TEXT_EXTENSIONS = new Set([
   ".html",
   ".css",
@@ -120,10 +120,14 @@ function hasExpectedSignature(ext: string, data: Uint8Array): boolean {
   return !data.subarray(0, 4096).includes(0);
 }
 
-function truncateExtractedText(text: string): {
+type ExtractedUploadText = {
   textContent?: string;
   textTruncated?: boolean;
-} {
+  textUnreadable?: boolean;
+  textUnsupported?: boolean;
+};
+
+function truncateExtractedText(text: string): ExtractedUploadText {
   const normalized = text.replace(/\0/g, "").trim();
   if (!normalized) return {};
   if (normalized.length <= MAX_EXTRACTED_TEXT_CHARS) {
@@ -135,12 +139,18 @@ function truncateExtractedText(text: string): {
   };
 }
 
-async function extractUploadText(
+export async function extractUploadText(
   ext: string,
   data: Uint8Array,
-): Promise<{ textContent?: string; textTruncated?: boolean }> {
+): Promise<ExtractedUploadText> {
   if (TEXT_EXTENSIONS.has(ext)) {
-    return truncateExtractedText(Buffer.from(data).toString("utf8"));
+    try {
+      return truncateExtractedText(
+        new TextDecoder("utf-8", { fatal: true }).decode(data),
+      );
+    } catch {
+      return { textUnreadable: true };
+    }
   }
 
   if (ext === ".pdf") {
@@ -150,11 +160,11 @@ async function extractUploadText(
       const result = await pdf.getText();
       return truncateExtractedText(result.text ?? "");
     } catch {
-      return {};
+      return { textUnreadable: true };
     }
   }
 
-  return {};
+  return ext === ".docx" || ext === ".pptx" ? { textUnsupported: true } : {};
 }
 
 type UploadedFileResult = {
@@ -165,6 +175,8 @@ type UploadedFileResult = {
   size: number;
   textContent?: string;
   textTruncated?: boolean;
+  textUnreadable?: boolean;
+  textUnsupported?: boolean;
 };
 
 type InternalUploadedFileResult = UploadedFileResult & {

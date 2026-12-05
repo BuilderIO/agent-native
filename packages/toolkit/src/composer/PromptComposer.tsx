@@ -92,6 +92,7 @@ import type {
   SlashCommand,
 } from "./types.js";
 
+const ATTACHMENT_ONLY_MESSAGE = "Use the attached context.";
 const MAX_INLINE_TEXT_FILE_CHARS = 60_000;
 
 /**
@@ -525,6 +526,7 @@ export async function buildPromptComposerSubmission(options: {
 }): Promise<{ text: string; files: File[] }> {
   const files: File[] = [];
   const pastedTextBlocks: string[] = [];
+  const pastedTextAttachmentBlocks: string[] = [];
   const rawText = options.text;
 
   for (const att of options.attachments ?? []) {
@@ -532,8 +534,16 @@ export async function buildPromptComposerSubmission(options: {
     if ("file" in a && a.file instanceof File) {
       const file = a.file;
       if (isPastedTextAttachmentName(file.name)) {
+        if (options.inlineTextAttachments === false) {
+          files.push(file);
+          continue;
+        }
         try {
-          pastedTextBlocks.push(await file.text());
+          const text = await file.text();
+          pastedTextBlocks.push(text);
+          pastedTextAttachmentBlocks.push(
+            formatInlineTextFile(file.name, text),
+          );
         } catch {
           files.push(file);
         }
@@ -543,9 +553,9 @@ export async function buildPromptComposerSubmission(options: {
           isInlineableTextFile(file)
         ) {
           try {
-            pastedTextBlocks.push(
-              formatInlineTextFile(file.name, await file.text()),
-            );
+            const text = formatInlineTextFile(file.name, await file.text());
+            pastedTextBlocks.push(text);
+            pastedTextAttachmentBlocks.push(text);
           } catch {
             // Keep the upload path fallback below.
           }
@@ -560,10 +570,18 @@ export async function buildPromptComposerSubmission(options: {
     }
   }
 
+  const attachmentOnlyText =
+    !rawText.trim() &&
+    (pastedTextAttachmentBlocks.length > 0 || files.some(isInlineableTextFile));
+
   return {
-    text: pastedTextBlocks.length
-      ? [rawText.trim(), ...pastedTextBlocks].filter(Boolean).join("\n\n")
-      : rawText,
+    text: attachmentOnlyText
+      ? [ATTACHMENT_ONLY_MESSAGE, ...pastedTextAttachmentBlocks]
+          .filter(Boolean)
+          .join("\n\n")
+      : pastedTextBlocks.length
+        ? [rawText.trim(), ...pastedTextBlocks].filter(Boolean).join("\n\n")
+        : rawText,
     files,
   };
 }
@@ -1206,12 +1224,6 @@ function PromptComposerInner({
       attachments?: ReadonlyArray<unknown>,
       submitOptions?: TiptapComposerSubmitOptions,
     ) => {
-      // PromptComposer hosts (NewWorkspaceAppFlow, create-extension, create-deck,
-      // …) submit a single string prompt — they don't run the assistant-ui
-      // attachment send pipeline. TiptapComposer auto-converts large pastes
-      // into a "Pasted text" chip, which would otherwise disappear into an
-      // unprocessed File. Inline the chip body back into the prompt text so
-      // newlines and full content survive the round-trip.
       const { text: finalText, files } = await buildPromptComposerSubmission({
         text,
         attachments,

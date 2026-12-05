@@ -23,6 +23,7 @@ export {
   type AgentSelectionStateItem,
 } from "./agent-selection.js";
 export { agentEnv, type EnvVar } from "./agent-env.js";
+export { ATTACHMENT_ONLY_MESSAGE } from "./attachment-only-message.js";
 export {
   ACTION_BROWSER_PERSIST_ALLOW,
   ACTION_BROWSER_PERSIST_HEADER,

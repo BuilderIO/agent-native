@@ -67,6 +67,8 @@ export interface UploadedFile {
   size: number;
   textContent?: string;
   textTruncated?: boolean;
+  textUnreadable?: boolean;
+  textUnsupported?: boolean;
   dataUrl?: string;
 }
 

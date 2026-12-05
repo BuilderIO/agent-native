@@ -28,6 +28,12 @@ vi.mock("@/pages/design-editor/generation-prompt-directives", () => ({
   imageAttachmentsFromUploadedFiles: vi.fn(() => []),
 }));
 
+import {
+  ATTACHMENT_ONLY_DIRECTIVE,
+  ATTACHMENT_ONLY_MESSAGE,
+} from "@/lib/attachment-only-generation";
+import { designGenerationDirectives } from "@/pages/design-editor/generation-prompt-directives";
+
 import { runStartRetryGeneration } from "./start-retry-generation";
 
 function createArgs(
@@ -250,6 +256,63 @@ describe("runStartRetryGeneration auto retry", () => {
 
     expect(JSON.stringify(vi.mocked(args.agentSubmit).mock.calls)).toContain(
       "place-figma-frames",
+    );
+  });
+});
+
+describe("runStartRetryGeneration attachment-only retry", () => {
+  const files = [
+    {
+      path: "prompt.txt",
+      originalName: "prompt.txt",
+      filename: "prompt.txt",
+      type: "text/plain",
+      size: 12,
+    },
+  ];
+
+  beforeEach(() => vi.clearAllMocks());
+
+  it("resubmits the shared attachment-only message without a design request", async () => {
+    const args = createArgs();
+
+    await runStartRetryGeneration(
+      args,
+      { prompt: ATTACHMENT_ONLY_MESSAGE, files },
+      2,
+      "manual",
+    );
+
+    const [message, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
+    expect(message).toBe(ATTACHMENT_ONLY_MESSAGE);
+    expect(context).not.toContain("User request:");
+    expect(context).not.toContain("wants to fill it with design files");
+    expect(context).toContain(ATTACHMENT_ONLY_DIRECTIVE);
+    expect(context).not.toContain("Use the `generate-design");
+    expect(designGenerationDirectives).not.toHaveBeenCalled();
+    for (const [, patch] of mocks.patchPendingGeneration.mock.calls) {
+      expect(patch).toHaveProperty("prompt", ATTACHMENT_ONLY_MESSAGE);
+    }
+  });
+
+  it("keeps typed text as the request when a file is attached", async () => {
+    const args = createArgs();
+
+    await runStartRetryGeneration(
+      args,
+      { prompt: "Make a pricing page", files },
+      2,
+      "manual",
+    );
+
+    const [message, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
+    expect(message).toBe("Make a pricing page");
+    expect(context).toContain('User request: "Make a pricing page"');
+    expect(context).not.toContain(ATTACHMENT_ONLY_DIRECTIVE);
+    expect(designGenerationDirectives).toHaveBeenCalledWith(
+      "design-1",
+      0,
+      "Make a pricing page",
     );
   });
 });

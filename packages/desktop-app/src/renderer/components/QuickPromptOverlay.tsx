@@ -506,6 +506,7 @@ export default function QuickPromptOverlay({
       ) : null}
       <PromptComposer
         autoFocus
+        inlineTextAttachments={false}
         attachmentsEnabled
         className="quick-prompt-overlay__composer"
         composerRef={composerRef}

@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button";
 export interface GenerationStatusCardProps {
   issue: string | null;
   retryablePrompt: string | null;
+  canRetry: boolean;
   onRetry: () => void;
 }
 
 export function GenerationStatusCard({
   issue,
   retryablePrompt,
+  canRetry,
   onRetry,
 }: GenerationStatusCardProps) {
   const t = useT();
@@ -26,7 +28,7 @@ export function GenerationStatusCard({
             {`"${retryablePrompt}"`}
           </p>
         ) : null}
-        {retryablePrompt ? (
+        {canRetry ? (
           <Button
             size="sm"
             className="cursor-pointer rounded-md"

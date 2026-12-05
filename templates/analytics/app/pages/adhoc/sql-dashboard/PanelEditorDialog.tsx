@@ -776,6 +776,7 @@ function PanelEditorContent({
           <Label>{t("panelEditor.whatToChart")}</Label>
           <PromptComposer
             contextMenuItems={contextMenuItems}
+            inlineTextAttachments={false}
             requireAgentEngine
             disabled={isGenerating}
             placeholder={t("panelEditor.promptPlaceholder")}

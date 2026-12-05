@@ -39,6 +39,23 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
       lines.push(
         `Extracted text${file.textTruncated ? " (truncated)" : ""}:\n${text}`,
       );
+      if (file.textTruncated) {
+        lines.push(
+          `Only the first ${text.length} characters were extracted and the rest of this file was not read; say so rather than guessing at it.`,
+        );
+      }
+    } else if (file.textUnreadable) {
+      lines.push(
+        "Extracted text: unavailable (the file's text could not be read); say so rather than guessing at its contents.",
+      );
+    } else if (file.textUnsupported) {
+      lines.push(
+        "Extracted text: unavailable (this file format was not extracted); say so rather than guessing at its contents.",
+      );
+    } else if (!file.type.startsWith("image/")) {
+      lines.push(
+        "Extracted text: none (the file is empty or has no extractable text); say so rather than guessing at its contents.",
+      );
     }
   });
 
