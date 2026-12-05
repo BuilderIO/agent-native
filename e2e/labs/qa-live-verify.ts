@@ -347,7 +347,11 @@ class QaSignInError extends Error {
   }
 }
 
-/** What the page showed when sign-in stopped at the given stage. */
+async function bestEffort<T>(work: Promise<T>): Promise<T | "unavailable"> {
+  // coercion-ok: diagnostics are best effort and the sign-in failure is thrown right after
+  return work.catch(() => "unavailable" as const);
+}
+
 async function collectSignInDiagnostics(
   page: Page,
   stage: SignInStage,
@@ -367,21 +371,21 @@ async function collectSignInDiagnostics(
     cause: (error instanceof Error ? error.message : String(error))
       .split("\n")[0]
       .slice(0, 300),
-    title: await page.title().catch(() => null),
-    text: await page
-      .evaluate(() =>
-        document.body?.innerText.replace(/\s+/g, " ").slice(0, 400),
-      )
-      .catch(() => null),
-    present: await page
-      .evaluate(
+    title: await bestEffort(page.title()),
+    text: await bestEffort(
+      page.evaluate(() =>
+        document.body.innerText.replace(/\s+/g, " ").slice(0, 400),
+      ),
+    ),
+    present: await bestEffort(
+      page.evaluate(
         (selectors) =>
           Object.fromEntries(
             selectors.map((s) => [s, !!document.querySelector(s)]),
           ),
         Object.values(QA_SIGN_IN_SELECTORS),
-      )
-      .catch(() => null),
+      ),
+    ),
   };
   return diagnostics;
 }

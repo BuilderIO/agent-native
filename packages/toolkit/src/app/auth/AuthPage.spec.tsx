@@ -339,8 +339,6 @@ describe("AuthPage", () => {
   });
 
   it("renders every selector the live QA harness drives to sign in", async () => {
-    // e2e/labs/qa-live-verify.ts signs in through this page on production
-    // hosts. When one of these ids moves, live verification goes blind.
     const { QA_SIGN_IN_PATH, QA_SIGN_IN_SELECTORS } =
       await import("../../../../../e2e/labs/qa-sign-in-selectors.ts");
     const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
