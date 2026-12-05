@@ -16,6 +16,7 @@ import {
   verificationLinkFor,
   waitForVerificationEmail,
 } from "../lib/mailosaur";
+import { waitUntilHydrated } from "../../labs/qa-sign-in-ready";
 import { selectedSignupTargets } from "../lib/targets";
 
 interface SessionResult {
@@ -214,6 +215,7 @@ for (const target of targets) {
         (message) => ({ status: "fulfilled" as const, message }),
         (error) => ({ status: "rejected" as const, error }),
       );
+      await waitUntilHydrated(page, "#magic-link-submit");
       await page.locator("#m-email").fill(email);
       await page.locator("#magic-link-submit").click({ noWaitAfter: true });
       await expect(page.locator("#magic-link-success")).toBeVisible();
