@@ -1,14 +1,26 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 
-import {
-  assertReadOnlyQaTarget,
-  allowsReadOnlyQaRequest,
-} from "./qa-read-only.ts";
+import * as qaReadOnly from "./qa-read-only.ts";
+
+await test("Calendar-2 fixtures prepare every writable QA target", () => {
+  assert.equal(
+    qaReadOnly.shouldPrepareCalendarQaFixture("calendar-2", false),
+    true,
+  );
+  assert.equal(
+    qaReadOnly.shouldPrepareCalendarQaFixture("calendar-2", true),
+    false,
+  );
+  assert.equal(
+    qaReadOnly.shouldPrepareCalendarQaFixture("forms-2", false),
+    false,
+  );
+});
 
 await test("read-only QA allows authenticated workspace navigation and explicit GET actions", () => {
   assert.doesNotThrow(() =>
-    assertReadOnlyQaTarget({
+    qaReadOnly.assertReadOnlyQaTarget({
       app: "decks-2",
       steps: [
         { goto: "/settings" },
@@ -21,9 +33,13 @@ await test("read-only QA allows authenticated workspace navigation and explicit 
 
 await test("read-only QA rejects unsafe methods, cleanup, and extra auth steps", () => {
   const app = "decks-2";
-  assert.doesNotThrow(() => assertReadOnlyQaTarget({ app }));
+  assert.doesNotThrow(() => qaReadOnly.assertReadOnlyQaTarget({ app }));
   assert.throws(
-    () => assertReadOnlyQaTarget({ app, cleanup: [{ action: "delete-deck" }] }),
+    () =>
+      qaReadOnly.assertReadOnlyQaTarget({
+        app,
+        cleanup: [{ action: "delete-deck" }],
+      }),
     /no cleanup/,
   );
   for (const step of [
@@ -33,7 +49,9 @@ await test("read-only QA rejects unsafe methods, cleanup, and extra auth steps",
     { freshSignIn: true },
     { ifVisible: "button", then: [{ action: "create-deck" }] },
   ]) {
-    assert.throws(() => assertReadOnlyQaTarget({ app, steps: [step] }));
+    assert.throws(() =>
+      qaReadOnly.assertReadOnlyQaTarget({ app, steps: [step] }),
+    );
   }
 });
 
@@ -46,7 +64,7 @@ await test("read-only QA permits only same-origin email-link POSTs during sign-i
     signingIn = false,
     navigation = false,
   ) =>
-    allowsReadOnlyQaRequest(
+    qaReadOnly.allowsReadOnlyQaRequest(
       method,
       new URL(path, origin).href,
       navigation,
