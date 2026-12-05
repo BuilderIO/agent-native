@@ -51,8 +51,8 @@
   .badge[data-size="xs"] {
     height: var(--control-height-1);
     padding: 0 var(--control-padding-x-1);
-    font-size: var(--control-font-size-1);
-    line-height: var(--control-line-height-1);
+    font-size: var(--font-size-0);
+    line-height: var(--line-height-0);
   }
 
   .badge svg {
