@@ -156,7 +156,7 @@ test("completed generation without output stays retryable", async ({
     .poll(() => outputStatusRequested, { timeout: 45_000 })
     .toBe(true);
   const notifications = page.getByRole("region", {
-    name: "Notifications alt+T",
+    name: "Notifications",
   });
   await expect(notifications).toContainText(
     "Generation stopped before creating files. Try again",
@@ -300,7 +300,7 @@ test("completed image edit with saved output shows no failure", async ({
     .poll(() => page.evaluate((key) => sessionStorage.getItem(key), pendingKey))
     .toBeNull();
   const notifications = page.getByRole("region", {
-    name: "Notifications alt+T",
+    name: "Notifications",
   });
   await expect(notifications).not.toContainText("Generation");
   await page.unroute(activeRunRoute);
@@ -433,7 +433,7 @@ test("unknown output verification preserves pending generation without offering 
     .poll(() => outputStatusRequested, { timeout: 45_000 })
     .toBe(true);
   const notifications = page.getByRole("region", {
-    name: "Notifications alt+T",
+    name: "Notifications",
   });
   await expect(notifications).toContainText(
     "Generation may have stopped before creating files.",
