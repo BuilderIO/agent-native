@@ -1503,7 +1503,7 @@ export function useEditorFilesAndSaving({
       {
         designId: id,
         ...(currentPageId ? { pageId: currentPageId } : {}),
-      } as any,
+      },
       {
         onSuccess: () => {
           void queryClient.invalidateQueries({

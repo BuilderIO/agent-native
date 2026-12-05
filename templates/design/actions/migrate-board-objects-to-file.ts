@@ -73,7 +73,7 @@ const sourceFileColumns = {
 async function ensurePageBoardFile(designId: string, pageId: string) {
   const db = getDb();
   const filename = boardFilenameForPage(pageId);
-  const [existing] = await db
+  const existingRows = await db
     .select({ id: schema.designFiles.id })
     .from(schema.designFiles)
     .where(
@@ -83,6 +83,7 @@ async function ensurePageBoardFile(designId: string, pageId: string) {
       ),
     )
     .limit(1);
+  const existing = existingRows.find(() => true);
   if (existing) {
     return {
       designId,
