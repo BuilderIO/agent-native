@@ -378,6 +378,14 @@ await db
   .where(eq(schema.tasks.id, taskId));
 ```
 
+## Annulation des opérations de base de données {#cancellation}
+
+Lorsqu’une action est annulée, `getDb()` et `getDbExec()` empêchent le démarrage de nouvelles instructions ordinaires avant leur acceptation par le pilote. Cette protection n’interrompt pas une instruction déjà acceptée par le pilote ; elle peut encore se terminer.
+
+Les instructions Drizzle en attente dans une file de transaction sont vérifiées à nouveau après l’acquisition de la file : elles ne démarrent donc pas si l’action a été annulée pendant l’attente. Les transactions échouent à la prochaine instruction protégée ou avant le commit. Le pilote peut annuler une transaction dont le callback échoue, mais l’annulation ne garantit pas le retour en arrière d’un travail déjà validé. Le nettoyage nécessaire, notamment le rollback et la restauration du délai d’expiration, continue de s’exécuter.
+
+Ces garanties s’appliquent aux helpers de base de données du framework appelés dans une action. Elles ne couvrent pas l’accès direct au pilote ni le travail démarré hors du contexte de l’action. Pour les effets secondaires personnalisés hors base de données, utilisez `throwIfActionAborted(ctx)` depuis `@agent-native/core/action` ; voir [Contexte d’exécution](/docs/actions-run-context#cancellation).
+
 ## Cadrer les données par utilisateur {#scoping}
 
 Toutes les lectures et écritures sur les tables destinées aux utilisateurs doivent être cadrées à l'utilisateur authentifié. Le framework propose deux modèles selon que les données sont privées ou partageables.

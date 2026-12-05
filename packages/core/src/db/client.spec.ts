@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
+import type { ActionExecutionFrame } from "../action-frame.js";
 import { sql as budgetSql, withSqlBudget } from "./sql.js";
 
 async function resetAppConfig(): Promise<void> {
@@ -2262,6 +2263,59 @@ describe("Neon foreground statement budgets", () => {
       ["SELECT 1", []],
       ["SELECT set_config('statement_timeout', $1, true)", ["0"]],
       ["COMMIT", []],
+    ]);
+    expect(client.release).toHaveBeenCalledWith(undefined);
+  });
+
+  it("rolls back after cancellation without blocking required cleanup", async () => {
+    vi.stubEnv("NETLIFY", "true");
+    const query = vi.fn(async (_sql: string) => ({ rows: [], rowCount: 0 }));
+    const client = { query, release: vi.fn() };
+    const pool = {
+      connect: vi.fn(async () => client),
+      end: vi.fn(async () => {}),
+      on: vi.fn(),
+    };
+    const Pool = vi.fn(function MockPool() {
+      return pool;
+    });
+    vi.doMock("@neondatabase/serverless", () => ({
+      Pool,
+      neon: vi.fn(),
+      neonConfig: {},
+    }));
+
+    const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const exec = await createDbExec({
+      url: "postgresql://user:pass@ep-test.us-east-1.aws.neon.tech/db",
+    });
+    const controller = new AbortController();
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+
+    await expect(
+      actionExecutionStorage!.run(
+        { frame, failures: new WeakMap() },
+        () =>
+          exec.transaction!(async () => {
+            controller.abort();
+          }),
+      ),
+    ).rejects.toMatchObject({ name: "AbortError" });
+
+    expect(query.mock.calls.map(([sql]) => sql)).toEqual([
+      "BEGIN; SET LOCAL idle_in_transaction_session_timeout = 30000",
+      "ROLLBACK",
     ]);
     expect(client.release).toHaveBeenCalledWith(undefined);
   });

@@ -25,6 +25,7 @@ export {
 export {
   defineAction,
   defineActionErrors,
+  throwIfActionAborted,
   type ActionErrors,
   fail,
   type FailOptions,

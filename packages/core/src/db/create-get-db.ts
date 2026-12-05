@@ -4,6 +4,7 @@ import { is, sql, Subquery, WithSubquery } from "drizzle-orm";
 import { PgDatabase, PgDialect, QueryBuilder } from "drizzle-orm/pg-core";
 import type { PgQueryResultHKT } from "drizzle-orm/pg-core";
 
+import { throwIfCurrentActionAborted } from "../action-frame.js";
 import {
   annotateMissingTable,
   dbExecQueryBudget,
@@ -219,6 +220,7 @@ async function withDrizzleTransactionQuery<T>(
   queue: DrizzleTransactionQueryQueue | undefined,
   run: () => Promise<T>,
 ): Promise<T> {
+  throwIfCurrentActionAborted();
   const activeScope = activeDrizzleTransactionScopeForQueue(queue);
   const activeQueue = activeScope?.queue ?? queue;
   if (!activeQueue) return await run();
@@ -231,6 +233,7 @@ async function withDrizzleTransactionQuery<T>(
   try {
     const currentQueue =
       activeDrizzleTransactionScopeForQueue(queue)?.queue ?? queue;
+    throwIfCurrentActionAborted();
     if (currentQueue?.nestedTransactionActive) {
       throw new Error(
         "Cannot use a transaction handle while its nested transaction is active",
@@ -274,17 +277,16 @@ function scopeDrizzlePreparedQuery(
         (prop === "execute" || prop === "all" || prop === "values") &&
         typeof value === "function"
       ) {
-        return (...args: unknown[]) => {
-          // A driver-level hook cannot see this: inside a transaction the
-          // driver is handed a raw client, so the statement is read here.
-          noteSqlStatement(
-            (prepareArgs[0] as { sql?: unknown } | undefined)?.sql,
-          );
-          return withDrizzleTransactionQuery(queue, () => {
+        return (...args: unknown[]) =>
+          withDrizzleTransactionQuery(queue, () => {
+            // A driver-level hook cannot see this: inside a transaction the
+            // driver is handed a raw client, so the statement is read here.
+            noteSqlStatement(
+              (prepareArgs[0] as { sql?: unknown } | undefined)?.sql,
+            );
             const current = resolvePrepared(target);
             return current[prop].apply(current, args);
           });
-        };
       }
       return typeof value === "function" ? value.bind(target) : value;
     },
@@ -317,14 +319,13 @@ function scopeDrizzleSessionQueries(
         (prop === "query" || prop === "queryObjects") &&
         typeof value === "function"
       ) {
-        return (...args: unknown[]) => {
-          noteSqlStatement(args[0]);
-          return withDrizzleTransactionQuery(queue, () => {
+        return (...args: unknown[]) =>
+          withDrizzleTransactionQuery(queue, () => {
+            noteSqlStatement(args[0]);
             const activeScope = activeDrizzleTransactionScopeForQueue(queue);
             const querySession = activeScope?.transaction.session ?? target;
             return querySession[prop].apply(querySession, args);
           });
-        };
       }
       return typeof value === "function" ? value.bind(receiver) : value;
     },
@@ -524,10 +525,12 @@ async function withNestedDrizzleTransaction<T>(
         const nestedQueue = createDrizzleTransactionQueryQueue(activeQueue);
         try {
           await withTransactionStatementTimeout(nested, () => undefined);
-          return await runInActiveDrizzleTransactionScope(
+          const result = await runInActiveDrizzleTransactionScope(
             { queue: nestedQueue, transaction: nested },
             () => run(nested, nestedQueue),
           );
+          throwIfCurrentActionAborted();
+          return result;
         } finally {
           await closeDrizzleTransactionQueryQueue(nestedQueue);
         }
@@ -625,6 +628,8 @@ function drizzleTransactionExec(
         () => {
           inFlight = withDrizzleTransactionQuery(queryQueue, () => {
             if (timedOut) return Promise.resolve(undefined);
+            throwIfCurrentActionAborted();
+            noteSqlStatement(query);
             started = true;
             return executeStatement(statement, remainingMs, () => timedOut);
           });
@@ -635,7 +640,7 @@ function drizzleTransactionExec(
           timedOut = true;
           if (started) terminateNeonTransactionConnection(transaction);
         },
-        { sql: query },
+        { sql: query, noteStatement: false },
       );
     } catch (err) {
       // A caller can catch the timeout and continue, so drain any query already sent.
@@ -689,6 +694,7 @@ function scopeDbExecToDrizzleTransactions<T extends object>(
           if (typeof run !== "function") {
             return value.apply(target, [run, ...args]);
           }
+          throwIfCurrentActionAborted();
           if (!queryQueue) {
             if (activeDrizzleTransactionScopeForQueue()) {
               throw new Error(
@@ -701,23 +707,31 @@ function scopeDbExecToDrizzleTransactions<T extends object>(
                 try {
                   return await withTransactionStatementTimeout(
                     transaction,
-                    () =>
-                      runHoldingPoolConnection(getActivePool?.() ?? pool, () =>
-                        withDbExec(
-                          drizzleTransactionExec(transaction, transactionQueue),
-                          () =>
-                            runInActiveDrizzleTransactionScope(
-                              { queue: transactionQueue, transaction },
-                              () =>
-                                (run as (transaction: any) => unknown)(
-                                  scopeDbExecToDrizzleTransactions(
-                                    transaction,
-                                    transactionQueue,
-                                  ),
-                                ),
+                    async () => {
+                      const result = await runHoldingPoolConnection(
+                        getActivePool?.() ?? pool,
+                        () =>
+                          withDbExec(
+                            drizzleTransactionExec(
+                              transaction,
+                              transactionQueue,
                             ),
-                        ),
-                      ),
+                            () =>
+                              runInActiveDrizzleTransactionScope(
+                                { queue: transactionQueue, transaction },
+                                () =>
+                                  (run as (transaction: any) => unknown)(
+                                    scopeDbExecToDrizzleTransactions(
+                                      transaction,
+                                      transactionQueue,
+                                    ),
+                                  ),
+                              ),
+                          ),
+                      );
+                      throwIfCurrentActionAborted();
+                      return result;
+                    },
                   );
                 } finally {
                   await closeDrizzleTransactionQueryQueue(transactionQueue);

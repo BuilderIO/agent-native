@@ -161,6 +161,22 @@ export default defineAction({
 
 `run()` 維持向後相容：既有僅有一個引數的處理常式，以及只解構 `{ send }` 的處理常式，都能維持不變地繼續運作。
 
+### 取消檢查點 {#cancellation}
+
+透過框架的 `getDb()` 與 `getDbExec()` 發出的資料庫呼叫，會在開始陳述式前自動檢查目前 action 訊號。自訂 action 可使用 `throwIfActionAborted(ctx)`，在非資料庫操作中檢查相同的訊號：
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+在等待中的操作完成後、開始另一個副作用前使用此檢查點；資料庫陳述式不需要在每次呼叫後手動檢查。驅動程式已接受的操作不會被此檢查中斷，仍可能完成。取消不保證會復原已提交的工作。佇列、陳述式與交易的行為請參閱[資料庫取消](/docs/server-database#cancellation)。
+
 ### `caller` 聯合型別 {#caller}
 
 `caller` 是聯合型別 `"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"`：

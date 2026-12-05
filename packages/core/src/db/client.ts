@@ -1334,13 +1334,14 @@ export async function withDbTimeout<T>(
   run: () => Promise<T>,
   ms = dbOpTimeoutMs(),
   onTimeout?: () => void | Promise<void>,
-  query?: { sql: string },
+  query?: { sql: string; noteStatement?: boolean },
 ): Promise<T> {
   // Every statement a driver runs passes here with its text, so a query with
   // none is counted as a write. Counted before it is sent, so a statement
   // still in flight when its failure arrives is already seen.
   throwIfCurrentActionAborted();
-  if (op === "query") noteSqlStatement(query?.sql);
+  if (op === "query" && query?.noteStatement !== false)
+    noteSqlStatement(query?.sql);
   let timer: ReturnType<typeof setTimeout> | undefined;
   let settled = false;
   const finishTelemetry = beginDatabaseOperation(
@@ -2265,13 +2266,16 @@ async function createDbExecInternal(
             const result = await runHoldingPoolConnection(activePool, () =>
               fn(tx),
             );
+            throwIfCurrentActionAborted();
             await queryNeonClient(client, "COMMIT");
             releaseClient();
             return result;
           } catch (err) {
             let rollbackFailed = false;
             try {
-              await queryNeonClient(client, "ROLLBACK");
+              await runOutsideActionInvocation(() =>
+                queryNeonClient(client, "ROLLBACK"),
+              );
             } catch {
               rollbackFailed = true;
             }
@@ -2348,7 +2352,9 @@ async function createDbExecInternal(
         try {
           const result = await conn.begin(async (txSql: any) => {
             const tx = postgresJsTransactionExec(txSql);
-            return fn(tx);
+            const result = await fn(tx);
+            throwIfCurrentActionAborted();
+            return result;
           });
           return result as T;
         } finally {
@@ -2411,7 +2417,11 @@ async function createDbExecInternal(
         const activePool = getPool();
         const result = await activePool.begin(async (txSql: any) => {
           const tx = postgresJsTransactionExec(txSql);
-          return runHoldingPoolConnection(activePool, () => fn(tx));
+          const result = await runHoldingPoolConnection(activePool, () =>
+            fn(tx),
+          );
+          throwIfCurrentActionAborted();
+          return result;
         });
         return result as T;
       },
@@ -2700,6 +2710,7 @@ export function getDbExec(): DbExec {
 
   const proxy: DbExec = {
     async execute(sql) {
+      throwIfCurrentActionAborted();
       assertSchemaMutationAllowed(sql);
       const exec = await initializeProxy();
       Object.assign(proxy, createInitializedProxy(exec));

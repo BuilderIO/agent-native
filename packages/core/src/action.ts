@@ -35,6 +35,7 @@ import {
   currentInvocationEvidence,
   runOutsideActionInvocation,
   takeVouchedEvidence,
+  throwIfCurrentActionAborted,
   withoutWriteObservation,
   type ActionExecutionFrame,
   type ActionExecutionRun,
@@ -101,6 +102,13 @@ import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
 
 export { isOutsideAgentCall } from "./action-caller.js";
+
+export function throwIfActionAborted(
+  context?: Pick<ActionRunContext, "signal">,
+): void {
+  context?.signal?.throwIfAborted();
+  throwIfCurrentActionAborted();
+}
 export {
   ACTION_RECEIPT_SCHEMA_VERSION,
   DOMAIN_EVENT_CONTENT_TYPE,

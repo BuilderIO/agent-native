@@ -13,6 +13,8 @@ import {
 import { drizzle } from "drizzle-orm/postgres-js";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
+import type { ActionExecutionFrame } from "../action-frame.js";
+
 describe("createGetDb pooled transaction scoping", () => {
   afterEach(async () => {
     const { closeDbExec } = await import("./client.js");
@@ -48,6 +50,95 @@ describe("createGetDb pooled transaction scoping", () => {
     expect(attempts).toBe(2);
     await getDb().execute(sql.raw("SELECT * FROM dependency_probe"));
     expect(attempts).toBe(2);
+  });
+
+  it("does not dispatch a Drizzle query queued before action cancellation", async () => {
+    const [{ scopeDbToPoolTransactions }, { actionExecutionStorage }] =
+      await Promise.all([
+        import("./create-get-db.js"),
+        import("../action-frame.js"),
+      ]);
+    let queryStarted!: () => void;
+    const started = new Promise<void>((resolve) => {
+      queryStarted = resolve;
+    });
+    let releaseQuery!: () => void;
+    const released = new Promise<void>((resolve) => {
+      releaseQuery = resolve;
+    });
+    const dispatched: string[] = [];
+    const execute = async (query: any) => {
+      const compiled = query.toQuery();
+      if (compiled.sql.startsWith("WITH previous AS MATERIALIZED")) {
+        return {
+          rows: [{ previous: "0", previous_ms: 0 }],
+          rowCount: 1,
+        };
+      }
+      dispatched.push(compiled.sql);
+      if (compiled.sql === "SELECT cancellation-queue-active") {
+        queryStarted();
+        await released;
+      }
+      return { rows: [], rowCount: 0 };
+    };
+    const session = {
+      execute,
+      query: (query: string, params: unknown[]) =>
+        execute({ toQuery: () => ({ sql: query, params }) }),
+      queryObjects: (query: string, params: unknown[]) =>
+        execute({ toQuery: () => ({ sql: query, params }) }),
+      prepareQuery: (query: any) => ({
+        execute: () => execute(query),
+      }),
+    };
+    const transaction = {
+      session,
+      execute: (query: any) => session.execute(query),
+    };
+    const database = scopeDbToPoolTransactions(
+      {
+        transaction: (run: (tx: any) => Promise<unknown>) => run(transaction),
+      },
+      {},
+    );
+    const controller = new AbortController();
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    const run = actionExecutionStorage!.run(
+      { frame, failures: new WeakMap() },
+      () =>
+        database.transaction(async (tx: any) => {
+          const active = tx.session.query(
+            "SELECT cancellation-queue-active",
+            [],
+          );
+          await started;
+          const queued = tx.session.query(
+            "UPDATE cancellation_queue SET value = 1",
+            [],
+          );
+          controller.abort();
+          releaseQuery();
+          await Promise.all([active, queued]);
+        }),
+    );
+
+    await expect(run).rejects.toThrow(/aborted/i);
+    expect(dispatched).toContain("SELECT cancellation-queue-active");
+    expect(dispatched).not.toContain("UPDATE cancellation_queue SET value = 1");
+
+    await database.transaction((tx: any) =>
+      tx.session.query("SELECT cancellation-queue-control", []),
+    );
+    expect(dispatched).toContain("SELECT cancellation-queue-control");
   });
 
   it("rebuilds the PGlite Drizzle handle after database clients close", async () => {

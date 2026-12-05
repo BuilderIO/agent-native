@@ -423,6 +423,14 @@ await db
   .where(eq(schema.tasks.id, taskId));
 ```
 
+## Cancellation {#cancellation}
+
+When an action is cancelled, `getDb()` and `getDbExec()` stop new ordinary statements before the driver accepts them. A statement already accepted by the driver is not interrupted by this guard and may still complete.
+
+Drizzle statements waiting in a transaction queue are checked again after they acquire the queue, so queued work does not start if the action was cancelled while it waited. Transactions reject at the next guarded statement or before commit. The database driver may roll back a transaction whose callback rejects, but cancellation is not a guarantee that already committed work is undone. Required rollback, timeout reset, and connection cleanup still run.
+
+These guarantees apply to framework database helpers invoked inside a framework action. Direct driver access and work started outside the action context are not covered. For custom non-database side effects, use `throwIfActionAborted(ctx)` from `@agent-native/core/action` at a cooperative checkpoint; see [Run Context](/docs/actions-run-context#cancellation).
+
 ## Scoping Data to Users {#scoping}
 
 All reads and writes against user-facing tables must be scoped to the authenticated user. The framework provides two patterns depending on whether the data is private or shareable.

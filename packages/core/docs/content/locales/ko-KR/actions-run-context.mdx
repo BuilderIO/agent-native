@@ -163,6 +163,22 @@ export default defineAction({
 
 `run()`은 하위 호환을 유지합니다. 기존의 1개 인자 핸들러나 `{ send }`만 구조 분해하는 핸들러도 변경 없이 계속 동작합니다.
 
+### 취소 체크포인트 {#cancellation}
+
+프레임워크의 `getDb()` 및 `getDbExec()`를 통한 데이터베이스 호출은 문장을 시작하기 전에 활성 action 신호를 자동으로 확인합니다. 사용자 지정 action은 `throwIfActionAborted(ctx)`를 사용해 데이터베이스 외 작업에서도 같은 신호를 확인할 수 있습니다.
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+대기 중인 작업 다음이자 다른 부수 효과를 시작하기 전에 이 체크포인트를 사용하세요. 데이터베이스 호출마다 수동으로 검사할 필요는 없습니다. 드라이버가 이미 수락한 작업은 이 검사로 중단되지 않고 완료될 수 있습니다. 취소가 이미 커밋된 작업의 롤백을 보장하지는 않습니다. 대기열, 문장, 트랜잭션 동작은 [데이터베이스 취소](/docs/server-database#cancellation)를 참고하세요.
+
 ### `caller` 유니언 {#caller}
 
 `caller`는 `"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"` 유니언입니다.

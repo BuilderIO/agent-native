@@ -164,6 +164,22 @@ Most actions only ever read `ctx?.userEmail` and `ctx?.orgId`, the [access-contr
 
 `run()` stays backward compatible: existing 1-argument handlers and handlers that only destructure `{ send }` continue to work unchanged.
 
+### Cancellation checkpoints {#cancellation}
+
+Database calls made through the framework's `getDb()` and `getDbExec()` helpers automatically check the active action signal before dispatch. Custom actions can use the same signal for non-database work with `throwIfActionAborted(ctx)`:
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+Use the checkpoint after an awaited operation before starting another side effect; database statements do not need manual checks after each call. An operation already accepted by its driver may continue, and cancellation does not guarantee rollback of committed work. See [Database cancellation](/docs/server-database#cancellation) for queue, statement, and transaction behavior.
+
 ### The `caller` union {#caller}
 
 `caller` is the union `"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"`:

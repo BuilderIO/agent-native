@@ -164,6 +164,22 @@ export default defineAction({
 
 `run()` は後方互換性を保ちます。既存の引数1つのハンドラーや、`{ send }` だけを分割代入するハンドラーは、変更なく動作し続けます。
 
+### キャンセルのチェックポイント {#cancellation}
+
+フレームワークの `getDb()` と `getDbExec()` を使ったデータベース呼び出しは、SQL文の開始前にアクションの有効なシグナルを自動的に確認します。カスタムアクションでは、データベース以外の処理で同じシグナルを使うために `throwIfActionAborted(ctx)` を利用できます。
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+待機した処理の後、次の副作用を開始する前にこのチェックポイントを使います。データベースの各呼び出し後に手動で確認する必要はありません。ドライバーがすでに受け付けた処理はこのチェックで中断されず、そのまま完了する場合があります。キャンセルしても、すでにコミット済みの処理が取り消されるとは限りません。キュー、SQL文、トランザクションの動作については[データベースのキャンセル](/docs/server-database#cancellation)を参照してください。
+
 ### `caller` のユニオン型 {#caller}
 
 `caller` は、`"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"` のユニオン型です。

@@ -373,6 +373,14 @@ await db
   .where(eq(schema.tasks.id, taskId));
 ```
 
+## Cancelamento de operações do banco de dados {#cancellation}
+
+Quando uma action é cancelada, `getDb()` e `getDbExec()` impedem que novas instruções comuns comecem antes de serem aceitas pelo driver. Uma instrução já aceita pelo driver não é interrompida por essa proteção e ainda pode terminar.
+
+Instruções Drizzle aguardando em uma fila de transação são verificadas novamente depois que adquirem a fila; portanto, não começam se a action tiver sido cancelada durante a espera. As transações falham na próxima instrução protegida ou antes do commit. O driver pode reverter uma transação cujo callback falha, mas o cancelamento não garante desfazer trabalho já confirmado. A limpeza necessária, incluindo rollback e restauração do timeout, continua sendo executada.
+
+Essas garantias se aplicam aos helpers de banco de dados do framework chamados dentro de uma action. Acesso direto ao driver e trabalho iniciado fora do contexto da action não são cobertos. Para efeitos colaterais personalizados fora do banco de dados, use `throwIfActionAborted(ctx)` de `@agent-native/core/action`; consulte [Contexto de execução](/docs/actions-run-context#cancellation).
+
 ## Delimitando dados por usuário {#scoping}
 
 Todas as leituras e gravações em tabelas voltadas ao usuário devem ser delimitadas ao usuário autenticado. A estrutura oferece dois padrões, dependendo se os dados são privados ou compartilháveis.
