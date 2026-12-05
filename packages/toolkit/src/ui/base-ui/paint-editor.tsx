@@ -30,6 +30,7 @@ import { observeFieldsetDisabled } from "./observe-fieldset-disabled.js";
 import {
   paintColor,
   paintBackground,
+  type GradientKind,
   type Paint,
   type PaintStop,
   type PaintToken,
@@ -42,6 +43,13 @@ import {
   PopoverTitle,
 } from "./popover.js";
 import { PropertyTokenField, useTokenBinding } from "./property-token.js";
+import {
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from "./select.js";
 import { Slider, SliderControl, SliderTrack, SliderThumb } from "./slider.js";
 
 export { equalPaintStacks, createPaintStackEdit } from "./paint-model.js";
@@ -49,6 +57,7 @@ export { equalPaintStacks, createPaintStackEdit } from "./paint-model.js";
 export {
   paintColor,
   paintBackground,
+  type GradientKind,
   type Paint,
   type PaintColor,
   type PaintToken,
@@ -63,6 +72,10 @@ const english = {
   add: "Add fill",
   solid: "Solid",
   linear: "Linear gradient",
+  radial: "Radial gradient",
+  angular: "Angular gradient",
+  diamond: "Diamond gradient",
+  gradientKind: "Gradient type",
   color: "Color",
   token: "Color token",
   literal: "Custom color",
@@ -86,6 +99,12 @@ const english = {
 };
 export type PaintEditorLabels = typeof english;
 const noTokens: readonly PaintToken[] = [];
+const gradientKinds: readonly GradientKind[] = [
+  "linear",
+  "radial",
+  "angular",
+  "diamond",
+];
 
 /** An ordered list of paints, topmost first. */
 export function PaintList({
@@ -280,11 +299,182 @@ interface GradientProps {
   createId?: () => string;
   labels?: Partial<PaintEditorLabels> | undefined;
   container?: Container;
+  /** The selected stop. Controlled when set; otherwise the first stop is selected. */
+  selectedStopId?: string | undefined;
+  onSelectedStopChange?: ((id: string) => void) | undefined;
+  /** Replaces the selected stop's color field, for a full picker. */
+  renderStop?:
+    | ((
+        stop: PaintStop,
+        change: (next: PaintStop, phase: Phase) => void,
+      ) => React.ReactNode)
+    | undefined;
 }
 function newPaintId() {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
     byte.toString(16).padStart(2, "0"),
   ).join("");
+}
+
+interface GradientBarProps {
+  stops: readonly PaintStop[];
+  tokens?: readonly PaintToken[];
+  onChange: Change<readonly PaintStop[]>;
+  onCancelPreview?: (() => void) | undefined;
+  createId?: () => string;
+  labels?: Partial<PaintEditorLabels> | undefined;
+  selectedStopId: string;
+  onSelectedStopChange: (id: string) => void;
+  disabled?: boolean;
+  /** Draws the ramp without handles: palettes whose positions are not authored. */
+  readOnly?: boolean;
+  /** The fewest stops the bar keeps. */
+  minStops?: number;
+  /** The most stops a press on the bar may reach. */
+  maxStops?: number;
+  /** Runs after a stop is added or removed, with the stop that is now selected. */
+  onStopsEdited?: ((selectedId: string) => void) | undefined;
+}
+
+/**
+ * The ramp of a gradient with a handle for each stop. Drag or arrow-key a
+ * handle to move its stop; press the bar to add a stop there; double-click a
+ * handle or press Delete or Backspace on it to remove it.
+ */
+export function PaintGradientBar({
+  stops,
+  tokens = noTokens,
+  onChange,
+  onCancelPreview,
+  createId = newPaintId,
+  labels,
+  selectedStopId,
+  onSelectedStopChange,
+  disabled = false,
+  readOnly = false,
+  minStops = 2,
+  maxStops = Number.POSITIVE_INFINITY,
+  onStopsEdited,
+}: GradientBarProps) {
+  const copy = { ...english, ...labels };
+  const direction = useDirection();
+  const editStops = usePaintEdit(stops, onChange, onCancelPreview);
+  function positionsChanged(next: readonly number[], phase: Phase) {
+    editStops({
+      phase,
+      value: stops.map((stop, i) => {
+        const offset = requireItem(next, i);
+        return stop.offset === offset ? stop : { ...stop, offset };
+      }),
+    });
+  }
+  function addAt(offset: number) {
+    if (stops.length >= maxStops) return;
+    const nearest = stops.reduce((a, b) =>
+      Math.abs(b.offset - offset) < Math.abs(a.offset - offset) ? b : a,
+    );
+    const newStop = { id: createId(), offset, color: nearest.color };
+    const at = stops.findIndex((s) => s.offset > offset);
+    const next = [...stops];
+    next.splice(at === -1 ? stops.length : at, 0, newStop);
+    onChange(next, "commit");
+    onSelectedStopChange(newStop.id);
+    onStopsEdited?.(newStop.id);
+  }
+  function removeStop(id: string) {
+    if (stops.length <= minStops) return;
+    const at = stops.findIndex((s) => s.id === id);
+    const remaining = stops.filter((s) => s.id !== id);
+    onChange(remaining, "commit");
+    const selected =
+      id === selectedStopId
+        ? requireItem(stops, at === 0 ? 1 : at - 1).id
+        : selectedStopId;
+    onSelectedStopChange(selected);
+    onStopsEdited?.(selected);
+  }
+  const track = `linear-gradient(to ${direction === "rtl" ? "left" : "right"}, ${stops
+    .map(
+      (s) =>
+        `${paintColor(s.color, tokens)} calc(var(--paint-editor-gradient-inset) + (100% - 2 * var(--paint-editor-gradient-inset)) * ${s.offset / 100})`,
+    )
+    .join(", ")})`;
+  return (
+    <Slider
+      value={stops.map((s) => s.offset)}
+      disabled={disabled || readOnly}
+      minStepsBetweenValues={0}
+      thumbCollisionBehavior="none"
+      thumbAlignment="edge"
+      onValueChange={(next) => positionsChanged(next, "preview")}
+      onValueCommitted={(next, details) => {
+        if (
+          details.event.type === "pointercancel" ||
+          details.event.type === "touchcancel"
+        )
+          editStops({ phase: "cancel" });
+        else positionsChanged(next, "commit");
+      }}
+    >
+      <SliderControl
+        onPointerDownCapture={(event) => {
+          const target = event.target as Element;
+          if (
+            readOnly ||
+            disabled ||
+            event.button !== 0 ||
+            target.closest(".paint-editor-stop")
+          )
+            return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          const inset =
+            (event.currentTarget.querySelector<HTMLElement>(
+              ".paint-editor-stop",
+            )?.offsetWidth ?? 0) / 2;
+          if (rect.width <= 2 * inset) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const fraction =
+            (event.clientX - rect.left - inset) / (rect.width - 2 * inset);
+          const placed = direction === "rtl" ? 1 - fraction : fraction;
+          addAt(Math.round(Math.min(1, Math.max(0, placed)) * 1000) / 10);
+        }}
+      >
+        <SliderTrack
+          className="paint-editor-gradient"
+          data-readonly={readOnly || undefined}
+          style={{ "--paint-editor-gradient": track } as React.CSSProperties}
+        >
+          {!readOnly &&
+            stops.map((s, i) => (
+              <SliderThumb
+                className="paint-editor-stop"
+                index={i}
+                key={s.id}
+                aria-label={copy.stop(i)}
+                data-selected={s.id === selectedStopId || undefined}
+                onFocus={() => onSelectedStopChange(s.id)}
+                onPointerDown={() => onSelectedStopChange(s.id)}
+                onDoubleClick={() => removeStop(s.id)}
+                onKeyDown={(event) => {
+                  if (event.key === "Delete" || event.key === "Backspace") {
+                    event.preventDefault();
+                    removeStop(s.id);
+                  }
+                }}
+                style={
+                  {
+                    "--paint-editor-stop-color": paintColor(s.color, tokens),
+                  } as React.CSSProperties
+                }
+              >
+                <span className="paint-editor-stop-color" aria-hidden />
+              </SliderThumb>
+            ))}
+        </SliderTrack>
+      </SliderControl>
+    </Slider>
+  );
 }
 
 /** Gradient stops are ordered by offset and keyed by document identity, including coincident stops. */
@@ -296,28 +486,24 @@ export function PaintGradientStops({
   createId = newPaintId,
   labels,
   container,
+  selectedStopId,
+  onSelectedStopChange,
+  renderStop,
 }: GradientProps) {
   const copy = { ...english, ...labels };
-  const [current, setCurrent] = React.useState(stops[0]?.id);
+  const [own, setOwn] = React.useState(stops[0]?.id);
+  const current = selectedStopId ?? own;
+  const setCurrent = (id: string) => {
+    setOwn(id);
+    onSelectedStopChange?.(id);
+  };
   const index = Math.max(
     0,
     stops.findIndex((s) => s.id === current),
   );
-  const direction = useDirection();
-  const editStops = usePaintEdit(stops, onChange, onCancelPreview);
   if (stops.length < 2)
     throw new Error("A linear paint requires at least two stops.");
   const stop = requireItem(stops, index);
-  const positions = stops.map((s) => s.offset);
-  function positionsChanged(next: readonly number[], phase: Phase) {
-    editStops({
-      phase,
-      value: stops.map((stop, i) => {
-        const offset = requireItem(next, i);
-        return stop.offset === offset ? stop : { ...stop, offset };
-      }),
-    });
-  }
   function replace(next: PaintStop, phase: Phase) {
     onChange(
       stops.map((s) => (s.id === next.id ? next : s)),
@@ -338,43 +524,18 @@ export function PaintGradientStops({
     );
     setCurrent(newStop.id);
   }
-  const track = `linear-gradient(to ${direction === "rtl" ? "left" : "right"}, ${stops.map((s) => paintColor(s.color, tokens) + " " + s.offset + "%").join(", ")})`;
   return (
     <div className="paint-editor-stops">
-      <Slider
-        value={positions}
-        minStepsBetweenValues={0}
-        thumbCollisionBehavior="none"
-        thumbAlignment="edge"
-        onValueChange={(next) => positionsChanged(next, "preview")}
-        onValueCommitted={(next, details) => {
-          if (
-            details.event.type === "pointercancel" ||
-            details.event.type === "touchcancel"
-          )
-            editStops({ phase: "cancel" });
-          else positionsChanged(next, "commit");
-        }}
-      >
-        <SliderControl>
-          <SliderTrack
-            className="paint-editor-gradient"
-            style={{ backgroundImage: track }}
-          >
-            {stops.map((s, i) => (
-              <SliderThumb
-                className="paint-editor-stop"
-                index={i}
-                key={s.id}
-                aria-label={copy.stop(i)}
-                onFocus={() => setCurrent(s.id)}
-                onPointerDown={() => setCurrent(s.id)}
-                style={{ backgroundColor: paintColor(s.color, tokens) }}
-              />
-            ))}
-          </SliderTrack>
-        </SliderControl>
-      </Slider>
+      <PaintGradientBar
+        stops={stops}
+        tokens={tokens}
+        onChange={onChange}
+        onCancelPreview={onCancelPreview}
+        createId={createId}
+        labels={labels}
+        selectedStopId={stop.id}
+        onSelectedStopChange={setCurrent}
+      />
       <div className="paint-editor-controls">
         <PaintNumber
           key={stop.id}
@@ -405,25 +566,30 @@ export function PaintGradientStops({
             title={copy.removeStop}
             disabled={stops.length === 2}
             onClick={() => {
+              const at = stops.findIndex((s) => s.id === stop.id);
               onChange(
                 stops.filter((s) => s.id !== stop.id),
                 "commit",
               );
-              setCurrent(requireItem(stops, index === 0 ? 1 : index - 1).id);
+              setCurrent(requireItem(stops, at === 0 ? 1 : at - 1).id);
             }}
           >
             <IconMinus />
           </IconButton>
         </div>
       </div>
-      <PaintColorField
-        key={stop.id}
-        value={stop.color}
-        onChange={(color) => replace({ ...stop, color }, "commit")}
-        tokens={tokens}
-        container={container}
-        labels={labels}
-      />
+      {renderStop ? (
+        renderStop(stop, replace)
+      ) : (
+        <PaintColorField
+          key={stop.id}
+          value={stop.color}
+          onChange={(color) => replace({ ...stop, color }, "commit")}
+          tokens={tokens}
+          container={container}
+          labels={labels}
+        />
+      )}
     </div>
   );
 }
@@ -545,7 +711,11 @@ export function PaintEditor({
       </MenuTrigger>
       <MenuPopup container={container} align="end">
         <MenuItem onClick={() => add("solid")}>{copy.solid}</MenuItem>
-        <MenuItem onClick={() => add("linear")}>{copy.linear}</MenuItem>
+        {gradientKinds.map((kind) => (
+          <MenuItem key={kind} onClick={() => add(kind)}>
+            {copy[kind]}
+          </MenuItem>
+        ))}
       </MenuPopup>
     </Menu>
   );
@@ -564,12 +734,12 @@ export function PaintEditor({
         <PaintList aria-label={copy.fill}>
           {value.map((paint, i) => {
             const name = copy.layer(
-              paint.kind === "linear" ? copy.linear : copy.solid,
+              paint.kind === "solid" ? copy.solid : copy[paint.kind],
               i,
             );
             const display =
-              paint.kind === "linear"
-                ? copy.linear
+              paint.kind !== "solid"
+                ? copy[paint.kind]
                 : (tokens.find((t) => t.id === paint.color.token)?.label ??
                   paint.color.value);
             const change: Change<Paint> = (next, phase) => {
@@ -604,7 +774,7 @@ export function PaintEditor({
                     }
                     onCancelPreview={onCancelPreview}
                   />
-                  {paint.kind === "linear" && (
+                  {(paint.kind === "linear" || paint.kind === "angular") && (
                     <PaintNumber
                       label={copy.angle}
                       unit="degree"
@@ -616,6 +786,27 @@ export function PaintEditor({
                     />
                   )}
                 </div>
+                {paint.kind !== "solid" && (
+                  <Select
+                    value={paint.kind}
+                    aria-label={copy.gradientKind}
+                    onValueChange={(kind) => {
+                      if (kind !== null && kind !== paint.kind)
+                        change({ ...paint, kind }, "commit");
+                    }}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectPopup container={container}>
+                      {gradientKinds.map((kind) => (
+                        <SelectItem key={kind} value={kind}>
+                          {copy[kind]}
+                        </SelectItem>
+                      ))}
+                    </SelectPopup>
+                  </Select>
+                )}
                 {paint.kind === "solid" ? (
                   <PaintColorField
                     value={paint.color}

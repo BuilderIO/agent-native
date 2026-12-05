@@ -268,6 +268,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io(무료)를 사용하거나 자체 S3 호환 객체 스토리지를 구성하세요.",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io 사용",
   "onboarding.fileStorage.custom": "사용자 지정 키 사용",
+  "onboarding.fileStorage.setUp": "스토리지 설정",
   "onboarding.fileStorage.customDescription":
     "안정적인 공개 URL을 사용하는 S3 호환 버킷을 구성하세요.",
   "onboarding.capability.voiceInput.label": "음성 입력",
@@ -312,6 +313,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "에이전트",
   "common.you": "사용자",
   "agentPanel.mode": "모드",
+  "agentPanel.hostChatFailed": "채팅으로 보내지 못했습니다. 다시 시도하세요.",
+  "agentPanel.hostChatDraft":
+    "이 채팅은 초안을 보관할 수 없습니다. 채팅에 요청을 입력하세요.",
+  "agentPanel.hostChatAttachments":
+    "이 채팅은 이 첨부 파일을 받을 수 없습니다.",
+  "agentPanel.hostChatTextOnly":
+    "텍스트만 보냈습니다. 이 채팅은 첨부 파일을 받을 수 없습니다.",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "키 범위",
   "agentPanel.personalKeyScope": "개인",

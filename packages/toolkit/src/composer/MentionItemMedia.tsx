@@ -94,7 +94,7 @@ export function MentionItemMedia({
   size = "md",
   fallbackIcon = "file",
 }: MentionItemMediaProps) {
-  const { resolvePath = (path) => path } = useComposerRuntimeAdapters();
+  const { resolvePath } = useComposerRuntimeAdapters();
   const renderHostMedia = useContext(MentionMediaRendererContext);
   const hostMedia = renderHostMedia?.({ icon, media, size });
   if (hostMedia !== undefined) return <>{hostMedia}</>;

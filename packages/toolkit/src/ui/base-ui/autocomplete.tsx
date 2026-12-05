@@ -4,6 +4,8 @@ import {
   autocompleteProps,
 } from "@agent-native/design-system";
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { IconChevronDown, IconX } from "@tabler/icons-react";
 import * as React from "react";
 
@@ -20,6 +22,7 @@ import {
 } from "./combobox-parts.js";
 import { partClassName } from "./part-class.js";
 import { splitProps } from "./props.js";
+import { Skeleton } from "./skeleton.js";
 
 type SuggestionItems<Item> =
   | BaseAutocomplete.Root.Props<Item>["items"]
@@ -210,6 +213,59 @@ const AutocompleteItem = React.forwardRef<
   />
 ));
 AutocompleteItem.displayName = "AutocompleteItem";
+
+function createSlot(className: string, tag: "span" | "div" = "span") {
+  return function Slot({ render, ...props }: useRender.ComponentProps<"span">) {
+    return useRender({
+      defaultTagName: tag,
+      render,
+      props: mergeProps<"span">({ className }, props),
+    });
+  };
+}
+
+/**
+ * The thumbnail at the start of a media row, 40 by 32px, in a popup with
+ * `layout="media"`. Images and previews fill it.
+ *
+ * @import import { AutocompleteItemMedia } from "@agent-native/toolkit/ui/base-ui/autocomplete";
+ */
+export const AutocompleteItemMedia = createSlot("autocomplete-item-media");
+
+/** Stacks a media row's title over its subtitle. */
+export const AutocompleteItemText = createSlot("autocomplete-item-text");
+
+/** A media row's name, one line that truncates. */
+export const AutocompleteItemTitle = createSlot("autocomplete-item-title");
+
+/** A muted line under a media row's title, such as when it was last edited. */
+export const AutocompleteItemSubtitle = createSlot(
+  "autocomplete-item-subtitle",
+);
+
+/**
+ * A loading row with the geometry of a media row, so nothing shifts when the
+ * suggestions arrive.
+ *
+ * @import import { AutocompleteItemSkeleton } from "@agent-native/toolkit/ui/base-ui/autocomplete";
+ */
+export function AutocompleteItemSkeleton() {
+  return (
+    <div className="autocomplete-item-skeleton" aria-hidden>
+      <span className="autocomplete-item-media">
+        <Skeleton />
+      </span>
+      <span className="autocomplete-item-text">
+        <span className="autocomplete-item-title">
+          <Skeleton />
+        </span>
+        <span className="autocomplete-item-subtitle">
+          <Skeleton />
+        </span>
+      </span>
+    </div>
+  );
+}
 
 /**
  * Groups related suggestions under an AutocompleteGroupLabel.

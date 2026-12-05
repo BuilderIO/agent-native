@@ -18,8 +18,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "../../../ui/dialog.js";
-import { Skeleton } from "../../../ui/skeleton.js";
-import { Spinner } from "../../../ui/spinner.js";
+import { Skeleton, Spinner } from "../../agentkit/react/controls.js";
 import { DESKTOP_DOWNLOAD_URL } from "../../desktop-download.js";
 import {
   BuilderConnectPopover as DeferredBuilderConnectPopover,

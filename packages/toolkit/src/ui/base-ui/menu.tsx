@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 import { cn } from "../../utils.js";
 import { scopePortal } from "./overlay-scope.js";
 import { partClassName } from "./part-class.js";
+import { usePopupSize } from "./popup-size.js";
 import { splitProps } from "./props.js";
 
 type PositionerProps = Pick<
@@ -52,6 +53,32 @@ const MenuAttributesContext = React.createContext<
 
 const InsideMenuGroup = React.createContext(false);
 
+function useOverflowEdges(node: HTMLDivElement | null, enabled: boolean) {
+  React.useLayoutEffect(() => {
+    if (!node || !enabled) return;
+    const update = () => {
+      const { scrollTop, clientHeight, scrollHeight } = node;
+      node.toggleAttribute("data-overflow-start", scrollTop > 1);
+      node.toggleAttribute(
+        "data-overflow-end",
+        scrollTop + clientHeight < scrollHeight - 1,
+      );
+    };
+    update();
+    node.addEventListener("scroll", update, { passive: true });
+    const observer =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(node);
+    for (const child of Array.from(node.children)) observer?.observe(child);
+    return () => {
+      node.removeEventListener("scroll", update);
+      observer?.disconnect();
+      node.removeAttribute("data-overflow-start");
+      node.removeAttribute("data-overflow-end");
+    };
+  }, [node, enabled]);
+}
+
 const MenuPopupFrame = React.forwardRef<
   HTMLDivElement,
   MenuSubmenuPopupProps & {
@@ -79,34 +106,46 @@ const MenuPopupFrame = React.forwardRef<
       ...props
     },
     ref,
-  ) => (
-    <MenuPortal container={container} keepMounted={keepMounted}>
-      <BaseMenu.Positioner
-        className="menu-positioner"
-        side={side}
-        align={align}
-        sideOffset={sideOffset}
-        alignOffset={alignOffset}
-        collisionPadding={collisionPadding}
-        collisionAvoidance={collisionAvoidance}
-        collisionBoundary={collisionBoundary}
-        arrowPadding={arrowPadding}
-        anchor={anchor}
-        sticky={sticky}
-        positionMethod={positionMethod}
-        disableAnchorTracking={disableAnchorTracking}
-      >
-        <InsideMenuGroup.Provider value={false}>
-          <BaseMenu.Popup
-            ref={ref}
-            {...props}
-            {...attributes}
-            className={partClassName("menu-popup", className)}
-          />
-        </InsideMenuGroup.Provider>
-      </BaseMenu.Positioner>
-    </MenuPortal>
-  ),
+  ) => {
+    const [popup, setPopup] = React.useState<HTMLDivElement | null>(null);
+    useOverflowEdges(popup, attributes["data-size"] === "sm");
+    const setRef = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        setPopup(node);
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref],
+    );
+    return (
+      <MenuPortal container={container} keepMounted={keepMounted}>
+        <BaseMenu.Positioner
+          className="menu-positioner"
+          side={side}
+          align={align}
+          sideOffset={sideOffset}
+          alignOffset={alignOffset}
+          collisionPadding={collisionPadding}
+          collisionAvoidance={collisionAvoidance}
+          collisionBoundary={collisionBoundary}
+          arrowPadding={arrowPadding}
+          anchor={anchor}
+          sticky={sticky}
+          positionMethod={positionMethod}
+          disableAnchorTracking={disableAnchorTracking}
+        >
+          <InsideMenuGroup.Provider value={false}>
+            <BaseMenu.Popup
+              ref={setRef}
+              {...props}
+              {...attributes}
+              className={partClassName("menu-popup", className)}
+            />
+          </InsideMenuGroup.Provider>
+        </BaseMenu.Positioner>
+      </MenuPortal>
+    );
+  },
 );
 MenuPopupFrame.displayName = "MenuPopupFrame";
 
@@ -114,7 +153,13 @@ MenuPopupFrame.displayName = "MenuPopupFrame";
 export function createMenuPopup(defs: MenuPopupDefs, displayName: string) {
   const component = React.forwardRef<HTMLDivElement, MenuPopupProps>(
     (props, ref) => {
-      const [attributes, rest] = splitProps(defs, props);
+      const inherited = usePopupSize();
+      const [attributes, rest] = splitProps(
+        defs,
+        props.size === undefined && inherited
+          ? { ...props, size: inherited }
+          : props,
+      );
       return (
         <MenuAttributesContext.Provider value={attributes}>
           <MenuPopupFrame ref={ref} attributes={attributes} {...rest} />

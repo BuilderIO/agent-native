@@ -1,11 +1,11 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
 import { type NodeRewriteProposal } from "@shared/node-rewrite";
 import { parsePenNodes } from "@shared/pen-path";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { flushSync } from "react-dom";
-import { toast } from "sonner";
 
 import { isShowKeyboardShortcutsHotkey } from "@/hooks/useDesignHotkeys";
 
@@ -37,7 +37,7 @@ import {
   getFocusedScreenNavigationPlan,
 } from "../created-screen-navigation";
 import { isUrlBackedScreen } from "../derive/url-screen";
-import { isRadixOverlayOpen } from "../dom-guards";
+import { hasOpenOverlay, OVERLAY_STATE_ATTRIBUTES } from "../dom-guards";
 import { OVERVIEW_ZOOM_THRESHOLD } from "../editor-constants";
 import {
   INTERACT_ZOOM_FIT,
@@ -287,7 +287,10 @@ export function useEditorModes({
     const pending = queue
       ? queue.dispatchHistory(queue.hasPending() ? () => flushSync(run) : run)
       : run();
-    if (pending) void pending.catch((error) => toast.error(String(error)));
+    if (pending)
+      void pending.catch((error) =>
+        toast.add({ type: "error", title: String(error) }),
+      );
   }, []);
   replayPendingHistoryRef.current = dispatchHistory;
   const handleUndo = useCallback(
@@ -1028,7 +1031,10 @@ export function useEditorModes({
       const nodeId =
         owner.node.dataAttributes["data-agent-native-node-id"] ?? owner.node.id;
       if (!originCanvas) {
-        toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.vectorEditUnsupported"),
+        });
         return true;
       }
       const iframe = getOverviewFrameIframe(owner.fileId);
@@ -1037,7 +1043,10 @@ export function useEditorModes({
         `[data-agent-native-node-id="${safeNodeId}"]`,
       );
       if (!iframe || !element) {
-        toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.vectorEditUnsupported"),
+        });
         return true;
       }
 
@@ -1065,7 +1074,10 @@ export function useEditorModes({
             ? penPathForVectorEdit(svg, path, renderOffset)
             : null;
         if (!editable) {
-          toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.vectorEditUnsupported"),
+          });
           return true;
         }
         if (
@@ -1086,12 +1098,18 @@ export function useEditorModes({
       }
 
       if (element.tagName.toLowerCase() === "svg") {
-        toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.vectorEditUnsupported"),
+        });
         return true;
       }
       const source = primitiveVectorEditSource(element as HTMLElement);
       if (!source) {
-        toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.vectorEditUnsupported"),
+        });
         return true;
       }
       if (
@@ -1161,20 +1179,7 @@ export function useEditorModes({
     const updateIframePointerEvents = () => {
       const iframe = getPreviewIframe();
       if (!iframe) return;
-      const wrappers = document.body.querySelectorAll(
-        "[data-radix-popper-content-wrapper]",
-      );
-      const hasOpenPopperOverlay = Array.from(wrappers).some((wrapper) =>
-        isRadixOverlayOpen(wrapper),
-      );
-      const hasOpenOverlay =
-        hasOpenPopperOverlay ||
-        Boolean(
-          document.querySelector(
-            "[data-radix-portal] [data-state='open']:not([data-agent-native-tooltip])",
-          ),
-        );
-      iframe.style.pointerEvents = hasOpenOverlay ? "none" : "";
+      iframe.style.pointerEvents = hasOpenOverlay() ? "none" : "";
     };
 
     const observer = new MutationObserver(updateIframePointerEvents);
@@ -1182,7 +1187,7 @@ export function useEditorModes({
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["data-state"],
+      attributeFilter: OVERLAY_STATE_ATTRIBUTES,
     });
 
     return () => {
@@ -1345,21 +1350,30 @@ export function useEditorModes({
           currentPending.pendingEditCount === 0)
       ) {
         clearCodingHandoffError();
-        toast.dismiss("design-visual-edit-pending-publication");
+        toast.close("design-visual-edit-pending-publication");
       }
       window.setTimeout(() => handleModeChange("edit"), 50);
       if (
         result.handoffPending ||
         (!result.resetTweakSelections && pendingTweakChanges.length > 0)
       ) {
-        toast.warning(
-          t("designEditor.pendingVisualStyles.localPreviewsClearedToast"),
-        );
+        toast.add({
+          color: "warning",
+          title: t(
+            "designEditor.pendingVisualStyles.localPreviewsClearedToast",
+          ),
+        });
       } else {
-        toast.success(t("designEditor.pendingVisualStyles.clearedToast"));
+        toast.add({
+          type: "success",
+          title: t("designEditor.pendingVisualStyles.clearedToast"),
+        });
       }
     } catch {
-      toast.error(t("designEditor.pendingVisualStyles.clearFailedToast"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.pendingVisualStyles.clearFailedToast"),
+      });
     }
   }, [
     clearEditsMutation,

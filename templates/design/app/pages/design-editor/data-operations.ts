@@ -48,6 +48,9 @@ function valuesEqual(left: unknown, right: unknown): boolean {
   return JSON.stringify(left ?? null) === JSON.stringify(right ?? null);
 }
 
+/* guard:allow-raw-color — the canvas default is a stored design value the inspector edits as hex */
+export const DEFAULT_CANVAS_BACKGROUND = "#EEEEEE";
+
 export function sanitizeCanvasBackground(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();

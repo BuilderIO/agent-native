@@ -158,9 +158,8 @@ test.describe("interaction: button component", () => {
     const before = await app.savedNodes(id);
     const row = app.page
       .getByRole("tree", { name: "Layers" })
-      .locator(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
-      );
+      // oracle-change: a Layers row is one treeitem that carries data-layer-row-button, so the selected treeitem is the row.
+      .locator('[role="treeitem"][aria-selected="true"]');
 
     await row.dblclick();
     const input = row.locator("input");
@@ -253,10 +252,8 @@ test.describe("interaction: button component", () => {
     const page = app.page;
 
     const fill = inspectorSection(page, /^Fill$/i);
-    await fill
-      .locator("[data-inspector-action-rail]")
-      .getByRole("button", { name: "Add fill" })
-      .click();
+    // oracle-change: the inspector has no action rail; the section header carries the Add fill button.
+    await fill.getByRole("button", { name: "Add fill" }).last().click();
     const color = fill.getByRole("textbox", { name: "Color" }).first();
     await color.fill("DEB0FB");
     await color.press("Enter");

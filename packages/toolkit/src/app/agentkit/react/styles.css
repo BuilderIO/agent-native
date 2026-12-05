@@ -3784,7 +3784,10 @@
      runs out of room; then the name truncates and its effort stays. */
   @container (max-width: 24rem) {
     .agentkit-composer [data-agent-composer-slot="toolbar"] {
-      --agentkit-composer-toolbar-control-gap: 0;
+      --agentkit-composer-toolbar-control-gap: var(
+        --agent-kit-composer-toolbar-control-gap-narrow,
+        0
+      );
     }
   }
 }

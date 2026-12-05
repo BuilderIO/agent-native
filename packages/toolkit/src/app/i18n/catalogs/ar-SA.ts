@@ -268,6 +268,7 @@ const messages: ToolkitAgentChatTranslation = {
     "استخدم Builder.io (مجانًا) أو أعدّ تخزين كائنات متوافقًا مع S3 خاصًا بك.",
   "onboarding.fileStorage.reconnectBuilder": "استخدم Builder.io",
   "onboarding.fileStorage.custom": "استخدم مفاتيح مخصصة",
+  "onboarding.fileStorage.setUp": "إعداد التخزين",
   "onboarding.fileStorage.customDescription":
     "اضبط حاوية متوافقة مع S3 باستخدام عنوان URL عام ثابت.",
   "onboarding.capability.voiceInput.label": "الإدخال الصوتي",
@@ -312,6 +313,12 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "الوكيل",
   "common.you": "أنت",
   "agentPanel.mode": "الوضع",
+  "agentPanel.hostChatFailed": "تعذّر الإرسال إلى الدردشة. حاول مرة أخرى.",
+  "agentPanel.hostChatDraft":
+    "لا يمكن لهذه الدردشة حفظ مسودة. اكتب طلبك في الدردشة.",
+  "agentPanel.hostChatAttachments": "لا يمكن لهذه الدردشة استلام هذه المرفقات.",
+  "agentPanel.hostChatTextOnly":
+    "تم إرسال النص فقط. لا يمكن لهذه الدردشة استلام المرفقات.",
   "agentPanel.uiMode": "واجهة المستخدم",
   "agentPanel.keyScope": "نطاق المفتاح",
   "agentPanel.personalKeyScope": "شخصي",

@@ -132,7 +132,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     "gi"
   );
   var RESTORE_RE = new RegExp(
-    \`(https?:\\\\/\\\\/[^\\\\s"'()<>\\\\/]+)?(?:\\\\/[^\\\\s"'()<>?\\\\/]+)*\${CANVAS_IMAGE_ROUTE.replace(/[.*+?^\${}()|[\\]\\\\\\/]/g, "\\\\$&")}\\\\?src=([^&\\\\s"'()<>]*)&(amp;)?w=\\\\d+(?:&(?:amp;)?u=[\\\\w-]+&(?:amp;)?exp=\\\\d+&(?:amp;)?t=[\\\\w-]+)?\`,
+    \`(https?:\\\\/\\\\/[^\\\\s"'()<>\\\\/]+)?(?:\\\\/[^\\\\s"'()<>?\\\\/]+)*\${CANVAS_IMAGE_ROUTE.replace(/[.*+?^\${}()|[\\]\\\\/]/g, "\\\\$&")}\\\\?src=([^&\\\\s"'()<>]*)&(amp;)?w=\\\\d+(?:&(?:amp;)?u=[\\\\w-]+&(?:amp;)?exp=\\\\d+&(?:amp;)?t=[\\\\w-]+)?\`,
     "g"
   );
   function restoreCanvasImageUrls(html, origin) {

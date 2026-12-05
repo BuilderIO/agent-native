@@ -280,6 +280,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Use o Builder.io (gratuito) ou configure seu próprio armazenamento de objetos compatível com S3.",
   "onboarding.fileStorage.reconnectBuilder": "Usar Builder.io",
   "onboarding.fileStorage.custom": "Usar chaves personalizadas",
+  "onboarding.fileStorage.setUp": "Configurar armazenamento",
   "onboarding.fileStorage.customDescription":
     "Configure um bucket compatível com S3 com uma URL pública estável.",
   "onboarding.capability.voiceInput.label": "Entrada de voz",
@@ -325,6 +326,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agente",
   "common.you": "Você",
   "agentPanel.mode": "Modo",
+  "agentPanel.hostChatFailed":
+    "Não foi possível enviar para o chat. Tente novamente.",
+  "agentPanel.hostChatDraft":
+    "Este chat não aceita rascunhos. Digite sua solicitação no chat.",
+  "agentPanel.hostChatAttachments": "Este chat não pode receber estes anexos.",
+  "agentPanel.hostChatTextOnly":
+    "Somente o texto foi enviado. Este chat não pode receber anexos.",
   "agentPanel.uiMode": "Interface",
   "agentPanel.keyScope": "Escopo da chave",
   "agentPanel.personalKeyScope": "Pessoal",

@@ -27,4 +27,14 @@ describe("ResetPasswordPage", () => {
     expect(html).toContain('id="back-link"');
     expect(html).not.toContain("onclick");
   });
+
+  it("renders the reset form disabled until the page hydrates", () => {
+    const html = renderToString(
+      <ResetPasswordPage {...propsFromHtml(getResetPasswordHtml())} />,
+    );
+
+    expect(html).toMatch(
+      /<form[^>]*id="reset-form"[^>]*><fieldset[^>]*\sdisabled=""/,
+    );
+  });
 });

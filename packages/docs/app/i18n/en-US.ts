@@ -617,6 +617,7 @@ const enUS = {
     eyebrow: "Start from a working app and let the agent evolve it.",
     body: "You can customize everything.",
     firstPartyTitle: "Built by Agent-Native",
+    viewLegacyApps: "View legacy apps",
     community:
       "Want a blank app instead? Start from scratch with the framework guide.",
     createYourOwn: "Start from scratch",

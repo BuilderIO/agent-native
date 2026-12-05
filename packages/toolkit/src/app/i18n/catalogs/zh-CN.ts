@@ -255,6 +255,7 @@ const messages: ToolkitAgentChatTranslation = {
     "使用 Builder.io（免费）或配置自己的兼容 S3 对象存储。",
   "onboarding.fileStorage.reconnectBuilder": "使用 Builder.io",
   "onboarding.fileStorage.custom": "使用自定义密钥",
+  "onboarding.fileStorage.setUp": "设置存储",
   "onboarding.fileStorage.customDescription":
     "配置带有稳定公共 URL 的兼容 S3 存储桶。",
   "onboarding.capability.voiceInput.label": "语音输入",
@@ -298,6 +299,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "智能体",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "无法发送到聊天。请重试。",
+  "agentPanel.hostChatDraft": "此聊天无法保存草稿。请在聊天中输入你的请求。",
+  "agentPanel.hostChatAttachments": "此聊天无法接收这些附件。",
+  "agentPanel.hostChatTextOnly": "仅发送了文本。此聊天无法接收附件。",
   "agentPanel.uiMode": "界面",
   "agentPanel.keyScope": "密钥范围",
   "agentPanel.personalKeyScope": "个人",

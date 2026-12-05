@@ -7,6 +7,37 @@ import { Button, type ButtonProps, IconButton } from "./button.js";
 
 afterEach(cleanup);
 
+describe("Button label", () => {
+  it("wraps text in one label so an overflowing name can ellipsize", () => {
+    render(<Button>Export {"Hero"} layer</Button>);
+    const labels = screen
+      .getByRole("button", { name: "Export Hero layer" })
+      .querySelectorAll(".button-label");
+    expect(labels).toHaveLength(1);
+    expect(labels[0]?.textContent).toBe("Export Hero layer");
+  });
+
+  it("leaves icons outside the label", () => {
+    render(
+      <Button>
+        <svg data-testid="icon" /> Save
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button.querySelector(".button-label")?.textContent).toBe(" Save");
+    expect(screen.getByTestId("icon").parentElement).toBe(button);
+  });
+
+  it("does not wrap an icon button's glyph", () => {
+    render(
+      <IconButton aria-label="Add">
+        <svg data-testid="icon" />
+      </IconButton>,
+    );
+    expect(document.querySelector(".button-label")).toBeNull();
+  });
+});
+
 describe("Button part", () => {
   it("writes its variant, solid by default, inheriting its color", () => {
     render(<Button>Save</Button>);
@@ -148,5 +179,12 @@ describe("Button part", () => {
       saveBusy: save.getAttribute("aria-busy"),
       syncBusy: sync.getAttribute("aria-busy"),
     }).toEqual({ saveDisabled: true, saveBusy: "true", syncBusy: "true" });
+  });
+});
+
+describe("Button lg size", () => {
+  it("carries the lg size as a data attribute", () => {
+    render(<Button size="lg">Save</Button>);
+    expect(screen.getByRole("button").getAttribute("data-size")).toBe("lg");
   });
 });

@@ -56,10 +56,10 @@ import React, {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
-import { toast } from "sonner";
 
 import { AboutAgentNativeDialog } from "./AboutAgentNativeDialog.js";
 import { LazyChunkErrorBoundary } from "./LazyChunkErrorBoundary.js";
+import { toast } from "./toast.js";
 
 const LazyChangelogDialog = lazy(async () => {
   const { ChangelogDialog } =

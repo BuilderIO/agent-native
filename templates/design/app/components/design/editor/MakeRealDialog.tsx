@@ -1,29 +1,41 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
 import { useSession } from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
 import { withBuilderUtmTrackingParams } from "@agent-native/core/shared";
 import {
   BuilderConnectPopover,
   useBuilderConnectFlow,
 } from "@agent-native/toolkit/app/settings";
+import { Button, ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  DataList,
+  DataListItem,
+  DataListLabel,
+  DataListValue,
+} from "@agent-native/toolkit/ui/base-ui/data-list";
+import {
+  Dialog,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogPopup,
+  DialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/dialog";
+import {
+  Field,
+  FieldError,
+  FieldLabel,
+} from "@agent-native/toolkit/ui/base-ui/field";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
+import { Link } from "@agent-native/toolkit/ui/base-ui/link";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   IconCircleCheck,
   IconExternalLink,
   IconRocket,
 } from "@tabler/icons-react";
-import { useEffect, useId, useState } from "react";
-
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Spinner } from "@/components/ui/spinner";
+import { useEffect, useState } from "react";
 
 export interface DesignMigrationResult {
   branchName?: string;
@@ -58,10 +70,9 @@ export function MakeRealDialog({
   pending: boolean;
   onConfirm: () => void;
 }) {
+  const t = useT();
   const { session } = useSession();
   const canMigrate = isBuilderEmail(session?.email);
-  const emailFieldId = useId();
-  const emailErrorId = `${emailFieldId}-error`;
 
   const [waitlistEmail, setWaitlistEmail] = useState("");
   const [joiningWaitlist, setJoiningWaitlist] = useState(false);
@@ -164,14 +175,15 @@ export function MakeRealDialog({
         if (!busy) onOpenChange(next);
       }}
     >
-      <DialogContent className="sm:max-w-md">
+      <DialogPopup>
         {!canMigrate ? (
           waitlistJoined ? (
             <>
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
-                  {/* guard:allow-raw-color - success checkmark; no success token exists in app/global.css */}
-                  <IconCircleCheck className="size-5 text-green-500" />
+                  <Text color="success">
+                    <IconCircleCheck />
+                  </Text>
                   {"You're on the waitlist" /* i18n-ignore */}
                 </DialogTitle>
                 <DialogDescription>
@@ -179,10 +191,7 @@ export function MakeRealDialog({
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter>
-                <Button
-                  onClick={() => onOpenChange(false)}
-                  className="cursor-pointer"
-                >
+                <Button onClick={() => onOpenChange(false)}>
                   {"Close" /* i18n-ignore */}
                 </Button>
               </DialogFooter>
@@ -191,7 +200,7 @@ export function MakeRealDialog({
             <>
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
-                  <IconRocket className="size-5" />
+                  <IconRocket />
                   {"Make this a real app" /* i18n-ignore */}
                 </DialogTitle>
                 <DialogDescription>
@@ -207,49 +216,36 @@ export function MakeRealDialog({
                   void handleJoinWaitlist();
                 }}
               >
-                <div className="grid gap-2">
-                  <Label htmlFor={emailFieldId}>
-                    {"Email" /* i18n-ignore */}
-                  </Label>
+                <Field invalid={Boolean(waitlistError)}>
+                  <FieldLabel>{t("makeReal.emailLabel")}</FieldLabel>
                   <Input
-                    id={emailFieldId}
                     type="email"
                     value={waitlistEmail}
                     onChange={(event) => setWaitlistEmail(event.target.value)}
                     placeholder={"you@company.com" /* i18n-ignore */}
                     autoComplete="email"
-                    aria-invalid={waitlistError ? true : undefined}
-                    aria-describedby={waitlistError ? emailErrorId : undefined}
                     disabled={joiningWaitlist}
                   />
                   {waitlistError ? (
-                    <p
-                      id={emailErrorId}
-                      role="alert"
-                      className="text-xs text-destructive"
-                    >
+                    <FieldError match role="alert">
                       {waitlistError}
-                    </p>
+                    </FieldError>
                   ) : null}
-                </div>
-                <DialogFooter className="flex-col gap-2 sm:flex-row">
+                </Field>
+                <DialogFooter>
                   <Button
                     type="button"
                     variant="outline"
                     onClick={() => onOpenChange(false)}
                     disabled={joiningWaitlist}
-                    className="cursor-pointer"
+                    color="gray"
                   >
                     Cancel
                   </Button>
-                  <Button
-                    type="submit"
-                    disabled={joiningWaitlist}
-                    className="cursor-pointer"
-                  >
+                  <Button type="submit" disabled={joiningWaitlist}>
                     {joiningWaitlist ? (
                       <>
-                        <Spinner className="mr-2 size-3.5" />
+                        <Spinner />
                         {"Joining…" /* i18n-ignore */}
                       </>
                     ) : (
@@ -264,40 +260,38 @@ export function MakeRealDialog({
           <>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <IconRocket className="size-5 text-muted-foreground" />
+                <IconRocket />
                 {result.cta.label}
               </DialogTitle>
               {result.cta.description ? (
                 <DialogDescription>{result.cta.description}</DialogDescription>
               ) : null}
             </DialogHeader>
-            <DialogFooter className="flex-col gap-2 sm:flex-row">
+            <DialogFooter>
               <Button
                 variant="outline"
                 onClick={() => onOpenChange(false)}
-                className="cursor-pointer"
+                color="gray"
               >
                 Cancel
               </Button>
               {result.cta.connectUrl ? (
                 result.cta.kind === "connect-builder" ? (
                   <BuilderConnectPopover flow={builderConnect}>
-                    <Button className="cursor-pointer">
+                    <Button>
                       {result.cta.primaryAction}
-                      <IconExternalLink className="ml-1.5 size-3.5" />
+                      <IconExternalLink />
                     </Button>
                   </BuilderConnectPopover>
                 ) : (
-                  <Button asChild className="cursor-pointer">
-                    <a
-                      href={result.cta.connectUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {result.cta.primaryAction}
-                      <IconExternalLink className="ml-1.5 size-3.5" />
-                    </a>
-                  </Button>
+                  <ButtonLink
+                    href={result.cta.connectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {result.cta.primaryAction}
+                    <IconExternalLink />
+                  </ButtonLink>
                 )
               ) : null}
             </DialogFooter>
@@ -306,8 +300,9 @@ export function MakeRealDialog({
           <>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                {/* guard:allow-raw-color - success checkmark; no success token exists in app/global.css */}
-                <IconCircleCheck className="size-5 text-green-500" />
+                <Text color="success">
+                  <IconCircleCheck />
+                </Text>
                 {"Migration started" /* i18n-ignore */}
               </DialogTitle>
               <DialogDescription>
@@ -317,38 +312,33 @@ export function MakeRealDialog({
               </DialogDescription>
             </DialogHeader>
             {(result.branchName || result.url) && (
-              <div className="flex flex-col gap-2 py-1">
+              <div className="flex flex-col gap-2">
                 {result.branchName ? (
-                  <div className="rounded-md border border-border bg-muted/40 px-3 py-2 text-sm">
-                    <span className="text-muted-foreground">
-                      {"Branch: " /* i18n-ignore */}
-                    </span>
-                    <span className="font-mono font-medium">
-                      {result.branchName}
-                    </span>
-                  </div>
+                  <DataList>
+                    <DataListItem>
+                      <DataListLabel>{t("makeReal.branchLabel")}</DataListLabel>
+                      <DataListValue>{result.branchName}</DataListValue>
+                    </DataListItem>
+                  </DataList>
                 ) : null}
                 {result.url ? (
-                  <a
+                  <Link
                     href={withBuilderUtmTrackingParams(result.url, {
                       campaign: "product",
                       content: "design_migration",
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-[var(--design-editor-accent-color)] hover:underline"
+                    className="inline-flex items-center gap-1"
                   >
                     {"Open in Builder" /* i18n-ignore */}
-                    <IconExternalLink className="size-3.5" />
-                  </a>
+                    <IconExternalLink />
+                  </Link>
                 ) : null}
               </div>
             )}
             <DialogFooter>
-              <Button
-                onClick={() => onOpenChange(false)}
-                className="cursor-pointer"
-              >
+              <Button onClick={() => onOpenChange(false)}>
                 {"Done" /* i18n-ignore */}
               </Button>
             </DialogFooter>
@@ -357,7 +347,7 @@ export function MakeRealDialog({
           <>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <IconRocket className="size-5" />
+                <IconRocket />
                 {"Make this a real app" /* i18n-ignore */}
               </DialogTitle>
               <DialogDescription>
@@ -366,23 +356,19 @@ export function MakeRealDialog({
                 }
               </DialogDescription>
             </DialogHeader>
-            <DialogFooter className="flex-col gap-2 sm:flex-row">
+            <DialogFooter>
               <Button
                 variant="outline"
                 onClick={() => onOpenChange(false)}
                 disabled={pending}
-                className="cursor-pointer"
+                color="gray"
               >
                 Cancel
               </Button>
-              <Button
-                onClick={() => onConfirm()}
-                disabled={pending}
-                className="cursor-pointer"
-              >
+              <Button onClick={() => onConfirm()} disabled={pending}>
                 {pending ? (
                   <>
-                    <Spinner className="mr-2 size-3.5" />
+                    <Spinner />
                     {"Starting migration…" /* i18n-ignore */}
                   </>
                 ) : (
@@ -392,7 +378,7 @@ export function MakeRealDialog({
             </DialogFooter>
           </>
         )}
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

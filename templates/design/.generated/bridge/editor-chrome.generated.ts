@@ -973,7 +973,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     "gi"
   );
   var RESTORE_RE = new RegExp(
-    \`(https?:\\\\/\\\\/[^\\\\s"'()<>\\\\/]+)?(?:\\\\/[^\\\\s"'()<>?\\\\/]+)*\${CANVAS_IMAGE_ROUTE.replace(/[.*+?^\${}()|[\\]\\\\\\/]/g, "\\\\$&")}\\\\?src=([^&\\\\s"'()<>]*)&(amp;)?w=\\\\d+(?:&(?:amp;)?u=[\\\\w-]+&(?:amp;)?exp=\\\\d+&(?:amp;)?t=[\\\\w-]+)?\`,
+    \`(https?:\\\\/\\\\/[^\\\\s"'()<>\\\\/]+)?(?:\\\\/[^\\\\s"'()<>?\\\\/]+)*\${CANVAS_IMAGE_ROUTE.replace(/[.*+?^\${}()|[\\]\\\\/]/g, "\\\\$&")}\\\\?src=([^&\\\\s"'()<>]*)&(amp;)?w=\\\\d+(?:&(?:amp;)?u=[\\\\w-]+&(?:amp;)?exp=\\\\d+&(?:amp;)?t=[\\\\w-]+)?\`,
     "g"
   );
   function restoreCanvasImageUrls(html, origin) {
@@ -1281,6 +1281,42 @@ export const editorChromeBridgeScript: string = `"use strict";
     });
   }
 
+  // shared/text-baseline.ts
+  function groupTextLineRects(rects) {
+    const sorted = rects.filter((r) => r.right - r.left > 0 || r.bottom - r.top > 0).slice().sort((a, b) => a.top - b.top || a.left - b.left);
+    const lines = [];
+    for (const rect of sorted) {
+      const center = (rect.top + rect.bottom) / 2;
+      const line = lines.length > 0 ? lines[lines.length - 1] : void 0;
+      if (line && center >= line.top && center <= line.bottom) {
+        line.left = Math.min(line.left, rect.left);
+        line.right = Math.max(line.right, rect.right);
+        line.top = Math.min(line.top, rect.top);
+        line.bottom = Math.max(line.bottom, rect.bottom);
+      } else {
+        lines.push({
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom
+        });
+      }
+    }
+    return lines;
+  }
+  function textBaselines(rects, ascent, descent) {
+    const content = ascent + descent;
+    if (!(content > 0)) return [];
+    return groupTextLineRects(rects).map((line) => {
+      const height = line.bottom - line.top;
+      return {
+        y: line.top + ascent * (height > 0 ? height : content) / content,
+        left: line.left,
+        right: line.right
+      };
+    });
+  }
+
   // shared/text-layer-rule.ts
   var TEXT_LAYER_TAGS = /* @__PURE__ */ new Set([
     "a",
@@ -1578,6 +1614,30 @@ export const editorChromeBridgeScript: string = `"use strict";
     };
   }
 
+  // app/components/design/corner-radius.ts
+  var FULL_CORNER_RADIUS = 9999;
+  function circularCornerRadius(radius) {
+    return Math.min(radius.x, radius.y);
+  }
+  function inwardDiagonalStep(local, inward, toScreen) {
+    const { a, b, c, d } = toScreen;
+    const diagonalX = a * inward.x + c * inward.y;
+    const diagonalY = b * inward.x + d * inward.y;
+    const length = diagonalX * diagonalX + diagonalY * diagonalY;
+    if (!(length > 0)) return 0;
+    const screenX = a * local.x + c * local.y;
+    const screenY = b * local.x + d * local.y;
+    return (screenX * diagonalX + screenY * diagonalY) / length;
+  }
+  function cornerRadiusFromDrag(origin, step, limit) {
+    const next = circularCornerRadius(origin) + step;
+    const capped = Math.min(next, circularCornerRadius(limit));
+    return Math.max(0, Math.round(capped * 100) / 100);
+  }
+  function reachesFullCornerRadius(radius, width, height) {
+    return radius >= Math.min(width, height) / 2 - 0.01;
+  }
+
   // app/components/design/multi-screen/handle-hit-zones.ts
   var HANDLE_MAX_INWARD_FRACTION = 0.25;
   function clampHandleInwardReach(nominalInward, frameDimension) {
@@ -1585,6 +1645,15 @@ export const editorChromeBridgeScript: string = `"use strict";
       return nominalInward;
     }
     return Math.min(nominalInward, frameDimension * HANDLE_MAX_INWARD_FRACTION);
+  }
+  function topReachClearOfLabel(span, frameTop, label, outward) {
+    if (!label) return outward;
+    const labelBottom = label.y + label.height;
+    const overlapsX = label.x < span.right && label.x + label.width > span.left;
+    if (!overlapsX || labelBottom <= frameTop - outward || label.y >= frameTop) {
+      return outward;
+    }
+    return Math.max(0, Math.min(outward, frameTop - labelBottom));
   }
   var CORNER_HIT_REACH_PX = 11;
   var ROTATE_HANDLE_RADIUS = {
@@ -1594,12 +1663,13 @@ export const editorChromeBridgeScript: string = `"use strict";
     sw: "0 0 0 18%"
   };
   var ROTATE_HIT_REACH_PX = 34;
-  function getCornerHitGeometry(scaleX, scaleY, width, height) {
+  function getCornerHitGeometry(scaleX, scaleY, width, height, maxOutwardY = Number.POSITIVE_INFINITY) {
     const outwardX = CORNER_HIT_REACH_PX * scaleX;
-    const outwardY = CORNER_HIT_REACH_PX * scaleY;
+    const nominalY = CORNER_HIT_REACH_PX * scaleY;
+    const outwardY = Math.max(0, Math.min(nominalY, maxOutwardY));
     return {
       width: outwardX + clampHandleInwardReach(outwardX, width),
-      height: outwardY + clampHandleInwardReach(outwardY, height),
+      height: outwardY + clampHandleInwardReach(nominalY, height),
       outwardX,
       outwardY
     };
@@ -5287,6 +5357,18 @@ export const editorChromeBridgeScript: string = `"use strict";
       cache.set(el, styles);
       return styles;
     }
+    function positionPaddingSize(el, cache) {
+      var styles = positionComputedStylesForElement(el, cache);
+      var edges = function(a, b) {
+        return parseFloat(a) + parseFloat(b);
+      };
+      var borderBox = styles.boxSizing === "border-box";
+      var width = parseFloat(styles.width);
+      var height = parseFloat(styles.height);
+      width += borderBox ? -edges(styles.borderLeftWidth, styles.borderRightWidth) : edges(styles.paddingLeft, styles.paddingRight);
+      height += borderBox ? -edges(styles.borderTopWidth, styles.borderBottomWidth) : edges(styles.paddingTop, styles.paddingBottom);
+      return isFinite(width) && isFinite(height) && width >= 0 && height >= 0 ? { width, height } : void 0;
+    }
     function positionContainingBlockForElement(el, cache, offset) {
       var offsetRoot = boardContentOffsetRootForElement(el, offset);
       var fixed = positionComputedStylesForElement(el, cache).position === "fixed";
@@ -5343,6 +5425,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             offset
           ),
           transform,
+          paddingSize: positionPaddingSize(containingBlock, cache),
           hasContainingBlock: true
         };
       }
@@ -5358,6 +5441,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           offset
         ),
         transform,
+        paddingSize: positionPaddingSize(containingBlock, cache),
         hasContainingBlock: true
       };
     }
@@ -5514,7 +5598,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       return paths;
     }
     var EDITOR_INTERNAL_CSS_VAR_PREFIXES = [
-      "--design-editor-",
+      "--canvas-",
+      "--surface-app",
       "--agent-native-editor-chrome-",
       "--agent-native-"
     ];
@@ -6672,10 +6757,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       return patch;
     }
     function chromeColorForElement(el) {
-      return elementLooksLikeComponent(el) ? "var(--design-editor-component-color)" : "var(--design-editor-accent-color)";
+      return elementLooksLikeComponent(el) ? "var(--canvas-component)" : "var(--canvas-accent)";
     }
     function chromeContrastColorForElement(el) {
-      return elementLooksLikeComponent(el) ? "var(--design-editor-component-contrast-color)" : "var(--design-editor-accent-contrast-color)";
+      return elementLooksLikeComponent(el) ? "var(--canvas-component-contrast)" : "var(--canvas-accent-contrast)";
     }
     function marginValueIsAuto(el, side, computedValue) {
       var typedElement = el;
@@ -7162,10 +7247,12 @@ export const editorChromeBridgeScript: string = `"use strict";
         styleSnapshotReadOnDemand: portableStyleSnapshotsReadOnDemand || void 0,
         boundingRect,
         parentBoundingRect: designParent ? rectInfoForElement(designParent) : void 0,
+        parentIsDocumentRoot: designParent === el.ownerDocument.body || designParent === el.ownerDocument.documentElement ? true : void 0,
         ...positionCoordinateContext && positionReferenceRect ? {
           positionReferenceRect,
           positionContainingBlockOrigin: positionCoordinateContext.origin,
-          positionContainingBlockTransform: positionCoordinateContext.transform
+          positionContainingBlockTransform: positionCoordinateContext.transform,
+          positionContainingBlockSize: positionCoordinateContext.paddingSize
         } : {},
         ...svgShapeToCanvas !== void 0 ? {
           svgShapeOffset: svgShapeToCanvas ? parseSvgShapeTranslate(cs.translate) : null,
@@ -7456,25 +7543,25 @@ export const editorChromeBridgeScript: string = `"use strict";
     appendEditorChromeNode(shieldOverlay);
     var highlightOverlay = document.createElement("div");
     highlightOverlay.setAttribute("data-agent-native-edit-overlay", "highlight");
-    highlightOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99997;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;";
+    highlightOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99997;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;";
     appendEditorChromeNode(highlightOverlay);
     var marqueeSelectionOverlay = document.createElement("div");
     marqueeSelectionOverlay.setAttribute(
       "data-agent-native-edit-overlay",
       "marquee-selection"
     );
-    marqueeSelectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99995;border:1px solid var(--design-editor-accent-color);background:color-mix(in srgb,var(--design-editor-accent-color) 14%,transparent);display:none;box-sizing:border-box;";
+    marqueeSelectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99995;border:1px solid var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
     appendEditorChromeNode(marqueeSelectionOverlay);
     var parentAutoLayoutOverlay = document.createElement("div");
     parentAutoLayoutOverlay.setAttribute(
       "data-agent-native-edit-overlay",
       "parent-auto-layout"
     );
-    parentAutoLayoutOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99996;border:1px dashed var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;border-radius:2px;opacity:0.68;";
+    parentAutoLayoutOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99996;border:1px dashed var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;border-radius:2px;opacity:0.68;";
     appendEditorChromeNode(parentAutoLayoutOverlay);
     var selectionOverlay = document.createElement("div");
     selectionOverlay.setAttribute("data-agent-native-edit-overlay", "selection");
-    selectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99998;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;cursor:default;";
+    selectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99998;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;cursor:default;";
     ["n", "e", "s", "w"].forEach(function(pos) {
       var edge = document.createElement("span");
       edge.setAttribute("data-agent-native-edge-handle", pos);
@@ -7512,7 +7599,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       handle.style.cssText = "position:absolute;z-index:4;pointer-events:auto;";
       handle.style.cursor = pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
       var mark = document.createElement("span");
-      mark.style.cssText = "position:absolute;pointer-events:none;box-sizing:border-box;border:solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);";
+      mark.style.cssText = "position:absolute;pointer-events:none;box-sizing:border-box;border:solid var(--canvas-accent);background:var(--canvas-accent-contrast);border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);";
       handle.appendChild(mark);
       selectionOverlay.appendChild(handle);
     });
@@ -7544,16 +7631,13 @@ export const editorChromeBridgeScript: string = `"use strict";
       "http://www.w3.org/2000/svg",
       "line"
     );
-    lineEndpointSegmentLine.setAttribute(
-      "stroke",
-      "var(--design-editor-accent-color)"
-    );
+    lineEndpointSegmentLine.setAttribute("stroke", "var(--canvas-accent)");
     lineEndpointSegment.appendChild(lineEndpointSegmentLine);
     selectionOverlay.appendChild(lineEndpointSegment);
     ["start", "end"].forEach(function(end) {
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-line-endpoint-handle", end);
-      handle.style.cssText = "position:absolute;z-index:4;width:7px;height:7px;border:1px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);pointer-events:auto;cursor:crosshair;";
+      handle.style.cssText = "position:absolute;z-index:4;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:crosshair;";
       selectionOverlay.appendChild(handle);
     });
     var spacingOverlay = document.createElement("div");
@@ -7616,10 +7700,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "http://www.w3.org/2000/svg",
       "line"
     );
-    gradientOverlayLine.setAttribute(
-      "stroke",
-      "var(--design-editor-accent-color)"
-    );
+    gradientOverlayLine.setAttribute("stroke", "var(--canvas-accent)");
     gradientOverlaySvg.appendChild(gradientOverlayLineOutline);
     gradientOverlaySvg.appendChild(gradientOverlayLine);
     gradientOverlay.appendChild(gradientOverlaySvg);
@@ -7630,7 +7711,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       "aria-label",
       "Gradient start"
     );
-    gradientOverlayStartHandle.style.cssText = "position:absolute;pointer-events:auto;cursor:move;border-radius:2px;box-sizing:border-box;background:var(--design-editor-accent-contrast-color);border:1px solid var(--design-editor-accent-color);box-shadow:0 1px 2px rgba(0,0,0,0.3);";
+    gradientOverlayStartHandle.style.cssText = // guard:allow-raw-color — drop shadow under the handle has no canvas token
+    "position:absolute;pointer-events:auto;cursor:move;border-radius:2px;box-sizing:border-box;background:var(--canvas-accent-contrast);border:1px solid var(--canvas-accent);box-shadow:0 1px 2px rgba(0,0,0,0.3);";
     var gradientOverlayEndHandle = document.createElement("span");
     gradientOverlayEndHandle.setAttribute("data-gradient-endpoint", "end");
     gradientOverlayEndHandle.setAttribute("role", "slider");
@@ -7650,7 +7732,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     transformBadge.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;border:1px solid rgba(255,255,255,0.16);border-radius:4px;background:rgba(24,24,27,0.96);color:rgba(255,255,255,0.96);font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;padding:3px 5px;box-shadow:0 8px 20px rgba(0,0,0,0.28);";
     appendEditorChromeNode(transformBadge);
-    var spacingLabels = {};
     var spacingBadge = document.createElement("div");
     spacingBadge.setAttribute("data-agent-native-spacing-badge", "");
     spacingBadge.setAttribute("data-agent-native-edit-overlay", "spacing-badge");
@@ -7665,15 +7746,22 @@ export const editorChromeBridgeScript: string = `"use strict";
     appendEditorChromeNode(constraintGuideLayer);
     var sizeBadge = document.createElement("div");
     sizeBadge.setAttribute("data-agent-native-edit-overlay", "size-badge");
-    sizeBadge.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;border-radius:4px;background:var(--design-editor-accent-color);color:var(--design-editor-accent-contrast-color);font:600 11px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;padding:2px 6px;white-space:nowrap;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 15%,transparent);";
+    sizeBadge.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;border-radius:4px;background:var(--canvas-accent);color:var(--canvas-accent-contrast);font:600 11px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;padding:2px 6px;white-space:nowrap;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 15%,transparent);";
     appendEditorChromeNode(sizeBadge);
+    var textBaselineLayer = document.createElement("div");
+    textBaselineLayer.setAttribute(
+      "data-agent-native-edit-overlay",
+      "text-baseline"
+    );
+    textBaselineLayer.style.cssText = "position:fixed;inset:0;z-index:99999;display:none;pointer-events:none;";
+    appendEditorChromeNode(textBaselineLayer);
     var insertionGuide = document.createElement("div");
     insertionGuide.setAttribute("data-agent-native-insertion-guide", "");
     insertionGuide.setAttribute(
       "data-agent-native-edit-overlay",
       "insertion-guide"
     );
-    insertionGuide.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;background:var(--design-editor-accent-color);border-radius:999px;box-shadow:0 0 0 1px var(--design-editor-accent-color);";
+    insertionGuide.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;background:var(--canvas-accent);border-radius:999px;box-shadow:0 0 0 1px var(--canvas-accent);";
     appendEditorChromeNode(insertionGuide);
     var snapGuideLayer = document.createElement("div");
     snapGuideLayer.setAttribute("data-agent-native-edit-overlay", "snap-guide");
@@ -7700,7 +7788,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "data-agent-native-edit-overlay",
       "measurement"
     );
-    measurementOverlay.style.cssText = "position:fixed;inset:0;z-index:100001;display:none;pointer-events:none;color:var(--design-editor-measure-color);font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;";
+    measurementOverlay.style.cssText = "position:fixed;inset:0;z-index:100001;display:none;pointer-events:none;color:var(--canvas-measure);font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;";
     appendEditorChromeNode(measurementOverlay);
     var componentTagOverlay = document.createElement("div");
     componentTagOverlay.setAttribute(
@@ -7719,10 +7807,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       "white-space:nowrap",
       "user-select:none",
       "-webkit-user-select:none",
-      "background:var(--design-editor-component-color)",
-      "color:var(--design-editor-component-contrast-color)",
-      "box-shadow:0 1px 4px color-mix(in srgb,var(--design-editor-component-color) 40%,transparent)",
-      "border:1px solid color-mix(in srgb,var(--design-editor-component-strong-color) 60%,transparent)",
+      "background:var(--canvas-component)",
+      "color:var(--canvas-component-contrast)",
+      "box-shadow:0 1px 4px color-mix(in srgb,var(--canvas-component) 40%,transparent)",
+      "border:1px solid color-mix(in srgb,var(--canvas-component-strong) 60%,transparent)",
       "outline:2px solid transparent",
       "transition:opacity 0.1s"
     ].join(";") + ";";
@@ -7966,6 +8054,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var spacingHandleStateByKey = {};
     var spacingHandleNodesByKey = {};
     var spacingHatchNodesByKey = {};
+    var spacingLineNodesByKey = {};
     var spacingOverlayRenderKey = "";
     var activeDragCancel = null;
     var activeDragStartedAt = null;
@@ -8079,8 +8168,54 @@ export const editorChromeBridgeScript: string = `"use strict";
       editorDragIdCounter += 1;
       activeEditorDragId = Date.now().toString(36) + "-" + editorDragIdCounter + "-" + Math.random().toString(36).slice(2);
       activeDragCancel = cancel;
+      hoveredEl = null;
+      hideHoverOverlay();
       activeDragStartedAt = typeof startedAt === "number" ? startedAt : Date.now();
+      detachDragInterruptionListeners();
+      detachDragInterruptionListeners = listenForActiveDragInterruption();
       postEditorDragState(true);
+    }
+    var detachDragInterruptionListeners = function() {
+    };
+    function listenForActiveDragInterruption() {
+      var pointerEnded = false;
+      function interrupt() {
+        cancelActiveBridgeDrag();
+      }
+      function onPointerUp() {
+        pointerEnded = true;
+      }
+      function onLostPointerCapture(ev) {
+        var target = ev.target;
+        if (pointerEnded || target && target.isConnected) return;
+        interrupt();
+      }
+      function onWindowBlur() {
+        if (editorWindowLostFocus()) interrupt();
+      }
+      function onVisibilityChange() {
+        if (document.visibilityState === "hidden") interrupt();
+      }
+      document.addEventListener("pointerup", onPointerUp, true);
+      document.addEventListener("pointercancel", interrupt, true);
+      document.addEventListener("lostpointercapture", onLostPointerCapture, true);
+      window.addEventListener("blur", onWindowBlur, true);
+      document.addEventListener("visibilitychange", onVisibilityChange, true);
+      return function() {
+        document.removeEventListener("pointerup", onPointerUp, true);
+        document.removeEventListener("pointercancel", interrupt, true);
+        document.removeEventListener(
+          "lostpointercapture",
+          onLostPointerCapture,
+          true
+        );
+        window.removeEventListener("blur", onWindowBlur, true);
+        document.removeEventListener(
+          "visibilitychange",
+          onVisibilityChange,
+          true
+        );
+      };
     }
     function editorWindowLostFocus() {
       try {
@@ -8100,6 +8235,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (!activeDragCancel) return;
       activeDragCancel = null;
       activeDragStartedAt = null;
+      detachDragInterruptionListeners();
       postEditorDragState(false);
       activeEditorDragId = "";
     }
@@ -8107,6 +8243,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var cancel = activeDragCancel;
       if (!cancel) return false;
       activeDragCancel = null;
+      detachDragInterruptionListeners();
       postEditorDragState(false);
       activeEditorDragId = "";
       return cancel();
@@ -8178,7 +8315,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           "multi-selection-handle"
         );
         handle.setAttribute("data-corner", pos);
-        handle.style.cssText = "position:absolute;z-index:1;width:7px;height:7px;border:1px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:0;pointer-events:auto;cursor:" + (pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize") + ";";
+        handle.style.cssText = "position:absolute;z-index:1;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:0;pointer-events:auto;cursor:" + (pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize") + ";";
         if (pos.indexOf("n") !== -1) handle.style.top = "-4px";
         if (pos.indexOf("s") !== -1) handle.style.bottom = "-4px";
         if (pos.indexOf("w") !== -1) handle.style.left = "-4px";
@@ -8190,7 +8327,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     function makeRepeatInstanceOverlay() {
       var overlay = document.createElement("div");
       overlay.setAttribute("data-agent-native-edit-overlay", "repeat-instance");
-      overlay.style.cssText = "position:fixed;pointer-events:none;z-index:99995;border:1px dashed color-mix(in srgb,var(--design-editor-accent-color) 70%,transparent);background:transparent;display:none;box-sizing:border-box;";
+      overlay.style.cssText = "position:fixed;pointer-events:none;z-index:99995;border:1px dashed color-mix(in srgb,var(--canvas-accent) 70%,transparent);background:transparent;display:none;box-sizing:border-box;";
       appendEditorChromeNode(overlay);
       return overlay;
     }
@@ -8230,7 +8367,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (style === "soft") {
         overlay.setAttribute("data-agent-native-soft-chrome", "true");
       }
-      overlay.style.cssText = style === "soft" ? "position:fixed;pointer-events:none;z-index:99996;border:1px solid color-mix(in srgb,var(--design-editor-accent-color) 64%,transparent);background:color-mix(in srgb,var(--design-editor-accent-color) 5%,transparent);display:none;box-sizing:border-box;" : "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;";
+      overlay.style.cssText = style === "soft" ? "position:fixed;pointer-events:none;z-index:99996;border:1px solid color-mix(in srgb,var(--canvas-accent) 64%,transparent);background:color-mix(in srgb,var(--canvas-accent) 5%,transparent);display:none;box-sizing:border-box;" : "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;";
       appendEditorChromeNode(overlay);
       return overlay;
     }
@@ -9282,6 +9419,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       spacingHandleStateByKey = {};
       spacingHandleNodesByKey = {};
       spacingHatchNodesByKey = {};
+      spacingLineNodesByKey = {};
       spacingOverlayRenderKey = "";
       if (!spacingDrag) spacingBadge.style.display = "none";
     }
@@ -9313,7 +9451,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       });
     }
     function spacingColor(kind) {
-      return kind === "padding" ? "var(--design-editor-accent-color)" : "var(--design-editor-spacing-fuchsia, fuchsia)";
+      return kind === "padding" ? "var(--canvas-accent)" : "var(--canvas-spacing, fuchsia)";
     }
     function spacingFill(kind, orientation) {
       var color = spacingColor(kind);
@@ -9339,6 +9477,22 @@ export const editorChromeBridgeScript: string = `"use strict";
       var hitY = Math.max(minY, line.y - tolerance);
       var hitRight = Math.min(maxX, line.x + line.width + tolerance);
       var hitBottom = Math.min(maxY, line.y + line.height + tolerance);
+      var cornerClearance = 24 * chromeLineScale();
+      if (line.width >= line.height) {
+        var bandLeft = region.x + cornerClearance;
+        var bandRight = region.x + region.width - cornerClearance;
+        if (bandRight - bandLeft > hitRight - hitX) {
+          hitX = bandLeft;
+          hitRight = bandRight;
+        }
+      } else {
+        var bandTop = region.y + cornerClearance;
+        var bandBottom = region.y + region.height - cornerClearance;
+        if (bandBottom - bandTop > hitBottom - hitY) {
+          hitY = bandTop;
+          hitBottom = bandBottom;
+        }
+      }
       return {
         x: hitX,
         y: hitY,
@@ -9413,6 +9567,15 @@ export const editorChromeBridgeScript: string = `"use strict";
           else hit[axis] = Math.min(hit[axis], boundary - band - reach);
         }
         hit[extent] = Math.max(0, end - hit[axis]);
+        if (config.kind === "padding") {
+          var edgeGap = 5 * band;
+          var bandStart = positive ? boundary + edgeGap : roundedRegion[axis];
+          var bandEnd = positive ? roundedRegion[axis] + roundedRegion[extent] : boundary - edgeGap;
+          if (bandEnd - bandStart > hit[extent]) {
+            hit[axis] = bandStart;
+            hit[extent] = bandEnd - bandStart;
+          }
+        }
       }
       return {
         key: config.key,
@@ -9808,10 +9971,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         x = rect.left + handle.region.x + handle.region.width / 2;
         y = rect.top + handle.region.y + handle.region.height / 2;
       }
-      var spacingValue = handle.kind === "margin" && handle.valueLabel === "auto" && value === handle.value ? "auto" : String(clampSpacingValue(value, handle.kind === "margin")) + "px";
+      var spacingValue = handle.kind === "margin" && handle.valueLabel === "auto" && value === handle.value ? "auto" : String(clampSpacingValue(value, handle.kind === "margin"));
       spacingBadge.style.display = "block";
-      var label = spacingLabels[handle.kind];
-      spacingBadge.textContent = label ? label + " " + spacingValue : spacingValue;
+      spacingBadge.textContent = spacingValue;
       spacingBadge.style.background = "color-mix(in srgb," + spacingColor(handle.kind) + " 65%, black)";
       spacingBadge.style.fontSize = 10 * line + "px";
       spacingBadge.style.padding = 2 * line + "px " + 4 * line + "px";
@@ -9829,16 +9991,18 @@ export const editorChromeBridgeScript: string = `"use strict";
       lineNode.setAttribute("data-agent-native-spacing-line", handle.kind);
       lineNode.style.position = "absolute";
       lineNode.style.display = "block";
+      lineNode.style.boxSizing = "border-box";
       lineNode.style.pointerEvents = "none";
-      lineNode.style.borderRadius = "999px";
-      lineNode.style.left = handle.line.x + "px";
-      lineNode.style.top = handle.line.y + "px";
-      lineNode.style.width = handle.line.width + "px";
-      lineNode.style.height = handle.line.height + "px";
-      lineNode.style.background = spacingColor(handle.kind);
+      lineNode.style.zIndex = "4";
+      styleSpacingPill(lineNode, handle, active || hovered);
+      spacingLineNodesByKey[handle.key] = {
+        node: lineNode,
+        handle,
+        lit: active || hovered
+      };
       spacingOverlay.appendChild(lineNode);
       var hatchTile = 6 * chromeLineScale() + "px";
-      if (handle.kind === "padding" || handle.kind === "margin") {
+      if (handle.kind === "padding" || handle.kind === "margin" || handle.kind === "gap") {
         var hatchNode = document.createElement("span");
         hatchNode.setAttribute("data-agent-native-spacing-hatch", handle.kind);
         hatchNode.style.position = "absolute";
@@ -9850,7 +10014,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         hatchNode.style.top = handle.region.y + "px";
         hatchNode.style.width = handle.region.width + "px";
         hatchNode.style.height = handle.region.height + "px";
-        hatchNode.style.background = hovered ? spacingFill(handle.kind, handle.orientation) : "transparent";
+        paintSpacingHatch(hatchNode, handle, hovered, active);
         spacingHatchNodesByKey[handle.key] = hatchNode;
         spacingOverlay.appendChild(hatchNode);
       }
@@ -9904,9 +10068,47 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         var hatchNode = spacingHatchNodesByKey[handle.key];
         if (hatchNode) {
-          hatchNode.style.background = hovered ? spacingFill(handle.kind, handle.orientation) : "transparent";
+          paintSpacingHatch(hatchNode, handle, hovered, active);
+        }
+        var pill = spacingLineNodesByKey[handle.key];
+        if (pill) {
+          pill.lit = active || hovered;
+          styleSpacingPill(pill.node, pill.handle, pill.lit);
         }
       });
+    }
+    function paintSpacingHatch(node, handle, hovered, active) {
+      var band = handle.kind !== "gap";
+      var filled = band ? hovered || active : hovered && !active;
+      node.style.background = filled ? spacingFill(handle.kind, handle.orientation) : "transparent";
+      node.style.outline = band && active ? chromeLineScale() + "px solid " + spacingColor(handle.kind) : "0";
+      node.style.outlineOffset = -chromeLineScale() + "px";
+    }
+    function syncSpacingPillVisibility() {
+      Object.keys(spacingLineNodesByKey).forEach(function(key) {
+        var pill = spacingLineNodesByKey[key];
+        if (pill) styleSpacingPill(pill.node, pill.handle, pill.lit);
+      });
+    }
+    function styleSpacingPill(node, handle, emphasized) {
+      var line = handle.line;
+      if (!line) return;
+      node.style.display = emphasized || measurementModifierActive ? "block" : "none";
+      var scale = chromeLineScale();
+      var horizontal = line.width >= line.height;
+      var tick = Math.max(line.width, line.height) / scale;
+      var length = (Math.min(20, Math.max(8, tick + 2)) + (emphasized ? 4 : 0)) * scale;
+      var thickness = 4 * scale;
+      var width = horizontal ? length : thickness;
+      var height = horizontal ? thickness : length;
+      var color = spacingColor(handle.kind);
+      node.style.left = line.x + line.width / 2 - width / 2 + "px";
+      node.style.top = line.y + line.height / 2 - height / 2 + "px";
+      node.style.width = width + "px";
+      node.style.height = height + "px";
+      node.style.borderRadius = "999px";
+      node.style.background = emphasized ? "color-mix(in srgb," + color + " 80%,black)" : color;
+      node.style.boxShadow = "0 0 0 " + scale + "px var(--canvas-accent-contrast),0 1px 2px color-mix(in srgb," + color + " 25%,transparent)";
     }
     function activeSpacingGroupKeys(handles, activeHandle) {
       var activeGroupKeys = {};
@@ -9950,6 +10152,15 @@ export const editorChromeBridgeScript: string = `"use strict";
         hideSpacingOverlay();
         return;
       }
+      var selectionBorder = window.getComputedStyle(selectionOverlay);
+      spacingOverlay.style.inset = [
+        selectionBorder.borderTopWidth,
+        selectionBorder.borderRightWidth,
+        selectionBorder.borderBottomWidth,
+        selectionBorder.borderLeftWidth
+      ].map(function(width) {
+        return -(parseFloat(width) || 0) + "px";
+      }).join(" ");
       var activeHandle = spacingDrag ? spacingDrag.handle : null;
       var activeGroupKeys = activeSpacingGroupKeys(handles, activeHandle);
       var hoverGroupKeys = hoverSpacingGroupKeys(handles);
@@ -9986,6 +10197,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       spacingHandleStateByKey = {};
       spacingHandleNodesByKey = {};
       spacingHatchNodesByKey = {};
+      spacingLineNodesByKey = {};
       handles.forEach(function(handle) {
         renderSpacingHandle(handle, activeGroupKeys, hoverGroupKeys);
       });
@@ -10465,7 +10677,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       keys.forEach(function(key) {
         var handle = document.createElement("span");
         handle.setAttribute("data-agent-native-radius-handle", key);
-        handle.style.cssText = "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
+        handle.style.cssText = "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
         selectionOverlay.appendChild(handle);
       });
     }
@@ -10614,15 +10826,25 @@ export const editorChromeBridgeScript: string = `"use strict";
       var line = chromeLineScale();
       var elWidth = NaN;
       var elHeight = NaN;
+      var elRect = null;
       if (el && document.documentElement.contains(el)) {
-        var elRect = el.getBoundingClientRect();
+        elRect = el.getBoundingClientRect();
         elWidth = elRect.width;
         elHeight = elRect.height;
+      }
+      var ownLabel = frameLabelRectAbove(el);
+      function topReach(left, right, outward) {
+        return elRect ? topReachClearOfLabel(
+          { left, right },
+          elRect.top,
+          ownLabel,
+          outward
+        ) : outward;
       }
       selectionOverlay.querySelectorAll("[data-agent-native-edge-handle]").forEach(function(edge) {
         var pos = edge.getAttribute("data-agent-native-edge-handle");
         if (pos === "n" || pos === "s") {
-          var outwardY = 5 * sy;
+          var outwardY = pos === "n" && elRect ? topReach(elRect.left, elRect.right, 5 * sy) : 5 * sy;
           var inwardY = clampHandleInwardReach(5 * sy, elHeight);
           edge.style.height = outwardY + inwardY + "px";
           edge.style[pos === "n" ? "top" : "bottom"] = -outwardY + "px";
@@ -10637,6 +10859,24 @@ export const editorChromeBridgeScript: string = `"use strict";
       selectionOverlay.querySelectorAll("[data-agent-native-edit-handle]").forEach(function(handle) {
         var pos = handle.getAttribute("data-agent-native-edit-handle") || "";
         var hit = getCornerHitGeometry(sx, sy, elWidth, elHeight);
+        if (pos.includes("n") && elRect && ownLabel) {
+          var inwardX = hit.width - hit.outwardX;
+          hit = getCornerHitGeometry(
+            sx,
+            sy,
+            elWidth,
+            elHeight,
+            pos.includes("w") ? topReach(
+              elRect.left - hit.outwardX,
+              elRect.left + inwardX,
+              hit.outwardY
+            ) : topReach(
+              elRect.right - inwardX,
+              elRect.right + hit.outwardX,
+              hit.outwardY
+            )
+          );
+        }
         var vertical = pos.includes("n") ? "top" : "bottom";
         var horizontal = pos.includes("w") ? "left" : "right";
         handle.style.width = hit.width + "px";
@@ -10950,7 +11190,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var overlay = document.createElement("div");
       overlay.setAttribute("data-agent-native-edit-overlay", "multi-selection");
       overlay.setAttribute("data-agent-native-multi-selection-bounds", "true");
-      overlay.style.cssText = "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;";
+      overlay.style.cssText = "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;";
       appendPassiveSelectionHandles(overlay);
       overlay.addEventListener(
         "mousedown",
@@ -11004,7 +11244,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         height: Math.max(0, bottom - top)
       };
     }
-    function positionMultiSelectionBounds() {
+    function positionMultiSelectionBounds(moving) {
       var members = [];
       if (selectedEl && document.documentElement.contains(selectedEl)) {
         members.push(selectedEl);
@@ -11012,9 +11252,11 @@ export const editorChromeBridgeScript: string = `"use strict";
       passiveSelectionEls.forEach(function(el) {
         if (el && document.documentElement.contains(el)) members.push(el);
       });
-      setSelectionOverlayResizeChromeVisible(
-        !readOnly && !activeTextEditEl && members.length < 2
-      );
+      if (!moving) {
+        setSelectionOverlayResizeChromeVisible(
+          !readOnly && !activeTextEditEl && members.length < 2
+        );
+      }
       var laidOutMembers = members.filter(hasLayoutBox);
       if (laidOutMembers.length === 0 || selectionChromeHidden) {
         if (multiSelectionBoundsOverlay) {
@@ -11029,7 +11271,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var right = bounds.right;
       var bottom = bounds.bottom;
       if (selectedEl) showSizeBadge(selectedEl);
-      if (designCanvasBoardSurface && selectedEl) {
+      if (!moving && designCanvasBoardSurface && selectedEl) {
         window.parent.postMessage(
           {
             type: "agent-native:board-selection-bounds",
@@ -11049,7 +11291,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           },
           "*"
         );
-      } else if (selectedEl) {
+      } else if (!moving && selectedEl) {
         window.parent.postMessage(
           {
             type: "agent-native:screen-selection-bounds",
@@ -11079,7 +11321,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       overlay.style.height = Math.max(0, bottom - top) + "px";
       scalePassiveSelectionOverlay(overlay);
     }
-    function positionOverlay(overlay, el) {
+    function positionOverlay(overlay, el, moving) {
       var placement = readOverlayPlacement(el);
       if (placement.kind === "hidden") {
         overlay.style.display = "none";
@@ -11093,15 +11335,21 @@ export const editorChromeBridgeScript: string = `"use strict";
       writeOverlayPlacement(overlay, placement);
       if (overlay === selectionOverlay) {
         paintRepeatInstances(el);
-        applySelectionChrome(el);
-        applySelectionHandleHitGeometry(el);
-        updateSpacingOverlay(el);
-        updateGridCellOverlay(el);
         refreshFrameNameLabels();
-        updateComponentTag(el, rect);
-        updateParentAutoLayoutOverlay(el);
-        showSizeBadge(el);
-        if (designCanvasBoardSurface) {
+        if (!moving) {
+          applySelectionChrome(el);
+          applySelectionHandleHitGeometry(el);
+          updateSpacingOverlay(el);
+          updateGridCellOverlay(el);
+        }
+        if (!moving) {
+          updateComponentTag(el, rect);
+          updateParentAutoLayoutOverlay(el);
+          showSizeBadge(el);
+          syncTextBaselines(el);
+        }
+        if (designCanvasBoardSurface && !moving) {
+          var ownLabel = frameLabelRectAbove(el);
           window.parent.postMessage(
             {
               type: "agent-native:board-selection-rect",
@@ -11116,6 +11364,12 @@ export const editorChromeBridgeScript: string = `"use strict";
                 width: parseFloat(overlay.style.width) || 0,
                 height: parseFloat(overlay.style.height) || 0
               },
+              frameLabelRect: ownLabel ? {
+                left: ownLabel.left,
+                top: ownLabel.top,
+                width: ownLabel.width,
+                height: ownLabel.height
+              } : void 0,
               rotationDeg: currentRotation(el)
             },
             "*"
@@ -11366,9 +11620,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         String(slot)
       );
       insertionGuide.style.display = "block";
-      insertionGuide.style.background = "var(--design-editor-accent-color)";
+      insertionGuide.style.background = "var(--canvas-accent)";
       insertionGuide.style.border = "0";
-      insertionGuide.style.boxShadow = "0 0 0 1px var(--design-editor-accent-color)";
+      insertionGuide.style.boxShadow = "0 0 0 1px var(--canvas-accent)";
       if (axis === "row") {
         insertionGuide.style.left = layout.rect.left + "px";
         insertionGuide.style.top = coordinate - line / 2 + "px";
@@ -11420,7 +11674,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         handle.style.border = "0";
         handle.style.borderRadius = "3px";
         handle.style.padding = "0";
-        handle.style.background = "color-mix(in srgb, var(--design-editor-accent-color) 16%, transparent)";
+        handle.style.background = "color-mix(in srgb, var(--canvas-accent) 16%, transparent)";
         handle.style.cursor = "grab";
         if (axis === "row") {
           handle.style.left = layout.rect.left - 18 * line + "px";
@@ -11663,6 +11917,13 @@ export const editorChromeBridgeScript: string = `"use strict";
     var FRAME_PRIMITIVE_SELECTOR = '[data-an-primitive="frame"]';
     var frameLabelRenderKey = "";
     var editingFrameLabel = false;
+    var frameLabelButtons = /* @__PURE__ */ new Map();
+    function frameLabelRectAbove(frame) {
+      var label = frame ? frameLabelButtons.get(frame) : void 0;
+      if (!frame || !label || !label.isConnected) return null;
+      var rect = label.getBoundingClientRect();
+      return rect.bottom <= frame.getBoundingClientRect().top ? rect : null;
+    }
     function outermostFrameElements() {
       if (!designCanvasBoardSurface) return [];
       var frames = Array.prototype.slice.call(
@@ -11732,13 +11993,15 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (frameLabelRenderKey === nextKey) return;
       frameLabelRenderKey = nextKey;
       frameLabelLayer.innerHTML = "";
+      frameLabelButtons.clear();
       placements.forEach(function(placement) {
         var label = document.createElement("button");
+        frameLabelButtons.set(placement.frame, label);
         label.type = "button";
         label.setAttribute("data-agent-native-frame-label", "");
         label.textContent = placement.text;
         label.title = placement.text;
-        label.style.cssText = "position:absolute;margin:0;padding:0;border:0;background:transparent;max-width:" + placement.maxWidth + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:default;text-align:left;font:500 " + fontSize + "px/" + labelHeight + "px ui-sans-serif,system-ui,-apple-system,sans-serif;left:" + placement.left + "px;top:" + placement.top + "px;height:" + labelHeight + "px;color:" + (placement.selected ? "var(--design-editor-accent-color)" : FRAME_LABEL_IDLE_COLOR);
+        label.style.cssText = "position:absolute;margin:0;padding:0;border:0;background:transparent;max-width:" + placement.maxWidth + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:default;text-align:left;font:500 " + fontSize + "px/" + labelHeight + "px ui-sans-serif,system-ui,-apple-system,sans-serif;left:" + placement.left + "px;top:" + placement.top + "px;height:" + labelHeight + "px;color:" + (placement.selected ? "var(--canvas-accent)" : FRAME_LABEL_IDLE_COLOR);
         label.addEventListener("mousedown", function(event) {
           event.stopPropagation();
           if (!interactionMode && !isLayerInteractionBlocked(placement.frame)) {
@@ -11760,7 +12023,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           input.setAttribute("data-agent-native-frame-label-input", "");
           input.setAttribute("aria-label", placement.text);
           input.value = placement.text;
-          input.style.cssText = label.style.cssText + ";border:1px solid var(--design-editor-accent-color);background:var(--background);outline:none;";
+          input.style.cssText = label.style.cssText + ";border:1px solid var(--canvas-accent);background:var(--background);outline:none;";
           var finished = false;
           function finish(commit) {
             if (finished) return;
@@ -11810,7 +12073,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         frameLabelLayer.appendChild(label);
       });
     }
-    function refreshOverlays() {
+    function refreshOverlays(moving) {
+      if (moving === void 0) moving = moveDragOwnsOverlays;
       paintRepeatInstances(selectedEl);
       var textEditingEl = activeTextEditEl || document.querySelector(
         "[data-agent-native-text-editing]"
@@ -11835,7 +12099,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (selectionChromeHidden) {
           hideSelectionOverlay();
         } else {
-          positionOverlay(selectionOverlay, selectedEl);
+          positionOverlay(selectionOverlay, selectedEl, moving);
         }
       } else {
         hideParentAutoLayoutOverlay();
@@ -11844,7 +12108,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         var overlay = passiveSelectionOverlays[index];
         if (overlay) positionOverlay(overlay, el);
       });
-      positionMultiSelectionBounds();
+      positionMultiSelectionBounds(moving);
       positionGradientOverlay();
       refreshFrameNameLabels();
       refreshMeasurements();
@@ -11852,8 +12116,9 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     var refreshOverlaysScheduled = false;
     var refreshOverlaysGeneration = 0;
+    var moveDragOwnsOverlays = false;
     function scheduleRefreshOverlays() {
-      if (refreshOverlaysScheduled) return;
+      if (refreshOverlaysScheduled || moveDragOwnsOverlays) return;
       refreshOverlaysScheduled = true;
       var generation = refreshOverlaysGeneration;
       window.requestAnimationFrame(function() {
@@ -11903,6 +12168,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       var targetElement = target instanceof Element ? target : target.parentElement;
       if (targetElement && isOverlayElement(targetElement)) return false;
       if (isSvgMetadataNode(target)) return false;
+      if (record.type === "attributes" && record.attributeName !== null && record.attributeName.indexOf("data-an-native-") === 0) {
+        return false;
+      }
       if (record.type === "childList") {
         var changedNodes = Array.prototype.slice.call(record.addedNodes).concat(Array.prototype.slice.call(record.removedNodes));
         return changedNodes.some(function(node) {
@@ -12179,7 +12447,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var horizontal = y1 === y2;
       var line = document.createElement("div");
       var scale = chromeLineScale();
-      var border = scale + "px " + (dashed ? "dashed" : "solid") + " var(--design-editor-measure-color);";
+      var border = scale + "px " + (dashed ? "dashed" : "solid") + " var(--canvas-measure);";
       if (horizontal) {
         var left = Math.min(x1, x2);
         var width = Math.abs(x2 - x1);
@@ -12192,7 +12460,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       measurementOverlay.appendChild(line);
       if (!label) return;
       var labelEl = document.createElement("div");
-      labelEl.style.cssText = "position:fixed;left:" + (horizontal ? (x1 + x2) / 2 : x1 + 8 * scale) + "px;top:" + (horizontal ? y1 + 7 * scale : (y1 + y2) / 2) + "px;transform:" + (horizontal ? "translateX(-50%)" : "translateY(-50%)") + ";border-radius:" + 3 * scale + "px;background:var(--design-editor-measure-color);color:white;padding:" + 1 * scale + "px " + 4 * scale + "px;font-size:" + 11 * scale + "px;";
+      labelEl.style.cssText = "position:fixed;left:" + (horizontal ? (x1 + x2) / 2 : x1 + 8 * scale) + "px;top:" + (horizontal ? y1 + 7 * scale : (y1 + y2) / 2) + "px;transform:" + (horizontal ? "translateX(-50%)" : "translateY(-50%)") + ";border-radius:" + 3 * scale + "px;background:var(--canvas-measure);color:white;padding:" + 1 * scale + "px " + 4 * scale + "px;font-size:" + 11 * scale + "px;";
       labelEl.textContent = label;
       measurementOverlay.appendChild(labelEl);
     }
@@ -17946,6 +18214,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       return hit;
     }
     function autoLayoutInsertionTargetForPoint(el, clientX, clientY, excludeEls, forceNestedAutoLayout = false) {
+      if (!(excludeEls && excludeEls.length) && el?.parentElement && el.parentElement !== document.body && isAutoLayoutElement(el.parentElement) && window.getComputedStyle(el).position === "absolute") {
+        return null;
+      }
       var dragged = [el].concat(excludeEls || []);
       function isDraggedOrInsideDragged(node) {
         for (var i = 0; i < dragged.length; i += 1) {
@@ -18188,10 +18459,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       var insideBorder = 2 * chromeLineScale();
       var rect = target.guideRect || target.anchor.getBoundingClientRect();
       insertionGuide.style.display = "block";
-      insertionGuide.style.background = "var(--design-editor-accent-color)";
+      insertionGuide.style.background = "var(--canvas-accent)";
       insertionGuide.style.border = "0";
       insertionGuide.style.borderRadius = "999px";
-      insertionGuide.style.boxShadow = "0 0 0 1px var(--design-editor-accent-color)";
+      insertionGuide.style.boxShadow = "0 0 0 1px var(--canvas-accent)";
       if (target.guideMode === "grid-line") {
         if (target.axis === "x") {
           var x = target.guidePlacement === "before" ? rect.left : rect.right;
@@ -18213,8 +18484,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         insertionGuide.style.top = rect.top + "px";
         insertionGuide.style.width = rect.width + "px";
         insertionGuide.style.height = rect.height + "px";
-        insertionGuide.style.background = "color-mix(in srgb, var(--design-editor-accent-color) 14%, transparent)";
-        insertionGuide.style.border = insideBorder + "px solid var(--design-editor-accent-color)";
+        insertionGuide.style.background = "color-mix(in srgb, var(--canvas-accent) 14%, transparent)";
+        insertionGuide.style.border = insideBorder + "px solid var(--canvas-accent)";
         insertionGuide.style.borderRadius = "2px";
         insertionGuide.style.boxShadow = "none";
         return;
@@ -18225,8 +18496,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         insertionGuide.style.top = rect.top + "px";
         insertionGuide.style.width = rect.width + "px";
         insertionGuide.style.height = rect.height + "px";
-        insertionGuide.style.background = "color-mix(in srgb, var(--design-editor-accent-color) 14%, transparent)";
-        insertionGuide.style.border = insideBorder + "px solid var(--design-editor-accent-color)";
+        insertionGuide.style.background = "color-mix(in srgb, var(--canvas-accent) 14%, transparent)";
+        insertionGuide.style.border = insideBorder + "px solid var(--canvas-accent)";
         insertionGuide.style.borderRadius = "2px";
         insertionGuide.style.boxShadow = "none";
         return;
@@ -19559,7 +19830,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       var scale = chromeLineScale();
       var line = 1 * scale;
-      var fill = "background:var(--design-editor-measure-color);";
+      var fill = "background:var(--canvas-measure);";
       for (var i = 0; i < guides.length; i += 1) {
         var guide = guides[i];
         var span = Math.max(1, guide.end - guide.start);
@@ -19644,7 +19915,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     function spacingLabelCss(orientation, band, scale) {
       var crossMid = (band.crossStart + band.crossEnd) / 2;
       var alongMid = (band.gapStart + band.gapEnd) / 2;
-      return (orientation === "vertical" ? "left:" + alongMid + "px;top:" + crossMid + "px;" : "left:" + crossMid + "px;top:" + alongMid + "px;") + "transform:translate(-50%,-50%);border-radius:" + 3 * scale + "px;padding:" + 1 * scale + "px " + 4 * scale + "px;font:" + 10 * scale + "px/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;background:var(--design-editor-measure-color);color:white;";
+      return (orientation === "vertical" ? "left:" + alongMid + "px;top:" + crossMid + "px;" : "left:" + crossMid + "px;top:" + alongMid + "px;") + "transform:translate(-50%,-50%);border-radius:" + 3 * scale + "px;padding:" + 1 * scale + "px " + 4 * scale + "px;font:" + 10 * scale + "px/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;background:var(--canvas-measure);color:white;";
     }
     function authoredOffset(value) {
       if (!value || value === "auto") return "";
@@ -19672,7 +19943,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         constraintGuideLayer.appendChild(node);
       }
       constraintNodeCount += 1;
-      node.style.cssText = "position:fixed;" + (horizontal ? "left:" + start + "px;top:" + (crossPosition - thickness / 2) + "px;width:" + length + "px;height:0;border-top:" : "top:" + start + "px;left:" + (crossPosition - thickness / 2) + "px;height:" + length + "px;width:0;border-left:") + thickness + "px dashed var(--design-editor-accent-color);";
+      node.style.cssText = "position:fixed;" + (horizontal ? "left:" + start + "px;top:" + (crossPosition - thickness / 2) + "px;width:" + length + "px;height:0;border-top:" : "top:" + start + "px;left:" + (crossPosition - thickness / 2) + "px;height:" + length + "px;width:0;border-left:") + thickness + "px dashed var(--canvas-accent);";
     }
     function showConstraintGuides(el) {
       if (!el || dragChromeSuppressed) return hideConstraintGuides();
@@ -19767,7 +20038,54 @@ export const editorChromeBridgeScript: string = `"use strict";
       sizeBadge.style.top = rect.bottom + 6 * scale + "px";
       sizeBadge.style.transform = "translateX(-50%)";
     }
+    var textBaselineCanvas = null;
+    function hideTextBaselines() {
+      if (textBaselineLayer.style.display === "none") return;
+      textBaselineLayer.style.display = "none";
+      textBaselineLayer.textContent = "";
+    }
+    function syncTextBaselines(el) {
+      if (!(el instanceof HTMLElement) || !document.documentElement.contains(el) || !isWholeTextStyleRoot(el) || passiveSelectionEls.length > 0) {
+        return hideTextBaselines();
+      }
+      var cs = window.getComputedStyle(el);
+      var fontSize = parseFloat(cs.fontSize);
+      if (!(fontSize > 0)) return hideTextBaselines();
+      if (!textBaselineCanvas) {
+        textBaselineCanvas = document.createElement("canvas").getContext("2d");
+      }
+      if (!textBaselineCanvas) return hideTextBaselines();
+      textBaselineCanvas.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      var metrics = textBaselineCanvas.measureText("Hg");
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var rects = Array.prototype.slice.call(range.getClientRects());
+      var lines = textBaselines(
+        rects,
+        metrics.fontBoundingBoxAscent,
+        metrics.fontBoundingBoxDescent
+      );
+      if (lines.length === 0) return hideTextBaselines();
+      var scale = chromeLineScale();
+      textBaselineLayer.style.display = "block";
+      while (textBaselineLayer.children.length > lines.length) {
+        textBaselineLayer.children[textBaselineLayer.children.length - 1].remove();
+      }
+      for (var i = 0; i < lines.length; i += 1) {
+        var node = textBaselineLayer.children[i];
+        if (!node) {
+          node = document.createElement("div");
+          node.style.cssText = "position:fixed;background:var(--canvas-accent);opacity:0.7;";
+          textBaselineLayer.appendChild(node);
+        }
+        node.style.left = lines[i].left + "px";
+        node.style.width = Math.max(0, lines[i].right - lines[i].left) + "px";
+        node.style.top = lines[i].y - scale / 2 + "px";
+        node.style.height = scale + "px";
+      }
+    }
     function hideSizeBadge() {
+      hideTextBaselines();
       if (sizeBadge.style.display === "none") return;
       sizeBadge.style.display = "none";
       sizeBadgeKey = "";
@@ -21196,23 +21514,11 @@ export const editorChromeBridgeScript: string = `"use strict";
               hideSizeBadge();
               hideConstraintGuides();
             } else {
-              dragChromeSuppressed = false;
-              showSnapGuides(
-                point.snapResult.guides,
-                point.snapResult.spacingGuides,
-                point.snapResult.measurements
-              );
-              showConstraintGuides(dragEl);
+              restoreDragChromeAfterFlowInsert(point.snapResult);
             }
           } else {
             hideInsertionGuide();
-            dragChromeSuppressed = false;
-            showSnapGuides(
-              point.snapResult.guides,
-              point.snapResult.spacingGuides,
-              point.snapResult.measurements
-            );
-            showConstraintGuides(dragEl);
+            restoreDragChromeAfterFlowInsert(point.snapResult);
           }
         });
       }
@@ -21257,6 +21563,16 @@ export const editorChromeBridgeScript: string = `"use strict";
             }
           });
         }
+      }
+      function restoreDragChromeAfterFlowInsert(snapResult) {
+        if (!dragChromeSuppressed) return;
+        dragChromeSuppressed = false;
+        showSnapGuides(
+          snapResult.guides,
+          snapResult.spacingGuides,
+          snapResult.measurements
+        );
+        showConstraintGuides(dragEl);
       }
       function scheduleCrossScreenDragMove(ev) {
         crossScreenDragMovePendingEv = {
@@ -21478,7 +21794,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (duplicatedForDrag) {
           showTransformBadge("Duplicate layer", ev.clientX, ev.clientY);
         }
-        scheduleRefreshOverlays();
+        refreshOverlays(true);
       }
       function restoreSourceDragPosition() {
         memberStates.forEach(function(state) {
@@ -21490,6 +21806,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         positionOverlay(selectionOverlay, selectedEl);
       }
       function cleanupMoveDrag() {
+        moveDragOwnsOverlays = false;
         measureAtMoveOrigin = null;
         postLiveDragPosition(null, false);
         setLayerMoveActive(false);
@@ -21498,6 +21815,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         refreshOverlaysScheduled = false;
         detachMoveDrag();
         restoreOverflowOnAncestors(liftedClippingAncestors);
+        scheduleRefreshOverlays();
       }
       function detachMoveDrag() {
         pendingMoveEvent = null;
@@ -21767,6 +22085,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       document.addEventListener("keydown", onMoveKeyDown, true);
       setActiveDragCancel(cancelMoveDrag, gestureStartedAt);
       setLayerMoveActive(true);
+      moveDragOwnsOverlays = true;
       if (pointerStartParam) onMove(e);
     }
     var KSCALE_LENGTH_PROPERTIES = [
@@ -23002,36 +23321,35 @@ export const editorChromeBridgeScript: string = `"use strict";
           }
         });
       }
-      function applyRadius(nextX, nextY) {
-        var x = Math.max(0, Math.min(maxRadiusX, Math.round(nextX * 100) / 100));
-        var y = Math.max(0, Math.min(maxRadiusY, Math.round(nextY * 100) / 100));
-        var value = x === y ? x + "px" : x + "px " + y + "px";
-        if (wholeShape && radiiWereNormalized) {
-          var deltaX = x - originRadius.x;
-          var deltaY = y - originRadius.y;
+      var cornersMatch = Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).every(
+        function(radiusCorner) {
+          return circularCornerRadius(radii[radiusCorner] || { x: 0, y: 0 }) === circularCornerRadius(originRadius);
+        }
+      );
+      function applyRadius(radius) {
+        var value = radius + "px";
+        if (wholeShape && cornersMatch && reachesFullCornerRadius(radius, elWidthPx, elHeightPx)) {
+          radiusEl.style.borderRadius = FULL_CORNER_RADIUS + "px";
+        } else if (wholeShape && radiiWereNormalized) {
+          var delta = radius - circularCornerRadius(originRadius);
           Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
             function(radiusCorner) {
-              var radius = radii[radiusCorner] || { x: 0, y: 0 };
-              var nextCornerX = Math.max(
+              var cornerRadius = Math.max(
                 0,
-                Math.round((radius.x + deltaX) * 100) / 100
+                Math.round(
+                  (circularCornerRadius(radii[radiusCorner] || { x: 0, y: 0 }) + delta) * 100
+                ) / 100
               );
-              var nextCornerY = Math.max(
-                0,
-                Math.round((radius.y + deltaY) * 100) / 100
-              );
-              var cornerValue = nextCornerX === nextCornerY ? nextCornerX + "px" : nextCornerX + "px " + nextCornerY + "px";
-              radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] = cornerValue;
+              radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] = cornerRadius + "px";
             }
           );
         } else if (wholeShape) {
-          radiusEl.style.borderRadius = x === y ? value : x + "px / " + y + "px";
+          radiusEl.style.borderRadius = value;
         } else if (radiiWereNormalized) {
           Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
             function(radiusCorner) {
-              var radius = radiusCorner === corner ? { x, y } : radii[radiusCorner];
-              var radiusValue = radius.x === radius.y ? radius.x + "px" : radius.x + "px " + radius.y + "px";
-              radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] = radiusValue;
+              var other = radii[radiusCorner];
+              radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] = radiusCorner === corner ? value : other.x === other.y ? other.x + "px" : other.x + "px " + other.y + "px";
             }
           );
         } else {
@@ -23047,8 +23365,15 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (!local) return;
         radiusMoved = true;
         applyRadius(
-          originRadius.x + local.x * signX,
-          originRadius.y + local.y * signY
+          cornerRadiusFromDrag(
+            originRadius,
+            inwardDiagonalStep(
+              local,
+              { x: signX, y: signY },
+              radiusViewportLinearTransform(radiusEl)
+            ),
+            { x: maxRadiusX, y: maxRadiusY }
+          )
         );
         applySelectionHandleHitGeometry(radiusEl);
         refreshOverlays();
@@ -24828,7 +25153,14 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     function handleShieldPointerMove(e) {
       if (readOnly || interactionMode) return;
-      measurementModifierActive = Boolean(e.altKey);
+      if (pendingShieldDrag || activeDragCancel) {
+        stopNativeInteraction(e);
+        return;
+      }
+      if (measurementModifierActive !== Boolean(e.altKey)) {
+        measurementModifierActive = Boolean(e.altKey);
+        syncSpacingPillVisibility();
+      }
       var moveKey = [
         e.clientX,
         e.clientY,
@@ -24910,7 +25242,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "pointermove",
       function(e) {
         lastHoverClientPoint = { x: e.clientX, y: e.clientY };
-        updateRadiusHandleHover(e);
+        if (!pendingShieldDrag && !activeDragCancel) updateRadiusHandleHover(e);
         if (isOverlayElement(e.target)) return;
         if (pendingShieldDrag || activeDragCancel) {
           if (e.cancelable) e.preventDefault();
@@ -24925,7 +25257,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "mousemove",
       function(e) {
         lastHoverClientPoint = { x: e.clientX, y: e.clientY };
-        updateRadiusHandleHover(e);
+        if (!pendingShieldDrag && !activeDragCancel) updateRadiusHandleHover(e);
         if (isOverlayElement(e.target)) return;
         if (pendingShieldDrag || activeDragCancel) {
           if (e.cancelable) e.preventDefault();
@@ -24968,6 +25300,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         clearHoverGate();
         measurementModifierActive = false;
+        syncSpacingPillVisibility();
         measurementTargetEl = null;
         if (!spacingDrag) {
           scheduleSpacingHoverClear(e);
@@ -24990,6 +25323,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       function(e) {
         if (e.key === "Alt") {
           measurementModifierActive = false;
+          syncSpacingPillVisibility();
           measurementTargetEl = null;
           hideMeasurements();
           syncOverlayObservers();
@@ -25004,6 +25338,20 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
       },
       true
+    );
+    window.addEventListener(
+      "pointerdown",
+      function(e) {
+        if (!e.isTrusted) return;
+        if (activeTextEditEl && e.target instanceof Node && activeTextEditEl.contains(e.target)) {
+          return;
+        }
+        window.parent.postMessage(
+          { type: "agent-native:board-pointer-down", pointerType: e.pointerType },
+          "*"
+        );
+      },
+      { capture: true, passive: true }
     );
     window.addEventListener("message", function(e) {
       if (e.source !== window.parent) return;
@@ -25038,6 +25386,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       if (e.data.type === "measurement-modifier-release") {
         measurementModifierActive = false;
+        syncSpacingPillVisibility();
         measurementTargetEl = null;
         hideMeasurements();
         syncOverlayObservers();
@@ -25145,7 +25494,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         );
         if (interactionMode) hideSelectionOverlay();
         else if (selectedEl?.isConnected)
-          positionOverlay(selectionOverlay, selectedEl);
+          positionOverlay(selectionOverlay, selectedEl, moveDragOwnsOverlays);
         return;
       }
       if (e.data.type === "set-interaction-mode") {
@@ -25184,7 +25533,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           setSelectionOverlayResizeChromeVisible(!readOnly);
           syncShieldPointerEvents();
           if (selectedEl?.isConnected)
-            positionOverlay(selectionOverlay, selectedEl);
+            positionOverlay(selectionOverlay, selectedEl, moveDragOwnsOverlays);
           scheduleRuntimeLayerSnapshot();
           window.setTimeout(reportCanvasFocusState, 0);
         }
@@ -25336,7 +25685,6 @@ export const editorChromeBridgeScript: string = `"use strict";
         return;
       }
       if (e.data.type === "set-editor-chrome-scale") {
-        if (e.data.spacingLabels) spacingLabels = e.data.spacingLabels;
         editorChromeScaleX = Math.max(0.05, Number(e.data.scaleX) || 1);
         editorChromeScaleY = Math.max(
           0.05,

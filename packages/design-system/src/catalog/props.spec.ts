@@ -14,6 +14,7 @@ import {
   propAttribute,
   propAttributes,
   RADII,
+  BAR_SIZES,
   CONTROL_SIZES,
   sizeProp,
   TEXT_SIZES,
@@ -78,7 +79,8 @@ describe("the catalog's props", () => {
     variant: VARIANTS,
     color: COLORS,
     radius: RADII,
-    size: [...TEXT_SIZES, ...CONTROL_SIZES],
+    // oracle-change(item-row-size): item and item-group add the popover row size xs
+    size: [...TEXT_SIZES, ...CONTROL_SIZES, ...BAR_SIZES, "xs"],
   };
   const defsOf = (part: (typeof PARTS)[number]) => [
     ...(part.props ? [["", part.props] as const] : []),

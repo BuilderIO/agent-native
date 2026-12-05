@@ -111,7 +111,6 @@ import { MentionChip } from "../../../composer/MentionChip.js";
 import { useComposerRuntimeAdapters } from "../../../composer/runtime-adapters.js";
 import { Dialog, Tooltip } from "../../../design-system/index.js";
 import { useTableColumnGlide } from "../../../table-column-glide.js";
-import { Skeleton } from "../../../ui/skeleton.js";
 import {
   ApprovalCard,
   approvalOptionDecision,
@@ -209,6 +208,7 @@ import { parseStackTrace, StackTrace } from "./stack-trace.js";
 import { Terminal } from "./terminal.js";
 
 export { formatAgentKitDuration };
+import { Skeleton, useAgentKitControlsAttributes } from "./controls.js";
 import { useRovingFocus } from "./roving-focus.js";
 import { useAgentKitStopButton } from "./stop-button.js";
 import {
@@ -2966,11 +2966,22 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
   const runFinished = run
     ? ["completed", "failed", "cancelled"].includes(run.status)
     : hasTerminalRunEvent;
-  const showsReasoning = runFinished && usefulActivities.size === 0;
-  const foldedReasoning =
-    foldedReasoningMessageId && showsReasoning
-      ? messagesById.get(foldedReasoningMessageId)?.message
-      : undefined;
+  const timelineReasoning = (messageId: string | undefined) => {
+    if (!runFinished || !messageId) return undefined;
+    const message = messagesById.get(messageId)?.message;
+    if (message?.role !== "assistant") return undefined;
+    if (usefulActivities.size === 0) {
+      return hasVisibleReasoning(message) ? message : undefined;
+    }
+    const parts = message.parts.filter(
+      (part) =>
+        isVisibleReasoningPart(part) &&
+        part.type === "reasoning" &&
+        part.toolCallIds?.some((id) => toolMap.has(id)),
+    );
+    return parts.length > 0 ? { ...message, parts } : undefined;
+  };
+  const foldedReasoning = timelineReasoning(foldedReasoningMessageId);
   const callIdOf = (event: AgentEvent): string | undefined => {
     if (
       event.type === "activity.started" ||
@@ -2996,15 +3007,11 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
     events: runEvents,
     callIdOf,
     reasoningOf: (event) => {
-      if (!showsReasoning) return undefined;
-      const id =
+      return timelineReasoning(
         event.type === "reasoning.delta"
           ? event.messageId
-          : reasoningMessageId(event);
-      const message = id ? messagesById.get(id)?.message : undefined;
-      return message?.role === "assistant" && hasVisibleReasoning(message)
-        ? message
-        : undefined;
+          : reasoningMessageId(event),
+      );
     },
     includes:
       runId === undefined
@@ -9234,6 +9241,7 @@ export function AgentKitChat({
       minute: labels.durationMinuteShort,
       second: labels.durationSecondShort,
     });
+  const controlsAttributes = useAgentKitControlsAttributes();
   const connection = useAgentConnection();
   const loadStatus = useAgentThreadLoadStatus(threadId);
   const uploadsCapability = useAgentCapability("uploads");
@@ -10762,6 +10770,7 @@ export function AgentKitChat({
               // second landmark with the same name is ambiguous to screen readers.
               aria-label={typeof title === "string" ? title : undefined}
               className={`agentkit-chat ${className ?? ""}`}
+              {...controlsAttributes}
               data-empty={showEmptyState}
               data-has-header={hasHeader}
               data-empty-composer-placement={

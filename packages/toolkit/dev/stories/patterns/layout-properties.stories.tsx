@@ -380,3 +380,44 @@ export const LocalizedPositionField: StoryObj = {
     await expect(committed).toHaveTextContent("-8.5");
   },
 };
+
+function ExpressionFields() {
+  const [width, setWidth] = useState(120);
+  const [radius, setRadius] = useState<number | null>(null);
+  return (
+    <div className="flex max-w-72 flex-col gap-2">
+      <PropertyNumber
+        label="Width"
+        prefix="W"
+        value={width}
+        expressions={{ unit: "px", displayUnit: "" }}
+        onEdit={(edit) => {
+          if (edit.phase === "commit") setWidth(edit.value);
+        }}
+      />
+      <PropertyNumber
+        label="Radius"
+        prefix="R"
+        value={radius}
+        placeholder="Mixed"
+        expressions={{ unit: "px", displayUnit: "" }}
+        onEdit={(edit) => {
+          if (edit.phase === "commit") setRadius(edit.value);
+        }}
+        onRelativeEdit={() => setRadius(8)}
+      />
+      <output aria-label="Committed width">{width}</output>
+    </div>
+  );
+}
+
+/** Typed `+10`, `-5`, `*2` and `/2` change the previous value; `10+5` is evaluated. A mixed value shows its placeholder and commits the first thing typed. */
+export const Expressions: StoryObj = {
+  render: () => <ExpressionFields />,
+  play: async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole("textbox", { name: "Width" });
+    await userEvent.clear(input);
+    await userEvent.type(input, "*2{Enter}");
+    await expect(input).toHaveValue("240");
+  },
+};

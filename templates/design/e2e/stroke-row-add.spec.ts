@@ -66,8 +66,12 @@ async function savedBorder(app: App, id: string, nodeId: Rectangle) {
 }
 
 async function expectOneStrokeRow(app: App) {
+  // oracle-change: stroke rows no longer carry a layout marker; each stroke owns exactly one Remove layer control
   await expect(
-    strokeSection(app).locator('[data-inspector-layout="paint-row"]'),
+    strokeSection(app).getByRole("button", {
+      name: "Remove layer",
+      exact: true,
+    }),
   ).toHaveCount(1);
 }
 

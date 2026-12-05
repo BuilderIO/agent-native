@@ -1,0 +1,131 @@
+/*
+ * Part: thread-row
+ *
+ *   <ul class="thread-row-list">
+ *     <li><button class="thread-row" [data-selected] [data-unread]>
+ *       <span class="thread-row-header">           one line, 20px tall
+ *         <span class="thread-row-media">          overlapping avatars of the people in the thread
+ *         <span class="thread-row-indicator">      unread dot or other status, at the end
+ *       <span class="thread-row-meta">             author, time and place on one line
+ *       <span class="thread-row-body">             the comment, two lines at most
+ *       <span class="thread-row-footer">           replies count and who answered last
+ *
+ * A comment thread in a list: a tight stack of avatars, one meta line, a
+ * clamped preview and a replies line. `data-selected` tints the row like a
+ * hovered one; an unread thread shows its dot at the row's end.
+ */
+
+@layer components {
+  .thread-row-list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-1) / 2);
+    margin: 0;
+    padding: var(--space-1);
+    list-style: none;
+  }
+
+  .thread-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--thread-row-gap, 6px);
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: var(--thread-row-padding, 10px 10px 12px);
+    border: 0;
+    border-radius: calc(var(--radius-4) * var(--corner-scale, 1));
+    corner-shape: var(--corner-shape, round);
+    background-color: transparent;
+    color: var(--fg-default);
+    font: inherit;
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+    cursor: default;
+    outline-style: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .thread-row[data-selected] {
+    background-color: var(--fill-neutral);
+  }
+
+  @media (hover: hover) {
+    .thread-row:hover:not([data-selected]) {
+      background-color: var(--fill-hover);
+    }
+  }
+
+  .thread-row:focus-visible {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+
+  .thread-row-header {
+    display: flex;
+    align-items: center;
+    min-height: var(--size-2);
+  }
+
+  .thread-row-media {
+    display: inline-flex;
+    --avatar-group-ring: var(--surface-raised);
+  }
+
+  .thread-row-media .avatar-group > * + * {
+    margin-inline-start: calc(var(--space-1) * -1);
+  }
+
+  .thread-row-indicator {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: auto;
+    color: var(--fg-muted);
+  }
+
+  .thread-row-indicator[data-dot]::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-full);
+    background-color: var(--fill-brand);
+  }
+
+  .thread-row-meta,
+  .thread-row-footer {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--fg-muted);
+  }
+
+  .thread-row-meta {
+    display: flex;
+    gap: var(--thread-row-gap, 6px);
+  }
+
+  .thread-row-meta > :first-child {
+    flex-shrink: 0;
+    color: var(--fg-default);
+  }
+
+  .thread-row-body {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    max-width: 100%;
+    color: var(--fg-default);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .thread-row-footer > :first-child {
+    color: var(--fg-brand);
+  }
+}

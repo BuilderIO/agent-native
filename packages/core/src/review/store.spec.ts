@@ -174,6 +174,40 @@ describe("review store", () => {
     ).toEqual({ reactions: {}, threadPreferences: {} });
   });
 
+  it("counts threads others wrote in as unread only when a resource opts in", async () => {
+    const comment = await insertReviewComment({
+      resourceType: "doc",
+      resourceId: "unread-opt-in",
+      body: "Review",
+      ownerEmail: "owner@example.com",
+      authorEmail: "owner@example.com",
+    });
+    const opt = { unreadFromOthers: true };
+    const unreadFor = async (email: string, options?: typeof opt) =>
+      (
+        await getReviewDiscussionStateForComments(
+          [comment],
+          email,
+          email,
+          options,
+        )
+      ).threadPreferences[comment.threadId]?.unread;
+    expect(await unreadFor("bob@example.com")).toBe(false);
+    expect(await unreadFor("bob@example.com", opt)).toBe(true);
+    expect(await unreadFor("owner@example.com", opt)).toBe(false);
+    await setReviewThreadPreference({
+      threadId: comment.threadId,
+      userEmail: "bob@example.com",
+      unread: false,
+    });
+    expect(await unreadFor("bob@example.com", opt)).toBe(false);
+    await rawClient.execute({
+      sql: "UPDATE agent_review_thread_preferences SET read_at = NULL WHERE thread_id = ? AND user_email = ?",
+      args: [comment.threadId, "bob@example.com"],
+    });
+    expect(await unreadFor("bob@example.com")).toBe(false);
+  });
+
   it("writes multiple unread preferences with one bulk insert", async () => {
     const first = await insertReviewComment({
       resourceType: "doc",
