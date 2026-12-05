@@ -59,11 +59,6 @@ async function press(element: Element | null | undefined) {
   });
 }
 
-const menuItem = (name: string) =>
-  Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
-    (item) => item.textContent === name,
-  );
-
 describe("LayersPanel pages", () => {
   it("adds a blank page from the add button", async () => {
     const onAddPage = vi.fn();

@@ -61,7 +61,6 @@ import {
   IconPlus,
   IconRotateClockwise,
   IconTarget,
-  IconTrash,
 } from "@tabler/icons-react";
 import {
   memo,
@@ -162,7 +161,6 @@ import {
   ColorInput,
   PanelSection,
   PropInput,
-  SubsectionLabel,
 } from "./edit-panel/panel-primitives";
 import {
   cssColorOrFallback,

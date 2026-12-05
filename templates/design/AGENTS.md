@@ -69,7 +69,7 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 - `design-generation-session:<designId>`, `show-questions`, `guided-questions`: generation planning, variant choice (`design-generation`).
 - `design-reprompt-pending:<designId>:<fileId>` and `design-reprompt-proposal:<designId>:<fileId>:<repromptId>` must match before `propose-node-rewrite`.
 
-A page is an infinite canvas holding frames (screens); a new page starts empty. `create-file`, `view-screen`, `navigate` take `pageId`.
+Pages are empty canvases holding screens: `create-file`, `view-screen`, `navigate` take `pageId`.
 
 ## Source Changes
 
