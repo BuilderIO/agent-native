@@ -2,6 +2,7 @@ import { ComposerPrimitive } from "@assistant-ui/react";
 import { useEffect, useRef } from "react";
 import type React from "react";
 
+import { useAgentKitControlsAttributes } from "../app/agentkit/react/controls.js";
 import { cn } from "../utils.js";
 import {
   ComposerNoticeScopeProvider,
@@ -40,6 +41,7 @@ export function AgentComposerFrame({
   noticeOutlet = false,
 }: AgentComposerFrameProps) {
   const frameRef = useRef<HTMLDivElement>(null);
+  const controlsAttributes = useAgentKitControlsAttributes();
   const notices = useComposerNoticeSlot(noticeOutlet);
 
   useEffect(() => {
@@ -144,6 +146,7 @@ export function AgentComposerFrame({
         if (anchorRef) anchorRef.current = element;
       }}
       data-agent-composer-variant={layoutVariant}
+      {...controlsAttributes}
       data-agent-composer-slot="area"
       className={cn(
         "agent-composer-area min-w-0 shrink-0 py-2",

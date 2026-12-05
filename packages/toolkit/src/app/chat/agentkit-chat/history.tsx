@@ -27,7 +27,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/popover";
-import { Spinner } from "@agent-native/toolkit/ui/spinner";
 import {
   Tooltip,
   TooltipContent,
@@ -47,6 +46,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { Spinner } from "../../agentkit/react/controls.js";
 import {
   useAgentKit,
   useAgentThread,

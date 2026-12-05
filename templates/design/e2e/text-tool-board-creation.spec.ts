@@ -337,7 +337,7 @@ test("board target: abandoning a creation by pointing away, then creating anothe
   if (!leftShell) throw new Error("no left shell box");
   await page.mouse.click(
     leftShell.x + leftShell.width / 2,
-    leftShell.y + leftShell.height - 16,
+    leftShell.y + leftShell.height / 2,
   );
 
   await expect(

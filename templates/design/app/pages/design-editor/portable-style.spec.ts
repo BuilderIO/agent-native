@@ -32,10 +32,10 @@ describe("applyPortableStyles", () => {
   it("still filters editor-internal CSS custom properties", () => {
     const el = document.createElement("div");
     applyPortableStyles(el, {
-      "--design-editor-accent-color": "red",
+      "--canvas-accent": "red",
       "--brand-primary-500": "blue",
     });
-    expect(el.style.getPropertyValue("--design-editor-accent-color")).toBe("");
+    expect(el.style.getPropertyValue("--canvas-accent")).toBe("");
     expect(el.style.getPropertyValue("--brand-primary-500")).toBe("blue");
   });
 });

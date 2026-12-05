@@ -1,8 +1,8 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CodeLayerNode } from "@shared/code-layer";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import { remapClonedNativeEffectBindings } from "@shared/native-effect-cloning";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -261,9 +261,10 @@ export function runDuplicateSelection({
   let structureUnsupported = false;
   const onUnsupportedStructure = () => {
     structureUnsupported = true;
-    toast.error(
-      t("designEditor.componentInstances.linkedStructureUnsupported"),
-    );
+    toast.add({
+      type: "error",
+      title: t("designEditor.componentInstances.linkedStructureUnsupported"),
+    });
   };
   const snapshots = getSelectedLayerSnapshots();
   const liveScreenSelection =
@@ -294,13 +295,14 @@ export function runDuplicateSelection({
         operation: "duplicate",
         reason: edit.reason,
       });
-      toast.error(
-        t(
+      toast.add({
+        type: "error",
+        title: t(
           edit.refusal === "no-item"
             ? "designEditor.toasts.repeatRowPickOnCanvas"
             : "designEditor.toasts.repeatListNotEditable",
         ),
-      );
+      });
       return;
     }
   }
@@ -659,7 +661,10 @@ export function runDuplicateSelection({
     const baseContent = getFreshActiveContent();
     const html = getElementOuterHtml(baseContent, selectedElement.selector);
     if (!html) {
-      toast.error(t("designEditor.toasts.duplicateElementFailed"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.duplicateElementFailed"),
+      });
       return;
     }
     const selector = selectedCanvasSelector ?? selectedElement.selector;
@@ -717,7 +722,10 @@ export function runDuplicateSelection({
         forcePreviewFullDocument: true,
       });
     } else {
-      toast.error(t("designEditor.toasts.duplicateElementFailed"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.duplicateElementFailed"),
+      });
     }
     return;
   }
@@ -732,7 +740,8 @@ export function runDuplicateSelection({
   );
   if (unloadedScreenIds.length > 0) {
     if (loadUnloadedScreens) loadUnloadedScreens(unloadedScreenIds);
-    else toast.error(t("designEditor.sourceLoadFailed"));
+    else
+      toast.add({ type: "error", title: t("designEditor.sourceLoadFailed") });
     return;
   }
   const historyBatchId = `duplicate-selection-${++duplicateSelectionBatchSequence}`;

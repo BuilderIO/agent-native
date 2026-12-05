@@ -1,25 +1,20 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { AlignmentPicker } from "@agent-native/toolkit/ui/base-ui/alignment-picker";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { InspectorGrid } from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import { IconChevronDown, IconResize, IconX } from "@tabler/icons-react";
 import { useState } from "react";
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
-
 import type { ElementInfo } from "../types";
 import { ScrubStyleInput } from "./field-primitives";
-import { InspectorIconButton } from "./inspector-controls";
-import {
-  INSPECTOR_GRID_PAIR_GUTTER_SPAN,
-  INSPECTOR_GRID_PAIR_SPAN,
-  InspectorGrid,
-  InspectorGridCell,
-  PanelSection,
-} from "./panel-primitives";
+import { SectionIconButton } from "./inspector-controls";
+import { PanelSection } from "./panel-primitives";
 
 export type ScaleAnchorOffset = 0 | 0.5 | 1;
 
@@ -50,6 +45,18 @@ const ANCHORS: Array<{
   { x: 0.5, y: 1, labelKey: "bottomCenter" },
   { x: 1, y: 1, labelKey: "bottomRight" },
 ];
+
+const ANCHOR_POSITIONS = { 0: "start", 0.5: "center", 1: "end" } as const;
+
+function anchorOffset(position: string): ScaleAnchorOffset | undefined {
+  return position === "start"
+    ? 0
+    : position === "center"
+      ? 0.5
+      : position === "end"
+        ? 1
+        : undefined;
+}
 
 function roundFactor(value: number): number {
   return Math.round(value * 100) / 100;
@@ -89,16 +96,16 @@ export function ScaleProperties({
       <PanelSection
         title={t("editPanel.scale.title")}
         actions={
-          <InspectorIconButton
+          <SectionIconButton
             label={t("editPanel.scale.exit")}
             onClick={controls.onExit}
           >
             <IconX className="size-3.5" />
-          </InspectorIconButton>
+          </SectionIconButton>
         }
       >
-        <InspectorGrid className="items-center" layout="pair">
-          <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
+        <InspectorGrid className="items-center">
+          <div className="min-w-0">
             <ScrubStyleInput
               label="W"
               ariaLabel={t("editPanel.labels.width")}
@@ -110,12 +117,8 @@ export function ScaleProperties({
                 if (meta?.phase === "commit") scaleTo(value / baseWidth);
               }}
             />
-          </InspectorGridCell>
-          <InspectorGridCell
-            span={INSPECTOR_GRID_PAIR_GUTTER_SPAN}
-            ariaHidden
-          />
-          <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
+          </div>
+          <div className="col-span-2 min-w-0">
             <ScrubStyleInput
               label="H"
               ariaLabel={t("editPanel.labels.height")}
@@ -129,19 +132,15 @@ export function ScaleProperties({
                 }
               }}
             />
-          </InspectorGridCell>
+          </div>
         </InspectorGrid>
-        <InspectorGrid className="items-start" layout="pair">
-          <InspectorGridCell
-            span={INSPECTOR_GRID_PAIR_SPAN}
-            className="flex items-center gap-0.5"
-          >
+        <InspectorGrid className="items-start">
+          <div className="flex min-w-0 items-center gap-0.5">
             <div className="min-w-0 flex-1">
               <ScrubStyleInput
                 label={factorLabel}
                 hideIcon={false}
                 icon={IconResize}
-                labelClassName="[&>span]:sr-only"
                 ariaLabel={factorLabel}
                 value={String(roundFactor(factor))}
                 unit="x"
@@ -155,67 +154,60 @@ export function ScaleProperties({
                 }}
               />
             </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  aria-label={t("editPanel.scale.presets")}
-                  className="flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-foreground"
-                >
-                  <IconChevronDown className="size-3.5" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+            <Menu>
+              <MenuTrigger
+                render={
+                  <IconButton
+                    type="button"
+                    variant="ghost"
+                    aria-label={t("editPanel.scale.presets")}
+                    className="shrink-0"
+                    color="gray"
+                  />
+                }
+              >
+                <IconChevronDown aria-hidden />
+              </MenuTrigger>
+              <MenuPopup size="sm" align="end">
                 {SCALE_PRESETS.map((preset) => (
-                  <DropdownMenuItem
+                  <MenuItem
                     key={preset}
-                    onSelect={() => {
+                    onClick={() => {
                       scaleTo(preset);
                       controls.onExit();
                     }}
                   >
                     {`${preset}x`}
-                  </DropdownMenuItem>
+                  </MenuItem>
                 ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </InspectorGridCell>
-          <InspectorGridCell
-            span={INSPECTOR_GRID_PAIR_GUTTER_SPAN}
-            ariaHidden
-          />
-          <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
-            <div
-              role="radiogroup"
+              </MenuPopup>
+            </Menu>
+          </div>
+          <div className="col-span-2 min-w-0">
+            <AlignmentPicker
               aria-label={t("editPanel.scale.anchor")}
-              className="grid w-fit grid-cols-3 gap-1 rounded-md bg-[var(--design-editor-control-bg)] p-1"
-            >
-              {ANCHORS.map((option) => {
-                const active = option.x === anchor.x && option.y === anchor.y;
-                return (
-                  <button
-                    key={option.labelKey}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    aria-label={t(`editPanel.scale.${option.labelKey}`)}
-                    title={t(`editPanel.scale.${option.labelKey}`)}
-                    className="flex size-4 items-center justify-center"
-                    onClick={() => setAnchor({ x: option.x, y: option.y })}
-                  >
-                    <span
-                      className={cn(
-                        "block rounded-[1px]",
-                        active
-                          ? "size-2 bg-[var(--design-editor-accent-color)]"
-                          : "size-[3px] bg-muted-foreground/60",
-                      )}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </InspectorGridCell>
+              value={{
+                justify: ANCHOR_POSITIONS[anchor.x],
+                align: ANCHOR_POSITIONS[anchor.y],
+              }}
+              onValueChange={(next) => {
+                const x = anchorOffset(next.justify);
+                const y = anchorOffset(next.align);
+                if (x !== undefined && y !== undefined) setAnchor({ x, y });
+              }}
+              getCellLabel={({ row, column }) =>
+                t(
+                  `editPanel.scale.${
+                    ANCHORS.find(
+                      (option) =>
+                        ANCHOR_POSITIONS[option.x] === (column ?? "center") &&
+                        ANCHOR_POSITIONS[option.y] === (row ?? "center"),
+                    )?.labelKey ?? "center"
+                  }`,
+                )
+              }
+            />
+          </div>
         </InspectorGrid>
       </PanelSection>
     </div>

@@ -211,3 +211,259 @@ it("preserves the property draft when its host consumes Enter or Escape", () => 
   }
   expect(onEdit.mock.calls).toEqual([[{ phase: "preview", value: 91 }]]);
 });
+
+function typeAndLeave(input: HTMLElement, text: string) {
+  act(() => input.focus());
+  fireEvent.change(input, { target: { value: text } });
+  fireEvent.blur(input);
+}
+
+it.each([
+  ["+10", 50],
+  ["-5", 35],
+  ["*2", 80],
+  ["/2", 20],
+  ["10+5", 15],
+])("reads %s as an expression and commits %d", (text, expected) => {
+  const onEdit = vi.fn();
+  render(
+    <PropertyNumber
+      label="Width"
+      value={40}
+      onEdit={onEdit}
+      expressions={{}}
+    />,
+  );
+  typeAndLeave(screen.getByRole("textbox", { name: "Width" }), text);
+  expect(onEdit.mock.calls.map(([edit]) => edit)).toEqual([
+    { phase: "commit", value: expected, source: "commit" },
+  ]);
+});
+
+it("shows its unit, reads it back, and leaves a bare operator without one alone", () => {
+  const onEdit = vi.fn();
+  render(
+    <PropertyNumber
+      label="Angle"
+      value={90}
+      onEdit={onEdit}
+      expressions={{ unit: "deg", displayUnit: "°" }}
+    />,
+  );
+  const input = screen.getByRole<HTMLInputElement>("textbox", {
+    name: "Angle",
+  });
+  expect(input.value).toBe("90°");
+  typeAndLeave(input, "+45°");
+  expect(onEdit).toHaveBeenCalledWith({
+    phase: "commit",
+    value: 135,
+    source: "commit",
+  });
+});
+
+it("lets a field opt out of relative minus so a negative number types as itself", () => {
+  const onEdit = vi.fn();
+  render(
+    <PropertyNumber
+      label="X"
+      value={40}
+      onEdit={onEdit}
+      expressions={{ relativeOperators: "+*/" }}
+    />,
+  );
+  typeAndLeave(screen.getByRole("textbox", { name: "X" }), "-5");
+  expect(onEdit).toHaveBeenCalledWith({
+    phase: "commit",
+    value: -5,
+    source: "commit",
+  });
+});
+
+it("shows a mixed value as its placeholder and commits the first thing typed", () => {
+  const onEdit = vi.fn();
+  render(
+    <PropertyNumber
+      label="Radius"
+      value={null}
+      placeholder="Mixed"
+      onEdit={onEdit}
+      expressions={{}}
+    />,
+  );
+  const input = screen.getByRole<HTMLInputElement>("textbox", {
+    name: "Radius",
+  });
+  expect(input.value).toBe("");
+  expect(input.placeholder).toBe("Mixed");
+  typeAndLeave(input, "12");
+  expect(onEdit).toHaveBeenCalledWith({
+    phase: "commit",
+    value: 12,
+    source: "commit",
+  });
+});
+
+it("hands a relative expression on a mixed value to the host, with a nudge's distance", () => {
+  const onEdit = vi.fn();
+  const onRelativeEdit = vi.fn();
+  render(
+    <PropertyNumber
+      label="Radius"
+      value={null}
+      placeholder="Mixed"
+      onEdit={onEdit}
+      onRelativeEdit={onRelativeEdit}
+      expressions={{}}
+    />,
+  );
+  const input = screen.getByRole("textbox", { name: "Radius" });
+  typeAndLeave(input, "*2");
+  expect(onRelativeEdit).toHaveBeenLastCalledWith({ expression: "Mixed*2" });
+  typeAndLeave(input, "Mixed+3");
+  expect(onRelativeEdit).toHaveBeenLastCalledWith({ expression: "Mixed+3" });
+  fireEvent.keyDown(input, { key: "ArrowUp", shiftKey: true });
+  expect(onRelativeEdit).toHaveBeenLastCalledWith({
+    expression: "Mixed+(10)",
+    delta: 10,
+  });
+  expect(onEdit).not.toHaveBeenCalled();
+});
+
+it("nudges from what it shows with the arrow keys by its step, ten with Shift and a tenth with Alt", () => {
+  const onEdit = vi.fn();
+  render(
+    <PropertyNumber
+      label="Width"
+      value={40}
+      step={2}
+      onEdit={onEdit}
+      expressions={{}}
+    />,
+  );
+  const input = screen.getByRole("textbox", { name: "Width" });
+  fireEvent.keyDown(input, { key: "ArrowUp" });
+  fireEvent.keyDown(input, { key: "ArrowDown", shiftKey: true });
+  fireEvent.keyDown(input, { key: "ArrowUp", altKey: true });
+  expect(onEdit.mock.calls.map(([edit]) => edit)).toEqual([
+    { phase: "commit", value: 42, source: "keyboard" },
+    { phase: "commit", value: 22, source: "keyboard" },
+    { phase: "commit", value: 22.2, source: "keyboard", altKey: true },
+  ]);
+});
+
+it("hands typed text to onTextCommit instead of parsing it, and shows what it accepts", () => {
+  const onEdit = vi.fn();
+  const onTextCommit = vi.fn((text: string) =>
+    text === "auto"
+      ? ({ accepted: true, displayValue: "Auto" } as const)
+      : ({ accepted: false } as const),
+  );
+  const onDraftChange = vi.fn();
+  render(
+    <PropertyNumber
+      label="Line height"
+      value={20}
+      textValue="Auto"
+      onEdit={onEdit}
+      expressions={{}}
+      onTextCommit={onTextCommit}
+      onDraftChange={onDraftChange}
+    />,
+  );
+  const input = screen.getByRole<HTMLInputElement>("textbox", {
+    name: "Line height",
+  });
+  expect(input.value).toBe("Auto");
+  typeAndLeave(input, "huge");
+  expect(onDraftChange).toHaveBeenCalledWith("huge");
+  expect(onTextCommit).toHaveBeenCalledWith("huge");
+  expect(input.value).toBe("Auto");
+  typeAndLeave(input, "auto");
+  expect(onTextCommit).toHaveBeenLastCalledWith("auto");
+  expect(onEdit).not.toHaveBeenCalled();
+});
+
+it("drops a typed draft on Escape and through its api", () => {
+  const apiRef = { current: null } as React.MutableRefObject<null | {
+    resetDraft: () => void;
+    focus: () => void;
+    blur: () => void;
+  }>;
+  render(
+    <PropertyNumber
+      label="Width"
+      value={40}
+      onEdit={vi.fn()}
+      expressions={{}}
+      apiRef={apiRef}
+    />,
+  );
+  const input = screen.getByRole<HTMLInputElement>("textbox", {
+    name: "Width",
+  });
+  act(() => input.focus());
+  fireEvent.change(input, { target: { value: "99" } });
+  expect(input.value).toBe("99");
+  act(() => apiRef.current?.resetDraft());
+  expect(
+    screen.getByRole<HTMLInputElement>("textbox", { name: "Width" }).value,
+  ).toBe("40");
+});
+
+it("renders its field alone when bare", () => {
+  const { container } = render(
+    <PropertyNumber label="Width" value={40} onEdit={vi.fn()} bare />,
+  );
+  expect(container.querySelector(".inspector-field")).toBeNull();
+  expect(container.firstElementChild?.classList.contains("number-field")).toBe(
+    true,
+  );
+});
+
+it("scrubs from the live value when the owner applies previews elsewhere and keeps its value prop", () => {
+  const onEdit = vi.fn();
+  render(
+    <PropertyNumber
+      label="Gap"
+      value={120}
+      prefix="Gap"
+      expressions={{}}
+      onEdit={onEdit}
+    />,
+  );
+  const input = screen.getByRole<HTMLInputElement>("textbox", { name: "Gap" });
+  const area = input
+    .closest(".number-field")
+    ?.querySelector<HTMLElement>(".number-field-scrub-area");
+  if (!area) throw new Error("no scrub area");
+  const scrub = (movementX: number) => {
+    const move = new PointerEvent("pointermove", { bubbles: true });
+    Object.defineProperty(move, "movementX", {
+      value: movementX,
+      configurable: true,
+    });
+    Object.defineProperty(move, "movementY", { value: 0 });
+    act(() => {
+      window.dispatchEvent(move);
+    });
+  };
+  act(() => {
+    fireEvent.pointerDown(area, { pointerType: "mouse", button: 0 });
+  });
+  scrub(2.75);
+  expect(input.value).toBe("122");
+  scrub(3.25);
+  expect(input.value).toBe("126");
+  scrub(-10);
+  expect(input.value).toBe("116");
+  act(() => {
+    window.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
+  });
+  expect(onEdit.mock.calls.map(([edit]) => [edit.phase, edit.value])).toEqual([
+    ["preview", 122],
+    ["preview", 126],
+    ["preview", 116],
+    ["commit", 116],
+  ]);
+});

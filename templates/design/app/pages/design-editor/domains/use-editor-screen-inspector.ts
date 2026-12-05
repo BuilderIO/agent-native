@@ -1,6 +1,7 @@
 import { actionErrorMessage } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { useTheme } from "next-themes";
 import { useState, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import { selectionColorTargets } from "@/components/design/edit-panel/document-colors";
 import {
@@ -49,6 +50,7 @@ import {
 } from "../commands/selection-color-change";
 import {
   applyDesignDataOperations,
+  DEFAULT_CANVAS_BACKGROUND,
   getDesignCanvasBackground,
   invertDesignDataOperations,
   sanitizeCanvasBackground,
@@ -364,15 +366,20 @@ export function useEditorScreenInspector({
             void queryClient.invalidateQueries({
               queryKey: ["action", "get-design"],
             });
-            toast.success(t("designEditor.toasts.screenSourceUpdated"));
+            toast.add({
+              type: "success",
+              title: t("designEditor.toasts.screenSourceUpdated"),
+            });
           },
           onError: (error) => {
-            toast.error(
-              actionErrorMessage(error) ??
+            toast.add({
+              type: "error",
+              title:
+                actionErrorMessage(error) ??
                 (error instanceof Error && error.message
                   ? error.message
                   : t("designEditor.toasts.screenSourceUpdateFailed")),
-            );
+            });
           },
           onSettled,
         },
@@ -685,7 +692,11 @@ export function useEditorScreenInspector({
   const [canvasBackgroundDraft, setCanvasBackgroundDraft] = useState<
     string | null
   >(null);
-  const canvasBackground = canvasBackgroundDraft ?? persistedCanvasBackground;
+  const { resolvedTheme: canvasTheme } = useTheme();
+  const canvasBackground =
+    canvasBackgroundDraft ??
+    persistedCanvasBackground ??
+    (canvasTheme === "dark" ? null : DEFAULT_CANVAS_BACKGROUND);
   const [themedCanvasBackground, setThemedCanvasBackground] = useState<
     string | null
   >(null);
@@ -1149,8 +1160,10 @@ export function useEditorScreenInspector({
         meta,
       );
       if (result.status === "refused" && meta?.phase !== "cancel") {
-        toast.error(t("designEditor.toasts.groupFillApplyFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.groupFillApplyFailed"),
+          timeout: 4000,
           id: "selection-color-apply-failed",
         });
       }

@@ -10,6 +10,16 @@ export interface LayerRecord {
   locked?: boolean;
   /** A document root can accept children while remaining fixed in place. */
   fixed?: boolean;
+  /** Children are built when the row first opens, so the row shows a disclosure while it has none. */
+  childrenPending?: boolean;
+  /** A heading row. It cannot be selected, dragged or dropped on, but it still expands. */
+  selectable?: boolean;
+  /** Overrides whether the layer can be renamed. Defaults to not fixed and not locked. */
+  renamable?: boolean;
+  /** Set to false to omit the lock toggle. */
+  lockable?: boolean;
+  /** Set to false to omit the visibility toggle. */
+  hideable?: boolean;
 }
 
 export type LayerPlacement = "before" | "inside" | "after";

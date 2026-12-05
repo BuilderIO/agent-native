@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { type Frame, type Page } from "@playwright/test";
@@ -50,14 +51,24 @@ test("imported local SVG remains editable after reopening the design", async ({
   await app.zoomToFit();
   await app.settled();
   const before = await app.savedNodes(designId);
-  await page.getByRole("button", { name: "Shapes options" }).click();
-  await page.getByRole("menuitem", { name: "Image/video…" }).click();
-  const fileInput = page.locator(
-    '[data-design-bottom-toolbar] input[type="file"]',
+  // oracle-change: the toolbar Image/video file picker was removed; a local SVG file now comes in through the paste handler
+  const pasted = await page.locator("body").evaluate(
+    (body, source) => {
+      const transfer = new DataTransfer();
+      transfer.items.add(
+        new File([source], "play-button-icon.svg", { type: "image/svg+xml" }),
+      );
+      const event = new ClipboardEvent("paste", {
+        bubbles: true,
+        cancelable: true,
+        clipboardData: transfer,
+      });
+      body.dispatchEvent(event);
+      return event.defaultPrevented;
+    },
+    readFileSync(SVG_FIXTURE, "utf8"),
   );
-  await expect(fileInput).toHaveCount(1);
-  await expect(fileInput).toHaveAttribute("accept", "image/*,video/*");
-  await fileInput.setInputFiles(SVG_FIXTURE);
+  expect(pasted).toBe(true);
 
   await expect.poll(() => readImportedFile(page, designId)).toBeTruthy();
   const importedFile = await readImportedFile(page, designId);
@@ -74,7 +85,7 @@ test("imported local SVG remains editable after reopening the design", async ({
 
   await page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name: "Pasted SVG", exact: true })
+    .getByRole("treeitem", { name: "Pasted SVG", exact: true })
     .click();
   const selectionColors = page
     .locator("section")

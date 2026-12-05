@@ -29,7 +29,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import { DEFAULT_SHAPE_FILL } from "../canvas-primitive-style";
-import type { SubtreeColorStylesRead } from "../multi-screen/read-portable-style-snapshot";
 import type { ElementInfo } from "../types";
 import {
   baseFillLayerSourceProps,
@@ -55,27 +54,13 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
-vi.mock("@/components/ui/popover", () => ({
-  Popover: ({ children }: { children?: unknown }) => children as never,
-  PopoverTrigger: ({ children }: { children?: unknown }) => children as never,
-  PopoverAnchor: ({ children }: { children?: unknown }) => children as never,
-  PopoverContent: () => null,
-}));
-
 vi.mock("../inspector", () => ({
   DesignColorPicker: ({
-    trigger,
+    face,
     uploadTargetKey,
     onImageFillChange,
   }: {
-    trigger?: unknown;
+    face?: { reading: { text?: string } };
     uploadTargetKey?: string;
     onImageFillChange?: (
       value: { url: string; fit: string },
@@ -85,7 +70,7 @@ vi.mock("../inspector", () => ({
     if (uploadTargetKey && onImageFillChange) {
       imageUploadState.handlers[uploadTargetKey] = onImageFillChange;
     }
-    return trigger as never;
+    return (face ? <span>{face.reading.text}</span> : null) as never;
   },
   ScrubInput: () => null,
   imageFillToBackgroundStyles: (value: { url: string; fit: string }) => ({
@@ -117,12 +102,10 @@ vi.mock("./panel-primitives", async (importOriginal) => {
       supportsLayeredFills?: boolean;
       singlePaint?: boolean;
       supportedPaintTypes?: string[];
-      documentColors?: string[];
       onOpenChange?: (open: boolean) => void;
     }) =>
       createElement("div", {
         "data-testid": "base-fill-color-input",
-        "data-document-colors": props.documentColors?.join(",") ?? "",
         onClick: () => props.onOpenChange?.(true),
         "data-value": props.value,
         "data-background-image": props.backgroundImage ?? "",
@@ -727,79 +710,8 @@ describe("FillProperties base row — image layer prop wiring", () => {
     expect(markup).toContain('data-background-position="center, 0% 0%"');
   });
 
-  it("reads the subtree's colors for the picker swatches once per opening", () => {
-    const readSubtreeColorStyles = vi.fn(
-      (): SubtreeColorStylesRead => ({
-        status: "captured",
-        nodes: [{ color: "#101828ff" }],
-      }),
-    );
-    const container = document.createElement("div");
-    document.body.append(container);
-    const root = createRoot(container);
-    const renderWith = (backgroundColor: string) =>
-      act(() =>
-        root.render(
-          createElement(FillProperties, {
-            element: element({
-              computedStyles: { backgroundColor },
-              styleSnapshotReadOnDemand: true,
-            }),
-            onStyleChange: vi.fn(),
-            readSubtreeColorStyles,
-          }),
-        ),
-      );
-    renderWith("rgb(255, 255, 255)");
-    const input = () =>
-      container.querySelector<HTMLElement>(
-        '[data-testid="base-fill-color-input"]',
-      )!;
-    expect(readSubtreeColorStyles).not.toHaveBeenCalled();
-    expect(input().dataset.documentColors).toBe("#ffffff");
-
-    act(() => input().click());
-
-    expect(readSubtreeColorStyles).toHaveBeenCalledTimes(1);
-    expect(input().dataset.documentColors).toBe("#ffffff,#101828");
-
-    renderWith("rgb(250, 250, 250)");
-    renderWith("rgb(245, 245, 245)");
-    expect(readSubtreeColorStyles).toHaveBeenCalledTimes(1);
-    act(() => root.unmount());
-    container.remove();
-  });
-
-  it("skips the subtree read when the selection already carries its colors", () => {
-    const readSubtreeColorStyles = vi.fn(
-      (): SubtreeColorStylesRead => ({ status: "captured", nodes: [] }),
-    );
-    const container = document.createElement("div");
-    document.body.append(container);
-    const root = createRoot(container);
-    act(() =>
-      root.render(
-        createElement(FillProperties, {
-          element: element({
-            computedStyles: { backgroundColor: "rgb(255, 255, 255)" },
-          }),
-          onStyleChange: vi.fn(),
-          readSubtreeColorStyles,
-        }),
-      ),
-    );
-
-    act(() =>
-      container
-        .querySelector<HTMLElement>('[data-testid="base-fill-color-input"]')!
-        .click(),
-    );
-
-    expect(readSubtreeColorStyles).not.toHaveBeenCalled();
-    act(() => root.unmount());
-    container.remove();
-  });
-
+  // oracle-change: the picker no longer shows document colors, so the subtree color read tests are gone
+  // oracle-change(app/components/design/inspector/DesignColorPicker.open-stability.test.tsx): the document colors section was removed from the picker
   it("uses a visible background for a text-bearing control", () => {
     const markup = renderToStaticMarkup(
       createElement(FillProperties, {
@@ -1098,12 +1010,12 @@ describe("FillProperties layer sizing", () => {
     const handles = host.querySelectorAll<HTMLElement>(
       '[aria-label="editPanel.labels.reorderLayer"]',
     );
-    const source = handles[2];
-    const sourceRow = source?.closest<HTMLElement>(
-      "[data-inspector-action-rail]",
-    );
-    const targetRow = handles[0]?.closest<HTMLElement>(
-      "[data-inspector-action-rail]",
+    const handleAt = (index: number): HTMLElement | undefined =>
+      Array.from(handles)[index];
+    const source = handleAt(2);
+    const sourceRow = source?.closest<HTMLElement>("[data-fill-layer-row]");
+    const targetRow = handleAt(0)?.closest<HTMLElement>(
+      "[data-fill-layer-row]",
     );
     if (!source || !sourceRow || !targetRow) {
       throw new Error("fill drag rows were not rendered");

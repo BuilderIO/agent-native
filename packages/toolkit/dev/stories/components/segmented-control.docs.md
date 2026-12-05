@@ -14,4 +14,6 @@ import {
 </SegmentedControl>;
 ```
 
+Pressing the active item does nothing unless `allowReselect` reports it through `onValueChange` or `clearable` clears the selection and calls `onValueClear`. A `null` value selects none.
+
 [Radix Themes design reference](https://www.radix-ui.com/themes/docs/components/segmented-control)

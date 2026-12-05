@@ -9,7 +9,7 @@ import {
 import { DESIGN_TOKEN_IMPORT_MAX_TOTAL_BYTES } from "../shared/design-token-import-limits";
 import { e2eBaseURL } from "./base-url";
 import { FIXTURE_HTML } from "./global-setup";
-import { gotoEditor, postUiAction } from "./helpers";
+import { gotoEditor, postUiAction, toastLocator } from "./helpers";
 
 let designId: string;
 let baseURLForActions: string;
@@ -123,7 +123,7 @@ test("token file import continues after an oversized selection", async ({
       },
     ],
   });
-  const toast = page.locator("[data-sonner-toast]").filter({
+  const toast = toastLocator(page).filter({
     hasText: "Imported 1 tokens",
   });
   await expect(toast).toContainText("files: 1");

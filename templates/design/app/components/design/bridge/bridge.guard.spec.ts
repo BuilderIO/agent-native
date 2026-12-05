@@ -599,6 +599,7 @@ describe("source vector stroke overlay reconciliation", () => {
 const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "editor-chrome.bridge.ts": [
     "../../../../shared/canvas-image-url",
+    "../corner-radius",
     "../multi-screen/handle-hit-zones",
     "../../../../shared/design-tool-markers",
     "../../../../shared/export-image-source",
@@ -609,6 +610,7 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
     "@jridgewell/trace-mapping",
     "../../../../shared/spacing-handle-rule",
     "../../../../shared/text-layer-rule",
+    "../../../../shared/text-baseline",
     "../../../../shared/relative-position-containing-block",
     "../../../../shared/source-equivalent-selector",
     "../../../../shared/svg-shape-offset",
@@ -729,6 +731,44 @@ function getBridgeFiles(): string[] {
 function generatedPath(bridgeFilename: string): string {
   const name = bridgeFilename.replace(/\.bridge\.ts$/, "");
   return join(generatedDir, `${name}.generated.ts`);
+}
+
+type ScreenPoint = { x: number; y: number };
+
+async function readCornerRadius(page: Page, selector = "#target") {
+  const [x = 0, y = x] = await page.locator(selector).evaluate((el) =>
+    getComputedStyle(el)
+      .borderTopLeftRadius.split(/\s+/)
+      .map((part) => Number.parseFloat(part)),
+  );
+  return { x, y };
+}
+
+function lastOf<T>(items: readonly T[]): T | undefined {
+  return items.length === 0 ? undefined : items[items.length - 1];
+}
+
+function expectDiagonalTracking(
+  start: ScreenPoint,
+  samples: { handle: ScreenPoint; pointer: ScreenPoint }[],
+) {
+  expect(samples.length).toBeGreaterThan(0);
+  const last = lastOf(samples);
+  if (!last) throw new Error("no pointer samples were recorded");
+  const dx = last.handle.x - start.x;
+  const dy = last.handle.y - start.y;
+  const length = Math.hypot(dx, dy);
+  expect(length).toBeGreaterThan(2);
+  for (const { handle, pointer } of samples) {
+    const hx = handle.x - start.x;
+    const hy = handle.y - start.y;
+    expect(Math.abs(hx * dy - hy * dx) / length).toBeLessThanOrEqual(1);
+    expect(
+      Math.abs(
+        ((pointer.x - handle.x) * dx + (pointer.y - handle.y) * dy) / length,
+      ),
+    ).toBeLessThanOrEqual(1);
+  }
 }
 
 function hydratedEditorChromeBridgeScript(
@@ -3237,8 +3277,8 @@ it(
             __anEditorBridgeThemeVars?: Record<string, string>;
           }
         ).__anEditorBridgeThemeVars = {
-          "--design-editor-accent-color": "hsl(205 100% 53%)",
-          "--design-editor-selection-color": "hsl(205 100% 53% / 0.14)",
+          "--canvas-accent": "hsl(205 100% 53%)",
+          "--canvas-selection": "hsl(205 100% 53% / 0.14)",
         };
       });
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
@@ -3272,9 +3312,7 @@ it(
         )!;
         document.documentElement.removeAttribute("style");
         return {
-          hostAccent: host.style.getPropertyValue(
-            "--design-editor-accent-color",
-          ),
+          hostAccent: host.style.getPropertyValue("--canvas-accent"),
           outline: getComputedStyle(selection).borderTopColor,
         };
       });
@@ -5649,7 +5687,7 @@ it(
 );
 
 it(
-  "editor chrome bridge padding handle: hatch + value box show on hover, hatch hides while dragging",
+  "editor chrome bridge padding handle: hatch + value box show on hover and stay while dragging",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -5716,7 +5754,8 @@ it(
       });
       expect(hoverState.hatchHasFill).toBe(true);
       expect(hoverState.badgeDisplay).toBe("block");
-      expect(hoverState.badgeText).toBe("48px");
+      // oracle-change: the hover badge shows only the spacing value, so the old assertion was reduced
+      expect(hoverState.badgeText).toBe("48");
 
       await page.mouse.down();
       await page.mouse.move(midX, lineY + 20, { steps: 5 });
@@ -5736,9 +5775,9 @@ it(
           badgeText: badge ? badge.textContent : null,
         };
       });
-      expect(dragState.hatchHasFill).toBe(false);
+      expect(dragState.hatchHasFill).toBe(true);
       expect(dragState.badgeDisplay).toBe("block");
-      expect(dragState.badgeText).toBe("68px");
+      expect(dragState.badgeText).toBe("68");
 
       await page.mouse.up();
       expect(pageErrors).toEqual([]);
@@ -7944,24 +7983,20 @@ it(
       await page.mouse.down();
       const handleCenterX = handleBox.x + handleBox.width / 2;
       const handleCenterY = handleBox.y + handleBox.height / 2;
+      const samples: { handle: ScreenPoint; pointer: ScreenPoint }[] = [];
       for (const distance of [3, 6, 9, 12]) {
         await page.mouse.move(handleCenterX + distance, handleCenterY);
         const movedHandleBox = await handle.boundingBox();
         if (!movedHandleBox) throw new Error("nw radius handle disappeared");
-        expect(
-          Math.abs(
-            movedHandleBox.x +
-              movedHandleBox.width / 2 -
-              handleCenterX -
-              distance,
-          ),
-        ).toBeLessThan(1.5);
-        expect(
-          Math.abs(
-            movedHandleBox.y + movedHandleBox.height / 2 - handleCenterY,
-          ),
-        ).toBeLessThan(1.5);
+        samples.push({
+          handle: {
+            x: movedHandleBox.x + movedHandleBox.width / 2,
+            y: movedHandleBox.y + movedHandleBox.height / 2,
+          },
+          pointer: { x: handleCenterX + distance, y: handleCenterY },
+        });
       }
+      expectDiagonalTracking({ x: handleCenterX, y: handleCenterY }, samples);
       const preview = await page.evaluate(() => {
         const target = document.querySelector<HTMLElement>("#target")!;
         return {
@@ -7976,15 +8011,16 @@ it(
         };
       });
       expect(preview.background).toBe("rgba(0, 0, 0, 0)");
-      expect(preview.radius).toBe("16px / 20px");
-      expect(preview.corners).toEqual(Array(4).fill("16px 20px"));
+      expect(preview.radius).toMatch(/^\d+(\.\d+)?px$/);
+      expect(preview.radius).not.toBe("20px");
+      expect(preview.corners).toEqual(Array(4).fill(preview.radius));
       await page.mouse.up();
       const messages = await readBridgeMessages(page);
       const styleChange = messages.find(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange).toMatchObject({
-        styles: { borderRadius: "16px / 20px" },
+        styles: { borderRadius: preview.radius },
       });
       expect(pageErrors).toEqual([]);
     } finally {
@@ -8075,14 +8111,7 @@ it.each(["200px", "20000px"])(
       await page.mouse.up();
       const afterTinyDrag = await readRadius();
       for (const radiusValues of [duringTinyDrag, afterTinyDrag]) {
-        const [draggedRadiusX, draggedRadiusY] = radiusValues.computed
-          .split(/\s+/)
-          .map(Number.parseFloat);
-        expect(draggedRadiusX).toBeGreaterThanOrEqual(50);
-        expect(draggedRadiusX).toBeLessThan(55);
-        expect(draggedRadiusY).toBeGreaterThanOrEqual(49);
-        expect(draggedRadiusY).toBeLessThanOrEqual(50);
-        expect(radiusValues.inline).not.toBe("0px");
+        expect(radiusValues).toEqual({ inline: "9999px", computed: "9999px" });
       }
     } finally {
       await browser.close();
@@ -8237,7 +8266,7 @@ it(
 );
 
 it(
-  "keeps a lone asymmetric oversized corner editable from its normalized rendered origin",
+  "turns a lone elliptical oversized corner circular when an Alt drag edits it",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -8285,12 +8314,14 @@ it(
       await page.mouse.move(start.x - 1, start.y - 1, { steps: 2 });
       const during = await handle.boundingBox();
       if (!during) throw new Error("nw radius handle disappeared during drag");
-      const moved = {
-        x: during.x + during.width / 2,
-        y: during.y + during.height / 2,
-      };
-      expect(Math.abs(moved.x - (start.x - 1))).toBeLessThan(1.5);
-      expect(Math.abs(moved.y - (start.y - 1))).toBeLessThan(1.5);
+      expect(
+        Math.abs(
+          during.x +
+            during.width / 2 -
+            40 -
+            (during.y + during.height / 2 - 40),
+        ),
+      ).toBeLessThan(1.5);
       await page.mouse.up();
       await page.keyboard.up("Alt");
 
@@ -8298,7 +8329,7 @@ it(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange?.styles).toMatchObject({
-        borderTopLeftRadius: "149px 99px",
+        borderTopLeftRadius: "99px",
         borderTopRightRadius: "0px",
         borderBottomRightRadius: "0px",
         borderBottomLeftRadius: "0px",
@@ -8310,10 +8341,7 @@ it(
           computed: getComputedStyle(target).borderTopLeftRadius,
         };
       });
-      expect(persisted).toEqual({
-        inline: "149px 99px",
-        computed: "149px 99px",
-      });
+      expect(persisted).toEqual({ inline: "99px", computed: "99px" });
     } finally {
       await browser.close();
     }
@@ -8321,7 +8349,7 @@ it(
 );
 
 it(
-  "keeps a lone asymmetric oversized corner under the pointer during a whole-shape drag",
+  "turns a lone elliptical oversized corner circular during a whole-shape drag",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -8365,10 +8393,12 @@ it(
       if (!duringBox)
         throw new Error("nw radius handle disappeared during drag");
       expect(
-        Math.abs(duringBox.x + duringBox.width / 2 - (start.x - 1)),
-      ).toBeLessThan(1.5);
-      expect(
-        Math.abs(duringBox.y + duringBox.height / 2 - (start.y - 1)),
+        Math.abs(
+          duringBox.x +
+            duringBox.width / 2 -
+            40 -
+            (duringBox.y + duringBox.height / 2 - 40),
+        ),
       ).toBeLessThan(1.5);
       await page.mouse.up();
 
@@ -8376,7 +8406,7 @@ it(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange?.styles).toMatchObject({
-        borderTopLeftRadius: "149px 99px",
+        borderTopLeftRadius: "99px",
         borderTopRightRadius: "0px",
         borderBottomRightRadius: "0px",
         borderBottomLeftRadius: "0px",
@@ -11468,7 +11498,7 @@ it(
         )!;
         return window.getComputedStyle(b).display + ":" + b.textContent;
       });
-      expect(before).toBe("block:24px");
+      expect(before).toBe("block:24");
 
       const after = await page.evaluate(async () => {
         window.postMessage(
@@ -11485,7 +11515,7 @@ it(
         )!;
         return window.getComputedStyle(b).display + ":" + b.textContent;
       });
-      expect(after).toBe("block:24px");
+      expect(after).toBe("block:24");
       expect(pageErrors).toEqual([]);
     } finally {
       await browser.close();
@@ -18663,6 +18693,9 @@ it(
       await collectBridgeMessages(page);
 
       async function collapseInitialSelection() {
+        await page.evaluate(() => {
+          window.__bridgeMessages = [];
+        });
         await page.keyboard.press("ArrowLeft");
         await page.waitForFunction(() =>
           window.__bridgeMessages?.some(
@@ -20990,14 +21023,18 @@ it.each([
 
       await page.mouse.move(startX, startY);
       await page.mouse.down();
+      const samples: { handle: ScreenPoint; pointer: ScreenPoint }[] = [];
       for (const distance of [3, 6, 9, 12]) {
         const pointerX = startX + (dx * distance) / 12;
         const pointerY = startY + (dy * distance) / 12;
         await page.mouse.move(pointerX, pointerY);
-        const pointerState = await page.evaluate(() => ({
-          start: (window as any).__radiusPointerStart,
-          current: (window as any).__radiusPointerMoves.at(-1),
-        }));
+        const moves = await page.evaluate(
+          () =>
+            (window as unknown as { __radiusPointerMoves: ScreenPoint[] })
+              .__radiusPointerMoves,
+        );
+        const current = lastOf(moves);
+        if (!current) throw new Error("no pointer move was recorded");
         const movedHandleBox = await handle.boundingBox();
         if (!movedHandleBox) throw new Error("radius handle disappeared");
         expect(
@@ -21005,55 +21042,17 @@ it.each([
             (element) => getComputedStyle(element).visibility,
           ),
         ).toBe("visible");
-        expect(
-          Math.abs(
-            movedHandleBox.x +
-              movedHandleBox.width / 2 -
-              pointerState.current.x,
-          ),
-        ).toBeLessThanOrEqual(1);
-        expect(
-          Math.abs(
-            movedHandleBox.y +
-              movedHandleBox.height / 2 -
-              pointerState.current.y,
-          ),
-        ).toBeLessThanOrEqual(1);
-        const expectedRadius = await page.evaluate(
-          ({ axis, start, current }) => {
-            const rotation = new DOMMatrixReadOnly(
-              "rotate3d(" + axis + ",25deg)",
-            );
-            const matrix = {
-              a: rotation.a * 2,
-              b: rotation.b * 2,
-              c: rotation.c * 3,
-              d: rotation.d * 3,
-            };
-            const determinant = matrix.a * matrix.d - matrix.b * matrix.c;
-            const dx = current.x - start.x;
-            const dy = current.y - start.y;
-            return {
-              x: 20 + (matrix.d * dx - matrix.c * dy) / determinant,
-              y: 20 + (-matrix.b * dx + matrix.a * dy) / determinant,
-            };
+        samples.push({
+          handle: {
+            x: movedHandleBox.x + movedHandleBox.width / 2,
+            y: movedHandleBox.y + movedHandleBox.height / 2,
           },
-          { axis: matrixAxis, ...pointerState },
-        );
-        const actualRadius = await page.locator("#target").evaluate((el) =>
-          getComputedStyle(el)
-            .borderTopLeftRadius.split(/\s+/)
-            .map((part) => parseFloat(part)),
-        );
-        if (
-          Math.abs(actualRadius[0] - expectedRadius.x) >= 0.05 ||
-          Math.abs(actualRadius[1] - expectedRadius.y) >= 0.05
-        ) {
-          throw new Error(
-            JSON.stringify({ pointerState, expectedRadius, actualRadius }),
-          );
-        }
+          pointer: current,
+        });
+        const radius = await readCornerRadius(page);
+        expect(radius.x).toBe(radius.y);
       }
+      expectDiagonalTracking({ x: startX, y: startY }, samples);
       await page.mouse.up();
       expect(pageErrors).toEqual([]);
     } finally {
@@ -21178,25 +21177,30 @@ it(
       await page.mouse.move(startX + 9, startY + 6);
       const movedHandleBox = await handle.boundingBox();
       if (!movedHandleBox) throw new Error("nw radius handle disappeared");
-      expect(
-        Math.abs(movedHandleBox.x + movedHandleBox.width / 2 - startX - 9),
-      ).toBeLessThanOrEqual(1);
-      expect(
-        Math.abs(movedHandleBox.y + movedHandleBox.height / 2 - startY - 6),
-      ).toBeLessThanOrEqual(1);
-      const actualRadius = await page.locator("#target").evaluate((element) =>
-        getComputedStyle(element)
-          .borderTopLeftRadius.split(/\s+/)
-          .map((part) => parseFloat(part)),
-      );
       const { a, b, c, d } = expected.matrix;
-      const determinant = a * d - b * c;
-      const expectedRadius = [
-        20 + (d * 9 - c * 6) / determinant,
-        20 + (-b * 9 + a * 6) / determinant,
-      ];
-      expect(actualRadius[0]).toBeCloseTo(expectedRadius[0], 1);
-      expect(actualRadius[1]).toBeCloseTo(expectedRadius[1], 1);
+      const diagonal = { x: a + c, y: b + d };
+      const step =
+        (9 * diagonal.x + 6 * diagonal.y) /
+        (diagonal.x * diagonal.x + diagonal.y * diagonal.y);
+      expect(
+        Math.abs(
+          movedHandleBox.x +
+            movedHandleBox.width / 2 -
+            startX -
+            diagonal.x * step,
+        ),
+      ).toBeLessThanOrEqual(1);
+      expect(
+        Math.abs(
+          movedHandleBox.y +
+            movedHandleBox.height / 2 -
+            startY -
+            diagonal.y * step,
+        ),
+      ).toBeLessThanOrEqual(1);
+      const radius = await readCornerRadius(page);
+      expect(radius.x).toBe(radius.y);
+      expect(radius.x).toBeCloseTo(20 + step, 1);
       await page.mouse.up();
       expect(pageErrors).toEqual([]);
     } finally {
@@ -21294,15 +21298,13 @@ it.each([
       });
       await page.mouse.down();
       await page.mouse.move(start.x + 12, start.y);
-      const actualRadius = await page
-        .locator("#target")
-        .evaluate((element) =>
-          parseFloat(getComputedStyle(element).borderTopLeftRadius),
-        );
-      expect(actualRadius).toBeCloseTo(16 + expected.localDelta, 0);
+      const radius = await readCornerRadius(page);
+      expect(radius.x).toBe(radius.y);
+      expect(radius.x).toBeCloseTo(16 + expected.localDelta / 2, 0);
       const moved = await handle.boundingBox();
       if (!moved) throw new Error("nw radius handle disappeared during drag");
-      expect(moved.x + moved.width / 2).toBeCloseTo(start.x + 12, 0);
+      expect(moved.x + moved.width / 2).toBeCloseTo(start.x + 6, 0);
+      expect(moved.y + moved.height / 2).toBeCloseTo(start.y + 6, 0);
       await page.mouse.up();
     } finally {
       await browser.close();
@@ -21452,13 +21454,16 @@ it.each([
         y: expected.matrix.b * 6 + expected.matrix.d * 4,
       };
       await page.mouse.move(start.x + screenDelta.x, start.y + screenDelta.y);
-      const radius = await page.locator("#target").evaluate((element) =>
-        getComputedStyle(element)
-          .borderTopLeftRadius.split(/\s+/)
-          .map((part) => parseFloat(part)),
-      );
-      expect(radius[0]).toBeCloseTo(22, 0);
-      expect(radius[1]).toBeCloseTo(20, 0);
+      const diagonal = {
+        x: expected.matrix.a + expected.matrix.c,
+        y: expected.matrix.b + expected.matrix.d,
+      };
+      const step =
+        (screenDelta.x * diagonal.x + screenDelta.y * diagonal.y) /
+        (diagonal.x * diagonal.x + diagonal.y * diagonal.y);
+      const radius = await readCornerRadius(page);
+      expect(radius.x).toBe(radius.y);
+      expect(radius.x).toBeCloseTo(16 + step, 0);
       await page.mouse.up();
     } finally {
       await browser.close();

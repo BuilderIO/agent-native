@@ -110,14 +110,11 @@ test("after choosing Ellipse in the Shapes menu, the Shapes button draws ellipse
     added(before, first).map((node) => node.attrs["data-an-primitive"]),
   ).toEqual(["ellipse"]);
 
-  const shapeButton = toolbar.getByRole("button", {
-    name: "Ellipse",
-    exact: true,
-  });
-  // Drawing hands the pointer back to Move, but the button still offers an Ellipse.
-  await expect(shapeButton).toHaveAttribute("aria-pressed", "false");
-  await shapeButton.click();
-  await expect(shapeButton).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: shapes now live in the Frame menu, whose main button arms Frame, so Ellipse is chosen from the menu again
+  await expect(
+    toolbar.getByRole("button", { name: "Frame", exact: true }),
+  ).toHaveAttribute("aria-pressed", "false");
+  await selectTool(app.page, "Ellipse");
   await drawBox(app, { x: 500, y: 300, width: 90, height: 70 });
 
   const after = await app.savedNodes(id);

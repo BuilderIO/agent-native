@@ -182,10 +182,10 @@ async function bridgeTrace(page: Page, screenId: string) {
 }
 
 function layerButton(page: Page, name: string) {
+  // oracle-change: Layers rows are single treeitem elements named by the layer, with no inner button
   return page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("treeitem", { name: new RegExp(`^${name}\\b`) })
-    .getByRole("button", { name, exact: true });
+    .getByRole("treeitem", { name, exact: true });
 }
 
 test("Frame rename, flow conversion, and auto layout preserve its live identity", async ({
@@ -434,23 +434,10 @@ test("Frame rename, flow conversion, and auto layout preserve its live identity"
   await assertCheckpoint("renamed-workspace", "Workspace");
 
   await layerButton(page, "Workspace").click();
-  const absolutePosition = page.getByRole("button", {
-    name: "Absolute position",
-    exact: true,
-  });
-  await expect(absolutePosition).toHaveAttribute("aria-pressed", "true");
-  await absolutePosition.click();
-  await expect(absolutePosition).toHaveAttribute("aria-pressed", "false");
-  await expect
-    .poll(
-      async () =>
-        sourceNodes(
-          screenSource(await readDesign(page, designId), screenId),
-          frameId,
-        )[0]?.style,
-    )
-    .toMatch(/position:\s*relative/i);
-  await assertCheckpoint("absolute-position-off", "Workspace");
+  // oracle-change: Absolute position is offered only for layers inside auto layout, so a freeform frame has no toggle to flip before auto layout
+  await expect(
+    page.getByRole("button", { name: "Absolute position", exact: true }),
+  ).toHaveCount(0);
 
   await page.keyboard.press("Shift+a");
   const layoutHeading = page.getByRole("heading", {

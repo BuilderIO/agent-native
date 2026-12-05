@@ -79,7 +79,10 @@ import React, {
 import { createPortal, flushSync } from "react-dom";
 
 import { setComposerReferenceEventTarget } from "../../composer/runtime-adapters.js";
-import { Skeleton } from "../../ui/skeleton.js";
+import {
+  Skeleton,
+  useAgentKitControlsAttributes,
+} from "../agentkit/react/controls.js";
 import { useFirstRunOnboardingGateOwnsSurface } from "../onboarding/first-run-startup-gate.js";
 import type { BuilderConnectTransport } from "../settings/index.js";
 import { LazyChunkErrorBoundary } from "../shared/LazyChunkErrorBoundary.js";
@@ -109,8 +112,9 @@ import {
 import type { AgentChatSurfaceKind } from "./chat/surface-types.js";
 import type { AssistantChatProps } from "./chat/surface-types.js";
 import { HostChatErrorNotice } from "./HostChatErrorNotice.js";
-import type { MultiTabAssistantChatProps } from "./MultiTabAssistantChat.js";
 import "@agent-native/core/client/mcp-app-host";
+
+import type { MultiTabAssistantChatProps } from "./MultiTabAssistantChat.js";
 
 export function preloadAgentChatSurface(): Promise<void> {
   // Desktop shells call this unconditionally on mount; loading here would defeat on-demand chat.
@@ -1966,11 +1970,13 @@ export function AgentSidebar({
     return () => window.clearTimeout(timer);
   }, [hostedPanelHeld]);
 
+  const controlsAttributes = useAgentKitControlsAttributes();
   const sidebar = !shouldRenderPanel ? null : hostedPanel ? (
     <>
       {createPortal(
         <div
           className="agent-sidebar-panel agent-kit-density relative flex min-h-0 flex-1 flex-col overflow-hidden"
+          {...controlsAttributes}
           data-agent-sidebar-layout="hosted"
           data-agent-sidebar-state={panelOpen ? "open" : "closed"}
           aria-busy={hostedPanelHeld || undefined}
@@ -2022,6 +2028,7 @@ export function AgentSidebar({
           "agent-sidebar-panel agent-kit-density flex shrink-0 flex-col overflow-hidden antialiased",
           chatViewTransition && AGENT_CHAT_VIEW_TRANSITION_CLASS,
         )}
+        {...controlsAttributes}
         data-agent-sidebar-animation={
           wideDrawerEnabled
             ? "drawer"

@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { ComposerNotice } from "../../composer/composer-notice.js";
 import { Button } from "../../ui/button.js";
-import { Spinner } from "../../ui/spinner.js";
+import { Spinner } from "../agentkit/react/controls.js";
 
 export interface RunStuckBannerProps {
   threadId: string | null | undefined;

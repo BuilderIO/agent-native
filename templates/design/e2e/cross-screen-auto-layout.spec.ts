@@ -521,10 +521,10 @@ test.describe("physical cross-screen auto-layout behavior", () => {
     );
     const boardPoint = await emptyBoardPoint(page);
     const rectangleTool = page.locator(
-      '[data-design-bottom-toolbar] button[aria-label="Rectangle"]',
+      '[data-design-bottom-toolbar] button[aria-label="Frame options"]',
     );
     await selectTool(page, "Rectangle");
-    await expect(rectangleTool).toHaveAttribute("aria-pressed", "true");
+    await expect(rectangleTool).toHaveAttribute("data-pressed", "");
     await page.mouse.move(boardPoint.x, boardPoint.y);
     await page.mouse.down();
     await page.mouse.move(boardPoint.x + 100, boardPoint.y + 64, { steps: 8 });

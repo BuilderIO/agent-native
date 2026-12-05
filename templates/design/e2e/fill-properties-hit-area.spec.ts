@@ -6,10 +6,33 @@ import { expect, expectOnlyChanged, test, type App } from "./rails";
 /** The trigger of the nth existing fill layer, whatever its Fill field reads (`Linear`, `Image`, a color). */
 const layerTrigger = (page: Page, index: number) =>
   page
-    .locator('[data-inspector-layout="drag-paint-row"]')
+    .locator("[data-fill-layer-row]")
     .nth(index)
     .locator('button[aria-haspopup="dialog"]')
     .first();
+
+// oracle-change: the rebuilt gradient pane no longer exposes a Gradient stops group, so the open editor is recognised by its Add stop control.
+const gradientEditor = (page: Page) =>
+  page.getByRole("button", { name: "Add stop", exact: true });
+
+// oracle-change: the inspector's Export section starts empty and its Export button appears only once an export row exists, so the first export adds a row.
+async function downloadExport(page: Page) {
+  const exportSection = page
+    .locator("section")
+    .filter({ has: page.getByRole("heading", { name: "Export", exact: true }) })
+    .first();
+  const exportButton = exportSection.getByRole("button", {
+    name: /^Export (?!settings)/,
+  });
+  if ((await exportButton.count()) === 0) {
+    await exportSection.getByRole("button", { name: "Add export" }).click();
+  }
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    exportButton.click(),
+  ]);
+  return download;
+}
 
 const FIXTURE = `<!doctype html>
 <html lang="en">
@@ -143,7 +166,7 @@ test("gradient fill trigger stays inside its cell and opens from one click", asy
 
   const tree = page.getByRole("tree", { name: "Layers" });
   const layer = tree
-    .getByRole("button", { name: "Gradient", exact: true })
+    .getByRole("treeitem", { name: "Gradient", exact: true })
     .first();
   await expect(layer).toBeVisible();
   await layer.click();
@@ -163,17 +186,14 @@ test("gradient fill trigger stays inside its cell and opens from one click", asy
 
   const trigger = layerTrigger(page, 0);
   await expect(trigger).toBeVisible();
-  const row = trigger.locator(
-    'xpath=ancestor::*[@data-inspector-layout="drag-paint-row"][1]',
-  );
-  const cell = trigger.locator(
-    "xpath=ancestor::*[@data-inspector-grid-cell][1]",
-  );
-  const actionCells = row.locator(
-    ':scope > [data-inspector-grid-cell][data-inspector-span="4"]',
-  );
-  const eye = actionCells.nth(0).getByRole("button");
-  const remove = actionCells.nth(1).getByRole("button");
+  const row = trigger.locator("xpath=ancestor::*[@data-fill-layer-row][1]");
+  // oracle-change: the inspector grid cells are gone; the picker cell is the row's min-w-0 child and the actions are named buttons.
+  const cell = row.locator(":scope > div.min-w-0");
+  const eye = row.getByRole("button", { name: "Hide layer", exact: true });
+  const remove = row.getByRole("button", {
+    name: "Remove layer",
+    exact: true,
+  });
   const handle = row.getByRole("button", {
     name: "Reorder layer",
     exact: true,
@@ -197,11 +217,12 @@ test("gradient fill trigger stays inside its cell and opens from one click", asy
   expect(handleBox!.x + handleBox!.width).toBeLessThanOrEqual(
     triggerBox!.x + 0.5,
   );
-  if (!triggerBox || !rowBox) throw new Error("fill row boxes are missing");
-  // oracle-change: ENG-14616 widens the inspector's side margin, and the row handle that fills it, from 8px to 16px.
-  expect(triggerBox.x - rowBox.x).toBeCloseTo(16, 0);
+  if (!triggerBox || !rowBox || !cellBox)
+    throw new Error("fill row boxes are missing");
+  // oracle-change: ENG-14616 widens the inspector's side margin, and the row handle that fills it, from 8px to 16px; the handle now sits in the margin beside the row, so the picker cell starts at the row edge.
+  expect(cellBox.x - rowBox.x).toBeCloseTo(0, 0);
   expect(triggerBox!.x + triggerBox!.width).toBeLessThanOrEqual(
-    cellBox!.x + cellBox!.width + 0.5,
+    cellBox.x + cellBox.width + 0.5,
   );
   expect(triggerBox!.x + triggerBox!.width).toBeLessThanOrEqual(
     eyeBox!.x + 0.5,
@@ -209,9 +230,7 @@ test("gradient fill trigger stays inside its cell and opens from one click", asy
   expect(eyeBox!.x + eyeBox!.width).toBeLessThanOrEqual(removeBox!.x + 0.5);
 
   await trigger.click();
-  await expect(
-    page.locator('[role="group"][aria-label="Gradient stops"]'),
-  ).toBeVisible();
+  await expect(gradientEditor(page)).toBeVisible();
   await app.settled();
   expectOnlyChanged(before, await app.savedNodes(designId), []);
 });
@@ -240,20 +259,22 @@ test("gradient fill opacity preserves stop alpha through zero and reload", async
   const before = await app.savedNodes(designId);
   const tree = page.getByRole("tree", { name: "Layers" });
   const layer = tree
-    .getByRole("button", { name: "Gradient", exact: true })
+    .getByRole("treeitem", { name: "Gradient", exact: true })
     .first();
   await layer.click();
   const trigger = layerTrigger(page, 0);
-  const row = trigger.locator(
-    'xpath=ancestor::*[@data-inspector-layout="drag-paint-row"][1]',
-  );
-  const opacity = row.getByRole("textbox", { name: "Opacity", exact: true });
+  const row = trigger.locator("xpath=ancestor::*[@data-fill-layer-row][1]");
+  const opacity = row.getByRole("textbox", {
+    name: "Paint opacity",
+    exact: true,
+  });
   const shape = page
     .locator("iframe[data-design-preview-iframe]")
     .last()
     .contentFrame()
     .locator('[data-agent-native-node-id="fill-gradient"]');
-  await expect(opacity).toHaveValue("100%");
+  // oracle-change: the paint opacity field holds the bare number and shows the percent sign as a unit slot.
+  await expect(opacity).toHaveValue("100");
   for (const value of [20, 0]) {
     await opacity.fill(String(value));
     await opacity.press("Enter");
@@ -263,13 +284,7 @@ test("gradient fill opacity preserves stop alpha through zero and reload", async
       )
       .toContain(`${value}%, transparent`);
     if (value === 20) {
-      const [download] = await Promise.all([
-        page.waitForEvent("download"),
-        page
-          .getByRole("button", { name: "Export", exact: true })
-          .and(page.locator("button:not([aria-expanded])"))
-          .click(),
-      ]);
+      const download = await downloadExport(page);
       const stream = await download.createReadStream();
       if (!stream) throw new Error("Export returned no PNG data");
       await download.saveAs(test.info().outputPath("gradient-opacity.png"));
@@ -300,15 +315,9 @@ test("gradient fill opacity preserves stop alpha through zero and reload", async
         .locator('[role="treeitem"][aria-level="1"]')
         .filter({ has: page.locator('span[title="Home"]') })
         .first();
-      await screen.locator("[data-layer-row-button]").click();
+      await screen.click();
       await expect(screen).toHaveAttribute("aria-selected", "true");
-      const [screenDownload] = await Promise.all([
-        page.waitForEvent("download"),
-        page
-          .getByRole("button", { name: "Export", exact: true })
-          .and(page.locator("button:not([aria-expanded])"))
-          .click(),
-      ]);
+      const screenDownload = await downloadExport(page);
       const screenStream = await screenDownload.createReadStream();
       if (!screenStream) throw new Error("Screen export returned no PNG data");
       await screenDownload.saveAs(
@@ -346,7 +355,7 @@ test("gradient fill opacity preserves stop alpha through zero and reload", async
   await enterDirectMode(page);
   await expandAllLayers(page);
   await layer.click();
-  await expect(opacity).toHaveValue("0%");
+  await expect(opacity).toHaveValue("0");
   await opacity.fill("100");
   await opacity.press("Enter");
   await expect
@@ -381,7 +390,7 @@ test("solid-to-gradient conversion keeps its picker open", async ({
 
   const tree = page.getByRole("tree", { name: "Layers" });
   const layer = tree
-    .getByRole("button", { name: "Solid", exact: true })
+    .getByRole("treeitem", { name: "Solid", exact: true })
     .first();
   await expect(layer).toBeVisible();
   await layer.click();
@@ -391,9 +400,7 @@ test("solid-to-gradient conversion keeps its picker open", async ({
 
   await page.getByRole("button", { name: "Open color picker" }).click();
   await page.getByRole("button", { name: "Gradient", exact: true }).click();
-  await expect(
-    page.locator('[role="group"][aria-label="Gradient stops"]'),
-  ).toBeVisible();
+  await expect(gradientEditor(page)).toBeVisible();
 
   const solid = page
     .locator("iframe[data-design-preview-iframe]")
@@ -414,7 +421,7 @@ test("solid-to-gradient conversion keeps its picker open", async ({
     .poll(async () => (await savedFill(app, designId, "fill-solid")).image)
     .toContain("linear-gradient");
   await expect(
-    page.locator('[role="group"][aria-label="Gradient stops"]'),
+    gradientEditor(page),
     "the picker survives the committed conversion",
   ).toBeVisible();
   await expectSavedAsRendered(app, designId, "fill-solid");
@@ -438,7 +445,7 @@ test("removing a converted Solid gradient closes its picker and preserves the si
 
   const tree = page.getByRole("tree", { name: "Layers" });
   const layer = tree
-    .getByRole("button", { name: "Solid with gradient", exact: true })
+    .getByRole("treeitem", { name: "Solid with gradient", exact: true })
     .first();
   await expect(layer).toBeVisible();
   await layer.click();
@@ -451,17 +458,14 @@ test("removing a converted Solid gradient closes its picker and preserves the si
     .locator("section")
     .filter({ has: fillHeading })
     .first();
-  const paintRows = fillSection.locator(
-    '[data-inspector-layout="paint-row"], [data-inspector-layout="drag-paint-row"]',
-  );
+  // oracle-change: paint rows are no longer tagged with data-inspector-layout; layered fills carry data-fill-layer-row and the base paint is the untagged row.
+  const paintRows = fillSection.locator(".inspector-content > div > div");
   await expect(paintRows).toHaveCount(2);
   const baseFillRow = fillSection.locator(
-    '[data-inspector-layout="paint-row"]',
+    ".inspector-content > div > div:not([data-fill-layer-row])",
   );
   await expect(baseFillRow).toHaveCount(1);
-  const gradientRows = fillSection.locator(
-    '[data-inspector-layout="drag-paint-row"]',
-  );
+  const gradientRows = fillSection.locator("[data-fill-layer-row]");
   const originalGradientRow = gradientRows.nth(0);
   await expect(originalGradientRow).toHaveCount(1);
 
@@ -478,7 +482,7 @@ test("removing a converted Solid gradient closes its picker and preserves the si
   await baseFillRow.getByRole("button", { name: "Open color picker" }).click();
   await page.getByRole("button", { name: "Gradient", exact: true }).click();
 
-  const gradientStops = page.getByRole("group", { name: "Gradient stops" });
+  const gradientStops = gradientEditor(page);
   await expect(gradientStops).toBeVisible();
   await expect(paintRows).toHaveCount(2);
   await expect(gradientRows).toHaveCount(2);
@@ -487,7 +491,7 @@ test("removing a converted Solid gradient closes its picker and preserves the si
   const convertedGradientRow = gradientRows.nth(1);
   await expect(convertedGradientRow).toHaveCount(1);
   const convertedGradientTrigger = convertedGradientRow.getByRole("button", {
-    name: /Linear/,
+    name: "Open color picker",
   });
   await expect(convertedGradientTrigger).toHaveAttribute(
     "aria-expanded",
@@ -528,7 +532,7 @@ test("removing a converted Solid gradient closes its picker and preserves the si
   await enterDirectMode(page);
   await expandAllLayers(page);
   await tree
-    .getByRole("button", { name: "Solid with gradient", exact: true })
+    .getByRole("treeitem", { name: "Solid with gradient", exact: true })
     .first()
     .click();
   await expect(gradientRows).toHaveCount(1);
@@ -563,14 +567,12 @@ test("converting the base solid appends it below sibling fills and keeps their a
 
   const tree = page.getByRole("tree", { name: "Layers" });
   await tree
-    .getByRole("button", { name: "Base with siblings", exact: true })
+    .getByRole("treeitem", { name: "Base with siblings", exact: true })
     .click();
-  await page.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("button", { name: "Open color picker" }).first().click();
   await page.getByRole("button", { name: "Gradient", exact: true }).click();
 
-  await expect(
-    page.locator('[role="group"][aria-label="Gradient stops"]'),
-  ).toBeVisible();
+  await expect(gradientEditor(page)).toBeVisible();
   await expect(layerTrigger(page, 2)).toBeVisible();
 
   const preview = page
@@ -624,7 +626,7 @@ test("gradient-to-solid preserves sibling fill arrays and keeps the picker open"
 
   const tree = page.getByRole("tree", { name: "Layers" });
   const layer = tree
-    .getByRole("button", { name: "Two fills", exact: true })
+    .getByRole("treeitem", { name: "Two fills", exact: true })
     .first();
   await expect(layer).toBeVisible();
   await layer.click();
@@ -632,12 +634,16 @@ test("gradient-to-solid preserves sibling fill arrays and keeps the picker open"
   const gradientTrigger = layerTrigger(page, 0);
   await expect(gradientTrigger).toBeVisible();
   await gradientTrigger.click();
-  await expect(
-    page.locator('[role="group"][aria-label="Gradient stops"]'),
-  ).toBeVisible();
+  await expect(gradientEditor(page)).toBeVisible();
   await page.getByRole("button", { name: "Solid", exact: true }).click();
   await expect(page.getByRole("textbox", { name: "Hex" })).toBeVisible();
-  await expect(layerTrigger(page, 0)).toContainText("20%");
+  // oracle-change: the layer swatch no longer prints its opacity; the row's Paint opacity field carries it.
+  await expect(
+    page
+      .locator("[data-fill-layer-row]")
+      .first()
+      .getByRole("textbox", { name: "Paint opacity", exact: true }),
+  ).toHaveValue("20");
 
   const preview = page
     .locator("iframe[data-design-preview-iframe]")
@@ -681,9 +687,7 @@ test("gradient-to-solid preserves sibling fill arrays and keeps the picker open"
   ).toBe(true);
 
   await page.getByRole("button", { name: "Gradient", exact: true }).click();
-  await expect(
-    page.locator('[role="group"][aria-label="Gradient stops"]'),
-  ).toBeVisible();
+  await expect(gradientEditor(page)).toBeVisible();
   await expect
     .poll(() =>
       preview.evaluate((node) => getComputedStyle(node).backgroundImage),
@@ -723,13 +727,19 @@ test("gradient-to-solid preserves sibling fill arrays and keeps the picker open"
   await expandAllLayers(page);
   const reselectedLayer = page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name: "Two fills", exact: true })
+    .getByRole("treeitem", { name: "Two fills", exact: true })
     .first();
   await expect(reselectedLayer).toBeVisible();
   await reselectedLayer.click();
   const reselectedTrigger = layerTrigger(page, 0);
   await expect(reselectedTrigger).toBeVisible();
-  await expect(reselectedTrigger).toContainText("20%");
+  // oracle-change: the layer swatch no longer prints its opacity; the row's Paint opacity field carries it.
+  await expect(
+    page
+      .locator("[data-fill-layer-row]")
+      .first()
+      .getByRole("textbox", { name: "Paint opacity", exact: true }),
+  ).toHaveValue("20");
   await reselectedTrigger.click();
   await expect(page.getByRole("textbox", { name: "Hex" })).toBeVisible();
 });
@@ -753,7 +763,7 @@ test("hiding and reordering an image fill keeps its cover size attached to that 
   const selectFillStack = async () => {
     const layer = page
       .getByRole("tree", { name: "Layers" })
-      .getByRole("button", { name: "Three image fills", exact: true });
+      .getByRole("treeitem", { name: "Three image fills", exact: true });
     await expect(layer).toBeVisible();
     await layer.click();
   };

@@ -3,7 +3,16 @@ import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { accessFilter } from "@agent-native/core/sharing";
 import { resolveUserProfileName } from "@agent-native/core/user-profile";
 import { getUserProfiles } from "@agent-native/core/user-profile/server";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  sql,
+} from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -52,12 +61,30 @@ export default defineAction({
       .describe(
         "Set to 'me' or 'not-me' to filter by whether the current user owns each design",
       ),
+    archived: z
+      .boolean()
+      .optional()
+      .describe(
+        "Set to true to list only archived designs. Omitted or false excludes them.",
+      ),
     search: z
       .string()
       .trim()
       .max(200)
       .optional()
       .describe("Case-insensitive substring search against design titles"),
+    sortBy: z
+      .enum(["alphabetical", "created", "modified"])
+      .optional()
+      .describe(
+        "Sort field: alphabetical by title, date created, or last modified. Defaults to modified.",
+      ),
+    order: z
+      .enum(["asc", "desc"])
+      .optional()
+      .describe(
+        "Sort direction. Defaults to desc for dates (newest first) and asc for alphabetical.",
+      ),
     compact: z
       .enum(["true", "false"])
       .optional()
@@ -105,6 +132,9 @@ export default defineAction({
     const search = args.search ? args.search.toLowerCase() : null;
     const where = and(
       accessFilter(schema.designs, schema.designShares),
+      args.archived === true
+        ? isNotNull(schema.designs.archivedAt)
+        : isNull(schema.designs.archivedAt),
       args.createdBy === "me"
         ? sql`lower(trim(${schema.designs.ownerEmail})) = ${ownerEmail}`
         : args.createdBy === "not-me"
@@ -116,6 +146,18 @@ export default defineAction({
     );
     const offset = (page - 1) * pageSize;
 
+    const sortColumn =
+      args.sortBy === "alphabetical"
+        ? sql`lower(${schema.designs.title})`
+        : args.sortBy === "created"
+          ? schema.designs.createdAt
+          : schema.designs.updatedAt;
+    const direction =
+      (args.order ?? (args.sortBy === "alphabetical" ? "asc" : "desc")) ===
+      "asc"
+        ? asc
+        : desc;
+    const orderBy = [direction(sortColumn), direction(schema.designs.id)];
     const designsQuery = db
       .select({
         id: schema.designs.id,
@@ -126,10 +168,11 @@ export default defineAction({
         ownerEmail: schema.designs.ownerEmail,
         createdAt: schema.designs.createdAt,
         updatedAt: schema.designs.updatedAt,
+        archivedAt: schema.designs.archivedAt,
       })
       .from(schema.designs)
       .where(where)
-      .orderBy(desc(schema.designs.updatedAt), desc(schema.designs.id));
+      .orderBy(...orderBy);
     const rowsPromise = designsQuery.limit(pageSize).offset(offset);
     const [countRows, rows] = await Promise.all([
       db
@@ -209,6 +252,7 @@ export default defineAction({
         ),
         createdAt: row.createdAt,
         updatedAt: row.updatedAt,
+        archivedAt: row.archivedAt,
       };
       if (args.includePreview === "true") {
         return { ...base, previewHtml: previews.get(row.id) ?? null };

@@ -512,9 +512,8 @@ export function getCrossScreenDropGuideStyle(args: {
       top,
       width,
       height,
-      border: "2px solid var(--design-editor-accent-color)",
-      background:
-        "color-mix(in srgb, var(--design-editor-accent-color) 14%, transparent)",
+      border: "2px solid var(--canvas-accent)",
+      background: "color-mix(in srgb, var(--canvas-accent) 14%, transparent)",
       borderRadius: 2,
       boxShadow: "none",
       transform: rotation ? `rotate(${rotation}deg)` : undefined,
@@ -529,9 +528,9 @@ export function getCrossScreenDropGuideStyle(args: {
       top,
       width: 2,
       height: Math.max(8, height),
-      background: "var(--design-editor-accent-color)",
+      background: "var(--canvas-accent)",
       borderRadius: 999,
-      boxShadow: "0 0 0 1px var(--design-editor-accent-color)",
+      boxShadow: "0 0 0 1px var(--canvas-accent)",
       transform: rotation ? `rotate(${rotation}deg)` : undefined,
       transformOrigin: rotation
         ? `${left + width / 2 - lineLeft}px ${height / 2}px`
@@ -546,9 +545,9 @@ export function getCrossScreenDropGuideStyle(args: {
     top: lineTop,
     width: Math.max(8, width),
     height: 2,
-    background: "var(--design-editor-accent-color)",
+    background: "var(--canvas-accent)",
     borderRadius: 999,
-    boxShadow: "0 0 0 1px var(--design-editor-accent-color)",
+    boxShadow: "0 0 0 1px var(--canvas-accent)",
     transform: rotation ? `rotate(${rotation}deg)` : undefined,
     transformOrigin: rotation
       ? `${width / 2}px ${top + height / 2 - lineTop}px`

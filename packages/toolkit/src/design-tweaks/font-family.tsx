@@ -441,7 +441,7 @@ export function FontPreviewLabel({
     const element = labelRef.current;
     // jsdom and older engines lack the Web Animations API.
     if (!element || prefersReducedMotion() || !("animate" in element)) return;
-    element.animate([{ opacity: 0.35 }, { opacity: 1 }], {
+    element.animate([{ opacity: 0.65 }, { opacity: 1 }], {
       duration: PREVIEW_FADE_MS,
       easing: "ease-out",
     });

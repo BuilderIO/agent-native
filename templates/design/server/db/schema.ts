@@ -29,6 +29,7 @@ export const designs = table("designs", {
     .default(false),
   projectType: text("project_type").notNull().default("prototype"),
   designSystemId: text("design_system_id"),
+  archivedAt: text("archived_at"),
   createdAt: text("created_at").default(now()),
   updatedAt: text("updated_at").default(now()),
   ...ownableColumns(),
@@ -129,9 +130,25 @@ export const designFiles = table("design_files", {
     .notNull()
     .default("{}"),
   fileType: text("file_type").notNull().default("html"),
+  pageId: text("page_id"),
   createdAt: text("created_at").default(now()),
   updatedAt: text("updated_at").default(now()),
 });
+
+export const designPages = table(
+  "design_pages",
+  {
+    id: text("id").primaryKey(),
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    position: integer("position").notNull().default(0),
+    createdAt: text("created_at").default(now()),
+    updatedAt: text("updated_at").default(now()),
+  },
+  (t) => [index("design_pages_design_position_idx").on(t.designId, t.position)],
+);
 
 export const designVersions = table("design_versions", {
   id: text("id").primaryKey(),
@@ -497,4 +514,67 @@ export const firstOutputExperimentClaims = table(
     turnId: text("turn_id").notNull(),
     createdAt: text("created_at").notNull().default(now()),
   },
+);
+
+export const designSpotlights = table("design_spotlights", {
+  designId: text("design_id")
+    .primaryKey()
+    .references(() => designs.id, { onDelete: "cascade" }),
+  spotlighterEmail: text("spotlighter_email").notNull(),
+  spotlighterName: text("spotlighter_name").notNull(),
+  startedAt: text("started_at").notNull(),
+  countdownSeconds: integer("countdown_seconds").notNull(),
+  expiresAt: text("expires_at").notNull(),
+});
+
+export const designSpotlightResponses = table(
+  "design_spotlight_responses",
+  {
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    spotlightStartedAt: text("spotlight_started_at").notNull(),
+    viewerEmail: text("viewer_email").notNull(),
+    response: text("response").notNull(),
+    respondedAt: text("responded_at").notNull(),
+  },
+  (row) => [
+    primaryKey({
+      columns: [row.designId, row.spotlightStartedAt, row.viewerEmail],
+    }),
+  ],
+);
+
+export const designSpotlightTakeovers = table(
+  "design_spotlight_takeovers",
+  {
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    requesterEmail: text("requester_email").notNull(),
+    requesterName: text("requester_name").notNull(),
+    requestedAt: text("requested_at").notNull(),
+  },
+  (row) => [primaryKey({ columns: [row.designId, row.requesterEmail] })],
+);
+
+export const designViewers = table(
+  "design_viewers",
+  {
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    viewerEmail: text("viewer_email").notNull(),
+    viewerName: text("viewer_name").notNull(),
+    avatarUrl: text("avatar_url"),
+    color: text("color"),
+    lastViewedAt: text("last_viewed_at").notNull(),
+  },
+  (row) => [
+    primaryKey({ columns: [row.designId, row.viewerEmail] }),
+    index("design_viewers_design_viewed_idx").on(
+      row.designId,
+      row.lastViewedAt,
+    ),
+  ],
 );

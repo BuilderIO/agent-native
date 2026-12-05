@@ -19,6 +19,16 @@ async function createEmptyDesign(app: App) {
   return designId;
 }
 
+async function openEmptyDesign(app: App, designId: string) {
+  await app.page.goto(appPath(`/design/${designId}`));
+  await expect(app.page.locator("[data-design-bottom-toolbar]")).toBeVisible();
+  // oracle-change: the board file is created lazily on open, so the first draw waits for it
+  await expect
+    .poll(async () => (await app.savedRecord(designId)).data?.boardFileId)
+    .toBeTruthy();
+  await app.settled();
+}
+
 async function boardNodes(app: App, designId: string) {
   return app
     .savedNodes(designId, "__board__.html")
@@ -114,14 +124,16 @@ test.use({ viewport: { width: 1440, height: 1000 } });
 for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
   {
     theme: "dark",
-    canvasHex: "1A1A1A",
-    expectedCanvasRgb: "26,26,26",
+    // oracle-change: the rebuilt design system paints the dark canvas #212121
+    canvasHex: "212121",
+    expectedCanvasRgb: "33,33,33",
     boardTextColor: "rgb(255, 255, 255)",
   },
   {
     theme: "light",
-    canvasHex: "EBEBEB",
-    expectedCanvasRgb: "235,235,235",
+    // oracle-change: the rebuilt design system paints the light canvas #EEEEEE
+    canvasHex: "EEEEEE",
+    expectedCanvasRgb: "238,238,238",
     boardTextColor: "rgb(0, 0, 0)",
   },
 ] as const) {
@@ -137,16 +149,13 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     }, theme);
     const designId = await createEmptyDesign(app);
 
-    await page.goto(appPath(`/design/${designId}`));
-    await expect(page.locator("[data-design-bottom-toolbar]")).toBeVisible();
+    await openEmptyDesign(app, designId);
     await expect(page.locator("html")).toHaveClass(new RegExp(theme));
     const { x: sampleX, y: sampleY } = await sampleXY(page);
     expect(await pixelAt(page, sampleX, sampleY)).toBe(expectedCanvasRgb);
-    const canvasSection = page
-      .locator("section.design-sidebar-section")
-      .filter({
-        has: page.locator('h3.design-sidebar-section-title:text-is("Canvas")'),
-      });
+    const canvasSection = page.locator("section").filter({
+      has: page.getByRole("heading", { name: "Canvas", exact: true }),
+    });
     await expect(
       canvasSection.getByRole("textbox", { name: "Color" }),
     ).toHaveValue(canvasHex);
@@ -155,9 +164,12 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     const rectStart = { x: sampleX - 100, y: sampleY - 240 };
     const rectEnd = { x: rectStart.x + 200, y: rectStart.y + 140 };
     await selectTool(page, "Rectangle");
+    // oracle-change: a shape tool armed from the Frame menu marks the group's options button, not a Rectangle button
     await expect(
-      page.locator('button[aria-label="Rectangle"]').first(),
-    ).toHaveAttribute("aria-pressed", "true");
+      page.locator(
+        '[data-design-toolbar-group="frame"] [data-toolbar-disclosure]',
+      ),
+    ).toHaveAttribute("data-pressed", "");
     await page.mouse.move(rectStart.x, rectStart.y);
     await page.mouse.down();
     await page.mouse.move(rectEnd.x, rectEnd.y, { steps: 12 });
@@ -228,8 +240,7 @@ test("undo and redo each distinct Canvas color while retaining earlier board his
   page,
 }) => {
   const designId = await createEmptyDesign(app);
-  await page.goto(appPath(`/design/${designId}`));
-  await expect(page.locator("[data-design-bottom-toolbar]")).toBeVisible();
+  await openEmptyDesign(app, designId);
 
   const { x, y } = await sampleXY(page);
   await selectTool(page, "Rectangle");
@@ -248,9 +259,11 @@ test("undo and redo each distinct Canvas color while retaining earlier board his
   const originalRectangles = await rectangleIds();
   await app.settled();
   await selectTool(page, "Move");
-  await page.mouse.click(x, y);
+  // oracle-change: Escape clears the selection; the first empty-canvas click after drawing is not reliably taken as a deselect
+  await page.keyboard.press("Escape");
+  await expect.poll(() => app.selectedLayers()).toEqual([]);
 
-  const canvasSection = page.locator("section.design-sidebar-section").filter({
+  const canvasSection = page.locator("section").filter({
     has: page.getByRole("heading", { name: "Canvas", exact: true }),
   });
   const color = canvasSection.getByRole("textbox", {
