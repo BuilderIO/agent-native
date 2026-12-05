@@ -115,6 +115,7 @@ async function withTransactionStatementTimeout<T>(
     if (timedOut && setupQuery) await setupQuery.catch(() => {});
     throw err;
   }
+  throwIfCurrentActionAborted();
   return await run();
 }
 
@@ -525,6 +526,7 @@ async function withNestedDrizzleTransaction<T>(
         const nestedQueue = createDrizzleTransactionQueryQueue(activeQueue);
         try {
           await withTransactionStatementTimeout(nested, () => undefined);
+          throwIfCurrentActionAborted();
           const result = await runInActiveDrizzleTransactionScope(
             { queue: nestedQueue, transaction: nested },
             () => run(nested, nestedQueue),
@@ -575,6 +577,7 @@ function drizzleTransactionExec(
     if (typeof previousTimeout !== "string") {
       throw new Error("Could not read the active statement timeout");
     }
+    throwIfCurrentActionAborted();
     if (timedOut()) return undefined;
 
     await transaction.execute(
@@ -593,11 +596,18 @@ function drizzleTransactionExec(
       await restoreTimeout().catch(() => {});
       return undefined;
     }
+    try {
+      throwIfCurrentActionAborted();
+    } catch (err) {
+      await restoreTimeout().catch(() => {});
+      throw err;
+    }
 
     let queryResult: any;
     let queryError: unknown;
     let queryFailed = false;
     try {
+      throwIfCurrentActionAborted();
       queryResult = await transaction.execute(prepared);
     } catch (err) {
       queryFailed = true;
@@ -971,6 +981,7 @@ export function buildResilientPostgresJsClient<
     const isRead = isSqlRead(query);
 
     const runAttempt = (mode: "rows" | "values") => async (): Promise<any> => {
+      throwIfCurrentActionAborted();
       assertPoolConnectionAvailable(getActivePool(), "A database query");
       const pending = client.unsafe(query, params, options);
       return withDbTimeout(

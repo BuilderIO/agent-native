@@ -2351,6 +2351,7 @@ async function createDbExecInternal(
         });
         try {
           const result = await conn.begin(async (txSql: any) => {
+            throwIfCurrentActionAborted();
             const tx = postgresJsTransactionExec(txSql);
             const result = await fn(tx);
             throwIfCurrentActionAborted();
@@ -2398,6 +2399,7 @@ async function createDbExecInternal(
           ArrayLike<unknown> & { count?: number }
         >(() => {
           const queryPool = getPool();
+          throwIfCurrentActionAborted();
           assertPoolConnectionAvailable(queryPool, "getDbExec().execute()");
           const query = queryPool.unsafe(pgSql, args as any[]);
           return withDbTimeout(
@@ -2416,6 +2418,7 @@ async function createDbExecInternal(
       async transaction<T>(fn: (tx: DbExec) => Promise<T>): Promise<T> {
         const activePool = getPool();
         const result = await activePool.begin(async (txSql: any) => {
+          throwIfCurrentActionAborted();
           const tx = postgresJsTransactionExec(txSql);
           const result = await runHoldingPoolConnection(activePool, () =>
             fn(tx),

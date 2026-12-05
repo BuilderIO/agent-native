@@ -2320,6 +2320,65 @@ describe("Neon foreground statement budgets", () => {
     expect(client.release).toHaveBeenCalledWith(undefined);
   });
 
+  it("does not enter a postgres-js transaction callback after cancellation", async () => {
+    let releaseBegin!: () => void;
+    const beginReleased = new Promise<void>((resolve) => {
+      releaseBegin = resolve;
+    });
+    let beginStarted!: () => void;
+    const beginStartedPromise = new Promise<void>((resolve) => {
+      beginStarted = resolve;
+    });
+    const pool = {
+      options: { max: 2 },
+      begin: vi.fn(async (run: (tx: any) => Promise<unknown>) => {
+        beginStarted();
+        await beginReleased;
+        return run({ unsafe: vi.fn() });
+      }),
+      unsafe: vi.fn(),
+      end: vi.fn(async () => {}),
+    };
+    const postgres = vi.fn(() => pool);
+    vi.doMock("postgres", () => ({ default: postgres }));
+
+    const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
+      import("./client.js"),
+      import("../action-frame.js"),
+    ]);
+    const exec = await createDbExec({ url: "postgres://db.test/agent-native" });
+    const controller = new AbortController();
+    const frame: ActionExecutionFrame = {
+      key: {},
+      run: async () => undefined,
+      context: { caller: "tool", signal: controller.signal },
+      handlerEntered: true,
+      writeEntered: false,
+      changeEntered: false,
+      writeObserved: false,
+    };
+    let callbackEntered = false;
+    const invocation = actionExecutionStorage!.run(
+      { frame, failures: new WeakMap() },
+      () =>
+        exec.transaction!(async () => {
+          callbackEntered = true;
+        }),
+    );
+
+    try {
+      await beginStartedPromise;
+      controller.abort();
+      releaseBegin();
+      await expect(invocation).rejects.toMatchObject({ name: "AbortError" });
+      expect(callbackEntered).toBe(false);
+      expect(pool.unsafe).not.toHaveBeenCalled();
+    } finally {
+      releaseBegin();
+      await exec.close?.();
+    }
+  });
+
   it("discards a connection when transaction rollback fails", async () => {
     vi.stubEnv("NETLIFY", "true");
     const transactionError = Object.assign(new Error("lock timeout"), {
