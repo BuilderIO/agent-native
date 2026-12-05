@@ -11,14 +11,19 @@ const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 const logged = vi.spyOn(console, "error").mockImplementation(() => {});
 const toastError = vi.fn();
 const toastWarning = vi.fn();
-vi.mock("sonner", () => ({
-  toast: {
-    error: (...args: unknown[]) => toastError(...args),
-    warning: (...args: unknown[]) => toastWarning(...args),
-    loading: () => "progress",
-    dismiss: () => {},
-  },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: {
+      error: (...args: unknown[]) => toastError(...args),
+      warning: (...args: unknown[]) => toastWarning(...args),
+      loading: () => "progress",
+      dismiss: () => {},
+    },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import type { FigmaPasteScene } from "@shared/figma-paste-plan";
 

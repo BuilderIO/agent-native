@@ -19,10 +19,12 @@ interface PaintBase {
   visible: boolean;
   opacity: number;
 }
+export type GradientKind = "linear" | "radial" | "angular" | "diamond";
 export type Paint =
   | (PaintBase & { kind: "solid"; color: PaintColor })
   | (PaintBase & {
-      kind: "linear";
+      kind: GradientKind;
+      /** The gradient's rotation in degrees. Radial and diamond fills ignore it in their previews. */
       angle: number;
       stops: readonly PaintStop[];
     });
@@ -47,7 +49,8 @@ export function equalPaintStacks(
       if (paint.kind === "solid")
         return other.kind === "solid" && sameColor(paint.color, other.color);
       return (
-        other.kind === "linear" &&
+        other.kind !== "solid" &&
+        other.kind === paint.kind &&
         paint.angle === other.angle &&
         paint.stops.length === other.stops.length &&
         paint.stops.every((stop, j) => {
@@ -103,7 +106,7 @@ export function createPaintStackEdit(
   next: readonly Paint[],
 ) {
   return editParts(source, next, (paint, original) => {
-    if (paint.kind === "linear" && original.kind === "linear") {
+    if (paint.kind !== "solid" && original.kind === paint.kind) {
       const stops = editParts(
         original.stops,
         paint.stops,
@@ -112,7 +115,7 @@ export function createPaintStackEdit(
       return (local) => ({
         ...paint,
         id: local.id,
-        stops: local.kind === "linear" ? stops(local.stops) : paint.stops,
+        stops: local.kind !== "solid" ? stops(local.stops) : paint.stops,
       });
     }
     return (local) => ({ ...paint, id: local.id });
@@ -142,7 +145,11 @@ export function paintBackground(
       const stops = paint.stops
         .map((stop) => `${css(stop.color)} ${stop.offset}%`)
         .join(", ");
-      return `linear-gradient(${paint.angle}deg, ${stops})`;
+      if (paint.kind === "angular")
+        return `conic-gradient(from ${paint.angle}deg, ${stops})`;
+      if (paint.kind === "linear")
+        return `linear-gradient(${paint.angle}deg, ${stops})`;
+      return `radial-gradient(circle, ${stops})`;
     });
   return images.length ? images.join(", ") : "none";
 }

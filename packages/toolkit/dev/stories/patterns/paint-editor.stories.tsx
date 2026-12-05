@@ -295,9 +295,9 @@ export const RightToLeftStops: StoryObj = {
     const middle = page.getByRole("slider", { name: "Stop 2" });
     const track = middle.closest<HTMLElement>(".paint-editor-gradient");
     if (!track) throw new Error("Missing gradient track.");
-    await expect(getComputedStyle(track).backgroundImage).toMatch(
-      /to left|270deg/,
-    );
+    await expect(
+      track.style.getPropertyValue("--paint-editor-gradient"),
+    ).toMatch(/to left|270deg/);
     await expect(first.getBoundingClientRect().x).toBeGreaterThan(
       middle.getBoundingClientRect().x,
     );

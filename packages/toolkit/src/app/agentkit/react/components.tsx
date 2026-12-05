@@ -111,7 +111,6 @@ import { MentionChip } from "../../../composer/MentionChip.js";
 import { useComposerRuntimeAdapters } from "../../../composer/runtime-adapters.js";
 import { Dialog, Tooltip } from "../../../design-system/index.js";
 import { useTableColumnGlide } from "../../../table-column-glide.js";
-import { Skeleton } from "../../../ui/skeleton.js";
 import {
   ApprovalCard,
   approvalOptionDecision,
@@ -209,6 +208,7 @@ import { parseStackTrace, StackTrace } from "./stack-trace.js";
 import { Terminal } from "./terminal.js";
 
 export { formatAgentKitDuration };
+import { Skeleton, useAgentKitControlsAttributes } from "./controls.js";
 import { useRovingFocus } from "./roving-focus.js";
 import { useAgentKitStopButton } from "./stop-button.js";
 import {
@@ -9241,6 +9241,7 @@ export function AgentKitChat({
       minute: labels.durationMinuteShort,
       second: labels.durationSecondShort,
     });
+  const controlsAttributes = useAgentKitControlsAttributes();
   const connection = useAgentConnection();
   const loadStatus = useAgentThreadLoadStatus(threadId);
   const uploadsCapability = useAgentCapability("uploads");
@@ -10769,6 +10770,7 @@ export function AgentKitChat({
               // second landmark with the same name is ambiguous to screen readers.
               aria-label={typeof title === "string" ? title : undefined}
               className={`agentkit-chat ${className ?? ""}`}
+              {...controlsAttributes}
               data-empty={showEmptyState}
               data-has-header={hasHeader}
               data-empty-composer-placement={

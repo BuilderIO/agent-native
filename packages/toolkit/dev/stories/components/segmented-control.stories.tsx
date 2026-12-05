@@ -96,3 +96,33 @@ export const States: Story = {
     </div>
   ),
 };
+
+/** `allowReselect` reports a press on the active item; `clearable` clears the selection on one; a `null` value selects none. */
+export const ReselectAndClear: Story = {
+  render: (args) => (
+    <div className="flex w-80 flex-col items-start gap-4">
+      <SegmentedControl
+        {...args}
+        aria-label="Reselect"
+        defaultValue="curve"
+        allowReselect
+      >
+        <SegmentedControlItem value="curve">Curve</SegmentedControlItem>
+        <SegmentedControlItem value="spring">Spring</SegmentedControlItem>
+      </SegmentedControl>
+      <SegmentedControl
+        {...args}
+        aria-label="Clearable"
+        defaultValue="curve"
+        clearable
+      >
+        <SegmentedControlItem value="curve">Curve</SegmentedControlItem>
+        <SegmentedControlItem value="spring">Spring</SegmentedControlItem>
+      </SegmentedControl>
+      <SegmentedControl {...args} aria-label="None selected" value={null}>
+        <SegmentedControlItem value="curve">Curve</SegmentedControlItem>
+        <SegmentedControlItem value="spring">Spring</SegmentedControlItem>
+      </SegmentedControl>
+    </div>
+  ),
+};

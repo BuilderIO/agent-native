@@ -141,9 +141,17 @@ async function drawWithTool(
   size: { width: number; height: number },
 ) {
   await selectTool(page, tool);
-  await expect(
-    page.locator(`[data-design-bottom-toolbar] button[aria-label="${tool}"]`),
-  ).toHaveAttribute("aria-pressed", "true");
+  const toolbar = page.locator("[data-design-bottom-toolbar]");
+  // oracle-change: shapes live in the Frame menu, so an armed shape marks the menu trigger instead of a button of its own
+  if (tool === "Frame") {
+    await expect(
+      toolbar.getByRole("button", { name: "Frame", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  } else {
+    await expect(
+      toolbar.getByRole("button", { name: "Frame options", exact: true }),
+    ).toHaveAttribute("data-pressed", "");
+  }
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
   await page.mouse.move(from.x + size.width, from.y + size.height, {

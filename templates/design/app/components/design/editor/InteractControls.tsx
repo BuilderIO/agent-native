@@ -1,4 +1,33 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
+import {
+  Select,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from "@agent-native/toolkit/ui/base-ui/select";
+import {
+  ToolbarButton,
+  ToolbarGroup,
+} from "@agent-native/toolkit/ui/base-ui/toolbar";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
   isInteractThemeMode,
   type InteractThemeMode,
@@ -20,27 +49,6 @@ import {
   DesignToolbarButton,
   useDesignToolbarCompact,
 } from "@/components/design/editor/toolbar-controls";
-import { Input } from "@/components/ui/input";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import {
   resolveActiveInteractScreen,
@@ -59,28 +67,20 @@ import {
 
 import { TopBarScreenLabel } from "./top-bar-controls";
 
-const MENU_CONTENT_Z = "z-[100030]";
-
-const SEGMENTED_GROUP_CLASS = "justify-start gap-0.5 rounded-md bg-muted p-0.5";
-const SEGMENTED_ITEM_CLASS =
-  "h-6 min-w-0 cursor-pointer px-2 text-xs font-normal text-muted-foreground hover:bg-transparent hover:text-foreground data-[state=on]:bg-[var(--design-editor-panel-bg)] data-[state=on]:text-foreground data-[state=on]:shadow-sm";
-
 function DeviceCategoryIcon({
   category,
-  className,
 }: {
   category: InteractDeviceCategory;
-  className?: string;
 }) {
   switch (category) {
     case "phone":
-      return <IconDeviceMobile className={className} />;
+      return <IconDeviceMobile />;
     case "tablet":
-      return <IconDeviceTablet className={className} />;
+      return <IconDeviceTablet />;
     case "desktop":
-      return <IconDeviceLaptop className={className} />;
+      return <IconDeviceLaptop />;
     case "custom":
-      return <IconAspectRatio className={className} />;
+      return <IconAspectRatio />;
   }
 }
 
@@ -145,16 +145,13 @@ function PanelRow({
 }) {
   return (
     <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-2">
-      <span id={labelId} className="text-xs text-muted-foreground">
+      <span id={labelId} className="type-caption text-fg-muted">
         {label}
       </span>
       <div className="flex min-w-0 items-center gap-1.5">{children}</div>
     </div>
   );
 }
-
-const SIZE_FIELD_CLASS =
-  "flex h-6 min-w-0 flex-1 items-center gap-1 rounded-md bg-muted px-2 text-xs";
 
 function SizeReading({
   prefix,
@@ -167,20 +164,18 @@ function SizeReading({
 }) {
   const t = useT();
   return (
-    <span className={SIZE_FIELD_CLASS}>
-      <span aria-hidden="true" className="text-muted-foreground">
-        {prefix}
-      </span>
+    <Badge color="gray" className="min-w-0 flex-1 justify-start">
+      <span aria-hidden="true">{prefix}</span>
       <output
         aria-label={label}
-        className="min-w-0 flex-1 truncate tabular-nums text-muted-foreground"
+        className="min-w-0 flex-1 truncate tabular-nums"
       >
         {value}
       </output>
-      <span aria-hidden="true" className="text-muted-foreground">
+      <span aria-hidden="true">
         {t("designEditor.responsiveInteract.pixels")}
       </span>
-    </span>
+    </Badge>
   );
 }
 
@@ -208,42 +203,35 @@ function SizeInput({
     }
   };
   return (
-    <label
-      className={cn(
-        SIZE_FIELD_CLASS,
-        "focus-within:ring-2 focus-within:ring-ring",
-      )}
+    <Input
+      className="min-w-0 flex-1"
+      type="number"
+      inputMode="numeric"
+      min={range.min}
+      max={range.max}
+      step={1}
+      aria-label={label}
+      value={draft ?? String(value)}
+      onChange={(event) => setDraft(event.target.value)}
+      onBlur={commit}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          commit();
+        } else if (event.key === "Escape" && draft !== null) {
+          event.preventDefault();
+          event.stopPropagation();
+          setDraft(null);
+        }
+      }}
     >
-      <span aria-hidden="true" className="text-muted-foreground">
+      <InputSlot side="left" aria-hidden="true">
         {prefix}
-      </span>
-      <Input
-        type="number"
-        inputMode="numeric"
-        min={range.min}
-        max={range.max}
-        step={1}
-        aria-label={label}
-        value={draft ?? String(value)}
-        onChange={(event) => setDraft(event.target.value)}
-        onBlur={commit}
-        onKeyDown={(event) => {
-          if (event.key === "Enter") {
-            event.preventDefault();
-            commit();
-          } else if (event.key === "Escape" && draft !== null) {
-            event.preventDefault();
-            event.stopPropagation();
-            setDraft(null);
-          }
-        }}
-        // guard:allow-part-geometry the bare input sits inside the 24px size chip
-        className="h-auto min-w-0 flex-1 rounded-none border-0 bg-transparent p-0 text-xs tabular-nums text-foreground shadow-none [appearance:textfield] focus-visible:ring-0 focus-visible:ring-offset-0 md:text-xs [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-      />
-      <span aria-hidden="true" className="text-muted-foreground">
+      </InputSlot>
+      <InputSlot side="right" aria-hidden="true">
         {t("designEditor.responsiveInteract.pixels")}
-      </span>
-    </label>
+      </InputSlot>
+    </Input>
   );
 }
 
@@ -261,26 +249,20 @@ function InteractFormatRow({
       label={t("designEditor.responsiveInteract.format")}
       labelId={labelId}
     >
-      <ToggleGroup
-        type="single"
+      <SegmentedControl
         data-design-interact-format
         aria-labelledby={labelId}
         value={format}
         onValueChange={(next) => {
           if (isInteractFormat(next)) onChange(next);
         }}
-        className={SEGMENTED_GROUP_CLASS}
       >
         {FORMAT_OPTIONS.map((option) => (
-          <ToggleGroupItem
-            key={option.format}
-            value={option.format}
-            className={SEGMENTED_ITEM_CLASS}
-          >
+          <SegmentedControlItem key={option.format} value={option.format}>
             {t(option.labelKey)}
-          </ToggleGroupItem>
+          </SegmentedControlItem>
         ))}
-      </ToggleGroup>
+      </SegmentedControl>
     </PanelRow>
   );
 }
@@ -300,15 +282,13 @@ function InteractThemeRow({ theme }: { theme: InteractThemeControl }) {
       label={t("designEditor.responsiveInteract.themeLabel")}
       labelId={labelId}
     >
-      <ToggleGroup
-        type="single"
+      <SegmentedControl
         data-design-interact-theme
         aria-labelledby={labelId}
         value={theme.mode}
         onValueChange={(next) => {
           if (isInteractThemeMode(next)) theme.onChange(next);
         }}
-        className={SEGMENTED_GROUP_CLASS}
       >
         {THEME_OPTIONS.map((option) => {
           const unavailable = option.mode === "dark" && !theme.darkAvailable;
@@ -316,28 +296,26 @@ function InteractThemeRow({ theme }: { theme: InteractThemeControl }) {
             ? "designEditor.responsiveInteract.themeNoDarkStyles"
             : option.hintKey;
           const item = (
-            <ToggleGroupItem
+            <SegmentedControlItem
               key={option.mode}
               value={option.mode}
               data-design-theme-unavailable={unavailable || undefined}
-              className={cn(SEGMENTED_ITEM_CLASS, unavailable && "opacity-60")}
+              className={cn(unavailable && "opacity-60")}
             >
               {t(option.labelKey)}
-            </ToggleGroupItem>
+            </SegmentedControlItem>
           );
           if (!hintKey) return item;
           return (
             <Tooltip key={option.mode}>
-              <TooltipTrigger asChild>
-                <span className="flex">{item}</span>
-              </TooltipTrigger>
-              <TooltipContent side="top" className="max-w-60">
+              <TooltipTrigger render={item} />
+              <TooltipPopup side="top" className="max-w-60">
                 {t(hintKey)}
-              </TooltipContent>
+              </TooltipPopup>
             </Tooltip>
           );
         })}
-      </ToggleGroup>
+      </SegmentedControl>
     </PanelRow>
   );
 }
@@ -390,25 +368,26 @@ export function InteractDevicePanel({
   return (
     <Popover>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <PopoverTrigger asChild>
-            <button
-              type="button"
-              data-design-interact-device
-              aria-label={t("designEditor.responsiveInteract.deviceScreen")}
-              className="flex h-8 shrink-0 cursor-pointer items-center gap-0.5 rounded-lg px-1.5 text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-accent"
-            >
-              <span className="flex flex-col items-center leading-none">
-                <DeviceCategoryIcon category={category} className="size-3.5" />
-                {compact ? null : (
-                  <span className="mt-0.5 text-[10px] tabular-nums text-muted-foreground">
-                    {sizeLabel}
-                  </span>
-                )}
-              </span>
-              <IconChevronDown className="size-3 text-muted-foreground" />
-            </button>
-          </PopoverTrigger>
+        <TooltipTrigger
+          render={
+            <PopoverTrigger
+              render={
+                <ToolbarButton
+                  data-design-interact-device
+                  aria-label={t("designEditor.responsiveInteract.deviceScreen")}
+                  render={<PopoverTrigger />}
+                />
+              }
+            />
+          }
+        >
+          <DeviceCategoryIcon category={category} />
+          {compact ? null : (
+            <span className="type-caption tabular-nums text-fg-muted">
+              {sizeLabel}
+            </span>
+          )}
+          <IconChevronDown />
         </TooltipTrigger>
         <ShortcutTooltipContent
           side="top"
@@ -416,19 +395,18 @@ export function InteractDevicePanel({
           description={summary}
         />
       </Tooltip>
-      <PopoverContent
+      <PopoverPopup
         side="top"
         align="center"
         sideOffset={12}
         data-design-interact-device-panel
-        className={cn("flex w-64 flex-col gap-2 p-3", MENU_CONTENT_Z)}
+        className="flex flex-col gap-2"
       >
         <PanelRow
           label={t("designEditor.responsiveInteract.device")}
           labelId={deviceLabelId}
         >
-          <ToggleGroup
-            type="single"
+          <SegmentedControl
             data-design-interact-device-kind
             aria-labelledby={deviceLabelId}
             value={isCustom ? "" : category}
@@ -439,22 +417,17 @@ export function InteractDevicePanel({
               );
               if (first) onDeviceChange(first.name);
             }}
-            className={SEGMENTED_GROUP_CLASS}
           >
             {DEVICE_CATEGORIES.map((option) => (
-              <ToggleGroupItem
+              <SegmentedControlItem
                 key={option.category}
                 value={option.category}
                 aria-label={t(option.labelKey)}
-                className={SEGMENTED_ITEM_CLASS}
               >
-                <DeviceCategoryIcon
-                  category={option.category}
-                  className="size-3.5"
-                />
-              </ToggleGroupItem>
+                <DeviceCategoryIcon category={option.category} />
+              </SegmentedControlItem>
             ))}
-          </ToggleGroup>
+          </SegmentedControl>
         </PanelRow>
         <InteractFormatRow format={format} onChange={onFormatChange} />
         <PanelRow
@@ -497,13 +470,12 @@ export function InteractDevicePanel({
           <div className="ps-[calc(3.5rem+0.5rem)]">
             <Select
               value={isCustom ? INTERACT_CUSTOM_DEVICE_NAME : deviceName}
-              onValueChange={onDeviceChange}
+              onValueChange={(next) => next && onDeviceChange(next)}
+              aria-label={t("designEditor.responsiveInteract.devicePreset")}
             >
               <SelectTrigger
-                size="sm"
                 data-design-interact-device-preset
-                aria-label={t("designEditor.responsiveInteract.devicePreset")}
-                className="w-full border-border shadow-none"
+                className="w-full"
               >
                 <SelectValue>
                   <span className="truncate">
@@ -511,14 +483,11 @@ export function InteractDevicePanel({
                   </span>
                 </SelectValue>
               </SelectTrigger>
-              <SelectContent className={MENU_CONTENT_Z}>
+              <SelectPopup>
                 {isCustom ? (
                   <SelectItem value={INTERACT_CUSTOM_DEVICE_NAME} disabled>
                     <span className="flex w-full items-center gap-2">
-                      <DeviceCategoryIcon
-                        category="custom"
-                        className="size-3.5 shrink-0 text-muted-foreground"
-                      />
+                      <DeviceCategoryIcon category="custom" />
                       <span className="flex-1 truncate">{customLabel}</span>
                     </span>
                   </SelectItem>
@@ -526,12 +495,9 @@ export function InteractDevicePanel({
                 {presets.map((option) => (
                   <SelectItem key={option.name} value={option.name}>
                     <span className="flex w-full items-center gap-2">
-                      <DeviceCategoryIcon
-                        category={option.category}
-                        className="size-3.5 shrink-0 text-muted-foreground"
-                      />
+                      <DeviceCategoryIcon category={option.category} />
                       <span className="flex-1 truncate">{option.name}</span>
-                      <span className="shrink-0 tabular-nums text-muted-foreground/60">
+                      <span className="shrink-0 tabular-nums text-fg-subtle">
                         {t("designEditor.responsiveInteract.deviceSize", {
                           width: option.width,
                           height: option.height,
@@ -540,12 +506,12 @@ export function InteractDevicePanel({
                     </span>
                   </SelectItem>
                 ))}
-              </SelectContent>
+              </SelectPopup>
             </Select>
           </div>
         ) : null}
         {theme ? <InteractThemeRow theme={theme} /> : null}
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }
@@ -582,69 +548,66 @@ export function InteractScreenControls({
   const compact = useDesignToolbarCompact();
   const active = resolveActiveInteractScreen(screens, activeScreenId);
   return (
-    <div
-      data-design-interact-routes
-      className="flex min-w-0 items-center gap-0.5"
-    >
-      <div className="hidden shrink-0 items-center gap-0.5 sm:flex">
+    <ToolbarGroup data-design-interact-routes className="min-w-0">
+      <div className="hidden shrink-0 items-center gap-1 sm:flex">
         <DesignToolbarButton
           label={t("designEditor.responsiveInteract.back")}
           disabled={!canGoBack}
           onClick={onBack}
-          icon={<IconArrowLeft className="size-4 rtl:-scale-x-100" />}
+          icon={<IconArrowLeft className="rtl:-scale-x-100" />}
         />
         <DesignToolbarButton
           label={t("designEditor.responsiveInteract.forward")}
           disabled={!canGoForward}
           onClick={onForward}
-          icon={<IconArrowRight className="size-4 rtl:-scale-x-100" />}
+          icon={<IconArrowRight className="rtl:-scale-x-100" />}
         />
         <DesignToolbarButton
           label={t("designEditor.responsiveInteract.reload")}
           onClick={onReload}
-          icon={<IconRefresh className="size-4" />}
+          icon={<IconRefresh />}
         />
       </div>
       <Select
         value={active?.screenId ?? ""}
-        onValueChange={onSelect}
+        onValueChange={(next) => next && onSelect(next)}
         disabled={!active}
+        aria-label={t("designEditor.responsiveInteract.screen")}
       >
         <Tooltip>
-          <TooltipTrigger asChild>
-            <SelectTrigger
-              size="sm"
-              data-design-interact-route
-              aria-label={t("designEditor.responsiveInteract.screen")}
-              className={cn(
-                // guard:allow-part-geometry the page dropdown sits among 32px toolbar tools
-                "ms-1 h-8 min-w-24 max-w-full shrink justify-between gap-1 rounded-lg border-border bg-transparent px-2 text-xs font-normal text-foreground shadow-none",
-                compact ? "w-24" : "w-44",
-              )}
-            >
-              <SelectValue>
-                {active ? <TopBarScreenLabel title={active.title} /> : null}
-              </SelectValue>
-            </SelectTrigger>
+          <TooltipTrigger
+            render={
+              <SelectTrigger
+                data-design-interact-route
+                className={cn(
+                  "ms-1 min-w-24 max-w-full shrink",
+                  compact ? "w-24" : "w-44",
+                )}
+              />
+            }
+          >
+            <SelectValue>
+              {active ? <TopBarScreenLabel title={active.title} /> : null}
+            </SelectValue>
           </TooltipTrigger>
           <ShortcutTooltipContent
             side="top"
             label={t("designEditor.responsiveInteract.goToPage")}
           />
         </Tooltip>
-        <SelectContent className={MENU_CONTENT_Z}>
+        <SelectPopup>
           <SelectGroup>
-            <SelectLabel className="ps-2 text-xs font-normal text-muted-foreground">
+            <SelectGroupLabel>
               {t("designEditor.responsiveInteract.goTo")}
-            </SelectLabel>
+            </SelectGroupLabel>
             {screens.map((screen) => (
               <SelectItem key={screen.screenId} value={screen.screenId}>
                 <TopBarScreenLabel title={screen.title} />
               </SelectItem>
             ))}
           </SelectGroup>
-        </SelectContent>
+        </SelectPopup>
       </Select>
-    </div>
+    </ToolbarGroup>
   );
 }

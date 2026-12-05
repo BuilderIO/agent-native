@@ -4,7 +4,9 @@ import {
 } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { PromptBar } from "@agent-native/toolkit/app/chat/composer/index";
-import { RadiobuttonIcon } from "@radix-ui/react-icons";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CodeLayerTreeNode } from "@shared/code-layer";
 import {
   useCallback,
@@ -15,24 +17,29 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
-import { toast } from "sonner";
 
 import {
   LayerGlyph,
   type LayersPanelNode,
 } from "@/components/design/LayersPanel";
-import { Button } from "@/components/ui/button";
-import { Kbd } from "@/components/ui/kbd";
 import {
   isDesignHotkeyBlockedByOpenLayer,
   isDesignHotkeyEditableTarget,
 } from "@/hooks/useDesignHotkeys";
+import { CANVAS_TOOL_ARMED_EVENT } from "@/pages/design-editor/canvas-tool-armed-event";
 import type { SelectedLayerTarget } from "@/pages/design-editor/code-layer-state";
 import { layerTypeForCodeLayer } from "@/pages/design-editor/code-layer-state";
 import type {
+  AskAgentImageRequest,
   AskAgentSubmission,
   AskAgentSubmitLayer,
 } from "@/pages/design-editor/commands/ask-agent-submit";
+
+import {
+  DEFAULT_IMAGE_SETTINGS,
+  ImageModeControls,
+  type ImageSettings,
+} from "./ImageModeControls";
 
 const MAX_LAYER_CHIPS = 2;
 
@@ -43,7 +50,17 @@ export interface AskAgentLayer extends AskAgentSubmitLayer {
 export interface AskAgentToolbarControl {
   onAskAgent: (() => void) | undefined;
   askAgentActive: boolean;
+  onImage: (() => void) | undefined;
+  imageActive: boolean;
 }
+
+export type AskAgentBarMode = "ask" | "image";
+
+type AskAgentSubmitHandler = (
+  prompt: string,
+  layers: readonly AskAgentLayer[],
+  image?: AskAgentImageRequest,
+) => AskAgentSubmission | null;
 
 function findTreeNode(
   tree: readonly CodeLayerTreeNode[],
@@ -114,21 +131,47 @@ interface SentPrompt {
 const layerSetKey = (layers: readonly AskAgentLayer[]) =>
   layers.map((layer) => layer.layerId).join("\n");
 
+export function askAgentDraftScope(
+  mode: AskAgentBarMode,
+  designId: string | undefined,
+): string {
+  return `design-${mode === "image" ? "create-image" : "ask-agent"}:${designId ?? ""}`;
+}
+
 export function AskAgentBar({
+  mode = "ask",
+  designId,
   layers,
   onSubmit,
   onClose,
   barRef,
 }: {
+  mode?: AskAgentBarMode;
+  designId?: string;
   layers: readonly AskAgentLayer[];
-  onSubmit: (
-    prompt: string,
-    layers: readonly AskAgentLayer[],
-  ) => AskAgentSubmission | null;
+  onSubmit: AskAgentSubmitHandler;
   onClose: () => void;
   barRef?: (element: HTMLDivElement | null) => void;
 }) {
   const t = useT();
+  const imageMode = mode === "image";
+  const ownBarRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    const deadline = performance.now() + 1500;
+    const claim = () => {
+      const bar = ownBarRef.current;
+      if (!bar || bar.contains(document.activeElement)) return;
+      focusBarEditor(bar);
+      if (!bar.contains(document.activeElement) && performance.now() < deadline)
+        frame = requestAnimationFrame(claim);
+    };
+    claim();
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const [imageSettings, setImageSettings] = useState<ImageSettings>(
+    DEFAULT_IMAGE_SETTINGS,
+  );
   const [sent, setSent] = useState<SentPrompt | null>(null);
   const [restoredDraft, setRestoredDraft] = useState<{
     text: string;
@@ -144,7 +187,9 @@ export function AskAgentBar({
   };
 
   const handleSubmit = (text: string) => {
-    const submission = onSubmit(text, layers);
+    const submission = imageMode
+      ? onSubmit(text, layers, imageSettings)
+      : onSubmit(text, layers);
     if (!submission) return;
     const { submitMessageId, tabId } = submission;
     setSent({
@@ -155,7 +200,10 @@ export function AskAgentBar({
     });
     void submission.delivery.then(({ delivered }) => {
       if (delivered) return;
-      toast.error(t("designEditor.askAgentBar.sendFailed"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.askAgentBar.sendFailed"),
+      });
       setSent((current) =>
         current?.submitMessageId === submitMessageId ? null : current,
       );
@@ -181,133 +229,163 @@ export function AskAgentBar({
   const chipLayers =
     sent && sent.layerKey === layerSetKey(layers) ? [] : layers;
   const extraChips = chipLayers.length - MAX_LAYER_CHIPS;
-  const placeholder =
-    chipLayers.length > 0
+  const placeholder = imageMode
+    ? t("designEditor.imageBar.placeholder")
+    : chipLayers.length > 0
       ? t("designEditor.askAgentBar.placeholderSelection", {
           count: chipLayers.length,
         })
       : t("designEditor.askAgentBar.placeholder");
 
+  const header =
+    chipLayers.length > 0 ? (
+      <div
+        data-ask-agent-layer-chips
+        className="flex min-w-0 flex-wrap items-center gap-1"
+      >
+        {chipLayers.slice(0, MAX_LAYER_CHIPS).map((layer) => (
+          <Badge
+            key={layer.layerId}
+            color="accent"
+            data-ask-agent-layer-chip
+            className="min-w-0 max-w-40"
+          >
+            <LayerGlyph node={layer.glyph} />
+            <span className="min-w-0 truncate">{layer.name}</span>
+          </Badge>
+        ))}
+        {extraChips > 0 ? (
+          <Badge color="gray" data-ask-agent-layer-chip-more>
+            {t("designEditor.askAgentBar.moreLayers", { count: extraChips })}
+          </Badge>
+        ) : null}
+      </div>
+    ) : sent ? (
+      <div
+        data-ask-agent-status
+        role="status"
+        className="flex min-w-0 items-center gap-2 type-caption text-fg-muted"
+      >
+        <span className="min-w-0 truncate">
+          {sent.layerNames.length > 0
+            ? t("designEditor.askAgentBar.onItWithLayers", {
+                layers: summarizeNames(sent.layerNames),
+              })
+            : t("designEditor.askAgentBar.onIt")}
+        </span>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="shrink-0"
+          onClick={openChat}
+          color="gray"
+        >
+          {t("designEditor.askAgentBar.openChat")}
+        </Button>
+      </div>
+    ) : null;
+
   return (
     <div
-      ref={barRef}
+      ref={(element) => {
+        ownBarRef.current = element;
+        barRef?.(element);
+      }}
       data-design-ask-agent-bar
+      {...(imageMode ? { "data-design-image-mode": "" } : {})}
       role="group"
-      aria-label={t("designEditor.tools.askAgent")}
+      aria-label={
+        imageMode
+          ? t("designEditor.imageBar.tool")
+          : t("designEditor.tools.askAgent")
+      }
       onKeyDown={handleKeyDown}
-      className="pointer-events-auto flex w-[min(28rem,100%)] flex-col rounded-xl border border-border bg-[var(--design-editor-panel-bg)] text-foreground shadow-xl"
+      className="agentkit-tokens pointer-events-auto flex w-full max-w-md flex-col"
     >
-      {chipLayers.length > 0 ? (
-        <div
-          data-ask-agent-layer-chips
-          className="flex min-w-0 flex-wrap items-center gap-1 px-2 pt-2"
-        >
-          {chipLayers.slice(0, MAX_LAYER_CHIPS).map((layer) => (
-            <span
-              key={layer.layerId}
-              data-ask-agent-layer-chip
-              className="inline-flex h-5 min-w-0 max-w-[10rem] items-center gap-1 rounded-sm bg-[var(--design-editor-accent-color)]/10 px-1.5 text-xs font-medium text-[var(--design-editor-accent-color)] [--design-icon-size:0.75rem]"
-            >
-              <LayerGlyph node={layer.glyph} />
-              <span className="min-w-0 truncate">{layer.name}</span>
-            </span>
-          ))}
-          {extraChips > 0 ? (
-            <span
-              data-ask-agent-layer-chip-more
-              className="inline-flex h-5 items-center rounded-sm bg-muted px-1.5 text-xs font-medium text-muted-foreground"
-            >
-              {t("designEditor.askAgentBar.moreLayers", { count: extraChips })}
-            </span>
-          ) : null}
-        </div>
-      ) : null}
-      <div className="flex min-w-0 items-center gap-1 ps-3">
-        <RadiobuttonIcon
-          aria-hidden="true"
-          className="size-4 shrink-0 text-[var(--design-editor-accent-color)]"
-        />
-        <div className="min-w-0 flex-1">
-          <PromptBar
-            mode="inline"
-            layoutVariant="compact"
-            autoFocus
-            requireAgentEngine
-            attachmentsEnabled={false}
-            showModelSelector={false}
-            plusMenuMode="hidden"
-            voiceEnabled={false}
-            clearOnSubmitImmediately
-            placeholder={placeholder}
-            ariaLabel={placeholder}
-            onEscape={onClose}
-            onSubmit={handleSubmit}
-            {...(restoredDraft
-              ? {
-                  initialText: restoredDraft.text,
-                  initialTextKey: restoredDraft.key,
-                  initialTextOverridesSavedDraft: true,
-                }
-              : {})}
-            extraActionButton={
-              <Kbd className="me-1 border border-border bg-transparent">
-                {t("designEditor.askAgentBar.escKey")}
-              </Kbd>
+      <PromptBar
+        mode="inline"
+        autoFocus
+        requireAgentEngine
+        draftScope={askAgentDraftScope(mode, designId)}
+        attachmentsEnabled={false}
+        showModelSelector={false}
+        plusMenuMode="hidden"
+        voiceEnabled
+        {...(imageMode
+          ? {
+              toolbarSlot: (
+                <ImageModeControls
+                  settings={imageSettings}
+                  onChange={setImageSettings}
+                />
+              ),
             }
-          />
-        </div>
-      </div>
-      {sent ? (
-        <div
-          data-ask-agent-status
-          role="status"
-          className="-mt-1 flex min-w-0 items-center gap-2 pb-2 ps-10 pe-3 text-xs text-muted-foreground"
-        >
-          <span className="min-w-0 truncate">
-            {sent.layerNames.length > 0
-              ? t("designEditor.askAgentBar.onItWithLayers", {
-                  layers: summarizeNames(sent.layerNames),
-                })
-              : t("designEditor.askAgentBar.onIt")}
-          </span>
-          <Button
-            type="button"
-            variant="link"
-            size="xs"
-            className="h-auto shrink-0 text-[var(--design-editor-accent-color)]"
-            onClick={openChat}
-          >
-            {t("designEditor.askAgentBar.openChat")}
-          </Button>
-        </div>
-      ) : null}
+          : {})}
+        clearOnSubmitImmediately
+        placeholder={placeholder}
+        ariaLabel={placeholder}
+        onEscape={onClose}
+        onSubmit={handleSubmit}
+        headerSlot={header}
+        {...(restoredDraft
+          ? {
+              initialText: restoredDraft.text,
+              initialTextKey: restoredDraft.key,
+              initialTextOverridesSavedDraft: true,
+            }
+          : {})}
+      />
     </div>
   );
 }
 
 export function AskAgentDock({
   available,
+  designId,
   selectedLayers,
   onSubmit,
+  onArmImage,
   children,
 }: {
   available: boolean;
+  onArmImage?: () => void;
+  designId?: string;
   selectedLayers: readonly SelectedLayerTarget[];
-  onSubmit: (
-    prompt: string,
-    layers: readonly AskAgentLayer[],
-  ) => AskAgentSubmission | null;
+  onSubmit: AskAgentSubmitHandler;
   children: (control: AskAgentToolbarControl) => ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
+  const [openMode, setOpenMode] = useState<AskAgentBarMode | null>(null);
+  const open = openMode !== null;
   const barRef = useRef<HTMLDivElement | null>(null);
   const shown = available && open;
   const layers = useMemo(
     () => (shown ? askAgentLayersFromTargets(selectedLayers) : []),
     [selectedLayers, shown],
   );
-  const close = useCallback(() => setOpen(false), []);
-  const toggle = useCallback(() => setOpen((current) => !current), []);
+  const close = useCallback(() => setOpenMode(null), []);
+  const toggleMode = useCallback(
+    (mode: AskAgentBarMode) =>
+      setOpenMode((current) => (current === mode ? null : mode)),
+    [],
+  );
+  const toggle = useCallback(() => toggleMode("ask"), [toggleMode]);
+  const toggleImage = useCallback(() => {
+    if (openMode === "image") {
+      setOpenMode(null);
+      return;
+    }
+    onArmImage?.();
+    setOpenMode("image");
+  }, [openMode, onArmImage]);
+
+  useEffect(() => {
+    const onToolArmed = () =>
+      setOpenMode((current) => (current === "image" ? null : current));
+    window.addEventListener(CANVAS_TOOL_ARMED_EVENT, onToolArmed);
+    return () =>
+      window.removeEventListener(CANVAS_TOOL_ARMED_EVENT, onToolArmed);
+  }, []);
 
   useEffect(() => {
     if (!available) return;
@@ -315,10 +393,11 @@ export function AskAgentDock({
       if (!isAskAgentHotkey(event)) return;
       event.preventDefault();
       if (open) focusBarEditor(barRef.current);
-      else setOpen(true);
+      else setOpenMode("ask");
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown, { capture: true });
+    return () =>
+      window.removeEventListener("keydown", onKeyDown, { capture: true });
   }, [available, open]);
 
   useEffect(() => {
@@ -334,7 +413,7 @@ export function AskAgentDock({
       }
       event.preventDefault();
       event.stopPropagation();
-      setOpen(false);
+      setOpenMode(null);
     };
     window.addEventListener("keydown", onKeyDown, { capture: true });
     return () =>
@@ -345,6 +424,9 @@ export function AskAgentDock({
     <div className="flex max-w-full flex-col items-center gap-2">
       {shown ? (
         <AskAgentBar
+          key={openMode}
+          mode={openMode}
+          designId={designId}
           barRef={(element) => {
             barRef.current = element;
           }}
@@ -355,7 +437,9 @@ export function AskAgentDock({
       ) : null}
       {children({
         onAskAgent: available ? toggle : undefined,
-        askAgentActive: shown,
+        askAgentActive: shown && openMode === "ask",
+        onImage: available ? toggleImage : undefined,
+        imageActive: shown && openMode === "image",
       })}
     </div>
   );

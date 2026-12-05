@@ -9,6 +9,7 @@ import { clearEmbedAuthToken } from "@agent-native/core/client/host";
 import { withShareLinkAttribution } from "@agent-native/core/client/sharing";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { normalizeDocumentTitle } from "@agent-native/core/shared";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CodeLayerSource } from "@shared/code-layer";
 import { assertDesignHtmlEditIntegrity } from "@shared/html-integrity";
 import type { LayoutGrid } from "@shared/layout-grid";
@@ -24,7 +25,6 @@ import { sourceContentHash } from "@shared/source-workspace";
 import type { VisualEditHandoffRecord } from "@shared/visual-edit-handoff";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useNavigate } from "react-router";
-import { toast } from "sonner";
 
 import { type DocumentColorSourceFile } from "@/components/design/EditPanel";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
@@ -270,14 +270,18 @@ export function useEditorFilesAndSaving({
   // there and not a lost connection or a lost edit to warn about.
   const warnChangesWillRetry = useCallback(() => {
     if (readOnlyWidget) return;
-    toast.warning(t("visualEditor.changesSaveWhenReconnected"), {
+    toast.add({
+      color: "warning",
+      title: t("visualEditor.changesSaveWhenReconnected"),
       id: "design-save-outbox-warning",
     });
   }, [readOnlyWidget, t]);
 
   const warnChangesDiscarded = useCallback(() => {
     if (readOnlyWidget) return;
-    toast.error(t("visualEditor.changesDiscarded"), {
+    toast.add({
+      type: "error",
+      title: t("visualEditor.changesDiscarded"),
       id: "design-save-outbox-discarded",
     });
   }, [readOnlyWidget, t]);
@@ -288,13 +292,17 @@ export function useEditorFilesAndSaving({
         warnChangesWillRetry,
         showConflict: () => {
           if (readOnlyWidget) return;
-          toast.error(t("designEditor.toasts.saveConflict"), {
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.saveConflict"),
             id: "design-save-error",
           });
         },
         showError: (message) => {
           if (readOnlyWidget) return;
-          toast.error(message ?? t("common.genericError"), {
+          toast.add({
+            type: "error",
+            title: message ?? t("common.genericError"),
             id: "design-save-error",
           });
         },
@@ -457,14 +465,18 @@ export function useEditorFilesAndSaving({
       if (
         result.rebased.some(({ entry }) => entry.actionName !== "apply-tweaks")
       ) {
-        toast.error(t("designEditor.toasts.saveConflict"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.saveConflict"),
           id: "design-save-conflict:outbox",
         });
       }
       if (
         result.rebased.some(({ entry }) => entry.actionName === "apply-tweaks")
       ) {
-        toast.error(t("designEditor.toasts.tweakConflict"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.tweakConflict"),
           id: "design-tweak-conflict:outbox",
         });
       }
@@ -1871,7 +1883,9 @@ export function useEditorFilesAndSaving({
           fileType: "html",
         });
       } catch (error) {
-        toast.error(designSaveErrorMessage(error) ?? t("common.genericError"), {
+        toast.add({
+          type: "error",
+          title: designSaveErrorMessage(error) ?? t("common.genericError"),
           id: `design-source-integrity:${screenId}`,
         });
         return false;

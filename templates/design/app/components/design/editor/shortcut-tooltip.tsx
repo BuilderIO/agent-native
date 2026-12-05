@@ -1,8 +1,8 @@
+import { Kbd } from "@agent-native/toolkit/ui/base-ui/kbd";
+import { TooltipPopup } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import type { ComponentProps } from "react";
 
 import { formatShortcutKeycaps } from "@/components/design/keyboard-shortcuts";
-import { Kbd, KbdGroup } from "@/components/ui/kbd";
-import { TooltipContent } from "@/components/ui/tooltip";
 import { useApplePlatform } from "@/hooks/use-shortcut-label";
 import { cn } from "@/lib/utils";
 
@@ -12,34 +12,29 @@ export function ShortcutTooltipContent({
   description,
   className,
   ...props
-}: Omit<ComponentProps<typeof TooltipContent>, "children"> & {
+}: Omit<ComponentProps<typeof TooltipPopup>, "children"> & {
   label: string;
   shortcut?: string | undefined;
   description?: string | undefined;
 }) {
   const applePlatform = useApplePlatform();
   return (
-    <TooltipContent
-      {...props}
-      className={cn("dark max-w-60 px-2 py-1.5", className)}
-    >
+    <TooltipPopup {...props} className={cn("max-w-60", className)}>
       <span className="flex items-center gap-2">
-        <span className="font-medium">{label}</span>
+        <span className="type-label">{label}</span>
         {shortcut ? (
-          <KbdGroup>
+          <span className="flex items-center gap-0.5">
             {formatShortcutKeycaps(shortcut, applePlatform).map(
               (keycap, index) => (
                 <Kbd key={`${keycap}-${index}`}>{keycap}</Kbd>
               ),
             )}
-          </KbdGroup>
+          </span>
         ) : null}
       </span>
       {description ? (
-        <span className="mt-0.5 block text-muted-foreground">
-          {description}
-        </span>
+        <span className="block text-fg-muted">{description}</span>
       ) : null}
-    </TooltipContent>
+    </TooltipPopup>
   );
 }

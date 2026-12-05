@@ -1,12 +1,12 @@
-import { ChevronDownIcon } from "@radix-ui/react-icons";
-
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { IconChevronDown } from "@tabler/icons-react";
 
 import type { EditorCore } from "../domains/use-editor-core";
 import type { EditorLayerModels } from "../domains/use-editor-layer-models";
@@ -27,30 +27,35 @@ export function renderMinimalPageSwitcher({
   const activePage = layerPanelFiles.find((file) => file.id === activeFileId);
   if (!activePage) return null;
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          data-design-minimal-page-switcher
-          aria-label={t("designEditor.columnHead.switchPage")}
-          className="flex max-w-full cursor-pointer items-center gap-0.5 rounded px-1 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <span className="truncate">{activePage.name}</span>
-          <ChevronDownIcon className="size-3 shrink-0" />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="max-h-80 min-w-40">
-        <DropdownMenuRadioGroup
+    <Menu>
+      <MenuTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            color="gray"
+            size="sm"
+            data-design-minimal-page-switcher
+            aria-label={t("designEditor.columnHead.switchPage")}
+            className="max-w-full"
+          />
+        }
+      >
+        <span className="truncate">{activePage.name}</span>
+        <IconChevronDown />
+      </MenuTrigger>
+      <MenuPopup size="sm" align="start">
+        <MenuRadioGroup
           value={activePage.id}
           onValueChange={(pageId) => handleSidebarScreenSelect(pageId)}
         >
           {layerPanelFiles.map((page) => (
-            <DropdownMenuRadioItem key={page.id} value={page.id}>
+            <MenuRadioItem key={page.id} value={page.id}>
               <span className="truncate">{page.name}</span>
-            </DropdownMenuRadioItem>
+            </MenuRadioItem>
           ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </MenuRadioGroup>
+      </MenuPopup>
+    </Menu>
   );
 }

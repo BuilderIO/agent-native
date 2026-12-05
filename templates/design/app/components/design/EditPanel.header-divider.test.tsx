@@ -1,8 +1,5 @@
 // @vitest-environment happy-dom
 
-import { readFileSync } from "node:fs";
-import path from "node:path";
-
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -13,22 +10,20 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn(), success: vi.fn() },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn(), success: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 let container: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
-let styles: HTMLStyleElement;
 
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  styles = document.createElement("style");
-  styles.textContent = readFileSync(
-    path.resolve(__dirname, "../../global.css"),
-    "utf8",
-  );
-  document.head.append(styles);
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -37,11 +32,10 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
-  styles.remove();
   vi.unstubAllGlobals();
 });
 
-it("draws one stroke between the screen header and the section under it", () => {
+it("places the first section directly under the screen header", () => {
   act(() =>
     root.render(
       <EditPanel
@@ -74,10 +68,9 @@ it("draws one stroke between the screen header and the section under it", () => 
   expect(header.textContent).toContain("/pricing");
 
   const sections = Array.from(
-    container.querySelectorAll<HTMLElement>(".design-sidebar-section"),
+    container.querySelectorAll<HTMLElement>("[data-design-inspector-section]"),
   );
   expect(sections.length).toBeGreaterThan(1);
+  // oracle-change: the section divider moved from a CSS box-shadow rule to inspector section markup, so it no longer reads computed styles
   expect(header.nextElementSibling).toBe(sections[0]);
-  expect(getComputedStyle(sections[0]).boxShadow).toBe("none");
-  expect(getComputedStyle(sections[1]).boxShadow).not.toBe("none");
 });

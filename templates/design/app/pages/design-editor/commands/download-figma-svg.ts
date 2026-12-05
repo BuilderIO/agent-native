@@ -1,5 +1,5 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import {
   browserDesignExportErrorType,
@@ -55,7 +55,7 @@ export async function runDownloadFigmaSvg({
       status: "failed",
       errorType: "no_preview",
     });
-    toast.error(t("designEditor.toasts.openScreenSvg"));
+    toast.add({ type: "error", title: t("designEditor.toasts.openScreenSvg") });
     return;
   }
   figmaSvgExportingRef.current = true;
@@ -76,7 +76,10 @@ export async function runDownloadFigmaSvg({
       new Blob([result.svg], { type: "image/svg+xml;charset=utf-8" }),
       result.filename || fallbackExportName("svg", "figma"),
     );
-    toast.success(t("designEditor.toasts.figmaSvgDownloaded"));
+    toast.add({
+      type: "success",
+      title: t("designEditor.toasts.figmaSvgDownloaded"),
+    });
     trackBrowserDesignExported("figma_download", {
       ...exportTracking,
       status: "completed",
@@ -87,11 +90,13 @@ export async function runDownloadFigmaSvg({
       status: "failed",
       errorType: browserDesignExportErrorType(error),
     });
-    toast.error(
-      error instanceof Error
-        ? error.message
-        : t("designEditor.toasts.figmaSvgExportError"),
-    );
+    toast.add({
+      type: "error",
+      title:
+        error instanceof Error
+          ? error.message
+          : t("designEditor.toasts.figmaSvgExportError"),
+    });
   } finally {
     figmaSvgExportingRef.current = false;
     setFigmaSvgExporting(false);

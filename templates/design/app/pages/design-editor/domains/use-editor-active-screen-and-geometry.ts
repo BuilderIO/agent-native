@@ -2,6 +2,7 @@ import {
   useActionMutation,
   tryCallActionKeepalive,
 } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   isBoardFile,
   normalizePoisonedBoardNestedCoords,
@@ -27,7 +28,6 @@ import {
   useMemo,
   type SetStateAction,
 } from "react";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
 import type { DesignMigrationResult } from "@/components/design/editor/MakeRealDialog";
@@ -474,7 +474,7 @@ export function useEditorActiveScreenAndGeometry({
     const normalized = normalizePoisonedBoardNestedCoords(boardFileContent);
     if (!normalized.changed) return;
     warnIfPoisonedBoardCoordsNormalized(boardFileId, normalized);
-    queueFileContentSave(boardFileId, normalized.html, {
+    void queueFileContentSave(boardFileId, normalized.html, {
       expectedVersionHash: sourceContentHash(boardFileContent),
     });
   }, [boardFileContent, boardFileId, canEditDesign, queueFileContentSave]);
@@ -1131,7 +1131,10 @@ export function useEditorActiveScreenAndGeometry({
         options,
       );
       if (!committed) {
-        toast.error(t("designEditor.patchProof.selectorMissing"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.patchProof.selectorMissing"),
+        });
       }
       return committed;
     },

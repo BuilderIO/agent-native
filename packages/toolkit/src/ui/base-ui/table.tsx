@@ -174,7 +174,31 @@ function TableRowHeaderCell(props: TableRowHeaderCellProps) {
   });
 }
 
+/**
+ * A file's cell: a TableMedia thumbnail, then the file's name.
+ *
+ * @import import { TableFile, TableMedia } from "@agent-native/toolkit/ui/base-ui/table";
+ */
+function TableFile({ render, ...props }: useRender.ComponentProps<"div">) {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    props: mergeProps<"div">({ className: "table-file" }, props),
+  });
+}
+
+/** The thumbnail in a TableFile, 80 by 48px. Images and previews fill it. */
+function TableMedia({ render, ...props }: useRender.ComponentProps<"span">) {
+  return useRender({
+    defaultTagName: "span",
+    render,
+    props: mergeProps<"span">({ className: "table-media" }, props),
+  });
+}
+
 export {
+  TableFile,
+  TableMedia,
   Table,
   TableHeader,
   TableBody,

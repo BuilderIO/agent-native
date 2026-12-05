@@ -2,7 +2,7 @@
  * Part: toggle
  *
  *   <button class="toggle" aria-pressed               Base UI Toggle
- *           data-size="sm|md" data-variant="ghost|soft|surface|outline"
+ *           data-size="sm|md" data-variant="ghost|soft|surface|outline|solid"
  *           [data-color="accent|gray|danger|warning|success|info"]
  *           [data-high-contrast] [data-radius] [data-pressed] [data-disabled]>
  *
@@ -24,6 +24,7 @@
 
     display: inline-flex;
     flex-shrink: 0;
+    max-inline-size: 100%;
     align-items: center;
     justify-content: center;
     gap: var(--space-1);
@@ -78,6 +79,11 @@
     color: var(--accent-text);
   }
 
+  .toggle[data-variant="solid"] {
+    background-color: var(--accent-solid);
+    color: var(--accent-contrast);
+  }
+
   .toggle[data-variant="soft"] {
     background-color: var(--accent-a3);
     color: var(--accent-text);
@@ -102,6 +108,10 @@
   @media (hover: hover) {
     .toggle[data-variant="ghost"]:hover {
       background-color: var(--accent-a3);
+    }
+
+    .toggle[data-variant="solid"]:hover {
+      background-color: var(--accent-solid-hover);
     }
 
     .toggle[data-variant="soft"]:hover {

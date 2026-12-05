@@ -14,7 +14,7 @@ test("a screen and its document are one object", async ({ app }) => {
   await app.open(id);
   const rows = app.page
     .getByRole("tree", { name: "Layers" })
-    .locator('[role="treeitem"] [data-layer-row-button]');
+    .locator('[role="treeitem"][data-layer-row-button]');
   await expect
     .poll(async () => {
       await expandAllLayers(app.page);

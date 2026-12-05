@@ -23,6 +23,7 @@ const DESIGN_CONTENT_ACTIONS = new Set([
 const CONTENT_INDEPENDENT_QUERIES = new Set([
   "describe-models",
   "get-agentkit-capabilities",
+  "get-comment-notification-mode",
   "get-design-access-status",
   "get-feature-flags",
   "get-lab-states",
@@ -30,6 +31,7 @@ const CONTENT_INDEPENDENT_QUERIES = new Set([
   "get-localhost-write-consent-request",
   "get-native-render-contexts",
   "get-native-shader-approvals",
+  "get-nav-preferences",
   "get-user-profile",
   "get-view-settings",
   "get-visual-edit-pending",
@@ -43,6 +45,22 @@ const CONTENT_INDEPENDENT_QUERIES = new Set([
 
 export function isContentIndependentDesignQuery(name: unknown): boolean {
   return typeof name === "string" && CONTENT_INDEPENDENT_QUERIES.has(name);
+}
+
+const SPOTLIGHT_ACTIONS = new Set([
+  "request-design-spotlight-takeover",
+  "respond-design-spotlight",
+  "respond-design-spotlight-takeover",
+  "start-design-spotlight",
+  "stop-design-spotlight",
+]);
+
+function isSpotlightEvent(event: SyncEventLike): boolean {
+  return (
+    event.source === "action" &&
+    typeof event.key === "string" &&
+    SPOTLIGHT_ACTIONS.has(event.key)
+  );
 }
 
 function isContentEvent(event: SyncEventLike): boolean {
@@ -97,6 +115,9 @@ export function shouldInvalidateDesignQueryForSync(
       event.key !== "register-native-render-context",
   );
   if (contextChanged && relevant.length === 0) return false;
+  if (relevant.length > 0 && relevant.every(isSpotlightEvent)) {
+    return name === "get-design-spotlight";
+  }
   if (relevant.length === 0 || !relevant.every(isContentEvent)) return true;
   if (isContentIndependentDesignQuery(name)) return false;
   if (name === "list-design-versions") return relevant.some(mayCreateVersion);

@@ -15,6 +15,7 @@ export function renderNodeRewriteAndLocalhostDialogs({
   id,
   activeNodeRewriteProposal,
   addLocalhostScreenConnectionId,
+  currentPageId,
 }: {
   editorFilesAndSaving: EditorFilesAndSaving;
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
@@ -23,12 +24,14 @@ export function renderNodeRewriteAndLocalhostDialogs({
   id: string;
   activeNodeRewriteProposal: NodeRewriteProposal | null;
   addLocalhostScreenConnectionId: string | undefined;
+  currentPageId: string | undefined;
 }) {
   const { addLocalhostScreenPosition } = editorFilesAndSaving;
   const { localhostWriteConsent } = editorActiveScreenAndGeometry;
   const {
     addLocalhostScreenOpen,
     setAddLocalhostScreenOpen,
+    addLocalhostScreenPageId,
     addLocalhostScreenFallbackPaths,
   } = editorLayerActions;
 
@@ -57,9 +60,12 @@ export function renderNodeRewriteAndLocalhostDialogs({
           open={addLocalhostScreenOpen}
           onOpenChange={setAddLocalhostScreenOpen}
           designId={id}
+          pageId={addLocalhostScreenPageId ?? currentPageId}
           connectionId={addLocalhostScreenConnectionId}
           fallbackPaths={addLocalhostScreenFallbackPaths}
-          position={addLocalhostScreenPosition}
+          position={
+            addLocalhostScreenPageId ? undefined : addLocalhostScreenPosition
+          }
         />
       ) : null}
     </>

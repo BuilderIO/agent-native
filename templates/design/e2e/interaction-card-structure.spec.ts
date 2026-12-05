@@ -116,7 +116,7 @@ function layerRowButton(page: Page, name: string): Locator {
 
 function layerRow(page: Page, name: string): Locator {
   return layerRowButton(page, name).locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
 }
 

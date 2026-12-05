@@ -74,7 +74,7 @@ test("new Screen W/H commits keep frame and metadata geometry in sync", async ({
   expect(drawn).toBeTruthy();
   await expect(
     app.page.locator(
-      '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
+      '[role="treeitem"][aria-selected="true"][data-layer-row-button]',
     ),
   ).toHaveAttribute("data-layer-node-id", screenId);
 

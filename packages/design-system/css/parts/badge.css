@@ -34,6 +34,20 @@
     white-space: nowrap;
   }
 
+  /* A Badge rendered as a link or button. */
+  a.badge,
+  button.badge {
+    cursor: pointer;
+    text-decoration: none;
+    outline-style: none;
+  }
+
+  a.badge:focus-visible,
+  button.badge:focus-visible {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
   .badge svg {
     flex-shrink: 0;
     width: var(--control-icon-size-1);

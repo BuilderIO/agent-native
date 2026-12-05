@@ -64,6 +64,10 @@
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-enter: cubic-bezier(0, 0, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-spring-snappy: 500ms;
+  --duration-spring-gentle: 500ms;
+  --ease-spring-snappy: linear(0, 0.047, 0.158, 0.298, 0.444, 0.581, 0.7, 0.798, 0.875, 0.933, 0.974, 1.001, 1.017, 1.025, 1.028, 1.028, 1.025, 1.021, 1.017, 1.013, 1.009, 1.006, 1.004, 1.002, 1);
+  --ease-spring-gentle: linear(0, 0.046, 0.15, 0.277, 0.407, 0.527, 0.632, 0.721, 0.792, 0.849, 0.892, 0.925, 0.949, 0.967, 0.979, 0.988, 0.993, 0.997, 0.999, 1.001, 1.001, 1.001, 1.002, 1.001, 1);
   --layer-drawer-backdrop: 250;
   --layer-drawer: 250;
   --layer-dialog-backdrop: 270;
