@@ -20,6 +20,7 @@ import { validateSharedObjectTarget } from "./qa-shared-target.ts";
 import {
   QA_SIGN_IN_PATH,
   QA_SIGN_IN_SELECTORS,
+  needsPersonAnnotation,
   qaAuthMode,
 } from "./qa-sign-in-selectors.ts";
 
@@ -375,6 +376,8 @@ async function describeMagicLinkRefusal(
     return ` (no answer to the magic-link request: ${reason(result.error)})`;
   const response = result.value;
   if (response.status() < 400) return "";
+  const annotation = needsPersonAnnotation(response.status());
+  if (annotation) console.log(annotation);
   const body = await settle(response.text());
   const detail = (() => {
     if ("error" in body) return `body unreadable: ${reason(body.error)}`;
