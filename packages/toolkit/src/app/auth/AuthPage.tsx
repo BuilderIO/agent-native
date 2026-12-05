@@ -2791,7 +2791,7 @@ export function AuthPage(props: AuthPageProps) {
               className={`btn-google ${view === "magicLink" && isValidEmail(magicLinkEmail) ? "magic-link-secondary" : ""}`}
               id="google-btn"
               type="button"
-              disabled={googleBusy || !builderSignup}
+              disabled={googleBusy || !builderSignup || !browserLocationReady}
               aria-busy={googleBusy}
               onClick={() => void startGoogle()}
             >
@@ -2855,6 +2855,7 @@ export function AuthPage(props: AuthPageProps) {
               autoComplete="email"
               placeholder={t("emailPlaceholder")}
               required
+              readOnly={!browserLocationReady}
               value={magicLinkEmail}
               onChange={(event) => setMagicLinkEmail(event.currentTarget.value)}
             />
@@ -2863,7 +2864,10 @@ export function AuthPage(props: AuthPageProps) {
               id="magic-link-submit"
               className="magic-link-submit"
               disabled={
-                !builderSignup || magicLinkBusy || !isValidEmail(magicLinkEmail)
+                !builderSignup ||
+                !browserLocationReady ||
+                magicLinkBusy ||
+                !isValidEmail(magicLinkEmail)
               }
               data-i18n="sendMagicLink"
             >
@@ -2876,6 +2880,7 @@ export function AuthPage(props: AuthPageProps) {
                 className="link-button auth-mode-link"
                 id="use-password-link"
                 data-i18n="usePasswordInstead"
+                disabled={!browserLocationReady}
                 onClick={() => setView("login")}
               >
                 {t("usePasswordInstead")}

@@ -357,6 +357,18 @@ describe("AuthPage", () => {
     );
   });
 
+  it("renders the controls a user can reach first disabled until the page hydrates", () => {
+    const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
+    const html = renderToString(<AuthPage {...props} />);
+    const tag = (id: string) =>
+      html.match(new RegExp(`<(?:button|input)[^>]*id="${id}"[^>]*>`))?.[0] ??
+      "";
+
+    expect(tag("use-password-link")).toMatch(/\sdisabled(?:=|\s|>)/);
+    expect(tag("magic-link-submit")).toMatch(/\sdisabled(?:=|\s|>)/);
+    expect(tag("m-email")).toMatch(/\sreadonly(?:=|\s|>)/i);
+  });
+
   it("keeps the magic-link entry subtitle honest about the controls it renders", () => {
     const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
     const html = renderToString(<AuthPage {...props} />);

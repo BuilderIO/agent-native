@@ -10,7 +10,6 @@ import {
 } from "./qa-build-evidence.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import { LABS_QA_ORIGIN, labsQaEmailLink } from "./qa-email-link.ts";
-import { waitUntilHydrated } from "./qa-sign-in-ready.ts";
 import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
@@ -292,7 +291,6 @@ async function signInThroughUi(page: Page, email: string, password: string) {
   });
   const emailInput = page.locator('input[type="email"]:visible').first();
   await emailInput.waitFor({ timeout: 30_000 });
-  await waitUntilHydrated(page, "#use-password-link");
   await emailInput.fill(email);
   await page.getByRole("button", { name: "Use a password instead" }).click();
   await page
@@ -458,7 +456,6 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
       .locator(QA_SIGN_IN_SELECTORS.form)
       .waitFor({ state: "visible", timeout: 30_000 });
     stage = "request the QA email link";
-    await waitUntilHydrated(page, QA_SIGN_IN_SELECTORS.submit);
     await page.locator(QA_SIGN_IN_SELECTORS.email).fill(email);
     const requestedAt = Date.now();
     const answered = awaitMagicLinkResponse(page);

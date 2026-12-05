@@ -2723,7 +2723,7 @@ jobs:
           scripts/guard-no-heavy-dashboard-list-reads.test.ts
 
       - name: Test live QA sign-in guards
-        run: node --test e2e/labs/qa-sign-in-selectors.test.ts e2e/labs/qa-email-link.test.ts e2e/labs/qa-read-only.test.ts e2e/labs/labs-qa-users.test.ts e2e/labs/qa-sign-in-ready.test.ts
+        run: node --test e2e/labs/qa-sign-in-selectors.test.ts e2e/labs/qa-email-link.test.ts e2e/labs/qa-read-only.test.ts e2e/labs/labs-qa-users.test.ts
 
       - name: Restore fast-guards Rust binary cache
         id: fast-guards-cache

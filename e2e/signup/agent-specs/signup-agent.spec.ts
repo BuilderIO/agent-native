@@ -21,7 +21,6 @@ import {
   verificationLinkFor,
   waitForVerificationEmail,
 } from "../lib/mailosaur";
-import { waitUntilHydrated } from "../../labs/qa-sign-in-ready";
 import { selectedSignupTargets, type SignupTarget } from "../lib/targets";
 
 const FINDINGS_PATH = join(
@@ -134,7 +133,6 @@ async function completeFirstRunOnboarding(page: Page): Promise<boolean> {
 async function fillMagicLinkEmail(page: Page, email: string): Promise<void> {
   const emailInput = page.locator("#m-email");
   const submit = page.locator("#magic-link-submit");
-  await waitUntilHydrated(page, "#magic-link-submit");
   await emailInput.fill(email);
   await expect(emailInput).toHaveValue(email);
   await expect
