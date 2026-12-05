@@ -7,10 +7,20 @@ import { parse } from "yaml";
 
 import { qaAuthMode } from "./qa-sign-in-selectors.ts";
 
+type AuthInput = { inputs: { auth: { default: string } } };
+type Job = {
+  uses?: string;
+  with?: { auth?: string };
+  env?: Record<string, string>;
+};
 type Workflow = {
-  on: Record<string, any>;
+  on?: {
+    schedule?: unknown[];
+    workflow_dispatch?: AuthInput;
+    workflow_call?: AuthInput;
+  };
   concurrency?: unknown;
-  jobs: Record<string, any>;
+  jobs?: Record<string, Job>;
 };
 
 const workflowsDir = new URL("../../.github/workflows/", import.meta.url);
@@ -30,25 +40,28 @@ await test("the default QA sign-in never requests a magic link", () => {
 await test("live verify defaults to password sign-in and never runs on a schedule", () => {
   const verify = workflow("qa-live-verify.yml");
   assert.equal(
-    verify.on.workflow_dispatch.inputs.auth.default,
+    verify.on?.workflow_dispatch?.inputs.auth.default,
     "legacy-password",
   );
-  assert.equal(verify.on.workflow_call.inputs.auth.default, "legacy-password");
-  assert.equal(verify.on.schedule, undefined);
   assert.equal(
-    verify.jobs.verify.env.QA_VERIFY_AUTH,
+    verify.on?.workflow_call?.inputs.auth.default,
+    "legacy-password",
+  );
+  assert.equal(verify.on?.schedule, undefined);
+  assert.equal(
+    verify.jobs?.verify.env?.QA_VERIFY_AUTH,
     "${{ inputs.auth || 'legacy-password' }}",
   );
 });
 
 await test("the canary is the only scheduled workflow that asks for email links", () => {
   const canary = workflow("qa-sign-in-canary.yml");
-  assert.equal(canary.on.schedule.length, 1);
+  assert.equal(canary.on?.schedule?.length, 1);
   assert.equal(
-    canary.jobs.canary.uses,
+    canary.jobs?.canary.uses,
     "./.github/workflows/qa-live-verify.yml",
   );
-  assert.equal(canary.jobs.canary.with.auth, "qa-email-link");
+  assert.equal(canary.jobs?.canary.with?.auth, "qa-email-link");
   assert.ok(canary.concurrency);
 
   const scheduledEmailLink = readdirSync(workflowsDir)
