@@ -129,7 +129,10 @@ vi.mock("../server/source-workspace.js", () => ({
   writeInlineSourceFile: mocks.writeInlineSourceFile,
 }));
 
-vi.mock("../shared/board-file.js", () => ({ BOARD_FILENAME: "index.html" }));
+// oracle-change: the action checks the persisted file with isBoardFile now that every page has its own board filename
+vi.mock("../shared/board-file.js", () => ({
+  isBoardFile: (filename: string) => filename === "index.html",
+}));
 vi.mock("./create-design.js", () => ({ default: { run: mocks.createDesign } }));
 vi.mock("./delete-design.js", () => ({ default: { run: mocks.deleteDesign } }));
 vi.mock("./migrate-board-objects-to-file.js", () => ({

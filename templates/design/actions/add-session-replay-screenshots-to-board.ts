@@ -36,7 +36,7 @@ import {
   withDesignSourceMutationTransaction,
   writeInlineSourceFile,
 } from "../server/source-workspace.js";
-import { BOARD_FILENAME } from "../shared/board-file.js";
+import { isBoardFile } from "../shared/board-file.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import createDesign from "./create-design.js";
 import deleteDesign from "./delete-design.js";
@@ -76,6 +76,13 @@ const screenshotInputSchema = z
 const inputSchema = z
   .object({
     designId: z.string().min(1).optional(),
+    pageId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Page of the design to draw on; omit for the first page. Each page has its own board, so the board objects and screens land on that page only.",
+      ),
     title: z.string().trim().min(1).max(200).optional(),
     cohortTotal: z.number().int().min(0).max(2_147_483_647).optional(),
     selectedReplayCount: z.number().int().min(0).max(2_147_483_647).optional(),
@@ -428,6 +435,7 @@ export default defineAction({
   run: async (
     {
       designId: requestedDesignId,
+      pageId,
       title,
       cohortTotal,
       selectedReplayCount,
@@ -573,7 +581,7 @@ export default defineAction({
       const access = await assertAccess("design", targetDesignId, "editor");
       const design = access.resource as typeof schema.designs.$inferSelect;
       const board = await migrateBoardObjectsToFile.run(
-        { designId: targetDesignId },
+        { designId: targetDesignId, ...(pageId ? { pageId } : {}) },
         context,
       );
       const db = getDb();
@@ -592,11 +600,10 @@ export default defineAction({
           and(
             eq(schema.designFiles.id, board.boardFileId),
             eq(schema.designFiles.designId, targetDesignId),
-            eq(schema.designFiles.filename, BOARD_FILENAME),
           ),
         )
         .limit(1);
-      if (!file) {
+      if (!file || !isBoardFile(file.filename)) {
         // guard:allow-bare-error — invariant: board migration must return a persisted board file.
         throw new Error("The Design board file was not created.");
       }

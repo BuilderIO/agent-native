@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => {
     db,
     insert,
     insertValues,
+    sourcePages: [] as Array<{ id: string; name: string; position: number }>,
     readDesignFilesInEditorOrder: vi.fn(async () => sourceFiles),
     setSourceFiles: (files: Array<Record<string, unknown>>) => {
       sourceFiles = files;
@@ -47,8 +48,13 @@ vi.mock("../server/db/index.js", () => ({
   getDb: () => mocks.db,
   schema: {
     designFiles: { designId: "designFiles.designId" },
+    designPages: {},
     designs: {},
   },
+}));
+
+vi.mock("../server/lib/design-pages.js", () => ({
+  readDesignPages: async () => mocks.sourcePages,
 }));
 
 vi.mock("../server/lib/design-file-order.js", () => ({
@@ -95,6 +101,46 @@ describe("duplicate-design: fresh ids + node-id annotation", () => {
     mocks.resolveAccess.mockReset();
     mocks.getRequestUserEmail.mockReturnValue("user@example.com");
     mocks.getRequestOrgId.mockReturnValue(null);
+    mocks.sourcePages = [];
+  });
+
+  it("copies pages, keeps each file on its page, and renames a page's board", async () => {
+    mocks.sourcePages = [
+      { id: "pg-1", name: "Home", position: 0 },
+      { id: "pg-2", name: "Docs", position: 1 },
+    ];
+    setSource({ id: "design-src", title: "Original" }, []);
+    mocks.setSourceFiles([
+      {
+        id: "f1",
+        filename: "index.html",
+        fileType: "html",
+        content: "<p>a</p>",
+        pageId: null,
+      },
+      {
+        id: "f2",
+        filename: "__board__-pg-2.html",
+        fileType: "html",
+        content: "<p>b</p>",
+        pageId: "pg-2",
+      },
+    ]);
+
+    await action.run({ id: "design-src" });
+
+    const pages = mocks.insertValues.mock.calls[1]![0] as Array<{
+      id: string;
+      name: string;
+    }>;
+    const files = mocks.insertValues.mock.calls[2]![0] as Array<{
+      filename: string;
+      pageId: string | null;
+    }>;
+    expect(pages.map((page) => page.name)).toEqual(["Home", "Docs"]);
+    expect(files[0]?.pageId).toBeNull();
+    expect(files[1]?.pageId).toBe(pages[1]?.id);
+    expect(files[1]?.filename).toBe(`__board__-${pages[1]?.id}.html`);
   });
 
   it("assigns a fresh design id and fresh per-file ids, distinct from the source", async () => {

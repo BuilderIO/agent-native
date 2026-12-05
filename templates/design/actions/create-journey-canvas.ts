@@ -33,7 +33,7 @@ import {
   readLiveSourceFile,
   type SourceWorkspaceFile,
 } from "../server/source-workspace.js";
-import { BOARD_FILENAME } from "../shared/board-file.js";
+import { isBoardFile } from "../shared/board-file.js";
 import { nextFreeCanvasRowY } from "../shared/canvas-frames.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import {
@@ -463,7 +463,10 @@ export default defineAction({
 
       const access = await assertAccess("design", designId, "editor");
       const design = access.resource as typeof schema.designs.$inferSelect;
-      const board = await migrateBoardObjectsToFile.run({ designId }, context);
+      const board = await migrateBoardObjectsToFile.run(
+        { designId, ...(input.pageId ? { pageId: input.pageId } : {}) },
+        context,
+      );
       boardFileId = board.boardFileId;
       const [boardFile] = await db
         .select({
@@ -480,11 +483,10 @@ export default defineAction({
           and(
             eq(schema.designFiles.id, board.boardFileId),
             eq(schema.designFiles.designId, designId),
-            eq(schema.designFiles.filename, BOARD_FILENAME),
           ),
         )
         .limit(1);
-      if (!boardFile) {
+      if (!boardFile || !isBoardFile(boardFile.filename)) {
         // guard:allow-bare-error — invariant: board migration must return a persisted board file.
         throw new Error("The Design board file was not created.");
       }
@@ -839,6 +841,7 @@ export default defineAction({
                 filename: screen.filename,
                 fileType: "html",
                 content: screen.html,
+                ...(input.pageId ? { pageId: input.pageId } : {}),
                 contentOperationSource: null,
                 contentOperationRevision: null,
                 contentOperationResultHash: null,
