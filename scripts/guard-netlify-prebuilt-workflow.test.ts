@@ -3996,7 +3996,10 @@ describe("production Netlify site concurrency guard", () => {
         text: () => Promise<string>;
       }>,
     ) => Promise<void>;
-    const run = async (baselineDeployId: string) => {
+    const run = async (
+      baselineDeployId: string,
+      baselineCaptureOutcome = "success",
+    ) => {
       const errors: string[] = [];
       const logs: string[] = [];
       const process = {
@@ -4005,6 +4008,7 @@ describe("production Netlify site concurrency guard", () => {
           NETLIFY_SITE_ID: "site",
           baselineDeployId,
           baselineWasLocked: "false",
+          baselineCaptureOutcome,
         },
       };
       await execute(
@@ -4034,6 +4038,13 @@ describe("production Netlify site concurrency guard", () => {
     assert.match(
       lostBaseline.errors.join("\n"),
       /failure cleanup found no published deploy to pin/,
+    );
+
+    const unknownBaseline = await run("", "failure");
+    assert.equal(unknownBaseline.process.exitCode, 1);
+    assert.match(
+      unknownBaseline.errors.join("\n"),
+      /cannot confirm whether a rollback baseline exists/,
     );
   });
 
