@@ -98,19 +98,29 @@ export class QaSignInError extends Error {
   }
 }
 
-function safeQaEmailLinkCause(error: unknown) {
-  return (error instanceof Error ? error.message : String(error))
-    .split("\n")[0]
+function redactQaDiagnosticText(text: string) {
+  return text
     .replace(/https?:\/\/\S+/g, "[url]")
-    .replace(/[^\s@]+@[^\s@]+/g, "[email]")
-    .slice(0, 300);
+    .replace(/[^\s@]+@[^\s@]+/g, "[email]");
 }
+
+function safeQaEmailLinkCause(error: unknown) {
+  return redactQaDiagnosticText(
+    (error instanceof Error ? error.message : String(error)).split("\n")[0],
+  ).slice(0, 300);
+}
+
+type QaEmailLinkPageDetails = {
+  title: string;
+  text: string;
+  present: Record<string, boolean> | "unavailable";
+};
 
 export function qaEmailLinkFailureDiagnostics(
   stage: SignInStage,
   error: unknown,
   pageUrl: string,
-  pageDetails?: Record<string, unknown>,
+  pageDetails?: QaEmailLinkPageDetails,
 ) {
   const diagnostics = {
     stage,
@@ -118,7 +128,12 @@ export function qaEmailLinkFailureDiagnostics(
     url: qaEmailLinkFailurePath(pageUrl),
   };
   return isPreAuthSignInStage(stage) && pageDetails
-    ? { ...diagnostics, ...pageDetails }
+    ? {
+        ...diagnostics,
+        ...pageDetails,
+        title: redactQaDiagnosticText(pageDetails.title),
+        text: redactQaDiagnosticText(pageDetails.text),
+      }
     : diagnostics;
 }
 

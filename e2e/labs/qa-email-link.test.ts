@@ -4,11 +4,9 @@ import test from "node:test";
 import {
   LABS_QA_ORIGIN,
   labsQaEmailLink,
-  isPreAuthSignInStage,
   QaSignInError,
   qaEmailLinkFailureDiagnostics,
   qaEmailLinkFailurePath,
-  PRE_AUTH_SIGN_IN_STAGES,
   runQaStepWithFailureDiagnostics,
   SIGN_IN_STAGES,
 } from "./qa-email-link.ts";
@@ -79,10 +77,13 @@ await test("includes only the Labs pathname in sign-in failure context", () => {
 });
 
 await test("only pre-auth sign-in stages include page content", () => {
-  assert.deepEqual(
-    SIGN_IN_STAGES.filter(isPreAuthSignInStage),
-    PRE_AUTH_SIGN_IN_STAGES,
-  );
+  const preAuthStages = [
+    "navigate to the sign-in page",
+    "wait for the sign-in form",
+    "fill the sign-in email",
+    "submit the sign-in form",
+    "wait for the magic-link confirmation",
+  ];
 
   for (const stage of SIGN_IN_STAGES) {
     const diagnostics = qaEmailLinkFailureDiagnostics(
@@ -91,11 +92,31 @@ await test("only pre-auth sign-in stages include page content", () => {
       `${LABS_QA_ORIGIN}/meeting-notes-2/sign-in?token=private`,
       { title: "private title", text: "private body", present: { form: true } },
     );
+    const expected = preAuthStages.includes(stage);
 
-    assert.equal("title" in diagnostics, isPreAuthSignInStage(stage));
-    assert.equal("text" in diagnostics, isPreAuthSignInStage(stage));
-    assert.equal("present" in diagnostics, isPreAuthSignInStage(stage));
+    assert.equal("title" in diagnostics, expected);
+    assert.equal("text" in diagnostics, expected);
+    assert.equal("present" in diagnostics, expected);
   }
+});
+
+await test("redacts emails and URLs from pre-auth page diagnostics", () => {
+  const diagnostics = qaEmailLinkFailureDiagnostics(
+    "wait for the magic-link confirmation",
+    new Error("confirmation timed out"),
+    `${LABS_QA_ORIGIN}/sign-in`,
+    {
+      title: "Sign in to qa-fleet-1@abc123.mailosaur.net",
+      text: "We sent a secure sign-in link to qa-fleet-1@abc123.mailosaur.net https://labs.agent-native.com/auth?token=secret",
+      present: { form: true },
+    },
+  );
+  const serialized = JSON.stringify(diagnostics);
+
+  assert.match(serialized, /\[email\]/);
+  assert.match(serialized, /\[url\]/);
+  assert.equal(serialized.includes("abc123"), false);
+  assert.equal(serialized.includes("token=secret"), false);
 });
 
 await test("redacts email addresses and URLs from failure causes", () => {
