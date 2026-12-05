@@ -2304,12 +2304,10 @@ describe("Neon foreground statement budgets", () => {
     };
 
     await expect(
-      actionExecutionStorage!.run(
-        { frame, failures: new WeakMap() },
-        () =>
-          exec.transaction!(async () => {
-            controller.abort();
-          }),
+      actionExecutionStorage!.run({ frame, failures: new WeakMap() }, () =>
+        exec.transaction!(async () => {
+          controller.abort();
+        }),
       ),
     ).rejects.toMatchObject({ name: "AbortError" });
 
