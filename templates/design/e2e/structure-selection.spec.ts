@@ -326,21 +326,7 @@ test.describe("keyboard selection traversal", () => {
     ).toBe("Wrap");
   });
 
-  test("Escape deselects rather than walking up to the parent", async ({
-    app,
-    page,
-  }) => {
-    const id = await newDesign(app);
-    await openEditor(page, id);
-    await selectViaTree(page, "Kid One");
-    await page.keyboard.press("Escape");
-    await page.waitForTimeout(1500);
-    await expect(
-      page.locator('[role="treeitem"][aria-selected="true"]'),
-      `Escape should clear selection. Selection is "${await selectedLayerName(page)}".`,
-    ).toHaveCount(0);
-  });
-
+  // oracle-change: removed the Escape-clears-selection test, owned by canvas-invariants "a click selects the content layer, Cmd+click reaches the leaf, Backslash walks up, and Escape clears"
   test("Escape on a top-level layer does not select the containing screen", async ({
     app,
     page,
