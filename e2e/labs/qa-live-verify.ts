@@ -4,7 +4,6 @@ import path from "node:path";
 import { chromium, type Browser, type Page } from "@playwright/test";
 
 import { waitForVerificationEmail } from "../signup/lib/mailosaur.ts";
-import { qaAppUrl } from "./qa-app-url.ts";
 import {
   readQaBuildEvidence,
   type QaBuildWitness,
@@ -27,7 +26,7 @@ import {
   allowsReadOnlyQaRequest,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
-import { validateSharedObjectTarget } from "./qa-shared-target.ts";
+import { qaAppUrl, validateSharedObjectTarget } from "./qa-shared-target.ts";
 import {
   QA_SIGN_IN_PATH,
   QA_SIGN_IN_SELECTORS,
