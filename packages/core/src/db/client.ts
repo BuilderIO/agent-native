@@ -1262,6 +1262,7 @@ function explicitTransaction(
   return async (fn) => {
     await execute(begin);
     try {
+      throwIfCurrentActionAborted();
       const result = await fn({ execute });
       throwIfCurrentActionAborted();
       await execute("COMMIT");
