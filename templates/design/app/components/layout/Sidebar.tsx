@@ -1,7 +1,10 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSettingsRoute } from "@agent-native/core/navigation";
 import { DevDatabaseLink } from "@agent-native/toolkit/app/db-admin";
-import { AgentNativeIcon } from "@agent-native/toolkit/app/shared";
+import {
+  AgentNativeIcon,
+  EnvironmentBadge,
+} from "@agent-native/toolkit/app/shared";
 import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import { Inline, Stack } from "@agent-native/toolkit/ui/base-ui/layout";
 import {
@@ -42,6 +45,7 @@ export function Sidebar() {
         <SidebarBrand logo={<AgentNativeIcon />} render={<Link to="/home" />}>
           {t("navigation.brand")}
         </SidebarBrand>
+        <EnvironmentBadge placement="inline" appId="design" />
       </SidebarHeader>
       <SidebarAccount>
         <NavigationMenu
