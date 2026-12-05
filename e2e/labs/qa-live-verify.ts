@@ -20,7 +20,8 @@ import { validateSharedObjectTarget } from "./qa-shared-target.ts";
 import {
   QA_SIGN_IN_PATH,
   QA_SIGN_IN_SELECTORS,
-  signInRefusalNotice,
+  qaAuthMode,
+  qaUserProvisioning,
 } from "./qa-sign-in-selectors.ts";
 
 type Step =
@@ -109,15 +110,10 @@ const host = (process.env.QA_HOST?.trim() || "labs.agent-native.com").replace(
   /^https?:\/\//,
   "",
 );
-const authMethod = process.env.QA_VERIFY_AUTH?.trim() || "legacy-password";
-if (!["legacy-password", "qa-email-link"].includes(authMethod)) {
-  throw new Error("Unsupported QA verify authentication mode");
-}
-const emailLinkMode = authMethod === "qa-email-link";
-const signInLabel = emailLinkMode
-  ? "sign-in (QA email link)"
-  : "sign-in (browser UI)";
-const signInMethodName = emailLinkMode ? "QA email-link" : "QA password";
+const authMode = qaAuthMode(process.env.QA_VERIFY_AUTH);
+const authMethod = authMode.method;
+const emailLinkMode = authMode.requestsMagicLink;
+const signInLabel = authMode.label;
 const readOnlyMode = target.write === "none";
 if (readOnlyMode) assertReadOnlyQaTarget(target);
 const origin = `https://${host}`;
@@ -344,6 +340,28 @@ const DIAGNOSED_SIGN_IN_STAGES: SignInStage[] = [
   "request the QA email link",
 ];
 
+const MAGIC_LINK_PATH = "/_agent-native/auth/magic-link";
+let magicLinkAnswer: { status: number; error: string } | undefined;
+
+async function recordMagicLinkAnswer(response: {
+  status(): number;
+  text(): Promise<string>;
+}) {
+  const status = response.status();
+  const body = await response.text();
+  const error = (() => {
+    try {
+      const parsed: unknown = JSON.parse(body);
+      return typeof parsed === "object" && parsed && "error" in parsed
+        ? String(parsed.error)
+        : "";
+    } catch {
+      return body;
+    }
+  })();
+  if (status >= 400) magicLinkAnswer = { status, error: error.slice(0, 200) };
+}
+
 class QaSignInError extends Error {
   diagnostics?: Record<string, unknown>;
   constructor(message: string, diagnostics?: Record<string, unknown>) {
@@ -411,6 +429,13 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     stage = "request the QA email link";
     await page.locator(QA_SIGN_IN_SELECTORS.email).fill(email);
     const requestedAt = Date.now();
+    page.on("response", (response) => {
+      if (
+        response.request().method() === "POST" &&
+        new URL(response.url()).pathname.endsWith(MAGIC_LINK_PATH)
+      )
+        void recordMagicLinkAnswer(response);
+    });
     await page.locator(QA_SIGN_IN_SELECTORS.submit).click();
     await page
       .locator(QA_SIGN_IN_SELECTORS.success)
@@ -444,11 +469,12 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
     const diagnostics = DIAGNOSED_SIGN_IN_STAGES.includes(stage)
       ? await collectSignInDiagnostics(page, stage, error)
       : undefined;
-    const notice = signInRefusalNotice(diagnostics?.text);
     throw new QaSignInError(
       "QA email-link verification could not " +
         stage +
-        (notice ? ` (Labs refused to send the link: "${notice}")` : ""),
+        (magicLinkAnswer
+          ? ` (Labs answered ${magicLinkAnswer.status} to the magic-link request: "${magicLinkAnswer.error}")`
+          : ""),
       diagnostics,
     );
   }
@@ -457,8 +483,10 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
 let repeatSignIn: ((page: Page) => Promise<void>) | undefined;
 
 async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
-  const { ensureUser, qaIdentity } = await import("./labs-qa-users.ts");
-  await ensureUser(slot);
+  const { ensureUser, requireUser, qaIdentity } =
+    await import("./labs-qa-users.ts");
+  if (qaUserProvisioning(readOnlyMode) === "ensure") await ensureUser(slot);
+  else await requireUser(slot);
   const { email, password } = qaIdentity(slot);
   return (page) => signInThroughUi(page, email, password);
 }
@@ -821,11 +849,13 @@ async function main() {
       receipt.signInDiagnostics = err.cause.diagnostics;
     }
     failure =
-      !identityVerified && !detail.startsWith(`${signInLabel}:`)
-        ? `${signInMethodName} browser setup could not finish`
+      emailLinkMode &&
+      !identityVerified &&
+      !detail.startsWith(`${signInLabel}:`)
+        ? "QA email-link browser setup could not finish"
         : detail;
     const page = activePage;
-    if (page && identityVerified)
+    if (page && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {
         console.log(`failure screenshot not taken: ${String(shotErr)}`);
       });

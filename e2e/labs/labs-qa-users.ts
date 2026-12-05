@@ -233,6 +233,15 @@ export async function ensureUser(slot: string): Promise<Jar> {
   return jar;
 }
 
+export async function requireUser(slot: string): Promise<Jar> {
+  const user = `qa-fleet-${slot}`;
+  const { email, password } = qaIdentity(slot);
+  const jar: Jar = new Map();
+  const attempt = await signIn(jar, email, password);
+  if (!attempt.ok) fail(`read-only runs never create ${user}`, attempt.r);
+  return jar;
+}
+
 async function freshReceipt(): Promise<Receipt> {
   const user = `qa-tmp-${(process.env.GITHUB_RUN_ID ?? "local").replace(/\W/g, "")}-${randomUUID().slice(0, 8)}`;
   const email = `${user}@${serverId}.mailosaur.net`.toLowerCase();
