@@ -1,10 +1,15 @@
+// @vitest-environment happy-dom
+
 import { describe, expect, it } from "vitest";
 
 import {
+  computeInteractBottomInset,
   computeInteractZoomToFit,
   DEFAULT_INTERACT_DEVICE_PRESET,
   DEFAULT_INTERACT_FORMAT,
+  findInteractDock,
   findSelectableInteractDevicePreset,
+  mutationsTouchInteractDock,
   formatInteractZoom,
   INTERACT_CUSTOM_DEVICE_NAME,
   resolveInteractDeviceForScreen,
@@ -14,6 +19,55 @@ import {
 } from "./responsive-interact";
 
 // oracle-change: removed DesignCanvas and DesignEditor source greps; the Interact device-choice cases remain
+
+describe("computeInteractBottomInset", () => {
+  it("is the part of the container the dock overlaps", () => {
+    expect(computeInteractBottomInset(913, 843)).toBe(70);
+  });
+
+  it("is 0 without a dock or when the dock is below the container", () => {
+    expect(computeInteractBottomInset(913, null)).toBe(0);
+    expect(computeInteractBottomInset(600, 843)).toBe(0);
+  });
+
+  it("never exceeds the container height", () => {
+    expect(computeInteractBottomInset(913, 0, 500)).toBe(500);
+  });
+});
+
+describe("Interact dock lookup", () => {
+  it("finds a mounted dock and treats absent or detached as none", () => {
+    const root = document.createElement("div");
+    document.body.appendChild(root);
+    expect(findInteractDock(root)).toBeNull();
+    const dock = document.createElement("div");
+    dock.setAttribute("data-design-bottom-toolbar-dock", "");
+    root.appendChild(dock);
+    expect(findInteractDock(root)).toBe(dock);
+    root.remove();
+    expect(findInteractDock(root)).toBeNull();
+  });
+
+  it("reacts only to mutations that add or remove the dock", () => {
+    const dock = document.createElement("div");
+    dock.setAttribute("data-design-bottom-toolbar-dock", "");
+    const wrapper = document.createElement("div");
+    wrapper.appendChild(dock);
+    const other = document.createElement("span");
+    const none: Node[] = [];
+    expect(
+      mutationsTouchInteractDock([{ addedNodes: [other], removedNodes: none }]),
+    ).toBe(false);
+    expect(
+      mutationsTouchInteractDock([{ addedNodes: [dock], removedNodes: none }]),
+    ).toBe(true);
+    expect(
+      mutationsTouchInteractDock([
+        { addedNodes: none, removedNodes: [wrapper] },
+      ]),
+    ).toBe(true);
+  });
+});
 
 describe("computeInteractZoomToFit", () => {
   it("keeps 100% when the device already fits the available space", () => {

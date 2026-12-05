@@ -548,8 +548,11 @@ export function InteractScreenControls({
   const compact = useDesignToolbarCompact();
   const active = resolveActiveInteractScreen(screens, activeScreenId);
   return (
-    <ToolbarGroup data-design-interact-routes className="min-w-0">
-      <div className="hidden shrink-0 items-center gap-1 sm:flex">
+    <ToolbarGroup
+      data-design-interact-routes
+      className="me-1.5 min-w-0 gap-0.5"
+    >
+      <div className="hidden shrink-0 items-center gap-0.5 sm:flex">
         <DesignToolbarButton
           label={t("designEditor.responsiveInteract.back")}
           disabled={!canGoBack}
