@@ -5,7 +5,6 @@ import {
   DEFAULT_INTERACT_DEVICE_PRESET,
   DEFAULT_INTERACT_FORMAT,
   findSelectableInteractDevicePreset,
-  formatInteractZoom,
   INTERACT_CUSTOM_DEVICE_NAME,
   resolveInteractDeviceForScreen,
   resolveInteractFixedSize,
@@ -89,11 +88,6 @@ describe("responsive Interact defaults", () => {
       width: 1280,
       height: 720,
     });
-  });
-
-  it("formats every displayed zoom with one decimal place", () => {
-    expect(formatInteractZoom(73.33150562529376)).toBe("73.3");
-    expect(formatInteractZoom(100)).toBe("100.0");
   });
 });
 

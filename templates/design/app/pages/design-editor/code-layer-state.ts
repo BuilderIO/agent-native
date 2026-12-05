@@ -1716,36 +1716,6 @@ export function collectCodeLayerSubtreeDataNodeIds(
   return ids;
 }
 
-export function sortCodeLayerIdsByTreeOrder(
-  ids: readonly string[],
-  tree: readonly CodeLayerTreeNode[],
-): string[] {
-  const treeOrder = new Map<string, number>();
-  let index = 0;
-  const visit = (nodes: readonly CodeLayerTreeNode[]) => {
-    for (const node of nodes) {
-      treeOrder.set(node.id, index);
-      index += 1;
-      visit(node.children);
-    }
-  };
-  visit(tree);
-
-  const originalOrder = new Map(
-    ids.map((id, originalIndex) => [id, originalIndex]),
-  );
-  return [...ids].sort((a, b) => {
-    const aOrder = treeOrder.get(a);
-    const bOrder = treeOrder.get(b);
-    if (aOrder === undefined && bOrder === undefined) {
-      return (originalOrder.get(a) ?? 0) - (originalOrder.get(b) ?? 0);
-    }
-    if (aOrder === undefined) return 1;
-    if (bOrder === undefined) return -1;
-    return aOrder - bOrder;
-  });
-}
-
 export function findCodeLayerNodeInProjection(
   projection: CodeLayerProjection,
   previousNode: CodeLayerNode,

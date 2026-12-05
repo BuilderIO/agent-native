@@ -71,12 +71,10 @@ import {
   renameFilenamePreservingExtension,
   replaceDataScreenReferences,
   resolveCodeLayerNodeFromElementInfo,
-  sortCodeLayerIdsByTreeOrder,
 } from "./design-editor/code-layer-state";
 import {
   getFreshActiveFileContent,
   getFreshScreenContent,
-  getUndoRedoPriorityOrder,
   getDesignEditorShareUrl,
   getDesignEditorStateUrlSearch,
   getLayerMoveIterationOrder,
@@ -1600,28 +1598,6 @@ describe("DesignEditor layer move source snapshots", () => {
     ).toBe("other file");
   });
 
-  it("orders same-file multi-layer moves by tree order", () => {
-    const tree = [
-      {
-        id: "parent",
-        children: [
-          { id: "heading", children: [] },
-          {
-            id: "content",
-            children: [
-              { id: "button", children: [] },
-              { id: "caption", children: [] },
-            ],
-          },
-        ],
-      },
-    ] as any;
-
-    expect(
-      sortCodeLayerIdsByTreeOrder(["caption", "heading", "missing"], tree),
-    ).toEqual(["heading", "caption", "missing"]);
-  });
-
   it("iterates after-drops in reverse so same-anchor inserts keep tree order", () => {
     expect(getLayerMoveIterationOrder(["a", "b", "c"], "after")).toEqual([
       "c",
@@ -2273,26 +2249,6 @@ describe("DesignEditor undo order helpers", () => {
         "deleted-screen",
       ),
     ).toEqual([]);
-  });
-
-  it("keeps active content and grouped file-content stacks distinct", () => {
-    expect(getUndoRedoPriorityOrder("file-content")).toEqual([
-      "file-content",
-      "content",
-      "geometry",
-    ]);
-    expect(getUndoRedoPriorityOrder("content")).toEqual([
-      "content",
-      "file-content",
-      "geometry",
-    ]);
-    expect(getUndoRedoPriorityOrder("file-deleted")).toEqual([
-      "file-deleted",
-      "file-created",
-      "content",
-      "file-content",
-      "geometry",
-    ]);
   });
 });
 

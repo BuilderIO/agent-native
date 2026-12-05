@@ -2,9 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   applyDesignDataOperations,
-  buildDataOperationsKeepalivePayload,
   buildFrameGeometryDataOperations,
-  clearAcknowledgedDesignDataOperations,
   clearAcknowledgedDesignDataOperationsThroughRevision,
   compactDesignDataOperations,
   invertDesignDataOperations,
@@ -190,16 +188,15 @@ describe("Design editor data operations", () => {
       second,
       2,
     );
-    const afterFirstAck = clearAcknowledgedDesignDataOperations(
+    const afterFirstAck = clearAcknowledgedDesignDataOperationsThroughRevision(
       stagedSecond,
-      first,
       1,
     );
 
     expect(pendingDesignDataOperations(afterFirstAck)).toEqual(second);
     expect(
       pendingDesignDataOperations(
-        clearAcknowledgedDesignDataOperations(afterFirstAck, second, 2),
+        clearAcknowledgedDesignDataOperationsThroughRevision(afterFirstAck, 2),
       ),
     ).toEqual([]);
   });
@@ -228,7 +225,7 @@ describe("Design editor data operations", () => {
     ).toEqual([{ op: "set", path: ["canvasFrames", "c"], value: frameB }]);
   });
 
-  it("compacts and guards keepalive payloads by source, emptiness, and byte cap", () => {
+  it("compacts repeated writes to one path into the newest operation", () => {
     const operations: DesignDataOperation[] = [
       { op: "set", path: ["canvasFrames", "a"], value: frameA },
       {
@@ -239,32 +236,6 @@ describe("Design editor data operations", () => {
     ];
 
     expect(compactDesignDataOperations(operations)).toEqual([operations[1]]);
-    expect(
-      buildDataOperationsKeepalivePayload(undefined, operations, "tab-a", 2),
-    ).toBeNull();
-    expect(
-      buildDataOperationsKeepalivePayload("design-1", [], "tab-a", 2),
-    ).toBeNull();
-    expect(
-      buildDataOperationsKeepalivePayload("design-1", operations, "tab-a", 2),
-    ).toEqual({
-      id: "design-1",
-      dataOperations: [operations[1]],
-      operationSource: "tab-a",
-      operationRevision: 2,
-    });
-    expect(
-      buildDataOperationsKeepalivePayload(
-        "design-1",
-        operations,
-        "tab-a",
-        2,
-        20,
-      ),
-    ).toBeNull();
-    expect(
-      buildDataOperationsKeepalivePayload("design-1", operations, "tab-a", -1),
-    ).toBeNull();
   });
 
   it("keeps DesignEditor geometry, duplicate, fusion, and unload writes off legacy data snapshots", () => {

@@ -1482,7 +1482,7 @@ const EXPORT_PREVIEW_FAILURE_KEYS = {
   "blob-failed": "editPanel.exportPreview.failed",
 } as const satisfies Record<PngCaptureErrorCode, string>;
 
-export function exportPreviewFailureKey(reason: PngCaptureErrorCode | null) {
+function exportPreviewFailureKey(reason: PngCaptureErrorCode | null) {
   return reason
     ? EXPORT_PREVIEW_FAILURE_KEYS[reason]
     : ("editPanel.exportPreview.failed" as const);
