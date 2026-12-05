@@ -789,6 +789,9 @@
       "@agent-native/core/review/suggestions/actions/decide-resource-suggestion": [
         "./../core/src/review/suggestions/actions/decide-resource-suggestion.ts"
       ],
+      "@agent-native/core/review/suggestions/actions/reopen-resource-suggestion": [
+        "./../core/src/review/suggestions/actions/reopen-resource-suggestion.ts"
+      ],
       "@agent-native/core/comments-review/actions/list-review-comments": [
         "./../core/src/review/actions/list-review-comments.ts"
       ],

@@ -1714,6 +1714,11 @@ const exactEnglish = {
     suggestionRejectFailed: "提案を却下できませんでした",
     proposalAcceptFailed: "これらの提案を承認できませんでした",
     proposalRejectFailed: "これらの提案を却下できませんでした",
+    suggestionUndoAcceptFailed: "この提案の承認を元に戻せませんでした",
+    suggestionUndoAcceptEdited:
+      "承認後にその文章が編集されたため、承認されたままです。文章はご自身で元に戻してください。",
+    suggestionUndoAcceptDecidedAgain:
+      "その後、再度開かれたか承認されたため、現在の状態のままです。",
     suggestionDecisionReverted:
       "保留中に戻りました。その後に入力した内容は保持されています。",
     proposalDecisionReverted:

@@ -1997,6 +1997,12 @@ const exactEnglish = {
     suggestionRejectFailed: "No se pudo rechazar la sugerencia",
     proposalAcceptFailed: "No se pudieron aceptar las sugerencias",
     proposalRejectFailed: "No se pudieron rechazar las sugerencias",
+    suggestionUndoAcceptFailed:
+      "No se pudo deshacer la aceptación de la sugerencia",
+    suggestionUndoAcceptEdited:
+      "Su texto se editó después de aceptarla, así que sigue aceptada. Vuelve a cambiar el texto tú mismo.",
+    suggestionUndoAcceptDecidedAgain:
+      "Se volvió a abrir o a aceptar desde entonces, así que se queda como está.",
     suggestionDecisionReverted:
       "Vuelve a estar pendiente. Se conserva todo lo que escribiste después.",
     proposalDecisionReverted:
