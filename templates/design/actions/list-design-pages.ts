@@ -8,6 +8,7 @@ import {
   effectivePageId,
   ensureDesignPages,
 } from "../server/lib/design-pages.js";
+import { isBoardFile } from "../shared/board-file.js";
 
 export default defineAction({
   description:
@@ -32,6 +33,7 @@ export default defineAction({
     const files = await getDb()
       .select({
         id: schema.designFiles.id,
+        filename: schema.designFiles.filename,
         pageId: schema.designFiles.pageId,
       })
       .from(schema.designFiles)
@@ -40,7 +42,11 @@ export default defineAction({
       pages: pages.map((page) => ({
         ...page,
         fileIds: files
-          .filter((file) => effectivePageId(file.pageId, pages) === page.id)
+          .filter(
+            (file) =>
+              !isBoardFile(file.filename) &&
+              effectivePageId(file.pageId, pages) === page.id,
+          )
           .map((file) => file.id),
       })),
     };

@@ -182,7 +182,7 @@ export function renderLeftSidebar({
     handleDeletePage,
   } = editorGenerationAndAccess;
   const { handleTokensApplied } = editorFilesAndSaving;
-  const { handleAddScreen, handleLayerLeave } = editorCanvasAndScreens;
+  const { handleLayerLeave } = editorCanvasAndScreens;
   const { initialGenerationChromeLimited, resolveAssetScreenPoint } =
     editorLiveEditsAndPresence;
   const { hoveredCodeLayerNode } = editorContentAndComponents;
@@ -202,8 +202,7 @@ export function renderLeftSidebar({
     designAgentSuggestionConfig,
     setChatMessageCount,
   } = editorLayerModels;
-  const { handleOpenAddLocalhostScreenOnPage, layerPanelCallbacks } =
-    editorLayerActions;
+  const { layerPanelCallbacks } = editorLayerActions;
   const { applyingTemplateId, handleFirstRunTemplate } = editorSourceAndSync;
 
   const showFirstRunStart = designIsEmpty && chatMessageCount === 0;
@@ -330,22 +329,7 @@ export function renderLeftSidebar({
                   searchQuery={layersSearchQuery}
                   onPageSelect={selectPage}
                   onAddPage={
-                    canEditDesign
-                      ? () =>
-                          void handleAddPage().then((pageId) => {
-                            if (pageId) handleAddScreen(pageId);
-                          })
-                      : undefined
-                  }
-                  onAddPageFromApp={
-                    canEditDesign
-                      ? () =>
-                          void handleAddPage().then((pageId) => {
-                            if (pageId) {
-                              handleOpenAddLocalhostScreenOnPage(pageId);
-                            }
-                          })
-                      : undefined
+                    canEditDesign ? () => void handleAddPage() : undefined
                   }
                   onRenamePage={
                     canEditDesign

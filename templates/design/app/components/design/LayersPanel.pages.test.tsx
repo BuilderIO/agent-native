@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// oracle-change: the add button creates a blank page directly; the From your app menu item was removed with the page-creates-a-screen flow
 
 import { act, type ComponentProps } from "react";
 import { createRoot } from "react-dom/client";
@@ -58,22 +59,12 @@ async function press(element: Element | null | undefined) {
   });
 }
 
-const menuItem = (name: string) =>
-  Array.from(document.querySelectorAll<HTMLElement>('[role="menuitem"]')).find(
-    (item) => item.textContent === name,
-  );
-
 describe("LayersPanel pages", () => {
-  it("offers Blank page and From your app on the add button", async () => {
+  it("adds a blank page from the add button", async () => {
     const onAddPage = vi.fn();
-    const onAddPageFromApp = vi.fn();
-    const { host, root } = await renderPanel({ onAddPage, onAddPageFromApp });
+    const { host, root } = await renderPanel({ onAddPage });
     await press(host.querySelector('[data-layers-panel-action="add-page"]'));
-    await press(menuItem("layersPanel.blankPage"));
     expect(onAddPage).toHaveBeenCalledOnce();
-    await press(host.querySelector('[data-layers-panel-action="add-page"]'));
-    await press(menuItem("layersPanel.pageFromApp"));
-    expect(onAddPageFromApp).toHaveBeenCalledOnce();
     root.unmount();
   });
 

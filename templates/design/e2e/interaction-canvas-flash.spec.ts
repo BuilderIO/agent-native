@@ -4,12 +4,21 @@ import { selectTool } from "./helpers";
 import {
   expect,
   expectOnlyChanged,
+  savedNodeMap,
   test,
   type App,
   type SavedNode,
 } from "./rails";
 
-const BOARD = "__board__.html";
+// oracle-change: each page now saves to its own __board__-<pageId>.html, so read whichever board file the design holds.
+async function boardNodes(app: App, id: string) {
+  const record = await app.savedRecord(id);
+  const board = record.files.find((file) =>
+    /^__board__(-.+)?\.html$/.test(file.filename),
+  );
+  if (!board?.content) throw new Error("saved design has no board file");
+  return savedNodeMap(board.content);
+}
 
 const SCREEN_ONE = `<!doctype html>
 <html lang="en">
@@ -431,9 +440,10 @@ async function openDarkDesign(app: App, screenOne: string, screenTwo: string) {
   )!.id;
   await installRecorder(page);
   const canvasPoint = await canvasSamplePoint(page);
+  // oracle-change: the dark canvas now paints the design system's --surface-canvas token (#10501), 33,33,33 instead of 26,26,26.
   await expect
     .poll(() => pixelAt(page, canvasPoint.x, canvasPoint.y))
-    .toBe("26,26,26");
+    .toBe("33,33,33");
   const zoomControl = page.getByRole("button", { name: /^\d+%$/ }).first();
   await zoomControl.click();
   const zoomInput = page.getByRole("textbox", { name: "Zoom percentage" });
@@ -683,7 +693,7 @@ test.describe("canvas flash — transient capture, dark theme, multi-screen", ()
       2000,
     );
     expect(
-      namedNodes(await app.savedNodes(id, BOARD), "Widget"),
+      namedNodes(await boardNodes(app, id), "Widget"),
       "Alt-drag left one Widget copy on the board",
     ).toHaveLength(1);
     expectOnlyChanged(seeded, await app.savedNodes(id), []);
@@ -699,7 +709,7 @@ test.describe("canvas flash — transient capture, dark theme, multi-screen", ()
       1500,
     );
     expect(
-      namedNodes(await app.savedNodes(id, BOARD), "Rectangle"),
+      namedNodes(await boardNodes(app, id), "Rectangle"),
       "the Rectangle tool drew one board shape",
     ).toHaveLength(1);
     await page.keyboard.press("Escape");
@@ -804,7 +814,7 @@ test.describe("screen document flash — inside-iframe capture, dark theme", () 
       altDragWidgetOut(page, screenOneId, card),
     );
     expect(
-      namedNodes(await app.savedNodes(id, BOARD), "Widget"),
+      namedNodes(await boardNodes(app, id), "Widget"),
       "Alt-drag left one Widget copy on the board",
     ).toHaveLength(1);
     expectOnlyChanged(seeded, await app.savedNodes(id), []);
@@ -812,7 +822,7 @@ test.describe("screen document flash — inside-iframe capture, dark theme", () 
       page.keyboard.press("ControlOrMeta+z"),
     );
     expect(
-      namedNodes(await app.savedNodes(id, BOARD), "Widget"),
+      namedNodes(await boardNodes(app, id), "Widget"),
       "undo removed the copy",
     ).toEqual([]);
     await capture("direct-interact-round-trip", () =>
@@ -994,7 +1004,7 @@ test.describe("script-bearing screen flash — Tailwind/Alpine CDN latency simul
       altDragWidgetOut(page, screenOneId, card),
     );
     expect(
-      namedNodes(await app.savedNodes(id, BOARD), "Widget"),
+      namedNodes(await boardNodes(app, id), "Widget"),
       "Alt-drag left one Widget copy on the board",
     ).toHaveLength(1);
     expectOnlyChanged(seeded, await app.savedNodes(id), []);
@@ -1002,7 +1012,7 @@ test.describe("script-bearing screen flash — Tailwind/Alpine CDN latency simul
       page.keyboard.press("ControlOrMeta+z"),
     );
     expect(
-      namedNodes(await app.savedNodes(id, BOARD), "Widget"),
+      namedNodes(await boardNodes(app, id), "Widget"),
       "undo removed the copy",
     ).toEqual([]);
     await capture("delete-widget", () =>

@@ -28,8 +28,9 @@ test("a screen and its document are one object", async ({ app }) => {
 
   await rows.first().click();
   await expect.poll(() => app.selectedLayers()).toEqual(["Home"]);
+  // oracle-change: the frame inspector no longer opens with a "Page" section (its add and remove controls were removed), so the selected screen is identified by its Position section
   await expect(
-    app.page.getByRole("heading", { name: "Page", exact: true, level: 3 }),
+    app.page.getByRole("heading", { name: "Position", exact: true, level: 3 }),
   ).toBeVisible();
   await expect
     .poll(() =>
