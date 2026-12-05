@@ -1257,7 +1257,7 @@ export async function runWorkspaceDev(
         failAppStartupTimeout(app);
       })
       .finally(() => {
-        if (app.readinessProbe === probe) app.readinessProbe = undefined;
+        if (app.readinessProbe === probe) delete app.readinessProbe;
       });
     app.readinessProbe = probe;
   }

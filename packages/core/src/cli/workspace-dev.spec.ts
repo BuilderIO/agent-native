@@ -1040,7 +1040,7 @@ describe("workspace dev startup", () => {
     const requests = Array.from({ length: 10 }, () =>
       fetch(`${url}/dispatch/api/ping`),
     );
-    await waitUntil(() => app.readinessProbe !== undefined);
+    await until(() => app.readinessProbe !== undefined);
 
     let probes = 0;
     const upstream = http.createServer((req, res) => {
@@ -1077,7 +1077,7 @@ describe("workspace dev startup", () => {
     const gone = fetch(`${url}/dispatch/api/abandoned`, {
       signal: abandoned.signal,
     }).catch(() => undefined);
-    await waitUntil(() => app.readinessProbe !== undefined);
+    await until(() => app.readinessProbe !== undefined);
     abandoned.abort();
     await gone;
     // fixed-sleep-ok: the gateway sees the disconnect only after the socket closes, with no event to await
@@ -1093,7 +1093,7 @@ describe("workspace dev startup", () => {
       upstream.listen(app.port, "127.0.0.1", resolve);
     });
     try {
-      await waitUntil(() => app.ready === true);
+      await until(() => app.ready === true);
       const kept = await fetch(`${url}/dispatch/api/kept`);
       expect(kept.status).toBe(200);
       expect(paths).toContain("/dispatch/api/kept");
@@ -1121,10 +1121,10 @@ describe("workspace dev startup", () => {
     });
     try {
       await fetch(`${url}/dispatch`, { headers: { accept: "text/html" } });
-      await waitUntil(() => fake.calls()[0]?.child.killed === true, 3_000);
+      await until(() => fake.calls()[0]?.child.killed === true);
 
       const waiter = fetch(`${url}/dispatch/api/ping`).catch(() => undefined);
-      await waitUntil(() => fake.calls().length === 2, 3_000);
+      await until(() => fake.calls().length === 2);
       const restarted = fake.calls()[1].child;
       // fixed-sleep-ok: the restarted app must survive past the earlier probe's deadline
       await new Promise((resolve) => setTimeout(resolve, 1_100));
@@ -1134,7 +1134,7 @@ describe("workspace dev startup", () => {
       hanging.closeAllConnections();
       await new Promise<void>((resolve) => hanging.close(() => resolve()));
     }
-  }, 10_000);
+  });
 
   it("gives each readiness probe attempt WORKSPACE_PROXY_PROBE_TIMEOUT_MS, not one second", async () => {
     for (const [probeTimeout, status] of [
@@ -1758,6 +1758,10 @@ function createViteBin(appDir: string): void {
   const binDir = path.join(appDir, "node_modules", ".bin");
   fs.mkdirSync(binDir, { recursive: true });
   fs.writeFileSync(path.join(binDir, "vite"), "");
+}
+
+async function until(predicate: () => boolean): Promise<void> {
+  while (!predicate()) await new Promise((resolve) => setImmediate(resolve));
 }
 
 async function waitUntil(
