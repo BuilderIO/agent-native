@@ -2357,6 +2357,7 @@ async function createDbExecInternal(
         }
       },
       async transaction<T>(fn: (tx: DbExec) => Promise<T>): Promise<T> {
+        throwIfCurrentActionAborted();
         const conn = postgres(url, {
           max: 1,
           idle_timeout: 0,
@@ -2430,6 +2431,7 @@ async function createDbExecInternal(
       },
       async transaction<T>(fn: (tx: DbExec) => Promise<T>): Promise<T> {
         const activePool = getPool();
+        throwIfCurrentActionAborted();
         const result = await activePool.begin(async (txSql: any) => {
           throwIfCurrentActionAborted();
           const tx = postgresJsTransactionExec(txSql);

@@ -2927,6 +2927,52 @@ describe("db/client postgres-js request pool recovery", () => {
     vi.resetModules();
   });
 
+  it.each(["pooled", "worker"] as const)(
+    "does not start a %s transaction after cancellation",
+    async (runtime) => {
+      if (runtime === "worker") vi.stubGlobal("__cf_env", {});
+      const begin = vi.fn(async (run: (tx: any) => Promise<unknown>) =>
+        run({ unsafe: vi.fn() }),
+      );
+      const pool = Object.assign(() => undefined, {
+        begin,
+        unsafe: vi.fn(),
+        end: vi.fn(async () => {}),
+      });
+      const postgres = vi.fn(() => pool);
+      vi.doMock("postgres", () => ({ default: postgres }));
+      const [{ createDbExec }, { actionExecutionStorage }] = await Promise.all([
+        import("./client.js"),
+        import("../action-frame.js"),
+      ]);
+      const exec = await createDbExec({ url: "postgres://db.test/app" });
+      const controller = new AbortController();
+      controller.abort();
+      const frame: ActionExecutionFrame = {
+        key: {},
+        run: async () => undefined,
+        context: { caller: "tool", signal: controller.signal },
+        handlerEntered: true,
+        writeEntered: false,
+        changeEntered: false,
+        writeObserved: false,
+      };
+      let callbackEntered = false;
+
+      await expect(
+        actionExecutionStorage!.run({ frame, failures: new WeakMap() }, () =>
+          exec.transaction!(async () => {
+            callbackEntered = true;
+          }),
+        ),
+      ).rejects.toMatchObject({ name: "AbortError" });
+
+      expect(begin).not.toHaveBeenCalled();
+      expect(pool.unsafe).not.toHaveBeenCalled();
+      expect(callbackEntered).toBe(false);
+    },
+  );
+
   it("bounds a budgeted transaction statement on the server, and only that statement", async () => {
     vi.stubEnv("DATABASE_URL", "postgres://db.test/app");
     vi.stubEnv("DATABASE_URL_UNPOOLED", "");
