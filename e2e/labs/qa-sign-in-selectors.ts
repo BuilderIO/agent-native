@@ -29,3 +29,9 @@ export function qaAuthMode(raw: string | undefined) {
     ...QA_AUTH_MODES[method as QaAuthMethod],
   };
 }
+
+export function needsPersonAnnotation(status: number): string | null {
+  return status >= 400 && status <= 599
+    ? `::error::needs-person:provider-refusal Labs answered ${status} to the magic-link request`
+    : null;
+}
