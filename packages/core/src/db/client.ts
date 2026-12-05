@@ -1152,6 +1152,13 @@ async function withTransactionStatementTimeout<T>(
   }
   let installed =
     previousMs > 0 && previousMs <= applied ? previousMs : applied;
+  const restoreTimeout = () =>
+    runOutsideActionInvocation(() =>
+      runSetting(
+        { sql: SET_STATEMENT_TIMEOUT_SQL, args: [previous] },
+        POSTGRES_STATEMENT_TIMEOUT_RESET_MS,
+      ),
+    );
   // A slow round trip above leaves less of the budget than the server was
   // given, so the statement could outlive its caller holding its locks.
   // Tightening is itself a round trip, so a budget it also outruns is spent:
@@ -1164,10 +1171,7 @@ async function withTransactionStatementTimeout<T>(
     );
     if (installed >= remainingMs()) {
       // A caller may catch this and keep using the transaction.
-      await runSetting(
-        { sql: SET_STATEMENT_TIMEOUT_SQL, args: [previous] },
-        POSTGRES_STATEMENT_TIMEOUT_RESET_MS,
-      );
+      await restoreTimeout();
       throw Object.assign(
         new Error(
           `The ${timeoutMs}ms statement budget ran out while setting its server timeout`,
@@ -1176,13 +1180,20 @@ async function withTransactionStatementTimeout<T>(
       );
     }
   }
-  const result = await statement(remainingMs());
-  await runOutsideActionInvocation(() =>
-    runSetting(
-      { sql: SET_STATEMENT_TIMEOUT_SQL, args: [previous] },
-      POSTGRES_STATEMENT_TIMEOUT_RESET_MS,
-    ),
-  );
+  let result: T;
+  try {
+    result = await statement(remainingMs());
+  } catch (error) {
+    let aborted = false;
+    try {
+      throwIfCurrentActionAborted();
+    } catch (abortError) {
+      aborted = abortError === error;
+    }
+    if (aborted) await restoreTimeout();
+    throw error;
+  }
+  await restoreTimeout();
   return result;
 }
 
@@ -1986,6 +1997,7 @@ async function runPgliteTransaction<T>(
   const clientKey = pgliteClientKeyFromUrl(url);
   throwIfCurrentActionAborted();
   return client.transaction((tx: any) => {
+    throwIfCurrentActionAborted();
     const transactionExec: DbExec = {
       execute: (sql) => executePglite(tx, sql),
     };
@@ -2263,6 +2275,7 @@ async function createDbExecInternal(
               client,
               "BEGIN; SET LOCAL idle_in_transaction_session_timeout = 30000",
             );
+            throwIfCurrentActionAborted();
             const result = await runHoldingPoolConnection(activePool, () =>
               fn(tx),
             );
