@@ -1,0 +1,180 @@
+body:has(.hosted-sign-in) {
+  color-scheme: inherit;
+  padding: 0;
+}
+
+.hosted-sign-in {
+  --auth-wave-bg: var(--surface-canvas);
+  background: var(--surface-canvas);
+  color: var(--fg-default);
+  font-family: var(--font-family-sans);
+}
+
+.hosted-sign-in .auth-centered {
+  padding: var(--space-9) var(--space-4);
+}
+
+.hosted-sign-in :is(.auth-centered, .form-panel) > .sign-in-form {
+  max-width: calc(var(--space-9) * 6);
+  margin-inline: auto;
+  align-self: center;
+}
+
+.hosted-sign-in .form-panel > .sign-in-form {
+  margin-block: auto;
+}
+
+.hosted-sign-in .hosted-sign-in-mark {
+  align-self: center;
+  flex: none;
+}
+
+.hosted-sign-in .sign-in-form h1 {
+  margin: 0;
+  color: var(--fg-default);
+  text-align: center;
+  font: var(--font-weight-semibold) var(--font-size-6) / var(--line-height-6)
+    var(--font-family-heading);
+  overflow-wrap: anywhere;
+}
+
+.hosted-sign-in .sign-in-form .subtitle {
+  margin: 0;
+  color: var(--fg-muted);
+  text-align: center;
+  font: var(--font-size-2) / var(--line-height-2) var(--font-family-sans);
+}
+
+.hosted-sign-in .full-auth-options:not([hidden]) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.hosted-sign-in .auth-fields[hidden] {
+  display: none;
+}
+
+.hosted-sign-in .auth-fields .input {
+  width: 100%;
+}
+
+.hosted-sign-in .tabs {
+  background: var(--fill-neutral);
+  margin: 0;
+}
+
+.hosted-sign-in .tab {
+  color: var(--fg-muted);
+}
+
+.hosted-sign-in .tab.active {
+  background: var(--surface-raised);
+  color: var(--fg-default);
+  box-shadow: var(--shadow-1);
+}
+
+.hosted-sign-in .sign-in-form :is(.auth-mode-switch, .legal-note) {
+  margin: 0;
+  text-align: center;
+}
+
+.hosted-sign-in
+  .sign-in-form
+  :is(.link-button, .legal-note, .legal-note a, .magic-link-success-copy) {
+  color: var(--fg-muted);
+}
+
+.hosted-sign-in .sign-in-form :is(.link-button, .legal-note a):hover {
+  color: var(--fg-default);
+  text-decoration: underline;
+}
+
+.hosted-sign-in .sign-in-form :is(.msg.error, .google-error) {
+  color: var(--fg-danger);
+}
+
+.hosted-sign-in .sign-in-form .msg.success {
+  color: var(--status-success-fg);
+}
+
+.hosted-sign-in .google-signin > .button svg {
+  width: var(--control-icon-size-4);
+  height: var(--control-icon-size-4);
+}
+
+.hosted-sign-in .hosted-sign-in-pending {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-raised);
+  pointer-events: none;
+}
+
+.hosted-sign-in .auth-marketing-home {
+  --auth-marketing-foreground: var(--fg-default);
+  --auth-marketing-muted: var(--fg-muted);
+  --auth-marketing-subtle: var(--fg-subtle);
+  --auth-marketing-border: var(--line-subtle);
+  --auth-marketing-right-bg: var(--surface-raised);
+  --auth-marketing-badge-bg: var(--surface-raised);
+}
+
+.hosted-sign-in .auth-marketing-home .app-name img.brand-mark {
+  filter: none;
+}
+
+.dark .hosted-sign-in .auth-marketing-home .app-name img.brand-mark {
+  filter: grayscale(1) brightness(0) invert(1);
+}
+
+.hosted-sign-in .card label:not(.field-label) {
+  color: var(--fg-muted);
+}
+
+.hosted-sign-in .card input:not(.input-control) {
+  background: var(--fill-field);
+  color: var(--fg-default);
+  border-color: var(--line-strong);
+}
+
+.hosted-sign-in .card input:not(.input-control):focus {
+  outline: var(--focus-ring-width) solid var(--line-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.hosted-sign-in .card input:not(.input-control)::placeholder {
+  color: var(--fg-subtle);
+}
+
+.hosted-sign-in .verifying .google-signin {
+  display: none;
+}
+
+.hosted-sign-in .locale-trigger,
+.hosted-sign-in .locale-menu-item {
+  color: var(--fg-muted);
+}
+
+.hosted-sign-in .locale-trigger:is(:hover, [aria-expanded="true"]),
+.hosted-sign-in .locale-menu-item:is(:hover, :focus, [aria-checked="true"]) {
+  background: var(--fill-hover);
+  color: var(--fg-default);
+}
+
+.hosted-sign-in .locale-trigger:focus-visible,
+.hosted-sign-in .locale-menu-item:focus-visible {
+  outline: var(--focus-ring-width) solid var(--line-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.hosted-sign-in .locale-menu {
+  background: var(--surface-raised);
+  border-color: var(--line-subtle);
+  box-shadow: var(--shadow-4);
+}
+
+.hosted-sign-in .locale-menu-check {
+  color: var(--fg-brand);
+}

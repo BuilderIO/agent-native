@@ -7,7 +7,10 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, extname, join, relative } from "node:path";
+
+const require = createRequire(import.meta.url);
 
 function walk(dir) {
   const files = [];
@@ -38,10 +41,19 @@ for (const sourceFile of walk("src")) {
 for (const outputFile of walk("dist")) {
   if (extname(outputFile) !== ".js") continue;
   const source = readFileSync(outputFile, "utf8");
-  const rewritten = source.replace(
-    /(["'])(\.\.?\/[^"']+\.wgsl)\?raw\1/g,
-    "$1$2.js$1",
-  );
+  const rewritten = source
+    .replace(/(["'])(\.\.?\/[^"']+\.wgsl)\?raw\1/g, "$1$2.js$1")
+    // Vite handles these imports from source. The published Node renderer
+    // needs the same styles even when the host does not run Vite.
+    .replace(
+      /^import (\w+) from "([^"]+\.css)\?raw";$/gm,
+      (_match, name, specifier) => {
+        const path = specifier.startsWith(".")
+          ? join(dirname(outputFile), specifier)
+          : require.resolve(specifier);
+        return `const ${name} = ${JSON.stringify(readFileSync(path, "utf8"))};`;
+      },
+    );
   if (rewritten !== source) writeFileSync(outputFile, rewritten);
 }
 
