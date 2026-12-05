@@ -29,10 +29,3 @@ export function qaAuthMode(raw: string | undefined) {
     ...QA_AUTH_MODES[method as QaAuthMethod],
   };
 }
-
-export async function prepareQaUser<T>(
-  readOnly: boolean,
-  users: { ensure: () => Promise<T>; requireExisting: () => Promise<T> },
-): Promise<T> {
-  return readOnly ? users.requireExisting() : users.ensure();
-}

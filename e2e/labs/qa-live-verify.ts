@@ -21,7 +21,6 @@ import {
   QA_SIGN_IN_PATH,
   QA_SIGN_IN_SELECTORS,
   qaAuthMode,
-  prepareQaUser,
 } from "./qa-sign-in-selectors.ts";
 
 type Step =
@@ -342,41 +341,53 @@ const DIAGNOSED_SIGN_IN_STAGES: SignInStage[] = [
 
 const MAGIC_LINK_PATH = "/_agent-native/auth/magic-link";
 
+type Settled<T> = { value: T } | { error: unknown };
+
+function settle<T>(work: Promise<T>): Promise<Settled<T>> {
+  return work.then(
+    (value) => ({ value }),
+    (error: unknown) => ({ error }),
+  );
+}
+
 function awaitMagicLinkResponse(page: Page) {
-  const answered = page.waitForResponse(
-    (response) =>
-      response.request().method() === "POST" &&
-      new URL(response.url()).pathname.endsWith(MAGIC_LINK_PATH),
-    { timeout: 30_000 },
+  return settle(
+    page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        new URL(response.url()).pathname.endsWith(MAGIC_LINK_PATH),
+      { timeout: 30_000 },
+    ),
   );
-  // coercion-ok: the answer only explains a failure; waiting for it must never fail the run
-  return answered.then(
-    (response) => response,
-    () => null,
-  );
+}
+
+function reason(error: unknown): string {
+  return (error instanceof Error ? error.message : String(error))
+    .split("\n")[0]
+    .slice(0, 200);
 }
 
 async function describeMagicLinkRefusal(
   answered: ReturnType<typeof awaitMagicLinkResponse>,
 ): Promise<string> {
-  const response = await answered;
-  if (!response) return " (no answer to the magic-link request)";
+  const result = await answered;
+  if ("error" in result)
+    return ` (no answer to the magic-link request: ${reason(result.error)})`;
+  const response = result.value;
   if (response.status() < 400) return "";
-  const body = await response.text().then(
-    (text) => text,
-    () => "body unreadable",
-  );
-  const error = (() => {
+  const body = await settle(response.text());
+  const detail = (() => {
+    if ("error" in body) return `body unreadable: ${reason(body.error)}`;
     try {
-      const parsed: unknown = JSON.parse(body);
+      const parsed: unknown = JSON.parse(body.value);
       return typeof parsed === "object" && parsed && "error" in parsed
         ? String(parsed.error)
         : "no error field";
     } catch {
-      return body;
+      return body.value;
     }
   })();
-  return ` (Labs answered ${response.status()} to the magic-link request: "${error.slice(0, 200)}")`;
+  return ` (Labs answered ${response.status()} to the magic-link request: "${detail.slice(0, 200)}")`;
 }
 
 class QaSignInError extends Error {
@@ -495,12 +506,8 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
 let repeatSignIn: ((page: Page) => Promise<void>) | undefined;
 
 async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
-  const { ensureUser, requireUser, qaIdentity } =
-    await import("./labs-qa-users.ts");
-  await prepareQaUser(readOnlyMode, {
-    ensure: () => ensureUser(slot),
-    requireExisting: () => requireUser(slot),
-  });
+  const { prepareUser, qaIdentity } = await import("./labs-qa-users.ts");
+  await prepareUser(slot, { readOnly: readOnlyMode });
   const { email, password } = qaIdentity(slot);
   return (page) => signInThroughUi(page, email, password);
 }

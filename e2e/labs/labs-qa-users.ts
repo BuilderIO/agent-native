@@ -242,6 +242,13 @@ export async function requireUser(slot: string): Promise<Jar> {
   return jar;
 }
 
+export async function prepareUser(
+  slot: string,
+  { readOnly }: { readOnly: boolean },
+): Promise<Jar> {
+  return readOnly ? requireUser(slot) : ensureUser(slot);
+}
+
 async function freshReceipt(): Promise<Receipt> {
   const user = `qa-tmp-${(process.env.GITHUB_RUN_ID ?? "local").replace(/\W/g, "")}-${randomUUID().slice(0, 8)}`;
   const email = `${user}@${serverId}.mailosaur.net`.toLowerCase();
