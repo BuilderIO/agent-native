@@ -2,6 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
 import {
+  CodeIcon,
   CornersIcon,
   CursorArrowIcon,
   Pencil2Icon,
@@ -80,7 +81,7 @@ import type {
 export const DESIGN_FILE_STORAGE_REQUIRED_EVENT =
   "design:file-storage-required";
 
-export type InteractCaptureTarget = "page" | "visible" | "pick";
+export type InteractCaptureTarget = "page" | "visible" | "pick" | "refresh";
 
 /** One tool of a group: its menu row, and the group's main button while it is the one shown. */
 type ToolDescriptor<Tool extends string> = {
@@ -381,8 +382,11 @@ export function DesignBottomToolbar({
   onSelectToEdit,
   selectToEditActive = false,
   onInteractComment,
+  onCodePanel,
+  codePanelActive = false,
   interactCommentActive = false,
   onCapture,
+  refreshFrameName,
   selectCaptureDisabledReason,
   onModeChange,
   showModeTabs,
@@ -413,7 +417,10 @@ export function DesignBottomToolbar({
   selectToEditActive?: boolean;
   onInteractComment?: () => void;
   interactCommentActive?: boolean;
+  onCodePanel?: () => void;
+  codePanelActive?: boolean;
   onCapture?: (target: InteractCaptureTarget) => void;
+  refreshFrameName?: string | null | undefined;
   selectCaptureDisabledReason?: string | null | undefined;
   onModeChange: (mode: EditorMode) => void;
   showModeTabs: boolean;
@@ -706,7 +713,7 @@ export function DesignBottomToolbar({
     id: string;
     label: string;
     icon: ReactNode;
-    binding: string;
+    binding?: string;
     description?: string;
     disabledReason?: string | undefined;
     active: boolean;
@@ -733,7 +740,7 @@ export function DesignBottomToolbar({
       key: id,
       label,
       icon,
-      shortcut: shortcut(binding),
+      shortcut: binding ? shortcut(binding) : undefined,
       active,
       disabled: Boolean(disabledReason),
       disabledReason,
@@ -759,19 +766,34 @@ export function DesignBottomToolbar({
     if (!onCapture) return null;
     const label = t("designEditor.responsiveInteract.capture");
     const icon = <CornersIcon className="size-4" />;
-    const options = (
-      [
-        ["page", "captureWholePage"],
-        ["visible", "captureVisible"],
-        ["pick", "capturePick"],
-      ] as const
-    ).map(([target, key]) => ({
-      key: target,
-      label: t(`designEditor.responsiveInteract.${key}`),
-      icon: null,
-      disabled: Boolean(selectCaptureReason),
-      onSelect: () => onCapture(target),
-    }));
+    const options = [
+      ...(refreshFrameName
+        ? [
+            {
+              key: "refresh",
+              label: t("designEditor.responsiveInteract.captureRefresh", {
+                name: refreshFrameName,
+              }),
+              icon: null,
+              disabled: Boolean(selectCaptureReason),
+              onSelect: () => onCapture("refresh"),
+            },
+          ]
+        : []),
+      ...(
+        [
+          ["page", "captureWholePage"],
+          ["visible", "captureVisible"],
+          ["pick", "capturePick"],
+        ] as const
+      ).map(([target, key]) => ({
+        key: target,
+        label: t(`designEditor.responsiveInteract.${key}`),
+        icon: null,
+        disabled: Boolean(selectCaptureReason),
+        onSelect: () => onCapture(target),
+      })),
+    ];
     return {
       id: "capture",
       node: (
@@ -826,6 +848,15 @@ export function DesignBottomToolbar({
                 disabledReason: selectCaptureReason,
                 active: interactCommentActive,
                 onSelect: onInteractComment,
+              })
+            : null,
+          onCodePanel
+            ? toggleItem({
+                id: "code",
+                label: t("designEditor.codePanel.title"),
+                icon: <CodeIcon className="size-4" />,
+                active: codePanelActive,
+                onSelect: onCodePanel,
               })
             : null,
           captureItem,

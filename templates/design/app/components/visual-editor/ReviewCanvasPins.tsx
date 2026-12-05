@@ -1,4 +1,8 @@
-import { callAction, useSession } from "@agent-native/core/client/hooks";
+import {
+  callAction,
+  useActionQuery,
+  useSession,
+} from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import {
   useCreateReviewComment,
@@ -39,6 +43,8 @@ import {
   type ReviewMentionOption,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
+import type { CapturedElement } from "@shared/app-frames";
+import { APP_RUN_ACTIONS, APP_RUNS_SHOWN } from "@shared/app-run-actions";
 import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { canvasToScreenPoint, screenToCanvasPoint } from "@shared/canvas-math";
 import type { NodeRewriteTarget } from "@shared/node-rewrite";
@@ -81,6 +87,11 @@ import {
   sendToDesignAgentChatAndConfirm,
 } from "@/lib/agent-chat";
 import {
+  useAllFrameElements,
+  useFrameCaptureRunId,
+  useFrameElements,
+} from "@/lib/frame-pin-sources";
+import {
   formatNodeRepromptSubmission,
   NODE_REPROMPT_PREVIEW_FAILED_EVENT,
   NODE_REPROMPT_PRESENTED_EVENT,
@@ -95,9 +106,15 @@ import {
   isDefaultAgentMention,
 } from "@/lib/review-agent/review-agent-models";
 import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-requests";
+import { useReportReviewComment } from "@/lib/review-comment-events";
 import type { ReviewThreadAgentAction } from "@/lib/review-thread-agent-actions";
 import { cn } from "@/lib/utils";
 
+import {
+  anchorOnFrame,
+  indexFrameElements,
+  recordPinCode,
+} from "../../../shared/frame-pins";
 import { resolveLayerNameAttribute } from "../../../shared/layer-name";
 import {
   parseReviewAnchor,
@@ -111,6 +128,7 @@ import {
   type ReviewAnchorSelectorResolution,
   type ReviewCanvasPoint,
 } from "../../../shared/review-anchor";
+import { parseSourceAnchor } from "../../../shared/source-files";
 import { forwardReviewOverlayWheel } from "../design/canvas-interactions/review-overlay-interaction";
 import { SURFACE_PADDING } from "../design/multi-screen/overview-layout";
 import type { ReviewActiveThreadReporter } from "./review-active-thread-reporter";
@@ -177,6 +195,7 @@ interface ReviewCanvasPinsProps {
   pinRequest?: ReviewCanvasPinRequest | null;
   canPost: boolean;
   canResolve: boolean;
+  recordSourceAnchors?: boolean;
   focusRequest?: ReviewFocusRequest | null;
   onDispatchCommentToAgent?: (comment: ReviewComment) => void;
   /** Backs the card menu's agent items; only editors get them. */
@@ -1079,6 +1098,7 @@ export function ReviewCanvasPins({
   pinRequest,
   canPost,
   canResolve,
+  recordSourceAnchors = false,
   focusRequest,
   onDispatchCommentToAgent,
   onSendThreadToAgent,
@@ -1092,11 +1112,22 @@ export function ReviewCanvasPins({
   const screenAnchorId =
     targetId !== null && !boardGeometry ? (screenId ?? targetId) : null;
   const t = useT();
+  const frameElements = useFrameElements(targetId);
+  const allFrameElements = useAllFrameElements();
+  const frameRunId = useFrameCaptureRunId(targetId);
+  const { data: appRuns } = useActionQuery<{
+    runs: Array<{ id: string; finishedAt: string | null }>;
+  }>(
+    APP_RUN_ACTIONS.list,
+    { designId: resourceId, limit: APP_RUNS_SHOWN },
+    { enabled: recordSourceAnchors },
+  );
+  const liveRunId = appRuns?.runs[0]?.id ?? null;
   const comments = useReviewComments(
     {
       resourceType,
       resourceId,
-      targetId,
+      targetId: frameElements || recordSourceAnchors ? null : targetId,
       includeResolved: true,
       newestFirst: true,
       limit: 500,
@@ -1120,6 +1151,7 @@ export function ReviewCanvasPins({
     [peopleMentionOptions, reviewAgent?.mentionOptions],
   );
   const createComment = useCreateReviewComment();
+  const reportReviewComment = useReportReviewComment();
   const deleteComment = useDeleteReviewComment();
   const reactToComment = useReactToReviewComment();
   const replyComment = useReplyReviewComment();
@@ -1346,17 +1378,98 @@ export function ReviewCanvasPins({
   // A null `targetId` is dropped from the GET query, so the board's list arrives
   // with every screen's threads. A screen with its own overlay draws its own
   // threads; the board draws only the rest, or each pin would show twice.
-  const threads = useMemo(
+  const [liveElements, setLiveElements] = useState<Record<
+    string,
+    CapturedElement
+  > | null>(null);
+  const hasPinsFromFrames = useMemo(
     () =>
-      buildReviewThreads(
-        (comments.data?.comments ?? []).filter((comment) =>
-          targetId === null
-            ? comment.targetId === null || !coveredTargets.has(comment.targetId)
-            : comment.targetId === targetId,
-        ),
+      recordSourceAnchors &&
+      targetId !== null &&
+      (comments.data?.comments ?? []).some(
+        (comment) =>
+          comment.targetId !== targetId &&
+          !comment.parentCommentId &&
+          parseReviewAnchor(comment.anchor)?.sourceAnchor,
       ),
-    [comments.data?.comments, coveredTargets, targetId],
+    [comments.data?.comments, recordSourceAnchors, targetId],
   );
+  const liveIndex = useMemo(
+    () => (liveElements ? indexFrameElements(liveElements) : null),
+    [liveElements],
+  );
+  const frameIndex = useMemo(
+    () => (frameElements ? indexFrameElements({ ...frameElements }) : null),
+    [frameElements],
+  );
+  const boardFrameIndexes = useMemo(
+    () =>
+      targetId === null
+        ? Object.values(allFrameElements).map((elements) =>
+            indexFrameElements({ ...elements }),
+          )
+        : [],
+    [allFrameElements, targetId],
+  );
+  const { threads, hiddenPinCount } = useMemo(() => {
+    const all = comments.data?.comments ?? [];
+    const onFrame = new Map<string, Record<string, unknown>>();
+    const drawnOnAFrame = new Set<string>();
+    let hidden = 0;
+    if (targetId === null && boardFrameIndexes.length > 0) {
+      for (const comment of all) {
+        if (comment.parentCommentId) continue;
+        if (
+          boardFrameIndexes.some(
+            (index) =>
+              anchorOnFrame(comment.anchor, index).status === "on-frame",
+          )
+        ) {
+          drawnOnAFrame.add(comment.threadId);
+        }
+      }
+    }
+    const placeIndex = frameIndex ?? liveIndex;
+    if (targetId !== null && placeIndex) {
+      for (const comment of all) {
+        if (comment.targetId === targetId || comment.parentCommentId) continue;
+        const result = anchorOnFrame(comment.anchor, placeIndex);
+        if (result.status === "on-frame") {
+          onFrame.set(comment.threadId, result.anchor);
+        } else if (
+          result.status === "missing" ||
+          (!frameIndex && parseReviewAnchor(comment.anchor)?.sourceAnchor)
+        ) {
+          hidden += 1;
+        }
+      }
+    }
+    return {
+      hiddenPinCount: hidden,
+      threads: buildReviewThreads(
+        all.flatMap((comment) => {
+          const anchor = onFrame.get(comment.threadId);
+          if (anchor) {
+            return [comment.parentCommentId ? comment : { ...comment, anchor }];
+          }
+          if (drawnOnAFrame.has(comment.threadId)) return [];
+          const own =
+            targetId === null
+              ? comment.targetId === null ||
+                !coveredTargets.has(comment.targetId)
+              : comment.targetId === targetId;
+          return own ? [comment] : [];
+        }),
+      ),
+    };
+  }, [
+    boardFrameIndexes,
+    comments.data?.comments,
+    coveredTargets,
+    frameIndex,
+    liveIndex,
+    targetId,
+  ]);
   const discussion = comments.data?.discussion;
   const normalizedCurrentUserEmail =
     currentUserEmail?.trim().toLowerCase() || null;
@@ -1895,6 +2008,34 @@ export function ReviewCanvasPins({
   }, [canvas, frameNodeGeometry, selectorOnlyAnchors]);
 
   useEffect(() => {
+    const iframe = canvas?.querySelector<HTMLIFrameElement>(
+      "iframe[data-design-preview-iframe]",
+    );
+    if (!iframe?.contentWindow || !hasPinsFromFrames) {
+      setLiveElements(null);
+      return;
+    }
+    const callbacks = frameCallbacksRef.current;
+    const correlationId = crypto.randomUUID();
+    const timer = window.setTimeout(() => {
+      callbacks.set(correlationId, (payload) => {
+        const { elements } = payload;
+        if (elements && typeof elements === "object") {
+          setLiveElements(elements as Record<string, CapturedElement>);
+        }
+      });
+      iframe.contentWindow?.postMessage(
+        { type: "agent-native:review-source-elements", correlationId },
+        "*",
+      );
+    }, 400);
+    return () => {
+      window.clearTimeout(timer);
+      callbacks.delete(correlationId);
+    };
+  }, [canvas, hasPinsFromFrames, layoutTick]);
+
+  useEffect(() => {
     if (
       !canvas ||
       targetId !== null ||
@@ -2416,6 +2557,10 @@ export function ReviewCanvasPins({
             return current;
           }
           const anchor = { ...current.anchor, point: current.anchor.point };
+          const sourceAnchor = recordSourceAnchors
+            ? parseSourceAnchor(payload.sourceAnchor)
+            : null;
+          if (sourceAnchor) anchor.sourceAnchor = sourceAnchor;
           const cannotResolveNodeIdentity = Boolean(
             nodeId && !nodeFoundById && !anchorSelector,
           );
@@ -2483,11 +2628,20 @@ export function ReviewCanvasPins({
           correlationId,
           x: frameX,
           y: frameY,
+          ...(recordSourceAnchors ? { withSourceAnchor: true } : {}),
         },
         "*",
       );
     },
-    [boardGeometry, canPost, canvas, dropCanvasPin, screenAnchorId, targetId],
+    [
+      boardGeometry,
+      canPost,
+      canvas,
+      dropCanvasPin,
+      recordSourceAnchors,
+      screenAnchorId,
+      targetId,
+    ],
   );
 
   const updateRegionPreview = useCallback(
@@ -2747,7 +2901,11 @@ export function ReviewCanvasPins({
           resourceId,
           targetId,
           kind: "annotation",
-          anchor: pin.anchor,
+          anchor: recordPinCode(
+            pin.anchor,
+            frameElements,
+            frameElements ? frameRunId : liveRunId,
+          ),
           body,
           resolutionTarget: pin.resolutionTarget,
           ...(mentions.length ? { mentions: [...mentions] } : {}),
@@ -2760,6 +2918,7 @@ export function ReviewCanvasPins({
         },
         {
           onSuccess: (comment) => {
+            reportReviewComment?.(recordSourceAnchors ? "interact" : "design");
             cancelDraft();
             // A failed reprompt posted as a comment never was the screen's
             // kept comment, so that stays.
@@ -2780,7 +2939,12 @@ export function ReviewCanvasPins({
     [
       cancelDraft,
       createComment,
+      frameElements,
+      frameRunId,
+      liveRunId,
       onDispatchCommentToAgent,
+      recordSourceAnchors,
+      reportReviewComment,
       resourceId,
       resourceType,
       startAgentFromComment,
@@ -3016,6 +3180,7 @@ export function ReviewCanvasPins({
     (!active &&
       !draftPin &&
       !deleteCandidate &&
+      hiddenPinCount === 0 &&
       !threads.some((thread) => thread.root.anchor));
   useEffect(() => {
     if (!rendersNothing) setLayoutTick((current) => current + 1);
@@ -3116,6 +3281,7 @@ export function ReviewCanvasPins({
     !active &&
     !draftPin &&
     !deleteCandidate &&
+    hiddenPinCount === 0 &&
     !threads.some((thread) => thread.root.anchor)
   ) {
     return null;
@@ -3303,6 +3469,18 @@ export function ReviewCanvasPins({
             <span className="text-[10px] text-muted-foreground">
               {t("review.escToExit")}
             </span>
+          </div>
+        ) : null}
+        {hiddenPinCount > 0 ? (
+          <div
+            data-review-hidden-pins
+            className="pointer-events-none fixed z-[45] rounded-full border border-border bg-popover px-3 py-1.5 text-xs shadow-lg"
+            style={{
+              left: region.left + 8,
+              top: region.top + region.height - 36,
+            }}
+          >
+            {t("designEditor.pinsNotShown", { count: hiddenPinCount })}
           </div>
         ) : null}
         {pinGroups.map((group) => {

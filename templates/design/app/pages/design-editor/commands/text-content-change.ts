@@ -1,3 +1,4 @@
+import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import {
   applyVisualEdit,
   buildCodeLayerProjection,
@@ -39,6 +40,7 @@ import type {
   EditorMode,
 } from "@/pages/design-editor/types";
 
+import { TEXT_FROM_DATA_ATTRIBUTE } from "../../../components/design/bridge/data-bound-text";
 import type { ApplyLocalContentUpdateResult } from "./apply-local-content-update";
 import { runRepeatItemEdit } from "./repeat-item-edit";
 import {
@@ -204,6 +206,20 @@ export function runTextContentChange(
           ) ?? null)
         : null))
     : resolveCodeLayerNodeFromBridge(projection, selector);
+  const textFromData = targetNode?.dataAttributes[TEXT_FROM_DATA_ATTRIBUTE];
+  if (textFromData) {
+    toast.error(t("designEditor.build.textFromData"), {
+      action: {
+        label: t("designEditor.build.askAgent"),
+        onClick: () =>
+          sendToAgentChat({
+            message: `The text of the element at ${textFromData} comes from data. Change it to "${value}" where that data is defined, not in this element.`,
+            submit: true,
+          }),
+      },
+    });
+    return "refused";
+  }
   const repeatXFor = targetNode?.repeatXFor;
   const textBinding =
     typeof targetNode?.attributes["x-text"] === "string"

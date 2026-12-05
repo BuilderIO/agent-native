@@ -1,3 +1,7 @@
+import { useActionQuery } from "@agent-native/core/client/hooks";
+import { registerBeforeAgentTurnGate } from "@agent-native/core/client/navigation";
+import type { AppEventProperties } from "@shared/app-events";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -6,8 +10,17 @@ import {
   designStylesheetsKey,
 } from "@/components/design/design-canvas/linked-stylesheets";
 import { useContainHorizontalOverscroll } from "@/hooks/use-contain-horizontal-overscroll";
+import { trackAppEventRelay } from "@/lib/app-events";
+import {
+  FramePinRunIdsContext,
+  FramePinSourcesContext,
+} from "@/lib/frame-pin-sources";
 import { ReviewAgentProvider } from "@/lib/review-agent/review-agent-context";
 import { useReviewAgentRequests } from "@/lib/review-agent/use-review-agent-requests";
+import {
+  ReviewCommentEventContext,
+  type ReportReviewComment,
+} from "@/lib/review-comment-events";
 
 import { AgentChatContextBookkeeping } from "./design-editor/agent-chat-context-bookkeeping";
 import { useDesignAgentSelect } from "./design-editor/design-agent-select";
@@ -33,7 +46,13 @@ import { useEditorScreenRendering } from "./design-editor/domains/use-editor-scr
 import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-selection-and-styles";
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
+import type { EditorMode } from "./design-editor/types";
+import { useAppEvents } from "./design-editor/use-app-events";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
+import { usePendingChanges } from "./design-editor/use-pending-changes";
+
+const NO_FRAME_ELEMENTS = {};
+const NO_FRAME_RUN_IDS = {};
 
 export default function DesignEditorRoute() {
   const { id } = useParams<{ id: string }>();
@@ -239,6 +258,7 @@ function DesignEditor() {
     editorLayoutAndStructure,
     editorEditCommands,
     editorLayerModels,
+    editorModes,
   });
   const editorSourceAndSync = useEditorSourceAndSync({
     editorCore,
@@ -287,8 +307,58 @@ function DesignEditor() {
     editorFilesAndSaving.files,
   );
   const canvasImagesReady = useCanvasImagesReady();
+  const pendingChanges = usePendingChanges({
+    designId: editorCore.id,
+    enabled: editorLiveEditsAndPresence.anStudioEnabled,
+    files: editorFilesAndSaving.files,
+    activeContent: editorCanvasAndScreens.activeContent,
+    getScreenContent: editorCanvasAndScreens.getScreenContent,
+    applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
+  });
+  useAppEvents(editorLiveEditsAndPresence.anStudioEnabled, pendingChanges);
+  const { data: designRole } = useActionQuery<{
+    role: AppEventProperties["app_review_commented"]["role"] | null;
+  }>(
+    "get-design-role",
+    { designId: editorCore.id ?? "" },
+    { enabled: editorLiveEditsAndPresence.anStudioEnabled && !!editorCore.id },
+  );
+  const reportReviewComment = useMemo<ReportReviewComment | null>(() => {
+    const role = designRole?.role;
+    if (!editorLiveEditsAndPresence.anStudioEnabled || !role) return null;
+    return (surface) =>
+      trackAppEventRelay("app_review_commented", { role, surface });
+  }, [designRole?.role, editorLiveEditsAndPresence.anStudioEnabled]);
+  const [switchTarget, setSwitchTarget] = useState<EditorMode | null>(null);
+  const [turnResolver, setTurnResolver] = useState<
+    ((go: boolean) => void) | null
+  >(null);
+  const pendingCount = useRef(0);
+  pendingCount.current = pendingChanges.changes.length;
+  const anStudioOn = editorLiveEditsAndPresence.anStudioEnabled;
+  useEffect(() => {
+    if (!anStudioOn) return;
+    let waiting: ((go: boolean) => void) | null = null;
+    const unregister = registerBeforeAgentTurnGate(() => {
+      if (pendingCount.current === 0) return true;
+      waiting?.(false);
+      return new Promise<boolean>((resolve) => {
+        waiting = resolve;
+        setTurnResolver(() => resolve);
+      });
+    });
+    return () => {
+      unregister();
+      waiting?.(false);
+    };
+  }, [anStudioOn]);
   const view = renderDesignEditorView({
     canvasImagesReady,
+    pendingChanges,
+    switchTarget,
+    setSwitchTarget,
+    turnResolver,
+    setTurnResolver,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,
@@ -322,7 +392,17 @@ function DesignEditor() {
       <ReviewAgentProvider
         controller={reviewAgent.enabled ? reviewAgent : null}
       >
-        {view}
+        <FramePinSourcesContext.Provider
+          value={pendingChanges.elementsByFrame ?? NO_FRAME_ELEMENTS}
+        >
+          <FramePinRunIdsContext.Provider
+            value={pendingChanges.captureRunIdByFrame ?? NO_FRAME_RUN_IDS}
+          >
+            <ReviewCommentEventContext.Provider value={reportReviewComment}>
+              {view}
+            </ReviewCommentEventContext.Provider>
+          </FramePinRunIdsContext.Provider>
+        </FramePinSourcesContext.Provider>
       </ReviewAgentProvider>
     </DesignStylesheetsContext.Provider>
   );

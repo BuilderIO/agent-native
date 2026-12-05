@@ -25,6 +25,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
+
 export interface DesignMigrationResult {
   branchName?: string;
   url?: string;
@@ -60,6 +62,7 @@ export function MakeRealDialog({
 }) {
   const { session } = useSession();
   const canMigrate = isBuilderEmail(session?.email);
+  const anStudioEnabled = useAnStudioEnabled();
   const emailFieldId = useId();
   const emailErrorId = `${emailFieldId}-error`;
 
@@ -328,7 +331,7 @@ export function MakeRealDialog({
                     </span>
                   </div>
                 ) : null}
-                {result.url ? (
+                {result.url && !anStudioEnabled ? (
                   <a
                     href={withBuilderUtmTrackingParams(result.url, {
                       campaign: "product",

@@ -28,6 +28,7 @@ import type {
   ElementSelectionIntent,
 } from "@/components/design/types";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   bridgeSourceIdForCodeLayerNode,
   canonicalElementInfoForCodeLayerNode,
@@ -83,9 +84,11 @@ import type { EditorHistory } from "./use-editor-history";
 import type { EditorLayerModels } from "./use-editor-layer-models";
 import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure";
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
+import type { EditorModes } from "./use-editor-modes";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
 import { useInteractCapture } from "./use-interact-capture";
+import { useInteractCodePanel } from "./use-interact-code-panel";
 
 function readRenderedLayerInfo(
   owner: {
@@ -185,7 +188,9 @@ export function useEditorLayerActions({
   editorLayoutAndStructure,
   editorEditCommands,
   editorLayerModels,
+  editorModes,
 }: {
+  editorModes: EditorModes;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -1626,10 +1631,19 @@ export function useEditorLayerActions({
       }),
     setActiveFileId,
     onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
+    refreshFrame: editorModes.appFrameRefresh,
+  });
+  const anStudioEnabled = useAnStudioEnabled();
+  const codePanel = useInteractCodePanel({
+    enabled: anStudioEnabled && designSourceType === "fusion",
+    interactActive: mode === "interact",
+    screenId: activeOverviewScreen?.id ?? null,
+    pickRect: interactCapture.pick?.anchor ?? null,
   });
 
   return {
     interactCapture,
+    codePanel,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,

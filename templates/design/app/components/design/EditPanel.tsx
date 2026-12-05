@@ -1,3 +1,4 @@
+import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { recorder } from "@agent-native/core/client/recorder";
 import { readVisualScrubInputs } from "@agent-native/toolkit/design-tweaks";
@@ -59,6 +60,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Tooltip,
@@ -75,6 +77,10 @@ import {
 } from "@/pages/design-editor/png-export-render";
 import type { EditorMode } from "@/pages/design-editor/types";
 
+import {
+  AppFrameOriginSection,
+  type AppFrameOrigin,
+} from "./edit-panel/app-frame-origin-section";
 import { AppearanceProperties } from "./edit-panel/appearance-properties";
 import {
   alpineDataValueLiteral,
@@ -94,6 +100,10 @@ import {
   type RuntimeComponentDetails,
 } from "./edit-panel/component-section";
 import { DesignColorTokensProvider } from "./edit-panel/design-color-tokens";
+import {
+  DesignSystemSection,
+  type DesignSystemSectionProps,
+} from "./edit-panel/design-system-section";
 import {
   type DocumentColorCountCache,
   type DocumentColorSourceFile,
@@ -345,6 +355,7 @@ const EMPTY_SCREEN_SIZE_CONSTRAINTS: ScreenSizeConstraints = {
 };
 
 interface EditPanelProps {
+  designSystem?: DesignSystemSectionProps | undefined;
   selectedElement: ElementInfo | null;
   textEditingState?: TextEditingState;
   selectionHidden?: boolean;
@@ -371,6 +382,11 @@ interface EditPanelProps {
   selectedScreenSource?: ScreenSourceSelection | null;
   sourceLocationUnavailable?: boolean;
   sourceLocationSnapshotFailed?: boolean;
+  appCopies?: {
+    count: number;
+    justThisOne: boolean;
+    onJustThisOneChange: (on: boolean) => void;
+  } | null;
   localhostConnections?: LocalhostConnectionOption[];
   onScreenSourceChange?: (
     screenId: string,
@@ -385,6 +401,7 @@ interface EditPanelProps {
   onAddLocalhostScreen?: () => void;
   onRemoveScreen?: () => void;
   screenSourcePending?: boolean;
+  appFrameOrigin?: AppFrameOrigin;
   pageStyles?: Record<string, string>;
   selectedScreenElement?: ElementInfo | null;
   onSelectedScreenStyleChange?: StyleChangeHandler;
@@ -2088,6 +2105,7 @@ function useDocumentColorPalette(files?: DocumentColorSourceFile[]) {
 }
 
 export const EditPanel = memo(function EditPanel({
+  designSystem,
   selectedElement,
   textEditingState,
   selectionHidden = false,
@@ -2105,12 +2123,14 @@ export const EditPanel = memo(function EditPanel({
   selectedScreenSource,
   sourceLocationUnavailable = false,
   sourceLocationSnapshotFailed = false,
+  appCopies,
   localhostConnections,
   onScreenSourceChange,
   onScreenUrlChange,
   onAddLocalhostScreen,
   onRemoveScreen,
   screenSourcePending,
+  appFrameOrigin,
   pageStyles = {},
   selectedScreenElement,
   onSelectedScreenStyleChange,
@@ -2764,6 +2784,40 @@ export const EditPanel = memo(function EditPanel({
                       }
                     </div>
                   ) : null}
+                  {appCopies && selectedCount <= 1 ? (
+                    <div className="flex items-center justify-between gap-2 border-b border-border/80 px-3 py-2 text-xs">
+                      <span>
+                        {t("designEditor.build.copies", {
+                          count: appCopies.count,
+                        })}
+                      </span>
+                      <label className="flex shrink-0 items-center gap-1.5">
+                        {t("designEditor.build.justThisOne")}
+                        <Switch
+                          checked={appCopies.justThisOne}
+                          onCheckedChange={appCopies.onJustThisOneChange}
+                        />
+                      </label>
+                    </div>
+                  ) : null}
+
+                  {selectedElement?.textFromData && selectedCount <= 1 ? (
+                    <div className="flex items-center justify-between gap-2 border-b border-border/80 px-3 py-2 text-xs">
+                      <span>{t("designEditor.build.textFromData")}</span>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          sendToAgentChat({
+                            message: `The text of the element at ${selectedElement.textFromData} comes from data. Change it where that data is defined, not in this element.`,
+                            submit: true,
+                          })
+                        }
+                      >
+                        {t("designEditor.build.askAgent")}
+                      </Button>
+                    </div>
+                  ) : null}
 
                   {designId && componentNodeId && selectedCount <= 1 && (
                     <ComponentSection
@@ -2818,6 +2872,10 @@ export const EditPanel = memo(function EditPanel({
                     />
                   )}
 
+                  {designSystem && selectedCount <= 1 ? (
+                    <DesignSystemSection {...designSystem} />
+                  ) : null}
+
                   {aiActions ? (
                     <div className="px-2 py-1.5 shadow-[inset_0_-1px_var(--design-editor-control-border)]">
                       {aiActions}
@@ -2828,6 +2886,9 @@ export const EditPanel = memo(function EditPanel({
 
                   {!inspectorElement && selectedScreenGeometry ? (
                     <>
+                      {appFrameOrigin ? (
+                        <AppFrameOriginSection origin={appFrameOrigin} />
+                      ) : null}
                       <ScreenGeometryProperties
                         screen={selectedScreenGeometry}
                         {...(!readOnly && onScreenGeometryChange !== undefined

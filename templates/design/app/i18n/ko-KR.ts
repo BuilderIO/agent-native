@@ -123,6 +123,8 @@ export default {
     labTweaksDescription: "AI 기반 디자인 트윅을 사용해 보세요.",
     labFullAppBuilding: "전체 앱 만들기",
     labFullAppBuildingDescription:
+      "디자인을 바탕으로 작동하는 앱을 만들어 보세요.",
+    labFullAppBuildingDescriptionBuilder:
       "Builder로 디자인을 바탕으로 작동하는 앱을 만들어 보세요.",
     mcpAbout:
       "Design을 Claude, ChatGPT, Cursor 또는 MCP를 지원하는 AI 앱에 연결하세요. 연결된 앱은 사용자를 대신해 Design에서 디자인을 만들고 편집할 수 있습니다. 앱은 사용자가 볼 수 있는 것만 볼 수 있습니다.",
@@ -897,6 +899,37 @@ export default {
       bottomRight: "오른쪽 아래",
     },
   },
+  anStudioLimit: {
+    daily: "오늘의 크레딧을 모두 사용했습니다. {{time}}에 초기화됩니다.",
+    monthly:
+      "워크스페이스의 이번 달 크레딧을 모두 사용했습니다. {{time}}에 초기화됩니다.",
+    apps: "앱 {{count}}개 한도에 도달했습니다. 새로 만들려면 하나를 삭제하세요.",
+  },
+  appRuns: {
+    title: "에이전트 작업",
+    stop: "중지",
+    merge: "main에 병합",
+    discard: "초안 폐기",
+    discardWarning:
+      "초안의 병합되지 않은 변경 사항이 사라지고 main에서 새 초안이 시작됩니다.",
+    cancel: "취소",
+    broken: "앱이 작동을 멈췄습니다. 마지막 변경 거부",
+    reject: "거부",
+    undo: "에이전트에게 되돌려 달라고 요청",
+    merged: "main에 병합됨",
+    discarded: "초안을 폐기했습니다",
+    running: "실행 중",
+    completed: "완료",
+    failed: "실패",
+    unconfirmed: "확인되지 않음",
+    stopped: "중지됨",
+    kindPrompt: "첫 프롬프트",
+    kindBuild: "빌드",
+    kindInteractChat: "Interact 채팅",
+    kindReject: "되돌리기",
+    outsideSelection_other:
+      "에이전트가 선택 영역 밖의 파일 {{count}}개를 변경했습니다",
+  },
   designEditor: {
     standaloneHtmlDescription:
       "HTML 파일 하나입니다. 외부 리소스에는 연결이 필요할 수 있습니다.",
@@ -1023,6 +1056,10 @@ export default {
       generate: "생성",
       migrationFailed: "마이그레이션에 실패했습니다. 다시 시도해 주세요.",
     },
+    designSystem: {
+      variant: "변형",
+      tokens: "토큰",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "이 속성은 인라인으로 안전하게 편집할 수 없습니다 — 이 컴포넌트의 Alpine 상태가 너무 복잡합니다. 대신 소스를 편집하세요.",
@@ -1089,6 +1126,7 @@ export default {
       selectToEditHint: "페이지에서 바꿀 요소를 선택하세요",
       capture: "캔버스에 캡처",
       captureHint: "페이지의 일부를 캔버스에 복사해 디자인에 사용하세요",
+      captureRefresh: "{{name}} 새로 고침",
       captureWholePage: "전체 페이지",
       captureVisible: "화면에 보이는 영역",
       capturePick: "일부 선택",
@@ -1122,6 +1160,22 @@ export default {
       nothingPicked: "먼저 페이지의 일부를 선택하세요.",
       unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
       failed: "캔버스에 캡처하지 못했습니다.",
+      refreshed: "앱에서 {{name}}을(를) 새로 고침했습니다",
+      refreshedBuild:
+        "{{name}}을(를) 새로 고쳤습니다: {{landed}}개 반영됨, {{missed}}개 누락됨",
+      pending: "대기 중 {{count}}개",
+      pendingHint:
+        "아직 코드에 반영되지 않은 이 프레임의 편집입니다. Build 메뉴에서 반영하세요.",
+      codeChanged: "코드 변경됨",
+      codeChangedHint:
+        "에이전트가 이 프레임의 코드를 변경했습니다. 이 페이지에서 앱을 연 다음 캡처에서 새로 고침을 선택하세요.",
+      statusUnknown: "상태 알 수 없음",
+      statusUnknownHint: "이 프레임의 코드가 변경되었는지 확인할 수 없습니다.",
+      origin: "캡처 위치",
+      originWidth: "너비 {{width}}px",
+      askAgent: "에이전트에게 묻기",
+      openInInteract: "Interact에서 열기",
+      deleteFrame: "프레임 삭제",
       captured: "캔버스에 캡처됨: {{name}}",
       capturedPageTop:
         "{{height}}px 페이지의 상단 {{max}}px를 캔버스에 캡처됨: {{name}}",
@@ -1130,6 +1184,17 @@ export default {
         "이 화면의 레이어를 아직 불러오는 중입니다. 잠시 후 다시 선택하세요.",
       noLayer: "페이지의 그 부분은 이 화면의 레이어가 아닙니다.",
       pickPath: "선택한 레이어 경로",
+    },
+    pinsNotShown: "여기에 표시되지 않은 핀: {{count}}",
+    codePanel: {
+      title: "코드",
+      close: "코드 닫기",
+      refresh: "파일 새로고침",
+      empty: "이 페이지에서 불러온 소스 파일이 없습니다.",
+      unreadable: "페이지의 소스 파일을 읽을 수 없습니다.",
+      notLoaded: "{{file}}은(는) 이 페이지에 로드되지 않았습니다.",
+      truncated: "처음 일부 파일만 표시합니다.",
+      partial: "파일 {{count}}개를 읽을 수 없습니다.",
     },
     applyToSource: "소스에 적용",
     applyToSourcePath: "소스에 적용({{path}})",
@@ -1375,6 +1440,50 @@ export default {
     },
     collaborators: "공동 작업자",
     share: "공유",
+    code: {
+      menu: "코드 보기",
+      title: "코드",
+      empty: "파일 없음",
+      unavailable:
+        "에이전트가 작업 중일 때는 코드를 볼 수 없습니다. 작업이 끝나면 다시 시도하세요.",
+      loadError: "코드를 불러오지 못했습니다",
+      notViewable: "볼 수 없음",
+      binary: "바이너리 파일",
+      select: "파일을 선택하세요",
+    },
+    build: {
+      trigger: "빌드",
+      dismiss: "변경 취소",
+      text: "텍스트",
+      loadError: "변경 사항을 불러오지 못했습니다",
+      truncated: "처음 50개 프레임만 변경 사항을 확인합니다",
+      cannotDismiss: "이 변경은 여기서 취소할 수 없습니다",
+      added: "추가됨",
+      removed: "삭제됨",
+      copies: "빌드하면 사본 {{count}}개가 모두 바뀝니다",
+      justThisOne: "이것만",
+      justThisOneFailed: "이 설정을 변경하지 못했습니다",
+      run: "변경 사항 빌드",
+      finished: "빌드 완료",
+      result:
+        "{{landed}}개 반영됨, {{missed}}개 누락됨, {{waiting}}개 새로 고침 대기 중",
+      files: "변경된 파일: {{files}}",
+      filesUnknown: "어떤 파일이 변경되었는지 알 수 없습니다",
+      statusLanded: "반영됨",
+      statusMissed: "누락됨",
+      statusSent: "새로 고침 대기 중",
+      statusFailed: "적용되지 않음",
+      switchTitle: "빌드하지 않은 변경 사항이 있는 채로 나갈까요?",
+      switchDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
+      stay: "머무르기",
+      discard: "삭제",
+      textFromData:
+        "이 텍스트는 데이터에서 온 것입니다. 에이전트에게 변경을 요청하세요.",
+      askAgent: "에이전트에게 요청",
+      turnTitle: "에이전트에게 요청하기 전에 변경 사항을 빌드할까요?",
+      turnDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
+      cancel: "취소",
+    },
     signUpToSave: "가입",
     signUpToSaveDescription:
       "무료 계정을 만들어 디자인과 화면 레이아웃을 저장하고 새 방향을 생성하세요.",
@@ -2682,6 +2791,13 @@ export default {
     settingsDesign: "설정 — Design",
     teamDesign: "팀 - Design",
     visualEdit: "시각 편집 - Design",
+  },
+  appPreview: {
+    desktopOnly: "데스크톱에서 보는 것이 가장 좋습니다",
+    starting: "앱을 시작하는 중",
+    inviteRequired: "이 미리보기를 열려면 초대가 필요합니다",
+    failed: "이 미리보기를 열 수 없습니다",
+    frameTitle: "앱 미리보기",
   },
   review: {
     comments: "댓글",

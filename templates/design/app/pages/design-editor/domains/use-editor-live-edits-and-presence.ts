@@ -32,6 +32,7 @@ import { toast } from "sonner";
 import { componentInstanceHasLocalOverrides } from "@/components/design/edit-panel/component-section";
 import { findCanvasIframeForScreen } from "@/components/design/multi-screen/iframe-targeting";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   bridgeSourceIdForCodeLayerNode,
   codeLayerSelectorAliases,
@@ -913,7 +914,9 @@ export function useEditorLiveEditsAndPresence({
     setBuilderHostConfirmed(true);
   }, [fusionApp?.source]);
 
-  const fullAppBuildingEnabled = useLab(FULL_APP_BUILDING_LAB);
+  const anStudioEnabled = useAnStudioEnabled();
+  const fullAppBuildingEnabled =
+    useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
 
   const designFusionUrl = useMemo(() => {
     const raw = (designDataJson as { fusionUrl?: unknown }).fusionUrl;
@@ -1180,6 +1183,7 @@ export function useEditorLiveEditsAndPresence({
     sourceCapabilities,
     fusionApp,
     fullAppBuildingEnabled,
+    anStudioEnabled,
     designFusionUrl,
     fusionAppStarting,
     handleActiveRuntimeLayerSnapshot,

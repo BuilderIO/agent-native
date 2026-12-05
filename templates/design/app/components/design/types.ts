@@ -166,6 +166,7 @@ export interface ElementInfo {
   runtimeComponent?: RuntimeComponentIdentity;
   id?: string;
   sourceId?: string;
+  textFromData?: string;
   provenance?: ElementProvenance;
   pendingNodeId?: string;
   repeat?: {

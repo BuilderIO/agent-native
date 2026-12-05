@@ -206,6 +206,7 @@ import type {
   ScreenProjectionNodeIdentity,
   TransformBadge,
   VectorEditOverlayState,
+  AppFrameLabel,
 } from "./multi-screen/types";
 import { PIXEL_GRID_BACKGROUND_IMAGE, PIXEL_GRID_ZOOM } from "./pixel-grid";
 import {
@@ -819,6 +820,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   exportPreviewScreenId = null,
   hiddenScreenIds = EMPTY_SCREEN_IDS,
   lockedScreenIds = EMPTY_SCREEN_IDS,
+  appFrameLabels,
+  pendingCountsByScreenId,
+  onOpenAppFrame,
   review: {
     pendingReviewScreenIds = EMPTY_SCREEN_IDS,
     onReviewPendingScreen,
@@ -13485,6 +13489,16 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               elementSelectedInScreen={selectedElementScreenId === screen.id}
               pendingReview={pendingReviewScreenIdSet.has(screen.id)}
               onReviewPendingScreen={onReviewPendingScreen}
+              appFramePage={appFrameLabels?.[screen.id]?.page}
+              appFrameBadge={appFrameLabels?.[screen.id]?.badge}
+              appFramePending={
+                appFrameLabels?.[screen.id] && pendingCountsByScreenId
+                  ? pendingCountsByScreenId === "unknown"
+                    ? "unknown"
+                    : (pendingCountsByScreenId[screen.id] ?? "unknown")
+                  : undefined
+              }
+              onOpenAppFrame={onOpenAppFrame}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
               isFileDragOver={
                 fileDragOverFrameId !== null &&
@@ -14987,6 +15001,10 @@ interface ScreenProps {
   isTopScreen: boolean;
   pendingReview: boolean;
   onReviewPendingScreen?: (screenId: string) => void;
+  appFramePage?: string | undefined;
+  appFrameBadge?: AppFrameLabel["badge"];
+  appFramePending?: number | "unknown" | undefined;
+  onOpenAppFrame?: ((screenId: string) => void) | undefined;
   readOnly: boolean;
   isDirectlyHovered: boolean;
   isFileDragOver: boolean;
@@ -15078,6 +15096,10 @@ const Screen = memo(function Screen({
   isTopScreen,
   pendingReview,
   onReviewPendingScreen,
+  appFramePage,
+  appFrameBadge,
+  appFramePending,
+  onOpenAppFrame,
   readOnly,
   isDirectlyHovered,
   isFileDragOver,
@@ -15476,6 +15498,55 @@ const Screen = memo(function Screen({
                   {display}
                 </span>
               )}
+              {appFramePage ? (
+                <span
+                  data-frame-page
+                  className="min-w-0 max-w-[50%] shrink truncate !text-[10px] text-muted-foreground"
+                  title={appFramePage}
+                >
+                  {appFramePage}
+                </span>
+              ) : null}
+              {typeof appFramePending === "number" && appFramePending > 0 ? (
+                <span
+                  data-frame-pending-badge
+                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 !text-[9px] font-medium text-foreground shadow-sm"
+                  title={t("designEditor.interactCapture.pendingHint")}
+                >
+                  <span className="size-1.5 rounded-full bg-primary" />
+                  {t("designEditor.interactCapture.pending", {
+                    count: appFramePending,
+                  })}
+                </span>
+              ) : appFrameBadge === "code-changed" && onOpenAppFrame ? (
+                <button
+                  type="button"
+                  data-frame-code-changed-badge
+                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 !text-[9px] font-medium text-foreground shadow-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  title={t("designEditor.interactCapture.codeChangedHint")}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onOpenAppFrame(screen.id);
+                  }}
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                  }}
+                >
+                  <span className="size-1.5 rounded-full bg-primary" />
+                  {t("designEditor.interactCapture.codeChanged")}
+                </button>
+              ) : appFrameBadge === "status-unknown" ||
+                appFramePending === "unknown" ? (
+                <span
+                  data-frame-status-unknown-badge
+                  className="shrink-0 rounded-full border border-border px-1.5 !text-[9px] font-medium text-muted-foreground"
+                  title={t("designEditor.interactCapture.statusUnknownHint")}
+                >
+                  {t("designEditor.interactCapture.statusUnknown")}
+                </span>
+              ) : null}
               {pendingReview && onReviewPendingScreen ? (
                 <button
                   type="button"

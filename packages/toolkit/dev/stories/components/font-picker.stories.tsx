@@ -68,6 +68,18 @@ function Live(props: FontPickerProps) {
   );
 }
 
+const settled = (canvasElement: HTMLElement) =>
+  waitFor(
+    async () => {
+      const doc = canvasElement.ownerDocument;
+      await expect(
+        doc.querySelector('[data-font-preview="pending"]'),
+      ).toBeNull();
+      await expect(doc.getAnimations()).toHaveLength(0);
+    },
+    { timeout: 8000 },
+  );
+
 /** The picker with the props from the controls. */
 export const Playground: Story = {
   render: (args) => <Live {...args} />,
@@ -81,6 +93,7 @@ export const Open: Story = {
     const page = within(canvasElement.ownerDocument.body);
     const search = await page.findByRole("combobox", { name: "Search" });
     await waitFor(() => expect(search).toHaveFocus());
+    await settled(canvasElement);
   },
 };
 
@@ -93,6 +106,7 @@ export const Tokens: Story = {
     const page = within(canvasElement.ownerDocument.body);
     const selected = await page.findByRole("option", { selected: true });
     await expect(selected).toHaveTextContent("Heading");
+    await settled(canvasElement);
   },
 };
 

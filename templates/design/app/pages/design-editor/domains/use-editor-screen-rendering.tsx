@@ -1,5 +1,6 @@
 import { openCommandMenu } from "@agent-native/toolkit/app/shared";
 import { isBoardFile } from "@shared/board-file";
+import { JUST_THIS_ONE_ATTRIBUTE } from "@shared/code-layer";
 import type { MotionPrototypeTransitionDecodeResult } from "@shared/motion-prototype-transition";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { visualEditPreviewForViewer } from "@shared/visual-edit-preview";
@@ -564,6 +565,7 @@ export function useEditorScreenRendering({
       const STRIP_ATTRS = [
         "data-agent-native-node-id",
         "data-code-layer-id",
+        JUST_THIS_ONE_ATTRIBUTE,
       ] as const;
       for (const attr of STRIP_ATTRS) {
         doc.querySelectorAll(`[${attr}]`).forEach((el) => {

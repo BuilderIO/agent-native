@@ -68,7 +68,7 @@ function legacyScreenFilename(path: string): string {
  * own authored file with the same name (a user's "home.html"); sync must
  * never adopt and overwrite that, so it gets a unique name instead.
  */
-function isAppScreenFile(file: { content: string | null }): boolean {
+export function isAppScreenFile(file: { content: string | null }): boolean {
   return /^(?:https?:\/\/\S+|\/\S*)$/.test((file.content ?? "").trim());
 }
 

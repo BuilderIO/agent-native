@@ -15,6 +15,7 @@ import { useMemo } from "react";
 import enUSMessages from "@/i18n/en-US";
 
 import changelog from "../../CHANGELOG.md?raw";
+import { useAnStudioEnabled } from "../lib/an-studio";
 
 const OBSERVABILITY_KEYWORDS =
   "observability traces conversations evals experiments feedback review";
@@ -57,15 +58,20 @@ export default function SettingsRoute() {
       ]
     : [];
   const settingsTabs = [...agentSettingsTabs, ...observabilityTabs];
+  const anStudioEnabled = useAnStudioEnabled();
   const labs = useMemo(
     () => [
       {
         ...FULL_APP_BUILDING_LAB,
         displayName: t("settings.labFullAppBuilding"),
-        description: t("settings.labFullAppBuildingDescription"),
+        description: t(
+          anStudioEnabled
+            ? "settings.labFullAppBuildingDescription"
+            : "settings.labFullAppBuildingDescriptionBuilder",
+        ),
       },
     ],
-    [t],
+    [t, anStudioEnabled],
   );
 
   return (

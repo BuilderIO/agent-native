@@ -9,7 +9,7 @@ import {
   useAvatarUrl,
   useSession,
 } from "@agent-native/core/client/hooks";
-import { useT } from "@agent-native/core/client/i18n";
+import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import {
@@ -122,6 +122,7 @@ import {
   trackDesignHomeSuggestionClick,
 } from "@/home-suggestions";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
+import { anStudioLimitNotice } from "@/lib/an-studio-limit";
 import {
   parseDesignFilter,
   readStoredDesignFilter,
@@ -144,6 +145,7 @@ import {
   subscribeToDesignHomeLibraryTab,
   writeHomeLibraryHasRecents,
 } from "../home-library-state";
+import { useAnStudioEnabled } from "../lib/an-studio";
 
 type ProjectType = "prototype" | "other";
 interface Design {
@@ -194,6 +196,7 @@ function readDesignSearchFilter(search: string, urlFilter?: DesignFilter) {
 
 export default function Index() {
   const t = useT();
+  const { formatDate: formatLocaleDate } = useFormatters();
   const location = useLocation();
   const navigationType = useNavigationType();
   const navigate = useNavigate();
@@ -237,10 +240,12 @@ export default function Index() {
   const [quickStartPending, setQuickStartPending] = useState(false);
   const quickStartRef = useRef(false);
   const submissionErrorRef = useRef(false);
-  const fullAppBuildingEnabled = useLab(FULL_APP_BUILDING_LAB);
+  const anStudioEnabled = useAnStudioEnabled();
+  const fullAppBuildingEnabled =
+    useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
   const [newDesignHandoffPending, setNewDesignHandoffPending] = useState(false);
   const [newTemplateId, setNewTemplateId] = useState<string | null>(null);
-  const [newDesignMode] = useState<"design" | "app">("design");
+  const newDesignMode: "design" | "app" = anStudioEnabled ? "app" : "design";
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
   const renameOriginalTitleRef = useRef("");
@@ -1080,6 +1085,32 @@ export default function Index() {
               error instanceof Error && error.message
                 ? error.message
                 : String(error);
+            const limitNotice = anStudioLimitNotice(error, t, formatLocaleDate);
+            if (limitNotice) {
+              sendToDesignAgentChat({
+                message: prompt,
+                context:
+                  `Design ${id} could not start its app. Tell the user exactly ` +
+                  `this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`,
+                submit: true,
+              });
+              return;
+            }
+            if (
+              (error as { errorCode?: unknown } | null)?.errorCode ===
+              "app_limit_reached"
+            ) {
+              sendToDesignAgentChat({
+                message: prompt,
+                context:
+                  `Design ${id} could not start its app: ${message} ` +
+                  `Offer to delete one of the user's older apps (list-designs, ` +
+                  `then delete-design once they pick one), and only then ` +
+                  `retry create-builder-app.`,
+                submit: true,
+              });
+              return;
+            }
             sendToDesignAgentChat({
               message: prompt,
               context:

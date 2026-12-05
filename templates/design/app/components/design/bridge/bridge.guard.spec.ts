@@ -606,13 +606,14 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
     "./runtime-layer-snapshot",
     "./runtime-snapshot-resources",
     "@agent-native/toolkit/canvas-interactions",
-    "@jridgewell/trace-mapping",
+    "./debug-provenance",
     "../../../../shared/spacing-handle-rule",
     "../../../../shared/text-layer-rule",
     "../../../../shared/relative-position-containing-block",
     "../../../../shared/source-equivalent-selector",
     "../../../../shared/svg-shape-offset",
     "../../../../shared/visual-layers",
+    "./data-bound-text",
   ],
   // The source-equivalent selector walker is shared with the parent canvas, which resolves
   // the selectors the bridge builds, so both sides skip the same siblings.
@@ -621,7 +622,11 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
     "../../../../shared/source-equivalent-selector",
   ],
   "interact-capture.bridge.ts": [
+    "../../../../shared/app-frames",
+    "../../../../shared/item-at",
     "../../../../shared/source-equivalent-selector",
+    "./data-bound-text",
+    "./debug-provenance",
     "./runtime-layer-snapshot",
     "./runtime-snapshot-resources",
   ],

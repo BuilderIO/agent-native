@@ -54,10 +54,12 @@ export function resolveSourceCapabilities(
 
 export function resolveFusionCapabilities(
   connected: boolean,
+  anStudio = false,
 ): DesignSourceCapabilities {
-  return connected
-    ? FUSION_CONNECTED_CAPABILITIES
-    : FUSION_DISCONNECTED_CAPABILITIES;
+  if (!connected) return FUSION_DISCONNECTED_CAPABILITIES;
+  return anStudio
+    ? { ...FUSION_CONNECTED_CAPABILITIES, writeTokens: available() }
+    : FUSION_CONNECTED_CAPABILITIES;
 }
 
 export { available, planned, unavailable };

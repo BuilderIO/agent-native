@@ -62,6 +62,7 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 | `take-design-screenshot` / `export-png` | Inspect images / export PNG |
 | `export-html` / `export-hubspot-html` / `export-zip` / `export-design-as-figma-svg` | Export designs |
 | `export-coding-handoff` | Export code (7-day bearer URLs); outside agents need approval |
+| `read-builder-code` | List or read app code, read-only |
 
 ## Core Rules
 

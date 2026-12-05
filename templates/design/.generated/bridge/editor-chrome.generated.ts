@@ -617,292 +617,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     };
   }
 
-  // ../../node_modules/.pnpm/@jridgewell+sourcemap-codec@1.5.5/node_modules/@jridgewell/sourcemap-codec/dist/sourcemap-codec.mjs
-  var comma = ",".charCodeAt(0);
-  var semicolon = ";".charCodeAt(0);
-  var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  var intToChar = new Uint8Array(64);
-  var charToInt = new Uint8Array(128);
-  for (let i = 0; i < chars.length; i++) {
-    const c = chars.charCodeAt(i);
-    intToChar[i] = c;
-    charToInt[c] = i;
-  }
-  function decodeInteger(reader, relative) {
-    let value = 0;
-    let shift = 0;
-    let integer = 0;
-    do {
-      const c = reader.next();
-      integer = charToInt[c];
-      value |= (integer & 31) << shift;
-      shift += 5;
-    } while (integer & 32);
-    const shouldNegate = value & 1;
-    value >>>= 1;
-    if (shouldNegate) {
-      value = -2147483648 | -value;
-    }
-    return relative + value;
-  }
-  function hasMoreVlq(reader, max) {
-    if (reader.pos >= max) return false;
-    return reader.peek() !== comma;
-  }
-  var bufLength = 1024 * 16;
-  var StringReader = class {
-    constructor(buffer) {
-      this.pos = 0;
-      this.buffer = buffer;
-    }
-    next() {
-      return this.buffer.charCodeAt(this.pos++);
-    }
-    peek() {
-      return this.buffer.charCodeAt(this.pos);
-    }
-    indexOf(char) {
-      const { buffer, pos } = this;
-      const idx = buffer.indexOf(char, pos);
-      return idx === -1 ? buffer.length : idx;
-    }
-  };
-  function decode(mappings) {
-    const { length } = mappings;
-    const reader = new StringReader(mappings);
-    const decoded = [];
-    let genColumn = 0;
-    let sourcesIndex = 0;
-    let sourceLine = 0;
-    let sourceColumn = 0;
-    let namesIndex = 0;
-    do {
-      const semi = reader.indexOf(";");
-      const line = [];
-      let sorted = true;
-      let lastCol = 0;
-      genColumn = 0;
-      while (reader.pos < semi) {
-        let seg;
-        genColumn = decodeInteger(reader, genColumn);
-        if (genColumn < lastCol) sorted = false;
-        lastCol = genColumn;
-        if (hasMoreVlq(reader, semi)) {
-          sourcesIndex = decodeInteger(reader, sourcesIndex);
-          sourceLine = decodeInteger(reader, sourceLine);
-          sourceColumn = decodeInteger(reader, sourceColumn);
-          if (hasMoreVlq(reader, semi)) {
-            namesIndex = decodeInteger(reader, namesIndex);
-            seg = [genColumn, sourcesIndex, sourceLine, sourceColumn, namesIndex];
-          } else {
-            seg = [genColumn, sourcesIndex, sourceLine, sourceColumn];
-          }
-        } else {
-          seg = [genColumn];
-        }
-        line.push(seg);
-        reader.pos++;
-      }
-      if (!sorted) sort(line);
-      decoded.push(line);
-      reader.pos = semi + 1;
-    } while (reader.pos <= length);
-    return decoded;
-  }
-  function sort(line) {
-    line.sort(sortComparator);
-  }
-  function sortComparator(a, b) {
-    return a[0] - b[0];
-  }
-
-  // ../../node_modules/.pnpm/@jridgewell+trace-mapping@0.3.31/node_modules/@jridgewell/trace-mapping/dist/trace-mapping.mjs
-  var import_resolve_uri = __toESM(require_resolve_uri_umd(), 1);
-  function stripFilename(path) {
-    if (!path) return "";
-    const index = path.lastIndexOf("/");
-    return path.slice(0, index + 1);
-  }
-  function resolver(mapUrl, sourceRoot) {
-    const from = stripFilename(mapUrl);
-    const prefix = sourceRoot ? sourceRoot + "/" : "";
-    return (source) => (0, import_resolve_uri.default)(prefix + (source || ""), from);
-  }
-  var COLUMN = 0;
-  var SOURCES_INDEX = 1;
-  var SOURCE_LINE = 2;
-  var SOURCE_COLUMN = 3;
-  var NAMES_INDEX = 4;
-  function maybeSort(mappings, owned) {
-    const unsortedIndex = nextUnsortedSegmentLine(mappings, 0);
-    if (unsortedIndex === mappings.length) return mappings;
-    if (!owned) mappings = mappings.slice();
-    for (let i = unsortedIndex; i < mappings.length; i = nextUnsortedSegmentLine(mappings, i + 1)) {
-      mappings[i] = sortSegments(mappings[i], owned);
-    }
-    return mappings;
-  }
-  function nextUnsortedSegmentLine(mappings, start) {
-    for (let i = start; i < mappings.length; i++) {
-      if (!isSorted(mappings[i])) return i;
-    }
-    return mappings.length;
-  }
-  function isSorted(line) {
-    for (let j = 1; j < line.length; j++) {
-      if (line[j][COLUMN] < line[j - 1][COLUMN]) {
-        return false;
-      }
-    }
-    return true;
-  }
-  function sortSegments(line, owned) {
-    if (!owned) line = line.slice();
-    return line.sort(sortComparator2);
-  }
-  function sortComparator2(a, b) {
-    return a[COLUMN] - b[COLUMN];
-  }
-  var found = false;
-  function binarySearch(haystack, needle, low, high) {
-    while (low <= high) {
-      const mid = low + (high - low >> 1);
-      const cmp = haystack[mid][COLUMN] - needle;
-      if (cmp === 0) {
-        found = true;
-        return mid;
-      }
-      if (cmp < 0) {
-        low = mid + 1;
-      } else {
-        high = mid - 1;
-      }
-    }
-    found = false;
-    return low - 1;
-  }
-  function upperBound(haystack, needle, index) {
-    for (let i = index + 1; i < haystack.length; index = i++) {
-      if (haystack[i][COLUMN] !== needle) break;
-    }
-    return index;
-  }
-  function lowerBound(haystack, needle, index) {
-    for (let i = index - 1; i >= 0; index = i--) {
-      if (haystack[i][COLUMN] !== needle) break;
-    }
-    return index;
-  }
-  function memoizedState() {
-    return {
-      lastKey: -1,
-      lastNeedle: -1,
-      lastIndex: -1
-    };
-  }
-  function memoizedBinarySearch(haystack, needle, state, key) {
-    const { lastKey, lastNeedle, lastIndex } = state;
-    let low = 0;
-    let high = haystack.length - 1;
-    if (key === lastKey) {
-      if (needle === lastNeedle) {
-        found = lastIndex !== -1 && haystack[lastIndex][COLUMN] === needle;
-        return lastIndex;
-      }
-      if (needle >= lastNeedle) {
-        low = lastIndex === -1 ? 0 : lastIndex;
-      } else {
-        high = lastIndex;
-      }
-    }
-    state.lastKey = key;
-    state.lastNeedle = needle;
-    return state.lastIndex = binarySearch(haystack, needle, low, high);
-  }
-  function parse(map) {
-    return typeof map === "string" ? JSON.parse(map) : map;
-  }
-  var LINE_GTR_ZERO = "\`line\` must be greater than 0 (lines start at line 1)";
-  var COL_GTR_EQ_ZERO = "\`column\` must be greater than or equal to 0 (columns start at column 0)";
-  var LEAST_UPPER_BOUND = -1;
-  var GREATEST_LOWER_BOUND = 1;
-  var TraceMap = class {
-    constructor(map, mapUrl) {
-      const isString = typeof map === "string";
-      if (!isString && map._decodedMemo) return map;
-      const parsed = parse(map);
-      const { version, file, names, sourceRoot, sources, sourcesContent } = parsed;
-      this.version = version;
-      this.file = file;
-      this.names = names || [];
-      this.sourceRoot = sourceRoot;
-      this.sources = sources;
-      this.sourcesContent = sourcesContent;
-      this.ignoreList = parsed.ignoreList || parsed.x_google_ignoreList || void 0;
-      const resolve = resolver(mapUrl, sourceRoot);
-      this.resolvedSources = sources.map(resolve);
-      const { mappings } = parsed;
-      if (typeof mappings === "string") {
-        this._encoded = mappings;
-        this._decoded = void 0;
-      } else if (Array.isArray(mappings)) {
-        this._encoded = void 0;
-        this._decoded = maybeSort(mappings, isString);
-      } else if (parsed.sections) {
-        throw new Error(\`TraceMap passed sectioned source map, please use FlattenMap export instead\`);
-      } else {
-        throw new Error(\`invalid source map: \${JSON.stringify(parsed)}\`);
-      }
-      this._decodedMemo = memoizedState();
-      this._bySources = void 0;
-      this._bySourceMemos = void 0;
-    }
-  };
-  function cast(map) {
-    return map;
-  }
-  function decodedMappings(map) {
-    var _a;
-    return (_a = cast(map))._decoded || (_a._decoded = decode(cast(map)._encoded));
-  }
-  function originalPositionFor(map, needle) {
-    let { line, column, bias } = needle;
-    line--;
-    if (line < 0) throw new Error(LINE_GTR_ZERO);
-    if (column < 0) throw new Error(COL_GTR_EQ_ZERO);
-    const decoded = decodedMappings(map);
-    if (line >= decoded.length) return OMapping(null, null, null, null);
-    const segments = decoded[line];
-    const index = traceSegmentInternal(
-      segments,
-      cast(map)._decodedMemo,
-      line,
-      column,
-      bias || GREATEST_LOWER_BOUND
-    );
-    if (index === -1) return OMapping(null, null, null, null);
-    const segment = segments[index];
-    if (segment.length === 1) return OMapping(null, null, null, null);
-    const { names, resolvedSources } = map;
-    return OMapping(
-      resolvedSources[segment[SOURCES_INDEX]],
-      segment[SOURCE_LINE] + 1,
-      segment[SOURCE_COLUMN],
-      segment.length === 5 ? names[segment[NAMES_INDEX]] : null
-    );
-  }
-  function OMapping(source, line, column, name) {
-    return { source, line, column, name };
-  }
-  function traceSegmentInternal(segments, memo, line, column, bias) {
-    let index = memoizedBinarySearch(segments, column, memo, line);
-    if (found) {
-      index = (bias === LEAST_UPPER_BOUND ? upperBound : lowerBound)(segments, column, index);
-    } else if (bias === LEAST_UPPER_BOUND) index++;
-    if (index === -1 || index === segments.length) return -1;
-    return index;
-  }
-
   // shared/design-tool-markers.ts
   var FIGMA_OPEN = /\\((?:figmeta|figma)\\)/i;
   var FIGMA_CLOSE = /\\(\\/(?:figmeta|figma)\\)/gi;
@@ -1627,15 +1341,769 @@ export const editorChromeBridgeScript: string = `"use strict";
     };
   }
 
-  // app/components/design/bridge/native-region-export.ts
-  var NATIVE_REGION_EXPORT_ATTRIBUTE = "data-an-native-region-export";
-  var NATIVE_EDITOR_VIEWPORT_CLIP_RULE = \`html:not([data-agent-native-interact]):not([\${NATIVE_REGION_EXPORT_ATTRIBUTE}]){overflow:clip}\`;
+  // app/components/design/bridge/data-bound-text.ts
+  var TEXT_FROM_DATA_ATTRIBUTE = "data-agent-native-text-from-data";
+
+  // ../../node_modules/.pnpm/@jridgewell+sourcemap-codec@1.5.5/node_modules/@jridgewell/sourcemap-codec/dist/sourcemap-codec.mjs
+  var comma = ",".charCodeAt(0);
+  var semicolon = ";".charCodeAt(0);
+  var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var intToChar = new Uint8Array(64);
+  var charToInt = new Uint8Array(128);
+  for (let i = 0; i < chars.length; i++) {
+    const c = chars.charCodeAt(i);
+    intToChar[i] = c;
+    charToInt[c] = i;
+  }
+  function decodeInteger(reader, relative) {
+    let value = 0;
+    let shift = 0;
+    let integer = 0;
+    do {
+      const c = reader.next();
+      integer = charToInt[c];
+      value |= (integer & 31) << shift;
+      shift += 5;
+    } while (integer & 32);
+    const shouldNegate = value & 1;
+    value >>>= 1;
+    if (shouldNegate) {
+      value = -2147483648 | -value;
+    }
+    return relative + value;
+  }
+  function hasMoreVlq(reader, max) {
+    if (reader.pos >= max) return false;
+    return reader.peek() !== comma;
+  }
+  var bufLength = 1024 * 16;
+  var StringReader = class {
+    constructor(buffer) {
+      this.pos = 0;
+      this.buffer = buffer;
+    }
+    next() {
+      return this.buffer.charCodeAt(this.pos++);
+    }
+    peek() {
+      return this.buffer.charCodeAt(this.pos);
+    }
+    indexOf(char) {
+      const { buffer, pos } = this;
+      const idx = buffer.indexOf(char, pos);
+      return idx === -1 ? buffer.length : idx;
+    }
+  };
+  function decode(mappings) {
+    const { length } = mappings;
+    const reader = new StringReader(mappings);
+    const decoded = [];
+    let genColumn = 0;
+    let sourcesIndex = 0;
+    let sourceLine = 0;
+    let sourceColumn = 0;
+    let namesIndex = 0;
+    do {
+      const semi = reader.indexOf(";");
+      const line = [];
+      let sorted = true;
+      let lastCol = 0;
+      genColumn = 0;
+      while (reader.pos < semi) {
+        let seg;
+        genColumn = decodeInteger(reader, genColumn);
+        if (genColumn < lastCol) sorted = false;
+        lastCol = genColumn;
+        if (hasMoreVlq(reader, semi)) {
+          sourcesIndex = decodeInteger(reader, sourcesIndex);
+          sourceLine = decodeInteger(reader, sourceLine);
+          sourceColumn = decodeInteger(reader, sourceColumn);
+          if (hasMoreVlq(reader, semi)) {
+            namesIndex = decodeInteger(reader, namesIndex);
+            seg = [genColumn, sourcesIndex, sourceLine, sourceColumn, namesIndex];
+          } else {
+            seg = [genColumn, sourcesIndex, sourceLine, sourceColumn];
+          }
+        } else {
+          seg = [genColumn];
+        }
+        line.push(seg);
+        reader.pos++;
+      }
+      if (!sorted) sort(line);
+      decoded.push(line);
+      reader.pos = semi + 1;
+    } while (reader.pos <= length);
+    return decoded;
+  }
+  function sort(line) {
+    line.sort(sortComparator);
+  }
+  function sortComparator(a, b) {
+    return a[0] - b[0];
+  }
+
+  // ../../node_modules/.pnpm/@jridgewell+trace-mapping@0.3.31/node_modules/@jridgewell/trace-mapping/dist/trace-mapping.mjs
+  var import_resolve_uri = __toESM(require_resolve_uri_umd(), 1);
+  function stripFilename(path) {
+    if (!path) return "";
+    const index = path.lastIndexOf("/");
+    return path.slice(0, index + 1);
+  }
+  function resolver(mapUrl, sourceRoot) {
+    const from = stripFilename(mapUrl);
+    const prefix = sourceRoot ? sourceRoot + "/" : "";
+    return (source) => (0, import_resolve_uri.default)(prefix + (source || ""), from);
+  }
+  var COLUMN = 0;
+  var SOURCES_INDEX = 1;
+  var SOURCE_LINE = 2;
+  var SOURCE_COLUMN = 3;
+  var NAMES_INDEX = 4;
+  function maybeSort(mappings, owned) {
+    const unsortedIndex = nextUnsortedSegmentLine(mappings, 0);
+    if (unsortedIndex === mappings.length) return mappings;
+    if (!owned) mappings = mappings.slice();
+    for (let i = unsortedIndex; i < mappings.length; i = nextUnsortedSegmentLine(mappings, i + 1)) {
+      mappings[i] = sortSegments(mappings[i], owned);
+    }
+    return mappings;
+  }
+  function nextUnsortedSegmentLine(mappings, start) {
+    for (let i = start; i < mappings.length; i++) {
+      if (!isSorted(mappings[i])) return i;
+    }
+    return mappings.length;
+  }
+  function isSorted(line) {
+    for (let j = 1; j < line.length; j++) {
+      if (line[j][COLUMN] < line[j - 1][COLUMN]) {
+        return false;
+      }
+    }
+    return true;
+  }
+  function sortSegments(line, owned) {
+    if (!owned) line = line.slice();
+    return line.sort(sortComparator2);
+  }
+  function sortComparator2(a, b) {
+    return a[COLUMN] - b[COLUMN];
+  }
+  var found = false;
+  function binarySearch(haystack, needle, low, high) {
+    while (low <= high) {
+      const mid = low + (high - low >> 1);
+      const cmp = haystack[mid][COLUMN] - needle;
+      if (cmp === 0) {
+        found = true;
+        return mid;
+      }
+      if (cmp < 0) {
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    }
+    found = false;
+    return low - 1;
+  }
+  function upperBound(haystack, needle, index) {
+    for (let i = index + 1; i < haystack.length; index = i++) {
+      if (haystack[i][COLUMN] !== needle) break;
+    }
+    return index;
+  }
+  function lowerBound(haystack, needle, index) {
+    for (let i = index - 1; i >= 0; index = i--) {
+      if (haystack[i][COLUMN] !== needle) break;
+    }
+    return index;
+  }
+  function memoizedState() {
+    return {
+      lastKey: -1,
+      lastNeedle: -1,
+      lastIndex: -1
+    };
+  }
+  function memoizedBinarySearch(haystack, needle, state, key) {
+    const { lastKey, lastNeedle, lastIndex } = state;
+    let low = 0;
+    let high = haystack.length - 1;
+    if (key === lastKey) {
+      if (needle === lastNeedle) {
+        found = lastIndex !== -1 && haystack[lastIndex][COLUMN] === needle;
+        return lastIndex;
+      }
+      if (needle >= lastNeedle) {
+        low = lastIndex === -1 ? 0 : lastIndex;
+      } else {
+        high = lastIndex;
+      }
+    }
+    state.lastKey = key;
+    state.lastNeedle = needle;
+    return state.lastIndex = binarySearch(haystack, needle, low, high);
+  }
+  function parse(map) {
+    return typeof map === "string" ? JSON.parse(map) : map;
+  }
+  var LINE_GTR_ZERO = "\`line\` must be greater than 0 (lines start at line 1)";
+  var COL_GTR_EQ_ZERO = "\`column\` must be greater than or equal to 0 (columns start at column 0)";
+  var LEAST_UPPER_BOUND = -1;
+  var GREATEST_LOWER_BOUND = 1;
+  var TraceMap = class {
+    constructor(map, mapUrl) {
+      const isString = typeof map === "string";
+      if (!isString && map._decodedMemo) return map;
+      const parsed = parse(map);
+      const { version, file, names, sourceRoot, sources, sourcesContent } = parsed;
+      this.version = version;
+      this.file = file;
+      this.names = names || [];
+      this.sourceRoot = sourceRoot;
+      this.sources = sources;
+      this.sourcesContent = sourcesContent;
+      this.ignoreList = parsed.ignoreList || parsed.x_google_ignoreList || void 0;
+      const resolve = resolver(mapUrl, sourceRoot);
+      this.resolvedSources = sources.map(resolve);
+      const { mappings } = parsed;
+      if (typeof mappings === "string") {
+        this._encoded = mappings;
+        this._decoded = void 0;
+      } else if (Array.isArray(mappings)) {
+        this._encoded = void 0;
+        this._decoded = maybeSort(mappings, isString);
+      } else if (parsed.sections) {
+        throw new Error(\`TraceMap passed sectioned source map, please use FlattenMap export instead\`);
+      } else {
+        throw new Error(\`invalid source map: \${JSON.stringify(parsed)}\`);
+      }
+      this._decodedMemo = memoizedState();
+      this._bySources = void 0;
+      this._bySourceMemos = void 0;
+    }
+  };
+  function cast(map) {
+    return map;
+  }
+  function decodedMappings(map) {
+    var _a;
+    return (_a = cast(map))._decoded || (_a._decoded = decode(cast(map)._encoded));
+  }
+  function originalPositionFor(map, needle) {
+    let { line, column, bias } = needle;
+    line--;
+    if (line < 0) throw new Error(LINE_GTR_ZERO);
+    if (column < 0) throw new Error(COL_GTR_EQ_ZERO);
+    const decoded = decodedMappings(map);
+    if (line >= decoded.length) return OMapping(null, null, null, null);
+    const segments = decoded[line];
+    const index = traceSegmentInternal(
+      segments,
+      cast(map)._decodedMemo,
+      line,
+      column,
+      bias || GREATEST_LOWER_BOUND
+    );
+    if (index === -1) return OMapping(null, null, null, null);
+    const segment = segments[index];
+    if (segment.length === 1) return OMapping(null, null, null, null);
+    const { names, resolvedSources } = map;
+    return OMapping(
+      resolvedSources[segment[SOURCES_INDEX]],
+      segment[SOURCE_LINE] + 1,
+      segment[SOURCE_COLUMN],
+      segment.length === 5 ? names[segment[NAMES_INDEX]] : null
+    );
+  }
+  function OMapping(source, line, column, name) {
+    return { source, line, column, name };
+  }
+  function traceSegmentInternal(segments, memo, line, column, bias) {
+    let index = memoizedBinarySearch(segments, column, memo, line);
+    if (found) {
+      index = (bias === LEAST_UPPER_BOUND ? upperBound : lowerBound)(segments, column, index);
+    } else if (bias === LEAST_UPPER_BOUND) index++;
+    if (index === -1 || index === segments.length) return -1;
+    return index;
+  }
 
   // shared/item-at.ts
   function itemAt(list, index) {
     const resolved = index < 0 ? list.length + index : index;
     return resolved >= 0 && resolved < list.length ? list[resolved] : void 0;
   }
+
+  // app/components/design/bridge/debug-provenance.ts
+  var PROVENANCE_NOISE_SEGMENTS = {
+    node_modules: true,
+    dist: true,
+    build: true,
+    ".next": true,
+    public: true,
+    ".vite": true
+  };
+  var PROVENANCE_REACT_RUNTIME_MODULE_RE = /^(?:react|(?:react[-_])?jsx(?:-dev)?-runtime)(?:\\.development|\\.production(?:\\.min)?)?\\.(?:m?js|cjs)$/;
+  var PROVENANCE_VITE_DEPS_SEGMENT_RE = /^deps(?:_|$)/;
+  function isProvenanceNoisePath(path, localServedOutput) {
+    var segments = path.split("/");
+    for (var [i, current] of segments.entries()) {
+      var following = itemAt(segments, i + 1);
+      if (following === void 0) break;
+      if (PROVENANCE_VITE_DEPS_SEGMENT_RE.test(current) && PROVENANCE_REACT_RUNTIME_MODULE_RE.test(following)) {
+        return true;
+      }
+    }
+    for (var [j, segment] of segments.entries()) {
+      if (localServedOutput && (segment === "dist" || segment === "build")) {
+        continue;
+      }
+      if (PROVENANCE_NOISE_SEGMENTS[segment]) return true;
+      if (segment === "_next" && itemAt(segments, j + 1) === "static")
+        return true;
+    }
+    return false;
+  }
+  function resolveProvenanceFrameUrl(rawUrl) {
+    if (rawUrl.indexOf("webpack-internal:///") === 0) {
+      var webpackPath = rawUrl.slice("webpack-internal:///".length).replace(/^\\.\\//, "");
+      return webpackPath ? { sourceFile: webpackPath, localServedOutput: false } : null;
+    }
+    try {
+      var baseUrl = typeof document !== "undefined" ? document.baseURI : void 0;
+      var url = baseUrl ? new URL(rawUrl, baseUrl) : new URL(rawUrl);
+      var path = decodeURIComponent(url.pathname);
+      var localServedOutput = path.indexOf("/@fs/") === 0;
+      if (path.indexOf("/@fs/") === 0) {
+        path = path.slice("/@fs".length);
+      } else if (url.protocol !== "file:") {
+        path = path.replace(/^\\/+/, "");
+      }
+      return path ? {
+        sourceFile: path,
+        servedUrl: url.href,
+        localServedOutput
+      } : null;
+    } catch (_error) {
+      return unavailableProvenanceValue();
+    }
+  }
+  var PROVENANCE_STACK_FRAME_RE = /^\\s*at\\s+(?:([^\\s(]+)\\s+\\()?([^()\\s][^()]*?):(\\d+):(\\d+)\\)?\\s*$/;
+  function parseProvenanceStackFrame(lineText) {
+    var match = PROVENANCE_STACK_FRAME_RE.exec(lineText);
+    var rawUrl = match?.[2];
+    var lineDigits = match?.[3];
+    var columnDigits = match?.[4];
+    if (!match || rawUrl === void 0 || lineDigits === void 0 || columnDigits === void 0) {
+      return null;
+    }
+    var resolved = resolveProvenanceFrameUrl(rawUrl);
+    if (!resolved) return null;
+    if (isProvenanceNoisePath(resolved.sourceFile, resolved.localServedOutput)) {
+      return null;
+    }
+    var line = parseInt(lineDigits, 10);
+    var column = parseInt(columnDigits, 10);
+    if (!isFinite(line) || !isFinite(column)) return null;
+    return {
+      sourceFile: resolved.sourceFile,
+      line,
+      column,
+      functionName: match[1] || void 0,
+      servedUrl: resolved.servedUrl,
+      localServedOutput: resolved.localServedOutput
+    };
+  }
+  function fiberDebugLocation(fiber) {
+    var source = fiber._debugSource || fiber._debugInfo?.source || fiber.stateNode?._debugSource || fiber.elementType?._debugSource;
+    if (source?.fileName) {
+      return {
+        sourceFile: source.fileName,
+        line: source.lineNumber,
+        column: source.columnNumber,
+        structured: true
+      };
+    }
+    var stack = fiber._debugStack?.stack || fiber._debugInfo?.stack || fiber.stateNode?._debugStack?.stack;
+    if (!stack) return null;
+    var lines = String(stack).split("\\n");
+    for (var lineText of lines) {
+      var parsed = parseProvenanceStackFrame(lineText);
+      if (parsed) {
+        return {
+          sourceFile: parsed.sourceFile,
+          line: parsed.line,
+          column: parsed.column,
+          functionName: parsed.functionName,
+          structured: false,
+          servedUrl: parsed.servedUrl
+        };
+      }
+    }
+    return null;
+  }
+  function parentElementOrShadowHost(node) {
+    if (node.parentElement) return node.parentElement;
+    if (typeof node.getRootNode !== "function") return null;
+    var rootNode = node.getRootNode();
+    return rootNode && typeof rootNode.mode === "string" && rootNode.host ? rootNode.host : null;
+  }
+  var reactDebugProvenanceCache = typeof WeakMap !== "undefined" ? /* @__PURE__ */ new WeakMap() : null;
+  var REACT_FIBER_KEY_PREFIXES = [
+    "__reactFiber$",
+    "__reactInternalInstance$",
+    "__reactInternalFiberCurrent$",
+    "__reactInternalFiber$"
+  ];
+  function reactFiberOf(el) {
+    var fallback = null;
+    for (var key of Object.getOwnPropertyNames(el)) {
+      for (var prefix of REACT_FIBER_KEY_PREFIXES) {
+        if (key.indexOf(prefix) === 0) {
+          var fiber = el[key];
+          if (!fallback) fallback = fiber ?? null;
+          if (fiber?._debugSource) return fiber;
+        }
+      }
+    }
+    return fallback;
+  }
+  function componentTypeName(type) {
+    if (!type || typeof type !== "function" && typeof type !== "object") {
+      return void 0;
+    }
+    var named = type;
+    return named.displayName || named.name || void 0;
+  }
+  function enclosingComponentFiber(leaf) {
+    var fiber = leaf.return || leaf.parent || leaf._debugOwner;
+    for (var depth = 0; fiber && depth < 12; depth += 1) {
+      if (typeof fiber.type === "function") return fiber;
+      fiber = fiber.return || fiber.parent || fiber._debugOwner;
+    }
+    return null;
+  }
+  function reactDebugProvenance(el) {
+    var cached = reactDebugProvenanceCache?.get(el);
+    if (cached !== void 0 && (cached.method === "debug-source" || cached.method === "debug-stack-remapped")) {
+      return cached;
+    }
+    var leafFiber = reactFiberOf(el);
+    if (!leafFiber) return { unavailableReason: "not-framework" };
+    var elementLocation = fiberDebugLocation(leafFiber);
+    var componentFiber = enclosingComponentFiber(leafFiber);
+    if (!elementLocation) {
+      return { framework: "react", unavailableReason: "no-debug-info" };
+    }
+    var componentName = componentFiber && componentTypeName(componentFiber.type) || elementLocation.functionName || elementLocation.sourceFile.split("/").pop()?.split(".")[0] || void 0;
+    var provenance = {
+      framework: "react",
+      sourceFile: elementLocation.sourceFile,
+      line: elementLocation.line,
+      column: elementLocation.column,
+      component: componentName,
+      method: elementLocation.structured ? "debug-source" : "debug-stack"
+    };
+    if (componentFiber) {
+      var ownerLocation = fiberDebugLocation(componentFiber);
+      if (ownerLocation) {
+        provenance.ownerSourceFile = ownerLocation.sourceFile;
+        provenance.ownerLine = ownerLocation.line;
+        provenance.ownerColumn = ownerLocation.column;
+        provenance.ownerComponentName = componentName;
+        provenance.ownerMethod = ownerLocation.structured ? "debug-source" : "debug-stack";
+      }
+      if (typeof componentFiber.key === "string" && componentFiber.key) {
+        provenance.ownerKey = componentFiber.key;
+      }
+    }
+    reactDebugProvenanceCache?.set(el, provenance);
+    return provenance;
+  }
+  var sourceMapPromiseCache = typeof Map !== "undefined" ? /* @__PURE__ */ new Map() : null;
+  function unavailableProvenanceValue() {
+    return null;
+  }
+  function sourceMapRequestFailure(_error) {
+    return unavailableProvenanceValue();
+  }
+  function sourceMapUrlForFrame(servedUrl) {
+    if (!servedUrl) return null;
+    try {
+      var baseUrl = typeof document !== "undefined" ? document.baseURI : void 0;
+      var url = baseUrl ? new URL(servedUrl, baseUrl) : new URL(servedUrl);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+      url.pathname = url.pathname + ".map";
+      return url.href;
+    } catch (_error) {
+      return unavailableProvenanceValue();
+    }
+  }
+  function loadProvenanceSourceMap(servedUrl) {
+    var mapUrl = sourceMapUrlForFrame(servedUrl);
+    if (!mapUrl) return Promise.resolve(null);
+    var cached = sourceMapPromiseCache?.get(mapUrl);
+    if (cached) return cached;
+    var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
+      return response.ok ? response.json() : null;
+    }).catch(sourceMapRequestFailure);
+    sourceMapPromiseCache?.set(mapUrl, request);
+    return request;
+  }
+  function sourceFileFromSourceMap(source, mapUrl, sourceRoot) {
+    if (typeof source !== "string" || !source) return null;
+    try {
+      if (!(typeof sourceRoot === "string" && sourceRoot)) {
+        var mapPath = decodeURIComponent(new URL(mapUrl).pathname);
+        var servedModulePath = mapPath.endsWith(".map") ? mapPath.slice(0, -4).replace(/^\\/+/, "") : "";
+        var mappedSourcePath = decodeURIComponent(source).replace(/^\\/+/, "");
+        if (servedModulePath && mappedSourcePath === servedModulePath) {
+          return mappedSourcePath;
+        }
+      }
+      var base = typeof sourceRoot === "string" && sourceRoot ? new URL(sourceRoot, mapUrl) : new URL(".", mapUrl);
+      var sourceUrl = new URL(source, base);
+      return resolveProvenanceFrameUrl(sourceUrl.href)?.sourceFile || null;
+    } catch (_error) {
+      return unavailableProvenanceValue();
+    }
+  }
+  var traceMapCache = /* @__PURE__ */ new WeakMap();
+  function traceMapFor(map) {
+    var cached = traceMapCache.get(map);
+    if (cached) return cached;
+    var traced = new TraceMap(map);
+    traceMapCache.set(map, traced);
+    return traced;
+  }
+  function traceMappedProvenanceLocation(location, map, mapUrl) {
+    if (!location || !map || typeof map !== "object") return null;
+    try {
+      var original = originalPositionFor(
+        traceMapFor(map),
+        {
+          line: location.line,
+          column: Math.max(0, Number(location.column || 1) - 1)
+        }
+      );
+      if (typeof original.source !== "string" || !Number.isFinite(original.line) || !Number.isFinite(original.column)) {
+        return null;
+      }
+      var sourceFile = sourceFileFromSourceMap(
+        original.source,
+        mapUrl,
+        map.sourceRoot
+      );
+      if (!sourceFile) return null;
+      return {
+        sourceFile,
+        line: Number(original.line),
+        column: Number(original.column) + 1,
+        functionName: original.name || location.functionName,
+        structured: false
+      };
+    } catch (_error) {
+      return unavailableProvenanceValue();
+    }
+  }
+  function remapProvenanceLocation(location) {
+    if (!location || location.structured || !location.servedUrl) {
+      return Promise.resolve(null);
+    }
+    const mapUrl = sourceMapUrlForFrame(location.servedUrl);
+    if (!mapUrl) return Promise.resolve(null);
+    return loadProvenanceSourceMap(location.servedUrl).then(function(map) {
+      return traceMappedProvenanceLocation(location, map, mapUrl);
+    });
+  }
+  function remapReactElementProvenance(el, provenance) {
+    if (provenance.framework !== "react" || !provenance.sourceFile && !provenance.ownerSourceFile) {
+      return Promise.resolve(null);
+    }
+    var leafFiber = reactFiberOf(el);
+    if (!leafFiber) return Promise.resolve(null);
+    var leafLocation = fiberDebugLocation(leafFiber);
+    var componentFiber = enclosingComponentFiber(leafFiber);
+    var ownerLocation = componentFiber ? fiberDebugLocation(componentFiber) : null;
+    return Promise.all([
+      provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
+      provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
+    ]).then(function([mappedLeaf, mappedOwner]) {
+      if (!mappedLeaf && !mappedOwner) return null;
+      var next = { ...provenance };
+      if (mappedLeaf) {
+        next.sourceFile = mappedLeaf.sourceFile;
+        next.line = mappedLeaf.line;
+        next.column = mappedLeaf.column;
+        next.method = "debug-stack-remapped";
+      }
+      if (mappedOwner) {
+        next.ownerSourceFile = mappedOwner.sourceFile;
+        next.ownerLine = mappedOwner.line;
+        next.ownerColumn = mappedOwner.column;
+        next.ownerMethod = "debug-stack-remapped";
+      }
+      reactDebugProvenanceCache?.set(el, next);
+      return next;
+    });
+  }
+  function parseFrameworkDataLoc(value) {
+    var lastColon = value.lastIndexOf(":");
+    if (lastColon < 0) return null;
+    var lastPart = value.slice(lastColon + 1);
+    if (!/^\\d+$/.test(lastPart)) return null;
+    var beforeLast = value.slice(0, lastColon);
+    var previousColon = beforeLast.lastIndexOf(":");
+    var previousPart = previousColon >= 0 ? beforeLast.slice(previousColon + 1) : "";
+    var hasColumn = /^\\d+$/.test(previousPart);
+    var sourceFile = (hasColumn ? beforeLast.slice(0, previousColon) : beforeLast).trim();
+    var line = parseInt(hasColumn ? previousPart : lastPart, 10);
+    var column = hasColumn ? parseInt(lastPart, 10) : void 0;
+    if (!sourceFile || !isFinite(line)) return null;
+    if (column !== void 0 && !isFinite(column)) return null;
+    return { sourceFile, line, column };
+  }
+  function vueDebugProvenance(el) {
+    var node = el;
+    var sawVue = false;
+    for (var depth = 0; node && depth < 8; depth += 1) {
+      var host = node;
+      var vnode = host.__vnode;
+      var component = host.__vueParentComponent;
+      if (vnode || component) sawVue = true;
+      var inspectorValue = vnode?.props?.__v_inspector;
+      var inspector = typeof inspectorValue === "string" ? inspectorValue : null;
+      if (inspector) {
+        var parsed = parseFrameworkDataLoc(inspector);
+        if (parsed) {
+          var componentType = component?.type || vnode?.type;
+          return {
+            framework: "vue",
+            sourceFile: parsed.sourceFile,
+            line: parsed.line,
+            column: parsed.column,
+            component: componentType?.name || componentType?.__name || componentType?.displayName,
+            method: "vue-inspector"
+          };
+        }
+      }
+      node = parentElementOrShadowHost(node);
+    }
+    return sawVue ? { framework: "vue", unavailableReason: "no-debug-info" } : null;
+  }
+  function svelteDebugProvenance(el) {
+    var node = el;
+    var sawSvelte = false;
+    for (var depth = 0; node && depth < 8; depth += 1) {
+      var meta = node.__svelte_meta;
+      if (meta) sawSvelte = true;
+      var loc = meta?.loc;
+      var sourceFile = loc && (loc.file || loc.filename);
+      var line = loc ? Number(loc.line) : NaN;
+      var column = loc ? Number(loc.column) : NaN;
+      if (sourceFile && isFinite(line)) {
+        return {
+          framework: "svelte",
+          sourceFile: String(sourceFile),
+          line,
+          column: isFinite(column) ? column : void 0,
+          component: typeof meta?.component === "string" ? meta.component : typeof meta?.name === "string" ? meta.name : void 0,
+          method: "svelte-meta"
+        };
+      }
+      node = parentElementOrShadowHost(node);
+    }
+    return sawSvelte ? { framework: "svelte", unavailableReason: "no-debug-info" } : null;
+  }
+  function knownUnlocatedFramework(el) {
+    var node = el;
+    for (var depth = 0; node && depth < 8; depth += 1) {
+      if (node.hasAttribute && node.attributes) {
+        var attributes = Array.from(node.attributes);
+        if (node.hasAttribute("ng-version") || attributes.some(function(attribute) {
+          return /^_ng(?:content|host)-/i.test(attribute.name);
+        })) {
+          return { framework: "angular", unavailableReason: "no-debug-info" };
+        }
+        if ((node.tagName ?? "").toLowerCase().indexOf("lightning-") === 0 || attributes.some(function(attribute) {
+          return /^lwc-[a-z0-9]+(?:-host)?$/i.test(attribute.name);
+        })) {
+          return { framework: "lwc", unavailableReason: "no-debug-info" };
+        }
+      }
+      node = parentElementOrShadowHost(node);
+    }
+    return null;
+  }
+  function frameworkDebugProvenance(el) {
+    var react = reactDebugProvenance(el);
+    if (react.sourceFile || react.unavailableReason === "no-debug-info") {
+      return react;
+    }
+    var vue = vueDebugProvenance(el);
+    if (vue) return vue;
+    var svelte = svelteDebugProvenance(el);
+    if (svelte) return svelte;
+    var knownUnlocated = knownUnlocatedFramework(el);
+    if (knownUnlocated) return knownUnlocated;
+    return { unavailableReason: "not-framework" };
+  }
+  function explicitDebugProvenance(el) {
+    var node = el;
+    var sourceNode = null;
+    for (var depth = 0; node && depth < 8; depth += 1) {
+      if (node.getAttribute && (node.getAttribute("data-source-file") || node.getAttribute("data-loc"))) {
+        sourceNode = node;
+        break;
+      }
+      node = parentElementOrShadowHost(node);
+    }
+    if (!sourceNode) return null;
+    var sourceFile = sourceNode.getAttribute("data-source-file");
+    var lineText = sourceNode.getAttribute("data-source-line");
+    var columnText = sourceNode.getAttribute("data-source-column");
+    var dataLoc = sourceNode.getAttribute("data-loc");
+    if (!sourceFile && dataLoc) {
+      var parsed = parseFrameworkDataLoc(dataLoc);
+      if (parsed) {
+        sourceFile = parsed.sourceFile;
+        lineText = String(parsed.line);
+        columnText = parsed.column !== void 0 ? String(parsed.column) : null;
+      }
+    }
+    if (!sourceFile) return null;
+    var line = lineText ? parseInt(lineText, 10) : void 0;
+    var column = columnText ? parseInt(columnText, 10) : void 0;
+    var declaredFramework = sourceNode.getAttribute("data-source-framework");
+    var declaredMethod = sourceNode.getAttribute("data-source-method");
+    return {
+      framework: declaredFramework === "react" || declaredFramework === "vue" || declaredFramework === "svelte" || declaredFramework === "angular" || declaredFramework === "lwc" || declaredFramework === "html" ? declaredFramework : "html",
+      sourceFile,
+      line: line !== void 0 && isFinite(line) ? line : void 0,
+      column: column !== void 0 && isFinite(column) ? column : void 0,
+      component: sourceNode.getAttribute("data-component-name") || void 0,
+      method: declaredMethod === "debug-source" || declaredMethod === "debug-stack" || declaredMethod === "debug-stack-remapped" || declaredMethod === "vue-inspector" || declaredMethod === "svelte-meta" ? declaredMethod : "data-attribute"
+    };
+  }
+  function elementDebugProvenance(el) {
+    var framework = frameworkDebugProvenance(el);
+    var explicit = explicitDebugProvenance(el);
+    if (!explicit) return framework;
+    explicit.framework = explicit.framework === "html" && framework.framework ? framework.framework : explicit.framework;
+    explicit.ownerSourceFile = framework.ownerSourceFile;
+    explicit.ownerLine = framework.ownerLine;
+    explicit.ownerColumn = framework.ownerColumn;
+    explicit.ownerComponentName = framework.ownerComponentName;
+    explicit.ownerMethod = framework.ownerMethod;
+    explicit.ownerKey = framework.ownerKey;
+    return explicit;
+  }
+
+  // app/components/design/bridge/native-region-export.ts
+  var NATIVE_REGION_EXPORT_ATTRIBUTE = "data-an-native-region-export";
+  var NATIVE_EDITOR_VIEWPORT_CLIP_RULE = \`html:not([data-agent-native-interact]):not([\${NATIVE_REGION_EXPORT_ATTRIBUTE}]){overflow:clip}\`;
 
   // app/components/design/bridge/runtime-layer-snapshot.ts
   var RUNTIME_LAYER_SNAPSHOT_MAX_CHARS = 2e6;
@@ -3475,305 +3943,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     if (window.__agentNativeSourceProvenance) {
       window.__agentNativeSourceProvenance = sourceDocumentProvenanceSnapshot;
     }
-    var PROVENANCE_NOISE_SEGMENTS = {
-      node_modules: true,
-      dist: true,
-      build: true,
-      ".next": true,
-      public: true,
-      ".vite": true
-    };
-    var PROVENANCE_REACT_RUNTIME_MODULE_RE = /^(?:react|(?:react[-_])?jsx(?:-dev)?-runtime)(?:\\.development|\\.production(?:\\.min)?)?\\.(?:m?js|cjs)$/;
-    var PROVENANCE_VITE_DEPS_SEGMENT_RE = /^deps(?:_|$)/;
-    function isProvenanceNoisePath(path, localServedOutput) {
-      var segments = path.split("/");
-      for (var i = 0; i < segments.length - 1; i += 1) {
-        if (PROVENANCE_VITE_DEPS_SEGMENT_RE.test(segments[i]) && PROVENANCE_REACT_RUNTIME_MODULE_RE.test(segments[i + 1])) {
-          return true;
-        }
-      }
-      for (var i = 0; i < segments.length; i += 1) {
-        var segment = segments[i];
-        if (localServedOutput && (segment === "dist" || segment === "build")) {
-          continue;
-        }
-        if (PROVENANCE_NOISE_SEGMENTS[segment]) return true;
-        if (segment === "_next" && segments[i + 1] === "static") return true;
-      }
-      return false;
-    }
-    function resolveProvenanceFrameUrl(rawUrl) {
-      if (rawUrl.indexOf("webpack-internal:///") === 0) {
-        var webpackPath = rawUrl.slice("webpack-internal:///".length).replace(/^\\.\\//, "");
-        return webpackPath ? { sourceFile: webpackPath, localServedOutput: false } : null;
-      }
-      try {
-        var baseUrl = typeof document !== "undefined" ? document.baseURI : void 0;
-        var url = baseUrl ? new URL(rawUrl, baseUrl) : new URL(rawUrl);
-        var path = decodeURIComponent(url.pathname);
-        var localServedOutput = path.indexOf("/@fs/") === 0;
-        if (path.indexOf("/@fs/") === 0) {
-          path = path.slice("/@fs".length);
-        } else if (url.protocol !== "file:") {
-          path = path.replace(/^\\/+/, "");
-        }
-        return path ? {
-          sourceFile: path,
-          servedUrl: url.href,
-          localServedOutput
-        } : null;
-      } catch (_error) {
-        return null;
-      }
-    }
-    var PROVENANCE_STACK_FRAME_RE = /^\\s*at\\s+(?:([^\\s(]+)\\s+\\()?([^()\\s][^()]*?):(\\d+):(\\d+)\\)?\\s*$/;
-    function parseProvenanceStackFrame(lineText) {
-      var match = PROVENANCE_STACK_FRAME_RE.exec(lineText);
-      if (!match) return null;
-      var resolved = resolveProvenanceFrameUrl(match[2]);
-      if (!resolved) return null;
-      if (isProvenanceNoisePath(resolved.sourceFile, resolved.localServedOutput)) {
-        return null;
-      }
-      var line = parseInt(match[3], 10);
-      var column = parseInt(match[4], 10);
-      if (!isFinite(line) || !isFinite(column)) return null;
-      return {
-        sourceFile: resolved.sourceFile,
-        line,
-        column,
-        functionName: match[1] || void 0,
-        servedUrl: resolved.servedUrl,
-        localServedOutput: resolved.localServedOutput
-      };
-    }
-    function fiberDebugLocation(fiber) {
-      var source = fiber._debugSource || fiber._debugInfo && fiber._debugInfo.source || fiber.stateNode && fiber.stateNode._debugSource || fiber.elementType && fiber.elementType._debugSource;
-      if (source && source.fileName) {
-        return {
-          sourceFile: source.fileName,
-          line: source.lineNumber,
-          column: source.columnNumber,
-          structured: true
-        };
-      }
-      var stack = fiber._debugStack && fiber._debugStack.stack || fiber._debugInfo && fiber._debugInfo.stack || fiber.stateNode && fiber.stateNode._debugStack && fiber.stateNode._debugStack.stack;
-      if (!stack) return null;
-      var lines = String(stack).split("\\n");
-      for (var index = 0; index < lines.length; index += 1) {
-        var parsed = parseProvenanceStackFrame(lines[index]);
-        if (parsed) {
-          return {
-            sourceFile: parsed.sourceFile,
-            line: parsed.line,
-            column: parsed.column,
-            functionName: parsed.functionName,
-            structured: false,
-            servedUrl: parsed.servedUrl
-          };
-        }
-      }
-      return null;
-    }
-    function parentElementOrShadowHost(node) {
-      if (!node) return null;
-      if (node.parentElement) return node.parentElement;
-      if (typeof node.getRootNode !== "function") return null;
-      var rootNode = node.getRootNode();
-      var isShadowRoot = rootNode && typeof rootNode.host !== "undefined" && typeof rootNode.mode === "string";
-      return isShadowRoot && rootNode.host ? rootNode.host : null;
-    }
-    var reactDebugProvenanceCache = typeof WeakMap !== "undefined" ? /* @__PURE__ */ new WeakMap() : null;
-    var REACT_FIBER_KEY_PREFIXES = [
-      "__reactFiber$",
-      "__reactInternalInstance$",
-      "__reactInternalFiberCurrent$",
-      "__reactInternalFiber$"
-    ];
-    function reactFiberOf(el) {
-      var keys = Object.getOwnPropertyNames(el);
-      var fallback = null;
-      for (var i = 0; i < keys.length; i += 1) {
-        for (var j = 0; j < REACT_FIBER_KEY_PREFIXES.length; j += 1) {
-          if (keys[i].indexOf(REACT_FIBER_KEY_PREFIXES[j]) === 0) {
-            var fiber = el[keys[i]];
-            if (!fallback) fallback = fiber;
-            if (fiber && fiber._debugSource) return fiber;
-          }
-        }
-      }
-      return fallback;
-    }
-    function reactDebugProvenance(el) {
-      var cached = reactDebugProvenanceCache?.get(el);
-      if (cached !== void 0 && (cached.method === "debug-source" || cached.method === "debug-stack-remapped")) {
-        return cached;
-      }
-      var leafFiber = reactFiberOf(el);
-      if (!leafFiber) return { unavailableReason: "not-framework" };
-      var elementLocation = fiberDebugLocation(leafFiber);
-      var componentFiber = null;
-      var fiber = leafFiber.return || leafFiber.parent || leafFiber._debugOwner;
-      for (var depth = 0; fiber && depth < 12; depth += 1) {
-        if (!componentFiber && typeof fiber.type === "function") {
-          componentFiber = fiber;
-        }
-        if (componentFiber) break;
-        fiber = fiber.return || fiber.parent || fiber._debugOwner;
-      }
-      if (!elementLocation) {
-        return { framework: "react", unavailableReason: "no-debug-info" };
-      }
-      var componentName = componentFiber && componentFiber.type && (componentFiber.type.displayName || componentFiber.type.name) || elementLocation.functionName || elementLocation.sourceFile.split("/").pop()?.split(".")[0] || void 0;
-      var provenance = {
-        framework: "react",
-        sourceFile: elementLocation.sourceFile,
-        line: elementLocation.line,
-        column: elementLocation.column,
-        component: componentName,
-        method: elementLocation.structured ? "debug-source" : "debug-stack"
-      };
-      if (componentFiber) {
-        var ownerLocation = fiberDebugLocation(componentFiber);
-        if (ownerLocation) {
-          provenance.ownerSourceFile = ownerLocation.sourceFile;
-          provenance.ownerLine = ownerLocation.line;
-          provenance.ownerColumn = ownerLocation.column;
-          provenance.ownerComponentName = componentName;
-          provenance.ownerMethod = ownerLocation.structured ? "debug-source" : "debug-stack";
-        }
-        if (typeof componentFiber.key === "string" && componentFiber.key) {
-          provenance.ownerKey = componentFiber.key;
-        }
-      }
-      reactDebugProvenanceCache?.set(el, provenance);
-      return provenance;
-    }
-    var sourceMapPromiseCache = typeof Map !== "undefined" ? /* @__PURE__ */ new Map() : null;
-    function unavailableProvenanceValue() {
-      return null;
-    }
-    function sourceMapRequestFailure(_error) {
-      return unavailableProvenanceValue();
-    }
-    function sourceMapUrlForFrame(servedUrl) {
-      if (!servedUrl) return null;
-      try {
-        var baseUrl = typeof document !== "undefined" ? document.baseURI : void 0;
-        var url = baseUrl ? new URL(servedUrl, baseUrl) : new URL(servedUrl);
-        if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-        url.pathname = url.pathname + ".map";
-        return url.href;
-      } catch (_error) {
-        return unavailableProvenanceValue();
-      }
-    }
-    function loadProvenanceSourceMap(servedUrl) {
-      var mapUrl = sourceMapUrlForFrame(servedUrl);
-      if (!mapUrl) return Promise.resolve(null);
-      var cached = sourceMapPromiseCache?.get(mapUrl);
-      if (cached) return cached;
-      var request = fetch(mapUrl, { credentials: "same-origin" }).then(function(response) {
-        return response.ok ? response.json() : null;
-      }).catch(sourceMapRequestFailure);
-      sourceMapPromiseCache?.set(mapUrl, request);
-      return request;
-    }
-    function sourceFileFromSourceMap(source, mapUrl, sourceRoot) {
-      if (typeof source !== "string" || !source) return null;
-      try {
-        if (!(typeof sourceRoot === "string" && sourceRoot)) {
-          var mapPath = decodeURIComponent(new URL(mapUrl).pathname);
-          var servedModulePath = mapPath.endsWith(".map") ? mapPath.slice(0, -4).replace(/^\\/+/, "") : "";
-          var mappedSourcePath = decodeURIComponent(source).replace(/^\\/+/, "");
-          if (servedModulePath && mappedSourcePath === servedModulePath) {
-            return mappedSourcePath;
-          }
-        }
-        var base = typeof sourceRoot === "string" && sourceRoot ? new URL(sourceRoot, mapUrl) : new URL(".", mapUrl);
-        var sourceUrl = new URL(source, base);
-        return resolveProvenanceFrameUrl(sourceUrl.href)?.sourceFile || null;
-      } catch (_error) {
-        return unavailableProvenanceValue();
-      }
-    }
-    function traceMappedProvenanceLocation(location, map, mapUrl) {
-      if (!location || !map || typeof map !== "object") return null;
-      try {
-        var original = originalPositionFor(new TraceMap(map), {
-          line: location.line,
-          column: Math.max(0, Number(location.column || 1) - 1)
-        });
-        if (!original || typeof original.source !== "string" || !Number.isFinite(original.line) || !Number.isFinite(original.column)) {
-          return null;
-        }
-        var sourceFile = sourceFileFromSourceMap(
-          original.source,
-          mapUrl,
-          map.sourceRoot
-        );
-        if (!sourceFile) return null;
-        return {
-          sourceFile,
-          line: original.line,
-          column: original.column + 1,
-          functionName: original.name || location.functionName,
-          structured: false,
-          servedUrl: void 0
-        };
-      } catch (_error) {
-        return unavailableProvenanceValue();
-      }
-    }
-    function remapProvenanceLocation(location) {
-      if (!location || location.structured || !location.servedUrl) {
-        return Promise.resolve(null);
-      }
-      var mapUrl = sourceMapUrlForFrame(location.servedUrl);
-      if (!mapUrl) return Promise.resolve(null);
-      return loadProvenanceSourceMap(location.servedUrl).then(function(map) {
-        return traceMappedProvenanceLocation(location, map, mapUrl);
-      });
-    }
-    function remapReactElementProvenance(el, provenance) {
-      if (provenance.framework !== "react" || !provenance.sourceFile && !provenance.ownerSourceFile) {
-        return Promise.resolve(null);
-      }
-      var leafFiber = reactFiberOf(el);
-      if (!leafFiber) return Promise.resolve(null);
-      var leafLocation = fiberDebugLocation(leafFiber);
-      var componentFiber = null;
-      var fiber = leafFiber.return || leafFiber.parent || leafFiber._debugOwner;
-      for (var depth = 0; fiber && depth < 12; depth += 1) {
-        if (typeof fiber.type === "function") {
-          componentFiber = fiber;
-          break;
-        }
-        fiber = fiber.return || fiber.parent || fiber._debugOwner;
-      }
-      var ownerLocation = componentFiber ? fiberDebugLocation(componentFiber) : null;
-      return Promise.all([
-        provenance.method === "debug-stack" ? remapProvenanceLocation(leafLocation) : Promise.resolve(null),
-        provenance.ownerMethod === "debug-stack" ? remapProvenanceLocation(ownerLocation) : Promise.resolve(null)
-      ]).then(function([mappedLeaf, mappedOwner]) {
-        if (!mappedLeaf && !mappedOwner) return null;
-        var next = { ...provenance };
-        if (mappedLeaf) {
-          next.sourceFile = mappedLeaf.sourceFile;
-          next.line = mappedLeaf.line;
-          next.column = mappedLeaf.column;
-          next.method = "debug-stack-remapped";
-        }
-        if (mappedOwner) {
-          next.ownerSourceFile = mappedOwner.sourceFile;
-          next.ownerLine = mappedOwner.line;
-          next.ownerColumn = mappedOwner.column;
-          next.ownerMethod = "debug-stack-remapped";
-        }
-        reactDebugProvenanceCache?.set(el, next);
-        return next;
-      });
-    }
     function remapReactDocumentProvenance() {
       if (!runtimeLayerSnapshotEnabled || !document.body) return;
       var elements = Array.prototype.slice.call(
@@ -3790,155 +3959,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       void Promise.all(pending).then(function(results) {
         if (results.some(Boolean)) scheduleRuntimeLayerSnapshot();
       });
-    }
-    function parseFrameworkDataLoc(value) {
-      var lastColon = value.lastIndexOf(":");
-      if (lastColon < 0) return null;
-      var lastPart = value.slice(lastColon + 1);
-      if (!/^\\d+$/.test(lastPart)) return null;
-      var beforeLast = value.slice(0, lastColon);
-      var previousColon = beforeLast.lastIndexOf(":");
-      var previousPart = previousColon >= 0 ? beforeLast.slice(previousColon + 1) : "";
-      var hasColumn = /^\\d+$/.test(previousPart);
-      var sourceFile = (hasColumn ? beforeLast.slice(0, previousColon) : beforeLast).trim();
-      var line = parseInt(hasColumn ? previousPart : lastPart, 10);
-      var column = hasColumn ? parseInt(lastPart, 10) : void 0;
-      if (!sourceFile || !isFinite(line)) return null;
-      if (column !== void 0 && !isFinite(column)) return null;
-      return { sourceFile, line, column };
-    }
-    function vueDebugProvenance(el) {
-      var node = el;
-      var sawVue = false;
-      for (var depth = 0; node && depth < 8; depth += 1) {
-        var vnode = node.__vnode;
-        var component = node.__vueParentComponent;
-        if (vnode || component) sawVue = true;
-        var inspector = vnode && vnode.props && typeof vnode.props.__v_inspector === "string" ? vnode.props.__v_inspector : null;
-        if (inspector) {
-          var parsed = parseFrameworkDataLoc(inspector);
-          if (parsed) {
-            var componentType = component && component.type || vnode && vnode.type;
-            return {
-              framework: "vue",
-              sourceFile: parsed.sourceFile,
-              line: parsed.line,
-              column: parsed.column,
-              component: componentType && (componentType.name || componentType.__name || componentType.displayName),
-              method: "vue-inspector"
-            };
-          }
-        }
-        node = parentElementOrShadowHost(node);
-      }
-      return sawVue ? { framework: "vue", unavailableReason: "no-debug-info" } : null;
-    }
-    function svelteDebugProvenance(el) {
-      var node = el;
-      var sawSvelte = false;
-      for (var depth = 0; node && depth < 8; depth += 1) {
-        var meta = node.__svelte_meta;
-        if (meta) sawSvelte = true;
-        var loc = meta && meta.loc;
-        var sourceFile = loc && (loc.file || loc.filename);
-        var line = loc && Number(loc.line);
-        var column = loc && Number(loc.column);
-        if (sourceFile && isFinite(line)) {
-          return {
-            framework: "svelte",
-            sourceFile: String(sourceFile),
-            line,
-            column: isFinite(column) ? column : void 0,
-            component: typeof meta.component === "string" ? meta.component : typeof meta.name === "string" ? meta.name : void 0,
-            method: "svelte-meta"
-          };
-        }
-        node = parentElementOrShadowHost(node);
-      }
-      return sawSvelte ? { framework: "svelte", unavailableReason: "no-debug-info" } : null;
-    }
-    function knownUnlocatedFramework(el) {
-      var node = el;
-      for (var depth = 0; node && depth < 8; depth += 1) {
-        if (node.getAttribute && node.attributes) {
-          var tagName = typeof node.tagName === "string" ? node.tagName.toLowerCase() : "";
-          if (node.hasAttribute("ng-version") || Array.prototype.some.call(node.attributes, function(attribute) {
-            return /^_ng(?:content|host)-/i.test(attribute.name);
-          })) {
-            return { framework: "angular", unavailableReason: "no-debug-info" };
-          }
-          if (tagName.indexOf("lightning-") === 0 || Array.prototype.some.call(node.attributes, function(attribute) {
-            return /^lwc-[a-z0-9]+(?:-host)?$/i.test(attribute.name);
-          })) {
-            return { framework: "lwc", unavailableReason: "no-debug-info" };
-          }
-        }
-        node = parentElementOrShadowHost(node);
-      }
-      return null;
-    }
-    function frameworkDebugProvenance(el) {
-      var react = reactDebugProvenance(el);
-      if (react.sourceFile || react.unavailableReason === "no-debug-info") {
-        return react;
-      }
-      var vue = vueDebugProvenance(el);
-      if (vue) return vue;
-      var svelte = svelteDebugProvenance(el);
-      if (svelte) return svelte;
-      var knownUnlocated = knownUnlocatedFramework(el);
-      if (knownUnlocated) return knownUnlocated;
-      return { unavailableReason: "not-framework" };
-    }
-    function explicitDebugProvenance(el) {
-      var node = el;
-      var sourceNode = null;
-      for (var depth = 0; node && depth < 8; depth += 1) {
-        if (node.getAttribute && (node.getAttribute("data-source-file") || node.getAttribute("data-loc"))) {
-          sourceNode = node;
-          break;
-        }
-        node = parentElementOrShadowHost(node);
-      }
-      if (!sourceNode) return null;
-      var sourceFile = sourceNode.getAttribute("data-source-file");
-      var lineText = sourceNode.getAttribute("data-source-line");
-      var columnText = sourceNode.getAttribute("data-source-column");
-      var dataLoc = sourceNode.getAttribute("data-loc");
-      if (!sourceFile && dataLoc) {
-        var parsed = parseFrameworkDataLoc(dataLoc);
-        if (parsed) {
-          sourceFile = parsed.sourceFile;
-          lineText = String(parsed.line);
-          columnText = parsed.column !== void 0 ? String(parsed.column) : null;
-        }
-      }
-      if (!sourceFile) return null;
-      var line = lineText ? parseInt(lineText, 10) : void 0;
-      var column = columnText ? parseInt(columnText, 10) : void 0;
-      var declaredFramework = sourceNode.getAttribute("data-source-framework");
-      var declaredMethod = sourceNode.getAttribute("data-source-method");
-      return {
-        framework: declaredFramework === "react" || declaredFramework === "vue" || declaredFramework === "svelte" || declaredFramework === "angular" || declaredFramework === "lwc" || declaredFramework === "html" ? declaredFramework : "html",
-        sourceFile,
-        line: line !== void 0 && isFinite(line) ? line : void 0,
-        column: column !== void 0 && isFinite(column) ? column : void 0,
-        component: sourceNode.getAttribute("data-component-name") || void 0,
-        method: declaredMethod === "debug-source" || declaredMethod === "debug-stack" || declaredMethod === "debug-stack-remapped" || declaredMethod === "vue-inspector" || declaredMethod === "svelte-meta" ? declaredMethod : "data-attribute"
-      };
-    }
-    function elementDebugProvenance(el) {
-      var framework = frameworkDebugProvenance(el);
-      var explicit = explicitDebugProvenance(el);
-      if (!explicit) return framework;
-      explicit.framework = explicit.framework === "html" && framework.framework ? framework.framework : explicit.framework;
-      explicit.ownerSourceFile = framework.ownerSourceFile;
-      explicit.ownerLine = framework.ownerLine;
-      explicit.ownerColumn = framework.ownerColumn;
-      explicit.ownerComponentName = framework.ownerComponentName;
-      explicit.ownerMethod = framework.ownerMethod;
-      explicit.ownerKey = framework.ownerKey;
-      return explicit;
     }
     var runtimeLayerSnapshotTimer = null;
     var runtimeLayerSnapshotMaxTimer = null;
@@ -7147,6 +7167,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         runtimeSourceId: runtimeSourceId || void 0,
         repeat: repeatInstanceInfo(el) || void 0,
         hasOwnText: hasOwnTextContent(el),
+        textFromData: el.getAttribute(TEXT_FROM_DATA_ATTRIBUTE) || void 0,
         wholeTextStyleRoot: isWholeTextStyleRoot(el),
         pendingNodeId: pendingNodeId || void 0,
         selector: getSelector(el),
@@ -24306,6 +24327,15 @@ export const editorChromeBridgeScript: string = `"use strict";
               postElementSelect(selectedEl, e);
             }
           }
+        }
+        return;
+      }
+      if (target.closest("[" + TEXT_FROM_DATA_ATTRIBUTE + "]") || target.querySelector("[" + TEXT_FROM_DATA_ATTRIBUTE + "]")) {
+        var dataTextFallback = selectionTargetForHit(target);
+        if (dataTextFallback && !isLayerInteractionBlocked(dataTextFallback)) {
+          selectedEl = dataTextFallback;
+          positionOverlay(selectionOverlay, selectedEl);
+          postElementSelect(selectedEl, e);
         }
         return;
       }
