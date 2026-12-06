@@ -10,9 +10,6 @@ import {
 } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// react-router 8.4 moved `navigation` and `revalidation` off the data router
-// state context into a separate UNSAFE_DataRouterNavigationContext. The
-// version in this repo's catalog predates it, so stand the new export in.
 const { NavigationContext } = vi.hoisted(() => ({
   NavigationContext: { current: null as unknown },
 }));
@@ -39,6 +36,7 @@ function jsonResponse(body: unknown): Response {
 async function flush() {
   await Promise.resolve();
   await Promise.resolve();
+  // fixed-sleep-ok: yields one macrotask so the queued React effects and fetches settle
   await new Promise((resolve) => setTimeout(resolve, 0));
 }
 
@@ -73,7 +71,7 @@ function makeFetch(initialState: Record<string, unknown>) {
       }
       return jsonResponse({ ok: true });
     }
-    const batch = href.split("/_agent-native/application-state?keys=")[1];
+    const batch = href.split("/_agent-native/application-state?keys=").at(1);
     if (batch !== undefined) {
       const keys = batch.split(",").map(decodeURIComponent);
       const values: Record<string, unknown> = {};
@@ -83,12 +81,11 @@ function makeFetch(initialState: Record<string, unknown>) {
         missing: keys.filter((key) => !(key in values)),
       });
     }
-    const key = href.split("/_agent-native/application-state/")[1] ?? "";
+    const key = href.split("/_agent-native/application-state/").at(1) ?? "";
     return jsonResponse(state[key] ?? null);
   });
 }
 
-// The 8.4+ shape of the state context: no `navigation`, no `revalidation`.
 const stateContextValue = {
   historyAction: "POP",
   location: { pathname: "/" },

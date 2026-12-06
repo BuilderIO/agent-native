@@ -494,20 +494,26 @@ interface RouterNavigationValue {
   revalidation?: string;
 }
 
-// react-router 8.4 moved `navigation` and `revalidation` off the data router
-// state context into UNSAFE_DataRouterNavigationContext. Read it when the
-// installed react-router exports it; otherwise keep reading the state context.
-const DataRouterNavigationContext: Context<
+function readDataRouterNavigationContext(): Context<
   RouterNavigationValue | null | undefined
-> =
-  (
-    ReactRouter as {
-      UNSAFE_DataRouterNavigationContext?: Context<
-        RouterNavigationValue | null | undefined
-      >;
-    }
-  ).UNSAFE_DataRouterNavigationContext ??
-  createContext<RouterNavigationValue | null | undefined>(undefined);
+> {
+  const fallback = () =>
+    createContext<RouterNavigationValue | null | undefined>(undefined);
+  try {
+    const exported = (
+      ReactRouter as {
+        UNSAFE_DataRouterNavigationContext?: Context<
+          RouterNavigationValue | null | undefined
+        >;
+      }
+    ).UNSAFE_DataRouterNavigationContext;
+    return exported ?? fallback();
+  } catch {
+    return fallback();
+  }
+}
+
+const DataRouterNavigationContext = readDataRouterNavigationContext();
 
 export function useAgentRouteState<
   NavigationState,
