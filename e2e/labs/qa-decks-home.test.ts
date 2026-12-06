@@ -19,7 +19,9 @@ await test("decks home QA preset is read-only and checks folders and suggested t
           '.d2-folders-list, [data-testid="sidebar-folders-empty-state"]',
     ),
   );
-  const actions = target.steps.filter((step) => "action" in step);
+  const actions = target.steps.flatMap((step) =>
+    "action" in step ? [step] : [],
+  );
   assert.deepEqual(
     actions.map((step) => [step.action, step.method]),
     [
