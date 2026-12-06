@@ -22,10 +22,7 @@ const homeRoute = readFileSync(join(root, homeRoutePath), "utf8");
 function checkHome(source: string, routeSource = homeRoute) {
   const fixture = mkdtempSync(join(tmpdir(), "chat-ui-guard-"));
   try {
-    for (const directory of [
-      "packages/dispatch/src/components/layout",
-      "packages/desktop-app/src/renderer/components",
-    ]) {
+    for (const directory of ["packages/dispatch/src/components/layout"]) {
       mkdirSync(join(fixture, directory), { recursive: true });
     }
     for (const file of [
