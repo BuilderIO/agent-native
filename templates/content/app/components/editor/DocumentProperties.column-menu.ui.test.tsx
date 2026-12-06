@@ -37,10 +37,12 @@ vi.mock("@/hooks/use-document-properties", async (importOriginal) => {
   };
 });
 
+import { useViewChangeAfterPaint } from "./database/after-next-paint";
 import type { DatabaseFilter, DatabaseSort } from "./database/types";
 import { PropertyManagementPopover, TYPE_ICONS } from "./DocumentProperties";
 
 type ActEnvironment = { IS_REACT_ACT_ENVIRONMENT?: boolean };
+type View = { id: string; sorts: DatabaseSort[]; filters: DatabaseFilter[] };
 
 const effort: DocumentProperty = {
   definition: {
@@ -75,14 +77,18 @@ function shown() {
 }
 
 function Header({ initialSorts = [] }: { initialSorts?: DatabaseSort[] }) {
-  const [sorts, setSorts] = useState(initialSorts);
-  const [filters, setFilters] = useState<DatabaseFilter[]>([]);
+  const [view, setView] = useState<View>({
+    id: "view",
+    sorts: initialSorts,
+    filters: [],
+  });
+  const changeView = useViewChangeAfterPaint<View>(view.id, setView);
   return (
     <>
       <output>
         {[
-          ...sorts.map((sort) => `${sort.key} ${sort.direction}`),
-          ...filters.map((filter) => `${filter.key} ${filter.operator}`),
+          ...view.sorts.map((sort) => `${sort.key} ${sort.direction}`),
+          ...view.filters.map((filter) => `${filter.key} ${filter.operator}`),
         ].join(", ")}
       </output>
       <PropertyManagementPopover
@@ -90,10 +96,20 @@ function Header({ initialSorts = [] }: { initialSorts?: DatabaseSort[] }) {
         documentId="document"
         databaseId="database"
         icon={TYPE_ICONS.number}
-        sorts={sorts}
-        filters={filters}
-        onSortsChange={setSorts}
-        onFiltersChange={setFilters}
+        sorts={view.sorts}
+        filters={view.filters}
+        onSortsChange={(change) =>
+          changeView((current) => ({
+            ...current,
+            sorts: change(current.sorts),
+          }))
+        }
+        onFiltersChange={(change) =>
+          changeView((current) => ({
+            ...current,
+            filters: change(current.filters),
+          }))
+        }
       />
     </>
   );

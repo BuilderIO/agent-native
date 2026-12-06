@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export const PAINT_WAIT_LIMIT_MS = 100;
 
@@ -18,18 +18,29 @@ export function afterNextPaint(apply: () => void) {
   );
 }
 
-export function useChoiceAfterPaint<T>(
-  value: T,
-  apply: ((next: T) => void) | undefined,
-) {
+export function useShownChoice<T>(value: T) {
   const [pending, setPending] = useState<{ next: T } | null>(null);
-  const choose = (next: T) => {
+  const show = (next: T) => {
     const choice = { next };
     setPending(choice);
-    afterNextPaint(() => {
-      apply?.(next);
-      setPending((current) => (current === choice ? null : current));
-    });
+    afterNextPaint(() =>
+      setPending((current) => (current === choice ? null : current)),
+    );
   };
-  return [pending ? pending.next : value, choose] as const;
+  return [pending ? pending.next : value, show] as const;
+}
+
+export function useViewChangeAfterPaint<View extends { id: string }>(
+  activeViewId: string,
+  update: (change: (view: View) => View) => void,
+) {
+  const latest = useRef({ activeViewId, update });
+  latest.current = { activeViewId, update };
+  return (change: (view: View) => View) =>
+    afterNextPaint(() => {
+      if (latest.current.activeViewId !== activeViewId) return;
+      latest.current.update((view) =>
+        view.id === activeViewId ? change(view) : view,
+      );
+    });
 }

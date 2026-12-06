@@ -86,8 +86,8 @@ describe("sort directions named for the column", () => {
           propertyType="date"
           sorts={[]}
           filters={[]}
-          onSortsChange={(sorts) => {
-            latest.sorts = sorts;
+          onSortsChange={(change) => {
+            latest.sorts = change(latest.sorts);
           }}
           onFiltersChange={() => {}}
         />
@@ -101,11 +101,9 @@ describe("sort directions named for the column", () => {
     expect(menuItemTexts()).not.toContain("Sort ascending");
 
     await click(menuItem("New → old"));
-    await vi.waitFor(() =>
-      expect(latest.sorts).toEqual([
-        { key: "due", label: "Due", direction: "desc" },
-      ]),
-    );
+    expect(latest.sorts).toEqual([
+      { key: "due", label: "Due", direction: "desc" },
+    ]);
   });
 
   it("names a checkbox sort's direction in the Sort menu and its hint", async () => {

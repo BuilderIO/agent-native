@@ -14,10 +14,12 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   useSession: () => ({ session: null }),
 }));
 
+import { useViewChangeAfterPaint } from "./after-next-paint";
 import { ColumnHeaderMenuContent } from "./DatabaseView";
 import type { DatabaseFilter, DatabaseSort } from "./types";
 
 type ActEnvironment = { IS_REACT_ACT_ENVIRONMENT?: boolean };
+type View = { id: string; sorts: DatabaseSort[]; filters: DatabaseFilter[] };
 
 function menuItem(text: string) {
   const match = [
@@ -32,14 +34,18 @@ function shown() {
 }
 
 function Table({ initialSorts = [] }: { initialSorts?: DatabaseSort[] }) {
-  const [sorts, setSorts] = useState(initialSorts);
-  const [filters, setFilters] = useState<DatabaseFilter[]>([]);
+  const [view, setView] = useState<View>({
+    id: "view",
+    sorts: initialSorts,
+    filters: [],
+  });
+  const changeView = useViewChangeAfterPaint<View>(view.id, setView);
   return (
     <>
       <output>
         {[
-          ...sorts.map((sort) => `${sort.key} ${sort.direction}`),
-          ...filters.map((filter) => `${filter.key} ${filter.operator}`),
+          ...view.sorts.map((sort) => `${sort.key} ${sort.direction}`),
+          ...view.filters.map((filter) => `${filter.key} ${filter.operator}`),
         ].join(", ")}
       </output>
       <DropdownMenu defaultOpen>
@@ -50,10 +56,20 @@ function Table({ initialSorts = [] }: { initialSorts?: DatabaseSort[] }) {
           columnKey="effort"
           label="Effort"
           propertyType="number"
-          sorts={sorts}
-          filters={filters}
-          onSortsChange={setSorts}
-          onFiltersChange={setFilters}
+          sorts={view.sorts}
+          filters={view.filters}
+          onSortsChange={(change) =>
+            changeView((current) => ({
+              ...current,
+              sorts: change(current.sorts),
+            }))
+          }
+          onFiltersChange={(change) =>
+            changeView((current) => ({
+              ...current,
+              filters: change(current.filters),
+            }))
+          }
         />
       </DropdownMenu>
     </>
@@ -66,15 +82,14 @@ async function choose(item: HTMLElement, result: string) {
   const before = shown();
   const order: string[] = [];
   const observer = new MutationObserver(() => {
-    if (
-      !order.includes("menu closed") &&
-      !document.querySelector('[role="menu"]')
-    ) {
-      order.push("menu closed");
-    }
-    if (!order.includes("table changed") && shown() !== before) {
-      order.push("table changed");
-    }
+    const menuClosed =
+      !order.some((step) => step.startsWith("menu")) &&
+      !document.querySelector('[role="menu"]');
+    const tableChanged =
+      !order.some((step) => step.includes("table")) && shown() !== before;
+    if (menuClosed && tableChanged) order.push("menu closed and table changed");
+    else if (menuClosed) order.push("menu closed");
+    else if (tableChanged) order.push("table changed");
   });
   observer.observe(document.body, {
     childList: true,
