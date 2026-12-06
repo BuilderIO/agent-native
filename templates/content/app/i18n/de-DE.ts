@@ -1779,6 +1779,12 @@ const exactEnglish = {
     suggestionRejectFailed: "Vorschlag konnte nicht abgelehnt werden",
     proposalAcceptFailed: "Vorschläge konnten nicht angenommen werden",
     proposalRejectFailed: "Vorschläge konnten nicht abgelehnt werden",
+    suggestionUndoAcceptFailed:
+      "Das Annehmen des Vorschlags konnte nicht rückgängig gemacht werden",
+    suggestionUndoAcceptEdited:
+      "Der Text wurde nach dem Annehmen bearbeitet, daher bleibt der Vorschlag angenommen. Ändere den Text selbst zurück.",
+    suggestionUndoAcceptDecidedAgain:
+      "Er wurde seitdem erneut geöffnet oder angenommen und bleibt daher, wie er ist.",
     suggestionDecisionReverted:
       "Er ist wieder offen. Alles, was Sie seitdem eingegeben haben, bleibt erhalten.",
     proposalDecisionReverted:

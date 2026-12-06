@@ -27,6 +27,7 @@ import {
   useCreateResourceSuggestionProposal,
   useDecideResourceSuggestion,
   useDecideResourceSuggestionProposal,
+  useReopenResourceSuggestion,
   useResourceSuggestions,
   useUpdateResourceSuggestion,
 } from "@agent-native/core/client/review";
@@ -127,6 +128,10 @@ import {
 } from "@/components/sidebar/select-content-space";
 import { Button } from "@/components/ui/button";
 import { flushDocumentPropertyWrites } from "@/hooks/document-property-persistence";
+import {
+  documentPropertyUndo,
+  documentPropertyUndoKey,
+} from "@/hooks/document-property-undo";
 import { useComments, type CommentThread } from "@/hooks/use-comments";
 import {
   useContentDatabaseRowView,
@@ -467,6 +472,16 @@ import {
   type SuggestionPresentationTransition,
   type SuggestionPresentationTransitions,
 } from "./suggestions/presentation-rebase";
+import {
+  acceptedPieces,
+  forgetAccept,
+  rememberAccept,
+  reopenFailureIsFinal,
+  settleAccept,
+  undoAfterAccept,
+  type UndoableAccept,
+  type UndoAfterAccept,
+} from "./suggestions/undo-accept";
 import { SyncedPageBanner } from "./SyncedPageBanner";
 import { T3AgentRequestSync } from "./T3AgentRequestSync";
 import {
@@ -502,6 +517,7 @@ import type {
   VisualEditorExternalContent,
   VisualEditorSelectionSnapshot,
   VisualEditorSuggestionPlacements,
+  VisualEditorTextSelection,
 } from "./VisualEditor";
 import { WidgetVisualEditorBoundary } from "./WidgetLoadDiagnostic";
 
@@ -3473,6 +3489,7 @@ function PageEditorSessionBody({
   const updateSuggestion = useUpdateResourceSuggestion();
   const decideSuggestion = useDecideResourceSuggestion();
   const decideSuggestionProposal = useDecideResourceSuggestionProposal();
+  const reopenSuggestion = useReopenResourceSuggestion();
   const suggestionsQuery = useResourceSuggestions(
     { resourceType: "document", resourceId: documentId },
     { enabled: !isLocalFileDocument && !mcpDirectoryWidgetReadOnly },
@@ -3805,8 +3822,40 @@ function PageEditorSessionBody({
     useState(false);
   const editorHistoryControllerRef =
     useRef<VisualEditorHistoryController | null>(null);
+  const undoableAcceptsRef = useRef<UndoableAccept[]>([]);
+  const reopeningAcceptRef = useRef(false);
+  const [reopeningAccept, setReopeningAccept] = useState(false);
+  const focusAfterReopenRef = useRef<VisualEditorTextSelection | null>(null);
+  const undoBeforeHistoryRef = useRef<() => boolean>(() => false);
+  const handleUndoBeforeHistory = useCallback(
+    () => undoBeforeHistoryRef.current(),
+    [],
+  );
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const owner = documentEditorEventOwner(event);
+      if (
+        event.defaultPrevented ||
+        (owner ? owner !== pageEditorOwner : host !== "page") ||
+        documentPropertyUndoKey(event) !== "undo" ||
+        documentPropertyUndo(queryClient).canUndo()
+      )
+        return;
+      if (undoBeforeHistoryRef.current()) event.preventDefault();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [host, pageEditorOwner, queryClient]);
   const editorSelectionControllerRef =
     useRef<VisualEditorSelectionController | null>(null);
+  useEffect(() => {
+    const kept = focusAfterReopenRef.current;
+    if (reopeningAccept || !kept) return;
+    focusAfterReopenRef.current = null;
+    const active = window.document.activeElement;
+    if (!active || active === window.document.body)
+      editorSelectionControllerRef.current?.focus(kept);
+  }, [reopeningAccept]);
   const pageActionsSelectionRef = useRef<VisualEditorSelectionSnapshot | null>(
     null,
   );
@@ -3837,6 +3886,7 @@ function PageEditorSessionBody({
       editorHistoryControllerDocumentIdRef.current = controller
         ? documentId
         : null;
+      undoableAcceptsRef.current = [];
       setEditorHistoryControllerReady(controller !== null);
     },
     [documentId],
@@ -11267,13 +11317,43 @@ function PageEditorSessionBody({
     setUtilityPanel("comments");
     setCommentsBrowseOpen(true);
   };
+  const rememberAcceptInEditor = (
+    key: string,
+    saved?: readonly ResourceSuggestion[],
+  ) => {
+    const controller = editorHistoryControllerRef.current;
+    if (
+      !controller ||
+      editorHistoryControllerDocumentIdRef.current !== documentId
+    )
+      return;
+    const pieces = acceptedPieces(saved ?? []);
+    if (saved && !pieces.length) return;
+    undoableAcceptsRef.current = rememberAccept(undoableAcceptsRef.current, {
+      key,
+      documentId,
+      pieces,
+      marker: controller.undoMarker(),
+      saving: !saved,
+    });
+  };
   useSuggestionDecisionView(documentId, {
     failed: (entry, error) => {
+      undoableAcceptsRef.current = forgetAccept(
+        undoableAcceptsRef.current,
+        entry.key,
+      );
       void suggestionsQuery.refetch();
       if (isSuggestionStaleActionError(error))
         showUnplaceableEdit(entry.members);
     },
     decided: (entry, decided) => {
+      if (entry.decision === "accepted")
+        undoableAcceptsRef.current = settleAccept(
+          undoableAcceptsRef.current,
+          entry.key,
+          acceptedPieces(decided),
+        );
       if (
         entry.decision === "accepted" &&
         decided.every((suggestion) => suggestion.status === "accepted")
@@ -11411,10 +11491,12 @@ function PageEditorSessionBody({
     members: ResourceSuggestion[],
   ) => {
     if (showInlineComments) setPreserveInlineReviewSpace(true);
+    const key = globalThis.crypto.randomUUID();
+    if (decision === "accepted") rememberAcceptInEditor(key);
     enqueueSuggestionDecision(
       documentId,
       {
-        key: globalThis.crypto.randomUUID(),
+        key,
         proposalId,
         decision,
         members,
@@ -11422,6 +11504,97 @@ function PageEditorSessionBody({
       },
       runQueuedDecision(documentId),
     );
+  };
+  const reopenAcceptInEditor = async (accept: UndoableAccept) => {
+    focusAfterReopenRef.current =
+      editorSelectionControllerRef.current?.captureTextSelection() ?? null;
+    reopeningAcceptRef.current = true;
+    setReopeningAccept(true);
+    try {
+      const left = [...accept.pieces];
+      const reopened: ResourceSuggestion[] = [];
+      let failure: { error: unknown } | null = null;
+      for (let piece = left.pop(); piece; piece = left.pop()) {
+        try {
+          const result = await reopenSuggestion.mutateAsync({
+            id: piece.id,
+            observedRevision: piece.revision,
+            idempotencyKey: `${accept.key}:${piece.id}`,
+          });
+          reopened.push(result.suggestion);
+        } catch (error) {
+          left.push(piece);
+          failure = { error };
+          break;
+        }
+      }
+      undoableAcceptsRef.current = settleAccept(
+        undoableAcceptsRef.current,
+        accept.key,
+        failure && reopenFailureIsFinal(failure.error) ? [] : left,
+      );
+      if (failure)
+        toast.error(t("editor.suggestionUndoAcceptFailed"), {
+          description: isSuggestionStaleActionError(failure.error)
+            ? t("editor.suggestionUndoAcceptEdited")
+            : (failure.error as { errorCode?: unknown } | null)?.errorCode ===
+                "suggestion_not_accepted"
+              ? t("editor.suggestionUndoAcceptDecidedAgain")
+              : (actionErrorMessage(failure.error) ?? t("empty.genericError")),
+        });
+      if (reopened.length)
+        setLocallyCreatedSuggestions((current) => {
+          const byId = new Map(current.map((item) => [item.id, item]));
+          for (const suggestion of reopened)
+            byId.set(suggestion.id, suggestion);
+          return [...byId.values()];
+        });
+      void suggestionsQuery.refetch();
+      void queryClient.invalidateQueries({
+        queryKey: [
+          "action",
+          "list-comments",
+          { documentId: accept.documentId },
+        ],
+      });
+      if (!reopened.length || accept.documentId !== documentId) return;
+      if (isSuggesting) {
+        suggestionDecisionGenerationRef.current += 1;
+        await refreshSuggestionDecisionDocument(true, "single-other");
+      } else if ((await requestCollabSync()).status !== "synced")
+        void queryClient.invalidateQueries(documentQueryFilter(documentId));
+    } finally {
+      reopeningAcceptRef.current = false;
+      setReopeningAccept(false);
+    }
+  };
+  const nextAcceptUndo = (): UndoAfterAccept => {
+    const controller = editorHistoryControllerRef.current;
+    if (
+      !controller ||
+      editorHistoryControllerDocumentIdRef.current !== documentId
+    )
+      return { kind: "history" };
+    return undoAfterAccept(
+      undoableAcceptsRef.current,
+      documentId,
+      controller.currentUndoMarker(),
+    );
+  };
+  const canUndoAccept =
+    reopeningAcceptRef.current || nextAcceptUndo().kind !== "history";
+  undoBeforeHistoryRef.current = () => {
+    if (reopeningAcceptRef.current) return true;
+    const next = nextAcceptUndo();
+    if (next.kind === "history") return false;
+    if (
+      next.kind === "reopen" &&
+      !suggestionDecisionInFlightRef.current &&
+      !proposalDecisionInFlightRef.current &&
+      queuedSuggestionDecisions(documentId).length === 0
+    )
+      void reopenAcceptInEditor(next.accept);
+    return true;
   };
   const suggestionDecisionQueued = (suggestionId: string) =>
     queuedSuggestionDecisions(documentId).some((entry) =>
@@ -11598,6 +11771,10 @@ function PageEditorSessionBody({
         ? "single-accepted"
         : "single-other",
     );
+    if (decision === "accepted")
+      rememberAcceptInEditor(globalThis.crypto.randomUUID(), [
+        result.suggestion,
+      ]);
   };
 
   const renderCommentsSidebar = (
@@ -11899,6 +12076,11 @@ function PageEditorSessionBody({
                 : current,
             );
           }
+          if (decision === "accepted")
+            rememberAcceptInEditor(
+              globalThis.crypto.randomUUID(),
+              result.suggestions,
+            );
         } catch (error) {
           if (
             decisionGeneration !== suggestionDecisionGenerationRef.current ||
@@ -12190,17 +12372,25 @@ function PageEditorSessionBody({
               host === "page" ? handleOpenToolbarBreadcrumb : undefined
             }
             canUndo={
-              isSuggesting
+              canUndoAccept ||
+              (isSuggesting
                 ? editorHistoryStateRef.current.canUndo
-                : editorHistoryState.canUndo
+                : editorHistoryState.canUndo)
             }
             canRedo={
-              isSuggesting
+              !reopeningAccept &&
+              (isSuggesting
                 ? editorHistoryStateRef.current.canRedo
-                : editorHistoryState.canRedo
+                : editorHistoryState.canRedo)
             }
-            onUndo={() => editorHistoryControllerRef.current?.undo()}
-            onRedo={() => editorHistoryControllerRef.current?.redo()}
+            onUndo={() => {
+              if (!undoBeforeHistoryRef.current())
+                editorHistoryControllerRef.current?.undo();
+            }}
+            onRedo={() => {
+              if (!reopeningAcceptRef.current)
+                editorHistoryControllerRef.current?.redo();
+            }}
             canSuggest={canSuggest}
             suggesting={isSuggesting}
             editorEscapeTargetRef={editorEscapeTargetRef}
@@ -12938,7 +13128,8 @@ function PageEditorSessionBody({
                                   !isStartingSuggestion &&
                                   !isSubmittingSuggestions &&
                                   !pendingSuggestionDecision &&
-                                  !pendingProposalDecision
+                                  !pendingProposalDecision &&
+                                  !reopeningAccept
                                 }
                                 directoryWidgetEditing={
                                   mcpDirectoryWidgetReadOnly &&
@@ -13005,6 +13196,7 @@ function PageEditorSessionBody({
                                   handleHistoryControllerChange
                                 }
                                 onHistoryStateChange={handleHistoryStateChange}
+                                onUndoBeforeHistory={handleUndoBeforeHistory}
                                 onSelectionControllerChange={
                                   handleSelectionControllerChange
                                 }
