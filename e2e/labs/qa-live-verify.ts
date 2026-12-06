@@ -149,12 +149,21 @@ async function bb<T>(method: string, url: string, body?: unknown): Promise<T> {
   const key = process.env.BROWSERBASE_API_KEY?.trim();
   if (!key)
     throw new Error("BROWSERBASE_API_KEY is required for provider=browserbase");
-  const res = await fetch(`${BB_API}${url}`, {
-    method,
-    headers: { "X-BB-API-Key": key, "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(30_000),
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${BB_API}${url}`, {
+      method,
+      headers: { "X-BB-API-Key": key, "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(30_000),
+    });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    const path = url.startsWith("/sessions/") ? "/sessions/:id" : url;
+    throw new Error(`Browserbase ${method} ${path}: ${detail}`, {
+      cause: err,
+    });
+  }
   const text = await res.text();
   if (!res.ok)
     throw new Error(
