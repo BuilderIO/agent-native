@@ -51,9 +51,11 @@ runs:
             // live deploy is already newer. Asking again for the newest on
             // main after a build lets a busy main refuse every build.
             let response;
+            let attempts = 0;
             let rateLimitAttempts = 0;
             let transientAttempts = 0;
-            while (true) {
+            while (attempts < 6) {
+              attempts += 1;
               try {
                 response = await fetch(`https://api.netlify.com/api/v1/sites/${encodeURIComponent(liveSiteId)}`, {
                   headers: { Authorization: `Bearer ${process.env.NETLIFY_AUTH_TOKEN}` },

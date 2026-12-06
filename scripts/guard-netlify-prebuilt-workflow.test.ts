@@ -1296,6 +1296,27 @@ describe("Netlify API rate-limit guard", () => {
       /Number\(response\.headers\.get\(['"]retry-after['"]\)\)/,
     );
   });
+
+  it("keeps app-workspace metadata reads valid in Node's TypeScript module mode", () => {
+    const workflow = readWorkflow(
+      ".github/workflows/deploy-community-app-workspace.yml",
+    );
+    const publish = (workflow.jobs as Record<string, Workflow>).publish;
+    const step = (publish.steps as Workflow[]).find(
+      (candidate) =>
+        candidate.name === "Point the runtime to the migrated database",
+    );
+    assert(step);
+    const command = String(step.run).match(
+      /node --experimental-strip-types --input-type=module <<'NODE'\n([\s\S]*?)\n\s*NODE/,
+    )?.[1];
+    assert(command);
+    execFileSync(
+      "node",
+      ["--experimental-strip-types", "--input-type=module", "--check"],
+      { input: command, stdio: ["pipe", "ignore", "pipe"] },
+    );
+  });
 });
 
 describe("production Netlify site concurrency guard", () => {
@@ -3358,6 +3379,12 @@ describe("production Netlify site concurrency guard", () => {
       const notices: string[] = [];
       const infos: string[] = [];
       const warnings: string[] = [];
+      const fixedNow = Date.parse("2026-12-06T00:00:00.000Z");
+      const FixedDate = class extends Date {
+        static now() {
+          return fixedNow;
+        }
+      };
       const delays: number[] = [];
       const drainedResponses: number[] = [];
       const fetched: Array<{ url: string; authorization: string }> = [];
@@ -3413,6 +3440,7 @@ describe("production Netlify site concurrency guard", () => {
         "process",
         "fetch",
         "setTimeout",
+        "Date",
         `return (async () => {\n${actionScript}\n})();`,
       ) as (...args: unknown[]) => Promise<void>;
       await run(
@@ -3440,6 +3468,7 @@ describe("production Netlify site concurrency guard", () => {
           delays.push(delay);
           resolve();
         },
+        FixedDate,
       );
       return {
         outputs,
@@ -3586,6 +3615,31 @@ describe("production Netlify site concurrency guard", () => {
     assert.equal(retryAfterLookup.fetched.length, 2);
     assert.deepEqual(retryAfterLookup.delays, [45_000]);
     assert.deepEqual(retryAfterLookup.drainedResponses, [429]);
+
+    const dateRetryAfterLookup = await runLiveCheck({
+      responses: [
+        {
+          status: 429,
+          headers: {
+            "retry-after": new Date(
+              Date.parse("2026-12-06T00:00:45.000Z"),
+            ).toUTCString(),
+          },
+        },
+        liveDeploy(liveTitle),
+      ],
+    });
+    assert.equal(dateRetryAfterLookup.outputs.current, "true");
+    assert.deepEqual(dateRetryAfterLookup.delays, [45_000]);
+
+    const cappedRetryAfterLookup = await runLiveCheck({
+      responses: [
+        { status: 429, headers: { "retry-after": "300" } },
+        liveDeploy(liveTitle),
+      ],
+    });
+    assert.deepEqual(cappedRetryAfterLookup.delays, [120_000]);
+
     const failedLookup = await runLiveCheck({ responses: [{ status: 503 }] });
     assert.equal(failedLookup.outputs.current, "false");
     assert.deepEqual(failedLookup.failures, [
@@ -3594,14 +3648,18 @@ describe("production Netlify site concurrency guard", () => {
     assert.equal(failedLookup.fetched.length, 3);
 
     const exhaustedRateLimit = await runLiveCheck({
-      responses: [{ status: 429 }],
+      responses: [
+        { status: 429 },
+        { status: 502 },
+        { status: 429 },
+        { status: 502 },
+        { status: 429 },
+        { status: 502 },
+      ],
     });
     assert.equal(exhaustedRateLimit.outputs.current, "false");
     assert.equal(exhaustedRateLimit.fetched.length, 6);
-    assert.deepEqual(
-      exhaustedRateLimit.drainedResponses,
-      [429, 429, 429, 429, 429],
-    );
+    assert.deepEqual(exhaustedRateLimit.drainedResponses, [429, 429, 429]);
 
     const deniedLookup = await runLiveCheck({ responses: [{ status: 401 }] });
     assert.deepEqual(deniedLookup.failures, [

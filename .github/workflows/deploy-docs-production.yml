@@ -309,7 +309,6 @@ jobs:
           : "${NETLIFY_AUTH_TOKEN:?NETLIFY_AUTH_TOKEN secret is required}"
           node <<'NODE'
           const fs = require('node:fs');
-          const { requestNetlifyApi } = await import('./scripts/netlify-api-request.ts');
 
           const sites = JSON.parse(
             fs.readFileSync('scripts/netlify-production-sites.json', 'utf8'),
@@ -388,6 +387,7 @@ jobs:
           }
 
           (async () => {
+            const { requestNetlifyApi } = await import('./scripts/netlify-api-request.ts');
             const siteUrl = `${api}/sites/${siteId}`;
             const current = await readJson(
               await fetchSiteWithRetry(siteUrl, 'Netlify docs site lookup'),
