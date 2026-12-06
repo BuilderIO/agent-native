@@ -8,6 +8,11 @@ import {
   readQaBuildEvidence,
   type QaBuildWitness,
 } from "./qa-build-evidence.ts";
+import {
+  prepareCalendarQaFixture,
+  shouldPrepareCalendarQaFixture,
+  type CalendarQaFixtureSeedResult,
+} from "./qa-calendar-fixture.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import {
   formatQaEmailLinkFailure,
@@ -800,6 +805,43 @@ async function main() {
     );
     if (buildEvidence.before) receipt.servedSha = buildEvidence.before.sha;
     await shot(page, "before");
+    if (shouldPrepareCalendarQaFixture(target.app, readOnlyMode)) {
+      await timed("prepare Calendar-2 QA calendar", async () => {
+        const settings = await callAction<{
+          displayTimeZones?: { id: string; role: string }[];
+        }>(page, "get-calendar-view-settings", {}, "GET");
+        const calendarFixture = await prepareCalendarQaFixture({
+          now: new Date(),
+          displayTimeZone:
+            settings.displayTimeZones?.find(({ role }) => role === "primary")
+              ?.id ?? null,
+          browserTimeZone: await page.evaluate(
+            () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+          ),
+          reload: async () => {
+            await page.reload({
+              waitUntil: "domcontentloaded",
+              timeout: 60_000,
+            });
+            await page
+              .locator('button[aria-label="Calendar view"]')
+              .waitFor({ state: "visible", timeout: 30_000 });
+          },
+          seed: (input) =>
+            callAction<CalendarQaFixtureSeedResult>(
+              page,
+              "seed-demo-calendar",
+              input,
+            ),
+        });
+        receipt.calendarFixture = {
+          created: calendarFixture.created,
+          calendarCount: calendarFixture.calendarCount,
+          eventCount: calendarFixture.eventCount,
+          refused: calendarFixture.refused,
+        };
+      });
+    }
     for (const [i, step] of (target.steps ?? []).entries()) {
       await timed(`step ${i + 1} ${JSON.stringify(step).slice(0, 120)}`, () =>
         runStep(page, step),
