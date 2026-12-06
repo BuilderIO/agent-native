@@ -1317,6 +1317,28 @@ describe("Netlify API rate-limit guard", () => {
       { input: command, stdio: ["pipe", "ignore", "pipe"] },
     );
   });
+
+  it("keeps the docs cutover lookup runnable in its CommonJS module mode", () => {
+    const workflow = readWorkflow(
+      ".github/workflows/deploy-docs-production.yml",
+    );
+    const jobs = workflow.jobs as Record<string, Workflow>;
+    const ownership = jobs["pause-netlify-builds"];
+    const step = (ownership.steps as Workflow[]).find(
+      (candidate) =>
+        candidate.name ===
+        "Disable the docs site's Git-connected Netlify builds",
+    );
+    assert(step);
+    const command = String(step.run).match(
+      /node <<'NODE'\n([\s\S]*?)\n\s*NODE/,
+    )?.[1];
+    assert(command);
+    execFileSync("node", ["--check"], {
+      input: command,
+      stdio: ["pipe", "ignore", "pipe"],
+    });
+  });
 });
 
 describe("production Netlify site concurrency guard", () => {
