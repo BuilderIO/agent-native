@@ -8,7 +8,6 @@ import {
   readQaBuildEvidence,
   type QaBuildWitness,
 } from "./qa-build-evidence.ts";
-import { qaUrlMatchesPattern } from "./qa-url-pattern.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import {
   formatQaEmailLinkFailure,
@@ -34,6 +33,7 @@ import {
   needsPersonAnnotation,
   qaAuthMode,
 } from "./qa-sign-in-selectors.ts";
+import { qaUrlMatchesPattern } from "./qa-url-pattern.ts";
 
 type Step =
   | { goto: string }

@@ -4,14 +4,12 @@ import test from "node:test";
 import { qaUrlMatchesPattern } from "./qa-url-pattern.ts";
 
 void test("matches anchored route patterns against pathname and query", () => {
-  const url = new URL(
-    "https://mail-2.agent-native.com/mail-2/home?split=other",
-  );
+  const url = new URL("https://labs.agent-native.com/mail-2/home?split=other");
 
   assert.equal(
     qaUrlMatchesPattern(
       url,
-      "https://mail-2.agent-native.com/mail-2",
+      "https://labs.agent-native.com/mail-2",
       String.raw`^/home\?split=other$`,
     ),
     true,
@@ -19,15 +17,15 @@ void test("matches anchored route patterns against pathname and query", () => {
   assert.equal(
     qaUrlMatchesPattern(
       url,
-      "https://mail-2.agent-native.com/mail-2",
+      "https://labs.agent-native.com/mail-2",
       String.raw`^/home\?split=inbox$`,
     ),
     false,
   );
   assert.equal(
     qaUrlMatchesPattern(
-      new URL("https://mail-2.agent-native.com/analytics-2/home?split=other"),
-      "https://mail-2.agent-native.com/mail-2",
+      new URL("https://labs.agent-native.com/analytics-2/home?split=other"),
+      "https://labs.agent-native.com/mail-2",
       String.raw`^/home\?split=other$`,
     ),
     false,

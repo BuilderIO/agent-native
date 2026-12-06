@@ -13,5 +13,5 @@ export function qaUrlMatchesPattern(
   }
 
   const path = url.pathname.slice(basePath.length) || "/";
-  return new RegExp(pattern).test(`${path}${url.search}`);
+  return new RegExp(pattern).test(`${path}${url.search}${url.hash}`);
 }
