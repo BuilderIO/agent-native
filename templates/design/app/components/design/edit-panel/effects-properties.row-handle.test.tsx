@@ -15,13 +15,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
 vi.mock("./field-primitives", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./field-primitives")>();
   return {
@@ -78,9 +71,7 @@ describe("EffectsProperties shadow row", () => {
       ),
     );
 
-    const rows = container.querySelectorAll<HTMLElement>(
-      '[data-inspector-layout="drag-paint-row"]',
-    );
+    const rows = container.querySelectorAll<HTMLElement>("div.group.grid");
     expect(rows).toHaveLength(2);
     for (const row of rows) {
       const handle = row.querySelector<HTMLElement>(

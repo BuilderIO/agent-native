@@ -96,6 +96,7 @@ import {
   isProviderInteractiveScope,
   runWithProviderInteractiveScope,
 } from "./provider-api/interactive-scope.js";
+import { ACTION_EXECUTION_FAILED_ERROR_CODE } from "./shared/action-error-codes.js";
 import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
 
@@ -337,10 +338,13 @@ export interface AgentActionStopOptions {
 
 export { ActionPostCommitError, isActionError, isActionPostCommitError };
 
+const authoredActionErrors = new WeakSet<object>();
+
 export interface ActionContractErrorOptions {
   errorCode: string;
   details?: Record<string, unknown>;
   statusCode?: number;
+  authored?: boolean;
 }
 
 export class ActionContractError extends PortableActionError {
@@ -351,6 +355,14 @@ export class ActionContractError extends PortableActionError {
       ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "ActionContractError";
+    if (options.authored === true) {
+      if (this.errorCode === ACTION_EXECUTION_FAILED_ERROR_CODE) {
+        throw new TypeError(
+          `${ACTION_EXECUTION_FAILED_ERROR_CODE} is reserved for unexpected action failures.`,
+        );
+      }
+      authoredActionErrors.add(this);
+    }
   }
 }
 
@@ -368,6 +380,14 @@ export function isActionContractError(
   );
 }
 
+export function isAuthoredActionError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    authoredActionErrors.has(error)
+  );
+}
+
 export type FailOptions = ActionFailOptions;
 
 export function fail(message: string, options: FailOptions = {}): never {
@@ -375,6 +395,7 @@ export function fail(message: string, options: FailOptions = {}): never {
     errorCode: options.errorCode ?? "action_failed",
     statusCode: options.statusCode ?? options.status ?? 400,
     ...(options.details === undefined ? {} : { details: options.details }),
+    authored: true,
   });
 }
 
@@ -407,7 +428,11 @@ export function defineActionErrors<const TCode extends string>(
     fail: (message, errorCode, options = {}) =>
       fail(message, { ...options, errorCode }),
     noWrite: (message, errorCode, options = {}) => {
-      throw new NoWriteError(message, { ...options, errorCode });
+      throw new NoWriteError(message, {
+        ...options,
+        errorCode,
+        authored: true,
+      });
     },
   };
   return Object.freeze(errors);
@@ -426,11 +451,14 @@ export function defineActionErrors<const TCode extends string>(
 export class NoWriteError extends ActionContractError {
   readonly noWrite = true;
 
-  constructor(message: string, options: FailOptions = {}) {
+  constructor(
+    message: string,
+    options: FailOptions & Pick<ActionContractErrorOptions, "authored"> = {},
+  ) {
     super(message, {
+      ...options,
       errorCode: options.errorCode ?? "action_failed",
       statusCode: options.statusCode ?? 400,
-      ...(options.details === undefined ? {} : { details: options.details }),
     });
     this.name = "NoWriteError";
   }
@@ -919,6 +947,7 @@ function withCommittedEffect(error: unknown): unknown {
       errorCode: error.errorCode,
       statusCode: error.statusCode,
       ...(error.details === undefined ? {} : { details: error.details }),
+      authored: isAuthoredActionError(error),
     });
   }
   if (isActionOutputContractError(error)) {

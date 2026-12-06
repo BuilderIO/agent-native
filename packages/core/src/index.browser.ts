@@ -1,6 +1,13 @@
 export * from "./config.js";
 
 export {
+  getHostChat,
+  isEmbeddedInHostChat,
+  submitToHostChat,
+  useHostChat,
+} from "./client/host-chat.js";
+
+export {
   addContextToAgentChat,
   appendAgentChatContextToMessage,
   clearAgentChatContext,

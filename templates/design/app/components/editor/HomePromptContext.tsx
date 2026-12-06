@@ -23,6 +23,7 @@ import {
   type ComposerContextPickerItem,
 } from "@agent-native/toolkit/app/chat/composer/index";
 import { COMPOSER_CONTEXT_MAX_BYTES } from "@agent-native/toolkit/composer";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   DESIGN_BRIEF_LIMIT,
   designBriefSchema,
@@ -31,7 +32,6 @@ import {
 import { parseFigmaFileKey, parseFigmaNodeId } from "@shared/figma-url";
 import { IconFileText, IconPalette, IconWorld } from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
 import { z } from "zod";
 
 import { DesignThumbnail } from "@/components/design/DesignThumbnail";
@@ -451,7 +451,10 @@ export function useHomePromptContext({
     resolveFigma(key, source);
   };
   const reportAttachError = (error: unknown) =>
-    toast.error(actionErrorMessage(error) ?? loadFailed);
+    toast.add({
+      type: "error",
+      title: actionErrorMessage(error) ?? loadFailed,
+    });
   const onPasteContext = (clipboard: DataTransfer) => {
     if (!activeRef.current) return false;
     const pasted = readFigmaClipboardSource(clipboard);

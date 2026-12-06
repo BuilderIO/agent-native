@@ -1999,8 +1999,6 @@ describe("AgentKitAssistantChat host behavior", () => {
       group?.querySelector(".agentkit-activity-cluster-items .group\\/tool"),
     ).toBeTruthy();
     expect(group?.querySelector(".agentkit-activity-item")).toBeNull();
-    // The step title is the disclosure, so the host's reasoning cell renders
-    // its text inline rather than as a second Thought row.
     expect(
       container.querySelector(".agentkit-work-step-label")?.textContent,
     ).toBe("Searching the docs");

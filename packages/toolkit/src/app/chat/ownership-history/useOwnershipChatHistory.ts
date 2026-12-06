@@ -24,8 +24,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../../shared/toast.js";
 import { useChatUnreadThreads } from "../run-awareness/chat-unread-state.js";
 import {
   chatThreadToHistoryItem,

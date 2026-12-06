@@ -4,11 +4,15 @@ import {
 } from "@shared/code-layer";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
-import { toast } from "sonner";
-
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 import { prepareCanonicalSourceContent } from "@/pages/design-editor/source-publication";
 import type { DesignFile } from "@/pages/design-editor/types";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import { runLayerMove, type LayerMoveArgs } from "./layer-move";
 

@@ -1679,10 +1679,10 @@ import { INLINE_TEXT_TAGS } from "../../../../shared/text-layer-rule";
     var anchorRect = target.anchor.getBoundingClientRect();
     var guidePlacement = target.guidePlacement || target.placement;
     guide.style.display = "block";
-    guide.style.background = "var(--design-editor-accent-color)";
+    guide.style.background = "var(--canvas-accent)";
     guide.style.border = "0";
     guide.style.borderRadius = "999px";
-    guide.style.boxShadow = "0 0 0 1px var(--design-editor-accent-color)";
+    guide.style.boxShadow = "0 0 0 1px var(--canvas-accent)";
     if (guidePlacement === "inside") {
       var rect = target.guideRect || anchorRect;
       guide.style.left = rect.left + "px";
@@ -1690,8 +1690,8 @@ import { INLINE_TEXT_TAGS } from "../../../../shared/text-layer-rule";
       guide.style.width = rect.width + "px";
       guide.style.height = rect.height + "px";
       guide.style.background =
-        "color-mix(in srgb, var(--design-editor-accent-color) 14%, transparent)";
-      guide.style.border = "2px solid var(--design-editor-accent-color)";
+        "color-mix(in srgb, var(--canvas-accent) 14%, transparent)";
+      guide.style.border = "2px solid var(--canvas-accent)";
       guide.style.borderRadius = "2px";
       guide.style.boxShadow = "none";
       return;
@@ -2039,8 +2039,7 @@ import { INLINE_TEXT_TAGS } from "../../../../shared/text-layer-rule";
           inline: "center",
         });
         var previousReviewBoxShadow = reviewFocusElement.style.boxShadow;
-        reviewFocusElement.style.boxShadow =
-          "0 0 0 2px var(--design-editor-accent-color, #2563eb)";
+        reviewFocusElement.style.boxShadow = "0 0 0 2px var(--canvas-accent)";
         window.setTimeout(function () {
           reviewFocusElement!.style.boxShadow = previousReviewBoxShadow;
         }, 700);

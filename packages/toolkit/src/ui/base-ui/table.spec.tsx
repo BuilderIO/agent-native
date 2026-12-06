@@ -46,6 +46,17 @@ describe("Table part", () => {
     expect(root.dataset.layout).toBe("auto");
   });
 
+  it("draws row dividers unless told not to", () => {
+    const { container, rerender } = render(<Table />);
+    expect(
+      container.querySelector(".table-root")?.getAttribute("data-dividers"),
+    ).toBe("row");
+    rerender(<Table dividers="none" />);
+    expect(
+      container.querySelector(".table-root")?.getAttribute("data-dividers"),
+    ).toBe("none");
+  });
+
   it("holds a native table that scrolls inside its frame", () => {
     render(<Runs variant="surface" layout="fixed" />);
     const root = screen.getByTestId("root");

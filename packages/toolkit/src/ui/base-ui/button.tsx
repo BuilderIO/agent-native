@@ -11,6 +11,7 @@ import * as React from "react";
 
 import { swappable } from "../../design-system/primitives.js";
 import { cn } from "../../utils.js";
+import { labelChildren } from "./button-label.js";
 import { partClassName } from "./part-class.js";
 import { splitProps } from "./props.js";
 
@@ -52,7 +53,9 @@ function createButton(part: "button" | "icon-button", displayName: string) {
           className={partClassName(part, className)}
           disabled={disabled === true || loading}
           aria-busy={loading || rest["aria-busy"]}
-        />
+        >
+          {part === "button" ? labelChildren(rest.children) : rest.children}
+        </BaseButton>
       );
     },
   );
@@ -62,7 +65,7 @@ function createButton(part: "button" | "icon-button", displayName: string) {
 
 function createButtonLink(part: "button" | "icon-button", displayName: string) {
   const component = React.forwardRef<HTMLAnchorElement, ButtonLinkProps>(
-    ({ render, className, ...props }, ref) => {
+    ({ render, className, children, ...props }, ref) => {
       const [attributes, rest] = splitProps(buttonLinkProps, props);
       return useRender({
         defaultTagName: "a",
@@ -70,6 +73,7 @@ function createButtonLink(part: "button" | "icon-button", displayName: string) {
         ref,
         props: mergeProps<"a">(rest, attributes, {
           className: cn(part, className),
+          children: part === "button" ? labelChildren(children) : children,
         }),
       });
     },

@@ -3098,6 +3098,7 @@ export class DesktopIdentityBroker {
         code?: unknown;
         email?: unknown;
         error?: unknown;
+        expiresAt?: unknown;
         pending?: unknown;
         token?: unknown;
       };
@@ -3125,6 +3126,20 @@ export class DesktopIdentityBroker {
       const token =
         typeof payload.token === "string" ? payload.token.trim() : "";
       if (token) {
+        const { expiresAt } = payload;
+        let expirationDate: number | undefined;
+        if (expiresAt !== undefined) {
+          if (
+            typeof expiresAt !== "number" ||
+            !Number.isFinite(expiresAt) ||
+            expiresAt <= Date.now()
+          ) {
+            throw new Error(
+              "The desktop sign-in exchange returned an invalid session expiry.",
+            );
+          }
+          expirationDate = expiresAt / 1000;
+        }
         this.assertCeremonyActive(generation, signal);
         for (const cookieName of authorityApp.cookieNames) {
           this.assertCeremonyActive(generation, signal);
@@ -3135,6 +3150,7 @@ export class DesktopIdentityBroker {
             path: "/",
             httpOnly: true,
             secure: true,
+            ...(expirationDate === undefined ? {} : { expirationDate }),
           });
         }
         return;

@@ -1162,6 +1162,9 @@
       "@agent-native/core/client/host-bridge": [
         "./../core/src/client/host-bridge.ts"
       ],
+      "@agent-native/core/client/host-chat": [
+        "./../core/src/client/host-chat.ts"
+      ],
       "@agent-native/core/client/integrations/brand/integration-brands": [
         "./../core/src/client/integrations/brand/integration-brands.ts"
       ],

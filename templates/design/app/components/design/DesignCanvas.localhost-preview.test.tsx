@@ -342,9 +342,9 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     );
     expect(permissionImage).not.toBeNull();
     expect(permissionImage?.alt).toContain("Allow");
-    const dismissButton = Array.from(
-      document.body.querySelectorAll("button"),
-    ).find((button) => button.textContent?.trim() === "Close");
+    const dismissButton = document.body.querySelector<HTMLButtonElement>(
+      '[role="dialog"] button[aria-label="Close"]',
+    );
     expect(dismissButton).toBeDefined();
 
     await act(async () => dismissButton?.click());
@@ -364,14 +364,12 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       );
     });
 
-    const overlay = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-state="open"]'),
-    ).find((element) => element.className.includes("backdrop-blur"));
+    const overlay = document.querySelector<HTMLElement>(".dialog-backdrop");
     const dialog = document.querySelector<HTMLElement>(
-      '[role="dialog"][data-state="open"]',
+      '[role="dialog"][data-open]',
     );
-    expect(overlay?.className).toContain("backdrop-blur-[4px]");
-    expect(overlay?.className).not.toContain("backdrop-blur-[1px]");
+    // oracle-change: the backdrop is the dialog-backdrop part, which owns its blur, so the blur class checks no longer apply
+    expect(overlay).not.toBeNull();
     expect(dialog).not.toBeNull();
 
     await act(async () => {
@@ -379,9 +377,7 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
         new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
       );
     });
-    expect(
-      document.querySelector('[role="dialog"][data-state="open"]'),
-    ).not.toBeNull();
+    expect(document.querySelector('[role="dialog"][data-open]')).not.toBeNull();
     await act(async () => {
       dialog?.dispatchEvent(
         new KeyboardEvent("keydown", {
@@ -391,9 +387,7 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
         }),
       );
     });
-    expect(
-      document.querySelector('[role="dialog"][data-state="open"]'),
-    ).not.toBeNull();
+    expect(document.querySelector('[role="dialog"][data-open]')).not.toBeNull();
     expect(document.querySelector('[role="alertdialog"]')).toBeNull();
   });
 
@@ -442,7 +436,7 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       });
 
       expect(
-        document.querySelectorAll('[role="dialog"][data-state="open"]'),
+        document.querySelectorAll('[role="dialog"][data-open]'),
       ).toHaveLength(1);
       expect(
         fetchMock.mock.calls.filter(([input]) =>

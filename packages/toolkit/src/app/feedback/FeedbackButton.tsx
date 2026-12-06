@@ -235,7 +235,7 @@ export interface SubmitFeedbackFormOptions {
   openedAt?: number;
   idempotencyKey?: string | null;
   honeypot?: string;
-  submitterEmail?: string | null;
+  submitterEmail?: string | null | undefined;
   chatSessionId?: string | null;
   chatStorageKey?: string | null;
   activeRunId?: string | null;
@@ -305,7 +305,7 @@ export async function submitFeedbackForm(
 }
 
 export interface FeedbackButtonProps {
-  variant?: "sidebar" | "icon" | "outlined";
+  variant?: "sidebar" | "icon" | "outlined" | "text";
   label?: string;
   url?: string | null;
   className?: string;
@@ -569,6 +569,20 @@ function FeedbackPopoverButton({
           </TooltipPrimitive.Portal>
         </TooltipPrimitive.Root>
       </TooltipPrimitive.Provider>
+    );
+  } else if (variant === "text") {
+    trigger = (
+      <PopoverPrimitive.Trigger asChild>
+        <button
+          type="button"
+          className={cn(
+            "inline-flex h-6 items-center rounded-md bg-transparent px-2 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            className,
+          )}
+        >
+          {resolvedLabel}
+        </button>
+      </PopoverPrimitive.Trigger>
     );
   } else if (variant === "outlined") {
     trigger = (

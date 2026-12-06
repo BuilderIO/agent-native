@@ -239,6 +239,7 @@ export default defineAction({
           id: schema.designFiles.id,
           filename: schema.designFiles.filename,
           fileType: schema.designFiles.fileType,
+          pageId: schema.designFiles.pageId,
         })
         .from(schema.designFiles)
         .where(
@@ -319,6 +320,7 @@ export default defineAction({
         filename: captureFilename(source.filename),
         content,
         fileType: "html",
+        ...(source.pageId ? { pageId: source.pageId } : {}),
         ifNameTaken: "next-free",
       },
       context,

@@ -30,6 +30,7 @@ import {
   applyRelativeDeltaToStyleValue,
   applyRelativeExpressionToStyleValue,
   getFreshActiveFileContent,
+  relativeDeltaFloor,
 } from "@/pages/design-editor/editor-state";
 import { applyScopedVisualStyleEdit } from "@/pages/design-editor/pending-edits";
 import type { DesignFile } from "@/pages/design-editor/types";
@@ -141,6 +142,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
   property: string | string[],
   operation: number | ScrubRelativeExpression,
   pendingUndoGestureId?: string,
+  constantStyles?: Record<string, string>,
 ) {
   if (!canEditDesign) return false;
   const effectiveLayerState = effectiveCodeLayerStateRef.current;
@@ -169,7 +171,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     Record<string, string>
   >();
   const stylesForTarget = (target: SelectedLayerTarget) => {
-    const styles: Record<string, string> = {};
+    const styles: Record<string, string> = { ...constantStyles };
     for (const property of mirroredProperty ? [properties[0]!] : properties) {
       const writeProperty = property === "rotation" ? "transform" : property;
       const currentValue =
@@ -190,7 +192,11 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
         property === "rotation"
           ? applyRelativeRotationToTransform(currentValue, operation)
           : typeof operation === "number"
-            ? applyRelativeDeltaToStyleValue(currentValue, operation)
+            ? applyRelativeDeltaToStyleValue(
+                currentValue,
+                operation,
+                relativeDeltaFloor(property),
+              )
             : applyRelativeExpressionToStyleValue(currentValue, operation);
       if (nextValue === null) return null;
       styles[writeProperty] = nextValue;

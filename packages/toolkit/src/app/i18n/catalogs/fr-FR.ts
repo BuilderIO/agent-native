@@ -3,6 +3,10 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "Seuls les administrateurs peuvent inviter d’autres personnes. Demandez à votre administrateur de vous aider à les inviter ou de vous nommer administrateur à votre tour.",
+  "settingsOrg.onlyAdminsCanInvite":
+    "Seuls les admins peuvent inviter des membres",
+  "settingsOrg.invitationPolicyInvalid":
+    "Le réglage d'invitation enregistré est invalide, donc seuls les admins peuvent inviter. Choisissez un réglage pour le réparer.",
   "settingsApiKeys.approvedOrigins": "Origines approuvées",
   "settingsApiKeys.originsHint":
     "Une origine HTTPS exacte par ligne. Vide bloque le transfert. HTTP local est autorisé.",
@@ -282,6 +286,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Utilisez Builder.io (gratuitement) ou configurez votre propre stockage d’objets compatible S3.",
   "onboarding.fileStorage.reconnectBuilder": "Utiliser Builder.io",
   "onboarding.fileStorage.custom": "Utiliser des clés personnalisées",
+  "onboarding.fileStorage.setUp": "Configurer le stockage",
   "onboarding.fileStorage.customDescription":
     "Configurez un bucket compatible S3 avec une URL publique stable.",
   "onboarding.capability.voiceInput.label": "Entrée vocale",
@@ -326,6 +331,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agent",
   "common.you": "Vous",
   "agentPanel.mode": "Mode",
+  "agentPanel.hostChatFailed": "Impossible d'envoyer au chat. Réessayez.",
+  "agentPanel.hostChatDraft":
+    "Ce chat ne peut pas contenir de brouillon. Saisissez votre demande dans le chat.",
+  "agentPanel.hostChatAttachments":
+    "Ce chat ne peut pas recevoir ces pièces jointes.",
+  "agentPanel.hostChatTextOnly":
+    "Seul le texte a été envoyé. Ce chat ne peut pas recevoir de pièces jointes.",
   "agentPanel.uiMode": "Interface utilisateur",
   "agentPanel.keyScope": "Portée de la clé",
   "agentPanel.personalKeyScope": "Personnelle",
@@ -1365,6 +1377,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "Agents connectés",
   "mentions.sections.files": "Fichiers",
   "mentions.sections.other": "Autre",
+  "mentions.keyHintClose": "esc fermer",
+  "mentions.keyHintMove": "↑↓ naviguer",
+  "mentions.keyHintPick": "↵ mentionner",
   "mentions.skills": "Compétences",
   "mentions.typeToSearch": "Tapez pour rechercher...",
   "pastedText.characters": "{{formattedCount}} caractères",

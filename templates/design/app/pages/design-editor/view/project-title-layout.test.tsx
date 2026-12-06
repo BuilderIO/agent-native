@@ -3,14 +3,13 @@ import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import tailwindcss from "@tailwindcss/vite";
 import { chromium, type Browser, type Locator } from "playwright";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { createServer, type ViteDevServer } from "vite";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { renderLeftSidebar } from "./left-sidebar";
 import { renderProjectTitleControl } from "./project-title-control";
@@ -99,7 +98,7 @@ beforeAll(async () => {
             )
             .replace(
               '@source "./**/*.{ts,tsx}";',
-              '@source "./pages/design-editor/view/left-sidebar.tsx";\n@source "./pages/design-editor/view/project-title-control.tsx";\n@source "./components/ui/input.tsx";',
+              '@source "./pages/design-editor/view/left-sidebar.tsx";\n@source "./pages/design-editor/view/project-title-control.tsx";',
             );
         },
       },

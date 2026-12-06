@@ -719,16 +719,20 @@ async function waitForLiveEditor(filename: string) {
   );
 }
 async function selectScreenRow(name: string) {
-  // A deep selection expands its screen's whole subtree, burying the other
-  // screens' rows. One page call: the button disables itself as rows collapse.
-  await page.evaluate(() =>
-    document
-      .querySelector<HTMLButtonElement>(
-        '[data-layers-panel-action="collapse"]:not(:disabled)',
-      )
-      ?.click(),
-  );
-  await tree.getByRole("button", { name, exact: true }).click();
+  await page.locator('[data-layers-panel-action="filter"]').click();
+  const collapse = page.getByRole("menuitem", { name: "Collapse all" });
+  await collapse.waitFor({ state: "visible" });
+  if (await collapse.isEnabled()) await collapse.click();
+  else await page.keyboard.press("Escape");
+  const row = tree.getByRole("treeitem", { name, exact: true });
+  const extent = await tree.evaluate((el) => el.scrollHeight);
+  for (let top = 0; top <= extent && (await row.count()) === 0; top += 200) {
+    await tree.evaluate((el, next) => {
+      el.scrollTop = next;
+    }, top);
+    await page.waitForTimeout(50);
+  }
+  await row.click();
 }
 async function focusScreen(name: string) {
   await page.keyboard.press("Escape");
@@ -1006,7 +1010,7 @@ async function runSession() {
         );
         await page.keyboard.up("ControlOrMeta");
         const selectedRows = tree.locator(
-          '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
+          '[role="treeitem"][aria-selected="true"] .layer-tree-label',
         );
         const selectedInsideScreen = async () =>
           (await selectedRows.count()) > 0 &&

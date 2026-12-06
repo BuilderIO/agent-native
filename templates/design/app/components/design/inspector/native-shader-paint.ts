@@ -2,7 +2,7 @@ import { splitCssLayers } from "@shared/gradient-opacity";
 import { isEffectPaint } from "@shared/native-effect-paint";
 import type { EffectColor, EffectPaint } from "@shared/native-effects";
 
-import { gradientToCss, parseGradientCss } from "./GradientEditor";
+import { gradientToCss, parseGradientCss } from "./gradient-css";
 import {
   nativeEffectColorFromCss,
   nativeEffectColorToCss,

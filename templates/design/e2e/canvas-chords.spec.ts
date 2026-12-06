@@ -563,7 +563,7 @@ async function selectLayerRow(page: Page, name: string): Promise<void> {
   await expect(button).toBeVisible();
   await button.click({ force: true });
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
   await input.fill("");
 }
@@ -1594,7 +1594,7 @@ test.describe("canvas chords", () => {
     await expect
       .poll(() =>
         firstCopyButton
-          .locator('xpath=ancestor::*[@role="treeitem"][1]')
+          .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]')
           .getAttribute("aria-selected"),
       )
       .toBe("true");

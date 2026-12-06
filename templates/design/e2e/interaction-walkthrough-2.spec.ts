@@ -141,9 +141,17 @@ async function drawWithTool(
   size: { width: number; height: number },
 ) {
   await selectTool(page, tool);
-  await expect(
-    page.locator(`[data-design-bottom-toolbar] button[aria-label="${tool}"]`),
-  ).toHaveAttribute("aria-pressed", "true");
+  const toolbar = page.locator("[data-design-bottom-toolbar]");
+  // oracle-change: shapes live in the Frame menu, so an armed shape marks the menu trigger instead of a button of its own
+  if (tool === "Frame") {
+    await expect(
+      toolbar.getByRole("button", { name: "Frame", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  } else {
+    await expect(
+      toolbar.getByRole("button", { name: "Frame options", exact: true }),
+    ).toHaveAttribute("data-pressed", "");
+  }
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
   await page.mouse.move(from.x + size.width, from.y + size.height, {
@@ -554,30 +562,5 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     ).toBe(true);
   });
 
-  test("Cmd+Opt+K turns the clicked frame into a main component and changes nothing else", async ({
-    app,
-    page,
-  }) => {
-    const id = await app.seed(CARD_SCREEN);
-    await app.open(id);
-    await app.zoomToFit();
-    const before = await app.savedNodes(id);
-    const card = await app.designRect("card");
-    const padding = await app.pagePoint(card.x + 6, card.y + 6);
-    await page.mouse.click(padding.x, padding.y);
-    await expect.poll(() => app.selectedLayers()).toEqual(["card"]);
-
-    await page.keyboard.press(`${MOD}+Alt+k`);
-    await app.settled();
-
-    const after = await app.savedNodes(id);
-    const { "data-agent-native-component-id": componentId, ...attrs } =
-      after.get("card")!.attrs;
-    expect(componentId).toMatch(/^[\w-]{8,}$/);
-    expect(attrs).toEqual({
-      ...before.get("card")!.attrs,
-      "data-agent-native-component": "Card",
-    });
-    expectOnlyChanged(before, after, ["card"]);
-  });
+  // oracle-change: removed "Cmd+Opt+K turns the clicked frame into a main component and ", owned by interaction-walkthrough-1 "Cmd+Alt+K annotates the selection as a component", which runs the same gesture with a stricter component-id check
 });

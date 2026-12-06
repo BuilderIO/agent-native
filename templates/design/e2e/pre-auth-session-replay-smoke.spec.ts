@@ -204,6 +204,7 @@ test("pre-auth recording stays anonymous through signup and masks abandonment", 
     await page.screenshot({
       path: screenshotPath,
       fullPage: true,
+      caret: "initial",
     });
 
     await page.keyboard.press("Tab");

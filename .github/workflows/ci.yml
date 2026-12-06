@@ -149,6 +149,10 @@ jobs:
         with:
           install: no-scripts
 
+      - name: Build Actions for targeted lane planning
+        if: needs.change-scope.outputs.full != 'true'
+        run: pnpm --filter @agent-native/actions build
+
       - name: Partition test packages into sharded lanes
         id: lanes
         env:
@@ -333,11 +337,16 @@ jobs:
           if [ "$CI_FULL" = "true" ]; then
             pnpm typecheck
           else
-            filters=()
-            while IFS= read -r filter; do
-              filters+=(--filter "$filter")
-            done < <(node -e 'for (const filter of JSON.parse(process.env.CI_WORKSPACE_FILTERS)) console.log(filter)')
-            pnpm -r --no-bail --if-present "${filters[@]}" run typecheck
+            selectors=$(node -e 'const filters = JSON.parse(process.env.CI_WORKSPACE_FILTERS); if (filters.some((filter) => !filter.startsWith("!"))) console.log(filters.join("\n"))')
+            if [ -z "$selectors" ]; then
+              echo 'No affected workspaces to typecheck.' >> "$GITHUB_STEP_SUMMARY"
+            else
+              filters=()
+              while IFS= read -r filter; do
+                filters+=(--filter "$filter")
+              done <<< "$selectors"
+              pnpm -r --no-bail --if-present "${filters[@]}" run typecheck
+            fi
           fi
 
   test-rest:
@@ -2712,6 +2721,9 @@ jobs:
           scripts/guard-no-unbounded-table-reads.test.ts
           scripts/guard-no-unscoped-queries.test.ts
           scripts/guard-no-heavy-dashboard-list-reads.test.ts
+
+      - name: Test live QA sign-in guards
+        run: node --test e2e/labs/qa-sign-in-selectors.test.ts e2e/labs/qa-email-link.test.ts e2e/labs/qa-read-only.test.ts e2e/labs/labs-qa-users.test.ts
 
       - name: Restore fast-guards Rust binary cache
         id: fast-guards-cache
