@@ -371,6 +371,9 @@ const overrides = {
     labSubItems: "子項目",
     labSubItemsDescription:
       "在表格和清單檢視中將集合的行巢狀置於父行之下，並在每一行的頁面上列出其子項目。",
+    labDependencies: "相依性",
+    labDependenciesDescription:
+      "為集合加入「受阻於」和「阻擋」欄，讓每一行都能標示它在等待哪些行。",
     labSlashAdvancedCode: "進階程式碼區塊",
     labSlashAdvancedCodeDescription: "在斜線選單中加入程式碼和程式碼分頁區塊。",
     labSlashLayouts: "版面配置區塊",
@@ -1571,6 +1574,22 @@ const overrides = {
     failedToTurnOnSubItems: "無法開啟子項目",
     searchForAParent: "搜尋父項目",
     removeParent: "移除父項目",
+    dependencies: "相依性",
+    dependenciesBlockedByColumnName: "受阻於",
+    dependenciesBlockingColumnName: "阻擋",
+    dependencyLoop:
+      "一行不能受阻於自身，也不能受阻於它已直接或透過其他行阻擋的行。",
+    dependencyRowNotEditable:
+      "你無法編輯其中一行，因此無法變更它的「受阻於」。",
+    dependencyChanged: "儲存時這些行已變更。請再試一次。",
+    failedToTurnOnDependencies: "無法開啟相依性",
+    turnOffDependenciesQuestion: "要關閉相依性嗎？",
+    turnOffDependenciesDescription:
+      "這會刪除「受阻於」和「阻擋」欄及其中的所有連結，且無法復原。",
+    turnOff: "關閉",
+    failedToTurnOffDependencies: "無法關閉相依性",
+    searchForABlocker: "搜尋阻擋這些行的行",
+    clearBlockedBy: "清除「受阻於」",
     githubLinkTitle: "連結 GitHub 資料夾",
     githubNewCollectionTitle: "從 GitHub 資料夾建立新集合",
     githubLinkDescription:

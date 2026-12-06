@@ -16,6 +16,21 @@ const database = {
   failedToTurnOnSubItems: "无法开启子项",
   searchForAParent: "搜索父项",
   removeParent: "移除父项",
+  dependencies: "依赖关系",
+  dependenciesBlockedByColumnName: "受阻于",
+  dependenciesBlockingColumnName: "阻止",
+  dependencyLoop:
+    "行不能受阻于自身，也不能受阻于它已直接或通过其他行阻止的行。",
+  dependencyRowNotEditable: "你无法编辑其中一行，因此无法更改它的“受阻于”。",
+  dependencyChanged: "保存时这些行已更改。请重试。",
+  failedToTurnOnDependencies: "无法开启依赖关系",
+  turnOffDependenciesQuestion: "要关闭依赖关系吗？",
+  turnOffDependenciesDescription:
+    "这会删除“受阻于”和“阻止”列及其中的所有链接，且无法撤销。",
+  turnOff: "关闭",
+  failedToTurnOffDependencies: "无法关闭依赖关系",
+  searchForABlocker: "搜索阻止这些行的行",
+  clearBlockedBy: "清空“受阻于”",
   githubLinkTitle: "关联 GitHub 文件夹",
   githubNewCollectionTitle: "从 GitHub 文件夹新建集合",
   githubLinkDescription:
@@ -2078,6 +2093,9 @@ const overrides = {
     labSubItems: "子项",
     labSubItemsDescription:
       "在表格和列表视图中将集合的行嵌套在父行之下，并在每一行的页面上列出其子项。",
+    labDependencies: "依赖关系",
+    labDependenciesDescription:
+      "为集合添加“受阻于”和“阻止”列，让每一行都能标明它在等待哪些行。",
     labSlashAdvancedCode: "高级代码块",
     labSlashAdvancedCodeDescription: "在斜杠菜单中添加代码和代码标签页块。",
     labSlashLayouts: "布局块",
