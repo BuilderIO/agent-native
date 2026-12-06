@@ -364,6 +364,7 @@ import {
   type PreviewDocumentSaveSuccess,
 } from "../previewDocumentSaveController";
 import { useViewChangeAfterPaint } from "./after-next-paint";
+import { useRowsAfterFirstPaint } from "./first-paint-rows";
 import {
   builderSourceContinuationKey,
   builderSourceRowFetchStatus,
@@ -7094,6 +7095,7 @@ function DatabaseTableView({
     blockedBy: dependenciesLab,
   });
   const rowItems = nesting ? nesting.items : items;
+  const firstPaintRowItems = useRowsAfterFirstPaint(rowItems);
   const groups = databaseVisibleGroups(
     databaseViewItemGroups(items, groupableProperties, groupByPropertyId),
     hideEmptyGroups,
@@ -8018,7 +8020,7 @@ function DatabaseTableView({
                               onOpenPage={onRowOpenPage}
                             />
                           ))
-                        : rowItems.map((item, index) => (
+                        : firstPaintRowItems.map((item, index) => (
                             <DatabaseTableRow
                               key={item.id}
                               item={item}
