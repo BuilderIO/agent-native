@@ -4944,6 +4944,7 @@ test(
         "scripts/qa-deploy-paths-lib.ts",
         "scripts/design-e2e-regression-pins.ts",
         "scripts/design-e2e-spec-selection.ts",
+        ".github/workflows/auto-publish.yml",
         ".github/workflows/ci.yml",
         ".github/workflows/slides-authoring-nightly.yml",
         ".github/workflows/slides-authoring-image.yml",
