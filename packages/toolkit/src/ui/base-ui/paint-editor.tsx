@@ -27,6 +27,7 @@ import {
 } from "./layout-properties.js";
 import { Menu, MenuTrigger, MenuPopup, MenuItem } from "./menu.js";
 import { observeFieldsetDisabled } from "./observe-fieldset-disabled.js";
+import { GradientStop, GradientTrack } from "./paint-editor-gradient.js";
 import {
   paintColor,
   paintBackground,
@@ -53,6 +54,14 @@ import {
 import { Slider, SliderControl, SliderTrack, SliderThumb } from "./slider.js";
 
 export { equalPaintStacks, createPaintStackEdit } from "./paint-model.js";
+export {
+  GradientEndpoint,
+  GradientStop,
+  GradientTrack,
+  type GradientEndpointProps,
+  type GradientStopProps,
+  type GradientTrackProps,
+} from "./paint-editor-gradient.js";
 
 export {
   paintColor,
@@ -440,19 +449,19 @@ export function PaintGradientBar({
           addAt(Math.round(Math.min(1, Math.max(0, placed)) * 1000) / 10);
         }}
       >
-        <SliderTrack
-          className="paint-editor-gradient"
-          data-readonly={readOnly || undefined}
-          style={{ "--paint-editor-gradient": track } as React.CSSProperties}
+        <GradientTrack
+          gradient={track}
+          readOnly={readOnly}
+          render={<SliderTrack />}
         >
           {!readOnly &&
             stops.map((s, i) => (
-              <SliderThumb
-                className="paint-editor-stop"
-                index={i}
+              <GradientStop
                 key={s.id}
+                render={<SliderThumb index={i} />}
                 aria-label={copy.stop(i)}
-                data-selected={s.id === selectedStopId || undefined}
+                color={paintColor(s.color, tokens)}
+                selected={s.id === selectedStopId}
                 onFocus={() => onSelectedStopChange(s.id)}
                 onPointerDown={() => onSelectedStopChange(s.id)}
                 onDoubleClick={() => removeStop(s.id)}
@@ -462,16 +471,9 @@ export function PaintGradientBar({
                     removeStop(s.id);
                   }
                 }}
-                style={
-                  {
-                    "--paint-editor-stop-color": paintColor(s.color, tokens),
-                  } as React.CSSProperties
-                }
-              >
-                <span className="paint-editor-stop-color" aria-hidden />
-              </SliderThumb>
+              />
             ))}
-        </SliderTrack>
+        </GradientTrack>
       </SliderControl>
     </Slider>
   );

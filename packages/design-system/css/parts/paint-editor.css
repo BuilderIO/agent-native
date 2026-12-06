@@ -63,7 +63,7 @@
    * pin's color as --paint-editor-stop-color. Pins are the control's
    * smallest step wide, so a stop at 0% or 100% sits flush with the bar's end.
    */
-  .paint-editor-gradient {
+  .paint-editor-gradient:where(:not([data-layout="canvas"])) {
     --_pin: var(--control-height-2);
     --_pin-radius: calc((var(--radius-2) + 1px) * var(--corner-scale, 1));
     --_notch: var(--space-1);
@@ -89,7 +89,7 @@
     --paint-editor-gradient-inset: 0px;
     block-size: var(--_bar);
   }
-  .paint-editor-gradient::before {
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))::before {
     content: "";
     position: absolute;
     inset: auto 0 0;
@@ -102,7 +102,8 @@
         var(--space-2) var(--space-2);
     box-shadow: inset 0 0 0 1px var(--gray-a6);
   }
-  .paint-editor-gradient .paint-editor-stop {
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop {
     inline-size: var(--_pin);
     block-size: calc(var(--_pin) + var(--_notch));
     border-radius: 0;
@@ -112,10 +113,12 @@
     cursor: grab;
     touch-action: none;
   }
-  .paint-editor-gradient .paint-editor-stop[data-dragging] {
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop[data-dragging] {
     cursor: grabbing;
   }
-  .paint-editor-gradient .paint-editor-stop::before {
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop::before {
     content: "";
     position: absolute;
     inset: 0 0 var(--_notch);
@@ -126,7 +129,8 @@
       0 0 0 1px var(--gray-a6),
       0 1px 3px var(--shadow-tint-a3);
   }
-  .paint-editor-gradient .paint-editor-stop::after {
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
@@ -153,17 +157,20 @@
     box-shadow: inset 0 0 0 1px var(--gray-a6);
     pointer-events: none;
   }
-  .paint-editor-gradient .paint-editor-stop:hover::before {
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop:hover::before {
     box-shadow:
       0 0 0 1px var(--gray-a8),
       0 1px 3px var(--shadow-tint-a3);
   }
-  .paint-editor-gradient .paint-editor-stop[data-selected]::before {
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop[data-selected]::before {
     box-shadow:
       0 0 0 2px var(--accent-9),
       0 1px 3px var(--shadow-tint-a3);
   }
-  .paint-editor-gradient .paint-editor-stop:has(:focus-visible) {
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop:has(:focus-visible) {
     outline: var(--focus-ring-width) solid var(--line-focus);
     outline-offset: var(--focus-ring-offset);
     border-radius: var(--_pin-radius);
@@ -174,15 +181,153 @@
   .paint-editor-gradient[data-disabled] .paint-editor-stop {
     cursor: not-allowed;
   }
+
+  /* The canvas supplies local points and the reciprocal of its zoom. */
+  .paint-editor-gradient[data-layout="canvas"] {
+    --_gradient-stroke: max(
+      1px,
+      calc(
+        var(--focus-ring-width, 2px) * 0.75 *
+          var(--paint-editor-gradient-scale, 1)
+      )
+    );
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .paint-editor-gradient-axis {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .paint-editor-gradient-outline {
+    stroke: var(--fg-on-brand);
+    stroke-width: calc(var(--_gradient-stroke) * 2);
+  }
+
+  .paint-editor-gradient-line {
+    stroke: var(--fill-brand);
+    stroke-width: var(--_gradient-stroke);
+  }
+
+  :is(
+    .paint-editor-stop[data-layout="canvas"],
+    .paint-editor-gradient-endpoint
+  ) {
+    position: absolute;
+    top: var(--paint-editor-gradient-y, 0px);
+    left: var(--paint-editor-gradient-x, 0px);
+    width: calc(
+      var(--_gradient-handle) * var(--paint-editor-gradient-scale, 1)
+    );
+    height: calc(
+      var(--_gradient-handle) * var(--paint-editor-gradient-scale, 1)
+    );
+    box-sizing: border-box;
+    translate: -50% -50%;
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .paint-editor-stop[data-layout="canvas"] {
+    --_gradient-handle: var(--control-icon-size-2, 12px);
+
+    border: max(
+        1px,
+        calc(
+          var(--focus-ring-width, 2px) * var(--paint-editor-gradient-scale, 1)
+        )
+      )
+      solid var(--fg-on-brand);
+    border-radius: var(--radius-full);
+    background:
+      linear-gradient(
+        var(--paint-editor-stop-color, transparent),
+        var(--paint-editor-stop-color, transparent)
+      ),
+      repeating-conic-gradient(var(--gray-4) 0 25%, var(--gray-1) 0 50%) 0 0 /
+        var(--space-2, 8px) var(--space-2, 8px);
+    box-shadow: 0 0 0 calc(1px * var(--paint-editor-gradient-scale, 1))
+      var(--line-default);
+    cursor: grab;
+  }
+
+  .paint-editor-stop[data-layout="canvas"][data-selected] {
+    border-color: var(--line-focus);
+  }
+
+  .paint-editor-stop[data-layout="canvas"]:active {
+    cursor: grabbing;
+  }
+
+  .paint-editor-gradient-endpoint {
+    --_gradient-handle: calc(
+      var(--control-icon-size-1, 12px) - var(--space-1, 4px) / 2
+    );
+
+    border: max(
+        1px,
+        calc(
+          var(--focus-ring-width, 2px) * 0.75 *
+            var(--paint-editor-gradient-scale, 1)
+        )
+      )
+      solid var(--fill-brand);
+    border-radius: calc(
+      var(--radius-1, 2px) * var(--paint-editor-gradient-scale, 1)
+    );
+    background: var(--fg-on-brand);
+    cursor: move;
+  }
+
+  :is(
+    .paint-editor-stop[data-layout="canvas"],
+    .paint-editor-gradient-endpoint
+  ):focus-visible {
+    outline: calc(
+        var(--focus-ring-width, 2px) * var(--paint-editor-gradient-scale, 1)
+      )
+      solid var(--line-focus);
+    outline-offset: calc(
+      var(--focus-ring-offset, 2px) * var(--paint-editor-gradient-scale, 1)
+    );
+  }
+
+  :is(
+    .paint-editor-stop[data-layout="canvas"],
+    .paint-editor-gradient-endpoint
+  )[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
   @media (forced-colors: active) {
     .paint-editor-chip,
-    .paint-editor-gradient,
+    .paint-editor-gradient:where(:not([data-layout="canvas"])),
     .paint-editor-stop {
       forced-color-adjust: none;
       outline: 1px solid CanvasText;
     }
     .paint-editor-stop:focus-within {
       outline: 2px solid Highlight;
+    }
+    .paint-editor-gradient-axis {
+      forced-color-adjust: none;
+    }
+    .paint-editor-gradient-outline {
+      stroke: Canvas;
+    }
+    .paint-editor-gradient-line {
+      stroke: Highlight;
     }
   }
 }

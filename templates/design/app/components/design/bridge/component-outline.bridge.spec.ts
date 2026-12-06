@@ -1,7 +1,14 @@
-import { chromium } from "@playwright/test";
-import { expect, it } from "vitest";
+import { type Browser, chromium } from "@playwright/test";
+import { beforeAll, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
+
+let browser: Browser;
+
+beforeAll(async () => {
+  browser = await chromium.launch({ headless: true });
+  return () => browser.close();
+}, 30_000);
 
 function hydrated(): string {
   return editorChromeBridgeScript
@@ -19,6 +26,8 @@ function hydrated(): string {
 
 const COMPONENT = "rgb(139, 92, 246)";
 const ACCENT = "rgb(59, 130, 246)";
+const INSTANCE = "rgb(160, 94, 224)";
+const VARIANT = "rgb(126, 54, 200)";
 
 const PAGE = `<!doctype html><html><head><style>
   :root{--canvas-component:${COMPONENT};--canvas-component-strong:rgb(109,40,217);--canvas-component-contrast:rgb(255,255,255);--canvas-accent:${ACCENT};--canvas-accent-strong:rgb(29,78,216);--canvas-accent-contrast:rgb(255,255,255)}
@@ -28,12 +37,59 @@ const PAGE = `<!doctype html><html><head><style>
   <button data-agent-native-component="Button" data-agent-native-node-id="an-btn">Primary</button>
 </body></html>`;
 
-async function selectionChrome(selector: string) {
-  const browser = await chromium.launch({ headless: true });
+it("uses component metadata for selection and scopes the shared paint to editor chrome", async () => {
+  const page = await browser.newPage({
+    viewport: { width: 740, height: 420 },
+  });
   try {
-    const page = await browser.newPage({
-      viewport: { width: 640, height: 320 },
-    });
+    await page.setContent(`<!doctype html><html><head><style>
+      :root { --canvas-accent: ${ACCENT}; --canvas-component-line: ${COMPONENT}; --canvas-instance-line: ${INSTANCE}; --canvas-variant-line: ${VARIANT}; }
+      body { display: flex; margin: 60px; gap: 24px; }
+      button { width: 120px; height: 44px; }
+      .canvas-selection-outline { border: 2px dotted rgb(165, 72, 80); }
+    </style></head><body>
+      <button id="component" data-agent-native-component-id="card">Component</button>
+      <button id="instance" data-agent-native-component-ref="card">Instance</button>
+      <button id="variant" data-agent-native-component-id="card" data-agent-native-prop-variant="compact">Variant</button>
+      <button id="authored" class="canvas-selection-outline" data-variant="compact">Authored</button>
+    </body></html>`);
+    const authoredBorder = () =>
+      page
+        .locator("#authored")
+        .evaluate((element) => getComputedStyle(element).borderTop);
+    const original = await authoredBorder();
+    await page.addScriptTag({ content: hydrated() });
+
+    for (const [id, expectedPaint] of [
+      ["component", [COMPONENT, "solid", "0px"]],
+      ["instance", [INSTANCE, "dashed", "0px"]],
+      ["variant", [VARIANT, "solid", "0px"]],
+      ["authored", [ACCENT, "solid", "0px"]],
+    ] as const) {
+      const box = await page.locator(`#${id}`).boundingBox();
+      if (!box) throw new Error(`Missing test layer ${id}`);
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      const outline = page.locator(
+        '[data-agent-native-edit-overlay="selection"]',
+      );
+      expect(
+        await outline.evaluate((element) => {
+          const style = getComputedStyle(element);
+          return [style.outlineColor, style.outlineStyle, style.borderTopWidth];
+        }),
+      ).toEqual(expectedPaint);
+    }
+    expect(await authoredBorder()).toBe(original);
+  } finally {
+    await page.close();
+  }
+});
+
+async function selectionChrome(selector: string) {
+  const page = await browser.newPage({
+    viewport: { width: 640, height: 320 },
+  });
+  try {
     await page.setContent(PAGE);
     await page.addScriptTag({ content: hydrated() });
     await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
@@ -60,13 +116,14 @@ async function selectionChrome(selector: string) {
           pill && window.getComputedStyle(pill).display !== "none"
             ? pill.textContent
             : null,
-        borderColor: style.borderTopColor,
+        borderWidth: style.borderTopWidth,
+        outlineColor: style.outlineColor,
         outlineStyle: style.outlineStyle,
         outlineWidth: style.outlineWidth,
       };
     });
   } finally {
-    await browser.close();
+    await page.close();
   }
 }
 
@@ -77,9 +134,10 @@ it(
     const chrome = await selectionChrome("button");
 
     expect(chrome.pill).toBe("Button →");
-    expect(chrome.borderColor).toBe(COMPONENT);
-    expect(
-      chrome.outlineStyle === "none" || chrome.outlineWidth === "0px",
-    ).toBe(true);
+    // oracle-change: An inset outline keeps the same single stroke outside the handle coordinate system.
+    expect(chrome.outlineColor).toBe(COMPONENT);
+    expect(chrome.outlineStyle).toBe("solid");
+    expect(chrome.outlineWidth).toBe("1px");
+    expect(chrome.borderWidth).toBe("0px");
   },
 );

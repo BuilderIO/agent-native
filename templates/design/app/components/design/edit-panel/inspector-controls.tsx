@@ -1,4 +1,5 @@
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import { ToggleGroup } from "@agent-native/toolkit/ui/base-ui/toggle-group";
 import {
   Tooltip,
@@ -84,14 +85,15 @@ export function SectionIconToggle({
     <Tooltip>
       <TooltipTrigger
         render={
-          <IconButton
+          <Toggle
             type="button"
-            variant={active || mixed ? "soft" : "ghost"}
-            {...(active || mixed ? {} : { color: "gray" as const })}
+            variant={mixed ? "soft" : "ghost"}
+            color={active || mixed ? "accent" : "gray"}
             aria-label={label}
-            aria-pressed={mixed ? "mixed" : active}
+            pressed={!mixed && active}
+            {...(mixed ? { "aria-pressed": "mixed" as const } : {})}
             disabled={disabled}
-            onClick={onClick}
+            onPressedChange={onClick}
           />
         }
       >

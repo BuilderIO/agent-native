@@ -5,6 +5,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/button";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import {
   Tooltip,
   TooltipPopup,
@@ -620,15 +621,15 @@ export function useDesignEditorView({
     <Tooltip>
       <TooltipTrigger
         render={
-          <IconButton
+          <Toggle
             type="button"
             variant="ghost"
             color="gray"
             className="shrink-0"
             aria-label={minimalUiToggleLabel}
-            aria-pressed={minimalUi}
+            pressed={minimalUi}
             data-design-minimal-toggle="ui"
-            onClick={handleToggleMinimalUi}
+            onPressedChange={handleToggleMinimalUi}
           />
         }
       >

@@ -197,6 +197,8 @@ function parse(file: string, text: string): Parsed {
       (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword,
     );
 
+  const buttonParts = new Set<string>();
+  const buttonHosts = new Set<ts.Node>();
   const visit = (node: ts.Node) => {
     if (
       ts.isImportDeclaration(node) &&
@@ -209,7 +211,19 @@ function parse(file: string, text: string): Parsed {
       if (bindings && ts.isNamedImports(bindings)) {
         for (const element of bindings.elements) {
           if (!element.isTypeOnly) {
-            names.push((element.propertyName ?? element.name).text);
+            const imported = (element.propertyName ?? element.name).text;
+            names.push(imported);
+            if (
+              !clause.isTypeOnly &&
+              node.moduleSpecifier.text.startsWith(
+                "@agent-native/toolkit/ui/base-ui/",
+              ) &&
+              (imported === "Item" ||
+                imported === "NavigationMenuLink" ||
+                imported === "ColorSwatch")
+            ) {
+              buttonParts.add(element.name.text);
+            }
           }
         }
       } else if (bindings) {
@@ -268,7 +282,32 @@ function parse(file: string, text: string): Parsed {
       ts.isJsxOpeningElement(node) ||
       ts.isJsxSelfClosingElement(node)
     ) {
-      readElement(node, source, addCustom);
+      if (buttonParts.has(node.tagName.getText(source))) {
+        for (const prop of node.attributes.properties) {
+          if (
+            !ts.isJsxAttribute(prop) ||
+            prop.name.getText(source) !== "render"
+          )
+            continue;
+          const value = prop.initializer;
+          const host = value && ts.isJsxExpression(value) && value.expression;
+          if (
+            host &&
+            ts.isJsxSelfClosingElement(host) &&
+            host.tagName.getText(source) === "button" &&
+            host.attributes.properties.every(
+              (attr) =>
+                ts.isJsxAttribute(attr) &&
+                !["className", "style", "role", "aria-pressed"].includes(
+                  attr.name.getText(source),
+                ),
+            )
+          ) {
+            buttonHosts.add(host);
+          }
+        }
+      }
+      if (!buttonHosts.has(node)) readElement(node, source, addCustom);
     }
     ts.forEachChild(node, visit);
   };
@@ -532,6 +571,7 @@ export function scanMigration(
     specifier: string,
     names: string[],
   ): Classified[] => {
+    if (specifier === "@radix-ui/react-icons") return [];
     const radix = /^@radix-ui\/react-(.+)$/.exec(specifier);
     if (radix?.[1]) {
       return [{ part: partName(radix[1]), usage: "legacy", detail: specifier }];

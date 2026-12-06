@@ -14,6 +14,7 @@ import {
   ButtonLink,
   IconButton,
 } from "@agent-native/toolkit/ui/base-ui/button";
+import { SelectionLabel } from "@agent-native/toolkit/ui/base-ui/canvas-selection";
 import { Code } from "@agent-native/toolkit/ui/base-ui/code";
 import { DesignPropertySection } from "@agent-native/toolkit/ui/base-ui/design-property-inspector";
 import { Input } from "@agent-native/toolkit/ui/base-ui/input";
@@ -54,6 +55,7 @@ import {
   COMPONENT_ID_ATTR,
   COMPONENT_OVERRIDES_ATTR,
   COMPONENT_REF_ATTR,
+  componentSelectionTone,
   componentNodeIdMatches,
   propNameToDataAttribute,
 } from "@shared/component-model";
@@ -314,6 +316,8 @@ interface ComponentDetailsResult {
     alpineData?: string | null;
     nodeId?: string;
     selector?: string;
+    componentId?: string;
+    componentRef?: string;
   } | null;
   capabilities: {
     canResolveToFile: boolean;
@@ -1065,6 +1069,12 @@ export function ComponentSection({
     capabilities,
     canRestore: serverCanRestore,
   } = data;
+  const selectionTone = componentSelectionTone({
+    componentId: instance?.componentId,
+    componentName: name,
+    componentRef: instance?.componentRef,
+    variant: observedProps.find(({ name }) => name === "variant")?.value,
+  });
   const canRestore =
     sourceRestoreState === "unreadable"
       ? serverCanRestore
@@ -1136,10 +1146,15 @@ export function ComponentSection({
       data-testid="component-section"
       title={
         <span className="flex min-w-0 items-center gap-2">
-          <span
-            className="size-2 shrink-0 rotate-45 bg-[var(--canvas-component)]"
+          <SelectionLabel
+            variant="ghost"
+            showTone
+            tone={selectionTone}
+            className="shrink-0"
             aria-hidden="true"
-          />
+          >
+            <span className="block size-2 rotate-45 bg-current" />
+          </SelectionLabel>
           <span className="min-w-0 flex-1 truncate">{name}</span>
         </span>
       }

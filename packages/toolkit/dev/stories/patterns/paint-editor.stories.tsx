@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { IconArrowBackUp, IconFrame } from "@tabler/icons-react";
-import { useRef } from "react";
-import { expect, fireEvent, waitFor, within } from "storybook/test";
+import { useRef, useState, type PointerEvent } from "react";
+import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
 
 import { IconButton } from "../../../src/ui/base-ui/button.js";
 import {
@@ -9,6 +9,9 @@ import {
   InspectorHeader,
 } from "../../../src/ui/base-ui/inspector.js";
 import {
+  GradientEndpoint,
+  GradientStop,
+  GradientTrack,
   type Paint,
   PaintEditor,
   type PaintToken,
@@ -128,6 +131,115 @@ export default {
 } satisfies Meta;
 
 export const Fill: StoryObj = { render: () => <FillInspector /> };
+
+function CanvasGradient() {
+  const [angle, setAngle] = useState(78);
+  const [offset, setOffset] = useState(55);
+  const surface = useRef<HTMLDivElement>(null);
+  const zoom = 1.5;
+  const width = 240;
+  const height = 132;
+  const radians = (angle * Math.PI) / 180;
+  const dx = Math.sin(radians);
+  const dy = -Math.cos(radians);
+  const half = Math.abs((width * dx) / 2) + Math.abs((height * dy) / 2);
+  const start = { x: width / 2 - dx * half, y: height / 2 - dy * half };
+  const end = { x: width / 2 + dx * half, y: height / 2 + dy * half };
+  const point = {
+    x: start.x + (end.x - start.x) * (offset / 100) - (dy * 14) / zoom,
+    y: start.y + (end.y - start.y) * (offset / 100) + (dx * 14) / zoom,
+  };
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (event.button === 0)
+      event.currentTarget.setPointerCapture(event.pointerId);
+  }
+  function drag(
+    event: PointerEvent<HTMLDivElement>,
+    handle: "start" | "stop" | "end",
+  ) {
+    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    const box = surface.current?.getBoundingClientRect();
+    if (!box) return;
+    const x = (event.clientX - box.left) / zoom;
+    const y = (event.clientY - box.top) / zoom;
+    if (handle === "stop") {
+      const fraction = ((x - start.x) * dx + (y - start.y) * dy) / (2 * half);
+      setOffset(Math.round(100 * Math.min(1, Math.max(0, fraction))));
+    } else {
+      const degrees =
+        (Math.atan2(y - height / 2, x - width / 2) * 180) / Math.PI;
+      setAngle((Math.round(degrees) + (handle === "start" ? 630 : 450)) % 360);
+    }
+  }
+  const middle = "var(--status-warning-solid)";
+  return (
+    <div className="overflow-auto bg-surface-sunken p-10">
+      <div style={{ width: width * zoom, height: height * zoom }}>
+        <div
+          ref={surface}
+          className="relative origin-top-left ring-1 ring-line-focus"
+          style={{
+            width,
+            height,
+            transform: `scale(${zoom})`,
+            background: `linear-gradient(${angle}deg, var(--status-info-solid) 0%, ${middle} ${offset}%, var(--status-danger-solid) 100%)`,
+          }}
+        >
+          <GradientTrack
+            layout="canvas"
+            start={start}
+            end={end}
+            scale={1 / zoom}
+          >
+            <GradientEndpoint
+              aria-label="Gradient start angle"
+              point={start}
+              value={angle}
+              onValueChange={setAngle}
+              onPointerDown={startDrag}
+              onPointerMove={(event) => drag(event, "start")}
+            />
+            <GradientStop
+              layout="canvas"
+              aria-label="Middle stop position"
+              point={point}
+              value={offset}
+              color={middle}
+              onValueChange={setOffset}
+              onPointerDown={startDrag}
+              onPointerMove={(event) => drag(event, "stop")}
+            />
+            <GradientEndpoint
+              aria-label="Gradient end angle"
+              point={end}
+              value={angle}
+              onValueChange={setAngle}
+              onPointerDown={startDrag}
+              onPointerMove={(event) => drag(event, "end")}
+            />
+          </GradientTrack>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const CanvasHandles: StoryObj = {
+  render: () => <CanvasGradient />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const stop = canvas.getByRole("slider", { name: "Middle stop position" });
+    stop.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(stop).toHaveAttribute("aria-valuenow", "56");
+    await expect(stop).toHaveFocus();
+    const endpoint = canvas.getByRole("slider", { name: "Gradient end angle" });
+    endpoint.focus();
+    await userEvent.keyboard("{PageUp}");
+    await expect(endpoint).toHaveAttribute("aria-valuenow", "88");
+    await expect(endpoint).toHaveFocus();
+  },
+};
 
 export const EditGradient: StoryObj = {
   render: () => <FillInspector />,

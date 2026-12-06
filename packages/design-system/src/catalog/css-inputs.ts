@@ -5,6 +5,37 @@ export interface CssInputDefinition {
 
 export type CssInputs = Readonly<Record<`--${string}`, CssInputDefinition>>;
 
+export const canvasSelectionCssInputs = {
+  "--canvas-selection-object-ink": {
+    fallback: "var(--fill-brand)",
+    description: "Stroke and solid label fill for an ordinary canvas object.",
+  },
+  "--canvas-selection-hover-ink": {
+    fallback: "var(--fill-brand-hover)",
+    description: "Stroke for an unselected canvas object under the pointer.",
+  },
+  "--canvas-selection-object-contrast": {
+    fallback: "var(--fg-on-brand)",
+    description: "Foreground and handle fill paired with the object stroke.",
+  },
+  "--canvas-selection-component-ink": {
+    fallback: "var(--canvas-component-line)",
+    description: "Stroke for a component definition.",
+  },
+  "--canvas-selection-instance-ink": {
+    fallback: "var(--canvas-instance-line)",
+    description: "Stroke for a linked component instance.",
+  },
+  "--canvas-selection-variant-ink": {
+    fallback: "var(--canvas-variant-line)",
+    description: "Stroke for a component variant.",
+  },
+  "--canvas-selection-idle-label": {
+    fallback: "var(--fg-muted)",
+    description: "Ink for an unselected object name displayed over artwork.",
+  },
+} as const satisfies CssInputs;
+
 const designFilePanelInset = {
   fallback: "var(--space-4)",
   description: "Inline spacing shared by the panel and its rows.",
@@ -276,6 +307,21 @@ export const paintEditorCssInputs = {
     fallback: "none",
     description:
       "The ramp the gradient bar draws, with stop offsets inset by --paint-editor-gradient-inset.",
+  },
+  "--paint-editor-gradient-scale": {
+    fallback: "1",
+    description:
+      "Inverse canvas zoom used to keep gradient handles at a constant screen size.",
+  },
+  "--paint-editor-gradient-x": {
+    fallback: "0px",
+    description:
+      "Horizontal position of the handle center in canvas coordinates.",
+  },
+  "--paint-editor-gradient-y": {
+    fallback: "0px",
+    description:
+      "Vertical position of the handle center in canvas coordinates.",
   },
   "--paint-editor-stop-color": {
     fallback: "transparent",

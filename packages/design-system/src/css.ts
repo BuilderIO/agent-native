@@ -10,6 +10,8 @@ import {
 } from "./tokens/palette.js";
 import {
   staticPrimitives,
+  CANVAS_SELECTION_LIGHT_ROLES,
+  CANVAS_SELECTION_DARK_ROLES,
   RADIUS_STEPS,
   TEXT_STYLES,
   textStyleDeclarations,
@@ -112,8 +114,15 @@ export function tokensCss(
     ":where(.light) { color-scheme: light; }",
     ":where(.dark) { color-scheme: dark; }",
   );
-  sections.push(block(":root,\n.light", palette.light.srgb));
-  sections.push(block(".dark", palette.dark.srgb));
+  sections.push(
+    block(":root,\n.light", {
+      ...palette.light.srgb,
+      ...CANVAS_SELECTION_LIGHT_ROLES,
+    }),
+  );
+  sections.push(
+    block(".dark", { ...palette.dark.srgb, ...CANVAS_SELECTION_DARK_ROLES }),
+  );
   sections.push(
     p3Block([
       block(":root,\n.light", palette.light.p3),

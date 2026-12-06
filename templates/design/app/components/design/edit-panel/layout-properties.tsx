@@ -10,6 +10,7 @@ import {
   PopoverPopup,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import {
   Tooltip,
   TooltipPopup,
@@ -1182,7 +1183,7 @@ export function LayoutSizeRows({
             <Tooltip>
               <TooltipTrigger
                 render={
-                  <IconButton
+                  <Toggle
                     type="button"
                     variant="ghost"
                     color={aspectLock.locked ? "accent" : "gray"}
@@ -1191,9 +1192,9 @@ export function LayoutSizeRows({
                         ? t("editPanel.labels.unlockAspectRatio")
                         : t("editPanel.labels.lockAspectRatio")
                     }
-                    aria-pressed={aspectLock.locked}
+                    pressed={aspectLock.locked}
                     disabled={!canLockAspect}
-                    onClick={toggleAspectLock}
+                    onPressedChange={toggleAspectLock}
                   />
                 }
               >

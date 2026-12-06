@@ -25,3 +25,5 @@ The panes are ColorPicker, GradientPane, ImagePanel inside PaintPickerImagePane,
   </PaintPickerPopup>
 </Popover>
 ```
+
+For a gradient track and handles drawn on the canvas, see [Paint Editor](?path=/docs/patterns-paint-editor--docs).

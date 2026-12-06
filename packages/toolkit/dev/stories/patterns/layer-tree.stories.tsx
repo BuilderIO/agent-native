@@ -714,7 +714,9 @@ export const EditableValues: StoryObj = {
               onCommit={(value) =>
                 setItems((current) =>
                   current.map((entry) =>
-                    entry.id === item.id ? { ...entry, value } : entry,
+                    entry.id === item.id && entry.value !== undefined
+                      ? { ...entry, value }
+                      : entry,
                   ),
                 )
               }

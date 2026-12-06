@@ -379,6 +379,7 @@ export function codeLayerTreeToPanelNodes(
       name: resolvedLayerName(node),
       type: layerTypeForCodeLayer(node),
       isComponent: node.isComponent,
+      selectionTone: node.selectionTone,
       tagName: node.tag,
       layout: node.layout,
       detail: node.detail,

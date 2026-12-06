@@ -148,6 +148,9 @@ const popover = () =>
   document.querySelector<HTMLElement>(
     '[data-design-chrome-region="right-panel"]',
   );
+const colorTokenRows = () => [
+  ...must(popover()).querySelectorAll<HTMLButtonElement>('button[title^="--"]'),
+];
 
 function openPicker() {
   act(() => trigger().click());
@@ -226,9 +229,9 @@ describe("ColorInput token binding", () => {
     openPicker();
     act(() => tab("Tokens").click());
 
-    const row = Array.from(
-      popover()!.querySelectorAll<HTMLButtonElement>("button[aria-pressed]"),
-    ).find((button) => button.textContent === "Link")!;
+    const row = must(
+      colorTokenRows().find((button) => button.textContent === "Link"),
+    );
     act(() => row.click());
 
     expect(onChange).toHaveBeenCalledTimes(1);
@@ -250,11 +253,7 @@ describe("ColorInput token binding", () => {
     mount();
     openPicker();
     act(() => tab("Tokens").click());
-    const names = Array.from(
-      popover()!.querySelectorAll<HTMLButtonElement>("button[aria-pressed]"),
-    )
-      .filter((button) => button.title.startsWith("--"))
-      .map((button) => button.textContent);
+    const names = colorTokenRows().map((button) => button.textContent);
     expect(names).toEqual(["Link", "Ink"]);
   });
 
@@ -263,11 +262,9 @@ describe("ColorInput token binding", () => {
     mount({ boundToken: "--ink" });
     openPicker();
     expect(tab("Tokens").getAttribute("aria-selected")).toBe("true");
-    const active = Array.from(
-      popover()!.querySelectorAll<HTMLButtonElement>(
-        'button[aria-pressed="true"]',
-      ),
-    ).filter((button) => button.title.startsWith("--"));
+    const active = colorTokenRows().filter(
+      (button) => button.getAttribute("aria-current") === "true",
+    );
     expect(active.map((button) => button.textContent)).toEqual(["Ink"]);
   });
 

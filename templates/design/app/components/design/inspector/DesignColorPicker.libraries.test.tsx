@@ -83,9 +83,9 @@ const librariesTab = () =>
   )!;
 
 const rows = () =>
-  Array.from(
-    popover().querySelectorAll<HTMLButtonElement>("button[aria-pressed]"),
-  ).filter((button) => button.title.startsWith("--"));
+  Array.from(popover().querySelectorAll("button")).filter((button) =>
+    button.title.startsWith("--"),
+  );
 
 function openLibraries() {
   act(() => librariesTab().click());
@@ -174,7 +174,7 @@ describe("Libraries pane", () => {
     renderPicker({ boundToken: "--on-primary" });
     expect(librariesTab().getAttribute("aria-selected")).toBe("true");
     const active = rows().filter(
-      (row) => row.getAttribute("aria-pressed") === "true",
+      (row) => row.getAttribute("aria-current") === "true",
     );
     expect(active.map((row) => row.textContent)).toEqual(["On primary"]);
     expect(active[0]!.querySelector(".tabler-icon-check")).not.toBeNull();
