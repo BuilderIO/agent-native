@@ -113,6 +113,7 @@ import {
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
   type BuilderCmsReadProgress,
+  type BuilderCmsReadResult,
   type BuilderCmsReadState,
 } from "./_builder-cms-read-client.js";
 import {
@@ -1450,7 +1451,11 @@ const BUILDER_BODY_HYDRATION_POSTGRES_BULK_LIMIT = 200;
 const BUILDER_BODY_HYDRATION_MAX_BOUND_PARAMS_PER_ROW = 8;
 const BUILDER_BODY_HYDRATION_CODEC_VERSION =
   "readable-native-images-authoritative-raw-baseline-v10";
-const BUILDER_CMS_REFRESH_INITIAL_PAGES = 1;
+const BUILDER_CMS_REFRESH_PAGES_PER_REQUEST = 1;
+const BUILDER_CMS_CONTINUATION_RESTART_ERRORS = new Set([
+  "builder_source_changed",
+  "builder_source_continuation_mismatch",
+]);
 const BUILDER_BODY_NOT_AVAILABLE_ERROR = "body not yet available from Builder";
 
 class BuilderBodyHydrationError extends Error {
@@ -6537,6 +6542,10 @@ async function loadSourceSnapshot(
         typeof metadata.lastReadNextOffset === "number"
           ? metadata.lastReadNextOffset
           : undefined,
+      activeReadStartedAt:
+        typeof metadata.activeReadStartedAt === "string"
+          ? metadata.activeReadStartedAt
+          : undefined,
       lastReadSuspiciousEmpty:
         typeof metadata.lastReadSuspiciousEmpty === "boolean"
           ? metadata.lastReadSuspiciousEmpty
@@ -6786,29 +6795,45 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
   return JSON.stringify(metadata);
 }
 
-export function assertBuilderCmsContinuationIdentity(args: {
+export function builderCmsContinuationIdentityProblem(args: {
   continueOffset: number;
   activeReadSourceRowIds: string[];
   entries?: Array<{ id: string }>;
 }) {
-  if (args.continueOffset <= 0) return;
+  if (args.continueOffset <= 0) return null;
+  const activeIds = new Set(args.activeReadSourceRowIds);
   if (
-    new Set(args.activeReadSourceRowIds).size !==
-      args.activeReadSourceRowIds.length ||
+    activeIds.size !== args.activeReadSourceRowIds.length ||
     args.activeReadSourceRowIds.length > args.continueOffset
   ) {
-    fail(
-      "Builder source continuation identity exceeds its saved provider offset. Start a full refresh before mutating the snapshot.",
-      { errorCode: "builder_source_continuation_mismatch", statusCode: 409 },
-    );
+    return "Builder source continuation identity exceeds its saved provider offset.";
   }
-  const activeIds = new Set(args.activeReadSourceRowIds);
   if (args.entries?.some((entry) => activeIds.has(entry.id))) {
-    fail(
-      "Builder source continuation repeated an entry from an earlier page. Start a full refresh before mutating the snapshot.",
-      { errorCode: "builder_source_continuation_mismatch", statusCode: 409 },
+    return "Builder source continuation repeated an entry from an earlier page.";
+  }
+  return null;
+}
+
+export function builderCmsContinuationNeedsRestart(args: {
+  continueOffset: number;
+  activeReadSourceRowIds: string[];
+  savedCollectionCount: number | undefined;
+  read: BuilderCmsReadResult;
+}) {
+  if (args.continueOffset <= 0) return false;
+  if (args.read.state === "error") {
+    return (
+      typeof args.savedCollectionCount === "number" &&
+      BUILDER_CMS_CONTINUATION_RESTART_ERRORS.has(args.read.errorCode ?? "")
     );
   }
+  return (
+    builderCmsContinuationIdentityProblem({
+      continueOffset: args.continueOffset,
+      activeReadSourceRowIds: args.activeReadSourceRowIds,
+      entries: args.read.entries,
+    }) !== null
+  );
 }
 
 export function serializeSourceCapabilitiesRecord(
@@ -9110,7 +9135,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     sourceMetadata.activeReadSourceRowIds.every((id) => typeof id === "string")
       ? sourceMetadata.activeReadSourceRowIds
       : [];
-  const continueOffset =
+  const savedContinueOffset =
     (!args.runFullRefresh || args.finishPagination) &&
     sourceMetadata.sourceFetchState === "fetching" &&
     sourceMetadata.lastReadHasMore === true &&
@@ -9123,57 +9148,83 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     .select()
     .from(schema.contentDatabaseSourceFields)
     .where(eq(schema.contentDatabaseSourceFields.sourceId, args.source.id));
-  let builderModelFields: BuilderCmsModelFieldSummary[] | undefined;
-  let builderModelFieldsReadFailed = false;
-  if (continueOffset > 0 && sourceMetadata.builderModelFields?.length) {
-    builderModelFields = sourceMetadata.builderModelFields;
-  } else {
+  const readFreshBuilderModelFields = async (): Promise<{
+    fields: BuilderCmsModelFieldSummary[] | undefined;
+    failed: boolean;
+  }> => {
     try {
-      builderModelFields = await readBuilderCmsModelFields({
-        model: args.source.sourceTable,
-        expectedSourceSpace: sourceMetadata.builderSpacePublicKey,
-        expectedSourceConnectionId: sourceMetadata.connectionId,
-      });
-      builderModelFields = mergeBuilderCmsModelFieldsPreservingReferenceModels({
-        existing: sourceMetadata.builderModelFields,
-        refreshed: builderModelFields,
-      });
+      return {
+        fields: mergeBuilderCmsModelFieldsPreservingReferenceModels({
+          existing: sourceMetadata.builderModelFields,
+          refreshed: await readBuilderCmsModelFields({
+            model: args.source.sourceTable,
+            expectedSourceSpace: sourceMetadata.builderSpacePublicKey,
+            expectedSourceConnectionId: sourceMetadata.connectionId,
+          }),
+        }),
+        failed: false,
+      };
     } catch (error) {
-      builderModelFieldsReadFailed = true;
       const message = error instanceof Error ? error.message : String(error);
       console.warn(
         `[content] Builder model field read failed for ${args.source.sourceTable}; continuing source row sync without model field metadata. ${message}`,
       );
+      return { fields: undefined, failed: true };
     }
+  };
+  const reusesSavedModelFields =
+    savedContinueOffset > 0 && !!sourceMetadata.builderModelFields?.length;
+  let modelFieldRead = reusesSavedModelFields
+    ? { fields: sourceMetadata.builderModelFields, failed: false }
+    : await readFreshBuilderModelFields();
+  const readBuilderEntriesFrom = (offset: number) =>
+    readBuilderCmsContentEntries({
+      model: args.source.sourceTable,
+      expectedSourceSpace: sourceMetadata.builderSpacePublicKey,
+      expectedSourceConnectionId: sourceMetadata.connectionId,
+      fieldPaths: [
+        ...existingFields.map((field) => field.sourceFieldKey),
+        ...(modelFieldRead.fields?.length
+          ? modelFieldRead.fields
+          : (sourceMetadata.builderModelFields ?? [])
+        ).map((field) => `data.${field.name}`),
+      ],
+      maxPages:
+        args.runFullRefresh && !args.finishPagination
+          ? undefined
+          : BUILDER_CMS_REFRESH_PAGES_PER_REQUEST,
+      limit: args.runFullRefresh ? 10_000 : undefined,
+      offset,
+      afterId:
+        offset > 0 && typeof sourceMetadata.lastReadNextCursor === "string"
+          ? sourceMetadata.lastReadNextCursor
+          : undefined,
+      requireBoundOAuth: true,
+      startingFetchedEntryCount: offset > 0 ? activeReadSourceRowIds.length : 0,
+      expectedCollectionCount:
+        offset > 0 ? sourceMetadata.lastReadCollectionCount : undefined,
+    });
+  let continueOffset = savedContinueOffset;
+  let builderRead = await readBuilderEntriesFrom(continueOffset);
+  if (
+    builderCmsContinuationNeedsRestart({
+      continueOffset,
+      activeReadSourceRowIds,
+      savedCollectionCount: sourceMetadata.lastReadCollectionCount,
+      read: builderRead,
+    })
+  ) {
+    console.warn(
+      `[content] Builder source ${args.source.id} no longer matches the read saved at entry ${continueOffset}; reading ${args.source.sourceTable} again from its first entry. ${builderRead.message ?? ""}`.trim(),
+    );
+    continueOffset = 0;
+    if (reusesSavedModelFields) {
+      modelFieldRead = await readFreshBuilderModelFields();
+    }
+    builderRead = await readBuilderEntriesFrom(0);
   }
-  const projectionModelFields =
-    builderModelFields && builderModelFields.length > 0
-      ? builderModelFields
-      : (sourceMetadata.builderModelFields ?? []);
-  const builderRead = await readBuilderCmsContentEntries({
-    model: args.source.sourceTable,
-    expectedSourceSpace: sourceMetadata.builderSpacePublicKey,
-    expectedSourceConnectionId: sourceMetadata.connectionId,
-    fieldPaths: [
-      ...existingFields.map((field) => field.sourceFieldKey),
-      ...projectionModelFields.map((field) => `data.${field.name}`),
-    ],
-    maxPages: args.runFullRefresh
-      ? undefined
-      : BUILDER_CMS_REFRESH_INITIAL_PAGES,
-    limit: args.runFullRefresh ? 10_000 : undefined,
-    offset: continueOffset,
-    afterId:
-      continueOffset > 0 &&
-      typeof sourceMetadata.lastReadNextCursor === "string"
-        ? sourceMetadata.lastReadNextCursor
-        : undefined,
-    requireBoundOAuth: true,
-    startingFetchedEntryCount:
-      continueOffset > 0 ? activeReadSourceRowIds.length : 0,
-    expectedCollectionCount:
-      continueOffset > 0 ? sourceMetadata.lastReadCollectionCount : undefined,
-  });
+  const builderModelFields = modelFieldRead.fields;
+  const builderModelFieldsReadFailed = modelFieldRead.failed;
   if (builderRead.state === "error") {
     throw new Error(
       builderRead.message ??
@@ -9186,11 +9237,6 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       (builderRead.progress?.startOffset ?? 0) > 0);
   const builderEntries =
     builderRead.state === "live" ? builderRead.entries : [];
-  assertBuilderCmsContinuationIdentity({
-    continueOffset,
-    activeReadSourceRowIds,
-    entries: builderEntries,
-  });
   if (
     args.refreshClaimId &&
     !(await renewBuilderCmsSourceRefreshClaim({

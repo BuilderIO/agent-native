@@ -365,6 +365,7 @@ import {
 } from "../previewDocumentSaveController";
 import { useViewChangeAfterPaint } from "./after-next-paint";
 import {
+  builderSourceContinuationIsActive,
   builderSourceContinuationKey,
   builderSourceRowFetchStatus,
   builderSourceWriteMode,
@@ -4440,7 +4441,10 @@ function DatabaseTable({
               ["refresh", "hydration", "disconnect"],
             )}
             onRetry={() => {
-              if (!continuationKey) {
+              if (
+                !continuationKey ||
+                !builderSourceContinuationIsActive(builderSource)
+              ) {
                 runSourceRefresh(builderSource.id);
                 return;
               }
