@@ -3,6 +3,8 @@ export function qaUrlMatchesPattern(
   appBase: string,
   pattern: string,
 ): boolean {
+  if (!pattern.startsWith("^")) return url.href.includes(pattern);
+
   const base = new URL(appBase);
   const basePath = base.pathname.replace(/\/$/, "");
   if (
