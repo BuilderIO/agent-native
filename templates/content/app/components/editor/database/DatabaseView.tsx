@@ -363,6 +363,7 @@ import {
   type PreviewDocumentSaveDeferred,
   type PreviewDocumentSaveSuccess,
 } from "../previewDocumentSaveController";
+import { useViewChangeAfterPaint } from "./after-next-paint";
 import {
   builderSourceContinuationKey,
   builderSourceRowFetchStatus,
@@ -492,6 +493,7 @@ import {
   measureDatabaseLabel,
 } from "./table-column-widths";
 import { DatabaseTimelineView } from "./TimelineView";
+import type { DatabaseFiltersChange, DatabaseSortsChange } from "./types";
 import { useConnectNotionHere } from "./use-connect-notion-here";
 import {
   normalizeClientColumnWrapOverrides,
@@ -2861,6 +2863,18 @@ function DatabaseTable({
     });
   }
 
+  const changeViewAfterPaint = useViewChangeAfterPaint(
+    activeView.id,
+    updatePersonalQueryView,
+  );
+  const changeHeaderSorts: DatabaseSortsChange = (change) =>
+    changeViewAfterPaint((view) => ({ ...view, sorts: change(view.sorts) }));
+  const changeHeaderFilters: DatabaseFiltersChange = (change) =>
+    changeViewAfterPaint((view) => ({
+      ...view,
+      filters: change(view.filters),
+    }));
+
   const saveSharedDatabaseView = useCallback(
     async (
       expectedDatabaseId: string,
@@ -4809,8 +4823,8 @@ function DatabaseTable({
               }
               onConnectSource={openSourcesFromAddProperty}
               onClearResultConstraints={clearSearchAndFilters}
-              onSortsChange={setActiveSorts}
-              onFiltersChange={setActiveFilters}
+              onSortsChange={changeHeaderSorts}
+              onFiltersChange={changeHeaderFilters}
               onResizeColumn={resizeColumn}
               onFitColumn={fitColumn}
               onPropertyHiddenChange={setPropertyHiddenInActiveView}
@@ -6913,8 +6927,8 @@ function DatabaseTableView({
   addPropertyOpenRequestId: number;
   onAddPropertyOpenRequestHandled: (requestId: number) => void;
   onConnectSource: () => void;
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-  onFiltersChange: (filters: DatabaseFilter[]) => void;
+  onSortsChange: DatabaseSortsChange;
+  onFiltersChange: DatabaseFiltersChange;
   onResizeColumn: (
     key: ColumnKey,
     column: { width: number; min: number },
@@ -15672,8 +15686,8 @@ function DatabaseNameHeader({
   filters: DatabaseFilter[];
   source: ContentDatabaseSource | null;
   onFit: () => void;
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-  onFiltersChange: (filters: DatabaseFilter[]) => void;
+  onSortsChange: DatabaseSortsChange;
+  onFiltersChange: DatabaseFiltersChange;
   onResize: (event: ReactPointerEvent) => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16594,8 +16608,8 @@ function DatabasePropertyHeader({
   dropSide: DatabaseDropSide | null;
   sorts: DatabaseSort[];
   filters: DatabaseFilter[];
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-  onFiltersChange: (filters: DatabaseFilter[]) => void;
+  onSortsChange: DatabaseSortsChange;
+  onFiltersChange: DatabaseFiltersChange;
   onPropertyHiddenChange: (propertyId: string, hidden: boolean) => void;
   onPointerDown: (event: ReactPointerEvent<HTMLElement>) => void;
   onResize: (event: ReactPointerEvent) => void;
@@ -16857,8 +16871,8 @@ export function ColumnHeaderMenuContent({
   sourceField?: ContentDatabaseSource["fields"][number] | null;
   sorts: DatabaseSort[];
   filters: DatabaseFilter[];
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-  onFiltersChange: (filters: DatabaseFilter[]) => void;
+  onSortsChange: DatabaseSortsChange;
+  onFiltersChange: DatabaseFiltersChange;
   onHide?: () => void | Promise<void>;
   hideDisabled?: boolean;
 }) {
@@ -16881,9 +16895,9 @@ export function ColumnHeaderMenuContent({
             <DropdownMenuItem
               key={quickFilter.operator}
               onSelect={() =>
-                onFiltersChange(
+                onFiltersChange((current) =>
                   upsertDatabaseQuickFilter(
-                    filters,
+                    current,
                     columnKey,
                     label,
                     quickFilter.operator,
@@ -16899,8 +16913,8 @@ export function ColumnHeaderMenuContent({
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onSelect={() =>
-                  onFiltersChange(
-                    clearDatabaseFiltersForColumn(filters, columnKey),
+                  onFiltersChange((current) =>
+                    clearDatabaseFiltersForColumn(current, columnKey),
                   )
                 }
               >
@@ -16919,8 +16933,8 @@ export function ColumnHeaderMenuContent({
             <DropdownMenuItem
               key={direction}
               onSelect={() =>
-                onSortsChange(
-                  upsertDatabaseSort(sorts, columnKey, label, direction),
+                onSortsChange((current) =>
+                  upsertDatabaseSort(current, columnKey, label, direction),
                 )
               }
             >
@@ -16937,7 +16951,9 @@ export function ColumnHeaderMenuContent({
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onSelect={() =>
-                  onSortsChange(clearDatabaseSort(sorts, columnKey))
+                  onSortsChange((current) =>
+                    clearDatabaseSort(current, columnKey),
+                  )
                 }
               >
                 {dbText("clearSort")}

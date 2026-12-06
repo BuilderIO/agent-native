@@ -19,6 +19,7 @@ const t3 = vi.hoisted(() => ({
   sent: { accepted: true } as Record<string, unknown>,
   launchHold: null as Promise<void> | null,
   thread: null as null | {
+    launch: () => unknown;
     send: (args: Record<string, unknown>) => unknown;
     read: (args: Record<string, unknown>) => unknown;
   },
@@ -69,6 +70,7 @@ vi.mock("@agent-native/core/mcp-client", async (importOriginal) => {
           }
           if (name === "t3_thread_launch") {
             if (t3.launchHold) await t3.launchHold;
+            if (t3.thread) return t3.thread.launch();
             return { threadId: "t3-new", link: "t3://thread/t3-new" };
           }
           if (name === "t3_thread_send")
@@ -193,12 +195,13 @@ const sync = () => asAlice(() => syncRequests.run({ documentId }, ctx));
 
 function fakeThread(threadId: string) {
   let ordinal = 1;
+  const firstRun = { runId: "run-1", ordinal: 1, status: "completed" };
   const runs: Array<{
     runId: string;
     ordinal: number;
     status: string;
     completedAt?: string;
-  }> = [{ runId: "run-1", ordinal: 1, status: "completed" }];
+  }> = [firstRun];
   const items: Array<{ runId: string; type: string; text: string }> = [];
   const notices: Array<{ itemId: string; runId: string; type: string }> = [];
   const sends: Array<Record<string, unknown>> = [];
@@ -246,6 +249,15 @@ function fakeThread(threadId: string) {
     sends,
     finish,
     restart,
+    launch() {
+      firstRun.status = "running";
+      return {
+        threadId,
+        link: `t3://thread/${threadId}`,
+        runId: firstRun.runId,
+        status: "running",
+      };
+    },
     async send(args: Record<string, unknown>) {
       sends.push(args);
       const hold = state.hold;
@@ -610,6 +622,42 @@ it("steers the turn answering a discussion with a follow-up from that discussion
   expect(steered).toContain("@Claude Code and could it be Friday?");
   expect(steered).not.toContain("The launch moves to Thursday");
   expect(added).toMatchObject({ status: "working", t3RunId: "run-2" });
+
+  thread.finish("Thursday, and Friday works too.");
+  await sync();
+  const [answeredFirst] = await requestsFor(first.id);
+  expect(answeredFirst.status).toBe("answered");
+  expect((await requestsFor(followUp.id))[0]).toMatchObject({
+    status: "answered",
+    replyCommentId: answeredFirst.replyCommentId,
+  });
+  expect(await replyTo(first.id)).toEqual(["Thursday, and Friday works too."]);
+  expect(await replyTo(followUp.id)).toEqual([]);
+});
+
+it("steers the turn a tag's new thread started with a follow-up from its discussion, and posts one reply", async () => {
+  const thread = fakeThread("t3-new");
+  t3.thread = thread;
+  const first = await tag("@Claude Code why Thursday?", claudeCode);
+  await sync();
+  const [asked] = await requestsFor(first.id);
+  expect(asked).toMatchObject({
+    status: "working",
+    t3ThreadId: "t3-new",
+    t3RunId: "run-1",
+  });
+
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    { ...claudeCode, thread: "t3-new" },
+  );
+  await sync();
+  const [added] = await requestsFor(followUp.id);
+  expect(thread.sends.map((send) => [send.mode, send.clientRequestId])).toEqual(
+    [["steer", added.id]],
+  );
+  expect(added).toMatchObject({ status: "working", t3RunId: "run-1" });
 
   thread.finish("Thursday, and Friday works too.");
   await sync();
