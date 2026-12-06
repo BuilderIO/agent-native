@@ -16692,6 +16692,10 @@ export function ColumnHeaderMenuContent({
     (filter) => filter.key === columnKey,
   ).length;
   const quickFilters = databaseQuickFilterOptionsForColumn(propertyType);
+  const changeSorts = (next: DatabaseSort[]) =>
+    startTransition(() => onSortsChange(next));
+  const changeFilters = (next: DatabaseFilter[]) =>
+    startTransition(() => onFiltersChange(next));
 
   return (
     <DropdownMenuContent align="start" className="w-56">
@@ -16705,7 +16709,7 @@ export function ColumnHeaderMenuContent({
             <DropdownMenuItem
               key={quickFilter.operator}
               onSelect={() =>
-                onFiltersChange(
+                changeFilters(
                   upsertDatabaseQuickFilter(
                     filters,
                     columnKey,
@@ -16723,7 +16727,7 @@ export function ColumnHeaderMenuContent({
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onSelect={() =>
-                  onFiltersChange(
+                  changeFilters(
                     clearDatabaseFiltersForColumn(filters, columnKey),
                   )
                 }
@@ -16743,7 +16747,7 @@ export function ColumnHeaderMenuContent({
             <DropdownMenuItem
               key={direction}
               onSelect={() =>
-                onSortsChange(
+                changeSorts(
                   upsertDatabaseSort(sorts, columnKey, label, direction),
                 )
               }
@@ -16761,7 +16765,7 @@ export function ColumnHeaderMenuContent({
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onSelect={() =>
-                  onSortsChange(clearDatabaseSort(sorts, columnKey))
+                  changeSorts(clearDatabaseSort(sorts, columnKey))
                 }
               >
                 {dbText("clearSort")}
