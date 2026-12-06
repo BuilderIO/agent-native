@@ -4,7 +4,7 @@ import test from "node:test";
 import {
   isMailosaurInconclusiveError,
   waitForVerificationEmail,
-} from "./mailosaur";
+} from "./mailosaur.ts";
 
 test("classifies Mailosaur rate limits as inconclusive", async () => {
   const previousFetch = globalThis.fetch;
