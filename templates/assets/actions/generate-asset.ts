@@ -104,8 +104,6 @@ const action = defineAction({
   description:
     "Open the real Assets picker and start on-brand image generation there so the tool returns immediately and the user can choose the final image/video. Use this for human-in-the-loop brand media requests from Design, Slides, ChatGPT, Claude, or Codex. Preserve returned asset IDs and URLs exactly after the user picks.",
   schema,
-  // Both branches open the Assets picker. Only the outermost write action's
-  // flag counts for the navigation guard, so it is declared here too.
   allowsAgentNavigation: true,
   publicAgent: {
     expose: true,
