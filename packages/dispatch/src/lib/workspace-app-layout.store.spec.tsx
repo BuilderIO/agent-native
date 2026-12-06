@@ -183,9 +183,12 @@ describe("useWorkspaceAppLayout", () => {
 
     expect(surface("home").dataset.pinned).toBe("");
     expect(surface("home").dataset.error).toBe("workspace");
-    expect(
-      JSON.parse(localStorage.getItem(CHAT_FIRST_APP_LAYOUT_STORAGE_KEY)!),
-    ).toEqual({ pinnedIds: [], orderedIds: [] });
+    const savedLayout = localStorage.getItem(CHAT_FIRST_APP_LAYOUT_STORAGE_KEY);
+    expect(savedLayout).not.toBeNull();
+    expect(JSON.parse(savedLayout ?? "null")).toEqual({
+      pinnedIds: [],
+      orderedIds: [],
+    });
   });
 
   it("never writes workspace state it could not read, and replays once it can", async () => {
