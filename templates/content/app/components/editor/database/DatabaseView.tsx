@@ -17973,15 +17973,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
   );
 });
 
-export function RowActionsCell({
-  item,
-  databaseDocumentId,
-  canEdit,
-  onPreviewItem,
-  onDeletedPreviewItem,
-  onOpenPage,
-  onAddSubItem,
-}: {
+type RowActionsCellProps = {
   item: ContentDatabaseItem;
   databaseDocumentId: string;
   canEdit: boolean;
@@ -17993,7 +17985,40 @@ export function RowActionsCell({
   onDeletedPreviewItem?: (item: ContentDatabaseItem) => boolean;
   onOpenPage: () => void;
   onAddSubItem?: (() => void) | undefined;
-}) {
+};
+
+export function RowActionsCell(props: RowActionsCellProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpenedOnce, setMenuOpenedOnce] = useState(false);
+  if (menuOpen && !menuOpenedOnce) setMenuOpenedOnce(true);
+  return (
+    <div className="flex items-center justify-center">
+      <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
+        <DropdownMenuTrigger asChild>
+          <ContentTableRowActionButton
+            label={dbText("rowActionsFor", {
+              title: props.item.document.title || "Untitled",
+            })}
+          />
+        </DropdownMenuTrigger>
+        {menuOpenedOnce ? (
+          <RowActionsMenu {...props} setMenuOpen={setMenuOpen} />
+        ) : null}
+      </DropdownMenu>
+    </div>
+  );
+}
+
+function RowActionsMenu({
+  item,
+  databaseDocumentId,
+  canEdit,
+  onPreviewItem,
+  onDeletedPreviewItem,
+  onOpenPage,
+  onAddSubItem,
+  setMenuOpen,
+}: RowActionsCellProps & { setMenuOpen: (open: boolean) => void }) {
   const t = useT();
   const queryClient = useQueryClient();
   const openComments = useContext(DatabaseItemCommentsContext);
@@ -18003,7 +18028,6 @@ export function RowActionsCell({
   const deleteContentSpace = useDeleteContentSpace();
   const duplicateItem = useDuplicateDatabaseItem(databaseDocumentId);
   const removeItems = useRemoveDatabaseItems(databaseDocumentId);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const keepFocusOnCloseRef = useRef(false);
   const title = item.document.title || "Untitled";
@@ -18114,14 +18138,8 @@ export function RowActionsCell({
   }
 
   return (
-    <div className="flex items-center justify-center">
-      <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
-        <DropdownMenuTrigger asChild>
-          <ContentTableRowActionButton
-            label={dbText("rowActionsFor", { title })}
-          />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
+    <>
+      <DropdownMenuContent
           align="end"
           className="w-44"
           onCloseAutoFocus={(event) => {
@@ -18205,7 +18223,6 @@ export function RowActionsCell({
             </DropdownMenuItem>
           ) : null}
         </DropdownMenuContent>
-      </DropdownMenu>
 
       <AlertDialog
         open={
@@ -18251,7 +18268,7 @@ export function RowActionsCell({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </>
   );
 }
 
