@@ -190,7 +190,7 @@ const action = defineAction({
   parallelSafe: true,
   publicAgent: {
     expose: true,
-    readOnly: true,
+    readOnly: false,
     requiresAuth: true,
     title: "Open Assets Library picker",
     description:

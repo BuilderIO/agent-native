@@ -39,6 +39,7 @@ describe("open-asset-picker", () => {
     expect(writeAppStateMock).not.toHaveBeenCalled();
     expect(action.http).toEqual({ method: "GET" });
     expect(action.readOnly).toBe(false);
+    expect(action.publicAgent).toMatchObject({ expose: true, readOnly: false });
     expect(action.mcpApp?.compactCatalog).toBe(true);
     expect(action.mcpApp?.resource.title).toBe("Assets Library picker");
   });
