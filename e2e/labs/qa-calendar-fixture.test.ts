@@ -30,9 +30,8 @@ let shouldPrepareCalendarQaFixture:
   | ((app: string, readOnlyMode: boolean) => boolean)
   | undefined;
 try {
-  ({ prepareCalendarQaFixture, shouldPrepareCalendarQaFixture } = await import(
-    "./qa-calendar-fixture.ts"
-  ));
+  ({ prepareCalendarQaFixture, shouldPrepareCalendarQaFixture } =
+    await import("./qa-calendar-fixture.ts"));
 } catch (error) {
   if (
     !(error instanceof Error) ||
