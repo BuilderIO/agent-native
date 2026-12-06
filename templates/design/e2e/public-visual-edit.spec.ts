@@ -19,6 +19,7 @@ import {
 
 import { LOCAL_VISUAL_EDIT_PRINCIPAL_DOMAIN } from "../shared/local-visual-edit-principal";
 import { e2eBaseURL } from "./base-url";
+import { isEditorUrl, waitForEditorBoot } from "./editor-boot";
 import {
   appPath,
   bridgeMessages,
@@ -2060,9 +2061,15 @@ async function openSignedOutPage(
   });
   beforeLoad?.(page);
 
-  await page.goto(appUrl(pathname, baseUrl), {
-    waitUntil: "domcontentloaded",
-  });
+  const url = appUrl(pathname, baseUrl);
+  const startedAt = Date.now();
+  try {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    if (isEditorUrl(url)) await waitForEditorBoot(page, startedAt);
+  } catch (error) {
+    await context.close();
+    throw error;
+  }
 
   return {
     page,

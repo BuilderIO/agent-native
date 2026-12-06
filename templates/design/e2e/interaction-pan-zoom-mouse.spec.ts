@@ -24,13 +24,17 @@ async function worldTransform(page: Page): Promise<Transform> {
 }
 
 /** Waits until the canvas camera stops moving, then returns it. */
-async function settledTransform(page: Page): Promise<Transform> {
+async function settledTransform(
+  page: Page,
+  previousScale?: number,
+): Promise<Transform> {
   let previous = "";
   await expect
     .poll(
       async () => {
-        const now = JSON.stringify(await worldTransform(page));
-        const stable = now === previous;
+        const transform = await worldTransform(page);
+        const now = JSON.stringify(transform);
+        const stable = transform.scale !== previousScale && now === previous;
         previous = now;
         return stable;
       },
@@ -233,17 +237,17 @@ test("toolbar and keyboard zoom updates survive a pending fit without refresh", 
   const opened = await worldTransform(app.page);
 
   await app.page.keyboard.press("Shift+1");
-  const fit = await settledTransform(app.page);
+  const fit = await settledTransform(app.page, opened.scale);
   expect(fit.scale).not.toBeCloseTo(opened.scale, 3);
 
   await app.page.keyboard.press("ControlOrMeta+=");
-  const zoomedIn = await settledTransform(app.page);
+  const zoomedIn = await settledTransform(app.page, fit.scale);
   expect(zoomedIn.scale).toBeGreaterThan(fit.scale);
   await expect(readout).toHaveText(`${Math.round(zoomedIn.scale * 100)}%`);
 
   await readout.click();
   await app.page.getByRole("menuitem", { name: "Zoom out" }).click();
-  const zoomedOut = await settledTransform(app.page);
+  const zoomedOut = await settledTransform(app.page, zoomedIn.scale);
   expect(zoomedOut.scale).toBeLessThan(zoomedIn.scale);
   await expect(readout).toHaveText(`${Math.round(zoomedOut.scale * 100)}%`);
 });

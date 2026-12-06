@@ -1,6 +1,6 @@
 # @agent-native/design-system-react
 
-Build React 19 editors with composable Base UI controls. This preview works with your own renderer, router, state and undo stack. It has no Agent Native runtime, Toolkit, Tailwind or query client requirement.
+Build React 19 editors with composable Base UI controls. This preview works with your own renderer, router, state and undo stack. It has no Agent-Native runtime, Toolkit, Tailwind or query client requirement.
 
 ## Start with a themed control
 

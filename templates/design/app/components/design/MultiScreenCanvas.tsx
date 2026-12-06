@@ -7280,16 +7280,13 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         screenId: lastPersisted.frameId,
         nodeId: lastPersisted.nodeId,
       };
-      // This runs from an effect, and onPrimitiveCreated calls flushSync, which React refuses mid-commit.
-      queueMicrotask(() => {
-        if (onPrimitivesCreated) {
-          onPrimitivesCreated(created, selected, { preserveActiveTool: true });
-        } else {
-          onPrimitiveCreated?.(selected.screenId, selected.nodeId, {
-            preserveActiveTool: true,
-          });
-        }
-      });
+      if (onPrimitivesCreated) {
+        onPrimitivesCreated(created, selected, { preserveActiveTool: true });
+      } else {
+        onPrimitiveCreated?.(selected.screenId, selected.nodeId, {
+          preserveActiveTool: true,
+        });
+      }
     }
   }, [
     onCreatePrimitive,
@@ -7302,7 +7299,14 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   ]);
 
   useEffect(() => {
-    retryPersistedDraftPrimitives();
+    if (draftPrimitivesRef.current.length === 0) return;
+    let current = true;
+    queueMicrotask(() => {
+      if (current) retryPersistedDraftPrimitives();
+    });
+    return () => {
+      current = false;
+    };
   }, [frameGeometry, retryPersistedDraftPrimitives, screens]);
 
   const finishPenPath = useCallback(

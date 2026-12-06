@@ -126,7 +126,7 @@ definitions as trusted build inputs.
 | Derived values                             | Regenerate scale steps, roles and contrast choices from the inputs. New names, aliases in place of literal values, and missing or duplicate modes fail validation.                   |
 | Document bindings                          | Keep a stable ID and fallback. `inspectPropertyToken` in the React property-token module reports literal, bound or missing. Keep a missing ID until the user repairs or detaches it. |
 
-## Existing Agent Native applications
+## Existing Agent-Native applications
 
 Import the tokens, the Tailwind layer and the part styles after Tailwind, then
 the app's theme. These entries apply globally.
