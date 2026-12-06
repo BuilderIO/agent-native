@@ -76,3 +76,26 @@ await test("writing runs still provision a missing QA user", async () => {
     labs.restore();
   }
 });
+
+await test("a rejected Labs fetch keeps its method/path stage and original error", async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = (async () => {
+    throw new TypeError("fetch failed");
+  }) as typeof fetch;
+  try {
+    await assert.rejects(
+      prepareUser("1", { readOnly: true }),
+      (error: unknown) => {
+        const message = (error as Error).message;
+        assert.match(
+          message,
+          /^labs POST \/forms-2\/_agent-native\/auth\/ba\/sign-in\/email: fetch failed$/,
+        );
+        assert.doesNotMatch(message, /mailosaur\.net|\?/);
+        return true;
+      },
+    );
+  } finally {
+    globalThis.fetch = original;
+  }
+});

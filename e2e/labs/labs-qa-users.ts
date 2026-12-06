@@ -57,6 +57,14 @@ function absorb(jar: Jar, res: Response) {
 function cookieHeader(jar: Jar): string {
   return [...jar].map(([k, v]) => `${k}=${v}`).join("; ");
 }
+async function stage<T>(label: string, work: Promise<T>): Promise<T> {
+  try {
+    return await work;
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    throw new Error(`${label}: ${detail}`, { cause: err });
+  }
+}
 async function call(
   jar: Jar,
   method: string,
@@ -64,19 +72,22 @@ async function call(
   body?: unknown,
   extraHeaders: Record<string, string> = {},
 ): Promise<{ status: number; text: string }> {
-  const res = await fetch(url, {
-    method,
-    redirect: "manual",
-    headers: {
-      Accept: "application/json",
-      Origin: origin,
-      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-      ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
-      ...extraHeaders,
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(45_000),
-  });
+  const res = await stage(
+    `labs ${method} ${new URL(url).pathname}`,
+    fetch(url, {
+      method,
+      redirect: "manual",
+      headers: {
+        Accept: "application/json",
+        Origin: origin,
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
+        ...extraHeaders,
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(45_000),
+    }),
+  );
   absorb(jar, res);
   return { status: res.status, text: await res.text() };
 }
@@ -129,20 +140,23 @@ async function followLink(jar: Jar, link: string) {
   let url = link;
   let init: RequestInit = { method: "GET" };
   for (let i = 0; i < 6; i++) {
-    const res = await fetch(url, {
-      ...init,
-      redirect: "manual",
-      headers: {
-        ...(init.method === "POST"
-          ? {
-              "Content-Type": "application/x-www-form-urlencoded",
-              Origin: origin,
-            }
-          : {}),
-        ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
-      },
-      signal: AbortSignal.timeout(45_000),
-    });
+    const res = await stage(
+      `labs verification redirect hop ${i + 1} ${init.method}`,
+      fetch(url, {
+        ...init,
+        redirect: "manual",
+        headers: {
+          ...(init.method === "POST"
+            ? {
+                "Content-Type": "application/x-www-form-urlencoded",
+                Origin: origin,
+              }
+            : {}),
+          ...(jar.size ? { Cookie: cookieHeader(jar) } : {}),
+        },
+        signal: AbortSignal.timeout(45_000),
+      }),
+    );
     absorb(jar, res);
     const next = res.headers.get("location");
     if (res.status >= 300 && res.status < 400 && next) {

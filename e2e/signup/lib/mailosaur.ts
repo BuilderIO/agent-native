@@ -62,14 +62,20 @@ function authorizationHeader(): string {
   return `Basic ${Buffer.from(`${apiKey}:`).toString("base64")}`;
 }
 
-async function getJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/json",
-      Authorization: authorizationHeader(),
-    },
-    signal: AbortSignal.timeout(15_000),
-  });
+async function getJson<T>(url: string, operation: string): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      headers: {
+        Accept: "application/json",
+        Authorization: authorizationHeader(),
+      },
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    throw new Error(`mailosaur ${operation}: ${detail}`, { cause: err });
+  }
   if (!response.ok) {
     const message = `Mailosaur API returned HTTP ${response.status}.`;
     if (response.status === 429) {
@@ -110,7 +116,7 @@ async function listMessages(receivedAfter: number) {
   });
   const result = await getJson<
     MailosaurMessageList | MailosaurMessageSummary[]
-  >(`${MAILOSAUR_API}/messages?${params.toString()}`);
+  >(`${MAILOSAUR_API}/messages?${params.toString()}`, "list messages");
   return Array.isArray(result) ? result : (result.items ?? []);
 }
 
@@ -143,6 +149,7 @@ export async function waitForVerificationEmail(
     if (summary) {
       return getJson<MailosaurMessage>(
         `${MAILOSAUR_API}/messages/${encodeURIComponent(summary.id)}`,
+        "get message",
       );
     }
     await new Promise((resolve) => setTimeout(resolve, EMAIL_POLL_INTERVAL_MS));
