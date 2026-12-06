@@ -47,8 +47,27 @@ const reopened = {
 
 const reopenedOnAcceptedPage = {
   ids: ["reopened"],
-  pageBeforeReopen: acceptedWithLaterTyping,
+  pageWhenUndoFinished: acceptedWithLaterTyping,
 };
+
+const gloves = {
+  id: "gloves",
+  status: "pending",
+  revision: 2,
+  baseRevision: "revision",
+  operations: [
+    defined(
+      markdownSuggestionOperation(
+        suggestedOn,
+        suggestedOn.replace("gloves", "boots"),
+      ),
+    ),
+  ],
+} as ResourceSuggestion;
+const bothAccepted =
+  "Volunteers meet every Friday evening.\n\nBring boots. Bring a hat.";
+const onlyGlovesBack =
+  "Volunteers meet every Friday evening.\n\nBring gloves. Bring a hat.";
 
 function presentationsOn(page: string, suggestions: ResourceSuggestion[]) {
   return documentEditorSuggestionPresentations({
@@ -141,7 +160,7 @@ describe("a suggestion Ctrl+Z reopened", () => {
       reopenedSuggestionPresentations(
         ordinary,
         [reopened],
-        { ids: ["other"], pageBeforeReopen: acceptedWithLaterTyping },
+        { ids: ["other"], pageWhenUndoFinished: acceptedWithLaterTyping },
         acceptedWithLaterTyping,
       ),
     ).toBe(ordinary);
@@ -168,14 +187,75 @@ describe("a suggestion Ctrl+Z reopened", () => {
   });
 
   it("keeps its card back until the editor has drawn it, while the undo runs", () => {
-    expect([
-      ...reopenedSuggestionsAwaitingHighlight(true, ["a", "b"], ["a"]),
-    ]).toEqual(["b"]);
-    expect([
-      ...reopenedSuggestionsAwaitingHighlight(true, ["a", "b"], null),
-    ]).toEqual(["a", "b"]);
+    const running = { ids: ["a", "b"], pageWhenUndoFinished: null };
+    expect([...reopenedSuggestionsAwaitingHighlight(running, ["a"])]).toEqual([
+      "b",
+    ]);
+    expect([...reopenedSuggestionsAwaitingHighlight(running, null)]).toEqual([
+      "a",
+      "b",
+    ]);
     expect(
-      reopenedSuggestionsAwaitingHighlight(false, ["a", "b"], []).size,
+      reopenedSuggestionsAwaitingHighlight(
+        { ...running, pageWhenUndoFinished: "page" },
+        [],
+      ).size,
     ).toBe(0);
+    expect(reopenedSuggestionsAwaitingHighlight(null, []).size).toBe(0);
+  });
+});
+
+describe("an Accept all Ctrl+Z reopens piece by piece", () => {
+  it("draws each piece as soon as it's reopened, before the Page changes", () => {
+    const ordinary = presentationsOn(bothAccepted, [gloves]);
+    expect(ordinary).toEqual([]);
+    const drawn = reopenedSuggestionPresentations(
+      ordinary,
+      [gloves],
+      { ids: ["gloves"], pageWhenUndoFinished: null },
+      bothAccepted,
+    );
+    expect(drawn.length).toBeGreaterThan(0);
+    expect(drawn.every((presentation) => presentation.id === "gloves")).toBe(
+      true,
+    );
+  });
+
+  it("keeps drawing every piece when the Page refreshes partway through", () => {
+    const suggestions = [reopened, gloves];
+    const ordinary = presentationsOn(onlyGlovesBack, suggestions);
+    const running = {
+      ids: ["gloves", "reopened"],
+      pageWhenUndoFinished: null,
+    };
+    for (const reopenedPieces of [
+      running,
+      { ...running, pageWhenUndoFinished: onlyGlovesBack },
+    ]) {
+      const drawn = reopenedSuggestionPresentations(
+        ordinary,
+        suggestions,
+        reopenedPieces,
+        onlyGlovesBack,
+      );
+      expect(new Set(drawn.map((presentation) => presentation.id))).toEqual(
+        new Set(["gloves", "reopened"]),
+      );
+      expect(drawn.slice(0, ordinary.length)).toEqual(ordinary);
+      const placed = new Set(ordinary.map((presentation) => presentation.id));
+      expect(
+        drawn
+          .slice(ordinary.length)
+          .some((presentation) => placed.has(presentation.id)),
+      ).toBe(false);
+    }
+    expect(
+      reopenedSuggestionPresentations(
+        ordinary,
+        suggestions,
+        { ...running, pageWhenUndoFinished: bothAccepted },
+        onlyGlovesBack,
+      ),
+    ).toBe(ordinary);
   });
 });

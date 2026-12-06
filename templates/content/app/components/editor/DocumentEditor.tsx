@@ -1236,7 +1236,7 @@ export function queuedAcceptedPresentations(
 
 export type ReopenedSuggestions = {
   ids: readonly string[];
-  pageBeforeReopen: string;
+  pageWhenUndoFinished: string | null;
 };
 
 export function reopenedSuggestionPresentations(
@@ -1248,7 +1248,12 @@ export function reopenedSuggestionPresentations(
   reopened: ReopenedSuggestions | null,
   page: string,
 ): VisualEditorSuggestion[] {
-  if (!reopened || reopened.pageBeforeReopen !== page) return presentations;
+  if (
+    !reopened ||
+    (reopened.pageWhenUndoFinished !== null &&
+      reopened.pageWhenUndoFinished !== page)
+  )
+    return presentations;
   const placed = new Set(presentations.map((presentation) => presentation.id));
   const drawn = suggestions.flatMap((suggestion) => {
     if (!reopened.ids.includes(suggestion.id) || placed.has(suggestion.id))
@@ -1264,12 +1269,13 @@ export function reopenedSuggestionPresentations(
 }
 
 export function reopenedSuggestionsAwaitingHighlight(
-  reopening: boolean,
-  reopenedIds: readonly string[],
+  reopened: ReopenedSuggestions | null,
   anchoredIds: readonly string[] | null,
 ): ReadonlySet<string> {
   return new Set(
-    reopening ? reopenedIds.filter((id) => !anchoredIds?.includes(id)) : [],
+    reopened && reopened.pageWhenUndoFinished === null
+      ? reopened.ids.filter((id) => !anchoredIds?.includes(id))
+      : [],
   );
 }
 
@@ -8920,10 +8926,15 @@ function PageEditorSessionBody({
     suggestionPersistenceRevision,
   ]);
 
+  const suggestionMarkdown =
+    pendingSuggestionDecisionContent ??
+    (isSuggesting ? suggestionDraft : document.content);
+  const suggestionMarkdownRef = useRef(suggestionMarkdown);
+  useLayoutEffect(() => {
+    suggestionMarkdownRef.current = suggestionMarkdown;
+  }, [suggestionMarkdown]);
   const visualSuggestions = useMemo<VisualEditorSuggestion[]>(() => {
-    const currentMarkdown =
-      pendingSuggestionDecisionContent ??
-      (isSuggesting ? suggestionDraft : document.content);
+    const currentMarkdown = suggestionMarkdown;
     const observedTransition =
       observedSuggestionDecisionTransition(
         pendingSuggestionDecision,
@@ -8985,28 +8996,25 @@ function PageEditorSessionBody({
     );
   }, [
     decidingSuggestionIds,
-    document.content,
     editingSuggestionId,
-    isSuggesting,
     pendingSuggestionDecision,
     pendingProposalDecision,
     pendingSuggestionDecisionContent,
     displaySavedSuggestions,
     queuedDecisions,
     sessionSuggestionVisuals,
-    suggestionDraft,
     documentId,
     renderedSuggestionTransitions,
     reopenedSuggestions,
+    suggestionMarkdown,
   ]);
   const reopenedAwaitingHighlight = useMemo(
     () =>
       reopenedSuggestionsAwaitingHighlight(
-        reopeningAccept,
-        reopenedSuggestions?.ids ?? [],
+        reopenedSuggestions,
         anchoredSuggestionIds,
       ),
-    [anchoredSuggestionIds, reopenedSuggestions, reopeningAccept],
+    [anchoredSuggestionIds, reopenedSuggestions],
   );
   const sidebarSuggestions = useMemo(() => {
     const shown = reopenedAwaitingHighlight.size
@@ -11573,13 +11581,11 @@ function PageEditorSessionBody({
     );
   };
   const reopenAcceptInEditor = async (accept: UndoableAccept) => {
-    const pageBeforeReopen =
-      pendingSuggestionDecisionContent ??
-      (isSuggesting ? suggestionDraft : document.content);
     focusAfterReopenRef.current =
       editorSelectionControllerRef.current?.captureTextSelection() ?? null;
     reopeningAcceptRef.current = true;
     setReopeningAccept(true);
+    setReopenedSuggestions(null);
     try {
       const left = [...accept.pieces];
       const reopened: ResourceSuggestion[] = [];
@@ -11597,6 +11603,17 @@ function PageEditorSessionBody({
           failure = { error };
           break;
         }
+        const reopenedSoFar = [...reopened];
+        setLocallyCreatedSuggestions((current) => {
+          const byId = new Map(current.map((item) => [item.id, item]));
+          for (const suggestion of reopenedSoFar)
+            byId.set(suggestion.id, suggestion);
+          return [...byId.values()];
+        });
+        setReopenedSuggestions({
+          ids: reopenedSoFar.map((suggestion) => suggestion.id),
+          pageWhenUndoFinished: null,
+        });
       }
       undoableAcceptsRef.current = settleAccept(
         undoableAcceptsRef.current,
@@ -11612,18 +11629,6 @@ function PageEditorSessionBody({
               ? t("editor.suggestionUndoAcceptDecidedAgain")
               : (actionErrorMessage(failure.error) ?? t("empty.genericError")),
         });
-      if (reopened.length) {
-        setLocallyCreatedSuggestions((current) => {
-          const byId = new Map(current.map((item) => [item.id, item]));
-          for (const suggestion of reopened)
-            byId.set(suggestion.id, suggestion);
-          return [...byId.values()];
-        });
-        setReopenedSuggestions({
-          ids: reopened.map((suggestion) => suggestion.id),
-          pageBeforeReopen,
-        });
-      }
       void suggestionsQuery.refetch();
       void queryClient.invalidateQueries({
         queryKey: [
@@ -11641,6 +11646,10 @@ function PageEditorSessionBody({
     } finally {
       reopeningAcceptRef.current = false;
       setReopeningAccept(false);
+      const pageWhenUndoFinished = suggestionMarkdownRef.current;
+      setReopenedSuggestions(
+        (current) => current && { ...current, pageWhenUndoFinished },
+      );
     }
   };
   const nextAcceptUndo = (): UndoAfterAccept => {
