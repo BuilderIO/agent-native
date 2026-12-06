@@ -190,14 +190,15 @@ describe("share invite suggestions", () => {
       await page.goto(new URL("/share-test", url).toString());
       const input = page.getByRole("combobox", { name: "Add people by email" });
       const list = page.getByRole("listbox");
-      await list.waitFor();
+      const lastSuggestion = list.getByRole("option", { name: /Person 24/ });
+      await lastSuggestion.waitFor();
       await input.press("ArrowUp");
       expect(await list.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
       await input.press("Enter");
       expect(await input.inputValue()).toBe("person24@example.test");
       expect(await list.count()).toBe(0);
       await input.fill("");
-      await list.waitFor();
+      await lastSuggestion.waitFor();
       await input.press("ArrowUp");
       expect(await input.getAttribute("aria-activedescendant")).not.toBeNull();
       await input.press("Escape");
