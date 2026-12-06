@@ -590,3 +590,72 @@ test("Build requires Typecheck success for proven changelog-only scope", () => {
     /CHANGELOG_ONLY: \$\{\{ needs\.change-scope\.outputs\.changelog_only \}\}/,
   );
 });
+
+test("Build requires an independent editor review for the tested revision", () => {
+  const workflow = readFileSync(
+    new URL("../.github/workflows/ci.yml", import.meta.url),
+    "utf8",
+  );
+  const run =
+    /- name: Require review of changed editor workflows\n[\s\S]*?^        run: \|\n((?:^ {10}[^\n]*\n|^\n)+)/m.exec(
+      workflow,
+    );
+  assert.ok(run);
+  const gate = run[1].replace(/^ {10}/gm, "");
+  const temp = mkdtempSync(join(tmpdir(), "editor-review-"));
+  try {
+    const event = join(temp, "event.json");
+    writeFileSync(
+      event,
+      JSON.stringify({
+        pull_request: { number: 7, head: { sha: "head" }, user: { id: 1 } },
+      }),
+    );
+    const approval = {
+      id: 4,
+      user: { type: "User", id: 2 },
+      state: "APPROVED",
+      author_association: "MEMBER",
+      body: "Editor visuals approved merge",
+      commit_id: "head",
+    };
+    function check(count: string, reviews: unknown[], expected: number) {
+      const result = spawnSync(
+        "bash",
+        ["-c", 'gh() { printf "%s" "$REVIEWS"; }\n' + gate],
+        {
+          encoding: "utf8",
+          env: {
+            ...process.env,
+            EDITOR_REVIEW_REQUIRED: "true",
+            EDITOR_REVIEW_CHANGES: count,
+            GITHUB_STEP_SUMMARY: join(temp, "summary"),
+            GITHUB_SHA: "merge",
+            GITHUB_EVENT_PATH: event,
+            GITHUB_REPOSITORY: "owner/repo",
+            RUNNER_TEMP: temp,
+            REVIEWS: JSON.stringify(reviews.map((review) => [review])),
+          },
+        },
+      );
+      assert.equal(result.status, expected, result.stderr + result.stdout);
+    }
+    check("0", [], 0);
+    check("", [], 1);
+    check("bad", [], 1);
+    check("2", [], 1);
+    check("2", [approval], 0);
+    for (const change of [
+      { user: { type: "User", id: 1 } },
+      { user: { type: "Bot", id: 2 } },
+      { author_association: "NONE" },
+      { body: "Editor visuals approved previous" },
+      { commit_id: "previous" },
+    ])
+      check("2", [{ ...approval, ...change }], 1);
+    for (const state of ["DISMISSED", "CHANGES_REQUESTED"])
+      check("2", [approval, { ...approval, id: 5, state }], 1);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+});

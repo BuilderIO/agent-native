@@ -4772,6 +4772,8 @@ void test("runs story tests for the stories, the source they render, and their c
     "packages/toolkit/src/app/settings/SettingsSection.tsx",
     "packages/design-system/css/parts/table.css",
     "packages/design-system/src/index.ts",
+    "packages/design-system-react/package.json",
+    "packages/design-system-react/scripts/build.ts",
     "packages/toolkit/vitest.storybook.config.ts",
     "packages/toolkit/package.json",
   ]) {

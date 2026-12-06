@@ -1,13 +1,11 @@
 Use ThemeProvider to theme an app or a region. Nested providers inherit each setting you omit.
 
 ```tsx
-import "@agent-native/design-system/tokens.css";
-import "@agent-native/design-system/styles.css";
-import "@agent-native/design-system/themes/design.css";
+import "@agent-native/design-system/editor.css";
 import { ThemeProvider } from "@agent-native/toolkit/ui/base-ui/theme-provider";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 
-<ThemeProvider appTheme="design" appearance="dark" density="compact">
+<ThemeProvider appearance="dark" density="compact">
   <Button>Apply</Button>
   <ThemeProvider appearance="light" render={<section aria-label="Preview" />}>
     <Button>Preview changes</Button>
@@ -15,7 +13,7 @@ import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 </ThemeProvider>;
 ```
 
-Load the styles once at the app entry point. The theme stylesheet must match `appTheme`. In the example, the preview switches to light mode and keeps the compact density.
+Load the styles once at the app entry point. The scoped stylesheet includes the baseline theme. For a named app theme, follow the [global Toolkit setup](?path=/docs/introduction--docs) and load the stylesheet matching `appTheme`. In the example, the preview switches to light mode and keeps the compact density.
 
 Use `appearance="system"` to follow the device setting, including changes while a popup is open. The server-rendered region inherits its surrounding appearance until the browser resolves the preference. [System appearance](?path=/story/components-theme-provider--system-appearance)
 

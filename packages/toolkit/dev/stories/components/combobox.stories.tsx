@@ -726,9 +726,11 @@ export const SearchInPopup: Story = {
     });
     await waitFor(() => expect(input).toHaveFocus());
     await userEvent.type(input, "Tokyo");
-    await expect(
-      await within(dialog).findByRole("option", { name: "Tokyo" }),
-    ).toBeVisible();
+    await waitFor(() =>
+      expect(
+        within(dialog).getByRole("option", { name: "Tokyo" }),
+      ).toBeVisible(),
+    );
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await waitFor(() => expect(trigger).toHaveTextContent("Tokyo"));
     await expect(trigger).toHaveAccessibleName("Time zone");

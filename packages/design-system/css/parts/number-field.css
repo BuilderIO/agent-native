@@ -31,6 +31,11 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .number-field:has(.number-field-scrub-area[data-scrubbing]) {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    outline-offset: -1px;
+  }
+
   /* Give the raised degree ring optical clearance at compact control sizes. */
   .number-field .input-control[data-unit="degree"] {
     letter-spacing: 0.06em;
@@ -58,8 +63,8 @@
   }
 
   @media (hover: hover) {
-    .number-field-scrub-area:hover {
-      color: var(--fg-default);
+    .number-field-scrub-area:not([data-readonly]):hover {
+      color: var(--fg-brand);
     }
 
     .number-field[data-variant="soft"] .number-field-scrub-area:hover {
@@ -68,7 +73,7 @@
   }
 
   .number-field-scrub-area[data-scrubbing] {
-    color: var(--fg-default);
+    color: var(--fg-brand);
   }
 
   .number-field[data-variant="soft"] .number-field-scrub-area[data-scrubbing] {

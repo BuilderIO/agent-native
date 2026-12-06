@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { IconCheck, IconChevronRight } from "@tabler/icons-react";
 
+import guide from "./menu-craft.docs.md?raw";
+
 const check = (
   <span className="menu-item-leading">
     <IconCheck />
@@ -133,7 +135,10 @@ function Craft() {
 
 const meta = {
   title: "Components/Menu/Craft",
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    docs: { description: { component: guide } },
+  },
 } satisfies Meta;
 
 export default meta;

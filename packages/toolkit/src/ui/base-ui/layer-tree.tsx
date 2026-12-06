@@ -51,7 +51,7 @@ export interface LayerSelectEvent {
   additive: boolean;
   source: "pointer" | "keyboard";
 }
-/** A drop the host resolves. `duplicate` is set while Alt is held. */
+/** A move the host resolves. Only an Alt-modified pointer drop requests duplication. */
 export interface LayerMoveIntent extends LayerMove {
   duplicate: boolean;
 }
@@ -105,11 +105,9 @@ export interface LayerTreeProps<T extends LayerRecord> extends Omit<
   /** Whether typing characters jumps to the row whose name starts with them. Turn it off when the
    * host binds plain keys to its own shortcuts. */
   typeahead?: boolean;
-  /** Receives drops instead of `onItemsChange`. Alt+arrow moves apply only when the tree resolves
-   * moves itself. */
+  /** Receives drops, Alt+arrow moves and row commands instead of `onItemsChange`. */
   onMove?: (move: LayerMoveIntent) => void;
-  /** Whether a drop may happen. It is checked while dragging, and also after the tree's own
-   * checks when it resolves moves itself. */
+  /** Veto a move during drag, when checking row commands or before committing a move. */
   canMove?: (move: LayerMoveIntent) => boolean;
   /** Reports the row and edge a drag would drop on, or null when there is no target. */
   onDropTargetChange?: (target: LayerDropTarget | null) => void;
@@ -211,7 +209,10 @@ export function LayerTree<T extends LayerRecord>({
   ref,
   ...props
 }: LayerTreeProps<T>) {
-  const index = React.useMemo(() => indexLayers(items), [items]);
+  const index = React.useMemo(
+    () => indexLayers(items, cascadeLocks),
+    [items, cascadeLocks],
+  );
   const [selected, setSelected] = useControlledValue(
     selection,
     defaultSelection,
@@ -613,13 +614,33 @@ export function LayerTree<T extends LayerRecord>({
       placement: direction === "in" ? "inside" : step < 0 ? "before" : "after",
     };
   }
-  function commitMove(move: LayerMove) {
-    if (canMove?.({ ...move, duplicate: false }) === false) return;
-    const next = resolveLayerMove(index, move);
-    if (!next) return;
+  function relativeIntent(
+    item: T,
+    direction: LayerMoveDirection,
+  ): LayerMoveIntent | null {
+    if (!onMove && !onItemsChange) return null;
+    const move = relativeMove(item, direction);
+    if (!move) return null;
+    const plan =
+      move.ids === selected
+        ? planSelectionMove(move.targetId, move.placement)
+        : planLayerMove(index, move);
+    if (!plan) return null;
+    const intent = { ...move, duplicate: false };
+    return canMove?.(intent) === false ? null : intent;
+  }
+  function commitMove(move: LayerMoveIntent) {
+    const next = onMove ? null : resolveLayerMove(index, move);
     if (move.placement === "inside" && !open.has(move.targetId))
       setOpened([...opened, move.targetId]);
-    onItemsChange?.(next);
+    if (onMove) onMove(move);
+    else if (next) onItemsChange?.(next);
+  }
+  function moveRelative(item: T, direction: LayerMoveDirection) {
+    const move = relativeIntent(item, direction);
+    if (!move) return;
+    focus(item.id);
+    commitMove(move);
   }
   function ownsRowClick(event: React.MouseEvent<HTMLDivElement>) {
     return (
@@ -657,9 +678,9 @@ export function LayerTree<T extends LayerRecord>({
     if (event.altKey && !altGraphText) {
       const direction = arrowMoves.get(key);
       if (!direction || command || event.shiftKey) return;
+      if (!onMove && !onItemsChange) return;
       event.preventDefault();
-      const move = resolvesMoves ? relativeMove(item, direction) : null;
-      if (move) commitMove(move);
+      moveRelative(item, direction);
       return;
     }
     if (
@@ -860,6 +881,16 @@ export function LayerTree<T extends LayerRecord>({
         const edit = editing === id;
         const tab = focusId === id ? 0 : -1;
         const selectable = item.selectable !== false;
+        const selected = selectable && selectedSet.has(id);
+        const selectedAt = (index: number) => {
+          if (index < 0 || index >= rows.length) return false;
+          const neighbor = rows.at(index)?.item;
+          return (
+            neighbor &&
+            neighbor.selectable !== false &&
+            selectedSet.has(neighbor.id)
+          );
+        };
         const expands = expandable(item);
         const extra = getRowProps?.(item);
         const toggles = (kind: "hidden" | "locked") => {
@@ -947,7 +978,9 @@ export function LayerTree<T extends LayerRecord>({
             aria-level={depth + 1}
             aria-posinset={position}
             aria-setsize={count}
-            aria-selected={selectable ? selectedSet.has(id) : undefined}
+            aria-selected={selectable ? selected : undefined}
+            data-joined-start={(selected && selectedAt(i - 1)) || undefined}
+            data-joined-end={(selected && selectedAt(i + 1)) || undefined}
             aria-expanded={expands ? open.has(id) : undefined}
             data-in-selection={
               (hasSelectedAncestor?.(item) ?? selectedAncestor) || undefined
@@ -1037,10 +1070,9 @@ export function LayerTree<T extends LayerRecord>({
                 targetId: id,
                 placement: placement(e, item),
               };
-              if (onMove) {
-                if (dropAllowed(id, move.placement, e.altKey))
-                  onMove({ ...move, duplicate: e.altKey });
-              } else commitMove(move);
+              const duplicate = onMove !== undefined && e.altKey;
+              if (dropAllowed(id, move.placement, duplicate))
+                commitMove({ ...move, duplicate });
               endDrag();
             }}
           >
@@ -1092,20 +1124,9 @@ export function LayerTree<T extends LayerRecord>({
                   rename: () => {
                     if (canRename(row)) setEditing(id);
                   },
-                  canMove: (direction) => {
-                    if (!resolvesMoves) return false;
-                    const move = relativeMove(item, direction);
-                    if (!move) return false;
-                    return move.ids === selected
-                      ? planSelectionMove(move.targetId, move.placement) !==
-                          null
-                      : planLayerMove(index, move) !== null;
-                  },
-                  move: (direction) => {
-                    if (!resolvesMoves) return;
-                    const move = relativeMove(item, direction);
-                    if (move) commitMove(move);
-                  },
+                  canMove: (direction) =>
+                    relativeIntent(item, direction) !== null,
+                  move: (direction) => moveRelative(item, direction),
                 })}
                 {!item.fixed && item.hideable !== false && toggles("hidden")}
                 {!item.fixed && item.lockable !== false && toggles("locked")}

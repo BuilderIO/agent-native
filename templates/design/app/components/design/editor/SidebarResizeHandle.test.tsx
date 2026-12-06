@@ -65,6 +65,33 @@ describe("SidebarResizeHandle", () => {
     await view.unmount();
   });
 
+  it("honors limits and leaves shortcuts and text composition alone", async () => {
+    const view = await mountHandle("start");
+    try {
+      await view.press("Home");
+      await view.press("End");
+      await view.press("ArrowDown");
+      for (const options of [
+        { metaKey: true },
+        { altKey: true },
+        { ctrlKey: true },
+        { isComposing: true },
+      ]) {
+        const event = new KeyboardEvent("keydown", {
+          key: "ArrowLeft",
+          bubbles: true,
+          cancelable: true,
+          ...options,
+        });
+        view.handle.dispatchEvent(event);
+        expect(event.defaultPrevented).toBe(false);
+      }
+      expect(view.onWidthChange.mock.calls).toEqual([[240], [400]]);
+    } finally {
+      await view.unmount();
+    }
+  });
+
   it("resets on double-click", async () => {
     const view = await mountHandle("end");
     await act(async () => {

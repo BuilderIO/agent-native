@@ -26,7 +26,7 @@
     --_height: var(--control-height-3);
     --_icon: var(--control-icon-size-3);
     --_padding: var(--space-2);
-    --_radius: var(--radius-2);
+    --_radius: var(--radius-3);
 
     display: flex;
     align-items: stretch;
@@ -55,6 +55,7 @@
     --control-font-size: var(--control-font-size-2);
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
+    --_radius: var(--radius-2);
     --_icon: var(--control-icon-size-2);
   }
 
@@ -64,7 +65,7 @@
     --_height: var(--control-height-4);
     --_icon: var(--control-icon-size-4);
     --_padding: var(--control-padding-x-4);
-    --_radius: var(--radius-3);
+    --_radius: var(--radius-4);
   }
 
   /* ---- the input and its slots ---- */
@@ -151,7 +152,9 @@
 
   .input[data-variant="surface"] {
     background-color: var(--input-background, var(--fill-field));
-    box-shadow: inset 0 0 0 1px var(--line-strong);
+    box-shadow:
+      inset 0 0 0 1px var(--line-strong),
+      0 1px 1px var(--shadow-tint-a1);
     color: var(--fg-default);
   }
 

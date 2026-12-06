@@ -99,7 +99,7 @@ async function openTruncationBasics(page: Page) {
 
 async function closeTypographyDetails(page: Page) {
   const details = page.getByRole("button", { name: "Typography details" });
-  if ((await details.getAttribute("aria-pressed")) === "true") {
+  if ((await details.getAttribute("aria-expanded")) === "true") {
     await details.click();
   }
 }

@@ -1607,7 +1607,7 @@ export default {
         pen: "Clique para colocar pontos",
         hand: "Arraste para mover a tela",
         scale: "Arraste uma alça para redimensionar junto com todo o conteúdo",
-        comment: "Clique em qualquer lugar para fixar o feedback",
+        comment: "Clique para fixar ou use as setas e pressione Enter",
         nodeEdit: "Arraste os pontos para remodelar o caminho",
       },
     },

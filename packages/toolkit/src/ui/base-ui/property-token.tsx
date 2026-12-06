@@ -6,7 +6,7 @@ import { Badge } from "./badge.js";
 import { InspectorSelectPopup } from "./inspector.js";
 import {
   bindPropertyToken,
-  findPropertyToken,
+  inspectPropertyToken,
   type PropertyBinding,
   type PropertyToken,
 } from "./property-token-model.js";
@@ -17,9 +17,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./select.js";
+import { VisuallyHidden } from "./visually-hidden.js";
 export {
   bindPropertyToken,
   detachPropertyToken,
+  inspectPropertyToken,
   resolvePropertyToken,
   type PropertyBinding,
   type PropertyToken,
@@ -30,21 +32,16 @@ export function useTokenBinding<T>(
   tokens: readonly PropertyToken<T>[],
   onChange: (next: PropertyBinding<T>) => void,
 ) {
-  const token =
-    property.token === undefined
-      ? undefined
-      : findPropertyToken(property.token, tokens);
-  const resolved = token ? token.value : property.value;
+  const state = inspectPropertyToken(property, tokens);
   return {
     id: property.token,
-    token,
+    ...state,
     tokens,
-    resolved,
     assign(id: string) {
       const next = bindPropertyToken(id, tokens);
       if (id !== property.token) onChange(next);
     },
-    detach(value: T = resolved) {
+    detach(value: T = state.resolved) {
       if (property.token !== undefined) onChange({ value });
     },
   };
@@ -121,6 +118,7 @@ export function PropertyTokenField<T>({
     <div
       className="property-token-field"
       data-bound={bound || undefined}
+      data-binding={mixed ? "mixed" : binding.status}
       data-picker={tokens.length || bound ? "" : undefined}
     >
       {!bound && children}
@@ -182,7 +180,7 @@ export function PropertyTokenField<T>({
                   </Badge>
                 )}
                 {binding.token && (
-                  <span className="sr-only">{format(binding.resolved)}</span>
+                  <VisuallyHidden>{format(binding.resolved)}</VisuallyHidden>
                 )}
               </SelectValue>
             )}

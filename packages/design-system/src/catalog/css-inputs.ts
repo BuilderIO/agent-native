@@ -380,7 +380,7 @@ export const radioCardsCssInputs = {
 
 export const segmentedControlCssInputs = {
   "--segmented-control-selected-fill": {
-    fallback: "var(--base-panel)",
+    fallback: "light-dark(var(--base-panel), var(--gray-6))",
     description: "Fill of the selected segment in the surface variant.",
   },
 } as const satisfies CssInputs;

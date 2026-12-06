@@ -5,10 +5,9 @@ name: Storybook story tests
 # appearance, and a screenshot of each.
 #
 # Pull requests call this from ci.yml and compare their screenshots with the
-# baseline the latest successful run on main recorded. Visual differences are
-# reported for review and never fail the job; crashes, failed play functions
-# and axe violations do. Screenshots run only here, where Linux and Chromium
-# are pinned, through STORYBOOK_VISUAL_REGRESSION; local runs never take them.
+# baseline the latest successful run on main recorded. General story differences
+# are advisory. New and changed editor workflow captures require human approval
+# on the exact PR revision. Native interaction and layout failures always block.
 #
 # A passing run publishes the static Storybook to its own Netlify site:
 # storybook.agent-native.com from main, and a pr-<number> preview for a pull
@@ -18,6 +17,10 @@ name: Storybook story tests
 
 on:
   workflow_call:
+    outputs:
+      editor-changes:
+        description: New or changed editor scenes after successful workflow checks and artifact upload
+        value: ${{ jobs.storybook-tests.outputs.editor-changes }}
     secrets:
       NETLIFY_AUTH_TOKEN:
         required: false
@@ -28,6 +31,7 @@ on:
     # The paths scripts/ci-change-scope.ts names for storybook_tests.
     paths:
       - "packages/design-system/**"
+      - "packages/design-system-react/**"
       - "packages/toolkit/src/**"
       - "packages/toolkit/dev/**"
       - "packages/toolkit/.storybook/**"
@@ -52,6 +56,7 @@ jobs:
       # Reads main's baseline artifact from another run.
       actions: read
     outputs:
+      editor-changes: ${{ steps.ready.outputs.changes }}
       visual-review: ${{ steps.report.outputs.review }}
     concurrency:
       # Pull requests ride CI's own cancellation. A baseline recording on main
@@ -77,6 +82,12 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm --filter @agent-native/toolkit exec playwright install --only-shell --with-deps chromium
 
+      - name: Check standalone editor styles in Chromium
+        run: |
+          pnpm --filter @agent-native/design-system build
+          node packages/design-system/scripts/check-editor.ts
+          pnpm --filter @agent-native/design-system-react test
+
       - name: Test the visual report
         run: pnpm --filter @agent-native/toolkit exec vitest run --dir dev/visual-regression
 
@@ -87,6 +98,8 @@ jobs:
           pnpm --filter @agent-native/toolkit storybook:build
           test -s .tmp/storybook-static/index.json
           test -s .tmp/storybook-static/manifests/components.json
+          node packages/toolkit/dev/visual-regression/check-manifest.ts .tmp/storybook-static
+          node packages/toolkit/dev/visual-regression/check-focus.ts .tmp/storybook-static chromium
 
       - name: Upload static Storybook
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -165,6 +178,24 @@ jobs:
           --output "$GITHUB_OUTPUT"
           ${{ github.event_name == 'pull_request' && steps.visual.outputs.mode == 'record' && '--no-baseline' || '' }}
 
+      - name: Check complete editor workflows
+        id: editor
+        run: |
+          node packages/toolkit/dev/visual-regression/editor-scenes.ts \
+            .tmp/storybook-static .tmp/editor-review .tmp/storybook-visual/baseline/editor-workflows
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            mkdir -p .tmp/storybook-visual/baseline/editor-workflows
+            cp .tmp/editor-review/*.png .tmp/storybook-visual/baseline/editor-workflows/
+          fi
+
+      - name: Upload editor review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: editor-review-${{ github.run_attempt }}
+          path: .tmp/editor-review/
+          retention-days: 14
+          if-no-files-found: error
+
       - name: Upload the visual baseline
         if: github.event_name == 'push'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -194,6 +225,12 @@ jobs:
           include-hidden-files: true
           retention-days: 14
           if-no-files-found: error
+
+      - name: Report completed editor checks to Build
+        id: ready
+        env:
+          EDITOR_REVIEW_CHANGES: ${{ steps.editor.outputs.editor_changes }}
+        run: echo "changes=$EDITOR_REVIEW_CHANGES" >> "$GITHUB_OUTPUT"
 
   # Runs no repository code: it publishes the files the test job built, with
   # a pinned CLI installed without lifecycle scripts, so the token never meets

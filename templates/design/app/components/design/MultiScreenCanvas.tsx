@@ -137,6 +137,7 @@ import {
   penPathScreenContentOffset,
 } from "@/pages/design-editor/clone-and-pen-edit";
 import { CROSS_SCREEN_INSERT_ACK_TIMEOUT_MS } from "@/pages/design-editor/commands/cross-screen-insert-timeout";
+import { isArrowKeyOwnedByTarget } from "@/pages/design-editor/dom-guards";
 import { readIframeScrollOffset } from "@/pages/design-editor/iframe-scroll";
 import { getMarqueeScreenSelectionIds } from "@/pages/design-editor/selection-state";
 
@@ -5567,8 +5568,19 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       handleMouseMove: (ev: MouseEvent) => void,
       handleMouseUp: (ev: MouseEvent) => void,
       handleCancel?: () => void,
+      start?: React.MouseEvent,
     ) => {
       dragCleanup.current?.();
+      const pointerId =
+        start && "pointerId" in start.nativeEvent
+          ? start.nativeEvent.pointerId
+          : undefined;
+      if (pointerId !== undefined) claimKeyboardFocus();
+      const moveEvent = pointerId === undefined ? "mousemove" : "pointermove";
+      const upEvent = pointerId === undefined ? "mouseup" : "pointerup";
+      const owns = (ev: MouseEvent) =>
+        pointerId === undefined ||
+        ("pointerId" in ev && ev.pointerId === pointerId);
       const restorePreviewPointerEvents = mutePreviewIframePointerEvents(
         surfaceRef.current,
       );
@@ -5584,6 +5596,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         }
       };
       const move = (ev: MouseEvent) => {
+        if (!owns(ev)) return;
         releaseWidgetFit();
         lastMouseEvent = ev;
         ev.preventDefault();
@@ -5594,6 +5607,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         });
       };
       const up = (ev: MouseEvent) => {
+        if (!owns(ev)) return;
         lastMouseEvent = ev;
         ev.preventDefault();
         flushPendingMove();
@@ -5611,22 +5625,41 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         flushPendingMove();
         handleMouseUp(lastMouseEvent ?? new MouseEvent("mouseup"));
       };
+      const interrupt = (ev: PointerEvent) => {
+        if (pointerId === undefined && ev.pointerType !== "mouse") return;
+        if (ev.type === "pointerdown" ? !owns(ev) : owns(ev)) cleanupOnBlur();
+      };
+      const visibility = () => {
+        if (document.hidden) cleanupOnBlur();
+      };
       dragCleanup.current = () => {
         if (pendingMoveFrame !== null) {
           window.cancelAnimationFrame(pendingMoveFrame);
           pendingMoveFrame = null;
         }
-        window.removeEventListener("mousemove", move);
-        window.removeEventListener("mouseup", up);
+        window.removeEventListener(moveEvent, move);
+        window.removeEventListener(upEvent, up);
+        window.removeEventListener("pointercancel", interrupt);
+        window.removeEventListener("lostpointercapture", interrupt);
+        window.removeEventListener("pointerdown", interrupt, true);
+        document.removeEventListener("visibilitychange", visibility);
         window.removeEventListener("blur", cleanupOnBlur);
         restorePreviewPointerEvents();
         dragCleanup.current = null;
       };
-      window.addEventListener("mousemove", move);
-      window.addEventListener("mouseup", up);
+      window.addEventListener(moveEvent, move);
+      window.addEventListener(upEvent, up);
+      if (start) {
+        window.addEventListener("pointercancel", interrupt);
+        document.addEventListener("visibilitychange", visibility);
+      }
+      if (pointerId !== undefined) {
+        window.addEventListener("lostpointercapture", interrupt);
+        window.addEventListener("pointerdown", interrupt, true);
+      }
       window.addEventListener("blur", cleanupOnBlur);
     },
-    [releaseWidgetFit],
+    [claimKeyboardFocus, releaseWidgetFit],
   );
 
   type SelectableRectsReply =
@@ -8426,13 +8459,14 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         finishDrag();
       };
 
-      installDragListeners(handleMouseMove, handleMouseUp);
+      installDragListeners(handleMouseMove, handleMouseUp, cancelActiveDrag, e);
     },
     [
       findPrimitiveDropTarget,
       finishDrag,
       getCanvasPoint,
       getCurrentCanvasEntries,
+      cancelActiveDrag,
       installDragListeners,
       boardFileId,
       onPrimitiveCreated,
@@ -8631,11 +8665,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         finishDrag();
       };
 
-      installDragListeners(handleMouseMove, handleMouseUp);
+      installDragListeners(handleMouseMove, handleMouseUp, cancelActiveDrag, e);
     },
     [
       finishDrag,
       getCurrentCanvasEntries,
+      cancelActiveDrag,
       installDragListeners,
       showTransformFeedback,
       updateDraftPrimitives,
@@ -8885,6 +8920,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         handleMouseMove,
         handleMouseUp,
         cleanupDuplicateGesture,
+        e,
       );
     },
     [
@@ -9234,7 +9270,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         finishDrag();
       };
 
-      installDragListeners(handleMouseMove, handleMouseUp);
+      installDragListeners(handleMouseMove, handleMouseUp, cancelActiveDrag, e);
     },
     [
       activeId,
@@ -9247,6 +9283,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       getRenderedFrameEntries,
       getSnapCandidateEntries,
       handleFrameClick,
+      cancelActiveDrag,
       installDragListeners,
       lockedScreenIdSet,
       onPick,
@@ -9681,13 +9718,14 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         finishDrag();
       };
 
-      installDragListeners(handleMouseMove, handleMouseUp);
+      installDragListeners(handleMouseMove, handleMouseUp, cancelActiveDrag, e);
     },
     [
       activeId,
       finishDrag,
       getCurrentFrameEntries,
       getRenderedFrameEntries,
+      cancelActiveDrag,
       installDragListeners,
       lockedScreenIdSet,
       onPick,
@@ -9819,10 +9857,15 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         crossScreenControlPressedRef.current = false;
       };
       boardElementResizeCancel.current = cancelResize;
-      installDragListeners(handleMouseMove, handleMouseUp, () => {
-        cancelResize(performance.timeOrigin + performance.now());
-        finishDrag();
-      });
+      installDragListeners(
+        handleMouseMove,
+        handleMouseUp,
+        () => {
+          cancelResize(performance.timeOrigin + performance.now());
+          finishDrag();
+        },
+        e,
+      );
     },
     [finishDrag, installDragListeners, toBoardIframePoint],
   );
@@ -10042,10 +10085,15 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         finishDrag();
       };
       boardElementResizeCancel.current = cancelMove;
-      installDragListeners(handleMouseMove, handleMouseUp, () => {
-        cancelMove(performance.timeOrigin + performance.now());
-        finishDrag();
-      });
+      installDragListeners(
+        handleMouseMove,
+        handleMouseUp,
+        () => {
+          cancelMove(performance.timeOrigin + performance.now());
+          finishDrag();
+        },
+        e,
+      );
     },
     [
       boardFileId,
@@ -10172,13 +10220,14 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         finishDrag();
       };
 
-      installDragListeners(handleMouseMove, handleMouseUp);
+      installDragListeners(handleMouseMove, handleMouseUp, cancelActiveDrag, e);
     },
     [
       activeId,
       finishDrag,
       getCanvasPoint,
       getCurrentFrameEntries,
+      cancelActiveDrag,
       installDragListeners,
       lockedScreenIdSet,
       onPick,
@@ -10342,12 +10391,13 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         finishDrag();
       };
 
-      installDragListeners(handleMouseMove, handleMouseUp);
+      installDragListeners(handleMouseMove, handleMouseUp, cancelActiveDrag, e);
     },
     [
       finishDrag,
       getCanvasPoint,
       getCurrentFrameEntries,
+      cancelActiveDrag,
       installDragListeners,
       showTransformFeedback,
       updateFrameGeometry,
@@ -13270,6 +13320,14 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     <div
       ref={surfaceRef}
       data-multi-screen-canvas-surface
+      data-frame-manipulation={
+        !vectorEdit &&
+        !focusedInteract &&
+        !readOnly &&
+        (effectiveTool === "move" || effectiveTool === "scale")
+          ? ""
+          : undefined
+      }
       tabIndex={-1}
       className="relative h-full w-full select-none overflow-clip outline-none"
       onMouseDownCapture={handleMouseDown}
@@ -14331,14 +14389,14 @@ function DraftPrimitiveLayer({
         if (penActive) return;
         if (!preview) onClick(draft.id, event);
       }}
-      onMouseDown={(event) => {
+      {...frameDragHandlers((event) => {
         if (penActive) return;
         if (readOnly) {
           event.stopPropagation();
           return;
         }
         if (!preview) onStartDrag(draft.id, event);
-      }}
+      })}
     >
       <DraftPrimitiveContent draft={draft} preview={preview} />
       {/* B3 fix: for the creation preview the outline must sit flush with the
@@ -15059,6 +15117,35 @@ function screenDisplayName(
   return metadata.title ?? prettyScreenName(screen.filename);
 }
 
+function frameDragHandlers(
+  start: (event: React.MouseEvent<HTMLElement>) => void,
+) {
+  return {
+    onMouseDown: start,
+    onPointerDown(event: ReactPointerEvent<HTMLElement>) {
+      if (
+        event.pointerType !== "pen" ||
+        !event.isPrimary ||
+        event.button !== 0 ||
+        event.defaultPrevented ||
+        !event.currentTarget.closest("[data-frame-manipulation]")
+      )
+        return;
+      const control =
+        event.target instanceof Element
+          ? event.target.closest("button, input, a, [contenteditable]")
+          : null;
+      if (
+        control &&
+        control !== event.currentTarget &&
+        event.currentTarget.contains(control)
+      )
+        return;
+      start(event);
+    },
+  };
+}
+
 function activateCanvasSelection(event: ReactKeyboardEvent<HTMLElement>) {
   if (
     event.target !== event.currentTarget ||
@@ -15599,7 +15686,7 @@ const Screen = memo(function Screen({
           }
           onEdit(screen.id, e);
         }}
-        onMouseDown={(e) => {
+        {...frameDragHandlers((e) => {
           if (renamingTitle) {
             e.stopPropagation();
             return;
@@ -15618,7 +15705,7 @@ const Screen = memo(function Screen({
             return;
           }
           onStartFrameDrag(screen.id, e);
-        }}
+        })}
       >
         {showFrameChrome ? (
           <>
@@ -15711,6 +15798,10 @@ const Screen = memo(function Screen({
         role="button"
         tabIndex={0}
         aria-label={display}
+        aria-pressed={isSelected}
+        onContextMenu={(event) => {
+          if (event.target === event.currentTarget) onContextPick(screen.id);
+        }}
         selected={isSelected}
         dragging={dragging ?? false}
         focused={focusedInteract}
@@ -15737,7 +15828,7 @@ const Screen = memo(function Screen({
           e.stopPropagation();
           onEnterFrame(screen.id, e);
         }}
-        onMouseDown={(e) => {
+        {...frameDragHandlers((e) => {
           if (isInteractiveScreenContentTarget(e.target)) {
             e.stopPropagation();
             return;
@@ -15763,7 +15854,7 @@ const Screen = memo(function Screen({
             }
             onStartFrameDrag(screen.id, e);
           }
-        }}
+        })}
         onMouseMove={(e) => {
           updateDirectHover(
             isDirectScreenHoverTarget(e.target, e.currentTarget),
@@ -16361,7 +16452,7 @@ function BreakpointPreviewRow({
                 e.stopPropagation();
                 activateThisFrame(e);
               }}
-              onMouseDown={(e) => {
+              {...frameDragHandlers((e) => {
                 if (e.button !== 0 || penActive || creationToolActive) return;
                 if (e.shiftKey && !isScreenSelected) {
                   e.stopPropagation();
@@ -16369,7 +16460,7 @@ function BreakpointPreviewRow({
                 }
                 onStartFrameDrag?.(screen.id, e);
                 onActiveBreakpointChange?.(widthPx);
-              }}
+              })}
             >
               <div
                 data-frame-label
@@ -16425,6 +16516,11 @@ function BreakpointPreviewRow({
               role="button"
               tabIndex={0}
               aria-label={breakpointLabel(widthPx)}
+              aria-pressed={isActive}
+              onContextMenu={(event) => {
+                if (event.target === event.currentTarget)
+                  activateThisFrame(event);
+              }}
               selected={isActive}
               dragging={dragging ?? false}
               data-screen-card
@@ -16448,7 +16544,7 @@ function BreakpointPreviewRow({
                 activateThisFrame(e);
                 onEditBreakpoint?.(widthPx);
               }}
-              onMouseDown={(e) => {
+              {...frameDragHandlers((e) => {
                 if (e.button !== 0 || penActive || creationToolActive) return;
                 if (e.shiftKey && !isScreenSelected) {
                   e.stopPropagation();
@@ -16460,7 +16556,7 @@ function BreakpointPreviewRow({
                 }
                 onStartFrameDrag?.(screen.id, e);
                 onActiveBreakpointChange?.(widthPx);
-              }}
+              })}
             >
               <span
                 data-screen-content
@@ -16831,7 +16927,7 @@ function SelectionBox({
         <span
           data-frame-drag-surface
           className="pointer-events-auto absolute inset-0 z-[5] cursor-move"
-          onMouseDown={onStartDrag}
+          {...frameDragHandlers(onStartDrag)}
           onMouseMove={onDragSurfaceHover}
           onDoubleClick={onDoubleClick}
         />
@@ -16928,7 +17024,7 @@ function ResizeHandles({
               : edgeOutwardReach?.[config.handle],
             active ? undefined : EDGE_HANDLE_HIT_INWARD_PX,
           )}
-          onMouseDown={(e) => onStartResize(config.handle, e)}
+          {...frameDragHandlers((e) => onStartResize(config.handle, e))}
         />
       ))}
       {CORNER_RESIZE_HANDLE_CONFIGS.map(({ handle }) => {
@@ -16951,7 +17047,7 @@ function ResizeHandles({
               data-resize-handle={handle}
               className={visibleHandleClass}
               style={markStyle}
-              onMouseDown={startResize}
+              {...frameDragHandlers(startResize)}
             />
           );
         }
@@ -16993,7 +17089,7 @@ function ResizeHandles({
                 [horizontal]: -hit.outwardX,
                 [vertical]: -hit.outwardY,
               }}
-              onMouseDown={startResize}
+              {...frameDragHandlers(startResize)}
             />
             <SelectionHandle
               render={<span />}
@@ -17025,7 +17121,7 @@ function ResizeHandles({
                 easeGeometry,
                 rotationDeg,
               )}
-              onMouseDown={onStartRotate}
+              {...frameDragHandlers(onStartRotate)}
             />
           ))
         : null}
@@ -17291,27 +17387,6 @@ function isArrowNudgeKey(key: string): key is ArrowNudgeKey {
 function isCanvasHotkeyBlocked(target: EventTarget | null) {
   return (
     isEditableHotkeyTarget(target) || isDesignHotkeyBlockedByOpenLayer(target)
-  );
-}
-
-function isArrowKeyOwnedByTarget(event: KeyboardEvent) {
-  if (!(event.target instanceof Element)) return false;
-  if (
-    event.target.closest(
-      '[role="separator"],[role="slider"],[role="tablist"],[role="radiogroup"]',
-    )
-  ) {
-    return true;
-  }
-  if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) {
-    return false;
-  }
-  const expanded = event.target
-    .closest('[role="treeitem"]')
-    ?.getAttribute("aria-expanded");
-  return (
-    (event.key === "ArrowRight" && expanded === "false") ||
-    (event.key === "ArrowLeft" && expanded === "true")
   );
 }
 

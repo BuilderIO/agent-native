@@ -1626,7 +1626,8 @@ export default {
         pen: "Klicken, um Punkte zu setzen",
         hand: "Ziehen, um die Zeichenfläche zu verschieben",
         scale: "Griff ziehen, um samt Inhalt zu skalieren",
-        comment: "Klicke an eine beliebige Stelle, um Feedback anzuheften",
+        comment:
+          "Zum Anheften klicken oder mit den Pfeiltasten platzieren und Enter drücken",
         nodeEdit: "Punkte ziehen, um den Pfad umzuformen",
       },
     },

@@ -1173,6 +1173,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       var(--inspector-gap, var(--space-2)) - var(--space-1)
     );
   }
+  .paint-editor-trigger > [data-opacity] {
+    margin-inline-start: auto;
+    color: var(--fg-muted);
+  }
   .paint-editor-chip {
     flex: none;
     inline-size: var(--size-3);

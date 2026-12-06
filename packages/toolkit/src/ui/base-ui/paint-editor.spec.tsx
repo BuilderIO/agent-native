@@ -117,6 +117,45 @@ it.each([true, false])(
   },
 );
 
+it("restores a canceled stop preview without sending a commit to legacy consumers", () => {
+  const onChange = vi.fn();
+  const editor = (stops: readonly PaintStop[]) => (
+    <PaintGradientStops stops={stops} onChange={onChange} />
+  );
+  const { rerender } = render(editor(three));
+  const input = screen.getByRole("textbox", { name: "Stop position" });
+  fireEvent.change(input, { target: { value: "30" } });
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(
+    [{ ...three[0], offset: 30 }, three[1], three[2]],
+    "preview",
+  );
+  rerender(editor(onChange.mock.calls[0][0]));
+  fireEvent.keyDown(input, { key: "Escape" });
+  expect(onChange).toHaveBeenCalledTimes(2);
+  expect(onChange).toHaveBeenLastCalledWith(three, "preview");
+});
+
+it("reports one cancellation and no history entry when an opacity preview is abandoned", async () => {
+  const onEdit = vi.fn();
+  const paint = {
+    id: "1",
+    kind: "solid" as const,
+    color: { value: "red" },
+    opacity: 100,
+    visible: true,
+  };
+  const { unmount } = render(<PaintEditor value={[paint]} onEdit={onEdit} />);
+  fireEvent.click(screen.getByRole("button", { name: /Edit Solid/i }));
+  const field = await screen.findByRole("textbox", { name: "Opacity" });
+  fireEvent.input(field, { target: { value: "25" } });
+  fireEvent.keyDown(field, { key: "Escape" });
+  unmount();
+  expect(onEdit.mock.calls).toEqual([
+    [{ phase: "preview", value: [{ ...paint, opacity: 25 }] }],
+    [{ phase: "cancel" }],
+  ]);
+});
+
 it("discards a literal draft when the host binds the field to a token", () => {
   const onChange = vi.fn();
   const field = (value: PaintColor) => (

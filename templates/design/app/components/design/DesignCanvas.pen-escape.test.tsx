@@ -9,7 +9,10 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { CreatePrimitiveSpec } from "./design-canvas/creation";
+import type {
+  CreationTool,
+  CreatePrimitiveSpec,
+} from "./design-canvas/creation";
 import { DesignCanvas } from "./DesignCanvas";
 
 (
@@ -20,9 +23,16 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
+type CreationPointerEvent =
+  | "pointerdown"
+  | "pointerup"
+  | "pointermove"
+  | "pointercancel"
+  | "lostpointercapture";
+
 function dispatchPointer(
   target: HTMLElement,
-  type: "pointerdown" | "pointerup",
+  type: CreationPointerEvent,
   pointerId: number,
   clientX: number,
   clientY: number,
@@ -40,7 +50,7 @@ function dispatchPointer(
   target.dispatchEvent(event);
 }
 
-describe("DesignCanvas Pen path completion", () => {
+describe("DesignCanvas creation gestures", () => {
   let container: HTMLDivElement;
   let root: Root;
   let rectSpy: ReturnType<typeof vi.spyOn>;
@@ -70,11 +80,11 @@ describe("DesignCanvas Pen path completion", () => {
     container.remove();
   });
 
-  async function renderPenCanvas(
+  async function renderCreationCanvas(
     onCreatePrimitive: (spec: CreatePrimitiveSpec) => string | false | void,
   ) {
     let options: {
-      activeCreationTool?: "pen" | null;
+      activeCreationTool?: CreationTool | null;
       content?: string;
       selectedPenPathNodeId?: string | null;
       onUpdatePenPath?: (
@@ -138,11 +148,12 @@ describe("DesignCanvas Pen path completion", () => {
     });
 
     const sendPointer = async (
-      type: "pointerdown" | "pointerup",
+      type: CreationPointerEvent,
       pointerId: number,
       x: number,
       y: number,
     ) => {
+      if (type === "lostpointercapture") capturedPointers.delete(pointerId);
       await act(async () => dispatchPointer(overlay!, type, pointerId, x, y));
     };
     const click = async (pointerId: number, x: number, y: number) => {
@@ -162,6 +173,7 @@ describe("DesignCanvas Pen path completion", () => {
     };
 
     return {
+      capturedPointers,
       releasePointerCapture,
       click,
       pressKey,
@@ -173,10 +185,127 @@ describe("DesignCanvas Pen path completion", () => {
     };
   }
 
+  it("places a default shape and line with a tap, and uses the final release point for a drag", async () => {
+    const create = vi.fn();
+    const { click, update, sendPointer, capturedPointers } =
+      await renderCreationCanvas(create);
+    await update({ activeCreationTool: "rectangle" });
+    await click(1, 20, 30);
+    expect(create).toHaveBeenNthCalledWith(1, {
+      tool: "rectangle",
+      rect: { x: 20, y: 30, width: 160, height: 100 },
+      fromClick: true,
+    });
+    await update({ activeCreationTool: "arrow" });
+    await click(2, 25, 35);
+    expect(create).toHaveBeenNthCalledWith(2, {
+      tool: "arrow",
+      points: [
+        { x: 25, y: 35 },
+        { x: 145, y: 35 },
+      ],
+      fromClick: true,
+    });
+    await sendPointer("pointerdown", 3, 20, 30);
+    await sendPointer("pointerup", 3, 70, 85);
+    expect(create).toHaveBeenNthCalledWith(3, {
+      tool: "arrow",
+      points: [
+        { x: 20, y: 30 },
+        { x: 70, y: 85 },
+      ],
+      fromClick: false,
+    });
+    expect(capturedPointers.size).toBe(0);
+  });
+
+  it.each([
+    "Escape",
+    "pointercancel",
+    "lostpointercapture",
+    "tool change",
+  ] as const)(
+    "discards a shape on %s and accepts the next tap",
+    async (reason) => {
+      const create = vi.fn();
+      const { click, update, sendPointer, pressKey, capturedPointers } =
+        await renderCreationCanvas(create);
+      await update({ activeCreationTool: "rectangle" });
+      await sendPointer("pointerdown", 1, 20, 30);
+      await sendPointer("pointermove", 1, 90, 80);
+      expect(
+        container.querySelector("[data-creation-preview-rect]"),
+      ).not.toBeNull();
+      if (reason === "Escape") await pressKey(reason);
+      else if (reason === "tool change")
+        await update({ activeCreationTool: "ellipse" });
+      else await sendPointer(reason, 1, 90, 80);
+      expect(capturedPointers.size).toBe(0);
+      expect(
+        container.querySelector("[data-creation-preview-rect]"),
+      ).toBeNull();
+      await sendPointer("pointerup", 1, 90, 80);
+      expect(create).not.toHaveBeenCalled();
+      await click(2, 100, 120);
+      expect(create).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          tool: reason === "tool change" ? "ellipse" : "rectangle",
+          fromClick: true,
+        }),
+      );
+    },
+  );
+
+  it("ignores another pointer until the first has finished", async () => {
+    const create = vi.fn();
+    const { click, update, sendPointer } = await renderCreationCanvas(create);
+    await update({ activeCreationTool: "line" });
+    await sendPointer("pointerdown", 1, 20, 30);
+    await sendPointer("pointermove", 1, 60, 40);
+    await click(2, 220, 230);
+    expect(create).not.toHaveBeenCalled();
+    await sendPointer("pointerup", 1, 90, 80);
+    expect(create).toHaveBeenCalledExactlyOnceWith({
+      tool: "line",
+      points: [
+        { x: 20, y: 30 },
+        { x: 90, y: 80 },
+      ],
+      fromClick: false,
+    });
+  });
+
+  it.each(["pointercancel", "lostpointercapture", "tool change"] as const)(
+    "rolls back only the unplaced pen anchor on %s",
+    async (reason) => {
+      const create = vi.fn();
+      const { click, update, sendPointer, pressKey, capturedPointers } =
+        await renderCreationCanvas(create);
+      await click(1, 20, 30);
+      await click(2, 80, 90);
+      await sendPointer("pointerdown", 3, 125, 145);
+      if (reason === "tool change")
+        await update({ activeCreationTool: "ellipse" });
+      else await sendPointer(reason, 3, 125, 145);
+      expect(capturedPointers.size).toBe(0);
+      await sendPointer("pointerup", 3, 125, 145);
+      if (reason !== "tool change") await pressKey("Enter");
+      expect(create).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          tool: "pen",
+          points: [
+            { x: 20, y: 30 },
+            { x: 80, y: 90 },
+          ],
+        }),
+      );
+    },
+  );
+
   it("preserves placed anchors when Escape cancels an active anchor gesture", async () => {
     const onCreatePrimitive = vi.fn(() => "created-path");
     const { releasePointerCapture, sendPointer, click, pressKey } =
-      await renderPenCanvas(onCreatePrimitive);
+      await renderCreationCanvas(onCreatePrimitive);
 
     await click(1, 120, 120);
     await sendPointer("pointerdown", 2, 180, 180);
@@ -190,7 +319,7 @@ describe("DesignCanvas Pen path completion", () => {
   it("preserves an open path when Escape cancels a closing gesture", async () => {
     const onCreatePrimitive = vi.fn(() => "created-path");
     const { releasePointerCapture, sendPointer, click, pressKey } =
-      await renderPenCanvas(onCreatePrimitive);
+      await renderCreationCanvas(onCreatePrimitive);
 
     await click(1, 120, 120);
     await click(2, 180, 180);
@@ -204,7 +333,7 @@ describe("DesignCanvas Pen path completion", () => {
 
   it("passes Move intent when Enter finishes a new Pen path", async () => {
     const onCreatePrimitive = vi.fn(() => "created-path");
-    const { click, pressKey } = await renderPenCanvas(onCreatePrimitive);
+    const { click, pressKey } = await renderCreationCanvas(onCreatePrimitive);
 
     await click(1, 120, 120);
     await click(2, 180, 180);
@@ -227,7 +356,7 @@ describe("DesignCanvas Pen path completion", () => {
       .fn()
       .mockReturnValueOnce(false)
       .mockReturnValueOnce("created-path");
-    const { click, pressKey } = await renderPenCanvas(onCreatePrimitive);
+    const { click, pressKey } = await renderCreationCanvas(onCreatePrimitive);
 
     await click(1, 120, 120);
     await click(2, 180, 180);
@@ -249,7 +378,7 @@ describe("DesignCanvas Pen path completion", () => {
       .mockReturnValueOnce(false)
       .mockReturnValueOnce("created-path");
     const { click, pressKey, update } =
-      await renderPenCanvas(onCreatePrimitive);
+      await renderCreationCanvas(onCreatePrimitive);
 
     await click(1, 120, 120);
     await click(2, 180, 180);
@@ -275,7 +404,7 @@ describe("DesignCanvas Pen path completion", () => {
       .fn()
       .mockReturnValueOnce(false)
       .mockReturnValueOnce("created-path");
-    const { click, pressKey } = await renderPenCanvas(onCreatePrimitive);
+    const { click, pressKey } = await renderCreationCanvas(onCreatePrimitive);
 
     await click(1, 120, 120);
     await click(2, 180, 180);
@@ -313,7 +442,7 @@ describe("DesignCanvas Pen path completion", () => {
       .mockReturnValueOnce(false)
       .mockReturnValueOnce(true);
     const { click, pressKey, update } =
-      await renderPenCanvas(onCreatePrimitive);
+      await renderCreationCanvas(onCreatePrimitive);
     const iframe = container.querySelector<HTMLIFrameElement>(
       "[data-design-preview-iframe]",
     );

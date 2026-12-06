@@ -1760,7 +1760,7 @@ export default {
         pen: "點選以放置錨點",
         hand: "拖曳以平移畫布",
         scale: "拖曳控制點，連同內容一起縮放",
-        comment: "點選任意位置以固定意見",
+        comment: "點選即可固定，或用方向鍵定位後按 Enter",
         nodeEdit: "拖曳錨點以調整路徑形狀",
       },
     },

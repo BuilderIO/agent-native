@@ -37,6 +37,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
+import { getSplitPaneKeyAction } from "@agent-native/toolkit/ui/base-ui/split-pane";
 import {
   Tooltip,
   TooltipPopup,
@@ -1407,19 +1408,21 @@ function LayersPanelImpl(
     [clearSpringLoad, stopAutoScroll],
   );
 
+  const movableIdsFor = useCallback((nodeId: string | undefined) => {
+    if (!nodeId) return [];
+    const roots = rootsRef.current;
+    return getDraggedLayerIdsForRows({
+      selectedIds: selectedIdsRef.current,
+      nodeId,
+      visibleRows: flattenRows(roots, new Set(), true),
+      ancestorIdMap: buildAncestorIdMap(roots),
+      nodeById: buildLayerNodeMap(roots),
+    });
+  }, []);
+
   const handleItemDragStart = useCallback(
     (event: DragEvent<HTMLDivElement>) => {
-      const nodeId = event.currentTarget.dataset.layerNodeId;
-      const roots = rootsRef.current;
-      const draggedIds = nodeId
-        ? getDraggedLayerIdsForRows({
-            selectedIds: selectedIdsRef.current,
-            nodeId,
-            visibleRows: flattenRows(roots, new Set(), true),
-            ancestorIdMap: buildAncestorIdMap(roots),
-            nodeById: buildLayerNodeMap(roots),
-          })
-        : [];
+      const draggedIds = movableIdsFor(event.currentTarget.dataset.layerNodeId);
       dragPayloadRef.current = draggedIds;
       if (draggedIds.length > 1) {
         const ghost = document.createElement("div");
@@ -1435,26 +1438,31 @@ function LayersPanelImpl(
         });
       }
     },
-    [t],
+    [movableIdsFor, t],
   );
 
-  const panelIntentFor = useCallback((move: LayerMoveIntent) => {
-    const target = itemByKeyRef.current.get(move.targetId);
-    if (!target) return null;
-    const draggedIds = (dragPayloadRef.current ?? []).filter(
-      (id) => id && id !== target.node.id && !id.startsWith("__"),
-    );
-    if (draggedIds.length === 0) return null;
-    return mapPanelMoveIntentToDomIntent(
-      {
-        draggedIds,
-        targetId: target.node.id,
-        placement: move.placement,
-        duplicate: move.duplicate,
-      },
-      target.row,
-    );
-  }, []);
+  const panelIntentFor = useCallback(
+    (move: LayerMoveIntent) => {
+      const target = itemByKeyRef.current.get(move.targetId);
+      const [firstId] = move.ids;
+      if (!target || !firstId) return null;
+      const draggedIds = (
+        dragPayloadRef.current ??
+        movableIdsFor(itemByKeyRef.current.get(firstId)?.node.id)
+      ).filter((id) => id && id !== target.node.id && !id.startsWith("__"));
+      if (draggedIds.length === 0) return null;
+      return mapPanelMoveIntentToDomIntent(
+        {
+          draggedIds,
+          targetId: target.node.id,
+          placement: move.placement,
+          duplicate: move.duplicate,
+        },
+        target.row,
+      );
+    },
+    [movableIdsFor],
+  );
 
   const handleCanMove = useCallback(
     (move: LayerMoveIntent) => {
@@ -1587,14 +1595,8 @@ function LayersPanelImpl(
 
   const handleScreenResizeKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
-      if (
-        event.key !== "ArrowUp" &&
-        event.key !== "ArrowDown" &&
-        event.key !== "Home" &&
-        event.key !== "End"
-      ) {
-        return;
-      }
+      const action = getSplitPaneKeyAction(event, "horizontal");
+      if (action === null) return;
       const section = screenSectionRef.current;
       const panel = layersPanelRef.current;
       if (!section || !panel) return;
@@ -1603,11 +1605,11 @@ function LayersPanelImpl(
       const minHeight = Math.min(96, maxHeight);
       const currentHeight = section.getBoundingClientRect().height;
       const nextHeight =
-        event.key === "Home"
+        action === "min"
           ? minHeight
-          : event.key === "End"
+          : action === "max"
             ? maxHeight
-            : currentHeight + (event.key === "ArrowDown" ? 24 : -24);
+            : currentHeight + action * 24;
       event.preventDefault();
       updateScreenSectionHeight(nextHeight);
     },

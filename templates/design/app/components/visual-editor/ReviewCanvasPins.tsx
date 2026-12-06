@@ -48,6 +48,7 @@ import {
   AlertDialogTitle,
 } from "@agent-native/toolkit/ui/base-ui/alert-dialog";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { SelectionSurface } from "@agent-native/toolkit/ui/base-ui/canvas-selection";
 import {
   CommentPeek,
   CommentPeekAuthor,
@@ -972,6 +973,7 @@ const WORKING_AREA_CHROME_SELECTOR =
 const BOTTOM_TOOLBAR_SELECTOR = "[data-design-bottom-toolbar]";
 const BOTTOM_CHROME_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR}, [data-design-ask-agent-bar]`;
 const CAMERA_SETTLE_RESCAN_MS = 150;
+const PLACEMENT_CENTER = { x: 50, y: 50 };
 // The Pin comment tool, which the label cannot find: it is translated.
 const COMMENT_TOOL_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR} [data-design-toolbar-group="comment"] button`;
 const MAIN_SURFACE_SELECTOR =
@@ -1289,22 +1291,38 @@ export function ReviewCanvasPins({
   const frameCallbacksRef = useRef<
     Map<string, (payload: Record<string, unknown>) => void>
   >(new Map());
+  const placementRef = useRef<HTMLButtonElement | null>(null);
+  const placementInvokerRef = useRef<HTMLElement | null>(null);
+  const keyboardDraftRef = useRef(false);
+  const [cursor, setCursor] = useState(PLACEMENT_CENTER);
   const placementDragRef = useRef<{
+    pointerId: number;
     startX: number;
     startY: number;
   } | null>(null);
   const suppressPlacementClickRef = useRef(false);
 
+  const cancelPlacement = useCallback(() => {
+    const drag = placementDragRef.current;
+    placementDragRef.current = null;
+    setRegionPreview(null);
+    if (!drag) return;
+    suppressPlacementClickRef.current = true;
+    const plane = placementRef.current;
+    if (plane?.hasPointerCapture(drag.pointerId)) {
+      plane.releasePointerCapture(drag.pointerId);
+    }
+  }, []);
+
   const cancelDraft = useCallback(() => {
     setDraftPin(null);
     setDraftAttachments([]);
     setDraftMentions([]);
-    setRegionPreview(null);
-    placementDragRef.current = null;
+    cancelPlacement();
     setDraftComposerOpen(false);
     setDraftMode("comment");
     setPendingRepromptId(null);
-  }, []);
+  }, [cancelPlacement]);
 
   useEffect(() => {
     const onRepromptSettled = (event: Event) => {
@@ -1517,11 +1535,6 @@ export function ReviewCanvasPins({
       newDraftRef.current.clear();
     cancelDraft();
   }, [cancelDraft, draftMode, focusReturnTo]);
-  // The card or draft is unmounted by the time this runs, so focus is not
-  // dropped to <body>. A deleted thread has no pin left and a draft never had
-  // one: focus moves to the nearest pin, else the overlay's fallback target,
-  // else the Pin comment tool once the overlay has unmounted with its last pin,
-  // unless the user already put focus somewhere else.
   useEffect(() => {
     if (activeThreadId !== null || draftComposerOpen) return;
     const target = focusReturnRef.current;
@@ -1536,6 +1549,9 @@ export function ReviewCanvasPins({
     }
     if (!focusIsLost(document.activeElement)) return;
     (
+      (target.threadId === null && keyboardDraftRef.current
+        ? placementRef.current
+        : null) ??
       nearestPin(target, pins) ??
       focusFallbackRef.current ??
       document.querySelector<HTMLElement>(COMMENT_TOOL_SELECTOR)
@@ -2190,7 +2206,19 @@ export function ReviewCanvasPins({
         setActiveThreadId(null);
         return;
       }
-      if (active) onClose();
+      if (active) {
+        cancelPlacement();
+        if (placementRef.current === document.activeElement) {
+          const invoker = placementInvokerRef.current;
+          const tool = document.querySelector<HTMLElement>(
+            COMMENT_TOOL_SELECTOR,
+          );
+          (tool ?? (invoker?.isConnected ? invoker : null))?.focus({
+            preventScroll: true,
+          });
+        }
+        onClose();
+      }
     },
   };
   useEffect(() => {
@@ -2641,9 +2669,12 @@ export function ReviewCanvasPins({
   ]);
 
   const handlePlacementPointerDown = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (event.button !== 0 || !canvas || !canPost) return;
+    (event: ReactPointerEvent<HTMLButtonElement>) => {
+      if (event.button !== 0 || !canvas || !canPost || placementDragRef.current)
+        return;
+      keyboardDraftRef.current = false;
       placementDragRef.current = {
+        pointerId: event.pointerId,
         startX: event.clientX,
         startY: event.clientY,
       };
@@ -2654,9 +2685,9 @@ export function ReviewCanvasPins({
   );
 
   const handlePlacementPointerUp = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
+    (event: ReactPointerEvent<HTMLButtonElement>) => {
       const start = placementDragRef.current;
-      if (!start || !canvas) return;
+      if (!start || start.pointerId !== event.pointerId || !canvas) return;
       placementDragRef.current = null;
       suppressPlacementClickRef.current = true;
       const area = workingAreaRect(canvas.getBoundingClientRect());
@@ -3016,8 +3047,25 @@ export function ReviewCanvasPins({
     !pendingRepromptId &&
     showPlacementPlane;
   useEffect(() => {
-    if (!planeMounted) clearHoverNode();
-  }, [clearHoverNode, planeMounted]);
+    if (!planeMounted) {
+      clearHoverNode();
+      cancelPlacement();
+      setCursor(PLACEMENT_CENTER);
+      keyboardDraftRef.current = false;
+      return;
+    }
+    const origin = document.activeElement;
+    if (
+      origin === placementRef.current ||
+      placementRef.current?.tabIndex === -1
+    )
+      return;
+    placementInvokerRef.current =
+      origin instanceof HTMLElement && origin !== document.body ? origin : null;
+    if (origin === document.body || origin?.matches(COMMENT_TOOL_SELECTOR)) {
+      placementRef.current?.focus({ preventScroll: true });
+    }
+  }, [cancelPlacement, clearHoverNode, planeMounted]);
 
   const rendersNothing =
     hidden ||
@@ -3219,6 +3267,22 @@ export function ReviewCanvasPins({
   const pinPlacementEnabled = active && canPost && !pendingRepromptId;
   const placementPlaneVisible = pinPlacementEnabled && showPlacementPlane;
   const placementRect = placementPlaneVisible ? workingAreaRect(rect) : rect;
+  const cursorLeft = Math.max(placementRect.left, region.left, 0);
+  const cursorTop = Math.max(placementRect.top, region.top, 0);
+  const cursorRight = Math.min(
+    placementRect.left + placementRect.width,
+    region.left + region.width,
+    window.innerWidth,
+  );
+  const cursorBottom = Math.min(
+    placementRect.top + placementRect.height,
+    region.top + region.height,
+    region.bottomNotch?.top ?? window.innerHeight,
+    window.innerHeight,
+  );
+  const cursorVisible = cursorRight > cursorLeft && cursorBottom > cursorTop;
+  const cursorX = cursorLeft + ((cursorRight - cursorLeft) * cursor.x) / 100;
+  const cursorY = cursorTop + ((cursorBottom - cursorTop) * cursor.y) / 100;
   const highlightRect =
     placementPlaneVisible && canvas && highlightTarget
       ? hoverTargetClientRect(canvas, highlightTarget, frameNodeGeometry)
@@ -3247,12 +3311,54 @@ export function ReviewCanvasPins({
         className="sr-only"
       />
       {placementPlaneVisible ? (
-        <div
+        <SelectionSurface
+          nativeButton
+          ref={placementRef}
+          aria-label={t("designEditor.pinComment")}
+          aria-description={
+            boardGeometry
+              ? t("editPanel.sections.canvas")
+              : (canvas
+                  .closest("[data-screen-card]")
+                  ?.getAttribute("aria-label") ?? undefined)
+          }
+          tabIndex={cursorVisible ? 0 : -1}
+          aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter Space"
           data-review-click-plane
           data-review-click-plane-target={
             screenAnchorId ?? (boardGeometry ? "board" : undefined)
           }
-          className="fixed z-40 cursor-crosshair"
+          className="group fixed z-40 cursor-crosshair touch-pinch-zoom"
+          onKeyDown={(event) => {
+            if (
+              event.key === "Escape" &&
+              !overlayEscapes.has(event.nativeEvent) &&
+              !ownedEscapes.has(event.nativeEvent)
+            ) {
+              event.stopPropagation();
+              event.preventDefault();
+              escapeRef.current.close();
+              return;
+            }
+            if (event.metaKey || event.ctrlKey || event.altKey) return;
+            const dx =
+              event.key === "ArrowRight"
+                ? 1
+                : event.key === "ArrowLeft"
+                  ? -1
+                  : 0;
+            const dy =
+              event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
+            if (!dx && !dy) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const step = event.shiftKey ? 10 : 1;
+            setCursor((point) => ({
+              x: clampPercent(point.x + dx * step),
+              y: clampPercent(point.y + dy * step),
+            }));
+            clearHoverNode();
+          }}
           style={{
             left: placementRect.left,
             top: placementRect.top,
@@ -3261,22 +3367,56 @@ export function ReviewCanvasPins({
           }}
           onPointerDown={handlePlacementPointerDown}
           onPointerMove={(event) => {
+            if (
+              placementDragRef.current &&
+              placementDragRef.current.pointerId !== event.pointerId
+            )
+              return;
             updateRegionPreview(event.clientX, event.clientY);
             scheduleHoverNode(event.clientX, event.clientY);
           }}
           onPointerLeave={clearHoverNode}
           onPointerUp={handlePlacementPointerUp}
-          onPointerCancel={handlePlacementPointerUp}
+          onPointerCancel={(event) => {
+            if (placementDragRef.current?.pointerId === event.pointerId)
+              cancelPlacement();
+            clearHoverNode();
+          }}
+          onLostPointerCapture={(event) => {
+            if (placementDragRef.current?.pointerId === event.pointerId)
+              cancelPlacement();
+          }}
           onClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
+            if (
+              event.detail === 0 &&
+              event.clientX === 0 &&
+              event.clientY === 0
+            ) {
+              if (!cursorVisible) return;
+              keyboardDraftRef.current = true;
+              dropPin(cursorX, cursorY);
+              return;
+            }
+            if (placementDragRef.current) return;
             if (suppressPlacementClickRef.current) {
               suppressPlacementClickRef.current = false;
               return;
             }
+            keyboardDraftRef.current = false;
             dropPin(event.clientX, event.clientY);
           }}
-        />
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none fixed hidden size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-fill-brand bg-surface-raised outline-2 outline-line-focus group-focus-visible:block"
+            style={{ left: cursorX, top: cursorY }}
+          />
+          <span className="sr-only" aria-live="polite">
+            {cursor.x}%, {cursor.y}%
+          </span>
+        </SelectionSurface>
       ) : null}
       <div
         data-review-layer
