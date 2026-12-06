@@ -1,16 +1,11 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 
-import * as historyNavigation from "./qa-history-navigation.ts";
+import { matchesQaUrlExpectation } from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
 } from "./qa-read-only.ts";
-
-const matchesQaUrlExpectation =
-  historyNavigation.matchesQaUrlExpectation ??
-  ((url: URL, _app: string, expectation: string) =>
-    url.href.includes(expectation));
 const settingsExpectation = String.raw`^/settings/mail-settings-reminders(\?|$)`;
 const importantExpectation = String.raw`^/home\?sample=1&split=important&selected=sample-important-001$`;
 
