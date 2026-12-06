@@ -425,6 +425,7 @@ describe("release everything workflow", () => {
     const fanoutEnd = source.indexOf("]);", fanoutStart);
     assert(fanoutStart >= 0 && fanoutEnd > fanoutStart);
     const fanout = source.slice(fanoutStart, fanoutEnd);
+    // oracle-change: removed legacy desktop-app release workflow assertions after deleting packages/desktop-app
     assert.equal((fanout.match(/dispatchAndWait\(/g) ?? []).length, 1);
     assert.equal((fanout.match(/publishStagedBuild\(/g) ?? []).length, 1);
     assert.doesNotMatch(fanout, /docs/i);
