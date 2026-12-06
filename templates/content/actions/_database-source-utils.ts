@@ -9148,19 +9148,29 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     .select()
     .from(schema.contentDatabaseSourceFields)
     .where(eq(schema.contentDatabaseSourceFields.sourceId, args.source.id));
+  const builderSourceBinding = {
+    ...(sourceMetadata.builderSpacePublicKey === undefined
+      ? {}
+      : { expectedSourceSpace: sourceMetadata.builderSpacePublicKey }),
+    ...(sourceMetadata.connectionId === undefined
+      ? {}
+      : { expectedSourceConnectionId: sourceMetadata.connectionId }),
+  };
   const readFreshBuilderModelFields = async (): Promise<{
     fields: BuilderCmsModelFieldSummary[] | undefined;
     failed: boolean;
   }> => {
     try {
+      const refreshed = await readBuilderCmsModelFields({
+        model: args.source.sourceTable,
+        ...builderSourceBinding,
+      });
       return {
         fields: mergeBuilderCmsModelFieldsPreservingReferenceModels({
-          existing: sourceMetadata.builderModelFields,
-          refreshed: await readBuilderCmsModelFields({
-            model: args.source.sourceTable,
-            expectedSourceSpace: sourceMetadata.builderSpacePublicKey,
-            expectedSourceConnectionId: sourceMetadata.connectionId,
-          }),
+          ...(sourceMetadata.builderModelFields
+            ? { existing: sourceMetadata.builderModelFields }
+            : {}),
+          refreshed,
         }),
         failed: false,
       };
@@ -9177,11 +9187,18 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
   let modelFieldRead = reusesSavedModelFields
     ? { fields: sourceMetadata.builderModelFields, failed: false }
     : await readFreshBuilderModelFields();
-  const readBuilderEntriesFrom = (offset: number) =>
-    readBuilderCmsContentEntries({
+  const readBuilderEntriesFrom = (offset: number) => {
+    const continuing = offset > 0;
+    const afterId =
+      continuing && typeof sourceMetadata.lastReadNextCursor === "string"
+        ? sourceMetadata.lastReadNextCursor
+        : undefined;
+    const expectedCollectionCount = continuing
+      ? sourceMetadata.lastReadCollectionCount
+      : undefined;
+    return readBuilderCmsContentEntries({
       model: args.source.sourceTable,
-      expectedSourceSpace: sourceMetadata.builderSpacePublicKey,
-      expectedSourceConnectionId: sourceMetadata.connectionId,
+      ...builderSourceBinding,
       fieldPaths: [
         ...existingFields.map((field) => field.sourceFieldKey),
         ...(modelFieldRead.fields?.length
@@ -9189,21 +9206,19 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
           : (sourceMetadata.builderModelFields ?? [])
         ).map((field) => `data.${field.name}`),
       ],
-      maxPages:
-        args.runFullRefresh && !args.finishPagination
-          ? undefined
-          : BUILDER_CMS_REFRESH_PAGES_PER_REQUEST,
-      limit: args.runFullRefresh ? 10_000 : undefined,
+      ...(args.runFullRefresh && !args.finishPagination
+        ? {}
+        : { maxPages: BUILDER_CMS_REFRESH_PAGES_PER_REQUEST }),
+      ...(args.runFullRefresh ? { limit: 10_000 } : {}),
       offset,
-      afterId:
-        offset > 0 && typeof sourceMetadata.lastReadNextCursor === "string"
-          ? sourceMetadata.lastReadNextCursor
-          : undefined,
+      ...(afterId === undefined ? {} : { afterId }),
       requireBoundOAuth: true,
-      startingFetchedEntryCount: offset > 0 ? activeReadSourceRowIds.length : 0,
-      expectedCollectionCount:
-        offset > 0 ? sourceMetadata.lastReadCollectionCount : undefined,
+      startingFetchedEntryCount: continuing ? activeReadSourceRowIds.length : 0,
+      ...(expectedCollectionCount === undefined
+        ? {}
+        : { expectedCollectionCount }),
     });
+  };
   let continueOffset = savedContinueOffset;
   let builderRead = await readBuilderEntriesFrom(continueOffset);
   if (
