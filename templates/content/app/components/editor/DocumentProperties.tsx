@@ -180,6 +180,7 @@ import { cn } from "@/lib/utils";
 
 import { ContentIcon } from "../icons/ContentIcon";
 import { BuilderArticleAutosavePanel } from "./database-sources/BuilderArticleAutosave";
+import { useChoiceAfterPaint } from "./database/after-next-paint";
 import {
   ColumnFillCellActions,
   columnFillCellLabel,
@@ -1774,10 +1775,17 @@ export function PropertyManagementPopover({
     onSortsChange &&
     onFiltersChange
   );
+  const [shownSorts, chooseSorts] = useChoiceAfterPaint(
+    sorts ?? [],
+    onSortsChange,
+  );
+  const [shownFilters, chooseFilters] = useChoiceAfterPaint(
+    filters ?? [],
+    onFiltersChange,
+  );
   const columnKey = property.definition.id;
-  const columnSort =
-    (sorts ?? []).find((sort) => sort.key === columnKey) ?? null;
-  const columnFilterCount = (filters ?? []).filter(
+  const columnSort = shownSorts.find((sort) => sort.key === columnKey) ?? null;
+  const columnFilterCount = shownFilters.filter(
     (filter) => filter.key === columnKey,
   ).length;
   const quickFilters = databaseQuickFilterOptionsForColumn(
@@ -2172,9 +2180,9 @@ export function PropertyManagementPopover({
                       key={quickFilter.operator}
                       onSelect={(event) => {
                         event.preventDefault();
-                        onFiltersChange?.(
+                        chooseFilters(
                           upsertDatabaseQuickFilter(
-                            filters ?? [],
+                            shownFilters,
                             columnKey,
                             property.definition.name,
                             quickFilter.operator,
@@ -2189,9 +2197,9 @@ export function PropertyManagementPopover({
                     <DropdownMenuItem
                       onSelect={(event) => {
                         event.preventDefault();
-                        onFiltersChange?.(
+                        chooseFilters(
                           clearDatabaseFiltersForColumn(
-                            filters ?? [],
+                            shownFilters,
                             columnKey,
                           ),
                         );
@@ -2215,9 +2223,9 @@ export function PropertyManagementPopover({
                   <DropdownMenuItem
                     onSelect={(event) => {
                       event.preventDefault();
-                      onSortsChange?.(
+                      chooseSorts(
                         upsertDatabaseSort(
-                          sorts ?? [],
+                          shownSorts,
                           columnKey,
                           property.definition.name,
                           "asc",
@@ -2239,9 +2247,9 @@ export function PropertyManagementPopover({
                   <DropdownMenuItem
                     onSelect={(event) => {
                       event.preventDefault();
-                      onSortsChange?.(
+                      chooseSorts(
                         upsertDatabaseSort(
-                          sorts ?? [],
+                          shownSorts,
                           columnKey,
                           property.definition.name,
                           "desc",
@@ -2264,9 +2272,7 @@ export function PropertyManagementPopover({
                     <DropdownMenuItem
                       onSelect={(event) => {
                         event.preventDefault();
-                        onSortsChange?.(
-                          clearDatabaseSort(sorts ?? [], columnKey),
-                        );
+                        chooseSorts(clearDatabaseSort(shownSorts, columnKey));
                       }}
                     >
                       {t("database.clearSort")}
