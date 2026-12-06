@@ -5,6 +5,7 @@ export interface CliStatusCache<T> {
   probedAt: number;
   refreshing: boolean;
   generation: number;
+  pending?: Promise<T> | undefined;
 }
 
 export function createCliStatusCache<T>(): CliStatusCache<T> {
@@ -15,6 +16,7 @@ export function invalidateCliStatusCache<T>(cache: CliStatusCache<T>): void {
   cache.value = undefined;
   cache.probedAt = 0;
   cache.refreshing = false;
+  cache.pending = undefined;
   cache.generation += 1;
 }
 
@@ -38,14 +40,41 @@ function startCliStatusRefresh<T>(
     });
 }
 
+interface CliStatusReadOptions {
+  refresh?: boolean;
+}
+
+interface CliStatusAsyncReadOptions extends CliStatusReadOptions {
+  asyncColdRead: true;
+}
+
+export function cachedCliStatus<T>(
+  cache: CliStatusCache<T>,
+  probeSync: () => T,
+  probeAsync: () => Promise<T>,
+  now: () => number,
+  ttlMs: number,
+  options: CliStatusAsyncReadOptions,
+): Promise<T>;
+export function cachedCliStatus<T>(
+  cache: CliStatusCache<T>,
+  probeSync: () => T,
+  probeAsync: () => Promise<T>,
+  now?: () => number,
+  ttlMs?: number,
+  options?: CliStatusReadOptions,
+): T;
 export function cachedCliStatus<T>(
   cache: CliStatusCache<T>,
   probeSync: () => T,
   probeAsync: () => Promise<T>,
   now: () => number = Date.now,
   ttlMs: number = CLI_STATUS_TTL_MS,
-  options: { refresh?: boolean } = {},
-): T {
+  options: CliStatusReadOptions | CliStatusAsyncReadOptions = {},
+): T | Promise<T> {
+  if ("asyncColdRead" in options) {
+    return readCliStatusAsync(cache, probeAsync, now, ttlMs, options);
+  }
   if (options.refresh && cache.value !== undefined) {
     startCliStatusRefresh(cache, probeAsync, now);
   }
@@ -58,4 +87,38 @@ export function cachedCliStatus<T>(
     startCliStatusRefresh(cache, probeAsync, now);
   }
   return cache.value;
+}
+
+async function readCliStatusAsync<T>(
+  cache: CliStatusCache<T>,
+  probeAsync: () => Promise<T>,
+  now: () => number,
+  ttlMs: number,
+  options: CliStatusReadOptions,
+): Promise<T> {
+  if (cache.value !== undefined) {
+    if (
+      options.refresh ||
+      (!cache.refreshing && now() - cache.probedAt >= ttlMs)
+    ) {
+      startCliStatusRefresh(cache, probeAsync, now);
+    }
+    return cache.value;
+  }
+  if (!cache.pending) {
+    const generation = cache.generation;
+    const pending = probeAsync()
+      .then((value) => {
+        if (cache.generation === generation) {
+          cache.value = value;
+          cache.probedAt = now();
+        }
+        return value;
+      })
+      .finally(() => {
+        if (cache.pending === pending) cache.pending = undefined;
+      });
+    cache.pending = pending;
+  }
+  return cache.pending;
 }
