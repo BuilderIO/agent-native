@@ -582,6 +582,11 @@ function threadLinkFrom(value: unknown): string | null {
   return typeof link === "string" && link ? link : null;
 }
 
+function runIdFrom(value: unknown): string | null {
+  const runId = field(value, "runId");
+  return typeof runId === "string" && runId ? runId : null;
+}
+
 async function moveTags(
   row: T3AgentRequestRow,
   moved: { baseRunOrdinal: number; t3RunId: string | null },
@@ -681,6 +686,7 @@ async function startRequest(
       t3ThreadId,
       t3ThreadTitle: threadTitle,
       t3ThreadLink: threadLinkFrom(launched),
+      t3RunId: runIdFrom(launched),
       baseRunOrdinal: 0,
       model: agent.model,
       error: null,
