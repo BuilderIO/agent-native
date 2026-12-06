@@ -11,6 +11,12 @@ import {
 } from "@tabler/icons-react";
 import * as React from "react";
 
+import {
+  formatScrubValue,
+  getScrubStepFromEvent,
+  normalizeScrubNumber,
+  parseScrubExpression,
+} from "../../design-tweaks/scrub-input-utils.js";
 import { isComposingKey } from "../is-composing-key.js";
 import {
   AlignmentPicker,
@@ -27,6 +33,8 @@ import { InputSlot } from "./input.js";
 import { InspectorField, InspectorGrid } from "./inspector.js";
 import {
   NumberField,
+  NumberFieldDecrement,
+  NumberFieldIncrement,
   NumberFieldScrubArea,
   type NumberFieldProps,
 } from "./number-field.js";
@@ -36,8 +44,46 @@ import { activeElementInRoot } from "./surface-target.js";
 import { Toggle } from "./toggle.js";
 
 export type PropertyEdit<T> =
-  | { phase: "preview" | "commit"; value: T }
+  | {
+      phase: "preview" | "commit";
+      value: T;
+      /** With `expressions`: what produced the edit. */
+      source?: "scrub" | "keyboard" | "commit";
+      altKey?: true;
+    }
   | { phase: "cancel" };
+
+/** Typed text read as math: `10+5`, `2*8`, or `+10`, `-5`, `*2`, `/2` against the previous value. */
+export interface PropertyNumberExpressions {
+  /** The unit typed text may carry and the value is measured in, such as "px", "deg" or "%". */
+  unit?: string;
+  /** What the field shows after the number. Defaults to `unit`; "" shows a bare number. */
+  displayUnit?: string;
+  /** Decimals the field shows and commits. Defaults to two. */
+  precision?: number;
+  /** The characters that begin a relative expression. Defaults to "+-*\/". */
+  relativeOperators?: string;
+}
+
+/** A relative change to a mixed value, to apply to each thing the field stands for. */
+export interface PropertyRelativeEdit {
+  /** The change as math on the literal word `Mixed`, such as `Mixed+10` or `Mixed*2`. */
+  expression: string;
+  /** A keyboard nudge's signed distance. */
+  delta?: number;
+  altKey?: true;
+}
+
+export type PropertyTextCommit =
+  | { accepted: true; displayValue: string }
+  | { accepted: false };
+
+export interface PropertyNumberApi {
+  /** Drops an uncommitted draft and shows the field's value again. */
+  resetDraft: () => void;
+  focus: () => void;
+  blur: () => void;
+}
 
 export interface PropertyNumberProps extends Pick<
   NumberFieldProps,
@@ -55,7 +101,7 @@ export interface PropertyNumberProps extends Pick<
   | "className"
 > {
   label: string;
-  /** null represents a mixed or unspecified value. */
+  /** null represents a mixed or unspecified value, drawn as the placeholder. */
   value: number | null;
   placeholder?: string;
   prefix?: React.ReactNode;
@@ -63,7 +109,31 @@ export interface PropertyNumberProps extends Pick<
   /** Host-owned validation message. Pass null while valid to keep its live region ready. */
   error?: string | null;
   onEdit: (edit: PropertyEdit<number>) => void;
+  /** Reads typed text as math, shown with its unit, and takes ArrowUp and ArrowDown itself. */
+  expressions?: PropertyNumberExpressions;
+  /** Called with a typed relative expression or a keyboard nudge while `value` is null. */
+  onRelativeEdit?: (edit: PropertyRelativeEdit) => void;
+  /** Text shown in place of the number, such as "Auto"; typing is then read by `onTextCommit`. */
+  textValue?: string | undefined;
+  /** Reads the typed text before it is parsed as a number; with `expressions` only. */
+  onTextCommit?: (text: string) => PropertyTextCommit;
+  /** Called with the text in the field after each keystroke. */
+  onDraftChange?: (text: string) => void;
+  /** Runs before the field's own keys; call `preventDefault` to skip them. */
+  onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
+  /** Attributes for the input itself, such as the ARIA of a combobox. */
+  inputProps?: React.AriaAttributes & { role?: React.AriaRole } & Record<
+      `data-${string}`,
+      string | undefined
+    >;
+  apiRef?: React.MutableRefObject<PropertyNumberApi | null>;
+  /** Steppers after the text, named by these labels. */
+  steppers?: { decrement: string; increment: string };
+  /** Renders the field alone, with no wrapper and no `error` message. */
+  bare?: boolean;
 }
+
+const RELATIVE_PATTERN = /^\s*([+\-*/])\s*(.*\S)\s*$/;
 
 /** A controlled numeric property. Use the selection's identity as the React key
  * when changing the edit target. A scrub previews its changes and commits once.
@@ -78,6 +148,16 @@ export function PropertyNumber({
   suffix,
   error,
   onEdit,
+  expressions,
+  onRelativeEdit,
+  textValue,
+  onTextCommit,
+  onDraftChange,
+  onKeyDown,
+  inputProps,
+  apiRef,
+  steppers,
+  bare = false,
   ...props
 }: PropertyNumberProps) {
   const fieldId = React.useId();
@@ -85,6 +165,9 @@ export function PropertyNumber({
   const pending = React.useRef(false);
   const typing = React.useRef(false);
   const [revision, reset] = React.useReducer((n: number) => n + 1, 0);
+  const [draft, setDraft] = React.useState<string | null>(null);
+  const [held, setHeld] = React.useState<string | null>(null);
+  const [scrubbed, setScrubbed] = React.useState<number | null>(null);
   const input = React.useRef<HTMLInputElement>(null);
   const restoreSelection = React.useRef<{
     start: number;
@@ -115,11 +198,42 @@ export function PropertyNumber({
       );
     }
   }, [revision]);
+  React.useEffect(() => {
+    if (held === null) return;
+    const timer = setTimeout(() => setHeld(null), HOLD_COMMITTED_TEXT_MS);
+    return () => clearTimeout(timer);
+  }, [held]);
+  React.useEffect(() => setHeld(null), [value]);
+  const math = expressions
+    ? {
+        roundTies: "away" as const,
+        ...(expressions.unit !== undefined && { unit: expressions.unit }),
+        ...(expressions.displayUnit !== undefined && {
+          displayUnit: expressions.displayUnit,
+        }),
+        ...(props.min !== undefined && { min: props.min }),
+        ...(props.max !== undefined && { max: props.max }),
+        ...(expressions.precision !== undefined && {
+          precision: expressions.precision,
+        }),
+      }
+    : undefined;
+  function show(next: number | null) {
+    return next === null || !math ? "" : formatScrubValue(next, math);
+  }
+  const currentText = math
+    ? scrubbed !== null
+      ? show(scrubbed)
+      : (textValue ?? show(value))
+    : undefined;
   function cancel(focus: boolean) {
+    setScrubbed(null);
     fieldsetObserver.current?.disconnect();
     if (pending.current || error) onEdit({ phase: "cancel" });
     pending.current = false;
     typing.current = false;
+    setDraft(null);
+    setHeld(null);
     const field = input.current;
     restoreSelection.current =
       focus && field
@@ -146,81 +260,239 @@ export function PropertyNumber({
       );
     }
   });
-  return (
-    <InspectorField>
-      <NumberField
-        key={revision}
-        {...props}
-        id={props.id ?? fieldId}
-        ref={input}
-        aria-label={label}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? messageId : undefined}
-        value={value}
-        placeholder={placeholder}
-        onFocus={(event) => {
-          const field = event.currentTarget;
-          const win = field.ownerDocument.defaultView;
-          if (!win || !field.closest("fieldset")) return;
-          fieldsetObserver.current?.disconnect();
-          const observer = new win.MutationObserver(() => {
-            if (
-              (typing.current || pending.current) &&
-              field.matches(":disabled")
-            )
-              cancelCurrent.current(false);
+  function commit(
+    next: number,
+    source: "keyboard" | "commit",
+    altKey: boolean,
+  ) {
+    pending.current = false;
+    setHeld(show(next));
+    onEdit({
+      phase: "commit",
+      value: next,
+      source,
+      ...(altKey ? { altKey: true } : {}),
+    });
+  }
+  function sourceOf(reason: string): "scrub" | "keyboard" | "commit" {
+    return reason === "scrub"
+      ? "scrub"
+      : reason === "keyboard"
+        ? "keyboard"
+        : "commit";
+  }
+  function commitText() {
+    if (!math || draft === null) return;
+    const text = draft;
+    typing.current = false;
+    setDraft(null);
+    if (text === currentText) return;
+    if (onTextCommit) {
+      const result = onTextCommit(text);
+      if (result.accepted) setHeld(result.displayValue);
+      return;
+    }
+    const relative = RELATIVE_PATTERN.exec(text);
+    const operators = expressions?.relativeOperators ?? "+-*/";
+    const [, operator, operand] = relative ?? [];
+    if (operator && operand && operators.includes(operator)) {
+      if (value === null) {
+        if (onRelativeEdit && parseScrubExpression(operand, 0, math)) {
+          onRelativeEdit({ expression: `Mixed${operator}${operand}` });
+          return;
+        }
+      } else {
+        const amount = parseScrubExpression(operand, value, math);
+        if (amount) {
+          const next = normalizeScrubNumber(
+            operator === "+"
+              ? value + amount.value
+              : operator === "-"
+                ? value - amount.value
+                : operator === "*"
+                  ? value * amount.value
+                  : amount.value === 0
+                    ? value
+                    : value / amount.value,
+            math,
+          );
+          if (next !== value) commit(next, "commit", false);
+          else setHeld(show(value));
+          return;
+        }
+      }
+    }
+    if (value === null && onRelativeEdit) {
+      const mixed = /^(?:\s*Mixed\s*)([+\-*/].*\S)\s*$/i.exec(text);
+      const mixedExpression = mixed?.[1];
+      if (
+        mixedExpression &&
+        parseScrubExpression(mixedExpression.slice(1), 0, math)
+      ) {
+        onRelativeEdit({ expression: `Mixed${mixedExpression.trim()}` });
+        return;
+      }
+    }
+    const parsed = parseScrubExpression(text, value ?? 0, math);
+    if (parsed && parsed.value !== value) {
+      commit(parsed.value, "commit", false);
+    } else if (parsed) setHeld(parsed.normalized);
+  }
+  function nudge(delta: number, altKey: boolean) {
+    if (!math) return;
+    if (value === null) {
+      onRelativeEdit?.({
+        expression: `Mixed+(${delta})`,
+        delta,
+        ...(altKey ? { altKey: true } : {}),
+      });
+      return;
+    }
+    const shown = draft ?? held;
+    const typed =
+      shown === null ? null : parseScrubExpression(shown, value, math);
+    const next = normalizeScrubNumber((typed?.value ?? value) + delta, math);
+    setDraft(null);
+    typing.current = false;
+    commit(next, "keyboard", altKey);
+  }
+  if (apiRef) {
+    apiRef.current = {
+      resetDraft: () => {
+        setDraft(null);
+        setHeld(null);
+        typing.current = false;
+      },
+      focus: () => input.current?.focus(),
+      blur: () => input.current?.blur(),
+    };
+  }
+  const baseStep = typeof props.step === "number" ? props.step : 1;
+  const field = (
+    <NumberField
+      key={revision}
+      {...props}
+      {...(math ? { step: baseStep } : {})}
+      {...(math
+        ? {
+            smallStep: baseStep / 10,
+            largeStep: baseStep * 10,
+            inputValue: draft ?? held ?? currentText,
+          }
+        : {})}
+      id={props.id ?? fieldId}
+      ref={input}
+      aria-label={label}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? messageId : undefined}
+      {...inputProps}
+      value={scrubbed ?? value}
+      placeholder={placeholder}
+      onFocus={(event) => {
+        const field = event.currentTarget;
+        if (math) field.select();
+        const win = field.ownerDocument.defaultView;
+        if (!win || !field.closest("fieldset")) return;
+        fieldsetObserver.current?.disconnect();
+        const observer = new win.MutationObserver(() => {
+          if ((typing.current || pending.current) && field.matches(":disabled"))
+            cancelCurrent.current(false);
+        });
+        fieldsetObserver.current = observer;
+        observeFieldsetDisabled(field, observer);
+      }}
+      onInput={() => {
+        typing.current = true;
+      }}
+      onChange={(event) => {
+        if (!math) return;
+        event.preventBaseUIHandler();
+        setDraft(event.target.value);
+        onDraftChange?.(event.target.value);
+      }}
+      onPaste={(event) => {
+        if (math) event.preventBaseUIHandler();
+      }}
+      onValueChange={(next, details) => {
+        if (next !== null) {
+          pending.current = true;
+          if (details.reason === "scrub") setScrubbed(next);
+          onEdit({
+            phase: "preview",
+            value: next,
+            ...(math ? { source: sourceOf(details.reason) } : {}),
+            ...(isAltEvent(details.event) ? { altKey: true as const } : {}),
           });
-          fieldsetObserver.current = observer;
-          observeFieldsetDisabled(field, observer);
-        }}
-        onInput={() => {
-          typing.current = true;
-        }}
-        onValueChange={(next) => {
-          if (next !== null) {
-            pending.current = true;
-            onEdit({ phase: "preview", value: next });
-          }
-        }}
-        onValueCommitted={(next) => {
-          if (input.current?.matches(":disabled, [readonly]")) return;
-          typing.current = false;
-          if (next === null) {
-            cancel(false);
-            return;
-          }
-          if (pending.current) {
-            pending.current = false;
-            onEdit({ phase: "commit", value: next });
-          }
-        }}
-        onKeyDown={(event) => {
-          if (event.defaultPrevented || isComposingKey(event)) return;
+        }
+      }}
+      onValueCommitted={(next, details) => {
+        if (input.current?.matches(":disabled, [readonly]")) return;
+        typing.current = false;
+        if (next === null) {
+          cancel(false);
+          return;
+        }
+        if (scrubbed !== null) {
+          setScrubbed(null);
+          setHeld(show(next));
+        }
+        if (pending.current) {
+          pending.current = false;
+          onEdit({
+            phase: "commit",
+            value: next,
+            ...(math ? { source: sourceOf(details.reason) } : {}),
+            ...(isAltEvent(details.event) ? { altKey: true } : {}),
+          });
+        }
+      }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (math) event.preventBaseUIHandler();
+        if (event.defaultPrevented || isComposingKey(event)) return;
+        if (
+          event.key === "Escape" &&
+          (typing.current || pending.current || error)
+        ) {
+          event.preventDefault();
+          event.stopPropagation();
+          cancel(true);
+        } else if (event.key === "Enter") {
+          event.preventDefault();
+          event.currentTarget.blur();
+        } else if (
+          math &&
+          (event.key === "ArrowUp" || event.key === "ArrowDown")
+        ) {
+          event.preventDefault();
+          const scale = event.metaKey && !event.shiftKey ? 10 : 1;
+          nudge(
+            (event.key === "ArrowUp" ? 1 : -1) *
+              getScrubStepFromEvent(event, baseStep) *
+              scale,
+            event.altKey,
+          );
+        }
+      }}
+      onBlur={() => {
+        fieldsetObserver.current?.disconnect();
+        commitText();
+        queueMicrotask(() => {
           if (
-            event.key === "Escape" &&
-            (typing.current || pending.current || error)
-          ) {
-            event.preventDefault();
-            event.stopPropagation();
-            cancel(true);
-          } else if (event.key === "Enter") {
-            event.preventDefault();
-            event.currentTarget.blur();
-          }
-        }}
-        onBlur={() => {
-          fieldsetObserver.current?.disconnect();
-          queueMicrotask(() => {
-            if (
-              (pending.current || typing.current) &&
-              input.current &&
-              activeElementInRoot(input.current) !== input.current
-            )
-              cancel(false);
-          });
-        }}
-      >
-        {prefix != null && (
+            (pending.current || typing.current) &&
+            input.current &&
+            activeElementInRoot(input.current) !== input.current
+          )
+            cancel(false);
+        });
+      }}
+    >
+      {prefix != null &&
+        (math && value === null ? (
+          <InputSlot side="left" className="number-field-scrub-area">
+            <label htmlFor={props.id ?? fieldId}>{prefix}</label>
+          </InputSlot>
+        ) : (
           <NumberFieldScrubArea
             pixelSensitivity={1}
             onScrubCancel={() =>
@@ -232,9 +504,16 @@ export function PropertyNumber({
           >
             {prefix}
           </NumberFieldScrubArea>
-        )}
-        {suffix != null && <InputSlot side="right">{suffix}</InputSlot>}
-      </NumberField>
+        ))}
+      {suffix != null && <InputSlot side="right">{suffix}</InputSlot>}
+      {steppers && <NumberFieldDecrement aria-label={steppers.decrement} />}
+      {steppers && <NumberFieldIncrement aria-label={steppers.increment} />}
+    </NumberField>
+  );
+  if (bare) return field;
+  return (
+    <InspectorField>
+      {field}
       {error !== undefined && (
         <span id={messageId} role="alert" className="type-label text-fg-danger">
           {error}
@@ -242,6 +521,12 @@ export function PropertyNumber({
       )}
     </InspectorField>
   );
+}
+
+const HOLD_COMMITTED_TEXT_MS = 800;
+
+function isAltEvent(event: Event): boolean {
+  return "altKey" in event && event.altKey === true;
 }
 
 export type LayoutAxis = "width" | "height";

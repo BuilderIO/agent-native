@@ -18,7 +18,11 @@ import {
 import type { ReviewComment } from "@agent-native/core/review";
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 import { type ReviewThread } from "@agent-native/toolkit/app/review";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { Card } from "@agent-native/toolkit/ui/base-ui/card";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { isLoopbackPreviewAllowed } from "@shared/builder-preview-url";
+import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
   DEFAULT_CANVAS_MAX_ZOOM,
   DEFAULT_CANVAS_MIN_ZOOM,
@@ -26,6 +30,7 @@ import {
 } from "@shared/canvas-math";
 import { editedStableSourceElement } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
+import { memoizeByContent } from "@shared/memoize-by-content";
 import {
   decodeMotionPrototypeTransitionAttribute,
   type MotionPrototypeTransitionDecodeResult,
@@ -76,8 +81,6 @@ import {
   type CSSProperties,
 } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
 import {
   ReviewCanvasPins,
   type RepromptDraftRequest,
@@ -98,7 +101,10 @@ import {
 } from "@/lib/route-path";
 import { cn } from "@/lib/utils";
 import { penPathScreenContentOffset } from "@/pages/design-editor/clone-and-pen-edit";
-import type { TextCommitStatus } from "@/pages/design-editor/command-types";
+import type {
+  LiveScreenSnapshot,
+  TextCommitStatus,
+} from "@/pages/design-editor/command-types";
 import {
   commitAfterPaint,
   flushCommitsAfterPaint,
@@ -122,6 +128,12 @@ import type {
 import { isTrustedCanvasBridgeMessage } from "./bridge-security";
 import { hydrateInitialSourceTokens } from "./bridge/source-token-hydration";
 import { isCanvasOverlayInteractionTarget } from "./canvas-interactions/review-overlay-interaction";
+import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
+import {
+  canvasImageBootstrapMarkup,
+  withCanvasImageBootstrap,
+  withCanvasRenderSources,
+} from "./design-canvas/canvas-image-sources";
 import { appendContentSizeReporter } from "./design-canvas/content-size-report";
 import {
   getScreenContentPointFromClient,
@@ -178,7 +190,10 @@ import {
   filterPastedMediaFiles,
   hasSkippedImagePaste,
 } from "./design-canvas/image-paste-files";
-import { buildInteractPreviewDocument } from "./design-canvas/interact-document";
+import {
+  buildInteractPreviewDocument,
+  INTERACT_CAPTURE_BRIDGE_SCRIPT,
+} from "./design-canvas/interact-document";
 import {
   inlineDesignStylesheets,
   useDesignStylesheets,
@@ -266,6 +281,7 @@ import type {
   RuntimeVerificationRequest,
   TextEditingState,
 } from "./types";
+import { useBoardOutsidePress } from "./use-board-outside-press";
 import { useNativeShaderApprovals } from "./use-native-shader-approvals";
 import { useReferenceFrameFailure } from "./use-reference-frame-failure";
 
@@ -496,17 +512,54 @@ const LIVE_ROUTE_BRIDGE_SCRIPT = `
 `;
 
 const EDITOR_BRIDGE_VAR_NAMES = [
-  "--design-editor-accent-color",
-  "--design-editor-accent-hover-color",
-  "--design-editor-selection-color",
-  "--design-editor-accent-strong-color",
-  "--design-editor-accent-contrast-color",
-  "--design-editor-component-color",
-  "--design-editor-component-hover-color",
-  "--design-editor-component-selection-color",
-  "--design-editor-component-strong-color",
-  "--design-editor-component-contrast-color",
-  "--design-editor-measure-color",
+  "--canvas-accent",
+  "--canvas-accent-hover",
+  "--canvas-selection",
+  "--canvas-accent-strong",
+  "--canvas-accent-contrast",
+  "--canvas-field-background",
+  "--canvas-field-foreground",
+  "--canvas-component",
+  "--canvas-component-hover",
+  "--canvas-component-selection",
+  "--canvas-component-strong",
+  "--canvas-component-contrast",
+  "--canvas-measure",
+  "--canvas-spacing",
+  "--canvas-component-line",
+  "--canvas-instance-line",
+  "--canvas-variant-line",
+  "--canvas-component-label",
+  "--canvas-variant-label",
+  "--canvas-component-badge",
+  "--canvas-instance-badge",
+  "--canvas-variant-badge",
+  "--canvas-selection-idle-label",
+  "--fill-brand",
+  "--fill-brand-hover",
+  "--fg-brand",
+  "--fg-muted",
+  "--fg-on-brand",
+  "--line-default",
+  "--line-focus",
+  "--gray-1",
+  "--gray-4",
+  "--gray-contrast",
+  "--space-1",
+  "--space-2",
+  "--radius-1",
+  "--radius-2",
+  "--radius-full",
+  "--shape-pill",
+  "--font-family-sans",
+  "--font-size-1",
+  "--line-height-1",
+  "--font-weight-semibold",
+  "--focus-ring-width",
+  "--focus-ring-offset",
+  "--control-icon-size-1",
+  "--control-icon-size-2",
+  "--shadow-1",
 ];
 
 let editorBridgeThemeVarsCache: {
@@ -514,12 +567,10 @@ let editorBridgeThemeVarsCache: {
   vars: Record<string, string>;
 } | null = null;
 
-// Computed reads force a style recalc of the whole editor, and these vars only
-// change with the root element's class or inline style.
 function readEditorBridgeThemeVars(): Record<string, string> {
   if (typeof window === "undefined") return {};
   const root = document.documentElement;
-  const rootKey = `${root.className}\n${root.getAttribute("style") ?? ""}`;
+  const rootKey = `${root.className}\n${root.dataset.appearance ?? ""}\n${root.getAttribute("style") ?? ""}`;
   if (editorBridgeThemeVarsCache?.rootKey === rootKey) {
     return editorBridgeThemeVarsCache.vars;
   }
@@ -647,12 +698,8 @@ interface DesignCanvasProps {
   externalSnapshotHtml?: string;
   snapshotOnly?: boolean;
   blockPreviewInteraction?: boolean;
-  onExternalContentSnapshot?: (snapshot: {
-    url: string;
-    html: string;
-    status?: number;
-    contentType?: string;
-  }) => void;
+  writableSourcePath?: string;
+  onExternalContentSnapshot?: (snapshot: LiveScreenSnapshot) => void;
   onRuntimeLayerSnapshot?: (snapshot: {
     html: string;
     nodeCount: number;
@@ -1245,67 +1292,85 @@ function sourceHeadInnerHtml(html: string): string {
   return /<head\b[^>]*>([\s\S]*?)<\/head\s*>/i.exec(html)?.[1] ?? "";
 }
 
-function initialSourceOwnershipJson(html: string): string {
-  if (typeof DOMParser === "undefined") return "";
-  try {
-    const body = new DOMParser().parseFromString(html, "text/html").body;
-    const sourceNodeIds = new Map<string, number>();
-    const keyedNodes = new Map<
-      string,
-      {
-        tagName: string;
-        meta: { attrs: string[]; className: string; style: string };
+const initialSourceOwnershipJson = memoizeByContent(
+  32,
+  (html: string): string => {
+    if (typeof DOMParser === "undefined") return "";
+    try {
+      const body = new DOMParser().parseFromString(html, "text/html").body;
+      const bodyMeta = {
+        attrs: Array.from(body.attributes, (attribute) => attribute.name),
+        className: body.getAttribute("class") ?? "",
+        style: body.getAttribute("style") ?? "",
+      };
+      if (!html.includes("data-agent-native-node-id")) {
+        return JSON.stringify({
+          body: bodyMeta,
+          sourceNodeIds: [],
+          nodes: [],
+        });
       }
-    >();
-    const sourceElements: Element[] = [];
-    const collectSourceElements = (node: Node) => {
-      if (node.nodeType !== 1) return;
-      const element = node as Element;
-      sourceElements.push(element);
-      const templateContent =
-        element.tagName === "TEMPLATE"
-          ? (element as HTMLTemplateElement).content
-          : null;
-      const children = templateContent?.childNodes ?? element.childNodes;
-      Array.from(children).forEach(collectSourceElements);
-    };
-    collectSourceElements(body);
-    sourceElements.forEach((element) => {
-      const nodeId = element.getAttribute("data-agent-native-node-id") ?? "";
-      if (!nodeId) return;
-      sourceNodeIds.set(nodeId, (sourceNodeIds.get(nodeId) ?? 0) + 1);
-    });
-    sourceElements.forEach((element) => {
-      const nodeId = element.getAttribute("data-agent-native-node-id") ?? "";
-      if (!nodeId || element === body || sourceNodeIds.get(nodeId) !== 1)
-        return;
-      keyedNodes.set(nodeId, {
-        tagName: element.tagName.toLowerCase(),
-        meta: {
-          attrs: Array.from(element.attributes, (attribute) => attribute.name),
-          className: element.getAttribute("class") ?? "",
-          style: element.getAttribute("style") ?? "",
-        },
+      const sourceNodeIds = new Map<string, number>();
+      const keyedNodes = new Map<
+        string,
+        {
+          tagName: string;
+          meta: { attrs: string[]; className: string; style: string };
+        }
+      >();
+      const stack: Node[] = [body];
+      while (stack.length > 0) {
+        const node = stack.pop();
+        if (!node || node.nodeType !== 1) continue;
+        const element = node as Element;
+        const nodeId = element.getAttribute("data-agent-native-node-id") ?? "";
+        if (nodeId) {
+          const nextCount = (sourceNodeIds.get(nodeId) ?? 0) + 1;
+          sourceNodeIds.set(nodeId, nextCount);
+          if (element !== body) {
+            if (nextCount === 1) {
+              keyedNodes.set(nodeId, {
+                tagName: element.tagName.toLowerCase(),
+                meta: {
+                  attrs: Array.from(
+                    element.attributes,
+                    (attribute) => attribute.name,
+                  ),
+                  className: element.getAttribute("class") ?? "",
+                  style: element.getAttribute("style") ?? "",
+                },
+              });
+            } else {
+              keyedNodes.delete(nodeId);
+            }
+          }
+        }
+        const childParent =
+          element.tagName === "TEMPLATE"
+            ? (element as HTMLTemplateElement).content
+            : element;
+        for (
+          let child = childParent.lastChild;
+          child;
+          child = child.previousSibling
+        ) {
+          stack.push(child);
+        }
+      }
+      return JSON.stringify({
+        body: bodyMeta,
+        sourceNodeIds: Array.from(sourceNodeIds.keys()),
+        nodes: Array.from(keyedNodes, ([nodeId, node]) => ({
+          nodeId,
+          ...node,
+        })),
       });
-    });
-    const bodyMeta = {
-      attrs: Array.from(body.attributes, (attribute) => attribute.name),
-      className: body.getAttribute("class") ?? "",
-      style: body.getAttribute("style") ?? "",
-    };
-    return JSON.stringify({
-      body: bodyMeta,
-      sourceNodeIds: Array.from(sourceNodeIds.keys()),
-      nodes: Array.from(keyedNodes, ([nodeId, node]) => ({
-        nodeId,
-        ...node,
-      })),
-    });
-  } catch {
-    console.warn("Design could not capture initial source ownership");
-    return "";
-  }
-}
+    } catch {
+      console.warn("Design could not capture initial source ownership");
+      return "";
+    }
+  },
+);
 
 const NO_SELECTORS = Object.freeze([]) as unknown as string[];
 const NO_SELECTOR_GROUPS = Object.freeze([]) as unknown as string[][];
@@ -1384,7 +1449,7 @@ function readIframeScrollOffset(iframe: HTMLIFrameElement | null | undefined): {
 }
 
 const INSPECTOR_POPUP_SELECTOR =
-  '[role="menu"], [role="listbox"], [role="dialog"], [data-radix-popper-content-wrapper], [data-slot="popover-content"]';
+  '[role="menu"], [role="listbox"], [role="dialog"], [data-slot="popover-content"]';
 
 type VisualEditSharedSnapshot = {
   designId: string;
@@ -1481,6 +1546,7 @@ export function DesignCanvas({
   snapshotOnly = false,
   blockPreviewInteraction = false,
   onExternalContentSnapshot,
+  writableSourcePath,
   onRuntimeLayerSnapshot,
   onRuntimeLayerSnapshotReadinessChange,
   onReserveVisualEditSnapshot,
@@ -1576,7 +1642,7 @@ export function DesignCanvas({
   hiddenSelectors = NO_SELECTORS,
   onExitPinMode,
   registerRuntimeBridge = true,
-  registerLiveEditPreview = registerRuntimeBridge,
+  registerLiveEditPreview: registerLiveEditPreviewProp = registerRuntimeBridge,
   designId,
   publicVisualEdit = false,
   reviewCanPost = false,
@@ -2193,7 +2259,7 @@ export function DesignCanvas({
         target.readOnly ||
         !isInspectorTarget(target) ||
         target.closest(
-          '[role="menu"], [role="listbox"], [role="combobox"], [role="dialog"], [data-radix-popper-content-wrapper], [data-slot="popover-content"]',
+          '[role="menu"], [role="listbox"], [role="combobox"][aria-expanded="true"], [role="dialog"], [data-slot="popover-content"]',
         )
       ) {
         return;
@@ -2439,6 +2505,7 @@ export function DesignCanvas({
   );
   const embeddedGestureBridgeForCurrentState = useMemo(
     () =>
+      ANIMATION_PAUSE_BRIDGE_SCRIPT +
       EMBEDDED_WHEEL_BRIDGE_SCRIPT.replace(
         "__EMBEDDED_WHEEL_FORWARDING_ENABLED__",
         "false",
@@ -2452,6 +2519,7 @@ export function DesignCanvas({
   // bridge at all (see buildInteractPreviewDocument).
   const embeddedGestureBridgeForSrcdoc = useMemo(
     () =>
+      ANIMATION_PAUSE_BRIDGE_SCRIPT +
       EMBEDDED_WHEEL_BRIDGE_SCRIPT.replace(
         "__EMBEDDED_WHEEL_FORWARDING_ENABLED__",
         isEmbeddedFrame ? "true" : "false",
@@ -2464,6 +2532,7 @@ export function DesignCanvas({
   const includeLiveEditEditorChrome = !readOnly;
   const liveEditBridgeScript = useMemo(() => {
     if (!urlBackedFrame) return "";
+    if (interactMode) return INTERACT_CAPTURE_BRIDGE_SCRIPT;
     return (
       LIVE_ROUTE_BRIDGE_SCRIPT +
       (includeLiveEditEditorChrome
@@ -2482,6 +2551,7 @@ export function DesignCanvas({
     editorChromeBridgeForCurrentState,
     embeddedGestureBridgeForCurrentState,
     includeLiveEditEditorChrome,
+    interactMode,
     urlBackedFrame,
   ]);
   const liveEditBridgeKey = useMemo(
@@ -2492,14 +2562,18 @@ export function DesignCanvas({
     bridgeUrl,
     liveEditBridgeKey,
   );
-  // Interact hands a page to itself: the editor injects nothing into it, so a
-  // running app loads from its own address instead of through the editor bridge.
   const usesLiveEditInjectedBridge =
-    !interactMode &&
+    (!interactMode ||
+      Boolean(
+        effectiveLiveEditRegistrationCapability ?? effectiveLiveEditCapability,
+      )) &&
     sourceType === "localhost" &&
     Boolean(bridgeUrl && effectivePreviewToken && rawExternalPreviewUrl);
+  const registerLiveEditPreview =
+    registerLiveEditPreviewProp || (interactMode && usesLiveEditInjectedBridge);
   // Only markup the editor owns runs the theme bridge. A URL or running app is
   // another page's document, so its screen has no theme override.
+  useBoardOutsidePress(iframeRef);
   usePreviewThemeChannel({
     iframeRef,
     scheme: previewColorScheme,
@@ -2525,6 +2599,7 @@ export function DesignCanvas({
   const usesLiveEditEditorBridge =
     usesLiveEditInjectedBridge &&
     includeLiveEditEditorChrome &&
+    !interactMode &&
     !bridgeRegistrationFailedForCurrentKey;
   const effectiveRegisteredLiveEditBridgeKey =
     registeredLiveEditBridgeKey ??
@@ -2541,16 +2616,16 @@ export function DesignCanvas({
     previewUrl: rawExternalPreviewUrl,
     hasSnapshotConsumer: Boolean(onExternalContentSnapshot),
   });
-  const liveEditExternalPreviewUrl = interactMode
-    ? null
-    : resolveLiveEditPreviewUrl({
+  const liveEditExternalPreviewUrl = usesLiveEditInjectedBridge
+    ? resolveLiveEditPreviewUrl({
         sourceType,
         bridgeUrl,
         previewToken: effectivePreviewToken,
         previewUrl: rawExternalPreviewUrl,
         bridgeKey: liveEditBridgeKey,
         registeredBridgeKey: effectiveRegisteredLiveEditBridgeKey,
-      });
+      })
+    : null;
   const useCurrentIframeContent =
     interactMode ||
     (sourceType !== "localhost" &&
@@ -2674,6 +2749,7 @@ export function DesignCanvas({
     !liveEditBridgeRegistered;
   const showProactiveLocalNetworkAccessPrompt =
     allowLocalNetworkAccessPrompt &&
+    !interactMode &&
     usesLiveEditInjectedBridge &&
     localNetworkAccessPermissionState === "prompt" &&
     !liveEditBridgeRegistered &&
@@ -2701,9 +2777,9 @@ export function DesignCanvas({
   runtimeReplacementKeyRef.current = runtimeReplacementKey;
 
   // A page served from another origin is handed the editor bridge to install.
-  // Interact never does: the page is left as it is.
   const containerPreview = useMemo(() => {
-    if (interactMode || usesLiveEditInjectedBridge) return false;
+    if (usesLiveEditInjectedBridge) return false;
+    if (interactMode && sourceType !== "fusion") return false;
     if (!externalPreviewUrl || typeof window === "undefined") return false;
     try {
       return (
@@ -2714,10 +2790,17 @@ export function DesignCanvas({
     } catch {
       return false;
     }
-  }, [externalPreviewUrl, interactMode, usesLiveEditInjectedBridge]);
+  }, [
+    externalPreviewUrl,
+    interactMode,
+    sourceType,
+    usesLiveEditInjectedBridge,
+  ]);
   const installedBridgeKeyRef = useRef<string | null>(null);
   const sendBridgeToContainer = useCallback(() => {
-    if (!containerPreview || !includeLiveEditEditorChrome) return;
+    if (!containerPreview || (!interactMode && !includeLiveEditEditorChrome)) {
+      return;
+    }
     const target = iframeRef.current?.contentWindow;
     if (!target || !externalPreviewUrl) return;
     if (installedBridgeKeyRef.current === liveEditBridgeKey) return;
@@ -2752,6 +2835,7 @@ export function DesignCanvas({
     containerPreview,
     externalPreviewUrl,
     includeLiveEditEditorChrome,
+    interactMode,
     liveEditBridgeKey,
     liveEditBridgeScript,
   ]);
@@ -3445,6 +3529,27 @@ export function DesignCanvas({
     setExternalSnapshotState({ url: previewUrl, status: "loading" });
     void (async () => {
       try {
+        let sourceRevision: LiveScreenSnapshot["sourceRevision"];
+        let sourceReadError: string | undefined;
+        if (designId && connectionId && writableSourcePath) {
+          try {
+            const source = await callAction<{ versionHash: string }>(
+              "read-local-file",
+              { designId, connectionId, path: writableSourcePath },
+              { method: "GET", signal: controller.signal },
+            );
+            sourceRevision = {
+              designId,
+              connectionId,
+              path: writableSourcePath,
+              versionHash: source.versionHash,
+            };
+          } catch (error) {
+            sourceReadError =
+              error instanceof Error ? error.message : String(error);
+          }
+          if (controller.signal.aborted) return;
+        }
         const response = await fetch(endpoint, {
           method: "GET",
           headers: {
@@ -3511,6 +3616,8 @@ export function DesignCanvas({
         onExternalContentSnapshotRef.current?.({
           url: previewUrl,
           html: stamped,
+          sourceRevision,
+          sourceReadError,
           status: payload.status,
           contentType: payload.contentType,
         });
@@ -3533,6 +3640,10 @@ export function DesignCanvas({
     };
   }, [
     bridgeUrl,
+    designId,
+    connectionId,
+    writableSourcePath,
+    previewReloadNonce,
     externalSnapshotRetryNonce,
     rawExternalPreviewUrl,
     requiresExternalSourceSnapshot,
@@ -3639,7 +3750,9 @@ export function DesignCanvas({
       });
       return inlineDesignStylesheets(interactDocument, designStylesheets);
     }
-    const localizedContent = withLocalRuntimes(iframeRenderContent);
+    const localizedContent = withCanvasRenderSources(
+      withLocalRuntimes(iframeRenderContent),
+    );
     const frameContent = getEmbeddedFrameDocumentContent({
       content: localizedContent,
       embeddedFrameBackground,
@@ -3709,7 +3822,7 @@ export function DesignCanvas({
     let frameDocument: string;
     if (/<\/(?:body|html)\s*>/i.test(frameContent)) {
       frameDocument = injectDocumentMarkup(
-        injectCanvasContextRecorder(frameContent),
+        injectCanvasContextRecorder(withCanvasImageBootstrap(frameContent)),
         bridgeToInject,
       );
     } else {
@@ -3723,7 +3836,7 @@ export function DesignCanvas({
           embeddedFrame?.contentOffsetY ?? 0,
         ),
       ].join("");
-      frameDocument = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${frameStyle}${CANVAS_CONTEXT_RECORDER_SCRIPT}</head><body>${localizedContent}${bridgeToInject}</body></html>`;
+      frameDocument = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${frameStyle}${canvasImageBootstrapMarkup()}${CANVAS_CONTEXT_RECORDER_SCRIPT}</head><body>${localizedContent}${bridgeToInject}</body></html>`;
     }
     frameDocument = inlineDesignStylesheets(frameDocument, designStylesheets);
     if (isEmbeddedFrame) {
@@ -3951,6 +4064,7 @@ export function DesignCanvas({
   const sameOriginBridgePending =
     containerPreview &&
     includeLiveEditEditorChrome &&
+    !interactMode &&
     readyIframeDocumentIdentity !== iframeDocumentIdentity;
 
   useEffect(() => {
@@ -3973,6 +4087,7 @@ export function DesignCanvas({
           allowedOrigins: canvasBridgeAllowedOrigins,
         });
       if (trustedRuntimeVerificationFrame) {
+        restoreCanvasImageUrlsInMessage(e.data, window.location.origin);
         if (e.data?.type === "agent-native:runtime-layer-snapshot-error") {
           onRuntimeStructureInsertRejected?.(
             e.data.payload?.reason === "snapshot-too-large"
@@ -4034,6 +4149,7 @@ export function DesignCanvas({
       if (!trusted) {
         return;
       }
+      restoreCanvasImageUrlsInMessage(e.data, window.location.origin);
       // The live route ref, onRoutePathChange and every stored routePath compare
       // against this one key-free value; stripping the bridge key anywhere
       // later would make keyed frames drop pending style, text and rename replays.
@@ -4618,6 +4734,9 @@ export function DesignCanvas({
           runtimeReloadingFromDocumentIdRef.current = undefined;
           onRuntimeReload?.();
         }
+        if (readyRuntimeLayerDocumentIdRef.current !== documentId) {
+          iframePointerSelectionGenerationRef.current = undefined;
+        }
         readyRuntimeLayerDocumentIdRef.current = documentId;
         bridgeReadyRef.current = true;
         editorChromeReadyRef.current = true;
@@ -4646,6 +4765,10 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-select") {
+        if (e.data.hostEcho === true && !selectedSelectorRef.current) return;
+        const generation = e.data.selectionGeneration;
+        iframePointerSelectionGenerationRef.current =
+          typeof generation === "number" ? generation : undefined;
         const activePreviewFrame = iframeRef.current;
         const reported = e.data.payload as
           | { selector?: string; sourceId?: string; runtimeSourceId?: string }
@@ -5500,6 +5623,7 @@ export function DesignCanvas({
           sourceId:
             typeof e.data.sourceId === "string" ? e.data.sourceId : undefined,
           hasRange: Boolean(e.data.hasRange),
+          dirty: e.data.dirty === true,
           computedStyles:
             e.data.computedStyles &&
             typeof e.data.computedStyles === "object" &&
@@ -5805,6 +5929,9 @@ export function DesignCanvas({
   // Mirror the selection down only when it changes, so stale re-posts can't
   // race a fast click and re-highlight the old element.
   const lastSelectionMirrorSignatureRef = useRef<string | null>(null);
+  const iframePointerSelectionGenerationRef = useRef<number | undefined>(
+    undefined,
+  );
   const forceSelectionMirrorResyncRef = useRef(true);
   const suppressMirrorSelectorsRef = useRef<string[] | null>(null);
   const iframeClearedSelectorRef = useRef<string | null>(null);
@@ -5897,6 +6024,9 @@ export function DesignCanvas({
               type: "select-element",
               selector: selectedSelector,
               selectorCandidates: selectedSelectorCandidates,
+              mirror: true,
+              afterSelectionGeneration:
+                iframePointerSelectionGenerationRef.current,
             }
           : { type: "clear-selection" },
         "*",
@@ -5941,6 +6071,7 @@ export function DesignCanvas({
       "*",
     );
   }, [
+    t,
     handToolActive,
     effectiveEditorChromeScaleX,
     effectiveEditorChromeScaleY,
@@ -6245,6 +6376,7 @@ export function DesignCanvas({
       const iframe = iframeRef.current;
       if (!iframe?.contentWindow || !nodeId) return false;
       const owner = capturedOwnerRef.current;
+      const isTextCreation = !!owner && isPendingTextRequestLive(owner, nodeId);
       const adopted = owner ? takePendingTextCapture(owner, nodeId) : null;
       if (pendingTextEditRef.current?.nodeId !== nodeId) {
         pendingTextEditRef.current = {
@@ -6276,6 +6408,7 @@ export function DesignCanvas({
           type: "begin-text-edit",
           nodeId,
           force: true,
+          isTextCreation,
           insertText,
           ...(commitImmediately ? { commitImmediately: true } : {}),
         });
@@ -6300,6 +6433,7 @@ export function DesignCanvas({
             type: "begin-text-edit",
             nodeId,
             force: true,
+            isTextCreation,
           });
         },
         { afterPointerGesture: options?.afterPointerGesture },
@@ -7057,7 +7191,7 @@ export function DesignCanvas({
         : rawNextContent;
       const replaced = replacePreviewContent(
         getEmbeddedFrameDocumentContent({
-          content: withLocalRuntimes(nextContent),
+          content: withCanvasRenderSources(withLocalRuntimes(nextContent)),
           embeddedFrameBackground,
           transparentBackground,
           contentOffsetX: embeddedFrame?.contentOffsetX ?? 0,
@@ -7125,7 +7259,7 @@ export function DesignCanvas({
         : rawNextContent;
       return replacePreviewContent(
         getEmbeddedFrameDocumentContent({
-          content: withLocalRuntimes(nextContent),
+          content: withCanvasRenderSources(withLocalRuntimes(nextContent)),
           embeddedFrameBackground,
           transparentBackground,
           contentOffsetX: embeddedFrame?.contentOffsetX ?? 0,
@@ -7551,7 +7685,7 @@ export function DesignCanvas({
       }
       if (
         textEditingStateRef.current.active ||
-        document.activeElement?.closest("[data-radix-popper-content-wrapper]")
+        document.activeElement?.closest('[data-slot="popover-content"]')
       ) {
         return;
       }
@@ -7935,7 +8069,7 @@ export function DesignCanvas({
       data-node-rewrite-canvas-target={
         nodeRewriteCanvasTarget ? "true" : undefined
       }
-      className="design-canvas-iframe-wrapper relative inline-block ring-1 ring-border/60"
+      className="design-canvas-iframe-wrapper relative inline-block ring-1 ring-line/60"
       onDragEnter={handleWrapperDragEnter}
       onDragOver={handleWrapperDragOver}
       onDragLeave={handleWrapperDragLeave}
@@ -8007,7 +8141,7 @@ export function DesignCanvas({
         <div
           data-design-live-canvas-waiting
           role="status"
-          className="absolute inset-0 z-10 flex items-center justify-center bg-background/90 px-4 text-center text-sm text-muted-foreground"
+          className="absolute inset-0 z-10 flex items-center justify-center bg-surface-app/90 px-4 text-center type-body text-fg-muted"
         >
           {t("designEditor.liveCanvasWaitingForOwner")}
         </div>
@@ -8138,7 +8272,7 @@ export function DesignCanvas({
         />
       ) : null}
       {snapshotOnly && !sharedTunnelUrl ? (
-        <span className="pointer-events-none absolute bottom-2 end-2 z-30 rounded-md border border-border bg-background px-2 py-1 text-xs text-muted-foreground">
+        <span className="pointer-events-none absolute bottom-2 end-2 z-30 rounded-md border border-line bg-surface-app px-2 py-1 type-label text-fg-muted">
           {t("designEditor.livePreview.localOnly")}
         </span>
       ) : null}
@@ -8151,9 +8285,9 @@ export function DesignCanvas({
       !referenceCopyActive &&
       !(referenceEligible && referenceFrameFailed) &&
       !liveEditConnectionFailed ? (
-        <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center gap-2 bg-background px-2 text-muted-foreground">
-          <Spinner className="size-4 shrink-0" />
-          <span className="truncate !text-[11px] font-medium">
+        <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center gap-2 bg-surface-app px-2 text-fg-muted">
+          <Spinner />
+          <span className="truncate type-label">
             {t("multiScreenCanvas.preparingLiveEditor")}
           </span>
         </div>
@@ -8209,9 +8343,9 @@ export function DesignCanvas({
       {nativeFileDragActive && !activeCreationTool ? (
         <div
           data-design-canvas-file-drop-overlay
-          className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center rounded-[inherit] border-2 border-dashed border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-color)]/5"
+          className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center rounded-[inherit] border-2 border-dashed border-fill-brand bg-fill-brand/5"
         >
-          <div className="rounded-md border bg-background/95 px-3 py-2 text-xs font-medium text-foreground shadow-sm">
+          <div className="rounded-md border bg-surface-app/95 px-3 py-2 type-label text-fg shadow-sm">
             {
               "Drop to add to this screen" /* i18n-ignore transient OS-drag overlay, mirrors other short drop-hint literals in this file */
             }
@@ -8220,31 +8354,32 @@ export function DesignCanvas({
       ) : null}
       {liveEditSameInstanceStalledError?.bridgeKey === liveEditBridgeKey ? (
         <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex justify-center px-4">
-          <div className="pointer-events-auto flex max-w-[28rem] flex-col items-center gap-2 rounded-md border bg-card px-4 py-3 shadow-sm">
-            <div className="flex items-center gap-1.5 font-medium text-foreground">
-              <IconPlugConnectedX className="size-4 shrink-0 text-destructive" />
+          <Card className="pointer-events-auto flex max-w-[28rem] flex-col items-center gap-2">
+            <div className="flex items-center gap-1.5 font-medium text-fg">
+              <IconPlugConnectedX className="size-4 shrink-0 text-fg-danger" />
               {
                 "Live editor connection failed" /* i18n-ignore local dev bridge same-instance stall title, mirrors the registration-failure card's copy */
               }
             </div>
-            <div className="text-xs text-muted-foreground">
+            <div className="type-label text-fg-muted">
               {
                 "Is the local dev server still running?" /* i18n-ignore local dev bridge same-instance stall subtitle */
               }
             </div>
-            <div className="w-full truncate rounded bg-muted px-2 py-1 font-mono text-[11px] text-muted-foreground">
+            <div className="w-full truncate rounded bg-fill-neutral px-2 py-1 font-mono type-label text-fg-muted">
               {liveEditSameInstanceStalledError.message}
             </div>
             <Button
               type="button"
               variant="outline"
-              size="sm"
+              size="md"
               onClick={handleManualLiveEditSameInstanceRetry}
+              color="gray"
             >
               <IconRefresh className="size-3.5" />
               {"Retry" /* i18n-ignore local dev bridge retry button */}
             </Button>
-          </div>
+          </Card>
         </div>
       ) : null}
       {showProactiveLocalNetworkAccessPrompt ? (
@@ -8257,6 +8392,7 @@ export function DesignCanvas({
         />
       ) : null}
       {bridgeRegistrationFailedForCurrentKey &&
+      !interactMode &&
       !showProactiveLocalNetworkAccessPrompt &&
       localNetworkAccessDismissedForKey !== liveEditBridgeKey ? (
         <LocalNetworkAccessPrompt
@@ -8270,9 +8406,9 @@ export function DesignCanvas({
         <div
           data-design-app-starting
           role="status"
-          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-background px-4 text-center text-sm text-muted-foreground"
+          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-surface-app px-4 text-center type-body text-fg-muted"
         >
-          <Spinner className="size-5" />
+          <Spinner />
           {
             "Starting your app…" /* i18n-ignore Builder app screen, flag-gated feature */
           }
@@ -8284,19 +8420,19 @@ export function DesignCanvas({
         (liveEditDocumentPending &&
           liveEditSameInstanceStalledError?.bridgeKey !== liveEditBridgeKey) ||
         liveEditRegistrationFailurePending ? (
-        <div className="pointer-events-auto absolute inset-0 z-10 flex items-center justify-center bg-background/85 px-4 text-center text-sm text-muted-foreground">
+        <div className="pointer-events-auto absolute inset-0 z-10 flex items-center justify-center bg-surface-app/85 px-4 text-center type-body text-fg-muted">
           {localhostPreviewUnavailable ? (
-            <div
-              className="pointer-events-auto flex max-w-[28rem] flex-col items-center gap-2 rounded-md border bg-card px-4 py-3 shadow-sm"
+            <Card
+              className="pointer-events-auto flex max-w-[28rem] flex-col items-center gap-2"
               role="alert"
             >
-              <div className="flex items-center gap-1.5 font-medium text-foreground">
-                <IconPlugConnectedX className="size-4 shrink-0 text-destructive" />
+              <div className="flex items-center gap-1.5 font-medium text-fg">
+                <IconPlugConnectedX className="size-4 shrink-0 text-fg-danger" />
                 {t(
                   "designCanvas.localBridge.previewCredentialsUnavailableTitle",
                 )}
               </div>
-              <div className="text-xs text-muted-foreground">
+              <div className="type-label text-fg-muted">
                 {t(
                   localhostPreviewUnavailablePublic
                     ? "designCanvas.localBridge.publicPreviewUnavailableDescription"
@@ -8307,65 +8443,68 @@ export function DesignCanvas({
                 <Button
                   type="button"
                   variant="outline"
-                  size="sm"
+                  size="md"
                   onClick={onRetryLocalhostPreview}
                   disabled={localhostPreviewRetryPending}
+                  color="gray"
                 >
                   <IconRefresh className="size-3.5" />
                   {t("designCanvas.localBridge.previewCredentialsRetry")}
                 </Button>
               ) : null}
-            </div>
+            </Card>
           ) : bridgeConnectionLostError?.bridgeKey === liveEditBridgeKey ? (
-            <div className="pointer-events-auto flex max-w-[28rem] flex-col items-center gap-2 rounded-md border bg-card px-4 py-3 shadow-sm">
-              <div className="flex items-center gap-1.5 font-medium text-foreground">
-                <IconPlugConnectedX className="size-4 shrink-0 text-destructive" />
+            <Card className="pointer-events-auto flex max-w-[28rem] flex-col items-center gap-2">
+              <div className="flex items-center gap-1.5 font-medium text-fg">
+                <IconPlugConnectedX className="size-4 shrink-0 text-fg-danger" />
                 {
                   "Live editor connection failed" /* i18n-ignore local dev bridge registration failure title */
                 }
               </div>
-              <div className="text-xs text-muted-foreground">
+              <div className="type-label text-fg-muted">
                 {
                   "Is the local dev server still running?" /* i18n-ignore local dev bridge registration failure subtitle */
                 }
               </div>
-              <div className="w-full truncate rounded bg-muted px-2 py-1 font-mono text-[11px] text-muted-foreground">
+              <div className="w-full truncate rounded bg-fill-neutral px-2 py-1 font-mono type-label text-fg-muted">
                 {bridgeConnectionLostError.message}
               </div>
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
+                size="md"
                 onClick={handleConnectLocalNetworkAccess}
+                color="gray"
               >
                 <IconRefresh className="size-3.5" />
                 {"Retry" /* i18n-ignore local dev bridge retry button */}
               </Button>
-            </div>
+            </Card>
           ) : bridgeRegistrationFailedForCurrentKey ? (
-            <div className="pointer-events-auto flex max-w-[28rem] flex-col items-center gap-2 rounded-md border bg-card px-4 py-3 shadow-sm">
-              <div className="flex items-center gap-1.5 font-medium text-foreground">
-                <IconPlugConnectedX className="size-4 shrink-0 text-destructive" />
+            <Card className="pointer-events-auto flex max-w-[28rem] flex-col items-center gap-2">
+              <div className="flex items-center gap-1.5 font-medium text-fg">
+                <IconPlugConnectedX className="size-4 shrink-0 text-fg-danger" />
                 {
                   "Live editing is waiting for a connection" /* i18n-ignore blocked localhost edit state */
                 }
               </div>
-              <div className="text-xs text-muted-foreground">
+              <div className="type-label text-fg-muted">
                 {
                   "The running app is shielded until Design connects to the local bridge." /* i18n-ignore blocked localhost edit state */
                 }
               </div>
               {bridgeRegistrationError?.message ? (
-                <div className="w-full truncate rounded bg-muted px-2 py-1 font-mono text-[11px] text-muted-foreground">
+                <div className="w-full truncate rounded bg-fill-neutral px-2 py-1 font-mono type-label text-fg-muted">
                   {bridgeRegistrationError.message}
                 </div>
               ) : null}
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
+                size="md"
                 onClick={handleConnectLocalNetworkAccess}
                 disabled={connectingLocalNetworkAccess}
+                color="gray"
               >
                 <IconRefresh className="size-3.5" />
                 {
@@ -8374,50 +8513,51 @@ export function DesignCanvas({
                     : "Retry" /* i18n-ignore blocked localhost edit retry */
                 }
               </Button>
-            </div>
+            </Card>
           ) : waitingForLiveEditBridge ||
             sameOriginBridgePending ||
             liveEditDocumentPending ||
             liveEditBridgeConfigurationPending ? (
-            <div className="max-w-[28rem] rounded-md border bg-card px-4 py-3 shadow-sm">
+            <Card className="max-w-[28rem]">
               {
                 "Preparing live editor..." /* i18n-ignore transient localhost live-edit bridge loading state */
               }
-            </div>
+            </Card>
           ) : externalSnapshotState?.status === "error" ? (
-            <div className="pointer-events-auto flex max-w-[28rem] flex-col items-center gap-2 rounded-md border bg-card px-4 py-3 shadow-sm">
-              <div className="flex items-center gap-1.5 font-medium text-foreground">
-                <IconPlugConnectedX className="size-4 shrink-0 text-destructive" />
+            <Card className="pointer-events-auto flex max-w-[28rem] flex-col items-center gap-2">
+              <div className="flex items-center gap-1.5 font-medium text-fg">
+                <IconPlugConnectedX className="size-4 shrink-0 text-fg-danger" />
                 {
                   "Local dev server unreachable" /* i18n-ignore local dev bridge offline title */
                 }
               </div>
-              <div className="text-xs text-muted-foreground">
+              <div className="type-label text-fg-muted">
                 {
                   "Is it still running?" /* i18n-ignore local dev bridge offline subtitle */
                 }
               </div>
               {externalSnapshotState.message ? (
-                <div className="w-full truncate rounded bg-muted px-2 py-1 font-mono text-[11px] text-muted-foreground">
+                <div className="w-full truncate rounded bg-fill-neutral px-2 py-1 font-mono type-label text-fg-muted">
                   {externalSnapshotState.message}
                 </div>
               ) : null}
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
+                size="md"
                 onClick={handleManualSnapshotRetry}
+                color="gray"
               >
                 <IconRefresh className="size-3.5" />
                 {"Retry" /* i18n-ignore local dev bridge retry button */}
               </Button>
-            </div>
+            </Card>
           ) : (
-            <div className="max-w-[28rem] rounded-md border bg-card px-4 py-3 shadow-sm">
+            <Card className="max-w-[28rem]">
               {
                 "Preparing editable preview..." /* i18n-ignore local dev snapshot status */
               }
-            </div>
+            </Card>
           )}
         </div>
       ) : null}
@@ -8461,6 +8601,7 @@ export function DesignCanvas({
       return (
         <div
           ref={scrollContainerRef}
+          data-hotkeys-scope="canvas"
           tabIndex={-1}
           onPointerEnter={handleCanvasPointerEnter}
           onMouseEnter={handleCanvasPointerEnter}
@@ -8479,6 +8620,7 @@ export function DesignCanvas({
     return (
       <div
         ref={scrollContainerRef}
+        data-hotkeys-scope="canvas"
         tabIndex={-1}
         onPointerEnter={handleCanvasPointerEnter}
         onMouseEnter={handleCanvasPointerEnter}
@@ -8533,6 +8675,7 @@ export function DesignCanvas({
   return (
     <div
       ref={scrollContainerRef}
+      data-hotkeys-scope="canvas"
       tabIndex={-1}
       onPointerEnter={handleCanvasPointerEnter}
       onMouseEnter={handleCanvasPointerEnter}
@@ -9345,7 +9488,7 @@ function SingleScreenCreationOverlay({
         <>
           <div
             data-creation-preview-rect
-            className="pointer-events-none absolute rounded-[2px] border-[1.5px] border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-color)]/10"
+            className="pointer-events-none absolute rounded-xs border-[1.5px] border-fill-brand bg-fill-brand/10"
             style={{
               left: previewRect.x,
               top: previewRect.y,
@@ -9356,7 +9499,7 @@ function SingleScreenCreationOverlay({
           />
           <span
             data-creation-preview-size
-            className="pointer-events-none absolute z-10 -translate-x-1/2 translate-y-1 rounded bg-[var(--design-editor-accent-color)] px-1.5 py-0.5 text-[10px] font-medium leading-none text-[var(--design-editor-accent-contrast-color)] shadow-sm"
+            className="pointer-events-none absolute z-10 -translate-x-1/2 translate-y-1 rounded bg-fill-brand px-1.5 py-0.5 type-label leading-none text-fg-on-brand shadow-sm"
             style={{
               left: previewRect.x + previewRect.width / 2,
               top: previewRect.y + previewRect.height,
@@ -9376,7 +9519,7 @@ function SingleScreenCreationOverlay({
             y1={previewLine.start.y}
             x2={previewLine.end.x}
             y2={previewLine.end.y}
-            stroke="var(--design-editor-accent-color)"
+            className="stroke-fill-brand"
             strokeWidth={2}
             strokeDasharray="4 3"
           />
@@ -9420,7 +9563,7 @@ function SingleScreenPenPathOverlay({
                 y1={node.point.y}
                 x2={node.handleIn.x}
                 y2={node.handleIn.y}
-                stroke="var(--design-editor-accent-color)"
+                className="stroke-fill-brand"
                 strokeDasharray="3 3"
                 strokeWidth={Math.max(1, chromeScale)}
               />
@@ -9431,7 +9574,7 @@ function SingleScreenPenPathOverlay({
                 y1={node.point.y}
                 x2={node.handleOut.x}
                 y2={node.handleOut.y}
-                stroke="var(--design-editor-accent-color)"
+                className="stroke-fill-brand"
                 strokeDasharray="3 3"
                 strokeWidth={Math.max(1, chromeScale)}
               />
@@ -9441,7 +9584,7 @@ function SingleScreenPenPathOverlay({
         <path
           d={pathData}
           fill="none"
-          stroke="rgba(255,255,255,0.95)"
+          className="stroke-fg-on-brand/95"
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={5 * chromeScale}
@@ -9449,7 +9592,7 @@ function SingleScreenPenPathOverlay({
         <path
           d={pathData}
           fill="none"
-          stroke="var(--design-editor-accent-color)"
+          className="stroke-fill-brand"
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={2 * chromeScale}
@@ -9460,10 +9603,10 @@ function SingleScreenPenPathOverlay({
           key={`single-screen-pen-anchor-${index}`}
           data-pen-anchor
           className={cn(
-            "absolute rounded-[2px] border shadow-sm",
+            "absolute rounded-xs border shadow-sm",
             index === 0 && closeHover
-              ? "scale-125 border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-color)] ring-4 ring-[var(--design-editor-selection-color)]"
-              : "border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-contrast-color)]",
+              ? "scale-125 border-fill-brand bg-fill-brand ring-4 ring-fill-brand-subtle"
+              : "border-fill-brand bg-fg-on-brand",
           )}
           style={{
             left: node.point.x - anchorSize / 2,
@@ -9481,7 +9624,7 @@ function SingleScreenPenPathOverlay({
                 <span
                   key={`single-screen-pen-handle-${index}-${handleIndex}`}
                   data-pen-handle
-                  className="absolute rounded-full border border-[var(--design-editor-accent-color)] bg-background shadow-sm"
+                  className="absolute rounded-full border border-fill-brand bg-surface-app shadow-sm"
                   style={{
                     left: handle.x - handleSize / 2,
                     top: handle.y - handleSize / 2,

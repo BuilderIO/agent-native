@@ -2,7 +2,10 @@ import { readFileSync } from "node:fs";
 
 import { type Page } from "@playwright/test";
 
-import { stripEditorOnlyAttributes } from "../shared/code-layer.js";
+import {
+  stripEditorOnlyAttributes,
+  type CodeLayerProjection,
+} from "../shared/code-layer.js";
 import {
   appPath,
   designFrame,
@@ -117,9 +120,23 @@ function layerRowButton(page: Page, name: string) {
 }
 
 function layerRow(page: Page, name: string) {
-  return layerRowButton(page, name).locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
-  );
+  return layerRowButton(page, name);
+}
+
+async function scrollLayerIntoView(page: Page, name: string) {
+  const tree = page.getByRole("tree", { name: "Layers" });
+  const row = layerRowButton(page, name);
+  await expect
+    .poll(async () => {
+      if ((await row.count()) > 0) return true;
+      await tree.evaluate((el) => {
+        const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+        el.scrollTop = atBottom ? 0 : el.scrollTop + el.clientHeight / 2;
+      });
+      return false;
+    })
+    .toBe(true);
+  await expect(row).toBeVisible();
 }
 
 function idByLayerName(nodes: Map<string, SavedNode>, name: string) {
@@ -147,6 +164,7 @@ test("Layers-first editing preserves identity in the AI-generated Orbit source",
   await app.open(designId);
   await expandAllLayers(app.page);
   const titleLayer = layerRow(app.page, "Launch overview");
+  await scrollLayerIntoView(app.page, "Launch overview");
   await layerRowButton(app.page, "Launch overview").click();
   await expect(titleLayer).toHaveAttribute("aria-selected", "true");
   const size = app.page.locator('input[aria-label="Size" i]').first();
@@ -338,8 +356,7 @@ test("duplicate authored IDs are repaired before Layers-first edits and persist 
     layers
       .locator("[data-layer-row-button][data-layer-node-id]")
       .filter({ has: page.locator(`span[title="${name}"]`) })
-      .first()
-      .locator('xpath=ancestor::*[@role="treeitem"][1]');
+      .first();
   const taskLayerButton = (name: string) =>
     layers
       .locator("[data-layer-row-button][data-layer-node-id]")
@@ -347,8 +364,9 @@ test("duplicate authored IDs are repaired before Layers-first edits and persist 
       .first();
   const firstTaskLayer = taskLayer("Refine onboarding flow");
   const secondTaskLayer = taskLayer("Prepare launch brief");
-  await expect(firstTaskLayer).toBeVisible();
-  await expect(secondTaskLayer).toBeVisible();
+  // oracle-change: the windowed Layers tree renders rows lazily, so each task row is scrolled into view before it is clicked
+  await scrollLayerIntoView(page, "Refine onboarding flow");
+  await scrollLayerIntoView(page, "Prepare launch brief");
   await taskLayerButton("Prepare launch brief").click();
   await expect(secondTaskLayer).toHaveAttribute("aria-selected", "true");
 
@@ -585,10 +603,9 @@ test("edit-design rejects malformed AI CSS without changing the styled canvas", 
   const titleLayer = layers
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.locator('span[title="Launch overview"]') })
-    .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
-  await expect(titleLayer).toBeVisible();
-  await titleLayer.locator("[data-layer-row-button]").click();
+    .first();
+  await scrollLayerIntoView(page, "Launch overview");
+  await titleLayer.click();
   await expect(titleLayer).toHaveAttribute("aria-selected", "true");
 
   const titleSize = page.locator('input[aria-label="Size" i]').first();
@@ -625,4 +642,74 @@ test("edit-design rejects malformed AI CSS without changing the styled canvas", 
   expect(reloadedSource).toContain("<style><!--");
   expect(reloadedSource).toContain("--></style>");
   expect(reloadedSource).toContain('style="font-size: 34px');
+});
+
+test("a source insertion cannot redirect an earlier projected layer edit", async ({
+  app,
+}) => {
+  const designId = await app.seed('<main id="root"></main>');
+  const file = { designId, path: "index.html" };
+  const source = { kind: "design-file", designId, filename: file.path };
+  async function insert(search: string, replace: string) {
+    const response = await action(app.page, "apply-source-edit", {
+      ...file,
+      edit: { kind: "exact-replace", search, replace },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+  }
+  async function paragraph() {
+    const response = await app.page.request.get(
+      appPath("/_agent-native/actions/get-code-layer-projection"),
+      {
+        params: { source: JSON.stringify(source) },
+      },
+    );
+    expect(response.ok(), await response.text()).toBe(true);
+    const { projection }: { projection: CodeLayerProjection } =
+      await response.json();
+    const node = projection.nodes.find(
+      (entry) => entry.tag === "p" && entry.textSnippet === "Original",
+    );
+    if (!node)
+      throw new Error("Original paragraph is missing from the projection");
+    return { nodeId: node.id, selector: node.selector };
+  }
+  async function saved() {
+    const response = await app.page.request.get(
+      appPath("/_agent-native/actions/read-source-file"),
+      { params: file },
+    );
+    expect(response.ok(), await response.text()).toBe(true);
+    const { content, versionHash } = await response.json();
+    return { content, versionHash };
+  }
+  async function edit(target: { nodeId: string; selector?: string }) {
+    const response = await action(app.page, "apply-visual-edit", {
+      source,
+      persist: true,
+      intent: { kind: "textContent", target, value: "Edited" },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+    return response.json();
+  }
+  await insert("</main>", "<p>Original</p></main>");
+  const old = await paragraph();
+  await insert("<p>Original", "<p>Sibling</p><p>Original");
+  const before = await saved();
+  for (const target of [{ nodeId: old.nodeId }, old]) {
+    const result = await edit(target);
+    expect(result.result.status).toBe("conflict");
+    expect(result.persisted).toBe(false);
+    expect(await saved()).toEqual(before);
+  }
+  const result = await edit(await paragraph());
+  expect(result.persisted).toBe(true);
+  expect((await saved()).content).toBe(
+    before.content.replace("<p>Original</p>", "<p>Edited</p>"),
+  );
+  await app.open(designId);
+  await expect(designFrame(app.page).locator("p")).toHaveText([
+    "Sibling",
+    "Edited",
+  ]);
 });

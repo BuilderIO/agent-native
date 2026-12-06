@@ -43,7 +43,7 @@
     --_height: var(--control-height-3);
     --_icon: var(--control-icon-size-3);
     --_padding: var(--space-2);
-    --_radius: var(--radius-3);
+    --_radius: var(--radius-2);
 
     display: flex;
     align-items: center;
@@ -79,7 +79,6 @@
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
     --_icon: var(--control-icon-size-2);
-    --_radius: var(--radius-2);
   }
 
   .select-trigger[data-variant="surface"] {
@@ -206,20 +205,20 @@
     --control-line-height: var(--control-line-height-3);
     --_slide-x: 0px;
     --_slide-y: 0px;
-    --_row: var(--menu-row-height, var(--size-4));
-    --_icon: var(--control-icon-size-3);
-    --_inset: calc(var(--space-2) + var(--_icon) + var(--control-gap));
+    --_row-height: var(--menu-row-height, var(--size-4));
+    --_icon-size: var(--control-icon-size-3);
+    --_inset: calc(var(--space-2) + var(--_icon-size) + var(--control-gap));
 
     box-sizing: border-box;
     min-width: min(
-      max(var(--menu-min-width, 10rem), var(--anchor-width, 0px)),
+      max(var(--menu-min-width, 0px), var(--anchor-width, 0px)),
       var(--available-width, 100vi)
     );
     max-width: var(--available-width, 100vi);
     overflow-wrap: anywhere;
     max-height: min(24rem, var(--available-height, 24rem));
     overflow-y: auto;
-    padding: var(--space-1);
+    padding: var(--space-2);
     border: 0;
     border-radius: calc(var(--shape-popup) * var(--corner-scale, 1));
     corner-shape: var(--corner-shape, round);
@@ -231,13 +230,6 @@
     transition-property: opacity, scale, translate;
     transition-duration: var(--duration-2);
     transition-timing-function: var(--ease-enter);
-  }
-
-  .select-popup[data-size="sm"] {
-    --control-font-size: var(--control-font-size-1);
-    --control-line-height: var(--control-line-height-1);
-    --_row: var(--menu-compact-row-height, var(--size-3));
-    --_icon: var(--control-icon-size-2);
   }
 
   .select-popup[data-side="bottom"] {
@@ -295,14 +287,10 @@
     gap: var(--space-1);
     box-sizing: border-box;
     width: 100%;
-    min-height: var(--_row);
+    min-height: var(--_row-height);
     padding: 0 var(--space-2);
     padding-inline-start: var(--_inset);
-    /* Concentric with the popup: its radius less its padding. */
-    border-radius: max(
-      0px,
-      calc(var(--shape-popup) * var(--corner-scale, 1) - var(--space-1))
-    );
+    border-radius: calc(var(--radius-1) * var(--corner-scale, 1));
     corner-shape: var(--corner-shape, round);
     font-size: var(--control-font-size);
     line-height: var(--control-line-height);
@@ -348,13 +336,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--_icon);
-    height: var(--_icon);
+    width: var(--_icon-size);
+    height: var(--_icon-size);
   }
 
   .select-item-indicator svg {
-    width: var(--_icon);
-    height: var(--_icon);
+    width: var(--_icon-size);
+    height: var(--_icon-size);
   }
 
   .select-group-label {

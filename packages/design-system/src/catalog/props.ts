@@ -117,6 +117,10 @@ export function booleanProp(description: string): BooleanPropDef {
 export const CONTROL_SIZES = ["sm", "md"] as const;
 export type ControlSize = (typeof CONTROL_SIZES)[number];
 
+/** The sizes of a bar of icon targets: the control sizes and `lg` (32px). */
+export const BAR_SIZES = ["sm", "md", "lg"] as const;
+export type BarSize = (typeof BAR_SIZES)[number];
+
 /** The step of the `--control-height-*` tokens each control size draws from. */
 export const CONTROL_SIZE_STEPS: Readonly<
   Record<ControlSize, ControlHeightStep>
@@ -125,8 +129,11 @@ export const CONTROL_SIZE_STEPS: Readonly<
   md: "3",
 };
 
+/** The sizes of a Badge: `sm` (20px), the standard, and `xs` (16px) beside running text. */
+export const BADGE_SIZES = ["xs", "sm"] as const;
+
 /** `size` over a component's subset of the size names. */
-export function sizeProp<const V extends ControlSize>(
+export function sizeProp<const V extends BarSize | "xs">(
   values: readonly V[],
   defaultValue: NoInfer<V>,
   measures = "Control height",
@@ -137,9 +144,11 @@ export function sizeProp<const V extends ControlSize>(
   return enumProp(values, `${measures}: ${heights}.`, defaultValue);
 }
 
-const CONTROL_HEIGHT_PX: Readonly<Record<ControlSize, number>> = {
+const CONTROL_HEIGHT_PX: Readonly<Record<BarSize | "xs", number>> = {
+  xs: 16,
   sm: 20,
   md: 24,
+  lg: 32,
 };
 
 /** `variant` over a component's subset of the variants. */
@@ -218,6 +227,7 @@ export const TEXT_WEIGHTS = [
   "light",
   "regular",
   "medium",
+  "strong",
   "semibold",
   "bold",
 ] as const;

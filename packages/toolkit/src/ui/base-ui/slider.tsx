@@ -87,6 +87,7 @@ function Slider<Value extends SliderValue>({
   return (
     <BaseSlider.Root<Value>
       ref={ref}
+      thumbAlignment="edge"
       {...rest}
       {...attributes}
       className={partClassName("slider", className)}

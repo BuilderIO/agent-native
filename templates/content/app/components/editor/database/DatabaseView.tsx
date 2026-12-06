@@ -2,17 +2,14 @@ import { appPath } from "@agent-native/core/client/api-path";
 import {
   getBrowserTabId,
   setClientAppState,
+  useActionQuery,
   useSession,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { useLabState } from "@agent-native/core/client/labs";
 import { useIsMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
-import {
-  FilterBar,
-  FilterButton,
-  type FilterField,
-  type FilterState,
-} from "@agent-native/toolkit/app/filters";
+import { FilterMenu, FilterMenuWords } from "@agent-native/toolkit/app/filters";
 import {
   BuilderConnectPopover,
   useBuilderConnectFlow,
@@ -43,6 +40,7 @@ import {
   type ContentDatabaseFilterOperator,
   type ContentDatabaseFormQuestion,
   type ContentDatabaseItemLayout,
+  type ContentDatabaseItemsPageResponse,
   type ContentDatabaseOpenPagesIn,
   type ContentDatabaseRowDensity,
   type ContentDatabaseSort,
@@ -54,25 +52,43 @@ import {
   type DocumentPropertyOption,
   type DocumentPropertyType,
   type DocumentPropertyValue,
+  DATABASE_ROW_BATCH_LIMIT,
+  isBuilderCmsWritableModel,
 } from "@shared/api";
 import { contentRecentHref } from "@shared/content-personal-navigation";
 import { contentDatabaseFormQuestions } from "@shared/database-form";
 import { contentDatabaseItemLayoutField } from "@shared/database-item-layout";
 import {
+  CONTENT_DATABASE_FILTER_ME,
   applyContentDatabaseTableQuery,
   contentDatabaseFilterDateBound,
   contentDatabaseFilterIsActive,
+  contentDatabaseFilterValueIsMe,
   contentDatabaseFilterToday,
   contentDatabaseRequiredFilters,
 } from "@shared/database-query";
 import { hydrateContentDatabaseItems } from "@shared/database-row-properties";
 import {
+  clampDatabaseColumnWidth,
+  DATABASE_COLUMN_MAX_WIDTH,
+  DATABASE_ICON_ONLY_HEADER_WIDTH,
+  DATABASE_NAME_COLUMN_DEFAULT_WIDTH,
+  DATABASE_NARROW_HEADER_WIDTH,
+  DATABASE_PROPERTY_COLUMN_DEFAULT_WIDTH,
+  databaseColumnFitWidth,
+  databaseColumnWrapsByDefault,
+  databaseHeaderFitWidth,
+  type DatabaseTableColumnKind,
+} from "@shared/database-table-column-sizing";
+import {
+  databaseColumnWraps,
   databaseTableColumnIds,
   databaseFrozenColumnIds,
   reorderDatabaseTableColumn,
 } from "@shared/database-table-columns";
 import { GITHUB_PULL_REQUESTS_SOURCE_TYPE } from "@shared/github-pull-requests";
 import { GITHUB_SOURCE_TYPE } from "@shared/github-source";
+import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "@shared/labs";
 import {
   type DocumentPropertyOptionColor,
   countWords,
@@ -82,7 +98,9 @@ import {
   formulaValueText,
   isComputedPropertyType,
   isEmptyPropertyValue,
+  isBlockedByProperty,
   isPrimaryBlocksField,
+  isSubItemsParentProperty,
 } from "@shared/properties";
 import {
   IconArrowDown,
@@ -92,7 +110,6 @@ import {
   IconAdjustmentsHorizontal,
   IconArrowsDiagonal,
   IconBrandGithub,
-  IconArrowsSort,
   IconCalendar,
   IconCalendarDue,
   IconCalendarEvent,
@@ -128,6 +145,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import {
   memo,
+  startTransition,
   useContext,
   useEffect,
   useCallback,
@@ -136,6 +154,7 @@ import {
   useRef,
   useState,
   type ComponentProps,
+  type CSSProperties,
   type DragEvent as ReactDragEvent,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
@@ -184,6 +203,7 @@ import {
 } from "@/components/ui/popover";
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -245,7 +265,9 @@ import {
   useDeleteContentSpace,
 } from "@/hooks/use-content-spaces";
 import {
+  propertyReadPrecondition,
   useConfigureDocumentProperty,
+  useDeleteDocumentProperty,
   useSetDocumentProperty,
   useUpdateDatabaseItems,
 } from "@/hooks/use-document-properties";
@@ -261,12 +283,17 @@ import {
   startDatabaseItemPreviewReads,
   useUpdateDocument,
 } from "@/hooks/use-documents";
+import { useElementWidthValue } from "@/hooks/use-element-width-value";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useStableCallback } from "@/hooks/use-stable-callback";
 import { useStableRecord } from "@/hooks/use-stable-record";
 import { messagesByLocale } from "@/i18n-data";
-import { workspaceReferenceErrorMessage } from "@/lib/content-action-errors";
-import { readPageShapeHint, rememberPageShape } from "@/lib/page-startup-hints";
+import {
+  isStalePropertyRead,
+  optionRemovalErrorMessage,
+  workspaceReferenceErrorMessage,
+} from "@/lib/content-action-errors";
+import { rememberPageShape } from "@/lib/page-startup-hints";
 import { startupAnchor } from "@/lib/startup-timing";
 import { cn } from "@/lib/utils";
 
@@ -292,6 +319,10 @@ import {
   BuilderArticleCellStatus,
 } from "../database-sources/BuilderArticleAutosave";
 import {
+  BuilderReviewOpeningPanel,
+  type BuilderReviewOpeningPanelHandle,
+} from "../database-sources/BuilderReviewOpeningPanel";
+import {
   BuilderSourceReviewDialog,
   type BuilderReviewPublicationTransitions,
 } from "../database-sources/BuilderSourceReviewDialog";
@@ -305,6 +336,7 @@ import {
   AddProperty,
   PropertyManagementPopover,
   PropertyValuePopover,
+  PropertyValueTrigger,
   OPTION_COLORS,
   OPTION_COLOR_CLASSES,
   TYPE_ICONS,
@@ -320,6 +352,11 @@ import {
   updatePropertyOptionColor,
 } from "../DocumentProperties";
 import { EmojiPicker } from "../EmojiPicker";
+import { FormCanvasView, useMakeFormPage } from "../form-canvas/FormCanvasView";
+import {
+  type PreviewControls,
+  PreviewControlsContext,
+} from "../preview-controls";
 import {
   deferredPreviewDocumentSave,
   type PreviewDocumentPayload,
@@ -334,8 +371,12 @@ import {
 import { BuilderSourcePanel } from "./BuilderSourcePanel";
 import { BuilderSourceStatusLine } from "./BuilderSourceStatusLine";
 import {
-  ContentTableConstraintChip,
-  ContentTableConstraintBar,
+  ColumnFillCellBadge,
+  ColumnFillHeaderStatus,
+  ColumnFillProvider,
+  useColumnFillMenu,
+} from "./column-fill";
+import {
   ContentTableRowActionButton,
   ContentTableSearch,
   ContentTableSelectionBar,
@@ -348,14 +389,11 @@ import {
 } from "./ContentTable";
 import { databaseCanCreateItems, databaseCreateTarget } from "./create-target";
 import {
+  DatabaseCellCommentButtons,
   DatabaseCellComments,
+  DatabaseCellCommentsContainerContext,
   databaseItemCommentAccess,
 } from "./database-cell-comments";
-import {
-  createConstraintMenus,
-  useConstraintMenusState,
-  type ConstraintMenus,
-} from "./database-constraint-menus";
 import {
   DatabaseItemCommentsContext,
   DatabaseRowCommentCount,
@@ -363,10 +401,23 @@ import {
   type OpenDatabaseItemComments,
 } from "./database-item-comments";
 import {
+  DatabaseRowSourcesContext,
+  useDatabaseRowSources,
+  type DatabaseRowSources,
+} from "./database-row-sources";
+import {
   DatabaseColumnPresentation,
   ColumnPresentationMenuItems,
 } from "./DatabaseColumnPresentation";
 import type { DatabaseExportContext } from "./DatabaseExportDialog";
+import {
+  DatabaseFilterInTheWay,
+  FilterInTheWayProvider,
+  useFilterInTheWay,
+  type FilterInTheWay,
+} from "./DatabaseFilterInTheWay";
+import { DatabaseNotSavedMenu } from "./DatabaseNotSavedMenu";
+import { DatabaseSortWords, SortMenu } from "./DatabaseSortMenu";
 import {
   DatabaseTableColumnOrder,
   DatabaseTableGrid,
@@ -374,10 +425,14 @@ import {
 } from "./DatabaseTableGrid";
 import {
   DATABASE_VIEW_CLASS_NAME,
-  DATABASE_VIEW_CONSTRAINTS_ROW_CLASS_NAME,
   DATABASE_VIEW_TABS_ROW_CLASS_NAME,
   DatabaseViewSkeleton,
 } from "./DatabaseViewSkeleton";
+import {
+  databaseDependencyColumns,
+  dependencyErrorMessage,
+  withDependencyColumnsForLab,
+} from "./dependencies";
 import {
   BuilderDetailsSourcePanel,
   NotionDetailsSourcePanel,
@@ -400,31 +455,57 @@ import {
 } from "./navigation-state";
 import { NotionSourceStatusLine } from "./NotionSourceStatusLine";
 import {
+  databaseAttachedSources,
   databaseItemCanDuplicate,
   databaseItemCanRemoveFromDatabase,
   databaseItemHasRowMenu,
   databaseItemHasViewerAccess,
   databaseItemIsSourceBacked,
 } from "./row-access";
+import { useTableRowEngagement } from "./row-engagement";
 import {
   DATABASE_ROW_NESTED_CONTROL_SELECTOR,
   databaseRowOpenTarget,
   databaseRowOpenTargetAt,
+  isDatabasePreviewPortalInteraction,
 } from "./row-open-target";
+import { useRowSizeGuess } from "./row-size-guess";
 import type { DatabaseRowView } from "./row-view-layout";
 import { scopedDatabaseRowTitleUpdateRequest } from "./scoped-row-write";
-import {
-  databaseSortDirectionLabel,
-  databaseSortPropertyType,
-} from "./sort-direction";
+import { databaseSortDirectionLabel } from "./sort-direction";
 import { BuilderLogoMark, NotionLogoMark } from "./SourceLogos";
 import { SourceUnlinkButton } from "./SourceUnlinkDialog";
+import {
+  databaseSubItemsParentProperty,
+  databaseViewSubItemFields,
+  nestDatabaseRows,
+  setDatabaseViewSubItemsOpen,
+  subItemErrorMessage,
+  type DatabaseRowNesting,
+  type DatabaseSubItemRow,
+} from "./sub-items";
+import {
+  databaseColumnContentWidths,
+  databaseTableColumnSizing,
+  databaseTableColumnSizings,
+  databaseTableColumnWidths,
+  measureDatabaseLabel,
+} from "./table-column-widths";
 import { DatabaseTimelineView } from "./TimelineView";
 import { useConnectNotionHere } from "./use-connect-notion-here";
 import {
   normalizeClientColumnWrapOverrides,
   normalizeClientFrozenThroughColumnId,
 } from "./view-config";
+
+export interface LinkedDatabaseViews {
+  key: string;
+  viewConfig: Partial<ContentDatabaseViewConfig> | null;
+  onViewConfigChange?:
+    | ((viewConfig: ContentDatabaseViewConfig) => void)
+    | undefined;
+  onOpenFullScreen?: (() => void) | undefined;
+}
 
 export interface DatabaseViewProps {
   databaseId: string;
@@ -437,6 +518,8 @@ export interface DatabaseViewProps {
   viewId?: string | null;
   foreground?: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
+  linkedViews?: LinkedDatabaseViews | null;
+  layerContainer?: HTMLElement | null;
 }
 
 const CONTENT_DATABASE_PAGE_SIZE = 100;
@@ -502,6 +585,26 @@ export function contentDatabaseViewSaveRequest({
   };
 }
 
+export function databaseViewSetupRevision(
+  data:
+    | Pick<
+        ContentDatabaseResponse,
+        "database" | "mutationContract" | "configurationRevision"
+      >
+    | undefined,
+): DatabaseViewSetupRevision | null {
+  const mutationContract = data?.mutationContract;
+  if (!data || !mutationContract || !data.configurationRevision) return null;
+  const { authorityScope: _authorityScope, ...target } =
+    mutationContract.target;
+  return {
+    databaseId: data.database.id,
+    target,
+    schemaRevision: mutationContract.schemaRevision,
+    configurationRevision: data.configurationRevision,
+  };
+}
+
 function contentDatabaseViewSaveValue(
   response: ContentDatabaseViewSaveResponse,
 ) {
@@ -557,12 +660,8 @@ export type DatabaseColumnCalculation = ContentDatabaseColumnCalculation;
 export type DatabaseRowDensity = ContentDatabaseRowDensity;
 export type ColumnKey = "name" | (string & {});
 
-const DEFAULT_NAME_COLUMN_WIDTH = 240;
-const DEFAULT_PROPERTY_COLUMN_WIDTH = 180;
-const MIN_COLUMN_WIDTH = 96;
-const MIN_NAME_COLUMN_WIDTH = 220;
-const MAX_COLUMN_WIDTH = 640;
 const ACTION_COLUMN_WIDTH = 36;
+const NARROW_CHECKBOX_COLUMN_WIDTH = 48;
 const EMPTY_DEFAULT_ADD_PROPERTY_COLUMN_WIDTH = 220;
 const EMPTY_DEFAULT_BLANK_ROW_COUNT = 5;
 const DATABASE_DRAG_THRESHOLD = 6;
@@ -589,6 +688,7 @@ export type PersonalDatabaseViewOverrides =
 
 type BuilderSourceWriteSettingsInput = {
   sourceId: string;
+  expectedSourceTable: string;
   writeMode: ContentDatabaseSourceWriteMode;
   allowPublicationTransitions?: boolean;
 };
@@ -969,6 +1069,8 @@ export function DatabaseView({
   viewId,
   foreground = false,
   onExportContextChange,
+  linkedViews = null,
+  layerContainer,
 }: DatabaseViewProps) {
   const { data: document } = useDocument(databaseDocumentId);
 
@@ -996,7 +1098,33 @@ export function DatabaseView({
       viewId={viewId}
       foreground={foreground}
       onExportContextChange={onExportContextChange}
+      linkedViews={linkedViews}
+      layerContainer={layerContainer}
     />
+  );
+}
+
+function DatabaseViewContexts({
+  openComments,
+  columnFill,
+  layerContainer,
+  rowSources,
+  children,
+}: {
+  openComments: OpenDatabaseItemComments | null;
+  columnFill: Omit<ComponentProps<typeof ColumnFillProvider>, "children">;
+  layerContainer: HTMLElement | null;
+  rowSources: DatabaseRowSources | null;
+  children: ReactNode;
+}) {
+  return (
+    <DatabaseItemCommentsContext.Provider value={openComments}>
+      <DatabaseCellCommentsContainerContext.Provider value={layerContainer}>
+        <DatabaseRowSourcesContext.Provider value={rowSources}>
+          <ColumnFillProvider {...columnFill}>{children}</ColumnFillProvider>
+        </DatabaseRowSourcesContext.Provider>
+      </DatabaseCellCommentsContainerContext.Provider>
+    </DatabaseItemCommentsContext.Provider>
   );
 }
 
@@ -1012,6 +1140,8 @@ function DatabaseTable({
   viewId: exactRequestedViewId,
   foreground,
   onExportContextChange,
+  linkedViews,
+  layerContainer,
 }: {
   document: Document;
   databaseId: string;
@@ -1024,6 +1154,8 @@ function DatabaseTable({
   viewId?: string | null;
   foreground: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
+  linkedViews: LinkedDatabaseViews | null;
+  layerContainer?: HTMLElement | null;
 }) {
   const t = useT();
   const navigate = useNavigate();
@@ -1046,9 +1178,16 @@ function DatabaseTable({
     () => activeDatabaseView(viewConfig),
     [viewConfig],
   );
+  const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
+  const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
+  const viewNestsSubItems =
+    subItemsLab &&
+    activeView.nestSubItems === true &&
+    (activeView.type === "table" || activeView.type === "list");
   const tableQuery = useMemo<ContentDatabaseTableQuery | undefined>(() => {
     if (
       activeView.type !== "table" ||
+      viewNestsSubItems ||
       activeDatabaseConstraintCount(
         searchQuery,
         activeView.sorts,
@@ -1063,7 +1202,7 @@ function DatabaseTable({
       sorts: activeView.sorts,
       filterMode: activeView.filterMode ?? "and",
     };
-  }, [activeView, searchQuery]);
+  }, [activeView, searchQuery, viewNestsSubItems]);
   const [manualDatabaseItemLimit, setManualDatabaseItemLimit] = useState(
     CONTENT_DATABASE_PAGE_SIZE,
   );
@@ -1104,6 +1243,20 @@ function DatabaseTable({
     { errorNotification: "caller" },
   );
   const updateView = useUpdateContentDatabaseView(document.id);
+  const configureProperty = useConfigureDocumentProperty(
+    document.id,
+    expectedDatabaseId,
+    document.id,
+  );
+  const [turningOnSubItems, setTurningOnSubItems] = useState(false);
+  const deleteProperty = useDeleteDocumentProperty(
+    document.id,
+    expectedDatabaseId,
+    document.id,
+  );
+  const [changingDependencies, setChangingDependencies] = useState(false);
+  const [confirmDependenciesOffOpen, setConfirmDependenciesOffOpen] =
+    useState(false);
   const attachPreviewActive = Boolean(data?.attachPreview);
   const effectiveCanEdit = canEdit && !attachPreviewActive;
   const isWorkspaceCatalog = data?.database.systemRole === "workspaces";
@@ -1112,7 +1265,12 @@ function DatabaseTable({
   const canCreateItems = databaseCanCreateItems(createTarget);
   const isCreatingDatabaseItem = addItem.isPending || createDocument.isPending;
   const isDatabaseInitialLoading = database.isLoading && !data;
-  const properties = data?.properties ?? [];
+  const allProperties = data?.properties;
+  const properties = useMemo(
+    () => withDependencyColumnsForLab(allProperties ?? [], dependenciesLab),
+    [allProperties, dependenciesLab],
+  );
+  const dependencyColumns = databaseDependencyColumns(allProperties ?? []);
   const items = data?.items ?? [];
   const totalItemCount = data?.pagination?.totalItems ?? items.length;
   const hasMoreItems =
@@ -1121,9 +1279,24 @@ function DatabaseTable({
   const isLoadingMoreItems =
     database.isFetching && data?.pagination?.limit !== databaseRequestItemLimit;
   const databaseId = data?.database.id ?? expectedDatabaseId;
+  const linkedViewsKey = linkedViews?.key ?? null;
+  const linkedViewConfigJson = linkedViews?.viewConfig
+    ? JSON.stringify(linkedViews.viewConfig)
+    : null;
+  const linkedViewConfig = useMemo(
+    () =>
+      linkedViewConfigJson
+        ? (JSON.parse(
+            linkedViewConfigJson,
+          ) as Partial<ContentDatabaseViewConfig>)
+        : null,
+    [linkedViewConfigJson],
+  );
+  const saveLinkedViews = linkedViews?.onViewConfigChange;
   const viewSelectionSearchParam = databaseViewSelectionSearchParam(
     databaseId,
     renderMode,
+    linkedViewsKey,
   );
   const serializedSearchParams = searchParams.toString();
   const requestedViewId = requestedDatabaseViewId(
@@ -1134,7 +1307,9 @@ function DatabaseTable({
   const newDatabaseRowLabel = isWorkspaceCatalog
     ? t("sidebar.addWorkspace")
     : dbText("newPage");
-  const personalView = useContentDatabasePersonalView(personalViewDatabaseId);
+  const personalView = useContentDatabasePersonalView(personalViewDatabaseId, {
+    enabled: !linkedViewsKey,
+  });
   const updatePersonalView = useUpdateContentDatabasePersonalView(
     personalViewDatabaseId,
   );
@@ -1142,6 +1317,19 @@ function DatabaseTable({
   const sources = useMemo(
     () => databaseAttachedSources(data?.sources, source),
     [data?.sources, source],
+  );
+  const hasData = data !== undefined;
+  const dataSystemRole = data?.database.systemRole;
+  const rowSources = useMemo<DatabaseRowSources | null>(
+    () =>
+      hasData
+        ? {
+            databaseDocumentId: document.id,
+            sources,
+            systemRole: dataSystemRole,
+          }
+        : null,
+    [dataSystemRole, document.id, hasData, sources],
   );
   const canEditWidgetRows =
     canEditRows &&
@@ -1266,8 +1454,8 @@ function DatabaseTable({
   const sourceHandoffActiveRef = useRef(false);
   const addPropertyOpenRequestSequenceRef = useRef(0);
   const [addPropertyOpenRequestId, setAddPropertyOpenRequestId] = useState(0);
-  const [constraintMenus] = useState(createConstraintMenus);
   const [builderReviewOpen, setBuilderReviewOpen] = useState(false);
+  const builderReviewOpeningRef = useRef<BuilderReviewOpeningPanelHandle>(null);
 
   const [builderReviewSourceId, setBuilderReviewSourceId] = useState<
     string | null
@@ -1358,7 +1546,11 @@ function DatabaseTable({
   };
   const [savedViewConfig, setSavedViewConfig] =
     useState<ContentDatabaseViewConfig>(defaultDatabaseViewConfig());
-  const [personalQueryDirty, setPersonalQueryDirty] = useState(false);
+  const [personalQueryDirtyState, setPersonalQueryDirty] = useState(false);
+  const personalQueryDirty = !linkedViewsKey && personalQueryDirtyState;
+  const [resizingColumn, setResizingColumn] = useState(false);
+  const [makingFormViewId, setMakingFormViewId] = useState<string | null>(null);
+  const { make: makeFormPage } = useMakeFormPage(databaseId, document.id);
   const [effectiveFrozenColumnIds, setEffectiveFrozenColumnIds] =
     useState<string[]>();
   const viewPersistenceRef = useRef({
@@ -1394,11 +1586,17 @@ function DatabaseTable({
   );
   const sorts = activeView.sorts;
   const filters = activeView.filters;
-  const visibleFilters = filters;
   const filterMode = activeView.filterMode ?? "and";
   const { session } = useSession();
   const currentUserEmail =
     typeof session?.email === "string" ? session.email.trim() : "";
+  const formChoices = useMemo(
+    () =>
+      viewConfig.views
+        .filter((view) => view.type === "form")
+        .map((view) => ({ id: view.id, name: view.name })),
+    [viewConfig.views],
+  );
   const filterFields = useMemo(
     () =>
       contentFilterFields(orderedProperties, {
@@ -1408,10 +1606,10 @@ function DatabaseTable({
             property.definition.id,
             orderedProperties,
             items,
-            currentUserEmail,
+            formChoices,
           ),
       }),
-    [orderedProperties, items, currentUserEmail],
+    [orderedProperties, items, formChoices],
   );
   const filterKit = useContentFilterKitState({
     filters,
@@ -1421,8 +1619,24 @@ function DatabaseTable({
     nameLabel: DATABASE_NAME_PICKER_OPTION.label,
     onChange: setActiveFiltersAndMode,
   });
+  const filterOptionClass = useCallback(
+    (fieldId: string, optionId: string) => {
+      const option = orderedProperties
+        .find((property) => property.definition.id === fieldId)
+        ?.definition.options.options?.find(
+          (candidate) => candidate.id === optionId,
+        );
+      return option ? OPTION_COLOR_CLASSES[option.color] : undefined;
+    },
+    [orderedProperties],
+  );
   const workspaceCreationPropertyValues = isWorkspaceCatalog
-    ? databasePropertyValuesForNewItem(filters, properties, filterMode)
+    ? databasePropertyValuesForNewItem(
+        filters,
+        properties,
+        filterMode,
+        currentUserEmail,
+      )
     : undefined;
   // Rebuilt with the view as well, and every memoized table row reads them.
   const columnWidths = useStableRecord(activeView.columnWidths);
@@ -1556,18 +1770,84 @@ function DatabaseTable({
         filters,
         sorts,
         filterMode,
+        currentUserEmail,
       ),
-    [items, properties, searchQuery, filters, sorts, filterMode],
+    [
+      items,
+      properties,
+      searchQuery,
+      filters,
+      sorts,
+      filterMode,
+      currentUserEmail,
+    ],
+  );
+  const subItemsParentProperty = useMemo(
+    () => databaseSubItemsParentProperty(properties),
+    [properties],
+  );
+  const allRowsLoaded = data?.pagination?.hasMore !== true;
+  const nestedRows = useMemo(
+    () =>
+      viewNestsSubItems &&
+      allRowsLoaded &&
+      subItemsParentProperty &&
+      !databaseGroupProperty
+        ? nestDatabaseRows({
+            matched: visibleItems,
+            ordered: applyDatabaseView(items, properties, "", [], sorts),
+            parentPropertyId: subItemsParentProperty.definition.id,
+            collapsedIds: activeView.collapsedSubItemIds ?? [],
+          })
+        : null,
+    [
+      activeView.collapsedSubItemIds,
+      allRowsLoaded,
+      databaseGroupProperty,
+      items,
+      properties,
+      sorts,
+      subItemsParentProperty,
+      viewNestsSubItems,
+      visibleItems,
+    ],
+  );
+  const onSubItemsOpenChange = useStableCallback(setSubItemsOpen);
+  const onAddSubItem = useStableCallback(addSubItem);
+  const rowNesting = useMemo<DatabaseRowNesting | null>(
+    () =>
+      nestedRows
+        ? {
+            ...nestedRows,
+            onOpenChange: onSubItemsOpenChange,
+            onAddSubItem:
+              canEdit && canCreateItems
+                ? (parent: ContentDatabaseItem) => void onAddSubItem(parent)
+                : null,
+          }
+        : null,
+    [canCreateItems, canEdit, nestedRows, onAddSubItem, onSubItemsOpenChange],
+  );
+  const selectableItems = useMemo(
+    () =>
+      nestedRows
+        ? nestedRows.items.filter(
+            (item) => nestedRows.rows.get(item.id)?.context !== true,
+          )
+        : visibleItems,
+    [nestedRows, visibleItems],
   );
   const screenVisibleItems = useMemo(
     () =>
-      databaseScreenVisibleItems(
-        activeView,
-        visibleItems,
-        orderedProperties,
-        dateViewRange,
-      ),
-    [activeView, visibleItems, orderedProperties, dateViewRange],
+      nestedRows
+        ? nestedRows.items
+        : databaseScreenVisibleItems(
+            activeView,
+            visibleItems,
+            orderedProperties,
+            dateViewRange,
+          ),
+    [activeView, nestedRows, visibleItems, orderedProperties, dateViewRange],
   );
   const activeFilters = useMemo(
     () => filters.filter(isActiveFilter),
@@ -1578,16 +1858,12 @@ function DatabaseTable({
     sorts,
     filters,
   );
-  const visibleConstraintCount = activeDatabaseConstraintCount(
-    searchQuery,
-    sorts,
-    visibleFilters,
-  );
   const requiresCompleteClientDataset =
     databaseViewRequiresCompleteClientDataset({
       viewType: activeView.type,
       activeConstraintCount,
       grouped: !!databaseGroupProperty,
+      nested: viewNestsSubItems,
       tableQueryMode: data?.tableQueryMode,
     });
   const clientQueryExpandedItemLimit = databaseClientQueryExpandedItemLimit(
@@ -1602,11 +1878,65 @@ function DatabaseTable({
   );
   // A failed read has no rows to expand, so calendar and timeline views would
   // otherwise count it as an expansion still pending and never draw.
-  const isDatabaseViewLoading =
+  const isDatabaseViewRowsPending =
     !database.itemsFailed &&
-    (isDatabaseInitialLoading ||
-      isClientQueryExpansionPending ||
-      (database.isFetching && Boolean(tableQuery)));
+    (isDatabaseInitialLoading || isClientQueryExpansionPending);
+  const isDatabaseViewLoading =
+    isDatabaseViewRowsPending ||
+    (!database.itemsFailed && database.isFetching && Boolean(tableQuery));
+  const searchFindsNothing =
+    searchQuery.trim().length > 0 &&
+    activeFilters.length > 0 &&
+    !isDatabaseViewLoading &&
+    !database.itemsFailed &&
+    visibleItems.length === 0;
+  const searchWithoutFilters = useActionQuery<ContentDatabaseItemsPageResponse>(
+    "query-content-database-items",
+    searchFindsNothing
+      ? {
+          documentId: document.id,
+          limit: FILTER_IN_THE_WAY_ROWS,
+          tableQuery: {
+            search: searchQuery,
+            filters: [],
+            sorts: [],
+            filterMode: "and",
+          },
+        }
+      : undefined,
+    { enabled: searchFindsNothing, retry: false },
+  );
+  const [filterLineToOpen, setFilterLineToOpen] = useState<{
+    id: string;
+    at: number;
+  } | null>(null);
+  const filterInTheWay = useMemo<FilterInTheWay | null>(() => {
+    const found = searchFindsNothing ? searchWithoutFilters.data : undefined;
+    if (!found || found.items.length === 0) return null;
+    return {
+      search: searchQuery.trim(),
+      rows: found.items,
+      more: Math.max(
+        0,
+        (found.pagination?.totalItems ?? found.items.length) -
+          found.items.length,
+      ),
+      properties,
+      fields: filterFields,
+      state: filterKit.state,
+      nameLabel: DATABASE_NAME_PICKER_OPTION.label,
+      viewerEmail: currentUserEmail,
+      onOpenLine: (id) => setFilterLineToOpen({ id, at: Date.now() }),
+    };
+  }, [
+    currentUserEmail,
+    filterFields,
+    filterKit.state,
+    properties,
+    searchFindsNothing,
+    searchQuery,
+    searchWithoutFilters.data,
+  ]);
   // Until the saved view resolves and its first rows land, the view draws its
   // placeholder; after that, later reads keep the view on screen.
   const firstViewPending =
@@ -1614,30 +1944,15 @@ function DatabaseTable({
     !(
       hydratedDatabaseId === databaseId &&
       database.itemsSettled &&
-      !isDatabaseViewLoading
+      !isDatabaseViewRowsPending
     );
-  const constraintsBarHeld = databaseConstraintsBarIsVisible({
-    forceShow: false,
-    constraintCount: visibleConstraintCount,
-    filterCount: filters.length,
-    hasPersonalQueryChanges: personalQueryDirty,
-  });
   useEffect(() => {
     if (firstViewPending) return;
     setDrawnDatabaseId(databaseId);
     if (renderMode === "page") {
-      rememberPageShape(
-        document.id,
-        constraintsBarHeld ? "database-constrained" : "database",
-      );
+      rememberPageShape(document.id, "database");
     }
-  }, [
-    constraintsBarHeld,
-    databaseId,
-    document.id,
-    firstViewPending,
-    renderMode,
-  ]);
+  }, [databaseId, document.id, firstViewPending, renderMode]);
   useEffect(() => {
     if (isDatabaseViewLoading || firstViewPending) return;
     window.document.documentElement.dataset.contentDatabaseRowsVisibleDocumentId =
@@ -1693,8 +2008,8 @@ function DatabaseTable({
     ? databaseItemPreviewPosition(screenVisibleItems, previewItem.document.id)
     : null;
   const selectedItems = useMemo(
-    () => databaseSelectedItems(visibleItems, selectedItemIds),
-    [visibleItems, selectedItemIds],
+    () => databaseSelectedItems(selectableItems, selectedItemIds),
+    [selectableItems, selectedItemIds],
   );
   const builderReviewSource = databaseBuilderReviewSource(
     sources,
@@ -1928,9 +2243,9 @@ function DatabaseTable({
 
   useEffect(() => {
     setSelectedItemIds((current) =>
-      pruneDatabaseRowSelection(current, visibleItems),
+      pruneDatabaseRowSelection(current, selectableItems),
     );
-  }, [visibleItems]);
+  }, [selectableItems]);
 
   useEffect(() => {
     setBuilderProgressHighWater((current) =>
@@ -2345,7 +2660,12 @@ function DatabaseTable({
       return null;
     }
     const propertyValues = {
-      ...databasePropertyValuesForNewItem(filters, properties, filterMode),
+      ...databasePropertyValuesForNewItem(
+        filters,
+        properties,
+        filterMode,
+        currentUserEmail,
+      ),
       ...propertyValueOverrides,
     };
     try {
@@ -2525,6 +2845,10 @@ function DatabaseTable({
   function updatePersonalQueryView(
     update: (view: ContentDatabaseView) => ContentDatabaseView,
   ) {
+    if (linkedViewsKey) {
+      updateActiveView(update);
+      return;
+    }
     setViewConfig((current) => {
       const next = updateActiveDatabaseView(current, update);
       if (databaseId) {
@@ -2620,6 +2944,28 @@ function DatabaseTable({
     [saveSharedDatabaseView],
   );
 
+  async function createFormView(name: string) {
+    if (!databaseId) return;
+    const next = addDatabaseView(viewConfig, name, "form");
+    const viewId = next.activeViewId;
+    if (!viewId) return;
+    const shared = personalQueryDirty
+      ? databaseViewConfigWithSavedQueryState(next, savedViewConfig)
+      : next;
+    if (saveViewTimerRef.current) clearTimeout(saveViewTimerRef.current);
+    setMakingFormViewId(viewId);
+    const saved = persistSharedDatabaseView(databaseId, shared);
+    handleViewConfigChange(next);
+    try {
+      await saved;
+    } catch {
+      setMakingFormViewId(null);
+      return;
+    }
+    await makeFormPage(viewId);
+    setMakingFormViewId(null);
+  }
+
   function handleViewIconChange(
     viewId: string,
     icon: ContentDatabaseView["icon"],
@@ -2627,6 +2973,10 @@ function DatabaseTable({
     if (!databaseId)
       return Promise.reject(new Error("Database is unavailable"));
     const next = updateDatabaseViewIcon(viewConfig, viewId, icon);
+    if (linkedViewsKey) {
+      handleViewConfigChange(next);
+      return Promise.resolve();
+    }
     const shared = personalQueryDirty
       ? databaseViewConfigWithSavedQueryState(next, savedViewConfig)
       : next;
@@ -2637,13 +2987,25 @@ function DatabaseTable({
   }
 
   async function savePersonalQueryForEveryone() {
-    if (!databaseId) return;
+    if (!databaseId || linkedViewsKey) return;
+    const sharedBefore = savedViewConfig;
+    const mine = viewConfig;
     try {
       const response = await viewSaveQueueRef.current(async () => {
         return saveSharedDatabaseView(databaseId, viewConfig);
       });
       if (viewPersistenceRef.current.databaseId !== databaseId) return;
       const nextViewConfig = normalizeClientDatabaseViewConfig(response);
+      const savedKey = databaseViewStateKey(databaseId, nextViewConfig);
+      toast(dbText("savedForEveryone"), {
+        position: "bottom-left",
+        duration: 8000,
+        action: {
+          label: dbText("undo"),
+          onClick: () =>
+            void undoSaveForEveryone(databaseId, sharedBefore, mine, savedKey),
+        },
+      });
       if (personalViewSaveTimerRef.current) {
         clearTimeout(personalViewSaveTimerRef.current);
         personalViewSaveTimerRef.current = null;
@@ -2667,8 +3029,46 @@ function DatabaseTable({
     }
   }
 
+  async function undoSaveForEveryone(
+    expectedDatabaseId: string,
+    sharedBefore: ContentDatabaseViewConfig,
+    mine: ContentDatabaseViewConfig,
+    savedKey: string,
+  ) {
+    const latest = viewPersistenceRef.current;
+    if (latest.databaseId !== expectedDatabaseId) return;
+    if (
+      databaseViewStateKey(expectedDatabaseId, latest.savedViewConfig) !==
+      savedKey
+    ) {
+      toast(dbText("undoSaveSavedSince"));
+      return;
+    }
+    try {
+      const shared = databaseViewConfigWithSavedQueryState(
+        latest.savedViewConfig,
+        sharedBefore,
+      );
+      const response = await viewSaveQueueRef.current(async () =>
+        saveSharedDatabaseView(expectedDatabaseId, shared),
+      );
+      if (viewPersistenceRef.current.databaseId !== expectedDatabaseId) return;
+      const restored = normalizeClientDatabaseViewConfig(response);
+      const personal = databaseViewConfigWithSavedQueryState(restored, mine);
+      setSavedViewConfig(restored);
+      setViewConfig(personal);
+      setPersonalQueryDirty(true);
+      schedulePersonalDatabaseViewOverrideWrite(expectedDatabaseId, personal);
+    } catch (err) {
+      toast.error(dbText("failedToSaveView"), {
+        description:
+          err instanceof Error ? err.message : dbText("somethingWentWrong"),
+      });
+    }
+  }
+
   function resetPersonalQueryChanges() {
-    if (!databaseId) return;
+    if (!databaseId || linkedViewsKey) return;
     if (personalViewSaveTimerRef.current) {
       clearTimeout(personalViewSaveTimerRef.current);
       personalViewSaveTimerRef.current = null;
@@ -2802,6 +3202,147 @@ function DatabaseTable({
     );
   }
 
+  function setSubItemsOpen(documentId: string, open: boolean) {
+    updateActiveView((view) =>
+      setDatabaseViewSubItemsOpen(view, documentId, open),
+    );
+  }
+
+  async function addSubItem(parent: ContentDatabaseItem) {
+    const parentProperty = subItemsParentProperty;
+    if (!parentProperty) return;
+    const createdItem = await createRow();
+    if (!createdItem) return;
+    setSubItemsOpen(parent.document.id, true);
+    try {
+      await setProperty.mutateAsync({
+        documentId: createdItem.document.id,
+        propertyId: parentProperty.definition.id,
+        value: [parent.document.id],
+        relationTargets: [
+          {
+            documentId: parent.document.id,
+            title: parent.document.title || "Untitled",
+            icon: null,
+            databaseId,
+            databaseDocumentId: document.id,
+          },
+        ],
+      });
+    } catch (err) {
+      toast.error(dbText("subItemAddedAtTopLevel"), {
+        description:
+          subItemErrorMessage(err) ??
+          (err instanceof Error ? err.message : dbText("somethingWentWrong")),
+      });
+      return;
+    }
+    setInlineTitleFocusDocumentId(createdItem.document.id);
+  }
+
+  async function reloadDatabaseSetup() {
+    await queryClient.invalidateQueries(
+      contentDatabaseQueryFilter(document.id),
+    );
+    const refreshed = databaseViewSetupRevision(
+      queryClient
+        .getQueriesData<ContentDatabaseResponse>({
+          ...contentDatabaseQueryFilter(document.id),
+          type: "active",
+        })
+        .map(([, value]) => value)
+        .find(
+          (value) =>
+            !!value &&
+            !isContentDatabaseUnavailable(value) &&
+            value.database.id === databaseId,
+        ),
+    );
+    if (refreshed) viewSetupRevisionRef.current = refreshed;
+  }
+
+  async function turnOnDependencies() {
+    setChangingDependencies(true);
+    try {
+      if (!dependencyColumns.blockedBy) {
+        await configureProperty.mutateAsync({
+          documentId: document.id,
+          name: dbText("dependenciesBlockedByColumnName"),
+          type: "relation",
+          options: { relation: { databaseId, dependency: "blocked_by" } },
+        });
+      }
+      if (!dependencyColumns.blocking) {
+        await configureProperty.mutateAsync({
+          documentId: document.id,
+          name: dbText("dependenciesBlockingColumnName"),
+          type: "relation",
+          options: { relation: { databaseId, dependency: "blocking" } },
+        });
+      }
+      await reloadDatabaseSetup();
+    } catch (err) {
+      void queryClient.invalidateQueries(
+        contentDatabaseQueryFilter(document.id),
+      );
+      toast.error(dbText("failedToTurnOnDependencies"), {
+        description:
+          err instanceof Error ? err.message : dbText("somethingWentWrong"),
+      });
+    } finally {
+      setChangingDependencies(false);
+    }
+  }
+
+  async function turnOffDependencies() {
+    setChangingDependencies(true);
+    try {
+      for (const column of [
+        dependencyColumns.blocking,
+        dependencyColumns.blockedBy,
+      ]) {
+        if (!column) continue;
+        await deleteProperty.mutateAsync({
+          documentId: document.id,
+          propertyId: column.definition.id,
+        });
+      }
+      await reloadDatabaseSetup();
+      setConfirmDependenciesOffOpen(false);
+    } catch (err) {
+      toast.error(dbText("failedToTurnOffDependencies"), {
+        description:
+          err instanceof Error ? err.message : dbText("somethingWentWrong"),
+      });
+    } finally {
+      setChangingDependencies(false);
+    }
+  }
+
+  async function setSubItemsNested(nested: boolean) {
+    if (nested && !subItemsParentProperty) {
+      setTurningOnSubItems(true);
+      try {
+        await configureProperty.mutateAsync({
+          documentId: document.id,
+          name: dbText("subItemsParentColumnName"),
+          type: "relation",
+          options: { relation: { databaseId, parent: true } },
+        });
+        await reloadDatabaseSetup();
+      } catch (err) {
+        toast.error(dbText("failedToTurnOnSubItems"), {
+          description:
+            err instanceof Error ? err.message : dbText("somethingWentWrong"),
+        });
+        return;
+      } finally {
+        setTurningOnSubItems(false);
+      }
+    }
+    updateActiveView((view) => ({ ...view, nestSubItems: nested }));
+  }
+
   function setGroupsCollapsed(groupIds: string[], collapsed: boolean) {
     updateActiveView((view) =>
       setDatabaseViewCollapsedGroups(view, groupIds, collapsed),
@@ -2827,13 +3368,16 @@ function DatabaseTable({
     };
     builderReviewGenerationRef.current = session.generation;
     builderReviewSessionRef.current = session;
-    setBuilderReviewSourceId(sourceId);
-    setBuilderReviewResult(null);
-    setBuilderReviewCheckedAt(null);
-    setBuilderReviewError(null);
-    setPreparedBuilderReviewConfirmation(null);
-    setBuilderReviewSelectionRemap(null);
-    setBuilderReviewOpen(true);
+    builderReviewOpeningRef.current?.show();
+    startTransition(() => {
+      setBuilderReviewSourceId(sourceId);
+      setBuilderReviewResult(null);
+      setBuilderReviewCheckedAt(null);
+      setBuilderReviewError(null);
+      setPreparedBuilderReviewConfirmation(null);
+      setBuilderReviewSelectionRemap(null);
+      setBuilderReviewOpen(true);
+    });
   }
 
   function closeBuilderReview(force = false) {
@@ -2848,6 +3392,7 @@ function DatabaseTable({
     }
     builderReviewGenerationRef.current += 1;
     builderReviewSessionRef.current = null;
+    builderReviewOpeningRef.current?.hide();
     setBuilderReviewOpen(false);
     setBuilderReviewSourceId(null);
     setBuilderReviewResult(null);
@@ -3269,24 +3814,32 @@ function DatabaseTable({
       : undefined);
   useEffect(() => {
     if (!viewSourceDatabase) return;
-    if (personalView.isLoading) return;
+    if (!linkedViewsKey && personalView.isLoading) return;
     const localSharedConfig = personalQueryDirty
       ? databaseViewConfigWithSavedQueryState(viewConfig, savedViewConfig)
       : viewConfig;
+    const unsavedLocalChanges = linkedViewsKey
+      ? linkedDatabaseViewsSaveKey(localSharedConfig) !==
+        linkedDatabaseViewsSaveKey(savedViewConfig)
+      : databaseViewStateKey(viewSourceDatabase.id, localSharedConfig) !==
+        databaseViewStateKey(viewSourceDatabase.id, savedViewConfig);
     if (
       hydratedDatabaseIdRef.current === viewSourceDatabase.id &&
-      databaseViewStateKey(viewSourceDatabase.id, localSharedConfig) !==
-        databaseViewStateKey(viewSourceDatabase.id, savedViewConfig)
+      unsavedLocalChanges
     )
       return;
     hydratedDatabaseIdRef.current = viewSourceDatabase.id;
     const nextSavedViewConfig = normalizeClientDatabaseViewConfig(
-      viewSourceDatabase.viewConfig,
+      linkedViewsKey
+        ? (linkedViewConfig ?? viewSourceDatabase.viewConfig)
+        : viewSourceDatabase.viewConfig,
     );
-    const personalViewConfig = applyPersonalDatabaseViewOverrides(
-      nextSavedViewConfig,
-      normalizePersonalDatabaseViewOverrides(personalView.data?.overrides),
-    );
+    const personalViewConfig = linkedViewsKey
+      ? nextSavedViewConfig
+      : applyPersonalDatabaseViewOverrides(
+          nextSavedViewConfig,
+          normalizePersonalDatabaseViewOverrides(personalView.data?.overrides),
+        );
     if (
       exactRequestedViewId &&
       !resolveRequestedDatabaseView(personalViewConfig, exactRequestedViewId)
@@ -3297,7 +3850,7 @@ function DatabaseTable({
       viewConfig: personalViewConfig,
       requestedViewId,
     });
-    if (!reconciled.requestedViewExists) {
+    if (!reconciled.requestedViewExists && !linkedViewsKey) {
       setSearchParams(
         (current) =>
           databaseSearchParamsWithSelectedView(
@@ -3313,19 +3866,7 @@ function DatabaseTable({
       reconciled.viewConfig,
     );
     setHydratedDatabaseId(viewSourceDatabase.id);
-    const mutationContract = data?.mutationContract;
-    if (data && mutationContract && data.configurationRevision) {
-      const { authorityScope: _authorityScope, ...target } =
-        mutationContract.target;
-      viewSetupRevisionRef.current = {
-        databaseId: data.database.id,
-        target,
-        schemaRevision: mutationContract.schemaRevision,
-        configurationRevision: data.configurationRevision,
-      };
-    } else {
-      viewSetupRevisionRef.current = null;
-    }
+    viewSetupRevisionRef.current = databaseViewSetupRevision(data);
     if (hydratedViewRef.current === nextKey) return;
     hydratedViewRef.current = nextKey;
     setSavedViewConfig(reconciled.savedViewConfig);
@@ -3354,6 +3895,8 @@ function DatabaseTable({
     serializedSearchParams,
     setSearchParams,
     viewSelectionSearchParam,
+    linkedViewsKey,
+    linkedViewConfig,
   ]);
 
   useEffect(() => {
@@ -3364,8 +3907,66 @@ function DatabaseTable({
     };
   }, []);
 
+  const linkedDefaultViewId =
+    linkedViewConfig?.activeViewId ??
+    viewSourceDatabase?.viewConfig.activeViewId;
+  const writeLinkedViews = useCallback(
+    (nextViewConfig: ContentDatabaseViewConfig) => {
+      if (!saveLinkedViews) return;
+      setSavedViewConfig(nextViewConfig);
+      saveLinkedViews(
+        normalizeClientDatabaseViewConfig({
+          ...nextViewConfig,
+          ...(linkedDefaultViewId ? { activeViewId: linkedDefaultViewId } : {}),
+        }),
+      );
+    },
+    [linkedDefaultViewId, saveLinkedViews],
+  );
+  const linkedViewsUnsaved =
+    !!linkedViewsKey &&
+    hydratedDatabaseId === databaseId &&
+    linkedDatabaseViewsSaveKey(viewConfig) !==
+      linkedDatabaseViewsSaveKey(savedViewConfig);
   useEffect(() => {
-    if (!databaseId) return;
+    if (
+      !linkedViewsUnsaved ||
+      !effectiveCanEdit ||
+      !saveLinkedViews ||
+      resizingColumn
+    )
+      return;
+    if (saveViewTimerRef.current) clearTimeout(saveViewTimerRef.current);
+    saveViewTimerRef.current = setTimeout(() => {
+      saveViewTimerRef.current = null;
+      writeLinkedViews(viewConfig);
+    }, 0);
+    return () => {
+      if (saveViewTimerRef.current) {
+        clearTimeout(saveViewTimerRef.current);
+        saveViewTimerRef.current = null;
+      }
+    };
+  }, [
+    effectiveCanEdit,
+    linkedViewsUnsaved,
+    resizingColumn,
+    saveLinkedViews,
+    viewConfig,
+    writeLinkedViews,
+  ]);
+
+  function openLinkedViewsFullScreen() {
+    if (linkedViewsUnsaved && effectiveCanEdit && saveLinkedViews) {
+      if (saveViewTimerRef.current) clearTimeout(saveViewTimerRef.current);
+      saveViewTimerRef.current = null;
+      writeLinkedViews(viewConfig);
+    }
+    linkedViews?.onOpenFullScreen?.();
+  }
+
+  useEffect(() => {
+    if (!databaseId || linkedViewsKey) return;
     const sharedViewConfig = personalQueryDirty
       ? databaseViewConfigWithSavedQueryState(viewConfig, savedViewConfig)
       : viewConfig;
@@ -3399,6 +4000,7 @@ function DatabaseTable({
   }, [
     effectiveCanEdit,
     databaseId,
+    linkedViewsKey,
     personalQueryDirty,
     personalView.data?.overrides,
     persistSharedDatabaseView,
@@ -3437,10 +4039,12 @@ function DatabaseTable({
       databaseViewHasPersonalQueryChanges(next, savedViewConfig),
     );
     setViewConfig(next);
-    updatePersonalNavigation.mutate(
-      { databaseId, navigation: { activeViewId: viewId } },
-      { onError: () => toast.error(dbText("failedToSaveView")) },
-    );
+    if (!linkedViewsKey) {
+      updatePersonalNavigation.mutate(
+        { databaseId, navigation: { activeViewId: viewId } },
+        { onError: () => toast.error(dbText("failedToSaveView")) },
+      );
+    }
     if (foreground && renderMode === "page" && isActive) {
       navigate(
         contentRecentHref({ documentId: document.id, databaseId, viewId }),
@@ -3460,22 +4064,23 @@ function DatabaseTable({
 
   function resizeColumn(
     key: ColumnKey,
-    defaultWidth: number,
+    column: { width: number; min: number },
     event: ReactPointerEvent,
   ) {
     if (!canEdit) return;
     event.preventDefault();
     event.stopPropagation();
     const startX = event.clientX;
-    const startWidth = columnWidths[key] ?? defaultWidth;
+    const startWidth = column.width;
 
     globalThis.document.body.style.userSelect = "none";
     globalThis.document.body.style.cursor = "col-resize";
+    setResizingColumn(true);
 
     const handlePointerMove = (moveEvent: PointerEvent) => {
-      const nextWidth = clampColumnWidth(
+      const nextWidth = clampDatabaseColumnWidth(
         startWidth + moveEvent.clientX - startX,
-        key,
+        column.min,
       );
       setActiveColumnWidths((current) => ({ ...current, [key]: nextWidth }));
     };
@@ -3485,10 +4090,16 @@ function DatabaseTable({
       globalThis.document.body.style.cursor = "";
       globalThis.document.removeEventListener("pointermove", handlePointerMove);
       globalThis.document.removeEventListener("pointerup", handlePointerUp);
+      setResizingColumn(false);
     };
 
     globalThis.document.addEventListener("pointermove", handlePointerMove);
     globalThis.document.addEventListener("pointerup", handlePointerUp);
+  }
+
+  function fitColumn(key: ColumnKey, width: number) {
+    if (!canEdit) return;
+    setActiveColumnWidths((current) => ({ ...current, [key]: width }));
   }
 
   if (exactViewUnavailable) {
@@ -3515,12 +4126,7 @@ function DatabaseTable({
     return (
       <DatabaseViewSkeleton
         anchored={renderMode === "page"}
-        constraints={
-          hydratedDatabaseId === databaseId
-            ? constraintsBarHeld
-            : renderMode === "page" &&
-              readPageShapeHint(document.id) === "database-constrained"
-        }
+        constraints={false}
       />
     );
   }
@@ -3541,22 +4147,33 @@ function DatabaseTable({
           <DatabaseViewTabs
             assetScopeDocumentId={databaseDocumentId}
             viewConfig={viewConfig}
-            canEdit={effectiveCanEdit}
+            canEdit={effectiveCanEdit && (!linkedViewsKey || !!saveLinkedViews)}
             onViewConfigChange={handleViewConfigChange}
+            onCreateFormView={
+              databaseId && !linkedViewsKey
+                ? (name) => void createFormView(name)
+                : undefined
+            }
             onViewIconChange={handleViewIconChange}
             onViewSelect={selectPersonalView}
             viewLink={(viewId) =>
-              `${window.location.origin}${appPath(
-                contentRecentHref({
-                  documentId: document.id,
-                  databaseId,
-                  viewId,
-                }),
-              )}`
+              linkedViews
+                ? `${window.location.origin}${window.location.pathname}?${databaseSearchParamsWithSelectedView(
+                    searchParams,
+                    viewSelectionSearchParam,
+                    viewId,
+                  )}`
+                : `${window.location.origin}${appPath(
+                    contentRecentHref({
+                      documentId: document.id,
+                      databaseId,
+                      viewId,
+                    }),
+                  )}`
             }
           />
         ) : null}
-        <ContentTableToolbar className="ms-auto">
+        <ContentTableToolbar className="ms-auto sm:shrink-0">
           <ContentTableSearch
             open={searchOpen}
             value={searchQuery}
@@ -3571,20 +4188,51 @@ function DatabaseTable({
               properties={orderedProperties}
               sorts={sorts}
               onSortsChange={setActiveSorts}
+              hint={
+                sorts.length > 0 ? (
+                  <DatabaseSortWords
+                    sorts={sorts}
+                    properties={orderedProperties}
+                  />
+                ) : (
+                  dbText("sort")
+                )
+              }
             />
           ) : null}
           {!canEditWidgetRows ? (
-            <FilterButton
+            <FilterMenu
               fields={filterFields}
               state={filterKit.state}
               onChange={filterKit.setState}
-              nouns={{ items: dbText("filterRows") }}
-              nestedGroups
-              groupMode="and"
-              align="end"
+              optionClass={filterOptionClass}
+              openLine={filterLineToOpen}
+              empty={dbText("filterNone")}
+              summary={
+                activeFilters.length > 0 && !isDatabaseViewLoading
+                  ? dbText(
+                      totalItemCount === 1
+                        ? "filterRowShown"
+                        : "filterRowsShown",
+                      { count: totalItemCount },
+                    )
+                  : undefined
+              }
+              hint={
+                activeFilters.length > 0 ? (
+                  <FilterMenuWords
+                    fields={filterFields}
+                    state={filterKit.state}
+                    heading={dbText("filterShowingWhere")}
+                  />
+                ) : (
+                  dbText("filter")
+                )
+              }
             >
               <ContentTableToolbarButton
                 label="Filter"
+                title={undefined}
                 active={activeFilters.length > 0}
                 count={activeFilters.length || undefined}
                 aria-label={
@@ -3595,9 +4243,25 @@ function DatabaseTable({
               >
                 <IconFilter className="size-3.5" />
               </ContentTableToolbarButton>
-            </FilterButton>
+            </FilterMenu>
           ) : null}
-          {renderMode === "inline" && !canEditWidgetRows ? (
+          {linkedViews?.onOpenFullScreen && !canEditWidgetRows ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-label={dbText("openFullScreen")}
+                  className={databaseToolbarIconButtonClass()}
+                  onClick={openLinkedViewsFullScreen}
+                >
+                  <IconArrowsDiagonal className="size-3.5" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>{dbText("openFullScreen")}</TooltipContent>
+            </Tooltip>
+          ) : renderMode === "inline" && !linkedViews && !canEditWidgetRows ? (
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -3678,6 +4342,13 @@ function DatabaseTable({
                 : dbText("attachingReadOnly")}
             </span>
           ) : null}
+          {personalQueryDirty && !canEditWidgetRows ? (
+            <DatabaseNotSavedMenu
+              pending={updateView.isPending}
+              onReset={resetPersonalQueryChanges}
+              onSaveForEveryone={() => void savePersonalQueryForEveryone()}
+            />
+          ) : null}
           {effectiveCanEdit && isWorkspaceCatalog ? (
             <WorkspaceSourceMenu
               align="end"
@@ -3708,41 +4379,6 @@ function DatabaseTable({
           ) : null}
         </ContentTableToolbar>
       </div>
-
-      {!canEditWidgetRows ? (
-        <DatabaseActiveConstraintsBarWithMenus
-          menus={constraintMenus}
-          searchQuery={searchQuery}
-          sorts={sorts}
-          filters={filters}
-          properties={properties}
-          filterFields={filterFields}
-          filterState={filterKit.state}
-          constraintCount={visibleConstraintCount}
-          forceShow={false}
-          hasPersonalQueryChanges={personalQueryDirty}
-          savePending={updateView.isPending}
-          onClearSearch={() => {
-            setSearchQuery("");
-            setSearchOpen(false);
-          }}
-          onRemoveSort={(index) => {
-            setActiveSorts(sorts.filter((_, sortIndex) => sortIndex !== index));
-            constraintMenus.set({ sortIndex: null });
-          }}
-          onSortsChange={setActiveSorts}
-          onFilterStateChange={filterKit.setState}
-          onClearAll={() => {
-            setSearchQuery("");
-            setSearchOpen(false);
-            setActiveSorts([]);
-            setActiveFilters([]);
-            constraintMenus.closeAll();
-          }}
-          onResetPersonalChanges={resetPersonalQueryChanges}
-          onSaveForEveryone={() => void savePersonalQueryForEveryone()}
-        />
-      ) : null}
 
       {builderSources.map((builderSource) => {
         const continuationKey = builderSourceContinuationKey(builderSource);
@@ -3877,305 +4513,345 @@ function DatabaseTable({
       {/* Board and calendar cards share the table's row menu, so every view
           gets the handler. The read-only ChatGPT widget can't read or write
           Comments. */}
-      <DatabaseItemCommentsContext.Provider
-        value={document.mcpDirectoryWidgetReadOnly ? null : previewItemComments}
-      >
-        {database.itemsFailed ? (
-          <QueryErrorState
-            compact
-            onRetry={() => void database.retryItems()}
-            retrying={database.itemsRetrying}
-          />
-        ) : activeView.type === "form" ? (
-          <DatabaseFormView
-            databaseId={databaseId}
-            databaseDocumentId={document.id}
-            databaseTitle={data?.database.title ?? document.title}
-            view={activeView}
-            properties={orderedProperties}
-            canEdit={effectiveCanEdit}
-          />
-        ) : activeView.type === "board" ? (
-          <DatabaseBoardView
-            databaseId={databaseId}
-            activeView={activeView}
-            properties={orderedProperties}
-            items={visibleItems}
-            groupProperty={boardGroupProperty}
-            databaseDocumentId={document.id}
-            canEdit={effectiveCanEdit}
-            canCreateItems={canCreateItems}
-            isLoading={isDatabaseViewLoading}
-            isCreating={isCreatingDatabaseItem || setProperty.isPending}
-            hasActiveConstraints={!!searchQuery || activeFilters.length > 0}
-            isMoving={setProperty.isPending}
-            source={source}
-            sources={sources}
-            addPropertyOpenRequestId={addPropertyOpenRequestId}
-            onAddPropertyOpenRequestHandled={(requestId) =>
-              setAddPropertyOpenRequestId((current) =>
-                current === requestId ? 0 : current,
-              )
-            }
-            onConnectSource={openSourcesFromAddProperty}
-            collapsedGroupIds={activeView.collapsedGroupIds ?? []}
-            hideEmptyGroups={activeView.hideEmptyGroups === true}
-            onClearResultConstraints={clearSearchAndFilters}
-            onGroupByChange={(propertyId) =>
-              updateActiveView((view) =>
-                setDatabaseViewGroupByProperty(view, propertyId),
-              )
-            }
-            onHideEmptyGroupsChange={setHideEmptyGroups}
-            onGroupsCollapsedChange={setGroupsCollapsed}
-            onCreateCard={createBoardCard}
-            onMoveCard={moveBoardCard}
-            onGroupCollapsedChange={setGroupCollapsed}
-            onPreview={previewItemPage}
-            onDeletedPreviewItem={handleDeletedPreviewItem}
-            onOpenPage={openItemPage}
-          />
-        ) : activeView.type === "list" ? (
-          <DatabaseListView
-            properties={tableProperties}
-            groupableProperties={orderedProperties}
-            layoutProperties={databaseListLayoutProperties(
-              orderedProperties,
-              activeView,
-            )}
-            items={visibleItems}
-            databaseId={databaseId}
-            databaseDocumentId={document.id}
-            itemLayout={activeView.itemLayout ?? null}
-            editingRows={editingListRowsViewId === activeView.id}
-            canEdit={effectiveCanEdit}
-            canCreateItems={canCreateItems}
-            isLoading={isDatabaseViewLoading}
-            isCreating={isCreatingDatabaseItem}
-            activeFilters={activeFilters}
-            hasSearch={!!searchQuery}
-            rowsAreManuallyOrdered={rowsAreManuallyOrdered}
-            groupByPropertyId={activeView.groupByPropertyId ?? null}
-            collapsedGroupIds={activeView.collapsedGroupIds ?? []}
-            hideEmptyGroups={activeView.hideEmptyGroups === true}
-            onClearResultConstraints={clearSearchAndFilters}
-            onCreateRow={createRow}
-            onCreateGroupedRow={createGroupedRow}
-            onGroupCollapsedChange={setGroupCollapsed}
-            onPreview={previewItemPage}
-            onDeletedPreviewItem={handleDeletedPreviewItem}
-            onOpenPage={openItemPage}
-            onItemLayoutChange={setItemLayout}
-            onEditingRowsChange={(editing) =>
-              setEditingListRowsViewId(editing ? activeView.id : null)
-            }
-          />
-        ) : activeView.type === "gallery" ? (
-          <DatabaseGalleryView
-            properties={tableProperties}
-            groupableProperties={orderedProperties}
-            items={visibleItems}
-            databaseDocumentId={document.id}
-            canEdit={effectiveCanEdit}
-            canCreateItems={canCreateItems}
-            isLoading={isDatabaseViewLoading}
-            isCreating={isCreatingDatabaseItem}
-            activeFilters={activeFilters}
-            hasSearch={!!searchQuery}
-            rowsAreManuallyOrdered={rowsAreManuallyOrdered}
-            groupByPropertyId={activeView.groupByPropertyId ?? null}
-            collapsedGroupIds={activeView.collapsedGroupIds ?? []}
-            hideEmptyGroups={activeView.hideEmptyGroups === true}
-            onClearResultConstraints={clearSearchAndFilters}
-            onCreateRow={createRow}
-            onCreateGroupedRow={createGroupedRow}
-            onGroupCollapsedChange={setGroupCollapsed}
-            onPreview={previewItemPage}
-            onDeletedPreviewItem={handleDeletedPreviewItem}
-            onOpenPage={openItemPage}
-          />
-        ) : activeView.type === "calendar" ? (
-          <DatabaseCalendarView
-            databaseId={databaseId}
-            activeView={activeView}
-            properties={orderedProperties}
-            items={visibleItems}
-            databaseDocumentId={document.id}
-            canEdit={effectiveCanEdit}
-            canCreateItems={canCreateItems}
-            isLoading={isDatabaseViewLoading}
-            isCreating={isCreatingDatabaseItem || setProperty.isPending}
-            activeFilters={activeFilters}
-            hasSearch={!!searchQuery}
-            dateProperty={dateViewProperty}
-            month={dateViewMonth}
-            source={source}
-            sources={sources}
-            addPropertyOpenRequestId={addPropertyOpenRequestId}
-            onAddPropertyOpenRequestHandled={(requestId) =>
-              setAddPropertyOpenRequestId((current) =>
-                current === requestId ? 0 : current,
-              )
-            }
-            onConnectSource={openSourcesFromAddProperty}
-            onClearResultConstraints={clearSearchAndFilters}
-            onMonthChange={setDateViewMonth}
-            onDatePropertyChange={(propertyId) =>
-              updateActiveView((view) => ({
-                ...view,
-                datePropertyId: propertyId,
-              }))
-            }
-            onCreateCard={createDatedCard}
-            onPreview={previewItemPage}
-            onDeletedPreviewItem={handleDeletedPreviewItem}
-            onOpenPage={openItemPage}
-          />
-        ) : activeView.type === "timeline" ? (
-          <DatabaseTimelineView
-            databaseId={databaseId}
-            activeView={activeView}
-            properties={orderedProperties}
-            items={visibleItems}
-            databaseDocumentId={document.id}
-            canEdit={effectiveCanEdit}
-            canCreateItems={canCreateItems}
-            isLoading={isDatabaseViewLoading}
-            isCreating={isCreatingDatabaseItem || setProperty.isPending}
-            activeFilters={activeFilters}
-            hasSearch={!!searchQuery}
-            dateProperty={dateViewProperty}
-            month={dateViewMonth}
-            source={source}
-            sources={sources}
-            addPropertyOpenRequestId={addPropertyOpenRequestId}
-            onAddPropertyOpenRequestHandled={(requestId) =>
-              setAddPropertyOpenRequestId((current) =>
-                current === requestId ? 0 : current,
-              )
-            }
-            onConnectSource={openSourcesFromAddProperty}
-            onClearResultConstraints={clearSearchAndFilters}
-            onMonthChange={setDateViewMonth}
-            onDatePropertyChange={(propertyId) =>
-              updateActiveView((view) => ({
-                ...view,
-                datePropertyId: propertyId,
-              }))
-            }
-            onEndDatePropertyChange={(propertyId) =>
-              updateActiveView((view) => ({
-                ...view,
-                endDatePropertyId: propertyId,
-              }))
-            }
-            onCreateCard={createDatedCard}
-            onPreview={previewItemPage}
-            onDeletedPreviewItem={handleDeletedPreviewItem}
-            onOpenPage={openItemPage}
-          />
-        ) : (
-          <DatabaseTableView
-            startupAnchored={renderMode === "page"}
-            columnOrderIds={activeView.tableColumnOrderIds ?? NO_COLUMN_ORDER}
-            databaseId={databaseId}
-            databaseSystemRole={data?.database.systemRole}
-            newRowLabel={newDatabaseRowLabel}
-            canCreateItems={canCreateItems}
-            properties={tableProperties}
-            groupableProperties={orderedProperties}
-            items={visibleItems}
-            source={source}
-            sources={sources}
-            databaseDocumentId={document.id}
-            canEdit={effectiveCanEdit}
-            canEditRows={canEditWidgetRows}
-            canManageDatabase={effectiveCanEdit && document.canManage === true}
-            workspaceCreationPropertyValues={workspaceCreationPropertyValues}
-            isLoading={isDatabaseViewLoading}
-            isCreating={isCreatingDatabaseItem}
-            columnWidths={columnWidths}
-            sorts={sorts}
-            filters={filters}
-            activeFilters={activeFilters}
-            selectedItemIds={selectedItemIds}
-            hasSearch={!!searchQuery}
-            totalCount={totalItemCount}
-            constrained={hasResultConstraints}
-            rowsAreManuallyOrdered={rowsAreManuallyOrdered}
-            wrapCells={activeView.wrapCells === true}
-            onGroupByChange={(propertyId) =>
-              updateActiveView((view) =>
-                setDatabaseViewGroupByProperty(view, propertyId),
-              )
-            }
-            onEffectiveFrozenColumnsChange={setEffectiveFrozenColumnIds}
-            columnWrapOverrides={columnWrapOverrides}
-            frozenThroughColumnId={activeView.frozenThroughColumnId}
-            onWrapColumn={(id, wrapped) =>
-              updateActiveView((view) => ({
-                ...view,
-                columnWrapOverrides: {
-                  ...view.columnWrapOverrides,
-                  [id]: wrapped,
-                },
-              }))
-            }
-            onFreezeThrough={(id) =>
-              updateActiveView((view) => ({
-                ...view,
-                frozenThroughColumnId: id,
-              }))
-            }
-            rowDensity={activeView.rowDensity ?? "default"}
-            groupByPropertyId={activeView.groupByPropertyId ?? null}
-            collapsedGroupIds={activeView.collapsedGroupIds ?? []}
-            hideEmptyGroups={activeView.hideEmptyGroups === true}
-            focusedTitleDocumentId={inlineTitleFocusDocumentId}
-            addPropertyOpenRequestId={addPropertyOpenRequestId}
-            onAddPropertyOpenRequestHandled={(requestId) =>
-              setAddPropertyOpenRequestId((current) =>
-                current === requestId ? 0 : current,
-              )
-            }
-            onConnectSource={openSourcesFromAddProperty}
-            onClearResultConstraints={clearSearchAndFilters}
-            onSortsChange={setActiveSorts}
-            onFiltersChange={setActiveFilters}
-            onResizeColumn={resizeColumn}
-            onPropertyHiddenChange={setPropertyHiddenInActiveView}
-            onPropertyMove={movePropertyInActiveView}
-            calculations={activeView.calculations ?? {}}
-            onCalculationChange={setColumnCalculation}
-            onToggleRowSelection={(itemId) =>
-              setSelectedItemIds((current) =>
-                toggleDatabaseRowSelection(current, itemId),
-              )
-            }
-            onToggleAllRowsSelection={() =>
-              setSelectedItemIds((current) =>
-                toggleAllDatabaseRowSelection(current, visibleItems),
-              )
-            }
-            onClearSelection={() => setSelectedItemIds([])}
-            onRemoveSelection={(itemIds) =>
-              setSelectedItemIds((current) => {
-                const removedIds = new Set(itemIds);
-                return current.filter((itemId) => !removedIds.has(itemId));
-              })
-            }
-            onCreateRow={createInlineRow}
-            onUpdateWidgetRowTitle={updateWidgetRowTitle}
-            onCreateGroupedRow={createInlineGroupedRow}
-            onTitleFocusHandled={() => setInlineTitleFocusDocumentId(null)}
-            onGroupCollapsedChange={setGroupCollapsed}
-            onPreview={previewItemPage}
-            onDeletedPreviewItem={handleDeletedPreviewItem}
-            onDeletedPreviewItems={handleDeletedPreviewItems}
-            onOpenPage={openItemPage}
-          />
-        )}
-      </DatabaseItemCommentsContext.Provider>
+      <FilterInTheWayProvider value={filterInTheWay}>
+        <DatabaseViewContexts
+          openComments={
+            document.mcpDirectoryWidgetReadOnly ? null : previewItemComments
+          }
+          layerContainer={layerContainer ?? null}
+          rowSources={rowSources}
+          columnFill={{
+            databaseId,
+            databaseDocumentId: document.id,
+            items: visibleItems,
+            moreRows: data?.pagination?.hasMore === true,
+            properties: orderedProperties,
+            enabled:
+              activeView.type === "table" &&
+              effectiveCanEdit &&
+              !document.mcpDirectoryWidgetReadOnly &&
+              !database.itemsFailed,
+          }}
+        >
+          {database.itemsFailed ? (
+            <QueryErrorState
+              compact
+              onRetry={() => void database.retryItems()}
+              retrying={database.itemsRetrying}
+            />
+          ) : activeView.type === "form" && linkedViewsKey ? (
+            <DatabaseFormView
+              databaseId={databaseId}
+              databaseDocumentId={document.id}
+              databaseTitle={data?.database.title ?? document.title}
+              view={activeView}
+              properties={orderedProperties}
+              canEdit={effectiveCanEdit}
+            />
+          ) : activeView.type === "form" ? (
+            <FormCanvasView
+              databaseId={databaseId}
+              databaseDocumentId={document.id}
+              databaseTitle={data?.database.title ?? document.title}
+              view={activeView}
+              properties={orderedProperties}
+              canEdit={effectiveCanEdit}
+              makingPage={makingFormViewId === activeView.id}
+            />
+          ) : activeView.type === "board" ? (
+            <DatabaseBoardView
+              databaseId={databaseId}
+              activeView={activeView}
+              properties={orderedProperties}
+              items={visibleItems}
+              groupProperty={boardGroupProperty}
+              databaseDocumentId={document.id}
+              canEdit={effectiveCanEdit}
+              canCreateItems={canCreateItems}
+              isLoading={isDatabaseViewLoading}
+              isCreating={isCreatingDatabaseItem || setProperty.isPending}
+              hasActiveConstraints={!!searchQuery || activeFilters.length > 0}
+              isMoving={setProperty.isPending}
+              source={source}
+              sources={sources}
+              addPropertyOpenRequestId={addPropertyOpenRequestId}
+              onAddPropertyOpenRequestHandled={(requestId) =>
+                setAddPropertyOpenRequestId((current) =>
+                  current === requestId ? 0 : current,
+                )
+              }
+              onConnectSource={openSourcesFromAddProperty}
+              collapsedGroupIds={activeView.collapsedGroupIds ?? []}
+              hideEmptyGroups={activeView.hideEmptyGroups === true}
+              onClearResultConstraints={clearSearchAndFilters}
+              onGroupByChange={(propertyId) =>
+                updateActiveView((view) =>
+                  setDatabaseViewGroupByProperty(view, propertyId),
+                )
+              }
+              onHideEmptyGroupsChange={setHideEmptyGroups}
+              onGroupsCollapsedChange={setGroupsCollapsed}
+              onCreateCard={createBoardCard}
+              onMoveCard={moveBoardCard}
+              onGroupCollapsedChange={setGroupCollapsed}
+              onPreview={previewItemPage}
+              onDeletedPreviewItem={handleDeletedPreviewItem}
+              onOpenPage={openItemPage}
+            />
+          ) : activeView.type === "list" ? (
+            <DatabaseListView
+              properties={tableProperties}
+              groupableProperties={orderedProperties}
+              layoutProperties={databaseListLayoutProperties(
+                orderedProperties,
+                activeView,
+              )}
+              items={visibleItems}
+              nesting={rowNesting}
+              databaseId={databaseId}
+              databaseDocumentId={document.id}
+              itemLayout={activeView.itemLayout ?? null}
+              editingRows={editingListRowsViewId === activeView.id}
+              canEdit={effectiveCanEdit}
+              canCreateItems={canCreateItems}
+              isLoading={isDatabaseViewLoading}
+              isCreating={isCreatingDatabaseItem}
+              activeFilters={activeFilters}
+              hasSearch={!!searchQuery}
+              rowsAreManuallyOrdered={rowsAreManuallyOrdered}
+              groupByPropertyId={activeView.groupByPropertyId ?? null}
+              collapsedGroupIds={activeView.collapsedGroupIds ?? []}
+              hideEmptyGroups={activeView.hideEmptyGroups === true}
+              onClearResultConstraints={clearSearchAndFilters}
+              onCreateRow={createRow}
+              onCreateGroupedRow={createGroupedRow}
+              onGroupCollapsedChange={setGroupCollapsed}
+              onPreview={previewItemPage}
+              onDeletedPreviewItem={handleDeletedPreviewItem}
+              onOpenPage={openItemPage}
+              onItemLayoutChange={setItemLayout}
+              onEditingRowsChange={(editing) =>
+                setEditingListRowsViewId(editing ? activeView.id : null)
+              }
+            />
+          ) : activeView.type === "gallery" ? (
+            <DatabaseGalleryView
+              properties={tableProperties}
+              groupableProperties={orderedProperties}
+              items={visibleItems}
+              databaseDocumentId={document.id}
+              canEdit={effectiveCanEdit}
+              canCreateItems={canCreateItems}
+              isLoading={isDatabaseViewLoading}
+              isCreating={isCreatingDatabaseItem}
+              activeFilters={activeFilters}
+              hasSearch={!!searchQuery}
+              rowsAreManuallyOrdered={rowsAreManuallyOrdered}
+              groupByPropertyId={activeView.groupByPropertyId ?? null}
+              collapsedGroupIds={activeView.collapsedGroupIds ?? []}
+              hideEmptyGroups={activeView.hideEmptyGroups === true}
+              onClearResultConstraints={clearSearchAndFilters}
+              onCreateRow={createRow}
+              onCreateGroupedRow={createGroupedRow}
+              onGroupCollapsedChange={setGroupCollapsed}
+              onPreview={previewItemPage}
+              onDeletedPreviewItem={handleDeletedPreviewItem}
+              onOpenPage={openItemPage}
+            />
+          ) : activeView.type === "calendar" ? (
+            <DatabaseCalendarView
+              databaseId={databaseId}
+              activeView={activeView}
+              properties={orderedProperties}
+              items={visibleItems}
+              databaseDocumentId={document.id}
+              canEdit={effectiveCanEdit}
+              canCreateItems={canCreateItems}
+              isLoading={isDatabaseViewLoading}
+              isCreating={isCreatingDatabaseItem || setProperty.isPending}
+              activeFilters={activeFilters}
+              hasSearch={!!searchQuery}
+              dateProperty={dateViewProperty}
+              month={dateViewMonth}
+              source={source}
+              sources={sources}
+              addPropertyOpenRequestId={addPropertyOpenRequestId}
+              onAddPropertyOpenRequestHandled={(requestId) =>
+                setAddPropertyOpenRequestId((current) =>
+                  current === requestId ? 0 : current,
+                )
+              }
+              onConnectSource={openSourcesFromAddProperty}
+              onClearResultConstraints={clearSearchAndFilters}
+              onMonthChange={setDateViewMonth}
+              onDatePropertyChange={(propertyId) =>
+                updateActiveView((view) => ({
+                  ...view,
+                  datePropertyId: propertyId,
+                }))
+              }
+              onCreateCard={createDatedCard}
+              onPreview={previewItemPage}
+              onDeletedPreviewItem={handleDeletedPreviewItem}
+              onOpenPage={openItemPage}
+            />
+          ) : activeView.type === "timeline" ? (
+            <DatabaseTimelineView
+              databaseId={databaseId}
+              activeView={activeView}
+              properties={orderedProperties}
+              items={visibleItems}
+              databaseDocumentId={document.id}
+              canEdit={effectiveCanEdit}
+              canCreateItems={canCreateItems}
+              isLoading={isDatabaseViewLoading}
+              isCreating={isCreatingDatabaseItem || setProperty.isPending}
+              activeFilters={activeFilters}
+              hasSearch={!!searchQuery}
+              dateProperty={dateViewProperty}
+              month={dateViewMonth}
+              source={source}
+              sources={sources}
+              addPropertyOpenRequestId={addPropertyOpenRequestId}
+              onAddPropertyOpenRequestHandled={(requestId) =>
+                setAddPropertyOpenRequestId((current) =>
+                  current === requestId ? 0 : current,
+                )
+              }
+              onConnectSource={openSourcesFromAddProperty}
+              onClearResultConstraints={clearSearchAndFilters}
+              onMonthChange={setDateViewMonth}
+              onDatePropertyChange={(propertyId) =>
+                updateActiveView((view) => ({
+                  ...view,
+                  datePropertyId: propertyId,
+                }))
+              }
+              onEndDatePropertyChange={(propertyId) =>
+                updateActiveView((view) => ({
+                  ...view,
+                  endDatePropertyId: propertyId,
+                }))
+              }
+              onCreateCard={createDatedCard}
+              onPreview={previewItemPage}
+              onDeletedPreviewItem={handleDeletedPreviewItem}
+              onOpenPage={openItemPage}
+            />
+          ) : (
+            <DatabaseTableView
+              startupAnchored={renderMode === "page"}
+              columnOrderIds={activeView.tableColumnOrderIds ?? NO_COLUMN_ORDER}
+              databaseId={databaseId}
+              databaseSystemRole={data?.database.systemRole}
+              newRowLabel={newDatabaseRowLabel}
+              canCreateItems={canCreateItems}
+              properties={tableProperties}
+              groupableProperties={orderedProperties}
+              items={visibleItems}
+              nesting={rowNesting}
+              allItems={items}
+              source={source}
+              sources={sources}
+              databaseDocumentId={document.id}
+              canEdit={effectiveCanEdit}
+              canEditRows={canEditWidgetRows}
+              canManageDatabase={
+                effectiveCanEdit && document.canManage === true
+              }
+              workspaceCreationPropertyValues={workspaceCreationPropertyValues}
+              isLoading={isDatabaseViewLoading}
+              isCreating={isCreatingDatabaseItem}
+              columnWidths={columnWidths}
+              sorts={sorts}
+              filters={filters}
+              activeFilters={activeFilters}
+              selectedItemIds={selectedItemIds}
+              hasSearch={!!searchQuery}
+              totalCount={totalItemCount}
+              constrained={hasResultConstraints}
+              rowsAreManuallyOrdered={rowsAreManuallyOrdered}
+              wrapCells={activeView.wrapCells === true}
+              onGroupByChange={(propertyId) =>
+                updateActiveView((view) =>
+                  setDatabaseViewGroupByProperty(view, propertyId),
+                )
+              }
+              onEffectiveFrozenColumnsChange={setEffectiveFrozenColumnIds}
+              columnWrapOverrides={columnWrapOverrides}
+              frozenThroughColumnId={activeView.frozenThroughColumnId}
+              onWrapColumn={(id, wrapped) =>
+                updateActiveView((view) => ({
+                  ...view,
+                  columnWrapOverrides: {
+                    ...view.columnWrapOverrides,
+                    [id]: wrapped,
+                  },
+                }))
+              }
+              onFreezeThrough={(id) =>
+                updateActiveView((view) => ({
+                  ...view,
+                  frozenThroughColumnId: id,
+                }))
+              }
+              rowDensity={activeView.rowDensity ?? "default"}
+              groupByPropertyId={activeView.groupByPropertyId ?? null}
+              collapsedGroupIds={activeView.collapsedGroupIds ?? []}
+              hideEmptyGroups={activeView.hideEmptyGroups === true}
+              focusedTitleDocumentId={inlineTitleFocusDocumentId}
+              previewDocumentId={previewItem?.document.id ?? null}
+              addPropertyOpenRequestId={addPropertyOpenRequestId}
+              onAddPropertyOpenRequestHandled={(requestId) =>
+                setAddPropertyOpenRequestId((current) =>
+                  current === requestId ? 0 : current,
+                )
+              }
+              onConnectSource={openSourcesFromAddProperty}
+              onClearResultConstraints={clearSearchAndFilters}
+              onSortsChange={setActiveSorts}
+              onFiltersChange={setActiveFilters}
+              onResizeColumn={resizeColumn}
+              onFitColumn={fitColumn}
+              onPropertyHiddenChange={setPropertyHiddenInActiveView}
+              onPropertyMove={movePropertyInActiveView}
+              calculations={activeView.calculations ?? {}}
+              onCalculationChange={setColumnCalculation}
+              onToggleRowSelection={(itemId) =>
+                setSelectedItemIds((current) =>
+                  toggleDatabaseRowSelection(current, itemId),
+                )
+              }
+              onSetRowsSelection={(itemIds, selected) =>
+                setSelectedItemIds((current) =>
+                  setDatabaseRowsSelection(current, itemIds, selected),
+                )
+              }
+              onToggleAllRowsSelection={() =>
+                setSelectedItemIds((current) =>
+                  toggleAllDatabaseRowSelection(current, selectableItems),
+                )
+              }
+              onClearSelection={() => setSelectedItemIds([])}
+              onRemoveSelection={(itemIds) =>
+                setSelectedItemIds((current) => {
+                  const removedIds = new Set(itemIds);
+                  return current.filter((itemId) => !removedIds.has(itemId));
+                })
+              }
+              onCreateRow={createInlineRow}
+              onUpdateWidgetRowTitle={updateWidgetRowTitle}
+              onCreateGroupedRow={createInlineGroupedRow}
+              onTitleFocusHandled={() => setInlineTitleFocusDocumentId(null)}
+              onGroupCollapsedChange={setGroupCollapsed}
+              onPreview={previewItemPage}
+              onDeletedPreviewItem={handleDeletedPreviewItem}
+              onDeletedPreviewItems={handleDeletedPreviewItems}
+              onOpenPage={openItemPage}
+            />
+          )}
+        </DatabaseViewContexts>
+      </FilterInTheWayProvider>
 
       {hasMoreItems &&
       !isClientQueryExpansionPending &&
@@ -4205,6 +4881,7 @@ function DatabaseTable({
 
       <DatabaseItemPreviewSheet
         item={previewItem}
+        container={layerContainer}
         rowView={activeView}
         collectionEditable={document.canEdit === true}
         transitionPending={previewTransitionPending}
@@ -4240,6 +4917,7 @@ function DatabaseTable({
       />
 
       <DatabaseSettingsPanelSheet
+        container={layerContainer}
         triggerRef={settingsTriggerRef}
         open={settingsOpen}
         panel={settingsPanel}
@@ -4264,6 +4942,30 @@ function DatabaseTable({
         sources={sources}
         hiddenCount={hiddenProperties.length}
         groupIds={toolbarGroups.map((group) => group.id)}
+        subItems={
+          subItemsLab &&
+          canEdit &&
+          (activeView.type === "table" || activeView.type === "list")
+            ? {
+                checked: viewNestsSubItems && !!subItemsParentProperty,
+                disabled: turningOnSubItems || !!databaseGroupProperty,
+                onCheckedChange: (nested) => void setSubItemsNested(nested),
+              }
+            : null
+        }
+        dependencies={
+          dependenciesLab && canEdit
+            ? {
+                checked:
+                  !!dependencyColumns.blockedBy && !!dependencyColumns.blocking,
+                disabled: changingDependencies,
+                onCheckedChange: (on) => {
+                  if (on) void turnOnDependencies();
+                  else setConfirmDependenciesOffOpen(true);
+                },
+              }
+            : null
+        }
         onClose={closeDatabaseSettings}
         onPanelChange={changeDatabaseSettingsPanel}
         onAttachBuilderSource={(model, relationshipMode) =>
@@ -4334,6 +5036,7 @@ function DatabaseTable({
           const request = {
             documentId: document.id,
             sourceId: settings.sourceId,
+            expectedSourceTable: settings.expectedSourceTable,
             writeMode: settings.writeMode,
             allowPublicationTransitions:
               settings.writeMode === "publish_updates" &&
@@ -4397,7 +5100,43 @@ function DatabaseTable({
         onHideEmptyGroupsChange={setHideEmptyGroups}
         onGroupsCollapsedChange={setGroupsCollapsed}
       />
+      <AlertDialog
+        open={confirmDependenciesOffOpen}
+        onOpenChange={(open) => {
+          if (!changingDependencies) setConfirmDependenciesOffOpen(open);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {dbText("turnOffDependenciesQuestion")}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {dbText("turnOffDependenciesDescription")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={changingDependencies}>
+              {dbText("cancel")}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              disabled={changingDependencies}
+              onClick={(event) => {
+                event.preventDefault();
+                void turnOffDependencies();
+              }}
+            >
+              {dbText("turnOff")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
+      <BuilderReviewOpeningPanel
+        ref={builderReviewOpeningRef}
+        dialogOpen={builderReviewOpen}
+      />
       <BuilderSourceReviewDialog
         open={builderReviewOpen}
         review={activeBuilderReview}
@@ -4763,13 +5502,21 @@ export function databaseSelectionCapabilities(args: {
   };
 }
 
-export function databaseBulkEditableProperties(properties: DocumentProperty[]) {
+export function databaseBulkEditableProperties(
+  properties: DocumentProperty[],
+  {
+    subItemsParent = false,
+    blockedBy = false,
+  }: { subItemsParent?: boolean; blockedBy?: boolean } = {},
+) {
   return properties.filter(
     (property) =>
       property.editable &&
       !isComputedPropertyType(property.definition.type) &&
       // Row mutations do not accept relation values yet.
-      property.definition.type !== "relation",
+      (property.definition.type !== "relation" ||
+        (subItemsParent && isSubItemsParentProperty(property.definition)) ||
+        (blockedBy && isBlockedByProperty(property.definition))),
   );
 }
 
@@ -4790,20 +5537,6 @@ export function databaseBuilderBulkUpdateSource(
         ),
     ) ?? null
   );
-}
-
-export function databaseAttachedSources(
-  sources: ContentDatabaseSource[] | undefined,
-  primarySource: ContentDatabaseSource | null,
-) {
-  const attached = sources ? [...sources] : [];
-  if (
-    primarySource &&
-    !attached.some((source) => source.id === primarySource.id)
-  ) {
-    attached.unshift(primarySource);
-  }
-  return attached;
 }
 
 export function databaseAttachedBuilderSources(
@@ -5444,6 +6177,45 @@ export function toggleDatabaseRowSelection(
     : [...selectedItemIds, itemId];
 }
 
+export type DatabaseDisplayedRow = { itemId: string; groupId: string | null };
+
+export function databaseRowSelectionRange(
+  displayedRows: DatabaseDisplayedRow[],
+  anchor: DatabaseDisplayedRow,
+  target: DatabaseDisplayedRow,
+) {
+  const indexOf = (row: DatabaseDisplayedRow) =>
+    displayedRows.findIndex(
+      (entry) => entry.itemId === row.itemId && entry.groupId === row.groupId,
+    );
+  const start = indexOf(anchor);
+  const end = indexOf(target);
+  if (start < 0 || end < 0) return [target.itemId];
+  return displayedRows
+    .slice(Math.min(start, end), Math.max(start, end) + 1)
+    .map((row) => row.itemId);
+}
+
+export function databaseRowBatches<T>(rows: T[]) {
+  const batches: T[][] = [];
+  for (let start = 0; start < rows.length; start += DATABASE_ROW_BATCH_LIMIT) {
+    batches.push(rows.slice(start, start + DATABASE_ROW_BATCH_LIMIT));
+  }
+  return batches;
+}
+
+export function setDatabaseRowsSelection(
+  selectedItemIds: string[],
+  itemIds: string[],
+  selected: boolean,
+) {
+  if (!selected) {
+    const removedIds = new Set(itemIds);
+    return selectedItemIds.filter((id) => !removedIds.has(id));
+  }
+  return [...new Set([...selectedItemIds, ...itemIds])];
+}
+
 export function pruneDatabaseRowSelection(
   selectedItemIds: string[],
   visibleItems: ContentDatabaseItem[],
@@ -5530,6 +6302,7 @@ export function databaseItemPreviewPosition(
 
 function DatabaseItemPreviewSheet({
   item,
+  container,
   rowView,
   collectionEditable,
   previousItem,
@@ -5548,6 +6321,7 @@ function DatabaseItemPreviewSheet({
   commentIntent,
 }: {
   item: ContentDatabaseItem | null;
+  container?: HTMLElement | null;
   rowView: DatabaseRowView;
   collectionEditable: boolean;
   previousItem: ContentDatabaseItem | null;
@@ -5592,7 +6366,9 @@ function DatabaseItemPreviewSheet({
     <Sheet open={open} onOpenChange={onOpenChange} modal={false}>
       <SheetContent
         side="right"
+        container={container}
         showOverlay={false}
+        showClose={false}
         onEscapeKeyDown={(event) => {
           const preview =
             event.target instanceof Element
@@ -5613,6 +6389,16 @@ function DatabaseItemPreviewSheet({
             active instanceof HTMLElement ? active : null;
         }}
         onCloseAutoFocus={(event) => {
+          const active = window.document.activeElement;
+          if (
+            active instanceof HTMLElement &&
+            active !== window.document.body &&
+            active !== container &&
+            event.target instanceof HTMLElement &&
+            !event.target.contains(active)
+          ) {
+            return;
+          }
           if (returnFocusRef.current?.isConnected) {
             event.preventDefault();
             returnFocusRef.current.focus();
@@ -5621,7 +6407,7 @@ function DatabaseItemPreviewSheet({
         onInteractOutside={(event) => {
           if (
             transitionPending ||
-            isDatabasePreviewPortalInteraction(event.target)
+            isDatabasePreviewPortalInteraction(event.target, container)
           ) {
             event.preventDefault();
             return;
@@ -5667,13 +6453,6 @@ function DatabaseItemPreviewSheet({
 }
 
 const DATABASE_ROW_REST_BEFORE_READ_MS = 80;
-
-function isDatabasePreviewPortalInteraction(target: EventTarget | null) {
-  if (!(target instanceof Element)) return false;
-  return !!target.closest(
-    '[data-database-preview-portal], [data-radix-popper-content-wrapper], [role="dialog"], [role="alertdialog"]',
-  );
-}
 
 function DatabaseItemPreview({
   item,
@@ -5759,9 +6538,7 @@ function DatabaseItemPreview({
     contentSpaces.data?.catalogDocumentId === databaseDocumentId;
   const removesFavoriteMembership =
     contentSpaces.data?.favoritesDocumentId === databaseDocumentId;
-  const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
   async function duplicatePreviewRow() {
-    setActionsMenuOpen(false);
     try {
       await sessionRef.current?.flush();
       const response = await duplicateItem.mutateAsync({ itemId: item.id });
@@ -5801,146 +6578,175 @@ function DatabaseItemPreview({
     if (nextItem ?? previousItem) onPreviewItem?.((nextItem ?? previousItem)!);
     else onClose();
   }
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const [controlsSlot, setControlsSlot] = useState<HTMLElement | null>(null);
+  const controlsFit = useElementWidthValue<DatabasePreviewControlsFit>(
+    frameRef,
+    databasePreviewControlsFit,
+    "wide",
+  );
+  const touch = controlsFit !== "wide";
+  const showDuplicateRow =
+    canEditExpected && databaseItemCanDuplicate(item, isWorkspaceCatalog);
+  const rowMenu =
+    showDuplicateRow || removesFavoriteMembership ? (
+      <>
+        {showDuplicateRow ? (
+          <DropdownMenuItem
+            disabled={!canEdit || duplicateItem.isPending || transitionPending}
+            onSelect={() => void duplicatePreviewRow()}
+          >
+            {dbText("duplicateRow")}
+          </DropdownMenuItem>
+        ) : null}
+        {removesFavoriteMembership ? (
+          <DropdownMenuItem
+            disabled={transitionPending}
+            onSelect={() => {
+              void deletePreviewPage(true).catch((error) => {
+                const description = workspaceReferenceErrorMessage(
+                  error,
+                  t("sidebar.workspaceReferenceProtected"),
+                );
+                if (description) {
+                  toast.error(dbText("failedToSavePagePreview"), {
+                    description,
+                  });
+                } else {
+                  toast.error(dbText("failedToSavePagePreview"));
+                }
+              });
+            }}
+          >
+            {sidebarText("removeFromFavorites")}
+          </DropdownMenuItem>
+        ) : null}
+      </>
+    ) : null;
+  const controlClassName = cn(
+    "rounded-[8px] text-muted-foreground hover:text-foreground",
+    touch && "size-11",
+  );
   return (
     <div
-      className="flex min-h-0 flex-1 flex-col"
+      ref={frameRef}
+      className="relative flex min-h-0 flex-1 flex-col"
       aria-busy={transitionPending || undefined}
     >
-      <SheetHeader className="shrink-0 gap-0 border-b border-border px-4 py-2 text-start">
-        <div className="flex min-w-0 items-center justify-between gap-2 pe-10">
-          <SheetTitle className="sr-only sm:not-sr-only sm:min-w-0 sm:truncate sm:text-sm sm:font-medium">
-            {previewTitle}
-          </SheetTitle>
-          <div className="flex shrink-0 items-center gap-1">
-            {position ? (
-              <span className="hidden px-1.5 text-xs text-muted-foreground sm:inline">
-                {position.index + 1} of {position.total}
-              </span>
-            ) : null}
-            <Button
-              ref={previousButtonRef}
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              disabled={!previousItem}
-              aria-label={dbText("previousDatabasePage")}
-              onPointerEnter={() => {
-                if (previousDocumentId) onPrepareRow(previousDocumentId);
-              }}
-              onFocus={() => {
-                if (previousDocumentId) onPrepareRow(previousDocumentId);
-              }}
-              onClick={() => {
-                if (previousItem) onPreviewItem?.(previousItem);
-              }}
-            >
-              <IconArrowLeft className="size-3.5" />
-            </Button>
-            <Button
-              ref={nextButtonRef}
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              disabled={!nextItem}
-              aria-label={dbText("nextDatabasePage")}
-              onPointerEnter={() => {
-                if (nextDocumentId) onPrepareRow(nextDocumentId);
-              }}
-              onFocus={() => {
-                if (nextDocumentId) onPrepareRow(nextDocumentId);
-              }}
-              onClick={() => {
-                if (nextItem) onPreviewItem?.(nextItem);
-              }}
-            >
-              <IconArrowRight className="size-3.5" />
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="gap-1.5 px-2 text-xs"
-              disabled={transitionPending}
-              onClick={onOpenPage}
-            >
-              <IconExternalLink className="size-3.5" />
-              {dbText("openPage")}
-            </Button>
-            {(canEditExpected && !isWorkspaceCatalog) ||
-            removesFavoriteMembership ? (
-              <DropdownMenu
-                modal={false}
-                open={actionsMenuOpen}
-                onOpenChange={setActionsMenuOpen}
-              >
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    className="gap-1.5 px-2 text-xs"
-                    aria-label={`Preview actions for ${previewTitle}`}
-                  >
-                    <IconTable className="size-3.5" />
-                    {dbText("row")}
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  data-database-preview-portal=""
-                >
-                  {canEditExpected &&
-                  databaseItemCanDuplicate(item, isWorkspaceCatalog) ? (
-                    <DropdownMenuItem
-                      disabled={
-                        !canEdit || duplicateItem.isPending || transitionPending
-                      }
-                      onSelect={(event) => {
-                        event.preventDefault();
-                        void duplicatePreviewRow();
-                      }}
-                    >
-                      {dbText("duplicateRow")}
-                    </DropdownMenuItem>
-                  ) : null}
-                  {removesFavoriteMembership ? (
-                    <DropdownMenuItem
-                      disabled={transitionPending}
-                      onSelect={(event) => {
-                        event.preventDefault();
-                        setActionsMenuOpen(false);
-                        void deletePreviewPage(true).catch((error) => {
-                          const description = workspaceReferenceErrorMessage(
-                            error,
-                            t("sidebar.workspaceReferenceProtected"),
-                          );
-                          if (description) {
-                            toast.error(dbText("failedToSavePagePreview"), {
-                              description,
-                            });
-                          } else {
-                            toast.error(dbText("failedToSavePagePreview"));
-                          }
-                        });
-                      }}
-                    >
-                      {sidebarText("removeFromFavorites")}
-                    </DropdownMenuItem>
-                  ) : null}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : null}
-          </div>
-        </div>
-        <SheetDescription className="sr-only">
+      <SheetHeader className="sr-only">
+        <SheetTitle>{previewTitle}</SheetTitle>
+        <SheetDescription>
           {dbText("previewThisDatabasePageWithoutLeavingTheDatabase")}
         </SheetDescription>
       </SheetHeader>
       <div
+        className="absolute end-2 top-2 z-50 flex items-center gap-0.5 rounded-[10px] border border-border bg-background p-0.5 sm:end-3 sm:top-3"
+        data-database-preview-controls=""
+        data-editor-selection-continuation=""
+      >
+        <Button
+          ref={previousButtonRef}
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className={controlClassName}
+          disabled={!previousItem}
+          aria-label={dbText("previousDatabasePage")}
+          onPointerEnter={() => {
+            if (previousDocumentId) onPrepareRow(previousDocumentId);
+          }}
+          onFocus={() => {
+            if (previousDocumentId) onPrepareRow(previousDocumentId);
+          }}
+          onClick={() => {
+            if (previousItem) onPreviewItem?.(previousItem);
+          }}
+        >
+          <IconArrowLeft className="size-4" />
+        </Button>
+        {position ? (
+          <span
+            className="px-0.5 text-center text-xs tabular-nums text-muted-foreground"
+            style={{
+              minWidth: `${
+                dbText("previewPosition", {
+                  index: position.total,
+                  total: position.total,
+                }).length
+              }ch`,
+            }}
+          >
+            {dbText("previewPosition", {
+              index: position.index + 1,
+              total: position.total,
+            })}
+          </span>
+        ) : null}
+        <Button
+          ref={nextButtonRef}
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className={controlClassName}
+          disabled={!nextItem}
+          aria-label={dbText("nextDatabasePage")}
+          onPointerEnter={() => {
+            if (nextDocumentId) onPrepareRow(nextDocumentId);
+          }}
+          onFocus={() => {
+            if (nextDocumentId) onPrepareRow(nextDocumentId);
+          }}
+          onClick={() => {
+            if (nextItem) onPreviewItem?.(nextItem);
+          }}
+        >
+          <IconArrowRight className="size-4" />
+        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              className={controlClassName}
+              disabled={transitionPending}
+              aria-label={dbText("openPage")}
+              onClick={onOpenPage}
+            >
+              <IconArrowsDiagonal className="size-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">{dbText("openPage")}</TooltipContent>
+        </Tooltip>
+        <span
+          ref={setControlsSlot}
+          className="contents"
+          inert={transitionPending || undefined}
+        />
+        <SheetClose asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            className={controlClassName}
+            aria-label={dbText("close")}
+          >
+            <IconX className="size-4" />
+          </Button>
+        </SheetClose>
+      </div>
+      <div
         className="flex min-h-0 flex-1"
         inert={transitionPending || undefined}
       >
-        <SidebarTriggerContext.Provider value={null}>
+        <DatabasePreviewPageContexts
+          controls={{
+            slot: controlsSlot,
+            rowMenu,
+            touch,
+            discussionInMenu: controlsFit === "touch-compact",
+          }}
+        >
           <PageEditorSurface
             // Each row mounts its own surface, inside a frame that stays put.
             key={`${item.databaseId}:${item.id}:${item.document.id}`}
@@ -5956,10 +6762,38 @@ function DatabaseItemPreview({
             onSessionChange={handleSessionChange}
             onDelete={() => deletePreviewPage()}
           />
-        </SidebarTriggerContext.Provider>
+        </DatabasePreviewPageContexts>
       </div>
     </div>
   );
+}
+
+function DatabasePreviewPageContexts({
+  controls,
+  children,
+}: {
+  controls: PreviewControls;
+  children: ReactNode;
+}) {
+  return (
+    <PreviewControlsContext.Provider value={controls}>
+      <SidebarTriggerContext.Provider value={null}>
+        {children}
+      </SidebarTriggerContext.Provider>
+    </PreviewControlsContext.Provider>
+  );
+}
+
+type DatabasePreviewControlsFit = "wide" | "touch" | "touch-compact";
+
+const DATABASE_PREVIEW_TOUCH_MAX_WIDTH = 639;
+const DATABASE_PREVIEW_TOUCH_DISCUSSION_MIN_WIDTH = 420;
+
+function databasePreviewControlsFit(width: number): DatabasePreviewControlsFit {
+  if (window.innerWidth > DATABASE_PREVIEW_TOUCH_MAX_WIDTH) return "wide";
+  return width < DATABASE_PREVIEW_TOUCH_DISCUSSION_MIN_WIDTH
+    ? "touch-compact"
+    : "touch";
 }
 
 function DatabaseTableView({
@@ -5971,6 +6805,8 @@ function DatabaseTableView({
   properties,
   groupableProperties,
   items,
+  nesting,
+  allItems,
   source,
   sources,
   databaseDocumentId,
@@ -5980,7 +6816,7 @@ function DatabaseTableView({
   workspaceCreationPropertyValues,
   isLoading,
   isCreating,
-  columnWidths,
+  columnWidths: savedColumnWidths,
   sorts,
   filters,
   activeFilters,
@@ -6002,17 +6838,20 @@ function DatabaseTableView({
   collapsedGroupIds,
   hideEmptyGroups,
   focusedTitleDocumentId,
+  previewDocumentId,
   addPropertyOpenRequestId,
   onAddPropertyOpenRequestHandled,
   onConnectSource,
   onSortsChange,
   onFiltersChange,
   onResizeColumn,
+  onFitColumn,
   onPropertyHiddenChange,
   onPropertyMove,
   calculations,
   onCalculationChange,
   onToggleRowSelection,
+  onSetRowsSelection,
   onToggleAllRowsSelection,
   onClearSelection,
   onRemoveSelection,
@@ -6035,13 +6874,17 @@ function DatabaseTableView({
   properties: DocumentProperty[];
   groupableProperties: DocumentProperty[];
   items: ContentDatabaseItem[];
+  nesting: DatabaseRowNesting | null;
+  allItems: ContentDatabaseItem[];
   source: ContentDatabaseSource | null;
   sources: ContentDatabaseSource[];
   databaseDocumentId: string;
   canEdit: boolean;
   canEditRows: boolean;
   canManageDatabase: boolean;
-  workspaceCreationPropertyValues?: Record<string, DocumentPropertyValue>;
+  workspaceCreationPropertyValues?:
+    | Record<string, DocumentPropertyValue>
+    | undefined;
   isLoading: boolean;
   isCreating: boolean;
   columnWidths: Record<string, number>;
@@ -6056,7 +6899,7 @@ function DatabaseTableView({
   rowsAreManuallyOrdered: boolean;
   wrapCells: boolean;
   columnWrapOverrides: Record<string, boolean>;
-  frozenThroughColumnId?: string | null;
+  frozenThroughColumnId?: string | null | undefined;
   onGroupByChange: (id: string | null) => void;
   onEffectiveFrozenColumnsChange: (ids: string[]) => void;
   onWrapColumn: (id: string, wrapped: boolean) => void;
@@ -6066,6 +6909,7 @@ function DatabaseTableView({
   collapsedGroupIds: string[];
   hideEmptyGroups: boolean;
   focusedTitleDocumentId: string | null;
+  previewDocumentId: string | null;
   addPropertyOpenRequestId: number;
   onAddPropertyOpenRequestHandled: (requestId: number) => void;
   onConnectSource: () => void;
@@ -6073,9 +6917,10 @@ function DatabaseTableView({
   onFiltersChange: (filters: DatabaseFilter[]) => void;
   onResizeColumn: (
     key: ColumnKey,
-    defaultWidth: number,
+    column: { width: number; min: number },
     event: ReactPointerEvent,
   ) => void;
+  onFitColumn: (key: ColumnKey, width: number) => void;
   onPropertyHiddenChange: (propertyId: string, hidden: boolean) => void;
   onPropertyMove: (
     propertyId: string,
@@ -6088,6 +6933,7 @@ function DatabaseTableView({
     calculation: DatabaseColumnCalculation | null,
   ) => void;
   onToggleRowSelection: (itemId: string) => void;
+  onSetRowsSelection: (itemIds: string[], selected: boolean) => void;
   onToggleAllRowsSelection: () => void;
   onClearSelection: () => void;
   onRemoveSelection: (itemIds: string[]) => void;
@@ -6122,8 +6968,19 @@ function DatabaseTableView({
     observer.observe(surface);
     return () => observer.disconnect();
   }, []);
+  const columnSizings = useMemo(
+    () =>
+      databaseTableColumnSizings(properties, (id) =>
+        databaseColumnHeaderState(sorts, filters, id),
+      ),
+    [properties, sorts, filters],
+  );
+  const columnWidths = useStableRecord(
+    databaseTableColumnWidths(columnSizings, savedColumnWidths),
+  );
   const selectionGutter = useContentTableSelectionGutter(
     selectedItemIds.length > 0,
+    canEdit && rowsAreManuallyOrdered,
   );
   const { gutterWidth } = selectionGutter;
   const tableLayout = useMemo(
@@ -6161,7 +7018,7 @@ function DatabaseTableView({
     databaseDocumentId,
     { errorNotification: "caller" },
   );
-  const updateItems = useUpdateDatabaseItems(databaseDocumentId);
+  const updateItems = useUpdateDatabaseItems(databaseDocumentId, databaseId);
   const removeItems = useRemoveDatabaseItems(databaseDocumentId);
   const [draggedItemId, setDraggedItemId] = useState<string | null>(null);
   const [dropTargetItemId, setDropTargetItemId] = useState<string | null>(null);
@@ -6179,7 +7036,12 @@ function DatabaseTableView({
   >([]);
   const [isDuplicatingSelected, setIsDuplicatingSelected] = useState(false);
   const selectedCount = selectedItemIds.length;
-  const selectableCount = items.length;
+  const nestedSelectableItems = nesting
+    ? nesting.items.filter(
+        (item) => nesting.rows.get(item.id)?.context !== true,
+      )
+    : null;
+  const selectableCount = (nestedSelectableItems ?? items).length;
   const selectedIdSet = new Set(selectedItemIds);
   const selectedItems = databaseSelectedItems(items, selectedItemIds);
   const removeSelectedSnapshot = databaseSelectedItems(
@@ -6211,7 +7073,13 @@ function DatabaseTableView({
     removesFavoriteMembership,
     isWorkspaceCatalog,
   }).canRemoveSelected;
-  const bulkEditableProperties = databaseBulkEditableProperties(properties);
+  const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
+  const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
+  const bulkEditableProperties = databaseBulkEditableProperties(properties, {
+    subItemsParent: subItemsLab,
+    blockedBy: dependenciesLab,
+  });
+  const rowItems = nesting ? nesting.items : items;
   const groups = databaseVisibleGroups(
     databaseViewItemGroups(items, groupableProperties, groupByPropertyId),
     hideEmptyGroups,
@@ -6231,20 +7099,15 @@ function DatabaseTableView({
     : ACTION_COLUMN_WIDTH;
   const dataGridColumns = useMemo<DataGridColumn<ContentDatabaseItem>[]>(
     () => [
-      {
-        id: "name",
-        width: DEFAULT_NAME_COLUMN_WIDTH,
-        minWidth: MIN_NAME_COLUMN_WIDTH,
-        maxWidth: MAX_COLUMN_WIDTH,
-        resizable: false,
-      },
-      ...properties.map((property) => ({
-        id: property.definition.id,
-        width: DEFAULT_PROPERTY_COLUMN_WIDTH,
-        minWidth: MIN_COLUMN_WIDTH,
-        maxWidth: MAX_COLUMN_WIDTH,
-        resizable: false,
-      })),
+      ...["name", ...properties.map((property) => property.definition.id)].map(
+        (id) => ({
+          id,
+          width: databaseTableColumnSizing(columnSizings, id).defaultWidth,
+          minWidth: databaseTableColumnSizing(columnSizings, id).min,
+          maxWidth: DATABASE_COLUMN_MAX_WIDTH,
+          resizable: false,
+        }),
+      ),
       ...(canEdit
         ? [
             {
@@ -6257,8 +7120,46 @@ function DatabaseTableView({
           ]
         : []),
     ],
-    [actionColumnWidth, canEdit, properties],
+    [actionColumnWidth, canEdit, columnSizings, properties],
   );
+  const wrapByDefaultColumnIds = useMemo(
+    () => [
+      "name",
+      ...properties
+        .filter((property) =>
+          databaseColumnWrapsByDefault(property.definition.type),
+        )
+        .map((property) => property.definition.id),
+    ],
+    [properties],
+  );
+  function fitColumnToContent(id: ColumnKey) {
+    const table = tableViewportRef.current;
+    if (!table) return;
+    const sizing = databaseTableColumnSizing(columnSizings, id);
+    const label =
+      id === "name"
+        ? "Name"
+        : (properties.find((property) => property.definition.id === id)
+            ?.definition.name ?? "");
+    onFitColumn(
+      id,
+      databaseColumnFitWidth({
+        headerWidth: databaseHeaderFitWidth(
+          label,
+          measureDatabaseLabel,
+          databaseColumnHeaderState(sorts, filters, id),
+        ),
+        contentWidths: databaseColumnContentWidths(table, id),
+        min: sizing.min,
+        wraps: databaseColumnWraps(
+          { wrapCells, columnWrapOverrides },
+          id,
+          wrapByDefaultColumnIds.includes(id),
+        ),
+      }),
+    );
+  }
   function columnMoves(id: string) {
     const ids = databaseTableColumnIds(
       properties.map((property) => property.definition.id),
@@ -6279,6 +7180,7 @@ function DatabaseTableView({
   const rowDraggingEnabled =
     canEdit &&
     rowsAreManuallyOrdered &&
+    !nesting &&
     items.length > 1 &&
     !moveItem.isPending;
 
@@ -6487,7 +7389,38 @@ function DatabaseTableView({
   // redraw every row; pass rows these instead.
   const onRowDragHandlePointerDown = useStableCallback(startRowDrag);
   const onRowToggleCheckbox = useStableCallback(toggleCheckboxCell);
-  const onRowToggleSelected = useStableCallback(onToggleRowSelection);
+  const selectionAnchorRef = useRef<DatabaseDisplayedRow | null>(null);
+  function toggleRowSelection(
+    itemId: string,
+    extend = false,
+    groupId: string | null = null,
+  ) {
+    const anchor = selectionAnchorRef.current;
+    const target = { itemId, groupId };
+    selectionAnchorRef.current = target;
+    if (!extend || !anchor || selectedCount === 0) {
+      onToggleRowSelection(itemId);
+      return;
+    }
+    const displayedRows = grouped
+      ? groups.flatMap((group) =>
+          databaseGroupIsCollapsed(collapsedGroupIds, group.id)
+            ? []
+            : group.items.map((item) => ({
+                itemId: item.id,
+                groupId: group.id,
+              })),
+        )
+      : (nestedSelectableItems ?? rowItems).map((item) => ({
+          itemId: item.id,
+          groupId: null,
+        }));
+    onSetRowsSelection(
+      databaseRowSelectionRange(displayedRows, anchor, target),
+      !selectedIdSet.has(itemId),
+    );
+  }
+  const onRowToggleSelected = useStableCallback(toggleRowSelection);
   const onRowPreview = useStableCallback(onPreview);
   const onRowDeletedPreview = useStableCallback(onDeletedPreviewItem);
   const onRowTitleEditStarted = useStableCallback(onTitleFocusHandled);
@@ -6591,27 +7524,45 @@ function DatabaseTableView({
         return {
           target,
           before: cachedDocumentPropertyState(queryClient, target),
-          run: startDocumentPropertySave(queryClient, target, {
-            optimistic: false,
-          }),
+          run: startDocumentPropertySave(queryClient, target),
         };
       });
       try {
-        const response = await updateItems.mutateAsync({
-          databaseId,
-          itemIds: selectedSnapshot.map((item) => item.id),
-          propertyId: property.definition.id,
-          value: operation.value,
-        });
+        const batches = await Promise.allSettled(
+          databaseRowBatches(selectedSnapshot).map((batch) =>
+            updateItems.mutateAsync({
+              databaseId,
+              itemIds: batch.map((item) => item.id),
+              propertyId: property.definition.id,
+              value: operation.value,
+            }),
+          ),
+        );
+        const refused = batches.find((batch) => batch.status === "rejected");
+        if (refused && batches.every((batch) => batch.status === "rejected")) {
+          throw refused.reason;
+        }
+        const responses = batches.flatMap((batch) =>
+          batch.status === "fulfilled" ? [batch.value] : [],
+        );
+        const updatedCount = responses.reduce(
+          (count, response) => count + response.updated,
+          0,
+        );
+        const failedCount = selectedSnapshot.length - updatedCount;
         const samePage = !changes.some((change) => change.run.leftPage());
         const generations = new Map(
-          response.results
+          responses
+            .flatMap((response) => response.results)
             .filter((result) => result.success)
             .map((result) => [result.documentId, result.generation]),
         );
         const savedChanges = changes.filter((change) =>
           generations.has(change.target.documentId),
         );
+        for (const change of changes) {
+          if (!generations.has(change.target.documentId)) change.run.failed();
+        }
         if (
           samePage &&
           savedChanges.some(
@@ -6648,19 +7599,23 @@ function DatabaseTableView({
             },
           );
         }
-        await queryClient.invalidateQueries({
-          queryKey: [
-            "action",
-            "get-content-database",
-            { documentId: databaseDocumentId },
-          ],
-        });
-        if (response.failed > 0) {
+        if (failedCount > 0) {
+          const failedRow = responses
+            .flatMap((response) => response.results)
+            .find((result) => !result.success && result.error);
+          const rowError = failedRow
+            ? (subItemErrorMessage(failedRow.errorCode) ??
+              dependencyErrorMessage(failedRow.errorCode) ??
+              failedRow.error)
+            : undefined;
           toast.error(dbText("failedToUpdateEverySelectedRow"), {
-            description: `${response.updated} updated, ${response.failed} failed.`,
+            description: rowError
+              ? `${updatedCount} updated, ${failedCount} failed. ${rowError}`
+              : `${updatedCount} updated, ${failedCount} failed.`,
           });
         }
       } catch (err) {
+        for (const change of changes) change.run.failed();
         forgetDocumentPropertyChanges(queryClient);
         toast.error(dbText("failedToUpdateEverySelectedRow"), {
           description:
@@ -6672,18 +7627,16 @@ function DatabaseTableView({
       return;
     }
 
-    let updatedCount = 0;
-    let failedCount = 0;
-    await groupDocumentPropertyChanges(
+    const results = await groupDocumentPropertyChanges(
       queryClient,
       selectedSnapshot.map((item) => ({
         documentId: item.document.id,
         propertyId: property.definition.id,
       })),
-      async () => {
-        for (const item of selectedSnapshot) {
-          try {
-            await setProperty.mutateAsync({
+      () =>
+        Promise.allSettled(
+          selectedSnapshot.map((item) =>
+            setProperty.mutateAsync({
               documentId: item.document.id,
               propertyId: property.definition.id,
               value: databaseBulkPropertyValueForItem(
@@ -6691,29 +7644,27 @@ function DatabaseTableView({
                 property,
                 operation,
               ),
-            });
-            updatedCount += 1;
-          } catch {
-            failedCount += 1;
-          }
-        }
-      },
+            }),
+          ),
+        ),
     );
-
-    await queryClient.invalidateQueries({
-      queryKey: [
-        "action",
-        "get-content-database",
-        { documentId: databaseDocumentId },
-      ],
-    });
+    const failedCount = results.filter(
+      (result) => result.status === "rejected",
+    ).length;
+    const updatedCount = results.length - failedCount;
 
     if (failedCount > 0) {
+      const refusal = results.find((result) => result.status === "rejected");
+      const reason =
+        refusal?.status === "rejected"
+          ? dependencyErrorMessage(refusal.reason)
+          : undefined;
+      const summary =
+        updatedCount > 0
+          ? `${updatedCount} updated, ${failedCount} failed.`
+          : "No rows were updated.";
       toast.error(dbText("failedToUpdateEverySelectedRow"), {
-        description:
-          updatedCount > 0
-            ? `${updatedCount} updated, ${failedCount} failed.`
-            : "No rows were updated.",
+        description: reason ? `${summary} ${reason}` : summary,
       });
     }
   }
@@ -6723,6 +7674,7 @@ function DatabaseTableView({
       value={{
         wrapCells,
         columnWrapOverrides,
+        wrapByDefaultColumnIds,
         frozenThroughColumnId,
         onWrapColumn,
         onFreezeThrough,
@@ -6799,6 +7751,7 @@ function DatabaseTableView({
                 canRemoveSelected={canRemoveSelected}
                 properties={bulkEditableProperties}
                 selectedItems={selectedItems}
+                parentChoices={allItems}
                 duplicateDisabled={
                   isDuplicatingSelected ||
                   duplicateItems.isPending ||
@@ -6806,7 +7759,6 @@ function DatabaseTableView({
                 }
                 removeDisabled={removeItems.isPending}
                 removesFavoriteMembership={removesFavoriteMembership}
-                updateDisabled={setProperty.isPending || updateItems.isPending}
                 onClearSelection={onClearSelection}
                 onSetPropertyValue={setSelectedPropertyValue}
                 onDuplicateSelected={() => void duplicateSelectedRows()}
@@ -6831,6 +7783,7 @@ function DatabaseTableView({
               columns={dataGridColumns}
               getRowId={(item) => item.id}
               columnWidths={columnWidths}
+              className="[&_[data-data-grid-overflow-edge=end]]:z-30"
               // Below `lg` the page owns vertical scrolling: a nested 70vh
               // scroller traps the swipe and leaves the table a short window.
               scrollContainerProps={{
@@ -6894,8 +7847,19 @@ function DatabaseTableView({
                       onSortsChange={onSortsChange}
                       onFiltersChange={onFiltersChange}
                       onResize={(event) =>
-                        onResizeColumn("name", DEFAULT_NAME_COLUMN_WIDTH, event)
+                        onResizeColumn(
+                          "name",
+                          {
+                            width: columnWidth("name", columnWidths),
+                            min: databaseTableColumnSizing(
+                              columnSizings,
+                              "name",
+                            ).min,
+                          },
+                          event,
+                        )
                       }
+                      onFit={() => fitColumnToContent("name")}
                     />
                   }
                   propertyCells={properties.map((property) => {
@@ -6933,10 +7897,20 @@ function DatabaseTableView({
                         onResize={(event) =>
                           onResizeColumn(
                             property.definition.id,
-                            DEFAULT_PROPERTY_COLUMN_WIDTH,
+                            {
+                              width: columnWidth(
+                                property.definition.id,
+                                columnWidths,
+                              ),
+                              min: databaseTableColumnSizing(
+                                columnSizings,
+                                property.definition.id,
+                              ).min,
+                            },
                             event,
                           )
                         }
+                        onFit={() => fitColumnToContent(property.definition.id)}
                       />
                     );
                   })}
@@ -7013,6 +7987,7 @@ function DatabaseTableView({
                               newRowLabel={newRowLabel}
                               canCreateItems={canCreateItems}
                               focusedTitleDocumentId={focusedTitleDocumentId}
+                              previewDocumentId={previewDocumentId}
                               collapsed={databaseGroupIsCollapsed(
                                 collapsedGroupIds,
                                 group.id,
@@ -7029,20 +8004,29 @@ function DatabaseTableView({
                               onOpenPage={onRowOpenPage}
                             />
                           ))
-                        : items.map((item, index) => (
+                        : rowItems.map((item, index) => (
                             <DatabaseTableRow
                               key={item.id}
                               item={item}
+                              nesting={nesting?.rows.get(item.id) ?? null}
+                              onSubItemsOpenChange={nesting?.onOpenChange}
+                              onAddSubItem={nesting?.onAddSubItem ?? undefined}
                               databaseDocumentId={databaseDocumentId}
                               workspaceCatalog={isWorkspaceCatalog}
                               properties={properties}
                               columnWidths={columnWidths}
-                              canEdit={canEdit}
-                              canReorder={rowsAreManuallyOrdered}
+                              canEdit={
+                                canEdit &&
+                                nesting?.rows.get(item.id)?.context !== true
+                              }
+                              canReorder={rowsAreManuallyOrdered && !nesting}
                               canDragRow={rowDraggingEnabled}
-                              canMoveUp={rowsAreManuallyOrdered && index > 0}
+                              canMoveUp={
+                                rowsAreManuallyOrdered && !nesting && index > 0
+                              }
                               canMoveDown={
                                 rowsAreManuallyOrdered &&
+                                !nesting &&
                                 index < items.length - 1
                               }
                               selected={selectedIdSet.has(item.id)}
@@ -7054,6 +8038,9 @@ function DatabaseTableView({
                               }
                               startEditingTitle={
                                 focusedTitleDocumentId === item.document.id
+                              }
+                              previewOpen={
+                                previewDocumentId === item.document.id
                               }
                               onDragHandlePointerDown={
                                 onRowDragHandlePointerDown
@@ -7069,6 +8056,7 @@ function DatabaseTableView({
                               onOpenPage={onRowOpenPage}
                               onUpdateWidgetRowTitle={
                                 canEditRows &&
+                                nesting?.rows.get(item.id)?.context !== true &&
                                 !databaseItemIsSourceBacked(item, sources)
                                   ? onRowUpdateWidgetTitle
                                   : undefined
@@ -7176,375 +8164,17 @@ export function databaseViewRequiresCompleteClientDataset(args: {
   viewType: ContentDatabaseViewType;
   activeConstraintCount: number;
   grouped: boolean;
+  nested?: boolean;
   tableQueryMode?: ContentDatabaseResponse["tableQueryMode"];
 }) {
   return (
+    args.nested === true ||
     (args.viewType === "table" && args.tableQueryMode === "client-required") ||
     (args.viewType !== "table" &&
       (args.activeConstraintCount > 0 ||
         args.grouped ||
         args.viewType === "calendar" ||
         args.viewType === "timeline"))
-  );
-}
-
-export function databaseConstraintsBarIsVisible(args: {
-  forceShow: boolean;
-  constraintCount: number;
-  filterCount: number;
-  hasPersonalQueryChanges: boolean;
-}) {
-  return (
-    args.forceShow ||
-    args.constraintCount > 0 ||
-    args.filterCount > 0 ||
-    args.hasPersonalQueryChanges
-  );
-}
-
-function DatabaseActiveConstraintsBarWithMenus({
-  menus,
-  ...props
-}: Omit<
-  ComponentProps<typeof DatabaseActiveConstraintsBar>,
-  "openSortIndex" | "onSortOpenIndexChange"
-> & { menus: ConstraintMenus }) {
-  const open = useConstraintMenusState(menus);
-  return (
-    <DatabaseActiveConstraintsBar
-      {...props}
-      openSortIndex={open.sortIndex}
-      onSortOpenIndexChange={(sortIndex) => menus.set({ sortIndex })}
-    />
-  );
-}
-
-export function DatabaseActiveConstraintsBar({
-  searchQuery,
-  sorts,
-  filters,
-  properties,
-  filterFields,
-  filterState,
-  constraintCount,
-  forceShow,
-  openSortIndex,
-  hasPersonalQueryChanges,
-  savePending,
-  onSortOpenIndexChange,
-  onClearSearch,
-  onRemoveSort,
-  onSortsChange,
-  onFilterStateChange,
-  onClearAll,
-  onResetPersonalChanges,
-  onSaveForEveryone,
-}: {
-  searchQuery: string;
-  sorts: DatabaseSort[];
-  filters: DatabaseFilter[];
-  properties: DocumentProperty[];
-  filterFields: readonly FilterField<never>[];
-  filterState: FilterState;
-  constraintCount: number;
-  forceShow: boolean;
-  openSortIndex: number | null;
-  hasPersonalQueryChanges: boolean;
-  savePending: boolean;
-  onSortOpenIndexChange: (index: number | null) => void;
-  onClearSearch: () => void;
-  onRemoveSort: (index: number) => void;
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-  onFilterStateChange: (state: FilterState) => void;
-  onClearAll: () => void;
-  onResetPersonalChanges: () => void;
-  onSaveForEveryone: () => void;
-}) {
-  if (
-    !databaseConstraintsBarIsVisible({
-      forceShow,
-      constraintCount,
-      filterCount: filters.length,
-      hasPersonalQueryChanges,
-    })
-  )
-    return null;
-  const hasSearchOrSortConstraints =
-    searchQuery.trim().length > 0 || sorts.length > 0;
-  const showViewActionControls = hasPersonalQueryChanges;
-  const showClearAll = hasSearchOrSortConstraints && !hasPersonalQueryChanges;
-
-  return (
-    <ContentTableConstraintBar
-      className={DATABASE_VIEW_CONSTRAINTS_ROW_CLASS_NAME}
-      trailing={
-        showClearAll || showViewActionControls ? (
-          <>
-            {showClearAll ? (
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                className="h-7 px-2 text-xs text-muted-foreground"
-                onClick={onClearAll}
-              >
-                {dbText("clearAll")}
-              </Button>
-            ) : null}
-            {showViewActionControls ? (
-              <>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
-                  disabled={savePending}
-                  onClick={onResetPersonalChanges}
-                >
-                  {dbText("reset")}
-                </Button>
-                <div className="flex h-7 overflow-hidden rounded">
-                  <Button
-                    type="button"
-                    size="sm"
-                    className="h-7 rounded-none bg-amber-100 px-2 text-xs font-medium text-amber-900 shadow-none hover:bg-amber-200 dark:bg-amber-500/20 dark:text-amber-100 dark:hover:bg-amber-500/30"
-                    disabled={savePending}
-                    onClick={onSaveForEveryone}
-                  >
-                    {savePending ? <Spinner className="mr-1 size-3" /> : null}
-                    {dbText("saveForEveryone")}
-                  </Button>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        type="button"
-                        size="sm"
-                        className="h-7 w-7 rounded-none border-l border-amber-200 bg-amber-100 p-0 text-amber-900 shadow-none hover:bg-amber-200 dark:border-amber-500/20 dark:bg-amber-500/20 dark:text-amber-100 dark:hover:bg-amber-500/30"
-                        disabled={savePending}
-                        aria-label={dbText("saveForEveryone")}
-                      >
-                        <IconChevronDown className="size-3" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-48">
-                      <DropdownMenuItem
-                        onSelect={(event) => {
-                          event.preventDefault();
-                          onSaveForEveryone();
-                        }}
-                      >
-                        {dbText("saveForEveryone")}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-              </>
-            ) : null}
-          </>
-        ) : undefined
-      }
-    >
-      {sorts.map((sort, index) => (
-        <DatabaseInlineSortControl
-          key={`${sort.key}-${index}`}
-          sort={sort}
-          sortIndex={index}
-          sorts={sorts}
-          properties={properties}
-          open={openSortIndex === index}
-          showUnsavedIndicator={hasPersonalQueryChanges}
-          onOpenChange={(open) => onSortOpenIndexChange(open ? index : null)}
-          onSortsChange={onSortsChange}
-          onRemove={() => onRemoveSort(index)}
-        />
-      ))}
-      {sorts.length > 0 ? (
-        <div aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-border" />
-      ) : null}
-      <FilterBar
-        fields={filterFields}
-        state={filterState}
-        onChange={onFilterStateChange}
-        nestedGroups
-        groupMode="and"
-        clearable={false}
-      />
-      {searchQuery.trim() ? (
-        <ContentTableConstraintChip
-          icon={<IconSearch className="size-3.5" />}
-          label={`Search: ${searchQuery.trim()}`}
-          removeLabel={`Remove Search: ${searchQuery.trim()}`}
-          onRemove={onClearSearch}
-        />
-      ) : null}
-    </ContentTableConstraintBar>
-  );
-}
-
-function DatabaseInlineSortControl({
-  sort,
-  sortIndex,
-  sorts,
-  properties,
-  open,
-  showUnsavedIndicator,
-  onOpenChange,
-  onSortsChange,
-  onRemove,
-}: {
-  sort: DatabaseSort;
-  sortIndex: number;
-  sorts: DatabaseSort[];
-  properties: DocumentProperty[];
-  open: boolean;
-  showUnsavedIndicator: boolean;
-  onOpenChange: (open: boolean) => void;
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-  onRemove: () => void;
-}) {
-  function updateSort(next: Partial<DatabaseSort>) {
-    const nextSorts = [...sorts];
-    nextSorts[sortIndex] = {
-      ...(nextSorts[sortIndex] ?? defaultDatabaseSort()),
-      ...next,
-    };
-    onSortsChange(nextSorts);
-  }
-
-  const existingSortKeys = useMemo(
-    () => new Set(sorts.map((candidate) => candidate.key)),
-    [sorts],
-  );
-
-  function addSortForField(key: "name" | (string & {}), label: string) {
-    onSortsChange([...sorts, { key, label, direction: "asc" }]);
-  }
-
-  const sortType = databaseSortPropertyType(sort.key, properties);
-  const directionLabel = databaseSortDirectionLabel(
-    sort.direction,
-    sort.key,
-    sortType,
-  );
-
-  return (
-    <DropdownMenu open={open} onOpenChange={onOpenChange}>
-      <DropdownMenuTrigger asChild>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className={cn(
-            "relative h-7 max-w-[16rem] rounded border border-database-chip/30 bg-database-chip/10 px-2 text-xs font-normal text-database-chip-foreground shadow-none hover:bg-database-chip/15 focus-visible:border-database-blue/40 focus-visible:ring-database-blue/25 dark:border-database-chip/35 dark:bg-database-chip/15 dark:hover:bg-database-chip/20",
-            open && "border-database-blue/40 bg-database-blue/15",
-          )}
-        >
-          {sort.direction === "asc" ? (
-            <IconArrowUp aria-hidden className="size-3.5 shrink-0" />
-          ) : (
-            <IconArrowDown aria-hidden className="size-3.5 shrink-0" />
-          )}
-          <span className="min-w-0 truncate">{sort.label}</span>
-          <span className="sr-only">{`, ${directionLabel}`}</span>
-          <IconChevronDown className="ml-1 size-3 shrink-0 text-muted-foreground" />
-          {showUnsavedIndicator ? (
-            <span
-              aria-hidden="true"
-              className="absolute -right-0.5 -top-0.5 size-1.5 rounded-full border border-background bg-amber-500"
-            />
-          ) : null}
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        className="w-100 max-w-[calc(100vw-2rem)] p-0"
-      >
-        <div
-          className="grid gap-1 p-1"
-          onKeyDown={(event) => event.stopPropagation()}
-        >
-          {/* The direction keeps its full label ("Unchecked → checked");
-              the property name truncates to make room. */}
-          <div className="flex min-w-0 items-center gap-0.5">
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger className="min-w-22 flex-1 [&>span:last-child]:hidden">
-                <SortFieldIcon sort={sort} properties={properties} />
-                <span className="min-w-0 flex-1 truncate">{sort.label}</span>
-                <IconChevronDown className="ml-1 size-3 shrink-0 text-muted-foreground" />
-              </DropdownMenuSubTrigger>
-              <DatabasePropertyPickerSubContent
-                properties={properties}
-                selectedKey={sort.key}
-                includeName
-                onSelect={(key, label) => updateSort({ key, label })}
-              />
-            </DropdownMenuSub>
-
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger className="min-w-0 flex-initial [&>span:last-child]:hidden">
-                <span className="min-w-0 flex-1 truncate">
-                  {directionLabel}
-                </span>
-                <IconChevronDown className="ml-1 size-3 shrink-0 text-muted-foreground" />
-              </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent className="min-w-40">
-                {(["asc", "desc"] as const).map((direction) => (
-                  <DropdownMenuItem
-                    key={direction}
-                    onSelect={(event) => {
-                      event.preventDefault();
-                      updateSort({ direction });
-                    }}
-                  >
-                    <span className="flex-1 whitespace-nowrap">
-                      {databaseSortDirectionLabel(
-                        direction,
-                        sort.key,
-                        sortType,
-                      )}
-                    </span>
-                    {sort.direction === direction ? (
-                      <IconCheck className="size-4 text-muted-foreground" />
-                    ) : null}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
-
-            <button
-              type="button"
-              aria-label={`Remove ${sort.label} sort`}
-              className="flex size-8 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
-              onClick={onRemove}
-            >
-              <IconX className="size-4" />
-            </button>
-          </div>
-
-          <DropdownMenuSeparator />
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger className="[&>svg:last-child]:hidden">
-              <span className="flex-1">{dbText("addSort")}</span>
-            </DropdownMenuSubTrigger>
-            <DatabasePropertyPickerSubContent
-              properties={properties}
-              includeName
-              excludeKeys={existingSortKeys}
-              placeholder={dbText("searchForAProperty")}
-              onSelect={addSortForField}
-            />
-          </DropdownMenuSub>
-          <DropdownMenuItem
-            onSelect={(event) => {
-              event.preventDefault();
-              onRemove();
-            }}
-          >
-            {dbText("deleteSort")}
-          </DropdownMenuItem>
-        </div>
-      </DropdownMenuContent>
-    </DropdownMenu>
   );
 }
 
@@ -7630,6 +8260,7 @@ function sourceNavTitle(
 }
 
 function DatabaseSettingsPanelSheet({
+  container,
   open,
   triggerRef,
   panel,
@@ -7646,6 +8277,8 @@ function DatabaseSettingsPanelSheet({
   sources,
   hiddenCount,
   groupIds,
+  subItems,
+  dependencies,
   onClose,
   onPanelChange,
   onAttachBuilderSource,
@@ -7674,6 +8307,7 @@ function DatabaseSettingsPanelSheet({
   onHideEmptyGroupsChange,
   onGroupsCollapsedChange,
 }: {
+  container?: HTMLElement | null;
   open: boolean;
   triggerRef: { current: HTMLButtonElement | null };
   panel: DatabaseSettingsPanel;
@@ -7690,6 +8324,8 @@ function DatabaseSettingsPanelSheet({
   sources: ContentDatabaseSource[];
   hiddenCount: number;
   groupIds: string[];
+  subItems: DatabaseSubItemsSetting | null;
+  dependencies: DatabaseSubItemsSetting | null;
   onClose: () => void;
   onPanelChange: (panel: DatabaseSettingsPanel) => void;
   onAttachBuilderSource: (
@@ -7801,10 +8437,11 @@ function DatabaseSettingsPanelSheet({
     >
       <SheetContent
         side="right"
+        container={container}
         showOverlay={false}
         showClose={false}
         aria-describedby={undefined}
-        className="bottom-0 top-12 z-40 flex h-auto w-[320px] max-w-[calc(100vw-1rem)] flex-col gap-0 p-0 sm:max-w-[calc(100vw-1rem)]"
+        className="bottom-0 top-12 z-40 flex h-auto w-[320px] max-w-[calc(100%-1rem)] flex-col gap-0 p-0 sm:max-w-[calc(100%-1rem)]"
         onInteractOutside={(event) => event.preventDefault()}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
@@ -7812,6 +8449,7 @@ function DatabaseSettingsPanelSheet({
           if (
             activeElement instanceof HTMLElement &&
             activeElement !== window.document.body &&
+            activeElement !== container &&
             event.target instanceof HTMLElement &&
             !event.target.contains(activeElement)
           ) {
@@ -7854,6 +8492,8 @@ function DatabaseSettingsPanelSheet({
               sourceCount={sources.length || (source ? 1 : 0)}
               propertyCount={properties.length}
               hiddenCount={hiddenCount}
+              subItems={subItems}
+              dependencies={dependencies}
               onPanelChange={onPanelChange}
             />
           ) : panel === "source" ? (
@@ -7941,12 +8581,20 @@ function databaseSettingsPanelTitle(panel: DatabaseSettingsPanel) {
   return "Collection settings";
 }
 
+type DatabaseSubItemsSetting = {
+  checked: boolean;
+  disabled: boolean;
+  onCheckedChange: (nested: boolean) => void;
+};
+
 function DatabaseSettingsMainPanel({
   activeView,
   source,
   sourceCount,
   propertyCount,
   hiddenCount,
+  subItems,
+  dependencies,
   onPanelChange,
 }: {
   activeView: ContentDatabaseView;
@@ -7954,6 +8602,8 @@ function DatabaseSettingsMainPanel({
   sourceCount: number;
   propertyCount: number;
   hiddenCount: number;
+  subItems: DatabaseSubItemsSetting | null;
+  dependencies: DatabaseSubItemsSetting | null;
   onPanelChange: (panel: DatabaseSettingsPanel) => void;
 }) {
   const groupLabel = activeView.groupByPropertyId ? "On" : "";
@@ -8000,6 +8650,22 @@ function DatabaseSettingsMainPanel({
           value={groupLabel}
           onClick={() => onPanelChange("group")}
         />
+        {subItems ? (
+          <DatabaseSettingsSwitch
+            label={dbText("subItems")}
+            checked={subItems.checked}
+            disabled={subItems.disabled}
+            onCheckedChange={subItems.onCheckedChange}
+          />
+        ) : null}
+        {dependencies ? (
+          <DatabaseSettingsSwitch
+            label={dbText("dependencies")}
+            checked={dependencies.checked}
+            disabled={dependencies.disabled}
+            onCheckedChange={dependencies.onCheckedChange}
+          />
+        ) : null}
       </div>
     </div>
   );
@@ -9674,7 +10340,7 @@ export function builderMissingRequiredFields(
 ) {
   if (
     source?.sourceType !== "builder-cms" ||
-    source.sourceTable !== "agent-native-blog-article-test"
+    !isBuilderCmsWritableModel(source.sourceTable)
   ) {
     return [];
   }
@@ -10865,150 +11531,6 @@ export function databasePropertyPickerItems(
   );
 }
 
-function DatabasePropertyPickerSearch({
-  value,
-  onChange,
-  placeholder = dbText("searchProperties"),
-}: {
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-}) {
-  return (
-    <div className="border-b border-border/70 p-1">
-      <div className="flex h-8 items-center gap-2 rounded border border-input bg-background px-2">
-        <IconSearch className="size-3.5 shrink-0 text-muted-foreground" />
-        <Input
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          onKeyDown={(event) => event.stopPropagation()}
-          placeholder={placeholder}
-          aria-label={placeholder}
-          className="h-6 border-0 bg-transparent px-0 text-xs shadow-none focus-visible:ring-0"
-        />
-      </div>
-    </div>
-  );
-}
-
-function DatabasePropertyPickerItem({
-  item,
-  selected,
-  onSelect,
-  closeOnSelect = false,
-}: {
-  item: DatabasePropertyPickerOption;
-  selected: boolean;
-  onSelect: (key: string, label: string) => void;
-  closeOnSelect?: boolean;
-}) {
-  const Icon = item.type === "name" ? IconFileText : TYPE_ICONS[item.type];
-  return (
-    <DropdownMenuItem
-      onSelect={(event) => {
-        if (!closeOnSelect) event.preventDefault();
-        onSelect(item.key, item.label);
-      }}
-    >
-      <Icon className="mr-2 size-4 text-muted-foreground" />
-      <span className="min-w-0 flex-1 truncate">{item.label}</span>
-      {selected ? <IconCheck className="size-4 text-muted-foreground" /> : null}
-    </DropdownMenuItem>
-  );
-}
-
-function DatabasePropertyPickerMenuItems({
-  properties,
-  selectedKey,
-  includeName,
-  placeholder,
-  closeOnSelect,
-  onSelect,
-}: {
-  properties: DocumentProperty[];
-  selectedKey?: string;
-  includeName?: boolean;
-  placeholder?: string;
-  closeOnSelect?: boolean;
-  onSelect: (key: string, label: string) => void;
-}) {
-  const [query, setQuery] = useState("");
-  const items = databasePropertyPickerItems(properties, query, {
-    includeName,
-  });
-
-  return (
-    <>
-      <DatabasePropertyPickerSearch
-        value={query}
-        onChange={setQuery}
-        placeholder={placeholder}
-      />
-      <div className="max-h-72 overflow-auto p-1">
-        {items.map((item) => (
-          <DatabasePropertyPickerItem
-            key={item.key}
-            item={item}
-            selected={selectedKey === item.key}
-            closeOnSelect={closeOnSelect}
-            onSelect={onSelect}
-          />
-        ))}
-        {items.length === 0 ? (
-          <div className="px-2 py-1.5 text-xs text-muted-foreground">
-            {dbText("noPropertiesFound")}
-          </div>
-        ) : null}
-      </div>
-    </>
-  );
-}
-
-function DatabasePropertyPickerSubContent({
-  properties,
-  selectedKey,
-  includeName,
-  excludeKeys,
-  placeholder,
-  onSelect,
-}: {
-  properties: DocumentProperty[];
-  selectedKey?: string;
-  includeName?: boolean;
-  excludeKeys?: ReadonlySet<string>;
-  placeholder?: string;
-  onSelect: (key: string, label: string) => void;
-}) {
-  const [query, setQuery] = useState("");
-  const items = databasePropertyPickerItems(properties, query, {
-    includeName,
-    excludeKeys,
-  });
-
-  return (
-    <DropdownMenuSubContent className="max-h-80 w-64 overflow-auto">
-      <DatabasePropertyPickerSearch
-        value={query}
-        onChange={setQuery}
-        placeholder={placeholder}
-      />
-      {items.map((item) => (
-        <DatabasePropertyPickerItem
-          key={item.key}
-          item={item}
-          selected={selectedKey === item.key}
-          onSelect={onSelect}
-        />
-      ))}
-      {items.length === 0 ? (
-        <div className="px-2 py-1.5 text-xs text-muted-foreground">
-          {dbText("noPropertiesFound")}
-        </div>
-      ) : null}
-    </DropdownMenuSubContent>
-  );
-}
-
 function databaseOpenPagesInLabel(value: ContentDatabaseOpenPagesIn) {
   return value === "full_page" ? "Full page" : "Side preview";
 }
@@ -11370,6 +11892,8 @@ function databaseCalculationDateRangeDays(startKey: string, endKey: string) {
   return Math.max(0, Math.round((end - start) / 86_400_000));
 }
 
+const FILTER_IN_THE_WAY_ROWS = 3;
+
 export function databaseViewHasNoMatchingPages(
   visibleCount: number,
   hasSearch: boolean,
@@ -11387,14 +11911,19 @@ export function DatabaseNoMatchingPages({
   className?: string;
   onClear: () => void;
 }) {
+  const inTheWay = useFilterInTheWay();
   return (
     <div
       className={cn(
-        "flex min-h-16 flex-wrap items-center justify-between gap-2 px-2 py-3 text-sm text-muted-foreground",
+        "flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2 px-2 py-3 text-sm text-muted-foreground",
         className,
       )}
     >
-      <span>{label}</span>
+      {inTheWay ? (
+        <DatabaseFilterInTheWay way={inTheWay} />
+      ) : (
+        <span>{label}</span>
+      )}
       <Button
         type="button"
         size="sm"
@@ -12007,6 +12536,7 @@ function DatabaseBoardView({
     databaseDocumentId,
     databaseId,
   );
+  const t = useT();
   const canCreateGroup =
     canEdit && !!groupProperty && databaseBoardCanCreateGroup(groupProperty);
 
@@ -12038,6 +12568,7 @@ function DatabaseBoardView({
       type: groupProperty.definition.type,
       visibility: groupProperty.definition.visibility,
       options: { options: [...options, option] },
+      ...propertyReadPrecondition(groupProperty.definition),
     });
   }
 
@@ -12052,6 +12583,7 @@ function DatabaseBoardView({
       type: property.definition.type,
       visibility: property.definition.visibility,
       options,
+      ...propertyReadPrecondition(property.definition),
     });
   }
 
@@ -12081,7 +12613,19 @@ function DatabaseBoardView({
     const options = group.property.definition.options.options ?? [];
     const nextOptions = removePropertyOption(options, option.id);
     if (nextOptions === options) return;
-    await configureGroupProperty(group.property, { options: nextOptions });
+    try {
+      await configureGroupProperty(group.property, { options: nextOptions });
+    } catch (error) {
+      if (isStalePropertyRead(error)) return;
+      reportWriteFailure(error, {
+        label: optionRemovalErrorMessage(error, {
+          inUse: t("editor.properties.optionInUse", { name: option.name }),
+          keptByRule: t("editor.properties.optionKeptByRule", {
+            name: option.name,
+          }),
+        }),
+      });
+    }
   }
 
   return (
@@ -12850,7 +13394,7 @@ function DatabaseBlankDefaultRows({
           key={index}
           className="grid h-8 border-t border-border/30"
           propertyIds={[]}
-          widths={{ name: DEFAULT_NAME_COLUMN_WIDTH }}
+          widths={{ name: DATABASE_NAME_COLUMN_DEFAULT_WIDTH }}
           actionWidth={actionColumnWidth}
           nameCell={<span />}
           propertyCells={[]}
@@ -12867,10 +13411,14 @@ export function databaseGridColumns(
   columnWidths: Record<string, number> = {},
   actionColumnWidth = ACTION_COLUMN_WIDTH,
 ) {
+  const widths = databaseTableColumnWidths(
+    databaseTableColumnSizings(properties),
+    columnWidths,
+  );
   return [
-    `${columnWidth("name", columnWidths)}px`,
+    `${columnWidth("name", widths)}px`,
     ...properties.map(
-      (property) => `${columnWidth(property.definition.id, columnWidths)}px`,
+      (property) => `${columnWidth(property.definition.id, widths)}px`,
     ),
     canEdit ? `${actionColumnWidth}px` : "",
   ]
@@ -12879,22 +13427,11 @@ export function databaseGridColumns(
 }
 
 function columnWidth(key: ColumnKey, columnWidths: Record<string, number>) {
-  return clampColumnWidth(
+  return (
     columnWidths[key] ??
-      (key === "name"
-        ? DEFAULT_NAME_COLUMN_WIDTH
-        : DEFAULT_PROPERTY_COLUMN_WIDTH),
-    key,
-  );
-}
-
-function clampColumnWidth(width: number, key?: ColumnKey) {
-  return Math.min(
-    MAX_COLUMN_WIDTH,
-    Math.max(
-      key === "name" ? MIN_NAME_COLUMN_WIDTH : MIN_COLUMN_WIDTH,
-      Math.round(width),
-    ),
+    (key === "name"
+      ? DATABASE_NAME_COLUMN_DEFAULT_WIDTH
+      : DATABASE_PROPERTY_COLUMN_DEFAULT_WIDTH)
   );
 }
 
@@ -12940,6 +13477,7 @@ export function createDatabaseView(
     openPagesIn: normalizeClientDatabaseOpenPagesIn(values.openPagesIn),
     formQuestions: normalizeClientDatabaseFormQuestions(values.formQuestions),
     ...contentDatabaseItemLayoutField(values.itemLayout),
+    ...databaseViewSubItemFields(values),
   };
 }
 
@@ -13029,10 +13567,20 @@ export function requestedDatabaseViewId(
 export function databaseViewSelectionSearchParam(
   databaseId: string,
   renderMode: "page" | "inline",
+  linkedViewsKey: string | null = null,
 ) {
+  if (linkedViewsKey) {
+    return `${DATABASE_VIEW_SELECTION_SEARCH_PARAM}:${databaseId}:${linkedViewsKey}`;
+  }
   return renderMode === "page"
     ? DATABASE_VIEW_SELECTION_SEARCH_PARAM
     : `${DATABASE_VIEW_SELECTION_SEARCH_PARAM}:${databaseId}`;
+}
+
+export function linkedDatabaseViewsSaveKey(
+  viewConfig: Pick<ContentDatabaseViewConfig, "views">,
+) {
+  return JSON.stringify(viewConfig.views);
 }
 
 export function databaseSearchParamsWithSelectedView(
@@ -13210,6 +13758,7 @@ export function duplicateDatabaseView(
       openPagesIn: view.openPagesIn,
       formQuestions: view.formQuestions,
       itemLayout: view.itemLayout,
+      ...databaseViewSubItemFields(view),
     },
     view.type,
   );
@@ -13353,6 +13902,7 @@ function normalizeClientDatabaseView(
       openPagesIn: normalizeClientDatabaseOpenPagesIn(value.openPagesIn),
       formQuestions: normalizeClientDatabaseFormQuestions(value.formQuestions),
       itemLayout: value.itemLayout,
+      ...databaseViewSubItemFields(value),
     },
     type,
   );
@@ -13650,7 +14200,7 @@ function isTablePropertyVisible(
   });
 }
 
-function databaseTableCellDisplayValue(
+export function databaseTableCellDisplayValue(
   property: DocumentProperty,
   item?: Pick<ContentDatabaseItem, "bodyHydration" | "document">,
   wrapCells = false,
@@ -13673,10 +14223,6 @@ function databaseTableCellDisplayValue(
     );
   }
 
-  if (isEmptyPropertyValue(property.value)) {
-    return <span aria-hidden="true">&nbsp;</span>;
-  }
-
   if (property.definition.type === "checkbox") {
     const checked = property.value === true;
     return (
@@ -13692,6 +14238,10 @@ function databaseTableCellDisplayValue(
         {checked ? <IconCheck className="size-3" /> : null}
       </span>
     );
+  }
+
+  if (isEmptyPropertyValue(property.value)) {
+    return <span aria-hidden="true">&nbsp;</span>;
   }
 
   return displayValue(property, undefined, wrapCells ? "wrapped" : "compact", {
@@ -14632,6 +15182,7 @@ function DatabaseViewTabs({
   viewConfig,
   canEdit,
   onViewConfigChange,
+  onCreateFormView,
   onViewIconChange,
   onViewSelect,
   viewLink,
@@ -14640,6 +15191,7 @@ function DatabaseViewTabs({
   viewConfig: ContentDatabaseViewConfig;
   canEdit: boolean;
   onViewConfigChange: (viewConfig: ContentDatabaseViewConfig) => void;
+  onCreateFormView?: (name: string) => void;
   onViewIconChange: (
     viewId: string,
     icon: ContentDatabaseView["icon"],
@@ -14678,9 +15230,13 @@ function DatabaseViewTabs({
 
   function createView(type: ContentDatabaseViewType) {
     const defaultName = databaseViewDefaultName(type);
-    onViewConfigChange(
-      addDatabaseView(normalized, newViewName || defaultName, type),
-    );
+    if (type === "form" && onCreateFormView) {
+      onCreateFormView(newViewName || defaultName);
+    } else {
+      onViewConfigChange(
+        addDatabaseView(normalized, newViewName || defaultName, type),
+      );
+    }
     setNewViewName("");
     setAddViewOpen(false);
   }
@@ -14820,7 +15376,7 @@ function DatabaseViewTabs({
   // `flex-auto`, not `flex-1`: a zero basis let the toolbar keep the tabs'
   // line on phones and squeezed every view into a ~150px scroller.
   return (
-    <div className="group/viewtabs relative flex min-w-0 flex-auto items-center gap-1 overflow-x-auto">
+    <div className="group/viewtabs relative flex min-w-0 flex-auto items-center gap-1 overflow-x-auto [scrollbar-width:none] sm:pe-4 sm:[mask-image:linear-gradient(to_left,transparent,black_1rem)] sm:rtl:[mask-image:linear-gradient(to_right,transparent,black_1rem)] [&::-webkit-scrollbar]:hidden">
       <DatabaseDragPreview preview={dragPreview} />
       {normalized.views.map((view) => {
         const active = view.id === normalized.activeViewId;
@@ -15103,6 +15659,7 @@ function DatabaseNameHeader({
   onSortsChange,
   onFiltersChange,
   onResize,
+  onFit,
 }: {
   readOnlyPresentation?: boolean;
   canEdit: boolean;
@@ -15114,6 +15671,7 @@ function DatabaseNameHeader({
   sorts: DatabaseSort[];
   filters: DatabaseFilter[];
   source: ContentDatabaseSource | null;
+  onFit: () => void;
   onSortsChange: (sorts: DatabaseSort[]) => void;
   onFiltersChange: (filters: DatabaseFilter[]) => void;
   onResize: (event: ReactPointerEvent) => void;
@@ -15181,6 +15739,7 @@ function DatabaseNameHeader({
           <ColumnResizeHandle
             label={dbText("resizeNameColumn")}
             onPointerDown={onResize}
+            onFit={onFit}
           />
         </>
       )}
@@ -15195,10 +15754,10 @@ export function DatabaseSelectionBar({
   canRemoveSelected,
   properties,
   selectedItems,
+  parentChoices = [],
   duplicateDisabled,
   removeDisabled,
   removesFavoriteMembership,
-  updateDisabled,
   onClearSelection,
   onSetPropertyValue,
   onDuplicateSelected,
@@ -15210,10 +15769,10 @@ export function DatabaseSelectionBar({
   canRemoveSelected: boolean;
   properties: DocumentProperty[];
   selectedItems: ContentDatabaseItem[];
+  parentChoices?: ContentDatabaseItem[];
   duplicateDisabled: boolean;
   removeDisabled: boolean;
   removesFavoriteMembership: boolean;
-  updateDisabled: boolean;
   onClearSelection: () => void;
   onSetPropertyValue: (
     property: DocumentProperty,
@@ -15229,7 +15788,8 @@ export function DatabaseSelectionBar({
           properties={properties}
           selectedCount={selectedCount}
           selectedItems={selectedItems}
-          disabled={updateDisabled || properties.length === 0}
+          parentChoices={parentChoices}
+          disabled={properties.length === 0}
           onSetPropertyValue={onSetPropertyValue}
         />
       ) : null}
@@ -15284,12 +15844,14 @@ function DatabaseBulkEditPopover({
   properties,
   selectedCount,
   selectedItems,
+  parentChoices,
   disabled,
   onSetPropertyValue,
 }: {
   properties: DocumentProperty[];
   selectedCount: number;
   selectedItems: ContentDatabaseItem[];
+  parentChoices: ContentDatabaseItem[];
   disabled: boolean;
   onSetPropertyValue: (
     property: DocumentProperty,
@@ -15312,12 +15874,12 @@ function DatabaseBulkEditPopover({
     setSelectedPropertyId(properties[0].definition.id);
   }, [open, properties, selectedProperty]);
 
-  async function applyValue(
+  function applyValue(
     property: DocumentProperty,
     operation: DatabaseBulkPropertyValueOperation,
   ) {
-    await onSetPropertyValue(property, operation);
     setOpen(false);
+    return onSetPropertyValue(property, operation);
   }
 
   return (
@@ -15368,6 +15930,7 @@ function DatabaseBulkEditPopover({
                 <DatabaseBulkPropertyValueEditor
                   property={selectedProperty}
                   selectedItems={selectedItems}
+                  parentChoices={parentChoices}
                   disabled={disabled}
                   onApply={(value) => applyValue(selectedProperty, value)}
                   onCancel={() => setOpen(false)}
@@ -15388,17 +15951,42 @@ function DatabaseBulkEditPopover({
 function DatabaseBulkPropertyValueEditor({
   property,
   selectedItems,
+  parentChoices,
   disabled,
   onApply,
   onCancel,
 }: {
   property: DocumentProperty;
   selectedItems: ContentDatabaseItem[];
+  parentChoices: ContentDatabaseItem[];
   disabled: boolean;
   onApply: (operation: DatabaseBulkPropertyValueOperation) => Promise<void>;
   onCancel: () => void;
 }) {
   const type = property.definition.type;
+
+  if (isSubItemsParentProperty(property.definition)) {
+    return (
+      <DatabaseBulkParentValueEditor
+        choices={parentChoices}
+        selectedItems={selectedItems}
+        disabled={disabled}
+        onApply={onApply}
+      />
+    );
+  }
+
+  if (isBlockedByProperty(property.definition)) {
+    return (
+      <DatabaseBulkParentValueEditor
+        choices={parentChoices}
+        selectedItems={selectedItems}
+        disabled={disabled}
+        blockedBy
+        onApply={onApply}
+      />
+    );
+  }
 
   if (type === "checkbox") {
     return (
@@ -15468,6 +16056,86 @@ function DatabaseBulkPropertyValueEditor({
       onApply={onApply}
       onCancel={onCancel}
     />
+  );
+}
+
+function DatabaseBulkParentValueEditor({
+  choices,
+  selectedItems,
+  disabled,
+  blockedBy = false,
+  onApply,
+}: {
+  choices: ContentDatabaseItem[];
+  selectedItems: ContentDatabaseItem[];
+  disabled: boolean;
+  blockedBy?: boolean;
+  onApply: (operation: DatabaseBulkPropertyValueOperation) => Promise<void>;
+}) {
+  const searchLabel = blockedBy
+    ? dbText("searchForABlocker")
+    : dbText("searchForAParent");
+  const [query, setQuery] = useState("");
+  const selectedIds = new Set(selectedItems.map((item) => item.document.id));
+  const wanted = query.trim().toLowerCase();
+  const matches = choices
+    .filter(
+      (item) =>
+        !selectedIds.has(item.document.id) &&
+        (item.document.title || "Untitled").toLowerCase().includes(wanted),
+    )
+    .slice(0, 50);
+  return (
+    <div className="grid gap-2">
+      <Input
+        value={query}
+        aria-label={searchLabel}
+        placeholder={searchLabel}
+        className="h-8 text-sm"
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      <div className="grid max-h-48 gap-0.5 overflow-auto">
+        {matches.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            disabled={disabled}
+            className="flex h-8 min-w-0 items-center gap-2 rounded px-2 text-left text-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            onClick={() =>
+              void onApply(
+                blockedBy
+                  ? { kind: "multi_select_add", optionIds: [item.document.id] }
+                  : { kind: "set", value: [item.document.id] },
+              )
+            }
+          >
+            <DatabaseItemPageIcon
+              document={item.document}
+              className="size-4 text-sm"
+              fallbackClassName="size-4"
+            />
+            <span className="truncate">
+              {item.document.title || "Untitled"}
+            </span>
+          </button>
+        ))}
+        {matches.length === 0 ? (
+          <div className="px-2 py-3 text-sm text-muted-foreground">
+            {dbText("noMatchingPages")}
+          </div>
+        ) : null}
+      </div>
+      <Button
+        type="button"
+        size="sm"
+        variant="ghost"
+        className="justify-start"
+        disabled={disabled}
+        onClick={() => void onApply({ kind: "set", value: null })}
+      >
+        {blockedBy ? dbText("clearBlockedBy") : dbText("removeParent")}
+      </Button>
+    </div>
   );
 }
 
@@ -15876,10 +16544,6 @@ function DatabaseBulkOptionPill({
   );
 }
 
-// Below this width a type icon leaves a column room for one or two letters of
-// its name, so the name takes the icon's space.
-const NARROW_PROPERTY_HEADER_WIDTH = 128;
-
 /** Shows a column's full name while its header label is cut off. */
 function useTruncatedHeaderTooltip() {
   const ref = useRef<HTMLDivElement>(null);
@@ -15916,6 +16580,7 @@ function DatabasePropertyHeader({
   onPropertyHiddenChange,
   onPointerDown,
   onResize,
+  onFit,
   onMoveLeft,
   onMoveRight,
 }: {
@@ -15934,13 +16599,18 @@ function DatabasePropertyHeader({
   onPropertyHiddenChange: (propertyId: string, hidden: boolean) => void;
   onPointerDown: (event: ReactPointerEvent<HTMLElement>) => void;
   onResize: (event: ReactPointerEvent) => void;
+  onFit: () => void;
   onMoveLeft?: () => void;
   onMoveRight?: () => void;
 }) {
   const t = useT();
   const Icon = TYPE_ICONS[property.definition.type];
   const canReorder = canEdit;
-  const narrow = width < NARROW_PROPERTY_HEADER_WIDTH;
+  const iconOnly = width < DATABASE_ICON_ONLY_HEADER_WIDTH;
+  const narrow = width < DATABASE_NARROW_HEADER_WIDTH;
+  const hideIcon = narrow && !iconOnly;
+  const numeric = property.definition.type === "number";
+  const openFillWithAi = useColumnFillMenu(property);
   const nameTooltip = useTruncatedHeaderTooltip();
   const columnState = databaseColumnHeaderState(
     sorts,
@@ -15962,19 +16632,30 @@ function DatabasePropertyHeader({
           )}
         >
           <DatabaseDropIndicator side={dropSide} />
-          {canReorder && !readOnlyPresentation && (
+          {canReorder && !readOnlyPresentation && !iconOnly && (
             <span
               aria-hidden="true"
-              className="flex size-4 shrink-0 cursor-grab items-center justify-center text-muted-foreground/50 active:cursor-grabbing"
+              className="flex size-4 shrink-0 cursor-grab items-center justify-center text-muted-foreground/50 opacity-0 transition-opacity active:cursor-grabbing group-hover:opacity-100 group-focus-within:opacity-100 [@media(any-hover:none)]:opacity-100"
               onPointerDown={onPointerDown}
             >
               <IconGripVertical className="size-3.5" />
             </span>
           )}
           {readOnlyPresentation ? (
-            <div className="flex h-7 min-w-0 flex-1 items-center gap-2 rounded px-1 text-xs text-muted-foreground">
-              <Icon className={cn("size-4 shrink-0", narrow && "hidden")} />
-              <span className="truncate">{property.definition.name}</span>
+            <div
+              className={cn(
+                "flex h-7 min-w-0 flex-1 items-center gap-2 rounded px-1 text-xs text-muted-foreground",
+                numeric && !iconOnly && "justify-end",
+                iconOnly && "justify-center overflow-hidden px-0",
+              )}
+            >
+              <Icon className={cn("size-4 shrink-0", hideIcon && "hidden")} />
+              <span
+                className={cn("truncate", iconOnly && "sr-only")}
+                data-property-label=""
+              >
+                {property.definition.name}
+              </span>
               <DatabaseColumnStateIndicators
                 state={columnState}
                 columnKey={property.definition.id}
@@ -15992,8 +16673,11 @@ function DatabasePropertyHeader({
               triggerClassName={cn(
                 "h-full min-w-0 flex-1 rounded-none text-xs text-muted-foreground",
                 narrow && "gap-1",
+                numeric && !iconOnly && "justify-end",
+                iconOnly && "justify-center overflow-hidden px-0",
               )}
-              iconClassName={narrow ? "hidden" : undefined}
+              iconClassName={hideIcon ? "hidden" : undefined}
+              labelClassName={iconOnly ? "sr-only" : undefined}
               triggerTrailing={
                 <DatabaseColumnStateIndicators
                   state={columnState}
@@ -16013,6 +16697,7 @@ function DatabasePropertyHeader({
               onHide={() =>
                 onPropertyHiddenChange(property.definition.id, true)
               }
+              onFillWithAi={openFillWithAi}
             />
           ) : (
             <DropdownMenu>
@@ -16025,10 +16710,17 @@ function DatabasePropertyHeader({
                   className={cn(
                     "flex h-7 min-w-0 flex-1 items-center gap-2 rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     narrow && "gap-1",
+                    numeric && !iconOnly && "justify-end",
+                    iconOnly && "justify-center overflow-hidden px-0",
                   )}
                 >
-                  <Icon className={cn("size-4 shrink-0", narrow && "hidden")} />
-                  <span className="truncate" data-property-label="">
+                  <Icon
+                    className={cn("size-4 shrink-0", hideIcon && "hidden")}
+                  />
+                  <span
+                    className={cn("truncate", iconOnly && "sr-only")}
+                    data-property-label=""
+                  >
                     {property.definition.name}
                   </span>
                   <DatabaseColumnStateIndicators
@@ -16053,9 +16745,17 @@ function DatabasePropertyHeader({
             </DropdownMenu>
           )}
           {!readOnlyPresentation ? (
+            <ColumnFillHeaderStatus
+              property={property}
+              width={width}
+              narrow={narrow}
+            />
+          ) : null}
+          {!readOnlyPresentation ? (
             <ColumnResizeHandle
               label={`Resize ${property.definition.name} column`}
               onPointerDown={onResize}
+              onFit={onFit}
             />
           ) : null}
         </div>
@@ -16107,20 +16807,26 @@ function DatabaseColumnStateIndicators({
   );
 }
 
-function ColumnResizeHandle({
+export function ColumnResizeHandle({
   label,
   onPointerDown,
+  onFit,
 }: {
   label: string;
   onPointerDown: (event: ReactPointerEvent) => void;
+  onFit: () => void;
 }) {
   return (
     <button
       type="button"
       aria-label={label}
       data-column-resize-handle=""
-      className="-mr-1 h-full w-2 cursor-col-resize rounded-sm opacity-0 transition-opacity hover:bg-primary/60 hover:opacity-100 focus-visible:bg-primary/60 focus-visible:opacity-100 focus-visible:outline-none group-hover:opacity-60"
+      className="-mr-1 h-full w-2 shrink-0 cursor-col-resize rounded-sm opacity-0 transition-opacity hover:bg-primary/60 hover:opacity-100 focus-visible:bg-primary/60 focus-visible:opacity-100 focus-visible:outline-none group-hover:opacity-60"
       onPointerDown={onPointerDown}
+      onDoubleClick={onFit}
+      onClick={(event) => {
+        if (event.detail === 0) onFit();
+      }}
     />
   );
 }
@@ -16300,21 +17006,19 @@ export function applyDatabaseView(
   filters: DatabaseFilter[],
   sorts: DatabaseSort[],
   filterMode: DatabaseFilterMode = "and",
+  viewerEmail = "",
 ) {
-  return applyContentDatabaseTableQuery(items, properties, {
-    search: searchQuery,
-    filters,
-    sorts,
-    filterMode,
-  });
-}
-
-function defaultDatabaseSort(): DatabaseSort {
-  return {
-    key: "name",
-    label: "Name",
-    direction: "asc",
-  };
+  return applyContentDatabaseTableQuery(
+    items,
+    properties,
+    {
+      search: searchQuery,
+      filters,
+      sorts,
+      filterMode,
+    },
+    { viewerEmail },
+  );
 }
 
 export function upsertDatabaseSort(
@@ -16477,6 +17181,7 @@ export function databasePropertyValuesForNewItem(
   filters: DatabaseFilter[],
   properties: DocumentProperty[],
   filterMode: DatabaseFilterMode = "and",
+  viewerEmail = "",
 ): Record<string, DocumentPropertyValue> {
   const propertyValues: Record<string, DocumentPropertyValue> = {};
   // A rule under an "or" with other members is optional, so seeding it would
@@ -16496,7 +17201,11 @@ export function databasePropertyValuesForNewItem(
     if (!property?.editable) continue;
     if (isComputedPropertyType(property.definition.type)) continue;
 
-    const value = databaseFilterDefaultValueForNewItem(filter, property);
+    const value = databaseFilterDefaultValueForNewItem(
+      filter,
+      property,
+      viewerEmail,
+    );
     if (value === undefined) continue;
     const current = propertyValues[property.definition.id];
     if (current === undefined) {
@@ -16516,6 +17225,7 @@ export function databasePropertyValuesForNewItem(
 function databaseFilterDefaultValueForNewItem(
   filter: DatabaseFilter,
   property: DocumentProperty,
+  viewerEmail: string,
 ): DocumentPropertyValue | undefined {
   if (filter.operator === "is_checked") {
     return property.definition.type === "checkbox" ? true : undefined;
@@ -16534,8 +17244,18 @@ function databaseFilterDefaultValueForNewItem(
         databasePropertyOptionIdForFilterValue(property, value) ?? value,
     );
   }
-  if (property.definition.type === "person" && filter.operator === "contains") {
-    const values = databaseFilterSelectedValues(filter.value);
+  if (
+    property.definition.type === "person" &&
+    (filter.operator === "contains" || filter.operator === "equals")
+  ) {
+    const viewer = viewerEmail.trim();
+    const values = databaseFilterSelectedValues(filter.value).flatMap((value) =>
+      contentDatabaseFilterValueIsMe(value)
+        ? viewer
+          ? [viewer]
+          : []
+        : [value],
+    );
     return values.length > 0 ? values : undefined;
   }
 
@@ -16642,232 +17362,27 @@ function propertyNumberValue(property: DocumentProperty | null | undefined) {
   return Number.isFinite(value) ? value : Number.NaN;
 }
 
-export function SortMenu({
-  properties,
-  sorts,
-  onSortsChange,
-}: {
-  properties: DocumentProperty[];
-  sorts: DatabaseSort[];
-  onSortsChange: (sorts: DatabaseSort[]) => void;
-}) {
-  const displayedSorts = sorts.length > 0 ? sorts : [defaultDatabaseSort()];
-
-  function updateSort(index: number, next: Partial<DatabaseSort>) {
-    const baseSorts = sorts.length > 0 ? [...sorts] : [defaultDatabaseSort()];
-    baseSorts[index] = {
-      ...(baseSorts[index] ?? defaultDatabaseSort()),
-      ...next,
-    };
-    onSortsChange(baseSorts);
-  }
-
-  function selectSort(
-    index: number,
-    key: "name" | (string & {}),
-    label: string,
-  ) {
-    updateSort(index, { key, label });
-  }
-
-  function toggleDirection(index: number) {
-    const current = displayedSorts[index] ?? defaultDatabaseSort();
-    updateSort(index, {
-      direction: current.direction === "asc" ? "desc" : "asc",
-    });
-  }
-
-  function addSort() {
-    onSortsChange([...sorts, defaultDatabaseSort()]);
-  }
-
-  function addSortForField(key: "name" | (string & {}), label: string) {
-    onSortsChange([...sorts, { key, label, direction: "asc" }]);
-  }
-
-  function removeSort(index: number) {
-    onSortsChange(sorts.filter((_, sortIndex) => sortIndex !== index));
-  }
-
-  function moveSort(index: number, direction: DatabaseConditionMoveDirection) {
-    onSortsChange(moveDatabaseSort(sorts, index, direction));
-  }
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <ContentTableToolbarButton
-          label="Sort"
-          active={sorts.length > 0}
-          count={sorts.length || undefined}
-          aria-label={
-            sorts.length > 0 ? `${sorts.length} active sorts` : "Sort"
-          }
-        >
-          <IconArrowsSort className="size-3.5" />
-        </ContentTableToolbarButton>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        className={cn(
-          "w-100 max-w-[calc(100vw-2rem)]",
-          sorts.length === 0 && "w-64 p-0",
-        )}
-      >
-        {sorts.length === 0 ? (
-          <div onKeyDown={(event) => event.stopPropagation()}>
-            <DatabasePropertyPickerMenuItems
-              properties={properties}
-              includeName
-              placeholder={dbText("sortBy")}
-              closeOnSelect
-              onSelect={addSortForField}
-            />
-          </div>
-        ) : null}
-        {sorts.length > 0 ? (
-          <div className="grid gap-2 p-2">
-            <div className="text-xs font-medium text-muted-foreground">
-              {dbText("sortRowsBy")}
-            </div>
-            <div className="grid gap-2">
-              {displayedSorts.map((sort, index) => (
-                <div
-                  key={`${index}-${sort.key}`}
-                  className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-1 rounded border border-border/70 bg-background p-1.5"
-                >
-                  <DropdownMenuSub>
-                    <DropdownMenuSubTrigger className="min-w-0">
-                      <span className="min-w-0 flex-1 truncate">
-                        {sort.label}
-                      </span>
-                    </DropdownMenuSubTrigger>
-                    <DatabasePropertyPickerSubContent
-                      properties={properties}
-                      selectedKey={sort.key}
-                      includeName
-                      onSelect={(key, label) => selectSort(index, key, label)}
-                    />
-                  </DropdownMenuSub>
-                  <button
-                    type="button"
-                    className="flex h-8 items-center whitespace-nowrap rounded px-2 text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
-                    onClick={() => toggleDirection(index)}
-                  >
-                    {databaseSortDirectionLabel(
-                      sort.direction,
-                      sort.key,
-                      databaseSortPropertyType(sort.key, properties),
-                    )}
-                  </button>
-                  <div className="flex items-center">
-                    <button
-                      type="button"
-                      aria-label={`Move sort ${index + 1} earlier`}
-                      className="flex size-8 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-40"
-                      disabled={sorts.length <= 1 || index === 0}
-                      onClick={() => moveSort(index, "up")}
-                    >
-                      <IconArrowUp className="size-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={`Move sort ${index + 1} later`}
-                      className="flex size-8 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-40"
-                      disabled={
-                        sorts.length <= 1 || index >= displayedSorts.length - 1
-                      }
-                      onClick={() => moveSort(index, "down")}
-                    >
-                      <IconArrowDown className="size-3.5" />
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label={`Remove sort ${index + 1}`}
-                    className="flex size-8 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-40"
-                    disabled={sorts.length === 0}
-                    onClick={() => removeSort(index)}
-                  >
-                    <IconX className="size-4" />
-                  </button>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex justify-between gap-2 border-t pt-2">
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                className="px-2 text-xs"
-                onClick={addSort}
-              >
-                <IconPlus className="mr-1 size-3.5" />
-                {dbText("addSort")}
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                className="px-2 text-xs"
-                disabled={sorts.length === 0}
-                onClick={() => onSortsChange([])}
-              >
-                {dbText("clearSorts")}
-              </Button>
-            </div>
-          </div>
-        ) : null}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
-function SortFieldIcon({
-  sort,
-  properties,
-}: {
-  sort: DatabaseSort;
-  properties: DocumentProperty[];
-}) {
-  if (sort.key === "name") {
-    return <IconFileText className="mr-2 size-4 text-muted-foreground" />;
-  }
-  const property = properties.find(
-    (candidate) => candidate.definition.id === sort.key,
-  );
-  const Icon = property ? TYPE_ICONS[property.definition.type] : IconFileText;
-  return <Icon className="mr-2 size-4 text-muted-foreground" />;
-}
-
 export function databaseFilterOptionChoices(
   key: string,
   properties: DocumentProperty[],
   items: ContentDatabaseItem[] = [],
-  currentUserEmail = "",
-): DatabaseFilterChoice[] {
+  forms: ReadonlyArray<{ id: string; name: string }> = [],
+): DocumentPropertyOption[] {
   const property = databaseFilterPropertyForKey(key, properties);
+  if (property?.definition.type === "form_response") {
+    return forms.map((form) => ({ ...form, color: "gray" }));
+  }
   if (property?.definition.type === "person") {
-    return databaseFilterPersonChoices(
-      property.definition.id,
-      items,
-      currentUserEmail,
-    );
+    return databaseFilterPersonChoices(property.definition.id, items);
   }
   const optionProperty = databaseFilterOptionPropertyForKey(key, properties);
   return optionProperty?.definition.options.options ?? [];
 }
 
-type DatabaseFilterChoice = DocumentPropertyOption & {
-  filterValue?: string;
-};
-
 function databaseFilterPersonChoices(
   propertyId: string,
   items: ContentDatabaseItem[],
-  currentUserEmail = "",
-) {
+): DocumentPropertyOption[] {
   const people = new Map<string, string>();
   for (const item of items) {
     const property = item.properties.find(
@@ -16878,32 +17393,14 @@ function databaseFilterPersonChoices(
       if (!people.has(key)) people.set(key, person);
     }
   }
-  const choices: DatabaseFilterChoice[] = [];
-  const currentUserLabel = currentUserEmail
-    ? personLabel(currentUserEmail)
-    : "";
-  if (currentUserEmail) {
-    const matchingPerson =
-      Array.from(people.values()).find(
-        (person) =>
-          person.toLowerCase() === currentUserEmail.toLowerCase() ||
-          personLabel(person).toLowerCase() === currentUserLabel.toLowerCase(),
-      ) ?? currentUserEmail;
-    choices.push({
-      id: `__current_user__:${matchingPerson}`,
-      name: "Me",
-      color: "gray" as const,
-      filterValue: matchingPerson,
-    });
-  }
-  choices.push(
-    ...Array.from(people.values()).map((person) => ({
+  return [
+    { id: CONTENT_DATABASE_FILTER_ME, name: "Me", color: "gray" },
+    ...Array.from(people.values(), (person) => ({
       id: person,
       name: personLabel(person),
       color: "gray" as const,
     })),
-  );
-  return choices;
+  ];
 }
 
 export function databaseFilterOptionPropertyForKey(
@@ -17008,6 +17505,7 @@ function DatabaseGroupedTableSection({
   newRowLabel,
   canCreateItems,
   focusedTitleDocumentId,
+  previewDocumentId,
   collapsed,
   onCreateRow,
   onTitleFocusHandled,
@@ -17039,6 +17537,7 @@ function DatabaseGroupedTableSection({
   newRowLabel: string;
   canCreateItems: boolean;
   focusedTitleDocumentId: string | null;
+  previewDocumentId: string | null;
   collapsed: boolean;
   onCreateRow: (
     group: DatabaseBoardGroup,
@@ -17050,11 +17549,19 @@ function DatabaseGroupedTableSection({
     item: ContentDatabaseItem,
     property: DocumentProperty,
   ) => Promise<void>;
-  onToggleRowSelection: (itemId: string) => void;
+  onToggleRowSelection: (
+    itemId: string,
+    extend: boolean | undefined,
+    groupId: string,
+  ) => void;
   onPreview: (item: ContentDatabaseItem) => void;
   onDeletedPreviewItem: (item: ContentDatabaseItem) => boolean;
   onOpenPage: (item: ContentDatabaseItem) => void;
 }) {
+  const onToggleSelected = useStableCallback(
+    (itemId: string, extend?: boolean) =>
+      onToggleRowSelection(itemId, extend, group.id),
+  );
   return (
     <section>
       <DatabaseGroupHeader
@@ -17081,11 +17588,12 @@ function DatabaseGroupedTableSection({
               isDragging={false}
               isDropTarget={false}
               startEditingTitle={focusedTitleDocumentId === item.document.id}
+              previewOpen={previewDocumentId === item.document.id}
               wrapCells={wrapCells}
               columnWrapOverrides={columnWrapOverrides}
               rowDensity={rowDensity}
               onToggleCheckbox={onToggleCheckbox}
-              onToggleSelected={onToggleRowSelection}
+              onToggleSelected={onToggleSelected}
               onPreview={onPreview}
               onDeletedPreviewItem={onDeletedPreviewItem}
               onTitleEditStarted={onTitleFocusHandled}
@@ -17158,6 +17666,9 @@ export function databaseItemPropertyForColumn(
 // redraws every row again.
 const DatabaseTableRow = memo(function DatabaseTableRow({
   item,
+  nesting = null,
+  onSubItemsOpenChange,
+  onAddSubItem,
   properties,
   columnWidths,
   databaseDocumentId,
@@ -17171,6 +17682,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
   isDragging,
   isDropTarget,
   startEditingTitle,
+  previewOpen,
   wrapCells,
   columnWrapOverrides,
   rowDensity,
@@ -17184,6 +17696,11 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
   onOpenPage,
 }: {
   item: ContentDatabaseItem;
+  nesting?: DatabaseSubItemRow | null;
+  onSubItemsOpenChange?:
+    | ((documentId: string, open: boolean) => void)
+    | undefined;
+  onAddSubItem?: ((parent: ContentDatabaseItem) => void) | undefined;
   properties: ContentDatabaseItem["properties"];
   columnWidths: Record<string, number>;
   databaseDocumentId: string;
@@ -17197,6 +17714,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
   isDragging: boolean;
   isDropTarget: boolean;
   startEditingTitle: boolean;
+  previewOpen: boolean;
   wrapCells: boolean;
   columnWrapOverrides: Record<string, boolean>;
   rowDensity: DatabaseRowDensity;
@@ -17205,7 +17723,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
     item: ContentDatabaseItem,
     property: DocumentProperty,
   ) => Promise<void>;
-  onToggleSelected: (itemId: string) => void;
+  onToggleSelected: (itemId: string, extend?: boolean) => void;
   onPreview: (item: ContentDatabaseItem) => void;
   onDeletedPreviewItem: (item: ContentDatabaseItem) => boolean;
   onTitleEditStarted: () => void;
@@ -17215,20 +17733,44 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
   ) => Promise<void>;
   onOpenPage: (item: ContentDatabaseItem) => void;
 }) {
-  const longPress = useContentTableLongPress(() => onToggleSelected(item.id));
+  const selectable = nesting?.context !== true;
+  const longPress = useContentTableLongPress(() => {
+    if (selectable) onToggleSelected(item.id);
+  });
   const inWidget = useIsMcpAppWidgetEmbed();
-  const columnWrap = (id: string) => columnWrapOverrides[id] ?? wrapCells;
+  const t = useT();
+  const { engaged, rowProps } = useTableRowEngagement();
+  useRowSizeGuess(
+    rowProps.ref,
+    `${rowDensity}:${wrapCells}:${JSON.stringify(columnWrapOverrides)}`,
+  );
+  const columnWrap = (id: string, kind: DatabaseTableColumnKind) =>
+    databaseColumnWraps(
+      { wrapCells, columnWrapOverrides },
+      id,
+      databaseColumnWrapsByDefault(kind),
+    );
   return (
     <DatabaseTableGrid
       {...longPress}
+      {...rowProps}
       className={cn(
         "group grid border-t border-border/35 transition-colors [@media(any-hover:none)]:select-none [@media(any-hover:none)]:[-webkit-touch-callout:none] [&_input]:select-text",
         databaseTableRowDensityClass(rowDensity),
+        "[content-visibility:auto]",
+        rowDensity === "comfortable"
+          ? "[contain-intrinsic-height:auto_var(--database-row-size-guess,3rem)]"
+          : "[contain-intrinsic-height:auto_var(--database-row-size-guess,2rem)]",
         selected && "bg-muted",
+        previewOpen &&
+          "bg-[color-mix(in_srgb,var(--color-database-blue)_8%,hsl(var(--background)))] dark:bg-[color-mix(in_srgb,var(--color-database-blue)_16%,hsl(var(--background)))]",
         isDragging && "opacity-50",
         isDropTarget && "bg-accent ring-1 ring-inset ring-ring/50",
+        nesting?.context && "opacity-55",
       )}
       data-database-row-id={item.id}
+      data-database-row-preview-open={previewOpen ? "" : undefined}
+      sizedToColumns
       propertyIds={properties.map((property) => property.definition.id)}
       widths={Object.fromEntries(
         ["name", ...properties.map((property) => property.definition.id)].map(
@@ -17238,12 +17780,14 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
       actionWidth={ACTION_COLUMN_WIDTH}
       selectionCell={
         <>
-          <ContentTableSelectionControl
-            checked={selected}
-            quietUntilHover
-            label={`${selected ? "Deselect" : "Select"} ${item.document.title || "Untitled"}`}
-            onToggle={() => onToggleSelected(item.id)}
-          />
+          {selectable ? (
+            <ContentTableSelectionControl
+              checked={selected}
+              quietUntilHover
+              label={`${selected ? "Deselect" : "Select"} ${item.document.title || "Untitled"}`}
+              onToggle={({ shiftKey }) => onToggleSelected(item.id, shiftKey)}
+            />
+          ) : null}
           {canDragRow && onDragHandlePointerDown ? (
             <button
               type="button"
@@ -17253,27 +17797,34 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
             >
               <IconGripVertical className="size-3.5" />
             </button>
-          ) : (
-            <span className="size-6 shrink-0" aria-hidden="true" />
-          )}
+          ) : null}
         </>
       }
       nameCell={
         <RowNameCell
           item={item}
+          nesting={nesting}
+          onSubItemsOpenChange={onSubItemsOpenChange}
           databaseDocumentId={databaseDocumentId}
           workspaceCatalog={workspaceCatalog}
           canEdit={canEdit}
           onUpdateWidgetRowTitle={onUpdateWidgetRowTitle}
           startEditingTitle={startEditingTitle}
-          wrapCells={columnWrap("name")}
+          wrapCells={columnWrap("name", "name")}
           rowDensity={rowDensity}
           onTitleEditStarted={onTitleEditStarted}
           onPreview={() => onPreview(item)}
         />
       }
       propertyCells={properties.map((property) => {
-        const wrapCells = columnWrap(property.definition.id);
+        const wrapCells = columnWrap(
+          property.definition.id,
+          property.definition.type,
+        );
+        const narrowCheckbox =
+          property.definition.type === "checkbox" &&
+          columnWidth(property.definition.id, columnWidths) <
+            NARROW_CHECKBOX_COLUMN_WIDTH;
         const itemProperty = databaseItemPropertyForColumn(item, property);
         const bodyCellHydrationPending =
           itemProperty.definition.type === "blocks" &&
@@ -17286,6 +17837,8 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
               wrapCells
                 ? "whitespace-pre-wrap break-words"
                 : "truncate whitespace-nowrap",
+              itemProperty.definition.type === "number" &&
+                "w-full text-end tabular-nums",
               isEmptyPropertyValue(itemProperty.value) &&
                 !bodyCellHydrationPending &&
                 "text-transparent",
@@ -17298,6 +17851,10 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
           canEdit &&
           itemProperty.editable &&
           itemProperty.definition.type === "checkbox";
+        const besideEditButton =
+          canEdit &&
+          itemProperty.editable &&
+          propertyValueHasLinks(itemProperty);
 
         return (
           <div
@@ -17306,6 +17863,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
               "group/cell relative flex min-w-0 hover:bg-muted/25",
               databaseTableCellDensityClass(rowDensity),
               wrapCells ? "items-start" : "items-center",
+              narrowCheckbox && "justify-center px-0.5",
             )}
           >
             {isEditableCheckbox ? (
@@ -17314,7 +17872,10 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
                 aria-label={`${itemProperty.value === true ? "Uncheck" : "Check"} ${
                   itemProperty.definition.name
                 }`}
-                className="flex min-h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className={cn(
+                  "flex min-h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  narrowCheckbox && "justify-center px-0",
+                )}
                 onClick={() => void onToggleCheckbox(item, itemProperty)}
               >
                 {value}
@@ -17322,13 +17883,23 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
             ) : itemProperty.definition.type === "blocks" ? (
               value
             ) : canEdit && itemProperty.editable ? (
-              <PropertyValuePopover
-                property={itemProperty}
-                documentId={item.document.id}
-                databaseDocumentId={databaseDocumentId}
-              >
-                {value}
-              </PropertyValuePopover>
+              engaged ? (
+                <PropertyValuePopover
+                  property={itemProperty}
+                  documentId={item.document.id}
+                  databaseDocumentId={databaseDocumentId}
+                >
+                  {value}
+                </PropertyValuePopover>
+              ) : (
+                <PropertyValueTrigger
+                  property={itemProperty}
+                  documentId={item.document.id}
+                  t={t}
+                >
+                  {value}
+                </PropertyValueTrigger>
+              )
             ) : (
               value
             )}
@@ -17339,15 +17910,25 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
                 canEdit={canEdit}
               />
             ) : null}
-            <DatabaseCellComments
-              item={item}
-              property={itemProperty}
-              rowSelected={selected}
-              besideEditButton={
-                canEdit &&
-                itemProperty.editable &&
-                propertyValueHasLinks(itemProperty)
-              }
+            {engaged ? (
+              <DatabaseCellComments
+                item={item}
+                property={itemProperty}
+                rowSelected={selected}
+                besideEditButton={besideEditButton}
+              />
+            ) : (
+              <DatabaseCellCommentButtons
+                item={item}
+                property={itemProperty}
+                rowSelected={selected}
+                besideEditButton={besideEditButton}
+                t={t}
+              />
+            )}
+            <ColumnFillCellBadge
+              propertyId={property.definition.id}
+              documentId={item.document.id}
             />
           </div>
         );
@@ -17364,6 +17945,11 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
             onPreviewItem={onPreview}
             onDeletedPreviewItem={onDeletedPreviewItem}
             onOpenPage={() => onOpenPage(item)}
+            onAddSubItem={
+              onAddSubItem && !nesting?.context
+                ? () => onAddSubItem(item)
+                : undefined
+            }
           />
         ) : null
       }
@@ -17378,6 +17964,7 @@ export function RowActionsCell({
   onPreviewItem,
   onDeletedPreviewItem,
   onOpenPage,
+  onAddSubItem,
 }: {
   item: ContentDatabaseItem;
   databaseDocumentId: string;
@@ -17389,13 +17976,14 @@ export function RowActionsCell({
   onPreviewItem?: (item: ContentDatabaseItem) => void;
   onDeletedPreviewItem?: (item: ContentDatabaseItem) => boolean;
   onOpenPage: () => void;
+  onAddSubItem?: (() => void) | undefined;
 }) {
   const t = useT();
   const queryClient = useQueryClient();
   const openComments = useContext(DatabaseItemCommentsContext);
   const contentSpaces = useContentSpaces();
   const { data: databaseDocument } = useDocument(databaseDocumentId);
-  const databaseQuery = useContentDatabase(databaseDocumentId);
+  const rowSources = useDatabaseRowSources(databaseDocumentId);
   const deleteContentSpace = useDeleteContentSpace();
   const duplicateItem = useDuplicateDatabaseItem(databaseDocumentId);
   const removeItems = useRemoveDatabaseItems(databaseDocumentId);
@@ -17412,24 +18000,17 @@ export function RowActionsCell({
     contentSpaces.data?.catalogDocumentId === databaseDocumentId;
   const canDeleteWorkspace =
     canEdit && isWorkspaceCatalog && workspaceSpace?.kind === "user";
-  const databaseData = isContentDatabaseUnavailable(databaseQuery.data)
-    ? undefined
-    : databaseQuery.data;
-  const databaseSources = databaseAttachedSources(
-    databaseData?.sources,
-    databaseData?.source ?? null,
-  );
   const canRemoveFromDatabase =
     canEdit &&
     (removesFavoriteMembership
       ? databaseDocument?.canEdit === true
-      : databaseData !== undefined &&
+      : rowSources !== undefined &&
         databaseItemCanRemoveFromDatabase({
           item,
           databaseCanManage: databaseDocument?.canManage === true,
-          databaseSystemRole: databaseData.database.systemRole,
+          databaseSystemRole: rowSources.systemRole,
           isWorkspaceCatalog,
-          sources: databaseSources,
+          sources: rowSources.sources,
         }));
   const canDuplicateRow =
     canEdit && databaseItemCanDuplicate(item, isWorkspaceCatalog);
@@ -17544,6 +18125,16 @@ export function RowActionsCell({
           >
             {dbText("openPage")}
           </DropdownMenuItem>
+          {onAddSubItem ? (
+            <DropdownMenuItem
+              onSelect={() => {
+                setMenuOpen(false);
+                onAddSubItem();
+              }}
+            >
+              {dbText("addSubItem")}
+            </DropdownMenuItem>
+          ) : null}
           {opensAsPage ? (
             <DropdownMenuItem onSelect={() => void copyLink()}>
               {t("sidebar.copyLink")}
@@ -17648,8 +18239,60 @@ export function RowActionsCell({
   );
 }
 
+export function DatabaseSubItemToggle({
+  item,
+  nesting,
+  className,
+  onOpenChange,
+}: {
+  item: ContentDatabaseItem;
+  nesting: DatabaseSubItemRow;
+  className?: string | undefined;
+  onOpenChange: ((documentId: string, open: boolean) => void) | undefined;
+}) {
+  const title = item.document.title || "Untitled";
+  return (
+    <span
+      className={cn(
+        "flex shrink-0 items-center ps-[calc(var(--sub-item-depth)*1.25rem)]",
+        className,
+      )}
+      style={{ "--sub-item-depth": nesting.depth } as CSSProperties}
+    >
+      {nesting.subItemCount > 0 ? (
+        <button
+          type="button"
+          aria-expanded={nesting.open}
+          aria-label={dbText(
+            nesting.open ? "closeSubItemsOf" : "openSubItemsOf",
+            { title },
+          )}
+          disabled={nesting.context || !onOpenChange}
+          className="flex size-5 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:hover:bg-transparent"
+          onClick={() => onOpenChange?.(item.document.id, !nesting.open)}
+        >
+          <IconChevronRight
+            aria-hidden="true"
+            className={cn(
+              "size-3.5 transition-transform rtl:-scale-x-100",
+              nesting.open && "rotate-90 rtl:rotate-90",
+            )}
+          />
+        </button>
+      ) : (
+        <span aria-hidden="true" className="size-5" />
+      )}
+      {nesting.context ? (
+        <span className="sr-only">{dbText("subItemsContextRow")}</span>
+      ) : null}
+    </span>
+  );
+}
+
 function RowNameCell({
   item,
+  nesting,
+  onSubItemsOpenChange,
   databaseDocumentId,
   workspaceCatalog,
   canEdit,
@@ -17661,6 +18304,10 @@ function RowNameCell({
   onPreview,
 }: {
   item: ContentDatabaseItem;
+  nesting: DatabaseSubItemRow | null;
+  onSubItemsOpenChange:
+    | ((documentId: string, open: boolean) => void)
+    | undefined;
   databaseDocumentId: string;
   workspaceCatalog: boolean;
   canEdit: boolean;
@@ -17756,6 +18403,14 @@ function RowNameCell({
         wrapCells ? "items-start" : "items-center",
       )}
     >
+      {nesting ? (
+        <DatabaseSubItemToggle
+          item={item}
+          nesting={nesting}
+          className={databaseTitleButtonDensityClass(rowDensity, wrapCells)}
+          onOpenChange={onSubItemsOpenChange}
+        />
+      ) : null}
       <span
         className={cn(
           "flex shrink-0 items-center",

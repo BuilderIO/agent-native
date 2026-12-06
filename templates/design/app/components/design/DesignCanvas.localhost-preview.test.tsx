@@ -297,13 +297,19 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       );
     });
 
-    const permissionHelp = container.querySelector("details");
+    const disclosure = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "No Chrome prompt?",
+    );
     expect(container.textContent).toContain("Retry connection");
-    expect(permissionHelp?.open).toBe(false);
-    expect(permissionHelp?.textContent).toContain("No Chrome prompt?");
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("false");
+    expect(disclosure?.textContent).toContain("No Chrome prompt?");
     await act(async () => {
-      permissionHelp?.querySelector("summary")?.click();
+      disclosure?.click();
     });
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("true");
+    const permissionHelp = document.getElementById(
+      disclosure?.getAttribute("aria-controls") ?? "",
+    );
     expect(permissionHelp?.textContent).toContain(
       "Click the site controls icon to the left of the address bar, open Site settings, then set Local network to Allow.",
     );
@@ -342,9 +348,9 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     );
     expect(permissionImage).not.toBeNull();
     expect(permissionImage?.alt).toContain("Allow");
-    const dismissButton = Array.from(
-      document.body.querySelectorAll("button"),
-    ).find((button) => button.textContent?.trim() === "Close");
+    const dismissButton = document.body.querySelector<HTMLButtonElement>(
+      '[role="dialog"] button[aria-label="Close"]',
+    );
     expect(dismissButton).toBeDefined();
 
     await act(async () => dismissButton?.click());
@@ -364,14 +370,12 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       );
     });
 
-    const overlay = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-state="open"]'),
-    ).find((element) => element.className.includes("backdrop-blur"));
+    const overlay = document.querySelector<HTMLElement>(".dialog-backdrop");
     const dialog = document.querySelector<HTMLElement>(
-      '[role="dialog"][data-state="open"]',
+      '[role="dialog"][data-open]',
     );
-    expect(overlay?.className).toContain("backdrop-blur-[4px]");
-    expect(overlay?.className).not.toContain("backdrop-blur-[1px]");
+    // oracle-change: the backdrop is the dialog-backdrop part, which owns its blur, so the blur class checks no longer apply
+    expect(overlay).not.toBeNull();
     expect(dialog).not.toBeNull();
 
     await act(async () => {
@@ -379,9 +383,7 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
         new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
       );
     });
-    expect(
-      document.querySelector('[role="dialog"][data-state="open"]'),
-    ).not.toBeNull();
+    expect(document.querySelector('[role="dialog"][data-open]')).not.toBeNull();
     await act(async () => {
       dialog?.dispatchEvent(
         new KeyboardEvent("keydown", {
@@ -391,9 +393,7 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
         }),
       );
     });
-    expect(
-      document.querySelector('[role="dialog"][data-state="open"]'),
-    ).not.toBeNull();
+    expect(document.querySelector('[role="dialog"][data-open]')).not.toBeNull();
     expect(document.querySelector('[role="alertdialog"]')).toBeNull();
   });
 
@@ -442,7 +442,7 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       });
 
       expect(
-        document.querySelectorAll('[role="dialog"][data-state="open"]'),
+        document.querySelectorAll('[role="dialog"][data-open]'),
       ).toHaveLength(1);
       expect(
         fetchMock.mock.calls.filter(([input]) =>
@@ -1594,8 +1594,8 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     ).toBe("same-preview-token");
   });
 
-  it("loads an Interact preview straight from the page, so a failing editor bridge never reaches it", async () => {
-    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+  it("falls back to the page's own address in Interact when the capture bridge registration fails, and never registers the editor bridge", async () => {
+    const fetchMock = vi.fn((input: RequestInfo | URL, _init?: RequestInit) => {
       const url = requestInfoUrl(input);
       if (url.endsWith("/live-edit-bridge") || url.includes("/snapshot?")) {
         return Promise.resolve(new Response("Unauthorized", { status: 401 }));
@@ -1627,17 +1627,28 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       );
     });
 
-    const iframe = container.querySelector<HTMLIFrameElement>(
-      "iframe[data-design-preview-iframe]",
-    );
-    expect(iframe?.getAttribute("src")).toBe("http://localhost:5173/account");
-    expect(iframe?.style.pointerEvents).toBe("");
-    expect(container.textContent).not.toContain("Reconnect this screen");
-    expect(
-      fetchMock.mock.calls.filter(([input]) =>
-        requestInfoUrl(input).endsWith("/live-edit-bridge"),
+    const iframe = () =>
+      container.querySelector<HTMLIFrameElement>(
+        "iframe[data-design-preview-iframe]",
+      );
+    await vi.waitFor(() =>
+      expect(iframe()?.getAttribute("src")).toBe(
+        "http://localhost:5173/account",
       ),
-    ).toEqual([]);
+    );
+    expect(iframe()?.style.pointerEvents).toBe("");
+    expect(container.textContent).not.toContain("Reconnect this screen");
+    const registrations = fetchMock.mock.calls.filter(([input]) =>
+      requestInfoUrl(input).endsWith("/live-edit-bridge"),
+    );
+    expect(registrations.length).toBeGreaterThan(0);
+    for (const [, init] of registrations) {
+      const script = String(
+        (JSON.parse(String(init?.body)) as { script: string }).script,
+      );
+      expect(script).toContain("data-agent-native-interact-capture-bridge");
+      expect(script).not.toContain("data-agent-native-editor-chrome-bridge");
+    }
   });
 
   it("allows Chrome local-network access on the raw localhost fallback", async () => {
@@ -1728,13 +1739,18 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     expect(
       document.querySelector('img[src="/local-network-access-permission.png"]'),
     ).not.toBeNull();
-    const permissionHelp = document.querySelector("details");
-    expect(permissionHelp?.open).toBe(false);
-    expect(permissionHelp?.textContent).toContain("No Chrome prompt?");
+    const disclosure = Array.from(document.querySelectorAll("button")).find(
+      (button) => button.textContent === "No Chrome prompt?",
+    );
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("false");
+    expect(disclosure?.textContent).toContain("No Chrome prompt?");
     await act(async () => {
-      permissionHelp?.querySelector("summary")?.click();
+      disclosure?.click();
     });
-    expect(permissionHelp?.open).toBe(true);
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("true");
+    const permissionHelp = document.getElementById(
+      disclosure?.getAttribute("aria-controls") ?? "",
+    );
     expect(permissionHelp?.textContent).toContain(
       "Click the site controls icon to the left of the address bar, open Site settings, then set Local network to Allow.",
     );

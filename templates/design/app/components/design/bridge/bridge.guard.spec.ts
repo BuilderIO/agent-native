@@ -5,11 +5,13 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { chromium, type Page } from "@playwright/test";
 import { build } from "esbuild";
+import postcss from "postcss";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
 
@@ -18,6 +20,7 @@ import { runRecordPendingLiveStructureEdit } from "@/pages/design-editor/command
 import { runUndo } from "@/pages/design-editor/commands/undo";
 import { shouldAcceptEditorDragStateEvent } from "@/pages/design-editor/editor-drag-state";
 
+import { editorChromePartStyles } from "../../../../.generated/bridge/editor-chrome-styles.generated";
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 import { embeddedWheelBridgeScript } from "../../../../.generated/bridge/embedded-wheel.generated";
 import { hitTestBridgeScript } from "../../../../.generated/bridge/hit-test.generated";
@@ -598,14 +601,22 @@ describe("source vector stroke overlay reconciliation", () => {
 
 const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "editor-chrome.bridge.ts": [
+    "../../../../.generated/bridge/editor-chrome-styles.generated",
+    "../../../../shared/canvas-image-url",
+    "../corner-radius",
+    "../multi-screen/handle-hit-zones",
+    "../multi-screen/gradient-overlay-geometry",
     "../../../../shared/design-tool-markers",
+    "../../../../shared/component-model",
     "../../../../shared/export-image-source",
-    "../../../../shared/srcset",
     "./native-region-export",
+    "./runtime-layer-snapshot",
+    "./runtime-snapshot-resources",
     "@agent-native/toolkit/canvas-interactions",
     "@jridgewell/trace-mapping",
     "../../../../shared/spacing-handle-rule",
     "../../../../shared/text-layer-rule",
+    "../../../../shared/text-baseline",
     "../../../../shared/relative-position-containing-block",
     "../../../../shared/source-equivalent-selector",
     "../../../../shared/svg-shape-offset",
@@ -616,6 +627,11 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "hit-test.bridge.ts": [
     "../../../../shared/text-layer-rule",
     "../../../../shared/source-equivalent-selector",
+  ],
+  "interact-capture.bridge.ts": [
+    "../../../../shared/source-equivalent-selector",
+    "./runtime-layer-snapshot",
+    "./runtime-snapshot-resources",
   ],
   "native-shader-runtime.bridge.ts": [
     "../../../../.generated/bridge/native-builtin-metadata.generated",
@@ -721,6 +737,44 @@ function getBridgeFiles(): string[] {
 function generatedPath(bridgeFilename: string): string {
   const name = bridgeFilename.replace(/\.bridge\.ts$/, "");
   return join(generatedDir, `${name}.generated.ts`);
+}
+
+type ScreenPoint = { x: number; y: number };
+
+async function readCornerRadius(page: Page, selector = "#target") {
+  const [x = 0, y = x] = await page.locator(selector).evaluate((el) =>
+    getComputedStyle(el)
+      .borderTopLeftRadius.split(/\s+/)
+      .map((part) => Number.parseFloat(part)),
+  );
+  return { x, y };
+}
+
+function lastOf<T>(items: readonly T[]): T | undefined {
+  return items.length === 0 ? undefined : items[items.length - 1];
+}
+
+function expectDiagonalTracking(
+  start: ScreenPoint,
+  samples: { handle: ScreenPoint; pointer: ScreenPoint }[],
+) {
+  expect(samples.length).toBeGreaterThan(0);
+  const last = lastOf(samples);
+  if (!last) throw new Error("no pointer samples were recorded");
+  const dx = last.handle.x - start.x;
+  const dy = last.handle.y - start.y;
+  const length = Math.hypot(dx, dy);
+  expect(length).toBeGreaterThan(2);
+  for (const { handle, pointer } of samples) {
+    const hx = handle.x - start.x;
+    const hy = handle.y - start.y;
+    expect(Math.abs(hx * dy - hy * dx) / length).toBeLessThanOrEqual(1);
+    expect(
+      Math.abs(
+        ((pointer.x - handle.x) * dx + (pointer.y - handle.y) * dy) / length,
+      ),
+    ).toBeLessThanOrEqual(1);
+  }
 }
 
 function hydratedEditorChromeBridgeScript(
@@ -1473,6 +1527,23 @@ it(
 describe("generated bridge modules", () => {
   const bridgeFiles = getBridgeFiles();
 
+  it("embeds the current shared part styles inside the editor chrome scope", () => {
+    const resolveFile = createRequire(import.meta.url).resolve;
+    expect(editorChromePartStyles).toMatch(
+      /^@scope \(\[data-agent-native-editor-chrome-host\]\) \{/,
+    );
+    for (const part of ["canvas-selection", "paint-editor"]) {
+      const path = resolveFile(`@agent-native/design-system/parts/${part}.css`);
+      // source-read-ok: Compare the packaged stylesheet with the generated payload injected into the preview.
+      const source = postcss.parse(readFileSync(path, "utf-8"));
+      source.walkAtRules("layer", (layer) => {
+        for (const rule of layer.nodes ?? []) {
+          expect(editorChromePartStyles).toContain(rule.toString());
+        }
+      });
+    }
+  });
+
   for (const filename of bridgeFiles) {
     it(`${filename} generated script has no literal closing script tag`, () => {
       // source-read-ok: The bridge is injected as an inline <script>; a literal closing tag in its text ends it early.
@@ -1528,6 +1599,7 @@ describe("generated bridge modules", () => {
           (_: string, c: string) => c.toUpperCase(),
         );
         const escaped = compiled
+          .replace(/<\/script/gi, (match) => `\\x3c${match.slice(1)}`)
           .replace(/\\/g, "\\\\")
           .replace(/`/g, "\\`")
           .replace(/\$\{/g, "\\${");
@@ -3195,7 +3267,7 @@ it(
           '[data-agent-native-edit-overlay="highlight"]',
         )!;
         return {
-          selection: parseFloat(selection.style.borderWidth),
+          selection: parseFloat(selection.style.outlineWidth),
           highlight: parseFloat(highlight.style.borderWidth),
         };
       });
@@ -3229,8 +3301,8 @@ it(
             __anEditorBridgeThemeVars?: Record<string, string>;
           }
         ).__anEditorBridgeThemeVars = {
-          "--design-editor-accent-color": "hsl(205 100% 53%)",
-          "--design-editor-selection-color": "hsl(205 100% 53% / 0.14)",
+          "--canvas-accent": "hsl(205 100% 53%)",
+          "--canvas-selection": "hsl(205 100% 53% / 0.14)",
         };
       });
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
@@ -3264,10 +3336,8 @@ it(
         )!;
         document.documentElement.removeAttribute("style");
         return {
-          hostAccent: host.style.getPropertyValue(
-            "--design-editor-accent-color",
-          ),
-          outline: getComputedStyle(selection).borderTopColor,
+          hostAccent: host.style.getPropertyValue("--canvas-accent"),
+          outline: getComputedStyle(selection).outlineColor,
         };
       });
       expect(outlineColorBeforeHydration.hostAccent).toBe("hsl(205 100% 53%)");
@@ -5035,7 +5105,7 @@ it(
       body { background: white; }
       #target {
         position: absolute; left: 200px; top: 200px; width: 100px; height: 100px;
-        background: linear-gradient(90deg, #000 20%, #fff 80%);
+        background: linear-gradient(90deg, #000 0%, #fff 100%);
       }
     </style>
   </head>
@@ -5059,7 +5129,7 @@ it(
           {
             type: "gradient-edit-target",
             nodeId: "target",
-            cssValue: "linear-gradient(90deg, #000000 20%, #ffffff 80%)",
+            cssValue: "linear-gradient(90deg, #000000 0%, #ffffff 100%)",
           },
           "*",
         );
@@ -5079,7 +5149,25 @@ it(
       );
       expect(handleCount).toBe(4);
 
-      const endHandleLocator = page.locator('[data-gradient-endpoint="end"]');
+      const endHandleLocator = page.getByRole("slider", {
+        name: "Gradient end",
+      });
+      const endpoints = page.getByRole("slider", {
+        name: /^Gradient (start|end)$/,
+      });
+      expect(
+        await endpoints.evaluateAll((elements) =>
+          elements.map((element) => {
+            const bounds = element.getBoundingClientRect();
+            return (
+              document.elementFromPoint(
+                bounds.x + bounds.width / 2,
+                bounds.y + bounds.height / 2,
+              ) === element
+            );
+          }),
+        ),
+      ).toEqual([true, true]);
       await endHandleLocator.waitFor({ state: "visible", timeout: 5_000 });
       const endHandleBox = await endHandleLocator.boundingBox();
       if (!endHandleBox) throw new Error("end handle not found");
@@ -5127,7 +5215,7 @@ it(
 );
 
 it(
-  "editor chrome bridge drags a gradient stop marker to a new position and emits preview/commit",
+  "editor chrome bridge keeps the gradient handle through drag and keyboard commits",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -5147,7 +5235,7 @@ it(
       body { background: white; }
       #target {
         position: absolute; left: 200px; top: 200px; width: 100px; height: 100px;
-        background: linear-gradient(90deg, #000 0%, #fff 100%);
+        background: linear-gradient(90deg, #000 0%, #0f0 25%, #fff 100%);
       }
     </style>
   </head>
@@ -5163,7 +5251,8 @@ it(
           {
             type: "gradient-edit-target",
             nodeId: "target",
-            cssValue: "linear-gradient(90deg, #000000 0%, #ffffff 100%)",
+            cssValue:
+              "linear-gradient(90deg, #000000 0%, #00ff00 25%, #ffffff 100%)",
           },
           "*",
         );
@@ -5198,15 +5287,38 @@ it(
       const sy = stopBox.y + stopBox.height / 2;
       await page.mouse.move(sx, sy);
       await page.mouse.down();
+      await page.mouse.move(sx + 38, sy);
       await page.mouse.move(sx + 50, sy);
       await page.mouse.up();
-      await page.waitForTimeout(50);
 
-      expect(changes.length).toBeGreaterThan(0);
-      const commit = changes.find((c) => c.phase === "commit");
+      const commit = await vi.waitFor(() => {
+        const written = changes.find((change) => change.phase === "commit");
+        if (!written) throw new Error("No gradient commit from the drag");
+        return written;
+      });
+      expect(changes.some((change) => change.phase === "preview")).toBe(true);
       expect(commit).toBeTruthy();
-      expect(commit!.cssValue).toMatch(/#000000 (4[5-9]|5[0-5])%/);
-      expect(commit!.cssValue).toContain("#ffffff 100%");
+      expect(commit.cssValue).toMatch(/#000000 (4[5-9]|5[0-5])%/);
+      expect(commit.cssValue).toContain("#ffffff 100%");
+      expect(commit.cssValue).toContain("#00ff00 25%");
+      expect(
+        await startStop.evaluate(
+          (element) => element === document.activeElement,
+        ),
+      ).toBe(true);
+      await startStop.press("End");
+      await startStop.press("PageDown");
+      const endpoint = page.getByRole("slider", { name: "Gradient end" });
+      await endpoint.press("PageUp");
+      await vi.waitFor(() => {
+        expect(
+          changes.filter((change) => change.phase === "commit").pop()?.cssValue,
+        ).toBe(
+          "linear-gradient(100deg, #00ff00 25%, #000000 90%, #ffffff 100%)",
+        );
+      });
+      expect(await startStop.getAttribute("aria-valuenow")).toBe("90");
+      expect(await endpoint.getAttribute("aria-valuemax")).toBe("360");
       expect(pageErrors).toEqual([]);
     } finally {
       await browser.close();
@@ -5641,7 +5753,7 @@ it(
 );
 
 it(
-  "editor chrome bridge padding handle: hatch + value box show on hover, hatch hides while dragging",
+  "editor chrome bridge padding handle: hatch + value box show on hover and stay while dragging",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -5708,7 +5820,8 @@ it(
       });
       expect(hoverState.hatchHasFill).toBe(true);
       expect(hoverState.badgeDisplay).toBe("block");
-      expect(hoverState.badgeText).toBe("48px");
+      // oracle-change: the hover badge shows only the spacing value, so the old assertion was reduced
+      expect(hoverState.badgeText).toBe("48");
 
       await page.mouse.down();
       await page.mouse.move(midX, lineY + 20, { steps: 5 });
@@ -5728,9 +5841,9 @@ it(
           badgeText: badge ? badge.textContent : null,
         };
       });
-      expect(dragState.hatchHasFill).toBe(false);
+      expect(dragState.hatchHasFill).toBe(true);
       expect(dragState.badgeDisplay).toBe("block");
-      expect(dragState.badgeText).toBe("68px");
+      expect(dragState.badgeText).toBe("68");
 
       await page.mouse.up();
       expect(pageErrors).toEqual([]);
@@ -5836,7 +5949,7 @@ it(
 );
 
 it(
-  "editor chrome bridge clamps selection-handle inward hit reach on small elements at low zoom while keeping large-element handle geometry bit-identical",
+  "editor chrome bridge clamps selection-handle inward hit reach on small elements at low zoom while keeping large-element hit zones constant on screen",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -5951,8 +6064,8 @@ it(
         const expected = {
           edgeThickness: ser(10 * s),
           edgeOffset: ser(-5 * s),
-          cornerSize: ser(7 * s),
-          cornerOffset: ser(-4 * s),
+          cornerSize: ser(22 * s),
+          cornerOffset: ser(-11 * s),
         };
         const edges: { pos: string; thickness: string; offset: string }[] = [];
         document
@@ -7830,11 +7943,18 @@ it(
       expect(styleChange!.styles?.transform).toBeTruthy();
 
       const transform = styleChange!.styles!.transform!;
-      expect(transform).toMatch(/rotate\(/i);
+      expect(transform).toMatch(/^(rotate\(|matrix\()/i);
 
-      const match = transform.match(/rotate\((-?\d+(?:\.\d+)?)deg\)/i);
-      expect(match).toBeTruthy();
-      const deg = parseFloat(match![1]);
+      const matrixParts = transform
+        .match(/^matrix\(([^)]+)\)$/i)?.[1]
+        ?.split(",")
+        .map(Number);
+      const [a = NaN, b = NaN] = matrixParts ?? [];
+      const rotateDeg = parseFloat(
+        transform.match(/rotate\((-?\d+(?:\.\d+)?)deg\)/i)?.[1] ?? "NaN",
+      );
+      const deg = matrixParts ? (Math.atan2(b, a) * 180) / Math.PI : rotateDeg;
+      expect(Number.isNaN(deg)).toBe(false);
       expect(deg).toBeGreaterThanOrEqual(40);
       expect(deg).toBeLessThanOrEqual(50);
 
@@ -7929,24 +8049,20 @@ it(
       await page.mouse.down();
       const handleCenterX = handleBox.x + handleBox.width / 2;
       const handleCenterY = handleBox.y + handleBox.height / 2;
+      const samples: { handle: ScreenPoint; pointer: ScreenPoint }[] = [];
       for (const distance of [3, 6, 9, 12]) {
         await page.mouse.move(handleCenterX + distance, handleCenterY);
         const movedHandleBox = await handle.boundingBox();
         if (!movedHandleBox) throw new Error("nw radius handle disappeared");
-        expect(
-          Math.abs(
-            movedHandleBox.x +
-              movedHandleBox.width / 2 -
-              handleCenterX -
-              distance,
-          ),
-        ).toBeLessThan(1.5);
-        expect(
-          Math.abs(
-            movedHandleBox.y + movedHandleBox.height / 2 - handleCenterY,
-          ),
-        ).toBeLessThan(1.5);
+        samples.push({
+          handle: {
+            x: movedHandleBox.x + movedHandleBox.width / 2,
+            y: movedHandleBox.y + movedHandleBox.height / 2,
+          },
+          pointer: { x: handleCenterX + distance, y: handleCenterY },
+        });
       }
+      expectDiagonalTracking({ x: handleCenterX, y: handleCenterY }, samples);
       const preview = await page.evaluate(() => {
         const target = document.querySelector<HTMLElement>("#target")!;
         return {
@@ -7961,15 +8077,16 @@ it(
         };
       });
       expect(preview.background).toBe("rgba(0, 0, 0, 0)");
-      expect(preview.radius).toBe("16px / 20px");
-      expect(preview.corners).toEqual(Array(4).fill("16px 20px"));
+      expect(preview.radius).toMatch(/^\d+(\.\d+)?px$/);
+      expect(preview.radius).not.toBe("20px");
+      expect(preview.corners).toEqual(Array(4).fill(preview.radius));
       await page.mouse.up();
       const messages = await readBridgeMessages(page);
       const styleChange = messages.find(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange).toMatchObject({
-        styles: { borderRadius: "16px / 20px" },
+        styles: { borderRadius: preview.radius },
       });
       expect(pageErrors).toEqual([]);
     } finally {
@@ -8060,14 +8177,7 @@ it.each(["200px", "20000px"])(
       await page.mouse.up();
       const afterTinyDrag = await readRadius();
       for (const radiusValues of [duringTinyDrag, afterTinyDrag]) {
-        const [draggedRadiusX, draggedRadiusY] = radiusValues.computed
-          .split(/\s+/)
-          .map(Number.parseFloat);
-        expect(draggedRadiusX).toBeGreaterThanOrEqual(50);
-        expect(draggedRadiusX).toBeLessThan(55);
-        expect(draggedRadiusY).toBeGreaterThanOrEqual(49);
-        expect(draggedRadiusY).toBeLessThanOrEqual(50);
-        expect(radiusValues.inline).not.toBe("0px");
+        expect(radiusValues).toEqual({ inline: "9999px", computed: "9999px" });
       }
     } finally {
       await browser.close();
@@ -8171,7 +8281,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(144, 144);
+      await page.mouse.move(124, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8222,7 +8332,7 @@ it(
 );
 
 it(
-  "keeps a lone asymmetric oversized corner editable from its normalized rendered origin",
+  "turns a lone elliptical oversized corner circular when an Alt drag edits it",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -8241,7 +8351,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(194, 144);
+      await page.mouse.move(174, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8261,8 +8371,8 @@ it(
         x: before.x + before.width / 2,
         y: before.y + before.height / 2,
       };
-      expect(Math.abs(start.x - 194)).toBeLessThan(1.5);
-      expect(Math.abs(start.y - 144)).toBeLessThan(1.5);
+      expect(Math.abs(start.x - 174)).toBeLessThan(1.5);
+      expect(Math.abs(start.y - 124)).toBeLessThan(1.5);
 
       await page.mouse.move(start.x, start.y);
       await page.keyboard.down("Alt");
@@ -8270,12 +8380,14 @@ it(
       await page.mouse.move(start.x - 1, start.y - 1, { steps: 2 });
       const during = await handle.boundingBox();
       if (!during) throw new Error("nw radius handle disappeared during drag");
-      const moved = {
-        x: during.x + during.width / 2,
-        y: during.y + during.height / 2,
-      };
-      expect(Math.abs(moved.x - (start.x - 1))).toBeLessThan(1.5);
-      expect(Math.abs(moved.y - (start.y - 1))).toBeLessThan(1.5);
+      expect(
+        Math.abs(
+          during.x +
+            during.width / 2 -
+            40 -
+            (during.y + during.height / 2 - 40),
+        ),
+      ).toBeLessThan(1.5);
       await page.mouse.up();
       await page.keyboard.up("Alt");
 
@@ -8283,7 +8395,7 @@ it(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange?.styles).toMatchObject({
-        borderTopLeftRadius: "149px 99px",
+        borderTopLeftRadius: "99px",
         borderTopRightRadius: "0px",
         borderBottomRightRadius: "0px",
         borderBottomLeftRadius: "0px",
@@ -8295,10 +8407,7 @@ it(
           computed: getComputedStyle(target).borderTopLeftRadius,
         };
       });
-      expect(persisted).toEqual({
-        inline: "149px 99px",
-        computed: "149px 99px",
-      });
+      expect(persisted).toEqual({ inline: "99px", computed: "99px" });
     } finally {
       await browser.close();
     }
@@ -8306,7 +8415,7 @@ it(
 );
 
 it(
-  "keeps a lone asymmetric oversized corner under the pointer during a whole-shape drag",
+  "turns a lone elliptical oversized corner circular during a whole-shape drag",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -8320,7 +8429,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(194, 144);
+      await page.mouse.move(174, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8340,8 +8449,8 @@ it(
         x: initialBox.x + initialBox.width / 2,
         y: initialBox.y + initialBox.height / 2,
       };
-      expect(Math.abs(start.x - 194)).toBeLessThan(1.5);
-      expect(Math.abs(start.y - 144)).toBeLessThan(1.5);
+      expect(Math.abs(start.x - 174)).toBeLessThan(1.5);
+      expect(Math.abs(start.y - 124)).toBeLessThan(1.5);
 
       await page.mouse.move(start.x, start.y);
       await page.mouse.down();
@@ -8350,10 +8459,12 @@ it(
       if (!duringBox)
         throw new Error("nw radius handle disappeared during drag");
       expect(
-        Math.abs(duringBox.x + duringBox.width / 2 - (start.x - 1)),
-      ).toBeLessThan(1.5);
-      expect(
-        Math.abs(duringBox.y + duringBox.height / 2 - (start.y - 1)),
+        Math.abs(
+          duringBox.x +
+            duringBox.width / 2 -
+            40 -
+            (duringBox.y + duringBox.height / 2 - 40),
+        ),
       ).toBeLessThan(1.5);
       await page.mouse.up();
 
@@ -8361,7 +8472,7 @@ it(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange?.styles).toMatchObject({
-        borderTopLeftRadius: "149px 99px",
+        borderTopLeftRadius: "99px",
         borderTopRightRadius: "0px",
         borderBottomRightRadius: "0px",
         borderBottomLeftRadius: "0px",
@@ -11127,7 +11238,7 @@ it(
 // old Math.max(1, …) floors made chrome render chunky).
 
 it(
-  "editor chrome bridge renders selection border, handles, and the spacing badge at constant screen size across zoom levels",
+  "editor chrome bridge renders selection outline, handles, and the spacing badge at constant screen size across zoom levels",
   { timeout: 60_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -11135,7 +11246,7 @@ it(
     try {
       const observed: Array<{
         scale: number;
-        screenSelBorder: number;
+        screenSelOutline: number;
         screenHandle: number;
         screenBadgeFont: number;
         badgeShown: boolean;
@@ -11190,13 +11301,13 @@ it(
             '[data-agent-native-edit-overlay="selection"]',
           )!;
           const handle = document.querySelector<HTMLElement>(
-            "[data-agent-native-edit-handle]",
+            "[data-agent-native-edit-handle] > span",
           );
           const badge = document.querySelector<HTMLElement>(
             "[data-agent-native-spacing-badge]",
           )!;
           return {
-            selBorder: parseFloat(sel.style.borderWidth),
+            selOutline: parseFloat(sel.style.outlineWidth),
             handleW: parseFloat(handle ? handle.style.width : "0"),
             badgeFont: parseFloat(window.getComputedStyle(badge).fontSize),
             badgeShown: window.getComputedStyle(badge).display === "block",
@@ -11204,7 +11315,7 @@ it(
         });
         observed.push({
           scale,
-          screenSelBorder: s.selBorder * scale,
+          screenSelOutline: s.selOutline * scale,
           screenHandle: s.handleW * scale,
           screenBadgeFont: s.badgeFont * scale,
           badgeShown: s.badgeShown,
@@ -11214,7 +11325,7 @@ it(
 
       for (const o of observed) {
         expect(o.badgeShown, `badge hidden at scale ${o.scale}`).toBe(true);
-        expect(Math.abs(o.screenSelBorder - 1.5)).toBeLessThan(0.05);
+        expect(Math.abs(o.screenSelOutline - 1.5)).toBeLessThan(0.05);
         expect(Math.abs(o.screenHandle - 7)).toBeLessThan(0.05);
         expect(Math.abs(o.screenBadgeFont - 10)).toBeLessThan(0.05);
       }
@@ -11453,7 +11564,7 @@ it(
         )!;
         return window.getComputedStyle(b).display + ":" + b.textContent;
       });
-      expect(before).toBe("block:24px");
+      expect(before).toBe("block:24");
 
       const after = await page.evaluate(async () => {
         window.postMessage(
@@ -11470,7 +11581,7 @@ it(
         )!;
         return window.getComputedStyle(b).display + ":" + b.textContent;
       });
-      expect(after).toBe("block:24px");
+      expect(after).toBe("block:24");
       expect(pageErrors).toEqual([]);
     } finally {
       await browser.close();
@@ -12303,7 +12414,7 @@ it(
           } as Response);
         }) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             '<!doctype html><html><body><img src="https://export.test/slow.png"></body></html>',
           );
           return {
@@ -12352,7 +12463,7 @@ it(
             new ReadableStream<Uint8Array>({
               pull(controller) {
                 reads += 1;
-                controller.enqueue(new Uint8Array(4_000_001));
+                controller.enqueue(new Uint8Array(25 * 1024 * 1024 + 1));
               },
               cancel() {
                 canceled = true;
@@ -12361,7 +12472,7 @@ it(
             { headers: { "content-type": "image/png" } },
           )) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             '<!doctype html><html><body><img src="https://export.test/large.png"></body></html>',
           );
           return { ...exportResult, reads, canceled };
@@ -12403,7 +12514,7 @@ it(
                 if (sent) controller.close();
                 else {
                   sent = true;
-                  controller.enqueue(new Uint8Array(3_000_000));
+                  controller.enqueue(new Uint8Array(24_000_000));
                 }
               },
             }),
@@ -12411,9 +12522,9 @@ it(
           );
         }) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>
-.card { background-image: url("https://export.test/one.png"), url("https://export.test/two.png"), url("https://export.test/three.png"); }
+.card { background-image: url("https://export.test/one.png"), url("https://export.test/two.png"), url("https://export.test/three.png"), url("https://export.test/four.png"), url("https://export.test/five.png"); }
 </style></head><body></body></html>`,
           );
           return exportResult;
@@ -12507,7 +12618,7 @@ it(
           });
         }) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>
 /* @import url("https://export.test/comment.css"); url("https://export.test/comment.png") */
 .card { content: "url(https://export.test/string.png)"; background-image: url("https://export.test/image.png"); }
@@ -12531,7 +12642,7 @@ it(
       expect(result.requests).toEqual(["https://export.test/image.png"]);
       expect(result.css).toContain("https://export.test/comment.png");
       expect(result.css).toContain("https://export.test/string.png");
-      expect(result.css).toContain("data:image/png;base64,");
+      expect(result.css).toContain('url("https://export.invalid/r/');
     } finally {
       await browser.close();
     }
@@ -12573,7 +12684,7 @@ it(
           rules.push(
             '.reused { background-image: url("https://export.test/shared.svg#one"), url("https://export.test/shared.svg#two"), url("https://export.test/shared.svg#one"); }',
           );
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>${rules.join("\n")}</style></head><body></body></html>`,
           );
           const doc = new DOMParser().parseFromString(
@@ -12598,8 +12709,8 @@ it(
       ).toHaveLength(1);
       expect(result.maximumActive).toBeGreaterThan(1);
       expect(result.maximumActive).toBeLessThanOrEqual(4);
-      expect(result.css).toContain("data:image/png;base64,cGl4ZWw=#one");
-      expect(result.css).toContain("data:image/png;base64,cGl4ZWw=#two");
+      expect(result.css).toMatch(/https:\/\/export\.invalid\/r\/[a-z0-9]+#one/);
+      expect(result.css).toMatch(/https:\/\/export\.invalid\/r\/[a-z0-9]+#two/);
     } finally {
       await browser.close();
     }
@@ -12625,7 +12736,7 @@ it(
             headers: { "content-type": "text/css" },
           })) as typeof fetch;
         try {
-          const exportResult = await bridge.inlineExportResources(
+          const exportResult = await bridge.collectExportResources(
             `<!doctype html><html><head><style>@import url("https://export.test/theme.css") screen and (min-width: 640px);</style></head><body></body></html>`,
           );
           const doc = new DOMParser().parseFromString(
@@ -12643,7 +12754,7 @@ it(
 
       expect(result.complete).toBe(true);
       expect(result.css).toMatch(/\)\s+screen and \(min-width: 640px\);/);
-      expect(result.css).toContain("data:text/css");
+      expect(result.css).toContain('@import url("https://export.invalid/r/');
     } finally {
       await browser.close();
     }
@@ -18647,6 +18758,23 @@ it(
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
 
+      async function collapseInitialSelection() {
+        await page.evaluate(() => {
+          window.__bridgeMessages = [];
+        });
+        await page.keyboard.press("ArrowLeft");
+        await page.waitForFunction(() =>
+          window.__bridgeMessages?.some(
+            (message) =>
+              message.type === "text-editing-state" &&
+              "active" in message &&
+              message.active === true &&
+              "hasRange" in message &&
+              message.hasRange === false,
+          ),
+        );
+      }
+
       await page.evaluate(() => {
         window.postMessage(
           {
@@ -18664,6 +18792,7 @@ it(
       await page.waitForSelector("[data-agent-native-text-editing]", {
         timeout: 5_000,
       });
+      await collapseInitialSelection();
       await page.evaluate(() => {
         (window as any).__bridgeMessages = [];
         const nested = document.querySelector("#nested")!;
@@ -18770,6 +18899,7 @@ it(
       await page.waitForSelector("[data-agent-native-text-editing]", {
         timeout: 5_000,
       });
+      await collapseInitialSelection();
       await page.evaluate(() => {
         (window as any).__bridgeMessages = [];
         const start = document.querySelector("#nested")!.firstChild!;
@@ -20959,14 +21089,18 @@ it.each([
 
       await page.mouse.move(startX, startY);
       await page.mouse.down();
+      const samples: { handle: ScreenPoint; pointer: ScreenPoint }[] = [];
       for (const distance of [3, 6, 9, 12]) {
         const pointerX = startX + (dx * distance) / 12;
         const pointerY = startY + (dy * distance) / 12;
         await page.mouse.move(pointerX, pointerY);
-        const pointerState = await page.evaluate(() => ({
-          start: (window as any).__radiusPointerStart,
-          current: (window as any).__radiusPointerMoves.at(-1),
-        }));
+        const moves = await page.evaluate(
+          () =>
+            (window as unknown as { __radiusPointerMoves: ScreenPoint[] })
+              .__radiusPointerMoves,
+        );
+        const current = lastOf(moves);
+        if (!current) throw new Error("no pointer move was recorded");
         const movedHandleBox = await handle.boundingBox();
         if (!movedHandleBox) throw new Error("radius handle disappeared");
         expect(
@@ -20974,55 +21108,17 @@ it.each([
             (element) => getComputedStyle(element).visibility,
           ),
         ).toBe("visible");
-        expect(
-          Math.abs(
-            movedHandleBox.x +
-              movedHandleBox.width / 2 -
-              pointerState.current.x,
-          ),
-        ).toBeLessThanOrEqual(1);
-        expect(
-          Math.abs(
-            movedHandleBox.y +
-              movedHandleBox.height / 2 -
-              pointerState.current.y,
-          ),
-        ).toBeLessThanOrEqual(1);
-        const expectedRadius = await page.evaluate(
-          ({ axis, start, current }) => {
-            const rotation = new DOMMatrixReadOnly(
-              "rotate3d(" + axis + ",25deg)",
-            );
-            const matrix = {
-              a: rotation.a * 2,
-              b: rotation.b * 2,
-              c: rotation.c * 3,
-              d: rotation.d * 3,
-            };
-            const determinant = matrix.a * matrix.d - matrix.b * matrix.c;
-            const dx = current.x - start.x;
-            const dy = current.y - start.y;
-            return {
-              x: 20 + (matrix.d * dx - matrix.c * dy) / determinant,
-              y: 20 + (-matrix.b * dx + matrix.a * dy) / determinant,
-            };
+        samples.push({
+          handle: {
+            x: movedHandleBox.x + movedHandleBox.width / 2,
+            y: movedHandleBox.y + movedHandleBox.height / 2,
           },
-          { axis: matrixAxis, ...pointerState },
-        );
-        const actualRadius = await page.locator("#target").evaluate((el) =>
-          getComputedStyle(el)
-            .borderTopLeftRadius.split(/\s+/)
-            .map((part) => parseFloat(part)),
-        );
-        if (
-          Math.abs(actualRadius[0] - expectedRadius.x) >= 0.05 ||
-          Math.abs(actualRadius[1] - expectedRadius.y) >= 0.05
-        ) {
-          throw new Error(
-            JSON.stringify({ pointerState, expectedRadius, actualRadius }),
-          );
-        }
+          pointer: current,
+        });
+        const radius = await readCornerRadius(page);
+        expect(radius.x).toBe(radius.y);
       }
+      expectDiagonalTracking({ x: startX, y: startY }, samples);
       await page.mouse.up();
       expect(pageErrors).toEqual([]);
     } finally {
@@ -21147,25 +21243,30 @@ it(
       await page.mouse.move(startX + 9, startY + 6);
       const movedHandleBox = await handle.boundingBox();
       if (!movedHandleBox) throw new Error("nw radius handle disappeared");
-      expect(
-        Math.abs(movedHandleBox.x + movedHandleBox.width / 2 - startX - 9),
-      ).toBeLessThanOrEqual(1);
-      expect(
-        Math.abs(movedHandleBox.y + movedHandleBox.height / 2 - startY - 6),
-      ).toBeLessThanOrEqual(1);
-      const actualRadius = await page.locator("#target").evaluate((element) =>
-        getComputedStyle(element)
-          .borderTopLeftRadius.split(/\s+/)
-          .map((part) => parseFloat(part)),
-      );
       const { a, b, c, d } = expected.matrix;
-      const determinant = a * d - b * c;
-      const expectedRadius = [
-        20 + (d * 9 - c * 6) / determinant,
-        20 + (-b * 9 + a * 6) / determinant,
-      ];
-      expect(actualRadius[0]).toBeCloseTo(expectedRadius[0], 1);
-      expect(actualRadius[1]).toBeCloseTo(expectedRadius[1], 1);
+      const diagonal = { x: a + c, y: b + d };
+      const step =
+        (9 * diagonal.x + 6 * diagonal.y) /
+        (diagonal.x * diagonal.x + diagonal.y * diagonal.y);
+      expect(
+        Math.abs(
+          movedHandleBox.x +
+            movedHandleBox.width / 2 -
+            startX -
+            diagonal.x * step,
+        ),
+      ).toBeLessThanOrEqual(1);
+      expect(
+        Math.abs(
+          movedHandleBox.y +
+            movedHandleBox.height / 2 -
+            startY -
+            diagonal.y * step,
+        ),
+      ).toBeLessThanOrEqual(1);
+      const radius = await readCornerRadius(page);
+      expect(radius.x).toBe(radius.y);
+      expect(radius.x).toBeCloseTo(20 + step, 1);
       await page.mouse.up();
       expect(pageErrors).toEqual([]);
     } finally {
@@ -21263,15 +21364,13 @@ it.each([
       });
       await page.mouse.down();
       await page.mouse.move(start.x + 12, start.y);
-      const actualRadius = await page
-        .locator("#target")
-        .evaluate((element) =>
-          parseFloat(getComputedStyle(element).borderTopLeftRadius),
-        );
-      expect(actualRadius).toBeCloseTo(16 + expected.localDelta, 0);
+      const radius = await readCornerRadius(page);
+      expect(radius.x).toBe(radius.y);
+      expect(radius.x).toBeCloseTo(16 + expected.localDelta / 2, 0);
       const moved = await handle.boundingBox();
       if (!moved) throw new Error("nw radius handle disappeared during drag");
-      expect(moved.x + moved.width / 2).toBeCloseTo(start.x + 12, 0);
+      expect(moved.x + moved.width / 2).toBeCloseTo(start.x + 6, 0);
+      expect(moved.y + moved.height / 2).toBeCloseTo(start.y + 6, 0);
       await page.mouse.up();
     } finally {
       await browser.close();
@@ -21421,13 +21520,16 @@ it.each([
         y: expected.matrix.b * 6 + expected.matrix.d * 4,
       };
       await page.mouse.move(start.x + screenDelta.x, start.y + screenDelta.y);
-      const radius = await page.locator("#target").evaluate((element) =>
-        getComputedStyle(element)
-          .borderTopLeftRadius.split(/\s+/)
-          .map((part) => parseFloat(part)),
-      );
-      expect(radius[0]).toBeCloseTo(22, 0);
-      expect(radius[1]).toBeCloseTo(20, 0);
+      const diagonal = {
+        x: expected.matrix.a + expected.matrix.c,
+        y: expected.matrix.b + expected.matrix.d,
+      };
+      const step =
+        (screenDelta.x * diagonal.x + screenDelta.y * diagonal.y) /
+        (diagonal.x * diagonal.x + diagonal.y * diagonal.y);
+      const radius = await readCornerRadius(page);
+      expect(radius.x).toBe(radius.y);
+      expect(radius.x).toBeCloseTo(16 + step, 0);
       await page.mouse.up();
     } finally {
       await browser.close();

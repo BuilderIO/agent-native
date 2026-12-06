@@ -27,7 +27,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Typed renderers
@@ -77,7 +77,7 @@ Given a renderer used by a Chart, Graph, or embedded View, when the viewer lacks
 
 ## Current evidence
 
-The repository already identifies typed properties and several presentation surfaces, and individual renderer implementations may be reusable donor substrate. No evidence currently proves one registry, cross-surface inheritance, accessible degradation, export behavior, and failure handling as an atomic capability. This Capability remains `approved_shape`.
+Each View type draws typed Property values its own way: table cells sized to what they hold and shown as cards on phones, list rows with a configurable layout, board and gallery cards, calendar and timeline items, and form questions. No single renderer registry declares accepted inputs, text alternatives, fallbacks, or static and export behavior, and no evidence proves cross-surface inheritance, accessible degradation, or failure handling as one atomic capability. This Capability remains `approved_shape`.
 
 ## Proof plan
 

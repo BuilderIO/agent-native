@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { formatScrubValue, parseScrubExpression } from "./scrub-input-utils.js";
+import {
+  formatScrubValue,
+  normalizeScrubNumber,
+  parseScrubExpression,
+} from "./scrub-input-utils.js";
 
 describe("parseScrubExpression units", () => {
   it.each([
@@ -50,5 +54,22 @@ describe("parseScrubExpression units", () => {
     expect(formatScrubValue(0.555556, { unit: "px", precision: 0 })).toBe(
       "1px",
     );
+  });
+});
+
+describe("normalizeScrubNumber rounding", () => {
+  it("keeps Math.round ties by default", () => {
+    expect(normalizeScrubNumber(-0.5, { precision: 0 })).toBe(0);
+    expect(normalizeScrubNumber(-1.5, { precision: 0 })).toBe(-1);
+    expect(normalizeScrubNumber(1.005, { precision: 2 })).toBe(1);
+  });
+
+  it("rounds ties away from zero when asked, despite binary float noise", () => {
+    const away = { roundTies: "away" } as const;
+    expect(normalizeScrubNumber(1.005, { ...away, precision: 2 })).toBe(1.01);
+    expect(normalizeScrubNumber(8.345, { ...away, precision: 2 })).toBe(8.35);
+    expect(normalizeScrubNumber(-1.005, { ...away, precision: 2 })).toBe(-1.01);
+    expect(normalizeScrubNumber(-0.5, { ...away, precision: 0 })).toBe(-1);
+    expect(normalizeScrubNumber(-0.004, { ...away, precision: 2 })).toBe(0);
   });
 });

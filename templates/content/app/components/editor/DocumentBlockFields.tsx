@@ -91,6 +91,7 @@ import {
   useSetBlocksFieldFreezeRule,
   useSetDocumentProperty,
 } from "@/hooks/use-document-properties";
+import { isStalePropertyRead } from "@/lib/content-action-errors";
 import { cn } from "@/lib/utils";
 
 import {
@@ -173,6 +174,7 @@ interface DocumentBlockFieldsProps {
    * private to the page, as its body's are.
    */
   privateImageUploads?: boolean;
+  runInteractiveHtml?: boolean;
   /** The fields the page read returned, used until the property read lands. */
   pageProperties?: DocumentProperty[] | undefined;
   onAdditionalContentChange?: (
@@ -457,6 +459,7 @@ export function DocumentBlockFields({
   primaryEditor,
   primaryContent,
   privateImageUploads = false,
+  runInteractiveHtml = false,
   pageProperties,
   onAdditionalContentChange,
   onFieldTabChange,
@@ -625,6 +628,7 @@ export function DocumentBlockFields({
                 !frozenFields.has(state.field.definition.id)
               }
               privateImageUploads={privateImageUploads}
+              runInteractiveHtml={runInteractiveHtml}
               onContentChange={onAdditionalContentChange}
             />
           </div>
@@ -656,6 +660,7 @@ export function DocumentBlockFields({
           primaryEditor={primaryEditor}
           primaryContent={primaryContent}
           privateImageUploads={privateImageUploads}
+          runInteractiveHtml={runInteractiveHtml}
           onAdditionalContentChange={onAdditionalContentChange}
           onFieldTabChange={onFieldTabChange}
           t={t}
@@ -724,6 +729,7 @@ function MultiBlockFields({
   primaryEditor,
   primaryContent,
   privateImageUploads,
+  runInteractiveHtml,
   onAdditionalContentChange,
   onFieldTabChange,
   t,
@@ -743,6 +749,7 @@ function MultiBlockFields({
   primaryEditor: ReactNode;
   primaryContent?: string;
   privateImageUploads: boolean;
+  runInteractiveHtml: boolean;
   onAdditionalContentChange?: (
     documentId: string,
     propertyId: string,
@@ -1067,6 +1074,7 @@ function MultiBlockFields({
         documentId,
         name,
         type: property.definition.type,
+        expectedType: property.definition.type,
       });
       setPendingNames((current) =>
         current[id]?.name === name
@@ -1080,6 +1088,7 @@ function MultiBlockFields({
         delete next[id];
         return next;
       });
+      if (isStalePropertyRead(error)) return;
       toast.error(t("editor.renameBlockFieldFailed"), {
         description: error instanceof Error ? error.message : undefined,
       });
@@ -1576,6 +1585,7 @@ function MultiBlockFields({
                     allowPendingSave && !frozenFields.has(propertyId)
                   }
                   privateImageUploads={privateImageUploads}
+                  runInteractiveHtml={runInteractiveHtml}
                   onContentChange={handleAdditionalContentChange}
                 />
               </>
@@ -2436,6 +2446,7 @@ function AdditionalBlockEditor({
   canEdit,
   allowPendingSave,
   privateImageUploads,
+  runInteractiveHtml,
   onContentChange,
 }: {
   documentId: string;
@@ -2444,6 +2455,7 @@ function AdditionalBlockEditor({
   canEdit: boolean;
   allowPendingSave: boolean;
   privateImageUploads: boolean;
+  runInteractiveHtml: boolean;
   onContentChange?: (
     documentId: string,
     propertyId: string,
@@ -2577,6 +2589,7 @@ function AdditionalBlockEditor({
     <VisualEditor
       documentId={documentId}
       privateImageUploads={privateImageUploads}
+      runInteractiveHtml={runInteractiveHtml}
       content={shownContent}
       contentResetKey={
         preview

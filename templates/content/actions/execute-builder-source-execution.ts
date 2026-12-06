@@ -2,6 +2,7 @@ import {
   defineAction,
   fail,
   isActionContractError,
+  isOutsideAgentCall,
 } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import {
@@ -22,9 +23,12 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import {
   BUILDER_CMS_SAFE_WRITE_MODEL,
+  BUILDER_CMS_WRITABLE_MODELS_LABEL,
+  isBuilderCmsWritableModel,
   type ContentDatabaseResponse,
   type ContentDatabaseResponsePayload,
   type ContentDatabaseSource,
+  type ContentDatabaseSourceBodyChange,
   type ContentDatabaseSourceChangeSet,
   type ContentDatabaseSourceExecutionState,
   type ContentDatabaseSourcePushMode,
@@ -242,6 +246,7 @@ export interface ExecuteBuilderSourceExecutionDeps {
     changeSet: ContentDatabaseSourceChangeSet,
   ) => Promise<ContentDatabaseResponse>;
   lookupSafeModelIntent?: (args: {
+    model: string;
     marker?: string;
     exactTitle?: string;
     intendedFields?: Record<string, unknown>;
@@ -625,6 +630,8 @@ export function builderCmsReconciledSourceValuesJson(args: {
     const requestBlocks = (requestData as Record<string, unknown>).blocks;
     if (Array.isArray(requestBlocks)) {
       next[BUILDER_CMS_BODY_BLOCK_COUNT_KEY] = requestBlocks.length;
+    } else if (effect === "create_draft") {
+      next[BUILDER_CMS_BODY_BLOCK_COUNT_KEY] = 0;
     }
     for (const [fieldName, value] of Object.entries(requestData)) {
       if (fieldName === "blocks") continue;
@@ -730,7 +737,7 @@ function liveTimestampsDiffer(args: {
 function livePreflightBlockMessage(args: {
   liveState: BuilderCmsEntryLiveState;
   baselineLastUpdated: string | null;
-  baselineBlocksHash: string | null;
+  bodyChange: ContentDatabaseSourceBodyChange | null | undefined;
   baselineValues: Record<string, DocumentPropertyValue> | undefined;
   effect: BuilderCmsExecutionPayload["effect"];
   request: BuilderCmsExecutionPayload["request"];
@@ -780,24 +787,23 @@ function livePreflightBlockMessage(args: {
         values: liveValues,
         expected: savedOver.liveValues,
       }));
-  if (
-    liveTimestampsDiffer({
-      liveLastUpdated: args.liveState.lastUpdated,
-      baselineLastUpdated: args.baselineLastUpdated,
-    })
-  ) {
+  const written = builderCmsWrittenSourceFields(args.request);
+  const baselineBlocksHash = args.bodyChange?.currentHash ?? null;
+  const liveValues = args.liveState.values;
+  const timestampsDiffer = liveTimestampsDiffer({
+    liveLastUpdated: args.liveState.lastUpdated,
+    baselineLastUpdated: args.baselineLastUpdated,
+  });
+  if (timestampsDiffer) {
     // A save sends only the fields it changes, so an edit elsewhere in the
     // entry is no conflict. Publication changes still need a fresh review.
     const fieldLevel =
       isBuilderCmsUnpublishedSaveEffect(args.effect) ||
       args.effect === "update_in_place";
-    const liveValues = args.liveState.values;
-    const written = builderCmsWrittenSourceFields(args.request);
     // The body check below skips a missing hash, which is only safe while
     // the timestamps still vouch for the body.
     const bodyUnverifiable =
-      written.wroteBody &&
-      (!args.baselineBlocksHash || !args.liveState.blocksHash);
+      written.wroteBody && (!baselineBlocksHash || !args.liveState.blocksHash);
     if (!fieldLevel || !liveValues || bodyUnverifiable) {
       return "Builder entry changed since this diff was approved; refresh and re-review.";
     }
@@ -808,10 +814,12 @@ function livePreflightBlockMessage(args: {
       return `${changedFields.map(args.fieldLabel).join(", ")} changed in Builder since you edited it; refresh and re-review.`;
     }
   }
+  const reviewedBodyEmpty =
+    written.wroteBody && args.bodyChange?.currentEmpty === true;
   if (
-    args.baselineBlocksHash &&
+    (baselineBlocksHash || reviewedBodyEmpty) &&
     args.liveState.blocksHash &&
-    args.liveState.blocksHash !== args.baselineBlocksHash &&
+    args.liveState.blocksHash !== baselineBlocksHash &&
     args.liveState.blocksHash !== savedOver?.liveBlocksHash
   ) {
     return "Builder body changed since this diff was approved; refresh and re-review.";
@@ -954,6 +962,16 @@ export function builderCmsReconciledSourceRowPatch(args: {
     args.writeResult,
     args.now,
   );
+  const reviewedLastUpdated = args.plan.payload.target.reviewedLastUpdated;
+  const checkedLastUpdated = args.plan.payload.livePreflight?.lastUpdated;
+  const savedOverBuilderChange =
+    Boolean(reviewedLastUpdated) &&
+    checkedLastUpdated !== undefined &&
+    checkedLastUpdated !== null &&
+    liveTimestampsDiffer({
+      liveLastUpdated: checkedLastUpdated,
+      baselineLastUpdated: reviewedLastUpdated,
+    });
 
   return {
     sourceRowId: entryId,
@@ -969,7 +987,7 @@ export function builderCmsReconciledSourceRowPatch(args: {
     syncState: "idle",
     freshness: "fresh",
     lastSyncedAt: args.now,
-    lastSourceUpdatedAt: sourceUpdatedAt,
+    ...(savedOverBuilderChange ? {} : { lastSourceUpdatedAt: sourceUpdatedAt }),
     updatedAt: args.now,
   };
 }
@@ -1922,9 +1940,10 @@ export async function executeBuilderSourceExecutionWithDeps(
     if (!source || source.sourceType !== "builder-cms") {
       throw new Error("Attach a Builder CMS source before executing a write.");
     }
-    if (source.sourceTable !== BUILDER_CMS_SAFE_WRITE_MODEL) {
-      throw new Error(
-        `Live Builder writes are only allowed for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+    if (!isBuilderCmsWritableModel(source.sourceTable)) {
+      fail(
+        `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
+        { errorCode: "builder_model_not_writable", statusCode: 403 },
       );
     }
 
@@ -2045,7 +2064,10 @@ export async function executeBuilderSourceExecutionWithDeps(
       : null;
     const planIntent = createDraftIntent(plan.payload.request);
     const legacyPreMarkerCreate = Boolean(
-      planIntent?.marker && storedIntent && !storedIntent.marker,
+      source.sourceTable === BUILDER_CMS_SAFE_WRITE_MODEL &&
+      planIntent?.marker &&
+      storedIntent &&
+      !storedIntent.marker,
     );
     const validationStoredPayload = legacyPreMarkerCreate
       ? {
@@ -2123,12 +2145,14 @@ export async function executeBuilderSourceExecutionWithDeps(
       const lookup = await deps.lookupSafeModelIntent(
         legacyPreMarkerCreate
           ? {
+              model: source.sourceTable,
               exactTitle: storedIntent?.exactTitle,
               intendedFields: storedIntent?.intendedFields,
               expectedSourceSpace: source.metadata.builderSpacePublicKey,
               expectedSourceConnectionId: source.metadata.connectionId,
             }
           : {
+              model: source.sourceTable,
               marker: planIntent.marker,
               intendedFields: planIntent.intendedFields,
               expectedSourceSpace: source.metadata.builderSpacePublicKey,
@@ -2370,7 +2394,12 @@ export async function executeBuilderSourceExecutionWithDeps(
         changeSet,
       )?.sourceValues;
       const automaticStop = options.automatic
-        ? builderArticleAutosaveLiveStop({ liveState, baselineValues })
+        ? builderArticleAutosaveLiveStop({
+            liveState,
+            baselineValues,
+            baselineLastUpdated,
+            now,
+          })
         : null;
       if (automaticStop) {
         await releaseClaim({
@@ -2387,7 +2416,7 @@ export async function executeBuilderSourceExecutionWithDeps(
       const message = livePreflightBlockMessage({
         liveState,
         baselineLastUpdated,
-        baselineBlocksHash: changeSet.bodyChange?.currentHash ?? null,
+        bodyChange: changeSet.bodyChange,
         baselineValues,
         effect: plan.payload.effect,
         request: plan.payload.request,
@@ -2605,6 +2634,8 @@ export default defineAction({
       .optional()
       .describe("Required explicit confirmation for unpublish transitions"),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (
     args: ExecuteBuilderSourceExecutionRequest,
     context,

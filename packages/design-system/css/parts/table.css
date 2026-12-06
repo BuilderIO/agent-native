@@ -2,7 +2,7 @@
  * Part: table
  *
  *   <div class="table-root" data-variant="surface|ghost"
- *        data-layout="auto|fixed">
+ *        data-layout="auto|fixed" data-dividers="row|none">
  *     <div class="scroll-area">                  ScrollArea, for wide tables
  *       <table class="table">
  *         <thead class="table-header">
@@ -14,6 +14,8 @@
  *               [tabindex] [role="button|link"] [aria-pressed|aria-selected]>
  *             <th class="table-cell table-row-header-cell" scope="row">
  *             <td class="table-cell" data-justify>
+ *               <div class="table-file">         a file's cell: media, then its name
+ *                 <span class="table-media">     a thumbnail, 80 x 48
  *
  * Radix Themes' table on the system's scale. Surface frames the table on the raised
  * surface with a tinted header; ghost is bare rows divided by hairlines.
@@ -158,5 +160,52 @@
   .table-row:focus-visible {
     outline: var(--focus-ring-width) solid var(--line-focus);
     outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+
+  /* ---- a file's cell: a thumbnail, then its name ---- */
+
+  .table-file {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .table-media {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: calc(var(--size-5) * 2);
+    block-size: var(--size-6);
+    overflow: hidden;
+    border-radius: calc(var(--radius-3) * var(--corner-scale, 1));
+    corner-shape: var(--corner-shape, round);
+    background-color: var(--surface-sunken);
+    box-shadow: inset 0 0 0 1px var(--line-subtle);
+  }
+
+  /* ---- no dividers: spacing separates the rows, and a tint marks one ---- */
+
+  .table-root[data-dividers="none"] {
+    padding-inline: var(--space-1);
+  }
+
+  .table-root[data-dividers="none"] .table {
+    --_table-row-box-shadow: none;
+
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .table-root[data-dividers="none"] .table-cell:first-child {
+    border-start-start-radius: calc(var(--radius-3) * var(--corner-scale, 1));
+    border-end-start-radius: calc(var(--radius-3) * var(--corner-scale, 1));
+  }
+
+  .table-root[data-dividers="none"] .table-cell:last-child {
+    border-start-end-radius: calc(var(--radius-3) * var(--corner-scale, 1));
+    border-end-end-radius: calc(var(--radius-3) * var(--corner-scale, 1));
   }
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  acceptsNoReasoningWithTools,
   allowsSamplingParams,
   DEFAULT_REASONING_EFFORT,
   getReasoningEffortOptionsForModel,
@@ -10,6 +11,7 @@ import {
   isUnsetReasoningEffort,
   resolveReasoningEffortSelection,
   stepDownReasoningEffort,
+  supportsAnthropicThinkingBlockBinding,
   supportsClaudeAdaptiveThinking,
 } from "./reasoning-effort.js";
 
@@ -222,6 +224,34 @@ describe("allowsSamplingParams", () => {
     }
   });
 
+  it("treats sol and astra the same way for tools and for sampling", () => {
+    for (const [model, solOrAstra] of [
+      ["gpt-5-sol", true],
+      ["openai/gpt-5.1-astra", true],
+      ["gpt-5", false],
+    ] as const) {
+      expect(acceptsNoReasoningWithTools(model)).toBe(!solOrAstra);
+      expect(allowsSamplingParams({ model, thinkingEnabled: false })).toBe(
+        solOrAstra,
+      );
+    }
+  });
+
+  it("blocks sampling on the OpenAI reasoning models that reject temperature", () => {
+    for (const model of [
+      "gpt-6-luna",
+      "openai/gpt-6-luna",
+      "gpt-5",
+      "gpt-5-mini",
+      "o3",
+      "o4-mini",
+    ]) {
+      expect(allowsSamplingParams({ model, thinkingEnabled: false })).toBe(
+        false,
+      );
+    }
+  });
+
   it("keeps sampling on thinking-off models that still accept it", () => {
     for (const model of [
       "claude-haiku-4-5-20251001",
@@ -229,6 +259,8 @@ describe("allowsSamplingParams", () => {
       "claude-sonnet-4-6",
       "gpt-5.6-sol",
       "gpt-6-sol",
+      "gpt-6-astra",
+      "gpt-4.1",
       "gemini-3-1-pro",
     ]) {
       expect(allowsSamplingParams({ model, thinkingEnabled: false })).toBe(
@@ -241,5 +273,30 @@ describe("allowsSamplingParams", () => {
     expect(
       allowsSamplingParams({ model: undefined, thinkingEnabled: true }),
     ).toBe(true);
+  });
+});
+
+describe("supportsAnthropicThinkingBlockBinding", () => {
+  it.each([
+    "claude-fable-5-1",
+    "claude-mythos-5-2",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5.5",
+    "claude-opus-5-5",
+    "anthropic/claude-Sonnet-5-5",
+  ])("accepts %s", (model) => {
+    expect(supportsAnthropicThinkingBlockBinding(model)).toBe(true);
+  });
+
+  it.each([
+    "claude-opus-4-7",
+    "claude-sonnet-4-6",
+    "claude-haiku-4-5-20251001",
+    "gpt-5",
+    "",
+    undefined,
+  ])("rejects %s", (model) => {
+    expect(supportsAnthropicThinkingBlockBinding(model)).toBe(false);
   });
 });

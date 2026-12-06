@@ -1,4 +1,9 @@
-import { defineAction, embedApp, isOutsideAgentCall } from "@agent-native/core";
+import {
+  defineAction,
+  embedApp,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core";
 import {
   signShortLivedToken,
   buildDeepLink,
@@ -14,12 +19,14 @@ import {
   buildHandoffZipUrl,
   buildRawHandoffUrl,
   normalizeHandoffFormat,
+  normalizeHandoffOrigin,
 } from "../server/lib/coding-handoff.js";
 import {
   trackDesignExported,
   withDesignExportFailureTracking,
 } from "../server/lib/design-export-tracking.js";
 import { buildDesignSnapshot } from "../server/lib/design-snapshot.js";
+import { isBoardFile } from "../shared/board-file.js";
 import "../server/db/index.js";
 
 const HANDOFF_TTL_SECONDS = 7 * 24 * 60 * 60;
@@ -84,9 +91,12 @@ export default defineAction({
     facts.designId = id;
 
     const snapshot = await buildDesignSnapshot(id, design.data);
-    facts.fileCount = snapshot.files.length;
+    const fileCount = snapshot.files.filter(
+      (file) => !isBoardFile(file.filename),
+    ).length;
+    facts.fileCount = fileCount;
 
-    if (snapshot.files.length === 0) {
+    if (fileCount === 0) {
       throw new Error("This design has no files to hand off yet");
     }
 
@@ -95,6 +105,12 @@ export default defineAction({
       ttlSeconds: HANDOFF_TTL_SECONDS,
     });
     const handoffFormat = normalizeHandoffFormat(format);
+    if (origin !== undefined && normalizeHandoffOrigin(origin) === null) {
+      fail(
+        `Invalid origin "${origin}": expected an absolute http(s) origin such as https://design.example.com.`,
+        { errorCode: "invalid_handoff_origin", statusCode: 422 },
+      );
+    }
     const resolvedOrigin =
       origin || getRequestContext()?.requestOrigin || getAppProductionUrl();
     const rawUrl = buildRawHandoffUrl({
@@ -112,7 +128,7 @@ export default defineAction({
       rawUrl,
       zipUrl,
       title: design.title,
-      fileCount: snapshot.files.length,
+      fileCount,
     });
 
     trackDesignExported(
@@ -127,7 +143,7 @@ export default defineAction({
       prompt,
       clipboardText: prompt,
       format: handoffFormat,
-      fileCount: snapshot.files.length,
+      fileCount,
       appliedTweaks: snapshot.appliedTweaks,
       resolvedCssVars: snapshot.resolvedCssVars,
       deepLink: designDeepLink(id),

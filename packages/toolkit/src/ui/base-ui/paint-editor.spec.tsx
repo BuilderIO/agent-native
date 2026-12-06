@@ -9,6 +9,9 @@ import {
 import { afterEach, expect, it, vi } from "vitest";
 
 import {
+  GradientEndpoint,
+  GradientStop,
+  GradientTrack,
   PaintColorField,
   PaintEditor,
   PaintGradientStops,
@@ -17,6 +20,72 @@ import {
 } from "./paint-editor.js";
 
 afterEach(cleanup);
+
+it("keeps the canvas handle controlled and reports editing keys within its range", () => {
+  const onValueChange = vi.fn();
+  const stop = (value: number) => (
+    <GradientTrack
+      layout="canvas"
+      start={{ x: 0, y: 30 }}
+      end={{ x: 140, y: 30 }}
+    >
+      <GradientStop
+        layout="canvas"
+        point={{ x: value, y: 44 }}
+        color="red"
+        value={value}
+        aria-label="Middle stop"
+        onValueChange={onValueChange}
+      />
+    </GradientTrack>
+  );
+  const { rerender } = render(stop(50));
+  const handle = screen.getByRole("slider", { name: "Middle stop" });
+  handle.focus();
+  expect(handle.getAttribute("aria-valuemax")).toBe("100");
+  fireEvent.keyDown(handle, { key: "ArrowRight" });
+  expect(onValueChange).toHaveBeenLastCalledWith(51);
+  expect(handle.getAttribute("aria-valuenow")).toBe("50");
+  fireEvent.keyDown(handle, { key: "PageUp" });
+  expect(onValueChange).toHaveBeenLastCalledWith(60);
+  fireEvent.keyDown(handle, { key: "Home", ctrlKey: true });
+  fireEvent.keyDown(handle, { key: "Home", isComposing: true });
+  expect(onValueChange).toHaveBeenCalledTimes(2);
+  rerender(stop(100));
+  fireEvent.keyDown(handle, { key: "ArrowUp" });
+  expect(onValueChange).toHaveBeenCalledTimes(2);
+  fireEvent.keyDown(handle, { key: "Home" });
+  expect(onValueChange).toHaveBeenLastCalledWith(0);
+  expect(document.activeElement).toBe(handle);
+});
+
+it("lets the canvas endpoint reach 360 degrees and keeps disabled handles out of tab order", () => {
+  const onValueChange = vi.fn();
+  const { rerender } = render(
+    <GradientEndpoint
+      point={{ x: 140, y: 30 }}
+      value={90}
+      aria-label="Gradient end"
+      onValueChange={onValueChange}
+    />,
+  );
+  const handle = screen.getByRole("slider", { name: "Gradient end" });
+  fireEvent.keyDown(handle, { key: "End" });
+  expect(onValueChange).toHaveBeenCalledExactlyOnceWith(360);
+  rerender(
+    <GradientEndpoint
+      point={{ x: 140, y: 30 }}
+      value={90}
+      aria-label="Gradient end"
+      onValueChange={onValueChange}
+      disabled
+    />,
+  );
+  expect(handle.getAttribute("aria-disabled")).toBe("true");
+  expect(handle.tabIndex).toBe(-1);
+  fireEvent.keyDown(handle, { key: "Home" });
+  expect(onValueChange).toHaveBeenCalledTimes(1);
+});
 
 it.each([true, false])(
   "discards an unmounted stop editor without rewriting removed stops (cancel handler %s)",
@@ -127,4 +196,103 @@ it("closes portaled paint controls and discards a preview when the panel locks",
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: /Edit Solid/i }));
   expect(await screen.findByRole("dialog")).toBeTruthy();
+});
+
+const three: PaintStop[] = [
+  { id: "a", offset: 0, color: { value: "red" } },
+  { id: "b", offset: 50, color: { value: "green" } },
+  { id: "c", offset: 100, color: { value: "blue" } },
+];
+
+function required<T>(value: T | null | undefined): T {
+  if (value == null) throw new Error("expected a value");
+  return value;
+}
+
+it("removes the stop on Delete or double-click, keeping two stops", async () => {
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+    new DOMRect(0, 0, 200, 16),
+  );
+  const onChange = vi.fn();
+  const { rerender } = render(
+    <PaintGradientStops stops={three} onChange={onChange} />,
+  );
+  const thumb = required((await screen.findAllByRole("slider"))[1]);
+  fireEvent.keyDown(thumb, { key: "Delete" });
+  expect(onChange).toHaveBeenLastCalledWith([three[0], three[2]], "commit");
+  fireEvent.doubleClick(required(screen.getAllByRole("slider")[2]));
+  expect(onChange).toHaveBeenLastCalledWith([three[0], three[1]], "commit");
+  onChange.mockClear();
+  rerender(
+    <PaintGradientStops
+      stops={[required(three[0]), required(three[2])]}
+      onChange={onChange}
+    />,
+  );
+  fireEvent.keyDown(required(screen.getAllByRole("slider")[0]), {
+    key: "Backspace",
+  });
+  expect(onChange).not.toHaveBeenCalled();
+});
+
+it("adds a stop where the bar is pressed and reports the selected stop", () => {
+  const onChange = vi.fn();
+  const onSelected = vi.fn();
+  const { container } = render(
+    <PaintGradientStops
+      stops={three}
+      createId={() => "new"}
+      onChange={onChange}
+      onSelectedStopChange={onSelected}
+      renderStop={(stop) => <output>{stop.id}</output>}
+    />,
+  );
+  const control = required(
+    container.querySelector(".paint-editor-stops [data-orientation]")
+      ?.firstElementChild,
+  );
+  vi.spyOn(control, "getBoundingClientRect").mockReturnValue(
+    new DOMRect(0, 0, 200, 16),
+  );
+  fireEvent.pointerDown(control, { button: 0, clientX: 150 });
+  const [next, phase] = required(onChange.mock.calls.at(-1));
+  expect(phase).toBe("commit");
+  expect(next.map((s: PaintStop) => [s.id, s.offset])).toEqual([
+    ["a", 0],
+    ["b", 50],
+    ["new", 75],
+    ["c", 100],
+  ]);
+  expect(onSelected).toHaveBeenLastCalledWith("new");
+  expect(screen.getByText("a")).toBeTruthy();
+});
+
+it("places a pressed stop between the pins' centers and insets the ramp the same way", () => {
+  const onChange = vi.fn();
+  const { container } = render(
+    <PaintGradientStops
+      stops={three}
+      createId={() => "new"}
+      onChange={onChange}
+      renderStop={(stop) => <output>{stop.id}</output>}
+    />,
+  );
+  const control = required(
+    container.querySelector(".paint-editor-stops [data-orientation]")
+      ?.firstElementChild,
+  );
+  vi.spyOn(control, "getBoundingClientRect").mockReturnValue(
+    new DOMRect(0, 0, 200, 16),
+  );
+  vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(20);
+  fireEvent.pointerDown(control, { button: 0, clientX: 100 });
+  const [next] = required(onChange.mock.calls.at(-1));
+  expect(next.map((s: PaintStop) => s.offset)).toEqual([0, 50, 50, 100]);
+  const track = required(
+    container.querySelector<HTMLElement>(".paint-editor-gradient"),
+  );
+  expect(track.style.getPropertyValue("--paint-editor-gradient")).toContain(
+    "var(--paint-editor-gradient-inset)",
+  );
+  vi.restoreAllMocks();
 });

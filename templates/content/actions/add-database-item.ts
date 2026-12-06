@@ -76,6 +76,7 @@ export default defineAction({
     assertDatabaseWidgetWriteTarget(args.target, "add-database-item", context);
     const result = await createDatabaseRow(
       canonicalizeDatabasePropertyInput(args),
+      context,
     );
     const response = await getContentDatabaseResponse(
       result.receipt.target.databaseId,

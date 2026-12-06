@@ -9,6 +9,7 @@ import {
 import { createError, getRequestHeader, isError } from "h3";
 import type { EventHandler } from "h3";
 
+import { isTrustedLocalRequest } from "../a2a/auth-policy.js";
 import {
   AGENT_BACKGROUND_PROCESSOR_FIELD,
   AGENT_BACKGROUND_PROCESSOR_INTEGRATION,
@@ -1054,6 +1055,14 @@ export function createIntegrationsPlugin(
               "TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET must be configured before webhook setup.",
           };
         }
+        if (!/^[A-Za-z0-9_-]{1,256}$/.test(webhookSecret)) {
+          return {
+            ok: false,
+            statusCode: 400,
+            error:
+              "TELEGRAM_WEBHOOK_SECRET must be 1–256 characters and contain only letters, digits, '_' and '-'.",
+          };
+        }
         try {
           const res = await fetch(
             `https://api.telegram.org/bot${token}/setWebhook`,
@@ -1064,12 +1073,18 @@ export function createIntegrationsPlugin(
                 url: webhookUrl,
                 secret_token: webhookSecret,
               }),
+              signal: AbortSignal.timeout(10_000),
             },
           );
           const body = await res.text();
           type TelegramSetWebhookResponse = {
             ok?: boolean;
             description?: string;
+            error_code?: number;
+            parameters?: {
+              retry_after?: number;
+              [key: string]: unknown;
+            };
             [key: string]: unknown;
           };
           let data: TelegramSetWebhookResponse | null = null;
@@ -1082,16 +1097,52 @@ export function createIntegrationsPlugin(
             // Keep provider and proxy failures distinguishable from a successful setup.
             data = null;
           }
+          const isMalformedPayload =
+            data === null || typeof data.ok !== "boolean";
           if (!res.ok || data?.ok !== true) {
+            console.error(
+              `[telegram] setWebhook failed (${res.status}): ${data?.description ?? body}`,
+            );
+            const isRateLimit = res.status === 429 || data?.error_code === 429;
+            const isDependencyFailure =
+              res.status >= 500 ||
+              res.status === 408 ||
+              isMalformedPayload ||
+              (typeof data?.error_code === "number" && data.error_code >= 500);
+            const statusCode = isRateLimit
+              ? 429
+              : isDependencyFailure
+                ? 424
+                : 422;
+            const upstreamStatus =
+              isRateLimit || isDependencyFailure ? res.status : undefined;
+            const retryAfterSeconds =
+              typeof data?.parameters?.retry_after === "number" &&
+              Number.isInteger(data.parameters.retry_after) &&
+              data.parameters.retry_after > 0
+                ? data.parameters.retry_after
+                : undefined;
+            const description =
+              data?.description ??
+              (isMalformedPayload && res.ok
+                ? "invalid response"
+                : `HTTP ${res.status}`);
             return {
               ok: false,
-              statusCode: 502,
-              error: `Telegram setWebhook failed: ${data?.description ?? `HTTP ${res.status}`}`,
+              statusCode,
+              error: `Telegram setWebhook failed: ${description}`,
+              ...(upstreamStatus !== undefined ? { upstreamStatus } : {}),
+              ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
             };
           }
           return { ok: true, webhookUrl, result: data };
         } catch (err: any) {
-          return { ok: false, statusCode: 500, error: err.message };
+          console.error(`[telegram] setWebhook request error: ${err.message}`);
+          return {
+            ok: false,
+            statusCode: 424,
+            error: "Telegram setWebhook request failed",
+          };
         }
       },
     };
@@ -2147,18 +2198,14 @@ export function createIntegrationsPlugin(
         // by guessing or sniffing its id (C3 in the webhook security audit).
         // The atomic SQL claim only prevents *double*-processing, not the
         // first attacker-driven processing.
-        //
-        // In dev we keep the loose posture so contributors don't have to
-        // configure A2A_SECRET to play with the integration locally.
         if (!process.env.A2A_SECRET) {
-          if (process.env.NODE_ENV === "production") {
+          if (!isTrustedLocalRequest(event)) {
             setResponseStatus(event, 503);
             return {
               error:
-                "A2A_SECRET not configured — internal token signing is required to process integration tasks in production.",
+                "A2A_SECRET not configured — internal token signing is required to process integration tasks outside local development.",
             };
           }
-          // Dev: fall through unsigned (the atomic claim still gates double-processing).
         } else {
           const tok = extractBearerToken(
             getRequestHeader(event, "authorization"),
@@ -2773,11 +2820,11 @@ export function createIntegrationsPlugin(
         }
 
         if (!process.env.A2A_SECRET) {
-          if (process.env.NODE_ENV === "production") {
+          if (!isTrustedLocalRequest(event)) {
             setResponseStatus(event, 503);
             return {
               error:
-                "A2A_SECRET not configured — internal token signing is required to process A2A continuations in production.",
+                "A2A_SECRET not configured — internal token signing is required to process A2A continuations outside local development.",
             };
           }
         } else {
@@ -3924,7 +3971,27 @@ export function createIntegrationsPlugin(
           );
           if (registration.ok === false) {
             setResponseStatus(event, registration.statusCode);
-            return { error: registration.error };
+            if (
+              registration.statusCode === 429 &&
+              typeof registration.retryAfterSeconds === "number" &&
+              Number.isInteger(registration.retryAfterSeconds) &&
+              registration.retryAfterSeconds > 0
+            ) {
+              setResponseHeader(
+                event,
+                "Retry-After",
+                String(registration.retryAfterSeconds),
+              );
+            }
+            return {
+              error: registration.error,
+              ...(registration.upstreamStatus !== undefined
+                ? { upstreamStatus: registration.upstreamStatus }
+                : {}),
+              ...(registration.retryAfterSeconds !== undefined
+                ? { retryAfterSeconds: registration.retryAfterSeconds }
+                : {}),
+            };
           }
           return { platform, ...registration };
         }

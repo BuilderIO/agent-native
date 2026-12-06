@@ -262,12 +262,32 @@ describe("GridSizePicker fields", () => {
     expect(onValueChange).toHaveBeenLastCalledWith({ columns: 3, rows: 9 });
   });
 
-  it("hides the rows field while rows are auto", async () => {
-    await openPicker({ defaultValue: { columns: 4, rows: "auto" } });
-    expect(screen.queryByRole("textbox", { name: "Rows" })).toBeNull();
-    expect(
-      screen.getByRole("combobox", { name: "Row sizing" }).textContent,
-    ).toContain("Auto");
+  it("keeps the rows field, reading Auto, while rows are auto", async () => {
+    const onValueChange = vi.fn<(value: GridSize) => void>();
+    await openPicker({
+      defaultValue: { columns: 4, rows: "auto" },
+      onValueChange,
+    });
+    const rows = screen.getByRole<HTMLInputElement>("textbox", {
+      name: "Rows",
+    });
+    expect(rows.value).toBe("");
+    expect(rows.placeholder).toBe("Auto");
+    fireEvent.change(rows, { target: { value: "6" } });
+    expect(onValueChange).toHaveBeenLastCalledWith({ columns: 4, rows: 6 });
+  });
+
+  it("returns rows to auto when the rows field is cleared", async () => {
+    const onValueChange = vi.fn<(value: GridSize) => void>();
+    await openPicker({ defaultValue: { columns: 4, rows: 3 }, onValueChange });
+    const rows = screen.getByRole("textbox", { name: "Rows" });
+    fireEvent.focus(rows);
+    fireEvent.change(rows, { target: { value: "" } });
+    fireEvent.blur(rows);
+    expect(onValueChange).toHaveBeenLastCalledWith({
+      columns: 4,
+      rows: "auto",
+    });
   });
 });
 

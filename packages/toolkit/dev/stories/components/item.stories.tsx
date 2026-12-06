@@ -106,6 +106,45 @@ export const Variants: Story = {
   ),
 };
 
+/** `sm` is a compact 40px row with no inline padding, for lists in a popover; `xs` adds 8px of inline padding for a popover with 4px of padding. */
+export const Sizes: Story = {
+  render: () => (
+    <ItemGroup>
+      {itemProps.size.values.map((size) => (
+        <Item key={size} size={size}>
+          <ItemContent>
+            <ItemTitle>{size}</ItemTitle>
+          </ItemContent>
+        </Item>
+      ))}
+    </ItemGroup>
+  ),
+};
+
+/** Captioned groups of `xs` rows, as in a people list inside a popover. */
+export const CompactPeople: Story = {
+  render: () => (
+    <div style={{ width: 272 }}>
+      <ItemGroup size="xs">
+        <ItemGroupLabel>In this file</ItemGroupLabel>
+        {["Vee", "Ana"].map((name) => (
+          <Item key={name} size="xs" render={<button type="button" />}>
+            <ItemMedia>
+              <Avatar>
+                <AvatarFallback>{name.charAt(0)}</AvatarFallback>
+              </Avatar>
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{name}</ItemTitle>
+              <ItemDescription>Viewing Home</ItemDescription>
+            </ItemContent>
+          </Item>
+        ))}
+      </ItemGroup>
+    </div>
+  ),
+};
+
 /**
  * An outlined list of setting rows under a header with its action, framed
  * icons, a badge in a title, and a row that is a button.

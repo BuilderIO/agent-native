@@ -1,21 +1,20 @@
 // @vitest-environment happy-dom
 // oracle-change: Motion timeline removed from Design; its specs and assertions are deleted with the feature
+// oracle-change: the Radix animation-off class assertion is deleted; the toolkit menu part owns its motion
 
-import { act } from "react";
+import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
 
 const contextMenuMock = vi.hoisted(() => ({
-  onCloseAutoFocus: undefined as
-    | ((event: { preventDefault: () => void }) => void)
-    | undefined,
+  finalFocus: undefined as (() => boolean) | undefined,
 }));
 
 vi.mock("@/lib/utils", () => ({
   cn: (...values: unknown[]) => values.filter(Boolean).join(" "),
 }));
 
-vi.mock("@/components/ui/context-menu", () => {
+vi.mock("@agent-native/toolkit/ui/base-ui/context-menu", () => {
   const Container = ({
     children,
     className,
@@ -23,39 +22,42 @@ vi.mock("@/components/ui/context-menu", () => {
     children?: React.ReactNode;
     className?: string;
   }) => <div className={className}>{children}</div>;
-  const Content = ({
+  const Popup = ({
     children,
     className,
-    onCloseAutoFocus,
+    finalFocus,
   }: {
     children?: React.ReactNode;
     className?: string;
-    onCloseAutoFocus?: (event: { preventDefault: () => void }) => void;
+    finalFocus?: () => boolean;
   }) => {
-    contextMenuMock.onCloseAutoFocus = onCloseAutoFocus;
+    contextMenuMock.finalFocus = finalFocus;
     return <div className={className}>{children}</div>;
   };
   const Item = ({
     children,
     className,
     disabled,
-    onSelect,
+    trailing,
+    onClick,
   }: {
     children?: React.ReactNode;
     className?: string;
     disabled?: boolean;
-    onSelect?: (event: Event) => void;
+    trailing?: React.ReactNode;
+    onClick?: (event: React.MouseEvent) => void;
   }) => (
     <button
       type="button"
       className={className}
       disabled={disabled}
-      onClick={(event) => onSelect?.(event.nativeEvent)}
+      onClick={onClick}
     >
       {children}
+      {trailing}
     </button>
   );
-  const SubTrigger = ({
+  const SubmenuTrigger = ({
     children,
     className,
     onClick,
@@ -68,22 +70,43 @@ vi.mock("@/components/ui/context-menu", () => {
       {children}
     </button>
   );
+  const Trigger = ({
+    children,
+    render,
+  }: {
+    children?: React.ReactNode;
+    render?: React.ReactElement<{ children?: React.ReactNode }>;
+  }) => (render ? React.cloneElement(render, {}, children) : <>{children}</>);
   return {
     ContextMenu: Container,
-    ContextMenuContent: Content,
+    ContextMenuPopup: Popup,
     ContextMenuGroup: Container,
     ContextMenuItem: Item,
-    ContextMenuLabel: ({ children }: { children?: React.ReactNode }) => (
+    ContextMenuGroupLabel: ({ children }: { children?: React.ReactNode }) => (
       <div>{children}</div>
     ),
     ContextMenuSeparator: () => <hr />,
     ContextMenuShortcut: Container,
-    ContextMenuSub: Container,
-    ContextMenuSubContent: Container,
-    ContextMenuSubTrigger: SubTrigger,
-    ContextMenuTrigger: Container,
+    ContextMenuSubmenuRoot: Container,
+    ContextMenuSubmenuPopup: Container,
+    ContextMenuSubmenuTrigger: SubmenuTrigger,
+    ContextMenuTrigger: Trigger,
   };
 });
+
+vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
+  Tooltip: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
+  TooltipTrigger: ({
+    children,
+    render,
+  }: {
+    children?: React.ReactNode;
+    render?: React.ReactElement<{ children?: React.ReactNode }>;
+  }) => (render ? React.cloneElement(render, {}, children) : <>{children}</>),
+  TooltipPopup: ({ children }: { children?: React.ReactNode }) => (
+    <div role="tooltip">{children}</div>
+  ),
+}));
 
 import { CanvasContextMenu, dispatchContextMenuAt } from "./CanvasContextMenu";
 
@@ -115,7 +138,7 @@ async function renderContextMenu(
 }
 
 describe("CanvasContextMenu imperative placement", () => {
-  it("dispatches the pointer location through the Radix trigger", () => {
+  it("dispatches the pointer location through the context menu trigger", () => {
     const target = document.createElement("div");
     const onContextMenu = vi.fn();
     target.addEventListener("contextmenu", onContextMenu);
@@ -274,9 +297,8 @@ describe("CanvasContextMenu edit with agent", () => {
       "polish",
       expect.objectContaining({ action: "edit-with-agent", selectedCount: 1 }),
     );
-    const closeEvent = { preventDefault: vi.fn() };
-    contextMenuMock.onCloseAutoFocus?.(closeEvent);
-    expect(closeEvent.preventDefault).toHaveBeenCalledTimes(1);
+    expect(contextMenuMock.finalFocus?.()).toBe(false);
+    expect(contextMenuMock.finalFocus?.()).toBe(true);
     await view.cleanup();
   });
 
@@ -327,9 +349,7 @@ describe("CanvasContextMenu edit with agent", () => {
     });
     const submenuTrigger = view.findButton("Edit with Agent");
     expect(submenuTrigger).toBeDefined();
-    expect(submenuTrigger?.className ?? "").not.toContain(
-      "--design-editor-selection-color",
-    );
+    expect(submenuTrigger?.className ?? "").not.toContain("--canvas-selection");
     expect(submenuTrigger?.className ?? "").not.toContain("focus:text-white");
     await view.cleanup();
   });
@@ -342,9 +362,8 @@ describe("CanvasContextMenu rename focus", () => {
 
     await act(async () => view.findButton("Rename")?.click());
     expect(onRename).toHaveBeenCalledTimes(1);
-    const closeEvent = { preventDefault: vi.fn() };
-    contextMenuMock.onCloseAutoFocus?.(closeEvent);
-    expect(closeEvent.preventDefault).toHaveBeenCalledTimes(1);
+    expect(contextMenuMock.finalFocus?.()).toBe(false);
+    expect(contextMenuMock.finalFocus?.()).toBe(true);
     await view.cleanup();
   });
 });
@@ -521,19 +540,6 @@ describe("CanvasContextMenu rotation", () => {
         selectedCount: 1,
       }),
     );
-    await view.cleanup();
-  });
-});
-
-describe("CanvasContextMenu motion", () => {
-  it("disables the Radix entrance and exit animation", async () => {
-    const view = await renderContextMenu({ selectedCount: 0 });
-    const menu = Array.from(view.container.querySelectorAll("div")).find(
-      (element) =>
-        element.className.includes("data-[state=open]:!animate-none") &&
-        element.className.includes("data-[state=closed]:!animate-none"),
-    );
-    expect(menu).toBeDefined();
     await view.cleanup();
   });
 });
@@ -717,6 +723,57 @@ describe("CanvasContextMenu send to", () => {
     const view = await renderContextMenu({ selectedCount: 1 });
 
     expect(view.container.textContent).not.toContain("Copy agent prompt");
+    await view.cleanup();
+  });
+});
+
+describe("CanvasContextMenu Arrange availability", () => {
+  const arrangeLabels = [
+    "Bring to front",
+    "Bring forward",
+    "Send backward",
+    "Send to back",
+  ];
+
+  it("explains why every disabled Arrange item cannot run", async () => {
+    const view = await renderContextMenu({
+      selectedCount: 1,
+      selectedLayerCount: 1,
+      canReorder: false,
+      onBringToFront: vi.fn(),
+      onBringForward: vi.fn(),
+      onSendBackward: vi.fn(),
+      onSendToBack: vi.fn(),
+    });
+
+    for (const label of arrangeLabels) {
+      expect(view.findButton(label)?.disabled).toBe(true);
+    }
+    const tooltips = view.container.querySelectorAll('[role="tooltip"]');
+    expect(tooltips).toHaveLength(arrangeLabels.length);
+    for (const tooltip of tooltips) {
+      expect(tooltip.textContent).toBe(
+        "Select a layer in an editable design to reorder it",
+      );
+    }
+    await view.cleanup();
+  });
+
+  it("shows no reason and runs the action when Arrange is available", async () => {
+    const onBringToFront = vi.fn();
+    const view = await renderContextMenu({
+      selectedCount: 1,
+      selectedLayerCount: 1,
+      canReorder: true,
+      onBringToFront,
+      onBringForward: vi.fn(),
+      onSendBackward: vi.fn(),
+      onSendToBack: vi.fn(),
+    });
+
+    expect(view.container.querySelectorAll('[role="tooltip"]')).toHaveLength(0);
+    await act(async () => view.findButton("Bring to front")?.click());
+    expect(onBringToFront).toHaveBeenCalledTimes(1);
     await view.cleanup();
   });
 });

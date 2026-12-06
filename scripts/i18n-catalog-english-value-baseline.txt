@@ -575,8 +575,6 @@ templates/design/app/i18n/ar-SA|designEditor.toasts.componentCreateFailed|Could 
 templates/design/app/i18n/ar-SA|designEditor.toasts.componentCreated|Component created
 templates/design/app/i18n/ar-SA|designEditor.tokens.applying|Applying…
 templates/design/app/i18n/ar-SA|designEditor.tokens.cssVar|CSS variable
-templates/design/app/i18n/ar-SA|designEditor.tokens.emptyHint|Add design tokens to reuse colors, spacing, and more.
-templates/design/app/i18n/ar-SA|designEditor.tokens.empty|No tokens yet
 templates/design/app/i18n/ar-SA|designEditor.tokens.newToken|New token
 templates/design/app/i18n/de-DE|designEditor.askAgent|Ask agent
 templates/design/app/i18n/de-DE|designEditor.import.figmaHydrationChooseFig|Fill images from .fig
@@ -590,8 +588,6 @@ templates/design/app/i18n/de-DE|designEditor.toasts.componentCreateFailed|Could 
 templates/design/app/i18n/de-DE|designEditor.toasts.componentCreated|Component created
 templates/design/app/i18n/de-DE|designEditor.tokens.applying|Applying…
 templates/design/app/i18n/de-DE|designEditor.tokens.cssVar|CSS variable
-templates/design/app/i18n/de-DE|designEditor.tokens.emptyHint|Add design tokens to reuse colors, spacing, and more.
-templates/design/app/i18n/de-DE|designEditor.tokens.empty|No tokens yet
 templates/design/app/i18n/de-DE|designEditor.tokens.newToken|New token
 templates/design/app/i18n/es-ES|designEditor.askAgent|Ask agent
 templates/design/app/i18n/es-ES|designEditor.import.figmaHydrationChooseFig|Fill images from .fig
@@ -605,8 +601,6 @@ templates/design/app/i18n/es-ES|designEditor.toasts.componentCreateFailed|Could 
 templates/design/app/i18n/es-ES|designEditor.toasts.componentCreated|Component created
 templates/design/app/i18n/es-ES|designEditor.tokens.applying|Applying…
 templates/design/app/i18n/es-ES|designEditor.tokens.cssVar|CSS variable
-templates/design/app/i18n/es-ES|designEditor.tokens.emptyHint|Add design tokens to reuse colors, spacing, and more.
-templates/design/app/i18n/es-ES|designEditor.tokens.empty|No tokens yet
 templates/design/app/i18n/es-ES|designEditor.tokens.newToken|New token
 templates/design/app/i18n/fr-FR|designEditor.askAgent|Ask agent
 templates/design/app/i18n/fr-FR|designEditor.import.figmaHydrationChooseFig|Fill images from .fig
@@ -620,8 +614,6 @@ templates/design/app/i18n/fr-FR|designEditor.toasts.componentCreateFailed|Could 
 templates/design/app/i18n/fr-FR|designEditor.toasts.componentCreated|Component created
 templates/design/app/i18n/fr-FR|designEditor.tokens.applying|Applying…
 templates/design/app/i18n/fr-FR|designEditor.tokens.cssVar|CSS variable
-templates/design/app/i18n/fr-FR|designEditor.tokens.emptyHint|Add design tokens to reuse colors, spacing, and more.
-templates/design/app/i18n/fr-FR|designEditor.tokens.empty|No tokens yet
 templates/design/app/i18n/fr-FR|designEditor.tokens.newToken|New token
 templates/design/app/i18n/hi-IN|designEditor.askAgent|Ask agent
 templates/design/app/i18n/hi-IN|designEditor.import.figmaHydrationChooseFig|Fill images from .fig
@@ -635,8 +627,6 @@ templates/design/app/i18n/hi-IN|designEditor.toasts.componentCreateFailed|Could 
 templates/design/app/i18n/hi-IN|designEditor.toasts.componentCreated|Component created
 templates/design/app/i18n/hi-IN|designEditor.tokens.applying|Applying…
 templates/design/app/i18n/hi-IN|designEditor.tokens.cssVar|CSS variable
-templates/design/app/i18n/hi-IN|designEditor.tokens.emptyHint|Add design tokens to reuse colors, spacing, and more.
-templates/design/app/i18n/hi-IN|designEditor.tokens.empty|No tokens yet
 templates/design/app/i18n/hi-IN|designEditor.tokens.newToken|New token
 templates/design/app/i18n/ja-JP|designEditor.askAgent|Ask agent
 templates/design/app/i18n/ja-JP|designEditor.import.figmaHydrationChooseFig|Fill images from .fig
@@ -650,8 +640,6 @@ templates/design/app/i18n/ja-JP|designEditor.toasts.componentCreateFailed|Could 
 templates/design/app/i18n/ja-JP|designEditor.toasts.componentCreated|Component created
 templates/design/app/i18n/ja-JP|designEditor.tokens.applying|Applying…
 templates/design/app/i18n/ja-JP|designEditor.tokens.cssVar|CSS variable
-templates/design/app/i18n/ja-JP|designEditor.tokens.emptyHint|Add design tokens to reuse colors, spacing, and more.
-templates/design/app/i18n/ja-JP|designEditor.tokens.empty|No tokens yet
 templates/design/app/i18n/ja-JP|designEditor.tokens.newToken|New token
 templates/design/app/i18n/ko-KR|designEditor.askAgent|Ask agent
 templates/design/app/i18n/ko-KR|designEditor.import.figmaHydrationChooseFig|Fill images from .fig
@@ -665,8 +653,6 @@ templates/design/app/i18n/ko-KR|designEditor.toasts.componentCreateFailed|Could 
 templates/design/app/i18n/ko-KR|designEditor.toasts.componentCreated|Component created
 templates/design/app/i18n/ko-KR|designEditor.tokens.applying|Applying…
 templates/design/app/i18n/ko-KR|designEditor.tokens.cssVar|CSS variable
-templates/design/app/i18n/ko-KR|designEditor.tokens.emptyHint|Add design tokens to reuse colors, spacing, and more.
-templates/design/app/i18n/ko-KR|designEditor.tokens.empty|No tokens yet
 templates/design/app/i18n/ko-KR|designEditor.tokens.newToken|New token
 templates/design/app/i18n/pt-BR|designEditor.askAgent|Ask agent
 templates/design/app/i18n/pt-BR|designEditor.import.figmaHydrationChooseFig|Fill images from .fig
@@ -680,8 +666,6 @@ templates/design/app/i18n/pt-BR|designEditor.toasts.componentCreateFailed|Could 
 templates/design/app/i18n/pt-BR|designEditor.toasts.componentCreated|Component created
 templates/design/app/i18n/pt-BR|designEditor.tokens.applying|Applying…
 templates/design/app/i18n/pt-BR|designEditor.tokens.cssVar|CSS variable
-templates/design/app/i18n/pt-BR|designEditor.tokens.emptyHint|Add design tokens to reuse colors, spacing, and more.
-templates/design/app/i18n/pt-BR|designEditor.tokens.empty|No tokens yet
 templates/design/app/i18n/pt-BR|designEditor.tokens.newToken|New token
 templates/design/app/i18n/zh-CN|designEditor.askAgent|Ask agent
 templates/design/app/i18n/zh-CN|designEditor.import.figmaHydrationChooseFig|Fill images from .fig
@@ -695,8 +679,6 @@ templates/design/app/i18n/zh-CN|designEditor.toasts.componentCreateFailed|Could 
 templates/design/app/i18n/zh-CN|designEditor.toasts.componentCreated|Component created
 templates/design/app/i18n/zh-CN|designEditor.tokens.applying|Applying…
 templates/design/app/i18n/zh-CN|designEditor.tokens.cssVar|CSS variable
-templates/design/app/i18n/zh-CN|designEditor.tokens.emptyHint|Add design tokens to reuse colors, spacing, and more.
-templates/design/app/i18n/zh-CN|designEditor.tokens.empty|No tokens yet
 templates/design/app/i18n/zh-CN|designEditor.tokens.newToken|New token
 templates/design/app/i18n/zh-TW|designEditor.import.figmaHydrationChooseFig|Fill images from .fig
 templates/design/app/i18n/zh-TW|designEditor.import.figmaHydrationFigError|Couldn't read images from that .fig file.

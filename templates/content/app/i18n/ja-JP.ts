@@ -2,6 +2,39 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "サブアイテム",
+  subItemsParentColumnName: "親アイテム",
+  addSubItem: "サブアイテムを追加",
+  newSubItemTitle: "新しいサブアイテムのタイトル",
+  openSubItemsOf: "{{title}} のサブアイテムを表示",
+  closeSubItemsOf: "{{title}} のサブアイテムを非表示",
+  subItemsContextRow: "一致するサブアイテムがあるため表示されています",
+  failedToAddSubItem: "サブアイテムを追加できませんでした",
+  subItemAddedAtTopLevel:
+    "行は追加されましたが、サブアイテムにはなりませんでした",
+  subItemLoop:
+    "行をそれ自体やそのサブアイテムの下に入れ子にすることはできません。",
+  subItemOneParent: "行に設定できる親アイテムは 1 つだけです。",
+  failedToTurnOnSubItems: "サブアイテムをオンにできませんでした",
+  searchForAParent: "親アイテムを検索",
+  removeParent: "親アイテムを外す",
+  dependencies: "依存関係",
+  dependenciesBlockedByColumnName: "ブロック元",
+  dependenciesBlockingColumnName: "ブロック先",
+  dependencyLoop:
+    "行をそれ自体や、直接または他の行を介してすでにブロックしている行でブロックすることはできません。",
+  dependencyRowNotEditable:
+    "これらの行のいずれかを編集できないため、その「ブロック元」は変更できません。",
+  dependencyChanged:
+    "保存中にこれらの行が変更されました。もう一度お試しください。",
+  failedToTurnOnDependencies: "依存関係をオンにできませんでした",
+  turnOffDependenciesQuestion: "依存関係をオフにしますか？",
+  turnOffDependenciesDescription:
+    "「ブロック元」と「ブロック先」の列と、その中のすべてのリンクが削除されます。この操作は元に戻せません。",
+  turnOff: "オフにする",
+  failedToTurnOffDependencies: "依存関係をオフにできませんでした",
+  searchForABlocker: "これらをブロックする行を検索",
+  clearBlockedBy: "「ブロック元」をクリア",
   fitToWidth: "幅に合わせる",
   githubLinkTitle: "GitHub フォルダーをリンク",
   githubNewCollectionTitle: "GitHub フォルダーから新しいコレクションを作成",
@@ -414,6 +447,8 @@ const database = {
   checksOnly: "チェックのみ",
   pushed: "プッシュ済み",
   ready: "準備完了",
+  openFullScreen: "全画面で開く",
+  closeFullScreen: "全画面を閉じる",
   openAsFullPage: "フルページで開く",
   pick: "して選択",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -492,6 +527,7 @@ const database = {
   newProperty: "新しいプロパティ",
   newViewName: "新しいビュー名",
   nextDatabasePage: "次のコレクションページ",
+  previewPosition: "{{index}} / {{total}}",
   nextMonth: "次の月",
   nextTimelineRange: "次のタイムライン範囲",
   noRowsMatchThisView: "このビューに一致する行はありません",
@@ -507,6 +543,26 @@ const database = {
   resizeNameColumn: "名前列のサイズ変更",
   search: "検索",
   saveForEveryone: "全員に保存",
+  notSaved: "未保存",
+  notSavedNote: "これらの変更はあなたにだけ表示されます。",
+  resetToSavedView: "保存したビューに戻す",
+  savedForEveryone: "全員に保存しました",
+  undo: "元に戻す",
+  undoSaveSavedSince:
+    "その後ほかの人がこのビューを保存したため、その人が保存した状態のままになります。",
+  sortedBy: "並べ替え",
+  sortDragHandle: "{{sort}} をドラッグ",
+  removeSortLine: "並べ替えを削除: {{sort}}",
+  filterShowingWhere: "次の条件に合う行を表示",
+  filterRowShown: "{{count}} 行を表示",
+  filterRowsShown: "{{count}} 行を表示",
+  filterNone: "フィルターはありません。すべての行が表示されます。",
+  filterAnd: "かつ",
+  filterNoRowsMatchSearch: "このビューに「{{search}}」に一致する行はありません",
+  filterRowHiddenBy:
+    "「{{row}}」は一致しますが、フィルターで非表示になっています:",
+  filterAGroup: "フィルターのグループ",
+  filterAndMore: "ほか {{count}} 件",
   filterRows: "行",
   searchBuilderModels: "Builder モデルを検索",
   searchGroupProperties: "グループプロパティを検索",
@@ -529,6 +585,69 @@ const database = {
   unfreezeColumns: "列の固定を解除",
   selectAllLoadedRows: "読み込み済みの行をすべて選択",
   clearSelectedRows: "行の選択を解除",
+  fillWithAi: "AIで入力",
+  fillWithAiTitle: "{{name}} をAIで入力",
+  fillWithAiDescription:
+    "行ごとに AI が個別に実行され、その行のページを読み取って、その行のセルだけに書き込みます。",
+  fillWithAiDescriptionOptions:
+    "行ごとに AI が個別に実行され、その行のページを読み取って、この列のオプションから選びます。",
+  fillWithAiInstructionLabel: "各セルに何を入れますか？",
+  fillWithAiInstructionPlaceholder: "例: 検索結果用に、ページを1文で説明する文",
+  fillWithAiRewrite: "値が入っているセルも書き直す",
+  fillWithAiCount_zero: "このビューの空のセル {{count}} 件に入力します",
+  fillWithAiCount_one: "このビューの空のセル {{count}} 件に入力します",
+  fillWithAiCount_two: "このビューの空のセル {{count}} 件に入力します",
+  fillWithAiCount_few: "このビューの空のセル {{count}} 件に入力します",
+  fillWithAiCount_many: "このビューの空のセル {{count}} 件に入力します",
+  fillWithAiCount_other: "このビューの空のセル {{count}} 件に入力します",
+  fillWithAiRewriteCount_zero: "このビューのセル {{count}} 件に入力します",
+  fillWithAiRewriteCount_one: "このビューのセル {{count}} 件に入力します",
+  fillWithAiRewriteCount_two: "このビューのセル {{count}} 件に入力します",
+  fillWithAiRewriteCount_few: "このビューのセル {{count}} 件に入力します",
+  fillWithAiRewriteCount_many: "このビューのセル {{count}} 件に入力します",
+  fillWithAiRewriteCount_other: "このビューのセル {{count}} 件に入力します",
+  fillWithAiNothingEmpty: "このビューのすべてのセルにすでに値があります。",
+  fillWithAiNoRows: "このビューには入力する行がありません。",
+  fillWithAiTooMany:
+    "AIで入力できるのは一度に {{max}} セルまでです。ビューを絞り込んで行を減らしてください。",
+  fillWithAiLoadedOnly: "これまでに読み込まれた行だけが対象です。",
+  fillWithAiAlreadyRunning: "この列はすでに入力中です。",
+  fillWithAiNeedsSetup: "セルに入力するには AI を設定してください。",
+  fillWithAiSetUp: "AI を設定",
+  fillWithAiStart: "入力",
+  fillWithAiStartFailed: "入力を開始できませんでした。",
+  fillProgress: "{{total}} 件中 {{done}} 件を入力中",
+  fillStopping: "停止しています…",
+  fillStop: "停止",
+  fillStopLabel: "{{name}} の入力を停止",
+  fillStopFailed: "入力を停止できませんでした。",
+  fillCellWaiting: "待機中",
+  fillCellRunning: "入力中…",
+  fillCellFailed: "入力できませんでした",
+  fillTryAgain: "再試行",
+  fillRetryFailed: "再試行できませんでした。",
+  fillOpenChat: "チャットを開く",
+  fillEditInChat: "チャットで編集",
+  fillStarted_zero: "{{name}} のセル {{count}} 件に入力しています。",
+  fillStarted_one: "{{name}} のセル {{count}} 件に入力しています。",
+  fillStarted_two: "{{name}} のセル {{count}} 件に入力しています。",
+  fillStarted_few: "{{name}} のセル {{count}} 件に入力しています。",
+  fillStarted_many: "{{name}} のセル {{count}} 件に入力しています。",
+  fillStarted_other: "{{name}} のセル {{count}} 件に入力しています。",
+  fillFinished: "{{name}} の入力が完了しました。",
+  fillFinishedWithFailures_zero:
+    "{{name}} の入力が完了しました。{{count}} 件のセルに入力できませんでした。",
+  fillFinishedWithFailures_one:
+    "{{name}} の入力が完了しました。{{count}} 件のセルに入力できませんでした。",
+  fillFinishedWithFailures_two:
+    "{{name}} の入力が完了しました。{{count}} 件のセルに入力できませんでした。",
+  fillFinishedWithFailures_few:
+    "{{name}} の入力が完了しました。{{count}} 件のセルに入力できませんでした。",
+  fillFinishedWithFailures_many:
+    "{{name}} の入力が完了しました。{{count}} 件のセルに入力できませんでした。",
+  fillFinishedWithFailures_other:
+    "{{name}} の入力が完了しました。{{count}} 件のセルに入力できませんでした。",
+  fillStoppedAnnouncement: "{{name}} の入力を停止しました。",
 };
 
 const databaseExactEnglish = {
@@ -548,7 +667,6 @@ const databaseExactEnglish = {
   calendarBy: "日历依据",
   checkingBuilderConnection: "正在检查 Builder 连接",
   clearAll: "全部清除",
-  clearFilters: "清除筛选器",
   clearSearchAndFilters: "清除搜索和筛选器",
   clearSorts: "清除排序",
   clearSort: "清除排序",
@@ -653,6 +771,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "ローカル作業コピー",
+  workingCopyAdded: "{{time}}に追加",
+  workingCopyUnavailable: "作業コピーは利用できなくなりました",
+  workingCopyMediaUnavailable:
+    "作業コピーのページには画像やメディアを追加できません。",
+  workingCopyLocalMediaHidden:
+    "作業コピーではローカルのメディアは表示されません。",
+  workingCopyBlockHidden: "このブロックは作業コピーでは表示されません。",
   interruptedPicker:
     "前回フォルダーピッカーが完了しなかったため、このブラウザプロフィールでは無効になっています。Agent-Native Desktop、Chrome、Edge、または別の Chromium ブラウザを使用してください。",
   unsupportedElectron:
@@ -717,6 +843,8 @@ const editor = {
     "このページの一部の詳細は Notion の {{name}} データベースから来ており、ここでは表示のみです。",
   syncedPageSourceUnreadable: "このページの取得元を確認できませんでした。",
   syncedPageCheckAgain: "再試行",
+  localFileMissing:
+    "ファイルは利用できなくなりました。ディスク上で移動または削除されたため、このページは編集できません。",
   textColor: "テキストの色",
   resizeColumns: "列の幅を変更",
   backgroundColor: "背景色",
@@ -1065,6 +1193,8 @@ const editor = {
     noMatchingPropertyTypes: "一致するプロパティ タイプがありません",
     typeChangeUnavailable:
       "既存の値を保護するため、プロパティの種類は変更できません。",
+    propertyChangedElsewhere:
+      "このプロパティは別の場所で変更されたため、変更は保存されませんでした。最新の設定を表示しています。",
     notMappedToBuilder: "ビルダーにマッピングされていません。",
     onlyBlocksPropertyWarning:
       "これは、このオブジェクト タイプに存在する唯一のブロック プロパティです。これにより、このタイプのすべてのオブジェクトのメイン コンテンツ (本文) が削除されます。",
@@ -1117,6 +1247,10 @@ const editor = {
     remove: "削除",
     removeFileOrMedia: "{{name}} を削除します",
     removeOption: "オプション{{name}}を削除",
+    optionInUse:
+      "{{name}}はまだ使用されています。行を別のオプションに移動し、ビューのフィルターから外してから削除してください。",
+    optionKeptByRule:
+      "ルールが{{name}}に依存しているため、ルールを変更するまで削除できません。",
     removePerson: "{{name}} を削除します",
     renameOption: "オプション{{name}}の名前を変更します",
     reorderOption: "オプション{{name}}を並べ替え",
@@ -1143,6 +1277,7 @@ const editor = {
       "すべての行、すべてのユーザーに適用されます。ビューで非表示にすることもできます。",
   },
   slash: {
+    ai: "AI",
     audio: "オーディオ",
     audioDescription: "音声をアップロードまたは埋め込む",
     basicBlocks: "基本ブロック",
@@ -1157,6 +1292,8 @@ const editor = {
     fourColumns: "4列",
     codeBlock: "コードブロック",
     codeBlockDescription: "コードスニペット",
+    interactiveHtml: "インタラクティブ HTML",
+    interactiveHtmlDescription: "ページ上で動く HTML",
     toggleHeading1: "トグル見出し 1",
     toggleHeading2: "トグル見出し 2",
     toggleHeading3: "トグル見出し 3",
@@ -1164,6 +1301,12 @@ const editor = {
     collapsibleBlockDescription: "折りたたみ可能なブロック",
     database: "コレクション",
     databaseDescription: "このページ内のインラインコレクション",
+    linkedView: "コレクションのリンクビュー",
+    linkedViewDescription: "既存のコレクションを独自のタブ付きでここに表示",
+    linkedViewSearch: "コレクションを検索…",
+    linkedViewLoading: "コレクションを読み込み中…",
+    linkedViewLoadFailed: "コレクションを読み込めませんでした",
+    linkedViewEmpty: "コレクションが見つかりません",
     collectionInline: "コレクション — インライン",
     collectionInlineDescription: "このページ内にコレクションを追加",
     collectionFullPage: "コレクション — フルページ",
@@ -1277,6 +1420,8 @@ const editor = {
     orgLinkCanView: "組織内のリンクを知っている人は誰でも閲覧できます",
     pin: "固定",
     unpin: "固定解除",
+    fullWidth: "全幅",
+    fullWidthUpdateFailed: "ページの幅を変更できませんでした。",
     printDialogOpened: "印刷ダイアログが開いた",
     printDialogOpenedDescription:
       "[PDF として保存] を選択してエクスポートを完了します。",
@@ -1471,10 +1616,11 @@ const comments = {
   openRowComments_other: "{{title}} の未解決のコメント {{count}} 件",
   openRow: "行を開く",
   suggestions: "提案",
-  suggestionAdd: "追加",
-  suggestionDelete: "削除",
-  suggestionWith: "変更後",
-  suggestionReplace: "変更前",
+  suggestionReplaceWith: "「{{old}}」を「{{new}}」に置き換え",
+  suggestionAddText: "「{{text}}」を追加",
+  suggestionRemoveText: "「{{text}}」を削除",
+  suggestionAddParagraph: "段落「{{text}}」を追加",
+  suggestionRemoveParagraph: "段落「{{text}}」を削除",
   suggestionDetails: "提案の詳細",
   proposalEditCount_other: "{{count}} 件の編集",
   acceptRemaining: "残りを承認",
@@ -1532,6 +1678,7 @@ const reference = {
 const sidebarPinned = {
   recent: "最近の閲覧",
   customizeSidebar: "サイドバーをカスタマイズ",
+  sections: "サイドバーのセクション",
   noRecentVisits: "最近の閲覧はありません",
   noPinnedItems: "固定された項目はありません",
   showMore: "もっと見る",
@@ -1584,6 +1731,11 @@ const exactEnglish = {
     suggestionRejectFailed: "提案を却下できませんでした",
     proposalAcceptFailed: "これらの提案を承認できませんでした",
     proposalRejectFailed: "これらの提案を却下できませんでした",
+    suggestionUndoAcceptFailed: "この提案の承認を元に戻せませんでした",
+    suggestionUndoAcceptEdited:
+      "承認後にその文章が編集されたため、承認されたままです。文章はご自身で元に戻してください。",
+    suggestionUndoAcceptDecidedAgain:
+      "その後、再度開かれたか承認されたため、現在の状態のままです。",
     suggestionDecisionReverted:
       "保留中に戻りました。その後に入力した内容は保持されています。",
     proposalDecisionReverted:
@@ -1598,6 +1750,21 @@ const exactEnglish = {
       doneShortcut: "ソースを閉じる (Esc)",
       editDiagram: "図を編集",
       cantDraw: "この図を描画できません",
+    },
+    interactiveHtml: {
+      untitled: "インタラクティブ HTML",
+      showSource: "ソースを表示",
+      hideSource: "ソースを隠す",
+      copyHtml: "HTML をコピー",
+      copied: "HTML をコピーしました",
+      copyFailed: "HTML をコピーできませんでした",
+      copyLink: "このブロックへのリンクをコピー",
+      fullScreen: "全画面表示",
+      closeFullScreen: "全画面表示を閉じる",
+      run: "実行",
+      runHint:
+        "このブロックは、隔離されたフレームの中で独自のコードを実行します。",
+      runsOnPage: "ページ上で実行",
     },
     failedToCreatePage: "ページを作成できませんでした",
     slash: {
@@ -1705,6 +1872,46 @@ const history = {
   historyGroupGitHub: "GitHub から同期",
   historyGroupOperation: "操作",
   historyGroupRestore: "復元",
+  historyGroupNamed: "名前付きバージョン",
+  historyAllChanges: "すべての変更",
+  historyCompareIdentical: "このバージョンは現在のページと同じです。",
+  historyCompareLabel: "このバージョンから現在のページへの変更",
+  historyCompareLoadError: "現在のページと比較できませんでした。",
+  historyCompareTitle: "タイトル",
+  historyCompareWithCurrent: "現在と比較",
+  historyNameCurrentVersion: "現在のバージョンに名前を付ける",
+  historyNameVersion: "このバージョンに名前を付ける",
+  historyNamedVersions: "名前付きバージョン",
+  historyPreview: "プレビュー",
+  historyRemoveVersionName: "名前を削除",
+  historyRenameVersion: "名前を変更",
+  historySaveVersionName: "名前を保存",
+  historyVersionNameFailed: "このバージョンに名前を付けられませんでした。",
+  historyVersionNameLabel: "バージョン名",
+  historyVersionNameRemoved: "名前を削除しました。",
+  historyVersionNameTaken:
+    "このページの別のバージョンにすでに「{{name}}」という名前が付いています。",
+  historyVersionNamed: "「{{name}}」として保存しました。",
+  historyViewMode: "表示",
+  historyGroupUndo: "元に戻す",
+  historyGroupAgentUndo: "エージェントによる取り消し",
+  historyViewChanges: "変更を表示",
+  historyChangesLoadError: "これらの変更を読み込めませんでした。",
+  historyChangesNone: "表示する変更はありません。",
+  historyChangesInParts:
+    "途中で別の人がページを編集したため、これらの変更は分けて表示されます。",
+  historyChangesMore: "最初の 100 件の変更を表示しています。",
+  historyUndoChanges: "これらの変更を元に戻す",
+  historyUndoingChanges: "元に戻しています…",
+  historyUndoTooMany:
+    "変更が多すぎて一度に元に戻せません。代わりにチェックポイントを復元してください。",
+  historyUndoFailed: "これらの変更を元に戻せませんでした。",
+  historyChangesUndone: "変更を元に戻しました。",
+  historyUndoAlreadyDone: "これらの変更はすでに元に戻されています。",
+  historyUndoPartly:
+    "元に戻しました。ただし、その後に誰かが編集したブロックはそのまま残ります。これらの変更がそのブロックに加えた内容は以下のとおりです。",
+  historyUndoNothing:
+    "何も元に戻していません。変更されたブロックはすべてその後に編集されたため、そのまま残ります。これらの変更が加えた内容は以下のとおりです。",
   historyLoadError: "バージョン履歴を読み込めませんでした。",
   historyLoadMore: "さらに読み込む",
   historyLinkedLocalRestoreUnavailable:
@@ -1896,6 +2103,15 @@ const overrides = {
     labCreativeContext: "クリエイティブコンテキスト",
     labCreativeContextDescription:
       "Content 内で管理された参照コンテキストを接続して再利用します。",
+    labRules: "ルール",
+    labRulesDescription:
+      "行が追加されたときや別の列が変わったときに、コレクションの列を自動で設定します。",
+    labSubItems: "サブアイテム",
+    labSubItemsDescription:
+      "テーブルビューとリストビューでコレクションの行を親の行の下に入れ子にし、各行のページにサブアイテムを一覧表示します。",
+    labDependencies: "依存関係",
+    labDependenciesDescription:
+      "コレクションに「ブロック元」と「ブロック先」の列を追加し、各行がどの行を待っているかを示せるようにします。",
     labSlashAdvancedCode: "高度なコードブロック",
     labSlashAdvancedCodeDescription:
       "スラッシュメニューにコードとコードタブのブロックを追加します。",
@@ -1925,6 +2141,9 @@ const overrides = {
     pageMissing: "このページは存在しません",
     pageInTrash: "このページはゴミ箱にあります",
     pageInTrashAskOwner: "所有者に復元を依頼してください。",
+    pageInTrashFileDeleted:
+      "ファイルが削除されたか、フォルダーの外に移動されたため、このページはゴミ箱に移動しました。復元してもファイルは再作成されません。",
+    localFileGone: "ファイルは利用できなくなりました",
     openTrash: "ゴミ箱を開く",
     goToMyPages: "自分のページへ",
     noPageDescription:
@@ -2058,6 +2277,26 @@ const overrides = {
     mentionPeople: "メンバー",
     mentionPeopleLoadFailed: "メンバーを読み込めませんでした。",
     mentionAgents: "エージェント",
+    mentionYourAgents: "あなたのエージェント",
+    t3AgentDescription: "あなたのプランで、T3 Code 経由",
+    t3AgentAuthor: "{{agent}}（{{name}} の代理）",
+    t3PickThread: "{{agent}} が回答するスレッドを選択",
+    t3SearchThreads: "{{agent}} のスレッドを検索",
+    t3NewThread: "新しいスレッド",
+    t3PickedThread: "選択したスレッド",
+    t3LastAnsweredHere: "このページで最後に回答したスレッド",
+    t3OtherThreads: "最近のスレッド",
+    t3NoThreads: "一致するスレッドはありません。",
+    t3ThreadsLoadFailed:
+      "スレッドを取得するために T3 Code に接続できませんでした。",
+    t3Sending: "{{agent}} に送信中…",
+    t3Working: "{{agent}} が {{thread}} で作業中…",
+    t3NeedsYou: "{{agent}} が T3 Code であなたの返事を待っています。",
+    t3OpenInT3: "T3 Code で開く",
+    t3Failed: "{{agent}} は回答できませんでした: {{reason}}",
+    t3FailedUnknown: "問題が発生しました。",
+    t3Unreachable:
+      "現在 T3 Code に接続できません。このページを開いている間、Content は再試行を続けます。",
     identityPerson: "ユーザー",
     identityEffort: "推論の強度",
     acceptEdits_other: "{{count}} 件の編集を承認",
@@ -2131,11 +2370,28 @@ const overrides = {
     aiCancelled: "AI リクエストを停止しました",
     aiStop: "停止",
     aiStopping: "停止中…",
+    aiSuggestionReady: "編集を提案しました",
+    aiBusyInThread:
+      "AI はまだこのスレッドで作業中です。回答を待つか停止してから、もう一度送信してください。",
+    aiFailedNoReason: "AI は理由を示さずに停止しました。",
+    aiStoppedEarly: "AI は完了する前に停止しました。",
+    aiStoppedRateLimited:
+      "AI プロバイダーが現在リクエストを制限しています。1 分待ってから再試行してください。",
+    aiStoppedTimeLimit: "AI は完了する前に時間制限に達しました。",
+    aiSignInToUse: "サインインして使用",
     aiReplyToAi: "AI に返信",
     aiReplyingToAi: "AI に返信中",
     aiOpenConversation: "AI 会話を開く",
     aiConversationPrefill: "このコメントの会話を続ける…",
     aiConversationUnavailable: "この AI 会話は利用できません。",
+    aiRetryRefusedNewer:
+      "AI はこのスレッドの新しいメッセージにすでに回答しています。",
+    aiRetryRefusedStarted: "この AI リクエストはすでに再開されています。",
+    aiRetryRefusedResolved: "再試行するにはスレッドを再度開いてください。",
+    aiRetryRefusedEditApplied:
+      "AI はこのメッセージのためにすでにページを編集しました。再試行する代わりに変更を確認してください。",
+    aiRetryRefusedViewOnly:
+      "エージェントはこのページを表示することしかできないため、AI はここでコメントに回答できません。",
     aiFollowUpYou: "あなた",
     aiFollowUpIncomplete: "この返信は完了前に終了しました。",
     aiRequestCouldNotBeConfirmed: "AI リクエストを確認できませんでした",

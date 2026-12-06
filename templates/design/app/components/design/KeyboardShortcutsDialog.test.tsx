@@ -81,7 +81,7 @@ describe("KeyboardShortcutsDialog", () => {
     await renderDialog();
     expect(dialog().getAttribute("role")).toBe("dialog");
     expect(dialog().textContent).toContain("Keyboard shortcuts");
-    expect(document.activeElement).toBe(search());
+    await vi.waitFor(() => expect(document.activeElement).toBe(search()));
     expect(search().getAttribute("aria-label")).toBe(
       "Search keyboard shortcuts",
     );
@@ -221,7 +221,7 @@ describe("KeyboardShortcutsDialog", () => {
     const { onClose } = await renderDialog();
     await act(async () =>
       document
-        .querySelector<HTMLElement>("[data-keyboard-shortcuts-close]")!
+        .querySelector<HTMLElement>('[aria-label="Close keyboard shortcuts"]')!
         .click(),
     );
     expect(onClose).toHaveBeenCalledTimes(1);

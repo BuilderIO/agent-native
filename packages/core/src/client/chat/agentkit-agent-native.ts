@@ -38,6 +38,8 @@ import {
   agentEventSequenceEnd,
   isAgentKitProtocolVersion,
   negotiateAgentKitProtocolVersion,
+  AgentProtocolValidationError,
+  parseAgentEvent,
   parseAgentQueuedMessage,
   parseForkThreadInput,
   parseNullableAgentQueuedSubmissionStatus,
@@ -61,6 +63,7 @@ import {
   assertNoInlineImageBytes,
   stripInlineBytes,
 } from "../../shared/inline-bytes.js";
+import { PRIVATE_SNAPSHOT_IDENTITY_FIELDS } from "../../shared/private-snapshot.js";
 import { toolInputFingerprint } from "../../shared/tool-inputs.js";
 import {
   agentEngineStatusUrlForChatApi,
@@ -1091,6 +1094,7 @@ function orderMessagesByDurableSequence(
   durableMessages: AgentMessage[],
   durableIndexById: Map<string, number>,
   durableIdBySnapshotId: Map<string, string>,
+  durableIdBeforeSnapshotId: Map<string, string>,
 ): AgentMessage[] {
   const messageByDurableId = new Map(
     missingMessages.map((message) => [message.id, message]),
@@ -1139,8 +1143,19 @@ function orderMessagesByDurableSequence(
     const message = snapshotMessages[index]!;
     if (durableIndexBySnapshotId.has(message.id)) continue;
 
-    let insertionIndex: number | undefined;
-    for (let next = index + 1; next < snapshotMessages.length; next += 1) {
+    const precedingDurableId = durableIdBeforeSnapshotId.get(message.id);
+    const precedingDurableIndex = precedingDurableId
+      ? durableIndexById.get(precedingDurableId)
+      : undefined;
+    let insertionIndex =
+      precedingDurableIndex === undefined
+        ? undefined
+        : precedingDurableIndex + 1;
+    for (
+      let next = index + 1;
+      insertionIndex === undefined && next < snapshotMessages.length;
+      next += 1
+    ) {
       const durableIndex = durableIndexBySnapshotId.get(
         snapshotMessages[next]!.id,
       );
@@ -1392,6 +1407,41 @@ function reconcileDurableMessages(
     candidates.push(message);
     snapshotAssistantsByRun.set(runId, candidates);
   }
+  const continuedSnapshotIds = new Set<string>();
+  const durableIdBeforeSnapshotId = new Map<string, string>();
+  for (const message of messages) {
+    if (message.role !== "assistant") continue;
+    const writerRunIds = [...assistantIdsByRun].flatMap(([runId, ids]) =>
+      ids.size === 1 && ids.has(message.id) ? [runId] : [],
+    );
+    const finisherRunIds = writerRunIds.filter(
+      (runId) =>
+        completedAssistantIdsByRun.get(runId)?.has(message.id) &&
+        runs?.some((run) => run.id === runId && run.status === "completed"),
+    );
+    const pausedReplies = writerRunIds.flatMap((runId) => {
+      const reply = durableByRun.get(runId);
+      return !finisherRunIds.includes(runId) &&
+        reply?.role === "assistant" &&
+        reply.status === "complete" &&
+        durableRunIds(reply).length === 1 &&
+        !representedDurableAssistantIds.has(reply.id)
+        ? [reply]
+        : [];
+    });
+    const pausedReply = pausedReplies.at(0);
+    if (
+      finisherRunIds.length === 0 ||
+      pausedReplies.length !== 1 ||
+      !pausedReply
+    ) {
+      continue;
+    }
+    continuedSnapshotIds.add(message.id);
+    if (!textOf(message.parts).startsWith(textOf(pausedReply.parts))) {
+      durableIdBeforeSnapshotId.set(message.id, pausedReply.id);
+    }
+  }
   for (const [runId, candidates] of snapshotAssistantsByRun) {
     const durableReply = durableByRun.get(runId);
     const snapshotReply = candidates[0];
@@ -1422,7 +1472,8 @@ function reconcileDurableMessages(
       snapshotText.length > 0 &&
       durableText.length > 0 &&
       snapshotText !== durableText &&
-      !representedDurableAssistantIds.has(durableReply.id)
+      !representedDurableAssistantIds.has(durableReply.id) &&
+      !continuedSnapshotIds.has(snapshotReply.id)
     ) {
       supersededSnapshotMessageIds.add(snapshotReply.id);
     }
@@ -1626,6 +1677,7 @@ function reconcileDurableMessages(
     durable,
     durableIndexById,
     durableIdBySnapshotId,
+    durableIdBeforeSnapshotId,
   );
   const reconciledMessages = projectedMessages.map((message) => {
     if (message.role === "user") {
@@ -1639,6 +1691,15 @@ function reconcileDurableMessages(
       return withRefusedTurnMetadata(reconciled, stored);
     }
     if (message.role !== "assistant") return message;
+    const pausedReplyId = durableIdBeforeSnapshotId.get(message.id);
+    const messageRunId = snapshotRunId(message);
+    if (
+      pausedReplyId &&
+      messageRunId &&
+      durableByRun.get(messageRunId)?.id === pausedReplyId
+    ) {
+      return message;
+    }
     const representedRootId = rootMessageIdsBySnapshotMessageId.get(message.id);
     const representedRoot = representedRootId
       ? durableById.get(representedRootId)
@@ -2221,6 +2282,52 @@ function persistedRetryRequestAttachments(value: unknown): Array<{
       },
     ];
   });
+}
+
+function restoredHistoryEvent(value: unknown, path: string): unknown {
+  const event = asRecord(value);
+  if (event?.omitFromPersistedHistory !== true) return value;
+  try {
+    return parseAgentEvent(value, path);
+  } catch (error) {
+    if (
+      !(error instanceof AgentProtocolValidationError) ||
+      !Object.keys(event).every(
+        (key) =>
+          PRIVATE_SNAPSHOT_IDENTITY_FIELDS.has(key) || key === "metadata",
+      )
+    )
+      throw error;
+    const field = error.path.startsWith(path + ".")
+      ? error.path.slice(path.length + 1)
+      : "";
+    const missingPayload =
+      /^[a-zA-Z]+$/.test(field) &&
+      !PRIVATE_SNAPSHOT_IDENTITY_FIELDS.has(field) &&
+      !Object.hasOwn(event, field);
+    const missingToolDelta =
+      error.path === path &&
+      event.type === "tool.delta" &&
+      !Object.hasOwn(event, "inputTextDelta") &&
+      !Object.hasOwn(event, "outputTextDelta");
+    if (!missingPayload && !missingToolDelta) throw error;
+    if (field === "text") parseAgentEvent({ ...event, text: "" }, path);
+    return parseAgentEvent(
+      {
+        id: event.id,
+        threadId: event.threadId,
+        runId: event.runId,
+        sequence: event.sequence,
+        occurredAt: event.occurredAt,
+        ...(Object.hasOwn(event, "metadata")
+          ? { metadata: event.metadata }
+          : {}),
+        type: "x-agent-native.persisted-event-omission",
+        payload: { sourceType: event.type },
+      },
+      path,
+    );
+  }
 }
 
 const MAX_PERSISTED_EVENT_OMISSION_RANGE = 256;
@@ -3388,34 +3495,9 @@ export function createAgentNativeAgentKitTransport(
               : (messagesWithLegacyRoot ?? agentKitMessages)
             : storedMessageProjection,
           events: Array.isArray(agentKit.events)
-            ? agentKit.events.map((value: unknown) => {
-                const event = asRecord(value);
-                if (
-                  event?.omitFromPersistedHistory === true &&
-                  (((event.type === "activity.started" ||
-                    event.type === "activity.updated" ||
-                    event.type === "activity.completed") &&
-                    !Object.hasOwn(event, "activity")) ||
-                    (event.type === "message.completed" &&
-                      !Object.hasOwn(event, "message")) ||
-                    (event.type === "x-agent-native.persisted-event-omission" &&
-                      !Object.hasOwn(event, "payload")))
-                ) {
-                  return {
-                    id: event.id,
-                    threadId: event.threadId,
-                    runId: event.runId,
-                    sequence: event.sequence,
-                    occurredAt: event.occurredAt,
-                    ...(Object.hasOwn(event, "metadata")
-                      ? { metadata: event.metadata }
-                      : {}),
-                    type: "x-agent-native.persisted-event-omission",
-                    payload: { sourceType: event.type },
-                  };
-                }
-                return value;
-              })
+            ? agentKit.events.map((value: unknown, index: number) =>
+                restoredHistoryEvent(value, `threadSnapshot.events[${index}]`),
+              )
             : agentKit.events,
           runs: agentKit.runs,
           activeRunIds: agentKit.activeRunIds,
@@ -3995,12 +4077,18 @@ export function createAgentNativeAgentKitTransport(
           );
         })
       : messages;
+    const eventsForReplay =
+      replayFromStart && discoveredRun
+        ? (replayedEvents ?? thread.events)?.filter(
+            (event) => event.runId !== discoveredRun.id,
+          )
+        : replayedEvents;
     return {
       ...thread,
       // Replay starts at sequence zero, so rebuild an active assistant instead
       // of appending the same prefix to its persisted partial projection.
       messages: messagesForReplay,
-      ...(replayedEvents ? { events: replayedEvents } : {}),
+      ...(eventsForReplay ? { events: eventsForReplay } : {}),
       runs: authoritativeRuns,
       activeRunIds,
     };
@@ -5111,6 +5199,33 @@ export function createAgentNativeAgentKitTransport(
   const protocolTransport = createAgentKitProtocolAdapter(runtime, {
     ...options.adapter,
     onRunOutcome,
+    readSavedReplyText: async ({ threadId, runId, signal }) => {
+      const stored = await fetchThread(threadId, signal);
+      if (!stored) return null;
+      const reply = storedMessages(
+        storedRepository(stored).messages,
+        now,
+        options.adapter?.textFormat,
+      )
+        .filter(
+          (message) =>
+            message.role === "assistant" &&
+            asRecord(message.metadata)?.runId === runId,
+        )
+        .at(-1);
+      const custom = asRecord(asRecord(reply?.metadata)?.custom);
+      if (
+        !reply ||
+        (reply.status !== undefined && reply.status !== "complete") ||
+        custom?.userStopped === true ||
+        asRecord(custom?.runError) !== null
+      ) {
+        return null;
+      }
+      return reply.parts
+        .map((part) => (part.type === "text" ? part.text : ""))
+        .join("");
+    },
     // A spread would freeze the host's label at its locale when this was built.
     get autoContinueLabel() {
       return options.adapter?.autoContinueLabel;
@@ -5302,6 +5417,13 @@ export function createAgentNativeAgentKitTransport(
               return { delivery: "after_reply" as const };
             throw error;
           }
+          if (steered.alreadySubmitted && steered.submittedRunId) {
+            clearPromotionClaimId(threadId, messageId);
+            return {
+              runId: steered.submittedRunId,
+              alreadySubmitted: true as const,
+            };
+          }
           if (steered.submissionExpired)
             return { alreadyRemoved: true as const };
           return { delivery: steered.message?.delivery ?? "steering" };
@@ -5321,6 +5443,14 @@ export function createAgentNativeAgentKitTransport(
         }
         let claimHeld = true;
         try {
+          if (claim.alreadySubmitted && claim.submittedRunId) {
+            clearPromotionClaimId(threadId, messageId);
+            claimHeld = false;
+            return {
+              runId: claim.submittedRunId,
+              alreadySubmitted: true as const,
+            };
+          }
           if (claim.submissionExpired) {
             clearPromotionClaimId(threadId, messageId);
             return { alreadyRemoved: true as const };

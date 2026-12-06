@@ -33,7 +33,6 @@ export interface DesignPropertyInspectorProps extends ComponentProps<
       | "fill"
       | "stroke"
       | "effects"
-      | "responsive"
       | "export",
       ReactNode
     >
@@ -66,7 +65,6 @@ export function DesignPropertyInspector({
           "fill",
           "stroke",
           "effects",
-          "responsive",
         ] as const
       ).map((key) => (
         <Fragment key={key}>{sections?.[key]}</Fragment>
@@ -129,6 +127,7 @@ export interface DesignPropertySectionProps extends Omit<
   "title"
 > {
   title: ReactNode;
+  titleLabel?: string;
   actions?: ReactNode;
 }
 /** A compact property group with an optional body and trailing controls.
@@ -136,6 +135,7 @@ export interface DesignPropertySectionProps extends Omit<
  */
 export function DesignPropertySection({
   title,
+  titleLabel,
   actions,
   children,
   className,
@@ -147,7 +147,7 @@ export function DesignPropertySection({
       className={cn("design-property-inspector-section", className)}
     >
       <InspectorSectionHeader>
-        <Heading as="h3" textStyle="label">
+        <Heading as="h3" textStyle="label" aria-label={titleLabel}>
           {title}
         </Heading>
         {actions}

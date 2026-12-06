@@ -658,6 +658,7 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     selected = true,
     onGeometryCommit = vi.fn(),
     breakpointWidths: number[] = [],
+    rotation = 0,
   ) {
     const onGeometryChange = vi.fn();
     await act(async () => {
@@ -677,7 +678,13 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
           selection={{ selectedScreenIds: selected ? ["screen-a"] : [] }}
           geometry={{
             geometryById: {
-              "screen-a": { x: 0, y: 0, width, height: 640 },
+              "screen-a": {
+                x: 0,
+                y: 0,
+                width,
+                height: 640,
+                ...(rotation ? { rotation } : {}),
+              },
             },
             onGeometryChange,
             onGeometryCommit,
@@ -2777,11 +2784,11 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       expect(badge).not.toBeNull();
       expect(badge!.parentElement).toBe(document.body);
       expect(surface.contains(badge)).toBe(false);
-      expect(badge!.style.left).toBe("462px");
-      expect(badge!.style.top).toBe("462px");
-      expect(badge!.classList.contains("fixed")).toBe(true);
-      expect(badge!.classList.contains("bg-background/95")).toBe(true);
-      expect(badge!.classList.contains("text-foreground")).toBe(true);
+      expect(badge?.style.left).toBe("462px");
+      expect(badge?.style.top).toBe("462px");
+      expect(badge?.classList.contains("fixed")).toBe(true);
+      expect(badge?.classList.contains("bg-surface-app/95")).toBe(true);
+      expect(badge?.classList.contains("text-fg")).toBe(true);
       expect(badge!.textContent).toBe(
         `${Math.round(Number.parseFloat(draft.style.width))} x ${Math.round(Number.parseFloat(draft.style.height))}`,
       );
@@ -2847,8 +2854,20 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     ).not.toBeNull();
   });
 
-  it("requires full enclosure to marquee-select a top-level screen, unlike a shape's intersect rule", async () => {
-    await renderSelectedFrame(320, false);
+  it.each([
+    {
+      rotation: 0,
+      partial: [340, -100, 300, 40] as const,
+      full: [-40, -100, 360, 700] as const,
+    },
+    {
+      rotation: 90,
+      partial: [-40, -100, 360, 700] as const,
+      full: [-200, 130, 550, 520] as const,
+    },
+  ])("requires full enclosure at $rotation degrees", async (scenario) => {
+    const { rotation, partial, full } = scenario;
+    await renderSelectedFrame(320, false, undefined, [], rotation);
     const surface = container.querySelector<HTMLElement>('[tabindex="-1"]');
     expect(surface).not.toBeNull();
     expect(container.querySelector("[data-frame-selection-box]")).toBeNull();
@@ -2867,8 +2886,8 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       clientY: panY + (SURFACE_PADDING + canvasY) * scale,
     });
 
-    const partialOrigin = clientPointForCanvas(340, -100);
-    const partialEnd = clientPointForCanvas(300, 40);
+    const partialOrigin = clientPointForCanvas(partial[0], partial[1]);
+    const partialEnd = clientPointForCanvas(partial[2], partial[3]);
     await act(async () => {
       dispatchMouse(
         surface!,
@@ -2889,8 +2908,8 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       "a marquee that only clips the screen's edge must not select it",
     ).toBeNull();
 
-    const fullOrigin = clientPointForCanvas(-40, -100);
-    const fullEnd = clientPointForCanvas(360, 700);
+    const fullOrigin = clientPointForCanvas(full[0], full[1]);
+    const fullEnd = clientPointForCanvas(full[2], full[3]);
     await act(async () => {
       dispatchMouse(
         surface!,
@@ -3652,8 +3671,17 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       '[data-frame-id="hidden-screen"]',
     );
     expect(restored).not.toBeNull();
-    expect(restored!.style.left).toContain("720px");
-    expect(restored!.style.top).toContain("302px");
+    const visible = container.querySelector<HTMLElement>(
+      '[data-frame-id="visible-screen"]',
+    );
+    expect(visible).not.toBeNull();
+    if (!visible || !restored) throw new Error("screens not rendered");
+    expect(
+      parseFloat(restored.style.left) - parseFloat(visible.style.left),
+    ).toBeCloseTo(480, 6);
+    expect(
+      parseFloat(restored.style.top) - parseFloat(visible.style.top),
+    ).toBeCloseTo(90, 6);
     expect(restored!.style.width).toBe("360px");
   });
 
@@ -3837,9 +3865,7 @@ describe("canvas iframe identity", () => {
       expect(iframe!.srcdoc).toContain(
         "body > [data-agent-native-node-id]{translate:4096px 4096px;}",
       );
-      expect(boardLayer!.style.background).toBe(
-        "var(--design-editor-canvas-bg)",
-      );
+      expect(boardLayer?.style.background).toBe("var(--surface-canvas)");
       expect(iframe!.srcdoc).not.toContain("background:hsl(");
       expect(iframe!.getAttribute("data-screen-iframe-id")).toBeNull();
     } finally {
@@ -4025,9 +4051,7 @@ describe("canvas iframe identity", () => {
       expect(staticIframe!.srcdoc).toContain(
         "html,body{background:transparent!important",
       );
-      expect(staticIframe!.style.background).toBe(
-        "var(--design-editor-canvas-bg)",
-      );
+      expect(staticIframe?.style.background).toBe("var(--surface-canvas)");
       expect(staticIframe!.srcdoc).not.toContain(
         "window.shouldNeverRunInStaticPreview",
       );

@@ -106,10 +106,11 @@ import {
   ComposerNotice,
   ComposerNoticeScope,
 } from "../../../composer/composer-notice.js";
+import { mergeHiddenComposerContextItems } from "../../../composer/context-items.js";
+import { MentionChip } from "../../../composer/MentionChip.js";
 import { useComposerRuntimeAdapters } from "../../../composer/runtime-adapters.js";
 import { Dialog, Tooltip } from "../../../design-system/index.js";
 import { useTableColumnGlide } from "../../../table-column-glide.js";
-import { Skeleton } from "../../../ui/skeleton.js";
 import {
   ApprovalCard,
   approvalOptionDecision,
@@ -207,6 +208,7 @@ import { parseStackTrace, StackTrace } from "./stack-trace.js";
 import { Terminal } from "./terminal.js";
 
 export { formatAgentKitDuration };
+import { Skeleton, useAgentKitControlsAttributes } from "./controls.js";
 import { useRovingFocus } from "./roving-focus.js";
 import { useAgentKitStopButton } from "./stop-button.js";
 import {
@@ -2953,9 +2955,33 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
       latestEventOrder.set(event.toolCallId, eventOrder);
     }
   }
-  const foldedReasoning = foldedReasoningMessageId
-    ? messagesById.get(foldedReasoningMessageId)?.message
-    : undefined;
+  const run = runId ? thread.runs[runId] : undefined;
+  const hasTerminalRunEvent = runEvents.some(
+    (event) =>
+      event.runId === runId &&
+      (event.type === "run.completed" ||
+        event.type === "run.failed" ||
+        event.type === "run.cancelled"),
+  );
+  const runFinished = run
+    ? ["completed", "failed", "cancelled"].includes(run.status)
+    : hasTerminalRunEvent;
+  const timelineReasoning = (messageId: string | undefined) => {
+    if (!runFinished || !messageId) return undefined;
+    const message = messagesById.get(messageId)?.message;
+    if (message?.role !== "assistant") return undefined;
+    if (usefulActivities.size === 0) {
+      return hasVisibleReasoning(message) ? message : undefined;
+    }
+    const parts = message.parts.filter(
+      (part) =>
+        isVisibleReasoningPart(part) &&
+        part.type === "reasoning" &&
+        part.toolCallIds?.some((id) => toolMap.has(id)),
+    );
+    return parts.length > 0 ? { ...message, parts } : undefined;
+  };
+  const foldedReasoning = timelineReasoning(foldedReasoningMessageId);
   const callIdOf = (event: AgentEvent): string | undefined => {
     if (
       event.type === "activity.started" ||
@@ -2981,14 +3007,11 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
     events: runEvents,
     callIdOf,
     reasoningOf: (event) => {
-      const id =
+      return timelineReasoning(
         event.type === "reasoning.delta"
           ? event.messageId
-          : reasoningMessageId(event);
-      const message = id ? messagesById.get(id)?.message : undefined;
-      return message?.role === "assistant" && hasVisibleReasoning(message)
-        ? message
-        : undefined;
+          : reasoningMessageId(event),
+      );
     },
     includes:
       runId === undefined
@@ -3086,7 +3109,6 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
       : current;
   }, undefined);
   const running = items.some((item) => item.status === "running");
-  const run = runId ? thread.runs[runId] : undefined;
   const segmentStartedEvent = firstWorkEvents(runEvents).find(
     (event) =>
       runId === undefined ||
@@ -3115,13 +3137,6 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
     (Number.isFinite(startedAt) && Number.isFinite(completedAt)
       ? Math.max(0, completedAt - startedAt)
       : undefined);
-  const hasTerminalRunEvent = runEvents.some(
-    (event) =>
-      event.runId === runId &&
-      (event.type === "run.completed" ||
-        event.type === "run.failed" ||
-        event.type === "run.cancelled"),
-  );
   // A local run, such as voice chat's, never starts on the server, so it
   // stays queued while it works; its own events show it is working.
   const localRunWorking =
@@ -3208,9 +3223,6 @@ export const AgentActivityGroup = memo(function AgentActivityGroup({
     durableToolResults.length === 0 &&
     !activelyWorking
   ) {
-    const runFinished = run
-      ? ["completed", "failed", "cancelled"].includes(run.status)
-      : hasTerminalRunEvent;
     // Untimed or under a second, a bare "Worked" would read as instant.
     if (
       !summarizesTurn ||
@@ -3609,7 +3621,6 @@ function AgentWorkGroupRow({
           activity.agentId,
         ]))
       : undefined;
-  const reason = group.reason ? readableText(group.reason) : "";
   return (
     <div
       className="agentkit-work-group"
@@ -3658,17 +3669,8 @@ function AgentWorkGroupRow({
           </>
         }
         meta={
-          reason || group.objects.length || reference ? (
+          group.objects.length || reference ? (
             <span className="agentkit-work-group-meta">
-              {reason ? (
-                // Replays mask text but record attributes, so it gets no title.
-                <span
-                  {...SESSION_REPLAY_MASK_PROPS}
-                  className="agentkit-work-failure-reason"
-                >
-                  {reason}
-                </span>
-              ) : null}
               <AgentWorkObjects objects={group.objects} />
               {reference ? (
                 <ObjectRenderer value={reference} threadId={threadId} />
@@ -3883,15 +3885,12 @@ function AgentWorkStepList({
   const [expanded, setExpanded] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
   const plain = steps.length === 1 && steps.every((step) => !step.title);
-  // Past the preview, the running step and any step with a failure stay in
-  // view after the Show more row.
-  const kept = (step: AgentWorkStep, index: number) =>
-    step.failedCount > 0 || (running && index === steps.length - 1);
+  const kept = (index: number) => running && index === steps.length - 1;
   const requestFocus = useRevealFocus(
     listRef,
     expanded,
     steps.findIndex(
-      (step, index) => index >= WORK_STEP_PREVIEW_COUNT && !kept(step, index),
+      (_step, index) => index >= WORK_STEP_PREVIEW_COUNT && !kept(index),
     ),
   );
   const head = expanded ? steps : steps.slice(0, WORK_STEP_PREVIEW_COUNT);
@@ -3899,7 +3898,7 @@ function AgentWorkStepList({
     ? []
     : steps
         .slice(WORK_STEP_PREVIEW_COUNT)
-        .filter((step, index) => kept(step, index + WORK_STEP_PREVIEW_COUNT));
+        .filter((_step, index) => kept(index + WORK_STEP_PREVIEW_COUNT));
   const hiddenCount = steps.length - head.length - tail.length;
   const renderStep = (step: AgentWorkStep) => (
     <AgentWorkStepItem
@@ -5594,14 +5593,108 @@ function renderUserMessageText(text: string): ReactNode[] {
   return parts;
 }
 
+/** A mention the composer serialized into a sent message as `@[label|icon]`. */
+export interface AgentUserMessageMention {
+  label: string;
+  icon: string;
+}
+
+/**
+ * The mentions in a sent message, each once, and the message text with them
+ * taken out (each becomes a space, then runs of spaces collapse).
+ */
+export function splitAgentUserMessageMentions(text: string): {
+  mentions: AgentUserMessageMention[];
+  text: string;
+} {
+  const mentions: AgentUserMessageMention[] = [];
+  const seen = new Set<string>();
+  const rest = text.replace(
+    /@\[([^\]|]+)\|([^\]]+)\]/g,
+    (_token, label: string, icon: string) => {
+      const key = `${label}\0${icon}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        mentions.push({ label, icon });
+      }
+      return " ";
+    },
+  );
+  return {
+    mentions,
+    text: rest
+      .split("\n")
+      .map((line) => line.replace(/[ \t]+/g, " ").trim())
+      .join("\n")
+      .trim(),
+  };
+}
+
+export interface AgentUserMessageMentionsRenderInput {
+  mentions: AgentUserMessageMention[];
+  threadId: string;
+  messageId: string;
+}
+
+/**
+ * Set for a sent user message whose mentions are drawn as a row above its
+ * text instead of inline. `render` replaces the default chip row.
+ */
+export interface AgentUserMessageMentionsValue {
+  threadId: string;
+  messageId: string;
+  render?:
+    | ((input: AgentUserMessageMentionsRenderInput) => ReactNode)
+    | undefined;
+}
+
+export const AgentUserMessageMentionsContext =
+  createContext<AgentUserMessageMentionsValue | null>(null);
+
+function AgentUserMessageMentionRow({
+  host,
+  mentions,
+}: {
+  host: AgentUserMessageMentionsValue;
+  mentions: AgentUserMessageMention[];
+}) {
+  const custom = host.render?.({
+    mentions,
+    threadId: host.threadId,
+    messageId: host.messageId,
+  });
+  if (host.render && (custom === null || custom === undefined)) return null;
+  if (!host.render && !mentions.length) return null;
+  return (
+    <div className="agentkit-user-message-mentions">
+      {host.render
+        ? custom
+        : mentions.map((mention) => (
+            <MentionChip
+              key={`${mention.label}\0${mention.icon}`}
+              className="mx-0"
+              label={mention.label}
+              icon={mention.icon}
+            />
+          ))}
+    </div>
+  );
+}
+
 function AgentUserMessageText({ text }: { text: string }) {
   const { labels } = useAgentKit();
+  const mentionsHost = useContext(AgentUserMessageMentionsContext);
   const [expanded, setExpanded] = useState(false);
   const [expandable, setExpandable] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const message = splitAgentKitMessageContext(text).message;
+  const split = useMemo(
+    () => (mentionsHost ? splitAgentUserMessageMentions(message) : null),
+    [mentionsHost, message],
+  );
   const content = useMemo(
-    () => renderUserMessageText(splitAgentKitMessageContext(text).message),
-    [text],
+    () => (split ? [split.text] : renderUserMessageText(message)),
+    [message, split],
   );
 
   useLayoutEffect(() => {
@@ -5617,7 +5710,14 @@ function AgentUserMessageText({ text }: { text: string }) {
 
   return (
     <div className="agentkit-user-message-text">
+      {mentionsHost && split ? (
+        <AgentUserMessageMentionRow
+          host={mentionsHost}
+          mentions={split.mentions}
+        />
+      ) : null}
       <div
+        hidden={split !== null && !split.text}
         className="agentkit-user-message-text-clip"
         data-clamped={!expanded && expandable ? "true" : undefined}
       >
@@ -7483,6 +7583,8 @@ export interface AgentKitComposerProps extends Omit<
     | "mentionItems"
     | "mentionItemsError"
     | "mentionPopoverDensity"
+    | "includeDefaultMentionSearch"
+    | "mentionPopoverOptions"
     | "attachmentAdapter"
     | "inlineTextAttachments"
     | "extraActionButton"
@@ -7520,6 +7622,10 @@ export interface AgentKitComposerProps extends Omit<
   planModeDisabled?: boolean;
   /** Shared host toolbar controls shown above the composer. */
   toolbarSlot?: ReactNode;
+  /** Host row inside the message box, under the editing row when there is one. */
+  headerSlot?: ReactNode;
+  /** Items the host submits without showing them as chips, so an edited message keeps them too. */
+  hiddenContextItems?: PromptComposerProps["contextItems"];
 }
 
 function hasActiveRuns(thread: AgentThreadState): boolean {
@@ -7557,6 +7663,8 @@ export function AgentKitComposer({
   mentionItems,
   mentionItemsError,
   mentionPopoverDensity,
+  includeDefaultMentionSearch,
+  mentionPopoverOptions,
   plusMenuMode,
   richTextEnabled,
   textBlockSeparator,
@@ -7568,6 +7676,7 @@ export function AgentKitComposer({
   autoFocus = true,
   defaultModel,
   toolbarSlot,
+  headerSlot,
   disabled,
   isReferenceTarget,
   submissionDisabled,
@@ -7610,6 +7719,7 @@ export function AgentKitComposer({
   onTextChange,
   composerRef: hostComposerRef,
   contextItems,
+  hiddenContextItems,
   onRemoveContextItem,
   extraActionButton,
   onSubmit: onSubmitOverride,
@@ -8029,7 +8139,13 @@ export function AgentKitComposer({
     }
     const effort = options.effort;
     const executionMode = options.requestMode ?? "act";
-    const contextItemsForSubmission = options.contextItems ?? contextItems;
+    const submittedContextItems = options.contextItems ?? contextItems;
+    const contextItemsForSubmission = hiddenContextItems?.length
+      ? mergeHiddenComposerContextItems(
+          submittedContextItems ?? [],
+          hiddenContextItems,
+        )
+      : submittedContextItems;
     // A fork resends the edited message as a new request.
     const editedMetadata = { ...editingMessage?.metadata };
     delete editedMetadata[AGENTKIT_CLIENT_REQUEST_ID_METADATA_KEY];
@@ -8497,6 +8613,8 @@ export function AgentKitComposer({
             mentionItems,
             mentionItemsError,
             mentionPopoverDensity,
+            includeDefaultMentionSearch,
+            mentionPopoverOptions,
             inlineTextAttachments,
             disabled,
             isReferenceTarget,
@@ -8577,7 +8695,16 @@ export function AgentKitComposer({
             if (next) steerQueued?.(next);
           }}
           showModelSelector={showModelSelector && canSelectModel}
-          headerSlot={editingRow}
+          headerSlot={
+            editingRow && headerSlot ? (
+              <>
+                {editingRow}
+                {headerSlot}
+              </>
+            ) : (
+              (editingRow ?? headerSlot)
+            )
+          }
           sendButtonDisabled={submissionPending && !active}
           onSubmissionPendingChange={handleSubmissionPendingChange}
           onSubmitStart={startPendingSubmission}
@@ -8926,7 +9053,9 @@ function latestRunId(thread: AgentThreadState): RunId | undefined {
       latest = { id: run.id, startedAt: run.startedAt };
     }
   }
-  return latest?.id ?? thread.events.at(-1)?.runId;
+  return (
+    latest?.id ?? thread.events.at(-1)?.runId ?? Object.keys(thread.runs).at(-1)
+  );
 }
 
 function currentRunActivityLabel(
@@ -9108,6 +9237,7 @@ export function AgentKitChat({
       minute: labels.durationMinuteShort,
       second: labels.durationSecondShort,
     });
+  const controlsAttributes = useAgentKitControlsAttributes();
   const connection = useAgentConnection();
   const loadStatus = useAgentThreadLoadStatus(threadId);
   const uploadsCapability = useAgentCapability("uploads");
@@ -10636,6 +10766,7 @@ export function AgentKitChat({
               // second landmark with the same name is ambiguous to screen readers.
               aria-label={typeof title === "string" ? title : undefined}
               className={`agentkit-chat ${className ?? ""}`}
+              {...controlsAttributes}
               data-empty={showEmptyState}
               data-has-header={hasHeader}
               data-empty-composer-placement={

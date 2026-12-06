@@ -1,16 +1,21 @@
 import { useParams } from "react-router";
 
+import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
 import {
   DesignStylesheetsContext,
   designStylesheetsKey,
 } from "@/components/design/design-canvas/linked-stylesheets";
+import { DesignBootingContext } from "@/components/design/DesignBootingContext";
+import { DesignEditorLoading } from "@/components/design/DesignEditorLoading";
 import { useContainHorizontalOverscroll } from "@/hooks/use-contain-horizontal-overscroll";
+import { useSelectAllOnFocus } from "@/hooks/use-select-all-on-focus";
 import { ReviewAgentProvider } from "@/lib/review-agent/review-agent-context";
 import { useReviewAgentRequests } from "@/lib/review-agent/use-review-agent-requests";
 
 import { AgentChatContextBookkeeping } from "./design-editor/agent-chat-context-bookkeeping";
 import { useDesignAgentSelect } from "./design-editor/design-agent-select";
-import { renderDesignEditorView } from "./design-editor/design-editor-view";
+import { useDesignEditorBoot } from "./design-editor/design-editor-boot";
+import { useDesignEditorView } from "./design-editor/design-editor-view";
 import { useEditorActiveScreenAndGeometry } from "./design-editor/domains/use-editor-active-screen-and-geometry";
 import { useEditorCanvasAndScreens } from "./design-editor/domains/use-editor-canvas-and-screens";
 import { useEditorClipboard } from "./design-editor/domains/use-editor-clipboard";
@@ -32,14 +37,17 @@ import { useEditorScreenRendering } from "./design-editor/domains/use-editor-scr
 import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-selection-and-styles";
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
+import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
 
 export default function DesignEditorRoute() {
   const { id } = useParams<{ id: string }>();
   useContainHorizontalOverscroll();
+  useSelectAllOnFocus();
   return <DesignEditor key={id ?? "missing-design"} />;
 }
 
 function DesignEditor() {
+  useEditorPreviewCache();
   const editorCore = useEditorCore();
   const editorHistory = useEditorHistory({ editorCore });
   const editorGenerationAndAccess = useEditorGenerationAndAccess({
@@ -218,7 +226,6 @@ function DesignEditor() {
     editorToolsAndVectors,
     editorSelectionAndStyles,
     editorClipboard,
-    editorEditCommands,
     editorLayerModels,
   });
   const editorLayerActions = useEditorLayerActions({
@@ -283,7 +290,25 @@ function DesignEditor() {
     editorGenerationAndAccess.design?.title,
     editorFilesAndSaving.files,
   );
-  const view = renderDesignEditorView({
+  const canvasImagesReady = useCanvasImagesReady();
+  const boot = useDesignEditorBoot({
+    designLoading: editorGenerationAndAccess.designLoading,
+    canvasImagesReady,
+    hasDesign: Boolean(editorGenerationAndAccess.design),
+    pendingGenerationActive: editorGenerationAndAccess.pendingGenerationActive,
+    shellMode: editorCore.shellMode,
+    designAccessStatusLoading:
+      editorGenerationAndAccess.designAccessStatusLoading,
+    designAccessStatusSettled:
+      Boolean(editorGenerationAndAccess.designAccessStatus) ||
+      Boolean(editorGenerationAndAccess.designAccessStatusError),
+    sourceMetadata: editorGenerationAndAccess.sourceMetadata,
+    activeFileId: editorCore.activeFileId,
+    sourceLoader: editorGenerationAndAccess.sourceLoader,
+  });
+  const view = useDesignEditorView({
+    canvasImagesReady,
+    bootLoading: boot.loading,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,
@@ -314,11 +339,21 @@ function DesignEditor() {
         enabled={editorCore.isSignedIn}
         presentRef={editorToolsAndVectors.composerContextHasOurKeyRef}
       />
-      <ReviewAgentProvider
-        controller={reviewAgent.enabled ? reviewAgent : null}
-      >
-        {view}
-      </ReviewAgentProvider>
+      <DesignBootingContext.Provider value={boot.screenUp}>
+        <ReviewAgentProvider
+          controller={reviewAgent.enabled ? reviewAgent : null}
+        >
+          {view}
+        </ReviewAgentProvider>
+      </DesignBootingContext.Provider>
+      {boot.screenUp ? (
+        <div className="fixed inset-0 z-[200] bg-surface-canvas">
+          <DesignEditorLoading
+            label={editorCore.t("home.openingDesign")}
+            value={boot.progress}
+          />
+        </div>
+      ) : null}
     </DesignStylesheetsContext.Provider>
   );
 }

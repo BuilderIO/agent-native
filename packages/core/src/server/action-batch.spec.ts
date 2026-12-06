@@ -303,6 +303,32 @@ describe("get-actions-batch dispatch", () => {
     ]);
   });
 
+  it("returns the action-message marker on a batched typed refusal", async () => {
+    bindActionBatch({
+      fetch: async () =>
+        jsonResponse(
+          { error: "Not allowed", errorCode: "forbidden" },
+          {
+            status: 403,
+            headers: { "X-Agent-Native-Action-Message": "1" },
+          },
+        ),
+      actions,
+    });
+
+    const { results } = await withOrigin(() =>
+      runActionBatch({ requests: [{ action: "list-designs", query: "" }] }, {
+        caller: "http",
+      } as any),
+    );
+
+    expect(results[0]).toEqual({
+      status: 403,
+      error: { error: "Not allowed", errorCode: "forbidden" },
+      headers: { "x-agent-native-action-message": "1" },
+    });
+  });
+
   it("rejects a batch over the request limit before dispatching", async () => {
     const seen: Request[] = [];
     bindActionBatch({

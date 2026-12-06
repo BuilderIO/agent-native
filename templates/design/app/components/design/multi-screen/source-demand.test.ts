@@ -170,7 +170,7 @@ describe("source demand", () => {
       { width: 480, height: 320 },
     );
     const painted = new Set(["screen-262", "screen-263", "screen-0"]);
-    const { pinned, preview } = selectSourceDemand({
+    const { pinned, preview, inView } = selectSourceDemand({
       frames,
       liveIds: new Set(),
       protectedIds: new Set(),
@@ -180,6 +180,8 @@ describe("source demand", () => {
     });
     expect(pinned).toEqual(["screen-262", "screen-263"]);
     expect(preview).not.toContain("screen-262");
+    expect(inView.slice(0, 2)).toEqual(["screen-262", "screen-263"]);
+    expect(inView.slice(2)).toEqual(preview.slice(0, inView.length - 2));
     // A painted screen out of view is only a preview candidate, never held.
     expect(pinned).not.toContain("screen-0");
   });
@@ -210,6 +212,51 @@ describe("source demand", () => {
     ]);
     // Panning within the same screen does not reorder anything.
     expect(demand(3500)).toEqual(demand(3300));
+  });
+
+  it("ranks on-screen live candidates ahead of off-screen live candidates", () => {
+    const frames = [
+      { id: "off-0", geometry: { x: -5000, y: 0, width: 1440, height: 900 } },
+      { id: "off-1", geometry: { x: 8000, y: 0, width: 1440, height: 900 } },
+      { id: "on-0", geometry: { x: 0, y: 0, width: 1440, height: 900 } },
+      { id: "on-1", geometry: { x: 1600, y: 0, width: 1440, height: 900 } },
+    ];
+    const { pinned } = selectSourceDemand({
+      frames,
+      liveIds: new Set(["off-0", "off-1", "on-0", "on-1"]),
+      protectedIds: new Set(),
+      zoom: 1,
+      viewport: { left: 0, top: 0, right: 3200, bottom: 1000 },
+    });
+    expect(pinned.slice(0, 2)).toEqual(["on-0", "on-1"]);
+    expect(pinned.slice(2)).toEqual(["off-0", "off-1"]);
+  });
+
+  it("keeps the mounted sources until the camera commits its viewport", () => {
+    const options = {
+      frames: board(3),
+      liveIds: new Set<string>(),
+      protectedIds: new Set(["screen-0"]),
+      paintedIds: new Set(["screen-1"]),
+      zoom: 0.04,
+    };
+    expect(
+      selectSourceDemand({
+        ...options,
+        viewport: null,
+        previewOrder: "suspended",
+      }),
+    ).toEqual({
+      pinned: ["screen-0", "screen-1"],
+      preview: [],
+      inView: [],
+    });
+    const settled = selectSourceDemand({
+      ...options,
+      viewport: { left: 0, top: 0, right: 1000, bottom: 600 },
+    });
+    expect(settled.pinned).toEqual(["screen-0"]);
+    expect(settled.preview).toEqual([]);
   });
 
   it("previews nothing without a viewport", () => {

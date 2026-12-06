@@ -14,6 +14,7 @@ import {
   getAgentChatSubmitTarget,
   isAgentChatSubmitCancelled,
   listAgentChatContext,
+  publishAgentChatContextItems,
   removeAgentChatContextItem,
   reportAgentChatSubmitResult,
   requestAgentChatThreadOpen,
@@ -5776,6 +5777,30 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     },
   );
 
+  it("keeps the staging identity when a passive local selection reaches the composer", () => {
+    const item = {
+      key: "selected-element",
+      title: "Selection",
+      context: "Selected text",
+      stagingId: "local-selection",
+    };
+    act(() => {
+      publishAgentChatContextItems([item]);
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          source: window,
+          origin: window.location.origin,
+          data: {
+            type: "agentNative.setChatContext",
+            data: { ...item, focus: false, openSidebar: false },
+          },
+        }),
+      );
+    });
+    expect(chatHandleMocks.setComposerContextItem).not.toHaveBeenCalled();
+    expect(listAgentChatContext()).toContainEqual(item);
+  });
+
   it("removes keyed context from the active composer", () => {
     act(() => {
       window.dispatchEvent(
@@ -6648,7 +6673,53 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     );
   });
 
-  it("opens a shared thread link even when URL syncing is not enabled", async () => {
+  it("leaves a thread param the app reserves alone when switching chats", async () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      appQueryParams: ["thread"],
+    });
+    let headerProps: MultiTabAssistantChatHeaderProps | null = null;
+    threadMocks.threads = [
+      ...threadMocks.threads,
+      {
+        id: "thread-2",
+        title: "Second thread",
+        preview: "",
+        messageCount: 1,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        scope: null,
+      },
+    ];
+    window.history.replaceState(null, "", "/?channel=c1&thread=t1");
+
+    await act(async () => {
+      root.render(
+        <MultiTabAssistantChat
+          storageKey="bridge-test"
+          renderHeader={(props) => {
+            headerProps = props;
+            return null;
+          }}
+        />,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(chatThreadHookMocks.useChatThreads).toHaveBeenLastCalledWith(
+      expect.any(String),
+      "bridge-test",
+      null,
+      expect.objectContaining({ routeThreadId: undefined }),
+    );
+    act(() => {
+      headerProps?.setActiveTabId("thread-2");
+    });
+    expect(window.location.search).toBe("?channel=c1&thread=t1");
+  });
+
+  it("opens a legacy shared thread link when the app does not reserve thread", async () => {
     window.history.replaceState(null, "", "/overview?thread=thread-1");
 
     await act(async () => {

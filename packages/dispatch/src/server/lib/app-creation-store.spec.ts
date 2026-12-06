@@ -8,6 +8,7 @@ import {
   CredentialStoreUnavailableError,
   runWithRequestContext,
 } from "@agent-native/core/server";
+import { workspaceAppAddressProblem } from "@agent-native/core/shared/workspace-links";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -391,6 +392,25 @@ describe("getAppCreationSettings", () => {
 });
 
 describe("listWorkspaceApps", () => {
+  let isolatedCwd: string | null = null;
+  let isolatedCwdSpy: ReturnType<typeof vi.spyOn> | null = null;
+
+  beforeEach(() => {
+    isolatedCwd = fs.mkdtempSync(
+      path.join(os.tmpdir(), "dispatch-list-workspace-apps-"),
+    );
+    isolatedCwdSpy = vi.spyOn(process, "cwd").mockReturnValue(isolatedCwd);
+  });
+
+  afterEach(() => {
+    isolatedCwdSpy?.mockRestore();
+    isolatedCwdSpy = null;
+    if (isolatedCwd) {
+      fs.rmSync(isolatedCwd, { recursive: true, force: true });
+      isolatedCwd = null;
+    }
+  });
+
   function stubNoPendingContext() {
     for (const key of [
       "BRANCH",
@@ -612,7 +632,7 @@ describe("listWorkspaceApps", () => {
     ],
     ["APP_BASE_PATH", "https://beta.agent-workspace.builder.io", "/dispatch"],
   ] as const)(
-    "keeps mounted Workspace prefixes on gateway app URLs with %s",
+    "passes manifest app addresses through unchanged with %s",
     async (_mountConfig, gatewayUrl, appBasePath) => {
       const fetchMock = vi.fn(async () => {
         return new Response(
@@ -644,12 +664,58 @@ describe("listWorkspaceApps", () => {
       );
 
       expect(apps.find((app) => app.id === "customer-ticket-triage")?.url).toBe(
-        "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        "https://beta.agent-workspace.builder.io/customer-ticket-triage",
       );
     },
   );
 
-  it("applies APP_BASE_PATH to locally resolved workspace app URLs", async () => {
+  it("writes only app addresses into the registry for every manifest shape", async () => {
+    stubManifest([
+      { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+      { id: "notes", name: "Notes", path: "/notes", url: "/notes" },
+      {
+        id: "atlas",
+        name: "Atlas",
+        path: "/atlas",
+        url: "https://beta.agent-workspace.builder.io/atlas/",
+      },
+      {
+        id: "mail",
+        name: "Mail",
+        path: "/mail",
+        url: "https://mail.example.test",
+      },
+    ]);
+    mocks.settings.set(settingsKey, { pendingApps: [pendingApp("drafts")] });
+    vi.stubEnv(
+      "WORKSPACE_GATEWAY_URL",
+      "https://beta.agent-workspace.builder.io/dispatch",
+    );
+    vi.stubEnv("APP_BASE_PATH", "");
+    vi.stubEnv("VITE_APP_BASE_PATH", "");
+
+    const apps = await runWithRequestContext(
+      {
+        userEmail: "dev@example.test",
+        requestOrigin: "https://beta.agent-workspace.builder.io",
+      },
+      () => listWorkspaceApps({ includeAgentCards: false }),
+    );
+
+    const urls = Object.fromEntries(apps.map((app) => [app.id, app.url]));
+    expect(urls).toEqual({
+      dispatch: "https://beta.agent-workspace.builder.io/dispatch",
+      notes: "https://beta.agent-workspace.builder.io/notes",
+      atlas: "https://beta.agent-workspace.builder.io/atlas",
+      mail: "https://mail.example.test",
+      drafts: null,
+    });
+    for (const app of apps) {
+      expect(workspaceAppAddressProblem(app)).toBeNull();
+    }
+  });
+
+  it("keeps Dispatch's APP_BASE_PATH out of locally resolved workspace app URLs", async () => {
     stubNoPendingContext();
     stubManifest([
       {
@@ -675,7 +741,7 @@ describe("listWorkspaceApps", () => {
     );
 
     expect(apps.find((app) => app.id === "customer-ticket-triage")?.url).toBe(
-      "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+      "https://beta.agent-workspace.builder.io/customer-ticket-triage",
     );
   });
 
@@ -788,7 +854,7 @@ describe("listWorkspaceApps", () => {
     );
 
     expect(apps.find((app) => app.id === "todo")?.url).toBe(
-      "https://workspace-preview.vercel.app/apps/todo",
+      "https://workspace-preview.vercel.app/todo",
     );
   });
 
@@ -840,7 +906,7 @@ describe("listWorkspaceApps", () => {
       }),
     );
     expect(apps.map((app) => app.id)).toEqual(["atlas"]);
-    expect(apps[0]?.url).toBe("https://agent-workspace.builder.io/apps/atlas");
+    expect(apps[0]?.url).toBe("https://agent-workspace.builder.io/atlas");
   });
 
   it("signs the hosted registry request as the member with the deployment secret", async () => {
@@ -1459,7 +1525,7 @@ describe("listWorkspaceApps", () => {
       "https://beta.agent-workspace.builder.io/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
     );
     expect(apps[0]?.url).toBe(
-      "https://beta.agent-workspace.builder.io/apps/private-app",
+      "https://beta.agent-workspace.builder.io/private-app",
     );
   });
 
@@ -2719,6 +2785,7 @@ describe("listWorkspaceApps", () => {
     expect(apps.find((app) => app.id === "mail")?.builderUrl).toContain(
       "feature-a",
     );
+    expect(apps.find((app) => app.id === "mail")?.url).toBeNull();
   });
 
   it("keeps the curated source id on a pending app summary", async () => {
@@ -3600,6 +3667,56 @@ describe("startWorkspaceAppCreation", () => {
     expect(mocks.mutateSetting).toHaveBeenCalled();
   });
 
+  it("hands ordinary app creation data-scope and sample lifecycle guidance to Builder", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
+      credentials({
+        privateKey: "priv",
+        publicKey: "pub",
+        userId: "builder-user-42",
+      }),
+    );
+    mocks.runBuilderAgent.mockResolvedValue({
+      branchName: "tracker1",
+      url: "https://builder.io/app/projects/project-1/tracker1",
+      status: "processing",
+    });
+
+    const result = await runWithRequestContext(
+      { userEmail: "dev@example.test", orgId: "org-123" },
+      () =>
+        startWorkspaceAppCreation({
+          prompt: "Build a personal activity tracker",
+          appId: "tracker",
+        }),
+    );
+
+    expect(result.mode).toBe("builder");
+    expect(mocks.runBuilderAgent).toHaveBeenCalledOnce();
+    const { prompt } = mocks.runBuilderAgent.mock.calls[0][0];
+    expect(prompt).toMatch(
+      /authenticated caller.*access scope.*all domain reads and writes/i,
+    );
+    expect(prompt).toMatch(/scope private user records to their owner/i);
+    expect(prompt).toMatch(
+      /scope organization records to the active organization/i,
+    );
+    expect(prompt).toMatch(/enforce access checks for shared records/i);
+    expect(prompt).toMatch(/do not make all data private/i);
+    expect(prompt).toMatch(/visibly identify.*samples.*UI/i);
+    expect(prompt).toMatch(/mark.*stored records as samples/i);
+    expect(prompt).toMatch(/seed samples per user/i);
+    expect(prompt).toMatch(/scope sample reads and clearing to that user/i);
+    expect(prompt).toMatch(
+      /remember dismissal.*cleared samples do not return/i,
+    );
+    expect(prompt).toMatch(/never silently put samples in real accounts/i);
+    expect(prompt).toMatch(
+      /if any of these safeguards cannot be ensured, use an empty state/i,
+    );
+  });
+
   it("persists the curated source id with a hosted pending reservation", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
@@ -3746,6 +3863,34 @@ describe("startWorkspaceAppCreation", () => {
     expect(result.reason).toBe("builder-error");
     expect(result.detail).toBe("Builder keys are not configured");
     expect(result.message).not.toContain(leakedProjectId);
+  });
+
+  it("names the missing Builder membership instead of calling the failure temporary", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(credentials());
+    mocks.runBuilderAgent.mockRejectedValue(
+      new ActionContractError(
+        "Builder could not find qa@example.com as a member of this Builder space.",
+        {
+          errorCode: "builder_space_membership_required",
+          statusCode: 400,
+        },
+      ),
+    );
+
+    const result = (await create("onboarding", {
+      userEmail: "dev@example.test",
+      orgId: "org-123",
+    })) as { mode: string; reason: string; message: string };
+
+    expect(result.mode).toBe("builder-unavailable");
+    expect(result.reason).toBe("builder-error");
+    expect(result.message).toContain("member of the connected Builder space");
+    expect(result.message).not.toContain("temporary");
+    expect(
+      mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
+    ).toMatchObject({ pendingApps: [] });
   });
 
   it("classifies a disconnected Builder as builder-not-connected with a connect action", async () => {

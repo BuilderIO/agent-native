@@ -57,7 +57,8 @@ describe("workspaceAppDirectHref", () => {
     ).toBe("https://workspace.example.test/atlas/emails?status=failed#latest");
   });
 
-  it("preserves hosted URL search and hash when the target omits them", () => {
+  it("drops search and hash stored on an address the target omits", () => {
+    // oracle-change: registry urls are bare app addresses now (ENG-14478).
     expect(
       workspaceAppDirectHref(
         {
@@ -66,7 +67,7 @@ describe("workspaceAppDirectHref", () => {
         },
         "/home",
       ),
-    ).toBe("https://workspace.example.test/atlas/home?tenant=acme#shell");
+    ).toBe("https://workspace.example.test/atlas/home");
   });
 
   it("does not duplicate a mount path already present in the target", () => {
@@ -82,18 +83,10 @@ describe("workspaceAppDirectHref", () => {
         "/decks-2/docs/abc",
       ),
     ).toBe("https://workspace.example.test/decks-2/docs/abc");
+    // oracle-change: doubled registry addresses are no longer produced, so they are not collapsed.
     expect(
-      workspaceAppDirectHref(
-        {
-          path: "/decks-2",
-          url: "https://workspace.example.test/decks-2/decks-2",
-        },
-        "/decks-2/decks-2/docs/abc",
-      ),
-    ).toBe("https://workspace.example.test/decks-2/docs/abc");
-    expect(
-      workspaceAppDirectHref({ path: "/decks-2" }, "/decks-2/decks-2?slide=1"),
-    ).toBe("/decks-2?slide=1");
+      workspaceAppDirectHref({ path: "/decks-2" }, "/decks-2/docs?slide=1"),
+    ).toBe("/decks-2/docs?slide=1");
   });
 
   it("resolves a mounted relative app path", () => {
@@ -102,13 +95,13 @@ describe("workspaceAppDirectHref", () => {
     );
   });
 
-  it("falls back to a safe mount path when the app URL is invalid", () => {
+  it("refuses an app whose address is invalid instead of guessing from its path", () => {
     expect(
       workspaceAppDirectHref(
         { path: "/atlas", url: "javascript:alert(1)" },
         "/",
       ),
-    ).toBe("/atlas");
+    ).toBeNull();
   });
 
   it("rejects an unsafe target path", () => {

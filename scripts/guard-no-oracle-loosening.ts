@@ -70,6 +70,7 @@ import {
   removedLines,
   requireAddedLines,
 } from "./lib/changed-lines.mjs";
+import { MIN_OPT_OUT_REASON_LENGTH, scriptKind } from "./lib/guard-source.ts";
 
 const GUARD_NAME = "guard:no-oracle-loosening";
 export const FIX_HINT =
@@ -79,7 +80,6 @@ export const FIX_HINT =
   "`oracle-change(<old-path>): <reason>`";
 const rootDir = path.resolve(import.meta.dirname, "..");
 
-const MIN_REASON_LENGTH = 10;
 const PRAGMA_MARKER = "oracle-change:";
 const TEST_FILE =
   /(?:\.(?:spec|test)\.(?:tsx?|jsx?|mjs|cjs|mts|cts)|\.e2e\.(?:tsx?|jsx?|mjs|cjs|mts|cts))$|(?:^|\/)e2e\//;
@@ -168,13 +168,6 @@ export interface OracleViolation {
 
 export function isTestFile(relPath: string): boolean {
   return TEST_FILE.test(relPath);
-}
-
-function scriptKind(file: string): ts.ScriptKind {
-  if (/\.[cm]?tsx$/.test(file)) return ts.ScriptKind.TSX;
-  if (/\.[cm]?ts$/.test(file)) return ts.ScriptKind.TS;
-  if (/\.jsx$/.test(file)) return ts.ScriptKind.JSX;
-  return ts.ScriptKind.JS;
 }
 
 function lineOf(sourceFile: ts.SourceFile, node: ts.Node): number {
@@ -268,8 +261,8 @@ function reasonsOn(
 
 function bestReason(reasons: string[]): string | null {
   return (
-    reasons.find((reason) => reason.length >= MIN_REASON_LENGTH) ??
-    reasons[0] ??
+    reasons.find((reason) => reason.length >= MIN_OPT_OUT_REASON_LENGTH) ??
+    reasons.at(0) ??
     null
   );
 }
@@ -285,9 +278,10 @@ function optOutFor(file: ChangedFile, line: number): string | null {
 }
 
 function reportable(message: string, reason: string | null): string | null {
-  if (reason !== null && reason.length >= MIN_REASON_LENGTH) return null;
+  if (reason !== null && reason.length >= MIN_OPT_OUT_REASON_LENGTH)
+    return null;
   if (reason === null) return message;
-  return `${message} (oracle-change reason is shorter than ${MIN_REASON_LENGTH} characters)`;
+  return `${message} (oracle-change reason is shorter than ${MIN_OPT_OUT_REASON_LENGTH} characters)`;
 }
 
 const TEST_ROOTS = new Set(["it", "test", "describe", "suite", "bench"]);

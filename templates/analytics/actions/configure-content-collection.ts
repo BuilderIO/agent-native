@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -15,6 +15,10 @@ import {
   searchConsoleSiteSchema,
   signupsSettingsUpdateSchema,
   storedSearchConsoleSiteSchema,
+  xAccountsSchema,
+  xLinkTargetSchema,
+  xTermSchema,
+  youtubeChannelSchema,
 } from "../server/lib/content-metrics/config.js";
 import { readContentCollectionStatus } from "../server/lib/content-metrics/status.js";
 import {
@@ -47,6 +51,11 @@ export default defineAction({
       .optional()
       .describe(
         "Numeric GA4 property ID that measures the blog. Required for this collection's pageviews; never falls back to the shared GA4_PROPERTY_ID. Omit to keep the saved value or pass null to clear it.",
+      ),
+    dailyDev: cliBoolean
+      .optional()
+      .describe(
+        "Collect daily visits from daily.dev to each blog article (on by default). Reads sessions that landed with daily.dev's via=dailydev tag or referrer from the same GA4 property, so it needs no other connection.",
       ),
     searchConsole: cliBoolean
       .optional()
@@ -89,13 +98,52 @@ export default defineAction({
       .describe(
         "Agent-Native signups settings, merged into the saved ones: enabled, eventsTable (this organization's first-party analytics events, project.dataset.table) and maxBytesBilled. Signups whose link has utm_source set to the blog's host and utm_content set to an article's handle count for that article, as Agent-Native signups. Measure maxBytesBilled with estimate-content-signups-cost and get it approved before turning the step on, since every run scans the warehouse.",
       ),
+    youtube: cliBoolean
+      .optional()
+      .describe(
+        "Collect every video on youtubeChannels with its lifetime views, likes and comments, read once a day. Needs a YouTube Data API key under Data Sources; a run costs about one quota unit per 25 videos of the key's 10,000 a day.",
+      ),
+    youtubeChannels: z
+      .array(youtubeChannelSchema)
+      .max(20)
+      .optional()
+      .describe(
+        'YouTube channels to collect, replacing the saved list, each a channel ID or @handle, e.g. ["@Builderio"]. A run reads at most 10,000 videos in all.',
+      ),
+    x: cliBoolean
+      .optional()
+      .describe(
+        "Collect posts from xAccounts once a day through TwitterAPI.io, a third-party X data service: each new post when first seen, then its views, likes, reposts and replies again at 1, 3, 7 and 30 days old, for the posts that count. Needs a TwitterAPI.io API key under Data Sources (saved as TWITTER_BEARER_TOKEN). TwitterAPI.io bills $0.15 per 1,000 posts it returns, at least one post a request, so the step stops before $25 of reads in a UTC calendar month.",
+      ),
+    xAccounts: xAccountsSchema
+      .optional()
+      .describe(
+        'X accounts to collect, replacing the saved list. With allPosts every post counts; otherwise a post counts only when it links under xLinks or names one of xTerms. Reposts and replies are never collected. E.g. [{"handle":"@builderio","allPosts":true},{"handle":"@Steve8708"}].',
+      ),
+    xLinks: z
+      .array(xLinkTargetSchema)
+      .max(20)
+      .optional()
+      .describe(
+        'Links that make a post count, replacing the saved list: a host and optional path, matched on the full address a link points to, subdomains included, e.g. ["builder.io/blog","agent-native.com"].',
+      ),
+    xTerms: z
+      .array(xTermSchema)
+      .max(20)
+      .optional()
+      .describe(
+        'Words that make a post count when its text names them as a whole word, replacing the saved list. A term with anything besides letters and spaces, such as "@", "." or "-", matches any case, and an @handle also matches a link to that account or one of its posts, as a quote post carries; other terms match their exact case. Hyphens match the Unicode hyphens U+2010 and U+2011. E.g. ["Builder.io","@builderio","Agent-Native"].',
+      ),
   }),
+  mcpTool: "search",
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   run: async (
     {
       enabled,
       builderBlog,
       ga4,
       ga4PropertyId,
+      dailyDev,
       searchConsole,
       searchConsoleSites,
       searchConsoleHistoryMonths,
@@ -103,6 +151,12 @@ export default defineAction({
       searchConsoleQueriesPerPage,
       signups,
       agentNativeSignups,
+      youtube,
+      youtubeChannels,
+      x,
+      xAccounts,
+      xLinks,
+      xTerms,
     },
     ctx,
   ) => {
@@ -123,6 +177,7 @@ export default defineAction({
         propertyId:
           ga4PropertyId === undefined ? saved.ga4.propertyId : ga4PropertyId,
       },
+      dailyDev: { enabled: dailyDev ?? saved.dailyDev.enabled },
       searchConsole: {
         enabled: searchConsole ?? saved.searchConsole.enabled,
         sites: searchConsoleSites ?? saved.searchConsole.sites,
@@ -138,6 +193,16 @@ export default defineAction({
       agentNativeSignups: {
         ...saved.agentNativeSignups,
         ...agentNativeSignups,
+      },
+      youtube: {
+        enabled: youtube ?? saved.youtube.enabled,
+        channels: youtubeChannels ?? saved.youtube.channels,
+      },
+      x: {
+        enabled: x ?? saved.x.enabled,
+        accounts: xAccounts ?? saved.x.accounts,
+        links: xLinks ?? saved.x.links,
+        terms: xTerms ?? saved.x.terms,
       },
     });
     if (enabled && config.searchConsole.enabled) {

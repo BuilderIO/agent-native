@@ -443,6 +443,9 @@ describe("run recovery surfaces", () => {
       );
     });
 
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "The agent run failed before it finished.",
+    );
     expect(container.querySelector("p")?.textContent).toBe(
       "AI features aren't available on this site right now.",
     );
@@ -521,7 +524,7 @@ describe("run recovery surfaces", () => {
       "person@example.com",
       `${window.location.origin}/design/thread`,
     );
-    expect(container.querySelector('[role="status"]')?.textContent).toContain(
+    expect(container.querySelector('p[role="status"]')?.textContent).toContain(
       "Check your inbox and spam folder.",
     );
     expect(resendButton?.disabled).toBe(true);
@@ -743,7 +746,9 @@ describe("run recovery surfaces", () => {
     const lines = String(copied).split("\n");
     expect(lines).toContain("error: The provider rejected the credential.");
     expect(lines).toContain(`app: ${window.location.host}`);
-    expect(lines).toContain(`thread: ${window.location.origin}/?thread=thr_77`);
+    expect(lines).toContain(
+      `thread: ${window.location.origin}/?agentThread=thr_77`,
+    );
     expect(lines).toContain("run: run-123");
     expect(lines).toContain("code: credential_rejected");
     expect(lines).toContain(

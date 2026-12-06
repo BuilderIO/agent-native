@@ -16,4 +16,8 @@ The assembled editor includes named row actions and keyboard-operable gradient s
 
 See [Slider](?path=/docs/components-slider--docs) for keyboard interaction with multiple thumbs.
 
+Use `GradientTrack`, `GradientStop`, and `GradientEndpoint` for an editor drawn over the canvas. Pass local points to the track and handles, along with the reciprocal of the canvas zoom on the track to keep the handles the same size onscreen. Each canvas handle receives its current percentage or angle and reports the next value on Arrow, Page Up, Page Down, Home, or End. Shift plus an Arrow adjusts by ten. Give every handle an accessible name. The canvas owns pointer capture, coordinate transforms, and the edit commit. [Canvas handles](?path=/story/patterns-paint-editor--canvas-handles)
+
+For a gradient ramp, render `GradientTrack` as `SliderTrack` and each `GradientStop` as a `SliderThumb`. Use `PaintGradientStops` to include preview, commit, and add/remove handling.
+
 The color field shows a swatch and token name when bound. Select the name to replace the token, or detach using the picker option or Backspace on the focused picker. Detach captures the swatch’s current CSS color, including values inherited from the active theme. [Detach color](?path=/story/patterns-paint-editor--detach-color)

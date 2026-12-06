@@ -1,6 +1,11 @@
 import { chatFirstPageTranslations } from "../chat-first-pages";
+import { desktopDownloadTranslations } from "../desktop-download-i18n";
+import { mvpHomeMessages } from "../mvp-home";
+import { mvpMentionsMessages } from "../mvp-mentions";
+import { mvpShellMessages } from "../mvp-shell";
 
 const messages = {
+  desktopDownload: desktopDownloadTranslations["zh-TW"],
   root: {
     builderWorkspaceNotice:
       "Builder \u5718\u968a\u61c9\u7528\u7a0b\u5f0f\u4f4d\u65bc Builder \u5de5\u4f5c\u5340\u3002",
@@ -246,6 +251,16 @@ const messages = {
     editGroupAria: "編輯 {{name}}",
   },
   messaging: {
+    slackBotToken: {
+      rejectedStatus: "權杖遭拒",
+      rejectedTitle: "Slack 拒絕了機器人權杖",
+      rejectedReason: "Slack 回應 {{code}}。",
+      rejectedFix:
+        "請重新安裝 Slack 應用程式並儲存新的機器人權杖，或透過「新增至 Slack」連接工作區。",
+      rejected: "已拒絕",
+      sharedRejected:
+        "此伺服器提供的機器人權杖無法使用，請透過「新增至 Slack」連接工作區。",
+    },
     managed: {
       connectionChecked: "已檢查 Slack 連線",
       workspaceDisconnected: "已中斷 Slack 工作區連線",
@@ -475,6 +490,12 @@ const messages = {
       reviewActionSuggestionTitle: "檢視建議的動作",
       cancelActionSuggestion: "取消",
       runActionSuggestion: "執行動作",
+      suggestionNullValue: "無",
+      suggestionYesValue: "是",
+      suggestionNoValue: "否",
+      suggestionActionLabel: "操作",
+      suggestionAppLabel: "應用程式",
+      openExistingApp: "開啟應用程式",
       openInBuilder: "在 Builder 中開啟",
       actionSuggestionAccepted: "已接受建議。",
       actionSuggestionContinueInCode: "在 Code 中繼續。",
@@ -498,6 +519,9 @@ const messages = {
         "儲存的 Agent-Native.com 託管應用程式設定無效。儲存一個值即可取代它。",
     },
   },
+  mvpShell: mvpShellMessages["zh-TW"],
+  mvpHome: mvpHomeMessages["zh-TW"],
+  mvpMentions: mvpMentionsMessages["zh-TW"],
 };
 
 export default messages;

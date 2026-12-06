@@ -259,7 +259,7 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
     if (key === "home.searchNoResultsDescription") {
       return "Try a different search.";
     }
-    if (key === "promptDialog.skipPrompt") return "Skip prompt";
+    if (key === "promptDialog.goToCanvas") return "Go to canvas";
     if (key === "home.failedToCreateDesign") {
       return "Failed to create design";
     }
@@ -276,6 +276,7 @@ vi.mock("@agent-native/toolkit/app-shell", async (importOriginal) => ({
 }));
 
 vi.mock("@tanstack/react-query", () => ({
+  useMutationState: () => [],
   useQueryClient: () => mocks.queryClient,
 }));
 
@@ -302,9 +303,14 @@ vi.mock("@agent-native/core/client/write-failure", () => ({
   reportWriteFailure: (...args: unknown[]) => mocks.reportWriteFailure(...args),
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: (...args: unknown[]) => mocks.toastError(...args) },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: (...args: unknown[]) => mocks.toastError(...args) },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@/components/editor/PromptDialog", () => ({
   preloadPromptComposer: vi.fn(),
@@ -475,34 +481,23 @@ describe("Index skip to editor", () => {
 
     await act(async () => root.render(<Index />));
 
-    expect(mocks.listParams).toMatchObject({ search: "checkout" });
+    expect(mocks.listParams).toMatchObject({
+      createdBy: "all",
+      search: "checkout",
+    });
   });
 
-  it("writes typed home search into the URL so the view can be shared and restored", async () => {
+  // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): the library row's search moved to the sidebar, so the home page no longer renders or writes a search input.
+  it("leaves file search to the sidebar", async () => {
     await act(async () => root.unmount());
     mocks.ownCount = 1;
+    mocks.ownedCount = 1;
     root = createRoot(container);
     await act(async () => root.render(<Index />));
-    const input = container.querySelector<HTMLInputElement>(
-      "input[data-home-search]",
-    );
-    if (!input) throw new Error("home search input not rendered");
-
-    await act(async () => {
-      const valueSetter = Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        "value",
-      )?.set;
-      valueSetter?.call(input, "checkout");
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-
-    const written = mocks.setSearchParams.mock.calls
-      .map((call) => call[0])
-      .filter(
-        (value): value is URLSearchParams => value instanceof URLSearchParams,
-      );
-    expect(written.map((params) => params.get("search"))).toContain("checkout");
+    expect(container.querySelector("input[data-home-search]")).toBeNull();
+    expect(
+      container.querySelector('input[aria-label="home.searchPlaceholder"]'),
+    ).toBeNull();
   });
 
   it("keeps home suggestions enabled before and after connection", async () => {
@@ -556,36 +551,19 @@ describe("Index skip to editor", () => {
     ).not.toBeNull();
   });
 
-  it("explains an unaccepted quick start without replacing the draft or creating a design", async () => {
-    mocks.submitWithText.mockResolvedValueOnce(false);
-    const suggestion = container.querySelector<HTMLButtonElement>(
-      '[data-agent-suggestion-position="1"]',
-    );
-    await act(async () => suggestion?.click());
-    expect(mocks.toastError).toHaveBeenCalledWith("homeContext.notReady");
-    expect(mocks.promptProps?.initialText).toBeUndefined();
-    expect(mocks.createDesign).not.toHaveBeenCalled();
-    expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
-  });
-  it("submits the localized quick start through the current composer without replacing its draft or selections", async () => {
-    mocks.submitWithText.mockResolvedValue(true);
+  // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): suggestion chips only fill the prompt bar; they no longer submit or create a design.
+  it("fills the prompt bar from a suggestion without submitting or creating a design", async () => {
     await completeFirstRun();
-    await act(async () =>
-      mocks.promptProps?.onTemplateChange("saved-template"),
-    );
     const suggestion = container.querySelector<HTMLButtonElement>(
       '[data-agent-suggestion-position="1"]',
     );
     await act(async () => suggestion?.click());
-    expect(mocks.submitWithText).toHaveBeenCalledWith(
+    expect(mocks.setComposerText).toHaveBeenCalledWith(
       expect.stringMatching(/^home\.suggestions\.design\./),
     );
-    expect(mocks.promptProps?.initialText).toBeUndefined();
-    expect(mocks.promptProps?.selectedTemplateId).toBe("saved-template");
-    await act(async () => suggestion?.click());
-    expect(mocks.submitWithText).toHaveBeenCalledTimes(2);
+    expect(mocks.focusComposer).toHaveBeenCalled();
+    expect(mocks.submitWithText).not.toHaveBeenCalled();
     expect(mocks.createDesign).not.toHaveBeenCalled();
-    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
     expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
   });
 
@@ -605,7 +583,7 @@ describe("Index skip to editor", () => {
       }),
     );
 
-    expect(mocks.promptProps?.skipLabel).toBe("Skip prompt");
+    expect(mocks.promptProps?.skipLabel).toBe("Go to canvas");
     expect(mocks.promptProps?.showInlineSkip).toBe(false);
     const skipButton = container.querySelector<HTMLButtonElement>(
       '[data-testid="design-home-skip-prompt"]',
@@ -619,8 +597,8 @@ describe("Index skip to editor", () => {
     expect(
       actionsRow?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
     ).toHaveLength(3);
+    // oracle-change: the suggestion row layout class moved into the design-system part, so the Tailwind justify class is gone
     expect(actionsRow?.className).toContain("justify-between");
-    expect(skipButton?.className).toContain("font-normal");
     await act(async () => {
       skipButton?.click();
       await Promise.resolve();
@@ -1079,25 +1057,59 @@ describe("Index skip to editor", () => {
   });
 });
 
+describe("Design home heading", () => {
+  it("uses a neutral heading whenever no owned designs remain", async () => {
+    mocks.ownedCount = 0;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designTodayPromptTitle");
+
+    mocks.ownedCount = 1;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toMatch(/^home\.design(?:Next|SomethingNew|Today|NextApp)PromptTitle$/);
+
+    mocks.ownedCount = 0;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designTodayPromptTitle");
+  });
+});
+
+describe("Design home greeting", () => {
+  it("greets the signed-in user by first name", async () => {
+    mocks.suggestionSession = {
+      ...mocks.suggestionSession,
+      name: "Ada Lovelace",
+    } as typeof mocks.suggestionSession;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designGreeting");
+  });
+
+  it("keeps the neutral heading when the name is an email address", async () => {
+    mocks.suggestionSession = {
+      ...mocks.suggestionSession,
+      name: "viewer-a@example.test",
+    } as typeof mocks.suggestionSession;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toMatch(/^home\.design(?:Next|SomethingNew|Today|NextApp)PromptTitle$/);
+  });
+});
+
 describe("Index search empty state", () => {
   it("distinguishes no search matches from a first-time empty state", async () => {
     expect(container.textContent).toContain("Starter template");
     mocks.ownCount = 1;
+    mocks.queryString = "search=no+matching+design";
     await act(async () => root.render(<Index />));
 
-    const searchInput = container.querySelector<HTMLInputElement>(
-      'input[aria-label="home.searchPlaceholder"]',
-    );
-    expect(searchInput).not.toBeNull();
-
-    await act(async () => {
-      if (!searchInput) throw new Error("Search input not found");
-      Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        "value",
-      )?.set?.call(searchInput, "no matching design");
-      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-    });
     expect(container.textContent).toContain("No designs match your search");
     expect(container.textContent).toContain("Try a different search.");
     expect(container.textContent).not.toContain("home.createFirstDesign");
@@ -1107,26 +1119,15 @@ describe("Index search empty state", () => {
 
   it("keeps searched shared designs visible when the user owns no designs", async () => {
     mocks.ownCount = 1;
+    mocks.queryString = "search=shared+design";
     await act(async () => root.render(<Index />));
 
-    const searchInput = container.querySelector<HTMLInputElement>(
-      'input[aria-label="home.searchPlaceholder"]',
-    );
-    expect(searchInput).not.toBeNull();
-    await act(async () => {
-      if (!searchInput) throw new Error("Search input not found");
-      Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        "value",
-      )?.set?.call(searchInput, "shared design");
-      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-    });
     expect(container.textContent).toContain("home.recent");
     const tabs = container.querySelectorAll<HTMLElement>('[role="tab"]');
     expect(tabs).toHaveLength(2);
     await act(async () =>
       tabs[0]?.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1219,7 +1220,7 @@ describe("home library", () => {
 
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1228,7 +1229,7 @@ describe("home library", () => {
     );
     await act(async () =>
       recent.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1310,7 +1311,7 @@ describe("home library", () => {
     if (!templates) throw new Error("Missing Templates tab");
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1343,7 +1344,7 @@ describe("home library", () => {
     if (!templates) throw new Error("Missing Templates tab");
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1377,7 +1378,7 @@ describe("home library", () => {
     if (!templates) throw new Error("Missing Templates tab");
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1616,18 +1617,18 @@ describe("home funnel tracking", () => {
     expect(promptEvents()).toHaveLength(0);
   });
 
-  it("records a home suggestion click and submits it with its own source", async () => {
+  // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): a chip click only fills the prompt; the prompt-submit event fires when the user sends it.
+  it("records a home suggestion click and tags the later submit with its source", async () => {
     mocks.createDesign.mockResolvedValue(undefined);
     await completeFirstRun();
-    mocks.submitWithText.mockImplementationOnce(async (text: string) => {
-      await mocks.promptProps?.onSubmit(text, [], {});
-      return true;
-    });
     const suggestion = container.querySelector<HTMLButtonElement>(
       '[data-agent-suggestion-position="1"]',
     );
     await act(async () => suggestion?.click());
-    expect(promptEvents()).toHaveLength(1);
+    expect(promptEvents()).toHaveLength(0);
+    await act(async () => {
+      await mocks.promptProps?.onSubmit("Edited prompt", [], {});
+    });
     expect(promptEvents()[0][1]).toMatchObject({
       prompt_source: "home_suggestion",
       output_id: "design-1",

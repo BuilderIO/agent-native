@@ -37,11 +37,7 @@ function parseSkillResponse(value: unknown): {
 }
 
 export function useSkills(enabled: boolean) {
-  const {
-    resolvePath = (path) => path,
-    translate = (_key, options) =>
-      typeof options?.defaultValue === "string" ? options.defaultValue : _key,
-  } = useComposerRuntimeAdapters();
+  const { resolvePath, translate } = useComposerRuntimeAdapters();
   const [skills, setSkills] = useState<SkillResult[]>([]);
   const [hint, setHint] = useState<string | undefined>();
   const [isLoading, setIsLoading] = useState(false);

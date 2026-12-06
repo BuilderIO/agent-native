@@ -480,6 +480,13 @@ export function journeyFrameSourceApp(
 
 export const createJourneyCanvasInputSchema = z
   .object({
+    pageId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Page of the design to draw on; omit for the first page. Each page has its own board, so the board objects and screens land on that page only.",
+      ),
     title: z.string().trim().min(1).max(200),
     locale: z
       .enum([

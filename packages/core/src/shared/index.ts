@@ -70,7 +70,6 @@ export {
   LINK_SUMMARY_TITLE_CHARS,
   LINK_SUMMARY_URL_CHARS,
   UNAVAILABLE_LINK_SUMMARY,
-  isLinkSummaryApp,
   linkSummaryAvailableSchema,
   linkSummaryItemFromPath,
   linkSummaryItemFromUrl,
@@ -303,6 +302,7 @@ export {
   AGENT_SIDEBAR_QUERY_PARAM,
   AGENT_SIDEBAR_QUERY_VALUE_CLOSED,
   AGENT_SIDEBAR_QUERY_VALUE_OPEN,
+  AGENT_THREAD_QUERY_PARAM,
   isAgentNativeOpenDeepLink,
   withCollapsedAgentSidebarParam,
 } from "./agent-sidebar-url.js";

@@ -153,6 +153,45 @@ export function undecidedMcpActions(app: AppCatalog): string[] {
     .sort();
 }
 
+/**
+ * The template's own read-only actions that outside agents can call and whose
+ * MCP App view asks the host for the side panel, which is how `embedApp()`
+ * opens the whole app (`display: "fullscreen"`, its default). A read answers in
+ * text with a link, or shows one piece of the app (`display: "inline"`).
+ * Framework tools such as `open_app` are left out: opening the app when the
+ * user asks is their job.
+ */
+export function readActionsOpeningWholeApp(app: AppCatalog): string[] {
+  const production = app.surfaces.find(
+    ({ surface }) => !surface.dev && surface.codeExecution === "off",
+  );
+  if (!production) {
+    throw new Error(`${app.appId} has no plain production catalog to check.`);
+  }
+  const { config, catalogs } = production;
+  const allowed = new Set(catalogs.full.map((tool) => tool.name));
+  return Object.entries(config.actions)
+    .filter(
+      ([name, entry]) =>
+        app.templateActionNames.has(name) &&
+        allowed.has(name) &&
+        entry.readOnly === true &&
+        asksForSidePanel(entry),
+    )
+    .map(([name]) => name)
+    .sort();
+}
+
+function asksForSidePanel(entry: ActionEntry): boolean {
+  const ui = entry.mcpApp?.resource?._meta?.ui;
+  return (
+    typeof ui === "object" &&
+    ui !== null &&
+    (ui as { preferredDisplayMode?: unknown }).preferredDisplayMode ===
+      "fullscreen"
+  );
+}
+
 export function templateIdsWithAgentChat(): string[] {
   return fs
     .readdirSync(path.join(repoRoot, "templates"), { withFileTypes: true })

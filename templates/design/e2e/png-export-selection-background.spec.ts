@@ -72,19 +72,20 @@ function layerRow(page: Page, name: string) {
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.locator(`span[title="${name}"]`) })
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
 }
 
 async function enterFocusedEditMode(page: Page) {
   const sidebar = page.locator("aside").first();
-  const home = sidebar.locator('button[title="index.html"]');
+  // oracle-change: the file rows moved into the Layers tree, where a Screen is a single treeitem
+  const home = sidebar.getByRole("treeitem", { name: "Home", exact: true });
   await home.click();
   await expect(
     page.locator('[role="treeitem"][aria-selected="true"]').first(),
   ).toContainText("Home");
   await expect(page.locator("[data-screen-shell]")).toHaveCount(1);
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Edit"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')
     .press("Enter");
   await expect(
     page
@@ -97,9 +98,14 @@ async function enterFocusedEditMode(page: Page) {
 }
 
 async function exportPngPixels(page: Page) {
-  const button = page
-    .getByRole("button", { name: "Export", exact: true })
-    .and(page.locator("button:not([aria-expanded])"));
+  // oracle-change: a selection has no export target until one is added, and the export button is named after the layer
+  const section = page.locator("[data-design-inspector-section]").filter({
+    has: page.getByRole("heading", { name: "Export", exact: true }),
+  });
+  const add = section.getByRole("button", { name: "Add export", exact: true });
+  await expect(add).toBeVisible();
+  const button = section.getByRole("button", { name: /^Export (?!settings)/ });
+  if ((await button.count()) === 0) await add.click();
   await button.scrollIntoViewIfNeeded();
   return readPngDownloadPixels(page, () => button.click());
 }
@@ -162,9 +168,9 @@ test("selected Frame exports isolate ancestor backgrounds while Screen export pr
   await expandAllLayers(page);
 
   const transparentFrame = layerRow(page, "Transparent frame");
-  await transparentFrame.locator("[data-layer-row-button]").click();
+  await transparentFrame.click();
   await expect(
-    page.getByRole("textbox", { name: "W size in pixels" }),
+    page.getByRole("combobox", { name: "W size in pixels" }),
   ).toHaveValue("100");
   const transparentFrameExport = await exportPngPixels(page);
   expect(transparentFrameExport).toMatchObject({
@@ -176,7 +182,7 @@ test("selected Frame exports isolate ancestor backgrounds while Screen export pr
   expect(transparentFrameExport.center).toEqual([255, 51, 102, 255]);
 
   const whiteFrame = layerRow(page, "White frame");
-  await whiteFrame.locator("[data-layer-row-button]").click();
+  await whiteFrame.click();
   const whiteFrameExport = await exportPngPixels(page);
   expect(whiteFrameExport).toMatchObject({
     width: 100,
@@ -188,7 +194,7 @@ test("selected Frame exports isolate ancestor backgrounds while Screen export pr
 
   await page.keyboard.press("Escape");
   await expect(
-    page.getByRole("textbox", { name: "W size in pixels" }),
+    page.getByRole("combobox", { name: "W size in pixels" }),
   ).toHaveCount(0);
   const focusedMenuExport = await exportPngPixelsFromFileMenu(page);
   expect(focusedMenuExport.corner).toEqual([18, 52, 86, 255]);
@@ -206,7 +212,7 @@ test("selected Frame exports isolate ancestor backgrounds while Screen export pr
   await expect(page.locator("[data-screen-shell]")).toHaveCount(1);
   await expandAllLayers(page);
   const screen = layerRow(page, "Home");
-  await screen.locator("[data-layer-row-button]").click();
+  await screen.click();
   const screenExport = await exportPngPixels(page);
   expect(screenExport).toMatchObject({
     width: 300,
@@ -214,19 +220,17 @@ test("selected Frame exports isolate ancestor backgrounds while Screen export pr
     corner: [18, 52, 86, 255],
   });
 
-  const home = page
+  await page
     .locator("aside")
     .first()
-    .locator('button[title="index.html"]');
-  await home.click();
+    .getByRole("treeitem", { name: "Home", exact: true })
+    .click();
   await page
     .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
     .click();
   await expect(page.locator("[data-screen-shell]")).toHaveCount(1);
   await expect(
-    page.locator(
-      "[data-design-interact-floating-bar] [data-design-interact-route]",
-    ),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
   const responsiveMenuExport = await exportPngPixelsFromFileMenu(page);
   expect(responsiveMenuExport.corner).toEqual([18, 52, 86, 255]);

@@ -1,13 +1,17 @@
-import { ChatBubbleIcon } from "@radix-ui/react-icons";
-import type { ReactElement } from "react";
-
-import { Button } from "@/components/ui/button";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { IconMessage } from "@tabler/icons-react";
+import type { ReactElement } from "react";
 
 import type { EditorCore } from "../domains/use-editor-core";
 import type { EditorHistory } from "../domains/use-editor-history";
@@ -16,109 +20,121 @@ export function renderRightSidebarActions({
   editorCore,
   editorHistory,
   renderPendingNodeRewriteControl,
-  publishWaitlistControl,
   presenceControl,
-  renderReviewFeedbackControl,
   renderShareControl,
   localPreviewRow,
-  showCommentsToggle,
+  commentsPanel,
+  commentsInSheet,
   reviewUnreadCount,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   renderPendingNodeRewriteControl: (compact: boolean) => ReactElement | null;
-  publishWaitlistControl: ReactElement | null;
   presenceControl: ReactElement | null;
-  renderReviewFeedbackControl: (compact: boolean) => ReactElement | null;
   renderShareControl: (dense: boolean) => ReactElement | null;
   localPreviewRow: ReactElement | null;
-  showCommentsToggle: boolean;
+  commentsPanel: ReactElement | null;
+  commentsInSheet: boolean;
   reviewUnreadCount: number;
 }) {
-  const { t, hostEmbeddedEditor, sessionResolved, isSignedIn } = editorCore;
-  const { rightSidebarWidth, commentsPanelOpen, setCommentsPanelOpen } =
-    editorHistory;
+  const { t, hostEmbeddedEditor } = editorCore;
+  const {
+    rightSidebarWidth,
+    commentsPanelOpen,
+    setCommentsPanelOpen,
+    isMobileViewport,
+  } = editorHistory;
 
-  const rightToolbarCompact = rightSidebarWidth < 320;
+  const rightToolbarCompact = isMobileViewport || rightSidebarWidth < 320;
   const hasUnreadComments = reviewUnreadCount > 0;
-  const reviewFeedbackControl = renderReviewFeedbackControl(
-    rightSidebarWidth < 360,
-  );
-  const commentsLabelVisible =
-    rightSidebarWidth >= 280 && reviewFeedbackControl === null;
   const commentsLabel = t("designEditor.columnHead.comments");
   const unreadCommentsLabel = t("designEditor.columnHead.unreadComments");
   const commentsAccessibleName = hasUnreadComments
     ? `${commentsLabel}, ${unreadCommentsLabel}`
     : commentsLabel;
 
-  const commentsToggle = showCommentsToggle ? (
-    <Button
-      type="button"
-      variant="ghost"
-      size={commentsLabelVisible ? "xs" : "icon-xs"}
-      data-design-comments-toggle
-      aria-pressed={commentsPanelOpen}
-      aria-label={commentsLabelVisible ? undefined : commentsAccessibleName}
-      onClick={() => setCommentsPanelOpen((open) => !open)}
-      className={cn(
-        "design-focus-ring design-font-medium relative min-w-0 gap-[var(--design-baseline-half)] [&_svg]:size-[var(--design-icon-size)]",
-        commentsLabelVisible ? "shrink" : "shrink-0",
-        commentsPanelOpen &&
-          "bg-[var(--design-editor-active-row-color)] text-[var(--design-brand-ink)]",
-      )}
+  const commentsOpen = commentsPanelOpen && !commentsInSheet;
+  const commentsToggle = commentsPanel ? (
+    <Popover
+      open={commentsOpen}
+      onOpenChange={(open) => setCommentsPanelOpen(open)}
     >
-      <ChatBubbleIcon className="design-ui-icon shrink-0" aria-hidden="true" />
-      {commentsLabelVisible ? (
-        <span className="min-w-0 truncate">{commentsLabel}</span>
-      ) : null}
-      {hasUnreadComments ? (
-        <>
-          <span
-            aria-hidden="true"
-            data-design-comments-unread-dot
-            className="absolute end-0.5 top-0.5 size-1.5 rounded-full bg-[var(--design-brand)]"
-          />
-          <span className="sr-only">{unreadCommentsLabel}</span>
-        </>
-      ) : null}
-    </Button>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <PopoverTrigger
+              render={
+                <IconButton
+                  type="button"
+                  variant={commentsOpen ? "soft" : "ghost"}
+                  color="gray"
+                  size="md"
+                  data-design-comments-toggle
+                  aria-label={commentsAccessibleName}
+                  className="relative shrink-0"
+                />
+              }
+            />
+          }
+        >
+          <IconMessage aria-hidden="true" />
+          {hasUnreadComments ? (
+            <Badge
+              dot
+              color="accent"
+              aria-hidden="true"
+              data-design-comments-unread-dot
+              className="absolute end-px top-px"
+            />
+          ) : null}
+        </TooltipTrigger>
+        <TooltipPopup>{commentsLabel}</TooltipPopup>
+      </Tooltip>
+      <PopoverPopup
+        padding="none"
+        align="end"
+        width={360}
+        data-design-comments-panel
+        aria-label={commentsLabel}
+        initialFocus={focusFirstCommentThread}
+        className="flex h-89.5 max-h-[var(--available-height)] flex-col overflow-hidden"
+      >
+        {commentsPanel}
+      </PopoverPopup>
+    </Popover>
   ) : null;
-
   return (
     <div
       data-design-chrome-region="right-toolbar"
-      className="shrink-0 bg-[var(--design-editor-panel-bg)]"
+      className="shrink-0 bg-surface-nav"
     >
       <div
         data-design-chrome-region="right-toolbar-actions"
-        className="flex h-[var(--design-column-head-height)] min-w-0 items-center gap-[var(--design-baseline-half)] ps-[var(--design-inspector-section-padding-inline)] pe-[calc(var(--design-baseline-unit)*2)]"
+        className="flex h-12 min-w-0 items-center gap-1 ps-2 pe-4"
       >
-        {commentsToggle && !commentsLabelVisible ? (
-          <Tooltip>
-            <TooltipTrigger asChild>{commentsToggle}</TooltipTrigger>
-            <TooltipContent>{commentsLabel}</TooltipContent>
-          </Tooltip>
-        ) : (
-          commentsToggle
-        )}
-        {reviewFeedbackControl}
+        {hostEmbeddedEditor ? null : presenceControl}
 
-        <div className="ms-auto flex min-w-0 shrink items-center gap-[var(--design-baseline-half)]">
+        <div className="ms-auto flex min-w-0 shrink-0 items-center gap-2">
           {renderPendingNodeRewriteControl(rightToolbarCompact)}
-          {hostEmbeddedEditor ? null : presenceControl}
-          {!hostEmbeddedEditor || !sessionResolved || isSignedIn
-            ? publishWaitlistControl
-            : null}
+          {commentsToggle}
           {renderShareControl(true)}
         </div>
       </div>
 
       {localPreviewRow ? (
-        <div className="min-w-0 px-[var(--design-inspector-section-padding-inline)] pb-[var(--design-baseline-half)]">
-          {localPreviewRow}
-        </div>
+        <div className="min-w-0 px-2 pb-1">{localPreviewRow}</div>
       ) : null}
     </div>
+  );
+}
+
+function focusFirstCommentThread(): HTMLElement | boolean {
+  const popup = document.querySelector<HTMLElement>(
+    "[data-design-comments-panel]",
+  );
+  return (
+    popup?.querySelector<HTMLElement>("[data-review-thread-row]") ??
+    popup ??
+    false
   );
 }

@@ -8,13 +8,15 @@
  *             aria-pressed [data-pressed] [data-disabled]>
  *
  * Radix Themes' segmented control on the system's scale: one track, its
- * items in equal columns, md and sm the 24 and 20px control heights.
+ * items in equal columns, md, sm and lg the 24, 20 and 32px control heights.
  * The selected item fills a segment inset 1px from the track: surface
  * raises it in the panel color onto the gray track, soft tints it with the
- * nearest `data-color` in its text step. Hairlines divide unselected
- * neighbours. Each item draws its segment and its hairline as pseudo
- * elements under its label, which is why the track isolates and an item
- * must not start a stacking context.
+ * nearest `data-color` in its text step. Each item draws its segment as a
+ * pseudo element under its label, which is why the track isolates and an
+ * item must not start a stacking context. Once the component has measured
+ * the selected item (`data-thumb`, `--thumb-x`, `--thumb-width`), one
+ * thumb on the track springs between items instead, and `data-motion`
+ * enables that travel after first paint.
  */
 
 @layer components {
@@ -25,7 +27,7 @@
     --_padding-x: var(--space-2);
     --_icon-size: var(--control-icon-size-3);
     --_radius: max(
-      calc(var(--radius-3) * var(--corner-scale, 1)),
+      calc(var(--radius-2) * var(--corner-scale, 1)),
       calc(var(--shape-control) - 4 * var(--size-8))
     );
     position: relative;
@@ -48,11 +50,18 @@
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
     --_padding-x: var(--space-2);
-    --_radius: max(
-      calc(var(--radius-2) * var(--corner-scale, 1)),
-      calc(var(--shape-control) - 4 * var(--size-8))
-    );
     --_icon-size: var(--control-icon-size-2);
+  }
+
+  .segmented-control[data-size="lg"] {
+    --_height: var(--control-height-4);
+    --_icon-size: var(--control-icon-size-4);
+    --_radius: var(--radius-4);
+  }
+
+  .segmented-control[data-size="lg"] .segmented-control-item::after {
+    inset: 2px;
+    border-radius: max(0px, calc(var(--_radius) - 2px));
   }
 
   .segmented-control[data-variant="soft"] {
@@ -111,33 +120,6 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  /* The hairline between two items. */
-  .segmented-control-item::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset-block: var(--control-padding-x-1);
-    inset-inline-start: -0.5px;
-    width: 1px;
-    background-color: var(--gray-a4);
-    transition: opacity var(--duration-1) var(--ease-standard);
-  }
-
-  .segmented-control-item:first-child::before,
-  .segmented-control-item:where(
-      :is([data-pressed], [aria-selected="true"]),
-      :focus-visible
-    )::before,
-  .segmented-control-item:where(
-      :is([data-pressed], [aria-selected="true"]),
-      :focus-visible
-    )
-    + .segmented-control-item::before,
-  .segmented-control[data-orientation="vertical"]
-    .segmented-control-item::before {
-    opacity: 0;
-  }
-
   @media (hover: hover) {
     .segmented-control-item:not(
         :is([data-pressed], [aria-selected="true"]),
@@ -162,7 +144,7 @@
 
   .segmented-control[data-variant="surface"]
     .segmented-control-item:is([data-pressed], [aria-selected="true"])::after {
-    background-color: var(--base-panel);
+    background-color: var(--segmented-control-selected-fill, var(--base-panel));
     box-shadow: var(--shadow-2);
   }
 
@@ -204,6 +186,68 @@
     background-color: var(--gray-a3);
     box-shadow: none;
   }
+
+  /* ---- sliding thumb (horizontal, once measured) ---- */
+
+  .segmented-control {
+    --_thumb-inset: 1px;
+  }
+
+  .segmented-control[data-size="lg"] {
+    --_thumb-inset: 2px;
+  }
+
+  /* Physical left: the measured offset is physical, so RTL needs no mirroring. */
+  .segmented-control[data-thumb]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: var(--_thumb-inset);
+    left: 0;
+    width: calc(var(--thumb-width) - 2 * var(--_thumb-inset));
+    transform: translateX(calc(var(--thumb-x) + var(--_thumb-inset)));
+    border-radius: max(0px, calc(var(--_radius) - var(--_thumb-inset)));
+    corner-shape: var(--corner-shape, round);
+    pointer-events: none;
+  }
+
+  .segmented-control[data-thumb][data-motion]::before {
+    transition-property: transform, width;
+    transition-duration: var(--duration-spring-snappy);
+    transition-timing-function: var(--ease-spring-snappy);
+  }
+
+  .segmented-control[data-thumb][data-variant="surface"]::before {
+    background-color: var(--segmented-control-selected-fill, var(--base-panel));
+    box-shadow: var(--shadow-2);
+  }
+
+  .segmented-control[data-thumb][data-variant="soft"]::before {
+    background-color: var(--accent-a3);
+  }
+
+  .segmented-control[data-thumb]:has(
+      > .segmented-control-item:is([data-pressed], [aria-selected="true"]):is(
+          :disabled,
+          [data-disabled]
+        )
+    )::before {
+    background-color: var(--gray-a3);
+    box-shadow: none;
+  }
+
+  .segmented-control[data-thumb]
+    .segmented-control-item:is([data-pressed], [aria-selected="true"])::after {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .segmented-control[data-thumb][data-motion]::before {
+      transition: none;
+    }
+  }
+
   @media (forced-colors: active) {
     .segmented-control {
       outline: 1px solid ButtonText;

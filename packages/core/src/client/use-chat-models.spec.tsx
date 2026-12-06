@@ -8,6 +8,7 @@ const actionMocks = vi.hoisted(() => ({ callAction: vi.fn() }));
 
 vi.mock("./use-action.js", () => actionMocks);
 
+import { getModelOptionLabel } from "../agent/model-version.js";
 import { invalidateClientStatusRequests } from "./client-status-requests.js";
 import {
   loadChatModelCatalog,
@@ -296,7 +297,7 @@ describe("useChatModels", () => {
           name: "builder",
           label: "Builder.io Gateway",
           supportedModels: ["gpt-6-luna"],
-          runtimeSupportedModels: ["gpt-6-luna", "gemini-3-8-flash"],
+          runtimeSupportedModels: ["gpt-6-luna", "gemini-4-hydrogen"],
           requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
         },
       ],
@@ -307,7 +308,34 @@ describe("useChatModels", () => {
 
     expect(catalog.state).toBe("available");
     if (catalog.state !== "available") return;
-    expect(catalog.defaultModel).toBe("gemini-3-8-flash");
+    expect(catalog.defaultModel).toBe("gemini-4-hydrogen");
+  });
+
+  it("carries Builder's keep-unlisted flag into the loaded engine config", async () => {
+    stubCatalog({
+      builderConnected: true,
+      engines: [
+        {
+          name: "builder",
+          label: "Builder.io Gateway",
+          defaultModel: "gpt-6-luna",
+          supportedModels: ["gpt-6-luna"],
+          keepsUnlistedModels: true,
+          requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
+        },
+      ],
+      current: { engine: "builder", model: "gpt-6-luna" },
+    });
+
+    const catalog = await loadChatModelCatalog();
+
+    expect(catalog.state).toBe("available");
+    if (catalog.state !== "available") return;
+    const engine = catalog.currentModelEngine;
+    expect(engine?.keepsUnlistedModels).toBe(true);
+    expect(
+      getModelOptionLabel("gemini-5-nova", engine ?? undefined),
+    ).not.toContain("→");
   });
 
   it("preserves the default model for an engine with custom model IDs", async () => {
@@ -758,6 +786,53 @@ describe("useChatModels", () => {
         model: "gpt-6-luna",
         effort: "high",
       },
+    );
+  });
+
+  it("keeps a saved Builder model across a reload that finds it missing from the catalog", async () => {
+    const storageKey = "deepseek-reload-selection";
+    const saved = {
+      engine: "builder",
+      model: "deepseek-v4-pro",
+      effort: "auto",
+    };
+    window.localStorage.setItem(storageKey, JSON.stringify(saved));
+    const mount = async (supportedModels: string[]) => {
+      invalidateClientStatusRequests();
+      stubCatalog({
+        builderConnected: true,
+        engines: [
+          {
+            name: "builder",
+            label: "Builder.io Gateway",
+            defaultModel: "gpt-6-luna",
+            supportedModels,
+            modelSelection: { state: "selected" },
+            requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
+          },
+        ],
+        current: { engine: "builder", model: "gpt-6-luna" },
+      });
+      await act(async () => {
+        root.render(<ChatModelsProbe enabled storageKey={storageKey} />);
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+    };
+    const selectedModel = () =>
+      container.querySelector('[data-testid="probe-selected-model"]')
+        ?.textContent;
+
+    await mount(["gpt-6-luna"]);
+    expect(selectedModel()).toBe("gpt-6-luna");
+    await act(async () => root.unmount());
+    root = createRoot(container);
+
+    await mount(["gpt-6-luna", "deepseek-v4-pro"]);
+
+    expect(selectedModel()).toBe("deepseek-v4-pro");
+    expect(JSON.parse(window.localStorage.getItem(storageKey) ?? "{}")).toEqual(
+      saved,
     );
   });
 

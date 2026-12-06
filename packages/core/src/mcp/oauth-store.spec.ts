@@ -34,6 +34,7 @@ function makeExec() {
 let exec = makeExec();
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => exec,
   isConnectionError: (err: any) => err?.message === "CONNECTION_LOST",
   isProductionServerlessFunctionRuntime: () => false,
@@ -911,6 +912,57 @@ describe("refresh tokens", () => {
       (await pglite.query("SELECT last_used_at FROM mcp_oauth_refresh_tokens"))
         .rows,
     ).toEqual([{ last_used_at: null }]);
+  });
+
+  it("getOAuthGrantStanding follows the grant: active, revoked, or unknown", async () => {
+    const s = await freshStore();
+    const grant = {
+      clientId: "client-1",
+      email: "OWNER@example.com",
+      orgId: "org-1",
+      resource: "https://mail.example.com",
+    };
+    expect(await s.getOAuthGrantStanding(grant)).toBe("unknown");
+
+    await s.createOAuthRefreshToken(refreshParams);
+    expect(await s.getOAuthGrantStanding(grant)).toBe("active");
+    expect(await s.getOAuthGrantStanding({ ...grant, orgId: "org-2" })).toBe(
+      "unknown",
+    );
+    expect(await s.getOAuthGrantStanding({ ...grant, orgId: null })).toBe(
+      "unknown",
+    );
+    expect(await s.getOAuthGrantStanding({ ...grant, clientId: "other" })).toBe(
+      "unknown",
+    );
+    expect(
+      await s.getOAuthGrantStanding({
+        ...grant,
+        resource: "https://other.example.com",
+      }),
+    ).toBe("unknown");
+
+    await s.revokeOAuthRefreshToken("raw-refresh-token", "owner@example.com");
+    expect(await s.getOAuthGrantStanding(grant)).toBe("revoked");
+
+    await s.createOAuthRefreshToken({
+      ...refreshParams,
+      refreshToken: "second-refresh-token",
+    });
+    expect(await s.getOAuthGrantStanding(grant)).toBe("active");
+  });
+
+  it("a personal grant (no org) is matched by a null org", async () => {
+    const s = await freshStore();
+    await s.createOAuthRefreshToken({ ...refreshParams, orgId: null });
+    expect(
+      await s.getOAuthGrantStanding({
+        clientId: "client-1",
+        email: "owner@example.com",
+        orgId: null,
+        resource: "https://mail.example.com",
+      }),
+    ).toBe("active");
   });
 
   it("rotateOAuthRefreshToken revokes the old token and issues a fresh one carrying the same identity", async () => {

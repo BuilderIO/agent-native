@@ -5,6 +5,11 @@ export interface ScrubExpressionOptions {
   min?: number;
   max?: number;
   precision?: number;
+  /**
+   * `"away"` rounds an exact tie away from zero as a person reads it
+   * (1.005 at two decimals is 1.01, -0.5 is -1). Unset keeps `Math.round`.
+   */
+  roundTies?: "away";
 }
 
 export interface ScrubRelativeExpression {
@@ -53,7 +58,7 @@ export function updateScrubDrag(
   }
   return {
     state: { ...state, prevX: clientX, hasDragged: true },
-    deltaX: incr,
+    deltaX: state.hasDragged ? incr : clientX - state.startX,
   };
 }
 
@@ -145,7 +150,12 @@ export function normalizeScrubNumber(
     ? Math.max(0, options.precision ?? DEFAULT_SCRUB_PRECISION)
     : DEFAULT_SCRUB_PRECISION;
   const scale = 10 ** precision;
-  next = Math.round(next * scale) / scale;
+  if (options.roundTies === "away") {
+    const scaled = Number((Math.abs(next) * scale).toPrecision(15));
+    next = (Math.sign(next) * Math.round(scaled)) / scale;
+  } else {
+    next = Math.round(next * scale) / scale;
+  }
   return Object.is(next, -0) ? 0 : next;
 }
 

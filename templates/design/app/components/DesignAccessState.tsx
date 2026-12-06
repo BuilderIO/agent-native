@@ -1,14 +1,13 @@
 import { useT } from "@agent-native/core/client/i18n";
-import {
-  IconArrowLeft,
-  IconCheck,
-  IconLock,
-  IconLogin2,
-  IconRefresh,
-} from "@tabler/icons-react";
-import { Link } from "react-router";
-
-import { Button } from "@/components/ui/button";
+import { useInlineSignIn } from "@agent-native/toolkit/app/auth";
+import { AgentNativeIcon } from "@agent-native/toolkit/app/shared";
+import { Button, ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
+import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
+import { Link } from "@agent-native/toolkit/ui/base-ui/link";
+import { SignInForm } from "@agent-native/toolkit/ui/base-ui/sign-in-form";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import type { ReactNode } from "react";
+import { Link as RouterLink } from "react-router";
 
 export type DesignAccessStatus = {
   exists: boolean;
@@ -23,6 +22,7 @@ export type DesignAccessStatus = {
 type DesignAccessStateProps = {
   accessStatus?: DesignAccessStatus;
   accessStatusError?: boolean;
+  readFailed?: boolean;
   accessRequestPending?: boolean;
   accessRequestSent?: boolean;
   signInHref: string;
@@ -33,6 +33,7 @@ type DesignAccessStateProps = {
 export function DesignAccessState({
   accessStatus,
   accessStatusError = false,
+  readFailed = false,
   accessRequestPending = false,
   accessRequestSent = false,
   signInHref,
@@ -40,115 +41,165 @@ export function DesignAccessState({
   onRetryAccessCheck,
 }: DesignAccessStateProps) {
   const t = useT();
-  const requiresSignIn = Boolean(
-    accessStatus && !accessStatus.signedIn && !accessStatus.hasAccess,
-  );
   const signedIn = accessStatus?.signedIn ?? false;
+  const noAccess = Boolean(
+    accessStatus &&
+    !accessStatus.hasAccess &&
+    (!signedIn || accessStatus.exists),
+  );
+
+  if (accessStatusError) {
+    return (
+      <AccessLayout
+        title={t("common.genericError")}
+        description={
+          readFailed
+            ? t("designEditor.designLoadFailed")
+            : t("designEditor.accessCheckFailed")
+        }
+      >
+        <Button type="button" size="lg" onClick={onRetryAccessCheck}>
+          {t("designEditor.retryAccessCheck")}
+        </Button>
+        <BackToDesigns />
+      </AccessLayout>
+    );
+  }
+
+  if (noAccess && !signedIn) {
+    return <SignedOutAccess signInHref={signInHref} />;
+  }
+
+  if (noAccess && accessRequestSent) {
+    return (
+      <AccessLayout
+        title={t("designEditor.accessRequestSentTitle")}
+        description={t("designEditor.accessRequestSentDescription", {
+          email: accessStatus?.viewerEmail ?? "",
+        })}
+      >
+        <BackToDesigns />
+      </AccessLayout>
+    );
+  }
+
+  if (noAccess) {
+    return (
+      <AccessLayout
+        title={t("designEditor.noAccessTitle")}
+        description={t("designEditor.requestAccessDescription")}
+      >
+        <Button
+          type="button"
+          size="lg"
+          onClick={onRequestAccess}
+          loading={accessRequestPending}
+        >
+          {t("designEditor.requestAccess")}
+        </Button>
+        <BackToDesigns />
+      </AccessLayout>
+    );
+  }
 
   return (
-    <div className="relative flex min-h-dvh flex-1 items-center justify-center overflow-hidden bg-[var(--design-editor-canvas-bg)] px-6 py-12">
-      <div
-        aria-hidden="true"
-        className="design-editor-not-found-grid absolute inset-0 opacity-60"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-[var(--design-editor-panel-divider-color)]"
-      />
-      <div className="relative w-full max-w-md rounded-2xl border border-border/60 bg-card/90 p-8 text-center shadow-2xl backdrop-blur-sm">
-        {accessStatusError ? (
-          <>
-            <h1 className="text-xl font-semibold text-foreground">
-              {t("common.genericError")}
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {t("designEditor.accessCheckFailed")}
-            </p>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={onRetryAccessCheck}
-              className="mt-6 cursor-pointer gap-2"
-            >
-              <IconRefresh className="size-4" />
-              {t("designEditor.retryAccessCheck")}
-            </Button>
-          </>
-        ) : requiresSignIn ||
-          (accessStatus?.exists && !accessStatus.hasAccess) ? (
-          <>
-            <div className="mx-auto mb-4 flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
-              <IconLock className="size-5" />
-            </div>
-            <h1 className="text-xl font-semibold text-foreground">
-              {signedIn
-                ? t("designEditor.requestAccessTitle")
-                : t("designEditor.signInToRequestAccessTitle")}
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {signedIn
-                ? accessRequestSent
-                  ? t("designEditor.accessRequestSentDescription")
-                  : t("designEditor.requestAccessDescription")
-                : t("designEditor.signInToRequestAccessDescription")}
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-              {signedIn ? (
-                <Button
-                  type="button"
-                  onClick={onRequestAccess}
-                  disabled={accessRequestPending || accessRequestSent}
-                  className="cursor-pointer gap-2"
-                >
-                  {accessRequestSent ? <IconCheck className="size-4" /> : null}
-                  {accessRequestSent
-                    ? t("designEditor.accessRequested")
-                    : t("designEditor.requestAccess")}
-                </Button>
-              ) : (
-                <Button asChild className="cursor-pointer gap-2">
-                  <a href={signInHref}>
-                    <IconLogin2 className="size-4" />
-                    {t("pages.notFoundSignIn")}
-                  </a>
-                </Button>
-              )}
-              <BackToDesigns />
-            </div>
-          </>
-        ) : (
-          <>
-            <h1 className="text-xl font-semibold text-foreground">
-              {t("designEditor.notFound")}
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {t("designEditor.designNotFoundDescription")}
-            </p>
-          </>
-        )}
+    <AccessLayout
+      title={t("designEditor.notFound")}
+      description={t("designEditor.designNotFoundDescription")}
+    >
+      <BackToDesigns primary />
+    </AccessLayout>
+  );
+}
 
-        {accessStatusError ||
-        !(
-          requiresSignIn ||
-          (accessStatus?.exists && !accessStatus.hasAccess)
-        ) ? (
-          <div className="mt-6 flex justify-center">
-            <BackToDesigns />
-          </div>
-        ) : null}
+function SignedOutAccess({ signInHref }: { signInHref: string }) {
+  const t = useT();
+  const signIn = useInlineSignIn({
+    fallbackHref: signInHref,
+    emailError: t("designEditor.emailSignInFailed"),
+    googleError: t("designEditor.googleSignInFailed"),
+  });
+
+  if (signIn.sentTo) {
+    return (
+      <AccessLayout
+        title={t("designEditor.checkEmailTitle")}
+        description={t("designEditor.checkEmailDescription", {
+          email: signIn.sentTo,
+        })}
+      >
+        <Button type="button" size="lg" variant="ghost" onClick={signIn.reset}>
+          {t("designEditor.useDifferentEmail")}
+        </Button>
+      </AccessLayout>
+    );
+  }
+
+  return (
+    <AccessLayout title={t("designEditor.signInToViewTitle")}>
+      <SignInForm
+        emailLabel={t("designEditor.signInEmailLabel")}
+        submitLabel={t("designEditor.continueWithEmail")}
+        dividerLabel={t("designEditor.signInOrDivider")}
+        google={{
+          label: t("designEditor.continueWithGoogle"),
+          onClick: signIn.continueWithGoogle,
+        }}
+        onSubmitEmail={signIn.continueWithEmail}
+        pending={signIn.pending}
+        error={signIn.error}
+        footer={
+          <>
+            {t("designEditor.noAccountQuestion")}{" "}
+            <Link href={signInHref}>{t("designEditor.signUpLink")}</Link>
+          </>
+        }
+      />
+    </AccessLayout>
+  );
+}
+
+function AccessLayout({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex min-h-dvh flex-1 items-center justify-center bg-surface-canvas px-6 py-12">
+      <div className="flex w-full max-w-sm flex-col items-center gap-5 text-center">
+        <AgentNativeIcon size={40} aria-hidden="true" />
+        <div className="flex flex-col items-center gap-2">
+          <Heading as="h1" textStyle="title">
+            {title}
+          </Heading>
+          {description ? (
+            <Text as="p" className="text-fg-muted">
+              {description}
+            </Text>
+          ) : null}
+        </div>
+        <div className="flex w-full flex-col items-center gap-2">
+          {children}
+        </div>
       </div>
     </div>
   );
 }
 
-function BackToDesigns() {
+function BackToDesigns({ primary = false }: { primary?: boolean }) {
   const t = useT();
   return (
-    <Button asChild variant="outline" className="cursor-pointer gap-2">
-      <Link to="/home">
-        <IconArrowLeft className="size-4 rtl:-scale-x-100" />
-        {t("designEditor.backToDesigns")}
-      </Link>
-    </Button>
+    <ButtonLink
+      size="lg"
+      variant={primary ? "solid" : "ghost"}
+      {...(primary ? {} : { color: "gray" as const })}
+      render={<RouterLink to="/home" />}
+    >
+      {t("designEditor.backToDesigns")}
+    </ButtonLink>
   );
 }

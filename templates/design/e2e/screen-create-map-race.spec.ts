@@ -152,8 +152,7 @@ test("a delayed Screen create preserves concurrent geometry edits", async ({
 
   const screenTwoRow = page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("treeitem", { name: /Screen 2/ })
-    .getByRole("button", { name: "Screen 2" });
+    .getByRole("treeitem", { name: /Screen 2/ });
   await screenTwoRow.click();
   const widthInput = page.getByRole("textbox", {
     name: /^W(?: size in pixels)?$/,
@@ -240,7 +239,6 @@ test("a delayed Screen create preserves concurrent geometry edits", async ({
   await page
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem", { name: /Screen 2/ })
-    .getByRole("button", { name: "Screen 2" })
     .click();
   const reloadedWidth = page.getByRole("textbox", {
     name: /^W(?: size in pixels)?$/,

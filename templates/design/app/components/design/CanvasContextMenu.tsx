@@ -1,11 +1,17 @@
 import type { AgentShareDestination } from "@agent-native/toolkit/sharing";
-import type { VisualLayerKind } from "@shared/visual-layers";
 import {
-  IconComponents,
-  IconFrame,
-  IconPhoto,
-  IconVector,
-} from "@tabler/icons-react";
+  ContextMenu,
+  ContextMenuGroup,
+  ContextMenuGroupLabel,
+  ContextMenuItem,
+  ContextMenuPopup,
+  ContextMenuSeparator,
+  ContextMenuSubmenuPopup,
+  ContextMenuSubmenuRoot,
+  ContextMenuSubmenuTrigger,
+  ContextMenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/context-menu";
+import type { VisualLayerKind } from "@shared/visual-layers";
 import {
   forwardRef,
   useCallback,
@@ -16,23 +22,10 @@ import {
   type ReactNode,
 } from "react";
 
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuGroup,
-  ContextMenuItem,
-  ContextMenuLabel,
-  ContextMenuSeparator,
-  ContextMenuSub,
-  ContextMenuSubContent,
-  ContextMenuSubTrigger,
-  ContextMenuTrigger,
-} from "@/components/ui/context-menu";
 import { useApplePlatform } from "@/hooks/use-shortcut-label";
 import { cn } from "@/lib/utils";
 
-import { CanvasMenuItem, MENU_CONTENT_CLASS } from "./context-menu-item";
-import { IconText } from "./inspector/design-icons";
+import { CanvasMenuItem } from "./context-menu-item";
 import { formatShortcutLabel } from "./keyboard-shortcuts";
 import type { CanvasLayerHitCandidate } from "./types";
 
@@ -133,6 +126,7 @@ export interface CanvasContextMenuLabels {
   bringToFront: string;
   sendBackward: string;
   sendToBack: string;
+  arrangeUnavailable: string;
   frameSelection: string;
   addAutoLayout: string;
   removeAutoLayout: string;
@@ -202,7 +196,6 @@ export interface CanvasContextMenuProps {
   children: ReactNode;
   disabled?: boolean;
   className?: string;
-  contentClassName?: string;
   selectedCount?: number;
   selectedLayerCount?: number;
   layerCandidates?: readonly CanvasLayerHitCandidate[];
@@ -246,6 +239,7 @@ export interface CanvasContextMenuProps {
   canToggleComments?: boolean;
   hiddenActions?: readonly CanvasContextMenuAction[];
   disabledActions?: readonly CanvasContextMenuAction[];
+  disabledReasons?: Partial<Record<CanvasContextMenuAction, string>>;
   labels?: Partial<CanvasContextMenuLabels>;
   shortcuts?: Partial<CanvasContextMenuShortcuts>;
   getCanvasPoint?: (point: { clientX: number; clientY: number }) => {
@@ -330,6 +324,7 @@ const DEFAULT_LABELS: CanvasContextMenuLabels = {
   bringToFront: "Bring to front",
   sendBackward: "Send backward",
   sendToBack: "Send to back",
+  arrangeUnavailable: "Select a layer in an editable design to reorder it",
   frameSelection: "Frame selection",
   addAutoLayout: "Add auto layout",
   removeAutoLayout: "Remove auto layout",
@@ -459,7 +454,6 @@ export const CanvasContextMenu = forwardRef<
     children,
     disabled,
     className,
-    contentClassName,
     selectedCount = 0,
     selectedLayerCount = 0,
     layerCandidates = [],
@@ -500,6 +494,7 @@ export const CanvasContextMenu = forwardRef<
     canToggleComments = true,
     hiddenActions = [],
     disabledActions = [],
+    disabledReasons = {},
     labels: labelsProp,
     shortcuts: shortcutsProp,
     getCanvasPoint,
@@ -701,47 +696,48 @@ export const CanvasContextMenu = forwardRef<
 
   return (
     <ContextMenu open={open} onOpenChange={handleOpenChange}>
-      <ContextMenuTrigger asChild>
-        <div
-          ref={triggerRef}
-          className={cn("contents", className)}
-          onContextMenuCapture={(event) => {
-            if (imperativePointRef.current) {
-              setPoint(imperativePointRef.current);
+      <ContextMenuTrigger
+        render={
+          <div
+            ref={triggerRef}
+            className={cn("contents", className)}
+            onContextMenuCapture={(event) => {
+              if (imperativePointRef.current) {
+                setPoint(imperativePointRef.current);
+                setEmptyCanvasTarget(
+                  Boolean(imperativePointRef.current.emptyCanvas),
+                );
+                return;
+              }
               setEmptyCanvasTarget(
-                Boolean(imperativePointRef.current.emptyCanvas),
+                !(event.target as Element | null)?.closest(
+                  CANVAS_CONTENT_TARGET_SELECTOR,
+                ),
               );
-              return;
-            }
-            // The open screen counts as selected even when nothing was
-            // clicked, so only the pointer target says whether this is empty
-            // canvas.
-            setEmptyCanvasTarget(
-              !(event.target as Element | null)?.closest?.(
-                CANVAS_CONTENT_TARGET_SELECTOR,
-              ),
-            );
-            const canvasPoint = getCanvasPoint?.({
-              clientX: event.clientX,
-              clientY: event.clientY,
-            });
-            setPoint({
-              clientX: event.clientX,
-              clientY: event.clientY,
-              canvasX: canvasPoint?.x,
-              canvasY: canvasPoint?.y,
-            });
-          }}
-        >
-          {children}
-        </div>
+              const canvasPoint = getCanvasPoint?.({
+                clientX: event.clientX,
+                clientY: event.clientY,
+              });
+              setPoint({
+                clientX: event.clientX,
+                clientY: event.clientY,
+                ...(canvasPoint && {
+                  canvasX: canvasPoint.x,
+                  canvasY: canvasPoint.y,
+                }),
+              });
+            }}
+          />
+        }
+      >
+        {children}
       </ContextMenuTrigger>
-      <ContextMenuContent
-        className={cn(MENU_CONTENT_CLASS, contentClassName)}
-        onCloseAutoFocus={(event) => {
-          if (!preventContextMenuFocusRestoreRef.current) return;
-          event.preventDefault();
+      <ContextMenuPopup
+        size="sm"
+        finalFocus={() => {
+          if (!preventContextMenuFocusRestoreRef.current) return true;
           preventContextMenuFocusRestoreRef.current = false;
+          return false;
         }}
       >
         {hasSelection ? (
@@ -749,13 +745,11 @@ export const CanvasContextMenu = forwardRef<
             {layerCandidates.length > 1 && onSelectLayer ? (
               <>
                 <ContextMenuGroup>
-                  <ContextMenuSub>
-                    <ContextMenuSubTrigger>
+                  <ContextMenuSubmenuRoot>
+                    <ContextMenuSubmenuTrigger>
                       {labels.selectLayer}
-                    </ContextMenuSubTrigger>
-                    <ContextMenuSubContent
-                      className={cn(MENU_CONTENT_CLASS, "w-56")}
-                    >
+                    </ContextMenuSubmenuTrigger>
+                    <ContextMenuSubmenuPopup>
                       {layerCandidates.map((candidate) => (
                         <CanvasLayerCandidateItem
                           key={candidate.key}
@@ -771,8 +765,8 @@ export const CanvasContextMenu = forwardRef<
                           }}
                         />
                       ))}
-                    </ContextMenuSubContent>
-                  </ContextMenuSub>
+                    </ContextMenuSubmenuPopup>
+                  </ContextMenuSubmenuRoot>
                 </ContextMenuGroup>
                 <CanvasMenuSeparator />
               </>
@@ -780,8 +774,8 @@ export const CanvasContextMenu = forwardRef<
 
             <ContextMenuGroup>
               {!isHiddenAction("edit-with-agent") ? (
-                <ContextMenuSub>
-                  <ContextMenuSubTrigger
+                <ContextMenuSubmenuRoot>
+                  <ContextMenuSubmenuTrigger
                     onClick={(event) => {
                       preventContextMenuFocusRestoreRef.current = true;
                       runAction("explore-with-agent", event.nativeEvent);
@@ -789,10 +783,8 @@ export const CanvasContextMenu = forwardRef<
                     }}
                   >
                     {labels.editWithAgent}
-                  </ContextMenuSubTrigger>
-                  <ContextMenuSubContent
-                    className={cn(MENU_CONTENT_CLASS, "w-[280px]")}
-                  >
+                  </ContextMenuSubmenuTrigger>
+                  <ContextMenuSubmenuPopup>
                     {AGENT_PRESET_IDS.map((preset) => (
                       <CanvasMenuItem
                         key={preset}
@@ -811,14 +803,18 @@ export const CanvasContextMenu = forwardRef<
                         }}
                       />
                     ))}
-                  </ContextMenuSubContent>
-                </ContextMenuSub>
+                  </ContextMenuSubmenuPopup>
+                </ContextMenuSubmenuRoot>
               ) : null}
               {onSendTo ? (
-                <ContextMenuSub>
-                  <ContextMenuSubTrigger>{labels.sendTo}</ContextMenuSubTrigger>
-                  <ContextMenuSubContent className={MENU_CONTENT_CLASS}>
-                    <ContextMenuLabel>{labels.sendToAgents}</ContextMenuLabel>
+                <ContextMenuSubmenuRoot>
+                  <ContextMenuSubmenuTrigger>
+                    {labels.sendTo}
+                  </ContextMenuSubmenuTrigger>
+                  <ContextMenuSubmenuPopup>
+                    <ContextMenuGroupLabel>
+                      {labels.sendToAgents}
+                    </ContextMenuGroupLabel>
                     {SEND_TO_AGENTS.map(({ id, label }) => (
                       <CanvasMenuItem
                         key={id}
@@ -831,8 +827,8 @@ export const CanvasContextMenu = forwardRef<
                       label={labels.copyAgentPrompt}
                       onSelect={() => onSendTo("prompt")}
                     />
-                  </ContextMenuSubContent>
-                </ContextMenuSub>
+                  </ContextMenuSubmenuPopup>
+                </ContextMenuSubmenuRoot>
               ) : null}
               <CanvasMenuItem
                 hidden={isHiddenAction("copy-link")}
@@ -855,13 +851,14 @@ export const CanvasContextMenu = forwardRef<
               <CanvasMenuItem
                 hidden={isHiddenAction("paste-to-replace")}
                 disabled={!canRun("paste-to-replace", canPasteToReplace)}
+                disabledReason={disabledReasons["paste-to-replace"]}
                 label={labels.pasteToReplace}
                 shortcut={shortcuts.pasteToReplace}
                 onSelect={(event) => runAction("paste-to-replace", event)}
               />
               {!isComponentInstance ? (
-                <ContextMenuSub>
-                  <ContextMenuSubTrigger
+                <ContextMenuSubmenuRoot>
+                  <ContextMenuSubmenuTrigger
                     disabled={
                       !(
                         canRun("copy-as-png", canCopyAsPng) ||
@@ -872,10 +869,8 @@ export const CanvasContextMenu = forwardRef<
                     }
                   >
                     {labels.copyAs}
-                  </ContextMenuSubTrigger>
-                  <ContextMenuSubContent
-                    className={cn(MENU_CONTENT_CLASS, "w-52")}
-                  >
+                  </ContextMenuSubmenuTrigger>
+                  <ContextMenuSubmenuPopup>
                     <CanvasMenuItem
                       hidden={isHiddenAction("copy-as-png")}
                       disabled={!canRun("copy-as-png", canCopyAsPng)}
@@ -893,6 +888,7 @@ export const CanvasContextMenu = forwardRef<
                     <CanvasMenuItem
                       hidden={isHiddenAction("paste-props")}
                       disabled={!canRun("paste-props", canPasteProps)}
+                      disabledReason={disabledReasons["paste-props"]}
                       label={labels.pasteProps}
                       shortcut={shortcuts.pasteProps}
                       onSelect={(event) => runAction("paste-props", event)}
@@ -901,12 +897,13 @@ export const CanvasContextMenu = forwardRef<
                     <CanvasMenuItem
                       hidden={isHiddenAction("paste-over")}
                       disabled={!canRun("paste-over", canPasteOver)}
+                      disabledReason={disabledReasons["paste-over"]}
                       label={labels.pasteOver}
                       shortcut={shortcuts.pasteOver}
                       onSelect={(event) => runAction("paste-over", event)}
                     />
-                  </ContextMenuSubContent>
-                </ContextMenuSub>
+                  </ContextMenuSubmenuPopup>
+                </ContextMenuSubmenuRoot>
               ) : null}
             </ContextMenuGroup>
 
@@ -979,6 +976,7 @@ export const CanvasContextMenu = forwardRef<
                 <CanvasMenuItem
                   hidden={isHiddenAction("remove-auto-layout")}
                   disabled={!canRun("remove-auto-layout", canRemoveAutoLayout)}
+                  disabledReason={disabledReasons["remove-auto-layout"]}
                   label={labels.removeAutoLayout}
                   shortcut={shortcuts.removeAutoLayout}
                   onSelect={(event) => runAction("remove-auto-layout", event)}
@@ -1008,23 +1006,21 @@ export const CanvasContextMenu = forwardRef<
               {multipleLayers &&
               onBooleanSubtract &&
               !isHiddenAction("boolean-subtract") ? (
-                <ContextMenuSub>
-                  <ContextMenuSubTrigger
+                <ContextMenuSubmenuRoot>
+                  <ContextMenuSubmenuTrigger
                     disabled={!canRun("boolean-subtract", true)}
                   >
                     {labels.booleanOperations}
-                  </ContextMenuSubTrigger>
-                  <ContextMenuSubContent
-                    className={cn(MENU_CONTENT_CLASS, "w-52")}
-                  >
+                  </ContextMenuSubmenuTrigger>
+                  <ContextMenuSubmenuPopup>
                     <CanvasMenuItem
                       disabled={!canRun("boolean-subtract", true)}
                       label={labels.subtract}
                       shortcut={shortcuts.booleanSubtract}
                       onSelect={(event) => runAction("boolean-subtract", event)}
                     />
-                  </ContextMenuSubContent>
-                </ContextMenuSub>
+                  </ContextMenuSubmenuPopup>
+                </ContextMenuSubmenuRoot>
               ) : null}
             </ContextMenuGroup>
 
@@ -1050,8 +1046,8 @@ export const CanvasContextMenu = forwardRef<
             <CanvasMenuSeparator />
 
             <ContextMenuGroup>
-              <ContextMenuSub>
-                <ContextMenuSubTrigger
+              <ContextMenuSubmenuRoot>
+                <ContextMenuSubmenuTrigger
                   disabled={
                     !(
                       canRun("bring-to-front", canReorder) ||
@@ -1062,13 +1058,12 @@ export const CanvasContextMenu = forwardRef<
                   }
                 >
                   {labels.arrange}
-                </ContextMenuSubTrigger>
-                <ContextMenuSubContent
-                  className={cn(MENU_CONTENT_CLASS, "w-52")}
-                >
+                </ContextMenuSubmenuTrigger>
+                <ContextMenuSubmenuPopup>
                   <CanvasMenuItem
                     hidden={isHiddenAction("bring-to-front")}
                     disabled={!canRun("bring-to-front", canReorder)}
+                    disabledReason={labels.arrangeUnavailable}
                     label={labels.bringToFront}
                     shortcut={shortcuts.bringToFront}
                     onSelect={(event) => runAction("bring-to-front", event)}
@@ -1076,6 +1071,7 @@ export const CanvasContextMenu = forwardRef<
                   <CanvasMenuItem
                     hidden={isHiddenAction("bring-forward")}
                     disabled={!canRun("bring-forward", canReorder)}
+                    disabledReason={labels.arrangeUnavailable}
                     label={labels.bringForward}
                     shortcut={shortcuts.bringForward}
                     onSelect={(event) => runAction("bring-forward", event)}
@@ -1083,6 +1079,7 @@ export const CanvasContextMenu = forwardRef<
                   <CanvasMenuItem
                     hidden={isHiddenAction("send-backward")}
                     disabled={!canRun("send-backward", canReorder)}
+                    disabledReason={labels.arrangeUnavailable}
                     label={labels.sendBackward}
                     shortcut={shortcuts.sendBackward}
                     onSelect={(event) => runAction("send-backward", event)}
@@ -1090,14 +1087,15 @@ export const CanvasContextMenu = forwardRef<
                   <CanvasMenuItem
                     hidden={isHiddenAction("send-to-back")}
                     disabled={!canRun("send-to-back", canReorder)}
+                    disabledReason={labels.arrangeUnavailable}
                     label={labels.sendToBack}
                     shortcut={shortcuts.sendToBack}
                     onSelect={(event) => runAction("send-to-back", event)}
                   />
-                </ContextMenuSubContent>
-              </ContextMenuSub>
-              <ContextMenuSub>
-                <ContextMenuSubTrigger
+                </ContextMenuSubmenuPopup>
+              </ContextMenuSubmenuRoot>
+              <ContextMenuSubmenuRoot>
+                <ContextMenuSubmenuTrigger
                   disabled={
                     !(
                       canRun("rotate-clockwise", canRotateClockwise) ||
@@ -1107,10 +1105,8 @@ export const CanvasContextMenu = forwardRef<
                   }
                 >
                   {labels.transform}
-                </ContextMenuSubTrigger>
-                <ContextMenuSubContent
-                  className={cn(MENU_CONTENT_CLASS, "w-52")}
-                >
+                </ContextMenuSubmenuTrigger>
+                <ContextMenuSubmenuPopup>
                   <CanvasMenuItem
                     hidden={isHiddenAction("rotate-clockwise")}
                     disabled={!canRun("rotate-clockwise", canRotateClockwise)}
@@ -1132,8 +1128,8 @@ export const CanvasContextMenu = forwardRef<
                     shortcut={shortcuts.flipVertical}
                     onSelect={(event) => runAction("flip-vertical", event)}
                   />
-                </ContextMenuSubContent>
-              </ContextMenuSub>
+                </ContextMenuSubmenuPopup>
+              </ContextMenuSubmenuRoot>
             </ContextMenuGroup>
 
             {appendedItems ? (
@@ -1162,6 +1158,7 @@ export const CanvasContextMenu = forwardRef<
               <CanvasMenuItem
                 hidden={isHiddenAction("paste-here")}
                 disabled={!canRun("paste-here", canPasteHere)}
+                disabledReason={disabledReasons["paste-here"]}
                 label={labels.pasteHere}
                 shortcut={shortcuts.pasteHere}
                 onSelect={(event) => runAction("paste-here", event)}
@@ -1199,7 +1196,7 @@ export const CanvasContextMenu = forwardRef<
             ) : null}
           </>
         )}
-      </ContextMenuContent>
+      </ContextMenuPopup>
     </ContextMenu>
   );
 });
@@ -1213,27 +1210,12 @@ function CanvasLayerCandidateItem({
   kindLabel?: string;
   onSelect: (event: Event) => void;
 }) {
-  const tag = candidate.info.tagName.toLowerCase();
-  const Icon = candidate.info.componentName
-    ? IconComponents
-    : /^(h[1-6]|p|span|label|input|textarea)$/.test(tag)
-      ? IconText
-      : /^(img|picture|video)$/.test(tag)
-        ? IconPhoto
-        : /^(svg|path|circle|ellipse|polygon|line)$/.test(tag)
-          ? IconVector
-          : tag === "button" || tag === "a"
-            ? IconComponents
-            : IconFrame;
   return (
-    <ContextMenuItem onSelect={onSelect}>
-      <Icon className="size-3.5 shrink-0 text-muted-foreground" />
+    <ContextMenuItem
+      onClick={(event) => onSelect(event.nativeEvent)}
+      trailing={kindLabel}
+    >
       <span className="min-w-0 truncate">{candidate.label}</span>
-      {kindLabel ? (
-        <span className="ml-auto shrink-0 pl-2 text-[11px] text-muted-foreground">
-          {kindLabel}
-        </span>
-      ) : null}
     </ContextMenuItem>
   );
 }

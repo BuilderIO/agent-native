@@ -1,16 +1,20 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { applyRelativeExpressionToStyleValue } from "@/pages/design-editor/editor-state";
 
 import type { ElementInfo } from "../types";
 import {
   AppearanceProperties,
+  cornerRadiusChangeMeta,
+  opacityChangeMeta,
   resolveBlendMenuSelection,
 } from "./appearance-properties";
+import type { StylesChangeHandler } from "./style-change-types";
 
 (
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
@@ -27,6 +31,53 @@ function element(computedStyles: Record<string, string>): ElementInfo {
     isFlexContainer: false,
   };
 }
+
+describe("relative edits on a Mixed selection", () => {
+  const apply = (
+    current: string,
+    meta: ReturnType<typeof opacityChangeMeta>,
+  ) => {
+    const expression = meta?.relativeExpression;
+    if (!expression) throw new Error("expected a relative expression");
+    return applyRelativeExpressionToStyleValue(current, expression);
+  };
+
+  it("nudges each layer's opacity by percent points, clamped to 0–1", () => {
+    const nudge = opacityChangeMeta({
+      source: "keyboard",
+      phase: "commit",
+      relativeDelta: 1,
+    });
+    expect(nudge?.relativeDelta).toBeUndefined();
+    expect(apply("0.9", nudge)).toBe("0.91");
+    expect(apply("0.995", nudge)).toBe("1");
+
+    const typed = opacityChangeMeta({
+      source: "commit",
+      phase: "commit",
+      relativeExpression: { expression: "Mixed-10", unit: "%", max: 100 },
+    });
+    expect(apply("0.5", typed)).toBe("0.4");
+    expect(apply("0.05", typed)).toBe("0");
+  });
+
+  it("nudges each corner longhand, never below zero", () => {
+    const nudge = cornerRadiusChangeMeta({
+      source: "keyboard",
+      phase: "commit",
+      relativeDelta: -10,
+    });
+    expect(nudge?.relativeDeltaProperties).toEqual([
+      "borderTopLeftRadius",
+      "borderTopRightRadius",
+      "borderBottomRightRadius",
+      "borderBottomLeftRadius",
+    ]);
+    expect(apply("16px", nudge)).toBe("6px");
+    expect(apply("8px", nudge)).toBe("0px");
+    expect(apply("50%", nudge)).toBe("40%");
+  });
+});
 
 describe("resolveBlendMenuSelection", () => {
   it("separates pass-through, an explicit Normal, a real mode, and mixed", () => {
@@ -110,6 +161,68 @@ describe("Appearance blend mode row", () => {
   });
 });
 
+describe("Appearance clip content", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+  });
+
+  afterEach(async () => {
+    await act(async () => root.unmount());
+    container.remove();
+  });
+
+  async function render(
+    primitiveKind: string | undefined,
+    computedStyles: Record<string, string>,
+    onStyleChange = vi.fn(),
+  ) {
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <AppearanceProperties
+            element={{
+              ...element(computedStyles),
+              ...(primitiveKind ? { primitiveKind } : {}),
+            }}
+            onStyleChange={onStyleChange}
+            hidden={false}
+          />
+        </TooltipProvider>,
+      );
+    });
+    return onStyleChange;
+  }
+
+  const toggle = () =>
+    container.querySelector<HTMLElement>('button[aria-label="Clip content"]');
+
+  it("offers Clip content on a frame and writes overflow", async () => {
+    const onStyleChange = await render("frame", { overflow: "visible" });
+    expect(toggle()?.getAttribute("aria-pressed")).toBe("false");
+    await act(async () => toggle()?.click());
+    expect(onStyleChange).toHaveBeenCalledWith("overflow", "hidden");
+  });
+
+  it("shows a Mixed clip state instead of a plausible default", async () => {
+    const onStyleChange = await render("frame", { overflow: "Mixed" });
+    expect(toggle()?.getAttribute("aria-pressed")).toBe("mixed");
+    await act(async () => toggle()?.click());
+    expect(onStyleChange).toHaveBeenCalledExactlyOnceWith("overflow", "hidden");
+  });
+
+  it("does not offer Clip content on a shape or text", async () => {
+    await render("rectangle", {});
+    expect(toggle()).toBeNull();
+    await render(undefined, {});
+    expect(toggle()).toBeNull();
+  });
+});
+
 describe("Appearance corner radius on boxless text", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -129,6 +242,7 @@ describe("Appearance corner radius on boxless text", () => {
     cornerRadiusHidden: boolean,
     styles: Record<string, string> = { borderRadius: "500px" },
     onStyleChange = vi.fn(),
+    onStylesChange?: StylesChangeHandler,
   ) {
     await act(async () => {
       root.render(
@@ -136,6 +250,7 @@ describe("Appearance corner radius on boxless text", () => {
           <AppearanceProperties
             element={element(styles)}
             onStyleChange={onStyleChange}
+            onStylesChange={onStylesChange}
             hidden={false}
             showCornerRadius={!cornerRadiusHidden}
           />
@@ -195,6 +310,50 @@ describe("Appearance corner radius on boxless text", () => {
       "borderRadius",
       "25%",
       expect.objectContaining({ phase: "commit" }),
+    );
+  });
+
+  it("keeps differing corners through the toggle and nudges each one", async () => {
+    const onStylesChange = vi.fn();
+    const onStyleChange = await render(
+      false,
+      {
+        borderRadius: "4px 12px 20px 28px",
+        borderTopLeftRadius: "4px",
+        borderTopRightRadius: "12px",
+        borderBottomRightRadius: "20px",
+        borderBottomLeftRadius: "28px",
+      },
+      vi.fn(),
+      onStylesChange,
+    );
+    const input = radiusInput();
+    const toggle = cornersToggle();
+    if (!input || !toggle) throw new Error("missing corner radius controls");
+    expect(input.value).toBe("");
+    expect(input.placeholder).toBe("Mixed");
+    await act(async () => toggle.click());
+    expect(onStyleChange).not.toHaveBeenCalled();
+    expect(onStylesChange).not.toHaveBeenCalled();
+
+    await act(async () => {
+      input.focus();
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "ArrowUp",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    });
+    expect(onStylesChange).toHaveBeenCalledWith(
+      {
+        borderTopLeftRadius: "5px",
+        borderTopRightRadius: "13px",
+        borderBottomRightRadius: "21px",
+        borderBottomLeftRadius: "29px",
+      },
+      { phase: "commit" },
     );
   });
 

@@ -438,9 +438,7 @@ function Canvas({
                     padding: layout.paddingY + "px " + layout.paddingX + "px",
                     overflow: layout.clip ? "hidden" : "visible",
                   }
-                : geo.responsive && artWidth < geo.responsive.maxWidth
-                  ? { insetInline: geo.responsive.padding }
-                  : undefined
+                : undefined
             }
           >
             {children
@@ -1136,7 +1134,7 @@ export function EditorWorkspace({
           minSize={200}
           maxSize={416}
           snapToStep
-          minContentSize={500}
+          minContentSize={(separatorSize) => 500 + separatorSize}
           collapsible
         >
           <SplitPane
@@ -1145,7 +1143,7 @@ export function EditorWorkspace({
             pane={properties}
             label="Properties panel width"
             defaultSize={280}
-            minSize={240}
+            minSize={280}
             maxSize={400}
             snapToStep
             minContentSize={220}
