@@ -655,11 +655,8 @@ const cleanupRecoveryClaimEvidenceRetentionMs =
   retiredBrowserSessionPollConsoleGraceMs * 2;
 const reloadNavigationSuccessfulClaimGraceMs = 250;
 const outgoingBrowserSessionAbortWindowMs = 1_000;
-// When a failure held for frame navigation order is decided if no frame commits.
 const outgoingAbortFinalizationDelayMs =
   outgoingBrowserSessionAbortWindowMs + 1;
-// Cap on waiting for that decision: the finalizer's delay plus slack for a
-// late timer or event-loop stall, so it never ties with the timer itself.
 const pendingOutgoingAbortWaitCapMs =
   outgoingAbortFinalizationDelayMs + retiredBrowserSessionPollConsoleGraceMs;
 const authoringFuzzStepStallTimeoutMs = 120_000;
@@ -1515,10 +1512,6 @@ function isFinishedRetiredSessionRequest(
     candidate.responseStatus >= 200 &&
     candidate.responseStatus < 300 &&
     candidate.settledAgeMs !== undefined &&
-    // Ages are read when the candidates are evaluated, evaluationDelayMs after
-    // the warning (the grace wait), so both bounds shift by it: the request must
-    // have settled by the warning and within a second before it. One that
-    // settled after the warning cannot be what tore the warned fetch down.
     candidate.settledAgeMs >= evaluationDelayMs &&
     candidate.settledAgeMs <
       reloadNavigationConsoleGraceMs + evaluationDelayMs &&
@@ -1526,9 +1519,6 @@ function isFinishedRetiredSessionRequest(
   );
 }
 
-// The failure's age is read evaluationDelayMs after the warning, so their
-// difference is how long before the warning the failure happened. Playwright
-// can deliver the two events in either order, so the window is symmetric.
 function isOutgoingAbortWithinWarningWindow(
   outgoingAbortWarningAgeMs: number | undefined,
   evaluationDelayMs: number,
@@ -1615,9 +1605,6 @@ export function isExpectedSaveReloadBrowserSessionConsoleError(
 
 const pendingOutgoingAbortPollMs = 10;
 
-// A failure held until frame navigation order is known (or the abort window
-// expires) that is already tied to this warning's request: main-frame document,
-// same origin, retired session, no competitor, and within the warning's window.
 function isPendingOutgoingAbortForWarning(
   candidate: WatchedRequestNavigationCandidate,
   requestKind: "poll" | "heartbeat",
@@ -1654,8 +1641,6 @@ export async function isExpectedSaveReloadBrowserSessionConsoleErrorAfterGrace(
     await new Promise<void>((resolve) =>
       setTimeout(resolve, retiredBrowserSessionPollConsoleGraceMs),
     );
-    // The pending decision is made at frame commit or by the finalizer timer
-    // (scheduleOutgoingAbortFinalization); the cap only bounds a lost one.
     for (;;) {
       const loopDelayMs = Math.max(0, Date.now() - warnedAt);
       const pendingAgesMs = getCandidates()

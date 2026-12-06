@@ -3219,9 +3219,6 @@ it("matches only outgoing browser-session requests canceled by the slide reload"
     ]),
   ).toBe(false);
 
-  // The failure must be within 250ms of the warning on either side. Ages are
-  // read evaluationDelayMs (400) after the warning, so a failure that happened
-  // N ms before the warning reports N + 400.
   for (const [failureBeforeWarningMs, expected] of [
     [250, true],
     [251, false],
@@ -3246,7 +3243,6 @@ it("matches only outgoing browser-session requests canceled by the slide reload"
           ],
           400,
         ),
-        `${candidate.outgoingRequestKind} ${failureBeforeWarningMs}`,
       ).toBe(expected);
     }
   }
@@ -3770,8 +3766,6 @@ it("waits for a held same-session outgoing abort until frame navigation decides 
       heartbeat:
         "[Agent-Native browser session] heartbeat failed: TypeError: NetworkError when attempting to fetch resource.",
     } as const;
-    // The request started 3ms before it failed, during the reload, ahead of the
-    // main-frame request event: the order the frame navigation settles.
     const requestFacts = (
       kind: "poll" | "heartbeat",
       failedAt: number,
@@ -3802,10 +3796,6 @@ it("waits for a held same-session outgoing abort until frame navigation decides 
       competingSameTypeRequest: false,
     });
 
-    // The failure is held as pending, the warning arrives 13ms later (or
-    // `failedBeforeWarningMs`), and frame navigation decides the held failure
-    // `decideAfterMs` after the warning through the real finalizer and
-    // predicate.
     const start = async (
       kind: "poll" | "heartbeat",
       options: {
@@ -3859,7 +3849,7 @@ it("waits for a held same-session outgoing abort until frame navigation decides 
               requestFrameUrl: facts.requestFrameUrl,
               outgoingDocumentUrl: facts.outgoingDocumentUrl,
               requestFinishedSuccessfully: false,
-              outgoingRequestKind: facts.requestKind ?? undefined,
+              outgoingRequestKind: kind,
               requestSessionId: facts.requestSessionId,
               retiredSessionId: facts.retiredSessionId,
               competingSameTypeRequest: facts.competingSameTypeRequest,
@@ -3878,18 +3868,14 @@ it("waits for a held same-session outgoing abort until frame navigation decides 
       return state;
     };
 
-    // Decided well after the 250ms grace, inside the one-second window.
     for (const kind of ["poll", "heartbeat"] as const) {
       const late = await start(kind, { decideAfterMs: 580 });
       await vi.advanceTimersByTimeAsync(250);
-      expect(late.settled, kind).toBe(false);
+      expect(late.settled).toBe(false);
       await vi.advanceTimersByTimeAsync(350);
-      expect(late.value, kind).toBe(true);
+      expect(late.value).toBe(true);
     }
 
-    // Wrong session, another origin, a non-main-frame request, another
-    // document, or a competitor: not waited for and not excused, so the answer
-    // comes with the ordinary 250ms grace.
     for (const kind of ["poll", "heartbeat"] as const) {
       for (const whileHeld of [
         { requestSessionId: "another-session" },
@@ -3900,25 +3886,20 @@ it("waits for a held same-session outgoing abort until frame navigation decides 
       ]) {
         const unmatched = await start(kind, { decideAfterMs: 580, whileHeld });
         await vi.advanceTimersByTimeAsync(250);
-        expect(unmatched.value, `${kind} ${JSON.stringify(whileHeld)}`).toBe(
-          false,
-        );
+        expect(unmatched.value).toBe(false);
         await vi.advanceTimersByTimeAsync(1_000);
       }
     }
 
-    // A competitor seen only once the decision is made still rejects it.
     for (const kind of ["poll", "heartbeat"] as const) {
       const competitor = await start(kind, {
         decideAfterMs: 580,
         atDecision: { competingSameTypeRequest: true },
       });
       await vi.advanceTimersByTimeAsync(600);
-      expect(competitor.value, kind).toBe(false);
+      expect(competitor.value).toBe(false);
     }
 
-    // Held, then judged not to be a navigation abort: its request began only
-    // after the reloaded document committed.
     const notAbort = await start("poll", {
       decideAfterMs: 580,
       atDecision: { requestStartedBeforeReloadCommit: false },
@@ -3926,7 +3907,6 @@ it("waits for a held same-session outgoing abort until frame navigation decides 
     await vi.advanceTimersByTimeAsync(600);
     expect(notAbort.value).toBe(false);
 
-    // The failure must also be within 250ms of the warning to be waited for.
     const edge = await start("poll", {
       decideAfterMs: 580,
       failedBeforeWarningMs: 250,
@@ -3941,8 +3921,6 @@ it("waits for a held same-session outgoing abort until frame navigation decides 
     expect(tooEarly.value).toBe(false);
     await vi.advanceTimersByTimeAsync(1_000);
 
-    // The finalizer timer fires 1,001ms after the failure (988ms after this
-    // warning); a decision then, or later within the slack, is still honored.
     const atFinalizer = await start("poll", { decideAfterMs: 988 });
     await vi.advanceTimersByTimeAsync(250);
     expect(atFinalizer.settled).toBe(false);
@@ -3952,14 +3930,12 @@ it("waits for a held same-session outgoing abort until frame navigation decides 
     await vi.advanceTimersByTimeAsync(1_200);
     expect(delayedFinalizer.value).toBe(true);
 
-    // Never decided, or decided only past the slack: the wait ends at the cap
-    // (failure age 1,251ms, 1,238ms after the warning), not later.
-    for (const decideAfterMs of [undefined, 1_300]) {
-      const undecided = await start("poll", { decideAfterMs });
+    for (const options of [{}, { decideAfterMs: 1_300 }]) {
+      const undecided = await start("poll", options);
       await vi.advanceTimersByTimeAsync(1_200);
-      expect(undecided.settled, String(decideAfterMs)).toBe(false);
+      expect(undecided.settled).toBe(false);
       await vi.advanceTimersByTimeAsync(50);
-      expect(undecided.value, String(decideAfterMs)).toBe(false);
+      expect(undecided.value).toBe(false);
       await vi.advanceTimersByTimeAsync(1_000);
     }
   } finally {
