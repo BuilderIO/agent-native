@@ -20,7 +20,6 @@
   "updateInternalDependencies": "patch",
   "ignore": [
     "agent-native",
-    "@agent-native/desktop-app",
     "@agent-native/code-agents-ui",
     "@agent-native/shared-app-config",
     "@agent-native/embedding",

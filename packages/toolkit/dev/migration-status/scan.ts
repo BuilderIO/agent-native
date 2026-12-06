@@ -844,7 +844,6 @@ export function defaultApps(repo: string): AppSource[] {
       "Clips extension",
       "templates/clips/chrome-extension/src",
     ),
-    plain("desktop-app", "Desktop app", "packages/desktop-app/src/renderer"),
     { id: "docs", label: "Docs site", ...selfAliased("packages/docs/app") },
     plain("scheduling", "Scheduling", "packages/scheduling/src/react"),
     plain("code-agents", "Code agents", "packages/code-agents-ui/src"),
