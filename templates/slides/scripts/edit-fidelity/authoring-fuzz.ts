@@ -655,6 +655,13 @@ const cleanupRecoveryClaimEvidenceRetentionMs =
   retiredBrowserSessionPollConsoleGraceMs * 2;
 const reloadNavigationSuccessfulClaimGraceMs = 250;
 const outgoingBrowserSessionAbortWindowMs = 1_000;
+// When a failure held for frame navigation order is decided if no frame commits.
+const outgoingAbortFinalizationDelayMs =
+  outgoingBrowserSessionAbortWindowMs + 1;
+// Cap on waiting for that decision: the finalizer's delay plus slack for a
+// late timer or event-loop stall, so it never ties with the timer itself.
+const pendingOutgoingAbortWaitCapMs =
+  outgoingAbortFinalizationDelayMs + retiredBrowserSessionPollConsoleGraceMs;
 const authoringFuzzStepStallTimeoutMs = 120_000;
 const authoringFuzzHistoryStallTimeoutMs = 20 * 60_000;
 const authoringFuzzPersistenceStallTimeoutMs = 10 * 60_000;
@@ -1519,6 +1526,21 @@ function isFinishedRetiredSessionRequest(
   );
 }
 
+// The failure's age is read evaluationDelayMs after the warning, so their
+// difference is how long before the warning the failure happened. Playwright
+// can deliver the two events in either order, so the window is symmetric.
+function isOutgoingAbortWithinWarningWindow(
+  outgoingAbortWarningAgeMs: number | undefined,
+  evaluationDelayMs: number,
+) {
+  if (outgoingAbortWarningAgeMs === undefined) return false;
+  const failureBeforeWarningMs = outgoingAbortWarningAgeMs - evaluationDelayMs;
+  return (
+    failureBeforeWarningMs >= -retiredBrowserSessionPollConsoleGraceMs &&
+    failureBeforeWarningMs <= retiredBrowserSessionPollConsoleGraceMs
+  );
+}
+
 export function isExpectedSaveReloadBrowserSessionConsoleError(
   message: string,
   activePhase: string,
@@ -1539,12 +1561,10 @@ export function isExpectedSaveReloadBrowserSessionConsoleError(
         candidate.outgoingRequestKind === outgoingRequestKind &&
         candidate.requestSessionId !== null &&
         candidate.requestSessionId === candidate.retiredSessionId &&
-        candidate.outgoingAbortWarningAgeMs !== undefined &&
-        candidate.outgoingAbortWarningAgeMs >= 0 &&
-        // The age is read evaluationDelayMs after the warning; the failure
-        // must have happened within the grace of the warning itself.
-        candidate.outgoingAbortWarningAgeMs - evaluationDelayMs <=
-          retiredBrowserSessionPollConsoleGraceMs &&
+        isOutgoingAbortWithinWarningWindow(
+          candidate.outgoingAbortWarningAgeMs,
+          evaluationDelayMs,
+        ) &&
         candidate.competingSameTypeRequest !== true &&
         (candidate.outgoingRequestKind !== "heartbeat" ||
           candidate.pathname !== "/_agent-native/browser-sessions" ||
@@ -1597,10 +1617,11 @@ const pendingOutgoingAbortPollMs = 10;
 
 // A failure held until frame navigation order is known (or the abort window
 // expires) that is already tied to this warning's request: main-frame document,
-// same origin, retired session, no competitor.
+// same origin, retired session, no competitor, and within the warning's window.
 function isPendingOutgoingAbortForWarning(
   candidate: WatchedRequestNavigationCandidate,
   requestKind: "poll" | "heartbeat",
+  evaluationDelayMs: number,
 ) {
   return (
     candidate.pendingOutgoingAbort === true &&
@@ -1613,7 +1634,10 @@ function isPendingOutgoingAbortForWarning(
     candidate.requestSessionId !== null &&
     candidate.requestSessionId === candidate.retiredSessionId &&
     candidate.competingSameTypeRequest !== true &&
-    candidate.outgoingAbortWarningAgeMs !== undefined
+    isOutgoingAbortWithinWarningWindow(
+      candidate.outgoingAbortWarningAgeMs,
+      evaluationDelayMs,
+    )
   );
 }
 
@@ -1630,17 +1654,18 @@ export async function isExpectedSaveReloadBrowserSessionConsoleErrorAfterGrace(
     await new Promise<void>((resolve) =>
       setTimeout(resolve, retiredBrowserSessionPollConsoleGraceMs),
     );
-    // The pending decision is made at frame commit or when the abort window
-    // closes (one ms after it, see scheduleOutgoingAbortFinalization).
+    // The pending decision is made at frame commit or by the finalizer timer
+    // (scheduleOutgoingAbortFinalization); the cap only bounds a lost one.
     for (;;) {
+      const loopDelayMs = Math.max(0, Date.now() - warnedAt);
       const pendingAgesMs = getCandidates()
         .filter((candidate) =>
-          isPendingOutgoingAbortForWarning(candidate, requestKind),
+          isPendingOutgoingAbortForWarning(candidate, requestKind, loopDelayMs),
         )
         .map((candidate) => candidate.outgoingAbortWarningAgeMs ?? 0);
       if (pendingAgesMs.length === 0) break;
       const remainingMs =
-        outgoingBrowserSessionAbortWindowMs + 2 - Math.max(...pendingAgesMs);
+        pendingOutgoingAbortWaitCapMs - Math.max(...pendingAgesMs);
       if (remainingMs <= 0) break;
       await new Promise<void>((resolve) =>
         setTimeout(resolve, Math.min(pendingOutgoingAbortPollMs, remainingMs)),
@@ -3121,7 +3146,7 @@ export async function runAuthoringFuzz(
     const timer = setTimeout(() => {
       pendingOutgoingAbortTimers.delete(timer);
       finalizePendingOutgoingAborts();
-    }, outgoingBrowserSessionAbortWindowMs + 1);
+    }, outgoingAbortFinalizationDelayMs);
     pendingOutgoingAbortTimers.add(timer);
   };
   const clearOutgoingAbortTimers = () => {
