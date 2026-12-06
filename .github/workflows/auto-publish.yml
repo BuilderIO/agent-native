@@ -298,7 +298,7 @@ jobs:
 
       - name: Build all packages
         if: steps.snapshot.outputs.changed == 'true'
-        run: pnpm -r build
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full
 
       - name: Publish nightly packages sequentially
         if: steps.snapshot.outputs.changed == 'true'
@@ -432,7 +432,7 @@ jobs:
           done
 
       - name: Build all packages
-        run: pnpm -r build
+        run: node --experimental-strip-types scripts/ci-build-workspaces.ts --full
 
       - name: Publish dev snapshot packages sequentially
         id: publish
