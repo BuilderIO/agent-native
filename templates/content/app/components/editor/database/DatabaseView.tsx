@@ -361,6 +361,7 @@ import {
   type PreviewDocumentSaveDeferred,
   type PreviewDocumentSaveSuccess,
 } from "../previewDocumentSaveController";
+import { afterNextPaint } from "./after-next-paint";
 import {
   builderSourceContinuationKey,
   builderSourceRowFetchStatus,
@@ -16693,9 +16694,9 @@ export function ColumnHeaderMenuContent({
   ).length;
   const quickFilters = databaseQuickFilterOptionsForColumn(propertyType);
   const changeSorts = (next: DatabaseSort[]) =>
-    startTransition(() => onSortsChange(next));
+    afterNextPaint(() => onSortsChange(next));
   const changeFilters = (next: DatabaseFilter[]) =>
-    startTransition(() => onFiltersChange(next));
+    afterNextPaint(() => onFiltersChange(next));
 
   return (
     <DropdownMenuContent align="start" className="w-56">

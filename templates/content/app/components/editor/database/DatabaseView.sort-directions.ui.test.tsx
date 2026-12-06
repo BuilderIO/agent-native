@@ -101,9 +101,11 @@ describe("sort directions named for the column", () => {
     expect(menuItemTexts()).not.toContain("Sort ascending");
 
     await click(menuItem("New → old"));
-    expect(latest.sorts).toEqual([
-      { key: "due", label: "Due", direction: "desc" },
-    ]);
+    await vi.waitFor(() =>
+      expect(latest.sorts).toEqual([
+        { key: "due", label: "Due", direction: "desc" },
+      ]),
+    );
   });
 
   it("names a checkbox sort's direction in the Sort menu and its hint", async () => {
