@@ -4441,6 +4441,20 @@ describe("production Netlify site concurrency guard", () => {
     assert.match(String(deploy?.if), /needs\.migrate\.result == 'success'/);
     assert.equal((jobs.migrate.with as Workflow).migration_only, true);
     const steps = (ownership?.steps as Array<Workflow>).filter(Boolean);
+    const sourceCheckout = steps.find((step) => {
+      const withValues = step.with as Workflow | undefined;
+      return withValues?.ref === "${{ inputs.source_ref || github.sha }}";
+    });
+    assert(sourceCheckout);
+    assert.deepEqual(
+      String((sourceCheckout.with as Workflow)["sparse-checkout"])
+        .split(/\s+/)
+        .filter(Boolean),
+      [
+        "scripts/netlify-production-sites.json",
+        "scripts/netlify-api-request.ts",
+      ],
+    );
     const disable = steps.find(
       (step) =>
         step.name === "Disable the docs site's Git-connected Netlify builds",

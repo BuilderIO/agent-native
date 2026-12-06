@@ -280,7 +280,9 @@ jobs:
         with:
           ref: ${{ inputs.source_ref || github.sha }}
           fetch-depth: 1
-          sparse-checkout: scripts/netlify-production-sites.json
+          sparse-checkout: |
+            scripts/netlify-production-sites.json
+            scripts/netlify-api-request.ts
           sparse-checkout-cone-mode: false
 
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
