@@ -15,7 +15,7 @@ export const DECKS_HOME_READ_ONLY_TARGET = {
     },
     {
       expectVisible:
-        ".d2-folders-list, [data-testid=\"sidebar-folders-empty-state\"]",
+        '.d2-folders-list, [data-testid="sidebar-folders-empty-state"]',
     },
     { expectVisible: `${SUGGESTED} .d2-template-grid` },
     { expectHidden: '[role="alert"]:has-text("Could not load folders")' },
