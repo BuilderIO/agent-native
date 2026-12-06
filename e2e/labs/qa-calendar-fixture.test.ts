@@ -42,15 +42,15 @@ try {
 }
 
 function fixtureHelper() {
-  assert.equal(typeof prepareCalendarQaFixture, "function");
-  return prepareCalendarQaFixture!;
+  assert.ok(prepareCalendarQaFixture);
+  return prepareCalendarQaFixture;
 }
 
 await test("prepares writable Calendar-2 targets and skips unrelated or read-only targets", () => {
-  assert.equal(typeof shouldPrepareCalendarQaFixture, "function");
-  assert.equal(shouldPrepareCalendarQaFixture!("calendar-2", false), true);
-  assert.equal(shouldPrepareCalendarQaFixture!("calendar-2", true), false);
-  assert.equal(shouldPrepareCalendarQaFixture!("forms-2", false), false);
+  assert.ok(shouldPrepareCalendarQaFixture);
+  assert.equal(shouldPrepareCalendarQaFixture("calendar-2", false), true);
+  assert.equal(shouldPrepareCalendarQaFixture("calendar-2", true), false);
+  assert.equal(shouldPrepareCalendarQaFixture("forms-2", false), false);
 });
 
 await test("seeds an empty QA account using its display time zone and reloads", async () => {
