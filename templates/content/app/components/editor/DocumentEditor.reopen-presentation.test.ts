@@ -1,0 +1,181 @@
+// @vitest-environment happy-dom
+
+import type { ResourceSuggestion } from "@agent-native/core/review";
+import { nfmToDoc } from "@shared/nfm";
+import { Editor } from "@tiptap/core";
+import { describe, expect, it } from "vitest";
+
+import {
+  documentEditorSuggestionPresentations,
+  reopenedSuggestionPresentations,
+  reopenedSuggestionsAwaitingHighlight,
+} from "./DocumentEditor";
+import { markdownSuggestionOperation } from "./suggestions/markdown-operation";
+import {
+  createVisualEditorExtensions,
+  suggestionHighlightSpec,
+} from "./VisualEditor";
+import type { VisualEditorSuggestion } from "./VisualEditor";
+
+function defined<T>(value: T | null | undefined): T {
+  if (value === null || value === undefined) throw new Error("Missing value");
+  return value;
+}
+
+const suggestedOn = "Volunteers meet every Thursday evening.\n\nBring gloves.";
+const acceptedWithLaterTyping =
+  "Volunteers meet every Friday evening.\n\nBring gloves. Bring a hat.";
+const restoredByUndo =
+  "Volunteers meet every Thursday evening.\n\nBring gloves. Bring a hat.";
+const editedSinceByOthers =
+  "Volunteers meet every Sunday evening.\n\nBring gloves. Bring a hat.";
+
+const reopened = {
+  id: "reopened",
+  status: "pending",
+  revision: 3,
+  baseRevision: "revision",
+  operations: [
+    defined(
+      markdownSuggestionOperation(
+        suggestedOn,
+        suggestedOn.replace("Thursday", "Friday"),
+      ),
+    ),
+  ],
+} as ResourceSuggestion;
+
+const reopenedOnAcceptedPage = {
+  ids: ["reopened"],
+  pageBeforeReopen: acceptedWithLaterTyping,
+};
+
+function presentationsOn(page: string, suggestions: ResourceSuggestion[]) {
+  return documentEditorSuggestionPresentations({
+    savedSuggestions: suggestions,
+    drafts: [],
+    currentMarkdown: page,
+    editingSuggestionId: null,
+    pendingSuggestionId: null,
+    transitions: new Map(),
+  });
+}
+
+function editorOn(page: string) {
+  return new Editor({
+    extensions: createVisualEditorExtensions(),
+    content: nfmToDoc(page),
+  });
+}
+
+function highlightedText(
+  editor: Editor,
+  presentations: VisualEditorSuggestion[],
+) {
+  return presentations.map((presentation) => {
+    const spec = suggestionHighlightSpec(editor.state.doc, presentation);
+    return spec ? editor.state.doc.textBetween(spec.from, spec.to) : null;
+  });
+}
+
+describe("a suggestion Ctrl+Z reopened", () => {
+  it("is drawn on the restored words before the Page it's measured on has them", () => {
+    const ordinary = presentationsOn(acceptedWithLaterTyping, [reopened]);
+    expect(ordinary).toEqual([]);
+
+    const presentations = reopenedSuggestionPresentations(
+      ordinary,
+      [reopened],
+      reopenedOnAcceptedPage,
+      acceptedWithLaterTyping,
+    );
+    expect(presentations.length).toBeGreaterThan(0);
+    expect(
+      presentations.every(
+        (presentation) =>
+          presentation.id === "reopened" &&
+          presentation.presentation === "canonical",
+      ),
+    ).toBe(true);
+
+    const restoredEditor = editorOn(restoredByUndo);
+    const acceptedEditor = editorOn(acceptedWithLaterTyping);
+    try {
+      expect(highlightedText(restoredEditor, presentations)).toEqual(["Thurs"]);
+      expect(highlightedText(acceptedEditor, presentations)).toEqual([null]);
+    } finally {
+      restoredEditor.destroy();
+      acceptedEditor.destroy();
+    }
+  });
+
+  it("is drawn as usual once the Page has the restored words", () => {
+    const ordinary = presentationsOn(restoredByUndo, [reopened]);
+    expect(ordinary.length).toBeGreaterThan(0);
+    expect(
+      reopenedSuggestionPresentations(
+        ordinary,
+        [reopened],
+        reopenedOnAcceptedPage,
+        restoredByUndo,
+      ),
+    ).toBe(ordinary);
+  });
+
+  it("isn't drawn from its before-text once the Page has changed", () => {
+    const ordinary = presentationsOn(editedSinceByOthers, [reopened]);
+    expect(ordinary).toEqual([]);
+    expect(
+      reopenedSuggestionPresentations(
+        ordinary,
+        [reopened],
+        reopenedOnAcceptedPage,
+        editedSinceByOthers,
+      ),
+    ).toBe(ordinary);
+  });
+
+  it("only draws the suggestions the last Ctrl+Z reopened", () => {
+    const ordinary = presentationsOn(acceptedWithLaterTyping, [reopened]);
+    expect(
+      reopenedSuggestionPresentations(
+        ordinary,
+        [reopened],
+        { ids: ["other"], pageBeforeReopen: acceptedWithLaterTyping },
+        acceptedWithLaterTyping,
+      ),
+    ).toBe(ordinary);
+    expect(
+      reopenedSuggestionPresentations(
+        ordinary,
+        [reopened],
+        null,
+        acceptedWithLaterTyping,
+      ),
+    ).toBe(ordinary);
+  });
+
+  it("isn't drawn once it's decided again", () => {
+    const ordinary = presentationsOn(acceptedWithLaterTyping, []);
+    expect(
+      reopenedSuggestionPresentations(
+        ordinary,
+        [{ ...reopened, status: "accepted" }],
+        reopenedOnAcceptedPage,
+        acceptedWithLaterTyping,
+      ),
+    ).toBe(ordinary);
+  });
+
+  it("keeps its card back until the editor has drawn it, while the undo runs", () => {
+    expect([
+      ...reopenedSuggestionsAwaitingHighlight(true, ["a", "b"], ["a"]),
+    ]).toEqual(["b"]);
+    expect([
+      ...reopenedSuggestionsAwaitingHighlight(true, ["a", "b"], null),
+    ]).toEqual(["a", "b"]);
+    expect(
+      reopenedSuggestionsAwaitingHighlight(false, ["a", "b"], []).size,
+    ).toBe(0);
+  });
+});

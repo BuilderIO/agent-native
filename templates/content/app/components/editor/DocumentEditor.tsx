@@ -1234,6 +1234,45 @@ export function queuedAcceptedPresentations(
   );
 }
 
+export type ReopenedSuggestions = {
+  ids: readonly string[];
+  pageBeforeReopen: string;
+};
+
+export function reopenedSuggestionPresentations(
+  presentations: VisualEditorSuggestion[],
+  suggestions: readonly Pick<
+    ResourceSuggestion,
+    "id" | "status" | "operations"
+  >[],
+  reopened: ReopenedSuggestions | null,
+  page: string,
+): VisualEditorSuggestion[] {
+  if (!reopened || reopened.pageBeforeReopen !== page) return presentations;
+  const placed = new Set(presentations.map((presentation) => presentation.id));
+  const drawn = suggestions.flatMap((suggestion) => {
+    if (!reopened.ids.includes(suggestion.id) || placed.has(suggestion.id))
+      return [];
+    const before = suggestion.operations[0]?.before as
+      | { markdown?: unknown }
+      | undefined;
+    return typeof before?.markdown === "string"
+      ? suggestionPresentations(suggestion, before.markdown)
+      : [];
+  });
+  return drawn.length ? [...presentations, ...drawn] : presentations;
+}
+
+export function reopenedSuggestionsAwaitingHighlight(
+  reopening: boolean,
+  reopenedIds: readonly string[],
+  anchoredIds: readonly string[] | null,
+): ReadonlySet<string> {
+  return new Set(
+    reopening ? reopenedIds.filter((id) => !anchoredIds?.includes(id)) : [],
+  );
+}
+
 export function queuedDecisionTransition(
   queued: readonly QueuedSuggestionDecision[],
 ) {
@@ -3662,6 +3701,8 @@ function PageEditorSessionBody({
   const [locallyCreatedSuggestions, setLocallyCreatedSuggestions] = useState<
     ResourceSuggestion[]
   >([]);
+  const [reopenedSuggestions, setReopenedSuggestions] =
+    useState<ReopenedSuggestions | null>(null);
   const [utilityPanel, setUtilityPanel] = useState<DocumentUtilityPanel>(null);
   const [commentsBrowseOpen, setCommentsBrowseOpen] = useState(false);
   // The thread whose text Show uncovered by moving Discussion aside, on a
@@ -8925,7 +8966,14 @@ function PageEditorSessionBody({
       }
     }
     const presentations = replaceAcceptedSuggestionPresentations(
-      ordinaryPresentations,
+      reopenedSuggestionPresentations(
+        ordinaryPresentations,
+        displaySavedSuggestions.filter(
+          (suggestion) => suggestion.id !== editingSuggestionId,
+        ),
+        reopenedSuggestions,
+        currentMarkdown,
+      ),
       [
         ...acceptedPresentations,
         ...queuedAcceptedPresentations(queuedDecisions),
@@ -8949,17 +8997,36 @@ function PageEditorSessionBody({
     suggestionDraft,
     documentId,
     renderedSuggestionTransitions,
+    reopenedSuggestions,
   ]);
+  const reopenedAwaitingHighlight = useMemo(
+    () =>
+      reopenedSuggestionsAwaitingHighlight(
+        reopeningAccept,
+        reopenedSuggestions?.ids ?? [],
+        anchoredSuggestionIds,
+      ),
+    [anchoredSuggestionIds, reopenedSuggestions, reopeningAccept],
+  );
   const sidebarSuggestions = useMemo(() => {
-    if (sessionSuggestionVisuals.length === 0) return displaySavedSuggestions;
+    const shown = reopenedAwaitingHighlight.size
+      ? displaySavedSuggestions.filter(
+          (suggestion) => !reopenedAwaitingHighlight.has(suggestion.id),
+        )
+      : displaySavedSuggestions;
+    if (sessionSuggestionVisuals.length === 0) return shown;
     const editing = new Map(
       sessionSuggestionVisuals.map((visual) => [visual.id, visual.operations]),
     );
-    return displaySavedSuggestions.map((suggestion) => {
+    return shown.map((suggestion) => {
       const operations = editing.get(suggestion.id);
       return operations ? { ...suggestion, operations } : suggestion;
     });
-  }, [displaySavedSuggestions, sessionSuggestionVisuals]);
+  }, [
+    displaySavedSuggestions,
+    reopenedAwaitingHighlight,
+    sessionSuggestionVisuals,
+  ]);
 
   useEffect(() => {
     void setClientAppState(
@@ -11506,6 +11573,9 @@ function PageEditorSessionBody({
     );
   };
   const reopenAcceptInEditor = async (accept: UndoableAccept) => {
+    const pageBeforeReopen =
+      pendingSuggestionDecisionContent ??
+      (isSuggesting ? suggestionDraft : document.content);
     focusAfterReopenRef.current =
       editorSelectionControllerRef.current?.captureTextSelection() ?? null;
     reopeningAcceptRef.current = true;
@@ -11542,13 +11612,18 @@ function PageEditorSessionBody({
               ? t("editor.suggestionUndoAcceptDecidedAgain")
               : (actionErrorMessage(failure.error) ?? t("empty.genericError")),
         });
-      if (reopened.length)
+      if (reopened.length) {
         setLocallyCreatedSuggestions((current) => {
           const byId = new Map(current.map((item) => [item.id, item]));
           for (const suggestion of reopened)
             byId.set(suggestion.id, suggestion);
           return [...byId.values()];
         });
+        setReopenedSuggestions({
+          ids: reopened.map((suggestion) => suggestion.id),
+          pageBeforeReopen,
+        });
+      }
       void suggestionsQuery.refetch();
       void queryClient.invalidateQueries({
         queryKey: [
