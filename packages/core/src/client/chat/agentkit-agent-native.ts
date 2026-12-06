@@ -1094,6 +1094,7 @@ function orderMessagesByDurableSequence(
   durableMessages: AgentMessage[],
   durableIndexById: Map<string, number>,
   durableIdBySnapshotId: Map<string, string>,
+  durableIdBeforeSnapshotId: Map<string, string>,
 ): AgentMessage[] {
   const messageByDurableId = new Map(
     missingMessages.map((message) => [message.id, message]),
@@ -1142,8 +1143,19 @@ function orderMessagesByDurableSequence(
     const message = snapshotMessages[index]!;
     if (durableIndexBySnapshotId.has(message.id)) continue;
 
-    let insertionIndex: number | undefined;
-    for (let next = index + 1; next < snapshotMessages.length; next += 1) {
+    const precedingDurableId = durableIdBeforeSnapshotId.get(message.id);
+    const precedingDurableIndex = precedingDurableId
+      ? durableIndexById.get(precedingDurableId)
+      : undefined;
+    let insertionIndex =
+      precedingDurableIndex === undefined
+        ? undefined
+        : precedingDurableIndex + 1;
+    for (
+      let next = index + 1;
+      insertionIndex === undefined && next < snapshotMessages.length;
+      next += 1
+    ) {
       const durableIndex = durableIndexBySnapshotId.get(
         snapshotMessages[next]!.id,
       );
@@ -1395,6 +1407,41 @@ function reconcileDurableMessages(
     candidates.push(message);
     snapshotAssistantsByRun.set(runId, candidates);
   }
+  const continuedSnapshotIds = new Set<string>();
+  const durableIdBeforeSnapshotId = new Map<string, string>();
+  for (const message of messages) {
+    if (message.role !== "assistant") continue;
+    const writerRunIds = [...assistantIdsByRun].flatMap(([runId, ids]) =>
+      ids.size === 1 && ids.has(message.id) ? [runId] : [],
+    );
+    const finisherRunIds = writerRunIds.filter(
+      (runId) =>
+        completedAssistantIdsByRun.get(runId)?.has(message.id) &&
+        runs?.some((run) => run.id === runId && run.status === "completed"),
+    );
+    const pausedReplies = writerRunIds.flatMap((runId) => {
+      const reply = durableByRun.get(runId);
+      return !finisherRunIds.includes(runId) &&
+        reply?.role === "assistant" &&
+        reply.status === "complete" &&
+        durableRunIds(reply).length === 1 &&
+        !representedDurableAssistantIds.has(reply.id)
+        ? [reply]
+        : [];
+    });
+    const pausedReply = pausedReplies.at(0);
+    if (
+      finisherRunIds.length === 0 ||
+      pausedReplies.length !== 1 ||
+      !pausedReply
+    ) {
+      continue;
+    }
+    continuedSnapshotIds.add(message.id);
+    if (!textOf(message.parts).startsWith(textOf(pausedReply.parts))) {
+      durableIdBeforeSnapshotId.set(message.id, pausedReply.id);
+    }
+  }
   for (const [runId, candidates] of snapshotAssistantsByRun) {
     const durableReply = durableByRun.get(runId);
     const snapshotReply = candidates[0];
@@ -1425,7 +1472,8 @@ function reconcileDurableMessages(
       snapshotText.length > 0 &&
       durableText.length > 0 &&
       snapshotText !== durableText &&
-      !representedDurableAssistantIds.has(durableReply.id)
+      !representedDurableAssistantIds.has(durableReply.id) &&
+      !continuedSnapshotIds.has(snapshotReply.id)
     ) {
       supersededSnapshotMessageIds.add(snapshotReply.id);
     }
@@ -1629,6 +1677,7 @@ function reconcileDurableMessages(
     durable,
     durableIndexById,
     durableIdBySnapshotId,
+    durableIdBeforeSnapshotId,
   );
   const reconciledMessages = projectedMessages.map((message) => {
     if (message.role === "user") {
@@ -1642,6 +1691,15 @@ function reconcileDurableMessages(
       return withRefusedTurnMetadata(reconciled, stored);
     }
     if (message.role !== "assistant") return message;
+    const pausedReplyId = durableIdBeforeSnapshotId.get(message.id);
+    const messageRunId = snapshotRunId(message);
+    if (
+      pausedReplyId &&
+      messageRunId &&
+      durableByRun.get(messageRunId)?.id === pausedReplyId
+    ) {
+      return message;
+    }
     const representedRootId = rootMessageIdsBySnapshotMessageId.get(message.id);
     const representedRoot = representedRootId
       ? durableById.get(representedRootId)
