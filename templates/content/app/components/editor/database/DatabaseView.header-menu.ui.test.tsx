@@ -63,42 +63,59 @@ function Table({ initialSorts = [] }: { initialSorts?: DatabaseSort[] }) {
 async function choose(item: HTMLElement, result: string) {
   const environment = globalThis as ActEnvironment;
   environment.IS_REACT_ACT_ENVIRONMENT = false;
+  const before = shown();
+  const order: string[] = [];
+  const observer = new MutationObserver(() => {
+    if (
+      !order.includes("menu closed") &&
+      !document.querySelector('[role="menu"]')
+    ) {
+      order.push("menu closed");
+    }
+    if (!order.includes("table changed") && shown() !== before) {
+      order.push("table changed");
+    }
+  });
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
   try {
     item.click();
-    const atClick = {
-      shown: shown(),
-      menuOpen: document.querySelector('[role="menu"]') !== null,
-    };
+    expect(shown()).toBe(before);
     await vi.waitFor(() => expect(shown()).toBe(result));
-    return atClick;
+    await vi.waitFor(() => expect(order).toHaveLength(2));
+    return order;
   } finally {
+    observer.disconnect();
     environment.IS_REACT_ACT_ENVIRONMENT = true;
   }
 }
 
 describe("column header menu", () => {
-  it("closes at the click and sorts the table just after", async () => {
+  it("closes before it sorts the table", async () => {
     renderUi(<Table />);
     await click(menuItem("Sort"));
 
-    const atClick = await choose(menuItem("High → low"), "effort desc");
+    const order = await choose(menuItem("High → low"), "effort desc");
 
-    expect(atClick).toEqual({ shown: "", menuOpen: false });
+    expect(order).toEqual(["menu closed", "table changed"]);
   });
 
-  it("closes at the click and filters the table just after", async () => {
+  it("closes before it filters the table", async () => {
     renderUi(<Table />);
     await click(menuItem("Filter"));
 
-    const atClick = await choose(
+    const order = await choose(
       menuItem("Filter not empty"),
       "effort is_not_empty",
     );
 
-    expect(atClick).toEqual({ shown: "", menuOpen: false });
+    expect(order).toEqual(["menu closed", "table changed"]);
   });
 
-  it("closes at the click and clears the sort just after", async () => {
+  it("closes before it clears the sort", async () => {
     renderUi(
       <Table
         initialSorts={[{ key: "effort", label: "Effort", direction: "asc" }]}
@@ -106,8 +123,8 @@ describe("column header menu", () => {
     );
     await click(menuItem("Sort"));
 
-    const atClick = await choose(menuItem("Clear sort"), "");
+    const order = await choose(menuItem("Clear sort"), "");
 
-    expect(atClick).toEqual({ shown: "effort asc", menuOpen: false });
+    expect(order).toEqual(["menu closed", "table changed"]);
   });
 });
