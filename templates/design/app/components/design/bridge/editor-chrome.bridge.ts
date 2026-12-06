@@ -7841,6 +7841,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     lastShieldModifierCycleTarget = null;
   }
   var hoveredSpacingHandleKey = "";
+  var spacingPreviewKind = "";
   var spacingHoverClearTimer: ReturnType<typeof setTimeout> | null = null;
   var lastSpacingPointerPoint: { x: number; y: number } | null = null;
   var spacingHandleStateByKey: Record<string, { value: number }> = {};
@@ -10815,10 +10816,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     handles: ({
       key: string;
       groupKey: string;
+      kind: string;
     } | null)[],
   ): Record<string, boolean> {
     var hoverGroupKeys: Record<string, boolean> = {};
     if (spacingDrag) return hoverGroupKeys;
+    if (spacingPreviewKind) {
+      handles.forEach(function (handle) {
+        if (handle && handle.kind === spacingPreviewKind)
+          hoverGroupKeys[handle.groupKey] = true;
+      });
+    }
     var hoveredKey = hoveredSpacingHandleKey;
     if (!hoveredKey) return hoverGroupKeys;
     var handleByKey: Record<string, { groupKey: string }> = {};
@@ -31569,6 +31577,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       setHighlightOverlayStyle(
         e.data.passiveSelectionStyle === "soft" ? "soft" : "default",
       );
+      return;
+    }
+    if (e.data.type === "set-spacing-preview") {
+      spacingPreviewKind =
+        e.data.kind === "margin" || e.data.kind === "padding"
+          ? e.data.kind
+          : "";
+      if (selectedEl) updateSpacingOverlay(selectedEl);
       return;
     }
     if (e.data.type === "set-selection-chrome-hidden") {

@@ -943,7 +943,6 @@ export default {
       urlPlaceholder: "/plans または http://localhost:5173/plans",
       update: "更新",
       chooseLocalApp: "ローカルアプリを選択",
-      remove: "ページを削除",
     },
     strokeSettings: {
       sides: "線の辺",
@@ -1957,17 +1956,11 @@ export default {
     pendingVisualStyles: {
       applyAria: "保留中のビジュアルスタイル編集を適用",
       applyButton: "スタイルを適用",
-      applySharedEdits: "編集内容を適用",
-      reviewSuggestion: "提案を確認",
-      previewLabel: "保留中のビジュアルプレビュー",
-      applyDesignUpdates: "デザインの更新を適用",
-      applying: "適用中…",
-      verifying: "ソースとランタイムを検証中…",
-      retryWithAgent: "ソース検証を再試行",
+      previewLabel: "ビジュアル編集",
+      description: "変更をソースに適用",
+      applyDesignUpdates: "適用",
       copyPrompt: "エージェントにプロンプトをコピー",
-      copyAgentPrompt: "エージェントプロンプトをコピー",
-      copyFullPrompt: "完全なプロンプトをコピー",
-      clearEdits: "編集をクリア",
+      clearEdits: "破棄",
       abortPreview: "プレビューを中止して操作",
       agentMessage:
         "保留中のビジュアルスタイル編集をソースに適用してください。",
@@ -2260,8 +2253,6 @@ export default {
     resizeScreens: "ページセクションのサイズを変更",
     thumbnail: "サムネイル",
     addScreen: "ページを追加",
-    blankPage: "空白のページ",
-    pageFromApp: "アプリから…",
     deletePageTitle: "ページを削除",
     deletePageDescription:
       "{{name}} とそこにある {{count}} 個のフレームが削除されます。",

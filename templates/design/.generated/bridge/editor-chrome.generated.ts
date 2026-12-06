@@ -8049,6 +8049,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       lastShieldModifierCycleTarget = null;
     }
     var hoveredSpacingHandleKey = "";
+    var spacingPreviewKind = "";
     var spacingHoverClearTimer = null;
     var lastSpacingPointerPoint = null;
     var spacingHandleStateByKey = {};
@@ -10127,6 +10128,12 @@ export const editorChromeBridgeScript: string = `"use strict";
     function hoverSpacingGroupKeys(handles) {
       var hoverGroupKeys = {};
       if (spacingDrag) return hoverGroupKeys;
+      if (spacingPreviewKind) {
+        handles.forEach(function(handle) {
+          if (handle && handle.kind === spacingPreviewKind)
+            hoverGroupKeys[handle.groupKey] = true;
+        });
+      }
       var hoveredKey = hoveredSpacingHandleKey;
       if (!hoveredKey) return hoverGroupKeys;
       var handleByKey = {};
@@ -25958,6 +25965,11 @@ export const editorChromeBridgeScript: string = `"use strict";
         setHighlightOverlayStyle(
           e.data.passiveSelectionStyle === "soft" ? "soft" : "default"
         );
+        return;
+      }
+      if (e.data.type === "set-spacing-preview") {
+        spacingPreviewKind = e.data.kind === "margin" || e.data.kind === "padding" ? e.data.kind : "";
+        if (selectedEl) updateSpacingOverlay(selectedEl);
         return;
       }
       if (e.data.type === "set-selection-chrome-hidden") {

@@ -1305,10 +1305,13 @@ test("keyboard shortcuts dialog opens without remounting the overview iframe", a
     name: "Search keyboard shortcuts",
   });
   await expect(search).toBeFocused();
+  await dialog.evaluate((el) =>
+    Promise.all(el.getAnimations().map((animation) => animation.finished)),
+  );
   const dialogBox = await dialog.boundingBox();
   const viewport = page.viewportSize()!;
-  expect(dialogBox?.width).toBeLessThanOrEqual(760);
-  expect(dialogBox?.width).toBeGreaterThanOrEqual(700);
+  // oracle-change: the split dialog settles at its 48rem max width; the old 700-760 band only held mid-animation.
+  expect(dialogBox?.width).toBe(768);
   expect(
     Math.abs(dialogBox!.x + dialogBox!.width / 2 - viewport.width / 2),
   ).toBeLessThanOrEqual(1);

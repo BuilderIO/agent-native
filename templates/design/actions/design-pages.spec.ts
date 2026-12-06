@@ -3,7 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   assertAccess: vi.fn(),
   pages: [] as Array<{ id: string; name: string; position: number }>,
-  files: [] as Array<{ pageId: string | null }>,
+  files: [] as Array<{
+    id: string;
+    filename: string;
+    pageId: string | null;
+  }>,
+  deletedFileIds: [] as unknown[],
   deleted: 0,
 }));
 
@@ -12,6 +17,7 @@ vi.mock("@agent-native/core/sharing", () => ({
 }));
 vi.mock("drizzle-orm", () => ({
   and: (...parts: unknown[]) => parts,
+  inArray: (_column: unknown, values: unknown[]) => values,
   eq: (column: unknown, value: unknown) => ({ column, value }),
 }));
 vi.mock("../server/lib/design-pages.js", async () => ({
@@ -27,6 +33,8 @@ vi.mock("../server/lib/design-pages.js", async () => ({
 vi.mock("../server/db/index.js", () => ({
   schema: {
     designFiles: {
+      id: "designFiles.id",
+      filename: "designFiles.filename",
       pageId: "designFiles.pageId",
       designId: "designFiles.designId",
     },
@@ -35,8 +43,9 @@ vi.mock("../server/db/index.js", () => ({
   getDb: () => ({
     select: () => ({ from: () => ({ where: async () => mocks.files }) }),
     delete: () => ({
-      where: async () => {
+      where: async (condition: unknown) => {
         mocks.deleted += 1;
+        mocks.deletedFileIds.push(condition);
       },
     }),
     update: () => ({ set: () => ({ where: async () => undefined }) }),
@@ -54,6 +63,7 @@ beforeEach(() => {
   ];
   mocks.files = [];
   mocks.deleted = 0;
+  mocks.deletedFileIds = [];
 });
 
 describe("delete-design-page", () => {
@@ -72,15 +82,26 @@ describe("delete-design-page", () => {
   });
 
   it("refuses a page that still holds frames, counting unassigned ones on the first page", async () => {
-    mocks.files = [{ pageId: null }];
+    mocks.files = [{ id: "f1", filename: "index.html", pageId: null }];
     await expect(
       deletePage.run({ designId: "d", pageId: "p1" }),
     ).rejects.toThrow();
-    mocks.files = [{ pageId: "p2" }];
+    mocks.files = [{ id: "f2", filename: "docs.html", pageId: "p2" }];
     await expect(
       deletePage.run({ designId: "d", pageId: "p2" }),
     ).rejects.toThrow();
     expect(mocks.deleted).toBe(0);
+  });
+
+  it("deletes a page whose only file is its own board, along with that board", async () => {
+    mocks.files = [
+      { id: "b1", filename: "__board__.html", pageId: null },
+      { id: "b2", filename: "__board__-p2.html", pageId: "p2" },
+    ];
+    await deletePage.run({ designId: "d", pageId: "p2" });
+    expect(mocks.deleted).toBe(2);
+    expect(JSON.stringify(mocks.deletedFileIds[0])).toContain("b2");
+    expect(JSON.stringify(mocks.deletedFileIds[0])).not.toContain("b1");
   });
 });
 

@@ -23,6 +23,7 @@ const mocks = vi.hoisted(() => {
     deleteOrg: mutation(),
     setVisualIdentity: mutation(),
     members: [] as Array<{ email: string; role: string; name?: string }>,
+    isWorkspace: false,
   };
 });
 
@@ -35,6 +36,7 @@ const ENGLISH: Record<string, string> = {
   "agentChat.settingsOrg.members.roleFor": "Role for {{name}}",
   "agentChat.settingsOrg.members.moreActions": "More actions for {{name}}",
   "agentChat.settingsOrg.auth.view": "View",
+  "agentChat.chatFirst.createApp": "Create app",
 };
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -89,7 +91,7 @@ vi.mock("../AppsAccessSection.js", () => ({
 
 vi.mock("../workspace-app-links.js", () => ({
   useOrgSwitcherAppLinks: () => ({
-    isWorkspace: false,
+    isWorkspace: mocks.isWorkspace,
     dispatchAllAppsHref: "/apps",
   }),
 }));
@@ -171,6 +173,7 @@ describe("Organization settings pages", () => {
     document.body.appendChild(container);
     root = createRoot(container);
     mocks.members = [];
+    mocks.isWorkspace = false;
   });
 
   afterEach(() => {
@@ -467,6 +470,17 @@ describe("Organization settings pages", () => {
   });
 
   describe("Apps", () => {
+    it("offers app creation from the empty workspace app list", () => {
+      mocks.org = orgInfo({ role: "admin" });
+      mocks.isWorkspace = true;
+      render(<OrgAppsPage />);
+
+      const createApp = Array.from(container.querySelectorAll("a")).find(
+        (link) => link.textContent.includes("Create app"),
+      );
+      expect(createApp.getAttribute("href")).toBe("/apps");
+    });
+
     it("renders an app's extra groups after Defaults", () => {
       mocks.org = orgInfo({ role: "admin" });
       render(

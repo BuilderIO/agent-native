@@ -185,8 +185,6 @@ export interface LayersPanelLabels {
   components: string;
   resizeScreens: string;
   addScreen: string;
-  blankPage: string;
-  pageFromApp: string;
   filterLayers: string;
   filterFrames: string;
   filterText: string;
@@ -224,7 +222,6 @@ export interface LayersPanelProps {
   onSearchQueryChange: (query: string) => void;
   onPageSelect?: (id: string) => void;
   onAddPage?: () => void;
-  onAddPageFromApp?: () => void;
   onRenamePage?: (id: string, name: string) => void;
   onDeletePage?: (id: string) => void;
   onExpandedIdsChange: (ids: string[]) => void;
@@ -286,8 +283,6 @@ function defaultLabels(t: ReturnType<typeof useT>): LayersPanelLabels {
     components: t("layersPanel.components"),
     resizeScreens: t("layersPanel.resizeScreens"),
     addScreen: t("layersPanel.addScreen"),
-    blankPage: t("layersPanel.blankPage"),
-    pageFromApp: t("layersPanel.pageFromApp"),
     filterLayers: t("layersPanel.filterLayers"),
     filterFrames: t("layersPanel.filterFrames"),
     filterText: t("layersPanel.filterText"),
@@ -885,7 +880,6 @@ function LayersPanelImpl(
     onSearchQueryChange,
     onPageSelect,
     onAddPage,
-    onAddPageFromApp,
     onRenamePage,
     onDeletePage,
     onExpandedIdsChange,
@@ -1649,48 +1643,14 @@ function LayersPanelImpl(
               expanded={screensExpanded}
               onExpandedChange={setScreensExpanded}
               actions={
-                onAddPageFromApp && onAddPage ? (
-                  <Menu>
-                    <Tooltip>
-                      <TooltipTrigger
-                        render={
-                          <MenuTrigger
-                            render={
-                              <IconButton
-                                type="button"
-                                variant="ghost"
-                                color="gray"
-                                size="md"
-                                data-layers-panel-action="add-page"
-                                aria-label={labels.addScreen}
-                              />
-                            }
-                          />
-                        }
-                      >
-                        <IconPlus aria-hidden="true" />
-                      </TooltipTrigger>
-                      <TooltipPopup>{labels.addScreen}</TooltipPopup>
-                    </Tooltip>
-                    <MenuPopup size="sm" align="end">
-                      <MenuItem onClick={onAddPage}>
-                        {labels.blankPage}
-                      </MenuItem>
-                      <MenuItem onClick={onAddPageFromApp}>
-                        {labels.pageFromApp}
-                      </MenuItem>
-                    </MenuPopup>
-                  </Menu>
-                ) : (
-                  <IconTooltipButton
-                    label={labels.addScreen}
-                    dataAction="add-page"
-                    disabled={!onAddPage}
-                    onClick={onAddPage}
-                  >
-                    <IconPlus aria-hidden="true" />
-                  </IconTooltipButton>
-                )
+                <IconTooltipButton
+                  label={labels.addScreen}
+                  dataAction="add-page"
+                  disabled={!onAddPage}
+                  onClick={onAddPage}
+                >
+                  <IconPlus aria-hidden="true" />
+                </IconTooltipButton>
               }
             >
               <DesignFilePageList
