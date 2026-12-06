@@ -1,13 +1,44 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 
-import { matchesQaUrlExpectation } from "./qa-history-navigation.ts";
+import {
+  matchesQaUrlExpectation,
+  waitForQaUrl,
+} from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
 } from "./qa-read-only.ts";
 const settingsExpectation = String.raw`^/settings/mail-settings-reminders(\?|$)`;
 const importantExpectation = String.raw`^/home\?sample=1&split=important&selected=sample-important-001$`;
+
+await test("passes the app-relative matcher to Playwright's URL wait", async () => {
+  let predicate: ((url: URL) => boolean) | undefined;
+  let timeout: number | undefined;
+  const page = {
+    waitForURL: (
+      matcher: string | RegExp | ((url: URL) => boolean),
+      options?: { timeout?: number },
+    ) => {
+      assert.equal(typeof matcher, "function");
+      predicate = matcher as (url: URL) => boolean;
+      timeout = options?.timeout;
+      return Promise.resolve();
+    },
+  } as unknown as Parameters<typeof waitForQaUrl>[0];
+
+  await waitForQaUrl(page, "mail-2", importantExpectation);
+
+  assert.equal(timeout, 20_000);
+  assert.equal(
+    predicate?.(
+      new URL(
+        "https://labs.agent-native.com/mail-2/home?sample=1&split=important&selected=sample-important-001",
+      ),
+    ),
+    true,
+  );
+});
 
 await test("matches anchored app-relative route patterns", () => {
   for (const href of [

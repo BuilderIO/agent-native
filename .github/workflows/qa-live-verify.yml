@@ -24,7 +24,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: "Preset or app, or JSON {app, ref, path, write, sharedObject, steps, verify, cleanup}; expectUrl is a regex over the app-relative path and query; escape literal metacharacters"
+        description: "Preset/app or JSON {app, ref, path, write, sharedObject, steps, verify, cleanup}; expectUrl is an unanchored regex over app-relative encoded path plus ordered query; escape literal metacharacters such as ?"
         default: "forms-seeded"
       provider:
         description: "Browser provider"

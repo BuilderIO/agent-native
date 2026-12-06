@@ -3,8 +3,10 @@ import type { Page } from "@playwright/test";
 export function matchesQaUrlExpectation(
   url: URL,
   app: string,
-  expectation: string,
+  expectation: string | RegExp,
 ): boolean {
+  const pattern =
+    typeof expectation === "string" ? new RegExp(expectation) : expectation;
   const appPath = `/${app}`;
   const pathname =
     url.pathname === appPath
@@ -12,9 +14,18 @@ export function matchesQaUrlExpectation(
       : url.pathname.startsWith(`${appPath}/`)
         ? url.pathname.slice(appPath.length)
         : null;
-  return (
-    pathname !== null && new RegExp(expectation).test(pathname + url.search)
-  );
+  return pathname !== null && pattern.test(pathname + url.search);
+}
+
+export function waitForQaUrl(
+  page: Pick<Page, "waitForURL">,
+  app: string,
+  expectation: string,
+): Promise<void> {
+  const pattern = new RegExp(expectation);
+  return page.waitForURL((url) => matchesQaUrlExpectation(url, app, pattern), {
+    timeout: 20_000,
+  });
 }
 
 export async function runQaHistoryNavigation(
