@@ -46,14 +46,14 @@ function fixtureHelper() {
   return prepareCalendarQaFixture!;
 }
 
-test("prepares writable Calendar-2 targets and skips unrelated or read-only targets", () => {
+await test("prepares writable Calendar-2 targets and skips unrelated or read-only targets", () => {
   assert.equal(typeof shouldPrepareCalendarQaFixture, "function");
   assert.equal(shouldPrepareCalendarQaFixture!("calendar-2", false), true);
   assert.equal(shouldPrepareCalendarQaFixture!("calendar-2", true), false);
   assert.equal(shouldPrepareCalendarQaFixture!("forms-2", false), false);
 });
 
-test("seeds an empty QA account using its display time zone and reloads", async () => {
+await test("seeds an empty QA account using its display time zone and reloads", async () => {
   let seedInput: unknown;
   const operations: string[] = [];
   const result = await fixtureHelper()({
@@ -85,7 +85,7 @@ test("seeds an empty QA account using its display time zone and reloads", async 
   });
 });
 
-test("uses the browser time zone when no display zone is configured", async () => {
+await test("uses the browser time zone when no display zone is configured", async () => {
   let seedInput: unknown;
   await fixtureHelper()({
     now,
@@ -104,7 +104,7 @@ test("uses the browser time zone when no display zone is configured", async () =
   });
 });
 
-test("fails clearly when fixture seeding leaves no calendar", async () => {
+await test("fails clearly when fixture seeding leaves no calendar", async () => {
   const operations: string[] = [];
   await assert.rejects(
     fixtureHelper()({
@@ -121,7 +121,7 @@ test("fails clearly when fixture seeding leaves no calendar", async () => {
   assert.deepEqual(operations, []);
 });
 
-test("accepts a connected account without adding sample data", async () => {
+await test("accepts a connected account without adding sample data", async () => {
   const result = await fixtureHelper()({
     now,
     displayTimeZone: "UTC",
