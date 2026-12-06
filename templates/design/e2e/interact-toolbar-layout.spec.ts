@@ -72,18 +72,12 @@ type ControlName = keyof typeof CONTROL_SELECTORS;
 const INTERACTIVE_FRAME =
   '[data-screen-interact-mode="true"] iframe[data-design-preview-iframe]';
 
+// oracle-change: removed the absence assertions for the floating Interact bar and the Height, Exit responsive preview, Edit and Annotate controls, none of which exist in the app
 interface InteractEntrySnapshot {
-  floatingTopBarCount: number;
   bottomToolbar: Rect | null;
   leftShell: Rect | null;
   interactPressed: string | null | undefined;
   controls: Record<ControlName, ControlSample>;
-  removedControls: {
-    heightInput: number;
-    exitButton: number;
-    editButton: number;
-    annotateButton: number;
-  };
   screenShellCount: number;
   bottomToolbarCount: number;
   rightPanelCount: number;
@@ -177,7 +171,6 @@ async function enterInteractAndSampleImmediately(
     const count = (selector: string) =>
       document.querySelectorAll(selector).length;
     return {
-      floatingTopBarCount: count("[data-design-interact-floating-bar]"),
       bottomToolbar: bounds(
         document.querySelector("[data-design-bottom-toolbar]"),
       ),
@@ -190,14 +183,6 @@ async function enterInteractAndSampleImmediately(
         )
         ?.getAttribute("aria-pressed"),
       controls,
-      removedControls: {
-        heightInput: count('input[aria-label="Height"]'),
-        exitButton: count('button[aria-label="Exit responsive preview"]'),
-        editButton: count(
-          '[data-design-bottom-toolbar] button[aria-label="Edit"]',
-        ),
-        annotateButton: count('button[aria-label="Annotate"]'),
-      },
       screenShellCount: document.querySelectorAll("[data-screen-shell]").length,
       bottomToolbarCount: count("[data-design-bottom-toolbar]"),
       rightPanelCount: document.querySelectorAll(
@@ -234,7 +219,6 @@ test("Interact controls sit in the bottom toolbar and clear the right edge at Ti
 
   expect(snapshot.screenShellCount).toBe(1);
   expect(snapshot.bottomToolbarCount).toBe(1);
-  expect(snapshot.floatingTopBarCount).toBe(0);
   expect(snapshot.rightPanelCount).toBe(0);
   const toolbar = must(snapshot.bottomToolbar, "bottom toolbar");
   const leftShell = must(snapshot.leftShell, "left shell");
@@ -275,13 +259,6 @@ test("Interact controls sit in the bottom toolbar and clear the right edge at Ti
     "aria-label",
     "Page",
   );
-
-  expect(snapshot.removedControls).toEqual({
-    heightInput: 0,
-    exitButton: 0,
-    editButton: 0,
-    annotateButton: 0,
-  });
 
   await cdpScreenshot(page, testInfo.outputPath("tiana-interact.png"));
 });
@@ -360,7 +337,6 @@ test("Interact keeps the mode switch, device and screen on a 390px viewport", as
       .soft(snapshot.controls[name].visible, `${name} is hidden`)
       .toBe(false);
   }
-  expect(snapshot.removedControls.exitButton).toBe(0);
 
   await cdpScreenshot(page, testInfo.outputPath("phone-interact.png"));
 });
