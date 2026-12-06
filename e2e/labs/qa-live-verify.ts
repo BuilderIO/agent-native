@@ -8,6 +8,7 @@ import {
   readQaBuildEvidence,
   type QaBuildWitness,
 } from "./qa-build-evidence.ts";
+import { qaUrlMatches } from "./qa-expect-url.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import {
   formatQaEmailLinkFailure,
@@ -531,7 +532,7 @@ async function runStep(page: Page, step: Step): Promise<void> {
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   else if ("expectUrl" in s)
-    await page.waitForURL((url) => url.href.includes(s.expectUrl), {
+    await page.waitForURL((url) => qaUrlMatches(url, s.expectUrl), {
       timeout: 20_000,
     });
   else if ("fill" in s)
