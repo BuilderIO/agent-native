@@ -8,7 +8,6 @@ import {
   readQaBuildEvidence,
   type QaBuildWitness,
 } from "./qa-build-evidence.ts";
-import { qaUrlMatches } from "./qa-expect-url.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import {
   formatQaEmailLinkFailure,
@@ -21,6 +20,7 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
+import { qaUrlMatches } from "./qa-expect-url.ts";
 import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
