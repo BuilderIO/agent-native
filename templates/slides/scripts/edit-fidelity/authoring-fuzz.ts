@@ -1256,6 +1256,7 @@ type WatchedRequestNavigationCandidate = {
   competingSameUrlClaimStartedAfterNavigation?: boolean;
   competingRegistrationStartedAfterNavigation?: boolean;
   outgoingNavigationAbort?: boolean;
+  pendingOutgoingAbort?: boolean;
   outgoingRequestKind?: "poll" | "heartbeat";
   requestSessionId?: string | null;
   retiredSessionId?: string | null;
@@ -1540,7 +1541,9 @@ export function isExpectedSaveReloadBrowserSessionConsoleError(
         candidate.requestSessionId === candidate.retiredSessionId &&
         candidate.outgoingAbortWarningAgeMs !== undefined &&
         candidate.outgoingAbortWarningAgeMs >= 0 &&
-        candidate.outgoingAbortWarningAgeMs <=
+        // The age is read evaluationDelayMs after the warning; the failure
+        // must have happened within the grace of the warning itself.
+        candidate.outgoingAbortWarningAgeMs - evaluationDelayMs <=
           retiredBrowserSessionPollConsoleGraceMs &&
         candidate.competingSameTypeRequest !== true &&
         (candidate.outgoingRequestKind !== "heartbeat" ||
@@ -1590,6 +1593,30 @@ export function isExpectedSaveReloadBrowserSessionConsoleError(
   );
 }
 
+const pendingOutgoingAbortPollMs = 10;
+
+// A failure held until frame navigation order is known (or the abort window
+// expires) that is already tied to this warning's request: main-frame document,
+// same origin, retired session, no competitor.
+function isPendingOutgoingAbortForWarning(
+  candidate: WatchedRequestNavigationCandidate,
+  requestKind: "poll" | "heartbeat",
+) {
+  return (
+    candidate.pendingOutgoingAbort === true &&
+    candidate.outgoingRequestKind === requestKind &&
+    candidate.sameOrigin === true &&
+    candidate.requestSourceIsMainFrame === true &&
+    normalizeDocumentUrl(candidate.requestFrameUrl ?? null) !== null &&
+    normalizeDocumentUrl(candidate.requestFrameUrl ?? null) ===
+      normalizeDocumentUrl(candidate.outgoingDocumentUrl ?? null) &&
+    candidate.requestSessionId !== null &&
+    candidate.requestSessionId === candidate.retiredSessionId &&
+    candidate.competingSameTypeRequest !== true &&
+    candidate.outgoingAbortWarningAgeMs !== undefined
+  );
+}
+
 export async function isExpectedSaveReloadBrowserSessionConsoleErrorAfterGrace(
   message: string,
   activePhase: string,
@@ -1598,10 +1625,27 @@ export async function isExpectedSaveReloadBrowserSessionConsoleErrorAfterGrace(
   // this runs, so the caller's own timestamp is the accurate baseline.
   warnedAt = Date.now(),
 ) {
-  if (outgoingBrowserSessionWarningKind(message)) {
+  const requestKind = outgoingBrowserSessionWarningKind(message);
+  if (requestKind) {
     await new Promise<void>((resolve) =>
       setTimeout(resolve, retiredBrowserSessionPollConsoleGraceMs),
     );
+    // The pending decision is made at frame commit or when the abort window
+    // closes (one ms after it, see scheduleOutgoingAbortFinalization).
+    for (;;) {
+      const pendingAgesMs = getCandidates()
+        .filter((candidate) =>
+          isPendingOutgoingAbortForWarning(candidate, requestKind),
+        )
+        .map((candidate) => candidate.outgoingAbortWarningAgeMs ?? 0);
+      if (pendingAgesMs.length === 0) break;
+      const remainingMs =
+        outgoingBrowserSessionAbortWindowMs + 2 - Math.max(...pendingAgesMs);
+      if (remainingMs <= 0) break;
+      await new Promise<void>((resolve) =>
+        setTimeout(resolve, Math.min(pendingOutgoingAbortPollMs, remainingMs)),
+      );
+    }
   }
   // Taken just before the candidates are read, so their ages and this delay
   // share one instant.
@@ -3131,6 +3175,7 @@ export async function runAuthoringFuzz(
         competingRegistrationStartedAfterNavigation:
           hasCompetingRegistrationStartedAfterNavigation(request),
         outgoingNavigationAbort: candidate.outgoingNavigationAbort,
+        pendingOutgoingAbort: candidate.pendingOutgoingAbort,
         outgoingRequestKind: candidate.outgoingRequestKind ?? undefined,
         requestSessionId: candidate.requestSessionId,
         retiredSessionId: candidate.retiredSessionId,

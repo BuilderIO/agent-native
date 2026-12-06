@@ -3725,6 +3725,146 @@ it("correlates Firefox reload warnings whether request failure arrives first or 
   }
 });
 
+it("waits for a held same-session outgoing abort before classifying its Firefox warning", async () => {
+  vi.useFakeTimers();
+  try {
+    const sessionId = "retired-session-id";
+    const document = "http://localhost/decks/current";
+    const claimWarning =
+      "[Agent-Native browser session] poll failed: TypeError: NetworkError when attempting to fetch resource.";
+    const heartbeatWarning =
+      "[Agent-Native browser session] heartbeat failed: TypeError: NetworkError when attempting to fetch resource.";
+    const baseClaim = {
+      url: `http://localhost/_agent-native/browser-sessions/${sessionId}/requests/claim`,
+      pathname: `/_agent-native/browser-sessions/${sessionId}/requests/claim`,
+      method: "POST",
+      sameOrigin: true,
+      requestSourceIsMainFrame: true,
+      requestFrameUrl: document,
+      outgoingDocumentUrl: document,
+      requestStartedDuringNavigation: true,
+      requestStartedBeforeReloadCommit: true,
+      requestFinishedSuccessfully: false,
+      outgoingRequestKind: "poll" as const,
+      requestSessionId: sessionId,
+      retiredSessionId: sessionId,
+      competingSameTypeRequest: false,
+    };
+    const baseHeartbeat = {
+      ...baseClaim,
+      url: "http://localhost/_agent-native/browser-sessions",
+      pathname: "/_agent-native/browser-sessions",
+      outgoingRequestKind: "heartbeat" as const,
+      competingRegistrationStartedAfterNavigation: false,
+    };
+
+    // The sequence the page produces: the request fails 3ms after it starts
+    // (+7ms into reload) and is held as pending, the warning arrives at +20ms,
+    // and the pending decision is made `decideAfterMs` after the warning.
+    const start = async (
+      base: typeof baseClaim | typeof baseHeartbeat,
+      warning: string,
+      options: {
+        decideAfterMs?: number;
+        decidedAs?: "abort" | "not-abort";
+        overrideBeforeDecision?: Record<string, unknown>;
+        overrideAfterDecision?: Record<string, unknown>;
+      } = {},
+    ) => {
+      const failedAt = Date.now() + 7;
+      await vi.advanceTimersByTimeAsync(20);
+      const warnedAt = Date.now();
+      let decided = false;
+      if (options.decideAfterMs !== undefined) {
+        setTimeout(() => {
+          decided = true;
+        }, options.decideAfterMs);
+      }
+      const state: { settled: boolean; value?: boolean } = { settled: false };
+      void isExpectedSaveReloadBrowserSessionConsoleErrorAfterGrace(
+        warning,
+        "save/reload",
+        () => [
+          {
+            ...base,
+            ageMs: Date.now() - (failedAt - 3),
+            pendingOutgoingAbort: !decided,
+            outgoingNavigationAbort:
+              decided && options.decidedAs !== "not-abort",
+            outgoingAbortWarningAgeMs: Date.now() - failedAt,
+            ...(decided
+              ? options.overrideAfterDecision
+              : options.overrideBeforeDecision),
+          },
+        ],
+        warnedAt,
+      ).then((value) => {
+        state.settled = true;
+        state.value = value;
+      });
+      return state;
+    };
+
+    // Decided well after the 250ms grace, inside the one-second window.
+    for (const [base, warning] of [
+      [baseClaim, claimWarning],
+      [baseHeartbeat, heartbeatWarning],
+    ] as const) {
+      const late = await start(base, warning, { decideAfterMs: 580 });
+      await vi.advanceTimersByTimeAsync(250);
+      expect(late.settled).toBe(false);
+      await vi.advanceTimersByTimeAsync(350);
+      expect(late.value).toBe(true);
+    }
+
+    // Wrong session, another origin, a non-main-frame request, or a competitor:
+    // not waited for and not excused, so the answer comes with the ordinary
+    // 250ms grace.
+    for (const overrideBeforeDecision of [
+      { requestSessionId: "another-session" },
+      { sameOrigin: false },
+      { requestSourceIsMainFrame: false },
+      { competingSameTypeRequest: true },
+    ]) {
+      const unmatched = await start(baseClaim, claimWarning, {
+        decideAfterMs: 580,
+        overrideBeforeDecision,
+      });
+      await vi.advanceTimersByTimeAsync(250);
+      expect(unmatched.value, JSON.stringify(overrideBeforeDecision)).toBe(
+        false,
+      );
+      await vi.advanceTimersByTimeAsync(1_000);
+    }
+
+    // A competitor seen only once the decision is made still rejects it.
+    const competitor = await start(baseClaim, claimWarning, {
+      decideAfterMs: 580,
+      overrideAfterDecision: { competingSameTypeRequest: true },
+    });
+    await vi.advanceTimersByTimeAsync(600);
+    expect(competitor.value).toBe(false);
+
+    // Held, then judged not to be a navigation abort.
+    const notAbort = await start(baseClaim, claimWarning, {
+      decideAfterMs: 580,
+      decidedAs: "not-abort",
+    });
+    await vi.advanceTimersByTimeAsync(600);
+    expect(notAbort.value).toBe(false);
+
+    // Never decided: the wait ends when the one-second abort window closes
+    // (about 1,000ms after the failure, 987ms after the warning), not later.
+    const undecided = await start(baseClaim, claimWarning);
+    await vi.advanceTimersByTimeAsync(950);
+    expect(undecided.settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(undecided.value).toBe(false);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 it("correlates WebKit's retired browser-session claim error to the reload window", () => {
   const origin = "http://localhost:65362";
   const sessionId = "4ffee127-e336-48bf-b3e8-e9ca9f5640e8";
