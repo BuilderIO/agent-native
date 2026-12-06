@@ -29,10 +29,12 @@ await test("decks home QA preset is read-only and checks folders and suggested t
     ],
   );
   assert.deepEqual(actions[0]?.input, { limit: 500 });
+  assert.deepEqual(actions[1]?.expect, { "templates.0.builtIn": true });
   const hidden = target.steps.flatMap((step) =>
     "expectHidden" in step ? [step.expectHidden] : [],
   );
-  assert.equal(hidden.length, 2);
+  assert.equal(hidden.length, 3);
   assert.match(hidden[0], /Could not load folders/);
-  assert.match(hidden[1], /Suggested templates.*\[role="alert"\]/);
+  assert.match(hidden[1], /Retry folders/);
+  assert.match(hidden[2], /Suggested templates.*\[role="alert"\]/);
 });
