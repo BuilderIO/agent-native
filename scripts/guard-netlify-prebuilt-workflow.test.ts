@@ -1307,6 +1307,7 @@ describe("Netlify API rate-limit guard", () => {
         candidate.name === "Point the runtime to the migrated database",
     );
     assert(step);
+    assert.match(String(step.run), /requestNetlifyApi\(url, \{ headers \}\)/);
     const command = String(step.run).match(
       /node --experimental-strip-types --input-type=module <<'NODE'\n([\s\S]*?)\n\s*NODE/,
     )?.[1];
@@ -4461,6 +4462,7 @@ describe("production Netlify site concurrency guard", () => {
     );
     assert(disable);
     const run = String(disable.run);
+    assert.match(run, /requestNetlifyApi\(siteUrl, \{ headers \}\)/);
     assert.match(run, /'Content-Type': 'application\/json'/);
     assert.match(run, /returned an invalid JSON response/);
     assert.match(run, /returned an invalid JSON object/);
