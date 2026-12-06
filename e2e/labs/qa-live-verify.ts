@@ -65,9 +65,9 @@ interface Target {
   path?: string;
   write?: "forms" | "app-state" | "none" | "shared-object";
   sharedObject?: { peerSlot: string };
-  steps?: Step[];
-  verify?: Step[];
-  cleanup?: { action: string; input?: Record<string, unknown> }[];
+  steps?: readonly Step[];
+  verify?: readonly Step[];
+  cleanup?: readonly { action: string; input?: Record<string, unknown> }[];
 }
 
 interface StepResult {
@@ -78,9 +78,7 @@ interface StepResult {
 }
 
 const PRESETS: Record<string, Target> = {
-  "decks-home-read-only": structuredClone(
-    DECKS_HOME_READ_ONLY_TARGET,
-  ) as unknown as Target,
+  "decks-home-read-only": DECKS_HOME_READ_ONLY_TARGET,
   "forms-seeded": {
     app: "forms-2",
     write: "forms",
@@ -551,10 +549,12 @@ async function runStep(page: Page, step: Step): Promise<void> {
       .locator(s.expectVisible)
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
-  else if ("expectHidden" in s) {
-    if (await page.locator(s.expectHidden).first().isVisible())
-      throw new Error(`${s.expectHidden} is visible`);
-  } else if ("expectValue" in s) {
+  else if ("expectHidden" in s)
+    await page
+      .locator(s.expectHidden)
+      .first()
+      .waitFor({ state: "hidden", timeout: 20_000 });
+  else if ("expectValue" in s) {
     const actual = await page
       .locator(s.expectValue)
       .first()

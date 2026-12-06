@@ -8,10 +8,9 @@ await test("decks home QA preset is read-only and checks folders and suggested t
   const target = DECKS_HOME_READ_ONLY_TARGET;
   assert.doesNotThrow(() => assertReadOnlyQaTarget(target));
   assert.equal(target.write, "none");
-  assert.equal(
-    target.steps[1]?.expectVisible,
-    'role=heading[name="Any raw material will do"]',
-  );
+  assert.deepEqual(target.steps[1], {
+    expectVisible: 'role=heading[name="Any raw material will do"]',
+  });
   assert.ok(
     target.steps.some(
       (step) =>
@@ -33,8 +32,9 @@ await test("decks home QA preset is read-only and checks folders and suggested t
   const hidden = target.steps.flatMap((step) =>
     "expectHidden" in step ? [step.expectHidden] : [],
   );
-  assert.equal(hidden.length, 3);
-  assert.match(hidden[0], /Could not load folders/);
-  assert.match(hidden[1], /Retry folders/);
-  assert.match(hidden[2], /Suggested templates.*\[role="alert"\]/);
+  assert.deepEqual(hidden, [
+    '[role="alert"]:has-text("Could not load folders")',
+    'button:has-text("Retry folders")',
+    'section[aria-label="Suggested templates"] [role="alert"]',
+  ]);
 });
