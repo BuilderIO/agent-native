@@ -79,8 +79,9 @@ await test("writing runs still provision a missing QA user", async () => {
 
 await test("a rejected Labs fetch keeps its method/path stage and original error", async () => {
   const original = globalThis.fetch;
+  const rejection = new TypeError("fetch failed");
   globalThis.fetch = (async () => {
-    throw new TypeError("fetch failed");
+    throw rejection;
   }) as typeof fetch;
   try {
     await assert.rejects(
@@ -92,6 +93,7 @@ await test("a rejected Labs fetch keeps its method/path stage and original error
           /^labs POST \/forms-2\/_agent-native\/auth\/ba\/sign-in\/email: fetch failed$/,
         );
         assert.doesNotMatch(message, /mailosaur\.net|\?/);
+        assert.equal((error as Error).cause, rejection);
         return true;
       },
     );

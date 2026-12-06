@@ -85,12 +85,13 @@ test("keeps the Mailosaur operation label when a request rejects", async () => {
   process.env.MAILOSAUR_SERVER_ID = "test-server";
   const email = "signup+autoz-test@test-server.mailosaur.net";
   let rejectDetail = false;
+  const rejection = new TypeError("fetch failed");
   globalThis.fetch = async (input) => {
     const url = new URL(String(input));
     if (url.pathname.endsWith("/messages") && rejectDetail) {
       return Response.json([{ id: "m1", subject: "Verify", to: [{ email }] }]);
     }
-    throw new TypeError("fetch failed");
+    throw rejection;
   };
 
   try {
@@ -99,6 +100,7 @@ test("keeps the Mailosaur operation label when a request rejects", async () => {
       (error: unknown) => {
         const message = (error as Error).message;
         assert.equal(message, "mailosaur list messages: fetch failed");
+        assert.equal((error as Error).cause, rejection);
         return true;
       },
     );
@@ -108,6 +110,7 @@ test("keeps the Mailosaur operation label when a request rejects", async () => {
       (error: unknown) => {
         const message = (error as Error).message;
         assert.equal(message, "mailosaur get message: fetch failed");
+        assert.equal((error as Error).cause, rejection);
         return true;
       },
     );
