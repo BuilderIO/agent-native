@@ -63,7 +63,6 @@ async function installAssetRoute(
   );
 }
 
-/** Drops the fixture on the centre of the Screen's content, as a desktop file drag would. */
 async function dropImageOnScreen(
   page: Page,
   screenId: string,
@@ -221,13 +220,12 @@ test("dropping an image shows a blob preview, uploads, saves and survives reload
     width: "8px",
     height: "8px",
   });
-  // The drop point is the Screen's visible centre, which rounds to within a pixel or two of the design-space centre.
   expect(
-    Math.abs(parseFloat(placed.left!) - 716),
+    Math.abs(parseFloat(must(placed.left, "left")) - 716),
     `left ${placed.left} after dropping at the Screen's centre`,
   ).toBeLessThanOrEqual(3);
   expect(
-    Math.abs(parseFloat(placed.top!) - 508),
+    Math.abs(parseFloat(must(placed.top, "top")) - 508),
     `top ${placed.top} after dropping at the Screen's centre`,
   ).toBeLessThanOrEqual(3);
 
