@@ -1,11 +1,6 @@
 import { type Page } from "@playwright/test";
 
-import {
-  appPath,
-  expandAllLayers,
-  pickFrameMode,
-  selectionState,
-} from "./helpers";
+import { appPath, pickFrameMode, selectionState } from "./helpers";
 import {
   childrenOf,
   expect,
@@ -610,43 +605,7 @@ test("Cmd+D duplicates every selected screen in one undo step", async ({
     );
 });
 
-test("dragging Bio above Skills in the Layers panel reorders the saved children and moves nothing else", async ({
-  app,
-}) => {
-  const id = await app.seed(`<!doctype html>
-<html><head><meta charset="utf-8"><title>Home</title></head>
-<body style="margin:0;min-height:900px;background:#fff">
-  <main data-agent-native-node-id="page" data-agent-native-layer-name="Page">
-    <div data-agent-native-node-id="hero" data-agent-native-layer-name="Hero" style="height:200px;background:#eee"></div>
-    <div data-agent-native-node-id="skills" data-agent-native-layer-name="Skills" style="height:200px;background:#ddd"></div>
-    <div data-agent-native-node-id="bio" data-agent-native-layer-name="Bio" style="height:120px;background:#ccc"></div>
-  </main>
-</body></html>`);
-  await app.open(id);
-  await expandAllLayers(app.page);
-  const before = await app.savedNodes(id);
-  const row = (name: string) =>
-    app.page
-      .getByRole("tree", { name: "Layers" })
-      .locator("[data-layer-row-button][data-layer-node-id]")
-      .filter({ has: app.page.locator(`span[title="${name}"]`) })
-      .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
-  const skillsBox = await row("Skills").boundingBox();
-
-  await row("Bio").dragTo(row("Skills"), {
-    targetPosition: { x: 10, y: skillsBox!.height - 2 },
-  });
-  await app.settled();
-
-  const after = await app.savedNodes(id);
-  expect(childrenOf(after, "page")).toStrictEqual(["hero", "bio", "skills"]);
-  expectOnlyChanged(before, after, []);
-  expect([
-    (await app.designRect("bio")).y,
-    (await app.designRect("skills")).y,
-  ]).toEqual([200, 320]);
-});
-
+// oracle-change: removed "dragging Bio above Skills in the Layers panel reorders the s", owned by interaction-layers-panel 'dragging a nav link row inserts exactly "above Shop"'
 /** The selected Layers row's name and the Screen row it is listed under. */
 async function selectedSourceId(page: Page) {
   return (await selectionState(page))?.selectedElement?.sourceId ?? null;
