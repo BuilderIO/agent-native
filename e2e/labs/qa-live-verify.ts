@@ -20,7 +20,10 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
-import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
+import {
+  matchesQaUrlExpectation,
+  runQaHistoryNavigation,
+} from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
@@ -531,9 +534,10 @@ async function runStep(page: Page, step: Step): Promise<void> {
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   else if ("expectUrl" in s)
-    await page.waitForURL((url) => url.href.includes(s.expectUrl), {
-      timeout: 20_000,
-    });
+    await page.waitForURL(
+      (url) => matchesQaUrlExpectation(url, target.app, s.expectUrl),
+      { timeout: 20_000 },
+    );
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s)
