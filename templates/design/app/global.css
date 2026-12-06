@@ -1,37 +1,39 @@
-@import "@fontsource-variable/inter";
-
 @import "tailwindcss";
 @import "@agent-native/toolkit/styles.css";
+@import "@agent-native/design-system/themes/design.css";
 
 @source "./**/*.{ts,tsx}";
 
 :root {
-  --design-baseline-half: 4px;
-  --design-baseline-unit: 8px;
-  --design-icon-size: 16px;
+  --design-baseline-half: var(--space-1);
+  --design-baseline-unit: var(--space-2);
+  --design-icon-size: var(--size-1);
   --design-icon-stroke: 1.25;
-  --design-row-height: 32px;
-  --design-section-height: 40px;
-  --design-column-head-height: 48px;
+  --design-row-height: var(--size-4);
+  --design-section-height: var(--size-5);
+  --design-column-head-height: var(--size-6);
+
+  --agent-kit-panel-font-family: var(--font-family-sans);
+  --agent-kit-composer-toolbar-control-gap-narrow: var(--space-1);
+  --segmented-control-selected-fill: var(--surface-raised);
+  --review-composer-focus: var(--line-focus);
 
   --canvas-accent: var(--fill-brand);
-  --canvas-accent-hover: color-mix(in oklab, var(--fill-brand) 82%, black);
+  --canvas-accent-hover: var(--fill-brand-hover);
   --canvas-accent-strong: var(--fill-brand);
   --canvas-accent-contrast: var(--fg-on-brand);
   --canvas-selection: var(--fill-brand-subtle);
-  --canvas-subtree: color-mix(in srgb, var(--fill-brand) 9%, transparent);
-  --canvas-component: hsl(263 84% 64%);
-  --canvas-component-hover: hsl(263 72% 56%);
+  --canvas-field-background: var(--surface-raised);
+  --canvas-field-foreground: var(--fg-default);
+
+  /* Canvas guides and device finishes carry their own color meanings. */
+  --canvas-component: var(--canvas-component-line);
+  --canvas-component-hover: var(--canvas-component-line);
   --canvas-component-strong: var(--canvas-component);
-  --canvas-component-contrast: hsl(0 0% 100%);
+  --canvas-component-contrast: var(--gray-contrast);
   --canvas-component-selection: color-mix(
     in srgb,
     var(--canvas-component) 16%,
-    transparent
-  );
-  --canvas-component-subtree: color-mix(
-    in srgb,
-    var(--canvas-component) 10%,
     transparent
   );
   --canvas-measure: hsl(24 95% 53%);
@@ -51,26 +53,10 @@
   --review-avatar-5: 336 59% 53%;
   --review-avatar-6: 48 79% 30%;
   --review-avatar-foreground: 0 0% 100%;
-  --review-composer-focus: var(--canvas-accent);
-  --review-pin-ring: 205 100% 42%;
 }
 
-.dark {
-  --canvas-component: hsl(263 88% 74%);
-  --canvas-component-hover: hsl(263 82% 68%);
-}
-
-/* Preflight and `font-sans` read --font-sans, which defaults to the system
-   stack; left alone, the agent panel renders in SF Pro beside Inter. */
-@theme {
-  --font-sans:
-    "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
-    sans-serif;
-}
-
-:root {
-  --agent-kit-panel-font-family: var(--font-sans);
-  --agent-kit-composer-toolbar-control-gap-narrow: 0.25rem;
+@theme inline {
+  --font-sans: var(--font-family-sans);
 }
 
 @layer base {
@@ -101,7 +87,7 @@ svg[data-design-icon] {
 }
 ::-webkit-scrollbar-thumb {
   background: color-mix(in oklab, var(--fg-subtle) 40%, transparent);
-  border-radius: 3px;
+  border-radius: var(--shape-pill);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: color-mix(in oklab, var(--fg-subtle) 60%, transparent);
@@ -213,10 +199,6 @@ svg[data-design-icon] {
 [data-design-ask-agent-bar]:not([data-design-image-mode])
   [data-agent-composer-slot="toolbar-spacer"] {
   display: none;
-}
-
-:root {
-  --segmented-control-selected-fill: var(--surface-raised);
 }
 
 /* Home hero: the greeting takes the display role from the desktop width up. */

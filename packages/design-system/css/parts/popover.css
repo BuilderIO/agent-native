@@ -26,6 +26,11 @@
     outline: none;
   }
 
+  .popover-positioner[data-anchor-hidden][data-hide-when-detached] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   .popover-popup {
     --_slide-x: 0px;
     --_slide-y: 0px;

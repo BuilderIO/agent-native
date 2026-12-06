@@ -6353,6 +6353,9 @@ importers:
       '@agent-native/creative-context':
         specifier: workspace:*
         version: link:../../packages/creative-context
+      '@agent-native/design-system':
+        specifier: workspace:*
+        version: link:../../packages/design-system
       '@agent-native/otel':
         specifier: workspace:*
         version: link:../../packages/otel

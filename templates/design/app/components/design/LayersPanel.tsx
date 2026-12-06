@@ -11,6 +11,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/alert-dialog";
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { SelectionLabel } from "@agent-native/toolkit/ui/base-ui/canvas-selection";
 import { ContextMenuItem } from "@agent-native/toolkit/ui/base-ui/context-menu";
 import {
   DesignFileSection,
@@ -43,6 +44,7 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { Pencil2Icon, TextIcon } from "@radix-ui/react-icons";
+import type { ComponentSelectionTone } from "@shared/component-model";
 import {
   IconAdjustmentsHorizontal,
   IconArrowUpRight,
@@ -115,6 +117,7 @@ export interface LayersPanelNode {
   name: string;
   type?: LayersPanelNodeType;
   isComponent?: boolean;
+  selectionTone?: ComponentSelectionTone;
   tagName?: string;
   layout?: {
     display?: string;
@@ -1971,13 +1974,26 @@ function IconTooltipButton({
 export function LayerGlyph({
   node,
 }: {
-  node: Pick<LayersPanelNode, "type" | "layout" | "tagName" | "detail">;
+  node: Pick<
+    LayersPanelNode,
+    "type" | "layout" | "tagName" | "detail" | "selectionTone"
+  >;
 }) {
-  const componentColor = "text-[var(--canvas-component)]";
-  const common = cn(
-    "size-[var(--design-icon-size)]",
-    layerNodeIsComponent(node) && componentColor,
+  const tone =
+    node.selectionTone ?? (layerNodeIsComponent(node) ? node.type : "object");
+  const glyph = renderLayerGlyph(node);
+  if (tone === "object") return glyph;
+  return (
+    <SelectionLabel variant="ghost" tone={tone} showTone aria-hidden="true">
+      {glyph}
+    </SelectionLabel>
   );
+}
+
+function renderLayerGlyph(
+  node: Pick<LayersPanelNode, "type" | "layout" | "tagName" | "detail">,
+) {
+  const common = "size-[var(--design-icon-size)]";
   if (layerNodeUsesImageGlyph(node)) {
     return <IconPhoto className={common} />;
   }
@@ -2000,7 +2016,7 @@ export function LayerGlyph({
       );
     case "component":
     case "instance":
-      return <IconComponents className={cn(common, componentColor)} />;
+      return <IconComponents className={common} />;
     case "ellipse":
       return <IconCircle className={common} />;
     case "board-element":
@@ -2041,6 +2057,7 @@ const MemoLayerGlyph = memo(
   LayerGlyph,
   (previous, next) =>
     previous.node.type === next.node.type &&
+    previous.node.selectionTone === next.node.selectionTone &&
     previous.node.layout === next.node.layout &&
     previous.node.tagName === next.node.tagName &&
     previous.node.detail === next.node.detail,
@@ -2073,7 +2090,9 @@ function layerNodeUsesImageGlyph(
 
 // `isComponent` also marks plain form controls, so only the layer type says
 // whether this is a real component.
-function layerNodeIsComponent(node: Pick<LayersPanelNode, "type">): boolean {
+function layerNodeIsComponent(node: Pick<LayersPanelNode, "type">): node is {
+  type: "component" | "instance";
+} {
   return node.type === "component" || node.type === "instance";
 }
 

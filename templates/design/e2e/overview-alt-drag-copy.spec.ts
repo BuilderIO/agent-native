@@ -205,7 +205,7 @@ test("Alt release and re-press requires fresh movement before showing duplicate 
   await app.page.keyboard.down("Alt");
   await app.page.mouse.down();
   await app.page.mouse.move(start.x + 24, start.y, { steps: 6 });
-  await expect(preview).toHaveClass(/border-primary\/80/);
+  await expect(preview).toHaveClass(/border-fill-brand\/80/);
   await expect(canvas).toHaveCSS("cursor", "copy");
 
   await app.page.keyboard.up("Alt");

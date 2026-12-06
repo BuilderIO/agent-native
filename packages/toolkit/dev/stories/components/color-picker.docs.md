@@ -15,3 +15,5 @@ import { ColorPicker } from "@agent-native/toolkit/ui/base-ui/color-picker";
   previousValue={original}
 />;
 ```
+
+For editing color stops on a gradient ramp or canvas, see [Paint Editor](?path=/docs/patterns-paint-editor--docs).

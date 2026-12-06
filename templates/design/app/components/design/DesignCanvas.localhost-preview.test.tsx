@@ -297,13 +297,19 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       );
     });
 
-    const permissionHelp = container.querySelector("details");
+    const disclosure = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "No Chrome prompt?",
+    );
     expect(container.textContent).toContain("Retry connection");
-    expect(permissionHelp?.open).toBe(false);
-    expect(permissionHelp?.textContent).toContain("No Chrome prompt?");
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("false");
+    expect(disclosure?.textContent).toContain("No Chrome prompt?");
     await act(async () => {
-      permissionHelp?.querySelector("summary")?.click();
+      disclosure?.click();
     });
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("true");
+    const permissionHelp = document.getElementById(
+      disclosure?.getAttribute("aria-controls") ?? "",
+    );
     expect(permissionHelp?.textContent).toContain(
       "Click the site controls icon to the left of the address bar, open Site settings, then set Local network to Allow.",
     );
@@ -1733,13 +1739,18 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     expect(
       document.querySelector('img[src="/local-network-access-permission.png"]'),
     ).not.toBeNull();
-    const permissionHelp = document.querySelector("details");
-    expect(permissionHelp?.open).toBe(false);
-    expect(permissionHelp?.textContent).toContain("No Chrome prompt?");
+    const disclosure = Array.from(document.querySelectorAll("button")).find(
+      (button) => button.textContent === "No Chrome prompt?",
+    );
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("false");
+    expect(disclosure?.textContent).toContain("No Chrome prompt?");
     await act(async () => {
-      permissionHelp?.querySelector("summary")?.click();
+      disclosure?.click();
     });
-    expect(permissionHelp?.open).toBe(true);
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("true");
+    const permissionHelp = document.getElementById(
+      disclosure?.getAttribute("aria-controls") ?? "",
+    );
     expect(permissionHelp?.textContent).toContain(
       "Click the site controls icon to the left of the address bar, open Site settings, then set Local network to Allow.",
     );

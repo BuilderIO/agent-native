@@ -10,6 +10,10 @@ import {
   blockquoteProps,
   buttonProps,
   calloutProps,
+  selectionSurfaceProps,
+  selectionOutlineProps,
+  selectionHandleProps,
+  selectionLabelProps,
   cardProps,
   floatingPanelProps,
   checkboxCardsProps,
@@ -29,6 +33,8 @@ import {
   dialogPopupProps,
   drawerProps,
   fontPickerProps,
+  gradientStopProps,
+  gradientTrackProps,
   gridSizePickerProps,
   headingProps,
   iconButtonProps,
@@ -80,6 +86,7 @@ import {
 import {
   avatarCssInputs,
   checkboxCardsCssInputs,
+  canvasSelectionCssInputs,
   designFilePanelCssInputs,
   imagePanelCssInputs,
   toolHintCssInputs,
@@ -166,6 +173,21 @@ const planned = (
 });
 
 export const PARTS: readonly PartDefinition[] = [
+  {
+    name: "canvas-selection",
+    kind: "component",
+    subParts: ["outline", "handle", "label"],
+    baseUi: "@base-ui/react/use-render",
+    toolkit: "@agent-native/toolkit/ui/base-ui/canvas-selection",
+    status: "built",
+    props: selectionSurfaceProps,
+    cssInputs: canvasSelectionCssInputs,
+    subPartProps: {
+      outline: selectionOutlineProps,
+      handle: selectionHandleProps,
+      label: selectionLabelProps,
+    },
+  },
   {
     name: "accordion",
     kind: "component",
@@ -1362,6 +1384,7 @@ export const PARTS: readonly PartDefinition[] = [
     name: "paint-editor",
     cssInputs: paintEditorCssInputs,
     kind: "pattern",
+    subPartProps: { gradient: gradientTrackProps, stop: gradientStopProps },
     subParts: [
       "actions",
       "list",
@@ -1372,6 +1395,10 @@ export const PARTS: readonly PartDefinition[] = [
       "field",
       "stops",
       "gradient",
+      "gradient-axis",
+      "gradient-outline",
+      "gradient-line",
+      "gradient-endpoint",
       "stop",
       "stop-color",
     ],

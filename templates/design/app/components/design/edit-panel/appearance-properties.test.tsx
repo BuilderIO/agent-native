@@ -209,8 +209,10 @@ describe("Appearance clip content", () => {
   });
 
   it("shows a Mixed clip state instead of a plausible default", async () => {
-    await render("frame", { overflow: "Mixed" });
+    const onStyleChange = await render("frame", { overflow: "Mixed" });
     expect(toggle()?.getAttribute("aria-pressed")).toBe("mixed");
+    await act(async () => toggle()?.click());
+    expect(onStyleChange).toHaveBeenCalledExactlyOnceWith("overflow", "hidden");
   });
 
   it("does not offer Clip content on a shape or text", async () => {

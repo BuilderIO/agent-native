@@ -9,6 +9,9 @@ import {
 import { afterEach, expect, it, vi } from "vitest";
 
 import {
+  GradientEndpoint,
+  GradientStop,
+  GradientTrack,
   PaintColorField,
   PaintEditor,
   PaintGradientStops,
@@ -17,6 +20,72 @@ import {
 } from "./paint-editor.js";
 
 afterEach(cleanup);
+
+it("keeps the canvas handle controlled and reports editing keys within its range", () => {
+  const onValueChange = vi.fn();
+  const stop = (value: number) => (
+    <GradientTrack
+      layout="canvas"
+      start={{ x: 0, y: 30 }}
+      end={{ x: 140, y: 30 }}
+    >
+      <GradientStop
+        layout="canvas"
+        point={{ x: value, y: 44 }}
+        color="red"
+        value={value}
+        aria-label="Middle stop"
+        onValueChange={onValueChange}
+      />
+    </GradientTrack>
+  );
+  const { rerender } = render(stop(50));
+  const handle = screen.getByRole("slider", { name: "Middle stop" });
+  handle.focus();
+  expect(handle.getAttribute("aria-valuemax")).toBe("100");
+  fireEvent.keyDown(handle, { key: "ArrowRight" });
+  expect(onValueChange).toHaveBeenLastCalledWith(51);
+  expect(handle.getAttribute("aria-valuenow")).toBe("50");
+  fireEvent.keyDown(handle, { key: "PageUp" });
+  expect(onValueChange).toHaveBeenLastCalledWith(60);
+  fireEvent.keyDown(handle, { key: "Home", ctrlKey: true });
+  fireEvent.keyDown(handle, { key: "Home", isComposing: true });
+  expect(onValueChange).toHaveBeenCalledTimes(2);
+  rerender(stop(100));
+  fireEvent.keyDown(handle, { key: "ArrowUp" });
+  expect(onValueChange).toHaveBeenCalledTimes(2);
+  fireEvent.keyDown(handle, { key: "Home" });
+  expect(onValueChange).toHaveBeenLastCalledWith(0);
+  expect(document.activeElement).toBe(handle);
+});
+
+it("lets the canvas endpoint reach 360 degrees and keeps disabled handles out of tab order", () => {
+  const onValueChange = vi.fn();
+  const { rerender } = render(
+    <GradientEndpoint
+      point={{ x: 140, y: 30 }}
+      value={90}
+      aria-label="Gradient end"
+      onValueChange={onValueChange}
+    />,
+  );
+  const handle = screen.getByRole("slider", { name: "Gradient end" });
+  fireEvent.keyDown(handle, { key: "End" });
+  expect(onValueChange).toHaveBeenCalledExactlyOnceWith(360);
+  rerender(
+    <GradientEndpoint
+      point={{ x: 140, y: 30 }}
+      value={90}
+      aria-label="Gradient end"
+      onValueChange={onValueChange}
+      disabled
+    />,
+  );
+  expect(handle.getAttribute("aria-disabled")).toBe("true");
+  expect(handle.tabIndex).toBe(-1);
+  fireEvent.keyDown(handle, { key: "Home" });
+  expect(onValueChange).toHaveBeenCalledTimes(1);
+});
 
 it.each([true, false])(
   "discards an unmounted stop editor without rewriting removed stops (cancel handler %s)",

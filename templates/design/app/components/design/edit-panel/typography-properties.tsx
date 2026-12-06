@@ -260,7 +260,6 @@ function TypographyDetailsPopover({
                   variant={open ? "soft" : "ghost"}
                   size="sm"
                   aria-label={t("editPanel.typographyDetails.label")}
-                  aria-pressed={open}
                 />
               }
             />

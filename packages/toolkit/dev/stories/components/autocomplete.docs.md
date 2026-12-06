@@ -32,6 +32,8 @@ The [remote-search example](?path=/story/components-autocomplete--async-filterin
 
 For grouped suggestions, pass groups with an `items` array. The `filter` callback receives each suggestion. The [grouped search example](?path=/story/components-autocomplete--groups) matches word prefixes in any order.
 
+A result highlighted by the keyboard or pointer follows its item when refreshed results reorder. Use unique primitive values or objects with a stable string or numeric `id` or `value`. Pass `getItemId` when your item uses another identifier. A new query clears the old highlight. A virtualized list can restore a moved result only while that option is mounted.
+
 Use `AutocompleteEmpty` for an empty result set and `AutocompleteStatus` to announce an asynchronous search.
 
 For suggestions that stay visible beside other fields, set `inline` and `open`. Render `AutocompleteList` directly after the input. To accept an inline suggestion, control `value` and set it from the item’s `onClick`, which also runs on keyboard activation. Only attach this handler when the field is editable. A read-only input stays focusable so its text can be copied. [Inline suggestions](?path=/story/components-autocomplete--inline)

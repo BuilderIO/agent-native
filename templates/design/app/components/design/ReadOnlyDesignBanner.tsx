@@ -1,11 +1,11 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Callout,
   CalloutActions,
   CalloutIcon,
   CalloutText,
 } from "@agent-native/toolkit/ui/base-ui/callout";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import {
   Tooltip,
   TooltipPopup,
@@ -49,15 +49,15 @@ export function ReadOnlyDesignBanner({
             <Tooltip>
               <TooltipTrigger
                 render={
-                  <IconButton
+                  <Toggle
                     type="button"
-                    variant={pinMode ? "soft" : "ghost"}
+                    variant="ghost"
                     color="info"
                     radius="full"
                     size="sm"
                     aria-label={commentLabel}
-                    aria-pressed={pinMode}
-                    onClick={onCommentPin}
+                    pressed={pinMode}
+                    onPressedChange={onCommentPin}
                   />
                 }
               >
