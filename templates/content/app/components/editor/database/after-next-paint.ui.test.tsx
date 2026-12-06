@@ -188,7 +188,9 @@ describe("useShownChoice", () => {
     act(() => choice.show?.("first"));
     act(() => runFrames());
     act(() => choice.show?.("second"));
-    act(() => vi.advanceTimersByTime(0));
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
     expect(choice.shown).toBe("second");
 
     drawFrame();

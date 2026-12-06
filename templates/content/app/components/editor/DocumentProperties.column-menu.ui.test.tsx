@@ -182,15 +182,14 @@ describe("editable column menu", () => {
     try {
       menuItem("Low → high").click();
       menuItem("High → low").click();
-      await vi.waitFor(() => expect(shown()).toBe("effort desc"));
-      await new Promise((settle) => setTimeout(settle, 150));
+      await vi.waitFor(() => {
+        expect(shown()).toBe("effort desc");
+        expect(menuItem("Low → high").querySelector("svg")).toBeNull();
+        expect(menuItem("High → low").querySelector("svg")).not.toBeNull();
+      });
     } finally {
       environment.IS_REACT_ACT_ENVIRONMENT = true;
     }
-
-    expect(shown()).toBe("effort desc");
-    expect(menuItem("Low → high").querySelector("svg")).toBeNull();
-    expect(menuItem("High → low").querySelector("svg")).not.toBeNull();
   });
 
   it("offers to clear the filter before it filters the table", async () => {
