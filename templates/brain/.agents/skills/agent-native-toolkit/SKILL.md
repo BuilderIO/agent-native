@@ -135,6 +135,16 @@ local adapter layer, usually `@/components/ui/*`. They must not import
 right home for shared workspace behavior; their presentation flows through the
 registered semantic components, feature controller, and product-level slots.
 
+`defineDesignSystem({ agentKit: { controls: "base-ui" } })` opts AgentKit into
+Base UI controls: seam `Tooltip`, `IconButton`, `Dialog` and `Switch`, plus
+AgentKit's skeletons, spinners and toasts, draw with Base UI parts, and the
+panel, chat and composer roots carry `data-agentkit-controls="base-ui"`, which
+also keeps thread tab close buttons and the queue drag handle visible at rest.
+Without it AgentKit renders its legacy markup unchanged. Hosts restyle the panel
+through `--agent-kit-panel-font-family`,
+`--agent-kit-composer-toolbar-control-gap-narrow` and
+`--agent-kit-composer-send-radius`, which default to the legacy values.
+
 Import any design-system adapter explicitly; do not auto-detect it or load React
 components from JSON. Run a custom adapter against
 `@agent-native/toolkit/conformance` in the app's CI before adopting it.

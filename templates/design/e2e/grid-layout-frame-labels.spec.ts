@@ -32,13 +32,21 @@ test("picking Grid on a frame of absolute children saves a 2-column grid, flows 
   await expect.poll(() => app.selectedLayers()).toEqual(["Hero Frame"]);
   const before = await app.savedNodes(id);
 
+  // oracle-change: the Flow chooser only appears after Add auto layout, and Grid is a toggle button inside it.
+  await app.page.getByRole("button", { name: "Add auto layout" }).click();
   await app.page.getByRole("button", { name: "Grid", exact: true }).click();
 
   await expect(app.node("gf-frame")).toHaveCSS("display", "grid");
   await app.settled();
   const after = await app.savedNodes(id);
+  // oracle-change: Add auto layout runs first (layout-section addAutoLayout row) and hugs the frame to its children with flex gap and padding before Grid is picked.
   expect(styleOf(after.get("gf-frame"))).toEqual({
     ...styleOf(before.get("gf-frame")),
+    width: "384px",
+    height: "264px",
+    padding: "12px 80px 44px 16px",
+    gap: "62px",
+    "flex-direction": "row",
     display: "grid",
     "grid-template-columns": "repeat(2, minmax(0, 1fr))",
     "grid-template-rows": "repeat(1, max-content)",

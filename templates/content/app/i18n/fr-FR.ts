@@ -17,6 +17,23 @@ const database = {
   failedToTurnOnSubItems: "Impossible d’activer les sous-éléments",
   searchForAParent: "Rechercher un parent",
   removeParent: "Retirer le parent",
+  dependencies: "Dépendances",
+  dependenciesBlockedByColumnName: "Bloqué par",
+  dependenciesBlockingColumnName: "Bloque",
+  dependencyLoop:
+    "Une ligne ne peut pas être bloquée par elle-même, ni par une ligne qu’elle bloque déjà directement ou par l’intermédiaire d’autres lignes.",
+  dependencyRowNotEditable:
+    "Vous ne pouvez pas modifier l’une de ces lignes, donc son « Bloqué par » ne peut pas changer.",
+  dependencyChanged:
+    "Ces lignes ont changé pendant l’enregistrement. Réessayez.",
+  failedToTurnOnDependencies: "Impossible d’activer les dépendances",
+  turnOffDependenciesQuestion: "Désactiver les dépendances ?",
+  turnOffDependenciesDescription:
+    "Les colonnes « Bloqué par » et « Bloque » seront supprimées, avec tous leurs liens. Cette action est irréversible.",
+  turnOff: "Désactiver",
+  failedToTurnOffDependencies: "Impossible de désactiver les dépendances",
+  searchForABlocker: "Rechercher une ligne qui les bloque",
+  clearBlockedBy: "Vider « Bloqué par »",
   fitToWidth: "Ajuster à la largeur",
   githubLinkTitle: "Lier un dossier GitHub",
   githubNewCollectionTitle: "Nouvelle collection à partir d’un dossier GitHub",
@@ -1761,6 +1778,12 @@ const exactEnglish = {
     suggestionRejectFailed: "Impossible de refuser la suggestion",
     proposalAcceptFailed: "Impossible d’accepter les suggestions",
     proposalRejectFailed: "Impossible de refuser les suggestions",
+    suggestionUndoAcceptFailed:
+      "Impossible d'annuler l'acceptation de cette suggestion",
+    suggestionUndoAcceptEdited:
+      "Son texte a été modifié après son acceptation, elle reste donc acceptée. Rétablissez le texte vous-même.",
+    suggestionUndoAcceptDecidedAgain:
+      "Elle a été rouverte ou acceptée de nouveau depuis, elle reste donc telle quelle.",
     suggestionDecisionReverted:
       "Elle est de nouveau en attente. Tout ce que vous avez saisi depuis est conservé.",
     proposalDecisionReverted:
@@ -2143,6 +2166,9 @@ const overrides = {
     labSubItems: "Sous-éléments",
     labSubItemsDescription:
       "Imbrique les lignes d’une collection sous une ligne parente dans les vues Tableau et Liste, et affiche les sous-éléments de chaque ligne sur sa page.",
+    labDependencies: "Dépendances",
+    labDependenciesDescription:
+      "Ajoute à une collection les colonnes « Bloqué par » et « Bloque », pour qu’une ligne puisse indiquer les lignes qu’elle attend.",
     labSlashAdvancedCode: "Blocs de code avancés",
     labSlashAdvancedCodeDescription:
       "Ajoutez des blocs de code et d’onglets de code au menu slash.",

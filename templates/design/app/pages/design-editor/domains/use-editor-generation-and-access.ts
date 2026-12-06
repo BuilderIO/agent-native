@@ -17,6 +17,8 @@ import {
   useSendReviewThreadToAgent,
 } from "@agent-native/core/client/review";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { isBoardFile } from "@shared/board-file";
 import { getOverviewScreenFileIds } from "@shared/design-files";
 import { designRepromptPendingStateKey } from "@shared/node-rewrite";
 import { readDesignReviewSummary } from "@shared/review-summary";
@@ -31,7 +33,7 @@ import {
   useMemo,
 } from "react";
 import { flushSync } from "react-dom";
-import { toast } from "sonner";
+import { useSearchParams } from "react-router";
 
 import { failPendingTextCapture } from "@/components/design/design-canvas/pending-text-capture";
 import { recordDesignPerformance } from "@/components/design/design-trace";
@@ -51,6 +53,7 @@ import {
   type ClipboardContentMutationPublication,
 } from "@/lib/clipboard-content-lineage";
 import { useDesignReadyViewTracking } from "@/lib/design-funnel-tracking";
+import { warmedDesignRead } from "@/lib/design-open-prefetch";
 import { isContentIndependentDesignQuery } from "@/lib/design-sync-invalidation";
 import {
   clearPendingGeneration,
@@ -77,6 +80,11 @@ import {
 } from "../commands/publish-visual-edit-snapshot";
 import { runStartRetryGeneration } from "../commands/start-retry-generation";
 import { isDesignData } from "../design-data-geometry-utils";
+import {
+  pageIdOfFile,
+  resolveCurrentPageId,
+  scopeDesignToPage,
+} from "../design-pages";
 import { isDesignRead, useRetainedDesignRead } from "../design-read-retention";
 import { designSelectionStateKeys } from "../editor-helpers";
 import { TAB_ID } from "../editor-session";
@@ -373,7 +381,10 @@ export function useEditorGenerationAndAccess({
       setGenerationIssue(t("designEditor.generationMayHaveStopped"));
       if (!staleToastShownRef.current) {
         staleToastShownRef.current = true;
-        toast.error(t("designEditor.generationMayHaveStoppedToast"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.generationMayHaveStoppedToast"),
+        });
       }
     });
   }, [
@@ -433,7 +444,10 @@ export function useEditorGenerationAndAccess({
           setHasPendingGeneration(false);
           setRetryablePrompt(null);
           setGenerationIssue(t("designEditor.generationMayHaveStopped"));
-          toast.error(t("designEditor.generationMayHaveStoppedToast"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.generationMayHaveStoppedToast"),
+          });
           staleToastShownRef.current = false;
           return;
         }
@@ -448,11 +462,15 @@ export function useEditorGenerationAndAccess({
             : t("designEditor.generationStoppedCheckAgent");
           setGenerationIssue(issue);
           if (preservedForRetry) {
-            toast.error(issue, {
-              action: {
-                label: t("designEditor.tryAgain"),
-                onClick: () =>
-                  retryGenerationActionRef.current?.(preservedForRetry),
+            const retryToastId = toast.add({
+              type: "error",
+              title: issue,
+              actionProps: {
+                children: t("designEditor.tryAgain"),
+                onClick: () => {
+                  toast.close(retryToastId);
+                  retryGenerationActionRef.current?.(preservedForRetry);
+                },
               },
             });
           }
@@ -773,6 +791,9 @@ export function useEditorGenerationAndAccess({
     },
     {
       enabled: !shellMode,
+      ...warmedDesignRead<
+        (Omit<DesignData, "files"> & { files: DesignFileMetadata[] }) | string
+      >(id, reviewPreview),
       refetchInterval: isVisualEditSurface
         ? pendingGenerationActive || generating
           ? GENERATION_REFETCH_INTERVAL_MS
@@ -796,7 +817,7 @@ export function useEditorGenerationAndAccess({
       enabled: !shellMode && Boolean(id) && !isDesignRead(designReadResult),
     },
   );
-  const { state: designReadState, metadata: metadataResult } =
+  const { state: designReadState, metadata: allPagesMetadata } =
     useRetainedDesignRead({
       id,
       read: designReadResult,
@@ -809,6 +830,149 @@ export function useEditorGenerationAndAccess({
       checkAccess: () => void refetchDesignAccessStatus(),
     });
   const designLoading = designReadLoading && designReadState !== "retained";
+  const [pageSearchParams, setPageSearchParams] = useSearchParams();
+  const designPages = useMemo(
+    () =>
+      allPagesMetadata && typeof allPagesMetadata === "object"
+        ? (allPagesMetadata.pages ?? [])
+        : [],
+    [allPagesMetadata],
+  );
+  const urlPageId = pageSearchParams.get("page");
+  const [chosenPageId, setChosenPageId] = useState<string | null>(urlPageId);
+  const lastUrlPageIdRef = useRef(urlPageId);
+  useEffect(() => {
+    if (urlPageId === lastUrlPageIdRef.current) return;
+    lastUrlPageIdRef.current = urlPageId;
+    if (urlPageId) setChosenPageId(urlPageId);
+  }, [urlPageId]);
+  const currentPageId = resolveCurrentPageId(designPages, chosenPageId);
+  const metadataResult = useMemo(
+    () =>
+      allPagesMetadata && typeof allPagesMetadata === "object"
+        ? scopeDesignToPage(allPagesMetadata, currentPageId)
+        : allPagesMetadata,
+    [allPagesMetadata, currentPageId],
+  );
+  const selectPage = useCallback(
+    (pageId: string) => {
+      setSelectedElement(null);
+      lastUrlPageIdRef.current = pageId;
+      setChosenPageId(pageId);
+      setPageSearchParams(
+        (current) => {
+          const next = new URLSearchParams(current);
+          next.set("page", pageId);
+          next.delete("screen");
+          next.delete("selection");
+          return next;
+        },
+        { replace: true },
+      );
+    },
+    [setPageSearchParams, setSelectedElement],
+  );
+  const pageMutationFailed = useCallback(
+    (error: unknown) =>
+      toast.add({
+        type: "error",
+        title: actionErrorMessage(error) ?? t("common.genericError"),
+      }),
+    [t],
+  );
+  const addPageMutation = useActionMutation<{ id: string }>(
+    "create-design-page",
+  );
+  const renamePageMutation = useActionMutation("rename-design-page");
+  const deletePageMutation = useActionMutation("delete-design-page");
+  const refreshDesignRead = useCallback(
+    () => queryClient.invalidateQueries({ queryKey: ["action", "get-design"] }),
+    [queryClient],
+  );
+  const handleAddPage = useCallback(async (): Promise<string | null> => {
+    if (!id) return null;
+    try {
+      const page = await addPageMutation.mutateAsync({ designId: id });
+      await refreshDesignRead();
+      selectPage(page.id);
+      return page.id;
+    } catch (error) {
+      pageMutationFailed(error);
+      return null;
+    }
+  }, [addPageMutation, id, pageMutationFailed, refreshDesignRead, selectPage]);
+  const handleRenamePage = useCallback(
+    async (pageId: string, name: string) => {
+      if (!id) return;
+      try {
+        await renamePageMutation.mutateAsync({ designId: id, pageId, name });
+        await refreshDesignRead();
+      } catch (error) {
+        pageMutationFailed(error);
+      }
+    },
+    [id, pageMutationFailed, refreshDesignRead, renamePageMutation],
+  );
+  const allPageFiles = useMemo(
+    () =>
+      allPagesMetadata && typeof allPagesMetadata === "object"
+        ? allPagesMetadata.files
+        : [],
+    [allPagesMetadata],
+  );
+  const layersPanelPages = useMemo(
+    () =>
+      designPages.map((page) => ({
+        id: page.id,
+        name: page.name,
+        frameCount: allPageFiles.filter(
+          (file) =>
+            !isBoardFile(file.filename) &&
+            pageIdOfFile(file.pageId, designPages) === page.id,
+        ).length,
+      })),
+    [allPageFiles, designPages],
+  );
+  const handleDeletePage = useCallback(
+    async (pageId: string) => {
+      if (!id) return;
+      const frameIds = allPageFiles
+        .filter(
+          (file) =>
+            !isBoardFile(file.filename) &&
+            pageIdOfFile(file.pageId, designPages) === pageId,
+        )
+        .map((file) => file.id);
+      try {
+        const [firstFrameId, ...otherFrameIds] = frameIds;
+        if (firstFrameId) {
+          await callAction("delete-file", {
+            id: firstFrameId,
+            fileIds: otherFrameIds,
+            designId: id,
+          });
+        }
+        await deletePageMutation.mutateAsync({ designId: id, pageId });
+        await refreshDesignRead();
+        if (pageId === currentPageId) {
+          const next = designPages.find((page) => page.id !== pageId);
+          if (next) selectPage(next.id);
+        }
+      } catch (error) {
+        pageMutationFailed(error);
+      }
+    },
+    [
+      allPageFiles,
+      currentPageId,
+      deletePageMutation,
+      designPages,
+      id,
+      pageMutationFailed,
+      refreshDesignRead,
+      selectPage,
+    ],
+  );
   const sourceMetadata = useMemo(
     () =>
       metadataResult &&
@@ -818,6 +982,15 @@ export function useEditorGenerationAndAccess({
         : [],
     [metadataResult],
   );
+  useEffect(() => {
+    if (
+      designPages.length > 1 &&
+      activeFileId &&
+      !sourceMetadata.some((file) => file.id === activeFileId)
+    ) {
+      setActiveFileId(null);
+    }
+  }, [activeFileId, designPages.length, setActiveFileId, sourceMetadata]);
   const [visibleSourceIds, setVisibleSourceIds] = useState<readonly string[]>(
     [],
   );
@@ -942,7 +1115,10 @@ export function useEditorGenerationAndAccess({
         setDesignAccessRequestSent(true);
       }
     } catch (error) {
-      toast.error(actionErrorMessage(error) ?? t("common.genericError"));
+      toast.add({
+        type: "error",
+        title: actionErrorMessage(error) ?? t("common.genericError"),
+      });
     }
   }, [
     id,
@@ -1165,10 +1341,12 @@ export function useEditorGenerationAndAccess({
           // Keep the successful mutation value visible until a later query confirms it.
         }
       } catch (error) {
-        toast.error(
-          actionErrorMessage(error) ??
+        toast.add({
+          type: "error",
+          title:
+            actionErrorMessage(error) ??
             t("designEditor.liveCollaboration.enableError"),
-        );
+        });
       } finally {
         setLiveCollaborationSaving(false);
       }
@@ -1487,9 +1665,28 @@ export function useEditorGenerationAndAccess({
   });
   const renameScreenMutation = useActionMutation("rename-screen");
   const updateScreenSourceMutation = useActionMutation("update-screen-source");
-  const createFileMutation = useActionMutation("create-file", {
+  const baseCreateFileMutation = useActionMutation("create-file", {
     skipActionQueryInvalidation: true,
   });
+  const createFileMutation = useMemo(() => {
+    const withPage = <I extends { pageId?: string }>(input: I): I =>
+      currentPageId && input.pageId === undefined
+        ? { ...input, pageId: currentPageId }
+        : input;
+    return {
+      ...baseCreateFileMutation,
+      mutate: ((input: never, options?: never) =>
+        baseCreateFileMutation.mutate(
+          withPage(input),
+          options,
+        )) as typeof baseCreateFileMutation.mutate,
+      mutateAsync: ((input: never, options?: never) =>
+        baseCreateFileMutation.mutateAsync(
+          withPage(input),
+          options,
+        )) as typeof baseCreateFileMutation.mutateAsync,
+    };
+  }, [baseCreateFileMutation, currentPageId]);
   const createFileAsync = createFileMutation.mutateAsync;
   const deleteFileMutation = useActionMutation("delete-file");
   const updateDesignMutation = useActionMutation("update-design");
@@ -1563,7 +1760,9 @@ export function useEditorGenerationAndAccess({
             "[design:visual-edit] fallback snapshot publication failed",
             error,
           );
-          toast.error(t("designEditor.toasts.codingHandoffError"), {
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.codingHandoffError"),
             id: `design-visual-edit-snapshot:${fileId}`,
           });
         },
@@ -1586,9 +1785,10 @@ export function useEditorGenerationAndAccess({
         { designId: id, nodeId, fileId: activeFileId ?? undefined } as any,
         {
           onError: () => {
-            toast.error(
-              "Could not open component source" /* i18n-ignore edge-case jump failure */,
-            );
+            toast.add({
+              type: "error",
+              title: "Could not open component source",
+            });
           },
         },
       );
@@ -1764,6 +1964,13 @@ export function useEditorGenerationAndAccess({
     pendingGenerationActive,
     designLoading,
     designReadState,
+    designPages,
+    layersPanelPages,
+    currentPageId,
+    selectPage,
+    handleAddPage,
+    handleRenamePage,
+    handleDeletePage,
     designDataReady,
     refetchDesign,
     designAccessStatus,

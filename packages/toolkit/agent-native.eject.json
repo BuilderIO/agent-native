@@ -12,7 +12,18 @@
       "strategy": "source-copy",
       "sourceEntries": ["src/app/chat/ownership-history"],
       "targetRoot": "app/components/agent-native/toolkit",
-      "dependencies": ["@agent-native/core", "react", "sonner"],
+      "dependencies": [
+        "@agent-native/core",
+        "@agent-native/design-system",
+        "@base-ui/react",
+        "@tabler/icons-react",
+        "clsx",
+        "culori",
+        "react",
+        "react-router",
+        "sonner",
+        "tailwind-merge"
+      ],
       "protectedImports": [
         "@agent-native/core/client/agent-chat",
         "@agent-native/core/client/api-path",
@@ -894,13 +905,18 @@
       "targetRoot": "app/components/agent-native/toolkit",
       "dependencies": [
         "@agent-native/core",
+        "@agent-native/design-system",
+        "@base-ui/react",
         "@tabler/icons-react",
         "clsx",
+        "culori",
         "react",
         "react-dom",
         "react-markdown",
+        "react-router",
         "remark-gfm",
         "shiki",
+        "sonner",
         "tailwind-merge"
       ],
       "verification": ["pnpm typecheck"],
@@ -948,9 +964,15 @@
       "targetRoot": "app/components/agent-native/toolkit",
       "dependencies": [
         "@agent-native/core",
+        "@agent-native/design-system",
+        "@base-ui/react",
         "@tabler/icons-react",
+        "clsx",
+        "culori",
         "react",
-        "sonner"
+        "react-router",
+        "sonner",
+        "tailwind-merge"
       ],
       "verification": ["pnpm typecheck"],
       "protectedImports": [
@@ -1259,15 +1281,19 @@
       "targetRoot": "app/components/agent-native/toolkit",
       "dependencies": [
         "@agent-native/core",
+        "@agent-native/design-system",
+        "@base-ui/react",
         "@modelcontextprotocol/ext-apps",
         "@radix-ui/react-popover",
         "@radix-ui/react-tooltip",
         "@tabler/icons-react",
         "@tanstack/react-query",
         "clsx",
+        "culori",
         "linkedom",
         "react",
         "react-router",
+        "sonner",
         "tailwind-merge"
       ],
       "verification": ["pnpm typecheck"],
@@ -1423,6 +1449,8 @@
       "targetRoot": "app/components/agent-native/toolkit",
       "dependencies": [
         "@agent-native/core",
+        "@agent-native/design-system",
+        "@base-ui/react",
         "@tabler/icons-react",
         "@tiptap/core",
         "@tiptap/extension-code",
@@ -1431,8 +1459,10 @@
         "@tiptap/react",
         "@tiptap/starter-kit",
         "clsx",
+        "culori",
         "react",
         "react-markdown",
+        "react-router",
         "remark-gfm",
         "sonner",
         "tailwind-merge"
@@ -1536,7 +1566,8 @@
         "@agent-native/core/shared/environment-lanes",
         "@agent-native/core/shared/loading-labels",
         "@agent-native/core/shared/mcp-app-widget-embed",
-        "@agent-native/core/shared/runtime-config"
+        "@agent-native/core/shared/runtime-config",
+        "@agent-native/core/client/error-reporting"
       ]
     },
     {
@@ -1550,11 +1581,16 @@
       "targetRoot": "app/components/agent-native/toolkit",
       "dependencies": [
         "@agent-native/core",
+        "@agent-native/design-system",
+        "@base-ui/react",
         "@radix-ui/react-select",
         "@tabler/icons-react",
+        "clsx",
+        "culori",
         "react",
         "react-router",
-        "sonner"
+        "sonner",
+        "tailwind-merge"
       ],
       "verification": ["pnpm typecheck"],
       "protectedImports": [
@@ -1607,9 +1643,15 @@
       "targetRoot": "app/components/agent-native/toolkit",
       "dependencies": [
         "@agent-native/core",
+        "@agent-native/design-system",
+        "@base-ui/react",
         "@tabler/icons-react",
+        "clsx",
+        "culori",
         "react",
-        "sonner"
+        "react-router",
+        "sonner",
+        "tailwind-merge"
       ],
       "verification": ["pnpm typecheck"],
       "protectedImports": ["@agent-native/core/client/i18n"]
@@ -1895,6 +1937,7 @@
         "react",
         "react-router",
         "recharts",
+        "sonner",
         "tailwind-merge"
       ],
       "verification": ["pnpm typecheck"]

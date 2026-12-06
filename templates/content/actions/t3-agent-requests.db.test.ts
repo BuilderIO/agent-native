@@ -2,9 +2,12 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { T3CodeToolError } from "@agent-native/core/mcp-client";
+import {
+  T3CodeToolError,
+  T3CodeUnreachableError,
+} from "@agent-native/core/mcp-client";
 import { runWithRequestContext } from "@agent-native/core/server";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
 
 // guard:allow-unscoped — isolated PGlite fixtures intentionally inspect rows directly.
@@ -15,6 +18,10 @@ const t3 = vi.hoisted(() => ({
   reads: [] as unknown[],
   sent: { accepted: true } as Record<string, unknown>,
   launchHold: null as Promise<void> | null,
+  thread: null as null | {
+    send: (args: Record<string, unknown>) => unknown;
+    read: (args: Record<string, unknown>) => unknown;
+  },
 }));
 
 vi.mock("../server/lib/comment-notifications.js", () => ({
@@ -64,8 +71,10 @@ vi.mock("@agent-native/core/mcp-client", async (importOriginal) => {
             if (t3.launchHold) await t3.launchHold;
             return { threadId: "t3-new", link: "t3://thread/t3-new" };
           }
-          if (name === "t3_thread_send") return t3.sent;
+          if (name === "t3_thread_send")
+            return t3.thread ? t3.thread.send(args) : t3.sent;
           if (name === "t3_thread_read") {
+            if (t3.thread) return t3.thread.read(args);
             const read = t3.reads.shift() ?? {};
             if (read instanceof Error) throw read;
             return read;
@@ -83,6 +92,7 @@ let dbModule: typeof import("../server/db/index.js");
 let addComment: typeof import("./add-comment.js").default;
 let syncRequests: typeof import("./sync-t3-agent-requests.js").default;
 let listRequests: typeof import("./list-t3-agent-requests.js").default;
+let requestsLib: typeof import("../server/lib/t3-agent-requests.js");
 
 const claudeCode = {
   kind: "agent",
@@ -105,6 +115,7 @@ beforeAll(async () => {
   addComment = (await import("./add-comment.js")).default;
   syncRequests = (await import("./sync-t3-agent-requests.js")).default;
   listRequests = (await import("./list-t3-agent-requests.js")).default;
+  requestsLib = await import("../server/lib/t3-agent-requests.js");
   await dbModule.getDb().insert(dbModule.schema.documents).values({
     id: documentId,
     ownerEmail: owner,
@@ -124,6 +135,7 @@ beforeEach(async () => {
   t3.reads.length = 0;
   t3.sent = { accepted: true };
   t3.launchHold = null;
+  t3.thread = null;
   await dbModule.getDb().delete(dbModule.schema.t3AgentRequests);
 });
 
@@ -132,7 +144,12 @@ async function replyTo(commentId: string) {
     .getDb()
     .select()
     .from(dbModule.schema.documentComments)
-    .where(eq(dbModule.schema.documentComments.parentId, commentId));
+    .where(
+      and(
+        eq(dbModule.schema.documentComments.parentId, commentId),
+        eq(dbModule.schema.documentComments.actorKind, "agent"),
+      ),
+    );
   return replies.map((reply) => reply.content);
 }
 
@@ -151,6 +168,156 @@ async function tag(content: string, mention: Record<string, unknown>) {
       ctx,
     ),
   );
+}
+
+async function tagInReply(
+  to: { id: string; threadId: string },
+  content: string,
+  mention: Record<string, unknown>,
+) {
+  return asAlice(() =>
+    addComment.run(
+      {
+        documentId,
+        threadId: to.threadId,
+        parentId: to.id,
+        content,
+        mentions: JSON.stringify([mention]),
+      },
+      ctx,
+    ),
+  );
+}
+
+const sync = () => asAlice(() => syncRequests.run({ documentId }, ctx));
+
+function fakeThread(threadId: string) {
+  let ordinal = 1;
+  const runs: Array<{
+    runId: string;
+    ordinal: number;
+    status: string;
+    completedAt?: string;
+  }> = [{ runId: "run-1", ordinal: 1, status: "completed" }];
+  const items: Array<{ runId: string; type: string; text: string }> = [];
+  const notices: Array<{ itemId: string; runId: string; type: string }> = [];
+  const sends: Array<Record<string, unknown>> = [];
+  const receipts = new Map<
+    string,
+    { result: Record<string, unknown> } | { rejected: string }
+  >();
+  const state = {
+    waiting: false,
+    endBeforeSend: null as string | null,
+    endAsSteerLands: null as string | null,
+    stopping: false,
+    loseReply: false,
+    hold: null as Promise<void> | null,
+  };
+  const running = () => runs.find((run) => run.status === "running");
+  const newRun = (status: string) => {
+    ordinal += 1;
+    const run = { runId: `run-${ordinal}`, ordinal, status };
+    runs.push(run);
+    return run;
+  };
+  const finish = (answer: string) => {
+    const run = running();
+    if (!run) throw new Error("No turn is running");
+    run.status = "completed";
+    items.push({ runId: run.runId, type: "assistant_message", text: answer });
+    const next = runs.find((candidate) => candidate.status === "queued");
+    if (next) next.status = "running";
+  };
+  const restart = () => {
+    const run = running();
+    if (!run) throw new Error("No turn is running");
+    run.status = "cancelled";
+    run.completedAt = new Date().toISOString();
+    const resumed = newRun("running");
+    notices.push({
+      itemId: continuationItem(run.runId),
+      runId: resumed.runId,
+      type: "notification",
+    });
+  };
+  return {
+    state,
+    sends,
+    finish,
+    restart,
+    async send(args: Record<string, unknown>) {
+      sends.push(args);
+      const hold = state.hold;
+      state.hold = null;
+      if (hold) await hold;
+      const key = String(args.clientRequestId);
+      const receipt = receipts.get(key);
+      if (receipt && "rejected" in receipt)
+        throw new T3CodeToolError(
+          `Unable to send to thread ${threadId}: Command ${key} was previously rejected: ${receipt.rejected}`,
+        );
+      if (receipt) return receipt.result;
+      if (state.endBeforeSend) {
+        finish(state.endBeforeSend);
+        state.endBeforeSend = null;
+      }
+      const current = running();
+      let result: Record<string, unknown>;
+      if (args.mode === "steer") {
+        if (!current)
+          throw new T3CodeToolError(
+            `Thread ${threadId} has no running turn that can be steered.`,
+          );
+        if (state.stopping) {
+          receipts.set(key, {
+            rejected: `Failed to dispatch orchestration command message.dispatch (${key}).`,
+          });
+          throw new T3CodeToolError(
+            `Unable to send to thread ${threadId}: Target run ${current.runId} is stopping and cannot be steered.`,
+          );
+        }
+        if (state.endAsSteerLands) {
+          finish(state.endAsSteerLands);
+          state.endAsSteerLands = null;
+          const run = newRun("running");
+          result = { threadId, runId: run.runId, delivery: "started" };
+        } else {
+          result = { threadId, runId: current.runId, delivery: "steered" };
+        }
+      } else {
+        const busy =
+          Boolean(current) || runs.some((run) => run.status === "queued");
+        const run = newRun(busy ? "queued" : "running");
+        result = {
+          threadId,
+          runId: run.runId,
+          delivery: busy ? "queued" : "started",
+        };
+      }
+      receipts.set(key, { result });
+      if (state.loseReply) {
+        state.loseReply = false;
+        throw new T3CodeUnreachableError();
+      }
+      return result;
+    },
+    read(args: Record<string, unknown>) {
+      if (args.itemId)
+        return {
+          items: notices.filter((notice) => notice.itemId === args.itemId),
+        };
+      return {
+        thread: {
+          title: "Launch planning",
+          status: state.waiting ? "waiting" : running() ? "running" : "idle",
+          pendingRequestCount: state.waiting ? 1 : 0,
+        },
+        recentRuns: [...runs].reverse().map((run) => ({ ...run })),
+        items: [...items],
+      };
+    },
+  };
 }
 
 it("records a person's tag of their own agent, and never an agent's", async () => {
@@ -286,7 +453,7 @@ it("messages a picked thread and says when the thread is waiting on its person",
   await asAlice(() => syncRequests.run({ documentId }, ctx));
   expect(
     t3.calls.find((call) => call.name === "t3_thread_send")?.args,
-  ).toMatchObject({ threadId: "t3-picked", mode: "auto" });
+  ).toMatchObject({ threadId: "t3-picked", mode: "queue" });
   const [working] = await requestsFor(human.id);
   expect(working).toMatchObject({
     status: "working",
@@ -319,12 +486,12 @@ it("messages a picked thread and says when the thread is waiting on its person",
   });
 });
 
-it("answers from the running turn a busy picked thread's tag joins, not the turn after it", async () => {
+it("queues a tag behind a busy thread's running turn and answers from its own turn", async () => {
   const human = await tag("@Claude Code check the dates", {
     ...claudeCode,
     thread: "t3-busy",
   });
-  t3.sent = { runId: "run-7", delivery: "steered" };
+  t3.sent = { runId: "run-8", delivery: "queued" };
   t3.reads.push({
     thread: { title: "Launch planning", status: "running" },
     recentRuns: [
@@ -332,11 +499,28 @@ it("answers from the running turn a busy picked thread's tag joins, not the turn
       { runId: "run-6", ordinal: 6, status: "completed" },
     ],
   });
-  await asAlice(() => syncRequests.run({ documentId }, ctx));
+  await sync();
+  expect(
+    t3.calls.find((call) => call.name === "t3_thread_send")?.args,
+  ).toMatchObject({ threadId: "t3-busy", mode: "queue" });
   expect((await requestsFor(human.id))[0]).toMatchObject({
     status: "working",
-    baseRunOrdinal: 6,
+    t3RunId: "run-8",
   });
+
+  t3.reads.push({
+    thread: { title: "Launch planning", status: "running" },
+    recentRuns: [
+      { runId: "run-8", ordinal: 8, status: "running" },
+      { runId: "run-7", ordinal: 7, status: "completed" },
+    ],
+    items: [
+      { runId: "run-7", type: "assistant_message", text: "Build finished." },
+    ],
+  });
+  await sync();
+  expect((await requestsFor(human.id))[0].status).toBe("working");
+  expect(await replyTo(human.id)).toEqual([]);
 
   t3.reads.push({
     thread: { title: "Launch planning", status: "idle" },
@@ -345,13 +529,353 @@ it("answers from the running turn a busy picked thread's tag joins, not the turn
       { runId: "run-7", ordinal: 7, status: "completed" },
     ],
     items: [
-      { runId: "run-7", type: "assistant_message", text: "Dates checked." },
-      { runId: "run-8", type: "assistant_message", text: "Build finished." },
+      { runId: "run-7", type: "assistant_message", text: "Build finished." },
+      { runId: "run-8", type: "assistant_message", text: "Dates checked." },
     ],
   });
-  await asAlice(() => syncRequests.run({ documentId }, ctx));
+  await sync();
   expect((await requestsFor(human.id))[0].status).toBe("answered");
   expect(await replyTo(human.id)).toEqual(["Dates checked."]);
+});
+
+it("queues a tag from another discussion behind the turn that's answering, and answers each from its own turn", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const second = await tag("@Claude Code who owns the docs?", picked);
+  await sync();
+
+  expect(thread.sends.map((send) => send.mode)).toEqual(["queue", "queue"]);
+  expect(String(thread.sends[1]?.message)).toContain(
+    "Their comment is the request:\n\n@Claude Code who owns the docs?",
+  );
+  expect((await requestsFor(first.id))[0]).toMatchObject({
+    status: "working",
+    t3RunId: "run-2",
+  });
+  expect((await requestsFor(second.id))[0]).toMatchObject({
+    status: "working",
+    t3RunId: "run-3",
+  });
+
+  thread.state.waiting = true;
+  await sync();
+  expect((await requestsFor(first.id))[0].status).toBe("needs-you");
+  expect((await requestsFor(second.id))[0].status).toBe("working");
+  thread.state.waiting = false;
+
+  thread.finish("Thursday, because the docs aren't ready.");
+  await sync();
+  expect(await replyTo(first.id)).toEqual([
+    "Thursday, because the docs aren't ready.",
+  ]);
+  expect((await requestsFor(second.id))[0].status).toBe("working");
+  expect(await replyTo(second.id)).toEqual([]);
+
+  thread.finish("Sam owns the docs.");
+  await sync();
+  expect(await replyTo(first.id)).toEqual([
+    "Thursday, because the docs aren't ready.",
+  ]);
+  expect(await replyTo(second.id)).toEqual(["Sam owns the docs."]);
+});
+
+it("steers the turn answering a discussion with a follow-up from that discussion, and posts one reply", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    picked,
+  );
+  await sync();
+
+  const [asked] = await requestsFor(first.id);
+  const [added] = await requestsFor(followUp.id);
+  expect(thread.sends.map((send) => [send.mode, send.clientRequestId])).toEqual(
+    [
+      ["queue", asked.id],
+      ["steer", added.id],
+    ],
+  );
+  const steered = String(thread.sends[1]?.message);
+  expect(steered).toContain(
+    "added a comment to the discussion you're answering",
+  );
+  expect(steered).toContain("@Claude Code and could it be Friday?");
+  expect(steered).not.toContain("The launch moves to Thursday");
+  expect(added).toMatchObject({ status: "working", t3RunId: "run-2" });
+
+  thread.finish("Thursday, and Friday works too.");
+  await sync();
+  const [answeredFirst] = await requestsFor(first.id);
+  expect(answeredFirst.status).toBe("answered");
+  expect((await requestsFor(followUp.id))[0]).toMatchObject({
+    status: "answered",
+    replyCommentId: answeredFirst.replyCommentId,
+  });
+  expect(await replyTo(first.id)).toEqual(["Thursday, and Friday works too."]);
+  expect(await replyTo(followUp.id)).toEqual([]);
+});
+
+it("gives a follow-up its own turn when the turn it would steer ends first", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    picked,
+  );
+  thread.state.endBeforeSend = "Thursday, because the docs aren't ready.";
+  await sync();
+
+  const [added] = await requestsFor(followUp.id);
+  expect(
+    thread.sends.slice(1).map((send) => [send.mode, send.clientRequestId]),
+  ).toEqual([
+    ["steer", added.id],
+    ["queue", added.id],
+  ]);
+  expect(String(thread.sends[2]?.message)).toContain(
+    "Their comment is the request:\n\n@Claude Code and could it be Friday?",
+  );
+  expect(added).toMatchObject({ status: "working", t3RunId: "run-3" });
+
+  thread.finish("Friday works too.");
+  await sync();
+  expect(await replyTo(first.id)).toEqual([
+    "Thursday, because the docs aren't ready.",
+  ]);
+  expect(await replyTo(followUp.id)).toEqual(["Friday works too."]);
+});
+
+it("gives a follow-up its own turn when its steer lands in the next discussion's turn", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const other = await tag("@Claude Code who owns the docs?", picked);
+  await sync();
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    picked,
+  );
+  thread.state.endBeforeSend = "Thursday, because the docs aren't ready.";
+  await sync();
+
+  const [added] = await requestsFor(followUp.id);
+  expect(
+    thread.sends.slice(2).map((send) => [send.mode, send.clientRequestId]),
+  ).toEqual([
+    ["steer", added.id],
+    ["queue", `${added.id}:queue`],
+  ]);
+  expect(added).toMatchObject({ status: "working", t3RunId: "run-4" });
+
+  thread.finish("Sam owns the docs.");
+  await sync();
+  thread.finish("Friday works too.");
+  await sync();
+  expect(await replyTo(first.id)).toEqual([
+    "Thursday, because the docs aren't ready.",
+  ]);
+  expect(await replyTo(other.id)).toEqual(["Sam owns the docs."]);
+  expect(await replyTo(followUp.id)).toEqual(["Friday works too."]);
+});
+
+it("sends a follow-up once when T3 starts it as a new turn because the turn it steered just ended", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    picked,
+  );
+  thread.state.endAsSteerLands = "Thursday, because the docs aren't ready.";
+  await sync();
+
+  const [added] = await requestsFor(followUp.id);
+  expect(
+    thread.sends.slice(1).map((send) => [send.mode, send.clientRequestId]),
+  ).toEqual([["steer", added.id]]);
+  expect(added).toMatchObject({ status: "working", t3RunId: "run-3" });
+
+  thread.finish("Friday works too.");
+  await sync();
+  expect(await replyTo(first.id)).toEqual([
+    "Thursday, because the docs aren't ready.",
+  ]);
+  expect(await replyTo(followUp.id)).toEqual(["Friday works too."]);
+});
+
+it("gives a follow-up its own turn when T3 won't steer a turn that's stopping", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    picked,
+  );
+  thread.state.stopping = true;
+  await sync();
+
+  const [added] = await requestsFor(followUp.id);
+  expect(
+    thread.sends.slice(1).map((send) => [send.mode, send.clientRequestId]),
+  ).toEqual([
+    ["steer", added.id],
+    ["queue", `${added.id}:queue`],
+  ]);
+  expect(added).toMatchObject({ status: "working", t3RunId: "run-3" });
+
+  thread.finish("Thursday, because the docs aren't ready.");
+  await sync();
+  thread.finish("Friday works too.");
+  await sync();
+  expect(await replyTo(first.id)).toEqual([
+    "Thursday, because the docs aren't ready.",
+  ]);
+  expect(await replyTo(followUp.id)).toEqual(["Friday works too."]);
+});
+
+it("doesn't send a follow-up again when T3 took the steer but its answer never reached Content", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    picked,
+  );
+  thread.state.loseReply = true;
+  await sync();
+  expect((await requestsFor(followUp.id))[0].status).toBe("sending");
+
+  thread.finish("Thursday, and Friday works too.");
+  await sync();
+  await sync();
+
+  const [added] = await requestsFor(followUp.id);
+  expect(
+    thread.sends.slice(1).map((send) => [send.mode, send.clientRequestId]),
+  ).toEqual([
+    ["steer", added.id],
+    ["queue", added.id],
+  ]);
+  const [asked] = await requestsFor(first.id);
+  expect(added).toMatchObject({
+    status: "answered",
+    t3RunId: "run-2",
+    replyCommentId: asked.replyCommentId,
+  });
+  expect(await replyTo(first.id)).toEqual(["Thursday, and Friday works too."]);
+  expect(await replyTo(followUp.id)).toEqual([]);
+});
+
+it("leaves a newer start alone when an older start of the same tag fails late", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const human = await tag("@Claude Code why Thursday?", {
+    ...claudeCode,
+    thread: "t3-picked",
+  });
+  let drop!: () => void;
+  thread.state.hold = new Promise<void>((_resolve, reject) => {
+    drop = () => reject(new T3CodeUnreachableError());
+  });
+  const firstTab = sync();
+  await vi.waitFor(() => expect(thread.sends).toHaveLength(1));
+  const [request] = await requestsFor(human.id);
+  await dbModule
+    .getDb()
+    .update(dbModule.schema.t3AgentRequests)
+    .set({ updatedAt: new Date(Date.now() - 120_000).toISOString() })
+    .where(eq(dbModule.schema.t3AgentRequests.id, request.id));
+
+  await sync();
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "working",
+    t3RunId: "run-2",
+  });
+  drop();
+  await firstTab;
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "working",
+    t3RunId: "run-2",
+  });
+});
+
+it("moves a discussion's steered tags together when a restart resumes their turn, and posts one reply", async () => {
+  const thread = fakeThread("t3-picked");
+  t3.thread = thread;
+  const picked = { ...claudeCode, thread: "t3-picked" };
+  const first = await tag("@Claude Code why Thursday?", picked);
+  await sync();
+  const followUp = await tagInReply(
+    first,
+    "@Claude Code and could it be Friday?",
+    picked,
+  );
+  await sync();
+  thread.restart();
+  thread.finish("Thursday, and Friday works too.");
+
+  const [added] = await requestsFor(followUp.id);
+  await asAlice(() => requestsLib.syncT3AgentRequest(added, "Alice"));
+
+  const [asked] = await requestsFor(first.id);
+  expect(asked).toMatchObject({ status: "answered", t3RunId: "run-3" });
+  expect((await requestsFor(followUp.id))[0]).toMatchObject({
+    status: "answered",
+    t3RunId: "run-3",
+    replyCommentId: asked.replyCommentId,
+  });
+  expect(await replyTo(first.id)).toEqual(["Thursday, and Friday works too."]);
+  expect(await replyTo(followUp.id)).toEqual([]);
+});
+
+it("doesn't say a queued tag needs you before its turn shows in the thread", async () => {
+  const human = await tag("@Claude Code check the dates", {
+    ...claudeCode,
+    thread: "t3-busy",
+  });
+  t3.sent = { runId: "run-9", delivery: "queued" };
+  t3.reads.push({
+    thread: { title: "Launch planning", status: "running" },
+    recentRuns: [{ runId: "run-8", ordinal: 8, status: "running" }],
+  });
+  await sync();
+  t3.reads.push({
+    thread: {
+      title: "Launch planning",
+      status: "waiting",
+      pendingRequestCount: 1,
+    },
+    recentRuns: [{ runId: "run-8", ordinal: 8, status: "running" }],
+  });
+  await sync();
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "working",
+    t3RunId: "run-9",
+  });
 });
 
 const continuationItem = (runId: string) =>
@@ -359,26 +883,24 @@ const continuationItem = (runId: string) =>
 const restartNotice = (runId: string) =>
   `turn-item:run:${encodeURIComponent(runId)}:signal:server-recovery`;
 
-async function joinRunSeven(content: string) {
+async function startRunSeven(content: string) {
   const human = await tag(content, { ...claudeCode, thread: "t3-busy" });
-  t3.sent = { runId: "run-7", delivery: "steered" };
+  t3.sent = { runId: "run-7", delivery: "started" };
   t3.reads.push({
-    thread: { title: "Launch planning", status: "running" },
-    recentRuns: [
-      { runId: "run-7", ordinal: 7, status: "running" },
-      { runId: "run-6", ordinal: 6, status: "completed" },
-    ],
+    thread: { title: "Launch planning", status: "idle" },
+    recentRuns: [{ runId: "run-6", ordinal: 6, status: "completed" }],
   });
   await asAlice(() => syncRequests.run({ documentId }, ctx));
   expect((await requestsFor(human.id))[0]).toMatchObject({
     status: "working",
     baseRunOrdinal: 6,
+    t3RunId: "run-7",
   });
   return human;
 }
 
 it("follows the turn T3 resumes after a restart stops the tagged turn", async () => {
-  const human = await joinRunSeven("@Claude Code check the dates");
+  const human = await startRunSeven("@Claude Code check the dates");
 
   t3.reads.push(
     {
@@ -411,6 +933,7 @@ it("follows the turn T3 resumes after a restart stops the tagged turn", async ()
   expect((await requestsFor(human.id))[0]).toMatchObject({
     status: "working",
     baseRunOrdinal: 7,
+    t3RunId: "run-8",
   });
 
   t3.reads.push({
@@ -429,7 +952,7 @@ it("follows the turn T3 resumes after a restart stops the tagged turn", async ()
 });
 
 it("waits a few minutes for T3 to resume a turn its restart stopped, then says it stopped", async () => {
-  const human = await joinRunSeven("@Claude Code check the dates");
+  const human = await startRunSeven("@Claude Code check the dates");
 
   t3.reads.push(
     {
@@ -471,8 +994,40 @@ it("waits a few minutes for T3 to resume a turn its restart stopped, then says i
   });
 });
 
+it("keeps a tag working when T3 says it resumed the turn but the resumed turn isn't in the read yet", async () => {
+  const human = await startRunSeven("@Claude Code check the dates");
+
+  t3.reads.push(
+    {
+      thread: { title: "Launch planning", status: "running" },
+      recentRuns: [
+        {
+          runId: "run-7",
+          ordinal: 7,
+          status: "cancelled",
+          completedAt: new Date(Date.now() - 6 * 60_000).toISOString(),
+        },
+      ],
+    },
+    {
+      items: [
+        {
+          itemId: continuationItem("run-7"),
+          runId: "run-8",
+          type: "notification",
+        },
+      ],
+    },
+  );
+  await asAlice(() => syncRequests.run({ documentId }, ctx));
+  expect((await requestsFor(human.id))[0]).toMatchObject({
+    status: "working",
+    t3RunId: "run-7",
+  });
+});
+
 it("says a turn someone stopped stopped, without waiting for a resume", async () => {
-  const human = await joinRunSeven("@Claude Code check the dates");
+  const human = await startRunSeven("@Claude Code check the dates");
 
   t3.reads.push({
     thread: { title: "Launch planning", status: "idle" },

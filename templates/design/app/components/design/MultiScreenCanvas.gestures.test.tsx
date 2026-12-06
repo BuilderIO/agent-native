@@ -2784,11 +2784,11 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       expect(badge).not.toBeNull();
       expect(badge!.parentElement).toBe(document.body);
       expect(surface.contains(badge)).toBe(false);
-      expect(badge!.style.left).toBe("462px");
-      expect(badge!.style.top).toBe("462px");
-      expect(badge!.classList.contains("fixed")).toBe(true);
-      expect(badge!.classList.contains("bg-background/95")).toBe(true);
-      expect(badge!.classList.contains("text-foreground")).toBe(true);
+      expect(badge?.style.left).toBe("462px");
+      expect(badge?.style.top).toBe("462px");
+      expect(badge?.classList.contains("fixed")).toBe(true);
+      expect(badge?.classList.contains("bg-surface-app/95")).toBe(true);
+      expect(badge?.classList.contains("text-fg")).toBe(true);
       expect(badge!.textContent).toBe(
         `${Math.round(Number.parseFloat(draft.style.width))} x ${Math.round(Number.parseFloat(draft.style.height))}`,
       );
@@ -3865,9 +3865,7 @@ describe("canvas iframe identity", () => {
       expect(iframe!.srcdoc).toContain(
         "body > [data-agent-native-node-id]{translate:4096px 4096px;}",
       );
-      expect(boardLayer!.style.background).toBe(
-        "var(--design-editor-canvas-bg)",
-      );
+      expect(boardLayer?.style.background).toBe("var(--surface-canvas)");
       expect(iframe!.srcdoc).not.toContain("background:hsl(");
       expect(iframe!.getAttribute("data-screen-iframe-id")).toBeNull();
     } finally {
@@ -4053,9 +4051,7 @@ describe("canvas iframe identity", () => {
       expect(staticIframe!.srcdoc).toContain(
         "html,body{background:transparent!important",
       );
-      expect(staticIframe!.style.background).toBe(
-        "var(--design-editor-canvas-bg)",
-      );
+      expect(staticIframe?.style.background).toBe("var(--surface-canvas)");
       expect(staticIframe!.srcdoc).not.toContain(
         "window.shouldNeverRunInStaticPreview",
       );

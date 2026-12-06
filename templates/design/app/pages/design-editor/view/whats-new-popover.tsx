@@ -1,18 +1,12 @@
 import { parseChangelog } from "@agent-native/toolkit/app/changelog";
-import { ReaderIcon } from "@radix-ui/react-icons";
-import { Link } from "react-router";
-
-import { Button } from "@/components/ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { Link } from "@agent-native/toolkit/ui/base-ui/link";
 import {
   Popover,
-  PopoverContent,
+  PopoverPopup,
   PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { Link as RouterLink } from "react-router";
 
 import changelog from "../../../../CHANGELOG.md?raw";
 
@@ -35,24 +29,19 @@ export function WhatsNewPopover({
 }) {
   return (
     <Popover>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <PopoverTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              className="design-focus-ring text-muted-foreground hover:text-foreground"
-              aria-label={label}
-              data-design-whats-new-trigger
-            >
-              <ReaderIcon className="design-ui-icon" aria-hidden="true" />
-            </Button>
-          </PopoverTrigger>
-        </TooltipTrigger>
-        <TooltipContent side="top">{label}</TooltipContent>
-      </Tooltip>
-      <PopoverContent
+      <PopoverTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            color="gray"
+            data-design-whats-new-trigger
+          />
+        }
+      >
+        {label}
+      </PopoverTrigger>
+      <PopoverPopup
         side="top"
         align="end"
         sideOffset={8}
@@ -60,7 +49,7 @@ export function WhatsNewPopover({
         aria-label={label}
         className="w-80 max-w-[calc(100vw-2rem)] overflow-hidden p-0"
       >
-        <h2 className="border-b border-border px-3 py-2.5 text-sm font-semibold text-foreground">
+        <h2 className="type-label-large border-b border-line-subtle px-3 py-2.5 text-fg">
           {label}
         </h2>
         <div
@@ -69,10 +58,10 @@ export function WhatsNewPopover({
         >
           {latestRelease ? (
             <div>
-              <p className="mb-2 text-xs font-medium text-muted-foreground">
+              <p className="type-label mb-2 text-fg-muted">
                 {latestRelease.title}
               </p>
-              <ul className="list-disc space-y-2 ps-4 text-sm leading-5 text-foreground marker:text-muted-foreground">
+              <ul className="type-body flex list-disc flex-col gap-2 ps-4 text-fg marker:text-fg-muted">
                 {latestUpdates.map((update) => (
                   <li key={update}>{update}</li>
                 ))}
@@ -80,14 +69,19 @@ export function WhatsNewPopover({
             </div>
           ) : null}
         </div>
-        <div className="border-t border-border px-3 py-2">
-          <Button asChild variant="link" size="sm">
-            <Link to="/settings/whats-new" data-design-whats-new-view-all>
-              {viewAllLabel}
-            </Link>
-          </Button>
+        <div className="border-t border-line-subtle px-3 py-2">
+          <Link
+            render={
+              <RouterLink
+                to="/settings/whats-new"
+                data-design-whats-new-view-all
+              />
+            }
+          >
+            {viewAllLabel}
+          </Link>
         </div>
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }

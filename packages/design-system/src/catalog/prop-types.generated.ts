@@ -17,6 +17,8 @@ import type {
   checkboxGroupProps,
   checkboxProps,
   codeProps,
+  colorAreaProps,
+  colorSliderProps,
   colorSwatchProps,
   comboboxPopupProps,
   comboboxProps,
@@ -25,10 +27,13 @@ import type {
   dataListProps,
   dialogPopupProps,
   drawerProps,
+  floatingPanelProps,
   fontPickerProps,
+  gridBackdropProps,
   gridSizePickerProps,
   headingProps,
   iconButtonProps,
+  imagePanelProps,
   inputProps,
   inputSlotProps,
   insetProps,
@@ -55,6 +60,7 @@ import type {
   selectRootProps,
   selectTriggerProps,
   separatorProps,
+  shaderCatalogProps,
   skeletonProps,
   sliderProps,
   spinnerProps,
@@ -70,6 +76,7 @@ import type {
   toggleGroupProps,
   toggleProps,
   toolbarProps,
+  toolHintProps,
 } from "./components/index.js";
 import type { PropsOf } from "./props.js";
 
@@ -94,6 +101,11 @@ export interface AlignmentPickerOwnProps {
    * @default "row"
    */
   direction?: "row" | "column";
+  /**
+   * Fills its container's width, with cells that grow and keep the control height, so the matrix fits a column of an inspector.
+   * @default false
+   */
+  fill?: boolean;
 }
 
 export interface AspectRatioOwnProps {}
@@ -114,14 +126,18 @@ export interface AutocompletePopupOwnProps {
    * @default false
    */
   highContrast?: boolean;
+  /**
+   * `media` is for rows with a leading thumbnail, title and subtitle: the popup is at least 20rem wide and its rows are 48px.
+   */
+  layout?: "media";
 }
 
 export interface AutocompleteOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /**
    * How the component applies its color.
    * @default "surface"
@@ -138,6 +154,11 @@ export interface AutocompleteOwnProps {
 }
 
 export interface AvatarOwnProps {
+  /**
+   * Box size: md is 24px, lg is 32px.
+   * @default "md"
+   */
+  size?: "md" | "lg";
   /**
    * How the component applies its color.
    * @default "soft"
@@ -159,6 +180,11 @@ export interface AvatarOwnProps {
 }
 
 export interface BadgeOwnProps {
+  /**
+   * Badge height: xs is 16px, sm is 20px.
+   * @default "sm"
+   */
+  size?: "xs" | "sm";
   /**
    * How the component applies its color.
    * @default "soft"
@@ -211,10 +237,10 @@ export interface BlockquoteOwnProps {
 
 export interface ButtonLinkOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /**
    * How the component applies its color.
    * @default "solid"
@@ -237,10 +263,10 @@ export interface ButtonLinkOwnProps {
 
 export interface ButtonOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /**
    * How the component applies its color.
    * @default "solid"
@@ -372,6 +398,20 @@ export interface CodeOwnProps {
   highContrast?: boolean;
 }
 
+export interface ColorAreaOwnProps {
+  /**
+   * Overrides the theme's corner radius for this component.
+   */
+  radius?: "none" | "small" | "medium" | "large" | "full";
+}
+
+export interface ColorSliderOwnProps {
+  /**
+   * Overrides the theme's corner radius for this component.
+   */
+  radius?: "none" | "small" | "medium" | "large" | "full";
+}
+
 export interface ColorSwatchOwnProps {
   /**
    * Control height: sm is 20px, md is 24px.
@@ -382,6 +422,11 @@ export interface ColorSwatchOwnProps {
    * Overrides the theme's corner radius for this component.
    */
   radius?: "none" | "small" | "medium" | "large" | "full";
+  /**
+   * Draws a hatch in place of the paint, for a token that cannot be shown.
+   * @default false
+   */
+  unresolved?: boolean;
 }
 
 export interface ComboboxPopupOwnProps {
@@ -432,6 +477,11 @@ export interface ContextMenuItemOwnProps {
 
 export interface ContextMenuPopupOwnProps {
   /**
+   * Row height: sm is 24px, the compact list the inspector's selects use, and md is 32px.
+   * @default "md"
+   */
+  size?: "sm" | "md";
+  /**
    * How the component applies its color.
    * @default "soft"
    */
@@ -470,6 +520,14 @@ export interface DrawerOwnProps {
   side?: "top" | "right" | "bottom" | "left";
 }
 
+export interface FloatingPanelOwnProps {
+  /**
+   * The panel's inner padding, a step of the spacing scale.
+   * @default "2"
+   */
+  padding?: "none" | "1" | "2" | "3";
+}
+
 export interface FontPickerOwnProps {
   /**
    * How the component applies its color.
@@ -486,6 +544,14 @@ export interface FontPickerOwnProps {
   radius?: "none" | "small" | "medium" | "large" | "full";
 }
 
+export interface GridBackdropOwnProps {
+  /**
+   * Faint dots at each cell corner, or square grid lines.
+   * @default "dots"
+   */
+  pattern?: "dots" | "grid";
+}
+
 export interface GridSizePickerOwnProps {
   /**
    * How the component applies its color.
@@ -500,6 +566,11 @@ export interface GridSizePickerOwnProps {
    * Overrides the theme's corner radius for this component.
    */
   radius?: "none" | "small" | "medium" | "large" | "full";
+  /**
+   * Fills its container's width at the control height per row, matching an Alignment Picker with `fill`.
+   * @default false
+   */
+  fill?: boolean;
 }
 
 export interface HeadingOwnProps {
@@ -551,10 +622,10 @@ export interface HeadingOwnProps {
 
 export interface IconButtonOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /**
    * How the component applies its color.
    * @default "solid"
@@ -580,17 +651,24 @@ export interface IconButtonOwnProps {
   loading?: boolean;
 }
 
+export interface ImagePanelOwnProps {
+  /**
+   * Overrides the theme's corner radius for this component.
+   */
+  radius?: "none" | "small" | "medium" | "large" | "full";
+}
+
 export interface InputOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /**
    * How the component applies its color.
    * @default "surface"
    */
-  variant?: "surface" | "soft";
+  variant?: "surface" | "soft" | "ghost";
   /**
    * The scale the component draws from. Unset, it inherits the nearest color, and the theme's accent at the root.
    */
@@ -606,6 +684,11 @@ export interface InputSlotOwnProps {
    * The side it sits on; unset, the first slot goes left and the next right.
    */
   side?: "left" | "right";
+  /**
+   * A unit that belongs to the number before it, such as %: it sits against the text with no gap.
+   * @default false
+   */
+  unit?: boolean;
 }
 
 export interface InsetOwnProps {
@@ -623,6 +706,11 @@ export interface InsetOwnProps {
 
 export interface ItemGroupOwnProps {
   /**
+   * `xs` sets a label inside the group as a 12px muted caption, for a list in a popover.
+   * @default "md"
+   */
+  size?: "md" | "xs";
+  /**
    * How the component applies its color.
    * @default "ghost"
    */
@@ -638,6 +726,11 @@ export interface ItemMediaOwnProps {
 }
 
 export interface ItemOwnProps {
+  /**
+   * `sm` is a compact row for a list inside a popover or dialog: no inline padding, 8px of padding above and below, 40px tall. `xs` is the same row for a popover with 4px of padding: 8px of inline padding, a 12px title, and a hover fill that spans the row.
+   * @default "md"
+   */
+  size?: "md" | "sm" | "xs";
   /**
    * How the component applies its color.
    * @default "ghost"
@@ -696,6 +789,11 @@ export interface MenubarItemOwnProps {
 
 export interface MenubarPopupOwnProps {
   /**
+   * Row height: sm is 24px, the compact list the inspector's selects use, and md is 32px.
+   * @default "md"
+   */
+  size?: "sm" | "md";
+  /**
    * How the component applies its color.
    * @default "soft"
    */
@@ -720,6 +818,11 @@ export interface MenuItemOwnProps {
 }
 
 export interface MenuPopupOwnProps {
+  /**
+   * Row height: sm is 24px, the compact list the inspector's selects use, and md is 32px.
+   * @default "md"
+   */
+  size?: "sm" | "md";
   /**
    * How the component applies its color.
    * @default "soft"
@@ -795,7 +898,13 @@ export interface OtpFieldOwnProps {
   radius?: "none" | "small" | "medium" | "large" | "full";
 }
 
-export interface PopoverPopupOwnProps {}
+export interface PopoverPopupOwnProps {
+  /**
+   * The panel's inner padding, a step of the spacing scale. `none` is for content that draws to the edge.
+   * @default "4"
+   */
+  padding?: "none" | "1" | "2" | "3" | "4";
+}
 
 export interface PreviewCardPopupOwnProps {}
 
@@ -868,10 +977,10 @@ export interface ScrollAreaOwnProps {
 
 export interface SegmentedControlOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /**
    * How the component applies its color.
    * @default "surface"
@@ -931,6 +1040,14 @@ export interface SeparatorOwnProps {
    * @default "gray"
    */
   color?: "accent" | "gray" | "danger" | "warning" | "success" | "info";
+}
+
+export interface ShaderCatalogOwnProps {
+  /**
+   * How many previews sit in a row.
+   * @default "2"
+   */
+  columns?: "1" | "2" | "3";
 }
 
 export interface SkeletonOwnProps {
@@ -1010,6 +1127,11 @@ export interface TableOwnProps {
    * @default "auto"
    */
   layout?: "auto" | "fixed";
+  /**
+   * `row` draws a hairline under every row; `none` draws none, and a hovered or selected row is a tint with rounded corners.
+   * @default "row"
+   */
+  dividers?: "row" | "none";
 }
 
 export interface TableRowOwnProps {
@@ -1190,7 +1312,7 @@ export interface ToggleOwnProps {
    * How the component applies its color.
    * @default "ghost"
    */
-  variant?: "ghost" | "soft" | "surface" | "outline";
+  variant?: "ghost" | "soft" | "surface" | "outline" | "solid";
   /**
    * The scale the component draws from. Unset, it inherits the nearest color, and the theme's accent at the root.
    */
@@ -1208,10 +1330,18 @@ export interface ToggleOwnProps {
 
 export interface ToolbarOwnProps {
   /**
-   * Control height: sm is 20px, md is 24px.
+   * Control height: sm is 20px, md is 24px, lg is 32px.
    * @default "md"
    */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
+}
+
+export interface ToolHintOwnProps {
+  /**
+   * The bar's edge: none, a hairline for a question put to the viewer, or the accent outline for a state the viewer is in.
+   * @default "default"
+   */
+  tone?: "default" | "outline" | "accent";
 }
 
 type Equal<A, B> =
@@ -1242,6 +1372,8 @@ export type PropTypesMatchDefinitions = [
   Expect<Equal<CheckboxGroupOwnProps, PropsOf<typeof checkboxGroupProps>>>,
   Expect<Equal<CheckboxOwnProps, PropsOf<typeof checkboxProps>>>,
   Expect<Equal<CodeOwnProps, PropsOf<typeof codeProps>>>,
+  Expect<Equal<ColorAreaOwnProps, PropsOf<typeof colorAreaProps>>>,
+  Expect<Equal<ColorSliderOwnProps, PropsOf<typeof colorSliderProps>>>,
   Expect<Equal<ColorSwatchOwnProps, PropsOf<typeof colorSwatchProps>>>,
   Expect<Equal<ComboboxPopupOwnProps, PropsOf<typeof comboboxPopupProps>>>,
   Expect<Equal<ComboboxOwnProps, PropsOf<typeof comboboxProps>>>,
@@ -1252,10 +1384,13 @@ export type PropTypesMatchDefinitions = [
   Expect<Equal<DataListOwnProps, PropsOf<typeof dataListProps>>>,
   Expect<Equal<DialogPopupOwnProps, PropsOf<typeof dialogPopupProps>>>,
   Expect<Equal<DrawerOwnProps, PropsOf<typeof drawerProps>>>,
+  Expect<Equal<FloatingPanelOwnProps, PropsOf<typeof floatingPanelProps>>>,
   Expect<Equal<FontPickerOwnProps, PropsOf<typeof fontPickerProps>>>,
+  Expect<Equal<GridBackdropOwnProps, PropsOf<typeof gridBackdropProps>>>,
   Expect<Equal<GridSizePickerOwnProps, PropsOf<typeof gridSizePickerProps>>>,
   Expect<Equal<HeadingOwnProps, PropsOf<typeof headingProps>>>,
   Expect<Equal<IconButtonOwnProps, PropsOf<typeof iconButtonProps>>>,
+  Expect<Equal<ImagePanelOwnProps, PropsOf<typeof imagePanelProps>>>,
   Expect<Equal<InputOwnProps, PropsOf<typeof inputProps>>>,
   Expect<Equal<InputSlotOwnProps, PropsOf<typeof inputSlotProps>>>,
   Expect<Equal<InsetOwnProps, PropsOf<typeof insetProps>>>,
@@ -1286,6 +1421,7 @@ export type PropTypesMatchDefinitions = [
   Expect<Equal<SelectRootOwnProps, PropsOf<typeof selectRootProps>>>,
   Expect<Equal<SelectTriggerOwnProps, PropsOf<typeof selectTriggerProps>>>,
   Expect<Equal<SeparatorOwnProps, PropsOf<typeof separatorProps>>>,
+  Expect<Equal<ShaderCatalogOwnProps, PropsOf<typeof shaderCatalogProps>>>,
   Expect<Equal<SkeletonOwnProps, PropsOf<typeof skeletonProps>>>,
   Expect<Equal<SliderOwnProps, PropsOf<typeof sliderProps>>>,
   Expect<Equal<SpinnerOwnProps, PropsOf<typeof spinnerProps>>>,
@@ -1301,4 +1437,5 @@ export type PropTypesMatchDefinitions = [
   Expect<Equal<ToggleGroupOwnProps, PropsOf<typeof toggleGroupProps>>>,
   Expect<Equal<ToggleOwnProps, PropsOf<typeof toggleProps>>>,
   Expect<Equal<ToolbarOwnProps, PropsOf<typeof toolbarProps>>>,
+  Expect<Equal<ToolHintOwnProps, PropsOf<typeof toolHintProps>>>,
 ];

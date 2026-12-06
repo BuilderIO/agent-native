@@ -74,7 +74,7 @@ async function clickDesign(
 function layerButton(page: Page, name: string) {
   return page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true });
+    .getByRole("treeitem", { name, exact: true });
 }
 
 /** Expands the Layers tree until `name` has a row; the tree can still be filling in when first expanded. */
@@ -230,6 +230,13 @@ test("Cmd+D on a screen creates an independent sibling screen: deleting a layer 
   await expect(copyCardOnCanvas).toBeVisible();
 
   await revealLayer(page, "Card");
+  const layerSearch = page.getByPlaceholder("Search layers");
+  if (!(await layerSearch.isVisible())) {
+    await page
+      .getByRole("button", { name: "Search layers", exact: true })
+      .click();
+  }
+  await layerSearch.fill("Card");
   const cards = layerButton(page, "Card");
   await expect(cards, "one Card row per screen").toHaveCount(2);
   await cards.first().click();
@@ -260,7 +267,9 @@ test("dragging a Layers row below a collapsed sibling reorders the saved documen
   const id = await openLandingPage(app);
   await revealLayer(page, "CardRow");
   const row = (name: string) =>
-    layerButton(page, name).locator('xpath=ancestor::*[@role="treeitem"][1]');
+    layerButton(page, name).locator(
+      'xpath=ancestor-or-self::*[@role="treeitem"][1]',
+    );
   await row("Hero").getByRole("button", { name: "Collapse layer" }).click();
   await expect(row("Hero")).toHaveAttribute("aria-expanded", "false");
   const before = await app.savedNodes(id);
@@ -272,7 +281,7 @@ test("dragging a Layers row below a collapsed sibling reorders the saved documen
   const heroBox = (await row("Hero").boundingBox())!;
 
   await layerButton(page, "CardRow")
-    .locator("[data-layer-row-name]")
+    .locator("span[title]")
     .dragTo(row("Hero"), {
       targetPosition: { x: 24, y: heroBox.height - 2 },
     });

@@ -33,6 +33,11 @@ import {
 } from "@agent-native/toolkit/app/shared";
 import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared";
 import { CommandMenu } from "@agent-native/toolkit/app/shared";
+import { ToolkitProvider } from "@agent-native/toolkit/provider";
+import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
+import { PopupSizeProvider } from "@agent-native/toolkit/ui/base-ui/popup-size";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Toaster } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   IconArrowRight,
   IconArrowsMaximize,
@@ -45,7 +50,14 @@ import {
 } from "@tabler/icons-react";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "next-themes";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   Links,
   Meta,
@@ -58,17 +70,16 @@ import {
 } from "react-router";
 import type { LinksFunction } from "react-router";
 
-import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
+import { DesignEditorLoading } from "@/components/design/DesignEditorLoading";
 import {
   DesignHomeLibrary,
   type DesignHomeLibraryTab,
 } from "@/components/home/DesignHomeLibrary";
 import { DesignRecentSkeleton } from "@/components/home/DesignRecentSkeleton";
+import { DesignLoadingShell } from "@/components/layout/DesignLoadingShell";
 import { Layout as AppLayout } from "@/components/layout/Layout";
 import { DesignTemplateGrid } from "@/components/templates/DesignTemplateGrid";
-import { Button } from "@/components/ui/button";
-import { Toaster } from "@/components/ui/sonner";
-import { AppToolkitProvider } from "@/components/ui/toolkit-provider";
+import { designSystem } from "@/design-system";
 import {
   DESIGN_HOME_SUGGESTION_POOLS,
   trackDesignHomeSuggestionClick,
@@ -209,17 +220,15 @@ function DesignFirstPaintLibrary({
         recent: messages.home.recent,
       }}
       browseAll={
-        <Button
+        <ButtonLink
           variant="ghost"
           size="sm"
-          className="min-w-[111px] justify-center"
-          asChild
+          className="justify-center"
+          render={<Link to="/templates" />}
         >
-          <Link to="/templates">
-            {messages.home.browseAllTemplates}
-            <IconArrowRight />
-          </Link>
-        </Button>
+          {messages.home.browseAllTemplates}
+          <IconArrowRight />
+        </ButtonLink>
       }
       templates={
         <DesignTemplateGrid
@@ -242,7 +251,18 @@ function designFirstPaintCopy(messages: typeof designEnglish) {
   return {
     appName: messages.navigation.brand,
     pageTitle: messages.home.pageTitle,
-    promptTitle: messages.home.designTodayPromptTitle,
+    promptTitle: <Skeleton>{messages.home.designTodayPromptTitle}</Skeleton>,
+    composerFallback: (
+      <div data-design-home-composer>
+        <Skeleton
+          className="h-29.5"
+          style={{ borderRadius: "var(--shape-panel)" }}
+        />
+      </div>
+    ),
+    frame: (main: ReactNode) => (
+      <DesignLoadingShell messages={messages}>{main}</DesignLoadingShell>
+    ),
     promptPlaceholder: messages.home.describeBuild,
     suggestedPromptsLabel: messages.home.suggestedPrompts,
     sidebarItems: [
@@ -261,14 +281,13 @@ function designFirstPaintCopy(messages: typeof designEnglish) {
     recentLabel: messages.home.recent,
     browseAllLabel: messages.home.browseAllTemplates,
     library: <DesignFirstPaintLibrary messages={messages} />,
-    skipPromptLabel: messages.promptDialog.skipPrompt,
+    skipPromptLabel: messages.promptDialog.goToCanvas,
   };
 }
 
 const designFirstPaintHome: Omit<AppShellFirstPaintHome, "suggestions"> = {
   appId: "design",
   ...designFirstPaintCopy(designEnglish),
-  headerHeight: 56,
   localizeMessages: (messages) =>
     designFirstPaintCopy(messages as typeof designEnglish),
   suggestionRole: "general",
@@ -460,12 +479,11 @@ function DesignCommandMenu({
 }
 
 function DesignToaster() {
+  const t = useT();
   return (
     <Toaster
-      richColors
-      position="bottom-right"
-      offset={{ bottom: 44, right: 32 }}
-      mobileOffset={{ bottom: 44, right: 16 }}
+      regionLabel={t("common.notifications")}
+      closeLabel={t("common.dismissNotification")}
     />
   );
 }
@@ -596,8 +614,8 @@ export default function Root() {
         />
       </QueryClientProvider>
     ) : isPrivateDesignEditorPath(location.pathname) ? (
-      <div className="h-dvh">
-        <DesignEditorSkeleton />
+      <div className="h-dvh bg-surface-canvas">
+        <DesignEditorLoading label={designEnglish.home.openingDesign} server />
       </div>
     ) : undefined;
   return (
@@ -605,7 +623,7 @@ export default function Root() {
       seed={homeSuggestionSeed}
       role={homeSuggestionRole}
     >
-      <AppToolkitProvider>
+      <ToolkitProvider designSystem={designSystem}>
         <AppProviders
           builderSignupExperiment={BUILDER_SIGNUP_EXPERIMENT_ID}
           builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
@@ -627,9 +645,11 @@ export default function Root() {
           i18n={{ catalog: i18nCatalog }}
           toaster={<DesignToaster />}
         >
-          <PrivateRootContent />
+          <PopupSizeProvider size="sm">
+            <PrivateRootContent />
+          </PopupSizeProvider>
         </AppProviders>
-      </AppToolkitProvider>
+      </ToolkitProvider>
     </HomeSuggestionSeedProvider>
   );
 }

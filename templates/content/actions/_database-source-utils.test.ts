@@ -49,6 +49,7 @@ import {
   latestSnapshotExecutionIds,
   hydrateSnapshotExecutionRows,
   canRefreshLocallyBlockedBuilderReview,
+  withoutReplacedBuilderChangeSets,
   buildMockBodyChange,
   buildMockFieldChange,
   withBuilderBodySourceValues,
@@ -419,6 +420,106 @@ describe("database source helpers", () => {
       );
       expect(canRefreshLocallyBlockedBuilderReview([execution])).toBe(false);
     }
+  });
+
+  it("drops a never-sent save once a later retry of it reached Builder", () => {
+    const blocked = {
+      state: "blocked",
+      attemptToken: null,
+      payloadJson: JSON.stringify({ dryRun: { status: "blocked" } }),
+    };
+    const title = (proposedValue: string) => ({
+      propertyId: null,
+      propertyName: "Title",
+      localFieldKey: "title",
+      sourceFieldKey: "data.title",
+      currentValue: "Draft",
+      proposedValue,
+    });
+    const body = { summary: "Body", currentExcerpt: null, proposedExcerpt: "" };
+    const save = (
+      id: string,
+      createdAt: string,
+      overrides: Partial<{
+        state: "approved" | "applied";
+        pushMode: "autosave" | "draft";
+        documentId: string;
+        fieldChanges: ReturnType<typeof title>[];
+        bodyChange: typeof body | null;
+      }> = {},
+    ) => ({
+      id,
+      documentId: "doc-1",
+      direction: "outbound" as const,
+      state: "approved" as const,
+      pushMode: "autosave" as const,
+      createdAt,
+      fieldChanges: [title("First")],
+      bodyChange: body,
+      ...overrides,
+    });
+    const changeSets = [
+      save("row-1-change", "2026-06-29T15:00:00.000Z"),
+      save("row-1-change-revision-a", "2026-06-29T15:01:00.000Z"),
+      save("row-1-change-revision-a-2", "2026-06-29T15:02:00.000Z", {
+        state: "applied",
+      }),
+      save("row-1-change-revision-a-3", "2026-06-29T15:02:00.000Z"),
+      save("row-1-change-revision-b", "2026-06-29T15:03:00.000Z"),
+      save("row-1-change-revision-c", "2026-06-29T15:00:30.000Z"),
+      save("row-1-change-revision-e", "2026-06-29T15:01:30.000Z", {
+        fieldChanges: [title("Older")],
+      }),
+      save("row-1-draft", "2026-06-29T15:00:00.000Z", { pushMode: "draft" }),
+      save("row-1-change-revision-d", "2026-06-29T15:00:40.000Z", {
+        pushMode: "draft",
+      }),
+      save("row-2-change", "2026-06-29T15:00:00.000Z", {
+        documentId: "doc-2",
+      }),
+      save("row-3-change", "2026-06-29T15:00:00.000Z", {
+        documentId: "doc-3",
+        fieldChanges: [],
+      }),
+      save("row-3-change-revision-x", "2026-06-29T15:01:00.000Z", {
+        documentId: "doc-3",
+        state: "applied",
+        bodyChange: null,
+      }),
+    ];
+    const executions = new Map(
+      changeSets.map((changeSet) => [changeSet.id, [blocked]]),
+    );
+    executions.set("row-1-change-revision-a-2", [
+      { ...blocked, state: "succeeded", attemptToken: "attempt-1" },
+    ]);
+    executions.set("row-1-change-revision-c", [
+      { ...blocked, state: "failed", attemptToken: "attempt-2" },
+    ]);
+
+    expect(
+      withoutReplacedBuilderChangeSets(changeSets, executions).map(
+        (changeSet) => changeSet.id,
+      ),
+    ).toEqual([
+      "row-1-change-revision-a-2",
+      "row-1-change-revision-b",
+      "row-1-change-revision-c",
+      "row-1-change-revision-e",
+      "row-1-draft",
+      "row-1-change-revision-d",
+      "row-2-change",
+      "row-3-change",
+      "row-3-change-revision-x",
+    ]);
+    expect(
+      withoutReplacedBuilderChangeSets(
+        changeSets.filter(
+          (changeSet) => changeSet.id !== "row-1-change-revision-a-2",
+        ),
+        executions,
+      ),
+    ).toHaveLength(changeSets.length - 1);
   });
 
   it("uses one fewer transaction for the 584-row Postgres hydration case", () => {

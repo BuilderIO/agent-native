@@ -357,6 +357,38 @@ describe("AuthPage", () => {
     );
   });
 
+  it("renders every sign-in form and tab disabled until the page hydrates", () => {
+    for (const authMode of ["magic-link", "password"] as const) {
+      const props = propsFromHtml(getOnboardingHtml({ authMode }));
+      const html = renderToString(<AuthPage {...props} />);
+      const disabledFieldset = '<fieldset[^>]*\\sdisabled=""[^>]*>';
+      const forms = [
+        ...html.matchAll(
+          new RegExp(
+            `(${disabledFieldset})?<form\\b[^>]*>(${disabledFieldset})?`,
+            "g",
+          ),
+        ),
+      ];
+
+      expect(forms.length).toBeGreaterThan(0);
+      for (const [, before, inside] of forms) {
+        expect(before || inside).toBeTruthy();
+      }
+    }
+
+    const html = renderToString(
+      <AuthPage
+        {...propsFromHtml(getOnboardingHtml({ authMode: "password" }))}
+      />,
+    );
+    for (const id of ["auth-signup-tab", "auth-login-tab"]) {
+      expect(html).toMatch(
+        new RegExp(`<button[^>]*id="${id}"[^>]*\\sdisabled=""`),
+      );
+    }
+  });
+
   it("keeps the magic-link entry subtitle honest about the controls it renders", () => {
     const props = propsFromHtml(getOnboardingHtml({ authMode: "magic-link" }));
     const html = renderToString(<AuthPage {...props} />);

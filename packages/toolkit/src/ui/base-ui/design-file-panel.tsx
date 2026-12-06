@@ -2,6 +2,12 @@ import { IconChevronDown, IconFile } from "@tabler/icons-react";
 import * as React from "react";
 
 import {
+  ContextMenu,
+  ContextMenuPopup,
+  ContextMenuTrigger,
+} from "./context-menu.js";
+import { Input } from "./input.js";
+import {
   LayerTree,
   type LayerRecord,
   type LayerTreeProps,
@@ -135,7 +141,9 @@ export function DesignFileSection({
           <IconChevronDown className="disclosure-chevron" aria-hidden />
           {label}
         </button>
-        {actions}
+        {actions && (
+          <div className="design-file-panel-section-actions">{actions}</div>
+        )}
       </div>
       <div
         id={id}
@@ -155,10 +163,20 @@ export interface DesignFilePageListProps {
   pages: readonly {
     id: string;
     label: React.ReactNode;
+    /** Names a page whose label is not plain text, and seeds its rename field. */
+    title?: string;
     icon?: React.ReactNode;
   }[];
   value: string;
   onValueChange: (id: string) => void;
+  /** The page whose label is an input. Set it from `onRenameRequest` or a menu item. */
+  renamingId?: string | null;
+  /** Double-clicking a page asks to rename it. */
+  onRenameRequest?: ((id: string) => void) | undefined;
+  onRenameSubmit?: ((id: string, name: string) => void) | undefined;
+  onRenameCancel?: (() => void) | undefined;
+  /** Items of the menu a page opens on right-click. */
+  renderMenu?: ((page: { id: string }) => React.ReactNode) | undefined;
 }
 export function DesignFilePageList({
   current = "page",
@@ -166,29 +184,110 @@ export function DesignFilePageList({
   pages,
   value,
   onValueChange,
+  renamingId = null,
+  onRenameRequest,
+  onRenameSubmit,
+  onRenameCancel,
+  renderMenu,
 }: DesignFilePageListProps) {
   return (
     <nav aria-label={label} className="design-file-panel-pages">
-      {pages.map((page) => (
-        <button
-          type="button"
-          key={page.id}
-          className="design-file-panel-page"
-          aria-current={value === page.id ? current : undefined}
-          onClick={() => onValueChange(page.id)}
-        >
+      {pages.map((page) => {
+        const icon = (
           <span className="design-file-panel-page-icon" aria-hidden>
             {page.icon ?? <IconFile />}
           </span>
-          <span
-            className="design-file-panel-page-label"
-            title={typeof page.label === "string" ? page.label : undefined}
+        );
+        if (renamingId === page.id) {
+          return (
+            <div
+              key={page.id}
+              className="design-file-panel-page"
+              aria-current={value === page.id ? current : undefined}
+            >
+              {icon}
+              <PageRenameInput
+                aria-label={label}
+                initialName={
+                  page.title ??
+                  (typeof page.label === "string" ? page.label : "")
+                }
+                onSubmit={(name) => onRenameSubmit?.(page.id, name)}
+                onCancel={() => onRenameCancel?.()}
+              />
+            </div>
+          );
+        }
+        const row = (
+          <button
+            type="button"
+            className="design-file-panel-page"
+            aria-current={value === page.id ? current : undefined}
+            onClick={() => onValueChange(page.id)}
+            onDoubleClick={
+              onRenameRequest ? () => onRenameRequest(page.id) : undefined
+            }
           >
-            {page.label}
-          </span>
-        </button>
-      ))}
+            {icon}
+            <span
+              className="design-file-panel-page-label"
+              title={
+                page.title ??
+                (typeof page.label === "string" ? page.label : undefined)
+              }
+            >
+              {page.label}
+            </span>
+          </button>
+        );
+        if (!renderMenu)
+          return <React.Fragment key={page.id}>{row}</React.Fragment>;
+        return (
+          <ContextMenu key={page.id}>
+            <ContextMenuTrigger render={row} />
+            <ContextMenuPopup size="sm">{renderMenu(page)}</ContextMenuPopup>
+          </ContextMenu>
+        );
+      })}
     </nav>
+  );
+}
+
+function PageRenameInput({
+  initialName,
+  onSubmit,
+  onCancel,
+  ...rest
+}: {
+  initialName: string;
+  onSubmit: (name: string) => void;
+  onCancel: () => void;
+  "aria-label": string;
+}) {
+  const [name, setName] = React.useState(initialName);
+  const done = React.useRef(false);
+  const finish = (commit: boolean) => {
+    if (done.current) return;
+    done.current = true;
+    const next = name.trim();
+    if (commit && next && next !== initialName) onSubmit(next);
+    else onCancel();
+  };
+  return (
+    <Input
+      {...rest}
+      size="sm"
+      className="design-file-panel-page-rename"
+      autoFocus
+      value={name}
+      onFocus={(event) => event.currentTarget.select()}
+      onValueChange={setName}
+      onBlur={() => finish(true)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") finish(true);
+        if (event.key === "Escape") finish(false);
+      }}
+    />
   );
 }
 

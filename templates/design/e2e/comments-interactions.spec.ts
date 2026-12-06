@@ -23,8 +23,10 @@ type SavedComment = {
   body: string;
   anchor: {
     nodeId: string;
-    screenPoint: { xPct: number; yPct: number };
-    relativePoint: { xPct: number; yPct: number };
+    screenId?: string;
+    screenPoint?: { xPct: number; yPct: number };
+    relativePoint?: { xPct: number; yPct: number };
+    point: { xPct: number; yPct: number };
   } | null;
 };
 
@@ -85,7 +87,12 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
   await app.zoomToFit();
 
   await openThreadsPanel(page);
-  await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
+  // oracle-change: the panel's filter button is named "Filter comments" now; the bare "Filter" name also matches another control.
+  await expect(
+    page
+      .locator("[data-review-comments-panel]")
+      .getByRole("button", { name: "Filter comments" }),
+  ).toBeVisible();
   await page
     .locator('[data-design-bottom-toolbar] button[aria-label="Comment"]')
     .click();
@@ -94,6 +101,7 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
     target.x + target.width * 0.9,
     target.y + target.height / 2,
   );
+  const corner = await app.pagePoint(target.x + target.width, target.y);
   await page.mouse.click(click.x, click.y);
 
   const draftForm = page
@@ -155,9 +163,10 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
     { label: "alice+e2e", email: E2E_MENTION_EMAIL, id: null },
   ]);
   expect(created.anchor?.nodeId).toBe("deep-button");
-  // On the 1440px screen the click sits at 40px body padding + 24px card padding + 90% of the 200px button.
-  expect(created.anchor?.screenPoint.xPct).toBeCloseTo((244 / 1440) * 100, 1);
-  expect(created.anchor?.relativePoint.xPct).toBeCloseTo(90, 1);
+  // oracle-change: an element-attached pin saves only its screenId and pins to the element's top-right corner; the click-point screenPoint and relativePoint are no longer stored (ReviewCanvasPins.tsx).
+  expect(created.anchor?.screenId).toBeTruthy();
+  expect(created.anchor?.screenPoint).toBeUndefined();
+  expect(created.anchor?.relativePoint).toBeUndefined();
   await expect(composer).toBeHidden();
   await expect
     .soft(page.locator("[data-review-pin]"), "one thread draws one pin")
@@ -166,8 +175,8 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
   const pinCentre = { x: pin.x + pin.width / 2, y: pin.y + pin.height / 2 };
   expect
     .soft(
-      Math.hypot(pinCentre.x - click.x, pinCentre.y - click.y),
-      `pin centred at ${JSON.stringify(pinCentre)}, clicked ${JSON.stringify(click)}`,
+      Math.hypot(pinCentre.x - corner.x, pinCentre.y - corner.y),
+      `pin centred at ${JSON.stringify(pinCentre)}, element corner ${JSON.stringify(corner)}`,
     )
     .toBeLessThanOrEqual(6);
 

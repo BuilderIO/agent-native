@@ -99,6 +99,10 @@ function subscribeToSettled(listener: () => void): () => void {
   return () => settledListeners.delete(listener);
 }
 
+export function primeCanvasImageToken(): void {
+  startCanvasImageToken();
+}
+
 export function useCanvasImagesReady(): boolean {
   useEffect(startCanvasImageToken, []);
   return useSyncExternalStore(

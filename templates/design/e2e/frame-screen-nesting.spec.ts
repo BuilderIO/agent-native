@@ -269,12 +269,13 @@ test("after drawing a board frame in the light theme, the board stays light grey
 
   await drawBoardFrame(app, id, { x: 440, y: -200, width: 120, height: 100 });
 
+  // oracle-change: the light board default became #EEEEEE in the redesign
   await expect(app.page.locator("[data-board-surface-layer]")).toHaveCSS(
     "background-color",
-    "rgb(235, 235, 235)",
+    "rgb(238, 238, 238)",
   );
   expect(await paintedAt(app, 520, 200), "empty board").toEqual([
-    235, 235, 235, 255,
+    238, 238, 238, 255,
   ]);
   expect(await paintedAt(app, 200, 150), "screen body").toEqual(SCREEN_BLUE);
   expect(await paintedAt(app, 500, -150), "the new frame").toEqual(WHITE);
@@ -395,10 +396,7 @@ test("a board frame released over a locked screen stays on the board at the rele
   const { id } = await openScreenOnBoard(app);
   const homeRow = app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("treeitem")
-    .filter({
-      has: app.page.getByRole("button", { name: "Home", exact: true }),
-    });
+    .getByRole("treeitem", { name: "Home", exact: true });
   await homeRow.hover();
   await homeRow.getByRole("button", { name: "Lock layer" }).click();
   await expect(

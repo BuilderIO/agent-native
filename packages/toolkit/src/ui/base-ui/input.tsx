@@ -72,6 +72,8 @@ export interface InputSlotProps extends useRender.ComponentProps<"div"> {
    * before the text and a second one after it, as in Radix Themes.
    */
   side?: "left" | "right";
+  /** A unit that belongs to the number before it, such as %: no gap between them. */
+  unit?: boolean;
 }
 
 /**
@@ -80,9 +82,11 @@ export interface InputSlotProps extends useRender.ComponentProps<"div"> {
  *
  * @import import { InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
  */
-function InputSlot({ render, side, ...props }: InputSlotProps) {
-  const attributes: Record<string, string> =
-    side === undefined ? {} : { "data-side": side };
+function InputSlot({ render, side, unit, ...props }: InputSlotProps) {
+  const attributes: Record<string, string> = {
+    ...(side === undefined ? {} : { "data-side": side }),
+    ...(unit ? { "data-unit": "" } : {}),
+  };
   return useRender({
     defaultTagName: "div",
     render,

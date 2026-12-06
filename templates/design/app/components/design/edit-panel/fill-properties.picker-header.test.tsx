@@ -35,13 +35,6 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: vi.fn(),
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
 vi.mock("@agent-native/core/client/uploads", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/core/client/uploads")
@@ -170,9 +163,7 @@ describe("FillProperties — the picker header through the paint types", () => {
     ]);
 
     act(() => paint("Gradient").click());
-    expect(
-      document.querySelector('[role="group"][aria-label="Gradient stops"]'),
-    ).not.toBeNull();
+    expect(document.querySelector(".paint-editor-gradient")).not.toBeNull();
     expect(tabs()).toHaveLength(2);
 
     act(() => paint("Solid").click());
@@ -195,7 +186,7 @@ describe("FillProperties — the picker header through the paint types", () => {
     openBasePicker();
     act(() => paint("Gradient").click());
 
-    act(() =>
+    void act(() =>
       tab("editPanel.colorPicker.libraries").dispatchEvent(
         new MouseEvent("click", { bubbles: true }),
       ),
@@ -254,7 +245,7 @@ describe("FillProperties — the picker header through the paint types", () => {
     );
     openBasePicker();
     act(() => paint("Gradient").click());
-    act(() =>
+    void act(() =>
       tab("editPanel.colorPicker.libraries").dispatchEvent(
         new MouseEvent("click", { bubbles: true }),
       ),

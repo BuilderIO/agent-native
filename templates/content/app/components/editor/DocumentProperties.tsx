@@ -29,7 +29,7 @@ import type {
   DocumentProperty,
   DocumentPropertyRelationTarget,
 } from "@shared/api";
-import { CONTENT_SUB_ITEMS } from "@shared/labs";
+import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "@shared/labs";
 import { privateMediaIdFromSrc } from "@shared/private-media";
 import {
   CONTENT_FORM_RESPONSE_ANONYMOUS,
@@ -42,6 +42,7 @@ import {
   documentPropertyDatePart,
   isAppLinkUrl,
   isEmptyPropertyValue,
+  dependencyRole,
   isComputedPropertyType,
   isOnlyBlocksFieldDeletion,
   isSubItemsParentProperty,
@@ -186,6 +187,7 @@ import {
   useColumnFillCell,
 } from "./database/column-fill";
 import { ColumnPresentationMenuItems } from "./database/DatabaseColumnPresentation";
+import { withDependencyColumnsForLab } from "./database/dependencies";
 import {
   clearDatabaseFiltersForColumn,
   clearDatabaseSort,
@@ -521,7 +523,8 @@ export function displayValue(
   }
 
   if (type === "relation") {
-    const ids = relationItems(value);
+    const inTrash = new Set(property.dependencyLinksInTrash ?? []);
+    const ids = relationItems(value).filter((id) => !inTrash.has(id));
     if (ids.length === 0) {
       return <span className="text-muted-foreground/70">{empty}</span>;
     }
@@ -1154,8 +1157,12 @@ export function DocumentProperties({
     (schemaRowsExpected &&
       ((!dataUpdatedAt && !isError) ||
         (loaded && data.canManageSchema === true)));
-  const properties = (loaded ? data.properties : []).filter(
-    (property) => property.definition.type !== "blocks",
+  const dependenciesLab = useLabState(CONTENT_DEPENDENCIES).enabled;
+  const properties = withDependencyColumnsForLab(
+    (loaded ? data.properties : []).filter(
+      (property) => property.definition.type !== "blocks",
+    ),
+    dependenciesLab,
   );
   const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
   const subItemsProperty = subItemsLab
@@ -3333,6 +3340,8 @@ function RelationValueEditor({
   );
   const targetDatabaseId = property.definition.options.relation?.databaseId;
   const parentRelation = isSubItemsParentProperty(property.definition);
+  const dependencyRelation = dependencyRole(property.definition) !== null;
+  const derivedOrder = dependencyRole(property.definition) === "blocking";
   // Every pick and removal saves at once. Saves run one at a time and always
   // send the latest list, so a slow or failed save can't undo a newer one.
   // `savedRef` is the last value the server accepted, for rolling back.
@@ -3478,7 +3487,11 @@ function RelationValueEditor({
       if (id !== documentId && current[0] !== id) commit([id]);
       return;
     }
-    if (current.includes(id) || current.length >= MAX_RELATION_TARGETS) {
+    if (
+      current.includes(id) ||
+      current.length >= MAX_RELATION_TARGETS ||
+      (dependencyRelation && id === documentId)
+    ) {
       return;
     }
     commit([...current, id]);
@@ -3530,7 +3543,10 @@ function RelationValueEditor({
   const unselectedRows = rows.filter(
     (row) =>
       !selected.includes(row.documentId) &&
-      !(parentRelation && row.documentId === documentId),
+      !(
+        (parentRelation || dependencyRelation) &&
+        row.documentId === documentId
+      ),
   );
   const needle = query.trim().toLowerCase();
   const canCreate =
@@ -3539,7 +3555,9 @@ function RelationValueEditor({
     !!needle &&
     (parentRelation || selected.length < MAX_RELATION_TARGETS) &&
     !rows.some((row) => row.title.trim().toLowerCase() === needle);
-  const visibleSelected = selected.filter((id) => {
+  const inTrash = new Set(property.dependencyLinksInTrash ?? []);
+  const shownSelected = selected.filter((id) => !inTrash.has(id));
+  const visibleSelected = shownSelected.filter((id) => {
     if (!needle) return true;
     const title = known.get(id)?.title ?? "";
     return title.toLowerCase().includes(needle);
@@ -3579,7 +3597,7 @@ function RelationValueEditor({
           <>
             <div className="px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground">
               {t("editor.properties.selectedCount", {
-                count: selected.length,
+                count: shownSelected.length,
               })}
             </div>
             <DndContext
@@ -3602,7 +3620,7 @@ function RelationValueEditor({
                       }
                       icon={row?.icon ?? null}
                       // Reordering a filtered list would be ambiguous.
-                      dragDisabled={!!needle}
+                      dragDisabled={!!needle || derivedOrder}
                       onRemove={() => remove(id)}
                     />
                   );
@@ -3611,13 +3629,13 @@ function RelationValueEditor({
             </DndContext>
           </>
         ) : null}
-        {selected.length > 0 &&
+        {shownSelected.length > 0 &&
         !needle &&
         !search.isLoading &&
         unselectedRows.length === 0 ? null : (
           <>
             <div className="px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground">
-              {selected.length > 0 && !parentRelation
+              {shownSelected.length > 0 && !parentRelation
                 ? t("editor.properties.selectMore")
                 : t("editor.properties.selectAPage")}
             </div>

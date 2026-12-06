@@ -57,6 +57,17 @@ describe("runAskAgentSubmit", () => {
     });
   });
 
+  it("labels image submissions as Create image, each in its own new tab", () => {
+    runAskAgentSubmit(args, "A fox", {
+      model: "nano-banana-2-1",
+      aspectRatio: "1:1",
+    });
+    const [message] = send.mock.calls[0] ?? [];
+    // oracle-change: image requests now name the Create image bar, not Ask agent.
+    expect(message.context).toContain("Create image bar");
+    expect(message).toMatchObject({ newTab: true, openSidebar: false });
+  });
+
   it("gives each prompt its own submit id", () => {
     const first = runAskAgentSubmit(args, "One");
     const second = runAskAgentSubmit(args, "Two");
