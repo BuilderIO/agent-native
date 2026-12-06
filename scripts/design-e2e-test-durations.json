@@ -865,7 +865,6 @@
   "screen-fill-history.spec.ts › a Screen opacity scrub preserves its original value as one undo step": 32,
   "screen-fill-history.spec.ts › a transparent Screen fill reveals the board without fading child layers": 47,
   "screen-frame-interactions.spec.ts › a screen and its document are one object": 16,
-  "screen-geometry-order.spec.ts › new Screen W/H commits keep frame and metadata geometry in sync": 20,
   "screen-image-upload-target.spec.ts › accepted Screen-root image upload persists and renders its source": 38,
   "screen-image-upload-target.spec.ts › active Screen upload conflict preserves SQL and live-collaboration source": 37,
   "screen-image-upload-target.spec.ts › delayed Screen-root image upload stays with its original Screen": 50,
