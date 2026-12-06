@@ -18,6 +18,7 @@ import {
 } from "@agent-native/core/client/review";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { isBoardFile } from "@shared/board-file";
 import { getOverviewScreenFileIds } from "@shared/design-files";
 import { designRepromptPendingStateKey } from "@shared/node-rewrite";
 import { readDesignReviewSummary } from "@shared/review-summary";
@@ -925,7 +926,9 @@ export function useEditorGenerationAndAccess({
         id: page.id,
         name: page.name,
         frameCount: allPageFiles.filter(
-          (file) => pageIdOfFile(file.pageId, designPages) === page.id,
+          (file) =>
+            !isBoardFile(file.filename) &&
+            pageIdOfFile(file.pageId, designPages) === page.id,
         ).length,
       })),
     [allPageFiles, designPages],
@@ -934,7 +937,11 @@ export function useEditorGenerationAndAccess({
     async (pageId: string) => {
       if (!id) return;
       const frameIds = allPageFiles
-        .filter((file) => pageIdOfFile(file.pageId, designPages) === pageId)
+        .filter(
+          (file) =>
+            !isBoardFile(file.filename) &&
+            pageIdOfFile(file.pageId, designPages) === pageId,
+        )
         .map((file) => file.id);
       try {
         const [firstFrameId, ...otherFrameIds] = frameIds;

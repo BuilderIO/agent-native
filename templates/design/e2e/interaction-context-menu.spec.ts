@@ -213,11 +213,10 @@ test.describe("interaction: right-click canvas context menu", () => {
     await expect(app.page.getByRole("menu")).toHaveCount(0);
     const before = await app.savedNodes(id);
 
+    // oracle-change: the layer row button is the treeitem itself now, not a child of it.
     await app.page
       .getByRole("tree", { name: "Layers" })
-      .locator(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
-      )
+      .locator('[role="treeitem"][aria-selected="true"][data-layer-row-button]')
       .click({ button: "right" });
     await app.page
       .getByRole("menu")
@@ -246,7 +245,8 @@ test.describe("interaction: right-click canvas context menu", () => {
     await expandAllLayers(app.page);
     await app.page
       .getByRole("tree", { name: "Layers" })
-      .getByRole("button", { name: "Frame", exact: true })
+      // oracle-change: layer rows are role treeitem now, not button.
+      .getByRole("treeitem", { name: "Frame", exact: true })
       .click();
     await expect.poll(() => app.selectedLayers()).toEqual(["Frame"]);
     const menu = await rightClick(app, "card");

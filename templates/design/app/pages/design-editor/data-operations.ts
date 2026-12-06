@@ -283,19 +283,6 @@ export function stagePendingDesignDataOperations(
   return next;
 }
 
-export function clearAcknowledgedDesignDataOperations(
-  pending: PendingDesignDataOperations,
-  operations: readonly DesignDataOperation[],
-  revision: number,
-): PendingDesignDataOperations {
-  const next = { ...pending };
-  for (const operation of operations) {
-    const key = operationPathKey(operation);
-    if (next[key]?.revision === revision) delete next[key];
-  }
-  return next;
-}
-
 export function clearAcknowledgedDesignDataOperationsThroughRevision(
   pending: PendingDesignDataOperations,
   revision: number,
@@ -326,40 +313,4 @@ export function rebaseDesignDataWithPendingOperations(
   return operations.length > 0
     ? applyDesignDataOperations(data, operations)
     : data;
-}
-
-function byteLength(value: string): number {
-  if (typeof TextEncoder === "undefined") return value.length;
-  return new TextEncoder().encode(value).length;
-}
-
-export function buildDataOperationsKeepalivePayload(
-  designId: string | undefined,
-  operations: readonly DesignDataOperation[],
-  operationSource: string,
-  operationRevision: number,
-  maxBytes = KEEPALIVE_ACTION_MAX_BYTES,
-): {
-  id: string;
-  dataOperations: DesignDataOperation[];
-  operationSource: string;
-  operationRevision: number;
-} | null {
-  if (!designId) return null;
-  const dataOperations = compactDesignDataOperations(operations);
-  if (dataOperations.length === 0) return null;
-  if (
-    !operationSource ||
-    !Number.isSafeInteger(operationRevision) ||
-    operationRevision < 0
-  ) {
-    return null;
-  }
-  const payload = {
-    id: designId,
-    dataOperations,
-    operationSource,
-    operationRevision,
-  };
-  return byteLength(JSON.stringify(payload)) <= maxBytes ? payload : null;
 }

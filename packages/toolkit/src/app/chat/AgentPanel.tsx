@@ -6,6 +6,7 @@ import {
   SETTINGS_SECTION_ALIASES,
 } from "@agent-native/core/navigation";
 import type { AgentRun } from "@agent-native/core/progress";
+import { AGENT_THREAD_QUERY_PARAM } from "@agent-native/core/shared";
 import { withBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
 import { Tooltip as DesignSystemTooltip } from "@agent-native/toolkit/design-system";
 import {
@@ -1296,7 +1297,7 @@ function AgentPanelInner({
         ).toString();
       }
       const url = new URL(window.location.href);
-      url.searchParams.set("thread", threadId);
+      url.searchParams.set(AGENT_THREAD_QUERY_PARAM, threadId);
       return url.toString();
     },
     [threadUrlSync],

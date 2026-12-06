@@ -619,17 +619,6 @@ export function useEditorLayerActions({
     : undefined;
 
   const [addLocalhostScreenOpen, setAddLocalhostScreenOpen] = useState(false);
-  const [addLocalhostScreenPageId, setAddLocalhostScreenPageId] = useState<
-    string | undefined
-  >(undefined);
-  const handleOpenAddLocalhostScreen = useCallback(() => {
-    setAddLocalhostScreenPageId(undefined);
-    setAddLocalhostScreenOpen(true);
-  }, []);
-  const handleOpenAddLocalhostScreenOnPage = useCallback((pageId: string) => {
-    setAddLocalhostScreenPageId(pageId);
-    setAddLocalhostScreenOpen(true);
-  }, []);
   const addLocalhostScreenFallbackPaths = useMemo(() => {
     const paths = new Set<string>();
     for (const screen of overviewScreens) {
@@ -1668,9 +1657,6 @@ export function useEditorLayerActions({
     activeScreenRouteSourceFile,
     addLocalhostScreenOpen,
     setAddLocalhostScreenOpen,
-    handleOpenAddLocalhostScreen,
-    handleOpenAddLocalhostScreenOnPage,
-    addLocalhostScreenPageId,
     addLocalhostScreenFallbackPaths,
     handleAddScreenAffordance,
     activeLocalhostRelPath,

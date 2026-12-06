@@ -100,10 +100,6 @@ export function resolveInteractPreviewSize(params: {
   };
 }
 
-export function formatInteractZoom(zoom: number): string {
-  return Number.isFinite(zoom) ? zoom.toFixed(1) : "100.0";
-}
-
 export const INTERACT_DOCK_SELECTOR = "[data-design-bottom-toolbar-dock]";
 
 export function computeInteractBottomInset(

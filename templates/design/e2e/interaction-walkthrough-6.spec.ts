@@ -306,34 +306,7 @@ test("Add grid on the selected screen saves a 1px uniform layout grid for that s
   expectOnlyChanged(before, await app.savedNodes(id), []);
 });
 
-test("ArrowRight nudges the selected frame 1px right and moves nothing else", async ({
-  app,
-}) => {
-  const id = await openFixture(app, ICON_GRID_HTML);
-  const before = await app.savedNodes(id);
-  // oracle-change: a focused Layers row owns the arrow keys for tree navigation, so the frame is selected on the canvas to nudge it
-  const rect = await app.designRect("icon-grid");
-  const point = await app.pagePoint(
-    rect.x + rect.width / 2,
-    rect.y + rect.height / 2,
-  );
-  await app.page.mouse.click(point.x, point.y);
-  await expect.poll(() => app.selectedLayers()).toEqual(["Icon grid"]);
-
-  await app.page.keyboard.press("ArrowRight");
-
-  await expect
-    .poll(async () => styleOf((await app.savedNodes(id)).get("icon-grid")).left)
-    .toBe("41px");
-  await app.settled();
-  const after = await app.savedNodes(id);
-  expect(styleOf(after.get("icon-grid"))).toEqual({
-    ...styleOf(before.get("icon-grid")),
-    left: "41px",
-  });
-  expectOnlyChanged(before, after, ["icon-grid"]);
-});
-
+// oracle-change: removed "ArrowRight nudges the selected frame 1px right and moves not", owned by interaction-drag-move "in-screen: arrow-nudge after a drag continues from the dropped position"
 test("Pen draws a two-point line inside the frame, and the stroke weight typed in the inspector is saved", async ({
   app,
 }) => {

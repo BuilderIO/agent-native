@@ -362,13 +362,12 @@ async function assertLayersInteractions(page: Page): Promise<void> {
   await page.keyboard.press("Escape");
   await expect(input).toBeHidden();
 
-  // oracle-change: screens are now Pages in the file panel (add-page menu, page buttons), disclosure state lives on the treeitem's aria-expanded, and Collapse all moved into the filter menu.
+  // oracle-change: screens are now Pages in the file panel (add-page button creates an empty page, page buttons), disclosure state lives on the treeitem's aria-expanded, and Collapse all moved into the filter menu.
   const screenRows = page.locator(".design-file-panel-page");
   await expect(screenRows).toHaveCount(1);
   const addScreen = page.locator('[data-layers-panel-action="add-page"]');
   await expect(addScreen).toBeEnabled();
   await addScreen.click();
-  await page.getByRole("menuitem", { name: "Blank page", exact: true }).click();
   await expect.poll(() => screenRows.count(), { timeout: 15_000 }).toBe(2);
   await screenRows.first().click();
 
