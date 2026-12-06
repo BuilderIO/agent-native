@@ -1268,6 +1268,16 @@ export function reopenedSuggestionPresentations(
   return drawn.length ? [...presentations, ...drawn] : presentations;
 }
 
+export function reopenedSuggestionsAtUndoStart(
+  current: ReopenedSuggestions | null,
+  page: string,
+): ReopenedSuggestions {
+  return {
+    ids: current?.pageWhenUndoFinished === page ? current.ids : [],
+    pageWhenUndoFinished: null,
+  };
+}
+
 export function reopenedSuggestionsAwaitingHighlight(
   reopened: ReopenedSuggestions | null,
   anchoredIds: readonly string[] | null,
@@ -11585,7 +11595,9 @@ function PageEditorSessionBody({
       editorSelectionControllerRef.current?.captureTextSelection() ?? null;
     reopeningAcceptRef.current = true;
     setReopeningAccept(true);
-    setReopenedSuggestions(null);
+    setReopenedSuggestions((current) =>
+      reopenedSuggestionsAtUndoStart(current, suggestionMarkdownRef.current),
+    );
     try {
       const left = [...accept.pieces];
       const reopened: ResourceSuggestion[] = [];
@@ -11610,10 +11622,15 @@ function PageEditorSessionBody({
             byId.set(suggestion.id, suggestion);
           return [...byId.values()];
         });
-        setReopenedSuggestions({
-          ids: reopenedSoFar.map((suggestion) => suggestion.id),
+        setReopenedSuggestions((current) => ({
+          ids: [
+            ...new Set([
+              ...(current?.ids ?? []),
+              ...reopenedSoFar.map((suggestion) => suggestion.id),
+            ]),
+          ],
           pageWhenUndoFinished: null,
-        });
+        }));
       }
       undoableAcceptsRef.current = settleAccept(
         undoableAcceptsRef.current,

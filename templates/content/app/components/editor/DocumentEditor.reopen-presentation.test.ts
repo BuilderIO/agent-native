@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import {
   documentEditorSuggestionPresentations,
   reopenedSuggestionPresentations,
+  reopenedSuggestionsAtUndoStart,
   reopenedSuggestionsAwaitingHighlight,
 } from "./DocumentEditor";
 import { markdownSuggestionOperation } from "./suggestions/markdown-operation";
@@ -202,6 +203,42 @@ describe("a suggestion Ctrl+Z reopened", () => {
       ).size,
     ).toBe(0);
     expect(reopenedSuggestionsAwaitingHighlight(null, []).size).toBe(0);
+  });
+});
+
+describe("a second Ctrl+Z before the Page catches up", () => {
+  it("keeps drawing what the first one reopened", () => {
+    const afterFirst = reopenedSuggestionsAtUndoStart(
+      reopenedOnAcceptedPage,
+      acceptedWithLaterTyping,
+    );
+    expect(afterFirst).toEqual({
+      ids: ["reopened"],
+      pageWhenUndoFinished: null,
+    });
+    const ordinary = presentationsOn(acceptedWithLaterTyping, [reopened]);
+    const drawn = reopenedSuggestionPresentations(
+      ordinary,
+      [reopened],
+      afterFirst,
+      acceptedWithLaterTyping,
+    );
+    expect(drawn.map((presentation) => presentation.id)).toContain("reopened");
+  });
+
+  it("starts empty once the Page has moved on, or with nothing before", () => {
+    expect(
+      reopenedSuggestionsAtUndoStart(reopenedOnAcceptedPage, restoredByUndo),
+    ).toEqual({ ids: [], pageWhenUndoFinished: null });
+    expect(
+      reopenedSuggestionsAtUndoStart(
+        { ids: ["reopened"], pageWhenUndoFinished: null },
+        acceptedWithLaterTyping,
+      ),
+    ).toEqual({ ids: [], pageWhenUndoFinished: null });
+    expect(
+      reopenedSuggestionsAtUndoStart(null, acceptedWithLaterTyping),
+    ).toEqual({ ids: [], pageWhenUndoFinished: null });
   });
 });
 
