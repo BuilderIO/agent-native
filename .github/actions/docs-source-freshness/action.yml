@@ -51,17 +51,43 @@ runs:
             // live deploy is already newer. Asking again for the newest on
             // main after a build lets a busy main refuse every build.
             let response;
-            for (let attempt = 1; attempt <= 3; attempt += 1) {
-              if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 2_000 * (attempt - 1)));
+            let rateLimitAttempts = 0;
+            let transientAttempts = 0;
+            while (true) {
               try {
                 response = await fetch(`https://api.netlify.com/api/v1/sites/${encodeURIComponent(liveSiteId)}`, {
                   headers: { Authorization: `Bearer ${process.env.NETLIFY_AUTH_TOKEN}` },
                 });
               } catch (error) {
-                if (attempt === 3) throw error;
+                if (transientAttempts === 2) throw error;
+                const delayMs = 2_000 * (transientAttempts + 1);
+                transientAttempts += 1;
+                await new Promise((resolve) => setTimeout(resolve, delayMs));
                 continue;
               }
-              if (response.ok || (response.status < 500 && response.status !== 429)) break;
+              if (response.status === 429) {
+                if (rateLimitAttempts === 5) break;
+                const retryAfter = response.headers.get("retry-after");
+                const seconds = retryAfter === null ? Number.NaN : Number(retryAfter);
+                const retryAt = retryAfter === null ? Number.NaN : Date.parse(retryAfter);
+                const delayMs = Number.isFinite(seconds) && seconds >= 0
+                  ? Math.min(120_000, seconds * 1_000)
+                  : Number.isFinite(retryAt)
+                    ? Math.min(120_000, Math.max(0, retryAt - Date.now()))
+                    : Math.min(120_000, 30_000 * 2 ** rateLimitAttempts);
+                await response.arrayBuffer();
+                rateLimitAttempts += 1;
+                core.warning(`Netlify site lookup returned HTTP 429; retrying ${rateLimitAttempts + 1}/6 in ${Math.ceil(delayMs / 1_000)}s.`);
+                await new Promise((resolve) => setTimeout(resolve, delayMs));
+                continue;
+              }
+              if (response.status >= 500 && response.status < 600 && transientAttempts < 2) {
+                const delayMs = 2_000 * (transientAttempts + 1);
+                transientAttempts += 1;
+                await new Promise((resolve) => setTimeout(resolve, delayMs));
+                continue;
+              }
+              break;
             }
             if (!response.ok) {
               core.setFailed(`Netlify site ${liveSiteId} lookup failed with HTTP ${response.status}.`);

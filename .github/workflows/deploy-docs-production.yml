@@ -309,6 +309,7 @@ jobs:
           : "${NETLIFY_AUTH_TOKEN:?NETLIFY_AUTH_TOKEN secret is required}"
           node <<'NODE'
           const fs = require('node:fs');
+          const { requestNetlifyApi } = await import('./scripts/netlify-api-request.ts');
 
           const sites = JSON.parse(
             fs.readFileSync('scripts/netlify-production-sites.json', 'utf8'),
@@ -365,13 +366,11 @@ jobs:
 
           async function fetchSiteWithRetry(siteUrl, label) {
             for (let attempt = 1; attempt <= 3; attempt += 1) {
-              const response = await fetch(siteUrl, {
-                headers,
-                signal: AbortSignal.timeout(30_000),
-              });
-              if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 3) {
+              const response = await requestNetlifyApi(siteUrl, { headers });
+              if (response.status < 500 || response.status >= 600 || attempt === 3) {
                 return response;
               }
+              await response.arrayBuffer();
               const retryAfterHeader = response.headers.get('retry-after');
               const retryAfter =
                 retryAfterHeader === null || !retryAfterHeader.trim()

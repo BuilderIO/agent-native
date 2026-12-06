@@ -3343,7 +3343,10 @@ describe("production Netlify site concurrency guard", () => {
       eventName = "push",
       failOnStale = true,
     }: {
-      responses: Array<Error | { status: number; body?: unknown }>;
+      responses: Array<
+        | Error
+        | { status: number; body?: unknown; headers?: Record<string, string> }
+      >;
       compareStatus?: string;
       compareError?: Error & { status?: number };
       sourceExists?: boolean;
@@ -3355,6 +3358,8 @@ describe("production Netlify site concurrency guard", () => {
       const notices: string[] = [];
       const infos: string[] = [];
       const warnings: string[] = [];
+      const delays: number[] = [];
+      const drainedResponses: number[] = [];
       const fetched: Array<{ url: string; authorization: string }> = [];
       const compared: unknown[] = [];
       const readCommits: unknown[] = [];
@@ -3368,6 +3373,11 @@ describe("production Netlify site concurrency guard", () => {
         return {
           ok: next.status >= 200 && next.status < 300,
           status: next.status,
+          headers: new Headers(next.headers),
+          arrayBuffer: async () => {
+            drainedResponses.push(next.status);
+            return new ArrayBuffer(0);
+          },
           json: async () => next.body,
         };
       };
@@ -3426,7 +3436,10 @@ describe("production Netlify site concurrency guard", () => {
           },
         },
         fetch,
-        (resolve: () => void) => resolve(),
+        (resolve: () => void, delay = 0) => {
+          delays.push(delay);
+          resolve();
+        },
       );
       return {
         outputs,
@@ -3437,6 +3450,8 @@ describe("production Netlify site concurrency guard", () => {
         fetched,
         compared,
         readCommits,
+        delays,
+        drainedResponses,
       };
     };
     const liveDeploy = (title: string) => ({
@@ -3560,12 +3575,34 @@ describe("production Netlify site concurrency guard", () => {
     });
     assert.equal(recoveredLookup.outputs.current, "true");
     assert.equal(recoveredLookup.fetched.length, 2);
+
+    const retryAfterLookup = await runLiveCheck({
+      responses: [
+        { status: 429, headers: { "retry-after": "45" } },
+        liveDeploy(liveTitle),
+      ],
+    });
+    assert.equal(retryAfterLookup.outputs.current, "true");
+    assert.equal(retryAfterLookup.fetched.length, 2);
+    assert.deepEqual(retryAfterLookup.delays, [45_000]);
+    assert.deepEqual(retryAfterLookup.drainedResponses, [429]);
     const failedLookup = await runLiveCheck({ responses: [{ status: 503 }] });
     assert.equal(failedLookup.outputs.current, "false");
     assert.deepEqual(failedLookup.failures, [
       "Netlify site site-fw lookup failed with HTTP 503.",
     ]);
     assert.equal(failedLookup.fetched.length, 3);
+
+    const exhaustedRateLimit = await runLiveCheck({
+      responses: [{ status: 429 }],
+    });
+    assert.equal(exhaustedRateLimit.outputs.current, "false");
+    assert.equal(exhaustedRateLimit.fetched.length, 6);
+    assert.deepEqual(
+      exhaustedRateLimit.drainedResponses,
+      [429, 429, 429, 429, 429],
+    );
+
     const deniedLookup = await runLiveCheck({ responses: [{ status: 401 }] });
     assert.deepEqual(deniedLookup.failures, [
       "Netlify site site-fw lookup failed with HTTP 401.",

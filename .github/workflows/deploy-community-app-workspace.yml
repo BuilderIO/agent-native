@@ -148,7 +148,9 @@ jobs:
             echo "::error::The matching Community database secret is required for this app workspace deploy."
             exit 1
           fi
-          node --input-type=module <<'NODE'
+          node --experimental-strip-types --input-type=module <<'NODE'
+          import { requestNetlifyApi } from "./scripts/netlify-api-request.ts";
+
           const { NETLIFY_AUTH_TOKEN, NETLIFY_ACCOUNT_ID, NETLIFY_SITE_ID, DATABASE_URL } = process.env;
           const headers = {
             Authorization: `Bearer ${NETLIFY_AUTH_TOKEN}`,
@@ -162,8 +164,8 @@ jobs:
           };
           const fetchMetadata = async (url) => {
             for (let attempt = 0; ; attempt += 1) {
-              const response = await fetch(url, { headers });
-              if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 3) {
+              const response = await requestNetlifyApi(url, { headers });
+              if (![500, 502, 503, 504].includes(response.status) || attempt === 3) {
                 return response;
               }
               const retryAfter = response.headers.get("retry-after");
