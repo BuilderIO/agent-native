@@ -10,7 +10,7 @@ import {
   type T3CodeCall,
 } from "@agent-native/core/mcp-client";
 import { getAppProductionUrl } from "@agent-native/core/server";
-import { and, desc, eq, inArray, lt, or } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, lt, or } from "drizzle-orm";
 import { z } from "zod";
 
 import { addCommentWithGuard } from "../../actions/add-comment.js";
@@ -111,11 +111,27 @@ export async function listT3AgentRequests(
 async function updateRequest(
   id: string,
   values: Partial<T3AgentRequestRow>,
+  only: {
+    statuses?: readonly T3AgentRequestStatus[];
+    t3RunId?: string | null;
+  } = {},
 ): Promise<void> {
   await getDb()
     .update(schema.t3AgentRequests)
     .set({ ...values, updatedAt: nowIso() })
-    .where(eq(schema.t3AgentRequests.id, id));
+    .where(
+      and(
+        eq(schema.t3AgentRequests.id, id),
+        inArray(schema.t3AgentRequests.status, [
+          ...(only.statuses ?? ACTIVE_T3_AGENT_STATUSES),
+        ]),
+        only.t3RunId === undefined
+          ? undefined
+          : only.t3RunId === null
+            ? isNull(schema.t3AgentRequests.t3RunId)
+            : eq(schema.t3AgentRequests.t3RunId, only.t3RunId),
+      ),
+    );
 }
 
 async function reload(row: T3AgentRequestRow): Promise<T3AgentRequestRow> {
@@ -184,6 +200,7 @@ function backgroundAuthor(
 export async function buildT3AgentMessage(
   row: T3AgentRequestRow,
   requesterName: string,
+  options: { followUp?: boolean } = {},
 ): Promise<{ message: string; title: string }> {
   const source = await readCommentAiSource({
     documentId: row.documentId,
@@ -198,6 +215,16 @@ export async function buildT3AgentMessage(
   const title = source.document.title.trim() || "Untitled";
   const base = getAppProductionUrl().replace(/\/+$/, "");
   const link = `${base}/page/${encodeURIComponent(row.documentId)}?comment=${encodeURIComponent(row.threadId)}`;
+  if (options.followUp) {
+    return {
+      title,
+      message: [
+        `${requesterName} added a comment to the discussion you're answering on the Content page "${title}" (${link}):`,
+        tagging.content.trim(),
+        `Take it into account. Content posts only your last message, as the one reply in this discussion for ${requesterName}. Make that message the whole answer, covering their first request and this comment, even if you already answered part of it in an earlier message.`,
+      ].join("\n\n"),
+    };
+  }
   const background = source.comments
     .filter((comment) => comment.id !== tagging.id)
     .map(
@@ -264,9 +291,11 @@ interface T3ThreadRead {
 
 interface T3ThreadSend {
   runId?: string;
+  delivery?: string;
 }
 
 const RUNNING = new Set(["running", "queued", "starting", "preparing"]);
+const STEERABLE = new Set(["running", "starting", "preparing"]);
 const FAILED = new Set(["failed", "interrupted", "cancelled", "canceled"]);
 
 function latestOrdinal(read: T3ThreadRead): number {
@@ -283,6 +312,126 @@ function ourRun(read: T3ThreadRead, base: number): T3Run | null {
     .filter((run) => typeof run.ordinal === "number" && run.ordinal > base)
     .sort((a, b) => (a.ordinal ?? 0) - (b.ordinal ?? 0));
   return runs[0] ?? null;
+}
+
+function trackedRun(read: T3ThreadRead, row: T3AgentRequestRow): T3Run | null {
+  if (!row.t3RunId) return ourRun(read, row.baseRunOrdinal ?? 0);
+  return (
+    (read.recentRuns ?? []).find((run) => run.runId === row.t3RunId) ?? null
+  );
+}
+
+async function discussionRun(
+  row: T3AgentRequestRow,
+  runIds: string[],
+  statuses: readonly T3AgentRequestStatus[],
+): Promise<string | null> {
+  if (!row.t3ThreadId || !runIds.length) return null;
+  const answering = await getDb()
+    .select({ runId: schema.t3AgentRequests.t3RunId })
+    .from(schema.t3AgentRequests)
+    .where(
+      and(
+        eq(schema.t3AgentRequests.ownerEmail, row.ownerEmail),
+        eq(schema.t3AgentRequests.documentId, row.documentId),
+        eq(schema.t3AgentRequests.threadId, row.threadId),
+        eq(schema.t3AgentRequests.t3ThreadId, row.t3ThreadId),
+        inArray(schema.t3AgentRequests.t3RunId, runIds),
+        inArray(schema.t3AgentRequests.status, [...statuses]),
+      ),
+    )
+    .limit(1);
+  return answering[0]?.runId ?? null;
+}
+
+function steerableRun(
+  row: T3AgentRequestRow,
+  read: T3ThreadRead,
+): Promise<string | null> {
+  const running = (read.recentRuns ?? []).flatMap((run) =>
+    run.runId && STEERABLE.has(run.status ?? "") ? [run.runId] : [],
+  );
+  return discussionRun(row, running, ["working", "needs-you"]);
+}
+
+function refused(error: unknown, pattern: RegExp): boolean {
+  return error instanceof T3CodeToolError && pattern.test(error.message);
+}
+
+async function sendTag(
+  call: T3CodeCall,
+  row: T3AgentRequestRow,
+  requesterName: string,
+  target: string | null,
+): Promise<T3ThreadSend> {
+  const send = async (
+    mode: "steer" | "queue",
+    clientRequestId: string,
+  ): Promise<T3ThreadSend> => {
+    const { message } = await buildT3AgentMessage(row, requesterName, {
+      followUp: mode === "steer",
+    });
+    return call<T3ThreadSend>("t3_thread_send", {
+      threadId: row.t3ThreadId,
+      message,
+      mode,
+      clientRequestId,
+    });
+  };
+  const ownTurn = () => send("queue", `${row.id}:queue`);
+  let sent: T3ThreadSend;
+  try {
+    sent = target
+      ? await send("steer", row.id).catch((error: unknown) => {
+          if (refused(error, /no running turn/i)) return send("queue", row.id);
+          throw error;
+        })
+      : await send("queue", row.id);
+  } catch (error) {
+    if (refused(error, /cannot be steered|previously rejected/i))
+      return ownTurn();
+    throw error;
+  }
+  if (
+    !sent.runId ||
+    (sent.delivery !== "steered" && sent.delivery !== "restarted") ||
+    sent.runId === target
+  )
+    return sent;
+  const joined = await discussionRun(
+    row,
+    [sent.runId],
+    [...ACTIVE_T3_AGENT_STATUSES, "answered"],
+  );
+  return joined ? sent : ownTurn();
+}
+
+async function tagsAnsweredBy(
+  row: T3AgentRequestRow,
+  runId: string | undefined,
+): Promise<T3AgentRequestRow[]> {
+  if (!runId || !row.t3ThreadId || row.t3RunId !== runId) return [row];
+  const tags = await getDb()
+    .select()
+    .from(schema.t3AgentRequests)
+    .where(
+      and(
+        eq(schema.t3AgentRequests.ownerEmail, row.ownerEmail),
+        eq(schema.t3AgentRequests.documentId, row.documentId),
+        eq(schema.t3AgentRequests.threadId, row.threadId),
+        eq(schema.t3AgentRequests.t3ThreadId, row.t3ThreadId),
+        eq(schema.t3AgentRequests.t3RunId, runId),
+        inArray(schema.t3AgentRequests.status, [
+          ...ACTIVE_T3_AGENT_STATUSES,
+          "answered",
+        ]),
+      ),
+    )
+    .orderBy(
+      asc(schema.t3AgentRequests.createdAt),
+      asc(schema.t3AgentRequests.id),
+    );
+  return tags.some((tag) => tag.id === row.id) ? tags : [row];
 }
 
 function lastMessage(page: T3ThreadRead, runId: string): T3Item | undefined {
@@ -368,7 +517,8 @@ async function resumedRun(
     const resumed = read.recentRuns?.find(
       (entry) => entry.runId === continuation.runId,
     );
-    return typeof resumed?.ordinal === "number" &&
+    if (!resumed) return "pending";
+    return typeof resumed.ordinal === "number" &&
       resumed.ordinal > (run.ordinal ?? Infinity)
       ? { ...resumed, ordinal: resumed.ordinal }
       : undefined;
@@ -432,50 +582,83 @@ function threadLinkFrom(value: unknown): string | null {
   return typeof link === "string" && link ? link : null;
 }
 
+async function moveTags(
+  row: T3AgentRequestRow,
+  moved: { baseRunOrdinal: number; t3RunId: string | null },
+): Promise<void> {
+  if (!row.t3RunId || !row.t3ThreadId) {
+    await updateRequest(row.id, moved);
+    return;
+  }
+  await getDb()
+    .update(schema.t3AgentRequests)
+    .set({ ...moved, updatedAt: nowIso() })
+    .where(
+      and(
+        eq(schema.t3AgentRequests.ownerEmail, row.ownerEmail),
+        eq(schema.t3AgentRequests.documentId, row.documentId),
+        eq(schema.t3AgentRequests.threadId, row.threadId),
+        eq(schema.t3AgentRequests.t3ThreadId, row.t3ThreadId),
+        eq(schema.t3AgentRequests.t3RunId, row.t3RunId),
+        inArray(schema.t3AgentRequests.status, [...ACTIVE_T3_AGENT_STATUSES]),
+      ),
+    );
+}
+
 async function startRequest(
   call: T3CodeCall,
   row: T3AgentRequestRow,
   requesterName: string,
 ): Promise<void> {
-  const { message, title } = await buildT3AgentMessage(row, requesterName);
   if (row.t3ThreadId) {
     const before = await call<T3ThreadRead>("t3_thread_read", {
       threadId: row.t3ThreadId,
       runLimit: 5,
       limit: 1,
     });
-    const sent = await call<T3ThreadSend>("t3_thread_send", {
-      threadId: row.t3ThreadId,
-      message,
-      mode: "auto",
-      clientRequestId: row.id,
-    });
-    const joined = sent.runId
-      ? before.recentRuns?.find((run) => run.runId === sent.runId)
+    const sent = await sendTag(
+      call,
+      row,
+      requesterName,
+      await steerableRun(row, before),
+    );
+    const runId = sent.runId;
+    const joined = runId
+      ? before.recentRuns?.find((run) => run.runId === runId)
       : undefined;
-    await updateRequest(row.id, {
-      status: "working",
-      baseRunOrdinal:
-        typeof joined?.ordinal === "number"
-          ? joined.ordinal - 1
-          : latestOrdinal(before),
-      t3ThreadTitle: before.thread?.title ?? row.t3ThreadTitle,
-      t3ThreadLink: before.thread?.link ?? row.t3ThreadLink,
-      model:
-        before.thread?.model ?? before.thread?.modelSelection?.model ?? null,
-      error: null,
-    });
+    await updateRequest(
+      row.id,
+      {
+        status: "working",
+        t3RunId: runId ?? null,
+        baseRunOrdinal:
+          typeof joined?.ordinal === "number"
+            ? joined.ordinal - 1
+            : latestOrdinal(before),
+        t3ThreadTitle: before.thread?.title ?? row.t3ThreadTitle,
+        t3ThreadLink: before.thread?.link ?? row.t3ThreadLink,
+        model:
+          before.thread?.model ?? before.thread?.modelSelection?.model ?? null,
+        error: null,
+      },
+      { statuses: ["starting"] },
+    );
     return;
   }
+  const { message, title } = await buildT3AgentMessage(row, requesterName);
   const agents = t3CodeAgentsFromCapabilities(
     await call("orchestrator_capabilities", {}),
   );
   const agent = agents.find((candidate) => candidate.kind === row.agent);
   if (!agent) {
-    await updateRequest(row.id, {
-      status: "failed",
-      error: `${t3CodeAgentName(row.agent as T3CodeAgentKind)} isn't signed in on T3 Code.`,
-    });
+    await updateRequest(
+      row.id,
+      {
+        status: "failed",
+        error: `${t3CodeAgentName(row.agent as T3CodeAgentKind)} isn't signed in on T3 Code.`,
+      },
+      { statuses: ["starting"] },
+    );
     return;
   }
   const threadTitle = `Content: ${title}`.slice(0, 120);
@@ -491,21 +674,26 @@ async function startRequest(
   });
   const t3ThreadId = threadIdFrom(launched);
   if (!t3ThreadId) throw new T3CodeToolError("T3 Code didn't name the thread.");
-  await updateRequest(row.id, {
-    status: "working",
-    t3ThreadId,
-    t3ThreadTitle: threadTitle,
-    t3ThreadLink: threadLinkFrom(launched),
-    baseRunOrdinal: 0,
-    model: agent.model,
-    error: null,
-  });
+  await updateRequest(
+    row.id,
+    {
+      status: "working",
+      t3ThreadId,
+      t3ThreadTitle: threadTitle,
+      t3ThreadLink: threadLinkFrom(launched),
+      baseRunOrdinal: 0,
+      model: agent.model,
+      error: null,
+    },
+    { statuses: ["starting"] },
+  );
 }
 
 async function followRequest(
   call: T3CodeCall,
-  row: T3AgentRequestRow,
+  tagged: T3AgentRequestRow,
 ): Promise<void> {
+  let row = tagged;
   const t3ThreadId = row.t3ThreadId;
   if (!t3ThreadId) throw new Error("This request has no T3 thread to follow.");
   const read = await call<T3ThreadRead>("t3_thread_read", {
@@ -513,19 +701,27 @@ async function followRequest(
     runLimit: FOLLOW_RUN_LIMIT,
     limit: 20,
   });
-  let run = ourRun(read, row.baseRunOrdinal ?? 0);
+  let run = trackedRun(read, row);
   let resumed: Awaited<ReturnType<typeof resumedRun>> = undefined;
   while (run && FAILED.has(run.status ?? "")) {
     resumed = await resumedRun(call, t3ThreadId, read, run);
     if (!resumed || resumed === "pending") break;
     run = resumed;
-    await updateRequest(row.id, { baseRunOrdinal: resumed.ordinal - 1 });
+    const moved = {
+      baseRunOrdinal: resumed.ordinal - 1,
+      t3RunId: resumed.runId ?? row.t3RunId,
+    };
+    await moveTags(row, moved);
+    row = { ...row, ...moved };
   }
   const title = read.thread?.title ?? row.t3ThreadTitle;
   const link = threadLinkFrom(read) ?? row.t3ThreadLink;
+  const sameRun = { t3RunId: row.t3RunId };
   const waiting =
-    read.thread?.status === "waiting" ||
-    (read.thread?.pendingRequestCount ?? 0) > 0;
+    (read.thread?.status === "waiting" ||
+      (read.thread?.pendingRequestCount ?? 0) > 0) &&
+    !(row.t3RunId && !run) &&
+    run?.status !== "queued";
   if (!run || RUNNING.has(run.status ?? "") || resumed === "pending") {
     const status = waiting ? "needs-you" : "working";
     if (
@@ -533,28 +729,52 @@ async function followRequest(
       title !== row.t3ThreadTitle ||
       link !== row.t3ThreadLink
     )
-      await updateRequest(row.id, {
-        status,
-        t3ThreadTitle: title,
-        t3ThreadLink: link,
-      });
+      await updateRequest(
+        row.id,
+        { status, t3ThreadTitle: title, t3ThreadLink: link },
+        sameRun,
+      );
     return;
   }
   if (FAILED.has(run.status ?? "")) {
-    await updateRequest(row.id, {
-      status: "failed",
-      t3ThreadTitle: title,
-      error: `The thread's turn ${run.status === "failed" ? "failed" : "stopped"} before it answered.`,
-    });
+    await updateRequest(
+      row.id,
+      {
+        status: "failed",
+        t3ThreadTitle: title,
+        error: `The thread's turn ${run.status === "failed" ? "failed" : "stopped"} before it answered.`,
+      },
+      sameRun,
+    );
+    return;
+  }
+  const answering = await tagsAnsweredBy(row, run.runId);
+  const replied = answering.find((tag) => tag.replyCommentId);
+  if (replied) {
+    await updateRequest(
+      row.id,
+      {
+        status: "answered",
+        t3ThreadTitle: title,
+        replyCommentId: replied.replyCommentId,
+        model: replied.model ?? row.model,
+        error: null,
+      },
+      sameRun,
+    );
     return;
   }
   const reply = run.runId ? await readReply(call, t3ThreadId, read, run) : null;
   if (!reply) {
-    await updateRequest(row.id, {
-      status: "failed",
-      t3ThreadTitle: title,
-      error: "The thread finished without an answer.",
-    });
+    await updateRequest(
+      row.id,
+      {
+        status: "failed",
+        t3ThreadTitle: title,
+        error: "The thread finished without an answer.",
+      },
+      sameRun,
+    );
     return;
   }
   const model =
@@ -562,25 +782,38 @@ async function followRequest(
     read.thread?.modelSelection?.model ??
     row.model ??
     row.agent;
+  const first = answering[0] ?? row;
   const posted = await addCommentWithGuard(
     {
       documentId: row.documentId,
       threadId: row.threadId,
-      parentId: row.commentId,
+      parentId: first.commentId,
       content: reply.slice(0, MAX_REPLY_TEXT),
-      idempotencyKey: `t3-agent-reply:${row.id}`,
+      idempotencyKey: `t3-agent-reply:${first.id}`,
     },
     undefined,
     undefined,
     { model, client: row.agent, threadId: t3ThreadId },
   );
-  await updateRequest(row.id, {
-    status: "answered",
-    t3ThreadTitle: title,
-    replyCommentId: posted.id,
-    model,
-    error: null,
-  });
+  await getDb()
+    .update(schema.t3AgentRequests)
+    .set({
+      status: "answered",
+      t3ThreadTitle: title,
+      replyCommentId: posted.id,
+      model,
+      error: null,
+      updatedAt: nowIso(),
+    })
+    .where(
+      and(
+        inArray(
+          schema.t3AgentRequests.id,
+          answering.map((tag) => tag.id),
+        ),
+        inArray(schema.t3AgentRequests.status, [...ACTIVE_T3_AGENT_STATUSES]),
+      ),
+    );
 }
 
 function errorText(error: unknown): string {
@@ -606,11 +839,18 @@ export async function syncT3AgentRequest(
         : followRequest(call, row),
     );
   } catch (error) {
+    const only = starting
+      ? { statuses: ["starting"] as const }
+      : { t3RunId: row.t3RunId };
     if (error instanceof T3CodeUnreachableError) {
-      if (starting) await updateRequest(row.id, { status: "sending" });
+      if (starting) await updateRequest(row.id, { status: "sending" }, only);
       return { ...(await reload(row)), unreachable: true };
     }
-    await updateRequest(row.id, { status: "failed", error: errorText(error) });
+    await updateRequest(
+      row.id,
+      { status: "failed", error: errorText(error) },
+      only,
+    );
   }
   return reload(row);
 }

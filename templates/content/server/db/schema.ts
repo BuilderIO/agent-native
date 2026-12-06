@@ -1636,6 +1636,7 @@ export const t3AgentRequests = table(
     t3ThreadTitle: text("t3_thread_title"),
     t3ThreadLink: text("t3_thread_link"),
     baseRunOrdinal: integer("base_run_ordinal"),
+    t3RunId: text("t3_run_id"),
     status: text("status").notNull().default("sending"),
     model: text("model"),
     replyCommentId: text("reply_comment_id"),
