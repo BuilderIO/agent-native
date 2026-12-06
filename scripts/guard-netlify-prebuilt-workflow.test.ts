@@ -1332,10 +1332,10 @@ describe("Netlify API rate-limit guard", () => {
     );
     assert(step);
     const command = String(step.run).match(
-      /node <<'NODE'\n([\s\S]*?)\n\s*NODE/,
+      /node --experimental-strip-types <<'NODE'\n([\s\S]*?)\n\s*NODE/,
     )?.[1];
     assert(command);
-    execFileSync("node", ["--check"], {
+    execFileSync("node", ["--experimental-strip-types", "--check"], {
       input: command,
       stdio: ["pipe", "ignore", "pipe"],
     });
@@ -4452,10 +4452,18 @@ describe("production Netlify site concurrency guard", () => {
         .split(/\s+/)
         .filter(Boolean),
       [
+        ".nvmrc",
         "scripts/netlify-production-sites.json",
         "scripts/netlify-api-request.ts",
       ],
     );
+    const nodeSetup = steps.find(
+      (step) =>
+        step.uses ===
+        "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+    );
+    assert(nodeSetup);
+    assert.equal((nodeSetup.with as Workflow)["node-version-file"], ".nvmrc");
     const disable = steps.find(
       (step) =>
         step.name === "Disable the docs site's Git-connected Netlify builds",

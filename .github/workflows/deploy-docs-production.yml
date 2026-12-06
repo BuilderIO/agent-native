@@ -281,6 +281,7 @@ jobs:
           ref: ${{ inputs.source_ref || github.sha }}
           fetch-depth: 1
           sparse-checkout: |
+            .nvmrc
             scripts/netlify-production-sites.json
             scripts/netlify-api-request.ts
           sparse-checkout-cone-mode: false
@@ -292,6 +293,10 @@ jobs:
           fetch-depth: 1
           sparse-checkout: .github/actions/docs-source-freshness/action.yml
           sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
 
       - name: Verify docs source is current after waiting for production site
         id: docs_post_queue_freshness
@@ -309,7 +314,7 @@ jobs:
         run: |
           set -euo pipefail
           : "${NETLIFY_AUTH_TOKEN:?NETLIFY_AUTH_TOKEN secret is required}"
-          node <<'NODE'
+          node --experimental-strip-types <<'NODE'
           const fs = require('node:fs');
 
           const sites = JSON.parse(
