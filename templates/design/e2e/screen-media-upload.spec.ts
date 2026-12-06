@@ -63,12 +63,35 @@ async function installAssetRoute(
   );
 }
 
-async function addToolbarMedia(page: Page, fixture: string) {
-  await page.getByRole("button", { name: "Shapes options" }).click();
-  await page.getByRole("menuitem", { name: "Image/video…" }).click();
-  const input = page.locator('[data-design-bottom-toolbar] input[type="file"]');
-  await expect(input).toHaveAttribute("accept", "image/*,video/*");
-  await input.setInputFiles(fixture);
+/** Drops the fixture on the centre of the Screen's content, as a desktop file drag would. */
+async function dropImageOnScreen(
+  page: Page,
+  screenId: string,
+  fixture: string,
+  filename: string,
+) {
+  const surface = page.locator("[data-multi-screen-canvas-surface]");
+  const content = page.locator(
+    `[data-screen-shell][data-frame-id="${screenId}"] [data-screen-content]`,
+  );
+  const bounds = must(await content.boundingBox(), "Screen content bounds");
+  const bytes = [...(await readFile(fixture))];
+  const dataTransfer = await page.evaluateHandle(
+    ({ data, name }) => {
+      const transfer = new DataTransfer();
+      transfer.items.add(
+        new File([new Uint8Array(data)], name, { type: "image/png" }),
+      );
+      return transfer;
+    },
+    { data: bytes, name: filename },
+  );
+  await surface.dispatchEvent("drop", {
+    clientX: bounds.x + bounds.width / 2,
+    clientY: bounds.y + bounds.height / 2,
+    dataTransfer,
+  });
+  await dataTransfer.dispose();
 }
 
 type UploadGate = {
@@ -135,7 +158,8 @@ function savedMediaLayer(
   return layer;
 }
 
-test("toolbar inserts image and video through preview, upload, save, and reload", async ({
+// oracle-change: the toolbar Image/video upload entry was removed, so this drives the same blob-preview, upload, save and reload path through a drop; its video half is owned by the paste test below
+test("dropping an image shows a blob preview, uploads, saves and survives reload", async ({
   app,
 }) => {
   test.setTimeout(120_000);
@@ -150,12 +174,6 @@ test("toolbar inserts image and video through preview, upload, save, and reload"
     PNG_URL,
     await readFile(PNG_FIXTURE),
     "image/png",
-  );
-  await installAssetRoute(
-    page,
-    WEBM_URL,
-    await readFile(WEBM_FIXTURE),
-    "video/webm",
   );
   const frameLabel = page.locator(
     `[data-screen-shell][data-frame-id="${screenId}"] [data-frame-label]`,
@@ -177,7 +195,12 @@ test("toolbar inserts image and video through preview, upload, save, and reload"
     },
   );
   const image = screenMedia(app, "img", "async-image-upload-probe.png");
-  await addToolbarMedia(page, PNG_FIXTURE);
+  await dropImageOnScreen(
+    page,
+    screenId,
+    PNG_FIXTURE,
+    "async-image-upload-probe.png",
+  );
   await imageUpload.started;
   expect(imageUpload.error()).toBeUndefined();
   await expect(image).toHaveAttribute("src", /^blob:/);
@@ -192,16 +215,21 @@ test("toolbar inserts image and video through preview, upload, save, and reload"
   );
   expect(savedImage).toMatchObject({ tag: "img", parent: "page" });
   expect(savedImage.attrs.src).toBe(PNG_URL);
-  expect(
-    styleOf(savedImage),
-    "the 8×8 image lands at the Screen's centre",
-  ).toMatchObject({
+  const placed = styleOf(savedImage);
+  expect(placed).toMatchObject({
     position: "absolute",
     width: "8px",
     height: "8px",
-    left: "716px",
-    top: "508px",
   });
+  // The drop point is the Screen's visible centre, which rounds to within a pixel or two of the design-space centre.
+  expect(
+    Math.abs(parseFloat(placed.left!) - 716),
+    `left ${placed.left} after dropping at the Screen's centre`,
+  ).toBeLessThanOrEqual(3);
+  expect(
+    Math.abs(parseFloat(placed.top!) - 508),
+    `top ${placed.top} after dropping at the Screen's centre`,
+  ).toBeLessThanOrEqual(3);
 
   await page.reload();
   await expect(image).toHaveAttribute("src", PNG_URL);
@@ -210,64 +238,6 @@ test("toolbar inserts image and video through preview, upload, save, and reload"
       image.evaluate((element) => (element as HTMLImageElement).naturalWidth),
     )
     .toBe(8);
-
-  const webmUrl = new URL(WEBM_URL, page.url()).href;
-  await app.zoomToFit();
-  await frameLabel.click();
-  const videoUpload = await gateUpload(
-    page,
-    "**/_agent-native/file-upload",
-    { status: 201, body: { url: webmUrl } },
-    assertWebmUpload,
-  );
-  const video = screenMedia(app, "video", "design-media-probe.webm");
-  await addToolbarMedia(page, WEBM_FIXTURE);
-  await videoUpload.started;
-  expect(videoUpload.error()).toBeUndefined();
-  await expect(video).toHaveAttribute("src", /^blob:/);
-  await expect(video).toHaveAttribute("preload", "metadata");
-  await expect
-    .poll(() =>
-      video.evaluate((element) => (element as HTMLVideoElement).videoWidth),
-    )
-    .toBe(32);
-  videoUpload.release();
-  await expect(video).toHaveAttribute("src", webmUrl);
-  await app.settled();
-  const savedVideo = savedMediaLayer(
-    withImage,
-    await app.savedNodes(id),
-    "design-media-probe.webm",
-  );
-  expect(savedVideo).toMatchObject({ tag: "video", parent: "page" });
-  expect(savedVideo.attrs.src).toBe(webmUrl);
-  expect(
-    styleOf(savedVideo),
-    "the 32×24 video lands at the Screen's centre",
-  ).toMatchObject({
-    position: "absolute",
-    width: "32px",
-    height: "24px",
-    left: "704px",
-    top: "500px",
-  });
-  await expect
-    .soft(
-      liveScreen(page),
-      "a media URL on this host does not turn the Screen into a localhost preview",
-    )
-    .toHaveAttribute("data-design-source-type", "inline");
-
-  await page.reload();
-  await expect(video).toHaveAttribute("src", webmUrl);
-  await expect
-    .poll(() =>
-      video.evaluate((element) => (element as HTMLVideoElement).videoHeight),
-    )
-    .toBe(24);
-  await expect
-    .soft(liveScreen(page), "the Screen is still an inline Screen after reload")
-    .toHaveAttribute("data-design-source-type", "inline");
 });
 
 test("dropping an image on a rotated Screen keeps the drop point", async ({
