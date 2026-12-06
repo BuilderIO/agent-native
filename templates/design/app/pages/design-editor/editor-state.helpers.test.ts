@@ -21,6 +21,11 @@ import {
   shouldUseOverviewRuntimeReplacement,
 } from "./selection-state";
 
+function must<T>(value: T | null | undefined): T {
+  if (value == null) throw new Error("expected a value");
+  return value;
+}
+
 describe("DesignEditor visual style preview replacement", () => {
   it("skips runtime document replacement for iframe-origin style commits", () => {
     expect(
@@ -81,7 +86,6 @@ describe("DesignEditor PF12 scrub/color-drag preview throttling", () => {
   it("runs the full commit when no phase is provided (keyboard/agent edits keep prior behavior)", () => {
     expect(
       shouldSkipVisualStyleCommitForPreview({
-        phase: undefined,
         selectedLayerCount: 1,
       }),
     ).toBe(false);
@@ -324,7 +328,7 @@ describe("DesignEditor layer move source snapshots", () => {
     expect(
       findMovedCodeLayerNodeInProjection(
         nextProjection,
-        previousNode!,
+        must(previousNode),
         "moved-shared",
       )?.dataAttributes["data-agent-native-node-id"],
     ).toBe("moved-shared");

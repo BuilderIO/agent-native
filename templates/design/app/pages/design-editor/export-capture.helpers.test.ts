@@ -13,6 +13,11 @@ import {
   unionExportCropRects,
 } from "./export-capture";
 
+function must<T>(value: T | null | undefined): T {
+  if (value == null) throw new Error("expected a value");
+  return value;
+}
+
 describe("computeExportCropBox (selected-frame image export)", () => {
   it("scales a document-space rect into canvas pixels", () => {
     expect(
@@ -188,7 +193,7 @@ describe("createSinglePageRasterPdf (real non-web artifact export)", () => {
       /\/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\]/,
     );
     expect(match).not.toBeNull();
-    const [, , , widthPt, heightPt] = match!;
+    const [, , , widthPt, heightPt] = must(match);
     expect(Number(widthPt)).toBeCloseTo(612, 0);
     expect(Number(heightPt)).toBeCloseTo(792, 0);
   });
@@ -200,9 +205,9 @@ describe("createMultiPageRasterPdf (multi-screen -> multi-page PDF export)", () 
 
   it("builds one page per screen, each at its own artboard size", async () => {
     const pdf = await createMultiPageRasterPdf([
-      { dataUrl: onePixelPng, width: 816, height: 1056 }, // US Letter
-      { dataUrl: onePixelPng, width: 1080, height: 1080 }, // social square
-      { dataUrl: onePixelPng, width: 300, height: 250 }, // ad unit
+      { dataUrl: onePixelPng, width: 816, height: 1056 },
+      { dataUrl: onePixelPng, width: 1080, height: 1080 },
+      { dataUrl: onePixelPng, width: 300, height: 250 },
     ]);
     const signature = new TextDecoder().decode(
       new Uint8Array(await pdf.arrayBuffer()).subarray(0, 5),

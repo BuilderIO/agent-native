@@ -536,8 +536,8 @@ describe("buildActiveFileNodeIdSet (group/ungroup stale-id filter)", () => {
     const allLayerIds = [
       "active-node-1",
       "active-node-2",
-      "other-file-node", // stale id from non-active file
-      "file-a", // file-row id — should be excluded by fileIds filter
+      "other-file-node",
+      "file-a",
     ];
 
     const filteredNodeIds = allLayerIds.filter(

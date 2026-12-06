@@ -12,6 +12,11 @@ import {
   resolveCodeLayerNodeFromElementInfo,
 } from "./code-layer-state";
 
+function must<T>(value: T | null | undefined): T {
+  if (value == null) throw new Error("expected a value");
+  return value;
+}
+
 describe("DesignEditor element canonicalization", () => {
   it("remaps a legacy selection id only into the requested Screen namespace", () => {
     const html = `<main><button data-agent-native-node-id="shared" style="width: 100px">Action</button></main>`;
@@ -35,21 +40,21 @@ describe("DesignEditor element canonicalization", () => {
     expect(legacyNode).toBeDefined();
     expect(screenANode).toBeDefined();
     expect(screenBNode).toBeDefined();
-    expect(screenANode!.id).not.toBe(screenBNode!.id);
+    expect(must(screenANode).id).not.toBe(must(screenBNode).id);
     expect(
       remapLegacyCodeLayerNodeId(
         legacyProjection,
         screenAProjection,
-        legacyNode!.id,
+        must(legacyNode).id,
       ),
-    ).toBe(screenANode!.id);
+    ).toBe(must(screenANode).id);
     expect(
       remapLegacyCodeLayerNodeId(
         legacyProjection,
         screenBProjection,
-        legacyNode!.id,
+        must(legacyNode).id,
       ),
-    ).toBe(screenBNode!.id);
+    ).toBe(must(screenBNode).id);
   });
 
   it("refreshes a selected layer in its Screen namespace only", () => {
@@ -65,10 +70,10 @@ describe("DesignEditor element canonicalization", () => {
 
     const previous = {
       tagName: "button",
-      selector: node!.selector,
+      selector: must(node).selector,
       sourceId: "shared",
-      id: node!.id,
-      sourceLayerIdentity: { screenId: "screen-a", nodeId: node!.id },
+      id: must(node).id,
+      sourceLayerIdentity: { screenId: "screen-a", nodeId: must(node).id },
       classes: [],
       computedStyles: { width: "100px" },
       inlineStyles: { width: "100px" },
@@ -367,9 +372,9 @@ describe("U18: undo/redo refreshes stale layer selection", () => {
       (node) => node.dataAttributes["data-agent-native-node-id"] === "kept",
     );
     expect(keptNode).toBeDefined();
-    expect(refreshSelectedLayerIdsFromContent(html, [keptNode!.id])).toEqual([
-      keptNode!.id,
-    ]);
+    expect(
+      refreshSelectedLayerIdsFromContent(html, [must(keptNode).id]),
+    ).toEqual([must(keptNode).id]);
   });
 
   it("refreshes namespaced layer ids without replacing them with legacy ids", () => {
@@ -379,7 +384,7 @@ describe("U18: undo/redo refreshes stale layer selection", () => {
       (node) => node.dataAttributes["data-agent-native-node-id"] === "kept",
     );
     expect(keptNode).toBeDefined();
-    const ids = [keptNode!.id];
+    const ids = [must(keptNode).id];
 
     expect(refreshSelectedLayerIdsFromContent(html, ids, source)).toBe(ids);
   });

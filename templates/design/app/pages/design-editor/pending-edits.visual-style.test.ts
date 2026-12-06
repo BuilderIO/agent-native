@@ -41,11 +41,11 @@ describe("DesignEditor pending visual style edits", () => {
     const edits = mergePendingVisualStyleEdit([first], second);
 
     expect(edits).toHaveLength(1);
-    expect(edits[0].styles).toEqual({
+    expect(edits[0]?.styles).toEqual({
       color: "red",
       backgroundColor: "blue",
     });
-    expect(edits[0].originalStyles).toEqual({
+    expect(edits[0]?.originalStyles).toEqual({
       color: "",
       backgroundColor: "",
     });
