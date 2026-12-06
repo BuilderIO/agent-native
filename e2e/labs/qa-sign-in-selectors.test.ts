@@ -5,6 +5,7 @@ import test from "node:test";
 
 import { parse } from "yaml";
 
+import { qaUrlMatches } from "./qa-expect-url.ts";
 import { needsPersonAnnotation, qaAuthMode } from "./qa-sign-in-selectors.ts";
 
 type AuthInput = { inputs: { auth: { default: string } } };
@@ -89,4 +90,56 @@ await test("the canary is the only scheduled workflow that asks for email links"
       );
     });
   assert.deepEqual(scheduledEmailLink, ["qa-sign-in-canary.yml"]);
+});
+
+const labsOrigin = "https://labs.agent-native.com";
+const remindersUrl = "^/settings/mail-settings-reminders(\\?|$)";
+const selectedUrl =
+  "^/home\\?sample=1&split=important&selected=sample-important-001$";
+const matches = (path: string, expected: string) =>
+  qaUrlMatches(new URL(labsOrigin + path), expected);
+
+await test("anchored QA URL expectations match route path plus query", () => {
+  assert.equal(
+    matches("/settings/mail-settings-reminders", remindersUrl),
+    true,
+  );
+  assert.equal(
+    matches("/settings/mail-settings-reminders?x=1", remindersUrl),
+    true,
+  );
+  assert.equal(
+    matches(
+      "/home?sample=1&split=important&selected=sample-important-001",
+      selectedUrl,
+    ),
+    true,
+  );
+});
+
+await test("anchored QA URL expectations reject wrong path, prefix, query, and value", () => {
+  assert.equal(
+    matches("/settings/mail-settings-reminders-extra", remindersUrl),
+    false,
+  );
+  assert.equal(
+    matches("/x/settings/mail-settings-reminders", remindersUrl),
+    false,
+  );
+  assert.equal(
+    matches(
+      "/home?sample=1&split=important&selected=sample-important-001&x=1",
+      selectedUrl,
+    ),
+    false,
+  );
+  assert.equal(
+    matches("/home?sample=1&split=important&selected=other", selectedUrl),
+    false,
+  );
+});
+
+await test("literal QA URL expectations keep substring semantics", () => {
+  assert.equal(matches("/forms/abc123", "/forms/abc123"), true);
+  assert.equal(matches("/forms/other", "/forms/abc123"), false);
 });
