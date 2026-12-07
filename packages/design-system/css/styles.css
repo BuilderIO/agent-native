@@ -83,6 +83,8 @@
 @import "./parts/image-card.css";
 @import "./parts/file-card.css";
 @import "./parts/thread-row.css";
+@import "./parts/conversation.css";
+@import "./parts/composer.css";
 @import "./parts/comment-pin.css";
 @import "./parts/comment-peek.css";
 @import "./parts/inspector.css";

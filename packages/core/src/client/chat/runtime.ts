@@ -4730,7 +4730,10 @@ function mapAgentNativeEvent(
     const toolCallId =
       ev.id ??
       (storedToolCall?.type === "tool-call" ? storedToolCall.toolCallId : "");
-    const structuredMeta = agentNativeStructuredMeta(ev);
+    const structuredMeta = definedMetadata({
+      ...agentNativeStructuredMeta(ev),
+      ...(ev.notExecuted ? { notExecuted: true } : {}),
+    });
     if (storedToolCall?.type === "tool-call") {
       if (input.message.omitFromPersistedHistory) {
         storedToolCall.omitFromPersistedHistory = true;
@@ -4775,7 +4778,11 @@ function mapAgentNativeEvent(
         ...(metadata ? { metadata } : {}),
         toolCallId,
         toolName,
-        status: ev.isError || ev.error ? "failed" : "completed",
+        status: ev.notExecuted
+          ? "cancelled"
+          : ev.isError || ev.error
+            ? "failed"
+            : "completed",
         result: ev.chatUIResult !== undefined ? ev.chatUIResult : ev.result,
         resultText: ev.result,
         error: ev.error,

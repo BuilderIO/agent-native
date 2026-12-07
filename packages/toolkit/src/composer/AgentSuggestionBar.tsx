@@ -12,8 +12,8 @@ import {
   normalizeHomeSuggestionRole,
   type HomeSuggestionClick,
 } from "../app-shell/home-suggestions.js";
-import { Button } from "../ui/button.js";
-import { Skeleton } from "../ui/skeleton.js";
+import { Button } from "../ui/base-ui/button.js";
+import { Skeleton } from "../ui/base-ui/skeleton.js";
 import { cn } from "../utils.js";
 
 const useBrowserLayoutEffect =
@@ -203,7 +203,7 @@ export function AgentSuggestionBar({
         <p
           id={titleId}
           data-agent-suggestion-title="true"
-          className="agent-kit-caption-copy mb-1.5 px-0.5 text-muted-foreground"
+          className="agent-kit-caption-copy mb-1.5 px-0.5 text-fg-muted"
         >
           {title}
         </p>
@@ -241,7 +241,7 @@ export function AgentSuggestionBar({
                     "shrink-0",
                     variant === "filled"
                       ? "h-7 rounded-md"
-                      : "h-6 rounded-[var(--agent-kit-radius-xs,0.25rem)]",
+                      : "h-6 rounded-full",
                     width,
                   )}
                 />
@@ -250,8 +250,10 @@ export function AgentSuggestionBar({
                 <Button
                   key={homeTracking ? index : suggestion.id}
                   type="button"
-                  variant="ghost"
-                  size="sm"
+                  variant={variant === "filled" ? "soft" : "outline"}
+                  radius={variant === "pill" ? "full" : undefined}
+                  color="gray"
+                  size={size === "comfortable" ? "lg" : "md"}
                   disabled={suggestion.disabled}
                   onClick={() => {
                     if (homeTracking) {
@@ -271,11 +273,8 @@ export function AgentSuggestionBar({
                   data-agent-suggestion-position={index + 1}
                   // The scroller clips overflow, so the focus ring sits inside.
                   className={cn(
-                    "agent-kit-caption-copy snap-start inline-flex shrink-0 items-center justify-center px-2.5 py-0 text-center font-normal text-foreground shadow-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-inset focus-visible:ring-offset-0 whitespace-nowrap",
-                    variant === "filled"
-                      ? "h-7 rounded-md border border-border bg-muted"
-                      : "h-6 rounded-[var(--agent-kit-radius-xs,0.25rem)] border border-border bg-transparent",
-                    size === "comfortable" && "h-8 px-3 text-sm",
+                    "snap-start shrink-0 focus-visible:-outline-offset-2",
+                    variant === "pill" && "px-3",
                   )}
                 >
                   <span>

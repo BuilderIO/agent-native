@@ -2,9 +2,7 @@ import type { AgentApprovalRequest } from "@agent-native/agentkit/protocol";
 import { IconChevronDown, IconShieldCheck } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
-import { ActionButton, IconButton } from "../../../agentkit.js";
-import { COMPOSER_POPOVER_SURFACE_CLASS } from "../../../composer/popover-surface.js";
-import { Menu } from "../../../design-system/index.js";
+import { ActionButton, IconButton, Menu } from "../../../agentkit.js";
 import { cn } from "../../../utils.js";
 import { ActionCard } from "../../chat/chat/widgets/ActionCard.js";
 
@@ -78,7 +76,7 @@ export interface ApprovalCardProps {
   };
   busy?: boolean;
   error?: ReactNode;
-  /** Fields or a choice list; actions then move to a footer below them. */
+  /** Fields or a choice list above the actions. */
   children?: ReactNode;
   className?: string;
 }
@@ -101,7 +99,7 @@ export function ApprovalCard({
         const button = (
           <ActionButton
             key={action.id}
-            size="compact"
+            size="default"
             intent={action.intent ?? "neutral"}
             emphasis={
               action.intent === "primary" || action.intent === "danger"
@@ -125,7 +123,6 @@ export function ApprovalCard({
             {button}
             <Menu
               align="end"
-              className={COMPOSER_POPOVER_SURFACE_CLASS}
               onAction={(id) => menu.onAction(String(id))}
               items={menu.items.map((item) => ({
                 id: item.id,
@@ -133,9 +130,7 @@ export function ApprovalCard({
                 label: item.hint ? (
                   <span className="flex min-w-0 flex-col">
                     <span>{item.label}</span>
-                    <span className="text-xs text-muted-foreground">
-                      {item.hint}
-                    </span>
+                    <span className="text-xs text-fg-muted">{item.hint}</span>
                   </span>
                 ) : (
                   item.label
@@ -144,12 +139,12 @@ export function ApprovalCard({
               }))}
               trigger={
                 <IconButton
-                  size="compact"
+                  size="default"
                   intent="primary"
                   emphasis="solid"
                   label={menu.label}
                   disabled={busy}
-                  className="rounded-s-none border-s border-primary-foreground/25"
+                  className="rounded-s-none border-s border-fg-on-brand/25"
                   icon={
                     <IconChevronDown aria-hidden="true" className="size-4" />
                   }
@@ -164,7 +159,7 @@ export function ApprovalCard({
   return (
     <section
       className={cn(
-        "agentkit-approval overflow-hidden rounded-[var(--agent-kit-radius-sm,0.5rem)] border border-border bg-card text-card-foreground",
+        "agentkit-approval overflow-hidden rounded-panel border border-line bg-surface-raised text-fg",
         className,
       )}
       aria-label={title}
@@ -175,21 +170,19 @@ export function ApprovalCard({
         title={title}
         {...(detail === undefined ? {} : { detail })}
         status={status}
-        {...(children ? {} : { action: actionRow })}
         // Approval copy is the question being asked; it wraps rather than
         // truncating behind a hover title.
-        className="rounded-none border-0 bg-transparent shadow-none [&_p]:whitespace-normal"
+        embedded
+        className="[&_p]:whitespace-normal"
       />
       {children ? (
-        <>
-          <div className="agentkit-approval-body grid gap-3 px-3 pb-3">
-            {children}
-          </div>
-          <div className="agentkit-approval-footer border-t border-border px-3 py-2">
-            {actionRow}
-          </div>
-        </>
+        <div className="agentkit-approval-body grid gap-3 px-3 pb-3">
+          {children}
+        </div>
       ) : null}
+      <div className="agentkit-approval-footer border-t border-line px-3 py-2">
+        {actionRow}
+      </div>
       {error ? (
         <p
           {...SESSION_REPLAY_MASK_PROPS}

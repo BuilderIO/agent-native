@@ -55,15 +55,17 @@
 }
 
 .agentkit-chat-empty-copy {
-  text-align: center;
+  inline-size: 100%;
+  text-align: start;
 }
 
 .agentkit-chat-empty-copy h1 {
   margin: 0;
-  color: hsl(var(--foreground));
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  color: var(--fg-default);
+  font-size: var(--font-size-6);
+  line-height: var(--line-height-6);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-6);
 }
 
 .agent-kit-chat-footer-stack {
@@ -80,7 +82,7 @@
   inline-size: 100%;
 }
 
-.agent-kit-chat-guided-question {
+.agent-kit-chat-guided-question > .conversation-question {
   max-block-size: min(32rem, 58dvh);
   overflow: auto;
 }

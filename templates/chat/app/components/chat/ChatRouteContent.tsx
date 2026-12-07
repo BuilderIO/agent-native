@@ -1,5 +1,6 @@
 import type {
   AgentConnectionRequest,
+  AgentKitGuidedAnswer,
   AgentMessage,
   AgentRunOptions,
   FilePart,
@@ -1018,13 +1019,16 @@ function ChatAgentFooter({ children }: { children: ReactNode }) {
     async ({
       formattedAnswers,
       context,
+      guidedQuestionAnswers,
     }: {
       formattedAnswers: string;
       context: string;
+      guidedQuestionAnswers: AgentKitGuidedAnswer[];
     }) => {
       await controller.sendMessage({
         threadId,
         text: appendAgentChatContextToMessage(formattedAnswers, context),
+        metadata: { guidedQuestionAnswers },
       });
       return { delivered: true };
     },
@@ -1046,6 +1050,7 @@ function ChatAgentFooter({ children }: { children: ReactNode }) {
     description,
     skipLabel,
     submitLabel,
+    isSubmitting,
     isSubmissionBlocked,
     providerStatus,
     retryProviderStatus,
@@ -1075,6 +1080,7 @@ function ChatAgentFooter({ children }: { children: ReactNode }) {
             questions={questions}
             onSubmit={handleSubmit}
             onSkip={handleSkip}
+            isSubmitting={isSubmitting}
             {...(title ? { title } : {})}
             {...(description ? { description } : {})}
             {...(skipLabel ? { skipLabel } : {})}
