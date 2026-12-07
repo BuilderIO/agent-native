@@ -26,6 +26,7 @@ export function ReviewPinBadge({
   resolved = false,
   unread = false,
   pending = false,
+  peeking = false,
   ariaLabel,
   className,
   ...buttonProps
@@ -37,6 +38,7 @@ export function ReviewPinBadge({
   resolved?: boolean;
   unread?: boolean | undefined;
   pending?: boolean;
+  peeking?: boolean;
   ariaLabel: string;
   className?: string;
 } & Omit<ComponentPropsWithRef<"button">, "children" | "color">) {
@@ -51,6 +53,7 @@ export function ReviewPinBadge({
       unread={unread}
       selected={selected}
       resolved={resolved}
+      peeking={peeking}
       className={className}
       {...buttonProps}
     >

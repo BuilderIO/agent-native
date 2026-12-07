@@ -1211,6 +1211,7 @@ export const PARTS: readonly PartDefinition[] = [
       "data-selected": [],
       "data-unread": [],
       "data-resolved": [],
+      "data-peeking": [],
     },
   },
   {

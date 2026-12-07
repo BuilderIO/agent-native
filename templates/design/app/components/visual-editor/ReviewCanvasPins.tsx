@@ -4097,81 +4097,6 @@ function ReviewPin({
           }}
         />
       ) : null}
-      <ReviewPinBadge
-        data-review-pin
-        data-review-unread={unread ? "true" : undefined}
-        data-review-node-detached={detached ? "true" : undefined}
-        authors={authors}
-        {...(commentCount !== undefined ? { count: commentCount } : {})}
-        ref={setPinElement}
-        selected={active}
-        resolved={resolved}
-        unread={unread}
-        pending={pending}
-        className={cn(
-          "-translate-x-1/2 -translate-y-1/2",
-          canMove && "cursor-grab active:cursor-grabbing",
-        )}
-        onClick={(event) => {
-          event.stopPropagation();
-          if (movedRef.current) {
-            movedRef.current = false;
-            event.preventDefault();
-            return;
-          }
-          intent.dismiss();
-          onClick();
-        }}
-        onPointerDown={(event) => {
-          intent.dismiss();
-          handlePointerDown(event);
-        }}
-        onPointerEnter={(event) => {
-          if (event.buttons === 0) intent.enter();
-        }}
-        onPointerLeave={intent.leave}
-        onFocus={(event) => {
-          if (event.currentTarget.matches(":focus-visible")) intent.focus();
-          else intent.blur();
-        }}
-        onBlur={intent.blur}
-        aria-describedby={peek && peekOpen ? peekId : undefined}
-        onKeyDown={(event) => {
-          if (!canMove || !onMove || !event.key.startsWith("Arrow")) return;
-          const step = event.shiftKey ? 5 : 1;
-          const delta =
-            event.key === "ArrowLeft"
-              ? { xPct: -step, yPct: 0 }
-              : event.key === "ArrowRight"
-                ? { xPct: step, yPct: 0 }
-                : event.key === "ArrowUp"
-                  ? { xPct: 0, yPct: -step }
-                  : { xPct: 0, yPct: step };
-          event.preventDefault();
-          event.stopPropagation();
-          onMove({
-            xPct: clampPercent(point.xPct + delta.xPct),
-            yPct: clampPercent(point.yPct + delta.yPct),
-          });
-        }}
-        ariaLabel={
-          draft
-            ? t("review.pin.draft")
-            : reviewThreadPinLabel({
-                t,
-                formatList,
-                authors,
-                count: commentCount ?? 1,
-                unread,
-                resolved,
-              })
-        }
-        aria-expanded={active}
-        aria-haspopup="dialog"
-        aria-keyshortcuts={
-          canMove ? "ArrowUp ArrowDown ArrowLeft ArrowRight" : undefined
-        }
-      />
       {peek && peekPinSize && !active ? (
         <div
           data-review-peek
@@ -4241,6 +4166,82 @@ function ReviewPin({
           </div>
         </div>
       ) : null}
+      <ReviewPinBadge
+        data-review-pin
+        data-review-unread={unread ? "true" : undefined}
+        data-review-node-detached={detached ? "true" : undefined}
+        authors={authors}
+        {...(commentCount !== undefined ? { count: commentCount } : {})}
+        ref={setPinElement}
+        selected={active}
+        resolved={resolved}
+        unread={unread}
+        pending={pending}
+        peeking={peekPinSize !== null && !active}
+        className={cn(
+          "-translate-x-1/2 -translate-y-1/2",
+          canMove && "cursor-grab active:cursor-grabbing",
+        )}
+        onClick={(event) => {
+          event.stopPropagation();
+          if (movedRef.current) {
+            movedRef.current = false;
+            event.preventDefault();
+            return;
+          }
+          intent.dismiss();
+          onClick();
+        }}
+        onPointerDown={(event) => {
+          intent.dismiss();
+          handlePointerDown(event);
+        }}
+        onPointerEnter={(event) => {
+          if (event.buttons === 0) intent.enter();
+        }}
+        onPointerLeave={intent.leave}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) intent.focus();
+          else intent.blur();
+        }}
+        onBlur={intent.blur}
+        aria-describedby={peek && peekOpen ? peekId : undefined}
+        onKeyDown={(event) => {
+          if (!canMove || !onMove || !event.key.startsWith("Arrow")) return;
+          const step = event.shiftKey ? 5 : 1;
+          const delta =
+            event.key === "ArrowLeft"
+              ? { xPct: -step, yPct: 0 }
+              : event.key === "ArrowRight"
+                ? { xPct: step, yPct: 0 }
+                : event.key === "ArrowUp"
+                  ? { xPct: 0, yPct: -step }
+                  : { xPct: 0, yPct: step };
+          event.preventDefault();
+          event.stopPropagation();
+          onMove({
+            xPct: clampPercent(point.xPct + delta.xPct),
+            yPct: clampPercent(point.yPct + delta.yPct),
+          });
+        }}
+        ariaLabel={
+          draft
+            ? t("review.pin.draft")
+            : reviewThreadPinLabel({
+                t,
+                formatList,
+                authors,
+                count: commentCount ?? 1,
+                unread,
+                resolved,
+              })
+        }
+        aria-expanded={active}
+        aria-haspopup="dialog"
+        aria-keyshortcuts={
+          canMove ? "ArrowUp ArrowDown ArrowLeft ArrowRight" : undefined
+        }
+      />
       <ReviewPeekOriginContext.Provider
         value={
           draft
