@@ -140,8 +140,7 @@ export function getDesignEditorStateUrlSearch(args: {
   currentSearch: string;
   viewMode: "single" | "overview";
   screenId?: string | null;
-  codeFileId?: string | null;
-  codeFilename?: string | null;
+  pageId?: string | null;
   selectionId?: string | null;
   leftPanel?: DesignLeftPanel | null;
   zoom?: number | null;
@@ -173,16 +172,9 @@ export function getDesignEditorStateUrlSearch(args: {
   } else {
     params.delete("screen");
   }
-  if (leftPanel === "code" && args.codeFileId) {
-    params.set("fileId", args.codeFileId);
-  } else {
-    params.delete("fileId");
-  }
-  if (leftPanel === "code" && !args.codeFileId && args.codeFilename) {
-    params.set("filename", args.codeFilename);
-  } else {
-    params.delete("filename");
-  }
+  if (args.pageId) params.set("page", args.pageId);
+  params.delete("fileId");
+  params.delete("filename");
   if (args.selectionId) {
     params.set("selection", args.selectionId);
   } else {
@@ -331,17 +323,25 @@ export function shouldSkipVisualStyleCommitForPreview(args: {
   return args.phase === "preview" && args.selectedLayerCount <= 1;
 }
 
+const NON_NEGATIVE_SPACING =
+  /^(padding(Top|Right|Bottom|Left)?|gap|rowGap|columnGap)$/;
+
+export function relativeDeltaFloor(property: string): number {
+  return NON_NEGATIVE_SPACING.test(property) ? 0 : -Infinity;
+}
+
 export function applyRelativeDeltaToStyleValue(
   currentValue: string | undefined,
   delta: number,
+  min = -Infinity,
 ): string | null {
   if (typeof currentValue !== "string") return null;
-  const match = currentValue.trim().match(/^(-?\d*\.?\d+)(.*)$/);
+  const match = currentValue.trim().match(/^(-?(?:\d+\.?\d*|\.\d+))(.*)$/);
   if (!match) return null;
   const [, numeric, unit] = match;
   const base = Number(numeric);
   if (!Number.isFinite(base)) return null;
-  const next = base + delta;
+  const next = Math.max(min, base + delta);
   const rounded = Math.round(next * 1e6) / 1e6;
   return `${Object.is(rounded, -0) ? 0 : rounded}${unit ?? ""}`;
 }
@@ -351,11 +351,20 @@ export function applyRelativeExpressionToStyleValue(
   relativeExpression: ScrubRelativeExpression,
 ): string | null {
   if (typeof currentValue !== "string") return null;
-  const match = currentValue.trim().match(/^(-?\d*\.?\d+)(.*)$/);
+  const match = currentValue.trim().match(/^(-?(?:\d+\.?\d*|\.\d+))(.*)$/);
   if (!match) return null;
   const base = Number(match[1]);
   if (!Number.isFinite(base)) return null;
-  const unit = relativeExpression.unit ?? match[2]?.trim() ?? undefined;
+  const [, , unitText = ""] = match;
+  const authoredUnit = unitText.trim();
+  if (
+    relativeExpression.unit !== undefined &&
+    authoredUnit !== "" &&
+    authoredUnit.toLowerCase() !== relativeExpression.unit.toLowerCase()
+  ) {
+    return null;
+  }
+  const unit = relativeExpression.unit ?? (authoredUnit || undefined);
   const parsed = parseScrubRelativeExpression(
     relativeExpression.expression,
     base,
@@ -376,47 +385,42 @@ export function getLayerMoveIterationOrder<T>(
   return placement === "after" ? [...orderedIds].reverse() : [...orderedIds];
 }
 
-export function removeUndoRedoOrderKind<T extends string>(
-  order: readonly T[],
-  kind: T,
-): T[] {
-  return order.filter((entry) => entry !== kind);
+export type PendingHistoryOrderKind = "pending-style" | "pending-live";
+export interface PendingHistoryOrderEntry {
+  kind: PendingHistoryOrderKind;
+  id: string;
 }
 
-export type UndoRedoOrderKind =
+export type UndoRedoOrderName =
   | "content"
   | "file-content"
   | "geometry"
   | "clipboard-paste"
   | "file-created"
   | "file-deleted"
-  | "pending-style"
-  | "pending-live";
+  | PendingHistoryOrderKind;
+export type UndoRedoOrderKind = UndoRedoOrderName | PendingHistoryOrderEntry;
 
-export function getUndoRedoPriorityOrder(
-  preferred: UndoRedoOrderKind | undefined,
-): UndoRedoOrderKind[] {
-  if (preferred === "clipboard-paste") return ["clipboard-paste"];
-  if (preferred === "file-deleted")
-    return [
-      "file-deleted",
-      "file-created",
-      "content",
-      "file-content",
-      "geometry",
-    ];
-  if (preferred === "file-created")
-    return [
-      "file-created",
-      "file-deleted",
-      "content",
-      "file-content",
-      "geometry",
-    ];
-  if (preferred === "geometry") return ["geometry", "content", "file-content"];
-  if (preferred === "file-content")
-    return ["file-content", "content", "geometry"];
-  return ["content", "file-content", "geometry"];
+export function firstArrayValue<T>(values: readonly T[]): T | undefined {
+  return values[0];
+}
+
+export function lastArrayValue<T>(values: readonly T[]): T | undefined {
+  return values[values.length - 1];
+}
+
+export function undoRedoOrderKind(
+  entry: UndoRedoOrderKind | undefined,
+): UndoRedoOrderName | undefined {
+  if (!entry) return undefined;
+  return typeof entry === "string" ? entry : entry.kind;
+}
+
+export function removeUndoRedoOrderKind<T extends UndoRedoOrderKind>(
+  order: readonly T[],
+  kind: string,
+): T[] {
+  return order.filter((entry) => undoRedoOrderKind(entry) !== kind);
 }
 
 export interface PendingLocalFileContent {
@@ -530,6 +534,11 @@ export function restorePendingFileContent<
 }
 
 export interface FileContentSaveRequest {
+  saveScope?: {
+    designId: string;
+    actorScope: string;
+    actorEmail: string | null;
+  };
   identityMigrationSourceContent?: string;
   deferCollabReconcile?: boolean;
   unloadExpectedVersionHash?: string;

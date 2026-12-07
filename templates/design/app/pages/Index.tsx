@@ -2,36 +2,28 @@ import {
   requireAgentEngineConfiguredForDispatch,
   useAgentEngineConfigured,
 } from "@agent-native/core/client/agent-chat";
-import { emailToColor, emailToName } from "@agent-native/core/client/collab";
 import {
   useActionQuery,
   useActionMutation,
-  useAvatarUrl,
   useSession,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
-import {
-  CreativeContextShareSheet,
-  parseCreativeContexts,
-  useCreativeContextLab,
-  useCreativeContexts,
-  useCreativeContextState,
-} from "@agent-native/creative-context/client";
+import { warmRoute } from "@agent-native/core/client/route-warmup";
+import { scheduleAfterPaint } from "@agent-native/core/client/use-after-paint";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import {
   AgentSuggestionBar,
   agentSuggestionPrompt,
 } from "@agent-native/toolkit/agentkit";
 import {
   PromptHome,
-  TemplateLibraryGrid,
   createHomeSuggestionRandom,
   normalizeHomeSuggestionRole,
   pickHomeSuggestions,
   useHomeSuggestionRole,
   useHomeSuggestionSeed,
   useFirstPaintPromptDraft,
-  useHomeSearchShortcut,
   useSetPageTitle,
   writeHomeSuggestionRole,
 } from "@agent-native/toolkit/app-shell";
@@ -44,7 +36,34 @@ import {
 } from "@agent-native/toolkit/app/chat/composer/index";
 import { useFirstRunOnboardingGateOwnsSurface } from "@agent-native/toolkit/app/onboarding";
 import { ClientOnly } from "@agent-native/toolkit/app/shared";
-import { OwnershipFilter } from "@agent-native/toolkit/app/sharing/OwnershipFilter";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/alert-dialog";
+import {
+  Button,
+  ButtonLink,
+  IconButton,
+} from "@agent-native/toolkit/ui/base-ui/button";
+import { Callout, CalloutText } from "@agent-native/toolkit/ui/base-ui/callout";
+import { Card } from "@agent-native/toolkit/ui/base-ui/card";
+import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
+import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import type { DesignBrief } from "@shared/design-briefs";
 import { designTemplateRetryKey } from "@shared/design-template-retry";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
 import { derivePromptTitle } from "@shared/prompt-title";
@@ -53,15 +72,10 @@ import {
   IconChecks,
   IconChevronLeft,
   IconChevronRight,
-  IconPlus,
-  IconSearch,
-  IconDots,
   IconTrash,
-  IconCopy,
   IconX,
-  IconPencil,
 } from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutationState, useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
 import {
   useState,
@@ -78,11 +92,8 @@ import {
   useNavigationType,
   useSearchParams,
 } from "react-router";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
-import { DesignThumbnail } from "@/components/design/DesignThumbnail";
-import { designSystemPickerOptions } from "@/components/editor/design-start-pickers";
 import { useDetectedFigmaComposerLink } from "@/components/editor/FigmaLinkComposerBubble";
 import { HomeFigmaLinkBubble } from "@/components/editor/HomeFigmaLinkBubble";
 import { useHomePromptContext } from "@/components/editor/HomePromptContext";
@@ -91,47 +102,29 @@ import type {
   PromptTemplateOption,
   UploadedFile,
 } from "@/components/editor/PromptDialog";
+import { DesignFileMenu } from "@/components/home/DesignFileMenu";
 import {
   DesignHomeLibrary,
   type DesignHomeLibraryTab,
 } from "@/components/home/DesignHomeLibrary";
-import { DesignRecentSkeleton } from "@/components/home/DesignRecentSkeleton";
+import { DesignLibraryControls } from "@/components/home/DesignLibraryControls";
+import {
+  DesignLibraryItems,
+  DesignLibrarySkeleton,
+} from "@/components/home/DesignLibraryItems";
+import { type DesignActivePerson } from "@/components/home/DesignPresenceAvatars";
+import { homeGreetingName } from "@/components/home/home-greeting";
+import { HomeHero } from "@/components/home/HomeHero";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { DesignTemplateLibrary } from "@/components/templates/DesignTemplateLibrary";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import {
   DESIGN_HOME_SUGGESTION_POOLS,
   trackDesignHomeSuggestionClick,
 } from "@/home-suggestions";
-import { useDesignSystemWorkflows } from "@/hooks/use-design-system-workflows";
-import { useDesignSystems } from "@/hooks/use-design-systems";
+import { useDesignArchive } from "@/hooks/use-design-archive";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
+  parseDesignFilter,
   readStoredDesignFilter,
   writeStoredDesignFilter,
   type DesignFilter,
@@ -140,12 +133,16 @@ import {
   designPromptReferenceTypes,
   trackDesignPromptSubmitted,
 } from "@/lib/design-funnel-tracking";
-import { SURFACE_MUTATION_ERROR } from "@/lib/design-write-failure";
+import {
+  readDesignLibraryPrefs,
+  writeDesignLibraryPrefs,
+  type DesignLibraryPrefs,
+} from "@/lib/design-library-prefs";
+import { warmDesignOpen } from "@/lib/design-open-prefetch";
 import {
   clearPendingGeneration,
   writePendingGeneration,
 } from "@/lib/pending-generation";
-import { cn } from "@/lib/utils";
 
 import {
   clearDesignHomeLibraryTabSelection,
@@ -160,7 +157,6 @@ interface Design {
   title: string;
   description?: string;
   projectType: ProjectType;
-  designSystemId?: string | null;
   ownerEmail?: string | null;
   ownerName?: string | null;
   createdAt?: string;
@@ -179,7 +175,28 @@ interface DesignListResult {
 }
 
 const DESIGN_PAGE_SIZE = 50;
+const DELETE_DESIGN_MUTATION_KEY = ["design-home", "delete-design"];
+const RENAME_DESIGN_MUTATION_KEY = ["design-home", "rename-design"];
+const DESIGN_SEARCH_MAX_LENGTH = 200;
 const HOME_TEMPLATE_LIMIT = 8;
+const RETURNING_DESIGN_PROMPT_TITLES = [
+  "home.designNextPromptTitle",
+  "home.designSomethingNewPromptTitle",
+  "home.designTodayPromptTitle",
+  "home.designNextAppPromptTitle",
+] as const;
+
+const HOME_TEMPLATE_PREVIEW_PARAM = "previewTemplateId";
+
+function designMutationId(variables: unknown) {
+  return (variables as { id: string } | undefined)?.id;
+}
+
+function readDesignSearchFilter(search: string, urlFilter?: DesignFilter) {
+  if (urlFilter) return urlFilter;
+  const stored = readStoredDesignFilter() ?? "mine";
+  return search.trim() && stored === "mine" ? "all" : stored;
+}
 
 export default function Index() {
   const t = useT();
@@ -187,12 +204,18 @@ export default function Index() {
   const navigationType = useNavigationType();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const previewTemplateId = searchParams.get(HOME_TEMPLATE_PREVIEW_PARAM);
   const isSaveTemplateGettingStarted =
     searchParams.get("gettingStarted") === "save-template";
   const queryClient = useQueryClient();
-  const [search, setSearch] = useState("");
-  const [designFilter, setDesignFilter] = useState<DesignFilter>(
-    () => readStoredDesignFilter() ?? "mine",
+  const urlSearch = searchParams.get("search") ?? "";
+  const urlFilter = parseDesignFilter(searchParams.get("filter"));
+  const lastUrlSearchRef = useRef({ search: urlSearch, filter: urlFilter });
+  const [designFilter, setDesignFilter] = useState<DesignFilter>(() =>
+    readDesignSearchFilter(urlSearch, urlFilter),
+  );
+  const [libraryPrefs, setLibraryPrefs] = useState<DesignLibraryPrefs>(
+    readDesignLibraryPrefs,
   );
   const [page, setPage] = useState(1);
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -214,24 +237,20 @@ export default function Index() {
     isSaveTemplateGettingStarted,
     search: checklistSearch,
     hash: location.hash,
+    key: location.key,
   });
-  const designFilterWasSelectedRef = useRef(false);
+  const designFilterWasSelectedRef = useRef(urlFilter !== undefined);
   const composerRef = useRef<TiptapComposerHandle>(null);
   const focusComposer = useCallback(() => composerRef.current?.focus(), []);
-  const [quickStartPending, setQuickStartPending] = useState(false);
-  const quickStartRef = useRef(false);
   const submissionErrorRef = useRef(false);
   const fullAppBuildingEnabled = useLab(FULL_APP_BUILDING_LAB);
-  const systemsEnabled = useDesignSystemWorkflows();
   const [newDesignHandoffPending, setNewDesignHandoffPending] = useState(false);
-  const [chosenDesignSystemId, setNewDesignSystemId] = useState<string | null>(
-    null,
-  );
   const [newTemplateId, setNewTemplateId] = useState<string | null>(null);
   const [newDesignMode] = useState<"design" | "app">("design");
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
-  const [contextDesigns, setContextDesigns] = useState<Design[]>([]);
+  const renameOriginalTitleRef = useRef("");
+  const renameInputRef = useRef<HTMLInputElement>(null);
 
   useLayoutEffect(() => {
     const unsubscribe = subscribeToDesignHomeLibraryTab((tab) => {
@@ -250,13 +269,22 @@ export default function Index() {
       previousLocation.isSaveTemplateGettingStarted &&
       isSaveTemplateGettingStarted &&
       previousLocation.search !== checklistSearch;
+    const locationChanged =
+      previousLocation.key !== location.key ||
+      previousLocation.search !== checklistSearch ||
+      previousLocation.hash !== location.hash;
     previousChecklistLocationRef.current = {
       isSaveTemplateGettingStarted,
       search: checklistSearch,
       hash: location.hash,
+      key: location.key,
     };
 
-    if (isSaveTemplateGettingStarted && !checklistQueryReplace) {
+    if (
+      isSaveTemplateGettingStarted &&
+      !checklistQueryReplace &&
+      (locationChanged || !homeLibraryTabWasSelectedRef.current)
+    ) {
       homeLibraryTabWasSelectedRef.current = true;
       setHomeSection("recent");
     }
@@ -281,12 +309,11 @@ export default function Index() {
   ]);
 
   const skipToEditorPendingRef = useRef(false);
-  const newDesignSystemWasChosenRef = useRef(false);
   const templateCopyIdsRef = useRef(
     new Map<string, { key: string; id: string }>(),
   );
 
-  const normalizedSearch = search.trim();
+  const normalizedSearch = urlSearch.trim().slice(0, DESIGN_SEARCH_MAX_LENGTH);
   const listDesignsParams = useMemo(
     () => ({
       page,
@@ -298,9 +325,17 @@ export default function Index() {
             ? "not-me"
             : "all",
       search: normalizedSearch || undefined,
+      sortBy: libraryPrefs.sortBy,
+      order: libraryPrefs.order,
       includePreview: "true",
     }),
-    [designFilter, normalizedSearch, page],
+    [
+      designFilter,
+      libraryPrefs.order,
+      libraryPrefs.sortBy,
+      normalizedSearch,
+      page,
+    ],
   );
 
   const {
@@ -333,13 +368,19 @@ export default function Index() {
     compact: "true",
     includePreview: "false",
   });
+  const [returningPromptTitle] = useState(() => {
+    const utcDay = Math.floor(Date.now() / 86_400_000);
+    return (
+      RETURNING_DESIGN_PROMPT_TITLES[
+        utcDay % RETURNING_DESIGN_PROMPT_TITLES.length
+      ] ?? RETURNING_DESIGN_PROMPT_TITLES[0]
+    );
+  });
+  const homePromptTitle =
+    ownedDesignsSummary.isSuccess && ownedDesignsSummary.data.totalCount === 0
+      ? "home.designTodayPromptTitle"
+      : returningPromptTitle;
   const hasSearchResultsSection = normalizedSearch.length > 0;
-  const revealRecentSearch = useCallback(() => {
-    homeLibraryTabWasSelectedRef.current = true;
-    setHomeSection("recent");
-    return true;
-  }, []);
-  useHomeSearchShortcut(true, revealRecentSearch);
   useEffect(() => {
     if (
       !accessibleDesignsSummary.isSuccess ||
@@ -383,23 +424,44 @@ export default function Index() {
     "create-design-from-template",
   );
   const createFusionAppMutation = useActionMutation("create-builder-app");
+  const refreshDesigns = useCallback(
+    () =>
+      queryClient.invalidateQueries({ queryKey: ["action", "list-designs"] }),
+    [queryClient],
+  );
   const deleteMutation = useActionMutation("delete-design", {
-    meta: SURFACE_MUTATION_ERROR,
+    errorNotification: "shared",
+    mutationKey: DELETE_DESIGN_MUTATION_KEY,
+    onSettled: refreshDesigns,
+  });
+  const deletingDesignIds = useMutationState({
+    filters: { mutationKey: DELETE_DESIGN_MUTATION_KEY, status: "pending" },
+    select: (mutation) => designMutationId(mutation.state.variables),
   });
   const duplicateMutation = useActionMutation("duplicate-design", {
-    meta: SURFACE_MUTATION_ERROR,
+    errorNotification: "shared",
   });
   const updateMutation = useActionMutation("update-design", {
-    meta: SURFACE_MUTATION_ERROR,
+    errorNotification: "shared",
+    mutationKey: RENAME_DESIGN_MUTATION_KEY,
+    onSettled: refreshDesigns,
   });
+  const renamingDesignIds = useMutationState({
+    filters: { mutationKey: RENAME_DESIGN_MUTATION_KEY, status: "pending" },
+    select: (mutation) => designMutationId(mutation.state.variables),
+  });
+  const isRenamePending = useCallback(
+    (id: string) =>
+      queryClient.isMutating({
+        mutationKey: RENAME_DESIGN_MUTATION_KEY,
+        predicate: (mutation) =>
+          designMutationId(mutation.state.variables) === id,
+      }) > 0,
+    [queryClient],
+  );
   const generateTitleMutation = useActionMutation("generate-design-title");
+  const designArchive = useDesignArchive();
   const userRenamedDesignIdsRef = useRef<Set<string>>(new Set());
-  const {
-    designSystems,
-    isLoading: designSystemsLoading,
-    error: designSystemsError,
-    refetch: refetchDesignSystems,
-  } = useDesignSystems(systemsEnabled);
   const agentEngine = useAgentEngineConfigured();
   const agentEngineConfigured = agentEngine.canChat;
   const agentEngineMissing = agentEngine.missing;
@@ -415,6 +477,7 @@ export default function Index() {
   }, []);
   const quickActionsEnabled = agentEngineConfigured;
   const { session: suggestionSession } = useSession();
+  const greetingName = homeGreetingName(suggestionSession?.name);
   const homeSuggestionsIdentity = [
     suggestionSession?.authUserId ??
       suggestionSession?.userId ??
@@ -528,11 +591,11 @@ export default function Index() {
         }
         const accepted = await composer.submitWithText(firstPaintPrompt.text);
         if (!accepted && !submissionErrorRef.current) {
-          toast.error(t("homeContext.notReady"));
+          toast.add({ type: "error", title: t("homeContext.notReady") });
         }
       } catch {
         if (!submissionErrorRef.current) {
-          toast.error(t("home.failedToCreateDesign"));
+          toast.add({ type: "error", title: t("home.failedToCreateDesign") });
         }
       } finally {
         homeSuggestionPromptSourceRef.current = false;
@@ -562,14 +625,38 @@ export default function Index() {
       return { id, label: t(label), prompt: t(prompt ?? label) };
     },
   );
-  const designSystemOptions = useMemo(
-    () => designSystemPickerOptions(designSystems),
-    [designSystems],
-  );
 
-  const designs = useMemo(
-    () => designsData?.designs ?? [],
-    [designsData?.designs],
+  const designs = useMemo(() => {
+    const items = designsData?.designs ?? [];
+    if (deletingDesignIds.length === 0) return items;
+    const deletingIds = new Set(deletingDesignIds);
+    return items.filter((design) => !deletingIds.has(design.id));
+  }, [deletingDesignIds, designsData?.designs]);
+  const mostRecentDesignId = designs[0]?.id;
+  useEffect(() => {
+    if (!mostRecentDesignId) return;
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    if (connection?.saveData) return;
+    return scheduleAfterPaint(() => {
+      warmRoute(`/design/${mostRecentDesignId}`, { intent: false });
+      warmDesignOpen(mostRecentDesignId);
+      void import("@/components/design/design-canvas/canvas-image-sources").then(
+        (module) => module.primeCanvasImageToken(),
+      );
+    });
+  }, [mostRecentDesignId]);
+  const presenceDesignIds = useMemo(
+    () => designs.map((design) => design.id).join(","),
+    [designs],
+  );
+  const designPresence = useActionQuery<{
+    presence: Record<string, DesignActivePerson[]>;
+  }>(
+    "list-design-presence",
+    { designIds: presenceDesignIds },
+    { enabled: presenceDesignIds.length > 0, refetchInterval: 20_000 },
   );
   const templateOptions = useMemo<PromptTemplateOption[]>(
     () =>
@@ -581,42 +668,9 @@ export default function Index() {
         width: template.width,
         height: template.height,
         previewHtml: template.previewHtml,
-        designSystemId: template.designSystemId,
         isBuiltIn: template.isBuiltIn,
       })),
     [templatesData?.templates],
-  );
-  const creativeContextEnabled = useCreativeContextLab();
-  const creativeContextsQuery = useCreativeContexts(
-    {},
-    { enabled: creativeContextEnabled },
-  );
-  const creativeContextState = useCreativeContextState({
-    enabled: creativeContextEnabled,
-  });
-  const creativeContextOptions = useMemo(
-    () =>
-      parseCreativeContexts(creativeContextsQuery.data)
-        .filter((context) => context.memberCount > 0)
-        .map((context) => ({ id: context.id, name: context.name })),
-    [creativeContextsQuery.data],
-  );
-  const creativeContextPersistRef = useRef<Promise<unknown> | null>(null);
-  const handleCreativeContextChange = useCallback(
-    (contextId: string | null) => {
-      creativeContextPersistRef.current = creativeContextState
-        .setState({
-          ...creativeContextState.state,
-          contextMode: "auto",
-          selectedContextId: contextId,
-          pinnedPackId: null,
-        })
-        .catch((error) => {
-          toast.error(t("creativeContext.stateSaveFailed"));
-          throw error;
-        });
-    },
-    [creativeContextState, t],
   );
   const homeTemplates = useMemo(
     () =>
@@ -625,28 +679,33 @@ export default function Index() {
         .slice(0, HOME_TEMPLATE_LIMIT),
     [templateOptions],
   );
+  const hasTemplatePreview = homeTemplates.some(
+    (template) => template.id === previewTemplateId,
+  );
+  useEffect(() => {
+    if (!hasTemplatePreview) return;
+    homeLibraryTabWasSelectedRef.current = true;
+    setHomeSection("templates");
+  }, [hasTemplatePreview]);
   const selectedTemplate =
     templateOptions.find((template) => template.id === newTemplateId) ?? null;
-  const templateDesignSystemId =
-    selectedTemplate?.designSystemId &&
-    designSystems.some(
-      (system) => system.id === selectedTemplate.designSystemId,
-    )
-      ? selectedTemplate.designSystemId
-      : null;
-  const newDesignSystemId = !systemsEnabled
-    ? null
-    : newDesignSystemWasChosenRef.current
-      ? chosenDesignSystemId
-      : templateDesignSystemId;
 
-  const showAuthors = designFilter !== "mine";
   const selectedDesignCount = selectedDesignIds.size;
-  const isSelectingDesigns = selectedDesignCount > 0;
   const allVisibleSelected =
     designs.length > 0 &&
     designs.every((design) => selectedDesignIds.has(design.id));
   const totalPages = Math.max(1, designsData?.totalPages ?? 1);
+
+  useEffect(() => {
+    setSelectedDesignIds((current) => {
+      if (current.size === 0) return current;
+      const visibleIds = new Set(designs.map((design) => design.id));
+      const next = new Set(
+        Array.from(current).filter((id) => visibleIds.has(id)),
+      );
+      return next.size === current.size ? current : next;
+    });
+  }, [designs]);
 
   useEffect(() => {
     if (!designsData || page <= totalPages) return;
@@ -673,68 +732,16 @@ export default function Index() {
     [syncSelectedTemplate],
   );
 
-  const handleNewDesignSystemChange = useCallback(
-    (designSystemId: string | null) => {
-      newDesignSystemWasChosenRef.current = true;
-      setNewDesignSystemId(designSystemId);
-    },
-    [],
-  );
   const homeContext = useHomePromptContext({
-    systems: designSystemOptions,
-    systemId: newDesignSystemId,
-    onSystemChange: handleNewDesignSystemChange,
     templates: templateOptions,
     templateId: newTemplateId,
     onTemplateChange: handleTemplateChange,
-    systemsLoading: designSystemsLoading,
-    systemsError: designSystemsError,
-    retrySystems: () => void refetchDesignSystems(),
   });
-
-  const resolveAppDesignSystemId = useCallback(async () => {
-    const linkedSystemId = selectedTemplate?.designSystemId;
-    if (
-      !linkedSystemId ||
-      newDesignMode !== "app" ||
-      !systemsEnabled ||
-      newDesignSystemWasChosenRef.current ||
-      (!designSystemsLoading && !designSystemsError)
-    ) {
-      return newDesignSystemId;
-    }
-
-    const result = await refetchDesignSystems();
-    if (!result.isSuccess || !result.data) {
-      throw result.error ?? new Error(t("home.failedToCreateDesign"));
-    }
-    return result.data.designSystems.some(
-      (system) => system.id === linkedSystemId,
-    )
-      ? linkedSystemId
-      : null;
-  }, [
-    designSystemsError,
-    designSystemsLoading,
-    newDesignMode,
-    newDesignSystemId,
-    refetchDesignSystems,
-    selectedTemplate,
-    systemsEnabled,
-    t,
-  ]);
-
-  const toggleDesignSelection = useCallback((id: string) => {
-    setSelectedDesignIds((current) => {
-      const next = new Set(current);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  }, []);
+  const { briefsFor: homeBriefsFor } = homeContext;
+  // Submitting navigates away, and unmounting discards every Figma
+  // attachment the context still holds; accepting hands the sent ones over.
+  const acceptHomeContext = useRef(homeContext.submissionAccepted);
+  acceptHomeContext.current = homeContext.submissionAccepted;
 
   const toggleVisibleSelection = useCallback(() => {
     setSelectedDesignIds((current) => {
@@ -754,27 +761,63 @@ export default function Index() {
     });
   }, [designs]);
 
-  const handleSearchChange = useCallback((query: string) => {
-    setSearch(query);
-    if (query.trim()) setHomeSection("recent");
+  const syncDesignSearch = useCallback(
+    (query: string, filter: DesignFilter) => {
+      const next = new URLSearchParams(searchParams);
+      if (query) {
+        next.set("search", query);
+        next.set("filter", filter);
+      } else {
+        next.delete("search");
+        next.delete("filter");
+      }
+      if (next.toString() === searchParams.toString()) return;
+      lastUrlSearchRef.current = {
+        search: query,
+        filter: query ? filter : undefined,
+      };
+      setSearchParams(next, { replace: true });
+    },
+    [searchParams, setSearchParams],
+  );
+
+  useEffect(() => {
+    const previous = lastUrlSearchRef.current;
+    if (previous.search === urlSearch && previous.filter === urlFilter) return;
+    lastUrlSearchRef.current = { search: urlSearch, filter: urlFilter };
+    if (urlFilter) designFilterWasSelectedRef.current = true;
+    setDesignFilter(readDesignSearchFilter(urlSearch, urlFilter));
+    if (urlSearch.trim()) setHomeSection("recent");
     setPage(1);
     setSelectedDesignIds((current) =>
       current.size === 0 ? current : new Set(),
     );
-  }, []);
+  }, [urlFilter, urlSearch]);
+
+  const updateLibraryPrefs = useCallback(
+    (change: Partial<DesignLibraryPrefs>) => {
+      setLibraryPrefs((current) => {
+        const next = { ...current, ...change };
+        writeDesignLibraryPrefs(next);
+        return next;
+      });
+      if (change.view === undefined) setPage(1);
+    },
+    [],
+  );
 
   const handleDesignFilterChange = useCallback(
-    (next: "all" | "mine" | "shared") => {
+    (nextFilter: DesignFilter) => {
       designFilterWasSelectedRef.current = true;
-      const nextFilter: DesignFilter = next === "shared" ? "not-mine" : next;
       setDesignFilter(nextFilter);
       writeStoredDesignFilter(nextFilter);
+      syncDesignSearch(urlSearch, nextFilter);
       setPage(1);
       setSelectedDesignIds((current) =>
         current.size === 0 ? current : new Set(),
       );
     },
-    [],
+    [urlSearch, syncDesignSearch],
   );
 
   useEffect(() => {
@@ -788,14 +831,12 @@ export default function Index() {
     ) {
       return;
     }
-    designFilterWasSelectedRef.current = true;
-    setDesignFilter("all");
-    writeStoredDesignFilter("all");
-    setPage(1);
+    handleDesignFilterChange("all");
   }, [
     accessibleDesignsSummary.data?.totalCount,
     accessibleDesignsSummary.isSuccess,
     designFilter,
+    handleDesignFilterChange,
     ownedDesignsSummary.data?.totalCount,
     ownedDesignsSummary.isSuccess,
   ]);
@@ -817,13 +858,12 @@ export default function Index() {
   const createDesign = useCallback(
     (
       title: string,
-      designSystemId: string | null | undefined,
       creationMethod: "prompt" | "blank",
+      briefs: readonly DesignBrief[] = [],
     ): { id: string; title: string; ready: Promise<void> } => {
       const id = nanoid();
       const projectType: ProjectType = "prototype";
       const finalTitle = title.trim() || "Untitled Design";
-      const linkedDesignSystemId = designSystemId ?? null;
 
       queryClient.setQueryData(
         ["action", "list-designs", listDesignsParams],
@@ -833,7 +873,6 @@ export default function Index() {
             id,
             title: finalTitle,
             projectType,
-            designSystemId: linkedDesignSystemId,
             createdAt: new Date().toISOString(),
             updatedAt: new Date().toISOString(),
           };
@@ -865,8 +904,8 @@ export default function Index() {
           id,
           title: finalTitle,
           projectType,
-          ...(designSystemId !== undefined ? { designSystemId } : {}),
           creationMethod,
+          ...(briefs.length ? { briefs } : {}),
         } as any)
         .then(() => {
           void queryClient.invalidateQueries({
@@ -922,22 +961,10 @@ export default function Index() {
       options: PromptComposerSubmitOptions,
       pendingOptions?: { skipQuestions?: boolean; fromSkip?: boolean },
     ) => {
-      const promptSource =
-        quickStartRef.current || homeSuggestionPromptSourceRef.current
-          ? "home_suggestion"
-          : "composer";
-      await creativeContextPersistRef.current?.catch(() => {});
+      const promptSource = homeSuggestionPromptSourceRef.current
+        ? "home_suggestion"
+        : "composer";
       const trimmedPrompt = prompt.trim();
-      const templateCopyDesignSystemId =
-        selectedTemplate &&
-        newDesignMode === "design" &&
-        !newDesignSystemWasChosenRef.current
-          ? undefined
-          : newDesignSystemId;
-      const designSystemId =
-        newDesignMode === "app"
-          ? await resolveAppDesignSystemId()
-          : templateCopyDesignSystemId;
       const reportPromptSubmitted = (outputId: string) => {
         if (pendingOptions?.fromSkip) return;
         try {
@@ -949,7 +976,6 @@ export default function Index() {
               contextItems: options.contextItems,
               files,
               templateSelected: Boolean(selectedTemplate),
-              designSystemId,
             }),
             startMode: selectedTemplate ? "template" : newDesignMode,
           });
@@ -963,11 +989,12 @@ export default function Index() {
         const title = trimmedPrompt
           ? derivePromptTitle(trimmedPrompt)
           : selectedTemplate.title;
+        const templateBriefs = homeBriefsFor(options.contextItems);
         const retryKey = designTemplateRetryKey({
           templateId: selectedTemplate.id,
           title,
-          designSystemId,
           prompt,
+          briefs: templateBriefs,
         });
         const previousRetry = templateCopyIdsRef.current.get(
           selectedTemplate.id,
@@ -984,8 +1011,8 @@ export default function Index() {
             title,
             newId,
             retryKey,
-            ...(designSystemId !== undefined ? { designSystemId } : {}),
             ...(trimmedPrompt ? { prompt } : {}),
+            ...(templateBriefs.length ? { briefs: templateBriefs } : {}),
           });
           if (!result.id) {
             throw new Error("Template copy did not return a design ID");
@@ -995,29 +1022,6 @@ export default function Index() {
           );
           if (currentRetry?.id === newId && currentRetry.key === retryKey) {
             templateCopyIdsRef.current.delete(selectedTemplate.id);
-          }
-          const effectiveDesignSystemId = result.designSystemId ?? null;
-          if (result.adaptationPending) {
-            const effectiveSystemTitle =
-              designSystems.find(
-                (system) => system.id === effectiveDesignSystemId,
-              )?.title ?? t("promptDialog.designSystem");
-            writePendingGeneration(result.id, {
-              prompt:
-                prompt.trim() ||
-                t("promptDialog.reskinTemplatePrompt", {
-                  title: selectedTemplate.title,
-                  system: effectiveSystemTitle,
-                }),
-              files,
-              title: result.title ?? title,
-              source: selectedTemplate.title,
-              templateId: selectedTemplate.id,
-              templateBaselineFiles: result.templateBaselineFiles,
-              designSystemId: effectiveDesignSystemId,
-              skipQuestions: true,
-              ...options,
-            });
           }
           if (trimmedPrompt) {
             handleGenerateDesignTitle(
@@ -1036,11 +1040,13 @@ export default function Index() {
           return;
         } catch (error) {
           setNewDesignHandoffPending(false);
-          toast.error(
-            error instanceof Error
-              ? error.message
-              : t("templatesPage.createFailed"),
-          );
+          toast.add({
+            type: "error",
+            title:
+              error instanceof Error
+                ? error.message
+                : t("templatesPage.createFailed"),
+          });
           throw error;
         }
       }
@@ -1049,8 +1055,8 @@ export default function Index() {
 
       const { id, title, ready } = createDesign(
         derivedTitle,
-        designSystemId,
         "prompt",
+        homeBriefsFor(options.contextItems),
       );
       // The title action needs the saved design, and create-design is still in flight.
       void ready.then(
@@ -1066,10 +1072,9 @@ export default function Index() {
           setNewDesignHandoffPending(false);
           trace("persist", "create-design-failed", {
             id,
-            designSystemId,
             message: error instanceof Error ? error.message : String(error),
           });
-          toast.error(t("home.failedToCreateDesign"));
+          reportWriteFailure(error, { label: t("home.failedToCreateDesign") });
           throw error;
         }
         void createFusionAppMutation
@@ -1110,8 +1115,7 @@ export default function Index() {
           prompt,
           files,
           title,
-          designSystemId,
-          skipQuestions: pendingOptions?.skipQuestions ?? quickStartRef.current,
+          skipQuestions: pendingOptions?.skipQuestions ?? false,
           outputBaselineFiles: [],
           ...options,
         });
@@ -1122,18 +1126,22 @@ export default function Index() {
           setNewDesignHandoffPending(false);
           trace("persist", "create-design-failed", {
             id,
-            designSystemId,
             message: error instanceof Error ? error.message : String(error),
           });
-          toast.error(t("home.failedToCreateDesign"));
+          reportWriteFailure(error, { label: t("home.failedToCreateDesign") });
           throw error;
         }
       }
 
+      if (
+        !(fullAppBuildingEnabled && newDesignMode === "app") &&
+        options.contextItems
+      )
+        acceptHomeContext.current(options.contextItems);
       reportPromptSubmitted(id);
       homeSuggestionPromptSourceRef.current = false;
       homeSuggestionPromptTextRef.current = null;
-      trace("persist", "new-design-handoff", { id, designSystemId });
+      trace("persist", "new-design-handoff", { id });
       setNewDesignHandoffPending(true);
       void navigate(`/design/${id}`);
     },
@@ -1141,14 +1149,12 @@ export default function Index() {
       createDesign,
       createFromTemplateMutation,
       createFusionAppMutation,
-      designSystems,
       fullAppBuildingEnabled,
       handleGenerateDesignTitle,
+      homeBriefsFor,
       navigate,
       newDesignMode,
-      newDesignSystemId,
       queryClient,
-      resolveAppDesignSystemId,
       selectedTemplate,
       t,
     ],
@@ -1160,31 +1166,16 @@ export default function Index() {
     setNewDesignHandoffPending(true);
 
     try {
-      const designSystemId =
-        newDesignMode === "app"
-          ? await resolveAppDesignSystemId()
-          : newDesignSystemId;
-      const { id, ready } = createDesign(
-        t("home.untitledDesign"),
-        designSystemId,
-        "blank",
-      );
+      const { id, ready } = createDesign(t("home.untitledDesign"), "blank");
       await ready;
       void navigate(`/design/${id}`);
     } catch (error) {
       skipToEditorPendingRef.current = false;
       setNewDesignHandoffPending(false);
-      toast.error(t("home.failedToCreateDesign"));
+      reportWriteFailure(error, { label: t("home.failedToCreateDesign") });
       throw error;
     }
-  }, [
-    createDesign,
-    navigate,
-    newDesignMode,
-    newDesignSystemId,
-    resolveAppDesignSystemId,
-    t,
-  ]);
+  }, [createDesign, navigate, t]);
 
   const handleSkipToEditor = useCallback(async () => {
     if (selectedTemplate && newDesignMode === "design") {
@@ -1221,94 +1212,20 @@ export default function Index() {
 
   const handleDelete = useCallback(() => {
     if (!deleteId) return;
-    const id = deleteId;
-
-    queryClient.setQueryData(
-      ["action", "list-designs", listDesignsParams],
-      (old: any) => {
-        if (!old) return old;
-        const designs = old.designs ?? [];
-        if (!designs.some((design: Design) => design.id === id)) return old;
-        const totalCount = Math.max(
-          (old.totalCount ?? old.count ?? designs.length) - 1,
-          0,
-        );
-        const pageSize = old.pageSize ?? DESIGN_PAGE_SIZE;
-        const totalPages = Math.max(Math.ceil(totalCount / pageSize), 1);
-        return {
-          ...old,
-          count: totalCount,
-          totalCount,
-          totalPages,
-          hasMore: page < totalPages,
-          designs: designs.filter((design: Design) => design.id !== id),
-        };
-      },
-    );
-
     setDeleteId(null);
-
-    deleteMutation.mutate({ id } as any, {
-      onSuccess: () => {
-        void queryClient.invalidateQueries({
-          queryKey: ["action", "list-designs"],
-        });
-      },
-      onError: () => {
-        void queryClient.invalidateQueries({
-          queryKey: ["action", "list-designs"],
-        });
-      },
-    });
-  }, [deleteId, listDesignsParams, page, queryClient, deleteMutation]);
+    deleteMutation.mutate({ id: deleteId });
+  }, [deleteId, deleteMutation]);
 
   const handleBulkDelete = useCallback(() => {
-    const ids = Array.from(selectedDesignIds);
-    if (ids.length === 0) return;
-
-    const idsToDelete = new Set(ids);
-
-    queryClient.setQueryData(
-      ["action", "list-designs", listDesignsParams],
-      (old: any) => {
-        if (!old) return old;
-        const designs = old.designs ?? [];
-        const nextDesigns = designs.filter(
-          (design: Design) => !idsToDelete.has(design.id),
-        );
-        const deletedCount = designs.length - nextDesigns.length;
-        if (deletedCount === 0) return old;
-        const totalCount = Math.max(
-          (old.totalCount ?? old.count ?? designs.length) - deletedCount,
-          0,
-        );
-        const pageSize = old.pageSize ?? DESIGN_PAGE_SIZE;
-        const totalPages = Math.max(Math.ceil(totalCount / pageSize), 1);
-        return {
-          ...old,
-          count: totalCount,
-          totalCount,
-          totalPages,
-          hasMore: page < totalPages,
-          designs: nextDesigns,
-        };
-      },
-    );
-
     setBulkDeleteOpen(false);
     setSelectedDesignIds(new Set());
-
-    void Promise.allSettled(
-      ids.map((id) => deleteMutation.mutateAsync({ id } as any)),
-    ).then(() => {
-      void queryClient.invalidateQueries({
-        queryKey: ["action", "list-designs"],
-      });
-    });
-  }, [listDesignsParams, page, selectedDesignIds, queryClient, deleteMutation]);
+    for (const id of selectedDesignIds) deleteMutation.mutate({ id });
+  }, [selectedDesignIds, deleteMutation]);
 
   const handleDuplicate = useCallback(
     (id: string) => {
+      if (newDesignHandoffPending) return;
+      setNewDesignHandoffPending(true);
       duplicateMutation.mutate({ id } as any, {
         onSuccess: (data: any) => {
           void queryClient.invalidateQueries({
@@ -1316,24 +1233,38 @@ export default function Index() {
           });
           if (data?.id) {
             void navigate(`/design/${data.id}`);
+          } else {
+            setNewDesignHandoffPending(false);
           }
+        },
+        onError: () => {
+          setNewDesignHandoffPending(false);
+          void queryClient.invalidateQueries({
+            queryKey: ["action", "list-designs"],
+          });
         },
       });
     },
-    [duplicateMutation, queryClient, navigate],
+    [duplicateMutation, newDesignHandoffPending, queryClient, navigate],
   );
 
-  const startRename = useCallback((design: Design) => {
-    setRenameId(design.id);
-    setRenameDraft(design.title);
-  }, []);
+  const startRename = useCallback(
+    (design: Design) => {
+      if (isRenamePending(design.id)) return;
+      renameOriginalTitleRef.current = design.title;
+      setRenameId(design.id);
+      setRenameDraft(design.title);
+    },
+    [isRenamePending],
+  );
 
   const commitRename = useCallback(() => {
-    if (!renameId) return;
+    if (!renameId || isRenamePending(renameId)) return;
     const id = renameId;
     const next = renameDraft.trim();
-    setRenameId(null);
     if (!next) return;
+    setRenameId(null);
+    if (next === renameOriginalTitleRef.current) return;
 
     userRenamedDesignIdsRef.current.add(id);
 
@@ -1351,172 +1282,124 @@ export default function Index() {
       },
     );
 
-    updateMutation.mutate({ id, title: next } as any, {
-      onSuccess: () => {
-        void queryClient.invalidateQueries({
-          queryKey: ["action", "list-designs"],
-        });
-      },
-      onError: () => {
-        void queryClient.invalidateQueries({
-          queryKey: ["action", "list-designs"],
-        });
-      },
-    });
-  }, [renameId, renameDraft, queryClient, updateMutation]);
-
-  const formatDate = (dateStr?: string) => {
-    if (!dateStr) return "";
-    const d = new Date(dateStr);
-    return d.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-  };
+    updateMutation.mutate({ id, title: next });
+  }, [renameId, isRenamePending, renameDraft, queryClient, updateMutation]);
 
   useSetPageTitle(t("home.pageTitle"));
 
-  const searchInput = (
-    <div className="relative w-full min-w-0 sm:w-64 sm:shrink-0">
-      <IconSearch className="pointer-events-none absolute start-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-      <Input
-        size="sm"
-        value={search}
-        onChange={(event) => handleSearchChange(event.target.value)}
-        placeholder={t("home.searchPlaceholder")}
-        aria-label={t("home.searchPlaceholder")}
-        data-home-search="true"
-        className="h-9 w-full pe-3 ps-8"
-      />
-    </div>
-  );
   return (
     <>
-      {newDesignHandoffPending ? <NewDesignHandoffOverlay /> : null}
-      <PromptHome
-        title={t("home.designPromptTitle")}
-        focusComposer={focusComposer}
-        connectionAttached={agentEngine.state !== "configured"}
-        connection={
-          agentEngineConfigured ? null : agentEngineMissing ? (
-            <BuilderSetupCard
-              attached
-              fullWidth
-              layout="sidebar"
-              bouncePulse={setupCardBouncePulse}
-              onConnected={retryAgentEngineStatus}
-            />
-          ) : null
-        }
-        composer={
-          <div
-            id="design-home-composer"
-            data-design-home-composer
-            className={
-              agentEngineMissing
-                ? "agent-composer-area--attached-above"
-                : undefined
-            }
-            onFocusCapture={bounceSetupCard}
-            onPointerDownCapture={bounceSetupCard}
-          >
-            <PromptPopover
-              inline
-              open
-              onOpenChange={() => {}}
-              composerComponent={PromptComposer}
-              composerRef={composerRef}
-              showModelSelector
-              modelStatusChecksEnabled
-              requireAgentEngine
-              showMissingApiKeySetup={false}
-              title={t("home.newDesignLower")}
-              draftScope={`design:new:0:${homeSuggestionDraftScope}`}
-              initialText={homePromptInitialText}
-              initialTextKey={homePromptInitialTextKey}
-              initialTextOverridesSavedDraft={
-                homePromptInitialText !== undefined
-              }
-              onPromptTextChange={handleHomePromptTextChange}
-              composerHeaderSlot={
-                detectedFigmaLink ? (
-                  <HomeFigmaLinkBubble link={detectedFigmaLink} />
-                ) : null
-              }
-              placeholder={
-                selectedTemplate
-                  ? t("promptDialog.templatePromptPlaceholder", {
-                      title: selectedTemplate.title,
-                    })
-                  : t("home.describeBuild")
-              }
-              onSkip={handleSkipToEditor}
-              showInlineSkip={false}
-              skipLabel={
-                selectedTemplate
-                  ? t("templatesPage.useTemplate")
-                  : t("promptDialog.skipPrompt")
-              }
-              onSubmit={handleSubmitPrompt}
-              onSubmitError={() => {
-                submissionErrorRef.current = true;
-              }}
-              beforeSubmitContext={homeContext.prepareSubmission}
-              submissionIdentity={homeContext.identity}
-              contextItems={homeContext.contextItems}
-              contextMenuItems={homeContext.menuItems}
-              onRemoveContextItem={homeContext.remove}
-              onRetryContextItem={homeContext.retry}
-              templateOptions={templateOptions}
-              templatesLoading={templatesLoading}
-              selectedTemplateId={newTemplateId}
-              onTemplateChange={handleTemplateChange}
-              designSystems={designSystemOptions}
-              designSystemsLoading={designSystemsLoading}
-              selectedDesignSystemId={newDesignSystemId ?? null}
-              onDesignSystemChange={handleNewDesignSystemChange}
-              creativeContexts={
-                creativeContextEnabled ? creativeContextOptions : []
-              }
-              creativeContextsLoading={
-                creativeContextEnabled && creativeContextsQuery.isLoading
-              }
-              selectedCreativeContextId={
-                creativeContextEnabled
-                  ? (creativeContextState.state.selectedContextId ?? null)
+      {homeContext.dialogs}
+      <HomeHero>
+        <PromptHome
+          title={
+            greetingName
+              ? t("home.designGreeting", { name: greetingName })
+              : t(homePromptTitle)
+          }
+          focusComposer={focusComposer}
+          connectionAttached={agentEngine.state !== "configured"}
+          connection={
+            agentEngineConfigured ? null : agentEngineMissing ? (
+              <BuilderSetupCard
+                attached
+                fullWidth
+                layout="sidebar"
+                bouncePulse={setupCardBouncePulse}
+                onConnected={retryAgentEngineStatus}
+              />
+            ) : null
+          }
+          composer={
+            <div
+              id="design-home-composer"
+              data-design-home-composer
+              className={
+                agentEngineMissing
+                  ? "agent-composer-area--attached-above"
                   : undefined
               }
-              onCreativeContextChange={
-                creativeContextEnabled ? handleCreativeContextChange : undefined
-              }
-              loading={newDesignHandoffPending}
-            />
-          </div>
-        }
-        quickActions={
-          <div
-            data-home-prompt-actions
-            className="flex w-full min-w-0 items-center justify-between gap-1"
-          >
-            <AgentSuggestionBar
-              announceUpdates
-              layout="single-line"
-              homeTracking={{
-                appId: "design",
-                role: homeSuggestionRole,
-                seed: homeSuggestionSeed,
-              }}
-              onHomeSuggestionClick={trackDesignHomeSuggestionClick}
-              suggestions={homeSuggestions.map((suggestion) => ({
-                ...suggestion,
-                disabled: newDesignHandoffPending || quickStartPending,
-              }))}
-              ariaLabel={t("home.suggestedPrompts")}
-              className="min-w-0 flex-1 px-0 py-0"
-              onSelect={(suggestion) => {
-                if (quickStartRef.current || !composerRef.current) return;
-                if (!quickActionsEnabled) {
+              onFocusCapture={bounceSetupCard}
+              onPointerDownCapture={bounceSetupCard}
+            >
+              <PromptPopover
+                inline
+                open
+                onOpenChange={() => {}}
+                composerComponent={PromptComposer}
+                composerRef={composerRef}
+                showModelSelector
+                modelStatusChecksEnabled
+                requireAgentEngine
+                showMissingApiKeySetup={false}
+                title={t("home.newDesignLower")}
+                draftScope={`design:new:0:${homeSuggestionDraftScope}`}
+                initialText={homePromptInitialText}
+                initialTextKey={homePromptInitialTextKey}
+                initialTextOverridesSavedDraft={
+                  homePromptInitialText !== undefined
+                }
+                onPromptTextChange={handleHomePromptTextChange}
+                composerHeaderSlot={
+                  detectedFigmaLink ? (
+                    <HomeFigmaLinkBubble link={detectedFigmaLink} />
+                  ) : null
+                }
+                placeholder={
+                  selectedTemplate
+                    ? t("promptDialog.templatePromptPlaceholder", {
+                        title: selectedTemplate.title,
+                      })
+                    : t("home.describeBuild")
+                }
+                onSkip={handleSkipToEditor}
+                showInlineSkip={false}
+                skipLabel={
+                  selectedTemplate
+                    ? t("templatesPage.useTemplate")
+                    : t("promptDialog.goToCanvas")
+                }
+                onSubmit={handleSubmitPrompt}
+                onSubmitError={() => {
+                  submissionErrorRef.current = true;
+                }}
+                beforeSubmitContext={homeContext.prepareSubmission}
+                onPasteContext={homeContext.onPasteContext}
+                submissionIdentity={homeContext.identity}
+                contextItems={homeContext.contextItems}
+                contextMenuItems={homeContext.menuItems}
+                onRemoveContextItem={homeContext.remove}
+                onRetryContextItem={homeContext.retry}
+                templateOptions={templateOptions}
+                templatesLoading={templatesLoading}
+                selectedTemplateId={newTemplateId}
+                onTemplateChange={handleTemplateChange}
+                loading={newDesignHandoffPending}
+              />
+            </div>
+          }
+          quickActions={
+            <div
+              data-home-prompt-actions
+              className="flex w-full min-w-0 items-center justify-between gap-1"
+            >
+              <AgentSuggestionBar
+                announceUpdates
+                layout="single-line"
+                homeTracking={{
+                  appId: "design",
+                  role: homeSuggestionRole,
+                  seed: homeSuggestionSeed,
+                }}
+                onHomeSuggestionClick={trackDesignHomeSuggestionClick}
+                suggestions={homeSuggestions.map((suggestion) => ({
+                  ...suggestion,
+                  disabled: newDesignHandoffPending,
+                }))}
+                ariaLabel={t("home.suggestedPrompts")}
+                className="min-w-0 flex-1 px-0 py-0"
+                onSelect={(suggestion) => {
+                  if (!composerRef.current) return;
                   homeSuggestionPromptSourceRef.current = true;
                   const prompt = agentSuggestionPrompt(suggestion);
                   homeSuggestionPromptTextRef.current = prompt;
@@ -1524,380 +1407,254 @@ export default function Index() {
                   setHomePromptInitialTextKey(Date.now());
                   composerRef.current.setText(prompt);
                   composerRef.current.focus();
-                  return;
-                }
-                quickStartRef.current = true;
-                submissionErrorRef.current = false;
-                setQuickStartPending(true);
-                void composerRef.current
-                  .submitWithText(agentSuggestionPrompt(suggestion))
-                  .then((accepted) => {
-                    if (!accepted && !submissionErrorRef.current) {
-                      toast.error(t("homeContext.notReady"));
-                    }
-                  })
-                  .finally(() => {
-                    quickStartRef.current = false;
-                    setQuickStartPending(false);
-                  });
-              }}
-            />
-            {!selectedTemplate ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="xs"
-                disabled={newDesignHandoffPending}
-                className="h-7 min-w-[85px] shrink-0 justify-center px-2 font-normal text-muted-foreground hover:text-foreground"
-                data-testid="design-home-skip-prompt"
-                onClick={() => {
-                  // startBlankDesign shows the failure toast before rejecting.
-                  void handleSkipToEditor().catch((error: unknown) => {
-                    trace("persist", "skip-to-editor-failed", {
-                      message:
-                        error instanceof Error ? error.message : String(error),
-                    });
-                  });
                 }}
-              >
-                {t("promptDialog.skipPrompt")}
-              </Button>
-            ) : null}
-          </div>
-        }
-      >
-        {accessibleDesignsSummary.isError ? (
-          <QueryErrorState
-            onRetry={() => void accessibleDesignsSummary.refetch()}
-            retrying={accessibleDesignsSummary.isFetching}
-          />
-        ) : null}
-        <ClientOnly>
-          <DesignHomeLibrary
-            value={
-              hasAccessibleDesigns && !homeLibraryTabWasSelectedRef.current
-                ? "recent"
-                : homeSection
-            }
-            onValueChange={(value) => {
-              homeLibraryTabWasSelectedRef.current = true;
-              setHomeSection(value);
-              clearDesignHomeLibraryTabSelection();
-            }}
-            labels={{
-              templates: t("navigation.templates"),
-              recent: t("home.recent"),
-            }}
-            browseAll={
-              <Button
-                variant="ghost"
-                size="sm"
-                className="min-w-[111px] justify-center"
-                asChild
-              >
-                <Link to="/templates">
+              />
+              {!selectedTemplate ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  color="gray"
+                  size="sm"
+                  disabled={newDesignHandoffPending}
+                  className="shrink-0"
+                  data-testid="design-home-skip-prompt"
+                  onClick={() => {
+                    void handleSkipToEditor().catch((error: unknown) => {
+                      trace("persist", "skip-to-editor-failed", {
+                        message:
+                          error instanceof Error
+                            ? error.message
+                            : String(error),
+                      });
+                    });
+                  }}
+                >
+                  {t("promptDialog.goToCanvas")}
+                </Button>
+              ) : null}
+            </div>
+          }
+        >
+          {accessibleDesignsSummary.isError &&
+          !(homeSection === "recent" && isError) ? (
+            <QueryErrorState
+              onRetry={() => void accessibleDesignsSummary.refetch()}
+              retrying={accessibleDesignsSummary.isFetching}
+            />
+          ) : null}
+          <ClientOnly>
+            <DesignHomeLibrary
+              value={
+                previewTemplateId && (templatesLoading || hasTemplatePreview)
+                  ? "templates"
+                  : hasAccessibleDesigns &&
+                      !homeLibraryTabWasSelectedRef.current
+                    ? "recent"
+                    : homeSection
+              }
+              onValueChange={(value) => {
+                homeLibraryTabWasSelectedRef.current = true;
+                setHomeSection(value);
+                clearDesignHomeLibraryTabSelection();
+              }}
+              labels={{
+                templates: t("navigation.templates"),
+                recent: t("home.recent"),
+              }}
+              browseAll={
+                <ButtonLink
+                  variant="ghost"
+                  size="sm"
+                  render={<Link to="/templates" />}
+                >
                   {t("home.browseAllTemplates")}
                   <IconArrowRight />
-                </Link>
-              </Button>
-            }
-            search={searchInput}
-            recentActions={
-              <OwnershipFilter
-                value={designFilter === "not-mine" ? "shared" : designFilter}
-                onChange={handleDesignFilterChange}
-              />
-            }
-            templates={
-              templatesError ? (
-                <QueryErrorState
-                  onRetry={() => void refetchTemplates()}
-                  retrying={templatesFetching}
+                </ButtonLink>
+              }
+              recentActions={
+                <DesignLibraryControls
+                  filter={designFilter}
+                  onFilterChange={handleDesignFilterChange}
+                  prefs={libraryPrefs}
+                  onPrefsChange={updateLibraryPrefs}
                 />
-              ) : (
-                <DesignTemplateLibrary
-                  templates={homeTemplates}
-                  loading={templatesLoading}
-                  previewParam="previewTemplateId"
-                />
-              )
-            }
-            recent={
-              <>
-                {isLoading || (isFetching && designs.length === 0) ? (
-                  <DesignRecentSkeleton />
-                ) : isError ? (
+              }
+              templates={
+                templatesError ? (
                   <QueryErrorState
-                    onRetry={() => void refetch()}
-                    retrying={isFetching}
+                    onRetry={() => void refetchTemplates()}
+                    retrying={templatesFetching}
                   />
-                ) : designs.length === 0 ? (
-                  normalizedSearch ? (
-                    <SearchEmptyState />
-                  ) : (
-                    <div className="rounded-xl bg-card p-6 text-center text-sm text-muted-foreground">
-                      {t("home.noDesignsMatchFilter")}
-                    </div>
-                  )
                 ) : (
-                  <>
-                    {isSelectingDesigns ? (
-                      <div className="mb-3 flex w-full flex-wrap items-center justify-between gap-3 px-1 py-1">
-                        <div className="text-sm text-muted-foreground">
-                          <span className="font-medium text-foreground">
+                  <DesignTemplateLibrary
+                    templates={homeTemplates}
+                    loading={templatesLoading}
+                    previewParam={HOME_TEMPLATE_PREVIEW_PARAM}
+                  />
+                )
+              }
+              recent={
+                <>
+                  {isLoading || (isFetching && designs.length === 0) ? (
+                    <DesignLibrarySkeleton view={libraryPrefs.view} />
+                  ) : isError ? (
+                    <QueryErrorState
+                      onRetry={() => {
+                        void refetch();
+                        if (accessibleDesignsSummary.isError) {
+                          void accessibleDesignsSummary.refetch();
+                        }
+                      }}
+                      retrying={isFetching}
+                    />
+                  ) : designs.length === 0 ? (
+                    normalizedSearch ? (
+                      <SearchEmptyState />
+                    ) : (
+                      <Callout color="gray">
+                        <CalloutText>
+                          {t("home.noDesignsMatchFilter")}
+                        </CalloutText>
+                      </Callout>
+                    )
+                  ) : (
+                    <>
+                      {selectedDesignCount > 1 ? (
+                        <div className="mb-3 flex w-full flex-wrap items-center justify-between gap-3 px-1 py-1">
+                          <Text as="div" textStyle="label-strong">
                             {t("home.selected", { count: selectedDesignCount })}
-                          </span>
-                        </div>
-                        <div className="flex min-w-0 flex-wrap items-center justify-end gap-1">
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <Button
-                                variant="ghost"
-                                size="icon-sm"
-                                onClick={toggleVisibleSelection}
-                                aria-label={
-                                  allVisibleSelected
-                                    ? t("home.clearVisibleSelection")
-                                    : t("home.selectVisibleDesigns")
+                          </Text>
+                          <div className="flex min-w-0 flex-wrap items-center justify-end gap-1">
+                            <Tooltip>
+                              <TooltipTrigger
+                                render={
+                                  <IconButton
+                                    variant="ghost"
+                                    onClick={toggleVisibleSelection}
+                                    aria-label={
+                                      allVisibleSelected
+                                        ? t("home.clearVisibleSelection")
+                                        : t("home.selectVisibleDesigns")
+                                    }
+                                    color="gray"
+                                  />
                                 }
-                                className="cursor-pointer"
                               >
-                                <IconChecks className="w-4 h-4" />
-                              </Button>
-                            </TooltipTrigger>
-                            <TooltipContent>
-                              {allVisibleSelected
-                                ? t("home.clearVisibleSelection")
-                                : t("home.selectVisibleDesigns")}
-                            </TooltipContent>
-                          </Tooltip>
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <Button
-                                variant="ghost"
-                                size="icon-sm"
-                                onClick={clearSelection}
-                                aria-label={t("home.clearSelection")}
-                                className="cursor-pointer"
+                                <IconChecks />
+                              </TooltipTrigger>
+                              <TooltipPopup>
+                                {allVisibleSelected
+                                  ? t("home.clearVisibleSelection")
+                                  : t("home.selectVisibleDesigns")}
+                              </TooltipPopup>
+                            </Tooltip>
+                            <Tooltip>
+                              <TooltipTrigger
+                                render={
+                                  <IconButton
+                                    variant="ghost"
+                                    onClick={clearSelection}
+                                    aria-label={t("home.clearSelection")}
+                                    color="gray"
+                                  />
+                                }
                               >
-                                <IconX className="w-4 h-4" />
-                              </Button>
-                            </TooltipTrigger>
-                            <TooltipContent>
-                              {t("home.clearSelection")}
-                            </TooltipContent>
-                          </Tooltip>
-                          {creativeContextEnabled ? (
+                                <IconX />
+                              </TooltipTrigger>
+                              <TooltipPopup>
+                                {t("home.clearSelection")}
+                              </TooltipPopup>
+                            </Tooltip>
+                            <Button
+                              variant="solid"
+                              color="danger"
+                              size="sm"
+                              onClick={() => setBulkDeleteOpen(true)}
+                            >
+                              <IconTrash />
+                              {t("home.delete")}
+                            </Button>
+                          </div>
+                        </div>
+                      ) : null}
+                      <DesignLibraryItems
+                        view={libraryPrefs.view}
+                        items={designs}
+                        selectedIds={selectedDesignIds}
+                        onSelectedIdsChange={setSelectedDesignIds}
+                        onOpen={(id) => void navigate(`/design/${id}`)}
+                        onIntent={warmDesignOpen}
+                        presence={designPresence.data?.presence}
+                        renderMenu={(targets) => (
+                          <DesignFileMenu
+                            targets={targets}
+                            onOpen={(id) => void navigate(`/design/${id}`)}
+                            onRename={(design) => startRename(design as Design)}
+                            renamingIds={renamingDesignIds.filter(
+                              (id): id is string => id !== undefined,
+                            )}
+                            onDuplicate={handleDuplicate}
+                            onArchive={(ids) => {
+                              ids.forEach((id) => designArchive.archive(id));
+                              clearSelection();
+                            }}
+                            onDelete={(ids) => {
+                              if (ids.length > 1) setBulkDeleteOpen(true);
+                              else setDeleteId(ids[0] ?? null);
+                            }}
+                          />
+                        )}
+                      />
+                      {totalPages > 1 ? (
+                        <nav
+                          aria-label={t("home.paginationPage", {
+                            page,
+                            totalPages,
+                          })}
+                          className="mt-6 flex flex-col gap-3"
+                        >
+                          <Separator />
+                          <div className="flex items-center justify-between gap-3">
                             <Button
                               variant="outline"
                               size="sm"
-                              onClick={() =>
-                                setContextDesigns(
-                                  designs.filter((design) =>
-                                    selectedDesignIds.has(design.id),
-                                  ),
-                                )
-                              }
-                              className="cursor-pointer"
+                              onClick={() => handlePageChange(page - 1)}
+                              disabled={page <= 1 || isFetching}
+                              color="gray"
                             >
-                              <IconPlus className="w-3.5 h-3.5" />
-                              {t(
-                                "creativeContext.addToContext" /* i18n-key-ignore */,
-                              )}
+                              <IconChevronLeft />
+                              {t("home.paginationPrevious")}
                             </Button>
-                          ) : null}
-                          <Button
-                            variant="destructive"
-                            size="sm"
-                            onClick={() => setBulkDeleteOpen(true)}
-                            className="cursor-pointer"
-                          >
-                            <IconTrash className="w-3.5 h-3.5" />
-                            {t("home.delete")}
-                          </Button>
-                        </div>
-                      </div>
-                    ) : null}
-                    <TemplateLibraryGrid
-                      items={designs}
-                      isSelected={(design) => selectedDesignIds.has(design.id)}
-                      actionsVisible={() => isSelectingDesigns}
-                      labels={{
-                        loading: t("templatesPage.loading"),
-                        empty: t("home.searchNoResultsTitle"),
-                        retry: t("homeContext.retry"),
-                      }}
-                      renderLink={(design, children) => (
-                        <Link to={`/design/${design.id}`}>{children}</Link>
-                      )}
-                      renderPreview={(design) => (
-                        <div className="design-library-card-preview">
-                          <DesignThumbnail
-                            html={design.previewHtml ?? null}
-                            designId={design.id}
-                            className="h-full w-full"
-                          />
-                        </div>
-                      )}
-                      renderMetadata={(design) => (
-                        <div className="flex min-w-0 items-center gap-1.5">
-                          <span className="shrink-0">
-                            {formatDate(design.updatedAt || design.createdAt)}
-                          </span>
-                          {showAuthors && design.ownerEmail ? (
-                            <>
-                              <span aria-hidden>·</span>
-                              <DesignAuthorByline
-                                email={design.ownerEmail}
-                                name={design.ownerName}
-                              />
-                            </>
-                          ) : null}
-                        </div>
-                      )}
-                      renderActions={(design) => {
-                        const isSelected = selectedDesignIds.has(design.id);
-                        return (
-                          <>
-                            <Tooltip>
-                              <TooltipTrigger asChild>
-                                <Checkbox
-                                  checked={isSelected}
-                                  onCheckedChange={() =>
-                                    toggleDesignSelection(design.id)
-                                  }
-                                  aria-label={t("home.selectDesign", {
-                                    title: design.title,
-                                  })}
-                                  className={cn(
-                                    "h-5 w-5",
-                                    isSelectingDesigns && "!opacity-100",
-                                  )}
-                                />
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                {t("home.selectDesign", {
-                                  title: design.title,
-                                })}
-                              </TooltipContent>
-                            </Tooltip>
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  aria-label={t("home.actionsForDesign", {
-                                    title: design.title,
-                                  })}
-                                >
-                                  <IconDots />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                <DropdownMenuItem
-                                  onClick={() =>
-                                    setTimeout(() => startRename(design))
-                                  }
-                                >
-                                  <IconPencil />
-                                  {t("home.rename")}
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
-                                  onClick={() => handleDuplicate(design.id)}
-                                >
-                                  <IconCopy />
-                                  {t("home.duplicate")}
-                                </DropdownMenuItem>
-                                {creativeContextEnabled ? (
-                                  <DropdownMenuItem
-                                    onSelect={(event) => {
-                                      event.preventDefault();
-                                      setContextDesigns([design]);
-                                    }}
-                                  >
-                                    <IconPlus />
-                                    {t(
-                                      "creativeContext.addToContext" /* i18n-key-ignore */,
-                                    )}
-                                  </DropdownMenuItem>
-                                ) : null}
-                                <DropdownMenuItem
-                                  onClick={() =>
-                                    setTimeout(() => setDeleteId(design.id))
-                                  }
-                                  className="text-destructive focus:text-destructive"
-                                >
-                                  <IconTrash />
-                                  {t("home.delete")}
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
-                          </>
-                        );
-                      }}
-                    />
-                    {totalPages > 1 ? (
-                      <nav
-                        aria-label={t("home.paginationPage", {
-                          page,
-                          totalPages,
-                        })}
-                        className="mt-6 flex items-center justify-between gap-3 border-t border-border px-1 pt-3"
-                      >
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => handlePageChange(page - 1)}
-                          disabled={page <= 1 || isFetching}
-                          className="cursor-pointer"
-                        >
-                          <IconChevronLeft className="size-3.5" />
-                          {t("home.paginationPrevious")}
-                        </Button>
-                        <span
-                          aria-live="polite"
-                          className="text-xs text-muted-foreground"
-                        >
-                          {t("home.paginationPage", { page, totalPages })}
-                        </span>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => handlePageChange(page + 1)}
-                          disabled={page >= totalPages || isFetching}
-                          className="cursor-pointer"
-                        >
-                          {t("home.paginationNext")}
-                          <IconChevronRight className="size-3.5" />
-                        </Button>
-                      </nav>
-                    ) : null}
-                  </>
-                )}
-              </>
-            }
-          />
-        </ClientOnly>
-      </PromptHome>
+                            <Text
+                              as="span"
+                              textStyle="caption"
+                              aria-live="polite"
+                              className="text-fg-muted"
+                            >
+                              {t("home.paginationPage", { page, totalPages })}
+                            </Text>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handlePageChange(page + 1)}
+                              disabled={page >= totalPages || isFetching}
+                              color="gray"
+                            >
+                              {t("home.paginationNext")}
+                              <IconChevronRight />
+                            </Button>
+                          </div>
+                        </nav>
+                      ) : null}
+                    </>
+                  )}
+                </>
+              }
+            />
+          </ClientOnly>
+        </PromptHome>
+      </HomeHero>
 
-      {creativeContextEnabled ? (
-        <CreativeContextShareSheet
-          open={contextDesigns.length > 0}
-          onOpenChange={(open) => {
-            if (!open) setContextDesigns([]);
-          }}
-          resources={contextDesigns.map((design) => ({
-            appId: "design",
-            resourceType: "design",
-            resourceId: design.id,
-            title: design.title,
-            updatedAt: design.updatedAt ?? design.createdAt,
-            preview: { kind: "document", label: "Design" },
-          }))}
-        />
-      ) : null}
-
-      {/* Delete Confirmation */}
       <AlertDialog
         open={!!deleteId || bulkDeleteOpen}
         onOpenChange={(open) => {
@@ -1907,7 +1664,7 @@ export default function Index() {
           }
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogPopup>
           <AlertDialogHeader>
             <AlertDialogTitle>
               {bulkDeleteOpen
@@ -1931,34 +1688,38 @@ export default function Index() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="cursor-pointer">
-              {t("home.cancel")}
-            </AlertDialogCancel>
+            <AlertDialogCancel>{t("home.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={bulkDeleteOpen ? handleBulkDelete : handleDelete}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90 cursor-pointer"
+              variant="solid"
+              color="danger"
             >
               {t("home.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogContent>
+        </AlertDialogPopup>
       </AlertDialog>
 
-      {/* Rename Dialog */}
       <AlertDialog
         open={!!renameId}
         onOpenChange={(open) => {
           if (!open) setRenameId(null);
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogPopup
+          initialFocus={() => {
+            const input = renameInputRef.current;
+            input?.select();
+            return input ?? true;
+          }}
+        >
           <AlertDialogHeader>
             <AlertDialogTitle>{t("home.renameDesign")}</AlertDialogTitle>
           </AlertDialogHeader>
           <Input
+            ref={renameInputRef}
             value={renameDraft}
             onChange={(e) => setRenameDraft(e.target.value)}
-            autoFocus
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
@@ -1967,82 +1728,32 @@ export default function Index() {
             }}
             placeholder={t("home.designName")}
             aria-label={t("home.designName")}
-            className="text-sm"
           />
           <AlertDialogFooter>
-            <AlertDialogCancel className="cursor-pointer">
-              {t("home.cancel")}
-            </AlertDialogCancel>
+            <AlertDialogCancel>{t("home.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={commitRename}
               disabled={!renameDraft.trim()}
-              className="cursor-pointer"
             >
               {t("home.save")}
             </AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogContent>
+        </AlertDialogPopup>
       </AlertDialog>
     </>
-  );
-}
-
-function DesignAuthorByline({
-  email,
-  name: profileName,
-}: {
-  email: string;
-  name?: string | null;
-}) {
-  const name = profileName?.trim() || emailToName(email);
-  const avatarUrl = useAvatarUrl(email);
-
-  return (
-    <span className="flex min-w-0 items-center gap-1.5" title={email}>
-      <Avatar className="size-4 shrink-0">
-        {avatarUrl ? <AvatarImage src={avatarUrl} alt="" /> : null}
-        <AvatarFallback
-          /* guard:allow-raw-color — emailToColor ignores the theme, so the initial stays white in both. */
-          className="text-[8px] font-semibold text-white"
-          style={{ backgroundColor: emailToColor(email) }}
-        >
-          {name.trim().charAt(0).toUpperCase() || "?"}
-        </AvatarFallback>
-      </Avatar>
-      <span className="truncate">{name}</span>
-    </span>
-  );
-}
-
-function NewDesignHandoffOverlay() {
-  const t = useT();
-  return (
-    <div
-      className="fixed inset-0 z-[180] flex items-center justify-center bg-background/70 backdrop-blur-sm"
-      aria-live="polite"
-      aria-busy="true"
-    >
-      <div className="flex items-center gap-2 rounded-lg border border-border bg-popover px-3 py-2 text-sm font-medium text-foreground shadow-lg">
-        <Spinner className="size-4 text-muted-foreground" />
-        {t("home.openingDesign")}
-      </div>
-    </div>
   );
 }
 
 function SearchEmptyState() {
   const t = useT();
   return (
-    <div
-      aria-live="polite"
-      className="flex flex-col items-center justify-center min-h-[60vh] text-center"
-    >
-      <h2 className="text-xl font-semibold text-foreground mb-2">
+    <Card aria-live="polite" className="grid gap-1 text-center">
+      <Heading as="h2" textStyle="label-strong">
         {t("home.searchNoResultsTitle")}
-      </h2>
-      <p className="text-sm text-muted-foreground max-w-sm mb-6 leading-relaxed">
+      </Heading>
+      <Text as="p" className="text-fg-muted">
         {t("home.searchNoResultsDescription")}
-      </p>
-    </div>
+      </Text>
+    </Card>
   );
 }

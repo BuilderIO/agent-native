@@ -30,6 +30,7 @@ const client = {
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => client,
   getScopedDbExec: () => undefined,
   getScopedTransactionDbExec: () => undefined,
@@ -420,7 +421,7 @@ describe("a run the server reaps after its worker died", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
@@ -551,6 +552,43 @@ describe("a run the server reaps after its worker died", () => {
     expect(row).toEqual({ thread_projection_pending: false });
   });
 
+  it.each(["{}", JSON.stringify({ messages: [] })])(
+    "clears a projection whose thread never received any message (%s)",
+    async (saved) => {
+      const thread = `thread-reaped-${seq}`;
+      const turn = `turn-reaped-${seq}`;
+      const run = `run-reaped-${seq}`;
+      threads.set(thread, saved);
+      await insertRun(run, thread, turn, { dispatchMode: "foreground" });
+      await insertRunEvent(
+        run,
+        1,
+        JSON.stringify({
+          type: "tool_start",
+          tool: "send-email",
+          id: "c1",
+          input: SEND,
+        }),
+      );
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+      expect(await reapIfStale(run, -1)).toBe(true);
+
+      expect(threads.get(thread)).toBe(saved);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining(`dropping stopped run ${run}`),
+      );
+      warn.mockRestore();
+      const [row] = await pglite
+        .prepare(
+          `SELECT thread_projection_pending
+         FROM agent_runs WHERE id = ?`,
+        )
+        .all(run);
+      expect(row).toEqual({ thread_projection_pending: false });
+    },
+  );
+
   it("keeps the projection pending when the tail reply has no turn id", async () => {
     const thread = `thread-reaped-${seq}`;
     const turn = `turn-reaped-${seq}`;
@@ -589,7 +627,7 @@ describe("a run the server reaps after its worker died", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
@@ -624,7 +662,7 @@ describe("a run the server reaps after its worker died", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);
@@ -692,7 +730,7 @@ describe("a run the server reaps after its worker died", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ? AND owner_run_id = ?`,
       )
       .run(thread, turn, run);
@@ -748,7 +786,7 @@ describe("a run the server reaps after its worker died", () => {
     await pglite
       .prepare(
         `UPDATE agent_execution_leases
-            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second'
+            SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
       )
       .run(thread, turn);

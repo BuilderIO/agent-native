@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 
 import { isShaderWriteInFlight } from "@/components/design/shader-source-coordination";
 import type { ContentHistoryChange } from "@/pages/design-editor/history";
@@ -44,7 +44,9 @@ export function prepareContentHistoryReplay(args: {
       continue;
     }
     if (isShaderWriteInFlight(change.fileId)) {
-      toast.error(args.t("designEditor.toasts.saveConflict"), {
+      toast.add({
+        type: "error",
+        title: args.t("designEditor.toasts.saveConflict"),
         id: `design-source-shader-conflict:${change.fileId}`,
       });
       return null;
@@ -81,10 +83,11 @@ export function prepareContentHistoryReplay(args: {
         nextContent,
       });
     } catch (error) {
-      toast.error(
-        designSaveErrorMessage(error) ?? args.t("common.genericError"),
-        { id: `design-source-integrity:${change.fileId}` },
-      );
+      toast.add({
+        type: "error",
+        title: designSaveErrorMessage(error) ?? args.t("common.genericError"),
+        id: `design-source-integrity:${change.fileId}`,
+      });
       return null;
     }
   }

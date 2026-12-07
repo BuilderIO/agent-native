@@ -134,18 +134,15 @@ async function selectedLayerButton(page: Page) {
     .getByRole("tree", { name: "Layers" })
     .locator('[role="treeitem"][aria-selected="true"]');
   await expect(selectedRow).toHaveCount(1);
-  const button = selectedRow.locator(
-    "[data-layer-row-button][data-layer-node-id]",
-  );
-  await expect(button).toHaveCount(1);
-  return button;
+  await expect(selectedRow).toHaveAttribute("data-layer-row-button", "");
+  return selectedRow;
 }
 
 async function selectedLayerNodeId(page: Page): Promise<string | null> {
   const buttons = page
     .getByRole("tree", { name: "Layers" })
     .locator(
-      '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
+      '[role="treeitem"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
     );
   if ((await buttons.count()) !== 1) return null;
   return buttons.getAttribute("data-layer-node-id");
@@ -164,7 +161,7 @@ async function selectLayerRowById(page: Page, nodeId: string): Promise<void> {
   await expect(row).toBeVisible();
   await row.click({ force: true });
   await expect(
-    row.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    row.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
 }
 
@@ -175,7 +172,7 @@ async function deleteScreenFromLayers(page: Page, screenId: string) {
   await expect(button).toHaveAttribute("data-layer-node-id", screenId);
   await button.click();
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("Delete");
 }
@@ -188,7 +185,6 @@ test("deleted Screen recreation remaps nested text history and duplicate target"
     await action(page, "create-design", {
       title: "Delete Screen descendant history " + Date.now(),
       projectType: "prototype",
-      designSystemId: null,
     }),
     "create-design",
   );
@@ -477,7 +473,6 @@ test("sequential Screen deletion Undo preserves surviving variant order", async 
     await action(page, "create-design", {
       title: "Sequential Screen history " + Date.now(),
       projectType: "prototype",
-      designSystemId: null,
     }),
     "create-design",
   );

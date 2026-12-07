@@ -1,16 +1,20 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { firstRow } from "../server/lib/first-row.js";
 import {
-  BUILDER_CMS_SAFE_WRITE_MODEL,
+  BUILDER_CMS_WRITABLE_MODELS,
+  BUILDER_CMS_WRITABLE_MODELS_LABEL,
   type BuilderCmsModelFieldSummary,
   type DocumentPropertyValue,
 } from "../shared/api.js";
+import { keepRuledOptions } from "../shared/column-rules.js";
 import {
   normalizePropertyVisibility,
+  parsePropertyOptions,
   serializePropertyOptions,
   serializePropertyValue,
   type DocumentPropertyOptionColor,
@@ -19,8 +23,10 @@ import {
 } from "../shared/properties.js";
 import { chunks } from "./_batch-utils.js";
 import { readBuilderCmsContentEntries } from "./_builder-cms-read-client.js";
+import { columnRuleDefinitions } from "./_column-rules.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
+import { assertOrdinaryPropertySetupAllowed } from "./_database-setup-mutation.js";
 import {
   builderReferenceIdSourceValueKey,
   resolveDatabaseForSourceMutation,
@@ -54,13 +60,18 @@ const OPTION_COLORS: DocumentPropertyOptionColor[] = [
 type SourceRow = typeof schema.contentDatabaseSourceRows.$inferSelect;
 type SourceField = typeof schema.contentDatabaseSourceFields.$inferSelect;
 
-function parseMetadata(value: string | null) {
-  if (!value)
-    return {} as { builderModelFields?: BuilderCmsModelFieldSummary[] };
+type SourceMetadata = {
+  builderModelFields?: BuilderCmsModelFieldSummary[];
+  builderSpacePublicKey?: unknown;
+  connectionId?: unknown;
+};
+
+function parseMetadata(value: string | null): SourceMetadata {
+  if (!value) return {};
   try {
     const parsed = JSON.parse(value) as unknown;
     return parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      ? (parsed as { builderModelFields?: BuilderCmsModelFieldSummary[] })
+      ? (parsed as SourceMetadata)
       : {};
   } catch {
     return {};
@@ -141,6 +152,8 @@ type ReferenceSnapshot = {
 
 export async function readBuilderReferenceSnapshot(args: {
   sourceTable: string;
+  expectedSourceSpace: string | null;
+  expectedSourceConnectionId: string | null;
   field: BuilderCmsModelFieldSummary;
   visibleValueBySourceRowId?: ReadonlyMap<string, unknown>;
   readEntries?: typeof readBuilderCmsContentEntries;
@@ -148,9 +161,11 @@ export async function readBuilderReferenceSnapshot(args: {
   const sourceFieldKey = requiredFieldKey(args.field);
   const read = await (args.readEntries ?? readBuilderCmsContentEntries)({
     model: args.sourceTable,
+    expectedSourceSpace: args.expectedSourceSpace,
+    expectedSourceConnectionId: args.expectedSourceConnectionId,
+    requireBoundOAuth: true,
     fieldPaths: [sourceFieldKey],
     rawData: true,
-    requirePrivateKey: true,
     limit: 10_000,
     maxPages: 100,
   });
@@ -253,7 +268,7 @@ export function referenceItemValues(args: {
 
 export default defineAction({
   description:
-    "Materialize every required Builder field as an editable Content property for the safe Builder test model in one atomic local mutation.",
+    "Materialize every required Builder field as an editable Content property, in one atomic local mutation, for a Builder model Content can write to: the test model or blog-article.",
   agentTool: false,
   schema: z.object({
     databaseId: z.string().optional(),
@@ -264,30 +279,40 @@ export default defineAction({
     const database = await resolveDatabaseForSourceMutation(args);
     if (!database) throw new Error("Database not found.");
     await assertAccess("document", database.documentId, "editor");
+    // A Builder source attached to Files can't give it properties either.
+    assertOrdinaryPropertySetupAllowed(database);
     const db = getDb();
     const sourceFilters = [
       eq(schema.contentDatabaseSources.databaseId, database.id),
-      eq(
-        schema.contentDatabaseSources.sourceTable,
-        BUILDER_CMS_SAFE_WRITE_MODEL,
-      ),
+      inArray(schema.contentDatabaseSources.sourceTable, [
+        ...BUILDER_CMS_WRITABLE_MODELS,
+      ]),
       eq(schema.contentDatabaseSources.sourceType, "builder-cms"),
     ];
     if (args.sourceId) {
       sourceFilters.push(eq(schema.contentDatabaseSources.id, args.sourceId));
     }
-    const [source] = await db
+    const sources = await db
       .select()
       .from(schema.contentDatabaseSources)
-      .where(and(...sourceFilters));
+      .where(and(...sourceFilters))
+      .limit(2);
+    if (sources.length > 1) {
+      fail(
+        "This collection has more than one Builder source Content can write to. Choose one with sourceId.",
+        { errorCode: "builder_source_ambiguous", statusCode: 400 },
+      );
+    }
+    const source = firstRow(sources);
     if (!source) {
-      throw new Error(
-        `Required-field setup is available only for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+      fail(
+        `Required-field setup is available only for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
+        { errorCode: "builder_model_not_writable", statusCode: 403 },
       );
     }
 
-    const modelFields =
-      parseMetadata(source.metadataJson).builderModelFields ?? [];
+    const sourceMetadata = parseMetadata(source.metadataJson);
+    const modelFields = sourceMetadata.builderModelFields ?? [];
     const requiredModelFields = modelFields.filter(
       isRequiredEditableBuilderField,
     );
@@ -317,6 +342,14 @@ export default defineAction({
         field.sourceFieldKey,
         await readBuilderReferenceSnapshot({
           sourceTable: source.sourceTable,
+          expectedSourceSpace:
+            typeof sourceMetadata.builderSpacePublicKey === "string"
+              ? sourceMetadata.builderSpacePublicKey
+              : null,
+          expectedSourceConnectionId:
+            typeof sourceMetadata.connectionId === "string"
+              ? sourceMetadata.connectionId
+              : null,
           field: metadata,
           visibleValueBySourceRowId: new Map(
             sourceRows.map((row) => [
@@ -406,6 +439,10 @@ export default defineAction({
             },
           });
       }
+      const ruleDefinitions = await columnRuleDefinitions(
+        tx as unknown as ReturnType<typeof getDb>,
+        database.id,
+      );
       for (const metadata of requiredModelFields) {
         const field = currentByKey.get(requiredFieldKey(metadata));
         if (!field) {
@@ -434,9 +471,15 @@ export default defineAction({
               `Required Builder reference field ${field.sourceFieldLabel} is not bound to a valid select property. No fields were repaired.`,
             );
           }
-          const repairedOptionsJson = serializePropertyOptions(
-            reference.options,
-          );
+          const repairedOptionsJson = serializePropertyOptions({
+            ...reference.options,
+            options: keepRuledOptions(
+              ruleDefinitions,
+              property.id,
+              parsePropertyOptions(property.optionsJson).options,
+              reference.options.options ?? [],
+            ),
+          });
           if (property.optionsJson !== repairedOptionsJson) {
             await tx
               .update(schema.documentPropertyDefinitions)

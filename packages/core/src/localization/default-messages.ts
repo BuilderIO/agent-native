@@ -1,10 +1,13 @@
 import { PASSWORD_MIN_LENGTH_MESSAGE } from "../shared/password-policy.js";
+import { ACTION_ERROR_MESSAGES } from "./action-error-messages.js";
 import { environmentBadgeMessages } from "./core-messages/supplemental/en-US.js";
 import { ICON_PICKER_MESSAGES } from "./icon-picker-messages.js";
 import { CONSENT_BANNER_MESSAGES } from "./privacy-choice-messages.js";
 import { SAVE_CONFLICT_MESSAGES } from "./save-conflict-messages.js";
+import { WRITE_FAILURE_MESSAGES } from "./write-failure-messages.js";
 
 const messages = {
+  actionErrors: ACTION_ERROR_MESSAGES["en-US"],
   iconPicker: ICON_PICKER_MESSAGES["en-US"],
   agentChat: {
     settingsModel: {
@@ -33,6 +36,9 @@ const messages = {
       chatgptSelectAccount: "ChatGPT account",
       chatgptTitle: "ChatGPT plan access",
       chatgptUsageLimit: "Your ChatGPT plan usage limit has been reached.",
+      t3CodeDescription:
+        "Tag Claude Code and Codex in comments. They run on your own plans, on your computer, through T3 Code.",
+      t3CodeTitle: "T3 Code",
     },
     composer: {
       chatgptManageUsage: "Manage usage",
@@ -52,6 +58,7 @@ const messages = {
   consentBanner: CONSENT_BANNER_MESSAGES["en-US"],
   environmentBadge: environmentBadgeMessages,
   saveConflict: SAVE_CONFLICT_MESSAGES["en-US"],
+  writeFailure: WRITE_FAILURE_MESSAGES["en-US"],
   workspaceFile: {
     download: "Download",
   },
@@ -112,6 +119,7 @@ const messages = {
         "Use Builder.io's managed storage (free) or configure your own S3-compatible object storage.",
       reconnectBuilder: "Sign in to Builder.io again",
       custom: "Use custom keys",
+      setUp: "Set up storage",
       customDescription:
         "Configure an S3-compatible bucket with a stable public URL.",
     },
@@ -153,6 +161,45 @@ const messages = {
     mcpClientSetupDescription:
       "Choose a host for step-by-step setup, or paste the URL into any MCP-compatible client.",
     mcpChooseAssistant: "Choose your AI assistant",
+    mcpCopyAndOpen: "Copy URL and open {{host}}",
+    mcpManualSetup: "Manual setup",
+    mcpTryPrompt: "Try it in {{host}}",
+    mcpHelpConnecting: "Need help connecting?",
+    mcpLocalAddressHint:
+      "Local address: {{host}} needs a publicly reachable HTTPS server URL.",
+    mcpAuthentication: "Authentication",
+    mcpTestPrompt: "What tools are available from the {{app}} connector?",
+    mcpSetupIntro:
+      "Use Claude, ChatGPT, or another AI app to read and update data in {{app}}.",
+    mcpStageOpen: "Open {{host}}",
+    mcpStageAdd: "Add a custom connector",
+    mcpStageDetails: "Enter connection details",
+    mcpStageAuthorize: "Authorize and test in {{host}}",
+    mcpStageEnable: "Enable and test in {{host}}",
+    mcpNameLabel: "Name",
+    mcpHostBenefit: "Use your Agent-Native tools directly in {{host}}.",
+    mcpManualBenefit: "Use your Agent-Native tools in any MCP-compatible app.",
+    mcpStageOpenSettings: "Open connector settings",
+
+    mcpReadyToTry: "Test the connection",
+    mcpTestUnavailable: "Available once connected.",
+    mcpCopyTestPrompt: "Copy prompt",
+    mcpConnectionDocs: "Setup guide",
+    mcpServerUrl: "Server URL",
+    mcpCopyUrl: "Copy URL",
+    mcpStageAddServer: "Add the MCP server",
+    mcpSetupSteps: "Setup",
+    mcpOpensNewTab: "Opens in a new tab",
+    mcpOpensDesktopApp: "Opens the desktop app",
+    mcpConnected: "Connected",
+    mcpNotConnected: "Not connected",
+    mcpConnectionUnavailable: "Status unavailable",
+    mcpStatusCheckFailed: "Couldn't check MCP connections.",
+    mcpLastUsedLabel: "Last used",
+    mcpLastUsed: "Last used {{time}}",
+    mcpNoActivity: "No activity recorded",
+    mcpLegacyStatusUnknown:
+      "Older credentials do not include enough information to verify their current status.",
     mcpCommand: "Command",
     mcpConfig: "MCP config",
     mcpCopy: "Copy",
@@ -251,6 +298,8 @@ const messages = {
     scopePersonal: "Personal",
     scopeWorkspace: "Workspace",
     testStoredValue: "Test",
+    testing: "Testing…",
+    cannotCheckAlone: "This key can't be checked on its own",
     candidateValueWorking: "New value works",
     storedValueWorking: "Working",
     invalid: "Invalid",
@@ -347,10 +396,6 @@ const messages = {
     youDoNotHaveAccess: "You don't have access",
     currentUserUnknown: "Your access couldn't be evaluated",
     moreActions: "More actions for {{name}}",
-    disableForEveryone: "Disable for everyone",
-    disableForEveryoneTitle: "Disable {{name}} for everyone?",
-    disableForEveryoneDescription:
-      "This immediately removes access for every targeted person and organization. You can configure a new rollout later.",
     editTargeting: "Edit targeting",
     editTargetingFor: "Edit targeting for {{name}}",
     targetingTitle: "Edit targeting — {{name}}",
@@ -366,7 +411,6 @@ const messages = {
     percentageLabel: "Percentage of users",
     targetingRuleHelp:
       "A person gets access if they match any email, organization, or percentage rule.",
-    targetingSummary: "Currently enabled for: {{audience}}.",
     saveRules: "Save changes",
     cancel: "Cancel",
     inherited: "No matching targets",
@@ -758,7 +802,6 @@ const messages = {
     builderOrOwnKeys: "Use Builder.io or custom keys.",
     connectBuilderIo: "Use Builder.io",
     connectingBuilder: "Setting up Builder.io…",
-    builderModelCredits: "Free credits for Claude, OpenAI & Gemini",
     addOwnKeys: "Custom keys",
     configureProviderKeys: "Choose a provider.",
     chooseProvider: "Choose a provider",
@@ -1463,6 +1506,8 @@ const messages = {
     members: "Members",
     inviteMembers: "Invite members",
     invited: "Invited",
+    cancelInvite: "Cancel invite",
+    cancelInviteFailed: "Couldn't cancel the invitation.",
     role: "Role",
     status: "Status",
     actions: "Actions",

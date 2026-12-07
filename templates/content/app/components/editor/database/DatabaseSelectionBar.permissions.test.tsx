@@ -42,7 +42,6 @@ function selectionBarMarkup(capabilities: {
       duplicateDisabled={false}
       removeDisabled={false}
       removesFavoriteMembership={false}
-      updateDisabled={false}
       onClearSelection={vi.fn()}
       onSetPropertyValue={vi.fn()}
       onDuplicateSelected={vi.fn()}

@@ -124,4 +124,57 @@ describe("runtime layer snapshots", () => {
       await browser.close();
     }
   });
+
+  it("leaves the editor's animation pause style out of a snapshot", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      await install(page, true);
+      await page.evaluate(() => {
+        for (const attribute of [
+          "data-agent-native-animations-paused",
+          "data-authored",
+        ]) {
+          const style = document.createElement("style");
+          style.setAttribute(attribute, "");
+          style.textContent = "h1{color:red}";
+          document.head.appendChild(style);
+        }
+      });
+      await expect
+        .poll(async () => (await reservationRequests(page)).length, {
+          timeout: 3_000,
+        })
+        .toBe(1);
+      const requests = await reservationRequests(page);
+      const boot = requests.length > 0 ? requests[0] : undefined;
+      if (!boot) throw new Error("no snapshot reservation request");
+      await page.evaluate((request) => {
+        window.postMessage(
+          {
+            type: "grant-runtime-layer-snapshot-reservation",
+            requestId: request.requestId,
+            documentId: request.documentId,
+          },
+          "*",
+        );
+      }, boot);
+      const snapshotHtml = () =>
+        page.evaluate(() => {
+          const message = (
+            (window as Window & { __messages?: BridgeMessage[] }).__messages ??
+            []
+          ).find(
+            (entry) => entry.type === "agent-native:runtime-layer-snapshot",
+          ) as { payload?: { html?: string } } | undefined;
+          return message?.payload?.html ?? null;
+        });
+      await expect.poll(snapshotHtml, { timeout: 5_000 }).not.toBeNull();
+      const html = await snapshotHtml();
+      expect(html).toContain("data-authored");
+      expect(html).not.toContain("data-agent-native-animations-paused");
+    } finally {
+      await browser.close();
+    }
+  });
 });

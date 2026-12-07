@@ -27,7 +27,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/popover";
-import { Spinner } from "@agent-native/toolkit/ui/spinner";
 import {
   Tooltip,
   TooltipContent,
@@ -47,6 +46,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { Spinner } from "../../agentkit/react/controls.js";
 import {
   useAgentKit,
   useAgentThread,
@@ -421,7 +421,7 @@ function RevertConfirmPopover({
         side="top"
         align="start"
         sideOffset={6}
-        className="w-56 rounded-lg p-3"
+        className="w-56 rounded-[var(--agent-kit-radius-sm,0.5rem)] p-3"
       >
         {phase === "confirming" ? (
           <div className="grid gap-2">
@@ -787,7 +787,7 @@ export function AgentKitHistoryProvider<
   >(history.restore.action);
   const createMutation = useActionMutation<unknown, Record<string, unknown>>(
     history.createVersion?.action ?? "create-resource-version",
-    { skipActionQueryInvalidation: true },
+    { skipActionQueryInvalidation: true, errorNotification: "caller" },
   );
   const [isRestoring, setIsRestoring] = useState(false);
   const restoreInFlightRef = useRef(false);

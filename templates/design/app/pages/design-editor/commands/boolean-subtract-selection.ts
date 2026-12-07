@@ -1,7 +1,7 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { LINKED_COMPONENT_STRUCTURE_REFUSAL } from "@shared/code-layer";
 import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import type * as Y from "yjs";
 
 import type { ElementInfo } from "@/components/design/types";
@@ -82,8 +82,10 @@ export function runBooleanSubtractSelection({
     targetIds.length !== selectedLayerIdsState.length ||
     targetIds.some((id) => !activeNodeIdSet.has(id))
   ) {
-    toast.error(t("designEditor.toasts.booleanSubtractUnsupported"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.booleanSubtractUnsupported"),
+      timeout: 4000,
     });
     return;
   }
@@ -98,14 +100,16 @@ export function runBooleanSubtractSelection({
     { source },
   );
   if (patch.result.status !== "applied") {
-    toast.error(
-      patch.result.message === LINKED_COMPONENT_STRUCTURE_REFUSAL
-        ? t("designEditor.componentInstances.linkedStructureUnsupported")
-        : patch.result.status === "unsupported"
-          ? t("designEditor.toasts.booleanSubtractUnsupported")
-          : t("designEditor.toasts.booleanSubtractFailed"),
-      { duration: 4000 },
-    );
+    toast.add({
+      type: "error",
+      title:
+        patch.result.message === LINKED_COMPONENT_STRUCTURE_REFUSAL
+          ? t("designEditor.componentInstances.linkedStructureUnsupported")
+          : patch.result.status === "unsupported"
+            ? t("designEditor.toasts.booleanSubtractUnsupported")
+            : t("designEditor.toasts.booleanSubtractFailed"),
+      timeout: 4000,
+    });
     return;
   }
 

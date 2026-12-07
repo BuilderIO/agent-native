@@ -14,12 +14,14 @@ import {
 } from "../../actions/_blocks-field-identity.js";
 import { reconcileInlineDatabasesForDocumentWithDb } from "../../actions/_content-database-lifecycle.js";
 import { lockDatabaseMemberships } from "../../actions/_database-membership-lock.js";
+import { assertAgentsMayEditPageText } from "../../actions/_document-agent-lock.js";
 import {
   documentContentHash,
   documentRevisionToken,
 } from "../../actions/_document-edit-mutation.js";
 import { assertSourceAllowsPageEdit } from "../../actions/_document-source.js";
 import { HISTORY_IDLE_MS } from "../../app/components/editor/document-history-session.js";
+import type { EditorBlockIds } from "../../shared/block-identity-ids.js";
 import { changedBlocksBetween } from "../../shared/document-intent-merge.js";
 import { getDb, schema } from "../db/index.js";
 import { followCommentAnchors } from "../lib/comment-anchor-follow.js";
@@ -46,6 +48,7 @@ import {
   type PageRebaselineReport,
 } from "../lib/suggestion-rebaseline.js";
 import { liveCopyAnchorText } from "./anchor-text.js";
+import { liveCopyBlockIds } from "./block-ids.js";
 import {
   liveBodySwitchBlockers,
   type LiveBodySwitchBlocker,
@@ -152,6 +155,7 @@ const pageColumns = {
   orgId: schema.documents.orgId,
   updatedAt: schema.documents.updatedAt,
   trashedAt: schema.documents.trashedAt,
+  agentTextLocked: schema.documents.agentTextLocked,
   sourceMode: schema.documents.sourceMode,
   sourceRootPath: schema.documents.sourceRootPath,
   sourcePath: schema.documents.sourcePath,
@@ -170,6 +174,7 @@ export type PageRow = {
   orgId: string | null;
   updatedAt: string;
   trashedAt: string | null;
+  agentTextLocked: number;
   sourceMode: string | null;
   sourceRootPath: string | null;
   sourcePath: string | null;
@@ -246,7 +251,10 @@ async function lockPageForBodyWrite(
         and(
           eq(schema.contentDatabases.ownerDocumentId, documentId),
           eq(schema.contentDatabases.ownerEmail, owner.ownerEmail),
-          isNull(schema.contentDatabases.deletedAt),
+          or(
+            isNull(schema.contentDatabases.deletedAt),
+            isNull(schema.documents.trashedAt),
+          ),
         ),
         requiredCollections.length > 0
           ? inArray(schema.contentDatabases.id, requiredCollections)
@@ -341,10 +349,24 @@ async function assertMembershipsLocked(
   lockedMemberships: ReadonlyMap<string, string>,
 ): Promise<void> {
   const current = await pageMemberships(db, documentId);
+  const added = [...current]
+    .filter(([id]) => !lockedMemberships.has(id))
+    .map(([, databaseId]) => databaseId);
+  // A Files row added since discovery stays unlocked and its alias lags.
+  const addedCollections =
+    added.length > 0
+      ? await db
+          .select({ systemRole: schema.contentDatabases.systemRole })
+          .from(schema.contentDatabases)
+          .where(inArray(schema.contentDatabases.id, added))
+      : [];
+  const addedOutsideFiles =
+    addedCollections.length < new Set(added).size ||
+    addedCollections.some((database) => database.systemRole !== "files");
   if (
-    current.size !== lockedMemberships.size ||
-    [...current].some(
-      ([id, databaseId]) => lockedMemberships.get(id) !== databaseId,
+    addedOutsideFiles ||
+    [...lockedMemberships].some(
+      ([id, databaseId]) => current.get(id) !== databaseId,
     )
   ) {
     scopeChanged(
@@ -486,6 +508,7 @@ function serverHistoryCause(
     ...(cause.historySessionId
       ? { historySessionId: cause.historySessionId }
       : {}),
+    ...cause.historyGrouping,
   };
 }
 
@@ -532,6 +555,7 @@ async function writeBody(args: {
   /** The `_collab_docs.version` this commit leaves stored. */
   liveCopyVersion: number;
   cause: ContentBodyWriteCause | undefined;
+  editorIds?: EditorBlockIds;
   extraColumns?: Partial<typeof schema.documents.$inferInsert>;
   /**
    * The conversion commit's re-baseline moves comment quotes from the text
@@ -547,6 +571,8 @@ async function writeBody(args: {
   if (expected) requirePrimaryBlocksField(args.locked, expected.propertyId);
   if (identity) requirePrimaryBlocksField(args.locked, identity.propertyId);
   const changed = text !== page.content;
+  // A cause carries the caller; the editor's own updates have none.
+  if (changed) assertAgentsMayEditPageText(page, cause?.ctx);
   const bodyRevision = page.bodyRevision + (changed ? 1 : 0);
   const updatedAt = changed
     ? nextDocumentUpdatedAt(page.updatedAt)
@@ -600,6 +626,7 @@ async function writeBody(args: {
               rejectCrossFieldIdRemapping: identity.rejectCrossFieldIdRemapping,
             }
           : {}),
+        ...(args.editorIds ? { editorIds: args.editorIds } : {}),
         now: updatedAt,
       });
     }
@@ -784,6 +811,21 @@ export async function persistContentLiveCopy(
     );
   }
   const db = drizzleOverExec(tx);
+  // guard:allow-unscoped — compares the commit with the page body the collab route already authorized it to write.
+  const saved = cause
+    ? undefined
+    : firstRow(
+        await db
+          .select({ content: schema.documents.content })
+          .from(schema.documents)
+          .where(eq(schema.documents.id, commit.docId)),
+      );
+  const pendingEditorIds =
+    cause?.operation === "accept-suggestion" ||
+    cause?.operation === "reopen-suggestion" ||
+    (saved !== undefined && saved.content !== commit.text)
+      ? liveCopyBlockIds(commit.state)
+      : null;
   const locked = await lockPageForBodyWrite(
     db,
     commit.docId,
@@ -802,6 +844,11 @@ export async function persistContentLiveCopy(
   }
   assertEditablePage(locked.page);
   await cause?.beforeWrite?.(tx);
+  const editorIds =
+    commit.text === locked.page.content
+      ? null
+      : await (pendingEditorIds ??
+          (cause ? null : liveCopyBlockIds(commit.state)));
   await writeBody({
     tx,
     db,
@@ -810,6 +857,7 @@ export async function persistContentLiveCopy(
     text: commit.text,
     liveCopyVersion: commit.version,
     cause,
+    ...(editorIds ? { editorIds } : {}),
   });
   return { derived: true };
 }

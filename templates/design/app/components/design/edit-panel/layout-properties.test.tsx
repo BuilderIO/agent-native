@@ -1,4 +1,11 @@
-import { createElement } from "react";
+// oracle-change: Resize to fit moved to the Layout header and Clip content to Appearance, so Auto layout no longer renders them
+
+import {
+  cloneElement,
+  createElement,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -15,16 +22,25 @@ import {
   LayoutContextProperties,
   parseGridTemplate,
 } from "./layout-properties";
+import { LayoutSection } from "./layout-section";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: ({ children }: { children?: unknown }) => children as never,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
+vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
+  Tooltip: ({ children }: { children?: ReactNode }) => children,
+  TooltipTrigger: ({
+    render,
+    children,
+  }: {
+    render?: ReactElement;
+    children?: ReactNode;
+  }) => (render ? cloneElement(render, undefined, children) : children),
+  TooltipPopup: ({ children }: { children?: ReactNode }) => (
+    <span data-tooltip>{children}</span>
+  ),
+  TooltipProvider: ({ children }: { children?: ReactNode }) => children,
 }));
 
 function element(overrides: Partial<ElementInfo>): ElementInfo {
@@ -75,16 +91,23 @@ describe("LayoutContextProperties", () => {
   });
 
   it("maps each Flow choice to one complete atomic style patch", () => {
-    expect(autoLayoutStylesForFlow("normal")).toEqual({ display: "block" });
-    expect(autoLayoutStylesForFlow("vertical")).toEqual({
-      display: "flex",
-      flexDirection: "column",
-      flexWrap: "nowrap",
-    });
-    expect(autoLayoutStylesForFlow("horizontal")).toEqual({
+    // oracle-change(templates/design/app/components/design/edit-panel/layout-properties.test.tsx): flows are Freeform, Flex, Grid and Block; Flex keeps the container's direction and wrap
+    expect(autoLayoutStylesForFlow("freeform")).toEqual({ display: "block" });
+    expect(autoLayoutStylesForFlow("block")).toEqual({ display: "block" });
+    expect(autoLayoutStylesForFlow("flex")).toEqual({
       display: "flex",
       flexDirection: "row",
       flexWrap: "nowrap",
+    });
+    expect(
+      autoLayoutStylesForFlow("flex", {
+        flexDirection: "column",
+        flexWrap: "wrap",
+      }),
+    ).toEqual({
+      display: "flex",
+      flexDirection: "column",
+      flexWrap: "wrap",
     });
     expect(autoLayoutStylesForFlow("grid")).toEqual({
       display: "grid",
@@ -205,7 +228,8 @@ describe("LayoutContextProperties", () => {
 
   it("gives an empty rectangle W/H sizing only, with no Auto layout block", () => {
     const markup = renderToStaticMarkup(
-      createElement(LayoutContextProperties, {
+      createElement(LayoutSection, {
+        selectionCount: 1,
         element: element({
           primitiveKind: "rectangle",
           sourceId: "draft-rect-1",
@@ -244,23 +268,6 @@ describe("LayoutContextProperties", () => {
     ).not.toContain("canvasMenu.removeAutoLayout");
   });
 
-  it("offers Clip content on a frame, not on a drawn shape or text", () => {
-    const shown = (info: Parameters<typeof element>[0]) =>
-      renderToStaticMarkup(
-        createElement(LayoutContextProperties, {
-          element: element(info),
-          onStyleChange: vi.fn(),
-        }),
-      ).includes("Clip content");
-
-    expect(shown({ primitiveKind: "frame", sourceId: "frame-1" })).toBe(true);
-    expect(shown({ primitiveKind: "rectangle", sourceId: "rect-1" })).toBe(
-      false,
-    );
-    expect(shown({ tagName: "div", sourceId: "draft-rect-1" })).toBe(false);
-    expect(shown({ primitiveKind: "text", sourceId: "text-1" })).toBe(false);
-  });
-
   it("maps gap-mode Auto to space-between and restores the last packed alignment on Fixed", () => {
     expect(justifyContentForGapMode("auto", "center")).toBe("space-between");
     expect(justifyContentForGapMode("fixed", "center")).toBe("center");
@@ -269,7 +276,8 @@ describe("LayoutContextProperties", () => {
 
   it("shows ordinary sizing rather than auto-layout controls for a flex-backed text primitive", () => {
     const markup = renderToStaticMarkup(
-      createElement(LayoutContextProperties, {
+      createElement(LayoutSection, {
+        selectionCount: 1,
         element: element({
           primitiveKind: "text",
           sourceId: "draft-text-1",
@@ -314,13 +322,15 @@ describe("LayoutContextProperties", () => {
 
     expect(markup).toContain('data-flow-value="mixed"');
     expect(markup).toContain("Mixed");
-    expect(markup).toContain('aria-label="Normal flow" aria-pressed="false"');
-    expect(markup).toContain('aria-label="Vertical" aria-pressed="false"');
-    expect(markup).toContain('aria-label="Horizontal" aria-pressed="false"');
-    expect(markup).toContain('aria-label="Grid" aria-pressed="false"');
+    // oracle-change(templates/design/app/components/design/edit-panel/layout-properties.test.tsx): a mixed container selects none of Freeform, Flex, Grid or Block
+    for (const label of ["freeform", "flex", "grid", "block"]) {
+      expect(markup).toContain(
+        `aria-pressed="false" aria-label="editPanel.flowSettings.${label}"`,
+      );
+    }
     expect(markup).toContain("Gap mode: Mixed");
-    expect(markup).toContain('aria-checked="mixed"');
-    expect(markup).toContain('aria-label="top left" aria-pressed="false"');
+    expect(markup).toContain('data-mixed=""');
+    expect(markup).toContain('aria-label="top left"');
   });
 
   it("marks an unauthored grid axis unknown and refuses a bare count edit on it", () => {

@@ -8,12 +8,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Index from "./Index";
 
 const mocks = vi.hoisted(() => ({
-  systemsEnabled: true,
-  systemsLoading: false,
-  systemsError: null as unknown,
-  systemIds: ["default-system", "linked-system", "override-system"],
-  systemsQuery: vi.fn(),
-  refetchSystems: vi.fn(),
   createDesign: vi.fn(),
   createFromTemplate: vi.fn(),
   generateTitle: vi.fn(),
@@ -31,6 +25,7 @@ const mocks = vi.hoisted(() => ({
   },
   promptProps: null as Record<string, any> | null,
   toastError: vi.fn(),
+  reportWriteFailure: vi.fn(),
   writePendingGeneration: vi.fn(),
   clearPendingGeneration: vi.fn(),
   fullAppBuilding: false,
@@ -141,12 +136,9 @@ vi.mock("@agent-native/core/client/org", async (importOriginal) => ({
   useOrgMembers: () => ({ data: undefined }),
 }));
 
-vi.mock("@/hooks/use-design-system-workflows", () => ({
-  useDesignSystemWorkflows: () => mocks.systemsEnabled,
-}));
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
-  callAction: async () => ({ agentContext: "Frozen selected system" }),
+  callAction: async () => ({}),
   actionErrorMessage: (error: unknown) =>
     error instanceof Error ? error.message : undefined,
   useActionQuery: (
@@ -217,7 +209,6 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
               title: "Saved template",
               description: "Reusable campaign",
               category: "social",
-              designSystemId: "linked-system",
               isBuiltIn: false,
               previewHtml: "<main>Saved</main>",
             },
@@ -262,16 +253,13 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   useT: () => (key: string) => {
     if (key === "home.untitledDesign") return "Untitled Design";
     if (key === "home.starterDashboardPrompt") return mocks.starterPrompt;
-    if (key === "home.suggestions.design.portfolioHome") {
-      return mocks.starterPrompt;
-    }
     if (key === "home.searchNoResultsTitle") {
       return "No designs match your search";
     }
     if (key === "home.searchNoResultsDescription") {
       return "Try a different search.";
     }
-    if (key === "promptDialog.skipPrompt") return "Skip prompt";
+    if (key === "promptDialog.goToCanvas") return "Go to canvas";
     if (key === "home.failedToCreateDesign") {
       return "Failed to create design";
     }
@@ -288,20 +276,8 @@ vi.mock("@agent-native/toolkit/app-shell", async (importOriginal) => ({
 }));
 
 vi.mock("@tanstack/react-query", () => ({
+  useMutationState: () => [],
   useQueryClient: () => mocks.queryClient,
-}));
-
-vi.mock("@agent-native/creative-context/client", () => ({
-  CreativeContextShareSheet: () => null,
-  parseCreativeContexts: () => [],
-  useCreativeContextLab: () => false,
-  useCreativeContexts: () => ({ data: undefined, isLoading: false }),
-  useCreativeContextState: () => ({
-    state: { contextMode: "auto", selectedContextId: null },
-    setState: vi.fn(),
-    isLoading: false,
-    error: null,
-  }),
 }));
 
 vi.mock("react-router", () => ({
@@ -323,9 +299,18 @@ vi.mock("nanoid", () => ({
   nanoid: () => mocks.nanoid(),
 }));
 
-vi.mock("sonner", () => ({
-  toast: { error: (...args: unknown[]) => mocks.toastError(...args) },
+vi.mock("@agent-native/core/client/write-failure", () => ({
+  reportWriteFailure: (...args: unknown[]) => mocks.reportWriteFailure(...args),
 }));
+
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: (...args: unknown[]) => mocks.toastError(...args) },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@/components/editor/PromptDialog", () => ({
   preloadPromptComposer: vi.fn(),
@@ -369,46 +354,6 @@ vi.mock(
     }),
   }),
 );
-
-vi.mock("@/hooks/use-design-systems", () => ({
-  useDesignSystems: (enabled: boolean) => (
-    mocks.systemsQuery(enabled),
-    {
-      designSystems:
-        mocks.systemsLoading || mocks.systemsError
-          ? []
-          : [
-              {
-                id: "default-system",
-                title: "Default system",
-                isDefault: true,
-                data: "{}",
-              },
-              {
-                id: "linked-system",
-                title: "Linked system",
-                isDefault: false,
-                data: "{}",
-              },
-              {
-                id: "override-system",
-                title: "Override system",
-                isDefault: false,
-                data: "{}",
-              },
-            ].filter((system) => mocks.systemIds.includes(system.id)),
-      defaultSystem: {
-        id: "default-system",
-        title: "Default system",
-        isDefault: true,
-        data: "{}",
-      },
-      isLoading: mocks.systemsLoading,
-      error: mocks.systemsError,
-      refetch: mocks.refetchSystems,
-    }
-  ),
-}));
 
 vi.mock("@/lib/agent-chat", () => ({
   sendToDesignAgentChat: vi.fn(),
@@ -454,13 +399,10 @@ beforeEach(async () => {
   mocks.locationHash = "";
   mocks.locationKey = "initial";
   mocks.navigationType = "POP";
-  mocks.refetchSystems.mockReset();
   mocks.nanoid.mockReturnValue("design-1");
   mocks.createFromTemplate.mockResolvedValue({
     id: "copied-design",
     title: "Saved template",
-    designSystemId: "override-system",
-    adaptationPending: false,
     templateBaselineFiles: [{ id: "file-1", contentHash: "baseline" }],
   });
   mocks.generateTitle.mockResolvedValue(undefined);
@@ -479,10 +421,6 @@ beforeEach(async () => {
   mocks.suggestionProfileError = false;
   mocks.suggestionProfileQueryScope = null;
   mocks.homeSuggestionEvent.mockReset();
-  mocks.systemsEnabled = true;
-  mocks.systemsLoading = false;
-  mocks.systemsError = null;
-  mocks.systemIds = ["default-system", "linked-system", "override-system"];
   mocks.ownCount = 0;
   mocks.ownedCount = 0;
   mocks.ownStatus = "success";
@@ -512,43 +450,56 @@ afterEach(async () => {
   vi.useRealTimers();
 });
 
-it("does not query or apply a default system when workflows are disabled", async () => {
+it("offers the reference sources and creates designs with no system link", async () => {
   mocks.createDesign.mockResolvedValue(undefined);
-  mocks.systemsEnabled = false;
-  mocks.systemsQuery.mockClear();
+  // oracle-change: Design Systems removed from Design; its assertions no longer apply
   await act(async () => root.render(<Index />));
-  expect(mocks.systemsQuery).toHaveBeenLastCalledWith(false);
-  expect(mocks.promptProps?.selectedDesignSystemId).toBeNull();
   expect(
     mocks.promptProps?.contextMenuItems.map((item: { id: string }) => item.id),
-  ).toEqual(["figma-reference", "design-reference", "website-reference"]);
+  ).toEqual([
+    "figma-reference",
+    "design-reference",
+    "content-reference",
+    "website-reference",
+  ]);
   await act(async () => mocks.promptProps?.onSubmit("New design", [], {}));
-  expect(mocks.createDesign).toHaveBeenCalledWith(
-    expect.objectContaining({ designSystemId: null }),
+  expect(mocks.createDesign.mock.calls[0]?.[0]).not.toHaveProperty(
+    "designSystemId",
   );
-});
-
-it("does not auto-attach the default design system to a fresh prompt", async () => {
-  expect(mocks.promptProps?.selectedDesignSystemId).toBeNull();
-  expect(mocks.promptProps?.contextItems).not.toContainEqual(
-    expect.objectContaining({ title: "Default system" }),
-  );
-
-  await act(async () => {
-    await mocks.promptProps?.onSubmit?.("New design", [], {});
-  });
-
-  expect(mocks.createDesign).toHaveBeenCalledWith(
-    expect.objectContaining({ designSystemId: null }),
-  );
-  expect(mocks.writePendingGeneration).toHaveBeenCalledWith(
-    "design-1",
-    expect.objectContaining({ designSystemId: null }),
+  expect(mocks.writePendingGeneration.mock.calls[0]?.[1]).not.toHaveProperty(
+    "designSystemId",
   );
 });
 
 // oracle-change: replace generator loading, cache and timeout states with fixed prompt pools.
 describe("Index skip to editor", () => {
+  it("filters the home list by the search in the URL", async () => {
+    await act(async () => root.unmount());
+    mocks.queryString = "search=checkout";
+    mocks.ownCount = 1;
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({
+      createdBy: "all",
+      search: "checkout",
+    });
+  });
+
+  // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): the library row's search moved to the sidebar, so the home page no longer renders or writes a search input.
+  it("leaves file search to the sidebar", async () => {
+    await act(async () => root.unmount());
+    mocks.ownCount = 1;
+    mocks.ownedCount = 1;
+    root = createRoot(container);
+    await act(async () => root.render(<Index />));
+    expect(container.querySelector("input[data-home-search]")).toBeNull();
+    expect(
+      container.querySelector('input[aria-label="home.searchPlaceholder"]'),
+    ).toBeNull();
+  });
+
   it("keeps home suggestions enabled before and after connection", async () => {
     mocks.agentEngine = { state: "missing", missing: true, canChat: false };
     await act(async () => root.render(<Index />));
@@ -600,40 +551,19 @@ describe("Index skip to editor", () => {
     ).not.toBeNull();
   });
 
-  it("explains an unaccepted quick start without replacing the draft or creating a design", async () => {
-    mocks.submitWithText.mockResolvedValueOnce(false);
-    const suggestion = container.querySelector<HTMLButtonElement>(
-      '[data-agent-suggestion-position="1"]',
-    );
-    await act(async () => suggestion?.click());
-    expect(mocks.toastError).toHaveBeenCalledWith("homeContext.notReady");
-    expect(mocks.promptProps?.initialText).toBeUndefined();
-    expect(mocks.createDesign).not.toHaveBeenCalled();
-    expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
-  });
-  it("submits the localized quick start through the current composer without replacing its draft or selections", async () => {
-    mocks.submitWithText.mockResolvedValue(true);
+  // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): suggestion chips only fill the prompt bar; they no longer submit or create a design.
+  it("fills the prompt bar from a suggestion without submitting or creating a design", async () => {
     await completeFirstRun();
-    await act(async () =>
-      mocks.promptProps?.onDesignSystemChange("override-system"),
-    );
-    await act(async () =>
-      mocks.promptProps?.onTemplateChange("saved-template"),
-    );
     const suggestion = container.querySelector<HTMLButtonElement>(
       '[data-agent-suggestion-position="1"]',
     );
     await act(async () => suggestion?.click());
-    expect(mocks.submitWithText).toHaveBeenCalledWith(
+    expect(mocks.setComposerText).toHaveBeenCalledWith(
       expect.stringMatching(/^home\.suggestions\.design\./),
     );
-    expect(mocks.promptProps?.initialText).toBeUndefined();
-    expect(mocks.promptProps?.selectedTemplateId).toBe("saved-template");
-    expect(mocks.promptProps?.selectedDesignSystemId).toBe("override-system");
-    await act(async () => suggestion?.click());
-    expect(mocks.submitWithText).toHaveBeenCalledTimes(2);
+    expect(mocks.focusComposer).toHaveBeenCalled();
+    expect(mocks.submitWithText).not.toHaveBeenCalled();
     expect(mocks.createDesign).not.toHaveBeenCalled();
-    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
     expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
   });
 
@@ -653,9 +583,8 @@ describe("Index skip to editor", () => {
       }),
     );
 
-    expect(mocks.promptProps?.skipLabel).toBe("Skip prompt");
+    expect(mocks.promptProps?.skipLabel).toBe("Go to canvas");
     expect(mocks.promptProps?.showInlineSkip).toBe(false);
-    expect(mocks.promptProps?.selectedDesignSystemId).toBeNull();
     const skipButton = container.querySelector<HTMLButtonElement>(
       '[data-testid="design-home-skip-prompt"]',
     );
@@ -668,8 +597,8 @@ describe("Index skip to editor", () => {
     expect(
       actionsRow?.querySelectorAll('[data-agent-suggestion-chip="true"]'),
     ).toHaveLength(3);
+    // oracle-change: the suggestion row layout class moved into the design-system part, so the Tailwind justify class is gone
     expect(actionsRow?.className).toContain("justify-between");
-    expect(skipButton?.className).toContain("font-normal");
     await act(async () => {
       skipButton?.click();
       await Promise.resolve();
@@ -680,7 +609,6 @@ describe("Index skip to editor", () => {
       id: "design-1",
       title: "Untitled Design",
       projectType: "prototype",
-      designSystemId: null,
       creationMethod: "blank",
     });
     expect(mocks.navigate).not.toHaveBeenCalled();
@@ -1033,7 +961,10 @@ describe("Index skip to editor", () => {
     });
 
     expect(mocks.navigate).not.toHaveBeenCalled();
-    expect(mocks.toastError).toHaveBeenCalledWith("Failed to create design");
+    expect(mocks.reportWriteFailure).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ message: "database unavailable" }),
+      { label: "Failed to create design" },
+    );
     expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
     expect(mocks.generateTitle).not.toHaveBeenCalled();
 
@@ -1047,17 +978,12 @@ describe("Index skip to editor", () => {
     expect(mocks.navigate).toHaveBeenCalledWith("/design/design-2");
   });
 
-  it("preserves a user-selected system when a template is chosen afterward", async () => {
-    await act(async () => {
-      mocks.promptProps?.onDesignSystemChange("override-system");
-    });
-
+  it("copies the chosen template with no system link", async () => {
     await act(async () => {
       mocks.promptProps?.onTemplateChange("saved-template");
     });
 
     expect(mocks.promptProps?.selectedTemplateId).toBe("saved-template");
-    expect(mocks.promptProps?.selectedDesignSystemId).toBe("override-system");
     expect(mocks.promptProps?.skipLabel).toBe("templatesPage.useTemplate");
 
     let shouldClose: boolean | void = undefined;
@@ -1068,7 +994,6 @@ describe("Index skip to editor", () => {
     expect(mocks.createFromTemplate).toHaveBeenCalledWith({
       templateId: "saved-template",
       title: "Saved template",
-      designSystemId: "override-system",
       newId: "design-1",
       retryKey: expect.any(String),
     });
@@ -1078,66 +1003,11 @@ describe("Index skip to editor", () => {
     expect(shouldClose).toBe(false);
   });
 
-  it("resolves a linked system after the design systems finish loading", async () => {
-    mocks.systemsLoading = true;
-    await act(async () => root.render(<Index />));
-    await act(async () => {
-      mocks.promptProps?.onTemplateChange("saved-template");
-    });
-    expect(mocks.promptProps?.selectedDesignSystemId).toBeNull();
-
-    mocks.systemsLoading = false;
-    await act(async () => root.render(<Index />));
-    expect(mocks.promptProps?.selectedDesignSystemId).toBe("linked-system");
-  });
-
-  // oracle-change: home no longer creates full apps from template selections.
-  it("clears an inaccessible linked system after loading before template copy", async () => {
-    mocks.systemsLoading = true;
-    await act(async () => root.render(<Index />));
-    await act(async () => {
-      mocks.promptProps?.onTemplateChange("saved-template");
-    });
-    expect(mocks.promptProps?.selectedDesignSystemId).toBeNull();
-
-    mocks.systemIds = ["default-system", "override-system"];
-    mocks.systemsLoading = false;
-    await act(async () => root.render(<Index />));
-    expect(mocks.promptProps?.selectedDesignSystemId).toBeNull();
-
-    await act(async () => {
-      await mocks.promptProps?.onSubmit("Copy this template", [], {});
-    });
-    expect(mocks.createFromTemplate).toHaveBeenCalledWith(
-      expect.objectContaining({ templateId: "saved-template" }),
-    );
-    expect(mocks.createFromTemplate.mock.calls[0][0]).not.toHaveProperty(
-      "designSystemId",
-    );
-  });
-
-  it("leaves template system resolution to the copy action while systems load", async () => {
-    mocks.systemsLoading = true;
-    await act(async () => root.render(<Index />));
-    await act(async () => {
-      mocks.promptProps?.onTemplateChange("saved-template");
-    });
-
-    await act(async () => {
-      await mocks.promptProps?.onSubmit("Copy this template", [], {});
-    });
-    expect(mocks.createFromTemplate).toHaveBeenCalledTimes(1);
-    expect(mocks.createFromTemplate.mock.calls[0][0]).not.toHaveProperty(
-      "designSystemId",
-    );
-  });
-
-  it("keeps the template-copy retry identity stable as systems load", async () => {
+  it("keeps the template-copy retry identity stable across a lost response", async () => {
     mocks.nanoid
       .mockReturnValueOnce("first-copy")
       .mockReturnValue("second-copy");
     mocks.createFromTemplate.mockRejectedValueOnce(new Error("response lost"));
-    mocks.systemsLoading = true;
     await act(async () => root.render(<Index />));
     await act(async () => {
       mocks.promptProps?.onTemplateChange("saved-template");
@@ -1150,8 +1020,6 @@ describe("Index skip to editor", () => {
     });
     const firstCopy = mocks.createFromTemplate.mock.calls[0][0];
 
-    mocks.systemsLoading = false;
-    await act(async () => root.render(<Index />));
     await act(async () => {
       await mocks.promptProps?.onSubmit("Copy this template", [], {});
     });
@@ -1189,25 +1057,59 @@ describe("Index skip to editor", () => {
   });
 });
 
+describe("Design home heading", () => {
+  it("uses a neutral heading whenever no owned designs remain", async () => {
+    mocks.ownedCount = 0;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designTodayPromptTitle");
+
+    mocks.ownedCount = 1;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toMatch(/^home\.design(?:Next|SomethingNew|Today|NextApp)PromptTitle$/);
+
+    mocks.ownedCount = 0;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designTodayPromptTitle");
+  });
+});
+
+describe("Design home greeting", () => {
+  it("greets the signed-in user by first name", async () => {
+    mocks.suggestionSession = {
+      ...mocks.suggestionSession,
+      name: "Ada Lovelace",
+    } as typeof mocks.suggestionSession;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designGreeting");
+  });
+
+  it("keeps the neutral heading when the name is an email address", async () => {
+    mocks.suggestionSession = {
+      ...mocks.suggestionSession,
+      name: "viewer-a@example.test",
+    } as typeof mocks.suggestionSession;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toMatch(/^home\.design(?:Next|SomethingNew|Today|NextApp)PromptTitle$/);
+  });
+});
+
 describe("Index search empty state", () => {
   it("distinguishes no search matches from a first-time empty state", async () => {
     expect(container.textContent).toContain("Starter template");
     mocks.ownCount = 1;
+    mocks.queryString = "search=no+matching+design";
     await act(async () => root.render(<Index />));
 
-    const searchInput = container.querySelector<HTMLInputElement>(
-      'input[aria-label="home.searchPlaceholder"]',
-    );
-    expect(searchInput).not.toBeNull();
-
-    await act(async () => {
-      if (!searchInput) throw new Error("Search input not found");
-      Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        "value",
-      )?.set?.call(searchInput, "no matching design");
-      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-    });
     expect(container.textContent).toContain("No designs match your search");
     expect(container.textContent).toContain("Try a different search.");
     expect(container.textContent).not.toContain("home.createFirstDesign");
@@ -1217,26 +1119,15 @@ describe("Index search empty state", () => {
 
   it("keeps searched shared designs visible when the user owns no designs", async () => {
     mocks.ownCount = 1;
+    mocks.queryString = "search=shared+design";
     await act(async () => root.render(<Index />));
 
-    const searchInput = container.querySelector<HTMLInputElement>(
-      'input[aria-label="home.searchPlaceholder"]',
-    );
-    expect(searchInput).not.toBeNull();
-    await act(async () => {
-      if (!searchInput) throw new Error("Search input not found");
-      Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        "value",
-      )?.set?.call(searchInput, "shared design");
-      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-    });
     expect(container.textContent).toContain("home.recent");
     const tabs = container.querySelectorAll<HTMLElement>('[role="tab"]');
     expect(tabs).toHaveLength(2);
     await act(async () =>
       tabs[0]?.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1329,7 +1220,7 @@ describe("home library", () => {
 
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1338,7 +1229,7 @@ describe("home library", () => {
     );
     await act(async () =>
       recent.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1388,6 +1279,24 @@ describe("home library", () => {
     ).toBe("home.recent");
   });
 
+  it("preserves a first-paint Templates handoff on the save-template destination", async () => {
+    await act(async () => root.unmount());
+    mocks.queryString = "gettingStarted=save-template";
+    mocks.ownCount = 1;
+    document.documentElement.setAttribute(
+      "data-design-home-library-tab",
+      "templates",
+    );
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(
+      container.querySelector('[role="tab"][aria-selected="true"]')
+        ?.textContent,
+    ).toBe("navigation.templates");
+  });
+
   it("preserves a tab choice after the save-template destination query resolves", async () => {
     await act(async () => root.unmount());
     mocks.queryString = "gettingStarted=save-template";
@@ -1402,7 +1311,7 @@ describe("home library", () => {
     if (!templates) throw new Error("Missing Templates tab");
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1435,7 +1344,7 @@ describe("home library", () => {
     if (!templates) throw new Error("Missing Templates tab");
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1469,7 +1378,7 @@ describe("home library", () => {
     if (!templates) throw new Error("Missing Templates tab");
     await act(async () =>
       templates.dispatchEvent(
-        new MouseEvent("mousedown", {
+        new MouseEvent("click", {
           bubbles: true,
           button: 0,
           ctrlKey: false,
@@ -1708,18 +1617,18 @@ describe("home funnel tracking", () => {
     expect(promptEvents()).toHaveLength(0);
   });
 
-  it("records a home suggestion click and submits it with its own source", async () => {
+  // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): a chip click only fills the prompt; the prompt-submit event fires when the user sends it.
+  it("records a home suggestion click and tags the later submit with its source", async () => {
     mocks.createDesign.mockResolvedValue(undefined);
     await completeFirstRun();
-    mocks.submitWithText.mockImplementationOnce(async (text: string) => {
-      await mocks.promptProps?.onSubmit(text, [], {});
-      return true;
-    });
     const suggestion = container.querySelector<HTMLButtonElement>(
       '[data-agent-suggestion-position="1"]',
     );
     await act(async () => suggestion?.click());
-    expect(promptEvents()).toHaveLength(1);
+    expect(promptEvents()).toHaveLength(0);
+    await act(async () => {
+      await mocks.promptProps?.onSubmit("Edited prompt", [], {});
+    });
     expect(promptEvents()[0][1]).toMatchObject({
       prompt_source: "home_suggestion",
       output_id: "design-1",

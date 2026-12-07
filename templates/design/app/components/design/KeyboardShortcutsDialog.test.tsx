@@ -81,7 +81,7 @@ describe("KeyboardShortcutsDialog", () => {
     await renderDialog();
     expect(dialog().getAttribute("role")).toBe("dialog");
     expect(dialog().textContent).toContain("Keyboard shortcuts");
-    expect(document.activeElement).toBe(search());
+    await vi.waitFor(() => expect(document.activeElement).toBe(search()));
     expect(search().getAttribute("aria-label")).toBe(
       "Search keyboard shortcuts",
     );
@@ -92,19 +92,17 @@ describe("KeyboardShortcutsDialog", () => {
     expect(dialog()).toBeNull();
   });
 
-  it("lists the canvas categories in catalog order, then Code", async () => {
+  it("lists the canvas categories in catalog order", async () => {
     await renderDialog();
     expect(categoryButtons().map((b) => b.dataset.shortcutsCategory)).toEqual([
       ...DESIGN_SHORTCUT_CATEGORIES,
-      "code",
     ]);
     expect(
       Array.from(
         document.querySelectorAll<HTMLElement>("[data-shortcut-section]"),
       ).map((s) => s.dataset.shortcutSection),
-    ).toEqual([...DESIGN_SHORTCUT_CATEGORIES, "code"]);
-    const buttons = categoryButtons();
-    expect(buttons[buttons.length - 1]?.textContent).toBe("Code");
+      // oracle-change: the Monaco code editor was removed from Design, so its shortcuts section and tests are gone
+    ).toEqual([...DESIGN_SHORTCUT_CATEGORIES]);
   });
 
   it("names every command in one sentence-case form with no stray ellipsis", () => {
@@ -223,7 +221,7 @@ describe("KeyboardShortcutsDialog", () => {
     const { onClose } = await renderDialog();
     await act(async () =>
       document
-        .querySelector<HTMLElement>("[data-keyboard-shortcuts-close]")!
+        .querySelector<HTMLElement>('[aria-label="Close keyboard shortcuts"]')!
         .click(),
     );
     expect(onClose).toHaveBeenCalledTimes(1);

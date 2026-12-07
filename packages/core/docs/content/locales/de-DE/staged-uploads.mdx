@@ -1,0 +1,114 @@
+---
+title: "Staged Uploads"
+description: "Senden Sie Dateien, die größer sind als das Anfragelimit eines Hosts, indem Sie sie in Teilen in privaten Speicher hochladen und dann ein Handle an Ihren Server-Code übergeben."
+---
+
+# Staged Uploads
+
+Staged Uploads senden eine Datei, die größer ist als ein einzelner Request-Body. Der Browser lädt die Datei in Teilen in privaten Speicher hoch, und Ihr Server-Code liest die vollständige Datei später mit einem Handle.
+
+## Wann Sie es verwenden {#when-to-use}
+
+Verwenden Sie Staged Uploads, wenn eine Datei größer sein kann als das Anfragelimit pro Request des Hosts. Auf Serverless-Hosts liegt dieses Limit standardmäßig bei 4 MB. Dasselbe Limit gilt für Antworten. Eine Server-Action, die eine große Datei zurückgibt, kann sie deshalb ebenfalls staged speichern und einen Link zurückgeben.
+
+Dateien unterhalb des Limits können über einen normalen Request laufen. Staged-Dateien sind privat und laufen nach einer Stunde ab. Für eine Datei, die eine dauerhafte URL braucht, verwenden Sie stattdessen [Datei-Uploads](/docs/file-uploads).
+
+## Voraussetzungen {#requirements}
+
+Privater Speicher muss verbunden sein. Ohne ihn schlägt der Start eines Uploads oder das Staging von Server-Bytes mit `storage_unavailable` (HTTP 503) fehl. Die Fehlermeldung fordert dazu auf, Builder.io zu verbinden oder S3-kompatiblen Speicher unter Einstellungen → Datei-Uploads hinzuzufügen.
+
+Für Staging muss ein Benutzer angemeldet sein. Ein Handle funktioniert nur für den Benutzer, der es erstellt hat.
+
+## Browser-API {#browser-api}
+
+`stageUpload()` aus `@agent-native/core/client/staged-upload` lädt ein `Blob` hoch und gibt ein Handle zurück:
+
+```ts
+import { stageUpload } from "@agent-native/core/client/staged-upload";
+
+const { handle } = await stageUpload(file, {
+  purpose: "design-export",
+  onProgress: (sentBytes, totalBytes) => {
+    setPercent(Math.round((sentBytes / totalBytes) * 100));
+  },
+});
+
+// Übergeben Sie `handle` an Ihre Server-Action. Die Action liest die Datei mit readStagedUpload().
+```
+
+Optionen:
+
+- `purpose` (erforderlich): 1 bis 64 Zeichen, Kleinbuchstaben, Ziffern, `.`, `_` oder `-`, beginnend mit einem Buchstaben oder einer Ziffer.
+- `onProgress(sentBytes, totalBytes)`: optionaler Fortschritts-Callback.
+- `signal`: ein `AbortSignal`, das den Upload abbricht.
+
+Die Funktion berechnet im Browser den SHA-256-Hash der Datei, startet einen Upload und sendet Teile jeweils drei gleichzeitig. Ein Teil, der mit einem Netzwerkfehler oder einer 5xx-Antwort fehlschlägt, wird noch einmal gesendet. Hat derselbe Benutzer bereits identische Bytes staged (gleicher Hash, gleiche Größe und gleicher MIME-Typ), gibt die Funktion das vorhandene Handle zurück und sendet nichts.
+
+Bei einem Fehler wirft sie `StagedUploadClientError`. Ihr `kind` ist ein Server-Fehlertyp, `network`, wenn keine Antwort ankam, oder `unexpected_response`, wenn die Antwort kein Staged-Upload-Fehler war.
+
+## Server-API {#server-api}
+
+Server-Code liest ein Handle mit `readStagedUpload()` aus `@agent-native/core/staged-upload`:
+
+```ts
+import { readStagedUpload } from "@agent-native/core/staged-upload";
+
+const file = await readStagedUpload(handle);
+// file.bytes, file.mimeType, file.sha256, file.byteLength
+```
+
+Die übrigen Funktionen im selben Modul:
+
+- `stageServerBytes(bytes, { purpose, mimeType })` speichert Bytes, die der Server erzeugt hat, und gibt `{ handle, expiresAt }` zurück.
+- `getStagedUploadReadUrl(handle, { contentType?, contentDisposition? })` gibt `{ url, expiresAt }` zurück, einen Link, der die Datei bis zum Ablauf des Uploads direkt aus dem Speicher liest. Ist kein Link möglich, gibt sie `null` zurück: Der Blob ist verschlüsselt, oder der Upload besteht aus mehr als einem Teil.
+- `deleteStagedUploads(handles)` löscht die Uploads des Benutzers sofort, statt auf den Ablauf zu warten.
+
+## HTTP-Routen {#routes}
+
+Der Client ruft diese Routen unter `/_agent-native/staged-uploads` auf. Die meisten Apps rufen sie nicht direkt auf.
+
+- `GET limits` gibt `transportCeilingBytes` und `maxUploadBytes` zurück.
+- `POST start` nimmt `byteLength`, `sha256`, `mimeType` und `purpose` entgegen. Es gibt 201 mit einer `uploadId` und der Teilaufteilung zurück oder 200 mit einem `handle`, wenn die Bytes bereits staged sind.
+- `PUT chunk?uploadId=…&index=…` nimmt den Teil als rohen `application/octet-stream`-Body entgegen.
+- `POST finish` nimmt `uploadId` entgegen, prüft den SHA-256 und gibt `handle` und `expiresAt` zurück.
+
+## Konfiguration {#config}
+
+Die Felder gehören zum Abschnitt `stagedUploads` der Server-App-Konfiguration. Jedes Feld hat eine Umgebungsvariable.
+
+| Feld                    | Umgebungsvariable                             | Was es festlegt                                                                                                                                                |
+| ----------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `transportCeilingBytes` | `AGENT_NATIVE_TRANSPORT_CEILING_BYTES`        | Größter Request- oder Antwort-Body, den der Host in einem Aufruf zulässt. Ohne Wert gilt der Host-Standard. `null` bedeutet keine Obergrenze. Mindestens 1 MB. |
+| `maxUploadBytes`        | `AGENT_NATIVE_STAGED_UPLOAD_MAX_BYTES`        | Größte einzelne Datei, die ein Browser-Upload enthalten darf.                                                                                                  |
+| `perUserQuotaBytes`     | `AGENT_NATIVE_STAGED_UPLOAD_USER_QUOTA_BYTES` | Höchstmenge an Bytes, die ein Benutzer in nicht abgelaufenen Staged Uploads halten kann.                                                                       |
+
+## Limits {#limits}
+
+Größen verwenden binäre Einheiten, 1 MB sind also 1.048.576 Bytes.
+
+| Limit                                | Standard                                          | Feld                    |
+| ------------------------------------ | ------------------------------------------------- | ----------------------- |
+| Obergrenze für Request und Antwort   | 4 MB auf Serverless-Hosts, sonst keine Obergrenze | `transportCeilingBytes` |
+| Größte einzelne Datei (Browser)      | 50 MB                                             | `maxUploadBytes`        |
+| Nicht abgelaufene Bytes pro Benutzer | 256 MB                                            | `perUserQuotaBytes`     |
+
+- **Teilgröße.** Teile sind so bemessen, dass ihre Base64-Form unter der Obergrenze bleibt, weil manche Hosts binäre Bodies in Base64 kodieren. Beim Standard von 4 MB ist ein Teil etwa 3 MB groß.
+- **Kontingent.** Das Kontingent zählt nicht abgelaufene Uploads und wird beim Start eines Uploads geprüft. Zwei Starts zur selben Zeit können es leicht überschreiten.
+- **Ablauf.** Ein Upload läuft eine Stunde nach seinem letzten Start, Abschluss oder seiner letzten Wiederverwendung ab. Lesevorgänge lehnen einen abgelaufenen Upload auch dann ab, wenn die Bereinigung ihn noch nicht entfernt hat.
+- **Bereinigungslauf.** Der Lauf löscht abgelaufene Teile und deren gespeicherte Bytes und danach die Upload-Zeilen. Er läuft als Teil des Site-Sweeps. Langlebige Server führen ihn außerdem alle 15 Minuten im Prozess aus, beginnend 30 Sekunden nach dem Start.
+
+## Fehler {#errors}
+
+Server-Fehler kommen als `{ error, message }` mit dem unten stehenden Typ zurück. `StagedUploadClientError.kind` verwendet dieselben Werte.
+
+| Typ                   | HTTP-Status                                     | Bedeutung                                                                                                                                     |
+| --------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `storage_unavailable` | 503                                             | Es ist kein privater Speicher verbunden.                                                                                                      |
+| `quota_exceeded`      | 413                                             | Der Upload würde `perUserQuotaBytes` überschreiten.                                                                                           |
+| `expired`             | 410                                             | Der Upload ist über seinen Ablauf hinaus.                                                                                                     |
+| `not_found`           | 404                                             | Kein Upload hat diese ID.                                                                                                                     |
+| `forbidden`           | 403, oder 401 wenn kein Benutzer angemeldet ist | Der Upload gehört einem anderen Benutzer, oder es ist kein Benutzer angemeldet.                                                               |
+| `too_large`           | 413                                             | Eine Datei oder ein Teil überschreitet ein Limit.                                                                                             |
+| `incomplete`          | 409                                             | Teile fehlen, oder der Upload wurde nie abgeschlossen.                                                                                        |
+| `hash_mismatch`       | 422                                             | Die Bytes stimmen nicht mit dem angegebenen SHA-256 überein, oder ein gespeicherter Teil hat die falsche Größe. Der Server löscht den Upload. |
+| `invalid_request`     | 400 (405 bei falscher Methode)                  | Der Body oder ein Feld ist fehlerhaft.                                                                                                        |

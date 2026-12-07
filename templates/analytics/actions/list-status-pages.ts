@@ -12,6 +12,7 @@ export default defineAction({
     "List the current user's public status pages with their slug, title, published state, layout options, and included monitors.",
   schema: z.object({}),
   http: { method: "GET" },
+  mcpTool: "search",
   run: async () => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

@@ -2,6 +2,7 @@ import {
   orgMembers as distOrgMembers,
   organizations as distOrganizations,
 } from "@agent-native/core/org";
+import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -45,7 +46,6 @@ vi.mock(
 );
 
 vi.mock("../server/lib/design-versions.js", () => ({
-  cleanupPreparedDesignVersionCheckpoint: vi.fn(),
   persistPreparedDesignVersionCheckpoint: vi.fn(),
   prepareDesignVersionBeforeAgentEditInVersionLock: vi.fn(async () => null),
   snapshotDesignBeforeAgentEditInVersionLock: vi.fn(),
@@ -111,6 +111,7 @@ const design = {
 
 function makeChain(transaction: boolean) {
   let table: unknown;
+  let predicate: SQL;
   const chain: any = {
     from(nextTable: unknown) {
       table = nextTable;
@@ -119,7 +120,8 @@ function makeChain(transaction: boolean) {
     innerJoin() {
       return chain;
     },
-    where() {
+    where(condition: SQL) {
+      predicate = condition;
       return chain;
     },
     limit() {
@@ -149,7 +151,9 @@ function makeChain(transaction: boolean) {
               : [];
           }
           if (table === schema.designFiles) {
-            return transaction ? [file, otherFile] : [file];
+            if (!transaction) return [file];
+            const { params } = new PgDialect().sqlToQuery(predicate);
+            return [file, otherFile].filter((row) => params.includes(row.id));
           }
           if (table === schema.designs) return [design];
           if (table === schema.designShares) {
@@ -219,7 +223,6 @@ function makeDatabase() {
               data_operation_revisions: "{}",
               live_collaboration_enabled: false,
               project_type: "prototype",
-              design_system_id: null,
               created_at: "2026-09-19T00:00:00.000Z",
               updated_at: design.updatedAt,
               owner_email: design.ownerEmail,
@@ -334,14 +337,14 @@ describe("delete-file transactional access compatibility", () => {
       .filter((query) =>
         query?.sql.replaceAll('"', "").includes("public.settings"),
       );
-    expect(settingsQueries).toHaveLength(2);
+    expect(settingsQueries).toHaveLength(1);
     expect(settingsQueries.every((query) => !query?.sql.includes("?"))).toBe(
       true,
     );
-    expect(settingsQueries.map((query) => query?.params)).toEqual(
+    expect(settingsQueries[0]?.params).toEqual(
       expect.arrayContaining([
-        ["o:org-1:feature-flag:organization.cross-app-federation"],
-        ["feature-flag:organization.cross-app-federation"],
+        "o:org-1:feature-flag:organization.cross-app-federation",
+        "feature-flag:organization.cross-app-federation",
       ]),
     );
   });

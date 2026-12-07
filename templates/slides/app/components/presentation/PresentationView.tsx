@@ -37,7 +37,11 @@ import { trackSlidesRelay } from "@/lib/slides-relay-tracking";
 
 import type { DesignSystemData } from "../../../shared/api";
 import { normalizeSlideTransition } from "../../../shared/slide-transitions";
-import { openPresentChannel, type PresentMessage } from "./present-channel";
+import {
+  openPresentChannel,
+  presentChannelSupported,
+  type PresentMessage,
+} from "./present-channel";
 import {
   annotateBuildSteps,
   buildClickCount,
@@ -69,6 +73,7 @@ const NO_BUILD_STEPS: BuildSteps = { steps: [], unresolved: [] };
 interface PresentationViewProps {
   slides: Slide[];
   deckId: string;
+  exitTo?: string;
   startIndex?: number;
   aspectRatio?: AspectRatio;
   designSystem?: DesignSystemData;
@@ -81,6 +86,7 @@ interface PresentationViewProps {
 export default function PresentationView({
   slides,
   deckId,
+  exitTo,
   startIndex = 0,
   aspectRatio,
   designSystem,
@@ -287,10 +293,6 @@ export default function PresentationView({
   }, [nav.displayedIndex]);
   const visibleRawIndicesRef = useRef(visibleRawIndices);
   visibleRawIndicesRef.current = visibleRawIndices;
-  const deckIdRef = useRef(deckId);
-  deckIdRef.current = deckId;
-  const isSharedRef = useRef(isShared);
-  isSharedRef.current = isShared;
 
   // One atomic effect handles both cases so they can't race each other:
   // - A genuine deep link or deck switch (startIndex/deckId changed) reseeds
@@ -410,11 +412,10 @@ export default function PresentationView({
     [apply],
   );
 
-  const exit = useCallback(() => {
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    }
-    if (isShared) {
+  const navigateToExit = useCallback(() => {
+    if (exitTo) {
+      void navigate(exitTo);
+    } else if (isShared) {
       const token = deckId.replace("__shared__/", "");
       void navigate(`/share/${token}`);
     } else {
@@ -422,7 +423,17 @@ export default function PresentationView({
       const rawIndex = visibleRawIndicesRef.current[target] ?? target;
       void navigate(`/deck/${deckId}?slide=${rawIndex + 1}`);
     }
-  }, [navigate, deckId, isShared]);
+  }, [navigate, deckId, isShared, exitTo]);
+  const navigateToExitRef = useRef(navigateToExit);
+  navigateToExitRef.current = navigateToExit;
+
+  const exit = useCallback(() => {
+    enteredFullscreenRef.current = false;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+    navigateToExit();
+  }, [navigateToExit]);
 
   const channelRef = useRef<BroadcastChannel | null>(null);
   const postState = useCallback((index: number, buildStep: number) => {
@@ -471,6 +482,11 @@ export default function PresentationView({
   const openPresenterWindow = useCallback(() => {
     // Shared routes ignore `presenter=1`, so a window opened there shows no notes.
     if (isShared) return false;
+    // Without a channel the presenter window can neither follow nor drive this view.
+    if (!presentChannelSupported()) {
+      toast.error(t("editorToolbar.presenterViewUnsupported"));
+      return true;
+    }
     const url = new URL(window.location.href);
     url.searchParams.set("presenter", "1");
     url.searchParams.set(
@@ -548,14 +564,7 @@ export default function PresentationView({
     const handleFullscreenChange = () => {
       if (enteredFullscreenRef.current && !document.fullscreenElement) {
         enteredFullscreenRef.current = false;
-        if (isSharedRef.current) {
-          const token = deckIdRef.current.replace("__shared__/", "");
-          void navigate(`/share/${token}`);
-        } else {
-          const target = navRef.current.targetIndex;
-          const rawIndex = visibleRawIndicesRef.current[target] ?? target;
-          void navigate(`/deck/${deckIdRef.current}?slide=${rawIndex + 1}`);
-        }
+        navigateToExitRef.current();
       }
     };
     document.addEventListener("fullscreenchange", handleFullscreenChange);
@@ -632,7 +641,7 @@ export default function PresentationView({
 
     const exportPdf = async () => {
       try {
-        await exportDeckAsPdf(
+        const { sidecarSkipped } = await exportDeckAsPdf(
           pdfExportRequest.title,
           pdfExportRequest.slides,
           pdfExportRequest.aspectRatio,
@@ -644,6 +653,7 @@ export default function PresentationView({
             ...(isShared ? {} : { analytics: { deckId } }),
           },
         );
+        if (sidecarSkipped) toast.warning(t("editorExport.pdfSidecarSkipped"));
       } catch (error) {
         if (cancelled || abortController.signal.aborted) return;
         console.error("[slides] shared PDF export failed:", error);

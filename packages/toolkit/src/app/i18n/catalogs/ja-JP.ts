@@ -1,6 +1,26 @@
 import type { ToolkitAgentChatTranslation } from "../types.js";
 
 const messages: ToolkitAgentChatTranslation = {
+  "settingsOrg.inviteAdminExplanation":
+    "他のユーザーを招待できるのは管理者だけです。招待について管理者に相談するか、あなたも管理者にしてもらってください。",
+  "settingsOrg.onlyAdminsCanInvite": "管理者のみがメンバーを招待できる",
+  "settingsOrg.invitationPolicyInvalid":
+    "保存されている招待設定が無効なため、管理者のみ招待できます。設定を選択して修復してください。",
+  "settingsApiKeys.approvedOrigins": "承認済みオリジン",
+  "settingsApiKeys.originsHint":
+    "HTTPS オリジンを1行に1つ入力します。空欄では転送できません。ローカル HTTP は許可されます。",
+  "settingsApiKeys.invalidOrigins":
+    "HTTPS オリジンを1行に1つ正確に入力してください。",
+  "settingsApiKeys.editOrigins": "オリジンを編集",
+  "settingsApiKeys.originsSaved": "オリジンを保存しました",
+  "settingsApiKeys.originsCount_one": "承認済みオリジン {{count}} 件",
+  "settingsApiKeys.originsCount_other": "承認済みオリジン {{count}} 件",
+  "settingsApiKeys.noApprovedOrigins": "承認済みオリジンなし",
+  "extensions.cancel": "キャンセル",
+  "extensions.context": "コンテキスト",
+  "extensions.confirmAgentMessage":
+    "拡張機能のメッセージをエージェントに送信しますか？",
+  "extensions.sendToAgent": "エージェントに送信",
   "auth.logOutFailed": "ログアウトに失敗しました",
   "block.renderUnavailable": "このブロックは一時的に利用できません。",
   "block.loading": "ブロックを読み込み中です。",
@@ -34,10 +54,13 @@ const messages: ToolkitAgentChatTranslation = {
   "activity.groupLabel": "エージェントのアクティビティ",
   "activity.agents": "エージェントの連携",
   "activity.tasks": "エージェントのタスク",
+  "activity.tasksProgress": "{{total}}件中{{completed}}件完了",
   "agent.started": "作業を開始しました",
   "agent.resumed": "作業を再開しました",
   "agent.messaged": "メッセージを送信しました",
   "agent.delegated": "作業を委任しました",
+  "agent.working": "作業中",
+  "agent.workedFor": "{{duration}}作業しました",
   "agent.paused": "作業を一時停止しました",
   "agent.queued": "待機中",
   "agent.completed": "完了しました",
@@ -49,6 +72,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "時間切れになりました",
   "agent.failureReason.response": "使える結果がありません",
   "agent.closed": "終了しました",
+  "approvals.noApprovals": "承認なし",
+  "approvals.noApprovalsDescription":
+    "このアプリのチャットと、外部から接続したエージェントで、確認せずにアクションを実行します。ロックされたアクションは引き続き確認し、アクションが求める場合、外部エージェントは引き続きレビューページを経由します。",
+  "approvals.actionsTitle": "確認できるアクション",
+  "approvals.actionsDescription":
+    "このアプリのチャットで、実行前に確認するアクションを選びます。Claude Code など外部から接続したエージェントは、「承認なし」がオンでない限り引き続き確認します。",
+  "approvals.ask": "確認する",
+  "approvals.dontAsk": "確認しない",
+  "approvals.someCalls": "一部の呼び出しで確認",
+  "approvals.locked": "ロック中",
+  "approvals.lockedReason":
+    "アプリによりオフにできません。この操作に承認が必要なときは毎回確認します。",
+  "approvals.coveredByNoApprovals": "「承認なし」がオンの間は確認しません。",
+  "approvals.saveError":
+    "この選択を保存できませんでした。もう一度お試しください。",
+  "approvals.loadError": "アクションを読み込めませんでした。",
+  "approvals.retry": "再試行",
+  "approvals.empty": "このアプリには承認を求めるアクションがありません。",
+  "approvals.askLabel": "{{action}} の実行前に確認する",
   "approval.alwaysAllow": "常に許可",
   "approval.alwaysAllowHint":
     "この完全に同じコマンドを承認し、今後も常に許可します",
@@ -119,6 +161,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "まだ要約が表示されていません。再試行できますが、エージェントが処理中の可能性があります。",
   "onboarding.back": "戻る",
+  "onboarding.authSocialSignInLabel": "ホストでソーシャルサインインを設定する",
+  "onboarding.authSocialSignInDescription":
+    "Google サインインには、GOOGLE_SIGN_IN_CLIENT_ID と GOOGLE_SIGN_IN_CLIENT_SECRET、または GOOGLE_CLIENT_ID と GOOGLE_CLIENT_SECRET を設定してください。GitHub サインインには、GITHUB_CLIENT_ID と GITHUB_CLIENT_SECRET を設定してください。",
   "onboarding.chooseRole": "役割を選択",
   "onboarding.customizeRole": "あなた向けにカスタマイズしましょう。",
   "onboarding.roleQuestion": "あなたの役割に最も当てはまるものは？",
@@ -149,7 +194,7 @@ const messages: ToolkitAgentChatTranslation = {
   "onboarding.builderCredits": "Builder.io 無料クレジットに含まれるもの",
   "onboarding.builderIncludedFreeWithAccount":
     "Builder.io アカウントに無料で含まれます",
-  "onboarding.builderMonthlyCredits": "月間 60 Agent Credits",
+  "onboarding.builderMonthlyCredits": "毎日 15 の無料クレジット（月 60 まで）",
   "onboarding.builderIncludedFree": "無料で利用可能",
   "onboarding.builderMoreServices": "+ 他 {{count}} 件のサービス",
   "onboarding.builderLlmCredits": "LLM クレジット",
@@ -183,9 +228,10 @@ const messages: ToolkitAgentChatTranslation = {
   "onboarding.builderPrivacy": "プライバシーポリシー",
   "onboarding.builderConsentAnd": "および",
   "onboarding.builderExistingAccount": "Builder.io アカウントを持っています",
-  "onboarding.creditsTitle": "毎月 60 の無料 Agent Credits で試してみましょう",
+  "onboarding.creditsTitle":
+    "毎日 15 の無料クレジット（月 60 まで）で試してみましょう",
   "onboarding.creditsTitleClips":
-    "無料のビデオストレージと毎月 60 の Agent Credits で試してみましょう",
+    "無料のビデオストレージと毎日 15 のクレジット（月 60 まで）で試してみましょう",
   "onboarding.creditsActivate": "無料クレジットを有効化",
   "onboarding.creditsFinePrint":
     "無料の Builder.io アカウントが作成されます。続行することで、当社の",
@@ -232,6 +278,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io（無料）を使用するか、ご自身の S3 互換オブジェクトストレージを設定してください。",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io を使用",
   "onboarding.fileStorage.custom": "カスタムキーを使用",
+  "onboarding.fileStorage.setUp": "ストレージを設定",
   "onboarding.fileStorage.customDescription":
     "安定した公開URLを持つS3互換バケットを設定します。",
   "onboarding.capability.voiceInput.label": "音声入力",
@@ -276,6 +323,14 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "エージェント",
   "common.you": "あなた",
   "agentPanel.mode": "モード",
+  "agentPanel.hostChatFailed":
+    "チャットに送信できませんでした。もう一度お試しください。",
+  "agentPanel.hostChatDraft":
+    "このチャットは下書きを保持できません。チャットにリクエストを入力してください。",
+  "agentPanel.hostChatAttachments":
+    "このチャットはこれらの添付ファイルを受け取れません。",
+  "agentPanel.hostChatTextOnly":
+    "テキストのみ送信しました。このチャットは添付ファイルを受け取れません。",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "キーの範囲",
   "agentPanel.personalKeyScope": "個人",
@@ -440,6 +495,7 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.attachmentTooLarge": "ファイルが 8 MB を超えています",
   "composer.attachmentNotUtf8": "ファイルが UTF-8 テキストではありません",
   "composer.scrollToBottom": "一番下までスクロール",
+  "composer.skipToMessageBox": "メッセージ入力欄へ移動",
   "composer.suggestedPrompts": "おすすめのプロンプト",
   "composer.stopResponse": "応答を停止",
   "composer.subAgentReadOnly":
@@ -602,6 +658,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "接続済みエージェント",
   "mentions.sections.files": "ファイル",
   "mentions.sections.other": "その他",
+  "mentions.keyHintClose": "esc 閉じる",
+  "mentions.keyHintMove": "↑↓ 移動",
+  "mentions.keyHintPick": "↵ タグ付け",
   "mentions.skills": "スキル",
   "mentions.typeToSearch": "入力して検索...",
   "pastedText.characters": "{{formattedCount}} 文字",
@@ -612,6 +671,7 @@ const messages: ToolkitAgentChatTranslation = {
   "pastedText.remove": "貼り付けたテキストを削除",
   "pastedText.title": "貼り付けたテキスト",
   "voice.dictation.start": "音声入力（{{shortcut}}）",
+  "voice.dictation.startPlain": "音声入力",
   "voice.dictation.stopRecording": "録音を停止",
   "voice.dictation.transcribing": "文字起こし中…",
   "voiceMode.errors.channelDisconnected":
@@ -699,6 +759,8 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.errorPrefix": "エラー：{{message}}",
   "errorMessages.gatewayInternalError":
     "エージェントが応答する前にモデルゲートウェイで内部エラーが発生しました。少し待ってから再試行し、繰り返す場合は下のエラー ID を伝えてください。",
+  "errorMessages.modelRefusal":
+    "そのリクエストにはお応えできません。別の質問であればお手伝いできます。",
   "errorMessages.gatewayNoDetails":
     "モデルゲートウェイからエラーの詳細が返されず、チャットを復旧できませんでした。少し待ってから再試行し、繰り返し発生する場合は新しいチャットを開始してください。",
   "errorMessages.creditsLimitReached": "AIクレジットの上限に達しました。",
@@ -708,6 +770,8 @@ const messages: ToolkitAgentChatTranslation = {
     "ツールのスキーマが無効だったため、モデルは開始前にリクエストを拒否しました。無効なツールをスキップして再試行できます。",
   "errorMessages.malformedRequest":
     "モデルプロバイダーがこのリクエストを不正な形式として拒否したため、再試行されませんでした。再試行するか、繰り返し発生する場合は新しいチャットを開始してください。",
+  "errorMessages.requestNotRead":
+    "リクエストが大きすぎるか複雑すぎる（たとえばツールが多すぎる）ため、モデルはこのリクエストを読み取れず、再試行されませんでした。新しいチャットを開始するか、別のモデルを選んでください。",
   "errorMessages.requestTooLarge":
     "このリクエストはサーバーのサイズ上限を超えました（HTTP 413）。新しいチャットを開始するか、大きな添付ファイルや参照を削除して再試行してください。",
   "errorMessages.capabilityUnavailable":
@@ -716,6 +780,8 @@ const messages: ToolkitAgentChatTranslation = {
     "このアプリは、保存したプロンプトをまだ安全に再試行できません。アプリを更新してから、もう一度お試しください。",
   "errorMessages.runInterrupted": "エージェントは完了前に停止しました。",
   "errorMessages.runFailed": "エージェントの実行に失敗しました。",
+  "errorMessages.writeOutcomeUnknown":
+    "以前の試行ですでに変更が保存された可能性があり、結果を確認できなかったため、書き込み操作を繰り返す前に停止しました。再試行する前に、何が保存されたか確認してください。",
   "errorMessages.runUnverified":
     "このチャットはエージェントを追跡できなくなりました。エージェントはまだ実行中の可能性があります。再読み込みして進捗を確認してください。",
   "errorMessages.runSignedOut":
@@ -725,7 +791,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "モデルプロバイダーが、添付ファイルの形式またはサイズを理由に拒否しました。画像は小さい PNG、JPEG、GIF、WebP として書き出してください。文書は対応形式を使うか、関連するテキストを貼り付けてから、もう一度添付してください。",
   "errorMessages.noProviderConnected":
-    "LLM プロバイダーが接続されていません。設定 > エージェント > AI プロバイダーを開き、Builder.io（無料プランあり）を使用するか、プロバイダーキーを追加してください。",
+    "LLM プロバイダーが接続されていません。設定 > エージェント > AI プロバイダーを開き、Builder.io を接続するか、プロバイダーキーを追加してください。",
   "errorMessages.openBuilderSpaceSettings": "Builder スペース設定を開く",
   "errorMessages.providerAuthentication":
     "モデルプロバイダーが保存済みの API キーを拒否しました。設定 → 連携 → API キーでキーを更新してから再試行してください。",
@@ -735,6 +801,8 @@ const messages: ToolkitAgentChatTranslation = {
     "プロバイダーから HTML のエラーページが返されました。",
   "errorMessages.providerNetwork":
     "モデルプロバイダーに接続できませんでした。接続を確認して再試行してください。",
+  "errorMessages.emailVerificationRequired":
+    "接続されている AI プロバイダーのアカウントまたはスペースで、条件を満たすメールアドレスを認証してから再試行してください。",
   "errorMessages.providerRateLimit":
     "現在、モデルプロバイダーがこのチャットのリクエスト数を制限しています。少し待ってから再試行してください。",
   "errorMessages.providerTransientRejection":
@@ -767,6 +835,10 @@ const messages: ToolkitAgentChatTranslation = {
   "history.searching": "検索中...",
   "history.untitledChat": "チャット",
   "history.yesterday": "昨日",
+  "history.today": "今日",
+  "commandMenu.systemGroup": "アプリケーション",
+  "share.alreadyInvited": "招待済み",
+  "share.notInvitedToPage": "ページに招待されていません",
   "history.mine": "自分のチャット",
   "history.sharedWithYou": "共有されたチャット",
   "history.showAll": "すべて表示",
@@ -1262,7 +1334,7 @@ const messages: ToolkitAgentChatTranslation = {
     "この実行はもう続行できません。続けるにはメッセージを送信してください。",
   "errorMessages.invalidAttachmentNamed":
     "モデルプロバイダーは、形式またはサイズがサポートされていないため、{{name}} を拒否しました。画像はより小さい PNG、JPEG、GIF、または WebP として書き出してください。文書は対応形式を使うか、関連するテキストを貼り付けて再試行してください。",
-  "recovery.resendVerificationEmail": "確認メールを再送信",
+  "recovery.resendVerificationEmail": "アプリアカウントの確認メールを再送信",
   "recovery.sendingVerificationEmail": "送信中...",
   "recovery.verificationEmailRequested":
     "確認メールの送信をリクエストしました。受信トレイと迷惑メールフォルダーを確認してください。",
@@ -1337,6 +1409,8 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "必須",
   "secrets.searchKeys": "キーを検索...",
   "secrets.usePersonalKey": "代わりに個人用キーを使用",
+  "secrets.testing": "テスト中…",
+  "secrets.cannotCheckAlone": "このキーは単独では確認できません",
   "selection.attached": "選択範囲の {{formattedCount}} 文字を添付しました",
   "selection.attached_other":
     "選択範囲の {{formattedCount}} 文字を添付しました",
@@ -1502,6 +1576,7 @@ const messages: ToolkitAgentChatTranslation = {
   "share.public": "公開",
   "share.publicDescription": "リンクを知っているすべてのユーザーが閲覧可能",
   "share.remove": "削除",
+  "share.removeInvitee": "{{email}} を削除",
   "share.role": "役割",
   "share.searching": "検索中...",
   "share.share": "共有",
@@ -1525,6 +1600,10 @@ const messages: ToolkitAgentChatTranslation = {
     "新しいメンバーを含む、{{organization}} のすべてのユーザーが、これを開いて、メッセージやファイルなどを含むすべての内容を見られるようになります。この設定は後から変更できます。",
   "share.confirmOrganizationAction": "組織と共有",
   "share.confirmOrganizationSharing": "共有しています...",
+  "share.confirmPublicTitle": "リンクを知っている全員と共有しますか？",
+  "share.confirmPublicDescription":
+    "リンクを知っている人は、組織外の人も含め、これを開いて中身をすべて見られるようになります。この設定は後で変更できます。",
+  "share.confirmPublicAction": "一般公開する",
   "status.resuming": "再開中",
   "status.stillWorking": "処理を続けています",
   "status.thinking": "思考中",
@@ -1548,6 +1627,12 @@ const messages: ToolkitAgentChatTranslation = {
   "tool.askingAgent": "{{agent}} に問い合わせ中...",
   "tool.elapsed": "{{duration}} 経過",
   "tool.askingAgentFailed": "{{agent}} への問い合わせ中にエラーが発生しました",
+  "tool.agentApprovalTitle": "{{agent}} で承認が必要です",
+  "tool.agentApprovalReview": "{{agent}} で確認",
+  "tool.agentApprovalReturn":
+    "{{agent}} で承認してから、ここで続行してください。",
+  "tool.agentApprovalContinueMessage":
+    "{{agent}} で承認しました。続けてください。",
   "tool.failedWithoutDetails": "エラーの詳細はありません。",
   "tool.input": "入力",
   "tool.inputWithLabel": "入力 - {{label}}",
@@ -1637,6 +1722,31 @@ const messages: ToolkitAgentChatTranslation = {
   "featureFlags.builderCreditReferrals.name": "Builder クレジットの紹介",
   "featureFlags.builderCreditReferrals.description":
     "使用状況に接続済み Builder ワークスペースの紹介詳細を表示します。",
+  "featureFlags.scope.appliesTo": "適用範囲",
+  "featureFlags.scope.org": "この組織",
+  "featureFlags.scope.global": "すべての組織",
+  "featureFlags.scope.setForOrg": "この組織に設定",
+  "featureFlags.scope.setForGlobal": "すべての組織に設定",
+  "featureFlags.scope.overridesGlobal": "すべての組織のルールを上書き中",
+  "featureFlags.scope.overridesGlobalTooltip":
+    "この組織独自のルールが、すべての組織のルールに代わって適用されます。すべての組織のルール：{{audience}}。",
+  "featureFlags.scope.unreadable": "読み取れません",
+  "featureFlags.scope.enableForMeOrg": "この組織のルールにあなたを追加します",
+  "featureFlags.scope.enableForMeGlobal":
+    "すべての組織のルールにあなたを追加します",
+  "featureFlags.scope.turnOffOrg": "この組織でオフにする",
+  "featureFlags.scope.turnOffGlobal": "すべての組織でオフにする",
+  "featureFlags.scope.turnOffOrgTitle":
+    "この組織で {{name}} をオフにしますか？",
+  "featureFlags.scope.turnOffGlobalTitle":
+    "すべての組織で {{name}} をオフにしますか？",
+  "featureFlags.scope.turnOffOrgDescription":
+    "この組織のすべてのユーザーのアクセスがすぐに削除されます。新しいロールアウトは後で設定できます。",
+  "featureFlags.scope.turnOffGlobalDescription":
+    "独自のルールを持たないすべての組織で、アクセスがすぐに削除されます。新しいロールアウトは後で設定できます。",
+  "featureFlags.scope.summaryOrg": "この組織：{{audience}}。",
+  "featureFlags.scope.summaryGlobal": "すべての組織：{{audience}}。",
+  "featureFlags.scope.orgKeepsOwnRule": "この組織は独自のルールを維持します。",
   "usage.inviteFriends": "友だちを招待",
   "usage.inviteCredits":
     "友だちが登録すると Builder クレジットを {{amount}} 獲得できます。",
@@ -1953,6 +2063,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settings.storage.saveFailed": "ファイルストレージを保存できませんでした。",
   "settings.storage.clearFailed":
     "ストレージの認証情報を消去できませんでした。",
+  "settings.timezoneLoadFailed": "タイムゾーンを読み込めませんでした。",
   "settings.storage.loadFailed":
     "ファイルストレージの設定を読み込めませんでした。",
   "settings.storage.retry": "再試行",
@@ -2147,6 +2258,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.languageDescription":
     "すべてのデバイスに適用されます。",
   "settingsShell.account.appearance": "外観",
+  "settingsShell.account.theme": "カラーモード",
+  "settingsShell.account.themeSystem": "システム",
+  "settingsShell.account.themeLight": "ライト",
+  "settingsShell.account.themeDark": "ダーク",
   "settingsShell.account.themeFamily": "テーマ",
   "settingsShell.account.themeFamilyAgentNative": "Agent-Native",
   "settingsShell.account.themeFamilyOriginal": "アプリのオリジナルカラー",
@@ -2174,6 +2289,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.passwordSaved": "パスワードを更新しました",
   "settingsShell.account.photoError": "写真を更新できませんでした。",
   "settingsShell.account.photoUpdated": "写真を更新しました",
+  "settingsShell.account.photoRemoved": "写真を削除しました",
+  "settingsShell.account.removePhoto": "写真を削除",
+  "settingsShell.account.emailDeliveryUnavailable":
+    "ここではメール送信が設定されていません",
   "settingsShell.account.profilePhoto": "プロフィール写真",
   "settingsShell.account.requestCopyDescription":
     "管理者が本人確認を行い、対応します。",
@@ -2242,16 +2361,17 @@ const messages: ToolkitAgentChatTranslation = {
     "プレゼンテーション用に、このブラウザでサンプルデータを使用します。",
   "settingsShell.appGroup.labsFootnote":
     "これらの新しい不安定な機能にはバグがある可能性があります。",
+  "settingsShell.appGroup.labsHostDecided":
+    "この設定はあらかじめ決められているため、ここでは変更できません。",
   "settingsShell.appGroup.labsLoadError": "ラボを読み込めませんでした。",
   "settingsShell.appGroup.labsReadError":
     "保存された設定を読み込めませんでした。オンまたはオフを選んで設定し直してください。",
   "settingsShell.appGroup.labsSaveError":
     "{{lab}} を変更できませんでした。もう一度お試しください。",
+  "settingsShell.appGroup.labsShowAll": "すべてのLabs機能を表示",
+  "settingsShell.appGroup.labsUseDefault": "デフォルトを使用",
   "settingsShell.appGroup.mcpAbout":
     "{{app}} を Claude、ChatGPT、Cursor など、MCP に対応した AI アプリに接続します。接続したアプリは、あなたに代わって {{app}} で作業できます。アプリが見られるのは、あなたが見られるものだけです。",
-  "settingsShell.appGroup.mcpAppCards": "チャットアプリでのアプリカード",
-  "settingsShell.appGroup.mcpAppCardsDescription":
-    "MCP Apps に対応したチャットアプリ（Claude や ChatGPT など）で、ツールが操作できるカードを表示します。たとえば、編集して送信できるメールの下書きです。変更したら、チャットアプリでこのアプリを再接続してください。",
   "settingsShell.appGroup.mcpFootnote":
     "エージェント自身が使うツールについては、{{integrations}} を参照してください。",
   "settingsShell.appGroup.newAutomation": "新しい自動化",
@@ -2462,6 +2582,9 @@ const messages: ToolkitAgentChatTranslation = {
     "エージェントは追加されたアクセストークンを使うため、そのトークンで参照できるものを参照します。",
   "settingsShell.integrationDetail.accessToken": "アクセストークン",
   "settingsShell.integrationDetail.addAccessToken": "アクセストークンを追加",
+  "settingsShell.integrationDetail.tokenCheckFailed":
+    "保存済みのアクセストークンを確認できませんでした。",
+  "settingsShell.integrationDetail.tokenCheckRetry": "再試行",
   "settingsShell.integrationDetail.callout.adminNeeded":
     "管理者による設定が必要です",
   "settingsShell.integrationDetail.callout.adminNeededBody":
@@ -2771,6 +2894,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "設定メニューを開く",
   "settingsShell.page.apiKeys": "API キー",
   "settingsShell.page.appGeneral": "一般",
+  "settingsShell.page.approvals": "承認",
   "settingsShell.page.apps": "アプリ",
   "settingsShell.page.audit": "監査ログ",
   "settingsShell.page.auth": "認証",
@@ -2868,6 +2992,64 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.upload": "スキルファイルをアップロード",
   "settingsResources.skills.describePlaceholder":
     "プルリクエストのセキュリティ問題をレビューするスキル",
+  "settingsResources.skills.personalHint": "あなただけが持っているスキルです。",
+  "settingsResources.skills.orgHint":
+    "{{org}} の全員と共有されています。スイッチの切り替えはあなたにだけ反映されます。",
+  "settingsResources.skills.orgAdminHint":
+    "{{org}} の全員と共有されています。管理者として、各スキルを他のメンバーにどう適用するかを選べます。",
+  "settingsResources.skills.dispatchHint":
+    "Dispatch は、すべてのアプリで共有するスキルをワークスペースが保管する場所です。ここでオフにしても変わるのは {{app}} だけです。",
+  "settingsResources.skills.thisApp": "このアプリ",
+  "settingsResources.skills.forEveryone": "全員",
+  "settingsResources.skills.forYou": "あなた",
+  "settingsResources.skills.markRecommended": "推奨",
+  "settingsResources.skills.markRecommendedHint":
+    "誰かがオフにしない限りオンです。",
+  "settingsResources.skills.markOptional": "任意",
+  "settingsResources.skills.markOptionalHint":
+    "誰かがオンにしない限りオフです。",
+  "settingsResources.skills.markRequired": "必須",
+  "settingsResources.skills.markRequiredHint":
+    "全員に対してオンです。誰もオフにしたり、自分のバージョンを使ったりできません。",
+  "settingsResources.skills.recommendedBy": "{{org}} の推奨",
+  "settingsResources.skills.requiredBy": "{{org}} の必須スキル",
+  "settingsResources.skills.requiredHidesOwn":
+    "使用されていません: {{org}} は全員に共有版の使用を求めています",
+  "settingsResources.skills.optionalOff": "任意：オンにするまでオフです",
+  "settingsResources.skills.optionalOn": "任意：あなたがオンにしました",
+  "settingsResources.skills.switchedOffOn": "{{date}} にあなたがオフにしました",
+  "settingsResources.skills.alwaysOn": "常にオン",
+  "settingsResources.skills.requiredLockHint":
+    "{{org}} の必須スキルのため、常にオンです",
+  "settingsResources.skills.dispatchClash":
+    "Dispatch にも {{name}} があります。エージェントはこちらを使い、Dispatch のものはスキップします。両方使うには、どちらかの名前を変更してください。",
+  "settingsResources.skills.dispatchClashRequired":
+    "Dispatch の {{name}} は必須なので、エージェントはそちらを使い、こちらはスキップします。両方使うには、どちらかの名前を変更してください。",
+  "settingsResources.skills.choicesLoadFailed":
+    "どのスキルがオンになっているかを読み込めなかったため、スイッチを非表示にしています。ページを再読み込みしてもう一度お試しください。",
+  "settingsResources.skills.requireChecking": "影響を受ける人を確認しています…",
+  "settingsResources.skills.requireCountsFailed":
+    "影響を受ける人を確認できませんでした。",
+  "settingsResources.skills.requireTitle": "{{name}} を必須にしますか？",
+  "settingsResources.skills.makeRequired": "必須にする",
+  "settingsResources.skills.switchFailed":
+    "{{name}} の選択を保存できませんでした。",
+  "settingsResources.skills.markFailed":
+    "{{name}} の適用方法を変更できませんでした。",
+  "settingsResources.skills.addForMe": "自分用に追加",
+  "settingsResources.skills.addForEveryone": "全員用に追加",
+  "settingsResources.skills.offFor_other": "{{count}} 人中 {{off}} 人がオフ",
+  "settingsResources.skills.onFor_other": "{{count}} 人中 {{on}} 人がオン",
+  "settingsResources.skills.ownVersions_other":
+    "{{count}} 人が自分のバージョンを使用",
+  "settingsResources.skills.requireTurnsBackOn_other":
+    "オフにしていた {{count}} 人に対して再びオンになります。",
+  "settingsResources.skills.requireTurnsOn_other":
+    "オンにしていなかった {{count}} 人に対してオンになります。",
+  "settingsResources.skills.requireOwnVersions_other":
+    "自分のバージョンを持つ {{count}} 人には、代わりに {{org}} のテキストが使われます。各自のバージョンは保持され、後で変更すれば元に戻ります。",
+  "settingsResources.skills.requireOwnVersionsDispatch_other":
+    "自分のバージョンを持つ {{count}} 人には、代わりに Dispatch のテキストが使われます。各自のバージョンは保持され、後で変更すれば元に戻ります。",
   "settingsResources.files.empty":
     "ファイルを追加して、エージェントにより多くのコンテキストを与えましょう。",
   "settingsResources.files.emptyTitle": "ファイルはまだありません",
@@ -2930,6 +3112,19 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsInfra.whyImages": "スライドとデザインの画像を生成します。",
   "settingsInfra.whyEmbeddings":
     "セマンティック検索を改善します。キーワード検索はこれがなくても使えます。",
+  "settingsInfra.semanticSearch": "セマンティック検索",
+  "settingsInfra.semanticSearchOn":
+    "言葉だけでなく意味でもページを見つけます。ページのテキストと検索語は埋め込みのプロバイダーに送信されます。",
+  "settingsInfra.semanticSearchOff":
+    "オフ。検索は言葉の一致だけで、ページのテキストは埋め込みのプロバイダーに送信されません。",
+  "settingsInfra.semanticSearchUnknown":
+    "セマンティック検索がオンかどうかを読み取れませんでした。",
+  "settingsInfra.semanticSearchTurnedOn":
+    "セマンティック検索をオンにしました。既存のページはバックグラウンドでインデックスされます。",
+  "settingsInfra.semanticSearchTurnedOff":
+    "セマンティック検索をオフにしました。保存されていたページのベクトルは削除されました。",
+  "settingsInfra.semanticSearchSaveFailed":
+    "セマンティック検索を変更できませんでした。",
   "settingsInfra.designSystem": "デザインシステムインテリジェンス",
   "settingsInfra.whyDesignSystem":
     "生成したスライドとデザインをブランドに沿わせます。",
@@ -3107,6 +3302,45 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptReconnect": "再接続",
   "settingsModel.chatgptSelectAccount": "ChatGPTアカウント",
   "settingsModel.chatgptUsageLimit": "ChatGPTプランの使用上限に達しました。",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "コメントで Claude Code と Codex をメンションできます。T3 Code を通じて、あなたのコンピューター上で、あなた自身のプランで動作します。",
+  "settingsModel.t3CodeConnect": "接続",
+  "settingsModel.t3CodeReadOnly": "読み取り専用",
+  "settingsModel.t3CodeCanStart": "スレッドを開始可能",
+  "settingsModel.t3CodeReadOnlyHint":
+    "読み取り専用ではスレッドを開始できません。再接続して Supervised 以上を選ぶと、エージェントが返信できます。",
+  "settingsModel.t3CodeNoAgents":
+    "T3 Code に Claude Code も Codex もサインインしていません。",
+  "settingsModel.t3CodeSignInAgain":
+    "{{date}} に T3 から再サインインを求められます。",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code がこのサインインを終了しました。再接続すると、もう一度エージェントをメンションできます。",
+  "settingsModel.t3CodeUnreachable":
+    "T3 Code に接続できません。起動していること、このコンピューターで T3 Connect がオンになっていることを確認してください。",
+  "settingsModel.t3CodeDialogTitle": "T3 Code を接続",
+  "settingsModel.t3CodeDialogDescription":
+    "メンションはあなたのコンピューター上の T3 Code に送られます。Claude Code と Codex のサインイン情報はそこに残り、このアプリからは見えません。",
+  "settingsModel.t3CodeDialogStep1":
+    "エージェントを動かすコンピューターの T3 Code で Settings › Sharing & access を開き、Use in another app (MCP)、Something else… の順に選んで URL をコピーします。",
+  "settingsModel.t3CodeDialogStep2":
+    "ここに貼り付けます。このアプリがコンピューターに届くよう、T3 Connect をオンにしておく必要があります。",
+  "settingsModel.t3CodeAddressLabel": "T3 Code の MCP URL",
+  "settingsModel.t3CodeAccessHint":
+    "次に、このアプリに何を許可するかを T3 Code が尋ねます。エージェントが返信できるよう Supervised 以上を選んでください。",
+  "settingsModel.t3CodeContinue": "T3 Code へ進む",
+  "settingsModel.t3CodeChecking": "確認中…",
+  "settingsModel.t3CodeAddressHttp":
+    "T3 Connect の https アドレスを使ってください。http のアドレスではサインインを完了できません。",
+  "settingsModel.t3CodeAddressInvalid":
+    "Web アドレスではありません。T3 Code の Copy MCP URL でコピーしてください。",
+  "settingsModel.t3CodeAddressNotMcp":
+    "アドレスは /mcp で終わる必要があります。T3 Code の Copy MCP URL でコピーしてください。",
+  "settingsModel.t3CodeAddressUnreachable":
+    "そのアドレスで T3 Code に接続できません。T3 Code でこのコンピューターの T3 Connect をオンにし、Copy MCP URL のアドレスを使ってください。",
+  "settingsModel.t3CodeDisconnectTitle": "T3 Code の接続を解除しますか？",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code と Codex が @ メニューから消え、T3 Code にこのサインインの終了を依頼します。いつでも再接続できます。",
   "settingsModel.checkAgain": "もう一度確認",
   "settingsModel.checkedJustNow": "たった今確認しました。",
   "settingsModel.checkedOn": "{{date}} に確認しました。",
@@ -3314,7 +3548,7 @@ const messages: ToolkitAgentChatTranslation = {
   "message.responseFailed": "応答に失敗しました",
   "message.waitingForApproval": "承認待ち",
   "message.waitingForInput": "入力待ち",
-  "message.workSummaryFailedCount": "{{summary}}、{{count}} 件失敗",
+  "message.workSummaryFailedCount": "{{summary}}、失敗した試行: {{count}}",
   "message.taskStatusPending": "保留中",
   "message.taskStatusRunning": "実行中",
   "message.taskStatusCompleted": "完了",
@@ -3351,6 +3585,14 @@ const messages: ToolkitAgentChatTranslation = {
   "guided.other": "その他…",
   "guided.otherDescription": "伝えたい内容をエージェントに具体的に入力します。",
   "guided.recommended": "おすすめ",
+  "guided.question": "質問",
+  "guided.questionProgress": "{{current}}/{{total}}",
+  "guided.questionProgressLabel": "{{total}}問中{{current}}問目",
+  "guided.ownResponse": "または自分で回答を入力",
+  "guided.next": "次へ",
+  "guided.send": "送信",
+  "guided.dismiss": "質問を閉じる",
+  "guided.chooseFiles": "ファイルを選択…",
   "guided.typeAnswer": "回答を入力…",
   "guided.typeCustomAnswer": "独自の回答を入力…",
   "guided.dropFiles": "ここにファイルをドラッグするか、",
@@ -3378,6 +3620,7 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpApps.openInNewTab": "新しいタブで開く",
   "mcpApps.initFailed": "MCP アプリを初期化できませんでした。",
   "mcpApps.readOnly": "この保存済み MCP アプリは読み取り専用です。",
+  "markdown.opensInNewTab": "(新しいタブで開きます)",
   "iframeEmbed.blocked": "埋め込みがブロックされました",
   "iframeEmbed.missingSrc": "ソースがありません",
   "iframeEmbed.crossOrigin": "別オリジンの URL は許可されていません",
@@ -3388,6 +3631,10 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showMoreLines": "さらに {{count}} 行を表示",
   "toolCells.partial": "一部",
   "toolCells.timedOut": "タイムアウトしました",
+  "toolCells.exitCode": "終了コード {{code}}",
+  "toolCells.copyOutput": "出力をコピー",
+  "toolCells.lineAdded": "追加",
+  "toolCells.lineRemoved": "削除",
   "codeRequired.requestFailed": "リクエストに失敗しました ({{status}})",
   "chatFirst.chats": "チャット",
   "chatFirst.noChats": "まだチャットはありません。",
@@ -3505,6 +3752,7 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.noCommands": "コマンドはありません",
   "mentions.noMatches": "一致する項目はありません",
   "queue.dragToReorder": "ドラッグして並べ替え",
+  "queue.attachedImage": "添付画像",
   "queue.moveUp": "上へ移動",
   "queue.moveDown": "下へ移動",
   "queue.movedToPosition": "{{count}} 件中 {{position}} 番目に移動しました",
@@ -3524,9 +3772,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "デフォルトのモデルを使用",
   "composer.modelDescription.claude-opus-5-5":
     "複雑な作業に最も高性能な Claude モデル",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "複雑な推論に最も高性能な GPT モデル",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "複雑な作業に最も高性能な Gemini モデル",
   "composer.modelDescription.claude-sonnet-5-5":
     "日常の作業に速度と性能のバランスが取れたモデル",
@@ -3536,7 +3784,7 @@ const messages: ToolkitAgentChatTranslation = {
     "短いタスク向けの最速の Claude モデル",
   "composer.modelDescription.gpt-6-luna":
     "日常タスク向けの高速で低コストな GPT モデル",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "日常タスク向けの高速な Gemini モデル",
   "composer.modelDescription.gpt-5-4-mini": "小型で低コストな GPT モデル",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -3563,6 +3811,10 @@ const messages: ToolkitAgentChatTranslation = {
   "workSteps.readPagesOther": "{{count}} 件のページを読み込み",
   "workSteps.fetchedOne": "1 件の URL を取得",
   "workSteps.fetchedOther": "{{count}} 件の URL を取得",
+  "workSteps.sourcesOne": "1 件のソースを使用",
+  "workSteps.sourcesOther": "{{count}} 件のソースを使用",
+  "workSteps.frameworkFrames": "フレームワークのフレーム {{count}} 件",
+  "workSteps.copyStackTrace": "スタックトレースをコピー",
   "workSteps.readFilesOne": "1 件のファイルを読み込み",
   "workSteps.readFilesOther": "{{count}} 件のファイルを読み込み",
   "workSteps.editedOne": "1 件のファイルを編集",
@@ -3580,6 +3832,26 @@ const messages: ToolkitAgentChatTranslation = {
   "workSteps.editing": "ファイルを編集中",
   "workSteps.runningCommands": "コマンドを実行中",
   "workSteps.runningActions": "アクションを実行中",
+  "workSteps.sourcesUsed": "使用: {{sources}}",
+  "workSteps.sourcesSeparator": "、",
+  "workSteps.sourcesDocumentsOne": "1 件のページ",
+  "workSteps.sourcesDocumentsOther": "{{count}} 件のページ",
+  "workSteps.sourcesWebOne": "1 件のウェブページ",
+  "workSteps.sourcesWebOther": "{{count}} 件のウェブページ",
+  "workSteps.sourcesFilesOne": "1 件のファイル",
+  "workSteps.sourcesFilesOther": "{{count}} 件のファイル",
+  "workSteps.sourcesSearchesOne": "1 件の検索",
+  "workSteps.sourcesSearchesOther": "{{count}} 件の検索",
+  "workSteps.sourceRead": "読み込み",
+  "workSteps.sourceOpened": "表示",
+  "workSteps.sourceSearched": "検索",
+  "workSteps.sourceFailedRead": "{{name}} を読み込めませんでした",
+  "workSteps.sourceFailedOpen": "{{name}} を開けませんでした",
+  "workSteps.sourceFailedSearch": "{{name}} を検索できませんでした",
+  "workSteps.sourceFailedPage": "ページを読み込めませんでした",
+  "workSteps.sourceFailedFile": "ファイルを読み込めませんでした",
+  "workSteps.sourceFailedWeb": "ウェブページを開けませんでした",
+  "workSteps.sourceFailedSearchAny": "検索できませんでした",
   "composer.effortDefaultBadge": "おすすめ",
   "queue.itemBusy": "このメッセージはこの返信の後に送信されます。",
   "queue.itemBlocked":
@@ -3651,6 +3923,263 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.voiceChatSaveError":
     "音声チャットの設定を保存できませんでした。",
   "voice.dictation.cancelTranscription": "文字起こしをキャンセル",
+  "common.noData": "データがありません",
+  "common.rowsPerPage": "1ページあたりの行数:",
+  "dashboardMode.columnResizePersonal":
+    "ドラッグしてあなただけの列幅に変更します。ダブルクリックでリセットします。",
+  "dashboardMode.columnResizeShared": "ドラッグして全員の列幅を変更します",
+  "sessions.watchReplay": "リプレイを見る",
+  "sqlDashboard.calloutSeverityCritical": "重大",
+  "sqlDashboard.calloutSeverityInfo": "情報",
+  "sqlDashboard.calloutSeverityWarning": "警告",
+  "sqlDashboard.chartPointLimitFirst":
+    "{{total}} 件中、最初の {{shown}} 件のポイントを表示しています",
+  "sqlDashboard.chartPointLimitLast":
+    "{{total}} 件中、最後の {{shown}} 件のポイントを表示しています",
+  "sqlDashboard.chartPointLimitNewest":
+    "{{total}} 件中、最新の {{shown}} 件のポイントを表示しています",
+  "sqlDashboard.collapseDescription": "説明を折りたたむ",
+  "sqlDashboard.columnFormat": "形式",
+  "sqlDashboard.columnFormatCurrency": "通貨",
+  "sqlDashboard.columnFormatDate": "日付",
+  "sqlDashboard.columnFormatDuration": "所要時間（秒）",
+  "sqlDashboard.columnFormatNumber": "数値",
+  "sqlDashboard.columnFormatPercent": "パーセント",
+  "sqlDashboard.columnFormatText": "プレーンテキスト",
+  "sqlDashboard.columnHide": "列を非表示",
+  "sqlDashboard.columnName": "列名",
+  "sqlDashboard.columnRename": "列の名前を変更",
+  "sqlDashboard.columnResize": "列の幅を変更",
+  "sqlDashboard.columnShow": '"{{name}}" を表示',
+  "sqlDashboard.columnShowHidden": "非表示の列を表示",
+  "sqlDashboard.drilldownChartPoints": "グラフのデータポイント",
+  "sqlDashboard.drilldownNextPage": "グラフのデータポイントの次のページ",
+  "sqlDashboard.drilldownPageRange":
+    "全{{total}}件中{{start}}～{{end}}件を表示",
+  "sqlDashboard.drilldownPreviousPage": "グラフのデータポイントの前のページ",
+  "sqlDashboard.expandDescription": "説明を展開する",
+  "sqlDashboard.filterSeries": "Filter",
+  "sqlDashboard.funnelCompleted": "完了",
+  "sqlDashboard.funnelLeft": "アプリを離脱",
+  "sqlDashboard.funnelLeftHere": "ここでアプリを離脱",
+  "sqlDashboard.funnelMovedOn": "どちらもせずに次へ",
+  "sqlDashboard.funnelOptional": "任意",
+  "sqlDashboard.funnelShown": "{{count}} 人に表示",
+  "sqlDashboard.funnelShownLabel": "表示",
+  "sqlDashboard.funnelSkipped": "スキップ",
+  "sqlDashboard.hide": "Hide",
+  "sqlDashboard.metricComparisonBetter": "{{comparison}}（改善）",
+  "sqlDashboard.metricComparisonDown":
+    "{{period}}の{{previous}}から{{change}}減少",
+  "sqlDashboard.metricComparisonFlat": "{{period}}の{{previous}}から変化なし",
+  "sqlDashboard.metricComparisonNoChange": "変化なし",
+  "sqlDashboard.metricComparisonPoints": "{{value}}ポイント",
+  "sqlDashboard.metricComparisonPreviousPeriod": "前の期間",
+  "sqlDashboard.metricComparisonUp":
+    "{{period}}の{{previous}}から{{change}}増加",
+  "sqlDashboard.metricComparisonVs": "{{period}}との比較",
+  "sqlDashboard.metricComparisonWorse": "{{comparison}}（悪化）",
+  "sqlDashboard.multiColumnSortHelp":
+    "クリックして並べ替え。Shiftキーを押しながらクリックすると別の並べ替えを追加できます。",
+  "sqlDashboard.noXValue": "値なし",
+  "filters.filter": "フィルター",
+  "filters.toolbar": "フィルター",
+  "filters.clear": "クリア",
+  "filters.done": "完了",
+  "filters.back": "戻る",
+  "filters.apply": "適用",
+  "filters.copyLink": "リンクをコピー",
+  "filters.linkCopied": "リンクをコピーしました",
+  "filters.copyFailed": "リンクをコピーできませんでした",
+  "filters.activeRules": "適用中のルール: {{number}}",
+  "filters.matchSentence": "次のルールの{{mode}}に一致する{{items}}を表示",
+  "filters.modeAll": "すべて",
+  "filters.modeAny": "いずれか",
+  "filters.and": "かつ",
+  "filters.or": "または",
+  "filters.modeAllDescription": "すべてのルールに一致する必要あり (AND)",
+  "filters.modeAnyDescription": "1 つのルールに一致すれば OK (OR)",
+  "filters.switchMode": "ルールの組み合わせ方を変更",
+  "filters.groupSentence": "次のルールの{{mode}}に一致:",
+  "filters.addRule": "ルールを追加",
+  "filters.addGroup": "グループを追加",
+  "filters.removeRule": "ルールを削除",
+  "filters.removeGroup": "グループを削除",
+  "filters.removeChip": "{{label}} を削除",
+  "filters.groupChip": "（{{rules}}）",
+  "filters.noRules": "ルールはまだありません。追加すると一覧を絞り込めます。",
+  "filters.fieldValue": "{{field}}：{{value}}",
+  "filters.quoted": "「{{value}}」",
+  "filters.chipNot": "{{value}} 以外",
+  "filters.chipOperator": "{{operator}}：{{value}}",
+  "filters.chooseValue": "値を選択",
+  "filters.pickField": "フィールドを選択",
+  "filters.searchFieldsAndValues": "フィールドと値を検索…",
+  "filters.search": "検索…",
+  "filters.fields": "フィールド",
+  "filters.values": "値",
+  "filters.noFieldMatch": "「{{query}}」に一致するものはありません。",
+  "filters.noValueMatch":
+    "「{{query}}」という値はありません。フィルターでは既存の値だけを使えます。",
+  "filters.noValueMatchNoun":
+    "「{{query}}」という{{noun}}はありません。フィルターでは既存の{{nouns}}だけを使えます。",
+  "filters.noOptions": "選択できるものはまだありません。",
+  "filters.nobody": "なし（担当者なし）",
+  "filters.yes": "はい",
+  "filters.no": "いいえ",
+  "filters.typeValue": "値を入力",
+  "filters.enterNumber": "数値を入力",
+  "filters.exactDate": "日付を指定",
+  "filters.relativeRange": "相対的な期間",
+  "filters.startDate": "開始日",
+  "filters.endDate": "終了日",
+  "filters.dateBetween": "{{start}} – {{end}}",
+  "filters.dateTimeFormat": "YYYY-MM-DD または YYYY-MM-DD HH:MM",
+  "filters.op.is": "が次と一致",
+  "filters.op.isNot": "が次と不一致",
+  "filters.op.isAnyOf": "が次のいずれか",
+  "filters.op.isNoneOf": "が次のいずれでもない",
+  "filters.op.isEmpty": "が空",
+  "filters.op.isNotEmpty": "が空ではない",
+  "filters.op.hasAnyOf": "が次のいずれかを含む",
+  "filters.op.hasNoneOf": "が次のいずれも含まない",
+  "filters.op.hasNone": "が何もない",
+  "filters.op.hasSome": "が何かある",
+  "filters.op.contains": "が次を含む",
+  "filters.op.doesNotContain": "が次を含まない",
+  "filters.op.startsWith": "が次で始まる",
+  "filters.op.endsWith": "が次で終わる",
+  "filters.op.isOn": "が次の日",
+  "filters.op.isNotOn": "が次の日以外",
+  "filters.op.isBefore": "が次より前",
+  "filters.op.isAfter": "が次より後",
+  "filters.op.isOnOrBefore": "が次の日以前",
+  "filters.op.isOnOrAfter": "が次の日以降",
+  "filters.op.isWithin": "が次の期間内",
+  "filters.op.isBetween": "が次の間",
+  "filters.op.isMoreThan": "が次より大きい",
+  "filters.op.isLessThan": "が次より小さい",
+  "filters.op.isAtLeast": "が次以上",
+  "filters.op.isAtMost": "が次以下",
+  "filters.date.today": "今日",
+  "filters.date.yesterday": "昨日",
+  "filters.date.tomorrow": "明日",
+  "filters.date.this.day": "今日",
+  "filters.date.this.week": "今週",
+  "filters.date.this.month": "今月",
+  "filters.date.this.year": "今年",
+  "filters.date.past": "過去 {{duration}}",
+  "filters.date.next": "今後 {{duration}}",
+  "filters.date.direction.past": "過去",
+  "filters.date.direction.next": "今後",
+  "filters.views.notSaved": "未保存",
+  "filters.views.save": "保存",
+  "filters.views.saveForMe": "自分用に保存",
+  "filters.views.saveForEveryone": "全員用に保存",
+  "filters.views.onlyYou": "このビューは自分だけに表示されます。",
+  "filters.views.everyoneSees":
+    "このビューはワークスペースの全員に表示されます。",
+  "filters.views.update": "更新",
+  "filters.views.updateNamed": "「{{name}}」を更新",
+  "filters.views.shareWithEveryone": "全員と共有",
+  "filters.views.rename": "名前を変更",
+  "filters.views.delete": "削除",
+  "filters.views.deleteConfirm": "「{{name}}」を削除しますか？元に戻せません。",
+  "filters.views.cancel": "キャンセル",
+  "filters.views.name": "名前",
+  "filters.views.nameTaken": "「{{name}}」という名前のビューはすでにあります。",
+  "filters.views.nameRequired": "ビューに名前を付けてください。",
+  "filters.views.byAuthor": "作成者: {{name}}",
+  "filters.views.yours": "自分のビュー",
+  "filters.views.team": "全員と共有中",
+  "filters.views.menu": "{{name}} のオプション",
+  "filters.menu.title": "フィルター",
+  "filters.menu.where": "条件",
+  "filters.menu.either": "いずれか",
+  "filters.menu.both": "両方",
+  "filters.menu.allOf": "すべて",
+  "filters.menu.wholeGroup": "グループ全体",
+  "filters.menu.everyLine": "すべての行",
+  "filters.menu.joinLabel": "{{line}} の前の「{{word}}」。変更",
+  "filters.menu.theGroup": "グループ",
+  "filters.menu.nowWord": "「{{word}}」になりました",
+  "filters.menu.nowWordWhole": "{{scope}}で「{{word}}」になりました",
+  "filters.menu.boxEither": "グループ: いずれか 1 つに合えばよい",
+  "filters.menu.boxAll": "グループ: すべての行に合う必要がある",
+  "filters.menu.addFilter": "フィルターを追加",
+  "filters.menu.addGroup": "グループを追加",
+  "filters.menu.addToGroup": "グループに追加",
+  "filters.menu.already": "{{field}} はすでにフィルターです",
+  "filters.menu.closeLine": "このフィルターを閉じる",
+  "filters.menu.removeLine": "フィルターを削除: {{line}}",
+  "filters.menu.removed": "{{line}} を削除しました",
+  "filters.menu.cleared": "フィルターをクリアしました",
+  "filters.menu.moreFor": "{{line}} のその他の操作",
+  "filters.menu.moreForGroup": "このグループのその他の操作",
+  "filters.menu.turnIntoGroup": "グループにする",
+  "filters.menu.groupWith": "{{line}} とグループにする",
+  "filters.menu.takeOut": "グループから出す",
+  "filters.menu.takenOut": "グループから出しました",
+  "filters.menu.ungroup": "グループを解除",
+  "filters.menu.ungrouped": "グループを解除しました",
+  "filters.menu.removeGroup": "グループを削除",
+  "filters.menu.duplicated": "複製しました",
+  "filters.menu.dragHandle": "{{line}} をドラッグ",
+  "filters.menu.dragStart": "{{line}} を持ち上げました",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "{{line}} の前",
+  "filters.menu.dragEndOfList": "末尾",
+  "filters.menu.dragEndOfGroup": "グループの末尾",
+  "filters.menu.dragEnd": "{{line}} をドロップしました",
+  "filters.menu.dragCancel": "{{line}} を元の場所に戻しました",
+  "filters.menu.cantMoveThere":
+    "グループは 2 階層までのため、そこには移動できません",
+  "filters.menu.clear": "フィルターをクリア",
+  "filters.menu.remove": "削除",
+  "filters.menu.duplicate": "複製",
+  "filters.menu.none": "フィルターはありません。",
+  "settingsShell.appGroup.connectToYourAgent": "エージェントに接続",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude、ChatGPT、Codex、Cursor、CLI エージェントからこのアプリを開いて操作するためのワンクリックプロンプトを表示します。",
+  "settingsShell.appGroup.googleBrokerRevoke": "取り消す",
+  "settingsShell.appGroup.googleBrokerAccount": "Google アカウントを選択",
+  "settingsShell.appGroup.googleBrokerAllow": "ID の一覧表示を許可",
+  "settingsShell.appGroup.googleBroker": "アプリ間の Google アクセス",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "承認済みアプリが Dispatch 経由で Google サービスを使用できるようにします。",
+  "settingsShell.appGroup.googleSuiteConnect": "Googleを一度だけ接続",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "GmailまたはカレンダーをつなぐとMailとカレンダーの両方の権限をまとめて確認するため、同じGoogleアカウントで再ログインなしに両方を使えます。",
+  "googleServices.ready": "利用可能",
+  "googleServices.allow": "許可",
+  "googleServices.reconnect": "再接続",
+  "googleServices.retry": "再試行",
+  "googleServices.loadFailed": "Googleのアクセス状況を確認できませんでした。",
+  "connectAgent.pillLabel": "エージェントに接続",
+  "connectAgent.copiedLabel": "プロンプトをコピーしました",
+  "connectAgent.copyFailed": "プロンプトをコピーできませんでした",
+  "connectAgent.menuItem": "エージェントに接続",
+  "connectAgent.copiedToast":
+    "プロンプトをコピーしました — Claude、ChatGPT、Codex、またはエージェントに貼り付けてください",
+  "connectAgent.pillAriaLabel":
+    "このアプリをエージェントに接続するプロンプトをコピー",
+  "approvalsTab.askBeforeRowChanges": "エージェントが行を変更する前に確認する",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "エージェントはコレクションの行を変更する前に確認します。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "「承認なし」がオンのため、エージェントは確認しません。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "すべて既読にする",
+  "notifications.empty": "通知はまだありません。",
+  "notifications.browserPrompt":
+    "新しい通知をシステムのポップアップで受け取ります。",
+  "notifications.enableBrowser": "有効にする",
+  "notifications.dismiss": "通知を閉じる",
+  "notifications.unread_one": "未読 {{count}} 件",
+  "notifications.unread_other": "未読 {{count}} 件",
+  "notifications.severity.info": "情報",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "重大",
 };
 
 export default messages;

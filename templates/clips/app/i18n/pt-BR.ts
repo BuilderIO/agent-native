@@ -235,7 +235,6 @@ const messages = {
     spaces: "Espaços",
     meetings: "Reuniões",
     dictate: "Ditar",
-    fromContent: "Do Content",
     archive: "Arquivo",
     trash: "Lixeira",
     agent: "Agente",
@@ -292,10 +291,6 @@ const messages = {
     archive: {
       title: "Nenhuma gravação arquivada",
       body: "Clips arquivados ficam aqui até você querer trazê-los de volta.",
-    },
-    fromContent: {
-      title: "Nenhum envio do Content ainda",
-      body: "Os vídeos que você envia para uma página do Content são salvos aqui como Clips.",
     },
     trash: {
       title: "A lixeira está vazia",
@@ -391,6 +386,17 @@ const messages = {
     noAccess: "Você pode não ter acesso a este clipe.",
     backToLibrary: "Voltar à biblioteca",
     sharedWithYou: "Compartilhado com você",
+    motionCaptureRequested: "Captura de movimento solicitada",
+    captureTrackReported: "A faixa informa {{fps}} fps",
+    captureRateMeasured: "Medida: {{fps}} fps",
+    captureRateUnverified: "Taxa de quadros não verificada",
+    captureMarkers: "Marcadores de captura",
+    captureMarkerActionIntent: "Intenção da ação",
+    captureMarkerObservedEndpoint: "Resultado observado",
+    captureMarkerNote: "Nota",
+    captureMarkerUnmapped: "Não mapeado",
+    captureMarkerUncertainty: "±{{milliseconds}} ms",
+    seekToCaptureMarker: "Ir para {{label}} em {{timestamp}}",
     storageStillDisconnected: "O armazenamento ainda não está conectado",
     finishBuilderOrS3:
       "Use o armazenamento do Builder.io ou configure um armazenamento compatível com S3 e tente novamente.",
@@ -638,6 +644,8 @@ const messages = {
     them: "Eles",
     me: "Meu",
     regeneratingNotes: "Regenerando resumo",
+    notesAlreadyGenerating:
+      "Um resumo já está sendo gerado. Ele aparecerá aqui quando estiver pronto.",
     meetingRemoved: "Reunião removida",
     couldNotRemoveMeeting: "Não foi possível remover a reunião",
     couldNotLoadMeeting: "Não foi possível carregar esta reunião.",
@@ -676,6 +684,11 @@ const messages = {
       "Ele será retirado da transcrição, e o resumo, os itens de ação e a descrição do clipe serão recriados, mesmo que você tenha escrito essa descrição. Um título gerado também será recriado; o que você escolheu permanece. Os capítulos também serão excluídos.",
     couldNotRemoveEarlierAudio: "Não foi possível remover o áudio anterior",
     generateNotesFailed: "Não foi possível gerar o resumo. Tente novamente.",
+    notesSetupTitle: "Conecte o Builder.io para gerar o resumo",
+    notesSetupDescription:
+      "O Clips escreve o resumo e os itens de ação a partir da sua transcrição com o Builder.io, que inclui créditos gratuitos.",
+    notesBuilderFailed:
+      "O Builder.io está conectado, mas não retornou um resumo. Tente novamente.",
     attendee_one: "participante {{count}}",
     attendee_other: "participantes {{count}}",
     joinCall: "Participar da chamada",
@@ -727,6 +740,8 @@ const messages = {
     noMatches: "Nenhuma correspondência.",
     noTranscript: "Nenhuma transcrição ainda.",
     noTranscriptCaptured: "Nenhuma transcrição foi capturada.",
+    unreadableDescription:
+      "A transcrição salva está corrompida. Gerar novamente cria uma nova a partir do áudio do clipe.",
     partialTranscript:
       "Transcrição parcial: a gravação foi cortada, então parte pode estar faltando.",
     backupFailed:
@@ -810,6 +825,10 @@ const messages = {
     saveThumbnail: "Salvar miniatura",
   },
   shareDialog: {
+    enterPassword: "Digite uma senha",
+    showPassword: "Mostrar senha",
+    hidePassword: "Ocultar senha",
+    copyPassword: "Copiar senha",
     redactionsPendingTitle: "Conclua as ocultações antes de compartilhar",
     redactionsPendingBody:
       "Ocultações pendentes: {{count}}. Aplique-as no editor antes de compartilhar; o vídeo ainda contém o conteúdo original.",
@@ -1185,6 +1204,7 @@ const messages = {
     visibilityDescription:
       "Aplicada às gravações que você cria. Você pode alterá-la em qualquer gravação.",
     useOrgDefault: "Usar o padrão de {{org}} ({{visibility}})",
+    enforceOrgDefault: "Os membros não podem definir o próprio padrão",
     useDefault: "Usar o padrão ({{visibility}})",
     transcriptExport: "Exportação de transcrições",
     logoDescription:
@@ -1200,6 +1220,11 @@ const messages = {
     reconnect: "Reconectar",
     connectedAs: "Conectado como {{account}}",
     needsReconnect: "É preciso reconectar {{account}}.",
+    calendarsDescription:
+      "O Clips mostra as reuniões das agendas que você ativar.",
+    mainCalendar: "Agenda principal",
+    showCalendar: "Mostrar reuniões de {{calendar}}",
+    calendarsLoadFailed: "Não foi possível carregar as agendas desta conta.",
     disconnectFailed: "Não foi possível desconectar a agenda.",
     disconnectCalendarDescription:
       "O Clips deixa de sincronizar as próximas reuniões de {{account}}.",
@@ -1309,6 +1334,42 @@ const messages = {
     trackInDashboard: "Acompanhar em um painel",
     chooseDashboardAction: "Escolher painel",
   },
+  libraryFilters: {
+    source: "Origem",
+    sourceShort: "Origem",
+    sourceClips: "Gravado no Clips",
+    sourceContent: "Enviado de uma página do Content",
+    sourceAll: "Qualquer origem",
+    madeBy: "Criado por",
+    madeByPerson: "Uma pessoa",
+    madeByAgent: "Um agente",
+    created: "Data de criação",
+    sharing: "Compartilhamento",
+    sharingPrivate: "Privado",
+    sharingOrg: "Organização",
+    sharingPublic: "Público",
+    sharingShared: "Compartilhado com alguém",
+    sharingNotShared: "Não compartilhado com ninguém",
+    length: "Duração",
+    lengthUnder1m: "Menos de 1 minuto",
+    length1To5m: "De 1 a 5 minutos",
+    length5To20m: "De 5 a 20 minutos",
+    lengthOver20m: "Mais de 20 minutos",
+    tag: "Etiqueta",
+    tagOne: "etiqueta",
+    tagOther: "etiquetas",
+    transcript: "Transcrição",
+    transcriptYes: "Com transcrição",
+    transcriptNo: "Sem transcrição",
+    matchCount_one: "{{count}} clipe corresponde",
+    matchCount_many: "{{count}} de clipes correspondem",
+    matchCount_other: "{{count}} clipes correspondem",
+    showingWhere: "Mostrando clipes em que",
+    emptyTitle: "Nenhum clipe corresponde a estes filtros",
+    emptyBody: "Altere ou limpe os filtros para ver mais clipes.",
+    showAll: "Mostrar clipes de qualquer origem",
+    clear: "Limpar filtros",
+  },
   libraryGrid: {
     spaceRoot: "Raiz do espaço",
     libraryRoot: "Raiz da biblioteca",
@@ -1363,6 +1424,8 @@ const messages = {
     connectStorage:
       "Use o armazenamento do Builder.io (armazenamento e IA no plano gratuito) ou armazenamento compatível com S3 antes de unir gravações.",
     created: "Gravação unida criada",
+    timeout:
+      "A combinação das gravações excedeu o tempo limite. Tente gravações mais curtas ou tente novamente.",
     failed: "Falha ao unir gravações",
     noOtherRecordings: "Nenhuma outra gravação disponível.",
     combineOrder: "Ordem de combinação",
@@ -1427,6 +1490,21 @@ const messages = {
     unresolve: "Reabrir",
     delete: "Excluir",
     moreActions: "Mais ações para o comentário de {{author}}",
+    addEmoji: "Adicionar emoji",
+    mention: "Mencionar alguém",
+    noMatchingMembers: "Nenhum membro da organização correspondente.",
+    format: {
+      toolbar: "Formatação",
+      bold: "Negrito",
+      italic: "Itálico",
+      strike: "Tachado",
+      code: "Código",
+      link: "Inserir link",
+      linkField: "Endereço do link",
+      linkPlaceholder: "Cole um link",
+      applyLink: "Aplicar link",
+      removeLink: "Remover link",
+    },
   },
   shareMeeting: {
     pageTitle: "Notas da reunião · Clips",
@@ -1918,6 +1996,7 @@ const messages = {
       "Fix camera access or switch to Screen mode before recording.",
     captureSource: "Capture source",
     selectedSurface: "{{surface}} selected",
+    captureFrameRate: "Taxa de quadros da captura",
     change: "Change",
     audioAndCamera: "Audio & camera",
     audio: "Audio",
@@ -2066,6 +2145,7 @@ const messages = {
     freeClipsLeft_one: "{{count}} clipe grátis restante",
     freeClipsLeft_other: "{{count}} clipes grátis restantes",
     freeClipsLeft_many: "{{count}} clipes grátis restantes",
+    activateBuilder: "Ativar Builder.io",
     hostedClipsExhaustedTitle:
       "Conecte o Builder.io gratuitamente para continuar gravando",
     hostedClipsExhaustedDescription:
@@ -2274,6 +2354,12 @@ const messages = {
     flowOriginalTranscript: "Mostrar transcrição original",
     flowCleanupSkipped: "Ajuste do texto ignorado; texto original mantido",
     flowBacktrackSkipped: "Edição ignorada; texto reconhecido mantido",
+    flowAppleSpeechParakeetMissing: "Apple Speech · Parakeet não baixado",
+    flowAppleSpeechParakeetDownloading: "Apple Speech · Baixando o Parakeet",
+    flowAppleSpeechParakeetLoading: "Apple Speech · Carregando o Parakeet",
+    flowAppleSpeechParakeetBusy: "Apple Speech · Parakeet ocupado",
+    flowAppleSpeechParakeetFailed:
+      "Apple Speech · Falha ao carregar o Parakeet",
     flowCancelDictation: "Cancelar ditado",
     flowCopying: "Copiando a transcrição…",
     aiProcessed: "Processado por IA",
@@ -2412,7 +2498,6 @@ const messages = {
     goHome: "Ir para o início",
     testMic: "Testar microfone",
     archivePageTitle: "Arquivo · Clips",
-    fromContentPageTitle: "Do Content · Clips",
     openContentPage: "Abrir página",
     insightsPageTitle: "Informações · Clips",
     folderPageTitle: "Pasta · Clips",

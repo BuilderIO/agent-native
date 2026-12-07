@@ -110,6 +110,14 @@ Establece `AGENT_PROD_CODE_EXECUTION=sandboxed` o `AGENT_PROD_CODE_EXECUTION=tru
 
 El evaluador de producción de `run-code` usa QuickJS reforzado en lugar de un proceso hijo de Node. No es un contenedor de sistema operativo: las funciones de host siguen siendo capacidades de confianza y aplican autenticación y autorización, mientras el evaluador limita los recursos del código invitado y las llamadas al puente.
 
+### Orquestación de herramientas de solo lectura {#tool-orchestration}
+
+Tanto `sandboxed` como `trusted` registran `tool-orchestration` y `get-code-execution` junto a `run-code`. Las mismas herramientas están disponibles en desarrollo con el modo Code activado.
+
+Usa `tool-orchestration` para combinar y resumir varias lecturas sin devolver cada resultado intermedio al chat. A diferencia de `run-code`, solo llama a herramientas de solo lectura que cumplen los requisitos. Declara la acción con `readOnly: true`, una ruta HTTP `GET` que se interprete como de solo lectura o el efecto `"read"` de `planMode`. Se excluyen las acciones que requieren aprobación o establecen `agentTool: false`, `uiOnly: true`, `toolCallable: false` o `allowInPlanMode: false`. Usa las herramientas nativas para escribir. Para desactivar también las herramientas de base de datos integradas, configura `frameworkTools: { database: "off" }`.
+
+El sandbox de orquestación ofrece `toolSearch`, `toolCall`, `appAction`, `providerFetch`, `providerFetchAll`, `providerSearchAll`, `webFetch`, `webRead`, `workspaceRead`, `workspaceReadMeta`, `workspaceList`. Los límites predeterminados son 32 llamadas a herramientas secundarias, 60 segundos y 50.000 caracteres de salida. Los máximos son 128 llamadas, 120 segundos y 100.000 caracteres. Cada llamada a `providerFetchAll` admite hasta 20 páginas.
+
 ## Qué sigue
 
 - [**Actions: acceso y autorización**](/docs/actions-access-control) — los ejes de control de acceso por action que complementa el control a nivel de herramientas de esta página

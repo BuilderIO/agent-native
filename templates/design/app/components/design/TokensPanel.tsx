@@ -5,9 +5,43 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { parseCssColorExtended } from "@shared/color-utils";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import {
-  DESIGN_TOKEN_GROUPS,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/alert-dialog";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Empty,
+  EmptyActions,
+  EmptyDescription,
+  EmptyIcon,
+  EmptyTitle,
+} from "@agent-native/toolkit/ui/base-ui/empty";
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
   groupDesignTokens,
   tokenGroupForType,
   type DesignToken,
@@ -18,10 +52,10 @@ import {
 import {
   IconBorderRadius,
   IconBrush,
-  IconChevronDown,
-  IconChevronRight,
-  IconDownload,
+  IconFileImport,
   IconLetterCase,
+  IconGridDots,
+  IconArrowsSort,
   IconPalette,
   IconPlus,
   IconSearch,
@@ -29,27 +63,10 @@ import {
   IconSpacingHorizontal,
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
+import { useMemo, useRef, useState } from "react";
 
 import { LeftPanelHeader } from "@/components/design/editor/LeftPanelHeader";
 import { LeftPanelSearchField } from "@/components/design/editor/LeftPanelSearchField";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { reportDesignWriteFailure } from "@/lib/design-write-failure";
-import { cn } from "@/lib/utils";
 
 import {
   DESIGN_TOKEN_IMPORT_MAX_FILENAME_CHARS,
@@ -57,11 +74,11 @@ import {
   DESIGN_TOKEN_IMPORT_MAX_TOTAL_BYTES,
 } from "../../../shared/design-token-import-limits";
 import {
-  LAYER_ROW_GEOMETRY_CLASS,
-  LayerRowIndentSlots,
-  layerRowIndentCount,
-} from "./LayersPanel";
-import { TokenColorPicker } from "./TokenColorPicker";
+  TokensTree,
+  tokenDisplayName,
+  type TokenSort,
+  type TokenSortKey,
+} from "./TokensTree";
 
 interface IndexDesignTokensResult {
   designId: string;
@@ -213,210 +230,6 @@ function groupLabel(group: DesignTokenGroupName): {
   }
 }
 
-function TokenLeadingVisual({
-  type,
-  value,
-  name,
-  onColorCommit,
-}: {
-  type: DesignTokenType;
-  value: string;
-  /** Given for saved tokens: their swatch opens a color picker. */
-  name?: string;
-  onColorCommit?: (value: string) => Promise<void>;
-}) {
-  if (type === "color" && isColorValue(value)) {
-    return (
-      <span className="flex size-4 shrink-0 items-center justify-center">
-        {name && onColorCommit && parseCssColorExtended(value) ? (
-          <TokenColorPicker
-            name={name}
-            value={value}
-            onCommit={onColorCommit}
-          />
-        ) : (
-          <span
-            className="size-4 rounded-[3px] ring-1 ring-inset ring-border"
-            style={{ backgroundColor: value }}
-            aria-hidden
-          />
-        )}
-      </span>
-    );
-  }
-  const { Icon } = groupLabel(tokenGroupForType(type));
-  return <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />;
-}
-
-interface TokenRowProps {
-  token: DesignToken;
-  editing: boolean;
-  editDraft: string;
-  onDraftChange: (v: string) => void;
-  onCommit: () => void;
-  onStartEdit: () => void;
-  onCancelEdit: () => void;
-  onColorCommit: (cssVar: string, value: string) => Promise<void>;
-}
-
-function TokenRow({
-  token,
-  editing,
-  editDraft,
-  onDraftChange,
-  onCommit,
-  onStartEdit,
-  onCancelEdit,
-  onColorCommit,
-}: TokenRowProps) {
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (editing) {
-      inputRef.current?.focus();
-      inputRef.current?.select();
-    }
-  }, [editing]);
-
-  return (
-    <div
-      className={cn(
-        "group rounded-[4px]",
-        LAYER_ROW_GEOMETRY_CLASS,
-        editing
-          ? "bg-[var(--design-editor-selection-color)] text-foreground"
-          : "text-foreground/90 hover:bg-[var(--design-editor-layer-hover-color)] hover:text-foreground",
-      )}
-    >
-      <LayerRowIndentSlots count={layerRowIndentCount(1)} />
-      <div className="flex min-w-0 flex-1 items-center gap-2">
-        <TokenLeadingVisual
-          type={token.type}
-          value={token.value}
-          name={token.name}
-          onColorCommit={(value) => onColorCommit(token.cssVar, value)}
-        />
-        <button
-          type="button"
-          className="min-w-0 flex-1 cursor-default truncate bg-transparent p-0 text-left font-normal leading-4 text-foreground"
-          onClick={onStartEdit}
-          aria-label={`Edit ${token.name}`}
-          title={`${token.name} (${token.cssVar})`}
-        >
-          {token.name}
-        </button>
-        {editing ? (
-          <Input
-            ref={inputRef}
-            aria-label={`Token value for ${token.name}`}
-            value={editDraft}
-            onChange={(e) => onDraftChange(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") onCommit();
-              if (e.key === "Escape") onCancelEdit();
-            }}
-            onBlur={onCommit}
-            className="h-6 w-24 px-1 py-0 !text-[11px] font-mono md:!text-[11px]"
-          />
-        ) : (
-          <button
-            type="button"
-            className="max-w-[6rem] shrink-0 cursor-default truncate bg-transparent p-0 text-right font-mono leading-4 text-muted-foreground hover:text-foreground"
-            title={token.value}
-            aria-label={`Edit value for ${token.name}`}
-            onClick={onStartEdit}
-          >
-            {token.value}
-          </button>
-        )}
-      </div>
-    </div>
-  );
-}
-
-interface TokenGroupSectionProps {
-  section: DesignTokenGroup;
-  editingKey: string | null;
-  editDraft: string;
-  onStartEdit: (cssVar: string, currentValue: string) => void;
-  onDraftChange: (v: string) => void;
-  onCommit: () => void;
-  onCancelEdit: () => void;
-  draftRow?: React.ReactNode;
-  onColorCommit: (cssVar: string, value: string) => Promise<void>;
-}
-
-function TokenGroupSection({
-  section,
-  editingKey,
-  editDraft,
-  onStartEdit,
-  onDraftChange,
-  onCommit,
-  onCancelEdit,
-  draftRow,
-  onColorCommit,
-}: TokenGroupSectionProps) {
-  const [collapsed, setCollapsed] = useState(false);
-  const { label, Icon } = groupLabel(section.group);
-
-  return (
-    <div>
-      <button
-        type="button"
-        onClick={() => setCollapsed((c) => !c)}
-        aria-expanded={!collapsed}
-        className={cn(
-          "w-full cursor-default rounded-[4px] text-left text-foreground/90 outline-none hover:bg-[var(--design-editor-layer-hover-color)] hover:text-foreground focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]",
-          LAYER_ROW_GEOMETRY_CLASS,
-        )}
-      >
-        <LayerRowIndentSlots
-          count={layerRowIndentCount(0)}
-          control={
-            <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
-              {collapsed ? (
-                <IconChevronRight
-                  className="!size-3 rtl:-scale-x-100"
-                  strokeWidth={1.8}
-                />
-              ) : (
-                <IconChevronDown className="!size-3" strokeWidth={1.8} />
-              )}
-            </span>
-          }
-        />
-        <span className="flex min-w-0 flex-1 items-center gap-2">
-          <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-          <span className="min-w-0 flex-1 truncate font-normal leading-4 text-foreground">
-            {label}
-          </span>
-        </span>
-      </button>
-
-      {(!collapsed || draftRow) && (
-        <div>
-          {draftRow}
-          {!collapsed &&
-            section.tokens.map((token) => (
-              <TokenRow
-                key={token.cssVar}
-                token={token}
-                editing={editingKey === token.cssVar}
-                editDraft={editDraft}
-                onDraftChange={onDraftChange}
-                onCommit={onCommit}
-                onStartEdit={() => onStartEdit(token.cssVar, token.value)}
-                onCancelEdit={onCancelEdit}
-                onColorCommit={onColorCommit}
-              />
-            ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 function HeaderMenuTrigger({
   label,
   icon,
@@ -428,21 +241,25 @@ function HeaderMenuTrigger({
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <DropdownMenuTrigger asChild>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-8 cursor-pointer rounded-md text-foreground"
-            aria-label={label}
-            disabled={disabled}
-          >
-            {icon}
-          </Button>
-        </DropdownMenuTrigger>
+      <TooltipTrigger
+        render={
+          <MenuTrigger
+            render={
+              <IconButton
+                type="button"
+                variant="ghost"
+                color="gray"
+                aria-label={label}
+                disabled={disabled}
+                size="md"
+              />
+            }
+          />
+        }
+      >
+        {icon}
       </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
+      <TooltipPopup>{label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -475,12 +292,6 @@ const DRAFT_DEFAULT_VALUES: Record<MenuTokenType, string> = {
   opacity: "0.5",
 };
 
-interface TokenDraft {
-  type: MenuTokenType;
-  cssVar: string;
-  value: string;
-}
-
 function nextDraftCssVar(type: MenuTokenType, taken: Set<string>): string {
   let n = 1;
   while (taken.has(`--${type}-${n}`)) n += 1;
@@ -499,106 +310,40 @@ function AddTokenMenu({
   const label = t("designEditor.tokens.newToken");
   const pickedTypeRef = useRef<MenuTokenType | null>(null);
   return (
-    <DropdownMenu>
+    <Menu>
       <HeaderMenuTrigger
         label={label}
-        icon={<IconPlus className="size-4" />}
+        icon={<IconPlus />}
         disabled={disabled}
       />
-      <DropdownMenuContent
+      <MenuPopup
+        size="sm"
         align="end"
-        className="w-[220px]"
-        // The menu keeps focus trapped until its close animation ends, so the
-        // draft row is started only here; starting it from onSelect mounts the
-        // row while focus is still trapped and its value input never focuses.
-        onCloseAutoFocus={(event) => {
+        finalFocus={() => {
           const type = pickedTypeRef.current;
-          if (!type) return;
+          if (!type) return true;
           pickedTypeRef.current = null;
-          event.preventDefault();
           onPick(type);
+          return false;
         }}
       >
         {TOKEN_TYPE_MENU.map((section, index) => (
           <div key={section[0]}>
-            {index > 0 && <DropdownMenuSeparator />}
+            {index > 0 && <MenuSeparator />}
             {section.map((type) => (
-              <DropdownMenuItem
+              <MenuItem
                 key={type}
-                onSelect={() => {
+                onClick={() => {
                   pickedTypeRef.current = type;
                 }}
               >
                 {t(tokenTypeLabelKey(type))}
-              </DropdownMenuItem>
+              </MenuItem>
             ))}
           </div>
         ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
-function DraftTokenRow({
-  draft,
-  onChange,
-  onCommit,
-  onDiscard,
-}: {
-  draft: TokenDraft;
-  onChange: (draft: TokenDraft) => void;
-  onCommit: () => void;
-  onDiscard: () => void;
-}) {
-  const t = useT();
-  const valueRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    valueRef.current?.focus();
-    valueRef.current?.select();
-  }, [draft.type]);
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") onCommit();
-    if (event.key === "Escape") onDiscard();
-  };
-
-  return (
-    <div
-      className={cn(
-        "rounded-[4px] bg-[var(--design-editor-selection-color)] text-foreground",
-        LAYER_ROW_GEOMETRY_CLASS,
-      )}
-      onBlur={(event) => {
-        if (
-          !document.hasFocus() ||
-          event.currentTarget.contains(event.relatedTarget as Node | null)
-        ) {
-          return;
-        }
-        onCommit();
-      }}
-    >
-      <LayerRowIndentSlots count={layerRowIndentCount(1)} />
-      <div className="flex min-w-0 flex-1 items-center gap-2">
-        <TokenLeadingVisual type={draft.type} value={draft.value} />
-        <Input
-          aria-label={t("designEditor.tokens.cssVar")}
-          value={draft.cssVar}
-          onChange={(e) => onChange({ ...draft, cssVar: e.target.value })}
-          onKeyDown={handleKeyDown}
-          className="h-6 min-w-0 flex-1 px-1 py-0 font-mono !text-[11px] md:!text-[11px]"
-        />
-        <Input
-          ref={valueRef}
-          aria-label={t("designEditor.tokens.value")}
-          value={draft.value}
-          onChange={(e) => onChange({ ...draft, value: e.target.value })}
-          onKeyDown={handleKeyDown}
-          className="h-6 w-24 px-1 py-0 font-mono !text-[11px] md:!text-[11px]"
-        />
-      </div>
-    </div>
+      </MenuPopup>
+    </Menu>
   );
 }
 
@@ -611,6 +356,52 @@ type TokenImportRequest =
     }
   | { source: "paste"; text: string }
   | { source: "current-design" };
+
+function SortTokensMenu({
+  sort,
+  onSortChange,
+}: {
+  sort: TokenSort;
+  onSortChange: (sort: TokenSort) => void;
+}) {
+  const t = useT();
+  return (
+    <Menu>
+      <HeaderMenuTrigger
+        label={t("designEditor.tokens.sort.label")}
+        icon={<IconArrowsSort />}
+      />
+      <MenuPopup size="sm" align="end">
+        <MenuRadioGroup
+          value={sort.by}
+          onValueChange={(by) =>
+            onSortChange({ ...sort, by: by as TokenSortKey })
+          }
+        >
+          {(["stored", "name", "value", "type"] as const).map((by) => (
+            <MenuRadioItem key={by} value={by}>
+              {t(`designEditor.tokens.sort.${by}`)}
+            </MenuRadioItem>
+          ))}
+        </MenuRadioGroup>
+        <MenuSeparator />
+        <MenuRadioGroup
+          value={sort.direction}
+          onValueChange={(direction) =>
+            onSortChange({ ...sort, direction: direction as "asc" | "desc" })
+          }
+        >
+          <MenuRadioItem value="asc" disabled={sort.by === "stored"}>
+            {t("designEditor.tokens.sort.asc")}
+          </MenuRadioItem>
+          <MenuRadioItem value="desc" disabled={sort.by === "stored"}>
+            {t("designEditor.tokens.sort.desc")}
+          </MenuRadioItem>
+        </MenuRadioGroup>
+      </MenuPopup>
+    </Menu>
+  );
+}
 
 interface ImportTokensMenuProps {
   onImport: (request: TokenImportRequest) => Promise<ImportDesignTokensResult>;
@@ -628,7 +419,11 @@ function ImportTokensMenu({ onImport, isPending }: ImportTokensMenuProps) {
   const runImport = async (
     request: TokenImportRequest | (() => Promise<TokenImportRequest>),
   ) => {
-    const id = toast.loading(t("designEditor.tokens.importing"));
+    const id = toast.add({
+      type: "loading",
+      title: t("designEditor.tokens.importing"),
+      timeout: 0,
+    });
     try {
       const result = await onImport(
         typeof request === "function" ? await request() : request,
@@ -638,17 +433,18 @@ function ImportTokensMenu({ onImport, isPending }: ImportTokensMenuProps) {
         ? t(status.key, status.values)
         : t(status.key);
       if (result.importedCount > 0) {
-        toast.success(message, { id });
+        toast.add({ type: "success", title: message, id });
       } else {
-        toast.error(message, { id });
+        toast.add({ type: "error", title: message, id });
       }
     } catch (error) {
-      toast.error(
-        t("designEditor.tokens.importFailed", {
+      toast.add({
+        type: "error",
+        title: t("designEditor.tokens.importFailed", {
           message: error instanceof Error ? error.message : String(error),
         }),
-        { id },
-      );
+        id,
+      });
     }
   };
 
@@ -666,11 +462,17 @@ function ImportTokensMenu({ onImport, isPending }: ImportTokensMenuProps) {
     try {
       text = await navigator.clipboard.readText();
     } catch {
-      toast.error(t("designEditor.tokens.clipboardBlocked"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.tokens.clipboardBlocked"),
+      });
       return;
     }
     if (!text.trim()) {
-      toast.error(t("designEditor.tokens.clipboardEmpty"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.tokens.clipboardEmpty"),
+      });
       return;
     }
     void runImport({ source: "paste", text });
@@ -687,39 +489,36 @@ function ImportTokensMenu({ onImport, isPending }: ImportTokensMenuProps) {
 
   return (
     <>
-      <DropdownMenu>
+      <Menu>
         <HeaderMenuTrigger
           label={t("designEditor.tokens.import")}
-          icon={<IconDownload className="size-4" />}
+          icon={<IconFileImport />}
         />
-        <DropdownMenuContent align="end" className="w-[240px]">
-          <DropdownMenuItem
-            disabled={isPending}
-            onSelect={() => pickFiles(DTCG_ACCEPT)}
-          >
+        <MenuPopup size="sm" align="end">
+          <MenuItem disabled={isPending} onClick={() => pickFiles(DTCG_ACCEPT)}>
             {t("designEditor.tokens.importDtcg")}
-          </DropdownMenuItem>
-          <DropdownMenuItem
+          </MenuItem>
+          <MenuItem
             disabled={isPending}
-            onSelect={() => pickFiles(CSS_OR_TAILWIND_ACCEPT)}
+            onClick={() => pickFiles(CSS_OR_TAILWIND_ACCEPT)}
           >
             {t("designEditor.tokens.importCssOrTailwind")}
-          </DropdownMenuItem>
-          <DropdownMenuItem
+          </MenuItem>
+          <MenuItem
             disabled={isPending}
-            onSelect={() => void pasteFromClipboard()}
+            onClick={() => void pasteFromClipboard()}
           >
             {t("designEditor.tokens.importClipboard")}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem
             disabled={isPending}
-            onSelect={() => void runImport({ source: "current-design" })}
+            onClick={() => void runImport({ source: "current-design" })}
           >
             {t("designEditor.tokens.importFromDesign")}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuPopup>
+      </Menu>
       <input
         ref={fileInputRef}
         type="file"
@@ -808,13 +607,24 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
 
   const { data, isLoading, refetch } = useActionQuery<IndexDesignTokensResult>(
     "index-design-tokens",
-    { designId },
+    { designId, compact: true },
   );
 
   const queryClient = useQueryClient();
-  const tokensQueryKey = ["action", "index-design-tokens", { designId }];
+  const tokensQueryKey = [
+    "action",
+    "index-design-tokens",
+    { designId, compact: true },
+  ];
   const applyMutation = useActionMutation("apply-design-token-edit");
   const importMutation = useActionMutation("import-design-tokens");
+  const starterMutation = useActionMutation("apply-starter-tokens");
+  const renameMutation = useActionMutation("rename-design-token");
+  const deleteMutation = useActionMutation("delete-design-token");
+  const [deleteTarget, setDeleteTarget] = useState<{
+    cssVar: string;
+    message: string;
+  } | null>(null);
 
   const designIdRef = useRef(designId);
   designIdRef.current = designId;
@@ -822,27 +632,11 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const [editingKey, setEditingKey] = useState<string | null>(null);
-  const [editDraft, setEditDraft] = useState("");
-  const [tokenDraft, setTokenDraftState] = useState<TokenDraft | null>(null);
-  const tokenDraftRef = useRef<TokenDraft | null>(null);
-
-  // The draft row commits on blur, and Enter/Escape also unmount it; the ref
-  // makes the first of those win so a discarded draft is never saved.
-  const setTokenDraft = (draft: TokenDraft | null) => {
-    tokenDraftRef.current = draft;
-    setTokenDraftState(draft);
-  };
-
-  const startEdit = (cssVar: string, currentValue: string) => {
-    setEditingKey(cssVar);
-    setEditDraft(currentValue);
-  };
-
-  const cancelEdit = () => {
-    setEditingKey(null);
-    setEditDraft("");
-  };
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [sort, setSort] = useState<TokenSort>({
+    by: "stored",
+    direction: "asc",
+  });
 
   const applyTokenEdit = (
     cssVar: string,
@@ -886,7 +680,7 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
         edits: [{ cssVar, value }],
       })) as { resolvedCssVars?: Record<string, string> };
     } catch (error) {
-      reportDesignWriteFailure(error);
+      reportWriteFailure(error);
       // Rethrow so TokenColorPicker still resets its preview and logs.
       throw error;
     }
@@ -897,77 +691,124 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
     }
   };
 
-  const commitEdit = () => {
-    if (!editingKey || !editDraft.trim()) {
-      cancelEdit();
-      return;
-    }
-    const cssVar = editingKey;
-    const value = editDraft.trim();
-    cancelEdit();
+  const commitValue = (cssVar: string, value: string) => {
     applyTokenEdit(cssVar, value, {
-      onError: (error) => reportDesignWriteFailure(error),
+      onError: (error) => reportWriteFailure(error),
     });
   };
 
-  const startTokenDraft = (type: MenuTokenType) => {
+  const patchTokens = (update: (tokens: DesignToken[]) => DesignToken[]) =>
+    queryClient.setQueryData<IndexDesignTokensResult>(
+      tokensQueryKey,
+      (current) => {
+        if (!current) return current;
+        const tokens = update(current.tokens);
+        return {
+          ...current,
+          tokenCount: tokens.length,
+          groups: groupDesignTokens(tokens),
+          tokens,
+        };
+      },
+    );
+
+  const renameToken = async (cssVar: string, nextName: string) => {
+    const to = `--${nextName}`;
+    void queryClient.cancelQueries({ queryKey: tokensQueryKey, exact: true });
+    patchTokens((tokens) =>
+      tokens.map((token) =>
+        token.cssVar === cssVar
+          ? { ...token, cssVar: to, name: friendlyTokenName(to) }
+          : token,
+      ),
+    );
+    try {
+      await renameMutation.mutateAsync({ designId, from: cssVar, to });
+    } catch (error) {
+      toast.add({
+        type: "error",
+        title: t("designEditor.tokens.renameFailed", {
+          message: error instanceof Error ? error.message : String(error),
+        }),
+      });
+    }
+    void refetch();
+  };
+
+  const duplicateToken = (token: DesignToken) => {
+    const taken = new Set((data?.tokens ?? []).map((entry) => entry.cssVar));
+    let cssVar = `${token.cssVar}-copy`;
+    for (let n = 2; taken.has(cssVar); n += 1) {
+      cssVar = `${token.cssVar}-copy-${n}`;
+    }
+    patchTokens((tokens) => [
+      ...tokens,
+      { ...token, cssVar, name: friendlyTokenName(cssVar) },
+    ]);
+    applyTokenEdit(cssVar, token.value, {
+      type: token.type,
+      onError: (error) => {
+        patchTokens((tokens) =>
+          tokens.filter((entry) => entry.cssVar !== cssVar),
+        );
+        reportWriteFailure(error);
+      },
+    });
+  };
+
+  const deleteToken = async (cssVar: string, force: boolean) => {
+    try {
+      await deleteMutation.mutateAsync({
+        designId,
+        cssVar,
+        ...(force ? { force } : {}),
+      });
+      patchTokens((tokens) =>
+        tokens.filter((token) => token.cssVar !== cssVar),
+      );
+      void refetch();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (!force && /is used in/.test(message)) {
+        setDeleteTarget({ cssVar, message });
+        return;
+      }
+      toast.add({
+        type: "error",
+        title: t("designEditor.tokens.deleteFailed", { message }),
+      });
+    }
+  };
+
+  const addToken = (type: MenuTokenType) => {
     const taken = new Set((data?.tokens ?? []).map((token) => token.cssVar));
+    const cssVar = nextDraftCssVar(type, taken);
+    const value = DRAFT_DEFAULT_VALUES[type];
     setSearch("");
     setSearchOpen(false);
-    setTokenDraft({
-      type,
-      cssVar: nextDraftCssVar(type, taken),
-      value: DRAFT_DEFAULT_VALUES[type],
-    });
-  };
-
-  const commitTokenDraft = () => {
-    const draft = tokenDraftRef.current;
-    if (!draft) return;
-    setTokenDraft(null);
-    const value = draft.value.trim();
-    if (!draft.cssVar.trim() || !value) return;
-    const cssVar = normalizeCssVarName(draft.cssVar);
-    const pending: DesignToken = {
-      name: friendlyTokenName(cssVar),
-      cssVar,
-      value,
-      type: draft.type,
-      source: "Tweaks",
-    };
-    // Patch the current list rather than restoring a snapshot on failure: a
-    // snapshot would also undo any save that landed after this one started.
-    const updateTokens = (update: (tokens: DesignToken[]) => DesignToken[]) =>
-      queryClient.setQueryData<IndexDesignTokensResult>(
-        tokensQueryKey,
-        (current) => {
-          if (!current) return current;
-          const tokens = update(current.tokens);
-          return {
-            ...current,
-            tokenCount: tokens.length,
-            groups: groupDesignTokens(tokens),
-            tokens,
-          };
-        },
-      );
     void queryClient.cancelQueries({ queryKey: tokensQueryKey, exact: true });
-    updateTokens((tokens) => [
-      ...tokens.filter((token) => token.cssVar !== cssVar),
-      pending,
+    patchTokens((tokens) => [
+      ...tokens,
+      {
+        name: friendlyTokenName(cssVar),
+        cssVar,
+        value,
+        type,
+        source: "Tweaks",
+      },
     ]);
+    setRenamingId(cssVar);
     applyTokenEdit(cssVar, value, {
-      type: draft.type,
+      type,
       onError: (error) => {
-        updateTokens((tokens) =>
+        patchTokens((tokens) =>
           tokens.filter((token) => token.cssVar !== cssVar),
         );
         void refetch();
-        // A newer draft may be open by now; keep it rather than its edits.
-        if (!tokenDraftRef.current) setTokenDraft(draft);
-        toast.error(
-          t("designEditor.tokens.addFailed", { message: error.message }),
-        );
+        toast.add({
+          type: "error",
+          title: t("designEditor.tokens.addFailed", { message: error.message }),
+        });
       },
     });
   };
@@ -1007,25 +848,41 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
     return result;
   };
 
+  const applyStarterTheme = () => {
+    const requestDesignId = designId;
+    starterMutation.mutate(
+      { designId },
+      {
+        onSuccess: (response) => {
+          if (designIdRef.current !== requestDesignId) return;
+          void refetch();
+          if (response.resolvedCssVars && onTokensApplied) {
+            onTokensApplied(response.resolvedCssVars);
+          }
+          toast.add({
+            type: "success",
+            title: t("designEditor.tokens.starterApplied", {
+              count: response.importedCount,
+            }),
+          });
+        },
+        onError: (error) => {
+          toast.add({
+            type: "error",
+            title: t("designEditor.tokens.starterFailed", {
+              message: error.message,
+            }),
+          });
+        },
+      },
+    );
+  };
+
   const tokenCount = data?.tokenCount ?? 0;
   const showSearch = searchOpen || Boolean(search.trim());
   const query = search.trim().toLowerCase();
   const indexedGroups = data?.groups;
-  const draftGroup = tokenDraft ? tokenGroupForType(tokenDraft.type) : null;
-  const allGroups = useMemo(() => {
-    const indexed = indexedGroups ?? [];
-    if (
-      !draftGroup ||
-      indexed.some((section) => section.group === draftGroup)
-    ) {
-      return indexed;
-    }
-    return DESIGN_TOKEN_GROUPS.flatMap((group) =>
-      group === draftGroup
-        ? [{ group, tokens: [] }]
-        : indexed.filter((section) => section.group === group),
-    );
-  }, [indexedGroups, draftGroup]);
+  const allGroups = indexedGroups ?? [];
   const groups = useMemo(() => {
     if (!query) return allGroups;
     return allGroups
@@ -1045,116 +902,174 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
     window.requestAnimationFrame(() => searchInputRef.current?.focus());
   };
 
+  const nameProblemKey = (reason: "empty" | "invalid" | "taken") =>
+    `designEditor.tokens.nameError.${reason}` as const;
+
   return (
-    <div className="flex h-full flex-col overflow-hidden">
-      <LeftPanelHeader>
-        <span className="min-w-0 flex-1 truncate pl-2 !text-xs leading-4 text-muted-foreground">
-          {t("designEditor.tokens.count", { count: tokenCount })}
-        </span>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="size-8 cursor-pointer rounded-md text-foreground"
-              aria-label={t("designEditor.tokens.search")}
-              onClick={focusSearch}
-            >
-              <IconSearch className="size-4" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>{t("designEditor.tokens.search")}</TooltipContent>
-        </Tooltip>
+    <div className="flex h-full min-h-0 flex-col overflow-hidden">
+      <LeftPanelHeader
+        tone="muted"
+        density="compact"
+        title={
+          tokenCount > 0
+            ? t("designEditor.tokens.count", { count: tokenCount })
+            : t("designEditor.tokens.countNone")
+        }
+      >
+        {tokenCount > 0 ? (
+          <>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <IconButton
+                    type="button"
+                    variant="ghost"
+                    color="gray"
+                    size="md"
+                    aria-label={t("designEditor.tokens.search")}
+                    onClick={focusSearch}
+                  />
+                }
+              >
+                <IconSearch />
+              </TooltipTrigger>
+              <TooltipPopup>{t("designEditor.tokens.search")}</TooltipPopup>
+            </Tooltip>
+            <SortTokensMenu sort={sort} onSortChange={setSort} />
+          </>
+        ) : null}
         <ImportTokensMenu
           onImport={importTokens}
           isPending={importMutation.isPending}
         />
-        <AddTokenMenu onPick={startTokenDraft} disabled={!data} />
+        <AddTokenMenu onPick={addToken} disabled={!data} />
       </LeftPanelHeader>
 
-      {showSearch && (
-        <LeftPanelSearchField
-          ref={searchInputRef}
-          value={search}
-          placeholder={t("designEditor.tokens.search")}
-          onValueChange={setSearch}
-          onEscapeWhenEmpty={() => setSearchOpen(false)}
-        />
-      )}
+      <div className="flex min-h-0 flex-1 flex-col">
+        {showSearch && (
+          <LeftPanelSearchField
+            ref={searchInputRef}
+            value={search}
+            placeholder={t("designEditor.tokens.search")}
+            onValueChange={setSearch}
+            onEscapeWhenEmpty={() => setSearchOpen(false)}
+          />
+        )}
 
-      {/* Body */}
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-1">
         {isLoading && (
-          <div className="px-1.5">
+          <div>
             {[1, 2, 3, 4, 5].map((i) => (
-              <div
-                key={i}
-                className={cn(LAYER_ROW_GEOMETRY_CLASS, "gap-2")}
-                style={{ paddingInlineStart: i === 1 ? undefined : "58px" }}
-              >
-                <div className="size-4 shrink-0 animate-pulse rounded bg-muted/40" />
-                <div
-                  className="h-3 animate-pulse rounded bg-muted/40"
-                  style={{ width: `${40 + (i % 3) * 15}%` }}
-                />
+              <div key={i} className="flex h-8 items-center gap-2 px-4">
+                <div className="size-4 shrink-0">
+                  <Skeleton />
+                </div>
+                <div className="h-3" style={{ width: `${40 + (i % 3) * 15}%` }}>
+                  <Skeleton />
+                </div>
               </div>
             ))}
           </div>
         )}
 
         {!isLoading && !hasTokens && (
-          <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
-            <IconPalette className="size-6 text-muted-foreground/30" />
-            <p className="!text-[11px] leading-snug text-muted-foreground/60">
-              {t("designEditor.tokens.empty")}
-            </p>
-            <p className="text-[10px] text-muted-foreground/40">
+          <Empty>
+            <EmptyIcon>
+              <IconGridDots />
+            </EmptyIcon>
+            <EmptyTitle>{t("designEditor.tokens.empty")}</EmptyTitle>
+            <EmptyDescription>
               {t("designEditor.tokens.emptyHint")}
-            </p>
-          </div>
+            </EmptyDescription>
+            <EmptyActions>
+              <Button
+                size="md"
+                disabled={!data || starterMutation.isPending}
+                onClick={applyStarterTheme}
+              >
+                {t("designEditor.tokens.useStarter")}
+              </Button>
+              <Button
+                size="md"
+                variant="outline"
+                color="gray"
+                disabled={!data}
+                onClick={() => addToken("color")}
+              >
+                {t("designEditor.tokens.create")}
+              </Button>
+            </EmptyActions>
+          </Empty>
         )}
 
         {!isLoading && hasTokens && groups.length === 0 && (
-          <p className="px-3 py-8 text-center !text-[11px] text-muted-foreground">
+          <p className="type-body-small px-3 py-8 text-center text-fg-muted">
             {t("designEditor.tokens.noMatches")}
           </p>
         )}
 
         {!isLoading && groups.length > 0 && (
-          <div className="px-1.5">
-            {groups.map((section) => (
-              <TokenGroupSection
-                key={section.group}
-                section={section}
-                editingKey={editingKey}
-                editDraft={editDraft}
-                onStartEdit={startEdit}
-                onDraftChange={setEditDraft}
-                onCommit={commitEdit}
-                onCancelEdit={cancelEdit}
-                draftRow={
-                  tokenDraft && section.group === draftGroup ? (
-                    <DraftTokenRow
-                      draft={tokenDraft}
-                      onChange={setTokenDraft}
-                      onCommit={commitTokenDraft}
-                      onDiscard={() => setTokenDraft(null)}
-                    />
-                  ) : undefined
-                }
-                onColorCommit={commitTokenColor}
-              />
-            ))}
-          </div>
+          <TokensTree
+            groups={groups}
+            sort={sort}
+            groupMeta={groupLabel}
+            typeIcon={(type) => groupLabel(tokenGroupForType(type)).Icon}
+            isColor={(token) =>
+              token.type === "color" && isColorValue(token.value)
+            }
+            takenNames={
+              new Set(
+                (data?.tokens ?? []).map((token) =>
+                  tokenDisplayName(token.cssVar),
+                ),
+              )
+            }
+            renamingId={renamingId}
+            onRenamingChange={setRenamingId}
+            onRename={(cssVar, nextName) => void renameToken(cssVar, nextName)}
+            onNameInvalid={(reason) =>
+              toast.add({ type: "error", title: t(nameProblemKey(reason)) })
+            }
+            onValueCommit={commitValue}
+            onColorCommit={commitTokenColor}
+            onDuplicate={duplicateToken}
+            onDelete={(token) => void deleteToken(token.cssVar, false)}
+          />
         )}
       </div>
 
-      {/* Pending indicator */}
+      <AlertDialog
+        open={deleteTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null);
+        }}
+      >
+        <AlertDialogPopup>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {t("designEditor.tokens.deleteTitle")}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {deleteTarget?.message}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("home.cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (deleteTarget) void deleteToken(deleteTarget.cssVar, true);
+                setDeleteTarget(null);
+              }}
+            >
+              {t("designEditor.tokens.menu.delete")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogPopup>
+      </AlertDialog>
+
       {applyMutation.isPending && (
-        <div className="flex items-center gap-1.5 border-t border-border/60 px-3 py-1.5">
-          <span className="size-1.5 animate-pulse rounded-full bg-primary" />
-          <span className="text-[10px] text-muted-foreground">
+        <div className="flex items-center gap-1.5 border-t border-line-subtle px-3 py-1.5">
+          <Spinner />
+          <span className="type-caption text-fg-muted">
             {t("designEditor.tokens.applying")}
           </span>
         </div>

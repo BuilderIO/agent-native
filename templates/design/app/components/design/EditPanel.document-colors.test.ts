@@ -12,10 +12,7 @@ import {
   selectionColorTargets,
   selectionColorValues,
 } from "./edit-panel/document-colors";
-import {
-  extractDocumentColorPalette,
-  withCapturedSelectionColorScopeIdentities,
-} from "./EditPanel";
+import { withCapturedSelectionColorScopeIdentities } from "./EditPanel";
 import type { ElementInfo } from "./types";
 
 function fakeElement(computedStyles: Record<string, string>): ElementInfo {
@@ -80,76 +77,24 @@ describe("withCapturedSelectionColorScopeIdentities", () => {
   });
 });
 
-describe("extractDocumentColorPalette", () => {
-  it("collects hex colors from inline styles across multiple files", () => {
-    const palette = extractDocumentColorPalette([
-      {
-        id: "file-1",
-        content:
-          '<div style="color: #FF0000; background-color: #00ff00;"></div>',
-      },
-      {
-        id: "file-2",
-        content: '<span style="border-color:#0000FF;"></span>',
-      },
-    ]);
+// oracle-change: the document palette was removed with its picker section, so only the scanner cases that selection colors still exercise remain
+function extractDocumentColorPalette(
+  files: { id: string; content: string }[],
+): string[] {
+  const counts = new Map<string, number>();
+  for (const { id, content } of files) {
+    for (const { value, count = 1 } of selectionColorValues(
+      [],
+      [{ fileId: id, content, wholeDocument: true }],
+    )) {
+      const key = value.toUpperCase();
+      counts.set(key, (counts.get(key) ?? 0) + count);
+    }
+  }
+  return [...counts].sort((a, b) => b[1] - a[1]).map(([value]) => value);
+}
 
-    expect(palette).toEqual(
-      expect.arrayContaining(["#FF0000", "#00FF00", "#0000FF"]),
-    );
-    expect(palette).toHaveLength(3);
-  });
-
-  it("re-reads a file whose bytes changed under the same id and length", () => {
-    const red = '<div style="color: #FF0000;"></div>';
-    const green = '<div style="color: #00FF00;"></div>';
-    const other = { id: "file-2", content: '<p style="color: #0000FF;"></p>' };
-    const cache = new Map();
-    expect(
-      extractDocumentColorPalette(
-        [{ id: "file-1", content: red }, other],
-        undefined,
-        cache,
-      ),
-    ).toEqual(["#FF0000", "#0000FF"]);
-    expect(
-      extractDocumentColorPalette(
-        [{ id: "file-1", content: green }, other],
-        undefined,
-        cache,
-      ),
-    ).toEqual(["#00FF00", "#0000FF"]);
-    expect(extractDocumentColorPalette([other], undefined, cache)).toEqual([
-      "#0000FF",
-    ]);
-    expect([...cache.keys()]).toEqual(["file-2"]);
-  });
-
-  it("normalizes different formats of the same color to one deduped entry", () => {
-    const palette = extractDocumentColorPalette([
-      {
-        id: "file-1",
-        content:
-          '<div style="color: #ff0000;"></div><div style="color: rgb(255, 0, 0);"></div><div style="color: #f00;"></div>',
-      },
-    ]);
-
-    expect(palette).toEqual(["#FF0000"]);
-  });
-
-  it("parses colors out of <style> blocks, not just inline style attributes", () => {
-    const palette = extractDocumentColorPalette([
-      {
-        id: "file-1",
-        content:
-          "<style>.card { background: hsl(210, 50%, 50%); }</style><div class='card'></div>",
-      },
-    ]);
-
-    expect(palette).toHaveLength(1);
-    expect(palette[0]).toMatch(/^#[0-9A-F]{6}$/);
-  });
-
+describe("document color scanning", () => {
   it("does not treat var() fallbacks as authored document colors", () => {
     const content = `<style>
       body { background: var(--color-bg, #ffffff); color: var(--color-text, #111827); }
@@ -204,65 +149,6 @@ describe("extractDocumentColorPalette", () => {
         "#ff0000",
       ),
     ).toContain('fill="#ff0000"');
-  });
-
-  it("orders results by descending frequency (most-used colors first)", () => {
-    const palette = extractDocumentColorPalette([
-      {
-        id: "file-1",
-        content: [
-          '<div style="color:#111111;">',
-          '<div style="color:#111111;">',
-          '<div style="color:#111111;">',
-          '<div style="color:#222222;">',
-          '<div style="color:#222222;">',
-          '<div style="color:#333333;">',
-        ].join(""),
-      },
-    ]);
-
-    expect(palette).toEqual(["#111111", "#222222", "#333333"]);
-  });
-
-  it("skips fully transparent colors", () => {
-    const palette = extractDocumentColorPalette([
-      {
-        id: "file-1",
-        content:
-          '<div style="color: rgba(0,0,0,0); background: #ABCDEF;"></div>',
-      },
-    ]);
-
-    expect(palette).toEqual(["#ABCDEF"]);
-  });
-
-  it("caps results at the given limit, keeping the most frequent colors", () => {
-    const content = Array.from({ length: 30 }, (_, i) => {
-      const hex = i.toString(16).padStart(2, "0");
-      const repeats = 30 - i;
-      return `<div style="color:#${hex}${hex}${hex};">`.repeat(repeats);
-    }).join("");
-
-    const palette = extractDocumentColorPalette([{ id: "f", content }], 5);
-
-    expect(palette).toHaveLength(5);
-    expect(palette).toEqual([
-      "#000000",
-      "#010101",
-      "#020202",
-      "#030303",
-      "#040404",
-    ]);
-  });
-
-  it("returns an empty array for files with no colors", () => {
-    expect(
-      extractDocumentColorPalette([{ id: "f", content: "<div>hi</div>" }]),
-    ).toEqual([]);
-  });
-
-  it("handles an empty files list", () => {
-    expect(extractDocumentColorPalette([])).toEqual([]);
   });
 
   it("ignores unparseable color-shaped tokens without throwing", () => {
@@ -330,10 +216,6 @@ describe("extractDocumentColorPalette", () => {
     const content =
       '<style data-source="color:#0066ff>">.card { color:#0066ff }</style>';
 
-    expect(extractDocumentColorPalette([{ id: "file-1", content }])).toEqual([
-      "#0066FF",
-    ]);
-
     expect(
       replaceSelectionColorsInHtml(
         content,
@@ -350,9 +232,6 @@ describe("extractDocumentColorPalette", () => {
     const content =
       '<style>.card::before { content: "<style>"; color:#0066ff }</style>';
 
-    expect(extractDocumentColorPalette([{ id: "file-1", content }])).toEqual([
-      "#0066FF",
-    ]);
     expect(
       replaceSelectionColorsInHtml(
         content,
@@ -369,9 +248,6 @@ describe("extractDocumentColorPalette", () => {
     const content =
       '<style>.card::before { content: "<script>"; color:#0066ff }</style>';
 
-    expect(extractDocumentColorPalette([{ id: "file-1", content }])).toEqual([
-      "#0066FF",
-    ]);
     expect(
       replaceSelectionColorsInHtml(
         content,
@@ -387,9 +263,6 @@ describe("extractDocumentColorPalette", () => {
   it("uses HTML quote rules for style attributes", () => {
     const content = '<style data-x="\\">.card { color:#0066ff }</style>';
 
-    expect(extractDocumentColorPalette([{ id: "file-1", content }])).toEqual([
-      "#0066FF",
-    ]);
     expect(
       replaceSelectionColorsInHtml(
         content,
@@ -407,9 +280,6 @@ describe("extractDocumentColorPalette", () => {
       "<noscript><style>.noscript { color:#333333 }</style></noscript>" +
       "<style>.real { color:#0066ff }</style>";
 
-    expect(extractDocumentColorPalette([{ id: "file-1", content }])).toEqual([
-      "#0066FF",
-    ]);
     expect(
       replaceSelectionColorsInHtml(
         content,
@@ -459,19 +329,6 @@ describe("extractDocumentColorPalette", () => {
 
     expect(extractDocumentColorPalette([{ id: "file-1", content }])).toEqual([
       "#0066FF",
-    ]);
-  });
-
-  it("accepts browser-recovered raw-text closing tags", () => {
-    const content =
-      '<style>.real { color:#0066ff }</style foo><div style="color:#00ff00"></div>' +
-      '<style>.other { color:#ff00aa }</style/><div style="color:#ffffff"></div>';
-
-    expect(extractDocumentColorPalette([{ id: "file-1", content }])).toEqual([
-      "#0066FF",
-      "#00FF00",
-      "#FF00AA",
-      "#FFFFFF",
     ]);
   });
 

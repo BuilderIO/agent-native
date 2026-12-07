@@ -3,6 +3,36 @@
 All notable user-facing changes to Agent-Native Dispatch are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-11-29
+
+### Added
+
+- Allow Mail, Calendar, and Brain to list Google IDs from a connected Dispatch account when Cross-app Google access is enabled.
+
+## 2026-11-18
+
+### Added
+
+- New hosted signups now set up a Builder account automatically, so AI features are ready on first load.
+
+## 2026-11-13
+
+### Fixed
+
+- Fix a startup error when opening Dispatch.
+
+## 2026-11-09
+
+### Improved
+
+- More save failures now say why, such as being offline or lacking permission.
+
+## 2026-11-05
+
+### Improved
+
+- Failed saves now show a clear error message instead of failing silently.
+
 ## 2026-11-02
 
 ### Fixed

@@ -1616,7 +1616,13 @@ function buildOnboardingJourneyEventCtes(
     CASE WHEN NULLIF(e.session_id, '') IS NOT NULL THEN
       MAX(CASE WHEN e.event_name IN (${sqlNameList(JOURNEY_INTEGRATION_EVENT_NAMES)}) THEN 1 ELSE 0 END)
         OVER (PARTITION BY e.session_id)
-      ELSE 0 END AS has_standalone_setup
+      ELSE 0 END AS has_standalone_setup,
+    CASE WHEN NULLIF(e.session_id, '') IS NOT NULL THEN
+      MIN(lower(e.funnel_user_email)) OVER (PARTITION BY e.session_id)
+    END AS session_email_min,
+    CASE WHEN NULLIF(e.session_id, '') IS NOT NULL THEN
+      MAX(lower(e.funnel_user_email)) OVER (PARTITION BY e.session_id)
+    END AS session_email_max
   FROM onboarding_journey_identity_events e
 ), candidate_onboarding_events AS (
   SELECT e.*,
@@ -1657,6 +1663,8 @@ function buildOnboardingJourneyEventCtes(
     END AS session_id,
     e.timestamp, e.event_name, e.path, e.properties, e.template_name,
     e.template, e.app,
+    CASE WHEN e.session_email_min = e.session_email_max
+      THEN md5(e.session_email_min) END AS session_email_hash,
     CASE
       WHEN NULLIF(e.session_id, '') IS NOT NULL
         THEN CASE WHEN e.has_cohort = 1 THEN 'onboarding' ELSE 'standalone_setup' END
@@ -1704,7 +1712,29 @@ function buildOnboardingJourneyEventCtes(
 )
 `;
 }
-const ONBOARDING_JOURNEY_EVENTS_SUFFIX = `
+/**
+ * A number from the first six hex digits of an md5, written with functions
+ * both engines share. Summed over a read, it fingerprints the read's rows.
+ */
+function sqlMd5Prefix24(hashSql: string): string {
+  return [20, 16, 12, 8, 4, 0]
+    .map(
+      (shift, index) =>
+        `(strpos('0123456789abcdef', substr(${hashSql}, ${index + 1}, 1)) - 1) * ${2 ** shift}`,
+    )
+    .join("\n    + ");
+}
+
+// Every page also counts and fingerprints the whole read, so the caller can
+// tell whether separate OFFSET pages read the same rows in the same order. The
+// fingerprint covers the sort key and the session's email hash.
+const ONBOARDING_JOURNEY_EVENTS_SUFFIX = `, fingerprinted_journey_events AS (
+  SELECT e.*,
+    md5(COALESCE(e.journey_kind, '') || '|' || COALESCE(e.session_id, '')
+      || '|' || e.timestamp::text || '|' || e.id
+      || '|' || COALESCE(e.session_email_hash, '')) AS journey_row_hash
+  FROM journey_events e
+)
 SELECT e.id, e.session_id, e.timestamp::text AS timestamp, e.event_name, e.path,
   e.journey_kind,
   NULLIF(e.properties::jsonb ->> 'auth_user_id', '') AS auth_user_id,
@@ -1744,8 +1774,13 @@ SELECT e.id, e.session_id, e.timestamp::text AS timestamp, e.event_name, e.path,
   END AS attempt_id,
   NULLIF(e.properties::jsonb ->> 'event_alias_id', '') AS alias_id,
   NULLIF(e.properties::jsonb ->> 'sessionReplayId', '') AS session_replay_id,
-  NULLIF(e.properties::jsonb ->> 'sessionReplayStartedAt', '') AS session_replay_started_at
-FROM journey_events e
+  NULLIF(e.properties::jsonb ->> 'sessionReplayStartedAt', '') AS session_replay_started_at,
+  e.session_email_hash,
+  COUNT(*) OVER () AS journey_total_rows,
+  SUM(
+    ${sqlMd5Prefix24("e.journey_row_hash")}
+  ) OVER () AS journey_rows_fingerprint
+FROM fingerprinted_journey_events e
 ORDER BY e.journey_kind, e.session_id, e.timestamp, e.id
 LIMIT {{journeyLimit}} OFFSET {{journeyOffset}}`;
 
@@ -1772,6 +1807,20 @@ export interface OnboardingJourneyTerminalStep {
 export interface OnboardingJourneyPersonMember extends OnboardingJourneyTerminalStep {
   app: string;
   authUserId: string | null;
+  /**
+   * MD5 of the session's one lowercase email, when all of its emails agree.
+   * The warehouse hashes it, so no address reaches query text or results.
+   */
+  emailHash?: string | null;
+  /**
+   * Every email hash and direct auth ID of the person this member stands for,
+   * when several sessions were joined into one person. Later activity matches
+   * any.
+   */
+  aliases?: {
+    emailHashes: readonly string[];
+    authUserIds: readonly string[];
+  };
 }
 
 export interface OnboardingJourneyEventsFilters {
@@ -2065,7 +2114,20 @@ export function onboardingJourneyPersonFollowupDateRange(
   };
 }
 
-/** Cross-session person follow-up uses direct auth IDs and returns aggregates only. */
+/** The email hash a person follow-up can match on, or null. */
+export function onboardingPersonFollowupEmailHash(
+  value: string | null | undefined,
+): string | null {
+  return value && /^[0-9a-f]{32}$/.test(value) ? value : null;
+}
+
+/**
+ * Cross-session person follow-up matches later events by any of the member's
+ * email hashes or direct auth IDs, and returns aggregates only. An unmatched
+ * event in the member's own session counts only when it names no one, with
+ * neither a sign-in ID nor an email; a member with no identity keeps every
+ * event of its session.
+ */
 export function buildOnboardingJourneyPersonFollowupSql(
   filters: OnboardingJourneyEventsFilters,
   members: readonly OnboardingJourneyPersonMember[],
@@ -2083,33 +2145,64 @@ export function buildOnboardingJourneyPersonFollowupSql(
   }
 
   const allowedApps = new Set<string>(FIRST_PARTY_TEMPLATE_NAMES);
-  const terminalRows = members
-    .map((member, index) => {
-      const app = member.app.toLowerCase();
-      const authUserId = member.authUserId;
-      if (
-        !member.sessionId ||
-        !member.stepKey ||
-        !Number.isSafeInteger(member.tsMs) ||
-        !allowedApps.has(app) ||
-        (authUserId !== null &&
-          (!authUserId ||
-            authUserId.trim() !== authUserId ||
-            /^org:/i.test(authUserId)))
-      ) {
-        throw new Error("Invalid onboarding person follow-up member");
-      }
-      const payload = sqlStringLiteral(
+  const isDirectAuthUserId = (value: string) =>
+    value.length > 0 && value.trim() === value && !/^org:/i.test(value);
+  const sessionIds = new Set<string>();
+  const cohortPayloads: string[] = [];
+  for (const member of members) {
+    const app = member.app.toLowerCase();
+    const authUserId = member.authUserId;
+    const emailHash = member.emailHash ?? null;
+    const authUserIds = new Set([
+      ...(authUserId === null ? [] : [authUserId]),
+      ...(member.aliases?.authUserIds ?? []),
+    ]);
+    const emailHashes = new Set([
+      ...(emailHash === null ? [] : [emailHash]),
+      ...(member.aliases?.emailHashes ?? []),
+    ]);
+    if (
+      !member.sessionId ||
+      sessionIds.has(member.sessionId) ||
+      !member.stepKey ||
+      !Number.isSafeInteger(member.tsMs) ||
+      !allowedApps.has(app) ||
+      (authUserId === null && authUserIds.size > 0) ||
+      (emailHash === null && emailHashes.size > 0) ||
+      [...authUserIds].some((value) => !isDirectAuthUserId(value)) ||
+      [...emailHashes].some(
+        (value) => onboardingPersonFollowupEmailHash(value) !== value,
+      )
+    ) {
+      throw new Error("Invalid onboarding person follow-up member");
+    }
+    sessionIds.add(member.sessionId);
+    const authValues = [...authUserIds];
+    const emailValues = [...emailHashes];
+    const rows = Math.max(1, authValues.length, emailValues.length);
+    for (let index = 0; index < rows; index++) {
+      cohortPayloads.push(
         JSON.stringify({
           sessionId: member.sessionId,
           stepKey: member.stepKey,
           app,
           timestamp: new Date(member.tsMs).toISOString(),
-          authUserId,
+          identityStatus:
+            authUserIds.size + emailHashes.size > 0
+              ? "identified"
+              : "unavailable",
+          sessionKey: index === 0 ? member.sessionId : null,
+          authUserId: authValues[index] ?? null,
+          emailHash: emailValues[index] ?? null,
         }),
       );
-      return `SELECT ${payload}${index === 0 ? " AS member_payload" : ""}`;
-    })
+    }
+  }
+  const cohortRows = cohortPayloads
+    .map(
+      (payload, index) =>
+        `SELECT ${sqlStringLiteral(payload)}${index === 0 ? " AS member_payload" : ""}`,
+    )
     .join(" UNION ALL ");
 
   const dateRange = onboardingJourneyPersonFollowupDateRange(
@@ -2128,21 +2221,35 @@ export function buildOnboardingJourneyPersonFollowupSql(
     ? `\n    AND NOT ${nonProductionHostSql("e")}`
     : "";
 
-  const query = `WITH terminal_members AS (
-  SELECT ROW_NUMBER() OVER (
-      ORDER BY terminal_row.member_payload::jsonb ->> 'timestamp',
-        terminal_row.member_payload::jsonb ->> 'sessionId',
-        terminal_row.member_payload::jsonb ->> 'stepKey'
-    ) AS member_id,
-    terminal_row.member_payload::jsonb ->> 'sessionId' AS session_id,
-    terminal_row.member_payload::jsonb ->> 'stepKey' AS terminal_step_key,
-    terminal_row.member_payload::jsonb ->> 'app' AS terminal_app,
-    (terminal_row.member_payload::jsonb ->> 'timestamp')::timestamptz AS terminal_at,
-    terminal_row.member_payload::jsonb ->> 'authUserId' AS auth_user_id,
-    CASE WHEN terminal_row.member_payload::jsonb ->> 'authUserId' IS NULL THEN 'unavailable' ELSE 'identified' END AS identity_status
+  // guard:allow-unbounded-read — its CTEs read the cohort's literal rows and the date-bounded events, not a table
+  const query = `WITH match_kinds AS (
+  SELECT 'auth' AS match_kind
+  UNION ALL SELECT 'email'
+  UNION ALL SELECT 'session'
+  UNION ALL SELECT 'unnamed_session'
+), cohort_rows AS (
+  SELECT cohort_row.member_payload::jsonb ->> 'sessionId' AS session_id,
+    cohort_row.member_payload::jsonb ->> 'stepKey' AS terminal_step_key,
+    cohort_row.member_payload::jsonb ->> 'app' AS terminal_app,
+    (cohort_row.member_payload::jsonb ->> 'timestamp')::timestamptz AS terminal_at,
+    cohort_row.member_payload::jsonb ->> 'identityStatus' AS identity_status,
+    cohort_row.member_payload::jsonb ->> 'sessionKey' AS session_key,
+    cohort_row.member_payload::jsonb ->> 'authUserId' AS auth_user_id,
+    cohort_row.member_payload::jsonb ->> 'emailHash' AS email_hash
   FROM (
-  {{terminalRows}}
-  ) terminal_row
+  {{cohortRows}}
+  ) cohort_row
+), cohort_keys AS (
+  SELECT member.session_id, member.terminal_step_key, member.terminal_app,
+    member.terminal_at, member.identity_status, kind.match_kind,
+    CASE
+      WHEN kind.match_kind = 'auth' THEN member.auth_user_id
+      WHEN kind.match_kind = 'email' THEN member.email_hash
+      WHEN kind.match_kind = 'session' AND member.identity_status = 'unavailable' THEN member.session_key
+      WHEN kind.match_kind = 'unnamed_session' AND member.identity_status = 'identified' THEN member.session_key
+    END AS match_value
+  FROM cohort_rows member
+  CROSS JOIN match_kinds kind
 ), activity_events AS (
   SELECT e.session_id, e.timestamp::timestamptz AS event_at,
     lower(${appExpression}) AS activity_app,
@@ -2173,56 +2280,58 @@ export function buildOnboardingJourneyPersonFollowupSql(
   WHERE has_test = 0
     AND ('{{emailFilter}}' IN ('', 'all') OR ('{{emailFilter}}' = 'exclude_builder' AND has_builder = 0) OR ('{{emailFilter}}' = 'only_builder' AND has_builder = 1))
 ), filtered_activity_events AS (
-  SELECT activity.*
+  SELECT activity.session_id, activity.event_at, activity.activity_app,
+    activity.auth_user_id,
+    md5(lower(activity.funnel_user_email)) AS activity_email_hash
   FROM activity_events activity
-  WHERE (
-    NULLIF(activity.session_id, '') IS NOT NULL
-    AND EXISTS (
-      SELECT 1 FROM included_activity_sessions included
-      WHERE included.session_id = activity.session_id
-    )
-  ) OR (
+  LEFT JOIN included_activity_sessions included
+    ON included.session_id = activity.session_id
+  WHERE included.session_id IS NOT NULL OR (
     NULLIF(activity.session_id, '') IS NULL
     AND ${FUNNEL_EMAIL_FILTER.replace(/funnel_user_email/g, "activity.funnel_user_email")}
     AND NOT ${testIdentityEmailSql("activity.funnel_user_email")}
   )
-), activity_evidence AS (
-  SELECT member.member_id, member.terminal_step_key, member.identity_status,
+), event_keys AS (
+  SELECT keyed.session_id, keyed.activity_app, keyed.event_at,
+    keyed.match_kind, keyed.match_value
+  FROM (
+    SELECT later.session_id, later.activity_app, later.event_at, kind.match_kind,
+      CASE
+        WHEN kind.match_kind = 'auth' THEN later.auth_user_id
+        WHEN kind.match_kind = 'email' THEN later.activity_email_hash
+        WHEN kind.match_kind = 'session' THEN NULLIF(later.session_id, '')
+        WHEN later.auth_user_id IS NULL AND later.activity_email_hash IS NULL
+          THEN NULLIF(later.session_id, '')
+      END AS match_value
+    FROM filtered_activity_events later
+    CROSS JOIN match_kinds kind
+  ) keyed
+  WHERE keyed.match_value IS NOT NULL
+), member_evidence AS (
+  SELECT member.session_id, member.terminal_step_key, member.identity_status,
+    member.terminal_at,
     MAX(CASE WHEN later.session_id = member.session_id
       AND later.activity_app = member.terminal_app THEN 1 ELSE 0 END) AS selected_session_activity,
-    MAX(CASE WHEN later.event_at IS NOT NULL AND (
-      later.session_id IS DISTINCT FROM member.session_id
-      OR later.activity_app IS DISTINCT FROM member.terminal_app
-    ) THEN 1 ELSE 0 END) AS outside_session_or_app_activity
-  FROM terminal_members member
-  LEFT JOIN filtered_activity_events later ON
-    later.event_at > member.terminal_at
+    MAX(CASE
+      WHEN later.match_kind IS NULL THEN 0
+      WHEN later.session_id = member.session_id
+        AND later.activity_app = member.terminal_app THEN 0
+      ELSE 1
+    END) AS outside_session_or_app_activity
+  FROM cohort_keys member
+  LEFT JOIN event_keys later
+    ON later.match_kind = member.match_kind
+    AND later.match_value = member.match_value
+    AND later.event_at > member.terminal_at
     AND later.event_at < member.terminal_at + INTERVAL '${ONBOARDING_PERSON_FOLLOWUP_HORIZON_DAYS} days'
-    AND (
-      (member.identity_status = 'identified' AND later.auth_user_id = member.auth_user_id)
-      OR (later.session_id = member.session_id AND (
-        member.identity_status = 'unavailable'
-        OR later.auth_user_id IS NULL
-        OR later.auth_user_id = member.auth_user_id
-      ))
-    )
-  WHERE member.session_id IS NOT NULL
-  GROUP BY member.member_id, member.terminal_step_key, member.identity_status
+  GROUP BY member.session_id, member.terminal_step_key, member.identity_status,
+    member.terminal_at
 ), classified AS (
-  SELECT evidence.*,
-    CASE
-      WHEN evidence.identity_status = 'unavailable' THEN 'identity_unavailable'
-      WHEN evidence.selected_session_activity = 1 AND evidence.outside_session_or_app_activity = 1 THEN 'later_activity_in_selected_and_outside'
-      WHEN evidence.selected_session_activity = 1 THEN 'later_activity_in_selected_session'
-      WHEN evidence.outside_session_or_app_activity = 1 THEN 'later_activity_outside_selected_session_or_app'
-      WHEN NULLIF('{{observationWatermark}}', '')::timestamptz >= member.terminal_at + INTERVAL '${ONBOARDING_PERSON_FOLLOWUP_HORIZON_DAYS} days'
-        THEN 'no_activity_observed_within_horizon'
-      ELSE 'right_censored_horizon'
-    END AS status,
-    CASE WHEN NULLIF('{{observationWatermark}}', '')::timestamptz >= member.terminal_at + INTERVAL '${ONBOARDING_PERSON_FOLLOWUP_HORIZON_DAYS} days' THEN 1 ELSE 0 END AS horizon_fully_observed
-  FROM activity_evidence evidence
-  JOIN terminal_members member USING (member_id)
-  WHERE evidence.member_id IS NOT NULL
+  SELECT terminal_step_key, identity_status, selected_session_activity,
+    outside_session_or_app_activity,
+    CASE WHEN selected_session_activity = 1 OR outside_session_or_app_activity = 1 THEN 1 ELSE 0 END AS later_activity,
+    CASE WHEN NULLIF('{{observationWatermark}}', '')::timestamptz >= terminal_at + INTERVAL '${ONBOARDING_PERSON_FOLLOWUP_HORIZON_DAYS} days' THEN 1 ELSE 0 END AS horizon_fully_observed
+  FROM member_evidence
 )
 SELECT terminal_step_key,
   SUM(CASE WHEN identity_status = 'identified' THEN 1 ELSE 0 END) AS canonical_people,
@@ -2230,19 +2339,18 @@ SELECT terminal_step_key,
   SUM(CASE WHEN identity_status = 'identified' AND selected_session_activity = 1 THEN 1 ELSE 0 END) AS later_activity_in_selected_session,
   SUM(CASE WHEN identity_status = 'identified' AND outside_session_or_app_activity = 1 THEN 1 ELSE 0 END) AS later_activity_outside_selected_session_or_app,
   SUM(CASE WHEN identity_status = 'identified' AND selected_session_activity = 1 AND outside_session_or_app_activity = 1 THEN 1 ELSE 0 END) AS later_activity_in_both_selected_and_outside,
-  SUM(CASE WHEN identity_status = 'identified' AND (selected_session_activity = 1 OR outside_session_or_app_activity = 1) THEN 1 ELSE 0 END) AS later_activity_observed_anywhere,
-  SUM(CASE WHEN identity_status = 'identified' AND status = 'no_activity_observed_within_horizon' THEN 1 ELSE 0 END) AS no_activity_observed_within_horizon,
-  SUM(CASE WHEN identity_status = 'identified' AND status = 'right_censored_horizon' THEN 1 ELSE 0 END) AS right_censored_horizon,
+  SUM(CASE WHEN identity_status = 'identified' AND later_activity = 1 THEN 1 ELSE 0 END) AS later_activity_observed_anywhere,
+  SUM(CASE WHEN identity_status = 'identified' AND later_activity = 0 AND horizon_fully_observed = 1 THEN 1 ELSE 0 END) AS no_activity_observed_within_horizon,
+  SUM(CASE WHEN identity_status = 'identified' AND later_activity = 0 AND horizon_fully_observed = 0 THEN 1 ELSE 0 END) AS right_censored_horizon,
   SUM(CASE WHEN identity_status = 'identified' AND horizon_fully_observed = 1 THEN 1 ELSE 0 END) AS fully_observed_canonical_people,
   SUM(CASE WHEN identity_status = 'unavailable' AND selected_session_activity = 1 THEN 1 ELSE 0 END) AS identity_unavailable_with_selected_session_activity,
   SUM(CASE WHEN identity_status = 'unavailable' AND outside_session_or_app_activity = 1 THEN 1 ELSE 0 END) AS identity_unavailable_with_outside_session_or_app_activity
 FROM classified
-WHERE identity_status IN ('identified', 'unavailable')
 GROUP BY terminal_step_key
 ORDER BY terminal_step_key`;
 
   return fillOnboardingJourneySql(query, {
-    terminalRows,
+    cohortRows,
     activityStartDate,
     activityEndDate,
     activityStart,
@@ -2735,7 +2843,7 @@ const ENTRIES: FirstPartyMetric[] = [
     width: 2,
     windowed: false,
     buildSql: fixed(
-      `WITH pageviews AS (SELECT COALESCE(CASE WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') END, NULLIF(url, ''), NULLIF(path, ''), 'unknown') AS url, CASE WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') WHEN lower(COALESCE(NULLIF(url, ''), '')) LIKE 'http://%' OR lower(COALESCE(NULLIF(url, ''), '')) LIKE 'https://%' THEN url WHEN NULLIF(path, '') IS NOT NULL AND substr(path, 1, 1) = '/' AND substr(path, 1, 2) != '//' THEN path ELSE '' END AS href, COUNT(*) AS views, COUNT(DISTINCT ${USER_KEY_SQL}) AS users, MAX(${EVENT_DATE_SQL}) AS last_seen FROM analytics_events WHERE event_name = 'pageview' AND ${DASHBOARD_TIME_RANGE_FILTER} AND ${DASHBOARD_EMAIL_FILTER} GROUP BY 1, 2) SELECT url, views, users, last_seen, href FROM pageviews ORDER BY views DESC LIMIT 25`,
+      `WITH pageviews AS (SELECT COALESCE(CASE WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') END, NULLIF(url, ''), NULLIF(path, ''), 'unknown') AS url, CASE WHEN COALESCE(path, '') LIKE '%/:%' OR COALESCE(url, '') LIKE '%/:%' THEN '' WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') WHEN lower(COALESCE(NULLIF(url, ''), '')) LIKE 'http://%' OR lower(COALESCE(NULLIF(url, ''), '')) LIKE 'https://%' THEN url WHEN NULLIF(path, '') IS NOT NULL AND substr(path, 1, 1) = '/' AND substr(path, 1, 2) != '//' THEN path ELSE '' END AS href, COUNT(*) AS views, COUNT(DISTINCT ${USER_KEY_SQL}) AS users, MAX(${EVENT_DATE_SQL}) AS last_seen FROM analytics_events WHERE event_name = 'pageview' AND ${DASHBOARD_TIME_RANGE_FILTER} AND ${DASHBOARD_EMAIL_FILTER} GROUP BY 1, 2) SELECT url, views, users, last_seen, href FROM pageviews ORDER BY views DESC LIMIT 25`,
     ),
     config: {
       description:
@@ -2781,7 +2889,8 @@ const ENTRIES: FirstPartyMetric[] = [
     width: 2,
     windowed: false,
     buildSql: fixed(
-      `WITH clip_events AS (SELECT COALESCE(NULLIF(properties::jsonb ->> 'recording_id', ''), NULLIF(path, ''), NULLIF(url, ''), 'unknown') AS clip_key, CASE WHEN lower(COALESCE(NULLIF(url, ''), '')) LIKE 'http://%' OR lower(COALESCE(NULLIF(url, ''), '')) LIKE 'https://%' THEN url WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') WHEN NULLIF(path, '') LIKE '/%' THEN 'https://clips.agent-native.com' || path ELSE '' END AS href, ${USER_KEY_SQL} AS user_key, ${EVENT_DATE_SQL} AS event_date FROM analytics_events WHERE event_name = 'share_view' AND ${DASHBOARD_TIME_RANGE_FILTER} AND ${DASHBOARD_EMAIL_FILTER} AND COALESCE(NULLIF(properties::jsonb ->> 'surface', ''), 'clip') = 'clip'), clip_views AS (SELECT clip_key, COALESCE(MAX(NULLIF(href, '')), clip_key) AS href, COUNT(*) AS views, COUNT(DISTINCT user_key) AS users, MAX(event_date) AS last_seen FROM clip_events GROUP BY clip_key) SELECT CASE WHEN lower(COALESCE(href, '')) LIKE 'http://%' OR lower(COALESCE(href, '')) LIKE 'https://%' THEN href ELSE clip_key END AS clip, views, users, last_seen, href FROM clip_views ORDER BY views DESC LIMIT 25`,
+      // guard:allow-unbounded-read — clip_views selects from the filtered clip_events CTE and the final select has a LIMIT
+      `WITH clip_events AS (SELECT COALESCE(NULLIF(properties::jsonb ->> 'recording_id', ''), NULLIF(path, ''), NULLIF(url, ''), 'unknown') AS clip_key, CASE WHEN COALESCE(path, '') LIKE '%/:%' OR COALESCE(url, '') LIKE '%/:%' THEN '' WHEN lower(COALESCE(NULLIF(url, ''), '')) LIKE 'http://%' OR lower(COALESCE(NULLIF(url, ''), '')) LIKE 'https://%' THEN url WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') WHEN NULLIF(path, '') LIKE '/%' THEN 'https://clips.agent-native.com' || path ELSE '' END AS href, ${USER_KEY_SQL} AS user_key, ${EVENT_DATE_SQL} AS event_date FROM analytics_events WHERE event_name = 'share_view' AND ${DASHBOARD_TIME_RANGE_FILTER} AND ${DASHBOARD_EMAIL_FILTER} AND COALESCE(NULLIF(properties::jsonb ->> 'surface', ''), 'clip') = 'clip'), clip_views AS (SELECT clip_key, COALESCE(MAX(NULLIF(href, '')), clip_key) AS href, COUNT(*) AS views, COUNT(DISTINCT user_key) AS users, MAX(event_date) AS last_seen FROM clip_events GROUP BY clip_key) SELECT CASE WHEN lower(COALESCE(href, '')) LIKE 'http://%' OR lower(COALESCE(href, '')) LIKE 'https://%' THEN href ELSE clip_key END AS clip, views, users, last_seen, CASE WHEN lower(COALESCE(href, '')) LIKE 'http://%' OR lower(COALESCE(href, '')) LIKE 'https://%' THEN href ELSE '' END AS href FROM clip_views ORDER BY views DESC LIMIT 25`,
     ),
     config: {
       description: "Most-viewed shared Clips pages in the selected time range.",

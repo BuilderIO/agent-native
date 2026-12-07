@@ -24,6 +24,16 @@ const mockState = vi.hoisted(() => ({
 }));
 
 const mockUploadFile = vi.hoisted(() => vi.fn());
+const mockProbeHasAudioStream = vi.hoisted(() =>
+  vi.fn(async (): Promise<boolean | null> => null),
+);
+const mockProbeMediaInfo = vi.hoisted(() => vi.fn());
+const mockRemuxWebmToSeekable = vi.hoisted(() =>
+  vi.fn(async (bytes: Uint8Array, _options?: unknown) => ({
+    changed: false,
+    bytes,
+  })),
+);
 const mockHostedUploadFile = vi.hoisted(() => vi.fn());
 const mockDeleteS3ObjectByUrl = vi.hoisted(() => vi.fn());
 const mockConsumeHostedClipRecording = vi.hoisted(() => vi.fn());
@@ -157,6 +167,8 @@ vi.mock("@agent-native/core/server", () => ({
     clips: { hostedStorage: { maxClipBytes: mockHostedMaxClipBytes.value } },
   }),
   getRequestOrgId: vi.fn(() => undefined),
+  resolveHasBuilderGatewayCredential: vi.fn(async () => true),
+  BuilderCredentialLookupError: class BuilderCredentialLookupError extends Error {},
 }));
 
 vi.mock("@agent-native/core/server/request-context", () => ({
@@ -288,11 +300,10 @@ vi.mock("../server/lib/upload-lease.js", () => ({
 }));
 
 vi.mock("../server/lib/video-remux.js", () => ({
-  probeHasAudioStream: vi.fn(async () => null),
-  remuxWebmToSeekable: vi.fn(async (bytes: Uint8Array) => ({
-    changed: false,
-    bytes,
-  })),
+  probeHasAudioStream: () => mockProbeHasAudioStream(),
+  probeMediaInfo: (...args: unknown[]) => mockProbeMediaInfo(...args),
+  remuxWebmToSeekable: (bytes: Uint8Array, options?: unknown) =>
+    mockRemuxWebmToSeekable(bytes, options),
 }));
 
 vi.mock("../server/lib/video-storage.js", () => ({
@@ -312,7 +323,7 @@ vi.mock("./lib/ensure-seekable-video.js", () => ({
     (videoUrl: string | null | undefined) =>
       typeof videoUrl === "string" && videoUrl.startsWith("https://"),
   ),
-  markRecordingSeekable: vi.fn(),
+  markRecordingSeekable: vi.fn(async () => undefined),
 }));
 
 import {
@@ -1065,6 +1076,107 @@ describe("finalize-recording media serve verification", () => {
     );
   });
 
+  it("saves the length, size and missing audio an upload left out, from the file", async () => {
+    seedBufferedRecording();
+    mockState.uploadState = {
+      ...mockState.uploadState,
+      durationMs: 0,
+      width: 0,
+      height: 0,
+    };
+    // A browser's WebM often has no length until the seekable rewrite adds one.
+    const rewritten = new Uint8Array([7, 7, 7]);
+    mockRemuxWebmToSeekable.mockResolvedValueOnce({
+      changed: true,
+      bytes: rewritten,
+    });
+    mockProbeMediaInfo.mockResolvedValueOnce({
+      durationMs: 4200,
+      width: 320,
+      height: 240,
+      hasAudio: false,
+    });
+    mockProbeHasAudioStream.mockResolvedValueOnce(false);
+    vi.mocked(fetch).mockResolvedValue(
+      new Response("public media", {
+        status: 206,
+        headers: { "content-range": "bytes 0-11/12" },
+      }),
+    );
+
+    const result = await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+    });
+
+    expect(result).toEqual(expect.objectContaining({ status: "ready" }));
+    expect(mockProbeMediaInfo).toHaveBeenCalledWith(rewritten, "webm");
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: "ready",
+        durationMs: 4200,
+        width: 320,
+        height: 240,
+        hasAudio: false,
+      }),
+    );
+  });
+
+  it("still finishes the upload when reading the file fails", async () => {
+    seedBufferedRecording();
+    mockState.uploadState = {
+      ...mockState.uploadState,
+      durationMs: 0,
+      width: 0,
+      height: 0,
+    };
+    mockProbeMediaInfo.mockRejectedValueOnce(new Error("ENOSPC"));
+    vi.mocked(fetch).mockResolvedValue(
+      new Response("public media", {
+        status: 206,
+        headers: { "content-range": "bytes 0-11/12" },
+      }),
+    );
+
+    const result = await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+    });
+
+    expect(result).toEqual(expect.objectContaining({ status: "ready" }));
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: "ready",
+        durationMs: 0,
+        width: 0,
+        height: 0,
+      }),
+    );
+  });
+
+  it("keeps the length and size an upload gave, without reading the file for them", async () => {
+    seedBufferedRecording();
+    mockProbeMediaInfo.mockClear();
+    vi.mocked(fetch).mockResolvedValue(
+      new Response("public media", {
+        status: 206,
+        headers: { "content-range": "bytes 0-11/12" },
+      }),
+    );
+
+    await finalizeRecording.run({ id: "rec_1", mimeType: "video/webm" });
+
+    expect(mockProbeMediaInfo).not.toHaveBeenCalled();
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: "ready",
+        durationMs: 1234,
+        width: 1280,
+        height: 720,
+      }),
+    );
+  });
+
   it("tracks ready with the matching upload state's session without request context", async () => {
     mockState.existingRecording.uploadAttemptId = "attempt-1";
     seedBufferedRecording();
@@ -1296,6 +1408,128 @@ describe("finalize-recording media serve verification", () => {
         upload_attempt_id: "attempt-1",
       }),
       { userId: "owner@example.com", sessionId: "browser-session-1" },
+    );
+  });
+
+  it("keeps a stored Motion take Motion when a later finalize declares Normal", async () => {
+    seedBufferedRecording();
+    const stored = JSON.stringify({ captureMode: "motion" });
+    mockState.selectRows[0] = [
+      { ...mockState.existingRecording, captureMetadataJson: stored },
+    ];
+    vi.mocked(fetch).mockResolvedValue(
+      new Response("public media", {
+        status: 206,
+        headers: { "content-range": "bytes 0-11/12" },
+      }),
+    );
+
+    await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+      captureMetadata: {
+        captureMode: "normal",
+        requestedFrameRate: 24,
+        trackReportedFrameRate: 24,
+        observedFrameRate: null,
+        width: 1280,
+        height: 720,
+        startedAtMs: null,
+        startUncertaintyMs: null,
+        startClockSource: null,
+      },
+    });
+
+    expect(mockRemuxWebmToSeekable).toHaveBeenCalledWith(
+      expect.any(Uint8Array),
+      { preserveTimestamps: true },
+    );
+    expect(mockUpdateSet).toHaveBeenCalled();
+    for (const [values] of mockUpdateSet.mock.calls) {
+      expect(values).not.toHaveProperty("captureMetadataJson");
+    }
+  });
+
+  it("writes a Motion take's capture metadata when a deferred verification marks it ready", async () => {
+    const captureMetadata = {
+      captureMode: "motion" as const,
+      requestedFrameRate: 60,
+      trackReportedFrameRate: 60,
+      observedFrameRate: null,
+      width: 1280,
+      height: 720,
+      startedAtMs: 1_790_000_000_000,
+      startUncertaintyMs: 4,
+      startClockSource: "media-recorder-start-event" as const,
+    };
+    const captureMetadataJson = JSON.stringify(captureMetadata);
+    seedBufferedRecording();
+    vi.mocked(fetch).mockResolvedValue(new Response("", { status: 500 }));
+
+    await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+      captureMetadata,
+    });
+
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({ status: "processing", captureMetadataJson }),
+    );
+    const published = mockCompareAndSetManyAppState.mock.calls
+      .map(
+        ([operations]) =>
+          operations as Array<{
+            key: string;
+            nextValue: Record<string, unknown>;
+          }>,
+      )
+      .find((operations) =>
+        operations.some(
+          ({ key }) => key === "recording-media-verification-rec_1",
+        ),
+      );
+    const publishedUploadState = published?.find(
+      ({ key }) => key === "recording-upload-rec_1",
+    )?.nextValue;
+    expect(publishedUploadState).toEqual(
+      expect.objectContaining({ captureMetadataJson }),
+    );
+
+    mockUpdateSet.mockClear();
+    Object.assign(mockState.existingRecording, {
+      status: "processing",
+      videoUrl: publishedUploadState?.videoUrl,
+    });
+    mockState.selectRows = [[{ ...mockState.existingRecording }]];
+    mockState.uploadState = publishedUploadState ?? null;
+    const verification = {
+      ...published?.find(
+        ({ key }) => key === "recording-media-verification-rec_1",
+      )?.nextValue,
+      nextAttemptAt: new Date(Date.now() - 1_000).toISOString(),
+      leaseUntil: null,
+    };
+    mockReadAppState.mockImplementation(async (key: string) => {
+      if (key === "recording-upload-rec_1") return mockState.uploadState;
+      if (key === "recording-media-verification-rec_1") return verification;
+      return null;
+    });
+    mockUpdateReturning.mockResolvedValue([{ id: "rec_1" }]);
+    vi.mocked(fetch).mockResolvedValue(
+      new Response("ok", {
+        status: 206,
+        headers: { "content-range": "bytes 0-1/11" },
+      }),
+    );
+
+    await finalizeRecording.run({
+      id: "rec_1",
+      mediaVerificationRetryAttempt: 1,
+      uploadGenerationId: null,
+    });
+
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({ status: "ready", captureMetadataJson }),
     );
   });
 
@@ -1917,6 +2151,70 @@ describe("finalize-recording media serve verification", () => {
     expect(mockInsertOnConflictDoNothing).toHaveBeenCalledWith({
       target: "recordingTranscripts.recordingId",
     });
+  });
+
+  it("records the setup-needed failure instead of a pending row when no Builder credential is connected", async () => {
+    const { resolveHasBuilderGatewayCredential } =
+      await import("@agent-native/core/server");
+    vi.mocked(resolveHasBuilderGatewayCredential).mockResolvedValueOnce(false);
+    seedBufferedRecording();
+    mockUploadFile.mockResolvedValue({ url: "/api/uploads/rec_1/blob" });
+    mockState.transcriptRows = [];
+
+    const result = await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+    });
+
+    expect(result).toEqual(expect.objectContaining({ status: "ready" }));
+    expect(mockInsertValues).toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec_1", status: "failed" }),
+    );
+    expect(mockInsertValues).not.toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec_1", status: "pending" }),
+    );
+    expect(mockDispatchPostFinalizeJob).not.toHaveBeenCalledWith(
+      expect.objectContaining({ kind: "transcript" }),
+    );
+  });
+
+  it("queues the transcript job behind a pending row when the Builder credential lookup is unavailable", async () => {
+    const { resolveHasBuilderGatewayCredential, BuilderCredentialLookupError } =
+      await import("@agent-native/core/server");
+    vi.mocked(resolveHasBuilderGatewayCredential).mockRejectedValueOnce(
+      new BuilderCredentialLookupError(),
+    );
+    seedBufferedRecording();
+    mockUploadFile.mockResolvedValue({ url: "/api/uploads/rec_1/blob" });
+    mockState.transcriptRows = [];
+
+    const result = await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+    });
+
+    expect(result).toEqual(expect.objectContaining({ status: "ready" }));
+    expect(mockInsertValues).toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec_1", status: "pending" }),
+    );
+    expect(mockDispatchPostFinalizeJob).toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec_1", kind: "transcript" }),
+    );
+  });
+
+  it("fails finalization on an unexpected credential error", async () => {
+    const { resolveHasBuilderGatewayCredential } =
+      await import("@agent-native/core/server");
+    vi.mocked(resolveHasBuilderGatewayCredential).mockRejectedValueOnce(
+      new Error("unexpected"),
+    );
+    seedBufferedRecording();
+    mockUploadFile.mockResolvedValue({ url: "/api/uploads/rec_1/blob" });
+    mockState.transcriptRows = [];
+
+    await expect(
+      finalizeRecording.run({ id: "rec_1", mimeType: "video/webm" }),
+    ).rejects.toThrow("unexpected");
   });
 
   it("parks a recording waiting for storage on a days-long lease", async () => {

@@ -73,17 +73,20 @@ test("Add fill puts a #123456 Solid layer on top, keeps the gradient layers' siz
   await clickCentre(app, "fill-shape");
   await expect.poll(() => app.selectedLayers()).toEqual(["Shape"]);
   const fill = inspectorSection(app, "Fill");
-  const paintRows = fill.locator('[data-inspector-layout="drag-paint-row"]');
+  // oracle-change: the inspector no longer tags paint rows with data-inspector-layout; layered fills carry data-fill-layer-row and every paint reads through a Color textbox.
+  const paintRows = fill.locator("[data-fill-layer-row]");
   await expect(paintRows, "two gradient layers before adding").toHaveCount(2);
   const before = await app.savedNodes(id);
 
   await fill.getByRole("button", { name: "Add fill" }).click();
 
   await expect(paintRows).toHaveCount(3);
-  await expect(
-    paintRows.first().getByRole("button").filter({ hasText: "123456" }),
-  ).toBeVisible();
-  await expect(paintRows.first()).not.toContainText(/Linear|Radial/);
+  const topPaint = paintRows.first().getByRole("textbox", {
+    name: "Color",
+    exact: true,
+  });
+  await expect(topPaint).toHaveValue("123456");
+  await expect(topPaint).not.toHaveValue(/Linear|Radial/);
   const picker = app.page.getByRole("dialog");
   await expect(
     picker.getByRole("button", { name: "Solid", exact: true }),
@@ -145,10 +148,8 @@ test("the + on an empty Fill heading adds one #D9D9D9 fill and saves it", async 
   await clickCentre(app, "empty-fill-shape");
   await expect.poll(() => app.selectedLayers()).toEqual(["Unfilled shape"]);
   const fill = inspectorSection(app, "Fill");
-  await expect(
-    fill.locator('[data-inspector-layout="paint-row"]'),
-    "no fill before adding",
-  ).toHaveCount(0);
+  const fillColors = fill.getByRole("textbox", { name: "Color", exact: true });
+  await expect(fillColors, "no fill before adding").toHaveCount(0);
   const before = await app.savedNodes(id);
 
   await fill
@@ -156,14 +157,8 @@ test("the + on an empty Fill heading adds one #D9D9D9 fill and saves it", async 
     .getByRole("button", { name: "Add fill" })
     .click();
 
-  await expect(fill.locator('[data-inspector-layout="paint-row"]')).toHaveCount(
-    1,
-  );
-  await expect(
-    fill
-      .locator('[data-inspector-layout="paint-row"]')
-      .getByRole("textbox", { name: "Color", exact: true }),
-  ).toHaveValue("D9D9D9");
+  await expect(fillColors).toHaveCount(1);
+  await expect(fillColors).toHaveValue("D9D9D9");
   await expect(app.node("empty-fill-shape")).toHaveCSS(
     "background-color",
     "rgb(217, 217, 217)",
@@ -271,10 +266,11 @@ test("the + on an empty Stroke heading adds one 1px black Inside stroke that sav
   await clickCentre(app, "stroke-target");
   await expect.poll(() => app.selectedLayers()).toEqual(["Stroke target"]);
   const stroke = inspectorSection(app, "Stroke");
-  await expect(
-    stroke.locator('[data-inspector-layout="paint-row"]'),
-    "no stroke before adding",
-  ).toHaveCount(0);
+  const strokeColors = stroke.getByRole("textbox", {
+    name: "Color",
+    exact: true,
+  });
+  await expect(strokeColors, "no stroke before adding").toHaveCount(0);
   const before = await app.savedNodes(id);
 
   await stroke
@@ -282,14 +278,8 @@ test("the + on an empty Stroke heading adds one 1px black Inside stroke that sav
     .getByRole("button", { name: "Add stroke" })
     .click();
 
-  await expect(
-    stroke.locator('[data-inspector-layout="paint-row"]'),
-  ).toHaveCount(1);
-  await expect(
-    stroke
-      .locator('[data-inspector-layout="paint-row"]')
-      .getByRole("textbox", { name: "Color", exact: true }),
-  ).toHaveValue("000000");
+  await expect(strokeColors).toHaveCount(1);
+  await expect(strokeColors).toHaveValue("000000");
   await expect(
     stroke
       .getByRole("heading", { name: "Stroke", exact: true })

@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import { BUILDER_DOCS_MODELS } from "../shared/builder-mdx.js";
@@ -30,13 +30,16 @@ export default defineAction({
     description:
       "Pull a Builder docs/blog entry into Content and return local MDX files.",
   },
-  run: async ({ model, entryId, id, dryRun }) => {
+  needsApproval: ({ dryRun }, ctx) => !dryRun && isOutsideAgentCall(ctx),
+  mcpTool: "search",
+  run: async ({ model, entryId, id, dryRun }, ctx) => {
     const targetEntryId = entryId || id;
     if (!targetEntryId) throw new Error("entryId is required.");
     return await pullBuilderDocIntoContent({
       model,
       entryId: targetEntryId,
       dryRun,
+      ctx,
     });
   },
 });

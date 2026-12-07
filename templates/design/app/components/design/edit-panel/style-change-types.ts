@@ -9,15 +9,12 @@ import {
 } from "@shared/breakpoint-media";
 import type { InteractionState } from "@shared/interaction-states";
 
-import type { MotionKeyframeCssProperty } from "../inspector";
 import type { ElementInfo } from "../types";
 
 export interface CapturedStyleTarget {
   fileId: string;
   layerId: string;
   elementInfo: ElementInfo;
-  upperBoundPx: number | null;
-  lowerBoundPx: number | null;
 }
 
 export interface CapturedSelectionColorScopeIdentity {
@@ -78,6 +75,7 @@ export interface StyleChangeMeta {
   relativeDelta?: number;
   relativeExpression?: ScrubRelativeExpression;
   relativeDeltaProperties?: string[];
+  relativeConstantProperties?: string[];
   interactionState?: InteractionState;
   breakpointReset?: { property: string; maxWidthPx: number };
   capturedStyleTargets?: CapturedStyleTarget[];
@@ -119,12 +117,6 @@ export type StylesChangeHandler = (
   styles: Record<string, string>,
   meta?: StyleChangeMeta,
 ) => void;
-
-export interface MotionKeyframeFieldContext {
-  hasTimeline: boolean;
-  keyframedProperties: readonly string[];
-  onToggle?: (cssProperty: MotionKeyframeCssProperty) => void;
-}
 
 export interface BreakpointOverrideFieldContext {
   nodeId: string | undefined;

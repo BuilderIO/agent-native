@@ -2,7 +2,15 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 const userHome = os.homedir();
 
@@ -13,6 +21,10 @@ afterEach(() => {
 
 describe("CLI Sentry telemetry", () => {
   let home: string;
+
+  beforeAll(async () => {
+    await import("@sentry/node");
+  }, 120_000);
 
   beforeEach(() => {
     home = fs.mkdtempSync(path.join(os.tmpdir(), "an-cli-sentry-"));

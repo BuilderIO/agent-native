@@ -3,7 +3,9 @@ import { createHash } from "node:crypto";
 import {
   ActionContractError,
   defineAction,
+  fail,
   isActionContractError,
+  type ActionRunContext,
 } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
@@ -13,6 +15,8 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import { deleteDocumentImports } from "../server/lib/document-imports.js";
+import { clearPageLinks, clearPageNames } from "../server/lib/page-links.js";
+import { LOCAL_FOLDER_TRASH_ORIGIN } from "../shared/content-trash.js";
 import { chunks } from "./_batch-utils.js";
 import { deleteBlocksFieldIdentity } from "./_blocks-field-identity.js";
 import {
@@ -31,6 +35,10 @@ import { lockDatabaseMemberships } from "./_database-membership-lock.js";
 import { renumberDatabaseRows } from "./_database-row-batch.js";
 import { setupError } from "./_database-setup-mutation.js";
 import {
+  assertAgentsMayEditPagesText,
+  assertAgentsMayEditPageText,
+} from "./_document-agent-lock.js";
+import {
   assertPageLifecycleTarget,
   claimDocumentLifecycleIntent,
   finishDocumentLifecycleIntent,
@@ -41,8 +49,10 @@ import {
 } from "./_document-lifecycle.js";
 import { assertDocumentMutationAccess } from "./_document-mutation-access.js";
 import {
+  assertLocalFolderAllowsPageEdit,
+  assertLocalFolderAllowsPagesEdit,
   assertSourceAllowsPageEdit,
-  releaseRestoredPagesFromGitHubCollections,
+  releaseRestoredPagesFromSourceCollections,
 } from "./_document-source.js";
 import { lockDocumentRows, sortRowIds } from "./_row-lock-order.js";
 
@@ -722,9 +732,15 @@ export async function trashDocumentSubtree(
   trashedAt = new Date().toISOString(),
   locks: LifecycleGroupLocks,
   origin?: string,
+  ctx?: ActionRunContext,
 ): Promise<string[]> {
   const { documentIds, ownedDatabaseIds } =
     await collectDocumentSubtreeForDelete(db, [id], ownerEmail);
+  if (origin !== LOCAL_FOLDER_TRASH_ORIGIN) {
+    await assertLocalFolderAllowsPagesEdit(db, documentIds, "trash", {
+      rootId: id,
+    });
+  }
   const memberships = await selectMembershipsForDocuments(db, documentIds);
   if (
     [
@@ -774,10 +790,12 @@ export async function trashDocumentSubtree(
         .map((document) => document.id)
         .filter(
           (documentId) =>
+            documentId === id ||
             !independentlyTrashedDatabaseDocumentIds.has(documentId),
         ),
     );
   }
+  await assertAgentsMayEditPagesText(db, activeDocumentIds, ctx);
 
   const activeMemberships = await selectMembershipsForDocuments(
     db,
@@ -883,6 +901,7 @@ export async function restoreDocumentSubtree(
   rootId: string,
   ownerEmail: string,
   lockedGroup?: LifecycleGroupLocks,
+  release: { keepLocalFolderPages?: boolean } = {},
 ): Promise<string[]> {
   const locks =
     lockedGroup ??
@@ -908,11 +927,12 @@ export async function restoreDocumentSubtree(
   const now = new Date().toISOString();
   // First, so the restore takes a GitHub collection's lock before it writes
   // any page, in the same order a sync does.
-  const releasedFrom = await releaseRestoredPagesFromGitHubCollections(
+  const releasedFrom = await releaseRestoredPagesFromSourceCollections(
     db,
     documentIds,
     ownerEmail,
     now,
+    release,
   );
   for (const batch of chunks(documentIds, DELETE_BATCH_SIZE)) {
     await db
@@ -1224,6 +1244,8 @@ async function deleteCollectedDocuments(
 
   await deleteWhereIn(documentIds, async (documentIdBatch) => {
     await deleteDocumentImports(db, documentIdBatch);
+    await clearPageLinks(db, documentIdBatch);
+    await clearPageNames(db, documentIdBatch);
     await db
       .delete(schema.documentSyncLinks)
       .where(
@@ -1273,6 +1295,11 @@ async function deleteCollectedDocuments(
       .delete(schema.contentWebhookDeliveries)
       .where(
         inArray(schema.contentWebhookDeliveries.documentId, documentIdBatch),
+      );
+    await db
+      .delete(schema.contentFormSubmissions)
+      .where(
+        inArray(schema.contentFormSubmissions.documentId, documentIdBatch),
       );
   });
 
@@ -1483,10 +1510,13 @@ const legacyTrashSchema = z
 
 async function trashDocumentWithReceipt(
   input: z.infer<typeof guardedTrashSchema>,
-  origin: string | undefined,
+  ctx: ActionRunContext | undefined,
 ) {
+  const origin = ctx?.caller;
   const access = await assertDocumentMutationAccess(input.id, "admin", "id");
   assertSourceAllowsPageEdit(access.resource, "trash");
+  await assertLocalFolderAllowsPageEdit(access.resource, "trash");
+  assertAgentsMayEditPageText(access.resource, ctx);
   const ownerEmail = access.resource.ownerEmail as string;
   const result = await getDb().transaction(async (transaction) => {
     const tx = transaction as unknown as ReturnType<typeof getDb>;
@@ -1518,6 +1548,7 @@ async function trashDocumentWithReceipt(
       undefined,
       locks,
       origin,
+      ctx,
     );
     const after = await lockLifecycleDocument(tx, input.id, ownerEmail);
     if (!after.trashedAt || after.trashRootId !== input.id)
@@ -1538,7 +1569,7 @@ export default defineAction({
       ? null
       : documentChangeResource(input.id),
   description:
-    "Move one page and all its sub-pages to recoverable Trash, guarded by the page's exact updatedAt and an idempotency key. Returns a receipt with the affected page ids and the Trash root to restore. Collections use delete-content-database.",
+    "Move one page and all its sub-pages to Trash, guarded by the page's exact updatedAt and an idempotency key. They become eligible for automatic deletion after 30 days in Trash, and a daily job deletes them, so it can take a little longer. Returns a receipt with the affected page ids and the Trash root to restore. Collections use delete-content-database.",
   mcpTool: true,
   mcpApp: { structuredContent: true },
   mcpAnnotations: {
@@ -1557,11 +1588,12 @@ export default defineAction({
           input,
           "Agent page deletes require id, the page's exact updatedAt as expectedUpdatedAt, and idempotencyKey.",
         ),
-        ctx?.caller,
+        ctx,
       );
     const args = input as z.infer<typeof legacyTrashSchema>;
     const id = args.id;
-    if (!id) throw new Error("--id is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
 
     const db = getDb();
     if (args.databaseDocumentId) {
@@ -1613,6 +1645,8 @@ export default defineAction({
     const access = await assertDocumentMutationAccess(id, "admin", "id");
     const existing = access.resource;
     assertSourceAllowsPageEdit(existing, "trash");
+    await assertLocalFolderAllowsPageEdit(existing, "trash");
+    assertAgentsMayEditPageText(existing, ctx);
     const [systemDatabase] = await db
       .select({ systemRole: schema.contentDatabases.systemRole })
       .from(schema.contentDatabases)
@@ -1634,6 +1668,7 @@ export default defineAction({
         undefined,
         locks,
         ctx?.caller,
+        ctx,
       );
     });
 

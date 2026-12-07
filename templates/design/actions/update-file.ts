@@ -5,16 +5,21 @@ import {
   hasCollabState,
   type PreparedYDocMutationLease,
 } from "@agent-native/core/collab";
+import { nameTaken, nextFreeName } from "@agent-native/core/free-name/server";
+import { getRequestContext } from "@agent-native/core/server/request-context";
 import { accessFilter, assertAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { designChangeResource } from "../server/lib/design-change-resource.js";
 import {
-  checkpointSkippedResultField,
-  snapshotDesignBeforeAgentEdit,
-} from "../server/lib/design-versions.js";
+  isOperationApplied,
+  parseAppliedOperationRevisions,
+  withAppliedOperationRevision,
+  withLegacyOperationReceipt,
+} from "../server/lib/content-operation-receipts.js";
+import { designChangeResource } from "../server/lib/design-change-resource.js";
+import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import {
   LegacyEmailFrameTypeNotStoredError,
   writeWithLegacyEmailFrameTypes,
@@ -23,6 +28,12 @@ import {
   readDesignDataForUpdate,
   serializeFrameTypeChange,
 } from "../server/lib/screen-frame-type-store.js";
+import {
+  assertVisualEditBoardDataSize,
+  assertVisualEditBoardFileSize,
+  assertVisualEditCapabilityDesign,
+  visualEditCapabilityFileScope,
+} from "../server/lib/visual-edit-capability.js";
 import {
   affectedRowCount,
   getDesignSourceMutationExec,
@@ -41,6 +52,7 @@ import { assertDesignHtmlEditIntegrity } from "../shared/html-integrity.js";
 import { assertHubSpotEmailFileType } from "../shared/hubspot-email-authoring.js";
 import { isHubSpotEmailHtml } from "../shared/hubspot-email.js";
 import { assertLockedLayersPreserved } from "../shared/locked-layers.js";
+import { SAVE_ACTOR_CHANGED_ERROR_CODE } from "../shared/save-conflict.js";
 import {
   frameTypeFromStored,
   resolveScreenFrameType,
@@ -63,12 +75,10 @@ function logSaveConflictDebug(
   console.warn(`[update-file:debug] ${event}`, detail);
 }
 
-function contentChangedConflict(): Error & { statusCode?: number } {
-  const conflict = new Error(
+function contentChangedConflict(): SourceWorkspaceEditConflictError {
+  return new SourceWorkspaceEditConflictError(
     "File changed since it was read. Re-read the file and retry.",
-  ) as Error & { statusCode?: number };
-  conflict.statusCode = 409;
-  return conflict;
+  );
 }
 
 function contentFromPatch(
@@ -144,6 +154,7 @@ export default defineAction({
         .describe(
           "Accept only the server-verified source node identity annotations for the current HTML document.",
         ),
+      expectedActorEmail: z.string().trim().min(1).nullable().optional(),
       expectedVersionHash: z
         .string()
         .optional()
@@ -255,6 +266,7 @@ export default defineAction({
         }
       }
     }),
+  capabilityScopes: ["visual-edit"],
   run: async (
     {
       id,
@@ -265,12 +277,23 @@ export default defineAction({
       frameType,
       syncCollab,
       identityOnly,
+      expectedActorEmail,
       expectedVersionHash,
       operationSource,
       operationRevision,
     },
     context,
   ) => {
+    if (
+      expectedActorEmail !== undefined &&
+      (expectedActorEmail?.toLowerCase() ?? null) !==
+        (getRequestContext()?.userEmail?.toLowerCase() ?? null)
+    ) {
+      fail("The account changed before this file could be saved.", {
+        errorCode: SAVE_ACTOR_CHANGED_ERROR_CODE,
+        statusCode: 412,
+      });
+    }
     if (
       filename &&
       (filename.includes("..") ||
@@ -308,7 +331,9 @@ export default defineAction({
           ...(widgetDesignId
             ? [eq(schema.designFiles.designId, widgetDesignId)]
             : []),
-          accessFilter(schema.designs, schema.designShares),
+          visualEditCapabilityFileScope(
+            accessFilter(schema.designs, schema.designShares),
+          ),
         ),
       )
       .limit(1);
@@ -325,6 +350,8 @@ export default defineAction({
       syncCollab,
     });
 
+    assertVisualEditCapabilityDesign(file.designId);
+    assertVisualEditBoardFileSize(requestedContent);
     const access = await assertAccess("design", file.designId, "editor");
     // Only a non-HTML file can fail the check, so HTML saves skip parsing the
     // design data.
@@ -344,12 +371,7 @@ export default defineAction({
             : frameTypeFromStored(frameType),
       });
     }
-    const checkpoint = await snapshotDesignBeforeAgentEdit(
-      file.designId,
-      context,
-      { allowCheckpointFailureSkip: true },
-    );
-    const checkpointField = checkpointSkippedResultField(checkpoint);
+    await snapshotDesignBeforeAgentEdit(file.designId, context);
     const writesContent =
       requestedContent !== undefined || contentPatch !== undefined;
 
@@ -388,7 +410,6 @@ export default defineAction({
           file.designId,
           write.changed ? 1 : 0,
         ),
-        ...checkpointField,
       };
     }
 
@@ -419,6 +440,7 @@ export default defineAction({
     // read-check-write.
     let skippedStaleMirror = false;
     let skippedStaleOperation = false;
+    const receipt = { alreadyApplied: false };
     let exactOperationAlreadyPersisted = false;
     let outputChanged = false;
     let persistedVersionHash: string | undefined;
@@ -466,6 +488,7 @@ export default defineAction({
                   previousContent,
                 })
               : undefined;
+          if (data !== undefined) assertVisualEditBoardDataSize(data);
           await tx
             .update(schema.designs)
             .set({ updatedAt: now, ...(data === undefined ? {} : { data }) })
@@ -475,6 +498,7 @@ export default defineAction({
         for (let attempt = 0; attempt < 4; attempt += 1) {
           skippedStaleMirror = false;
           skippedStaleOperation = false;
+          receipt.alreadyApplied = false;
           outputChanged = false;
           exactOperationAlreadyPersisted = false;
           persistedUpdatedAt = undefined;
@@ -488,6 +512,8 @@ export default defineAction({
                 schema.designFiles.contentOperationRevision,
               contentOperationResultHash:
                 schema.designFiles.contentOperationResultHash,
+              contentOperationRevisions:
+                schema.designFiles.contentOperationRevisions,
             })
             .from(schema.designFiles)
             .where(eq(schema.designFiles.id, id))
@@ -495,6 +521,9 @@ export default defineAction({
           if (!persistedFile) {
             throw fileNotFound(id);
           }
+          const appliedRevisions = parseAppliedOperationRevisions(
+            persistedFile.contentOperationRevisions,
+          );
 
           outputChanged =
             (filename !== undefined && filename !== persistedFile.filename) ||
@@ -543,6 +572,8 @@ export default defineAction({
             throw new LegacyEmailFrameTypeNotStoredError(id);
           }
           if (content !== undefined) {
+            // A patch is checked by the file it produces, not by its text.
+            assertVisualEditBoardFileSize(content);
             assertDesignHtmlEditIntegrity({
               previousContent: liveContent,
               nextContent: content,
@@ -576,6 +607,23 @@ export default defineAction({
               content !== undefined &&
               persistedContentHash === sourceContentHash(content) &&
               persistedFile.contentOperationResultHash === persistedContentHash;
+          }
+          // The session's later saves, or another writer's, replaced the file
+          // after this save landed, so the last-writer check above cannot see
+          // it. A save the file already took is skipped, never re-applied.
+          if (
+            !skippedStaleOperation &&
+            hasVersionedContentOperation &&
+            appliedRevisions !== null &&
+            requestedOperationRevision !== null &&
+            isOperationApplied(
+              appliedRevisions,
+              operationSource,
+              requestedOperationRevision,
+            )
+          ) {
+            skippedStaleOperation = true;
+            receipt.alreadyApplied = true;
           }
 
           // A versioned mirror-only save still needs a conflict when a live
@@ -641,6 +689,16 @@ export default defineAction({
               outputChanged ||
               sourceContentHash(content) !== sourceContentHash(liveContent);
             persistedVersionHash = sourceContentHash(content);
+            // This write replaces the scalar receipt of the writer before it, so
+            // that receipt is kept in the map. An unreadable map restarts empty:
+            // the receipts it held are lost, which only means older copies merge
+            // instead of being skipped.
+            const receiptsBefore = appliedRevisions ?? {};
+            const receipts = withLegacyOperationReceipt(
+              receiptsBefore,
+              persistedFile.contentOperationSource,
+              persistedFile.contentOperationRevision,
+            );
             if (
               operationSource !== undefined &&
               operationRevision !== undefined
@@ -648,10 +706,20 @@ export default defineAction({
               updates.contentOperationSource = operationSource;
               updates.contentOperationRevision = operationRevision;
               updates.contentOperationResultHash = persistedVersionHash;
+              updates.contentOperationRevisions = JSON.stringify(
+                withAppliedOperationRevision(
+                  receipts,
+                  operationSource,
+                  operationRevision,
+                ),
+              );
             } else {
               updates.contentOperationSource = null;
               updates.contentOperationRevision = null;
               updates.contentOperationResultHash = null;
+              if (receipts !== receiptsBefore) {
+                updates.contentOperationRevisions = JSON.stringify(receipts);
+              }
             }
           }
           if (filename !== undefined) updates.filename = filename;
@@ -723,13 +791,20 @@ export default defineAction({
               )
               .limit(1);
             if (collision && collision.id !== id) {
-              fail(
-                `File "${filename}" already exists in design ${file.designId}`,
-                {
-                  errorCode: "filename_taken",
-                  statusCode: 409,
-                },
+              const taken = new Set(
+                (
+                  await tx
+                    .select({
+                      id: schema.designFiles.id,
+                      filename: schema.designFiles.filename,
+                    })
+                    .from(schema.designFiles)
+                    .where(eq(schema.designFiles.designId, file.designId))
+                )
+                  .filter((sibling) => sibling.id !== id)
+                  .map((sibling) => sibling.filename),
               );
+              throw nameTaken("file", filename, nextFreeName(filename, taken));
             }
             updateResult = await tx
               .update(schema.designFiles)
@@ -824,11 +899,9 @@ export default defineAction({
           operationRevision: operationRevision ?? null,
           expectedVersionHash,
         });
-        const exhausted = new Error(
+        throw new SourceWorkspaceEditConflictError(
           "File changed repeatedly while it was being saved. Re-read the file and retry.",
-        ) as Error & { statusCode?: number };
-        exhausted.statusCode = 409;
-        throw exhausted;
+        );
       });
 
     try {
@@ -872,7 +945,6 @@ export default defineAction({
           file.designId,
           outputChanged ? 1 : 0,
         ),
-        ...checkpointField,
       };
     }
     if (operationSource !== undefined && operationRevision !== undefined) {
@@ -881,13 +953,13 @@ export default defineAction({
         designId: file.designId,
         updated: true,
         ...(skippedStaleOperation ? { skippedStaleOperation: true } : {}),
+        ...(receipt.alreadyApplied ? { operationAlreadyApplied: true } : {}),
         versionHash: persistedVersionHash,
         _receipt: designOutputWriteReceipt(
           file.designId,
           outputChanged ? 1 : 0,
         ),
         ...(persistedUpdatedAt ? { updatedAt: persistedUpdatedAt } : {}),
-        ...checkpointField,
       };
     }
     return {
@@ -895,7 +967,6 @@ export default defineAction({
       designId: file.designId,
       updated: true,
       _receipt: designOutputWriteReceipt(file.designId, outputChanged ? 1 : 0),
-      ...checkpointField,
     };
   },
   // A call that threw has no result, and the input names only the file, so

@@ -4,16 +4,31 @@ import { parseMergedKey } from "./remote-store.js";
 
 const mocks = vi.hoisted(() => ({
   execute: vi.fn(),
+  probe: vi.fn(),
   readAppSecret: vi.fn(),
+  readAppSecretMeta: vi.fn(),
 }));
 
 vi.mock("../db/client.js", () => ({
-  getDbExec: () => ({ execute: mocks.execute }),
+  getEnclosingTransactionDbExec: () => undefined,
+  getDbExec: () => ({
+    execute: (query: { sql: string }) =>
+      query.sql.includes("to_regclass")
+        ? mocks.probe(query)
+        : mocks.execute(query),
+  }),
 }));
 
 vi.mock("../secrets/storage.js", () => ({
   readAppSecret: (...args: any[]) => mocks.readAppSecret(...args),
+  readAppSecretMeta: (...args: any[]) => mocks.readAppSecretMeta(...args),
 }));
+
+function startNewDbClientGeneration() {
+  const state = process as { __agentNativePgliteClientGeneration?: number };
+  state.__agentNativePgliteClientGeneration =
+    (state.__agentNativePgliteClientGeneration ?? 0) + 1;
+}
 
 describe("loadWorkspaceMcpServers", () => {
   const previousAppId = process.env.AGENT_NATIVE_WORKSPACE_APP_ID;
@@ -21,7 +36,14 @@ describe("loadWorkspaceMcpServers", () => {
   beforeEach(() => {
     process.env.AGENT_NATIVE_WORKSPACE_APP_ID = "analytics";
     mocks.execute.mockReset();
+    mocks.probe.mockReset();
+    mocks.probe.mockResolvedValue({ rows: [{ present: true }] });
+    startNewDbClientGeneration();
     mocks.readAppSecret.mockReset();
+    mocks.readAppSecretMeta.mockReset();
+    mocks.readAppSecretMeta.mockResolvedValue({
+      urlAllowlist: ["https://mcp.zapier.example"],
+    });
     mocks.readAppSecret.mockImplementation(async (ref: any) =>
       ref.key === "ZAPIER_TOKEN" &&
       ref.scope === "org" &&
@@ -107,12 +129,53 @@ describe("loadWorkspaceMcpServers", () => {
       type: "http",
       url: "https://mcp.zapier.example/mcp",
       headers: { Authorization: "Bearer secret-zapier" },
+      secretRequestOrigin: "https://mcp.zapier.example",
       description: "Workspace Zapier MCP",
     });
     expect(servers[linearKey!]).toMatchObject({
       type: "http",
       url: "https://linear.example/mcp",
     });
+  });
+
+  it("retains a configuration error when a shared key is used at an unapproved MCP origin", async () => {
+    mocks.readAppSecretMeta.mockResolvedValue({
+      urlAllowlist: ["https://approved.example.test"],
+    });
+    mocks.execute
+      .mockResolvedValueOnce({
+        rows: [
+          {
+            id: "res_unapproved",
+            owner_email: "owner@example.test",
+            org_id: "acme",
+            name: "Unapproved",
+            description: null,
+            path: "mcp-servers/unapproved.json",
+            content: JSON.stringify({
+              type: "http",
+              url: "https://unapproved.example.test/mcp",
+              headers: { Authorization: "Bearer ${keys.ZAPIER_TOKEN}" },
+            }),
+            scope: "all",
+            updated_at: 2,
+          },
+        ],
+      })
+      .mockResolvedValueOnce({ rows: [] });
+
+    const { loadWorkspaceMcpServers } = await import("./workspace-servers.js");
+    const servers = await loadWorkspaceMcpServers({
+      userEmail: "owner@example.test",
+      orgId: "acme",
+    });
+    expect(Object.values(servers)).toEqual([
+      expect.objectContaining({
+        configurationError: expect.objectContaining({
+          message: expect.stringContaining("not approved"),
+        }),
+      }),
+    ]);
   });
 
   it("does not load selected resources without a matching app id", async () => {
@@ -169,4 +232,55 @@ describe("loadWorkspaceMcpServers", () => {
       }),
     );
   });
+
+  it("runs no resource query while the resource tables are absent, and asks again on the next load", async () => {
+    mocks.probe.mockResolvedValue({ rows: [{ present: false }] });
+
+    const { loadWorkspaceMcpServers } = await import("./workspace-servers.js");
+    expect(await loadWorkspaceMcpServers({ workspaceAppId: null })).toEqual({});
+    expect(await loadWorkspaceMcpServers({ workspaceAppId: null })).toEqual({});
+
+    expect(mocks.execute).not.toHaveBeenCalled();
+    expect(mocks.probe).toHaveBeenCalledTimes(2);
+    expect(mocks.probe).toHaveBeenCalledWith(
+      expect.objectContaining({ args: [] }),
+    );
+  });
+
+  it("asks once per database client whether the resource tables exist", async () => {
+    mocks.execute.mockResolvedValue({ rows: [] });
+
+    const { loadWorkspaceMcpServers } = await import("./workspace-servers.js");
+    await loadWorkspaceMcpServers({ workspaceAppId: null });
+    await loadWorkspaceMcpServers({ workspaceAppId: null });
+    expect(mocks.probe).toHaveBeenCalledTimes(1);
+    expect(mocks.execute).toHaveBeenCalledTimes(2);
+
+    startNewDbClientGeneration();
+    await loadWorkspaceMcpServers({ workspaceAppId: null });
+    expect(mocks.probe).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ["no row", { rows: [] }],
+    ["a row without the answer", { rows: [{}] }],
+  ])(
+    "reports a probe that returned %s instead of treating the tables as absent",
+    async (_label, answer) => {
+      mocks.probe.mockResolvedValue(answer);
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+      const { loadWorkspaceMcpServers } =
+        await import("./workspace-servers.js");
+      expect(await loadWorkspaceMcpServers({ workspaceAppId: null })).toEqual(
+        {},
+      );
+
+      expect(mocks.execute).not.toHaveBeenCalled();
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining("probe returned no answer"),
+      );
+      warn.mockRestore();
+    },
+  );
 });

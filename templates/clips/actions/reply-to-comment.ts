@@ -31,12 +31,12 @@ export default defineAction({
       .describe("Organization members mentioned in the reply"),
     idempotencyKey: commentIdempotencyKeySchema,
   }),
-  run: async (args) => {
-    const saved = await saveRecordingReply(args);
+  run: async (args, ctx) => {
+    const saved = await saveRecordingReply(args, ctx);
     return {
       id: saved.id,
       threadId: saved.threadId,
-      notified: saved.repeated ? null : await saved.notify(),
+      notified: saved.notified,
       repeated: saved.repeated,
       parentId: saved.parentId,
     };

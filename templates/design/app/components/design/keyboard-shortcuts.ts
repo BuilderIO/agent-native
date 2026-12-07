@@ -114,13 +114,6 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
     labelKey: "designEditor.keyboardShortcuts.commands.commentTool",
     handler: "onCommentTool",
   }),
-  shortcut({
-    id: "draw-tool",
-    category: "tools",
-    bindings: ["shift+y"],
-    labelKey: "designEditor.keyboardShortcuts.commands.drawTool",
-    handler: "onDrawTool",
-  }),
 
   shortcut({
     id: "show-layers",
@@ -271,13 +264,6 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
     handler: "onArrowTool",
   }),
 
-  shortcut({
-    id: "place-image",
-    category: "shape",
-    bindings: ["$mod+shift+k"],
-    labelKey: "designEditor.keyboardShortcuts.commands.imageVideo",
-    handler: "onPlaceImage",
-  }),
   shortcut({
     id: "boolean-subtract",
     category: "shape",
@@ -650,31 +636,6 @@ const KEY_LABELS: Record<string, string> = {
   tab: "Tab",
 };
 
-const UNAVAILABLE_SHORTCUT_IDS = {
-  annotate: ["draw-tool"],
-} as const;
-
-const unavailableShortcutIdCache = new Map<string, readonly string[]>();
-
-/**
- * Ids of the shortcuts the dialog should not list because their tool is not
- * available: Draw without the Annotate lab. Equal inputs return the same array,
- * so the dialog's memoized sections are not rebuilt on every editor render.
- */
-export function getUnavailableShortcutIds({
-  annotateEnabled,
-}: {
-  annotateEnabled: boolean;
-}): readonly string[] {
-  const cacheKey = String(annotateEnabled);
-  let ids = unavailableShortcutIdCache.get(cacheKey);
-  if (!ids) {
-    ids = annotateEnabled ? [] : UNAVAILABLE_SHORTCUT_IDS.annotate;
-    unavailableShortcutIdCache.set(cacheKey, ids);
-  }
-  return ids;
-}
-
 export function formatShortcutKeycaps(
   binding: string,
   applePlatform: boolean,
@@ -706,4 +667,50 @@ export function formatShortcutLabel(
   return formatShortcutKeycaps(binding, applePlatform).join(
     applePlatform ? "" : "+",
   );
+}
+
+const ACCESSIBLE_KEY_NAME_BY_TOKEN: Record<string, string> = {
+  alt: "alt",
+  arrowdown: "arrowDown",
+  arrowleft: "arrowLeft",
+  arrowright: "arrowRight",
+  arrowup: "arrowUp",
+  backspace: "backspace",
+  ctrl: "control",
+  delete: "delete",
+  enter: "enter",
+  shift: "shift",
+  tab: "tab",
+  "?": "questionMark",
+  "\\": "backslash",
+  "=": "equals",
+  "-": "minus",
+  "[": "leftBracket",
+  "]": "rightBracket",
+};
+
+export function formatAccessibleShortcut(
+  binding: string,
+  applePlatform: boolean,
+  t: (key: string) => string,
+) {
+  return binding
+    .split("+")
+    .map((rawToken) => {
+      const token = rawToken.toLowerCase();
+      if (token === "$mod") {
+        return t(
+          `designEditor.keyboardShortcuts.keys.${applePlatform ? "command" : "control"}`,
+        );
+      }
+      if (token === "alt" && applePlatform) {
+        return t("designEditor.keyboardShortcuts.keys.option");
+      }
+      const keyName = ACCESSIBLE_KEY_NAME_BY_TOKEN[token];
+      if (keyName) {
+        return t(`designEditor.keyboardShortcuts.keys.${keyName}`);
+      }
+      return rawToken.length === 1 ? rawToken.toLocaleUpperCase() : rawToken;
+    })
+    .join(" ");
 }
