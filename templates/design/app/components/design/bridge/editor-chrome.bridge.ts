@@ -26756,6 +26756,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             },
           );
         } else {
+          postCrossScreenDrag("cancel");
           var prevParent = dragEl.parentElement;
           var prevNextSibling = dragEl.nextSibling;
           var prevInlinePositionStyles =

@@ -10156,6 +10156,15 @@ it(
       expect(result.styleTop).toBeLessThan(160);
 
       const messages = await readBridgeMessages(page);
+      const dragMessages = messages.filter(
+        (message) => message.type === "agent-native:cross-screen-drag",
+      );
+      const start = dragMessages.find((message) => message.phase === "start");
+      expect(start?.sourceDeleteRequestId).toEqual(expect.any(String));
+      expect(dragMessages[dragMessages.length - 1]).toMatchObject({
+        phase: "cancel",
+        sourceDeleteRequestId: start?.sourceDeleteRequestId,
+      });
       const structureMessage = messages.find(
         (m) => m.type === "visual-structure-change",
       ) as any;

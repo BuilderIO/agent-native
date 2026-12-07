@@ -22711,6 +22711,7 @@ export const editorChromeBridgeScript: string = `"use strict";
               }
             );
           } else {
+            postCrossScreenDrag("cancel");
             var prevParent = dragEl.parentElement;
             var prevNextSibling = dragEl.nextSibling;
             var prevInlinePositionStyles = dragOriginInlinePositionStyles(gestureState);
