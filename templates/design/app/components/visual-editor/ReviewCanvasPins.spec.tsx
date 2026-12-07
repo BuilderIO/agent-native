@@ -3442,7 +3442,11 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       await act(async () => pin()?.focus());
       expect(peek()?.textContent).toContain("This is another comment");
       await act(async () => pin()?.blur());
-      expect(peek()).toBeNull();
+      expect(peek()?.hasAttribute("data-open")).toBe(false);
+      await vi.waitFor(async () => {
+        await act(async () => {});
+        expect(peek()).toBeNull();
+      });
     });
 
     it("stays closed while the pointer is down, as when dragging", async () => {

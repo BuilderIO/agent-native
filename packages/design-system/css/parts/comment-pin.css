@@ -21,6 +21,7 @@
     --_edge: var(--line-subtle);
 
     position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
@@ -80,6 +81,7 @@
   }
 
   .comment-pin-avatar {
+    position: relative;
     display: inline-flex;
     flex-shrink: 0;
     overflow: hidden;
@@ -89,6 +91,15 @@
 
   .comment-pin-avatar + .comment-pin-avatar {
     margin-inline-start: calc(var(--space-2) * -1);
+  }
+
+  /* The first author sits on top of the ones after. */
+  .comment-pin-avatar:nth-child(1) {
+    z-index: 3;
+  }
+
+  .comment-pin-avatar:nth-child(2) {
+    z-index: 2;
   }
 
   .comment-pin-count {

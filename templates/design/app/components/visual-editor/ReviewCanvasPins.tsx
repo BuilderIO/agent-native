@@ -53,8 +53,10 @@ import {
   CommentPeek,
   CommentPeekAuthor,
   CommentPeekAvatar,
+  CommentPeekAvatars,
   CommentPeekBody,
   CommentPeekHeader,
+  CommentPeekMeta,
   CommentPeekTime,
 } from "@agent-native/toolkit/ui/base-ui/comment-peek";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
@@ -147,6 +149,7 @@ import { usePeekIntent } from "./review-peek-intent";
 import { ReviewAgentRequestStatus } from "./ReviewAgentRequestStatus";
 import {
   type ReviewPinAuthor,
+  MAX_REVIEW_PIN_AUTHORS,
   ReviewPinBadge,
   uniqueReviewPinAuthors,
 } from "./ReviewPinBadge";
@@ -227,10 +230,11 @@ interface PendingReviewReaction {
 
 interface ReviewPeekOrigin {
   placement: ReviewPopoverPlacement;
-  heightRef: { current: number };
   clickedRef: { current: boolean };
 }
 const ReviewPeekOriginContext = createContext<ReviewPeekOrigin | null>(null);
+
+const PEEK_SHRINK_MS = 120;
 
 const NODE_PIN_ANCHOR: ReviewAnchorPoint = { xPct: 100, yPct: 0 };
 
@@ -3957,31 +3961,59 @@ function ReviewPin({
   const { formatList } = formatters;
   const peekId = useId();
   const intent = usePeekIntent();
-  const [peekPlacement, setPeekPlacement] =
-    useState<ReviewPopoverPlacement | null>(null);
-  const peekHeightRef = useRef(0);
+  const pinElementRef = useRef<HTMLButtonElement | null>(null);
+  const setPinElement = useCallback(
+    (element: HTMLButtonElement | null) => {
+      pinElementRef.current = element;
+      if (typeof pinRef === "function") pinRef(element);
+      else if (pinRef) pinRef.current = element;
+    },
+    [pinRef],
+  );
+  const [peekShape, setPeekShape] = useState<{
+    placement: ReviewPopoverPlacement;
+    pinSize: { width: number; height: number };
+  } | null>(null);
   const peekClickedRef = useRef(false);
   const peekEnabled =
     Boolean(peek) && Boolean(popoverAnchor) && !draft && !pending;
+  const peekWanted = peekEnabled && intent.wanted && !active;
+  const popoverAnchorRef = useRef(popoverAnchor);
+  popoverAnchorRef.current = popoverAnchor;
   useLayoutEffect(() => {
-    if (!peekEnabled || !popoverAnchor) return;
-    if (intent.wanted && !peekPlacement) {
+    const popoverAnchor = popoverAnchorRef.current;
+    if (peekWanted && popoverAnchor) {
+      const pin = pinElementRef.current;
+      if (!pin) return;
       const { horizontal, vertical } = getReviewPopoverBox(
         popoverAnchor.clientPoint,
         popoverAnchor.region,
         popoverAnchor.preferred,
         REVIEW_THREAD_PLACEMENT_HEIGHT_PX,
       );
-      setPeekPlacement({ horizontal, vertical });
-    } else if (!intent.wanted && !active && peekPlacement) {
-      setPeekPlacement(null);
+      setPeekShape((current) =>
+        current
+          ? current
+          : {
+              placement: { horizontal, vertical },
+              pinSize: { width: pin.offsetWidth, height: pin.offsetHeight },
+            },
+      );
+      return;
     }
-  }, [active, intent.wanted, peekEnabled, peekPlacement, popoverAnchor]);
-  const peekOpen =
-    peekEnabled && intent.wanted && !active && peekPlacement !== null;
-  const peekPointX =
+    if (!peekEnabled) {
+      setPeekShape(null);
+      return;
+    }
+    if (active) return;
+    const timer = window.setTimeout(() => setPeekShape(null), PEEK_SHRINK_MS);
+    return () => window.clearTimeout(timer);
+  }, [active, peekEnabled, peekWanted]);
+  const peekPlacement = peekShape?.placement ?? null;
+  const peekOpen = peekWanted && peekShape !== null;
+  const pinCenterX =
     clientPoint?.x ?? canvasRect.left + (point.xPct / 100) * canvasRect.width;
-  const peekPointY =
+  const pinCenterY =
     clientPoint?.y ?? canvasRect.top + (point.yPct / 100) * canvasRect.height;
   const movedRef = useRef(false);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -4079,7 +4111,7 @@ function ReviewPin({
         data-review-node-detached={detached ? "true" : undefined}
         authors={authors}
         {...(commentCount !== undefined ? { count: commentCount } : {})}
-        ref={pinRef}
+        ref={setPinElement}
         selected={active}
         resolved={resolved}
         unread={unread}
@@ -4148,33 +4180,24 @@ function ReviewPin({
           canMove ? "ArrowUp ArrowDown ArrowLeft ArrowRight" : undefined
         }
       />
-      {peek && peekOpen && popoverAnchor
+      {peek && peekShape && !active
         ? createPortal(
             <div
               data-review-peek
+              data-review-popover
               className="pointer-events-none fixed"
               style={{
-                left: peekPointX,
-                top: peekPointY,
+                left: pinCenterX - peekShape.pinSize.width / 2,
+                top: pinCenterY + peekShape.pinSize.height / 2,
                 zIndex: "var(--layer-popup)",
               }}
             >
-              <ReviewPopoverFrame
-                bare
-                anchor={popoverAnchor}
-                lockedPlacement={peekPlacement}
-              >
+              <div className="absolute bottom-0 left-0">
                 <CommentPeek
                   id={peekId}
-                  open
-                  alignEnd={peekPlacement.horizontal === "end"}
-                  below={peekPlacement.vertical === "below"}
-                  ref={(element: HTMLDivElement | null) => {
-                    if (element) {
-                      peekHeightRef.current =
-                        element.getBoundingClientRect().height;
-                    }
-                  }}
+                  open={peekOpen}
+                  unread={unread}
+                  pinSize={peekShape.pinSize}
                   onPointerEnter={intent.enter}
                   onPointerLeave={intent.leave}
                   onClick={() => {
@@ -4183,23 +4206,24 @@ function ReviewPin({
                     onClick();
                   }}
                 >
+                  <CommentPeekAvatars>
+                    {uniqueReviewPinAuthors(authors)
+                      .slice(0, MAX_REVIEW_PIN_AUTHORS)
+                      .map((author, index) => (
+                        <CommentPeekAvatar key={index}>
+                          <ReviewAuthorAvatar
+                            name={
+                              author.name?.trim() || author.email?.trim() || ""
+                            }
+                            email={author.email}
+                            agent={author.agent}
+                            size={24}
+                            decorative
+                          />
+                        </CommentPeekAvatar>
+                      ))}
+                  </CommentPeekAvatars>
                   <CommentPeekHeader>
-                    <CommentPeekAvatar>
-                      <ReviewAuthorAvatar
-                        name={
-                          peek.authorName?.trim() ||
-                          peek.authorEmail?.trim() ||
-                          ""
-                        }
-                        email={peek.authorEmail}
-                        agent={resolveReviewAgent({
-                          createdBy: peek.createdBy,
-                          authorName: peek.authorName,
-                        })}
-                        size={24}
-                        decorative
-                      />
-                    </CommentPeekAvatar>
                     <CommentPeekAuthor>
                       {peek.authorName?.trim() ||
                         peek.authorEmail?.trim() ||
@@ -4221,8 +4245,13 @@ function ReviewPin({
                       mentions={peek.mentions}
                     />
                   </CommentPeekBody>
+                  {commentCount !== undefined && commentCount > 1 ? (
+                    <CommentPeekMeta>
+                      {t("review.repliesCount", { count: commentCount - 1 })}
+                    </CommentPeekMeta>
+                  ) : null}
                 </CommentPeek>
-              </ReviewPopoverFrame>
+              </div>
             </div>,
             document.body,
           )
@@ -4232,7 +4261,6 @@ function ReviewPin({
           peekPlacement
             ? {
                 placement: peekPlacement,
-                heightRef: peekHeightRef,
                 clickedRef: peekClickedRef,
               }
             : null
@@ -4280,18 +4308,12 @@ function ReviewPinCluster({
 function ReviewPopoverFrame({
   anchor,
   children,
-  bare = false,
-  lockedPlacement,
 }: {
   anchor: ReviewPopoverAnchor;
   children: ReactNode;
-  bare?: boolean;
-  lockedPlacement?: ReviewPopoverPlacement;
 }) {
   const origin = useContext(ReviewPeekOriginContext);
-  const placement = lockedPlacement ?? origin?.placement ?? null;
-  const fromHeight = useRef(origin?.heightRef.current ?? 0);
-  const grown = useRef(false);
+  const placement = origin?.placement ?? null;
   const ref = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
   const measure = useCallback(() => {
@@ -4317,49 +4339,18 @@ function ReviewPopoverFrame({
     height,
     placement !== null,
   );
-  const shownHeight = Math.min(height, box.maxHeight);
-  useLayoutEffect(() => {
-    const element = ref.current;
-    if (bare || grown.current || !element || shownHeight <= 0) return;
-    grown.current = true;
-    const from = fromHeight.current;
-    if (
-      from <= 0 ||
-      from >= shownHeight ||
-      typeof element.animate !== "function" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const style = window.getComputedStyle(element);
-    const duration = Number.parseFloat(style.getPropertyValue("--duration-1"));
-    const easing = style.getPropertyValue("--ease-enter").trim();
-    const shift = box.vertical === "above" ? shownHeight - from : 0;
-    element.animate(
-      [
-        { maxHeight: `${from}px`, transform: `translateY(${shift}px)` },
-        { maxHeight: `${shownHeight}px`, transform: "translateY(0)" },
-      ],
-      { duration: duration || 100, ...(easing ? { easing } : {}) },
-    );
-  }, [bare, box.vertical, shownHeight]);
   return (
     <div
       ref={ref}
       data-review-popover
-      className={cn(
-        "absolute z-[260]",
-        bare
-          ? "pointer-events-none"
-          : "overflow-y-auto overflow-x-hidden rounded-popup shadow-elevation-4",
-      )}
+      className="absolute z-[260] overflow-y-auto overflow-x-hidden rounded-popup shadow-elevation-4"
       style={{
         left: box.left,
         top: box.top,
         width: box.width,
         maxHeight: box.maxHeight,
       }}
-      onClick={bare ? undefined : (event) => event.stopPropagation()}
+      onClick={(event) => event.stopPropagation()}
     >
       {children}
     </div>

@@ -17,7 +17,7 @@ export interface ReviewPinAuthor {
   agent?: { kind: ReviewAgentKind } | null;
 }
 
-const MAX_AUTHOR_AVATARS = 3;
+export const MAX_REVIEW_PIN_AUTHORS = 3;
 
 export function ReviewPinBadge({
   authors,
@@ -42,7 +42,7 @@ export function ReviewPinBadge({
 } & Omit<ComponentPropsWithRef<"button">, "children" | "color">) {
   const shownAuthors = uniqueReviewPinAuthors(authors).slice(
     0,
-    MAX_AUTHOR_AVATARS,
+    MAX_REVIEW_PIN_AUTHORS,
   );
   const showCount = count !== undefined && count > 1;
   return (

@@ -1,55 +1,89 @@
-import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
-import type { ComponentProps } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  type ComponentProps,
+  type CSSProperties,
+} from "react";
 
 import { partClassName } from "./part-class.js";
 
-export interface CommentPeekProps extends useRender.ComponentProps<"div"> {
+export interface CommentPeekProps extends ComponentProps<"div"> {
   /** Shown. The owner sets it from hover and keyboard focus on the pin. */
   open?: boolean | undefined;
-  /** Grow toward the inline end instead of away from it, for a pin near the edge. */
-  alignEnd?: boolean | undefined;
-  /** Grow downward instead of up, for a pin near the top edge. */
-  below?: boolean | undefined;
+  /** The thread has comments the viewer has not opened; matches the pin's brand fill. */
+  unread?: boolean | undefined;
+  /** The pin's rendered size, so the closed frame is exactly the pin. */
+  pinSize?: { width: number; height: number } | undefined;
 }
 
 /**
- * A comment pin's preview card: the thread's first comment, opened out of the
- * pin's capsule. Place it inside the pin's positioned wrapper and point the
- * pin's `aria-describedby` at it.
+ * A comment pin's hover state: the pin's own frame grows up and toward the
+ * inline end to show the thread's first comment. Render it over the pin with
+ * its bottom-start corner on the pin's, and point the pin's
+ * `aria-describedby` at it.
  *
- * @import import { CommentPeek, CommentPeekHeader, CommentPeekAvatar, CommentPeekAuthor, CommentPeekTime, CommentPeekBody } from "@agent-native/toolkit/ui/base-ui/comment-peek";
+ * @import import { CommentPeek, CommentPeekAvatars, CommentPeekAvatar, CommentPeekHeader, CommentPeekAuthor, CommentPeekTime, CommentPeekBody, CommentPeekMeta } from "@agent-native/toolkit/ui/base-ui/comment-peek";
  */
 function CommentPeek({
   open,
-  alignEnd,
-  below,
-  render,
+  unread,
+  pinSize,
   className,
+  style,
+  children,
   ...rest
 }: CommentPeekProps) {
-  return useRender({
-    defaultTagName: "div",
-    render,
-    props: mergeProps<"div">(
-      {
-        role: "tooltip",
-        className: partClassName("comment-peek", className) as string,
-      },
-      {
-        "data-open": open ? "" : undefined,
-        "data-align-end": alignEnd ? "" : undefined,
-        "data-below": below ? "" : undefined,
-      } as ComponentProps<"div">,
-      rest,
-    ),
-  });
+  const rootRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const content = contentRef.current;
+    if (!root || !content) return;
+    const measure = () => {
+      root.style.setProperty(
+        "--comment-peek-width",
+        `${content.offsetWidth}px`,
+      );
+      root.style.setProperty(
+        "--comment-peek-height",
+        `${content.offsetHeight}px`,
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
+  const pinStyle = pinSize
+    ? ({
+        "--comment-peek-pin-width": `${pinSize.width}px`,
+        "--comment-peek-pin-height": `${pinSize.height}px`,
+      } as CSSProperties)
+    : undefined;
+  return (
+    <div
+      ref={rootRef}
+      role="tooltip"
+      className={partClassName("comment-peek", className) as string}
+      data-open={open ? "" : undefined}
+      data-unread={unread ? "" : undefined}
+      style={{ ...pinStyle, ...style }}
+      {...rest}
+    >
+      <div className="comment-peek-frame">
+        <div ref={contentRef} className="comment-peek-content">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
 }
 
-function CommentPeekHeader({ className, ...rest }: ComponentProps<"span">) {
+/** The thread's authors, overlapping as on the pin. */
+function CommentPeekAvatars({ className, ...rest }: ComponentProps<"span">) {
   return (
     <span
-      className={partClassName("comment-peek-header", className) as string}
+      className={partClassName("comment-peek-avatars", className) as string}
       {...rest}
     />
   );
@@ -59,6 +93,15 @@ function CommentPeekAvatar({ className, ...rest }: ComponentProps<"span">) {
   return (
     <span
       className={partClassName("comment-peek-avatar", className) as string}
+      {...rest}
+    />
+  );
+}
+
+function CommentPeekHeader({ className, ...rest }: ComponentProps<"span">) {
+  return (
+    <span
+      className={partClassName("comment-peek-header", className) as string}
       {...rest}
     />
   );
@@ -92,11 +135,23 @@ function CommentPeekBody({ className, ...rest }: ComponentProps<"span">) {
   );
 }
 
+/** A muted line under the comment, such as the reply count. */
+function CommentPeekMeta({ className, ...rest }: ComponentProps<"span">) {
+  return (
+    <span
+      className={partClassName("comment-peek-meta", className) as string}
+      {...rest}
+    />
+  );
+}
+
 export {
   CommentPeek,
   CommentPeekAuthor,
   CommentPeekAvatar,
+  CommentPeekAvatars,
   CommentPeekBody,
   CommentPeekHeader,
+  CommentPeekMeta,
   CommentPeekTime,
 };
