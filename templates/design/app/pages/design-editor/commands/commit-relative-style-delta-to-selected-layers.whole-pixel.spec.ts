@@ -10,7 +10,10 @@ import {
 } from "@/pages/design-editor/code-layer-state";
 import type { DesignFile } from "@/pages/design-editor/types";
 
-import { runCommitRelativeStyleDeltaToSelectedLayers } from "./commit-relative-style-delta-to-selected-layers";
+import {
+  runCommitRelativeStyleDeltaToSelectedLayers,
+  runCommitStylesToEachSelectedLayer,
+} from "./commit-relative-style-delta-to-selected-layers";
 
 function twoLayerArgs(content: string) {
   const source = { kind: "design-file" as const, fileId: "screen" };
@@ -100,4 +103,28 @@ it("flips each selected layer from its own scale", () => {
   const saved = applyFileContentUpdate.mock.calls[0]?.[1];
   expect(saved).toMatch(/"first"[^>]*scale:\s*1 1/);
   expect(saved).toMatch(/"second"[^>]*scale:\s*-1\.5 1\.5/);
+});
+
+it("writes each selected layer its own styles in one content update", () => {
+  const { args, applyFileContentUpdate } = twoLayerArgs(
+    `<p data-agent-native-node-id="first" style="font-size: var(--font-size-sm)">A</p><p data-agent-native-node-id="second" style="font-size: var(--font-size-4xl)">B</p>`,
+  );
+  const values: Record<string, string> = { first: "14px", second: "36px" };
+
+  expect(
+    runCommitStylesToEachSelectedLayer(
+      args,
+      (target) => ({
+        fontSize:
+          values[target.node.dataAttributes["data-agent-native-node-id"]!]!,
+      }),
+      undefined,
+      true,
+    ),
+  ).toBe(true);
+
+  expect(applyFileContentUpdate).toHaveBeenCalledOnce();
+  const saved = applyFileContentUpdate.mock.calls[0]![1];
+  expect(saved).toMatch(/"first"[^>]*font-size:\s*14px/);
+  expect(saved).toMatch(/"second"[^>]*font-size:\s*36px/);
 });

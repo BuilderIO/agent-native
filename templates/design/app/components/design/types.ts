@@ -188,6 +188,8 @@ export interface ElementInfo {
   classes: string[];
   computedStyles: Record<string, string>;
   inlineStyles?: Record<string, string>;
+  /** On a merged multi-selection: the inline styles every layer sets to a different var(). */
+  mixedTokenStyles?: string[];
   authoredSizeStyles?: Partial<Record<"width" | "height", string>>;
   primitiveKind?: string;
   isGroup?: boolean;
