@@ -396,3 +396,55 @@ describe("Appearance corner radius on boxless text", () => {
     );
   });
 });
+
+describe("Appearance corner radius token binding", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+  });
+
+  afterEach(async () => {
+    await act(async () => root.unmount());
+    container.remove();
+  });
+
+  it("reads a radius token bound on all four corners without a shorthand", async () => {
+    const corner = "var(--radius-md)";
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <AppearanceProperties
+            element={{
+              ...element({
+                borderRadius: "6px",
+                borderTopLeftRadius: "6px",
+                borderTopRightRadius: "6px",
+                borderBottomRightRadius: "6px",
+                borderBottomLeftRadius: "6px",
+              }),
+              inlineStyles: {
+                borderTopLeftRadius: corner,
+                borderTopRightRadius: corner,
+                borderBottomRightRadius: corner,
+                borderBottomLeftRadius: corner,
+              },
+            }}
+            onStyleChange={vi.fn()}
+            hidden={false}
+          />
+        </TooltipProvider>,
+      );
+    });
+    const input = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Corner radius"]',
+    );
+    expect(input?.value).toBe("radius-md");
+    expect(
+      input?.closest(".property-token-combobox")?.hasAttribute("data-bound"),
+    ).toBe(true);
+  });
+});

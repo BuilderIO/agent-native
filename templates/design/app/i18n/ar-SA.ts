@@ -1327,6 +1327,7 @@ export default {
         detach: "فصل الرمز",
         primitives: "رموز {{group}} الأساسية",
         loading: "جارٍ تحميل الرموز…",
+        empty: "لا توجد رموز لهذا الحقل بعد",
       },
     },
     import: {

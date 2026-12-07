@@ -1266,6 +1266,7 @@ export default {
         detach: "Detach token",
         primitives: "{{group}} primitives",
         loading: "Loading tokens…",
+        empty: "No tokens for this field yet",
       },
     },
     import: {

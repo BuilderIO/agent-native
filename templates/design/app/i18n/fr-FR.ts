@@ -1353,6 +1353,7 @@ export default {
         detach: "Détacher le jeton",
         primitives: "Primitives {{group}}",
         loading: "Chargement des jetons…",
+        empty: "Aucun jeton pour ce champ pour le moment",
       },
     },
     import: {

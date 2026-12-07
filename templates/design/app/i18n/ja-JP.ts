@@ -1347,6 +1347,7 @@ export default {
         detach: "トークンを切り離す",
         primitives: "{{group}}のプリミティブ",
         loading: "トークンを読み込み中…",
+        empty: "このフィールドのトークンはまだありません",
       },
     },
     import: {

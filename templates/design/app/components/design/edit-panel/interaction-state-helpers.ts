@@ -116,6 +116,23 @@ export function authoredStyleValue(
   return element.computedStyles[property];
 }
 
+const CORNER_RADIUS_PROPERTIES = [
+  "borderTopLeftRadius",
+  "borderTopRightRadius",
+  "borderBottomRightRadius",
+  "borderBottomLeftRadius",
+] as const;
+
+export function authoredBorderRadiusValue(
+  element: ElementInfo,
+): string | undefined {
+  const [first, ...rest] = CORNER_RADIUS_PROPERTIES.map(
+    (property) => element.inlineStyles?.[property],
+  );
+  if (first && rest.every((value) => value === first)) return first;
+  return authoredStyleValue(element, "borderRadius");
+}
+
 export function resolveInteractionStateValue(
   stateStyles: Record<string, string> | undefined,
   property: string,

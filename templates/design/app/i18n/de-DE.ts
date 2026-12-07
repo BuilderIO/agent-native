@@ -1360,6 +1360,7 @@ export default {
         detach: "Token lösen",
         primitives: "{{group}}-Primitive",
         loading: "Tokens werden geladen…",
+        empty: "Noch keine Tokens für dieses Feld",
       },
     },
     import: {
