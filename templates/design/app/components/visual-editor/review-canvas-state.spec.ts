@@ -7,6 +7,7 @@ import {
   getReviewPopoverPlacement,
   isReviewPointVisible,
   placeReviewDraftPin,
+  reviewPinCardFitsAfter,
   reviewRegionClipPath,
   type ReviewDraftPin,
   type ReviewVisibleRegion,
@@ -244,6 +245,11 @@ describe("review visible region", () => {
         100,
       ),
     ).toEqual({ x: -360, y: 0 });
+  });
+
+  it("fits a full pin card past the pin only while the region has room for it", () => {
+    expect(reviewPinCardFitsAfter({ x: 620, y: 200 }, region)).toBe(true);
+    expect(reviewPinCardFitsAfter({ x: 621, y: 200 }, region)).toBe(false);
   });
 
   it("narrows a popover that cannot fit the region", () => {

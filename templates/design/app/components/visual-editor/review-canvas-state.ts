@@ -238,6 +238,20 @@ export function getReviewPopoverBox(
   );
 }
 
+export function reviewPinCardFitsAfter(
+  anchor: ReviewCanvasPoint,
+  region: ReviewVisibleRegion,
+): boolean {
+  const width = Math.min(
+    REVIEW_POPOVER_WIDTH_PX,
+    Math.max(0, region.width - 2 * REVIEW_POPOVER_EDGE_MARGIN_PX),
+  );
+  return (
+    anchor.x + REVIEW_POPOVER_ANCHOR_GAP_PX + width <=
+    region.left + region.width - REVIEW_POPOVER_EDGE_MARGIN_PX
+  );
+}
+
 export function getReviewPopoverOverflow(
   anchor: ReviewCanvasPoint,
   region: ReviewVisibleRegion,

@@ -1,6 +1,7 @@
 import {
   useLayoutEffect,
   useRef,
+  useState,
   type ComponentProps,
   type CSSProperties,
 } from "react";
@@ -14,6 +15,11 @@ export interface CommentPeekProps extends ComponentProps<"div"> {
   unread?: boolean | undefined;
   /** The pin's rendered size, so the closed frame is exactly the pin. */
   pinSize?: { width: number; height: number } | undefined;
+  /**
+   * Grow up and toward the inline start instead, from the pin's bottom-end
+   * corner, for a pin with no room past it and no canvas to pan.
+   */
+  alignEnd?: boolean | undefined;
 }
 
 /**
@@ -28,6 +34,7 @@ function CommentPeek({
   open,
   unread,
   pinSize,
+  alignEnd,
   className,
   style,
   children,
@@ -35,6 +42,7 @@ function CommentPeek({
 }: CommentPeekProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const [measured, setMeasured] = useState(false);
   useLayoutEffect(() => {
     const root = rootRef.current;
     const content = contentRef.current;
@@ -50,6 +58,8 @@ function CommentPeek({
       );
     };
     measure();
+    window.getComputedStyle(content).getPropertyValue("translate");
+    setMeasured(true);
     const observer = new ResizeObserver(measure);
     observer.observe(content);
     return () => observer.disconnect();
@@ -65,8 +75,10 @@ function CommentPeek({
       ref={rootRef}
       role="tooltip"
       className={partClassName("comment-peek", className) as string}
-      data-open={open ? "" : undefined}
+      data-open={open && measured ? "" : undefined}
+      data-measured={measured ? "" : undefined}
       data-unread={unread ? "" : undefined}
+      data-align-end={alignEnd ? "" : undefined}
       style={{ ...pinStyle, ...style }}
       {...rest}
     >

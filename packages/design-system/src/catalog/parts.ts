@@ -1231,7 +1231,12 @@ export const PARTS: readonly PartDefinition[] = [
     toolkit: "@agent-native/toolkit/ui/base-ui/comment-peek",
     status: "built",
     cssInputs: commentPeekCssInputs,
-    attributes: { "data-open": [], "data-unread": [] },
+    attributes: {
+      "data-open": [],
+      "data-unread": [],
+      "data-align-end": [],
+      "data-measured": [],
+    },
   },
   {
     name: "announcement",

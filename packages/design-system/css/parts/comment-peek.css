@@ -1,7 +1,7 @@
 /*
  * Part: comment-peek
  *
- *   <div class="comment-peek" role="tooltip" [data-open] [data-unread]>
+ *   <div class="comment-peek" role="tooltip" [data-open] [data-unread] [data-align-end] [data-measured]>
  *     <div class="comment-peek-frame">
  *       <div class="comment-peek-content">
  *         <span class="comment-peek-avatars">    the thread's authors, as on the pin
@@ -21,9 +21,14 @@
  * `--comment-peek-height`, which the component sets), keeping the pin's square
  * bottom-start corner. The content is laid out at full size from the frame's
  * top-start corner, so it rides the rising top edge and the growing frame
- * uncovers it. It never flips and nothing fades. It takes the pin's fill:
+ * uncovers it. Nothing fades. `data-align-end` mirrors it for a pin with no
+ * room past it and no canvas to pan: the owner puts its bottom-end corner on
+ * the pin's, and it grows up and toward the inline start with its square
+ * corner at the bottom end. It takes the pin's fill:
  * brand when unread, the raised surface when read. `data-open` shows it and
- * makes it a click target that opens the thread.
+ * makes it a click target that opens the thread. The component sets
+ * `data-measured` once it knows the content's size; until then nothing
+ * transitions, so the grow always starts from the pin.
  */
 
 @layer components {
@@ -45,6 +50,9 @@
     --_fg-muted: var(--fg-muted);
     --_edge: var(--line-subtle);
     --_duration: var(--duration-1);
+    --_closed-x: calc(var(--_pin-pad) - var(--_pad-x));
+    --_closed-y: calc(var(--_pin-pad) - var(--_pad-y));
+    --_open-radius: var(--_r) var(--_r) var(--_r) 0;
 
     pointer-events: none;
     cursor: pointer;
@@ -57,6 +65,13 @@
     --_fg: var(--fg-on-brand);
     --_fg-muted: color-mix(in srgb, var(--fg-on-brand) 75%, transparent);
     --_edge: transparent;
+  }
+
+  .comment-peek[data-align-end] {
+    --_closed-x: calc(
+      var(--_w) - var(--_pin-w) + var(--_pin-pad) - var(--_pad-x)
+    );
+    --_open-radius: var(--_r) var(--_r) 0 var(--_r);
   }
 
   .comment-peek-frame {
@@ -90,9 +105,13 @@
     min-inline-size: calc(var(--space-9) * 4);
     max-inline-size: calc(var(--space-9) * 5);
     padding: var(--_pad-y) var(--_pad-x);
-    translate: calc(var(--_pin-pad) - var(--_pad-x))
-      calc(var(--_pin-pad) - var(--_pad-y));
+    translate: var(--_closed-x) var(--_closed-y);
     transition: translate var(--_duration) var(--ease-exit);
+  }
+
+  .comment-peek[data-align-end] .comment-peek-content {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
   }
 
   .comment-peek-avatars {
@@ -167,7 +186,7 @@
   .comment-peek[data-open] .comment-peek-frame {
     inline-size: var(--_w);
     block-size: var(--_h);
-    border-radius: var(--_r) var(--_r) var(--_r) 0;
+    border-radius: var(--_open-radius);
     transition-timing-function: var(--ease-enter);
   }
 
@@ -176,18 +195,9 @@
     transition-timing-function: var(--ease-enter);
   }
 
-  /* Mounted already open, it still grows out of the pin. */
-  @starting-style {
-    .comment-peek[data-open] .comment-peek-frame {
-      inline-size: var(--_pin-w);
-      block-size: var(--_pin-h);
-      border-radius: var(--_pin-r) var(--_pin-r) var(--_pin-r) 0;
-    }
-
-    .comment-peek[data-open] .comment-peek-content {
-      translate: calc(var(--_pin-pad) - var(--_pad-x))
-        calc(var(--_pin-pad) - var(--_pad-y));
-    }
+  .comment-peek:not([data-measured])
+    :is(.comment-peek-frame, .comment-peek-content) {
+    transition: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

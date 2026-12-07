@@ -132,6 +132,7 @@ import {
   getReviewPinPosition,
   getReviewPopoverBox,
   getReviewPopoverOverflow,
+  reviewPinCardFitsAfter,
   getReviewPopoverPlacement,
   isReviewPointVisible,
   placeReviewDraftPin,
@@ -240,6 +241,11 @@ const PEEK_SHRINK_MS = 120;
 
 const REVIEW_PIN_CARD_PLACEMENT: ReviewPopoverPlacement = {
   horizontal: "start",
+  vertical: "below",
+};
+
+const REVIEW_PIN_CARD_MIRRORED_PLACEMENT: ReviewPopoverPlacement = {
+  horizontal: "end",
   vertical: "below",
 };
 
@@ -4007,6 +4013,10 @@ function ReviewPin({
     return () => window.clearTimeout(timer);
   }, [active, peekEnabled, peekWanted]);
   const peekOpen = peekWanted && peekPinSize !== null;
+  const mirrored =
+    !onPanToReveal &&
+    popoverAnchor !== undefined &&
+    !reviewPinCardFitsAfter(popoverAnchor.clientPoint, popoverAnchor.region);
   const movedRef = useRef(false);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const dragPointRef = useRef<ReviewAnchorPoint | null>(null);
@@ -4102,14 +4112,17 @@ function ReviewPin({
           data-review-peek
           className="pointer-events-none absolute"
           style={{
-            left: -peekPinSize.width / 2,
+            left: ((mirrored ? 1 : -1) * peekPinSize.width) / 2,
             top: peekPinSize.height / 2,
           }}
         >
-          <div className="absolute bottom-0 left-0">
+          <div
+            className={cn("absolute bottom-0", mirrored ? "right-0" : "left-0")}
+          >
             <CommentPeek
               id={peekId}
               open={peekOpen}
+              alignEnd={mirrored}
               unread={unread}
               pinSize={peekPinSize}
               onPointerEnter={intent.enter}
@@ -4247,7 +4260,9 @@ function ReviewPin({
           draft
             ? null
             : {
-                placement: REVIEW_PIN_CARD_PLACEMENT,
+                placement: mirrored
+                  ? REVIEW_PIN_CARD_MIRRORED_PLACEMENT
+                  : REVIEW_PIN_CARD_PLACEMENT,
                 clickedRef: peekClickedRef,
                 panToReveal: onPanToReveal,
               }
