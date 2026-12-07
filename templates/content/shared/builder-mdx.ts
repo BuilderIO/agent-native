@@ -596,9 +596,7 @@ async function readableSourceComponentMarkerKeys(markdown: string) {
   const keys = new Set<string>();
   for (const unit of await readableSemanticNodes(markdown)) {
     if (!/^<SourceComponent\b/.test(unit.markdown.trim())) continue;
-    const parsed = await parseRegistryBlockData(unit.markdown).catch(
-      () => null,
-    );
+    const parsed = await parseRegistryBlockData(unit.markdown);
     if (parsed?.type !== "source-component") continue;
     const { rawHash } = parsed.data as SourceComponentData;
     if (parsed.base.id && rawHash) keys.add(`${parsed.base.id}\n${rawHash}`);
@@ -1707,8 +1705,14 @@ async function mergeReadableBodyToBuilderBlocks(args: {
     args.losslessContent,
     args.sidecars,
   );
+  const sourceMarkerWarnings = await validateReadableSourceComponentMarkers(
+    args.localContent,
+    args.sidecars,
+  );
   const scope: MaterialTableScope = {
-    locked: await readableSourceComponentMarkerKeys(args.localContent),
+    locked: sourceMarkerWarnings.length
+      ? new Set<string>()
+      : await readableSourceComponentMarkerKeys(args.localContent),
     insideReadThrough: false,
   };
   const segments = await collectReadableEditableSegments(baselineBlocks, scope);
@@ -1725,10 +1729,6 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       ],
     };
   }
-  const sourceMarkerWarnings = await validateReadableSourceComponentMarkers(
-    args.localContent,
-    args.sidecars,
-  );
   if (sourceMarkerWarnings.length) {
     return {
       blocks: null,
@@ -1835,17 +1835,10 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       options.text = table;
     } else if (segment.kind === "material-table") {
       const next = await materialTableFromReadableTable(nextMarkdown);
-      if (!next) {
-        return {
-          blocks: null,
-          warnings: [
-            "Readable Builder table changed into unsupported markup; keep it as a Content table with a header row before pushing.",
-          ],
-        };
-      }
+      if (!next.ok) return { blocks: null, warnings: [next.warning] };
       const current = materialTableContent(segment.block);
-      if (current && sameMaterialTableContent(next, current)) continue;
-      const rebuilt = materialTableOptions(segment.block, next);
+      if (current && sameMaterialTableContent(next.content, current)) continue;
+      const rebuilt = materialTableOptions(segment.block, next.content);
       const options = ensureComponentOptions(segment.block, "Material Table");
       Object.keys(options).forEach((key) => delete options[key]);
       Object.assign(options, rebuilt);
@@ -2726,7 +2719,8 @@ function isBuilderElementV2(value: Record<string, unknown>) {
   return (
     value["@type"] === "@builder.io/sdk:Element" &&
     value["@version"] === 2 &&
-    typeof value.id === "string"
+    typeof value.id === "string" &&
+    value.id !== ""
   );
 }
 
@@ -2829,14 +2823,11 @@ function sameMaterialTableContent(
   return stableStringify(left) === stableStringify(right);
 }
 
-function materialTableTextMarkdown(text: string, escapeUnderscore: boolean) {
+function materialTableTextMarkdown(text: string) {
   if (/[\r\n]/.test(text) || MATERIAL_TABLE_TEXT_ENTITY.test(text)) {
     return null;
   }
-  return text.replace(
-    escapeUnderscore ? /[\\*~`$[\]<>{}|^_]/g : /[\\*~`$[\]<>{}|^]/g,
-    "\\$&",
-  );
+  return text.replace(/[\\*~`$[\]<>{}|^_]/g, "\\$&");
 }
 
 function materialTableCodeMarkdown(code: string) {
@@ -2850,7 +2841,7 @@ function materialTableCodeMarkdown(code: string) {
   return `${fence}${padded}${fence}`;
 }
 
-function materialTableCellMarkdown(html: string, escapeUnderscore: boolean) {
+function materialTableCellMarkdown(html: string) {
   const inner = /^<p>([^\n]*)<\/p>$/.exec(html)?.[1];
   if (inner === undefined) return null;
   const tags = /<(\/?)([a-z]+)((?:\s+[a-z-]+="[^"<>]*")*)\s*>/gi;
@@ -2860,13 +2851,15 @@ function materialTableCellMarkdown(html: string, escapeUnderscore: boolean) {
   for (let match = tags.exec(inner); match; match = tags.exec(inner)) {
     const text = materialTableTextMarkdown(
       decodeHtmlEntities(inner.slice(cursor, match.index)),
-      escapeUnderscore,
     );
     if (text === null) return null;
     markdown += text;
     cursor = tags.lastIndex;
-    const tag = match[2].toLowerCase();
-    const attributes = match[3].trim();
+    const name = itemAt(match, 2);
+    const rawAttributes = itemAt(match, 3);
+    if (name === undefined || rawAttributes === undefined) return null;
+    const tag = name.toLowerCase();
+    const attributes = rawAttributes.trim();
     if (match[1]) {
       const opened = open.pop();
       if (!opened || opened.tag !== tag || attributes) return null;
@@ -2893,8 +2886,10 @@ function materialTableCellMarkdown(html: string, escapeUnderscore: boolean) {
     }
     const href = /^href="([^"]*)"$/.exec(attributes)?.[1];
     if (tag === "a" && href !== undefined) {
+      const url = decodeHtmlEntities(href);
+      if (!/^[^\s()<>[\]\\`]+$/.test(url)) return null;
       markdown += "[";
-      open.push({ tag, close: `](${decodeHtmlEntities(href)})` });
+      open.push({ tag, close: `](${url})` });
       continue;
     }
     const mark = MATERIAL_TABLE_CELL_MARKS[tag];
@@ -2904,23 +2899,19 @@ function materialTableCellMarkdown(html: string, escapeUnderscore: boolean) {
   }
   const rest = materialTableTextMarkdown(
     decodeHtmlEntities(inner.slice(cursor)),
-    escapeUnderscore,
   );
   return rest === null || open.length ? null : markdown + rest;
 }
 
-function readableMaterialTableRows(
-  content: MaterialTableContent,
-  escapeUnderscore: boolean,
-) {
+function readableMaterialTableRows(content: MaterialTableContent) {
   const rows: string[][] = [];
   for (const [rowIndex, cells] of [content.labels, ...content.rows].entries()) {
     const row: string[] = [];
     for (const cell of cells) {
       const markdown =
         rowIndex === 0
-          ? materialTableTextMarkdown(cell, escapeUnderscore)
-          : materialTableCellMarkdown(cell, escapeUnderscore);
+          ? materialTableTextMarkdown(cell)
+          : materialTableCellMarkdown(cell);
       if (markdown === null) return null;
       row.push(markdown);
     }
@@ -2929,17 +2920,38 @@ function readableMaterialTableRows(
   return rows;
 }
 
-async function materialTableFromReadableTable(markdown: string) {
+const UNSUPPORTED_MATERIAL_TABLE_WARNING =
+  "Readable Builder table changed into unsupported markup; keep it as a Content table with a header row before pushing.";
+
+type MaterialTableWrite =
+  | { ok: true; content: MaterialTableContent }
+  | { ok: false; warning: string };
+
+async function materialTableFromReadableTable(
+  markdown: string,
+): Promise<MaterialTableWrite> {
   try {
     const body = await contentLineBreaksAsMdx(markdown.trim());
-    const children = (await parseMdxRoot(body)).children ?? [];
+    const root = await parseMdxRoot(body);
+    const children = root.children ?? [];
     const node = children.length === 1 ? children[0] : undefined;
-    if (node?.name !== "table" || !hasContentTableHeaderRow(node)) return null;
-    return materialTableContent(
-      freshMaterialTableBlock(body, node, nodeSlice(body, node)),
-    );
-  } catch {
-    return null;
+    const content =
+      node?.name === "table" && hasContentTableHeaderRow(node)
+        ? materialTableContent(
+            freshMaterialTableBlock(body, node, nodeSlice(body, node)),
+          )
+        : null;
+    return content
+      ? { ok: true, content }
+      : { ok: false, warning: UNSUPPORTED_MATERIAL_TABLE_WARNING };
+  } catch (error) {
+    return {
+      ok: false,
+      warning:
+        error instanceof Error
+          ? `${UNSUPPORTED_MATERIAL_TABLE_WARNING} ${error.message}`
+          : UNSUPPORTED_MATERIAL_TABLE_WARNING,
+    };
   }
 }
 
@@ -2948,7 +2960,7 @@ async function writesMaterialTable(
   content: MaterialTableContent,
 ) {
   const written = await materialTableFromReadableTable(markdown);
-  return written !== null && sameMaterialTableContent(written, content);
+  return written.ok && sameMaterialTableContent(written.content, content);
 }
 
 async function readableMaterialTableHtml(
@@ -2963,26 +2975,25 @@ async function readableMaterialTableHtml(
   ) {
     return null;
   }
-  for (const escapeUnderscore of [false, true]) {
-    const rows = readableMaterialTableRows(content, escapeUnderscore);
-    if (!rows) continue;
-    const table = [
-      '<table header-row="true">',
-      ...rows.flatMap((cells) => [
-        "<tr>",
-        ...cells.map((cell) => `<td>${cell}</td>`),
-        "</tr>",
-      ]),
-      "</table>",
-    ].join("\n");
-    if (
-      (await writesMaterialTable(table, content)) &&
-      (await writesMaterialTable(docToNfm(nfmToDoc(table)), content))
-    ) {
-      return table;
-    }
-  }
-  return null;
+  const rows = readableMaterialTableRows(content);
+  if (!rows) return null;
+  const table = docToNfm(
+    nfmToDoc(
+      [
+        '<table header-row="true">',
+        ...rows.flatMap((cells) => [
+          "<tr>",
+          ...cells.map((cell) => `<td>${cell}</td>`),
+          "</tr>",
+        ]),
+        "</table>",
+      ].join("\n"),
+    ),
+  );
+  return docToNfm(nfmToDoc(table)) === table &&
+    (await writesMaterialTable(table, content))
+    ? table
+    : null;
 }
 
 function materialTableCellId(

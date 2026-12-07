@@ -3962,8 +3962,42 @@ describe("Builder Material Tables written by Content", () => {
     const { readable } = await bundles(blocks);
 
     expect(readable).toContain(
-      "<td>\\_id\\_</td>\n</tr>\n<tr>\n<td>snake\\_case</td>",
+      "<td>\\_id\\_</td>\n</tr>\n<tr>\n<td>snake_case</td>",
     );
+  });
+
+  it("saves beside tables whose underscores Content's editor writes its own way", async () => {
+    const underscored = [
+      '<table header-row="true">',
+      "<tr>",
+      "<td>\\_id\\_</td>",
+      "</tr>",
+      "<tr>",
+      "<td>snake_case</td>",
+      "</tr>",
+      "</table>",
+    ].join("\n");
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      `${underscored}\n\n${underscored}\n\nOutro.`,
+      {},
+    );
+    expect(blocks).toHaveLength(3);
+    const { readable, lossless, sidecars } = await bundles(blocks);
+
+    const result = await builderReadableBodyToBuilderBlocks({
+      localContent: docToNfm(nfmToDoc(readable)).replace(
+        "Outro.",
+        "Outro, edited.",
+      ),
+      losslessContent: lossless,
+      sidecars,
+    });
+
+    expect(result.warnings).toEqual([]);
+    expect(result.blocks?.slice(0, 2)).toEqual(blocks.slice(0, 2));
+    expect(result.blocks?.[2]).toMatchObject({
+      component: { options: { text: "<p>Outro, edited.</p>" } },
+    });
   });
 
   it("keeps a Material Table locked when Content can't write it back the same way", async () => {
@@ -3985,7 +4019,12 @@ describe("Builder Material Tables written by Content", () => {
         '"@version":2,"id":"builder-mdx-cell-',
         '"@version":1,"id":"builder-mdx-cell-',
       ),
+      written.replace(
+        /href=\\"[^\\]*\\">docs<\/a>/,
+        'href=\\"https://example.com/a(b\\">docs</a>)',
+      ),
       written.replace(/"id":"builder-mdx-table-[^"]*",/, ""),
+      written.replace(/"id":"builder-mdx-table-[^"]*"/, '"id":""'),
     ];
 
     for (const variant of variants) {
