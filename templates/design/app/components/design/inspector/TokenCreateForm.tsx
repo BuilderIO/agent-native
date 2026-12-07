@@ -66,8 +66,9 @@ export function TokenCreateForm({
   const nameRef = useRef<HTMLInputElement>(null);
   const errorId = useId();
   const [name, setName] = useState(initialName);
+  const firstLibrary = libraries.length > 0 ? libraries[0] : undefined;
   const [libraryKey, setLibraryKey] = useState(
-    (defaultLibrary ?? libraries.at(0))?.key ?? "",
+    (defaultLibrary ?? firstLibrary)?.key ?? "",
   );
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState(false);

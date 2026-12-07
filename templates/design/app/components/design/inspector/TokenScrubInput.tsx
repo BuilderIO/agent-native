@@ -219,7 +219,8 @@ function TokenCombobox({
   );
   const libraries = useMemo(() => tokenLibraries(tokens ?? []), [tokens]);
   const propertyName = props.ariaLabel ?? props.label;
-  const createType = binding.accepts.at(0);
+  const createType =
+    binding.accepts.length > 0 ? binding.accepts[0] : undefined;
 
   const track = useTrackUndoableEdit();
 
