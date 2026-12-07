@@ -2171,6 +2171,7 @@ function DatabaseTable({
         documentId?: string;
         limit?: number;
         retryFailed?: boolean;
+        retryTerminal?: boolean;
       } = {},
     ) => {
       if (
@@ -2178,10 +2179,16 @@ function DatabaseTable({
       ) {
         return false;
       }
+      // Bodies that failed for good are queued again once. The runs after
+      // it only work through that queue, so a body that fails again isn't
+      // read on every run.
+      let nextRequest = request;
       const pump = () => {
+        const sent = nextRequest;
+        nextRequest = { ...request, retryTerminal: false };
         let result: ProcessBuilderBodyHydrationResponse | null = null;
         processBuilderBodies.mutate(
-          { sourceId, ...request },
+          { sourceId, ...sent },
           {
             onSuccess: (nextResult) => {
               result = nextResult;
@@ -4433,7 +4440,11 @@ function DatabaseTable({
             }
             progressHighWater={builderProgressHighWater[builderSource.id]}
             onRetryContent={() =>
-              runBuilderHydration(builderSource.id, {}, { retryFailed: true })
+              runBuilderHydration(
+                builderSource.id,
+                {},
+                { retryFailed: true, retryTerminal: true },
+              )
             }
             retryContentPending={databaseSourceOperationIsPending(
               sourcePendingOperations,
@@ -5041,7 +5052,11 @@ function DatabaseTable({
           if (targetSourceId) runSourceRefresh(targetSourceId);
         }}
         onHydrateBuilderBodies={(sourceId) =>
-          runBuilderHydration(sourceId, {}, { retryFailed: true })
+          runBuilderHydration(
+            sourceId,
+            {},
+            { retryFailed: true, retryTerminal: true },
+          )
         }
         onSourceUnlinked={() => {
           setSettingsPanel("source");

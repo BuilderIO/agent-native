@@ -2143,6 +2143,11 @@ export interface ProcessBuilderBodyHydrationRequest {
   documentId?: string;
   limit?: number;
   retryFailed?: boolean;
+  /**
+   * With retryFailed, also reads again the bodies whose failure doesn't retry
+   * on its own. Someone pressing Retry asks for this.
+   */
+  retryTerminal?: boolean;
 }
 
 export interface ProcessBuilderBodyHydrationResponse {
