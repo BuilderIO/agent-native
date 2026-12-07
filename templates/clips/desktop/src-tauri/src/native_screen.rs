@@ -3248,12 +3248,19 @@ fn align_camera_bubble_to_selected_display(
     target_display_id: Option<u32>,
     generation: u64,
 ) -> Result<(), String> {
+    let can_align = || state.warm_generation.load(Ordering::SeqCst) == generation;
+    if !can_align() {
+        return Err("Recording stopped while positioning the Clips camera.".into());
+    }
     let content = SCShareableContent::get()
         .map_err(|error| format!("shareable content lookup failed: {error:?}"))?;
     let _geometry_operation = state
         .camera_geometry_operation
         .lock()
         .map_err(|error| format!("camera geometry lock failed: {error}"))?;
+    if !can_align() {
+        return Err("Recording stopped while positioning the Clips camera.".into());
+    }
     invalidate_camera_capture_restore_retry(state);
     let displays = content.displays();
     let display = select_capture_display(
@@ -3274,6 +3281,9 @@ fn align_camera_bubble_to_selected_display(
             .camera_bubble_capture_override
             .lock()
             .map_err(|error| format!("camera capture state lock failed: {error}"))?;
+        if !can_align() {
+            return Err("Recording stopped while positioning the Clips camera.".into());
+        }
         if *capture_override != Some(generation) {
             *capture_override = Some(generation);
             crate::util::set_window_capture_excluded_and_wait(&bubble, false)?;
@@ -3303,6 +3313,9 @@ fn align_camera_bubble_to_selected_display(
         .camera_bubble_alignment
         .lock()
         .map_err(|error| format!("camera alignment state lock failed: {error}"))?;
+    if !can_align() {
+        return Err("Recording stopped while positioning the Clips camera.".into());
+    }
     let previous_alignment = *alignment;
     if !should_auto_align_camera_bubble(
         current_position,
@@ -3319,6 +3332,9 @@ fn align_camera_bubble_to_selected_display(
         .map(|previous| previous.original_position)
         .unwrap_or(current_position);
     if current_position != aligned_position {
+        if !can_align() {
+            return Err("Recording stopped while positioning the Clips camera.".into());
+        }
         bubble
             .set_position(PhysicalPosition::new(
                 aligned_position.0,
@@ -3572,6 +3588,7 @@ fn start_native_session_locked(
         window_selection.map(|selection| (selection.width, selection.height));
     let alignment_generation =
         expected_generation.unwrap_or_else(|| state.warm_generation.load(Ordering::SeqCst));
+    let capture_display_id = required_display_id.or_else(|| tray_display_id(app));
     if include_camera_overlay {
         let alignment = if let Some(target_window_id) = target_window_id {
             align_camera_bubble_to_selected_window(
@@ -3584,7 +3601,7 @@ fn start_native_session_locked(
             align_camera_bubble_to_selected_display(
                 app,
                 state,
-                required_display_id.or_else(|| tray_display_id(app)),
+                capture_display_id,
                 alignment_generation,
             )
         } else {
@@ -3616,6 +3633,7 @@ fn start_native_session_locked(
         defer_recording_output,
         frame_rate,
         required_display_id,
+        capture_display_id,
     ) {
         Ok(session) => Ok(session),
         Err(sck_err) => {
@@ -8666,9 +8684,9 @@ fn start_screencapturekit_recording(
     defer_recording_output: bool,
     frame_rate: u32,
     required_display_id: Option<u32>,
+    target_display_id: Option<u32>,
 ) -> Result<NativeFullscreenSession, String> {
     refuse_if_capture_stop_pending()?;
-    let target_display_id = required_display_id.or_else(|| tray_display_id(app));
     let path = pending_recording_path(app, safe_id, "mp4")?;
     let _ = std::fs::remove_file(&path);
     let recording_flags = crate::remote_flags::current();

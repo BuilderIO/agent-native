@@ -285,6 +285,12 @@ jobs:
           docker logs feedback-proof-postgres
           exit 1
 
+      - name: Set up Clips desktop proof dependencies
+        if: >-
+          needs.change-scope.outputs.has_reports == 'true' &&
+          contains(github.event.pull_request.body, 'native-screen-camera-alignment.test.ts')
+        uses: ./.github/actions/setup-clips-desktop
+
       - name: Re-run feedback fix proofs
         if: needs.change-scope.outputs.has_reports == 'true'
         env:
