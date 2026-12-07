@@ -122,6 +122,71 @@ describe("processWebContent", () => {
     },
   );
 
+  it.each([
+    ["links", "(none)"],
+    ["metadata", '{\n  "contentType": "text/html"\n}'],
+  ] as const)(
+    "keeps %s mode to its own fields when a parsed page has no visible text",
+    async (responseMode, expected) => {
+      const { processWebContent, formatWebContentResult } =
+        await import("./web-content.js");
+      const body =
+        "<!doctype html><html><body><div id='root'></div>" +
+        "<script src='/app.js'></script></body></html>";
+
+      const result = await processWebContent({
+        url: "https://example.com/app",
+        body,
+        contentType: "text/html",
+        responseMode,
+      });
+
+      expect(result.content).toBeUndefined();
+      expect(result.rawBodyFallback).toBeUndefined();
+      expect(formatWebContentResult(result)).toBe(expected);
+    },
+  );
+
+  it("says Markdown mode is showing raw HTML when the HTML parser rejects the page", async () => {
+    vi.doMock("linkedom/worker", () => ({
+      parseHTML: () => {
+        throw new Error(
+          "Cannot destructure property 'firstElementChild' of 'documentElement' as it is null.",
+        );
+      },
+    }));
+    const { processWebContent, formatWebContentResult } =
+      await import("./web-content.js");
+    const body = "<frameset><frame src='/main'></frameset>";
+
+    const markdown = await processWebContent({
+      url: "https://example.com/",
+      body,
+      contentType: "text/html",
+      responseMode: "markdown",
+    });
+    const raw = await processWebContent({
+      url: "https://example.com/",
+      body,
+      contentType: "text/html",
+      responseMode: "raw",
+      search: { query: "frame" },
+    });
+
+    expect(markdown).toMatchObject({
+      content: body,
+      rawBodyFallback: true,
+      markdownUnavailable: true,
+    });
+    expect(formatWebContentResult(markdown)).toBe(
+      `${body}\n\nMarkdown conversion unavailable; showing raw HTML.`,
+    );
+    expect(raw.searchSource).toBe("raw");
+    expect(formatWebContentResult(raw)).not.toContain(
+      "Markdown conversion unavailable",
+    );
+  });
+
   it("keeps extracted noframes text when Turndown rejects a frameset", async () => {
     const { processWebContent, formatWebContentResult } =
       await import("./web-content.js");
@@ -192,8 +257,6 @@ describe("processWebContent", () => {
   it("falls back to raw text when a real frameset body makes the HTML-to-markdown parser reject it", async () => {
     const { processWebContent, formatWebContentResult } =
       await import("./web-content.js");
-    // A frameset page served as text/html collapses Turndown's root, so the
-    // real parser throws reading `firstChild` with no mocking involved.
     const body =
       "<!doctype html><html><head><title>Login</title></head>" +
       "<frameset cols='200,*'><frame src='/nav'><frame src='/main'></frameset></html>";
@@ -308,9 +371,6 @@ describe("processWebContent", () => {
     expect(result.searchSource).toBe("raw");
     expect(result.matches?.length).toBeGreaterThan(0);
 
-    // The formatted matches output must expose both the raw-source label and
-    // the fallback body, so the agent sees the response text instead of only
-    // `Matches: N`.
     const formatted = formatWebContentResult(result);
     expect(formatted).toContain("[source: raw]");
     expect(formatted).toContain("topbar");
@@ -337,8 +397,6 @@ describe("processWebContent", () => {
       search: { query: "topbar", source: "extracted" },
     });
 
-    // Explicit `source: "extracted"` must not silently search raw markup
-    // while labeling the result extracted; force raw on fallback.
     expect(result.searchSource).toBe("raw");
     expect(result.matches?.length).toBeGreaterThan(0);
   });
@@ -355,8 +413,6 @@ describe("processWebContent", () => {
       search: { query: "Population estimate", source: "extracted" },
     });
 
-    // No HTML extraction is attempted for a text/plain body, so an explicit
-    // `source: "extracted"` must not label the raw-text search as extracted.
     expect(result.searchSource).toBe("raw");
     expect(result.matches?.length).toBeGreaterThan(0);
   });
@@ -432,10 +488,6 @@ describe("processWebContent", () => {
   it("labels truncated text-mode output as a raw fallback when only markdown extraction succeeded", async () => {
     const { processWebContent, formatWebContentResult } =
       await import("./web-content.js");
-    // Image-only markup: Turndown still emits markdown, but plain text is
-    // empty, so text mode displays the raw body. A search forces markdown
-    // conversion on this path (the production gap). extract:"none" keeps
-    // Readability from promoting a title into the text corpus.
     const body =
       `<!doctype html><html><body>` +
       `<img src="https://example.com/${"p".repeat(80)}.png" alt="">` +
@@ -543,8 +595,6 @@ describe("processWebContent", () => {
 
   it("defaults a raw-mode search to extracted text and searches markup only when asked", async () => {
     const { processWebContent } = await import("./web-content.js");
-    // responseMode raw displays the response bytes, but the tool schema
-    // promises that an omitted search.source searches extracted content.
     const byDefault = await processWebContent({
       url: "https://example.com/story",
       body: html,
@@ -557,7 +607,6 @@ describe("processWebContent", () => {
       byDefault.matches?.some((match) => match.match === "Readable content"),
     ).toBe(true);
 
-    // Markup-only tokens stay invisible to the default extracted search.
     const markupByDefault = await processWebContent({
       url: "https://example.com/story",
       body: html,
@@ -569,7 +618,6 @@ describe("processWebContent", () => {
     expect(markupByDefault.matches ?? []).toHaveLength(0);
     expect(markupByDefault.totalMatches).toBe(0);
 
-    // `source: "raw"` is the explicit opt-in for searching the markup.
     const explicitRaw = await processWebContent({
       url: "https://example.com/story",
       body: html,
@@ -610,9 +658,6 @@ describe("processWebContent", () => {
 
   it("uses the same extracted corpus for raw+search and matches", async () => {
     const { processWebContent } = await import("./web-content.js");
-    // Markdown keeps the link target (plain text does not). Extracted search
-    // unescapes Turndown literals so page-literal underscore queries match,
-    // while still agreeing across responseMode raw + search and matches.
     const body = `<!doctype html><html><head><title>Parity</title></head><body>
 <article><p>See <a href="https://example.com/target-unique">click here</a> and file_name_with_underscores.</p></article>
 </body></html>`;

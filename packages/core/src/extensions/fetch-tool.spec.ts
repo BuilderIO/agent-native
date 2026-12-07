@@ -803,10 +803,6 @@ describe("createFetchToolEntry", () => {
   });
 
   it("preserves the original application/xhtml+xml media type when a raw XHTML fallback saves", async () => {
-    // A frameset page served as application/xhtml+xml collapses Turndown's
-    // root, so extraction fails and the save falls back to the raw body. The
-    // saved file must keep the original XHTML media type instead of being
-    // relabeled text/html.
     const body =
       "<!doctype html><html><head><title>Login</title></head>" +
       "<frameset cols='200,*'><frame src='/nav'><frame src='/main'></frameset></html>";

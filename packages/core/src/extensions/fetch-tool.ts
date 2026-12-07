@@ -611,13 +611,6 @@ export function createFetchToolEntry(
                   "HTML extraction did not produce saved content",
                 );
               }
-              // Empty markdown/text is a raw fallback, same as a null
-              // extraction. Format that body using the actual saved
-              // representation so a markup-only page is not written as an
-              // empty text/markdown file, and a plain-text fallback is not
-              // labeled Markdown. Use fullContentFormat (extraction success
-              // for the save path), not rawBodyFallback — links/metadata
-              // modes leave display content empty by design.
               const actualSavedFormat =
                 processed.fullContentFormat ?? saveContentFormat;
               const savingRawFallback = actualSavedFormat === "raw";
@@ -638,13 +631,7 @@ export function createFetchToolEntry(
                   : processed.rawBodyFallback,
                 truncated: false,
               });
-              // When extraction failed or yielded no usable text, `fullContent`
-              // is the raw response body; preserve the original content type
-              // and label the saved format as `raw`.
               savedContentFormat = actualSavedFormat;
-              // When extraction failed, `fullContent` is the raw response
-              // body; preserve the original response media type (e.g.
-              // `application/xhtml+xml`) instead of relabeling it `text/html`.
               fileContentType =
                 savedContentFormat === "markdown"
                   ? "text/markdown"

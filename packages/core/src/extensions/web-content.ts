@@ -82,8 +82,9 @@ export interface WebContentResult {
    * extracted content. */
   rawBodyFallback?: boolean;
   searchTruncated?: boolean;
-  /** Markdown conversion did not run or Turndown rejected the body (missing
-   * peer or an unparseable root such as a frameset). `mode: "markdown"` is
+  /** Markdown was needed but could not be produced: the Turndown peer is
+   * missing, or the HTML parser or Turndown rejected the body (an
+   * unparseable root such as a frameset). `mode: "markdown"` is
    * the request, not proof the body is Markdown; `fullContentFormat` /
    * extracted text is the actual payload. Notices must say whether the
    * shown corpus is extracted text or raw HTML. Extracted searches used
@@ -193,22 +194,12 @@ export async function processWebContent(
           200_000,
         );
 
-  // Skip HTML extraction entirely when responseMode is raw, search.source is
-  // explicitly "raw", and no save is needed — no point loading linkedom or
-  // readability just to search the original body.
   const shouldExtract =
     html &&
     !emptyHtmlBody &&
     (mode !== "raw" ||
       (hasWebContentSearch(search) && search?.source !== "raw") ||
       options.saveContentFormat);
-  // Gate Markdown conversion on the selected corpus / response path. Explicit
-  // source:"raw" searches the original body and must not load optional Turndown.
-  // A text save searches the saved plain-text file, so skip conversion unless
-  // the displayed mode itself needs Markdown. Markdown display/save, matches,
-  // and raw+extracted search still convert so those paths share one corpus
-  // (link targets included). Text-mode search uses the displayed plain-text
-  // corpus and must not convert just to match Markdown-only tokens.
   const savingText = options.saveContentFormat === "text";
   const includeMarkdown =
     mode === "markdown" ||
@@ -221,16 +212,14 @@ export async function processWebContent(
   const extracted = shouldExtract
     ? await safeExtractHtml(options.body, options.url, extract, includeMarkdown)
     : null;
+  const extractionFailed = shouldExtract && !extracted;
+  const markdownUnavailable = extracted
+    ? extracted.markdownUnavailable === true
+    : includeMarkdown && extractionFailed;
   const extractedMarkdown = extracted?.markdown || "";
   const extractedPlainText = extracted?.text || "";
-  // Prefer markdown when present so extracted searches keep link targets; fall
-  // back to plain text when conversion was skipped.
   const realExtractedText = extractedMarkdown || extractedPlainText;
   const hasRealExtractedContent = realExtractedText.length > 0;
-  // Turndown escapes literals (snake_case → snake\_case). Unescape only for
-  // the search corpus so page-literal queries still match; display/save keep
-  // real Markdown. Text mode and text saves search the same plain text they
-  // persist, so a URL that exists only in Markdown must not match.
   const extractedSearchCorpus =
     mode === "text" || savingText
       ? extractedPlainText
@@ -238,26 +227,18 @@ export async function processWebContent(
         ? unescapeMarkdownLiterals(extractedMarkdown)
         : extractedPlainText;
   const hasExtractedSearchContent = extractedSearchCorpus.length > 0;
-  // A non-null extraction with empty markdown and text is not success: text
-  // mode would keep `""` (`??` does not fall through), and save would write
-  // an empty file while still labeling text/markdown.
   const noUsableExtractedText = shouldExtract && !hasRealExtractedContent;
   const baseContent = contentForMode(mode, options.body, extracted);
-  // The tool schema promises that an omitted `search.source` means the
-  // extracted text. Keep that default even when responseMode "raw" displays
-  // the raw body; only fall back to raw when extraction produced no usable
-  // text.
   const fallbackSearchSource: WebSearchSource = hasRealExtractedContent
     ? "extracted"
     : "raw";
-  // Base the fallback flag on the representation this mode actually displays.
-  // Text mode uses plain text only (`contentForMode`); markdown existing while
-  // text is empty still surfaces the raw body, and callers must not label
-  // that truncation as extracted content. Links/metadata keep the broader
-  // extraction-success check because they do not display that body.
   const selectedExtractedText =
     mode === "text" ? extractedPlainText : realExtractedText;
-  const rawBodyFallback = mode !== "raw" && !selectedExtractedText;
+  const rawBodyFallback =
+    mode !== "raw" &&
+    mode !== "links" &&
+    mode !== "metadata" &&
+    !selectedExtractedText;
   const savedExtractedText =
     options.saveContentFormat === "text"
       ? extractedPlainText
@@ -265,11 +246,6 @@ export async function processWebContent(
   const fullContent = options.saveContentFormat
     ? savedExtractedText || options.body
     : undefined;
-  // Empty extracted text is the raw response body, not the requested
-  // text/markdown. Label it `raw` so the save path keeps the original
-  // content type instead of writing an empty file under a Markdown/text label.
-  // When markdown was requested but Turndown was missing (so extractedMarkdown
-  // is empty), label the plain-text fallback as "text", not "markdown".
   const actualSavedFormat: "raw" | "markdown" | "text" | undefined =
     options.saveContentFormat
       ? savedExtractedText
@@ -290,7 +266,7 @@ export async function processWebContent(
       ? { contentLength: baseContent.length }
       : {}),
     ...(rawBodyFallback ? { rawBodyFallback: true } : {}),
-    ...(extracted?.markdownUnavailable ? { markdownUnavailable: true } : {}),
+    ...(markdownUnavailable ? { markdownUnavailable: true } : {}),
   };
 
   if (
@@ -308,7 +284,7 @@ export async function processWebContent(
 
   if (mode === "links") {
     if (extracted) result.links = extracted.links;
-    if (noUsableExtractedText) {
+    if (extractionFailed) {
       applyFallbackBody(result, options.body, maxChars);
     }
     return result;
@@ -316,17 +292,13 @@ export async function processWebContent(
 
   if (mode === "metadata") {
     if (options.includeLinks && extracted) result.links = extracted.links;
-    if (noUsableExtractedText) {
+    if (extractionFailed) {
       applyFallbackBody(result, options.body, maxChars);
     }
     return result;
   }
 
   if (mode === "matches") {
-    // Save-to-file keeps the complete fallback in `fullContent` and sets
-    // maxChars to null. Copying that unbounded body into matches `content`
-    // makes fetch return it as searchResults and mark those truncated even
-    // when the matches themselves fit.
     if (
       noUsableExtractedText &&
       !options.saveContentFormat &&
@@ -380,8 +352,6 @@ export function formatWebContentResult(result: WebContentResult): string {
     if (hasSearchSummary(result)) {
       lines.push("", formatMatches(result));
     }
-    // Raw display is the original body. Keep the missing-Turndown warning
-    // only when an extracted search ran (that search used plain text).
     if (result.searchSource === "extracted") {
       appendMarkdownUnavailableFooter(lines, result);
     }
@@ -461,9 +431,6 @@ function appendMarkdownUnavailableFooter(
   result: WebContentResult,
 ) {
   if (!result.markdownUnavailable) return;
-  // Raw display plus an extracted search still searched plain text, so keep
-  // that corpus name. Otherwise say raw HTML when that is what is shown —
-  // failed extraction must not claim "showing extracted text."
   const showing =
     result.mode !== "raw" && result.rawBodyFallback
       ? "showing raw HTML"
@@ -511,12 +478,6 @@ function isHtmlResponse(contentType: string | null, body: string): boolean {
 
 function isHtmlParserRejection(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
-  // linkedom surfaces a missing root by destructuring a null
-  // `documentElement`. Turndown collapses the same unparseable markup (e.g. a
-  // frameset served as text/html) to a null root and throws reading
-  // `firstChild`. Readability throws reading `tagName` on that clone.
-  // Match only those null-root shapes — a message that merely mentions
-  // documentElement is a different failure and must propagate.
   const message = error.message;
   return (
     /of ['"]documentElement['"] as it is null/i.test(message) ||
@@ -549,10 +510,6 @@ async function safeExtractHtml(
     return await extractHtml(body, url, extract, includeMarkdown);
   } catch (error) {
     if (!isHtmlParserRejection(error)) throw error;
-    // If the parser rejects the body (e.g. linkedom throws because the
-    // document has no parseable documentElement), fall back to treating the
-    // HTML-labeled response as plain text so web-request surfaces the status
-    // and body instead of an internal post-processing error.
     return null;
   }
 }
@@ -629,9 +586,6 @@ async function extractHtml(
           }
         : null;
     } catch (error) {
-      // Readability throws reading tagName on a frameset clone. Keep the
-      // already-parsed document instead of aborting extractHtml, which
-      // would make safeExtractHtml return null and discard text/links.
       if (!isHtmlParserRejection(error)) throw error;
     }
   }
@@ -758,8 +712,6 @@ function htmlToPlainText(
   removeNonContentNodes(document);
   const bodyText = normalizeWhitespace(document.body.textContent);
   if (bodyText) return bodyText;
-  // Frameset pages have an empty body. Keep <noframes> so markdown/matches
-  // can share that corpus when Turndown rejects the frameset root.
   return normalizeWhitespace(
     [...document.querySelectorAll("noframes")]
       .map((node) => node.textContent)
@@ -788,9 +740,6 @@ async function htmlToMarkdown(
       return { markdown: "", unavailable: true };
     }
     if (isHtmlParserRejection(error)) {
-      // Turndown collapsed an unparseable root (e.g. frameset). extractHtml
-      // already has text/links/metadata; only markdown is dropped. Flag it
-      // the same as a missing peer so notices can name the shown corpus.
       return { markdown: "", unavailable: true };
     }
     throw error;
@@ -890,8 +839,6 @@ function contentForMode(
   extracted: ExtractedHtml | null,
 ): string {
   if (mode === "raw") return raw;
-  // `??` would keep an empty string from a non-null extraction and surface
-  // a blank text result for markup-only pages.
   if (mode === "text") return extracted?.text || raw;
   if (mode === "markdown" || mode === "matches") {
     return extracted?.markdown || extracted?.text || raw;
@@ -931,9 +878,6 @@ function findWebContentMatches(options: {
   | "searchTruncated"
 > {
   const search = options.search ?? {};
-  // Force raw only when there is no usable extracted text. responseMode
-  // "raw" still displays the raw body, but an omitted or explicit
-  // source: "extracted" searches the extracted markdown/text when it exists.
   const requestedSource = search.source ?? options.fallbackSearchSource;
   let sourceMode: WebSearchSource = options.hasExtractedContent
     ? requestedSource
@@ -1081,8 +1025,6 @@ function makeSnippet(source: string, index: number, contextChars: number) {
 }
 
 function unescapeMarkdownLiterals(markdown: string): string {
-  // Turndown escapes ASCII punctuation for Markdown safety. Undo those
-  // escapes so extracted searches match page-literal text (e.g. snake_case).
   return markdown.replace(/\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g, "$1");
 }
 
