@@ -235,10 +235,7 @@ export async function processWebContent(
   const selectedExtractedText =
     mode === "text" ? extractedPlainText : realExtractedText;
   const rawBodyFallback =
-    mode !== "raw" &&
-    mode !== "links" &&
-    mode !== "metadata" &&
-    !selectedExtractedText;
+    (mode === "text" || mode === "markdown") && !selectedExtractedText;
   const savedExtractedText =
     options.saveContentFormat === "text"
       ? extractedPlainText
@@ -352,9 +349,7 @@ export function formatWebContentResult(result: WebContentResult): string {
     if (hasSearchSummary(result)) {
       lines.push("", formatMatches(result));
     }
-    if (result.searchSource === "extracted") {
-      appendMarkdownUnavailableFooter(lines, result);
-    }
+    appendMarkdownUnavailableFooter(lines, result);
     return lines.join("\n");
   }
 
@@ -431,11 +426,15 @@ function appendMarkdownUnavailableFooter(
   result: WebContentResult,
 ) {
   if (!result.markdownUnavailable) return;
-  const showing =
-    result.mode !== "raw" && result.rawBodyFallback
-      ? "showing raw HTML"
-      : "showing extracted text";
-  lines.push("", `Markdown conversion unavailable; ${showing}.`);
+  const shown = result.rawBodyFallback
+    ? "raw HTML"
+    : result.mode === "text" ||
+        result.mode === "markdown" ||
+        result.searchSource === "extracted"
+      ? "extracted text"
+      : null;
+  if (!shown) return;
+  lines.push("", `Markdown conversion unavailable; showing ${shown}.`);
 }
 
 function appendRawTruncationFooter(lines: string[], result: WebContentResult) {

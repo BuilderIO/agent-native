@@ -3,6 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const html = `<!doctype html><html><head><title>Example</title></head><body>
   <article><h1>Story title</h1><p>Readable content.</p><script>unsafe()</script></article>
 </body></html>`;
+const appShell =
+  "<!doctype html><html><body><div id='root'></div>" +
+  "<script src='/app.js'></script></body></html>";
+const emptyStructuredOutput = [
+  ["links", "(none)"],
+  ["metadata", '{\n  "contentType": "text/html"\n}'],
+] as const;
 
 beforeEach(() => {
   vi.resetModules();
@@ -122,21 +129,15 @@ describe("processWebContent", () => {
     },
   );
 
-  it.each([
-    ["links", "(none)"],
-    ["metadata", '{\n  "contentType": "text/html"\n}'],
-  ] as const)(
+  it.each(emptyStructuredOutput)(
     "keeps %s mode to its own fields when a parsed page has no visible text",
     async (responseMode, expected) => {
       const { processWebContent, formatWebContentResult } =
         await import("./web-content.js");
-      const body =
-        "<!doctype html><html><body><div id='root'></div>" +
-        "<script src='/app.js'></script></body></html>";
 
       const result = await processWebContent({
         url: "https://example.com/app",
-        body,
+        body: appShell,
         contentType: "text/html",
         responseMode,
       });
@@ -147,7 +148,31 @@ describe("processWebContent", () => {
     },
   );
 
-  it("says Markdown mode is showing raw HTML when the HTML parser rejects the page", async () => {
+  it.each(emptyStructuredOutput)(
+    "adds no Markdown notice to %s mode on a page with no visible text when Turndown is missing",
+    async (responseMode, expected) => {
+      vi.doMock("turndown", () => {
+        const error = new Error("Cannot find module 'turndown'");
+        (error as Error & { code: string }).code = "ERR_MODULE_NOT_FOUND";
+        throw error;
+      });
+      const { processWebContent, formatWebContentResult } =
+        await import("./web-content.js");
+
+      const result = await processWebContent({
+        url: "https://example.com/app",
+        body: appShell,
+        contentType: "text/html",
+        responseMode,
+        search: { query: "root" },
+      });
+
+      expect(result.markdownUnavailable).toBe(true);
+      expect(formatWebContentResult(result)).toBe(expected);
+    },
+  );
+
+  it("notes raw HTML only where it is shown when the HTML parser rejects the page", async () => {
     vi.doMock("linkedom/worker", () => ({
       parseHTML: () => {
         throw new Error(
@@ -172,7 +197,20 @@ describe("processWebContent", () => {
       responseMode: "raw",
       search: { query: "frame" },
     });
+    const unboundedMatches = await processWebContent({
+      url: "https://example.com/",
+      body,
+      contentType: "text/html",
+      responseMode: "matches",
+      search: { query: "absent-token" },
+      maxChars: null,
+    });
 
+    expect(unboundedMatches.content).toBeUndefined();
+    expect(unboundedMatches.rawBodyFallback).toBeUndefined();
+    expect(formatWebContentResult(unboundedMatches)).toBe(
+      "Matches: 0 shown of 0 [source: raw]",
+    );
     expect(markdown).toMatchObject({
       content: body,
       rawBodyFallback: true,
