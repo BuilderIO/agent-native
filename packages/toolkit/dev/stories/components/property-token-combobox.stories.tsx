@@ -23,10 +23,12 @@ function Field({
   status = "ready",
   mixed = false,
   initialToken,
+  creates = false,
 }: {
   status?: PropertyTokenListStatus;
   mixed?: boolean;
   initialToken?: string;
+  creates?: boolean;
 }) {
   const [token, setToken] = useState(initialToken);
   const [value, setValue] = useState(
@@ -71,6 +73,29 @@ function Field({
           token ? { label: token, detach: () => setToken(undefined) } : null
         }
         refocusKey={token}
+        {...(creates && {
+          draftRows: (query: string) =>
+            Number.isFinite(Number(query))
+              ? {
+                  use: `Use ${query}`,
+                  create: {
+                    label: `Create token from ${query}…`,
+                    form: (api) => (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setToken(`space-${query}`);
+                          setValue(Number(query));
+                          api.done();
+                        }}
+                      >
+                        Create space-{query}
+                      </button>
+                    ),
+                  },
+                }
+              : null,
+        })}
       >
         {(field) => (
           <PropertyNumber
@@ -102,7 +127,7 @@ export default {
     docs: {
       description: {
         component:
-          "A numeric field that binds to a named value. ArrowDown or the button opens a list of groups and presets; typing text filters it, typing a number edits the value.",
+          "A numeric field that binds to a named value. ArrowDown or the button opens a list of groups and presets with nothing highlighted; typing filters it, and a typed number lists the tokens that equal it, a row that uses it and a row that opens a create form.",
       },
     },
   },
@@ -117,7 +142,23 @@ export const Unbound: StoryObj = {
     const list = within(canvasElement.ownerDocument.body);
     await expect(await list.findAllByRole("option")).toHaveLength(5);
     await userEvent.keyboard("{ArrowDown}{Enter}");
-    await expect(input).toHaveValue("space-2");
+    await expect(input).toHaveValue("space-1");
+  },
+};
+
+export const TypedValue: StoryObj = {
+  render: () => <Field creates />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const input = canvas.getByRole("combobox", { name: "Gap" });
+    await userEvent.click(input);
+    await userEvent.keyboard("45");
+    const list = within(canvasElement.ownerDocument.body);
+    await expect(
+      await list.findByRole("option", { name: "Use 45" }),
+    ).toBeVisible();
+    await expect(
+      list.getByRole("option", { name: "Create token from 45…" }),
+    ).toBeVisible();
   },
 };
 

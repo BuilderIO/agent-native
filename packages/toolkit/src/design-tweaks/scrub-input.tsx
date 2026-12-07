@@ -94,6 +94,8 @@ export interface ScrubInputProps extends ScrubExpressionOptions {
 export interface ScrubInputApi {
   /** Drops an uncommitted draft and shows the field's value again. */
   resetDraft: () => void;
+  /** Commits `text` as if it were typed into the field and Enter pressed. */
+  commitText: (text: string) => void;
   focus: () => void;
   blur: () => void;
 }
@@ -442,6 +444,11 @@ export function VisualScrubInput({
             }));
         draftRef.current = shown;
         setDraft(shown);
+      },
+      commitText: (text) => {
+        rawDraftChangedRef.current = true;
+        draftRef.current = text;
+        commitDraft();
       },
       focus: () => inputRef.current?.focus(),
       blur: () => inputRef.current?.blur(),
