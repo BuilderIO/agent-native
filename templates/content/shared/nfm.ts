@@ -3173,7 +3173,7 @@ type OpenTagScan = {
 };
 
 function startOpenTagScan(text: string): OpenTagScan {
-  return { depth: 0, quote: null, escaped: false, previous: text[0] ?? "" };
+  return { depth: 0, quote: null, escaped: false, previous: text.charAt(0) };
 }
 
 function continueOpenTagScan(
