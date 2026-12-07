@@ -88,7 +88,7 @@ await test("read-only QA permits only same-origin email-link POSTs during sign-i
   }
 });
 
-await test("read-only QA allows only the Content-2 first-run writes during onboarding", () => {
+await test("read-only QA allows onboarding writes and its GET batch only during setup", () => {
   const origin = "https://labs.agent-native.com";
   const allows = (
     app: string,
@@ -109,6 +109,7 @@ await test("read-only QA allows only the Content-2 first-run writes during onboa
   const endpoints = [
     "/_agent-native/actions/save-content-welcome-profile",
     "/_agent-native/actions/set-content-workspace-purpose",
+    "/_agent-native/actions/get-actions-batch",
     "/_agent-native/onboarding/first-run/complete",
   ];
   for (const endpoint of endpoints) {

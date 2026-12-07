@@ -606,11 +606,16 @@ async function contentFirstRunRequired(page: Page): Promise<boolean> {
 async function completeContentFirstRun(page: Page): Promise<void> {
   const dialog = page.getByRole("dialog", { name: "Set up your workspace" });
   await dialog.waitFor({ state: "visible", timeout: 30_000 });
-  await dialog.locator("#workspace-welcome-name").fill("QA Fleet");
-  await dialog.locator('form button[type="submit"]').click({ timeout: 30_000 });
-  await dialog
-    .locator('input[name="workspace-purpose"][value="team"]')
-    .check({ timeout: 30_000 });
+  const name = dialog.locator("#workspace-welcome-name");
+  if (await name.isVisible()) {
+    await name.fill("QA Fleet");
+    await dialog.locator('form button[type="submit"]').click({ timeout: 30_000 });
+  }
+  const teamPurpose = dialog.locator(
+    'input[name="workspace-purpose"][value="team"]',
+  );
+  await teamPurpose.waitFor({ state: "visible", timeout: 30_000 });
+  await teamPurpose.check({ timeout: 30_000 });
   await dialog.locator('form button[type="submit"]').click({ timeout: 30_000 });
   await dialog.waitFor({ state: "hidden", timeout: 30_000 });
 }
@@ -837,11 +842,16 @@ async function main() {
         .catch(() => undefined);
     });
     if (readOnlyMode && target.app === "content-2") {
-      const firstRunSetup = { required: false, completed: false };
+      const firstRunSetup = {
+        required: false,
+        completed: false,
+        writesAllowed: false,
+      };
       receipt.firstRunSetup = firstRunSetup;
       await timed("content-2 first-run setup", async () => {
         firstRunSetup.required = await contentFirstRunRequired(page);
         if (!firstRunSetup.required) return;
+        firstRunSetup.writesAllowed = true;
         onboardingWrites = true;
         try {
           await completeContentFirstRun(page);

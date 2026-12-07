@@ -14,11 +14,11 @@ const authPaths = new Set([
 
 const CONTENT_APP = "content-2";
 
-// The only writes Content-2's first-run welcome makes; allowed solely while the
-// runner completes that dialog, never during sign-in or target steps.
+// Content-2's welcome writes plus its batch POST, which dispatches each item as GET.
 const contentOnboardingPaths = new Set([
   "/_agent-native/actions/save-content-welcome-profile",
   "/_agent-native/actions/set-content-workspace-purpose",
+  "/_agent-native/actions/get-actions-batch",
   "/_agent-native/onboarding/first-run/complete",
 ]);
 
