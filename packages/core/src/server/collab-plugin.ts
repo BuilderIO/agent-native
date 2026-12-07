@@ -1,6 +1,7 @@
 import {
   defineEventHandler,
   getMethod,
+  setResponseHeader,
   setResponseStatus,
   type H3Event,
 } from "h3";
@@ -26,10 +27,12 @@ import {
 } from "../collab/struct-routes.js";
 import { seedFromText, seedFromJson } from "../collab/ydoc-manager.js";
 import { getDbExec, withDbExec, type DbExec } from "../db/client.js";
+import { isTransientDatabaseError } from "../db/errors.js";
 import { getOrgContext } from "../org/context.js";
 import { resolveAccess, assertAccess } from "../sharing/access.js";
 import { roleSatisfies } from "../sharing/schema.js";
 import { getSession } from "./auth.js";
+import { captureError } from "./capture-error.js";
 import { FRAMEWORK_ROUTE_PREFIX } from "./core-routes-plugin.js";
 import { getH3App, awaitBootstrap } from "./framework-request-handler.js";
 import { recordChange } from "./poll.js";
@@ -266,7 +269,26 @@ export function liveCopyErrorStatus(error: LiveCopyError): number {
 function collabErrorResponse(
   event: H3Event,
   error: unknown,
+  route: string,
 ): { error: string; code: string; reason?: string } | null {
+  if (isTransientDatabaseError(error, { source: "database" })) {
+    captureError(
+      new Error("Transient database failure in collab request", {
+        cause: error,
+      }),
+      {
+        route,
+        method: getMethod(event),
+        tags: { source: "collab", failureClass: "transient-database" },
+      },
+    );
+    setResponseStatus(event, 503);
+    setResponseHeader(event, "Retry-After", "5");
+    return {
+      error: "The database is temporarily unavailable. Please retry.",
+      code: "database_unavailable",
+    };
+  }
   if (error instanceof LiveCopyError) {
     setResponseStatus(event, liveCopyErrorStatus(error));
     return {
@@ -648,7 +670,11 @@ export function createCollabPlugin(
             if (action === "users" && method === "GET")
               return await getActiveUsers(event);
           } catch (error) {
-            const response = collabErrorResponse(event, error);
+            const response = collabErrorResponse(
+              event,
+              error,
+              `${P}/collab/:docId/${action}`,
+            );
             if (response) return response;
             throw error;
           }
