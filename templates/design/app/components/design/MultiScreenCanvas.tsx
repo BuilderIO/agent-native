@@ -11090,6 +11090,79 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     [canvasZoom, chromeInsetLeft, chromeInsetRight, releaseWidgetFit],
   );
 
+  const reviewRevealFrameRef = useRef<number | null>(null);
+  const panBoardReviewBy = useCallback(
+    (overflow: Point) => {
+      if (reviewRevealFrameRef.current !== null) {
+        window.cancelAnimationFrame(reviewRevealFrameRef.current);
+        reviewRevealFrameRef.current = null;
+      }
+      const from = panRef.current;
+      const to = { x: from.x - overflow.x, y: from.y - overflow.y };
+      const surface = surfaceRef.current;
+      const duration =
+        surface &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? Number.parseFloat(
+              window.getComputedStyle(surface).getPropertyValue("--duration-3"),
+            )
+          : 0;
+      releaseWidgetFit();
+      const finish = () => {
+        reviewRevealFrameRef.current = null;
+        lineupRecenterCameraRef.current = {
+          ...panRef.current,
+          zoom: canvasZoom,
+        };
+        setPan(panRef.current);
+        scheduleViewCommitRef.current();
+      };
+      if (!(duration > 0)) {
+        panRef.current = to;
+        applyViewToDomRef.current();
+        finish();
+        return;
+      }
+      const start = performance.now();
+      let last = from;
+      const step = (now: number) => {
+        if (panRef.current.x !== last.x || panRef.current.y !== last.y) {
+          finish();
+          return;
+        }
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - (1 - t) ** 3;
+        last = {
+          x: from.x + (to.x - from.x) * eased,
+          y: from.y + (to.y - from.y) * eased,
+        };
+        panRef.current = last;
+        applyViewToDomRef.current();
+        if (t < 1) {
+          reviewRevealFrameRef.current = window.requestAnimationFrame(step);
+        } else {
+          finish();
+        }
+      };
+      reviewRevealFrameRef.current = window.requestAnimationFrame(step);
+    },
+    [canvasZoom, releaseWidgetFit],
+  );
+  useEffect(
+    () => () => {
+      if (reviewRevealFrameRef.current !== null) {
+        window.cancelAnimationFrame(reviewRevealFrameRef.current);
+      }
+    },
+    [],
+  );
+  const panBoardReviewByRef = useRef(panBoardReviewBy);
+  panBoardReviewByRef.current = panBoardReviewBy;
+  const panReviewToReveal = useCallback(
+    (overflow: Point) => panBoardReviewByRef.current(overflow),
+    [],
+  );
+
   useEffect(() => {
     if (!cameraCommand) {
       pendingCameraCommandZoomRevisionRef.current = null;
@@ -13022,6 +13095,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             onBootReady: getScreenBootReadyCallback(screen.id),
             onBootStart: getScreenBootStartCallback(screen.id),
             onRuntimeReload: getScreenRuntimeReloadCallback(screen.id),
+            onReviewPanToReveal: panReviewToReveal,
             cacheKey: screenContentRenderKey,
           },
         ),
@@ -13040,6 +13114,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     getScreenBootReadyCallback,
     getScreenBootStartCallback,
     getScreenRuntimeReloadCallback,
+    panReviewToReveal,
     renderScreenContent,
     screenContentRenderKey,
     retainedEditorScreenIds,
@@ -13617,6 +13692,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                   reviewTargetId={reviewTargetId ?? null}
                   reviewBoardGeometry={boardGeo}
                   onReviewFocusBoardPoint={focusBoardReviewPoint}
+                  onReviewPanToReveal={panReviewToReveal}
                   reviewCurrentUserEmail={reviewCurrentUserEmail}
                   reviewFocusRequest={reviewFocusRequest}
                   onReviewActiveThreadChange={onReviewActiveThreadChange}
@@ -13664,6 +13740,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               focusRequest={reviewFocusRequest}
               onActiveThreadChange={onReviewActiveThreadChange}
               onFocusBoardPoint={focusBoardReviewPoint}
+              onPanToReveal={panReviewToReveal}
               onDispatchCommentToAgent={onDispatchCommentToAgent}
               onSendThreadToAgent={onSendThreadToAgent}
               sendingThreadId={reviewSendingThreadId}

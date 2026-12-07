@@ -131,9 +131,9 @@ import type { ReviewActiveThreadReporter } from "./review-active-thread-reporter
 import {
   getReviewPinPosition,
   getReviewPopoverBox,
+  getReviewPopoverOverflow,
   getReviewPopoverPlacement,
   isReviewPointVisible,
-  REVIEW_THREAD_PLACEMENT_HEIGHT_PX,
   placeReviewDraftPin,
   reviewRegionClipPath,
   type ReviewDraftPin,
@@ -190,6 +190,7 @@ interface ReviewCanvasPinsProps {
   screenId?: string;
   boardGeometry?: ReviewBoardGeometry | null;
   onFocusBoardPoint?: (point: ReviewAnchorWorldPoint) => boolean | void;
+  onPanToReveal?: (overflow: { x: number; y: number }) => void;
   currentUserEmail?: string | null;
   pinRequest?: ReviewCanvasPinRequest | null;
   canPost: boolean;
@@ -231,10 +232,16 @@ interface PendingReviewReaction {
 interface ReviewPeekOrigin {
   placement: ReviewPopoverPlacement;
   clickedRef: { current: boolean };
+  panToReveal?: ((overflow: ReviewCanvasPoint) => void) | undefined;
 }
 const ReviewPeekOriginContext = createContext<ReviewPeekOrigin | null>(null);
 
 const PEEK_SHRINK_MS = 120;
+
+const REVIEW_PIN_CARD_PLACEMENT: ReviewPopoverPlacement = {
+  horizontal: "start",
+  vertical: "below",
+};
 
 const NODE_PIN_ANCHOR: ReviewAnchorPoint = { xPct: 100, yPct: 0 };
 
@@ -1100,6 +1107,7 @@ export function ReviewCanvasPins({
   screenId,
   boardGeometry,
   onFocusBoardPoint,
+  onPanToReveal,
   currentUserEmail,
   pinRequest,
   canPost,
@@ -3475,6 +3483,7 @@ export function ReviewCanvasPins({
               <ReviewPin
                 detached={detached}
                 peek={thread.root}
+                onPanToReveal={onPanToReveal}
                 popoverAnchor={popoverAnchorFor(position.point, clientPoint)}
                 key={thread.root.threadId}
                 canvasRect={rect}
@@ -3931,6 +3940,7 @@ function ReviewPin({
   canMove = false,
   onMove,
   onClick,
+  onPanToReveal,
   pinRef,
   children,
 }: {
@@ -3953,6 +3963,7 @@ function ReviewPin({
   canMove?: boolean;
   onMove?: (point: ReviewAnchorPoint) => void;
   onClick: () => void;
+  onPanToReveal?: ((overflow: ReviewCanvasPoint) => void) | undefined;
   pinRef?: Ref<HTMLButtonElement> | undefined;
   children?: ReactNode;
 }) {
@@ -3970,51 +3981,32 @@ function ReviewPin({
     },
     [pinRef],
   );
-  const [peekShape, setPeekShape] = useState<{
-    placement: ReviewPopoverPlacement;
-    pinSize: { width: number; height: number };
+  const [peekPinSize, setPeekPinSize] = useState<{
+    width: number;
+    height: number;
   } | null>(null);
   const peekClickedRef = useRef(false);
   const peekEnabled =
     Boolean(peek) && Boolean(popoverAnchor) && !draft && !pending;
   const peekWanted = peekEnabled && intent.wanted && !active;
-  const popoverAnchorRef = useRef(popoverAnchor);
-  popoverAnchorRef.current = popoverAnchor;
   useLayoutEffect(() => {
-    const popoverAnchor = popoverAnchorRef.current;
-    if (peekWanted && popoverAnchor) {
+    if (peekWanted) {
       const pin = pinElementRef.current;
       if (!pin) return;
-      const { horizontal, vertical } = getReviewPopoverBox(
-        popoverAnchor.clientPoint,
-        popoverAnchor.region,
-        popoverAnchor.preferred,
-        REVIEW_THREAD_PLACEMENT_HEIGHT_PX,
-      );
-      setPeekShape((current) =>
-        current
-          ? current
-          : {
-              placement: { horizontal, vertical },
-              pinSize: { width: pin.offsetWidth, height: pin.offsetHeight },
-            },
+      setPeekPinSize(
+        (current) =>
+          current ?? { width: pin.offsetWidth, height: pin.offsetHeight },
       );
       return;
     }
-    if (!peekEnabled) {
-      setPeekShape(null);
+    if (!peekEnabled || active) {
+      setPeekPinSize(null);
       return;
     }
-    if (active) return;
-    const timer = window.setTimeout(() => setPeekShape(null), PEEK_SHRINK_MS);
+    const timer = window.setTimeout(() => setPeekPinSize(null), PEEK_SHRINK_MS);
     return () => window.clearTimeout(timer);
   }, [active, peekEnabled, peekWanted]);
-  const peekPlacement = peekShape?.placement ?? null;
-  const peekOpen = peekWanted && peekShape !== null;
-  const pinCenterX =
-    clientPoint?.x ?? canvasRect.left + (point.xPct / 100) * canvasRect.width;
-  const pinCenterY =
-    clientPoint?.y ?? canvasRect.top + (point.yPct / 100) * canvasRect.height;
+  const peekOpen = peekWanted && peekPinSize !== null;
   const movedRef = useRef(false);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
   const dragPointRef = useRef<ReviewAnchorPoint | null>(null);
@@ -4180,90 +4172,84 @@ function ReviewPin({
           canMove ? "ArrowUp ArrowDown ArrowLeft ArrowRight" : undefined
         }
       />
-      {peek && peekShape && !active
-        ? createPortal(
-            <div
-              data-review-peek
-              data-review-popover
-              className="pointer-events-none fixed"
-              style={{
-                left: pinCenterX - peekShape.pinSize.width / 2,
-                top: pinCenterY + peekShape.pinSize.height / 2,
-                zIndex: "var(--layer-popup)",
+      {peek && peekPinSize && !active ? (
+        <div
+          data-review-peek
+          className="pointer-events-none absolute"
+          style={{
+            left: -peekPinSize.width / 2,
+            top: peekPinSize.height / 2,
+          }}
+        >
+          <div className="absolute bottom-0 left-0">
+            <CommentPeek
+              id={peekId}
+              open={peekOpen}
+              unread={unread}
+              pinSize={peekPinSize}
+              onPointerEnter={intent.enter}
+              onPointerLeave={intent.leave}
+              onClick={() => {
+                peekClickedRef.current = true;
+                intent.dismiss();
+                onClick();
               }}
             >
-              <div className="absolute bottom-0 left-0">
-                <CommentPeek
-                  id={peekId}
-                  open={peekOpen}
-                  unread={unread}
-                  pinSize={peekShape.pinSize}
-                  onPointerEnter={intent.enter}
-                  onPointerLeave={intent.leave}
-                  onClick={() => {
-                    peekClickedRef.current = true;
-                    intent.dismiss();
-                    onClick();
-                  }}
-                >
-                  <CommentPeekAvatars>
-                    {uniqueReviewPinAuthors(authors)
-                      .slice(0, MAX_REVIEW_PIN_AUTHORS)
-                      .map((author, index) => (
-                        <CommentPeekAvatar key={index}>
-                          <ReviewAuthorAvatar
-                            name={
-                              author.name?.trim() || author.email?.trim() || ""
-                            }
-                            email={author.email}
-                            agent={author.agent}
-                            size={24}
-                            decorative
-                          />
-                        </CommentPeekAvatar>
-                      ))}
-                  </CommentPeekAvatars>
-                  <CommentPeekHeader>
-                    <CommentPeekAuthor>
-                      {peek.authorName?.trim() ||
-                        peek.authorEmail?.trim() ||
-                        t("review.reviewer")}
-                    </CommentPeekAuthor>
-                    <CommentPeekTime>
-                      <time dateTime={peek.createdAt}>
-                        {formatReviewCommentRelativeTime(
-                          peek.createdAt,
-                          formatters,
-                        )}
-                      </time>
-                    </CommentPeekTime>
-                  </CommentPeekHeader>
-                  <CommentPeekBody>
-                    <CommentBody
-                      compact
-                      body={peek.body}
-                      mentions={peek.mentions}
-                    />
-                  </CommentPeekBody>
-                  {commentCount !== undefined && commentCount > 1 ? (
-                    <CommentPeekMeta>
-                      {t("review.repliesCount", { count: commentCount - 1 })}
-                    </CommentPeekMeta>
-                  ) : null}
-                </CommentPeek>
-              </div>
-            </div>,
-            document.body,
-          )
-        : null}
+              <CommentPeekAvatars>
+                {uniqueReviewPinAuthors(authors)
+                  .slice(0, MAX_REVIEW_PIN_AUTHORS)
+                  .map((author, index) => (
+                    <CommentPeekAvatar key={index}>
+                      <ReviewAuthorAvatar
+                        name={author.name?.trim() || author.email?.trim() || ""}
+                        email={author.email}
+                        agent={author.agent}
+                        size={24}
+                        decorative
+                      />
+                    </CommentPeekAvatar>
+                  ))}
+              </CommentPeekAvatars>
+              <CommentPeekHeader>
+                <CommentPeekAuthor>
+                  {peek.authorName?.trim() ||
+                    peek.authorEmail?.trim() ||
+                    t("review.reviewer")}
+                </CommentPeekAuthor>
+                <CommentPeekTime>
+                  <time dateTime={peek.createdAt}>
+                    {formatReviewCommentRelativeTime(
+                      peek.createdAt,
+                      formatters,
+                    )}
+                  </time>
+                </CommentPeekTime>
+              </CommentPeekHeader>
+              <CommentPeekBody>
+                <CommentBody
+                  compact
+                  body={peek.body}
+                  mentions={peek.mentions}
+                />
+              </CommentPeekBody>
+              {commentCount !== undefined && commentCount > 1 ? (
+                <CommentPeekMeta>
+                  {t("review.repliesCount", { count: commentCount - 1 })}
+                </CommentPeekMeta>
+              ) : null}
+            </CommentPeek>
+          </div>
+        </div>
+      ) : null}
       <ReviewPeekOriginContext.Provider
         value={
-          peekPlacement
-            ? {
-                placement: peekPlacement,
+          draft
+            ? null
+            : {
+                placement: REVIEW_PIN_CARD_PLACEMENT,
                 clickedRef: peekClickedRef,
+                panToReveal: onPanToReveal,
               }
-            : null
         }
       >
         {children}
@@ -4339,6 +4325,19 @@ function ReviewPopoverFrame({
     height,
     placement !== null,
   );
+  const revealed = useRef(false);
+  useEffect(() => {
+    const panToReveal = origin?.panToReveal;
+    if (revealed.current || !panToReveal || !placement || height <= 0) return;
+    revealed.current = true;
+    const overflow = getReviewPopoverOverflow(
+      anchor.clientPoint,
+      anchor.region,
+      placement,
+      height,
+    );
+    if (overflow.x !== 0 || overflow.y !== 0) panToReveal(overflow);
+  }, [anchor, height, origin, placement]);
   return (
     <div
       ref={ref}

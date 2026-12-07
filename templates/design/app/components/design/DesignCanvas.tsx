@@ -986,6 +986,7 @@ interface DesignCanvasProps {
   reviewTargetId?: string | null;
   reviewBoardGeometry?: ReviewBoardGeometry | null;
   onReviewFocusBoardPoint?: (point: ReviewAnchorWorldPoint) => boolean | void;
+  onReviewPanToReveal?: (overflow: { x: number; y: number }) => void;
   reviewCurrentUserEmail?: string | null;
   reviewFocusRequest?: ReviewFocusRequest | null;
   onReviewActiveThreadChange?: ReviewActiveThreadReporter;
@@ -1650,6 +1651,7 @@ export function DesignCanvas({
   reviewTargetId,
   reviewBoardGeometry,
   onReviewFocusBoardPoint,
+  onReviewPanToReveal,
   reviewCurrentUserEmail,
   reviewFocusRequest,
   onReviewActiveThreadChange,
@@ -8584,6 +8586,7 @@ export function DesignCanvas({
         screenId={screenId}
         boardGeometry={reviewBoardGeometry}
         onFocusBoardPoint={onReviewFocusBoardPoint}
+        onPanToReveal={onReviewPanToReveal}
         canPost={reviewCanPost}
         canResolve={reviewCanResolve}
         currentUserEmail={reviewCurrentUserEmail}
