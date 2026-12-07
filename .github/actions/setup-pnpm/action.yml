@@ -7,10 +7,10 @@ description: >-
   actions/checkout to have already run.
 
   Deliberately does NOT cache node_modules: the installed tree is 3.5 GB here,
-  so restoring it is slower than the 14-55s `pnpm install` it would replace.
-  Do not restore the pnpm store here: a stalled cache download cannot be
-  bounded by a step timeout inside a composite action. A cold install keeps
-  cache service failures from blocking every dependent job.
+  so restoring it is slower than the `pnpm install` it would replace. The pnpm
+  store is cached instead, with the cache client's per-segment download timeout
+  capped so a stalled restore falls back to a cold install rather than hanging
+  (a step timeout cannot bound a step inside a composite action).
 
 inputs:
   node-version:
@@ -68,6 +68,20 @@ runs:
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
         node-version: ${{ inputs.node-version }}
+
+    - name: Locate pnpm store
+      id: pnpm-store
+      shell: bash
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    - name: Restore pnpm store cache
+      uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      env:
+        SEGMENT_DOWNLOAD_TIMEOUT_MINS: "2"
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-
 
     - name: Restore dist + tsBuildInfo cache
       if: inputs.restore-dist-cache == 'true'
