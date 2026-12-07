@@ -719,10 +719,6 @@ export function getRequestIsLoopback(): boolean {
   return als.getStore()?.isLoopbackRequest === true;
 }
 
-export function getRequestIsDirectLoopback(): boolean {
-  return als.getStore()?.isDirectLoopbackRequest === true;
-}
-
 function markAuthContextAccess(ctx: RequestContext | undefined) {
   if (!ctx) return;
   // Recording context access must not execute identity accessors. Count a

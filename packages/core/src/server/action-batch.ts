@@ -3,11 +3,7 @@ import type { ActionEntry } from "../agent/production-agent.js";
 import type { ActionBatchItemResult } from "../shared/action-batch.js";
 import { getConfiguredAppBasePath } from "./app-base-path.js";
 import { captureError } from "./capture-error.js";
-import {
-  getRequestContext,
-  getRequestIsDirectLoopback,
-  getRequestIsLoopback,
-} from "./request-context.js";
+import { getRequestContext, getRequestIsLoopback } from "./request-context.js";
 
 // Kept out of get-actions-batch.ts: that module builds a defineAction at load,
 // and action-routes.ts loads this file on every cold start.
@@ -70,7 +66,8 @@ export async function runActionBatch(
       "get-actions-batch cannot dispatch: no action routes are mounted.",
     );
   }
-  const origin = getRequestContext()?.requestOrigin;
+  const context = getRequestContext();
+  const origin = context?.requestOrigin;
   if (!origin) {
     throw new Error(
       "get-actions-batch cannot dispatch: the request has no origin.",
@@ -83,7 +80,7 @@ export async function runActionBatch(
   // even though the batch request itself came over loopback.
   const clientAddress = getRequestIsLoopback() ? "127.0.0.1" : undefined;
   const directLoopback =
-    clientAddress !== undefined && getRequestIsDirectLoopback();
+    clientAddress !== undefined && context?.isDirectLoopbackRequest === true;
   const results = await mapWithConcurrency(
     input.requests,
     ITEM_CONCURRENCY,

@@ -217,7 +217,7 @@ export function isDirectLoopbackRequest(
     const url = new URL(webRequest.url);
     const hostHeader = webRequest.headers?.get("host");
     return (
-      url.protocol === "http:" &&
+      (url.protocol === "http:" || url.protocol === "https:") &&
       url.username === "" &&
       url.password === "" &&
       (hostHeader === null ||
