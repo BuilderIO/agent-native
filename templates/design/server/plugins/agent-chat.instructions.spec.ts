@@ -198,6 +198,15 @@ describe("design image generation instructions", () => {
     expect(agentChatSource).toMatch(/do not force imagery/i);
   });
 
+  it("falls back to generate-image when Assets is absent and only reports unavailable if neither is discoverable", () => {
+    expect(agentChatSource).toMatch(
+      /If no Assets MCP tool is available, use Design's generate-image if it is discoverable; only say image generation is unavailable if neither can be discovered/,
+    );
+    expect(agentChatSource).not.toMatch(
+      /Assets is not connected for this organization: say so/,
+    );
+  });
+
   it("signals imagery-vs-vector decisions in the design-generation skill description", () => {
     const frontmatter = designGenerationSkill.split("---")[1] ?? "";
     expect(frontmatter).toMatch(/generated imagery/i);
