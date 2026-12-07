@@ -48,9 +48,11 @@ export type RoleVisibleStep = { expectRoleVisible: "button"; name: string };
 
 export async function runQaTargetAfterSetup(
   setup: () => Promise<void>,
+  verifySetup: () => Promise<void>,
   runTarget: () => Promise<void>,
 ): Promise<void> {
   await setup();
+  await verifySetup();
   await runTarget();
 }
 

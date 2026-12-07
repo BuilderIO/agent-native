@@ -191,29 +191,35 @@ await test("read-only QA allows onboarding writes only during setup", () => {
   );
 });
 
-await test("read-only QA waits for Content-2 setup before checking the editor", async () => {
+await test("read-only QA blocks the editor check while first-run setup is required", async () => {
+  let firstRunRequired = true;
   const order: string[] = [];
-  let finishSetup!: () => void;
-  const setupGate = new Promise<void>((resolve) => {
-    finishSetup = resolve;
-  });
-  const target = runQaTargetAfterSetup(
-    async () => {
-      await setupGate;
-      order.push("setup complete");
-    },
-    async () => {
-      order.push('expectVisible: .ProseMirror[contenteditable="true"]');
-    },
-  );
+  const run = () =>
+    runQaTargetAfterSetup(
+      async () => {
+        order.push("setup");
+      },
+      async () => {
+        order.push("verify setup");
+        if (firstRunRequired)
+          throw new Error("content-2 first-run setup is still required");
+      },
+      async () => {
+        order.push('.ProseMirror[contenteditable="true"]');
+      },
+    );
 
-  await Promise.resolve();
-  assert.deepEqual(order, []);
-  finishSetup();
-  await target;
+  await assert.rejects(run(), /first-run setup is still required/);
+  assert.deepEqual(order, ["setup", "verify setup"]);
+
+  firstRunRequired = false;
+  await run();
   assert.deepEqual(order, [
-    "setup complete",
-    'expectVisible: .ProseMirror[contenteditable="true"]',
+    "setup",
+    "verify setup",
+    "setup",
+    "verify setup",
+    '.ProseMirror[contenteditable="true"]',
   ]);
 });
 

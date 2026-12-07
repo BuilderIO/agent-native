@@ -867,28 +867,37 @@ async function main() {
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
     });
+    let firstRunSetup:
+      | { required: boolean; completed: boolean; writesAllowed: boolean }
+      | undefined;
     await runQaTargetAfterSetup(
       async () => {
         if (readOnlyMode && target.app === "content-2") {
-          const firstRunSetup = {
+          const setup = {
             required: false,
             completed: false,
             writesAllowed: false,
           };
-          receipt.firstRunSetup = firstRunSetup;
+          firstRunSetup = setup;
+          receipt.firstRunSetup = setup;
           await timed("content-2 first-run setup", async () => {
-            firstRunSetup.required = await contentFirstRunRequired(page);
-            if (!firstRunSetup.required) return;
-            firstRunSetup.writesAllowed = true;
+            setup.required = await contentFirstRunRequired(page);
+            if (!setup.required) return;
+            setup.writesAllowed = true;
             onboardingWrites = true;
             try {
               await completeContentFirstRun(page);
-              firstRunSetup.completed = true;
             } finally {
               onboardingWrites = false;
             }
           });
         }
+      },
+      async () => {
+        if (!firstRunSetup?.required) return;
+        if (await contentFirstRunRequired(page))
+          throw new Error("content-2 first-run setup is still required");
+        firstRunSetup.completed = true;
       },
       async () => {
         buildEvidence.before = await readQaBuildEvidence(
