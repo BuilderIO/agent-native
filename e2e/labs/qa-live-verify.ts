@@ -624,7 +624,9 @@ async function completeContentFirstRun(page: Page): Promise<void> {
   } else {
     await name.waitFor({ state: "visible", timeout: 30_000 });
     await name.fill("QA Fleet");
-    await dialog.locator('form button[type="submit"]').click({ timeout: 30_000 });
+    await dialog
+      .locator('form button[type="submit"]')
+      .click({ timeout: 30_000 });
     await teamPurpose.waitFor({ state: "visible", timeout: 30_000 });
   }
   await teamPurpose.check({ timeout: 30_000 });

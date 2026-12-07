@@ -94,6 +94,7 @@ await test("read-only QA allows Content-2 GET batching in every phase", () => {
   const allows = (
     app: string,
     path: string,
+    phase: { signingIn?: boolean; onboarding?: boolean } = {},
     method = "POST",
     base = origin,
   ) =>
@@ -103,20 +104,29 @@ await test("read-only QA allows Content-2 GET batching in every phase", () => {
       false,
       origin,
       app,
-      false,
-      false,
+      phase.signingIn ?? false,
+      phase.onboarding ?? false,
     );
   for (const path of [
     "/_agent-native/actions/get-actions-batch",
     "/content-2/_agent-native/actions/get-actions-batch",
   ]) {
     assert.equal(allows("content-2", path), true);
-    assert.equal(allows("content-2", path, "GET"), true);
-    assert.equal(allows("content-2", path, "POST", "https://outside.invalid"), false);
+    assert.equal(allows("content-2", path, { signingIn: true }), true);
+    assert.equal(allows("content-2", path, { onboarding: true }), true);
+    assert.equal(
+      allows("content-2", path, { signingIn: true, onboarding: true }),
+      true,
+    );
+    assert.equal(allows("content-2", path, {}, "GET"), true);
+    assert.equal(
+      allows("content-2", path, {}, "POST", "https://outside.invalid"),
+      false,
+    );
     assert.equal(allows("decks-2", path), false);
     assert.equal(allows("content-2", path + "/extra"), false);
     for (const method of ["PUT", "PATCH", "DELETE"])
-      assert.equal(allows("content-2", path, method), false);
+      assert.equal(allows("content-2", path, {}, method), false);
   }
 });
 
