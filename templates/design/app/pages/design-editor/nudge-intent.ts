@@ -253,14 +253,9 @@ export function escapesFlow(
   position: string | null | undefined,
   classes?: readonly string[],
 ): boolean {
-  const value =
-    position ??
-    (utilitySet(classes).has("absolute")
-      ? "absolute"
-      : utilitySet(classes).has("fixed")
-        ? "fixed"
-        : undefined);
-  return value === "absolute" || value === "fixed";
+  if (position != null) return position === "absolute" || position === "fixed";
+  const utilities = utilitySet(classes);
+  return utilities.has("absolute") || utilities.has("fixed");
 }
 
 export interface ResolveNudgeIntentArgs {
@@ -404,19 +399,14 @@ export function resolveElementNudgeIntent(
   );
   if (!node) return translate;
 
-  const parent = node.parentId
-    ? (projection.nodes.find((candidate) => candidate.id === node.parentId) ??
-      null)
-    : null;
-  const siblingIds = parent?.children ?? projection.rootNodeIds;
-  const siblingIndex = siblingIds.indexOf(node.id);
-  if (siblingIndex < 0) return translate;
-
   const position =
     node.style.position ??
     (escapesFlow(undefined, node.classes) ? "absolute" : undefined) ??
     args.selectedElement.computedStyles?.position;
+  if (escapesFlow(position)) return translate;
 
+  const nodesById = new Map(projection.nodes.map((node) => [node.id, node]));
+  const parent = node.parentId ? (nodesById.get(node.parentId) ?? null) : null;
   const rendered =
     args.selectedElement.parentDisplay ??
     args.selectedElement.parentLayout?.display;
@@ -434,7 +424,6 @@ export function resolveElementNudgeIntent(
   );
   const renderedGrid =
     parsedContainer.kind === "none" &&
-    !escapesFlow(position) &&
     (rendered === "grid" || rendered === "inline-grid")
       ? describeFlowContainer({
           style: {
@@ -462,7 +451,6 @@ export function resolveElementNudgeIntent(
       : NO_FLOW_CONTAINER;
   if (
     parsedContainer.kind === "none" &&
-    !escapesFlow(position) &&
     (rendered === "grid" || rendered === "inline-grid") &&
     (renderedGrid.kind !== "grid" || renderedGrid.lineLength === null)
   ) {
@@ -470,14 +458,13 @@ export function resolveElementNudgeIntent(
   }
   if (
     parsedContainer.kind === "none" &&
-    !escapesFlow(position) &&
     (rendered === "flex" || rendered === "inline-flex") &&
     !renderedFlexDirection
   ) {
     return { kind: "none" };
   }
   const container: FlowContainerInfo =
-    parsedContainer.kind === "none" && !escapesFlow(position)
+    parsedContainer.kind === "none"
       ? renderedGrid.kind === "grid"
         ? renderedGrid
         : isRenderedFlowDisplay(rendered)
@@ -494,11 +481,20 @@ export function resolveElementNudgeIntent(
             ? BLOCK_FLOW_CONTAINER
             : parsedContainer
       : parsedContainer;
+  if (container.kind === "none") return translate;
+
+  const siblings = (parent?.children ?? projection.rootNodeIds).flatMap(
+    (id) => {
+      const sibling = nodesById.get(id);
+      return sibling && !escapesFlow(sibling.style.position, sibling.classes)
+        ? [sibling]
+        : [];
+    },
+  );
+  const siblingIndex = siblings.findIndex((sibling) => sibling.id === node.id);
+  if (siblingIndex < 0) return translate;
   if (
-    container.kind !== "none" &&
-    siblingIds.some((id) => {
-      const sibling = projection.nodes.find((candidate) => candidate.id === id);
-      if (!sibling) return false;
+    siblings.some((sibling) => {
       const order = declaredFlexOrder(sibling);
       if (order !== null && order !== 0) return true;
       return container.kind === "grid" && hasExplicitGridPlacement(sibling);
@@ -509,7 +505,6 @@ export function resolveElementNudgeIntent(
 
   const renderedOrder = args.selectedElement.computedStyles?.order;
   if (
-    container.kind !== "none" &&
     renderedOrder !== undefined &&
     renderedOrder !== "" &&
     renderedOrder !== "0"
@@ -528,14 +523,13 @@ export function resolveElementNudgeIntent(
     largeStep: args.largeStep,
     amounts: args.amounts,
     container,
-    position,
     siblingIndex,
-    siblingCount: siblingIds.length,
+    siblingCount: siblings.length,
   });
 
   if (intent.kind !== "reorder") return intent;
   const anchor = reorderAnchorFor(intent);
-  const anchorNodeId = siblingIds[anchor.anchorIndex];
+  const anchorNodeId = siblings[anchor.anchorIndex]?.id;
   if (!anchorNodeId) return { kind: "none" };
   return {
     kind: "reorder",

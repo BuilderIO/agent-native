@@ -116,93 +116,114 @@ describe("pointer gesture behavior", () => {
     },
   );
 
-  it("keeps both axes centered when Alt+Shift resizes a layer from its east edge", async () => {
-    const browser = await chromium.launch({ headless: true });
-    try {
-      const page = await browser.newPage({
-        viewport: { width: 800, height: 600 },
-      });
-      await page.setContent(`<!doctype html><html><body style="margin:0">
+  it.each(["during the drag", "at release"])(
+    "keeps both axes centered when Alt+Shift is held %s on an east-edge resize",
+    async (modifierTiming) => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage({
+          viewport: { width: 800, height: 600 },
+        });
+        await page.setContent(`<!doctype html><html><body style="margin:0">
         <div id="target" data-agent-native-node-id="target" style="position:absolute;left:100px;top:100px;width:120px;height:80px;background:#334155"></div>
       </body></html>`);
-      await page.addScriptTag({ content: hydratedBridge() });
-      await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
-      await page.mouse.click(160, 140);
-      await page.waitForSelector('[data-agent-native-edge-handle="e"]');
+        await page.addScriptTag({ content: hydratedBridge() });
+        await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+        await page.mouse.click(160, 140);
+        await page.waitForSelector('[data-agent-native-edge-handle="e"]');
 
-      await page.keyboard.down("Alt");
-      await page.keyboard.down("Shift");
-      await page.mouse.move(220, 140);
-      await page.mouse.down();
-      await page.mouse.move(250, 140, { steps: 8 });
-      await page.mouse.up();
-      await page.keyboard.up("Shift");
-      await page.keyboard.up("Alt");
+        const holdModifiers = async () => {
+          await page.keyboard.down("Alt");
+          await page.keyboard.down("Shift");
+        };
 
-      const result = await page.locator("#target").evaluate((element) => {
-        const { x, y, width, height } = element.getBoundingClientRect();
-        return { x, y, width, height };
-      });
-      expect(result).toEqual({ x: 70, y: 80, width: 180, height: 120 });
-    } finally {
-      await browser.close();
-    }
-  });
+        if (modifierTiming === "during the drag") await holdModifiers();
+        await page.mouse.move(220, 140);
+        await page.mouse.down();
+        await page.mouse.move(250, 140, { steps: 8 });
+        if (modifierTiming === "at release") await holdModifiers();
+        await page.mouse.up();
+        await page.keyboard.up("Shift");
+        await page.keyboard.up("Alt");
 
-  it("preserves the existing translation and scale when dragging a stylesheet-transformed layer's rotation handle", async () => {
-    const browser = await chromium.launch({ headless: true });
-    try {
-      const page = await browser.newPage({
-        viewport: { width: 800, height: 600 },
-      });
-      await page.setContent(`<!doctype html><html>
+        const result = await page.locator("#target").evaluate((element) => {
+          const { x, y, width, height } = element.getBoundingClientRect();
+          return { x, y, width, height };
+        });
+        expect(result).toEqual({ x: 70, y: 80, width: 180, height: 120 });
+      } finally {
+        await browser.close();
+      }
+    },
+  );
+
+  it.each([
+    { modifierTiming: "during the drag", sweep: 90 },
+    { modifierTiming: "at release", sweep: 84 },
+  ])(
+    "preserves translation and scale when rotating with Shift held $modifierTiming",
+    async ({ modifierTiming, sweep }) => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage({
+          viewport: { width: 800, height: 600 },
+        });
+        await page.setContent(`<!doctype html><html>
         <head><style>.transformed { transform: translate(40px, 25px) rotate(15deg) scale(2); }</style></head>
         <body style="margin:0">
           <div id="target" data-agent-native-node-id="target" class="transformed" style="position:absolute;left:200px;top:200px;width:120px;height:80px;background:#334155"></div>
         </body>
       </html>`);
-      await page.addScriptTag({ content: hydratedBridge() });
-      await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
-      const target = page.locator("#target");
-      const box = await target.boundingBox();
-      if (!box) throw new Error("Target layer is not visible");
-      const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-      await page.mouse.click(center.x, center.y);
-      const handle = page.locator('[data-agent-native-rotate-handle="ne"]');
-      await handle.waitFor();
-      const handleBox = await handle.boundingBox();
-      if (!handleBox) throw new Error("Rotation handle is not visible");
-      const x = handleBox.x + handleBox.width / 2;
-      const y = handleBox.y + handleBox.height / 2;
+        await page.addScriptTag({ content: hydratedBridge() });
+        await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+        const target = page.locator("#target");
+        const box = await target.boundingBox();
+        if (!box) throw new Error("Target layer is not visible");
+        const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        await page.mouse.click(center.x, center.y);
+        const handle = page.locator('[data-agent-native-rotate-handle="ne"]');
+        await handle.waitFor();
+        const handleBox = await handle.boundingBox();
+        if (!handleBox) throw new Error("Rotation handle is not visible");
+        const x = handleBox.x + handleBox.width / 2;
+        const y = handleBox.y + handleBox.height / 2;
 
-      await page.keyboard.down("Shift");
-      await page.mouse.move(x, y);
-      await page.mouse.down();
-      await page.mouse.move(
-        center.x - (y - center.y),
-        center.y + (x - center.x),
-        {
-          steps: 8,
-        },
-      );
-      await page.mouse.up();
-      await page.keyboard.up("Shift");
-
-      const result = await target.evaluate((element) => {
-        const matrix = new DOMMatrixReadOnly(
-          getComputedStyle(element).transform,
+        if (modifierTiming === "during the drag")
+          await page.keyboard.down("Shift");
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        const radians = (sweep * Math.PI) / 180;
+        await page.mouse.move(
+          center.x +
+            (x - center.x) * Math.cos(radians) -
+            (y - center.y) * Math.sin(radians),
+          center.y +
+            (x - center.x) * Math.sin(radians) +
+            (y - center.y) * Math.cos(radians),
+          {
+            steps: 8,
+          },
         );
-        return {
-          angle: Math.round((Math.atan2(matrix.b, matrix.a) * 180) / Math.PI),
-          scale: Math.round(Math.hypot(matrix.a, matrix.b) * 1000) / 1000,
-          translation: [matrix.e, matrix.f],
-        };
-      });
-      expect(result).toEqual({ angle: 105, scale: 2, translation: [40, 25] });
-    } finally {
-      await browser.close();
-    }
-  });
+        if (modifierTiming === "at release") await page.keyboard.down("Shift");
+        await page.mouse.up();
+        await page.keyboard.up("Shift");
+
+        const result = await target.evaluate((element) => {
+          const matrix = new DOMMatrixReadOnly(
+            getComputedStyle(element).transform,
+          );
+          return {
+            angle: Math.round((Math.atan2(matrix.b, matrix.a) * 180) / Math.PI),
+            scale: Math.round(Math.hypot(matrix.a, matrix.b) * 1000) / 1000,
+            translation: [matrix.e, matrix.f],
+          };
+        });
+        expect(result).toEqual({ angle: 105, scale: 2, translation: [40, 25] });
+      } finally {
+        await browser.close();
+      }
+    },
+  );
 
   it.each([
     {

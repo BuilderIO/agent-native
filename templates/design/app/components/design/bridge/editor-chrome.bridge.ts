@@ -27614,7 +27614,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       drag: { threshold: RESIZE_DRAG_THRESHOLD, duplicateModifier: "alt" },
       minSize: 8,
       adapter: {
-        preview: function () {
+        preview: function (gesture) {
+          previewResize(gesture.pointer);
           return { handled: true };
         },
         commit: function () {
@@ -27655,16 +27656,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       return scaledStyleTargetsCache;
     }
-    function nextRect(ev) {
-      var screenDx = ev.clientX - startX;
-      var screenDy = ev.clientY - startY;
+    function nextRect(pointer) {
+      var screenDx = pointer.x - startX;
+      var screenDy = pointer.y - startY;
       var dx = (screenDx * resizeCos + screenDy * resizeSin) / ownScale.x;
       var dy = (-screenDx * resizeSin + screenDy * resizeCos) / ownScale.y;
       var left = origin.left;
       var top = origin.top;
       var width = origin.width;
       var height = origin.height;
-      var grow = ev.altKey ? 2 : 1;
+      var grow = pointer.altKey ? 2 : 1;
       if (handle.indexOf("w") !== -1) {
         left = origin.left + dx;
         width = origin.width - dx * grow;
@@ -27675,7 +27676,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         height = origin.height - dy * grow;
       }
       if (handle.indexOf("s") !== -1) height = origin.height + dy * grow;
-      if (ev.shiftKey) {
+      if (pointer.shiftKey) {
         if (handle === "e" || handle === "w") {
           height = width / origin.ratio;
         } else if (handle === "n" || handle === "s") {
@@ -27715,12 +27716,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         handle.indexOf("w") !== -1 || handle.indexOf("e") !== -1;
       var handlesHeight =
         handle.indexOf("n") !== -1 || handle.indexOf("s") !== -1;
-      var aspectLocked = !!(ev.shiftKey || scaleToolEnabled);
+      var aspectLocked = !!(pointer.shiftKey || scaleToolEnabled);
       var touchesWidth = handlesWidth || (aspectLocked && handlesHeight);
       var touchesHeight = handlesHeight || (aspectLocked && handlesWidth);
-      if (touchesWidth && (ev.altKey || !handlesWidth))
+      if (touchesWidth && (pointer.altKey || !handlesWidth))
         left = origin.left - (width - origin.width) / 2;
-      if (touchesHeight && (ev.altKey || !handlesHeight))
+      if (touchesHeight && (pointer.altKey || !handlesHeight))
         top = origin.top - (height - origin.height) / 2;
       return {
         left: left,
@@ -27733,14 +27734,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         flipY: flipY,
       };
     }
-    function onMove(ev) {
-      var controllerMove = bridgeResizeController.pointerMove(
-        bridgeGesturePointer(ev),
-      );
-      if (controllerMove.phase !== "active") return;
+    function previewResize(pointer) {
       if (!resizeEl) return;
       var kScaleTargetsForMove = scaleToolEnabled ? scaledStyleTargets() : null;
-      var rect = nextRect(ev);
+      var rect = nextRect(pointer);
       if (rect.touchesWidth) widthTouched = true;
       if (rect.touchesHeight) heightTouched = true;
       if (widthTouched)
@@ -27818,6 +27815,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "*",
       );
       refreshOverlays();
+    }
+    function onMove(ev) {
+      bridgeResizeController.pointerMove(bridgeGesturePointer(ev));
     }
     function cleanupResizeDrag() {
       document.removeEventListener(events.move, onMove, true);
@@ -28342,8 +28342,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       originalInlineTransform && originalInlineTransform !== "none"
         ? originalInlineTransform
         : originalComputedTransform;
+    var lastPointerEvent = e;
     function onMove(ev) {
       if (!rotateEl) return;
+      lastPointerEvent = ev;
       var pointerAngle =
         (Math.atan2(ev.clientY - center.y, ev.clientX - center.x) * 180) /
         Math.PI;
@@ -28381,7 +28383,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       stopNativeInteraction(ev);
       cancelRotateDrag();
     }
-    function onUp() {
+    function onUp(ev) {
+      if (
+        ev.clientX !== lastPointerEvent.clientX ||
+        ev.clientY !== lastPointerEvent.clientY ||
+        (lastPointerEvent !== e && ev.shiftKey !== lastPointerEvent.shiftKey)
+      ) {
+        onMove(ev);
+      }
       cleanupRotateDrag();
       hideTransformBadge();
       if (!rotateEl) return;

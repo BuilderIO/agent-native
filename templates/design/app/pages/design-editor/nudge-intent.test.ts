@@ -506,6 +506,23 @@ describe("resolveElementNudgeIntent", () => {
     ]);
   });
 
+  it.each(['style="position:absolute"', 'class="fixed"'])(
+    "reorders past a sibling outside the flow (%s)",
+    (positionAttribute) => {
+      const content = ROW_SCREEN.replace(
+        '<div data-agent-native-node-id="beta">',
+        `<div data-agent-native-node-id="overlay" ${positionAttribute}>Overlay</div>
+         <div data-agent-native-node-id="beta">`,
+      );
+      expect(orderAfterNudge(content, "alpha", "right")).toEqual([
+        "overlay",
+        "beta",
+        "alpha",
+        "gamma",
+      ]);
+    },
+  );
+
   it("leaves the flow untouched on the cross axis of a row", () => {
     expect(orderAfterNudge(ROW_SCREEN, "beta", "up")).toEqual({
       kind: "none",
@@ -722,11 +739,18 @@ describe("resolveElementNudgeIntent", () => {
     expect(intent).toEqual({ kind: "none" });
   });
 
-  it("still translates an absolute child whose parent renders as flex", () => {
+  it.each([
+    { layout: "a stylesheet-driven flex row", row: 'class="row"', peer: "" },
+    {
+      layout: "a flex row with an ordered sibling",
+      row: 'style="display:flex"',
+      peer: ' style="order:2"',
+    },
+  ])("translates an absolute child of $layout", ({ row, peer }) => {
     const content = `<!doctype html><html><body>
-      <section data-agent-native-node-id="row" class="row">
+      <section data-agent-native-node-id="row" ${row}>
         <div data-agent-native-node-id="alpha" style="position:absolute;left:0;top:0">Alpha</div>
-        <div data-agent-native-node-id="beta">Beta</div>
+        <div data-agent-native-node-id="beta"${peer}>Beta</div>
       </section>
     </body></html>`;
     expect(
