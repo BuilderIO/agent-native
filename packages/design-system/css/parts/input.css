@@ -13,10 +13,9 @@
  * sit inside the same edge; the input itself is bare. Slots follow the
  * input in the markup and are placed by `order`: a slot goes before the
  * text unless it is marked right, and a second unmarked slot goes after
- * it. A slot's outer padding belongs to what sits at the edge: the text
- * padding for a unit or a shortcut, and --space-1 for an icon or a button. Surface is the field with an edge, soft a
- * tint of the color without one, and ghost neither, for a field that sits in a frame of its own; as in Radix, a surface field keeps neutral
- * edges in every color.
+ * it. Both edges use the field's padding, including zero for a ghost
+ * field inside another slot. Surface keeps neutral edges in every color,
+ * soft has a tint without an edge, and ghost has neither.
  */
 
 @layer components {
@@ -115,10 +114,6 @@
 
   .input-slot[data-unit] {
     padding-inline-start: 0;
-  }
-
-  .input-slot:has(> svg, > button) {
-    --_edge: var(--space-1);
   }
 
   .input[data-size="sm"] .input-slot:has(> svg, > button) {
@@ -231,5 +226,11 @@
       outline: var(--focus-ring-width) solid Highlight;
       outline-offset: calc(-1 * var(--focus-ring-width));
     }
+  }
+
+  /* Inline values such as paint opacity share the enclosing field's ring. */
+  .input .input-slot .input[data-variant="ghost"] {
+    border: 0;
+    outline: none;
   }
 }

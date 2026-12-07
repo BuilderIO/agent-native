@@ -4,13 +4,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.078435, 0.082357, 0.101965],
+        "components": [0.13, 0.13, 0.13],
         "alpha": 1,
-        "hex": "#14151a"
+        "hex": "#212121"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "230 13.043% 9.02%"
+          "hsl": "0 0% 13%"
         }
       }
     },
@@ -18,13 +18,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.929406, 0.933328, 0.945094],
+        "components": [0.9, 0.9, 0.9],
         "alpha": 1,
-        "hex": "#edeef1"
+        "hex": "#e6e6e6"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225 12.5% 93.725%"
+          "hsl": "0 0% 90%"
         }
       }
     },
@@ -32,13 +32,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.105886, 0.109808, 0.121574],
+        "components": [0.15, 0.15, 0.15],
         "alpha": 1,
-        "hex": "#1b1c1f"
+        "hex": "#262626"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225 6.897% 11.373%"
+          "hsl": "0 0% 15%"
         }
       }
     },
@@ -46,13 +46,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.929406, 0.933328, 0.945094],
+        "components": [0.9, 0.9, 0.9],
         "alpha": 1,
-        "hex": "#edeef1"
+        "hex": "#e6e6e6"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225 12.5% 93.725%"
+          "hsl": "0 0% 90%"
         }
       }
     },
@@ -60,13 +60,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.105886, 0.109808, 0.121574],
+        "components": [0.15, 0.15, 0.15],
         "alpha": 1,
-        "hex": "#1b1c1f"
+        "hex": "#262626"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225 6.897% 11.373%"
+          "hsl": "0 0% 15%"
         }
       }
     },
@@ -74,13 +74,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.929406, 0.933328, 0.945094],
+        "components": [0.9, 0.9, 0.9],
         "alpha": 1,
-        "hex": "#edeef1"
+        "hex": "#e6e6e6"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225 12.5% 93.725%"
+          "hsl": "0 0% 90%"
         }
       }
     },
@@ -88,13 +88,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.258818, 0.317638, 0.858822],
+        "components": [0.101961, 0.439216, 0.921569],
         "alpha": 1,
-        "hex": "#4251db"
+        "hex": "#1a70eb"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "234.118 68% 55.882%"
+          "hsl": "0 0% 75%"
         }
       }
     },
@@ -102,13 +102,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [1, 1, 1],
+        "components": [1.0, 1.0, 1.0],
         "alpha": 1,
         "hex": "#ffffff"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "0 0% 100%"
+          "hsl": "0 0% 10%"
         }
       }
     },
@@ -116,13 +116,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.137255, 0.141177, 0.160785],
+        "components": [0.18, 0.18, 0.18],
         "alpha": 1,
-        "hex": "#232429"
+        "hex": "#2e2e2e"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "230 7.895% 14.902%"
+          "hsl": "0 0% 18%"
         }
       }
     },
@@ -130,13 +130,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.929406, 0.933328, 0.945094],
+        "components": [0.9, 0.9, 0.9],
         "alpha": 1,
-        "hex": "#edeef1"
+        "hex": "#e6e6e6"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225 12.5% 93.725%"
+          "hsl": "0 0% 90%"
         }
       }
     },
@@ -144,13 +144,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.137255, 0.141177, 0.160785],
+        "components": [0.16, 0.16, 0.16],
         "alpha": 1,
-        "hex": "#232429"
+        "hex": "#292929"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "230 7.895% 14.902%"
+          "hsl": "0 0% 16%"
         }
       }
     },
@@ -158,13 +158,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.686277, 0.701964, 0.752943],
+        "components": [0.6, 0.6, 0.6],
         "alpha": 1,
-        "hex": "#afb3c0"
+        "hex": "#999999"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225.882 11.888% 71.961%"
+          "hsl": "0 0% 60%"
         }
       }
     },
@@ -172,13 +172,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.137255, 0.141177, 0.160785],
+        "components": [0.18, 0.18, 0.18],
         "alpha": 1,
-        "hex": "#232429"
+        "hex": "#2e2e2e"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "230 7.895% 14.902%"
+          "hsl": "0 0% 18%"
         }
       }
     },
@@ -186,13 +186,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.929406, 0.933328, 0.945094],
+        "components": [0.96, 0.96, 0.96],
         "alpha": 1,
-        "hex": "#edeef1"
+        "hex": "#f5f5f5"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225 12.5% 93.725%"
+          "hsl": "0 0% 96%"
         }
       }
     },
@@ -200,13 +200,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.898042, 0.282358, 0.301968],
+        "components": [0.9739, 0.4461, 0.4461],
         "alpha": 1,
-        "hex": "#e5484d"
+        "hex": "#f87272"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "358.089 75.12% 59.02%"
+          "hsl": "0 91% 71%"
         }
       }
     },
@@ -214,13 +214,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [1, 1, 1],
+        "components": [0.98, 0.98, 0.98],
         "alpha": 1,
-        "hex": "#ffffff"
+        "hex": "#fafafa"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "0 0% 100%"
+          "hsl": "0 0% 98%"
         }
       }
     },
@@ -228,13 +228,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.215682, 0.227446, 0.258818],
+        "components": [0.24, 0.24, 0.24],
         "alpha": 1,
-        "hex": "#373a42"
+        "hex": "#3d3d3d"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "223.636 9.091% 23.725%"
+          "hsl": "0 0% 24%"
         }
       }
     },
@@ -242,13 +242,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.266669, 0.278434, 0.317651],
+        "components": [0.24, 0.24, 0.24],
         "alpha": 1,
-        "hex": "#444751"
+        "hex": "#3d3d3d"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "226.154 8.725% 29.216%"
+          "hsl": "0 0% 24%"
         }
       }
     },
@@ -256,13 +256,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.596, 0.690267, 1],
+        "components": [0.403922, 0.627451, 0.94902],
         "alpha": 1,
-        "hex": "#98b0ff"
+        "hex": "#67a0f2"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "226 100% 79.8%"
+          "hsl": "0 0% 60%"
         }
       }
     },
@@ -270,13 +270,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.105886, 0.109808, 0.121574],
+        "components": [0.1, 0.1, 0.1],
         "alpha": 1,
-        "hex": "#1b1c1f"
+        "hex": "#1a1a1a"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225 6.897% 11.373%"
+          "hsl": "0 0% 10%"
         }
       }
     },
@@ -284,13 +284,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.686277, 0.701964, 0.752943],
+        "components": [0.6, 0.6, 0.6],
         "alpha": 1,
-        "hex": "#afb3c0"
+        "hex": "#999999"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225.882 11.888% 71.961%"
+          "hsl": "0 0% 60%"
         }
       }
     },
@@ -298,13 +298,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.258818, 0.317638, 0.858822],
+        "components": [0.101961, 0.439216, 0.921569],
         "alpha": 1,
-        "hex": "#4251db"
+        "hex": "#1a70eb"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "234.118 68% 55.882%"
+          "hsl": "0 0% 75%"
         }
       }
     },
@@ -312,13 +312,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [1, 1, 1],
+        "components": [1.0, 1.0, 1.0],
         "alpha": 1,
         "hex": "#ffffff"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "0 0% 100%"
+          "hsl": "0 0% 10%"
         }
       }
     },
@@ -326,13 +326,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.160785, 0.164706, 0.188235],
+        "components": [0.16, 0.16, 0.16],
         "alpha": 1,
-        "hex": "#292a30"
+        "hex": "#292929"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "231.429 7.865% 17.451%"
+          "hsl": "0 0% 16%"
         }
       }
     },
@@ -340,13 +340,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.929406, 0.933328, 0.945094],
+        "components": [0.9, 0.9, 0.9],
         "alpha": 1,
-        "hex": "#edeef1"
+        "hex": "#e6e6e6"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "225 12.5% 93.725%"
+          "hsl": "0 0% 90%"
         }
       }
     },
@@ -354,13 +354,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.215682, 0.227446, 0.258818],
+        "components": [0.2, 0.2, 0.2],
         "alpha": 1,
-        "hex": "#373a42"
+        "hex": "#333333"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "223.636 9.091% 23.725%"
+          "hsl": "0 0% 20%"
         }
       }
     },
@@ -368,13 +368,13 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.596, 0.690267, 1],
+        "components": [0.403922, 0.627451, 0.94902],
         "alpha": 1,
-        "hex": "#98b0ff"
+        "hex": "#67a0f2"
       },
       "$extensions": {
         "com.agent-native": {
-          "hsl": "226 100% 79.8%"
+          "hsl": "0 0% 60%"
         }
       }
     }

@@ -161,9 +161,16 @@
     align-items: center;
   }
 
-  /* The standard search field, raised so it reads against the nav surface. */
-  .sidebar-search {
+  .input.sidebar-search {
     --input-background: var(--surface-raised);
+    --_padding: var(--space-2);
+    --_radius: var(--shape-control);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+
+  .sidebar-search .kbd {
+    border-radius: calc(var(--radius-2) * var(--corner-scale, 1));
+    box-shadow: inset 0 0 0 1px var(--line-strong);
   }
 
   /* On the rail the search is its icon, in the size of a rail row. The

@@ -13,6 +13,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/navigation-menu";
 import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   IconArchive,
   IconLayoutGrid,
@@ -106,7 +107,7 @@ export function DesignWorkspaceSection() {
             }
             trailing={<WorkspacePlanBadge />}
           >
-            {name}
+            <Text weight="strong">{name}</Text>
           </NavigationMenuText>
         </NavigationMenuItem>
         {items.map((item) => (
