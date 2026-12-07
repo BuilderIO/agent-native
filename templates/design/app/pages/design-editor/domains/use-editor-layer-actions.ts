@@ -1700,6 +1700,7 @@ export function useEditorLayerActions({
       }),
     setActiveFileId,
     onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
+    showOnCanvas: editorModes.handleOverviewFrameAction,
     refreshFrame: editorModes.appFrameRefresh,
   });
 

@@ -1224,6 +1224,7 @@ export default {
       openInInteract: "Open in Interact",
       deleteFrame: "Delete frame",
       captured: "Captured to the canvas as {{name}}",
+      showOnCanvas: "Show on canvas",
       capturedPageTop:
         "Captured the top {{max}}px of a {{height}}px page as {{name}}",
       pickPrompt: "Click the part of the page to capture",

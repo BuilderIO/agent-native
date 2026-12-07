@@ -191,6 +191,7 @@ export function useInteractCapture({
   selectLayer,
   setActiveFileId,
   onRuntimeLayerSnapshot,
+  showOnCanvas,
   refreshFrame = null,
 }: {
   refreshFrame?: {
@@ -218,6 +219,7 @@ export function useInteractCapture({
     fileId: string,
     snapshot: RuntimeLayerSnapshot,
   ) => void;
+  showOnCanvas: (screenId: string) => void;
 }): InteractCaptureControls {
   const [selectActive, setSelectActive] = useState(false);
   const [capturing, setCapturing] = useState(false);
@@ -235,6 +237,7 @@ export function useInteractCapture({
     selectLayer,
     setActiveFileId,
     onRuntimeLayerSnapshot,
+    showOnCanvas,
     t,
   });
   latestRef.current = {
@@ -242,6 +245,7 @@ export function useInteractCapture({
     selectLayer,
     setActiveFileId,
     onRuntimeLayerSnapshot,
+    showOnCanvas,
     t,
   };
   const anStudioEnabled = useAnStudioEnabled();
@@ -342,6 +346,10 @@ export function useInteractCapture({
     ) => {
       const { t } = latestRef.current;
       if (!designId) return;
+      const showOnCanvasAction = (screenId: string) => ({
+        children: t("designEditor.interactCapture.showOnCanvas"),
+        onClick: () => latestRef.current.showOnCanvas(screenId),
+      });
       setCapturing(true);
       const startedAt = performance.now();
       try {
@@ -407,6 +415,7 @@ export function useInteractCapture({
         if (refreshing) {
           toast.add({
             type: "success",
+            actionProps: showOnCanvasAction(refreshing.id),
             title: saved.build
               ? t("designEditor.interactCapture.refreshedBuild", {
                   name: refreshing.name,
@@ -434,6 +443,7 @@ export function useInteractCapture({
         }
         toast.add({
           type: "success",
+          actionProps: showOnCanvasAction(saved.id),
           title: pageClipped
             ? t("designEditor.interactCapture.capturedPageTop", {
                 name: saved.filename,
