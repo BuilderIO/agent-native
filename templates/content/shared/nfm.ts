@@ -3182,7 +3182,7 @@ function continueOpenTagScan(
   from: number,
 ): { end: number; selfClosing: boolean } | null {
   for (let i = from; i < text.length; i++) {
-    const ch = text[i];
+    const ch = text.charAt(i);
     const previous = scan.previous;
     scan.previous = ch;
     if (scan.escaped) {
@@ -3217,13 +3217,17 @@ function openTagEndLine(
   start: number,
   indent: number,
 ): { line: number; selfClosing: boolean } {
-  const first = stripTabs(lines[start], indent);
+  const first = stripTabs(lines[start] || "", indent);
   const scan = startOpenTagScan(first);
   let found = continueOpenTagScan(scan, first, 1);
   let line = start;
   while (!found && line + 1 < lines.length) {
     line++;
-    found = continueOpenTagScan(scan, `\n${stripTabs(lines[line], indent)}`, 0);
+    found = continueOpenTagScan(
+      scan,
+      `\n${stripTabs(lines[line] || "", indent)}`,
+      0,
+    );
   }
   return { line, selfClosing: found?.selfClosing ?? false };
 }
@@ -3248,8 +3252,9 @@ function closeTagLine(
   let depth = 1;
   let i = start;
   for (; i < lines.length; i++) {
-    const li = leadingTabs(lines[i]);
-    const ld = lines[i].slice(li);
+    const raw = lines[i] || "";
+    const li = leadingTabs(raw);
+    const ld = raw.slice(li);
     if (li >= indent) {
       if (openTag.test(ld)) depth++;
       if (ld.trimEnd().endsWith(closeTag)) {
