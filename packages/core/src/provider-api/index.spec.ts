@@ -4589,14 +4589,12 @@ describe("provider API runtime", () => {
   it("exposes the TwitterAPI.io catalog entry and sends its API key in X-API-Key to api.twitterapi.io", async () => {
     resolveCredential.mockResolvedValue("twitterapi-io-key-example");
     createSsrfSafeDispatcher.mockResolvedValue({ dispatch: vi.fn() });
-    const fetchMock = vi
-      .spyOn(globalThis, "fetch")
-      .mockResolvedValue(
-        Response.json({
-          status: "success",
-          data: { id: "1", userName: "builderio" },
-        }),
-      );
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      Response.json({
+        status: "success",
+        data: { id: "1", userName: "builderio" },
+      }),
+    );
     const runtime = createProviderApiRuntime({
       appId: "analytics",
       providerIds: ["twitter"],
