@@ -18033,7 +18033,7 @@ function RowActionsMenu({
   const duplicateItem = useDuplicateDatabaseItem(databaseDocumentId);
   const removeItems = useRemoveDatabaseItems(databaseDocumentId);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
-  const keepFocusOnCloseRef = useRef(false);
+  const rowPreviewKeepsFocusRef = useRef(false);
   const title = item.document.title || "Untitled";
   const removesFavoriteMembership =
     contentSpaces.data?.favoritesDocumentId === databaseDocumentId;
@@ -18144,89 +18144,87 @@ function RowActionsMenu({
   return (
     <>
       <DropdownMenuContent
-          align="end"
-          className="w-44"
-          onCloseAutoFocus={(event) => {
-            // The row preview closes when focus leaves it, so the menu must
-            // not hand focus back to this button after opening the preview.
-            if (!keepFocusOnCloseRef.current) return;
-            keepFocusOnCloseRef.current = false;
+        align="end"
+        className="w-44"
+        onCloseAutoFocus={(event) => {
+          if (!rowPreviewKeepsFocusRef.current) return;
+          rowPreviewKeepsFocusRef.current = false;
+          event.preventDefault();
+        }}
+      >
+        <DropdownMenuItem
+          onSelect={(event) => {
             event.preventDefault();
+            setMenuOpen(false);
+            onOpenPage();
           }}
         >
+          {dbText("openPage")}
+        </DropdownMenuItem>
+        {onAddSubItem ? (
+          <DropdownMenuItem
+            onSelect={() => {
+              setMenuOpen(false);
+              onAddSubItem();
+            }}
+          >
+            {dbText("addSubItem")}
+          </DropdownMenuItem>
+        ) : null}
+        {opensAsPage ? (
+          <DropdownMenuItem onSelect={() => void copyLink()}>
+            {t("sidebar.copyLink")}
+          </DropdownMenuItem>
+        ) : null}
+        {canComment ? (
+          <DropdownMenuItem
+            onSelect={() => {
+              rowPreviewKeepsFocusRef.current = true;
+              openComments(item, { pageComment: true });
+            }}
+          >
+            {t("editor.comment")}
+          </DropdownMenuItem>
+        ) : null}
+        {canDuplicateRow ? (
+          <DropdownMenuItem
+            disabled={duplicateItem.isPending}
+            onSelect={(event) => {
+              event.preventDefault();
+              void duplicateRow();
+            }}
+          >
+            {dbText("duplicateRow")}
+          </DropdownMenuItem>
+        ) : null}
+        {canRemoveFromDatabase || canDeleteWorkspace ? (
+          <DropdownMenuSeparator />
+        ) : null}
+        {removesFavoriteMembership && canRemoveFromDatabase ? (
           <DropdownMenuItem
             onSelect={(event) => {
               event.preventDefault();
               setMenuOpen(false);
-              onOpenPage();
+              void removeRowOrDeleteWorkspace();
             }}
           >
-            {dbText("openPage")}
+            {sidebarText("removeFromFavorites")}
           </DropdownMenuItem>
-          {onAddSubItem ? (
-            <DropdownMenuItem
-              onSelect={() => {
-                setMenuOpen(false);
-                onAddSubItem();
-              }}
-            >
-              {dbText("addSubItem")}
-            </DropdownMenuItem>
-          ) : null}
-          {opensAsPage ? (
-            <DropdownMenuItem onSelect={() => void copyLink()}>
-              {t("sidebar.copyLink")}
-            </DropdownMenuItem>
-          ) : null}
-          {canComment ? (
-            <DropdownMenuItem
-              onSelect={() => {
-                keepFocusOnCloseRef.current = true;
-                openComments(item, { pageComment: true });
-              }}
-            >
-              {t("editor.comment")}
-            </DropdownMenuItem>
-          ) : null}
-          {canDuplicateRow ? (
-            <DropdownMenuItem
-              disabled={duplicateItem.isPending}
-              onSelect={(event) => {
-                event.preventDefault();
-                void duplicateRow();
-              }}
-            >
-              {dbText("duplicateRow")}
-            </DropdownMenuItem>
-          ) : null}
-          {canRemoveFromDatabase || canDeleteWorkspace ? (
-            <DropdownMenuSeparator />
-          ) : null}
-          {removesFavoriteMembership && canRemoveFromDatabase ? (
-            <DropdownMenuItem
-              onSelect={(event) => {
-                event.preventDefault();
-                setMenuOpen(false);
-                void removeRowOrDeleteWorkspace();
-              }}
-            >
-              {sidebarText("removeFromFavorites")}
-            </DropdownMenuItem>
-          ) : canRemoveFromDatabase || canDeleteWorkspace ? (
-            <DropdownMenuItem
-              className="text-destructive focus:bg-destructive/10 focus:text-destructive"
-              onSelect={(event) => {
-                event.preventDefault();
-                setMenuOpen(false);
-                setConfirmDeleteOpen(true);
-              }}
-            >
-              {canDeleteWorkspace
-                ? "Delete workspace"
-                : dbText("removeFromDatabase")}
-            </DropdownMenuItem>
-          ) : null}
-        </DropdownMenuContent>
+        ) : canRemoveFromDatabase || canDeleteWorkspace ? (
+          <DropdownMenuItem
+            className="text-destructive focus:bg-destructive/10 focus:text-destructive"
+            onSelect={(event) => {
+              event.preventDefault();
+              setMenuOpen(false);
+              setConfirmDeleteOpen(true);
+            }}
+          >
+            {canDeleteWorkspace
+              ? "Delete workspace"
+              : dbText("removeFromDatabase")}
+          </DropdownMenuItem>
+        ) : null}
+      </DropdownMenuContent>
 
       <AlertDialog
         open={

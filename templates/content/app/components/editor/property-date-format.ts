@@ -32,9 +32,15 @@ function propertyDateTimeFormat() {
 
 /** A date as Properties show it, such as "Nov 2, 2026". */
 export function formatPropertyDate(value: string) {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    const [year, month, day] = value.split("-").map(Number);
-    return propertyDateFormat().format(new Date(year, month - 1, day));
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (dateOnly) {
+    return propertyDateFormat().format(
+      new Date(
+        Number(dateOnly[1]),
+        Number(dateOnly[2]) - 1,
+        Number(dateOnly[3]),
+      ),
+    );
   }
 
   const date = new Date(value);
@@ -44,12 +50,16 @@ export function formatPropertyDate(value: string) {
 
 /** A date and time as Properties show it, such as "Nov 2, 2026, 3:30 PM". */
 export function formatPropertyDateTime(value: string) {
-  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)) {
-    const [datePart, timePart] = value.split("T");
-    const [year, month, day] = datePart.split("-").map(Number);
-    const [hour, minute] = timePart.split(":").map(Number);
+  const dateAndTime = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(value);
+  if (dateAndTime) {
     return propertyDateTimeFormat().format(
-      new Date(year, month - 1, day, hour, minute),
+      new Date(
+        Number(dateAndTime[1]),
+        Number(dateAndTime[2]) - 1,
+        Number(dateAndTime[3]),
+        Number(dateAndTime[4]),
+        Number(dateAndTime[5]),
+      ),
     );
   }
 
