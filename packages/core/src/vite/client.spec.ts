@@ -5384,7 +5384,7 @@ describe("local-core dev aliases and router dedupe", () => {
     expect(deps).toContain("@agent-native/toolkit > @codemirror/lang-sql");
     expect(deps).not.toContain("@agent-native/core > @codemirror/lang-sql");
     expect(deps).not.toContain("@agent-native/core > @sentry/browser");
-    expect(deps).toContain(
+    expect(deps).not.toContain(
       "@agent-native/toolkit > @shadcn/react/message-scroller",
     );
     expect(deps).not.toContain("@agent-native/core > @tiptap/react");

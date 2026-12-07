@@ -1343,6 +1343,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "جارٍ التفريع...",
   "recovery.newChatHint":
     "إذا أدت إعادة المحاولة إلى الخطأ نفسه، فابدأ جلسة محادثة جديدة وتابع استنادًا إلى التغييرات التي تمت بالفعل.",
+  "recovery.peerEndpointBlocked": "حُظر اتصال الوكيل النظير",
+  "recovery.peerEndpointBlockedHint":
+    "حظرت سياسة الشبكة العنوان المضبوط للوكيل النظير. يمكن لمسؤول مساحة العمل مراجعة الاتصال.",
+  "recovery.timeoutHistory": "سجل انتهاء المهلة",
   "recovery.backgroundTimeout":
     "بلغ تشغيل الوكيل السابق في الخلفية الحد الزمني قبل الاكتمال. تم الاحتفاظ بالعمل الجزئي؛ تابع أو أعد المحاولة من هنا.",
   "recovery.noProgress":
@@ -3817,6 +3821,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "عرض {{count}} من الأسطر السابقة",
   "toolCells.showMoreLines": "عرض {{count}} من الأسطر الإضافية",
   "toolCells.partial": "جزئي",
+  "toolCells.callPeer": "استدعاء {{agent}}",
+  "toolCells.notRun": "لم يُنفّذ",
   "toolCells.timedOut": "انتهت المهلة",
   "toolCells.exitCode": "رمز الخروج {{code}}",
   "toolCells.copyOutput": "نسخ المخرجات",

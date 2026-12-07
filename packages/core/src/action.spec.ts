@@ -3478,7 +3478,10 @@ describe("defineAction — authorize", () => {
       const effects: string[] = [];
       const run = async (_args: unknown, ctx?: ActionRunContext) => {
         effects.push("sent");
-        return question.run({ question: "Which range?", options: "[]" }, ctx);
+        return question.run(
+          { question: "Which range?", options: "[]", allowFreeText: "false" },
+          ctx,
+        );
       };
       const parent =
         kind === "defined"
@@ -3487,7 +3490,9 @@ describe("defineAction — authorize", () => {
       const outcome = { refused: false };
       await expect(
         runActionWithExecutionOutcome(parent, {}, { caller: "tool" }, outcome),
-      ).rejects.toThrow("non-empty JSON array");
+      ).rejects.toThrow(
+        "An empty options array asks for a written answer. Enable free text and disable multiple selection.",
+      );
       expect(effects).toEqual(["sent"]);
       expect(outcome.refused).toBe(false);
     },

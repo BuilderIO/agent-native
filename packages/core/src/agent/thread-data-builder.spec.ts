@@ -372,6 +372,31 @@ describe("a client thread save after a refused turn", () => {
 });
 
 describe("extractThreadMeta", () => {
+  it("names a voice-only snapshot from completed prompts without exposing hidden context", () => {
+    const prompt = (text: string) => ({
+      role: "user",
+      parts: [{ type: "text", text }],
+    });
+    const repo = {
+      messages: [],
+      agentKit: {
+        messages: [
+          { role: "assistant", parts: [{ type: "text", text: "Hello" }] },
+          prompt("<context>Private</context>Compare two designs"),
+          prompt("Show the changes"),
+          { ...prompt("Partial"), status: "streaming" },
+        ],
+      },
+    };
+    expect(extractThreadMeta(repo)).toEqual({
+      title: "Compare two designs",
+      preview: "Show the changes",
+    });
+    expect(extractThreadMeta({ ...repo, _titleOverride: "Review" }).title).toBe(
+      "Review",
+    );
+  });
+
   it.each([
     [
       "<context>Private instructions</context>\nPlan   next week",

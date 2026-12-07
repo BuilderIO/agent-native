@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@agent-native/toolkit/ui/dropdown-menu";
+  Menu,
+  MenuPopup,
+  MenuItem,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import React, { act, useRef, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -33,21 +33,21 @@ function OverlayHandoffHarness({
 
   return (
     <div>
-      <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
-        <DropdownMenuTrigger asChild>
-          <button type="button" data-testid="menu-trigger">
-            Options
-          </button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          onCloseAutoFocus={(event) => {
-            consumeAgentPanelOverlayFocusRestore(pendingOverlayRef, event);
-            onFocusRestore?.(event.defaultPrevented);
+      <Menu open={menuOpen} onOpenChange={setMenuOpen}>
+        <MenuTrigger type="button" data-testid="menu-trigger">
+          Options
+        </MenuTrigger>
+        <MenuPopup
+          finalFocus={() => {
+            const restore =
+              consumeAgentPanelOverlayFocusRestore(pendingOverlayRef);
+            onFocusRestore?.(!restore);
+            return restore;
           }}
         >
-          <DropdownMenuItem
+          <MenuItem
             data-testid="all-chats-item"
-            onSelect={(event) =>
+            onClick={(event) =>
               deferAgentPanelOverlayOpen(
                 event,
                 closeMenuForOverlay,
@@ -57,10 +57,10 @@ function OverlayHandoffHarness({
             }
           >
             All chats
-          </DropdownMenuItem>
-          <DropdownMenuItem
+          </MenuItem>
+          <MenuItem
             data-testid="feedback-item"
-            onSelect={(event) =>
+            onClick={(event) =>
               deferAgentPanelOverlayOpen(
                 event,
                 closeMenuForOverlay,
@@ -70,10 +70,10 @@ function OverlayHandoffHarness({
             }
           >
             Feedback
-          </DropdownMenuItem>
-          <DropdownMenuItem
+          </MenuItem>
+          <MenuItem
             data-testid="share-item"
-            onSelect={(event) =>
+            onClick={(event) =>
               deferAgentPanelOverlayOpen(
                 event,
                 closeMenuForOverlay,
@@ -83,9 +83,9 @@ function OverlayHandoffHarness({
             }
           >
             Share
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </MenuItem>
+        </MenuPopup>
+      </Menu>
 
       {/* Mirrors AgentPanel's Share control: unlike Feedback/All chats above,
           this popover is only mounted once the menu action fires, matching

@@ -85,6 +85,12 @@ describe("QuestionCard", () => {
     ]);
     expect(options().map((option) => option.tabIndex)).toEqual([0, -1, -1]);
     expect(
+      options().map((option) => option.getAttribute("aria-keyshortcuts")),
+    ).toEqual(["1", "2", "3"]);
+    expect(
+      container.querySelector(".agentkit-question-selection svg"),
+    ).toBeNull();
+    expect(
       container
         .querySelector('[role="radiogroup"]')
         ?.getAttribute("aria-labelledby"),
@@ -94,9 +100,15 @@ describe("QuestionCard", () => {
     act(() => first?.focus());
     await press(first, "3");
     expect(options()[2]?.getAttribute("aria-checked")).toBe("true");
+    expect(
+      options()[2]?.querySelector(".agentkit-question-selection svg"),
+    ).not.toBeNull();
     expect(document.activeElement).toBe(options()[2]);
     await press(document.activeElement, "ArrowDown");
     expect(options()[0]?.getAttribute("aria-checked")).toBe("true");
+    expect(
+      options()[2]?.querySelector(".agentkit-question-selection svg"),
+    ).toBeNull();
     expect(document.activeElement).toBe(options()[0]);
 
     await act(async () => button("Next").click());
@@ -151,6 +163,52 @@ describe("QuestionCard", () => {
 
     expect(onSubmit).toHaveBeenCalledWith({
       cuisine: { values: [], other: "Korean" },
+    });
+  });
+
+  it("revisits a written answer and keeps the later choices while it is revised", async () => {
+    const onSubmit = vi.fn();
+    await act(async () =>
+      root.render(
+        <QuestionCard
+          questions={questions}
+          onSubmit={onSubmit}
+          onDismiss={vi.fn()}
+        />,
+      ),
+    );
+    const input = () => {
+      const field = container.querySelector<HTMLInputElement>(
+        ".agentkit-question-other input",
+      );
+      if (!field) throw new Error("No written answer");
+      return field;
+    };
+    await act(async () => {
+      const field = input();
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(field, "Korean");
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await press(input(), "Enter");
+    await act(async () => options()[1]?.click());
+    await act(async () => {
+      button("Back").focus();
+      button("Back").click();
+    });
+    expect(input().value).toBe("Korean");
+    expect(document.activeElement).toBe(input());
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    await act(async () => options()[1]?.click());
+    await act(async () => button("Next").click());
+    expect(options()[1]?.getAttribute("aria-checked")).toBe("true");
+    await act(async () => button("Send").click());
+    expect(onSubmit).toHaveBeenCalledWith({
+      cuisine: { values: ["italian"] },
+      courses: { values: ["main"] },
     });
   });
 

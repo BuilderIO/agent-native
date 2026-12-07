@@ -6,10 +6,10 @@ import type { AgentChatDataChartLayout } from "../../../agentkit/react/data-char
 import type { DataChartWidget as DataChartWidgetData } from "./data-widget-types.js";
 
 const DEFAULT_COLORS: readonly [string, ...string[]] = [
-  "hsl(var(--chart-1, var(--primary)))",
-  "hsl(var(--chart-2, 199 89% 48%))",
-  "hsl(var(--chart-3, 151 55% 42%))",
-  "hsl(var(--chart-4, 35 92% 50%))",
+  "var(--fill-brand)",
+  "var(--status-success-solid)",
+  "var(--status-warning-solid)",
+  "var(--status-danger-solid)",
 ];
 
 function defaultColorAt(index: number): string {
@@ -506,7 +506,7 @@ function ChartBody({
                 cy={PIE_CENTER.y}
                 r={PIE_RADIUS}
                 fill={slice.color}
-                stroke="hsl(var(--background))"
+                stroke="var(--surface-canvas)"
                 strokeWidth={2}
               />
             );
@@ -519,7 +519,7 @@ function ChartBody({
               data-pie-value={slice.value}
               d={pieSlicePath(slice.startAngle, slice.endAngle)}
               fill={slice.color}
-              stroke="hsl(var(--background))"
+              stroke="var(--surface-canvas)"
               strokeWidth={2}
             />
           );
@@ -530,7 +530,7 @@ function ChartBody({
             cx={PIE_CENTER.x}
             cy={PIE_CENTER.y}
             r={PIE_INNER_RADIUS}
-            fill="hsl(var(--background))"
+            fill="var(--surface-canvas)"
           />
         ) : null}
       </g>
@@ -557,7 +557,7 @@ function ChartBody({
         <text
           x={WIDTH / 2}
           y={HEIGHT / 2 - labelFontSize}
-          fill="hsl(var(--foreground))"
+          fill="var(--fg-default)"
           fontSize={Math.min(48, Math.max(32, labelFontSize * 3.5))}
           fontWeight={500}
           textAnchor="middle"
@@ -569,8 +569,8 @@ function ChartBody({
           y={HEIGHT / 2 + labelFontSize * 2}
           fill={
             layout?.labelTone === "foreground"
-              ? "hsl(var(--foreground))"
-              : "hsl(var(--muted-foreground))"
+              ? "var(--fg-default)"
+              : "var(--fg-muted)"
           }
           fontSize={labelFontSize}
           textAnchor="middle"
@@ -852,8 +852,8 @@ function ChartBody({
   }
   const labelColor =
     layout?.labelTone === "foreground"
-      ? "hsl(var(--foreground))"
-      : "hsl(var(--muted-foreground))";
+      ? "var(--fg-default)"
+      : "var(--fg-muted)";
   const xForValue = (value: number) =>
     margin.left + ((value - min) / (max - min)) * plotWidth;
   const yForValue = (value: number) =>
@@ -900,7 +900,7 @@ function ChartBody({
                   x2={WIDTH - margin.right}
                   y1={y}
                   y2={y}
-                  stroke="hsl(var(--chart-grid, var(--border)))"
+                  stroke="var(--line-subtle)"
                 />
                 <text
                   data-value-axis-tick="true"
@@ -927,7 +927,7 @@ function ChartBody({
                   x2={x}
                   y1={margin.top}
                   y2={HEIGHT - margin.bottom}
-                  stroke="hsl(var(--chart-grid, var(--border)))"
+                  stroke="var(--line-subtle)"
                 />
                 <text
                   data-scatter-x-tick="true"
@@ -947,20 +947,20 @@ function ChartBody({
             x2={WIDTH - margin.right}
             y1={HEIGHT - margin.bottom}
             y2={HEIGHT - margin.bottom}
-            stroke="hsl(var(--chart-grid, var(--border)))"
+            stroke="var(--line-subtle)"
           />
           <line
             x1={margin.left}
             x2={margin.left}
             y1={margin.top}
             y2={HEIGHT - margin.bottom}
-            stroke="hsl(var(--chart-grid, var(--border)))"
+            stroke="var(--line-subtle)"
           />
           {chart.xAxisTitle ? (
             <text
               x={margin.left + plotWidth / 2}
               y={HEIGHT - 4}
-              fill="hsl(var(--foreground))"
+              fill="var(--fg-default)"
               fontSize={axisTitleFontSize}
               fontWeight={chart.axisTitleFontWeight ?? 500}
               textAnchor="middle"
@@ -973,7 +973,7 @@ function ChartBody({
               x={Y_AXIS_TITLE_X}
               y={margin.top + plotHeight / 2}
               transform={`rotate(-90 ${Y_AXIS_TITLE_X} ${margin.top + plotHeight / 2})`}
-              fill="hsl(var(--foreground))"
+              fill="var(--fg-default)"
               fontSize={axisTitleFontSize}
               fontWeight={chart.axisTitleFontWeight ?? 500}
               textAnchor="middle"
@@ -1021,7 +1021,7 @@ function ChartBody({
                 cy={yForValue(yValue)}
                 r={4}
                 fill={color}
-                stroke="hsl(var(--background))"
+                stroke="var(--surface-canvas)"
                 strokeWidth={1.5}
                 tabIndex={0}
                 role="img"
@@ -1134,7 +1134,7 @@ function ChartBody({
               x2={tick.x}
               y1={margin.top}
               y2={HEIGHT - margin.bottom}
-              stroke="hsl(var(--chart-grid, var(--border)))"
+              stroke="var(--line-subtle)"
               strokeDasharray={tickInterval === undefined ? "3 3" : undefined}
             />
             {axisLabelIndexes.has(tick.index) ? (
@@ -1156,7 +1156,7 @@ function ChartBody({
               x2={WIDTH - margin.right}
               y1={tick.y}
               y2={tick.y}
-              stroke="hsl(var(--chart-grid, var(--border)))"
+              stroke="var(--line-subtle)"
               strokeDasharray={tickInterval === undefined ? "3 3" : undefined}
             />
             {axisLabelIndexes.has(tick.index) ? (
@@ -1187,7 +1187,7 @@ function ChartBody({
                 x2={WIDTH - margin.right}
                 y1={y}
                 y2={y}
-                stroke="hsl(var(--chart-grid, var(--border)))"
+                stroke="var(--line-subtle)"
               />
             );
           })
@@ -1197,7 +1197,7 @@ function ChartBody({
         x2={isHorizontalBar ? zeroX : WIDTH - margin.right}
         y1={isHorizontalBar ? margin.top : zeroY}
         y2={isHorizontalBar ? HEIGHT - margin.bottom : zeroY}
-        stroke="hsl(var(--chart-grid, var(--border)))"
+        stroke="var(--line-subtle)"
       />
       {chart.data.map((row, index) => {
         if (isHorizontalBar) {
@@ -1261,7 +1261,7 @@ function ChartBody({
         <text
           x={margin.left + plotWidth / 2}
           y={xAxisTitleY}
-          fill="hsl(var(--foreground))"
+          fill="var(--fg-default)"
           fontSize={axisTitleFontSize}
           fontWeight={axisTitleFontWeight}
           textAnchor="middle"
@@ -1274,7 +1274,7 @@ function ChartBody({
           x={Y_AXIS_TITLE_X}
           y={margin.top + plotHeight / 2}
           transform={`rotate(-90 ${Y_AXIS_TITLE_X} ${margin.top + plotHeight / 2})`}
-          fill="hsl(var(--foreground))"
+          fill="var(--fg-default)"
           fontSize={axisTitleFontSize}
           fontWeight={axisTitleFontWeight}
           textAnchor="middle"
@@ -1410,7 +1410,7 @@ function ChartBody({
                   opacity={activeBarKey && !isActive ? 0.3 : undefined}
                   stroke={
                     isActive && focusedBarKey === barKey
-                      ? "hsl(var(--foreground))"
+                      ? "var(--fg-default)"
                       : undefined
                   }
                   strokeWidth={
@@ -1534,7 +1534,7 @@ function ChartBody({
               cx={point.x}
               cy={point.y}
               r="3"
-              fill="hsl(var(--background))"
+              fill="var(--surface-canvas)"
               stroke={color}
               strokeWidth="2"
             />
@@ -1689,7 +1689,7 @@ export function DataChartRenderer({
         />
       </svg>
       {hasStackedLegend || scatterLegend.length > 0 ? (
-        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 pb-3 text-xs text-muted-foreground">
+        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 pb-3 text-xs text-fg-muted">
           {(hasStackedLegend
             ? renderedChart.series.map((series, index) => ({
                 key: series.key,
@@ -1714,7 +1714,7 @@ export function DataChartRenderer({
         <div
           id={tooltipId}
           role="tooltip"
-          className="pointer-events-none absolute z-10 max-w-[calc(100%-0.5rem)] rounded border border-border bg-popover px-2.5 py-1.5 text-[11px] leading-5 text-popover-foreground shadow-sm"
+          className="pointer-events-none absolute z-10 max-w-[calc(100%-0.5rem)] rounded border border-line bg-surface-overlay px-2.5 py-1.5 text-[11px] leading-5 text-popover-foreground shadow-sm"
           style={{
             left: activeBar.tooltipPosition
               ? `${activeBar.tooltipPosition.x}px`
@@ -1752,7 +1752,7 @@ export function DataChartRenderer({
                 <circle cx="6" cy="6" r="5" fill={slice.color} />
               </svg>
               <span className="min-w-0 flex-1 truncate">{slice.label}</span>
-              <span className="shrink-0 tabular-nums text-muted-foreground">
+              <span className="shrink-0 tabular-nums text-fg-muted">
                 {formatValueLabel(slice.value)}
               </span>
             </li>

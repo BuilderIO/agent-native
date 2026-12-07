@@ -10316,6 +10316,18 @@ async function runAgentLoopInternal(opts: {
           ? directStop.message
           : permanentPreconditionRemedy(directStop?.message ?? sanitizedResult);
         if (permanentRemedy) {
+          if (
+            toolCall.name === "call-agent" &&
+            /\bssrf blocked\b/i.test(permanentRemedy)
+          ) {
+            requestedActionStop ??= {
+              message:
+                "The configured peer address was blocked by the server's network policy.",
+              errorCode: "peer_endpoint_blocked",
+              details: sanitizedResult,
+            };
+            return `${sanitizedResult} Do not retry this peer call during this turn.`;
+          }
           const reason = permanentPreconditionReason(
             toolCall.name,
             permanentRemedy,
