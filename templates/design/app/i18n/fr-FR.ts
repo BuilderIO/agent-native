@@ -1445,7 +1445,7 @@ export default {
       field: {
         heading: "{{library}}/{{group}}",
         search: "Rechercher ou saisir une valeur",
-        searchLabel: "Rechercher des jetons {{label}}",
+        searchLabel: "Rechercher des jetons",
         noMatches: 'Aucun jeton {{label}} ne correspond à "{{query}}"',
         use: "Utiliser {{value}}",
         createFrom: "Créer un jeton à partir de {{value}}…",

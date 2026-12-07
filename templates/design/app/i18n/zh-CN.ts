@@ -1390,7 +1390,7 @@ export default {
       field: {
         heading: "{{library}}/{{group}}",
         search: "搜索或输入值",
-        searchLabel: "搜索{{label}}令牌",
+        searchLabel: "搜索令牌",
         noMatches: '没有与"{{query}}"匹配的{{label}}令牌',
         use: "使用 {{value}}",
         createFrom: "基于 {{value}} 创建令牌…",

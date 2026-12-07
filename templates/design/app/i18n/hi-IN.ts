@@ -1411,7 +1411,7 @@ export default {
       field: {
         heading: "{{library}}/{{group}}",
         search: "खोजें या कोई मान लिखें",
-        searchLabel: "{{label}} टोकन खोजें",
+        searchLabel: "टोकन खोजें",
         noMatches: '"{{query}}" से मेल खाता कोई {{label}} टोकन नहीं है',
         use: "{{value}} का उपयोग करें",
         createFrom: "{{value}} से टोकन बनाएं…",

@@ -104,10 +104,7 @@ test("an em line height shows as its percentage and a typed bare number is px", 
 }) => {
   const designId = await openScreen(app);
   await selectLayer(app, "copy");
-  const lineHeight = page.getByRole("combobox", {
-    name: "Line Height",
-    exact: true,
-  });
+  const lineHeight = page.getByRole("combobox", { name: "Line Height" });
   await expect(lineHeight).toHaveValue("125%");
 
   await lineHeight.fill("30");
@@ -144,7 +141,7 @@ test("H binds to a rem spacing token and a rem radius detaches to its rem value"
     "1rem",
   );
 
-  const radius = page.getByRole("combobox", { name: "Corner radius", exact: true });
+  const radius = page.getByRole("combobox", { name: "Corner radius" });
   await expect(radius).toHaveValue("radius-rem");
   await radius.focus();
   await page.keyboard.press("Backspace");
@@ -160,7 +157,7 @@ test("Corner radius binds to a radius token from its list, keeps it through relo
 }) => {
   const designId = await openScreen(app);
   await selectLayer(app, "tile");
-  const radius = page.getByRole("combobox", { name: "Corner radius", exact: true });
+  const radius = page.getByRole("combobox", { name: "Corner radius" });
   await expect(radius).toHaveValue("4");
 
   await radius.focus();

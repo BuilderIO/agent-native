@@ -1415,7 +1415,7 @@ export default {
       field: {
         heading: "{{library}}/{{group}}",
         search: "검색하거나 값 입력",
-        searchLabel: "{{label}} 토큰 검색",
+        searchLabel: "토큰 검색",
         noMatches: '"{{query}}"과(와) 일치하는 {{label}} 토큰이 없습니다',
         use: "{{value}} 사용",
         createFrom: "{{value}}(으)로 토큰 만들기…",

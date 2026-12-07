@@ -1415,7 +1415,7 @@ export default {
       field: {
         heading: "{{library}}/{{group}}",
         search: "ابحث أو اكتب قيمة",
-        searchLabel: "البحث في رموز {{label}}",
+        searchLabel: "البحث في الرموز",
         noMatches: 'لا توجد رموز {{label}} تطابق "{{query}}"',
         use: "استخدام {{value}}",
         createFrom: "إنشاء رمز من {{value}}…",

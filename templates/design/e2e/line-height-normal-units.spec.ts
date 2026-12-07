@@ -176,9 +176,12 @@ test("line-height Auto, px, percent, and legacy unitless values round-trip", asy
   await fontSearch.fill("Lato");
   await page.getByRole("option", { name: "Lato", exact: true }).click();
 
-  const weight = typography.getByRole("combobox").first();
+  const weight = typography.getByRole("button", {
+    name: "Weight",
+    exact: true,
+  });
   await weight.click();
-  await page.getByRole("option", { name: "Bold", exact: true }).click();
+  await page.getByRole("option", { name: "Bold 700", exact: true }).click();
 
   const size = typography.locator('input[aria-label="Size" i]');
   await size.fill("16");

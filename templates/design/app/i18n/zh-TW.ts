@@ -1639,7 +1639,7 @@ export default {
       field: {
         heading: "{{library}}/{{group}}",
         search: "搜尋或輸入值",
-        searchLabel: "搜尋{{label}}權杖",
+        searchLabel: "搜尋權杖",
         noMatches: "沒有與「{{query}}」相符的{{label}}權杖",
         use: "使用 {{value}}",
         createFrom: "從 {{value}} 建立權杖…",

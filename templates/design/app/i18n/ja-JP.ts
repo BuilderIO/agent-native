@@ -1433,7 +1433,7 @@ export default {
       field: {
         heading: "{{library}}/{{group}}",
         search: "検索または値を入力",
-        searchLabel: "{{label}}トークンを検索",
+        searchLabel: "トークンを検索",
         noMatches: "「{{query}}」に一致する{{label}}トークンはありません",
         use: "{{value}}を使用",
         createFrom: "{{value}}からトークンを作成…",

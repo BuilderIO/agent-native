@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, within } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import { PropertyNumber } from "../../../src/ui/base-ui/layout-properties.js";
 import {
@@ -153,12 +153,12 @@ export const TypedValue: StoryObj = {
     await userEvent.click(input);
     await userEvent.keyboard("45");
     const list = within(canvasElement.ownerDocument.body);
-    await expect(
-      await list.findByRole("option", { name: "Use 45" }),
-    ).toBeVisible();
-    await expect(
-      list.getByRole("option", { name: "Create token from 45…" }),
-    ).toBeVisible();
+    await waitFor(async () => {
+      await expect(list.getByRole("option", { name: "Use 45" })).toBeVisible();
+      await expect(
+        list.getByRole("option", { name: "Create token from 45…" }),
+      ).toBeVisible();
+    });
   },
 };
 

@@ -480,7 +480,10 @@ function TokenCombobox({
       refocusKey={binding.authored}
       showChevron={showChevron}
       chevronClassName={chevronClassName}
-      popupProps={{ "data-design-chrome-region": "right-panel" }}
+      popupProps={{
+        "data-design-chrome-region": "right-panel",
+        "data-design-canvas-passthrough": "",
+      }}
       labels={{
         open: t("designEditor.tokens.field.open"),
         detach: t("designEditor.tokens.field.detach"),
@@ -493,9 +496,7 @@ function TokenCombobox({
             query,
           }),
         search: t("designEditor.tokens.field.search"),
-        searchLabel: t("designEditor.tokens.field.searchLabel", {
-          label: propertyName,
-        }),
+        searchLabel: t("designEditor.tokens.field.searchLabel"),
       }}
     >
       {(field) => (

@@ -1353,7 +1353,7 @@ export default {
       field: {
         heading: "{{library}}/{{group}}",
         search: "Search or type a value",
-        searchLabel: "Search {{label}} tokens",
+        searchLabel: "Search tokens",
         noMatches: 'No {{label}} tokens match "{{query}}"',
         use: "Use {{value}}",
         createFrom: "Create token from {{value}}…",

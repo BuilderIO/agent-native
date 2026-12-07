@@ -91,7 +91,7 @@ test("the token list opens into its search with library headings and nothing hig
   await size
     .locator("xpath=following-sibling::*//button[@data-property-token-chevron]")
     .click();
-  const search = page.getByRole("combobox", { name: "Search Size tokens" });
+  const search = page.getByRole("combobox", { name: "Search tokens" });
   await expect(search).toBeFocused();
   await expect(search).toHaveAttribute("placeholder", "Search or type a value");
   const list = await listOf(size);

@@ -540,6 +540,7 @@ export function PropertyTokenCombobox({
       </div>
       <PopoverPopup
         ref={popupRef}
+        aria-label={labels.open}
         anchor={anchorRef}
         align="start"
         sideOffset={4}
