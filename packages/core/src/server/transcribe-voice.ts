@@ -886,7 +886,6 @@ async function cleanupWithChatProvider({
           { role: "system", content: buildCleanupSystemPrompt(instructions) },
           { role: "user", content: buildCleanupUserPrompt(text) },
         ],
-        // gpt-oss reasons before it answers: keep Groq's cleanup inside the timeout.
         ...(provider === "openai"
           ? { reasoning_effort: "none" }
           : { temperature: 0, reasoning_effort: "low" }),

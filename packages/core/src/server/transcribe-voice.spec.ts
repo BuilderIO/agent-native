@@ -14,7 +14,6 @@ const state = vi.hoisted(() => ({
   secrets: {} as Record<string, string>,
   orgVoiceProvider: null as string | null,
   orgVoiceProviderError: null as Error | null,
-  // A transcript to clean up, sent in place of the audio.
   transcript: null as string | null,
   parts: null as Array<{ name: string; data: Buffer; type?: string }> | null,
 }));
@@ -514,7 +513,7 @@ describe("transcribe-voice transcript cleanup request", () => {
 
   function sentRequest() {
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchMock.mock.calls[0]!;
+    const [url, init] = fetchMock.mock.calls[0] ?? [];
     const body: Record<string, unknown> = JSON.parse(
       String((init as RequestInit).body),
     );
