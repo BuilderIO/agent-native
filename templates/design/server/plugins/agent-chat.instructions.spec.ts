@@ -189,4 +189,18 @@ describe("design image generation instructions", () => {
       expect(instructions).not.toContain("describe-workspace-apps");
     },
   );
+
+  it("names generate-image and the raster-vs-vector rule in the system prompt", () => {
+    expect(agentChatSource).toContain("generate-image");
+    expect(agentChatSource).toContain("tool-search");
+    expect(agentChatSource).toContain("SVG/CSS");
+    expect(agentChatSource).toMatch(/photograph/i);
+    expect(agentChatSource).toMatch(/do not force imagery/i);
+  });
+
+  it("signals imagery-vs-vector decisions in the design-generation skill description", () => {
+    const frontmatter = designGenerationSkill.split("---")[1] ?? "";
+    expect(frontmatter).toMatch(/generated imagery/i);
+    expect(frontmatter).toMatch(/vector/i);
+  });
 });

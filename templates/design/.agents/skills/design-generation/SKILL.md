@@ -3,7 +3,8 @@ name: design-generation
 description: >-
   Generate or refine Design web prototypes and fixed promotional artwork. Use
   when creating screens, variants, ads, social graphics, flyers, posters, or
-  banners. For HubSpot email requests, read hubspot-email instead.
+  banners. Also use when deciding between generated imagery and vector
+  graphics (SVG/CSS). For HubSpot email requests, read hubspot-email instead.
 ---
 
 # Design Generation
