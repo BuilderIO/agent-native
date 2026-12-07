@@ -3165,33 +3165,100 @@ function matchLocalMdxComponentOpen(dedent: string): string | null {
   return registryBlockSpecByTag(tag) ? null : tag;
 }
 
-function scanOpenTagEnd(
+type OpenTagScan = {
+  depth: number;
+  quote: string | null;
+  escaped: boolean;
+  previous: string;
+};
+
+function startOpenTagScan(text: string): OpenTagScan {
+  return { depth: 0, quote: null, escaped: false, previous: text[0] ?? "" };
+}
+
+function continueOpenTagScan(
+  scan: OpenTagScan,
   text: string,
+  from: number,
 ): { end: number; selfClosing: boolean } | null {
-  let depth = 0;
-  let quote: string | null = null;
-  for (let i = 1; i < text.length; i++) {
+  for (let i = from; i < text.length; i++) {
     const ch = text[i];
-    if (quote) {
-      if (ch === "\\") {
-        i++;
-        continue;
-      }
-      if (ch === quote) quote = null;
+    const previous = scan.previous;
+    scan.previous = ch;
+    if (scan.escaped) {
+      scan.escaped = false;
+      continue;
+    }
+    if (scan.quote) {
+      if (ch === "\\") scan.escaped = true;
+      else if (ch === scan.quote) scan.quote = null;
       continue;
     }
     if (ch === '"' || ch === "'") {
-      quote = ch;
+      scan.quote = ch;
       continue;
     }
-    if (ch === "{" || ch === "[") depth++;
-    else if (ch === "}" || ch === "]") depth--;
-    else if (ch === ">" && depth <= 0) {
-      const selfClosing = text[i - 1] === "/";
-      return { end: i + 1, selfClosing };
-    }
+    if (ch === "{" || ch === "[") scan.depth++;
+    else if (ch === "}" || ch === "]") scan.depth--;
+    else if (ch === ">" && scan.depth <= 0)
+      return { end: i + 1, selfClosing: previous === "/" };
   }
   return null;
+}
+
+function scanOpenTagEnd(
+  text: string,
+): { end: number; selfClosing: boolean } | null {
+  return continueOpenTagScan(startOpenTagScan(text), text, 1);
+}
+
+function openTagEndLine(
+  lines: readonly string[],
+  start: number,
+  indent: number,
+): { line: number; selfClosing: boolean } {
+  const first = stripTabs(lines[start], indent);
+  const scan = startOpenTagScan(first);
+  let found = continueOpenTagScan(scan, first, 1);
+  let line = start;
+  while (!found && line + 1 < lines.length) {
+    line++;
+    found = continueOpenTagScan(scan, `\n${stripTabs(lines[line], indent)}`, 0);
+  }
+  return { line, selfClosing: found?.selfClosing ?? false };
+}
+
+function stripTabsFrom(
+  lines: readonly string[],
+  start: number,
+  end: number,
+  indent: number,
+): string[] {
+  return lines.slice(start, end).map((line) => stripTabs(line, indent));
+}
+
+function closeTagLine(
+  lines: readonly string[],
+  start: number,
+  indent: number,
+  tag: string,
+): number {
+  const closeTag = `</${tag}>`;
+  const openTag = new RegExp(`^<${tag}(?:[\\s/>]|$)`);
+  let depth = 1;
+  let i = start;
+  for (; i < lines.length; i++) {
+    const li = leadingTabs(lines[i]);
+    const ld = lines[i].slice(li);
+    if (li >= indent) {
+      if (openTag.test(ld)) depth++;
+      if (ld.trimEnd().endsWith(closeTag)) {
+        depth--;
+        if (depth === 0) break;
+      }
+    }
+  }
+  return Math.min(i, lines.length - 1);
 }
 
 function parseRegistryBlock(
@@ -3205,49 +3272,18 @@ function parseRegistryBlock(
     if (rel > 0) node.attrs = { ...(node.attrs || {}), indent: rel };
     return node;
   };
-  const closeTag = `</${tag}>`;
+  const { line: openEndLine, selfClosing } = openTagEndLine(
+    lines,
+    start,
+    indent,
+  );
+  const end = selfClosing
+    ? openEndLine + 1
+    : closeTagLine(lines, openEndLine + 1, indent, tag) + 1;
 
-  const dedented = lines.map((l) => stripTabs(l, indent));
-
-  let openEndLine = start;
-  let selfClosing = false;
-  {
-    let joined = "";
-    for (let i = start; i < lines.length; i++) {
-      joined += (i === start ? "" : "\n") + dedented[i];
-      const res = scanOpenTagEnd(joined);
-      if (res) {
-        openEndLine = i;
-        selfClosing = res.selfClosing;
-        break;
-      }
-      openEndLine = i;
-    }
-  }
-
-  let end: number;
-  if (selfClosing) {
-    end = openEndLine + 1;
-  } else {
-    let depth = 1;
-    let i = openEndLine + 1;
-    for (; i < lines.length; i++) {
-      const li = leadingTabs(lines[i]);
-      const ld = lines[i].slice(li);
-      if (li >= indent) {
-        if (new RegExp(`^<${tag}(?:[\\s/>]|$)`).test(ld)) depth++;
-        if (ld.trimEnd().endsWith(closeTag)) {
-          depth--;
-          if (depth === 0) break;
-        }
-      }
-    }
-    end = Math.min(i + 1, lines.length);
-  }
-
-  const rawLines = dedented.slice(start, end);
+  const rawLines = stripTabsFrom(lines, start, end, indent);
   const openAttrs = parseAttrs(
-    dedented.slice(start, openEndLine + 1).join("\n"),
+    rawLines.slice(0, openEndLine + 1 - start).join("\n"),
   );
   const spec = registryBlockSpecByTag(tag);
   const node: PMNode = {
@@ -3274,24 +3310,8 @@ function parseContentReference(
     if (rel > 0) node.attrs = { ...(node.attrs || {}), indent: rel };
     return node;
   };
-  const dedented = lines.map((l) => stripTabs(l, indent));
-
-  let openEndLine = start;
-  {
-    let joined = "";
-    for (let i = start; i < lines.length; i++) {
-      joined += (i === start ? "" : "\n") + dedented[i];
-      const res = scanOpenTagEnd(joined);
-      if (res) {
-        openEndLine = i;
-        break;
-      }
-      openEndLine = i;
-    }
-  }
-
-  const rawLines = dedented.slice(start, openEndLine + 1);
-  const raw = rawLines.join("\n");
+  const openEndLine = openTagEndLine(lines, start, indent).line;
+  const raw = stripTabsFrom(lines, start, openEndLine + 1, indent).join("\n");
   const props = parseAttrs(raw);
   const node: PMNode = {
     type: "contentReference",
@@ -3316,48 +3336,18 @@ function parseLocalMdxComponent(
     if (rel > 0) node.attrs = { ...(node.attrs || {}), indent: rel };
     return node;
   };
-  const closeTag = `</${tag}>`;
-  const dedented = lines.map((l) => stripTabs(l, indent));
+  const { line: openEndLine, selfClosing } = openTagEndLine(
+    lines,
+    start,
+    indent,
+  );
+  const end = selfClosing
+    ? openEndLine + 1
+    : closeTagLine(lines, openEndLine + 1, indent, tag) + 1;
 
-  let openEndLine = start;
-  let selfClosing = false;
-  {
-    let joined = "";
-    for (let i = start; i < lines.length; i++) {
-      joined += (i === start ? "" : "\n") + dedented[i];
-      const res = scanOpenTagEnd(joined);
-      if (res) {
-        openEndLine = i;
-        selfClosing = res.selfClosing;
-        break;
-      }
-      openEndLine = i;
-    }
-  }
-
-  let end: number;
-  if (selfClosing) {
-    end = openEndLine + 1;
-  } else {
-    let depth = 1;
-    let i = openEndLine + 1;
-    for (; i < lines.length; i++) {
-      const li = leadingTabs(lines[i]);
-      const ld = lines[i].slice(li);
-      if (li >= indent) {
-        if (new RegExp(`^<${tag}(?:[\\s/>]|$)`).test(ld)) depth++;
-        if (ld.trimEnd().endsWith(closeTag)) {
-          depth--;
-          if (depth === 0) break;
-        }
-      }
-    }
-    end = Math.min(i + 1, lines.length);
-  }
-
-  const rawLines = dedented.slice(start, end);
+  const rawLines = stripTabsFrom(lines, start, end, indent);
   const raw = rawLines.join("\n");
-  const openingSource = dedented.slice(start, openEndLine + 1).join("\n");
+  const openingSource = rawLines.slice(0, openEndLine + 1 - start).join("\n");
   const props = parseAttrs(openingSource);
   const node: PMNode = {
     type: "localMdxComponent",

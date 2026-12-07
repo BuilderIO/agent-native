@@ -232,6 +232,42 @@ describe("nfm registry blocks — inline round-trip", () => {
       }),
     ).toBe(raw);
   });
+
+  it("reads a block whose props run tens of thousands of lines in one pass", () => {
+    const items = Array.from(
+      { length: 20_000 },
+      (_, index) => `  {"id": "item-${index}", "label": "Item ${index}"},`,
+    );
+    const block = L('<Checklist id="c-long" items={[', ...items, "]} />");
+    const nfm = L("Before.", block, "After.");
+
+    const started = performance.now();
+    const doc = nfmToDoc(nfm);
+    const elapsed = performance.now() - started;
+
+    expect(doc.content.map((node) => node.type)).toEqual([
+      "paragraph",
+      "registryBlock",
+      "paragraph",
+    ]);
+    expect(doc.content[1].attrs?.__raw).toBe(block);
+    expect(docToNfm(doc)).toBe(nfm);
+    expect(elapsed).toBeLessThan(2_000);
+  });
+
+  it("carries a quote and its backslash from one line of a tag to the next", () => {
+    const block = L(
+      '<Checklist id="c-quote" summary="ends in a backslash \\',
+      '> is still quoted" items={[]} />',
+    );
+    const doc = nfmToDoc(L(block, "After."));
+
+    expect(doc.content.map((node) => node.type)).toEqual([
+      "registryBlock",
+      "paragraph",
+    ]);
+    expect(doc.content[0].attrs?.__raw).toBe(block);
+  });
 });
 
 describe("nfm registry blocks — content hash / conflict detection", () => {
