@@ -1,5 +1,4 @@
 import { AgentKitClient } from "@agent-native/agentkit/client";
-import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import {
   IconChevronDown,
   IconCircleCheck,
@@ -11,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 
+import { ToolkitPreviewLocale } from "../../../src/app/__fixtures__/ToolkitPreviewLocale.js";
 import {
   AgentKitChat,
   AgentKitEmptyState,
@@ -23,7 +23,6 @@ import {
   RunErrorRecoveryCard,
   RunTimeoutHistory,
 } from "../../../src/app/chat/chat/run-recovery.js";
-import { createDefaultToolkitI18nCatalog } from "../../../src/app/i18n/default.js";
 import { AgentSuggestionBar } from "../../../src/composer/AgentSuggestionBar.js";
 import { IconButton } from "../../../src/ui/base-ui/button.js";
 import {
@@ -55,7 +54,6 @@ import {
 
 import "../../../src/styles.css";
 
-const catalog = createDefaultToolkitI18nCatalog({ messages: {} });
 const modelGroups = [
   {
     engine: "builder",
@@ -242,12 +240,7 @@ export function ConversationPreview({
   const [view, setView] = useState(scenario);
   const [prompts, setPrompts] = useState<readonly string[]>([]);
   return (
-    <AgentNativeI18nProvider
-      initialLocale="en-US"
-      initialPreference="en-US"
-      catalog={catalog}
-      persistPreference={false}
-    >
+    <ToolkitPreviewLocale>
       <ConversationCanvas
         key={`${view}:${prompts.length}`}
         scenario={view}
@@ -259,7 +252,7 @@ export function ConversationPreview({
         onResolve={() => setView("complete")}
         onSubmit={(text) => setPrompts((current) => [...current, text])}
       />
-    </AgentNativeI18nProvider>
+    </ToolkitPreviewLocale>
   );
 }
 

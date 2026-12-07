@@ -272,10 +272,7 @@ export function AgentSuggestionBar({
                   }
                   data-agent-suggestion-position={index + 1}
                   // The scroller clips overflow, so the focus ring sits inside.
-                  className={cn(
-                    "snap-start shrink-0 focus-visible:-outline-offset-2",
-                    variant === "pill" && "px-3",
-                  )}
+                  className="snap-start shrink-0 focus-visible:-outline-offset-2"
                 >
                   <span>
                     {renderSuggestion

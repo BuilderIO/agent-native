@@ -311,9 +311,9 @@
     max-block-size: 10rem;
   }
 
-  .agentkit-suggestions,
-  .agentkit-host-suggestions {
-    --agent-suggestion-gap: var(--space-2);
+  .agentkit-host-suggestions,
+  .agentkit-suggestions {
+    --agent-suggestion-gap: 0.5rem;
   }
 
   /* The row grows to fit its caption rather than overflowing into the
@@ -3145,10 +3145,7 @@
     margin-block-start: var(--space-1);
   }
 
-  :where(.agentkit-chat)
-    :where(button, a, input, summary):not(
-      :where([data-slot="button"], .button, .icon-button, .input-control)
-    ):focus-visible {
+  :where(.agentkit-chat :is(button, a, input, summary):focus-visible) {
     outline: 2px solid var(--agentkit-focus);
     outline-offset: 2px;
   }

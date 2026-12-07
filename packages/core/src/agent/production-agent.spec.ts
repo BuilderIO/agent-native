@@ -28676,7 +28676,9 @@ describe("runAgentLoop model fallback", () => {
 });
 
 describe("runAgentLoop endsTurn", () => {
-  const yieldEngine = (): {
+  const yieldEngine = (
+    options = "[]",
+  ): {
     engine: AgentEngine;
     streamCalls: () => number;
   } => {
@@ -28703,13 +28705,13 @@ describe("runAgentLoop endsTurn", () => {
                 type: "tool-call" as const,
                 id: "ask-1",
                 name: "ask-question",
-                input: { question: "Which range?", options: "[]" },
+                input: { question: "Which range?", options },
               },
               {
                 type: "tool-call" as const,
                 id: "ask-2",
                 name: "ask-question",
-                input: { question: "Which grain?", options: "[]" },
+                input: { question: "Which grain?", options },
               },
             ],
           };
@@ -28843,7 +28845,7 @@ describe("runAgentLoop endsTurn", () => {
   });
 
   it("keeps the turn running when the endsTurn action fails", async () => {
-    const { engine, streamCalls } = yieldEngine();
+    const { engine, streamCalls } = yieldEngine("{}");
     const ask = createUrlTools()["ask-question"]!;
     const events: AgentChatEvent[] = [];
     const outcomes: AgentLoopOutcome[] = [];
@@ -28869,7 +28871,7 @@ describe("runAgentLoop endsTurn", () => {
         (event) =>
           event.isError &&
           !event.outcomeUnknown &&
-          event.result.includes("non-empty JSON array"),
+          event.result.includes("'options' must be a JSON array"),
       ),
     ).toBe(true);
     expect(streamCalls()).toBe(2);
