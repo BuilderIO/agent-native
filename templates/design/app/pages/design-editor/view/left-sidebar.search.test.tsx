@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
 
 import { COMMAND_MENU_OPEN_EVENT } from "@agent-native/toolkit/app/shared";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { renderLeftSidebar } from "./left-sidebar";
 
@@ -114,7 +113,7 @@ describe("left column footer What's New", () => {
   it("opens updates without leaving the current design", async () => {
     await renderHead({ isSignedIn: true });
     const whatsNew = container.querySelector<HTMLElement>(
-      '[data-design-left-footer] [aria-label="designEditor.columnHead.whatsNew"]',
+      "[data-design-left-footer] [data-design-whats-new-trigger]",
     );
     if (!whatsNew) throw new Error("What's New control is missing");
 

@@ -2135,6 +2135,11 @@ export const runContentMigrations = runMigrations(
         ON content_column_fills (rule_id, created_at)
         WHERE rule_id IS NOT NULL`,
     },
+    {
+      version: 156,
+      name: "content-t3-agent-request-runs",
+      sql: `ALTER TABLE t3_agent_requests ADD COLUMN IF NOT EXISTS t3_run_id TEXT`,
+    },
   ],
   { table: "content_migrations" },
 );

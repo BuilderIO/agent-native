@@ -6,11 +6,10 @@
  * its storage gate; this covers the pane's own layout and edits.
  */
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 vi.mock("@agent-native/core/client/uploads", () => ({
   useFileUploadStatus: () => ({
@@ -64,14 +63,16 @@ function render(value: ImageFillValue, onChange = vi.fn()) {
 }
 
 const preview = () =>
-  container.querySelector<HTMLElement>("div.h-40.rounded-md")!;
+  container.querySelector<HTMLElement>('[role="group"].image-panel');
 
 describe("ImageFillControls pane", () => {
-  it("shows a checkered preview, Choose image… and the Fit select before there is an image", () => {
+  it("shows an empty drop zone, Choose image… and the Fit select before there is an image", () => {
     render({ url: "", fit: "fill" });
 
-    expect(preview().style.backgroundImage).toContain("conic-gradient");
-    expect(preview().style.backgroundImage).not.toContain("url(");
+    // oracle-change: the empty preview is now the image panel's dashed drop zone, not a checkerboard background
+    expect(preview()).not.toBeNull();
+    expect(preview()?.hasAttribute("data-filled")).toBe(false);
+    expect(preview()?.style.getPropertyValue("--image-panel-src")).toBe("");
     expect(
       Array.from(container.querySelectorAll("button")).some(
         (button) => button.textContent === "Choose image…",
@@ -89,10 +90,11 @@ describe("ImageFillControls pane", () => {
   it("previews the image the way it will be fitted, and removes it from the preview", () => {
     const onChange = render({ url: "https://example.test/a.png", fit: "fit" });
 
-    expect(preview().style.backgroundImage).toContain(
+    // oracle-change: the fitted preview is the image panel's data-fit and source variable, not inline background styles
+    expect(preview()?.style.getPropertyValue("--image-panel-src")).toContain(
       "https://example.test/a.png",
     );
-    expect(preview().style.backgroundSize).toBe("contain");
+    expect(preview()?.getAttribute("data-fit")).toBe("fit");
 
     act(() =>
       container

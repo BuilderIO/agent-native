@@ -1,7 +1,7 @@
 import {
   HOST_CHAT_ERROR_EVENT,
   type HostChatError,
-} from "@agent-native/core/client/agent-chat";
+} from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { IconAlertTriangle, IconX } from "@tabler/icons-react";
 import { useEffect, useState } from "react";

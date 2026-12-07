@@ -243,6 +243,7 @@ vi.mock("@agent-native/core/client/review", () => ({
   useCreateResourceSuggestionProposal: () => fixture.mutation,
   useDecideResourceSuggestion: () => fixture.mutation,
   useDecideResourceSuggestionProposal: () => fixture.mutation,
+  useReopenResourceSuggestion: () => fixture.mutation,
   useUpdateResourceSuggestion: () => fixture.mutation,
 }));
 vi.mock("@agent-native/core/client/agent-chat", async (original) => ({
@@ -1586,7 +1587,8 @@ it("flushes un-emitted visual input, changes the first prepare, then prepares an
   expect(publishedAcks()[0]).toHaveProperty("status", "changed");
   expect(fixture.page!.content).toBe("Not yet emitted visual body");
   expect(fixture.awareness!.getLocalState()?.unsavedEdits).toBe(false);
-  await vi.waitFor(() => {
+  await vi.waitFor(async () => {
+    await act(async () => renderEditor());
     expect(fixture.editor?.content).toBe("Not yet emitted visual body");
     expect(fixture.awareness?.getLocalState()).toMatchObject({
       unsavedEdits: false,

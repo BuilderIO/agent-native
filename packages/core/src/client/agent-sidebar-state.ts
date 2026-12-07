@@ -5,7 +5,11 @@ import {
 } from "../shared/agent-sidebar-url.js";
 import { hasChatThreadDeepLink } from "./chat-thread-url.js";
 
-export { hasChatThreadDeepLink } from "./chat-thread-url.js";
+export {
+  chatThreadIdFromSearch,
+  chatThreadQueryParams,
+  hasChatThreadDeepLink,
+} from "./chat-thread-url.js";
 
 export const SIDEBAR_OPEN_KEY = "agent-native-sidebar-open";
 export const SIDEBAR_STATE_CHANGE_EVENT = "agent-panel:state-change";

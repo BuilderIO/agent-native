@@ -188,7 +188,7 @@ export function swatchStyle(value: string | undefined) {
     background:
       value && value !== "none"
         ? value
-        : "linear-gradient(135deg, hsl(var(--muted)) 0 45%, hsl(var(--border)) 45% 55%, hsl(var(--muted)) 55% 100%)",
+        : "linear-gradient(135deg, var(--surface-sunken) 0 45%, var(--line-default) 45% 55%, var(--surface-sunken) 55% 100%)",
   };
 }
 

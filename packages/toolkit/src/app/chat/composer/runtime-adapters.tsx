@@ -4,7 +4,6 @@ import {
   requestAgentChatThreadOpen,
   sendToAgentChat,
   setAgentChatContextItem,
-  useHostChat,
 } from "@agent-native/core/client/agent-chat";
 import { useVoiceProviderStatus } from "@agent-native/core/client/agent-chat";
 import { SIDEBAR_STATE_CHANGE_EVENT } from "@agent-native/core/client/agent-chat";
@@ -26,6 +25,7 @@ import {
   isTrustedFrameMessage,
   tryDelegateBuildRequestToBuilder,
 } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
 import {

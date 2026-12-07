@@ -6,6 +6,12 @@
  *          [data-open] [data-side] [data-align] [data-instant]
  *          [data-starting-style] [data-ending-style]>
  *       <div class="popover-arrow">                 Popover.Arrow
+ *       <div class="popover-header">                Icon, title and actions row
+ *         <span class="popover-header-icon">        Leading glyph
+ *         <div class="popover-header-title">        Truncating title + accessory
+ *           <h2 class="popover-title">              Popover.Title
+ *         <div class="popover-header-actions">      Trailing buttons
+ *       <div class="popover-body">                  Stacked content under the header
  *       <h2 class="popover-title">                  Popover.Title
  *       <p class="popover-description">             Popover.Description
  *
@@ -20,12 +26,17 @@
     outline: none;
   }
 
+  .popover-positioner[data-anchor-hidden][data-hide-when-detached] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   .popover-popup {
     --_slide-x: 0px;
     --_slide-y: 0px;
 
     box-sizing: border-box;
-    width: 18rem;
+    width: var(--popover-width, 18rem);
     padding: var(--space-4);
     border: 0;
     border-radius: calc(var(--shape-popup) * var(--corner-scale, 1));
@@ -38,6 +49,19 @@
     transition-property: opacity, scale, translate;
     transition-duration: var(--duration-2);
     transition-timing-function: var(--ease-enter);
+  }
+
+  .popover-popup[data-padding="none"] {
+    padding: 0;
+  }
+  .popover-popup[data-padding="1"] {
+    padding: var(--space-1);
+  }
+  .popover-popup[data-padding="2"] {
+    padding: var(--space-2);
+  }
+  .popover-popup[data-padding="3"] {
+    padding: var(--space-3);
   }
 
   .popover-popup[data-side="bottom"] {
@@ -101,6 +125,58 @@
     font-size: var(--font-size-2);
     line-height: var(--line-height-2);
     color: var(--fg-muted);
+  }
+
+  /* A popup that opens with a header stacks header, separators, body and
+     footer; the panel clips children so the title can truncate. */
+  .popover-popup:where(:has(> .popover-header)) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    overflow: hidden;
+  }
+
+  .popover-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .popover-header-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+  .popover-header-icon > svg {
+    flex-shrink: 0;
+    width: var(--control-icon-size-3);
+    height: var(--control-icon-size-3);
+  }
+
+  .popover-header-title {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+  .popover-header-title > .popover-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .popover-header-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .popover-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
   }
 
   /* ---- sizes: padding and type step together ---- */

@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";
 import { useState } from "react";
 
 import { DesignColorPicker } from "./inspector";
@@ -40,11 +41,16 @@ export function TokenColorPicker({
       onChangeComplete={commit}
       onChangeCancel={() => setPreview(null)}
       trigger={
-        <button
-          type="button"
-          aria-label={t("designEditor.tokens.editColor", { name })}
-          className="size-4 cursor-pointer rounded-[3px] ring-1 ring-inset ring-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          style={{ backgroundColor: shown }}
+        <ColorSwatch
+          size="sm"
+          value={shown}
+          style={{ borderRadius: "var(--radius-1)" }}
+          render={
+            <button
+              type="button"
+              aria-label={t("designEditor.tokens.editColor", { name })}
+            />
+          }
         />
       }
     />

@@ -240,7 +240,7 @@ describe("EnvironmentBadge render", () => {
     ).not.toBeNull();
   });
 
-  it("opens an inline chip popover for @builder.io employees", () => {
+  it("opens an inline chip menu for @builder.io employees", () => {
     useSessionMock.mockReturnValue({
       session: { email: "shawn@builder.io" },
       status: "authenticated",
@@ -250,7 +250,7 @@ describe("EnvironmentBadge render", () => {
 
     const trigger = container.querySelector("button");
     expect(trigger?.textContent).toBe("alpha");
-    expect(trigger?.className).toContain("inline-flex");
+    expect(trigger?.className).toContain("shrink-0"); // oracle-change: the inline chip is a Base UI badge that owns its display, so only its layout class is asserted
     expect(trigger?.className).not.toContain("fixed");
 
     act(() => {
@@ -314,14 +314,10 @@ describe("EnvironmentBadge render", () => {
       trigger?.click();
     });
 
-    const hideButton = [...document.body.querySelectorAll("button")].find(
-      (button) => button.textContent?.includes("Hide badge"),
-    );
+    const hideButton = [
+      ...document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    ].find((item) => item.textContent.includes("Hide badge")); // oracle-change: the switcher is now a Base UI menu, so Hide badge is a menu item without the button styling
     expect(hideButton).not.toBeUndefined();
-    expect(hideButton?.className).toContain("mt-2");
-    expect(hideButton?.className).toContain("-mb-2");
-    expect(hideButton?.className).toContain("w-full");
-    expect(hideButton?.className).toContain("justify-center");
 
     act(() => hideButton?.click());
 

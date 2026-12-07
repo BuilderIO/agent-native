@@ -1,26 +1,27 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { useEffect, useState } from "react";
-
-import { Button } from "@/components/ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { Callout, CalloutText } from "@agent-native/toolkit/ui/base-ui/callout";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogPopup,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+} from "@agent-native/toolkit/ui/base-ui/dialog";
+import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   Select,
-  SelectContent,
   SelectGroup,
   SelectItem,
+  SelectPopup,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Spinner } from "@/components/ui/spinner";
-import { Textarea } from "@/components/ui/textarea";
+} from "@agent-native/toolkit/ui/base-ui/select";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { TextArea } from "@agent-native/toolkit/ui/base-ui/text-area";
+import { useEffect, useId, useState } from "react";
 
 type TemplateCategory =
   | "ad"
@@ -29,6 +30,15 @@ type TemplateCategory =
   | "social"
   | "presentation"
   | "other";
+
+const CATEGORY_VALUES = [
+  "ad",
+  "social",
+  "one-pager",
+  "landing-page",
+  "presentation",
+  "other",
+] as const satisfies readonly TemplateCategory[];
 
 export function SaveTemplateDialog({
   open,
@@ -54,9 +64,14 @@ export function SaveTemplateDialog({
   }) => Promise<void>;
 }) {
   const t = useT();
+  const categoryLabelId = useId();
   const [title, setTitle] = useState(defaultTitle);
   const [description, setDescription] = useState(defaultDescription);
   const [category, setCategory] = useState<TemplateCategory>("other");
+  const categoryItems = CATEGORY_VALUES.map((value) => ({
+    value,
+    label: t(`templatesPage.categories.${value}`),
+  }));
 
   useEffect(() => {
     if (!open) return;
@@ -67,77 +82,71 @@ export function SaveTemplateDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogPopup>
         <DialogHeader>
           <DialogTitle>{t("designEditor.saveAsTemplate")}</DialogTitle>
           <DialogDescription>
             {t("designEditor.saveTemplateDescription")}
           </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-1">
-          <label className="grid gap-1.5 text-sm">
-            <span className="font-medium">
-              {t("designEditor.templateName")}
-            </span>
+        <div className="grid gap-4">
+          <Field>
+            <FieldLabel>{t("designEditor.templateName")}</FieldLabel>
             <Input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               autoFocus
             />
-          </label>
-          <label className="grid gap-1.5 text-sm">
-            <span className="font-medium">
-              {t("designEditor.templateDescription")}
-            </span>
-            <Textarea
+          </Field>
+          <Field>
+            <FieldLabel>{t("designEditor.templateDescription")}</FieldLabel>
+            <TextArea
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               rows={3}
             />
-          </label>
-          <div className="grid gap-1.5 text-sm">
-            <span className="font-medium">
+          </Field>
+          <Field>
+            <FieldLabel id={categoryLabelId}>
               {t("designEditor.templateCategory")}
-            </span>
+            </FieldLabel>
             <Select
               value={category}
-              onValueChange={(value) => setCategory(value as TemplateCategory)}
+              items={categoryItems}
+              aria-labelledby={categoryLabelId}
+              onValueChange={(value) => {
+                if (value !== null) setCategory(value);
+              }}
             >
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent>
+              <SelectPopup>
                 <SelectGroup>
-                  {(
-                    [
-                      "ad",
-                      "social",
-                      "one-pager",
-                      "landing-page",
-                      "presentation",
-                      "other",
-                    ] as const
-                  ).map((value) => (
-                    <SelectItem key={value} value={value}>
-                      {t(`templatesPage.categories.${value}`)}
+                  {categoryItems.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
                     </SelectItem>
                   ))}
                 </SelectGroup>
-              </SelectContent>
+              </SelectPopup>
             </Select>
-          </div>
-          <div className="rounded-lg border bg-muted/25 px-3 py-2 text-xs text-muted-foreground">
-            {t("designEditor.templateSnapshotSummary", {
-              screens: screenCount,
-              locks: lockedLayerCount,
-            })}
-          </div>
+          </Field>
+          <Callout variant="surface" color="gray">
+            <CalloutText>
+              {t("designEditor.templateSnapshotSummary", {
+                screens: screenCount,
+                locks: lockedLayerCount,
+              })}
+            </CalloutText>
+          </Callout>
         </div>
         <DialogFooter>
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
             disabled={saving}
+            color="gray"
           >
             {t("home.cancel")}
           </Button>
@@ -151,11 +160,11 @@ export function SaveTemplateDialog({
             }
             disabled={!title.trim() || saving}
           >
-            {saving ? <Spinner className="size-4" /> : null}
+            {saving ? <Spinner /> : null}
             {t("designEditor.saveTemplate")}
           </Button>
         </DialogFooter>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

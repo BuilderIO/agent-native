@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 
+import { Toolbar } from "@agent-native/toolkit/ui/base-ui/toolbar";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import {
   InteractDevicePanel,
@@ -42,7 +42,11 @@ async function mount(node: ReactNode) {
   document.body.appendChild(host);
   const root = createRoot(host);
   await act(async () => {
-    root.render(<TooltipProvider>{node}</TooltipProvider>);
+    root.render(
+      <TooltipProvider>
+        <Toolbar>{node}</Toolbar>
+      </TooltipProvider>,
+    );
   });
   unmounts.push(() =>
     act(async () => root.unmount()).then(() => host.remove()),
@@ -198,7 +202,7 @@ describe("InteractDevicePanel", () => {
       "designEditor.responsiveInteract.deviceTablet",
       "designEditor.responsiveInteract.devicePhone",
     ]);
-    expect(phone.getAttribute("data-state")).toBe("on");
+    expect(phone.getAttribute("aria-pressed")).toBe("true");
     await click(phone);
     expect(onDeviceChange).not.toHaveBeenCalled();
     await click(tablet);
@@ -214,9 +218,9 @@ describe("InteractDevicePanel", () => {
       "designEditor.responsiveInteract.formatResponsive",
       "designEditor.responsiveInteract.formatFixed",
     ]);
-    expect(items.map((item) => item.getAttribute("data-state"))).toEqual([
-      "off",
-      "on",
+    expect(items.map((item) => item.getAttribute("aria-pressed"))).toEqual([
+      "false",
+      "true",
     ]);
     const rows = Array.from(panel?.children ?? []);
     const kindRow = rows.findIndex((row) =>
@@ -351,7 +355,9 @@ describe("InteractDevicePanel", () => {
       panel?.querySelector("[data-design-interact-device-preset]")?.textContent,
     ).toContain("designEditor.responsiveInteract.deviceCustom|1000x700");
     expect(
-      kinds(panel).filter((item) => item.getAttribute("data-state") === "on"),
+      kinds(panel).filter(
+        (item) => item.getAttribute("aria-pressed") === "true",
+      ),
     ).toEqual([]);
   });
 
@@ -364,10 +370,10 @@ describe("InteractDevicePanel", () => {
       "designEditor.responsiveInteract.themeDark",
       "designEditor.responsiveInteract.themeSystem",
     ]);
-    expect(items.map((item) => item.getAttribute("data-state"))).toEqual([
-      "on",
-      "off",
-      "off",
+    expect(items.map((item) => item.getAttribute("aria-pressed"))).toEqual([
+      "true",
+      "false",
+      "false",
     ]);
     expect(
       panel?.lastElementChild?.querySelector("[data-design-interact-theme]"),

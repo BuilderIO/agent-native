@@ -25,7 +25,7 @@ class PreviewBoundary extends Component<
       <div
         role="alert"
         className={cn(
-          "flex aspect-video flex-col items-center justify-center gap-2 overflow-hidden bg-muted px-3 text-center text-muted-foreground",
+          "flex aspect-video flex-col items-center justify-center gap-2 overflow-hidden bg-surface-sunken px-3 text-center text-fg-muted",
           this.props.className,
         )}
       >

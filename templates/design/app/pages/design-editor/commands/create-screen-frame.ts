@@ -1,8 +1,8 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import type { QueryClient } from "@tanstack/react-query";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
@@ -125,11 +125,13 @@ export function runCreateScreenFrame(
         }
       },
       (error: unknown) => {
-        toast.error(
-          error instanceof Error
-            ? error.message
-            : t("designEditor.toasts.screenDuplicateError"),
-        );
+        toast.add({
+          type: "error",
+          title:
+            error instanceof Error
+              ? error.message
+              : t("designEditor.toasts.screenDuplicateError"),
+        });
       },
     )
     .finally(() => {

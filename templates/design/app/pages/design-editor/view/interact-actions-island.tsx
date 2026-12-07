@@ -1,4 +1,6 @@
-import { Share1Icon } from "@radix-ui/react-icons";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { IconShare } from "@tabler/icons-react";
 import {
   useCallback,
   useEffect,
@@ -10,7 +12,6 @@ import {
   type ReactElement,
 } from "react";
 
-import { Button } from "@/components/ui/button";
 import { isPlatformPrimaryModifier } from "@/hooks/useDesignHotkeys";
 
 export const ACTIONS_ISLAND_OPEN_DELAY_MS = 150;
@@ -223,29 +224,29 @@ export function InteractActionsIsland({
         {children}
       </div>
       {open ? null : (
-        <div className="flex h-[var(--design-column-head-height)] items-center px-[calc(var(--design-baseline-unit)*2)]">
-          <Button
+        <div className="flex h-12 items-center px-4">
+          <IconButton
             ref={foldedButtonRef}
             type="button"
-            size="icon"
             data-design-actions-island-toggle
             aria-label={accessibleName}
             aria-expanded={false}
             aria-keyshortcuts="Shift+Meta+S Shift+Control+S"
             onFocus={handleFoldedFocus}
             onClick={() => unfold(keyboardModalityRef.current ? "last" : null)}
-            // guard:allow-part-geometry the folded island must match the Share button it replaces, which uses the Design control height
-            className="design-focus-ring relative size-[var(--design-control-height)] shadow-none [&_svg]:size-[var(--design-icon-size)]"
+            className="relative"
           >
-            <Share1Icon className="design-ui-icon" aria-hidden="true" />
+            <IconShare aria-hidden="true" />
             {hasUnreadComments ? (
-              <span
+              <Badge
+                dot
+                color="accent"
                 aria-hidden="true"
                 data-design-actions-island-unread-dot
-                className="absolute -end-0.5 -top-0.5 size-1.5 rounded-full bg-[var(--design-brand)] ring-2 ring-[var(--design-editor-panel-bg)]"
+                className="absolute -end-0.5 -top-0.5"
               />
             ) : null}
-          </Button>
+          </IconButton>
         </div>
       )}
     </div>

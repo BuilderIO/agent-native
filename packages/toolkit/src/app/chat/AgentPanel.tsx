@@ -6,6 +6,7 @@ import {
   SETTINGS_SECTION_ALIASES,
 } from "@agent-native/core/navigation";
 import type { AgentRun } from "@agent-native/core/progress";
+import { AGENT_THREAD_QUERY_PARAM } from "@agent-native/core/shared";
 import { withBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
 import { Tooltip as DesignSystemTooltip } from "@agent-native/toolkit/design-system";
 import {
@@ -41,7 +42,6 @@ import React, {
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router";
 
-import { Skeleton } from "../../ui/skeleton.js";
 import { DESKTOP_DOWNLOAD_URL } from "../desktop-download.js";
 import { resolveFeedbackUrl } from "../feedback/FeedbackButton.js";
 import { ErrorReportActions, FeedbackButton } from "../feedback/index.js";
@@ -88,6 +88,10 @@ import { useOnboardingPreviewMode } from "@agent-native/core/client/onboarding";
 import { recoverFromStaleChunkError } from "@agent-native/core/client/route-chunk-recovery";
 import { cn } from "@agent-native/toolkit/utils";
 
+import {
+  Skeleton,
+  useAgentKitControlsAttributes,
+} from "../agentkit/react/controls.js";
 import { useFirstRunOnboardingGateOwnsSurface } from "../onboarding/first-run-startup-gate.js";
 import {
   BuilderConnectPopover,
@@ -1098,6 +1102,7 @@ function AgentPanelInner({
     setActiveCliTab(id);
   }, []);
 
+  const controlsAttributes = useAgentKitControlsAttributes();
   const panelRootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -1292,7 +1297,7 @@ function AgentPanelInner({
         ).toString();
       }
       const url = new URL(window.location.href);
-      url.searchParams.set("thread", threadId);
+      url.searchParams.set(AGENT_THREAD_QUERY_PARAM, threadId);
       return url.toString();
     },
     [threadUrlSync],
@@ -2341,6 +2346,7 @@ function AgentPanelInner({
       />
       <div
         ref={panelRootRef}
+        {...controlsAttributes}
         data-agent-panel-tab-layout={onCollapse ? sidebarTabLayout : undefined}
         className={cn(
           "agent-panel-root agent-kit-density flex flex-1 flex-col min-h-0 min-w-0 h-full antialiased",

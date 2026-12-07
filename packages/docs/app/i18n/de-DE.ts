@@ -625,6 +625,7 @@ const deDE = {
       "Starte mit einer funktionierenden App und lass sie vom Agenten weiterentwickeln.",
     body: "Du kannst alles anpassen.",
     firstPartyTitle: "Von Agent-Native erstellt",
+    viewLegacyApps: "Alte Apps ansehen",
     community:
       "Du möchtest lieber eine leere App? Starte von Grund auf mit dem Framework-Guide.",
     createYourOwn: "Von Grund auf starten",

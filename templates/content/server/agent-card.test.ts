@@ -6,7 +6,6 @@ import {
   actionsToEngineTools,
   loadActionsFromStaticRegistry,
 } from "@agent-native/core/server";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { describe, expect, it } from "vitest";
 
 import { CHATGPT_DIRECTORY_PROFILE } from "./lib/chatgpt-directory-tools.js";
@@ -34,8 +33,6 @@ const REQUIRED_CONTENT_ACTIONS = [
 const ACTION_REGISTRY_TEST_TIMEOUT_MS = 60_000;
 
 async function loadContentActions() {
-  generateActionRegistryForProject(projectRoot);
-
   const registryUrl =
     pathToFileURL(path.join(projectRoot, ".generated/actions-registry.ts"))
       .href + `?cacheBust=${Date.now()}`;

@@ -1,13 +1,32 @@
 // @vitest-environment jsdom
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { act, type ReactElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+import { i18nCatalog } from "../../../app/i18n";
+import { DesktopProviders } from "../desktop-providers";
+import { MeetingPill } from "./recording-pill";
 
 // The pill's own chat tests replace AgentKitAssistantChat with a stub. This one
 // mounts the real chat, which needs the React Query client from the window root.
-const mocks = vi.hoisted(() => ({
-  listeners: new Map<string, (event: { payload?: unknown }) => void>(),
-}));
+const mocks = vi.hoisted(() => {
+  Object.defineProperty(window, "__TAURI_INTERNALS__", {
+    configurable: true,
+    value: {},
+  });
+  return {
+    listeners: new Map<string, (event: { payload?: unknown }) => void>(),
+  };
+});
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: async () => null }));
 
@@ -79,15 +98,10 @@ describe("meeting pill with the real AgentKit chat", () => {
   }
 
   beforeEach(() => {
-    vi.resetModules();
     vi.useFakeTimers();
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     mocks.listeners.clear();
     errors = [];
-    Object.defineProperty(window, "__TAURI_INTERNALS__", {
-      configurable: true,
-      value: {},
-    });
     vi.stubGlobal(
       "requestAnimationFrame",
       vi.fn(() => 0),
@@ -113,19 +127,17 @@ describe("meeting pill with the real AgentKit chat", () => {
   afterEach(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete (window as Window & { __TAURI_INTERNALS__?: unknown })
-      .__TAURI_INTERNALS__;
     vi.clearAllTimers();
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
-  it("stays mounted under the desktop window providers", async () => {
-    const [{ DesktopProviders }, { MeetingPill }] = await Promise.all([
-      import("../desktop-providers"),
-      import("./recording-pill"),
-    ]);
+  afterAll(() => {
+    delete (window as Window & { __TAURI_INTERNALS__?: unknown })
+      .__TAURI_INTERNALS__;
+  });
 
+  it("stays mounted under the desktop window providers", async () => {
     await startMeeting(
       <DesktopProviders>
         <MeetingPill />
@@ -140,13 +152,6 @@ describe("meeting pill with the real AgentKit chat", () => {
   });
 
   it("unmounts under the language provider alone", async () => {
-    const [{ AgentNativeI18nProvider }, { i18nCatalog }, { MeetingPill }] =
-      await Promise.all([
-        import("@agent-native/core/client/i18n"),
-        import("../../../app/i18n"),
-        import("./recording-pill"),
-      ]);
-
     await startMeeting(
       <AgentNativeI18nProvider catalog={i18nCatalog} persistPreference={false}>
         <MeetingPill />

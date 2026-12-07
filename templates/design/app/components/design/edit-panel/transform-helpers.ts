@@ -44,11 +44,15 @@ export function sharedRotationValue(
     : undefined;
 }
 
+function scaleFactor(part: string): number {
+  return part.endsWith("%") ? Number(part.slice(0, -1)) / 100 : Number(part);
+}
+
 export function parseScaleValue(value: string | undefined): [number, number] {
   if (!value || value === "none") return [1, 1];
-  const parts = value.trim().split(/\s+/);
-  const x = Number(parts[0]);
-  const y = parts.length > 1 ? Number(parts[1]) : x;
+  const parts = value.trim().split(/\s+/).map(scaleFactor);
+  const x = parts[0] ?? Number.NaN;
+  const y = parts.length > 1 ? (parts[1] ?? Number.NaN) : x;
   return [Number.isFinite(x) ? x : 1, Number.isFinite(y) ? y : 1];
 }
 
@@ -71,6 +75,32 @@ export function normalizeRotationDegrees(degrees: number): number {
   return Object.is(normalized, -0) ? 0 : normalized;
 }
 
+function decomposeMatrix(transform: string) {
+  const match = /^\s*matrix\(([^)]*)\)\s*$/i.exec(transform);
+  if (!match) return null;
+  const [, body] = match;
+  if (typeof body !== "string") return null;
+  const parts = body.split(",").map((part) => Number(part.trim()));
+  if (parts.length !== 6 || !parts.every(Number.isFinite)) return null;
+  const [a, b, c, d, e, f] = parts as [
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+  ];
+  const scaleX = Math.hypot(a, b);
+  if (scaleX === 0 || Math.abs(a * c + b * d) > 1e-6) return null;
+  const round = (value: number) => Math.round(value * 1000) / 1000;
+  return {
+    x: round(e),
+    y: round(f),
+    scaleX: round(scaleX),
+    scaleY: round((a * d - b * c) / scaleX),
+  };
+}
+
 export function mergeRotationValue(
   transform: string | undefined,
   degrees: number,
@@ -82,6 +112,14 @@ export function mergeRotationValue(
   if (!transform || transform === "none") return nextRotate;
   if (ROTATE_FN_PATTERN.test(transform)) {
     return transform.replace(ROTATE_FN_PATTERN, nextRotate);
+  }
+  const decomposed = decomposeMatrix(transform);
+  if (decomposed) {
+    const scale =
+      decomposed.scaleX === 1 && decomposed.scaleY === 1
+        ? ""
+        : ` scale(${decomposed.scaleX}, ${decomposed.scaleY})`;
+    return `translate(${decomposed.x}px, ${decomposed.y}px) ${nextRotate}${scale}`;
   }
   return `${transform} ${nextRotate}`;
 }

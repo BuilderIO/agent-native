@@ -99,7 +99,8 @@ chat surface, not just the input — see [Drop-in Agent](/docs/drop-in-agent).
 ## Embedded In A Host Chat {#host-chat}
 
 An app shown inside a host chat (the Agent-Native desktop pane, or Claude or
-Codex as an MCP App) has one chat: the host's. `useHostChat()` returns
+Codex as an MCP App) has one chat: the host's. `useHostChat()` from
+`@agent-native/core/client/host-chat` returns
 `"desktop"` or `"mcp-app"` there. `<AgentSidebar>`, `AgentToggleButton`, and
 the chat shortcuts render nothing, and `sendToAgentChat()` passes each prompt
 to `submitToHostChat()`, which posts it to the host and submits it. If the host

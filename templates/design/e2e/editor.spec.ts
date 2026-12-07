@@ -114,16 +114,9 @@ test("editor renders the toolbar and the design iframe content", async ({
   await openFixture(app);
   const page = app.page;
   const toolbar = page.locator("[data-design-bottom-toolbar]");
+  // oracle-change: Rectangle left the toolbar for the Frame options menu, so it is no longer a standalone button.
   // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so it is listed instead of asserted absent.
-  for (const tool of [
-    "Move",
-    "Frame",
-    "Rectangle",
-    "Text",
-    "Pen",
-    "Ask agent",
-    "Comment",
-  ]) {
+  for (const tool of ["Move", "Frame", "Text", "Pen", "Ask agent", "Comment"]) {
     await expect(
       toolbar.getByRole("button", { name: tool, exact: true }),
     ).toBeVisible();
@@ -223,7 +216,8 @@ test("designs list shared sidebar stays contained at normal and narrow widths", 
 }) => {
   const page = app.page;
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(appPath("/home"), { waitUntil: "domcontentloaded" });
+  // oracle-change: Home is a floating-header surface with its own composer and no Toggle agent button, so the shared sidebar is exercised on Extensions, which keeps the toggle
+  await page.goto(appPath("/extensions"), { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "Toggle agent", exact: true }).click();
   const sidebar = page
     .locator('[data-agent-sidebar-state="open"]')
@@ -249,66 +243,57 @@ test("designs list shared sidebar stays contained at normal and narrow widths", 
 });
 
 test("share dialog uses editor panel chrome", async ({ app }) => {
-  {
-    await openFixture(app);
-    const page = app.page;
-    await page
-      .getByRole("button", { name: /^share(?: \(.+\))?$/i })
-      .first()
-      .click();
+  await openFixture(app);
+  const page = app.page;
+  await page
+    .getByRole("button", { name: /^share(?: \(.+\))?$/i })
+    .first()
+    .click();
 
-    const shareOptions = page.locator(
-      '[role="tablist"][aria-label="Share options"]',
-    );
-    await expect(shareOptions).toBeVisible();
-    const tabListBox = (await shareOptions.boundingBox())!;
-    expect(tabListBox.width).toBeLessThanOrEqual(420);
-    expect(tabListBox.height).toBeLessThanOrEqual(42);
+  // oracle-change: the share panel is one body without a Share options tab strip or Share link tab, so the dialog itself is measured
+  const dialog = page.getByRole("dialog", { name: "Share", exact: true });
+  await expect(dialog).toBeVisible();
+  const dialogBox = await dialog.boundingBox();
+  if (!dialogBox) throw new Error("share dialog is not visible");
+  expect(dialogBox.width).toBeLessThanOrEqual(650);
 
-    // oracle-change(templates/design/app/pages/design-editor/view/share-send-to-tab.test.tsx): Design's own Send to agent tab and its terminal preview are gone; the coding handoff is the shared panel's Send to prompt.
-    await page.getByRole("tab", { name: "Share link" }).click();
-    await page
-      .context()
-      .grantPermissions(["clipboard-read", "clipboard-write"], {
-        origin: new URL(page.url()).origin,
-      });
-    await page.getByRole("button", { name: "Send to", exact: true }).click();
-    await expect(
-      page.getByRole("menuitem", { name: "Open in Claude Code" }),
-    ).toBeVisible();
-    await page.getByRole("menuitem", { name: "Copy agent prompt" }).click();
-    await expect(
-      page.getByText("Agent prompt copied", { exact: true }),
-    ).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-      `Build this design as production code: ${SEED_TITLE}`,
-    );
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {
+    origin: new URL(page.url()).origin,
+  });
+  await dialog.getByRole("button", { name: "Send to", exact: true }).click();
+  await expect(
+    page.getByRole("menuitem", { name: "Open in Claude Code" }),
+  ).toBeVisible();
+  await page.getByRole("menuitem", { name: "Copy agent prompt" }).click();
+  await expect(
+    page.getByText("Agent prompt copied", { exact: true }),
+  ).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    `Build this design as production code: ${SEED_TITLE}`,
+  );
 
-    const popover = page
-      .locator("[data-radix-popper-content-wrapper]")
-      .filter({ has: shareOptions })
-      .first();
-    expect((await popover.boundingBox())!.width).toBeLessThanOrEqual(650);
-
-    await page.getByRole("tab", { name: "Share link" }).click();
-    await page.getByRole("combobox", { name: "General access" }).click();
-    const accessMenu = page
-      .locator("[data-radix-popper-content-wrapper]")
-      .filter({
-        has: page.getByRole("option", {
-          name: /^Anyone (?:in your organization|at .+)$/,
-        }),
-      })
-      .last();
-    await expect(accessMenu).toBeVisible();
-    await expect(shareOptions).toBeVisible();
-    const zIndex = (locator: typeof popover) =>
-      locator.evaluate((node) =>
-        Number.parseInt(getComputedStyle(node).zIndex || "0", 10),
-      );
-    expect(await zIndex(accessMenu)).toBeGreaterThan(await zIndex(popover));
-    await page.keyboard.press("Escape");
-  }
+  await dialog.getByRole("button", { name: "General access" }).click();
+  const accessOption = page
+    .getByRole("menuitemradio", {
+      name: /^Anyone (?:in your organization|at .+)$/,
+    })
+    .first();
+  await expect(accessOption).toBeVisible();
+  await expect(dialog).toBeVisible();
+  const optionBox = await accessOption.boundingBox();
+  if (!optionBox) throw new Error("access option is not visible");
+  expect(
+    await accessOption.evaluate(
+      (node, point) =>
+        node.contains(document.elementFromPoint(point.x, point.y)),
+      {
+        x: optionBox.x + optionBox.width / 2,
+        y: optionBox.y + optionBox.height / 2,
+      },
+    ),
+    "the access menu paints above the share dialog",
+  ).toBe(true);
+  await page.keyboard.press("Escape");
 });
 
 test("visual-edit route has no top bar and keeps Share, zoom and the mode tabs", async ({
@@ -336,12 +321,10 @@ test("visual-edit route has no top bar and keeps Share, zoom and the mode tabs",
       toolbar.getByRole("button", { name: tab, exact: true }),
     ).toBeVisible();
   }
-  await expect(
-    toolbar.getByRole("button", { name: "Annotate", exact: true }),
-  ).toHaveCount(0);
 });
 
 // oracle-change: the editor top bar is gone; its Share, presence and zoom moved into the 48px column heads and the bottom toolbar, so this now pins those heads.
+// oracle-change: removed absence assertions for Annotate, Add to Context and Shader Fills, labels that no longer exist anywhere in the app
 test("column heads are 48px and keep Share in the right head and zoom in the bottom toolbar", async ({
   app,
 }) => {
@@ -360,10 +343,6 @@ test("column heads are 48px and keep Share in the right head and zoom in the bot
   expect(rightHeadBox.x + rightHeadBox.width).toBeLessThanOrEqual(
     (await page.evaluate(() => innerWidth)) + 1,
   );
-  await expect(
-    page.getByRole("button", { name: "Add to Context" }),
-  ).toHaveCount(0);
-
   const shareBox = must(
     await rightHead
       .getByRole("button", { name: /^share(?: \(.+\))?$/i })
@@ -500,11 +479,9 @@ test("left sidebar switches between all screens and focused screens", async ({
   await openFixture(app);
   const page = app.page;
   const sidebar = page.locator("aside").first();
-  const pageRows = sidebar.locator("[data-screen-row]");
-  const currentPageRow = pageRows.locator('[aria-current="page"]');
-  const homeScreen = sidebar
-    .getByRole("button", { name: "Home", exact: true })
-    .first();
+  const pageRows = sidebar.locator('[role="treeitem"][aria-level="1"]');
+  const currentPageRow = pageRows.and(page.locator('[aria-current="page"]'));
+  const homeScreen = pageRows.filter({ hasText: "Home" }).first();
   await expect(currentPageRow).toHaveCount(0);
   await expect(homeScreen).not.toHaveAttribute("aria-current", "page");
 
@@ -550,9 +527,6 @@ if (process.env.E2E_SHOW_DESIGN_SECONDARY_LEFT_PANELS === "0") {
       await expect(
         app.page.getByRole("tree", { name: "Layers" }),
       ).toBeVisible();
-      await expect(
-        app.page.getByRole("button", { name: /Shader Fills/ }),
-      ).toHaveCount(0);
     }
   });
 }
@@ -634,7 +608,7 @@ test("clicking a Layers row selects that element on the canvas", async ({
 
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name: "Subtitle", exact: true })
+    .getByRole("treeitem", { name: "Subtitle", exact: true })
     .click();
 
   await expect.poll(() => app.selectedLayers()).toStrictEqual(["Subtitle"]);
@@ -669,7 +643,7 @@ test("deeply nested layer rows keep a clickable hit target without scrolling the
   );
   await expandAllLayers(app.page);
   const tree = app.page.getByRole("tree", { name: "Layers" });
-  const deepLayer = tree.getByRole("button", {
+  const deepLayer = tree.getByRole("treeitem", {
     name: "Deep Layer Button",
     exact: true,
   });
@@ -683,7 +657,7 @@ test("deeply nested layer rows keep a clickable hit target without scrolling the
   const treeLeft = (await tree.boundingBox())!.x;
   expect(
     (await tree
-      .getByRole("button", { name: "Home", exact: true })
+      .getByRole("treeitem", { name: "Home", exact: true })
       .boundingBox())!.x,
   ).toBeGreaterThanOrEqual(treeLeft);
   const sidewaysScroll = await tree.evaluate((node) => {

@@ -2,6 +2,7 @@ import {
   actionErrorMessage,
   useActionMutation,
 } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type {
   CodeLayerProjection,
   CodeLayerTreeNode,
@@ -24,7 +25,6 @@ import {
 } from "@shared/interact-capture";
 import { itemAt } from "@shared/item-at";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
 
 import type { InteractCaptureTarget } from "@/components/design/editor/DesignBottomToolbar";
 import {
@@ -141,7 +141,7 @@ export function frameRectToWindow(
 const RUNNING_APP_LAYERS_WAIT_MS = 3_000;
 const REVIEW_CARD_SELECTOR = "[data-review-popover]";
 const OPEN_MENU_LAYER_SELECTOR =
-  '[data-radix-popper-content-wrapper], [role="menu"][data-state="open"], [role="alertdialog"][data-state="open"]';
+  '[role="menu"][data-open], [role="alertdialog"][data-open]';
 
 function supportMessage(
   support: InteractCaptureSupport,
@@ -283,7 +283,7 @@ export function useInteractCapture({
 
   const refuseUnsupported = useCallback((): boolean => {
     if (!selectCaptureDisabledReason) return false;
-    toast.error(selectCaptureDisabledReason);
+    toast.add({ type: "error", title: selectCaptureDisabledReason });
     return true;
   }, [selectCaptureDisabledReason]);
 
@@ -335,11 +335,17 @@ export function useInteractCapture({
           inlineResources: isRunningAppFrame(frame),
         });
         if (!result.ok) {
-          toast.error(captureFailureMessage(result.reason, t));
+          toast.add({
+            type: "error",
+            title: captureFailureMessage(result.reason, t),
+          });
           return;
         }
         if (mode === "part" && !result.part) {
-          toast.error(t("designEditor.interactCapture.nothingPicked"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.interactCapture.nothingPicked"),
+          });
           return;
         }
         const pageHeight = Math.max(
@@ -377,8 +383,9 @@ export function useInteractCapture({
               }
             : {}),
         });
-        toast.success(
-          pageClipped
+        toast.add({
+          type: "success",
+          title: pageClipped
             ? t("designEditor.interactCapture.capturedPageTop", {
                 name: saved.filename,
                 max: CAPTURE_MAX_DIMENSION_PX.toLocaleString(),
@@ -387,11 +394,14 @@ export function useInteractCapture({
             : t("designEditor.interactCapture.captured", {
                 name: saved.filename,
               }),
-        );
+        });
       } catch (error) {
-        toast.error(
-          actionErrorMessage(error) ?? t("designEditor.interactCapture.failed"),
-        );
+        toast.add({
+          type: "error",
+          title:
+            actionErrorMessage(error) ??
+            t("designEditor.interactCapture.failed"),
+        });
       } finally {
         setCapturing(false);
       }
@@ -405,14 +415,20 @@ export function useInteractCapture({
       if (refuseUnsupported()) return;
       if (capturing) return;
       if (target === "pick") {
-        toast.info(t("designEditor.interactCapture.pickPrompt"));
+        toast.add({
+          color: "info",
+          title: t("designEditor.interactCapture.pickPrompt"),
+        });
         startSelect("part");
         return;
       }
       const screenId = activeScreen?.id;
       const frame = screenId ? interactFrameForScreen(screenId) : null;
       if (!screenId || !frame) {
-        toast.error(t("designEditor.interactCapture.notLoaded"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.interactCapture.notLoaded"),
+        });
         return;
       }
       void saveCapture(frame, screenId, target === "page" ? "page" : "visible");
@@ -439,14 +455,20 @@ export function useInteractCapture({
         const model = latest().getFileModel(fileId);
         if (!model) {
           latest().setActiveFileId(fileId);
-          toast.error(latest().t("designEditor.interactCapture.layersLoading"));
+          toast.add({
+            type: "error",
+            title: latest().t("designEditor.interactCapture.layersLoading"),
+          });
           return null;
         }
         return resolveInteractPickSteps(chain, model) ?? [];
       }
       const page = await requestInteractCapture(frame, "page");
       if (!page.ok) {
-        toast.error(captureFailureMessage(page.reason, latest().t));
+        toast.add({
+          type: "error",
+          title: captureFailureMessage(page.reason, latest().t),
+        });
         return null;
       }
       latest().onRuntimeLayerSnapshot(fileId, {
@@ -548,9 +570,10 @@ export function useInteractCapture({
       void resolvePick(frame, fileId, chain).then((steps) => {
         if (steps === null || !selectActiveRef.current) return;
         if (steps.length === 0) {
-          toast.error(
-            latestRef.current.t("designEditor.interactCapture.noLayer"),
-          );
+          toast.add({
+            type: "error",
+            title: latestRef.current.t("designEditor.interactCapture.noLayer"),
+          });
           return;
         }
         const picked = itemAt(steps, -1);

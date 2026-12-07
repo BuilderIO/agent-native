@@ -187,6 +187,7 @@ import {
   type ActionEntry,
   type AgentActionSurfaceDetails,
   type AgentLoopFinalResponseGuardContext,
+  type AgentLoopFinalResponseGuardResult,
   type AgentLoopOutcome,
   type ProductionAgentOptions,
   type ToolLimits,
@@ -23825,125 +23826,201 @@ describe("runAgentLoop", () => {
     });
   });
 
-  it("lets a final-response guard force one corrective retry before finishing", async () => {
-    let streamCalls = 0;
-    const seenMessages: any[] = [];
-    const engine: AgentEngine = {
-      name: "test",
-      label: "Test",
-      defaultModel: "test-model",
-      supportedModels: ["test-model"],
-      capabilities: {
-        thinking: false,
-        promptCaching: false,
-        vision: false,
-        computerUse: false,
-        parallelToolCalls: false,
-      },
-      async *stream(opts): AsyncIterable<EngineEvent> {
-        streamCalls += 1;
-        seenMessages.push(structuredClone(opts.messages));
-        if (streamCalls === 1) {
-          yield { type: "text-delta", text: "Looks up and to the right." };
+  it.each([false, true])(
+    "lets a final-response guard force a corrective tool call (blank initial reply after a tool: %s)",
+    async (blankAfterTool) => {
+      let streamCalls = 0;
+      const seenMessages: EngineStreamOptions["messages"][] = [];
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test-model",
+        supportedModels: ["test-model"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(opts): AsyncIterable<EngineEvent> {
+          streamCalls += 1;
+          seenMessages.push(structuredClone(opts.messages));
+          if (streamCalls === 1 && !blankAfterTool) {
+            yield { type: "text-delta", text: "Looks up and to the right." };
+            yield {
+              type: "assistant-content",
+              parts: [
+                { type: "text" as const, text: "Looks up and to the right." },
+              ],
+            };
+            yield { type: "stop", reason: "end_turn" };
+            return;
+          }
+          if (blankAfterTool && streamCalls === 2) {
+            yield { type: "stop", reason: "end_turn" };
+            return;
+          }
+          if (
+            streamCalls === (blankAfterTool ? 1 : 2) ||
+            (blankAfterTool && streamCalls === 3)
+          ) {
+            yield {
+              type: "assistant-content",
+              parts: [
+                {
+                  type: "tool-call" as const,
+                  id: streamCalls === 1 ? "lookup-1" : "query-1",
+                  name: streamCalls === 1 ? "lookup" : "query-data",
+                  input: { sql: "select count(*)" },
+                },
+              ],
+            };
+            yield { type: "stop", reason: "tool_use" };
+            return;
+          }
+          yield { type: "text-delta", text: "The real count is 3." };
           yield {
             type: "assistant-content",
-            parts: [
-              { type: "text" as const, text: "Looks up and to the right." },
-            ],
+            parts: [{ type: "text" as const, text: "The real count is 3." }],
           };
           yield { type: "stop", reason: "end_turn" };
-          return;
-        }
-        if (streamCalls === 2) {
-          yield {
-            type: "assistant-content",
-            parts: [
-              {
-                type: "tool-call" as const,
-                id: "query-1",
-                name: "query-data",
-                input: { sql: "select count(*)" },
-              },
-            ],
-          };
-          yield { type: "stop", reason: "tool_use" };
-          return;
-        }
-        yield { type: "text-delta", text: "The real count is 3." };
-        yield {
-          type: "assistant-content",
-          parts: [{ type: "text" as const, text: "The real count is 3." }],
-        };
-        yield { type: "stop", reason: "end_turn" };
-      },
-    };
-    const events: any[] = [];
-    const guard = vi.fn((ctx: AgentLoopFinalResponseGuardContext) => {
-      const hasQuery = ctx.toolResults.some((r) => r.name === "query-data");
-      return hasQuery
-        ? null
-        : "This answer needs a real data-source query before it can be final.";
-    });
-
-    await runAgentLoop({
-      engine,
-      model: "test-model",
-      systemPrompt: "system",
-      tools: [],
-      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
-      actions: {
-        "query-data": {
-          ...actionEntry({ readOnly: true }),
-          run: async () => ({ rows: [{ count: 3 }] }),
         },
-      },
-      send: (event) => events.push(event),
-      signal: new AbortController().signal,
-      finalResponseGuard: guard,
-    });
+      };
+      const events: AgentChatEvent[] = [];
+      const guard = vi.fn((ctx: AgentLoopFinalResponseGuardContext) => {
+        const hasQuery = ctx.toolResults.some((r) => r.name === "query-data");
+        return hasQuery
+          ? null
+          : "This answer needs a real data-source query before it can be final.";
+      });
 
-    expect(streamCalls).toBe(3);
-    expect(guard).toHaveBeenCalledTimes(2);
-    expect(guard.mock.calls.map(([ctx]) => ctx.executionMode)).toEqual([
-      "act",
-      "act",
-    ]);
-    expect(guard.mock.calls[1]?.[0].toolCalls).toContainEqual({
-      toolCallId: "query-1",
-      name: "query-data",
-      input: { sql: "select count(*)" },
-    });
-    expect(guard.mock.calls[1]?.[0].toolResults).toContainEqual(
-      expect.objectContaining({
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: {
+          lookup: {
+            ...actionEntry({ readOnly: true }),
+            run: async () => ({ id: "data-source" }),
+          },
+          "query-data": {
+            ...actionEntry({ readOnly: true }),
+            run: async () => ({ rows: [{ count: 3 }] }),
+          },
+        },
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+        finalResponseGuard: guard,
+      });
+
+      expect(streamCalls).toBe(blankAfterTool ? 4 : 3);
+      expect(guard).toHaveBeenCalledTimes(2);
+      expect(guard.mock.calls.map(([ctx]) => ctx.executionMode)).toEqual([
+        "act",
+        "act",
+      ]);
+      expect(guard.mock.calls[1]?.[0].toolCalls).toContainEqual({
         toolCallId: "query-1",
         name: "query-data",
-        isError: false,
-      }),
-    );
-    expect(visibleEvents(events).slice(0, 2)).toEqual([
-      {
+        input: { sql: "select count(*)" },
+      });
+      expect(guard.mock.calls[1]?.[0].toolResults).toContainEqual(
+        expect.objectContaining({
+          toolCallId: "query-1",
+          name: "query-data",
+          isError: false,
+        }),
+      );
+      const initialText = blankAfterTool
+        ? []
+        : [{ type: "text", text: "Looks up and to the right." }];
+      expect(
+        visibleEvents(events)
+          .filter((event) => event.type === "text" || event.type === "clear")
+          .slice(0, initialText.length + 1),
+      ).toEqual([...initialText, { type: "clear" }]);
+      expect(events).toContainEqual({
+        type: "tool_start",
+        id: "query-1",
+        tool: "query-data",
+        input: { sql: "select count(*)" },
+      });
+      expect(events).toContainEqual({
         type: "text",
-        text: "Looks up and to the right.",
-      },
+        text: "The real count is 3.",
+      });
+      expect(events.at(-1)).toEqual({ type: "done" });
+      expect(JSON.stringify(seenMessages[blankAfterTool ? 2 : 1])).toContain(
+        "This answer needs a real data-source query",
+      );
+      expect(JSON.stringify(seenMessages[blankAfterTool ? 2 : 1])).toContain(
+        AGENT_INTERNAL_GUARD_PROMPT,
+      );
+    },
+  );
+
+  it("tells the user why a withdrawn draft is being rechecked", async () => {
+    const eventsAfterClear = async (
+      guardResult: AgentLoopFinalResponseGuardResult,
+    ) => {
+      let streamCalls = 0;
+      const events: AgentChatEvent[] = [];
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test-model",
+        supportedModels: ["test-model"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          streamCalls += 1;
+          const text = `Draft ${streamCalls}.`;
+          yield { type: "text-delta", text };
+          yield {
+            type: "assistant-content",
+            parts: [{ type: "text", text }],
+          };
+          yield { type: "stop", reason: "end_turn" };
+        },
+      };
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: {},
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+        finalResponseGuard: (ctx) =>
+          ctx.retryCount === 0 ? guardResult : null,
+      });
+      const visible = visibleEvents(events);
+      const clearAt = visible.findIndex((event) => event.type === "clear");
+      return visible.slice(clearAt, clearAt + 2);
+    };
+
+    expect(
+      await eventsAfterClear({
+        retryMessage: "Run the query first.",
+        retryNotice: "Checking the figures against the data.",
+      }),
+    ).toEqual([
       { type: "clear" },
+      { type: "activity", label: "Checking the figures against the data." },
     ]);
-    expect(events).toContainEqual({
-      type: "tool_start",
-      id: "query-1",
-      tool: "query-data",
-      input: { sql: "select count(*)" },
-    });
-    expect(events).toContainEqual({
-      type: "text",
-      text: "The real count is 3.",
-    });
-    expect(events.at(-1)).toEqual({ type: "done" });
-    expect(JSON.stringify(seenMessages[1])).toContain(
-      "This answer needs a real data-source query",
-    );
-    expect(JSON.stringify(seenMessages[1])).toContain(
-      AGENT_INTERNAL_GUARD_PROMPT,
-    );
+    expect(await eventsAfterClear("Run the query first.")).toEqual([
+      { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
+    ]);
   });
 
   it("lets a final-response guard clear all streamed text on retry and exhaustion", async () => {
@@ -24148,6 +24225,7 @@ describe("runAgentLoop", () => {
     expect(visibleEvents(events)).toEqual([
       { type: "text", text: "unclear" },
       { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
       { type: "text", text: "grounded" },
       { type: "done" },
     ]);
@@ -24245,6 +24323,7 @@ describe("runAgentLoop", () => {
     expect(visibleEvents(events)).toEqual([
       { type: "text", text: "fake answer" },
       { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
       { type: "text", text: "still fake" },
       { type: "clear" },
       {

@@ -1,21 +1,26 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { IconBroadcast } from "@tabler/icons-react";
-import { useState } from "react";
-
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Checkbox } from "@agent-native/toolkit/ui/base-ui/checkbox";
+import {
+  Field,
+  FieldError,
+  FieldLabel,
+} from "@agent-native/toolkit/ui/base-ui/field";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   Popover,
-  PopoverContent,
+  PopoverPopup,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   Tooltip,
-  TooltipContent,
+  TooltipPopup,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { IconBroadcast } from "@tabler/icons-react";
+import { useState } from "react";
 
 export function ShareLivePreview({
   designId,
@@ -59,59 +64,58 @@ export function ShareLivePreview({
   return (
     <Popover open={open} onOpenChange={handleOpenChange}>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <PopoverTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              aria-label={t("designEditor.livePreview.share")}
-              className="design-focus-ring shrink-0 [&_svg]:size-[var(--design-icon-size)]"
-            >
-              <IconBroadcast className="design-ui-icon" aria-hidden="true" />
-            </Button>
-          </PopoverTrigger>
+        <TooltipTrigger
+          render={
+            <PopoverTrigger
+              render={
+                <IconButton
+                  variant="ghost"
+                  color="gray"
+                  aria-label={t("designEditor.livePreview.share")}
+                />
+              }
+            />
+          }
+        >
+          <IconBroadcast aria-hidden="true" />
         </TooltipTrigger>
-        <TooltipContent>{t("designEditor.livePreview.share")}</TooltipContent>
+        <TooltipPopup>{t("designEditor.livePreview.share")}</TooltipPopup>
       </Tooltip>
-      <PopoverContent
-        className="z-[100010] w-80 space-y-3 data-[state=open]:!animate-none data-[state=closed]:!animate-none"
-        align="end"
-      >
-        <p className="text-xs text-muted-foreground">
+      <PopoverPopup className="z-[100010] flex w-80 flex-col gap-3" align="end">
+        <Text as="p" textStyle="caption" color="gray">
           {t("designEditor.livePreview.instructions")}
-        </p>
-        <Input
-          aria-label={t("designEditor.livePreview.tunnelUrl")}
-          placeholder="https://example.ngrok-free.app"
-          value={url}
-          onChange={(event) => setUrl(event.target.value)}
-        />
-        <label className="flex items-start gap-2 text-xs">
-          <Checkbox
-            checked={liveCollaborationEnabled || enableCollaboration}
-            disabled={liveCollaborationEnabled}
-            onCheckedChange={(checked) =>
-              setEnableCollaboration(checked === true)
-            }
-            aria-label={t("designEditor.livePreview.enableCollaboration")}
+        </Text>
+        <Field invalid={error ? true : undefined}>
+          <Input
+            aria-label={t("designEditor.livePreview.tunnelUrl")}
+            placeholder="https://example.ngrok-free.app"
+            value={url}
+            onChange={(event) => setUrl(event.target.value)}
           />
-          <span>{t("designEditor.livePreview.enableCollaboration")}</span>
-        </label>
-        {error ? (
-          <p role="alert" className="text-xs text-destructive">
+          <FieldError match={error ? true : undefined} role="alert">
             {error}
-          </p>
-        ) : null}
+          </FieldError>
+        </Field>
+        <Field>
+          <FieldLabel>
+            <Checkbox
+              checked={liveCollaborationEnabled || enableCollaboration}
+              disabled={liveCollaborationEnabled}
+              onCheckedChange={setEnableCollaboration}
+            />
+            {t("designEditor.livePreview.enableCollaboration")}
+          </FieldLabel>
+        </Field>
         <div className="flex justify-end">
           <Button
-            size="sm"
+            size="md"
             disabled={mutation.isPending}
             onClick={() => void save()}
           >
             {t("designEditor.livePreview.save")}
           </Button>
         </div>
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }

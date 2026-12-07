@@ -1,9 +1,9 @@
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import { IconCopy, IconRefresh } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { loadDesignReferenceCopy } from "@/lib/design-reference-copy";
 
 import { FrameRecoveryControls } from "./FrameRecoveryControls";
@@ -49,10 +49,10 @@ export function ExternalReferenceFallback({
       data-design-reference-fallback
       className={
         html
-          ? "absolute inset-0 z-30 bg-background"
+          ? "absolute inset-0 z-30 bg-surface-app"
           : compact
             ? "pointer-events-none absolute inset-0 z-30"
-            : "absolute inset-0 z-30 flex items-center justify-center bg-background/95"
+            : "absolute inset-0 z-30 flex items-center justify-center bg-surface-app"
       }
     >
       {html !== null ? (
@@ -69,7 +69,7 @@ export function ExternalReferenceFallback({
         <div
           className={
             compactControls
-              ? "pointer-events-auto flex w-max flex-wrap items-center gap-2 rounded-md border border-border bg-background px-2 py-1 text-xs"
+              ? "pointer-events-auto flex w-max flex-wrap items-center gap-2 rounded-md border border-line bg-surface-app px-2 py-1 text-xs"
               : "flex max-w-sm flex-col items-center gap-2 p-4 text-center text-xs"
           }
         >
@@ -130,6 +130,7 @@ export function ExternalReferenceFallback({
                   size="sm"
                   variant="ghost"
                   onClick={() => setHtml(snapshotHtml)}
+                  color="gray"
                 >
                   {t("designEditor.referenceCopy.snapshot")}
                 </Button>
@@ -138,7 +139,12 @@ export function ExternalReferenceFallback({
               ) : null}
             </>
           ) : (
-            <Button size="sm" variant="ghost" onClick={() => setHtml(null)}>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setHtml(null)}
+              color="gray"
+            >
               <IconRefresh className="size-3.5" />
               {t("designEditor.referenceCopy.original")}
             </Button>

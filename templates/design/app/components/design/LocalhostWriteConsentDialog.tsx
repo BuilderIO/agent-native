@@ -7,6 +7,30 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
+import { Button, ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Callout,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
+import { Code } from "@agent-native/toolkit/ui/base-ui/code";
+import {
+  DataList,
+  DataListItem,
+  DataListLabel,
+  DataListValue,
+} from "@agent-native/toolkit/ui/base-ui/data-list";
+import {
+  Dialog,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogPopup,
+  DialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/dialog";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   IconCircleCheck,
   IconDeviceFloppy,
@@ -24,18 +48,7 @@ import {
   type MouseEvent,
 } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Spinner } from "@/components/ui/spinner";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
   LOCALHOST_CONSENT_RETURN_PARAM,
@@ -141,7 +154,11 @@ export function LocalhostWriteConsentDialog({
       }
       // The request stays open and pending so Allow writes can be retried.
       if (requested.onError) requested.onError(error);
-      else toast.error(actionErrorMessage(error) ?? t("common.genericError"));
+      else
+        toast.add({
+          type: "error",
+          title: actionErrorMessage(error) ?? t("common.genericError"),
+        });
     } finally {
       setGrantingFor((current) => (current === requested ? null : current));
     }
@@ -169,7 +186,10 @@ export function LocalhostWriteConsentDialog({
       );
       if (liveRequestRef.current !== live) return;
       if (!queued?.requestId) {
-        toast.error(t("designEditor.localhostConsent.prepareSignInError"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.localhostConsent.prepareSignInError"),
+        });
         return;
       }
       window.location.assign(
@@ -179,7 +199,10 @@ export function LocalhostWriteConsentDialog({
       );
     } catch (error) {
       if (liveRequestRef.current !== live) return;
-      toast.error(actionErrorMessage(error) ?? t("common.genericError"));
+      toast.add({
+        type: "error",
+        title: actionErrorMessage(error) ?? t("common.genericError"),
+      });
     } finally {
       setPreparingFor((current) => (current === requested ? null : current));
     }
@@ -204,10 +227,10 @@ export function LocalhostWriteConsentDialog({
         else handleCancel();
       }}
     >
-      <DialogContent className="max-w-md">
+      <DialogPopup>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <IconDeviceFloppy className="size-4" />
+            <IconDeviceFloppy />
             {"Allow file writes" /* i18n-ignore */}
           </DialogTitle>
           <DialogDescription>
@@ -217,85 +240,79 @@ export function LocalhostWriteConsentDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-3 py-1 text-sm">
-          <div className="rounded-lg border bg-muted/50 px-3 py-2">
-            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mb-1">
-              <IconFolderOpen className="size-3.5 shrink-0" />
-              {"Root folder" /* i18n-ignore */}
-            </div>
-            <code className="break-all text-xs text-foreground">
-              {payload.rootPath}
-            </code>
-          </div>
+        <div className="flex flex-col gap-3">
+          <DataList orientation="vertical">
+            <DataListItem>
+              <DataListLabel>
+                <IconFolderOpen aria-hidden />
+                {t("localhostWrite.rootFolder")}
+              </DataListLabel>
+              <DataListValue>
+                <Code className="break-all">{payload.rootPath}</Code>
+              </DataListValue>
+            </DataListItem>
+            {payload.files.length > 0 && (
+              <DataListItem>
+                <DataListLabel>
+                  {t("localhostWrite.filesToWrite")}
+                </DataListLabel>
+                <DataListValue>
+                  <ul className="flex flex-col gap-1">
+                    {payload.files.map((file) => (
+                      <li key={file}>
+                        <Code className="break-all">{file}</Code>
+                      </li>
+                    ))}
+                  </ul>
+                </DataListValue>
+              </DataListItem>
+            )}
+          </DataList>
 
-          {payload.files.length > 0 && (
-            <div className="space-y-1">
-              <p className="text-xs font-medium text-muted-foreground">
-                {"Files to be written:" /* i18n-ignore */}
-              </p>
-              <ul className="space-y-0.5 pl-1">
-                {payload.files.map((file) => (
-                  <li key={file} className="flex items-center gap-1.5 text-xs">
-                    <span className="size-1 rounded-full bg-muted-foreground/50 shrink-0" />
-                    <code className="break-all">{file}</code>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <p className="text-xs text-muted-foreground">
+          <Text as="p" color="gray">
             {
               "Only text and code files can be written — never secrets like .env or key files. Paths outside the root folder are always blocked." /* i18n-ignore */
             }
-          </p>
+          </Text>
 
           {blocked ? (
-            <div
-              role="alert"
-              className="flex items-center gap-2 rounded-lg border px-3 py-2 text-xs text-foreground"
-            >
-              <IconLock className="size-3.5 shrink-0 text-muted-foreground" />
-              {
-                blocked === "sign-in"
-                  ? t("agentChat.accessGate.signedOutDescription") // i18n-key-ignore shared framework catalog
-                  : t("agentChat.accessGate.deniedTitle") // i18n-key-ignore shared framework catalog
-              }
-            </div>
+            <Callout role="alert" variant="surface" color="warning">
+              <CalloutIcon>
+                <IconLock />
+              </CalloutIcon>
+              <CalloutText>
+                {blocked === "sign-in"
+                  ? t("localhostWrite.signedOutDescription")
+                  : t("localhostWrite.deniedTitle")}
+              </CalloutText>
+            </Callout>
           ) : null}
         </div>
 
-        <DialogFooter className="gap-2">
+        <DialogFooter>
           <Button
             variant="outline"
             onClick={handleCancel}
             disabled={awaitingAnswer}
+            color="gray"
           >
             {"Cancel" /* i18n-ignore */}
           </Button>
           {blocked === "sign-in" ? (
-            <Button asChild>
-              <a
-                href={
-                  typeof window === "undefined"
-                    ? buildSignInReturnHref()
-                    : buildSignInReturnHref({
-                        returnTo: window.location.pathname,
-                      })
-                }
-                aria-disabled={preparingSignIn || undefined}
-                onClick={(event) => void handleSignIn(event)}
-              >
-                {preparingSignIn ? (
-                  <Spinner className="size-4" />
-                ) : (
-                  <IconLogin2 className="size-4" />
-                )}
-                {
-                  t("agentChat.accessGate.signIn") // i18n-key-ignore shared framework catalog
-                }
-              </a>
-            </Button>
+            <ButtonLink
+              href={
+                typeof window === "undefined"
+                  ? buildSignInReturnHref()
+                  : buildSignInReturnHref({
+                      returnTo: window.location.pathname,
+                    })
+              }
+              aria-disabled={preparingSignIn || undefined}
+              onClick={(event) => void handleSignIn(event)}
+            >
+              {preparingSignIn ? <Spinner /> : <IconLogin2 />}
+              {t("localhostWrite.signIn")}
+            </ButtonLink>
           ) : blocked === "denied" ? null : (
             <Button
               onClick={() => void handleAllowWrites()}
@@ -304,7 +321,7 @@ export function LocalhostWriteConsentDialog({
               {
                 granting ? (
                   <>
-                    <Spinner className="mr-2 size-3.5" />
+                    <Spinner />
                     {"Granting…" /* i18n-ignore */}
                   </>
                 ) : (
@@ -314,7 +331,7 @@ export function LocalhostWriteConsentDialog({
             </Button>
           )}
         </DialogFooter>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }
@@ -424,7 +441,10 @@ export function useLocalhostWriteConsent({
         .catch((error) => {
           setFailedClearKey(requestKey);
           if (!quiet) {
-            toast.error(actionErrorMessage(error) ?? t("common.genericError"));
+            toast.add({
+              type: "error",
+              title: actionErrorMessage(error) ?? t("common.genericError"),
+            });
           }
         });
     },
@@ -496,7 +516,10 @@ export function useLocalhostWriteConsent({
       },
       onCancel: settle,
       onError: (error) => {
-        toast.error(actionErrorMessage(error) ?? t("common.genericError"));
+        toast.add({
+          type: "error",
+          title: actionErrorMessage(error) ?? t("common.genericError"),
+        });
       },
     });
     setOpen(true);
@@ -574,14 +597,10 @@ function LocalhostWriteConsentNoticeDialog({
         if (!next) onClose();
       }}
     >
-      <DialogContent className="max-w-md">
+      <DialogPopup>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            {approved ? (
-              <IconCircleCheck className="size-4" />
-            ) : (
-              <IconInfoCircle className="size-4" />
-            )}
+            {approved ? <IconCircleCheck /> : <IconInfoCircle />}
             {approved
               ? t("designEditor.localhostConsent.approvedTitle")
               : t("designEditor.localhostConsent.unavailableTitle")}
@@ -592,8 +611,8 @@ function LocalhostWriteConsentNoticeDialog({
               : t("designEditor.localhostConsent.unavailableDescription")}
           </DialogDescription>
         </DialogHeader>
-        <DialogFooter className="gap-2">
-          <Button variant={approved ? "outline" : "default"} onClick={onClose}>
+        <DialogFooter>
+          <Button variant={approved ? "outline" : "solid"} onClick={onClose}>
             {t("designEditor.localhostConsent.close")}
           </Button>
           {notice.kind === "approved" ? (
@@ -609,12 +628,12 @@ function LocalhostWriteConsentNoticeDialog({
                 onClose();
               }}
             >
-              <IconMessage className="size-4" />
+              <IconMessage />
               {t("designEditor.localhostConsent.retryInChat")}
             </Button>
           ) : null}
         </DialogFooter>
-      </DialogContent>
+      </DialogPopup>
     </Dialog>
   );
 }

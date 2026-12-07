@@ -3,7 +3,7 @@ import {
   CanvasCommentPins as ToolkitCanvasCommentPins,
   type CanvasCommentPinsProps as ToolkitCanvasCommentPinsProps,
 } from "@agent-native/toolkit/canvas-annotations";
-import { toast } from "sonner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 
 import { sendToDesignAgentChatAndConfirm } from "@/lib/agent-chat";
 
@@ -24,7 +24,10 @@ export function CanvasCommentPins(props: CanvasCommentPinsProps) {
         (await sendToDesignAgentChatAndConfirm(input)).delivered
       }
       onSendError={() =>
-        toast.error(translate("visualEditor.annotationSendError"))
+        toast.add({
+          type: "error",
+          title: translate("visualEditor.annotationSendError"),
+        })
       }
     />
   );

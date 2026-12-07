@@ -48,8 +48,8 @@ asks the user to do AI work should open the sidebar.
 ## Embedded in a host chat
 
 When the app runs inside a host chat (the Agent-Native desktop pane, or Claude
-or Codex as an MCP App), it has no chat of its own. `useHostChat()` reports the
-host; the shared sidebar, toggle button, and chat shortcuts render nothing; and
+or Codex as an MCP App), it has no chat of its own. `useHostChat()` (from
+`@agent-native/core/client/host-chat`) reports the host; the shared sidebar, toggle button, and chat shortcuts render nothing; and
 `sendToAgentChat()` hands every prompt to the host and submits it. A host that
 does not take it shows a visible error, never the in-app chat.
 

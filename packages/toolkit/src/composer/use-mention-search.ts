@@ -97,7 +97,7 @@ export function useMentionSearch(
   enabled: boolean,
   resolvePathOverride?: (path: string) => string,
 ) {
-  const { resolvePath = (path) => path } = useComposerRuntimeAdapters();
+  const { resolvePath } = useComposerRuntimeAdapters();
   const resolveRequestPath = resolvePathOverride ?? resolvePath;
   const [items, setItems] = useState<MentionItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
