@@ -6,13 +6,25 @@ import type {
   InteractPin,
   InteractPinStyleProperty,
 } from "@shared/interact-pins";
-import { useState, type ReactElement } from "react";
+import { useMemo, useState, type ReactElement } from "react";
 
 import { cn } from "@/lib/utils";
 
 import type { InteractBatch } from "../domains/use-interact-batch";
 
 const SUMMARY_BADGES = 5;
+
+type InteractBatchSummaryModel = Pick<
+  InteractBatch,
+  | "pins"
+  | "focus"
+  | "remove"
+  | "busy"
+  | "canSave"
+  | "saveCount"
+  | "save"
+  | "send"
+>;
 
 const PROPERTY_LABEL_KEYS: Record<InteractPinStyleProperty, string> = {
   fontFamily: "editPanel.labels.font",
@@ -107,10 +119,26 @@ function usePinLines() {
   };
 }
 
+export function useInteractBatchComposerHeader(
+  active: boolean,
+  batch: InteractBatch,
+): ReactElement | null {
+  const { pins, focus, remove, busy, canSave, saveCount, save, send } = batch;
+  return useMemo(
+    () =>
+      active && pins.length > 0 ? (
+        <InteractBatchSummary
+          batch={{ pins, focus, remove, busy, canSave, saveCount, save, send }}
+        />
+      ) : null,
+    [active, pins, focus, remove, busy, canSave, saveCount, save, send],
+  );
+}
+
 export function InteractBatchSummary({
   batch,
 }: {
-  batch: InteractBatch;
+  batch: InteractBatchSummaryModel;
 }): ReactElement | null {
   const t = useT();
   const [expanded, setExpanded] = useState(false);
@@ -122,51 +150,9 @@ export function InteractBatchSummary({
     <section
       data-interact-batch=""
       aria-label={t("designEditor.interactBatch.changes", { count })}
-      className="pointer-events-auto flex w-full max-w-md flex-col overflow-hidden rounded-popup border border-line bg-surface-raised text-fg shadow-elevation-4"
+      className="flex w-full min-w-0 flex-col text-fg"
     >
-      {expanded ? (
-        <ul
-          data-interact-batch-list=""
-          className="max-h-[200px] overflow-y-auto border-b border-line py-1"
-        >
-          {batch.pins.map((pin, index) => (
-            <li key={pin.id} className="group flex items-center gap-1 pe-1">
-              <Button
-                variant="ghost"
-                color="gray"
-                type="button"
-                data-interact-batch-row={index + 1}
-                onClick={() => batch.focus(pin.id)}
-                size="sm"
-                className="h-auto min-w-0 flex-1 justify-start gap-2 text-start"
-              >
-                <PinNumber number={index + 1} className="ring-0" />
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate type-body">
-                    {linesFor(pin).join(" · ")}
-                  </span>
-                  <span className="truncate type-caption text-fg-muted">
-                    {pin.label}
-                  </span>
-                </span>
-              </Button>
-              <IconButton
-                type="button"
-                size="sm"
-                variant="ghost"
-                color="gray"
-                aria-label={t("designEditor.interactBatch.remove", {
-                  number: index + 1,
-                })}
-                onClick={() => batch.remove(pin.id)}
-              >
-                <Cross2Icon />
-              </IconButton>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <div className="flex h-10 items-center gap-2 px-2">
+      <div className="flex min-h-7 items-center gap-1.5">
         <Button
           variant="ghost"
           color="gray"
@@ -175,7 +161,7 @@ export function InteractBatchSummary({
           aria-expanded={expanded}
           onClick={() => setExpanded((open) => !open)}
           size="sm"
-          className="min-w-0 gap-2"
+          className="-ms-1.5 min-w-0 gap-2"
         >
           <span className="flex items-center -space-x-1.5">
             {batch.pins.slice(0, SUMMARY_BADGES).map((pin, index) => (
@@ -226,6 +212,48 @@ export function InteractBatchSummary({
           </Button>
         </div>
       </div>
+      {expanded ? (
+        <ul
+          data-interact-batch-list=""
+          className="-mx-1.5 mt-1 max-h-[200px] overflow-y-auto"
+        >
+          {batch.pins.map((pin, index) => (
+            <li key={pin.id} className="group flex items-center gap-1">
+              <Button
+                variant="ghost"
+                color="gray"
+                type="button"
+                data-interact-batch-row={index + 1}
+                onClick={() => batch.focus(pin.id)}
+                size="sm"
+                className="h-auto min-w-0 flex-1 justify-start gap-2 text-start"
+              >
+                <PinNumber number={index + 1} className="ring-0" />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate type-body">
+                    {linesFor(pin).join(" · ")}
+                  </span>
+                  <span className="truncate type-caption text-fg-muted">
+                    {pin.label}
+                  </span>
+                </span>
+              </Button>
+              <IconButton
+                type="button"
+                size="sm"
+                variant="ghost"
+                color="gray"
+                aria-label={t("designEditor.interactBatch.remove", {
+                  number: index + 1,
+                })}
+                onClick={() => batch.remove(pin.id)}
+              >
+                <Cross2Icon />
+              </IconButton>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }

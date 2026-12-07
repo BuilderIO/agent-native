@@ -111,7 +111,10 @@ import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { editorCommands } from "./view/editor-commands";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
-import { InteractBatchSummary, InteractPinBadges } from "./view/interact-batch";
+import {
+  InteractPinBadges,
+  useInteractBatchComposerHeader,
+} from "./view/interact-batch";
 import { InteractPickTag } from "./view/interact-pick-tag";
 import { InteractSelectionToolbar } from "./view/interact-selection-toolbar";
 import { renderLeftSidebar } from "./view/left-sidebar";
@@ -570,6 +573,11 @@ export function useDesignEditorView(editor: {
           color: currentUser.color,
         }
       : null,
+  );
+
+  const interactComposerHeader = useInteractBatchComposerHeader(
+    mode === "interact",
+    interactBatch,
   );
 
   if (!id) return null;
@@ -1395,6 +1403,7 @@ export function useDesignEditorView(editor: {
           minimalUiToggle,
           leftContentWidth,
           leftSidebarVisible,
+          agentComposerHeader: interactComposerHeader,
         })}
 
         {!hostOwnsChrome &&
@@ -1407,87 +1416,81 @@ export function useDesignEditorView(editor: {
               className="pointer-events-none fixed bottom-4 z-[70] flex justify-center px-2 md:px-4"
               style={{ left: chromeInsetLeft, right: dockedInspectorInset }}
             >
-              <div className="flex max-w-full flex-col items-center gap-2">
-                {mode === "interact" ? (
-                  <InteractBatchSummary batch={interactBatch} />
-                ) : null}
-                <AskAgentDock
-                  onArmImage={handleMoveTool}
-                  designId={id}
-                  available={
-                    chromeControlsVisible &&
-                    canApplyPendingVisualEditsWithAgent &&
-                    isSignedIn &&
-                    !hostEmbeddedEditor &&
-                    !widgetEmbed &&
-                    !isDesignHostChatEmbed()
-                  }
-                  selectedLayers={editorLayerModels.selectedLayerTargets}
-                  onSubmit={(prompt, layers, image) =>
-                    runAskAgentSubmit(
-                      {
-                        designId: id,
-                        designTitle: design.title,
-                        activeFile,
-                        layers,
-                      },
-                      prompt,
-                      image,
-                    )
-                  }
-                >
-                  {(askAgent) => (
-                    <DesignBottomToolbar
-                      mode={mode}
-                      pinMode={pinMode}
-                      activeTool={activeTool}
-                      hasActiveFile={Boolean(activeFile)}
-                      frameToolDraws={frameToolDraws}
-                      onFrameToolDrawsChange={setFrameToolDraws}
-                      onMove={announcingToolArmed(handleMoveTool)}
-                      onHand={announcingToolArmed(handleHandTool)}
-                      onScale={announcingToolArmed(handleScaleTool)}
-                      onFrame={announcingToolArmed(handleFrameTool)}
-                      onText={announcingToolArmed(handleTextTool)}
-                      onShape={announcingToolArmed(handleShapeTool)}
-                      onPen={announcingToolArmed(handlePenTool)}
-                      onCommentPin={announcingToolArmed(handlePinToolToggle)}
-                      canComment={canCommentDesign}
-                      onCommands={
-                        isSignedIn && !hostEmbeddedEditor && !widgetEmbed
-                          ? openCommandMenu
-                          : undefined
-                      }
-                      onAskAgent={askAgent.onAskAgent}
-                      askAgentActive={askAgent.askAgentActive}
-                      onImage={askAgent.onImage}
-                      imageActive={askAgent.imageActive}
-                      interactControls={interactBrowserControls}
-                      onSelectToEdit={interactCapture.toggleSelect}
-                      selectCaptureDisabledReason={
-                        interactCapture.selectCaptureDisabledReason
-                      }
-                      selectToEditActive={interactCapture.selectActive}
-                      {...(canCommentDesign
-                        ? {
-                            onInteractComment: interactCapture.toggleComment,
-                            interactCommentActive:
-                              interactCapture.commentActive,
-                          }
-                        : {})}
-                      {...(canEditDesign
-                        ? {
-                            onCapture: interactCapture.capture,
-                            refreshFrameName: interactCapture.refreshFrameName,
-                          }
-                        : {})}
-                      onModeChange={handleToolbarModeChange}
-                      showModeTabs
-                      zoomControl={toolbarZoomControl}
-                    />
-                  )}
-                </AskAgentDock>
-              </div>
+              <AskAgentDock
+                onArmImage={handleMoveTool}
+                designId={id}
+                available={
+                  chromeControlsVisible &&
+                  canApplyPendingVisualEditsWithAgent &&
+                  isSignedIn &&
+                  !hostEmbeddedEditor &&
+                  !widgetEmbed &&
+                  !isDesignHostChatEmbed()
+                }
+                selectedLayers={editorLayerModels.selectedLayerTargets}
+                onSubmit={(prompt, layers, image) =>
+                  runAskAgentSubmit(
+                    {
+                      designId: id,
+                      designTitle: design.title,
+                      activeFile,
+                      layers,
+                    },
+                    prompt,
+                    image,
+                  )
+                }
+              >
+                {(askAgent) => (
+                  <DesignBottomToolbar
+                    mode={mode}
+                    pinMode={pinMode}
+                    activeTool={activeTool}
+                    hasActiveFile={Boolean(activeFile)}
+                    frameToolDraws={frameToolDraws}
+                    onFrameToolDrawsChange={setFrameToolDraws}
+                    onMove={announcingToolArmed(handleMoveTool)}
+                    onHand={announcingToolArmed(handleHandTool)}
+                    onScale={announcingToolArmed(handleScaleTool)}
+                    onFrame={announcingToolArmed(handleFrameTool)}
+                    onText={announcingToolArmed(handleTextTool)}
+                    onShape={announcingToolArmed(handleShapeTool)}
+                    onPen={announcingToolArmed(handlePenTool)}
+                    onCommentPin={announcingToolArmed(handlePinToolToggle)}
+                    canComment={canCommentDesign}
+                    onCommands={
+                      isSignedIn && !hostEmbeddedEditor && !widgetEmbed
+                        ? openCommandMenu
+                        : undefined
+                    }
+                    onAskAgent={askAgent.onAskAgent}
+                    askAgentActive={askAgent.askAgentActive}
+                    onImage={askAgent.onImage}
+                    imageActive={askAgent.imageActive}
+                    interactControls={interactBrowserControls}
+                    onSelectToEdit={interactCapture.toggleSelect}
+                    selectCaptureDisabledReason={
+                      interactCapture.selectCaptureDisabledReason
+                    }
+                    selectToEditActive={interactCapture.selectActive}
+                    {...(canCommentDesign
+                      ? {
+                          onInteractComment: interactCapture.toggleComment,
+                          interactCommentActive: interactCapture.commentActive,
+                        }
+                      : {})}
+                    {...(canEditDesign
+                      ? {
+                          onCapture: interactCapture.capture,
+                          refreshFrameName: interactCapture.refreshFrameName,
+                        }
+                      : {})}
+                    onModeChange={handleToolbarModeChange}
+                    showModeTabs
+                    zoomControl={toolbarZoomControl}
+                  />
+                )}
+              </AskAgentDock>
             </div>
           )}
 

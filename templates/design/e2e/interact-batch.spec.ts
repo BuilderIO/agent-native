@@ -43,8 +43,14 @@ test("Select shows a toolbar for the picked text; a change pins it, and Save wri
     throw new Error("the heading or its pin has no box");
   expect(Math.abs(pinBox.x + pinBox.width / 2 - headingBox.x)).toBeLessThan(4);
 
-  const summary = page.locator("[data-interact-batch]");
+  const summary = page.locator(
+    '[data-design-agent-panel] [data-agent-composer-slot="header-row"] [data-interact-batch]',
+  );
   await expect(summary).toContainText("1 change");
+  await expect(page.locator("[data-interact-batch]")).toHaveCount(1);
+  await expect(
+    page.locator("[data-design-bottom-toolbar-dock] [data-interact-batch]"),
+  ).toHaveCount(0);
   await summary.locator("[data-interact-batch-toggle]").click();
   await expect(summary.locator("[data-interact-batch-list] li")).toHaveCount(1);
   await expect(summary.locator("[data-interact-batch-list]")).toContainText(
@@ -82,7 +88,9 @@ test("removing a pin puts the page back, and Escape closes the toolbar", async (
   await page.getByRole("option", { name: /Thin/ }).click();
   await expect.poll(weight).toBe("100");
 
-  const summary = page.locator("[data-interact-batch]");
+  const summary = page.locator(
+    '[data-design-agent-panel] [data-agent-composer-slot="header-row"] [data-interact-batch]',
+  );
   await summary.locator("[data-interact-batch-toggle]").click();
   await summary.getByRole("button", { name: "Remove change 1" }).click();
   await expect.poll(weight).toBe(before);

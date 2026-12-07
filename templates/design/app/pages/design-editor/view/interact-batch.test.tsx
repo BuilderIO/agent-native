@@ -6,7 +6,11 @@ import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { InteractBatch } from "../domains/use-interact-batch";
-import { InteractBatchSummary, InteractPinBadges } from "./interact-batch";
+import {
+  InteractBatchSummary,
+  InteractPinBadges,
+  useInteractBatchComposerHeader,
+} from "./interact-batch";
 import { interactSelectionToolbarPosition } from "./interact-selection-toolbar";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -114,6 +118,65 @@ describe("InteractBatchSummary", () => {
       <InteractBatchSummary batch={batch({ pins: [] })} />,
     );
     expect(host.innerHTML).toBe("");
+  });
+});
+
+describe("useInteractBatchComposerHeader", () => {
+  function Probe({
+    active,
+    value,
+    seen,
+  }: {
+    active: boolean;
+    value: InteractBatch;
+    seen: Array<ReactNode>;
+  }) {
+    const header = useInteractBatchComposerHeader(active, value);
+    seen.push(header);
+    return <>{header}</>;
+  }
+
+  it("gives the composer the summary only while Interact has pins", async () => {
+    const seen: ReactNode[] = [];
+    let host = await mount(<Probe active value={batch()} seen={seen} />);
+    expect(host.querySelector("[data-interact-batch]")).not.toBeNull();
+    for (const unmount of unmounts.splice(0)) await unmount();
+    host = await mount(<Probe active={false} value={batch()} seen={seen} />);
+    expect(seen[seen.length - 1]).toBeNull();
+    for (const unmount of unmounts.splice(0)) await unmount();
+    host = await mount(
+      <Probe active value={batch({ pins: [] })} seen={seen} />,
+    );
+    expect(seen[seen.length - 1]).toBeNull();
+    expect(host.innerHTML).toBe("");
+  });
+
+  it("keeps the same element while only pin positions move", async () => {
+    const seen: ReactNode[] = [];
+    const value = batch();
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    unmounts.push(() =>
+      act(async () => root.unmount()).then(() => host.remove()),
+    );
+    await act(async () =>
+      root.render(<Probe active value={value} seen={seen} />),
+    );
+    await act(async () =>
+      root.render(
+        <Probe
+          active
+          value={{
+            ...value,
+            pinRects: { "pin-1": { left: 1, top: 2, width: 3, height: 4 } },
+          }}
+          seen={seen}
+        />,
+      ),
+    );
+    expect(seen).toHaveLength(2);
+    expect(seen[1]).toBe(seen[0]);
   });
 });
 
