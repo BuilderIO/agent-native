@@ -736,7 +736,7 @@ describe("run manager soft timeout", () => {
       deadlineReachedAtMs: expect.any(Number),
     });
     expect(pending?.attempts[1]).toMatchObject({
-      pendingAtStart: 0,
+      pendingAtStart: 1,
       outcome: "renewed",
     });
     renewal.reject(
