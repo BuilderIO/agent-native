@@ -1,8 +1,13 @@
-import { startTransition, useEffect, useState, useSyncExternalStore } from "react";
+import {
+  startTransition,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 import { afterNextPaint } from "./after-next-paint";
 
-export const SHORTEST_ROW_PX = 28;
+const SHORTEST_ROW_PX = 28;
 const ROWS_PAST_THE_WINDOW = 4;
 
 function subscribeToNothing() {
@@ -10,16 +15,14 @@ function subscribeToNothing() {
 }
 
 function rowsThatFitTheWindow() {
-  return (
-    Math.ceil(window.innerHeight / SHORTEST_ROW_PX) + ROWS_PAST_THE_WINDOW
-  );
+  return Math.ceil(window.innerHeight / SHORTEST_ROW_PX) + ROWS_PAST_THE_WINDOW;
 }
 
 function everyRow() {
   return Number.POSITIVE_INFINITY;
 }
 
-export function useRowsAfterFirstPaint<Row>(rows: Row[]) {
+export function useRowsAfterFirstPaint<Row>(rows: Row[], enabled: boolean) {
   const firstPaintLimit = useSyncExternalStore(
     subscribeToNothing,
     rowsThatFitTheWindow,
@@ -28,7 +31,8 @@ export function useRowsAfterFirstPaint<Row>(rows: Row[]) {
   const [showEveryRow, setShowEveryRow] = useState(
     () => firstPaintLimit === Number.POSITIVE_INFINITY,
   );
-  const rowsWait = !showEveryRow && rows.length > firstPaintLimit;
+  const rowsWait = enabled && !showEveryRow && rows.length > firstPaintLimit;
+  if (!showEveryRow && !rowsWait && rows.length > 0) setShowEveryRow(true);
   useEffect(() => {
     if (!rowsWait) return;
     let current = true;

@@ -3,22 +3,38 @@
 import { act } from "react";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 import { renderUi } from "@/test-utils/render-ui";
 
-import { SHORTEST_ROW_PX, useRowsAfterFirstPaint } from "./first-paint-rows";
+import { useRowsAfterFirstPaint } from "./first-paint-rows";
 
 type ActEnvironment = { IS_REACT_ACT_ENVIRONMENT?: boolean };
 
+const WINDOW_HEIGHT_PX = 560;
+const FIRST_PAINT_ROWS = 24;
+
 const frames: FrameRequestCallback[] = [];
+const windowHeight = Object.getOwnPropertyDescriptor(window, "innerHeight");
 
 beforeEach(() => {
-  vi.useFakeTimers();
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   frames.length = 0;
   vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
     frames.push(callback);
     return frames.length;
+  });
+  Object.defineProperty(window, "innerHeight", {
+    configurable: true,
+    value: WINDOW_HEIGHT_PX,
   });
 });
 
@@ -26,7 +42,18 @@ afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+  if (windowHeight) {
+    Object.defineProperty(window, "innerHeight", windowHeight);
+  } else {
+    Reflect.deleteProperty(window, "innerHeight");
+  }
 });
+
+function runZeroDelayTimers() {
+  act(() => {
+    vi.advanceTimersByTime(0);
+  });
+}
 
 function drawFrame() {
   act(() => {
@@ -35,8 +62,8 @@ function drawFrame() {
   });
 }
 
-function Rows({ rows }: { rows: string[] }) {
-  const shown = useRowsAfterFirstPaint(rows);
+function Rows({ rows, enabled = true }: { rows: string[]; enabled?: boolean }) {
+  const shown = useRowsAfterFirstPaint(rows, enabled);
   return (
     <ul>
       {shown.map((row) => (
@@ -57,29 +84,20 @@ function shownRows() {
 describe("useRowsAfterFirstPaint", () => {
   it("draws the rows that fill the window first, then every row after the next frame", () => {
     renderUi(<Rows rows={rowsUpTo(100)} />);
+    expect(shownRows()).toEqual(rowsUpTo(FIRST_PAINT_ROWS));
 
-    const first = shownRows();
-    expect(first.length).toBeLessThan(100);
-    expect(first.length * SHORTEST_ROW_PX).toBeGreaterThanOrEqual(
-      window.innerHeight,
-    );
-    expect(first).toEqual(rowsUpTo(first.length));
+    runZeroDelayTimers();
+    expect(shownRows()).toEqual(rowsUpTo(FIRST_PAINT_ROWS));
 
     drawFrame();
     expect(shownRows()).toEqual(rowsUpTo(100));
-  });
-
-  it("draws every row at once when they all fit the window", () => {
-    renderUi(<Rows rows={rowsUpTo(5)} />);
-
-    expect(shownRows()).toEqual(rowsUpTo(5));
   });
 
   it("holds back rows that arrive after an empty table was drawn", () => {
     const view = renderUi(<Rows rows={[]} />);
 
     view.rerender(<Rows rows={rowsUpTo(100)} />);
-    expect(shownRows().length).toBeLessThan(100);
+    expect(shownRows()).toEqual(rowsUpTo(FIRST_PAINT_ROWS));
 
     drawFrame();
     expect(shownRows()).toEqual(rowsUpTo(100));
@@ -96,6 +114,22 @@ describe("useRowsAfterFirstPaint", () => {
     expect(shownRows()).toEqual(rowsUpTo(200).reverse());
   });
 
+  it("draws rows in full when the table's first rows fit the window", () => {
+    const view = renderUi(<Rows rows={rowsUpTo(5)} />);
+    expect(shownRows()).toEqual(rowsUpTo(5));
+
+    view.rerender(<Rows rows={rowsUpTo(100)} />);
+    expect(shownRows()).toEqual(rowsUpTo(100));
+  });
+
+  it("draws rows in full while turned off, and after it is turned on", () => {
+    const view = renderUi(<Rows rows={rowsUpTo(100)} enabled={false} />);
+    expect(shownRows()).toEqual(rowsUpTo(100));
+
+    view.rerender(<Rows rows={rowsUpTo(100)} />);
+    expect(shownRows()).toEqual(rowsUpTo(100));
+  });
+
   it("keeps every row of a table drawn on the server", () => {
     const actEnvironment = globalThis as ActEnvironment;
     actEnvironment.IS_REACT_ACT_ENVIRONMENT = true;
@@ -106,14 +140,16 @@ describe("useRowsAfterFirstPaint", () => {
     expect(shownRows()).toEqual(rowsUpTo(100));
 
     let root: Root | undefined;
+    onTestFinished(() => {
+      act(() => root?.unmount());
+      container.remove();
+      actEnvironment.IS_REACT_ACT_ENVIRONMENT = false;
+    });
     act(() => {
       root = hydrateRoot(container, <Rows rows={rowsUpTo(100)} />);
     });
 
     expect(shownRows()).toEqual(rowsUpTo(100));
     expect(errors).not.toHaveBeenCalled();
-    act(() => root?.unmount());
-    container.remove();
-    actEnvironment.IS_REACT_ACT_ENVIRONMENT = false;
   });
 });

@@ -364,7 +364,6 @@ import {
   type PreviewDocumentSaveSuccess,
 } from "../previewDocumentSaveController";
 import { useViewChangeAfterPaint } from "./after-next-paint";
-import { useRowsAfterFirstPaint } from "./first-paint-rows";
 import {
   builderSourceContinuationKey,
   builderSourceRowFetchStatus,
@@ -441,6 +440,7 @@ import {
 } from "./DetailsSourcePanel";
 import { databaseFilterSelectedValues } from "./filter-chips";
 import { contentFilterFields, useContentFilterKitState } from "./filter-kit";
+import { useRowsAfterFirstPaint } from "./first-paint-rows";
 import { DatabaseFormView } from "./FormView";
 import { DatabaseGalleryView } from "./GalleryView";
 import type { GitHubCollectionPlace } from "./github-availability";
@@ -7095,7 +7095,6 @@ function DatabaseTableView({
     blockedBy: dependenciesLab,
   });
   const rowItems = nesting ? nesting.items : items;
-  const firstPaintRowItems = useRowsAfterFirstPaint(rowItems);
   const groups = databaseVisibleGroups(
     databaseViewItemGroups(items, groupableProperties, groupByPropertyId),
     hideEmptyGroups,
@@ -7104,6 +7103,7 @@ function DatabaseTableView({
     { type: "table", groupByPropertyId },
     groupableProperties,
   );
+  const firstPaintRowItems = useRowsAfterFirstPaint(rowItems, !grouped);
   const cleanDefaultTable =
     items.length === 0 &&
     properties.length === 0 &&
