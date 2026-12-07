@@ -36,6 +36,7 @@ import {
   type ExecuteBuilderSourceExecutionRequest,
 } from "../shared/api.js";
 import {
+  BUILDER_ARTICLE_AUTOSAVE_REVIEW_SETTLED_REASONS,
   BUILDER_ARTICLE_AUTOSAVE_UNCONFIRMED_STOP,
   builderArticleAutosaveAllowsEffect,
   builderArticleAutosaveExecutionUnsettled,
@@ -1066,6 +1067,35 @@ async function reconcileBuilderCmsWrite(args: {
       throw new Error(
         "Builder write succeeded, but the local source row was missing.",
       );
+    }
+    const autosaveItemId = row?.databaseItemId ?? args.changeSet.databaseItemId;
+    if (autosaveItemId) {
+      // This save settles the review that stopped the article's automatic
+      // saves, so its next edit saves on its own again. An automatic save
+      // still running keeps its claim.
+      await tx
+        .update(schema.contentDatabaseBuilderAutosaves)
+        .set({
+          state: "saved",
+          reason: null,
+          lastError: null,
+          lastSavedAt: args.now,
+          updatedAt: args.now,
+        })
+        .where(
+          and(
+            eq(schema.contentDatabaseBuilderAutosaves.sourceId, args.source.id),
+            eq(
+              schema.contentDatabaseBuilderAutosaves.databaseItemId,
+              autosaveItemId,
+            ),
+            eq(schema.contentDatabaseBuilderAutosaves.state, "review"),
+            inArray(schema.contentDatabaseBuilderAutosaves.reason, [
+              ...BUILDER_ARTICLE_AUTOSAVE_REVIEW_SETTLED_REASONS,
+            ]),
+            isNull(schema.contentDatabaseBuilderAutosaves.attemptId),
+          ),
+        );
     }
     await writeBuilderStatusValues(tx, {
       sourceId: args.source.id,
