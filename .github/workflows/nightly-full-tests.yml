@@ -178,7 +178,7 @@ jobs:
   save-timings:
     name: Save fast-test timings
     needs: full-tests
-    if: needs.full-tests.result == 'success'
+    if: always() && needs.full-tests.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -708,3 +708,20 @@ test("a file named inside another's name rides with it, and zero-second files ke
   assert.equal(tests.find((x) => x.file === "x.spec.ts")?.weight, 8);
   assert.ok(tests.every((x) => x.weight > 0));
 });
+
+test("a src-level file also claims same-named files in subfolders", () => {
+  const tests = weighTests(
+    "pkg",
+    ["src/index.spec.ts", "src/a/index.spec.ts", "src/other.spec.ts"],
+    new Map([
+      ["pkg/src/index.spec.ts", 2],
+      ["pkg/src/a/index.spec.ts", 3],
+      ["pkg/src/other.spec.ts", 1],
+    ]),
+  );
+  assert.deepEqual(tests.map((x) => x.file).sort(), [
+    "src/index.spec.ts",
+    "src/other.spec.ts",
+  ]);
+  assert.equal(tests.find((x) => x.file === "src/index.spec.ts")?.weight, 5);
+});

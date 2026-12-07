@@ -295,10 +295,11 @@ export function weighTests(
 }
 
 function mergeShadowedTests(tests: readonly TestFile[]): TestFile[] {
+  const filter = (file: string) => file.replace(/^src\//u, "");
   const byLength = [...tests].sort((a, b) => a.file.length - b.file.length);
   const merged: TestFile[] = [];
   for (const test of byLength) {
-    const owner = merged.find((kept) => test.file.includes(kept.file));
+    const owner = merged.find((kept) => test.file.includes(filter(kept.file)));
     if (owner) owner.weight += test.weight;
     else merged.push({ ...test });
   }
