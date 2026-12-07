@@ -196,6 +196,9 @@ describe("design image generation instructions", () => {
     expect(agentChatSource).toContain("SVG/CSS");
     expect(agentChatSource).toMatch(/photograph/i);
     expect(agentChatSource).toMatch(/do not force imagery/i);
+    expect(agentChatSource).toMatch(
+      /For raster imagery, pass a raster-output model to Design's generate-image action; Arrow models return editable SVG and are for requests that explicitly call for editable vector art, not substitutes for raster imagery\./,
+    );
   });
 
   it("falls back to generate-image when Assets is absent and only reports unavailable if neither is discoverable", () => {
@@ -268,10 +271,13 @@ describe("design image generation discovery and placement", () => {
   it("separates photographic imagery from utility UI and vector art", () => {
     expect(agentChatSource).toContain("commission as raster art");
     expect(agentChatSource).toContain("simple vector illustrations as SVG/CSS");
-    expect(agentChatSource).toContain("do not force imagery onto every screen");
+    expect(agentChatSource).toMatch(/do not force imagery onto every screen/i);
     expect(skillImagery).toContain("commission as raster art");
     expect(skillImagery).toContain("simple vector illustrations");
-    expect(skillImagery).toContain("Do not force imagery onto every screen");
+    expect(skillImagery).toMatch(/do not force imagery onto every screen/i);
+    expect(skillText).toMatch(
+      /When using Design `generate-image` for raster imagery, choose a raster-output model\. Arrow models return editable SVG and are for requests that explicitly call for editable vector art, not substitutes for raster imagery\./,
+    );
     expect(skillImagery).toContain('callerAppId: "design"');
     expect(skillImagery).not.toContain("do not try to reach");
   });

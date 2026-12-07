@@ -1096,6 +1096,10 @@ tables, form chrome, dashboard widgets, logos) and simple vector illustrations
 as tokened SVG/CSS. Do not force imagery onto every screen, and never replace
 requested imagery with SVG.
 
+When using Design `generate-image` for raster imagery, choose a raster-output
+model. Arrow models return editable SVG and are for requests that explicitly
+call for editable vector art, not substitutes for raster imagery.
+
 - **Use an image generation tool** (Design `generate-image` or Assets
   `generate-asset`, or `insert-asset` once an asset is chosen) instead of
   `<img>` placeholder URLs or colored-div stand-ins — for raster generation,
