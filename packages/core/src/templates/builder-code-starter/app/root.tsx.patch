@@ -1,7 +1,7 @@
 ===================================================================
 --- a/app/root.tsx
 +++ b/app/root.tsx
-@@ -4,73 +4,48 @@
+@@ -4,73 +4,49 @@
  import { getLocaleInitScript, useT } from "@agent-native/core/client/i18n";
  import { getThemeInitScript } from "@agent-native/core/client/theme";
  import { useDbSync } from "@agent-native/core/client/use-db-sync";
@@ -35,6 +35,7 @@
 -  skeletonLayoutForPath,
 -  threadIdFromPath,
 -} from "@/lib/chat-paths";
++import { i18nCatalog } from "@/i18n";
 +import { APP_NAME, APP_TITLE } from "@/lib/app-config";
  import { TAB_ID } from "@/lib/tab-id";
  
@@ -81,7 +82,7 @@
          <meta name="mobile-web-app-capable" content="yes" />
          <meta
            name="apple-mobile-web-app-status-bar-style"
-@@ -100,97 +75,19 @@
+@@ -100,97 +76,19 @@
    });
    return null;
  }
@@ -171,7 +172,7 @@
 -        skeletonLayout={skeletonLayoutForPath(pathname)}
 -        i18n={{ catalog: i18nCatalog }}
 -      >
-+      <AppProviders queryClient={queryClient}>
++      <AppProviders queryClient={queryClient} i18n={{ catalog: i18nCatalog }}>
          <DbSyncSetup />
 -        <AppContent />
 +        <AppLayout>
