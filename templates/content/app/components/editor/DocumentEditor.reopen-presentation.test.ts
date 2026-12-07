@@ -10,6 +10,7 @@ import {
   reopenedSuggestionPresentations,
   reopenedSuggestionsAtUndoStart,
   reopenedSuggestionsAwaitingHighlight,
+  suggestionsAsAcceptedUntilDrawn,
   suggestionsWithPieceReopening,
 } from "./DocumentEditor";
 import { markdownSuggestionOperation } from "./suggestions/markdown-operation";
@@ -204,6 +205,21 @@ describe("a suggestion Ctrl+Z reopened", () => {
       ).size,
     ).toBe(0);
     expect(reopenedSuggestionsAwaitingHighlight(null, []).size).toBe(0);
+  });
+
+  it("keeps a waiting card as it was before the undo, so its group keeps its shape", () => {
+    const pieces: ResourceSuggestion[] = [
+      { ...gloves, status: "pending" },
+      { ...reopened, status: "pending" },
+      { ...reopened, id: "rejected", status: "rejected" },
+    ];
+    expect(
+      suggestionsAsAcceptedUntilDrawn(
+        pieces,
+        new Set(["reopened", "rejected"]),
+      ).map((suggestion) => suggestion.status),
+    ).toEqual(["pending", "accepted", "rejected"]);
+    expect(suggestionsAsAcceptedUntilDrawn(pieces, new Set())).toBe(pieces);
   });
 });
 

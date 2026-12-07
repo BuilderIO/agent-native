@@ -1289,6 +1289,19 @@ export function reopenedSuggestionsAwaitingHighlight(
   );
 }
 
+export function suggestionsAsAcceptedUntilDrawn(
+  suggestions: ResourceSuggestion[],
+  awaitingHighlight: ReadonlySet<string>,
+): ResourceSuggestion[] {
+  if (awaitingHighlight.size === 0) return suggestions;
+  return suggestions.map(
+    (suggestion): ResourceSuggestion =>
+      awaitingHighlight.has(suggestion.id) && suggestion.status === "pending"
+        ? { ...suggestion, status: "accepted" }
+        : suggestion,
+  );
+}
+
 export function suggestionsWithPieceReopening(
   suggestions: ResourceSuggestion[],
   reopeningId: string | null,
@@ -9042,11 +9055,10 @@ function PageEditorSessionBody({
     [anchoredSuggestionIds, reopenedSuggestions],
   );
   const sidebarSuggestions = useMemo(() => {
-    const shown = reopenedAwaitingHighlight.size
-      ? displaySavedSuggestions.filter(
-          (suggestion) => !reopenedAwaitingHighlight.has(suggestion.id),
-        )
-      : displaySavedSuggestions;
+    const shown = suggestionsAsAcceptedUntilDrawn(
+      displaySavedSuggestions,
+      reopenedAwaitingHighlight,
+    );
     if (sessionSuggestionVisuals.length === 0) return shown;
     const editing = new Map(
       sessionSuggestionVisuals.map((visual) => [visual.id, visual.operations]),
