@@ -123,6 +123,19 @@ it("names a line break added or removed in code by the line before it", () => {
   expect(card).not.toContain("const message");
 });
 
+it("keeps the old wording for a break after a fence or a rule", () => {
+  const tilde = "Intro.\n\n~~~js\nconst a = 1;\n~~~";
+  const open = tilde.indexOf("~~~js") + 5;
+  expect(sentence(edit(tilde, open, open, "\n"), "insert_text")).not.toContain(
+    "line break after",
+  );
+  const rule = "Intro.\n\n---\n\nNext.";
+  const after = rule.indexOf("---") + 3;
+  expect(
+    sentence(edit(rule, after, after, "\n\n"), "insert_text"),
+  ).not.toContain("paragraph break after");
+});
+
 it("names a paragraph break added or removed after a paragraph", () => {
   const page = "## Packing list\n\nThe bag is the size of a loaf.";
   const join = page.indexOf("\n\n");

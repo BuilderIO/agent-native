@@ -248,12 +248,11 @@ export function suggestingReadOnlyBlocksPlugin(
       editorView.dom.addEventListener("mousedown", notePointer, true);
       editorView.dom.addEventListener("focusout", forgetPointer);
       return {
-        update(view) {
-          if (
-            pointed?.view === view &&
-            !view.state.selection.eq(pointed.selection)
-          )
-            pointed = null;
+        update(view, previous) {
+          if (pointed?.view !== view) return;
+          if (view.state.doc !== previous.doc)
+            pointed = { view, selection: view.state.selection };
+          else if (!view.state.selection.eq(pointed.selection)) pointed = null;
         },
         destroy() {
           for (const type of INPUT_EVENTS)
@@ -284,9 +283,10 @@ export function suggestingReadOnlyBlocksPlugin(
         keydown: (view, event) =>
           EDITING_KEYS.has(event.key) && refusesPointedEvent(view, event),
         beforeinput: refusesPointedEvent,
+        paste: refusesPointedEvent,
+        cut: refusesPointedEvent,
       },
       handleKeyPress: (view) => refusesPointedInput(view),
-      handlePaste: (view) => refusesPointedInput(view),
       decorations(state) {
         if (!isSuggesting()) return null;
         if (cached?.doc !== state.doc) {

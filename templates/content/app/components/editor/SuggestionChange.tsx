@@ -101,7 +101,8 @@ const FORMAT_NAMES = {
 const BLOCK_SYNTAX = /^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>|```|\||<)/;
 const LINE_MARKERS =
   /^(?:[\t ]*(?:#{1,6}[\t ]|[-*+][\t ]|\d+[.)][\t ]|>|\[[ xX]\][\t ]))*[\t ]*/;
-const FENCE_LINE = /^(?:`{3,}|~{3,})/;
+const FENCE_LINE = /^[\t ]*(?:`{3,}|~{3,})/;
+const RULE_LINE = /^[\t ]*(?:[-*_][\t ]*){3,}$/;
 
 function letterDiff(removed: string, inserted: string) {
   const parts = suggestionDiffParts(removed, inserted);
@@ -392,13 +393,18 @@ function lineBreakChange(
   };
   const code = insideCode([line]);
   const breaks = gone.length + added.length;
-  if (code && breaks > 1) return null;
+  if (
+    (code && breaks > 1) ||
+    FENCE_LINE.test(line.text) ||
+    (!code && RULE_LINE.test(line.text))
+  )
+    return null;
   const markers =
     line.text.length -
     line.text.replace(code ? /^[\t ]+/ : LINE_MARKERS, "").length;
   const runs = runsBetween([line], markers, line.text.length);
   const text = runs.map((run) => run.text).join("");
-  if (!text || (code ? FENCE_LINE : BLOCK_SYNTAX).test(text)) return null;
+  if (!text || (!code && BLOCK_SYNTAX.test(text))) return null;
   if (!presentable(runs)) return null;
   return {
     kind: "break",

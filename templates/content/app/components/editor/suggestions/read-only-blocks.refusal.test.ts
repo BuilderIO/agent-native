@@ -246,6 +246,16 @@ describe("typing after a click on a part suggestions can't change", () => {
     expect(editor.state.selection.from).toBe(3);
   });
 
+  it("keeps stopping typing when someone else edits the page", () => {
+    const { view: editor, onRefused } = mount();
+    placeCaret(editor, 3);
+    press(readOnlyPart(editor));
+    editor.dispatch(editor.state.tr.insertText("New ", 1));
+    expect(editor.state.selection.from).toBe(7);
+    expect(type(editor)).toBe(true);
+    expect(onRefused).toHaveBeenCalledTimes(1);
+  });
+
   it("lets typing through once the caret moves", () => {
     const { view: editor, onRefused } = mount();
     placeCaret(editor, 3);

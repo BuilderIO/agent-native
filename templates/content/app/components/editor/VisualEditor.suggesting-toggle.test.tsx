@@ -278,6 +278,23 @@ describe("Toggles while suggesting", () => {
       "editor.blockMenu.lockedSuggesting",
       { id: "suggesting-refused-block" },
     );
+    const toasts = captured.toast.mock.calls.length;
+    const paste = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(paste, "clipboardData", {
+      value: {
+        getData: (type: string) =>
+          type === "text/plain" ? "Pasted words" : "",
+        types: ["text/plain"],
+        files: [],
+        items: [],
+      },
+    });
+    await act(async () => {
+      editor.view.dom.dispatchEvent(paste);
+    });
+    expect(paste.defaultPrevented).toBe(true);
+    expect(editor.state.doc.textContent).not.toContain("Pasted words");
+    expect(captured.toast).toHaveBeenCalledTimes(toasts + 1);
   });
 
   it("stores the open state outside suggesting", async () => {
