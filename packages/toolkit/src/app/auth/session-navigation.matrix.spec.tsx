@@ -215,6 +215,14 @@ async function loadPage(page: PageLoad): Promise<PageResult> {
   const container = document.createElement("div");
   document.body.appendChild(container);
   const root = createRoot(container);
+  const flashes = new MutationObserver(() => {
+    appShownEver ||= appOnScreen();
+  });
+  flashes.observe(document.body, {
+    attributes: true,
+    childList: true,
+    subtree: true,
+  });
   (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
   ).IS_REACT_ACT_ENVIRONMENT = true;
@@ -238,7 +246,6 @@ async function loadPage(page: PageLoad): Promise<PageResult> {
       await vi.advanceTimersByTimeAsync(step);
     });
     elapsed += step;
-    appShownEver ||= appOnScreen();
     if (elapsed === 1_500) appShownWithinStall = appOnScreen();
   }
   if (page.afterLoad) {
@@ -254,10 +261,10 @@ async function loadPage(page: PageLoad): Promise<PageResult> {
         await vi.advanceTimersByTimeAsync(step);
       });
       elapsed += step;
-      appShownEver ||= appOnScreen();
     }
   }
 
+  flashes.disconnect();
   const result: PageResult = {
     navigations: replaceMock.mock.calls.map((call) => String(call[0])),
     appShownEver,
@@ -287,15 +294,18 @@ const UNAVAILABLE: Endpoint[] = ["failed-503", "timeout"];
 
 describe("session navigation matrix: cold load × endpoint × client × hint", () => {
   for (const client of CLIENTS) {
-    for (const hint of client === "web" ? [false, true] : [true]) {
+    for (const hint of client === "web" ? [false, true] : [true, false]) {
       for (const kind of client === "web"
         ? ENDPOINTS
-        : (["ok", "signed-out", "failed-503"] as const)) {
+        : hint
+          ? (["ok", "signed-out", "http-401", "failed-503", "timeout"] as const)
+          : (["http-401", "timeout"] as const)) {
         it(`${client}, ${hint ? "hint cookie" : "no hint"}, endpoint ${kind}`, async () => {
           const page = await loadPage({ endpoint: kind, client, hint });
 
           // (c) one navigation at most, whatever the endpoint says.
           expect(page.navigations.length).toBeLessThanOrEqual(1);
+          expect(page.appShownEver).toBe(page.appVisibleAtEnd);
 
           if (SIGNED_OUT.includes(kind)) {
             // (a) a definitive signed-out answer goes to sign-in, once.

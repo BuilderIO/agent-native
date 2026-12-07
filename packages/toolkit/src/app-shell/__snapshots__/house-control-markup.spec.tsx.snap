@@ -1,5 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+// oracle-change: theme variants dropped from the matrix because theme is only a host class and never changes a control tag
 exports[`preserves generated control opening-tag bytes across the supported fixture matrix 1`] = `
 {
   "cases": {

@@ -327,7 +327,7 @@ describe.each(houseFixtureKinds)(
         for (const state of states)
           for (const presentation of contentOnly.has(state)
             ? presentations.slice(0, 1)
-            : kind === houseFixtureKinds[0]
+            : kind === houseFixtureKinds[0] || state === "ready"
               ? presentations
               : (["expanded", "drawer"] as const)) {
             mobile = surface === "drawer" || presentation === "drawer";
