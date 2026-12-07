@@ -30,6 +30,10 @@ import {
   decodeContinuation,
   encodeContinuation,
 } from "../shared/sign-in-journey.js";
+import {
+  resolveEmailPasswordAuthPolicy,
+  shouldSkipEmailVerification,
+} from "./email-password-auth-policy.js";
 
 function renderAuthPage(props: AuthPageProps): string {
   return `<main data-auth-view="${props.initialView}" />`;
@@ -127,10 +131,8 @@ describe("server/auth", () => {
   });
 
   describe("shouldSkipEmailVerification", () => {
-    it("is enabled by default in development and test", async () => {
+    it("is enabled by default in development and test", () => {
       vi.stubEnv("NODE_ENV", "development");
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
 
       expect(shouldSkipEmailVerification()).toBe(true);
 
@@ -138,20 +140,16 @@ describe("server/auth", () => {
       expect(shouldSkipEmailVerification()).toBe(true);
     }, 15_000);
 
-    it("is disabled by default in production", async () => {
+    it("is disabled by default in production", () => {
       vi.stubEnv("NODE_ENV", "production");
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
 
       expect(shouldSkipEmailVerification()).toBe(false);
     }, 15_000);
 
-    it("does not control hosted deploy-preview signup policy", async () => {
+    it("does not control hosted deploy-preview signup policy", () => {
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("AGENT_NATIVE_BUILD_DEPLOY_CONTEXT", "deploy-preview");
       vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy, shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
 
       expect(shouldSkipEmailVerification()).toBe(true);
       expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
@@ -164,11 +162,9 @@ describe("server/auth", () => {
       });
     }, 15_000);
 
-    it("requires verification in hosted production despite the skip flag", async () => {
+    it("requires verification in hosted production despite the skip flag", () => {
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
 
       expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
         requireEmailVerification: true,
@@ -180,18 +176,13 @@ describe("server/auth", () => {
       });
     }, 15_000);
 
-    it("is enabled by AUTH_SKIP_EMAIL_VERIFICATION=1", async () => {
+    it("is enabled by AUTH_SKIP_EMAIL_VERIFICATION=1", () => {
       vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
 
       expect(shouldSkipEmailVerification()).toBe(true);
     }, 15_000);
 
-    it("treats blank, false, and 0 as disabled", async () => {
-      const { shouldSkipEmailVerification } =
-        await import("./better-auth-instance.js");
-
+    it("treats blank, false, and 0 as disabled", () => {
       vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "");
       expect(shouldSkipEmailVerification()).toBe(false);
 
@@ -204,16 +195,9 @@ describe("server/auth", () => {
   });
 
   describe("auth.requireEmailVerification", () => {
-    afterEach(async () => {
-      const { resetAppConfigForTests } = await import("../app-config/index.js");
-      resetAppConfigForTests();
-    });
-
-    it("turns verification off in hosted production when declared false", async () => {
+    it("turns verification off in hosted production when declared false", () => {
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "0");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
 
       expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
         requireEmailVerification: false,
@@ -221,11 +205,9 @@ describe("server/auth", () => {
       });
     }, 15_000);
 
-    it("also lifts the hosted no-email signup lock, since it is the same decision", async () => {
+    it("also lifts the hosted no-email signup lock, since it is the same decision", () => {
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "0");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
 
       expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
         requireEmailVerification: false,
@@ -233,12 +215,10 @@ describe("server/auth", () => {
       });
     }, 15_000);
 
-    it("outranks AUTH_SKIP_EMAIL_VERIFICATION in local development", async () => {
+    it("outranks AUTH_SKIP_EMAIL_VERIFICATION in local development", () => {
       vi.stubEnv("NODE_ENV", "development");
       vi.stubEnv("AUTH_SKIP_EMAIL_VERIFICATION", "1");
       vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
 
       expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
         requireEmailVerification: true,
@@ -246,11 +226,9 @@ describe("server/auth", () => {
       });
     }, 15_000);
 
-    it("refuses signup when it requires a verification no provider can deliver", async () => {
+    it("refuses signup when it requires a verification no provider can deliver", () => {
       vi.stubEnv("NODE_ENV", "development");
       vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "1");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
 
       expect(resolveEmailPasswordAuthPolicy(MISSING_EMAIL_READINESS)).toEqual({
         requireEmailVerification: false,
@@ -258,13 +236,10 @@ describe("server/auth", () => {
       });
     }, 15_000);
 
-    it("is settable from defineAppConfig, which beats the env alias", async () => {
+    it("is settable from defineAppConfig, which beats the env alias", () => {
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "1");
-      const { defineAppConfig } = await import("../app-config/index.js");
       defineAppConfig({ auth: { requireEmailVerification: false } });
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
 
       expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
         requireEmailVerification: false,
@@ -272,10 +247,8 @@ describe("server/auth", () => {
       });
     }, 15_000);
 
-    it("keeps password signup available when no provider is configured", async () => {
+    it("keeps password signup available when no provider is configured", () => {
       vi.stubEnv("NODE_ENV", "production");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
 
       expect(resolveEmailPasswordAuthPolicy(READY_EMAIL_READINESS)).toEqual({
         requireEmailVerification: true,
@@ -287,10 +260,8 @@ describe("server/auth", () => {
       });
     }, 15_000);
 
-    it("fails closed for misconfigured or unavailable email transport", async () => {
+    it("fails closed for misconfigured or unavailable email transport", () => {
       vi.stubEnv("NODE_ENV", "production");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
 
       for (const emailReadiness of [
         MISCONFIGURED_EMAIL_READINESS,
@@ -303,11 +274,9 @@ describe("server/auth", () => {
       }
     }, 15_000);
 
-    it("keeps the signup lock when an explicit opt-out meets an unreadable transport", async () => {
+    it("keeps the signup lock when an explicit opt-out meets an unreadable transport", () => {
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("AUTH_REQUIRE_EMAIL_VERIFICATION", "0");
-      const { resolveEmailPasswordAuthPolicy } =
-        await import("./better-auth-instance.js");
 
       expect(
         resolveEmailPasswordAuthPolicy(MISCONFIGURED_EMAIL_READINESS),
