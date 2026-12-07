@@ -83,6 +83,7 @@ export function createLazyActionEntry(
     normalize,
     entry: undefined,
     loading: undefined,
+    loadEntry: () => loadLazyAction(state),
   };
   unloadedActions.add(state);
   const entry = revive(manifest, [], state) as ActionEntry;

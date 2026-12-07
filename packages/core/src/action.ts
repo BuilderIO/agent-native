@@ -25,7 +25,7 @@ import {
 import {
   ACTION_EXECUTION_KEY,
   actionExecutionKey,
-  assertActionEntryLoaded,
+  pendingActionEntryLoad,
   actionExecutionStorage,
   currentActionApproval,
   currentActionApprovalAskedAt,
@@ -178,6 +178,8 @@ export async function recordInvalidActionCall(
   ctx: ActionRunContext,
   error: unknown,
 ): Promise<boolean> {
+  const loading = pendingActionEntryLoad(entry);
+  if (loading) await loading;
   const key = actionExecutionKey(entry);
   const record = key
     ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
@@ -3578,6 +3580,8 @@ export async function runActionWithExecutionOutcome(
   delete outcome.navigationKeys;
   delete outcome.evidence;
   delete outcome.keyed;
+  const loading = entry ? pendingActionEntryLoad(entry) : undefined;
+  if (loading) await loading;
   const vouched = takeVouchedEvidence(outcome);
   // A mutable async stack cannot safely attribute overlapping invocations,
   // so without one no row records the evidence vouched for this one.
@@ -3587,8 +3591,6 @@ export async function runActionWithExecutionOutcome(
   const entryKey = entry ? actionExecutionKey(entry) : undefined;
   const keyed = entryKey !== undefined;
   const frame: ActionExecutionFrame = {
-    // The entry's own key lets its boundary adopt this frame when an app has
-    // wrapped `run`; an unkeyed entry gets a placeholder nothing can match.
     key: entryKey ?? {},
     run,
     parent: parent?.frame,
@@ -3879,7 +3881,8 @@ export async function actionCallIntent(
   },
   input: unknown,
 ): Promise<ActionCallIntent> {
-  assertActionEntryLoaded(entry);
+  const loading = pendingActionEntryLoad(entry);
+  if (loading) await loading;
   let args = input;
   const entrySchema = resolvedActionSchema(entry.schema);
   const schema =

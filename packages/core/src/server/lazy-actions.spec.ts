@@ -8,6 +8,7 @@ import {
   invocationEffect,
   NoWriteError,
   preparedCallIsFor,
+  recordInvalidActionCall,
   runActionWithExecutionOutcome,
   type ActionExecutionOutcome,
 } from "../action.js";
@@ -317,22 +318,59 @@ describe("lazy action entries", () => {
     },
   );
 
-  it("refuses to prepare or run a call before the entry loads", async () => {
-    const { entry, run } = lazyRegistry();
+  it("loads the action to prepare a call", async () => {
+    const { entry, load } = lazyRegistry();
+
+    const prepared = await actionCallIntent(entry, { title: "Plan" });
+
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(prepared.valid && preparedCallIsFor(prepared, entry)).toBe(true);
+  });
+
+  it("loads the action to run a call, and classifies its refusal by the action's frame", async () => {
+    const entry = deployedAction("patch", {
+      default: defineAction({
+        description: "Patch",
+        schema: z.object({ id: z.string() }),
+        run: async () => {
+          throw new NoWriteError("found no matches");
+        },
+      }),
+    });
     const outcome: ActionExecutionOutcome = { refused: false };
 
-    await expect(actionCallIntent(entry, { title: "Plan" })).rejects.toThrow(
-      LazyActionNotLoadedError,
-    );
-    await expect(
-      runActionWithExecutionOutcome(
-        entry.run,
-        { title: "Plan" },
-        { caller: "tool", actionName: "save-note" },
-        outcome,
+    const error = await runActionWithExecutionOutcome(
+      entry.run,
+      { id: "a" },
+      { caller: "tool", actionName: "patch" },
+      outcome,
+      entry,
+    ).catch((thrown: unknown) => thrown);
+
+    expect(error).toBeInstanceOf(NoWriteError);
+    expect(invocationEffect(entry, outcome, { failed: { error } })).toEqual({
+      effect: "none",
+      changed: false,
+    });
+  });
+
+  it("loads the action to record a refused call through its identity", async () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const { entry } = lazyRegistry();
+
+      await recordInvalidActionCall(
         entry,
-      ),
-    ).rejects.toThrow(LazyActionNotLoadedError);
-    expect(run).not.toHaveBeenCalled();
+        {},
+        { caller: "tool", actionName: "save-note" },
+        new Error("invalid"),
+      );
+
+      expect(JSON.stringify(errors.mock.calls)).not.toContain(
+        "carries no action identity",
+      );
+    } finally {
+      errors.mockRestore();
+    }
   });
 });

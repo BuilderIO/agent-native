@@ -49,6 +49,7 @@ export function resolvedActionSchema<T>(schema: T): T {
 export interface LazyActionLink {
   readonly name: string;
   readonly entry: object | undefined;
+  loadEntry(): Promise<unknown>;
 }
 
 export class LazyActionNotLoadedError extends Error {
@@ -64,12 +65,12 @@ function lazyActionLink(entry: object): LazyActionLink | undefined {
   return (entry as { [LAZY_ACTION_ENTRY]?: LazyActionLink })[LAZY_ACTION_ENTRY];
 }
 
-/** Throws when `entry` is a lazy entry whose action has not loaded yet. */
-export function assertActionEntryLoaded(entry: object): void {
+/** The load still pending for `entry`, if it is a lazy entry not loaded yet. */
+export function pendingActionEntryLoad(
+  entry: object,
+): Promise<unknown> | undefined {
   const link = lazyActionLink(entry);
-  if (link && !link.entry) {
-    throw new LazyActionNotLoadedError(link.name, ["identity"]);
-  }
+  return link && !link.entry ? link.loadEntry() : undefined;
 }
 
 /**
@@ -81,10 +82,11 @@ export function assertActionEntryLoaded(entry: object): void {
 export function actionExecutionKey(entry: object): object | undefined {
   const own = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
   if (own !== null && typeof own === "object") return own;
-  assertActionEntryLoaded(entry);
-  const loaded = lazyActionLink(entry)?.entry as
-    | Record<symbol, unknown>
-    | undefined;
+  const link = lazyActionLink(entry);
+  if (link && !link.entry) {
+    throw new LazyActionNotLoadedError(link.name, ["identity"]);
+  }
+  const loaded = link?.entry as Record<symbol, unknown> | undefined;
   const key = loaded?.[ACTION_EXECUTION_KEY];
   return key !== null && typeof key === "object" ? key : undefined;
 }
