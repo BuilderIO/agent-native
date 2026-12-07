@@ -40,7 +40,10 @@ import {
   type ShortcutRow,
   type ShortcutSectionCategory,
 } from "@/components/design/keyboard-shortcut-sections";
-import { formatShortcutKeycaps } from "@/components/design/keyboard-shortcuts";
+import {
+  formatAccessibleShortcut,
+  formatShortcutKeycaps,
+} from "@/components/design/keyboard-shortcuts";
 import {
   isApplePlatform,
   isShowKeyboardShortcutsHotkey,
@@ -74,26 +77,6 @@ interface KeyboardShortcutsDialogProps {
   onClose: () => void;
 }
 
-const ACCESSIBLE_KEY_NAME_BY_TOKEN: Record<string, string> = {
-  alt: "alt",
-  arrowdown: "arrowDown",
-  arrowleft: "arrowLeft",
-  arrowright: "arrowRight",
-  arrowup: "arrowUp",
-  backspace: "backspace",
-  ctrl: "control",
-  delete: "delete",
-  enter: "enter",
-  shift: "shift",
-  tab: "tab",
-  "?": "questionMark",
-  "\\": "backslash",
-  "=": "equals",
-  "-": "minus",
-  "[": "leftBracket",
-  "]": "rightBracket",
-};
-
 // Programmatic scrolls from a category click fire scroll events too; the
 // scroll-spy ignores them so the clicked category stays highlighted even when
 // the list cannot scroll far enough to put it at the top.
@@ -122,25 +105,7 @@ function ShortcutBindings({ bindings }: { bindings: readonly string[] }) {
   const applePlatform = isApplePlatform();
   const orLabel = t("designEditor.keyboardShortcuts.keys.or");
   const accessibleBindings = bindings.map((binding) =>
-    binding
-      .split("+")
-      .map((rawToken) => {
-        const token = rawToken.toLowerCase();
-        if (token === "$mod") {
-          return t(
-            `designEditor.keyboardShortcuts.keys.${applePlatform ? "command" : "control"}`,
-          );
-        }
-        if (token === "alt" && applePlatform) {
-          return t("designEditor.keyboardShortcuts.keys.option");
-        }
-        const keyName = ACCESSIBLE_KEY_NAME_BY_TOKEN[token];
-        if (keyName) {
-          return t(`designEditor.keyboardShortcuts.keys.${keyName}`);
-        }
-        return rawToken.length === 1 ? rawToken.toLocaleUpperCase() : rawToken;
-      })
-      .join(" "),
+    formatAccessibleShortcut(binding, applePlatform, t),
   );
 
   return (

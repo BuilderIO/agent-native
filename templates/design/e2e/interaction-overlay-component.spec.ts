@@ -189,7 +189,7 @@ test("draws an overlaid play triangle, fills both, and converts the grouped laye
 
   await page.keyboard.press("ControlOrMeta+Alt+k");
   await expect(
-    page.getByRole("dialog", { name: "Type a command or ask AI..." }),
+    page.getByRole("dialog", { name: "Search commands" }),
   ).toHaveCount(0);
   await expect
     .poll(

@@ -121,12 +121,16 @@ export function DesignToolbarButton({
   disabled,
   icon,
   onClick,
+  shortcut,
+  dialogShortcut,
 }: {
   label: string;
   description?: string | undefined;
   disabled?: boolean;
   icon: ReactNode;
   onClick: () => void;
+  shortcut?: string;
+  dialogShortcut?: string;
 }) {
   return (
     <Tooltip>
@@ -136,6 +140,8 @@ export function DesignToolbarButton({
             disabled={disabled}
             focusableWhenDisabled={false}
             aria-label={label}
+            aria-haspopup={dialogShortcut ? "dialog" : undefined}
+            aria-keyshortcuts={dialogShortcut}
             onClick={onClick}
           />
         }
@@ -144,6 +150,7 @@ export function DesignToolbarButton({
       </TooltipTrigger>
       <ShortcutTooltipContent
         side="top"
+        shortcut={shortcut}
         label={label}
         description={description}
       />
