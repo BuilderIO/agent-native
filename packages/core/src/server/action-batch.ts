@@ -66,8 +66,7 @@ export async function runActionBatch(
       "get-actions-batch cannot dispatch: no action routes are mounted.",
     );
   }
-  const context = getRequestContext();
-  const origin = context?.requestOrigin;
+  const origin = getRequestContext()?.requestOrigin;
   if (!origin) {
     throw new Error(
       "get-actions-batch cannot dispatch: the request has no origin.",
@@ -80,7 +79,8 @@ export async function runActionBatch(
   // even though the batch request itself came over loopback.
   const clientAddress = getRequestIsLoopback() ? "127.0.0.1" : undefined;
   const directLoopback =
-    clientAddress !== undefined && context?.isDirectLoopbackRequest === true;
+    clientAddress !== undefined &&
+    getRequestContext()?.isDirectLoopbackRequest === true;
   const results = await mapWithConcurrency(
     input.requests,
     ITEM_CONCURRENCY,

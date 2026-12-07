@@ -156,7 +156,7 @@ describe("get-actions-batch dispatch", () => {
         () =>
           runActionBatch(
             { requests: [{ action: "list-designs", query: "" }] },
-            { caller: "http", requestHeaders: headers } as any,
+            { caller: "http", requestHeaders: headers },
           ),
       );
 
@@ -208,10 +208,11 @@ describe("get-actions-batch dispatch", () => {
         () =>
           runActionBatch(
             { requests: [{ action: "list-designs", query: "" }] },
-            { caller: "http", requestHeaders: batch.req.headers } as any,
+            { caller: "http", requestHeaders: batch.req.headers },
           ),
       );
 
+      expect(new URL(seen[0].url).origin).toBe(requestOrigin);
       const item = new H3Event(seen[0]);
       expect(isDirectLoopbackRequest(item)).toBe(direct);
       expect(getForwardedRequestOrigin(item)).toBe(requestOrigin);

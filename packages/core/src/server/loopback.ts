@@ -171,68 +171,47 @@ export function isLoopbackRequest(event: H3Event): boolean {
   return isLoopbackTrustedEnvironment() && isLoopbackPeerRequest(event);
 }
 
-function isForwardedHeaderName(name: string): boolean {
-  const normalizedName = name.toLowerCase();
-  return (
-    normalizedName === "forwarded" || normalizedName.startsWith("x-forwarded-")
-  );
-}
-
-function isDirectLoopbackHost(host: string): boolean {
-  if (!/^127\.0\.0\.1(?::\d{1,5})?$/.test(host)) return false;
-  const originValue = `http://${host}`;
-  if (!URL.canParse(originValue)) return false;
-  const origin = new URL(originValue);
-  return (
-    origin.hostname === "127.0.0.1" &&
-    origin.port !== "0" &&
-    origin.pathname === "/" &&
-    origin.search === "" &&
-    origin.hash === ""
-  );
-}
-
 export function isDirectLoopbackRequest(
   event: H3Event,
   options: { behindDevProxy?: boolean } = {},
 ): boolean {
   const request = event.node?.req;
   if (!request) {
-    const webRequest = event.req as
-      | (Request & { context?: { directLoopback?: unknown } })
-      | undefined;
+    const webRequest = event.req as Request & {
+      context?: { directLoopback?: unknown };
+    };
     if (
       !isLoopbackRequest(event) ||
-      webRequest?.context?.directLoopback !== true ||
-      typeof webRequest.url !== "string" ||
-      !URL.canParse(webRequest.url)
+      webRequest.context?.directLoopback !== true ||
+      !URL.canParse(webRequest.url) ||
+      [...webRequest.headers.keys()].some(
+        (name) => name === "forwarded" || name.startsWith("x-forwarded-"),
+      )
     ) {
       return false;
     }
-    let hasForwardedHeader = false;
-    webRequest.headers?.forEach((_value, name) => {
-      if (isForwardedHeaderName(name)) hasForwardedHeader = true;
-    });
-    if (hasForwardedHeader) return false;
     const url = new URL(webRequest.url);
-    const hostHeader = webRequest.headers?.get("host");
+    const hostHeader = webRequest.headers.get("host");
     return (
       (url.protocol === "http:" || url.protocol === "https:") &&
       url.username === "" &&
       url.password === "" &&
-      (hostHeader === null ||
-        hostHeader === undefined ||
-        hostHeader === url.host) &&
-      isDirectLoopbackHost(url.host)
+      (hostHeader === null || hostHeader === url.host) &&
+      url.hostname === "127.0.0.1" &&
+      url.port !== "0"
     );
   }
 
-  const headers = request.headers;
+  const headers = request?.headers;
   const host = headers?.host;
-  const socket = request.socket;
-  const hasForwardedHeader = Object.keys(headers ?? {}).some(
-    isForwardedHeaderName,
-  );
+  const socket = request?.socket;
+  const hasForwardedHeader = Object.keys(headers ?? {}).some((name) => {
+    const normalizedName = name.toLowerCase();
+    return (
+      normalizedName === "forwarded" ||
+      normalizedName.startsWith("x-forwarded-")
+    );
+  });
   if (
     !isLoopbackRequest(event) ||
     !isLoopbackAddress(socket?.remoteAddress) ||
