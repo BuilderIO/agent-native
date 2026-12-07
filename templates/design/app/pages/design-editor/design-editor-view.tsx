@@ -60,7 +60,6 @@ import {
 
 import { appFrameOriginFor } from "./app-frame-origin";
 import { announcingToolArmed } from "./canvas-tool-armed-event";
-import type { ShareExportFormat } from "./command-types";
 import { layoutMoveRefusalMessageKey } from "./commands/align-selection";
 import { runAskAgentSubmit } from "./commands/ask-agent-submit";
 import { resolveUrlScreen } from "./derive/url-screen";

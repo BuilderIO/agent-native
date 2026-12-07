@@ -419,6 +419,19 @@ export function useInteractCapture({
           });
           return;
         }
+        if (saved.appCapture) {
+          const captured: AppEventProperties["app_frame_captured"] = {
+            scope:
+              mode === "page"
+                ? "page"
+                : mode === "visible"
+                  ? "viewport"
+                  : "pick",
+            ms: Math.round(performance.now() - startedAt),
+            firstCapture: saved.appCapture.firstCapture,
+          };
+          trackDesignRelay("app_frame_captured", captured);
+        }
         toast.add({
           type: "success",
           title: pageClipped
