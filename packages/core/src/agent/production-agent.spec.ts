@@ -24296,7 +24296,7 @@ describe("runAgentLoop", () => {
     ]);
   });
 
-  it("clears streamed final-answer text when the guard throws", async () => {
+  it("replaces an unchecked final answer with a bounded fallback when the guard throws", async () => {
     const engine: AgentEngine = {
       name: "test",
       label: "Test",
@@ -24320,25 +24320,28 @@ describe("runAgentLoop", () => {
     };
     const events: any[] = [];
 
-    await expect(
-      runAgentLoop({
-        engine,
-        model: "test-model",
-        systemPrompt: "system",
-        tools: [],
-        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
-        actions: {},
-        send: (event) => events.push(event),
-        signal: new AbortController().signal,
-        finalResponseGuard: () => {
-          throw new Error("guard unavailable");
-        },
-      }),
-    ).rejects.toThrow("guard unavailable");
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {},
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+      finalResponseGuard: () => {
+        throw new Error("guard unavailable");
+      },
+    });
 
-    expect(visibleEvents(events).slice(0, 2)).toEqual([
+    expect(visibleEvents(events)).toEqual([
       { type: "text", text: "Unverified answer." },
       { type: "clear" },
+      {
+        type: "text",
+        text: "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
+      },
+      { type: "done" },
     ]);
   });
 
