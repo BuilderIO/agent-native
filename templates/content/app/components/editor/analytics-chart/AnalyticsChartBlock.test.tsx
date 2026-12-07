@@ -103,7 +103,11 @@ function renderRead(data: AnalyticsChartData) {
   );
 }
 
-function renderEdit(data: AnalyticsChartData, onChange = vi.fn()) {
+function renderEdit(
+  data: AnalyticsChartData,
+  onChange = vi.fn(),
+  documentId = "doc_1",
+) {
   const Edit = defined(analyticsChartBlock.Edit);
   act(() =>
     defined(root).render(
@@ -112,17 +116,43 @@ function renderEdit(data: AnalyticsChartData, onChange = vi.fn()) {
         onChange={onChange}
         editable
         blockId="analytics-chart-1a2b3c4d"
-        ctx={{ dialect: "nfm", documentId: "doc_1", canEdit: true } as never}
+        ctx={{ dialect: "nfm", documentId, canEdit: true } as never}
       />,
     ),
   );
   return onChange;
 }
 
+function panelStatus(fingerprint: string | null) {
+  hooks.queries["get-analytics-chart-status"] = {
+    dashboards: [
+      {
+        dashboardId: "growth",
+        status: {
+          dashboard: { id: "growth", title: "Growth", visibility: "org" },
+          panels: [
+            { id: "wau", fingerprint, type: fingerprint ? "line" : null },
+          ],
+        },
+      },
+    ],
+  };
+}
+
+async function settle() {
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+}
+
+const minutesAgo = (minutes: number) =>
+  new Date(Date.now() - minutes * 60_000).toISOString();
+
 beforeEach(() => {
   hooks.queries = {};
   hooks.options = {};
   hooks.callAction.mockReset();
+  hooks.callAction.mockResolvedValue({ status: "captured", chart: chart() });
   tracked.mockReset();
   for (const fn of Object.values(toasts)) fn.mockReset();
   // Recharts draws nothing into a box with no size.
@@ -451,5 +481,171 @@ describe("AnalyticsChart for editors", () => {
     expect(toasts.error).toHaveBeenCalledWith("analyticsChart.refreshFailed", {
       description: "Dashboard not found",
     });
+  });
+});
+
+describe("AnalyticsChart refreshing itself for editors", () => {
+  it("redraws a copy over an hour old with the panel's new numbers, with no click or pop-up", async () => {
+    panelStatus("0123456789ab");
+    const fresh = chart("line", {
+      rows: [
+        ["2026-10-05", 120],
+        ["2026-10-12", 175],
+      ],
+      capturedAt: new Date().toISOString(),
+    });
+    hooks.callAction.mockResolvedValue({ status: "captured", chart: fresh });
+    const onChange = renderEdit(chart(), vi.fn(), "doc_auto_new_numbers");
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledWith("capture-analytics-chart", {
+      documentId: "doc_auto_new_numbers",
+      dashboardId: "growth",
+      panelId: "wau",
+      filters: { timeRange: "90d" },
+      purpose: "refresh",
+      blockId: "analytics-chart-1a2b3c4d",
+    });
+    expect(onChange).toHaveBeenCalledWith(fresh);
+    expect(toasts.success).not.toHaveBeenCalled();
+    expect(toasts.warning).not.toHaveBeenCalled();
+    expect(toasts.error).not.toHaveBeenCalled();
+  });
+
+  it("refreshes a copy whose panel changed in Analytics", async () => {
+    panelStatus("ba9876543210");
+    const fresh = chart("line", {
+      panel: { ...chart().panel, fingerprint: "ba9876543210" },
+      capturedAt: new Date().toISOString(),
+    });
+    hooks.callAction.mockResolvedValue({ status: "captured", chart: fresh });
+    const onChange = renderEdit(chart(), vi.fn(), "doc_auto_changed_panel");
+    await settle();
+    expect(onChange).toHaveBeenCalledWith(fresh);
+  });
+
+  it("leaves the page as it is when the numbers haven't changed", async () => {
+    panelStatus("0123456789ab");
+    hooks.callAction.mockResolvedValue({
+      status: "captured",
+      chart: chart("line", { capturedAt: new Date().toISOString() }),
+    });
+    const onChange = renderEdit(chart(), vi.fn(), "doc_auto_same_numbers");
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledTimes(1);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("asks Analytics at most once an hour for each chart", async () => {
+    panelStatus("0123456789ab");
+    renderEdit(chart(), vi.fn(), "doc_auto_hourly");
+    await settle();
+    act(() => defined(root).render(<div />));
+    renderEdit(chart(), vi.fn(), "doc_auto_hourly");
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledTimes(1);
+
+    renderEdit(
+      chart("line", { capturedAt: minutesAgo(50) }),
+      vi.fn(),
+      "doc_auto_recent_copy",
+    );
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledTimes(1);
+  });
+
+  it("never asks for a reader", async () => {
+    panelStatus("0123456789ab");
+    renderRead(chart());
+    await settle();
+    expect(hooks.callAction).not.toHaveBeenCalled();
+  });
+
+  it("keeps the copy when Analytics won't say, or the panel is gone", async () => {
+    hooks.queries["get-analytics-chart-status"] = {
+      dashboards: [{ dashboardId: "growth", error: "Dashboard not found" }],
+    };
+    renderEdit(chart(), vi.fn(), "doc_auto_no_access");
+    await settle();
+    panelStatus(null);
+    renderEdit(chart(), vi.fn(), "doc_auto_gone");
+    await settle();
+    hooks.queries = {};
+    renderEdit(chart(), vi.fn(), "doc_auto_status_loading");
+    await settle();
+    expect(hooks.callAction).not.toHaveBeenCalled();
+  });
+
+  it("keeps the copy, with no pop-up, when the refresh would reach more people or fails", async () => {
+    panelStatus("0123456789ab");
+    hooks.callAction.mockResolvedValueOnce({
+      status: "needs_confirmation",
+      chart: chart("line", {
+        rows: [["2026-10-05", 999]],
+        capturedAt: new Date().toISOString(),
+      }),
+    });
+    const widerChange = renderEdit(chart(), vi.fn(), "doc_auto_wider");
+    await settle();
+    hooks.callAction.mockRejectedValueOnce(new Error("Over today's limit"));
+    const failedChange = renderEdit(chart(), vi.fn(), "doc_auto_refused");
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledTimes(2);
+    expect(widerChange).not.toHaveBeenCalled();
+    expect(failedChange).not.toHaveBeenCalled();
+    expect(toasts.warning).not.toHaveBeenCalled();
+    expect(toasts.error).not.toHaveBeenCalled();
+  });
+
+  it("refreshes the charts in a page one after the other", async () => {
+    panelStatus("0123456789ab");
+    const answers: Array<(value: unknown) => void> = [];
+    hooks.callAction.mockImplementation(
+      () => new Promise((resolve) => answers.push(resolve)),
+    );
+    const Edit = defined(analyticsChartBlock.Edit);
+    const ctx = {
+      dialect: "nfm",
+      documentId: "doc_auto_two_charts",
+      canEdit: true,
+    } as never;
+    act(() =>
+      defined(root).render(
+        <>
+          <Edit
+            data={chart()}
+            onChange={vi.fn()}
+            editable
+            blockId="analytics-chart-11111111"
+            ctx={ctx}
+          />
+          <Edit
+            data={chart()}
+            onChange={vi.fn()}
+            editable
+            blockId="analytics-chart-22222222"
+            ctx={ctx}
+          />
+        </>,
+      ),
+    );
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledTimes(1);
+    expect(hooks.callAction).toHaveBeenLastCalledWith(
+      "capture-analytics-chart",
+      expect.objectContaining({ blockId: "analytics-chart-11111111" }),
+    );
+    await act(async () =>
+      defined(answers[0])({ status: "captured", chart: chart() }),
+    );
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledTimes(2);
+    expect(hooks.callAction).toHaveBeenLastCalledWith(
+      "capture-analytics-chart",
+      expect.objectContaining({ blockId: "analytics-chart-22222222" }),
+    );
+    await act(async () =>
+      defined(answers[1])({ status: "captured", chart: chart() }),
+    );
+    await settle();
   });
 });

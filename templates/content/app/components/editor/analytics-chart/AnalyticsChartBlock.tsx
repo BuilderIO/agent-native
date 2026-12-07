@@ -23,6 +23,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { SourceEmbedFrame } from "@/components/ui/source-embed-frame";
 
+import { useAnalyticsChartAutoRefresh } from "./analytics-chart-auto-refresh";
+
 type ContentBlockRenderContext = BlockRenderContext & {
   documentId?: string | null;
   canEdit?: boolean;
@@ -135,7 +137,7 @@ function AnalyticsChartRead({ data }: BlockReadProps<AnalyticsChartData>) {
 function usePanelStatus(
   documentId: string | null | undefined,
   data: AnalyticsChartData,
-): "changed" | "gone" | null {
+): "unchanged" | "changed" | "gone" | null {
   const query = useActionQuery(
     "get-analytics-chart-status",
     {
@@ -162,7 +164,7 @@ function usePanelStatus(
   );
   if (!panel) return null;
   if (panel.fingerprint === null) return "gone";
-  return panel.fingerprint !== data.panel.fingerprint ? "changed" : null;
+  return panel.fingerprint !== data.panel.fingerprint ? "changed" : "unchanged";
 }
 
 function AnalyticsChartEdit(props: BlockEditProps<AnalyticsChartData>) {
@@ -184,6 +186,13 @@ function AnalyticsChartEditor({
   const { documentId } = ctx as ContentBlockRenderContext;
   const [refreshing, setRefreshing] = useState(false);
   const status = usePanelStatus(documentId, data);
+  useAnalyticsChartAutoRefresh({
+    documentId,
+    blockId,
+    data,
+    enabled: status === "unchanged" || status === "changed",
+    onChange,
+  });
 
   const refresh = async (acknowledgeWiderAudience = false) => {
     if (!documentId || refreshing) return;
