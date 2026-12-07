@@ -12,6 +12,13 @@ const authPaths = new Set([
   "/_agent-native/auth/email-link/landing",
 ]);
 
+// The Content-2 "Set up your workspace" dialog: two saves, then completion.
+const contentSetupPaths = new Set([
+  "/_agent-native/actions/save-content-welcome-profile",
+  "/_agent-native/actions/set-content-workspace-purpose",
+  "/_agent-native/onboarding/first-run/complete",
+]);
+
 export function allowsReadOnlyQaRequest(
   method: string,
   url: string,
@@ -19,18 +26,19 @@ export function allowsReadOnlyQaRequest(
   origin: string,
   app: string,
   signingIn: boolean,
+  settingUp = false,
 ): boolean {
   const request = new URL(url);
   if (navigation && request.origin !== origin) return false;
   if (method === "GET" || method === "HEAD" || method === "OPTIONS")
     return true;
-  if (method !== "POST" || !signingIn || request.origin !== origin)
-    return false;
+  if (method !== "POST" || request.origin !== origin) return false;
   const prefix = "/" + app + "/";
   const path = request.pathname.startsWith(prefix)
     ? request.pathname.slice(prefix.length - 1)
     : request.pathname;
-  return authPaths.has(path);
+  if (signingIn && authPaths.has(path)) return true;
+  return settingUp && app === "content-2" && contentSetupPaths.has(path);
 }
 
 export function assertReadOnlyQaTarget(target: ReadOnlyTarget): void {

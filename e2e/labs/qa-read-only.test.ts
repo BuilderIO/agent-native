@@ -37,6 +37,40 @@ await test("read-only QA rejects unsafe methods, cleanup, and extra auth steps",
   }
 });
 
+await test("read-only QA permits Content-2 first-run setup POSTs only during setup", () => {
+  const origin = "https://labs.agent-native.com";
+  const allows = (app: string, path: string, settingUp: boolean) =>
+    allowsReadOnlyQaRequest(
+      "POST",
+      new URL(path, origin).href,
+      false,
+      origin,
+      app,
+      false,
+      settingUp,
+    );
+  const setup = [
+    "/_agent-native/actions/save-content-welcome-profile",
+    "/_agent-native/actions/set-content-workspace-purpose",
+    "/_agent-native/onboarding/first-run/complete",
+  ];
+  for (const path of setup) {
+    for (const url of [path, "/content-2" + path]) {
+      assert.equal(allows("content-2", url, true), true);
+      assert.equal(allows("content-2", url, false), false);
+      assert.equal(allows("decks-2", url, true), false);
+    }
+    assert.equal(
+      allows("content-2", "https://outside.invalid" + path, true),
+      false,
+    );
+  }
+  assert.equal(
+    allows("content-2", "/_agent-native/actions/create-content-page", true),
+    false,
+  );
+});
+
 await test("read-only QA permits only same-origin email-link POSTs during sign-in", () => {
   const origin = "https://labs.agent-native.com";
   const app = "decks-2";

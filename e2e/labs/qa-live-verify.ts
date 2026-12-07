@@ -582,6 +582,35 @@ async function runStep(page: Page, step: Step): Promise<void> {
   } else if ("screenshot" in s) await shot(page, s.screenshot);
 }
 
+async function completeContentFirstRun(page: Page): Promise<void> {
+  await page.goto(`${appBase}/home`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  const status = await inPage<{ firstRun?: unknown }>(
+    page,
+    "GET",
+    `${appBase}/_agent-native/onboarding/first-run/status`,
+  );
+  const firstRun = status.json?.firstRun;
+  if (status.status !== 200 || typeof firstRun !== "boolean")
+    throw new Error(`first-run status unreadable (HTTP ${status.status})`);
+  if (!firstRun) return;
+  const dialog = page.getByRole("dialog", { name: "Set up your workspace" });
+  await dialog.waitFor({ state: "visible", timeout: 30_000 });
+  await dialog.getByLabel("Your name").fill("QA Fleet");
+  await dialog
+    .getByRole("button", { name: "Continue", exact: true })
+    .click({ timeout: 30_000 });
+  await dialog
+    .getByRole("radio", { name: /For work/ })
+    .click({ timeout: 30_000 });
+  await dialog
+    .getByRole("button", { name: "Open workspace" })
+    .click({ timeout: 30_000 });
+  await dialog.waitFor({ state: "hidden", timeout: 30_000 });
+}
+
 interface Readback {
   kind: string;
   key: string;
@@ -750,6 +779,7 @@ async function main() {
     });
     await page.setViewportSize({ width: 1280, height: 800 });
     let signingIn = true;
+    let settingUp = false;
     if (readOnlyMode) {
       await context.route("**/*", (route) => {
         const request = route.request();
@@ -760,6 +790,7 @@ async function main() {
           origin,
           target.app,
           signingIn,
+          settingUp,
         )
           ? route.continue()
           : route.abort("blockedbyclient");
@@ -784,6 +815,16 @@ async function main() {
     await timed(signInLabel, () => signIn(page));
     identityVerified = true;
     signingIn = false;
+    if (readOnlyMode && target.app === "content-2") {
+      settingUp = true;
+      try {
+        await timed("prepare first-run workspace", () =>
+          completeContentFirstRun(page),
+        );
+      } finally {
+        settingUp = false;
+      }
+    }
     await timed("open app", async () => {
       await page.goto(`${appBase}${target.path ?? "/"}`, {
         waitUntil: "domcontentloaded",
