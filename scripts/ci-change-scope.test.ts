@@ -4763,6 +4763,66 @@ test("runs the oracle ratchet only for changes that can alter test modes", () =>
   }
 });
 
+void test("shared visual candidates keep broad selectors until the lane planner verifies TSX", () => {
+  const css = "packages/design-system/css/parts/button.css";
+  const tokens =
+    "packages/design-system/src/tokens/files/themes/design.dark.tokens.json";
+  const toolkit = "packages/toolkit/src/styles.css";
+  const scopeFor = (paths: string[]) =>
+    classifyChangedPaths(paths, [], process.cwd(), [], [], {
+      regularEditsWithChangesetsOnly: true,
+    });
+  for (const paths of [
+    [css],
+    [tokens],
+    [toolkit],
+    [css, tokens, toolkit, ".changeset/align-input-slots.md"],
+  ]) {
+    const scope = scopeFor(paths);
+    assert.equal(scope.visualTestCandidate, true);
+    assert.equal(scope.checks.storybook_tests, true);
+    assert.equal(scope.checks.fast_tests, true);
+    assert.equal(scope.checks.typecheck, true);
+    assert.deepEqual(scope.workspaceFilters, workspaceFiltersForPaths(paths));
+    assert.ok(
+      scope.testWorkspaceFilters.includes(
+        paths.includes(css) || paths.includes(tokens)
+          ? "...{packages/design-system}"
+          : "...{packages/toolkit}",
+      ),
+    );
+  }
+  assert.deepEqual(classifyChangedPaths([css]).visualTestCandidate, false);
+  for (const other of [
+    "packages/toolkit/src/ui/base-ui/sidebar-search.test.tsx",
+    "packages/toolkit/src/editor/useCollabReconcile.ts",
+    "packages/design-system/src/tokens/source.ts",
+    "packages/design-system/src/tokens/files/other.json",
+    "packages/design-system/package.json",
+    "packages/toolkit/dev/fixture.css",
+    "templates/design/app/global.css",
+    "templates/content/actions/save.ts",
+    "pnpm-lock.yaml",
+    "scripts/ci-test-lanes.ts",
+  ]) {
+    assert.deepEqual(scopeFor([css, other]).visualTestCandidate, false, other);
+  }
+  const mixed = scopeFor([
+    css,
+    tokens,
+    "packages/toolkit/src/ui/base-ui/sidebar-search.tsx",
+    "templates/design/app/components/layout/DesignWorkspaceSection.tsx",
+    "templates/design/e2e/canvas-background.spec.ts",
+  ]);
+  assert.equal(mixed.visualTestCandidate, true);
+  assert.deepEqual(mixed.testWorkspaceFilters, [
+    "...{packages/design-system}",
+    "...{packages/toolkit}",
+    "...{templates/design}",
+    "!./community-templates/**",
+  ]);
+});
+
 void test("runs story tests for the stories, the source they render, and their config", () => {
   for (const path of [
     "packages/toolkit/dev/stories/components/button.stories.tsx",

@@ -1,11 +1,18 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  readFileSync,
+  readdirSync,
+  type Dirent,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
   GIT_DIFF_MAX_BUFFER,
+  VISUAL_TEST_PACKAGES,
   isDocsPath,
   isInstructionPath,
   isStandaloneE2eRunner,
@@ -245,8 +252,20 @@ function resolveTestPackages(all: Pkg[], filters: string[] | undefined): Pkg[] {
     }),
   );
   const packages = all.filter((pkg) => selectedNames.has(pkg.name));
-
+  assertVisualTestPackages(filters, packages);
   return packages;
+}
+
+export function assertVisualTestPackages(
+  filters: readonly string[],
+  packages: readonly { name: string }[],
+): void {
+  for (const name of VISUAL_TEST_PACKAGES) {
+    if (!filters.includes(name)) continue;
+    if (!packages.some((pkg) => pkg.name === name)) {
+      throw new Error(`Missing shared visual test package: ${name}`);
+    }
+  }
 }
 
 function weighPackages(pkgs: readonly Pkg[]): WeightedPkg[] {
@@ -472,7 +491,7 @@ function countTestFiles(dir: string): number {
   const stack = [path.join(ROOT, dir)];
   while (stack.length > 0) {
     const cur = stack.pop()!;
-    let entries: ReturnType<typeof readdirSync>;
+    let entries: Dirent[];
     try {
       entries = readdirSync(cur, { withFileTypes: true });
     } catch {
@@ -813,16 +832,28 @@ function summarize(
   console.error(md);
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const filters = readTargetedFilters();
   const targeted = filters !== undefined;
+  const baseSha = process.env.CI_BASE_SHA;
+  if (targeted && !baseSha)
+    throw new Error("CI_BASE_SHA is required when targeted tests are planned");
+  let visual: string[] | undefined;
+  if (filters && baseSha && process.argv.includes("--verify-visual=true")) {
+    const { verifiedVisualFilters } = await import("./ci-visual-tests.ts");
+    visual = verifiedVisualFilters(baseSha, "HEAD", filters);
+  }
+  const includesDesign = visual?.includes("...{templates/design}");
+  const laneCount = visual ? Math.min(LANES, includesDesign ? 6 : 3) : LANES;
   const all = discoverTestPackages(targeted);
   const minimums = readPackageShardMinimums(
     process.env.CI_MIN_PACKAGE_SHARDS,
     all,
-    LANES,
+    laneCount,
   );
-  const selected = resolveTestPackages(all, filters);
+  const selected = resolveTestPackages(all, visual ?? filters);
+  if (includesDesign && !selected.some((pkg) => pkg.name === "design"))
+    throw new Error("Missing Design consumer suite");
   const core = all.find((p) => p.name === CORE);
   const rest = selected.filter((p) => p.name !== CORE);
 
@@ -831,13 +862,7 @@ function main(): void {
   let coreMode: Lane["coreMode"] = "";
   let catalogContractApps = "";
   let lanes: Lane[];
-  if (targeted) {
-    const baseSha = process.env.CI_BASE_SHA;
-    if (!baseSha) {
-      throw new Error(
-        "CI_BASE_SHA is required when targeted tests are planned",
-      );
-    }
+  if (targeted && baseSha) {
     const changedPaths = readChangedPaths(baseSha);
     const fullCore = requiresFullCoreFastTests(changedPaths);
     coreMode = fullCore ? "full" : "changed";
@@ -855,7 +880,7 @@ function main(): void {
     coreFiles = coreTestFiles.length;
     lanes = partitionTargetedWeighted(
       weighPackages(rest),
-      LANES,
+      laneCount,
       coreFiles,
       coreMode,
       fullCore ? [] : coreTestFiles,
@@ -878,6 +903,10 @@ function main(): void {
     minimums,
   );
 
+  emit(
+    "visual_consumers",
+    visual ? (includesDesign ? "content-slides" : "design-content-slides") : "",
+  );
   emit("matrix", JSON.stringify({ include: lanes }));
   emit("has_tests", String(lanes.length > 0));
   emit(
@@ -892,5 +921,5 @@ if (
   process.argv[1] &&
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  main();
+  await main();
 }
