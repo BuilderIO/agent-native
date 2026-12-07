@@ -539,116 +539,116 @@ export function createCollabPlugin(
         const orgId = orgCtx?.orgId ?? undefined;
 
         return runWithRequestContext({ userEmail, orgId }, async () => {
-          const isWriteAction =
-            (action === "update" && method === "POST") ||
-            (action === "text" && method === "POST") ||
-            (action === "search-replace" && method === "POST") ||
-            (action === "json" && method === "POST") ||
-            (action === "patch" && method === "POST") ||
-            (action === "awareness" && method === "POST");
-
-          if (isWriteAction && event.context) {
-            event.context._collabMaxPayloadBytes = maxPayloadBytes;
-          }
-
-          let canEdit = true;
-          if (resourceType) {
-            const resourceId = resolveResourceId
-              ? await resolveResourceId(docId)
-              : docId;
-            if (!resourceId) {
-              if (action === "awareness" && method === "POST") {
-                const body =
-                  await readCollabBody<Record<string, unknown>>(event);
-                if (body?.state === null) {
-                  // Disposal can race resource deletion; no presence remains to clear.
-                  setResponseStatus(event, 204);
-                  return null;
-                }
-              }
-              setResponseStatus(event, 404);
-              return { error: "Not found" };
-            }
-            const isWrite =
+          try {
+            const isWriteAction =
               (action === "update" && method === "POST") ||
               (action === "text" && method === "POST") ||
               (action === "search-replace" && method === "POST") ||
               (action === "json" && method === "POST") ||
-              (action === "patch" && method === "POST");
+              (action === "patch" && method === "POST") ||
+              (action === "awareness" && method === "POST");
 
-            if (isWrite) {
-              const access = await assertAccess(
-                resourceType,
-                resourceId,
-                "editor",
-                undefined,
-                { skipResourceBody: true },
-              );
-              const resource = access.resource;
-              const awarenessScope: CollabAwarenessScope = {
-                resourceType,
-                resourceId,
-                ...(typeof resource.ownerEmail === "string"
-                  ? { owner: resource.ownerEmail }
-                  : {}),
-                ...(typeof resource.orgId === "string"
-                  ? { orgId: resource.orgId }
-                  : {}),
-              };
-              if (event.context) {
-                event.context._collabAwarenessScope = awarenessScope;
-              }
-            } else {
-              const access = await resolveAccess(
-                resourceType,
-                resourceId,
-                undefined,
-                { skipResourceBody: true },
-              );
-              if (!access) {
+            if (isWriteAction && event.context) {
+              event.context._collabMaxPayloadBytes = maxPayloadBytes;
+            }
+
+            let canEdit = true;
+            if (resourceType) {
+              const resourceId = resolveResourceId
+                ? await resolveResourceId(docId)
+                : docId;
+              if (!resourceId) {
+                if (action === "awareness" && method === "POST") {
+                  const body =
+                    await readCollabBody<Record<string, unknown>>(event);
+                  if (body?.state === null) {
+                    // Disposal can race resource deletion; no presence remains to clear.
+                    setResponseStatus(event, 204);
+                    return null;
+                  }
+                }
                 setResponseStatus(event, 404);
                 return { error: "Not found" };
               }
-              canEdit = roleSatisfies(access.role, "editor");
-              const resource = access.resource;
-              const awarenessScope: CollabAwarenessScope = {
-                resourceType,
-                resourceId,
-                ...(typeof resource.ownerEmail === "string"
-                  ? { owner: resource.ownerEmail }
-                  : {}),
-                ...(typeof resource.orgId === "string"
-                  ? { orgId: resource.orgId }
-                  : {}),
-              };
-              if (event.context) {
-                event.context._collabAwarenessScope = awarenessScope;
+              const isWrite =
+                (action === "update" && method === "POST") ||
+                (action === "text" && method === "POST") ||
+                (action === "search-replace" && method === "POST") ||
+                (action === "json" && method === "POST") ||
+                (action === "patch" && method === "POST");
+
+              if (isWrite) {
+                const access = await assertAccess(
+                  resourceType,
+                  resourceId,
+                  "editor",
+                  undefined,
+                  { skipResourceBody: true },
+                );
+                const resource = access.resource;
+                const awarenessScope: CollabAwarenessScope = {
+                  resourceType,
+                  resourceId,
+                  ...(typeof resource.ownerEmail === "string"
+                    ? { owner: resource.ownerEmail }
+                    : {}),
+                  ...(typeof resource.orgId === "string"
+                    ? { orgId: resource.orgId }
+                    : {}),
+                };
+                if (event.context) {
+                  event.context._collabAwarenessScope = awarenessScope;
+                }
+              } else {
+                const access = await resolveAccess(
+                  resourceType,
+                  resourceId,
+                  undefined,
+                  { skipResourceBody: true },
+                );
+                if (!access) {
+                  setResponseStatus(event, 404);
+                  return { error: "Not found" };
+                }
+                canEdit = roleSatisfies(access.role, "editor");
+                const resource = access.resource;
+                const awarenessScope: CollabAwarenessScope = {
+                  resourceType,
+                  resourceId,
+                  ...(typeof resource.ownerEmail === "string"
+                    ? { owner: resource.ownerEmail }
+                    : {}),
+                  ...(typeof resource.orgId === "string"
+                    ? { orgId: resource.orgId }
+                    : {}),
+                };
+                if (event.context) {
+                  event.context._collabAwarenessScope = awarenessScope;
+                }
               }
             }
-          }
 
-          if (event.context) event.context._collabAwarenessCanEdit = canEdit;
+            if (event.context) event.context._collabAwarenessCanEdit = canEdit;
 
-          if (isWriteAction) {
-            const contentLength = Number(
-              event.headers?.get?.("content-length") ?? NaN,
-            );
-            if (!isNaN(contentLength) && contentLength > maxPayloadBytes) {
-              setResponseStatus(event, 413);
-              return {
-                error: `Payload too large. Maximum is ${maxPayloadBytes} bytes.`,
-              };
+            if (isWriteAction) {
+              const contentLength = Number(
+                event.headers?.get?.("content-length") ?? NaN,
+              );
+              if (!isNaN(contentLength) && contentLength > maxPayloadBytes) {
+                setResponseStatus(event, 413);
+                return {
+                  error: `Payload too large. Maximum is ${maxPayloadBytes} bytes.`,
+                };
+              }
             }
-          }
 
-          const needsSeed =
-            (action === "state" && method === "GET") ||
-            (action === "update" && method === "POST") ||
-            (action === "text" && method === "POST") ||
-            (action === "search-replace" && method === "POST") ||
-            (action === "json" && (method === "GET" || method === "POST")) ||
-            (action === "patch" && method === "POST");
-          try {
+            const needsSeed =
+              (action === "state" && method === "GET") ||
+              (action === "update" && method === "POST") ||
+              (action === "text" && method === "POST") ||
+              (action === "search-replace" && method === "POST") ||
+              (action === "json" && (method === "GET" || method === "POST")) ||
+              (action === "patch" && method === "POST");
             if (needsSeed) await ensureDocumentSeeded(docId);
 
             if (action === "state" && method === "GET")
@@ -669,6 +669,8 @@ export function createCollabPlugin(
               return await postAwareness(event);
             if (action === "users" && method === "GET")
               return await getActiveUsers(event);
+            setResponseStatus(event, 404);
+            return { error: "Not found" };
           } catch (error) {
             const response = collabErrorResponse(
               event,
@@ -678,8 +680,6 @@ export function createCollabPlugin(
             if (response) return response;
             throw error;
           }
-          setResponseStatus(event, 404);
-          return { error: "Not found" };
         });
       }),
     );
