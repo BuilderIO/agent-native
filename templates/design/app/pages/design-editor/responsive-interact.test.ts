@@ -1,3 +1,5 @@
+// oracle-change(templates/design/app/components/design/editor/InteractZoomControl.test.tsx): the Interact zoom menu is removed because the preview always fits
+// oracle-change(templates/design/app/pages/design-editor/interact-zoom.test.ts): the zoom choices went with the Interact zoom menu; the fit zoom is covered by computeInteractZoomToFit here
 import { describe, expect, it } from "vitest";
 
 import {

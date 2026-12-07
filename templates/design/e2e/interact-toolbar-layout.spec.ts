@@ -463,6 +463,7 @@ test("screen picker, history, reload, device and theme drive the preview", async
     .toBe(402);
 });
 
+// oracle-change: the Theme row is Light | Dark only; Interact opens on the design as authored with the matching segment on, and there is no System to go back to
 test("Interact opens on the design as authored, Light and Dark force a scheme, and only Dark without dark styles asks the agent", async ({
   app,
   page,

@@ -67,6 +67,7 @@ test("the wheel, a pinch, a middle or Space drag and the zoom keys leave the Int
   ).toHaveAttribute("aria-pressed", "true");
 });
 
+// oracle-change: the zoom control is gone; the preview always fits, so this checks the fit for Responsive and for a rotated phone instead of chosen percentages
 test("the preview always fits: Responsive fills the space, a phone shows its own aspect, and Rotate turns it", async ({
   page,
 }) => {
