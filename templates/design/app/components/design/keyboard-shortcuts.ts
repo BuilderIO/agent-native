@@ -668,3 +668,49 @@ export function formatShortcutLabel(
     applePlatform ? "" : "+",
   );
 }
+
+const ACCESSIBLE_KEY_NAME_BY_TOKEN: Record<string, string> = {
+  alt: "alt",
+  arrowdown: "arrowDown",
+  arrowleft: "arrowLeft",
+  arrowright: "arrowRight",
+  arrowup: "arrowUp",
+  backspace: "backspace",
+  ctrl: "control",
+  delete: "delete",
+  enter: "enter",
+  shift: "shift",
+  tab: "tab",
+  "?": "questionMark",
+  "\\": "backslash",
+  "=": "equals",
+  "-": "minus",
+  "[": "leftBracket",
+  "]": "rightBracket",
+};
+
+export function formatAccessibleShortcut(
+  binding: string,
+  applePlatform: boolean,
+  t: (key: string) => string,
+) {
+  return binding
+    .split("+")
+    .map((rawToken) => {
+      const token = rawToken.toLowerCase();
+      if (token === "$mod") {
+        return t(
+          `designEditor.keyboardShortcuts.keys.${applePlatform ? "command" : "control"}`,
+        );
+      }
+      if (token === "alt" && applePlatform) {
+        return t("designEditor.keyboardShortcuts.keys.option");
+      }
+      const keyName = ACCESSIBLE_KEY_NAME_BY_TOKEN[token];
+      if (keyName) {
+        return t(`designEditor.keyboardShortcuts.keys.${keyName}`);
+      }
+      return rawToken.length === 1 ? rawToken.toLocaleUpperCase() : rawToken;
+    })
+    .join(" ");
+}

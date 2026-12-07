@@ -1,3 +1,4 @@
+import { openCommandMenu } from "@agent-native/toolkit/app/shared";
 import type { AgentShareDestination } from "@agent-native/toolkit/sharing";
 import {
   ButtonLink,
@@ -40,6 +41,7 @@ import { QuestionFlow } from "@/components/design/QuestionFlow";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
 import { DesignAccessState } from "@/components/DesignAccessState";
+import { DesignCommandMenu } from "@/components/DesignCommandMenu";
 import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndicator";
 import { useDesignViewers } from "@/hooks/use-design-viewers";
 import { useSpotlight } from "@/hooks/use-spotlight";
@@ -97,6 +99,7 @@ import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
 import { type EditorMode } from "./types";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
+import { editorCommands } from "./view/editor-commands";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
 import { InteractPickTag } from "./view/interact-pick-tag";
@@ -132,31 +135,7 @@ function getActiveFileId(file: { id: string } | undefined): string | undefined {
   return file?.id;
 }
 
-export function useDesignEditorView({
-  editorCore,
-  editorHistory,
-  editorGenerationAndAccess,
-  editorFilesAndSaving,
-  editorActiveScreenAndGeometry,
-  editorCanvasAndScreens,
-  editorLiveEditsAndPresence,
-  editorContentAndComponents,
-  editorToolsAndVectors,
-  editorSelectionAndStyles,
-  editorScreenChangeHandlers,
-  editorClipboard,
-  editorLayoutAndStructure,
-  editorEditCommands,
-  editorModes,
-  editorExportAndHandoff,
-  editorLayerModels,
-  editorScreenInspector,
-  editorLayerActions,
-  editorSourceAndSync,
-  editorScreenRendering,
-  canvasImagesReady,
-  bootLoading,
-}: {
+export function useDesignEditorView(editor: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -181,6 +160,31 @@ export function useDesignEditorView({
   canvasImagesReady: boolean;
   bootLoading: boolean;
 }) {
+  const {
+    editorCore,
+    editorHistory,
+    editorGenerationAndAccess,
+    editorFilesAndSaving,
+    editorActiveScreenAndGeometry,
+    editorCanvasAndScreens,
+    editorLiveEditsAndPresence,
+    editorContentAndComponents,
+    editorToolsAndVectors,
+    editorSelectionAndStyles,
+    editorScreenChangeHandlers,
+    editorClipboard,
+    editorLayoutAndStructure,
+    editorEditCommands,
+    editorModes,
+    editorExportAndHandoff,
+    editorLayerModels,
+    editorScreenInspector,
+    editorLayerActions,
+    editorSourceAndSync,
+    editorScreenRendering,
+    canvasImagesReady,
+    bootLoading,
+  } = editor;
   const {
     t,
     id,
@@ -717,6 +721,12 @@ export function useDesignEditorView({
         })
       : canRenderAuthenticatedShare);
   const nextStepShareActionEvent = "design:first-output-next-step-share";
+  const openShare = () =>
+    window.dispatchEvent(
+      new CustomEvent(nextStepShareActionEvent, {
+        detail: { tab: "share" },
+      }),
+    );
   const renderShareControl = (_dense: boolean, actionEvent?: string) => {
     if (hostEmbeddedEditor) return null;
     if (widgetEmbed) {
@@ -1173,6 +1183,15 @@ export function useDesignEditorView({
       data-design-editor
       className="relative flex h-full flex-col overflow-hidden bg-surface-canvas"
     >
+      <DesignCommandMenu
+        editorCommands={() =>
+          editorCommands(editor, {
+            alignDisabledReason,
+            changeMode: handleToolbarModeChange,
+            share: firstOutputActionsAvailable ? openShare : undefined,
+          })
+        }
+      />
       {id ? (
         <VisualEditWebMcp
           getPrompt={visualEditPromptResult}
@@ -1290,6 +1309,11 @@ export function useDesignEditorView({
                     onPen={announcingToolArmed(handlePenTool)}
                     onCommentPin={announcingToolArmed(handlePinToolToggle)}
                     canComment={canCommentDesign}
+                    onCommands={
+                      isSignedIn && !hostEmbeddedEditor && !widgetEmbed
+                        ? openCommandMenu
+                        : undefined
+                    }
                     onAskAgent={askAgent.onAskAgent}
                     askAgentActive={askAgent.askAgentActive}
                     onImage={askAgent.onImage}
@@ -1485,13 +1509,7 @@ export function useDesignEditorView({
             }),
           )
         }
-        onShareLink={() =>
-          window.dispatchEvent(
-            new CustomEvent(nextStepShareActionEvent, {
-              detail: { tab: "share" },
-            }),
-          )
-        }
+        onShareLink={openShare}
       />
 
       {commentsInSheet && editorToolsAndVectors.reviewCommentsPanelProps ? (

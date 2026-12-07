@@ -1186,7 +1186,14 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
   // oracle-change: Interact brings its own Select, Ask agent, Image, Comment and Capture controls (ENG-14611) in place of the Design tool groups; shapes live in the Frame group.
   await expect
     .poll(toolbarGroups)
-    .toEqual(["select", "ask-agent", "image", "comment", "capture"]);
+    .toEqual([
+      "select",
+      "ask-agent",
+      "image",
+      "comment",
+      "capture",
+      "commands",
+    ]);
   await modeButton(page, "edit").click();
   await expect(modeButton(page, "edit")).toHaveAttribute(
     "aria-pressed",
@@ -1200,7 +1207,16 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
     .toEqual(homeBox);
   await expect
     .poll(toolbarGroups)
-    .toEqual(["move", "frame", "text", "pen", "image", "ask-agent", "comment"]);
+    .toEqual([
+      "move",
+      "frame",
+      "text",
+      "pen",
+      "image",
+      "ask-agent",
+      "comment",
+      "commands",
+    ]);
 });
 
 test.describe("compact project title menu", () => {
