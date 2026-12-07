@@ -386,11 +386,10 @@ describe("a saved body read for a merge", () => {
           ends.push(pos + node.nodeSize - 1);
         }
       });
-      const end = ends.at(0);
-      if (end === undefined) {
+      if (ends.length === 0) {
         throw new Error(`Expected a block reading ${text}`);
       }
-      target.view.dispatch(target.state.tr.insertText(typed, end));
+      target.view.dispatch(target.state.tr.insertText(typed, ends[0]));
     }
 
     function heldIds(doc: PMNode) {
