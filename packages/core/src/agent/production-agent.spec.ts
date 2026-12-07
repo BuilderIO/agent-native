@@ -23933,6 +23933,14 @@ describe("runAgentLoop", () => {
           isError: false,
         }),
       );
+      const initialText = blankAfterTool
+        ? []
+        : [{ type: "text", text: "Looks up and to the right." }];
+      expect(
+        visibleEvents(events)
+          .filter((event) => event.type === "text" || event.type === "clear")
+          .slice(0, initialText.length + 1),
+      ).toEqual([...initialText, { type: "clear" }]);
       expect(events).toContainEqual({
         type: "tool_start",
         id: "query-1",

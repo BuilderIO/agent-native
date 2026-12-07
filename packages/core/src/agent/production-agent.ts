@@ -9752,7 +9752,9 @@ async function runAgentLoopInternal(opts: {
         try {
           guard = await opts.finalResponseGuard({
             messages,
-            requestText: finalResponseGuardRequestText,
+            ...(finalResponseGuardRequestText === undefined
+              ? {}
+              : { requestText: finalResponseGuardRequestText }),
             runStartedAt: budgetStartedAt,
             assistantContent: assistantContentForHistory,
             text: finalResponseDraftText,
