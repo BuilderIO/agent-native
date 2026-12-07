@@ -29,12 +29,24 @@ type DiffPart = { type: "equal" | "delete" | "insert"; text: string };
 const WHOLE_CLIP: Clip = { head: 72, tail: 24 };
 const CHANGED_CLIP: Clip = { head: 48, tail: 16 };
 const KEPT_CLIP: Clip = { head: 16, tail: 16 };
+const LINE_END_CLIP: Clip = { head: 0, tail: 40 };
 
 const SENTENCE_KEYS = {
   add: ["comments.suggestionAddText", "comments.suggestionAddParagraph"],
   remove: [
     "comments.suggestionRemoveText",
     "comments.suggestionRemoveParagraph",
+  ],
+} as const;
+
+const BREAK_KEYS = {
+  add: [
+    "comments.suggestionAddLineBreak",
+    "comments.suggestionAddParagraphBreak",
+  ],
+  remove: [
+    "comments.suggestionRemoveLineBreak",
+    "comments.suggestionRemoveParagraphBreak",
   ],
 } as const;
 
@@ -62,6 +74,12 @@ type Change =
       paragraph: boolean;
     }
   | {
+      kind: "break";
+      added: boolean;
+      runs: Run[];
+      paragraph: boolean;
+    }
+  | {
       kind: "format";
       runs: Run[];
       added: Format[];
@@ -81,6 +99,9 @@ const FORMAT_NAMES = {
 } as const;
 
 const BLOCK_SYNTAX = /^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>|```|\||<)/;
+const LINE_MARKERS =
+  /^(?:[\t ]*(?:#{1,6}[\t ]|[-*+][\t ]|\d+[.)][\t ]|>|\[[ xX]\][\t ]))*[\t ]*/;
+const FENCE_LINE = /^(?:`{3,}|~{3,})/;
 
 function letterDiff(removed: string, inserted: string) {
   const parts = suggestionDiffParts(removed, inserted);
@@ -342,6 +363,51 @@ function formattingChange(
     : null;
 }
 
+function lineBreakChange(
+  removed: string,
+  inserted: string,
+  { source, from }: SuggestionPresentationContext,
+): Extract<Change, { kind: "break" }> | null {
+  const shorter = Math.min(removed.length, inserted.length);
+  let lead = 0;
+  while (lead < shorter && removed[lead] === inserted[lead]) lead += 1;
+  let trail = 0;
+  while (
+    trail < shorter - lead &&
+    removed[removed.length - 1 - trail] ===
+      inserted[inserted.length - 1 - trail]
+  )
+    trail += 1;
+  const gone = removed.slice(lead, removed.length - trail);
+  const added = inserted.slice(lead, inserted.length - trail);
+  if ((gone && added) || !/^\n+$/.test(gone + added)) return null;
+  const end = source.slice(0, from + lead).trimEnd().length;
+  const lineStart = source.lastIndexOf("\n", end - 1) + 1;
+  const line: Run = {
+    text: source.slice(lineStart, end),
+    changed: false,
+    formatted: true,
+    context: { source, from: lineStart, to: end },
+    clip: LINE_END_CLIP,
+  };
+  const code = insideCode([line]);
+  const breaks = gone.length + added.length;
+  if (code && breaks > 1) return null;
+  const markers =
+    line.text.length -
+    line.text.replace(code ? /^[\t ]+/ : LINE_MARKERS, "").length;
+  const runs = runsBetween([line], markers, line.text.length);
+  const text = runs.map((run) => run.text).join("");
+  if (!text || (code ? FENCE_LINE : BLOCK_SYNTAX).test(text)) return null;
+  if (!presentable(runs)) return null;
+  return {
+    kind: "break",
+    added: !!added,
+    runs,
+    paragraph: !code && breaks > 1,
+  };
+}
+
 function operationChange(
   operation: Operations[number],
   { wordLevel, whole }: { wordLevel: boolean; whole: boolean },
@@ -377,6 +443,10 @@ function operationChange(
           to: anchor.from + nextText.length,
         }
       : undefined;
+  const lineBreak =
+    previousPresentation &&
+    lineBreakChange(previousText ?? "", nextText ?? "", previousPresentation);
+  if (lineBreak) return { change: lineBreak, narrowed: false };
   const widened =
     previousPresentation && nextPresentation && (previousText || nextText)
       ? wordsAround(
@@ -592,18 +662,17 @@ function Runs({
   shownLinks = () => side === "inserted",
 }: {
   runs: Run[];
-  side: "removed" | "inserted";
+  side: "removed" | "inserted" | "kept";
   whole: boolean;
   keepsWords?: boolean;
   shownLinks?: (url: string) => boolean;
 }) {
   return (
     <span
-      className={
-        side === "removed"
-          ? "text-muted-foreground"
-          : "text-[hsl(var(--suggestion))]"
-      }
+      className={cn(
+        side === "removed" && "text-muted-foreground",
+        side === "inserted" && "text-[hsl(var(--suggestion))]",
+      )}
       data-suggestion-change-text={side}
     >
       {runs.map((run, index) => (
@@ -742,21 +811,36 @@ export function SuggestionChange({
                       )}
                     </span>
                   ))
-              : fillSentence(
-                  t(SENTENCE_KEYS[change.kind][change.paragraph ? 1 : 0], {
-                    text: change.kind === "add" ? NEW : OLD,
-                  }),
-                  [
+              : change.kind === "break"
+                ? fillSentence(
+                    t(
+                      BREAK_KEYS[change.added ? "add" : "remove"][
+                        change.paragraph ? 1 : 0
+                      ],
+                      { text: OLD },
+                    ),
                     [
-                      change.kind === "add" ? NEW : OLD,
-                      <Runs
-                        runs={change.runs}
-                        side={change.kind === "add" ? "inserted" : "removed"}
-                        whole={whole}
-                      />,
+                      [
+                        OLD,
+                        <Runs runs={change.runs} side="kept" whole={whole} />,
+                      ],
                     ],
-                  ],
-                )}
+                  )
+                : fillSentence(
+                    t(SENTENCE_KEYS[change.kind][change.paragraph ? 1 : 0], {
+                      text: change.kind === "add" ? NEW : OLD,
+                    }),
+                    [
+                      [
+                        change.kind === "add" ? NEW : OLD,
+                        <Runs
+                          runs={change.runs}
+                          side={change.kind === "add" ? "inserted" : "removed"}
+                          whole={whole}
+                        />,
+                      ],
+                    ],
+                  )}
         </p>
       ))}
     </div>

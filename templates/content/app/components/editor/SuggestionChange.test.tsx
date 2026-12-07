@@ -19,6 +19,13 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "comments.suggestionFormat": "Format “{{text}}”: {{formats}}",
         "comments.suggestionRemoveFormat":
           "Remove formatting from “{{text}}”: {{formats}}",
+        "comments.suggestionAddLineBreak": "Add a line break after “{{text}}”",
+        "comments.suggestionRemoveLineBreak":
+          "Remove the line break after “{{text}}”",
+        "comments.suggestionAddParagraphBreak":
+          "Add a paragraph break after “{{text}}”",
+        "comments.suggestionRemoveParagraphBreak":
+          "Remove the paragraph break after “{{text}}”",
         "editor.bold": "Bold",
         "editor.italic": "Italic",
         "editor.link": "Link",
@@ -88,6 +95,43 @@ it("reads a deleted code line as the whole line", () => {
   const line = page.indexOf("\nconst unused");
   expect(sentence(edit(page, line, line + 18, ""), "delete_text")).toBe(
     "Remove “const unused = 1;”",
+  );
+});
+
+it("names a line break added or removed in code by the line before it", () => {
+  const page =
+    'Intro.\n\n```js\nconst name = "team";\n  const greeting = "hi";\n```';
+  const join = page.indexOf("\n  const greeting");
+  expect(sentence(edit(page, join, join + 1, ""), "delete_text")).toBe(
+    'Remove the line break after “const name = "team";”',
+  );
+  expect(sentence(edit(page, join - 1, join + 1, ";"), "delete_text")).toBe(
+    'Remove the line break after “const name = "team";”',
+  );
+  const split = page.indexOf(' = "hi"');
+  expect(sentence(edit(page, split, split, "\n"), "add_text_block")).toBe(
+    "Add a line break after “const greeting”",
+  );
+  const blank = page.indexOf("\n```", split);
+  expect(sentence(edit(page, blank, blank, "\n"), "insert_text")).toBe(
+    'Add a line break after “const greeting = "hi";”',
+  );
+  const long = `\`\`\`js\nconst message = "${"word ".repeat(20)}end";\nnext();\n\`\`\``;
+  const end = long.indexOf("\nnext");
+  const card = sentence(edit(long, end, end + 1, ""), "delete_text");
+  expect(card).toMatch(/^Remove the line break after “….*end";”$/);
+  expect(card).not.toContain("const message");
+});
+
+it("names a paragraph break added or removed after a paragraph", () => {
+  const page = "## Packing list\n\nThe bag is the size of a loaf.";
+  const join = page.indexOf("\n\n");
+  expect(sentence(edit(page, join, join + 2, ""), "delete_text")).toBe(
+    "Remove the paragraph break after “Packing list”",
+  );
+  const split = page.indexOf("of a loaf");
+  expect(sentence(edit(page, split, split, "\n\n"), "add_text_block")).toBe(
+    "Add a paragraph break after “The bag is the size”",
   );
 });
 
