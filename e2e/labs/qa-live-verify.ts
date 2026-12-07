@@ -25,6 +25,7 @@ import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
   correctReadOnlyQaStep,
+  runQaTargetAfterSetup,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
@@ -866,90 +867,97 @@ async function main() {
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
     });
-    if (readOnlyMode && target.app === "content-2") {
-      const firstRunSetup = {
-        required: false,
-        completed: false,
-        writesAllowed: false,
-      };
-      receipt.firstRunSetup = firstRunSetup;
-      await timed("content-2 first-run setup", async () => {
-        firstRunSetup.required = await contentFirstRunRequired(page);
-        if (!firstRunSetup.required) return;
-        firstRunSetup.writesAllowed = true;
-        onboardingWrites = true;
-        try {
-          await completeContentFirstRun(page);
-          firstRunSetup.completed = true;
-        } finally {
-          onboardingWrites = false;
+    await runQaTargetAfterSetup(
+      async () => {
+        if (readOnlyMode && target.app === "content-2") {
+          const firstRunSetup = {
+            required: false,
+            completed: false,
+            writesAllowed: false,
+          };
+          receipt.firstRunSetup = firstRunSetup;
+          await timed("content-2 first-run setup", async () => {
+            firstRunSetup.required = await contentFirstRunRequired(page);
+            if (!firstRunSetup.required) return;
+            firstRunSetup.writesAllowed = true;
+            onboardingWrites = true;
+            try {
+              await completeContentFirstRun(page);
+              firstRunSetup.completed = true;
+            } finally {
+              onboardingWrites = false;
+            }
+          });
         }
-      });
-    }
-    buildEvidence.before = await readQaBuildEvidence(
-      page,
-      appBase,
-      qaSlotEmail(),
-    );
-    if (buildEvidence.before) receipt.servedSha = buildEvidence.before.sha;
-    await shot(page, "before");
-    for (const [i, original] of (target.steps ?? []).entries()) {
-      const step = effectiveStep(original);
-      await timed(`step ${i + 1} ${JSON.stringify(step).slice(0, 120)}`, () =>
-        runStep(page, step),
-      );
-    }
-    if (target.sharedObject) {
-      await runSharedObject(browser, {
-        app: target.app,
-        appBase,
-        primaryPage: page,
-        slots: [slot, target.sharedObject.peerSlot],
-        email: qaSlotEmail,
-        signIn: signInWithQaEmailLink,
-        record: timed,
-        screenshot: shot,
-      });
-    }
-    if (!readOnlyMode && !target.sharedObject) {
-      let readback: Readback | undefined;
-      await timed("qa-tmp write + reload + read back", async () => {
-        const result = await writeAndReadBack(page);
-        cleanups.push(result.cleanup);
-        readback = result.readback;
-        if (!readback.apiAfterReload || readback.uiAfterReload === false) {
-          throw new Error(`read back failed ${JSON.stringify(readback)}`);
-        }
-      });
-      receipt.readback = readback;
-      vars.write = readback;
-    }
-    await shot(page, "after");
-    for (const [i, original] of (target.verify ?? []).entries()) {
-      const step = effectiveStep(original);
-      const beforeFocus =
-        provider === "browserbase" &&
-        target.app === "calendar-2" &&
-        "expectVisible" in step &&
-        step.expectVisible === ".calendar-settings-dialog:focus-within"
-          ? readCalendarSettingsFocus(page)
-          : undefined;
-      try {
-        await timed(
-          `verify ${i + 1} ${JSON.stringify(step).slice(0, 120)}`,
-          () => runStep(page, step),
+      },
+      async () => {
+        buildEvidence.before = await readQaBuildEvidence(
+          page,
+          appBase,
+          qaSlotEmail(),
         );
-      } catch (error) {
-        if (beforeFocus) {
-          const [before, afterFailure] = await Promise.all([
-            beforeFocus,
-            readCalendarSettingsFocus(page),
-          ]);
-          receipt.calendarSettingsFocus = { before, afterFailure };
+        if (buildEvidence.before) receipt.servedSha = buildEvidence.before.sha;
+        await shot(page, "before");
+        for (const [i, original] of (target.steps ?? []).entries()) {
+          const step = effectiveStep(original);
+          await timed(
+            `step ${i + 1} ${JSON.stringify(step).slice(0, 120)}`,
+            () => runStep(page, step),
+          );
         }
-        throw error;
-      }
-    }
+        if (target.sharedObject) {
+          await runSharedObject(browser, {
+            app: target.app,
+            appBase,
+            primaryPage: page,
+            slots: [slot, target.sharedObject.peerSlot],
+            email: qaSlotEmail,
+            signIn: signInWithQaEmailLink,
+            record: timed,
+            screenshot: shot,
+          });
+        }
+        if (!readOnlyMode && !target.sharedObject) {
+          let readback: Readback | undefined;
+          await timed("qa-tmp write + reload + read back", async () => {
+            const result = await writeAndReadBack(page);
+            cleanups.push(result.cleanup);
+            readback = result.readback;
+            if (!readback.apiAfterReload || readback.uiAfterReload === false) {
+              throw new Error(`read back failed ${JSON.stringify(readback)}`);
+            }
+          });
+          receipt.readback = readback;
+          vars.write = readback;
+        }
+        await shot(page, "after");
+        for (const [i, original] of (target.verify ?? []).entries()) {
+          const step = effectiveStep(original);
+          const beforeFocus =
+            provider === "browserbase" &&
+            target.app === "calendar-2" &&
+            "expectVisible" in step &&
+            step.expectVisible === ".calendar-settings-dialog:focus-within"
+              ? readCalendarSettingsFocus(page)
+              : undefined;
+          try {
+            await timed(
+              `verify ${i + 1} ${JSON.stringify(step).slice(0, 120)}`,
+              () => runStep(page, step),
+            );
+          } catch (error) {
+            if (beforeFocus) {
+              const [before, afterFailure] = await Promise.all([
+                beforeFocus,
+                readCalendarSettingsFocus(page),
+              ]);
+              receipt.calendarSettingsFocus = { before, afterFailure };
+            }
+            throw error;
+          }
+        }
+      },
+    );
   } catch (err) {
     const detail = err instanceof Error ? err.message : String(err);
     const signInFailed = steps.some(

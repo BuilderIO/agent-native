@@ -46,6 +46,14 @@ export function allowsReadOnlyQaRequest(
 
 export type RoleVisibleStep = { expectRoleVisible: "button"; name: string };
 
+export async function runQaTargetAfterSetup(
+  setup: () => Promise<void>,
+  runTarget: () => Promise<void>,
+): Promise<void> {
+  await setup();
+  await runTarget();
+}
+
 // Content-2's Ask AI entry is icon-only with an aria-label, so the text locator
 // can never match; map exactly that expectation to the accessible button.
 export function correctReadOnlyQaStep<S extends object>(

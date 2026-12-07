@@ -5,6 +5,7 @@ import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
   correctReadOnlyQaStep,
+  runQaTargetAfterSetup,
 } from "./qa-read-only.ts";
 
 await test("read-only QA allows authenticated workspace navigation and explicit GET actions", () => {
@@ -188,6 +189,32 @@ await test("read-only QA allows onboarding writes only during setup", () => {
     allows("content-2", "/_agent-native/auth/login", { signingIn: true }),
     true,
   );
+});
+
+await test("read-only QA waits for Content-2 setup before checking the editor", async () => {
+  const order: string[] = [];
+  let finishSetup!: () => void;
+  const setupGate = new Promise<void>((resolve) => {
+    finishSetup = resolve;
+  });
+  const target = runQaTargetAfterSetup(
+    async () => {
+      await setupGate;
+      order.push("setup complete");
+    },
+    async () => {
+      order.push('expectVisible: .ProseMirror[contenteditable="true"]');
+    },
+  );
+
+  await Promise.resolve();
+  assert.deepEqual(order, []);
+  finishSetup();
+  await target;
+  assert.deepEqual(order, [
+    "setup complete",
+    'expectVisible: .ProseMirror[contenteditable="true"]',
+  ]);
 });
 
 await test("read-only QA corrects only the Content-2 /home Ask AI text locator", () => {
