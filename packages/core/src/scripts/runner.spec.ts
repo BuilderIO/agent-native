@@ -28,6 +28,7 @@ vi.mock("../org/context.js", async (importOriginal) => {
 });
 
 import { defineAction } from "../action.js";
+import { devActionDiscoveryFilePath } from "../server/dev-action-discovery.js";
 import { openCliHandoff, runScript } from "./runner.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -69,6 +70,14 @@ const tsxCommand = tsxIsBinShim ? tsxCli : process.execPath;
 const tsxLeadingArgs = tsxIsBinShim ? [] : [tsxCli];
 const spawnTimeoutMs = 30_000;
 
+beforeEach(() => {
+  vi.stubEnv("DATABASE_URL", "pglite:./data/pglite");
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
 describe("runScript CLI approval", () => {
   const originalArgv = process.argv;
   const stdinTty = Object.getOwnPropertyDescriptor(process.stdin, "isTTY");
@@ -109,7 +118,6 @@ describe("runScript CLI approval", () => {
     if (stdoutTty) Object.defineProperty(process.stdout, "isTTY", stdoutTty);
     else delete (process.stdout as any).isTTY;
     vi.restoreAllMocks();
-    vi.unstubAllEnvs();
   });
 
   async function invoke(
@@ -528,9 +536,11 @@ describe("runScript package actions", () => {
         }
       `,
     );
-    fs.mkdirSync(path.join(tmpDir, ".agent-native"), { recursive: true });
+    const homeDir = path.join(tmpDir, "home");
+    const discoveryPath = devActionDiscoveryFilePath(tmpDir, homeDir);
+    fs.mkdirSync(path.dirname(discoveryPath), { recursive: true });
     fs.writeFileSync(
-      path.join(tmpDir, ".agent-native", "dev-server.json"),
+      discoveryPath,
       JSON.stringify({
         origin: "http://127.0.0.1:9488",
         pid: process.pid,
@@ -570,6 +580,7 @@ describe("runScript package actions", () => {
     }
     env.DATABASE_URL = databaseUrl;
     env.NODE_ENV = "development";
+    env.HOME = homeDir;
 
     const result = spawnSync(
       tsxCommand,

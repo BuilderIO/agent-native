@@ -4,9 +4,19 @@ import { z } from "zod";
 
 export default defineAction({
   description:
-    "Read the DSI plan/tier limit (current design-system count vs. the plan max, and whether code/GitHub indexing is allowed). Use before offering to create a design system, so a user already at their plan's cap sees the limit and an upgrade link instead of a generic failure after they try.",
+    "Read the Builder plan behind this workspace (free, pro or enterprise) and the link to manage it. The sidebar shows it as a badge; status is unavailable when Builder could not be reached.",
   schema: z.object({}),
+  outputSchema: z.object({
+    status: z.enum(["ok", "unavailable"]),
+    plan: z.string().nullable(),
+    current: z.number().nullable(),
+    max: z.number().nullable(),
+    atMax: z.boolean(),
+    codeIndexingAllowed: z.boolean(),
+    upgradeUrl: z.string().nullable(),
+  }),
   readOnly: true,
   http: { method: "GET" },
+  mcpTool: false,
   run: async () => fetchBuilderDesignSystemTierLimit(),
 });

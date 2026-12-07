@@ -1,5 +1,9 @@
 import { ActionContractError } from "@agent-native/core";
-import { defineAction, type ActionRunContext } from "@agent-native/core/action";
+import {
+  type ActionRunContext,
+  defineAction,
+  fail,
+} from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { agentTouchDocument } from "@agent-native/core/collab";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
@@ -16,6 +20,8 @@ import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { markdownWithWikiLinks } from "../server/lib/agent-wiki-links.js";
+import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
 import {
   documentEditAttribution,
   requireDocumentRequestActor,
@@ -27,7 +33,9 @@ import {
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import { recordDocumentHistoryTransition } from "../server/lib/document-history.js";
 import { nextDocumentUpdatedAt } from "../server/lib/document-updated-at.js";
+import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { syncPrivateMediaReferences } from "../server/lib/private-media-references.js";
 import { assertNoNewlySharedVideoIds } from "../server/lib/video-block-ids.js";
 import { CONTENT_LIVE_COPY_EDITS } from "../server/live-copy/binding.js";
@@ -57,9 +65,15 @@ import {
   assertEditableDocument,
   mutateDocumentBody,
 } from "./_document-edit-mutation.js";
-import { assertSourceAllowsPageEdit } from "./_document-source.js";
+import {
+  assertLocalFolderAllowsPageEdit,
+  assertSourceAllowsPageEdit,
+} from "./_document-source.js";
 import { editLinkedLocalDocumentThroughBrowser } from "./_linked-local-document-edit.js";
-import { NFM_CONTAINER_SYNTAX } from "./_nfm-syntax.js";
+import {
+  NFM_CONTAINER_SYNTAX,
+  NFM_INTERACTIVE_HTML_SYNTAX,
+} from "./_nfm-syntax.js";
 
 interface TextEdit {
   find: string;
@@ -106,7 +120,7 @@ const editDocumentSchema = z.object({
     .string()
     .optional()
     .describe(
-      "Opaque revision returned by get-document for the exact body being edited.",
+      "Opaque revision of the exact body being edited, from get-document, create-document or the previous edit's receipt.revisions.after. A receipt with outcome \"applied\" and readback.verified already confirms the saved body, so don't call get-document to check the edit; read the document again only after another outcome or an error.",
     ),
   idempotencyKey: z
     .string()
@@ -124,7 +138,7 @@ const editDocumentSchema = z.object({
     .describe(
       'Replacement text in single-edit mode; omit to delete the matched text (default: ""). ' +
         'NFM body: each line is a block; use <br> for hard breaks and <empty-block/> for empty paragraphs. Plain CommonMark blank lines are not preserved. No admonition/callout shorthand like "> [!TIP]" — use a <callout icon="💡"> block. ' +
-        NFM_CONTAINER_SYNTAX,
+        `${NFM_CONTAINER_SYNTAX} ${NFM_INTERACTIVE_HTML_SYNTAX}`,
     ),
   edits: textEditsSchema
     .optional()
@@ -141,6 +155,13 @@ const editDocumentSchema = z.object({
     .describe(
       "Exact NFM containing non-whitespace content, used only to initialize a literally empty document body; mutually exclusive with find, replace, and edits. Each line is a block; use <br> for hard breaks and <empty-block/> for empty paragraphs. " +
         NFM_CONTAINER_SYNTAX,
+    ),
+  wikiLinks: z
+    .boolean()
+    .optional()
+    .default(false)
+    .describe(
+      "Write [[Page name]], [[Page name|label]] and [[Page name#Heading]] in each replace (or initializeContent) as links, as create-document's wikiLinks does: to the page in this workspace with that title, imported file name or alias, or else as a greyed link that connects once that page arrives. find is matched as written.",
     ),
   contextPackId: z
     .string()
@@ -165,7 +186,7 @@ const externalEditDocumentSchema = editDocumentSchema.extend({
     .string()
     .min(1)
     .describe(
-      "Required. Opaque revision returned by get-document for the exact body being edited.",
+      "Required. Opaque revision of the exact body being edited, from get-document, create-document or the previous edit's receipt.revisions.after. A receipt with outcome \"applied\" and readback.verified already confirms the saved body, so don't call get-document to check the edit; read the document again only after another outcome or an error.",
     ),
   idempotencyKey: z
     .string()
@@ -301,7 +322,7 @@ async function editThroughLiveCopy(args: {
 
 export default defineAction({
   description:
-    "Edit an existing document's NFM with exact search-and-replace operations, or initialize a literally empty body with initializeContent. NFM uses one block per line, <br> for hard breaks, and <empty-block/> for empty paragraphs; plain CommonMark blank lines are not preserved. Every find string must match exactly once in the immutable base. First call get-document, then pass its baseRevision and a caller-generated idempotencyKey.",
+    "Edit an existing document's NFM with exact search-and-replace operations, or initialize a literally empty body with initializeContent. NFM uses one block per line, <br> for hard breaks (text between backticks is literal), and <empty-block/> for empty paragraphs; plain CommonMark blank lines are not preserved. Every find string must match exactly once in the immutable base. Pass baseRevision and a caller-generated idempotencyKey; an applied receipt needs no readback.",
   deferLoading: false,
   mcpTool: true,
   agentInputSchema: externalEditDocumentSchema,
@@ -329,7 +350,8 @@ export default defineAction({
       });
     };
     const id = args.id;
-    if (!id) throw new Error("--id is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
     const actor = requireDocumentRequestActor(ctx);
 
     const isAgentCaller =
@@ -369,6 +391,29 @@ export default defineAction({
     const access = await assertAccess("document", id, "editor");
     const existing = access.resource;
     assertSourceAllowsPageEdit(existing);
+    const requested = initializesBody
+      ? { initializeContent: args.initializeContent }
+      : { edits };
+    let initializeContent = args.initializeContent;
+    if (args.wikiLinks) {
+      const texts =
+        initializeContent !== undefined
+          ? [initializeContent]
+          : edits.map((edit) => edit.replace);
+      const linked = await markdownWithWikiLinks(
+        getDb(),
+        typeof existing.spaceId === "string" ? existing.spaceId : null,
+        texts,
+      );
+      if (initializeContent !== undefined) {
+        initializeContent = linked[0] ?? initializeContent;
+      } else {
+        edits = edits.map((edit, index) => ({
+          ...edit,
+          replace: linked[index] ?? edit.replace,
+        }));
+      }
+    }
     const isExternalCaller =
       ctx?.caller === "tool" ||
       ctx?.caller === "mcp" ||
@@ -398,6 +443,7 @@ export default defineAction({
         !id.startsWith("local-file:") &&
         !id.startsWith("local-folder:");
       if (isLinkedLocalSource) {
+        await assertLocalFolderAllowsPageEdit(existing);
         throw new ActionContractError(
           "Revisioned external edits are unavailable for linked-local documents because the source-file write cannot share the SQL receipt transaction.",
           {
@@ -407,7 +453,7 @@ export default defineAction({
         );
       }
       const mutation = initializesBody
-        ? { initializeContent: args.initializeContent as string }
+        ? { initializeContent: initializeContent as string }
         : { edits };
       measurement.settled = true;
       const result = await mutateDocumentBody({
@@ -415,6 +461,9 @@ export default defineAction({
         baseRevision: args.baseRevision,
         idempotencyKey: args.idempotencyKey,
         ...mutation,
+        ...(args.wikiLinks
+          ? { requestDigest: { wikiLinks: true, ...requested } }
+          : {}),
         creativeContextDigest: {
           contextPackId: args.contextPackId ?? null,
           contextModeOverride: args.contextModeOverride ?? null,
@@ -480,6 +529,7 @@ export default defineAction({
       return { applied: 0, total: edits.length, results };
     }
     assertNoNewlySharedVideoIds(existing.content, content);
+    assertInteractiveHtmlBlocks(ctx, existing.content, content);
 
     let linkedLocalPersistence:
       | {
@@ -563,6 +613,9 @@ export default defineAction({
         receipt.status !== "source-persisted/readback-pending"
       ) {
         countOutcome("refusal", "none", "local_source_refused");
+        if (receipt.status === "unavailable") {
+          await assertLocalFolderAllowsPageEdit(existing);
+        }
         return {
           applied: 0,
           total: edits.length,
@@ -653,6 +706,15 @@ export default defineAction({
           tx as unknown as ReturnType<typeof getDb>,
           { documentId: id, after: content, userEmail: actor },
         );
+        await syncAnalyticsChartCitations(
+          tx as unknown as ReturnType<typeof getDb>,
+          { documentId: id, before: existing.content ?? "", after: content },
+        );
+        await syncPageLinks(tx as unknown as ReturnType<typeof getDb>, {
+          documentId: id,
+          before: existing.content ?? "",
+          after: content,
+        });
         for (const field of primaryBlocksFields) {
           await persistBlocksFieldIdentity({
             db: tx as unknown as ReturnType<typeof getDb>,

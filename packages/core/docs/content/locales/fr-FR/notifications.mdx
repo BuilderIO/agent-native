@@ -331,6 +331,8 @@ export function HeaderBar() {
 
 Icône en forme de cloche avec badge non lu. En cliquant, vous ouvrez une liste déroulante des notifications récentes. Utilise des jetons sémantiques shadcn, s'adapte au thème clair/sombre du modèle hôte.
 
+Pour un menu de barre latérale, passez `variant="sidebar"` pour une ligne pleine largeur avec le nombre de non lues, et `collapsed` pour la barre latérale réduite qui n’affiche que l’icône. Ignorer une notification l’archive au lieu de la supprimer.
+
 Transmettez `browserNotifications` pour déclencher également les fenêtres contextuelles `new Notification(...)` du système pour chaque nouvel élément non lu – utile lorsque l'onglet de l'utilisateur est en arrière-plan. La liste déroulante affiche une invite « Activer » jusqu'à ce que l'utilisateur accorde l'autorisation ; les doublons sont évités par identifiant via le champ Notification `tag`.
 
 ## Outils d'agent {#agent-tools}
@@ -341,6 +343,8 @@ Un seul outil `manage-notifications` est enregistré dans chaque modèle. Le par
 | ------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | `send`  | `severity` (obligatoire), `title` (obligatoire), `body`, `metadataJson`, `channels` | Envoyer une notification à la boîte de réception de l'utilisateur et aux chaînes enregistrées |
 | `list`  | `unreadOnly`, `limit` (max 200, 20 par défaut)                                      | Répertorier les notifications récentes pour le contexte                                       |
+
+Pour archiver une notification, appelez l’action `archive-notification` avec un `id` issu de `list`. Le menu des notifications utilise la même action quand quelqu’un en ignore une ; la notification est conservée, pas supprimée.
 
 Les automatisations (voir [Automations](/docs/automations)) peuvent appeler `manage-notifications` avec `action=send` dans leur corps — il s'agit du modèle canonique pour transformer un événement externe en une alerte visible par l'utilisateur.
 

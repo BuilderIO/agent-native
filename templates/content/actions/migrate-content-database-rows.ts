@@ -7,8 +7,15 @@ import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
+import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { chunks } from "./_batch-utils.js";
+import {
+  assertNoColumnRuleOn,
+  toColumnRuleDefinition,
+} from "./_column-rules.js";
 import {
   lockContentDatabaseMutation,
   touchContentDatabase,
@@ -28,6 +35,7 @@ import {
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
 import { assertAgentsMayEditPagesText } from "./_document-agent-lock.js";
 import { flushOpenDocumentEditorToSql } from "./_document-flush.js";
+import { assertLocalFolderAllowsPagesEdit } from "./_document-source.js";
 
 const validateSchema = z.object({
   phase: z.literal("validate"),
@@ -213,6 +221,7 @@ export async function runMigration(
         validatePlan(
           args.plan,
           await snapshotMigration(tx, args.plan.databaseId),
+          { ctx },
         );
         return null;
       });
@@ -402,12 +411,13 @@ export async function runMigration(
             validatePlan(
               args.plan,
               await snapshotMigration(tx, args.plan.databaseId),
+              { ctx },
             );
             await flushMigrationDocuments(args.plan.rows);
           }
         }
         const snapshot = await snapshotMigration(tx, args.plan.databaseId);
-        validatePlan(args.plan, snapshot);
+        validatePlan(args.plan, snapshot, { ctx });
         const preDigest = snapshotDigest(snapshot);
         const orderedIds = snapshot.rows.map((row: any) => ({
           itemId: row.item.id,
@@ -739,8 +749,16 @@ export async function runMigration(
           priors.map((prior) => prior.documentId),
           ctx,
         );
+        await assertLocalFolderAllowsPagesEdit(
+          tx as unknown as ReturnType<typeof getDb>,
+          priors.map((prior) => prior.documentId),
+        );
         for (const prior of priors) {
           const version = versions.get(prior.versionId)!;
+          const [applied] = await tx
+            .select({ content: schema.documents.content })
+            .from(schema.documents)
+            .where(eq(schema.documents.id, prior.documentId));
           const restoredRows = await tx
             .update(schema.documents)
             .set({
@@ -760,6 +778,18 @@ export async function runMigration(
             throw new Error(
               `Rollback row ${prior.documentId} changed concurrently.`,
             );
+          await syncAnalyticsChartCitations(
+            tx as unknown as ReturnType<typeof getDb>,
+            {
+              documentId: prior.documentId,
+              before: applied.content,
+              after: version.content,
+            },
+          );
+          await syncPageLinks(tx as unknown as ReturnType<typeof getDb>, {
+            documentId: prior.documentId,
+            after: version.content,
+          });
         }
         const ids = rollback.createdPropertyIds ?? [];
         if (ids.length) {
@@ -841,6 +871,10 @@ export async function runMigration(
         )
       )
         throw new Error("Legacy property is missing or unsafe to finalize.");
+      // A rule set since the plan was checked still holds its columns.
+      const ruleDefinitions = current.definitions.map(toColumnRuleDefinition);
+      for (const propertyId of legacyIds)
+        assertNoColumnRuleOn(ruleDefinitions, propertyId, "delete");
       if (legacyIds.length) {
         await tx
           .delete(schema.documentPropertyValues)
@@ -937,5 +971,10 @@ export default defineAction({
   mcpApp: { structuredContent: true },
   schema: safeOperationalSchema,
   audit: migrationAudit,
+  // Only apply writes rows; validate and verify read them.
+  changeResource: (input) =>
+    input.phase === "apply"
+      ? documentChangeResource(input.plan.databaseDocumentId)
+      : null,
   run: (args, ctx) => runMigration(args as MigrationInput, ctx),
 });

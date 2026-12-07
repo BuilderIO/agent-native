@@ -23,6 +23,7 @@ async function listVersions(page: Page, designId: string) {
       id: string;
       source: string;
       fileCount: number;
+      screenCount: number;
     }>;
   };
 }
@@ -66,9 +67,7 @@ async function overviewScreenIds(page: Page): Promise<string[]> {
     .locator('[role="treeitem"][aria-level="1"]')
     .evaluateAll((rows) =>
       rows.flatMap((row) => {
-        const id = row
-          .querySelector<HTMLElement>("[data-layer-row-button]")
-          ?.getAttribute("data-layer-node-id");
+        const id = row.getAttribute("data-layer-node-id");
         return id ? [id] : [];
       }),
     );
@@ -80,9 +79,7 @@ async function selectedOverviewScreenIds(page: Page): Promise<string[]> {
     .locator('[role="treeitem"][aria-level="1"][aria-selected="true"]')
     .evaluateAll((rows) =>
       rows.flatMap((row) => {
-        const id = row
-          .querySelector<HTMLElement>("[data-layer-row-button]")
-          ?.getAttribute("data-layer-node-id");
+        const id = row.getAttribute("data-layer-node-id");
         return id ? [id] : [];
       }),
     );
@@ -94,7 +91,7 @@ async function openHistory(page: Page): Promise<void> {
   await expect(page.getByRole("heading", { name: "History" })).toBeVisible();
 }
 
-test("an editor checkpoint survives reopening the editor, and restoring it brings Home back with its id and content and leaves the URL screen intact", async ({
+test("an editor checkpoint survives reopening the editor, and restores Home after its filename is reused while preserving the URL screen", async ({
   app,
   page,
 }) => {
@@ -156,27 +153,81 @@ test("an editor checkpoint survives reopening the editor, and restoring it bring
   await expect
     .poll(async () =>
       (await listVersions(page, designId)).versions.some(
-        (version) => version.source === "editor" && version.fileCount === 3,
+        (version) =>
+          version.source === "editor" &&
+          version.fileCount === 3 &&
+          version.screenCount === 2,
       ),
     )
     .toBe(true);
   await app.settled();
 
   await page.goto("about:blank");
+  await postAction(page, "create-file", {
+    designId,
+    filename: "index.html",
+    fileType: "html",
+    content: HOME_HTML.replace(/Home/g, "Replacement"),
+  });
+  const replacementId = await fileIdByFilename(page, designId, "index.html");
+  expect(replacementId).not.toBe(homeId);
   await resetPersistedCanvasState(page);
   await openEditor(page, designId);
   await expect(layerRow(page, "Second")).toHaveCount(1);
-  await expect(layerRow(page, "Home")).toHaveCount(0);
+  await expect.poll(() => overviewScreenIds(page)).toContain(replacementId);
   await openHistory(page);
   await page
     .getByRole("button")
-    .filter({ hasText: /3 screens/ })
+    .filter({ hasText: /2 pages/ })
     .first()
     .click();
-  await page.getByRole("button", { name: "Restore this version" }).click();
+  const restoreButton = page.getByRole("button", {
+    name: "Restore this version",
+  });
+  await expect(restoreButton).toBeEnabled();
+  let releaseReadback!: () => void;
+  const readbackGate = new Promise<void>((resolve) => {
+    releaseReadback = resolve;
+  });
+  let restoreRequests = 0;
+  let readbackHeld = false;
+  await page.route("**/_agent-native/actions/**", async (route) => {
+    const request = route.request();
+    const { pathname } = new URL(request.url());
+    if (pathname.endsWith("/restore-design-version")) restoreRequests++;
+    const batch = pathname.endsWith("/get-actions-batch")
+      ? request.postData()
+      : null;
+    if (
+      restoreRequests > 0 &&
+      (pathname.endsWith("/list-design-versions") ||
+        (batch?.includes('"list-design-versions"') &&
+          !batch.includes('"get-design-version"')))
+    ) {
+      readbackHeld = true;
+      await readbackGate;
+    }
+    await route.continue();
+  });
+  const postRestore = page.waitForResponse((response) =>
+    new URL(response.url()).pathname.endsWith("/restore-design-version"),
+  );
+  try {
+    await restoreButton.click();
+    expect((await postRestore).ok()).toBe(true);
+    await expect.poll(() => readbackHeld).toBe(true);
+    await expect(
+      page.locator(`[data-layer-row-button][data-layer-node-id="${homeId}"]`),
+    ).toHaveCount(1);
+    await expect(page.getByText("index.html", { exact: true })).toBeVisible();
+    await expect(restoreButton).toBeDisabled();
+  } finally {
+    releaseReadback();
+  }
   await expect(page.getByText("Version restored")).toBeVisible({
     timeout: 15_000,
   });
+  expect(restoreRequests).toBe(1);
   await expect(layerRow(page, "Home")).toHaveCount(1, { timeout: 15_000 });
   await app.settled();
 
@@ -245,16 +296,13 @@ test("multi-screen delete uses one durable checkpoint, Undo, and redo", async ({
   await expect(screens).toHaveCount(3);
   const screenIdsBeforeDelete = await overviewScreenIds(page);
   expect(screenIdsBeforeDelete).toHaveLength(3);
-  await screens.nth(0).locator("[data-layer-row-button]").click();
+  await screens.nth(0).click();
   await page.keyboard.press(
     `${process.platform === "darwin" ? "Meta" : "Control"}+A`,
   );
-  await screens
-    .nth(2)
-    .locator("[data-layer-row-button]")
-    .click({
-      modifiers: [process.platform === "darwin" ? "Meta" : "Control"],
-    });
+  await screens.nth(2).click({
+    modifiers: [process.platform === "darwin" ? "Meta" : "Control"],
+  });
   await expect(screens.nth(0)).toHaveAttribute("aria-selected", "true");
   await expect(screens.nth(1)).toHaveAttribute("aria-selected", "true");
   await expect(screens.nth(2)).toHaveAttribute("aria-selected", "false");

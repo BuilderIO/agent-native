@@ -1,4 +1,5 @@
 export * from "./BuilderConnectCard.js";
+export * from "./GoogleServicesCard.js";
 export * from "./ProviderReadinessBadge.js";
 export * from "./SetupConnectionsPage.js";
 

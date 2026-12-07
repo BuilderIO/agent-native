@@ -1,3 +1,7 @@
+import {
+  observeNavigationCommand,
+  withoutWriteObservation,
+} from "../action-frame.js";
 import { getAppConfig } from "../app-config/index.js";
 import { getDbExec, isLocalDatabase, type DbExec } from "../db/client.js";
 import {
@@ -5,11 +9,23 @@ import {
   ensureIndexExists,
   ensureTableExists,
 } from "../db/ddl-guard.js";
+import {
+  holdsLease,
+  leaseHeldSql,
+  LeaseLostError,
+  type Lease,
+} from "../db/leases.js";
+import { sql, type SqlFragment } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import type { StoreWriteOptions } from "../settings/store.js";
 import { assertNoInlineImageBytes } from "../shared/inline-bytes.js";
 import { emitAppStateChange, emitAppStateDelete } from "./emitter.js";
+import {
+  AgentNavigationRefusedError,
+  evaluateNavigateWrite,
+  navigationKeyForCommandKey,
+} from "./navigate-write-guard.js";
 
 const MAX_HOSTED_APP_STATE_VALUE_BYTES = 1024 * 1024;
 
@@ -146,6 +162,28 @@ export async function appStateGetMany(
   return values;
 }
 
+async function assertNavigateWriteAllowedForSession(
+  sessionId: string,
+  key: string,
+  value: Record<string, unknown>,
+): Promise<void> {
+  const refusal = evaluateNavigateWrite(key, value);
+  if (!refusal) return;
+  let currentView: Record<string, unknown> | null = null;
+  if (refusal.reason !== "read-only-action") {
+    const navKey = navigationKeyForCommandKey(key);
+    if (navKey) {
+      currentView = await withoutWriteObservation(() =>
+        appStateGet(sessionId, navKey),
+      );
+    }
+  }
+  throw new AgentNavigationRefusedError(refusal.message, {
+    reason: refusal.reason,
+    currentView,
+  });
+}
+
 /**
  * Stores `value` under `key`. With an `order`, a write older than the last one
  * applied to the row from the same writer is skipped (see AppStateWriteOrder):
@@ -157,6 +195,7 @@ export async function appStatePut(
   value: Record<string, unknown>,
   options?: AppStateWriteOptions,
 ): Promise<void> {
+  await assertNavigateWriteAllowedForSession(sessionId, key, value);
   const serialized = serializeAppStateValue(key, value);
   await ensureTable();
   const client = getDbExec();
@@ -175,6 +214,7 @@ export async function appStatePut(
     });
     if (result.rowsAffected === 0) return;
   }
+  observeNavigationCommand(key);
   emitAppStateChange(key, options?.requestSource, sessionId);
 }
 
@@ -206,27 +246,44 @@ export async function appStateDelete(
   return deleted;
 }
 
+export interface AppStateCompareAndSetOptions extends StoreWriteOptions {
+  /**
+   * Writes only while this lease is still held, and throws `LeaseLostError`
+   * when the write changed nothing because it ran out.
+   */
+  lease?: Lease;
+}
+
 export async function appStateCompareAndSet(
   sessionId: string,
   key: string,
   expectedValue: Record<string, unknown> | null,
   nextValue: Record<string, unknown> | null,
-  options?: StoreWriteOptions,
+  options?: AppStateCompareAndSetOptions,
 ): Promise<boolean> {
+  if (nextValue) {
+    await assertNavigateWriteAllowedForSession(sessionId, key, nextValue);
+  }
   if (nextValue !== null) serializeAppStateValue(key, nextValue);
   await ensureTable();
   const client = getDbExec();
+  const lease = options?.lease;
   const changed = await executeAppStateCompareAndSet(
     client,
     sessionId,
     key,
     expectedValue,
     nextValue,
+    lease ? leaseHeldSql(lease) : undefined,
   );
+  if (!changed && lease && !(await holdsLease(lease))) {
+    throw new LeaseLostError(lease);
+  }
   if (changed) {
     if (nextValue === null) {
       emitAppStateDelete(key, options?.requestSource, sessionId);
     } else {
+      observeNavigationCommand(key);
       emitAppStateChange(key, options?.requestSource, sessionId);
     }
   }
@@ -247,12 +304,14 @@ async function executeAppStateCompareAndSet(
   key: string,
   expectedValue: Record<string, unknown> | null,
   nextValue: Record<string, unknown> | null,
+  guard?: SqlFragment,
 ): Promise<boolean> {
   const statement = buildAppStateCompareAndSetStatement(
     sessionId,
     key,
     expectedValue,
     nextValue,
+    guard ?? sql`TRUE`,
   );
   const result = await client.execute(statement);
   return result.rowsAffected > 0;
@@ -263,33 +322,27 @@ function buildAppStateCompareAndSetStatement(
   key: string,
   expectedValue: Record<string, unknown> | null,
   nextValue: Record<string, unknown> | null,
-): { sql: string; args: unknown[] } {
+  guard: SqlFragment,
+): SqlFragment {
+  const session = sql.value(sessionId);
+  const stateKey = sql.value(key);
   if (expectedValue === null) {
     if (nextValue === null) {
       throw new Error(
         "Application state CAS cannot replace absence with absence.",
       );
     }
-    const next = serializeAppStateValue(key, nextValue);
-    return {
-      sql: `INSERT INTO application_state (session_id, key, value, updated_at) SELECT ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM application_state WHERE session_id = ? AND key = ?) ON CONFLICT (session_id, key) DO NOTHING`,
-      args: [sessionId, key, next, Date.now(), sessionId, key],
-    };
+    const next = sql.value(serializeAppStateValue(key, nextValue));
+    return sql`INSERT INTO application_state (session_id, key, value, updated_at) SELECT ${session}, ${stateKey}, ${next}, ${sql.value(Date.now())} WHERE NOT EXISTS (SELECT 1 FROM application_state WHERE session_id = ${session} AND key = ${stateKey}) AND ${guard} ON CONFLICT (session_id, key) DO NOTHING`;
   }
 
-  const expected = JSON.stringify(expectedValue);
+  const expected = sql.value(JSON.stringify(expectedValue));
   if (nextValue === null) {
-    return {
-      sql: `DELETE FROM application_state WHERE session_id = ? AND key = ? AND value = ?`,
-      args: [sessionId, key, expected],
-    };
+    return sql`DELETE FROM application_state WHERE session_id = ${session} AND key = ${stateKey} AND value = ${expected} AND ${guard}`;
   }
 
-  const next = serializeAppStateValue(key, nextValue);
-  return {
-    sql: `UPDATE application_state SET value = ?, updated_at = ? WHERE session_id = ? AND key = ? AND value = ?`,
-    args: [next, Date.now(), sessionId, key, expected],
-  };
+  const next = sql.value(serializeAppStateValue(key, nextValue));
+  return sql`UPDATE application_state SET value = ${next}, updated_at = ${sql.value(Date.now())} WHERE session_id = ${session} AND key = ${stateKey} AND value = ${expected} AND ${guard}`;
 }
 
 function serializeAppStateValue(
@@ -314,6 +367,11 @@ export async function appStateCompareAndSetMany(
   operations: readonly AppStateCompareAndSetOperation[],
   options?: StoreWriteOptions,
 ): Promise<boolean> {
+  for (const { key, nextValue } of operations) {
+    if (nextValue) {
+      await assertNavigateWriteAllowedForSession(sessionId, key, nextValue);
+    }
+  }
   if (operations.length === 0) return true;
   const keys = new Set(operations.map(({ key }) => key));
   if (keys.size !== operations.length) {
@@ -353,6 +411,7 @@ export async function appStateCompareAndSetMany(
     if (nextValue === null) {
       emitAppStateDelete(key, options?.requestSource, sessionId);
     } else {
+      observeNavigationCommand(key);
       emitAppStateChange(key, options?.requestSource, sessionId);
     }
   }

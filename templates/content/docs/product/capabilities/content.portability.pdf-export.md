@@ -27,9 +27,10 @@ evidence:
   [
     "../../../shared/document-export.ts",
     "../../../shared/document-export.spec.ts",
+    "../../../server/lib/document-pdf.spec.ts",
   ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # PDF export
@@ -65,7 +66,7 @@ Given a supported Page contains an interactive Block without a print equivalent,
 
 ## Current evidence
 
-Implementation evidence: `shared/document-export.ts` and `shared/document-export.spec.ts` cover current document export machinery. Donor evidence does not yet prove all block fidelity, access closure, or interface-level PDF behavior, so this record remains `in_progress`.
+`shared/document-export.ts` and `shared/document-export.spec.ts` cover current document export machinery. A page can now also be rendered as a PDF file on the server, laid out from the editor's own parse of the document, and Mail attaches a page as that PDF through a read-only Action other apps call as the signed-in person; `server/lib/document-pdf.spec.ts` covers the layout. This does not yet prove every block's fidelity, access closure for embedded content, or interface-level PDF behavior, so this record remains `in_progress`.
 
 ## Proof plan
 

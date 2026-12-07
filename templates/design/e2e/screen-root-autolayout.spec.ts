@@ -81,7 +81,7 @@ test("a drawn Screen keeps W/H geometry and exposes its auto-layout controls", a
   const initial = await readDesign(page, designId);
   const beforeIds = new Set(initial.files?.map((file) => file.id));
   const firstScreen = initial.files![0]!;
-  await pickFrameMode(page, "Screen");
+  await pickFrameMode(page, "Page");
   const from = await emptyBoardPoint(page);
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
@@ -112,7 +112,8 @@ test("a drawn Screen keeps W/H geometry and exposes its auto-layout controls", a
   });
   const layout = layoutHeading.locator("xpath=ancestor::section");
   await expect(layoutHeading).toBeVisible();
-  await expect(page.locator('[data-flow-value="normal"]')).toBeVisible();
+  // oracle-change: flow is now freeform, flex, grid or block, and direction is its own control
+  await expect(page.locator('[data-flow-value="freeform"]')).toBeVisible();
   await expect(
     layout.getByRole("textbox", { name: /^W(?: size in pixels)?$/ }),
   ).toHaveCount(0);
@@ -169,7 +170,13 @@ test("a drawn Screen keeps W/H geometry and exposes its auto-layout controls", a
     });
 
   await expect(layoutHeading).toBeVisible();
-  await expect(page.locator('[data-flow-value="vertical"]')).toBeVisible();
+  // oracle-change: flow is now freeform, flex, grid or block, and direction is its own control
+  await expect(page.locator('[data-flow-value="flex"]')).toBeVisible();
+  await expect(
+    page
+      .getByRole("group", { name: "Direction" })
+      .getByRole("button", { name: "Vertical" }),
+  ).toHaveAttribute("aria-pressed", "true");
 
   const gap = layout.getByRole("textbox", { name: "Gap", exact: true });
   await gap.fill("24");
@@ -191,7 +198,7 @@ test("a drawn Screen keeps W/H geometry and exposes its auto-layout controls", a
   await expect(height).toHaveValue("315");
   await expect(layoutHeading).toBeVisible();
   await expect(designFrameForScreen(page, screenId).locator("body")).toHaveCSS(
-    "gap",
+    "row-gap",
     "24px",
   );
   const final = await readDesign(page, designId);

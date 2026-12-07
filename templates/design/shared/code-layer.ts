@@ -17,9 +17,14 @@ import { parseCssColorExtended } from "./color-utils";
 import {
   linkedComponentRootForNode,
   COMPONENT_ID_ATTR,
+  COMPONENT_NAME_ATTR,
+  COMPONENT_REF_ATTR,
+  COMPONENT_PROP_PREFIX,
+  componentSelectionTone,
   isComponentInstance,
   instanceFromNode,
   type ComponentInstance,
+  type ComponentSelectionTone,
 } from "./component-model";
 import type { TailwindBreakpointPrefix } from "./design-state.js";
 import {
@@ -172,7 +177,6 @@ export type VisualStyleProperty =
   | "background-size"
   | "background-repeat"
   | "background-position"
-  | "background-clip"
   | "-webkit-background-clip"
   | "-webkit-box-orient"
   | "-webkit-line-clamp"
@@ -421,6 +425,7 @@ export interface CodeLayerTreeNode {
   type: CodeLayerTreeNodeType;
   isNativeTextPrimitive?: boolean;
   isComponent?: boolean;
+  selectionTone?: ComponentSelectionTone;
   tag: string;
   selector: string;
   detail: string;
@@ -679,6 +684,7 @@ interface ParsedAttribute {
 }
 
 interface ParsedElement {
+  sourceFingerprint: string;
   index: number;
   tag: string;
   start: number;
@@ -1502,9 +1508,8 @@ function dataAttributeRecord(element: ParsedElement): Record<string, string> {
 }
 
 function classList(element: ParsedElement): string[] {
-  return collapseWhitespace(attributeValue(element, "class") ?? "")
-    .split(" ")
-    .filter(Boolean);
+  const classes = collapseWhitespace(attributeValue(element, "class") ?? "");
+  return classes ? classes.split(" ") : [];
 }
 
 function parseStyle(value: string | null): Record<string, string> {
@@ -1937,6 +1942,8 @@ function parseHtmlElements(html: string): ParsedElement[] {
 
 function parseHtmlElementsUncached(html: string): ParsedElement[] {
   const elements: ParsedElement[] = [];
+  const elementsByIndex: ReadonlyArray<ParsedElement | undefined> = elements;
+  let rootSiblingCount = 0;
   const stack: number[] = [];
   const sameTypeCounts = new Map<string, number>();
   const tagRe =
@@ -2003,6 +2010,7 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
         ? findClosingTag(html, tag, match.index + raw.length)
         : null;
     const element: ParsedElement = {
+      sourceFingerprint: "",
       index,
       tag,
       start: match.index,
@@ -2021,16 +2029,21 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
       selfClosing,
       attributes: parseAttributes(raw, match.index),
       parentIndex,
-      childIndexes: [],
+      childIndexes: EMPTY_LAYER_VALUES,
       siblingIndex:
         parentIndex === undefined
-          ? elements.filter((item) => item.parentIndex === undefined).length
+          ? rootSiblingCount++
           : (elements[parentIndex]?.childIndexes.length ?? 0),
       nthOfType,
     };
     elements.push(element);
     if (parentIndex !== undefined) {
-      elements[parentIndex]?.childIndexes.push(index);
+      const parent = elementsByIndex[parentIndex];
+      if (parent) {
+        if (parent.childIndexes === EMPTY_LAYER_VALUES)
+          parent.childIndexes = [];
+        parent.childIndexes.push(index);
+      }
     }
     if (rawTextClose) {
       element.closeStart = rawTextClose.closeStart;
@@ -2189,10 +2202,46 @@ function nodeIdentityKey(source: CodeLayerSource): string {
   );
 }
 
+function parsedElementAt(
+  elements: readonly (ParsedElement | undefined)[],
+  index: number,
+): ParsedElement {
+  const element = elements[index];
+  if (!element)
+    throw new Error(`Projection references missing source element ${index}.`);
+  return element;
+}
+
+function fingerprintElements(html: string, elements: ParsedElement[]): void {
+  for (let index = elements.length - 1; index >= 0; index--) {
+    const element = parsedElementAt(elements, index);
+    if (element.sourceFingerprint) continue;
+    if (element.childIndexes.length === 0) {
+      element.sourceFingerprint = hashStable(
+        html.slice(element.start, element.end),
+      );
+      continue;
+    }
+    const parts: string[] = [];
+    let start = element.start;
+    for (const childIndex of element.childIndexes) {
+      const child = parsedElementAt(elements, childIndex);
+      parts.push(
+        hashStable(html.slice(start, child.start)),
+        child.sourceFingerprint,
+      );
+      start = child.end;
+    }
+    parts.push(hashStable(html.slice(start, element.end)));
+    element.sourceFingerprint = hashStable(parts.join("/"));
+  }
+}
+
 function nodeIdFor(
   element: ParsedElement,
   elements: ParsedElement[],
   source: CodeLayerSource,
+  structure: () => string,
 ): string {
   const sourceKey = nodeIdentityKey(source);
   const codeLayerId = stableSourceIdForElement(element);
@@ -2202,7 +2251,9 @@ function nodeIdFor(
   const id = attributeValue(element, "id");
   if (id) return `html:${hashStable(`${sourceKey}:id:${id}`)}`;
   const path = pathSelector(element, elements);
-  return `html:${hashStable(`${sourceKey}:${path}`)}`;
+  if (element.tag === "html" || element.tag === "body")
+    return `html:shell:${hashStable(`${sourceKey}:${path}`)}`;
+  return `html:path:${structure()}:${hashStable(`${sourceKey}:${path}`)}:${element.sourceFingerprint}`;
 }
 
 function stableSourceIdForElement(element: ParsedElement): string | null {
@@ -2217,7 +2268,10 @@ function stableSourceIdForElement(element: ParsedElement): string | null {
 // be mutated once built.
 const SHARED_NODE_PART_MAX = 50_000;
 const sharedStyleTokens = new Map<string, StyleToken>();
-const sharedInlineStyleTokenLists = new Map<string, StyleToken[]>();
+const sharedInlineStyleTokenLists = new WeakMap<
+  StyleDeclarationsRead,
+  StyleToken[]
+>();
 const sharedCapabilityLists = new Map<string, EditCapability[]>();
 
 function sharedNodePart<T>(
@@ -2235,37 +2289,62 @@ function sharedNodePart<T>(
 }
 
 function inlineStyleTokensFor(style: string): StyleToken[] {
-  return sharedNodePart(sharedInlineStyleTokenLists, style, () => {
-    const tokens: StyleToken[] = [];
-    const parsedInlineStyle = readStyleDeclarations(style);
-    for (const declaration of "invalid" in parsedInlineStyle
-      ? []
-      : effectiveStyleDeclarations(parsedInlineStyle)) {
-      const property = normalizeStyleProperty(declaration.prop);
-      if (!property) continue;
-      const value = styleDeclarationValue(declaration);
-      const token = `${declaration.prop}: ${value}`;
-      tokens.push(
-        sharedNodePart(sharedStyleTokens, `inline\n${token}`, () => ({
-          property,
-          value,
-          token,
-          source: "inline-style",
-          confidence: 0.95,
-        })),
-      );
-    }
-    return tokens;
-  });
+  const parsedInlineStyle = readStyleDeclarations(style);
+  const cached = sharedInlineStyleTokenLists.get(parsedInlineStyle);
+  if (cached) return cached;
+  const tokens: StyleToken[] = [];
+  for (const declaration of "invalid" in parsedInlineStyle
+    ? []
+    : effectiveStyleDeclarations(parsedInlineStyle)) {
+    const property = normalizeStyleProperty(declaration.prop);
+    if (!property) continue;
+    const value = styleDeclarationValue(declaration);
+    const token = `${declaration.prop}: ${value}`;
+    tokens.push(
+      sharedNodePart(sharedStyleTokens, `inline\n${token}`, () => ({
+        property,
+        value,
+        token,
+        source: "inline-style",
+        confidence: 0.95,
+      })),
+    );
+  }
+  sharedInlineStyleTokenLists.set(parsedInlineStyle, tokens);
+  return tokens;
 }
 
-function styleTokensFor(element: ParsedElement): StyleToken[] {
-  const inlineTokens = inlineStyleTokensFor(
-    attributeValue(element, "style") ?? "",
-  );
-  const tokens: StyleToken[] = [];
+interface ProjectedClassData {
+  classes: string[];
+  tokens: StyleToken[];
+}
 
-  const classValue = attributeValue(element, "class") ?? "";
+function projectedClassData(
+  element: ParsedElement,
+  byClass?: Map<string, ProjectedClassData>,
+): ProjectedClassData {
+  const value = attributeValue(element, "class") ?? "";
+  const cached = byClass?.get(value);
+  if (cached) return cached;
+  const data = {
+    classes: value ? classList(element) : EMPTY_LAYER_VALUES,
+    tokens: value ? classStyleTokensFor(value) : EMPTY_LAYER_VALUES,
+  };
+  byClass?.set(value, data);
+  return data;
+}
+
+function styleTokensFor(
+  element: ParsedElement,
+  classTokens: StyleToken[],
+): StyleToken[] {
+  const inline = inlineStyleTokensFor(attributeValue(element, "style") ?? "");
+  if (!classTokens.length) return inline;
+  return inline.length ? [...inline, ...classTokens] : classTokens;
+}
+
+function classStyleTokensFor(classValue: string): StyleToken[] {
+  const tokens: StyleToken[] = [];
   const groups = parseClassGroups(classValue);
 
   const propertyMap = new Map<
@@ -2344,7 +2423,7 @@ function styleTokensFor(element: ParsedElement): StyleToken[] {
     );
   }
 
-  return tokens.length === 0 ? inlineTokens : [...inlineTokens, ...tokens];
+  return tokens;
 }
 
 function utilityToStyleProperty(
@@ -2580,18 +2659,6 @@ function paintsOwnTextFor(
   elements: readonly ParsedElement[],
 ): boolean {
   if (element.selfClosing) return false;
-  if (
-    element.childIndexes.length > 0 &&
-    element.childIndexes.every((childIndex) => {
-      const child = elements[childIndex];
-      return (
-        child?.tag === "span" &&
-        attributeValue(child, "data-agent-native-motion-text-unit") !== null
-      );
-    })
-  ) {
-    return true;
-  }
   const paintsText = (from: number, to: number) =>
     Boolean(html.slice(from, to).replace(UNPAINTED_SOURCE_RE, "").trim());
   let at = element.contentStart;
@@ -2961,12 +3028,33 @@ function projectedParentIndexFor(
   return at;
 }
 
+const EMPTY_LAYER_VALUES: never[] = [];
+Object.freeze(EMPTY_LAYER_VALUES);
+const EMPTY_PROJECTED_STYLE = Object.freeze({});
+const projectedStylesByDeclarations = new WeakMap<
+  StyleDeclarationsRead,
+  Record<string, string>
+>();
+
+function projectedStyle(value: string | null): Record<string, string> {
+  if (!value) return EMPTY_PROJECTED_STYLE;
+  const declarations = readStyleDeclarations(value);
+  if ("invalid" in declarations) return EMPTY_PROJECTED_STYLE;
+  const reused = projectedStylesByDeclarations.get(declarations);
+  if (reused) return reused;
+  const style = Object.freeze(parseStyle(value));
+  projectedStylesByDeclarations.set(declarations, style);
+  return style;
+}
+
 function buildNodeForElement(
   html: string,
   element: ParsedElement,
   elements: ParsedElement[],
   nodeId: string,
   nodeIdByElementIndex: ReadonlyMap<number, string>,
+  projectedSelectors?: readonly string[],
+  classesByValue?: Map<string, ProjectedClassData>,
 ): CodeLayerNode {
   const parentIndex = projectedParentIndexFor(
     element,
@@ -2980,11 +3068,11 @@ function buildNodeForElement(
       : nodeIdByElementIndex.get(parentIndex);
   const selector = primarySelector(element, elements);
   const path = pathSelector(element, elements);
-  const classes = classList(element);
+  const { classes, tokens } = projectedClassData(element, classesByValue);
   const style = withVectorPaintStyle(
     element,
     elements,
-    parseStyle(attributeValue(element, "style")),
+    projectedStyle(attributeValue(element, "style")),
   );
   const dataAttributes = dataAttributeRecord(element);
   const layerName = layerNameFor(html, element, elements);
@@ -3016,13 +3104,14 @@ function buildNodeForElement(
     wholeTextStyleRoot: wholeTextStyleRootFor(html, element, elements),
     repeatXFor: repeatXForFor(element, elements),
     style,
-    styleTokens: styleTokensFor(element),
+    styleTokens: styleTokensFor(element, tokens),
     parentId,
-    children: [],
+    children: EMPTY_LAYER_VALUES,
     layout: {
       parentId,
       parentSelector: parent
-        ? primarySelector(parent, elements).selector
+        ? (projectedSelectors?.[parent.index] ??
+          primarySelector(parent, elements).selector)
         : undefined,
       ...layoutFor(element, parent),
     },
@@ -3066,12 +3155,24 @@ function buildProjection(
   }
   const candidateNodeIdByElementIndex = new Map<number, string>();
   const candidateNodeIdCounts = new Map<string, number>();
+  let structure: string | undefined;
+  const positionalStructure = () => {
+    if (structure === undefined) {
+      fingerprintElements(html, elements);
+      structure = hashStable(
+        elements
+          .map((item) => `${item.parentIndex ?? ""}:${item.tag}`)
+          .join("|"),
+      );
+    }
+    return structure;
+  };
 
   for (const element of elements) {
     if (NON_VISUAL_TAGS.has(element.tag)) continue;
     if (TRANSPARENT_TAGS.has(element.tag)) continue;
     if (hasSvgAncestor(element, elements)) continue;
-    const nodeId = nodeIdFor(element, elements, source);
+    const nodeId = nodeIdFor(element, elements, source, positionalStructure);
     candidateNodeIdByElementIndex.set(element.index, nodeId);
     candidateNodeIdCounts.set(
       nodeId,
@@ -3093,11 +3194,11 @@ function buildProjection(
     }
 
     const disambiguator = pathSelector(element, elements);
-    const baseId = `html:${hashStable(`${candidateId}:duplicate:${disambiguator}`)}`;
-    let nodeId = baseId;
+    const baseId = `html:path:${positionalStructure()}:${hashStable(`${candidateId}:duplicate:${disambiguator}`)}`;
+    let nodeId = `${baseId}:${element.sourceFingerprint}`;
     let suffix = 1;
     while (usedNodeIds.has(nodeId)) {
-      nodeId = `${baseId}:${suffix}`;
+      nodeId = `${baseId}:${suffix}:${element.sourceFingerprint}`;
       suffix += 1;
     }
     usedNodeIds.add(nodeId);
@@ -3105,19 +3206,23 @@ function buildProjection(
   }
 
   const elementByNodeId = new Map<string, ParsedElement>();
+  const projectedSelectors: string[] = [];
+  const classesByValue = new Map<string, ProjectedClassData>();
 
   for (const element of elements) {
     const nodeId = nodeIdByElementIndex.get(element.index);
     if (!nodeId) continue;
-    nodes.push(
-      buildNodeForElement(
-        html,
-        element,
-        elements,
-        nodeId,
-        nodeIdByElementIndex,
-      ),
+    const node = buildNodeForElement(
+      html,
+      element,
+      elements,
+      nodeId,
+      nodeIdByElementIndex,
+      projectedSelectors,
+      classesByValue,
     );
+    nodes.push(node);
+    projectedSelectors[element.index] = node.selector;
     elementByNodeId.set(nodeId, element);
   }
 
@@ -3129,7 +3234,7 @@ function buildProjection(
     childIdsByParentId.set(node.parentId, childIds);
   }
   for (const node of nodes) {
-    node.children = childIdsByParentId.get(node.id) ?? [];
+    node.children = childIdsByParentId.get(node.id) ?? EMPTY_LAYER_VALUES;
   }
 
   if (nodes.length === 0 && html.trim()) {
@@ -3206,7 +3311,7 @@ interface StructurePreservingEdit {
 }
 
 function classifyStructurePreservingEdit(
-  previous: ProjectionBuild,
+  previous: Pick<ProjectionBuild, "html" | "elements">,
   html: string,
 ): StructurePreservingEdit | null {
   const before = previous.html;
@@ -3305,7 +3410,10 @@ function incrementalProjectionBuild(
     offset === undefined ? undefined : shift(offset);
   const nextElements: ParsedElement[] = new Array(elements.length);
   for (const element of elements) {
-    if (element.end <= prefix && !containers.has(element.index)) {
+    if (
+      !containers.has(element.index) &&
+      (element.end <= prefix || (delta === 0 && element.start >= removedEnd))
+    ) {
       nextElements[element.index] = element;
       continue;
     }
@@ -3313,6 +3421,7 @@ function incrementalProjectionBuild(
       const openingEdit = element === target && nextAttributes !== undefined;
       nextElements[element.index] = {
         ...element,
+        sourceFingerprint: "",
         openEnd: openingEdit ? shift(element.openEnd) : element.openEnd,
         contentStart: openingEdit
           ? shift(element.contentStart)
@@ -3347,13 +3456,27 @@ function incrementalProjectionBuild(
   for (const [nodeId, element] of previous.elementByNodeId) {
     nodeIdByElementIndex.set(element.index, nodeId);
   }
+  const renamed = new Map<string, string>();
+  for (const index of containers) {
+    const oldId = nodeIdByElementIndex.get(index);
+    if (!oldId?.startsWith("html:path:")) continue;
+    const element = parsedElementAt(nextElements, index);
+    if (!element.sourceFingerprint) fingerprintElements(html, nextElements);
+    const newId =
+      oldId.slice(0, oldId.lastIndexOf(":") + 1) + element.sourceFingerprint;
+    if (newId !== oldId) {
+      renamed.set(oldId, newId);
+      nodeIdByElementIndex.set(index, newId);
+    }
+  }
+  const mapped = (id: string) => renamed.get(id) ?? id;
   // A node reads its projected parent's style for layout, so a style edit also
   // re-derives the target's projected children.
   const rebuilt = new Set(containers);
   const targetNodeId = nodeIdByElementIndex.get(target.index);
   if (nextAttributes && targetNodeId) {
     const targetNode = previous.projection.nodes.find(
-      (node) => node.id === targetNodeId,
+      (node) => mapped(node.id) === targetNodeId,
     );
     for (const childId of targetNode?.children ?? []) {
       rebuilt.add(previous.elementByNodeId.get(childId)!.index);
@@ -3364,21 +3487,37 @@ function incrementalProjectionBuild(
   const nodes = previous.projection.nodes.map((node) => {
     const index = previous.elementByNodeId.get(node.id)!.index;
     const element = nextElements[index]!;
-    elementByNodeId.set(node.id, element);
+    const id = mapped(node.id);
+    const children = node.children.some((child) => renamed.has(child))
+      ? node.children.map(mapped)
+      : node.children;
+    const parentId = node.parentId && mapped(node.parentId);
+    elementByNodeId.set(id, element);
     if (rebuilt.has(index)) {
       const next = buildNodeForElement(
         html,
         element,
         nextElements,
-        node.id,
+        id,
         nodeIdByElementIndex,
       );
-      next.children = node.children;
+      next.children = children;
       return next;
     }
-    return element === elements[index]
+    return element === elements[index] &&
+      parentId === node.parentId &&
+      children === node.children
       ? node
-      : { ...node, source: sourceSpanFor(element) };
+      : {
+          ...node,
+          ...(parentId && { parentId }),
+          children,
+          layout:
+            !parentId || parentId === node.parentId
+              ? node.layout
+              : { ...node.layout, parentId },
+          source: sourceSpanFor(element),
+        };
   });
 
   const targetDiagnostic = nextAttributes
@@ -3422,6 +3561,7 @@ function incrementalProjectionBuild(
   return {
     projection: {
       ...previous.projection,
+      rootNodeIds: previous.projection.rootNodeIds.map(mapped),
       projectionId: projectionIdFor(html, source),
       source,
       nodes,
@@ -3525,23 +3665,43 @@ function cachedProjectionBuild(
   return build;
 }
 
-const pinnedDocumentsByOwner = new Map<string, ReadonlySet<string>>();
+const pinnedDocumentsByOwner = new Map<string, ReadonlyMap<string, string>>();
 
 // An open editor re-projects its screens from dozens of call sites and already
 // holds their projections, so evicting their builds frees little and costs a
 // full parse on the next read. The owner replaces its set as screens change.
 export function pinCodeLayerDocuments(
   owner: string,
-  documents: Iterable<string>,
+  documents: Iterable<{ html: string; source?: CodeLayerSource }>,
 ): void {
-  const pinned = new Set(documents);
+  const pinned = new Map<string, string>();
+  for (const { html, source } of documents) {
+    pinned.set(projectionSourceKey(source ?? { kind: "inline-html" }), html);
+  }
   if (pinned.size > 0) pinnedDocumentsByOwner.set(owner, pinned);
   else pinnedDocumentsByOwner.delete(owner);
 }
 
-function isPinnedDocument(html: string): boolean {
+export function releaseCodeLayerEditor(owner: string): void {
+  if (!pinnedDocumentsByOwner.delete(owner) || pinnedDocumentsByOwner.size)
+    return;
+  queueMicrotask(() => {
+    if (!pinnedDocumentsByOwner.size) clearCodeLayerProjectionCache();
+  });
+}
+
+function isPinnedDocument(html: string, sourceKey: string): boolean {
   for (const pinned of pinnedDocumentsByOwner.values()) {
-    if (pinned.has(html)) return true;
+    if (pinned.get(sourceKey) === html) return true;
+  }
+  return false;
+}
+
+function isPinnedForAnySource(html: string): boolean {
+  for (const pinned of pinnedDocumentsByOwner.values()) {
+    for (const pinnedHtml of pinned.values()) {
+      if (pinnedHtml === html) return true;
+    }
   }
   return false;
 }
@@ -3562,7 +3722,6 @@ function storeProjectionBuild(
   );
   projectionCacheChars += projectionCacheEntryChars(html, sourceKey);
   evict: for (const [oldestHtml, oldestBySource] of projectionCache) {
-    if (isPinnedDocument(oldestHtml)) continue;
     for (const oldestSourceKey of oldestBySource.keys()) {
       if (
         projectionCacheChars <= PROJECTION_CACHE_MAX_CHARS ||
@@ -3570,14 +3729,17 @@ function storeProjectionBuild(
       ) {
         break evict;
       }
+      if (isPinnedDocument(oldestHtml, oldestSourceKey)) continue;
       oldestBySource.delete(oldestSourceKey);
       projectionCacheChars -= projectionCacheEntryChars(
         oldestHtml,
         oldestSourceKey,
       );
     }
-    projectionCache.delete(oldestHtml);
-    forgetRecentHtml(oldestHtml);
+    if (oldestBySource.size === 0) {
+      projectionCache.delete(oldestHtml);
+      forgetRecentHtml(oldestHtml);
+    }
   }
 }
 
@@ -3645,6 +3807,42 @@ export function editedStableSourceElement(
     nodeId: attributeValue(stable, "data-agent-native-node-id")!,
     html: next.slice(stable.start, stable.end + edit.delta),
   };
+}
+
+export function mergeMovedTextLeaf(
+  base: string,
+  mine: string,
+  theirs: string,
+): string | null {
+  const htmlDocument = /^\s*(?:<!doctype\s+html\b|<html\b)/i;
+  if (!htmlDocument.test(base) || !htmlDocument.test(mine)) return null;
+  const elements = parseHtmlElements(base);
+  const edit = classifyStructurePreservingEdit(
+    { html: base, elements },
+    theirs,
+  );
+  if (!edit || edit.nextAttributes || edit.target.childIndexes.length !== 0)
+    return null;
+  const { target } = edit;
+  const key = "data-agent-native-node-id";
+  const id = attributeValue(target, key);
+  if (!id) return null;
+  const matches = (element: ParsedElement) =>
+    attributeValue(element, key) === id;
+  if (elements.filter(matches).length !== 1) return null;
+  const destinations = parseHtmlElements(mine).filter(matches);
+  const destination = destinations.length === 1 ? destinations[0] : undefined;
+  if (
+    !destination ||
+    base.slice(target.start, target.end) !==
+      mine.slice(destination.start, destination.end)
+  )
+    return null;
+  return (
+    mine.slice(0, destination.start) +
+    theirs.slice(target.start, target.end + edit.delta) +
+    mine.slice(destination.end)
+  );
 }
 
 // Several bases per identity, because history, snapshots, and edit
@@ -3727,6 +3925,19 @@ function projectionBuildForSameNodeIds(
     };
   }
   return null;
+}
+
+export function releaseRetiredCodeLayerDocument(html: string): void {
+  if (!html || isPinnedForAnySource(html)) return;
+  const builds = projectionCache.get(html);
+  if (builds) {
+    for (const key of builds.keys()) {
+      projectionCacheChars -= projectionCacheEntryChars(html, key);
+    }
+    projectionCache.delete(html);
+    forgetRecentHtml(html);
+  }
+  if (parsedElementsCache.delete(html)) parsedElementsCacheChars -= html.length;
 }
 
 export function clearCodeLayerProjectionCache(): void {
@@ -4414,6 +4625,12 @@ function treeFieldsFor(
   const explicitLayerName =
     node.layerNameSource === "attribute" ? node.layerName : undefined;
   const type = treeTypeForNode(node, nodesById);
+  const selectionTone = componentSelectionTone({
+    componentId: node.dataAttributes[COMPONENT_ID_ATTR],
+    componentName: node.dataAttributes[COMPONENT_NAME_ATTR],
+    componentRef: node.dataAttributes[COMPONENT_REF_ATTR],
+    variant: node.dataAttributes[`${COMPONENT_PROP_PREFIX}variant`],
+  });
   const fields: CodeLayerTreeFields = {
     id: node.id,
     name:
@@ -4424,6 +4641,9 @@ function treeFieldsFor(
     type,
     isNativeTextPrimitive: node.dataAttributes["data-an-primitive"] === "text",
     isComponent: treeNodeIsComponent(node),
+    ...(selectionTone !== "object" || type === "component"
+      ? { selectionTone }
+      : {}),
     tag: node.tag,
     selector: node.selector,
     detail: `<${node.tag}>`,
@@ -5048,7 +5268,7 @@ function resolveTarget(
         message: `Node id "${target.nodeId}" matched ${matches.length} code layer nodes.`,
       };
     }
-    if (!target.selector) {
+    if (!target.selector || target.nodeId.startsWith("html:")) {
       return {
         status: "conflict",
         message: `No code layer node exists for nodeId "${target.nodeId}".`,
@@ -5206,6 +5426,92 @@ export function migrateMaxWidthClassBoundsInHtml(
     );
   }
   return nextHtml;
+}
+
+const OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT = 1.2;
+const OLD_DRAG_TEXT_DEFAULT_FONT_SIZE = 16;
+
+function declaredPx(value: string | undefined): number | null {
+  const match = /^(\d+(?:\.\d+)?)px$/i.exec((value ?? "").trim());
+  return match?.[1] ? Number(match[1]) : null;
+}
+
+function oneLineHeightPx(parsed: ParsedStyleDeclarations): number {
+  const fontSize =
+    declaredPx(lastDeclarationValue(parsed, "font-size")) ??
+    OLD_DRAG_TEXT_DEFAULT_FONT_SIZE;
+  const lineHeight = (lastDeclarationValue(parsed, "line-height") ?? "")
+    .trim()
+    .toLowerCase();
+  if (/^\d+(\.\d+)?$/.test(lineHeight)) return fontSize * Number(lineHeight);
+  if (/^\d+(\.\d+)?%$/.test(lineHeight)) {
+    return (fontSize * Number.parseFloat(lineHeight)) / 100;
+  }
+  return declaredPx(lineHeight) ?? fontSize * OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT;
+}
+
+export function migrateOverflowingFixedTextHeightsInHtml(html: string): string {
+  if (!html.includes("data-an-primitive")) return html;
+  const elements = parseHtmlElements(html);
+  const updates: Array<{ element: ParsedElement; style: string }> = [];
+  for (const element of elements) {
+    if (
+      element.selfClosing ||
+      attributeValue(element, "data-an-primitive") !== "text"
+    ) {
+      continue;
+    }
+    let locked = false;
+    for (
+      let node: ParsedElement | undefined = element;
+      node;
+      node =
+        node.parentIndex === undefined ? undefined : elements[node.parentIndex]
+    ) {
+      const lock = attributeValue(node, "data-agent-native-locked");
+      if (lock !== null && lock !== "false") locked = true;
+    }
+    if (locked) continue;
+    const content = html.slice(element.contentStart, element.contentEnd);
+    if (content.replace(/<[^>]*>/g, "").trim() === "") continue;
+    const styleAttribute = attributeValue(element, "style");
+    if (styleAttribute === null) continue;
+    let parsed: ParsedStyleDeclarations;
+    try {
+      parsed = parseStyleDeclarations(styleAttribute);
+    } catch (error) {
+      if (error instanceof InvalidInlineStyleError) continue;
+      throw error;
+    }
+    const height = declaredPx(lastDeclarationValue(parsed, "height"));
+    if (height === null) continue;
+    const clips = ["overflow", "overflow-y", "text-overflow", "line-clamp"]
+      .concat("-webkit-line-clamp")
+      .some((property) => {
+        const value = (lastDeclarationValue(parsed, property) ?? "")
+          .trim()
+          .toLowerCase();
+        return value !== "" && value !== "visible" && value !== "none";
+      });
+    if (clips) continue;
+    const lines = 1 + (content.match(/<br\b/gi)?.length ?? 0);
+    if (height >= lines * oneLineHeightPx(parsed)) continue;
+    setStyleDeclaration(parsed, "height", "auto");
+    if (lastDeclarationValue(parsed, "min-height") === undefined) {
+      setStyleDeclaration(parsed, "min-height", "1lh");
+    }
+    updates.push({ element, style: serializeStyleDeclarations(parsed) });
+  }
+  let next = html;
+  for (const update of [...updates].reverse()) {
+    next = replaceOrInsertAttribute(
+      next,
+      update.element,
+      "style",
+      update.style,
+    );
+  }
+  return next;
 }
 
 function removeAttributeFromHtml(
@@ -9503,7 +9809,7 @@ function promoteSelectionBackgroundRectangle(
   const children = childFragments.join("");
   if (promotedRoot.selfClosing) {
     const opening = promoted.slice(promotedRoot.start, promotedRoot.openEnd);
-    promoted = `${opening.replace(/\/\>\s*$/, ">")}${children}</${promotedRoot.tag}>`;
+    promoted = `${opening.replace(/\/>\s*$/, ">")}${children}</${promotedRoot.tag}>`;
   } else {
     promoted = `${promoted.slice(0, promotedRoot.contentStart)}${children}${promoted.slice(promotedRoot.contentEnd)}`;
   }

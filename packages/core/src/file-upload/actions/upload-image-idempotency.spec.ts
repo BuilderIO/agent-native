@@ -262,92 +262,48 @@ describe("upload-image idempotency receipts", () => {
     );
   });
 
-  it("reaps expired staged receipts through the provider before deleting state", async () => {
-    const now = Date.now();
-    mocks.appStateListByKeyPrefix.mockResolvedValue([
-      {
-        key: "file-upload-receipt:fig-import:image-1",
-        sessionId: "owner@example.com",
-        value: {
-          expiresAt: now - 1,
-          filename: "figma-image.png",
-          id: "asset-1",
-          provider: "builder",
-          status: "staged",
-          url: "https://cdn.builder.io/asset-1.png",
-        },
-      },
-    ]);
-    mocks.deleteUploadedFile.mockResolvedValue(true);
-
-    await expect(
-      runUploadReceiptCleanupOnce({ force: true, now }),
-    ).resolves.toMatchObject({ deleted: 1, failed: 0, scanned: 1 });
-
-    expect(mocks.deleteUploadedFile).toHaveBeenCalledWith("builder", {
-      id: "asset-1",
-      url: "https://cdn.builder.io/asset-1.png",
+  // oracle-change: Receipt expiry now preserves the uploaded object.
+  it("prunes the receipt after 24 hours and keeps the uploaded bytes readable", async () => {
+    const objects = new Map<string, Uint8Array>();
+    const url = "https://cdn.example.test/asset-1.png";
+    const key = "file-upload-receipt:fig-import:image-1";
+    const sessionId = "owner@example.com";
+    const receipts = new Map<string, Record<string, unknown>>();
+    mocks.uploadFile.mockImplementation(async ({ data }) => {
+      objects.set(url, data);
+      return { id: "asset-1", provider: "builder", url };
     });
-    expect(mocks.appStateCompareAndSet).toHaveBeenLastCalledWith(
-      "owner@example.com",
-      "file-upload-receipt:fig-import:image-1",
-      expect.objectContaining({ status: "deleting" }),
-      null,
+    mocks.deleteUploadedFile.mockImplementation(async (_provider, object) =>
+      objects.delete(object.url),
     );
-  });
-
-  it("requeues a provider error and continues reaping the cleanup batch", async () => {
-    const now = Date.now();
-    mocks.appStateListByKeyPrefix.mockResolvedValue([
-      {
-        key: "file-upload-receipt:fig-import:first",
-        sessionId: "owner@example.com",
-        value: {
-          expiresAt: now - 1,
-          filename: "first.png",
-          id: "asset-1",
-          provider: "builder",
-          status: "staged",
-          url: "https://cdn.builder.io/asset-1.png",
-        },
+    mocks.compareAndSetAppState.mockImplementation(
+      async (key, _previous, next) => {
+        receipts.set(key, next);
+        return true;
       },
-      {
-        key: "file-upload-receipt:fig-import:second",
-        sessionId: "owner@example.com",
-        value: {
-          expiresAt: now - 1,
-          filename: "second.png",
-          id: "asset-2",
-          provider: "builder",
-          status: "staged",
-          url: "https://cdn.builder.io/asset-2.png",
-        },
-      },
-    ]);
-    mocks.deleteUploadedFile
-      .mockRejectedValueOnce(new Error("provider unavailable"))
-      .mockResolvedValueOnce(true);
-
-    await expect(
-      runUploadReceiptCleanupOnce({ force: true, now }),
-    ).resolves.toMatchObject({
-      scanned: 2,
-      deleted: 1,
-      failed: 1,
-    });
-
-    expect(mocks.appStateCompareAndSet).toHaveBeenCalledWith(
-      "owner@example.com",
-      "file-upload-receipt:fig-import:first",
-      expect.objectContaining({ status: "deleting" }),
-      expect.objectContaining({
-        status: "staged",
-        expiresAt: now + 15 * 60 * 1000,
-      }),
     );
-    expect(mocks.deleteUploadedFile).toHaveBeenCalledWith("builder", {
-      id: "asset-2",
-      url: "https://cdn.builder.io/asset-2.png",
-    });
+    mocks.appStateListByKeyPrefix.mockImplementation(async () =>
+      Array.from(receipts, ([key, value]) => ({ key, sessionId, value })),
+    );
+    mocks.appStateCompareAndSet.mockImplementation(
+      async (_sessionId, key, previous, next) => {
+        if (receipts.get(key) !== previous) return false;
+        if (next === null) receipts.delete(key);
+        else receipts.set(key, next);
+        return true;
+      },
+    );
+
+    const uploaded = await action.run(uploadArgs);
+    expect(uploaded).toMatchObject({ url });
+    expect(receipts.has(key)).toBe(true);
+
+    const now = Date.now() + 24 * 60 * 60 * 1000;
+    const cleanup = await runUploadReceiptCleanupOnce({ force: true, now });
+
+    expect(receipts.has(key)).toBe(false);
+    expect(objects.get(url)).toEqual(new Uint8Array([1]));
+    expect(cleanup).toMatchObject({ scanned: 1, released: 1, failed: 0 });
+    expect(mocks.deleteUploadedFile).not.toHaveBeenCalled();
   });
 });

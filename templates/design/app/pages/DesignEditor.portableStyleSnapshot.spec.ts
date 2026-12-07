@@ -4,11 +4,9 @@ import { isEditorInternalCssVar } from "./design-editor/portable-style";
 
 describe("isEditorInternalCssVar", () => {
   it("flags every known --design-editor-* chrome variable", () => {
-    expect(isEditorInternalCssVar("--design-editor-accent-color")).toBe(true);
-    expect(isEditorInternalCssVar("--design-editor-selection-color")).toBe(
-      true,
-    );
-    expect(isEditorInternalCssVar("--design-editor-panel-bg")).toBe(true);
+    expect(isEditorInternalCssVar("--canvas-accent")).toBe(true);
+    expect(isEditorInternalCssVar("--canvas-selection")).toBe(true);
+    expect(isEditorInternalCssVar("--surface-app")).toBe(true);
   });
 
   it("flags --agent-native-editor-chrome-* scale/line-scale compensation variables", () => {

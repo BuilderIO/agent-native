@@ -1,7 +1,7 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -675,10 +675,6 @@ export interface PasteSelectionArgs {
     baseSource?: "lineage" | "document";
   }) => ClipboardContentMutationPublication | null;
   refreshClipboardFromSystemClipboard: () => Promise<DesignClipboardRefreshStatus>;
-  remapMotionTracksForClone: (
-    nodeIdMap: Map<string, string>,
-    targetFileId: string,
-  ) => void;
   selectionBefore?: GeometryHistorySelection;
   runtimeStructureInsertRevisionRef: RefObject<number>;
   selectInsertedLayers: (
@@ -731,7 +727,6 @@ export async function runPasteSelection(
     pendingLocalFileContentsRef,
     publishAuthoritativeClipboardMutation,
     refreshClipboardFromSystemClipboard,
-    remapMotionTracksForClone,
     selectionBefore,
     runtimeStructureInsertRevisionRef,
     selectInsertedLayers,
@@ -752,9 +747,10 @@ export async function runPasteSelection(
   let structureUnsupported = false;
   const onUnsupportedStructure = () => {
     structureUnsupported = true;
-    toast.error(
-      t("designEditor.componentInstances.linkedStructureUnsupported"),
-    );
+    toast.add({
+      type: "error",
+      title: t("designEditor.componentInstances.linkedStructureUnsupported"),
+    });
   };
   undoManagerRef.current?.stopCapturing();
   const refreshStatus: DesignClipboardRefreshStatus =
@@ -767,12 +763,16 @@ export async function runPasteSelection(
     if (screens.length > 0 && canEditDesign) {
       pasteCopiedScreens(screens, explicitPosition);
     } else if (refreshStatus === "unreadable") {
-      toast.error(t("designEditor.toasts.pasteClipboardUnreadable"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.pasteClipboardUnreadable"),
+        timeout: 4000,
       });
     } else if (refreshStatus === "untrusted") {
-      toast.error(t("designEditor.toasts.pasteClipboardUntrusted"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.pasteClipboardUntrusted"),
+        timeout: 4000,
       });
     }
     return;
@@ -888,8 +888,10 @@ export async function runPasteSelection(
       reason: "destination file has no readable content",
       targetFileId,
     });
-    toast.error(t("designEditor.toasts.primitiveInsertFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.primitiveInsertFailed"),
+      timeout: 4000,
     });
     return;
   }
@@ -903,8 +905,10 @@ export async function runPasteSelection(
       targetFileId,
       entries: entries.length,
     });
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return;
   }
@@ -996,8 +1000,10 @@ export async function runPasteSelection(
         ? positionsFromSource(sourceLayouts, cascadeOffset)
         : undefined;
     if (selectedSourcePositions === null) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -1015,8 +1021,10 @@ export async function runPasteSelection(
         reason: "live selection does not report whether it holds children",
         targetFileId,
       });
-      toast.error(t("designEditor.toasts.pasteTargetUnmeasured"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.pasteTargetUnmeasured"),
+        timeout: 4000,
       });
       return;
     }
@@ -1048,8 +1056,10 @@ export async function runPasteSelection(
         Number.isFinite(liveFitFrame.height)
       )
     ) {
-      toast.error(t("designEditor.toasts.pasteTargetUnmeasured"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.pasteTargetUnmeasured"),
+        timeout: 4000,
       });
       return;
     }
@@ -1104,8 +1114,10 @@ export async function runPasteSelection(
       managedStyleSnapshots,
     });
     if (preparedPositions === null) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -1122,8 +1134,10 @@ export async function runPasteSelection(
     );
     const firstHtml = prepared?.htmlFragments[0];
     if (!prepared || !firstHtml) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -1149,7 +1163,9 @@ export async function runPasteSelection(
     nextContent: string,
   ): Extract<ApplyFileContentUpdateResult, { status: "accepted" }> | null => {
     if (isShaderWriteInFlight(targetFileId)) {
-      toast.error(t("designEditor.toasts.saveConflict"), {
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.saveConflict"),
         id: `design-source-shader-conflict:${targetFileId}`,
       });
       return null;
@@ -1166,8 +1182,10 @@ export async function runPasteSelection(
         reason: "clipboard lineage refused the publication",
         targetFileId,
       });
-      toast.error(t("designEditor.toasts.primitiveInsertFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.primitiveInsertFailed"),
+        timeout: 4000,
       });
       return null;
     }
@@ -1184,8 +1202,10 @@ export async function runPasteSelection(
             recordHistory: false,
           });
     if (publication.status !== "accepted") {
-      toast.error(t("designEditor.toasts.primitiveInsertFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.primitiveInsertFailed"),
+        timeout: 4000,
       });
       return null;
     }
@@ -1216,7 +1236,9 @@ export async function runPasteSelection(
   ): boolean => {
     if (!applyLinkedComponentEdit) return false;
     if (isShaderWriteInFlight(targetFileId)) {
-      toast.error(t("designEditor.toasts.saveConflict"), {
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.saveConflict"),
         id: `design-source-shader-conflict:${targetFileId}`,
       });
       return true;
@@ -1237,7 +1259,6 @@ export async function runPasteSelection(
         selectionNodeIds: plan.selectionNodeIds,
       },
       selectionBefore,
-      () => remapMotionTracksForClone(plan.nodeIdMap, targetFileId),
     );
     return true;
   };
@@ -1387,8 +1408,10 @@ export async function runPasteSelection(
           )
       : fittedPositions;
     if (selectedSourcePositions === null) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -1416,7 +1439,6 @@ export async function runPasteSelection(
       pasteCascadeRef.current += 1;
       const publication = applyPasteContentUpdate(result.content);
       if (!publication) return;
-      remapMotionTracksForClone(result.nodeIdMap, targetFileId);
       selectAcceptedInsertedLayers(
         result.content,
         result.rootNodeIds,
@@ -1590,8 +1612,10 @@ export async function runPasteSelection(
     managedStyleSnapshots,
   });
   if (preparedPositions === null) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return;
   }
@@ -1625,14 +1649,15 @@ export async function runPasteSelection(
       targetFileId,
       anchors: sourceParentSelectors?.length ?? 0,
     });
-    toast.error(t("designEditor.toasts.primitiveInsertFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.primitiveInsertFailed"),
+      timeout: 4000,
     });
     return;
   }
   if (!explicitPosition) pasteCascadeRef.current += 1;
   const publication = applyPasteContentUpdate(result.content);
   if (!publication) return;
-  remapMotionTracksForClone(result.nodeIdMap, targetFileId);
   selectAcceptedInsertedLayers(result.content, result.rootNodeIds, publication);
 }

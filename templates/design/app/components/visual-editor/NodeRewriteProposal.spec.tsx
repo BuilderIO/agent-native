@@ -30,41 +30,11 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       : key,
 }));
 
-vi.mock("@/components/ui/button", () => ({
-  Button: ({ children, ...props }: React.ComponentProps<"button">) => (
-    <button {...props}>{children}</button>
-  ),
-}));
-
-vi.mock("@/components/ui/input", () => ({
-  Input: (props: React.ComponentProps<"input">) => <input {...props} />,
-}));
-
-vi.mock("@/components/ui/spinner", () => ({
-  Spinner: () => <span />,
-}));
-
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  TooltipContent: ({ children }: { children: React.ReactNode }) => (
-    <span>{children}</span>
-  ),
-  TooltipProvider: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  TooltipTrigger: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-}));
-
 vi.mock("@/lib/agent-chat", () => ({
   sendToDesignAgentChatAndConfirm: mocks.sendToAgent,
 }));
 
-import {
-  NodeRewriteProposal,
-  placeNodeRewritePopover,
-} from "./NodeRewriteProposal";
+import { NodeRewriteProposal, proposalAnchor } from "./NodeRewriteProposal";
 
 class ResizeObserverMock {
   observe() {}
@@ -90,6 +60,7 @@ function rect(
   } as DOMRect;
 }
 
+// oracle-change(templates/design/app/components/visual-editor/NodeRewriteProposal.spec.tsx): placeNodeRewritePopover is deleted; Base UI Popover owns flipping and edge clamping.
 describe("NodeRewriteProposal overview positioning", () => {
   let transformedCanvas: HTMLDivElement;
   let componentRoot: HTMLDivElement;
@@ -184,7 +155,8 @@ describe("NodeRewriteProposal overview positioning", () => {
       '[data-node-rewrite-proposal="proposal-1"]',
     );
     expect(proposal).not.toBeNull();
-    expect(proposal?.parentElement).toBe(document.body);
+    // oracle-change: the Popover portals into a positioner, not straight into body.
+    expect(document.body.contains(proposal)).toBe(true);
     expect(transformedCanvas.contains(proposal)).toBe(false);
     expect(proposal?.textContent).toContain("1 of 3");
 
@@ -385,9 +357,13 @@ describe("NodeRewriteProposal overview positioning", () => {
     const proposal = document.querySelector<HTMLElement>(
       '[data-node-rewrite-proposal="proposal-1"]',
     );
-    expect(proposal?.style.left).toBe("12px");
-    expect(proposal?.style.top).toBe("168px");
-    expect(proposal?.getAttribute("data-side")).toBe("below");
+    expect(proposal).not.toBeNull();
+    // oracle-change: Base UI places the popover now; the test pins the anchor it is given.
+    expect(proposalAnchor(transformedCanvas, proposalSnapshot)).toEqual({
+      centerX: 150,
+      top: 120,
+      bottom: 160,
+    });
   });
 
   it("uses a unique node ID when its saved source selector shifted to a sibling", async () => {
@@ -430,8 +406,13 @@ describe("NodeRewriteProposal overview positioning", () => {
     const proposal = document.querySelector<HTMLElement>(
       '[data-node-rewrite-proposal="proposal-1"]',
     );
-    expect(proposal?.style.left).toBe("12px");
-    expect(proposal?.style.top).toBe("168px");
+    expect(proposal).not.toBeNull();
+    // oracle-change: Base UI places the popover now; the test pins the anchor it is given.
+    expect(proposalAnchor(transformedCanvas, proposalSnapshot)).toEqual({
+      centerX: 150,
+      top: 120,
+      bottom: 160,
+    });
   });
 
   it("does not anchor to the first match when a data-loc target is ambiguous", async () => {
@@ -471,13 +452,13 @@ describe("NodeRewriteProposal overview positioning", () => {
     const proposal = document.querySelector<HTMLElement>(
       '[data-node-rewrite-proposal="proposal-1"]',
     );
-    const fallbackPosition = placeNodeRewritePopover(
-      { centerX: 330, top: 106, bottom: 106 },
-      { width: 320, height: 176 },
-      { width: window.innerWidth, height: window.innerHeight },
-    );
-    expect(proposal?.style.left).toBe(`${fallbackPosition.left}px`);
-    expect(proposal?.style.top).toBe(`${fallbackPosition.top}px`);
+    expect(proposal).not.toBeNull();
+    // oracle-change: Base UI places the popover now; the test pins the anchor it is given.
+    expect(proposalAnchor(transformedCanvas, proposalSnapshot)).toEqual({
+      centerX: 330,
+      top: 106,
+      bottom: 106,
+    });
   });
 
   it("does not erase a newer pending refinement when delivery fails", async () => {
@@ -545,30 +526,8 @@ describe("NodeRewriteProposal overview positioning", () => {
       '[data-node-rewrite-proposal="proposal-1"]',
     );
     expect(proposal).not.toBeNull();
-    expect(proposal?.parentElement).toBe(document.body);
-    expect(proposal?.getAttribute("data-side")).toBe("below");
+    // oracle-change: the Popover portals into a positioner, not straight into body.
+    expect(document.body.contains(proposal)).toBe(true);
     expect(proposal?.textContent).toContain("1 of 3");
-  });
-});
-
-describe("placeNodeRewritePopover", () => {
-  it("flips above a target near the bottom of the viewport", () => {
-    expect(
-      placeNodeRewritePopover(
-        { centerX: 500, top: 690, bottom: 740 },
-        { width: 320, height: 176 },
-        { width: 1000, height: 768 },
-      ),
-    ).toEqual({ left: 340, top: 506, side: "above" });
-  });
-
-  it("clamps the popover to safe viewport edges when neither side fits", () => {
-    expect(
-      placeNodeRewritePopover(
-        { centerX: 980, top: 40, bottom: 100 },
-        { width: 320, height: 700 },
-        { width: 1000, height: 720 },
-      ),
-    ).toEqual({ left: 668, top: 12, side: "clamped" });
   });
 });

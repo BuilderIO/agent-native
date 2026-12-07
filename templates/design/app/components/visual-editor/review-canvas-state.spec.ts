@@ -208,6 +208,23 @@ describe("review visible region", () => {
     ).toMatchObject({ left: -12 - 360, width: 360 });
   });
 
+  it("keeps a locked side and its leading corner as the card grows", () => {
+    const anchor = { x: 400, y: 200 };
+    const aboveStart = { horizontal: "start", vertical: "above" } as const;
+    const peek = getReviewPopoverBox(anchor, region, aboveStart, 90, true);
+    const thread = getReviewPopoverBox(anchor, region, aboveStart, 300, true);
+    expect(getReviewPopoverBox(anchor, region, aboveStart, 300).vertical).toBe(
+      "below",
+    );
+    expect(thread.vertical).toBe("above");
+    expect(thread.left).toBe(peek.left);
+    expect(peek.top + 90).toBe(thread.top + Math.min(300, thread.maxHeight));
+    const below = { horizontal: "start", vertical: "below" } as const;
+    expect(getReviewPopoverBox(anchor, region, below, 90, true).top).toBe(
+      getReviewPopoverBox(anchor, region, below, 300, true).top,
+    );
+  });
+
   it("narrows a popover that cannot fit the region", () => {
     const narrow = { ...region, width: 200 };
     const box = getReviewPopoverBox({ x: 400, y: 200 }, narrow, below, 100);

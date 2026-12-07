@@ -29,7 +29,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Source adapters
@@ -192,6 +192,8 @@ readback; SQL stores compact opaque references. Exact replacement and deletion
 cleanup runs after confirmed database success; ambiguous outcomes retain
 evidence. A crash before pointer persistence can leave an unreachable blob; no
 general garbage collector is added.
+
+Since August, more provider paths ship. A Collection can be made or filled from a GitHub folder with a preview, follows the folder on its own, and keeps the folder's images private to their pages; another kind of Collection follows a repository's pull requests. Notion export zips import as nested pages. A connected local folder becomes a source-backed space whose subfolders show in Files; saves keep the file's own Markdown and change only the edited lines, and a deleted file's page moves to Trash. Collections synced from GitHub, Builder, or Notion share one status line, a Sources panel, a page banner, and Unlink. These remain provider-specific paths: the common declaration model and per-adapter certification are still open.
 
 ## Proof plan
 

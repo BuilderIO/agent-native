@@ -96,9 +96,9 @@ test("legacy hashless outbox content rebases without overwriting newer source", 
 }) => {
   test.setTimeout(60_000);
   const staleNotice =
-    "This screen changed elsewhere. Your last edit was not saved.";
+    "This page changed elsewhere. Your last edit was not saved.";
   app.allowFailure(
-    /^error toast This screen changed elsewhere\. Your last edit was not saved\.$/,
+    /^error toast This page changed elsewhere\. Your last edit was not saved\.$/,
     "the scenario's stale entry is reported",
   );
   // html/body carry canonical node ids too: without them,
@@ -158,7 +158,12 @@ test("legacy hashless outbox content rebases without overwriting newer source", 
   });
 
   await page.reload();
-  await expect(page.getByText(staleNotice, { exact: true })).toBeVisible();
+  // oracle-change: Base UI toasts also announce their title in a hidden alert, so the visible toast is read from the Notifications region.
+  await expect(
+    page
+      .getByRole("region", { name: /^Notifications/ })
+      .getByText(staleNotice, { exact: true }),
+  ).toBeVisible();
   await expect(designFrame(page).locator("body")).toContainText(
     "Newer server source",
   );

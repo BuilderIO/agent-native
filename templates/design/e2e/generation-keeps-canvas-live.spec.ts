@@ -91,6 +91,157 @@ test("canvas stays drawable while the first screen is generating", async ({
   await expect(page.locator("[data-generating-screen-ghost]")).toBeVisible();
 
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Layers", exact: true }).click();
+  await page.getByRole("tab", { name: "File", exact: true }).click();
   await expect(rectangleLayer).toBeVisible();
+});
+
+test("generating preview grows to the streamed document instead of clipping at the viewport", async ({
+  app,
+  page,
+}) => {
+  const created = await page.request.post(
+    appPath("/_agent-native/actions/create-design"),
+    {
+      data: {
+        title: "generation-preview-grows",
+        projectType: "prototype",
+      },
+    },
+  );
+  expect(created.ok()).toBe(true);
+  const { id: designId } = (await created.json()) as { id: string };
+  app.adopt(designId);
+  app.allowFailure(
+    new RegExp(`unexpected page load: .*/design/${designId}`),
+    "the generation marker is seeded before the first load",
+  );
+
+  await page.addInitScript((id) => {
+    if (window !== window.top) return;
+    const key = `design.pending-generation.${id}`;
+    if (sessionStorage.getItem(key)) return;
+    const now = Date.now();
+    sessionStorage.setItem(
+      key,
+      JSON.stringify({
+        prompt: "a coffee shop landing page",
+        createdAt: now,
+        startedAt: now,
+        runTabId: "e2e-run-tab",
+        attempt: 1,
+      }),
+    );
+  }, designId);
+  await page.goto(appPath(`/design/${designId}`), {
+    waitUntil: "domcontentloaded",
+  });
+
+  const ghost = page.locator("[data-generating-screen-ghost]");
+  await expect(ghost).toBeVisible();
+
+  const documentHeight = 1600;
+  const html = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><section style="height:100vh;background:#eee">Hero</section><section id="lower" style="height:700px;background:#ccc">Lower section</section></body></html>`;
+  await page.evaluate(
+    ({ id, content }) => {
+      window.dispatchEvent(
+        new CustomEvent("agent-native:tool-input", {
+          detail: {
+            phase: "start",
+            tool: "generate-design",
+            id: "e2e-generate-call",
+            argsText: JSON.stringify({
+              designId: id,
+              files: [{ filename: "index.html", content }],
+            }),
+          },
+        }),
+      );
+    },
+    { id: designId, content: html },
+  );
+
+  const status = ghost.locator(".an-generating");
+  await expect(status).toHaveAttribute("data-status", "streaming");
+
+  const sizes = () =>
+    page.evaluate(() => {
+      const world = document.querySelector("[data-multi-screen-canvas-world]");
+      const surfaceElement = document.querySelector(
+        "[data-generating-screen-ghost] .an-generating-surface",
+      );
+      const frameElement = document.querySelector(
+        "[data-generating-screen-ghost] iframe",
+      );
+      if (!world || !surfaceElement || !frameElement) {
+        throw new Error("Generating preview elements are missing");
+      }
+      const scale = new DOMMatrix(getComputedStyle(world).transform).a;
+      const surface = surfaceElement.getBoundingClientRect();
+      const frame = frameElement.getBoundingClientRect();
+      return {
+        scale,
+        surfaceHeight: surface.height / scale,
+        frameHeight: frame.height / scale,
+        surfaceBottom: surface.bottom,
+        frameBottom: frame.bottom,
+      };
+    });
+  const fullHeight = { min: documentHeight - 1, max: documentHeight + 10 };
+  await expect
+    .poll(async () => (await sizes()).frameHeight, {
+      message: "the iframe grew to the full streamed document",
+    })
+    .toBeGreaterThanOrEqual(fullHeight.min);
+  await expect(status).toHaveAttribute("data-status", "streaming");
+
+  const lowerSection = page
+    .frameLocator("[data-generating-screen-ghost] iframe")
+    .locator("#lower");
+  await lowerSection.evaluate((element) =>
+    Promise.all(element.getAnimations().map((animation) => animation.finished)),
+  );
+  const grown = await sizes();
+  expect(grown.frameHeight).toBeLessThanOrEqual(fullHeight.max);
+  expect(grown.surfaceHeight).toBeGreaterThanOrEqual(fullHeight.min);
+  expect(grown.surfaceHeight).toBeLessThanOrEqual(fullHeight.max);
+  expect(grown.frameBottom).toBeLessThanOrEqual(grown.surfaceBottom + 1);
+
+  const sampled = await page.evaluate(
+    () =>
+      new Promise<number[]>((resolve, reject) => {
+        const world = document.querySelector(
+          "[data-multi-screen-canvas-world]",
+        );
+        const frame = document.querySelector(
+          "[data-generating-screen-ghost] iframe",
+        );
+        if (!world || !frame) {
+          reject(new Error("Generating preview elements are missing"));
+          return;
+        }
+        const heights: number[] = [];
+        const sample = () => {
+          const scale = new DOMMatrix(getComputedStyle(world).transform).a;
+          heights.push(frame.getBoundingClientRect().height / scale);
+          if (heights.length === 40) resolve(heights);
+          else requestAnimationFrame(sample);
+        };
+        requestAnimationFrame(sample);
+      }),
+  );
+  const [firstSample = 0] = sampled;
+  for (const height of sampled) {
+    expect(Math.abs(height - firstSample)).toBeLessThan(0.5);
+    expect(height).toBeLessThanOrEqual(fullHeight.max);
+  }
+  const settled = await sizes();
+  expect(settled.surfaceHeight).toBeLessThanOrEqual(fullHeight.max);
+
+  await expect(status).toHaveAttribute("data-status", "streaming");
+  const lower = await lowerSection.boundingBox();
+  if (!lower) throw new Error("the lower section did not render");
+  expect(
+    lower.y + lower.height,
+    "the lower section sits inside the preview surface, not clipped below it",
+  ).toBeLessThanOrEqual(settled.surfaceBottom + 1);
 });

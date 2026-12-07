@@ -2,6 +2,7 @@ import {
   buildDynamicAgentSuggestions,
   type AgentDynamicSuggestionContext,
 } from "@agent-native/core/client/agent-chat";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   cachedCodeLayerNodeById,
@@ -11,7 +12,6 @@ import {
   type CodeLayerTreeNode,
 } from "@shared/code-layer";
 import { useState, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import {
   type LayersPanelFile,
@@ -488,11 +488,13 @@ export function useEditorLayerModels({
     capturedTargets,
     interactionState,
   ) => {
-    const scope = capturedTargets[0];
     const failClosed = () => {
-      toast.error(t("designEditor.patchProof.selectorMissing"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.patchProof.selectorMissing"),
+      });
     };
-    if (!scope || capturedTargets.length === 0) {
+    if (capturedTargets.length === 0) {
       failClosed();
       return;
     }
@@ -505,9 +507,7 @@ export function useEditorLayerModels({
         !captured.fileId ||
         !captured.layerId ||
         identity?.screenId !== captured.fileId ||
-        identity.nodeId !== captured.layerId ||
-        captured.upperBoundPx !== scope.upperBoundPx ||
-        captured.lowerBoundPx !== scope.lowerBoundPx
+        identity.nodeId !== captured.layerId
       ) {
         failClosed();
         return;
@@ -552,10 +552,6 @@ export function useEditorLayerModels({
       {
         capturedTargetIds: resolvedTargets.map((target) => target.layerId),
         interactionState,
-        scope: {
-          upperBoundPx: scope.upperBoundPx,
-          lowerBoundPx: scope.lowerBoundPx,
-        },
       },
     );
     if (!applied) failClosed();
@@ -706,6 +702,7 @@ export function useEditorLayerModels({
             model?.tree ?? [],
             layerStateIdsForScreen(lockedLayerIds, file.id),
             layerStateIdsForScreen(hiddenLayerIds, file.id),
+            file.id,
           ),
         };
       }),
@@ -727,6 +724,7 @@ export function useEditorLayerModels({
       model.tree,
       layerStateIdsForScreen(lockedLayerIds, boardFileId),
       layerStateIdsForScreen(hiddenLayerIds, boardFileId),
+      boardFileId,
     );
     return nodes.length > 0 ? nodes : undefined;
   }, [boardFileId, codeLayerModelByFileId, lockedLayerIds, hiddenLayerIds]);
@@ -767,6 +765,7 @@ export function useEditorLayerModels({
       activeFile?.id
         ? layerStateIdsForScreen(hiddenLayerIds, activeFile.id)
         : new Set(),
+      activeFile?.id,
     );
   }, [
     activeCodeLayerTree,

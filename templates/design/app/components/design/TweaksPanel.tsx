@@ -1,6 +1,16 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { docsUrl } from "@agent-native/core/shared";
 import { VisualTweakControl } from "@agent-native/toolkit/design-tweaks";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Card } from "@agent-native/toolkit/ui/base-ui/card";
+import { Link } from "@agent-native/toolkit/ui/base-ui/link";
+import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import type { TweakDefinition } from "@shared/api";
 import {
   IconX,
@@ -10,12 +20,6 @@ import {
 } from "@tabler/icons-react";
 import { useState, useRef, useCallback } from "react";
 
-import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 interface TweaksPanelProps {
@@ -45,52 +49,56 @@ export function TweaksPanelContent({
   const t = useT();
 
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div className={cn("flex flex-col gap-2", className)}>
       {tweaks.length > 0 ? (
-        tweaks.map((tweak) => (
-          <TweakControl
-            key={tweak.id}
-            tweak={tweak}
-            value={values[tweak.id] ?? tweak.defaultValue}
-            onChange={(v) => onChange(tweak.id, v)}
-          />
-        ))
+        <TweakControls tweaks={tweaks} values={values} onChange={onChange} />
       ) : (
         <div className="flex flex-col items-center gap-2 py-6 text-center">
-          <IconAdjustmentsHorizontal className="size-5 text-muted-foreground/40" />
-          <p className="!text-[11px] leading-snug text-muted-foreground/70">
+          <IconAdjustmentsHorizontal className="text-fg-subtle" />
+          <Text as="p" textStyle="caption" color="gray">
             {t("designEditor.noTweakControls")}
-          </p>
+          </Text>
           {onRequestTweaks && (
             <Button
               type="button"
-              variant="secondary"
-              size="sm"
-              className="h-6 cursor-pointer border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-2.5 !text-[11px] text-foreground shadow-none hover:bg-[var(--design-editor-panel-raised-bg)] hover:text-foreground focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)] focus-visible:ring-offset-0"
+              variant="soft"
               onClick={(e) => onRequestTweaks(e.currentTarget)}
+              color="gray"
             >
-              <IconPlus className="size-3" />
+              <IconPlus />
               {t("designEditor.addTweakControls")}
             </Button>
           )}
         </div>
       )}
-      <p
-        data-tweaks-help
-        className="mt-2 border-t border-border/60 pt-2 !text-[10px] leading-relaxed text-muted-foreground/70"
-      >
+      <Separator />
+      <Text as="p" textStyle="caption" color="gray" data-tweaks-help>
         {t("designEditor.tweaksHelp")}{" "}
-        <a
+        <Link
           href={docsUrl("template-design")}
           target="_blank"
           rel="noreferrer"
-          className="font-medium text-foreground/80 underline-offset-2 hover:text-foreground hover:underline"
         >
           {t("designEditor.tweaksDocs")}
-        </a>
-      </p>
+        </Link>
+      </Text>
     </div>
   );
+}
+
+function TweakControls({
+  tweaks,
+  values,
+  onChange,
+}: Pick<TweaksPanelContentProps, "tweaks" | "values" | "onChange">) {
+  return tweaks.map((tweak) => (
+    <TweakControl
+      key={tweak.id}
+      tweak={tweak}
+      value={values[tweak.id] ?? tweak.defaultValue}
+      onChange={(v) => onChange(tweak.id, v)}
+    />
+  ));
 }
 
 export function TweaksPanel({
@@ -150,78 +158,78 @@ export function TweaksPanel({
   if (!visible) return null;
 
   return (
-    <div
+    <Card
       ref={panelRef}
-      className="fixed z-[70] w-60 rounded-xl border border-border bg-card shadow-2xl backdrop-blur-sm"
+      className="fixed z-[70] w-60"
       style={{ right: position.x, bottom: position.y }}
     >
-      {/* Header — drag handle + collapse toggle + actions */}
       <div
-        className="flex min-h-8 cursor-grab select-none items-center justify-between px-3 active:cursor-grabbing"
+        className="flex cursor-grab select-none items-center justify-between gap-2 active:cursor-grabbing"
         onMouseDown={handleMouseDown}
       >
-        <div className="flex items-center gap-1.5">
-          <IconGripHorizontal className="size-3 text-muted-foreground/40" />
-          <button
+        <div className="flex items-center gap-1">
+          <IconGripHorizontal className="text-fg-subtle" />
+          <Button
             type="button"
+            variant="ghost"
+            color="gray"
             onMouseDown={(e) => e.stopPropagation()}
             onClick={() => setCollapsed((c) => !c)}
-            className="cursor-pointer !text-[11px] font-semibold text-foreground hover:text-foreground/80"
           >
             {t("designEditor.tweaks")}
-          </button>
+          </Button>
         </div>
-        <div className="flex items-center gap-0.5">
+        <div className="flex items-center gap-1">
           {onRequestTweaks && (
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  onMouseDown={(e) => e.stopPropagation()}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onRequestTweaks(e.currentTarget);
-                  }}
-                  className="size-6 cursor-pointer text-muted-foreground/60 hover:text-foreground"
-                  aria-label={t("designEditor.addTweaks")}
-                >
-                  <IconPlus className="size-3" />
-                </Button>
+              <TooltipTrigger
+                render={
+                  <IconButton
+                    type="button"
+                    variant="ghost"
+                    color="gray"
+                    onMouseDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onRequestTweaks(e.currentTarget);
+                    }}
+                    aria-label={t("designEditor.addTweaks")}
+                  />
+                }
+              >
+                <IconPlus />
               </TooltipTrigger>
-              <TooltipContent>{t("designEditor.addTweaks")}</TooltipContent>
+              <TooltipPopup>{t("designEditor.addTweaks")}</TooltipPopup>
             </Tooltip>
           )}
-          <button
+          <IconButton
             type="button"
+            variant="ghost"
+            color="gray"
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => {
               e.stopPropagation();
               onClose();
             }}
-            className="flex size-6 cursor-pointer items-center justify-center rounded text-muted-foreground/60 hover:bg-accent hover:text-foreground"
             aria-label={t("designEditor.closeTweaks")}
           >
-            <IconX className="size-3" />
-          </button>
+            <IconX />
+          </IconButton>
         </div>
       </div>
 
-      {/* Body */}
       {!collapsed && (
         <>
-          <div className="mx-3 border-t border-border/60" />
+          <Separator />
           <TweaksPanelContent
             tweaks={tweaks}
             values={values}
             onChange={onChange}
             onRequestTweaks={onRequestTweaks}
-            className="px-3 py-2"
           />
         </>
       )}
-    </div>
+    </Card>
   );
 }
 

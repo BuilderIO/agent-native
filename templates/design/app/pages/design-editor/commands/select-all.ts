@@ -32,16 +32,22 @@ export function runSelectAll(args: {
   selectedLayerIds: readonly string[];
   nonLayerIds: ReadonlySet<string>;
   fallback: SelectAllFallback;
+  excludedIds?: ReadonlySet<string>;
 }): SelectAllDecision {
+  const selectable = (ids: string[]) =>
+    ids.filter((id) => !args.excludedIds?.has(id));
   const anchor = args.selectedLayerIds.find(
     (id) => id && !id.startsWith("__") && !args.nonLayerIds.has(id),
   );
-  const siblings = anchor ? siblingIdsOf(args.tree, anchor) : null;
-  if (siblings && siblings.length > 0) {
+  const siblings = selectable(
+    (anchor ? siblingIdsOf(args.tree, anchor) : null) ?? [],
+  );
+  if (siblings.length > 0) {
     return { kind: "layers", layerIds: siblings };
   }
-  if (args.fallback === "top-level-layers" && args.tree.length > 0) {
-    return { kind: "layers", layerIds: args.tree.map((node) => node.id) };
+  if (args.fallback === "top-level-layers") {
+    const topLevel = selectable(args.tree.map((node) => node.id));
+    if (topLevel.length > 0) return { kind: "layers", layerIds: topLevel };
   }
   return { kind: "screens" };
 }

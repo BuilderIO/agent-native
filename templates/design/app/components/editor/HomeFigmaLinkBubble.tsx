@@ -4,12 +4,14 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { openAgentSettings } from "@agent-native/toolkit/app/shared";
-import { IconBrandFigma, IconLoader2 } from "@tabler/icons-react";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { Card } from "@agent-native/toolkit/ui/base-ui/card";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { IconBrandFigma } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
 import {
   importResultNotification,
   type ImportResult,
@@ -73,7 +75,11 @@ export function HomeFigmaLinkBubble({ link }: { link: FigmaLink }) {
         t("designEditor.import.figmaUrlSuccess"),
         { fidelityWarnings },
       );
-      toast[notification.variant](notification.title, {
+      toast.add({
+        ...(notification.variant === "success"
+          ? { type: "success" }
+          : { color: "warning" }),
+        title: notification.title,
         description: notification.description,
       });
       void navigate(`/design/${result.designId}`);
@@ -89,46 +95,45 @@ export function HomeFigmaLinkBubble({ link }: { link: FigmaLink }) {
   };
 
   return (
-    <div
-      data-design-home-figma-link
-      className="grid gap-2 rounded-lg border border-border bg-muted/35 px-2.5 py-2"
-    >
+    <Card data-design-home-figma-link className="grid gap-2">
       <div className="flex min-w-0 items-center gap-2">
-        <IconBrandFigma className="size-4 shrink-0 text-foreground" />
-        <p
-          className="min-w-0 flex-1 truncate text-xs font-medium text-foreground"
+        <IconBrandFigma className="shrink-0" />
+        <Text
+          as="p"
+          textStyle="label"
+          truncate
+          className="min-w-0 flex-1"
           title={fileTitle}
         >
           {fileTitle}
-        </p>
+        </Text>
         <Button
           type="button"
-          size="xs"
-          disabled={busy}
-          aria-busy={busy}
+          size="sm"
+          loading={busy}
           onClick={() => void handleImport()}
         >
-          {busy ? <IconLoader2 className="motion-safe:animate-spin" /> : null}
           {t("home.import")}
         </Button>
       </div>
       {error ? (
         <div className="flex flex-wrap items-center gap-2">
-          <p role="alert" className="min-w-0 flex-1 text-xs text-destructive">
+          <Text as="p" role="alert" color="danger" className="min-w-0 flex-1">
             {error}
-          </p>
+          </Text>
           <Button
             type="button"
-            size="xs"
+            size="sm"
             variant="outline"
             onClick={() =>
               openAgentSettings(`secrets:${FIGMA_ACCESS_TOKEN_SECRET_KEY}`)
             }
+            color="gray"
           >
             {t("settings.openAgentSettings")}
           </Button>
         </div>
       ) : null}
-    </div>
+    </Card>
   );
 }

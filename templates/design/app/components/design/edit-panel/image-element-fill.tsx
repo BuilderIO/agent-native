@@ -1,22 +1,29 @@
 import { useT } from "@agent-native/core/client/i18n";
-import * as SliderPrimitive from "@radix-ui/react-slider";
-import { IconEye, IconEyeOff } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
-
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  InspectorGrid,
+  InspectorSelectPopup,
+} from "@agent-native/toolkit/ui/base-ui/inspector";
 import {
   Popover,
-  PopoverContent,
+  PopoverPopup,
+  PopoverTitle,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@agent-native/toolkit/ui/base-ui/popover";
 import {
   Select,
-  SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@agent-native/toolkit/ui/base-ui/select";
+import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { IconEye, IconEyeOff } from "@tabler/icons-react";
+import { useEffect, useRef, useState } from "react";
+
 import { cn } from "@/lib/utils";
 
+import { ScrubInput } from "../inspector";
 import type { ElementInfo } from "../types";
 import { commitStylePatch } from "./field-primitives";
 import {
@@ -25,11 +32,6 @@ import {
   withoutExposureFilter,
 } from "./image-exposure-filter";
 import { SectionIconButton } from "./inspector-controls";
-import {
-  InspectorGrid,
-  InspectorGridCell,
-  InspectorPaintRow,
-} from "./inspector-grid";
 import type {
   StyleChangeHandler,
   StylesChangeHandler,
@@ -136,76 +138,39 @@ export function imageAdjustmentFilter(
   filter: string | undefined,
   adjustments: ImageAdjustments,
 ): string {
-  const kept = withoutExposureFilter(filter && filter !== "none" ? filter : "")
-    .replace(/\b(?:contrast|saturate|opacity)\([^)]*\)/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  const curves = (
+  const current = imageAdjustmentsFromFilter(filter);
+  const changed = (key: keyof ImageAdjustments) =>
+    adjustments[key] !== current[key];
+  const curveKeys = (
     Object.keys(ADJUSTMENT_STOPS) as Array<keyof typeof ADJUSTMENT_STOPS>
-  )
+  ).filter(changed);
+  const rewritten: string[] = curveKeys.map((key) => ADJUSTMENT_STOPS[key].fn);
+  if (changed("opacity")) rewritten.push("opacity");
+  let kept = filter && filter !== "none" ? filter : "";
+  if (changed("exposure")) kept = withoutExposureFilter(kept);
+  if (rewritten.length) {
+    kept = kept.replace(
+      new RegExp(`\\b(?:${rewritten.join("|")})\\([^)]*\\)`, "g"),
+      " ",
+    );
+  }
+  kept = kept.replace(/\s+/g, " ").trim();
+  const curves = curveKeys
     .filter((key) => adjustments[key] !== 0)
     .map((key) => {
       const { fn, stops } = ADJUSTMENT_STOPS[key];
       return `${fn}(${round(interpolate(stops, adjustments[key], 0), 3)})`;
     });
-  const exposure = adjustments.exposure
-    ? exposureFilterUrl(adjustments.exposure)
-    : "";
+  const exposure =
+    changed("exposure") && adjustments.exposure
+      ? exposureFilterUrl(adjustments.exposure)
+      : "";
   const opacity =
-    adjustments.opacity < 100 ? `opacity(${adjustments.opacity / 100})` : "";
+    changed("opacity") && adjustments.opacity < 100
+      ? `opacity(${adjustments.opacity / 100})`
+      : "";
   return (
     [kept, exposure, ...curves, opacity].filter(Boolean).join(" ") || "none"
-  );
-}
-
-function clampPercent(value: number, min: number, max: number): number {
-  return Math.round(Math.min(max, Math.max(min, value)));
-}
-
-function NumberField({
-  label,
-  value,
-  min,
-  max,
-  onCommit,
-  className,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  onCommit: (value: number) => void;
-  className?: string;
-}) {
-  const [draft, setDraft] = useState(String(value));
-  useEffect(() => setDraft(String(value)), [value]);
-  const commit = () => {
-    const parsed = Number.parseFloat(draft.replace(/%$/, ""));
-    if (!Number.isFinite(parsed)) {
-      setDraft(String(value));
-      return;
-    }
-    onCommit(clampPercent(parsed, min, max));
-  };
-  return (
-    <input
-      aria-label={label}
-      inputMode="numeric"
-      value={draft}
-      onChange={(event) => setDraft(event.target.value)}
-      onBlur={commit}
-      onKeyDown={(event) => {
-        if (event.key === "Enter") event.currentTarget.blur();
-        if (event.key === "Escape") {
-          setDraft(String(value));
-          event.currentTarget.blur();
-        }
-      }}
-      className={cn(
-        "min-w-0 bg-transparent text-right tabular-nums !text-[11px] outline-none",
-        className,
-      )}
-    />
   );
 }
 
@@ -220,53 +185,25 @@ function AdjustmentSlider({
   onChange: (value: number) => void;
   onCommit: (value: number) => void;
 }) {
-  const position = (value + 100) / 2;
   return (
     <InspectorGrid className="items-center">
-      <InspectorGridCell span={10}>
-        <span className="truncate !text-[11px] text-muted-foreground">
+      <div className="min-w-0">
+        <Text color="gray" className="truncate">
           {label}
-        </span>
-      </InspectorGridCell>
-      <InspectorGridCell span={18} className="flex items-center">
-        {/* Image adjustment slider: a neutral pill, the knob at the centre
-            for zero, and an accent fill from the centre once it moves. */}
-        <SliderPrimitive.Root
-          value={[value]}
+        </Text>
+      </div>
+      <div className="col-span-2 flex min-w-0 items-center">
+        <Slider
+          thumbLabel={label}
+          value={value}
           min={-100}
           max={100}
           step={1}
-          onValueChange={([next]) => onChange(next ?? 0)}
-          onValueCommit={([next]) => onCommit(next ?? 0)}
-          className="relative flex h-4 w-full touch-none select-none items-center"
-        >
-          <SliderPrimitive.Track className="relative h-4 w-full grow overflow-hidden rounded-full border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)]">
-            {value !== 0 ? (
-              <>
-                <span
-                  className="absolute inset-y-0 rounded-full bg-[var(--design-editor-accent-color)]"
-                  style={{
-                    left: `${Math.min(50, position)}%`,
-                    width: `${Math.abs(position - 50)}%`,
-                  }}
-                />
-                <span className="absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background" />
-              </>
-            ) : null}
-          </SliderPrimitive.Track>
-          <SliderPrimitive.Thumb
-            aria-label={label}
-            className={
-              /* guard:allow-raw-color — The neutral adjustment knob stays white in both themes. */
-              "flex size-4 items-center justify-center rounded-full border border-black/10 bg-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            }
-          >
-            {value !== 0 ? (
-              <span className="size-1.5 rounded-full bg-[var(--design-editor-accent-color)]" />
-            ) : null}
-          </SliderPrimitive.Thumb>
-        </SliderPrimitive.Root>
-      </InspectorGridCell>
+          onValueChange={(next) => onChange(next)}
+          onValueCommitted={(next) => onCommit(next)}
+          className="w-full"
+        />
+      </div>
     </InspectorGrid>
   );
 }
@@ -303,14 +240,19 @@ export function ImageElementFill({
     onStyleChange("filter", imageAdjustmentFilter(filter, next), { phase });
   };
   const hidden = adjustments.opacity === 0;
+  const opacityBeforeHideRef = useRef(100);
+  const toggleHidden = () => {
+    if (!hidden) opacityBeforeHideRef.current = adjustments.opacity;
+    adjust("opacity", hidden ? opacityBeforeHideRef.current : 0, "commit");
+  };
   const thumbnail = element.imageSource ? (
     <img
       src={element.imageSource}
       alt=""
-      className="size-4 shrink-0 rounded-[3px] border border-border/60 object-cover"
+      className="size-4 shrink-0 rounded-[3px] border border-line-subtle object-cover"
     />
   ) : (
-    <span className="size-4 shrink-0 rounded-[3px] border border-border/60" />
+    <span className="size-4 shrink-0 rounded-[3px] border border-line-subtle" />
   );
   const sliders: Array<[Exclude<keyof ImageAdjustments, "opacity">, string]> = [
     ["exposure", t("editPanel.labels.imageExposure")],
@@ -318,78 +260,85 @@ export function ImageElementFill({
     ["saturation", t("editPanel.labels.imageSaturation")],
   ];
   return (
-    <InspectorPaintRow>
-      <InspectorGridCell span={20}>
+    <div className="grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1">
+      <div className="col-span-1 flex min-w-0 items-center gap-1">
         <Popover>
-          <div className="flex h-6 w-full items-center gap-1.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-2 !text-[11px] hover:bg-[var(--design-editor-panel-raised-bg)]">
-            <PopoverTrigger asChild>
-              <button
+          <PopoverTrigger
+            render={
+              <Button
                 type="button"
+                variant="surface"
+                color="gray"
                 aria-label={t("editPanel.labels.imageAdjustments")}
-                className="flex h-full min-w-0 flex-1 items-center gap-1.5 text-left focus-visible:outline-none"
-              >
-                {thumbnail}
-                <span className="min-w-0 flex-1 truncate">
-                  {t("editPanel.labels.image")}
-                </span>
-              </button>
-            </PopoverTrigger>
-            <NumberField
+                className="min-w-0 flex-1 justify-start"
+              />
+            }
+          >
+            {thumbnail}
+            <span className="min-w-0 flex-1 truncate">
+              {t("editPanel.labels.image")}
+            </span>
+          </PopoverTrigger>
+          <div className="w-12 shrink-0">
+            <ScrubInput
               label={t("editPanel.labels.opacity")}
+              icon={null}
               value={adjustments.opacity}
               min={0}
               max={100}
-              onCommit={(value) => adjust("opacity", value, "commit")}
-              className="w-7 shrink-0"
+              step={1}
+              precision={0}
+              unit="%"
+              onChange={(value, meta) =>
+                adjust(
+                  "opacity",
+                  value,
+                  meta.phase === "preview" ? "preview" : "commit",
+                )
+              }
             />
-            <span className="-ml-1 tabular-nums text-muted-foreground">%</span>
           </div>
-          <PopoverContent
+          <PopoverPopup
             side="left"
             align="start"
             sideOffset={8}
-            className="w-[252px] p-0 shadow-xl"
             data-design-chrome-region="right-panel"
-            onInteractOutside={(event) => {
-              const target = event.target as Element | null;
-              if (target?.closest?.('[role="listbox"]')) event.preventDefault();
-            }}
-            onFocusOutside={(event) => event.preventDefault()}
           >
-            <div className="border-b border-border/70 px-3 py-2 !text-[11px] font-medium">
-              {t("editPanel.labels.image")}
-            </div>
-            <div className="space-y-2 p-3">
+            <PopoverTitle>{t("editPanel.labels.image")}</PopoverTitle>
+            <div className="w-63 space-y-2">
               <Select
+                aria-label={t("editPanel.labels.imageScaleMode")}
                 value={mode}
-                onValueChange={(next) =>
+                items={(Object.keys(labels) as ImageScaleMode[]).map((key) => ({
+                  value: key,
+                  label: labels[key],
+                }))}
+                onValueChange={(next) => {
+                  if (next === null) return;
                   commitStylePatch(
                     imageScaleModePatch(next as ImageScaleMode),
                     onStyleChange,
                     onStylesChange,
-                  )
-                }
+                  );
+                }}
               >
-                <SelectTrigger
-                  aria-label={t("editPanel.labels.imageScaleMode")}
-                  className="h-6 w-24 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
-                >
+                <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <InspectorSelectPopup>
                   {(Object.keys(labels) as ImageScaleMode[]).map((key) => (
-                    <SelectItem key={key} value={key} className="!text-[11px]">
+                    <SelectItem key={key} value={key}>
                       {labels[key]}
                     </SelectItem>
                   ))}
-                </SelectContent>
+                </InspectorSelectPopup>
               </Select>
               {element.imageSource ? (
                 <img
                   src={element.imageSource}
                   alt=""
                   className={cn(
-                    "h-[120px] w-full rounded-md border border-border/60 bg-[var(--design-editor-control-bg)]",
+                    "h-30 w-full rounded-md border border-line-subtle",
                     mode === "fit" ? "object-contain" : "object-cover",
                   )}
                   style={{
@@ -407,26 +356,24 @@ export function ImageElementFill({
                 />
               ))}
             </div>
-          </PopoverContent>
+          </PopoverPopup>
         </Popover>
-      </InspectorGridCell>
-      <InspectorGridCell span={4} className="flex justify-center">
-        <SectionIconButton
-          label={
-            hidden
-              ? t("editPanel.labels.showLayer")
-              : t("editPanel.labels.hideLayer")
-          }
-          onClick={() => adjust("opacity", hidden ? 100 : 0, "commit")}
-          activateOnPointerDown
-        >
-          {hidden ? (
-            <IconEyeOff className="size-3.5" />
-          ) : (
-            <IconEye className="size-3.5" />
-          )}
-        </SectionIconButton>
-      </InspectorGridCell>
-    </InspectorPaintRow>
+      </div>
+      <SectionIconButton
+        label={
+          hidden
+            ? t("editPanel.labels.showLayer")
+            : t("editPanel.labels.hideLayer")
+        }
+        onClick={toggleHidden}
+        activateOnPointerDown
+      >
+        {hidden ? (
+          <IconEyeOff className="size-3.5" />
+        ) : (
+          <IconEye className="size-3.5" />
+        )}
+      </SectionIconButton>
+    </div>
   );
 }
