@@ -2,12 +2,19 @@ import { describe, expect, it } from "vitest";
 
 import {
   inputSchemaVerdictData,
+  type InputSchemaVerdictData,
   recordInputSchemaVerdict,
   recordInputSchemaVerdictData,
   UninterpretedSchema,
   UnusableSchemaError,
   usableInputSchema,
 } from "./unusable-schema.js";
+
+function verdictOf(tool: object): InputSchemaVerdictData {
+  const data = inputSchemaVerdictData(tool);
+  if (!data) throw new Error("expected a recorded verdict");
+  return data;
+}
 
 describe("input schema verdict data", () => {
   it("is absent for a tool with no recorded verdict", () => {
@@ -39,7 +46,7 @@ describe("input schema verdict data", () => {
     recordInputSchemaVerdict(from, new UnusableSchemaError("/a", "is invalid"));
     const to = { parameters: { type: "object" } };
 
-    recordInputSchemaVerdictData(to, inputSchemaVerdictData(from)!);
+    recordInputSchemaVerdictData(to, verdictOf(from));
 
     const verdict = usableInputSchema({ tool: to }, (parameters) => parameters);
     expect(verdict).toBeInstanceOf(UnusableSchemaError);
@@ -53,7 +60,7 @@ describe("input schema verdict data", () => {
     const to = { parameters: { type: "object" } };
 
     expect(inputSchemaVerdictData(from)).toEqual({ dialect });
-    recordInputSchemaVerdictData(to, inputSchemaVerdictData(from)!);
+    recordInputSchemaVerdictData(to, verdictOf(from));
 
     expect(usableInputSchema({ tool: to }, (parameters) => parameters)).toEqual(
       { type: "object", $schema: dialect },

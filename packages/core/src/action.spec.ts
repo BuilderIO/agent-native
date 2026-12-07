@@ -10,6 +10,7 @@ import {
   actionArgumentsHash,
   UnsupportedActionArgumentError,
 } from "./action-arguments-identity.js";
+import { LAZY_ACTION_ENTRY } from "./action-frame.js";
 import {
   actionCallIntent,
   ActionInputValidationError,
@@ -40,6 +41,7 @@ import {
   isActionHiddenFromEveryAgentSurface,
   isMcpToolServed,
   preparedCallArguments,
+  preparedCallIsFor,
   recordInvalidActionCall,
   runPreparedActionCall,
   validateActionArgs,
@@ -4777,5 +4779,28 @@ describe("defineAction — action_kind", () => {
     });
     expect(events[0]).toMatchObject({ output_id: "clip-1" });
     expect(events[1]).not.toHaveProperty("output_id");
+  });
+});
+
+describe("preparedCallIsFor", () => {
+  const define = (description: string) =>
+    defineAction({
+      description,
+      schema: z.object({ id: z.string() }),
+      run: async () => "ok",
+    });
+
+  it("matches a lazy entry by the action it loaded", async () => {
+    const save = define("Save");
+    const remove = define("Remove");
+    const prepared = await actionCallIntent(save, { id: "a" });
+    if (!prepared.valid) throw new Error("expected a valid call");
+
+    expect(
+      preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: save } }),
+    ).toBe(true);
+    expect(
+      preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: remove } }),
+    ).toBe(false);
   });
 });

@@ -244,10 +244,10 @@ function isStandardSchema(value: object): boolean {
  */
 export function serializeLazyActionManifest(entry: ActionEntry): unknown {
   const manifest = serializeValue(entry, [], new Set()) as {
-    tool?: Record<string, unknown>;
+    tool: Record<string, unknown>;
   };
   const verdict = inputSchemaVerdictData(entry.tool);
-  if (verdict && manifest.tool) manifest.tool[VERDICT_MARKER] = verdict;
+  if (verdict) manifest.tool[VERDICT_MARKER] = verdict;
   return manifest;
 }
 

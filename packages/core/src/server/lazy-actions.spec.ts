@@ -286,4 +286,34 @@ describe("lazy action entries", () => {
       expect(parses).toBe(1);
     },
   );
+
+  it.each(["reconcile", "fence"] as const)(
+    "loads the module when a script write's %s is called",
+    async (check) => {
+      const answer = { status: "absent" as const };
+      const entry = deployedAction("save", {
+        tool: { description: "Save", parameters: { type: "object" } },
+        run: async () => ({}),
+        mcpScript: "write",
+        mcpScriptWrite: {
+          rowBound: () => 1,
+          receiptLocator: () => ({
+            scope: "s",
+            idempotencyKey: "k",
+            payloadDigest: "d",
+          }),
+          reconcile: async () => answer,
+          fence: async () => answer,
+          destructive: false,
+        },
+      });
+      const contract = (
+        entry as unknown as {
+          mcpScriptWrite: Record<typeof check, (locator: unknown) => unknown>;
+        }
+      ).mcpScriptWrite;
+
+      await expect(contract[check]({})).resolves.toBe(answer);
+    },
+  );
 });
