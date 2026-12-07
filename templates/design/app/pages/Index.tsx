@@ -480,7 +480,8 @@ export default function Index() {
     window.dispatchEvent(new Event("agent-engine:configured-changed"));
   }, []);
   const quickActionsEnabled = agentEngineConfigured;
-  const { session: suggestionSession } = useSession();
+  const { session: suggestionSession, isLoading: suggestionSessionLoading } =
+    useSession();
   const greetingName = homeGreetingName(suggestionSession?.name);
   const homeSuggestionsIdentity = [
     suggestionSession?.authUserId ??
@@ -545,6 +546,7 @@ export default function Index() {
     "get-user-profile",
     {},
     {
+      enabled: !suggestionSessionLoading,
       queryKeyScope: [homeSuggestionsIdentityScope],
       staleTime: 0,
     },
