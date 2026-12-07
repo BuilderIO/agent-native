@@ -564,7 +564,13 @@ describe("Page browser journal recovery", () => {
       expect(state.update).not.toHaveBeenCalled();
       expect(state.rebase).not.toHaveBeenCalled();
       expect(state.upsert).not.toHaveBeenCalled();
-      expect(state.resolve).not.toHaveBeenCalled();
+      expect(state.resolve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          choice: "automatic",
+          expectedDraftTitle: "Newer SQL title",
+          expectedDraftContent: state.draft?.content,
+        }),
+      );
       expect(state.draft).toMatchObject({ title: "Newer SQL title" });
     },
   );
