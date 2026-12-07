@@ -121,6 +121,15 @@ describe("AN Studio service account", () => {
       ).toBe(false);
     });
 
+    it("fails loudly instead of using a personal key when the account isn't configured", async () => {
+      mocks.email.mockReturnValue(undefined);
+      await expect(asUser("an_user_1")).rejects.toThrow(
+        "AN_STUDIO_BUILDER_ACCOUNT",
+      );
+      mocks.flag.mockResolvedValue(false);
+      expect(await asUser("an_user_1")).toBeNull();
+    });
+
     it("leaves chat on the user's own credentials when the flag is off", async () => {
       mocks.flag.mockResolvedValue(false);
       expect(await asUser("an_user_1")).toBeNull();

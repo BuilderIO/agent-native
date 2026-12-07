@@ -148,23 +148,31 @@ export function getAnStudioChatHooks(): AnStudioChatHooks | null {
   return chatHooks;
 }
 
-export async function isAnStudioChatActive(): Promise<boolean> {
+async function isAnStudioFlagOnForChat(): Promise<boolean> {
   const userEmail = getRequestUserEmail();
-  if (
-    !getAnStudioServiceAccountEmail() ||
-    !userEmail ||
-    !getRequestContext()?.authUserId ||
-    !chatHooks
-  ) {
+  if (!userEmail || !getRequestContext()?.authUserId || !chatHooks) {
     return false;
   }
   return isAnStudioFlagEnabled({ userEmail, orgId: getRequestOrgId() });
 }
 
+export async function isAnStudioChatActive(): Promise<boolean> {
+  return (
+    !!getAnStudioServiceAccountEmail() && (await isAnStudioFlagOnForChat())
+  );
+}
+
 export async function resolveAnStudioChatIdentity(): Promise<AnStudioChatIdentity | null> {
-  const email = getAnStudioServiceAccountEmail();
   const anUserId = getRequestContext()?.authUserId;
-  if (!email || !anUserId || !(await isAnStudioChatActive())) return null;
+  if (!anUserId || !(await isAnStudioFlagOnForChat())) return null;
+  const email = getAnStudioServiceAccountEmail();
+  // Returning null would hand chat to the user's own Builder key, which
+  // ai-services refuses for the user id that key carries.
+  if (!email) {
+    throw new Error(
+      "AN Studio is on but AN_STUDIO_BUILDER_ACCOUNT is not set, so chat has no service account to run on.",
+    );
+  }
   return {
     email,
     orgId: await resolveOrgIdForEmail(email),
