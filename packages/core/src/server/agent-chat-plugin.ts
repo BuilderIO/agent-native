@@ -6825,6 +6825,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           const skills: Array<{
             name: string;
             description?: string;
+            argumentHint?: string;
             path: string;
             source: "codebase" | "resource";
           }> = [];
@@ -6867,6 +6868,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               skills.push({
                 name: skillName,
                 description: skill.meta.description || fm.description,
+                ...(fm.argumentHint ? { argumentHint: fm.argumentHint } : {}),
                 path: `${skill.dir}/SKILL.md`,
                 source: "codebase",
               });
@@ -6943,6 +6945,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                       skills.push({
                         name: skillName,
                         description: fm.description,
+                        ...(fm.argumentHint
+                          ? { argumentHint: fm.argumentHint }
+                          : {}),
                         path: skillRelPath,
                         source: "codebase",
                       });
@@ -7017,6 +7022,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             skills.push({
               name: skillName,
               description: fm.description,
+              ...(fm.argumentHint ? { argumentHint: fm.argumentHint } : {}),
               path: r.path,
               source: "resource",
             });

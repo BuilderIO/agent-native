@@ -192,6 +192,10 @@ import {
   type JevPromptContextCandidate,
 } from "../server/agent-chat/prompt-resources.js";
 import {
+  applySkillArguments,
+  skillInvocationArguments,
+} from "../server/agent-chat/skill-arguments.js";
+import {
   isRuntimeVisibleScope,
   parseSkillFrontmatter,
   sortResourceSkills,
@@ -526,6 +530,11 @@ import {
   claimSetupResume,
   setupResumeRefusedRunId,
 } from "./setup-resume-claim.js";
+import {
+  mergeSkillRunSettings,
+  resolveSkillModelForEngine,
+  withoutSkillDisallowedActions,
+} from "./skill-run-settings.js";
 import { getStrictToolInputValidator } from "./strict-tool-input.js";
 import { normalizeSubmissionDeadlineMetadata } from "./submission-deadline.js";
 import {
@@ -4519,9 +4528,26 @@ function extractConnectedAgentProgressDetail(task: Task): string | undefined {
     : text;
 }
 
+async function resolveAppliedSkillContents(
+  references: AgentChatReference[],
+): Promise<Map<AgentChatReference, string | null>> {
+  const skillRefs = references.filter((r) => r.type === "skill");
+  return new Map(
+    await Promise.all(
+      skillRefs.map(
+        async (ref) => [ref, await resolveSkillReferenceContent(ref)] as const,
+      ),
+    ),
+  );
+}
+
 async function enrichMessage(
   message: string,
   references: AgentChatReference[],
+  options: {
+    skillContents?: Map<AgentChatReference, string | null>;
+    skillArguments?: string;
+  } = {},
 ): Promise<string> {
   if (references.length === 0) return message;
 
@@ -4546,7 +4572,19 @@ async function enrichMessage(
   if (skillRefs.length > 0) {
     const skillLines = await Promise.all(
       skillRefs.map(async (r) => {
-        const content = await resolveSkillReferenceContent(r);
+        const resolved = options.skillContents?.has(r)
+          ? options.skillContents.get(r)
+          : await resolveSkillReferenceContent(r);
+        const content = resolved
+          ? applySkillArguments(
+              resolved,
+              skillInvocationArguments(
+                options.skillArguments ?? message,
+                r.name,
+              ),
+              parseSkillFrontmatter(resolved).arguments,
+            )
+          : resolved;
         if (content?.trim()) {
           return `- ${r.name} (${r.path})\n\n<applied-skill name="${escapeReferenceAttribute(r.name)}" path="${escapeReferenceAttribute(r.path)}" source="${escapeReferenceAttribute(r.source)}">\n${capInlineSkillReferenceContent(content)}\n</applied-skill>`;
         }
@@ -16783,8 +16821,22 @@ export function createProductionAgentHandler(
     }
     workerStep("engine_done");
 
+    const appliedSkillContents =
+      await resolveAppliedSkillContents(requestReferences);
+    const skillRunSettings = mergeSkillRunSettings(
+      [...appliedSkillContents.values()].map((content) =>
+        content ? parseSkillFrontmatter(content) : {},
+      ),
+    );
+    const skillModel = resolveSkillModelForEngine(
+      engine,
+      skillRunSettings.model,
+    );
+    const skillEffort = skillRunSettings.effort;
+    const turnRequestModel = skillModel ?? requestModel;
+
     workerStep("model_start");
-    const requestModelIsExplicit = isConcreteModelSelection(requestModel);
+    const requestModelIsExplicit = isConcreteModelSelection(turnRequestModel);
     const configuredModelIsExplicit = isConcreteModelSelection(configuredModel);
     const storedModel =
       !requestModelIsExplicit && !configuredModelIsExplicit
@@ -16793,7 +16845,7 @@ export function createProductionAgentHandler(
     const modelSelection = await applyUncheckedDefaultModelReplacement(
       engine,
       resolveAgentModelSelection({
-        requestModel,
+        requestModel: turnRequestModel,
         configuredModel,
         storedModel,
         defaultModel: engine.defaultModel,
@@ -16867,7 +16919,7 @@ export function createProductionAgentHandler(
     // block this one. Durable chat workers re-enter here and must resolve the
     // same arm from the same request, so no background-worker check goes here.
     const hostedModelExperiment =
-      modelSelectionSource !== "experiment"
+      modelSelectionSource !== "experiment" && !skillModel && !skillEffort
         ? resolveHostedModelExperiment({
             enabled: isHostedModelExperimentEnabled({
               setting: getAppConfig().observability.hostedModelExperiment,
@@ -16898,7 +16950,8 @@ export function createProductionAgentHandler(
 
     const reasoningEffort = resolveAgentRequestReasoningEffort({
       model: effectiveModel,
-      requestEffort: hostedModelExperiment?.effort ?? requestEffort,
+      requestEffort:
+        skillEffort ?? hostedModelExperiment?.effort ?? requestEffort,
       configuredEffort: options.reasoningEffort,
     });
     const modelSupportsVision = isAgentModelVisionCapable(
@@ -17144,7 +17197,10 @@ export function createProductionAgentHandler(
       "\n\n",
     );
     const enrichedMessageThunk = () =>
-      enrichMessage(integrationMessage, requestReferences);
+      enrichMessage(integrationMessage, requestReferences, {
+        skillContents: appliedSkillContents,
+        skillArguments: requestMessage,
+      });
     const loopSettingsThunk = () =>
       readAgentLoopSettings({
         userEmail: ownerEmail ?? getRequestUserEmail() ?? null,
@@ -17656,14 +17712,14 @@ export function createProductionAgentHandler(
       requestMode === "plan"
         ? createPlanModeActionRegistry(surfacedRequestActions)
         : surfacedRequestActions;
-    const requestActions = await filterActionsForAgentDiscovery(
-      surfacedActionRegistry,
-      {
+    const requestActions = withoutSkillDisallowedActions(
+      await filterActionsForAgentDiscovery(surfacedActionRegistry, {
         caller: "tool",
         userEmail: ownerEmail ?? undefined,
         orgId: getRequestOrgId() ?? null,
         appId: options.appId,
-      },
+      }),
+      skillRunSettings.disallowedTools,
     );
     const availableRequestTools = getEngineTools(requestActions);
     const initialRequestTools = shouldFilterInitialRequestTools

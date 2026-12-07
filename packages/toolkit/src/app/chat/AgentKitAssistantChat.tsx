@@ -3614,6 +3614,12 @@ const AgentKitAssistantChatBody = forwardRef<
             ? { agentNativeRetryAttachmentsUnavailable: true }
             : {}),
         };
+        const submittedReferences = [
+          ...references,
+          ...(options.references ?? []),
+          ...(options.recoveryReferences ?? []),
+        ];
+        const runReferences = submissionReferences(submittedReferences);
         const metadata = {
           ...(composerOptions.suggestion
             ? { suggestion: composerOptions.suggestion }
@@ -3645,16 +3651,8 @@ const AgentKitAssistantChatBody = forwardRef<
             ? { agentNativeInternalContinuation: true }
             : {}),
           ...(contextScope ? { chatScope: contextScope } : {}),
-          ...(references.length ||
-          options.references?.length ||
-          options.recoveryReferences?.length
-            ? {
-                references: [
-                  ...references,
-                  ...(options.references ?? []),
-                  ...(options.recoveryReferences ?? []),
-                ],
-              }
+          ...(submittedReferences.length
+            ? { references: submittedReferences }
             : {}),
           ...(model ? { model } : {}),
           ...(engine ? { engine } : {}),
@@ -3673,6 +3671,7 @@ const AgentKitAssistantChatBody = forwardRef<
           text: message,
           attachments: fileParts,
           ...(requestAttachments.length ? { requestAttachments } : {}),
+          ...(runReferences.length ? { references: runReferences } : {}),
           queuedWhileRunActive:
             composerOptions.queuedWhileRunActive ||
             composerOptions.intent === "queued",
@@ -7881,6 +7880,47 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
   return value && typeof value === "object" && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : undefined;
+}
+
+const SUBMISSION_REFERENCE_TYPES: ReadonlySet<unknown> = new Set<
+  Reference["type"]
+>(["file", "skill", "mention", "agent", "custom-agent"]);
+
+function submissionReferences(values: readonly unknown[]): Reference[] {
+  return values.flatMap((value): Reference[] => {
+    const reference = asRecord(value);
+    if (
+      !reference ||
+      !SUBMISSION_REFERENCE_TYPES.has(reference.type) ||
+      typeof reference.path !== "string" ||
+      typeof reference.name !== "string" ||
+      typeof reference.source !== "string"
+    ) {
+      return [];
+    }
+    const metadata = asRecord(reference.metadata);
+    return [
+      {
+        type: reference.type as Reference["type"],
+        path: reference.path,
+        name: reference.name,
+        source: reference.source,
+        ...(typeof reference.refType === "string"
+          ? { refType: reference.refType }
+          : {}),
+        ...(typeof reference.refId === "string"
+          ? { refId: reference.refId }
+          : {}),
+        ...(typeof reference.slotKey === "string"
+          ? { slotKey: reference.slotKey }
+          : {}),
+        ...(typeof reference.slotLabel === "string"
+          ? { slotLabel: reference.slotLabel }
+          : {}),
+        ...(metadata ? { metadata } : {}),
+      },
+    ];
+  });
 }
 
 function isInlineDataUrl(value: unknown): value is string {

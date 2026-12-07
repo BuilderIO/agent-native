@@ -174,6 +174,64 @@ export function serializeFrontmatter(
   return `---\n${lines.join("\n")}\n---\n`;
 }
 
+/**
+ * Sets one frontmatter field, or removes it when `value` is undefined, and
+ * leaves every other line as written. Lists, nested maps and comments, which
+ * `fields` can't hold, survive the edit.
+ */
+export function setFrontmatterField(
+  frontmatter: ParsedFrontmatter,
+  key: string,
+  value: string | undefined,
+): ParsedFrontmatter {
+  const match = frontmatter.raw.match(/^(---\r?\n)([\s\S]*?)(\r?\n---\r?\n?)$/);
+  if (!match) {
+    const fields = frontmatter.fields.filter((field) => field.key !== key);
+    if (value !== undefined) fields.push({ key, value });
+    return { ...frontmatter, raw: serializeFrontmatter(fields), fields };
+  }
+  const eol = match[1].endsWith("\r\n") ? "\r\n" : "\n";
+  const lines = match[2] === "" ? [] : match[2].split(/\r?\n/);
+  const start = lines.findIndex(
+    (line) => line.match(/^(\w[\w-]*):/)?.[1] === key,
+  );
+  const replacement =
+    value === undefined
+      ? []
+      : serializeFrontmatter([{ key, value }]).split("\n").slice(1, -2);
+  let nextLines: string[];
+  if (start === -1) {
+    nextLines = value === undefined ? lines : [...lines, ...replacement];
+  } else {
+    let end = start + 1;
+    while (
+      end < lines.length &&
+      (lines[end].trim() === "" || /^(\s|-\s|-$)/.test(lines[end]))
+    ) {
+      end += 1;
+    }
+    while (end > start + 1 && lines[end - 1].trim() === "") end -= 1;
+    nextLines = [...lines.slice(0, start), ...replacement, ...lines.slice(end)];
+  }
+  const raw = `${match[1]}${nextLines.join(eol)}${match[3]}`;
+  return {
+    raw,
+    body: frontmatter.body,
+    fields: parseFrontmatter(raw + frontmatter.body)?.fields ?? [],
+  };
+}
+
+/** A frontmatter yes/no: true/false, yes/no, on/off or 1/0, in any case. */
+export function parseFrontmatterBoolean(
+  value: string | undefined,
+): boolean | undefined {
+  const normalized = value?.trim().toLowerCase();
+  if (!normalized) return undefined;
+  if (["true", "yes", "on", "1"].includes(normalized)) return true;
+  if (["false", "no", "off", "0"].includes(normalized)) return false;
+  return undefined;
+}
+
 export function getFrontmatterValue(
   frontmatter: ParsedFrontmatter | null,
   key: string,
