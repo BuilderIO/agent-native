@@ -24329,7 +24329,7 @@ describe("runAgentLoop", () => {
       actions: {},
       send: (event) => events.push(event),
       signal: new AbortController().signal,
-      finalResponseGuard: () => {
+      finalResponseGuard: async () => {
         throw new Error("guard unavailable");
       },
     });
