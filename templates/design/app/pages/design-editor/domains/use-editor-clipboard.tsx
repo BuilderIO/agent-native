@@ -1,4 +1,5 @@
 import { callAction } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   getElementWorldBoundsForZoomFit,
   getFrameGroupBounds,
@@ -14,7 +15,6 @@ import {
   SOURCE_EQUIVALENT_SELECTOR_PREFIX,
 } from "@shared/source-equivalent-selector";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { toast } from "sonner";
 
 import { type CanvasContextMenuPoint } from "@/components/design/CanvasContextMenu";
 import type {
@@ -52,9 +52,14 @@ import {
 } from "@/lib/design-import";
 import { uploadDesignVideoFile } from "@/lib/design-media-upload";
 import {
+  findDesignToolPasteHtml,
+  type DesignToolPaste,
+} from "@/lib/design-tool-paste";
+import {
   dismissFigmaPasteImageNotice,
   figmaPasteImageNoticeDismissed,
 } from "@/lib/figma-paste-image-notice";
+import { isSvgFile } from "@/lib/svg-paste";
 
 import { measurePreparedCloneVisualOffset } from "../clone-and-pen-edit";
 import {
@@ -69,15 +74,16 @@ import { runDuplicateSelection } from "../commands/duplicate-selection";
 import {
   adoptDesignClipboardPayloadIntoRefs,
   runCanvasClipboardRelayPaste,
+  runDesignToolPaste,
   runEditorPaste,
 } from "../commands/editor-paste";
 import { runGetSelectedLayerSnapshots } from "../commands/get-selected-layer-snapshots";
 import { runGroupSelection } from "../commands/group-selection";
+import { runImportDesignToolPasteIntoDesign } from "../commands/import-design-tool-paste-into-design";
 import {
-  runImportFigmaClipboardIntoDesign,
+  runInsertFigmaPasteLayers,
   type FigmaPasteLayerInsert,
-} from "../commands/import-figma-clipboard-into-design";
-import { runInsertFigmaPasteLayers } from "../commands/insert-figma-paste-layers";
+} from "../commands/insert-figma-paste-layers";
 import { runPasteCopiedScreens } from "../commands/paste-copied-screens";
 import { runPasteOverSelection } from "../commands/paste-over-selection";
 import {
@@ -197,6 +203,7 @@ export function useEditorClipboard({
     clearRedoStacks,
     captureCurrentSelection,
     syncUndoRedoState,
+    recordFileCreationHistoryEntry,
   } = editorHistory;
   const {
     canEditDesign,
@@ -221,11 +228,9 @@ export function useEditorClipboard({
   const {
     setCameraCommand,
     cameraCommandNonceRef,
-    responsiveEditScopeRef,
     exportCanvasFrameGeometryById,
     queueFrameGeometrySave,
     activeFile,
-    activeBreakpointUpperBoundPx,
     setZoom,
     activeCanvasSourceType,
   } = editorActiveScreenAndGeometry;
@@ -237,7 +242,6 @@ export function useEditorClipboard({
     getScreenContent,
   } = editorCanvasAndScreens;
   const {
-    previousMotionFileIdRef,
     zoom,
     canvasContainerRef,
     selectedElementLayerId,
@@ -246,14 +250,13 @@ export function useEditorClipboard({
     replacePreviewContent,
     syncLiveScreenSnapshotPreview,
     deleteRuntimeElement,
-    remapMotionTracksForClone,
   } = editorLiveEditsAndPresence;
   const {
     contentHistorySelectionAfterRef,
-    pruneMotionTracksByNodeId,
     applyLocalContentUpdate,
     applyFileContentUpdate,
   } = editorContentAndComponents;
+  const { effectiveCodeLayerStateRef } = editorSelectionAndStyles;
   const applyFileContentUpdateRef = useRef(applyFileContentUpdate);
   applyFileContentUpdateRef.current = applyFileContentUpdate;
   const pendingPastedMediaRef = useRef<PendingPastedMediaByScreen>(new Map());
@@ -453,7 +456,6 @@ export function useEditorClipboard({
   const pastedClipboardLayerSourcesRef = useRef(
     new Map<string, PastedClipboardLayerSource>(),
   );
-  const figmaPasteImportingRef = useRef(false);
   const [figmaHydrationOpen, setFigmaHydrationOpen] = useState(false);
   const [figmaHydrationFileIds, setFigmaHydrationFileIds] = useState<string[]>(
     [],
@@ -702,6 +704,7 @@ export function useEditorClipboard({
           canEditDesign,
           canvasFrameGeometryById,
           createFileMutation,
+          designDataJsonRef,
           files,
           getVisibleCanvasRect: () => visibleCanvasRectRef.current?.() ?? null,
           id,
@@ -709,6 +712,7 @@ export function useEditorClipboard({
           pasteCascadeRef,
           queryClient,
           queueFrameGeometrySave,
+          recordFileCreationHistoryEntry,
           setActiveFileId,
           setActiveTool,
           setOverviewSelectedScreenIds,
@@ -730,6 +734,7 @@ export function useEditorClipboard({
       overviewScreens,
       queryClient,
       queueFrameGeometrySave,
+      recordFileCreationHistoryEntry,
       t,
     ],
   );
@@ -771,7 +776,6 @@ export function useEditorClipboard({
           pendingLocalFileContentsRef,
           publishAuthoritativeClipboardMutation,
           refreshClipboardFromSystemClipboard,
-          remapMotionTracksForClone,
           runtimeStructureInsertRevisionRef,
           selectInsertedLayers,
           selectedCanvasSelector,
@@ -808,7 +812,6 @@ export function useEditorClipboard({
       pasteCopiedScreens,
       publishAuthoritativeClipboardMutation,
       refreshClipboardFromSystemClipboard,
-      remapMotionTracksForClone,
       selectInsertedLayers,
       selectedCanvasSelector,
       selectedElement,
@@ -887,6 +890,10 @@ export function useEditorClipboard({
 
   const getScreenContentRef = useRef(getScreenContent);
   getScreenContentRef.current = getScreenContent;
+  const applyLocalContentUpdateRef = useRef(applyLocalContentUpdate);
+  applyLocalContentUpdateRef.current = applyLocalContentUpdate;
+  const getFreshActiveContentRef = useRef(getFreshActiveContent);
+  getFreshActiveContentRef.current = getFreshActiveContent;
   const uploadImageFileForHtmlRef = useRef<(file: File) => Promise<string>>(
     async () => "",
   );
@@ -894,8 +901,9 @@ export function useEditorClipboard({
   const showPastedImagesNotice = useCallback(
     ({ count, fileIds }: { count: number; fileIds: string[] }) => {
       if (figmaPasteImageNoticeDismissed()) return;
-      toast.custom(
-        (toastId) => (
+      const noticeId = toast.add({
+        timeout: 0,
+        content: (
           <FigmaPasteImagesNotice
             count={count}
             designId={id ?? ""}
@@ -910,40 +918,73 @@ export function useEditorClipboard({
             onHydrated={() => {
               void queryClient.invalidateQueries({ queryKey: ["action"] });
             }}
-            onClose={() => toast.dismiss(toastId)}
+            onClose={() => toast.close(noticeId)}
           />
         ),
-        { duration: Infinity },
-      );
+      });
     },
     [id, queryClient],
   );
 
-  const importFigmaClipboardIntoDesign = useCallback(
-    async (content: string) =>
-      runImportFigmaClipboardIntoDesign(
+  const designToolPasteBusyRef = useRef(false);
+
+  const mirrorPastedImage = useCallback(
+    async (url: string, key: string): Promise<string> => {
+      if (!canUploadDesignMedia) throw new Error("file storage is not set up");
+      const result = (await callAction("upload-image", {
+        url,
+        idempotencyKey: key,
+      })) as { url?: string; error?: string };
+      if (!result.url) throw new Error(result.error ?? "the upload failed");
+      return result.url;
+    },
+    [canUploadDesignMedia],
+  );
+
+  const settlePastedImage = useCallback(
+    async (key: string, mode: "release" | "delete"): Promise<void> => {
+      const result = (await callAction("upload-image", {
+        idempotencyKey: key,
+        cleanup: mode,
+      })) as { error?: string; released?: boolean };
+      if (result.error) throw new Error(result.error);
+      // `released: false` means the receipt is still staged and would expire.
+      if (mode === "release" && result.released !== true) {
+        throw new Error("the upload was not confirmed as kept");
+      }
+    },
+    [],
+  );
+
+  const importDesignToolPaste = useCallback(
+    async (paste: DesignToolPaste) =>
+      runImportDesignToolPasteIntoDesign(
         {
           boardFileId,
           canEditDesign,
-          figmaPasteImportingRef,
           id,
           insertPasteLayers: insertFigmaPasteLayers,
+          mirrorImage: mirrorPastedImage,
+          settleImage: settlePastedImage,
           navigate,
           queryClient,
           resolvePasteScene: resolveFigmaPasteSceneForEditor,
           showPastedImagesNotice,
           t,
         },
-        content,
+        paste,
       ),
     [
       boardFileId,
       canEditDesign,
       id,
       insertFigmaPasteLayers,
+      mirrorPastedImage,
+      settlePastedImage,
       navigate,
       queryClient,
       resolveFigmaPasteSceneForEditor,
+      showPastedImagesNotice,
       t,
     ],
   );
@@ -1017,11 +1058,18 @@ export function useEditorClipboard({
       text,
     }: IframeFigmaClipboardPastePayload) => {
       if (svgFileError) {
-        if (canEditDesign) toast.error(t("common.genericError"));
+        if (canEditDesign)
+          toast.add({ type: "error", title: t("common.genericError") });
         return;
       }
-      if (content) {
-        void importFigmaClipboardIntoDesign(content);
+      const designTool = findDesignToolPasteHtml(content || html);
+      if (designTool) {
+        void runDesignToolPaste(designTool, {
+          canEditDesign,
+          designToolPasteBusyRef,
+          importDesignToolPaste,
+          t,
+        });
         return;
       }
       if (
@@ -1051,7 +1099,9 @@ export function useEditorClipboard({
               : "",
       };
       if (!isAttemptedFigmaPaste(relayed)) return;
-      toast.error(t("designEditor.import.errors.figmaPasteFailed"), {
+      toast.add({
+        type: "error",
+        title: t("designEditor.import.errors.figmaPasteFailed"),
         description: t("designEditor.import.figmaPasteUnreadable"),
       });
     },
@@ -1059,8 +1109,8 @@ export function useEditorClipboard({
       adoptDesignClipboardPayload,
       canEditDesign,
       handlePastedSvg,
+      importDesignToolPaste,
       handlePasteSelection,
-      importFigmaClipboardIntoDesign,
       t,
     ],
   );
@@ -1084,7 +1134,10 @@ export function useEditorClipboard({
       }
       const dataUrl = await readFileAsDataUrl(file);
       if (!dataUrl) {
-        toast.error(t("designEditor.import.errors.uploadFailed"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.import.errors.uploadFailed"),
+        });
         return "";
       }
       const result = (await callAction("upload-image", {
@@ -1092,7 +1145,9 @@ export function useEditorClipboard({
         filename: file.name,
       })) as { url?: string; error?: string };
       if (result.url) return result.url;
-      toast.error(t("common.genericError"), {
+      toast.add({
+        type: "error",
+        title: t("common.genericError"),
         description:
           result.error ||
           "File storage is not configured. Connect an upload provider before inserting local images.",
@@ -1111,31 +1166,39 @@ export function useEditorClipboard({
     [uploadImageFileForHtml],
   );
 
+  const filesInsertableWithStorage = useCallback(
+    (files: File[]) => {
+      const insertable = canUploadDesignMedia
+        ? files
+        : files.filter((file) => isSvgFile(file));
+      if (insertable.length < files.length) requestFileStorageSetup();
+      return insertable;
+    },
+    [canUploadDesignMedia, requestFileStorageSetup],
+  );
+
   const handlePastedImageFiles = useCallback(
     (
       files: File[],
       target?: PastedImageFilesTarget | PastedImageFilesClientAnchor,
     ) => {
-      if (files.length === 0) return false;
-      if (!canUploadDesignMedia) {
-        requestFileStorageSetup();
-        return false;
-      }
+      const insertable = filesInsertableWithStorage(files);
+      if (insertable.length === 0) return false;
       return runPastedImageFiles(
         {
           activeFile,
           activeFileIdRef,
           applyFileContentUpdate,
           applyFileContentUpdateRef,
-          applyLocalContentUpdate,
+          applyLocalContentUpdate: (content, options) =>
+            applyLocalContentUpdateRef.current(content, options),
           boardFileId,
           canEditDesign,
           canvasContainerRef,
           getVisibleCanvasRect: () => visibleCanvasRectRef.current?.() ?? null,
           canvasFrameGeometryById,
-          getFreshActiveContent,
-          getFreshActivePreviewContent,
-          getScreenContent,
+          getFreshActiveContent: () => getFreshActiveContentRef.current(),
+          getScreenContent: (screenId) => getScreenContentRef.current(screenId),
           overviewScreens,
           overviewSelectedScreenIds,
           pasteCascadeRef,
@@ -1150,7 +1213,7 @@ export function useEditorClipboard({
           viewModeRef,
           zoom,
         },
-        files,
+        insertable,
         target,
       );
     },
@@ -1158,14 +1221,10 @@ export function useEditorClipboard({
       activeFile?.id,
       activeFileIdRef,
       applyFileContentUpdate,
-      applyLocalContentUpdate,
       boardFileId,
       canEditDesign,
-      canUploadDesignMedia,
+      filesInsertableWithStorage,
       canvasFrameGeometryById,
-      getFreshActiveContent,
-      getFreshActivePreviewContent,
-      getScreenContent,
       overviewScreens,
       overviewSelectedScreenIds,
       replacePreviewContent,
@@ -1175,7 +1234,6 @@ export function useEditorClipboard({
       selectionRevisionRef,
       selectInsertedLayers,
       t,
-      requestFileStorageSetup,
       uploadMediaFileForHtml,
       zoom,
     ],
@@ -1209,6 +1267,7 @@ export function useEditorClipboard({
                 x: (frame?.width ?? screen?.width ?? 0) / 2,
                 y: (frame?.height ?? screen?.height ?? 0) / 2,
               },
+              cascade: true,
             }
           : undefined,
       );
@@ -1227,72 +1286,12 @@ export function useEditorClipboard({
       files: File[],
       targetFileId: string,
       localPoint: { x: number; y: number },
-    ) => {
-      if (files.length === 0) return;
-      if (!canUploadDesignMedia) {
-        requestFileStorageSetup();
-        return;
-      }
-      return runPastedImageFiles(
-        {
-          activeFile,
-          activeFileIdRef,
-          applyFileContentUpdate,
-          applyFileContentUpdateRef,
-          applyLocalContentUpdate,
-          boardFileId,
-          canEditDesign,
-          canvasContainerRef,
-          getVisibleCanvasRect: () => visibleCanvasRectRef.current?.() ?? null,
-          canvasFrameGeometryById,
-          getFreshActiveContent,
-          getFreshActivePreviewContent,
-          getScreenContent,
-          overviewScreens,
-          overviewSelectedScreenIds,
-          pasteCascadeRef,
-          registerPendingPastedMedia,
-          isPendingPastedMediaCancelled,
-          clearPendingPastedMedia,
-          replacePreviewContent,
-          selectionRevisionRef,
-          selectInsertedLayers,
-          t,
-          uploadMediaFileForHtml,
-          viewModeRef,
-          zoom,
-        },
-        files,
-        { fileId: targetFileId, point: localPoint },
-      );
-    },
-    [
-      activeFile?.id,
-      activeFileIdRef,
-      applyFileContentUpdate,
-      applyLocalContentUpdate,
-      boardFileId,
-      canEditDesign,
-      canUploadDesignMedia,
-      canvasContainerRef,
-      canvasFrameGeometryById,
-      getFreshActiveContent,
-      getFreshActivePreviewContent,
-      getScreenContent,
-      overviewScreens,
-      overviewSelectedScreenIds,
-      replacePreviewContent,
-      registerPendingPastedMedia,
-      isPendingPastedMediaCancelled,
-      clearPendingPastedMedia,
-      selectionRevisionRef,
-      selectInsertedLayers,
-      t,
-      requestFileStorageSetup,
-      uploadMediaFileForHtml,
-      viewModeRef,
-      zoom,
-    ],
+    ) =>
+      handlePastedImageFiles(files, {
+        fileId: targetFileId,
+        point: localPoint,
+      }),
+    [handlePastedImageFiles],
   );
 
   const handleDesignMediaFiles = useCallback(
@@ -1304,7 +1303,7 @@ export function useEditorClipboard({
           file.type.toLowerCase() === "image/svg+xml";
         if (isSvg) {
           if (file.size > 1_000_000) {
-            toast.error(t("common.genericError"));
+            toast.add({ type: "error", title: t("common.genericError") });
             continue;
           }
 
@@ -1312,12 +1311,12 @@ export function useEditorClipboard({
           try {
             source = await file.text();
           } catch {
-            toast.error(t("common.genericError"));
+            toast.add({ type: "error", title: t("common.genericError") });
             continue;
           }
 
           if (handlePastedSvg(source)) continue;
-          toast.error(t("common.genericError"));
+          toast.add({ type: "error", title: t("common.genericError") });
           continue;
         }
         imageAndVideoFiles.push(file);
@@ -1327,30 +1326,14 @@ export function useEditorClipboard({
     [handlePastedImageFiles, handlePastedSvg],
   );
 
-  const handleOverviewDropFiles = useCallback(
-    (files: File[], target: { canvasPoint: Point; frameId?: string }) => {
-      if (!boardFileId) return;
-      if (target.frameId) {
-        const frame = getAllScreenFrameEntries({
-          overviewScreens,
-          canvasFrameGeometryById,
-        }).find((entry) => entry.id === target.frameId);
-        if (frame) {
-          insertDroppedImageFiles(files, target.frameId, {
-            x: target.canvasPoint.x - frame.geometry.x,
-            y: target.canvasPoint.y - frame.geometry.y,
-          });
-          return;
-        }
-      }
-      insertDroppedImageFiles(files, boardFileId, target.canvasPoint);
+  const handleOverviewDropFiles = useCallback<
+    NonNullable<MultiScreenCanvasProps["onDropFiles"]>
+  >(
+    (files, { point, screenId }) => {
+      const fileId = screenId ?? boardFileId;
+      if (fileId) insertDroppedImageFiles(files, fileId, point);
     },
-    [
-      boardFileId,
-      canvasFrameGeometryById,
-      insertDroppedImageFiles,
-      overviewScreens,
-    ],
+    [boardFileId, insertDroppedImageFiles],
   );
 
   const handleSingleScreenDropFiles = useCallback(
@@ -1375,7 +1358,8 @@ export function useEditorClipboard({
           handlePastedFiles: handleDesignMediaFiles,
           handlePastedSvg,
           hasCanvasClipboard,
-          importFigmaClipboardIntoDesign,
+          designToolPasteBusyRef,
+          importDesignToolPaste,
           lastWrittenClipboardMarkerRef,
           lastWrittenClipboardPlainTextRef,
           t,
@@ -1389,7 +1373,7 @@ export function useEditorClipboard({
       handleDesignMediaFiles,
       handlePastedSvg,
       hasCanvasClipboard,
-      importFigmaClipboardIntoDesign,
+      importDesignToolPaste,
       t,
     ],
   );
@@ -1456,11 +1440,23 @@ export function useEditorClipboard({
 
   const handlePasteToReplace = useCallback(
     async (menuClipboardFiles?: File[]) => {
+      if (!canEditDesign || !activeFile) return;
+      const targetFileId = activeFile.id;
+      const selectionRevisionAtStart = selectionRevisionRef.current;
       const replace = (externalLayerHtml?: string) =>
         runPasteToReplace(
           {
             activeFile,
-            applyLocalContentUpdate,
+            applyLocalContentUpdate: (content, options) => {
+              const publication = applyFileContentUpdateRef.current(
+                targetFileId,
+                content,
+                options,
+              );
+              return publication.status === "deferred"
+                ? { status: "refused" }
+                : publication;
+            },
             cancelPendingPastedMediaAbsentFromContent: (screenId, content) =>
               cancelPendingPastedMediaAbsentFromContentInMap(
                 pendingPastedMediaRef.current,
@@ -1469,11 +1465,19 @@ export function useEditorClipboard({
               ),
             canEditDesign,
             getCanvasClipboardEntries,
-            getFreshActiveContent,
+            getFreshActiveContent: () =>
+              getScreenContentRef.current(targetFileId),
             getRenderedElementInfoForSelector,
             getPreparedCloneVisualOffset,
             runtimeStructureInsertRevisionRef,
-            selectInsertedLayers,
+            selectInsertedLayers: (screenId, content, rootNodeIds) => {
+              if (
+                activeFileIdRef.current === screenId &&
+                selectionRevisionRef.current === selectionRevisionAtStart
+              ) {
+                selectInsertedLayers(screenId, content, rootNodeIds);
+              }
+            },
             selectedCanvasSelector,
             selectedElement,
             setRuntimeStructureInsertRequest,
@@ -1499,11 +1503,10 @@ export function useEditorClipboard({
     },
     [
       activeFile,
-      applyLocalContentUpdate,
+      activeFileIdRef,
       canEditDesign,
       uploadImageFileForHtml,
       getCanvasClipboardEntries,
-      getFreshActiveContent,
       getRenderedElementInfoForSelector,
       getPreparedCloneVisualOffset,
       selectedCanvasSelector,
@@ -1513,6 +1516,7 @@ export function useEditorClipboard({
       selectedElement?.runtimeSourceId,
       selectedElement?.selector,
       selectedElement?.sourceId,
+      selectionRevisionRef,
       t,
     ],
   );
@@ -1543,7 +1547,6 @@ export function useEditorClipboard({
       contentUndoStackRef,
       localContentUndoStackRef,
       overviewSelectedScreenIds,
-      remapMotionTracksForClone,
       runtimeStructureInsertRevisionRef,
       selectedCanvasSelector,
       selectedElement,
@@ -1568,10 +1571,22 @@ export function useEditorClipboard({
               release();
             }
           },
-          () => toast.error(t("designEditor.sourceLoadFailed")),
+          () =>
+            toast.add({
+              type: "error",
+              title: t("designEditor.sourceLoadFailed"),
+            }),
         );
       }),
     [leaseSources, t],
+  );
+
+  const selectionHasLockedLayer = useCallback(
+    () =>
+      selectedLayerIdsState.some((layerId) =>
+        effectiveCodeLayerStateRef.current.lockedIds.has(layerId),
+      ),
+    [effectiveCodeLayerStateRef, selectedLayerIdsState],
   );
 
   const handleDeleteSelection = useCallback(
@@ -1579,8 +1594,6 @@ export function useEditorClipboard({
       runDeleteSelection({
         applyLinkedComponentEdit,
         t,
-        activeBreakpointUpperBoundPx,
-        activeBreakpointWidthStateRef,
         activeCanvasSourceType,
         activeFile,
         boardFileId,
@@ -1596,24 +1609,20 @@ export function useEditorClipboard({
         getScreenContent,
         getSelectedLayerSnapshots,
         liveScreenSnapshotsById,
-        previousMotionFileIdRef,
-        pruneMotionTracksByNodeId,
         recordPendingLiveStructureEdit,
         onPendingPastedMediaDelete: cancelPendingPastedMedia,
-        responsiveEditScopeRef,
         selectedElement,
         selectedLayerIdsState,
+        selectionHasLockedLayer,
         setOverviewSelectedScreenIds,
         setSelectedElement,
         setSelectedLayerIdsState,
-        syncLiveScreenSnapshotPreview,
         undoManagerRef,
         updateLiveScreenSnapshotContent,
         viewModeRef,
       }),
     [
       applyLinkedComponentEdit,
-      activeBreakpointUpperBoundPx,
       activeCanvasSourceType,
       activeFile,
       boardFileId,
@@ -1629,9 +1638,9 @@ export function useEditorClipboard({
       getScreenContent,
       getSelectedLayerSnapshots,
       liveScreenSnapshotsById,
-      pruneMotionTracksByNodeId,
       selectedElement,
       selectedLayerIdsState,
+      selectionHasLockedLayer,
       syncLiveScreenSnapshotPreview,
       updateLiveScreenSnapshotContent,
     ],
@@ -1663,76 +1672,88 @@ export function useEditorClipboard({
     [overviewScreens, runtimeLayerSnapshotsById, t],
   );
 
-  const handleGroupSelection = useCallback(
-    () =>
-      runGroupSelection({
-        activeBreakpointWidthState,
-        activeFile,
-        applyLinkedComponentEdit,
-        applyLocalContentUpdate,
-        boardFileId,
-        canEditDesign,
-        codeLayerOwnerByNodeIdRef,
-        contentHistorySelectionAfterRef,
-        contentUndoStackRef,
-        localContentUndoStackRef,
-        files,
-        getFreshActiveContent,
-        overviewSelectedScreenIds,
-        selectedLayerIdsState,
-        sendRuntimeLayerSemanticHandoff,
-        setSelectedElement,
-        setSelectedLayerIdsState,
-        t,
-        undoManagerRef,
-      }),
-    [
+  const handleGroupSelection = useCallback(() => {
+    if (selectionHasLockedLayer()) return;
+    runGroupSelection({
       activeBreakpointWidthState,
       activeFile,
       applyLinkedComponentEdit,
       applyLocalContentUpdate,
       boardFileId,
       canEditDesign,
+      codeLayerOwnerByNodeIdRef,
+      contentHistorySelectionAfterRef,
+      contentUndoStackRef,
+      localContentUndoStackRef,
       files,
       getFreshActiveContent,
-      localContentUndoStackRef,
       overviewSelectedScreenIds,
       selectedLayerIdsState,
       sendRuntimeLayerSemanticHandoff,
+      setSelectedElement,
+      setSelectedLayerIdsState,
       t,
-    ],
-  );
+      undoManagerRef,
+    });
+  }, [
+    activeBreakpointWidthState,
+    activeFile,
+    applyLinkedComponentEdit,
+    applyLocalContentUpdate,
+    boardFileId,
+    canEditDesign,
+    files,
+    getFreshActiveContent,
+    localContentUndoStackRef,
+    overviewSelectedScreenIds,
+    selectedLayerIdsState,
+    selectionHasLockedLayer,
+    sendRuntimeLayerSemanticHandoff,
+    t,
+  ]);
 
-  const handleUngroupSelection = useCallback(
-    () =>
-      runUngroupSelection({
-        activeFile,
-        applyLinkedComponentEdit,
-        applyLocalContentUpdate,
-        canEditDesign,
-        codeLayerOwnerByNodeIdRef,
-        files,
-        getFreshActiveContent,
-        selectedLayerIdsState,
-        sendRuntimeLayerSemanticHandoff,
-        setSelectedElement,
-        setSelectedLayerIdsState,
-        t,
-      }),
-    [
+  const handleUngroupSelection = useCallback(() => {
+    if (selectionHasLockedLayer()) return;
+    runUngroupSelection({
       activeFile,
       applyLinkedComponentEdit,
       applyLocalContentUpdate,
       canEditDesign,
+      codeLayerOwnerByNodeIdRef,
+      contentHistorySelectionAfterRef,
+      contentUndoStackRef,
+      localContentUndoStackRef,
       files,
       getFreshActiveContent,
+      overviewSelectedScreenIds,
+      selectedElement,
       selectedLayerIdsState,
       sendRuntimeLayerSemanticHandoff,
+      setSelectedElement,
+      setSelectedLayerIdsState,
       t,
-    ],
-  );
+      undoManagerRef,
+    });
+  }, [
+    activeFile,
+    applyLinkedComponentEdit,
+    applyLocalContentUpdate,
+    canEditDesign,
+    codeLayerOwnerByNodeIdRef,
+    files,
+    getFreshActiveContent,
+    overviewSelectedScreenIds,
+    selectedElement,
+    selectedLayerIdsState,
+    selectionHasLockedLayer,
+    sendRuntimeLayerSemanticHandoff,
+    setSelectedElement,
+    setSelectedLayerIdsState,
+    t,
+  ]);
 
   const handleCutSelection = useCallback(async () => {
+    if (selectionHasLockedLayer()) return;
     await runCutSelection({
       copySelection: handleCopySelection,
       deleteSelection: handleDeleteSelection,
@@ -1751,6 +1772,7 @@ export function useEditorClipboard({
     handleDeleteSelection,
     overviewSelectedScreenIdsRef,
     selectedLayerIdsStateRef,
+    selectionHasLockedLayer,
   ]);
 
   const handleZoomToSelectionFit = useCallback(() => {

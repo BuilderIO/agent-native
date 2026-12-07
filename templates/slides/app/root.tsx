@@ -1,10 +1,6 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  useDbSync,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import {
   enterStyleEditing as coreEnterStyleEditing,
   enterTextEditing as coreEnterTextEditing,
@@ -18,7 +14,9 @@ import {
   useT,
   type LocaleCode,
 } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { useSession } from "@agent-native/core/client/use-session";
 import {
   createHomeSuggestionOrder,
   createHomeSuggestionRandom,
@@ -81,6 +79,10 @@ import "@/lib/register-chat-renderers";
 import "@/lib/register-google-font-catalog";
 
 import changelog from "../CHANGELOG.md?raw";
+import {
+  BUILDER_SIGNUP_EXPERIMENT_ID,
+  BUILDER_SIGNUP_HOSTED_HOSTS,
+} from "../shared/builder-signup.js";
 import {
   SLIDES_NEW_DECK_DRAFT_SCOPE,
   slidesHomeSuggestionPools,
@@ -635,7 +637,8 @@ export default function Root() {
     >
       <AppToolkitProvider>
         <AppProviders
-          builderSignupExperiment="slides_builder_signup_v1"
+          builderSignupExperiment={BUILDER_SIGNUP_EXPERIMENT_ID}
+          builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
           queryClient={queryClient}
           skeletonLayout="prompt-library"
           {...(firstPaintHome ? { clientOnlyFallback: firstPaintHome } : {})}

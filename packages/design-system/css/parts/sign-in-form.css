@@ -1,0 +1,60 @@
+/*
+ * Part: sign-in-form
+ *
+ *   <div class="card sign-in-form">
+ *     <form class="form">                         email Field + primary button
+ *     <div class="sign-in-form-divider">          Separator, label, Separator
+ *     <Button class="sign-in-form-provider">      one per provider, outlined
+ *     <p class="sign-in-form-error">              a failed attempt, role=alert
+ *     <p class="sign-in-form-footer">             "Don't have an account?" + Link
+ *
+ * The card a signed-out visitor signs in through: an email field over its
+ * submit button, a divider, one outlined button per provider and a footer line
+ * with the link to sign up. Every button runs the card's width so the primary
+ * action leads and the providers follow it.
+ */
+
+@layer components {
+  /* Over .card, which sets its own display and padding. */
+  .card.sign-in-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--space-5);
+  }
+
+  .sign-in-form .button {
+    width: 100%;
+  }
+
+  .sign-in-form-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--fg-muted);
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+  }
+
+  .sign-in-form-divider .separator {
+    flex: 1;
+  }
+
+  .sign-in-form-error,
+  .sign-in-form-footer {
+    margin: 0;
+    text-align: center;
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+  }
+
+  .sign-in-form-error {
+    color: var(--fg-danger);
+  }
+
+  .sign-in-form-footer {
+    color: var(--fg-muted);
+  }
+}

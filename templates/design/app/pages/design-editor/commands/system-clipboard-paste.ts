@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 
 import type { CanvasContextMenuPoint } from "@/components/design/CanvasContextMenu";
 import {
@@ -102,14 +102,21 @@ export async function runSystemPasteToReplace({
     replaceWithLayerCopy();
     return;
   }
-  let loadingToastId: string | number | undefined;
+  let loadingToastId: string | undefined;
   const layer = await pastedFileLayerHtml(file, uploadImageFileForHtml, () => {
-    loadingToastId = toast.loading(t("designEditor.toasts.imageUploading"));
+    loadingToastId = toast.add({
+      type: "loading",
+      title: t("designEditor.toasts.imageUploading"),
+      timeout: 0,
+    });
   });
-  if (loadingToastId !== undefined) toast.dismiss(loadingToastId);
+  if (loadingToastId !== undefined) toast.close(loadingToastId);
   if (layer.ok) {
     replaceWithHtml(layer.html);
     return;
   }
-  toast.error(t("designEditor.toasts.pasteReplaceFailed"));
+  toast.add({
+    type: "error",
+    title: t("designEditor.toasts.pasteReplaceFailed"),
+  });
 }

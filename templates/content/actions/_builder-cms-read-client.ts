@@ -31,6 +31,7 @@ export interface BuilderCmsReadResult {
   entries: BuilderCmsSourceEntry[];
   fetchedAt: string;
   message: string | null;
+  errorCode?: string;
   progress: BuilderCmsReadProgress;
 }
 
@@ -1248,8 +1249,8 @@ async function readBuilderCmsContentEntriesViaMcp(args: {
     }
     if (startOffset > 0 && observedCollectionCount === null) {
       fail(
-        "Builder MCP continuation has no saved collection count. Start a full refresh before continuing.",
-        { errorCode: "builder_source_continuation_mismatch", statusCode: 409 },
+        "Builder MCP returned a continuation page without the collection count it needs. Start a full refresh before continuing.",
+        { errorCode: "builder_response_invalid", statusCode: 424 },
       );
     }
     hasMore =
@@ -2074,6 +2075,7 @@ export async function readBuilderCmsContentEntries(args: {
           error instanceof Error
             ? error.message
             : "Builder CMS authenticated read failed.",
+        ...(isActionContractError(error) ? { errorCode: error.errorCode } : {}),
         progress: {
           requestedLimit: readLimit(args.limit),
           pageSize: BUILDER_CMS_PAGE_SIZE,
@@ -2115,6 +2117,7 @@ export async function readBuilderCmsContentEntries(args: {
       fetchedAt,
       message:
         error instanceof Error ? error.message : "Builder CMS MCP read failed.",
+      ...(isActionContractError(error) ? { errorCode: error.errorCode } : {}),
       progress: {
         requestedLimit: readLimit(args.limit),
         pageSize: BUILDER_CMS_PAGE_SIZE,

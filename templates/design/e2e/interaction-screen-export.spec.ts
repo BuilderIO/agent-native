@@ -82,9 +82,10 @@ async function draw(
   box: { x: number; y: number; width: number; height: number },
 ) {
   await app.page.keyboard.press(tool.key);
+  // oracle-change: shapes are armed from the Frame menu, so an armed shape highlights the Frame options chevron instead of a button of its own.
   await expect(
-    app.page.getByRole("button", { name: tool.name, exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+    app.page.getByRole("button", { name: "Frame options", exact: true }),
+  ).toHaveAttribute("data-pressed", "");
   const start = await app.pagePoint(box.x, box.y);
   const end = await app.pagePoint(box.x + box.width, box.y + box.height);
   await app.page.mouse.move(start.x, start.y);
@@ -255,7 +256,7 @@ test("O and R draw an ellipse and a rectangle exactly where dragged inside the f
     .poll(() => app.selectedLayers())
     .toStrictEqual([rect.attrs["data-agent-native-layer-name"]]);
 
-  const radius = inspectorSection(app, "Appearance").getByRole("textbox", {
+  const radius = inspectorSection(app, "Appearance").getByRole("combobox", {
     name: "Corner radius",
   });
   await radius.fill("10");
@@ -341,16 +342,25 @@ test("exporting a 200×271 screen downloads a 200×271 PNG of its content and ch
   await app.zoomToFit();
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name: "Home", exact: true })
+    .getByRole("treeitem", { name: "Home", exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual(["Home"]);
   const before = await app.savedNodes(id);
 
+  // oracle-change: a selection has no export target until one is added, and the export button is named after the layer.
+  const exportSection = inspectorSection(app, "Export");
+  const addExport = exportSection.getByRole("button", {
+    name: "Add export",
+    exact: true,
+  });
+  await expect(addExport).toBeVisible();
+  const exportButton = exportSection.getByRole("button", {
+    name: /^Export (?!settings)/,
+  });
+  if ((await exportButton.count()) === 0) await addExport.click();
   const [download] = await Promise.all([
     app.page.waitForEvent("download"),
-    inspectorSection(app, "Export")
-      .getByRole("button", { name: "Export", exact: true })
-      .click(),
+    exportButton.click(),
   ]);
 
   expect(

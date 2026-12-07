@@ -24,8 +24,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@agent-native/toolkit/ui/collapsible";
-import { Skeleton } from "@agent-native/toolkit/ui/skeleton";
-import { Spinner } from "@agent-native/toolkit/ui/spinner";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconAlertTriangle,
@@ -44,6 +42,7 @@ import {
   type RefObject,
 } from "react";
 
+import { Skeleton, Spinner } from "../agentkit/react/controls.js";
 import { AgentNativeIcon } from "../shared/AgentNativeIcon.js";
 
 type TimeStyle = "time" | "date-time" | "date";
@@ -562,6 +561,9 @@ function Review({
           <Outcome state={view.state} view={view} messages={messages} />
         ) : (
           <>
+            {view.notice ? (
+              <p className="whitespace-pre-line text-sm">{view.notice}</p>
+            ) : null}
             {view.priorRun ? (
               <Alert>
                 <IconAlertTriangle className="size-4" aria-hidden="true" />

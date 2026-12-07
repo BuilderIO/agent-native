@@ -1,4 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+// oracle-change: diagnostics now live in ActionError.cause; message is catalog copy.
+import i18next from "i18next";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const analyticsMocks = vi.hoisted(() => ({
   trackEvent: vi.fn(),
@@ -11,6 +13,7 @@ const sessionMocks = vi.hoisted(() => ({
 vi.mock("./use-session.js", () => sessionMocks);
 
 import {
+  ActionCircuitOpenError,
   recordActionFailure,
   resetActionFailureCircuits,
 } from "./action-failure-circuit.js";
@@ -103,6 +106,45 @@ describe("serializeActionQueryParams", () => {
 });
 
 describe("callAction", () => {
+  it("sends a large write without encoding its body to check keepalive", async () => {
+    const content = "x".repeat(700 * 1024);
+    const body = JSON.stringify({ content });
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+    const encode = vi.spyOn(TextEncoder.prototype, "encode");
+
+    await expect(callAction("update-file", { content })).resolves.toEqual({
+      ok: true,
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/_agent-native/actions/update-file",
+      expect.objectContaining({ body, keepalive: undefined }),
+    );
+    expect(encode).not.toHaveBeenCalledWith(body);
+  });
+
+  it.each([
+    ["small", "😀", true],
+    ["over budget in UTF-8", "界".repeat(32 * 1024), undefined],
+  ])(
+    "uses the byte budget for a %s Unicode write",
+    async (_label, content, keepalive) => {
+      const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(callAction("update-file", { content })).resolves.toEqual({
+        ok: true,
+      });
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/_agent-native/actions/update-file",
+        expect.objectContaining({
+          body: JSON.stringify({ content }),
+          keepalive,
+        }),
+      );
+    },
+  );
+
   it("does not commit a response whose signal was aborted while its body was reading", async () => {
     let resolveBody!: (body: string) => void;
     const body = new Promise<string>((resolve) => {
@@ -158,7 +200,7 @@ describe("callAction", () => {
       errorCode: "workspace_feature_flag_verification_timeout",
       details: { phase: "verification-timeout" },
     });
-    expect(error.message).toContain("Verification timed out");
+    expect(error.cause.message).toContain("Verification timed out");
   });
 
   it("puts the server's request id and typed code on the error and on the tracked event", async () => {
@@ -657,9 +699,19 @@ describe("callAction", () => {
       {},
       { uiOnly: true, beforeSend, timeoutMs: 50 },
     );
-    const rejected = expect(request).rejects.toThrow("timed out");
+    const settled = Promise.allSettled([request]);
     await vi.waitFor(() => expect(beforeSend).toHaveBeenCalledOnce());
-    await rejected;
+    await expect(settled).resolves.toEqual([
+      {
+        status: "rejected",
+        reason: expect.objectContaining({
+          timedOut: true,
+          cause: expect.objectContaining({
+            message: expect.stringContaining("timed out"),
+          }),
+        }),
+      },
+    ]);
     release();
     await Promise.resolve();
     await Promise.resolve();
@@ -705,7 +757,10 @@ describe("callAction", () => {
           },
         },
       ),
-    ).rejects.toThrow("gate failed");
+    ).rejects.toHaveProperty(
+      "cause.message",
+      expect.stringContaining("gate failed"),
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -719,7 +774,10 @@ describe("callAction", () => {
 
     await expect(
       callActionBlob("render-export-png", {}, { uiOnly: true }),
-    ).rejects.toThrow("Could not establish the browser UI capability.");
+    ).rejects.toHaveProperty(
+      "cause.message",
+      expect.stringContaining("Could not establish the browser UI capability."),
+    );
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 
@@ -741,9 +799,11 @@ describe("callAction", () => {
         { timeoutMs: 1_000, uiOnly: true },
       );
       const assertion = expect(promise).rejects.toMatchObject({
-        message: expect.stringContaining(
-          "render-export-png timed out after 1s",
-        ),
+        cause: expect.objectContaining({
+          message: expect.stringContaining(
+            "render-export-png timed out after 1s",
+          ),
+        }),
         timedOut: true,
       });
       await vi.advanceTimersByTimeAsync(1_001);
@@ -923,7 +983,9 @@ describe("callAction", () => {
 
       const promise = callAction("slow-action", {}, { timeoutMs: 1_000 });
       const assertion = expect(promise).rejects.toMatchObject({
-        message: expect.stringContaining("slow-action timed out after 1s"),
+        cause: expect.objectContaining({
+          message: expect.stringContaining("slow-action timed out after 1s"),
+        }),
         timedOut: true,
         status: 408,
       });
@@ -1019,7 +1081,9 @@ describe("callAction", () => {
 
     const error = await callAction("list-meetings").catch((err) => err);
 
-    expect(String(error.message)).toContain("Action list-meetings failed");
+    expect(String(error.cause.message)).toContain(
+      "Action list-meetings failed",
+    );
     expect(defaultActionQueryRetry(0, error)).toBe(true);
   });
 
@@ -1068,9 +1132,60 @@ describe("callAction", () => {
       sentMethod: "POST",
       requiredMethod: "DELETE",
     });
-    expect(String(error.message)).toContain("delete-todo");
-    expect(String(error.message)).toContain('{ method: "DELETE" }');
+    expect(String(error.cause.message)).toContain("delete-todo");
+    expect(String(error.cause.message)).toContain('{ method: "DELETE" }');
     expect(defaultActionQueryRetry(0, error)).toBe(false);
+  });
+
+  it("re-sends a GET read as POST once when the server vouches the action is read-only", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse(
+          { error: "Method not allowed. Use POST.", readOnly: true },
+          { status: 405 },
+        ),
+      )
+      .mockResolvedValueOnce(jsonResponse({ items: [1] }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await callAction(
+      "list-meetings",
+      { q: "a" },
+      { method: "GET" },
+    );
+
+    expect(result).toEqual({ items: [1] });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({ method: "GET" });
+    expect(fetchMock.mock.calls[1]?.[1]).toMatchObject({ method: "POST" });
+  });
+
+  it("never re-sends a GET as POST to an action the server does not vouch is read-only", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        jsonResponse(
+          { error: "Method not allowed. Use POST." },
+          { status: 405 },
+        ),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const error = await callAction(
+      "delete-todo",
+      { id: "1" },
+      { method: "GET" },
+    ).catch((err) => err);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({ method: "GET" });
+    expect(error).toMatchObject({
+      status: 405,
+      code: "action_method_mismatch",
+      sentMethod: "GET",
+      requiredMethod: "POST",
+    });
   });
 
   it("times out an unabortable body stream after headers arrive", async () => {
@@ -1237,6 +1352,39 @@ describe("callActionWithRetry", () => {
 });
 
 describe("tryCallActionKeepalive", () => {
+  it("forwards caller headers on a keepalive action", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+    const attempt = tryCallActionKeepalive(
+      "update-file",
+      { id: "file-1" },
+      {
+        headers: { "X-Agent-Native-Interactive": "1" },
+      },
+    );
+    if (!attempt.accepted) throw new Error("Expected keepalive to be accepted");
+    await attempt.completion;
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/_agent-native/actions/update-file",
+      expect.objectContaining({
+        headers: expect.objectContaining({ "X-Agent-Native-Interactive": "1" }),
+      }),
+    );
+  });
+
+  it("preserves an omitted body for a public keepalive call without inputs", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+    const attempt = tryCallActionKeepalive<{ ok: boolean }>("empty-write");
+    if (!attempt.accepted) throw new Error("Expected keepalive to be accepted");
+    await expect(attempt.completion).resolves.toEqual({ ok: true });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/_agent-native/actions/empty-write",
+      expect.objectContaining({ method: "POST", keepalive: true }),
+    );
+    expect(fetchMock.mock.calls[0]?.[1]).not.toHaveProperty("body");
+  });
+
   it("uses the normal action transport and exposes response completion", async () => {
     const fetchMock = vi
       .fn()
@@ -1334,7 +1482,10 @@ describe("tryCallActionKeepalive", () => {
     const failed = tryCallActionKeepalive("save-one", payload);
     expect(failed.accepted).toBe(true);
     if (!failed.accepted) throw new Error("Expected request to be accepted");
-    await expect(failed.completion).rejects.toThrow(/network unavailable/);
+    await expect(failed.completion).rejects.toHaveProperty(
+      "cause.message",
+      expect.stringContaining("network unavailable"),
+    );
 
     const retry = tryCallActionKeepalive("save-two", payload);
     expect(retry.accepted).toBe(true);
@@ -1396,22 +1547,220 @@ describe("tryCallActionKeepalive", () => {
 });
 
 describe("actionErrorMessage", () => {
-  it("returns the action's own text without the console framing", async () => {
+  async function catalogInstance(codes: Record<string, string>) {
+    const instance = i18next.createInstance();
+    await instance.init({
+      lng: "en",
+      initAsync: false,
+      resources: {
+        en: { translation: { actionErrors: { failed: "Generic.", codes } } },
+      },
+    });
+    return instance;
+  }
+
+  const unmarkedActionHeaders = {
+    "Content-Type": "application/json",
+    "X-Agent-Native-Request-Id": "req_action",
+  };
+  const actionServerHeaders = {
+    ...unmarkedActionHeaders,
+    "X-Agent-Native-Action-Message": "1",
+  };
+
+  it("returns authored 4xx text while preserving the diagnostic cause", async () => {
     vi.stubGlobal("fetch", async () =>
       jsonResponse(
         { error: "No such meeting", errorCode: "not_found" },
-        { status: 404 },
+        { status: 404, headers: actionServerHeaders },
       ),
     );
 
     const error: any = await callAction("get-meeting").catch((err) => err);
 
-    expect(error.message).toBe("Action get-meeting failed: No such meeting");
+    expect(error.cause.message).toBe(
+      "Action get-meeting failed: No such meeting",
+    );
+    expect(error.message).toBe("Something went wrong. Try again.");
     expect(actionErrorMessage(error)).toBe("No such meeting");
     expect(error.errorCode).toBe("not_found");
   });
 
-  it("returns undefined when nothing authored a message", async () => {
+  it("returns the authored text of a 4xx refusal", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: actionServerHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error)).toBe(
+      "A room with that name already exists.",
+    );
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "A room with that name already exists.",
+    );
+    expect(error.message).toBe("Something went wrong. Try again.");
+  });
+
+  it.each([403, 405])(
+    "returns marked %i text without an error code or request ID",
+    async (status) => {
+      vi.stubGlobal("fetch", async () =>
+        jsonResponse(
+          { error: "No access to this resource." },
+          { status, headers: { "X-Agent-Native-Action-Message": "1" } },
+        ),
+      );
+
+      const error = await callAction("get-meeting").catch((err) => err);
+
+      expect(actionErrorMessage(error, "fallback")).toBe(
+        "No access to this resource.",
+      );
+    },
+  );
+
+  it("prefers trusted authored 4xx text over a mapped catalog message", async () => {
+    const errorI18n = await catalogInstance({
+      name_taken: "Name unavailable.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: actionServerHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+
+    expect(error.catalogMessage).toBe("Name unavailable.");
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "A room with that name already exists.",
+    );
+  });
+
+  it("returns the catalog message for an unmarked 4xx with a request id", async () => {
+    const errorI18n = await catalogInstance({
+      name_taken: "Name unavailable.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+
+    expect(error.cause.actionMessage).toBeUndefined();
+    expect(actionErrorMessage(error, "fallback")).toBe("Name unavailable.");
+  });
+
+  it("falls back for an unmarked 4xx refusal with no catalog entry", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        { error: "Rejected by upstream", errorCode: "upstream_rejected" },
+        { status: 400, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+    expect(actionErrorMessage(error)).toBeUndefined();
+  });
+
+  it("returns the authored 4xx text through a circuit-open error", async () => {
+    const errorI18n = await catalogInstance({
+      name_taken: "Name unavailable.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: actionServerHeaders },
+      ),
+    );
+
+    const last: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+    const error = new ActionCircuitOpenError(last);
+
+    expect(error.actionMessage).toBe("Name unavailable.");
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "A room with that name already exists.",
+    );
+    expect(actionErrorMessage(error)).toBe(
+      "A room with that name already exists.",
+    );
+  });
+
+  it("falls back through a circuit-open error wrapping an unmarked 4xx with no catalog entry", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        { error: "Rejected by upstream", errorCode: "upstream_rejected" },
+        { status: 400, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const last: any = await callAction("create-room").catch((err) => err);
+    const error = new ActionCircuitOpenError(last);
+
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+    expect(actionErrorMessage(error)).toBeUndefined();
+  });
+
+  it("falls back for an unexpected server failure", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "Internal server error",
+          errorCode: "action_execution_failed",
+        },
+        { status: 500, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error)).toBeUndefined();
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+  });
+
+  it("withholds a framework-style 4xx body that is not an action refusal", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        { statusCode: 400, message: "Invalid payload for upstream route" },
+        { status: 400, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+    expect(actionErrorMessage(error)).toBeUndefined();
+  });
+
+  it("returns undefined for a non-JSON proxy error", async () => {
     vi.stubGlobal(
       "fetch",
       async () =>
@@ -1427,7 +1776,7 @@ describe("actionErrorMessage", () => {
     expect(error.status).toBe(502);
   });
 
-  it("returns undefined for a network failure and for a non-error value", async () => {
+  it("returns undefined for a network failure and a non-error value", async () => {
     vi.stubGlobal("fetch", async () => {
       throw new TypeError("Failed to fetch");
     });
@@ -1879,7 +2228,10 @@ describe("the UI capability on writes from the signed-in app", () => {
     recordSessionIdentity("user-2");
     settleMint(jsonResponse({ ok: true }));
 
-    await expect(write).rejects.toThrow(/signed-in user changed/);
+    await expect(write).rejects.toHaveProperty(
+      "cause.message",
+      expect.stringContaining("signed-in user changed"),
+    );
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([MINT]);
   });
 
@@ -2137,5 +2489,200 @@ describe("the UI capability on writes from the signed-in app", () => {
       MINT,
       "/_agent-native/actions/delete-file",
     ]);
+  });
+});
+
+describe("waiting on another identity's UI capability mint", () => {
+  const MINT = "/_agent-native/ui-capability";
+  const ACTION = "/_agent-native/actions/read-private-record";
+  const json = jsonResponse;
+
+  beforeEach(() => {
+    vi.stubGlobal("window", {});
+  });
+  function startForeignMint() {
+    forgetUiActionCapability();
+    recordSessionIdentity(undefined);
+    let releaseFirstMint!: () => void;
+    const firstMint = new Promise<void>((r) => (releaseFirstMint = r));
+    let mints = 0;
+    const calls: string[] = [];
+    const fetchMock = vi.fn(async (url: string) => {
+      calls.push(url);
+      if (url === MINT) {
+        mints += 1;
+        if (mints === 1) await firstMint;
+      }
+      return json({ ok: true });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const early = callAction("read-private-record", undefined, {
+      method: "GET",
+      uiOnly: true,
+    });
+    early.catch(() => undefined);
+    return {
+      calls,
+      releaseFirstMint,
+      mints: () => mints,
+      started: () => vi.waitFor(() => expect(mints).toBe(1)),
+    };
+  }
+
+  function trackAbortControllers() {
+    const created: AbortController[] = [];
+    const added: Array<Parameters<AbortSignal["addEventListener"]>> = [];
+    const removed: Array<Parameters<AbortSignal["removeEventListener"]>> = [];
+    class TrackedAbortController extends AbortController {
+      constructor() {
+        super();
+        created.push(this);
+        const add = this.signal.addEventListener.bind(this.signal);
+        const remove = this.signal.removeEventListener.bind(this.signal);
+        this.signal.addEventListener = (...args: Parameters<typeof add>) => {
+          added.push(args);
+          add(...args);
+        };
+        this.signal.removeEventListener = (
+          ...args: Parameters<typeof remove>
+        ) => {
+          removed.push(args);
+          remove(...args);
+        };
+      }
+    }
+    vi.stubGlobal("AbortController", TrackedAbortController);
+    return { created, added, removed };
+  }
+
+  it("rejects with the abort reason when the caller aborts while waiting on another identity's mint", async () => {
+    const mint = startForeignMint();
+    await mint.started();
+    recordSessionIdentity("synthetic-user-a");
+    const { created, added, removed } = trackAbortControllers();
+    const late = callAction("read-private-record", undefined, {
+      method: "GET",
+      uiOnly: true,
+    });
+    const waiting = created.at(0);
+    if (!waiting) throw new Error("callAction created no controller");
+    const rejection = late.then(
+      () => undefined,
+      (error: unknown) => error,
+    );
+    await Promise.resolve();
+    waiting.abort("synthetic-abort-reason");
+    expect(await rejection).toMatchObject({
+      cause: { cause: "synthetic-abort-reason" },
+    });
+
+    mint.releaseFirstMint();
+    for (let i = 0; i < 10; i += 1) await Promise.resolve();
+    expect(mint.calls.filter((url) => url === ACTION)).toEqual([]);
+    expect(mint.mints()).toBe(1);
+  });
+
+  it("registers one abort listener while waiting and removes it once the mint settles", async () => {
+    const mint = startForeignMint();
+    await mint.started();
+    recordSessionIdentity("synthetic-user-a");
+    const { created, added, removed } = trackAbortControllers();
+    const late = callAction("read-private-record", undefined, {
+      method: "GET",
+      uiOnly: true,
+    });
+    expect(created).not.toHaveLength(0);
+    expect(added.map(([type]) => type)).toEqual(["abort"]);
+    const [, onAbort, options] = added[0] ?? [];
+    expect(options).toEqual({ once: true });
+    expect(removed).toEqual([]);
+
+    mint.releaseFirstMint();
+    await expect(late).resolves.toEqual({ ok: true });
+    expect(removed).toContainEqual(["abort", onAbort]);
+  });
+
+  it("still mints for its own identity when the mint it waited on fails", async () => {
+    forgetUiActionCapability();
+    recordSessionIdentity(undefined);
+    let rejectFirstMint!: (error: Error) => void;
+    const firstMint = new Promise<void>((_, rej) => (rejectFirstMint = rej));
+    let mints = 0;
+    const calls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        calls.push(url);
+        if (url === MINT) {
+          mints += 1;
+          if (mints === 1) await firstMint;
+        }
+        return json({ ok: true });
+      }),
+    );
+    const early = callAction("read-private-record", undefined, {
+      method: "GET",
+      uiOnly: true,
+    });
+    early.catch(() => undefined);
+    await vi.waitFor(() => expect(mints).toBe(1));
+    recordSessionIdentity("synthetic-user-a");
+    const late = callAction("read-private-record", undefined, {
+      method: "GET",
+      uiOnly: true,
+    });
+    await Promise.resolve();
+    rejectFirstMint(new Error("synthetic mint failure"));
+    await expect(late).resolves.toEqual({ ok: true });
+    expect(mints).toBe(2);
+  });
+
+  it("rethrows an abort while minting for a signed-in write, but sends it when the mint merely fails", async () => {
+    forgetUiActionCapability();
+    recordSessionIdentity("synthetic-user-a");
+    const calls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        calls.push(url);
+        if (url === MINT) return new Response("nope", { status: 500 });
+        return json({ ok: true });
+      }),
+    );
+    await expect(
+      callAction("read-private-record", {}, { method: "POST" }),
+    ).resolves.toEqual({ ok: true });
+    expect(calls).toContain(ACTION);
+
+    forgetUiActionCapability();
+    calls.length = 0;
+    const controller = new AbortController();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push(url);
+        if (url === MINT) {
+          await new Promise((_, reject) =>
+            init?.signal?.addEventListener("abort", () =>
+              reject(controller.signal.reason),
+            ),
+          );
+        }
+        return json({ ok: true });
+      }),
+    );
+    const write = callAction(
+      "read-private-record",
+      {},
+      { method: "POST", signal: controller.signal },
+    );
+    const rejection = write.then(
+      () => undefined,
+      (error: unknown) => error,
+    );
+    await vi.waitFor(() => expect(calls).toContain(MINT));
+    controller.abort("synthetic-write-abort");
+    expect(await rejection).toMatchObject({ name: "AbortError" });
+    expect(calls).not.toContain(ACTION);
   });
 });

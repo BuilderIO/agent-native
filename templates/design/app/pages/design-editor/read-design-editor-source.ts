@@ -28,7 +28,7 @@ export function readDesignEditorSource(): string {
   for (const name of ordered) {
     parts.push(readModule(path.join(PAGES, importPathByName.get(name)!)));
   }
-  const viewModule = importPathByName.get("renderDesignEditorView");
+  const viewModule = importPathByName.get("useDesignEditorView");
   if (!viewModule) throw new Error("DesignEditor view is not imported");
   parts.push(...readViewModules(readModule(path.join(PAGES, viewModule))));
   if (existsSync(SHARED)) parts.push(readFileSync(SHARED, "utf8"));

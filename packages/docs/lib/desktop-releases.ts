@@ -1,7 +1,7 @@
 import { createError } from "h3";
 
 const RELEASES_URL_BASE =
-  "https://api.github.com/repos/BuilderIO/agent-native/releases";
+  "https://api.github.com/repos/BuilderIO/agent-native-desktop-releases/releases";
 const PER_PAGE = 100;
 const MAX_RELEASE_PAGES = 10;
 const CACHE_FRESH_MS = 5 * 60_000;

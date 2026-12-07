@@ -78,7 +78,7 @@ function installEmbedRuntime(pageFetch: typeof fetch): typeof fetch {
       ? resource.html({ actionName: "open_app", appId: "content" })
       : resource.html;
   const runtimeSource = html.match(
-    /    function installExternalEmbedRuntime\(config\) \{[\s\S]*?\n    \}\n/,
+    /    function installExternalEmbedRuntime\(config\) \{[\s\S]*?\n    \}\n(?=\n    function copyDocumentElementAttributes\b)/,
   )?.[0];
   expect(runtimeSource).toBeTruthy();
   const locationObject = {

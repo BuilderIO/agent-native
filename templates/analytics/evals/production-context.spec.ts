@@ -1,7 +1,4 @@
-import { fileURLToPath } from "node:url";
-
 import { actionsToEngineTools } from "@agent-native/core/server";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { METADATA_ONLY_ACTION_ALLOWLIST } from "./production-source-cases.eval.js";
@@ -11,9 +8,6 @@ let filterAnalyticsEvalActions: typeof import("./production-context.js").filterA
 let resolveProductionEvalContext: typeof import("./production-context.js").resolveProductionEvalContext;
 
 beforeAll(async () => {
-  generateActionRegistryForProject(
-    fileURLToPath(new URL("..", import.meta.url)),
-  );
   ({
     buildAnalyticsPromptContext,
     filterAnalyticsEvalActions,

@@ -17,13 +17,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children,
-}));
-
 vi.mock("./panel-primitives", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./panel-primitives")>();
   return {
@@ -301,6 +294,41 @@ describe("vector stroke gradient inspector", () => {
       undefined,
     );
     expect(onStyleChange).not.toHaveBeenCalled();
+
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  it("names the border stroke's position select", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        createElement(StrokeProperties, {
+          element: {
+            tagName: "div",
+            classes: [],
+            computedStyles: {
+              borderWidth: "2px",
+              borderStyle: "solid",
+              borderColor: "rgb(17, 24, 39)",
+            },
+            boundingRect: { x: 0, y: 0, width: 80, height: 60 },
+            isFlexChild: false,
+            isFlexContainer: false,
+          } as ElementInfo,
+          onStyleChange: vi.fn(),
+          onStylesChange: vi.fn(),
+        }),
+      );
+    });
+
+    expect(
+      host.querySelectorAll(
+        '[role="combobox"][aria-label="editPanel.labels.position"]',
+      ),
+    ).toHaveLength(1);
 
     await act(async () => root.unmount());
     host.remove();

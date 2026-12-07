@@ -1,10 +1,11 @@
+// oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
 // @vitest-environment happy-dom
 
-import { VisualScrubInput } from "@agent-native/toolkit/design-tweaks";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
 
+import { ScrubInput } from "@/components/design/inspector/ScrubInput";
 import { isEditorHotkeyBlockedByShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 
 import {
@@ -19,7 +20,7 @@ import {
 } from "./useDesignHotkeys";
 
 describe("isDesignHotkeyEditableTarget", () => {
-  it("treats Monaco-style textbox elements as editable targets", () => {
+  it("treats ARIA textbox elements as editable targets", () => {
     const root = document.createElement("div");
     root.setAttribute("data-hotkeys-scope", "text");
     const textbox = document.createElement("div");
@@ -49,12 +50,15 @@ describe("isDesignHotkeyEditableTarget", () => {
 describe("isOptedInDesignHistoryHotkey", () => {
   it("hands Undo and Redo from an opted-in open picker to the editor, and nothing else", async () => {
     const picker = document.createElement("div");
-    picker.setAttribute("data-radix-popper-content-wrapper", "");
+    // oracle-change: fixture is a Base UI popover popup (data-open), not a Radix wrapper.
+    picker.setAttribute("data-slot", "popover-content");
+    picker.setAttribute("data-open", "");
     picker.setAttribute("data-design-history-hotkeys", "true");
     const slider = document.createElement("div");
     picker.append(slider);
     const plainPicker = document.createElement("div");
-    plainPicker.setAttribute("data-radix-popper-content-wrapper", "");
+    plainPicker.setAttribute("data-slot", "popover-content");
+    plainPicker.setAttribute("data-open", "");
     const plainSlider = document.createElement("div");
     plainPicker.append(plainSlider);
     document.body.append(picker, plainPicker);
@@ -94,28 +98,27 @@ describe("isOptedInDesignHistoryHotkey", () => {
 });
 
 describe("isDesignHotkeyBlockedByOpenLayer", () => {
-  it("blocks canvas keys while a menu or popover is open", () => {
-    const target = document.createElement("div");
-    const menu = document.createElement("div");
-    menu.setAttribute("role", "menu");
-    menu.setAttribute("data-state", "open");
-    document.body.append(target, menu);
+  it.each(["menu", "listbox", "dialog", "alertdialog"])(
+    "blocks canvas keys when an open %s owns focus",
+    (role) => {
+      const layer = document.createElement("div");
+      const button = document.createElement("button");
+      layer.setAttribute("role", role);
+      // oracle-change: Base UI popups mark open with data-open, not Radix data-state.
+      layer.setAttribute("data-open", "");
+      layer.append(button);
+      document.body.append(layer);
 
-    expect(isDesignHotkeyBlockedByOpenLayer(target)).toBe(true);
+      expect(isDesignHotkeyBlockedByOpenLayer(button)).toBe(true);
+      expect(isDesignHotkeyBlockedByOpenLayer(document.body)).toBe(true);
 
-    menu.setAttribute("data-state", "closed");
-    const popover = document.createElement("div");
-    popover.setAttribute("role", "dialog");
-    popover.setAttribute("data-state", "open");
-    document.body.append(popover);
-    expect(isDesignHotkeyBlockedByOpenLayer(target)).toBe(true);
-
-    popover.setAttribute("data-state", "closed");
-    expect(isDesignHotkeyBlockedByOpenLayer(target)).toBe(false);
-    target.remove();
-    menu.remove();
-    popover.remove();
-  });
+      layer.removeAttribute("data-open");
+      layer.setAttribute("data-closed", "");
+      expect(isDesignHotkeyBlockedByOpenLayer(button)).toBe(false);
+      expect(isDesignHotkeyBlockedByOpenLayer(document.body)).toBe(false);
+      layer.remove();
+    },
+  );
 });
 
 describe("isNativeKeyboardActivationTarget", () => {
@@ -254,7 +257,7 @@ describe("useDesignHotkeys — drawing tool bindings", () => {
       root.render(
         <>
           <Probe onUndo={() => events.push("undo")} />
-          <VisualScrubInput
+          <ScrubInput
             label="Width"
             value={10}
             onChange={(_value, meta) => events.push(meta.phase)}
@@ -263,30 +266,70 @@ describe("useDesignHotkeys — drawing tool bindings", () => {
       );
     });
 
-    const input = container.querySelector<HTMLInputElement>("input")!;
-    const dragContainer = input.parentElement as HTMLDivElement;
-    dragContainer.setPointerCapture = vi.fn();
-    dragContainer.hasPointerCapture = vi.fn(() => true);
-    dragContainer.releasePointerCapture = vi.fn();
-    const pointer = (type: string) =>
-      Object.assign(new Event(type, { bubbles: true }), {
+    const area = container.querySelector<HTMLElement>(
+      ".number-field-scrub-area",
+    );
+    const scrub = (movementX: number) => {
+      const move = new PointerEvent("pointermove", {
+        bubbles: true,
         pointerId: 4,
-        clientX: type === "pointerdown" ? 0 : 10,
-        button: 0,
-        altKey: true,
-      }) as unknown as PointerEvent;
+      });
+      Object.defineProperty(move, "movementX", { value: movementX });
+      Object.defineProperty(move, "movementY", { value: 0 });
+      act(() => {
+        window.dispatchEvent(move);
+      });
+    };
 
     try {
-      act(() => input.dispatchEvent(pointer("pointerdown")));
-      act(() => dragContainer.dispatchEvent(pointer("pointermove")));
+      act(() => {
+        area?.dispatchEvent(
+          new PointerEvent("pointerdown", {
+            bubbles: true,
+            pointerId: 4,
+            pointerType: "mouse",
+            button: 0,
+          }),
+        );
+      });
+      scrub(10);
       const undoEvent = dispatchKey("z", { metaKey: true });
       expect(undoEvent.defaultPrevented).toBe(true);
-      expect(events).toEqual(["preview", "preview", "cancel", "undo"]);
-      act(() => dragContainer.dispatchEvent(pointer("pointerup")));
-      expect(events).toEqual(["preview", "preview", "cancel", "undo"]);
+      expect(events).toEqual(["preview", "cancel", "undo"]);
+      act(() => {
+        window.dispatchEvent(
+          new PointerEvent("pointerup", { bubbles: true, pointerId: 4 }),
+        );
+      });
+      expect(events).toEqual(["preview", "cancel", "undo"]);
     } finally {
       await act(async () => root.unmount());
       container.remove();
+    }
+  });
+
+  it("leaves placement arrows to the comment plane while keeping tool shortcuts", async () => {
+    const plane = document.createElement("button");
+    plane.setAttribute("data-review-click-plane", "");
+    document.body.append(plane);
+    const onNudge = vi.fn();
+    const onMoveTool = vi.fn();
+    try {
+      await withHotkeys({ onNudge, onMoveTool }, () => {
+        expect(dispatchKey("ArrowRight", {}, plane).defaultPrevented).toBe(
+          false,
+        );
+        expect(
+          dispatchKey("ArrowUp", { shiftKey: true }, plane).defaultPrevented,
+        ).toBe(false);
+        expect(onNudge).not.toHaveBeenCalled();
+        dispatchKey("v", {}, plane);
+        expect(onMoveTool).toHaveBeenCalledOnce();
+        dispatchKey("ArrowRight", {}, document.body);
+        expect(onNudge).toHaveBeenCalledOnce();
+      });
+    } finally {
+      plane.remove();
     }
   });
 
@@ -576,21 +619,7 @@ describe("useDesignHotkeys — drawing tool bindings", () => {
     expect(onTextTool).toHaveBeenCalledTimes(1);
   });
 
-  it("Shift+Y arms the annotation/draw tool and a bare Y does not", async () => {
-    const onDrawTool = vi.fn();
-    const onToolChange = vi.fn();
-    await withHotkeys({ onDrawTool, onToolChange }, () => {
-      dispatchKey("y");
-      dispatchKey("y", { shiftKey: true });
-    });
-    expect(onDrawTool).toHaveBeenCalledTimes(1);
-    expect(onToolChange).toHaveBeenCalledWith(
-      "draw",
-      expect.objectContaining({ key: "y" }),
-    );
-  });
-
-  it("leaves Shift+Y alone when no draw handler is wired (Annotate lab off)", async () => {
+  it("leaves Shift+Y unbound", async () => {
     const onMoveTool = vi.fn();
     let shiftY: KeyboardEvent | undefined;
     await withHotkeys({ onMoveTool }, () => {

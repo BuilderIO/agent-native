@@ -4,6 +4,7 @@ import { sourceContentHash } from "@shared/source-workspace";
 import { QueryClient } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import {
   assert,
   afterEach,
@@ -40,6 +41,7 @@ function required<T>(value: T | null | undefined): T {
 const mocks = vi.hoisted(() => ({
   design: { current: undefined as unknown },
   metadata: { current: undefined as unknown },
+  access: { current: { data: undefined as unknown, updatedAt: 1 } },
   reads: [] as string[],
   failIds: new Set<string>(),
   toast: {
@@ -51,19 +53,32 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
-vi.mock("sonner", () => ({ toast: mocks.toast }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: mocks.toast }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@agent-native/core/client/hooks", () => {
   const refetch = async () => ({ isSuccess: true });
   const mutations = new Map<string, unknown>();
   return {
     useActionQuery: (name: string) => ({
-      data: name === "get-design" ? mocks.metadata.current : undefined,
+      data:
+        name === "get-design"
+          ? mocks.metadata.current
+          : name === "get-design-access-status"
+            ? mocks.access.current.data
+            : undefined,
       error: null,
       isError: false,
       isLoading: false,
       isFetching: false,
-      dataUpdatedAt: 1,
+      dataUpdatedAt:
+        name === "get-design-access-status"
+          ? mocks.access.current.updatedAt
+          : 1,
       status: "success",
       refetch,
     }),
@@ -112,11 +127,6 @@ vi.mock("@agent-native/core/client/review", () => {
   };
 });
 
-vi.mock("@agent-native/creative-context/client", () => {
-  const lab = {};
-  return { useCreativeContextLabState: () => lab };
-});
-
 vi.mock("@/hooks/use-agent-generating", () => {
   const generation = {
     generating: false,
@@ -125,11 +135,6 @@ vi.mock("@/hooks/use-agent-generating", () => {
     track: () => {},
   };
   return { useAgentGenerating: () => generation };
-});
-
-vi.mock("@/hooks/use-annotate-lab", () => {
-  const annotateLab = {};
-  return { useAnnotateLab: () => annotateLab };
 });
 
 vi.mock("@/hooks/use-question-flow", () => {
@@ -175,7 +180,11 @@ function designData(overrides: Partial<DesignData>): DesignData {
   };
 }
 
-type Surface = { isSignedIn: boolean; isVisualEditSurface: boolean };
+type Surface = {
+  isSignedIn: boolean;
+  isVisualEditSurface: boolean;
+  isLiveCanvasShareLink?: boolean;
+};
 
 const unmounts: Array<() => Promise<void>> = [];
 
@@ -213,6 +222,7 @@ async function mountAccess(
       queryClient,
       shellMode: false,
       isVisualEditSurface: next.isVisualEditSurface,
+      isLiveCanvasShareLink: next.isLiveCanvasShareLink === true,
       readOnlyWidget: false,
       viewMode: "single",
       viewModeRef,
@@ -240,7 +250,13 @@ async function mountAccess(
   const host = document.createElement("div");
   document.body.appendChild(host);
   const root = createRoot(host);
-  await act(async () => root.render(<Harness surface={surface} />));
+  await act(async () =>
+    root.render(
+      <MemoryRouter>
+        <Harness surface={surface} />
+      </MemoryRouter>,
+    ),
+  );
   await vi.waitFor(() =>
     expect(required(latest.current).design?.files).toHaveLength(
       expectedInitialLoaded,
@@ -252,10 +268,30 @@ async function mountAccess(
   return {
     access: () => required(latest.current),
     queryClient,
+    readReturns: async (
+      read: unknown,
+      accessCheck?: { data: unknown; updatedAt: number },
+    ) => {
+      mocks.metadata.current = read;
+      if (accessCheck) mocks.access.current = accessCheck;
+      await act(async () =>
+        root.render(
+          <MemoryRouter>
+            <Harness surface={surface} />
+          </MemoryRouter>,
+        ),
+      );
+    },
     rerender: async (next: Surface, nextDesign: DesignData) => {
       mocks.design.current = nextDesign;
       mocks.metadata.current = metadataOf(nextDesign);
-      await act(async () => root.render(<Harness surface={next} />));
+      await act(async () =>
+        root.render(
+          <MemoryRouter>
+            <Harness surface={next} />
+          </MemoryRouter>,
+        ),
+      );
       await vi.waitFor(() =>
         expect(required(latest.current).design?.files).toHaveLength(
           nextDesign.files.length,
@@ -507,6 +543,7 @@ describe("automatic canonical source persistence", () => {
       access().onSourceDemandChange({
         pinned: [FILE_ID, "failed"],
         preview: [],
+        inView: [],
       }),
     );
     await vi.waitFor(() =>
@@ -540,7 +577,11 @@ describe("automatic canonical source persistence", () => {
     );
     const committed = access().awaitCommittedSources(["second"]);
     await act(async () =>
-      access().onSourceDemandChange({ pinned: ["second"], preview: [] }),
+      access().onSourceDemandChange({
+        pinned: ["second"],
+        preview: [],
+        inView: [],
+      }),
     );
     await expect(committed).resolves.toBeUndefined();
     expect(
@@ -598,7 +639,11 @@ describe("automatic canonical source persistence", () => {
     expect(access().sourceMetadata).toHaveLength(500);
     expect(mocks.reads).toEqual([FILE_ID]);
     await act(async () =>
-      access().onSourceDemandChange({ pinned: ["screen-500"], preview: [] }),
+      access().onSourceDemandChange({
+        pinned: ["screen-500"],
+        preview: [],
+        inView: [],
+      }),
     );
     await vi.waitFor(() =>
       expect(access().design?.files.map((file) => file.id)).toContain(
@@ -832,5 +877,99 @@ describe("automatic canonical source persistence", () => {
     expect(sync.updateFileMutation.mutateAsync).toHaveBeenCalledTimes(1);
     expect(sync.acknowledgeOutboxEntry).not.toHaveBeenCalled();
     expect(mocks.toast.error).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("shared Visual Edit roles", () => {
+  it.each(["private", "public"] as const)(
+    "lets %s share viewers stage edits locally while only commenters can suggest",
+    async (visibility) => {
+      const surface = {
+        isSignedIn: true,
+        isVisualEditSurface: true,
+        isLiveCanvasShareLink: true,
+      };
+      const { access, rerender } = await mountAccess(
+        surface,
+        designData({
+          visibility,
+          accessRole: "viewer",
+          canPersistSource: false,
+        }),
+      );
+      expect(access().canEditLiveScreens).toBe(true);
+      expect(access().canCommentDesign).toBe(false);
+      expect(access().canEditDesign).toBe(false);
+      await rerender(
+        surface,
+        designData({
+          visibility,
+          accessRole: "commenter",
+          canPersistSource: false,
+        }),
+      );
+      expect(access().canEditLiveScreens).toBe(true);
+      expect(access().canCommentDesign).toBe(true);
+      expect(access().canEditDesign).toBe(false);
+    },
+  );
+});
+
+describe("an open design whose read is lost", () => {
+  beforeEach(() => {
+    mocks.reads.length = 0;
+    mocks.failIds.clear();
+    mocks.access.current = { data: undefined, updatedAt: 1 };
+  });
+
+  afterEach(async () => {
+    while (unmounts.length) await required(unmounts.pop())();
+    mocks.access.current = { data: undefined, updatedAt: 1 };
+  });
+
+  it.each([
+    ["is refused or fails", undefined],
+    ["returns something that is not a design", "Bad Gateway"],
+  ])(
+    "stays open, with its loaded sources, when the refetch %s",
+    async (_label, lostRead) => {
+      const { access, readReturns } = await mountAccess(
+        VISUAL_EDIT_SIGNED_IN,
+        designData({}),
+      );
+      const open = access().design;
+      const sourceReads = mocks.reads.length;
+      expect(access().designReadState).toBe("live");
+
+      await readReturns(lostRead);
+
+      expect(access().design).toBe(open);
+      expect(access().designReadState).toBe("retained");
+      expect(access().designLoading).toBe(false);
+      expect(access().sourceMetadata.map((file) => file.id)).toEqual([FILE_ID]);
+      expect(mocks.reads).toHaveLength(sourceReads);
+
+      await readReturns(lostRead, {
+        data: { exists: true, hasAccess: true, signedIn: true },
+        updatedAt: 2,
+      });
+      expect(access().design).toBe(open);
+    },
+  );
+
+  it("closes once the access check confirms the viewer can no longer read it", async () => {
+    const { access, readReturns } = await mountAccess(
+      VISUAL_EDIT_SIGNED_IN,
+      designData({}),
+    );
+    expect(access().design).not.toBeNull();
+
+    await readReturns(undefined, {
+      data: { exists: true, hasAccess: false, signedIn: true },
+      updatedAt: 2,
+    });
+
+    expect(access().design).toBeNull();
+    expect(access().designReadState).toBe("lost");
   });
 });

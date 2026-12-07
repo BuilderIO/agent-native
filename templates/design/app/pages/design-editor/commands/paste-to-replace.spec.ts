@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 
-import { toast } from "sonner";
 import { describe, expect, it, vi } from "vitest";
 
 import type { PortableStyleSnapshot } from "@/components/design/types";
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import { buildCodeLayerProjection } from "../../../../shared/code-layer";
 import { cancelPendingPastedMediaAbsentFromContent } from "../domains/pending-pasted-media";
@@ -519,7 +519,7 @@ describe("runPasteToReplace with pasted OS content", () => {
   it("does not use trusted live-url geometry after a direct clone measurement fails", () => {
     const activeUrl = "http://localhost:8210/preview";
     const setRuntimeStructureInsertRequest = vi.fn();
-    const toastError = vi.spyOn(toast, "error");
+    const toastError = toast.error.mockClear();
 
     runPasteToReplace(
       {
@@ -560,7 +560,7 @@ describe("runPasteToReplace with pasted OS content", () => {
   it("does not use trusted live-url geometry after target measurement fails", () => {
     const activeUrl = "http://localhost:8210/preview";
     const setRuntimeStructureInsertRequest = vi.fn();
-    const toastError = vi.spyOn(toast, "error");
+    const toastError = toast.error.mockClear();
 
     runPasteToReplace(
       {
@@ -754,7 +754,7 @@ describe("runPasteToReplace with pasted OS content", () => {
     });
     const selected = projection.nodes.find((node) => node.tag === "span")!;
     const applyLocalContentUpdate = vi.fn();
-    const toastError = vi.spyOn(toast, "error");
+    const toastError = toast.error.mockClear();
 
     runPasteToReplace({
       activeFile: { id: "screen-1", content } as DesignFile,
@@ -805,7 +805,7 @@ describe("runPasteToReplace with pasted OS content", () => {
         source: { kind: "design-file", fileId: "screen-1" },
       }).nodes.find((node) => node.tag === "button")!;
       const applyLocalContentUpdate = vi.fn();
-      const toastError = vi.spyOn(toast, "error");
+      const toastError = toast.error.mockClear();
 
       runPasteToReplace(
         {
@@ -850,7 +850,7 @@ describe("runPasteToReplace with pasted OS content", () => {
       source: { kind: "design-file", fileId: "screen-1" },
     }).nodes.find((node) => node.tag === "button")!;
     const applyLocalContentUpdate = vi.fn();
-    const toastError = vi.spyOn(toast, "error");
+    const toastError = toast.error.mockClear();
 
     runPasteToReplace(
       {
@@ -1085,4 +1085,17 @@ describe("runPasteToReplace with pasted OS content", () => {
       ).toBe("frame");
     },
   );
+});
+
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  return {
+    toast: sonnerShapedToast({
+      error: vi.fn(),
+      warning: vi.fn(),
+      success: vi.fn(),
+      info: vi.fn(),
+    }),
+  };
 });

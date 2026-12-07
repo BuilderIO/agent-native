@@ -1,10 +1,15 @@
 import { getAgentAppModelDefaultForCurrentRequest } from "../../agent/app-model-defaults.js";
+import {
+  readBuilderGatewayModels,
+  type BuilderGatewayModelsResult,
+} from "../../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../../agent/chatgpt-subscription-contract.js";
 import {
   isDefaultAgentEngineScopeResolved,
   readDefaultAgentEngineSettingDetailed,
   resolveDefaultAgentEngineAuthority,
 } from "../../agent/default-agent-engine.js";
+import { resolveDefaultAgentEngineModel } from "../../agent/engine-status.js";
 import { listChatGPTSubscriptionModels } from "../../agent/engine/chatgpt-subscription-engine.js";
 import {
   listAgentEngines,
@@ -14,7 +19,6 @@ import {
   getAgentEngineEntry,
   isAgentEnginePackageInstalled,
   isStoredEngineUsableForRequest,
-  normalizeModelForEngine,
   resolveEngineAcceptsCustomModels,
   resolveEnginePreservesCustomModels,
 } from "../../agent/engine/index.js";
@@ -22,6 +26,7 @@ import {
   applyProviderModelSelection,
   providerForEngineName,
   resolveEffectiveProviderModelSelection,
+  resolveUncheckedDefaultModelReplacement,
   type EffectiveProviderModelSelection,
   type ProviderModelSelectionProvider,
 } from "../../agent/provider-model-selection.js";
@@ -94,6 +99,10 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
     (entry) =>
       entry.name !== CHATGPT_SUBSCRIPTION_ENGINE_NAME || chatGPTLabEnabled,
   );
+  const builderCatalogPromise: Promise<BuilderGatewayModelsResult | undefined> =
+    registeredEngines.some((entry) => entry.name === "builder")
+      ? readBuilderGatewayModels()
+      : Promise.resolve(undefined);
   const chatGPTEntry = registeredEngines.find(
     (entry) => entry.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME,
   );
@@ -116,23 +125,32 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
         error instanceof Error ? error.message : String(error);
     }
   }
-  const withChatGPTModels = <T extends (typeof registeredEngines)[number]>(
+  const builderCatalog = await builderCatalogPromise;
+  const withDynamicModels = <T extends (typeof registeredEngines)[number]>(
     entry: T,
-  ): T =>
-    entry.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME && chatGPTCatalog
-      ? ({
-          ...entry,
-          defaultModel: chatGPTCatalog.models[0] ?? "",
-          supportedModels: chatGPTCatalog.models,
-          modelDisplayNames: chatGPTCatalog.modelDisplayNames,
-        } as T)
-      : entry;
-  const engines = registeredEngines.map(withChatGPTModels);
+  ): T => {
+    if (entry.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME && chatGPTCatalog) {
+      return {
+        ...entry,
+        defaultModel: chatGPTCatalog.models[0] ?? "",
+        supportedModels: chatGPTCatalog.models,
+        modelDisplayNames: chatGPTCatalog.modelDisplayNames,
+      } as T;
+    }
+    if (entry.name === "builder" && builderCatalog?.state === "available") {
+      return {
+        ...entry,
+        supportedModels: builderCatalog.modelIds,
+      } as T;
+    }
+    return entry;
+  };
+  const engines = registeredEngines.map(withDynamicModels);
   const engineFor = (name: string) => {
     const entry =
       engines.find((candidate) => candidate.name === name) ??
       getAgentEngineEntry(name);
-    return entry ? withChatGPTModels(entry) : undefined;
+    return entry ? withDynamicModels(entry) : undefined;
   };
   const providerKeys = [
     ...new Set(
@@ -150,11 +168,7 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
     ProviderModelSelectionProvider,
     Promise<EffectiveProviderModelSelection>
   >();
-  const selectionFor = (
-    engineName: string,
-  ): Promise<EffectiveProviderModelSelection> | null => {
-    const provider = providerForEngineName(engineName);
-    if (!provider) return null;
+  const selectionFor = (provider: ProviderModelSelectionProvider) => {
     let pending = selections.get(provider);
     if (!pending) {
       pending = resolveEffectiveProviderModelSelection(provider);
@@ -220,7 +234,7 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
         detectedFromUser ??
         detectedFromEnv ??
         getAgentEngineEntry("anthropic"));
-    const configuredModel = getAppConfig().agent.model;
+    const configuredModel = getAppConfig().agent.model?.trim();
     const currentModelCandidate =
       configuredModel && configuredModel !== "auto"
         ? configuredModel
@@ -229,38 +243,17 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
           : storedUsable && currentEntry?.name === current?.engine
             ? current?.model
             : undefined;
-    const acceptsCustomModels = currentEntry
-      ? await resolveEngineAcceptsCustomModels(currentEntry)
-      : false;
-    const preserveCustomModels = currentEntry
-      ? await resolveEnginePreservesCustomModels(currentEntry)
-      : false;
-    // Mirrors the runtime: an engine default nobody picked yields to the first
-    // checked model once it's unchecked.
-    const currentSelection =
-      currentEntry && !currentModelCandidate
-        ? await selectionFor(currentEntry.name)
-        : null;
-    const checkedDefault =
-      currentSelection?.state === "selected" &&
-      currentEntry &&
-      !currentSelection.models.includes(currentEntry.defaultModel)
-        ? currentSelection.models[0]
-        : undefined;
-    const currentModel =
-      currentEntry && !envUnavailable
-        ? normalizeModelForEngine(
+    currentEngine = currentEntry
+      ? {
+          engine: currentEntry.name,
+          model: await resolveDefaultAgentEngineModel(
             currentEntry,
-            currentModelCandidate ??
-              checkedDefault ??
-              currentEntry.defaultModel,
-            { acceptsCustomModels, preserveCustomModels },
-          )
-        : undefined;
-    currentEngine =
-      !currentEntry || envUnavailable
-        ? null
-        : { engine: currentEntry.name, model: currentModel };
+            currentModelCandidate,
+            (entry) =>
+              resolveUncheckedDefaultModelReplacement(entry, selectionFor),
+          ),
+        }
+      : null;
   } catch (error) {
     if (!(error instanceof CredentialStoreUnavailableError)) throw error;
     currentError = error.message;
@@ -297,9 +290,11 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
           ? []
           : e.requiredEnvVars.map((key) => keyRejections.get(key));
       const rejection = rejectionStates.find((state) => !!state);
-      const modelSelection = isAgentEnginePackageInstalled(e)
-        ? await selectionFor(e.name)
-        : null;
+      const provider = providerForEngineName(e.name);
+      const modelSelection =
+        provider && isAgentEnginePackageInstalled(e)
+          ? await selectionFor(provider)
+          : null;
       const credentialRejected = rejection
         ? true
         : rejectionStates.includes(undefined)
@@ -317,7 +312,9 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
             : applyProviderModelSelection(e.supportedModels, modelSelection),
         ...(e.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME && chatGPTCatalog
           ? { modelDisplayNames: chatGPTCatalog.modelDisplayNames }
-          : {}),
+          : e.name === "builder" && builderCatalog?.state === "available"
+            ? { modelDisplayNames: builderCatalog.displayNames }
+            : {}),
         recommendedModels:
           e.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME
             ? (chatGPTCatalog?.models ?? [])
@@ -335,6 +332,7 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
           : {}),
         acceptsCustomModels: await resolveEngineAcceptsCustomModels(e),
         preserveCustomModels: await resolveEnginePreservesCustomModels(e),
+        ...(e.keepsUnlistedModels ? { keepsUnlistedModels: true } : {}),
         capabilities: e.capabilities,
         requiredEnvVars: e.requiredEnvVars,
         installPackage: e.installPackage,

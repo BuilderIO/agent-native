@@ -22,6 +22,8 @@ import {
   ensureLocalRuntimeDependenciesAvailable,
   isAlreadyStaged,
   preparePackagesForTagging,
+  publishNotFoundCause,
+  publishNotFoundHint,
 } from "./changeset-publish-sequential.ts";
 import {
   raiseReleasedCorePeerFloors,
@@ -44,6 +46,7 @@ import {
 import {
   COORDINATED_RELEASE_CHECK_TIMEOUT_MS,
   DEFAULT_REQUIRED_CHECK_TIMEOUT_MS,
+  evaluateExactReleaseHead,
   evaluateRequiredChecks,
   requiredCheckTimeoutForEvent,
   requiredContextsFromRules,
@@ -69,6 +72,7 @@ const changesetsRequire = createRequire(
 const semver = changesetsRequire("semver") as {
   inc: (version: string, release: ReleaseBump) => string | null;
   satisfies: (version: string, range: string) => boolean;
+  gte: (version: string, other: string) => boolean;
   minVersion: (range: string) => {
     major: number;
     minor: number;
@@ -1347,7 +1351,7 @@ esac
   it("keeps the release changeset package list aligned with the publisher", () => {
     const source = readFileSync("scripts/create-release-changeset.ts", "utf8");
     assert.match(source, /NPM_PUBLISH_PACKAGE_NAMES/);
-    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 11);
+    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 14);
   });
 
   it("allows npm propagation to settle before failing a publish", () => {
@@ -1368,6 +1372,46 @@ esac
       publisherSource,
       /if \(isAlreadyStaged\(output\)\)[\s\S]*?return true;/,
     );
+  });
+
+  it("tells a missing Trusted Publisher apart from a brand-new package on a 404", () => {
+    const refusedPut = [
+      "npm error code E404",
+      "npm error 404 Not Found - PUT https://registry.npmjs.org/@agent-native%2fdesign-system - Not found",
+      "npm error 404  The requested resource '@agent-native/design-system@0.236.0-nightly-20261130152952' could not be found or you do not have permission to access it.",
+    ].join("\n");
+
+    assert.equal(
+      publishNotFoundCause(refusedPut, true),
+      "no-trusted-publisher",
+    );
+    assert.equal(publishNotFoundCause(refusedPut, false), "new-package");
+    assert.equal(
+      publishNotFoundCause(
+        "npm error code E403\nnpm error 403 Forbidden",
+        true,
+      ),
+      null,
+    );
+
+    const existingHint = publishNotFoundHint(
+      "@agent-native/design-system",
+      "packages/design-system",
+      "no-trusted-publisher",
+    );
+    assert.match(existingHint, /is already on npm/);
+    assert.match(existingHint, /Trusted Publisher/);
+    assert.match(existingHint, /workflow auto-publish\.yml/);
+    assert.match(existingHint, /environment npm-publish/);
+    assert.doesNotMatch(existingHint, /does not exist on npm yet/);
+
+    const newHint = publishNotFoundHint(
+      "@agent-native/new-package",
+      "packages/new-package",
+      "new-package",
+    );
+    assert.match(newHint, /does not exist on npm yet/);
+    assert.match(newHint, /cd packages\/new-package && npm publish/);
   });
 
   it("validates Changesets YAML frontmatter", () => {
@@ -1493,10 +1537,9 @@ esac
         ["full", "install --frozen-lockfile"],
         ["no-scripts", "install --frozen-lockfile --ignore-scripts"],
       ]) {
-        const script = String(install.run).replaceAll(
-          "${{ inputs.install }}",
-          mode,
-        );
+        const script = String(install.run)
+          .replaceAll("${{ inputs.install }}", mode)
+          .replaceAll("${{ inputs.filter }}", "");
         const env = { ...process.env, PATH: `${dir}:${process.env.PATH}` };
         const success = spawnSync("bash", ["-e", "-c", script], {
           env,
@@ -1606,6 +1649,54 @@ esac
     assert(changesetsIndex < consumeIndex);
     assert(consumeIndex < restoreIndex);
     assert(changesetsIndex < restoreIndex);
+  });
+
+  it("keeps release credentials valid for a publish that outlasts the app token", () => {
+    // An app installation token lives one hour. A stable publish runs longer
+    // and pushes its tags at the very end, so neither that push nor the
+    // follow-up push to main may use the token minted when the job started.
+    const releaseSteps = (jobs.release as Workflow).steps as Workflow[];
+    const stepNamed = (name: string) => {
+      const step = releaseSteps.find((candidate) => candidate.name === name);
+      assert(step, `missing step: ${name}`);
+      return step;
+    };
+
+    const checkout = releaseSteps.find((step) =>
+      String(step.uses).startsWith("actions/checkout@"),
+    );
+    assert(checkout);
+    assert.match(
+      String((checkout.with as Workflow)["persist-credentials"]),
+      /github\.event_name != 'push'/,
+    );
+
+    const changesets = stepNamed("Create stable Release PR or publish to npm");
+    assert.match(
+      String((changesets.env as Workflow).GITHUB_TOKEN),
+      /github\.event_name == 'push' && github\.token \|\| steps\.app-token\.outputs\.token/,
+    );
+
+    const fresh = stepNamed(
+      "Generate fresh app token for the post-publish push",
+    );
+    assert.equal(fresh.id, "app-token-post-publish");
+    assert.match(String(fresh.if), /github\.event_name == 'push'/);
+    assert.match(String(fresh.if), /steps\.changesets\.outcome == 'success'/);
+    assert.match(String(fresh.uses), /actions\/create-github-app-token/);
+
+    const consume = stepNamed("Consume concurrent public-package changesets");
+    assert.match(
+      String((consume.env as Workflow).POST_PUBLISH_TOKEN),
+      /steps\.app-token-post-publish\.outputs\.token/,
+    );
+    assert.match(
+      String(consume.run),
+      /http\.https:\/\/github\.com\/\.extraheader/,
+    );
+
+    assert(releaseSteps.indexOf(changesets) < releaseSteps.indexOf(fresh));
+    assert(releaseSteps.indexOf(fresh) < releaseSteps.indexOf(consume));
   });
 
   it("updates plain internal dependency ranges only in non-stable releases", async () => {
@@ -1804,7 +1895,10 @@ esac
     assert(corePeerRange);
     const minimum = semver.minVersion(corePeerRange);
     assert(minimum);
-    assert(semver.satisfies(minimum.version, ">=0.222.0-0"));
+    // Not `satisfies`: a prerelease of a newer tuple never satisfies a range
+    // floor on an older one, so this broke each time the release raised the
+    // peer floor.
+    assert(semver.gte(minimum.version, "0.222.0-0"));
     const tuple = `${minimum.major}.${minimum.minor}.${minimum.patch}`;
     const core = JSON.parse(
       readFileSync("packages/core/package.json", "utf8"),
@@ -2377,8 +2471,7 @@ fi
       (step) => step.name === "Verify release PR identity and event-bound SHAs",
     );
     const manualDispatcherGate = autoMergeSteps.find(
-      (step) =>
-        step.name === "Verify manual release dispatcher is an administrator",
+      (step) => step.name === "Verify release dispatch origin",
     );
     const majorPromotionGuard = autoMergeSteps.find(
       (step) => step.name === "Refuse unattended major promotions",
@@ -2406,39 +2499,19 @@ fi
       "pull-requests": "read",
       statuses: "read",
     });
-    assert.match(
-      String(autoMergeJob.if),
-      /github\.event_name == 'workflow_dispatch'/,
-    );
+    assert.deepEqual(Object.keys(autoMergeWorkflow.on as Workflow), [
+      "workflow_dispatch",
+    ]);
     assert.match(String(autoMergeJob.if), /github\.ref == 'refs\/heads\/main'/);
 
-    assert.match(
-      String(autoMergeJob.if),
-      /github\.event\.pull_request\.head\.ref == 'changeset-release\/main'/,
-    );
-    assert.match(
-      String(autoMergeJob.if),
-      /github\.event\.pull_request\.user\.login == 'builder-io-integration\[bot\]'/,
-    );
-    assert.match(
-      String(autoMergeJob.if),
-      /github\.event\.sender\.login == 'builder-io-integration\[bot\]'/,
-    );
-    assert.match(
-      String(autoMergeJob.if),
-      /!github\.event\.pull_request\.draft/,
-    );
-
     assert(checkout);
-    assert.equal(
-      (checkout.with as Workflow).ref,
-      "${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.sha || github.event.pull_request.base.sha }}",
-    );
+    assert.equal((checkout.with as Workflow).ref, "${{ github.sha }}");
     assert(manualDispatcherGate);
     assert.match(
-      String(manualDispatcherGate.if),
-      /github\.event_name == 'workflow_dispatch'/,
+      String(manualDispatcherGate.run),
+      /DISPATCHED_COORDINATOR_RUN_ID/,
     );
+    assert.match(String(manualDispatcherGate.run), /github-actions\[bot\]/);
     assert.match(
       String((manualDispatcherGate.env as Workflow).DISPATCH_ACTOR),
       /github\.triggering_actor/,
@@ -2458,7 +2531,12 @@ fi
       /\.head\.repo\.full_name == \$repo/,
     );
     assert.match(String(releasePrContext.run), /\.head\.sha == \$head/);
-    assert.match(String(releasePrContext.run), /\.base\.sha == \$base/);
+    assert.match(String(releasePrContext.run), /\.base\.ref == "main"/);
+    const comparisonBase = autoMergeSteps.find(
+      (step) => step.name === "Verify the release comparison base is on main",
+    );
+    assert(comparisonBase);
+    assert.match(String(comparisonBase.run), /merge_base_commit\.sha/);
     assert(requiredChecks);
     assert.equal(requiredChecks.id, "required-checks");
     assert.match(
@@ -2478,8 +2556,8 @@ fi
       "${{ github.event_name }}",
     );
     assert.match(
-      String((requiredChecks.env as Workflow).PR_UPDATED_AT),
-      /pull_request\.updated_at/,
+      String((requiredChecks.env as Workflow).HEAD_SHA),
+      /inputs\.head_sha/,
     );
     assert.match(
       String(requiredChecks.run),
@@ -2547,7 +2625,8 @@ fi
       /\.head\.repo\.full_name == \$repo/,
     );
     assert.match(String(releasePrRecheck.run), /\.head\.sha == \$head/);
-    assert.match(String(releasePrRecheck.run), /\.base\.sha == \$base/);
+    assert.match(String(releasePrRecheck.run), /\.base\.ref == "main"/);
+    assert.doesNotMatch(String(releasePrRecheck.run), /\.base\.sha ==/);
     assert.match(
       String(releasePrRecheck.run),
       /release-required-checks\.ts verify "\$PR_NUMBER" "\$REPO"/,
@@ -2579,6 +2658,124 @@ fi
       String(forceMerge.run).indexOf("release-required-checks.ts verify") <
         String(forceMerge.run).indexOf("gh pr merge"),
     );
+  });
+
+  it("refuses to merge a release while an exact-head workflow is pending", () => {
+    const head = "a".repeat(40);
+    const check = {
+      id: 1,
+      name: "Fast tests",
+      head_sha: head,
+      status: "completed",
+      conclusion: "success",
+    };
+    const checkPages = [{ total_count: 1, check_runs: [check] }];
+    const run = { ...check, id: 2, name: "Release coordinator" };
+    const workflows = (row: typeof run) => [
+      { total_count: 1, workflow_runs: [row] },
+    ];
+    const status = { sha: head, state: "pending", total_count: 0 };
+    assert.equal(
+      evaluateExactReleaseHead(
+        head,
+        checkPages,
+        workflows({
+          ...run,
+          status: "in_progress",
+          conclusion: "",
+        }),
+        status,
+      ).status,
+      "pending",
+    );
+    assert.equal(
+      evaluateExactReleaseHead(
+        head,
+        checkPages,
+        workflows({
+          ...run,
+          conclusion: "failure",
+        }),
+        status,
+      ).status,
+      "failed",
+    );
+    assert.equal(
+      evaluateExactReleaseHead(head, checkPages, workflows(run), status).status,
+      "passed",
+    );
+    const neutral = [
+      {
+        total_count: 1,
+        check_runs: [{ ...check, name: "Review Agent", conclusion: "neutral" }],
+      },
+    ];
+    assert.equal(
+      evaluateExactReleaseHead(head, neutral, workflows(run), status).status,
+      "passed",
+    );
+    assert.equal(
+      evaluateExactReleaseHead(head, checkPages, workflows(run), {
+        ...status,
+        total_count: 1,
+      }).status,
+      "pending",
+    );
+    assert.throws(
+      () =>
+        evaluateExactReleaseHead(
+          head,
+          checkPages,
+          workflows({
+            ...run,
+            head_sha: "b".repeat(40),
+          }),
+          status,
+        ),
+      /wrong release head/,
+    );
+    assert.throws(
+      () =>
+        evaluateExactReleaseHead(
+          head,
+          checkPages,
+          [
+            {
+              total_count: 2,
+              workflow_runs: [run],
+            },
+          ],
+          status,
+        ),
+      /incomplete/,
+    );
+  });
+
+  it("retries a shifting exact-head inventory before declaring release checks green", async () => {
+    const head = "b".repeat(40);
+    const check = {
+      id: 3,
+      name: "Fast tests",
+      head_sha: head,
+      status: "completed",
+      conclusion: "success",
+    };
+    const runs = [{ total_count: 0, workflow_runs: [] }];
+    const status = { sha: head, state: "pending", total_count: 0 };
+    let reads = 0;
+    await waitForRequiredChecks({
+      readRequiredContexts: async () => ["Fast tests"],
+      readStatuses: async () => [{ name: "Fast tests", bucket: "pass" }],
+      readExactHead: async () => {
+        reads += 1;
+        const checks = [{ total_count: 1, check_runs: [check] }];
+        if (reads === 1) checks.push({ total_count: 2, check_runs: [] });
+        return evaluateExactReleaseHead(head, checks, runs, status);
+      },
+      sleep: async () => undefined,
+      readRetryDelaysMs: [1],
+    });
+    assert.equal(reads, 2);
   });
 
   describe("force-merge step against a main that moved", () => {

@@ -66,6 +66,7 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  mcpTool: "search",
   run: async (args): Promise<SetBuilderEntryStatusResponse> => {
     const database = await resolveDatabaseForSourceMutation({
       databaseId: args.databaseId,
@@ -129,6 +130,7 @@ export default defineAction({
         .select({
           capabilitiesJson: schema.contentDatabaseSources.capabilitiesJson,
           metadataJson: schema.contentDatabaseSources.metadataJson,
+          sourceTable: schema.contentDatabaseSources.sourceTable,
         })
         .from(schema.contentDatabaseSources)
         .where(eq(schema.contentDatabaseSources.id, target.source.id))

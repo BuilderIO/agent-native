@@ -1,6 +1,11 @@
 import type { ToolkitAgentChatTranslation } from "../types.js";
 
 const messages: ToolkitAgentChatTranslation = {
+  "settingsOrg.inviteAdminExplanation":
+    "केवल व्यवस्थापक ही दूसरों को आमंत्रित कर सकते हैं। दूसरों को आमंत्रित करने में अपने व्यवस्थापक से मदद माँगें या उनसे आपको भी व्यवस्थापक बनाने के लिए कहें।",
+  "settingsOrg.onlyAdminsCanInvite": "केवल एडमिन सदस्यों को आमंत्रित कर सकते हैं",
+  "settingsOrg.invitationPolicyInvalid":
+    "सहेजी गई आमंत्रण सेटिंग अमान्य है, इसलिए केवल एडमिन आमंत्रित कर सकते हैं। इसे ठीक करने के लिए कोई सेटिंग चुनें।",
   "settingsApiKeys.approvedOrigins": "स्वीकृत मूल",
   "settingsApiKeys.originsHint":
     "प्रति पंक्ति एक सटीक HTTPS मूल। खाली रहने पर भेजना रुकता है। स्थानीय HTTP की अनुमति है।",
@@ -64,6 +69,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "समय समाप्त हो गया",
   "agent.failureReason.response": "कोई उपयोगी परिणाम नहीं",
   "agent.closed": "बंद किया",
+  "approvals.noApprovals": "कोई स्वीकृति नहीं",
+  "approvals.noApprovalsDescription":
+    "इस ऐप की चैट में और बाहर से जोड़े गए एजेंटों के लिए, बिना पूछे कार्रवाइयाँ चलाएँ। लॉक की गई कार्रवाइयाँ फिर भी पूछती हैं, और जहाँ कोई कार्रवाई इसकी माँग करती है, बाहरी एजेंट अब भी समीक्षा पेज से होकर जाते हैं।",
+  "approvals.actionsTitle": "कार्रवाइयाँ जो पूछ सकती हैं",
+  "approvals.actionsDescription":
+    "चुनें कि इस ऐप की चैट में कौन-सी कार्रवाइयाँ चलने से पहले पूछें। बाहर से जोड़े गए एजेंट, जैसे Claude Code, तब तक पूछते रहेंगे जब तक “कोई स्वीकृति नहीं” चालू न हो।",
+  "approvals.ask": "पूछें",
+  "approvals.dontAsk": "न पूछें",
+  "approvals.someCalls": "कुछ कॉल के लिए पूछती है",
+  "approvals.locked": "लॉक है",
+  "approvals.lockedReason":
+    "ऐप आपको इसे बंद नहीं करने देता। जब भी इस कार्रवाई को स्वीकृति चाहिए, यह पूछता है।",
+  "approvals.coveredByNoApprovals": "“कोई स्वीकृति नहीं” चालू रहने तक नहीं पूछती।",
+  "approvals.saveError": "यह विकल्प सहेजा नहीं जा सका। फिर से कोशिश करें।",
+  "approvals.loadError": "कार्रवाइयाँ लोड नहीं हो सकीं।",
+  "approvals.retry": "फिर से कोशिश करें",
+  "approvals.empty": "इस ऐप की कोई भी कार्रवाई स्वीकृति नहीं माँगती।",
+  "approvals.askLabel": "{{action}} चलने से पहले पूछें",
   "approval.alwaysAllow": "हमेशा अनुमति दें",
   "approval.alwaysAllowHint": "इस सटीक कमांड को स्वीकृत करें और हमेशा अनुमति दें",
   "approval.alwaysAllowAction": "इस कार्रवाई को हमेशा अनुमति दें",
@@ -132,6 +155,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "अभी तक कोई सारांश दिखाई नहीं दिया है। आप फिर से कोशिश कर सकते हैं, लेकिन एजेंट अभी भी काम कर रहा हो सकता है।",
   "onboarding.back": "वापस",
+  "onboarding.authSocialSignInLabel": "होस्ट पर सोशल साइन-इन कॉन्फ़िगर करें",
+  "onboarding.authSocialSignInDescription":
+    "Google साइन-इन के लिए GOOGLE_SIGN_IN_CLIENT_ID और GOOGLE_SIGN_IN_CLIENT_SECRET, या GOOGLE_CLIENT_ID और GOOGLE_CLIENT_SECRET सेट करें। GitHub साइन-इन के लिए GITHUB_CLIENT_ID और GITHUB_CLIENT_SECRET सेट करें।",
   "onboarding.chooseRole": "अपनी भूमिका चुनें",
   "onboarding.customizeRole": "आइए इसे आपके लिए अनुकूलित करें।",
   "onboarding.roleQuestion": "आपकी भूमिका का सबसे अच्छा वर्णन क्या है?",
@@ -237,6 +263,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io (मुफ़्त) का उपयोग करें या अपना S3-संगत ऑब्जेक्ट स्टोरेज कॉन्फ़िगर करें।",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io इस्तेमाल करें",
   "onboarding.fileStorage.custom": "कस्टम कुंजियों का उपयोग करें",
+  "onboarding.fileStorage.setUp": "स्टोरेज सेट अप करें",
   "onboarding.fileStorage.customDescription":
     "स्थिर सार्वजनिक URL वाला S3-संगत बकेट कॉन्फ़िगर करें।",
   "onboarding.capability.voiceInput.label": "वॉइस इनपुट",
@@ -281,6 +308,11 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "एजेंट",
   "common.you": "आप",
   "agentPanel.mode": "मोड",
+  "agentPanel.hostChatFailed": "चैट पर नहीं भेजा जा सका। फिर से कोशिश करें।",
+  "agentPanel.hostChatDraft":
+    "यह चैट ड्राफ़्ट नहीं रख सकता। अपना अनुरोध चैट में टाइप करें।",
+  "agentPanel.hostChatAttachments": "यह चैट ये अटैचमेंट नहीं ले सकता।",
+  "agentPanel.hostChatTextOnly": "केवल टेक्स्ट भेजा गया। यह चैट अटैचमेंट नहीं ले सकता।",
   "agentPanel.uiMode": "यूआई",
   "agentPanel.keyScope": "कुंजी का दायरा",
   "agentPanel.personalKeyScope": "व्यक्तिगत",
@@ -596,6 +628,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "कनेक्ट किए गए एजेंट",
   "mentions.sections.files": "फ़ाइलें",
   "mentions.sections.other": "अन्य",
+  "mentions.keyHintClose": "esc बंद करें",
+  "mentions.keyHintMove": "↑↓ चुनें",
+  "mentions.keyHintPick": "↵ टैग करें",
   "mentions.skills": "स्किल",
   "mentions.typeToSearch": "खोजने के लिए टाइप करें...",
   "pastedText.characters": "{{formattedCount}} अक्षर",
@@ -694,6 +729,8 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.errorPrefix": "त्रुटि: {{message}}",
   "errorMessages.gatewayInternalError":
     "एजेंट के उत्तर देने से पहले मॉडल गेटवे में एक आंतरिक त्रुटि आई। कुछ देर में फिर कोशिश करें, और बार-बार होने पर नीचे दिया गया error id बताएं।",
+  "errorMessages.modelRefusal":
+    "मैं इस अनुरोध में मदद नहीं कर सकता। किसी दूसरे सवाल में मदद कर सकता हूँ।",
   "errorMessages.gatewayNoDetails":
     "मॉडल गेटवे ने त्रुटि का कोई विवरण नहीं दिया और चैट रिकवर नहीं हो सकी। कुछ देर रुककर फिर से प्रयास करें या समस्या बनी रहने पर नई चैट शुरू करें।",
   "errorMessages.creditsLimitReached": "आपने अपने AI क्रेडिट की सीमा पूरी कर ली है।",
@@ -703,6 +740,8 @@ const messages: ToolkitAgentChatTranslation = {
     "एक टूल स्कीमा अमान्य था, इसलिए मॉडल ने अनुरोध शुरू होने से पहले ही अस्वीकार कर दिया। अमान्य टूल को छोड़कर अनुरोध दोबारा किया जा सकता है।",
   "errorMessages.malformedRequest":
     "मॉडल प्रदाता ने इस अनुरोध को त्रुटिपूर्ण मानकर अस्वीकार कर दिया, इसलिए इसे दोबारा नहीं भेजा गया। फिर से प्रयास करें, या बार-बार होने पर नई चैट शुरू करें।",
+  "errorMessages.requestNotRead":
+    "अनुरोध बहुत बड़ा या जटिल होने के कारण (उदाहरण के लिए बहुत अधिक टूल) मॉडल इसे पढ़ नहीं सका, इसलिए इसे दोबारा नहीं भेजा गया। नई चैट शुरू करें या कोई दूसरा मॉडल चुनें।",
   "errorMessages.requestTooLarge":
     "यह अनुरोध सर्वर की आकार सीमा से बड़ा था (HTTP 413)। नई चैट शुरू करें या बड़े अटैचमेंट या संदर्भ हटाकर फिर कोशिश करें।",
   "errorMessages.capabilityUnavailable":
@@ -711,6 +750,8 @@ const messages: ToolkitAgentChatTranslation = {
     "यह ऐप अभी आपके सहेजे गए संदेश को सुरक्षित रूप से दोबारा नहीं भेज सकता। ऐप अपडेट करें और फिर कोशिश करें।",
   "errorMessages.runInterrupted": "एजेंट काम पूरा करने से पहले रुक गया।",
   "errorMessages.runFailed": "एजेंट का रन विफल हो गया।",
+  "errorMessages.writeOutcomeUnknown":
+    "मैंने लिखने की कार्रवाई दोहराने से पहले रोक दिया, क्योंकि पिछले प्रयास में बदलाव पहले ही सहेजे गए हो सकते हैं और मैं परिणाम की पुष्टि नहीं कर सका। फिर से कोशिश करने से पहले देखें कि क्या सहेजा गया था।",
   "errorMessages.runUnverified":
     "यह चैट एजेंट को ट्रैक नहीं कर पा रही है, जो शायद अभी भी चल रहा हो। उसकी प्रगति देखने के लिए पेज रीलोड करें।",
   "errorMessages.runSignedOut":
@@ -720,7 +761,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "मॉडल प्रदाता ने इस अटैचमेंट के फ़ॉर्मैट या आकार के कारण इसे अस्वीकार कर दिया। छवियों के लिए छोटी PNG, JPEG, GIF या WebP फ़ाइल निर्यात करें; दस्तावेज़ों के लिए समर्थित फ़ाइल फ़ॉर्मैट इस्तेमाल करें या संबंधित टेक्स्ट चिपकाएँ, फिर उसे दोबारा अटैच करें।",
   "errorMessages.noProviderConnected":
-    "कोई LLM प्रदाता कनेक्ट नहीं है। सेटिंग > एजेंट > AI प्रदाता खोलें, फिर Builder.io (मुफ़्त टियर उपलब्ध) का उपयोग करें या प्रदाता कुंजी जोड़ें।",
+    "कोई LLM प्रदाता कनेक्ट नहीं है। सेटिंग > एजेंट > AI प्रदाता खोलें, फिर Builder.io कनेक्ट करें या प्रदाता कुंजी जोड़ें।",
   "errorMessages.openBuilderSpaceSettings": "Builder स्पेस सेटिंग्स खोलें",
   "errorMessages.providerAuthentication":
     "मॉडल प्रदाता ने सहेजी गई API कुंजी अस्वीकार कर दी। सेटिंग्स → इंटीग्रेशन → API कुंजियाँ में कुंजी अपडेट करें, फिर से प्रयास करें।",
@@ -729,6 +770,8 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerHtml": "प्रदाता ने HTML त्रुटि पेज लौटाया।",
   "errorMessages.providerNetwork":
     "मॉडल प्रदाता तक पहुँचा नहीं जा सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।",
+  "errorMessages.emailVerificationRequired":
+    "कनेक्ट किए गए AI प्रदाता के खाते या स्पेस में योग्य ईमेल पते की पुष्टि करें, फिर दोबारा प्रयास करें।",
   "errorMessages.providerRateLimit":
     "मॉडल प्रदाता अभी इस चैट की अनुरोध दर सीमित कर रहा है। कुछ देर रुकें, फिर से प्रयास करें।",
   "errorMessages.providerTransientRejection":
@@ -761,6 +804,10 @@ const messages: ToolkitAgentChatTranslation = {
   "history.searching": "खोजा जा रहा है...",
   "history.untitledChat": "चैट",
   "history.yesterday": "कल",
+  "history.today": "आज",
+  "commandMenu.systemGroup": "एप्लिकेशन",
+  "share.alreadyInvited": "पहले से आमंत्रित",
+  "share.notInvitedToPage": "पेज पर आमंत्रित नहीं",
   "history.mine": "मेरी चैट",
   "history.sharedWithYou": "आपके साथ साझा",
   "history.showAll": "सभी दिखाएं",
@@ -1245,7 +1292,7 @@ const messages: ToolkitAgentChatTranslation = {
     "यह रन अब जारी नहीं रखा जा सकता। आगे बढ़ने के लिए एक संदेश भेजें।",
   "errorMessages.invalidAttachmentNamed":
     "मॉडल प्रदाता ने {{name}} को अस्वीकार कर दिया क्योंकि इसका फ़ॉर्मैट या आकार समर्थित नहीं है। छवियों को छोटे PNG, JPEG, GIF या WebP के रूप में निर्यात करें। दस्तावेज़ों के लिए समर्थित फ़ॉर्मैट इस्तेमाल करें या संबंधित पाठ चिपकाकर फिर कोशिश करें।",
-  "recovery.resendVerificationEmail": "सत्यापन ईमेल फिर से भेजें",
+  "recovery.resendVerificationEmail": "ऐप खाते का सत्यापन ईमेल फिर से भेजें",
   "recovery.sendingVerificationEmail": "भेजा जा रहा है...",
   "recovery.verificationEmailRequested":
     "सत्यापन ईमेल का अनुरोध किया गया। अपना इनबॉक्स और स्पैम फ़ोल्डर देखें।",
@@ -1319,6 +1366,8 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.required": "आवश्यक",
   "secrets.searchKeys": "कुंजियां खोजें...",
   "secrets.usePersonalKey": "इसके बजाय पर्सनल कुंजी का उपयोग करें",
+  "secrets.testing": "परीक्षण हो रहा है…",
+  "secrets.cannotCheckAlone": "इस कुंजी की अकेले जाँच नहीं की जा सकती",
   "selection.attached": "चयन के {{formattedCount}} अक्षर अटैच हैं",
   "selection.attached_one": "चयन का {{formattedCount}} अक्षर अटैच है",
   "selection.attached_other": "चयन के {{formattedCount}} अक्षर अटैच हैं",
@@ -1473,6 +1522,7 @@ const messages: ToolkitAgentChatTranslation = {
   "share.public": "सार्वजनिक",
   "share.publicDescription": "लिंक वाला कोई भी व्यक्ति देख सकता है",
   "share.remove": "हटाएँ",
+  "share.removeInvitee": "{{email}} हटाएँ",
   "share.role": "भूमिका",
   "share.searching": "खोजा जा रहा है...",
   "share.share": "शेयर करें",
@@ -1496,6 +1546,10 @@ const messages: ToolkitAgentChatTranslation = {
     "{{organization}} के सभी लोग, नए सदस्यों सहित, इसे खोल सकेंगे और इसमें मौजूद सब कुछ देख सकेंगे, जिसमें संदेश, फ़ाइलें और अन्य सामग्री शामिल हैं। आप इसे बाद में बदल सकते हैं।",
   "share.confirmOrganizationAction": "संगठन के साथ साझा करें",
   "share.confirmOrganizationSharing": "साझा किया जा रहा है...",
+  "share.confirmPublicTitle": "लिंक वाले किसी भी व्यक्ति के साथ साझा करें?",
+  "share.confirmPublicDescription":
+    "लिंक वाला कोई भी व्यक्ति, आपके संगठन से बाहर के लोग भी, इसे खोल सकेगा और इसमें सब कुछ देख सकेगा। आप इसे बाद में बदल सकते हैं।",
+  "share.confirmPublicAction": "सार्वजनिक रूप से साझा करें",
   "status.resuming": "फिर से शुरू हो रहा है",
   "status.stillWorking": "अभी काम जारी है",
   "status.thinking": "सोच रहा है",
@@ -1519,6 +1573,11 @@ const messages: ToolkitAgentChatTranslation = {
   "tool.askingAgent": "{{agent}} से पूछा जा रहा है...",
   "tool.elapsed": "{{duration}} बीत चुके",
   "tool.askingAgentFailed": "{{agent}} से पूछते समय त्रुटि हुई",
+  "tool.agentApprovalTitle": "{{agent}} को आपकी अनुमति चाहिए",
+  "tool.agentApprovalReview": "{{agent}} में समीक्षा करें",
+  "tool.agentApprovalReturn": "{{agent}} में स्वीकृति दें, फिर यहाँ जारी रखें।",
+  "tool.agentApprovalContinueMessage":
+    "मैंने {{agent}} में स्वीकृति दे दी है। कृपया जारी रखें।",
   "tool.failedWithoutDetails": "त्रुटि का कोई विवरण उपलब्ध नहीं है।",
   "tool.input": "इनपुट",
   "tool.inputWithLabel": "इनपुट - {{label}}",
@@ -1963,6 +2022,7 @@ const messages: ToolkitAgentChatTranslation = {
     "स्टोरेज क्रेडेंशियल साफ़ हो गए। नए अपलोड Builder.io में जाएंगे।",
   "settings.storage.saveFailed": "फ़ाइल स्टोरेज सेव नहीं हो सका।",
   "settings.storage.clearFailed": "स्टोरेज क्रेडेंशियल साफ़ नहीं हो सके।",
+  "settings.timezoneLoadFailed": "आपका टाइमज़ोन लोड नहीं हो सका।",
   "settings.storage.loadFailed": "फ़ाइल स्टोरेज सेटिंग लोड नहीं हो सकीं।",
   "settings.storage.retry": "फिर से कोशिश करें",
   "settings.storage.unreadable":
@@ -2155,6 +2215,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.languageAndRegion": "भाषा और क्षेत्र",
   "settingsShell.account.languageDescription": "आपके सभी डिवाइस पर लागू होता है।",
   "settingsShell.account.appearance": "रूप-रंग",
+  "settingsShell.account.theme": "थीम",
+  "settingsShell.account.themeSystem": "सिस्टम",
+  "settingsShell.account.themeLight": "लाइट",
+  "settingsShell.account.themeDark": "डार्क",
   "settingsShell.account.themeFamily": "थीम शैली",
   "settingsShell.account.themeFamilyAgentNative": "Agent-Native",
   "settingsShell.account.themeFamilyOriginal": "ऐप के मूल रंग",
@@ -2181,6 +2245,9 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.passwordSaved": "पासवर्ड अपडेट किया गया",
   "settingsShell.account.photoError": "फ़ोटो अपडेट नहीं की जा सकी।",
   "settingsShell.account.photoUpdated": "फ़ोटो अपडेट की गई",
+  "settingsShell.account.photoRemoved": "फ़ोटो हटा दी गई",
+  "settingsShell.account.removePhoto": "फ़ोटो हटाएँ",
+  "settingsShell.account.emailDeliveryUnavailable": "यहाँ ईमेल भेजना सेट अप नहीं है",
   "settingsShell.account.profilePhoto": "प्रोफ़ाइल फ़ोटो",
   "settingsShell.account.requestCopyDescription":
     "कोई व्यवस्थापक आपकी पहचान सत्यापित करके आगे की कार्रवाई करता है।",
@@ -2246,16 +2313,17 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.demoModeDescription":
     "प्रस्तुतियों के लिए इस ब्राउज़र में नमूना डेटा का उपयोग करें।",
   "settingsShell.appGroup.labsFootnote": "इन नई, अस्थिर सुविधाओं में बग हो सकते हैं।",
+  "settingsShell.appGroup.labsHostDecided":
+    "यह आपके लिए तय किया गया है, इसलिए इसे यहाँ नहीं बदला जा सकता।",
   "settingsShell.appGroup.labsLoadError": "आपकी लैब्स लोड नहीं हो सकीं।",
   "settingsShell.appGroup.labsReadError":
     "इस सहेजे गए विकल्प को पढ़ा नहीं जा सका। इसे फिर से सेट करने के लिए चालू या बंद चुनें।",
   "settingsShell.appGroup.labsSaveError":
     "{{lab}} बदला नहीं जा सका। फिर से कोशिश करें।",
+  "settingsShell.appGroup.labsShowAll": "सभी Labs सुविधाएँ दिखाएँ",
+  "settingsShell.appGroup.labsUseDefault": "डिफ़ॉल्ट इस्तेमाल करें",
   "settingsShell.appGroup.mcpAbout":
     "{{app}} को Claude, ChatGPT, Cursor या MCP का समर्थन करने वाले किसी भी AI ऐप से कनेक्ट करें। फिर वह ऐप आपके लिए {{app}} में काम कर सकता है। वह केवल वही देखता है जो आप देख सकते हैं।",
-  "settingsShell.appGroup.mcpAppCards": "चैट ऐप्स में ऐप कार्ड",
-  "settingsShell.appGroup.mcpAppCardsDescription":
-    "MCP Apps का समर्थन करने वाले चैट ऐप्स, जैसे Claude और ChatGPT, में टूल इंटरैक्टिव कार्ड दिखाते हैं, जैसे ईमेल ड्राफ़्ट जिसे आप संपादित करके भेज सकते हैं। इसे बदलने के बाद, अपने चैट ऐप में इस ऐप को फिर से कनेक्ट करें।",
   "settingsShell.appGroup.mcpFootnote":
     "एजेंट जिन टूल्स का खुद उपयोग करता है, उनके लिए {{integrations}} देखें।",
   "settingsShell.appGroup.newAutomation": "नया ऑटोमेशन",
@@ -2757,6 +2825,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "सेटिंग्स मेनू खोलें",
   "settingsShell.page.apiKeys": "API कुंजियाँ",
   "settingsShell.page.appGeneral": "सामान्य",
+  "settingsShell.page.approvals": "स्वीकृतियाँ",
   "settingsShell.page.apps": "ऐप्स",
   "settingsShell.page.audit": "ऑडिट लॉग",
   "settingsShell.page.auth": "प्रमाणीकरण",
@@ -2984,6 +3053,18 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsInfra.whyImages": "स्लाइड और डिज़ाइन के लिए इमेज बनाता है।",
   "settingsInfra.whyEmbeddings":
     "सिमेंटिक खोज को बेहतर बनाता है। कीवर्ड खोज इसके बिना भी काम करती है।",
+  "settingsInfra.semanticSearch": "सिमेंटिक खोज",
+  "settingsInfra.semanticSearchOn":
+    "शब्दों के साथ-साथ अर्थ से भी पेज ढूँढता है। पेज का टेक्स्ट और खोजें एम्बेडिंग प्रदाता को भेजी जाती हैं।",
+  "settingsInfra.semanticSearchOff":
+    "बंद। खोज केवल शब्दों से मेल खाती है, और कोई पेज टेक्स्ट एम्बेडिंग प्रदाता को नहीं भेजा जाता।",
+  "settingsInfra.semanticSearchUnknown":
+    "यह पढ़ा नहीं जा सका कि सिमेंटिक खोज चालू है या नहीं।",
+  "settingsInfra.semanticSearchTurnedOn":
+    "सिमेंटिक खोज चालू है। मौजूदा पेज बैकग्राउंड में इंडेक्स किए जाते हैं।",
+  "settingsInfra.semanticSearchTurnedOff":
+    "सिमेंटिक खोज बंद है। सहेजे गए पेज वेक्टर हटा दिए गए।",
+  "settingsInfra.semanticSearchSaveFailed": "सिमेंटिक खोज नहीं बदली जा सकी।",
   "settingsInfra.designSystem": "डिज़ाइन सिस्टम इंटेलिजेंस",
   "settingsInfra.whyDesignSystem":
     "बनाई गई स्लाइड और डिज़ाइन को ब्रांड के अनुरूप रखता है।",
@@ -3159,6 +3240,45 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptSelectAccount": "ChatGPT खाता",
   "settingsModel.chatgptUsageLimit":
     "आपकी ChatGPT योजना की उपयोग सीमा पूरी हो गई है।",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "कमेंट में Claude Code और Codex को टैग करें। ये T3 Code के ज़रिए आपके कंप्यूटर पर, आपके अपने प्लान से चलते हैं।",
+  "settingsModel.t3CodeConnect": "कनेक्ट करें",
+  "settingsModel.t3CodeReadOnly": "केवल पढ़ने के लिए",
+  "settingsModel.t3CodeCanStart": "थ्रेड शुरू कर सकता है",
+  "settingsModel.t3CodeReadOnlyHint":
+    "केवल पढ़ने की अनुमति से थ्रेड शुरू नहीं होते। फिर से कनेक्ट करें और Supervised या उससे ऊपर चुनें, ताकि आपके एजेंट जवाब दे सकें।",
+  "settingsModel.t3CodeNoAgents":
+    "T3 Code में Claude Code या Codex साइन इन नहीं है।",
+  "settingsModel.t3CodeSignInAgain":
+    "T3 आपसे {{date}} को फिर से साइन इन करने को कहेगा।",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code ने यह साइन-इन खत्म कर दिया। अपने एजेंट को फिर से टैग करने के लिए दोबारा कनेक्ट करें।",
+  "settingsModel.t3CodeUnreachable":
+    "T3 Code तक नहीं पहुँच पा रहे। जाँचें कि यह चल रहा है और इस कंप्यूटर के लिए T3 Connect चालू है।",
+  "settingsModel.t3CodeDialogTitle": "T3 Code कनेक्ट करें",
+  "settingsModel.t3CodeDialogDescription":
+    "आपके टैग आपके कंप्यूटर पर T3 Code को जाते हैं। आपके Claude Code और Codex साइन-इन वहीं रहते हैं; यह ऐप उन्हें कभी नहीं देखता।",
+  "settingsModel.t3CodeDialogStep1":
+    "जिस कंप्यूटर पर आपके एजेंट चलेंगे, वहाँ T3 Code में Settings › Sharing & access खोलें, Use in another app (MCP) चुनें, फिर Something else… चुनें और URL कॉपी करें।",
+  "settingsModel.t3CodeDialogStep2":
+    "इसे यहाँ पेस्ट करें। T3 Connect चालू होना चाहिए, ताकि यह ऐप आपके कंप्यूटर तक पहुँच सके।",
+  "settingsModel.t3CodeAddressLabel": "T3 Code का MCP URL",
+  "settingsModel.t3CodeAccessHint":
+    "इसके बाद T3 Code पूछता है कि यह ऐप क्या कर सकता है। Supervised या उससे ऊपर चुनें, ताकि आपके एजेंट जवाब दे सकें।",
+  "settingsModel.t3CodeContinue": "T3 Code पर जारी रखें",
+  "settingsModel.t3CodeChecking": "जाँच हो रही है…",
+  "settingsModel.t3CodeAddressHttp":
+    "T3 Connect से मिला https पता इस्तेमाल करें। सादे http पते से साइन-इन पूरा नहीं हो सकता।",
+  "settingsModel.t3CodeAddressInvalid":
+    "यह वेब पता नहीं है। इसे T3 Code में Copy MCP URL से कॉपी करें।",
+  "settingsModel.t3CodeAddressNotMcp":
+    "पता /mcp पर खत्म होना चाहिए। इसे T3 Code में Copy MCP URL से कॉपी करें।",
+  "settingsModel.t3CodeAddressUnreachable":
+    "उस पते पर T3 Code तक नहीं पहुँच पा रहे। T3 Code में इस कंप्यूटर के लिए T3 Connect चालू करें और Copy MCP URL से मिला पता इस्तेमाल करें।",
+  "settingsModel.t3CodeDisconnectTitle": "T3 Code डिस्कनेक्ट करें?",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code और Codex आपके @ मेन्यू से हट जाएँगे, और T3 Code से यह साइन-इन खत्म करने को कहा जाएगा। आप कभी भी फिर से कनेक्ट कर सकते हैं।",
   "settingsModel.checkAgain": "फिर से जाँचें",
   "settingsModel.checkedJustNow": "अभी जाँचा गया।",
   "settingsModel.checkedOn": "{{date}} को जाँचा गया।",
@@ -3357,7 +3477,7 @@ const messages: ToolkitAgentChatTranslation = {
   "message.responseFailed": "जवाब विफल रहा",
   "message.waitingForApproval": "मंज़ूरी का इंतज़ार",
   "message.waitingForInput": "इनपुट का इंतज़ार",
-  "message.workSummaryFailedCount": "{{summary}}, {{count}} विफल",
+  "message.workSummaryFailedCount": "{{summary}}, विफल प्रयास: {{count}}",
   "message.taskStatusPending": "बाकी",
   "message.taskStatusRunning": "चल रहा है",
   "message.taskStatusCompleted": "हो गया",
@@ -3426,6 +3546,7 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpApps.openInNewTab": "नए टैब में खोलें",
   "mcpApps.initFailed": "MCP ऐप शुरू नहीं हो सका।",
   "mcpApps.readOnly": "यह सहेजा गया MCP ऐप केवल पढ़ने के लिए है।",
+  "markdown.opensInNewTab": "(नए टैब में खुलता है)",
   "iframeEmbed.blocked": "एम्बेड ब्लॉक किया गया",
   "iframeEmbed.missingSrc": "स्रोत मौजूद नहीं है",
   "iframeEmbed.crossOrigin": "दूसरे ऑरिजिन का URL अनुमत नहीं है",
@@ -3572,8 +3693,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "डिफ़ॉल्ट मॉडल का उपयोग करता है",
   "composer.modelDescription.claude-opus-5-5":
     "जटिल काम के लिए सबसे सक्षम Claude मॉडल",
-  "composer.modelDescription.gpt-6-1-sol": "जटिल तर्क के लिए सबसे सक्षम GPT मॉडल",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "जटिल तर्क के लिए सबसे सक्षम GPT मॉडल",
+  "composer.modelDescription.gemini-4-carbon":
     "जटिल काम के लिए सबसे सक्षम Gemini मॉडल",
   "composer.modelDescription.claude-sonnet-5-5":
     "रोज़मर्रा के काम के लिए संतुलित गति और क्षमता",
@@ -3583,7 +3704,7 @@ const messages: ToolkitAgentChatTranslation = {
     "त्वरित कामों के लिए सबसे तेज़ Claude मॉडल",
   "composer.modelDescription.gpt-6-luna":
     "रोज़मर्रा के कामों के लिए तेज़, कम लागत वाला GPT मॉडल",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "रोज़मर्रा के कामों के लिए तेज़ Gemini मॉडल",
   "composer.modelDescription.gpt-5-4-mini": "छोटा, कम लागत वाला GPT मॉडल",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -3630,6 +3751,26 @@ const messages: ToolkitAgentChatTranslation = {
   "workSteps.editing": "फ़ाइलें संपादित कर रहा है",
   "workSteps.runningCommands": "कमांड चला रहा है",
   "workSteps.runningActions": "कार्रवाइयां चला रहा है",
+  "workSteps.sourcesUsed": "उपयोग किया: {{sources}}",
+  "workSteps.sourcesSeparator": ", ",
+  "workSteps.sourcesDocumentsOne": "1 पेज",
+  "workSteps.sourcesDocumentsOther": "{{count}} पेज",
+  "workSteps.sourcesWebOne": "1 वेब पेज",
+  "workSteps.sourcesWebOther": "{{count}} वेब पेज",
+  "workSteps.sourcesFilesOne": "1 फ़ाइल",
+  "workSteps.sourcesFilesOther": "{{count}} फ़ाइलें",
+  "workSteps.sourcesSearchesOne": "1 खोज",
+  "workSteps.sourcesSearchesOther": "{{count}} खोजें",
+  "workSteps.sourceRead": "पढ़ा",
+  "workSteps.sourceOpened": "खोला",
+  "workSteps.sourceSearched": "खोजा",
+  "workSteps.sourceFailedRead": "{{name}} नहीं पढ़ा जा सका",
+  "workSteps.sourceFailedOpen": "{{name}} नहीं खोला जा सका",
+  "workSteps.sourceFailedSearch": "{{name}} नहीं खोजा जा सका",
+  "workSteps.sourceFailedPage": "एक पेज नहीं पढ़ा जा सका",
+  "workSteps.sourceFailedFile": "एक फ़ाइल नहीं पढ़ी जा सकी",
+  "workSteps.sourceFailedWeb": "एक वेब पेज नहीं खोला जा सका",
+  "workSteps.sourceFailedSearchAny": "खोज नहीं हो सकी",
   "composer.effortDefaultBadge": "अनुशंसित",
   "queue.itemBusy": "यह संदेश इस जवाब के बाद भेजा जाएगा।",
   "queue.itemBlocked": "यह संदेश नहीं भेजा जा सका। इसे हटाकर फिर से भेजें।",
@@ -3699,6 +3840,263 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.voiceChatSaveError":
     "आपकी वॉइस चैट सेटिंग सेव नहीं हो सकीं।",
   "voice.dictation.cancelTranscription": "ट्रांसक्रिप्शन रद्द करें",
+  "common.noData": "कोई डेटा नहीं",
+  "common.rowsPerPage": "प्रति पेज पंक्तियां:",
+  "dashboardMode.columnResizePersonal":
+    "सिर्फ़ अपने लिए आकार बदलने को खींचें। रीसेट करने के लिए डबल-क्लिक करें।",
+  "dashboardMode.columnResizeShared": "सभी के लिए आकार बदलने को खींचें",
+  "sessions.watchReplay": "रीप्ले देखें",
+  "sqlDashboard.calloutSeverityCritical": "गंभीर",
+  "sqlDashboard.calloutSeverityInfo": "जानकारी",
+  "sqlDashboard.calloutSeverityWarning": "चेतावनी",
+  "sqlDashboard.chartPointLimitFirst":
+    "{{total}} में से पहले {{shown}} बिंदु दिखाए जा रहे हैं",
+  "sqlDashboard.chartPointLimitLast":
+    "{{total}} में से अंतिम {{shown}} बिंदु दिखाए जा रहे हैं",
+  "sqlDashboard.chartPointLimitNewest":
+    "{{total}} में से नवीनतम {{shown}} बिंदु दिखाए जा रहे हैं",
+  "sqlDashboard.collapseDescription": "विवरण संक्षिप्त करें",
+  "sqlDashboard.columnFormat": "प्रारूप",
+  "sqlDashboard.columnFormatCurrency": "मुद्रा",
+  "sqlDashboard.columnFormatDate": "तारीख",
+  "sqlDashboard.columnFormatDuration": "अवधि (सेकंड)",
+  "sqlDashboard.columnFormatNumber": "संख्या",
+  "sqlDashboard.columnFormatPercent": "प्रतिशत",
+  "sqlDashboard.columnFormatText": "सादा पाठ",
+  "sqlDashboard.columnHide": "कॉलम छिपाएँ",
+  "sqlDashboard.columnName": "कॉलम का नाम",
+  "sqlDashboard.columnRename": "कॉलम का नाम बदलें",
+  "sqlDashboard.columnResize": "कॉलम का आकार बदलें",
+  "sqlDashboard.columnShow": '"{{name}}" दिखाएँ',
+  "sqlDashboard.columnShowHidden": "छिपे हुए कॉलम दिखाएँ",
+  "sqlDashboard.drilldownChartPoints": "चार्ट के बिंदु",
+  "sqlDashboard.drilldownNextPage": "चार्ट बिंदुओं का अगला पृष्ठ",
+  "sqlDashboard.drilldownPageRange":
+    "कुल {{total}} में से {{start}}–{{end}} दिखाए जा रहे हैं",
+  "sqlDashboard.drilldownPreviousPage": "चार्ट बिंदुओं का पिछला पृष्ठ",
+  "sqlDashboard.expandDescription": "विवरण का विस्तार करें",
+  "sqlDashboard.filterSeries": "Filter",
+  "sqlDashboard.funnelCompleted": "पूरा किया",
+  "sqlDashboard.funnelLeft": "ऐप छोड़ दिया",
+  "sqlDashboard.funnelLeftHere": "यहाँ ऐप छोड़ दिया",
+  "sqlDashboard.funnelMovedOn": "दोनों के बिना आगे बढ़े",
+  "sqlDashboard.funnelOptional": "वैकल्पिक",
+  "sqlDashboard.funnelShown": "{{count}} को दिखाया गया",
+  "sqlDashboard.funnelShownLabel": "दिखाया गया",
+  "sqlDashboard.funnelSkipped": "छोड़ा",
+  "sqlDashboard.hide": "Hide",
+  "sqlDashboard.metricComparisonBetter": "{{comparison}} (बेहतर)",
+  "sqlDashboard.metricComparisonDown":
+    "{{period}} के {{previous}} से {{change}} नीचे",
+  "sqlDashboard.metricComparisonFlat":
+    "{{period}} के {{previous}} से कोई बदलाव नहीं",
+  "sqlDashboard.metricComparisonNoChange": "कोई बदलाव नहीं",
+  "sqlDashboard.metricComparisonPoints": "{{value}} अंक",
+  "sqlDashboard.metricComparisonPreviousPeriod": "पिछली अवधि",
+  "sqlDashboard.metricComparisonUp":
+    "{{period}} के {{previous}} से {{change}} ऊपर",
+  "sqlDashboard.metricComparisonVs": "{{period}} की तुलना में",
+  "sqlDashboard.metricComparisonWorse": "{{comparison}} (खराब)",
+  "sqlDashboard.multiColumnSortHelp":
+    "क्रमित करने के लिए क्लिक करें। एक और क्रम जोड़ने के लिए Shift-क्लिक करें।",
+  "sqlDashboard.noXValue": "कोई मान नहीं",
+  "filters.filter": "फ़िल्टर",
+  "filters.toolbar": "फ़िल्टर बार",
+  "filters.clear": "साफ़ करें",
+  "filters.done": "हो गया",
+  "filters.back": "वापस",
+  "filters.apply": "लागू करें",
+  "filters.copyLink": "लिंक कॉपी करें",
+  "filters.linkCopied": "लिंक कॉपी हो गया",
+  "filters.copyFailed": "लिंक कॉपी नहीं हो सका",
+  "filters.activeRules": "लागू नियम: {{number}}",
+  "filters.matchSentence":
+    "वे {{items}} दिखाएँ जो इन नियमों में से {{mode}} से मेल खाते हैं",
+  "filters.modeAll": "सभी",
+  "filters.modeAny": "किसी एक",
+  "filters.and": "और",
+  "filters.or": "या",
+  "filters.modeAllDescription": "हर नियम का मेल खाना ज़रूरी है (AND)",
+  "filters.modeAnyDescription": "एक नियम का मेल खाना काफ़ी है (OR)",
+  "filters.switchMode": "नियमों को जोड़ने का तरीका बदलें",
+  "filters.groupSentence": "इन नियमों में से {{mode}} से मेल:",
+  "filters.addRule": "नियम जोड़ें",
+  "filters.addGroup": "समूह जोड़ें",
+  "filters.removeRule": "नियम हटाएँ",
+  "filters.removeGroup": "समूह हटाएँ",
+  "filters.removeChip": "{{label}} हटाएँ",
+  "filters.groupChip": "({{rules}})",
+  "filters.noRules": "अभी कोई नियम नहीं है। सूची छोटी करने के लिए एक नियम जोड़ें।",
+  "filters.fieldValue": "{{field}}: {{value}}",
+  "filters.quoted": "“{{value}}”",
+  "filters.chipNot": "{{value}} नहीं",
+  "filters.chipOperator": "{{operator}}: {{value}}",
+  "filters.chooseValue": "कोई मान चुनें",
+  "filters.pickField": "कोई फ़ील्ड चुनें",
+  "filters.searchFieldsAndValues": "फ़ील्ड और मान खोजें…",
+  "filters.search": "खोजें…",
+  "filters.fields": "फ़ील्ड",
+  "filters.values": "मान",
+  "filters.noFieldMatch": "“{{query}}” से कुछ मेल नहीं खाता।",
+  "filters.noValueMatch":
+    "“{{query}}” नाम का कुछ नहीं है। फ़िल्टर सिर्फ़ मौजूदा मान इस्तेमाल करते हैं।",
+  "filters.noValueMatchNoun":
+    "“{{query}}” नाम का कोई {{noun}} नहीं है। फ़िल्टर सिर्फ़ मौजूदा {{nouns}} इस्तेमाल करते हैं।",
+  "filters.noOptions": "अभी चुनने के लिए कुछ नहीं है।",
+  "filters.nobody": "कोई नहीं",
+  "filters.yes": "हाँ",
+  "filters.no": "नहीं",
+  "filters.typeValue": "मान लिखें",
+  "filters.enterNumber": "संख्या लिखें",
+  "filters.exactDate": "सटीक तारीख",
+  "filters.relativeRange": "सापेक्ष अवधि",
+  "filters.startDate": "शुरू की तारीख",
+  "filters.endDate": "आखिरी तारीख",
+  "filters.dateBetween": "{{start}} – {{end}}",
+  "filters.dateTimeFormat": "YYYY-MM-DD या YYYY-MM-DD HH:MM",
+  "filters.op.is": "है",
+  "filters.op.isNot": "नहीं है",
+  "filters.op.isAnyOf": "इनमें से कोई है",
+  "filters.op.isNoneOf": "इनमें से कोई नहीं है",
+  "filters.op.isEmpty": "खाली है",
+  "filters.op.isNotEmpty": "खाली नहीं है",
+  "filters.op.hasAnyOf": "इनमें से कोई शामिल है",
+  "filters.op.hasNoneOf": "इनमें से कोई शामिल नहीं",
+  "filters.op.hasNone": "कोई नहीं है",
+  "filters.op.hasSome": "कुछ है",
+  "filters.op.contains": "शामिल है",
+  "filters.op.doesNotContain": "शामिल नहीं है",
+  "filters.op.startsWith": "से शुरू होता है",
+  "filters.op.endsWith": "पर खत्म होता है",
+  "filters.op.isOn": "इस दिन है",
+  "filters.op.isNotOn": "इस दिन नहीं है",
+  "filters.op.isBefore": "इससे पहले है",
+  "filters.op.isAfter": "इसके बाद है",
+  "filters.op.isOnOrBefore": "इस दिन या पहले है",
+  "filters.op.isOnOrAfter": "इस दिन या बाद में है",
+  "filters.op.isWithin": "इस अवधि में है",
+  "filters.op.isBetween": "इनके बीच है",
+  "filters.op.isMoreThan": "इससे ज़्यादा है",
+  "filters.op.isLessThan": "इससे कम है",
+  "filters.op.isAtLeast": "कम से कम है",
+  "filters.op.isAtMost": "ज़्यादा से ज़्यादा है",
+  "filters.date.today": "आज",
+  "filters.date.yesterday": "कल (बीता)",
+  "filters.date.tomorrow": "कल (आने वाला)",
+  "filters.date.this.day": "आज",
+  "filters.date.this.week": "इस हफ़्ते",
+  "filters.date.this.month": "इस महीने",
+  "filters.date.this.year": "इस साल",
+  "filters.date.past": "पिछले {{duration}}",
+  "filters.date.next": "अगले {{duration}}",
+  "filters.date.direction.past": "पिछले",
+  "filters.date.direction.next": "अगले",
+  "filters.views.notSaved": "सहेजा नहीं गया",
+  "filters.views.save": "सहेजें",
+  "filters.views.saveForMe": "मेरे लिए सहेजें",
+  "filters.views.saveForEveryone": "सबके लिए सहेजें",
+  "filters.views.onlyYou": "यह व्यू सिर्फ़ आपको दिखता है।",
+  "filters.views.everyoneSees": "यह व्यू वर्कस्पेस में सबको दिखता है।",
+  "filters.views.update": "अपडेट करें",
+  "filters.views.updateNamed": "“{{name}}” अपडेट करें",
+  "filters.views.shareWithEveryone": "सबके साथ शेयर करें",
+  "filters.views.rename": "नाम बदलें",
+  "filters.views.delete": "हटाएँ",
+  "filters.views.deleteConfirm": "“{{name}}” हटाएँ? इसे वापस नहीं किया जा सकता।",
+  "filters.views.cancel": "रद्द करें",
+  "filters.views.name": "नाम",
+  "filters.views.nameTaken": "“{{name}}” नाम का व्यू पहले से है।",
+  "filters.views.nameRequired": "व्यू को एक नाम दें।",
+  "filters.views.byAuthor": "{{name}} द्वारा",
+  "filters.views.yours": "आपके व्यू",
+  "filters.views.team": "सबके साथ शेयर किए गए",
+  "filters.views.menu": "{{name}} के विकल्प",
+  "filters.menu.title": "फ़िल्टर",
+  "filters.menu.where": "जहाँ",
+  "filters.menu.either": "इनमें से कोई",
+  "filters.menu.both": "दोनों",
+  "filters.menu.allOf": "ये सभी",
+  "filters.menu.wholeGroup": "पूरे समूह के लिए",
+  "filters.menu.everyLine": "हर पंक्ति के लिए",
+  "filters.menu.joinLabel": "{{line}} से पहले “{{word}}”। बदलें",
+  "filters.menu.theGroup": "समूह",
+  "filters.menu.nowWord": "अब “{{word}}”",
+  "filters.menu.nowWordWhole": "अब {{scope}} “{{word}}”",
+  "filters.menu.boxEither": "समूह: कोई एक काफ़ी है",
+  "filters.menu.boxAll": "समूह: हर पंक्ति सही होनी चाहिए",
+  "filters.menu.addFilter": "फ़िल्टर जोड़ें",
+  "filters.menu.addGroup": "समूह जोड़ें",
+  "filters.menu.addToGroup": "समूह में जोड़ें",
+  "filters.menu.already": "{{field}} पहले से एक फ़िल्टर है",
+  "filters.menu.closeLine": "यह फ़िल्टर बंद करें",
+  "filters.menu.removeLine": "फ़िल्टर हटाएँ: {{line}}",
+  "filters.menu.removed": "{{line}} हटाया गया",
+  "filters.menu.cleared": "फ़िल्टर साफ़ किए गए",
+  "filters.menu.moreFor": "{{line}} के लिए और",
+  "filters.menu.moreForGroup": "इस समूह के लिए और",
+  "filters.menu.turnIntoGroup": "समूह बनाएँ",
+  "filters.menu.groupWith": "{{line}} को इसके साथ समूह में रखें",
+  "filters.menu.takeOut": "समूह से निकालें",
+  "filters.menu.takenOut": "समूह से निकाला गया",
+  "filters.menu.ungroup": "समूह तोड़ें",
+  "filters.menu.ungrouped": "समूह तोड़ा गया",
+  "filters.menu.removeGroup": "समूह हटाएँ",
+  "filters.menu.duplicated": "डुप्लिकेट किया गया",
+  "filters.menu.dragHandle": "{{line}} खींचें",
+  "filters.menu.dragStart": "{{line}} उठाया गया",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "{{line}} से पहले",
+  "filters.menu.dragEndOfList": "आख़िर में",
+  "filters.menu.dragEndOfGroup": "समूह के आख़िर में",
+  "filters.menu.dragEnd": "{{line}} छोड़ा गया",
+  "filters.menu.dragCancel": "{{line}} वापस रखा गया",
+  "filters.menu.cantMoveThere":
+    "समूह ज़्यादा से ज़्यादा दो स्तर गहरे हो सकते हैं, इसलिए यह वहाँ नहीं जा सकता",
+  "filters.menu.clear": "फ़िल्टर साफ़ करें",
+  "filters.menu.remove": "हटाएं",
+  "filters.menu.duplicate": "डुप्लिकेट करें",
+  "filters.menu.none": "कोई फ़िल्टर नहीं।",
+  "settingsShell.appGroup.connectToYourAgent": "अपने एजेंट से कनेक्ट करें",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude, ChatGPT, Codex, Cursor या CLI एजेंट से इस ऐप को खोलने और चलाने के लिए एक-क्लिक प्रॉम्प्ट दिखाएँ।",
+  "settingsShell.appGroup.googleBrokerRevoke": "ऐक्सेस हटाएँ",
+  "settingsShell.appGroup.googleBrokerAccount": "Google खाता चुनें",
+  "settingsShell.appGroup.googleBrokerAllow": "आईडी की सूची दिखाने की अनुमति दें",
+  "settingsShell.appGroup.googleBroker": "ऐप्लिकेशन के बीच Google की ऐक्सेस",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "मंज़ूरी पाए ऐप्लिकेशन को Dispatch के ज़रिए Google सेवाओं का इस्तेमाल करने दें।",
+  "settingsShell.appGroup.googleSuiteConnect": "Google को एक बार कनेक्ट करें",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Gmail या कैलेंडर कनेक्ट करने पर दोनों की अनुमति एक साथ मांगी जाती है, इसलिए वही Google खाता बिना दोबारा साइन इन किए Mail और कैलेंडर दोनों में काम करता है।",
+  "googleServices.ready": "तैयार",
+  "googleServices.allow": "अनुमति दें",
+  "googleServices.reconnect": "फिर से कनेक्ट करें",
+  "googleServices.retry": "फिर कोशिश करें",
+  "googleServices.loadFailed": "Google की पहुँच जाँची नहीं जा सकी।",
+  "connectAgent.pillLabel": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.copiedLabel": "प्रॉम्प्ट कॉपी हो गया",
+  "connectAgent.copyFailed": "प्रॉम्प्ट कॉपी नहीं हो सका",
+  "connectAgent.menuItem": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.copiedToast":
+    "प्रॉम्प्ट कॉपी हो गया — इसे Claude, ChatGPT, Codex या अपने एजेंट में पेस्ट करें",
+  "connectAgent.pillAriaLabel":
+    "इस ऐप को अपने एजेंट से कनेक्ट करने के लिए प्रॉम्प्ट कॉपी करें",
+  "approvalsTab.askBeforeRowChanges": "एजेंट के पंक्तियाँ बदलने से पहले पूछें",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "एजेंट किसी संग्रह की पंक्तियाँ बदलने से पहले आपसे पूछते हैं।",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“अनुमति की ज़रूरत नहीं” चालू है, इसलिए एजेंट नहीं पूछते।",
+  "notifications.title": "सूचनाएँ",
+  "notifications.markAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
+  "notifications.empty": "अभी कोई सूचना नहीं है।",
+  "notifications.browserPrompt": "नई सूचनाओं के लिए सिस्टम पॉपअप पाएँ।",
+  "notifications.enableBrowser": "चालू करें",
+  "notifications.dismiss": "सूचना हटाएँ",
+  "notifications.unread_one": "{{count}} अपठित",
+  "notifications.unread_other": "{{count}} अपठित",
+  "notifications.severity.info": "जानकारी",
+  "notifications.severity.warning": "चेतावनी",
+  "notifications.severity.critical": "गंभीर",
 };
 
 export default messages;

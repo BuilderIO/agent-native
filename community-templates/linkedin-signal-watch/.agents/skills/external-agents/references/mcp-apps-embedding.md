@@ -36,13 +36,31 @@ Design project/editor. Prefer URL/deep-link params and the existing
 `/_agent-native/open` navigation/app-state bridge over inventing a second
 state protocol for MCP Apps.
 
-On rare occasions the right target is a focused app route that renders one
-shared React component instead of the whole app shell. Analytics' `/chart`
-route is the model: it takes a compact `SqlPanel` payload in the URL and
-renders the same chart component the dashboard uses. This is still an app
-embed, not a plain HTML MCP App. Expose or call it through a normal action /
-`open_app({ path, embed: true })`, keep the URL deterministic, and let
-`embedApp()` render that route inline.
+## Pieces, not the whole app
+
+Show the whole app only when the user asks for it. Every other view is one
+piece of the app, or nothing:
+
+| Moment                                         | What the action shows                                           |
+| ---------------------------------------------- | --------------------------------------------------------------- |
+| It reads, lists or searches to answer the user | Nothing: text and its `link`                                    |
+| It wants the user to see one thing             | That thing's piece, inline, at its own height                   |
+| It made something for the user to check        | Its review card (Mail's draft, Content's suggestion)            |
+| The user asks to open or work in the app       | The whole app (`open_app`, or an action's default `embedApp()`) |
+
+A piece is a focused app route that renders one thing instead of the app
+shell: Clips' `/player/:id` for one clip, Analytics' `/chart` for one chart
+(it takes a compact `SqlPanel` payload in the URL and renders the dashboard's
+chart component). It is still an app embed, not a plain HTML MCP App. Give it
+its own action whose `link` is that route, keep the URL deterministic, and set
+`display: "inline"` with the `height` the piece needs, so hosts keep it in the
+chat with an Open button for the rest instead of opening a side panel.
+
+A read-only action may not open the whole app: `mcp-read-app-views.spec.ts`
+fails on one that does, and its baseline of older ones
+(`packages/core/src/mcp/mcp-read-app-views.json`) may only shrink. Every call
+opens a new view, so a read that pages through a transcript would stack up
+copies of the app.
 
 Do not hand-write one-off plain HTML MCP Apps for product UI; if the action
 needs a custom surface, add or reuse a real app route/component first and embed
@@ -59,6 +77,20 @@ export default defineAction({
       description: "Open the generated draft in the real Mail compose UI.",
       iframeTitle: "Agent-Native Mail",
       openLabel: "Open in Mail",
+    }),
+  },
+});
+
+// One thing to look at: a piece, inline in the chat at its own height.
+export default defineAction({
+  // ...readOnly, schema, run, link to /player/:id...
+  mcpApp: {
+    resource: embedApp({
+      title: "Clip",
+      iframeTitle: "Agent-Native Clips",
+      openLabel: "Open clip",
+      height: 480,
+      display: "inline",
     }),
   },
 });
@@ -97,8 +129,8 @@ diagnostic iframe with `embedMode: "iframe"` /
 additional `frameDomains` only for a custom MCP App that truly embeds a
 third-party frame. `open_app({ app, path, embed: true })` is the generic
 escape hatch for routes like full dashboards, filtered inboxes, calendar
-drafts, analyses, or extension pages, and should be used liberally when the
-full app is the clearest review/edit surface.
+drafts, analyses, or extension pages, when the user asks to open the app or
+the full app is the clearest review/edit surface.
 
 Do not set standard `_meta.ui.domain` to an app URL. That field is
 host-specific: Claude validates hash subdomains such as
@@ -119,6 +151,20 @@ For Dispatch, keep the single connector path first-class: the `open_app`
 resource CSP should include the exact origins of apps granted through Dispatch,
 not broad sources like `https:`. This lets Claude's transplant path fetch the
 signed target app HTML while keeping the connector's resource surface narrow.
+
+Side panel and app tools: a whole-app `embedApp()` resource (the default,
+`display: "fullscreen"`) sets `_meta.ui.preferredDisplayMode: "fullscreen"`,
+so Claude opens the app in its side panel beside the chat (other hosts ignore
+the field). A piece (`display: "inline"`) leaves the field out and stays in the
+chat, and in a ChatGPT directory host it is sized to its content instead of the
+launcher that fills the pane once opened. The shell declares
+`availableDisplayModes` and `tools` in `ui/initialize` and answers the host's
+`tools/list` / `tools/call` on the open view: `read_view` returns the page's
+path, title, selection and visible text, `navigate_view` moves the open app to
+another same-origin path in place, and any page tools the app registered through
+WebMCP are passed through. Prefer these over a new `open_app` call when the user
+asks to change what the open panel shows, since each new UI tool call opens a
+new view.
 
 Host sizing rule: the MCP resource shell owns a bounded inline height and the
 embedded route should scroll internally. `embedApp({ height })` defaults to a
@@ -157,8 +203,9 @@ Neon branch) and `BETTER_AUTH_SECRET` (from `openssl rand -hex 32`) before
 For known first-party handoffs, prefer a direct action with `mcpApp` over
 letting the model hunt through screens. Examples: Mail `manage-draft` for email
 drafts, Analytics `open-traffic-dashboard` for the first-party traffic
-dashboard, Calendar `manage-event-draft` for invite drafts, and create/search
-actions for Forms, Content, Clips, Slides, and Design. The action should return
+dashboard, Calendar `manage-event-draft` for invite drafts, create actions for
+Forms, Content, Slides, and Design, and Clips `show-recording` for one clip's
+player as a piece. Searches and reads answer in text with links. The action should return
 concise structured content plus the link; it should not dump large catalogs or
 HTML.
 

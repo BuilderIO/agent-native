@@ -36,6 +36,8 @@ import {
 } from "@agent-native/core/client/agent-chat";
 import {
   AGENT_SIDEBAR_WIDTH_STEP,
+  getAgentSidebarOpenPreferenceKey,
+  SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT,
   snapAgentSidebarWidth,
 } from "@agent-native/core/client/agent-sidebar-state";
 import { injectedAgentNativeConfig } from "@agent-native/core/client/app-config";
@@ -57,6 +59,7 @@ import {
   isTrustedBuilderMessage,
   isTrustedFrameMessage,
 } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { isFirstRunOnboardingEnabled } from "@agent-native/core/client/onboarding";
 import { useOnboardingPreviewMode } from "@agent-native/core/client/onboarding";
@@ -76,11 +79,15 @@ import React, {
 import { createPortal, flushSync } from "react-dom";
 
 import { setComposerReferenceEventTarget } from "../../composer/runtime-adapters.js";
-import { Skeleton } from "../../ui/skeleton.js";
+import {
+  Skeleton,
+  useAgentKitControlsAttributes,
+} from "../agentkit/react/controls.js";
 import { useFirstRunOnboardingGateOwnsSurface } from "../onboarding/first-run-startup-gate.js";
 import type { BuilderConnectTransport } from "../settings/index.js";
 import { LazyChunkErrorBoundary } from "../shared/LazyChunkErrorBoundary.js";
 import { LazyChunkRetryFallback } from "../shared/LazyChunkRetryFallback.js";
+import type { ShareButtonProps } from "../sharing/ShareButton.js";
 import { useRegisterAgentChatSurface } from "./agent-chat-presence.js";
 import { AgentSidebarOnboardingContext } from "./agent-sidebar-context.js";
 import {
@@ -88,6 +95,8 @@ import {
   AGENT_PANEL_OPEN_SETTINGS_EVENT,
   AGENT_PANEL_PREPARE_EVENT,
   AGENT_PANEL_SET_MODE_EVENT,
+  focusAgentChat,
+  focusAgentChatComposer,
   getAgentChatNavigationKey,
   type AgentChatNavigationKey,
   isAgentPanelChatShortcut,
@@ -102,8 +111,10 @@ import {
 } from "./agent-sidebar-url-sync.js";
 import type { AgentChatSurfaceKind } from "./chat/surface-types.js";
 import type { AssistantChatProps } from "./chat/surface-types.js";
-import type { MultiTabAssistantChatProps } from "./MultiTabAssistantChat.js";
+import { HostChatErrorNotice } from "./HostChatErrorNotice.js";
 import "@agent-native/core/client/mcp-app-host";
+
+import type { MultiTabAssistantChatProps } from "./MultiTabAssistantChat.js";
 
 export function preloadAgentChatSurface(): Promise<void> {
   // Desktop shells call this unconditionally on mount; loading here would defeat on-demand chat.
@@ -249,6 +260,8 @@ const EXPECTED_CANCELLATION_REASONS = new Set([
   "navigation-superseded",
 ]);
 
+const claimedPerAppToggleEvents = new WeakSet<Event>();
+
 function postPerAppChatSidebarStateToEmbeddedFrames(open: boolean): void {
   const message = buildAppChatSidebarStateMessage(open);
   for (const frame of document.querySelectorAll("iframe")) {
@@ -272,6 +285,8 @@ export interface AgentSidebarProps {
   dynamicSuggestions?: AssistantChatProps["dynamicSuggestions"];
   composerToolbarSlot?: AssistantChatProps["composerToolbarSlot"];
   composerSlot?: AssistantChatProps["composerSlot"];
+  composerHeaderSlot?: AssistantChatProps["composerHeaderSlot"];
+  hiddenComposerContextItemKeys?: AssistantChatProps["hiddenComposerContextItemKeys"];
   composerContextProvider?: AssistantChatProps["composerContextProvider"];
   onComposerTextChange?: AssistantChatProps["onComposerTextChange"];
   imageModelMenu?: AssistantChatProps["imageModelMenu"];
@@ -288,6 +303,8 @@ export interface AgentSidebarProps {
   threadFooterSlot?: AssistantChatProps["threadFooterSlot"];
   emptyStateFooter?: AssistantChatProps["emptyStateFooter"];
   onMessageCountChange?: AssistantChatProps["onMessageCountChange"];
+  /** Receives the chat share menu's agent destinations instead of a native launch. */
+  onAgentShareHandoff?: ShareButtonProps["onAgentShareHandoff"];
   defaultSidebarWidth?: number;
   /** @deprecated Use `defaultSidebarWidth` — this prop is mount-only. */
   sidebarWidth?: number;
@@ -295,6 +312,8 @@ export interface AgentSidebarProps {
   /** Render the open panel over content even above the mobile breakpoint. */
   forceOverlay?: boolean;
   defaultOpen?: boolean;
+  /** Let an app-owned controller handle the sidebar toggle chord. */
+  disableToggleShortcut?: boolean;
   disableChatShortcut?: boolean;
   /**
    * Draws the panel inside this element instead of beside the page, for an app
@@ -302,6 +321,12 @@ export interface AgentSidebarProps {
    * motion and close button, and the key that toggles the sidebar.
    */
   panelHost?: HTMLElement | null;
+  /**
+   * The head of the host's panel. With a `panelHost`, the chat picker, New
+   * chat, Chat history and the options menu render here instead of in a
+   * header of the agent's own.
+   */
+  panelHeadHost?: HTMLElement | null;
   showCollapseButton?: boolean;
   animateMobile?: boolean;
   animateDesktop?: boolean;
@@ -337,17 +362,42 @@ export interface AgentSidebarProps {
   /** @deprecated Scope context now appears inside the composer. */
   showScopeBadge?: MultiTabAssistantChatProps["showScopeBadge"];
   browserTabId?: string;
+  /**
+   * Query keys the app's agent reads from `__url__`, as exact names and
+   * `prefix*` patterns. Every other query value is redacted before it reaches
+   * the agent; the keys themselves stay visible.
+   */
+  urlQueryKeys?: readonly string[];
   threadUrlSync?: MultiTabAssistantChatProps["threadUrlSync"];
   agentPageHref?: string;
   suppressFirstRunOnboarding?: boolean;
   thinkingDisplay?: AssistantChatProps["thinkingDisplay"];
   showModelSelector?: AssistantChatProps["showModelSelector"];
+  /** Controls the shared composer's "+" menu; the sidebar keeps it by default. */
+  plusMenuMode?: AssistantChatProps["plusMenuMode"];
   chatOnly?: boolean;
 }
 
 interface HostedHarnessStatus {
   enabled: boolean;
   runtimes: HostedHarnessRuntime[];
+}
+
+const HOSTED_PANEL_PLACEHOLDER_MAX_MS = 3000;
+
+function HostedAgentPanelPlaceholder() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 flex flex-col gap-3 p-3"
+      data-agent-sidebar-placeholder=""
+    >
+      <div className="flex flex-1 flex-col items-center justify-end pb-40">
+        <Skeleton className="h-3 w-56" />
+      </div>
+      <Skeleton className="h-28 w-full rounded-xl" />
+    </div>
+  );
 }
 
 export function AgentSidebar({
@@ -362,6 +412,8 @@ export function AgentSidebar({
   dynamicSuggestions,
   composerToolbarSlot,
   composerSlot,
+  composerHeaderSlot,
+  hiddenComposerContextItemKeys,
   composerContextProvider,
   onComposerTextChange,
   imageModelMenu,
@@ -381,8 +433,10 @@ export function AgentSidebar({
   position,
   forceOverlay = false,
   defaultOpen,
+  disableToggleShortcut = false,
   disableChatShortcut = false,
   panelHost,
+  panelHeadHost,
   showCollapseButton = true,
   animateMobile = true,
   animateDesktop = true,
@@ -416,17 +470,21 @@ export function AgentSidebar({
   isolateHistoryByScope = false,
   showScopeBadge,
   browserTabId,
+  urlQueryKeys,
   threadUrlSync,
   agentPageHref,
   suppressFirstRunOnboarding = false,
   thinkingDisplay,
   showModelSelector,
+  plusMenuMode,
   chatOnly = true,
+  onAgentShareHandoff,
 }: AgentSidebarProps) {
   const resolvedBrowserTabId =
     browserTabId ??
     (typeof window === "undefined" ? undefined : getBrowserTabId());
-  useRegisterAgentChatSurface(enabled);
+  const hostChat = useHostChat();
+  useRegisterAgentChatSurface(enabled && !hostChat);
   const desktopHostedHarnessConfigured =
     isAgentNativeDesktop() &&
     isHostedHarnessConfigured(injectedAgentNativeConfig().harness);
@@ -583,6 +641,25 @@ export function AgentSidebar({
     },
     [enabled, setOpenCurrent, sidebarOpenStorageKey],
   );
+  useEffect(() => {
+    if (!isPerAppChatSidebar) return;
+    const key = getAgentSidebarOpenPreferenceKey(sidebarOpenStorageKey);
+    const handleSharedOpen = (event: Event) => {
+      const detail = (event as CustomEvent<{ key?: unknown; open?: unknown }>)
+        .detail;
+      if (detail.key !== key || typeof detail.open !== "boolean") return;
+      if (openRef.current !== detail.open) setOpenCurrent(detail.open);
+    };
+    window.addEventListener(
+      SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT,
+      handleSharedOpen,
+    );
+    return () =>
+      window.removeEventListener(
+        SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT,
+        handleSharedOpen,
+      );
+  }, [isPerAppChatSidebar, setOpenCurrent, sidebarOpenStorageKey]);
   const autoOpen = useCallback(() => {
     if (openRef.current) return;
     setEntryAnimated(true);
@@ -633,8 +710,9 @@ export function AgentSidebar({
   }, [applyUrlOpenOverride, enabled]);
 
   useEffect(() => {
-    if (enabled && openOnChatRunning && !isPerAppChatHosted) autoOpen();
-  }, [autoOpen, enabled, isPerAppChatHosted, openOnChatRunning]);
+    if (enabled && !hostChat && openOnChatRunning && !isPerAppChatHosted)
+      autoOpen();
+  }, [autoOpen, enabled, hostChat, isPerAppChatHosted, openOnChatRunning]);
 
   const [frameCodeMode, setFrameCodeMode] = useState(() =>
     shouldParentFrameOwnAgentPanel(),
@@ -648,6 +726,7 @@ export function AgentSidebar({
   );
   const ownsPanel =
     enabled &&
+    !hostChat &&
     !isPerAppChatHosted &&
     !presentationMode &&
     (!frameCodeMode || !shouldParentFrameOwnAgentPanel());
@@ -659,6 +738,14 @@ export function AgentSidebar({
     if (!hostedPanel) setHostedPanelOpened(false);
     else if (open) setHostedPanelOpened(true);
   }, [hostedPanel, open]);
+  const [hostedPanelSettled, setHostedPanelSettled] = useState(false);
+  const [hostedHead, setHostedHead] = useState<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!hostedPanel) setHostedPanelSettled(false);
+  }, [hostedPanel]);
+  const onHostedPanelSettledChange = useCallback((settled: boolean) => {
+    if (settled) setHostedPanelSettled(true);
+  }, []);
   const shouldMountPanel =
     ownsPanel &&
     (open ||
@@ -930,6 +1017,7 @@ export function AgentSidebar({
     [cancelPendingEvents, drainPendingPanelEvents],
   );
   const onPanelLoadFailed = useCallback(() => {
+    setHostedPanelSettled(true);
     panelLoadFailedRef.current = true;
     panelReadyRef.current = false;
     composerReadyRef.current = false;
@@ -1344,9 +1432,13 @@ export function AgentSidebar({
   ]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || hostChat) return;
     const toggleHandler = (event: Event) => {
       if (!shouldHandleAgentSidebarToggle(event, toggleScopeId)) return;
+      if (isPerAppChatSidebar) {
+        if (claimedPerAppToggleEvents.has(event)) return;
+        claimedPerAppToggleEvents.add(event);
+      }
       const focusOnOpen =
         (event as CustomEvent<{ focus?: unknown }>).detail?.focus === true;
       const sidebarIsOpen = isPerAppChatHosted
@@ -1420,7 +1512,9 @@ export function AgentSidebar({
     frameCodeMode,
     frameSidebarOpen,
     enabled,
+    hostChat,
     isPerAppChatHosted,
+    isPerAppChatSidebar,
     open,
     perAppChatState.open,
     setOpenPersisted,
@@ -1489,11 +1583,15 @@ export function AgentSidebar({
   }, [enabled, setOpenPersisted]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || hostChat) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       // A host's element that isn't on the page yet, such as one a loading
       // page's skeleton holds, has no panel to answer ⌘\, so the shell does.
-      if (!panelHost?.isConnected && isAgentSidebarToggleShortcut(e)) {
+      if (
+        !disableToggleShortcut &&
+        !panelHost?.isConnected &&
+        isAgentSidebarToggleShortcut(e)
+      ) {
         e.preventDefault();
         window.dispatchEvent(
           new CustomEvent("agent-panel:toggle", { detail: { focus: true } }),
@@ -1531,7 +1629,13 @@ export function AgentSidebar({
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [disableChatShortcut, enabled, panelHost]);
+  }, [
+    disableToggleShortcut,
+    disableChatShortcut,
+    enabled,
+    hostChat,
+    panelHost,
+  ]);
 
   useEffect(() => {
     const handler = (event: MessageEvent) => {
@@ -1752,14 +1856,18 @@ export function AgentSidebar({
     >
       <Suspense
         fallback={
-          <div
-            aria-hidden="true"
-            className="flex min-h-0 flex-1 flex-col gap-3 p-3"
-          >
-            <Skeleton className="h-8 w-full" />
-            <div className="flex-1" />
-            <Skeleton className="h-28 w-full rounded-xl" />
-          </div>
+          hostedPanel ? (
+            <HostedAgentPanelPlaceholder />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="flex min-h-0 flex-1 flex-col gap-3 p-3"
+            >
+              <Skeleton className="h-8 w-full" />
+              <div className="flex-1" />
+              <Skeleton className="h-28 w-full rounded-xl" />
+            </div>
+          )
         }
       >
         <AgentSidebarPanel
@@ -1776,8 +1884,17 @@ export function AgentSidebar({
           suggestionPlacement="context-chips"
           composerToolbarSlot={composerToolbarSlot}
           composerSlot={composerSlot}
+          composerHeaderSlot={composerHeaderSlot}
+          hiddenComposerContextItemKeys={hiddenComposerContextItemKeys}
           // A host's tab opens the chat without taking focus from the tab.
-          {...(hostedPanel ? { composerAutoFocus: false } : {})}
+          {...(hostedPanel
+            ? {
+                composerAutoFocus: false,
+                headerHost: panelHeadHost ? hostedHead : undefined,
+                suggestionLayout: "wrap" as const,
+                onSettledChange: onHostedPanelSettledChange,
+              }
+            : {})}
           composerContextProvider={composerContextProvider}
           onComposerTextChange={onComposerTextChange}
           imageModelMenu={imageModelMenu}
@@ -1833,29 +1950,66 @@ export function AgentSidebar({
           agentPageHref={agentPageHref}
           thinkingDisplay={thinkingDisplay}
           showModelSelector={showModelSelector}
+          plusMenuMode={plusMenuMode}
           chatOnly={chatOnly}
+          onAgentShareHandoff={onAgentShareHandoff}
         />
       </Suspense>
     </LazyChunkErrorBoundary>
   );
 
+  const hostedPanelHeld =
+    Boolean(hostedPanel) && shouldRenderPanel && !hostedPanelSettled;
+  const revealHostedPanel = useCallback(() => setHostedPanelSettled(true), []);
+  useEffect(() => {
+    if (!hostedPanelHeld) return;
+    const timer = window.setTimeout(
+      () => setHostedPanelSettled(true),
+      HOSTED_PANEL_PLACEHOLDER_MAX_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [hostedPanelHeld]);
+
+  const controlsAttributes = useAgentKitControlsAttributes();
   const sidebar = !shouldRenderPanel ? null : hostedPanel ? (
-    createPortal(
-      <div
-        className="agent-sidebar-panel agent-kit-density flex min-h-0 flex-1 flex-col overflow-hidden"
-        data-agent-sidebar-layout="hosted"
-        data-agent-sidebar-state={panelOpen ? "open" : "closed"}
-        inert={!panelOpen || undefined}
-      >
+    <>
+      {createPortal(
         <div
-          ref={panelElementRef}
-          className="agent-sidebar-panel-inner relative flex min-h-0 flex-1 flex-col"
+          className="agent-sidebar-panel agent-kit-density relative flex min-h-0 flex-1 flex-col overflow-hidden"
+          {...controlsAttributes}
+          data-agent-sidebar-layout="hosted"
+          data-agent-sidebar-state={panelOpen ? "open" : "closed"}
+          aria-busy={hostedPanelHeld || undefined}
+          inert={!panelOpen || undefined}
+          onFocus={hostedPanelHeld ? revealHostedPanel : undefined}
         >
-          {panelBody}
-        </div>
-      </div>,
-      hostedPanel,
-    )
+          <div
+            ref={panelElementRef}
+            className={cn(
+              "agent-sidebar-panel-inner relative flex min-h-0 flex-1 flex-col",
+              hostedPanelHeld && "pointer-events-none opacity-0",
+            )}
+          >
+            {panelBody}
+          </div>
+          {hostedPanelHeld ? <HostedAgentPanelPlaceholder /> : null}
+        </div>,
+        hostedPanel,
+      )}
+      {panelHeadHost
+        ? createPortal(
+            <div
+              ref={setHostedHead}
+              className={cn(
+                "flex min-w-0 flex-1 items-center",
+                hostedPanelHeld && "pointer-events-none opacity-0",
+              )}
+              data-agent-sidebar-head=""
+            />,
+            panelHeadHost,
+          )
+        : null}
+    </>
   ) : (
     <>
       {showResizeHandle && !isLeft && (
@@ -1874,6 +2028,7 @@ export function AgentSidebar({
           "agent-sidebar-panel agent-kit-density flex shrink-0 flex-col overflow-hidden antialiased",
           chatViewTransition && AGENT_CHAT_VIEW_TRANSITION_CLASS,
         )}
+        {...controlsAttributes}
         data-agent-sidebar-animation={
           wideDrawerEnabled
             ? "drawer"
@@ -1938,6 +2093,7 @@ export function AgentSidebar({
 
   return (
     <AgentSidebarOnboardingContext.Provider value>
+      {hostChat ? <HostChatErrorNotice /> : null}
       {showFirstRunOnboarding && (
         <Suspense fallback={null}>
           <FirstRunOnboarding />
@@ -1976,7 +2132,12 @@ export function AgentSidebar({
           sees what page/filters the user is on, and applies URL-update
           commands the agent writes via `set-search-params` / `set-url`. */}
         <SettingsReturnPathRecorder />
-        {enabled ? <URLSync browserTabId={resolvedBrowserTabId} /> : null}
+        {enabled ? (
+          <URLSync
+            browserTabId={resolvedBrowserTabId}
+            queryKeys={urlQueryKeys}
+          />
+        ) : null}
         {isResizing ? (
           <div aria-hidden="true" className="agent-sidebar-resize-overlay" />
         ) : null}
@@ -2011,18 +2172,7 @@ export function AgentSidebar({
   );
 }
 
-export function focusAgentChat() {
-  void preloadAgentChatSurface();
-  window.dispatchEvent(
-    new CustomEvent("agent-panel:set-mode", {
-      detail: { mode: "chat" },
-    }),
-  );
-  window.dispatchEvent(
-    new CustomEvent("agent-panel:open", { detail: { focus: true } }),
-  );
-  focusAgentChatComposer();
-}
+export { focusAgentChat } from "./agent-sidebar-events.js";
 
 function isComposerReferenceEvent(event: Event): boolean {
   return (
@@ -2047,33 +2197,6 @@ function isPanelNavigationEvent(event: Event): boolean {
   );
 }
 
-function focusAgentChatComposer() {
-  const focusComposer = (attempt = 0) => {
-    if (typeof window === "undefined" || typeof document === "undefined")
-      return;
-    const panel = document.querySelector(
-      ".agent-sidebar-panel[data-agent-sidebar-state='open'], " +
-        ".agent-frame-sidebar[data-agent-frame-sidebar-state='open']",
-    );
-    const composer = panel?.querySelector<HTMLElement>(
-      ".ProseMirror, textarea",
-    );
-    if (
-      composer &&
-      composer.getAttribute("contenteditable") !== "false" &&
-      !composer.hasAttribute("disabled")
-    ) {
-      composer.focus();
-      return;
-    }
-    if (attempt < 40) {
-      window.setTimeout(() => focusComposer(attempt + 1), 50);
-    }
-  };
-  // ponytail: retry for 2s so a slow body chunk can still receive shortcut focus.
-  requestAnimationFrame(() => focusComposer());
-}
-
 export function AgentToggleButton({
   className,
   icon,
@@ -2084,6 +2207,7 @@ export function AgentToggleButton({
   showWhenOpen?: boolean;
 }) {
   const t = useT();
+  const hostChat = useHostChat();
   const [open, setOpen] = useState(() => getAgentSidebarState()?.open ?? false);
   useEffect(() => {
     // The panel may have announced its state between render and subscribe.
@@ -2098,7 +2222,7 @@ export function AgentToggleButton({
     return () =>
       window.removeEventListener(SIDEBAR_STATE_CHANGE_EVENT, handler);
   }, []);
-  if (open && !showWhenOpen) return null;
+  if (hostChat || (open && !showWhenOpen)) return null;
   return (
     <DesignSystemTooltip
       trigger={
@@ -2106,6 +2230,7 @@ export function AgentToggleButton({
           type="button"
           aria-label={t("agentPanel.toggleAgent")}
           aria-pressed={open}
+          data-agent-toggle=""
           data-state={open ? "open" : "closed"}
           onClick={() =>
             window.dispatchEvent(

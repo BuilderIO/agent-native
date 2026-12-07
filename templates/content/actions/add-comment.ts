@@ -6,6 +6,8 @@ import {
   type ActionRunContext,
 } from "@agent-native/core/action";
 import { getDbExec } from "@agent-native/core/db";
+import { T3_CODE_AGENTS_LAB } from "@agent-native/core/labs/core-labs";
+import { getUserLabEnabled } from "@agent-native/core/labs/server";
 import {
   getRequestRunContext,
   getRequestUserEmail,
@@ -19,17 +21,31 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { resolveCommentBlocksField } from "../server/lib/comment-blocks-field.js";
 import {
+  attachableCommentImages,
+  commentWriteByAgent,
+} from "../server/lib/comment-images.js";
+import {
   assertMentionsInText,
   submittedCommentMentions,
 } from "../server/lib/comment-mention-input.js";
 import { notifyDocumentComment } from "../server/lib/comment-notifications.js";
-import { commentSubmissionSource } from "../server/lib/comment-submission-source.js";
+import {
+  commentSubmissionSource,
+  T3_CODE_SUBMISSION_SOURCE,
+} from "../server/lib/comment-submission-source.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import { t3AgentTags } from "../server/lib/t3-agent-tags.js";
+import { displayNameFromEmail } from "../shared/author-name.js";
 import {
   COMMENT_ANCHOR_BLOCK_TYPES,
   nfmCommentAnchorBlocks,
   type CommentAnchorBlockType,
 } from "../shared/comment-block-anchor.js";
+import {
+  MAX_COMMENT_IMAGES,
+  MAX_SUBMITTED_COMMENT_IMAGES,
+  serializeStoredCommentImages,
+} from "../shared/comment-images.js";
 import {
   personMentions,
   readStoredCommentMentions,
@@ -42,19 +58,11 @@ import {
   enqueueCommentWebhooks,
   scheduleContentWebhookDelivery,
 } from "./_content-webhooks.js";
+import { assertAgentsMayCommentOnPage } from "./_document-agent-lock.js";
 import {
   listPropertiesForAllDocumentDatabases,
   listPropertiesForDocument,
 } from "./_property-utils.js";
-
-function displayNameFromEmail(email: string): string {
-  const localPart = email.split("@")[0] ?? "";
-  const words = localPart
-    .split(/[._-]+/)
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1));
-  return words.join(" ");
-}
 
 const commentSchema = z.object({
   documentId: z.string().describe("Document ID"),
@@ -138,6 +146,13 @@ const commentSchema = z.object({
     .optional()
     .describe(
       'JSON-encoded mentions, one per @name in text order (one entry covers a person named again). People: {"email":"a@x.com","name":"A"}; agents: {"kind":"agent","model":"<model id>","name":"<label>"}. A malformed list, or an entry no @name in the text reaches, is rejected with a 400.',
+    ),
+  attachments: z
+    .array(z.unknown())
+    .max(MAX_SUBMITTED_COMMENT_IMAGES)
+    .optional()
+    .describe(
+      `Up to ${MAX_COMMENT_IMAGES} images, each { url, name, contentType } as uploaded to this page through the comment box, which only a signed-in person can do. Each must be one the caller uploaded to this page; an agent can't attach images.`,
     ),
 });
 
@@ -295,10 +310,17 @@ async function replyBlocksField(
   return inherited;
 }
 
+export interface T3AgentCommentAuthor {
+  model: string;
+  client: string;
+  threadId: string;
+}
+
 export async function addCommentWithGuard(
   args: z.infer<typeof commentSchema>,
   ctx?: ActionRunContext,
   beforeInsert?: (tx: CommentTransaction) => Promise<void>,
+  t3Author?: T3AgentCommentAuthor,
 ) {
   const documentId = args.documentId;
   const content = args.content;
@@ -348,6 +370,7 @@ export async function addCommentWithGuard(
   const parentId = args.parentId ?? null;
 
   const actorKind =
+    t3Author ||
     getRequestRunContext()?.runId ||
     ctx?.caller === "tool" ||
     ctx?.caller === "mcp" ||
@@ -357,12 +380,17 @@ export async function addCommentWithGuard(
       : "human";
   const runContext = getRequestRunContext();
   const runModel = runContext?.model?.trim();
-  const authorModel = actorKind === "agent" && runModel ? runModel : null;
-  const authorEffort = authorModel
-    ? (runContext?.reasoningEffort ?? null)
-    : null;
+  const authorModel = t3Author
+    ? t3Author.model
+    : actorKind === "agent" && runModel
+      ? runModel
+      : null;
+  const authorEffort =
+    authorModel && !t3Author ? (runContext?.reasoningEffort ?? null) : null;
   const requestName =
-    actorKind === "agent" ? undefined : getRequestUserName()?.trim();
+    actorKind === "agent" && !t3Author
+      ? undefined
+      : getRequestUserName()?.trim();
   let name: string;
   if (requestName) {
     name = requestName;
@@ -374,10 +402,35 @@ export async function addCommentWithGuard(
   const mentions = submittedCommentMentions(args.mentions ?? []);
   assertMentionsInText(content, mentions);
   const mentionsJson = serializeStoredCommentMentions(mentions);
-  const submissionSource = commentSubmissionSource(ctx?.caller);
+  const t3Tags = actorKind === "human" ? t3AgentTags(mentions) : [];
+  if (
+    t3Tags.length &&
+    !(await getUserLabEnabled(
+      email,
+      T3_CODE_AGENTS_LAB.key,
+      ctx?.orgId ? { orgId: ctx.orgId } : {},
+    ))
+  ) {
+    fail(
+      `${T3_CODE_AGENTS_LAB.key} is a Lab and isn't turned on. Turn it on in Settings › Labs to tag your T3 Code agents.`,
+      { statusCode: 403 },
+    );
+  }
+  const images = args.attachments?.length
+    ? await attachableCommentImages({
+        documentId,
+        userEmail: email,
+        images: args.attachments,
+        byAgent: commentWriteByAgent(ctx),
+      })
+    : [];
+  const submissionSource = t3Author
+    ? T3_CODE_SUBMISSION_SOURCE
+    : commentSubmissionSource(ctx?.caller);
   const submissionRunId = ctx?.runId ?? null;
-  const submissionThreadId =
-    actorKind === "agent"
+  const submissionThreadId = t3Author
+    ? t3Author.threadId
+    : actorKind === "agent"
       ? (ctx?.threadId ?? runContext?.threadId ?? null)
       : null;
   // A retry of a submission that was saved replays it, even after the
@@ -503,6 +556,7 @@ export async function addCommentWithGuard(
     blockId: blockId ?? null,
     blockType,
     mentionsJson,
+    attachmentsJson: serializeStoredCommentImages(images),
     authorEmail: email,
     authorName: name,
     submissionSource,
@@ -511,8 +565,9 @@ export async function addCommentWithGuard(
     actorKind,
     authorModel,
     authorEffort,
-    authorClient:
-      actorKind === "agent" && submissionSource === "mcp"
+    authorClient: t3Author
+      ? t3Author.client
+      : actorKind === "agent" && submissionSource === "mcp"
         ? (resolveMcpClientHostId(ctx?.mcpClient) ?? null)
         : null,
   };
@@ -581,11 +636,16 @@ export async function addCommentWithGuard(
         { statusCode: 400, errorCode: "comment_quote_not_found" },
       );
     }
-    await assertAccess("document", documentId, "commenter", {
+    const current = await assertAccess("document", documentId, "commenter", {
       userEmail: email,
-      orgId: ctx?.orgId ?? undefined,
+      ...(ctx?.orgId != null ? { orgId: ctx.orgId } : {}),
       transaction: getDbExec(),
     });
+    // After the receipt, so a retry of a comment that landed first replays.
+    assertAgentsMayCommentOnPage(
+      current.resource as { agentTextLocked?: number | null },
+      ctx,
+    );
     if (args.threadId && args.parentId) {
       const [root] = await tx
         .select()
@@ -643,6 +703,22 @@ export async function addCommentWithGuard(
         errorCode: "comment_submission_conflict",
       });
     }
+    if (t3Tags.length) {
+      await tx
+        .insert(schema.t3AgentRequests)
+        .values(
+          t3Tags.map((tag) => ({
+            id: crypto.randomUUID(),
+            ownerEmail: email,
+            documentId,
+            threadId,
+            commentId: id,
+            agent: tag.agent,
+            t3ThreadId: tag.t3ThreadId,
+          })),
+        )
+        .onConflictDoNothing();
+    }
     webhookEvents = await enqueueCommentWebhooks(
       tx as unknown as ReturnType<typeof getDb>,
       {
@@ -675,6 +751,7 @@ export async function addCommentWithGuard(
     submissionSource,
     content,
     mentions: personMentions(mentions),
+    imageCount: images.length,
     isReply: Boolean(parentId ?? args.threadId),
   });
 

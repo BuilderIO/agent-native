@@ -155,11 +155,22 @@ function PublicValueReveal({ envKey: _envKey }: { envKey: string }) {
 function ConnectionStatus({
   configured,
   enabled,
+  tokenRejected,
 }: {
   configured: boolean;
   enabled: boolean;
+  tokenRejected: boolean;
 }) {
-  if (enabled) {
+  const t = useT();
+  if (tokenRejected) {
+    return (
+      <StatusPill
+        tone="warning"
+        label={t("messaging.slackBotToken.rejectedStatus")}
+      />
+    );
+  }
+  if (enabled && configured) {
     return <StatusPill tone="success" label="Connected" />;
   }
   if (configured) {
@@ -373,6 +384,7 @@ export function MessagingSetupPanel() {
         ? testManagedIntegrationInstallation(installation.id)
         : disconnectManagedIntegrationInstallation(installation.id));
       setInstallations(await listManagedIntegrationInstallations("slack"));
+      setStatuses(await listIntegrationStatuses());
       toast.success(
         action === "test"
           ? t("messaging.managed.connectionChecked")
@@ -461,13 +473,24 @@ export function MessagingSetupPanel() {
       >
         {CHANNELS.map((platform) => {
           const status = statusByPlatform.get(platform.id);
-          const configured =
-            !!status?.configured ||
-            (platform.id === "slack" &&
-              installations.some(
-                (installation) => installation.status === "connected",
-              ));
+          const managedWorkspaceConnected =
+            platform.id === "slack" &&
+            installations.some(
+              (installation) => installation.status === "connected",
+            );
+          const configured = !!status?.configured || managedWorkspaceConnected;
           const enabled = !!status?.enabled;
+          const botTokenRevoked = status?.details?.botTokenHealth === "revoked";
+          const sharedBotTokenRejected =
+            botTokenRevoked && status.details?.botTokenShared === true;
+          const legacyBotTokenRejected =
+            botTokenRevoked && !sharedBotTokenRejected;
+          const botTokenRejected =
+            legacyBotTokenRejected && !managedWorkspaceConnected;
+          const botTokenError =
+            typeof status?.details?.botTokenError === "string"
+              ? status.details.botTokenError
+              : null;
           const envKeys = platform.credentialRequirements;
           const primaryEnvKeys = envKeys.filter(
             (envKey) => envKey.key !== "SLACK_BOT_TOKEN",
@@ -475,12 +498,15 @@ export function MessagingSetupPanel() {
           const legacyEnvKeys = envKeys.filter(
             (envKey) => envKey.key === "SLACK_BOT_TOKEN",
           );
+          const credentialSaved = (key: string) =>
+            Boolean(envStatusByKey.get(key)?.configured) &&
+            !(sharedBotTokenRejected && key === "SLACK_BOT_TOKEN");
           const missingRequiredCredentials = hasMissingRequiredCredentials(
             envKeys,
             (key) => Boolean(envStatusByKey.get(key)?.configured),
           );
-          const configuredCredentialCount = envKeys.filter(
-            (envKey) => envStatusByKey.get(envKey.key)?.configured,
+          const configuredCredentialCount = envKeys.filter((envKey) =>
+            credentialSaved(envKey.key),
           ).length;
           const credentialSummary = envLoading
             ? "Checking saved credentials"
@@ -506,6 +532,7 @@ export function MessagingSetupPanel() {
                       <ConnectionStatus
                         configured={configured}
                         enabled={enabled}
+                        tokenRejected={botTokenRejected}
                       />
                     </div>
                     <p className="mt-1 truncate text-sm text-muted-foreground">
@@ -520,11 +547,13 @@ export function MessagingSetupPanel() {
                   <div className="flex flex-wrap items-center justify-between gap-3 py-3">
                     <div>
                       <p className="text-sm font-medium text-foreground">
-                        {enabled
-                          ? "Messages are flowing"
-                          : configured
-                            ? "Ready to connect"
-                            : "Finish setup to connect"}
+                        {botTokenRejected
+                          ? t("messaging.slackBotToken.rejectedTitle")
+                          : enabled && configured
+                            ? "Messages are flowing"
+                            : configured
+                              ? "Ready to connect"
+                              : "Finish setup to connect"}
                       </p>
                       <p className="mt-0.5 text-xs text-muted-foreground">
                         {envLoading ? (
@@ -533,6 +562,16 @@ export function MessagingSetupPanel() {
                           credentialSummary
                         )}
                       </p>
+                      {botTokenRejected ? (
+                        <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
+                          {botTokenError
+                            ? `${t("messaging.slackBotToken.rejectedReason", {
+                                code: botTokenError,
+                              })} `
+                            : null}
+                          {t("messaging.slackBotToken.rejectedFix")}
+                        </p>
+                      ) : null}
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       {platform.id === "telegram" && configured ? (
@@ -931,9 +970,22 @@ export function MessagingSetupPanel() {
                             <p className="text-xs text-muted-foreground">
                               {legacyEnvKeys[0]?.helpText}
                             </p>
+                            {sharedBotTokenRejected ? (
+                              <p className="text-xs text-muted-foreground">
+                                {botTokenError
+                                  ? `${t(
+                                      "messaging.slackBotToken.rejectedReason",
+                                      {
+                                        code: botTokenError,
+                                      },
+                                    )} `
+                                  : null}
+                                {t("messaging.slackBotToken.sharedRejected")}
+                              </p>
+                            ) : null}
                             {legacyEnvKeys.map((envKey) => {
                               const envStatus = envStatusByKey.get(envKey.key);
-                              const isConfigured = !!envStatus?.configured;
+                              const isConfigured = credentialSaved(envKey.key);
                               const helpText =
                                 envKey.helpText ?? envStatus?.helpText;
                               const label =
@@ -951,9 +1003,21 @@ export function MessagingSetupPanel() {
                                     </div>
                                     <StatusPill
                                       tone={
-                                        isConfigured ? "success" : "neutral"
+                                        isConfigured && legacyBotTokenRejected
+                                          ? "warning"
+                                          : isConfigured
+                                            ? "success"
+                                            : "neutral"
                                       }
-                                      label={isConfigured ? "Saved" : "Not set"}
+                                      label={
+                                        isConfigured && legacyBotTokenRejected
+                                          ? t(
+                                              "messaging.slackBotToken.rejected",
+                                            )
+                                          : isConfigured
+                                            ? "Saved"
+                                            : "Not set"
+                                      }
                                     />
                                   </div>
                                   {!isConfigured ? (
@@ -974,8 +1038,7 @@ export function MessagingSetupPanel() {
                               );
                             })}
                             {legacyEnvKeys.some(
-                              (envKey) =>
-                                !envStatusByKey.get(envKey.key)?.configured,
+                              (envKey) => !credentialSaved(envKey.key),
                             ) ? (
                               <>
                                 {credentialScope.canChoose &&

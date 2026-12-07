@@ -1,6 +1,7 @@
-import { forwardRef, type ComponentType, type Ref } from "react";
+import { forwardRef, useMemo, type ComponentType, type Ref } from "react";
 
-import { useDesignSystemComponent } from "./context.js";
+import { agentKitBaseUiComponents } from "./agentkit-base-ui.js";
+import { useAgentKitControls, useDesignSystemComponent } from "./context.js";
 import { defaultDesignSystemComponents } from "./default-adapter.js";
 import { DesignSystemErrorBoundary } from "./error-boundary.js";
 import type {
@@ -26,6 +27,14 @@ import type {
   TooltipProps,
 } from "./types.js";
 
+function useBaseUiComponent<Props extends object>(
+  name: DesignSystemComponentName,
+): ComponentType<Props> | undefined {
+  const controls = useAgentKitControls();
+  if (controls !== "base-ui") return undefined;
+  return agentKitBaseUiComponents[name] as ComponentType<Props> | undefined;
+}
+
 function createComponent<Props extends object>(
   name: DesignSystemComponentName,
   DefaultComponent: ComponentType<Props>,
@@ -34,7 +43,9 @@ function createComponent<Props extends object>(
     const CustomComponent = useDesignSystemComponent(name) as
       | ComponentType<Props>
       | undefined;
-    const fallback = <DefaultComponent {...props} />;
+    const BaseUiComponent = useBaseUiComponent<Props>(name);
+    const Fallback = BaseUiComponent ?? DefaultComponent;
+    const fallback = <Fallback {...props} />;
     if (
       !CustomComponent ||
       CustomComponent === DefaultComponent ||
@@ -71,11 +82,17 @@ function createRefForwardingComponent<
     const CustomComponent = useDesignSystemComponent(name) as
       | ComponentType<Props>
       | undefined;
-    const mergedProps = {
-      ...props,
-      elementRef: mergeElementRefs([ref, props.elementRef]),
-    } as Props;
-    const fallback = <DefaultComponent {...mergedProps} />;
+    const BaseUiComponent = useBaseUiComponent<Props>(name);
+    const Fallback = BaseUiComponent ?? DefaultComponent;
+    // A new ref callback on every render makes React detach and reattach the
+    // element each commit; a Radix anchor that stores the element in state then
+    // updates during commit until React aborts with a maximum update depth error.
+    const elementRef = useMemo(
+      () => mergeElementRefs([ref, props.elementRef]),
+      [ref, props.elementRef],
+    );
+    const mergedProps = { ...props, elementRef } as Props;
+    const fallback = <Fallback {...mergedProps} />;
     if (
       !CustomComponent ||
       CustomComponent === DefaultComponent ||

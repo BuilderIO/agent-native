@@ -4,6 +4,11 @@ import type {
   DocumentPropertyValue,
 } from "../shared/api.js";
 import {
+  builderBlocksHashWithEditorDefaults,
+  builderEntryBlocks,
+  type BuilderContentEntry,
+} from "../shared/builder-mdx.js";
+import {
   BUILDER_CMS_BODY_BASELINE_KEYS,
   BUILDER_CMS_BODY_BLOCK_COUNT_KEY,
   BUILDER_CMS_BODY_BLOCKS_HASH_KEY,
@@ -402,10 +407,10 @@ function publicationIntentAfterRead(args: {
 export function builderCmsBodyStillSavedOver(
   changes: BuilderCmsUnpublishedChanges,
   builderValues: Record<string, DocumentPropertyValue>,
+  builderRawEntry?: BuilderContentEntry,
 ): boolean {
   if (!hasBodyRecord(changes)) return false;
-  const hash = builderValues[BUILDER_CMS_BODY_BLOCKS_HASH_KEY];
-  const readHash = typeof hash === "string" && hash ? hash : null;
+  const readHash = readBlocksHash(builderValues);
   // A read without the body says nothing about it; an empty one does.
   if (!readHash && builderValues[BUILDER_CMS_BODY_BLOCK_COUNT_KEY] !== 0) {
     return true;
@@ -413,10 +418,33 @@ export function builderCmsBodyStillSavedOver(
   if (readHash ? readHash === changes.liveBlocksHash : changes.liveBodyEmpty) {
     return true;
   }
+  if (liveBodyHashedWithEditorDefaults(changes, readHash, builderRawEntry)) {
+    return true;
+  }
   const recordedEpoch = epochMs(changes.liveBodyLastUpdated);
   return (
     recordedEpoch !== null &&
     epochMs(builderValues.lastUpdated) === recordedEpoch
+  );
+}
+
+function readBlocksHash(builderValues: Record<string, DocumentPropertyValue>) {
+  const hash = builderValues[BUILDER_CMS_BODY_BLOCKS_HASH_KEY];
+  return typeof hash === "string" && hash ? hash : null;
+}
+
+function liveBodyHashedWithEditorDefaults(
+  changes: BuilderCmsUnpublishedChanges,
+  readHash: string | null,
+  builderRawEntry: BuilderContentEntry | undefined,
+) {
+  return (
+    !!readHash &&
+    !!builderRawEntry &&
+    !!changes.liveBlocksHash &&
+    readHash !== changes.liveBlocksHash &&
+    builderBlocksHashWithEditorDefaults(builderEntryBlocks(builderRawEntry)) ===
+      changes.liveBlocksHash
   );
 }
 
@@ -459,6 +487,7 @@ interface KeepingUnpublishedChangesArgs {
    * row's copies are from before Content's save.
    */
   builderValues?: Record<string, DocumentPropertyValue>;
+  builderRawEntry?: BuilderContentEntry;
 }
 
 function sourceValuesKeepingUnpublishedChanges(
@@ -536,7 +565,13 @@ function sourceValuesKeepingUnpublishedChanges(
   }
   const bodyKept = readPredatesSave
     ? hasBodyRecord(recorded)
-    : builderCmsBodyStillSavedOver(recorded, builder);
+    : builderCmsBodyStillSavedOver(recorded, builder, args.builderRawEntry);
+  const readHash = readBlocksHash(builder);
+  const liveBlocksHash =
+    !readPredatesSave &&
+    liveBodyHashedWithEditorDefaults(recorded, readHash, args.builderRawEntry)
+      ? readHash
+      : recorded.liveBlocksHash;
   if (bodyKept) {
     for (const key of BUILDER_CMS_BODY_BASELINE_KEYS) {
       const kept = ownValue(existing, key);
@@ -549,9 +584,7 @@ function sourceValuesKeepingUnpublishedChanges(
     ...(recorded.liveLastUpdated !== undefined
       ? { liveLastUpdated: recorded.liveLastUpdated }
       : {}),
-    ...(bodyKept && recorded.liveBlocksHash
-      ? { liveBlocksHash: recorded.liveBlocksHash }
-      : {}),
+    ...(bodyKept && liveBlocksHash ? { liveBlocksHash } : {}),
     ...(bodyKept && recorded.liveBodyEmpty ? { liveBodyEmpty: true } : {}),
     ...(bodyKept && recorded.liveBodyLastUpdated !== undefined
       ? { liveBodyLastUpdated: recorded.liveBodyLastUpdated }

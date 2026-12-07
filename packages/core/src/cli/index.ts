@@ -7,6 +7,8 @@ import os from "os";
 import path from "path";
 import { fileURLToPath } from "url";
 
+import crossSpawn from "cross-spawn";
+
 import {
   clearAgentNativeNitroPresetMarker,
   resolveAgentNativeNitroPreset,
@@ -40,6 +42,7 @@ import {
   setCliSentryVersion,
 } from "./sentry-telemetry.js";
 import {
+  classifyCliImportError,
   shouldTrackCliRun,
   telemetryCommandName,
 } from "./telemetry-routing.js";
@@ -189,6 +192,7 @@ process.on("unhandledRejection", (reason: any) => {
 
 function handleScaffoldImportError(err: any): void {
   const msg = err?.message ?? String(err);
+  const classification = classifyCliImportError(err);
   const looksLikeCorruptCache =
     err?.code === "ERR_MODULE_NOT_FOUND" ||
     err?.code === "MODULE_NOT_FOUND" ||
@@ -196,17 +200,19 @@ function handleScaffoldImportError(err: any): void {
     /Cannot find module|tarball|integrity|EINTEGRITY|corrupt|truncated/i.test(
       msg,
     );
-  if (looksLikeCorruptCache) {
+  if (classification.kind === "run-store") {
+    console.error(`\n  ${msg}\n`);
+  } else if (looksLikeCorruptCache) {
     console.error(
       `\n  Failed to load the scaffolder. This usually means an earlier\n  \`npx\` run was interrupted and left a corrupt cache.\n\n  Clear the npx cache and try again:\n    rm -rf ~/.npm/_npx\n    npx @agent-native/core@latest create\n\n  Original error: ${msg}\n`,
     );
   } else {
     console.error(`\n  Failed to load the scaffolder: ${msg}\n`);
   }
-  trackCli("cli.scaffold.import_error", { error: err });
+  trackCli(classification.event, { error: err });
   captureCliException(err, {
     handled: false,
-    tags: { source: "scaffold-import" },
+    tags: { source: classification.source },
   });
   reportToSentryAndExit(1, err);
 }
@@ -232,19 +238,52 @@ function findViteJsEntry(): string | null {
 }
 
 function findTsxBin(): string {
-  const localTsx = path.resolve("node_modules/.bin/tsx");
-  if (fs.existsSync(localTsx)) return localTsx;
-  return "tsx";
+  return findBinUpwards("tsx") ?? "tsx";
 }
 
-function findTypeScriptCompilerBin(): string {
-  const localTsc = path.resolve("node_modules/.bin/tsc");
-  if (fs.existsSync(localTsc)) return localTsc;
+function findTypeScriptCompilerBin(): string | undefined {
+  const groups =
+    process.platform === "win32"
+      ? [
+          ["tsgo.cmd", "tsgo"],
+          ["tsc.cmd", "tsc"],
+        ]
+      : [["tsgo"], ["tsc"]];
+  for (const names of groups) {
+    const found = findBinUpwards(names);
+    if (found) return found;
+  }
+  return undefined;
+}
 
-  const localTsgo = path.resolve("node_modules/.bin/tsgo");
-  if (fs.existsSync(localTsgo)) return localTsgo;
-
-  return "tsc";
+function runTypeScriptCompiler(args: string[]): void {
+  const compiler = findTypeScriptCompilerBin();
+  if (process.platform === "win32" && args.some((arg) => /[\r\n]/.test(arg))) {
+    throw new Error(
+      "Cannot run the TypeScript compiler with a newline in an argument on Windows.",
+    );
+  }
+  run(compiler ?? "tsc", args, {
+    shell: false,
+    spawnProcess: process.platform === "win32" ? crossSpawn.spawn : spawn,
+    onError: (error) => {
+      if (error.code === "ENOENT") {
+        console.error(error.message);
+        console.error(
+          "Could not execute TypeScript compiler; check that TypeScript and its interpreter are installed.",
+        );
+        process.exit(1);
+      }
+      if (error.code === "EACCES") {
+        console.error(error.message);
+        console.error(
+          "Permission denied while executing the TypeScript compiler. Check executable and directory permissions, the compiler location on PATH, and mount options such as noexec.",
+        );
+        process.exit(1);
+      }
+      throw error;
+    },
+  });
 }
 
 function isReactRouterFramework(): boolean {
@@ -326,10 +365,7 @@ function isWorkspaceRoot(): boolean {
   if (!fs.existsSync(pkgPath)) return false;
   try {
     const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
-    return (
-      typeof pkg?.["agent-native"]?.workspaceCore === "string" &&
-      fs.existsSync(path.resolve("apps"))
-    );
+    return typeof pkg?.["agent-native"]?.workspaceCore === "string";
   } catch {
     return false;
   }
@@ -378,9 +414,16 @@ function run(
     stdio?: "inherit" | "pipe";
     env?: NodeJS.ProcessEnv;
     shell?: boolean;
+    onError?: (error: NodeJS.ErrnoException) => void;
+    spawnProcess?: typeof spawn;
   },
 ) {
-  const child = spawn(cmd, cmdArgs, cliSpawnOptions(opts));
+  const child = (opts?.spawnProcess ?? spawn)(
+    cmd,
+    cmdArgs,
+    cliSpawnOptions(opts),
+  );
+  if (opts?.onError) child.on("error", opts.onError);
   child.on("exit", (code, signal) => process.exit(childExitCode(code, signal)));
   for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"] as const) {
     process.on(sig, () => {
@@ -749,7 +792,7 @@ switch (command) {
         process.exit((error as { status?: number | null }).status ?? 1);
       }
     }
-    run(findTypeScriptCompilerBin(), ["--noEmit", ...args]);
+    runTypeScriptCompiler(["--noEmit", ...args]);
     break;
   }
 
@@ -1057,6 +1100,26 @@ switch (command) {
     break;
   }
 
+  case "netlify-deploy": {
+    import("./netlify-deploy.js")
+      .then((m) => m.runNetlifyDeploy(args))
+      .catch((err) => {
+        console.error("Netlify deploy failed:", err?.message ?? err);
+        process.exit(1);
+      });
+    break;
+  }
+
+  case "builder-import": {
+    import("./builder-import.js")
+      .then((m) => m.runBuilderImport(args))
+      .catch((err) => {
+        console.error("Builder import failed:", err?.message ?? err);
+        process.exit(1);
+      });
+    break;
+  }
+
   case "amplify-stream": {
     import("./amplify-stream.js")
       .then((m) => m.runAmplifyStream(args))
@@ -1123,6 +1186,16 @@ switch (command) {
   case "audit-agent-web": {
     import("./audit-agent-web.js")
       .then((m) => m.runAuditAgentWeb(args))
+      .catch((err) => {
+        console.error(err?.message ?? err);
+        process.exit(1);
+      });
+    break;
+  }
+
+  case "capture-evidence": {
+    import("./capture-evidence.js")
+      .then((m) => m.runCaptureEvidence(args))
       .catch((err) => {
         console.error(err?.message ?? err);
         process.exit(1);
@@ -1242,6 +1315,17 @@ Usage:
   agent-native workspace-dev    Start the multi-app workspace gateway
   agent-native deploy           Build & deploy every app in the workspace to
                                 a single origin (your-agents.com/<app>/*)
+  agent-native netlify-deploy   Zip workspace functions deterministically and
+                                run 'netlify deploy', so unchanged functions
+                                are not re-uploaded
+  agent-native builder-import [dir]
+                                ZIP an app (git-ignored files and .env left
+                                out) and create a Builder project from it.
+                                Signs in to Builder in the browser, or uses
+                                BUILDER_PERSONAL_ACCESS_TOKEN with --space
+                                <id>. --as-is skips the port to the
+                                agent-native starter (no Publish); --dry-run
+                                lists what would be sent.
   agent-native amplify-stream   Build a Nitro streaming Lambda and connect it
                                 to an AWS Amplify branch
   agent-native setup-agents     Create symlinks for all agent tools
@@ -1275,6 +1359,10 @@ Usage:
                                 unless --apply; --builds also selects build/,
                                 dist/, .output/ and .netlify bundles.
   agent-native audit-agent-web  Audit a public URL for agent-readable surfaces
+  agent-native capture-evidence Capture bounded evidence of a page effect in one
+                                browser session (viewports, geometry, motion,
+                                GPU facts, source slices) into a manifest.
+                                Run with --help for options.
   agent-native eval [pattern]   Run the app's evals (**/*.eval.ts, evals/*.ts)
                                 and exit non-zero if any scores below its
                                 threshold. A CI deploy gate. --json for CI,

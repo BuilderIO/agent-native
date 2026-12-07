@@ -10,11 +10,13 @@ import { runWithRequestContext } from "../server/request-context.js";
 import { mcpToolsToActionEntries } from "./index.js";
 import {
   McpClientManager,
+  mcpToolCallWasNotSent,
   fetchMcpOriginBound,
   parseMcpToolName,
   MCP_TOOL_PREFIX,
 } from "./manager.js";
 import { InvalidMcpHeaderConfigurationError } from "./remote-store.js";
+import { allowDesktopChildComputerMcpLoopback } from "./remote-url.js";
 
 type FakeTool = {
   name: string;
@@ -377,6 +379,86 @@ describe("McpClientManager", () => {
       await mgr.stop();
     },
   );
+
+  describe("in a packaged Desktop run", () => {
+    const bridgeOrigin = "http://127.0.0.1:43123";
+
+    beforeEach(() => {
+      vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+      vi.stubEnv("NODE_ENV", "test");
+      vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
+      vi.stubEnv(
+        "AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL",
+        `${bridgeOrigin}/mcp`,
+      );
+      vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", "x".repeat(43));
+      allowDesktopChildComputerMcpLoopback(true);
+    });
+
+    afterEach(() => {
+      allowDesktopChildComputerMcpLoopback(false);
+    });
+
+    async function fetchThroughManager(origin: string): Promise<unknown> {
+      const mgr = new McpClientManager({
+        servers: { computer: { type: "http", url: `${origin}/mcp` } },
+      });
+      await mgr.start();
+      try {
+        const transport = fakeClients[0]?.getTransport() as
+          | FakeHttp
+          | undefined;
+        const fetchImpl = transport?.fetchImpl;
+        if (!fetchImpl) throw new Error("No HTTP MCP transport was created");
+        return await fetchImpl(`${origin}/mcp`);
+      } finally {
+        await mgr.stop();
+      }
+    }
+
+    it("reaches the computer bridge origin Desktop handed the run", async () => {
+      await expect(fetchThroughManager(bridgeOrigin)).resolves.toHaveProperty(
+        "status",
+        204,
+      );
+    });
+
+    it.each(["http://127.0.0.1:43124", "http://localhost:43123"])(
+      "keeps blocking %s",
+      async (origin) => {
+        await expect(fetchThroughManager(origin)).rejects.toThrow(
+          "SSRF blocked",
+        );
+      },
+    );
+
+    it("keeps blocking the bridge origin in a hosted runtime", async () => {
+      vi.stubEnv("NETLIFY", "true");
+      await expect(fetchThroughManager(bridgeOrigin)).rejects.toThrow(
+        "SSRF blocked",
+      );
+    });
+
+    it("keeps blocking the bridge origin in a process Desktop's runner didn't start", async () => {
+      allowDesktopChildComputerMcpLoopback(false);
+      await expect(fetchThroughManager(bridgeOrigin)).rejects.toThrow(
+        "SSRF blocked",
+      );
+    });
+
+    it("doesn't follow a bridge redirect to localhost on the same port", async () => {
+      vi.mocked(globalThis.fetch).mockResolvedValueOnce(
+        new Response(null, {
+          status: 307,
+          headers: { location: "http://localhost:43123/mcp" },
+        }),
+      );
+      await expect(fetchThroughManager(bridgeOrigin)).rejects.toThrow(
+        "MCP destination changed origin",
+      );
+      expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+    });
+  });
 
   it("keeps first-party metadata from expanding private MCP fetch access", async () => {
     const origin = "https://10.0.0.8";
@@ -1007,6 +1089,38 @@ describe("McpClientManager", () => {
     expect(callImpl).toHaveBeenCalledWith("mutate", args);
   });
 
+  it("marks refusals raised before sending, and only those, as not sent", async () => {
+    serverFixtures["marked-bin"] = {
+      tools: [{ name: "mutate" }],
+      callImpl: () => {
+        throw new Error("socket hang up");
+      },
+    };
+    const mgr = new McpClientManager({
+      servers: { marked: { command: "marked-bin" } },
+    });
+    await mgr.start();
+    const outcome = (call: Promise<unknown>) =>
+      call.then(
+        () => "resolved",
+        (error: unknown) => mcpToolCallWasNotSent(error),
+      );
+
+    expect(
+      await outcome(
+        mgr.callTool(
+          "mcp__marked__mutate",
+          {},
+          { authorize: async () => false },
+        ),
+      ),
+    ).toBe(true);
+    expect(await outcome(mgr.callTool("mcp__marked__missing", {}))).toBe(true);
+    expect(await outcome(mgr.callTool("mcp__absent__mutate", {}))).toBe(true);
+    expect(await outcome(mgr.callTool("mcp__marked__mutate", {}))).toBe(false);
+    expect(mcpToolCallWasNotSent(new Error("Not authorized"))).toBe(false);
+  });
+
   it("keeps a call's own authorization when the manager resolver has no policy", async () => {
     const callImpl = vi.fn(() => ({ content: [] }));
     serverFixtures["secured-bin"] = {
@@ -1078,7 +1192,7 @@ describe("McpClientManager", () => {
   it("reconnects once and replays concurrent calls after an HTTP session expires", async () => {
     let calls = 0;
     serverFixtures["http https://93.184.216.34/mcp"] = {
-      tools: [{ name: "ping" }],
+      tools: [{ name: "ping", annotations: { readOnlyHint: true } }],
       callImpl: () => {
         calls += 1;
         if (calls <= 2) {
@@ -1115,7 +1229,7 @@ describe("McpClientManager", () => {
       secondStarted = resolve;
     });
     serverFixtures["http https://93.184.216.34/mcp"] = {
-      tools: [{ name: "ping" }],
+      tools: [{ name: "ping", annotations: { readOnlyHint: true } }],
       callImpl: async () => {
         calls += 1;
         if (calls === 1) {
@@ -1204,7 +1318,11 @@ describe("McpClientManager", () => {
     await mgr.start();
 
     await expect(
-      mgr.callTool("mcp__remote__mutate", { recordId: "record-1" }),
+      mgr.callTool(
+        "mcp__remote__mutate",
+        { recordId: "record-1" },
+        { retryOnDisconnect: true },
+      ),
     ).resolves.toEqual({ content: [{ type: "text", text: "updated" }] });
     expect(authorize).toHaveBeenCalledTimes(2);
     expect(calls).toBe(2);
@@ -1233,7 +1351,11 @@ describe("McpClientManager", () => {
     await mgr.start();
 
     await expect(
-      mgr.callTool("mcp__remote__mutate", { recordId: "record-1" }),
+      mgr.callTool(
+        "mcp__remote__mutate",
+        { recordId: "record-1" },
+        { retryOnDisconnect: true },
+      ),
     ).rejects.toMatchObject({ name: "ForbiddenError", statusCode: 403 });
     expect(authorize).toHaveBeenCalledTimes(2);
     expect(calls).toBe(1);
@@ -1602,13 +1724,13 @@ describe("McpClientManager", () => {
 
   it("does not replay an expired request onto a reconfigured server", async () => {
     serverFixtures["http https://old.example.com/mcp"] = {
-      tools: [{ name: "ping" }],
+      tools: [{ name: "ping", annotations: { readOnlyHint: true } }],
       callImpl: () => {
         throw Object.assign(new Error("session expired"), { status: 404 });
       },
     };
     serverFixtures["http https://new.example.com/mcp"] = {
-      tools: [{ name: "ping" }],
+      tools: [{ name: "ping", annotations: { readOnlyHint: true } }],
       callImpl: () => ({ content: [{ type: "text", text: "new" }] }),
     };
     const mgr = new McpClientManager({
@@ -1953,6 +2075,39 @@ describe("McpClientManager", () => {
     } finally {
       FakeClient.prototype.connect = origConnect;
       vi.useRealTimers();
+    }
+  });
+
+  it("abandons a stalled connect and closes its transport when the caller aborts", async () => {
+    const origConnect = FakeClient.prototype.connect;
+    FakeClient.prototype.connect = async function (transport: FakeTransport) {
+      await origConnect.call(this, transport);
+      await new Promise(() => {
+        // Intentionally never resolves.
+      });
+    };
+
+    try {
+      const abort = new AbortController();
+      const mgr = new McpClientManager(
+        {
+          servers: {
+            stalled: { type: "http", url: "https://stalled.example.com/mcp" },
+          },
+        },
+        { signal: abort.signal, connectTimeoutMs: 60_000 },
+      );
+      const start = mgr.start();
+      await Promise.resolve();
+      abort.abort(new Error("caller gave up"));
+      await start;
+
+      expect(mgr.connectedServers).toEqual([]);
+      expect(
+        (fakeClients.at(-1)?.getTransport() as FakeHttp | undefined)?.closed,
+      ).toBe(true);
+    } finally {
+      FakeClient.prototype.connect = origConnect;
     }
   });
 

@@ -1,0 +1,26 @@
+name: Fetch pull request history
+description: >-
+  Complete a depth-1 pull request checkout with the pull request merge commit's
+  full ancestry and the base branch, blobless, so merge-base and base...head
+  diffs resolve exactly without fetching every branch in the repository.
+  Requires actions/checkout with fetch-depth 1 and filter blob:none to have
+  already run.
+
+runs:
+  using: composite
+  steps:
+    - name: Fetch merge commit ancestry and base branch
+      shell: bash
+      env:
+        PR_BASE_REF: ${{ github.base_ref }}
+        PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        set -euo pipefail
+        git fetch --no-tags --filter=blob:none --depth=2147483647 origin \
+          "$GITHUB_SHA" \
+          "$PR_BASE_SHA" \
+          "+refs/heads/${PR_BASE_REF}:refs/remotes/origin/${PR_BASE_REF}"
+        git merge-base "origin/${PR_BASE_REF}" HEAD > /dev/null
+        git merge-base "$PR_BASE_SHA" "$PR_HEAD_SHA" > /dev/null
+        git rev-parse --verify --quiet HEAD^1 > /dev/null

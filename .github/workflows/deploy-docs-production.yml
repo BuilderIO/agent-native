@@ -8,9 +8,11 @@ on:
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
+      - "packages/actions/**"
       - "packages/agentkit/**"
       - "packages/core/**"
       - "packages/core-corpus/**"
+      - "packages/design-system/**"
       - "packages/docs/**"
       - "packages/recap-cli/**"
       - "packages/toolkit/**"
@@ -161,9 +163,11 @@ jobs:
               "package.json",
               "pnpm-lock.yaml",
               "pnpm-workspace.yaml",
+              "packages/actions/**",
               "packages/agentkit/**",
               "packages/core/**",
               "packages/core-corpus/**",
+              "packages/design-system/**",
               "packages/docs/**",
               "packages/recap-cli/**",
               "packages/toolkit/**",
@@ -575,7 +579,7 @@ jobs:
             core.info(`Handed off current main ${mainSha} to the beta publisher.`);
 
   report:
-    name: Report to #dev-agent-native-alerts
+    name: "Report to #dev-agent-native-alerts"
     needs:
       [
         docs-source-freshness,
@@ -670,7 +674,7 @@ jobs:
 
       - name: Post the change
         if: ${{ steps.change.outputs.text != '' }}
-        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           method: chat.postMessage
           token: ${{ secrets.QA_SLACK_BOT_TOKEN }}
