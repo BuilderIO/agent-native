@@ -97,9 +97,12 @@ describe("processWebContent", () => {
     ).rejects.toThrow("Optional peer linkedom is not installed.");
   });
 
-  it.each(["links", "metadata"] as const)(
+  it.each([
+    ["links", "Links unavailable.\n\nAccess denied"],
+    ["metadata", '{\n  "contentType": "text/html"\n}\n\nAccess denied'],
+  ] as const)(
     "preserves the raw body when HTML parser rejection leaves %s mode without extraction",
-    async (responseMode) => {
+    async (responseMode, expected) => {
       vi.doMock("linkedom/worker", () => ({
         parseHTML: () => {
           throw new Error(
@@ -117,15 +120,12 @@ describe("processWebContent", () => {
         responseMode,
       });
 
-      expect(result).toMatchObject({ content: "Access denied" });
-      const formatted = formatWebContentResult(result);
-      expect(formatted).toContain("Access denied");
-      expect(formatted).not.toContain("showing extracted text");
-      if (responseMode === "links") {
-        expect(result.links).toBeUndefined();
-        expect(formatted).toContain("Links unavailable.");
-        expect(formatted).not.toContain("(none)");
-      }
+      expect(result).toMatchObject({
+        content: "Access denied",
+        rawBodyFallback: true,
+      });
+      expect(result.links).toBeUndefined();
+      expect(formatWebContentResult(result)).toBe(expected);
     },
   );
 
