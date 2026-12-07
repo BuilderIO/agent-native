@@ -38,6 +38,7 @@ import {
 import { runEscapeHotkey } from "../commands/escape-hotkey";
 import { runModeChange } from "../commands/mode-change";
 import { runRequestDarkStyles } from "../commands/request-dark-styles";
+import { runTrackUndoableEdit } from "../commands/track-undoable-edit";
 import {
   clearEditsDiscardedLocalEdits,
   runFencedVisualEditClear,
@@ -174,6 +175,8 @@ export function useEditorModes({
     fileHistoryMutationPendingRef,
     pendingHistoryDirectionsRef,
     replayPendingHistoryRef,
+    historyOrderRef,
+    undoManagerRef,
   } = editorHistory;
   const {
     setRuntimeLayerSnapshotRequest,
@@ -314,6 +317,14 @@ export function useEditorModes({
   const handleRedo = useCallback(
     () => dispatchHistory("redo"),
     [dispatchHistory],
+  );
+  const trackUndoableEdit = useCallback(
+    (edit: () => void) =>
+      runTrackUndoableEdit(
+        { historyOrderRef, undoManagerRef, undo: handleUndo },
+        edit,
+      ),
+    [handleUndo],
   );
 
   const runEditorViewTransition = useCallback((update: () => void) => {
@@ -1526,6 +1537,7 @@ export function useEditorModes({
     overviewCommentPinRequest,
     handleUndo,
     handleRedo,
+    trackUndoableEdit,
     responsiveInteractActive,
     interactLocationEnabled,
     interactRoutePathFor,
