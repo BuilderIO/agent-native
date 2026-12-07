@@ -338,10 +338,12 @@ test("saving a design without a screen explains how to fix it", async ({
     errorCode: "template_requires_screen",
   });
   await expect(
-    page.getByText(
-      "Ajoutez au moins un écran de design avant d’enregistrer un modèle.",
-      { exact: true },
-    ),
+    page
+      .getByRole("region", { name: "Notifications" })
+      .getByText(
+        "Ajoutez au moins un écran de design avant d’enregistrer un modèle.",
+        { exact: true },
+      ),
   ).toBeVisible();
   await expect(dialog).toBeVisible();
 });
