@@ -1,3 +1,4 @@
+import type { H3Event } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../db/ddl-guard.js", () => ({
@@ -7,8 +8,7 @@ vi.mock("../db/ddl-guard.js", () => ({
   ensureTableExists: vi.fn().mockResolvedValue(undefined),
 }));
 
-function cookieEvent(cookie: string): any {
-  // Browsers send the cookie percent-encoded, which `Headers` accepts as-is.
+function cookieEvent(cookie: string): H3Event {
   const headers = new Headers({ host: "localhost", cookie });
   return {
     req: { method: "GET", url: "http://localhost/", headers },
@@ -25,7 +25,7 @@ function cookieEvent(cookie: string): any {
     headers,
     context: {},
     path: "/",
-  };
+  } as unknown as H3Event;
 }
 
 const baGetSession = vi.fn();
@@ -45,6 +45,7 @@ function mockBetterAuth() {
     getBetterAuthSync: vi.fn(() => undefined),
   }));
   vi.doMock("../db/client.js", () => ({
+    getEnclosingTransactionDbExec: () => undefined,
     getDbExec: () => {
       const execute = vi.fn(async () => ({ rows: [] }));
       return {
@@ -60,7 +61,7 @@ function mockBetterAuth() {
     describeDbError: (error: unknown) => String(error),
   }));
   vi.doMock("./framework-request-handler.js", () => ({
-    getH3App: (app: any) => app,
+    getH3App: (app: unknown) => app,
   }));
 }
 
@@ -92,16 +93,15 @@ describe("session lookup with cookies that do not decode to a header value", () 
       mockBetterAuth();
       const errors = vi.spyOn(console, "error").mockImplementation(() => {});
       const { autoMountAuth, getSession } = await import("./auth.js");
-      await autoMountAuth({ use: vi.fn() } as any, {});
+      await autoMountAuth({ use: vi.fn() } as never, {});
 
       await expect(
-        getSession(cookieEvent(`${unsafeCookie}; an_session=session-token`)),
+        getSession(cookieEvent(`${unsafeCookie}; an_session=session%2Dtoken`)),
       ).resolves.toMatchObject({ email: "member@example.com" });
 
       expect(baGetSession).toHaveBeenCalled();
       const headers = baGetSession.mock.calls[0][0].headers as Headers;
       const forwarded = headers.get("cookie") ?? "";
-      // The unsafe cookie is forwarded still encoded, so `Headers` accepts it.
       expect(forwarded).toContain(`_shop_ref=${rawValue}`);
       expect(() => new Headers({ cookie: forwarded })).not.toThrow();
       expect(errors).not.toHaveBeenCalledWith(
