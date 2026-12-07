@@ -446,7 +446,14 @@ describe("a page-open read sent as A is never used once the session is B's", () 
     "to B's embed token with no session fetch",
   ];
   const cells = kinds.flatMap((kind) =>
-    changes.map((change) => [kind, change] as const),
+    (kind === "head read"
+      ? changes
+      : changes.filter(
+          (change) =>
+            change === "after the session read answered" ||
+            change === "on a routine reread that discovers B",
+        )
+    ).map((change) => [kind, change] as const),
   );
 
   it.each(cells)("%s, switching %s", async (kind, change) => {

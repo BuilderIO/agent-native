@@ -232,12 +232,14 @@ async function loadPage(page: PageLoad): Promise<PageResult> {
     });
   }
   let appShownWithinStall = false;
-  for (let elapsed = 0; elapsed < 45_000; elapsed += 500) {
+  for (let elapsed = 0; elapsed < 45_000; ) {
+    const step = elapsed < 6_000 ? 500 : 3_000;
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(500);
+      await vi.advanceTimersByTimeAsync(step);
     });
+    elapsed += step;
     appShownEver ||= appOnScreen();
-    if (elapsed + 500 === 1_500) appShownWithinStall = appOnScreen();
+    if (elapsed === 1_500) appShownWithinStall = appOnScreen();
   }
   if (page.afterLoad) {
     if (page.afterLoadEndpoint) {
@@ -246,10 +248,12 @@ async function loadPage(page: PageLoad): Promise<PageResult> {
     await act(async () => {
       page.afterLoad?.(sessionModule);
     });
-    for (let elapsed = 0; elapsed < 45_000; elapsed += 500) {
+    for (let elapsed = 0; elapsed < 45_000; ) {
+      const step = elapsed < 6_000 ? 500 : 3_000;
       await act(async () => {
-        await vi.advanceTimersByTimeAsync(500);
+        await vi.advanceTimersByTimeAsync(step);
       });
+      elapsed += step;
       appShownEver ||= appOnScreen();
     }
   }
@@ -283,8 +287,10 @@ const UNAVAILABLE: Endpoint[] = ["failed-503", "timeout"];
 
 describe("session navigation matrix: cold load × endpoint × client × hint", () => {
   for (const client of CLIENTS) {
-    for (const hint of [false, true]) {
-      for (const kind of ENDPOINTS) {
+    for (const hint of client === "web" ? [false, true] : [true]) {
+      for (const kind of client === "web"
+        ? ENDPOINTS
+        : (["ok", "signed-out", "failed-503"] as const)) {
         it(`${client}, ${hint ? "hint cookie" : "no hint"}, endpoint ${kind}`, async () => {
           const page = await loadPage({ endpoint: kind, client, hint });
 

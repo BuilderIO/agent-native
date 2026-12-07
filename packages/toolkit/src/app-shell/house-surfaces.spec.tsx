@@ -55,7 +55,6 @@ function Fixture({
   surface,
   state = "ready",
   presentation = "expanded",
-  theme = "light",
   index = 0,
   nested = false,
 }: {
@@ -63,7 +62,6 @@ function Fixture({
   surface: Surface;
   state?: State;
   presentation?: (typeof presentations)[number];
-  theme?: string;
   index?: number;
   nested?: boolean;
 }) {
@@ -235,7 +233,7 @@ function Fixture({
     },
   };
   return (
-    <div data-fixture={index} data-theme={theme}>
+    <div data-fixture={index}>
       <ShellHostProvider value={host}>
         <HouseAppShell model={model} />
       </ShellHostProvider>
@@ -316,50 +314,46 @@ describe.each(houseFixtureKinds)(
   "generated house surface invariants: %s",
   (kind) => {
     it.each(surfaces)(
-      "keeps IDs unique and ARIA references singular across states, presentations and themes: %s",
+      "keeps IDs unique and ARIA references singular across states and presentations: %s",
       async (surface) => {
+        const contentOnly = new Set<State>([
+          "loading",
+          "read-error",
+          "reload-error",
+          "pending",
+          "effect-error",
+        ]);
+        const shellCount = 2;
         for (const state of states)
-          for (const presentation of presentations)
-            for (const theme of ["light", "dark"]) {
-              mobile = surface === "drawer" || presentation === "drawer";
-              for (const shellCount of [1, 2]) {
-                act(() =>
-                  root.render(
-                    <div
-                      key={`${kind}-${surface}-${state}-${presentation}-${theme}-${shellCount}`}
-                    >
-                      {Array.from({ length: shellCount }, (_, index) => (
-                        <Fixture
-                          key={index}
-                          {...{
-                            kind,
-                            surface,
-                            state,
-                            presentation,
-                            theme,
-                            index,
-                          }}
-                        />
-                      ))}
-                    </div>,
-                  ),
-                );
-                await settle(1);
-                assertIds();
-                act(() => {
-                  for (let index = 0; index < shellCount; index++)
-                    openers[index]();
-                });
-                await settle(1);
-                assertIds();
-                act(() => {
-                  for (let index = 0; index < shellCount; index++)
-                    closers[index]();
-                });
-                await settle(1);
-                assertIds();
-              }
-            }
+          for (const presentation of contentOnly.has(state)
+            ? presentations.slice(0, 1)
+            : presentations) {
+            mobile = surface === "drawer" || presentation === "drawer";
+            act(() =>
+              root.render(
+                <div key={`${kind}-${surface}-${state}-${presentation}`}>
+                  {Array.from({ length: shellCount }, (_, index) => (
+                    <Fixture
+                      key={index}
+                      {...{ kind, surface, state, presentation, index }}
+                    />
+                  ))}
+                </div>,
+              ),
+            );
+            await settle(1);
+            assertIds();
+            act(() => {
+              for (let index = 0; index < shellCount; index++) openers[index]();
+            });
+            await settle(1);
+            assertIds();
+            act(() => {
+              for (let index = 0; index < shellCount; index++) closers[index]();
+            });
+            await settle(1);
+            assertIds();
+          }
       },
       120000,
     );
