@@ -1122,9 +1122,11 @@ requested imagery with SVG.
   Mismatched aspect ratios force ugly crops in the browser.
 - **Always write real `alt` text** describing the image's content — never
   leave `alt=""` on a meaningful (non-decorative) image.
-- **Placement is a two-step pass**: when the Assets picker returns a selected
-  asset, preserve its `assetId`, `runId`, and URLs verbatim; call `insert-asset`
-  to place the chosen image, then do one `edit-design` pass (using
+- **Placement is a two-step pass**: after Design `generate-image` or Assets
+  `generate-asset` returns a successful URL, call `insert-asset` with that URL
+  to place it. When the Assets picker returns a selected asset, preserve its
+  `assetId`, `runId`, and URLs verbatim and call `insert-asset` to place the
+  chosen image. Then do one `edit-design` pass (using
   `get-design-snapshot` first) to adjust surrounding layout/spacing if the
   inserted figure doesn't sit flush with the rest of the design.
 - **Vector illustrations stay inline `<svg>`.** When `generate-design`,

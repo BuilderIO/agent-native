@@ -200,7 +200,7 @@ describe("design image generation instructions", () => {
 
   it("falls back to generate-image when Assets is absent and only reports unavailable if neither is discoverable", () => {
     expect(agentChatSource).toMatch(
-      /If no Assets MCP tool is available, use Design's generate-image if it is discoverable; only say image generation is unavailable if neither can be discovered/,
+      /If no Assets MCP tool is available[^.]*generate-image[^.]*discoverable[^.]*only say image generation is unavailable if neither/,
     );
     expect(agentChatSource).not.toMatch(
       /Assets is not connected for this organization: say so/,
@@ -231,6 +231,21 @@ describe("design image generation instructions", () => {
     expect(text).toContain("generate-image");
     expect(text).toContain("generate-asset");
     expect(text).not.toContain("ordinary chat");
+  });
+
+  it("directs both generation paths and picker results to insert-asset in the skill", () => {
+    const placement = skillImagery
+      .slice(
+        skillImagery.indexOf("**Placement is a two-step pass**"),
+        skillImagery.indexOf("**Vector illustrations stay inline"),
+      )
+      .replace(/\s+/g, " ");
+    expect(placement).toMatch(
+      /`generate-image`[^]*`generate-asset`[^]*successful URL[^]*call `insert-asset`/,
+    );
+    expect(placement).toMatch(
+      /Assets picker returns[^]*preserve its `assetId`, `runId`, and URLs verbatim/,
+    );
   });
 
   it("separates photographic imagery from utility UI and vector art", () => {
