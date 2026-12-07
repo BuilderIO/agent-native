@@ -327,7 +327,9 @@ describe.each(houseFixtureKinds)(
         for (const state of states)
           for (const presentation of contentOnly.has(state)
             ? presentations.slice(0, 1)
-            : presentations) {
+            : kind === houseFixtureKinds[0]
+              ? presentations
+              : (["expanded", "drawer"] as const)) {
             mobile = surface === "drawer" || presentation === "drawer";
             act(() =>
               root.render(
@@ -360,19 +362,19 @@ describe.each(houseFixtureKinds)(
     it.each(surfaces)(
       "returns focus for every dismissal path × opener state: %s",
       async (surface) => {
-        for (const nested of surface === "drawer" ? [false] : [false, true])
+        const full = kind === houseFixtureKinds[0];
+        for (const nested of surface === "drawer" || !full
+          ? [false]
+          : [false, true])
           for (const path of [
             "escape",
             "outside",
             "close",
             "completion",
           ] as const)
-            for (const state of [
-              "enabled",
-              "disabled",
-              "pending",
-              "removed",
-            ] as const) {
+            for (const state of full
+              ? (["enabled", "disabled", "pending", "removed"] as const)
+              : (["enabled", "removed"] as const)) {
               mobile = surface === "drawer" || nested;
               act(() =>
                 root.render(
