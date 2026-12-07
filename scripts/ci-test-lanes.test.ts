@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   assertFullCoverage,
+  assertVisualTestPackages,
   catalogContractAppsForChangedPaths,
   catalogContractCoreSpecs,
   cliEntryCoreSpecs,
@@ -22,6 +23,35 @@ import {
 
 const pkgs = (...entries: Array<[string, number]>) =>
   entries.map(([name, files]) => ({ name, files }));
+
+test("visual filters require all component suites and preserve Toolkit sharding", () => {
+  const packages = pkgs(
+    ["@agent-native/design-system", 20],
+    ["@agent-native/design-system-react", 1],
+    ["@agent-native/toolkit", 880],
+  );
+  const filters = packages.map(({ name }) => name);
+  assertVisualTestPackages(filters, packages);
+  assert.throws(
+    () => assertVisualTestPackages(filters, packages.slice(1)),
+    /Missing shared visual test package/,
+  );
+  assertVisualTestPackages(["...{packages/toolkit}"], []);
+  const minimums = new Map([["@agent-native/toolkit", 2]]);
+  const lanes = partitionTargetedWeighted(
+    packages.map((pkg) => ({
+      ...pkg,
+      shardable: pkg.name === "@agent-native/toolkit",
+    })),
+    3,
+    0,
+    "changed",
+    [],
+    minimums,
+  );
+  assertFullCoverage(lanes, packages, false, minimums);
+  assert.equal(lanes.length, 3);
+});
 
 test("gives a package a core shard would push past a fair share its own lane", () => {
   const rest = pkgs(["design", 850], ["a", 400], ["b", 300], ["c", 200]);
