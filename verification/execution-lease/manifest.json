@@ -78,7 +78,7 @@
     }
   ],
   "coverage": {
-    "syncCommit": "d36198c8dcb738ed1b52f6bd3052b5523ba3b8cb",
+    "syncCommit": "9841d1e783a544fac1e1dc2d635fba9a9ee9d25b",
     "code": [
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -280,7 +280,7 @@
       {
         "file": "packages/core/src/action.ts",
         "name": "actionCallIntent",
-        "sha256": "e1366efb9b5e318cb256b5569ef960cd85b847cd7808501c9ba4809b28586c85"
+        "sha256": "415c8abd8a05bc924a418c5667e7ef7cbece773abc5c39bcd9cb2c6c84840279"
       },
       {
         "file": "packages/core/src/action.ts",
