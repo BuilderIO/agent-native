@@ -765,6 +765,8 @@ const messages: ToolkitAgentChatTranslation = {
     "توقفت قبل تكرار إجراء الكتابة لأن محاولة سابقة ربما حفظت تغييرات بالفعل ولم أتمكن من تأكيد النتيجة. تحقق مما تم حفظه قبل إعادة المحاولة.",
   "errorMessages.runUnverified":
     "فقدت هذه المحادثة تتبّع الوكيل، وقد يكون لا يزال قيد التشغيل. أعد التحميل لرؤية تقدّمه.",
+  "errorMessages.credentialStoreLookupFailed":
+    "تعذّرت قراءة الاتصالات المحفوظة لديك. أعد ربط الاتصال إذا استمرت المشكلة.",
   "errorMessages.runSignedOut":
     "لقد سجّلت الخروج، لذا لا يمكن لهذه المحادثة متابعة الوكيل. سجّل الدخول مجددًا، ثم أعد التحميل.",
   "errorMessages.malformedRequestAttachment":

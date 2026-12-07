@@ -762,6 +762,8 @@ const messages: ToolkitAgentChatTranslation = {
     "이전 시도에서 이미 변경 사항이 저장되었을 수 있고 결과를 확인할 수 없어 쓰기 작업을 반복하기 전에 중단했습니다. 다시 시도하기 전에 저장된 내용을 확인하세요.",
   "errorMessages.runUnverified":
     "이 채팅에서 에이전트를 더 이상 추적할 수 없습니다. 에이전트가 아직 실행 중일 수 있습니다. 새로고침하여 진행 상황을 확인하세요.",
+  "errorMessages.credentialStoreLookupFailed":
+    "저장된 연결을 읽을 수 없습니다. 문제가 계속되면 연결을 다시 설정하세요.",
   "errorMessages.runSignedOut":
     "로그아웃되어 이 채팅에서 에이전트를 추적할 수 없습니다. 다시 로그인한 후 새로고침하세요.",
   "errorMessages.malformedRequestAttachment":

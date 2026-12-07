@@ -719,6 +719,8 @@ const messages: ToolkitAgentChatTranslation = {
     "由于之前的尝试可能已经保存了更改，而我无法确认结果，因此我在再次执行写入操作前停止了。请先检查已保存的内容，再重试。",
   "errorMessages.runUnverified":
     "此对话已无法跟踪智能体，它可能仍在运行。请刷新以查看进度。",
+  "errorMessages.credentialStoreLookupFailed":
+    "无法读取您保存的连接。如果问题仍然存在，请重新连接。",
   "errorMessages.runSignedOut":
     "您已退出登录，因此此对话无法跟踪智能体。请重新登录，然后刷新。",
   "errorMessages.malformedRequestAttachment":

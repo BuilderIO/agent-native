@@ -768,6 +768,8 @@ const messages = {
     "I stopped before running a write action again because an earlier attempt may have already saved changes and I could not confirm the result. Check what was saved before retrying.",
   "errorMessages.runUnverified":
     "This chat lost track of the agent, which may still be running. Reload to see its progress.",
+  "errorMessages.credentialStoreLookupFailed":
+    "Could not read your saved connections. Reconnect the connection if the issue continues.",
   "errorMessages.runSignedOut":
     "You're signed out, so this chat can't follow the agent. Sign in again, then reload.",
   "errorMessages.malformedRequestAttachment":

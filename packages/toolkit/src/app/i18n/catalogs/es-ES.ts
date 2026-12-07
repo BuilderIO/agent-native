@@ -1513,6 +1513,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Me detuve antes de repetir una acción de escritura porque un intento anterior podría haber guardado cambios y no pude confirmar el resultado. Comprueba qué se guardó antes de volver a intentarlo.",
   "errorMessages.runUnverified":
     "Este chat perdió el rastro del agente, que puede seguir ejecutándose. Recarga para ver su progreso.",
+  "errorMessages.credentialStoreLookupFailed":
+    "No se pudieron leer tus conexiones guardadas. Vuelve a conectar la conexión si el problema continúa.",
   "errorMessages.runSignedOut":
     "Cerraste sesión, así que este chat no puede seguir al agente. Vuelve a iniciar sesión y recarga.",
   "errorMessages.malformedRequestAttachment":

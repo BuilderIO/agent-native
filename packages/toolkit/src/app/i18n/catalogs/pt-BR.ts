@@ -1499,6 +1499,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Parei antes de repetir uma ação de gravação porque uma tentativa anterior pode já ter salvo alterações e não consegui confirmar o resultado. Verifique o que foi salvo antes de tentar novamente.",
   "errorMessages.runUnverified":
     "Este chat perdeu o acompanhamento do agente, que ainda pode estar em execução. Recarregue para ver o progresso.",
+  "errorMessages.credentialStoreLookupFailed":
+    "Não foi possível ler suas conexões salvas. Reconecte a conexão se o problema continuar.",
   "errorMessages.runSignedOut":
     "Você saiu da sua conta, então este chat não consegue acompanhar o agente. Entre novamente e recarregue.",
   "errorMessages.malformedRequestAttachment":
