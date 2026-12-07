@@ -54,14 +54,14 @@ const PIXEL_PNG = Buffer.from(
 
 async function openRunningApp(
   page: Page,
-  options: { largeImageBytes?: number } = {},
+  options: { largeImageBytes?: number; path?: string; part?: boolean } = {},
 ): Promise<Frame> {
   await page.route(`${RUNNING_APP}/**`, (route) => {
     const path = new URL(route.request().url()).pathname;
     if (path === "/app.css") {
       return route.fulfill({
         contentType: "text/css",
-        body: ".card{padding:24px;background:url(/dot.png)}",
+        body: ".card{padding:24px;background:url(/dot.png)} .part{background-color:var(--brand-9);padding:var(--_private)}",
       });
     }
     if (path === "/dot.png") {
@@ -75,7 +75,11 @@ async function openRunningApp(
     }
     return route.fulfill({
       contentType: "text/html",
-      body: `<!doctype html><html><head><link rel="stylesheet" href="/app.css"></head><body><div id="card" class="card">Card</div><img src="/dot.png" alt="">${
+      body: `<!doctype html><html><head><link rel="stylesheet" href="/app.css"></head><body><div id="card" class="card" data-source-file="src/Card.tsx" data-source-line="12" data-source-column="5">Card</div><img src="/dot.png" alt="">${
+        options.part
+          ? '<button class="part" data-variant="soft" data-source-file="src/Part.tsx" data-source-line="3" data-source-column="1">Part</button>'
+          : ""
+      }${
         options.largeImageBytes ? '<img src="/large.png" alt="">' : ""
       }${INTERACT_CAPTURE_BRIDGE_SCRIPT}</body></html>`,
     });
@@ -83,7 +87,7 @@ async function openRunningApp(
   await page.route("http://editor.test/", (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: `<!doctype html><html><body><script>window.__messages = []; window.addEventListener("message", (e) => { if (e.source === document.querySelector("iframe").contentWindow) window.__messages.push(e.data); });</script><iframe style="width:800px;height:600px" src="${RUNNING_APP}/"></iframe></body></html>`,
+      body: `<!doctype html><html><body><script>window.__messages = []; window.addEventListener("message", (e) => { if (e.source === document.querySelector("iframe").contentWindow) window.__messages.push(e.data); });</script><iframe style="width:800px;height:600px" src="${RUNNING_APP}${options.path ?? "/"}"></iframe></body></html>`,
     }),
   );
   await page.goto("http://editor.test/");
@@ -203,6 +207,87 @@ describe("interact capture bridge", () => {
     expect(html).not.toContain("/app.css");
     expect(html).not.toContain('src="/dot.png"');
     expect(html).not.toContain("data-agent-native-export-resource-failures");
+    await page.close();
+  });
+
+  it("reports a running app's page, state and each element's code location when asked", async () => {
+    const page = await browser.newPage();
+    await openRunningApp(page, { path: "/?an-state=empty&tab=open" });
+    await waitForMessage(page, INTERACT_READY);
+    await post(page, {
+      type: INTERACT_CAPTURE,
+      requestId: 5,
+      mode: "page",
+      codeLocations: true,
+    });
+    const result = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    const app = result.app as {
+      location: unknown;
+      elements: Record<string, { anchor: unknown }>;
+    };
+    expect(app.location).toEqual({
+      route: "/?tab=open",
+      state: "empty",
+      width: 800,
+    });
+    expect(Object.values(app.elements)).toContainEqual({
+      anchor: { file: "src/Card.tsx", line: 12, column: 5 },
+    });
+    await post(page, { type: INTERACT_CAPTURE, requestId: 6, mode: "page" });
+    await page.waitForFunction(() =>
+      (
+        window as unknown as { __messages: Array<{ requestId?: number }> }
+      ).__messages.some((message) => message.requestId === 6),
+    );
+    expect(
+      itemAt(await messages(page, INTERACT_CAPTURE_RESULT), -1),
+    ).not.toHaveProperty("app");
+    await post(page, {
+      type: "agent-native:review-anchor-at-point",
+      correlationId: "pin-1",
+      x: 30,
+      y: 30,
+      withSourceAnchor: true,
+    });
+    expect(
+      await waitForMessage(page, "agent-native:review-anchor-at-point-result"),
+    ).toMatchObject({
+      correlationId: "pin-1",
+      sourceAnchor: { file: "src/Card.tsx", line: 12, column: 5 },
+    });
+    await post(page, {
+      type: "agent-native:review-source-elements",
+      correlationId: "elements-1",
+    });
+    const found = await waitForMessage(
+      page,
+      "agent-native:review-source-elements-result",
+    );
+    expect(
+      Object.values(found.elements as Record<string, object>),
+    ).toContainEqual({
+      anchor: { file: "src/Card.tsx", line: 12, column: 5 },
+    });
+    await page.close();
+  });
+
+  it("records a part's variant and the tokens its styles read, and no private ones", async () => {
+    const page = await browser.newPage();
+    await openRunningApp(page, { part: true });
+    await waitForMessage(page, INTERACT_READY);
+    await post(page, {
+      type: INTERACT_CAPTURE,
+      requestId: 7,
+      mode: "page",
+      codeLocations: true,
+    });
+    const result = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    const app = result.app as { elements: Record<string, unknown> };
+    expect(Object.values(app.elements)).toContainEqual({
+      anchor: { file: "src/Part.tsx", line: 3, column: 1 },
+      variant: "soft",
+      tokens: { "background-color": "--brand-9" },
+    });
     await page.close();
   });
 

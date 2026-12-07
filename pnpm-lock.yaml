@@ -6299,6 +6299,9 @@ importers:
       '@jridgewell/trace-mapping':
         specifier: 0.3.31
         version: 0.3.31
+      '@launchdarkly/node-server-sdk':
+        specifier: ^9.13.6
+        version: 9.13.6
       '@noble/hashes':
         specifier: ^2.3.0
         version: 2.3.0

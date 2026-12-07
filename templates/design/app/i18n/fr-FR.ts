@@ -142,6 +142,8 @@ export default {
     labTweaksDescription: "Essayez les ajustements de design avec l’IA.",
     labFullAppBuilding: "Création d’applications complètes",
     labFullAppBuildingDescription:
+      "Essayez de créer des applications fonctionnelles à partir de vos designs.",
+    labFullAppBuildingDescriptionBuilder:
       "Essayez de créer des applications fonctionnelles à partir de vos designs avec Builder.",
     mcpAbout:
       "Connectez Design à Claude, ChatGPT, Cursor ou toute application d’IA compatible avec MCP. Cette application peut alors travailler dans Design pour vous : créer des designs et les modifier. Elle ne voit que ce que vous pouvez voir.",
@@ -1015,6 +1017,43 @@ export default {
       bottomRight: "En bas à droite",
     },
   },
+  anStudioLimit: {
+    daily:
+      "Vous avez utilisé les crédits du jour. Ils sont réinitialisés à {{time}}.",
+    monthly:
+      "Votre espace de travail a utilisé les crédits du mois. Ils sont réinitialisés à {{time}}.",
+    apps: "Vous avez atteint la limite de {{count}} applications. Supprimez-en une pour en créer une autre.",
+  },
+  appRuns: {
+    title: "Tours de l'agent",
+    stop: "Arrêter",
+    merge: "Fusionner dans main",
+    discard: "Abandonner le brouillon",
+    discardWarning:
+      "Les modifications non fusionnées du brouillon sont perdues et un nouveau brouillon repart de main.",
+    cancel: "Annuler",
+    broken:
+      "L'application ne fonctionne plus. Rejeter la dernière modification",
+    reject: "Rejeter",
+    undo: "Demander à l'agent d'annuler ceci",
+    merged: "Fusionné dans main",
+    discarded: "Brouillon abandonné",
+    running: "En cours",
+    completed: "Terminé",
+    failed: "Échec",
+    unconfirmed: "Non confirmé",
+    stopped: "Arrêté",
+    kindPrompt: "Premier prompt",
+    kindBuild: "Build",
+    kindInteractChat: "Chat Interact",
+    kindReject: "Annuler",
+    outsideSelection_one:
+      "L'agent a modifié {{count}} fichier en dehors de votre sélection",
+    outsideSelection_many:
+      "L'agent a modifié {{count}} fichiers en dehors de votre sélection",
+    outsideSelection_other:
+      "L'agent a modifié {{count}} fichiers en dehors de votre sélection",
+  },
   designEditor: {
     standaloneHtmlDescription:
       "Un fichier HTML ; les ressources externes peuvent nécessiter une connexion.",
@@ -1146,6 +1185,10 @@ export default {
       generate: "Générer",
       migrationFailed: "Échec de la migration. Veuillez réessayer.",
     },
+    designSystem: {
+      variant: "Variante",
+      tokens: "Jetons",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "Impossible de modifier cette propriété en toute sécurité en ligne — l’état Alpine de ce composant est trop complexe. Modifiez plutôt le code source.",
@@ -1213,6 +1256,7 @@ export default {
       selectToEditHint: "Choisissez un élément de la page à modifier",
       capture: "Capturer sur le canevas",
       captureHint: "Copier une partie de la page sur le canevas pour concevoir",
+      captureRefresh: "Actualiser {{name}}",
       captureWholePage: "Page entière",
       captureVisible: "Ce qui est affiché à l'écran",
       capturePick: "Choisir une partie",
@@ -1248,6 +1292,23 @@ export default {
       nothingPicked: "Sélectionnez d’abord une partie de la page.",
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
+      refreshed: "{{name}} actualisé depuis l'app",
+      refreshedBuild:
+        "{{name}} actualisé : {{landed}} appliqués, {{missed}} manqués",
+      pending: "{{count}} en attente",
+      pendingHint:
+        "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
+      codeChanged: "Code modifié",
+      codeChangedHint:
+        "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",
+      statusUnknown: "Statut inconnu",
+      statusUnknownHint:
+        "Impossible de vérifier si le code de ce cadre a changé.",
+      origin: "Capturé depuis",
+      originWidth: "{{width}} px de large",
+      askAgent: "Demander à l'agent",
+      openInInteract: "Ouvrir dans Interact",
+      deleteFrame: "Supprimer le cadre",
       captured: "Capturé sur le canevas sous le nom {{name}}",
       capturedPageTop:
         "Les {{max}} px du haut d’une page de {{height}} px ont été capturés sur le canevas sous le nom {{name}}",
@@ -1256,6 +1317,17 @@ export default {
         "Les calques de cet écran sont encore en cours de chargement. Réessayez dans un instant.",
       noLayer: "Cette partie de la page n’est pas un calque de cet écran.",
       pickPath: "Chemin du calque sélectionné",
+    },
+    pinsNotShown: "Épingles non affichées ici : {{count}}",
+    codePanel: {
+      title: "Code",
+      close: "Fermer le code",
+      refresh: "Recharger les fichiers",
+      empty: "Cette page n'a chargé aucun fichier source.",
+      unreadable: "Impossible de lire les fichiers source de la page.",
+      notLoaded: "{{file}} n'est pas chargé sur cette page.",
+      truncated: "Seuls les premiers fichiers sont affichés.",
+      partial: "{{count}} fichiers n'ont pas pu être lus.",
     },
     applyToSource: "Appliquer à la source",
     applyToSourcePath: "Appliquer à la source ({{path}})",
@@ -1559,6 +1631,52 @@ export default {
     },
     collaborators: "Collaborateurs",
     share: "Partager",
+    code: {
+      menu: "Voir le code",
+      title: "Code",
+      empty: "Aucun fichier",
+      unavailable:
+        "Le code n'est pas disponible pendant que l'agent travaille. Réessaie quand il a terminé.",
+      loadError: "Impossible de charger le code",
+      notViewable: "Non affichable",
+      binary: "Fichier binaire",
+      select: "Sélectionne un fichier",
+    },
+    build: {
+      trigger: "Build",
+      dismiss: "Ignorer la modification",
+      text: "Texte",
+      loadError: "Impossible de charger vos modifications",
+      truncated: "Seuls les 50 premiers frames sont vérifiés",
+      cannotDismiss: "Cette modification ne peut pas être ignorée ici",
+      added: "Ajouté",
+      removed: "Supprimé",
+      copies: "Build modifie les {{count}} copies",
+      justThisOne: "Seulement celui-ci",
+      justThisOneFailed: "Impossible de modifier ce réglage",
+      run: "Lancer le Build",
+      finished: "Build terminé",
+      result:
+        "{{landed}} appliqués, {{missed}} manqués, {{waiting}} en attente d'actualisation",
+      files: "Fichiers modifiés : {{files}}",
+      filesUnknown: "Les fichiers modifiés ne sont pas connus",
+      statusLanded: "Appliqué",
+      statusMissed: "Manqué",
+      statusSent: "En attente d'actualisation",
+      statusFailed: "Non appliqué",
+      switchTitle: "Quitter avec des modifications non construites ?",
+      switchDescription:
+        "Modifications pas encore dans le code de l'app : {{count}}.",
+      stay: "Rester",
+      discard: "Annuler les modifications",
+      textFromData:
+        "Ce texte provient de données. Demandez à l'agent de le modifier.",
+      askAgent: "Demander à l'agent",
+      turnTitle: "Construire vos modifications avant de solliciter l'agent ?",
+      turnDescription:
+        "Modifications pas encore dans le code de l'app : {{count}}.",
+      cancel: "Annuler",
+    },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:
       "Creez un compte gratuit pour enregistrer des designs, des mises en page et generer de nouvelles directions.",
@@ -2994,6 +3112,13 @@ export default {
     settingsDesign: "Paramètres — Design",
     teamDesign: "Équipe - Design",
     visualEdit: "Edition visuelle - Design",
+  },
+  appPreview: {
+    desktopOnly: "Mieux vu sur ordinateur",
+    starting: "Démarrage de l'app",
+    inviteRequired: "Vous avez besoin d'une invitation pour ouvrir cet aperçu",
+    failed: "Impossible d'ouvrir cet aperçu",
+    frameTitle: "Aperçu de l'app",
   },
   review: {
     comments: "Commentaires",

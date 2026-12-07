@@ -68,6 +68,8 @@ export default {
     labTweaksDescription: "Try AI-powered design tweaks.",
     labFullAppBuilding: "Full app building",
     labFullAppBuildingDescription:
+      "Try building working apps from your designs.",
+    labFullAppBuildingDescriptionBuilder:
       "Try building working apps from your designs with Builder.",
     mcpAbout:
       "Connect Design to Claude, ChatGPT, Cursor, or any AI app that supports MCP. That app can then work in Design for you: create designs and edit them. It sees only what you can see.",
@@ -932,6 +934,39 @@ export default {
       bottomRight: "Bottom right",
     },
   },
+  anStudioLimit: {
+    daily: "You've used today's credits. They reset at {{time}}.",
+    monthly:
+      "Your workspace has used this month's credits. They reset at {{time}}.",
+    apps: "You've reached the limit of {{count}} apps. Delete one to create another.",
+  },
+  appRuns: {
+    title: "Agent turns",
+    stop: "Stop",
+    merge: "Merge to main",
+    discard: "Discard draft",
+    discardWarning:
+      "The draft's unmerged changes are lost and a fresh draft starts from main.",
+    cancel: "Cancel",
+    broken: "The app stopped working. Reject the last change",
+    reject: "Reject",
+    undo: "Ask agent to undo this",
+    merged: "Merged to main",
+    discarded: "Draft discarded",
+    running: "Running",
+    completed: "Done",
+    failed: "Failed",
+    unconfirmed: "Unconfirmed",
+    stopped: "Stopped",
+    kindPrompt: "First prompt",
+    kindBuild: "Build",
+    kindInteractChat: "Interact chat",
+    kindReject: "Undo",
+    outsideSelection_one:
+      "The agent changed {{count}} file outside your selection",
+    outsideSelection_other:
+      "The agent changed {{count}} files outside your selection",
+  },
   designEditor: {
     standaloneHtmlDescription:
       "One HTML file; external assets may require a connection.",
@@ -1062,6 +1097,10 @@ export default {
       generate: "Generate",
       migrationFailed: "Migration failed. Please try again.",
     },
+    designSystem: {
+      variant: "Variant",
+      tokens: "Tokens",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "Can’t safely edit this prop inline — this component’s Alpine state is too complex. Edit the source instead.",
@@ -1128,6 +1167,7 @@ export default {
       selectToEditHint: "Pick something on the page to change it",
       capture: "Capture to the canvas",
       captureHint: "Copy part of the page onto the canvas to design with",
+      captureRefresh: "Refresh {{name}}",
       captureWholePage: "Whole page",
       captureVisible: "What's on screen",
       capturePick: "Pick a part",
@@ -1162,6 +1202,22 @@ export default {
       nothingPicked: "Pick a part of the page first.",
       unreadable: "Couldn't read the page to capture it.",
       failed: "Couldn't capture to the canvas.",
+      refreshed: "Refreshed {{name}} from the app",
+      refreshedBuild:
+        "Refreshed {{name}}: {{landed}} landed, {{missed}} missed",
+      pending: "{{count}} pending",
+      pendingHint:
+        "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
+      codeChanged: "Code changed",
+      codeChangedHint:
+        "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
+      statusUnknown: "Status unknown",
+      statusUnknownHint: "Couldn't check whether this frame's code changed.",
+      origin: "Captured from",
+      originWidth: "{{width}} px wide",
+      askAgent: "Ask the agent",
+      openInInteract: "Open in Interact",
+      deleteFrame: "Delete frame",
       captured: "Captured to the canvas as {{name}}",
       capturedPageTop:
         "Captured the top {{max}}px of a {{height}}px page as {{name}}",
@@ -1170,6 +1226,17 @@ export default {
         "This screen's layers are still loading. Pick again in a moment.",
       noLayer: "That part of the page isn't a layer of this screen.",
       pickPath: "Picked layer path",
+    },
+    pinsNotShown: "Pins not shown here: {{count}}",
+    codePanel: {
+      title: "Code",
+      close: "Close code",
+      refresh: "Reload files",
+      empty: "This page hasn't loaded any source files.",
+      unreadable: "Couldn't read the page's source files.",
+      notLoaded: "{{file}} isn't loaded on this page.",
+      truncated: "Showing the first files only.",
+      partial: "{{count}} files couldn't be read.",
     },
     applyToSource: "Apply to source",
     applyToSourcePath: "Apply to source ({{path}})",
@@ -1467,6 +1534,49 @@ export default {
     },
     collaborators: "Collaborators",
     share: "Share",
+    code: {
+      menu: "View code",
+      title: "Code",
+      empty: "No files",
+      unavailable:
+        "The code isn't available while the agent is working. Try again when it finishes.",
+      loadError: "Couldn't load the code",
+      notViewable: "Not viewable",
+      binary: "Binary file",
+      select: "Select a file",
+    },
+    build: {
+      trigger: "Build",
+      dismiss: "Dismiss change",
+      text: "Text",
+      loadError: "Couldn't load your changes",
+      truncated: "Only the first 50 frames are checked for changes",
+      cannotDismiss: "This change can't be dismissed here",
+      added: "Added",
+      removed: "Removed",
+      copies: "Build changes all {{count}} copies",
+      justThisOne: "Just this one",
+      justThisOneFailed: "Couldn't change this setting",
+      run: "Build changes",
+      finished: "Build finished",
+      result:
+        "{{landed}} landed, {{missed}} missed, {{waiting}} waiting for refresh",
+      files: "Changed files: {{files}}",
+      filesUnknown: "Which files changed isn't known",
+      statusLanded: "Landed",
+      statusMissed: "Missed",
+      statusSent: "Waiting for refresh",
+      statusFailed: "Not applied",
+      switchTitle: "Leave with unbuilt changes?",
+      switchDescription: "Changes not in the app's code yet: {{count}}.",
+      stay: "Stay",
+      discard: "Discard",
+      textFromData: "This text comes from data. Ask the agent to change it.",
+      askAgent: "Ask agent",
+      turnTitle: "Build your changes before asking the agent?",
+      turnDescription: "Changes not in the app's code yet: {{count}}.",
+      cancel: "Cancel",
+    },
     signUpToSave: "Sign up",
     signUpToSaveDescription:
       "Sign up for a free account to save designs, screen layouts, and generate new ones.",
@@ -2862,6 +2972,13 @@ export default {
     settingsDesign: "Settings — Design",
     teamDesign: "Team - Design",
     visualEdit: "Visual Edit - Design",
+  },
+  appPreview: {
+    desktopOnly: "Best viewed on desktop",
+    starting: "Starting the app",
+    inviteRequired: "You need an invite to open this preview",
+    failed: "Couldn't open this preview",
+    frameTitle: "App preview",
   },
   review: {
     comments: "Comments",

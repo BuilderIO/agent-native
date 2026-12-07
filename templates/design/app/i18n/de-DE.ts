@@ -141,6 +141,8 @@ export default {
     labTweaksDescription: "Teste KI-gestützte Design-Anpassungen.",
     labFullAppBuilding: "Vollständige Apps erstellen",
     labFullAppBuildingDescription:
+      "Probiere aus, funktionsfähige Apps aus deinen Designs zu erstellen.",
+    labFullAppBuildingDescriptionBuilder:
       "Probiere aus, mit Builder aus deinen Designs funktionsfähige Apps zu erstellen.",
     mcpAbout:
       "Verbinde Design mit Claude, ChatGPT, Cursor oder einer anderen KI-App, die MCP unterstützt. Diese App kann dann in Design für dich arbeiten: Designs erstellen und bearbeiten. Sie sieht nur, was du sehen kannst.",
@@ -1018,6 +1020,40 @@ export default {
       bottomRight: "Unten rechts",
     },
   },
+  anStudioLimit: {
+    daily:
+      "Du hast die heutigen Credits aufgebraucht. Sie werden um {{time}} zurückgesetzt.",
+    monthly:
+      "Dein Workspace hat die Credits dieses Monats aufgebraucht. Sie werden um {{time}} zurückgesetzt.",
+    apps: "Du hast das Limit von {{count}} Apps erreicht. Lösche eine, um eine neue zu erstellen.",
+  },
+  appRuns: {
+    title: "Agenten-Durchläufe",
+    stop: "Stopp",
+    merge: "In Main zusammenführen",
+    discard: "Entwurf verwerfen",
+    discardWarning:
+      "Die nicht zusammengeführten Änderungen des Entwurfs gehen verloren und ein neuer Entwurf startet von Main.",
+    cancel: "Abbrechen",
+    broken: "Die App funktioniert nicht mehr. Letzte Änderung ablehnen",
+    reject: "Ablehnen",
+    undo: "Agent bitten, das rückgängig zu machen",
+    merged: "In Main zusammengeführt",
+    discarded: "Entwurf verworfen",
+    running: "Läuft",
+    completed: "Fertig",
+    failed: "Fehlgeschlagen",
+    unconfirmed: "Unbestätigt",
+    stopped: "Gestoppt",
+    kindPrompt: "Erster Prompt",
+    kindBuild: "Build",
+    kindInteractChat: "Interact-Chat",
+    kindReject: "Rückgängig",
+    outsideSelection_one:
+      "Der Agent hat {{count}} Datei außerhalb deiner Auswahl geändert",
+    outsideSelection_other:
+      "Der Agent hat {{count}} Dateien außerhalb deiner Auswahl geändert",
+  },
   designEditor: {
     standaloneHtmlDescription:
       "Eine HTML-Datei; externe Ressourcen benötigen möglicherweise eine Verbindung.",
@@ -1151,6 +1187,10 @@ export default {
       generate: "Generieren",
       migrationFailed: "Migration fehlgeschlagen. Bitte versuche es erneut.",
     },
+    designSystem: {
+      variant: "Variante",
+      tokens: "Tokens",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "Diese Eigenschaft kann nicht sicher inline bearbeitet werden – der Alpine-Zustand dieser Komponente ist zu komplex. Bearbeite stattdessen den Quellcode.",
@@ -1219,6 +1259,7 @@ export default {
       capture: "Auf die Zeichenfläche übernehmen",
       captureHint:
         "Kopiere einen Teil der Seite auf die Zeichenfläche, um damit zu gestalten",
+      captureRefresh: "{{name}} aktualisieren",
       captureWholePage: "Ganze Seite",
       captureVisible: "Was auf dem Bildschirm zu sehen ist",
       capturePick: "Einen Bereich auswählen",
@@ -1254,6 +1295,23 @@ export default {
       nothingPicked: "Wähle zuerst einen Teil der Seite aus.",
       unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
       failed: "Konnte nicht auf die Zeichenfläche erfassen.",
+      refreshed: "{{name}} aus der App aktualisiert",
+      refreshedBuild:
+        "{{name}} aktualisiert: {{landed}} übernommen, {{missed}} verfehlt",
+      pending: "{{count}} ausstehend",
+      pendingHint:
+        "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
+      codeChanged: "Code geändert",
+      codeChangedHint:
+        "Ein Agent hat den Code dieses Frames geändert. Öffne die App auf dieser Seite und wähle dann unter Erfassen Aktualisieren.",
+      statusUnknown: "Status unbekannt",
+      statusUnknownHint:
+        "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",
+      origin: "Erfasst von",
+      originWidth: "{{width}} px breit",
+      askAgent: "Agent fragen",
+      openInInteract: "In Interact öffnen",
+      deleteFrame: "Rahmen löschen",
       captured: "Auf die Zeichenfläche erfasst als {{name}}",
       capturedPageTop:
         "Die oberen {{max}} px einer {{height}} px hohen Seite auf die Zeichenfläche erfasst als {{name}}",
@@ -1262,6 +1320,17 @@ export default {
         "Die Ebenen dieses Screens werden noch geladen. Wähle in einem Moment erneut aus.",
       noLayer: "Dieser Teil der Seite ist keine Ebene dieses Screens.",
       pickPath: "Pfad der ausgewählten Ebene",
+    },
+    pinsNotShown: "Hier nicht angezeigte Pins: {{count}}",
+    codePanel: {
+      title: "Code",
+      close: "Code schließen",
+      refresh: "Dateien neu laden",
+      empty: "Diese Seite hat keine Quelldateien geladen.",
+      unreadable: "Die Quelldateien der Seite konnten nicht gelesen werden.",
+      notLoaded: "{{file}} ist auf dieser Seite nicht geladen.",
+      truncated: "Es werden nur die ersten Dateien angezeigt.",
+      partial: "{{count}} Dateien konnten nicht gelesen werden.",
     },
     applyToSource: "Auf Quelle anwenden",
     applyToSourcePath: "Auf Quelle anwenden ({{path}})",
@@ -1567,6 +1636,52 @@ export default {
     },
     collaborators: "Mitwirkende",
     share: "Teilen",
+    code: {
+      menu: "Code ansehen",
+      title: "Code",
+      empty: "Keine Dateien",
+      unavailable:
+        "Der Code ist nicht verfügbar, solange der Agent arbeitet. Versuche es erneut, wenn er fertig ist.",
+      loadError: "Der Code konnte nicht geladen werden",
+      notViewable: "Nicht anzeigbar",
+      binary: "Binärdatei",
+      select: "Wähle eine Datei aus",
+    },
+    build: {
+      trigger: "Build",
+      dismiss: "Änderung verwerfen",
+      text: "Text",
+      loadError: "Deine Änderungen konnten nicht geladen werden",
+      truncated: "Nur die ersten 50 Frames werden auf Änderungen geprüft",
+      cannotDismiss: "Diese Änderung kann hier nicht verworfen werden",
+      added: "Hinzugefügt",
+      removed: "Entfernt",
+      copies: "Build ändert alle {{count}} Kopien",
+      justThisOne: "Nur dieses",
+      justThisOneFailed: "Diese Einstellung konnte nicht geändert werden",
+      run: "Build starten",
+      finished: "Build abgeschlossen",
+      result:
+        "{{landed}} übernommen, {{missed}} verfehlt, {{waiting}} warten auf Aktualisierung",
+      files: "Geänderte Dateien: {{files}}",
+      filesUnknown: "Welche Dateien geändert wurden, ist nicht bekannt",
+      statusLanded: "Übernommen",
+      statusMissed: "Verfehlt",
+      statusSent: "Wartet auf Aktualisierung",
+      statusFailed: "Nicht angewendet",
+      switchTitle: "Mit nicht gebauten Änderungen verlassen?",
+      switchDescription:
+        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
+      stay: "Bleiben",
+      discard: "Verwerfen",
+      textFromData:
+        "Dieser Text stammt aus Daten. Bitte den Agenten, ihn zu ändern.",
+      askAgent: "Agent fragen",
+      turnTitle: "Änderungen bauen, bevor du den Agenten fragst?",
+      turnDescription:
+        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
+      cancel: "Abbrechen",
+    },
     signUpToSave: "Registrieren",
     signUpToSaveDescription:
       "Erstelle ein kostenloses Konto, um Designs und Screen-Layouts zu speichern und neue Richtungen zu generieren.",
@@ -3005,6 +3120,13 @@ export default {
     settingsDesign: "Einstellungen — Design",
     teamDesign: "Team - Design-App",
     visualEdit: "Visuelle Bearbeitung - Design",
+  },
+  appPreview: {
+    desktopOnly: "Am besten am Desktop zu sehen",
+    starting: "App wird gestartet",
+    inviteRequired: "Für diese Vorschau brauchst du eine Einladung",
+    failed: "Diese Vorschau konnte nicht geöffnet werden",
+    frameTitle: "App-Vorschau",
   },
   review: {
     comments: "Kommentare",

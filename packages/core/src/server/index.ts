@@ -934,12 +934,25 @@ export {
   reserveFusionHostingSlug,
   deployFusionProject,
   getFusionDeploys,
+  createFusionProject,
+  createFusionBranch,
+  abortFusionBranchRun,
+  createFusionPreviewBranch,
+  archiveFusionBranch,
+  mergeFusionBranch,
+  deleteFusionProject,
   getFusionBranchEditorUrl,
   getFusionHostingUrl,
   type FusionBranchRef,
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,
 } from "./fusion-app.js";
+export {
+  isAnStudioFlagEnabled,
+  registerAnStudioChatHooks,
+  registerAnStudioServiceAccountRefresh,
+  runAsAnStudioServiceAccount,
+} from "./an-studio-service-account.js";
 
 export {
   sendEmail,

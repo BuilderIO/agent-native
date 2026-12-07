@@ -717,6 +717,9 @@ vi.mock("./agentkit-chat/parity-renderers.js", () => ({
 }));
 
 vi.mock("@agent-native/core/client/application-state", () => ({
+  runBeforeAgentTurnGates: vi.fn(async () => true),
+  hasBeforeAgentTurnGates: () => false,
+  subscribeBeforeAgentTurnGates: () => () => {},
   compareAndSetClientAppState: vi.fn(
     async (key: string, expected: unknown, next: unknown) => {
       const current = chatMocks.appState.get(key) ?? null;

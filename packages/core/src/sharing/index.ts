@@ -41,6 +41,12 @@ export {
 } from "./access.js";
 
 export {
+  announceResourceAccessChange,
+  grantResourceAccess,
+  type GrantResourceAccessInput,
+} from "./grant.js";
+
+export {
   ACCESS_REQUEST_NOTE_MAX_LENGTH,
   accessRequestReviewPath,
   approveAccessRequest,

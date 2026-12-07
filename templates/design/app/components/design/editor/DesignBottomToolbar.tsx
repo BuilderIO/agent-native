@@ -87,7 +87,7 @@ const STORAGE_SETUP_TOAST_ID = "design-file-storage-setup";
 export const DESIGN_FILE_STORAGE_REQUIRED_EVENT =
   "design:file-storage-required";
 
-export type InteractCaptureTarget = "page" | "visible" | "pick";
+export type InteractCaptureTarget = "page" | "visible" | "pick" | "refresh";
 
 /** One tool of a group: its menu row, and the group's main button while it is the one shown. */
 type ToolDescriptor<Tool extends string> = {
@@ -407,6 +407,7 @@ export function DesignBottomToolbar({
   onInteractComment,
   interactCommentActive = false,
   onCapture,
+  refreshFrameName,
   selectCaptureDisabledReason,
   onModeChange,
   showModeTabs,
@@ -439,6 +440,7 @@ export function DesignBottomToolbar({
   onInteractComment?: () => void;
   interactCommentActive?: boolean;
   onCapture?: (target: InteractCaptureTarget) => void;
+  refreshFrameName?: string | null | undefined;
   selectCaptureDisabledReason?: string | null | undefined;
   onModeChange: (mode: EditorMode) => void;
   showModeTabs: boolean;
@@ -801,19 +803,34 @@ export function DesignBottomToolbar({
     if (!onCapture) return null;
     const label = t("designEditor.responsiveInteract.capture");
     const icon = <IconScan />;
-    const options = (
-      [
-        ["page", "captureWholePage"],
-        ["visible", "captureVisible"],
-        ["pick", "capturePick"],
-      ] as const
-    ).map(([target, key]) => ({
-      key: target,
-      label: t(`designEditor.responsiveInteract.${key}`),
-      icon: null,
-      disabled: Boolean(selectCaptureReason),
-      onSelect: () => onCapture(target),
-    }));
+    const options = [
+      ...(refreshFrameName
+        ? [
+            {
+              key: "refresh",
+              label: t("designEditor.responsiveInteract.captureRefresh", {
+                name: refreshFrameName,
+              }),
+              icon: null,
+              disabled: Boolean(selectCaptureReason),
+              onSelect: () => onCapture("refresh"),
+            },
+          ]
+        : []),
+      ...(
+        [
+          ["page", "captureWholePage"],
+          ["visible", "captureVisible"],
+          ["pick", "capturePick"],
+        ] as const
+      ).map(([target, key]) => ({
+        key: target,
+        label: t(`designEditor.responsiveInteract.${key}`),
+        icon: null,
+        disabled: Boolean(selectCaptureReason),
+        onSelect: () => onCapture(target),
+      })),
+    ];
     return {
       id: "capture",
       node: (

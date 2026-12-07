@@ -196,6 +196,10 @@ import {
   parseSkillFrontmatter,
   sortResourceSkills,
 } from "../server/agent-chat/skill-frontmatter.js";
+import {
+  getAnStudioChatHooks,
+  isAnStudioChatEngine,
+} from "../server/an-studio-service-account.js";
 import { captureError } from "../server/capture-error.js";
 import {
   canUseDeployCredentialFallbackForRequest,
@@ -16722,6 +16726,12 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
+    if (isAnStudioChatEngine(engine) && ownerEmail) {
+      await getAnStudioChatHooks()?.assertWithinLimits({
+        email: ownerEmail,
+        orgId: getRequestOrgId() ?? null,
+      });
+    }
     workerStep("engine_done");
 
     workerStep("model_start");
@@ -19554,6 +19564,21 @@ export function createProductionAgentHandler(
             }
           } catch {
             // Usage recording failed — don't break the run
+          }
+          if (isAnStudioChatEngine(engine) && ownerEmail) {
+            if (turnUsage.builderCreditsUsed != null) {
+              await getAnStudioChatHooks()
+                ?.recordCredits(
+                  { email: ownerEmail, orgId: getRequestOrgId() ?? null },
+                  turnUsage.builderCreditsUsed,
+                )
+                .catch((error: unknown) =>
+                  console.error(
+                    "[agent-native] AN Studio chat credits not recorded",
+                    error,
+                  ),
+                );
+            }
           }
         }
       },

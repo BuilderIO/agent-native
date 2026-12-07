@@ -193,6 +193,7 @@ import {
 import {
   buildInteractPreviewDocument,
   INTERACT_CAPTURE_BRIDGE_SCRIPT,
+  interactSourceBridgeScriptFor,
 } from "./design-canvas/interact-document";
 import {
   inlineDesignStylesheets,
@@ -691,6 +692,7 @@ interface DesignCanvasProps {
   sharedTunnelUrl?: string;
   allowLocalNetworkAccessPrompt?: boolean;
   previewUrlOverride?: string;
+  reportRouteInInteract?: boolean;
   previewUrlSourceKey?: string;
   connectionId?: string;
   nativePreviewActive?: boolean;
@@ -1538,6 +1540,7 @@ export function DesignCanvas({
   sharedTunnelUrl,
   allowLocalNetworkAccessPrompt = true,
   previewUrlOverride,
+  reportRouteInInteract = false,
   previewUrlSourceKey,
   connectionId,
   nativePreviewActive = true,
@@ -2532,7 +2535,15 @@ export function DesignCanvas({
   const includeLiveEditEditorChrome = !readOnly;
   const liveEditBridgeScript = useMemo(() => {
     if (!urlBackedFrame) return "";
-    if (interactMode) return INTERACT_CAPTURE_BRIDGE_SCRIPT;
+    if (interactMode) {
+      return reportRouteInInteract
+        ? LIVE_ROUTE_BRIDGE_SCRIPT +
+            interactSourceBridgeScriptFor(
+              typeof window === "undefined" ? "" : window.location.origin,
+            ) +
+            INTERACT_CAPTURE_BRIDGE_SCRIPT
+        : INTERACT_CAPTURE_BRIDGE_SCRIPT;
+    }
     return (
       LIVE_ROUTE_BRIDGE_SCRIPT +
       (includeLiveEditEditorChrome
@@ -2552,6 +2563,7 @@ export function DesignCanvas({
     embeddedGestureBridgeForCurrentState,
     includeLiveEditEditorChrome,
     interactMode,
+    reportRouteInInteract,
     urlBackedFrame,
   ]);
   const liveEditBridgeKey = useMemo(
@@ -8586,6 +8598,7 @@ export function DesignCanvas({
         onFocusBoardPoint={onReviewFocusBoardPoint}
         canPost={reviewCanPost}
         canResolve={reviewCanResolve}
+        recordSourceAnchors={reportRouteInInteract}
         currentUserEmail={reviewCurrentUserEmail}
         focusRequest={reviewFocusRequest}
         onActiveThreadChange={onReviewActiveThreadChange}

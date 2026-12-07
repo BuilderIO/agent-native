@@ -135,6 +135,8 @@ const mocks = vi.hoisted(() => {
     snapshotRows,
     screenshotRows,
     assertAccess: vi.fn(),
+    deleteFusionProject: vi.fn(),
+    anStudio: vi.fn(),
     getRequestUserEmail: vi.fn(() => "owner@example.test"),
     withDesignSourceMutationTransaction,
     deleteVisualEditSnapshotBlobs: vi.fn(async () => {
@@ -150,6 +152,15 @@ const mocks = vi.hoisted(() => {
 
 vi.mock("@agent-native/core/action", () => ({
   defineAction: (config: unknown) => config,
+}));
+vi.mock("../server/lib/owner-access.js", () => ({
+  withOwnerBuilderAccess: (_id: string, fn: () => Promise<unknown>) => fn(),
+}));
+vi.mock("../server/lib/an-studio.js", () => ({
+  isAnStudioEnabled: mocks.anStudio,
+}));
+vi.mock("@agent-native/core/server", () => ({
+  deleteFusionProject: mocks.deleteFusionProject,
 }));
 vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: mocks.assertAccess,
@@ -203,6 +214,10 @@ describe("delete-design snapshot cleanup", () => {
   beforeEach(() => {
     mocks.events.length = 0;
     mocks.assertAccess.mockReset();
+    mocks.assertAccess.mockResolvedValue({ resource: { data: "{}" } });
+    mocks.deleteFusionProject.mockReset();
+    mocks.anStudio.mockReset();
+    mocks.anStudio.mockResolvedValue(true);
     mocks.getRequestUserEmail.mockReturnValue("owner@example.test");
     mocks.state.table = undefined;
     mocks.state.conditionalCleanup = false;
@@ -269,6 +284,62 @@ describe("delete-design snapshot cleanup", () => {
       designId: "designContents.designId",
     });
     expect(mocks.events).toEqual(["queue-cleanup", "commit", "cleanup"]);
+  });
+
+  it("deletes the app's Fusion project first, and keeps the design if that fails", async () => {
+    mocks.assertAccess.mockResolvedValue({
+      resource: {
+        data: JSON.stringify({
+          fusionApp: {
+            projectId: "proj-1",
+            branchName: "dev",
+            draftBranchId: "branch-1",
+          },
+        }),
+      },
+    });
+    mocks.deleteFusionProject.mockRejectedValueOnce(new Error("upstream down"));
+
+    await expect(action.run({ id: "design-one" })).rejects.toThrow();
+    expect(mocks.withDesignSourceMutationTransaction).not.toHaveBeenCalled();
+
+    mocks.deleteFusionProject.mockResolvedValueOnce(undefined);
+    await expect(action.run({ id: "design-one" })).resolves.toEqual({
+      id: "design-one",
+      deleted: true,
+    });
+    expect(mocks.deleteFusionProject).toHaveBeenLastCalledWith("proj-1");
+  });
+
+  it("leaves the Fusion project alone while an-studio is off", async () => {
+    mocks.anStudio.mockResolvedValue(false);
+    mocks.assertAccess.mockResolvedValue({
+      resource: {
+        data: JSON.stringify({
+          fusionApp: {
+            projectId: "proj-1",
+            branchName: "dev",
+            draftBranchId: "branch-1",
+          },
+        }),
+      },
+    });
+
+    await action.run({ id: "design-one" });
+    expect(mocks.deleteFusionProject).not.toHaveBeenCalled();
+  });
+
+  it("does not delete a Fusion project the design did not create", async () => {
+    mocks.assertAccess.mockResolvedValue({
+      resource: {
+        data: JSON.stringify({
+          fusionApp: { projectId: "shared", branchName: "legacy" },
+        }),
+      },
+    });
+
+    await action.run({ id: "design-one" });
+    expect(mocks.deleteFusionProject).not.toHaveBeenCalled();
   });
 
   it("does not delete blobs if the SQL deletion fails", async () => {

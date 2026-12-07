@@ -13,6 +13,7 @@ import { assertAccess, resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import {
   resolveSourceCapabilities,
@@ -119,7 +120,7 @@ export default defineAction({
         : false;
     const caps =
       sourceType === "fusion"
-        ? resolveFusionCapabilities(builderEnabled)
+        ? resolveFusionCapabilities(builderEnabled, await isAnStudioEnabled())
         : resolveSourceCapabilities(sourceType);
 
     if (!hasCapability(caps, "deployPreview")) {
