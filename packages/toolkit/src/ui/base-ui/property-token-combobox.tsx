@@ -544,7 +544,11 @@ export function PropertyTokenCombobox({
         align="start"
         sideOffset={4}
         padding="none"
-        width="max(200px, var(--anchor-width))"
+        width={
+          creating
+            ? "max(240px, var(--anchor-width))"
+            : "max(200px, var(--anchor-width))"
+        }
         initialFocus={openedForSearch ? searchRef : false}
         finalFocus={false}
         container={container}

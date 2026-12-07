@@ -144,7 +144,7 @@ export function TokenCreateForm({
             }
           }}
         />
-        <Text textStyle="label" color="gray">
+        <Text textStyle="label" color="gray" className="shrink-0">
           {value}
         </Text>
       </div>
@@ -153,35 +153,35 @@ export function TokenCreateForm({
           {message}
         </Text>
       ) : null}
-      <div className="flex items-center gap-1">
-        <Select
-          value={libraryKey}
-          items={libraries.map((entry) => ({
-            value: entry.key,
-            label: tokenLibraryName(t, entry),
-          }))}
-          onValueChange={(next) => {
-            if (typeof next === "string") setLibraryKey(next);
-          }}
+      <Select
+        value={libraryKey}
+        items={libraries.map((entry) => ({
+          value: entry.key,
+          label: tokenLibraryName(t, entry),
+        }))}
+        onValueChange={(next) => {
+          if (typeof next === "string") setLibraryKey(next);
+        }}
+      >
+        <SelectTrigger
+          variant="ghost"
+          className="min-w-0"
+          aria-label={t("designEditor.tokens.field.library")}
         >
-          <SelectTrigger
-            variant="ghost"
-            className="min-w-0 flex-1"
-            aria-label={t("designEditor.tokens.field.library")}
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <InspectorSelectPopup
-            data-design-chrome-region="right-panel"
-            data-property-token-popup=""
-          >
-            {libraries.map((entry) => (
-              <SelectItem key={entry.key} value={entry.key}>
-                {tokenLibraryName(t, entry)}
-              </SelectItem>
-            ))}
-          </InspectorSelectPopup>
-        </Select>
+          <SelectValue />
+        </SelectTrigger>
+        <InspectorSelectPopup
+          data-design-chrome-region="right-panel"
+          data-property-token-popup=""
+        >
+          {libraries.map((entry) => (
+            <SelectItem key={entry.key} value={entry.key}>
+              {tokenLibraryName(t, entry)}
+            </SelectItem>
+          ))}
+        </InspectorSelectPopup>
+      </Select>
+      <div className="flex items-center justify-end gap-1">
         <Button size="sm" variant="ghost" color="gray" onClick={onCancel}>
           {t("designEditor.tokens.field.cancel")}
         </Button>
