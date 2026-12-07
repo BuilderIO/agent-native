@@ -2158,27 +2158,37 @@ describe("DatabaseView UI regressions", () => {
 
   // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the filter chips are gone, so the toolbar's Filter menu is what opens and closes
   it("opens and closes the Filter menu without re-rendering the table", async () => {
+    let resolveRowsVisible!: () => void;
+    const rowsVisible = new Promise<void>((resolve) => {
+      resolveRowsVisible = resolve;
+    });
+    const handleRowsVisible = (event: Event) => {
+      if (
+        (event as CustomEvent<{ documentId: string }>).detail.documentId !==
+        "document-1"
+      )
+        return;
+      window.removeEventListener(
+        "content-database-rows-visible",
+        handleRowsVisible,
+      );
+      resolveRowsVisible();
+    };
+    document.documentElement.removeAttribute(
+      "data-content-database-rows-visible-document-id",
+    );
+    window.addEventListener("content-database-rows-visible", handleRowsVisible);
+
     const { filterButton } = await renderStatusFilteredTable();
-    expect(tableGridRenders.count).toBeGreaterThan(0);
-    tableGridRenders.count = 0;
     await act(async () => {
-      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      await rowsVisible;
     });
+    expect(tableGridRenders.count).toBeGreaterThan(0);
+
     tableGridRenders.count = 0;
-    const queryCallsBeforeOpen = contentDatabaseQueryMock.mock.calls.length;
     await press(filterButton);
-    console.log("After open", {
-      gridRenders: tableGridRenders.count,
-      queryCalls: contentDatabaseQueryMock.mock.calls.length - queryCallsBeforeOpen,
-      viewWrites: updateViewMutation.mutate.mock.calls.length,
-    });
     expect(filterButton.getAttribute("aria-expanded")).toBe("true");
     await pressEscape();
-    console.log("After close", {
-      gridRenders: tableGridRenders.count,
-      queryCalls: contentDatabaseQueryMock.mock.calls.length - queryCallsBeforeOpen,
-      viewWrites: updateViewMutation.mutate.mock.calls.length,
-    });
     expect(filterButton.getAttribute("aria-expanded")).toBe("false");
     expect(tableGridRenders.count).toBe(0);
   });
