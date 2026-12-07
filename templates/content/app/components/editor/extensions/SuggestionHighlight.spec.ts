@@ -1648,6 +1648,30 @@ describe("SuggestionHighlight", () => {
     expect(deletion.type.toDOM().textContent).toBe("·⇥");
   });
 
+  it("strikes a deleted link's words without spelling out where it pointed", () => {
+    const source = "Read the [park rules](https://example.com/rules) first.";
+    const from = source.indexOf("[park");
+    const to = source.indexOf(" first");
+    const editorState = setSpecs(state(), [
+      {
+        suggestionId: "deleted-link",
+        kind: "delete",
+        from: 7,
+        to: 7,
+        deletedText: source.slice(from, to),
+        deletedPresentation: { source, from, to },
+      },
+    ]);
+    const deletion = suggestionHighlightKey
+      .getState(editorState)
+      ?.decorations.find()
+      .find((decoration) => decoration.spec.key.includes("deleted-link"));
+    const dom = (
+      deletion as unknown as { type: { toDOM(): HTMLElement } } | undefined
+    )?.type.toDOM();
+    expect(dom?.textContent).toBe("park rules");
+  });
+
   it.each([
     ["`Ec`<br>`ho`", ["Ec", "ho"], 1],
     ["`Ec<br>ho`", ["Ec<br>ho"], 0],
@@ -1921,10 +1945,11 @@ describe("SuggestionHighlight", () => {
       ) as any
     ).type.toDOM() as HTMLElement;
 
+    expect(inserted.textContent).toBe(
+      "Bold Italic Strike Code Underline Link (https://example.test)",
+    );
+    expect(deleted.textContent).toBe("Bold Italic Strike Code Underline Link");
     for (const widget of [inserted, deleted]) {
-      expect(widget.textContent).toBe(
-        "Bold Italic Strike Code Underline Link (https://example.test)",
-      );
       expect(widget.querySelector("strong")?.textContent).toBe("Bold");
       expect(widget.querySelector("em")?.textContent).toBe("Italic");
       expect(widget.querySelector("s")?.textContent).toBe("Strike");

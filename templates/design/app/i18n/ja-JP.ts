@@ -84,6 +84,18 @@ export default {
   composer: { menu: { integrations: "連携" } },
   root: {
     commandActions: "操作",
+    noCommands: "一致するコマンドがありません",
+    searchCommands: "コマンドを検索",
+    noSelection: "未選択",
+    selectText: "テキストレイヤーを選択",
+    selectGroup: "グループを選択",
+    selectInstance: "インスタンスを選択",
+    selectLayer: "レイヤーを選択",
+    selectTwo: "レイヤーを2つ以上選択",
+    selectThree: "レイヤーを3つ以上選択",
+    noUndo: "元に戻す変更はありません",
+    noRedo: "やり直す変更はありません",
+    viewOnly: "閲覧のみ",
     commandSearch: "検索",
     commandAppearance: "外観",
     openAgent: "エージェントを開く",
@@ -1574,6 +1586,8 @@ export default {
     saveTemplate: "テンプレートを保存",
     templateSaved: "テンプレートをライブラリに保存しました",
     templateSaveFailed: "このテンプレートを保存できませんでした",
+    templateRequiresScreen:
+      "テンプレートを保存する前に、デザイン画面を少なくとも1つ追加してください。",
     appMenu: {
       backToDashboard: "ダッシュボードに戻る",
       file: "ファイル",

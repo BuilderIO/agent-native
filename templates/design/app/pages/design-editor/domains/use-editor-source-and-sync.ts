@@ -39,6 +39,7 @@ import {
   isOptedInDesignHistoryHotkey,
   isShowKeyboardShortcutsHotkey,
   useDesignHotkeys,
+  type UseDesignHotkeysProps,
 } from "@/hooks/useDesignHotkeys";
 import {
   DESIGN_IMPORT_FORMATS,
@@ -599,7 +600,7 @@ export function useEditorSourceAndSync({
         ?.connectionId ?? "")
     : "";
 
-  useDesignHotkeys({
+  const hotkeys = {
     enabled:
       !hostOwnsChrome &&
       !responsiveInteractActive &&
@@ -795,7 +796,8 @@ export function useEditorSourceAndSync({
     onToggleRulers:
       viewMode === "overview" ? () => toggleViewSetting("rulers") : undefined,
     onShowKeyboardShortcuts: handleToggleKeyboardShortcuts,
-  });
+  } satisfies UseDesignHotkeysProps;
+  useDesignHotkeys(hotkeys);
 
   useEffect(() => {
     clearAutoRetryTimer();
@@ -1903,6 +1905,7 @@ export function useEditorSourceAndSync({
   }, [activeLocalhostConnectionResult?.connections, overviewScreens]);
 
   return {
+    hotkeys,
     frameToolDraws,
     setFrameToolDraws,
     handleFrameTool,

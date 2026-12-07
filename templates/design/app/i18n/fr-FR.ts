@@ -87,6 +87,18 @@ export default {
   composer: { menu: { integrations: "Intégrations" } },
   root: {
     commandActions: "Actions",
+    noCommands: "Aucune commande correspondante",
+    searchCommands: "Rechercher des commandes",
+    noSelection: "Aucune sélection",
+    selectText: "Sélectionnez un calque de texte",
+    selectGroup: "Sélectionnez un groupe",
+    selectInstance: "Sélectionnez une instance",
+    selectLayer: "Sélectionnez un calque",
+    selectTwo: "Sélectionnez au moins deux calques",
+    selectThree: "Sélectionnez au moins trois calques",
+    noUndo: "Rien à annuler",
+    noRedo: "Rien à rétablir",
+    viewOnly: "Lecture seule",
     commandSearch: "Rechercher",
     commandAppearance: "Apparence",
     openAgent: "Ouvrir l’agent",
@@ -1587,6 +1599,8 @@ export default {
     saveTemplate: "Enregistrer le modèle",
     templateSaved: "Modèle enregistré dans la bibliothèque",
     templateSaveFailed: "Impossible d’enregistrer ce modèle",
+    templateRequiresScreen:
+      "Ajoutez au moins un écran de design avant d’enregistrer un modèle.",
     appMenu: {
       backToDashboard: "Retour au tableau de bord",
       file: "Fichier",

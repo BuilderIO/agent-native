@@ -18,7 +18,7 @@ import {
   readAddedPaths,
   readChangedPaths,
   readDeletedPaths,
-  readSameDirectoryPureDesignSpecRenames,
+  readDiffMetadata,
 } from "./ci-change-scope.ts";
 
 test("filters only exact same-directory Design spec renames from diagnostics", () => {
@@ -46,6 +46,9 @@ test("filters only exact same-directory Design spec renames from diagnostics", (
     const sourceContent = 'test("original title", () => {});\n';
     const helperPath = "templates/design/e2e/helper.ts";
     mkdirSync(join(repoPath, "templates/design/e2e"), { recursive: true });
+    const stylePath = "packages/toolkit/src/styles.css";
+    mkdirSync(join(repoPath, "packages/toolkit/src"), { recursive: true });
+    writeFileSync(join(repoPath, stylePath), ".toolbar { gap: 4px }");
     writeFileSync(sourceFile, sourceContent);
     writeFileSync(join(repoPath, helperPath), "export const fixture = true;\n");
     runGit("add", "--all");
@@ -61,11 +64,10 @@ test("filters only exact same-directory Design spec renames from diagnostics", (
     };
     const scopeFor = (headSha: string) => {
       const changedPaths = readChangedPaths(baseSha, headSha, repoPath);
-      const pureRenames = readSameDirectoryPureDesignSpecRenames(
-        baseSha,
-        headSha,
-        repoPath,
-      );
+      const {
+        sameDirectoryPureDesignSpecRenames: pureRenames,
+        regularEditsWithChangesetsOnly,
+      } = readDiffMetadata(baseSha, headSha, repoPath);
       const deletedPaths = readDeletedPaths(baseSha, headSha, repoPath);
       return {
         changedPaths,
@@ -76,9 +78,52 @@ test("filters only exact same-directory Design spec renames from diagnostics", (
           pureRenames,
           repoPath,
           deletedPaths,
+          [],
+          { regularEditsWithChangesetsOnly },
         ),
       };
     };
+
+    const styled = commitFromBase(
+      "update shared CSS and add a changeset",
+      () => {
+        writeFileSync(join(repoPath, stylePath), ".toolbar { gap: 8px }");
+        mkdirSync(join(repoPath, ".changeset"));
+        writeFileSync(
+          join(repoPath, ".changeset/spacing.md"),
+          "Update spacing",
+        );
+      },
+    );
+    assert.ok(scopeFor(styled).scope.visualTestCandidate);
+    for (const [label, change] of [
+      [
+        "rename source to CSS",
+        () => runGit("mv", helperPath, "packages/toolkit/src/new.css"),
+      ],
+      [
+        "add CSS",
+        () =>
+          writeFileSync(
+            join(repoPath, "packages/toolkit/src/new.css"),
+            ".toolbar {}",
+          ),
+      ],
+      ["delete CSS", () => runGit("rm", stylePath)],
+      [
+        "replace CSS with symlink",
+        () => {
+          rmSync(join(repoPath, stylePath));
+          symlinkSync("other.css", join(repoPath, stylePath));
+        },
+      ],
+    ] as const) {
+      assert.deepEqual(
+        scopeFor(commitFromBase(label, change)).scope.visualTestCandidate,
+        false,
+        label,
+      );
+    }
 
     const pureRenamePath = "templates/design/e2e/renamed.spec.ts";
     const pureRenameHead = commitFromBase("rename Design spec", () => {

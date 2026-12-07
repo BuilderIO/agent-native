@@ -86,6 +86,18 @@ export default {
   composer: { menu: { integrations: "Integrationen" } },
   root: {
     commandActions: "Aktionen",
+    noCommands: "Keine passenden Befehle",
+    searchCommands: "Befehle suchen",
+    noSelection: "Nichts ausgewählt",
+    selectText: "Textebene auswählen",
+    selectGroup: "Gruppe auswählen",
+    selectInstance: "Instanz auswählen",
+    selectLayer: "Ebene auswählen",
+    selectTwo: "Mindestens zwei Ebenen auswählen",
+    selectThree: "Mindestens drei Ebenen auswählen",
+    noUndo: "Nichts zum Rückgängigmachen",
+    noRedo: "Nichts zum Wiederholen",
+    viewOnly: "Schreibgeschützt",
     commandSearch: "Suchen",
     commandAppearance: "Darstellung",
     openAgent: "Agent öffnen",
@@ -1592,6 +1604,8 @@ export default {
     saveTemplate: "Vorlage speichern",
     templateSaved: "Vorlage in der Bibliothek gespeichert",
     templateSaveFailed: "Diese Vorlage konnte nicht gespeichert werden",
+    templateRequiresScreen:
+      "Füge mindestens einen Design-Screen hinzu, bevor du eine Vorlage speicherst.",
     appMenu: {
       backToDashboard: "Zurück zum Dashboard",
       file: "Datei",

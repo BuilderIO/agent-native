@@ -252,6 +252,7 @@ export function renderLeftSidebar({
                         color="gray"
                         className="shrink-0"
                         aria-label={t("designEditor.columnHead.search")}
+                        aria-haspopup="dialog"
                         data-design-column-head-search
                         onClick={openCommandMenu}
                       />

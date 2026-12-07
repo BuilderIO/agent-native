@@ -85,6 +85,18 @@ export default {
   composer: { menu: { integrations: "Integraciones" } },
   root: {
     commandActions: "Acciones",
+    noCommands: "No hay comandos coincidentes",
+    searchCommands: "Buscar comandos",
+    noSelection: "Nada seleccionado",
+    selectText: "Selecciona una capa de texto",
+    selectGroup: "Selecciona un grupo",
+    selectInstance: "Selecciona una instancia",
+    selectLayer: "Selecciona una capa",
+    selectTwo: "Selecciona al menos dos capas",
+    selectThree: "Selecciona al menos tres capas",
+    noUndo: "Nada que deshacer",
+    noRedo: "Nada que rehacer",
+    viewOnly: "Solo lectura",
     commandSearch: "Buscar",
     commandAppearance: "Apariencia",
     openAgent: "Abrir agente",
@@ -1582,6 +1594,8 @@ export default {
     saveTemplate: "Guardar plantilla",
     templateSaved: "Plantilla guardada en la biblioteca",
     templateSaveFailed: "No se pudo guardar esta plantilla",
+    templateRequiresScreen:
+      "Añade al menos una pantalla de diseño antes de guardar una plantilla.",
     appMenu: {
       backToDashboard: "Volver al panel",
       file: "Archivo",

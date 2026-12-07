@@ -83,6 +83,18 @@ export default {
   composer: { menu: { integrations: "연동" } },
   root: {
     commandActions: "작업",
+    noCommands: "일치하는 명령이 없습니다",
+    searchCommands: "명령 검색",
+    noSelection: "선택 항목 없음",
+    selectText: "텍스트 레이어 선택",
+    selectGroup: "그룹 선택",
+    selectInstance: "인스턴스 선택",
+    selectLayer: "레이어 선택",
+    selectTwo: "레이어 2개 이상 선택",
+    selectThree: "레이어 3개 이상 선택",
+    noUndo: "실행 취소할 변경 사항 없음",
+    noRedo: "다시 실행할 변경 사항 없음",
+    viewOnly: "보기 전용",
     commandSearch: "검색",
     commandAppearance: "모양",
     openAgent: "에이전트 열기",
@@ -1551,6 +1563,8 @@ export default {
     saveTemplate: "템플릿 저장",
     templateSaved: "템플릿을 라이브러리에 저장했습니다",
     templateSaveFailed: "이 템플릿을 저장할 수 없습니다",
+    templateRequiresScreen:
+      "템플릿을 저장하기 전에 디자인 화면을 하나 이상 추가하세요.",
     appMenu: {
       backToDashboard: "대시보드로 돌아가기",
       file: "파일",

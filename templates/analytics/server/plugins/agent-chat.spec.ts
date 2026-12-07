@@ -5494,6 +5494,47 @@ describe("realDataFinalGuard", () => {
     });
   });
 
+  it("tells the user in plain words what a retried check is doing", () => {
+    expect(
+      realDataFinalGuard(
+        guardContext({
+          userText: "How many signups did we get last week?",
+          draftText: "We got 480 signups last week.",
+        }),
+      ),
+    ).toMatchObject({ retryNotice: "Checking the numbers against the data." });
+    expect(
+      realDataFinalGuard(
+        guardContext({
+          userText: "How many customers churned last month?",
+          draftText: "No customers churned last month.",
+          toolResults: [
+            {
+              name: "query-agent-native-analytics",
+              isError: false,
+              content: JSON.stringify({
+                rows: [{ churned: 0 }],
+                truncated: true,
+              }),
+            },
+          ],
+        }),
+      ),
+    ).toMatchObject({
+      retryNotice: "Making sure the answer covers everything you asked.",
+    });
+    expect(
+      realDataFinalGuard(
+        guardContext({
+          userText: "Build a Sales dashboard",
+          draftText: "The report is ready.",
+        }),
+      ),
+    ).toMatchObject({
+      retryNotice: "Checking the dashboard before finishing.",
+    });
+  });
+
   it("leaves dbt date checks out of turns that ran no dbt query", () => {
     const runStartedAt = Date.parse("2026-11-30T19:00:00.000Z");
     const firstPartyCall = {

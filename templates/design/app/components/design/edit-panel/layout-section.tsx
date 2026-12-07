@@ -618,8 +618,9 @@ export function LayoutSection({
         {availability.rows.addAutoLayout ? (
           <Button
             type="button"
-            variant="outline"
+            variant="surface"
             color="gray"
+            highContrast
             className="w-full min-w-0"
             onClick={() => {
               focusAutoLayoutRef.current = true;

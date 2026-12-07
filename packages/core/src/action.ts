@@ -96,6 +96,7 @@ import {
   isProviderInteractiveScope,
   runWithProviderInteractiveScope,
 } from "./provider-api/interactive-scope.js";
+import { flattenUnionIssues } from "./schema-union-issues.js";
 import { ACTION_EXECUTION_FAILED_ERROR_CODE } from "./shared/action-error-codes.js";
 import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
@@ -2959,6 +2960,10 @@ export function stripUnsupportedSchemaKeywords<T>(
     obj.anyOf = [...existing, ...obj.oneOf];
     delete obj.oneOf;
   }
+  if (Array.isArray(obj.prefixItems)) {
+    if (obj.items === false) delete obj.items;
+    delete obj.maxItems;
+  }
   // OpenAI rejects an array with no `items` ("array schema missing items"),
   // which is how `z.tuple` emits, with `prefixItems` alone. Beside
   // `prefixItems`, `items` only covers elements past the tuple, so the
@@ -3751,7 +3756,7 @@ async function validatedActionArgs(
     const other: string[] = [];
     const paths: string[] = [];
     const declared = inputIssueSchema(schema);
-    for (const issue of result.issues) {
+    for (const issue of flattenUnionIssues(result.issues)) {
       const pathStr = issue.path
         ? issue.path.map((p) => (typeof p === "object" ? p.key : p)).join(".")
         : "";
@@ -4231,3 +4236,5 @@ function outputValidator(
     return output;
   };
 }
+
+export { flattenUnionIssues } from "./schema-union-issues.js";

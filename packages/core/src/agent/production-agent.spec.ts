@@ -187,6 +187,7 @@ import {
   type ActionEntry,
   type AgentActionSurfaceDetails,
   type AgentLoopFinalResponseGuardContext,
+  type AgentLoopFinalResponseGuardResult,
   type AgentLoopOutcome,
   type ProductionAgentOptions,
   type ToolLimits,
@@ -23961,6 +23962,67 @@ describe("runAgentLoop", () => {
     },
   );
 
+  it("tells the user why a withdrawn draft is being rechecked", async () => {
+    const eventsAfterClear = async (
+      guardResult: AgentLoopFinalResponseGuardResult,
+    ) => {
+      let streamCalls = 0;
+      const events: AgentChatEvent[] = [];
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test-model",
+        supportedModels: ["test-model"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          streamCalls += 1;
+          const text = `Draft ${streamCalls}.`;
+          yield { type: "text-delta", text };
+          yield {
+            type: "assistant-content",
+            parts: [{ type: "text", text }],
+          };
+          yield { type: "stop", reason: "end_turn" };
+        },
+      };
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: {},
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+        finalResponseGuard: (ctx) =>
+          ctx.retryCount === 0 ? guardResult : null,
+      });
+      const visible = visibleEvents(events);
+      const clearAt = visible.findIndex((event) => event.type === "clear");
+      return visible.slice(clearAt, clearAt + 2);
+    };
+
+    expect(
+      await eventsAfterClear({
+        retryMessage: "Run the query first.",
+        retryNotice: "Checking the figures against the data.",
+      }),
+    ).toEqual([
+      { type: "clear" },
+      { type: "activity", label: "Checking the figures against the data." },
+    ]);
+    expect(await eventsAfterClear("Run the query first.")).toEqual([
+      { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
+    ]);
+  });
+
   it("lets a final-response guard clear all streamed text on retry and exhaustion", async () => {
     let streamCalls = 0;
     const events: AgentChatEvent[] = [];
@@ -24163,6 +24225,7 @@ describe("runAgentLoop", () => {
     expect(visibleEvents(events)).toEqual([
       { type: "text", text: "unclear" },
       { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
       { type: "text", text: "grounded" },
       { type: "done" },
     ]);
@@ -24260,6 +24323,7 @@ describe("runAgentLoop", () => {
     expect(visibleEvents(events)).toEqual([
       { type: "text", text: "fake answer" },
       { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
       { type: "text", text: "still fake" },
       { type: "clear" },
       {

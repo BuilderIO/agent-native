@@ -1572,6 +1572,8 @@ const comments = {
   suggestionRemoveText: "“{{text}}” हटाएँ",
   suggestionAddParagraph: "अनुच्छेद “{{text}}” जोड़ें",
   suggestionRemoveParagraph: "अनुच्छेद “{{text}}” हटाएँ",
+  suggestionFormat: "“{{text}}” को फ़ॉर्मैट करें: {{formats}}",
+  suggestionRemoveFormat: "“{{text}}” से फ़ॉर्मैटिंग हटाएँ: {{formats}}",
   suggestionDetails: "सुझाव का विवरण",
   proposalEditCount_one: "{{count}} संपादन",
   proposalEditCount_other: "{{count}} संपादन",

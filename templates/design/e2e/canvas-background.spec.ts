@@ -124,9 +124,9 @@ test.use({ viewport: { width: 1440, height: 1000 } });
 for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
   {
     theme: "dark",
-    // oracle-change: Design's dark --surface-canvas now resolves to #14151A.
-    canvasHex: "14151A",
-    expectedCanvasRgb: "20,21,26",
+    // oracle-change: Design's dark --surface-canvas now resolves to #212121.
+    canvasHex: "212121",
+    expectedCanvasRgb: "33,33,33",
     boardTextColor: "rgb(255, 255, 255)",
   },
   {

@@ -569,6 +569,12 @@ export {
   registerPackageActions,
 } from "./action-discovery.js";
 export {
+  ensureActionEntryLoaded,
+  LazyActionNotLoadedError,
+  lazyActionModule,
+  loadAllLazyActions,
+} from "./lazy-actions.js";
+export {
   attachToolSearch,
   createToolSearchEntry,
   searchToolRegistry,

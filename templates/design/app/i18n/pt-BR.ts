@@ -85,6 +85,18 @@ export default {
   composer: { menu: { integrations: "Integrações" } },
   root: {
     commandActions: "Ações",
+    noCommands: "Nenhum comando correspondente",
+    searchCommands: "Buscar comandos",
+    noSelection: "Nada selecionado",
+    selectText: "Selecione uma camada de texto",
+    selectGroup: "Selecione um grupo",
+    selectInstance: "Selecione uma instância",
+    selectLayer: "Selecione uma camada",
+    selectTwo: "Selecione pelo menos duas camadas",
+    selectThree: "Selecione pelo menos três camadas",
+    noUndo: "Nada para desfazer",
+    noRedo: "Nada para refazer",
+    viewOnly: "Somente leitura",
     commandSearch: "Buscar",
     commandAppearance: "Aparência",
     openAgent: "Abrir agente",
@@ -1575,6 +1587,8 @@ export default {
     saveTemplate: "Salvar modelo",
     templateSaved: "Modelo salvo na biblioteca",
     templateSaveFailed: "Não foi possível salvar este modelo",
+    templateRequiresScreen:
+      "Adicione pelo menos uma tela de design antes de salvar um modelo.",
     appMenu: {
       backToDashboard: "Voltar ao painel",
       file: "Arquivo",

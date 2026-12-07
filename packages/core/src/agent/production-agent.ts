@@ -212,6 +212,7 @@ import {
 import { orderCredentialScopes } from "../server/credential-read-order.js";
 import { readBody } from "../server/h3-helpers.js";
 import { resolveHostedHarnessPolicy } from "../server/hosted-harness-policy.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
 import {
   isPersonalProviderKeyUseRestricted,
   isPersonalProviderPolicyKey,
@@ -2589,6 +2590,7 @@ const VISIBLE_RETRY_THRESHOLD_MS = 10_000;
 const FOREGROUND_FIRST_MODEL_EVENT_TIMEOUT_MS = 25_000;
 const EMPTY_FINAL_RESPONSE_RETRY_LIMIT = 2;
 const MAX_CONSECUTIVE_MAX_TOKENS_CONTINUATIONS = 3;
+const MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS = 3;
 const TRUNCATED_TOOL_CALL_RETRY_LIMIT = 2;
 const MAIN_CHAT_INTERNAL_CONTINUATION_LIMIT = 6;
 const MAX_INLINE_ATTACHMENT_BASE64_CHARS = MAX_INLINE_FILE_BASE64_CHARS;
@@ -4834,7 +4836,14 @@ export type AgentLoopFinalResponseGuardResult =
       clearAllText?: boolean;
       maxRetries?: number;
       expandToolSurface?: boolean;
+      /**
+       * Shown to the user while the retry runs: one plain sentence on why the
+       * draft was withdrawn. Never name actions, prompts or data details.
+       */
+      retryNotice?: string;
     };
+
+const DEFAULT_GUARD_RETRY_NOTICE = "Rechecking this answer before finishing.";
 
 export interface FinalGuardKeptDraft {
   current?:
@@ -7853,6 +7862,7 @@ async function runAgentLoopInternal(opts: {
   processors?: Processor[];
   lateOutcomes: Set<Promise<void>>;
 }): Promise<AgentLoopUsage> {
+  await loadAllLazyActions();
   const { lateOutcomes } = opts;
   const {
     engine,
@@ -9883,6 +9893,12 @@ async function runAgentLoopInternal(opts: {
               ? { type: "clear", allText: true }
               : { type: "clear" },
           );
+          await send({
+            type: "activity",
+            label:
+              (typeof guard !== "string" && guard.retryNotice) ||
+              DEFAULT_GUARD_RETRY_NOTICE,
+          });
           messages.push({
             role: "user",
             content: [
@@ -13049,12 +13065,29 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     typeof opts.maxContinuations === "number" && opts.maxContinuations > 0
       ? opts.maxContinuations
       : MAIN_CHAT_INTERNAL_CONTINUATION_LIMIT;
+  const gatewayTimeoutAttemptLimit = Math.min(
+    maxContinuations,
+    MAX_CONSECUTIVE_GATEWAY_TIMEOUT_ATTEMPTS,
+  );
 
   const historyPrivacyState = opts.historyPrivacyState ?? { private: false };
   const finalGuardKeptDraft: FinalGuardKeptDraft =
     opts.finalGuardKeptDraft ?? {};
   const localTurnEvents: AgentChatEvent[] = [];
   let continuationReason: AgentLoopContinuationReason | undefined;
+  let consecutiveGatewayTimeoutAttempts = 0;
+  let recordedGatewayTimeoutThisAttempt = false;
+  const setContinuationReason = (reason: AgentLoopContinuationReason) => {
+    continuationReason = reason;
+    if (reason !== "gateway_timeout") {
+      consecutiveGatewayTimeoutAttempts = 0;
+      recordedGatewayTimeoutThisAttempt = false;
+      return;
+    }
+    if (recordedGatewayTimeoutThisAttempt) return;
+    consecutiveGatewayTimeoutAttempts++;
+    recordedGatewayTimeoutThisAttempt = true;
+  };
   const send = createHistoryPrivacySender(
     opts.actions,
     (event) => {
@@ -13063,7 +13096,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
         event.type === "auto_continue" &&
         isAgentLoopContinuationReason(event.reason)
       ) {
-        continuationReason = event.reason;
+        setContinuationReason(event.reason);
         return;
       }
       opts.send(event);
@@ -13074,11 +13107,14 @@ export async function runAgentLoopWithMainChatInternalContinuations(
   let lastAttemptWasUnfinishedContinuation = false;
   for (
     let attempt = 0;
-    !opts.signal.aborted && attempt < maxContinuations;
+    !opts.signal.aborted &&
+    attempt < maxContinuations &&
+    consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit;
     attempt++
   ) {
     lastAttemptWasUnfinishedContinuation = false;
     continuationReason = undefined;
+    recordedGatewayTimeoutThisAttempt = false;
     const attemptStartIndex = localTurnEvents.length;
 
     try {
@@ -13154,7 +13190,7 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       ) {
         throw err;
       }
-      continuationReason = continuationReasonForResumableError(err);
+      setContinuationReason(continuationReasonForResumableError(err));
     }
 
     if (!continuationReason || opts.signal.aborted) {
@@ -13162,14 +13198,24 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     }
 
     lastAttemptWasUnfinishedContinuation = true;
+    const attemptEvents = localTurnEvents.slice(attemptStartIndex);
+    if (
+      continuationReason === "gateway_timeout" &&
+      (turnHasVisibleText(attemptEvents) ||
+        attemptEvents.some(
+          (event) => event.type === "tool_done" && event.isError !== true,
+        ))
+    ) {
+      consecutiveGatewayTimeoutAttempts = 0;
+    }
     await clearUnseenDraft(localTurnEvents, opts.send, true);
     if (
       continuationReason === "gateway_timeout" &&
-      attempt + 1 < maxContinuations
+      consecutiveGatewayTimeoutAttempts < gatewayTimeoutAttemptLimit
     ) {
       send({
         type: "activity",
-        label: `Model did not respond — retrying (${attempt + 2}/${maxContinuations})`,
+        label: `Model did not respond — retrying (${consecutiveGatewayTimeoutAttempts + 1}/${gatewayTimeoutAttemptLimit})`,
       });
     }
     appendContinuationCheckpoint(
@@ -13191,7 +13237,10 @@ export async function runAgentLoopWithMainChatInternalContinuations(
       dispatchedModelCalls,
       hasVisibleText: turnHasVisibleText(localTurnEvents),
       hasSuccessfulToolOutput: producedToolOutput,
-      reason: "continuation_limit",
+      reason:
+        consecutiveGatewayTimeoutAttempts >= gatewayTimeoutAttemptLimit
+          ? "gateway_timeout"
+          : "continuation_limit",
     });
     try {
       opts.onOutcome?.({
@@ -19648,6 +19697,7 @@ export function createProductionAgentHandler(
   return defineEventHandler(async (event) => {
     const prepCleanup: PrepCleanupState = { runStarted: false };
     try {
+      await loadAllLazyActions();
       return await handleAgentChatEvent(event, prepCleanup);
     } catch (error) {
       if (

@@ -1,7 +1,9 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
+import { workspacePrivateIconUrl } from "@agent-native/core/client/uploads";
 import { buildSettingsRoute } from "@agent-native/core/navigation";
+import { ResourceIcon } from "@agent-native/toolkit/icons";
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import {
   NavigationMenuItem,
@@ -11,6 +13,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/navigation-menu";
 import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   IconArchive,
   IconLayoutGrid,
@@ -92,10 +95,19 @@ export function DesignWorkspaceSection() {
       <NavigationMenuList aria-label={name}>
         <NavigationMenuItem>
           <NavigationMenuText
-            leading={<IconUsers />}
+            leading={
+              <ResourceIcon
+                value={org.icon}
+                size={16}
+                resolveImageUrl={(image) =>
+                  workspacePrivateIconUrl(org.orgId ?? "", image)
+                }
+                fallback={<IconUsers />}
+              />
+            }
             trailing={<WorkspacePlanBadge />}
           >
-            {name}
+            <Text weight="strong">{name}</Text>
           </NavigationMenuText>
         </NavigationMenuItem>
         {items.map((item) => (
