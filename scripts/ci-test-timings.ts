@@ -26,16 +26,19 @@ export function timingsFromReport(
   const out = new Map<string, number>();
   for (const result of results) {
     const { name, startTime, endTime } = result;
+    if (typeof name !== "string") {
+      throw new Error("Vitest JSON report has an entry without a file name");
+    }
     if (
-      typeof name !== "string" ||
-      typeof startTime !== "number" ||
-      typeof endTime !== "number" ||
-      endTime < startTime
+      !Number.isFinite(startTime) ||
+      !Number.isFinite(endTime) ||
+      (endTime as number) < (startTime as number)
     ) {
-      throw new Error(`Vitest JSON report has an unusable entry: ${name}`);
+      console.warn(`::warning::Skipping ${name}: no usable duration.`);
+      continue;
     }
     const file = path.relative(root, name).split(path.sep).join(path.posix.sep);
-    out.set(file, (endTime - startTime) / 1000);
+    out.set(file, ((endTime as number) - (startTime as number)) / 1000);
   }
   return out;
 }
@@ -71,7 +74,10 @@ export function mergeTimingFiles(files: readonly string[]): TestTimings {
     >;
     for (const [name, seconds] of Object.entries(parsed)) {
       if (typeof seconds !== "number" || !Number.isFinite(seconds)) {
-        throw new Error(`${file}: ${name} is not a number of seconds`);
+        console.warn(
+          `::warning::${file}: skipping ${name}, not a number of seconds.`,
+        );
+        continue;
       }
       merged.set(name, seconds);
     }
@@ -116,7 +122,7 @@ function main(): void {
               .map((name) => path.join(input, name)),
           ),
         );
-  if (Object.keys(timings).length === 0) {
+  if (command === "merge" && Object.keys(timings).length === 0) {
     throw new Error(`No test timings found under ${input}`);
   }
   mkdirSync(path.dirname(path.resolve(output)), { recursive: true });

@@ -112,6 +112,7 @@ jobs:
         if: matrix.filters != ''
         run: >-
           pnpm -r --no-bail --workspace-concurrency=1 ${{ matrix.filters }} run test
+          --reporter=default --reporter=json --outputFile.json=vitest-timings.json
           --exclude "**/*.db.test.ts"
           --exclude "**/*.integration.spec.ts"
           --exclude "**/*.integration.test.ts"
@@ -147,9 +148,8 @@ jobs:
           for i in $(seq 0 $(($(jq length <<<"$PACKAGE_SHARDS") - 1))); do
             name="$(jq -r ".[$i].name" <<<"$PACKAGE_SHARDS")"
             shard="$(jq -r ".[$i].shard" <<<"$PACKAGE_SHARDS")"
-            mapfile -t shard_files < <(jq -r ".[$i].files[]" <<<"$PACKAGE_SHARDS")
             echo "::group::$name ($shard)"
-            pnpm --filter "$name" run test "${shard_files[@]}" \
+            pnpm --filter "$name" run test --shard="$shard" \
               --reporter=default --reporter=json "--outputFile.json=vitest-timings-$i.json" \
               "${excludes[@]}" || status=1
             echo "::endgroup::"

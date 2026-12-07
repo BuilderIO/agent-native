@@ -88,7 +88,6 @@ interface LaneItem {
   name: string;
   files: number;
   shard?: string;
-  testFiles?: string[];
 }
 
 type PnpmWorkspace = {
@@ -276,6 +275,8 @@ export function assertVisualTestPackages(
   }
 }
 
+const MIN_TEST_WEIGHT = 0.1;
+
 function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   return sorted[Math.floor(sorted.length / 2)] ?? 1;
@@ -286,12 +287,26 @@ export function weighTests(
   files: readonly string[],
   timings: TestTimings | null,
 ): TestFile[] {
-  if (!timings) return files.map((file) => ({ file, weight: 1 }));
-  const fallback = median([...timings.values()]);
-  return files.map((file) => ({
+  const fallback = timings ? median([...timings.values()]) : 1;
+  const weighed = files.map((file) => ({
     file,
-    weight: timings.get(`${dir}/${file}`) ?? fallback,
+    weight: Math.max(
+      MIN_TEST_WEIGHT,
+      timings?.get(`${dir}/${file}`) ?? fallback,
+    ),
   }));
+  return mergeShadowedTests(weighed);
+}
+
+function mergeShadowedTests(tests: readonly TestFile[]): TestFile[] {
+  const byLength = [...tests].sort((a, b) => a.file.length - b.file.length);
+  const merged: TestFile[] = [];
+  for (const test of byLength) {
+    const owner = merged.find((kept) => test.file.includes(kept.file));
+    if (owner) owner.weight += test.weight;
+    else merged.push({ ...test });
+  }
+  return merged;
 }
 
 function weighPackages(
@@ -561,7 +576,6 @@ export function listTestFiles(dir: string): string[] {
 interface PackageShard {
   name: string;
   shard: string;
-  files?: string[];
 }
 
 interface Lane {
@@ -647,11 +661,10 @@ export function splitLargePackages(
       ? Math.min(cap, Math.max(minimum, Math.ceil(pkg.files / fairShare)))
       : 1;
     if (count < 2) return [{ name: pkg.name, files: pkg.files }];
-    return shardsOf(pkg.files, pkg.tests, count).map((shard, index) => ({
+    return shardsOf(pkg.files, undefined, count).map((shard, index) => ({
       name: pkg.name,
       files: shard.weight,
       shard: `${index + 1}/${count}`,
-      ...(shard.files && { testFiles: shard.files }),
     }));
   });
 }
@@ -829,7 +842,6 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
                 {
                   name: item.name,
                   shard: item.shard,
-                  ...(item.testFiles && { files: item.testFiles }),
                 },
               ]
             : [],

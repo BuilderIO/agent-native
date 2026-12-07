@@ -689,3 +689,22 @@ test("falls back to file count, and to the median for untimed files", (t) => {
     [30, 20],
   );
 });
+
+test("a file named inside another's name rides with it, and zero-second files keep a weight", () => {
+  const timings = new Map([
+    ["pkg/x.spec.ts", 5],
+    ["pkg/x.spec.tsx", 3],
+    ["pkg/zero.spec.ts", 0],
+  ]);
+  const tests = weighTests(
+    "pkg",
+    ["x.spec.ts", "x.spec.tsx", "zero.spec.ts"],
+    timings,
+  );
+  assert.deepEqual(tests.map((x) => x.file).sort(), [
+    "x.spec.ts",
+    "zero.spec.ts",
+  ]);
+  assert.equal(tests.find((x) => x.file === "x.spec.ts")?.weight, 8);
+  assert.ok(tests.every((x) => x.weight > 0));
+});
