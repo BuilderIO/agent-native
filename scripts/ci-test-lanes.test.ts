@@ -342,7 +342,7 @@ test("shards a Vitest package heavier than a fair lane share", () => {
     .filter((shard) => shard.name === "design")
     .map((shard) => shard.shard)
     .sort();
-  assert.deepEqual(designShards, ["1/3", "2/3", "3/3"]);
+  assert.deepEqual(designShards, ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]);
   assert.ok(lanes.every((lane) => !lane.packages.includes("design")));
   assert.ok(Math.max(...lanes.map((lane) => lane.files)) <= 450);
   assertFullCoverage(lanes, rest, true);
@@ -352,7 +352,7 @@ test("a configured shard minimum splits Toolkit across separate lanes without ch
   const root = mkdtempSync(join(tmpdir(), "ci-package-shards-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const [dir, name, files, script] of [
-    ["toolkit", "@agent-native/toolkit", 240, "vitest --run"],
+    ["toolkit", "@agent-native/toolkit", 60, "vitest --run"],
     ["other", "other", 320, "vitest --run"],
     ["tiny", "tiny", 1, "vitest --run"],
     ["custom", "custom", 1, "node --test"],
@@ -514,8 +514,8 @@ test("keeps packages whole when they are unshardable or too small to split", () 
     { name: "custom", files: 900 },
   ]);
   assert.deepEqual(
-    splitLargePackages([{ name: "small", files: 150, shardable: true }], 8, 0),
-    [{ name: "small", files: 150 }],
+    splitLargePackages([{ name: "small", files: 1, shardable: true }], 8, 0),
+    [{ name: "small", files: 1 }],
   );
 });
 

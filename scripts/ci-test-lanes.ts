@@ -24,11 +24,7 @@ import { pnpmCommand } from "./lib/pnpm-command.ts";
 const ROOT = process.cwd();
 const CORE = "@agent-native/core";
 const LANES = Math.max(1, Number(process.env.LANES || 5));
-// Each lane pays ~100 s of checkout and install, so a shard smaller than this
-// spends more time on setup than it saves.
-const MIN_SHARD_FILES = 100;
-const MAX_PACKAGE_SHARDS: Readonly<Record<string, number>> = {};
-const MIN_PACKAGE_SHARD_FILES: Readonly<Record<string, number>> = {};
+const MAX_PIECE_OF_LANE = 1 / 3;
 
 const PACKAGE_PARENTS = ["packages", "templates"];
 const COMMUNITY_TEMPLATES_PARENT = "community-templates";
@@ -645,20 +641,20 @@ export function splitLargePackages(
   const fairShare = Math.max(1, Math.ceil(total / laneCount));
   return pkgs.flatMap((pkg) => {
     const minimum = minimums?.get(pkg.name) ?? 1;
-    const cap = Math.min(
-      MAX_PACKAGE_SHARDS[pkg.name] ?? laneCount,
-      Math.floor(
-        (pkg.tests?.length ?? pkg.files) /
-          (MIN_PACKAGE_SHARD_FILES[pkg.name] ?? MIN_SHARD_FILES),
-      ),
-    );
+    const cap = Math.min(laneCount, pkg.tests?.length ?? pkg.files);
     if (minimum > 1 && (!pkg.shardable || cap < minimum)) {
       throw new Error(
         `CI_MIN_PACKAGE_SHARDS: ${pkg.name} cannot support ${minimum} shards`,
       );
     }
     const count = pkg.shardable
-      ? Math.min(cap, Math.max(minimum, Math.ceil(pkg.files / fairShare)))
+      ? Math.min(
+          cap,
+          Math.max(
+            minimum,
+            Math.ceil(pkg.files / (fairShare * MAX_PIECE_OF_LANE)),
+          ),
+        )
       : 1;
     if (count < 2) return [{ name: pkg.name, files: pkg.files }];
     return shardsOf(pkg.files, undefined, count).map((shard, index) => ({
