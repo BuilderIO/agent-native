@@ -417,6 +417,8 @@ jobs:
 
       - name: Run package fast tests for lane
         if: matrix.filters != ''
+        # A hung worker must fail the lane in 30 min, not hold it until the 45 min job cap.
+        timeout-minutes: 30
         run: >-
           pnpm -r --no-bail --workspace-concurrency=1 ${{ matrix.filters }} run test
           --exclude "**/*.db.test.ts"
@@ -557,6 +559,8 @@ jobs:
 
       - name: Run package fast tests for lane
         if: matrix.filters != ''
+        # A hung worker must fail the lane in 30 min, not hold it until the 45 min job cap.
+        timeout-minutes: 30
         run: >-
           pnpm -r --no-bail --if-present --workspace-concurrency=1 ${{ matrix.filters }} run test
           --exclude "**/*.db.test.ts"
