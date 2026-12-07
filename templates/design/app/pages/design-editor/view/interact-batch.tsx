@@ -1,0 +1,231 @@
+import { useT } from "@agent-native/core/client/i18n";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { ChevronDownIcon, Cross2Icon } from "@radix-ui/react-icons";
+import type {
+  InteractPin,
+  InteractPinStyleProperty,
+} from "@shared/interact-pins";
+import { useState, type ReactElement } from "react";
+
+import { cn } from "@/lib/utils";
+
+import type { InteractBatch } from "../domains/use-interact-batch";
+
+const SUMMARY_BADGES = 5;
+
+const PROPERTY_LABEL_KEYS: Record<InteractPinStyleProperty, string> = {
+  fontFamily: "editPanel.labels.font",
+  fontWeight: "editPanel.labels.weight",
+  fontSize: "editPanel.labels.size",
+  textAlign: "editPanel.labels.align",
+  color: "editPanel.labels.color",
+  lineHeight: "editPanel.labels.lineHeight",
+  letterSpacing: "editPanel.labels.tracking",
+  backgroundColor: "designEditor.interactBatch.fill",
+  borderRadius: "editPanel.labels.radius",
+  gap: "editPanel.labels.gap",
+};
+
+function PinNumber({
+  number,
+  className,
+}: {
+  number: number;
+  className?: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-fill-brand type-caption font-medium tabular-nums text-fg-on-brand ring-2 ring-surface-raised",
+        className,
+      )}
+    >
+      {number}
+    </span>
+  );
+}
+
+export function InteractPinBadges({
+  batch,
+}: {
+  batch: InteractBatch;
+}): ReactElement | null {
+  const t = useT();
+  const shown = batch.pins.flatMap((pin, index) => {
+    const rect = pin.id in batch.pinRects ? batch.pinRects[pin.id] : undefined;
+    return rect ? [{ pin, number: index + 1, rect }] : [];
+  });
+  if (shown.length === 0) return null;
+  return (
+    <div
+      data-interact-pins=""
+      className="pointer-events-none fixed inset-0 z-[64]"
+    >
+      {shown.map(({ pin, number, rect }) => {
+        return (
+          <Button
+            variant="ghost"
+            color="gray"
+            key={pin.id}
+            type="button"
+            data-interact-pin={number}
+            aria-label={t("designEditor.interactBatch.pinLabel", {
+              number,
+              layer: pin.label,
+            })}
+            onClick={() => batch.focus(pin.id)}
+            size="sm"
+            className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2"
+            style={{
+              left: rect.left,
+              top: rect.top,
+            }}
+          >
+            <PinNumber number={number} />
+          </Button>
+        );
+      })}
+    </div>
+  );
+}
+
+function usePinLines() {
+  const t = useT();
+  return (pin: InteractPin): string[] => {
+    const lines = Object.entries(pin.styles).map(([property, change]) =>
+      t("designEditor.interactBatch.change", {
+        property: t(PROPERTY_LABEL_KEYS[property as InteractPinStyleProperty]),
+        from: change.from || "–",
+        to: change.to,
+      }),
+    );
+    if (pin.text) lines.push(t("designEditor.interactBatch.textChange"));
+    if (pin.note) lines.push(pin.note);
+    return lines;
+  };
+}
+
+export function InteractBatchSummary({
+  batch,
+}: {
+  batch: InteractBatch;
+}): ReactElement | null {
+  const t = useT();
+  const [expanded, setExpanded] = useState(false);
+  const linesFor = usePinLines();
+  const count = batch.pins.length;
+  if (count === 0) return null;
+  const extra = count - SUMMARY_BADGES;
+  return (
+    <section
+      data-interact-batch=""
+      aria-label={t("designEditor.interactBatch.changes", { count })}
+      className="pointer-events-auto flex w-full max-w-md flex-col overflow-hidden rounded-popup border border-line bg-surface-raised text-fg shadow-elevation-4"
+    >
+      {expanded ? (
+        <ul
+          data-interact-batch-list=""
+          className="max-h-[200px] overflow-y-auto border-b border-line py-1"
+        >
+          {batch.pins.map((pin, index) => (
+            <li key={pin.id} className="group flex items-center gap-1 pe-1">
+              <Button
+                variant="ghost"
+                color="gray"
+                type="button"
+                data-interact-batch-row={index + 1}
+                onClick={() => batch.focus(pin.id)}
+                size="sm"
+                className="h-auto min-w-0 flex-1 justify-start gap-2 text-start"
+              >
+                <PinNumber number={index + 1} className="ring-0" />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate type-body">
+                    {linesFor(pin).join(" · ")}
+                  </span>
+                  <span className="truncate type-caption text-fg-muted">
+                    {pin.label}
+                  </span>
+                </span>
+              </Button>
+              <IconButton
+                type="button"
+                size="sm"
+                variant="ghost"
+                color="gray"
+                aria-label={t("designEditor.interactBatch.remove", {
+                  number: index + 1,
+                })}
+                onClick={() => batch.remove(pin.id)}
+              >
+                <Cross2Icon />
+              </IconButton>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <div className="flex h-10 items-center gap-2 px-2">
+        <Button
+          variant="ghost"
+          color="gray"
+          type="button"
+          data-interact-batch-toggle=""
+          aria-expanded={expanded}
+          onClick={() => setExpanded((open) => !open)}
+          size="sm"
+          className="min-w-0 gap-2"
+        >
+          <span className="flex items-center -space-x-1.5">
+            {batch.pins.slice(0, SUMMARY_BADGES).map((pin, index) => (
+              <PinNumber key={pin.id} number={index + 1} />
+            ))}
+            {extra > 0 ? (
+              <span className="ms-2.5 type-caption tabular-nums text-fg-muted">
+                {t("designEditor.interactBatch.more", { count: extra })}
+              </span>
+            ) : null}
+          </span>
+          <span className="truncate type-caption text-fg-muted">
+            {t("designEditor.interactBatch.changes", { count })}
+          </span>
+          <ChevronDownIcon
+            aria-hidden="true"
+            className={cn(
+              "shrink-0 text-fg-muted transition-transform duration-200 ease-out",
+              expanded && "rotate-180",
+            )}
+          />
+        </Button>
+        <div className="ms-auto flex shrink-0 items-center gap-1.5">
+          {batch.busy ? <Spinner /> : null}
+          {batch.canSave ? (
+            <Button
+              type="button"
+              size="sm"
+              variant="soft"
+              color="gray"
+              data-interact-batch-save=""
+              disabled={batch.busy}
+              onClick={batch.save}
+            >
+              {t("designEditor.interactBatch.save", {
+                count: batch.saveCount,
+              })}
+            </Button>
+          ) : null}
+          <Button
+            type="button"
+            size="sm"
+            data-interact-batch-send=""
+            disabled={batch.busy}
+            onClick={batch.send}
+          >
+            {t("designEditor.interactBatch.send", { count })}
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}

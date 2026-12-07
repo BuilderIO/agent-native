@@ -60,6 +60,7 @@ import {
 } from "../editor-helpers";
 import { getLocalhostRouteSourceFile } from "../editor-state";
 import { getBodyInlineStyles } from "../html-layer-positioning";
+import { isRunningAppScreen } from "../interact-capture-frames";
 import { hasScopedLayerState } from "../layer-state-scope";
 import {
   deriveStatePreviewTarget,
@@ -90,7 +91,9 @@ import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-pre
 import type { EditorModes } from "./use-editor-modes";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
+import { useInteractBatch } from "./use-interact-batch";
 import { useInteractCapture } from "./use-interact-capture";
+import { usePickedSourceAnchor } from "./use-picked-source-anchor";
 
 function readRenderedLayerInfo(
   owner: {
@@ -1703,9 +1706,41 @@ export function useEditorLayerActions({
     showOnCanvas: editorModes.handleOverviewFrameAction,
     refreshFrame: editorModes.appFrameRefresh,
   });
+  const interactBatchScreens = useMemo(
+    () =>
+      overviewScreens.map((screen) => ({
+        id: screen.id,
+        name: screen.title || screen.filename,
+        runningApp: isRunningAppScreen({
+          sourceType: resolveOverviewScreenSourceType(screen, designSourceType),
+        }),
+      })),
+    [designSourceType, overviewScreens],
+  );
+  const interactBatch = useInteractBatch({
+    t,
+    designId: id,
+    designTitle: design?.title,
+    interactActive: mode === "interact",
+    activeScreenId: activeOverviewScreen?.id ?? null,
+    pick: interactCapture.pick,
+    screens: interactBatchScreens,
+    startSelect: interactCapture.startSelecting,
+  });
+
+  const interactPickAnchor = usePickedSourceAnchor({
+    enabled: editorModes.interactLocationEnabled && mode === "interact",
+    screenId: interactCapture.pick?.fileId ?? null,
+    pickRect: interactCapture.pick?.anchor ?? null,
+  });
+  const interactPickSource = interactPickAnchor
+    ? `${interactPickAnchor.file.split("/").pop() ?? interactPickAnchor.file}:${interactPickAnchor.line}`
+    : null;
 
   return {
     interactCapture,
+    interactBatch,
+    interactPickSource,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,

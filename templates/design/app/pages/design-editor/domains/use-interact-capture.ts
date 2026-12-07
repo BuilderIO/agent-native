@@ -62,12 +62,14 @@ export interface InteractPick {
   fileId: string;
   steps: InteractPickTagStep[];
   activeLayerId: string;
+  selector: string;
   anchor: InteractRect;
 }
 
 export interface InteractCaptureControls {
   selectActive: boolean;
   toggleSelect: () => void;
+  startSelecting: () => void;
   stopSelect: () => void;
   capture: (target: InteractCaptureTarget) => void;
   capturing: boolean;
@@ -568,6 +570,7 @@ export function useInteractCapture({
       return {
         ...current,
         activeLayerId: layerId,
+        selector: chainStep?.selector ?? current.selector,
         anchor: chainStep
           ? frameRectToWindow(frame, chainStep.rect)
           : current.anchor,
@@ -651,6 +654,8 @@ export function useInteractCapture({
           fileId,
           steps,
           activeLayerId: picked.layerId,
+          selector:
+            itemAt(chain, picked.chainIndex)?.selector ?? pickedStep.selector,
           anchor: frameRectToWindow(frame, pickedStep.rect),
         });
         latestRef.current.selectLayer(picked.layerId);
@@ -757,9 +762,16 @@ export function useInteractCapture({
     toggleSelect,
   ]);
 
+  const startSelecting = useCallback(() => {
+    if (selectActiveRef.current || refuseUnsupported()) return;
+    stopComment();
+    startSelect("select");
+  }, [refuseUnsupported, startSelect, stopComment]);
+
   return {
     selectActive,
     toggleSelect,
+    startSelecting,
     stopSelect,
     capture,
     capturing,
