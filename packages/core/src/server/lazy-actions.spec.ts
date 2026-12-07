@@ -316,4 +316,23 @@ describe("lazy action entries", () => {
       await expect(contract[check]({})).resolves.toBe(answer);
     },
   );
+
+  it("refuses to prepare or run a call before the entry loads", async () => {
+    const { entry, run } = lazyRegistry();
+    const outcome: ActionExecutionOutcome = { refused: false };
+
+    await expect(actionCallIntent(entry, { title: "Plan" })).rejects.toThrow(
+      LazyActionNotLoadedError,
+    );
+    await expect(
+      runActionWithExecutionOutcome(
+        entry.run,
+        { title: "Plan" },
+        { caller: "tool", actionName: "save-note" },
+        outcome,
+        entry,
+      ),
+    ).rejects.toThrow(LazyActionNotLoadedError);
+    expect(run).not.toHaveBeenCalled();
+  });
 });

@@ -1,5 +1,5 @@
 import { isMcpReadOnlyTool } from "../action-call-classification.js";
-import { actionExecutionKey } from "../action-frame.js";
+import { LAZY_ACTION_ENTRY } from "../action-frame.js";
 import {
   ACTION_EXECUTION_KEY,
   isActionDefinitionError,
@@ -14,12 +14,11 @@ import { carryFrameworkMcpTool } from "../mcp/framework-tools.js";
 // Without the key an app wrapper around `run` cannot be recognized as the same
 // action, and every validation failure reads as an unknown write.
 export function carryExecutionKey(from: object, to: object): void {
-  const executionKey = actionExecutionKey(from);
-  if (executionKey) {
-    Object.defineProperty(to, ACTION_EXECUTION_KEY, {
-      value: executionKey,
-      enumerable: true,
-    });
+  for (const symbol of [ACTION_EXECUTION_KEY, LAZY_ACTION_ENTRY]) {
+    const value = (from as Record<symbol, unknown>)[symbol];
+    if (value !== null && typeof value === "object") {
+      Object.defineProperty(to, symbol, { value, enumerable: true });
+    }
   }
 }
 

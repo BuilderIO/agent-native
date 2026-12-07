@@ -47,21 +47,41 @@ export function resolvedActionSchema<T>(schema: T): T {
 }
 
 export interface LazyActionLink {
+  readonly name: string;
   readonly entry: object | undefined;
+}
+
+export class LazyActionNotLoadedError extends Error {
+  constructor(name: string, path: readonly string[]) {
+    super(
+      `Action "${name}" is not loaded yet, so its ${path.join(".")} cannot be read synchronously. Await ensureActionEntryLoaded(entry) or loadAllLazyActions() before using it.`,
+    );
+    this.name = "LazyActionNotLoadedError";
+  }
 }
 
 function lazyActionLink(entry: object): LazyActionLink | undefined {
   return (entry as { [LAZY_ACTION_ENTRY]?: LazyActionLink })[LAZY_ACTION_ENTRY];
 }
 
+/** Throws when `entry` is a lazy entry whose action has not loaded yet. */
+export function assertActionEntryLoaded(entry: object): void {
+  const link = lazyActionLink(entry);
+  if (link && !link.entry) {
+    throw new LazyActionNotLoadedError(link.name, ["identity"]);
+  }
+}
+
 /**
- * The key of the action `entry` runs. A lazy entry is built from JSON, which
- * cannot carry the key, so it answers with the loaded action's key, and has
- * none until that loads.
+ * The key of the action `entry` runs, or undefined for an entry with no
+ * action identity. A lazy entry is built from JSON, which cannot carry the
+ * key, so it answers with the loaded action's key, and throws until that
+ * loads.
  */
 export function actionExecutionKey(entry: object): object | undefined {
   const own = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
   if (own !== null && typeof own === "object") return own;
+  assertActionEntryLoaded(entry);
   const loaded = lazyActionLink(entry)?.entry as
     | Record<symbol, unknown>
     | undefined;

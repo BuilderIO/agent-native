@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
 import { actionCallIsRetrySafe } from "../action-call-classification.js";
-import { LAZY_ACTION_ENTRY } from "../action-frame.js";
+import { actionExecutionKey, LAZY_ACTION_ENTRY } from "../action-frame.js";
 import {
   ACTION_EXECUTION_KEY,
   actionCallIntent,
@@ -493,16 +493,18 @@ describe("importDevActionEntry", () => {
 });
 
 describe("carryExecutionKey", () => {
-  it("carries the key of the action a lazy entry loaded", () => {
+  it("carries a lazy entry's link, so the copy finds the key once it loads", () => {
     const key = {};
+    const link: { name: string; entry: object | undefined } = {
+      name: "save",
+      entry: undefined,
+    };
     const to = {};
 
-    carryExecutionKey(
-      { [LAZY_ACTION_ENTRY]: { entry: { [ACTION_EXECUTION_KEY]: key } } },
-      to,
-    );
+    carryExecutionKey({ [LAZY_ACTION_ENTRY]: link }, to);
+    link.entry = { [ACTION_EXECUTION_KEY]: key };
 
-    expect((to as Record<symbol, unknown>)[ACTION_EXECUTION_KEY]).toBe(key);
+    expect(actionExecutionKey(to)).toBe(key);
   });
 
   it("carries nothing from an entry with no key", () => {

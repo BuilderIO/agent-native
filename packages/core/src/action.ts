@@ -25,6 +25,7 @@ import {
 import {
   ACTION_EXECUTION_KEY,
   actionExecutionKey,
+  assertActionEntryLoaded,
   actionExecutionStorage,
   currentActionApproval,
   currentActionApprovalAskedAt,
@@ -3878,6 +3879,7 @@ export async function actionCallIntent(
   },
   input: unknown,
 ): Promise<ActionCallIntent> {
+  assertActionEntryLoaded(entry);
   let args = input;
   const entrySchema = resolvedActionSchema(entry.schema);
   const schema =

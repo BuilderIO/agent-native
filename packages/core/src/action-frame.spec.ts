@@ -10,6 +10,7 @@ import {
   noteObservedWrite,
   LAZY_ACTION_ENTRY,
   LAZY_SCHEMA_TARGET,
+  LazyActionNotLoadedError,
   observingWrites,
   resolvedActionSchema,
   withoutWriteObservation,
@@ -298,10 +299,12 @@ describe("actionExecutionKey", () => {
     );
   });
 
-  it("has no key for a lazy entry that has not loaded", () => {
-    expect(
-      actionExecutionKey({ [LAZY_ACTION_ENTRY]: { entry: undefined } }),
-    ).toBeUndefined();
+  it("throws for a lazy entry that has not loaded", () => {
+    expect(() =>
+      actionExecutionKey({
+        [LAZY_ACTION_ENTRY]: { name: "save", entry: undefined },
+      }),
+    ).toThrow(LazyActionNotLoadedError);
   });
 
   it.each([null, "key", 1])(

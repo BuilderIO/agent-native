@@ -2,6 +2,7 @@ import {
   ACTION_EXECUTION_KEY,
   LAZY_ACTION_ENTRY,
   LAZY_SCHEMA_TARGET,
+  LazyActionNotLoadedError,
   type LazyActionLink,
 } from "../action-frame.js";
 import type { ActionEntry } from "../agent/production-agent.js";
@@ -53,14 +54,7 @@ interface LazyActionState extends LazyActionLink {
 
 const unloadedActions = new Set<LazyActionState>();
 
-export class LazyActionNotLoadedError extends Error {
-  constructor(name: string, path: Path) {
-    super(
-      `Action "${name}" is not loaded yet, so its ${path.join(".")} cannot be read synchronously. Await ensureActionEntryLoaded(entry) or loadAllLazyActions() before using it.`,
-    );
-    this.name = "LazyActionNotLoadedError";
-  }
-}
+export { LazyActionNotLoadedError };
 
 export function lazyActionModule(
   name: string,
