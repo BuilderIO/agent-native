@@ -1,0 +1,132 @@
+#!/usr/bin/env node
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export type TestTimings = ReadonlyMap<string, number>;
+
+interface VitestJsonReport {
+  testResults?: { name?: unknown; startTime?: unknown; endTime?: unknown }[];
+}
+
+export function timingsFromReport(
+  report: unknown,
+  root: string,
+): Map<string, number> {
+  const results = (report as VitestJsonReport).testResults;
+  if (!Array.isArray(results)) {
+    throw new Error("Vitest JSON report has no testResults array");
+  }
+  const out = new Map<string, number>();
+  for (const result of results) {
+    const { name, startTime, endTime } = result;
+    if (
+      typeof name !== "string" ||
+      typeof startTime !== "number" ||
+      typeof endTime !== "number" ||
+      endTime < startTime
+    ) {
+      throw new Error(`Vitest JSON report has an unusable entry: ${name}`);
+    }
+    const file = path.relative(root, name).split(path.sep).join(path.posix.sep);
+    out.set(file, (endTime - startTime) / 1000);
+  }
+  return out;
+}
+
+function findReports(dir: string, found: string[] = []): string[] {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) findReports(full, found);
+    else if (/^vitest-timings.*\.json$/.test(entry.name)) found.push(full);
+  }
+  return found;
+}
+
+export function collectTimings(root: string): Record<string, number> {
+  const merged = new Map<string, number>();
+  for (const report of findReports(root)) {
+    const parsed = timingsFromReport(
+      JSON.parse(readFileSync(report, "utf8")),
+      root,
+    );
+    for (const [file, seconds] of parsed) merged.set(file, seconds);
+  }
+  return Object.fromEntries(merged);
+}
+
+export function mergeTimingFiles(files: readonly string[]): TestTimings {
+  const merged = new Map<string, number>();
+  for (const file of files) {
+    const parsed = JSON.parse(readFileSync(file, "utf8")) as Record<
+      string,
+      unknown
+    >;
+    for (const [name, seconds] of Object.entries(parsed)) {
+      if (typeof seconds !== "number" || !Number.isFinite(seconds)) {
+        throw new Error(`${file}: ${name} is not a number of seconds`);
+      }
+      merged.set(name, seconds);
+    }
+  }
+  return merged;
+}
+
+export function loadTimings(file: string | undefined): TestTimings | null {
+  if (!file) return null;
+  if (!existsSync(file)) {
+    console.warn(
+      `::warning::No test timings at ${file}; balancing lanes by file count.`,
+    );
+    return null;
+  }
+  try {
+    const timings = mergeTimingFiles([file]);
+    if (timings.size === 0) throw new Error("no entries");
+    return timings;
+  } catch (error) {
+    console.warn(
+      `::warning::Test timings at ${file} are unreadable (${error instanceof Error ? error.message : String(error)}); balancing lanes by file count.`,
+    );
+    return null;
+  }
+}
+
+function main(): void {
+  const [command, input, output] = process.argv.slice(2);
+  if ((command !== "collect" && command !== "merge") || !input || !output) {
+    throw new Error(
+      "usage: ci-test-timings.ts collect <repo-root> <out.json> | merge <dir-of-json> <out.json>",
+    );
+  }
+  const timings =
+    command === "collect"
+      ? collectTimings(path.resolve(input))
+      : Object.fromEntries(
+          mergeTimingFiles(
+            readdirSync(input, { recursive: true, encoding: "utf8" })
+              .filter((name) => name.endsWith(".json"))
+              .map((name) => path.join(input, name)),
+          ),
+        );
+  if (Object.keys(timings).length === 0) {
+    throw new Error(`No test timings found under ${input}`);
+  }
+  mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
+  writeFileSync(output, JSON.stringify(timings));
+  console.error(`Wrote ${Object.keys(timings).length} timings to ${output}`);
+}
+
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  main();
+}

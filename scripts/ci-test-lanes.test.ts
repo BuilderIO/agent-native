@@ -13,13 +13,16 @@ import {
   catalogContractCoreSpecs,
   cliEntryCoreSpecs,
   isShardableTestScript,
+  packTests,
   partitionTargetedWeighted,
   partitionWeighted,
   readChangedPaths,
   requiresFullCoreFastTests,
   splitLargePackages,
   toolSearchBenchmarkCoreSpecs,
+  weighTests,
 } from "./ci-test-lanes.ts";
+import { loadTimings } from "./ci-test-timings.ts";
 
 const pkgs = (...entries: Array<[string, number]>) =>
   entries.map(([name, files]) => ({ name, files }));
@@ -641,4 +644,48 @@ test("reads changed paths in a blobless clone without fetching blobs", () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("packs core by measured seconds so heavy files land on different lanes", () => {
+  const heavy = (file: string) => ({ file, weight: 100 });
+  const light = (file: string) => ({ file, weight: 1 });
+  const tests = [heavy("a"), heavy("b"), ...["c", "d", "e", "f"].map(light)];
+  const bins = packTests(tests, 2);
+  assert.deepEqual(
+    bins.map((bin) => bin.filter((t) => t.weight === 100).length),
+    [1, 1],
+  );
+
+  const lanes = partitionWeighted([], 2, 6, undefined, tests);
+  assert.deepEqual(lanes.map((lane) => lane.files).sort(), [102, 102]);
+  assert.deepEqual(lanes.flatMap((lane) => lane.coreFiles ?? []).sort(), [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+  ]);
+});
+
+test("falls back to file count, and to the median for untimed files", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  assert.equal(loadTimings(join(tmpdir(), "no-such-timings.json")), null);
+  assert.equal(warn.mock.callCount(), 1);
+
+  assert.deepEqual(
+    weighTests("pkg", ["a.test.ts", "b.test.ts"], null).map((x) => x.weight),
+    [1, 1],
+  );
+  const timings = new Map([
+    ["pkg/a.test.ts", 30],
+    ["pkg/b.test.ts", 10],
+    ["pkg/c.test.ts", 20],
+  ]);
+  assert.deepEqual(
+    weighTests("pkg", ["a.test.ts", "new.test.ts"], timings).map(
+      (x) => x.weight,
+    ),
+    [30, 20],
+  );
 });
