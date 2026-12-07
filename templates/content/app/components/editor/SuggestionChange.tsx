@@ -1,9 +1,15 @@
 import { useT } from "@agent-native/core/client/i18n";
 import type { ResourceSuggestion } from "@agent-native/core/review";
-import { mostlyRewritten, suggestionDiffParts } from "@shared/suggestion-diff";
+import { closesFence, FENCE_CLOSE, matchFenceOpen } from "@shared/nfm";
+import {
+  changeBoundaryRank,
+  mostlyRewritten,
+  suggestionDiffParts,
+} from "@shared/suggestion-diff";
 import { WORD_CHARACTER } from "@shared/suggestion-placement";
 import {
   clipSuggestionPresentation,
+  suggestionLinkDestinations,
   suggestionPresentationLength,
   suggestionTextForDisplay,
   type SuggestionPresentationContext,
@@ -54,7 +60,25 @@ type Change =
       kind: "add" | "remove";
       runs: Run[];
       paragraph: boolean;
+    }
+  | {
+      kind: "format";
+      runs: Run[];
+      added: Format[];
+      removed: Format[];
+      formerLinks: string[];
     };
+
+type Format = keyof typeof FORMAT_NAMES;
+
+const FORMAT_NAMES = {
+  strong: "editor.bold",
+  emphasis: "editor.italic",
+  strike: "editor.strikethrough",
+  underline: "editor.underline",
+  code: "editor.code",
+  link: "editor.link",
+} as const;
 
 const BLOCK_SYNTAX = /^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>|```|\||<)/;
 
@@ -144,6 +168,21 @@ function sharedEnds(removed: string, inserted: string, markdown: boolean) {
       inserted[inserted.length - 1 - trail]
   )
     trail += 1;
+  if (lead + trail === shorter && removed.length !== inserted.length) {
+    const longer = removed.length > inserted.length ? removed : inserted;
+    const length = longer.length - shorter;
+    const rank = (at: number) =>
+      changeBoundaryRank(longer, at) + changeBoundaryRank(longer, at + length);
+    let best = lead;
+    for (
+      let at = lead;
+      at > 0 && longer[at - 1] === longer[at - 1 + length];
+      at -= 1
+    )
+      if (rank(at - 1) > rank(best)) best = at - 1;
+    trail += lead - best;
+    lead = best;
+  }
   let { start, end } = wholeWordSpan(
     removed,
     lead,
@@ -233,6 +272,76 @@ function changedStretches(runs: readonly Run[]) {
   return stretches;
 }
 
+function formattedLetters(nodes: readonly SuggestionPresentationNode[]) {
+  const letters: Array<{ letter: string; formats: Set<string> }> = [];
+  const walk = (node: SuggestionPresentationNode, formats: Set<string>) => {
+    if (node.type === "lineBreak")
+      letters.push({ letter: "\n", formats: new Set() });
+    else if ("value" in node)
+      for (const letter of node.value) letters.push({ letter, formats });
+    else
+      for (const child of node.children)
+        walk(
+          child,
+          new Set([
+            ...formats,
+            node.type === "link" ? `link ${node.url}` : node.type,
+          ]),
+        );
+  };
+  for (const node of nodes) walk(node, new Set());
+  return letters;
+}
+
+function runLetters(runs: readonly Run[]) {
+  const nodes = runs.map((run) =>
+    run.formatted
+      ? suggestionTextNodes(run.text, run.context)
+      : [{ type: "text" as const, value: run.text }],
+  );
+  return nodes.every((node) => node !== null)
+    ? formattedLetters(nodes.flat())
+    : null;
+}
+
+function formattingChange(
+  removed: Run[],
+  inserted: Run[],
+): Extract<Change, { kind: "format" }> | null {
+  const was = runLetters(removed);
+  const is = runLetters(inserted);
+  if (
+    !was ||
+    !is ||
+    was.length !== is.length ||
+    !was.some(({ letter }) => /\S/.test(letter))
+  )
+    return null;
+  const added = new Set<Format>();
+  const dropped = new Set<Format>();
+  const formatOf = (format: string) => format.split(" ")[0] as Format;
+  const afterLetters = is.values();
+  for (const before of was) {
+    const next = afterLetters.next();
+    if (next.done) return null;
+    const after = next.value;
+    if (after.letter !== before.letter) return null;
+    for (const format of after.formats)
+      if (!before.formats.has(format)) added.add(formatOf(format));
+    for (const format of before.formats)
+      if (!after.formats.has(format)) dropped.add(formatOf(format));
+  }
+  return added.size || dropped.size
+    ? {
+        kind: "format",
+        runs: inserted,
+        added: [...added],
+        removed: [...dropped],
+        formerLinks: runLinks(removed),
+      }
+    : null;
+}
+
 function operationChange(
   operation: Operations[number],
   { wordLevel, whole }: { wordLevel: boolean; whole: boolean },
@@ -289,6 +398,11 @@ function operationChange(
   ];
 
   if (removedText && insertedText) {
+    const format = formattingChange(
+      said(removedText, removedContext),
+      said(insertedText, insertedContext),
+    );
+    if (format) return { change: format, narrowed: false };
     const markdown = /[<>*_~`\[\]]/.test(removedText + insertedText);
     const formatted =
       markdown ||
@@ -396,6 +510,17 @@ function operationChange(
   return null;
 }
 
+function insideCode(runs: readonly Run[]) {
+  const context = runs[0]?.context;
+  let fence: string | null = null;
+  for (const line of context?.source.slice(0, context.from).split("\n") ?? []) {
+    const text = line.replace(/^[\t ]+/, "");
+    if (fence === null) fence = matchFenceOpen(text)?.[1] ?? null;
+    else if (closesFence(text.trim().match(FENCE_CLOSE), fence)) fence = null;
+  }
+  return fence !== null;
+}
+
 function addedOrRemoved(
   kind: "add" | "remove",
   runs: Run[],
@@ -414,7 +539,8 @@ function addedOrRemoved(
         trims &&
         /\n/.test(lead + trail) &&
         !inner.includes("\n") &&
-        !BLOCK_SYNTAX.test(inner),
+        !BLOCK_SYNTAX.test(inner) &&
+        !insideCode(trimmed),
     },
     narrowed: false,
   };
@@ -448,16 +574,28 @@ export function suggestionChangeHasMore(
   });
 }
 
+function runLinks(runs: readonly Run[]): string[] {
+  return runs.flatMap((run) =>
+    run.formatted
+      ? suggestionLinkDestinations(
+          suggestionTextNodes(run.text, run.context) ?? [],
+        )
+      : [],
+  );
+}
+
 function Runs({
   runs,
   side,
   whole,
   keepsWords = false,
+  shownLinks = () => side === "inserted",
 }: {
   runs: Run[];
   side: "removed" | "inserted";
   whole: boolean;
   keepsWords?: boolean;
+  shownLinks?: (url: string) => boolean;
 }) {
   return (
     <span
@@ -484,6 +622,7 @@ function Runs({
               content={run.text}
               context={run.context}
               clip={whole ? undefined : run.clip}
+              showLinkDestination={shownLinks}
             />
           ) : whole ? (
             plainRunText(run)
@@ -563,25 +702,61 @@ export function SuggestionChange({
                       side="inserted"
                       whole={whole}
                       keepsWords={change.keepsWords}
+                      shownLinks={(url) =>
+                        !runLinks(change.removed).includes(url)
+                      }
                     />,
                   ],
                 ],
               )
-            : fillSentence(
-                t(SENTENCE_KEYS[change.kind][change.paragraph ? 1 : 0], {
-                  text: change.kind === "add" ? NEW : OLD,
-                }),
-                [
+            : change.kind === "format"
+              ? (
                   [
-                    change.kind === "add" ? NEW : OLD,
-                    <Runs
-                      runs={change.runs}
-                      side={change.kind === "add" ? "inserted" : "removed"}
-                      whole={whole}
-                    />,
+                    ["comments.suggestionFormat", change.added],
+                    ["comments.suggestionRemoveFormat", change.removed],
+                  ] as const
+                )
+                  .filter(([, formats]) => formats.length > 0)
+                  .map(([sentence, formats]) => (
+                    <span key={sentence} className="block">
+                      {fillSentence(
+                        t(sentence, {
+                          text: NEW,
+                          formats: formats
+                            .map((format) => t(FORMAT_NAMES[format]))
+                            .join(", "),
+                        }),
+                        [
+                          [
+                            NEW,
+                            <Runs
+                              runs={change.runs}
+                              side="inserted"
+                              whole={whole}
+                              shownLinks={(url) =>
+                                !change.formerLinks.includes(url)
+                              }
+                            />,
+                          ],
+                        ],
+                      )}
+                    </span>
+                  ))
+              : fillSentence(
+                  t(SENTENCE_KEYS[change.kind][change.paragraph ? 1 : 0], {
+                    text: change.kind === "add" ? NEW : OLD,
+                  }),
+                  [
+                    [
+                      change.kind === "add" ? NEW : OLD,
+                      <Runs
+                        runs={change.runs}
+                        side={change.kind === "add" ? "inserted" : "removed"}
+                        whole={whole}
+                      />,
+                    ],
                   ],
-                ],
-              )}
+                )}
         </p>
       ))}
     </div>

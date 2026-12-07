@@ -2456,6 +2456,8 @@ const enUS = {
     suggestionRemoveText: "Remove “{{text}}”",
     suggestionAddParagraph: "Add paragraph “{{text}}”",
     suggestionRemoveParagraph: "Remove paragraph “{{text}}”",
+    suggestionFormat: "Format “{{text}}”: {{formats}}",
+    suggestionRemoveFormat: "Remove formatting from “{{text}}”: {{formats}}",
     suggestionDetails: "Suggestion details",
     moreActions: "More actions",
     addReaction: "Add reaction",
