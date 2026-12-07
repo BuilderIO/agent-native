@@ -11,6 +11,7 @@ import { LIVE_BODY_FIELD } from "../../shared/live-body.js";
 import { getDb, schema } from "../db/index.js";
 import { contentLiveCopy } from "../live-copy/binding.js";
 import { buildEditorBody } from "../live-copy/build-body.js";
+import { firstRow } from "./first-row.js";
 
 export const MAX_SERVER_SEEDED_BODY_BYTES = 256 * 1024;
 
@@ -72,9 +73,9 @@ async function readSeedableBody(
     .from(schema.documents)
     .where(eq(schema.documents.id, documentId))
     .limit(1);
-  if (rows.length === 0) return null;
-  const [page] = rows;
+  const page = firstRow(rows);
   if (
+    !page ||
     page.trashedAt ||
     (page.sourceMode !== null &&
       SOURCES_WITHOUT_LIVE_EDITING.has(page.sourceMode))
@@ -98,9 +99,9 @@ async function bodyStillAt(
     .from(schema.documents)
     .where(eq(schema.documents.id, documentId))
     .limit(1);
-  if (rows.length === 0) return false;
-  const [page] = rows;
+  const page = firstRow(rows);
   return (
+    page !== undefined &&
     !page.trashedAt &&
     page.bodyRevision === mark.bodyRevision &&
     page.updatedAt === mark.updatedAt
