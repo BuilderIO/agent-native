@@ -379,6 +379,23 @@ describe("suggestion decomposition", () => {
     }
   });
 
+  it("keeps a new bullet apart from words added to the bullet after it", () => {
+    const list = "Intro.\n- Food\n\t- Snacks\n\t- Water\n- Gear";
+    expect(
+      markdownSuggestionOperations(
+        list,
+        list.replace("\t- Water", "\t- Fruit\n\t- Water bottles"),
+      ).map((operation) => [
+        operation.kind,
+        operation.before.changedText,
+        operation.after.changedText,
+      ]),
+    ).toEqual([
+      ["add_text_block", "", "\n\t- Fruit"],
+      ["insert_text", "", " bottles"],
+    ]);
+  });
+
   describe("an agent's rewrite of most of a paragraph", () => {
     const sentences = [
       {

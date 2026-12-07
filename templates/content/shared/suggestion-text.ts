@@ -1,5 +1,8 @@
 import { canonicalizeNfm, docToNfm, nfmToDoc, type PMNode } from "./nfm";
-import { suggestionFormattingSourceSlice } from "./suggestion-formatting";
+import {
+  suggestionFormattingSourceSlice,
+  suggestionSourceAlignment,
+} from "./suggestion-formatting";
 import { resolveMarkdownSuggestionRange } from "./suggestion-rebase";
 
 export type SuggestionPresentationContext = {
@@ -238,19 +241,20 @@ function computeSuggestionTextPresentationForSource(
   if (context.source.slice(context.from, context.to) !== content) return null;
   if (content.length === 0 && context.from === context.to) return [];
   const canonicalSource = canonicalizeNfm(context.source);
-  const canonicalRange = resolveMarkdownSuggestionRange(canonicalSource, {
-    before: { markdown: context.source, changedText: content },
-    after: { markdown: context.source, changedText: content },
-    anchor: {
-      from: context.from,
-      to: context.to,
-      prefix: context.source.slice(
-        Math.max(0, context.from - 32),
-        context.from,
-      ),
-      suffix: context.source.slice(context.to, context.to + 32),
-    },
-  });
+  const canonicalRange =
+    resolveMarkdownSuggestionRange(canonicalSource, {
+      before: { markdown: context.source, changedText: content },
+      after: { markdown: context.source, changedText: content },
+      anchor: {
+        from: context.from,
+        to: context.to,
+        prefix: context.source.slice(
+          Math.max(0, context.from - 32),
+          context.from,
+        ),
+        suffix: context.source.slice(context.to, context.to + 32),
+      },
+    }) ?? alignedRange(context);
   if (!canonicalRange) return null;
   const parts = suggestionFormattingSourceSlice(
     canonicalSource,
@@ -284,6 +288,15 @@ function computeSuggestionTextPresentationForSource(
             (text) => text,
           ),
   );
+}
+
+function alignedRange(context: SuggestionPresentationContext) {
+  const alignment = suggestionSourceAlignment(context.source);
+  const from = alignment?.map(context.from, "stored");
+  const to = alignment?.map(context.to, "stored");
+  return typeof from === "number" && typeof to === "number" && from <= to
+    ? { from, to }
+    : null;
 }
 
 function presentedText(node: SuggestionPresentationNode): string {

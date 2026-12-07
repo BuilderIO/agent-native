@@ -415,7 +415,9 @@ describe("comment review interactions", () => {
       );
     render(null, [], "inline", { suggestions: members });
     expect(header()?.getAttribute("aria-expanded")).toBe("false");
-    expect(header()?.textContent).toContain("comments.proposalEditCount:3");
+    expect(header()?.textContent).toBe(
+      "comments.suggestionscomments.proposalEditCount:3",
+    );
     act(() => header()!.click());
     expect(header()?.getAttribute("aria-expanded")).toBe("true");
 

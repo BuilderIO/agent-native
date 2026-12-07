@@ -13,13 +13,17 @@ import { cn } from "@/lib/utils";
 
 const UNBROKEN_CODE = 24;
 
-function renderNode(node: SuggestionPresentationNode, key: string): ReactNode {
+function renderNode(
+  node: SuggestionPresentationNode,
+  key: string,
+  showLinkDestination: (url: string) => boolean,
+): ReactNode {
   if (node.type === "text") return <Fragment key={key}>{node.value}</Fragment>;
   if (node.type === "indent" || node.type === "block")
     return <Fragment key={key}>{node.value}</Fragment>;
   if (node.type === "lineBreak") return <br key={key} />;
   const children = node.children.map((child, index) =>
-    renderNode(child, `${key}-${index}`),
+    renderNode(child, `${key}-${index}`, showLinkDestination),
   );
   if (node.type === "strong") return <strong key={key}>{children}</strong>;
   if (node.type === "emphasis") return <em key={key}>{children}</em>;
@@ -42,7 +46,7 @@ function renderNode(node: SuggestionPresentationNode, key: string): ReactNode {
     return (
       <Fragment key={key}>
         <span className="underline underline-offset-2">{children}</span>
-        <span> ({node.url})</span>
+        {showLinkDestination(node.url) ? <span> ({node.url})</span> : null}
       </Fragment>
     );
   }
@@ -75,10 +79,12 @@ export function SuggestionText({
   content,
   context,
   clip,
+  showLinkDestination = () => true,
 }: {
   content: string;
   context?: SuggestionPresentationContext | undefined;
   clip?: { head: number; tail: number } | undefined;
+  showLinkDestination?: (url: string) => boolean;
 }) {
   const t = useT();
   const whole = suggestionTextNodes(content, context);
@@ -92,7 +98,9 @@ export function SuggestionText({
   const nodes = clip ? clipSuggestionPresentation(whole, clip) : whole;
   return (
     <span className="whitespace-pre-wrap break-words">
-      {nodes.map((node, index) => renderNode(node, String(index)))}
+      {nodes.map((node, index) =>
+        renderNode(node, String(index), showLinkDestination),
+      )}
     </span>
   );
 }

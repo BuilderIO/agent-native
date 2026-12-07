@@ -1621,6 +1621,8 @@ const comments = {
   suggestionRemoveText: "「{{text}}」を削除",
   suggestionAddParagraph: "段落「{{text}}」を追加",
   suggestionRemoveParagraph: "段落「{{text}}」を削除",
+  suggestionFormat: "「{{text}}」の書式を設定: {{formats}}",
+  suggestionRemoveFormat: "「{{text}}」の書式を解除: {{formats}}",
   suggestionDetails: "提案の詳細",
   proposalEditCount_other: "{{count}} 件の編集",
   acceptRemaining: "残りを承認",
