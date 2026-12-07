@@ -93,6 +93,10 @@ it("names the bound token on its trigger and writes var() on choose", async () =
 });
 
 it("moves with the arrow keys and chooses with Enter", async () => {
+  Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+    configurable: true,
+    value: vi.fn(),
+  });
   const { onValueChange } = await openPicker({ value: "400" });
   const list = screen.getByRole("listbox");
   fireEvent.keyDown(list, { key: "ArrowDown" });

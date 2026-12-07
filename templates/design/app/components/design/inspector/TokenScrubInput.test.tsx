@@ -580,7 +580,7 @@ describe("TokenScrubInput", () => {
           "designEditor.tokens.field.createdIn:designEditor.tokens.library.starter,Size",
       });
       await act(async () =>
-        (raised?.actionProps as { onClick: () => void }).onClick(),
+        (raised.actionProps as { onClick: () => void }).onClick(),
       );
       expect(undo).toHaveBeenCalledTimes(1);
       expect(MUTATIONS.remove).toHaveBeenCalledWith({
@@ -667,7 +667,7 @@ describe("TokenScrubInput", () => {
         id: "token-undo",
         title: "designEditor.tokens.field.detached:font-size-sm",
       });
-      (raised?.actionProps as { onClick: () => void }).onClick();
+      (raised.actionProps as { onClick: () => void }).onClick();
       expect(undo).toHaveBeenCalledTimes(1);
       toastAdd.mockRestore();
     });
@@ -676,12 +676,12 @@ describe("TokenScrubInput", () => {
       const toastAdd = vi.spyOn(toast, "add").mockReturnValue("token-undo");
       const commitByTarget = vi.fn(() => true);
       const targets = [
-        layer("a", "var(--font-size-sm)"),
-        layer("b", "var(--font-size-4xl)"),
-      ].map((elementInfo) => ({
+        ["a", "var(--font-size-sm)"],
+        ["b", "var(--font-size-4xl)"],
+      ].map(([id, fontSize]) => ({
         fileId: "screen",
-        layerId: elementInfo.sourceLayerIdentity!.nodeId,
-        elementInfo,
+        layerId: id,
+        elementInfo: layer(id, fontSize),
       }));
       const { input, binding } = renderSize(
         { authored: "Mixed", property: "fontSize", mixedTokens: true },

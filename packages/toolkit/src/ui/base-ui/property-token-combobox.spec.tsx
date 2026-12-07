@@ -386,14 +386,12 @@ it("opens the create form in the list and returns to the list on Cancel", () => 
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
   });
   expect(optionIds()).toEqual(["use", "create", "space-1"]);
+  const createOption = screen
+    .getAllByRole("option")
+    .find((o) => o.getAttribute("data-property-token-option") === "create");
+  if (!createOption) throw new Error("create option is not rendered");
   act(() => {
-    fireEvent.pointerDown(
-      screen
-        .getAllByRole("option")
-        .find(
-          (o) => o.getAttribute("data-property-token-option") === "create",
-        )!,
-    );
+    fireEvent.pointerDown(createOption);
   });
   act(() => {
     fireEvent.click(screen.getByRole("button", { name: "Create" }));

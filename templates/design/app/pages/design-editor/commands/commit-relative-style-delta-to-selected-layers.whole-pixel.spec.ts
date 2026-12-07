@@ -82,7 +82,7 @@ it("lands a relative X/W edit of sub-pixel layers on whole pixels", () => {
   ).toBe(true);
 
   expect(applyFileContentUpdate).toHaveBeenCalledOnce();
-  const saved = applyFileContentUpdate.mock.calls[0]![1];
+  const saved = applyFileContentUpdate.mock.calls[0]?.[1];
   expect(saved).toMatch(/left:\s*267px/);
   expect(saved).toMatch(/width:\s*130px/);
   expect(saved).toMatch(/left:\s*51px/);
@@ -116,7 +116,7 @@ it("writes each selected layer its own styles in one content update", () => {
       args,
       (target) => ({
         fontSize:
-          values[target.node.dataAttributes["data-agent-native-node-id"]!]!,
+          values[target.node.dataAttributes["data-agent-native-node-id"]],
       }),
       undefined,
       true,
@@ -124,7 +124,7 @@ it("writes each selected layer its own styles in one content update", () => {
   ).toBe(true);
 
   expect(applyFileContentUpdate).toHaveBeenCalledOnce();
-  const saved = applyFileContentUpdate.mock.calls[0]![1];
+  const saved = applyFileContentUpdate.mock.calls[0]?.[1];
   expect(saved).toMatch(/"first"[^>]*font-size:\s*14px/);
   expect(saved).toMatch(/"second"[^>]*font-size:\s*36px/);
 });
