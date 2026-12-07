@@ -62,8 +62,16 @@ function drawFrame() {
   });
 }
 
-function Rows({ rows, enabled = true }: { rows: string[]; enabled?: boolean }) {
-  const shown = useRowsAfterFirstPaint(rows, enabled);
+function Rows({
+  rows,
+  enabled = true,
+  loading = false,
+}: {
+  rows: string[];
+  enabled?: boolean;
+  loading?: boolean;
+}) {
+  const shown = useRowsAfterFirstPaint(rows, { enabled, loading });
   return (
     <ul>
       {shown.map((row) => (
@@ -93,13 +101,20 @@ describe("useRowsAfterFirstPaint", () => {
     expect(shownRows()).toEqual(rowsUpTo(100));
   });
 
-  it("holds back rows that arrive after an empty table was drawn", () => {
-    const view = renderUi(<Rows rows={[]} />);
+  it("holds back the first rows that arrive while the table is loading", () => {
+    const view = renderUi(<Rows rows={[]} loading />);
 
     view.rerender(<Rows rows={rowsUpTo(100)} />);
     expect(shownRows()).toEqual(rowsUpTo(FIRST_PAINT_ROWS));
 
     drawFrame();
+    expect(shownRows()).toEqual(rowsUpTo(100));
+  });
+
+  it("draws rows in full when they follow a table that loaded empty", () => {
+    const view = renderUi(<Rows rows={[]} />);
+
+    view.rerender(<Rows rows={rowsUpTo(100)} />);
     expect(shownRows()).toEqual(rowsUpTo(100));
   });
 

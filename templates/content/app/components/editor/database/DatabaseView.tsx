@@ -7103,7 +7103,10 @@ function DatabaseTableView({
     { type: "table", groupByPropertyId },
     groupableProperties,
   );
-  const firstPaintRowItems = useRowsAfterFirstPaint(rowItems, !grouped);
+  const firstPaintRowItems = useRowsAfterFirstPaint(rowItems, {
+    enabled: !grouped,
+    loading: isLoading,
+  });
   const cleanDefaultTable =
     items.length === 0 &&
     properties.length === 0 &&

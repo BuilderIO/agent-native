@@ -22,7 +22,10 @@ function everyRow() {
   return Number.POSITIVE_INFINITY;
 }
 
-export function useRowsAfterFirstPaint<Row>(rows: Row[], enabled: boolean) {
+export function useRowsAfterFirstPaint<Row>(
+  rows: Row[],
+  { enabled, loading }: { enabled: boolean; loading: boolean },
+) {
   const firstPaintLimit = useSyncExternalStore(
     subscribeToNothing,
     rowsThatFitTheWindow,
@@ -32,7 +35,9 @@ export function useRowsAfterFirstPaint<Row>(rows: Row[], enabled: boolean) {
     () => firstPaintLimit === Number.POSITIVE_INFINITY,
   );
   const rowsWait = enabled && !showEveryRow && rows.length > firstPaintLimit;
-  if (!showEveryRow && !rowsWait && rows.length > 0) setShowEveryRow(true);
+  if (!showEveryRow && !rowsWait && (rows.length > 0 || !loading)) {
+    setShowEveryRow(true);
+  }
   useEffect(() => {
     if (!rowsWait) return;
     let current = true;
