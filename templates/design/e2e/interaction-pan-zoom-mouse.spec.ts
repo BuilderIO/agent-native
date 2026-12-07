@@ -1,6 +1,6 @@
 import { type Page } from "@playwright/test";
 
-import { appPath } from "./helpers";
+import { appPath, designFrame } from "./helpers";
 import { expect, expectOnlyChanged, test, type App } from "./rails";
 
 const SCREEN_HTML = `<!doctype html>
@@ -77,6 +77,12 @@ async function openOverview(app: App) {
   await expect(
     app.page.getByRole("button", { name: "Move", exact: true }),
   ).toBeVisible();
+  await expect(
+    designFrame(app.page, fileId).locator(
+      '[data-agent-native-edit-overlay="shield"]',
+    ),
+  ).toBeAttached();
+  await expect(app.page.locator(".loading-screen")).toHaveCount(0);
   await settledTransform(app.page);
   return id;
 }
@@ -115,6 +121,9 @@ test("a burst of plain wheel ticks over screen content pans down by the summed d
 
   for (let tick = 0; tick < 6; tick += 1) await app.page.mouse.wheel(0, 60);
 
+  await expect
+    .poll(async () => (await worldTransform(app.page)).y)
+    .toBeLessThan(before.y);
   const after = await settledTransform(app.page);
   expect(after.y - before.y).toBeCloseTo(-360, 0);
   expect(after.x).toBeCloseTo(before.x, 0);
@@ -132,6 +141,9 @@ test("shift+wheel pans horizontally by the wheel delta", async ({ app }) => {
   await app.page.mouse.wheel(0, 120);
   await app.page.keyboard.up("Shift");
 
+  await expect
+    .poll(async () => (await worldTransform(app.page)).x)
+    .toBeLessThan(before.x);
   const after = await settledTransform(app.page);
   expect(after.x - before.x).toBeCloseTo(-120, 0);
   expect(after.y).toBeCloseTo(before.y, 0);

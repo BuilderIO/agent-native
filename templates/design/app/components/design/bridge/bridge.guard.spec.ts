@@ -10061,10 +10061,13 @@ it(
   },
 );
 
-it(
-  "editor chrome bridge rebases left/top into the new parent's space on an absolute-container nest drop",
+it.each([
+  { surface: "screen", board: false, release: "cancel" },
+  { surface: "board", board: true, release: "end" },
+])(
+  "editor chrome bridge rebases left/top into the new parent's space on an absolute-container nest drop on the $surface",
   { timeout: 30_000 },
-  async () => {
+  async ({ board, release }) => {
     const browser = await chromium.launch({ headless: true });
     const pageErrors: string[] = [];
 
@@ -10096,7 +10099,9 @@ it(
     <div id="note" data-agent-native-node-id="note">Note</div>
   </body>
 </html>`);
-      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
+      await page.addScriptTag({
+        content: hydratedEditorChromeBridgeScript(false, "bridge-guard", board),
+      });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
 
@@ -10159,10 +10164,12 @@ it(
       const dragMessages = messages.filter(
         (message) => message.type === "agent-native:cross-screen-drag",
       );
-      const start = dragMessages.find((message) => message.phase === "start");
+      const start = dragMessages
+        .filter((message) => message.phase === "start")
+        .pop();
       expect(start?.sourceDeleteRequestId).toEqual(expect.any(String));
       expect(dragMessages[dragMessages.length - 1]).toMatchObject({
-        phase: "cancel",
+        phase: release,
         sourceDeleteRequestId: start?.sourceDeleteRequestId,
       });
       const structureMessage = messages.find(
