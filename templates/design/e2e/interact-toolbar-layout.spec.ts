@@ -26,13 +26,13 @@ interface ControlSample {
 }
 
 // oracle-change: Interact's controls moved from the floating top bar into the bottom toolbar, and the theme moved into the device panel, so it is not a toolbar control here.
+// oracle-change: the Interact zoom control is gone; the preview always fits.
 const CONTROL_SELECTORS = {
   back: "[data-design-bottom-toolbar] button[aria-label='Back']",
   forward: "[data-design-bottom-toolbar] button[aria-label='Forward']",
   reload: "[data-design-bottom-toolbar] button[aria-label='Reload preview']",
   screen: "[data-design-bottom-toolbar] [data-design-interact-route]",
   device: "[data-design-bottom-toolbar] [data-design-interact-device]",
-  zoom: "[data-design-toolbar-zoom] [data-design-interact-zoom]",
   modeSwitch: '[data-design-bottom-toolbar] button[aria-label="Design"]',
 } as const;
 
@@ -464,7 +464,8 @@ test("screen picker, history, reload, device and theme drive the preview", async
     .toBe(402);
 });
 
-test("System shows the design as authored, Light and Dark force a scheme, and only Dark without dark styles asks the agent", async ({
+// oracle-change: the Theme row is Light | Dark only; Interact opens on the design as authored with the matching segment on, and there is no System to go back to
+test("Interact opens on the design as authored, Light and Dark force a scheme, and only Dark without dark styles asks the agent", async ({
   app,
   page,
 }) => {
@@ -503,12 +504,10 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
           .__designSelection?.interact,
     );
 
-  // Home has dark styles. Interact opens on System, which forces nothing, so
-  // the design follows the browser's own scheme.
   await screen.click();
   await screenOption(page, "Home").click();
   await openDevicePanel(page);
-  await expect(option("System")).toHaveAttribute("aria-pressed", "true");
+  await expect(option("Light")).toHaveAttribute("aria-pressed", "true");
   await expect.poll(background).toBe("rgb(255, 255, 255)");
   expect(await prefersDark()).toBe(false);
   expect(await publishedInteract()).toMatchObject({ theme: "system" });
@@ -516,6 +515,7 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   await page.emulateMedia({ colorScheme: "dark" });
   await expect.poll(background).toBe("rgb(17, 17, 17)");
   expect(await prefersDark()).toBe(true);
+  await expect(option("Dark")).toHaveAttribute("aria-pressed", "true");
 
   // Light forces Light even while the browser prefers dark.
   await pick("Light");
@@ -529,33 +529,13 @@ test("System shows the design as authored, Light and Dark force a scheme, and on
   expect(await publishedInteract()).toMatchObject({ theme: "dark" });
 
   await openDevicePanel(page);
-  await expect(theme.getByRole("button")).toHaveText([
-    "Light",
-    "Dark",
-    "System",
-  ]);
+  await expect(theme.getByRole("button")).toHaveText(["Light", "Dark"]);
   await option("Dark").click();
   await expect(option("Dark")).toHaveAttribute("aria-pressed", "true");
   await expect.poll(background).toBe("rgb(17, 17, 17)");
-
-  // Back on System the override is gone and the design is as authored again.
-  await pick("System");
-  await expect.poll(background).toBe("rgb(255, 255, 255)");
-  expect(await prefersDark()).toBe(false);
-  expect(await publishedInteract()).toMatchObject({ theme: "system" });
-
-  // Docs has no dark styles. System shows it as authored, with the browser's
-  // own scheme untouched, and asks nothing of the agent.
-  await page.emulateMedia({ colorScheme: "dark" });
   await closeDevicePanel(page);
   await screen.click();
   await screenOption(page, "Docs").click();
-  await expect.poll(background).toBe("rgb(255, 255, 255)");
-  expect(await prefersDark()).toBe(true);
-  await expect(page.getByText(/Add a dark theme to this design/)).toHaveCount(
-    0,
-  );
-  await page.emulateMedia({ colorScheme: "light" });
 
   // Dark is listed as unavailable, and choosing it leaves the preview as it is
   // and puts the request in the agent chat, unsent.

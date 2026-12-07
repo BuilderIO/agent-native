@@ -21,7 +21,8 @@ test("with nothing selected in overview, the inspector shows the Canvas section 
   ).toHaveCount(0);
 });
 
-test("Interact has no inspector, and its device picker and zoom sit fully right of the left panel and inside the viewport", async ({
+// oracle-change: Interact has no zoom control any more (the preview always fits), so only the device picker is placed
+test("Interact has no inspector, and its device picker sits fully right of the left panel and inside the viewport", async ({
   app,
 }) => {
   await app.page.setViewportSize({ width: 1440, height: 900 });
@@ -37,7 +38,6 @@ test("Interact has no inspector, and its device picker and zoom sit fully right 
     .boundingBox())!;
   for (const [name, selector] of [
     ["device picker", "[data-design-interact-device]"],
-    ["zoom", "[data-design-interact-zoom]"],
   ] as const) {
     const control = (await app.page.locator(selector).boundingBox())!;
     expect(

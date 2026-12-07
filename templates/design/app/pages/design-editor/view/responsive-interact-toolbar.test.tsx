@@ -67,6 +67,7 @@ function makeArgs() {
     interactPreviewTheme: {
       scheme: "light",
       displayMode: "light",
+      shownScheme: "light",
       pickerVisible: true,
       darkAvailable: true,
     } as InteractPreviewTheme,
@@ -77,6 +78,7 @@ function makeArgs() {
     interactFormat: "responsive",
     setInteractFormat: vi.fn(),
     handleInteractDeviceChange: vi.fn(),
+    handleInteractRotate: vi.fn(),
     handleInteractFixedSizeChange: vi.fn(),
   };
   return {
@@ -134,6 +136,7 @@ describe("renderInteractBrowserControls", () => {
     args.editorModes.interactPreviewTheme = {
       scheme: null,
       displayMode: "light",
+      shownScheme: "light",
       pickerVisible: false,
       darkAvailable: false,
     };
@@ -162,7 +165,8 @@ describe("renderInteractBrowserControls", () => {
     expect(args.editorModes.handleScreenReload).toHaveBeenCalledTimes(1);
   });
 
-  it("reads the pane's rendered size on the device button, not the device's, and wires Format", async () => {
+  // oracle-change: the Format row is gone; picking a device kind in the Screen row is what leaves Responsive
+  it("reads the pane's rendered size on the device button, not the device's, and wires the device kinds", async () => {
     const args = makeArgs();
     const host = await mount(renderInteractBrowserControls(asArgs(args)));
     const device = host.querySelector("[data-design-interact-device]");
@@ -170,17 +174,12 @@ describe("renderInteractBrowserControls", () => {
       "designEditor.responsiveInteract.deviceSize|1104|848",
     );
     await click(device);
-    const fixed = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        "[data-design-interact-format] button",
-      ),
-    ).find(
-      (item) =>
-        item.textContent === "designEditor.responsiveInteract.formatFixed",
+    const desktop = document.querySelector(
+      "[data-design-interact-device-kind] [aria-label='designEditor.responsiveInteract.deviceDesktop']",
     );
-    await click(fixed ?? null);
+    await click(desktop);
     expect(
-      args.editorActiveScreenAndGeometry.setInteractFormat,
-    ).toHaveBeenCalledExactlyOnceWith("fixed");
+      args.editorActiveScreenAndGeometry.handleInteractDeviceChange,
+    ).toHaveBeenCalledExactlyOnceWith('MacBook Air 13"');
   });
 });

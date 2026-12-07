@@ -34,7 +34,6 @@ import {
   DesignToolHintDock,
   resolveDesignToolHintTool,
 } from "@/components/design/editor/DesignToolHint";
-import { InteractZoomControl } from "@/components/design/editor/InteractZoomControl";
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
 import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
@@ -382,9 +381,6 @@ export function useDesignEditorView(editor: {
     handleModeChange,
     handlePinToolToggle,
     handleScreenReload,
-    interactZoom,
-    interactZoomChoice,
-    handleInteractZoomChange,
     handleCloseKeyboardShortcuts,
   } = editorModes;
   const {
@@ -967,15 +963,9 @@ export function useDesignEditorView(editor: {
     setSwitchTarget(null);
   };
   const toolbarZoomControl =
-    !chromeControlsVisible ? null : responsiveInteractActive ? (
-      <InteractZoomControl
-        zoom={interactZoom}
-        choice={interactZoomChoice}
-        onChange={handleInteractZoomChange}
-      />
-    ) : (
-      renderZoomControl("toolbar")
-    );
+    !chromeControlsVisible || responsiveInteractActive
+      ? null
+      : renderZoomControl("toolbar");
 
   const interactBrowserControls = responsiveInteractActive
     ? renderInteractBrowserControls({
