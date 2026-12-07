@@ -185,7 +185,10 @@
     }
   }
 
-  .input:has(.input-control:focus-visible) {
+  /* A slot can contain its own field, such as paint opacity. */
+  .input:has(.input-control:focus-visible):not(
+      :where(:has(.input:focus-within))
+    ) {
     outline: var(--focus-ring-width) solid var(--line-focus);
     outline-offset: -1px;
   }
@@ -228,7 +231,7 @@
     .input {
       border: 1px solid ButtonText;
     }
-    .input:focus-within {
+    .input:focus-within:not(:has(.input:focus-within)) {
       outline: var(--focus-ring-width) solid Highlight;
       outline-offset: calc(-1 * var(--focus-ring-width));
     }
