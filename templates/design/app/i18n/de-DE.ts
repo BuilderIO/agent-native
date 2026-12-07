@@ -1323,9 +1323,9 @@ export default {
       saveFailed: "Diese Änderungen konnten nicht gespeichert werden",
       sendFailed:
         "Das konnte nicht an den Agenten gesendet werden. Deine Änderungen sind weiterhin angeheftet.",
-      sendMessage_one: "Diese Änderung vornehmen",
+      sendMessage_one: "{{count}} Änderung vornehmen",
       sendMessage_other: "Diese {{count}} Änderungen vornehmen",
-      saveMessage_one: "Diese Änderung im Code übernehmen",
+      saveMessage_one: "{{count}} Änderung im Code übernehmen",
       saveMessage_other: "Diese {{count}} Änderungen im Code übernehmen",
     },
     interactCapture: {

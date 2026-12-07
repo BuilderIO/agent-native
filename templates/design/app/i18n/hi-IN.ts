@@ -1292,9 +1292,9 @@ export default {
       saved_other: "{{count}} बदलाव सहेजे गए",
       saveFailed: "वे बदलाव सहेजे नहीं जा सके",
       sendFailed: "यह एजेंट को नहीं भेजा जा सका। आपके बदलाव अब भी पिन किए हुए हैं।",
-      sendMessage_one: "यह बदलाव करें",
+      sendMessage_one: "{{count}} बदलाव करें",
       sendMessage_other: "ये {{count}} बदलाव करें",
-      saveMessage_one: "यह बदलाव कोड में लागू करें",
+      saveMessage_one: "{{count}} बदलाव कोड में लागू करें",
       saveMessage_other: "ये {{count}} बदलाव कोड में लागू करें",
     },
     interactCapture: {
