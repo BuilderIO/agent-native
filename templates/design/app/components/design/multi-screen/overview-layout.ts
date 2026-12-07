@@ -124,6 +124,49 @@ export function getLineupFitOrigin(args: {
   };
 }
 
+export function anchorLineupPanOnContent(args: {
+  pan: Point;
+  scale: number;
+  viewport: LineupFitViewport;
+  frames: readonly { geometry: FrameGeometry }[];
+}): Point {
+  const { pan, scale, viewport, frames } = args;
+  if (!(scale > 0) || frames.length === 0) return pan;
+  const toCanvasX = (screenX: number) =>
+    (screenX - pan.x) / scale - SURFACE_PADDING;
+  const toCanvasY = (screenY: number) =>
+    (screenY - pan.y) / scale - SURFACE_PADDING;
+  const view = {
+    left: toCanvasX(viewport.insetLeft),
+    right: toCanvasX(viewport.width - viewport.insetRight),
+    top: toCanvasY(0),
+    bottom: toCanvasY(viewport.height),
+  };
+  const inView = frames.some(({ geometry: g }) => {
+    const box = getRotatedFrameAABB(g);
+    return (
+      box.left < view.right &&
+      box.left + box.width > view.left &&
+      box.top < view.bottom &&
+      box.top + box.height > view.top
+    );
+  });
+  if (inView) return pan;
+  const boxes = frames.map(({ geometry }) => getRotatedFrameAABB(geometry));
+  const first = boxes.reduce((best, box) =>
+    box.top < best.top || (box.top === best.top && box.left < best.left)
+      ? box
+      : best,
+  );
+  return {
+    x:
+      viewport.insetLeft +
+      LINEUP_FIT_GUTTER.x / 2 -
+      (SURFACE_PADDING + first.left) * scale,
+    y: LINEUP_FIT_GUTTER.y / 2 - (SURFACE_PADDING + first.top) * scale,
+  };
+}
+
 /**
  * Margin a widget leaves around the artboard it fits: roomy in a wide pane,
  * thin in a narrow one, where a fixed margin would leave only a sliver.

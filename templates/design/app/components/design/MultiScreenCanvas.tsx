@@ -572,6 +572,7 @@ import {
   getBoardSurfaceStaticPreviewTransform,
   getBoardSurfaceStaticPreviewViewport,
   getFocusedLineupFillHeight,
+  anchorLineupPanOnContent,
   getFocusedLineupScale,
   getLineupFitOrigin,
   getLineupFitScale,
@@ -3022,12 +3023,20 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       scale: nextScale,
       anchorOverflowTopLeft: !focusScreen && frameEntries.length === 1,
     });
-    const nextPan = {
+    const centredPan = {
       x: origin.x - (SURFACE_PADDING + boundsLeft) * nextScale,
       y:
         (focusScreen ? 0 : origin.y) -
         (SURFACE_PADDING + boundsTop) * nextScale,
     };
+    const nextPan = focusScreen
+      ? centredPan
+      : anchorLineupPanOnContent({
+          pan: centredPan,
+          scale: nextScale,
+          viewport,
+          frames: frameEntries,
+        });
     panRef.current = nextPan;
     setPan(nextPan);
     lineupRecenterCameraRef.current = {

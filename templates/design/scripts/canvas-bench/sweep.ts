@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import {
   appendFileSync,
   existsSync,
@@ -23,6 +23,11 @@ const { values } = parseArgs({
     fixed: { type: "string", default: "" },
     tag: { type: "string", default: "" },
     "keep-going": { type: "boolean", default: false },
+    "until-broken": { type: "boolean", default: false },
+    growth: { type: "string", default: "2" },
+    "max-grown-steps": { type: "string", default: "12" },
+    "max-screens": { type: "string", default: "16000" },
+    "keep-sources": { type: "boolean", default: false },
   },
 });
 
@@ -32,7 +37,10 @@ const AXES: Record<string, string> = {
   height: "--height",
   "image-mp": "--image-mp",
   loops: "--loops",
+  style: "--style",
+  "text-kb": "--text-kb",
 };
+const NUMERIC_AXES = new Set(Object.keys(AXES).filter((a) => a !== "style"));
 const axis = values.axis ?? "";
 const flag = AXES[axis];
 if (!flag)
@@ -41,6 +49,27 @@ if (!values["base-url"]) throw new Error("--base-url is required");
 if (!values.out) throw new Error("--out is required");
 const steps = (values.steps ?? "").split(",").filter(Boolean);
 if (!steps.length) throw new Error("--steps is required");
+if (NUMERIC_AXES.has(axis)) {
+  for (const step of steps) {
+    if (!Number.isFinite(Number(step)))
+      throw new Error(`--steps for ${axis} must be numbers, got ${step}`);
+  }
+}
+
+const untilBroken = values["until-broken"];
+const growth = Number(values.growth);
+const maxGrownSteps = Number(values["max-grown-steps"]);
+const maxScreens = Number(values["max-screens"]);
+if (untilBroken) {
+  if (axis !== "screens")
+    throw new Error("--until-broken only supports --axis screens");
+  if (!(growth > 1))
+    throw new Error(`--growth must be a number over 1, got ${values.growth}`);
+  if (!Number.isInteger(maxGrownSteps) || maxGrownSteps < 1)
+    throw new Error("--max-grown-steps must be a positive integer");
+  if (!Number.isInteger(maxScreens) || maxScreens < 1)
+    throw new Error("--max-screens must be a positive integer");
+}
 
 const designDir = fileURLToPath(new URL("../..", import.meta.url));
 const out = values.out.startsWith("/")
@@ -52,6 +81,7 @@ mkdirSync(`${out}/sources`, { recursive: true });
 mkdirSync(`${out}/runs`, { recursive: true });
 
 const BROKEN_P95_MS = 33.4;
+const SOURCE_GENERATION_FAILED = "source generation failed";
 
 async function waitForQuietMachine() {
   for (let i = 0; i < 120; i += 1) {
@@ -81,7 +111,12 @@ type BenchJson = {
   runs: { actions?: Record<string, ActionJson | undefined> }[];
   numbersValid: boolean;
   numbersInvalidReasons: string[];
-  failures: { run: number; action: string; message: string }[];
+  failures: {
+    run: number;
+    action: string;
+    message: string;
+    crashed?: boolean;
+  }[];
   screenCount: number;
 };
 type ActionSummary = Record<string, number | number[] | null>;
@@ -92,6 +127,7 @@ type StepSummary = {
   reason?: string;
   reasons?: string[];
   failures?: string[];
+  crashed?: boolean;
   screenCount?: number;
   perAction?: Record<string, ActionSummary>;
 };
@@ -137,6 +173,18 @@ function summarize(runDir: string, exit: number): StepSummary {
       allVisibleReadyMs: r1(median(ex("allVisibleReadyMs"))),
       canvasMountedMs: r1(median(ex("canvasMountedMs"))),
       heapUsedMb: r1(median(ex("heapUsedMb"))),
+      pageHeapUsedMb: r1(median(ex("pageHeapUsedMb"))),
+      screensHeapUsedMb: r1(median(ex("screensHeapUsedMb"))),
+      pageRssMb: r1(median(ex("pageRssMb"))),
+      screensRssMb: r1(median(ex("screensRssMb"))),
+      gpuRssMb: r1(median(ex("gpuRssMb"))),
+      browserRssMb: r1(median(ex("browserRssMb"))),
+      totalRssMb: r1(median(ex("totalRssMb"))),
+      pageFootprintMb: r1(median(ex("pageFootprintMb"))),
+      screensFootprintMb: r1(median(ex("screensFootprintMb"))),
+      gpuFootprintMb: r1(median(ex("gpuFootprintMb"))),
+      browserFootprintMb: r1(median(ex("browserFootprintMb"))),
+      totalFootprintMb: r1(median(ex("totalFootprintMb"))),
       liveIframesMax: median(ex("liveIframesMax")),
       fps: r1(median(ex("fps"))),
       steadyP95Ms: r1(median(ex("steadyP95Ms"))),
@@ -152,17 +200,40 @@ function summarize(runDir: string, exit: number): StepSummary {
     failures: json.failures.map(
       (f) => `run ${f.run} [${f.action}]: ${f.message.slice(0, 300)}`,
     ),
+    crashed: json.failures.some((f) => f.crashed === true),
     screenCount: json.screenCount,
     perAction,
   };
 }
 
 let brokenStreak = 0;
-for (const step of steps) {
+let lastGood: string | null = null;
+let firstBroken: string | null = null;
+let noBreakReason = null as string | null;
+let grown = 0;
+const queue = [...steps];
+const nextStep = (): string | undefined => {
+  const given = queue.shift();
+  if (given !== undefined || !untilBroken) return given;
+  if (grown >= maxGrownSteps) {
+    noBreakReason = `no break within ${maxGrownSteps} grown steps`;
+    return undefined;
+  }
+  const next = Math.ceil(Number(lastStep) * growth);
+  if (next > maxScreens) {
+    noBreakReason = `no break up to ${lastStep} screens (--max-screens ${maxScreens})`;
+    return undefined;
+  }
+  grown += 1;
+  return String(next);
+};
+let lastStep = steps[steps.length - 1] as string;
+for (let step = nextStep(); step !== undefined; step = nextStep()) {
+  lastStep = step;
   await waitForQuietMachine();
   const name = `${label}-${step}`;
   const source = `${out}/sources/${name}.json`;
-  execFileSync(
+  const generated = spawnSync(
     "pnpm",
     [
       "exec",
@@ -182,13 +253,28 @@ for (const step of steps) {
       shell: process.platform === "win32",
     },
   );
+  const generationFailed = generated.status !== 0;
+  if (generationFailed) {
+    console.log(
+      `source generation failed for ${name} (${generated.error?.message ?? `exit ${generated.status}`})`,
+    );
+    rmSync(source, { force: true });
+  }
   const runDir = `${out}/runs/${name}`;
   let result: StepSummary = {
     exit: -1,
     resultFolder: null,
     numbersValid: false,
   };
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
+  if (generationFailed) {
+    result = {
+      exit: generated.status ?? -1,
+      resultFolder: null,
+      numbersValid: false,
+      reason: SOURCE_GENERATION_FAILED,
+    };
+  }
+  for (let attempt = 1; !generationFailed && attempt <= 2; attempt += 1) {
     rmSync(runDir, { recursive: true, force: true });
     console.log(`=== ${name} (attempt ${attempt}) ===`);
     const proc = spawnSync(
@@ -221,6 +307,7 @@ for (const step of steps) {
     const spoiled = !result.numbersValid && !result.failures?.length;
     if (!spoiled) break;
   }
+  if (!values["keep-sources"]) rmSync(source, { force: true });
   const actionsP95 = ["zoom", "pan", "pan-zoomed"]
     .map((a) => result.perAction?.[a]?.["p95"])
     .filter((v): v is number => typeof v === "number");
@@ -231,9 +318,47 @@ for (const step of steps) {
   const record = { axis, step, label, fixed, broken, ...result };
   appendFileSync(`${out}/results.jsonl`, `${JSON.stringify(record)}\n`);
   console.log(JSON.stringify(record, null, 1).slice(0, 3000));
+  if (untilBroken && broken) {
+    firstBroken = step;
+    const reason = generationFailed
+      ? SOURCE_GENERATION_FAILED
+      : result.crashed
+        ? "renderer crash"
+        : result.failures?.length
+          ? "action failed"
+          : result.exit !== 0 || !result.numbersValid
+            ? "run did not produce valid numbers"
+            : `p95 over ${BROKEN_P95_MS} ms`;
+    const ceiling = {
+      kind: "ceiling",
+      axis,
+      label,
+      fixed,
+      lastGood,
+      firstBroken,
+      reason,
+    };
+    appendFileSync(`${out}/results.jsonl`, `${JSON.stringify(ceiling)}\n`);
+    console.log(JSON.stringify(ceiling));
+    break;
+  }
+  if (!broken) lastGood = step;
   brokenStreak = broken ? brokenStreak + 1 : 0;
   if (brokenStreak >= 2 && !values["keep-going"]) {
     console.log(`two steps in a row broken on ${axis}; stopping this axis`);
     break;
   }
+}
+if (untilBroken && firstBroken === null && noBreakReason !== null) {
+  const ceiling = {
+    kind: "ceiling",
+    axis,
+    label,
+    fixed,
+    lastGood,
+    firstBroken: null,
+    reason: noBreakReason,
+  };
+  appendFileSync(`${out}/results.jsonl`, `${JSON.stringify(ceiling)}\n`);
+  console.log(JSON.stringify(ceiling));
 }

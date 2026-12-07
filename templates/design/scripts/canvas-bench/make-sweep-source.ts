@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { parseArgs } from "node:util";
@@ -22,6 +23,10 @@ const { values } = parseArgs({
     "image-mp": { type: "string" },
     "images-per-screen": { type: "string" },
     loops: { type: "string" },
+    style: { type: "string" },
+    "unique-images": { type: "boolean", default: false },
+    "text-kb": { type: "string" },
+    "text-screens": { type: "string" },
     out: { type: "string" },
     title: { type: "string" },
   },
@@ -58,6 +63,36 @@ const imagesPerScreen = Math.floor(
   ),
 );
 const loops = Math.floor(positive("loops", values.loops, BASELINE.loops, 0));
+const textKb = positive("text-kb", values["text-kb"], 0, 0);
+const textScreens = Math.min(
+  screens,
+  Math.floor(positive("text-screens", values["text-screens"], screens, 1)),
+);
+const STYLES = {
+  none: "",
+  shadow: `
+  .c { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); } /* guard:allow-raw-color — synthetic bench page */`,
+  blur: `
+  .c { filter: blur(4px); }`,
+  gradient: `
+  .s { background: radial-gradient(circle at 20% 20%, #ffd5a8, #a8c8ff 70%); } /* guard:allow-raw-color — synthetic bench page */
+  .c { background: linear-gradient(135deg, #ff9a9e, #fad0c4 45%, #a1c4fd); } /* guard:allow-raw-color — synthetic bench page */`,
+  radius: `
+  .s { border: 2px solid #999; border-radius: 16px; } /* guard:allow-raw-color — synthetic bench page */
+  .c { border: 2px solid #999; border-radius: 12px; } /* guard:allow-raw-color — synthetic bench page */`,
+  all: `
+  .s { background: radial-gradient(circle at 20% 20%, #ffd5a8, #a8c8ff 70%); border: 2px solid #999; border-radius: 16px; } /* guard:allow-raw-color — synthetic bench page */
+  .c { background: linear-gradient(135deg, #ff9a9e, #fad0c4 45%, #a1c4fd); border: 2px solid #999; border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); filter: blur(4px); } /* guard:allow-raw-color — synthetic bench page */`,
+} as const;
+type SweepStyle = keyof typeof STYLES;
+const style = values.style ?? "none";
+if (!Object.keys(STYLES).includes(style)) {
+  throw new Error(
+    `--style must be one of ${Object.keys(STYLES).join(", ")}, got ${style}`,
+  );
+}
+const styleCss = STYLES[style as SweepStyle];
+const uniqueImages = values["unique-images"];
 const out = values.out;
 if (!out) throw new Error("--out is required");
 
@@ -84,7 +119,10 @@ function chunk(type: string, data: Buffer): Buffer {
   return Buffer.concat([length, body, crc]);
 }
 
-function makePng(megapixels: number): {
+function makePng(
+  megapixels: number,
+  seed = 0,
+): {
   data: Buffer;
   width: number;
   height: number;
@@ -103,6 +141,14 @@ function makePng(megapixels: number): {
       raw[i] = ((x * 255) / width + checker) & 255;
       raw[i + 1] = ((y * 255) / rows + checker) & 255;
       raw[i + 2] = (((x + y) * 255) / (width + rows)) & 255;
+    }
+  }
+  if (seed > 0) {
+    if (width * rows < 4)
+      throw new Error("--unique-images needs an image of at least 4 pixels");
+    for (let k = 0; k < 4; k += 1) {
+      const y = Math.floor(k / width);
+      raw[y * stride + 1 + (k - y * width) * 3] = (seed >>> (8 * k)) & 255;
     }
   }
   const header = Buffer.alloc(13);
@@ -130,6 +176,51 @@ const image =
       })()
     : null;
 
+const uniqueImageHashes = new Set<string>();
+function uniqueImageUrl(n: number): string {
+  const data = makePng(imageMp, n + 1).data;
+  const hash = createHash("sha1").update(data).digest("hex");
+  if (uniqueImageHashes.has(hash))
+    throw new Error(`--unique-images produced a duplicate image at index ${n}`);
+  uniqueImageHashes.add(hash);
+  return `data:image/png;base64,${data.toString("base64")}`;
+}
+
+const WORDS =
+  "the of and a to in is that it was for on are as with his they at be this from have or by one had not but what all were when we there can an your which their said if do will each about how up out them then she many some so these would other into has more her two like him see time could no make than first been its who now people my made over did down only way find use may water long little very after words called just where most know get through back much before go good new write our me man too any day same right look think also around another came come work three word must because does part even place well such here take why things help put years different away again off went old number great tell men say small every found still between name should home big give air line set own under read last never us left end along while might next sound below saw something thought both few those always looked show large often together asked house world going want school important until form food keep children feet land side without boy once animals life enough took sometimes four head above kind began almost live page got earth need far hand high year mother light country father let night picture being study second soon story since white ever paper hard near sentence better best across during today however sure knew try told young sun thing whole hear example heard several change answer room sea against top turned learn point city play toward five using himself usually".split(
+    " ",
+  );
+
+function proseOfKb(kb: number): string {
+  const target = Math.round(kb * 1024);
+  let state = 0x2545f491;
+  const next = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+  const paragraphs: string[] = [];
+  let size = 0;
+  while (size < target) {
+    const sentences: string[] = [];
+    const count = 3 + Math.floor(next() * 5);
+    for (let s = 0; s < count; s += 1) {
+      const words: string[] = [];
+      const length = 6 + Math.floor(next() * 14);
+      for (let w = 0; w < length; w += 1) {
+        words.push(WORDS[Math.floor(next() * WORDS.length)] ?? "the");
+      }
+      const first = words[0] ?? "the";
+      words[0] = first.charAt(0).toUpperCase() + first.slice(1);
+      sentences.push(`${words.join(" ")}.`);
+    }
+    const paragraph = sentences.join(" ");
+    paragraphs.push(paragraph);
+    size += paragraph.length + 2;
+  }
+  return paragraphs.join("\n\n").slice(0, target);
+}
+const prose = textKb > 0 ? proseOfKb(textKb) : "";
+
 function id(prefix: string, n: number): string {
   return `${prefix}${n.toString(36).padStart(6, "0")}`;
 }
@@ -151,9 +242,11 @@ function screenHtml(index: number): string {
     ? Array.from(
         { length: imagesPerScreen },
         (_, n) =>
-          `<img class="big" alt="" width="${image.width}" height="${image.height}" src="${image.url}" data-n="${n}">`,
+          `<img class="big" alt="" width="${image.width}" height="${image.height}" src="${uniqueImages ? uniqueImageUrl((index - 1) * imagesPerScreen + n) : image.url}" data-n="${n}">`,
       ).join("")
     : "";
+  const doc =
+    prose && index <= textScreens ? `<div class="doc">${prose}</div>` : "";
   const script =
     loops > 0
       ? `<script>
@@ -185,15 +278,15 @@ function screenHtml(index: number): string {
   html, body { margin: 0; width: ${BASELINE.width}px; height: ${height}px; overflow: hidden; background: #f6f6f4; font: 14px/1.4 system-ui, sans-serif; color: #222; } /* guard:allow-raw-color — synthetic bench page */
   .s { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 8px; border-bottom: 1px solid #ddd; } /* guard:allow-raw-color — synthetic bench page */
   .c { margin: 0; padding: 4px; background: #fff; border: 1px solid #e3e3e0; border-radius: 4px; } /* guard:allow-raw-color — synthetic bench page */
-  .big { display: block; width: 100%; height: auto; }
-  #spin { position: fixed; top: 0; left: 0; width: 8px; height: 8px; }
+  .big { display: block; width: 100%; height: auto; }${styleCss}
+${prose ? `  .doc { margin: 8px; white-space: pre-wrap; font: 16px/1.5 Georgia, serif; }\n` : ""}  #spin { position: fixed; top: 0; left: 0; width: 8px; height: 8px; }
 </style>
 </head>
 <body>
 <h1 style="margin:8px">Screen ${index}</h1>
 <div id="spin"></div>
 ${nodes.join("\n")}
-${images}
+${images}${doc ? `\n${doc}` : ""}
 ${script}
 </body>
 </html>`;
@@ -260,7 +353,7 @@ for (let i = 0; i < screens; i += 1) {
 
 const title =
   values.title ??
-  `Sweep screens=${screens} dom=${dom} height=${height} imageMp=${imageMp} loops=${loops}`;
+  `Sweep screens=${screens} dom=${dom} height=${height} imageMp=${imageMp} loops=${loops}${style === "none" ? "" : ` style=${style}`}${uniqueImages ? " unique-images" : ""}${textKb > 0 ? ` textKb=${textKb} textScreens=${textScreens}` : ""}`;
 const data = {
   boardFileId: id("b", 0),
   boardObjects: null,
@@ -283,5 +376,5 @@ writeFileSync(
   }),
 );
 console.log(
-  `${out}: ${screens} screens, ${dom} dom/screen, ${height}px tall, image ${imageMp}MP${image ? ` (${image.width}x${image.height}, ${Math.round(image.data.length / 1024)} KiB png)` : ""}, ${loops} rAF loops/screen`,
+  `${out}: ${screens} screens, ${dom} dom/screen, ${height}px tall, image ${imageMp}MP${image ? ` (${image.width}x${image.height}, ${Math.round(image.data.length / 1024)} KiB png)` : ""}, ${loops} rAF loops/screen${style === "none" ? "" : `, style ${style}`}${uniqueImages ? ", unique images" : ""}${textKb > 0 ? `, ${textKb} KB text in ${textScreens} screens` : ""}`,
 );
