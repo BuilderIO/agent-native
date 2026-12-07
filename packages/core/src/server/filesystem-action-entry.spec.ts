@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
 import { actionCallIsRetrySafe } from "../action-call-classification.js";
+import { LAZY_ACTION_ENTRY } from "../action-frame.js";
 import {
   ACTION_EXECUTION_KEY,
   actionCallIntent,
@@ -16,6 +17,7 @@ import {
 import { loadActionsFromStaticRegistry } from "./action-discovery.js";
 import {
   actionDefinition,
+  carryExecutionKey,
   filesystemActionEntry,
   importDevActionEntry,
 } from "./filesystem-action-entry.js";
@@ -487,5 +489,27 @@ describe("importDevActionEntry", () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe("carryExecutionKey", () => {
+  it("carries the key of the action a lazy entry loaded", () => {
+    const key = {};
+    const to = {};
+
+    carryExecutionKey(
+      { [LAZY_ACTION_ENTRY]: { entry: { [ACTION_EXECUTION_KEY]: key } } },
+      to,
+    );
+
+    expect((to as Record<symbol, unknown>)[ACTION_EXECUTION_KEY]).toBe(key);
+  });
+
+  it("carries nothing from an entry with no key", () => {
+    const to = {};
+
+    carryExecutionKey({}, to);
+
+    expect(Object.getOwnPropertySymbols(to)).toEqual([]);
   });
 });

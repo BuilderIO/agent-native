@@ -2,11 +2,16 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
 import {
+  ACTION_EXECUTION_KEY,
+  actionExecutionKey,
   actionExecutionStorage,
   currentActionAutomation,
   currentActionOriginCaller,
   noteObservedWrite,
+  LAZY_ACTION_ENTRY,
+  LAZY_SCHEMA_TARGET,
   observingWrites,
+  resolvedActionSchema,
   withoutWriteObservation,
   type ActionExecutionFrame,
 } from "./action-frame.js";
@@ -276,4 +281,55 @@ describe("currentActionAutomation", () => {
     await outer.run({}, { caller: "frontend" });
     expect(seen).toEqual([run, undefined]);
   });
+});
+
+describe("actionExecutionKey", () => {
+  const key = {};
+
+  it("reads an entry's own key", () => {
+    expect(actionExecutionKey({ [ACTION_EXECUTION_KEY]: key })).toBe(key);
+  });
+
+  it("reads a lazy entry's key from the action it loaded", () => {
+    const loaded = { [ACTION_EXECUTION_KEY]: key };
+
+    expect(actionExecutionKey({ [LAZY_ACTION_ENTRY]: { entry: loaded } })).toBe(
+      key,
+    );
+  });
+
+  it("has no key for a lazy entry that has not loaded", () => {
+    expect(
+      actionExecutionKey({ [LAZY_ACTION_ENTRY]: { entry: undefined } }),
+    ).toBeUndefined();
+  });
+
+  it.each([null, "key", 1])(
+    "ignores a key that is not an object (%s)",
+    (value) => {
+      expect(
+        actionExecutionKey({ [ACTION_EXECUTION_KEY]: value }),
+      ).toBeUndefined();
+      expect(
+        actionExecutionKey({
+          [LAZY_ACTION_ENTRY]: { entry: { [ACTION_EXECUTION_KEY]: value } },
+        }),
+      ).toBeUndefined();
+    },
+  );
+});
+
+describe("resolvedActionSchema", () => {
+  it("answers a schema stand-in with the schema it stands for", () => {
+    const schema = z.string();
+
+    expect(resolvedActionSchema({ [LAZY_SCHEMA_TARGET]: schema })).toBe(schema);
+  });
+
+  it.each([z.string(), undefined, null, "schema"])(
+    "returns anything else as it is (%s)",
+    (schema) => {
+      expect(resolvedActionSchema(schema)).toBe(schema);
+    },
+  );
 });
