@@ -75,16 +75,45 @@ function batch(overrides: Partial<InteractBatch> = {}): InteractBatch {
 describe("InteractBatchSummary", () => {
   it("collapses to five numbered badges, then +N and the count", async () => {
     const host = await mount(<InteractBatchSummary batch={batch()} />);
-    const toggle = host.querySelector("[data-interact-batch-toggle]");
-    expect(toggle?.textContent).toBe(
-      "12345designEditor.interactBatch.more|3designEditor.interactBatch.changes|8",
-    );
-    expect(host.querySelector("[data-interact-batch-list]")).toBeNull();
-    const badges = toggle?.querySelectorAll("[data-interact-pin-number]");
-    expect(badges).toHaveLength(5);
-    for (const badge of badges ?? []) {
-      expect(badge.className).toContain("size-3.5");
+    const badges = host.querySelectorAll("[data-interact-batch-badge]");
+    expect(Array.from(badges, (badge) => badge.textContent)).toEqual([
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+    ]);
+    for (const badge of badges) {
+      expect(
+        badge.querySelector("[data-interact-pin-number]")?.className,
+      ).toContain("size-3.5");
     }
+    expect(host.textContent).toContain("designEditor.interactBatch.more|3");
+    expect(
+      host.querySelector("[data-interact-batch-toggle]")?.textContent,
+    ).toBe("designEditor.interactBatch.changes|8");
+    expect(host.querySelector("[data-interact-batch-list]")).toBeNull();
+  });
+
+  it("jumps to a pin from its badge, and only the toggle opens the list", async () => {
+    const value = batch();
+    const host = await mount(<InteractBatchSummary batch={value} />);
+    const badge = host.querySelector<HTMLButtonElement>(
+      '[data-interact-batch-badge="3"]',
+    );
+    expect(badge?.tagName).toBe("BUTTON");
+    expect(badge?.getAttribute("aria-label")).toBe(
+      "designEditor.interactBatch.pinLabel|3|Layer 3",
+    );
+    await click(badge);
+    expect(value.focus).toHaveBeenCalledExactlyOnceWith("pin-3");
+    expect(host.querySelector("[data-interact-batch-list]")).toBeNull();
+    const toggle = host.querySelector("[data-interact-batch-toggle]");
+    await click(toggle);
+    expect(toggle?.getAttribute("aria-expanded")).toBe("true");
+    expect(host.querySelector("[data-interact-batch-list]")).not.toBeNull();
+    await click(toggle);
+    expect(host.querySelector("[data-interact-batch-list]")).toBeNull();
   });
 
   it("expands to a list where a row jumps to its pin and its × removes it", async () => {

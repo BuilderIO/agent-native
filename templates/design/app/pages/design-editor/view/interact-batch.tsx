@@ -159,6 +159,31 @@ export function InteractBatchSummary({
       className="flex w-full min-w-0 flex-col text-fg"
     >
       <div className="flex min-h-7 items-center gap-1.5">
+        <span data-interact-batch-badges="" className="flex items-center">
+          {batch.pins.slice(0, SUMMARY_BADGES).map((pin, index) => (
+            <IconButton
+              key={pin.id}
+              type="button"
+              size="sm"
+              variant="ghost"
+              color="gray"
+              data-interact-batch-badge={index + 1}
+              aria-label={t("designEditor.interactBatch.pinLabel", {
+                number: index + 1,
+                layer: pin.label,
+              })}
+              onClick={() => batch.focus(pin.id)}
+              className={index > 0 ? "-ms-2" : "-ms-1"}
+            >
+              <PinNumber number={index + 1} small />
+            </IconButton>
+          ))}
+        </span>
+        {extra > 0 ? (
+          <span className="type-caption tabular-nums text-fg-muted">
+            {t("designEditor.interactBatch.more", { count: extra })}
+          </span>
+        ) : null}
         <Button
           variant="ghost"
           color="gray"
@@ -167,18 +192,8 @@ export function InteractBatchSummary({
           aria-expanded={expanded}
           onClick={() => setExpanded((open) => !open)}
           size="sm"
-          className="-ms-1.5 min-w-0 gap-2"
+          className="min-w-0 gap-1"
         >
-          <span className="flex items-center -space-x-0.5">
-            {batch.pins.slice(0, SUMMARY_BADGES).map((pin, index) => (
-              <PinNumber key={pin.id} number={index + 1} small />
-            ))}
-            {extra > 0 ? (
-              <span className="ms-1.5 type-caption tabular-nums text-fg-muted">
-                {t("designEditor.interactBatch.more", { count: extra })}
-              </span>
-            ) : null}
-          </span>
           <span className="truncate type-caption text-fg-muted">
             {t("designEditor.interactBatch.changes", { count })}
           </span>

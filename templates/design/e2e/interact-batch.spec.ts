@@ -51,6 +51,17 @@ test("Select shows a toolbar for the picked text; a change pins it, and Save wri
   await expect(
     page.locator("[data-design-bottom-toolbar-dock] [data-interact-batch]"),
   ).toHaveCount(0);
+
+  await page.keyboard.press("Escape");
+  await expect(selection).toHaveCount(0);
+  await summary.getByRole("button", { name: /^Change 1: / }).click();
+  await expect(selection).toBeVisible();
+  await expect(selection).toHaveAttribute(
+    "data-interact-selection-kind",
+    "text",
+  );
+  await expect(summary.locator("[data-interact-batch-list]")).toHaveCount(0);
+
   await summary.locator("[data-interact-batch-toggle]").click();
   await expect(summary.locator("[data-interact-batch-list] li")).toHaveCount(1);
   await expect(summary.locator("[data-interact-batch-list]")).toContainText(
