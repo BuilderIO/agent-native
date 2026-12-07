@@ -441,6 +441,7 @@ import {
 } from "./DetailsSourcePanel";
 import { databaseFilterSelectedValues } from "./filter-chips";
 import { contentFilterFields, useContentFilterKitState } from "./filter-kit";
+import { useRowsAfterFirstPaint } from "./first-paint-rows";
 import { DatabaseFormView } from "./FormView";
 import { DatabaseGalleryView } from "./GalleryView";
 import type { GitHubCollectionPlace } from "./github-availability";
@@ -7106,6 +7107,10 @@ function DatabaseTableView({
     { type: "table", groupByPropertyId },
     groupableProperties,
   );
+  const firstPaintRowItems = useRowsAfterFirstPaint(rowItems, {
+    enabled: !grouped,
+    loading: isLoading,
+  });
   const cleanDefaultTable =
     items.length === 0 &&
     properties.length === 0 &&
@@ -8022,7 +8027,7 @@ function DatabaseTableView({
                               onOpenPage={onRowOpenPage}
                             />
                           ))
-                        : rowItems.map((item, index) => (
+                        : firstPaintRowItems.map((item, index) => (
                             <DatabaseTableRow
                               key={item.id}
                               item={item}
