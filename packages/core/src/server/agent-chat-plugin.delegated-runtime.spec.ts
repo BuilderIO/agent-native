@@ -1549,14 +1549,12 @@ describe.each(SURFACES)("$name surface", (surface) => {
       }
     }, 240_000);
 
-    const modeIndex = MODES.indexOf(mode);
+    const askAppModes = MODES.filter((m) => m.callable.ask_app).slice(1);
+    const askAppIndex = askAppModes.indexOf(mode);
     const routes =
-      modeIndex === 0
+      mode === MODES[0]
         ? REMOTE_ROUTES
-        : REMOTE_ROUTES.slice(
-            (modeIndex - 1) % REMOTE_ROUTES.length,
-            ((modeIndex - 1) % REMOTE_ROUTES.length) + 1,
-          );
+        : [REMOTE_ROUTES[Math.max(askAppIndex, 0) % REMOTE_ROUTES.length]];
     describe.each(routes)("remote $name", (route) => {
       it("contains the destination app's receiver", async () => {
         await bootRuntime(mode.plugin);
