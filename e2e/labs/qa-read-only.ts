@@ -14,13 +14,12 @@ const authPaths = new Set([
 
 const CONTENT_APP = "content-2";
 
-// Content-2's welcome writes plus its batch POST, which dispatches each item as GET.
 const contentOnboardingPaths = new Set([
   "/_agent-native/actions/save-content-welcome-profile",
   "/_agent-native/actions/set-content-workspace-purpose",
-  "/_agent-native/actions/get-actions-batch",
   "/_agent-native/onboarding/first-run/complete",
 ]);
+const contentBatchPath = "/_agent-native/actions/get-actions-batch";
 
 export function allowsReadOnlyQaRequest(
   method: string,
@@ -35,16 +34,12 @@ export function allowsReadOnlyQaRequest(
   if (navigation && request.origin !== origin) return false;
   if (method === "GET" || method === "HEAD" || method === "OPTIONS")
     return true;
-  if (
-    method !== "POST" ||
-    !(signingIn || onboarding) ||
-    request.origin !== origin
-  )
-    return false;
+  if (method !== "POST" || request.origin !== origin) return false;
   const prefix = "/" + app + "/";
   const path = request.pathname.startsWith(prefix)
     ? request.pathname.slice(prefix.length - 1)
     : request.pathname;
+  if (app === CONTENT_APP && path === contentBatchPath) return true;
   if (signingIn && authPaths.has(path)) return true;
   return onboarding && app === CONTENT_APP && contentOnboardingPaths.has(path);
 }

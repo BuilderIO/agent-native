@@ -607,14 +607,20 @@ async function completeContentFirstRun(page: Page): Promise<void> {
   const dialog = page.getByRole("dialog", { name: "Set up your workspace" });
   await dialog.waitFor({ state: "visible", timeout: 30_000 });
   const name = dialog.locator("#workspace-welcome-name");
-  if (await name.isVisible()) {
-    await name.fill("QA Fleet");
-    await dialog.locator('form button[type="submit"]').click({ timeout: 30_000 });
-  }
   const teamPurpose = dialog.locator(
     'input[name="workspace-purpose"][value="team"]',
   );
-  await teamPurpose.waitFor({ state: "visible", timeout: 30_000 });
+  const firstStep = await Promise.any([
+    name.waitFor({ state: "visible", timeout: 30_000 }).then(() => "name"),
+    teamPurpose
+      .waitFor({ state: "visible", timeout: 30_000 })
+      .then(() => "purpose"),
+  ]);
+  if (firstStep === "name") {
+    await name.fill("QA Fleet");
+    await dialog.locator('form button[type="submit"]').click({ timeout: 30_000 });
+    await teamPurpose.waitFor({ state: "visible", timeout: 30_000 });
+  }
   await teamPurpose.check({ timeout: 30_000 });
   await dialog.locator('form button[type="submit"]').click({ timeout: 30_000 });
   await dialog.waitFor({ state: "hidden", timeout: 30_000 });
@@ -759,7 +765,18 @@ async function main() {
   receipt.assertionCorrections = assertionCorrections;
   const effectiveStep = (original: Step): Step => {
     if (!readOnlyMode) return original;
-    const { step, corrected } = correctReadOnlyQaStep(target, original);
+    const basePath = new URL(appBase).pathname.replace(/\/$/, "");
+    const pagePath = new URL(activePage?.url() ?? appBase).pathname;
+    const currentPath =
+      pagePath === basePath
+        ? "/"
+        : pagePath.startsWith(`${basePath}/`)
+          ? pagePath.slice(basePath.length)
+          : pagePath;
+    const { step, corrected } = correctReadOnlyQaStep(
+      { ...target, path: currentPath },
+      original,
+    );
     if (corrected) assertionCorrections.push({ original, effective: step });
     return step;
   };

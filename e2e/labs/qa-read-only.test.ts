@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
+  correctReadOnlyQaStep,
 } from "./qa-read-only.ts";
 
 await test("read-only QA allows authenticated workspace navigation and explicit GET actions", () => {
@@ -88,7 +89,38 @@ await test("read-only QA permits only same-origin email-link POSTs during sign-i
   }
 });
 
-await test("read-only QA allows onboarding writes and its GET batch only during setup", () => {
+await test("read-only QA allows Content-2 GET batching in every phase", () => {
+  const origin = "https://labs.agent-native.com";
+  const allows = (
+    app: string,
+    path: string,
+    method = "POST",
+    base = origin,
+  ) =>
+    allowsReadOnlyQaRequest(
+      method,
+      new URL(path, base).href,
+      false,
+      origin,
+      app,
+      false,
+      false,
+    );
+  for (const path of [
+    "/_agent-native/actions/get-actions-batch",
+    "/content-2/_agent-native/actions/get-actions-batch",
+  ]) {
+    assert.equal(allows("content-2", path), true);
+    assert.equal(allows("content-2", path, "GET"), true);
+    assert.equal(allows("content-2", path, "POST", "https://outside.invalid"), false);
+    assert.equal(allows("decks-2", path), false);
+    assert.equal(allows("content-2", path + "/extra"), false);
+    for (const method of ["PUT", "PATCH", "DELETE"])
+      assert.equal(allows("content-2", path, method), false);
+  }
+});
+
+await test("read-only QA allows onboarding writes only during setup", () => {
   const origin = "https://labs.agent-native.com";
   const allows = (
     app: string,
@@ -109,7 +141,6 @@ await test("read-only QA allows onboarding writes and its GET batch only during 
   const endpoints = [
     "/_agent-native/actions/save-content-welcome-profile",
     "/_agent-native/actions/set-content-workspace-purpose",
-    "/_agent-native/actions/get-actions-batch",
     "/_agent-native/onboarding/first-run/complete",
   ];
   for (const endpoint of endpoints) {
@@ -149,9 +180,7 @@ await test("read-only QA allows onboarding writes and its GET batch only during 
   );
 });
 
-await test("read-only QA corrects only the Content-2 /home Ask AI text locator", async () => {
-  const { correctReadOnlyQaStep } = await import("./qa-read-only.ts");
-  assert.equal(typeof correctReadOnlyQaStep, "function");
+await test("read-only QA corrects only the Content-2 /home Ask AI text locator", () => {
   const original = { expectVisible: 'text="Ask AI"' };
   const target = { app: "content-2", path: "/home" };
   assert.deepEqual(correctReadOnlyQaStep(target, original), {
