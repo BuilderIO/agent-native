@@ -32,19 +32,19 @@ npx @agent-native/actions inspect
 
 ### CLI Commands & Flags
 
-| Command / Flag                          | Description                                                              |
-| --------------------------------------- | ------------------------------------------------------------------------ |
-| `init [--framework <name>] [--dry-run]` | Detect framework, scaffold starter files, and install the agent skill    |
-| `skill [--force] [--print]`             | Install or print `.agents/skills/agent-native-actions/SKILL.md`          |
-| `generate [--dir <path>]`               | Regenerate `.generated/actions.ts` and `.generated/action-types.d.ts`    |
-| `mcp [--registry <path>]`               | Start a local `stdio` MCP server over `actions/`                         |
-| `inspect`                               | Print JSON metadata for all discovered actions                           |
-| `--list`                                | Print action names, HTTP methods, and descriptions                       |
-| `--help`                                | Print an action's description and input JSON Schema                      |
-| `--approved`                            | Confirm execution for an action gated by `needsApproval`                 |
-| `--registry <file>`                     | Load a `createActions()` export (`actions` or default), not `actions/`   |
-| `--dir <path>`                          | Scan a custom actions directory (default: `actions`)                     |
-| `--remote <url> [--token <bearer>]`     | Invoke an action against a deployed HTTP endpoint                        |
+| Command / Flag                          | Description                                                            |
+| --------------------------------------- | ---------------------------------------------------------------------- |
+| `init [--framework <name>] [--dry-run]` | Detect framework, scaffold starter files, and install the agent skill  |
+| `skill [--force] [--print]`             | Install or print `.agents/skills/agent-native-actions/SKILL.md`        |
+| `generate [--dir <path>]`               | Regenerate `.generated/actions.ts` and `.generated/action-types.d.ts`  |
+| `mcp [--registry <path>]`               | Start a local `stdio` MCP server over `actions/`                       |
+| `inspect`                               | Print JSON metadata for all discovered actions                         |
+| `--list`                                | Print action names, HTTP methods, and descriptions                     |
+| `--help`                                | Print an action's description and input JSON Schema                    |
+| `--approved`                            | Confirm execution for an action gated by `needsApproval`               |
+| `--registry <file>`                     | Load a `createActions()` export (`actions` or default), not `actions/` |
+| `--dir <path>`                          | Scan a custom actions directory (default: `actions`)                   |
+| `--remote <url> [--token <bearer>]`     | Invoke an action against a deployed HTTP endpoint                      |
 
 ### Approval Gates in the Terminal
 
