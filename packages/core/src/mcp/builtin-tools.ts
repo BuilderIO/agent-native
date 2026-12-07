@@ -899,7 +899,12 @@ function openAppTool(config: MCPConfig, inlineMcpApps: boolean): ActionEntry {
           "server's origin embeds unless embed is false. Omit view and path to land on the " +
           "app's home page. Omit app to open this app.",
         {
-          app: { type: "string", description: "App id, e.g. 'mail'" },
+          app: {
+            type: "string",
+            description:
+              `App id. Omit it to open this app ("${currentAppId(config)}"); ` +
+              "call list_apps for other apps' ids.",
+          },
           view: {
             type: "string",
             description:
@@ -1017,7 +1022,11 @@ function openAppTool(config: MCPConfig, inlineMcpApps: boolean): ActionEntry {
         requestedApp.toLowerCase() !== currentAppId(config).toLowerCase() &&
         !targetApp
       ) {
-        throw new Error(`Unknown or unavailable app "${requestedApp}"`);
+        throw new Error(
+          `Unknown or unavailable app "${requestedApp}". This app is ` +
+            `"${currentAppId(config)}": omit app to open it, or call ` +
+            "list_apps for other apps' ids.",
+        );
       }
       const appUrl = targetApp
         ? `${targetApp.origin.replace(/\/+$/, "")}${relUrl}`

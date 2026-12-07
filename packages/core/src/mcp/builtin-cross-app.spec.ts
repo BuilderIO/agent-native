@@ -192,6 +192,20 @@ describe("open_app — same-app / standalone keeps a relative deep link", () => 
     ).rejects.toThrow(/unknown|unavailable/i);
   });
 
+  it("names this app's own id in the app parameter and the unknown-app error", async () => {
+    vi.spyOn(orgDirectory, "fetchOrgApps").mockResolvedValue([]);
+    const tools = getBuiltinCrossAppTools(baseConfig({ appId: "mail-2" }));
+    const schema = tools.open_app.tool.parameters as {
+      properties: { app: { description: string } };
+    };
+    expect(schema.properties.app.description).toBe(
+      'App id. Omit it to open this app ("mail-2"); call list_apps for other apps\' ids.',
+    );
+    await expect(tools.open_app.run({ app: "mail" })).rejects.toThrow(
+      'Unknown or unavailable app "mail". This app is "mail-2": omit app to open it, or call list_apps for other apps\' ids.',
+    );
+  });
+
   it("opens a caller-scoped directory app using its registered base URL", async () => {
     vi.spyOn(orgDirectory, "fetchOrgApps").mockResolvedValue([
       {
