@@ -114,10 +114,12 @@ it("writes each selected layer its own styles in one content update", () => {
   expect(
     runCommitStylesToEachSelectedLayer(
       args,
-      (target) => ({
-        fontSize:
-          values[target.node.dataAttributes["data-agent-native-node-id"]],
-      }),
+      (target) => {
+        const nodeId = target.node.dataAttributes["data-agent-native-node-id"];
+        const fontSize = nodeId ? values[nodeId] : undefined;
+        if (!fontSize) throw new Error(`no font size for layer ${nodeId}`);
+        return { fontSize };
+      },
       undefined,
       true,
     ),
