@@ -192,6 +192,19 @@ it("shows the bound label with Detach first, and detaches on Backspace", () => {
   expect(detach).toHaveBeenCalledTimes(1);
 });
 
+it("marks the field data-bound only while a token is bound", () => {
+  const bound = () =>
+    input().closest(".property-token-combobox")?.hasAttribute("data-bound");
+  const view = field({ bound: { label: "space-1", detach: vi.fn() } });
+  expect(bound()).toBe(true);
+  view.unmount();
+  const unbound = field({});
+  expect(bound()).toBe(false);
+  unbound.unmount();
+  field({ bound: { label: "space-1", detach: vi.fn() }, mixed: true });
+  expect(bound()).toBe(false);
+});
+
 it("never detaches or lists Detach when the selection is mixed", () => {
   const detach = vi.fn();
   field({ bound: { label: "space-1", detach }, mixed: true });

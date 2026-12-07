@@ -216,6 +216,18 @@ describe("TokenScrubInput", () => {
     expect(binding.onDetach).toHaveBeenCalledWith("56px");
   });
 
+  it("marks only a bound field as bound, for the brand-ink name", () => {
+    const bound = render("var(--space-page)", 56).input;
+    expect(
+      bound.closest(".property-token-combobox")?.hasAttribute("data-bound"),
+    ).toBe(true);
+
+    const plain = render("56px", 56).input;
+    expect(
+      plain.closest(".property-token-combobox")?.hasAttribute("data-bound"),
+    ).toBe(false);
+  });
+
   it("commits a typed number as a custom value", () => {
     const { input, binding, onChange } = render("var(--space-page)", 56);
     act(() => input.focus());

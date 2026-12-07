@@ -179,6 +179,7 @@ export function renderLeftSidebar({
     selectPage,
     handleAddPage,
     handleRenamePage,
+    handleReorderPages,
     handleDeletePage,
   } = editorGenerationAndAccess;
   const { handleTokensApplied } = editorFilesAndSaving;
@@ -336,6 +337,9 @@ export function renderLeftSidebar({
                     canEditDesign
                       ? (pageId, name) => void handleRenamePage(pageId, name)
                       : undefined
+                  }
+                  onReorderPages={
+                    canEditDesign ? handleReorderPages : undefined
                   }
                   onDeletePage={
                     canEditDesign

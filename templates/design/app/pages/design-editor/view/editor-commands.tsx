@@ -354,7 +354,7 @@ export function editorCommands(
     );
   }
   if (share)
-    add(file, "share", t("designEditor.share"), Icons.Share1Icon, share);
+    add(file, "share", `${t("designEditor.share")}…`, Icons.Share1Icon, share);
   add(
     file,
     "version-history",
@@ -436,7 +436,7 @@ export function editorCommands(
     add(
       t(`designEditor.keyboardShortcuts.categories.${category}`),
       item.id,
-      t(item.labelKey),
+      item.id === "show-shortcuts" ? `${t(item.labelKey)}…` : t(item.labelKey),
       icons[item.id] ?? Icons.LightningBoltIcon,
       run,
       reason,

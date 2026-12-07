@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => {
     mutateDesignData,
     upsertFusionScreens: vi.fn(async () => ({ screens: [] })),
     canAccessBuilderProject: vi.fn(async () => true),
+    anStudio: vi.fn(async () => false),
   };
 });
 
@@ -50,6 +51,10 @@ vi.mock("../server/db/index.js", () => ({
 
 vi.mock("../server/lib/builder-identity.js", () => ({
   canAccessBuilderProject: mocks.canAccessBuilderProject,
+}));
+
+vi.mock("../server/lib/an-studio.js", () => ({
+  isAnStudioEnabled: mocks.anStudio,
 }));
 
 vi.mock("../server/lib/design-data-mutation.js", () => ({
@@ -87,9 +92,18 @@ beforeEach(() => {
   mocks.state.data = "";
   mocks.upsertFusionScreens.mockClear();
   mocks.mutateDesignData.mockClear();
+  mocks.anStudio.mockReset().mockResolvedValue(false);
 });
 
 describe("open-builder-branch-design", () => {
+  it("refuses a raw Fusion id under AN Studio", async () => {
+    mocks.anStudio.mockResolvedValue(true);
+    await expect(open()).rejects.toMatchObject({
+      errorCode: "an_studio_raw_fusion_id",
+    });
+    expect(mocks.canAccessBuilderProject).not.toHaveBeenCalled();
+  });
+
   it("creates the branch's design marked as starting, with screens on the host's URL", async () => {
     await expect(open({ previewUrl: PREVIEW, paths: ["/"] })).resolves.toEqual({
       designId: "design_new",

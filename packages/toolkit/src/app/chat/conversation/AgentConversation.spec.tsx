@@ -67,6 +67,76 @@ describe("AgentConversationMessageView", () => {
     expect(alert?.hasAttribute("data-an-mask")).toBe(false);
   });
 
+  it("holds the reader's position during new output until they jump to the bottom", () => {
+    let height = 720;
+    const history = [
+      { id: "assistant-1", role: "assistant", text: "Earlier reply." },
+    ] as const;
+    const render = (withReply = false) => {
+      act(() =>
+        root.render(
+          <AgentConversation
+            messages={
+              withReply
+                ? [
+                    ...history,
+                    {
+                      id: "assistant-2",
+                      role: "assistant",
+                      text: "New reply.",
+                    },
+                  ]
+                : [...history]
+            }
+          />,
+        ),
+      );
+    };
+    render();
+
+    const viewport = container.querySelector<HTMLElement>('[role="region"]');
+    const transcript = viewport?.querySelector<HTMLElement>('[role="log"]');
+    if (!viewport || !transcript) {
+      throw new Error(
+        "The conversation scroll region and log must be rendered.",
+      );
+    }
+    Object.defineProperty(viewport, "clientHeight", { value: 240 });
+    Object.defineProperty(viewport, "scrollHeight", { get: () => height });
+    vi.spyOn(viewport, "getBoundingClientRect").mockImplementation(
+      () => new DOMRect(0, 0, 320, 240),
+    );
+    vi.spyOn(transcript, "getBoundingClientRect").mockImplementation(
+      () => new DOMRect(0, -viewport.scrollTop, 320, height),
+    );
+    const jumpButton = () =>
+      container.querySelector<HTMLButtonElement>("button[aria-label]");
+
+    render();
+    expect(viewport.scrollTop).toBe(480);
+    expect(jumpButton()).toBeNull();
+
+    act(() => {
+      viewport.scrollTop = 120;
+      viewport.dispatchEvent(new Event("scroll"));
+    });
+    expect(jumpButton()).toBeTruthy();
+    expect(
+      viewport.classList.contains("message-scroller-viewport--top-fade"),
+    ).toBe(true);
+    expect(
+      container.querySelector(".bg-gradient-to-b.from-background"),
+    ).toBeNull();
+    height = 960;
+    render(true);
+    expect(viewport.scrollTop).toBe(120);
+
+    act(() => jumpButton()?.click());
+    expect(viewport.scrollTop).toBe(720);
+    expect(jumpButton()).toBeNull();
+    expect(document.activeElement).toBe(viewport);
+  });
+
   it.each(["errored", "completed"] as const)(
     "masks only errored conversation tool diagnostics (%s)",
     (state) => {

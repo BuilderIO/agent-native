@@ -45,6 +45,7 @@ import {
 } from "@tabler/icons-react";
 import { useCallback, useMemo, useState, type CSSProperties } from "react";
 
+import { useShortcutLabel } from "@/hooks/use-shortcut-label";
 import { cn } from "@/lib/utils";
 
 import { reviewNodeReference } from "../../../shared/review-node-reference";
@@ -95,6 +96,7 @@ export function ReviewCommentsPanel({
   className,
 }: ReviewCommentsPanelProps) {
   const t = useT();
+  const hideShortcut = useShortcutLabel("shift+c");
   const [search, setSearch] = useState("");
   const [showResolved, setShowResolved] = useState(false);
   const [onlyMine, setOnlyMine] = useState(false);
@@ -373,7 +375,7 @@ export function ReviewCommentsPanel({
               <>
                 <MenuItem
                   onClick={onHide}
-                  trailing={<MenuShortcut>{"⇧C"}</MenuShortcut>}
+                  trailing={<MenuShortcut>{hideShortcut}</MenuShortcut>}
                 >
                   {t("canvasMenu.toggleCommentsHide")}
                 </MenuItem>

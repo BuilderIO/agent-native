@@ -1006,6 +1006,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "Chat wird abgezweigt...",
   "recovery.newChatHint":
     "Wenn derselbe Fehler erneut auftritt, starte eine neue Chatsitzung und fahre mit den bereits vorgenommenen Änderungen fort.",
+  "recovery.peerEndpointBlocked": "Verbindung zum anderen Agenten blockiert",
+  "recovery.peerEndpointBlockedHint":
+    "Die Netzwerkrichtlinie blockiert die konfigurierte Adresse des anderen Agenten. Ein Workspace-Administrator kann die Verbindung prüfen.",
+  "recovery.timeoutHistory": "Zeitüberschreitungsverlauf",
   "recovery.backgroundTimeout":
     "Der vorherige Hintergrundlauf des Agenten hat sein Zeitlimit vor dem Abschluss erreicht. Die Teilergebnisse wurden beibehalten; fahre fort oder versuche es erneut.",
   "recovery.noProgress":
@@ -3817,6 +3821,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "{{count}} frühere Zeilen anzeigen",
   "toolCells.showMoreLines": "{{count}} weitere Zeilen anzeigen",
   "toolCells.partial": "Teilweise",
+  "toolCells.callPeer": "{{agent}} aufrufen",
+  "toolCells.notRun": "Nicht ausgeführt",
   "toolCells.timedOut": "Zeitüberschreitung",
   "toolCells.exitCode": "Exit-Code {{code}}",
   "toolCells.copyOutput": "Ausgabe kopieren",

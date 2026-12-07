@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   resolveIsBuilderBranchingEnabled: vi.fn(),
   resolveBuilderBranchProjectId: vi.fn(),
   getRequestUserEmail: vi.fn(),
+  getRequestContext: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/server", () => ({
@@ -25,6 +26,7 @@ vi.mock("@agent-native/core/server", () => ({
 }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: mocks.getRequestUserEmail,
+  getRequestContext: mocks.getRequestContext,
 }));
 
 import { resolveBuilderStatus } from "./builder-app.js";
@@ -45,6 +47,7 @@ describe("resolveBuilderStatus", () => {
       .mockReset()
       .mockResolvedValue("project-1");
     mocks.getRequestUserEmail.mockReset().mockReturnValue("owner@example.com");
+    mocks.getRequestContext.mockReset().mockReturnValue(undefined);
   });
 
   it("counts a Builder sign-in with no key pair as connected", async () => {
@@ -71,6 +74,17 @@ describe("resolveBuilderStatus", () => {
 
     expect(mocks.canAuthorizeBuilderApiRequest).toHaveBeenCalledWith(
       "builder:agents:run",
+    );
+  });
+
+  it("asks for the projects scope when running as the AN Studio service account", async () => {
+    stored.oauthGrant = true;
+    mocks.getRequestContext.mockReturnValue({ anStudioUserId: "an_user_1" });
+
+    await resolveBuilderStatus();
+
+    expect(mocks.canAuthorizeBuilderApiRequest).toHaveBeenCalledWith(
+      "builder:projects:write",
     );
   });
 

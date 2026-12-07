@@ -19,6 +19,9 @@ tokens live on the design.
   list. Call it before authoring or restyling an existing design so new work
   reuses real values instead of inventing a palette. When files disagree on a
   variable it also returns `sources` and `sourceValues`.
+- `reorder-design-tokens { designId, cssVars }` saves the panel order within
+  each type group. Pass all CSS variable names from `index-design-tokens`
+  once each, in the desired order. Values and source files stay unchanged.
 - `import-design-tokens` — import pasted text or files: CSS variables,
   design.md-style notes, Tailwind/theme JSON, DTCG (W3C) JSON, hard-coded
   colors, spacing, radii, and fonts. A DTCG `$type` is saved as the token type;

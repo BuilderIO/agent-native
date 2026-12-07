@@ -39,6 +39,7 @@ beforeEach(() => {
   mocks.data = {
     tweakSelections: { "--a": "#fff", "--b": "#000" },
     tokenTypes: { "--a": "color" },
+    tokenOrder: ["--b", "--a"],
     tokenImportSources: { "--a": "starter" },
   };
 });
@@ -49,6 +50,7 @@ describe("rename-design-token", () => {
     expect(mocks.data).toMatchObject({
       tweakSelections: { "--c": "#fff", "--b": "#000" },
       tokenTypes: { "--c": "color" },
+      tokenOrder: ["--b", "--c"],
       tokenImportSources: { "--c": "starter" },
     });
     expect(mocks.assertAccess).toHaveBeenCalledWith("design", "d", "editor");
@@ -84,6 +86,7 @@ describe("delete-design-token", () => {
     expect(mocks.data).toMatchObject({
       tweakSelections: { "--b": "#000" },
       tokenTypes: {},
+      tokenOrder: ["--b"],
       tokenImportSources: {},
     });
   });

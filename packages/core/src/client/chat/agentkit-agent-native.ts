@@ -1,4 +1,7 @@
-import type { AgentKitUploadDriver } from "@agent-native/agentkit";
+import {
+  readAgentKitGuidedAnswers,
+  type AgentKitUploadDriver,
+} from "@agent-native/agentkit";
 import {
   AgentKitRunSlotBusyError,
   createAgentThreadState,
@@ -2630,7 +2633,7 @@ function persistedMessages(messages: AgentMessage[]): AgentMessage[] {
     }),
     ...(message.createdAt ? { createdAt: message.createdAt } : {}),
     ...(message.status ? { status: message.status } : {}),
-    ...persistedMessageMetadata(message.metadata),
+    ...persistedMessageMetadata(message),
   }));
 }
 
@@ -2730,13 +2733,14 @@ export function withQueuedMessageHistory(
     : [...messages, message];
 }
 
-/**
- * Keep only fields needed to resume a failed or continued request after reload.
- */
 function persistedMessageMetadata(
-  value: unknown,
+  message: AgentMessage,
 ): { metadata: Record<string, unknown> } | Record<string, never> {
-  const metadata = asRecord(value);
+  const metadata = asRecord(message.metadata);
+  const guidedQuestionAnswers =
+    message.role === "user"
+      ? readAgentKitGuidedAnswers(metadata?.guidedQuestionAnswers)
+      : undefined;
   const custom = asRecord(metadata?.custom);
   const answeredRunId = custom?.agentNativeRecoveryOfRunId;
   const refused = custom?.[RUN_NOT_STARTED_METADATA_KEY] === true;
@@ -2795,6 +2799,7 @@ function persistedMessageMetadata(
       : undefined;
   const kept = {
     ...(refused ? refusedTurnRetryContext(metadata) : {}),
+    ...(guidedQuestionAnswers ? { guidedQuestionAnswers } : {}),
     ...(metadata?.hideUserMessage === true ? { hideUserMessage: true } : {}),
     ...(model ? { model } : {}),
     ...(engine ? { engine } : {}),
