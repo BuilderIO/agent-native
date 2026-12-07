@@ -2,7 +2,7 @@ import { startTransition, useEffect, useState, useSyncExternalStore } from "reac
 
 import { afterNextPaint } from "./after-next-paint";
 
-const SHORTEST_ROW_PX = 28;
+export const SHORTEST_ROW_PX = 28;
 const ROWS_PAST_THE_WINDOW = 4;
 
 function subscribeToNothing() {
