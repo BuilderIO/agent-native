@@ -46,6 +46,16 @@ export function allowsReadOnlyQaRequest(
 
 export type RoleVisibleStep = { expectRoleVisible: "button"; name: string };
 
+export async function verifyQaFirstRunSetup(
+  required: boolean,
+  isStillRequired: () => Promise<boolean>,
+): Promise<boolean> {
+  if (!required) return false;
+  if (await isStillRequired())
+    throw new Error("content-2 first-run setup is still required");
+  return true;
+}
+
 export async function runQaTargetAfterSetup(
   setup: () => Promise<void>,
   verifySetup: () => Promise<void>,

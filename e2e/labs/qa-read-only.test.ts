@@ -6,6 +6,7 @@ import {
   allowsReadOnlyQaRequest,
   correctReadOnlyQaStep,
   runQaTargetAfterSetup,
+  verifyQaFirstRunSetup,
 } from "./qa-read-only.ts";
 
 await test("read-only QA allows authenticated workspace navigation and explicit GET actions", () => {
@@ -201,8 +202,7 @@ await test("read-only QA blocks the editor check while first-run setup is requir
       },
       async () => {
         order.push("verify setup");
-        if (firstRunRequired)
-          throw new Error("content-2 first-run setup is still required");
+        await verifyQaFirstRunSetup(true, async () => firstRunRequired);
       },
       async () => {
         order.push('.ProseMirror[contenteditable="true"]');
@@ -221,6 +221,17 @@ await test("read-only QA blocks the editor check while first-run setup is requir
     "verify setup",
     '.ProseMirror[contenteditable="true"]',
   ]);
+  await assert.rejects(
+    verifyQaFirstRunSetup(true, async () => true),
+    /first-run setup is still required/,
+  );
+  assert.equal(await verifyQaFirstRunSetup(true, async () => false), true);
+  assert.equal(
+    await verifyQaFirstRunSetup(false, async () => {
+      throw new Error("the status must not be read");
+    }),
+    false,
+  );
 });
 
 await test("read-only QA corrects only the Content-2 /home Ask AI text locator", () => {

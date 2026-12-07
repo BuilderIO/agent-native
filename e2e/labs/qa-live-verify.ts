@@ -26,6 +26,7 @@ import {
   allowsReadOnlyQaRequest,
   correctReadOnlyQaStep,
   runQaTargetAfterSetup,
+  verifyQaFirstRunSetup,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
 import { validateSharedObjectTarget } from "./qa-shared-target.ts";
@@ -894,10 +895,13 @@ async function main() {
         }
       },
       async () => {
-        if (!firstRunSetup?.required) return;
-        if (await contentFirstRunRequired(page))
-          throw new Error("content-2 first-run setup is still required");
-        firstRunSetup.completed = true;
+        const setup = firstRunSetup;
+        if (!setup) return;
+        await timed("content-2 first-run verification", async () => {
+          setup.completed = await verifyQaFirstRunSetup(setup.required, () =>
+            contentFirstRunRequired(page),
+          );
+        });
       },
       async () => {
         buildEvidence.before = await readQaBuildEvidence(
