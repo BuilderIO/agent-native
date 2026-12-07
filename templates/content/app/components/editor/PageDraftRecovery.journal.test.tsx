@@ -568,7 +568,7 @@ describe("Page browser journal recovery", () => {
         expect.objectContaining({
           choice: "automatic",
           expectedDraftTitle: "Newer SQL title",
-          expectedDraftContent: state.draft?.content,
+          expectedDraftContent: state.draft.content,
         }),
       );
       expect(state.draft).toMatchObject({ title: "Newer SQL title" });
