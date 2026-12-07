@@ -572,6 +572,7 @@ describe("DatabaseView UI regressions", () => {
   let container: HTMLDivElement;
   let root: Root;
   let queryClient: QueryClientType;
+  let cleanupRowsVisibleListener: (() => void) | null = null;
 
   beforeEach(async () => {
     (
@@ -641,6 +642,8 @@ describe("DatabaseView UI regressions", () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    cleanupRowsVisibleListener?.();
+    cleanupRowsVisibleListener = null;
     act(() => root.unmount());
     container.remove();
     vi.unstubAllGlobals();
@@ -2172,13 +2175,20 @@ describe("DatabaseView UI regressions", () => {
         "content-database-rows-visible",
         handleRowsVisible,
       );
+      cleanupRowsVisibleListener = null;
       resolveRowsVisible();
     };
     document.documentElement.removeAttribute(
       "data-content-database-rows-visible-document-id",
     );
     window.addEventListener("content-database-rows-visible", handleRowsVisible);
+    cleanupRowsVisibleListener = () =>
+      window.removeEventListener(
+        "content-database-rows-visible",
+        handleRowsVisible,
+      );
 
+    tableGridRenders.count = 0;
     const { filterButton } = await renderStatusFilteredTable();
     await act(async () => {
       await rowsVisible;
