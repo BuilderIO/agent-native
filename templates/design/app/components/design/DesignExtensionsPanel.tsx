@@ -23,6 +23,11 @@ import {
   IconButtonLink,
 } from "@agent-native/toolkit/ui/base-ui/button";
 import { Callout, CalloutText } from "@agent-native/toolkit/ui/base-ui/callout";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@agent-native/toolkit/ui/base-ui/collapsible";
 import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   Item,
@@ -347,8 +352,8 @@ function FirstPartyExtRow({
   children,
 }: FirstPartyRowProps) {
   return (
-    <div>
-      <Item render={<button type="button" />} onClick={onToggle}>
+    <Collapsible open={isOpen} onOpenChange={onToggle}>
+      <Item render={<CollapsibleTrigger />}>
         <ItemMedia framed>{icon}</ItemMedia>
         <ItemContent>
           <ItemTitle>{label}</ItemTitle>
@@ -356,12 +361,10 @@ function FirstPartyExtRow({
         </ItemContent>
         {badge}
       </Item>
-      {isOpen && (
-        <div className="mb-2 mt-1 overflow-hidden rounded-control border border-line bg-surface-app">
-          {children}
-        </div>
-      )}
-    </div>
+      <CollapsiblePanel className="mb-2 mt-1 rounded-control border border-line bg-surface-app">
+        {isOpen ? children : null}
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }
 

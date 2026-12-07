@@ -17,3 +17,24 @@ export function hasOpenOverlay(root: ParentNode = document): boolean {
     isOverlayPopupOpen,
   );
 }
+
+export function isArrowKeyOwnedByTarget(event: KeyboardEvent) {
+  if (!(event.target instanceof Element)) return false;
+  if (
+    event.target.closest(
+      '[data-review-click-plane],[role="separator"],[role="slider"],[role="tablist"],[role="radiogroup"]',
+    )
+  ) {
+    return true;
+  }
+  if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) {
+    return false;
+  }
+  const expanded = event.target
+    .closest('[role="treeitem"]')
+    ?.getAttribute("aria-expanded");
+  return (
+    (event.key === "ArrowRight" && expanded === "false") ||
+    (event.key === "ArrowLeft" && expanded === "true")
+  );
+}

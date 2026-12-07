@@ -29,6 +29,8 @@ Set `disabled` to lock the divider while keeping both panes interactive. A drag 
 | Enter                       | Collapse or restore a collapsible pane |
 | Escape                      | Cancel a drag                          |
 
+For a custom layout that owns pointer capture, use `getSplitPaneKeyAction(event, orientation)` from the same module. Pass the separator’s ARIA orientation. It returns `-1` for left or up, `1` for right or down, `"min"` for Home and `"max"` for End. A `null` result leaves the key to the browser or input method. Apply your own step and growth direction, and prevent default only when handling the action.
+
 Give the separator a label that identifies the pane. Use `separatorRef` to return focus when an external control hides the pane.
 
 [WAI-ARIA Authoring Practices · Window Splitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/)

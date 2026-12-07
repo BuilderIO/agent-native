@@ -17,9 +17,14 @@ import { parseCssColorExtended } from "./color-utils";
 import {
   linkedComponentRootForNode,
   COMPONENT_ID_ATTR,
+  COMPONENT_NAME_ATTR,
+  COMPONENT_REF_ATTR,
+  COMPONENT_PROP_PREFIX,
+  componentSelectionTone,
   isComponentInstance,
   instanceFromNode,
   type ComponentInstance,
+  type ComponentSelectionTone,
 } from "./component-model";
 import type { TailwindBreakpointPrefix } from "./design-state.js";
 import {
@@ -420,6 +425,7 @@ export interface CodeLayerTreeNode {
   type: CodeLayerTreeNodeType;
   isNativeTextPrimitive?: boolean;
   isComponent?: boolean;
+  selectionTone?: ComponentSelectionTone;
   tag: string;
   selector: string;
   detail: string;
@@ -4619,6 +4625,12 @@ function treeFieldsFor(
   const explicitLayerName =
     node.layerNameSource === "attribute" ? node.layerName : undefined;
   const type = treeTypeForNode(node, nodesById);
+  const selectionTone = componentSelectionTone({
+    componentId: node.dataAttributes[COMPONENT_ID_ATTR],
+    componentName: node.dataAttributes[COMPONENT_NAME_ATTR],
+    componentRef: node.dataAttributes[COMPONENT_REF_ATTR],
+    variant: node.dataAttributes[`${COMPONENT_PROP_PREFIX}variant`],
+  });
   const fields: CodeLayerTreeFields = {
     id: node.id,
     name:
@@ -4629,6 +4641,9 @@ function treeFieldsFor(
     type,
     isNativeTextPrimitive: node.dataAttributes["data-an-primitive"] === "text",
     isComponent: treeNodeIsComponent(node),
+    ...(selectionTone !== "object" || type === "component"
+      ? { selectionTone }
+      : {}),
     tag: node.tag,
     selector: node.selector,
     detail: `<${node.tag}>`,

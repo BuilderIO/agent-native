@@ -18,7 +18,13 @@ Drag a numeric prefix one pixel per step for fine adjustments. In `onEdit`, appl
 
 Compose `AutoLayoutControls` when the selection also supports flow, alignment, gaps and padding. Provide full field labels for short visual prefixes such as W and H. The validation example keeps invalid input editable so someone can correct it from the keyboard.
 
-Pass `expressions` to let a `PropertyNumber` read typed text as math: `10+5`, or `+10`, `-5`, `*2` and `/2` against the previous value. It shows the value with its `displayUnit`, takes ArrowUp and ArrowDown itself (Shift for ten, Alt for a tenth), and reports each edit's `source` and `altKey`. A `null` value shows `placeholder` as its mixed state; the first thing typed commits, and a relative expression goes to `onRelativeEdit` for the host to apply to each thing the field stands for. `textValue` and `onTextCommit` let a field show and accept words such as "Auto". [Try expressions](?path=/story/patterns-layout-properties--expressions).
+### Numeric expressions
+
+With `expressions`, type `10+5` to replace a value or start with `+10`, `-5`, `*2` or `/2` to change it relative to the original. For a negative absolute value, type `=-5` or omit `-` from `relativeOperators`. Normal arithmetic precedence applies. Starting from 20, `*2+3` gives 43. Bounds and precision apply to the result, so a minimum of 10 still lets `+2` produce 22.
+
+Arrow keys adjust a valid draft and commit once. Hold Shift for ten steps or Alt for a tenth of a step. An invalid draft stays available for correction when you press an arrow. Enter or blur discards rejected math and calls `onInvalidExpression(text)` without writing to history. Set a localized `error` from this callback and clear it on `onDraftChange` or cancellation. If you use `onTextCommit` to accept custom text such as “Auto”, that callback owns validation.
+
+For differing values, pass `value={null}`, a localized `placeholder` and `onRelativeEdit`. Evaluate its `expression` with `evaluateRelativeEdit(expression, original, options)` for each selected item. Pass the field's unit, precision and bounds. Each result contains `value` and `normalized`. If any result is `null`, reject the whole edit and report the error. Otherwise save all changed items in one undo step. The optional `delta` is present only for a plain keyboard nudge. [Try expressions](?path=/story/patterns-layout-properties--expressions).
 
 See [Number Field](?path=/docs/components-number-field--docs) for numeric input, stepping and scrubbing.
 

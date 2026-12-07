@@ -83,6 +83,10 @@ import {
   type ScrubInputProps,
 } from "./ScrubInput";
 import {
+  postSpacingPreview,
+  type SpacingPreviewKind,
+} from "./spacing-canvas-preview";
+import {
   TokenScrubInput,
   useTokenFieldMenu,
   type TokenFieldBinding,
@@ -624,6 +628,7 @@ export function AutoLayoutMatrix({
             onChange={onPaddingChange}
             mirrorOppositeOnAlt
             disabled={disabled}
+            previewKind="padding"
           />
         ) : null}
 
@@ -1017,6 +1022,7 @@ interface FourSideSpacingPropertiesProps {
   ) => void;
   mirrorOppositeOnAlt?: boolean;
   grid?: "action" | "triplet";
+  previewKind: SpacingPreviewKind;
 }
 
 function FourSideSpacingProperties({
@@ -1034,6 +1040,7 @@ function FourSideSpacingProperties({
   onChange,
   mirrorOppositeOnAlt = false,
   grid = "action",
+  previewKind,
 }: FourSideSpacingPropertiesProps) {
   const gridClass =
     grid === "triplet"
@@ -1067,6 +1074,19 @@ function FourSideSpacingProperties({
       role="group"
       aria-label={label}
       className="flex min-w-0 flex-col gap-1"
+      onPointerEnter={() => postSpacingPreview(previewKind)}
+      onPointerLeave={(event) => {
+        if (!event.currentTarget.contains(document.activeElement))
+          postSpacingPreview("");
+      }}
+      onFocus={() => postSpacingPreview(previewKind)}
+      onBlur={(event) => {
+        if (
+          !event.currentTarget.contains(event.relatedTarget) &&
+          !event.currentTarget.matches(":hover")
+        )
+          postSpacingPreview("");
+      }}
     >
       {linked ? (
         <InspectorGrid className={gridClass}>
@@ -1207,6 +1227,7 @@ export function MarginProperties({
       onChange={onChange}
       mirrorOppositeOnAlt
       grid={grid}
+      previewKind="margin"
     />
   );
 }

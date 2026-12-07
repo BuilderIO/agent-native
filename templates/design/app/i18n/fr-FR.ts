@@ -949,7 +949,6 @@ export default {
       urlPlaceholder: "/plans ou http://localhost:5173/plans",
       update: "Mettre à jour",
       chooseLocalApp: "Choisir une app locale",
-      remove: "Supprimer la page",
     },
     strokeSettings: {
       sides: "Côtés du contour",
@@ -1622,7 +1621,8 @@ export default {
         hand: "Faites glisser pour déplacer le canevas",
         scale:
           "Faites glisser une poignée pour redimensionner avec tout son contenu",
-        comment: "Cliquez n’importe où pour épingler un commentaire",
+        comment:
+          "Cliquez pour épingler ou utilisez les flèches puis appuyez sur Entrée",
         nodeEdit: "Faites glisser les points pour remodeler le tracé",
       },
     },
@@ -1975,17 +1975,11 @@ export default {
     pendingVisualStyles: {
       applyAria: "Appliquer les modifications visuelles de style en attente",
       applyButton: "Appliquer les styles",
-      applySharedEdits: "Appliquer les modifications",
-      reviewSuggestion: "Examiner la suggestion",
-      previewLabel: "Aperçu visuel en attente",
-      applyDesignUpdates: "Appliquer les mises à jour du design",
-      applying: "Application…",
-      verifying: "Vérification de la source et du runtime…",
-      retryWithAgent: "Réessayer la vérification de la source",
+      previewLabel: "Modifications visuelles",
+      description: "Appliquer les modifications à la source",
+      applyDesignUpdates: "Appliquer",
       copyPrompt: "Copier le prompt vers votre agent",
-      copyAgentPrompt: "Copier le prompt de l’agent",
-      copyFullPrompt: "Copier le prompt complet",
-      clearEdits: "Effacer les modifications",
+      clearEdits: "Ignorer",
       abortPreview: "Annuler l’aperçu et interagir",
       agentMessage:
         "Appliquez les modifications visuelles de style en attente à la source.",
@@ -2289,8 +2283,6 @@ export default {
     resizeScreens: "Redimensionner la section des pages",
     thumbnail: "Miniature",
     addScreen: "Ajouter une page",
-    blankPage: "Page vierge",
-    pageFromApp: "Depuis votre app…",
     deletePageTitle: "Supprimer la page",
     deletePageDescription:
       "{{name}} et les {{count}} cadres qu’elle contient seront supprimés.",

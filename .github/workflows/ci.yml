@@ -2087,7 +2087,8 @@ jobs:
 
   build-gate:
     name: Build
-    needs: [change-scope, build, docs-build, typecheck, guards]
+    needs: [change-scope, build, docs-build, typecheck, guards, storybook-tests]
+    permissions: {}
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -2104,6 +2105,8 @@ jobs:
           TYPECHECK_RESULT: ${{ needs.typecheck.result }}
           GUARDS_REQUIRED: ${{ needs.change-scope.outputs.guards }}
           GUARDS_RESULT: ${{ needs.guards.result }}
+          EDITOR_REVIEW_REQUIRED: ${{ needs.change-scope.outputs.storybook_tests }}
+          EDITOR_REVIEW_CHANGES: ${{ needs.storybook-tests.outputs.editor-changes }}
         run: |
           set -euo pipefail
 
@@ -2151,6 +2154,15 @@ jobs:
           fi
           require_result "Typecheck" "$typecheck_selected" "$TYPECHECK_RESULT" || status=1
           require_result "Security guards" "$GUARDS_REQUIRED" "$GUARDS_RESULT" || status=1
+          require_selector "Editor workflows" "$EDITOR_REVIEW_REQUIRED" || status=1
+          if [[ "$EDITOR_REVIEW_REQUIRED" == true ]]; then
+            if [[ "$EDITOR_REVIEW_CHANGES" =~ ^(0|[1-9][0-9]*)$ ]]; then
+              echo "Editor workflows passed. New or changed captures in the editor-review artifact: $EDITOR_REVIEW_CHANGES"
+            else
+              echo "::error::Missing editor workflow evidence. Check the Storybook job."
+              status=1
+            fi
+          fi
           exit "$status"
 
   neon-query-budget:

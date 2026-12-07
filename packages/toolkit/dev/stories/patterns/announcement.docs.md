@@ -69,7 +69,7 @@ function StyleAnnouncement({
 
 ## Styles
 
-With tokens and your app theme loaded, import `@agent-native/design-system/components/announcement.css` for the card, dialog, typography, and actions. For a standalone illustrated card, use `components/image-card.css` and import the styles for your chosen actions.
+With `@agent-native/design-system/editor/base.css` loaded, import `@agent-native/design-system/editor/components/announcement.css` for the card, dialog, typography, and actions. For a standalone illustrated card, use `editor/components/image-card.css` and import the styles for your chosen actions.
 
 ## Actions
 

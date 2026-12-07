@@ -952,7 +952,6 @@ export default {
       urlPlaceholder: "/plans oder http://localhost:5173/plans",
       update: "Aktualisieren",
       chooseLocalApp: "Lokale App auswählen",
-      remove: "Seite entfernen",
     },
     strokeSettings: {
       sides: "Konturseiten",
@@ -1629,7 +1628,8 @@ export default {
         pen: "Klicken, um Punkte zu setzen",
         hand: "Ziehen, um die Zeichenfläche zu verschieben",
         scale: "Griff ziehen, um samt Inhalt zu skalieren",
-        comment: "Klicke an eine beliebige Stelle, um Feedback anzuheften",
+        comment:
+          "Zum Anheften klicken oder mit den Pfeiltasten platzieren und Enter drücken",
         nodeEdit: "Punkte ziehen, um den Pfad umzuformen",
       },
     },
@@ -1980,17 +1980,11 @@ export default {
     pendingVisualStyles: {
       applyAria: "Ausstehende visuelle Stiländerungen anwenden",
       applyButton: "Stile anwenden",
-      applySharedEdits: "Änderungen anwenden",
-      reviewSuggestion: "Vorschlag prüfen",
-      previewLabel: "Ausstehende visuelle Vorschau",
-      applyDesignUpdates: "Design-Updates anwenden",
-      applying: "Wird angewendet…",
-      verifying: "Quelle und Laufzeit werden überprüft…",
-      retryWithAgent: "Quellprüfung wiederholen",
+      previewLabel: "Visuelle Änderungen",
+      description: "Änderungen in den Quellcode übernehmen",
+      applyDesignUpdates: "Anwenden",
       copyPrompt: "Prompt an deinen Agent kopieren",
-      copyAgentPrompt: "Agentenprompt kopieren",
-      copyFullPrompt: "Vollständigen Prompt kopieren",
-      clearEdits: "Änderungen löschen",
+      clearEdits: "Verwerfen",
       abortPreview: "Vorschau abbrechen und interagieren",
       agentMessage:
         "Wende die ausstehenden visuellen Stiländerungen auf die Quelle an.",
@@ -2297,8 +2291,6 @@ export default {
     resizeScreens: "Größe des Seitenbereichs ändern",
     thumbnail: "Miniaturansicht",
     addScreen: "Seite hinzufügen",
-    blankPage: "Leere Seite",
-    pageFromApp: "Aus deiner App…",
     deletePageTitle: "Seite löschen",
     deletePageDescription:
       "{{name}} und die {{count}} Frames darauf werden gelöscht.",

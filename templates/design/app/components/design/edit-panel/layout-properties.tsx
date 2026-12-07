@@ -10,6 +10,7 @@ import {
   PopoverPopup,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import {
   Tooltip,
   TooltipPopup,
@@ -506,7 +507,6 @@ function FlexContainerControls({
   const t = useT();
   const styles = element.computedStyles;
   const marginLabels = marginInspectorLabels(t);
-  const marginProperties = marginValuesForStyles(styles, element.inlineStyles);
   const display = (styles.display || "").toLowerCase();
   const isGrid = element.isGridContainer || display.includes("grid");
   const isFlex = element.isFlexContainer || display.includes("flex");
@@ -601,9 +601,6 @@ function FlexContainerControls({
     padding,
     paddingMixed,
     paddingLinked,
-    margin: marginApplies(element) ? marginProperties.value : undefined,
-    marginMixed: marginProperties.mixed,
-    marginTextValues: marginProperties.textValues,
     childSizing: {
       horizontal: inferElementSizing(element, "horizontal"),
       vertical: inferElementSizing(element, "vertical"),
@@ -803,25 +800,6 @@ function FlexContainerControls({
           // Asymmetric values remain intact until the user edits a linked
           // field; eagerly averaging them here would destroy the authored
           // values and create history entries from a display-only action.
-        }}
-        onMarginChange={(nextMargin, meta, changedSides) => {
-          const patch = spacingStylesForSides(
-            "margin",
-            nextMargin,
-            changedSides,
-          );
-          const changeMeta =
-            meta &&
-            (meta.relativeDelta !== undefined || meta.relativeExpression)
-              ? { ...meta, relativeDeltaProperties: Object.keys(patch) }
-              : meta;
-          if (onStylesChange) {
-            onStylesChange(patch, changeMeta);
-            return;
-          }
-          Object.entries(patch).forEach(([property, value]) =>
-            onStyleChange(property, value, changeMeta),
-          );
         }}
         onDistribute={
           displayMode === "grid"
@@ -1205,7 +1183,7 @@ export function LayoutSizeRows({
             <Tooltip>
               <TooltipTrigger
                 render={
-                  <IconButton
+                  <Toggle
                     type="button"
                     variant="ghost"
                     color={aspectLock.locked ? "accent" : "gray"}
@@ -1214,9 +1192,9 @@ export function LayoutSizeRows({
                         ? t("editPanel.labels.unlockAspectRatio")
                         : t("editPanel.labels.lockAspectRatio")
                     }
-                    aria-pressed={aspectLock.locked}
+                    pressed={aspectLock.locked}
                     disabled={!canLockAspect}
-                    onClick={toggleAspectLock}
+                    onPressedChange={toggleAspectLock}
                   />
                 }
               >

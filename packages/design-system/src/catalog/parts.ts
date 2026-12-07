@@ -10,6 +10,10 @@ import {
   blockquoteProps,
   buttonProps,
   calloutProps,
+  selectionSurfaceProps,
+  selectionOutlineProps,
+  selectionHandleProps,
+  selectionLabelProps,
   cardProps,
   floatingPanelProps,
   checkboxCardsProps,
@@ -29,6 +33,8 @@ import {
   dialogPopupProps,
   drawerProps,
   fontPickerProps,
+  gradientStopProps,
+  gradientTrackProps,
   gridSizePickerProps,
   headingProps,
   iconButtonProps,
@@ -80,6 +86,7 @@ import {
 import {
   avatarCssInputs,
   checkboxCardsCssInputs,
+  canvasSelectionCssInputs,
   designFilePanelCssInputs,
   imagePanelCssInputs,
   toolHintCssInputs,
@@ -133,7 +140,7 @@ export interface PartDefinition {
   baseUi?: string;
   /** The toolkit module apps import today. */
   toolkit?: string;
-  /** available: shipped and swapped in; built: on Base UI, not yet swapped; planned: still shadcn or app code. */
+  /** Implementation progress. Consult the package export manifest for public availability. */
   status: PartStatus;
   /**
    * The component's props, as Radix Themes defines them. Each enum and
@@ -166,6 +173,69 @@ const planned = (
 });
 
 export const PARTS: readonly PartDefinition[] = [
+  {
+    name: "theme-provider",
+    kind: "component",
+    subParts: [],
+    toolkit: "@agent-native/toolkit/ui/base-ui/theme-provider",
+    status: "built",
+    stylesheet: false,
+  },
+  {
+    name: "property-token",
+    kind: "component",
+    subParts: [
+      "field",
+      "popup",
+      "prefix",
+      "icon",
+      "option",
+      "badge",
+      "shortcut",
+      "swatch",
+    ],
+    toolkit: "@agent-native/toolkit/ui/base-ui/property-token",
+    status: "built",
+    attributes: { "data-binding": ["literal", "bound", "missing", "mixed"] },
+  },
+  {
+    name: "property-token-combobox",
+    kind: "component",
+    subParts: [],
+    toolkit: "@agent-native/toolkit/ui/base-ui/property-token-combobox",
+    status: "built",
+    stylesheet: false,
+  },
+  {
+    name: "file-table",
+    kind: "component",
+    subParts: [],
+    toolkit: "@agent-native/toolkit/ui/base-ui/file-table",
+    status: "built",
+    stylesheet: false,
+  },
+  {
+    name: "constraint-controls",
+    kind: "pattern",
+    subParts: [],
+    toolkit: "@agent-native/toolkit/ui/base-ui/constraint-controls",
+    status: "built",
+  },
+  {
+    name: "canvas-selection",
+    kind: "component",
+    subParts: ["outline", "handle", "label"],
+    baseUi: "@base-ui/react/use-render",
+    toolkit: "@agent-native/toolkit/ui/base-ui/canvas-selection",
+    status: "built",
+    props: selectionSurfaceProps,
+    cssInputs: canvasSelectionCssInputs,
+    subPartProps: {
+      outline: selectionOutlineProps,
+      handle: selectionHandleProps,
+      label: selectionLabelProps,
+    },
+  },
   {
     name: "accordion",
     kind: "component",
@@ -1316,6 +1386,7 @@ export const PARTS: readonly PartDefinition[] = [
       "locked",
       "mixed-paints",
       "position-pair",
+      "presets",
       "property-actions",
       "property-popup",
       "section",
@@ -1362,6 +1433,7 @@ export const PARTS: readonly PartDefinition[] = [
     name: "paint-editor",
     cssInputs: paintEditorCssInputs,
     kind: "pattern",
+    subPartProps: { gradient: gradientTrackProps, stop: gradientStopProps },
     subParts: [
       "actions",
       "list",
@@ -1372,6 +1444,10 @@ export const PARTS: readonly PartDefinition[] = [
       "field",
       "stops",
       "gradient",
+      "gradient-axis",
+      "gradient-outline",
+      "gradient-line",
+      "gradient-endpoint",
       "stop",
       "stop-color",
     ],

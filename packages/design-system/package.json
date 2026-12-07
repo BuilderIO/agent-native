@@ -1,7 +1,7 @@
 {
   "name": "@agent-native/design-system",
   "version": "0.237.2",
-  "description": "Themable design tokens, brand color generation, and component CSS for Agent-Native apps.",
+  "description": "Design tokens, color generation and scoped CSS for composable creative editors.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -30,6 +30,10 @@
       "types": "./dist/tokens/color/index.d.ts",
       "default": "./dist/tokens/color/index.js"
     },
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "default": "./dist/tokens/index.js"
+    },
     "./catalog": {
       "types": "./dist/catalog/index.d.ts",
       "default": "./dist/catalog/index.js"
@@ -38,6 +42,9 @@
       "types": "./dist/model/index.d.ts",
       "default": "./dist/model/index.js"
     },
+    "./editor.css": "./dist/editor.css",
+    "./editor/base.css": "./dist/editor/base.css",
+    "./editor/components/*.css": "./dist/editor/components/*.css",
     "./tokens.css": "./css/tokens.css",
     "./main.css": "./css/main.css",
     "./styles.css": "./css/styles.css",
@@ -52,7 +59,7 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node --import tsx scripts/build-editor.ts",
     "css": "tsx scripts/build-css.ts",
     "css:check": "tsx scripts/build-css.ts --check",
     "props": "tsx scripts/build-prop-types.ts",

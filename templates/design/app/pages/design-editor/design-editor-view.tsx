@@ -5,6 +5,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/button";
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import {
   Tooltip,
   TooltipPopup,
@@ -115,6 +116,10 @@ import { renderRightRail } from "./view/right-rail";
 import { renderRightSidebarActions } from "./view/right-sidebar-actions";
 import { ShareControl } from "./view/share-control";
 import { renderSignedOutPersistenceActions } from "./view/signed-out-persistence-actions";
+import {
+  shouldShowVisualEditApplyHint,
+  VisualEditApplyHint,
+} from "./view/visual-edit-apply-hint";
 import { renderZoomMenu } from "./view/zoom-menu";
 import { VisualEditWebMcp } from "./VisualEditWebMcp";
 
@@ -373,7 +378,6 @@ export function useDesignEditorView({
   const {
     selectedScreenGeometry,
     selectedScreenSource,
-    handleRemoveSelectedScreen,
     handleScreenSourceChange,
     handleScreenUrlChange,
     handleSelectedScreenStyleChange,
@@ -398,7 +402,6 @@ export function useDesignEditorView({
     pendingInspectorInteractionStateStyles,
     activeLayerHidden,
     activeScreenIsLocalSource,
-    handleOpenAddLocalhostScreen,
     activeLocalhostRelPath,
     activeLocalhostWritablePath,
     activeLocalhostWriteExtension,
@@ -618,15 +621,15 @@ export function useDesignEditorView({
     <Tooltip>
       <TooltipTrigger
         render={
-          <IconButton
+          <Toggle
             type="button"
             variant="ghost"
             color="gray"
             className="shrink-0"
             aria-label={minimalUiToggleLabel}
-            aria-pressed={minimalUi}
+            pressed={minimalUi}
             data-design-minimal-toggle="ui"
-            onClick={handleToggleMinimalUi}
+            onPressedChange={handleToggleMinimalUi}
           />
         }
       >
@@ -1024,10 +1027,6 @@ export function useDesignEditorView({
     onScreenUrlChange: canEditPublicLiveScreenUrl
       ? handleScreenUrlChange
       : undefined,
-    onAddLocalhostScreen: canEditDesign
-      ? handleOpenAddLocalhostScreen
-      : undefined,
-    onRemoveScreen: canEditDesign ? handleRemoveSelectedScreen : undefined,
     screenSourcePending: updateScreenSourceMutation.isPending,
     pageStyles,
     selectedScreenElement,
@@ -1336,6 +1335,22 @@ export function useDesignEditorView({
             />
             {toolHintTool ? (
               <DesignToolHint tool={toolHintTool} onDone={toolHintDone} />
+            ) : null}
+            {shouldShowVisualEditApplyHint({
+              editorCore,
+              editorFilesAndSaving,
+              editorExportAndHandoff,
+            }) ? (
+              <VisualEditApplyHint
+                editorCore={editorCore}
+                editorHistory={editorHistory}
+                editorFilesAndSaving={editorFilesAndSaving}
+                editorModes={editorModes}
+                editorExportAndHandoff={editorExportAndHandoff}
+                canApplyPendingVisualEditsWithAgent={
+                  canApplyPendingVisualEditsWithAgent
+                }
+              />
             ) : null}
           </DesignToolHintDock>
         ) : null}

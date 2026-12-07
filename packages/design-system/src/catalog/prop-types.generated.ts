@@ -29,6 +29,8 @@ import type {
   drawerProps,
   floatingPanelProps,
   fontPickerProps,
+  gradientStopProps,
+  gradientTrackProps,
   gridBackdropProps,
   gridSizePickerProps,
   headingProps,
@@ -56,6 +58,10 @@ import type {
   radioGroupProps,
   scrollAreaProps,
   segmentedControlProps,
+  selectionHandleProps,
+  selectionLabelProps,
+  selectionOutlineProps,
+  selectionSurfaceProps,
   selectPopupProps,
   selectRootProps,
   selectTriggerProps,
@@ -180,6 +186,11 @@ export interface AvatarOwnProps {
 }
 
 export interface BadgeOwnProps {
+  /**
+   * Badge height: xs is 16px, sm is 20px.
+   * @default "sm"
+   */
+  size?: "xs" | "sm";
   /**
    * How the component applies its color.
    * @default "soft"
@@ -537,6 +548,27 @@ export interface FontPickerOwnProps {
    * Overrides the theme's corner radius for this component.
    */
   radius?: "none" | "small" | "medium" | "large" | "full";
+}
+
+export interface GradientStopOwnProps {
+  /**
+   * Use a horizontal ramp in the inspector or a free-angle axis on the canvas.
+   * @default "ramp"
+   */
+  layout?: "ramp" | "canvas";
+  /**
+   * Marks the stop currently being edited.
+   * @default false
+   */
+  selected?: boolean;
+}
+
+export interface GradientTrackOwnProps {
+  /**
+   * Use a horizontal ramp in the inspector or a free-angle axis on the canvas.
+   * @default "ramp"
+   */
+  layout?: "ramp" | "canvas";
 }
 
 export interface GridBackdropOwnProps {
@@ -987,6 +1019,169 @@ export interface SegmentedControlOwnProps {
   radius?: "none" | "small" | "medium" | "large" | "full";
 }
 
+export interface SelectionHandleOwnProps {
+  /**
+   * The kind of canvas object the selection describes.
+   */
+  tone?: "object" | "component" | "instance" | "variant";
+  /**
+   * Shows the pointer's current target.
+   * @default false
+   */
+  hovered?: boolean;
+  /**
+   * Marks a selected canvas object.
+   * @default false
+   */
+  selected?: boolean;
+  /**
+   * Marks the current keyboard focus target.
+   * @default false
+   */
+  focused?: boolean;
+  /**
+   * Marks the object or handle in the active gesture.
+   * @default false
+   */
+  dragging?: boolean;
+  /**
+   * Shows the object's locked treatment.
+   * @default false
+   */
+  locked?: boolean;
+  /**
+   * The operation the handle represents.
+   * @default "resize"
+   */
+  kind?: "resize" | "rotate" | "radius";
+}
+
+export interface SelectionLabelOwnProps {
+  /**
+   * The kind of canvas object the selection describes.
+   */
+  tone?: "object" | "component" | "instance" | "variant";
+  /**
+   * Shows the pointer's current target.
+   * @default false
+   */
+  hovered?: boolean;
+  /**
+   * Marks a selected canvas object.
+   * @default false
+   */
+  selected?: boolean;
+  /**
+   * Marks the current keyboard focus target.
+   * @default false
+   */
+  focused?: boolean;
+  /**
+   * Marks the object or handle in the active gesture.
+   * @default false
+   */
+  dragging?: boolean;
+  /**
+   * Shows the object's locked treatment.
+   * @default false
+   */
+  locked?: boolean;
+  /**
+   * How the component applies its color.
+   * @default "solid"
+   */
+  variant?: "solid" | "ghost";
+  /**
+   * Uses the object tone for a plain label or semantic glyph.
+   * @default false
+   */
+  showTone?: boolean;
+}
+
+export interface SelectionOutlineOwnProps {
+  /**
+   * The kind of canvas object the selection describes.
+   */
+  tone?: "object" | "component" | "instance" | "variant";
+  /**
+   * Shows the pointer's current target.
+   * @default false
+   */
+  hovered?: boolean;
+  /**
+   * Marks a selected canvas object.
+   * @default false
+   */
+  selected?: boolean;
+  /**
+   * Marks the current keyboard focus target.
+   * @default false
+   */
+  focused?: boolean;
+  /**
+   * Marks the object or handle in the active gesture.
+   * @default false
+   */
+  dragging?: boolean;
+  /**
+   * Shows the object's locked treatment.
+   * @default false
+   */
+  locked?: boolean;
+  /**
+   * Draws a lighter stroke and tint around a secondary selection.
+   * @default false
+   */
+  soft?: boolean;
+  /**
+   * Draws inside the bounds without taking space from the contents.
+   * @default false
+   */
+  inset?: boolean;
+  /**
+   * Uses a dashed stroke, for example for an uncommitted selection.
+   * @default false
+   */
+  dashed?: boolean;
+}
+
+export interface SelectionSurfaceOwnProps {
+  /**
+   * The kind of canvas object the selection describes.
+   */
+  tone?: "object" | "component" | "instance" | "variant";
+  /**
+   * Shows the pointer's current target.
+   * @default false
+   */
+  hovered?: boolean;
+  /**
+   * Marks a selected canvas object.
+   * @default false
+   */
+  selected?: boolean;
+  /**
+   * Marks the current keyboard focus target.
+   * @default false
+   */
+  focused?: boolean;
+  /**
+   * Marks the object or handle in the active gesture.
+   * @default false
+   */
+  dragging?: boolean;
+  /**
+   * Shows the object's locked treatment.
+   * @default false
+   */
+  locked?: boolean;
+  /**
+   * Paints a translucent selection surface, such as a drawing draft.
+   * @default false
+   */
+  tint?: boolean;
+}
+
 export interface SelectPopupOwnProps {
   /**
    * How the component applies its color.
@@ -1381,6 +1576,8 @@ export type PropTypesMatchDefinitions = [
   Expect<Equal<DrawerOwnProps, PropsOf<typeof drawerProps>>>,
   Expect<Equal<FloatingPanelOwnProps, PropsOf<typeof floatingPanelProps>>>,
   Expect<Equal<FontPickerOwnProps, PropsOf<typeof fontPickerProps>>>,
+  Expect<Equal<GradientStopOwnProps, PropsOf<typeof gradientStopProps>>>,
+  Expect<Equal<GradientTrackOwnProps, PropsOf<typeof gradientTrackProps>>>,
   Expect<Equal<GridBackdropOwnProps, PropsOf<typeof gridBackdropProps>>>,
   Expect<Equal<GridSizePickerOwnProps, PropsOf<typeof gridSizePickerProps>>>,
   Expect<Equal<HeadingOwnProps, PropsOf<typeof headingProps>>>,
@@ -1411,6 +1608,14 @@ export type PropTypesMatchDefinitions = [
   Expect<Equal<ScrollAreaOwnProps, PropsOf<typeof scrollAreaProps>>>,
   Expect<
     Equal<SegmentedControlOwnProps, PropsOf<typeof segmentedControlProps>>
+  >,
+  Expect<Equal<SelectionHandleOwnProps, PropsOf<typeof selectionHandleProps>>>,
+  Expect<Equal<SelectionLabelOwnProps, PropsOf<typeof selectionLabelProps>>>,
+  Expect<
+    Equal<SelectionOutlineOwnProps, PropsOf<typeof selectionOutlineProps>>
+  >,
+  Expect<
+    Equal<SelectionSurfaceOwnProps, PropsOf<typeof selectionSurfaceProps>>
   >,
   Expect<Equal<SelectPopupOwnProps, PropsOf<typeof selectPopupProps>>>,
   Expect<Equal<SelectRootOwnProps, PropsOf<typeof selectRootProps>>>,

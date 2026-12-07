@@ -948,7 +948,6 @@ export default {
       urlPlaceholder: "/plans o http://localhost:5173/plans",
       update: "Actualizar",
       chooseLocalApp: "Elegir app local",
-      remove: "Quitar página",
     },
     strokeSettings: {
       sides: "Lados del trazo",
@@ -1617,7 +1616,7 @@ export default {
         hand: "Arrastra para desplazar el lienzo",
         scale:
           "Arrastra un tirador para cambiar el tamaño con todo su contenido",
-        comment: "Haz clic en cualquier lugar para fijar un comentario",
+        comment: "Haz clic para fijar o usa las flechas y pulsa Intro",
         nodeEdit: "Arrastra los puntos para remodelar el trazado",
       },
     },
@@ -1971,17 +1970,11 @@ export default {
     pendingVisualStyles: {
       applyAria: "Aplicar ediciones visuales de estilo pendientes",
       applyButton: "Aplicar estilos",
-      applySharedEdits: "Aplicar ediciones",
-      reviewSuggestion: "Revisar sugerencia",
-      previewLabel: "Vista previa visual pendiente",
-      applyDesignUpdates: "Aplicar actualizaciones de diseño",
-      applying: "Aplicando…",
-      verifying: "Verificando el código y el runtime…",
-      retryWithAgent: "Reintentar verificación del código",
+      previewLabel: "Ediciones visuales",
+      description: "Aplicar cambios al código fuente",
+      applyDesignUpdates: "Aplicar",
       copyPrompt: "Copiar prompt a tu agente",
-      copyAgentPrompt: "Copiar prompt del agente",
-      copyFullPrompt: "Copiar el prompt completo",
-      clearEdits: "Borrar cambios",
+      clearEdits: "Descartar",
       abortPreview: "Cancelar vista previa e interactuar",
       agentMessage:
         "Aplica las ediciones visuales de estilo pendientes al código fuente.",
@@ -2278,8 +2271,6 @@ export default {
     resizeScreens: "Cambiar el tamaño de la sección de páginas",
     thumbnail: "Miniatura",
     addScreen: "Añadir página",
-    blankPage: "Página en blanco",
-    pageFromApp: "Desde tu app…",
     deletePageTitle: "Eliminar página",
     deletePageDescription:
       "Se eliminarán {{name}} y los {{count}} marcos que contiene.",

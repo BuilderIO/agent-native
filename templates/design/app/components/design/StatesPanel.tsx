@@ -110,23 +110,19 @@ function StateRow({
   onDelete: () => void;
 }) {
   return (
-    <Item
-      role="button"
-      tabIndex={0}
-      variant={isActive ? "soft" : "ghost"}
-      aria-current={isActive ? "true" : undefined}
-      onClick={onSelect}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") onSelect();
-      }}
-      className="group"
-    >
-      <ItemContent>
-        <ItemTitle>{row.name}</ItemTitle>
-      </ItemContent>
-
-      <KindBadge kind={row.kind} />
-
+    <div className="flex items-center gap-1">
+      <Item
+        render={<button type="button" />}
+        variant={isActive ? "soft" : "ghost"}
+        aria-current={isActive ? "true" : undefined}
+        onClick={onSelect}
+        className="min-w-0 flex-1"
+      >
+        <ItemContent>
+          <ItemTitle>{row.name}</ItemTitle>
+        </ItemContent>
+        <KindBadge kind={row.kind} />
+      </Item>
       <Menu>
         <MenuTrigger
           render={
@@ -135,7 +131,6 @@ function StateRow({
               variant="ghost"
               size="sm"
               className="shrink-0"
-              onClick={(e) => e.stopPropagation()}
               aria-label={`Options for ${row.name}`}
               color="gray"
             />
@@ -146,18 +141,12 @@ function StateRow({
         <MenuPopup size="sm" align="end">
           <MenuItem onClick={onSelect}>Apply state</MenuItem>
           <MenuSeparator />
-          <MenuItem
-            onClick={(e) => {
-              e.stopPropagation();
-              onDelete();
-            }}
-            color="danger"
-          >
+          <MenuItem onClick={onDelete} color="danger">
             Delete
           </MenuItem>
         </MenuPopup>
       </Menu>
-    </Item>
+    </div>
   );
 }
 
@@ -322,14 +311,10 @@ export function StatesPanel({
         </div>
 
         <Item
-          role="button"
-          tabIndex={0}
+          render={<button type="button" />}
           variant={activeStateId === null ? "soft" : "ghost"}
           aria-current={activeStateId === null ? "true" : undefined}
           onClick={() => onStateSelect(null)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") onStateSelect(null);
-          }}
         >
           <ItemContent>
             <ItemTitle>Default</ItemTitle>

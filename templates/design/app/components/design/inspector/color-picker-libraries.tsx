@@ -177,7 +177,7 @@ function TokenRow({
         <button
           type="button"
           disabled={disabled}
-          aria-pressed={active}
+          aria-current={active || undefined}
           title={
             preview
               ? token.cssVar
@@ -197,7 +197,7 @@ function TokenRow({
       <ItemContent>
         <ItemTitle className="truncate">{token.name}</ItemTitle>
       </ItemContent>
-      {active ? <IconCheck className="shrink-0" /> : null}
+      {active ? <IconCheck aria-hidden className="shrink-0" /> : null}
     </Item>
   );
 }

@@ -104,6 +104,7 @@ describe("MultiScreenCanvas keyboard nudge", () => {
 
   it.each([
     ["a panel resize handle", { role: "separator" }],
+    ["a review comment target", { "data-review-click-plane": "" }],
     ["a collapsed layer row", { role: "treeitem", "aria-expanded": "false" }],
   ])("leaves the arrow key to %s", async (_name, attributes) => {
     const onGeometryCommit = await renderSelectedScreen();

@@ -1,4 +1,4 @@
-Font Picker sets a text's font family from a field in an inspector. Its popover has two tabs: Fonts searches the Google Fonts catalog and the fonts you pass in `options`, drawing every name in its own face, and Tokens lists the design's font-family tokens. The sources menu narrows Fonts to all fonts, the Google Fonts catalog, or the fonts already in the design.
+Font Picker sets a text layer’s font family. Pass local or document fonts in `options` for offline use. Remote loading is off by default. Set `googleFonts` to opt in to fetching the Google Fonts catalog and preview faces. The sources menu filters available families. Supply `tokens` to show a second tab for font-family bindings.
 
 Focus starts in the search field. The arrow keys move through the list, Enter chooses, and Escape closes. Search ranks names that start with the query first; a name with no match is offered as a custom font.
 

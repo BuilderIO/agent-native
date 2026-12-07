@@ -1320,6 +1320,134 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     }
   });
 
+  describe("comment placement", () => {
+    async function openPlane(onClose = vi.fn()) {
+      await act(async () => {
+        root.render(
+          <ReviewCanvasPins
+            active
+            onClose={onClose}
+            canvasSelector=".review-test-canvas"
+            resourceType="design"
+            resourceId="design-1"
+            targetId="screen-1"
+            canPost
+            canResolve
+          />,
+        );
+      });
+      const plane = document.querySelector<HTMLElement>(
+        "[data-review-click-plane]",
+      );
+      if (!plane) throw new Error("Missing comment placement plane");
+      return plane;
+    }
+
+    it("moves the keyboard target and submits at that point through native activation", async () => {
+      const plane = await openPlane();
+      expect(plane.tagName).toBe("BUTTON");
+      expect(plane.getAttribute("aria-label")).toBe("designEditor.pinComment");
+      await act(async () => plane.focus());
+      await act(async () => {
+        plane.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "ArrowRight",
+            bubbles: true,
+            shiftKey: true,
+          }),
+        );
+        plane.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
+        );
+      });
+      await act(async () => plane.click());
+      await act(async () =>
+        document
+          .querySelector<HTMLButtonElement>("[data-review-test-type]")
+          ?.click(),
+      );
+      await act(async () =>
+        document
+          .querySelector<HTMLButtonElement>("[data-review-test-submit]")
+          ?.click(),
+      );
+      expect(mocks.createMutate.mock.calls[0]?.[0].anchor.point).toEqual({
+        xPct: 60,
+        yPct: 49,
+      });
+    });
+
+    it("restores keyboard placement, then returns to the invoking tool on Escape", async () => {
+      mocks.useRealComposer = true;
+      const tool = document.createElement("button");
+      container.before(tool);
+      try {
+        tool.focus();
+        const onClose = vi.fn();
+        const plane = await openPlane(onClose);
+        await act(async () => plane.focus());
+        await act(async () => plane.click());
+        await vi.waitFor(() =>
+          expect(
+            document
+              .querySelector('[data-review-popover] [role="textbox"]')
+              ?.contains(document.activeElement),
+          ).toBe(true),
+        );
+        const escape = async () =>
+          act(async () => {
+            document.activeElement?.dispatchEvent(
+              new KeyboardEvent("keydown", {
+                key: "Escape",
+                bubbles: true,
+                cancelable: true,
+              }),
+            );
+          });
+        await escape();
+        expect(document.activeElement).toBe(plane);
+        expect(onClose).not.toHaveBeenCalled();
+        await escape();
+        expect(onClose).toHaveBeenCalledOnce();
+        expect(document.activeElement).toBe(tool);
+      } finally {
+        tool.remove();
+      }
+    });
+
+    it("discards a cancelled touch drag and accepts the next tap", async () => {
+      const plane = await openPlane();
+      const touch = async (type: string, x: number, pointerId = 1) =>
+        act(async () => {
+          plane.dispatchEvent(
+            new PointerEvent(type, {
+              bubbles: true,
+              pointerType: "touch",
+              pointerId,
+              button: 0,
+              clientX: x,
+              clientY: x,
+            }),
+          );
+        });
+      await touch("pointerdown", 100);
+      await touch("pointermove", 200);
+      expect(
+        document.querySelector("[data-review-region-preview]"),
+      ).not.toBeNull();
+      await touch("pointerup", 300, 2);
+      expect(document.querySelector("[data-review-thread-card]")).toBeNull();
+      await touch("pointercancel", 200);
+      expect(document.querySelector("[data-review-region-preview]")).toBeNull();
+      expect(document.querySelector("[data-review-thread-card]")).toBeNull();
+      await touch("pointerdown", 200);
+      await touch("pointerup", 200);
+      expect(
+        document.querySelectorAll("[data-review-thread-card]"),
+      ).toHaveLength(1);
+    });
+  });
+
   it("supports a board-scoped region comment from a drag gesture", async () => {
     await act(async () => {
       root.render(

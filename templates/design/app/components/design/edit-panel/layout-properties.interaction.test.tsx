@@ -738,14 +738,19 @@ describe("LayoutContextProperties interactions", () => {
 
       await act(async () => {
         root.render(
-          <InspectorLayout
+          <LayoutSection
             element={element}
             onStyleChange={onStyleChange}
             onStylesChange={onStylesChange}
+            selectionCount={1}
           />,
         );
       });
 
+      const marginFields = container.querySelectorAll(
+        'input[aria-label="editPanel.labels.marginLeft"]',
+      );
+      expect(marginFields).toHaveLength(1);
       const leftMargin = container.querySelector<HTMLInputElement>(
         'input[aria-label="editPanel.labels.marginLeft"]',
       );

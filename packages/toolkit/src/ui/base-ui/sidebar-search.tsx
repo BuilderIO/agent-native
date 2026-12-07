@@ -125,7 +125,6 @@ function SidebarSearch({
         aria-label={label}
         placeholder={placeholder ?? label}
         size="lg"
-        radius="large"
         className="sidebar-search"
         maxLength={maxLength}
         onFocus={openOnFocus ? () => setOpen(true) : undefined}

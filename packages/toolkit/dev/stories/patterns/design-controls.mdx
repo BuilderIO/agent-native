@@ -2,7 +2,9 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Patterns/Design Controls" />
 
-# Design template controls
+# Build an editor from controls
+
+Start with [one width field](?path=/docs/introduction--docs). The workspace is a recipe assembled from public controls. Its sample document, selection state and undo logic belong to the host.
 
 | Editing task                                       | Shared controls                                                                    | Interactive example                                                                                                                                                                                                      |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -24,19 +26,19 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 ## Using the controls in another app
 
-Use `DesignFilePanel` from `@agent-native/toolkit/ui/base-ui/design-file-panel` for the left panel and pass `DesignFileContents` as its File tab. This composes page navigation above the editable, windowed layer tree. Use `DesignFileSection`, `DesignFilePageList`, and `DesignFileTreeViewport` for custom tabs. The host controls the active tab, page, expanded sections, and document selection. Header actions and footer content are slots.
+Use `DesignFilePanel` from `@agent-native/design-system-react/design-file-panel` for the left panel and pass `DesignFileContents` as its File tab. This composes page navigation above the editable, windowed layer tree. Use `DesignFileSection`, `DesignFilePageList`, and `DesignFileTreeViewport` for custom tabs. The host controls the active tab, page, expanded sections, and document selection. Header actions and footer content are slots.
 
-Use `DesignSelectionProperties` from `@agent-native/toolkit/ui/base-ui/design-property-inspector` for the assembled property panel. The host supplies selected layer identities, current property values, and edit and history callbacks. Use `DesignPropertyInspector` and `DesignPropertySection` to customize the section contents or add an application-specific group.
+Use `DesignSelectionProperties` from `@agent-native/design-system-react/design-property-inspector` for the assembled property panel. The host supplies selected layer identities, current property values, and edit and history callbacks. Use `DesignPropertyInspector` and `DesignPropertySection` to customize the section contents or add an application-specific group.
 
 Pass the selected objects’ common width and height to `LayoutDimensions`. Use `null` for a mixed dimension and `"mixed"` when only some aspect ratios are locked. During a preview, apply `resizeLayout` to each original object so its own aspect ratio is preserved. On commit, write the result once to the document’s undo history. On cancel, discard the preview. Key the editor by selection identity when changing targets mid-edit.
 
 Pass an ordered array to `PaintEditor`, with the topmost paint first. Keep layer, stop, and token IDs stable. Use `paintBackground` to render the same values on the canvas. The host supplies token definitions, localized labels, undo history, and any additional fields through `renderFields`. For a custom inspector, compose `PaintList`, `PaintRow`, `PaintGradientStops`, and `PaintColorField` separately.
 
-Use `OverlayScope` from `@agent-native/toolkit/ui/base-ui/overlay-scope` when an inspector sits inside a nested app theme. Pass a container in that theme, outside scrolling or clipped panels. The outer popup mounts there and nested popups inherit its portal. An explicit popup container takes precedence. The two-application example uses the same controls with different font, density, section insets, heading height, and action-column width. The `--inspector-*` variables are inherited CSS properties.
+Use `OverlayScope` from `@agent-native/design-system-react/overlay-scope` when an inspector sits inside a nested app theme. Pass a container in that theme, outside scrolling or clipped panels. The outer popup mounts there and nested popups inherit its portal. An explicit popup container takes precedence. The two-application example uses the same controls with different font, density, section insets, heading height, and action-column width. The `--inspector-*` variables are inherited CSS properties.
 
 For large layer trees, set `viewportHeight` in CSS pixels. The tree measures the theme’s row height and preserves focus, range selection, and keyboard moves across the window. Run `node packages/toolkit/scripts/layer-tree-benchmark.ts` from the repository root to compare mounted rows and dispatch-to-next-animation-frame time in production React. The windowed run also scrolls for six seconds at 120 rows per second and reports frame intervals, peak mounted rows, and frames where either viewport edge lacked a row. Add `--browser=webkit` to run the same fixture and 5,000-layer move in WebKit.
 
-For an editor shell, compose two `SplitPane` instances with the inspector on the end side of the inner split. Each handle takes an accessible `label`. Set `minContentSize` to reserve room for the canvas. A pointer drag previews pane geometry locally. Persist the size on the `commit` phase of `onSizeChange`. Use `Stack`, `Inline`, and `Grid` from `@agent-native/toolkit/ui/base-ui/layout` inside either pane. Their numeric gap follows the current theme’s spacing scale.
+For an editor shell, compose two `SplitPane` instances with the inspector on the end side of the inner split. Each handle takes an accessible `label`. Set `minContentSize` to reserve room for the canvas. A pointer drag previews pane geometry locally. Persist the size on the `commit` phase of `onSizeChange`. Use `Stack`, `Inline`, and `Grid` from `@agent-native/design-system-react/layout` inside either pane. Their numeric gap follows the current theme’s spacing scale.
 
 A continuously resized inspector only needs a size query container when its children query that container. The workspace uses `container-type: normal` on its inspector. Its `PropertyList` instances still adapt independently because each list owns its size query container. Keep the default Inspector container when a custom child relies on it.
 

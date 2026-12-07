@@ -206,6 +206,24 @@ describe("capture-screen-to-canvas", () => {
     });
   });
 
+  it("puts the capture on the page its source frame is on", async () => {
+    mocks.setSourceRows([
+      { id: "home", filename: "home.html", fileType: "html", pageId: "page-2" },
+    ]);
+    await action.run({
+      designId: "design-1",
+      sourceFileId: "home",
+      mode: "page",
+      html: PAGE,
+      viewport: { width: 1280, height: 800, scrollX: 0, scrollY: 0 },
+      size: { width: 1280, height: 2400 },
+    });
+    expect(mocks.createFileRun).toHaveBeenCalledWith(
+      expect.objectContaining({ pageId: "page-2" }),
+      undefined,
+    );
+  });
+
   it("keeps the images a running app's capture inlined", async () => {
     const image = "data:image/png;base64,iVBORw0KGgo=";
     await action.run({

@@ -124,7 +124,7 @@ test.use({ viewport: { width: 1440, height: 1000 } });
 for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
   {
     theme: "dark",
-    // oracle-change: the rebuilt design system paints the dark canvas #212121
+    // oracle-change: Design's dark --surface-canvas now resolves to #212121.
     canvasHex: "212121",
     expectedCanvasRgb: "33,33,33",
     boardTextColor: "rgb(255, 255, 255)",
@@ -212,7 +212,13 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     await page.mouse.down();
     await page.mouse.move(sampleX + 160, sampleY + 200, { steps: 12 });
     await page.mouse.up();
+    const boardText = page
+      .locator("[data-board-surface-layer] iframe")
+      .contentFrame()
+      .locator("[data-agent-native-text-editing]");
+    await expect(boardText).toBeFocused();
     await page.keyboard.type("board text");
+    await expect(boardText).toHaveText("board text");
     await page.keyboard.press("Escape");
 
     await expect

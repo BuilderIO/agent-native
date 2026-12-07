@@ -312,7 +312,12 @@ const designFirstPaintHome: Omit<AppShellFirstPaintHome, "suggestions"> = {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-design-app suppressHydrationWarning>
+    <html
+      lang="en"
+      data-app-theme="design"
+      data-design-app
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="utf-8" />
         <meta

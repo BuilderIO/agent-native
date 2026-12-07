@@ -5,11 +5,13 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { chromium, type Page } from "@playwright/test";
 import { build } from "esbuild";
+import postcss from "postcss";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
 
@@ -18,6 +20,7 @@ import { runRecordPendingLiveStructureEdit } from "@/pages/design-editor/command
 import { runUndo } from "@/pages/design-editor/commands/undo";
 import { shouldAcceptEditorDragStateEvent } from "@/pages/design-editor/editor-drag-state";
 
+import { editorChromePartStyles } from "../../../../.generated/bridge/editor-chrome-styles.generated";
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 import { embeddedWheelBridgeScript } from "../../../../.generated/bridge/embedded-wheel.generated";
 import { hitTestBridgeScript } from "../../../../.generated/bridge/hit-test.generated";
@@ -598,10 +601,13 @@ describe("source vector stroke overlay reconciliation", () => {
 
 const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "editor-chrome.bridge.ts": [
+    "../../../../.generated/bridge/editor-chrome-styles.generated",
     "../../../../shared/canvas-image-url",
     "../corner-radius",
     "../multi-screen/handle-hit-zones",
+    "../multi-screen/gradient-overlay-geometry",
     "../../../../shared/design-tool-markers",
+    "../../../../shared/component-model",
     "../../../../shared/export-image-source",
     "./native-region-export",
     "./runtime-layer-snapshot",
@@ -1521,6 +1527,23 @@ it(
 describe("generated bridge modules", () => {
   const bridgeFiles = getBridgeFiles();
 
+  it("embeds the current shared part styles inside the editor chrome scope", () => {
+    const resolveFile = createRequire(import.meta.url).resolve;
+    expect(editorChromePartStyles).toMatch(
+      /^@scope \(\[data-agent-native-editor-chrome-host\]\) \{/,
+    );
+    for (const part of ["canvas-selection", "paint-editor"]) {
+      const path = resolveFile(`@agent-native/design-system/parts/${part}.css`);
+      // source-read-ok: Compare the packaged stylesheet with the generated payload injected into the preview.
+      const source = postcss.parse(readFileSync(path, "utf-8"));
+      source.walkAtRules("layer", (layer) => {
+        for (const rule of layer.nodes ?? []) {
+          expect(editorChromePartStyles).toContain(rule.toString());
+        }
+      });
+    }
+  });
+
   for (const filename of bridgeFiles) {
     it(`${filename} generated script has no literal closing script tag`, () => {
       // source-read-ok: The bridge is injected as an inline <script>; a literal closing tag in its text ends it early.
@@ -1576,6 +1599,7 @@ describe("generated bridge modules", () => {
           (_: string, c: string) => c.toUpperCase(),
         );
         const escaped = compiled
+          .replace(/<\/script/gi, (match) => `\\x3c${match.slice(1)}`)
           .replace(/\\/g, "\\\\")
           .replace(/`/g, "\\`")
           .replace(/\$\{/g, "\\${");
@@ -3243,7 +3267,7 @@ it(
           '[data-agent-native-edit-overlay="highlight"]',
         )!;
         return {
-          selection: parseFloat(selection.style.borderWidth),
+          selection: parseFloat(selection.style.outlineWidth),
           highlight: parseFloat(highlight.style.borderWidth),
         };
       });
@@ -3313,7 +3337,7 @@ it(
         document.documentElement.removeAttribute("style");
         return {
           hostAccent: host.style.getPropertyValue("--canvas-accent"),
-          outline: getComputedStyle(selection).borderTopColor,
+          outline: getComputedStyle(selection).outlineColor,
         };
       });
       expect(outlineColorBeforeHydration.hostAccent).toBe("hsl(205 100% 53%)");
@@ -5081,7 +5105,7 @@ it(
       body { background: white; }
       #target {
         position: absolute; left: 200px; top: 200px; width: 100px; height: 100px;
-        background: linear-gradient(90deg, #000 20%, #fff 80%);
+        background: linear-gradient(90deg, #000 0%, #fff 100%);
       }
     </style>
   </head>
@@ -5105,7 +5129,7 @@ it(
           {
             type: "gradient-edit-target",
             nodeId: "target",
-            cssValue: "linear-gradient(90deg, #000000 20%, #ffffff 80%)",
+            cssValue: "linear-gradient(90deg, #000000 0%, #ffffff 100%)",
           },
           "*",
         );
@@ -5125,7 +5149,25 @@ it(
       );
       expect(handleCount).toBe(4);
 
-      const endHandleLocator = page.locator('[data-gradient-endpoint="end"]');
+      const endHandleLocator = page.getByRole("slider", {
+        name: "Gradient end",
+      });
+      const endpoints = page.getByRole("slider", {
+        name: /^Gradient (start|end)$/,
+      });
+      expect(
+        await endpoints.evaluateAll((elements) =>
+          elements.map((element) => {
+            const bounds = element.getBoundingClientRect();
+            return (
+              document.elementFromPoint(
+                bounds.x + bounds.width / 2,
+                bounds.y + bounds.height / 2,
+              ) === element
+            );
+          }),
+        ),
+      ).toEqual([true, true]);
       await endHandleLocator.waitFor({ state: "visible", timeout: 5_000 });
       const endHandleBox = await endHandleLocator.boundingBox();
       if (!endHandleBox) throw new Error("end handle not found");
@@ -5173,7 +5215,7 @@ it(
 );
 
 it(
-  "editor chrome bridge drags a gradient stop marker to a new position and emits preview/commit",
+  "editor chrome bridge keeps the gradient handle through drag and keyboard commits",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -5193,7 +5235,7 @@ it(
       body { background: white; }
       #target {
         position: absolute; left: 200px; top: 200px; width: 100px; height: 100px;
-        background: linear-gradient(90deg, #000 0%, #fff 100%);
+        background: linear-gradient(90deg, #000 0%, #0f0 25%, #fff 100%);
       }
     </style>
   </head>
@@ -5209,7 +5251,8 @@ it(
           {
             type: "gradient-edit-target",
             nodeId: "target",
-            cssValue: "linear-gradient(90deg, #000000 0%, #ffffff 100%)",
+            cssValue:
+              "linear-gradient(90deg, #000000 0%, #00ff00 25%, #ffffff 100%)",
           },
           "*",
         );
@@ -5244,15 +5287,38 @@ it(
       const sy = stopBox.y + stopBox.height / 2;
       await page.mouse.move(sx, sy);
       await page.mouse.down();
+      await page.mouse.move(sx + 38, sy);
       await page.mouse.move(sx + 50, sy);
       await page.mouse.up();
-      await page.waitForTimeout(50);
 
-      expect(changes.length).toBeGreaterThan(0);
-      const commit = changes.find((c) => c.phase === "commit");
+      const commit = await vi.waitFor(() => {
+        const written = changes.find((change) => change.phase === "commit");
+        if (!written) throw new Error("No gradient commit from the drag");
+        return written;
+      });
+      expect(changes.some((change) => change.phase === "preview")).toBe(true);
       expect(commit).toBeTruthy();
-      expect(commit!.cssValue).toMatch(/#000000 (4[5-9]|5[0-5])%/);
-      expect(commit!.cssValue).toContain("#ffffff 100%");
+      expect(commit.cssValue).toMatch(/#000000 (4[5-9]|5[0-5])%/);
+      expect(commit.cssValue).toContain("#ffffff 100%");
+      expect(commit.cssValue).toContain("#00ff00 25%");
+      expect(
+        await startStop.evaluate(
+          (element) => element === document.activeElement,
+        ),
+      ).toBe(true);
+      await startStop.press("End");
+      await startStop.press("PageDown");
+      const endpoint = page.getByRole("slider", { name: "Gradient end" });
+      await endpoint.press("PageUp");
+      await vi.waitFor(() => {
+        expect(
+          changes.filter((change) => change.phase === "commit").pop()?.cssValue,
+        ).toBe(
+          "linear-gradient(100deg, #00ff00 25%, #000000 90%, #ffffff 100%)",
+        );
+      });
+      expect(await startStop.getAttribute("aria-valuenow")).toBe("90");
+      expect(await endpoint.getAttribute("aria-valuemax")).toBe("360");
       expect(pageErrors).toEqual([]);
     } finally {
       await browser.close();
@@ -8265,8 +8331,9 @@ it(
   },
 );
 
+// oracle-change: editing an authored ellipse preserves both axes so a one-pixel drag cannot move the handle by 50px.
 it(
-  "turns a lone elliptical oversized corner circular when an Alt drag edits it",
+  "keeps the oversized ellipse under the pointer during an Alt drag",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -8315,11 +8382,9 @@ it(
       const during = await handle.boundingBox();
       if (!during) throw new Error("nw radius handle disappeared during drag");
       expect(
-        Math.abs(
-          during.x +
-            during.width / 2 -
-            40 -
-            (during.y + during.height / 2 - 40),
+        Math.hypot(
+          during.x + during.width / 2 - (start.x - 1),
+          during.y + during.height / 2 - (start.y - 1),
         ),
       ).toBeLessThan(1.5);
       await page.mouse.up();
@@ -8329,7 +8394,7 @@ it(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange?.styles).toMatchObject({
-        borderTopLeftRadius: "99px",
+        borderTopLeftRadius: "149px 99px",
         borderTopRightRadius: "0px",
         borderBottomRightRadius: "0px",
         borderBottomLeftRadius: "0px",
@@ -8341,7 +8406,10 @@ it(
           computed: getComputedStyle(target).borderTopLeftRadius,
         };
       });
-      expect(persisted).toEqual({ inline: "99px", computed: "99px" });
+      expect(persisted).toEqual({
+        inline: "149px 99px",
+        computed: "149px 99px",
+      });
     } finally {
       await browser.close();
     }
@@ -8349,7 +8417,7 @@ it(
 );
 
 it(
-  "turns a lone elliptical oversized corner circular during a whole-shape drag",
+  "keeps the oversized ellipse under the pointer during a whole-shape drag",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -8393,11 +8461,9 @@ it(
       if (!duringBox)
         throw new Error("nw radius handle disappeared during drag");
       expect(
-        Math.abs(
-          duringBox.x +
-            duringBox.width / 2 -
-            40 -
-            (duringBox.y + duringBox.height / 2 - 40),
+        Math.hypot(
+          duringBox.x + duringBox.width / 2 - (start.x - 1),
+          duringBox.y + duringBox.height / 2 - (start.y - 1),
         ),
       ).toBeLessThan(1.5);
       await page.mouse.up();
@@ -8406,7 +8472,7 @@ it(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange?.styles).toMatchObject({
-        borderTopLeftRadius: "99px",
+        borderTopLeftRadius: "149px 99px",
         borderTopRightRadius: "0px",
         borderBottomRightRadius: "0px",
         borderBottomLeftRadius: "0px",
@@ -9995,10 +10061,13 @@ it(
   },
 );
 
-it(
-  "editor chrome bridge rebases left/top into the new parent's space on an absolute-container nest drop",
+it.each([
+  { surface: "screen", board: false, release: "cancel" },
+  { surface: "board", board: true, release: "end" },
+])(
+  "editor chrome bridge rebases left/top into the new parent's space on an absolute-container nest drop on the $surface",
   { timeout: 30_000 },
-  async () => {
+  async ({ board, release }) => {
     const browser = await chromium.launch({ headless: true });
     const pageErrors: string[] = [];
 
@@ -10030,7 +10099,9 @@ it(
     <div id="note" data-agent-native-node-id="note">Note</div>
   </body>
 </html>`);
-      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
+      await page.addScriptTag({
+        content: hydratedEditorChromeBridgeScript(false, "bridge-guard", board),
+      });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
 
@@ -10090,6 +10161,17 @@ it(
       expect(result.styleTop).toBeLessThan(160);
 
       const messages = await readBridgeMessages(page);
+      const dragMessages = messages.filter(
+        (message) => message.type === "agent-native:cross-screen-drag",
+      );
+      const start = dragMessages
+        .filter((message) => message.phase === "start")
+        .pop();
+      expect(start?.sourceDeleteRequestId).toEqual(expect.any(String));
+      expect(dragMessages[dragMessages.length - 1]).toMatchObject({
+        phase: release,
+        sourceDeleteRequestId: start?.sourceDeleteRequestId,
+      });
       const structureMessage = messages.find(
         (m) => m.type === "visual-structure-change",
       ) as any;
@@ -11172,7 +11254,7 @@ it(
 // old Math.max(1, …) floors made chrome render chunky).
 
 it(
-  "editor chrome bridge renders selection border, handles, and the spacing badge at constant screen size across zoom levels",
+  "editor chrome bridge renders selection outline, handles, and the spacing badge at constant screen size across zoom levels",
   { timeout: 60_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -11180,7 +11262,7 @@ it(
     try {
       const observed: Array<{
         scale: number;
-        screenSelBorder: number;
+        screenSelOutline: number;
         screenHandle: number;
         screenBadgeFont: number;
         badgeShown: boolean;
@@ -11241,7 +11323,7 @@ it(
             "[data-agent-native-spacing-badge]",
           )!;
           return {
-            selBorder: parseFloat(sel.style.borderWidth),
+            selOutline: parseFloat(sel.style.outlineWidth),
             handleW: parseFloat(handle ? handle.style.width : "0"),
             badgeFont: parseFloat(window.getComputedStyle(badge).fontSize),
             badgeShown: window.getComputedStyle(badge).display === "block",
@@ -11249,7 +11331,7 @@ it(
         });
         observed.push({
           scale,
-          screenSelBorder: s.selBorder * scale,
+          screenSelOutline: s.selOutline * scale,
           screenHandle: s.handleW * scale,
           screenBadgeFont: s.badgeFont * scale,
           badgeShown: s.badgeShown,
@@ -11259,7 +11341,7 @@ it(
 
       for (const o of observed) {
         expect(o.badgeShown, `badge hidden at scale ${o.scale}`).toBe(true);
-        expect(Math.abs(o.screenSelBorder - 1.5)).toBeLessThan(0.05);
+        expect(Math.abs(o.screenSelOutline - 1.5)).toBeLessThan(0.05);
         expect(Math.abs(o.screenHandle - 7)).toBeLessThan(0.05);
         expect(Math.abs(o.screenBadgeFont - 10)).toBeLessThan(0.05);
       }

@@ -903,6 +903,601 @@ export const editorChromeBridgeScript: string = `"use strict";
     return index;
   }
 
+  // .generated/bridge/editor-chrome-styles.generated.ts
+  var editorChromePartStyles = \`@scope ([data-agent-native-editor-chrome-host]) {
+  :scope {
+    --canvas-selection-object-ink: var(--fill-brand, var(--canvas-accent, currentColor));
+    --canvas-selection-object-contrast: var(--fg-on-brand, var(--canvas-accent-contrast));
+    --canvas-selection-hover-ink: var(--fill-brand-hover, var(--canvas-accent-hover, var(--canvas-accent, currentColor)));
+    --canvas-selection-component-ink: var(--canvas-component-line, var(--canvas-component, currentColor));
+    --canvas-selection-instance-ink: var(--canvas-instance-line, var(--canvas-component, currentColor));
+    --canvas-selection-variant-ink: var(--canvas-variant-line, var(--canvas-component, currentColor));
+  }
+
+  :where(
+    .canvas-selection,
+    .canvas-selection-outline,
+    .canvas-selection-handle,
+    .canvas-selection-label
+  ) {
+    --_selection-ink: var(
+      --_selection-tone,
+      var(--canvas-selection-object-ink, var(--fill-brand))
+    );
+    --_selection-on-ink: var(
+      --_selection-tone-contrast,
+      var(--canvas-selection-object-contrast, var(--fg-on-brand))
+    );
+    --_selection-fill: var(--_selection-tone-fill, var(--_selection-ink));
+    --_selection-hover: var(
+      --_selection-tone,
+      var(--canvas-selection-hover-ink, var(--fill-brand-hover))
+    );
+    --_selection-label-ink: var(
+      --_selection-tone-label,
+      var(--fg-brand, var(--_selection-ink))
+    );
+  }
+
+  :where(
+    .canvas-selection,
+    .canvas-selection-outline,
+    .canvas-selection-handle,
+    .canvas-selection-label
+  )[data-tone="object"] {
+    --_selection-tone: initial;
+    --_selection-tone-fill: initial;
+    --_selection-tone-contrast: initial;
+    --_selection-tone-stroke: solid;
+    --_selection-tone-label: initial;
+  }
+
+  :where(
+    .canvas-selection,
+    .canvas-selection-outline,
+    .canvas-selection-handle,
+    .canvas-selection-label
+  )[data-tone="component"] {
+    --_selection-tone: var(
+      --canvas-selection-component-ink,
+      var(--canvas-component-line)
+    );
+    --_selection-tone-fill: var(--canvas-component-badge);
+    --_selection-tone-contrast: var(--gray-contrast);
+    --_selection-tone-stroke: solid;
+    --_selection-tone-label: var(
+      --canvas-component-label,
+      var(--_selection-tone)
+    );
+  }
+
+  :where(
+    .canvas-selection,
+    .canvas-selection-outline,
+    .canvas-selection-handle,
+    .canvas-selection-label
+  )[data-tone="instance"] {
+    --_selection-tone: var(
+      --canvas-selection-instance-ink,
+      var(--canvas-instance-line)
+    );
+    --_selection-tone-fill: var(--canvas-instance-badge);
+    --_selection-tone-contrast: var(--gray-contrast);
+    --_selection-tone-stroke: dashed;
+    --_selection-tone-label: var(
+      --canvas-component-label,
+      var(--_selection-tone)
+    );
+  }
+
+  :where(
+    .canvas-selection,
+    .canvas-selection-outline,
+    .canvas-selection-handle,
+    .canvas-selection-label
+  )[data-tone="variant"] {
+    --_selection-tone: var(
+      --canvas-selection-variant-ink,
+      var(--canvas-variant-line)
+    );
+    --_selection-tone-fill: var(--canvas-variant-badge);
+    --_selection-tone-contrast: var(--gray-contrast);
+    --_selection-tone-stroke: solid;
+    --_selection-tone-label: var(
+      --canvas-variant-label,
+      var(--_selection-tone)
+    );
+  }
+
+  :where(button.canvas-selection) {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  .canvas-selection[data-tint] {
+    background-color: color-mix(
+      in oklab,
+      var(--_selection-ink) 10%,
+      transparent
+    );
+  }
+
+  .canvas-selection[data-tint][data-dragging] {
+    background-color: color-mix(
+      in oklab,
+      var(--_selection-ink) 16%,
+      transparent
+    );
+  }
+
+  .canvas-selection:where([data-focused], :focus-visible),
+  .canvas-selection-handle:where([data-focused], :focus-visible),
+  .canvas-selection-label:where([data-focused], :focus-visible) {
+    outline: var(--focus-ring-width) solid var(--_selection-ink);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .canvas-selection-outline {
+    box-sizing: border-box;
+    pointer-events: none;
+    border-width: 1px;
+    border-style: var(--_selection-tone-stroke, solid);
+    border-color: var(--_selection-ink);
+  }
+
+  .canvas-selection-outline[data-inset] {
+    border: none;
+    outline-width: 1px;
+    outline-style: var(--_selection-tone-stroke, solid);
+    outline-color: var(--_selection-ink);
+    outline-offset: -1px;
+  }
+
+  .canvas-selection-outline[data-hovered]:not(
+      [data-selected],
+      [data-dragging],
+      [data-focused]
+    ) {
+    border-color: var(--_selection-hover);
+    outline-color: var(--_selection-hover);
+  }
+
+  .canvas-selection-outline[data-soft] {
+    border-color: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
+    outline-color: color-mix(in oklab, var(--_selection-ink) 64%, transparent);
+    background: color-mix(in oklab, var(--_selection-ink) 5%, transparent);
+  }
+
+  .canvas-selection-outline:not([data-inset]):where(
+      [data-locked],
+      [data-dashed]
+    ) {
+    border-style: dashed;
+  }
+
+  .canvas-selection-outline[data-inset]:where([data-locked], [data-dashed]) {
+    outline-style: dashed;
+  }
+
+  .canvas-selection-handle {
+    box-sizing: border-box;
+    inline-size: var(--space-2);
+    block-size: var(--space-2);
+    border-width: 1px;
+    border-style: solid;
+    border-radius: var(--radius-1, 2px);
+    border-color: var(--_selection-ink);
+    background: var(--_selection-on-ink);
+    box-shadow: var(--shadow-1);
+  }
+
+  .canvas-selection-handle:where([data-kind="rotate"], [data-kind="radius"]) {
+    border-radius: var(--shape-pill);
+  }
+
+  .canvas-selection-handle:where([data-hovered], [data-dragging]) {
+    background: var(--_selection-ink);
+  }
+
+  .canvas-selection-handle[data-locked] {
+    pointer-events: none;
+  }
+
+  .canvas-selection-label {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-inline-size: 0;
+    white-space: nowrap;
+    border: 0;
+    border-radius: var(--radius-2);
+    padding: calc(var(--space-1) / 2) var(--space-1);
+    background: var(--_selection-fill);
+    color: var(--_selection-on-ink);
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .canvas-selection-label[data-variant="ghost"] {
+    display: inline-block;
+    padding: 0;
+    background: transparent;
+    text-align: start;
+    color: var(--canvas-selection-idle-label, var(--fg-muted));
+  }
+
+  .canvas-selection-label[data-variant="ghost"]:where(
+      [data-show-tone],
+      [data-hovered],
+      [data-selected],
+      [data-focused],
+      [data-dragging]
+    ) {
+    color: var(--_selection-label-ink);
+  }
+
+
+  .paint-editor-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .paint-editor-list {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .paint-editor-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(
+        2,
+        var(--inspector-action-width, var(--control-height-3))
+      );
+    column-gap: var(--space-1);
+    align-items: center;
+    justify-items: center;
+  }
+  .paint-editor-trigger {
+    justify-self: stretch;
+    min-inline-size: 0;
+    margin-inline-end: calc(
+      var(--inspector-gap, var(--space-2)) - var(--space-1)
+    );
+  }
+  .paint-editor-trigger > [data-opacity] {
+    margin-inline-start: auto;
+    color: var(--fg-muted);
+  }
+  .paint-editor-chip {
+    flex: none;
+    inline-size: var(--size-3);
+    block-size: var(--size-3);
+    max-inline-size: 1em;
+    max-block-size: 1em;
+    border-radius: var(--radius-1);
+    box-shadow: inset 0 0 0 1px var(--line-subtle);
+  }
+  .paint-editor-controls {
+    display: flex;
+    gap: var(--space-2);
+    align-items: end;
+  }
+  .paint-editor-controls > label,
+  .paint-editor-field {
+    min-width: 0;
+    flex: 1;
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--font-size-1);
+    color: var(--fg-muted);
+  }
+  .paint-editor-stops {
+    display: grid;
+    gap: var(--space-3);
+    min-inline-size: min(13rem, 65vw);
+  }
+  /*
+   * gradient / stop: the ramp of a gradient with a pin for each stop. The track
+   * is a handle row over a bar; the host supplies the ramp as
+   * --paint-editor-gradient (offsets already inset by half a pin) and each
+   * pin's color as --paint-editor-stop-color. Pins are the control's
+   * smallest step wide, so a stop at 0% or 100% sits flush with the bar's end.
+   */
+  .paint-editor-gradient:where(:not([data-layout="canvas"])) {
+    --_pin: var(--control-height-2);
+    --_pin-radius: calc((var(--radius-2) + 1px) * var(--corner-scale, 1));
+    --_notch: var(--space-1);
+    --_bar: var(--control-height-3);
+    --paint-editor-gradient-inset: calc(var(--_pin) / 2);
+
+    position: relative;
+    block-size: calc(var(--_pin) + var(--_notch) + var(--_bar));
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  /* The slider's variant rules paint the track as a field; the ramp is the bar. */
+  .slider[data-variant] .slider-track.paint-editor-gradient,
+  .slider[data-disabled][data-variant] .slider-track.paint-editor-gradient {
+    background: none;
+    box-shadow: none;
+  }
+  .slider[data-disabled][data-variant] .slider-thumb.paint-editor-stop {
+    box-shadow: none;
+  }
+  .paint-editor-gradient[data-readonly] {
+    --paint-editor-gradient-inset: 0px;
+    block-size: var(--_bar);
+  }
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    block-size: var(--_bar);
+    border-radius: calc(var(--radius-3) * var(--corner-scale, 1));
+    corner-shape: var(--corner-shape, round);
+    background:
+      var(--paint-editor-gradient, none),
+      repeating-conic-gradient(var(--gray-4) 0 25%, var(--gray-1) 0 50%) 0 0 /
+        var(--space-2) var(--space-2);
+    box-shadow: inset 0 0 0 1px var(--gray-a6);
+  }
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop {
+    inline-size: var(--_pin);
+    block-size: calc(var(--_pin) + var(--_notch));
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    margin-block-start: calc(var(--_bar) / -2);
+    cursor: grab;
+    touch-action: none;
+  }
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop[data-dragging] {
+    cursor: grabbing;
+  }
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 var(--_notch);
+    border-radius: var(--_pin-radius);
+    corner-shape: var(--corner-shape, round);
+    background-color: var(--surface-raised);
+    box-shadow:
+      0 0 0 1px var(--gray-a6),
+      0 1px 3px var(--shadow-tint-a3);
+  }
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    margin-inline: auto;
+    inline-size: calc(var(--_notch) * 2);
+    block-size: var(--_notch);
+    background-color: var(--surface-raised);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .paint-editor-stop-color {
+    position: absolute;
+    z-index: 1;
+    inset: calc(var(--space-1) / 2) calc(var(--space-1) / 2)
+      calc(var(--_notch) + var(--space-1) / 2);
+    border-radius: max(0px, calc(var(--_pin-radius) - var(--space-1) / 2));
+    corner-shape: var(--corner-shape, round);
+    background:
+      linear-gradient(
+        var(--paint-editor-stop-color, transparent),
+        var(--paint-editor-stop-color, transparent)
+      ),
+      repeating-conic-gradient(var(--gray-4) 0 25%, var(--gray-1) 0 50%) 0 0 /
+        var(--space-2) var(--space-2);
+    box-shadow: inset 0 0 0 1px var(--gray-a6);
+    pointer-events: none;
+  }
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop:hover::before {
+    box-shadow:
+      0 0 0 1px var(--gray-a8),
+      0 1px 3px var(--shadow-tint-a3);
+  }
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop[data-selected]::before {
+    box-shadow:
+      0 0 0 2px var(--accent-9),
+      0 1px 3px var(--shadow-tint-a3);
+  }
+  .paint-editor-gradient:where(:not([data-layout="canvas"]))
+    .paint-editor-stop:has(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: var(--_pin-radius);
+  }
+  .paint-editor-gradient[data-disabled] {
+    opacity: 0.5;
+  }
+  .paint-editor-gradient[data-disabled] .paint-editor-stop {
+    cursor: not-allowed;
+  }
+
+  /* The canvas supplies local points and the reciprocal of its zoom. */
+  .paint-editor-gradient[data-layout="canvas"] {
+    --_gradient-stroke: max(
+      1px,
+      calc(
+        var(--focus-ring-width, 2px) * 0.75 *
+          var(--paint-editor-gradient-scale, 1)
+      )
+    );
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .paint-editor-gradient-axis {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .paint-editor-gradient-outline {
+    stroke: var(--fg-on-brand);
+    stroke-width: calc(var(--_gradient-stroke) * 2);
+  }
+
+  .paint-editor-gradient-line {
+    stroke: var(--fill-brand);
+    stroke-width: var(--_gradient-stroke);
+  }
+
+  :is(
+    .paint-editor-stop[data-layout="canvas"],
+    .paint-editor-gradient-endpoint
+  ) {
+    position: absolute;
+    top: var(--paint-editor-gradient-y, 0px);
+    left: var(--paint-editor-gradient-x, 0px);
+    width: calc(
+      var(--_gradient-handle) * var(--paint-editor-gradient-scale, 1)
+    );
+    height: calc(
+      var(--_gradient-handle) * var(--paint-editor-gradient-scale, 1)
+    );
+    box-sizing: border-box;
+    translate: -50% -50%;
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .paint-editor-stop[data-layout="canvas"] {
+    --_gradient-handle: var(--control-icon-size-2, 12px);
+
+    border: max(
+        1px,
+        calc(
+          var(--focus-ring-width, 2px) * var(--paint-editor-gradient-scale, 1)
+        )
+      )
+      solid var(--fg-on-brand);
+    border-radius: var(--radius-full);
+    background:
+      linear-gradient(
+        var(--paint-editor-stop-color, transparent),
+        var(--paint-editor-stop-color, transparent)
+      ),
+      repeating-conic-gradient(var(--gray-4) 0 25%, var(--gray-1) 0 50%) 0 0 /
+        var(--space-2, 8px) var(--space-2, 8px);
+    box-shadow: 0 0 0 calc(1px * var(--paint-editor-gradient-scale, 1))
+      var(--line-default);
+    cursor: grab;
+  }
+
+  .paint-editor-stop[data-layout="canvas"][data-selected] {
+    border-color: var(--line-focus);
+  }
+
+  .paint-editor-stop[data-layout="canvas"]:active {
+    cursor: grabbing;
+  }
+
+  .paint-editor-gradient-endpoint {
+    --_gradient-handle: calc(
+      var(--control-icon-size-1, 12px) - var(--space-1, 4px) / 2
+    );
+
+    border: max(
+        1px,
+        calc(
+          var(--focus-ring-width, 2px) * 0.75 *
+            var(--paint-editor-gradient-scale, 1)
+        )
+      )
+      solid var(--fill-brand);
+    border-radius: calc(
+      var(--radius-1, 2px) * var(--paint-editor-gradient-scale, 1)
+    );
+    background: var(--fg-on-brand);
+    cursor: move;
+  }
+
+  :is(
+    .paint-editor-stop[data-layout="canvas"],
+    .paint-editor-gradient-endpoint
+  ):focus-visible {
+    outline: calc(
+        var(--focus-ring-width, 2px) * var(--paint-editor-gradient-scale, 1)
+      )
+      solid var(--line-focus);
+    outline-offset: calc(
+      var(--focus-ring-offset, 2px) * var(--paint-editor-gradient-scale, 1)
+    );
+  }
+
+  :is(
+    .paint-editor-stop[data-layout="canvas"],
+    .paint-editor-gradient-endpoint
+  )[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    .paint-editor-chip,
+    .paint-editor-gradient:where(:not([data-layout="canvas"])),
+    .paint-editor-stop {
+      forced-color-adjust: none;
+      outline: 1px solid CanvasText;
+    }
+    .paint-editor-stop:focus-within {
+      outline: 2px solid Highlight;
+    }
+    .paint-editor-gradient-axis {
+      forced-color-adjust: none;
+    }
+    .paint-editor-gradient-outline {
+      stroke: Canvas;
+    }
+    .paint-editor-gradient-line {
+      stroke: Highlight;
+    }
+  }
+
+}\`;
+
+  // shared/component-model.ts
+  var COMPONENT_NAME_ATTR = "data-agent-native-component";
+  var COMPONENT_ID_ATTR = "data-agent-native-component-id";
+  var COMPONENT_REF_ATTR = "data-agent-native-component-ref";
+  var COMPONENT_PROP_PREFIX = "data-agent-native-prop-";
+  function componentSelectionTone({
+    componentId,
+    componentName,
+    componentRef,
+    variant
+  }) {
+    if (componentRef?.trim()) return "instance";
+    if (componentId?.trim()) return variant?.trim() ? "variant" : "component";
+    return componentName?.trim() ? "component" : "object";
+  }
+
   // shared/design-tool-markers.ts
   var FIGMA_OPEN = /\\((?:figmeta|figma)\\)/i;
   var FIGMA_CLOSE = /\\(\\/(?:figmeta|figma)\\)/gi;
@@ -1636,6 +2231,62 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
   function reachesFullCornerRadius(radius, width, height) {
     return radius >= Math.min(width, height) / 2 - 0.01;
+  }
+
+  // app/components/design/multi-screen/gradient-overlay-geometry.ts
+  function gradientLineEndpoints(angleDeg, width, height) {
+    const rad = angleDeg * Math.PI / 180;
+    const dx = Math.sin(rad);
+    const dy = -Math.cos(rad);
+    const halfLength = Math.abs(width / 2 * dx) + Math.abs(height / 2 * dy);
+    const center = { x: width / 2, y: height / 2 };
+    return {
+      start: { x: center.x - dx * halfLength, y: center.y - dy * halfLength },
+      end: { x: center.x + dx * halfLength, y: center.y + dy * halfLength }
+    };
+  }
+  function gradientStopPoints(angleDeg, width, height, stops) {
+    const { start, end } = gradientLineEndpoints(angleDeg, width, height);
+    return stops.map((stop) => gradientStopPoint(start, end, stop.position));
+  }
+  function gradientStopPoint(start, end, position) {
+    const t = clampGradientT(position / 100);
+    return {
+      x: start.x + (end.x - start.x) * t,
+      y: start.y + (end.y - start.y) * t,
+      position
+    };
+  }
+  function gradientStopHandlePoint(point, angleDeg, chromeScale) {
+    const rad = angleDeg * Math.PI / 180;
+    const offset = 14 * chromeScale;
+    return {
+      x: point.x + Math.cos(rad) * offset,
+      y: point.y + Math.sin(rad) * offset
+    };
+  }
+  function clampGradientT(t) {
+    if (!Number.isFinite(t)) return 0;
+    return Math.max(0, Math.min(1, t));
+  }
+  function angleFromDraggedEndpoint(point, width, height, which) {
+    const center = { x: width / 2, y: height / 2 };
+    const dx = point.x - center.x;
+    const dy = point.y - center.y;
+    if (dx === 0 && dy === 0) return 0;
+    let deg = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+    if (which === "start") deg += 180;
+    deg = (deg % 360 + 360) % 360;
+    return deg;
+  }
+  function stopPercentFromDraggedPoint(point, angleDeg, width, height) {
+    const { start, end } = gradientLineEndpoints(angleDeg, width, height);
+    const lineDx = end.x - start.x;
+    const lineDy = end.y - start.y;
+    const lengthSquared = lineDx * lineDx + lineDy * lineDy;
+    if (lengthSquared === 0) return 0;
+    const t = ((point.x - start.x) * lineDx + (point.y - start.y) * lineDy) / lengthSquared;
+    return clampGradientT(t) * 100;
   }
 
   // app/components/design/multi-screen/handle-hit-zones.ts
@@ -3020,7 +3671,10 @@ export const editorChromeBridgeScript: string = `"use strict";
         "data-agent-native-editor-chrome-host",
         "true"
       );
-      editorChromeHost.setAttribute("aria-hidden", "true");
+      var partStyles = document.createElement("style");
+      partStyles.setAttribute("data-agent-native-editor-part-styles", "");
+      partStyles.textContent = editorChromePartStyles;
+      editorChromeHost.appendChild(partStyles);
       syncEditorChromeHostStyle(editorChromeHost);
       (document.documentElement || document.body).appendChild(editorChromeHost);
       window.__anEditorChromeBridgeHost = editorChromeHost;
@@ -3041,7 +3695,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         });
       }
     }
-    function appendEditorChromeNode(node) {
+    function appendEditorChromeNode(node, exposeToAccessibility = false) {
+      if (!exposeToAccessibility) node.setAttribute("aria-hidden", "true");
       if (editorChromeNodes.indexOf(node) === -1) {
         editorChromeNodes.push(node);
       }
@@ -3167,7 +3822,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       // restyles the whole document, deferred into the next time it scrolls in.
       '@property --agent-native-editor-chrome-scale-x{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-scale-y{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-line-scale{syntax:"<number>";inherits:false;initial-value:1}' + // A clipped root is a hidden viewport: the wheel reaches a live page in
       // Interact and moves nothing. Interact owns scrolling, so it is released.
-      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:border-width 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{border-color:transparent!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
+      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:outline-width 150ms ease-out,outline-offset 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{outline-color:transparent!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
       (document.head || document.documentElement).appendChild(
         chromeTransitionStyle
       );
@@ -6756,11 +7411,23 @@ export const editorChromeBridgeScript: string = `"use strict";
       });
       return patch;
     }
-    function chromeColorForElement(el) {
-      return elementLooksLikeComponent(el) ? "var(--canvas-component)" : "var(--canvas-accent)";
+    function selectionToneForElement(el) {
+      return componentSelectionTone({
+        componentId: el?.getAttribute(COMPONENT_ID_ATTR) ?? void 0,
+        componentName: el?.getAttribute(COMPONENT_NAME_ATTR) ?? void 0,
+        componentRef: el?.getAttribute(COMPONENT_REF_ATTR) ?? void 0,
+        variant: el?.getAttribute(COMPONENT_PROP_PREFIX + "variant") ?? void 0
+      });
     }
-    function chromeContrastColorForElement(el) {
-      return elementLooksLikeComponent(el) ? "var(--canvas-component-contrast)" : "var(--canvas-accent-contrast)";
+    function chromeColorForElement(el) {
+      var tone = selectionToneForElement(el);
+      return tone === "object" ? "var(--canvas-accent)" : "var(--canvas-" + tone + "-line,var(--canvas-component))";
+    }
+    function applySelectionTone(node, el) {
+      var tone = selectionToneForElement(el);
+      if (node.getAttribute("data-tone") !== tone) {
+        node.setAttribute("data-tone", tone);
+      }
     }
     function marginValueIsAuto(el, side, computedValue) {
       var typedElement = el;
@@ -7543,7 +8210,9 @@ export const editorChromeBridgeScript: string = `"use strict";
     appendEditorChromeNode(shieldOverlay);
     var highlightOverlay = document.createElement("div");
     highlightOverlay.setAttribute("data-agent-native-edit-overlay", "highlight");
-    highlightOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99997;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;";
+    highlightOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99997;border-width:1.5px;display:none;";
+    highlightOverlay.className = "canvas-selection-outline";
+    highlightOverlay.setAttribute("data-hovered", "");
     appendEditorChromeNode(highlightOverlay);
     var marqueeSelectionOverlay = document.createElement("div");
     marqueeSelectionOverlay.setAttribute(
@@ -7561,7 +8230,10 @@ export const editorChromeBridgeScript: string = `"use strict";
     appendEditorChromeNode(parentAutoLayoutOverlay);
     var selectionOverlay = document.createElement("div");
     selectionOverlay.setAttribute("data-agent-native-edit-overlay", "selection");
-    selectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99998;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;cursor:default;";
+    selectionOverlay.style.cssText = "position:fixed;pointer-events:none;z-index:99998;display:none;cursor:default;";
+    selectionOverlay.className = "canvas-selection-outline";
+    selectionOverlay.setAttribute("data-selected", "");
+    selectionOverlay.setAttribute("data-inset", "");
     ["n", "e", "s", "w"].forEach(function(pos) {
       var edge = document.createElement("span");
       edge.setAttribute("data-agent-native-edge-handle", pos);
@@ -7599,7 +8271,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       handle.style.cssText = "position:absolute;z-index:4;pointer-events:auto;";
       handle.style.cursor = pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
       var mark = document.createElement("span");
-      mark.style.cssText = "position:absolute;pointer-events:none;box-sizing:border-box;border:solid var(--canvas-accent);background:var(--canvas-accent-contrast);border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);";
+      mark.className = "canvas-selection-handle";
+      mark.style.cssText = "position:absolute;pointer-events:none;";
       handle.appendChild(mark);
       selectionOverlay.appendChild(handle);
     });
@@ -7684,46 +8357,54 @@ export const editorChromeBridgeScript: string = `"use strict";
     if (readOnly) setSelectionOverlayResizeChromeVisible(false);
     var gradientOverlay = document.createElement("div");
     gradientOverlay.setAttribute("data-agent-native-edit-overlay", "gradient");
+    gradientOverlay.className = "paint-editor-gradient";
+    gradientOverlay.setAttribute("data-layout", "canvas");
     gradientOverlay.style.cssText = "position:fixed;z-index:99998;pointer-events:none;display:none;box-sizing:border-box;";
     var gradientOverlaySvg = document.createElementNS(
       "http://www.w3.org/2000/svg",
       "svg"
     );
+    gradientOverlaySvg.classList.add("paint-editor-gradient-axis");
+    gradientOverlaySvg.setAttribute("aria-hidden", "true");
     gradientOverlaySvg.setAttribute("data-gradient-edit-line", "");
-    gradientOverlaySvg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;";
     var gradientOverlayLineOutline = document.createElementNS(
       "http://www.w3.org/2000/svg",
       "line"
     );
-    gradientOverlayLineOutline.setAttribute("stroke", "rgba(255,255,255,0.95)");
+    gradientOverlayLineOutline.classList.add("paint-editor-gradient-outline");
     var gradientOverlayLine = document.createElementNS(
       "http://www.w3.org/2000/svg",
       "line"
     );
-    gradientOverlayLine.setAttribute("stroke", "var(--canvas-accent)");
+    gradientOverlayLine.classList.add("paint-editor-gradient-line");
     gradientOverlaySvg.appendChild(gradientOverlayLineOutline);
     gradientOverlaySvg.appendChild(gradientOverlayLine);
     gradientOverlay.appendChild(gradientOverlaySvg);
     var gradientOverlayStartHandle = document.createElement("span");
+    gradientOverlayStartHandle.className = "paint-editor-gradient-endpoint";
     gradientOverlayStartHandle.setAttribute("data-gradient-endpoint", "start");
     gradientOverlayStartHandle.setAttribute("role", "slider");
+    gradientOverlayStartHandle.setAttribute("aria-valuemin", "0");
+    gradientOverlayStartHandle.setAttribute("aria-valuemax", "360");
+    gradientOverlayStartHandle.tabIndex = 0;
     gradientOverlayStartHandle.setAttribute(
       "aria-label",
       "Gradient start"
     );
-    gradientOverlayStartHandle.style.cssText = // guard:allow-raw-color — drop shadow under the handle has no canvas token
-    "position:absolute;pointer-events:auto;cursor:move;border-radius:2px;box-sizing:border-box;background:var(--canvas-accent-contrast);border:1px solid var(--canvas-accent);box-shadow:0 1px 2px rgba(0,0,0,0.3);";
     var gradientOverlayEndHandle = document.createElement("span");
+    gradientOverlayEndHandle.className = "paint-editor-gradient-endpoint";
     gradientOverlayEndHandle.setAttribute("data-gradient-endpoint", "end");
     gradientOverlayEndHandle.setAttribute("role", "slider");
+    gradientOverlayEndHandle.setAttribute("aria-valuemin", "0");
+    gradientOverlayEndHandle.setAttribute("aria-valuemax", "360");
+    gradientOverlayEndHandle.tabIndex = 0;
     gradientOverlayEndHandle.setAttribute(
       "aria-label",
       "Gradient end"
     );
-    gradientOverlayEndHandle.style.cssText = gradientOverlayStartHandle.style.cssText;
     gradientOverlay.appendChild(gradientOverlayStartHandle);
     gradientOverlay.appendChild(gradientOverlayEndHandle);
-    appendEditorChromeNode(gradientOverlay);
+    appendEditorChromeNode(gradientOverlay, true);
     var transformBadge = document.createElement("div");
     transformBadge.setAttribute("data-agent-native-transform-badge", "");
     transformBadge.setAttribute(
@@ -7746,7 +8427,8 @@ export const editorChromeBridgeScript: string = `"use strict";
     appendEditorChromeNode(constraintGuideLayer);
     var sizeBadge = document.createElement("div");
     sizeBadge.setAttribute("data-agent-native-edit-overlay", "size-badge");
-    sizeBadge.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;border-radius:4px;background:var(--canvas-accent);color:var(--canvas-accent-contrast);font:600 11px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;padding:2px 6px;white-space:nowrap;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 15%,transparent);";
+    sizeBadge.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;";
+    sizeBadge.className = "canvas-selection-label";
     appendEditorChromeNode(sizeBadge);
     var textBaselineLayer = document.createElement("div");
     textBaselineLayer.setAttribute(
@@ -7795,6 +8477,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "data-agent-native-edit-overlay",
       "component-tag"
     );
+    componentTagOverlay.className = "canvas-selection-label";
     componentTagOverlay.style.cssText = [
       "position:fixed",
       "z-index:100002",
@@ -7802,16 +8485,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       "pointer-events:auto",
       "cursor:pointer",
       "padding:2px 6px",
-      "border-radius:4px",
-      "font:11px/1.6 ui-sans-serif,system-ui,sans-serif",
-      "white-space:nowrap",
       "user-select:none",
       "-webkit-user-select:none",
-      "background:var(--canvas-component)",
-      "color:var(--canvas-component-contrast)",
-      "box-shadow:0 1px 4px color-mix(in srgb,var(--canvas-component) 40%,transparent)",
-      "border:1px solid color-mix(in srgb,var(--canvas-component-strong) 60%,transparent)",
-      "outline:2px solid transparent",
       "transition:opacity 0.1s"
     ].join(";") + ";";
     appendEditorChromeNode(componentTagOverlay);
@@ -7845,6 +8520,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       var nodeId = el.getAttribute("data-agent-native-node-id") || el.getAttribute("data-code-layer-id") || el.getAttribute("data-layer-id") || el.id || "";
       componentTagOverlay.textContent = compName + " \\u2192";
+      applySelectionTone(componentTagOverlay, el);
       componentTagOverlay.setAttribute("data-component-node-id", nodeId);
       componentTagOverlay.setAttribute("data-component-name", compName);
       var rect = knownRect || el.getBoundingClientRect();
@@ -7866,22 +8542,15 @@ export const editorChromeBridgeScript: string = `"use strict";
       componentTagOverlay.removeAttribute("data-component-name");
     }
     function applyElementOverlayChrome(overlay, el) {
-      var color = chromeColorForElement(el);
-      var contrast = chromeContrastColorForElement(el);
-      var softChrome = overlay.getAttribute("data-agent-native-soft-chrome") === "true";
-      overlay.style.borderColor = softChrome ? "color-mix(in srgb," + color + " 64%,transparent)" : color;
-      if (softChrome) {
-        overlay.style.background = "color-mix(in srgb," + color + " 5%,transparent)";
-      } else if (overlay === highlightOverlay || overlay.getAttribute("data-agent-native-edit-overlay") === "multi-selection") {
-        overlay.style.background = "transparent";
-      }
-      overlay.querySelectorAll(
-        "[data-agent-native-edit-handle] > span,[data-agent-native-edit-overlay='multi-selection-handle']"
-      ).forEach(function(node) {
-        if (!(node instanceof HTMLElement)) return;
-        node.style.borderColor = color;
-        node.style.background = contrast;
-      });
+      applySelectionTone(overlay, el);
+      overlay.toggleAttribute(
+        "data-soft",
+        overlay.getAttribute("data-agent-native-soft-chrome") === "true"
+      );
+      overlay.toggleAttribute(
+        "data-locked",
+        Boolean(el && isLayerInteractionBlocked(el))
+      );
     }
     function setHighlightOverlayStyle(style) {
       highlightOverlayStyle = style;
@@ -7897,6 +8566,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function applySelectionChrome(el) {
       applyElementOverlayChrome(selectionOverlay, el);
+      applySelectionTone(sizeBadge, el);
     }
     function hideParentAutoLayoutOverlay() {
       parentAutoLayoutOverlay.style.display = "none";
@@ -8049,6 +8719,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       lastShieldModifierCycleTarget = null;
     }
     var hoveredSpacingHandleKey = "";
+    var spacingPreviewKind = "";
     var spacingHoverClearTimer = null;
     var lastSpacingPointerPoint = null;
     var spacingHandleStateByKey = {};
@@ -8315,7 +8986,8 @@ export const editorChromeBridgeScript: string = `"use strict";
           "multi-selection-handle"
         );
         handle.setAttribute("data-corner", pos);
-        handle.style.cssText = "position:absolute;z-index:1;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:0;pointer-events:auto;cursor:" + (pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize") + ";";
+        handle.className = "canvas-selection-handle";
+        handle.style.cssText = "position:absolute;z-index:1;width:7px;height:7px;pointer-events:auto;cursor:" + (pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize") + ";";
         if (pos.indexOf("n") !== -1) handle.style.top = "-4px";
         if (pos.indexOf("s") !== -1) handle.style.bottom = "-4px";
         if (pos.indexOf("w") !== -1) handle.style.left = "-4px";
@@ -8363,11 +9035,14 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function makePassiveSelectionOverlay(style) {
       var overlay = document.createElement("div");
+      overlay.className = "canvas-selection-outline";
       overlay.setAttribute("data-agent-native-edit-overlay", "multi-selection");
+      overlay.setAttribute("data-selected", "");
       if (style === "soft") {
         overlay.setAttribute("data-agent-native-soft-chrome", "true");
+        overlay.setAttribute("data-soft", "");
       }
-      overlay.style.cssText = style === "soft" ? "position:fixed;pointer-events:none;z-index:99996;border:1px solid color-mix(in srgb,var(--canvas-accent) 64%,transparent);background:color-mix(in srgb,var(--canvas-accent) 5%,transparent);display:none;box-sizing:border-box;" : "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;";
+      overlay.style.cssText = "position:fixed;pointer-events:none;z-index:99996;display:none;";
       appendEditorChromeNode(overlay);
       return overlay;
     }
@@ -10127,6 +10802,12 @@ export const editorChromeBridgeScript: string = `"use strict";
     function hoverSpacingGroupKeys(handles) {
       var hoverGroupKeys = {};
       if (spacingDrag) return hoverGroupKeys;
+      if (spacingPreviewKind) {
+        handles.forEach(function(handle) {
+          if (handle && handle.kind === spacingPreviewKind)
+            hoverGroupKeys[handle.groupKey] = true;
+        });
+      }
       var hoveredKey = hoveredSpacingHandleKey;
       if (!hoveredKey) return hoverGroupKeys;
       var handleByKey = {};
@@ -11108,7 +11789,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       var line = chromeLineScale();
       highlightOverlay.style.borderWidth = (highlightOverlayStyle === "soft" ? 1 : 1.5) * line + "px";
       parentAutoLayoutOverlay.style.borderWidth = 1 * line + "px";
-      selectionOverlay.style.borderWidth = 1.5 * line + "px";
+      selectionOverlay.style.outlineWidth = 1.5 * line + "px";
+      selectionOverlay.style.outlineOffset = -1.5 * line + "px";
       marqueeSelectionOverlay.style.borderWidth = 1 * line + "px";
       passiveSelectionOverlays.forEach(scalePassiveSelectionOverlay);
       if (selectedEl) updateSpacingOverlay(selectedEl);
@@ -11190,7 +11872,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       var overlay = document.createElement("div");
       overlay.setAttribute("data-agent-native-edit-overlay", "multi-selection");
       overlay.setAttribute("data-agent-native-multi-selection-bounds", "true");
-      overlay.style.cssText = "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;";
+      overlay.className = "canvas-selection-outline";
+      overlay.setAttribute("data-selected", "");
+      overlay.style.cssText = "position:fixed;pointer-events:none;z-index:99996;border-width:1.5px;display:none;";
       appendPassiveSelectionHandles(overlay);
       overlay.addEventListener(
         "mousedown",
@@ -11354,6 +12038,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             {
               type: "agent-native:board-selection-rect",
               screenId: designCanvasScreenId,
+              tone: selectionToneForElement(el),
               selector: getSelector(el),
               sourceId: getSourceId(el),
               contentOffsetX: designCanvasContentOffsetX,
@@ -11913,7 +12598,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       var trackLayout = gridTrackLayoutForElement(el);
       if (trackLayout) renderGridTrackOverlay(el, trackLayout);
     }
-    var FRAME_LABEL_IDLE_COLOR = "rgba(113,113,122,0.95)";
     var FRAME_PRIMITIVE_SELECTOR = '[data-an-primitive="frame"]';
     var frameLabelRenderKey = "";
     var editingFrameLabel = false;
@@ -11978,7 +12662,8 @@ export const editorChromeBridgeScript: string = `"use strict";
           left: rect.left,
           top,
           maxWidth: Math.max(48 * line, rect.width),
-          selected: frame === selectedEl
+          selected: frame === selectedEl,
+          tone: selectionToneForElement(frame)
         });
       });
       var nextKey = placements.map(function(placement) {
@@ -11987,7 +12672,8 @@ export const editorChromeBridgeScript: string = `"use strict";
           Math.round(placement.left),
           Math.round(placement.top),
           Math.round(placement.maxWidth),
-          placement.selected ? "1" : "0"
+          placement.selected ? "1" : "0",
+          placement.tone
         ].join(",");
       }).join("|") + "@" + line;
       if (frameLabelRenderKey === nextKey) return;
@@ -11999,9 +12685,13 @@ export const editorChromeBridgeScript: string = `"use strict";
         frameLabelButtons.set(placement.frame, label);
         label.type = "button";
         label.setAttribute("data-agent-native-frame-label", "");
+        label.className = "canvas-selection-label";
+        label.setAttribute("data-variant", "ghost");
+        label.setAttribute("data-tone", placement.tone);
+        label.toggleAttribute("data-selected", placement.selected);
         label.textContent = placement.text;
         label.title = placement.text;
-        label.style.cssText = "position:absolute;margin:0;padding:0;border:0;background:transparent;max-width:" + placement.maxWidth + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:default;text-align:left;font:500 " + fontSize + "px/" + labelHeight + "px ui-sans-serif,system-ui,-apple-system,sans-serif;left:" + placement.left + "px;top:" + placement.top + "px;height:" + labelHeight + "px;color:" + (placement.selected ? "var(--canvas-accent)" : FRAME_LABEL_IDLE_COLOR);
+        label.style.cssText = "position:absolute;margin:0;max-width:" + placement.maxWidth + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto;cursor:default;text-align:left;font-size:" + fontSize + "px;line-height:" + labelHeight + "px;left:" + placement.left + "px;top:" + placement.top + "px;height:" + labelHeight + "px;";
         label.addEventListener("mousedown", function(event) {
           event.stopPropagation();
           if (!interactionMode && !isLayerInteractionBlocked(placement.frame)) {
@@ -12023,7 +12713,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           input.setAttribute("data-agent-native-frame-label-input", "");
           input.setAttribute("aria-label", placement.text);
           input.value = placement.text;
-          input.style.cssText = label.style.cssText + ";border:1px solid var(--canvas-accent);background:var(--background);outline:none;";
+          input.style.cssText = label.style.cssText + ";font-family:var(--font-family-sans);border:1px solid var(--canvas-accent);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
           var finished = false;
           function finish(commit) {
             if (finished) return;
@@ -14827,51 +15517,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       var num = parseFloat(value);
       return Number.isFinite(num) ? num : null;
     }
-    function clampGradientT(t) {
-      if (!Number.isFinite(t)) return 0;
-      return Math.max(0, Math.min(1, t));
-    }
-    function gradientLineEndpoints(angleDeg, width, height) {
-      var rad = angleDeg * Math.PI / 180;
-      var dx = Math.sin(rad);
-      var dy = -Math.cos(rad);
-      var halfLength = Math.abs(width / 2 * dx) + Math.abs(height / 2 * dy);
-      var center = { x: width / 2, y: height / 2 };
-      return {
-        start: { x: center.x - dx * halfLength, y: center.y - dy * halfLength },
-        end: { x: center.x + dx * halfLength, y: center.y + dy * halfLength }
-      };
-    }
-    function gradientStopPoints(angleDeg, width, height, stops) {
-      var line = gradientLineEndpoints(angleDeg, width, height);
-      return stops.map(function(stop) {
-        var t = clampGradientT(stop.position / 100);
-        return {
-          x: line.start.x + (line.end.x - line.start.x) * t,
-          y: line.start.y + (line.end.y - line.start.y) * t,
-          position: stop.position
-        };
-      });
-    }
-    function angleFromDraggedEndpoint(point, width, height, which) {
-      var center = { x: width / 2, y: height / 2 };
-      var dx = point.x - center.x;
-      var dy = point.y - center.y;
-      if (dx === 0 && dy === 0) return 0;
-      var deg = Math.atan2(dy, dx) * 180 / Math.PI + 90;
-      if (which === "start") deg += 180;
-      deg = (deg % 360 + 360) % 360;
-      return deg;
-    }
-    function stopPercentFromDraggedPoint(point, angleDeg, width, height) {
-      var line = gradientLineEndpoints(angleDeg, width, height);
-      var lineDx = line.end.x - line.start.x;
-      var lineDy = line.end.y - line.start.y;
-      var lengthSquared = lineDx * lineDx + lineDy * lineDy;
-      if (lengthSquared === 0) return 0;
-      var t = ((point.x - line.start.x) * lineDx + (point.y - line.start.y) * lineDy) / lengthSquared;
-      return clampGradientT(t) * 100;
-    }
     var GRADIENT_LINEAR_RE = /^linear-gradient\\s*\\(([\\s\\S]*)\\)\\s*$/i;
     var GRADIENT_ANGLE_RE = /(-?\\d+(?:\\.\\d+)?)deg/;
     function splitGradientTopLevel(input) {
@@ -14917,7 +15562,10 @@ export const editorChromeBridgeScript: string = `"use strict";
         stops.push({ id: "gstop-" + index, color, position });
       });
       if (stops.length < 2) return null;
-      return { angle, stops };
+      return {
+        angle: angle >= 0 && angle <= 360 ? angle : (angle % 360 + 360) % 360,
+        stops
+      };
     }
     function linearGradientToCss(gradient) {
       var sorted = gradient.stops.slice().sort(function(a, b) {
@@ -14930,6 +15578,20 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     var gradientEditTarget = null;
     var gradientDrag = null;
+    var gradientModel = null;
+    var gradientHandles = /* @__PURE__ */ new Map();
+    function currentGradient() {
+      var target = gradientEditTarget;
+      if (!target) return null;
+      if (!gradientModel || gradientModel.nodeId !== target.nodeId || gradientModel.cssValue !== target.cssValue && gradientDrag?.nodeId !== target.nodeId) {
+        gradientModel = {
+          nodeId: target.nodeId,
+          cssValue: target.cssValue,
+          value: parseLinearGradientCss(target.cssValue)
+        };
+      }
+      return gradientModel.value;
+    }
     function gradientEditTargetElement() {
       if (!gradientEditTarget) return null;
       return document.querySelector(
@@ -14938,10 +15600,12 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function hideGradientOverlay() {
       gradientOverlay.style.display = "none";
-      while (gradientOverlay.querySelectorAll("[data-gradient-stop]").length) {
-        var stopEl = gradientOverlay.querySelector("[data-gradient-stop]");
-        if (stopEl && stopEl.parentNode) stopEl.parentNode.removeChild(stopEl);
-      }
+      clearGradientDrag();
+      gradientModel = null;
+      gradientHandles.forEach(function(handle) {
+        handle.remove();
+      });
+      gradientHandles.clear();
     }
     function positionGradientOverlay() {
       var target = gradientEditTarget;
@@ -14954,7 +15618,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         hideGradientOverlay();
         return;
       }
-      var gradient = parseLinearGradientCss(target.cssValue);
+      var gradient = currentGradient();
       if (!gradient) {
         hideGradientOverlay();
         return;
@@ -14974,68 +15638,63 @@ export const editorChromeBridgeScript: string = `"use strict";
         height,
         gradient.stops
       );
-      var line1 = chromeLineScale();
-      var lineStrokeWidth = 1.5 * line1;
-      gradientOverlaySvg.setAttribute("viewBox", "0 0 " + width + " " + height);
+      var scale = chromeLineScale();
+      gradientOverlay.style.setProperty(
+        "--paint-editor-gradient-scale",
+        String(scale)
+      );
       [gradientOverlayLineOutline, gradientOverlayLine].forEach(
-        function(lineEl, index) {
+        function(lineEl) {
           lineEl.setAttribute("x1", String(line.start.x));
           lineEl.setAttribute("y1", String(line.start.y));
           lineEl.setAttribute("x2", String(line.end.x));
           lineEl.setAttribute("y2", String(line.end.y));
-          lineEl.setAttribute(
-            "stroke-width",
-            String(index === 0 ? lineStrokeWidth + 1.5 * line1 : lineStrokeWidth)
-          );
         }
       );
-      var endpointSize = 10 * line1;
-      var endpointBorderWidth = 1.5 * line1;
-      [
-        { el: gradientOverlayStartHandle, point: line.start, which: "start" },
-        { el: gradientOverlayEndHandle, point: line.end, which: "end" }
-      ].forEach(function(entry) {
-        entry.el.style.left = entry.point.x - endpointSize / 2 + "px";
-        entry.el.style.top = entry.point.y - endpointSize / 2 + "px";
-        entry.el.style.width = endpointSize + "px";
-        entry.el.style.height = endpointSize + "px";
-        entry.el.style.borderWidth = endpointBorderWidth + "px";
-        entry.el.setAttribute(
-          "aria-valuenow",
-          String(Math.round(gradient.angle))
-        );
-      });
-      hideGradientOverlayStops();
-      var stopSize = 12 * line1;
-      var stopBorderWidth = 2 * line1;
+      positionGradientHandle(
+        gradientOverlayStartHandle,
+        line.start,
+        gradient.angle
+      );
+      positionGradientHandle(gradientOverlayEndHandle, line.end, gradient.angle);
+      var remaining = new Set(gradientHandles.keys());
       stopPoints.forEach(function(point, index) {
         var stop = gradient.stops[index];
-        if (!stop) return;
-        var stopEl = document.createElement("span");
-        stopEl.setAttribute("data-gradient-stop", stop.id);
-        stopEl.setAttribute("role", "slider");
+        var stopEl = gradientHandles.get(stop.id);
+        remaining.delete(stop.id);
+        if (!stopEl) {
+          stopEl = document.createElement("span");
+          stopEl.className = "paint-editor-stop";
+          stopEl.setAttribute("data-layout", "canvas");
+          stopEl.setAttribute("data-gradient-stop", stop.id);
+          stopEl.setAttribute("role", "slider");
+          stopEl.setAttribute("aria-valuemin", "0");
+          stopEl.setAttribute("aria-valuemax", "100");
+          stopEl.tabIndex = 0;
+          bindGradientHandle(stopEl, { kind: "stop", stopId: stop.id });
+          gradientHandles.set(stop.id, stopEl);
+          gradientOverlay.appendChild(stopEl);
+        }
         stopEl.setAttribute(
           "aria-label",
           stop.color + " at " + Math.round(stop.position) + "%"
         );
-        stopEl.setAttribute("aria-valuenow", String(Math.round(stop.position)));
-        stopEl.style.cssText = "position:absolute;pointer-events:auto;cursor:grab;border-radius:999px;box-sizing:border-box;border:1px solid white;box-shadow:0 0 0 1px rgba(0,0,0,0.25);";
-        stopEl.style.left = point.x - stopSize / 2 + "px";
-        stopEl.style.top = point.y - stopSize / 2 + "px";
-        stopEl.style.width = stopSize + "px";
-        stopEl.style.height = stopSize + "px";
-        stopEl.style.borderWidth = stopBorderWidth + "px";
-        stopEl.style.backgroundColor = stop.color;
-        stopEl.addEventListener("pointerdown", function(ev) {
-          beginGradientDrag(ev, { kind: "stop", stopId: stop.id });
-        });
-        gradientOverlay.appendChild(stopEl);
+        stopEl.style.setProperty("--paint-editor-stop-color", stop.color);
+        positionGradientHandle(
+          stopEl,
+          gradientStopHandlePoint(point, gradient.angle, scale),
+          stop.position
+        );
+      });
+      remaining.forEach(function(id) {
+        gradientHandles.get(id)?.remove();
+        gradientHandles.delete(id);
       });
     }
-    function hideGradientOverlayStops() {
-      Array.prototype.slice.call(gradientOverlay.querySelectorAll("[data-gradient-stop]")).forEach(function(node) {
-        if (node.parentNode) node.parentNode.removeChild(node);
-      });
+    function positionGradientHandle(element, point, value) {
+      element.style.setProperty("--paint-editor-gradient-x", point.x + "px");
+      element.style.setProperty("--paint-editor-gradient-y", point.y + "px");
+      element.setAttribute("aria-valuenow", String(value));
     }
     function gradientOverlayLocalPoint(event) {
       var rect = gradientOverlay.getBoundingClientRect();
@@ -15043,54 +15702,61 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function emitGradientChange(gradient, phase) {
       if (!gradientEditTarget) return;
+      var cssValue = linearGradientToCss(gradient);
+      gradientModel = {
+        nodeId: gradientEditTarget.nodeId,
+        cssValue,
+        value: gradient
+      };
       window.parent.postMessage(
         {
           type: "gradient-edit-change",
           nodeId: gradientEditTarget.nodeId,
-          cssValue: linearGradientToCss(gradient),
+          cssValue,
           phase
         },
         "*"
       );
       gradientEditTarget = {
         nodeId: gradientEditTarget.nodeId,
-        cssValue: linearGradientToCss(gradient)
+        cssValue
       };
     }
-    function beginGradientDrag(event, kind) {
+    function beginGradientDrag(event, handle) {
+      if (readOnly || event.button !== 0 || gradientDrag || !gradientEditTarget)
+        return;
+      var element = event.currentTarget;
       event.stopPropagation();
       event.preventDefault();
+      element.focus({ preventScroll: true });
       gradientDrag = {
-        kind: kind.kind,
-        which: kind.kind === "endpoint" ? kind.which : void 0,
-        stopId: kind.kind === "stop" ? kind.stopId : void 0,
-        pointerId: event.pointerId
+        target: handle,
+        nodeId: gradientEditTarget.nodeId,
+        pointerId: event.pointerId,
+        element
       };
-      var handleEl = event.currentTarget;
-      if (handleEl && handleEl.setPointerCapture) {
-        handleEl.setPointerCapture(event.pointerId);
-      }
+      element.setPointerCapture(event.pointerId);
       document.addEventListener("pointermove", onGradientDragMove, true);
       document.addEventListener("pointerup", onGradientDragEnd, true);
       document.addEventListener("pointercancel", onGradientDragEnd, true);
     }
     function onGradientDragMove(event) {
       var drag = gradientDrag;
-      var target = gradientEditTarget;
       var el = gradientEditTargetElement();
-      if (!drag || drag.pointerId !== event.pointerId || !target || !el) return;
-      var gradient = parseLinearGradientCss(target.cssValue);
+      if (!drag || drag.pointerId !== event.pointerId || drag.nodeId !== gradientEditTarget?.nodeId || !el)
+        return;
+      var gradient = currentGradient();
       if (!gradient) return;
       var rect = el.getBoundingClientRect();
       var width = Math.max(1, rect.width);
       var height = Math.max(1, rect.height);
       var local = gradientOverlayLocalPoint(event);
-      if (drag.kind === "endpoint" && drag.which) {
+      if (drag.target.kind === "endpoint") {
         var nextAngle = angleFromDraggedEndpoint(
           local,
           width,
           height,
-          drag.which
+          drag.target.which
         );
         emitGradientChange(
           { angle: nextAngle, stops: gradient.stops },
@@ -15099,51 +15765,102 @@ export const editorChromeBridgeScript: string = `"use strict";
         positionGradientOverlay();
         return;
       }
-      if (drag.kind === "stop" && drag.stopId) {
-        var nextPosition = stopPercentFromDraggedPoint(
-          local,
-          gradient.angle,
-          width,
-          height
-        );
-        var stopId = drag.stopId;
-        emitGradientChange(
-          {
-            angle: gradient.angle,
-            stops: gradient.stops.map(function(stop) {
-              return stop.id === stopId ? { id: stop.id, color: stop.color, position: nextPosition } : stop;
-            })
-          },
-          "preview"
-        );
-        positionGradientOverlay();
-      }
+      var nextPosition = stopPercentFromDraggedPoint(
+        local,
+        gradient.angle,
+        width,
+        height
+      );
+      emitGradientChange(
+        withGradientStopPosition(gradient, drag.target.stopId, nextPosition),
+        "preview"
+      );
+      positionGradientOverlay();
     }
     function onGradientDragEnd(event) {
       var drag = gradientDrag;
       if (!drag || drag.pointerId !== event.pointerId) return;
+      var gradient = drag.nodeId === gradientEditTarget?.nodeId ? currentGradient() : null;
+      clearGradientDrag();
+      if (gradient) emitGradientChange(gradient, "commit");
+    }
+    function clearGradientDrag() {
+      var drag = gradientDrag;
+      if (!drag) return;
       gradientDrag = null;
       document.removeEventListener("pointermove", onGradientDragMove, true);
       document.removeEventListener("pointerup", onGradientDragEnd, true);
       document.removeEventListener("pointercancel", onGradientDragEnd, true);
-      var target = gradientEditTarget;
-      if (!target) return;
-      var gradient = parseLinearGradientCss(target.cssValue);
-      if (!gradient) return;
-      emitGradientChange(gradient, "commit");
+      if (drag.element.hasPointerCapture(drag.pointerId))
+        drag.element.releasePointerCapture(drag.pointerId);
     }
-    gradientOverlayStartHandle.addEventListener(
-      "pointerdown",
-      function(ev) {
-        beginGradientDrag(ev, { kind: "endpoint", which: "start" });
-      }
-    );
-    gradientOverlayEndHandle.addEventListener(
-      "pointerdown",
-      function(ev) {
-        beginGradientDrag(ev, { kind: "endpoint", which: "end" });
-      }
-    );
+    function withGradientStopPosition(gradient, id, position) {
+      return {
+        angle: gradient.angle,
+        stops: gradient.stops.map(function(stop) {
+          return stop.id === id ? { ...stop, position } : stop;
+        })
+      };
+    }
+    function bindGradientHandle(element, handle) {
+      element.addEventListener("pointerdown", function(event) {
+        beginGradientDrag(event, handle);
+      });
+      element.addEventListener("keydown", function(event) {
+        if (readOnly || gradientDrag || event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey)
+          return;
+        var gradient = currentGradient();
+        if (!gradient) return;
+        var value = handle.kind === "endpoint" ? gradient.angle : gradient.stops.find(function(stop) {
+          return stop.id === handle.stopId;
+        })?.position;
+        if (value === void 0) return;
+        var max = handle.kind === "endpoint" ? 360 : 100;
+        var step = event.shiftKey ? 10 : 1;
+        var next;
+        switch (event.key) {
+          case "ArrowRight":
+          case "ArrowUp":
+            next = value + step;
+            break;
+          case "ArrowLeft":
+          case "ArrowDown":
+            next = value - step;
+            break;
+          case "PageUp":
+            next = value + 10;
+            break;
+          case "PageDown":
+            next = value - 10;
+            break;
+          case "Home":
+            next = 0;
+            break;
+          case "End":
+            next = max;
+            break;
+          default:
+            return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        next = Math.max(0, Math.min(max, next));
+        if (next === value) return;
+        emitGradientChange(
+          handle.kind === "endpoint" ? { angle: next, stops: gradient.stops } : withGradientStopPosition(gradient, handle.stopId, next),
+          "commit"
+        );
+        positionGradientOverlay();
+      });
+    }
+    bindGradientHandle(gradientOverlayStartHandle, {
+      kind: "endpoint",
+      which: "start"
+    });
+    bindGradientHandle(gradientOverlayEndHandle, {
+      kind: "endpoint",
+      which: "end"
+    });
     function rotationFromTransform(transform) {
       var match = transform.match(/rotate(?:Z)?\\((-?\\d+(?:\\.\\d+)?)deg\\)/i);
       if (match) return parseFloat(match[1]) || 0;
@@ -21994,6 +22711,7 @@ export const editorChromeBridgeScript: string = `"use strict";
               }
             );
           } else {
+            if (!designCanvasBoardSurface) postCrossScreenDrag("cancel");
             var prevParent = dragEl.parentElement;
             var prevNextSibling = dragEl.nextSibling;
             var prevInlinePositionStyles = dragOriginInlinePositionStyles(gestureState);
@@ -23273,7 +23991,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       var radiiWereNormalized = radii !== authoredRadii;
       var originRadius = radii[corner] || { x: 0, y: 0 };
       var wholeShape = !e.altKey && ["rectangle", "frame"].includes(radiusPrimitiveKind(radiusEl));
-      var maxRadius = wholeShape && radiiWereNormalized ? uniformCornerRadiusMaximums(corner, radii, elWidthPx, elHeightPx) : radiusDragMaximums(
+      var elliptical = originRadius.x !== originRadius.y;
+      var adjustCorners = radiiWereNormalized || wholeShape && elliptical;
+      var maxRadius = wholeShape && adjustCorners ? uniformCornerRadiusMaximums(corner, radii, elWidthPx, elHeightPx) : radiusDragMaximums(
         corner,
         radii,
         elWidthPx,
@@ -23326,32 +24046,32 @@ export const editorChromeBridgeScript: string = `"use strict";
           return circularCornerRadius(radii[radiusCorner] || { x: 0, y: 0 }) === circularCornerRadius(originRadius);
         }
       );
-      function applyRadius(radius) {
-        var value = radius + "px";
-        if (wholeShape && cornersMatch && reachesFullCornerRadius(radius, elWidthPx, elHeightPx)) {
+      function radiusValue(x, y) {
+        return x === y ? x + "px" : x + "px " + y + "px";
+      }
+      function applyRadius(x, y) {
+        var value = radiusValue(x, y);
+        if (wholeShape && !elliptical && cornersMatch && reachesFullCornerRadius(x, elWidthPx, elHeightPx)) {
           radiusEl.style.borderRadius = FULL_CORNER_RADIUS + "px";
-        } else if (wholeShape && radiiWereNormalized) {
-          var delta = radius - circularCornerRadius(originRadius);
+        } else if (adjustCorners) {
           Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
             function(radiusCorner) {
-              var cornerRadius = Math.max(
-                0,
-                Math.round(
-                  (circularCornerRadius(radii[radiusCorner] || { x: 0, y: 0 }) + delta) * 100
-                ) / 100
-              );
-              radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] = cornerRadius + "px";
+              var other = radii[radiusCorner];
+              var update = wholeShape || radiusCorner === corner;
+              radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] = update ? radiusValue(
+                Math.max(
+                  0,
+                  Math.round((other.x + x - originRadius.x) * 100) / 100
+                ),
+                Math.max(
+                  0,
+                  Math.round((other.y + y - originRadius.y) * 100) / 100
+                )
+              ) : radiusValue(other.x, other.y);
             }
           );
         } else if (wholeShape) {
           radiusEl.style.borderRadius = value;
-        } else if (radiiWereNormalized) {
-          Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
-            function(radiusCorner) {
-              var other = radii[radiusCorner];
-              radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] = radiusCorner === corner ? value : other.x === other.y ? other.x + "px" : other.x + "px " + other.y + "px";
-            }
-          );
         } else {
           radiusEl.style[cornerProperty] = value;
         }
@@ -23364,8 +24084,13 @@ export const editorChromeBridgeScript: string = `"use strict";
         var local = radiusLocalDelta(radiusEl, screenDx, screenDy);
         if (!local) return;
         radiusMoved = true;
-        applyRadius(
-          cornerRadiusFromDrag(
+        if (elliptical) {
+          applyRadius(
+            Math.max(0, Math.min(maxRadiusX, originRadius.x + local.x * signX)),
+            Math.max(0, Math.min(maxRadiusY, originRadius.y + local.y * signY))
+          );
+        } else {
+          var radius = cornerRadiusFromDrag(
             originRadius,
             inwardDiagonalStep(
               local,
@@ -23373,8 +24098,9 @@ export const editorChromeBridgeScript: string = `"use strict";
               radiusViewportLinearTransform(radiusEl)
             ),
             { x: maxRadiusX, y: maxRadiusY }
-          )
-        );
+          );
+          applyRadius(radius, radius);
+        }
         applySelectionHandleHitGeometry(radiusEl);
         refreshOverlays();
       }
@@ -23417,7 +24143,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           return;
         }
         var finalRadius = resolveCornerRadiusXY(
-          wholeShape && !radiiWereNormalized ? radiusEl.style.borderRadius || cs.borderRadius : radiusEl.style[cornerProperty] || cs[cornerProperty],
+          wholeShape && !adjustCorners ? radiusEl.style.borderRadius || cs.borderRadius : radiusEl.style[cornerProperty] || cs[cornerProperty],
           elWidthPx,
           elHeightPx
         );
@@ -23430,9 +24156,9 @@ export const editorChromeBridgeScript: string = `"use strict";
           return;
         }
         var styles = {};
-        if (wholeShape && !radiiWereNormalized) {
+        if (wholeShape && !adjustCorners) {
           styles.borderRadius = radiusEl.style.borderRadius;
-        } else if (radiiWereNormalized) {
+        } else if (adjustCorners) {
           Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
             function(radiusCorner) {
               var property = CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner];
@@ -25958,6 +26684,11 @@ export const editorChromeBridgeScript: string = `"use strict";
         setHighlightOverlayStyle(
           e.data.passiveSelectionStyle === "soft" ? "soft" : "default"
         );
+        return;
+      }
+      if (e.data.type === "set-spacing-preview") {
+        spacingPreviewKind = e.data.kind === "margin" || e.data.kind === "padding" ? e.data.kind : "";
+        if (selectedEl) updateSpacingOverlay(selectedEl);
         return;
       }
       if (e.data.type === "set-selection-chrome-hidden") {

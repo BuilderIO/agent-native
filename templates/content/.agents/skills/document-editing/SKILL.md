@@ -397,7 +397,11 @@ suggestions leave the Page unchanged and drop out of review. Call
 `baseRevision` as `observedBase`. An accept that fails with `suggestion_stale`
 didn't land because the text around it changed; the Page is unchanged and the
 suggestion stays pending, so tell the user which suggestion it was instead of
-counting it as accepted. Suggested edits are
+counting it as accepted. To undo an accept the user asks to take back, call
+`reopen-resource-suggestion` with a fresh idempotency key: it puts the old
+words back and makes the suggestion pending again, or fails with
+`suggestion_stale`, changing nothing, when those words were edited since.
+Suggested edits are
 unavailable for local-file, source-owned, externally linked, or trashed Pages,
 Collection Pages, Pages with inline databases, and collection-item Pages without
 an accessible primary Blocks field.

@@ -31,6 +31,7 @@ import type {
 } from "@shared/api";
 import {
   addablePropertyTypes,
+  dependencyRole,
   isSubItemsParentProperty,
   type BlocksFieldFreezeRule,
   type DocumentPropertyType,
@@ -45,6 +46,7 @@ import {
 } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+import { dependencyErrorMessage } from "../components/editor/database/dependencies";
 import { subItemErrorMessage } from "../components/editor/database/sub-items";
 import { dbText } from "../components/editor/database/text";
 import { isStalePropertyRead } from "../lib/content-action-errors";
@@ -788,7 +790,8 @@ function cachedSubItemsParentProperty(
       data?.properties?.some(
         (property) =>
           property.definition.id === propertyId &&
-          isSubItemsParentProperty(property.definition),
+          (isSubItemsParentProperty(property.definition) ||
+            dependencyRole(property.definition) !== null),
       ),
     );
 }
@@ -858,7 +861,10 @@ export function useSetDocumentProperty(
         isPropertyGenerationConflict(error);
       if (options.errorNotification !== "caller" && !guardedConflict) {
         toast.error(dbText("somethingWentWrong"), {
-          description: subItemErrorMessage(error) ?? error.message,
+          description:
+            subItemErrorMessage(error) ??
+            dependencyErrorMessage(error) ??
+            error.message,
         });
       }
       const rollback = context as DocumentPropertyMutationContext | undefined;
@@ -910,8 +916,16 @@ export function useSetDocumentProperty(
           { updatedAt: propertiesState.dataUpdatedAt },
         );
       }
-      if (savedProperty && isSubItemsParentProperty(savedProperty.definition)) {
+      const dependencyWrite =
+        !!savedProperty && dependencyRole(savedProperty.definition) !== null;
+      if (
+        savedProperty &&
+        (isSubItemsParentProperty(savedProperty.definition) || dependencyWrite)
+      ) {
         invalidateSubItemLists(queryClient, databaseId);
+      }
+      if (dependencyWrite) {
+        holdDatabaseRefetch(queryClient, databaseDocumentId, true);
       }
       if (!isLatestDocumentPropertyMutation(queryClient, mutationContext)) {
         return;

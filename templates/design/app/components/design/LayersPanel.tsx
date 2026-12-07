@@ -11,6 +11,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/alert-dialog";
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { SelectionLabel } from "@agent-native/toolkit/ui/base-ui/canvas-selection";
 import { ContextMenuItem } from "@agent-native/toolkit/ui/base-ui/context-menu";
 import {
   DesignFileSection,
@@ -36,6 +37,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "@agent-native/toolkit/ui/base-ui/menu";
+import { getSplitPaneKeyAction } from "@agent-native/toolkit/ui/base-ui/split-pane";
 import {
   Tooltip,
   TooltipPopup,
@@ -43,6 +45,7 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { Pencil2Icon, TextIcon } from "@radix-ui/react-icons";
+import type { ComponentSelectionTone } from "@shared/component-model";
 import {
   IconAdjustmentsHorizontal,
   IconArrowUpRight,
@@ -115,6 +118,7 @@ export interface LayersPanelNode {
   name: string;
   type?: LayersPanelNodeType;
   isComponent?: boolean;
+  selectionTone?: ComponentSelectionTone;
   tagName?: string;
   layout?: {
     display?: string;
@@ -185,8 +189,6 @@ export interface LayersPanelLabels {
   components: string;
   resizeScreens: string;
   addScreen: string;
-  blankPage: string;
-  pageFromApp: string;
   filterLayers: string;
   filterFrames: string;
   filterText: string;
@@ -224,7 +226,6 @@ export interface LayersPanelProps {
   onSearchQueryChange: (query: string) => void;
   onPageSelect?: (id: string) => void;
   onAddPage?: () => void;
-  onAddPageFromApp?: () => void;
   onRenamePage?: (id: string, name: string) => void;
   onDeletePage?: (id: string) => void;
   onExpandedIdsChange: (ids: string[]) => void;
@@ -286,8 +287,6 @@ function defaultLabels(t: ReturnType<typeof useT>): LayersPanelLabels {
     components: t("layersPanel.components"),
     resizeScreens: t("layersPanel.resizeScreens"),
     addScreen: t("layersPanel.addScreen"),
-    blankPage: t("layersPanel.blankPage"),
-    pageFromApp: t("layersPanel.pageFromApp"),
     filterLayers: t("layersPanel.filterLayers"),
     filterFrames: t("layersPanel.filterFrames"),
     filterText: t("layersPanel.filterText"),
@@ -885,7 +884,6 @@ function LayersPanelImpl(
     onSearchQueryChange,
     onPageSelect,
     onAddPage,
-    onAddPageFromApp,
     onRenamePage,
     onDeletePage,
     onExpandedIdsChange,
@@ -1410,19 +1408,21 @@ function LayersPanelImpl(
     [clearSpringLoad, stopAutoScroll],
   );
 
+  const movableIdsFor = useCallback((nodeId: string | undefined) => {
+    if (!nodeId) return [];
+    const roots = rootsRef.current;
+    return getDraggedLayerIdsForRows({
+      selectedIds: selectedIdsRef.current,
+      nodeId,
+      visibleRows: flattenRows(roots, new Set(), true),
+      ancestorIdMap: buildAncestorIdMap(roots),
+      nodeById: buildLayerNodeMap(roots),
+    });
+  }, []);
+
   const handleItemDragStart = useCallback(
     (event: DragEvent<HTMLDivElement>) => {
-      const nodeId = event.currentTarget.dataset.layerNodeId;
-      const roots = rootsRef.current;
-      const draggedIds = nodeId
-        ? getDraggedLayerIdsForRows({
-            selectedIds: selectedIdsRef.current,
-            nodeId,
-            visibleRows: flattenRows(roots, new Set(), true),
-            ancestorIdMap: buildAncestorIdMap(roots),
-            nodeById: buildLayerNodeMap(roots),
-          })
-        : [];
+      const draggedIds = movableIdsFor(event.currentTarget.dataset.layerNodeId);
       dragPayloadRef.current = draggedIds;
       if (draggedIds.length > 1) {
         const ghost = document.createElement("div");
@@ -1438,26 +1438,31 @@ function LayersPanelImpl(
         });
       }
     },
-    [t],
+    [movableIdsFor, t],
   );
 
-  const panelIntentFor = useCallback((move: LayerMoveIntent) => {
-    const target = itemByKeyRef.current.get(move.targetId);
-    if (!target) return null;
-    const draggedIds = (dragPayloadRef.current ?? []).filter(
-      (id) => id && id !== target.node.id && !id.startsWith("__"),
-    );
-    if (draggedIds.length === 0) return null;
-    return mapPanelMoveIntentToDomIntent(
-      {
-        draggedIds,
-        targetId: target.node.id,
-        placement: move.placement,
-        duplicate: move.duplicate,
-      },
-      target.row,
-    );
-  }, []);
+  const panelIntentFor = useCallback(
+    (move: LayerMoveIntent) => {
+      const target = itemByKeyRef.current.get(move.targetId);
+      const [firstId] = move.ids;
+      if (!target || !firstId) return null;
+      const draggedIds = (
+        dragPayloadRef.current ??
+        movableIdsFor(itemByKeyRef.current.get(firstId)?.node.id)
+      ).filter((id) => id && id !== target.node.id && !id.startsWith("__"));
+      if (draggedIds.length === 0) return null;
+      return mapPanelMoveIntentToDomIntent(
+        {
+          draggedIds,
+          targetId: target.node.id,
+          placement: move.placement,
+          duplicate: move.duplicate,
+        },
+        target.row,
+      );
+    },
+    [movableIdsFor],
+  );
 
   const handleCanMove = useCallback(
     (move: LayerMoveIntent) => {
@@ -1590,14 +1595,8 @@ function LayersPanelImpl(
 
   const handleScreenResizeKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
-      if (
-        event.key !== "ArrowUp" &&
-        event.key !== "ArrowDown" &&
-        event.key !== "Home" &&
-        event.key !== "End"
-      ) {
-        return;
-      }
+      const action = getSplitPaneKeyAction(event, "horizontal");
+      if (action === null) return;
       const section = screenSectionRef.current;
       const panel = layersPanelRef.current;
       if (!section || !panel) return;
@@ -1606,11 +1605,11 @@ function LayersPanelImpl(
       const minHeight = Math.min(96, maxHeight);
       const currentHeight = section.getBoundingClientRect().height;
       const nextHeight =
-        event.key === "Home"
+        action === "min"
           ? minHeight
-          : event.key === "End"
+          : action === "max"
             ? maxHeight
-            : currentHeight + (event.key === "ArrowDown" ? 24 : -24);
+            : currentHeight + action * 24;
       event.preventDefault();
       updateScreenSectionHeight(nextHeight);
     },
@@ -1649,48 +1648,14 @@ function LayersPanelImpl(
               expanded={screensExpanded}
               onExpandedChange={setScreensExpanded}
               actions={
-                onAddPageFromApp && onAddPage ? (
-                  <Menu>
-                    <Tooltip>
-                      <TooltipTrigger
-                        render={
-                          <MenuTrigger
-                            render={
-                              <IconButton
-                                type="button"
-                                variant="ghost"
-                                color="gray"
-                                size="md"
-                                data-layers-panel-action="add-page"
-                                aria-label={labels.addScreen}
-                              />
-                            }
-                          />
-                        }
-                      >
-                        <IconPlus aria-hidden="true" />
-                      </TooltipTrigger>
-                      <TooltipPopup>{labels.addScreen}</TooltipPopup>
-                    </Tooltip>
-                    <MenuPopup size="sm" align="end">
-                      <MenuItem onClick={onAddPage}>
-                        {labels.blankPage}
-                      </MenuItem>
-                      <MenuItem onClick={onAddPageFromApp}>
-                        {labels.pageFromApp}
-                      </MenuItem>
-                    </MenuPopup>
-                  </Menu>
-                ) : (
-                  <IconTooltipButton
-                    label={labels.addScreen}
-                    dataAction="add-page"
-                    disabled={!onAddPage}
-                    onClick={onAddPage}
-                  >
-                    <IconPlus aria-hidden="true" />
-                  </IconTooltipButton>
-                )
+                <IconTooltipButton
+                  label={labels.addScreen}
+                  dataAction="add-page"
+                  disabled={!onAddPage}
+                  onClick={onAddPage}
+                >
+                  <IconPlus aria-hidden="true" />
+                </IconTooltipButton>
               }
             >
               <DesignFilePageList
@@ -2011,13 +1976,26 @@ function IconTooltipButton({
 export function LayerGlyph({
   node,
 }: {
-  node: Pick<LayersPanelNode, "type" | "layout" | "tagName" | "detail">;
+  node: Pick<
+    LayersPanelNode,
+    "type" | "layout" | "tagName" | "detail" | "selectionTone"
+  >;
 }) {
-  const componentColor = "text-[var(--canvas-component)]";
-  const common = cn(
-    "size-[var(--design-icon-size)]",
-    layerNodeIsComponent(node) && componentColor,
+  const tone =
+    node.selectionTone ?? (layerNodeIsComponent(node) ? node.type : "object");
+  const glyph = renderLayerGlyph(node);
+  if (tone === "object") return glyph;
+  return (
+    <SelectionLabel variant="ghost" tone={tone} showTone aria-hidden="true">
+      {glyph}
+    </SelectionLabel>
   );
+}
+
+function renderLayerGlyph(
+  node: Pick<LayersPanelNode, "type" | "layout" | "tagName" | "detail">,
+) {
+  const common = "size-[var(--design-icon-size)]";
   if (layerNodeUsesImageGlyph(node)) {
     return <IconPhoto className={common} />;
   }
@@ -2040,7 +2018,7 @@ export function LayerGlyph({
       );
     case "component":
     case "instance":
-      return <IconComponents className={cn(common, componentColor)} />;
+      return <IconComponents className={common} />;
     case "ellipse":
       return <IconCircle className={common} />;
     case "board-element":
@@ -2081,6 +2059,7 @@ const MemoLayerGlyph = memo(
   LayerGlyph,
   (previous, next) =>
     previous.node.type === next.node.type &&
+    previous.node.selectionTone === next.node.selectionTone &&
     previous.node.layout === next.node.layout &&
     previous.node.tagName === next.node.tagName &&
     previous.node.detail === next.node.detail,
@@ -2113,7 +2092,9 @@ function layerNodeUsesImageGlyph(
 
 // `isComponent` also marks plain form controls, so only the layer type says
 // whether this is a real component.
-function layerNodeIsComponent(node: Pick<LayersPanelNode, "type">): boolean {
+function layerNodeIsComponent(node: Pick<LayersPanelNode, "type">): node is {
+  type: "component" | "instance";
+} {
   return node.type === "component" || node.type === "instance";
 }
 

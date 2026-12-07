@@ -62,6 +62,7 @@
 @import "./parts/grid-backdrop.css";
 @import "./parts/loading-screen.css";
 @import "./parts/tool-hint.css";
+@import "./parts/canvas-selection.css";
 @import "./parts/sign-in-form.css";
 @import "./parts/skeleton.css";
 @import "./parts/app-shell.css";

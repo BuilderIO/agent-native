@@ -649,7 +649,6 @@ export function AppearanceProperties({
                 variant={open ? "soft" : "ghost"}
                 {...(open ? {} : { color: "gray" as const })}
                 aria-label={t("editPanel.labels.blendMode")}
-                aria-pressed={open}
               >
                 {blendMenuSelection === "pass-through" ? (
                   <IconDroplet />

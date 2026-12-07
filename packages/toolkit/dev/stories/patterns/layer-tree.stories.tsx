@@ -16,6 +16,10 @@ import {
   CollapsibleTrigger,
   CollapsiblePanel,
 } from "../../../src/ui/base-ui/collapsible.js";
+import {
+  indexLayers,
+  resolveLayerMove,
+} from "../../../src/ui/base-ui/layer-tree-model.js";
 import { LayerTreeValue } from "../../../src/ui/base-ui/layer-tree-value.js";
 import {
   LayerTree,
@@ -605,6 +609,9 @@ function HostManagedPanel() {
     );
   }
   function move(intent: LayerMoveIntent) {
+    const next = resolveLayerMove(indexLayers(items), intent);
+    if (!next) throw new Error("Invalid layer destination");
+    setItems(next);
     note(
       `${intent.duplicate ? "duplicate" : "move"} ${intent.ids.join(", ")} ${intent.placement} ${intent.targetId}`,
     );
@@ -647,7 +654,13 @@ function HostManagedPanel() {
         }}
         onMove={move}
         canMove={(intent) =>
-          !intent.ids.includes("card") || intent.targetId !== "title"
+          !intent.duplicate &&
+          (!intent.ids.includes("card") || intent.targetId !== "title")
+        }
+        renderActions={(item, commands) =>
+          item.fixed || item.selectable === false ? null : (
+            <Arrange item={item} commands={commands} />
+          )
         }
         onItemHover={(item) => note("hover " + item.name)}
         showEmptyDisclosure={false}
@@ -685,6 +698,10 @@ export const HostManaged: StoryObj = {
         "pointer range body",
       ),
     ).toBeInTheDocument();
+    await userEvent.keyboard("{Alt>}{ArrowUp}{/Alt}");
+    const body = tree.getByRole("treeitem", { name: "Body" });
+    await expect(body).toHaveAttribute("aria-posinset", "1");
+    await expect(body).toHaveFocus();
     await userEvent.click(
       tree.getByRole("button", { name: "Expand Built when opened" }),
     );
@@ -714,7 +731,9 @@ export const EditableValues: StoryObj = {
               onCommit={(value) =>
                 setItems((current) =>
                   current.map((entry) =>
-                    entry.id === item.id ? { ...entry, value } : entry,
+                    entry.id === item.id && entry.value !== undefined
+                      ? { ...entry, value }
+                      : entry,
                   ),
                 )
               }

@@ -226,7 +226,6 @@ function DesignEditor() {
     editorToolsAndVectors,
     editorSelectionAndStyles,
     editorClipboard,
-    editorEditCommands,
     editorLayerModels,
   });
   const editorLayerActions = useEditorLayerActions({
