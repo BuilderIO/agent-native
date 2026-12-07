@@ -5,7 +5,9 @@ import {
   type AnalyticsChartData,
 } from "./analytics-chart-block";
 
-function chart(overrides: Partial<AnalyticsChartData> = {}): AnalyticsChartData {
+function chart(
+  overrides: Partial<AnalyticsChartData> = {},
+): AnalyticsChartData {
   return {
     dashboard: {
       id: "growth",
@@ -80,8 +82,8 @@ describe("sameAnalyticsChartCopy", () => {
         chart({ dashboard: { ...chart().dashboard, visibility: "private" } }),
       ),
     ).toBe(false);
-    expect(
-      sameAnalyticsChartCopy(chart(), chart({ truncated: true })),
-    ).toBe(false);
+    expect(sameAnalyticsChartCopy(chart(), chart({ truncated: true }))).toBe(
+      false,
+    );
   });
 });

@@ -11,21 +11,21 @@ const minutes = (count: number) => count * 60_000;
 describe("isEmbedCopyDue", () => {
   it("asks again for a copy an hour old or more", () => {
     expect(EMBED_COPY_REFRESH_INTERVAL_MS).toBe(minutes(60));
-    expect(
-      isEmbedCopyDue({ copiedAt: "2026-12-07T18:00:00.000Z", now }),
-    ).toBe(true);
-    expect(
-      isEmbedCopyDue({ copiedAt: "2026-11-07T16:40:00.000Z", now }),
-    ).toBe(true);
+    expect(isEmbedCopyDue({ copiedAt: "2026-12-07T18:00:00.000Z", now })).toBe(
+      true,
+    );
+    expect(isEmbedCopyDue({ copiedAt: "2026-11-07T16:40:00.000Z", now })).toBe(
+      true,
+    );
   });
 
   it("leaves a copy made within the hour", () => {
-    expect(
-      isEmbedCopyDue({ copiedAt: "2026-12-07T18:01:00.000Z", now }),
-    ).toBe(false);
-    expect(
-      isEmbedCopyDue({ copiedAt: "2026-12-07T19:05:00.000Z", now }),
-    ).toBe(false);
+    expect(isEmbedCopyDue({ copiedAt: "2026-12-07T18:01:00.000Z", now })).toBe(
+      false,
+    );
+    expect(isEmbedCopyDue({ copiedAt: "2026-12-07T19:05:00.000Z", now })).toBe(
+      false,
+    );
   });
 
   it("doesn't ask twice within the hour, even when the copy stayed old", () => {
