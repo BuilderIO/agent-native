@@ -463,6 +463,66 @@ test("screen picker, history, reload, device and theme drive the preview", async
     .toBe(402);
 });
 
+test("the Screen panel's segments and size fields fit it on every device kind", async ({
+  app,
+  page,
+}) => {
+  await page.setViewportSize({ width: 1751, height: 897 });
+  await app.open(await seedRoutedDesign(app));
+  await enterInteractOnceSettled(page);
+  await openDevicePanel(page);
+  const kind = (label: string) =>
+    page.locator(
+      `${DEVICE_PANEL} [data-design-interact-device-kind] [aria-label="${label}"]`,
+    );
+  const measure = () =>
+    page.evaluate((panelSelector) => {
+      const panel = document.querySelector<HTMLElement>(panelSelector);
+      const control = panel?.querySelector<HTMLElement>(
+        "[data-design-interact-device-kind]",
+      );
+      if (!panel || !control) return null;
+      return {
+        panelRight: panel.getBoundingClientRect().right,
+        controlRight: control.getBoundingClientRect().right,
+        control: {
+          scrollWidth: control.scrollWidth,
+          clientWidth: control.clientWidth,
+        },
+        inputs: Array.from(
+          panel.querySelectorAll<HTMLInputElement>(
+            'input[inputmode="numeric"]',
+          ),
+          (input) => ({
+            scrollWidth: input.scrollWidth,
+            clientWidth: input.clientWidth,
+          }),
+        ),
+      };
+    }, DEVICE_PANEL);
+  for (const label of [null, "Desktop", "Tablet", "Mobile"]) {
+    if (label) await kind(label).click();
+    if (label === "Mobile") {
+      await page
+        .locator(`${DEVICE_PANEL} [data-design-interact-device-preset]`)
+        .click();
+      await page.getByRole("option", { name: /iPhone 17\b(?! P)/ }).click();
+      await expect(
+        page.locator(`${DEVICE_PANEL} [data-design-interact-rotate]`),
+      ).toBeVisible();
+    }
+    const sample = must(await measure(), "the Screen panel");
+    if (label === "Mobile") expect(sample.inputs).toHaveLength(2);
+    expect(sample.controlRight).toBeLessThanOrEqual(sample.panelRight);
+    expect(sample.control.scrollWidth).toBeLessThanOrEqual(
+      sample.control.clientWidth,
+    );
+    for (const input of sample.inputs) {
+      expect(input.scrollWidth).toBeLessThanOrEqual(input.clientWidth);
+    }
+  }
+});
+
 // oracle-change: the Theme row is Light | Dark only; Interact opens on the design as authored with the matching segment on, and there is no System to go back to
 test("Interact opens on the design as authored, Light and Dark force a scheme, and only Dark without dark styles asks the agent", async ({
   app,

@@ -61,8 +61,6 @@ import {
   canRotateInteractDevice,
   findInteractDevicePreset,
   INTERACT_CUSTOM_DEVICE_NAME,
-  INTERACT_FIXED_HEIGHT_RANGE,
-  INTERACT_FIXED_WIDTH_RANGE,
   SELECTABLE_INTERACT_DEVICE_PRESETS,
   type InteractDeviceCategory,
   type InteractFormat,
@@ -170,13 +168,11 @@ function SizeInput({
   prefix,
   label,
   value,
-  range,
   onCommit,
 }: {
   prefix: string;
   label: string;
   value: number;
-  range: { min: number; max: number };
   onCommit: (value: number) => void;
 }) {
   const t = useT();
@@ -192,11 +188,8 @@ function SizeInput({
   return (
     <Input
       className="min-w-0 flex-1"
-      type="number"
+      type="text"
       inputMode="numeric"
-      min={range.min}
-      max={range.max}
-      step={1}
       aria-label={label}
       value={draft ?? String(value)}
       onChange={(event) => setDraft(event.target.value)}
@@ -215,7 +208,7 @@ function SizeInput({
       <InputSlot side="left" aria-hidden="true">
         {prefix}
       </InputSlot>
-      <InputSlot side="right" aria-hidden="true">
+      <InputSlot side="right" unit aria-hidden="true">
         {t("designEditor.responsiveInteract.pixels")}
       </InputSlot>
     </Input>
@@ -370,6 +363,7 @@ export function InteractDevicePanel({
           <SegmentedControl
             data-design-interact-device-kind
             aria-labelledby={screenLabelId}
+            className="w-full min-w-0 grid-cols-[auto_repeat(3,minmax(0,1fr))]"
             value={screenValue}
             onValueChange={(next) => {
               if (next === screenValue) return;
@@ -462,14 +456,12 @@ export function InteractDevicePanel({
                 prefix={t("designEditor.responsiveInteract.widthShort")}
                 label={t("designEditor.responsiveInteract.width")}
                 value={width}
-                range={INTERACT_FIXED_WIDTH_RANGE}
                 onCommit={(next) => onFixedSizeChange({ width: next })}
               />
               <SizeInput
                 prefix={t("designEditor.responsiveInteract.heightShort")}
                 label={t("designEditor.responsiveInteract.height")}
                 value={height}
-                range={INTERACT_FIXED_HEIGHT_RANGE}
                 onCommit={(next) => onFixedSizeChange({ height: next })}
               />
               {canRotate ? (
