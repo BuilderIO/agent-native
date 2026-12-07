@@ -185,6 +185,7 @@ it("shows the bound label with Detach first, and detaches on Backspace", () => {
     ],
   });
   expect((input() as HTMLInputElement).value).toBe("space-1");
+  expect(input().getAttribute("title")).toBe("space-1");
   act(() => input().focus());
   key("ArrowDown");
   expect(optionIds()).toEqual(["detach", "space-1"]);
@@ -213,6 +214,7 @@ it("never detaches or lists Detach when the selection is mixed", () => {
   const detach = vi.fn();
   field({ bound: { label: "space-1", detach }, mixed: true });
   act(() => input().focus());
+  expect(input().hasAttribute("title")).toBe(false);
   key("Backspace");
   key("ArrowDown");
   expect(detach).not.toHaveBeenCalled();

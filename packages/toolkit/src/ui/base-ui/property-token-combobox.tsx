@@ -95,7 +95,7 @@ export interface PropertyTokenComboboxField {
     | "aria-autocomplete"
     | "aria-controls"
     | "aria-expanded"
-  > & { role: "combobox" };
+  > & { role: "combobox"; title: string | undefined };
   /** The open button, for the field's suffix; null without `showChevron`. */
   suffix: React.ReactNode;
 }
@@ -445,6 +445,7 @@ export function PropertyTokenCombobox({
       "aria-controls": open ? listId : undefined,
       "aria-autocomplete": "list",
       "aria-activedescendant": activeRowId,
+      title: detachable?.label,
     },
     suffix: showChevron ? (
       <IconButton

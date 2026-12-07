@@ -145,10 +145,10 @@ export interface PropertyNumberProps extends Pick<
   /** Runs before the field's own keys; call `preventDefault` to skip them. */
   onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
   /** Attributes for the input itself, such as the ARIA of a combobox. */
-  inputProps?: React.AriaAttributes & { role?: React.AriaRole } & Record<
-      `data-${string}`,
-      string | undefined
-    >;
+  inputProps?: React.AriaAttributes & {
+    role?: React.AriaRole;
+    title?: string | undefined;
+  } & Record<`data-${string}`, string | undefined>;
   apiRef?: React.MutableRefObject<PropertyNumberApi | null>;
   /** Steppers after the text, named by these labels. */
   steppers?: { decrement: string; increment: string };
