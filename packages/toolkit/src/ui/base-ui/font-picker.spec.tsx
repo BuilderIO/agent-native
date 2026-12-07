@@ -314,6 +314,21 @@ describe("FontPicker tokens", () => {
     expect(onValueChange).toHaveBeenCalledWith("var(--font-heading)");
   });
 
+  it("lists Detach first on the Tokens tab of a bound font and detaches", async () => {
+    const onDetach = vi.fn();
+    const { onValueChange } = await openPicker({
+      value: "var(--font-body)",
+      tokens: readyTokens,
+      onDetach,
+    });
+    expect(optionNames()).toEqual(["Detach token", "Heading", "Body"]);
+    await act(async () =>
+      fireEvent.click(screen.getByRole("option", { name: "Detach token" })),
+    );
+    expect(onDetach).toHaveBeenCalledTimes(1);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
   it("tells loading, error and empty apart", async () => {
     await openPicker({ tokens: { status: "loading" } });
     const tabs = screen.getByRole("group", { name: "Font" });
