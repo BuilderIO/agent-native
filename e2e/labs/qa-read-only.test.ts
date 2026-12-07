@@ -87,3 +87,87 @@ await test("read-only QA permits only same-origin email-link POSTs during sign-i
     );
   }
 });
+
+await test("read-only QA allows only the Content-2 first-run writes during onboarding", () => {
+  const origin = "https://labs.agent-native.com";
+  const allows = (
+    app: string,
+    path: string,
+    phase: { signingIn?: boolean; onboarding?: boolean } = {},
+    method = "POST",
+    base = origin,
+  ) =>
+    allowsReadOnlyQaRequest(
+      method,
+      new URL(path, base).href,
+      false,
+      origin,
+      app,
+      phase.signingIn ?? false,
+      phase.onboarding ?? false,
+    );
+  const endpoints = [
+    "/_agent-native/actions/save-content-welcome-profile",
+    "/_agent-native/actions/set-content-workspace-purpose",
+    "/_agent-native/onboarding/first-run/complete",
+  ];
+  for (const endpoint of endpoints) {
+    for (const path of [endpoint, "/content-2" + endpoint]) {
+      assert.equal(allows("content-2", path, { onboarding: true }), true);
+      assert.equal(allows("content-2", path), false);
+      assert.equal(allows("content-2", path, { signingIn: true }), false);
+      assert.equal(allows("decks-2", path, { onboarding: true }), false);
+      assert.equal(
+        allows(
+          "content-2",
+          path,
+          { onboarding: true },
+          "POST",
+          "https://outside.invalid",
+        ),
+        false,
+      );
+      for (const method of ["PUT", "PATCH", "DELETE"])
+        assert.equal(
+          allows("content-2", path, { onboarding: true }, method),
+          false,
+        );
+    }
+  }
+  for (const path of [
+    "/_agent-native/actions/create-content-page",
+    "/_agent-native/actions/save-content-welcome-profile/extra",
+    "/_agent-native/application-state/x",
+    "/_agent-native/auth/login",
+    "/decks-2/_agent-native/onboarding/first-run/complete",
+  ])
+    assert.equal(allows("content-2", path, { onboarding: true }), false);
+  assert.equal(
+    allows("content-2", "/_agent-native/auth/login", { signingIn: true }),
+    true,
+  );
+});
+
+await test("read-only QA corrects only the Content-2 /home Ask AI text locator", async () => {
+  const { correctReadOnlyQaStep } = await import("./qa-read-only.ts");
+  assert.equal(typeof correctReadOnlyQaStep, "function");
+  const original = { expectVisible: 'text="Ask AI"' };
+  const target = { app: "content-2", path: "/home" };
+  assert.deepEqual(correctReadOnlyQaStep(target, original), {
+    step: { expectRoleVisible: "button", name: "Ask AI" },
+    corrected: true,
+  });
+  for (const [t, step] of [
+    [{ app: "decks-2", path: "/home" }, original],
+    [{ app: "content-2", path: "/settings" }, original],
+    [{ app: "content-2" }, original],
+    [target, { expectVisible: "text=Ask AI" }],
+    [target, { expectVisible: 'text="Ask AI" >> nth=0' }],
+    [target, { expectText: "Ask AI" }],
+  ] as const) {
+    assert.deepEqual(correctReadOnlyQaStep(t, step), {
+      step,
+      corrected: false,
+    });
+  }
+});
