@@ -1103,7 +1103,9 @@ requested imagery with SVG.
   `callerAppId: "design"` to Assets. If neither tool is directly callable,
   discover one with `tool-search`; only report image generation unavailable if
   neither can be discovered. When Assets itself is absent, an org owner or
-  admin can run `connect-assets-mcp`, but still try Design `generate-image`.
+  admin can run `connect-assets-mcp`, but still try Design `generate-image` if
+  directly callable; otherwise discover it with `tool-search`, and report
+  image generation unavailable only if neither generator can be discovered.
   If the user attached an image, use its hosted chat-attachment
   URL or call `upload-image` to create one before passing it to Assets. If no
   image/upload provider is configured, say that specific setup is needed and

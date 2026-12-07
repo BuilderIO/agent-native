@@ -214,35 +214,41 @@ describe("design image generation instructions", () => {
   });
 });
 
-describe("design image generation instructions", () => {
+describe("design image generation discovery and placement", () => {
   const skillImagery = designGenerationSkill.slice(
     designGenerationSkill.indexOf("## Imagery"),
   );
+  const promptText = agentChatSource.replace(/\s+/g, " ");
+  const skillText = skillImagery.replace(/\s+/g, " ");
 
   it.each([
     [
       "agent chat system prompt",
-      agentChatSource,
-      "discover one with tool-search",
+      promptText,
+      /If neither[^.]*is directly callable, discover one with tool-search, then place successful image results with insert-asset\./,
+      /If no Assets MCP tool is available, use Design's generate-image if it is discoverable; only say image generation is unavailable if neither can be discovered/,
     ],
     [
       "design-generation skill imagery section",
-      skillImagery,
-      "discover one with `tool-search`",
+      skillText,
+      /If neither tool is directly callable, discover one with `tool-search`; only report image generation unavailable if neither can be discovered\./,
+      /When Assets itself is absent[^.]*still try Design `generate-image` if directly callable; otherwise discover it with `tool-search`, and report image generation unavailable only if neither generator can be discovered/,
     ],
   ])(
-    "keeps discovery, fallback, and placement rules in the %s",
-    (_s, text, discoveryPhrase) => {
-      expect(text).toContain(discoveryPhrase);
-      expect(text).toMatch(
-        /only (say|report) image generation (is )?unavailable if\s+neither/i,
-      );
-      expect(text).toContain("insert-asset");
+    "keeps discovery and Assets-absent fallback rules in the %s",
+    (_s, text, discoveryRule, assetsAbsentRule) => {
+      expect(text).toMatch(discoveryRule);
+      expect(text).toMatch(assetsAbsentRule);
       expect(text).toContain("generate-image");
       expect(text).toContain("generate-asset");
-      expect(text).not.toContain("ordinary chat");
     },
   );
+
+  it("places successful generated image results via insert-asset in the system prompt", () => {
+    expect(promptText).toMatch(
+      /place successful image results with insert-asset\./,
+    );
+  });
 
   it("directs both generation paths and picker results to insert-asset in the skill", () => {
     const placement = skillImagery
@@ -252,7 +258,7 @@ describe("design image generation instructions", () => {
       )
       .replace(/\s+/g, " ");
     expect(placement).toMatch(
-      /`generate-image`[^]*`generate-asset`[^]*successful URL[^]*call `insert-asset`/,
+      /`generate-image`[^.]*`generate-asset`[^.]*returns a successful URL, call `insert-asset` with that URL/,
     );
     expect(placement).toMatch(
       /Assets picker returns[^]*preserve its `assetId`, `runId`, and URLs verbatim/,
