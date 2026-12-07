@@ -13,8 +13,8 @@ const mocks = vi.hoisted(() => ({
   batch: null as unknown,
 }));
 const toastError = mocks.toastError;
-vi.mock("sonner", () => ({
-  toast: { error: mocks.toastError, success: vi.fn() },
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", () => ({
+  toast: { add: mocks.toastError },
 }));
 vi.mock("@agent-native/core/client/hooks", () => ({
   useActionMutation: () => ({ mutate: mocks.mutate, isPending: false }),
@@ -166,7 +166,10 @@ describe("BuildMenu", () => {
   it("says so when a change can't be dismissed", async () => {
     const close = await openMenu(() => false);
     await clickDismiss();
-    expect(toastError).toHaveBeenCalledWith("designEditor.build.cannotDismiss");
+    expect(toastError).toHaveBeenCalledWith({
+      type: "error",
+      title: "designEditor.build.cannotDismiss",
+    });
     await close();
   });
 });
