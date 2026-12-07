@@ -1,4 +1,5 @@
 import { isOpenAiMcpAppHost } from "@agent-native/core/client/agent-chat";
+import { prefetchCollabState } from "@agent-native/core/client/collab/prefetch";
 import {
   callAction,
   callActionWithRetry,
@@ -1154,6 +1155,7 @@ export function startPageOpenDocumentReads(
   // A chat widget's ticket may call only the reads its connector lists, and
   // get-page-open-read isn't one of them, so a widget reads the page alone.
   const widgetHost = widgetBridgeActive || isOpenAiMcpAppHost();
+  if (reviewReads && !widgetHost) prefetchCollabState(documentId);
   // The page query's own signal, so a page read it drops is cancelled.
   const sendPageRead = (signal?: AbortSignal): Promise<PageOpenReadAnswer> =>
     widgetHost

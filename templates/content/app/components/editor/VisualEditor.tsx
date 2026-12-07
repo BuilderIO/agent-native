@@ -31,6 +31,7 @@ import type { ContentLinkTarget } from "@shared/api";
 import { appStateKeyForBrowserTab } from "@shared/app-state-tabs";
 import type { EditorBlockIds } from "@shared/block-identity-ids";
 import { isContentClipUploadMimeType } from "@shared/clips-peer-contract";
+import { hasSemanticCollaborationContent } from "@shared/collab-seed";
 import { bodyHoldsChanges } from "@shared/document-intent-merge";
 import type { EditorMountMode } from "@shared/editor-mount-outcomes";
 import { CLIP_EMBED_FLAG } from "@shared/feature-flags";
@@ -2328,16 +2329,6 @@ export function suggestionReplacementIntentForTransaction(
     startOffset,
     beforeMarkdown,
   };
-}
-
-function hasSemanticCollaborationContent(value: string): boolean {
-  return (
-    value
-      .split(/\r?\n/)
-      .filter((line) => !/^<empty-block\b[^>]*\/>$/.test(line.trim()))
-      .join("\n")
-      .trim().length > 0
-  );
 }
 
 export function shouldSeedCollaborativeContent({
