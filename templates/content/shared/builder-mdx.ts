@@ -12,6 +12,7 @@ import {
   type BuilderSourceComponentMapping,
   unknownBuilderSourceComponentMappingFor,
 } from "./builder-source-component-registry";
+import { docToNfm, nfmToDoc } from "./nfm";
 import {
   parseRegistryBlockData,
   serializeRegistryBlockToMdx,
@@ -591,6 +592,24 @@ async function countReadableSourceComponentMarkers(markdown: string) {
   ).length;
 }
 
+async function readableSourceComponentMarkerKeys(markdown: string) {
+  const keys = new Set<string>();
+  for (const unit of await readableSemanticNodes(markdown)) {
+    if (!/^<SourceComponent\b/.test(unit.markdown.trim())) continue;
+    const parsed = await parseRegistryBlockData(unit.markdown).catch(
+      () => null,
+    );
+    if (parsed?.type !== "source-component") continue;
+    const { rawHash } = parsed.data as SourceComponentData;
+    if (parsed.base.id && rawHash) keys.add(`${parsed.base.id}\n${rawHash}`);
+  }
+  return keys;
+}
+
+function sourceComponentMarkerKeyForBlock(block: unknown) {
+  return `${sourceComponentMarkerIdForBlock(block)}\n${stableHash(block)}`;
+}
+
 function sourceComponentMarkerIdForBlock(block: unknown) {
   return `source-component-builder-${safePathPart(
     builderBlockStableId(block, stableHash(block).slice(0, 12)),
@@ -660,7 +679,10 @@ async function readableLayoutFingerprint(markdown: string) {
   return fingerprint;
 }
 
-async function expectedReadableLayoutFingerprint(blocks: unknown[]) {
+async function expectedReadableLayoutFingerprint(
+  blocks: unknown[],
+  scope: MaterialTableScope,
+) {
   const fingerprint: string[] = [];
   for (const block of blocks) {
     if (!isRecord(block)) continue;
@@ -699,6 +721,11 @@ async function expectedReadableLayoutFingerprint(blocks: unknown[]) {
       );
       continue;
     }
+    const materialTable = await readableMaterialTableHtml(block, scope);
+    if (materialTable) {
+      fingerprint.push(...(await readableLayoutFingerprint(materialTable)));
+      continue;
+    }
     if (name === "Tabbed Content") {
       const tabs = Array.isArray(options.tabs) ? options.tabs : [];
       for (const tab of tabs) {
@@ -711,7 +738,7 @@ async function expectedReadableLayoutFingerprint(blocks: unknown[]) {
             ...(await readableLayoutFingerprint(`### ${label}`)),
           );
           fingerprint.push(
-            ...(await expectedReadableLayoutFingerprint(content)),
+            ...(await expectedReadableLayoutFingerprint(content, scope)),
           );
         }
       }
@@ -719,7 +746,12 @@ async function expectedReadableLayoutFingerprint(blocks: unknown[]) {
     }
     const children = childBlocks(block);
     if (shouldReadThroughBuilderChildren(name) && children.length) {
-      fingerprint.push(...(await expectedReadableLayoutFingerprint(children)));
+      fingerprint.push(
+        ...(await expectedReadableLayoutFingerprint(children, {
+          ...scope,
+          insideReadThrough: true,
+        })),
+      );
       continue;
     }
     fingerprint.push(`source:${sourceComponentMarkerIdForBlock(block)}`);
@@ -1147,6 +1179,7 @@ interface BlocksToMdxContext {
   files: Record<string, string>;
   warnings: string[];
   emitReferencedEntry: (entry: BuilderContentEntry) => Promise<string>;
+  insideReadThrough?: boolean;
 }
 
 async function builderBlocksToMdxBody(
@@ -1369,6 +1402,12 @@ async function builderBlockToReadableMdx(
     return builderVideoMdx(options);
   }
 
+  const materialTable = await readableMaterialTableHtml(block, {
+    locked: new Set(),
+    insideReadThrough: ctx.insideReadThrough ?? false,
+  });
+  if (materialTable) return materialTable;
+
   if (name === "Tabbed Content") {
     const tabs = Array.isArray(options.tabs) ? options.tabs : [];
     const convertedTabs = await Promise.all(
@@ -1390,7 +1429,10 @@ async function builderBlockToReadableMdx(
 
   const children = childBlocks(block);
   if (shouldReadThroughBuilderChildren(name) && children.length) {
-    const childBody = await builderBlocksToReadableMdxBody(children, ctx);
+    const childBody = await builderBlocksToReadableMdxBody(children, {
+      ...ctx,
+      insideReadThrough: true,
+    });
     if (childBody) return childBody;
   }
 
@@ -1487,7 +1529,14 @@ function codeFence(code: string, language: string) {
 }
 
 interface ReadableEditableSegment {
-  kind: "text" | "table" | "code" | "image" | "video" | "tab-label";
+  kind:
+    | "text"
+    | "table"
+    | "material-table"
+    | "code"
+    | "image"
+    | "video"
+    | "tab-label";
   block: Record<string, unknown>;
   baseline: string;
 }
@@ -1500,8 +1549,9 @@ function readableCodeBlockMarkdown(options: Record<string, unknown>) {
   return code ? `${fence}${language}\n${code}\n${fence}` : "";
 }
 
-function collectReadableEditableSegments(
+async function collectReadableEditableSegments(
   blocks: unknown[],
+  scope: MaterialTableScope,
   segments: ReadableEditableSegment[] = [],
 ) {
   for (const block of blocks) {
@@ -1532,6 +1582,11 @@ function collectReadableEditableSegments(
       if (baseline) segments.push({ kind: "video", block, baseline });
       continue;
     }
+    const materialTable = await readableMaterialTableHtml(block, scope);
+    if (materialTable) {
+      segments.push({ kind: "material-table", block, baseline: materialTable });
+      continue;
+    }
     if (name === "Tabbed Content") {
       const tabs = Array.isArray(options.tabs) ? options.tabs : [];
       for (let index = 0; index < tabs.length; index += 1) {
@@ -1550,12 +1605,16 @@ function collectReadableEditableSegments(
           block: tabRecord,
           baseline: `### ${label}`,
         });
-        collectReadableEditableSegments(content, segments);
+        await collectReadableEditableSegments(content, scope, segments);
       }
       continue;
     }
     if (shouldReadThroughBuilderChildren(name)) {
-      collectReadableEditableSegments(childBlocks(block), segments);
+      await collectReadableEditableSegments(
+        childBlocks(block),
+        { ...scope, insideReadThrough: true },
+        segments,
+      );
     }
   }
   return segments;
@@ -1591,9 +1650,10 @@ function builderBlockHasReadableOutput(block: unknown): boolean {
     : true;
 }
 
-function countExpectedReadableSourceComponentMarkers(
+async function countExpectedReadableSourceComponentMarkers(
   blocks: unknown[],
-): number {
+  scope: MaterialTableScope,
+): Promise<number> {
   let count = 0;
   for (const block of blocks) {
     if (!isRecord(block)) continue;
@@ -1603,7 +1663,8 @@ function countExpectedReadableSourceComponentMarkers(
       name === "Code Block" ||
       name === "Blog Code Block" ||
       name === "Image" ||
-      name === "Video"
+      name === "Video" ||
+      (await readableMaterialTableHtml(block, scope))
     ) {
       continue;
     }
@@ -1613,7 +1674,10 @@ function countExpectedReadableSourceComponentMarkers(
       for (const tab of tabs) {
         const content =
           isRecord(tab) && Array.isArray(tab.content) ? tab.content : [];
-        count += countExpectedReadableSourceComponentMarkers(content);
+        count += await countExpectedReadableSourceComponentMarkers(
+          content,
+          scope,
+        );
       }
       continue;
     }
@@ -1623,7 +1687,10 @@ function countExpectedReadableSourceComponentMarkers(
       children.length &&
       children.some(builderBlockHasReadableOutput)
     ) {
-      count += countExpectedReadableSourceComponentMarkers(children);
+      count += await countExpectedReadableSourceComponentMarkers(children, {
+        ...scope,
+        insideReadThrough: true,
+      });
       continue;
     }
     count += 1;
@@ -1640,9 +1707,13 @@ async function mergeReadableBodyToBuilderBlocks(args: {
     args.losslessContent,
     args.sidecars,
   );
-  const segments = collectReadableEditableSegments(baselineBlocks);
+  const scope: MaterialTableScope = {
+    locked: await readableSourceComponentMarkerKeys(args.localContent),
+    insideReadThrough: false,
+  };
+  const segments = await collectReadableEditableSegments(baselineBlocks, scope);
   const expectedSourceMarkerCount =
-    countExpectedReadableSourceComponentMarkers(baselineBlocks);
+    await countExpectedReadableSourceComponentMarkers(baselineBlocks, scope);
   const currentSourceMarkerCount = await countReadableSourceComponentMarkers(
     args.localContent,
   );
@@ -1665,7 +1736,7 @@ async function mergeReadableBodyToBuilderBlocks(args: {
     };
   }
   const [expectedLayout, currentLayout] = await Promise.all([
-    expectedReadableLayoutFingerprint(baselineBlocks),
+    expectedReadableLayoutFingerprint(baselineBlocks, scope),
     readableLayoutFingerprint(args.localContent),
   ]);
   if (expectedLayout.join("\n") !== currentLayout.join("\n")) {
@@ -1762,6 +1833,22 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       if (table === (await contentLineBreaksAsMdx(segment.baseline))) continue;
       const options = ensureComponentOptions(segment.block, "Text");
       options.text = table;
+    } else if (segment.kind === "material-table") {
+      const next = await materialTableFromReadableTable(nextMarkdown);
+      if (!next) {
+        return {
+          blocks: null,
+          warnings: [
+            "Readable Builder table changed into unsupported markup; keep it as a Content table with a header row before pushing.",
+          ],
+        };
+      }
+      const current = materialTableContent(segment.block);
+      if (current && sameMaterialTableContent(next, current)) continue;
+      const rebuilt = materialTableOptions(segment.block, next);
+      const options = ensureComponentOptions(segment.block, "Material Table");
+      Object.keys(options).forEach((key) => delete options[key]);
+      Object.assign(options, rebuilt);
     } else if (segment.kind === "image") {
       const options = ensureComponentOptions(segment.block, "Image");
       const image = parseMarkdownImage(nextMarkdown);
@@ -2622,6 +2709,321 @@ function freshMaterialTableBlock(
         marginTop: "20px",
       },
     },
+  };
+}
+
+interface MaterialTableContent {
+  labels: string[];
+  rows: string[][];
+}
+
+interface MaterialTableScope {
+  locked: ReadonlySet<string>;
+  insideReadThrough: boolean;
+}
+
+function isBuilderElementV2(value: Record<string, unknown>) {
+  return (
+    value["@type"] === "@builder.io/sdk:Element" &&
+    value["@version"] === 2 &&
+    typeof value.id === "string"
+  );
+}
+
+const MATERIAL_TABLE_CELL_MARKS: Partial<
+  Record<string, { open: string; close: string }>
+> = {
+  strong: { open: "**", close: "**" },
+  em: { open: "*", close: "*" },
+  s: { open: "~~", close: "~~" },
+  u: { open: '<span underline="true">', close: "</span>" },
+};
+
+const MATERIAL_TABLE_TEXT_ENTITY = /&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i;
+
+function hasOnlyKeys(record: Record<string, unknown>, keys: readonly string[]) {
+  return Object.keys(record).every((key) => keys.includes(key));
+}
+
+function materialTableCellText(column: unknown) {
+  if (!isRecord(column) || !hasOnlyKeys(column, ["content"])) return null;
+  const content = Array.isArray(column.content) ? column.content : [];
+  const cell: unknown = content.length === 1 ? content[0] : undefined;
+  if (
+    !isRecord(cell) ||
+    !hasOnlyKeys(cell, ["@type", "@version", "id", "component"]) ||
+    !isBuilderElementV2(cell)
+  ) {
+    return null;
+  }
+  const component = isRecord(cell.component) ? cell.component : null;
+  if (
+    component?.name !== "Text" ||
+    !hasOnlyKeys(component, ["name", "options", "isRSC"]) ||
+    (component.isRSC ?? null) !== null
+  ) {
+    return null;
+  }
+  const options = isRecord(component.options) ? component.options : null;
+  return options &&
+    hasOnlyKeys(options, ["text"]) &&
+    typeof options.text === "string"
+    ? options.text
+    : null;
+}
+
+function materialTableContent(block: unknown): MaterialTableContent | null {
+  if (
+    !isRecord(block) ||
+    !isBuilderElementV2(block) ||
+    componentName(block) !== "Material Table" ||
+    childBlocks(block).length
+  ) {
+    return null;
+  }
+  const options = componentOptions(block);
+  if (
+    !hasOnlyKeys(options, ["headColumns", "bodyRows", "density"]) ||
+    options.density !== "comfortable" ||
+    !Array.isArray(options.headColumns) ||
+    !Array.isArray(options.bodyRows)
+  ) {
+    return null;
+  }
+  const labels: string[] = [];
+  for (const column of options.headColumns) {
+    if (
+      !isRecord(column) ||
+      !hasOnlyKeys(column, ["label"]) ||
+      typeof column.label !== "string"
+    ) {
+      return null;
+    }
+    labels.push(column.label);
+  }
+  if (!labels.length) return null;
+  const rows: string[][] = [];
+  for (const row of options.bodyRows) {
+    const columns =
+      isRecord(row) &&
+      hasOnlyKeys(row, ["columns"]) &&
+      Array.isArray(row.columns)
+        ? row.columns
+        : null;
+    if (!columns || columns.length !== labels.length) return null;
+    const cells: string[] = [];
+    for (const column of columns) {
+      const text = materialTableCellText(column);
+      if (text === null) return null;
+      cells.push(text);
+    }
+    rows.push(cells);
+  }
+  return { labels, rows };
+}
+
+function sameMaterialTableContent(
+  left: MaterialTableContent,
+  right: MaterialTableContent,
+) {
+  return stableStringify(left) === stableStringify(right);
+}
+
+function materialTableTextMarkdown(text: string, escapeUnderscore: boolean) {
+  if (/[\r\n]/.test(text) || MATERIAL_TABLE_TEXT_ENTITY.test(text)) {
+    return null;
+  }
+  return text.replace(
+    escapeUnderscore ? /[\\*~`$[\]<>{}|^_]/g : /[\\*~`$[\]<>{}|^]/g,
+    "\\$&",
+  );
+}
+
+function materialTableCodeMarkdown(code: string) {
+  if (/[\r\n]/.test(code)) return null;
+  const longestRun = Math.max(
+    0,
+    ...(code.match(/`+/g) ?? []).map((run) => run.length),
+  );
+  const fence = "`".repeat(longestRun + 1);
+  const padded = /^[` ]|[` ]$/.test(code) ? ` ${code} ` : code;
+  return `${fence}${padded}${fence}`;
+}
+
+function materialTableCellMarkdown(html: string, escapeUnderscore: boolean) {
+  const inner = /^<p>([^\n]*)<\/p>$/.exec(html)?.[1];
+  if (inner === undefined) return null;
+  const tags = /<(\/?)([a-z]+)((?:\s+[a-z-]+="[^"<>]*")*)\s*>/gi;
+  const open: Array<{ tag: string; close: string }> = [];
+  let markdown = "";
+  let cursor = 0;
+  for (let match = tags.exec(inner); match; match = tags.exec(inner)) {
+    const text = materialTableTextMarkdown(
+      decodeHtmlEntities(inner.slice(cursor, match.index)),
+      escapeUnderscore,
+    );
+    if (text === null) return null;
+    markdown += text;
+    cursor = tags.lastIndex;
+    const tag = match[2].toLowerCase();
+    const attributes = match[3].trim();
+    if (match[1]) {
+      const opened = open.pop();
+      if (!opened || opened.tag !== tag || attributes) return null;
+      markdown += opened.close;
+      continue;
+    }
+    if (tag === "br" && !attributes) {
+      markdown += "<br>";
+      continue;
+    }
+    if (tag === "code" && !attributes) {
+      const end = inner.indexOf("</code>", cursor);
+      const code =
+        end === -1
+          ? null
+          : materialTableCodeMarkdown(
+              decodeHtmlEntities(inner.slice(cursor, end)),
+            );
+      if (code === null) return null;
+      markdown += code;
+      cursor = end + "</code>".length;
+      tags.lastIndex = cursor;
+      continue;
+    }
+    const href = /^href="([^"]*)"$/.exec(attributes)?.[1];
+    if (tag === "a" && href !== undefined) {
+      markdown += "[";
+      open.push({ tag, close: `](${decodeHtmlEntities(href)})` });
+      continue;
+    }
+    const mark = MATERIAL_TABLE_CELL_MARKS[tag];
+    if (!mark || attributes) return null;
+    markdown += mark.open;
+    open.push({ tag, close: mark.close });
+  }
+  const rest = materialTableTextMarkdown(
+    decodeHtmlEntities(inner.slice(cursor)),
+    escapeUnderscore,
+  );
+  return rest === null || open.length ? null : markdown + rest;
+}
+
+function readableMaterialTableRows(
+  content: MaterialTableContent,
+  escapeUnderscore: boolean,
+) {
+  const rows: string[][] = [];
+  for (const [rowIndex, cells] of [content.labels, ...content.rows].entries()) {
+    const row: string[] = [];
+    for (const cell of cells) {
+      const markdown =
+        rowIndex === 0
+          ? materialTableTextMarkdown(cell, escapeUnderscore)
+          : materialTableCellMarkdown(cell, escapeUnderscore);
+      if (markdown === null) return null;
+      row.push(markdown);
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+
+async function materialTableFromReadableTable(markdown: string) {
+  try {
+    const body = await contentLineBreaksAsMdx(markdown.trim());
+    const children = (await parseMdxRoot(body)).children ?? [];
+    const node = children.length === 1 ? children[0] : undefined;
+    if (node?.name !== "table" || !hasContentTableHeaderRow(node)) return null;
+    return materialTableContent(
+      freshMaterialTableBlock(body, node, nodeSlice(body, node)),
+    );
+  } catch {
+    return null;
+  }
+}
+
+async function writesMaterialTable(
+  markdown: string,
+  content: MaterialTableContent,
+) {
+  const written = await materialTableFromReadableTable(markdown);
+  return written !== null && sameMaterialTableContent(written, content);
+}
+
+async function readableMaterialTableHtml(
+  block: unknown,
+  scope: MaterialTableScope,
+) {
+  const content = materialTableContent(block);
+  if (
+    !content ||
+    scope.insideReadThrough ||
+    scope.locked.has(sourceComponentMarkerKeyForBlock(block))
+  ) {
+    return null;
+  }
+  for (const escapeUnderscore of [false, true]) {
+    const rows = readableMaterialTableRows(content, escapeUnderscore);
+    if (!rows) continue;
+    const table = [
+      '<table header-row="true">',
+      ...rows.flatMap((cells) => [
+        "<tr>",
+        ...cells.map((cell) => `<td>${cell}</td>`),
+        "</tr>",
+      ]),
+      "</table>",
+    ].join("\n");
+    if (
+      (await writesMaterialTable(table, content)) &&
+      (await writesMaterialTable(docToNfm(nfmToDoc(table)), content))
+    ) {
+      return table;
+    }
+  }
+  return null;
+}
+
+function materialTableCellId(
+  block: Record<string, unknown>,
+  rowIndex: number,
+  columnIndex: number,
+) {
+  const rows: unknown = componentOptions(block).bodyRows;
+  const row: unknown = Array.isArray(rows) ? itemAt(rows, rowIndex) : undefined;
+  const column: unknown =
+    isRecord(row) && Array.isArray(row.columns)
+      ? itemAt(row.columns, columnIndex)
+      : undefined;
+  const cell: unknown =
+    isRecord(column) && Array.isArray(column.content)
+      ? itemAt(column.content, 0)
+      : undefined;
+  if (isRecord(cell) && typeof cell.id === "string") return cell.id;
+  const blockId = typeof block.id === "string" ? block.id : "";
+  return `builder-mdx-cell-${stableHash(`${blockId}:${rowIndex}:${columnIndex}`).slice(0, 16)}`;
+}
+
+function materialTableOptions(
+  block: Record<string, unknown>,
+  content: MaterialTableContent,
+) {
+  return {
+    headColumns: content.labels.map((label) => ({ label })),
+    bodyRows: content.rows.map((cells, rowIndex) => ({
+      columns: cells.map((text, columnIndex) => ({
+        content: [
+          {
+            "@type": "@builder.io/sdk:Element",
+            "@version": 2,
+            id: materialTableCellId(block, rowIndex, columnIndex),
+            component: { name: "Text", options: { text } },
+          },
+        ],
+      })),
+    })),
+    density: "comfortable",
   };
 }
 
