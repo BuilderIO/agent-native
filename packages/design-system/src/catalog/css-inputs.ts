@@ -546,3 +546,26 @@ export const inputCssInputs = {
       "Fill of a surface field, for one that sits on a surface the default fill would not stand out from.",
   },
 } as const satisfies CssInputs;
+
+export const commentPeekCssInputs = {
+  "--comment-peek-pin-width": {
+    fallback: "var(--_pin-h)",
+    description:
+      "The pin's rendered width, so the closed frame is exactly the pin.",
+  },
+  "--comment-peek-pin-height": {
+    fallback: "calc(var(--control-height-3) + var(--space-1))",
+    description:
+      "The pin's rendered height, so the closed frame is exactly the pin.",
+  },
+  "--comment-peek-width": {
+    fallback: "var(--_pin-w)",
+    description:
+      "Width the open frame grows to; the component measures it from its content.",
+  },
+  "--comment-peek-height": {
+    fallback: "var(--_pin-h)",
+    description:
+      "Height the open frame grows to; the component measures it from its content.",
+  },
+} as const satisfies CssInputs;
