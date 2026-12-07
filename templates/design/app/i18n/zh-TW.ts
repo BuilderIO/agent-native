@@ -1631,6 +1631,7 @@ export default {
         detach: "卸離權杖",
         primitives: "{{group}}原始權杖",
         loading: "正在載入權杖…",
+        empty: "此欄位尚無權杖",
       },
     },
     import: {

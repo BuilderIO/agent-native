@@ -1382,6 +1382,7 @@ export default {
         detach: "分离令牌",
         primitives: "{{group}}原始令牌",
         loading: "正在加载令牌…",
+        empty: "该字段暂无令牌",
       },
     },
     import: {

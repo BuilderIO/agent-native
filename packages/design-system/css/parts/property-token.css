@@ -35,6 +35,10 @@
   .property-token-field:not([data-bound]) > .select-trigger .select-icon {
     display: none;
   }
+  .property-token-combobox[data-bound] .input-control {
+    color: var(--fg-brand);
+    text-overflow: ellipsis;
+  }
   .property-token-prefix {
     display: inline-flex;
     color: var(--fg-muted);

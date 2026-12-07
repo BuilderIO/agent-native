@@ -1425,6 +1425,7 @@ export default {
         detach: "Desvincular token",
         primitives: "Primitivos de {{group}}",
         loading: "Carregando tokens…",
+        empty: "Nenhum token para este campo ainda",
       },
     },
     import: {

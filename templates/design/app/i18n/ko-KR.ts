@@ -1407,6 +1407,7 @@ export default {
         detach: "토큰 분리",
         primitives: "{{group}} 프리미티브",
         loading: "토큰 불러오는 중…",
+        empty: "이 필드에 대한 토큰이 아직 없습니다",
       },
     },
     import: {

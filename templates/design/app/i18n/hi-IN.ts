@@ -1403,6 +1403,7 @@ export default {
         detach: "टोकन अलग करें",
         primitives: "{{group}} प्रिमिटिव",
         loading: "टोकन लोड हो रहे हैं…",
+        empty: "इस फ़ील्ड के लिए अभी कोई टोकन नहीं है",
       },
     },
     import: {
