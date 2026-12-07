@@ -213,3 +213,34 @@ describe("design image generation instructions", () => {
     expect(frontmatter).toMatch(/vector/i);
   });
 });
+
+describe("design image generation instructions", () => {
+  const skillImagery = designGenerationSkill.slice(
+    designGenerationSkill.indexOf("## Imagery"),
+  );
+
+  it.each([
+    ["agent chat system prompt", agentChatSource],
+    ["design-generation skill imagery section", skillImagery],
+  ])("keeps discovery, fallback, and placement rules in the %s", (_s, text) => {
+    expect(text).toContain("discover one with");
+    expect(text).toMatch(
+      /only (say|report) image generation (is )?unavailable if\s+neither/i,
+    );
+    expect(text).toContain("insert-asset");
+    expect(text).toContain("generate-image");
+    expect(text).toContain("generate-asset");
+    expect(text).not.toContain("ordinary chat");
+  });
+
+  it("separates photographic imagery from utility UI and vector art", () => {
+    expect(agentChatSource).toContain("commission as raster art");
+    expect(agentChatSource).toContain("simple vector illustrations as SVG/CSS");
+    expect(agentChatSource).toContain("do not force imagery onto every screen");
+    expect(skillImagery).toContain("commission as raster art");
+    expect(skillImagery).toContain("simple vector illustrations");
+    expect(skillImagery).toContain("Do not force imagery onto every screen");
+    expect(skillImagery).toContain('callerAppId: "design"');
+    expect(skillImagery).not.toContain("do not try to reach");
+  });
+});

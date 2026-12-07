@@ -1088,19 +1088,23 @@ for elements entering, `ease-in` for elements leaving. Animate only
 
 ## Imagery
 
-Generate real images for anything a real product would photograph or
-illustrate: hero backgrounds, product shots, portraits/avatars, testimonial
-photos, marketing/editorial imagery. Don't generate images for utility UI —
-icons, data tables, form chrome, and dashboard widgets should stay as
-tokened SVG/CSS, not photos.
+Generate real images for content a real product would photograph or
+commission as raster art: hero backgrounds, product shots, portraits/avatars,
+testimonial photos, marketing/editorial imagery, and any imagery the user asks
+for or the brief clearly calls for. Keep utility UI (icons, charts, data
+tables, form chrome, dashboard widgets, logos) and simple vector illustrations
+as tokened SVG/CSS. Do not force imagery onto every screen, and never replace
+requested imagery with SVG.
 
-- **Use the Assets generation tool** (`generate-asset`, or `insert-asset` once
-  an asset is chosen) instead of `<img>` placeholder URLs or colored-div
-  stand-ins — for raster generation, restyling, or editing existing
-  screenshots/photos. Always pass `callerAppId: "design"`. If no Assets MCP
-  tool is available, Assets is not connected for this organization: say so
-  (an org owner or admin can run `connect-assets-mcp`) and do not try to reach
-  another app. If the user attached an image, use its hosted chat-attachment
+- **Use an image generation tool** (Design `generate-image` or Assets
+  `generate-asset`, or `insert-asset` once an asset is chosen) instead of
+  `<img>` placeholder URLs or colored-div stand-ins — for raster generation,
+  restyling, or editing existing screenshots/photos. Always pass
+  `callerAppId: "design"` to Assets. If neither tool is directly callable,
+  discover one with `tool-search`; only report image generation unavailable if
+  neither can be discovered. When Assets itself is absent, an org owner or
+  admin can run `connect-assets-mcp`, but still try Design `generate-image`.
+  If the user attached an image, use its hosted chat-attachment
   URL or call `upload-image` to create one before passing it to Assets. If no
   image/upload provider is configured, say that specific setup is needed and
   continue any non-image Design work separately.
