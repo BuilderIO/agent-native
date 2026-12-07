@@ -219,7 +219,7 @@ function TokenCombobox({
   );
   const libraries = useMemo(() => tokenLibraries(tokens ?? []), [tokens]);
   const propertyName = props.ariaLabel ?? props.label;
-  const createType = binding.accepts[0];
+  const createType = binding.accepts.at(0);
 
   const track = useTrackUndoableEdit();
 
@@ -256,13 +256,13 @@ function TokenCombobox({
       });
       return;
     }
-    let applied = false;
+    const outcome = { applied: false };
     const edit = track(() => {
-      applied = commit(
+      outcome.applied = commit(
         patches.map((patch) => ({ ...patch, styles: patch.styles ?? {} })),
       );
     });
-    if (!applied) {
+    if (!outcome.applied) {
       toast.add({
         type: "error",
         title: t("designEditor.tokens.field.detachFailed"),
@@ -303,7 +303,7 @@ function TokenCombobox({
           ...(library.source ? { source: library.source } : {}),
         },
       ],
-    })) as { resolvedCssVars?: Record<string, string> };
+    })) as { resolvedCssVars?: Record<string, string> } | undefined;
     if (result?.resolvedCssVars) {
       inspector.onTokensApplied?.(result.resolvedCssVars);
     }

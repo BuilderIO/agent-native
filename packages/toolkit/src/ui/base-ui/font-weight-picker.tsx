@@ -200,7 +200,7 @@ export function FontWeightPicker({
       setActive(next);
       document
         .getElementById(`${listId}-${next}`)
-        ?.scrollIntoView?.({ block: "nearest" });
+        ?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter" || event.key === " ") {
       const row = highlighted >= 0 ? rows[highlighted] : undefined;
       if (row) {
