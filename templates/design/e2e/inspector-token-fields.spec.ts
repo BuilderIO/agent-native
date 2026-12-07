@@ -104,7 +104,10 @@ test("an em line height shows as its percentage and a typed bare number is px", 
 }) => {
   const designId = await openScreen(app);
   await selectLayer(app, "copy");
-  const lineHeight = page.getByRole("combobox", { name: "Line Height" });
+  const lineHeight = page.getByRole("combobox", {
+    name: "Line Height",
+    exact: true,
+  });
   await expect(lineHeight).toHaveValue("125%");
 
   await lineHeight.fill("30");
