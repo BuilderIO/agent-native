@@ -3,6 +3,7 @@
 import { planDocReconcile } from "@agent-native/toolkit/editor";
 import {
   BLOCK_IDENTITY_ATTR,
+  BLOCK_IDENTITY_NODE_TYPES,
   blockIdentityIdOf,
 } from "@shared/block-identity-ids";
 import { docToNfm, nfmToDoc } from "@shared/nfm";
@@ -351,5 +352,92 @@ describe("a saved body read for a merge", () => {
       ),
     );
     expect(idsOf(plan.mergedDoc).slice(0, 2)).toEqual(["block_a", "block_p"]);
+  });
+
+  describe("in a toggle", () => {
+    const TOGGLE = [
+      "<details open>",
+      "<summary>Plan</summary>",
+      "\tApples ripen.",
+      "\tPears bruise.",
+      "\tPlums fall.",
+      "</details>",
+    ].join("\n");
+
+    function stampEvery(target: Editor) {
+      const { shape } = editorDocBlockIds(target.state.doc);
+      const idsByPath = Object.fromEntries(
+        blockPlaces(target.state.doc)
+          .filter(({ node }) =>
+            BLOCK_IDENTITY_NODE_TYPES.includes(node.type.name),
+          )
+          .map(({ path }) => [path, `block_${path}`]),
+      );
+      expect(Object.keys(idsByPath).length).toBeGreaterThan(1);
+      expect(stampBlockIdentityIds(target, { shape, idsByPath })).toBe(
+        "stamped",
+      );
+    }
+
+    function typeAfter(target: Editor, text: string, typed: string) {
+      const ends: number[] = [];
+      target.state.doc.descendants((node, pos) => {
+        if (node.isTextblock && node.textContent === text) {
+          ends.push(pos + node.nodeSize - 1);
+        }
+      });
+      const end = ends.at(0);
+      if (end === undefined) {
+        throw new Error(`Expected a block reading ${text}`);
+      }
+      target.view.dispatch(target.state.tr.insertText(typed, end));
+    }
+
+    function heldIds(doc: PMNode) {
+      const ids: string[] = [];
+      doc.descendants((node) => {
+        const id = blockIdentityIdOf(node);
+        if (id) ids.push(id);
+      });
+      return ids;
+    }
+
+    it("takes the toggle's ID when typing changed a block inside it", () => {
+      const target = open(TOGGLE);
+      stampEvery(target);
+      typeAfter(target, "Apples ripen.", "!");
+
+      const live = heldIds(target.state.doc);
+      const base = heldIds(parse(target, TOGGLE));
+
+      expect(base).toEqual(live.filter((id) => id !== "block_0.0"));
+    });
+
+    it("lets another writer's change merge beside typing in it", () => {
+      const target = open(TOGGLE);
+      stampEvery(target);
+      typeAfter(target, "Apples ripen.", "!");
+
+      const plan = planDocReconcile(
+        target.state.doc,
+        parse(target, TOGGLE),
+        parse(target, TOGGLE.replace("Plums fall.", "Plums fall in June.")),
+        { overlapPolicy: "prefer-live" },
+      );
+
+      expect(plan.status).toBe("applied");
+      if (plan.status !== "applied") return;
+      expect(plan.setAside).toBe(0);
+      expect(docToNfm(plan.mergedDoc.toJSON())).toBe(
+        docToNfm(
+          nfmToDoc(
+            TOGGLE.replace("Apples ripen.", "Apples ripen.!").replace(
+              "Plums fall.",
+              "Plums fall in June.",
+            ),
+          ),
+        ),
+      );
+    });
   });
 });
