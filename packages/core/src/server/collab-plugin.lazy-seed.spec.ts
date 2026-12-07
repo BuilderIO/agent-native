@@ -437,6 +437,29 @@ describe("collab lazy source seeding", () => {
     expect(mocks.getCollabState).not.toHaveBeenCalled();
   });
 
+  it("rethrows a connection-like error with no database provenance", async () => {
+    const error = new Error("Connection terminated unexpectedly");
+    mocks.resolveAccess.mockRejectedValue(error);
+    const handler = await mountCollabHandler({
+      access: {
+        mode: "resource",
+        resourceType: "design",
+        resolveResourceId: () => "design-1",
+      },
+    });
+    const event = makeEvent();
+
+    await expect(handler(event)).rejects.toBe(error);
+
+    expect(mocks.captureError).not.toHaveBeenCalled();
+    expect(mocks.setResponseHeader).not.toHaveBeenCalledWith(
+      event,
+      "Retry-After",
+      expect.anything(),
+    );
+    expect(mocks.getCollabState).not.toHaveBeenCalled();
+  });
+
   it("allows viewers to post resource awareness within the payload limit", async () => {
     mocks.resolveAccess.mockResolvedValue({
       resource: { ownerEmail: "owner@example.com", orgId: "org-1" },
