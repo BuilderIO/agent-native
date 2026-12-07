@@ -27,6 +27,48 @@ export const ACTION_EXECUTION_KEY = Symbol.for(
   "agent-native.action.executionKey",
 );
 
+/** A deploy build's lazy entry, and every copy of it, links to its loader. */
+export const LAZY_ACTION_ENTRY = Symbol.for(
+  "@agent-native/core.lazy-action-entry",
+);
+
+/** A lazy entry's schema stand-in answers this with the loaded schema. */
+export const LAZY_SCHEMA_TARGET = Symbol.for(
+  "@agent-native/core.lazy-schema-target",
+);
+
+/** `schema`, or the loaded schema a lazy entry's stand-in stands for. */
+export function resolvedActionSchema<T>(schema: T): T {
+  const target =
+    schema !== null && typeof schema === "object"
+      ? (schema as { [LAZY_SCHEMA_TARGET]?: unknown })[LAZY_SCHEMA_TARGET]
+      : undefined;
+  return (target ?? schema) as T;
+}
+
+export interface LazyActionLink {
+  readonly entry: object | undefined;
+}
+
+function lazyActionLink(entry: object): LazyActionLink | undefined {
+  return (entry as { [LAZY_ACTION_ENTRY]?: LazyActionLink })[LAZY_ACTION_ENTRY];
+}
+
+/**
+ * The key of the action `entry` runs. A lazy entry is built from JSON, which
+ * cannot carry the key, so it answers with the loaded action's key, and has
+ * none until that loads.
+ */
+export function actionExecutionKey(entry: object): object | undefined {
+  const own = (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY];
+  if (own !== null && typeof own === "object") return own;
+  const loaded = lazyActionLink(entry)?.entry as
+    | Record<symbol, unknown>
+    | undefined;
+  const key = loaded?.[ACTION_EXECUTION_KEY];
+  return key !== null && typeof key === "object" ? key : undefined;
+}
+
 export type ActionExecutionRun = (
   args: any,
   ctx?: ActionRunContext,

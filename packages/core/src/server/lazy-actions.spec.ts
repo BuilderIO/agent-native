@@ -1,9 +1,23 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
-import { defineAction } from "../action.js";
+import {
+  actionCallIntent,
+  runPreparedActionCall,
+  defineAction,
+  invocationEffect,
+  NoWriteError,
+  preparedCallIsFor,
+  runActionWithExecutionOutcome,
+  type ActionExecutionOutcome,
+} from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
+import {
+  UnusableSchemaError,
+  usableInputSchema,
+} from "../json-schema/unusable-schema.js";
 import { loadActionsFromStaticRegistry } from "./action-discovery.js";
+import { deployedAction } from "./lazy-actions.harness.js";
 import {
   ensureActionEntryLoaded,
   LazyActionNotLoadedError,
@@ -142,4 +156,134 @@ describe("lazy action entries", () => {
 
     expect(() => serializeLazyActionManifest(entry)).toThrow(/class instance/);
   });
+
+  it("refuses to serialize a symbol property the manifest would drop", () => {
+    const entry = {
+      tool: { description: "x", parameters: { type: "object" } },
+      run: async () => null,
+      [Symbol("app.marker")]: true,
+    } as unknown as ActionEntry;
+
+    expect(() => serializeLazyActionManifest(entry)).toThrow(/app\.marker/);
+  });
+
+  it("serializes a defined action, whose identity loads with it", () => {
+    const { eager } = lazyRegistry();
+
+    expect(() =>
+      serializeLazyActionManifest(eager["save-note"] as ActionEntry),
+    ).not.toThrow();
+  });
+
+  it("classifies a refusal of a loaded entry by the action's own frame", async () => {
+    const action = defineAction({
+      description: "Patch",
+      schema: z.object({ id: z.string() }),
+      run: async () => {
+        throw new NoWriteError("found no matches");
+      },
+    });
+    const entry = deployedAction("patch", { default: action });
+    await ensureActionEntryLoaded(entry);
+    const outcome: ActionExecutionOutcome = { refused: false };
+
+    const error = await runActionWithExecutionOutcome(
+      entry.run,
+      { id: "a" },
+      { caller: "tool", actionName: "patch" },
+      outcome,
+      entry,
+    ).catch((thrown: unknown) => thrown);
+
+    expect(error).toBeInstanceOf(NoWriteError);
+    expect(invocationEffect(entry, outcome, { failed: { error } })).toEqual({
+      effect: "none",
+      changed: false,
+    });
+  });
+
+  it("prepares a call of a loaded entry for its action", async () => {
+    const { entry } = lazyRegistry();
+    await ensureActionEntryLoaded(entry);
+
+    const prepared = await actionCallIntent(entry, { title: "Plan" });
+
+    expect(prepared.valid).toBe(true);
+    expect(prepared.valid && preparedCallIsFor(prepared, entry)).toBe(true);
+  });
+
+  const unadvertisable = () =>
+    defineAction({
+      description: "Unadvertisable",
+      schema: {
+        "~standard": {
+          version: 1,
+          vendor: "test",
+          validate: (value: unknown) => ({ value }),
+          jsonSchema: {
+            input: () => ({
+              type: "object",
+              properties: { x: { const: "x", enum: [1] } },
+            }),
+          },
+        },
+      } as never,
+      run: async () => "ok",
+    });
+
+  it.each([
+    ["before it loads", false, false],
+    ["after it loads", true, false],
+    ["through a copy taken before it loads", true, true],
+  ])(
+    "leaves out of tool lists an action whose schema cannot be advertised, %s",
+    async (_case, load, copy) => {
+      const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        const standIn = deployedAction("action", { default: unadvertisable() });
+        const entry = copy ? { ...standIn } : standIn;
+        if (load) await ensureActionEntryLoaded(entry);
+
+        expect(
+          usableInputSchema(entry, (parameters) => parameters),
+        ).toBeInstanceOf(UnusableSchemaError);
+      } finally {
+        errors.mockRestore();
+      }
+    },
+  );
+
+  it.each([
+    ["the entry", false],
+    ["a copy taken before it loads", true],
+  ])(
+    "validates a prepared call's arguments once, through %s",
+    async (_case, copy) => {
+      let parses = 0;
+      const standIn = deployedAction("action", {
+        default: defineAction({
+          description: "Count",
+          schema: z.object({
+            n: z.number().transform((value) => {
+              parses += 1;
+              return value + 1;
+            }),
+          }),
+          run: async ({ n }) => ({ n }),
+        }),
+      });
+      const entry = copy ? { ...standIn } : standIn;
+      await ensureActionEntryLoaded(entry);
+
+      const prepared = await actionCallIntent(entry, { n: 1 });
+      const result = await runPreparedActionCall(
+        entry as never,
+        prepared as never,
+        { caller: "tool", actionName: "count" },
+      );
+
+      expect(result).toEqual({ n: 2 });
+      expect(parses).toBe(1);
+    },
+  );
 });

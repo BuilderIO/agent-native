@@ -1,9 +1,20 @@
+import {
+  ACTION_EXECUTION_KEY,
+  LAZY_ACTION_ENTRY,
+  LAZY_SCHEMA_TARGET,
+  type LazyActionLink,
+} from "../action-frame.js";
 import type { ActionEntry } from "../agent/production-agent.js";
+import {
+  inputSchemaVerdictData,
+  recordInputSchemaVerdictData,
+  type InputSchemaVerdictData,
+} from "../json-schema/unusable-schema.js";
 
 const LAZY_MODULE = Symbol.for("@agent-native/core.lazy-action-module");
-const LAZY_ENTRY = Symbol.for("@agent-native/core.lazy-action-entry");
 const FUNCTION_MARKER = "__agentNativeLazyFunction";
 const SCHEMA_MARKER = "__agentNativeLazySchema";
+const VERDICT_MARKER = "__agentNativeLazyInputSchemaVerdict";
 
 const ASYNC_FUNCTION_FIELDS = new Set([
   "run",
@@ -11,6 +22,8 @@ const ASYNC_FUNCTION_FIELDS = new Set([
   "mcpNeedsApproval",
   "approvalNotice",
   "agentDiscoveryAvailable",
+  "mcpScriptWrite.reconcile",
+  "mcpScriptWrite.fence",
 ]);
 
 type Path = readonly string[];
@@ -30,7 +43,7 @@ export interface LazyActionModule {
   readonly [LAZY_MODULE]: LazyActionModuleSource;
 }
 
-interface LazyActionState {
+interface LazyActionState extends LazyActionLink {
   readonly name: string;
   readonly load: () => Promise<unknown>;
   readonly normalize: NormalizeActionModule;
@@ -79,11 +92,13 @@ export function createLazyActionEntry(
   };
   unloadedActions.add(state);
   const entry = revive(manifest, [], state) as ActionEntry;
-  return Object.assign(entry, { [LAZY_ENTRY]: state });
+  return Object.assign(entry, { [LAZY_ACTION_ENTRY]: state });
 }
 
 function lazyState(entry: object): LazyActionState | undefined {
-  return (entry as { [LAZY_ENTRY]?: LazyActionState })[LAZY_ENTRY];
+  return (entry as { [LAZY_ACTION_ENTRY]?: LazyActionState })[
+    LAZY_ACTION_ENTRY
+  ];
 }
 
 async function loadLazyAction(state: LazyActionState): Promise<ActionEntry> {
@@ -136,12 +151,20 @@ function revive(value: unknown, path: Path, state: LazyActionState): unknown {
   if (typeof value !== "object" || value === null) return value;
   if (FUNCTION_MARKER in value) return functionStub(state, path);
   if (SCHEMA_MARKER in value) return schemaStub(state, path);
-  return Object.fromEntries(
-    Object.entries(value).map(([key, item]) => [
+  const { [VERDICT_MARKER]: verdict, ...fields } = value as Record<
+    string,
+    unknown
+  >;
+  const revived = Object.fromEntries(
+    Object.entries(fields).map(([key, item]) => [
       key,
       revive(item, [...path, key], state),
     ]),
   );
+  if (verdict) {
+    recordInputSchemaVerdictData(revived, verdict as InputSchemaVerdictData);
+  }
+  return revived;
 }
 
 function callAt(
@@ -161,7 +184,7 @@ function callAt(
 }
 
 function functionStub(state: LazyActionState, path: Path) {
-  if (path.length === 1 && ASYNC_FUNCTION_FIELDS.has(path.join("."))) {
+  if (ASYNC_FUNCTION_FIELDS.has(path.join("."))) {
     return async (...args: unknown[]) =>
       callAt(state, await loadLazyAction(state), path, args);
   }
@@ -179,6 +202,7 @@ function schemaStub(state: LazyActionState, path: Path): object {
     {
       get(_target, prop) {
         const schema = real();
+        if (prop === LAZY_SCHEMA_TARGET) return schema;
         if (schema) return Reflect.get(schema, prop, schema);
         if (prop === "then" || typeof prop === "symbol") return undefined;
         throw new LazyActionNotLoadedError(state.name, [...path, prop]);
@@ -219,7 +243,12 @@ function isStandardSchema(value: object): boolean {
  * on values JSON cannot carry, so the caller can keep that action eager.
  */
 export function serializeLazyActionManifest(entry: ActionEntry): unknown {
-  return serializeValue(entry, [], new Set());
+  const manifest = serializeValue(entry, [], new Set()) as {
+    tool?: Record<string, unknown>;
+  };
+  const verdict = inputSchemaVerdictData(entry.tool);
+  if (verdict && manifest.tool) manifest.tool[VERDICT_MARKER] = verdict;
+  return manifest;
 }
 
 function serializeValue(
@@ -239,6 +268,14 @@ function serializeValue(
     return value;
   }
   if (isStandardSchema(value)) return { [SCHEMA_MARKER]: true };
+  const dropped = Object.getOwnPropertySymbols(value).find(
+    (symbol) => symbol !== ACTION_EXECUTION_KEY,
+  );
+  if (dropped) {
+    throw new Error(
+      `${path.join(".") || "the entry"} has a ${String(dropped)} property`,
+    );
+  }
   if (seen.has(value)) throw new Error(`${path.join(".")} is circular`);
   seen.add(value);
   try {
