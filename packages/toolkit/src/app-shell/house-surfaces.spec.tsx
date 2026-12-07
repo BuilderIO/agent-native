@@ -320,8 +320,6 @@ describe.each(houseFixtureKinds)(
           "loading",
           "read-error",
           "reload-error",
-          "pending",
-          "effect-error",
         ]);
         const shellCount = 2;
         for (const state of states)

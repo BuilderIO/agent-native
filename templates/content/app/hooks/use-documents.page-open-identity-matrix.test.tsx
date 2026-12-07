@@ -450,8 +450,8 @@ describe("a page-open read sent as A is never used once the session is B's", () 
       ? changes
       : changes.filter(
           (change) =>
-            change === "after the session read answered" ||
-            change === "on a routine reread that discovers B",
+            change === "while the session read is out" ||
+            change === "after the session read answered",
         )
     ).map((change) => [kind, change] as const),
   );
