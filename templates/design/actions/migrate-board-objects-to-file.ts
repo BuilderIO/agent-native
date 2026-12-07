@@ -58,6 +58,7 @@ import {
   emptyBoardHtml,
 } from "../shared/board-file.js";
 import { parseBoardObjects } from "../shared/board-objects.js";
+import { ensureCodeLayerNodeIdsInHtml } from "../shared/code-layer.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 
 const sourceFileColumns = {
@@ -69,6 +70,12 @@ const sourceFileColumns = {
   createdAt: schema.designFiles.createdAt,
   updatedAt: schema.designFiles.updatedAt,
 };
+
+function prepareBoardSeed(html: string, fileId: string) {
+  return ensureCodeLayerNodeIdsInHtml(html, {
+    source: { kind: "design-file", fileId },
+  }).content;
+}
 
 async function ensurePageBoardFile(designId: string, pageId: string) {
   const db = getDb();
@@ -93,7 +100,7 @@ async function ensurePageBoardFile(designId: string, pageId: string) {
     };
   }
   const boardFileId = nanoid();
-  const boardHtml = emptyBoardHtml();
+  const boardHtml = prepareBoardSeed(emptyBoardHtml(), boardFileId);
   const now = new Date().toISOString();
   await withDesignSourceMutationTransaction(designId, async (tx) => {
     await assertVisualEditBoardFileCount(designId, tx);
@@ -262,7 +269,7 @@ export default defineAction({
       parsed.boardFileMigrationId
         ? parsed.boardFileMigrationId
         : proposedBoardFileId;
-    const [existingBoardFile] = await db
+    const boardFiles = await db
       .select(sourceFileColumns)
       .from(schema.designFiles)
       .where(
@@ -272,8 +279,12 @@ export default defineAction({
         ),
       )
       .limit(1);
+    const existingBoardFile = boardFiles.length ? boardFiles[0] : undefined;
     const boardFileId = existingBoardFile?.id ?? reservationId;
     let outputFileCount = 0;
+    if (!existingBoardFile && entries.length === 0) {
+      boardHtml = prepareBoardSeed(boardHtml, boardFileId);
+    }
     assertVisualEditBoardFileSize(boardHtml);
 
     if (existingBoardFile) {

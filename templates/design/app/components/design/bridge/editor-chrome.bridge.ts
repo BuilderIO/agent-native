@@ -26756,6 +26756,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             },
           );
         } else {
+          if (!designCanvasBoardSurface) postCrossScreenDrag("cancel");
           var prevParent = dragEl.parentElement;
           var prevNextSibling = dragEl.nextSibling;
           var prevInlinePositionStyles =
@@ -28288,8 +28289,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var wholeShape =
       !e.altKey &&
       ["rectangle", "frame"].includes(radiusPrimitiveKind(radiusEl));
+    var elliptical = originRadius.x !== originRadius.y;
+    var adjustCorners = radiiWereNormalized || (wholeShape && elliptical);
     var maxRadius =
-      wholeShape && radiiWereNormalized
+      wholeShape && adjustCorners
         ? uniformCornerRadiusMaximums(corner, radii, elWidthPx, elHeightPx)
         : radiusDragMaximums(
             corner,
@@ -28346,44 +28349,40 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         );
       },
     );
-    function applyRadius(radius) {
-      var value = radius + "px";
+    function radiusValue(x, y) {
+      return x === y ? x + "px" : x + "px " + y + "px";
+    }
+    function applyRadius(x, y) {
+      var value = radiusValue(x, y);
       if (
         wholeShape &&
+        !elliptical &&
         cornersMatch &&
-        reachesFullCornerRadius(radius, elWidthPx, elHeightPx)
+        reachesFullCornerRadius(x, elWidthPx, elHeightPx)
       ) {
         radiusEl.style.borderRadius = FULL_CORNER_RADIUS + "px";
-      } else if (wholeShape && radiiWereNormalized) {
-        var delta = radius - circularCornerRadius(originRadius);
+      } else if (adjustCorners) {
         Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
           function (radiusCorner) {
-            var cornerRadius = Math.max(
-              0,
-              Math.round(
-                (circularCornerRadius(radii[radiusCorner] || { x: 0, y: 0 }) +
-                  delta) *
-                  100,
-              ) / 100,
-            );
+            var other = radii[radiusCorner];
+            var update = wholeShape || radiusCorner === corner;
             radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] =
-              cornerRadius + "px";
+              update
+                ? radiusValue(
+                    Math.max(
+                      0,
+                      Math.round((other.x + x - originRadius.x) * 100) / 100,
+                    ),
+                    Math.max(
+                      0,
+                      Math.round((other.y + y - originRadius.y) * 100) / 100,
+                    ),
+                  )
+                : radiusValue(other.x, other.y);
           },
         );
       } else if (wholeShape) {
         radiusEl.style.borderRadius = value;
-      } else if (radiiWereNormalized) {
-        Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
-          function (radiusCorner) {
-            var other = radii[radiusCorner];
-            radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] =
-              radiusCorner === corner
-                ? value
-                : other.x === other.y
-                  ? other.x + "px"
-                  : other.x + "px " + other.y + "px";
-          },
-        );
       } else {
         radiusEl.style[cornerProperty] = value;
       }
@@ -28396,8 +28395,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var local = radiusLocalDelta(radiusEl, screenDx, screenDy);
       if (!local) return;
       radiusMoved = true;
-      applyRadius(
-        cornerRadiusFromDrag(
+      if (elliptical) {
+        applyRadius(
+          Math.max(0, Math.min(maxRadiusX, originRadius.x + local.x * signX)),
+          Math.max(0, Math.min(maxRadiusY, originRadius.y + local.y * signY)),
+        );
+      } else {
+        var radius = cornerRadiusFromDrag(
           originRadius,
           inwardDiagonalStep(
             local,
@@ -28405,8 +28409,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             radiusViewportLinearTransform(radiusEl),
           ),
           { x: maxRadiusX, y: maxRadiusY },
-        ),
-      );
+        );
+        applyRadius(radius, radius);
+      }
       applySelectionHandleHitGeometry(radiusEl);
       refreshOverlays();
     }
@@ -28449,7 +28454,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       var finalRadius = resolveCornerRadiusXY(
-        wholeShape && !radiiWereNormalized
+        wholeShape && !adjustCorners
           ? radiusEl.style.borderRadius || cs.borderRadius
           : radiusEl.style[cornerProperty] || cs[cornerProperty],
         elWidthPx,
@@ -28466,9 +28471,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       var styles = {};
-      if (wholeShape && !radiiWereNormalized) {
+      if (wholeShape && !adjustCorners) {
         styles.borderRadius = radiusEl.style.borderRadius;
-      } else if (radiiWereNormalized) {
+      } else if (adjustCorners) {
         Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
           function (radiusCorner) {
             var property = CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner];

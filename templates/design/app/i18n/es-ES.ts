@@ -1614,7 +1614,7 @@ export default {
         hand: "Arrastra para desplazar el lienzo",
         scale:
           "Arrastra un tirador para cambiar el tamaño con todo su contenido",
-        comment: "Haz clic en cualquier lugar para fijar un comentario",
+        comment: "Haz clic para fijar o usa las flechas y pulsa Intro",
         nodeEdit: "Arrastra los puntos para remodelar el trazado",
       },
     },

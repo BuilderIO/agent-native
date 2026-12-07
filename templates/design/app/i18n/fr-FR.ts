@@ -1619,7 +1619,8 @@ export default {
         hand: "Faites glisser pour déplacer le canevas",
         scale:
           "Faites glisser une poignée pour redimensionner avec tout son contenu",
-        comment: "Cliquez n’importe où pour épingler un commentaire",
+        comment:
+          "Cliquez pour épingler ou utilisez les flèches puis appuyez sur Entrée",
         nodeEdit: "Faites glisser les points pour remodeler le tracé",
       },
     },

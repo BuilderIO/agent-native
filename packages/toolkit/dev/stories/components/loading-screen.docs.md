@@ -4,9 +4,8 @@ Pass the brand mark as children. Give `value` a number from 0 to 100 when the wo
 
 ```tsx
 import { LoadingScreen } from "@agent-native/toolkit/ui/base-ui/loading-screen";
-import { AgentNativeIcon } from "@agent-native/toolkit/app/shared";
 
 <LoadingScreen label="Opening design" value={42}>
-  <AgentNativeIcon size={40} />
+  <img src="/logo.svg" width={40} height={40} alt="" />
 </LoadingScreen>;
 ```

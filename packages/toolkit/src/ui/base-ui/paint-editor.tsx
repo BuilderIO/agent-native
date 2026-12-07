@@ -13,6 +13,7 @@ import * as React from "react";
 import { isComposingKey } from "../is-composing-key.js";
 import { Badge } from "./badge.js";
 import { Button, IconButton } from "./button.js";
+import { Heading } from "./heading.js";
 import { indexedItem, requireItem } from "./indexed-item.js";
 import { Input } from "./input.js";
 import {
@@ -262,7 +263,7 @@ function usePaintEdit<T>(
       original.current = null;
       if (saved) {
         if (onCancelPreview) onCancelPreview();
-        else onChange(saved.value, "commit");
+        else onChange(saved.value, "preview");
       }
       return;
     }
@@ -279,7 +280,10 @@ function PaintNumber({
   onChange,
   onCancelPreview,
   ...props
-}: Pick<PropertyNumberProps, "label" | "step" | "min" | "max" | "unit"> & {
+}: Pick<
+  PropertyNumberProps,
+  "label" | "step" | "min" | "max" | "unit" | "locale"
+> & {
   value: number;
   onChange: Change<number>;
   onCancelPreview?: (() => void) | undefined;
@@ -301,6 +305,7 @@ function PaintNumber({
 }
 
 interface GradientProps {
+  locale?: PropertyNumberProps["locale"];
   stops: readonly PaintStop[];
   tokens?: readonly PaintToken[];
   onChange: Change<readonly PaintStop[]>;
@@ -482,6 +487,7 @@ export function PaintGradientBar({
 /** Gradient stops are ordered by offset and keyed by document identity, including coincident stops. */
 export function PaintGradientStops({
   stops,
+  locale,
   onCancelPreview,
   tokens = noTokens,
   onChange,
@@ -540,6 +546,7 @@ export function PaintGradientStops({
       />
       <div className="paint-editor-controls">
         <PaintNumber
+          locale={locale}
           key={stop.id}
           label={copy.position}
           value={stop.offset}
@@ -549,7 +556,7 @@ export function PaintGradientStops({
           onChange={(offset, phase) => replace({ ...stop, offset }, phase)}
           onCancelPreview={onCancelPreview}
         />
-        <div className="flex gap-1">
+        <div className="paint-editor-actions">
           <IconButton
             type="button"
             color="gray"
@@ -596,14 +603,12 @@ export function PaintGradientStops({
   );
 }
 
-export interface PaintEditorProps extends Omit<
+interface PaintEditorBaseProps extends Omit<
   React.ComponentProps<typeof InspectorSection>,
   "children" | "onChange"
 > {
   value: readonly Paint[];
-  onValueChange: Change<readonly Paint[]>;
-  /** Discard the host’s transient edit. Without a handler cancellation commits the original value. */
-  onCancelPreview?: (() => void) | undefined;
+  locale?: PropertyNumberProps["locale"];
   tokens?: readonly PaintToken[];
   labels?: Partial<PaintEditorLabels> | undefined;
   container?: Container;
@@ -619,13 +624,31 @@ export interface PaintEditorProps extends Omit<
   ) => React.ReactNode;
 }
 
+export type PaintEditorProps = PaintEditorBaseProps &
+  (
+    | {
+        /** One event stream for canvas previews, history commits and discarded edits. */
+        onEdit: (edit: PropertyEdit<readonly Paint[]>) => void;
+        onValueChange?: never;
+        onCancelPreview?: never;
+      }
+    | {
+        onEdit?: never;
+        onValueChange: Change<readonly Paint[]>;
+        /** Discard the host’s transient edit. Without a handler, a mounted field previews the original value. */
+        onCancelPreview?: (() => void) | undefined;
+      }
+  );
+
 /** A controlled Fill section. Preview edits update the canvas, commit edits create host undo entries.
  * @import import { PaintEditor } from "@agent-native/toolkit/ui/base-ui/paint-editor";
  */
 export function PaintEditor({
   value,
-  onValueChange,
-  onCancelPreview,
+  locale,
+  onEdit,
+  onValueChange: changeValue,
+  onCancelPreview: cancelPreview,
   tokens = noTokens,
   labels,
   container,
@@ -636,6 +659,12 @@ export function PaintEditor({
   renderFields,
   ...sectionProps
 }: PaintEditorProps) {
+  const onValueChange: Change<readonly Paint[]> = onEdit
+    ? (value, phase) => onEdit({ value, phase })
+    : changeValue;
+  const onCancelPreview = onEdit
+    ? () => onEdit({ phase: "cancel" })
+    : cancelPreview;
   const copy = { ...english, ...labels };
   const addButton = React.useRef<HTMLButtonElement>(null);
   const [overlayRevision, dismissOverlays] = React.useReducer(
@@ -726,7 +755,9 @@ export function PaintEditor({
       {...mergeProps<"section">({ className: "paint-editor" }, sectionProps)}
     >
       <InspectorSectionHeader>
-        <h3 className="type-label">{copy.fill}</h3>
+        <Heading as="h3" textStyle="label">
+          {copy.fill}
+        </Heading>
         <div className="paint-editor-actions">
           {headerActions}
           {addControl}
@@ -767,6 +798,7 @@ export function PaintEditor({
               <>
                 <div className="paint-editor-controls">
                   <PaintNumber
+                    locale={locale}
                     label={copy.opacity}
                     min={0}
                     max={100}
@@ -778,6 +810,7 @@ export function PaintEditor({
                   />
                   {(paint.kind === "linear" || paint.kind === "angular") && (
                     <PaintNumber
+                      locale={locale}
                       label={copy.angle}
                       unit="degree"
                       value={paint.angle}
@@ -819,6 +852,7 @@ export function PaintEditor({
                   />
                 ) : (
                   <PaintGradientStops
+                    locale={locale}
                     stops={paint.stops}
                     onCancelPreview={onCancelPreview}
                     tokens={tokens}
@@ -875,11 +909,9 @@ export function PaintEditor({
                         <span>{display}</span>
                       </Badge>
                     ) : (
-                      <span className="truncate">{display}</span>
+                      display
                     )}
-                    <span className="ms-auto text-fg-muted">
-                      {paint.opacity}%
-                    </span>
+                    <span data-opacity="">{paint.opacity}%</span>
                   </PopoverTrigger>
                   <PopoverPopup container={container} align="end">
                     <PopoverTitle>{copy.edit + " " + name}</PopoverTitle>

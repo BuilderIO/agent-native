@@ -15,7 +15,6 @@
 
   --agent-kit-panel-font-family: var(--font-family-sans);
   --agent-kit-composer-toolbar-control-gap-narrow: var(--space-1);
-  --segmented-control-selected-fill: var(--surface-raised);
   --review-composer-focus: var(--line-focus);
 
   --canvas-accent: var(--fill-brand);

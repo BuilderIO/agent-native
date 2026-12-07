@@ -5,13 +5,22 @@ import { FONT_SIZE_SCALE } from "@agent-native/toolkit/design-tweaks";
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
 import { FontPicker } from "@agent-native/toolkit/ui/base-ui/font-picker";
-import { InspectorGrid } from "@agent-native/toolkit/ui/base-ui/inspector";
-import { InspectorSelectPopup } from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  InspectorGrid,
+  InspectorSelectPopup,
+} from "@agent-native/toolkit/ui/base-ui/inspector";
+import { Inline, Stack } from "@agent-native/toolkit/ui/base-ui/layout";
 import {
   Popover,
   PopoverPopup,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  PropertyLabel,
+  PropertyList,
+  PropertyRow,
+  PropertyValue,
+} from "@agent-native/toolkit/ui/base-ui/property-list";
 import {
   SegmentedControl,
   SegmentedControlItem,
@@ -23,6 +32,13 @@ import {
   SelectValue,
 } from "@agent-native/toolkit/ui/base-ui/select";
 import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
+import {
+  SegmentedTabsList,
+  SegmentedTabsTab,
+  Tabs,
+  TabsPanel,
+} from "@agent-native/toolkit/ui/base-ui/tabs";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
 import {
@@ -103,16 +119,19 @@ interface ChoiceItem<Value extends string> {
 function ChoiceSegmentedControl<Value extends string>({
   items,
   value,
+  labelledBy,
   onValueChange,
   className,
 }: {
   items: ChoiceItem<Value>[];
   value: Value | "";
+  labelledBy?: string;
   onValueChange: (value: Value) => void;
   className?: string;
 }) {
   return (
     <SegmentedControl
+      aria-labelledby={labelledBy}
       value={value}
       className={className}
       onValueChange={(next) => onValueChange(next as Value)}
@@ -157,6 +176,7 @@ function DecorationToggle({
         render={
           <Toggle
             aria-label={label}
+            color={pressed ? "accent" : "gray"}
             pressed={pressed}
             onPressedChange={onPressedChange}
           />
@@ -170,9 +190,11 @@ function DecorationToggle({
 }
 
 function TextResizeControls({
+  labelledBy,
   resizeMode,
   onResizeModeChange,
 }: {
+  labelledBy: string;
   resizeMode: TextResizeMode;
   onResizeModeChange: (mode: TextResizeMode) => void;
 }) {
@@ -180,6 +202,7 @@ function TextResizeControls({
 
   return (
     <ChoiceSegmentedControl
+      labelledBy={labelledBy}
       value={resizeMode}
       onValueChange={onResizeModeChange}
       items={[
@@ -203,9 +226,20 @@ function TextResizeControls({
   );
 }
 
+function previewText({ textContent, htmlContent }: ElementInfo) {
+  if (htmlContent && /<br\b/i.test(htmlContent)) {
+    const lines = htmlContent
+      .split(/<br\b[^>]*>/i)
+      .map((line) => line.replace(/<[^>]+>/g, ""));
+    if (lines.join("") === textContent) return lines.join(" ").trim();
+  }
+  return textContent?.trim();
+}
+
 type TypographyDetailsTab = "basics" | "details";
 
 function TypographyDetailsPopover({
+  preview,
   resizeMode,
   onResizeModeChange,
   underlineActive,
@@ -223,6 +257,7 @@ function TypographyDetailsPopover({
   onTruncationEnabledChange,
   onTruncationLineCountChange,
 }: {
+  preview: ReactNode;
   resizeMode: TextResizeMode;
   onResizeModeChange: (mode: TextResizeMode) => void;
   underlineActive: boolean;
@@ -247,6 +282,10 @@ function TypographyDetailsPopover({
   const [open, setOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<TypographyDetailsTab>("basics");
   const truncationSwitchId = useId();
+  const resizeLabel = useId();
+  const decorationLabel = useId();
+  const caseLabel = useId();
+  const title = t("editPanel.typographyDetails.label");
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -259,7 +298,7 @@ function TypographyDetailsPopover({
                   type="button"
                   variant={open ? "soft" : "ghost"}
                   size="sm"
-                  aria-label={t("editPanel.typographyDetails.label")}
+                  aria-label={title}
                 />
               }
             />
@@ -267,58 +306,70 @@ function TypographyDetailsPopover({
         >
           <IconLayoutSettings aria-hidden />
         </TooltipTrigger>
-        <TooltipPopup>{t("editPanel.typographyDetails.label")}</TooltipPopup>
+        <TooltipPopup>{title}</TooltipPopup>
       </Tooltip>
       <PopoverPopup
         side="left"
         align="end"
         sideOffset={8}
         data-design-chrome-region="right-panel"
+        aria-label={title}
+        width="min(18rem, calc(100vw - 2rem))"
+        padding="3"
       >
-        <div className="w-90">
-          <div className="p-2.5">
-            <SegmentedControl
-              value={activeTab}
-              onValueChange={(next) =>
-                setActiveTab(next as TypographyDetailsTab)
-              }
-            >
-              <SegmentedControlItem value="basics">
-                {t("editPanel.typographyDetails.basicsTab")}
-              </SegmentedControlItem>
-              <SegmentedControlItem value="details">
-                {t("editPanel.typographyDetails.detailsTab")}
-              </SegmentedControlItem>
-            </SegmentedControl>
-          </div>
-          {activeTab === "basics" ? (
-            <div className="space-y-3 p-4">
-              <div className="flex h-20 items-center justify-center rounded-control border border-line-subtle text-fg-muted">
-                {t("editPanel.typographyDetails.preview")}
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="type-body-small text-fg-muted">
+        <Tabs
+          value={activeTab}
+          onValueChange={(next) => {
+            if (next === "basics" || next === "details") setActiveTab(next);
+          }}
+        >
+          <SegmentedTabsList aria-label={title} activateOnFocus>
+            <SegmentedTabsTab value="basics">
+              {t("editPanel.typographyDetails.basicsTab")}
+            </SegmentedTabsTab>
+            <SegmentedTabsTab value="details">
+              {t("editPanel.typographyDetails.detailsTab")}
+            </SegmentedTabsTab>
+          </SegmentedTabsList>
+          <Stack
+            gap={1}
+            className="min-w-0 rounded-control bg-surface-sunken p-3"
+          >
+            <Text textStyle="label" color="gray">
+              {t("editPanel.typographyDetails.preview")}
+            </Text>
+            {preview}
+          </Stack>
+          <TabsPanel value="basics">
+            <PropertyList>
+              <PropertyRow>
+                <PropertyLabel render={<span />} id={resizeLabel}>
                   {t("editPanel.typographyDetails.textBox")}
-                </span>
-                <TextResizeControls
-                  resizeMode={resizeMode}
-                  onResizeModeChange={onResizeModeChange}
-                />
-              </div>
-              <Field className="flex items-center justify-between gap-3">
+                </PropertyLabel>
+                <PropertyValue>
+                  <TextResizeControls
+                    labelledBy={resizeLabel}
+                    resizeMode={resizeMode}
+                    onResizeModeChange={onResizeModeChange}
+                  />
+                </PropertyValue>
+              </PropertyRow>
+              <Field render={<PropertyRow />}>
                 <FieldLabel
+                  render={<PropertyLabel />}
                   htmlFor={truncationSwitchId}
-                  className="type-body-small text-fg-muted"
                 >
                   {t("editPanel.typographyDetails.truncateText")}
                 </FieldLabel>
-                <Switch
-                  id={truncationSwitchId}
-                  aria-label={t("editPanel.typographyDetails.truncateText")}
-                  checked={truncationEnabled && !truncationMixed}
-                  disabled={truncationToggleDisabled}
-                  onCheckedChange={onTruncationEnabledChange}
-                />
+                <PropertyValue className="justify-items-end">
+                  <Switch
+                    id={truncationSwitchId}
+                    aria-label={t("editPanel.typographyDetails.truncateText")}
+                    checked={truncationEnabled && !truncationMixed}
+                    disabled={truncationToggleDisabled}
+                    onCheckedChange={onTruncationEnabledChange}
+                  />
+                </PropertyValue>
               </Field>
               {truncationEnabled && !truncationMixed ? (
                 <ScrubInput
@@ -334,66 +385,77 @@ function TypographyDetailsPopover({
                   className="w-full"
                 />
               ) : null}
-            </div>
-          ) : (
-            <div className="space-y-3 p-4">
-              <div className="flex items-center justify-between gap-3">
-                <span className="type-body-small text-fg-muted">
+            </PropertyList>
+          </TabsPanel>
+          <TabsPanel value="details">
+            <PropertyList>
+              <PropertyRow>
+                <PropertyLabel render={<span />} id={decorationLabel}>
                   {t("editPanel.typographyDetails.decorationLabel")}
-                </span>
-                <div className="flex items-center gap-1">
-                  <DecorationToggle
-                    label={t("editPanel.textDecorations.underline")}
-                    shortcut={shortcut("$mod+u")}
-                    pressed={underlineActive}
-                    onPressedChange={onToggleUnderline}
+                </PropertyLabel>
+                <PropertyValue>
+                  <Inline
+                    justify="end"
+                    gap={1}
+                    role="group"
+                    aria-labelledby={decorationLabel}
                   >
-                    <IconUnderline />
-                  </DecorationToggle>
-                  <DecorationToggle
-                    label={t("editPanel.textDecorations.strikethrough")}
-                    shortcut={shortcut("$mod+shift+x")}
-                    pressed={strikethroughActive}
-                    onPressedChange={onToggleStrikethrough}
-                  >
-                    <IconStrikethrough />
-                  </DecorationToggle>
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="type-body-small text-fg-muted">
+                    <DecorationToggle
+                      label={t("editPanel.textDecorations.underline")}
+                      shortcut={shortcut("$mod+u")}
+                      pressed={underlineActive}
+                      onPressedChange={onToggleUnderline}
+                    >
+                      <IconUnderline />
+                    </DecorationToggle>
+                    <DecorationToggle
+                      label={t("editPanel.textDecorations.strikethrough")}
+                      shortcut={shortcut("$mod+shift+x")}
+                      pressed={strikethroughActive}
+                      onPressedChange={onToggleStrikethrough}
+                    >
+                      <IconStrikethrough />
+                    </DecorationToggle>
+                  </Inline>
+                </PropertyValue>
+              </PropertyRow>
+              <PropertyRow>
+                <PropertyLabel render={<span />} id={caseLabel}>
                   {t("editPanel.typographyDetails.caseLabel")}
-                </span>
-                <ChoiceSegmentedControl
-                  value={textCaseIsMixed ? "" : textCase}
-                  onValueChange={onTextCaseChange}
-                  items={[
-                    {
-                      value: "none",
-                      label: t("editPanel.textCases.none"),
-                      icon: <IconLetterCase />,
-                    },
-                    {
-                      value: "uppercase",
-                      label: t("editPanel.textCases.uppercase"),
-                      icon: <IconLetterCaseUpper />,
-                    },
-                    {
-                      value: "lowercase",
-                      label: t("editPanel.textCases.lowercase"),
-                      icon: <IconLetterCaseLower />,
-                    },
-                    {
-                      value: "capitalize",
-                      label: t("editPanel.textCases.capitalize"),
-                      icon: <IconLetterCaseToggle />,
-                    },
-                  ]}
-                />
-              </div>
-            </div>
-          )}
-        </div>
+                </PropertyLabel>
+                <PropertyValue>
+                  <ChoiceSegmentedControl
+                    labelledBy={caseLabel}
+                    value={textCaseIsMixed ? "" : textCase}
+                    onValueChange={onTextCaseChange}
+                    items={[
+                      {
+                        value: "none",
+                        label: t("editPanel.textCases.none"),
+                        icon: <IconLetterCase />,
+                      },
+                      {
+                        value: "uppercase",
+                        label: t("editPanel.textCases.uppercase"),
+                        icon: <IconLetterCaseUpper />,
+                      },
+                      {
+                        value: "lowercase",
+                        label: t("editPanel.textCases.lowercase"),
+                        icon: <IconLetterCaseLower />,
+                      },
+                      {
+                        value: "capitalize",
+                        label: t("editPanel.textCases.capitalize"),
+                        icon: <IconLetterCaseToggle />,
+                      },
+                    ]}
+                  />
+                </PropertyValue>
+              </PropertyRow>
+            </PropertyList>
+          </TabsPanel>
+        </Tabs>
       </PopoverPopup>
     </Popover>
   );
@@ -632,6 +694,25 @@ export function TypographyProperties({
       title={t("editPanel.sections.typography")}
       actions={
         <TypographyDetailsPopover
+          preview={
+            <span
+              className="truncate text-xl leading-tight"
+              style={{
+                fontFamily: fontFamilyIsMixed ? undefined : styles.fontFamily,
+                fontWeight: fontWeightIsMixed ? undefined : styles.fontWeight,
+                fontStyle: styles.fontStyle,
+                textDecorationLine: styles.textDecorationLine,
+                textTransform:
+                  textCase === "uppercase" ||
+                  textCase === "lowercase" ||
+                  textCase === "capitalize"
+                    ? textCase
+                    : undefined,
+              }}
+            >
+              {isMultiSelection ? "Aa" : previewText(element) || "Aa"}
+            </span>
+          }
           resizeMode={resizeMode}
           onResizeModeChange={setResizeMode}
           underlineActive={underlineActive}
@@ -664,6 +745,7 @@ export function TypographyProperties({
       <InspectorGrid className="items-center">
         <div className="col-span-3 min-w-0">
           <FontPicker
+            googleFonts
             ref={fontPickerRef}
             aria-label={t("editPanel.labels.font")}
             value={fontFamily}

@@ -27,7 +27,7 @@
     --_padding-x: var(--space-2);
     --_icon-size: var(--control-icon-size-3);
     --_radius: max(
-      calc(var(--radius-2) * var(--corner-scale, 1)),
+      calc(var(--radius-3) * var(--corner-scale, 1)),
       calc(var(--shape-control) - 4 * var(--size-8))
     );
     position: relative;
@@ -49,6 +49,10 @@
     --control-font-size: var(--control-font-size-2);
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
+    --_radius: max(
+      calc(var(--radius-2) * var(--corner-scale, 1)),
+      calc(var(--shape-control) - 4 * var(--size-8))
+    );
     --_padding-x: var(--space-2);
     --_icon-size: var(--control-icon-size-2);
   }
@@ -144,7 +148,10 @@
 
   .segmented-control[data-variant="surface"]
     .segmented-control-item:is([data-pressed], [aria-selected="true"])::after {
-    background-color: var(--segmented-control-selected-fill, var(--base-panel));
+    background-color: var(
+      --segmented-control-selected-fill,
+      light-dark(var(--base-panel), var(--gray-6))
+    );
     box-shadow: var(--shadow-2);
   }
 
@@ -218,7 +225,10 @@
   }
 
   .segmented-control[data-thumb][data-variant="surface"]::before {
-    background-color: var(--segmented-control-selected-fill, var(--base-panel));
+    background-color: var(
+      --segmented-control-selected-fill,
+      light-dark(var(--base-panel), var(--gray-6))
+    );
     box-shadow: var(--shadow-2);
   }
 

@@ -5,6 +5,7 @@ import { createDesignCanvasInteractionAdapter } from "@/components/design/canvas
 import { cancelActiveScrubInputs } from "@/components/design/inspector/ScrubInput";
 import {
   hasOpenOverlay,
+  isArrowKeyOwnedByTarget,
   isOverlayPopupOpen,
   OVERLAY_POPUP_SELECTOR,
 } from "@/pages/design-editor/dom-guards";
@@ -611,6 +612,7 @@ export function handleDesignHotkey(
   }
 
   if (event.key.startsWith("Arrow") && !primary && !event.altKey) {
+    if (isArrowKeyOwnedByTarget(event)) return false;
     return runSharedCanvasCommand();
   }
 

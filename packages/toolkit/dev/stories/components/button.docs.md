@@ -12,4 +12,6 @@ import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 </Button>;
 ```
 
+`Button` and `IconButton` pass `loading` and `disabled` to `className`, `style` and `render` callbacks. Loading also sets `disabled`. Use `<DialogTrigger render={<Button />}>Save</DialogTrigger>` to keep one focusable button. In the button’s click handler, call `event.preventBaseUIHandler()` to stop the trigger from opening the dialog.
+
 [Base UI behavior and API](https://base-ui.com/react/components/button)

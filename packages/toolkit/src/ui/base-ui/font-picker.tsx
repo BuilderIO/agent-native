@@ -24,7 +24,7 @@ import {
   useFontPreviewPrefetch,
   useWarmWhenIdle,
   warmFontPickerPreviews,
-} from "../../design-tweaks/font-family.js";
+} from "../../design-tweaks/font-picker-support.js";
 import {
   type GoogleFontCatalogState,
   loadGoogleFontCatalog,
@@ -52,7 +52,7 @@ import {
 import { splitProps } from "./props.js";
 import { SegmentedControl, SegmentedControlItem } from "./segmented-control.js";
 
-export type { FontPickerSource } from "../../design-tweaks/font-family.js";
+export type { FontPickerSource } from "../../design-tweaks/font-picker-support.js";
 
 export type FontPickerTab = "fonts" | "tokens";
 
@@ -136,7 +136,9 @@ export interface FontPickerProps
   mixed?: boolean;
   /** Fonts the document already uses, listed first under "In this design". */
   documentFonts?: readonly string[];
-  /** The Google Fonts catalog; the shared one when omitted. */
+  /** Opt into fetching Google Fonts previews and the shared catalog. Defaults to offline. */
+  googleFonts?: boolean;
+  /** A host-supplied catalog. Searching it never requires remote previews. */
   catalog?: GoogleFontCatalogState;
   /** The design's font tokens. Without them the popup has no Tokens tab. */
   tokens?: FontPickerTokens;
@@ -184,6 +186,7 @@ const DEFAULT_OPTIONS: readonly FontFamilySelectOption[] =
     label: option.label ?? displayFontFamilyName(option.value),
   }));
 
+const OFFLINE_CATALOG: GoogleFontCatalogState = { status: "idle" };
 const ROW_HEIGHT = 24;
 const LIST_HEIGHT = 368;
 const POPUP_CLEARANCE = 448 + 8;
@@ -247,6 +250,7 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         options = DEFAULT_OPTIONS,
         mixed = false,
         documentFonts,
+        googleFonts = false,
         catalog,
         tokens,
         onUpload,
@@ -286,7 +290,8 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
     const searchRef = React.useRef<HTMLInputElement>(null);
     const listId = React.useId();
     const sharedCatalog = useGoogleFontCatalog();
-    const catalogState = catalog ?? sharedCatalog;
+    const catalogState =
+      catalog ?? (googleFonts ? sharedCatalog : OFFLINE_CATALOG);
     const catalogFonts =
       catalogState.status === "ready" ? catalogState.fonts : undefined;
     useGoogleFontPreviewVersion();
@@ -354,7 +359,7 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
     const visibleRows = rows.slice(first, last);
 
     const noteScroll = useFontPreviewPrefetch({
-      open,
+      open: open && googleFonts,
       rows,
       first,
       last,
@@ -362,7 +367,8 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
       screenRows: SCREEN_ROWS,
     });
 
-    const warm = () =>
+    const warm = () => {
+      if (!googleFonts) return;
       warmFontPickerPreviews({
         options,
         documentFonts: documentFontsKey ? documentFontsKey.split("\n") : [],
@@ -370,6 +376,7 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         screenRows: SCREEN_ROWS,
         ...(catalog !== undefined ? { catalog } : {}),
       });
+    };
     useWarmWhenIdle(warm);
 
     const scrollToIndex = (index: number, center = false) => {
@@ -425,7 +432,7 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
         setScrollTop(0);
         return;
       }
-      void loadGoogleFontCatalog();
+      if (googleFonts && catalog === undefined) void loadGoogleFontCatalog();
       const nextTab: FontPickerTab =
         selectedVar !== undefined && tokens !== undefined ? "tokens" : "fonts";
       setTab(nextTab);
@@ -706,11 +713,20 @@ const FontPicker = React.forwardRef<HTMLButtonElement, FontPickerProps>(
                       <span className="font-picker-check" aria-hidden>
                         {selected ? icons.check : null}
                       </span>
-                      <FontPickerRowLabel
-                        row={row}
-                        className="font-picker-label"
-                        pendingClassName="font-picker-label"
-                      />
+                      {googleFonts ? (
+                        <FontPickerRowLabel
+                          row={row}
+                          className="font-picker-label"
+                          pendingClassName="font-picker-label"
+                        />
+                      ) : (
+                        <span
+                          className="font-picker-label"
+                          style={{ fontFamily: row.previewFamily ?? row.value }}
+                        >
+                          {row.label}
+                        </span>
+                      )}
                     </div>
                   );
                 })}

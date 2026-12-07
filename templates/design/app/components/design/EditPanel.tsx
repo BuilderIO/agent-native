@@ -1445,6 +1445,7 @@ function PageProperties({
             </Text>
             <div className="col-span-2 min-w-0">
               <FontPicker
+                googleFonts
                 aria-label={t("editPanel.labels.font")}
                 value={fontFamily}
                 options={fontFamilyOptions}

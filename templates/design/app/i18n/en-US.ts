@@ -1524,7 +1524,7 @@ export default {
         pen: "Click to place points",
         hand: "Drag to pan the canvas",
         scale: "Drag a handle to resize with everything inside",
-        comment: "Click anywhere to pin feedback",
+        comment: "Click to pin, or use the arrow keys and press Enter",
         nodeEdit: "Drag points to reshape the path",
       },
     },

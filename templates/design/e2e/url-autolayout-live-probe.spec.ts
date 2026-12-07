@@ -24,6 +24,8 @@ const SOURCE = `<!doctype html><html><head><style>
       [data-card]{height:64px;border:2px solid #0f766e;background:#ccfbf1;padding:12px;box-sizing:border-box}
       #group-grid{display:grid;grid-template-columns:repeat(4,80px);grid-template-rows:repeat(3,60px);gap:10px;border:2px solid #7c3aed;padding:10px;width:360px;margin-top:24px}
       [data-group-card]{background:#ddd6fe;border:2px solid #6d28d9;box-sizing:border-box}
+      /* Padding is an Auto layout property. Keep the cards as grid children with their own flex layout. */
+      #group-a,#group-b{display:flex}
       #group-occupied{grid-column:3 / 5;grid-row:2;background:#fed7aa;border-color:#c2410c}
       #settings-search{position:absolute;left:760px;top:56px}
     </style></head><body><main>
@@ -1374,15 +1376,24 @@ test.describe("URL-backed live auto-layout probe", () => {
     await expect(
       page.locator('button[aria-label="Link padding"]'),
     ).toBeVisible();
+    // oracle-change: mixed numeric fields show a placeholder and must have no editable value.
     const sideValues = (labels: string[]) =>
       Promise.all(
         labels.map((label) =>
-          page.locator(`input[aria-label="${label}"]`).inputValue(),
+          page
+            .getByRole("textbox", { name: label, exact: true })
+            .evaluate((input: HTMLInputElement) => ({
+              value: input.value,
+              placeholder: input.matches(":placeholder-shown")
+                ? input.placeholder
+                : null,
+            })),
         ),
       );
+    const mixed = { value: "", placeholder: "Mixed" };
     await expect
       .poll(() => sideValues(["Top", "Right", "Bottom", "Left"]))
-      .toStrictEqual(["8", "Mixed", "Mixed", "Mixed"]);
+      .toStrictEqual([{ value: "8", placeholder: null }, mixed, mixed, mixed]);
     await expect
       .poll(() =>
         sideValues([
@@ -1392,7 +1403,7 @@ test.describe("URL-backed live auto-layout probe", () => {
           "Left margin",
         ]),
       )
-      .toStrictEqual(["4", "Mixed", "Mixed", "Mixed"]);
+      .toStrictEqual([{ value: "4", placeholder: null }, mixed, mixed, mixed]);
   });
 
   test("a grouped grid drag is one pending visual edit that undo and redo restore exactly", async ({

@@ -43,7 +43,7 @@
     --_height: var(--control-height-3);
     --_icon: var(--control-icon-size-3);
     --_padding: var(--space-2);
-    --_radius: var(--radius-2);
+    --_radius: var(--radius-3);
 
     display: flex;
     align-items: center;
@@ -78,12 +78,15 @@
     --control-font-size: var(--control-font-size-2);
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
+    --_radius: var(--radius-2);
     --_icon: var(--control-icon-size-2);
   }
 
   .select-trigger[data-variant="surface"] {
     background-color: var(--fill-field);
-    box-shadow: inset 0 0 0 1px var(--line-strong);
+    box-shadow:
+      inset 0 0 0 1px var(--line-strong),
+      0 1px 1px var(--shadow-tint-a1);
     color: var(--fg-default);
   }
 

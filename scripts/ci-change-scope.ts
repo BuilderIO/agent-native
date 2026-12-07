@@ -1286,6 +1286,7 @@ export function scriptTestsForPaths(
 
 const STORYBOOK_TEST_PREFIXES = [
   "packages/design-system/",
+  "packages/design-system-react/",
   "packages/toolkit/src/",
   "packages/toolkit/dev/",
   "packages/toolkit/.storybook/",
