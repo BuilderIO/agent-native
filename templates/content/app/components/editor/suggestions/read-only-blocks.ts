@@ -203,6 +203,8 @@ export function suggestingReadOnlyBlocksPlugin(
     null;
   let input: { view: EditorView; at: number } | null = null;
   let pointed: { view: EditorView; selection: Selection } | null = null;
+  const inputJustNow = (view: EditorView) =>
+    input?.view === view && performance.now() - input.at < INPUT_WINDOW_MS;
   const refusesPointedInput = (view: EditorView) => {
     if (
       !isSuggesting() ||
@@ -250,7 +252,7 @@ export function suggestingReadOnlyBlocksPlugin(
       return {
         update(view, previous) {
           if (pointed?.view !== view) return;
-          if (view.state.doc !== previous.doc)
+          if (view.state.doc !== previous.doc && !inputJustNow(view))
             pointed = { view, selection: view.state.selection };
           else if (!view.state.selection.eq(pointed.selection)) pointed = null;
         },

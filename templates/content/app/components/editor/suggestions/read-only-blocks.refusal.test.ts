@@ -256,6 +256,25 @@ describe("typing after a click on a part suggestions can't change", () => {
     expect(onRefused).toHaveBeenCalledTimes(1);
   });
 
+  it("lets typing through once an undo moves the caret", () => {
+    const { view: editor, onRefused } = mount();
+    placeCaret(editor, 3);
+    press(readOnlyPart(editor));
+    editor.dom.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "z",
+        ctrlKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    const undo = editor.state.tr.insertText("Back ", 1);
+    undo.setSelection(TextSelection.create(undo.doc, 2));
+    editor.dispatch(undo);
+    expect(type(editor)).toBe(false);
+    expect(onRefused).not.toHaveBeenCalled();
+  });
+
   it("lets typing through once the caret moves", () => {
     const { view: editor, onRefused } = mount();
     placeCaret(editor, 3);

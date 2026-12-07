@@ -101,7 +101,6 @@ const FORMAT_NAMES = {
 const BLOCK_SYNTAX = /^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>|```|\||<)/;
 const LINE_MARKERS =
   /^(?:[\t ]*(?:#{1,6}[\t ]|[-*+][\t ]|\d+[.)][\t ]|>|\[[ xX]\][\t ]))*[\t ]*/;
-const FENCE_LINE = /^[\t ]*(?:`{3,}|~{3,})/;
 const RULE_LINE = /^[\t ]*(?:[-*_][\t ]*){3,}$/;
 
 function letterDiff(removed: string, inserted: string) {
@@ -391,14 +390,15 @@ function lineBreakChange(
     context: { source, from: lineStart, to: end },
     clip: LINE_END_CLIP,
   };
-  const code = insideCode([line]);
+  const fence = openFence(source, lineStart);
+  const code = fence !== null;
   const breaks = gone.length + added.length;
-  if (
-    (code && breaks > 1) ||
-    FENCE_LINE.test(line.text) ||
-    (!code && RULE_LINE.test(line.text))
-  )
-    return null;
+  const bare = line.text.replace(/^[\t ]+/, "");
+  const markup =
+    fence !== null
+      ? closesFence(bare.trim().match(FENCE_CLOSE), fence)
+      : !!matchFenceOpen(bare) || RULE_LINE.test(line.text);
+  if ((code && breaks > 1) || markup) return null;
   const markers =
     line.text.length -
     line.text.replace(code ? /^[\t ]+/ : LINE_MARKERS, "").length;
@@ -586,15 +586,19 @@ function operationChange(
   return null;
 }
 
-function insideCode(runs: readonly Run[]) {
-  const context = runs[0]?.context;
+function openFence(source: string, at: number) {
   let fence: string | null = null;
-  for (const line of context?.source.slice(0, context.from).split("\n") ?? []) {
+  for (const line of source.slice(0, at).split("\n")) {
     const text = line.replace(/^[\t ]+/, "");
     if (fence === null) fence = matchFenceOpen(text)?.[1] ?? null;
     else if (closesFence(text.trim().match(FENCE_CLOSE), fence)) fence = null;
   }
-  return fence !== null;
+  return fence;
+}
+
+function insideCode(runs: readonly Run[]) {
+  const context = runs[0]?.context;
+  return !!context && openFence(context.source, context.from) !== null;
 }
 
 function addedOrRemoved(

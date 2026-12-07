@@ -123,7 +123,7 @@ it("names a line break added or removed in code by the line before it", () => {
   expect(card).not.toContain("const message");
 });
 
-it("keeps the old wording for a break after a fence or a rule", () => {
+it("keeps the old wording after a fence or a rule, but not after code like one", () => {
   const tilde = "Intro.\n\n~~~js\nconst a = 1;\n~~~";
   const open = tilde.indexOf("~~~js") + 5;
   expect(sentence(edit(tilde, open, open, "\n"), "insert_text")).not.toContain(
@@ -134,6 +134,19 @@ it("keeps the old wording for a break after a fence or a rule", () => {
   expect(
     sentence(edit(rule, after, after, "\n\n"), "insert_text"),
   ).not.toContain("paragraph break after");
+  const nested = "````md\n```js\nlet a = 1;\n```\n````\n\nAfter.";
+  const inner = nested.indexOf("```js") + 5;
+  expect(sentence(edit(nested, inner, inner, "\n"), "insert_text")).toBe(
+    "Add a line break after “```js”",
+  );
+  const shorter = nested.indexOf("```\n````") + 3;
+  expect(sentence(edit(nested, shorter, shorter, "\n"), "insert_text")).toBe(
+    "Add a line break after “```”",
+  );
+  const closing = nested.indexOf("````\n\nAfter") + 4;
+  expect(
+    sentence(edit(nested, closing, closing, "\n"), "insert_text"),
+  ).not.toContain("line break after");
 });
 
 it("names a paragraph break added or removed after a paragraph", () => {
