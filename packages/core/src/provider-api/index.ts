@@ -1896,7 +1896,7 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
         label: "Look up a user",
         method: "GET",
         path: "/twitter/user/info",
-        query: { userName: "{username}" },
+        query: { userName: "<username>" },
       },
     ],
   },
