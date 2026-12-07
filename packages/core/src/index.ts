@@ -71,6 +71,7 @@ export * from "./user-profile/index.js";
 export {
   embedApp,
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
+  type EmbedAppDisplay,
   type EmbedAppOptions,
 } from "./mcp/embed-app.js";
 export {

@@ -116,7 +116,10 @@ describe("AgentEngine registry", () => {
     vi.mocked(builderOAuth.resolveBuilderOAuthRequestAccess).mockResolvedValue(
       null,
     );
-    vi.doUnmock("../../settings/store.js");
+    vi.doMock("../../settings/store.js", async (importOriginal) => ({
+      ...(await importOriginal<typeof import("../../settings/store.js")>()),
+      getSetting: vi.fn(async () => null),
+    }));
     vi.doUnmock("../../settings/user-settings.js");
     vi.doUnmock("../app-model-defaults.js");
     vi.doUnmock("../../server/credential-provider.js");
@@ -145,6 +148,10 @@ describe("AgentEngine registry", () => {
     delete process.env.BUILDER_PUBLIC_KEY; // guard:allow-env-credential — test setup clears env to assert credential precedence
     delete process.env.BUILDER_GATEWAY_TOKEN; // guard:allow-env-credential — test setup clears env to assert credential precedence
     delete process.env.BUILDER_GATEWAY_SPACE_ID; // guard:allow-env-credential — test setup clears env to assert credential precedence
+  });
+
+  afterEach(() => {
+    vi.doUnmock("../../settings/store.js");
   });
 
   it("registers and retrieves an engine", async () => {
@@ -2131,18 +2138,22 @@ describe("AgentEngine registry", () => {
     });
   });
 
-  describe("detectEngineFromUserSecrets", { timeout: 15_000 }, () => {
+  describe("detectEngineFromUserSecrets", () => {
     beforeEach(() => {
       vi.resetModules();
-      vi.doUnmock("../../settings/store.js");
       vi.doUnmock("../../server/request-context.js");
       vi.doUnmock("../../secrets/storage.js");
+      vi.doMock("../../org/context.js", async (importOriginal) => ({
+        ...(await importOriginal<typeof import("../../org/context.js")>()),
+        resolveOrgIdForEmail: vi.fn(async () => null),
+      }));
       delete process.env.AGENT_ENGINE;
       delete process.env.AGENT_ENGINE_PREFER_BYO_KEY;
     });
 
     afterEach(() => {
       vi.doUnmock("../../settings/org-settings.js");
+      vi.doUnmock("../../org/context.js");
     });
 
     it("returns null when no request user is set", async () => {

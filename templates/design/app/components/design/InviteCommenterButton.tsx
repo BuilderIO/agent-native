@@ -1,52 +1,52 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
-import { IconUserPlus } from "@tabler/icons-react";
-import { useState, type FormEvent } from "react";
-import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   Popover,
-  PopoverContent,
+  PopoverPopup,
   PopoverTrigger,
-} from "@/components/ui/popover";
-import { Spinner } from "@/components/ui/spinner";
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { IconUserPlus } from "@tabler/icons-react";
+import { useState, type FormEvent } from "react";
 
 export function InviteCommenterButton({ designId }: { designId: string }) {
   const [email, setEmail] = useState("");
   const [open, setOpen] = useState(false);
   const invite = useActionMutation("invite-design-commenter");
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     invite.mutate(
       { designId, email: email.trim() },
       {
         onSuccess: () => {
-          toast.success("Invited as commenter"); // i18n-copy-ignore: flag-gated full-app copy stays English; i18n-ignore
+          toast.add({ type: "success", title: "Invited as commenter" }); // i18n-copy-ignore: flag-gated full-app copy stays English; i18n-ignore
           setEmail("");
           setOpen(false);
         },
-        onError: (error) => toast.error(error.message),
+        onError: (error) => toast.add({ type: "error", title: error.message }),
       },
     );
   };
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          size="xs"
-          className="design-focus-ring shrink-0 gap-[var(--design-baseline-half)]"
-        >
-          <IconUserPlus className="size-3.5" />
-          {
-            "Invite commenter" /* i18n-copy-ignore: flag-gated full-app copy stays English; i18n-ignore */
-          }
-        </Button>
+      <PopoverTrigger
+        render={
+          <Button
+            variant="outline"
+            size="sm"
+            className="design-focus-ring shrink-0"
+          />
+        }
+      >
+        <IconUserPlus aria-hidden="true" />
+        {
+          "Invite commenter" /* i18n-copy-ignore: flag-gated full-app copy stays English; i18n-ignore */
+        }
       </PopoverTrigger>
-      <PopoverContent align="end" className="z-[100010] w-72">
+      <PopoverPopup align="end" className="z-[100010] w-72">
         <form onSubmit={submit} className="flex gap-2">
           <Input
             type="email"
@@ -58,15 +58,13 @@ export function InviteCommenterButton({ designId }: { designId: string }) {
               "Email" /* i18n-copy-ignore: flag-gated full-app copy stays English; i18n-ignore */
             }
           />
-          <Button type="submit" size="sm" disabled={invite.isPending}>
-            {invite.isPending ? (
-              <Spinner />
-            ) : (
+          <Button type="submit" size="sm" loading={invite.isPending}>
+            {
               "Invite" /* i18n-copy-ignore: flag-gated full-app copy stays English; i18n-ignore */
-            )}
+            }
           </Button>
         </form>
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }

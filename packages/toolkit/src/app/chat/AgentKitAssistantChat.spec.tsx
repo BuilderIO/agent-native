@@ -2,6 +2,10 @@
 
 // The shared node_modules link can resolve AgentKit from another worktree.
 // Exercise this checkout's controller when testing the chat bridge.
+vi.mock("./ConnectToYourAgent.js", () => ({
+  ConnectToYourAgentPill: () => null,
+}));
+
 vi.mock(
   "@agent-native/agentkit/client",
   () => import("../../../../agentkit/src/client/index.js"),
@@ -1998,8 +2002,6 @@ describe("AgentKitAssistantChat host behavior", () => {
       group?.querySelector(".agentkit-activity-cluster-items .group\\/tool"),
     ).toBeTruthy();
     expect(group?.querySelector(".agentkit-activity-item")).toBeNull();
-    // The step title is the disclosure, so the host's reasoning cell renders
-    // its text inline rather than as a second Thought row.
     expect(
       container.querySelector(".agentkit-work-step-label")?.textContent,
     ).toBe("Searching the docs");
@@ -10420,18 +10422,21 @@ describe("AgentKitAssistantChat host behavior", () => {
     ).rejects.toBe(submissionError);
   });
 
-  it("shows the missing-final-response warning from recovered run metadata", async () => {
+  it("shows the missing-final-response transcript once even with recovered warning metadata", async () => {
+    const warning =
+      "The agent stopped after reading mail without sending a final message.";
     chatMocks.thread.messages = [
       {
         id: "assistant-warning",
         role: "assistant",
         status: "complete",
         createdAt: new Date().toISOString(),
-        parts: [{ type: "text", text: "The tool completed." }],
+        parts: [{ type: "text", text: warning }],
         metadata: {
           custom: {
             runWarning: {
               errorCode: "final_response_missing_after_tool",
+              message: warning,
             },
           },
         },
@@ -10439,7 +10444,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     ];
     await mount(baseProps());
 
-    expect(container.querySelector('[role="status"]')?.textContent).toContain(
+    expect(container.textContent).not.toContain(
       "agentChat.message.missingFinal",
     );
   });

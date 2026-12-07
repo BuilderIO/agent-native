@@ -184,16 +184,14 @@ async function selectLayer(
   await expect(button).toBeVisible();
   await button.click(additive ? { modifiers: [PRIMARY] } : {});
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
 }
 
 async function selectedLayerIds(page: Page): Promise<string[]> {
   return page
     .getByRole("tree", { name: "Layers" })
-    .locator(
-      '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
-    )
+    .locator('[role="treeitem"][aria-selected="true"][data-layer-node-id]')
     .evaluateAll((buttons) =>
       buttons
         .map((button) => button.getAttribute("data-layer-node-id"))

@@ -1,7 +1,12 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Callout,
+  CalloutActions,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
 import { IconAlertTriangle } from "@tabler/icons-react";
-
-import { Button } from "@/components/ui/button";
 
 export function QueryErrorState({
   onRetry,
@@ -13,12 +18,22 @@ export function QueryErrorState({
   const t = useT();
 
   return (
-    <div className="flex min-h-56 flex-col items-center justify-center gap-3 rounded-xl border border-destructive/30 px-6 py-12 text-center">
-      <IconAlertTriangle className="size-8 text-destructive" />
-      <p className="text-sm text-destructive">{t("common.genericError")}</p>
-      <Button size="sm" variant="outline" onClick={onRetry} disabled={retrying}>
-        {t("chat.figmaLink.retry")}
-      </Button>
-    </div>
+    <Callout color="warning" role="alert">
+      <CalloutIcon>
+        <IconAlertTriangle />
+      </CalloutIcon>
+      <CalloutText>{t("common.genericError")}</CalloutText>
+      <CalloutActions>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={onRetry}
+          disabled={retrying}
+          color="gray"
+        >
+          {t("chat.figmaLink.retry")}
+        </Button>
+      </CalloutActions>
+    </Callout>
   );
 }

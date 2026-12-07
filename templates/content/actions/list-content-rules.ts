@@ -8,7 +8,7 @@ import { contentRuleOutput } from "./_content-rule-output.js";
 
 export default defineAction({
   description:
-    "List a collection's rules: each one's trigger (a row is added, or a column changes, optionally to chosen options), optional condition, the column it sets and to what, and whether it is on or paused. Rules are a Lab; this fails until the Rules Lab is on.",
+    "List a collection's rules: each one's trigger (a row is added, or a column changes, optionally to chosen options), optional condition, the column it sets and to what or the column it fills with AI and the instruction, whether it is on or paused, and for a Fill with AI rule how many of its 200 daily fills the last 24 hours used and when it can fill again once it reaches them. Rules are a Lab; this fails until the Rules Lab is on.",
   readOnly: true,
   http: { method: "GET" },
   mcpTool: true,

@@ -359,9 +359,10 @@ match the page's current text exactly once. Content builds the tracked change
 and anchor server-side; the page stays unchanged until a reviewer accepts.
 The action separates disjoint punctuation and word changes into independent
 review edits. Its result gives the first `suggestionId`, all `suggestionIds`,
-and a `proposalId`. To add another
-find/replace call to that proposal, pass its `proposalId`, the same `summary`,
-and a fresh `idempotencyKey`. Retry the same call with its original key.
+a `proposalId`, and the review's `summary` (Content writes one when you leave
+it out). To add another find/replace call to that review, pass its
+`proposalId`, that `summary` unchanged, and a fresh `idempotencyKey`; each
+edit's card names its own change. Retry the same call with its original key.
 An unchanged replacement creates no suggestion and reports an error.
 Inside tables, callouts, toggles, and columns, suggest text: edit a cell, or
 edit or add a paragraph in a callout, toggle, or column. Keep each `find`
@@ -396,7 +397,11 @@ suggestions leave the Page unchanged and drop out of review. Call
 `baseRevision` as `observedBase`. An accept that fails with `suggestion_stale`
 didn't land because the text around it changed; the Page is unchanged and the
 suggestion stays pending, so tell the user which suggestion it was instead of
-counting it as accepted. Suggested edits are
+counting it as accepted. To undo an accept the user asks to take back, call
+`reopen-resource-suggestion` with a fresh idempotency key: it puts the old
+words back and makes the suggestion pending again, or fails with
+`suggestion_stale`, changing nothing, when those words were edited since.
+Suggested edits are
 unavailable for local-file, source-owned, externally linked, or trashed Pages,
 Collection Pages, Pages with inline databases, and collection-item Pages without
 an accessible primary Blocks field.

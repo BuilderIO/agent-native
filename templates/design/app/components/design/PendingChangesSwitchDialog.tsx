@@ -1,18 +1,17 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { toast } from "sonner";
-
 import {
   AlertDialog,
   AlertDialogCancel,
-  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
+  AlertDialogPopup,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+} from "@agent-native/toolkit/ui/base-ui/alert-dialog";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+
 import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 
 export function PendingChangesSwitchDialog({
@@ -37,7 +36,7 @@ export function PendingChangesSwitchDialog({
   const build = useActionMutation("build-frame-changes");
   return (
     <AlertDialog open={open}>
-      <AlertDialogContent>
+      <AlertDialogPopup>
         <AlertDialogHeader>
           <AlertDialogTitle>
             {t(
@@ -65,30 +64,31 @@ export function PendingChangesSwitchDialog({
           </AlertDialogCancel>
           <Button
             variant="outline"
+            color="gray"
             disabled={build.isPending}
             onClick={onDiscard}
           >
             {t("designEditor.build.discard")}
           </Button>
           <Button
-            disabled={build.isPending}
+            loading={build.isPending}
             onClick={() =>
               build.mutate(
                 { designId },
                 {
                   onSuccess: onBuilt,
                   onError: (error) => {
-                    if (!reportLimit(error)) toast.error(error.message);
+                    if (!reportLimit(error))
+                      toast.add({ type: "error", title: error.message });
                   },
                 },
               )
             }
           >
-            {build.isPending ? <Spinner /> : null}
             {t("designEditor.build.run")}
           </Button>
         </AlertDialogFooter>
-      </AlertDialogContent>
+      </AlertDialogPopup>
     </AlertDialog>
   );
 }

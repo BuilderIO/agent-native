@@ -78,7 +78,7 @@
     }
   ],
   "coverage": {
-    "syncCommit": "cb8610ab5a2a0ef32987d96517405e634d15a9e2",
+    "syncCommit": "6bd85ed43554f47354adfb628747d4361623965b",
     "code": [
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -148,7 +148,7 @@
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "updateRunAborted",
-        "sha256": "16c9b7bbad101afb547b6bb9447aab90931bfe94781caf5ad2057cc934f1efb1"
+        "sha256": "ea817a2cc27c8376b8b6d09c60d6e88d2e2952511b2f4f3c79a331ad31742080"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",

@@ -92,6 +92,25 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
   useAgentSettingsTabs: () => [],
 }));
 
+vi.mock("@agent-native/toolkit/app/org", () => ({
+  OrgGeneralPageActionsProvider: ({
+    actions,
+    children,
+  }: {
+    actions: React.ReactNode;
+    children: React.ReactNode;
+  }) => (
+    <div data-testid="org-actions-provider">
+      <div data-testid="org-actions">{actions}</div>
+      {children}
+    </div>
+  ),
+}));
+
+vi.mock("@/components/layout/CreateOrganizationDialog", () => ({
+  CreateOrganizationButton: () => <button>create-organization</button>,
+}));
+
 vi.mock("@shared/labs", () => ({
   FULL_APP_BUILDING_LAB: { key: "full-app-building" },
 }));
@@ -126,6 +145,18 @@ describe("Design settings", () => {
   function renderSettings() {
     act(() => root.render(<SettingsRoute />));
   }
+
+  it("hands Create organization to the Organization page header", () => {
+    renderSettings();
+
+    const provider = container.querySelector(
+      '[data-testid="org-actions-provider"]',
+    );
+    expect(
+      provider?.querySelector('[data-testid="org-actions"]')?.textContent,
+    ).toBe("create-organization");
+    expect(provider?.querySelector("main")).not.toBeNull();
+  });
 
   const observabilityTab = () =>
     container.querySelector<HTMLAnchorElement>(

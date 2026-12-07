@@ -34,13 +34,18 @@ vi.mock("@agent-native/core/client/hooks", () => ({
 vi.mock("@agent-native/core/client/launchdarkly", () => ({
   useLaunchDarklyFlag: () => false,
 }));
-vi.mock("sonner", () => ({
-  toast: {
-    error: mocks.toastError,
-    success: mocks.toastSuccess,
-    info: mocks.toastInfo,
-  },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: {
+      error: mocks.toastError,
+      success: mocks.toastSuccess,
+      info: mocks.toastInfo,
+    },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import { useInteractCapture } from "./use-interact-capture";
 

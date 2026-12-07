@@ -2,21 +2,29 @@ import {
   Controls,
   Description,
   DocsContext,
+  Markdown,
   Primary,
   Title,
 } from "@storybook/addon-docs/blocks";
 import { useContext } from "react";
 
+import { standaloneImports } from "./public-imports.js";
+
 export default function ReferencePage() {
-  const examples = useContext(DocsContext)
-    .componentStories()
+  const stories = useContext(DocsContext).componentStories();
+  const guide = stories[0]?.parameters.docs?.description?.component;
+  const examples = stories
     .slice(1)
     .filter((story) => story.tags.includes("autodocs"));
   return (
     <>
       <Title />
       <Primary />
-      <Description />
+      {typeof guide === "string" ? (
+        <Markdown>{standaloneImports(guide)}</Markdown>
+      ) : (
+        <Description />
+      )}
       <Controls />
       {examples.length > 0 && (
         <nav aria-label="More examples" className="sbdocs-content">

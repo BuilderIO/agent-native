@@ -46,6 +46,7 @@ import {
 } from "../shared/form-question-block.js";
 import { appendNfmBlocks } from "../shared/nfm.js";
 import {
+  isBlockingProperty,
   isComputedPropertyType,
   isDocumentPropertyDateValue,
   isPrimaryBlocksField,
@@ -108,7 +109,11 @@ const OPTION_COLORS: DocumentPropertyOptionColor[] = [
 function isAskable(definition: DefinitionRow) {
   return (
     !definition.systemRole &&
-    !isComputedPropertyType(definition.type as DocumentPropertyType)
+    !isComputedPropertyType(definition.type as DocumentPropertyType) &&
+    !isBlockingProperty({
+      type: definition.type,
+      options: parsePropertyOptions(definition.optionsJson),
+    })
   );
 }
 
@@ -473,6 +478,7 @@ function seedPageContent(
           type: definition.type as DocumentPropertyType,
           systemRole:
             definition.systemRole as DocumentPropertySystemRole | null,
+          options: parsePropertyOptions(definition.optionsJson),
         },
       })),
   )

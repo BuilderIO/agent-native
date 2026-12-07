@@ -21,6 +21,7 @@ export {
   defaultParseValue,
   diffTopLevel,
   planDocReconcile,
+  type SurgicalApplyOptions,
   type TopLevelDiff,
 } from "./surgical-apply.js";
 export {

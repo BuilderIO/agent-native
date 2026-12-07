@@ -157,7 +157,10 @@ vi.mock("./agent-sidebar-url-sync.js", () => ({
   SettingsReturnPathRecorder: () => null,
   URLSync: () => <div data-testid="agent-sidebar-url-sync" />,
 }));
-vi.mock("@agent-native/core/client/mcp-app-host", () => ({}));
+vi.mock("@agent-native/core/client/mcp-app-host", () => ({
+  isMcpAppWidgetEmbed: () => false,
+  useIsMcpAppWidgetEmbed: () => false,
+}));
 vi.mock("@agent-native/core/client/app-config", () => ({
   injectedAgentNativeConfig: () => ({
     harness: mockHostedHarness.configured ? {} : undefined,

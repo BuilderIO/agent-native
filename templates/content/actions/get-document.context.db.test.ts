@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
+import { eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const onScreen = vi.hoisted(() => ({
@@ -134,7 +135,7 @@ async function addCollection(args: {
   documentId: string;
   ownerEmail?: string;
   parentId?: string | null;
-  systemRole?: "files";
+  systemRole?: "files" | "favorites";
 }) {
   await addDocument({
     id: args.documentId,
@@ -567,6 +568,206 @@ describe("get-document context and properties", () => {
     } finally {
       onScreen.navigation = null;
       onScreen.movesTo = null;
+    }
+  });
+
+  it("takes the pages above out of the page list on screen once this chat left them out", async () => {
+    await addDocument({ id: "list-folder" });
+    await addCollection({
+      id: "list-tracker",
+      documentId: "list-tracker-page",
+      parentId: "list-folder",
+    });
+    await addDocument({ id: "list-row", parentId: "list-tracker-page" });
+    await addItem({
+      id: "list-row-item",
+      databaseId: "list-tracker",
+      documentId: "list-row",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    await addDocument({ id: "list-neighbor" });
+    type PageList = {
+      count: number;
+      containedDatabaseItemCount: number;
+      items: { id: string; title: string }[];
+    };
+    const pageListWith = async (contextLeaveOut: string[]) => {
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        () => viewScreenAction.run({}),
+      )) as { documentTree: PageList };
+      return screen.documentTree;
+    };
+
+    try {
+      onScreen.navigation = { documentId: "list-row" };
+      const everything = await pageListWith([]);
+      const listed = everything.items.map((item) => item.id);
+      expect(listed).toEqual(
+        expect.arrayContaining([
+          "list-folder",
+          "list-tracker-page",
+          "list-neighbor",
+        ]),
+      );
+      expect(await pageListWith(["memory"])).toEqual(everything);
+
+      const leftOut = await pageListWith(["pages-above"]);
+      expect(leftOut.items.map((item) => item.id)).toEqual(
+        listed.filter(
+          (id) => id !== "list-folder" && id !== "list-tracker-page",
+        ),
+      );
+      expect(leftOut.count).toBe(everything.count - 2);
+      expect(leftOut.containedDatabaseItemCount).toBe(
+        everything.containedDatabaseItemCount,
+      );
+
+      onScreen.navigation = { documentId: "list-tracker-page" };
+      const onTracker = await pageListWith(["pages-above"]);
+      expect(onTracker.items.map((item) => item.id)).toEqual(
+        listed.filter((id) => id !== "list-folder"),
+      );
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("keeps a space in the page list when the pages above are left out, unless it has a Description", async () => {
+    await addCollection({
+      id: "list-files",
+      documentId: "list-files-page",
+      systemRole: "files",
+    });
+    await addDocument({ id: "list-spaced" });
+    await addItem({
+      id: "list-spaced-item",
+      databaseId: "list-files",
+      documentId: "list-spaced",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    const listedWithPagesAboveLeftOut = async () => {
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(["pages-above"]) },
+        },
+        () => viewScreenAction.run({}),
+      )) as { documentTree: { items: { id: string }[] } };
+      return screen.documentTree.items.map((item) => item.id);
+    };
+
+    try {
+      onScreen.navigation = { documentId: "list-spaced" };
+      expect(await listedWithPagesAboveLeftOut()).not.toContain(
+        "list-files-page",
+      );
+      await getDb()
+        .update(schema.documents)
+        .set({ description: "" })
+        .where(eq(schema.documents.id, "list-files-page"));
+      expect(await listedWithPagesAboveLeftOut()).toContain("list-files-page");
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
+  it("lists the pages in a space, and still counts a collection's rows without naming them", async () => {
+    await addCollection({
+      id: "inspace-files",
+      documentId: "inspace-files-page",
+      systemRole: "files",
+    });
+    await addCollection({
+      id: "inspace-favorites",
+      documentId: "inspace-favorites-page",
+      systemRole: "favorites",
+    });
+    await getDb()
+      .update(schema.documents)
+      .set({ description: "" })
+      .where(
+        inArray(schema.documents.id, [
+          "inspace-files-page",
+          "inspace-favorites-page",
+        ]),
+      );
+    await addDocument({ id: "inspace-page" });
+    await addDocument({ id: "inspace-child", parentId: "inspace-page" });
+    await addCollection({
+      id: "inspace-tracker",
+      documentId: "inspace-tracker-page",
+      parentId: "inspace-page",
+    });
+    await addDocument({ id: "inspace-row", parentId: "inspace-tracker-page" });
+    await addDocument({ id: "inspace-row-child", parentId: "inspace-row" });
+    const createdAt = "2026-02-01T00:00:00.000Z";
+    await addItem({
+      id: "inspace-page-item",
+      databaseId: "inspace-files",
+      documentId: "inspace-page",
+      position: 0,
+      createdAt,
+    });
+    await addItem({
+      id: "inspace-page-favorite",
+      databaseId: "inspace-favorites",
+      documentId: "inspace-page",
+      position: 0,
+      createdAt,
+    });
+    await addItem({
+      id: "inspace-row-item",
+      databaseId: "inspace-tracker",
+      documentId: "inspace-row",
+      position: 0,
+      createdAt,
+    });
+    type PageList = {
+      count: number;
+      containedDatabaseItemCount: number;
+      items: { id: string }[];
+    };
+    const pageListWith = async (contextLeaveOut: string[]) => {
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        () => viewScreenAction.run({}),
+      )) as { documentTree: PageList };
+      return screen.documentTree;
+    };
+
+    try {
+      onScreen.navigation = { documentId: "inspace-row" };
+      const everything = await pageListWith([]);
+      const listed = everything.items.map((item) => item.id);
+      expect(listed).toEqual(
+        expect.arrayContaining([
+          "inspace-files-page",
+          "inspace-page",
+          "inspace-child",
+          "inspace-tracker-page",
+        ]),
+      );
+      expect(listed).not.toContain("inspace-row");
+      expect(listed).not.toContain("inspace-row-child");
+      expect(everything.containedDatabaseItemCount).toBeGreaterThanOrEqual(2);
+
+      const leftOut = await pageListWith(["pages-above"]);
+      expect(leftOut.items.map((item) => item.id)).toEqual(
+        listed.filter(
+          (id) => id !== "inspace-page" && id !== "inspace-tracker-page",
+        ),
+      );
+    } finally {
+      onScreen.navigation = null;
     }
   });
 

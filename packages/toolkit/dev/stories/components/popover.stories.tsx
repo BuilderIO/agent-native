@@ -7,6 +7,7 @@ import * as React from "react";
 import { expect, waitFor, within } from "storybook/test";
 
 import { Button } from "../../../src/ui/base-ui/button.js";
+import { IconButton } from "../../../src/ui/base-ui/button.js";
 import {
   Dialog,
   DialogPopup,
@@ -16,6 +17,8 @@ import {
 import { Input } from "../../../src/ui/base-ui/input.js";
 import {
   Popover,
+  PopoverBody,
+  PopoverHeader,
   PopoverPopup,
   PopoverDescription,
   PopoverTitle,
@@ -100,6 +103,41 @@ type Story = StoryObj<PopoverProps>;
 /** The popover with the props from the controls. */
 export const Playground: Story = {
   render: (args) => <CustomContainer {...args} />,
+};
+
+/** A header row with a leading icon, a title that truncates, an accessory and actions, over a stacked body. */
+export const WithHeader: Story = {
+  render: (args) => (
+    <div className="p-4">
+      <Popover defaultOpen>
+        <PopoverTrigger render={<Button variant="surface" color="gray" />}>
+          Open popover
+        </PopoverTrigger>
+        <PopoverPopup {...args} width={256}>
+          <PopoverHeader
+            icon={<span aria-hidden>◐</span>}
+            accessory={<span>2</span>}
+            actions={
+              <IconButton variant="ghost" color="gray" aria-label="Close">
+                ×
+              </IconButton>
+            }
+          >
+            <PopoverTitle>A layer property title that is long</PopoverTitle>
+          </PopoverHeader>
+          <PopoverBody>
+            <Input aria-label="Value" defaultValue="100%" />
+          </PopoverBody>
+        </PopoverPopup>
+      </Popover>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const dialog = await page.findByRole("dialog");
+    await expect(dialog.querySelector(".popover-header-icon")).not.toBeNull();
+    await expect(dialog.querySelector(".popover-body")).not.toBeNull();
+  },
 };
 
 /** Opened from inside a dialog, it paints above it and keeps Escape local. */

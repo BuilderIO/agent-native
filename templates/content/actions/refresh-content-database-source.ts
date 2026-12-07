@@ -111,7 +111,7 @@ export default defineAction({
       .boolean()
       .optional()
       .describe(
-        "Internal Builder continuation mode. Read every remaining page from the persisted continuation offset.",
+        "Internal Builder continuation mode. Read the next page from the persisted continuation offset.",
       ),
     expectedBuilderContinuationOffset: z
       .number()

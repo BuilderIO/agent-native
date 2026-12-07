@@ -170,6 +170,15 @@ function pressEscape(target: Element) {
   return event;
 }
 
+function listRow(container: HTMLElement, name: string) {
+  return found(
+    Array.from(container.querySelectorAll("li")).find((row) =>
+      row.textContent.startsWith(name),
+    ),
+    `${name} line`,
+  );
+}
+
 beforeEach(() => {
   state.thread = { runs: { "run-1": {} }, queuedMessages: [], messages: [] };
   state.leftOut = [];
@@ -203,7 +212,7 @@ describe("AgentContextLine", () => {
     expect(line.button("Put Your memory back in this chat")).toBeUndefined();
     await saved(["memory"]);
     act(() => line.toggle().click());
-    expect(line.toggle().textContent).toContain("+ 2 more");
+    expect(line.toggle().textContent).toContain("+ 3 more");
     expect(line.toggle().textContent).toContain("· 1 left out");
     line.open();
     const memory = line.buttonNamed("Put Your memory back in this chat");
@@ -260,6 +269,33 @@ describe("AgentContextLine", () => {
     );
     expect(lockedRow.querySelectorAll("button")).toHaveLength(1);
     expect(line.container.textContent).not.toContain("Blog");
+  });
+
+  it("lists the titles of your pages with no Leave out", () => {
+    const line = renderLine();
+    line.open();
+    const row = listRow(line.container, "Your pages");
+    expect(row.textContent).toContain("titles only");
+    expect(row.querySelectorAll("button")).toHaveLength(1);
+    act(() => found(row.querySelector("button"), "Your pages").click());
+    const opened = listRow(line.container, "Your pages").textContent;
+    expect(opened).toContain(
+      "The titles of the pages you can open, as in your sidebar",
+    );
+    expect(opened).not.toContain("The pages it’s in are left out of it too.");
+  });
+
+  it("says the pages it’s in are out of your pages’ titles once this chat left them out", () => {
+    state.leftOut = ["pages-above"];
+    const line = renderLine();
+    expect(line.toggle().textContent).toContain("+ 3 more");
+    expect(line.toggle().textContent).toContain("· 1 left out");
+    line.open();
+    const row = listRow(line.container, "Your pages");
+    act(() => found(row.querySelector("button"), "Your pages").click());
+    expect(listRow(line.container, "Your pages").textContent).toContain(
+      "The pages it’s in are left out of it too.",
+    );
   });
 
   it("folds when a send starts a run, and stays open when it fails", () => {

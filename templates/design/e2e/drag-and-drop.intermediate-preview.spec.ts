@@ -139,7 +139,8 @@ test("held canvas reorder tracks each intermediate insertion slot and is one und
       sampleYs.push(held!.slotY);
       expect(held!.parent).toBe("row");
       expect(held!.order).toEqual(["a", "b", "c"]);
-      expect(held!.guideColor).toBe("rgb(15, 155, 255)");
+      // oracle-change: Design’s light and dark brand fill is #4251db.
+      expect(held?.guideColor).toBe("rgb(66, 81, 219)");
       expect(await indexHtml(page, id)).toBe(before);
     }
     expect(

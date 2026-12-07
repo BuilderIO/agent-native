@@ -11,7 +11,11 @@
     "dbToolScopingDenylist": {
       "design_app_runs": "Agent run history per design, read only through the design's access check; it holds no owner of its own.",
       "design_frame_captures": "Captured frames per design, read only through the design's access check; it holds no owner of its own.",
-      "design_app_previews": "Frozen preview copies per design, opened only through the design's invite check; it holds no owner of its own."
+      "design_app_previews": "Frozen preview copies per design, opened only through the design's invite check; it holds no owner of its own.",
+      "design_spotlights": "One live spotlight per design, read and changed only through the spotlight actions, which check viewer access on the parent design.",
+      "design_spotlight_responses": "Per-viewer answers to a spotlight, changed only through respond-design-spotlight, which checks viewer access on the parent design.",
+      "design_spotlight_takeovers": "Requests to take over a spotlight, changed only through the takeover actions, which check viewer access on the parent design.",
+      "design_viewers": "Who opened a design and when, written only by record-design-view and read by list-design-viewers, which check viewer access on the parent design."
     }
   }
 }

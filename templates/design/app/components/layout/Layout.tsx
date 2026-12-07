@@ -16,7 +16,16 @@ import { HeaderActionsProvider } from "@agent-native/toolkit/app-shell";
 import { AgentSidebar, focusAgentChat } from "@agent-native/toolkit/app/chat";
 import { useGuidedQuestionFlow } from "@agent-native/toolkit/app/chat/agentkit-chat";
 import { isSettingsPathname } from "@agent-native/toolkit/app/settings";
-import { IconMenu2 } from "@tabler/icons-react";
+import {
+  AppShell,
+  AppShellCanvas,
+  SidebarToggle,
+} from "@agent-native/toolkit/ui/base-ui/app-shell";
+import {
+  PageHeader,
+  PageHeaderTitle,
+} from "@agent-native/toolkit/ui/base-ui/page-header";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   createContext,
   useCallback,
@@ -45,6 +54,7 @@ import {
   useDetectedFigmaComposerLink,
 } from "../editor/FigmaLinkComposerBubble";
 import { Header, isDesignHomeRoute, MobileHeaderActions } from "./Header";
+import { OrganizationInvitations } from "./OrganizationInvitations";
 import { Sidebar } from "./Sidebar";
 
 interface LayoutProps {
@@ -169,9 +179,9 @@ export function Layout({ children }: LayoutProps) {
   });
   const designQuestionsWaitingSlot =
     showSidebarQuestionsWaitingSlot && pendingDesignQuestions?.length ? (
-      <div className="px-4 pb-2 pt-1 text-xs text-muted-foreground">
+      <Text as="div" className="px-4 pb-2 pt-1 text-fg-muted">
         {"Waiting for your answers in the canvas." /* i18n-ignore */}
-      </div>
+      </Text>
     ) : null;
 
   useEffect(() => {
@@ -203,7 +213,7 @@ export function Layout({ children }: LayoutProps) {
     return (
       <HeaderActionsProvider>
         <MobileSidebarContext.Provider value={null}>
-          <div className="flex h-[100dvh] w-full overflow-hidden bg-background text-foreground">
+          <div className="flex h-[100dvh] w-full overflow-hidden bg-surface-app text-fg">
             {/* Matches the standalone editor's depth: a resolving session
                 switches modes, and a different tree remounts the editor. */}
             <div className="contents">
@@ -226,8 +236,8 @@ export function Layout({ children }: LayoutProps) {
     return (
       <HeaderActionsProvider>
         <MobileSidebarContext.Provider value={null}>
-          <div className="agent-layout-shell flex h-dvh w-full overflow-hidden bg-background text-foreground">
-            <div className="agent-layout-main-surface design-editor-main-surface flex h-full flex-1 flex-col overflow-hidden">
+          <div className="agent-layout-shell flex h-dvh w-full overflow-hidden bg-surface-app text-fg">
+            <div className="agent-layout-main-surface flex h-full flex-1 flex-col overflow-hidden">
               <main className="agent-native-app-main flex-1 overflow-hidden">
                 {children}
               </main>
@@ -239,49 +249,31 @@ export function Layout({ children }: LayoutProps) {
   }
 
   const shell = (
-    <div className="agent-layout-shell flex h-dvh w-full overflow-hidden bg-background text-foreground">
-      {showAppNav && mobileSidebarOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-foreground/50 md:hidden"
-          onClick={() => setMobileSidebarOpen(false)}
-        />
-      )}
-      {showAppNav && (
-        <div
-          className={cn(
-            "agent-layout-left-drawer fixed inset-y-0 start-0 z-50 transition-transform duration-200 ease-out md:static md:z-auto md:transition-none motion-reduce:transition-none",
-            mobileSidebarOpen
-              ? "translate-x-0"
-              : "-translate-x-full rtl:translate-x-full md:translate-x-0 md:rtl:translate-x-0",
-          )}
-        >
-          <Sidebar />
-        </div>
-      )}
-      <div className="agent-layout-main-surface flex h-full flex-1 flex-col overflow-hidden">
+    <AppShell
+      className="agent-layout-shell h-dvh w-full"
+      sidebarOpen={mobileSidebarOpen}
+      onSidebarOpenChange={setMobileSidebarOpen}
+    >
+      {showAppNav && <Sidebar />}
+      <AppShellCanvas className="agent-layout-main-surface overflow-hidden">
         {showMobileTopBar && (
-          <div className="flex h-12 shrink-0 items-center border-b border-border bg-sidebar px-4 md:hidden">
-            <button
-              onClick={openMobileSidebar}
-              className="-ms-1 me-3 cursor-pointer rounded-md p-2.5 hover:bg-sidebar-accent/50"
+          <PageHeader className="md:hidden">
+            <SidebarToggle
               aria-label={t("navigation.openNavigation")}
-            >
-              <IconMenu2 className="h-5 w-5 text-foreground" />
-            </button>
-            <span className="text-base font-bold tracking-tight">
-              {t("navigation.brand")}
-            </span>
-          </div>
+              mobileOnly
+            />
+            <PageHeaderTitle>{t("navigation.brand")}</PageHeaderTitle>
+          </PageHeader>
         )}
         {!hideHeader && (
           <>
             {!isDesignHomeRoute(location.pathname) ? (
               <MobileHeaderActions />
             ) : null}
-            <Header onOpenNavigation={openMobileSidebar} />
+            <Header />
           </>
         )}
-        <main
+        <div
           className={cn(
             "agent-native-app-main min-h-0 flex-1",
             isDesignEditor || isChatRoute || isSettingsRoute
@@ -289,10 +281,15 @@ export function Layout({ children }: LayoutProps) {
               : "overflow-y-auto",
           )}
         >
+          {isDesignEditor || isChatRoute || isSettingsRoute ? null : (
+            <OrganizationInvitations
+              clearFloatingActions={isDesignHomeRoute(location.pathname)}
+            />
+          )}
           {children}
-        </main>
-      </div>
-    </div>
+        </div>
+      </AppShellCanvas>
+    </AppShell>
   );
 
   return (

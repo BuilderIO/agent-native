@@ -69,7 +69,7 @@
   inset: 0 auto auto 0;
   transform-origin: 0 0;
   background: var(--surface-raised);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-4);
 }
 .workspace-art-layer {
   content-visibility: auto;
@@ -90,6 +90,12 @@
 .workspace-art-layer[aria-pressed="true"] {
   outline: 3px solid var(--line-focus);
   outline-offset: -2px;
+}
+/* A selected frame already outlines the group. Reveal its selected descendants on inspection. */
+.workspace-art-layer[aria-pressed="true"]
+  + .workspace-frame-children
+  .workspace-art-layer[aria-pressed="true"]:not(:hover, :focus-visible) {
+  outline-color: var(--brand-a6);
 }
 .workspace-art-layer:hover:not([aria-disabled="true"], [aria-pressed="true"]) {
   box-shadow: inset 0 0 0 2px var(--line-focus);

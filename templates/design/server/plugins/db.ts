@@ -689,6 +689,70 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
   },
   {
     version: 54,
+    name: "design-archived-at",
+    sql: `ALTER TABLE designs ADD COLUMN IF NOT EXISTS archived_at TEXT`,
+  },
+  {
+    version: 55,
+    name: "design-pages",
+    sql: `CREATE TABLE IF NOT EXISTS design_pages (
+      id TEXT PRIMARY KEY,
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      position INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT,
+      updated_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS design_pages_design_position_idx ON design_pages (design_id, position);
+    ALTER TABLE design_files ADD COLUMN IF NOT EXISTS page_id TEXT`,
+  },
+  {
+    version: 56,
+    name: "design-spotlights",
+    sql: `CREATE TABLE IF NOT EXISTS design_spotlights (
+      design_id TEXT PRIMARY KEY REFERENCES designs(id) ON DELETE CASCADE,
+      spotlighter_email TEXT NOT NULL,
+      spotlighter_name TEXT NOT NULL,
+      started_at TEXT NOT NULL,
+      countdown_seconds INTEGER NOT NULL,
+      expires_at TEXT NOT NULL
+    )`,
+  },
+  {
+    version: 57,
+    name: "design-viewers",
+    sql: `CREATE TABLE IF NOT EXISTS design_viewers (
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      viewer_email TEXT NOT NULL,
+      viewer_name TEXT NOT NULL,
+      avatar_url TEXT,
+      color TEXT,
+      last_viewed_at TEXT NOT NULL,
+      PRIMARY KEY (design_id, viewer_email)
+    );
+    CREATE INDEX IF NOT EXISTS design_viewers_design_viewed_idx ON design_viewers (design_id, last_viewed_at)`,
+  },
+  {
+    version: 58,
+    name: "design-spotlight-requests",
+    sql: `CREATE TABLE IF NOT EXISTS design_spotlight_responses (
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      spotlight_started_at TEXT NOT NULL,
+      viewer_email TEXT NOT NULL,
+      response TEXT NOT NULL,
+      responded_at TEXT NOT NULL,
+      PRIMARY KEY (design_id, spotlight_started_at, viewer_email)
+    );
+    CREATE TABLE IF NOT EXISTS design_spotlight_takeovers (
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      requester_email TEXT NOT NULL,
+      requester_name TEXT NOT NULL,
+      requested_at TEXT NOT NULL,
+      PRIMARY KEY (design_id, requester_email)
+    )`,
+  },
+  {
+    version: 59,
     name: "design-app-runs",
     sql: `CREATE TABLE IF NOT EXISTS design_app_runs (
       id TEXT PRIMARY KEY,
@@ -705,7 +769,7 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     CREATE INDEX IF NOT EXISTS design_app_runs_design_idx ON design_app_runs (design_id, started_at)`,
   },
   {
-    version: 55,
+    version: 60,
     name: "design-frame-captures",
     sql: `CREATE TABLE IF NOT EXISTS design_frame_captures (
       id TEXT PRIMARY KEY,
@@ -722,18 +786,18 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     CREATE INDEX IF NOT EXISTS design_frame_captures_frame_idx ON design_frame_captures (design_id, frame_id, captured_at)`,
   },
   {
-    version: 56,
+    version: 61,
     name: "design-fusion-edits-build-log",
     sql: `ALTER TABLE design_fusion_edits ADD COLUMN IF NOT EXISTS frame_id TEXT;
     ALTER TABLE design_fusion_edits ADD COLUMN IF NOT EXISTS change TEXT`,
   },
   {
-    version: 57,
+    version: 62,
     name: "design-app-runs-undoes-run",
     sql: `ALTER TABLE design_app_runs ADD COLUMN IF NOT EXISTS undoes_run_id TEXT`,
   },
   {
-    version: 58,
+    version: 63,
     name: "design-app-previews",
     sql: `CREATE TABLE IF NOT EXISTS design_app_previews (
       id TEXT PRIMARY KEY,
@@ -748,12 +812,12 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     CREATE INDEX IF NOT EXISTS design_app_previews_design_idx ON design_app_previews (design_id, created_at)`,
   },
   {
-    version: 59,
+    version: 64,
     name: "design-app-runs-one-running-build",
     sql: `CREATE UNIQUE INDEX IF NOT EXISTS design_app_runs_one_running_build ON design_app_runs (design_id) WHERE kind = 'build' AND outcome = 'running'`,
   },
   {
-    version: 60,
+    version: 65,
     name: "design-credit-metering",
     sql: `CREATE TABLE IF NOT EXISTS design_credit_readings (
       owner_email TEXT NOT NULL,

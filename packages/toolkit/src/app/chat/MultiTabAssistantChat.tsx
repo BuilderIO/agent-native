@@ -37,6 +37,10 @@ import {
   useChatThreads,
   type ChatThreadScope,
 } from "@agent-native/core/client/agent-chat";
+import {
+  chatThreadIdFromSearch,
+  chatThreadQueryParams,
+} from "@agent-native/core/client/agent-sidebar-state";
 import { agentNativePath, appPath } from "@agent-native/core/client/api-path";
 import { getBrowserTabId } from "@agent-native/core/client/hooks";
 import { useChangeVersion } from "@agent-native/core/client/hooks";
@@ -48,6 +52,7 @@ import {
   useT,
 } from "@agent-native/core/client/i18n";
 import {
+  AGENT_THREAD_QUERY_PARAM,
   DEFAULT_REASONING_EFFORT,
   isReasoningEffort,
   resolveReasoningEffortSelection,
@@ -68,7 +73,6 @@ import {
   PopoverAnchor,
   PopoverContent,
 } from "@agent-native/toolkit/ui/popover";
-import { Skeleton } from "@agent-native/toolkit/ui/skeleton";
 import {
   Tooltip,
   TooltipContent,
@@ -84,9 +88,9 @@ import React, {
   useLayoutEffect,
   useCallback,
 } from "react";
-import { toast } from "sonner";
 
 import { AgentKitTranscriptSkeleton } from "../agentkit/react/components.js";
+import { Skeleton, toast } from "../agentkit/react/controls.js";
 import {
   getAgentChatNavigationKey,
   type AgentChatNavigationKey,
@@ -103,7 +107,10 @@ import {
   type AssistantChatSnapshotSaveSource,
   type AssistantChatSendOptions,
 } from "./chat/surface-types.js";
-import { fallbackChatTitle } from "./fallback-chat-title.js";
+import {
+  chatTitleSourceText,
+  fallbackChatTitle,
+} from "./fallback-chat-title.js";
 import {
   OwnershipChatHistoryRail,
   ownDraftRows,
@@ -888,6 +895,11 @@ function resolveThreadUrlSync(
   };
 }
 
+function readDeepLinkedThreadId(): string | null {
+  if (typeof window === "undefined") return null;
+  return normalizeUrlThreadId(chatThreadIdFromSearch(window.location.search));
+}
+
 function readUrlThreadId(paramName: string): string | null {
   if (typeof window === "undefined") return null;
   try {
@@ -895,7 +907,7 @@ function readUrlThreadId(paramName: string): string | null {
     return normalizeUrlThreadId(
       params.get(paramName) ??
         (paramName === DEFAULT_THREAD_URL_PARAM
-          ? params.get("threadId")
+          ? (params.get(AGENT_THREAD_QUERY_PARAM) ?? params.get("threadId"))
           : null),
     );
   } catch {
@@ -1124,7 +1136,7 @@ export function MultiTabAssistantChat({
       : null,
   );
   const [deepLinkedThreadId] = useState<string | null>(() =>
-    threadUrlSyncEnabled ? null : readUrlThreadId(DEFAULT_THREAD_URL_PARAM),
+    threadUrlSyncEnabled ? null : readDeepLinkedThreadId(),
   );
   const [activeDeepLinkedThreadId, setActiveDeepLinkedThreadId] =
     useState(deepLinkedThreadId);
@@ -1161,8 +1173,7 @@ export function MultiTabAssistantChat({
 
   useEffect(() => {
     if (threadUrlSyncEnabled) return;
-    const update = () =>
-      setActiveDeepLinkedThreadId(readUrlThreadId(DEFAULT_THREAD_URL_PARAM));
+    const update = () => setActiveDeepLinkedThreadId(readDeepLinkedThreadId());
     const uninstallHistoryPatch = installHistoryThreadUrlPatch();
     update();
     window.addEventListener("popstate", update);
@@ -1188,8 +1199,9 @@ export function MultiTabAssistantChat({
         setActiveDeepLinkedThreadId(null);
         try {
           const url = new URL(window.location.href);
-          url.searchParams.delete(DEFAULT_THREAD_URL_PARAM);
-          url.searchParams.delete("threadId");
+          for (const name of chatThreadQueryParams()) {
+            url.searchParams.delete(name);
+          }
           window.history.replaceState(
             window.history.state,
             "",
@@ -1214,6 +1226,9 @@ export function MultiTabAssistantChat({
           }
           if (threadUrlParamName !== "threadId") {
             url.searchParams.delete("threadId");
+          }
+          if (threadUrlParamName !== AGENT_THREAD_QUERY_PARAM) {
+            url.searchParams.delete(AGENT_THREAD_QUERY_PARAM);
           }
           next = `${url.pathname}${url.search}${url.hash}`;
         }
@@ -1558,7 +1573,7 @@ export function MultiTabAssistantChat({
       }
       const ref = chatRefs.current.get(threadId);
       if (ref) {
-        ref.setComposerContextItem(item, options);
+        void ref.setComposerContextItem(item, options);
         return;
       }
       const existing = pendingContextItems.current.get(threadId) ?? [];
@@ -1577,7 +1592,7 @@ export function MultiTabAssistantChat({
   const removeContextInTab = useCallback((threadId: string, key: string) => {
     const ref = chatRefs.current.get(threadId);
     if (ref) {
-      ref.removeComposerContextItem(key);
+      void ref.removeComposerContextItem(key);
       return;
     }
     const existing = pendingContextItems.current.get(threadId);
@@ -2906,7 +2921,7 @@ export function MultiTabAssistantChat({
     for (const [tabId, items] of pendingContextItems.current) {
       const ref = chatRefs.current.get(tabId);
       if (!ref) continue;
-      for (const item of items) ref.setComposerContextItem(item);
+      for (const item of items) void ref.setComposerContextItem(item);
       pendingContextItems.current.delete(tabId);
     }
 
@@ -3715,8 +3730,9 @@ export function MultiTabAssistantChat({
       message: string,
       selection: { engine?: string; model?: string },
     ) => {
-      void generateTitle(threadId, message, selection).then((title) => {
-        const resolvedTitle = title ?? fallbackChatTitle(message);
+      const titleText = chatTitleSourceText(message);
+      void generateTitle(threadId, titleText, selection).then((title) => {
+        const resolvedTitle = title ?? fallbackChatTitle(titleText);
         if (!resolvedTitle) return;
         void saveThreadDataForTab(threadId, {
           threadData: "",

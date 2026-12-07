@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "يمكن للمشرفين فقط دعوة الآخرين. اطلب المساعدة من مشرفك لدعوة الآخرين، أو اطلب منه أن يجعلك مشرفًا أيضًا.",
+  "settingsOrg.onlyAdminsCanInvite": "يمكن للمسؤولين فقط دعوة الأعضاء",
+  "settingsOrg.invitationPolicyInvalid":
+    "إعداد الدعوات المحفوظ غير صالح، لذلك لا يمكن إلا للمسؤولين الدعوة. اختر إعدادًا لإصلاحه.",
   "settingsApiKeys.approvedOrigins": "المصادر المعتمدة",
   "settingsApiKeys.originsHint":
     "مصدر HTTPS محدد واحد في كل سطر. يمنع الحقل الفارغ الإرسال. يُسمح بـ HTTP المحلي.",
@@ -70,6 +73,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "انتهى الوقت",
   "agent.failureReason.response": "لا توجد نتيجة صالحة",
   "agent.closed": "أغلق",
+  "approvals.noApprovals": "بدون موافقات",
+  "approvals.noApprovalsDescription":
+    "شغّل الإجراءات دون سؤال، في دردشة هذا التطبيق وللوكلاء الذين تربطهم من الخارج. تظل الإجراءات المقفلة تسأل، ويظل الوكلاء الخارجيون يمرون بصفحة المراجعة حيث يتطلبها الإجراء.",
+  "approvals.actionsTitle": "الإجراءات التي يمكنها السؤال",
+  "approvals.actionsDescription":
+    "اختر الإجراءات التي تسأل قبل تشغيلها في دردشة هذا التطبيق. يظل الوكلاء الذين تربطهم من الخارج، مثل Claude Code، يسألون ما لم يكن خيار «بدون موافقات» مفعّلًا.",
+  "approvals.ask": "اسأل",
+  "approvals.dontAsk": "لا تسأل",
+  "approvals.someCalls": "يسأل في بعض الاستدعاءات",
+  "approvals.locked": "مقفل",
+  "approvals.lockedReason":
+    "لا يتيح لك التطبيق إيقاف هذا. يسأل كلما احتاج هذا الإجراء إلى موافقة.",
+  "approvals.coveredByNoApprovals": "لا يسأل ما دام خيار «بدون موافقات» مفعّلًا.",
+  "approvals.saveError": "تعذّر حفظ هذا الاختيار. حاول مرة أخرى.",
+  "approvals.loadError": "تعذّر تحميل الإجراءات.",
+  "approvals.retry": "إعادة المحاولة",
+  "approvals.empty": "لا يوجد إجراء في هذا التطبيق يطلب الموافقة.",
+  "approvals.askLabel": "اسأل قبل تشغيل {{action}}",
   "approval.alwaysAllow": "السماح دائمًا",
   "approval.alwaysAllowHint": "الموافقة على هذا الأمر المحدد والسماح به دائمًا",
   "approval.alwaysAllowAction": "السماح بهذا الإجراء دائمًا",
@@ -247,6 +268,7 @@ const messages: ToolkitAgentChatTranslation = {
     "استخدم Builder.io (مجانًا) أو أعدّ تخزين كائنات متوافقًا مع S3 خاصًا بك.",
   "onboarding.fileStorage.reconnectBuilder": "استخدم Builder.io",
   "onboarding.fileStorage.custom": "استخدم مفاتيح مخصصة",
+  "onboarding.fileStorage.setUp": "إعداد التخزين",
   "onboarding.fileStorage.customDescription":
     "اضبط حاوية متوافقة مع S3 باستخدام عنوان URL عام ثابت.",
   "onboarding.capability.voiceInput.label": "الإدخال الصوتي",
@@ -291,6 +313,12 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "الوكيل",
   "common.you": "أنت",
   "agentPanel.mode": "الوضع",
+  "agentPanel.hostChatFailed": "تعذّر الإرسال إلى الدردشة. حاول مرة أخرى.",
+  "agentPanel.hostChatDraft":
+    "لا يمكن لهذه الدردشة حفظ مسودة. اكتب طلبك في الدردشة.",
+  "agentPanel.hostChatAttachments": "لا يمكن لهذه الدردشة استلام هذه المرفقات.",
+  "agentPanel.hostChatTextOnly":
+    "تم إرسال النص فقط. لا يمكن لهذه الدردشة استلام المرفقات.",
   "agentPanel.uiMode": "واجهة المستخدم",
   "agentPanel.keyScope": "نطاق المفتاح",
   "agentPanel.personalKeyScope": "شخصي",
@@ -603,6 +631,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "الوكلاء المتصلون",
   "mentions.sections.files": "الملفات",
   "mentions.sections.other": "أخرى",
+  "mentions.keyHintClose": "esc إغلاق",
+  "mentions.keyHintMove": "↑↓ تنقّل",
+  "mentions.keyHintPick": "↵ إشارة",
   "mentions.skills": "المهارات",
   "mentions.typeToSearch": "اكتب للبحث...",
   "pastedText.characters": "{{formattedCount}} حرفًا",
@@ -2988,6 +3019,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "فتح قائمة الإعدادات",
   "settingsShell.page.apiKeys": "مفاتيح API",
   "settingsShell.page.appGeneral": "عام",
+  "settingsShell.page.approvals": "الموافقات",
   "settingsShell.page.apps": "التطبيقات",
   "settingsShell.page.audit": "سجل التدقيق",
   "settingsShell.page.auth": "المصادقة",
@@ -4304,7 +4336,6 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "تم نسخ المطالبة — الصقها في Claude أو ChatGPT أو Codex أو وكيلك",
   "connectAgent.pillAriaLabel": "نسخ المطالبة لربط هذا التطبيق بوكيلك",
-  "approvalsTab.noApprovals": "بدون موافقات",
   "approvalsTab.askBeforeRowChanges": "السؤال قبل أن يغيّر الوكلاء الصفوف",
   "approvalsTab.askBeforeRowChangesDescription":
     "يسألك الوكلاء قبل تغيير الصفوف في مجموعة.",

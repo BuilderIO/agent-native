@@ -2,6 +2,37 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "उप-आइटम",
+  subItemsParentColumnName: "मूल आइटम",
+  addSubItem: "उप-आइटम जोड़ें",
+  newSubItemTitle: "नए उप-आइटम का शीर्षक",
+  openSubItemsOf: "{{title}} के उप-आइटम दिखाएँ",
+  closeSubItemsOf: "{{title}} के उप-आइटम छिपाएँ",
+  subItemsContextRow: "दिखाया गया क्योंकि एक उप-आइटम मेल खाता है",
+  failedToAddSubItem: "उप-आइटम नहीं जोड़ा जा सका",
+  subItemAddedAtTopLevel: "पंक्ति जोड़ दी गई, लेकिन उप-आइटम के रूप में नहीं",
+  subItemLoop:
+    "किसी पंक्ति को खुद के नीचे या अपने ही किसी उप-आइटम के नीचे नेस्ट नहीं किया जा सकता।",
+  subItemOneParent: "किसी पंक्ति का केवल एक मूल आइटम हो सकता है।",
+  failedToTurnOnSubItems: "उप-आइटम चालू नहीं किए जा सके",
+  searchForAParent: "मूल आइटम खोजें",
+  removeParent: "मूल आइटम हटाएँ",
+  dependencies: "निर्भरताएँ",
+  dependenciesBlockedByColumnName: "द्वारा अवरुद्ध",
+  dependenciesBlockingColumnName: "अवरुद्ध करता है",
+  dependencyLoop:
+    "कोई पंक्ति खुद से अवरुद्ध नहीं हो सकती, न ही ऐसी पंक्ति से जिसे वह पहले से सीधे या दूसरी पंक्तियों के ज़रिए अवरुद्ध करती है।",
+  dependencyRowNotEditable:
+    "आप इनमें से एक पंक्ति संपादित नहीं कर सकते, इसलिए उसका “द्वारा अवरुद्ध” नहीं बदल सकता।",
+  dependencyChanged: "सहेजते समय ये पंक्तियाँ बदल गईं। फिर से कोशिश करें।",
+  failedToTurnOnDependencies: "निर्भरताएँ चालू नहीं की जा सकीं",
+  turnOffDependenciesQuestion: "निर्भरताएँ बंद करें?",
+  turnOffDependenciesDescription:
+    "इससे “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम और उनके सभी लिंक हट जाएँगे। इसे पहले जैसा नहीं किया जा सकता।",
+  turnOff: "बंद करें",
+  failedToTurnOffDependencies: "निर्भरताएँ बंद नहीं की जा सकीं",
+  searchForABlocker: "इन्हें अवरुद्ध करने वाली पंक्ति खोजें",
+  clearBlockedBy: "“द्वारा अवरुद्ध” खाली करें",
   fitToWidth: "चौड़ाई में फ़िट करें",
   githubLinkTitle: "GitHub फ़ोल्डर लिंक करें",
   githubNewCollectionTitle: "GitHub फ़ोल्डर से नया संग्रह",
@@ -710,6 +741,13 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "स्थानीय कार्यशील प्रतियां",
+  workingCopyAdded: "{{time}} जोड़ी गई",
+  workingCopyUnavailable: "कार्यशील प्रति अब उपलब्ध नहीं है",
+  workingCopyMediaUnavailable:
+    "कार्यशील प्रति के पेज में छवियां और मीडिया नहीं जोड़े जा सकते।",
+  workingCopyLocalMediaHidden: "कार्यशील प्रति में स्थानीय मीडिया नहीं दिखाया जाता।",
+  workingCopyBlockHidden: "यह ब्लॉक कार्यशील प्रति में नहीं दिखाया जाता।",
   interruptedPicker:
     "पिछली बार फ़ोल्डर पिकर पूरा नहीं हुआ था, इसलिए इसे इस ब्राउज़र प्रोफ़ाइल में बंद कर दिया गया है। Agent-Native Desktop, Chrome, Edge या किसी अन्य Chromium ब्राउज़र का उपयोग करें।",
   unsupportedElectron:
@@ -1592,6 +1630,7 @@ const reference = {
 const sidebarPinned = {
   recent: "हाल ही में देखे गए",
   customizeSidebar: "साइडबार अनुकूलित करें",
+  sections: "साइडबार अनुभाग",
   noRecentVisits: "हाल ही में कोई पेज नहीं देखा",
   noPinnedItems: "कोई पिन किया गया आइटम नहीं",
   showMore: "और दिखाएँ",
@@ -1644,6 +1683,11 @@ const exactEnglish = {
     suggestionRejectFailed: "सुझाव अस्वीकार नहीं किया जा सका",
     proposalAcceptFailed: "सुझाव स्वीकार नहीं किए जा सके",
     proposalRejectFailed: "सुझाव अस्वीकार नहीं किए जा सके",
+    suggestionUndoAcceptFailed: "इस सुझाव को स्वीकार करना पूर्ववत नहीं हो सका",
+    suggestionUndoAcceptEdited:
+      "स्वीकार करने के बाद इसके शब्द बदले गए, इसलिए यह स्वीकार ही रहेगा। टेक्स्ट को खुद वापस बदलें।",
+    suggestionUndoAcceptDecidedAgain:
+      "तब से इसे फिर से खोला या स्वीकार किया गया है, इसलिए यह जैसा है वैसा ही रहेगा।",
     suggestionDecisionReverted:
       "यह फिर से लंबित है। उसके बाद आपने जो भी टाइप किया, वह सुरक्षित है।",
     proposalDecisionReverted:
@@ -2001,6 +2045,12 @@ const overrides = {
     labRules: "नियम",
     labRulesDescription:
       "जब कोई पंक्ति जोड़ी जाए या कोई दूसरा कॉलम बदले, तो संग्रह का एक कॉलम अपने आप सेट करें।",
+    labSubItems: "उप-आइटम",
+    labSubItemsDescription:
+      "टेबल और लिस्ट व्यू में किसी संग्रह की पंक्तियों को मूल पंक्ति के नीचे नेस्ट करता है, और हर पंक्ति के पेज पर उसके उप-आइटम दिखाता है।",
+    labDependencies: "निर्भरताएँ",
+    labDependenciesDescription:
+      "किसी संग्रह में “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम जोड़ता है, ताकि हर पंक्ति बता सके कि वह किन पंक्तियों का इंतज़ार कर रही है।",
     labSlashAdvancedCode: "उन्नत कोड ब्लॉक",
     labSlashAdvancedCodeDescription: "स्लैश मेनू में कोड और कोड टैब ब्लॉक जोड़ें।",
     labSlashLayouts: "लेआउट ब्लॉक",

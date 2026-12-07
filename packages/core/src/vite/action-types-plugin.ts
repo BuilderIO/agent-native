@@ -519,6 +519,11 @@ const CORE_SHARING_ACTIONS: Array<{ name: string; specifier: string }> = [
     specifier:
       "@agent-native/core/review/suggestions/actions/decide-resource-suggestion",
   },
+  {
+    name: "reopen-resource-suggestion",
+    specifier:
+      "@agent-native/core/review/suggestions/actions/reopen-resource-suggestion",
+  },
 ];
 
 function scanActionFiles(actionsDir: string): ActionFileEntry[] {

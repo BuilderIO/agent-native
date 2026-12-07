@@ -3,17 +3,16 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import type { PendingChange } from "@shared/pending-changes";
-import { IconX } from "@tabler/icons-react";
-import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Popover,
-  PopoverContent,
+  PopoverPopup,
   PopoverTrigger,
-} from "@/components/ui/popover";
-import { Spinner } from "@/components/ui/spinner";
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import type { PendingChange } from "@shared/pending-changes";
+import { IconX } from "@tabler/icons-react";
+
 import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 import type { PendingChangesState } from "@/pages/design-editor/use-pending-changes";
 
@@ -39,9 +38,14 @@ export function BuildMenu({
     build.mutate(
       { designId },
       {
-        onSuccess: () => toast.success(t("designEditor.build.finished")),
+        onSuccess: () =>
+          toast.add({
+            type: "success",
+            title: t("designEditor.build.finished"),
+          }),
         onError: (error) => {
-          if (!reportLimit(error)) toast.error(error.message);
+          if (!reportLimit(error))
+            toast.add({ type: "error", title: error.message });
         },
       },
     );
@@ -66,7 +70,10 @@ export function BuildMenu({
   };
   const dismiss = (change: PendingChange) => {
     if (!pending.dismiss(change))
-      toast.error(t("designEditor.build.cannotDismiss"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.build.cannotDismiss"),
+      });
   };
   const label = (change: PendingChange) =>
     change.property === "text"
@@ -78,16 +85,18 @@ export function BuildMenu({
           : change.property;
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          size="sm"
-          className={triggerClassName}
-          data-testid="design-build-menu-trigger"
-        >
-          {t("designEditor.build.trigger")}
-        </Button>
+      <PopoverTrigger
+        render={
+          <Button
+            size="sm"
+            className={triggerClassName}
+            data-testid="design-build-menu-trigger"
+          />
+        }
+      >
+        {t("designEditor.build.trigger")}
       </PopoverTrigger>
-      <PopoverContent
+      <PopoverPopup
         align="end"
         sideOffset={8}
         className="z-[100010] max-h-80 w-80 overflow-y-auto p-1"
@@ -126,15 +135,16 @@ export function BuildMenu({
                   {t("designEditor.build.justThisOne")}
                 </span>
               )}
-              <Button
+              <IconButton
                 variant="ghost"
-                size="icon-xs"
+                color="gray"
+                size="sm"
                 className="shrink-0"
                 aria-label={t("designEditor.build.dismiss")}
                 onClick={() => dismiss(change)}
               >
-                <IconX className="size-3" />
-              </Button>
+                <IconX aria-hidden="true" />
+              </IconButton>
             </li>
           ))}
         </ul>
@@ -177,14 +187,14 @@ export function BuildMenu({
         <div className="flex justify-end border-t border-border p-1 pt-2">
           <Button
             size="sm"
-            disabled={build.isPending || pending.changes.length === 0}
+            loading={build.isPending}
+            disabled={pending.changes.length === 0}
             onClick={runBuild}
           >
-            {build.isPending ? <Spinner /> : null}
             {t("designEditor.build.run")}
           </Button>
         </div>
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }

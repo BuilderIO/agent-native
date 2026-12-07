@@ -1,12 +1,12 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { useSetPageTitle } from "@agent-native/toolkit/app-shell";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
 import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { DesignTemplateLibrary } from "@/components/templates/DesignTemplateLibrary";
-import { Input } from "@/components/ui/input";
 
 export default function Templates() {
   const t = useT();
@@ -37,7 +37,7 @@ export default function Templates() {
   const showError = isError && (data === undefined || accessDenied);
   useSetPageTitle(t("templatesPage.title"));
   return (
-    <div className="mx-auto grid w-full max-w-370 gap-6 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto grid w-full max-w-370 gap-6 px-4 pb-6 pt-16 sm:px-6 lg:px-8">
       <div className="w-full max-w-175">
         <Input
           value={search}

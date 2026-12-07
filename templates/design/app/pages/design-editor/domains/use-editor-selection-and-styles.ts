@@ -1,4 +1,5 @@
 import type { ScrubRelativeExpression } from "@agent-native/toolkit/design-tweaks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   getBreakpointOverrideState,
   removeBreakpointMediaDeclaration,
@@ -16,7 +17,6 @@ import {
   normalizeDesignSourceType,
 } from "@shared/source-mode";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import { type CanvasContextMenuHandle } from "@/components/design/CanvasContextMenu";
 import type { IframeContextMenuPayload } from "@/components/design/design-canvas/iframe-events";
@@ -339,8 +339,10 @@ export function useEditorSelectionAndStyles({
     ) => {
       const current = linkedComponentMutationQueueRef.current;
       if (!id || current?.designId !== id) {
-        toast.error(t("designEditor.patchProof.selectorMissing"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.patchProof.selectorMissing"),
+          timeout: 4000,
         });
         return;
       }
@@ -850,9 +852,11 @@ export function useEditorSelectionAndStyles({
           latestActiveContentRef,
           liveScreenSnapshotsById,
           onNoRenderedBox: () =>
-            toast.error(t("designEditor.patchProof.noRenderedBox"), {
+            toast.add({
+              type: "error",
+              title: t("designEditor.patchProof.noRenderedBox"),
               id: "design-no-rendered-box",
-              duration: 4000,
+              timeout: 4000,
             }),
           queueFileContentSave,
           recordContentHistoryEntry,
@@ -937,8 +941,9 @@ export function useEditorSelectionAndStyles({
           selectedLayerTargetsRef,
           selectedLayerIdsStateRef,
           reportLinkedEditUnavailable: (reason) =>
-            toast.error(
-              t(
+            toast.add({
+              type: "error",
+              title: t(
                 {
                   scope:
                     "designEditor.componentInstances.linkedEditScopeUnsupported",
@@ -948,7 +953,7 @@ export function useEditorSelectionAndStyles({
                     "designEditor.componentInstances.linkedEditTargetsUnavailable",
                 }[reason],
               ),
-            ),
+            }),
           setSelectedElement,
         },
         styles,
@@ -978,6 +983,7 @@ export function useEditorSelectionAndStyles({
       property: string | string[],
       operation: number | ScrubRelativeExpression,
       pendingUndoGestureId?: string,
+      constantStyles?: Record<string, string>,
     ) => {
       if (!activeFile) return false;
       const canEditSelectedVisualLayers =
@@ -1002,8 +1008,9 @@ export function useEditorSelectionAndStyles({
           latestActiveContentRef,
           selectedLayerTargetsRef,
           reportLinkedEditUnavailable: (reason) =>
-            toast.error(
-              t(
+            toast.add({
+              type: "error",
+              title: t(
                 {
                   scope:
                     "designEditor.componentInstances.linkedEditScopeUnsupported",
@@ -1013,12 +1020,13 @@ export function useEditorSelectionAndStyles({
                     "designEditor.componentInstances.linkedEditTargetsUnavailable",
                 }[reason],
               ),
-            ),
+            }),
           setSelectedElement,
         },
         property,
         operation,
         pendingUndoGestureId,
+        constantStyles,
       );
     },
     [
@@ -1171,10 +1179,13 @@ export function useEditorSelectionAndStyles({
           activeCodeLayerProjection,
         )
       ) {
-        toast.error(
-          t("designEditor.componentInstances.linkedEditScopeUnsupported"),
-          { duration: 4000 },
-        );
+        toast.add({
+          type: "error",
+          title: t(
+            "designEditor.componentInstances.linkedEditScopeUnsupported",
+          ),
+          timeout: 4000,
+        });
         return true;
       }
       const nodeId = selectedElement.sourceId;
@@ -1369,11 +1380,13 @@ export function useEditorSelectionAndStyles({
             property,
             operation,
             phase,
+            constantStyles,
           ) =>
             commitRelativeStyleDeltaToSelectedLayers(
               property,
               operation,
               pendingLiveStyleGestureIdForPhase(phase),
+              constantStyles,
             ),
           commitStylesToSelectedLayers: (styles, phase) =>
             commitStylesToSelectedLayers(

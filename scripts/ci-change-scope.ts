@@ -1286,6 +1286,7 @@ export function scriptTestsForPaths(
 
 const STORYBOOK_TEST_PREFIXES = [
   "packages/design-system/",
+  "packages/design-system-react/",
   "packages/toolkit/src/",
   "packages/toolkit/dev/",
   "packages/toolkit/.storybook/",
@@ -2723,7 +2724,11 @@ function buildChecks(
 
   return {
     lint: workspaceChanged || instructionsChanged || guardScriptsChanged,
-    typecheck: workspaceChanged,
+    typecheck:
+      workspaceChanged ||
+      changedPaths.some(
+        (path) => path.startsWith("scripts/") && path.endsWith(".ts"),
+      ),
     fast_tests: fastTestsChanged || instructionsChanged,
     content:
       contentChanged ||

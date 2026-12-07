@@ -6,6 +6,27 @@ import { useControlledValue } from "./controlled-value.js";
 import { partClassName } from "./part-class.js";
 
 export type SplitPanePhase = "preview" | "commit" | "cancel";
+/** Physical separator motion. The host applies its pane direction and step size. */
+export function getSplitPaneKeyAction(
+  event: React.KeyboardEvent | KeyboardEvent,
+  orientation: "horizontal" | "vertical",
+): "min" | "max" | -1 | 1 | null {
+  if (
+    event.defaultPrevented ||
+    isComposingKey(event) ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey
+  )
+    return null;
+  if (event.key === "Home") return "min";
+  if (event.key === "End") return "max";
+  const vertical = orientation === "vertical";
+  if (event.key === (vertical ? "ArrowRight" : "ArrowDown")) return 1;
+  if (event.key === (vertical ? "ArrowLeft" : "ArrowUp")) return -1;
+  return null;
+}
+
 type PaneMinimum = number | ((separatorSize: number) => number);
 export interface SplitPaneProps extends Omit<
   useRender.ComponentProps<"div">,
@@ -411,28 +432,28 @@ export function SplitPane({
               return;
             }
             next = current > 0 ? 0 : Math.max(minimum, previous.current);
-          } else if (e.key === "Home") next = collapsible ? 0 : minimum;
-          else if (e.key === "End") next = maximum;
-          else {
-            const delta =
-              e.key === (horizontal ? "ArrowRight" : "ArrowDown")
-                ? 1
-                : e.key === (horizontal ? "ArrowLeft" : "ArrowUp")
-                  ? -1
-                  : 0;
-            if (!delta) return;
-            const direction = delta * sign * (side === "start" ? 1 : -1);
-            const round = direction > 0 ? Math.floor : Math.ceil;
-            const increments = direction * (e.shiftKey ? 10 : 1);
-            next =
-              current === 0 && direction > 0
-                ? Math.max(minimum, step)
-                : snapStep
-                  ? gridNumber(
-                      (round(gridNumber(current / snapStep)) + increments) *
-                        snapStep,
-                    )
-                  : current + increments * step;
+          } else {
+            const delta = getSplitPaneKeyAction(
+              e,
+              horizontal ? "vertical" : "horizontal",
+            );
+            if (delta === null) return;
+            if (delta === "min") next = collapsible ? 0 : minimum;
+            else if (delta === "max") next = maximum;
+            else {
+              const direction = delta * sign * (side === "start" ? 1 : -1);
+              const round = direction > 0 ? Math.floor : Math.ceil;
+              const increments = direction * (e.shiftKey ? 10 : 1);
+              next =
+                current === 0 && direction > 0
+                  ? Math.max(minimum, step)
+                  : snapStep
+                    ? gridNumber(
+                        (round(gridNumber(current / snapStep)) + increments) *
+                          snapStep,
+                      )
+                    : current + increments * step;
+            }
           }
           e.preventDefault();
           next = clamp(next);

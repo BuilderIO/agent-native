@@ -5,10 +5,10 @@ import {
   useSession,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { APP_RUN_ACTIONS } from "@shared/app-run-actions";
 import { filesOutsideSelection } from "@shared/pending-changes";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
 
 interface LatestRun {
   runs: {
@@ -76,23 +76,28 @@ export function TurnSelectionNotice({
   useEffect(() => {
     if (!runId || outside === 0) return;
     const id = `outside-selection-${runId}`;
-    toast.warning(t("appRuns.outsideSelection", { count: outside }), {
+    toast.add({
       id,
-      duration: Infinity,
-      onDismiss: () => setHandledRunId(runId),
-      action: {
-        label: t("appRuns.reject"),
+      type: "warning",
+      title: t("appRuns.outsideSelection", { count: outside }),
+      timeout: 0,
+      onClose: () => setHandledRunId(runId),
+      actionProps: {
+        children: t("appRuns.reject"),
         onClick: () => {
           setHandledRunId(runId);
           reject(
             { designId, runId },
-            { onError: (error: Error) => toast.error(error.message) },
+            {
+              onError: (error: Error) =>
+                toast.add({ type: "error", title: error.message }),
+            },
           );
         },
       },
     });
     return () => {
-      toast.dismiss(id);
+      toast.close(id);
     };
   }, [runId, outside, designId, reject, t]);
 

@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
 
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, createElement, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import {
   BreakpointOverrideIndicator,
@@ -54,7 +53,7 @@ describe("BreakpointOverrideIndicator", () => {
   it("renders an accent dot when overridden", () => {
     const markup = renderIndicator({ overridden: true, maxWidthPx: 810 });
     expect(markup.length).toBeGreaterThan(0);
-    expect(markup).toContain("design-editor-accent-color");
+    expect(markup).toContain("bg-fill-brand");
   });
 
   it("includes the overridden width in the tooltip", () => {

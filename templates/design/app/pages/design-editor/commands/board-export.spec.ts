@@ -22,7 +22,12 @@ vi.mock("@/pages/design-editor/export-capture", async (importOriginal) => {
     createSinglePageRasterPdf: mocks.createSinglePageRasterPdf,
   };
 });
-vi.mock("sonner", () => ({ toast: { success: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { success: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 vi.mock("@/lib/design-export-tracking", () => ({
   trackBrowserDesignExported: vi.fn(),
   browserDesignExportErrorType: (error: { code?: string }) => error.code,

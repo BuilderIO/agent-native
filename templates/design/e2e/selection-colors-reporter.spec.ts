@@ -43,7 +43,8 @@ function colorLabels(app: App) {
 async function selectScreenRow(app: App, name: string) {
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true })
+    // oracle-change: Layers rows are single treeitem elements, not buttons
+    .getByRole("treeitem", { name, exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual([name]);
 }
@@ -91,7 +92,7 @@ test("a Selection color target selects exactly the layers with that colour and s
   await expect(
     app.page
       .getByRole("tree", { name: "Layers" })
-      .getByRole("button", { name: "Matching", exact: true }),
+      .getByRole("treeitem", { name: "Matching", exact: true }),
   ).toBeInViewport();
   await app.settled();
   expectOnlyChanged(seeded, await app.savedNodes(id), []);

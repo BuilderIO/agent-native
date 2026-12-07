@@ -9739,7 +9739,41 @@ async function runAgentLoopInternal(opts: {
         followUpResults.length === 0 &&
         !isSignalAborted(signal) &&
         !writeReceiptGuard(turnReceipts(), receiptGuardRetried);
-      if (hasEmptyFinalResponse && !canSettleEmptyFinal) {
+      let guard: Awaited<ReturnType<AgentLoopFinalResponseGuard>> | null = null;
+      const finalResponseDraftText = collectTextParts(
+        assistantContentForHistory,
+      );
+      const receipts = turnReceipts();
+      const receiptGuard = writeReceiptGuard(receipts, receiptGuardRetried);
+      if (
+        opts.finalResponseGuard &&
+        (!hasEmptyFinalResponse ||
+          canSettleEmptyFinal ||
+          (terminalStopReason === "end_turn" &&
+            toolResultHistory.length > 0 &&
+            !finalGuardKeptDraft.current))
+      ) {
+        try {
+          guard = await opts.finalResponseGuard({
+            messages,
+            ...(finalResponseGuardRequestText === undefined
+              ? {}
+              : { requestText: finalResponseGuardRequestText }),
+            runStartedAt: budgetStartedAt,
+            assistantContent: assistantContentForHistory,
+            text: finalResponseDraftText,
+            toolCalls: [...toolCallHistory],
+            toolResults: [...toolResultHistory],
+            receipts,
+            retryCount: finalGuardRetries,
+            executionMode: opts.executionMode ?? "act",
+          });
+        } catch (err) {
+          await send({ type: "clear" });
+          throw err;
+        }
+      }
+      if (hasEmptyFinalResponse && !canSettleEmptyFinal && !guard) {
         completedFollowUpSuggestions = undefined;
         if (emptyFinalResponseRetries < EMPTY_FINAL_RESPONSE_RETRY_LIMIT) {
           emptyFinalResponseRetries += 1;
@@ -9810,31 +9844,6 @@ async function runAgentLoopInternal(opts: {
         break;
       }
 
-      let guard: Awaited<ReturnType<AgentLoopFinalResponseGuard>> | null = null;
-      const finalResponseDraftText = collectTextParts(
-        assistantContentForHistory,
-      );
-      const receipts = turnReceipts();
-      const receiptGuard = writeReceiptGuard(receipts, receiptGuardRetried);
-      if (opts.finalResponseGuard) {
-        try {
-          guard = await opts.finalResponseGuard({
-            messages,
-            requestText: finalResponseGuardRequestText,
-            runStartedAt: budgetStartedAt,
-            assistantContent: assistantContentForHistory,
-            text: finalResponseDraftText,
-            toolCalls: [...toolCallHistory],
-            toolResults: [...toolResultHistory],
-            receipts,
-            retryCount: finalGuardRetries,
-            executionMode: opts.executionMode ?? "act",
-          });
-        } catch (err) {
-          send({ type: "clear" });
-          throw err;
-        }
-      }
       if (receiptGuard) {
         guard = guard
           ? mergeFinalResponseGuards(receiptGuard, guard)
@@ -10737,6 +10746,17 @@ async function runAgentLoopInternal(opts: {
           const approvalLabel = isPrivateCall()
             ? undefined
             : preparedCallApprovalLabel(actionEntry, intent, approvalContext);
+          const waitingMessage = `Waiting for your approval to run ${toolCall.name}.`;
+          if (!sentApprovalTranscriptTexts.has(waitingMessage)) {
+            sentApprovalTranscriptTexts.add(waitingMessage);
+            await send({
+              type: "text",
+              text:
+                opts.hasVisibleTurnText?.() || attemptHasText()
+                  ? `\n\n${waitingMessage}`
+                  : waitingMessage,
+            });
+          }
           await send({
             type: "tool_start",
             id: toolCall.id,
@@ -10784,7 +10804,7 @@ async function runAgentLoopInternal(opts: {
             `approved; do not retry it before then. Once approved, re-emit ` +
             `this exact call once so it can run, then summarize its result.`;
           requestedActionStop ??= {
-            message: `Waiting for your approval to run ${toolCall.name}.`,
+            message: waitingMessage,
             errorCode: "needs-approval",
           };
           const transcriptText = `Waiting for your approval to run ${toolCall.name}.`;
@@ -10795,10 +10815,6 @@ async function runAgentLoopInternal(opts: {
               text: transcriptText,
             });
             approvalTranscriptCallIds.add(toolCall.id);
-          }
-          if (!sentApprovalTranscriptTexts.has(transcriptText)) {
-            await send({ type: "text", text: transcriptText });
-            sentApprovalTranscriptTexts.add(transcriptText);
           }
           requestedActionStopTranscriptSent = true;
           await emitToolDone({

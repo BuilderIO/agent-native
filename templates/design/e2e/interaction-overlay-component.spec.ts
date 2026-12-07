@@ -50,10 +50,8 @@ async function setFillColor(page: Page, layerName: string, hex: string) {
     .first();
   let swatch = fill.getByRole("button", { name: "Open color picker" });
   if ((await swatch.count()) === 0) {
-    await fill
-      .locator("[data-inspector-action-rail]")
-      .getByRole("button", { name: "Add fill" })
-      .click();
+    // oracle-change: the inspector has no action rail now; the Add fill button sits in the section header and empty state.
+    await fill.getByRole("button", { name: "Add fill" }).last().click();
     swatch = fill.getByRole("button", { name: "Open color picker" });
   }
   await swatch.click();
@@ -132,9 +130,10 @@ test("draws an overlaid play triangle, fills both, and converts the grouped laye
 
   const ellipseFrom = await snappedPagePoint(app, { x: 70, y: 210 });
   const ellipseTo = await snappedPagePoint(app, { x: 150, y: 290 });
+  // oracle-change: shapes live in the Frame group's options menu now; there is no separate Shapes group.
   await page
     .locator("[data-design-bottom-toolbar]")
-    .getByRole("button", { name: "Shapes options" })
+    .getByRole("button", { name: "Frame options" })
     .click();
   await page.getByRole("menuitem", { name: "Ellipse" }).click();
   await page.mouse.move(ellipseFrom.page.x, ellipseFrom.page.y);

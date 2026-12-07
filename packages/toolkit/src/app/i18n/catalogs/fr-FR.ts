@@ -3,6 +3,10 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "Seuls les administrateurs peuvent inviter d’autres personnes. Demandez à votre administrateur de vous aider à les inviter ou de vous nommer administrateur à votre tour.",
+  "settingsOrg.onlyAdminsCanInvite":
+    "Seuls les admins peuvent inviter des membres",
+  "settingsOrg.invitationPolicyInvalid":
+    "Le réglage d'invitation enregistré est invalide, donc seuls les admins peuvent inviter. Choisissez un réglage pour le réparer.",
   "settingsApiKeys.approvedOrigins": "Origines approuvées",
   "settingsApiKeys.originsHint":
     "Une origine HTTPS exacte par ligne. Vide bloque le transfert. HTTP local est autorisé.",
@@ -69,6 +73,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Temps écoulé",
   "agent.failureReason.response": "Résultat inutilisable",
   "agent.closed": "a fermé",
+  "approvals.noApprovals": "Aucune approbation",
+  "approvals.noApprovalsDescription":
+    "Exécuter les actions sans demander, dans le chat de cette app et pour les agents que vous connectez de l’extérieur. Les actions verrouillées demandent toujours, et les agents externes passent toujours par la page de vérification quand une action l’exige.",
+  "approvals.actionsTitle": "Actions qui peuvent demander",
+  "approvals.actionsDescription":
+    "Choisissez quelles actions demandent avant de s’exécuter dans le chat de cette app. Les agents que vous connectez de l’extérieur, comme Claude Code, demandent toujours, sauf si « Aucune approbation » est activé.",
+  "approvals.ask": "Demander",
+  "approvals.dontAsk": "Ne pas demander",
+  "approvals.someCalls": "Demande pour certains appels",
+  "approvals.locked": "Verrouillée",
+  "approvals.lockedReason":
+    "L’app ne vous permet pas de le désactiver. Elle demande chaque fois que cette action nécessite une approbation.",
+  "approvals.coveredByNoApprovals":
+    "Ne demande pas tant que « Aucune approbation » est activé.",
+  "approvals.saveError": "Impossible d’enregistrer ce choix. Réessayez.",
+  "approvals.loadError": "Impossible de charger les actions.",
+  "approvals.retry": "Réessayer",
+  "approvals.empty": "Aucune action de cette app ne demande d’approbation.",
+  "approvals.askLabel": "Demander avant l’exécution de {{action}}",
   "approval.alwaysAllow": "Toujours autoriser",
   "approval.alwaysAllowHint":
     "Approuver et toujours autoriser cette commande exacte",
@@ -263,6 +286,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Utilisez Builder.io (gratuitement) ou configurez votre propre stockage d’objets compatible S3.",
   "onboarding.fileStorage.reconnectBuilder": "Utiliser Builder.io",
   "onboarding.fileStorage.custom": "Utiliser des clés personnalisées",
+  "onboarding.fileStorage.setUp": "Configurer le stockage",
   "onboarding.fileStorage.customDescription":
     "Configurez un bucket compatible S3 avec une URL publique stable.",
   "onboarding.capability.voiceInput.label": "Entrée vocale",
@@ -307,6 +331,13 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agent",
   "common.you": "Vous",
   "agentPanel.mode": "Mode",
+  "agentPanel.hostChatFailed": "Impossible d'envoyer au chat. Réessayez.",
+  "agentPanel.hostChatDraft":
+    "Ce chat ne peut pas contenir de brouillon. Saisissez votre demande dans le chat.",
+  "agentPanel.hostChatAttachments":
+    "Ce chat ne peut pas recevoir ces pièces jointes.",
+  "agentPanel.hostChatTextOnly":
+    "Seul le texte a été envoyé. Ce chat ne peut pas recevoir de pièces jointes.",
   "agentPanel.uiMode": "Interface utilisateur",
   "agentPanel.keyScope": "Portée de la clé",
   "agentPanel.personalKeyScope": "Personnelle",
@@ -1346,6 +1377,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "Agents connectés",
   "mentions.sections.files": "Fichiers",
   "mentions.sections.other": "Autre",
+  "mentions.keyHintClose": "esc fermer",
+  "mentions.keyHintMove": "↑↓ naviguer",
+  "mentions.keyHintPick": "↵ mentionner",
   "mentions.skills": "Compétences",
   "mentions.typeToSearch": "Tapez pour rechercher...",
   "pastedText.characters": "{{formattedCount}} caractères",
@@ -3055,6 +3089,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Ouvrir le menu des paramètres",
   "settingsShell.page.apiKeys": "Clés API",
   "settingsShell.page.appGeneral": "Général",
+  "settingsShell.page.approvals": "Approbations",
   "settingsShell.page.apps": "Applications",
   "settingsShell.page.audit": "Journal d’audit",
   "settingsShell.page.auth": "Authentification",
@@ -4398,7 +4433,6 @@ const messages: ToolkitAgentChatTranslation = {
     "Invite copiée — collez-la dans Claude, ChatGPT, Codex ou votre agent",
   "connectAgent.pillAriaLabel":
     "Copier l’invite pour connecter cette application à votre agent",
-  "approvalsTab.noApprovals": "Aucune approbation",
   "approvalsTab.askBeforeRowChanges":
     "Demander avant que les agents modifient des lignes",
   "approvalsTab.askBeforeRowChangesDescription":

@@ -3,6 +3,32 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogTitle,
+} from "@agent-native/toolkit/ui/base-ui/alert-dialog";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Menu,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { APP_RUN_ACTIONS, APP_RUNS_SHOWN } from "@shared/app-run-actions";
 import {
   IconArrowBackUp,
@@ -12,33 +38,6 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import { useState } from "react";
-import { toast } from "sonner";
-
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Spinner } from "@/components/ui/spinner";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 interface AppRunRow {
   id: string;
@@ -100,7 +99,8 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
     undo.isPending ||
     merge.isPending ||
     discard.isPending;
-  const onError = (error: Error) => toast.error(error.message);
+  const onError = (error: Error) =>
+    toast.add({ type: "error", title: error.message });
 
   const rejectLatest = () => {
     if (!data.rejectableRunId) return;
@@ -109,81 +109,89 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
 
   return (
     <>
-      <DropdownMenu>
+      <Menu>
         <Tooltip>
-          <TooltipTrigger asChild>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                className="design-focus-ring relative shrink-0 cursor-pointer text-foreground hover:bg-accent hover:text-foreground [&_svg]:size-[var(--design-icon-size)]"
-                aria-label={t("appRuns.title")}
-              >
-                {running || busy ? (
-                  <Spinner className="design-ui-icon" />
-                ) : (
-                  <IconHistory className="design-ui-icon" aria-hidden="true" />
-                )}
-                {broken ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute end-0.5 top-0.5 size-1.5 rounded-full bg-destructive"
+          <TooltipTrigger
+            render={
+              <MenuTrigger
+                render={
+                  <IconButton
+                    variant="ghost"
+                    color="gray"
+                    className="design-focus-ring relative shrink-0"
+                    aria-label={t("appRuns.title")}
                   />
-                ) : null}
-              </Button>
-            </DropdownMenuTrigger>
+                }
+              />
+            }
+          >
+            {running || busy ? <Spinner /> : <IconHistory aria-hidden="true" />}
+            {broken ? (
+              <span
+                aria-hidden="true"
+                className="absolute end-0.5 top-0.5 size-1.5 rounded-full bg-destructive"
+              />
+            ) : null}
           </TooltipTrigger>
-          <TooltipContent>{t("appRuns.title")}</TooltipContent>
+          <TooltipPopup>{t("appRuns.title")}</TooltipPopup>
         </Tooltip>
-        <DropdownMenuContent
+        <MenuPopup
+          size="sm"
           align="end"
           sideOffset={8}
-          className="design-editor-app-menu-content z-[100010] w-72"
+          className="z-[100010] w-72"
         >
           {running ? (
-            <DropdownMenuItem
+            <MenuItem
               disabled={stop.isPending}
-              onSelect={() => stop.mutate({ designId }, { onError })}
+              leading={<IconPlayerStop />}
+              onClick={() => stop.mutate({ designId }, { onError })}
             >
-              <IconPlayerStop className="size-4" />
               {t("appRuns.stop")}
-            </DropdownMenuItem>
+            </MenuItem>
           ) : null}
           {broken ? (
-            <DropdownMenuItem disabled={busy} onSelect={rejectLatest}>
-              <IconArrowBackUp className="size-4" />
+            <MenuItem
+              disabled={busy}
+              leading={<IconArrowBackUp />}
+              onClick={rejectLatest}
+            >
               {t("appRuns.broken")}
-            </DropdownMenuItem>
+            </MenuItem>
           ) : null}
-          <DropdownMenuItem
+          <MenuItem
             disabled={busy || running}
-            onSelect={() =>
+            leading={<IconGitMerge />}
+            onClick={() =>
               merge.mutate(
                 { designId },
                 {
                   onError,
-                  onSuccess: () => toast.success(t("appRuns.merged")),
+                  onSuccess: () =>
+                    toast.add({
+                      type: "success",
+                      title: t("appRuns.merged"),
+                    }),
                 },
               )
             }
           >
-            <IconGitMerge className="size-4" />
             {t("appRuns.merge")}
-          </DropdownMenuItem>
-          <DropdownMenuItem
+          </MenuItem>
+          <MenuItem
             disabled={busy || running}
-            onSelect={() => setConfirmDiscard(true)}
+            leading={<IconTrash />}
+            onClick={() => setConfirmDiscard(true)}
           >
-            <IconTrash className="size-4" />
             {t("appRuns.discard")}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuLabel>{t("appRuns.title")}</DropdownMenuLabel>
+          </MenuItem>
+          <MenuSeparator />
+          <MenuGroupLabel>{t("appRuns.title")}</MenuGroupLabel>
           {data.runs.map((run) => (
-            <DropdownMenuItem
+            <MenuItem
               key={run.id}
               disabled={busy || !data.undoableRunIds.includes(run.id)}
-              onSelect={() =>
+              onClick={() =>
                 run.id === data.rejectableRunId
                   ? rejectLatest()
                   : undo.mutate({ designId, runId: run.id }, { onError })
@@ -199,12 +207,12 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
                     ? t("appRuns.reject")
                     : t("appRuns.undo")}
               </span>
-            </DropdownMenuItem>
+            </MenuItem>
           ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuPopup>
+      </Menu>
       <AlertDialog open={confirmDiscard} onOpenChange={setConfirmDiscard}>
-        <AlertDialogContent>
+        <AlertDialogPopup>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("appRuns.discard")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -219,7 +227,11 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
                   { designId },
                   {
                     onError,
-                    onSuccess: () => toast.success(t("appRuns.discarded")),
+                    onSuccess: () =>
+                      toast.add({
+                        type: "success",
+                        title: t("appRuns.discarded"),
+                      }),
                   },
                 )
               }
@@ -227,7 +239,7 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
               {t("appRuns.discard")}
             </AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogContent>
+        </AlertDialogPopup>
       </AlertDialog>
     </>
   );

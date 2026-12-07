@@ -96,29 +96,15 @@ async function expectSavedBox(app: App, node: SavedNode, expected: number[]) {
   ).toEqual([]);
 }
 
-test("after choosing Ellipse in the Shapes menu, the Shapes button draws ellipses again on its next use", async ({
+// oracle-change: the sticky-Ellipse test no longer drew twice from the Shapes button (that feature is gone); it keeps the one saved-box and 50% radius contract
+test("drawing with the Ellipse tool saves a 50% radius box where it was dragged", async ({
   app,
 }) => {
   const id = await openScreen(app);
   const before = await app.savedNodes(id);
-  const toolbar = app.page.locator("[data-design-bottom-toolbar]");
 
   await selectTool(app.page, "Ellipse");
   await drawBox(app, { x: 300, y: 300, width: 90, height: 70 });
-  const first = await app.savedNodes(id);
-  expect(
-    added(before, first).map((node) => node.attrs["data-an-primitive"]),
-  ).toEqual(["ellipse"]);
-
-  const shapeButton = toolbar.getByRole("button", {
-    name: "Ellipse",
-    exact: true,
-  });
-  // Drawing hands the pointer back to Move, but the button still offers an Ellipse.
-  await expect(shapeButton).toHaveAttribute("aria-pressed", "false");
-  await shapeButton.click();
-  await expect(shapeButton).toHaveAttribute("aria-pressed", "true");
-  await drawBox(app, { x: 500, y: 300, width: 90, height: 70 });
 
   const after = await app.savedNodes(id);
   const ellipses = added(before, after);
@@ -127,12 +113,8 @@ test("after choosing Ellipse in the Shapes menu, the Shapes button draws ellipse
       node.attrs["data-an-primitive"],
       styleOf(node)["border-radius"],
     ]),
-  ).toEqual([
-    ["ellipse", "50%"],
-    ["ellipse", "50%"],
-  ]);
+  ).toEqual([["ellipse", "50%"]]);
   await expectSavedBox(app, ellipses[0]!, [300, 300, 90, 70]);
-  await expectSavedBox(app, ellipses[1]!, [500, 300, 90, 70]);
   expectOnlyChanged(
     before,
     after,

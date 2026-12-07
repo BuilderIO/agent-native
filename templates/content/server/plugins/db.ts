@@ -2118,6 +2118,28 @@ export const runContentMigrations = runMigrations(
       CREATE INDEX IF NOT EXISTS content_rule_runs_settled_idx
         ON content_rule_runs (status, updated_at)`,
     },
+    {
+      version: 155,
+      name: "content-rule-fills",
+      sql: `ALTER TABLE content_column_fills ADD COLUMN IF NOT EXISTS rule_id TEXT;
+      ALTER TABLE content_column_fills ADD COLUMN IF NOT EXISTS rule_run_id TEXT;
+      ALTER TABLE content_rule_runs ADD COLUMN IF NOT EXISTS result_json TEXT;
+      CREATE UNIQUE INDEX IF NOT EXISTS content_column_fills_hand_active_idx
+        ON content_column_fills (database_id, property_id)
+        WHERE status IN ('running', 'stopping') AND rule_run_id IS NULL;
+      DROP INDEX IF EXISTS content_column_fills_active_idx;
+      CREATE UNIQUE INDEX IF NOT EXISTS content_column_fills_rule_run_idx
+        ON content_column_fills (rule_run_id)
+        WHERE rule_run_id IS NOT NULL;
+      CREATE INDEX IF NOT EXISTS content_column_fills_rule_idx
+        ON content_column_fills (rule_id, created_at)
+        WHERE rule_id IS NOT NULL`,
+    },
+    {
+      version: 156,
+      name: "content-t3-agent-request-runs",
+      sql: `ALTER TABLE t3_agent_requests ADD COLUMN IF NOT EXISTS t3_run_id TEXT`,
+    },
   ],
   { table: "content_migrations" },
 );

@@ -295,11 +295,11 @@ Expected shape:
 
 - Email draft: `manage_draft` → inline Mail compose route. The widget calls
   `create_embed_session` itself.
-- Dashboard/filter/search: `open_app({ path, embed: true })` or the dashboard
-  action with `mcpApp` → inline full app/dashboard route.
+- Dashboard/filter: `open_app({ path, embed: true })` or the dashboard action
+  with `mcpApp` → full app/dashboard route.
 - Calendar invite: `manage-event-draft` → inline Calendar event draft route.
-- Forms/content/slides/design/clips: create/search action with `mcpApp` →
-  inline editor/player route.
+- Forms/content/slides/design: create action → editor route. Clip player:
+  inline piece. Reads return text and links.
 
 `list_apps` is fine when the model genuinely needs to choose among granted
 apps. `resources/list`/`resources/read` are host plumbing for MCP Apps UI

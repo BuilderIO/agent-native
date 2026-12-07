@@ -44,6 +44,7 @@ export default defineAction({
       iframeTitle: "Agent-Native Clips",
       openLabel: "Open clip",
       height: 480,
+      display: "inline",
     }),
   },
   http: { method: "GET" },

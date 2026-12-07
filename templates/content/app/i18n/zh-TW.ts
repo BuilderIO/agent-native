@@ -368,6 +368,12 @@ const overrides = {
       "在 Content 中連接並重複使用受管治的參考上下文。",
     labRules: "規則",
     labRulesDescription: "在新增列或其他欄位變更時，自動設定集合中的某個欄位。",
+    labSubItems: "子項目",
+    labSubItemsDescription:
+      "在表格和清單檢視中將集合的行巢狀置於父行之下，並在每一行的頁面上列出其子項目。",
+    labDependencies: "相依性",
+    labDependenciesDescription:
+      "為集合加入「受阻於」和「阻擋」欄，讓每一行都能標示它在等待哪些行。",
     labSlashAdvancedCode: "進階程式碼區塊",
     labSlashAdvancedCodeDescription: "在斜線選單中加入程式碼和程式碼分頁區塊。",
     labSlashLayouts: "版面配置區塊",
@@ -428,6 +434,11 @@ const overrides = {
     suggestionRejectFailed: "無法拒絕此建議",
     proposalAcceptFailed: "無法接受這些建議",
     proposalRejectFailed: "無法拒絕這些建議",
+    suggestionUndoAcceptFailed: "無法撤銷接受此建議",
+    suggestionUndoAcceptEdited:
+      "接受後其文字已被編輯，因此仍維持已接受。請自行改回文字。",
+    suggestionUndoAcceptDecidedAgain:
+      "此後它已被重新開啟或再次接受，因此維持現狀。",
     suggestionDecisionReverted: "它已恢復為待處理。之後輸入的內容都已保留。",
     proposalDecisionReverted: "它們已恢復為待處理。之後輸入的內容都已保留。",
     suggestionAmendmentFailed: "無法儲存建議",
@@ -1554,6 +1565,36 @@ const overrides = {
     agentHelp: "請幫忙處理這個。",
   },
   database: {
+    subItems: "子項目",
+    subItemsParentColumnName: "父項目",
+    addSubItem: "新增子項目",
+    newSubItemTitle: "新子項目標題",
+    openSubItemsOf: "展開 {{title}} 的子項目",
+    closeSubItemsOf: "收合 {{title}} 的子項目",
+    subItemsContextRow: "因有子項目相符而顯示",
+    failedToAddSubItem: "無法新增子項目",
+    subItemAddedAtTopLevel: "已新增該行，但未能將其設為子項目",
+    subItemLoop: "行不能巢狀置於自身或其子項目之下。",
+    subItemOneParent: "一行只能有一個父項目。",
+    failedToTurnOnSubItems: "無法開啟子項目",
+    searchForAParent: "搜尋父項目",
+    removeParent: "移除父項目",
+    dependencies: "相依性",
+    dependenciesBlockedByColumnName: "受阻於",
+    dependenciesBlockingColumnName: "阻擋",
+    dependencyLoop:
+      "一行不能受阻於自身，也不能受阻於它已直接或透過其他行阻擋的行。",
+    dependencyRowNotEditable:
+      "你無法編輯其中一行，因此無法變更它的「受阻於」。",
+    dependencyChanged: "儲存時這些行已變更。請再試一次。",
+    failedToTurnOnDependencies: "無法開啟相依性",
+    turnOffDependenciesQuestion: "要關閉相依性嗎？",
+    turnOffDependenciesDescription:
+      "這會刪除「受阻於」和「阻擋」欄及其中的所有連結，且無法復原。",
+    turnOff: "關閉",
+    failedToTurnOffDependencies: "無法關閉相依性",
+    searchForABlocker: "搜尋阻擋這些行的行",
+    clearBlockedBy: "清除「受阻於」",
     githubLinkTitle: "連結 GitHub 資料夾",
     githubNewCollectionTitle: "從 GitHub 資料夾建立新集合",
     githubLinkDescription:
@@ -2386,6 +2427,12 @@ const overrides = {
     fillStoppedAnnouncement: "已停止填入{{name}}。",
   },
   localFiles: {
+    localWorkingCopies: "本機工作副本",
+    workingCopyAdded: "{{time}}新增",
+    workingCopyUnavailable: "工作副本已無法使用",
+    workingCopyMediaUnavailable: "無法在工作副本頁面中加入圖片和媒體。",
+    workingCopyLocalMediaHidden: "工作副本中不會顯示本機媒體。",
+    workingCopyBlockHidden: "工作副本中不會顯示此區塊。",
     interruptedPicker:
       "上次資料夾選擇器未能完成，因此已在此瀏覽器設定檔中停用。請使用 Agent-Native Desktop、Chrome、Edge 或其他 Chromium 瀏覽器。",
     unsupportedElectron:
@@ -2467,6 +2514,7 @@ const overrides = {
     pinned: "已釘選",
     recent: "最近瀏覽",
     customizeSidebar: "自訂側邊欄",
+    sections: "側邊欄區塊",
     noRecentVisits: "尚無最近瀏覽記錄",
     noPinnedItems: "尚無已釘選項目",
     showMore: "顯示更多",

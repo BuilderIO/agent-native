@@ -110,6 +110,7 @@ async function mountBoardCanvas(
 function postBoardSelectionRect(
   source: Window | null,
   overrides: Partial<{
+    tone: string;
     screenId: string;
     selector: string;
     sourceId: string;
@@ -167,6 +168,31 @@ afterEach(async () => {
 });
 
 describe("board-selection-rect sender boundary", () => {
+  it("keeps the outer selection and its handles in sync with the iframe tone", async () => {
+    const board = await mountBoardCanvas({
+      x: -1000,
+      y: -1000,
+      width: 2000,
+      height: 2000,
+    });
+    for (const tone of [
+      "component",
+      "instance",
+      "variant",
+      "object",
+      undefined,
+    ]) {
+      await act(async () => {
+        postBoardSelectionRect(board.contentWindow, tone ? { tone } : {});
+      });
+      const box = container.querySelector<HTMLElement>(
+        "[data-board-object-selection-box]",
+      );
+      expect(box?.dataset.tone).toBe(tone);
+      expect(box?.querySelector(".canvas-selection-handle")).toBeTruthy();
+    }
+  });
+
   it("ignores the rect unless it came from the board surface iframe's own contentWindow", async () => {
     const boardIframe = await mountBoardCanvas({
       x: -1000,

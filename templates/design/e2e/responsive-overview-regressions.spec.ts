@@ -582,7 +582,66 @@ test("overview screen creation and duplicate undo/redo keep screens selected and
   await page.addInitScript(installCameraObserver);
   await page.evaluate(installCameraObserver);
 
-  await page.getByRole("button", { name: "Add page" }).click();
+  const findEmptyCanvasPoint = async () => {
+    await expect(surface).toBeVisible();
+    const surfaceBox = await surface.boundingBox();
+    if (!surfaceBox) throw new Error("missing canvas surface");
+    // oracle-change: the canvas surface runs under the side panels, so empty points are taken between them
+    const edges = await page.evaluate(() => ({
+      left:
+        document
+          .querySelector('[data-design-chrome-region="left-shell"]')
+          ?.getBoundingClientRect().right ?? 0,
+      right:
+        document
+          .querySelector('[data-design-chrome-region="right-panel"]')
+          ?.getBoundingClientRect().left ?? Number.POSITIVE_INFINITY,
+    }));
+    const canvasLeft = Math.max(surfaceBox.x, edges.left);
+    const canvas = {
+      x: canvasLeft,
+      y: surfaceBox.y,
+      width:
+        Math.min(surfaceBox.x + surfaceBox.width, edges.right) - canvasLeft,
+      height: surfaceBox.height,
+    };
+    const cards = await page
+      .locator("[data-screen-card]")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const box = node.getBoundingClientRect();
+          return {
+            left: box.left,
+            top: box.top,
+            right: box.right,
+            bottom: box.bottom,
+          };
+        }),
+      );
+    for (let y = canvas.y + 40; y < canvas.y + canvas.height - 180; y += 60) {
+      for (let x = canvas.x + 40; x < canvas.x + canvas.width - 180; x += 60) {
+        if (
+          cards.every(
+            (box) =>
+              x + 140 < box.left ||
+              x > box.right ||
+              y + 160 < box.top ||
+              y > box.bottom,
+          )
+        ) {
+          return { x, y };
+        }
+      }
+    }
+    throw new Error("no empty canvas point");
+  };
+  // oracle-change: the Layers panel's Add page now adds a page of its own, so the first screen is drawn with the Page tool
+  await pickFrameMode(page, "Page");
+  const firstEmpty = await findEmptyCanvasPoint();
+  await page.mouse.move(firstEmpty.x, firstEmpty.y);
+  await page.mouse.down();
+  await page.mouse.move(firstEmpty.x + 140, firstEmpty.y + 160, { steps: 10 });
+  await page.mouse.up();
   await expect(page.locator("[data-screen-shell]")).toHaveCount(2);
   await expect(page.locator("[data-frame-selection-box]")).toBeVisible();
   const selectedShell = page.locator("[data-screen-shell]").last();
@@ -732,45 +791,14 @@ test("overview screen creation and duplicate undo/redo keep screens selected and
       .toBe(true);
   };
 
-  const findEmptyCanvasPoint = async () => {
-    await expect(surface).toBeVisible();
-    const canvas = await surface.boundingBox();
-    if (!canvas) throw new Error("missing canvas surface");
-    const cards = await page
-      .locator("[data-screen-card]")
-      .evaluateAll((nodes) =>
-        nodes.map((node) => {
-          const box = node.getBoundingClientRect();
-          return {
-            left: box.left,
-            top: box.top,
-            right: box.right,
-            bottom: box.bottom,
-          };
-        }),
-      );
-    for (let y = canvas.y + 40; y < canvas.y + canvas.height - 180; y += 60) {
-      for (let x = canvas.x + 40; x < canvas.x + canvas.width - 180; x += 60) {
-        if (
-          cards.every(
-            (box) =>
-              x + 140 < box.left ||
-              x > box.right ||
-              y + 160 < box.top ||
-              y > box.bottom,
-          )
-        ) {
-          return { x, y };
-        }
-      }
-    }
-    throw new Error("no empty canvas point");
-  };
   let beforeIds = await designFileIds(request, designId);
   resetCameraProbe();
   await frameToolButton(page).click();
-  const phoneGroup = page.locator(".design-inspector-scroll > section").nth(1);
-  await phoneGroup.locator(":scope > button").click();
+  // oracle-change: the preset groups are inspector sections named for their device, and the Phone section opens from its own button
+  const phoneGroup = page.locator("section").filter({
+    has: page.getByRole("heading", { name: "Phone", exact: true }),
+  });
+  await phoneGroup.getByRole("button", { name: "Phone", exact: true }).click();
   await phoneGroup
     .getByRole("button", { name: /iPhone 17/ })
     .first()

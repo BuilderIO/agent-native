@@ -1,9 +1,8 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
-
-import { Skeleton } from "@/components/ui/skeleton";
 
 import NotFound from "./NotFound";
 

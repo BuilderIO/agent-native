@@ -29,9 +29,9 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0, 0, 0],
-        "alpha": 0.494118,
-        "hex": "#000000"
+        "components": [0, 0.039216, 0.156863],
+        "alpha": 0.505882,
+        "hex": "#000a28"
       },
       "$description": "Unchecked track in the surface variant.",
       "$extensions": {
@@ -44,9 +44,9 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.101961, 0.439216, 0.921569],
+        "components": [0.258824, 0.317647, 0.858824],
         "alpha": 1,
-        "hex": "#1a70eb"
+        "hex": "#4251db"
       },
       "$description": "Checked track in the surface variant.",
       "$extensions": {
@@ -59,9 +59,9 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0, 0, 0],
-        "alpha": 0.090196,
-        "hex": "#000000"
+        "components": [0, 0.082353, 0.360784],
+        "alpha": 0.098039,
+        "hex": "#00155c"
       },
       "$description": "Unchecked track in the soft variant.",
       "$extensions": {
@@ -74,9 +74,9 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.003922, 0.419608, 1],
-        "alpha": 0.290196,
-        "hex": "#016bff"
+        "components": [0, 0.254902, 1],
+        "alpha": 0.247059,
+        "hex": "#0041ff"
       },
       "$description": "Checked track in the soft variant.",
       "$extensions": {
@@ -89,9 +89,9 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.05098, 0.192157, 0.4],
+        "components": [0.129412, 0.168627, 0.384314],
         "alpha": 1,
-        "hex": "#0d3166"
+        "hex": "#212b62"
       },
       "$description": "Checked track when high contrast is enabled.",
       "$extensions": {
@@ -108,7 +108,7 @@
         "alpha": 1,
         "hex": "#ffffff"
       },
-      "$description": "Fill of the movable thumb.",
+      "$description": "Fill of the movable thumb. When unset, the checked surface variant uses the accent contrast color.",
       "$extensions": {
         "com.agent-native": {
           "cssVariable": "--surface-raised"
@@ -124,9 +124,9 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.623529, 0.164706, 0.164706],
+        "components": [0.898039, 0.282353, 0.301961],
         "alpha": 1,
-        "hex": "#9f2a2a"
+        "hex": "#e5484d"
       },
       "$description": "Ring around an invalid unchecked track.",
       "$extensions": {
@@ -139,9 +139,9 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0, 0, 0],
-        "alpha": 0.058824,
-        "hex": "#000000"
+        "components": [0, 0.062745, 0.376471],
+        "alpha": 0.062745,
+        "hex": "#001060"
       },
       "$description": "Track fill while disabled.",
       "$extensions": {
@@ -154,9 +154,9 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0, 0, 0],
-        "alpha": 0.14902,
-        "hex": "#000000"
+        "components": [0, 0.098039, 0.317647],
+        "alpha": 0.160784,
+        "hex": "#001951"
       },
       "$description": "Ring around the disabled track and thumb.",
       "$extensions": {
@@ -169,9 +169,9 @@
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.976471, 0.976471, 0.976471],
+        "components": [0.972549, 0.976471, 0.988235],
         "alpha": 1,
-        "hex": "#f9f9f9"
+        "hex": "#f8f9fc"
       },
       "$description": "Thumb fill while disabled.",
       "$extensions": {

@@ -5,6 +5,7 @@ import {
   type ActionContext,
   type CanvasBenchAction,
 } from "../lib.ts";
+import { collectProcessMemory, memoryExtra } from "../process-memory.ts";
 
 const LOAD_TIMEOUT_MS = 60_000;
 const POLL_MS = 100;
@@ -221,6 +222,7 @@ const action: CanvasBenchAction = {
     if (!ready.visible)
       ctx.fail(`run ${run}: ready checkpoint shows no screens`);
 
+    const memory = await collectProcessMemory(page);
     const r = (n: number) => Math.round(n * 10) / 10;
     return {
       frames: result.frames,
@@ -232,6 +234,7 @@ const action: CanvasBenchAction = {
         allVisibleReadyMs: r(result.allVisibleReadyMs),
         visibleScreenCount: result.visibleScreenCount,
         heapUsedMb: r(result.heapUsedBytes / 1024 / 1024),
+        ...memoryExtra(memory),
       },
     };
   },

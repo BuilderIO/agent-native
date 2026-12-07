@@ -1,8 +1,14 @@
 import { normalizeCanvasHotkeyKey } from "@agent-native/toolkit/canvas-interactions";
-import { cancelActiveScrubInputs } from "@agent-native/toolkit/design-tweaks";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { createDesignCanvasInteractionAdapter } from "@/components/design/canvas-interactions/design-canvas-interactions";
+import { cancelActiveScrubInputs } from "@/components/design/inspector/ScrubInput";
+import {
+  hasOpenOverlay,
+  isArrowKeyOwnedByTarget,
+  isOverlayPopupOpen,
+  OVERLAY_POPUP_SELECTOR,
+} from "@/pages/design-editor/dom-guards";
 
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -108,7 +114,6 @@ export interface UseDesignHotkeysProps {
   onCut?: DesignHotkeyHandler;
   onPaste?: DesignHotkeyHandler;
   onPasteOver?: DesignHotkeyHandler;
-  onPlaceImage?: DesignHotkeyHandler;
   onCopyProps?: DesignHotkeyHandler;
   onPasteProps?: DesignHotkeyHandler;
   onDuplicate?: DesignHotkeyHandler;
@@ -235,28 +240,9 @@ export function isDesignHotkeyBlockedByOpenLayer(target: EventTarget | null) {
     return false;
   }
   const targetElement = target instanceof Element ? target : null;
-  const layer = targetElement?.closest(
-    '[role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"], [data-radix-popper-content-wrapper]',
-  );
-  if (
-    layer &&
-    layer.getAttribute("aria-hidden") !== "true" &&
-    !layer.hasAttribute("hidden") &&
-    layer.getAttribute("data-state") !== "closed"
-  ) {
-    return true;
-  }
-  return Boolean(
-    document.querySelector(
-      [
-        '[role="menu"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
-        '[role="listbox"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
-        '[role="dialog"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
-        '[role="alertdialog"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
-        '[data-radix-popper-content-wrapper] [data-state="open"]',
-      ].join(","),
-    ),
-  );
+  const layer = targetElement?.closest(OVERLAY_POPUP_SELECTOR);
+  if (layer && isOverlayPopupOpen(layer)) return true;
+  return hasOpenOverlay();
 }
 
 export function isDesignHistoryHotkeyTarget(target: EventTarget | null) {
@@ -626,6 +612,7 @@ export function handleDesignHotkey(
   }
 
   if (event.key.startsWith("Arrow") && !primary && !event.altKey) {
+    if (isArrowKeyOwnedByTarget(event)) return false;
     return runSharedCanvasCommand();
   }
 
@@ -750,9 +737,6 @@ export function handleDesignHotkey(
   }
   if (primary && event.shiftKey && key === "r") {
     return run(props.onPasteToReplace);
-  }
-  if (primary && event.shiftKey && !event.altKey && key === "k") {
-    return claim(props.onPlaceImage);
   }
   if (primary && event.shiftKey && key === "h") {
     return claim(props.onToggleHidden);

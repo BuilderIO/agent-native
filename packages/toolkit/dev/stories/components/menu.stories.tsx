@@ -33,6 +33,16 @@ import {
   MenuSubmenuTrigger,
   MenuTrigger,
 } from "../../../src/ui/base-ui/menu.js";
+import {
+  Select,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectPopup,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "../../../src/ui/base-ui/select.js";
 import { ThemeProvider } from "../../../src/ui/base-ui/theme-provider.js";
 import { propControls } from "../prop-controls.js";
 import guide from "./menu.docs.md?raw";
@@ -238,6 +248,125 @@ export const States: Story = {
       <MenuSample pinned />
     </div>
   ),
+};
+
+const COMPACT_ROWS = ["Move", "Hand tool", "Scale"];
+
+function CompactSelect() {
+  const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <div className="flex w-48 flex-col gap-1">
+      <span className="text-xs text-fg-muted">Select, size sm</span>
+      <Select
+        aria-label="Tool"
+        size="sm"
+        defaultValue="Move"
+        open
+        onOpenChange={() => {}}
+        modal={false}
+      >
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+        {container ? (
+          <SelectPopup container={container} finalFocus={false}>
+            <SelectGroup>
+              <SelectGroupLabel>Tools</SelectGroupLabel>
+              {COMPACT_ROWS.map((row) => (
+                <SelectItem key={row} value={row}>
+                  {row}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+            <SelectSeparator />
+            <SelectItem value="Other" disabled>
+              Other
+            </SelectItem>
+          </SelectPopup>
+        ) : null}
+      </Select>
+      <div ref={setContainer} className="h-44" />
+    </div>
+  );
+}
+
+function CompactMenu() {
+  const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <div className="flex w-48 flex-col gap-1">
+      <span className="text-xs text-fg-muted">Menu, size sm</span>
+      <Menu open modal={false} onOpenChange={() => {}}>
+        <MenuTrigger render={trigger}>Tool</MenuTrigger>
+        {container ? (
+          <MenuPopup size="sm" container={container} finalFocus={false}>
+            <MenuGroupLabel>Tools</MenuGroupLabel>
+            {COMPACT_ROWS.map((row) => (
+              <MenuItem key={row}>{row}</MenuItem>
+            ))}
+            <MenuSeparator />
+            <MenuItem disabled>Other</MenuItem>
+          </MenuPopup>
+        ) : null}
+      </Menu>
+      <div ref={setContainer} className="h-44" />
+    </div>
+  );
+}
+
+/** A compact menu and a compact select share one list definition: same row height, padding, type and separators. */
+export const Compact: Story = {
+  render: () => (
+    <div className="flex gap-8 p-8">
+      <CompactSelect />
+      <CompactMenu />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await waitFor(async () => {
+      const rows = canvasElement.ownerDocument.querySelectorAll(
+        ".menu-popup[data-size='sm'] .menu-item, .select-popup[data-size='sm'] .select-item",
+      );
+      await expect(rows.length).toBeGreaterThan(5);
+      for (const row of rows)
+        await expect(row.getBoundingClientRect().height).toBe(24);
+    });
+  },
+};
+
+/** A compact menu taller than its space scrolls, and fades the clipped edge. */
+export const Overflow: Story = {
+  render: () => (
+    <div className="flex h-72 items-start p-8">
+      <Menu open modal={false} onOpenChange={() => {}}>
+        <MenuTrigger render={trigger}>Mode</MenuTrigger>
+        <MenuPopup
+          size="sm"
+          finalFocus={false}
+          style={
+            { "--menu-compact-max-height": "12rem" } as React.CSSProperties
+          }
+        >
+          {Array.from({ length: 24 }, (_, index) => (
+            <MenuItem key={index}>Row {index + 1}</MenuItem>
+          ))}
+        </MenuPopup>
+      </Menu>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await waitFor(async () => {
+      const popup = canvasElement.ownerDocument.querySelector(
+        ".menu-popup[data-size='sm']",
+      );
+      await expect(popup?.hasAttribute("data-overflow-end")).toBe(true);
+      await expect(popup?.hasAttribute("data-overflow-start")).toBe(false);
+    });
+    canvasElement.ownerDocument
+      .querySelector<HTMLElement>(
+        ".menu-popup[data-size='sm'] [role='menuitem']",
+      )
+      ?.focus();
+  },
 };
 
 /** Icons on some rows: the menu reserves the column for the rest. */

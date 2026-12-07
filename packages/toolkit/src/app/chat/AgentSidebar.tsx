@@ -59,6 +59,7 @@ import {
   isTrustedBuilderMessage,
   isTrustedFrameMessage,
 } from "@agent-native/core/client/host";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { isFirstRunOnboardingEnabled } from "@agent-native/core/client/onboarding";
 import { useOnboardingPreviewMode } from "@agent-native/core/client/onboarding";
@@ -78,7 +79,10 @@ import React, {
 import { createPortal, flushSync } from "react-dom";
 
 import { setComposerReferenceEventTarget } from "../../composer/runtime-adapters.js";
-import { Skeleton } from "../../ui/skeleton.js";
+import {
+  Skeleton,
+  useAgentKitControlsAttributes,
+} from "../agentkit/react/controls.js";
 import { useFirstRunOnboardingGateOwnsSurface } from "../onboarding/first-run-startup-gate.js";
 import type { BuilderConnectTransport } from "../settings/index.js";
 import { LazyChunkErrorBoundary } from "../shared/LazyChunkErrorBoundary.js";
@@ -107,8 +111,10 @@ import {
 } from "./agent-sidebar-url-sync.js";
 import type { AgentChatSurfaceKind } from "./chat/surface-types.js";
 import type { AssistantChatProps } from "./chat/surface-types.js";
-import type { MultiTabAssistantChatProps } from "./MultiTabAssistantChat.js";
+import { HostChatErrorNotice } from "./HostChatErrorNotice.js";
 import "@agent-native/core/client/mcp-app-host";
+
+import type { MultiTabAssistantChatProps } from "./MultiTabAssistantChat.js";
 
 export function preloadAgentChatSurface(): Promise<void> {
   // Desktop shells call this unconditionally on mount; loading here would defeat on-demand chat.
@@ -477,7 +483,8 @@ export function AgentSidebar({
   const resolvedBrowserTabId =
     browserTabId ??
     (typeof window === "undefined" ? undefined : getBrowserTabId());
-  useRegisterAgentChatSurface(enabled);
+  const hostChat = useHostChat();
+  useRegisterAgentChatSurface(enabled && !hostChat);
   const desktopHostedHarnessConfigured =
     isAgentNativeDesktop() &&
     isHostedHarnessConfigured(injectedAgentNativeConfig().harness);
@@ -703,8 +710,9 @@ export function AgentSidebar({
   }, [applyUrlOpenOverride, enabled]);
 
   useEffect(() => {
-    if (enabled && openOnChatRunning && !isPerAppChatHosted) autoOpen();
-  }, [autoOpen, enabled, isPerAppChatHosted, openOnChatRunning]);
+    if (enabled && !hostChat && openOnChatRunning && !isPerAppChatHosted)
+      autoOpen();
+  }, [autoOpen, enabled, hostChat, isPerAppChatHosted, openOnChatRunning]);
 
   const [frameCodeMode, setFrameCodeMode] = useState(() =>
     shouldParentFrameOwnAgentPanel(),
@@ -718,6 +726,7 @@ export function AgentSidebar({
   );
   const ownsPanel =
     enabled &&
+    !hostChat &&
     !isPerAppChatHosted &&
     !presentationMode &&
     (!frameCodeMode || !shouldParentFrameOwnAgentPanel());
@@ -1423,7 +1432,7 @@ export function AgentSidebar({
   ]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || hostChat) return;
     const toggleHandler = (event: Event) => {
       if (!shouldHandleAgentSidebarToggle(event, toggleScopeId)) return;
       if (isPerAppChatSidebar) {
@@ -1503,6 +1512,7 @@ export function AgentSidebar({
     frameCodeMode,
     frameSidebarOpen,
     enabled,
+    hostChat,
     isPerAppChatHosted,
     isPerAppChatSidebar,
     open,
@@ -1573,7 +1583,7 @@ export function AgentSidebar({
   }, [enabled, setOpenPersisted]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || hostChat) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       // A host's element that isn't on the page yet, such as one a loading
       // page's skeleton holds, has no panel to answer ⌘\, so the shell does.
@@ -1619,7 +1629,13 @@ export function AgentSidebar({
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [disableToggleShortcut, disableChatShortcut, enabled, panelHost]);
+  }, [
+    disableToggleShortcut,
+    disableChatShortcut,
+    enabled,
+    hostChat,
+    panelHost,
+  ]);
 
   useEffect(() => {
     const handler = (event: MessageEvent) => {
@@ -1954,11 +1970,13 @@ export function AgentSidebar({
     return () => window.clearTimeout(timer);
   }, [hostedPanelHeld]);
 
+  const controlsAttributes = useAgentKitControlsAttributes();
   const sidebar = !shouldRenderPanel ? null : hostedPanel ? (
     <>
       {createPortal(
         <div
           className="agent-sidebar-panel agent-kit-density relative flex min-h-0 flex-1 flex-col overflow-hidden"
+          {...controlsAttributes}
           data-agent-sidebar-layout="hosted"
           data-agent-sidebar-state={panelOpen ? "open" : "closed"}
           aria-busy={hostedPanelHeld || undefined}
@@ -2010,6 +2028,7 @@ export function AgentSidebar({
           "agent-sidebar-panel agent-kit-density flex shrink-0 flex-col overflow-hidden antialiased",
           chatViewTransition && AGENT_CHAT_VIEW_TRANSITION_CLASS,
         )}
+        {...controlsAttributes}
         data-agent-sidebar-animation={
           wideDrawerEnabled
             ? "drawer"
@@ -2074,6 +2093,7 @@ export function AgentSidebar({
 
   return (
     <AgentSidebarOnboardingContext.Provider value>
+      {hostChat ? <HostChatErrorNotice /> : null}
       {showFirstRunOnboarding && (
         <Suspense fallback={null}>
           <FirstRunOnboarding />
@@ -2187,6 +2207,7 @@ export function AgentToggleButton({
   showWhenOpen?: boolean;
 }) {
   const t = useT();
+  const hostChat = useHostChat();
   const [open, setOpen] = useState(() => getAgentSidebarState()?.open ?? false);
   useEffect(() => {
     // The panel may have announced its state between render and subscribe.
@@ -2201,7 +2222,7 @@ export function AgentToggleButton({
     return () =>
       window.removeEventListener(SIDEBAR_STATE_CHANGE_EVENT, handler);
   }, []);
-  if (open && !showWhenOpen) return null;
+  if (hostChat || (open && !showWhenOpen)) return null;
   return (
     <DesignSystemTooltip
       trigger={

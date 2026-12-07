@@ -352,6 +352,9 @@ export interface DocumentProperty {
    * trashed — deliberately indistinguishable).
    */
   relationTargets?: DocumentPropertyRelationTarget[];
+  subItems?: DocumentPropertyRelationTarget[];
+  subItemParentInTrash?: { parentId: string; nearestAncestorId: string | null };
+  dependencyLinksInTrash?: string[];
   /**
    * Builder status only: the statuses this viewer can give the page's Builder
    * entry. Absent while the status is read-only.
@@ -606,6 +609,8 @@ export interface ContentDatabaseView {
   tableColumnOrderIds?: string[];
   collapsedGroupIds?: string[];
   hideEmptyGroups?: boolean;
+  nestSubItems?: boolean;
+  collapsedSubItemIds?: string[];
   calculations?: Record<string, ContentDatabaseColumnCalculation>;
   wrapCells?: boolean;
   columnWrapOverrides?: Record<string, boolean>;
@@ -1192,6 +1197,7 @@ export interface ContentDatabaseSource {
     lastReadPartial?: boolean;
     lastReadHasMore?: boolean;
     lastReadNextOffset?: number;
+    activeReadStartedAt?: string;
     lastReadSuspiciousEmpty?: boolean;
     sourceFetchState?: "idle" | "fetching" | "error";
     allowDraftWrites?: boolean;
@@ -1580,6 +1586,7 @@ export interface UpdateDatabaseItemsResponse {
     success: boolean;
     generation?: number;
     error?: string;
+    errorCode?: string;
   }>;
 }
 

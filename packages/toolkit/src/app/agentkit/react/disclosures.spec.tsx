@@ -242,6 +242,89 @@ describe("AgentKit disclosures", () => {
     expect(plain.querySelector(".agentkit-disclosure-chevron")).toBeNull();
   });
 
+  it("lists a run's actions without the reasoning interleaved between them", async () => {
+    const thoughts = [
+      "Internal note alpha: the user probably wants the short path. ",
+      "Internal note beta: ordering the steps before touching anything. ",
+      "Internal note gamma: drafting every output in one pass. ",
+    ];
+    const message = answer([
+      { type: "reasoning", text: thoughts.join(""), visibility: "visible" },
+      {
+        type: "text",
+        text: "Result: 'Sample Day' is the highlighted day, and 'Sample Time' is the marked time.",
+      },
+    ]);
+    const work = thoughts.flatMap((text, index) => [
+      {
+        type: "reasoning.delta" as const,
+        occurredAt: at(1_000 + index * 1_000),
+        messageId: message.id,
+        text,
+      },
+      ...activityEvents(3).slice(index, index + 1),
+    ]);
+    const container = await renderThread(
+      [user, message],
+      eventsOf(work, message),
+    );
+    await click(
+      container.querySelector(
+        ".agentkit-activities-row > .agentkit-disclosure-summary",
+      ),
+    );
+    const timeline = container.querySelector(".agentkit-work-steps");
+    for (const index of [0, 1, 2]) {
+      expect(timeline?.textContent).toContain(`Read file ${index}`);
+    }
+    for (const thought of ["note alpha", "note beta", "note gamma"]) {
+      expect(timeline?.textContent).not.toContain(thought);
+    }
+    const finalAnswer = container.querySelector(
+      '[data-message-id="assistant-1"] .agentkit-message-content',
+    )?.textContent;
+    expect(finalAnswer).toContain("'Sample Day' is the highlighted day");
+    expect(finalAnswer).toContain("'Sample Time' is the marked time");
+  });
+
+  it("previews four action groups, then a localized more row that keeps a failed action in view", async () => {
+    const message = answer([{ type: "text", text: "Done." }]);
+    const work = activityEvents(9).map((event, index) =>
+      index === 8
+        ? {
+            ...event,
+            activity: { ...event.activity, status: "failed" as const },
+          }
+        : event,
+    );
+    const container = await renderThread(
+      [user, message],
+      eventsOf(work, message),
+      { workStepMoreGroups: "Mostrar {{count}} más" },
+    );
+    await click(
+      container.querySelector(
+        ".agentkit-activities-row > .agentkit-disclosure-summary",
+      ),
+    );
+    const groups = container.querySelector(".agentkit-work-groups");
+    expect(groups?.textContent).toContain("Read file 0");
+    expect(groups?.textContent).not.toContain("Read file 4");
+    expect(groups?.textContent).toContain("Read file 8");
+    const more = groups?.querySelector<HTMLButtonElement>(
+      "button.agentkit-work-more",
+    );
+    expect(more?.textContent).toBe("Mostrar 4 más");
+
+    more?.focus();
+    await click(more);
+    expect(groups?.querySelector("button.agentkit-work-more")).toBeNull();
+    expect(groups?.children).toHaveLength(9);
+    expect(groups?.textContent).toContain("Read file 4");
+    expect(groups?.children[8]?.textContent).toContain("Read file 8");
+    expect(document.activeElement?.textContent).toContain("Read file 4");
+  });
+
   it("shows six steps, then a localized Show more steps row", async () => {
     const sections = Array.from(
       { length: 9 },
@@ -251,24 +334,12 @@ describe("AgentKit disclosures", () => {
       { type: "reasoning", text: sections.join(""), visibility: "visible" },
       { type: "text", text: "Done." },
     ]);
-    const work = sections.flatMap((text, index) => [
-      {
-        type: "reasoning.delta" as const,
-        occurredAt: at(1_000 + index * 100),
-        messageId: message.id,
-        text,
-      },
-      ...activityEvents(9)
-        .slice(index, index + 1)
-        .map((event) =>
-          index === 8
-            ? {
-                ...event,
-                activity: { ...event.activity, status: "failed" as const },
-              }
-            : event,
-        ),
-    ]);
+    const work = sections.map((text, index) => ({
+      type: "reasoning.delta" as const,
+      occurredAt: at(1_000 + index * 100),
+      messageId: message.id,
+      text,
+    }));
     const container = await renderThread(
       [user, message],
       eventsOf(work, message),
@@ -281,24 +352,20 @@ describe("AgentKit disclosures", () => {
     );
     const list = container.querySelector<HTMLElement>(".agentkit-work-steps")!;
     expect(list.getAttribute("role")).toBe("list");
-    // A step with a failure stays in view after the Show more row.
-    expect(list.children).toHaveLength(8);
+    expect(list.children).toHaveLength(7);
     const more = list.querySelector<HTMLButtonElement>(
       ".agentkit-work-steps-more button",
     );
-    expect(more?.textContent).toBe("Mostrar 2 pasos más");
+    expect(more?.textContent).toBe("Mostrar 3 pasos más");
     expect(more?.hasAttribute("aria-expanded")).toBe(false);
     expect(list.textContent).not.toContain("Step 6");
-    expect(list.lastElementChild?.textContent).toContain("Step 8");
-    // Each step lists the call that followed its heading.
     expect(list.children[0]?.textContent).toContain("Step 0");
-    expect(list.children[0]?.textContent).toContain("Read file 0");
 
     more?.focus();
     await click(more);
     expect(list.children).toHaveLength(9);
     expect(list.querySelector(".agentkit-work-steps-more")).toBeNull();
-    expect(list.textContent).toContain("Read file 8");
+    expect(list.textContent).toContain("Step 8");
     // Focus lands on the first revealed step instead of the document.
     expect(document.activeElement).toBe(
       list.children[6]?.querySelector(".agentkit-work-step-title"),
@@ -373,9 +440,7 @@ describe("AgentKit disclosures", () => {
       // The failure stays in view past the four-group preview.
       "1 failed",
     ]);
-    expect(
-      step.querySelector(".agentkit-work-failure-reason")?.textContent,
-    ).toBe("HTTP 302 Found");
+    expect(step.querySelector(".agentkit-work-failure-reason")).toBeNull();
     const searched = step.querySelector<HTMLElement>(".agentkit-work-group")!;
     expect(
       Array.from(
@@ -480,14 +545,17 @@ describe("AgentKit disclosures", () => {
     // carries its thinking.
     const streamedText = answer([{ type: "text", text: "Answer." }]);
 
-    it("folds reasoning before the answer into the run's one work disclosure", async () => {
+    it("keeps saved reasoning out of a run that took action", async () => {
       const saved = answer([
         {
           type: "reasoning",
-          text: "Checking the result",
+          text: "Internal note alpha and internal note beta.",
           visibility: "visible",
         },
-        { type: "text", text: "Answer." },
+        {
+          type: "text",
+          text: "Result: 'Sample Day' is the highlighted day.",
+        },
       ]);
       const container = await renderThread(
         [user, saved],
@@ -502,12 +570,10 @@ describe("AgentKit disclosures", () => {
       const steps = disclosures[0]?.querySelectorAll(
         ".agentkit-work-steps > li",
       );
-      // Saved reasoning that names no calls reads after the streamed work.
-      expect(steps).toHaveLength(2);
+      expect(steps).toHaveLength(1);
       expect(steps?.[0]?.textContent).toContain("Searched 1 query");
-      expect(
-        steps?.[1]?.querySelector(".agentkit-work-step-title")?.textContent,
-      ).toBe("Checking the result");
+      expect(disclosures[0]?.textContent).not.toContain("note alpha");
+      expect(disclosures[0]?.textContent).not.toContain("note beta");
       // The finished work sits on the reply's footer line, under the answer.
       expect(
         disclosures[0]?.closest(
@@ -518,10 +584,10 @@ describe("AgentKit disclosures", () => {
         container.querySelector(
           '[data-message-id="assistant-1"] .agentkit-message-content',
         )?.textContent,
-      ).not.toContain("Checking the result");
+      ).toContain("Result: 'Sample Day' is the highlighted day.");
     });
 
-    it("renders folded reasoning as collapsed rows titled by their bold headings", async () => {
+    it("renders a thinking-only turn's reasoning as collapsed rows titled by their bold headings", async () => {
       const saved = answer([
         {
           type: "reasoning",
@@ -532,7 +598,7 @@ describe("AgentKit disclosures", () => {
       ]);
       const container = await renderThread(
         [user, saved],
-        eventsOf(toolEvents, streamedText),
+        eventsOf([], streamedText),
       );
       const disclosure = container.querySelector(".agentkit-activities")!;
       const steps = Array.from(
@@ -543,56 +609,19 @@ describe("AgentKit disclosures", () => {
           (step) =>
             step.querySelector(".agentkit-work-step-label")?.textContent,
         ),
-      ).toEqual([
-        "Searching",
-        "Looking into the docs",
-        "Synthesizing an overview",
-      ]);
+      ).toEqual(["Looking into the docs", "Synthesizing an overview"]);
       expect(steps.every((step) => step.dataset.open === "false")).toBe(true);
       expect(disclosure.textContent).not.toContain("**");
 
-      const toggle = steps[1]!.querySelector<HTMLButtonElement>(
+      const firstStep = steps.at(0);
+      const toggle = firstStep?.querySelector<HTMLButtonElement>(
         "button.agentkit-work-step-title",
-      )!;
-      expect(toggle.getAttribute("aria-expanded")).toBe("false");
-      await act(async () => toggle.click());
-      expect(steps[1]!.dataset.open).toBe("true");
-      expect(toggle.getAttribute("aria-expanded")).toBe("true");
-      // Inline bold in the body renders as markdown, not literal asterisks.
-      expect(steps[1]!.querySelector("strong")?.textContent).toBe("key");
-    });
-
-    it("places saved reasoning before the calls it names", async () => {
-      const saved = answer([
-        {
-          type: "reasoning",
-          text: "**Looking into the docs** First a search.",
-          visibility: "visible",
-          toolCallIds: ["tool-1"],
-        },
-        {
-          type: "reasoning",
-          text: "**Writing it up** Then the answer.",
-          visibility: "visible",
-        },
-        { type: "text", text: "Answer." },
-      ]);
-      const container = await renderThread(
-        [user, saved],
-        eventsOf(toolEvents, streamedText),
       );
-      const steps = Array.from(
-        container.querySelectorAll<HTMLElement>(".agentkit-work-step"),
-      );
-      expect(
-        steps.map((step) => [
-          step.querySelector(".agentkit-work-step-label")?.textContent,
-          step.querySelector(".agentkit-work-group-label")?.textContent ?? null,
-        ]),
-      ).toEqual([
-        ["Looking into the docs", "Searched 1 query"],
-        ["Writing it up", null],
-      ]);
+      expect(toggle?.getAttribute("aria-expanded")).toBe("false");
+      await act(async () => toggle?.click());
+      expect(firstStep?.dataset.open).toBe("true");
+      expect(toggle?.getAttribute("aria-expanded")).toBe("true");
+      expect(firstStep?.querySelector("strong")?.textContent).toBe("key");
     });
 
     it("keeps one Worked disclosure for a reply that only reasoned", async () => {
@@ -612,7 +641,7 @@ describe("AgentKit disclosures", () => {
       ).toMatch(/^Worked/);
     });
 
-    it("keeps all saved reasoning and tool steps in one reply footer", async () => {
+    it("keeps an action run's tool steps in one reply footer without its saved reasoning", async () => {
       const saved = answer([
         { type: "text", text: "Answer." },
         { type: "reasoning", text: "Second thoughts", visibility: "visible" },
@@ -632,7 +661,7 @@ describe("AgentKit disclosures", () => {
           '[data-message-id="assistant-1"] .agentkit-message-actions',
         ),
       ).not.toBeNull();
-      expect(disclosure?.textContent).toContain("Second thoughts");
+      expect(disclosure?.textContent).not.toContain("Second thoughts");
     });
 
     it("does not fold reasoning while the reply is still streaming", async () => {
@@ -883,7 +912,7 @@ describe("work before a message sent into the running turn", () => {
       ).toBeNull();
       expect(rows).toHaveLength(2);
       expect(rows[0]!.closest(".agentkit-message-actions")).toBeNull();
-      expect(rows[0]!.textContent).toContain("Greeting each name.");
+      expect(rows[0]?.textContent).not.toContain("Greeting each name.");
       expect(
         rows[1]!.closest(
           `[data-message-id="${reply.id}"] .agentkit-message-actions`,

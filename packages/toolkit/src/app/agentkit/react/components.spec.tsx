@@ -535,8 +535,8 @@ describe("AgentKitChat", () => {
     const narrowToolbarRule = styles.match(
       /@container \(max-width: 24rem\) \{\s*\.agentkit-composer \[data-agent-composer-slot="toolbar"\] \{([^}]*)\}/,
     )?.[1];
-    expect(narrowToolbarRule).toContain(
-      "--agentkit-composer-toolbar-control-gap: 0;",
+    expect(narrowToolbarRule).toMatch(
+      /--agentkit-composer-toolbar-control-gap: var\(\s*--agent-kit-composer-toolbar-control-gap-narrow,\s*0\s*\);/,
     );
     expect(narrowToolbarRule).not.toContain(
       "--agentkit-composer-model-max-width",

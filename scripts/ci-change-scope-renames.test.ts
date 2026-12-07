@@ -533,7 +533,7 @@ test("proves changelog-only Typecheck scope using both sides of the complete Git
   }
 });
 
-test("Build requires Typecheck success for proven changelog-only scope", () => {
+test("Build checks scoped results and requires editor evidence without manual approval", () => {
   const workflow = readFileSync(
     new URL("../.github/workflows/ci.yml", import.meta.url),
     "utf8",
@@ -554,6 +554,8 @@ test("Build requires Typecheck success for proven changelog-only scope", () => {
     TYPECHECK_RESULT: "skipped",
     GUARDS_REQUIRED: "false",
     GUARDS_RESULT: "skipped",
+    EDITOR_REVIEW_REQUIRED: "false",
+    EDITOR_REVIEW_CHANGES: "",
   };
   const runGate = (overrides: Record<string, string>, expected: number) => {
     const result = spawnSync("bash", ["-c", script], {
@@ -563,6 +565,12 @@ test("Build requires Typecheck success for proven changelog-only scope", () => {
     assert.equal(result.status, expected, result.stderr + result.stdout);
   };
 
+  // oracle-change: visual differences are advisory. A selected run must still report completed checks and an uploaded artifact.
+  runGate({ EDITOR_REVIEW_REQUIRED: "" }, 1);
+  runGate({ EDITOR_REVIEW_REQUIRED: "true" }, 1);
+  runGate({ EDITOR_REVIEW_REQUIRED: "true", EDITOR_REVIEW_CHANGES: "bad" }, 1);
+  runGate({ EDITOR_REVIEW_REQUIRED: "true", EDITOR_REVIEW_CHANGES: "0" }, 0);
+  runGate({ EDITOR_REVIEW_REQUIRED: "true", EDITOR_REVIEW_CHANGES: "14" }, 0);
   runGate({ CHANGELOG_ONLY: "true", TYPECHECK_RESULT: "success" }, 0);
   runGate({ CHANGELOG_ONLY: "true", TYPECHECK_RESULT: "skipped" }, 1);
   runGate({ CHANGELOG_ONLY: "true", TYPECHECK_RESULT: "failure" }, 1);
