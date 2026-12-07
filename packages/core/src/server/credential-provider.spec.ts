@@ -2871,6 +2871,26 @@ describe("unreadable credential store is not 'not configured'", () => {
     ).toThrow(CredentialStoreLookupError);
   });
 
+  it("uses a safe public message for permanent credential lookup failures", () => {
+    let failure: unknown;
+    try {
+      assertCredentialStoreReadable({
+        lookupFailed: true,
+        cause: new AppSecretDecryptionError(),
+      });
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toMatchObject({
+      publicMessage:
+        "Could not read your saved connections. Reconnect the connection if the issue continues.",
+      statusCode: 500,
+      errorCode: "credential_store_lookup_failed",
+      retryable: false,
+    });
+  });
+
   it.each([
     new CredentialStoreUnavailableError(new Error("fake provider outage")),
     new CredentialStoreLookupError(new Error("fake permanent lookup failure")),

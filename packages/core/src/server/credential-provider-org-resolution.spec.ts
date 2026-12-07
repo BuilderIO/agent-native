@@ -355,8 +355,15 @@ describe.each([
         }
         if (cause && !(cause instanceof ForbiddenError)) {
           expect(JSON.stringify(body)).not.toContain(cause.message);
-          if (!retryable)
+          if (!retryable) {
             expect(JSON.stringify(body)).not.toMatch(/temporary|try again/i);
+            if (code === "credential_store_lookup_failed") {
+              expect(body).toMatchObject({
+                error:
+                  "Could not read your saved connections. Reconnect the connection if the issue continues.",
+              });
+            }
+          }
         }
       },
     );
