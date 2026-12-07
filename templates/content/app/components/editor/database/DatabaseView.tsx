@@ -18023,7 +18023,11 @@ function RowActionsMenu({
   const queryClient = useQueryClient();
   const openComments = useContext(DatabaseItemCommentsContext);
   const contentSpaces = useContentSpaces();
-  const { data: databaseDocument } = useDocument(databaseDocumentId);
+  const { data: databaseDocument } = useDocument(
+    databaseDocumentId,
+    {},
+    { refetchOnMount: false },
+  );
   const rowSources = useDatabaseRowSources(databaseDocumentId);
   const deleteContentSpace = useDeleteContentSpace();
   const duplicateItem = useDuplicateDatabaseItem(databaseDocumentId);
