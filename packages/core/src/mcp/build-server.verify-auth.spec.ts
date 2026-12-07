@@ -1772,6 +1772,24 @@ describe("verifyAuth — organization-member delegation for MCP", () => {
     expect(res).toEqual({ authed: false, refusal: "invalid" });
   });
 
+  it("does not assign a user credential issue time to a verified service identity", async () => {
+    evaluateServicePrincipalMock.mockResolvedValue({
+      status: "ungoverned",
+      orgId: "receiver-org",
+      serviceName: "mail-sync",
+    });
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken(orgSecret, resource, {
+        sub: "svc-mail-sync@service.receiver-org",
+        agent_native_mcp_credential_issued_at_ms: Date.now() - 60_000,
+      })}`,
+      undefined,
+      { resourceUrl: resource, event },
+    );
+    expect(res).toMatchObject({ authed: true });
+    expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
+  });
+
   it("does not grant MCP caller flags from org-member token claims", async () => {
     const res = await verifyAuth(
       `Bearer ${await delegatedToken(orgSecret, resource, {

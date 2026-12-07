@@ -46,7 +46,10 @@ import {
   APP_CAPABILITIES_META_KEY,
   projectAppManifest,
 } from "../manifest/index.js";
-import { implicitServiceOrgRole } from "../org/service-identity.js";
+import {
+  implicitServiceOrgRole,
+  parseServiceIdentityEmail,
+} from "../org/service-identity.js";
 import {
   assertServicePrincipalMayCall,
   assertServicePrincipalMayRun,
@@ -6435,6 +6438,7 @@ export async function verifyAuth(
           : undefined;
     const delegatedCredentialIssuedAtMs =
       typeof payload.sub === "string" &&
+      !parseServiceIdentityEmail(payload.sub) &&
       Number.isSafeInteger(payload.agent_native_mcp_credential_issued_at_ms) &&
       typeof payload.agent_native_mcp_credential_issued_at_ms === "number" &&
       payload.agent_native_mcp_credential_issued_at_ms > 0
