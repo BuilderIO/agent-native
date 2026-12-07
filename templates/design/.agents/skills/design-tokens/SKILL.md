@@ -27,7 +27,11 @@ tokens live on the design.
 - `preview-design-token-edit` — returns the `{ '--var': 'value' }` payload the
   client pushes into the iframe. No writes.
 - `apply-design-token-edit` — persists edits through the same tweak bridge as
-  `apply-tweaks`. Pass `type` on new tokens to save it in `tokenTypes`.
+  `apply-tweaks`. Pass `type` on new tokens to save it in `tokenTypes`, and
+  `source` to file a new token under a library: one of the `source` values
+  `index-design-tokens` returns (an imported file's name, or the starter set's
+  `starter-tokens.dtcg.json`, which the inspector calls "Agent-Native brand").
+  Without `source` the token stays in this design file.
 
 ## Brand extraction and Figma
 
