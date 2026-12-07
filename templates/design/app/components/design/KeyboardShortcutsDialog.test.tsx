@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   DESIGN_SHORTCUT_CATEGORIES,
+  DESIGN_HELD_SHORTCUTS,
   DESIGN_SHORTCUTS,
 } from "@/components/design/keyboard-shortcuts";
 import { isApplePlatform } from "@/hooks/useDesignHotkeys";
@@ -150,12 +151,18 @@ describe("KeyboardShortcutsDialog", () => {
       ).map((row) => row.dataset.shortcutId);
     expect(ids("tools")).not.toContain("rectangle");
     expect(ids("shape")).toContain("rectangle");
+    // oracle-change: held keys are listed beside the bound shortcuts
     // Every catalog shortcut is still reachable exactly once.
     const all = Array.from(
       document.querySelectorAll<HTMLElement>("[data-shortcut-id]"),
     ).map((row) => row.dataset.shortcutId);
     expect(all.sort()).toEqual(
-      DESIGN_SHORTCUTS.filter((item) => isApplePlatform() || !item.appleOnly)
+      [
+        ...DESIGN_SHORTCUTS.filter(
+          (item) => isApplePlatform() || !item.appleOnly,
+        ),
+        ...DESIGN_HELD_SHORTCUTS,
+      ]
         .map((item) => item.id)
         .sort(),
     );

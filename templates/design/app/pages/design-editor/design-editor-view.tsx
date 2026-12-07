@@ -1102,8 +1102,16 @@ export function useDesignEditorView(editor: {
     selectedLayerIds.length === 1
       ? findLayerPanelNodeName(activeLayerPanelNodes, selectedLayerIds[0])
       : undefined;
+  const selectedSourceAnchor =
+    anStudioEnabled && fullAppBuildingEnabled && copiesFrameId && copiesNodeId
+      ? pendingChanges.anchorOf(copiesFrameId, copiesNodeId)
+      : null;
   const editPanelProps = {
     designSystem,
+    codeSource:
+      id && selectedSourceAnchor
+        ? { designId: id, anchor: selectedSourceAnchor }
+        : undefined,
     appFrameOrigin: appFrameOriginFor({
       designId: id,
       selectedScreenId: selectedScreenGeometry?.id,

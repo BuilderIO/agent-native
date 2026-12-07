@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { buildShortcutSections } from "./keyboard-shortcut-sections";
 import {
   DESIGN_SHORTCUT_CATEGORIES,
+  DESIGN_HELD_SHORTCUTS,
   DESIGN_SHORTCUTS,
   formatShortcutKeycaps,
   formatShortcutLabel,
@@ -124,6 +125,7 @@ describe("shortcut sections", () => {
     ]);
   });
 
+  // oracle-change: held keys such as Hold ⌥ to show source are listed beside the bound shortcuts
   it("lists each Design shortcut exactly once across sections", () => {
     const ids = buildShortcutSections({
       query: "",
@@ -133,7 +135,11 @@ describe("shortcut sections", () => {
     })
       .flatMap((section) => section.rows)
       .map((row) => row.id);
-    expect(ids.sort()).toEqual(DESIGN_SHORTCUTS.map((item) => item.id).sort());
+    expect(ids.sort()).toEqual(
+      [...DESIGN_SHORTCUTS, ...DESIGN_HELD_SHORTCUTS]
+        .map((item) => item.id)
+        .sort(),
+    );
   });
 
   it("finds working canvas shortcuts by name", () => {
@@ -207,5 +213,12 @@ describe("shortcut sections", () => {
     );
     expect(rowIds()).not.toContain("draw-tool");
     expect(rowIds("shift y")).not.toContain("draw-tool");
+  });
+});
+
+describe("held keys", () => {
+  it("reads a lone ⌥ as its keycap on each platform", () => {
+    expect(formatShortcutKeycaps("alt", true)).toEqual(["⌥"]);
+    expect(formatShortcutKeycaps("alt", false)).toEqual(["Alt"]);
   });
 });

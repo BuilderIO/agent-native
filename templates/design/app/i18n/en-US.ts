@@ -1197,6 +1197,14 @@ export default {
       noScreens: "This design has no pages to preview.",
       unknownScreen: "That page is not part of this design.",
     },
+    codeSection: {
+      title: "Code",
+      from: "from {{file}}",
+      developer: "Developer",
+      viewFullCode: "View full code",
+      fullCode: "Full code",
+      notInCode: "{{file}} isn't in this app's code.",
+    },
     interactBatch: {
       toolbar: "Selection toolbar",
       editText: "Edit text",
@@ -1808,6 +1816,7 @@ export default {
       },
       commands: {
         showShortcuts: "Show keyboard shortcuts",
+        showSource: "Hold to show source",
         undo: "Undo",
         redo: "Redo",
         moveTool: "Move tool",
