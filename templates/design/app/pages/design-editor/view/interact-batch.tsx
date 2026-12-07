@@ -41,16 +41,22 @@ const PROPERTY_LABEL_KEYS: Record<InteractPinStyleProperty, string> = {
 
 function PinNumber({
   number,
+  small = false,
   className,
 }: {
   number: number;
+  small?: boolean;
   className?: string;
 }) {
   return (
     <span
       aria-hidden="true"
+      data-interact-pin-number=""
       className={cn(
-        "inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-fill-brand type-caption font-medium tabular-nums text-fg-on-brand ring-2 ring-surface-raised",
+        "inline-flex shrink-0 items-center justify-center rounded-full bg-fill-brand type-caption font-medium tabular-nums text-fg-on-brand",
+        small
+          ? "size-3.5 ring-1 ring-surface-raised"
+          : "size-5 ring-2 ring-surface-raised",
         className,
       )}
     >
@@ -163,12 +169,12 @@ export function InteractBatchSummary({
           size="sm"
           className="-ms-1.5 min-w-0 gap-2"
         >
-          <span className="flex items-center -space-x-1.5">
+          <span className="flex items-center -space-x-0.5">
             {batch.pins.slice(0, SUMMARY_BADGES).map((pin, index) => (
-              <PinNumber key={pin.id} number={index + 1} />
+              <PinNumber key={pin.id} number={index + 1} small />
             ))}
             {extra > 0 ? (
-              <span className="ms-2.5 type-caption tabular-nums text-fg-muted">
+              <span className="ms-1.5 type-caption tabular-nums text-fg-muted">
                 {t("designEditor.interactBatch.more", { count: extra })}
               </span>
             ) : null}
@@ -228,7 +234,7 @@ export function InteractBatchSummary({
                 size="sm"
                 className="h-auto min-w-0 flex-1 justify-start gap-2 text-start"
               >
-                <PinNumber number={index + 1} className="ring-0" />
+                <PinNumber number={index + 1} small className="ring-0" />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate type-body">
                     {linesFor(pin).join(" · ")}

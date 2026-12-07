@@ -80,6 +80,11 @@ describe("InteractBatchSummary", () => {
       "12345designEditor.interactBatch.more|3designEditor.interactBatch.changes|8",
     );
     expect(host.querySelector("[data-interact-batch-list]")).toBeNull();
+    const badges = toggle?.querySelectorAll("[data-interact-pin-number]");
+    expect(badges).toHaveLength(5);
+    for (const badge of badges ?? []) {
+      expect(badge.className).toContain("size-3.5");
+    }
   });
 
   it("expands to a list where a row jumps to its pin and its × removes it", async () => {
