@@ -28,6 +28,7 @@ import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "../server/request-context.js";
+import { resolveMcpClientHostId } from "../shared/mcp-connect-content.js";
 import { describeMcpError } from "./analytics.js";
 import {
   actionApprovalError,
@@ -107,6 +108,31 @@ import { isMcpScriptApprovalRequestState } from "./script-approvals.js";
  * holds this module to that export and build-server.ts to being its only
  * importer.
  */
+
+/**
+ * What an agent may tell the user after a full-app open. No host reports back
+ * whether it rendered the app, and terminal agents repeated a plain
+ * "completed" as "it is open beside our chat". Claude Code and Codex declare no
+ * MCP Apps support, so for them the answer is known; their User-Agent is the
+ * only client signal a 2025-era `tools/call` carries.
+ */
+export function openedAppText(
+  message: string,
+  url: string,
+  userAgent: string | undefined,
+): string {
+  const host = resolveMcpClientHostId(
+    userAgent === undefined ? undefined : { userAgent },
+  );
+  const status =
+    host === "claude-code" || host === "codex"
+      ? "Not open: nothing is on screen, because this client does not display apps."
+      : "Not confirmed open: it is on screen only if this client displayed an app panel for this call.";
+  const open = /\bt3-code\b/i.test(userAgent ?? "")
+    ? "open the link in your browser pane (preview_open)"
+    : `run \`open "${url}"\` (\`xdg-open\` on Linux) or use your browser tool`;
+  return `${message} ${status} To show it, ${open}. Until that succeeds, do not tell the user it is open; give them the link to open it: ${url}`.trim();
+}
 
 /** The per-request server state the action branch reads. */
 export interface DirectActionCallScope {
@@ -897,6 +923,10 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         entry.tool.parameters,
         entry.readOnly === true,
       );
+      const openedAppUrl =
+        mcpAppResource && metadataObject(projectedRawResult).embed === true
+          ? metadataObject(responseMeta["agent-native/openLink"]).webUrl
+          : undefined;
       const text = mcpAppResource
         ? conciseMcpAppToolText(
             name,
@@ -923,7 +953,13 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
                 ? `${name} completed${isWrite ? "; its change was saved" : ""}, but ${fullAppOptedOut ? "it opens as a link, not here" : "its app could not open here"}. Use the link to open it. ${text}`
                 : upstream === "unknown"
                   ? `${upstreamStatusText(name, upstream)} ${text}`
-                  : text,
+                  : typeof openedAppUrl === "string"
+                    ? openedAppText(
+                        text === `${name} completed.` ? "" : text,
+                        openedAppUrl,
+                        requestMeta?.clientName,
+                      )
+                    : text,
         },
       ];
       if (block) content.push(block);
