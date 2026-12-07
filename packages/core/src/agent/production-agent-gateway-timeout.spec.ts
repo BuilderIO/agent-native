@@ -76,4 +76,43 @@ describe("gateway timeout continuation limit", () => {
       );
     },
   );
+
+  it("keeps retrying timeouts that follow visible progress", async () => {
+    let streamCalls = 0;
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(opts): AsyncIterable<EngineEvent> {
+        streamCalls += 1;
+        opts.onModelDispatchStarted?.();
+        yield { type: "text-delta", text: `Part ${streamCalls}. ` };
+        throw new EngineError("Builder gateway timed out", {
+          errorCode: "builder_gateway_timeout",
+        });
+      },
+    };
+
+    await runAgentLoopWithMainChatInternalContinuations({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {},
+      send: () => undefined,
+      signal: new AbortController().signal,
+      maxContinuations: 5,
+    }).catch(() => undefined);
+
+    expect(streamCalls).toBe(5);
+  });
 });

@@ -13170,6 +13170,16 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     }
 
     lastAttemptWasUnfinishedContinuation = true;
+    const attemptEvents = localTurnEvents.slice(attemptStartIndex);
+    if (
+      continuationReason === "gateway_timeout" &&
+      (turnHasVisibleText(attemptEvents) ||
+        attemptEvents.some(
+          (event) => event.type === "tool_done" && event.isError !== true,
+        ))
+    ) {
+      consecutiveGatewayTimeoutAttempts = 0;
+    }
     await clearUnseenDraft(localTurnEvents, opts.send, true);
     if (
       continuationReason === "gateway_timeout" &&
