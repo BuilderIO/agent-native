@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 
 import { fail, isActionContractError } from "@agent-native/core/action";
+import { isTransientDatabaseError } from "@agent-native/core/db";
 import {
   and,
   asc,
@@ -1506,6 +1507,14 @@ export function builderBodyHydrationFailureEvidence(error: unknown) {
         error.statusCode === 424 ||
         error.statusCode >= 500,
       message: error.message,
+    };
+  }
+  if (isTransientDatabaseError(error)) {
+    return {
+      reason: "transient_read_failure" as const,
+      providerStatus: "database",
+      retryable: true,
+      message: error instanceof Error ? error.message : String(error),
     };
   }
   return {
