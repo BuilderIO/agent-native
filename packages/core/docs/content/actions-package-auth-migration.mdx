@@ -60,7 +60,8 @@ export const defineAppAction = createActionBuilder<AppContext>();`,
 import { createActionBuilder, type ActionContextInput } from "@agent-native/actions";
 import { auth } from "@/lib/auth";\n
 export async function createContext({ caller, headers }: ActionContextInput) {
-  const session = await auth.api.getSession({ headers });
+  // A wrong or rate-limited API key makes getSession throw; count it as signed out.
+  const session = await auth.api.getSession({ headers }).catch(() => null);
   return {
     caller,
     user: session?.user ?? null,
@@ -99,9 +100,39 @@ export const defineAppAction = createActionBuilder<AppContext>();`,
   ]}
 />
 
+### API Keys for Claude Code and Scripts {#api-keys}
+
+Browsers send your session cookie, but Claude Code (`claude mcp add --header`) and the CLI (`--token`) send an API key as `Authorization: Bearer <key>`. Your context has to accept both. With Better Auth, add the API-key plugin (`pnpm add @better-auth/api-key`, then migrate again for its `apikey` table) and change three of its defaults:
+
+```ts
+// lib/auth.ts
+import { betterAuth } from "better-auth";
+import { apiKey } from "@better-auth/api-key";
+
+const bearer = (headers?: Headers) =>
+  headers?.get("authorization")?.match(/^Bearer (.+)$/i)?.[1] ?? null;
+
+export const auth = betterAuth({
+  // database, emailAndPassword and the rest of your config as before
+  plugins: [
+    apiKey({
+      enableSessionForAPIKeys: true, // a valid key counts as its owner's session
+      customAPIKeyGetter: (ctx: { headers?: Headers }) => bearer(ctx.headers),
+      rateLimit: { timeWindow: 60_000, maxRequests: 300 },
+    }),
+  ],
+});
+```
+
+- **The plugin reads keys from an `x-api-key` header by default.** `customAPIKeyGetter` reads the Bearer header that Claude Code and the CLI send.
+- **Its default rate limit is 10 requests per key per day.** One Claude Code question that lists, adds and lists again can use most of that. Each key stores its limit when it's made, so set yours before you make keys.
+- **A wrong key makes `getSession` throw**, which the actions package returns as a 500 (`Internal action error.`). The `.catch(() => null)` in the recipe above turns it into a signed-out caller.
+
+A signed-in user makes a key with `POST /api/auth/api-key/create`, which returns it once, as `key`. Pass it to Claude Code with `--header "Authorization: Bearer $MY_APP_API_KEY"` and to the CLI with `--token`.
+
 ## 2. Authorization, Approvals & Structured Errors {#errors}
 
-Execution runs in a fixed order: input schema validation → `authorize(input, ctx)` → `needsApproval(input, ctx)` → `run(input, ctx)` → `outputSchema` validation. Unauthorized callers never reach `needsApproval` or `run`.
+Execution runs in a fixed order: input schema validation → `authorize(input, ctx)` → `needsApproval(input, ctx)` → `run(input, ctx)` → `outputSchema` validation. Unauthorized callers never reach `needsApproval` or `run`. Because validation comes first, a signed-out request with missing or invalid input gets a 400 naming the field, not a 403, so test auth with input the action would accept.
 
 Use `fail(message, { statusCode, errorCode, details })` or `defineActionErrors()` for structured errors shared with `@agent-native/core`:
 
