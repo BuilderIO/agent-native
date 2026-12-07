@@ -2160,11 +2160,25 @@ describe("DatabaseView UI regressions", () => {
   it("opens and closes the Filter menu without re-rendering the table", async () => {
     const { filterButton } = await renderStatusFilteredTable();
     expect(tableGridRenders.count).toBeGreaterThan(0);
-
     tableGridRenders.count = 0;
+    await act(async () => {
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    });
+    tableGridRenders.count = 0;
+    const queryCallsBeforeOpen = contentDatabaseQueryMock.mock.calls.length;
     await press(filterButton);
+    console.log("After open", {
+      gridRenders: tableGridRenders.count,
+      queryCalls: contentDatabaseQueryMock.mock.calls.length - queryCallsBeforeOpen,
+      viewWrites: updateViewMutation.mutate.mock.calls.length,
+    });
     expect(filterButton.getAttribute("aria-expanded")).toBe("true");
     await pressEscape();
+    console.log("After close", {
+      gridRenders: tableGridRenders.count,
+      queryCalls: contentDatabaseQueryMock.mock.calls.length - queryCallsBeforeOpen,
+      viewWrites: updateViewMutation.mutate.mock.calls.length,
+    });
     expect(filterButton.getAttribute("aria-expanded")).toBe("false");
     expect(tableGridRenders.count).toBe(0);
   });
