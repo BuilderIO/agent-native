@@ -37,13 +37,22 @@ function chart(
 }
 
 describe("sameAnalyticsChartCopy", () => {
-  it("counts two copies of the same numbers as the same, whenever they were made", () => {
+  it("counts two copies of the same numbers made the same day as the same", () => {
     expect(
       sameAnalyticsChartCopy(
         chart(),
-        chart({ capturedAt: "2026-12-07T19:00:00.000Z" }),
+        chart({ capturedAt: "2026-11-07T23:59:00.000Z" }),
       ),
     ).toBe(true);
+  });
+
+  it("tells copies made on different days apart, since a chart's date range ends on its copy's day", () => {
+    expect(
+      sameAnalyticsChartCopy(
+        chart(),
+        chart({ capturedAt: "2026-11-08T00:01:00.000Z" }),
+      ),
+    ).toBe(false);
   });
 
   it("ignores the order of settings and settings left unset", () => {

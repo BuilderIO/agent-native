@@ -107,6 +107,7 @@ function renderEdit(
   data: AnalyticsChartData,
   onChange = vi.fn(),
   documentId = "doc_1",
+  canEdit = true,
 ) {
   const Edit = defined(analyticsChartBlock.Edit);
   act(() =>
@@ -116,7 +117,7 @@ function renderEdit(
         onChange={onChange}
         editable
         blockId="analytics-chart-1a2b3c4d"
-        ctx={{ dialect: "nfm", documentId, canEdit: true } as never}
+        ctx={{ dialect: "nfm", documentId, canEdit } as never}
       />,
     ),
   );
@@ -141,7 +142,7 @@ function panelStatus(fingerprint: string | null) {
 
 async function settle() {
   await act(async () => {
-    for (let tick = 0; tick < 20; tick += 1) await Promise.resolve();
+    for (let tick = 0; tick < 50; tick += 1) await Promise.resolve();
   });
 }
 
@@ -523,16 +524,29 @@ describe("AnalyticsChart refreshing itself for editors", () => {
     expect(onChange).toHaveBeenCalledWith(fresh);
   });
 
-  it("leaves the page as it is when the numbers haven't changed", async () => {
+  it("leaves the page as it is when the numbers haven't changed that day", async () => {
     panelStatus("0123456789ab");
     hooks.callAction.mockResolvedValue({
       status: "captured",
-      chart: chart("line", { capturedAt: new Date().toISOString() }),
+      chart: chart("line", { capturedAt: "2026-12-07T19:00:00.000Z" }),
     });
-    const onChange = renderEdit(chart(), vi.fn(), "doc_auto_same_numbers");
+    const onChange = renderEdit(
+      chart("line", { capturedAt: "2026-12-07T08:00:00.000Z" }),
+      vi.fn(),
+      "doc_auto_same_numbers",
+    );
     await settle();
     expect(hooks.callAction).toHaveBeenCalledTimes(1);
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("saves the same numbers on a later day, so the copy's date and date range move on", async () => {
+    panelStatus("0123456789ab");
+    const fresh = chart("line", { capturedAt: new Date().toISOString() });
+    hooks.callAction.mockResolvedValue({ status: "captured", chart: fresh });
+    const onChange = renderEdit(chart(), vi.fn(), "doc_auto_new_day");
+    await settle();
+    expect(onChange).toHaveBeenCalledWith(fresh);
   });
 
   it("asks Analytics at most once an hour for each chart", async () => {
@@ -551,6 +565,108 @@ describe("AnalyticsChart refreshing itself for editors", () => {
     );
     await settle();
     expect(hooks.callAction).toHaveBeenCalledTimes(1);
+
+    const anHourOn = Date.now() + 61 * 60_000;
+    const now = vi.spyOn(Date, "now").mockReturnValue(anHourOn);
+    try {
+      act(() => defined(root).render(<div />));
+      renderEdit(chart(), vi.fn(), "doc_auto_hourly");
+      await settle();
+      expect(hooks.callAction).toHaveBeenCalledTimes(2);
+    } finally {
+      now.mockRestore();
+    }
+  });
+
+  it("counts an ask made in another tab of the same browser", async () => {
+    panelStatus("0123456789ab");
+    window.localStorage.setItem(
+      "content:analytics-chart-refresh-asked",
+      JSON.stringify({
+        "doc_auto_other_tab:analytics-chart-1a2b3c4d": Date.now() - 10 * 60_000,
+      }),
+    );
+    renderEdit(chart(), vi.fn(), "doc_auto_other_tab");
+    await settle();
+    expect(hooks.callAction).not.toHaveBeenCalled();
+  });
+
+  it("never asks while the editor is suggesting, where the page itself can't change", async () => {
+    panelStatus("0123456789ab");
+    renderEdit(chart(), vi.fn(), "doc_auto_suggesting", false);
+    await settle();
+    expect(hooks.callAction).not.toHaveBeenCalled();
+  });
+
+  it("drops an answer for a chart someone changed while Analytics was asked", async () => {
+    panelStatus("0123456789ab");
+    let answer: (value: unknown) => void = () => undefined;
+    hooks.callAction.mockImplementation(
+      () => new Promise((resolve) => (answer = resolve)),
+    );
+    const onChange = renderEdit(chart(), vi.fn(), "doc_auto_edited_meanwhile");
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledTimes(1);
+    renderEdit(
+      chart("line", { filters: { timeRange: "7d" } }),
+      onChange,
+      "doc_auto_edited_meanwhile",
+    );
+    await act(async () =>
+      answer({
+        status: "captured",
+        chart: chart("line", {
+          rows: [["2026-10-05", 999]],
+          capturedAt: new Date().toISOString(),
+        }),
+      }),
+    );
+    await settle();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("gives the answer to the view still open when another view of the page closes", async () => {
+    panelStatus("0123456789ab");
+    let answer: (value: unknown) => void = () => undefined;
+    hooks.callAction.mockImplementation(
+      () => new Promise((resolve) => (answer = resolve)),
+    );
+    const Edit = defined(analyticsChartBlock.Edit);
+    const ctx = {
+      dialect: "nfm",
+      documentId: "doc_auto_two_views",
+      canEdit: true,
+    } as never;
+    const stillOpen = vi.fn();
+    const closed = vi.fn();
+    const view = (onChange: typeof stillOpen) => (
+      <Edit
+        data={chart()}
+        onChange={onChange}
+        editable
+        blockId="analytics-chart-1a2b3c4d"
+        ctx={ctx}
+      />
+    );
+    act(() =>
+      defined(root).render(
+        <>
+          {view(stillOpen)}
+          {view(closed)}
+        </>,
+      ),
+    );
+    await settle();
+    act(() => defined(root).render(<>{view(stillOpen)}</>));
+    const fresh = chart("line", {
+      rows: [["2026-10-05", 999]],
+      capturedAt: new Date().toISOString(),
+    });
+    await act(async () => answer({ status: "captured", chart: fresh }));
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledTimes(1);
+    expect(stillOpen).toHaveBeenCalledWith(fresh);
+    expect(closed).not.toHaveBeenCalled();
   });
 
   it("never asks for a reader", async () => {
@@ -647,5 +763,50 @@ describe("AnalyticsChart refreshing itself for editors", () => {
       defined(answers[1])({ status: "captured", chart: chart() }),
     );
     await settle();
+  });
+
+  it("skips a chart refreshed by hand while it waited its turn", async () => {
+    panelStatus("0123456789ab");
+    const answers: Array<(value: unknown) => void> = [];
+    hooks.callAction.mockImplementation(
+      () => new Promise((resolve) => answers.push(resolve)),
+    );
+    const Edit = defined(analyticsChartBlock.Edit);
+    const ctx = {
+      dialect: "nfm",
+      documentId: "doc_auto_refreshed_while_waiting",
+      canEdit: true,
+    } as never;
+    const page = (second: AnalyticsChartData) => (
+      <>
+        <Edit
+          data={chart()}
+          onChange={vi.fn()}
+          editable
+          blockId="analytics-chart-11111111"
+          ctx={ctx}
+        />
+        <Edit
+          data={second}
+          onChange={vi.fn()}
+          editable
+          blockId="analytics-chart-22222222"
+          ctx={ctx}
+        />
+      </>
+    );
+    act(() => defined(root).render(page(chart())));
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledTimes(1);
+    act(() =>
+      defined(root).render(
+        page(chart("line", { capturedAt: new Date().toISOString() })),
+      ),
+    );
+    await act(async () =>
+      defined(answers[0])({ status: "captured", chart: chart() }),
+    );
+    await settle();
+    expect(hooks.callAction).toHaveBeenCalledTimes(1);
   });
 });

@@ -11,24 +11,45 @@ import { useEffect, useRef } from "react";
 
 const ASKED_STORAGE_KEY = "content:analytics-chart-refresh-asked";
 
-type RefreshTarget = {
-  data: AnalyticsChartData;
-  onChange: (chart: AnalyticsChartData) => void;
-};
-
-type CaptureResult =
+export type AnalyticsChartCaptureResult =
   | { status: "captured"; chart: AnalyticsChartData }
   | { status: "needs_confirmation"; chart: AnalyticsChartData };
 
-const targets = new Map<string, { current: RefreshTarget }>();
+type RefreshTarget = {
+  data: AnalyticsChartData;
+  enabled: boolean;
+  onChange: (chart: AnalyticsChartData) => void;
+};
+
+const targets = new Map<string, Array<{ current: RefreshTarget }>>();
 const pending = new Set<string>();
-let askedAt: Map<string, number> | null = null;
-let queue: Promise<void> = Promise.resolve();
+const askedInTab = new Map<string, number>();
+const queues = new Map<string, Promise<void>>();
+
+export async function captureAnalyticsChartRefresh({
+  documentId,
+  blockId,
+  data,
+  acknowledgeWiderAudience = false,
+}: {
+  documentId: string;
+  blockId: string;
+  data: AnalyticsChartData;
+  acknowledgeWiderAudience?: boolean;
+}): Promise<AnalyticsChartCaptureResult> {
+  return (await callAction("capture-analytics-chart", {
+    documentId,
+    dashboardId: data.dashboard.id,
+    panelId: data.panel.id,
+    filters: data.filters,
+    purpose: "refresh",
+    blockId,
+    ...(acknowledgeWiderAudience ? { acknowledgeWiderAudience } : {}),
+  })) as AnalyticsChartCaptureResult;
+}
 
 function readAskedAt(): Map<string, number> {
-  if (askedAt) return askedAt;
-  const times = new Map<string, number>();
-  askedAt = times;
+  const times = new Map(askedInTab);
   let saved: unknown;
   try {
     saved = JSON.parse(window.localStorage.getItem(ASKED_STORAGE_KEY) ?? "{}");
@@ -37,17 +58,26 @@ function readAskedAt(): Map<string, number> {
   }
   if (saved && typeof saved === "object" && !Array.isArray(saved)) {
     for (const [key, at] of Object.entries(saved)) {
-      if (typeof at === "number" && Number.isFinite(at)) times.set(key, at);
+      if (
+        typeof at === "number" &&
+        Number.isFinite(at) &&
+        at > (times.get(key) ?? Number.NEGATIVE_INFINITY)
+      ) {
+        times.set(key, at);
+      }
     }
   }
   return times;
 }
 
 function rememberAsk(key: string, at: number): void {
+  askedInTab.set(key, at);
   const times = readAskedAt();
-  times.set(key, at);
   for (const [entry, time] of times) {
-    if (at - time >= EMBED_COPY_REFRESH_INTERVAL_MS) times.delete(entry);
+    if (at - time >= EMBED_COPY_REFRESH_INTERVAL_MS) {
+      times.delete(entry);
+      askedInTab.delete(entry);
+    }
   }
   try {
     window.localStorage.setItem(
@@ -59,11 +89,26 @@ function rememberAsk(key: string, at: number): void {
   }
 }
 
-function sameSource(left: AnalyticsChartData, right: AnalyticsChartData) {
+function copyDue(key: string, capturedAt: string): boolean {
+  return isEmbedCopyDue({
+    copiedAt: capturedAt,
+    lastAskedAt: readAskedAt().get(key) ?? null,
+    now: Date.now(),
+  });
+}
+
+function currentTarget(key: string): RefreshTarget | undefined {
+  const views = targets.get(key);
+  return views?.[views.length - 1]?.current;
+}
+
+function unchangedSince(
+  current: AnalyticsChartData,
+  asked: AnalyticsChartData,
+): boolean {
   return (
-    left.dashboard.id === right.dashboard.id &&
-    left.panel.id === right.panel.id &&
-    left.capturedAt === right.capturedAt
+    current.capturedAt === asked.capturedAt &&
+    sameAnalyticsChartCopy(current, asked)
   );
 }
 
@@ -72,33 +117,40 @@ async function refreshChart(
   documentId: string,
   blockId: string,
 ): Promise<void> {
-  const target = targets.get(key)?.current;
-  if (!target) return;
+  const target = currentTarget(key);
+  if (!target?.enabled || !copyDue(key, target.data.capturedAt)) return;
   const asked = target.data;
   rememberAsk(key, Date.now());
-  let result: CaptureResult;
+  let result: AnalyticsChartCaptureResult;
   try {
-    result = (await callAction("capture-analytics-chart", {
+    result = await captureAnalyticsChartRefresh({
       documentId,
-      dashboardId: asked.dashboard.id,
-      panelId: asked.panel.id,
-      filters: asked.filters,
-      purpose: "refresh",
       blockId,
-    })) as CaptureResult;
+      data: asked,
+    });
   } catch {
     return;
   }
-  const current = targets.get(key)?.current;
+  const current = currentTarget(key);
   if (
     result.status !== "captured" ||
     !current ||
-    !sameSource(current.data, asked) ||
+    !unchangedSince(current.data, asked) ||
     sameAnalyticsChartCopy(result.chart, current.data)
   ) {
     return;
   }
   current.onChange(result.chart);
+}
+
+function enqueue(documentId: string, job: () => Promise<void>): Promise<void> {
+  const run = (queues.get(documentId) ?? Promise.resolve()).then(job);
+  const tail = run.catch(() => undefined);
+  queues.set(documentId, tail);
+  void tail.then(() => {
+    if (queues.get(documentId) === tail) queues.delete(documentId);
+  });
+  return tail;
 }
 
 export function useAnalyticsChartAutoRefresh({
@@ -115,32 +167,28 @@ export function useAnalyticsChartAutoRefresh({
   onChange: (chart: AnalyticsChartData) => void;
 }): void {
   const key = documentId ? `${documentId}:${blockId}` : null;
-  const target = useRef<RefreshTarget>({ data, onChange });
+  const target = useRef<RefreshTarget>({ data, enabled, onChange });
 
   useEffect(() => {
-    target.current = { data, onChange };
+    target.current = { data, enabled, onChange };
   });
 
   useEffect(() => {
     if (!key) return;
-    targets.set(key, target);
+    targets.set(key, [...(targets.get(key) ?? []), target]);
     return () => {
-      if (targets.get(key) === target) targets.delete(key);
+      const others = (targets.get(key) ?? []).filter((view) => view !== target);
+      if (others.length > 0) targets.set(key, others);
+      else targets.delete(key);
     };
   }, [key]);
 
   useEffect(() => {
     if (!key || !documentId || !enabled || pending.has(key)) return;
-    const due = isEmbedCopyDue({
-      copiedAt: data.capturedAt,
-      lastAskedAt: readAskedAt().get(key) ?? null,
-      now: Date.now(),
-    });
-    if (!due) return;
+    if (!copyDue(key, data.capturedAt)) return;
     pending.add(key);
-    const run = queue
-      .then(() => refreshChart(key, documentId, blockId))
-      .finally(() => pending.delete(key));
-    queue = run.catch(() => undefined);
+    void enqueue(documentId, () => refreshChart(key, documentId, blockId)).then(
+      () => pending.delete(key),
+    );
   }, [key, documentId, blockId, enabled, data.capturedAt]);
 }

@@ -117,9 +117,19 @@ function canonicalValue(value: unknown): unknown {
   );
 }
 
-function copyWithoutDate(data: AnalyticsChartData): string {
+function capturedDay(capturedAt: string): string {
+  const time = Date.parse(capturedAt);
+  return Number.isNaN(time)
+    ? capturedAt
+    : new Date(time).toISOString().slice(0, 10);
+}
+
+function copyOnItsDay(data: AnalyticsChartData): string {
   return JSON.stringify(
-    canonicalValue({ ...analyticsChartMdx.toAttrs(data), capturedAt: null }),
+    canonicalValue({
+      ...analyticsChartMdx.toAttrs(data),
+      capturedAt: capturedDay(data.capturedAt),
+    }),
   );
 }
 
@@ -127,7 +137,7 @@ export function sameAnalyticsChartCopy(
   left: AnalyticsChartData,
   right: AnalyticsChartData,
 ): boolean {
-  return copyWithoutDate(left) === copyWithoutDate(right);
+  return copyOnItsDay(left) === copyOnItsDay(right);
 }
 
 export function analyticsChartBlockRaw(
