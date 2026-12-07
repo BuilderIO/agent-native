@@ -36,7 +36,7 @@ import {
   type ExecuteBuilderSourceExecutionRequest,
 } from "../shared/api.js";
 import {
-  BUILDER_ARTICLE_AUTOSAVE_REVIEW_SETTLED_REASONS,
+  BUILDER_ARTICLE_AUTOSAVE_SETTLED_STOPS,
   BUILDER_ARTICLE_AUTOSAVE_UNCONFIRMED_STOP,
   builderArticleAutosaveAllowsEffect,
   builderArticleAutosaveExecutionUnsettled,
@@ -1070,9 +1070,6 @@ async function reconcileBuilderCmsWrite(args: {
     }
     const autosaveItemId = row?.databaseItemId ?? args.changeSet.databaseItemId;
     if (autosaveItemId) {
-      // This save settles the review that stopped the article's automatic
-      // saves, so its next edit saves on its own again. An automatic save
-      // still running keeps its claim.
       await tx
         .update(schema.contentDatabaseBuilderAutosaves)
         .set({
@@ -1089,10 +1086,17 @@ async function reconcileBuilderCmsWrite(args: {
               schema.contentDatabaseBuilderAutosaves.databaseItemId,
               autosaveItemId,
             ),
-            eq(schema.contentDatabaseBuilderAutosaves.state, "review"),
-            inArray(schema.contentDatabaseBuilderAutosaves.reason, [
-              ...BUILDER_ARTICLE_AUTOSAVE_REVIEW_SETTLED_REASONS,
-            ]),
+            or(
+              ...BUILDER_ARTICLE_AUTOSAVE_SETTLED_STOPS.map((stop) =>
+                and(
+                  eq(schema.contentDatabaseBuilderAutosaves.state, stop.state),
+                  eq(
+                    schema.contentDatabaseBuilderAutosaves.reason,
+                    stop.reason,
+                  ),
+                ),
+              ),
+            ),
             isNull(schema.contentDatabaseBuilderAutosaves.attemptId),
           ),
         );

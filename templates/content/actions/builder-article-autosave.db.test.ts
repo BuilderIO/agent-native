@@ -2162,20 +2162,11 @@ describe("Builder article autosave", () => {
     },
   );
 
-  it("saves on its own again once Review Builder update saves over a conflict", async () => {
-    const {
-      created,
-      executeWrite,
-      ids,
-      live,
-      prepareReview,
-      readBuilderBody,
-      refreshSource,
-      run,
-      saveReviewed,
-      typeBodyInBuilder,
-    } = await createFromTitleThenType("Typed after the title was saved.");
-    // Builder keeps each save as its newest copy.
+  const keepEachSave = ({
+    created,
+    executeWrite,
+    live,
+  }: Awaited<ReturnType<typeof createFromTitleThenType>>) =>
     executeWrite.mockImplementation(async (...calls: unknown[]) => {
       const [write] = calls as [
         { request: { body: { data?: { blocks?: unknown } } } },
@@ -2195,6 +2186,23 @@ describe("Builder article autosave", () => {
         },
       };
     });
+
+  it("saves on its own again once Review Builder update saves over a conflict", async () => {
+    const article = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    const {
+      executeWrite,
+      ids,
+      live,
+      prepareReview,
+      readBuilderBody,
+      refreshSource,
+      run,
+      saveReviewed,
+      typeBodyInBuilder,
+    } = article;
+    keepEachSave(article);
     typeBodyInBuilder(Number(live.lastUpdated) + 1000);
     await run("2026-06-29T15:00:40.000Z");
     refreshSource.mockImplementation(async () => {
@@ -2232,6 +2240,36 @@ describe("Builder article autosave", () => {
       "and after the review.",
     );
     expect(saved.autosave).toMatchObject({ state: "saved", error: null });
+  });
+
+  it("saves on its own again once Review Builder update saves after Builder changed under an automatic save", async () => {
+    const article = await createFromTitleThenType(
+      "Typed after the title was saved.",
+    );
+    const { executeWrite, ids, prepareReview, saveReviewed } = article;
+    keepEachSave(article);
+    await getDb()
+      .update(schema.contentDatabaseBuilderAutosaves)
+      .set({
+        state: "failed",
+        reason: "builder_changed",
+        lastError: "Builder changed after this save was prepared.",
+      })
+      .where(
+        eq(
+          schema.contentDatabaseBuilderAutosaves.documentId,
+          ids.rowDocumentId,
+        ),
+      );
+
+    await asOwner(async () => saveReviewed(await prepareReview()));
+
+    expect(executeWrite).toHaveBeenCalledTimes(2);
+    expect(await record(ids.sourceId, ids.rowDocumentId)).toMatchObject({
+      state: "saved",
+      reason: null,
+      lastError: null,
+    });
   });
 
   it("needs a new review before a save approved over no body replaces one", async () => {

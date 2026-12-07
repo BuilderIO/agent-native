@@ -1,5 +1,6 @@
 import type {
   BuilderArticleAutosaveReason,
+  BuilderArticleAutosaveState,
   BuilderCmsWriteEffect,
   DocumentPropertyValue,
 } from "../shared/api.js";
@@ -50,14 +51,14 @@ export const BUILDER_ARTICLE_AUTOSAVE_UNCONFIRMED_STOP: BuilderArticleAutosaveSt
       "Content can't confirm the last save reached Builder, so it won't send it again. Settle it with Review Builder update.",
   };
 
-/**
- * The stops a save to Builder settles. Review Builder update saved over the
- * conflict, or saved the change automatic saves wouldn't make, so the
- * article's next edit can save on its own. A published article stays stopped,
- * and a save Content can't confirm settles once its own write does.
- */
-export const BUILDER_ARTICLE_AUTOSAVE_REVIEW_SETTLED_REASONS: readonly BuilderArticleAutosaveReason[] =
-  ["edit_conflict", "needs_review"];
+export const BUILDER_ARTICLE_AUTOSAVE_SETTLED_STOPS: readonly {
+  state: BuilderArticleAutosaveState;
+  reason: BuilderArticleAutosaveReason;
+}[] = [
+  { state: "review", reason: "edit_conflict" },
+  { state: "review", reason: "needs_review" },
+  { state: "failed", reason: "builder_changed" },
+];
 
 export function builderArticleAutosaveExecutionUnsettled(state: string) {
   return BUILDER_ARTICLE_AUTOSAVE_UNSETTLED_EXECUTION_STATES.includes(state);
