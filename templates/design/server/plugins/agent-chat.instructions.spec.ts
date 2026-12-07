@@ -220,18 +220,29 @@ describe("design image generation instructions", () => {
   );
 
   it.each([
-    ["agent chat system prompt", agentChatSource],
-    ["design-generation skill imagery section", skillImagery],
-  ])("keeps discovery, fallback, and placement rules in the %s", (_s, text) => {
-    expect(text).toContain("discover one with tool-search");
-    expect(text).toMatch(
-      /only (say|report) image generation (is )?unavailable if\s+neither/i,
-    );
-    expect(text).toContain("insert-asset");
-    expect(text).toContain("generate-image");
-    expect(text).toContain("generate-asset");
-    expect(text).not.toContain("ordinary chat");
-  });
+    [
+      "agent chat system prompt",
+      agentChatSource,
+      "discover one with tool-search",
+    ],
+    [
+      "design-generation skill imagery section",
+      skillImagery,
+      "discover one with `tool-search`",
+    ],
+  ])(
+    "keeps discovery, fallback, and placement rules in the %s",
+    (_s, text, discoveryPhrase) => {
+      expect(text).toContain(discoveryPhrase);
+      expect(text).toMatch(
+        /only (say|report) image generation (is )?unavailable if\s+neither/i,
+      );
+      expect(text).toContain("insert-asset");
+      expect(text).toContain("generate-image");
+      expect(text).toContain("generate-asset");
+      expect(text).not.toContain("ordinary chat");
+    },
+  );
 
   it("directs both generation paths and picker results to insert-asset in the skill", () => {
     const placement = skillImagery
