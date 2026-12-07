@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
   }>,
   deletedFileIds: [] as unknown[],
   deleted: 0,
+  update: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/sharing", () => ({
@@ -17,6 +18,12 @@ vi.mock("@agent-native/core/sharing", () => ({
 }));
 vi.mock("drizzle-orm", () => ({
   and: (...parts: unknown[]) => parts,
+  or: (...parts: unknown[]) => parts,
+  isNull: (column: unknown) => ({ column, value: null }),
+  notInArray: (column: unknown, values: unknown[]) => ({
+    column,
+    exclude: values,
+  }),
   inArray: (_column: unknown, values: unknown[]) => values,
   eq: (column: unknown, value: unknown) => ({ column, value }),
 }));
@@ -48,7 +55,14 @@ vi.mock("../server/db/index.js", () => ({
         mocks.deletedFileIds.push(condition);
       },
     }),
-    update: () => ({ set: () => ({ where: async () => undefined }) }),
+    transaction: (run: (tx: unknown) => Promise<void>) =>
+      run({
+        update: (table: unknown) => ({
+          set: (values: unknown) => ({
+            where: (where: unknown) => mocks.update(table, values, where),
+          }),
+        }),
+      }),
   }),
 }));
 
@@ -62,6 +76,7 @@ beforeEach(() => {
     { id: "p2", name: "Docs", position: 1 },
   ];
   mocks.files = [];
+  mocks.update.mockReset();
   mocks.deleted = 0;
   mocks.deletedFileIds = [];
 });
@@ -106,6 +121,21 @@ describe("delete-design-page", () => {
 });
 
 describe("reorder-design-pages", () => {
+  it("keeps unassigned files on their original page when another page moves first", async () => {
+    await reorder.run({ designId: "d", pageIds: ["p2", "p1"] });
+    expect(mocks.update).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "designFiles.id" }),
+      { pageId: "p1" },
+      [
+        { column: "designFiles.designId", value: "d" },
+        [
+          { column: "designFiles.pageId", value: null },
+          { column: "designFiles.pageId", exclude: ["p2", "p1"] },
+        ],
+      ],
+    );
+  });
+
   it("needs every page exactly once", async () => {
     await expect(
       reorder.run({ designId: "d", pageIds: ["p1"] }),

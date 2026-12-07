@@ -157,3 +157,15 @@ export function groupDesignTokens(tokens: DesignToken[]): DesignTokenGroup[] {
     tokens: tokens.filter((token) => tokenGroupForType(token.type) === group),
   })).filter((section) => section.tokens.length > 0);
 }
+
+export function orderDesignTokens(
+  tokens: readonly DesignToken[],
+  order: readonly string[],
+): DesignToken[] {
+  const rank = new Map(order.map((name, index) => [name, index]));
+  return [...tokens].sort(
+    (a, b) =>
+      (rank.get(a.cssVar) ?? order.length) -
+      (rank.get(b.cssVar) ?? order.length),
+  );
+}

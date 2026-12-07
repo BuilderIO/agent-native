@@ -28,8 +28,8 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 | Action | Purpose |
 | --- | --- |
 | `list-design-templates` / `list-designs` | Search designs/templates |
-| `list-design-pages` / `create-design-page` / `rename-design-page` / `reorder-design-pages` / `delete-design-page` / `move-file-to-page` | Pages |
-| `read-composer-source` / `apply-starter-tokens` / `rename-design-token` / `delete-design-token` | Read Design/Slides/Figma; starter tokens (`shared/starter-tokens.dtcg.json`) refuse tokens files use |
+| `list-design-pages` / `create-design-page` / `rename-design-page` / `reorder-design-pages` / `delete-design-page` / `move-file-to-page` / `move-layers-to-page` | Pages |
+| `read-composer-source` / `apply-starter-tokens` / `rename-design-token` / `delete-design-token` / `reorder-design-tokens` | Read Design/Slides/Figma; starter tokens (`shared/starter-tokens.dtcg.json`) refuse tokens files use |
 | `place-figma-frames` / `delete-file` | Figma refs; delete a screen |
 | `archive-design` / `restore-design-from-archive` | Archive/restore |
 | `create-design-from-template` / `get-design-snapshot` / `get-design-template` | Copy; inspect |

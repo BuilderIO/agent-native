@@ -18,7 +18,7 @@ import {
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Menu,
-  MenuGroup,
+  MenuSeparator,
   MenuItem,
   MenuPopup,
   MenuTrigger,
@@ -256,14 +256,13 @@ function TemplateMenu({
           <IconDots aria-hidden />
         </MenuTrigger>
         <MenuPopup size="sm" align="end">
-          <MenuGroup>
-            <MenuItem onClick={() => shareRef.current?.open()}>
-              {t("designEditor.share")}
-            </MenuItem>
-            <MenuItem color="danger" disabled={disabled} onClick={onDelete}>
-              {t("home.delete")}
-            </MenuItem>
-          </MenuGroup>
+          <MenuItem onClick={() => shareRef.current?.open()}>
+            {t("designEditor.share")}…
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem color="danger" disabled={disabled} onClick={onDelete}>
+            {t("home.delete")}…
+          </MenuItem>
         </MenuPopup>
       </Menu>
       <DesignShare
