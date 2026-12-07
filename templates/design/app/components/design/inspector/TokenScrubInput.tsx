@@ -50,11 +50,8 @@ export interface TokenFieldBinding {
   onBind: (cssVar: string, resolved: string) => void;
   onDetach: (resolved: string | null) => void;
   extraGroups?: TokenFieldExtraGroup[];
-  /** Rows listed after Detach and before the tokens, such as "Normal". */
   leadingRows?: TokenFieldExtraItem[];
-  /** The inline style the binding writes, read on each selected layer. */
   property?: string;
-  /** Every selected layer binds `property` to a token, and they differ. */
   mixedTokens?: boolean;
 }
 
@@ -130,7 +127,6 @@ function tokenGroupLabel(
   });
 }
 
-/** Raises the one token undo toast, replacing the last. */
 export function showTokenUndoToast(
   t: ReturnType<typeof useT>,
   {
@@ -163,7 +159,6 @@ export function showTokenUndoToast(
   });
 }
 
-/** Runs an inspector edit and returns how to undo it, when the editor can. */
 export function useTrackUndoableEdit() {
   const inspector = useInspectorEdit();
   return (edit: () => void): UndoableEdit | null => {
@@ -336,6 +331,9 @@ function TokenCombobox({
   };
 
   const defaultLibrary = (groups: readonly TokenFieldGroup[]) =>
+    groups.find(
+      (group) => group.type === createType && group.library.kind !== "file",
+    )?.library ??
     groups.find((group) => group.type === createType)?.library ??
     libraries.find((library) => library.kind !== "file") ??
     libraries[0];
@@ -404,7 +402,7 @@ function TokenCombobox({
     const typed = query.trim();
     if (!typed || !isNumericDraft(typed)) return null;
     const value =
-      createType && source && Number.isFinite(Number(typed))
+      createType && tokens && Number.isFinite(Number(typed))
         ? createdTokenValue(createType, typed, props.unit)
         : null;
     return {

@@ -118,25 +118,20 @@ export type StylesChangeHandler = (
   meta?: StyleChangeMeta,
 ) => void;
 
-/** Styles for one selected layer, keyed by its screen and layer id. */
 export interface StyleTargetPatch {
   fileId: string;
   layerId: string;
   styles: Record<string, string>;
 }
 
-/** Writes each layer's own styles to the selection as one history step. */
 export type StylesByTargetHandler = (
   patches: readonly StyleTargetPatch[],
 ) => boolean;
 
-/** An edit the caller can undo while it is still the newest history. */
 export interface UndoableEdit {
-  /** Undoes the edit and returns true, or returns false once newer history exists. */
   undo: () => boolean;
 }
 
-/** Runs an edit and returns how to undo it; null when it added no history. */
 export type TrackUndoableEdit = (edit: () => void) => UndoableEdit | null;
 
 export interface BreakpointOverrideFieldContext {

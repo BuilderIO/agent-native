@@ -28,10 +28,6 @@ function addedEntries(
   return after.length;
 }
 
-/**
- * Runs `edit`, landing its deferred commits, and returns how to undo exactly
- * the history it added; null when it added none.
- */
 export function runTrackUndoableEdit(
   { historyOrderRef, undoManagerRef, undo }: TrackUndoableEditArgs,
   edit: () => void,

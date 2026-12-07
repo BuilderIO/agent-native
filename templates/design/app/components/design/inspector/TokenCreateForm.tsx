@@ -20,7 +20,6 @@ import {
   type TokenLibrary,
 } from "./token-field-options";
 
-/** The token writes a created token needs, kept past the form's unmount for Undo. */
 export interface TokenWrites {
   apply: (args: {
     designId: string;
@@ -38,10 +37,6 @@ export interface TokenWrites {
   }) => Promise<unknown>;
 }
 
-/**
- * The create form the token list opens in place of its rows: a name, the
- * typed value, and the library the token is filed under.
- */
 export function TokenCreateForm({
   type,
   initialName,

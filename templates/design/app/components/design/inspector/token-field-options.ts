@@ -13,10 +13,6 @@ export interface TokenFieldOption {
   resolved: string;
 }
 
-/**
- * Where a token is listed from. `source` is the raw `index-design-tokens`
- * source a new token is filed under; null keeps it in this design file.
- */
 export interface TokenLibrary {
   key: string;
   source: string | null;
@@ -51,7 +47,6 @@ export function tokenLibrary(source: string | undefined): TokenLibrary {
   return { key: `named:${name}`, source: raw, kind: "named", name };
 }
 
-/** The library's name in the list and the create form. */
 export function tokenLibraryName(
   t: (key: string) => string,
   library: TokenLibrary,
@@ -63,7 +58,6 @@ export function tokenLibraryName(
   return library.name;
 }
 
-/** Every library the tokens come from, this file first. */
 export function tokenLibraries(tokens: readonly DesignToken[]): TokenLibrary[] {
   const byKey = new Map<string, TokenLibrary>([
     [THIS_FILE_LIBRARY.key, THIS_FILE_LIBRARY],
@@ -159,7 +153,6 @@ export function buildTokenFieldGroups(
   );
 }
 
-/** The option's value equals the typed number, in the field's unit. */
 export function tokenOptionMatchesDraft(
   option: TokenFieldOption,
   draft: string,
@@ -170,7 +163,6 @@ export function tokenOptionMatchesDraft(
   return Number.isFinite(number) && Number(option.value) === number;
 }
 
-/** The CSS value a token created from a typed number holds. */
 export function createdTokenValue(
   type: DesignTokenType,
   draft: string,
@@ -189,12 +181,10 @@ export function createdTokenValue(
   return `${number}${fieldUnit || "px"}`;
 }
 
-/** The name a token created from a typed number starts with. */
 export function createdTokenName(type: DesignTokenType, draft: string): string {
   return `${type}-${draft.trim().replace(/\./g, "-")}`;
 }
 
-/** Strips a leading `--`, turns spaces into `-` and lowercases a typed name. */
 export function normalizeCreatedTokenName(name: string): string {
   return name.trim().replace(/^--/, "").replace(/\s+/g, "-").toLowerCase();
 }

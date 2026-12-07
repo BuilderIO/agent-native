@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 import { appPath, designFrame } from "./helpers";
 import { expect, styleOf, test, type App } from "./rails";
@@ -61,9 +61,15 @@ async function selectLayer(app: App, nodeId: string, add = false) {
   await app.page.keyboard.up("ControlOrMeta");
 }
 
-function optionNames(page: Page) {
-  return page
-    .getByRole("listbox")
+async function listOf(field: Locator) {
+  await expect(field).toHaveAttribute("aria-expanded", "true");
+  const id = await field.getAttribute("aria-controls");
+  if (!id) throw new Error("open field names no list");
+  return field.page().locator(`[id="${id}"]`);
+}
+
+async function optionNames(field: Locator) {
+  return (await listOf(field))
     .getByRole("option")
     .evaluateAll((options) =>
       options.map((option) =>
@@ -78,7 +84,7 @@ test("the token list opens into its search with library headings and nothing hig
 }) => {
   await openScreen(app, page);
   await selectLayer(app, "copy");
-  const size = page.getByRole("combobox", { name: "Size" });
+  const size = page.getByRole("combobox", { name: "Size", exact: true });
   await expect(size).toHaveValue("font-size-lg");
 
   await size.focus();
@@ -88,7 +94,7 @@ test("the token list opens into its search with library headings and nothing hig
   const search = page.getByRole("combobox", { name: "Search Size tokens" });
   await expect(search).toBeFocused();
   await expect(search).toHaveAttribute("placeholder", "Search or type a value");
-  const list = page.getByRole("listbox");
+  const list = await listOf(size);
   await expect(
     list.locator('[data-property-token-option="detach"]'),
   ).toHaveText("Detach token");
@@ -104,10 +110,13 @@ test("the token list opens into its search with library headings and nothing hig
   await expect(size).toBeFocused();
   await expect(size).toHaveAttribute("aria-expanded", "false");
 
-  const lineHeight = page.getByRole("combobox", { name: "Line Height" });
+  const lineHeight = page.getByRole("combobox", {
+    name: "Line Height",
+    exact: true,
+  });
   await lineHeight.focus();
   await page.keyboard.press("ArrowDown");
-  expect((await optionNames(page)).slice(0, 2)).toEqual([
+  expect((await optionNames(lineHeight)).slice(0, 2)).toEqual([
     "normal",
     "leading-tight",
   ]);
@@ -119,17 +128,17 @@ test("a typed number lists the equal token, then Use, and Use applies to the can
 }) => {
   const designId = await openScreen(app, page);
   await selectLayer(app, "copy");
-  const size = page.getByRole("combobox", { name: "Size" });
+  const size = page.getByRole("combobox", { name: "Size", exact: true });
 
   await size.focus();
   await size.fill("36");
-  await expect.poll(() => optionNames(page)).toEqual(["font-size-4xl", "use"]);
+  await expect.poll(() => optionNames(size)).toEqual(["font-size-4xl", "use"]);
   await expect(
-    page.getByRole("listbox").locator("[data-highlighted]"),
+    (await listOf(size)).locator("[data-highlighted]"),
   ).toHaveAttribute("data-property-token-option", "font-size-4xl");
 
   await size.fill("45");
-  await expect.poll(() => optionNames(page)).toEqual(["use", "create"]);
+  await expect.poll(() => optionNames(size)).toEqual(["use", "create"]);
   await expect(page.getByRole("option", { name: "Use 45" })).toHaveAttribute(
     "data-highlighted",
     "",
@@ -158,10 +167,11 @@ test("Create files the token in the chosen library, binds it, and Undo removes i
 }) => {
   const designId = await openScreen(app, page);
   await selectLayer(app, "copy");
-  const size = page.getByRole("combobox", { name: "Size" });
+  const size = page.getByRole("combobox", { name: "Size", exact: true });
 
   await size.focus();
   await size.fill("45");
+  await expect.poll(() => optionNames(size)).toEqual(["use", "create"]);
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   const name = page.getByRole("textbox", { name: "Name" });
@@ -212,7 +222,10 @@ test("the Font and Weight pickers bind tokens from their Tokens tabs", async ({
   await selectLayer(app, "copy");
 
   await page.getByRole("button", { name: "Font", exact: true }).click();
-  await page.getByRole("button", { name: "Tokens", exact: true }).click();
+  await page
+    .getByRole("group", { name: "Font" })
+    .getByRole("button", { name: "Tokens" })
+    .click();
   await page.getByRole("option", { name: "font-display" }).click();
   await app.settled();
   expect(
@@ -220,7 +233,10 @@ test("the Font and Weight pickers bind tokens from their Tokens tabs", async ({
   ).toBe("var(--font-display)");
 
   await page.getByRole("button", { name: "Weight", exact: true }).click();
-  await page.getByRole("button", { name: "Tokens", exact: true }).click();
+  await page
+    .getByRole("group", { name: "Weight" })
+    .getByRole("button", { name: "Tokens" })
+    .click();
   await page.getByRole("option", { name: /font-weight-bold/ }).click();
   await app.settled();
   expect(
@@ -249,12 +265,12 @@ test("layers bound to different tokens read Mixed tokens, detach to their own va
   const designId = await openScreen(app, page);
   await selectLayer(app, "copy");
   await selectLayer(app, "note", true);
-  const size = page.getByRole("combobox", { name: "Size" });
+  const size = page.getByRole("combobox", { name: "Size", exact: true });
   await expect(size).toHaveAttribute("placeholder", "Mixed tokens");
 
   await size.focus();
   await page.keyboard.press("ArrowDown");
-  const list = page.getByRole("listbox");
+  const list = await listOf(size);
   await expect(
     list.locator('[data-property-token-option="detach"]'),
   ).toHaveText("Detach from 2 layers");

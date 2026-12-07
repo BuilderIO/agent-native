@@ -160,9 +160,7 @@ export function PropertyTokenCombobox({
   status?: PropertyTokenListStatus;
   bound?: { label: string; detach: () => void } | null;
   mixed?: boolean;
-  /** The Detach row for a mixed selection whose layers all hold tokens. */
   mixedDetach?: { label: string; detach: () => void } | null;
-  /** Rows listed after Detach and before the tokens while nothing is typed. */
   leadingRows?: readonly PropertyTokenOption[];
   draftRows?: (query: string) => PropertyTokenDraftRows | null;
   disabled?: boolean;

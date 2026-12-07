@@ -33,6 +33,12 @@ const TOKEN_QUERY = vi.hoisted(() => ({
         type: "container",
       },
       {
+        name: "Font Size Base",
+        cssVar: "--font-size-base",
+        value: "16px",
+        type: "font-size",
+      },
+      {
         name: "Font Size 4xl",
         cssVar: "--font-size-4xl",
         value: "36px",
@@ -517,6 +523,7 @@ describe("TokenScrubInput", () => {
       act(() => input.focus());
       key(input, "ArrowDown");
       expect(headings()).toEqual([
+        "designEditor.tokens.field.heading:designEditor.tokens.library.thisFile,designEditor.tokens.field.primitives:designEditor.tokens.types.fontSize",
         "designEditor.tokens.field.heading:designEditor.tokens.library.starter,designEditor.tokens.field.primitives:designEditor.tokens.types.fontSize",
       ]);
     });
@@ -543,6 +550,11 @@ describe("TokenScrubInput", () => {
       );
       expect(name?.value).toBe("font-size-45");
       expect(name?.selectionStart).toBe("font-size-".length);
+      expect(
+        document.querySelector(
+          '[aria-label="designEditor.tokens.field.library"]',
+        )?.textContent,
+      ).toBe("designEditor.tokens.library.starter");
       const create = Array.from(document.querySelectorAll("button")).find(
         (button) => button.textContent === "designEditor.tokens.field.create",
       );
@@ -628,6 +640,7 @@ describe("TokenScrubInput", () => {
       expect(options()).toEqual([
         "detach",
         "normal",
+        "font-size-base",
         "font-size-4xl",
         "font-size-sm",
       ]);

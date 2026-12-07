@@ -8,11 +8,9 @@ import type {
 } from "./style-change-types";
 
 export interface InspectorEditContextValue {
-  /** The selected layers the inspector edits, one per target. */
   targets: readonly CapturedStyleTarget[];
   commitByTarget?: StylesByTargetHandler | undefined;
   trackUndoableEdit?: TrackUndoableEdit | undefined;
-  /** Pushes saved token values into the canvas. */
   onTokensApplied?:
     | ((resolvedCssVars: Record<string, string>) => void)
     | undefined;
@@ -28,7 +26,6 @@ export function useInspectorEdit(): InspectorEditContextValue {
   return useContext(InspectorEditContext);
 }
 
-/** The inspector's token source and edit context, around its sections. */
 export function InspectorProviders({
   designId,
   edit,

@@ -25,7 +25,6 @@ export const DESIGN_TOKEN_TYPES = [
 
 export type DesignTokenType = (typeof DESIGN_TOKEN_TYPES)[number];
 
-/** The source name `apply-starter-tokens` files the starter set under. */
 export const STARTER_TOKENS_FILENAME = "starter-tokens.dtcg.json";
 
 /** Panel sections, in display order. */

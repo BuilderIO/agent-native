@@ -30,7 +30,6 @@ export interface DesignToken {
   cssVar: string;
   value: string;
   type: string;
-  /** Where the token came from: an imported file's name, a screen, or "Tweaks". */
   source?: string;
 }
 
