@@ -610,13 +610,19 @@ async function completeContentFirstRun(page: Page): Promise<void> {
   const teamPurpose = dialog.locator(
     'input[name="workspace-purpose"][value="team"]',
   );
-  const firstStep = await Promise.any([
-    name.waitFor({ state: "visible", timeout: 30_000 }).then(() => "name"),
-    teamPurpose
-      .waitFor({ state: "visible", timeout: 30_000 })
-      .then(() => "purpose"),
+  const [progress, profile] = await Promise.all([
+    callAction<{ profileName: string | null }>(
+      page,
+      "get-content-welcome-progress",
+      {},
+      "GET",
+    ),
+    callAction<{ name?: string }>(page, "get-user-profile", {}, "GET"),
   ]);
-  if (firstStep === "name") {
+  if (progress.profileName && progress.profileName === profile.name) {
+    await teamPurpose.waitFor({ state: "visible", timeout: 30_000 });
+  } else {
+    await name.waitFor({ state: "visible", timeout: 30_000 });
     await name.fill("QA Fleet");
     await dialog.locator('form button[type="submit"]').click({ timeout: 30_000 });
     await teamPurpose.waitFor({ state: "visible", timeout: 30_000 });
