@@ -73,6 +73,7 @@ function readAskedAt(): Map<string, number> {
 function rememberAsk(key: string, at: number): void {
   askedInTab.set(key, at);
   const times = readAskedAt();
+  times.set(key, at);
   for (const [entry, time] of times) {
     if (at - time >= EMBED_COPY_REFRESH_INTERVAL_MS) {
       times.delete(entry);
@@ -98,8 +99,8 @@ function copyDue(key: string, capturedAt: string): boolean {
 }
 
 function currentTarget(key: string): RefreshTarget | undefined {
-  const views = targets.get(key);
-  return views?.[views.length - 1]?.current;
+  const views = (targets.get(key) ?? []).filter((view) => view.current.enabled);
+  return views[views.length - 1]?.current;
 }
 
 function unchangedSince(
@@ -118,7 +119,7 @@ async function refreshChart(
   blockId: string,
 ): Promise<void> {
   const target = currentTarget(key);
-  if (!target?.enabled || !copyDue(key, target.data.capturedAt)) return;
+  if (!target || !copyDue(key, target.data.capturedAt)) return;
   const asked = target.data;
   rememberAsk(key, Date.now());
   let result: AnalyticsChartCaptureResult;
