@@ -10419,18 +10419,21 @@ describe("AgentKitAssistantChat host behavior", () => {
     ).rejects.toBe(submissionError);
   });
 
-  it("shows the missing-final-response warning from recovered run metadata", async () => {
+  it("shows the missing-final-response transcript once even with recovered warning metadata", async () => {
+    const warning =
+      "The agent stopped after reading mail without sending a final message.";
     chatMocks.thread.messages = [
       {
         id: "assistant-warning",
         role: "assistant",
         status: "complete",
         createdAt: new Date().toISOString(),
-        parts: [{ type: "text", text: "The tool completed." }],
+        parts: [{ type: "text", text: warning }],
         metadata: {
           custom: {
             runWarning: {
               errorCode: "final_response_missing_after_tool",
+              message: warning,
             },
           },
         },
@@ -10438,7 +10441,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     ];
     await mount(baseProps());
 
-    expect(container.querySelector('[role="status"]')?.textContent).toContain(
+    expect(container.textContent).not.toContain(
       "agentChat.message.missingFinal",
     );
   });

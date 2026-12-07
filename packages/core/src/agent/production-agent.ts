@@ -9735,7 +9735,39 @@ async function runAgentLoopInternal(opts: {
         followUpResults.length === 0 &&
         !isSignalAborted(signal) &&
         !writeReceiptGuard(turnReceipts(), receiptGuardRetried);
-      if (hasEmptyFinalResponse && !canSettleEmptyFinal) {
+      let guard: Awaited<ReturnType<AgentLoopFinalResponseGuard>> | null = null;
+      const finalResponseDraftText = collectTextParts(
+        assistantContentForHistory,
+      );
+      const receipts = turnReceipts();
+      const receiptGuard = writeReceiptGuard(receipts, receiptGuardRetried);
+      if (
+        opts.finalResponseGuard &&
+        (!hasEmptyFinalResponse ||
+          canSettleEmptyFinal ||
+          (terminalStopReason === "end_turn" &&
+            toolResultHistory.length > 0 &&
+            !finalGuardKeptDraft.current))
+      ) {
+        try {
+          guard = await opts.finalResponseGuard({
+            messages,
+            requestText: finalResponseGuardRequestText,
+            runStartedAt: budgetStartedAt,
+            assistantContent: assistantContentForHistory,
+            text: finalResponseDraftText,
+            toolCalls: [...toolCallHistory],
+            toolResults: [...toolResultHistory],
+            receipts,
+            retryCount: finalGuardRetries,
+            executionMode: opts.executionMode ?? "act",
+          });
+        } catch (err) {
+          await send({ type: "clear" });
+          throw err;
+        }
+      }
+      if (hasEmptyFinalResponse && !canSettleEmptyFinal && !guard) {
         completedFollowUpSuggestions = undefined;
         if (emptyFinalResponseRetries < EMPTY_FINAL_RESPONSE_RETRY_LIMIT) {
           emptyFinalResponseRetries += 1;
@@ -9806,31 +9838,6 @@ async function runAgentLoopInternal(opts: {
         break;
       }
 
-      let guard: Awaited<ReturnType<AgentLoopFinalResponseGuard>> | null = null;
-      const finalResponseDraftText = collectTextParts(
-        assistantContentForHistory,
-      );
-      const receipts = turnReceipts();
-      const receiptGuard = writeReceiptGuard(receipts, receiptGuardRetried);
-      if (opts.finalResponseGuard) {
-        try {
-          guard = await opts.finalResponseGuard({
-            messages,
-            requestText: finalResponseGuardRequestText,
-            runStartedAt: budgetStartedAt,
-            assistantContent: assistantContentForHistory,
-            text: finalResponseDraftText,
-            toolCalls: [...toolCallHistory],
-            toolResults: [...toolResultHistory],
-            receipts,
-            retryCount: finalGuardRetries,
-            executionMode: opts.executionMode ?? "act",
-          });
-        } catch (err) {
-          send({ type: "clear" });
-          throw err;
-        }
-      }
       if (receiptGuard) {
         guard = guard
           ? mergeFinalResponseGuards(receiptGuard, guard)

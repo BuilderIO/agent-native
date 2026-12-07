@@ -6725,7 +6725,9 @@ function AgentKitMessageSupplement(props: AgentKitRenderProps<AgentMessage>) {
   );
   const runWarning = asRecord(asRecord(value.metadata?.custom)?.runWarning);
   const missingFinalResponse =
-    runWarning?.errorCode === "final_response_missing_after_tool";
+    runWarning?.errorCode === "final_response_missing_after_tool" &&
+    (typeof runWarning.message !== "string" ||
+      !text.includes(runWarning.message));
   const loopBreakerStopped = runWarning?.errorCode === "tool_loop_stopped";
   return (
     <>
