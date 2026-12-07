@@ -43,8 +43,6 @@ import {
   type ReviewMentionOption,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
-import type { CapturedElement } from "@shared/app-frames";
-import { APP_RUN_ACTIONS, APP_RUNS_SHOWN } from "@shared/app-run-actions";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -65,6 +63,8 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/comment-peek";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import type { CapturedElement } from "@shared/app-frames";
+import { APP_RUN_ACTIONS, APP_RUNS_SHOWN } from "@shared/app-run-actions";
 import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { canvasToScreenPoint, screenToCanvasPoint } from "@shared/canvas-math";
 import type { NodeRewriteTarget } from "@shared/node-rewrite";

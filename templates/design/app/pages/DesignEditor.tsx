@@ -12,12 +12,12 @@ import {
 import { DesignBootingContext } from "@/components/design/DesignBootingContext";
 import { DesignEditorLoading } from "@/components/design/DesignEditorLoading";
 import { useContainHorizontalOverscroll } from "@/hooks/use-contain-horizontal-overscroll";
+import { useSelectAllOnFocus } from "@/hooks/use-select-all-on-focus";
 import { trackAppEventRelay } from "@/lib/app-events";
 import {
   FramePinRunIdsContext,
   FramePinSourcesContext,
 } from "@/lib/frame-pin-sources";
-import { useSelectAllOnFocus } from "@/hooks/use-select-all-on-focus";
 import { ReviewAgentProvider } from "@/lib/review-agent/review-agent-context";
 import { useReviewAgentRequests } from "@/lib/review-agent/use-review-agent-requests";
 import {

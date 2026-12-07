@@ -2,8 +2,8 @@ import {
   actionErrorMessage,
   useActionMutation,
 } from "@agent-native/core/client/hooks";
-import type { AppEventProperties } from "@shared/app-events";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import type { AppEventProperties } from "@shared/app-events";
 import type {
   CodeLayerProjection,
   CodeLayerTreeNode,
