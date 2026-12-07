@@ -124,7 +124,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@agent-native/toolkit/ui/dropdown-menu";
-import { Spinner } from "@agent-native/toolkit/ui/spinner";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconAlertTriangle,
@@ -146,7 +145,6 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { toast } from "sonner";
 
 import {
   ComposerNotice,
@@ -154,6 +152,7 @@ import {
 } from "../../composer/composer-notice.js";
 import { mergeHiddenComposerContextItems } from "../../composer/context-items.js";
 import { approvalRequestKind } from "../agentkit/react/approval-card.js";
+import { Spinner, toast } from "../agentkit/react/controls.js";
 import {
   AgentKitChat,
   AgentKitComposer,
@@ -6726,7 +6725,9 @@ function AgentKitMessageSupplement(props: AgentKitRenderProps<AgentMessage>) {
   );
   const runWarning = asRecord(asRecord(value.metadata?.custom)?.runWarning);
   const missingFinalResponse =
-    runWarning?.errorCode === "final_response_missing_after_tool";
+    runWarning?.errorCode === "final_response_missing_after_tool" &&
+    (typeof runWarning.message !== "string" ||
+      !text.includes(runWarning.message));
   const loopBreakerStopped = runWarning?.errorCode === "tool_loop_stopped";
   return (
     <>

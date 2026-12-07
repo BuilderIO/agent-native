@@ -199,3 +199,19 @@ describe("review anchors", () => {
     });
   });
 });
+
+describe("node-attached anchors", () => {
+  it("keeps the screen id of an anchor that names a node and no screen point", () => {
+    expect(
+      parseReviewAnchor({
+        nodeId: "hero",
+        screenId: "screen-1",
+        point: { xPct: 90, yPct: 10 },
+      }),
+    ).toEqual({
+      nodeId: "hero",
+      screenId: "screen-1",
+      point: { xPct: 90, yPct: 10 },
+    });
+  });
+});

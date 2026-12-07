@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 
-import { act } from "react";
+import { act, cloneElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -23,19 +23,30 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/button", () => ({
-  Button: ({
+vi.mock("@agent-native/toolkit/ui/base-ui/button", () => {
+  const MockButton = ({
+    children,
+    variant: _variant,
+    size: _size,
+    ...props
+  }: React.ButtonHTMLAttributes<HTMLButtonElement> & {
+    variant?: string;
+    size?: string;
+  }) => <button {...props}>{children}</button>;
+  return { Button: MockButton, IconButton: MockButton };
+});
+
+vi.mock("@agent-native/toolkit/ui/base-ui/input", () => ({
+  Input: ({
     children,
     ...props
-  }: React.ButtonHTMLAttributes<HTMLButtonElement>) => (
-    <button {...props}>{children}</button>
+  }: React.InputHTMLAttributes<HTMLInputElement>) => (
+    <>
+      <input {...props} />
+      {children}
+    </>
   ),
-}));
-
-vi.mock("@/components/ui/input", () => ({
-  Input: (props: React.InputHTMLAttributes<HTMLInputElement>) => (
-    <input {...props} />
-  ),
+  InputSlot: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 
 type NumericSliderHandlers = {
@@ -47,20 +58,27 @@ type NumericSliderHandlers = {
 const numericSliders = vi.hoisted(
   () => new Map<string, NumericSliderHandlers>(),
 );
-vi.mock("@/components/ui/slider", async (original) => {
-  const module = await original<typeof import("@/components/ui/slider")>();
-  return {
-    Slider: (props: React.ComponentProps<typeof module.Slider>) => {
-      numericSliders.set(
-        String(props["aria-label"]),
-        props as NumericSliderHandlers,
-      );
-      return <module.Slider {...props} />;
-    },
-  };
-});
+vi.mock("@agent-native/toolkit/ui/base-ui/slider", () => ({
+  Slider: (props: {
+    thumbLabel?: string;
+    value?: number;
+    onValueChange?: (value: number) => void;
+    onValueCommitted?: (value: number) => void;
+    onPointerCancel?: () => void;
+  }) => {
+    numericSliders.set(String(props.thumbLabel), {
+      ...(props.value === undefined ? {} : { value: [props.value] }),
+      onValueChange: ([next = 0]) => props.onValueChange?.(next),
+      onValueCommit: ([next = 0]) => props.onValueCommitted?.(next),
+      ...(props.onPointerCancel
+        ? { onPointerCancel: props.onPointerCancel }
+        : {}),
+    });
+    return <span role="slider" aria-label={props.thumbLabel} />;
+  },
+}));
 
-vi.mock("@/components/ui/switch", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/switch", () => ({
   Switch: () => null,
 }));
 
@@ -82,7 +100,7 @@ vi.mock("../edit-panel/inspector-controls", () => ({
   ),
 }));
 
-vi.mock("@/components/ui/select", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/select", () => ({
   Select: ({
     value,
     onValueChange,
@@ -99,18 +117,23 @@ vi.mock("@/components/ui/select", () => ({
       <option value="backdrop">backdrop</option>
     </select>
   ),
-  SelectContent: () => null,
+  SelectPopup: () => null,
   SelectItem: () => null,
   SelectTrigger: () => null,
   SelectValue: () => null,
 }));
 
-vi.mock("@/components/ui/popover", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/popover", () => ({
   Popover: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),
-  PopoverAnchor: ({ children }: { children: React.ReactNode }) => children,
-  PopoverTrigger: ({ children }: { children: React.ReactNode }) => children,
+  PopoverTrigger: ({
+    render,
+    children,
+  }: {
+    render: React.ReactElement<Record<string, unknown>>;
+    children: React.ReactNode;
+  }) => cloneElement(render, undefined, children),
 }));
 
 vi.mock("./InspectorControlPopover", () => ({
@@ -138,7 +161,12 @@ vi.mock("./NativeShaderColorControls", async (original) => {
   };
 });
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 import { LIQUID_GLASS_EFFECT } from "@shared/native-effect-liquid-glass-v3";
 import { NATIVE_EFFECT_LATEST_DEFINITIONS } from "@shared/native-effect-presets";
@@ -161,6 +189,8 @@ import {
   NativeShaderPanel,
   NumericField,
 } from "./NativeShaderPanel";
+
+// oracle-change(templates/design/app/components/ui/slider.test.tsx): the app slider wrapper was removed and the toolkit slider spec covers pointer capture and cancel
 
 describe("NativeShaderPanel catalog", () => {
   let host: HTMLDivElement;
@@ -556,7 +586,7 @@ describe("NativeShaderPanel catalog", () => {
       item.placements.includes("fill"),
     );
     const entries = host.querySelectorAll(
-      '[data-native-shader-panel="fill"] .grid-cols-2 > button',
+      '[data-native-shader-panel="fill"] .shader-catalog-grid .image-card-target[aria-label]',
     );
     expect(
       new Set(NATIVE_EFFECT_LATEST_DEFINITIONS.map((item) => item.id)).size,
@@ -647,7 +677,7 @@ describe("NativeShaderPanel catalog", () => {
     ).toBeNull();
     expect(
       host.querySelectorAll(
-        '[data-native-shader-panel="fill"] .grid-cols-2 > button',
+        '[data-native-shader-panel="fill"] .shader-catalog-grid .image-card-target[aria-label]',
       ),
     ).toHaveLength(0);
     expect(
@@ -684,7 +714,7 @@ describe("NativeShaderPanel catalog", () => {
     ).not.toBeNull();
     expect(
       host.querySelectorAll(
-        '[data-native-shader-panel="fill"] .grid-cols-2 > button',
+        '[data-native-shader-panel="fill"] .shader-catalog-grid .image-card-target[aria-label]',
       ).length,
     ).toBeGreaterThan(0);
     expect(
@@ -716,7 +746,7 @@ describe("NativeShaderPanel catalog", () => {
       item.placements.includes("layer"),
     );
     const entries = host.querySelectorAll(
-      '[data-native-shader-panel="layer"] .grid-cols-2 > button',
+      '[data-native-shader-panel="layer"] .shader-catalog-grid .image-card-target[aria-label]',
     );
     const labels = [...entries].map((button) => button.textContent);
     expect(layerDefinitions.length).toBeGreaterThan(0);
@@ -793,7 +823,7 @@ describe("NativeShaderPanel catalog", () => {
     });
 
     const entry = host.querySelector<HTMLButtonElement>(
-      '[data-native-shader-panel="layer"] .grid-cols-2 > button',
+      '[data-native-shader-panel="layer"] .shader-catalog-grid .image-card-target[aria-label]',
     );
     expect(entry).not.toBeNull();
     await act(async () => {
@@ -834,7 +864,9 @@ describe("NativeShaderPanel catalog", () => {
       );
     });
     const glass = [
-      ...host.querySelectorAll<HTMLButtonElement>(".grid-cols-2 > button"),
+      ...host.querySelectorAll<HTMLButtonElement>(
+        ".shader-catalog-grid .image-card-target[aria-label]",
+      ),
     ].find((button) =>
       button.getAttribute("aria-label")?.endsWith("liquid-glass"),
     );
@@ -877,7 +909,7 @@ describe("NativeShaderPanel catalog", () => {
       );
     });
     const entries = host.querySelectorAll<HTMLButtonElement>(
-      ".grid-cols-2 > button",
+      ".shader-catalog-grid .image-card-target[aria-label]",
     );
     expect(entries).toHaveLength(1);
     expect(entries[0].getAttribute("aria-label")).toMatch(/liquid-glass$/);
@@ -1446,7 +1478,7 @@ describe("NativeShaderPanel catalog", () => {
 
     expect(
       host.querySelectorAll(
-        '[data-native-shader-panel="layer"] .grid-cols-2 > button',
+        '[data-native-shader-panel="layer"] .shader-catalog-grid .image-card-target[aria-label]',
       ),
     ).toHaveLength(
       NATIVE_EFFECT_LATEST_DEFINITIONS.filter(

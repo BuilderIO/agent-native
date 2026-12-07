@@ -26,6 +26,7 @@ async function menuOptions(page: Page, group: string) {
     .locator(TOOLBAR)
     .getByRole("button", { name: `${group} options`, exact: true })
     .click();
+  await expect(page.getByRole("menuitem").first()).toBeVisible();
   const keys = await page
     .getByRole("menuitem")
     .evaluateAll((items) =>
@@ -87,6 +88,7 @@ test.describe("floating toolbar", () => {
       .getByRole("button", { name: "More tools", exact: true });
     await expect(more).toHaveAttribute("aria-haspopup", "menu");
     await more.click();
+    await expect(page.locator("[data-overflow-entry]").first()).toBeVisible();
     const entries = await page
       .locator("[data-overflow-entry]")
       .evaluateAll((rows) =>
@@ -99,9 +101,9 @@ test.describe("floating toolbar", () => {
   const DESIGN_TOOLS = [
     "move",
     "frame",
-    "shapes",
     "text",
     "pen",
+    "image",
     "ask-agent",
     "comment",
   ];
@@ -162,30 +164,30 @@ test.describe("floating toolbar", () => {
   });
 
   // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so the toolbar no longer has zero agent controls.
-  test("offers Move, Frame, Shapes, Text, Pen, Ask agent and Comment, each with the menu it needs", async ({
+  // oracle-change: shapes live in the Frame options menu and Image is a button of its own, so there is no Shapes group.
+  test("offers Move, Frame, Text, Pen, Image, Ask agent and Comment, each with the menu it needs", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
 
     expect(await toolbarGroups(page)).toEqual(DESIGN_TOOLS);
     expect(await menuOptions(page, "Move")).toEqual(["move", "hand", "scale"]);
-    expect(await menuOptions(page, "Frame")).toEqual(["frame", "screen"]);
-    // oracle-change: Shapes lists Rectangle, Ellipse, Line, Arrow to match the Figma toolbar menu.
-    expect(await menuOptions(page, "Shapes")).toEqual([
+    expect(await menuOptions(page, "Frame")).toEqual([
+      "frame",
+      "screen",
       "rect",
       "ellipse",
       "line",
       "arrow",
       "polygon",
       "star",
-      "image-video",
     ]);
-    for (const group of ["Text", "Pen", "Ask agent", "Comment"]) {
+    for (const group of ["Text", "Pen", "Image", "Ask agent", "Comment"]) {
       await expect(
         page.locator(TOOLBAR).getByRole("button", { name: `${group} options` }),
       ).toHaveCount(0);
     }
-    for (const name of ["Text", "Pen", "Ask agent", "Comment"]) {
+    for (const name of ["Text", "Pen", "Image", "Ask agent", "Comment"]) {
       await expect(
         page.locator(TOOLBAR).getByRole("button", { name, exact: true }),
       ).toBeVisible();
@@ -210,48 +212,41 @@ test.describe("floating toolbar", () => {
     await expect(text).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("the Shapes button shows the tool in use, and keeps the last one unarmed when the pointer is back on Move", async ({
+  // oracle-change: shapes are items in the Frame options menu, so the Frame group's chevron shows a shape in use while its main button stays for Frame and Page.
+  test("the Frame options chevron shows a shape in use, and is unarmed when the pointer is back on Move", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
     const toolbar = page.locator(TOOLBAR);
-    const shapes = toolbar.locator('[data-design-toolbar-group="shapes"]');
-    const shapesButton = shapes.locator("button").first();
-    const move = toolbar.getByRole("button", { name: "Move", exact: true });
-    await expect(shapesButton).toHaveAttribute("aria-label", "Rectangle");
-    await expect(shapesButton).toHaveAttribute("aria-pressed", "false");
-
-    // Hotkeys change the tool under the toolbar, and it follows.
-    for (const [key, label] of [
-      ["r", "Rectangle"],
-      ["l", "Line"],
-      ["o", "Ellipse"],
-    ] as const) {
-      await page.keyboard.press(key);
-      await expect(shapesButton).toHaveAttribute("aria-label", label);
-      await expect(shapesButton).toHaveAttribute("aria-pressed", "true");
-      await expect(move).toHaveAttribute("aria-pressed", "false");
-    }
-
-    // Back on Move, the group still offers an Ellipse but is not armed.
-    await page.keyboard.press("v");
-    await expect(move).toHaveAttribute("aria-pressed", "true");
-    await expect(shapesButton).toHaveAttribute("aria-label", "Ellipse");
-    await expect(shapesButton).toHaveAttribute("aria-pressed", "false");
-
-    // A second click on the button arms that shape again.
-    await shapesButton.click();
-    await expect(shapesButton).toHaveAttribute("aria-pressed", "true");
-    await expect(move).toHaveAttribute("aria-pressed", "false");
-
-    // Frame is its own group: arming it leaves Shapes unarmed.
-    await selectTool(page, "Page");
     const frameButton = toolbar
       .locator('[data-design-toolbar-group="frame"] button')
       .first();
-    await expect(frameButton).toHaveAttribute("aria-label", "Page");
+    const shapes = toolbar.getByRole("button", {
+      name: "Frame options",
+      exact: true,
+    });
+    const move = toolbar.getByRole("button", { name: "Move", exact: true });
+    await expect(shapes).not.toHaveAttribute("data-pressed");
+    await expect(frameButton).toHaveAttribute("aria-pressed", "false");
+
+    for (const key of ["r", "l", "o"]) {
+      await page.keyboard.press(key);
+      await expect(shapes).toHaveAttribute("data-pressed");
+      await expect(frameButton).toHaveAttribute("aria-pressed", "false");
+      await expect(move).toHaveAttribute("aria-pressed", "false");
+    }
+
+    await page.keyboard.press("v");
+    await expect(move).toHaveAttribute("aria-pressed", "true");
+    await expect(shapes).not.toHaveAttribute("data-pressed");
+
+    await selectTool(page, "Ellipse");
+    await expect(shapes).toHaveAttribute("data-pressed");
+    await expect(move).toHaveAttribute("aria-pressed", "false");
+
+    await selectTool(page, "Page");
     await expect(frameButton).toHaveAttribute("aria-pressed", "true");
-    await expect(shapesButton).toHaveAttribute("aria-pressed", "false");
+    await expect(shapes).not.toHaveAttribute("data-pressed");
   });
 
   test("C pins comments and opens the Threads panel, and its rows are in the shortcuts dialog", async ({
@@ -275,6 +270,10 @@ test.describe("floating toolbar", () => {
       .poll(() => agentContext(page))
       .toMatchObject({ activeTool: "comment", leftPanel: "file" });
 
+    // oracle-change: Threads is a popover that takes focus and blocks canvas hotkeys while open, so it is dismissed before C toggles pinning off.
+    await page.keyboard.press("Escape");
+    await expect(page.locator("[data-review-comments-panel]")).toHaveCount(0);
+    await expect(comment).toHaveAttribute("aria-pressed", "true");
     await page.keyboard.press("c");
     await expect(comment).toHaveAttribute("aria-pressed", "false");
 
@@ -294,7 +293,7 @@ test.describe("floating toolbar", () => {
     );
   });
 
-  // oracle-change: Interact's bottom toolbar carries its own Select, Ask agent, Comment and Capture controls (ENG-14611); the Design tool groups still leave.
+  // oracle-change: Interact's bottom toolbar carries its own Select, Ask agent, Image, Comment and Capture controls (ENG-14611); the Design tool groups still leave.
   test("Interact swaps the Design tools for its own controls in the bottom toolbar, and tool shortcuts arm nothing there", async ({
     page,
   }) => {
@@ -314,7 +313,7 @@ test.describe("floating toolbar", () => {
     ).toHaveCount(0);
     await expect
       .poll(() => toolbarGroups(page))
-      .toEqual(["select", "ask-agent", "comment", "capture"]);
+      .toEqual(["select", "ask-agent", "image", "comment", "capture"]);
     for (const key of ["r", "t", "p", "h", "k", "f"]) {
       await page.keyboard.press(key);
     }

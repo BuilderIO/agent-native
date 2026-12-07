@@ -21,7 +21,8 @@ import {
 import { BUILDER_CMS_UNPUBLISHED_CHANGES_KEY } from "./_builder-cms-unpublished-changes";
 import { resolveBuilderCmsWriteEffect } from "./_builder-cms-write-adapter";
 import {
-  assertBuilderCmsContinuationIdentity,
+  builderCmsContinuationIdentityProblem,
+  builderCmsContinuationNeedsRestart,
   buildBuilderLocalOutboundChangeSets,
   builderBodyChangeForLocalContent,
   builderBodyChangeForSourceSnapshotDocument,
@@ -49,6 +50,7 @@ import {
   latestSnapshotExecutionIds,
   hydrateSnapshotExecutionRows,
   canRefreshLocallyBlockedBuilderReview,
+  withoutReplacedBuilderChangeSets,
   buildMockBodyChange,
   buildMockFieldChange,
   withBuilderBodySourceValues,
@@ -215,29 +217,121 @@ function item(id: string, title: string): ContentDatabaseItem {
 }
 
 describe("database source helpers", () => {
-  it("rejects saved continuation identity drift and cross-page overlap", () => {
-    expect(() =>
-      assertBuilderCmsContinuationIdentity({
+  it("finds saved continuation identity drift and cross-page overlap", () => {
+    expect(
+      builderCmsContinuationIdentityProblem({
         continueOffset: 1,
         activeReadSourceRowIds: ["entry-1", "entry-2"],
       }),
-    ).toThrow(/exceeds its saved provider offset/);
-    expect(() =>
-      assertBuilderCmsContinuationIdentity({
+    ).toMatch(/exceeds its saved provider offset/);
+    expect(
+      builderCmsContinuationIdentityProblem({
         continueOffset: 2,
         activeReadSourceRowIds: ["entry-1", "entry-2"],
         entries: [{ id: "entry-2" }, { id: "entry-3" }],
       }),
-    ).toThrow(/repeated an entry from an earlier page/);
+    ).toMatch(/repeated an entry from an earlier page/);
   });
 
   it("accepts a provider offset beyond the normalized source row count", () => {
-    expect(() =>
-      assertBuilderCmsContinuationIdentity({
+    expect(
+      builderCmsContinuationIdentityProblem({
         continueOffset: 2,
         activeReadSourceRowIds: ["entry-1"],
       }),
-    ).not.toThrow();
+    ).toBeNull();
+  });
+
+  it("restarts a continuation only when Builder's collection no longer matches it", () => {
+    const progress = {
+      requestedLimit: 10_000,
+      pageSize: 100,
+      startOffset: 100,
+      nextOffset: 100,
+      fetchedEntryCount: 100,
+      hasMore: false,
+      partial: false,
+      readMode: "builder-api" as const,
+    };
+    const failedRead = (errorCode?: string) => ({
+      state: "error" as const,
+      entries: [],
+      fetchedAt: "2026-12-04T16:45:25.952Z",
+      message: "Builder read failed.",
+      ...(errorCode ? { errorCode } : {}),
+      progress,
+    });
+    const continuation = {
+      continueOffset: 100,
+      activeReadSourceRowIds: ["entry-1"],
+      savedCollectionCount: 587,
+    };
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: failedRead("builder_source_changed"),
+      }),
+    ).toBe(true);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: failedRead("builder_source_continuation_mismatch"),
+      }),
+    ).toBe(true);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: failedRead("builder_upstream_failed"),
+      }),
+    ).toBe(false);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: failedRead(),
+      }),
+    ).toBe(false);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        savedCollectionCount: undefined,
+        read: failedRead("builder_source_continuation_mismatch"),
+      }),
+    ).toBe(false);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: failedRead("builder_response_invalid"),
+      }),
+    ).toBe(false);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        continueOffset: 0,
+        activeReadSourceRowIds: [],
+        savedCollectionCount: 587,
+        read: failedRead("builder_source_changed"),
+      }),
+    ).toBe(false);
+    expect(
+      builderCmsContinuationNeedsRestart({
+        ...continuation,
+        read: {
+          state: "live",
+          entries: [
+            {
+              id: "entry-1",
+              model: "blog-article",
+              title: "Repeated",
+              urlPath: "/blog/repeated",
+              updatedAt: "2026-12-04T16:45:25.952Z",
+              sourceValues: {},
+            },
+          ],
+          fetchedAt: "2026-12-04T16:45:25.952Z",
+          message: null,
+          progress,
+        },
+      }),
+    ).toBe(true);
   });
 
   it("page-scopes primary Builder rows without truncating secondary federation", () => {
@@ -419,6 +513,106 @@ describe("database source helpers", () => {
       );
       expect(canRefreshLocallyBlockedBuilderReview([execution])).toBe(false);
     }
+  });
+
+  it("drops a never-sent save once a later retry of it reached Builder", () => {
+    const blocked = {
+      state: "blocked",
+      attemptToken: null,
+      payloadJson: JSON.stringify({ dryRun: { status: "blocked" } }),
+    };
+    const title = (proposedValue: string) => ({
+      propertyId: null,
+      propertyName: "Title",
+      localFieldKey: "title",
+      sourceFieldKey: "data.title",
+      currentValue: "Draft",
+      proposedValue,
+    });
+    const body = { summary: "Body", currentExcerpt: null, proposedExcerpt: "" };
+    const save = (
+      id: string,
+      createdAt: string,
+      overrides: Partial<{
+        state: "approved" | "applied";
+        pushMode: "autosave" | "draft";
+        documentId: string;
+        fieldChanges: ReturnType<typeof title>[];
+        bodyChange: typeof body | null;
+      }> = {},
+    ) => ({
+      id,
+      documentId: "doc-1",
+      direction: "outbound" as const,
+      state: "approved" as const,
+      pushMode: "autosave" as const,
+      createdAt,
+      fieldChanges: [title("First")],
+      bodyChange: body,
+      ...overrides,
+    });
+    const changeSets = [
+      save("row-1-change", "2026-06-29T15:00:00.000Z"),
+      save("row-1-change-revision-a", "2026-06-29T15:01:00.000Z"),
+      save("row-1-change-revision-a-2", "2026-06-29T15:02:00.000Z", {
+        state: "applied",
+      }),
+      save("row-1-change-revision-a-3", "2026-06-29T15:02:00.000Z"),
+      save("row-1-change-revision-b", "2026-06-29T15:03:00.000Z"),
+      save("row-1-change-revision-c", "2026-06-29T15:00:30.000Z"),
+      save("row-1-change-revision-e", "2026-06-29T15:01:30.000Z", {
+        fieldChanges: [title("Older")],
+      }),
+      save("row-1-draft", "2026-06-29T15:00:00.000Z", { pushMode: "draft" }),
+      save("row-1-change-revision-d", "2026-06-29T15:00:40.000Z", {
+        pushMode: "draft",
+      }),
+      save("row-2-change", "2026-06-29T15:00:00.000Z", {
+        documentId: "doc-2",
+      }),
+      save("row-3-change", "2026-06-29T15:00:00.000Z", {
+        documentId: "doc-3",
+        fieldChanges: [],
+      }),
+      save("row-3-change-revision-x", "2026-06-29T15:01:00.000Z", {
+        documentId: "doc-3",
+        state: "applied",
+        bodyChange: null,
+      }),
+    ];
+    const executions = new Map(
+      changeSets.map((changeSet) => [changeSet.id, [blocked]]),
+    );
+    executions.set("row-1-change-revision-a-2", [
+      { ...blocked, state: "succeeded", attemptToken: "attempt-1" },
+    ]);
+    executions.set("row-1-change-revision-c", [
+      { ...blocked, state: "failed", attemptToken: "attempt-2" },
+    ]);
+
+    expect(
+      withoutReplacedBuilderChangeSets(changeSets, executions).map(
+        (changeSet) => changeSet.id,
+      ),
+    ).toEqual([
+      "row-1-change-revision-a-2",
+      "row-1-change-revision-b",
+      "row-1-change-revision-c",
+      "row-1-change-revision-e",
+      "row-1-draft",
+      "row-1-change-revision-d",
+      "row-2-change",
+      "row-3-change",
+      "row-3-change-revision-x",
+    ]);
+    expect(
+      withoutReplacedBuilderChangeSets(
+        changeSets.filter(
+          (changeSet) => changeSet.id !== "row-1-change-revision-a-2",
+        ),
+        executions,
+      ),
+    ).toHaveLength(changeSets.length - 1);
   });
 
   it("uses one fewer transaction for the 584-row Postgres hydration case", () => {

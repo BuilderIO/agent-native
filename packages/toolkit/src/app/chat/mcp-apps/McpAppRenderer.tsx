@@ -32,7 +32,7 @@ import {
   useState,
 } from "react";
 
-import { Skeleton } from "../../../ui/skeleton.js";
+import { Skeleton } from "../../agentkit/react/controls.js";
 import {
   SESSION_REPLAY_BLOCK_PROPS,
   SESSION_REPLAY_MASK_PROPS,

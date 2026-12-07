@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 
+import { Toolbar } from "@agent-native/toolkit/ui/base-ui/toolbar";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import type { InteractPreviewTheme } from "@shared/preview-color-scheme";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { renderInteractBrowserControls } from "./responsive-interact-toolbar";
 
@@ -37,7 +37,11 @@ async function mount(node: ReactNode) {
   document.body.appendChild(host);
   const root = createRoot(host);
   await act(async () => {
-    root.render(<TooltipProvider>{node}</TooltipProvider>);
+    root.render(
+      <TooltipProvider>
+        <Toolbar>{node}</Toolbar>
+      </TooltipProvider>,
+    );
   });
   unmounts.push(() =>
     act(async () => root.unmount()).then(() => host.remove()),

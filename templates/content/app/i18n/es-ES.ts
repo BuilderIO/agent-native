@@ -17,6 +17,23 @@ const database = {
   failedToTurnOnSubItems: "No se pudieron activar los subelementos",
   searchForAParent: "Buscar un elemento principal",
   removeParent: "Quitar elemento principal",
+  dependencies: "Dependencias",
+  dependenciesBlockedByColumnName: "Bloqueado por",
+  dependenciesBlockingColumnName: "Bloquea a",
+  dependencyLoop:
+    "Una fila no puede estar bloqueada por sí misma ni por una fila a la que ya bloquea, directamente o a través de otras filas.",
+  dependencyRowNotEditable:
+    "No puedes editar una de esas filas, así que su «Bloqueado por» no puede cambiar.",
+  dependencyChanged:
+    "Esas filas cambiaron mientras se guardaba. Vuelve a intentarlo.",
+  failedToTurnOnDependencies: "No se pudieron activar las dependencias",
+  turnOffDependenciesQuestion: "¿Desactivar las dependencias?",
+  turnOffDependenciesDescription:
+    "Se eliminarán las columnas «Bloqueado por» y «Bloquea a» y todos sus vínculos. No se puede deshacer.",
+  turnOff: "Desactivar",
+  failedToTurnOffDependencies: "No se pudieron desactivar las dependencias",
+  searchForABlocker: "Buscar una fila que bloquee estas",
+  clearBlockedBy: "Vaciar «Bloqueado por»",
   githubLinkTitle: "Vincular una carpeta de GitHub",
   githubNewCollectionTitle: "Nueva colección desde una carpeta de GitHub",
   githubLinkDescription:
@@ -1997,6 +2014,12 @@ const exactEnglish = {
     suggestionRejectFailed: "No se pudo rechazar la sugerencia",
     proposalAcceptFailed: "No se pudieron aceptar las sugerencias",
     proposalRejectFailed: "No se pudieron rechazar las sugerencias",
+    suggestionUndoAcceptFailed:
+      "No se pudo deshacer la aceptación de la sugerencia",
+    suggestionUndoAcceptEdited:
+      "Su texto se editó después de aceptarla, así que sigue aceptada. Vuelve a cambiar el texto tú mismo.",
+    suggestionUndoAcceptDecidedAgain:
+      "Se volvió a abrir o a aceptar desde entonces, así que se queda como está.",
     suggestionDecisionReverted:
       "Vuelve a estar pendiente. Se conserva todo lo que escribiste después.",
     proposalDecisionReverted:
@@ -2373,6 +2396,9 @@ const overrides = {
     labSubItems: "Subelementos",
     labSubItemsDescription:
       "Anida las filas de una colección bajo una fila principal en las vistas de tabla y lista, y muestra los subelementos de cada fila en su página.",
+    labDependencies: "Dependencias",
+    labDependenciesDescription:
+      "Añade a una colección las columnas «Bloqueado por» y «Bloquea a», para que una fila pueda indicar qué filas espera.",
     labSlashAdvancedCode: "Bloques de código avanzados",
     labSlashAdvancedCodeDescription:
       "Añade bloques de código y pestañas de código al menú de comandos.",

@@ -181,6 +181,7 @@
     "guard:no-major-changeset": "node scripts/guard-no-major-changeset.mjs",
     "guard:no-part-class-redefinition": "tsx scripts/guard-no-part-class-redefinition.ts",
     "guard:no-part-geometry-classes": "tsx scripts/guard-no-part-geometry-classes.ts",
+    "guard:design-frontend-parts": "tsx scripts/guard-design-frontend-parts.ts",
     "guard:no-raw-colors": "node scripts/guard-no-raw-colors.mjs",
     "guard:persistent-compositing": "node scripts/guard-persistent-compositing.mjs",
     "guard:help-icon-scale": "node scripts/guard-help-icon-scale.mjs",

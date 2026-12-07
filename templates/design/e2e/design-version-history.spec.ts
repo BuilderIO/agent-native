@@ -67,9 +67,7 @@ async function overviewScreenIds(page: Page): Promise<string[]> {
     .locator('[role="treeitem"][aria-level="1"]')
     .evaluateAll((rows) =>
       rows.flatMap((row) => {
-        const id = row
-          .querySelector<HTMLElement>("[data-layer-row-button]")
-          ?.getAttribute("data-layer-node-id");
+        const id = row.getAttribute("data-layer-node-id");
         return id ? [id] : [];
       }),
     );
@@ -81,9 +79,7 @@ async function selectedOverviewScreenIds(page: Page): Promise<string[]> {
     .locator('[role="treeitem"][aria-level="1"][aria-selected="true"]')
     .evaluateAll((rows) =>
       rows.flatMap((row) => {
-        const id = row
-          .querySelector<HTMLElement>("[data-layer-row-button]")
-          ?.getAttribute("data-layer-node-id");
+        const id = row.getAttribute("data-layer-node-id");
         return id ? [id] : [];
       }),
     );
@@ -182,7 +178,7 @@ test("an editor checkpoint survives reopening the editor, and restores Home afte
   await openHistory(page);
   await page
     .getByRole("button")
-    .filter({ hasText: /2 screens/ })
+    .filter({ hasText: /2 pages/ })
     .first()
     .click();
   const restoreButton = page.getByRole("button", {
@@ -300,16 +296,13 @@ test("multi-screen delete uses one durable checkpoint, Undo, and redo", async ({
   await expect(screens).toHaveCount(3);
   const screenIdsBeforeDelete = await overviewScreenIds(page);
   expect(screenIdsBeforeDelete).toHaveLength(3);
-  await screens.nth(0).locator("[data-layer-row-button]").click();
+  await screens.nth(0).click();
   await page.keyboard.press(
     `${process.platform === "darwin" ? "Meta" : "Control"}+A`,
   );
-  await screens
-    .nth(2)
-    .locator("[data-layer-row-button]")
-    .click({
-      modifiers: [process.platform === "darwin" ? "Meta" : "Control"],
-    });
+  await screens.nth(2).click({
+    modifiers: [process.platform === "darwin" ? "Meta" : "Control"],
+  });
   await expect(screens.nth(0)).toHaveAttribute("aria-selected", "true");
   await expect(screens.nth(1)).toHaveAttribute("aria-selected", "true");
   await expect(screens.nth(2)).toHaveAttribute("aria-selected", "false");

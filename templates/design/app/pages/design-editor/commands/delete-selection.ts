@@ -1,3 +1,4 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { FrameBounds } from "@shared/canvas-math";
 import {
   buildCodeLayerProjection,
@@ -13,7 +14,6 @@ import {
 import { pruneDeletedNativeEffects } from "@shared/native-effect-pruning";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -407,7 +407,7 @@ export function runDeleteSelection({
           !target.node.dataAttributes["data-agent-native-node-id"],
       )
     ) {
-      toast.error(t(message));
+      toast.add({ type: "error", title: t(message) });
       return;
     }
     applyLinkedComponentEdit(
@@ -457,13 +457,14 @@ export function runDeleteSelection({
         operation: "remove",
         reason: edit.reason,
       });
-      toast.error(
-        t(
+      toast.add({
+        type: "error",
+        title: t(
           edit.refusal === "no-item"
             ? "designEditor.toasts.repeatRowPickOnCanvas"
             : "designEditor.toasts.repeatListNotEditable",
         ),
-      );
+      });
       return;
     }
   }

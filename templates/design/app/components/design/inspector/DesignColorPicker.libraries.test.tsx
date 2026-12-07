@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { must } from "@/lib/design-tool-paste/test-support";
 
 import enUS from "../../../i18n/en-US";
 import type { DesignColorTokens } from "./color-picker-tokens";
@@ -78,13 +79,13 @@ const popover = () =>
 
 const librariesTab = () =>
   Array.from(popover().querySelectorAll<HTMLElement>('[role="tab"]')).find(
-    (tab) => tab.textContent === "Libraries",
+    (tab) => tab.textContent === "Tokens",
   )!;
 
 const rows = () =>
-  Array.from(
-    popover().querySelectorAll<HTMLButtonElement>("button[aria-pressed]"),
-  ).filter((button) => button.title.startsWith("--"));
+  Array.from(popover().querySelectorAll("button")).filter((button) =>
+    button.title.startsWith("--"),
+  );
 
 function openLibraries() {
   act(() => librariesTab().click());
@@ -173,7 +174,7 @@ describe("Libraries pane", () => {
     renderPicker({ boundToken: "--on-primary" });
     expect(librariesTab().getAttribute("aria-selected")).toBe("true");
     const active = rows().filter(
-      (row) => row.getAttribute("aria-pressed") === "true",
+      (row) => row.getAttribute("aria-current") === "true",
     );
     expect(active.map((row) => row.textContent)).toEqual(["On primary"]);
     expect(active[0]!.querySelector(".tabler-icon-check")).not.toBeNull();
@@ -242,9 +243,16 @@ describe("a fill written as var(--token)", () => {
     document.body.querySelector<HTMLElement>(
       'button[aria-label="Open color picker"]',
     );
-  /** The field's swatch: the trigger itself for a typed color, a span in it for a token. */
+  const reading = () =>
+    must(
+      document.body.querySelector<HTMLInputElement>(
+        'input[aria-label="Color"]',
+      ),
+    );
   const swatch = () =>
-    trigger()!.querySelector<HTMLElement>("span.size-3\\.5") ?? trigger()!;
+    must(must(trigger()).querySelector<HTMLElement>(".color-swatch"));
+  const swatchPaint = () =>
+    must(swatch().querySelector<HTMLElement>(".color-swatch-paint"));
 
   function renderClosed(
     value: string,
@@ -266,10 +274,9 @@ describe("a fill written as var(--token)", () => {
 
   it("shows the resolved color on the swatch and the token's name in the Fill field", () => {
     renderClosed("var(--link)");
-    expect(swatch().style.backgroundColor).toBe("#0a6bd6");
-    // A token is named, not typed over: no field, and its color is not spelled out.
-    expect(document.body.querySelector('input[aria-label="Color"]')).toBeNull();
-    expect(trigger()!.textContent).toBe("Link100%");
+    expect(swatchPaint().style.backgroundColor).toBe("#0a6bd6");
+    expect(reading().readOnly).toBe(true);
+    expect(reading().value).toBe("Link");
     expect(trigger()!.title).toBe("var(--link)");
   });
 
@@ -281,19 +288,18 @@ describe("a fill written as var(--token)", () => {
         { name: "Link", cssVar: "--link", value: "#0a6bd6" },
       ),
     );
-    expect(swatch().style.backgroundColor).toBe("#0a6bd6");
-    expect(trigger()!.textContent).toContain("Accent");
+    expect(swatchPaint().style.backgroundColor).toBe("#0a6bd6");
+    expect(reading().value).toContain("Accent");
   });
 
+  // oracle-change: the token name is the field text, not a chip, so the chip class assertion no longer applies
   it("shows an unresolved token as unresolved, never as a color", () => {
     renderClosed("var(--missing)");
-    expect(swatch().style.backgroundColor).toBe("");
-    expect(swatch().className).toContain("repeating-linear-gradient");
+    expect(swatchPaint().style.backgroundColor).toBe("transparent");
+    expect(swatch().hasAttribute("data-unresolved")).toBe(true);
     expect(trigger()!.title).toBe("--missing isn't defined in this design");
-    // The chip keeps the property's name; there is no stand-in color.
-    expect(trigger()!.textContent).toContain("--missing");
-    expect(trigger()!.textContent).not.toContain("000000");
-    expect(trigger()!.querySelector("span.bg-primary\\/10")).toBeNull();
+    expect(reading().value).toContain("--missing");
+    expect(reading().value).not.toContain("000000");
   });
 
   it("does not call a token unresolved before the token list has loaded", () => {

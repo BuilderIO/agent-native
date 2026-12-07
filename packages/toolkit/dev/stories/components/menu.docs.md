@@ -25,6 +25,9 @@ import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 
 - Use `MenuItem` for a command, `MenuCheckboxItem` for a flag, and `MenuRadioGroup` for mutually exclusive choices.
 - Use `MenuLinkItem` with an `href` for navigation. Pass `closeOnClick` to dismiss the menu after following the link.
+- Pass `size="sm"` to `MenuPopup` for the compact 24px list the inspector's selects use. Context menus and menubar menus take it too.
+- A compact popup that overflows fades the clipped edge and marks it with `data-overflow-start` and `data-overflow-end`. Set `--menu-compact-max-height` on the popup to raise its 24rem ceiling; it never exceeds the available height.
+- The compact list is concentric: the popup has 4px of padding and the row's highlight radius is the popup's radius less that padding, so the two curves share a center at any radius or corner scale. Separators and shortcuts inset by the rows' 8px text inset. Select, combobox and autocomplete popups follow the same rule.
 - Place `MenuGroupLabel` inside a group to give it an accessible name.
 - Register shortcuts in the application. `MenuShortcut` displays the key combination.
 

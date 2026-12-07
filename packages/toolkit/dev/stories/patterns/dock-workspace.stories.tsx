@@ -135,7 +135,9 @@ export const NestedWorkspaces: StoryObj = {
     const inner = within(
       outer.getByRole("region", { name: "Workspace panels" }),
     );
-    const nestedName = inner.getByRole("textbox", { name: "Layer name" });
+    const nestedName = await inner.findByRole("textbox", {
+      name: "Layer name",
+    });
     const outerName = outer
       .getAllByRole("textbox", { name: "Layer name" })
       .find((el) => el !== nestedName);
@@ -153,9 +155,9 @@ export const NestedWorkspaces: StoryObj = {
     await userEvent.click(
       within(outerList).getByRole("tab", { name: "Layers" }),
     );
-    await expect(inner.getByRole("textbox", { name: "Layer name" })).toBe(
-      nestedName,
-    );
+    await expect(
+      await inner.findByRole("textbox", { name: "Layer name" }),
+    ).toBe(nestedName);
     await expect(nestedName).toHaveValue("Frame draft");
   },
 };

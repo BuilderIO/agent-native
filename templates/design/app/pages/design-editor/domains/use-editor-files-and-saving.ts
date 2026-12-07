@@ -9,6 +9,8 @@ import { clearEmbedAuthToken } from "@agent-native/core/client/host";
 import { withShareLinkAttribution } from "@agent-native/core/client/sharing";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { normalizeDocumentTitle } from "@agent-native/core/shared";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { isBoardFile } from "@shared/board-file";
 import { type CodeLayerSource } from "@shared/code-layer";
 import { assertDesignHtmlEditIntegrity } from "@shared/html-integrity";
 import type { LayoutGrid } from "@shared/layout-grid";
@@ -24,7 +26,6 @@ import { sourceContentHash } from "@shared/source-workspace";
 import type { VisualEditHandoffRecord } from "@shared/visual-edit-handoff";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useNavigate } from "react-router";
-import { toast } from "sonner";
 
 import { type DocumentColorSourceFile } from "@/components/design/EditPanel";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
@@ -220,6 +221,8 @@ export function useEditorFilesAndSaving({
     applyTweaksAsync,
     duplicateDesignMutation,
     migrateBoardObjectsMutation,
+    designPages,
+    currentPageId,
     pendingLocalFileContentsSnapshot,
     scheduleVisualEditSnapshotPublication,
   } = editorGenerationAndAccess;
@@ -270,14 +273,18 @@ export function useEditorFilesAndSaving({
   // there and not a lost connection or a lost edit to warn about.
   const warnChangesWillRetry = useCallback(() => {
     if (readOnlyWidget) return;
-    toast.warning(t("visualEditor.changesSaveWhenReconnected"), {
+    toast.add({
+      color: "warning",
+      title: t("visualEditor.changesSaveWhenReconnected"),
       id: "design-save-outbox-warning",
     });
   }, [readOnlyWidget, t]);
 
   const warnChangesDiscarded = useCallback(() => {
     if (readOnlyWidget) return;
-    toast.error(t("visualEditor.changesDiscarded"), {
+    toast.add({
+      type: "error",
+      title: t("visualEditor.changesDiscarded"),
       id: "design-save-outbox-discarded",
     });
   }, [readOnlyWidget, t]);
@@ -288,13 +295,17 @@ export function useEditorFilesAndSaving({
         warnChangesWillRetry,
         showConflict: () => {
           if (readOnlyWidget) return;
-          toast.error(t("designEditor.toasts.saveConflict"), {
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.saveConflict"),
             id: "design-save-error",
           });
         },
         showError: (message) => {
           if (readOnlyWidget) return;
-          toast.error(message ?? t("common.genericError"), {
+          toast.add({
+            type: "error",
+            title: message ?? t("common.genericError"),
             id: "design-save-error",
           });
         },
@@ -457,14 +468,18 @@ export function useEditorFilesAndSaving({
       if (
         result.rebased.some(({ entry }) => entry.actionName !== "apply-tweaks")
       ) {
-        toast.error(t("designEditor.toasts.saveConflict"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.saveConflict"),
           id: "design-save-conflict:outbox",
         });
       }
       if (
         result.rebased.some(({ entry }) => entry.actionName === "apply-tweaks")
       ) {
-        toast.error(t("designEditor.toasts.tweakConflict"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.tweakConflict"),
           id: "design-tweak-conflict:outbox",
         });
       }
@@ -1466,9 +1481,13 @@ export function useEditorFilesAndSaving({
   }, [canvasFrameGeometryById]);
 
   const boardFileId = useMemo(() => {
+    const pageBoard = files.find((file) => isBoardFile(file.filename));
+    if (pageBoard) return pageBoard.id;
     const raw = (designDataJson as Record<string, unknown>).boardFileId;
-    return typeof raw === "string" && raw.length > 0 ? raw : undefined;
-  }, [designDataJson]);
+    return typeof raw === "string" && raw.length > 0 && designPages.length < 2
+      ? raw
+      : undefined;
+  }, [designDataJson, designPages.length, files]);
   const boardFileIdRef = useRef(boardFileId);
   boardFileIdRef.current = boardFileId;
 
@@ -1477,18 +1496,26 @@ export function useEditorFilesAndSaving({
     // A widget write grant covers only the design's own saves, never this migration.
     if (!id || !canEditDesign || shellMode || widgetEmbed) return;
     if (boardFileId) return;
-    if (migrateBoardTriggeredRef.current === id) return;
-    migrateBoardTriggeredRef.current = id;
-    migrateBoardObjectsMutation.mutate({ designId: id } as any, {
-      onSuccess: () => {
-        void queryClient.invalidateQueries({
-          queryKey: designMetadataQueryKey(id),
-        });
+    const triggerKey = `${id}:${currentPageId ?? ""}`;
+    if (migrateBoardTriggeredRef.current === triggerKey) return;
+    migrateBoardTriggeredRef.current = triggerKey;
+    migrateBoardObjectsMutation.mutate(
+      {
+        designId: id,
+        ...(currentPageId ? { pageId: currentPageId } : {}),
       },
-    });
+      {
+        onSuccess: () => {
+          void queryClient.invalidateQueries({
+            queryKey: designMetadataQueryKey(id),
+          });
+        },
+      },
+    );
   }, [
     boardFileId,
     canEditDesign,
+    currentPageId,
     id,
     migrateBoardObjectsMutation,
     queryClient,
@@ -1871,7 +1898,9 @@ export function useEditorFilesAndSaving({
           fileType: "html",
         });
       } catch (error) {
-        toast.error(designSaveErrorMessage(error) ?? t("common.genericError"), {
+        toast.add({
+          type: "error",
+          title: designSaveErrorMessage(error) ?? t("common.genericError"),
           id: `design-source-integrity:${screenId}`,
         });
         return false;

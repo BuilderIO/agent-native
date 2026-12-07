@@ -77,8 +77,9 @@ async function selectOnCanvas(app: App, nodeId: string, layerName: string) {
   await app.page.keyboard.down("ControlOrMeta");
   await app.page.mouse.click(rect.x + rect.width / 2, rect.y + rect.height / 2);
   await app.page.keyboard.up("ControlOrMeta");
+  // oracle-change: the app menu trigger replaced the "More" top-bar button
   await expect(
-    app.page.getByRole("button", { name: "More", exact: true }),
+    app.page.locator("[data-design-app-menu-trigger]"),
   ).not.toBeFocused();
   await expect.poll(() => app.selectedLayers()).toEqual([layerName]);
 }
@@ -125,9 +126,11 @@ test("editing a color token recolors its users live, saves the override on the d
     app
       .node("swatch")
       .evaluate((element, name) => getComputedStyle(element)[name], property);
-  await page.getByRole("tab", { name: "Library", exact: true }).click();
+  // oracle-change: the Library tab is named Tokens now
+  await page.getByRole("tab", { name: "Tokens", exact: true }).click();
+  // oracle-change: the Tokens tree lists tokens by their CSS name, e2e-accent-color, not a title-cased label
   await expect(
-    page.getByText("E2e Accent Color", { exact: true }),
+    page.getByRole("treeitem", { name: "e2e-accent-color" }),
   ).toBeVisible();
   await expect
     .poll(() => swatchStyle("backgroundColor"))
@@ -135,10 +138,12 @@ test("editing a color token recolors its users live, saves the override on the d
   const htmlBefore = await app.savedHtml(id);
   expect((await app.savedRecord(id)).data?.tweakSelections).toBeUndefined();
 
+  // oracle-change: a token's value is edited inline: its value button turns into the same-named field
   await page
-    .getByRole("button", { name: "Edit E2e Accent Color", exact: true })
+    .getByRole("button", { name: "Value of e2e-accent-color", exact: true })
     .click();
-  const input = page.getByLabel("Token value for E2e Accent Color", {
+  const input = page.getByRole("textbox", {
+    name: "Value of e2e-accent-color",
     exact: true,
   });
   await input.fill("#ff3366");

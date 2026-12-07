@@ -278,6 +278,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io（無料）を使用するか、ご自身の S3 互換オブジェクトストレージを設定してください。",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io を使用",
   "onboarding.fileStorage.custom": "カスタムキーを使用",
+  "onboarding.fileStorage.setUp": "ストレージを設定",
   "onboarding.fileStorage.customDescription":
     "安定した公開URLを持つS3互換バケットを設定します。",
   "onboarding.capability.voiceInput.label": "音声入力",
@@ -322,6 +323,14 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "エージェント",
   "common.you": "あなた",
   "agentPanel.mode": "モード",
+  "agentPanel.hostChatFailed":
+    "チャットに送信できませんでした。もう一度お試しください。",
+  "agentPanel.hostChatDraft":
+    "このチャットは下書きを保持できません。チャットにリクエストを入力してください。",
+  "agentPanel.hostChatAttachments":
+    "このチャットはこれらの添付ファイルを受け取れません。",
+  "agentPanel.hostChatTextOnly":
+    "テキストのみ送信しました。このチャットは添付ファイルを受け取れません。",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "キーの範囲",
   "agentPanel.personalKeyScope": "個人",

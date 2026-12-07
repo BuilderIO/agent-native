@@ -33,6 +33,10 @@ export function GridSettings() {
 }
 ```
 
+Set `padding` (`none`, `2`, `3` or `4`) and `width` (pixels, or a CSS length such as `var(--anchor-width)`) on `PopoverPopup` instead of overriding them with utility classes. Use `padding="none"` for content that draws to the edge.
+
+Put a `PopoverHeader` first for a row with an `icon`, the `PopoverTitle` as its child, an `accessory` that stays visible when the title truncates, and trailing `actions`. Follow it with a `PopoverBody` for the stacked content; the popup stacks them with separators between.
+
 [Edit a value inside a dialog](?path=/story/components-popover--inside-dialog)
 
 [Base UI Popover](https://base-ui.com/react/components/popover) · [Radix Popover](https://www.radix-ui.com/themes/docs/components/popover)

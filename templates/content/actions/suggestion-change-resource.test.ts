@@ -2,6 +2,7 @@ import createResourceSuggestion from "@agent-native/core/review/suggestions/acti
 import createResourceSuggestionProposal from "@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal";
 import decideResourceSuggestion from "@agent-native/core/review/suggestions/actions/decide-resource-suggestion";
 import decideResourceSuggestionProposal from "@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal";
+import reopenResourceSuggestion from "@agent-native/core/review/suggestions/actions/reopen-resource-suggestion";
 import updateResourceSuggestion from "@agent-native/core/review/suggestions/actions/update-resource-suggestion";
 import { describe, expect, it } from "vitest";
 
@@ -16,6 +17,7 @@ const actions: Record<string, { changeResource?: unknown }> = {
   "create-resource-suggestion-proposal": createResourceSuggestionProposal,
   "decide-resource-suggestion": decideResourceSuggestion,
   "decide-resource-suggestion-proposal": decideResourceSuggestionProposal,
+  "reopen-resource-suggestion": reopenResourceSuggestion,
   "suggest-document-edit": suggestDocumentEdit,
   "update-resource-suggestion": updateResourceSuggestion,
 };

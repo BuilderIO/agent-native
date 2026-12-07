@@ -1,22 +1,35 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import {
+  Button,
+  ButtonLink,
+  IconButton,
+} from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Callout,
+  CalloutActions,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
+import { Card } from "@agent-native/toolkit/ui/base-ui/card";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   IconAlertTriangle,
   IconBrandFigma,
   IconCheck,
   IconDots,
   IconExternalLink,
-  IconLoader2,
 } from "@tabler/icons-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
   FigmaFileUrlUsedAsTokenError,
@@ -239,84 +252,84 @@ export function FigmaLinkComposerBubble({
   }, [link.url, t]);
 
   return (
-    <div className="mx-3 mb-1.5 rounded-lg border border-border bg-muted/35 px-2.5 py-2 shadow-sm">
+    <Card className="mx-3 mb-1.5 flex flex-col gap-2">
       <div className="flex min-w-0 items-center gap-2">
-        <IconBrandFigma className="size-4 shrink-0 text-foreground" />
-        <div className="min-w-0 flex-1">
-          <p
-            className="truncate text-xs font-medium text-foreground"
-            title={fileTitle}
-          >
-            {fileTitle}
-          </p>
-        </div>
+        <IconBrandFigma aria-hidden />
+        <Text
+          weight="medium"
+          truncate
+          className="min-w-0 flex-1"
+          title={fileTitle}
+        >
+          {fileTitle}
+        </Text>
         {connection?.connected ? (
-          <span className="inline-flex shrink-0 items-center gap-1 text-[10px] text-muted-foreground">
-            <IconCheck className="size-3 text-emerald-500" />
+          <Badge color="success">
+            <IconCheck aria-hidden />
             {t("chat.figmaLink.connected")}
-          </span>
+          </Badge>
         ) : null}
       </div>
 
       {checking ? (
-        <div
-          className="mt-2 flex items-center gap-1.5 text-[10px] text-muted-foreground"
-          role="status"
-        >
-          <IconLoader2 className="size-3 animate-spin" />
+        <Text color="gray" role="status" className="flex items-center gap-2">
+          <Spinner />
           {t("chat.figmaLink.checkingConnection")}
-        </div>
+        </Text>
       ) : !connection ? null : connection.connected ? (
-        <div className="mt-2 flex min-w-0 items-center gap-1.5">
+        <div className="flex min-w-0 items-center gap-2">
           <Button
             type="button"
             size="sm"
-            className="h-7 min-w-0 flex-1 px-2 text-[11px]"
+            className="min-w-0 flex-1"
             onClick={() => handleAgentAction("import")}
           >
             {t("home.import")}
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                type="button"
-                size="icon"
-                variant="outline"
-                className="size-7 shrink-0"
-                aria-label={t("chat.figmaLink.moreActions")}
-              >
-                <IconDots className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuItem onSelect={() => handleAgentAction("inspect")}>
+          <Menu>
+            <MenuTrigger
+              render={
+                <IconButton
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  aria-label={t("chat.figmaLink.moreActions")}
+                  color="gray"
+                />
+              }
+            >
+              <IconDots />
+            </MenuTrigger>
+            <MenuPopup size="sm" align="end">
+              <MenuItem onClick={() => handleAgentAction("inspect")}>
                 {t("chat.figmaLink.inspect")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
+              </MenuItem>
+              <MenuItem
                 disabled={!designId}
-                onSelect={() => handleAgentAction("export-svg")}
+                onClick={() => handleAgentAction("export-svg")}
               >
                 {t("chat.figmaLink.exportSvg")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={handleAskAboutFile}>
+              </MenuItem>
+              <MenuItem onClick={handleAskAboutFile}>
                 {t("chat.figmaLink.askAboutFile")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </MenuItem>
+            </MenuPopup>
+          </Menu>
         </div>
       ) : (
         <form
-          className="mt-2"
+          className="flex flex-col gap-2"
           onSubmit={(event) => {
             event.preventDefault();
             void handleConnect();
           }}
         >
-          <p className="mb-1.5 text-[10px] leading-snug text-muted-foreground">
+          <Text as="p" color="gray">
             {t("chat.figmaLink.connectDescription")}
-          </p>
-          <div className="flex items-center gap-1.5">
+          </Text>
+          <div className="flex items-center gap-2">
             <Input
+              size="sm"
               type="password"
               value={token}
               onChange={(event) => setToken(event.target.value)}
@@ -324,50 +337,54 @@ export function FigmaLinkComposerBubble({
               spellCheck={false}
               aria-label={t("chat.figmaLink.tokenLabel")}
               placeholder={t("chat.figmaLink.tokenPlaceholder")}
-              className="h-7 min-w-0 flex-1 px-2 text-[11px]"
+              className="min-w-0 flex-1"
             />
             <Button
               type="submit"
               size="sm"
-              className="h-7 px-2 text-[11px]"
+              loading={saving}
               disabled={!token.trim() || saving}
             >
-              {saving ? <IconLoader2 className="size-3 animate-spin" /> : null}
               {saving
                 ? t("chat.figmaLink.connecting")
                 : t("chat.figmaLink.connect")}
             </Button>
-            <a
+            <ButtonLink
               href={connection?.docsUrl ?? FIGMA_TOKEN_DOCS_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md px-1.5 text-[10px] text-muted-foreground hover:bg-accent hover:text-foreground"
+              size="sm"
+              variant="ghost"
+              color="gray"
             >
               {t("chat.figmaLink.getToken")}
-              <IconExternalLink className="size-3" />
-            </a>
+              <IconExternalLink />
+            </ButtonLink>
           </div>
         </form>
       )}
 
       {error ? (
-        <div
-          role="alert"
-          className="mt-1.5 flex items-start gap-1.5 text-[10px] leading-snug text-destructive"
-        >
-          <IconAlertTriangle className="mt-0.5 size-3 shrink-0" />
-          <span>{error}</span>
+        <Callout role="alert" variant="surface" color="danger">
+          <CalloutIcon>
+            <IconAlertTriangle />
+          </CalloutIcon>
+          <CalloutText>{error}</CalloutText>
           {!checking && !connection ? (
-            <button
-              type="button"
-              className="ms-auto shrink-0 underline underline-offset-2"
-              onClick={() => void refreshConnection()}
-            >
-              {t("chat.figmaLink.retry")}
-            </button>
+            <CalloutActions>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                color="gray"
+                onClick={() => void refreshConnection()}
+              >
+                {t("chat.figmaLink.retry")}
+              </Button>
+            </CalloutActions>
           ) : null}
-        </div>
+        </Callout>
       ) : null}
-    </div>
+    </Card>
   );
 }

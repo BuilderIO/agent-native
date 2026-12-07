@@ -1,3 +1,4 @@
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
 import {
   alphaToOpacity,
   isWideGamutNotation,
@@ -7,7 +8,7 @@ import {
   rgbaToCss,
   withCssColorOpacity,
 } from "@shared/color-utils";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -29,6 +30,8 @@ export function InlinePaintField({
   className,
   uppercase = true,
   autoFocus = false,
+  variant = "ghost",
+  children,
   onEnd,
   parse,
   onCommit,
@@ -37,6 +40,8 @@ export function InlinePaintField({
   value: string;
   disabled: boolean;
   className?: string;
+  variant?: "surface" | "ghost";
+  children?: ReactNode;
   /** Shows and compares the value in capitals: right for hex, wrong for `oklch()`. */
   uppercase?: boolean;
   /** Takes the caret, with the text selected, when it mounts. */
@@ -67,18 +72,16 @@ export function InlinePaintField({
     onCommit(next);
   };
   return (
-    <input
+    <Input
       ref={inputRef}
+      variant={variant}
       type="text"
       aria-label={ariaLabel}
       value={draft}
       disabled={disabled}
       spellCheck={false}
       autoComplete="off"
-      className={cn(
-        "h-full min-w-0 bg-transparent p-0 tabular-nums !text-[11px] outline-none",
-        className,
-      )}
+      className={cn("tabular-nums", className)}
       onFocus={(event) => {
         focusedRef.current = true;
         event.currentTarget.select();
@@ -107,7 +110,9 @@ export function InlinePaintField({
         }
         onEnd?.();
       }}
-    />
+    >
+      {children}
+    </Input>
   );
 }
 
@@ -158,12 +163,16 @@ export function ColorValueField({
   ariaLabel,
   disabled,
   className,
+  variant,
+  children,
   onCommit,
 }: {
   css: string;
   ariaLabel: string;
   disabled: boolean;
   className?: string;
+  variant?: "surface" | "ghost";
+  children?: ReactNode;
   onCommit: (css: string) => void;
 }) {
   const wide = isWideGamutNotation(css);
@@ -172,6 +181,7 @@ export function ColorValueField({
       ariaLabel={ariaLabel}
       value={colorFieldText(css)}
       disabled={disabled}
+      {...(variant && { variant })}
       uppercase={!wide}
       className={cn(!wide && "uppercase", className)}
       parse={(draft) => parseColorFieldDraft(draft, wide)}
@@ -179,7 +189,9 @@ export function ColorValueField({
         const next = colorFromFieldDraft(committed, wide, css);
         if (next) onCommit(next);
       }}
-    />
+    >
+      {children}
+    </InlinePaintField>
   );
 }
 
@@ -189,12 +201,16 @@ export function OpacityValueField({
   ariaLabel,
   disabled,
   className,
+  variant,
+  children,
   onCommit,
 }: {
   css: string;
   ariaLabel: string;
   disabled: boolean;
   className?: string;
+  variant?: "surface" | "ghost";
+  children?: ReactNode;
   onCommit: (css: string) => void;
 }) {
   const alpha = parseCssColorExtended(css)?.a ?? 1;
@@ -203,6 +219,7 @@ export function OpacityValueField({
       ariaLabel={ariaLabel}
       value={String(alphaToOpacity(alpha))}
       disabled={disabled}
+      {...(variant && { variant })}
       className={className}
       parse={(draft) => {
         const next = Number.parseFloat(draft.replace(/%$/, ""));
@@ -214,6 +231,8 @@ export function OpacityValueField({
         const next = withCssColorOpacity(css, Number(committed));
         if (next) onCommit(next);
       }}
-    />
+    >
+      {children}
+    </InlinePaintField>
   );
 }

@@ -5230,7 +5230,7 @@ describe("Vite SSR optional dependencies", () => {
 });
 
 describe("external store client compatibility", () => {
-  it("replaces CommonJS shims with ESM modules only in the client graph", async () => {
+  it("replaces CommonJS shims with ESM modules in the client and server graphs", async () => {
     const plugin = agentNative().find(
       (entry) => entry.name === "agent-native-external-store-esm-shim",
     ) as any;
@@ -5293,7 +5293,7 @@ describe("external store client compatibility", () => {
         undefined,
         { ssr: true },
       ),
-    ).toBeNull();
+    ).toBe(directEntry); // oracle-change: server rendering must share the ESM shim so Base UI stores use the app React copy
   });
 });
 

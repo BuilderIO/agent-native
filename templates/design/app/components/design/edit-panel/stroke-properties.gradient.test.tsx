@@ -17,13 +17,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children,
-}));
-
 vi.mock("./panel-primitives", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./panel-primitives")>();
   return {

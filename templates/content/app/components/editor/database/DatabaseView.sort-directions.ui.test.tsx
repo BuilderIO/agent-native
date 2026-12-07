@@ -86,8 +86,8 @@ describe("sort directions named for the column", () => {
           propertyType="date"
           sorts={[]}
           filters={[]}
-          onSortsChange={(sorts) => {
-            latest.sorts = sorts;
+          onSortsChange={(change) => {
+            latest.sorts = change(latest.sorts);
           }}
           onFiltersChange={() => {}}
         />

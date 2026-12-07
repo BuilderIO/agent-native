@@ -34,7 +34,7 @@ export function ExportPanel({
 }
 ```
 
-Swipe down or toward the side where the stack sits to dismiss a toast. With reduced motion, it fades in place. For a standalone notification region, import `@agent-native/design-system/components/toast.css` alongside tokens and your app theme.
+Swipe down or toward the side where the stack sits to dismiss a toast. With reduced motion, it fades in place. For a standalone notification region, import `@agent-native/design-system/editor/components/toast.css` alongside `@agent-native/design-system/editor/base.css` inside a themed application.
 
 [Respond with Undo](?path=/story/components-toast--with-action) · [Right-to-left stack](?path=/story/components-toast--stacked&globals=direction:rtl)
 

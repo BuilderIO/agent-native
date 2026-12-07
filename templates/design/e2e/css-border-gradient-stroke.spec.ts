@@ -52,9 +52,9 @@ async function selectBorderRectangle(page: Page) {
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.locator('span[title="Border Rectangle"]') })
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   await expect(row).toBeVisible();
-  await row.locator("[data-layer-row-button]").click();
+  await row.click();
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 

@@ -9,6 +9,9 @@ import {
   useState,
 } from "react";
 
+import { takeWarmSource } from "@/lib/design-open-prefetch";
+import { trackSourceDownload } from "@/lib/source-download-progress";
+
 import {
   createSourceDependencyIndex,
   scheduleSourceDependencies,
@@ -49,10 +52,19 @@ export function useDesignSourceHydration(
       return;
     }
     const next = new SourceHydration(async (fileId, signal) => {
+      const warmed = await takeWarmSource(designId, fileId)?.catch(
+        // coercion-ok: a failed warm read falls through to the real read below.
+        () => undefined,
+      );
+      if (warmed) return warmed;
       const result = await callAction<SourceReadResult>(
         "get-design",
         { id: designId, fileId },
-        { method: "GET", signal },
+        {
+          method: "GET",
+          signal,
+          onResponse: (response) => trackSourceDownload(fileId, response),
+        },
       );
       const file = result.files.find((entry) => entry.id === fileId);
       if (!file || typeof file.content !== "string") {

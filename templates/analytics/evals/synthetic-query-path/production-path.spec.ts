@@ -18,7 +18,6 @@ import {
   type EvalProductionPathReceipt,
   type Scorer,
 } from "@agent-native/core/eval";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { compileSourceIndex } from "../../scripts/build-source-index.js";
@@ -134,10 +133,6 @@ vi.mock("@agent-native/core/tracking", async (importOriginal) => ({
   track: vi.fn(),
 }));
 
-const ANALYTICS_PROJECT_ROOT = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../..",
-);
 const IDENTITY: EvalProductionIdentity = {
   ownerEmail: "synthetic-query-eval@example.invalid",
   orgId: "org_synthetic_query_eval",
@@ -2194,7 +2189,6 @@ beforeAll(async () => {
   evalHarnessSha256 = createHash("sha256")
     .update(await readFile(fileURLToPath(import.meta.url)))
     .digest("hex");
-  await generateActionRegistryForProject(ANALYTICS_PROJECT_ROOT);
   ({ resolveProductionEvalContext } = await import("../production-context.js"));
   try {
     const { FirstPartyAnalyticsValidationError } =

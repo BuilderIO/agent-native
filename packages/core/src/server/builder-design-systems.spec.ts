@@ -9,6 +9,10 @@ vi.mock("./builder-api-auth.js", () => ({
     resolveBuilderLegacyRequestAuthorizationMock,
 }));
 
+vi.mock("node:dns/promises", () => ({
+  lookup: async () => [{ address: "93.184.216.34", family: 4 }],
+}));
+
 function legacyBuilderAuthorization() {
   const privateKey = process.env.BUILDER_PRIVATE_KEY;
   if (!privateKey) return null;

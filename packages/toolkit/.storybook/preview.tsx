@@ -49,7 +49,7 @@ const withStage: Decorator = (
   Story,
   { globals, parameters, viewMode, title },
 ) => {
-  const theme = isAppTheme(globals.theme) ? globals.theme : "agent-native";
+  const theme = isAppTheme(globals.theme) ? globals.theme : "baseline";
   const appearance = globals.appearance === "dark" ? "dark" : "light";
   const density =
     DENSITIES.find((value) => value === globals.density) ?? "default";
@@ -128,7 +128,7 @@ const preview: Preview = {
       "Theme",
       "paintbrush",
       THEMES.map((theme) => theme.name),
-      "agent-native",
+      "baseline",
     ),
     appearance: toolbar("Appearance", "contrast", ["light", "dark"], "light"),
     direction: toolbar("Direction", "transfer", ["ltr", "rtl"], "ltr"),
@@ -161,7 +161,15 @@ const preview: Preview = {
         method: "alphabetical",
         order: [
           "Introduction",
-          "Migration status",
+          "Patterns",
+          [
+            "Design Controls",
+            "Editor Workspace",
+            "Design Property Inspector",
+            "Layer Tree",
+            "Paint Editor",
+            "*",
+          ],
           "Foundations",
           [
             "Color",
@@ -177,7 +185,8 @@ const preview: Preview = {
           ["Text", "Heading", "Code", "Kbd", "Blockquote"],
           "Components",
           ["Overview", "*"],
-          "Patterns",
+          "Layout",
+          "Migration status",
         ],
       },
     },

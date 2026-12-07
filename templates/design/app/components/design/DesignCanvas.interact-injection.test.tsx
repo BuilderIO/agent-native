@@ -484,7 +484,7 @@ describe("DesignCanvas in Interact: a screen served from a URL", () => {
     ]);
     expect(script).not.toContain("data-agent-native-editor-chrome-bridge");
     expect(
-      container.querySelector(".bg-background\\/85"),
+      container.querySelector(".bg-surface-app\\/85"),
       "no blocking cover waits for an editor bridge Interact never installs",
     ).toBeNull();
   });

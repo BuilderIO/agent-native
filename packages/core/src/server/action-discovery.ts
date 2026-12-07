@@ -1071,6 +1071,11 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
         import("../review/suggestions/actions/decide-resource-suggestion.js"),
     ],
     [
+      "reopen-resource-suggestion",
+      () =>
+        import("../review/suggestions/actions/reopen-resource-suggestion.js"),
+    ],
+    [
       "create-org-service-token",
       () => import("../mcp/actions/create-org-service-token.js"),
     ],

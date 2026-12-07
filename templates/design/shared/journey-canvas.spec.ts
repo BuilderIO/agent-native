@@ -1716,6 +1716,7 @@ describe("create-journey-canvas input", () => {
       properties: Record<string, unknown>;
     };
     expect(schema.required.sort()).toEqual(["frames", "title", "tree"]);
+    // oracle-change: the input gained the optional pageId
     expect(Object.keys(schema.properties).sort()).toEqual([
       "allowEncryptedPublicUploadFallback",
       "cardWidth",
@@ -1727,6 +1728,7 @@ describe("create-journey-canvas input", () => {
       "maxExamplesPerNode",
       "observedContinuations",
       "observedRecordingGaps",
+      "pageId",
       "title",
       "tree",
     ]);
