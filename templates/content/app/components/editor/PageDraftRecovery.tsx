@@ -799,14 +799,37 @@ export function PageDraftRecovery({
     savedPage: Document | null,
   ) {
     try {
-      const result = await resolveDraft.mutateAsync({
+      let expectedDocumentUpdatedAt =
+        savedPage?.updatedAt ?? document.updatedAt;
+      let result = await resolveDraft.mutateAsync({
         choice: "automatic",
         documentId: document.id,
         expectedDraftVersion: filed.version,
         expectedDraftTitle: filed.title,
         expectedDraftContent: filed.content,
-        expectedDocumentUpdatedAt: savedPage?.updatedAt ?? document.updatedAt,
+        expectedDocumentUpdatedAt,
       });
+      for (
+        let attempt = 1;
+        attempt < 3 && result.status === "document_conflict";
+        attempt++
+      ) {
+        if (!result.document) break;
+        if (pageHoldsDraft(filed, result.document)) {
+          await discardDraft(filed, true);
+          return;
+        }
+        if (result.document.updatedAt === expectedDocumentUpdatedAt) break;
+        expectedDocumentUpdatedAt = result.document.updatedAt;
+        result = await resolveDraft.mutateAsync({
+          choice: "automatic",
+          documentId: document.id,
+          expectedDraftVersion: filed.version,
+          expectedDraftTitle: filed.title,
+          expectedDraftContent: filed.content,
+          expectedDocumentUpdatedAt,
+        });
+      }
       if (result.status === "document_conflict") {
         if (result.document && pageHoldsDraft(filed, result.document)) {
           await discardDraft(filed, true);

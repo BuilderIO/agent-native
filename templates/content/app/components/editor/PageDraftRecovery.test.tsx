@@ -429,6 +429,64 @@ describe("Page draft recovery", () => {
     expect(container.textContent).not.toContain("empty.genericError");
   });
 
+  it("files a draft again against a page that changed while it was being filed", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "sha256:saved-body",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "tab:page",
+      editGeneration: 4,
+    };
+    state.update.mockRejectedValueOnce(new Error("Failed query: rollback"));
+    state.resolve.mockResolvedValueOnce({
+      status: "document_conflict",
+      document: { ...page, description: "Touched", updatedAt: "v3" },
+    });
+
+    await act(async () => render());
+
+    expect(state.resolve).toHaveBeenCalledTimes(2);
+    expect(state.resolve).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        choice: "automatic",
+        expectedDraftVersion: 3,
+        expectedDocumentUpdatedAt: "v3",
+      }),
+    );
+    expect(toast.success).toHaveBeenCalledWith(
+      "editor.previewDraftSavedToHistory",
+    );
+    expect(container.textContent).not.toContain("empty.genericError");
+  });
+
+  it("offers only a retry when the page keeps changing while a draft is filed", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "sha256:saved-body",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "tab:page",
+      editGeneration: 4,
+    };
+    state.update.mockRejectedValueOnce(new Error("Failed query: rollback"));
+    for (const updatedAt of ["v3", "v4", "v5"])
+      state.resolve.mockResolvedValueOnce({
+        status: "document_conflict",
+        document: { ...page, updatedAt },
+      });
+
+    await act(async () => render());
+
+    expect(state.resolve).toHaveBeenCalledTimes(3);
+    expect(container.textContent).toContain("empty.genericError");
+    expect(container.querySelectorAll("button")).toHaveLength(1);
+  });
+
   it("offers only a retry when neither applying nor filing a draft works", async () => {
     state.draft = {
       title: "Draft",
