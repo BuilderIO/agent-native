@@ -180,6 +180,7 @@ import {
   registerAuthPublicPaths,
 } from "./auth.js";
 import { getH3App } from "./framework-request-handler.js";
+import { ensureActionEntryLoaded } from "./lazy-actions.js";
 import { isDirectLoopbackRequest } from "./loopback.js";
 import {
   getVerifiedMcpCredentialFromEvent,
@@ -843,6 +844,7 @@ function mountActionRoutesInternal(
       handler: defineEventHandler(async (event) => {
         const requestAuthenticationStartedAtMs = Date.now();
         setHttpRequestTelemetryActionName(event, name, routeTemplate);
+        await ensureActionEntryLoaded(entry);
         const reqMethod = getMethod(event);
         const effectiveMethod =
           reqMethod === "HEAD" && method === "GET" ? "GET" : reqMethod;
