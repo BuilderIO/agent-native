@@ -24334,9 +24334,12 @@ describe("runAgentLoop", () => {
       },
     });
 
-    expect(visibleEvents(events)).toEqual([
+    const visible = visibleEvents(events);
+    expect(visible.slice(0, 2)).toEqual([
       { type: "text", text: "Unverified answer." },
       { type: "clear" },
+    ]);
+    expect(visible.slice(2)).toEqual([
       {
         type: "text",
         text: "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
