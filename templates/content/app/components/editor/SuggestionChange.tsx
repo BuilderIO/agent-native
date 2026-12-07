@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import type { ResourceSuggestion } from "@agent-native/core/review";
+import { closesFence, FENCE_CLOSE, matchFenceOpen } from "@shared/nfm";
 import {
   changeBoundaryRank,
   mostlyRewritten,
@@ -65,6 +66,7 @@ type Change =
       runs: Run[];
       added: Format[];
       removed: Format[];
+      formerLinks: string[];
     };
 
 type Format = keyof typeof FORMAT_NAMES;
@@ -318,8 +320,11 @@ function formattingChange(
   const added = new Set<Format>();
   const dropped = new Set<Format>();
   const formatOf = (format: string) => format.split(" ")[0] as Format;
-  for (const [index, before] of was.entries()) {
-    const after = is[index];
+  const afterLetters = is.values();
+  for (const before of was) {
+    const next = afterLetters.next();
+    if (next.done) return null;
+    const after = next.value;
     if (after.letter !== before.letter) return null;
     for (const format of after.formats)
       if (!before.formats.has(format)) added.add(formatOf(format));
@@ -332,6 +337,7 @@ function formattingChange(
         runs: inserted,
         added: [...added],
         removed: [...dropped],
+        formerLinks: runLinks(removed),
       }
     : null;
 }
@@ -506,8 +512,13 @@ function operationChange(
 
 function insideCode(runs: readonly Run[]) {
   const context = runs[0]?.context;
-  const fences = context?.source.slice(0, context.from).match(/^[\t ]*`{3,}/gm);
-  return (fences?.length ?? 0) % 2 === 1;
+  let fence: string | null = null;
+  for (const line of context?.source.slice(0, context.from).split("\n") ?? []) {
+    const text = line.replace(/^[\t ]+/, "");
+    if (fence === null) fence = matchFenceOpen(text)?.[1] ?? null;
+    else if (closesFence(text.trim().match(FENCE_CLOSE), fence)) fence = null;
+  }
+  return fence !== null;
 }
 
 function addedOrRemoved(
@@ -722,6 +733,9 @@ export function SuggestionChange({
                               runs={change.runs}
                               side="inserted"
                               whole={whole}
+                              shownLinks={(url) =>
+                                !change.formerLinks.includes(url)
+                              }
                             />,
                           ],
                         ],

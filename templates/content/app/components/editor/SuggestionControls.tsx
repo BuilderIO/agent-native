@@ -333,8 +333,9 @@ export function ProposalGroup({
   const pending = members.filter((member) => member.status === "pending");
   const undecided = pending.length === totalCount;
   const typed =
-    summary === TYPED_PROPOSAL_SUMMARY ||
-    summary === t("editor.toolbar.suggestEdits");
+    members.every((member) => member.actorKind !== "agent") &&
+    (summary === TYPED_PROPOSAL_SUMMARY ||
+      summary === t("editor.toolbar.suggestEdits"));
   // Pieces reviewed together count once.
   const editCount = reviewUnits(pending).length || totalUnits;
   return (

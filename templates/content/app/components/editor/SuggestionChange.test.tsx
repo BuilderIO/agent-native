@@ -114,4 +114,41 @@ it("leaves out where removed link text pointed", () => {
   expect(
     sentence(edit(page, from, to, "[trail rules](https://example.com/trail)")),
   ).toContain("(https://example.com/trail)");
+  const long = "https://example.com/a-very-long-path/that-stays-the-same";
+  const longPage = `Read the [park rules](${long}) before we go.`;
+  expect(
+    sentence(
+      edit(
+        longPage,
+        from,
+        longPage.indexOf(" before"),
+        `[trail rules](${long})`,
+      ),
+    ),
+  ).not.toContain("example.com");
+  const permit = "Get the [permit](https://example.com/permit) today.";
+  expect(
+    sentence(
+      edit(
+        permit,
+        permit.indexOf("[permit"),
+        permit.indexOf(" today"),
+        "[**permit**](https://example.com/permit)",
+      ),
+      "set_inline_mark",
+    ),
+  ).toBe("Format “permit”: Bold");
+});
+
+it("tells a code block's own lines from the paragraphs after it", () => {
+  const nested = "````md\n```\n````\nTail.";
+  const tail = nested.indexOf("Tail.");
+  expect(
+    sentence(edit(nested, tail, tail, "New paragraph\n"), "insert_text"),
+  ).toContain("Add paragraph");
+  const tilde = "Intro.\n~~~\nfirst\nlast\n~~~";
+  const last = tilde.indexOf("last");
+  expect(
+    sentence(edit(tilde, last, last, "middle\n"), "insert_text"),
+  ).not.toContain("Add paragraph");
 });

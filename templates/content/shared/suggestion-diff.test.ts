@@ -394,6 +394,12 @@ describe("suggestion decomposition", () => {
       ["add_text_block", "", "\n\t- Fruit"],
       ["insert_text", "", " bottles"],
     ]);
+    expect(
+      markdownSuggestionOperations(
+        "Run.",
+        "Policy.\nDo not Run unless approved.",
+      ),
+    ).toHaveLength(1);
   });
 
   describe("an agent's rewrite of most of a paragraph", () => {

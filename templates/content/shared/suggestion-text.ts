@@ -358,6 +358,12 @@ function hasLongUrl(nodes: readonly SuggestionPresentationNode[]): boolean {
   );
 }
 
+export function clippedSuggestionUrl(url: string) {
+  return url.length > CLIPPED_URL
+    ? `${url.slice(0, graphemeBoundary(url, CLIPPED_URL))}…`
+    : url;
+}
+
 function shortenUrls(
   nodes: readonly SuggestionPresentationNode[],
 ): SuggestionPresentationNode[] {
@@ -365,10 +371,7 @@ function shortenUrls(
     node.type === "link"
       ? {
           ...node,
-          url:
-            node.url.length > CLIPPED_URL
-              ? `${node.url.slice(0, graphemeBoundary(node.url, CLIPPED_URL))}…`
-              : node.url,
+          url: clippedSuggestionUrl(node.url),
           children: shortenUrls(node.children),
         }
       : "children" in node

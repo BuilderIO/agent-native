@@ -581,7 +581,8 @@ function foldShortEqualities(parts: DiffPart[]): DiffPart[] {
     const leftText = insertions ? left.inserted : left.deleted;
     const rightText = insertions ? right.inserted : right.deleted;
     const keepsLineWord =
-      /\n/.test(leftText + rightText) &&
+      (/\n[^\p{L}\p{M}\n]*$/u.test(leftText) ||
+        /^[^\p{L}\p{M}\n]*\n/u.test(rightText)) &&
       /^[\p{L}\p{M}\p{N}]+$/u.test(equality) &&
       !WORD_CHARACTER.test(leftText.slice(-1)) &&
       !WORD_CHARACTER.test(rightText.charAt(0));

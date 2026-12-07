@@ -1,6 +1,8 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
+  clippedSuggestionUrl,
   clipSuggestionPresentation,
+  suggestionLinkDestinations,
   suggestionPresentationLength,
   suggestionTextPresentationForSource,
   suggestionTextPresentation,
@@ -96,10 +98,15 @@ export function SuggestionText({
     );
   }
   const nodes = clip ? clipSuggestionPresentation(whole, clip) : whole;
+  const shown = new Set(
+    suggestionLinkDestinations(whole)
+      .filter((url) => showLinkDestination(url))
+      .flatMap((url) => [url, clippedSuggestionUrl(url)]),
+  );
   return (
     <span className="whitespace-pre-wrap break-words">
       {nodes.map((node, index) =>
-        renderNode(node, String(index), showLinkDestination),
+        renderNode(node, String(index), (url) => shown.has(url)),
       )}
     </span>
   );
