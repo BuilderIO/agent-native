@@ -2324,6 +2324,7 @@ const overrides = {
     t3NewThread: "Nova conversa",
     t3PickedThread: "Conversa escolhida",
     t3LastAnsweredHere: "Respondeu por último nesta página",
+    t3AnsweringThisDiscussion: "Respondendo nesta discussão",
     t3OtherThreads: "Conversas recentes",
     t3NoThreads: "Nenhuma conversa corresponde.",
     t3ThreadsLoadFailed:

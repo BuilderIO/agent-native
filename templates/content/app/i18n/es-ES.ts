@@ -2574,6 +2574,7 @@ const overrides = {
     t3NewThread: "Hilo nuevo",
     t3PickedThread: "Hilo elegido",
     t3LastAnsweredHere: "Respondió por última vez en esta página",
+    t3AnsweringThisDiscussion: "Responde en esta conversación",
     t3OtherThreads: "Hilos recientes",
     t3NoThreads: "Ningún hilo coincide.",
     t3ThreadsLoadFailed: "No se pudo conectar con T3 Code para ver los hilos.",

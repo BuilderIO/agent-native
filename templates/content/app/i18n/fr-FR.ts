@@ -2346,6 +2346,7 @@ const overrides = {
     t3NewThread: "Nouveau fil",
     t3PickedThread: "Fil choisi",
     t3LastAnsweredHere: "A répondu en dernier sur cette page",
+    t3AnsweringThisDiscussion: "Répond dans cette discussion",
     t3OtherThreads: "Fils récents",
     t3NoThreads: "Aucun fil ne correspond.",
     t3ThreadsLoadFailed: "Impossible de joindre T3 Code pour lister les fils.",

@@ -2259,6 +2259,7 @@ const overrides = {
     t3NewThread: "새 스레드",
     t3PickedThread: "선택한 스레드",
     t3LastAnsweredHere: "이 페이지에서 마지막으로 답한 스레드",
+    t3AnsweringThisDiscussion: "이 토론에 답하고 있는 스레드",
     t3OtherThreads: "최근 스레드",
     t3NoThreads: "일치하는 스레드가 없습니다.",
     t3ThreadsLoadFailed:

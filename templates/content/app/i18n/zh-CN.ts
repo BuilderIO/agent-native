@@ -2259,6 +2259,7 @@ const overrides = {
     t3NewThread: "新对话",
     t3PickedThread: "已选对话",
     t3LastAnsweredHere: "上次在此页面回复的对话",
+    t3AnsweringThisDiscussion: "正在回复此讨论的对话",
     t3OtherThreads: "最近的对话",
     t3NoThreads: "没有匹配的对话。",
     t3ThreadsLoadFailed: "无法连接 T3 Code 来列出对话。",

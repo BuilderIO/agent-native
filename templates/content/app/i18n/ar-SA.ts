@@ -2244,6 +2244,7 @@ const overrides = {
     t3NewThread: "محادثة جديدة",
     t3PickedThread: "المحادثة المختارة",
     t3LastAnsweredHere: "آخر من أجاب في هذه الصفحة",
+    t3AnsweringThisDiscussion: "يجيب في هذه المناقشة",
     t3OtherThreads: "المحادثات الأخيرة",
     t3NoThreads: "لا توجد محادثات مطابقة.",
     t3ThreadsLoadFailed: "تعذّر الوصول إلى T3 Code لعرض المحادثات.",

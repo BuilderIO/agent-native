@@ -2283,6 +2283,7 @@ const enUS = {
     t3NewThread: "New thread",
     t3PickedThread: "Picked thread",
     t3LastAnsweredHere: "Last answered on this page",
+    t3AnsweringThisDiscussion: "Answering this discussion",
     t3OtherThreads: "Recent threads",
     t3NoThreads: "No threads match.",
     t3ThreadsLoadFailed: "Couldn't reach T3 Code to list threads.",

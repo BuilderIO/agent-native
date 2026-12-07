@@ -2218,6 +2218,7 @@ const overrides = {
     t3NewThread: "नया थ्रेड",
     t3PickedThread: "चुना गया थ्रेड",
     t3LastAnsweredHere: "इस पेज पर पिछली बार इसी ने जवाब दिया",
+    t3AnsweringThisDiscussion: "इस चर्चा में जवाब दे रहा है",
     t3OtherThreads: "हाल के थ्रेड",
     t3NoThreads: "कोई थ्रेड मेल नहीं खाता।",
     t3ThreadsLoadFailed: "थ्रेड दिखाने के लिए T3 Code तक नहीं पहुँच सके।",

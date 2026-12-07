@@ -2346,6 +2346,7 @@ const overrides = {
     t3NewThread: "Neuer Thread",
     t3PickedThread: "Gewählter Thread",
     t3LastAnsweredHere: "Hat zuletzt auf dieser Seite geantwortet",
+    t3AnsweringThisDiscussion: "Antwortet in dieser Diskussion",
     t3OtherThreads: "Letzte Threads",
     t3NoThreads: "Keine passenden Threads.",
     t3ThreadsLoadFailed:

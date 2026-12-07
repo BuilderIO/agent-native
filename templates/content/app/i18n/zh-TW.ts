@@ -1368,6 +1368,7 @@ const overrides = {
     t3NewThread: "新對話",
     t3PickedThread: "已選對話",
     t3LastAnsweredHere: "上次在此頁面回覆的對話",
+    t3AnsweringThisDiscussion: "正在回覆此討論的對話",
     t3OtherThreads: "最近的對話",
     t3NoThreads: "沒有相符的對話。",
     t3ThreadsLoadFailed: "無法連線 T3 Code 來列出對話。",
