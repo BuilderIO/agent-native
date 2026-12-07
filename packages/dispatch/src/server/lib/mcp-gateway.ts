@@ -2487,6 +2487,18 @@ async function createTargetMcpUserCredentials(input: {
                         agent_native_first_party_mcp: true,
                       }
                     : {}),
+                  ...(typeof getRequestContext()?.userEmail === "string" &&
+                  !getRequestContext()?.verifiedServiceIdentity &&
+                  Number.isSafeInteger(
+                    getRequestContext()?.mcpCredentialIssuedAtMs,
+                  ) &&
+                  typeof getRequestContext()?.mcpCredentialIssuedAtMs ===
+                    "number"
+                    ? {
+                        agent_native_mcp_credential_issued_at_ms:
+                          getRequestContext()?.mcpCredentialIssuedAtMs,
+                      }
+                    : {}),
                   ...(input.runtime
                     ? {
                         agent_native_workspace_app_chat: true,
@@ -2508,6 +2520,8 @@ async function createTargetMcpUserCredentials(input: {
     if (!input.orgId || !orgDomain) return undefined;
     const orgSecret = await getOrgA2ASecret(input.orgId);
     if (!orgSecret) return undefined;
+    const sourceCredentialIssuedAtMs =
+      getRequestContext()?.mcpCredentialIssuedAtMs;
     return {
       strategy: "org-member-delegation" as const,
       token: await signA2AOrgMemberDelegationToken(
@@ -2515,6 +2529,14 @@ async function createTargetMcpUserCredentials(input: {
         orgDomain,
         orgSecret,
         audience,
+        ...(Number.isSafeInteger(sourceCredentialIssuedAtMs) &&
+        typeof sourceCredentialIssuedAtMs === "number"
+          ? [
+              {
+                sourceCredentialIssuedAtMs,
+              },
+            ]
+          : []),
       ),
     };
   };

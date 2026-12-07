@@ -1739,6 +1739,39 @@ describe("verifyAuth — organization-member delegation for MCP", () => {
     expect(hasVerifiedMcpUserIdentity(res.identity)).toBe(false);
   });
 
+  it("preserves the signed source credential issue time for an org-member user", async () => {
+    const sourceIssuedAtMs = Date.now() - 60_000;
+    const token = await delegatedToken(orgSecret, resource, {
+      agent_native_mcp_credential_issued_at_ms: sourceIssuedAtMs,
+    });
+    const res = await verifyAuth(`Bearer ${token}`, undefined, {
+      resourceUrl: resource,
+      event,
+    });
+    expect(res).toMatchObject({
+      authed: true,
+      identity: {
+        userEmail: "member@example.test",
+        mcpCredentialIssuedAtMs: sourceIssuedAtMs,
+      },
+    });
+    expect(res.identity?.mcpCredentialIssuedAtMs).not.toBe(
+      jose.decodeJwt(token).iat! * 1000,
+    );
+  });
+
+  it("does not assign a credential issue time to an organization service identity without a user", async () => {
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken(orgSecret, resource, {
+        agent_native_mcp_credential_issued_at_ms: Date.now() - 60_000,
+        sub: undefined,
+      })}`,
+      undefined,
+      { resourceUrl: resource, event },
+    );
+    expect(res).toEqual({ authed: false, refusal: "invalid" });
+  });
+
   it("does not grant MCP caller flags from org-member token claims", async () => {
     const res = await verifyAuth(
       `Bearer ${await delegatedToken(orgSecret, resource, {

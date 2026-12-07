@@ -5765,6 +5765,7 @@ async function verifyA2AJwtForMcp(
       delegatedIdentity = await verifyA2AToken(token, event, {
         expectedAudience: audiences,
         requireAudience: true,
+        includeClaims: true,
       });
     } catch (error) {
       if (isA2AIdentityVerificationUnavailableError(error)) {
@@ -5783,6 +5784,19 @@ async function verifyA2AJwtForMcp(
       payload: {
         sub: delegatedIdentity.email,
         org_id: delegatedIdentity.orgId,
+        ...(delegatedIdentity.identityAssurance === "org-member" &&
+        typeof delegatedIdentity.claims
+          ?.agent_native_mcp_credential_issued_at_ms === "number" &&
+        Number.isSafeInteger(
+          delegatedIdentity.claims.agent_native_mcp_credential_issued_at_ms,
+        ) &&
+        delegatedIdentity.claims.agent_native_mcp_credential_issued_at_ms > 0
+          ? {
+              agent_native_mcp_credential_issued_at_ms:
+                delegatedIdentity.claims
+                  .agent_native_mcp_credential_issued_at_ms,
+            }
+          : {}),
         ...(delegatedIdentity.orgDomain
           ? { org_domain: delegatedIdentity.orgDomain }
           : {}),
@@ -6419,6 +6433,13 @@ export async function verifyAuth(
         : firstPartyMcp || tokenScope === MCP_CONNECT_SCOPE
           ? null
           : undefined;
+    const delegatedCredentialIssuedAtMs =
+      typeof payload.sub === "string" &&
+      Number.isSafeInteger(payload.agent_native_mcp_credential_issued_at_ms) &&
+      typeof payload.agent_native_mcp_credential_issued_at_ms === "number" &&
+      payload.agent_native_mcp_credential_issued_at_ms > 0
+        ? payload.agent_native_mcp_credential_issued_at_ms
+        : undefined;
     return admitServicePrincipal({
       authed: true,
       identity: {
@@ -6450,6 +6471,9 @@ export async function verifyAuth(
             ? (payload.org_domain as string)
             : undefined,
         ...(firstPartyMcp ? { firstPartyMcp: true } : {}),
+        ...(delegatedCredentialIssuedAtMs !== undefined
+          ? { mcpCredentialIssuedAtMs: delegatedCredentialIssuedAtMs }
+          : {}),
       },
       fullSurface: true,
       fullCatalog: payload.catalog_scope === "full",

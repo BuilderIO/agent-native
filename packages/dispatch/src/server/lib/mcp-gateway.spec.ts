@@ -726,6 +726,32 @@ describe("Dispatch direct app actions", () => {
     expect(mocks.managerCallTool).not.toHaveBeenCalled();
   });
 
+  it("passes the caller credential issue time into the signed org-member delegation", async () => {
+    defineAppConfig({ dispatch: { directAppActions: true } });
+    mocks.getOrgDomain.mockResolvedValue("builder.io");
+    mocks.getOrgA2ASecret.mockResolvedValue("org-specific-secret");
+    mocks.managerGetConnectErrorStatus.mockReturnValue(401);
+    const sourceIssuedAtMs = Date.now() - 10 * 60_000;
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "owner@example.test",
+          orgId: "org-1",
+          requestOrigin: "http://localhost:8092",
+          mcpCredentialIssuedAtMs: sourceIssuedAtMs,
+        },
+        () => callGrantedDispatchMcpAppAction("analytics", "get-project", {}),
+      ),
+    ).rejects.toMatchObject({ errorCode: "authorization_required" });
+    expect(mocks.signA2AOrgMemberDelegationToken).toHaveBeenCalledWith(
+      "owner@example.test",
+      "builder.io",
+      "org-specific-secret",
+      expect.any(String),
+      { sourceCredentialIssuedAtMs: sourceIssuedAtMs },
+    );
+  });
+
   it("reports a refusal raised before sending as not run, not as an uncertain write", async () => {
     defineAppConfig({ dispatch: { directAppActions: true } });
     const refusal = Object.assign(new Error("Not authorized"), {
