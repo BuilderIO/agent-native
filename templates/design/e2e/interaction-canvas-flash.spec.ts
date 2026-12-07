@@ -447,10 +447,10 @@ async function openDarkDesign(app: App, screenOne: string, screenTwo: string) {
   )!.id;
   await installRecorder(page);
   const canvasPoint = await canvasSamplePoint(page);
-  // oracle-change: Design's dark --surface-canvas now resolves to #14151A.
+  // oracle-change: Design's dark --surface-canvas now resolves to #212121.
   await expect
     .poll(() => pixelAt(page, canvasPoint.x, canvasPoint.y))
-    .toBe("20,21,26");
+    .toBe("33,33,33");
   const zoomControl = page.getByRole("button", { name: /^\d+%$/ }).first();
   await zoomControl.click();
   const zoomInput = page.getByRole("textbox", { name: "Zoom percentage" });

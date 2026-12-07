@@ -266,8 +266,8 @@ function boardIframe(page: Page) {
 
 test.use({ viewport: { width: 1440, height: 1000 } });
 
-// oracle-change: Design's dark background token is #14151A. Keep an independent pixel oracle for every transition.
-const darkCanvasRgb = "20,21,26";
+// oracle-change: Design's dark background token is #212121. Keep an independent pixel oracle for every transition.
+const darkCanvasRgb = "33,33,33";
 
 for (const { theme, canvasRgb } of [
   { theme: "dark", canvasRgb: darkCanvasRgb },
@@ -501,7 +501,7 @@ test("dark: from the moment it mounts, the canvas never resolves a light colour 
   expect(
     seen,
     "the canvas resolves only its dark colour from mount on",
-  ).toEqual(["rgb(20, 21, 26)"]);
+  ).toEqual(["rgb(33, 33, 33)"]);
 });
 
 test("dark: dragging a board Frame then undoing restores its saved position and the canvas stays dark", async ({
