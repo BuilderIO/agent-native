@@ -69,26 +69,6 @@ vi.mock("./document-save-rebase", () => ({
 vi.mock("./DocumentEditorSkeleton", () => ({
   DocumentEditorSkeleton: () => <div data-testid="editor-skeleton" />,
 }));
-vi.mock("./RecoveryComparison", () => ({
-  RecoveryComparison: ({
-    failure,
-    onKeepMine,
-    onUseSaved,
-    onSaveSeparately,
-  }: {
-    failure: string;
-    onKeepMine: () => void;
-    onUseSaved: () => void;
-    onSaveSeparately: () => void;
-  }) => (
-    <div data-testid="recovery-comparison">
-      <span>{failure}</span>
-      <button onClick={onKeepMine}>Keep mine</button>
-      <button onClick={onUseSaved}>Use saved</button>
-      <button onClick={onSaveSeparately}>Save separately</button>
-    </div>
-  ),
-}));
 
 import { LiveEditorSessionContext } from "./live-editor-session";
 import { PageDraftRecovery } from "./PageDraftRecovery";
@@ -358,7 +338,7 @@ describe("Page draft recovery", () => {
     expect(state.resolve).not.toHaveBeenCalled();
   });
 
-  it("keeps an identified draft pending when its write requires preservation", async () => {
+  it("files an identified draft by the server's rule when its write requires preservation", async () => {
     state.draft = {
       title: "Draft",
       content: "Draft body",
@@ -378,11 +358,102 @@ describe("Page draft recovery", () => {
 
     await act(async () => render());
 
+    expect(state.resolve).toHaveBeenCalledWith({
+      choice: "automatic",
+      documentId: "page",
+      expectedDraftVersion: 3,
+      expectedDraftTitle: "Draft",
+      expectedDraftContent: "Draft body",
+      expectedDocumentUpdatedAt: "v2",
+    });
+    expect(toast.success).toHaveBeenCalledWith(
+      "editor.previewDraftSavedToHistory",
+    );
+    expect(container.textContent).not.toContain("empty.genericError");
+  });
+
+  it("files an identified draft against the newer page when its write conflicts", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "sha256:saved-body",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "tab:page",
+      editGeneration: 4,
+    };
+    state.update.mockResolvedValue({
+      conflict: true,
+      document: { ...page, content: "Newer body", updatedAt: "v3" },
+    });
+
+    await act(async () => render());
+
+    expect(state.resolve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        choice: "automatic",
+        expectedDraftVersion: 3,
+        expectedDocumentUpdatedAt: "v3",
+      }),
+    );
+    expect(container.textContent).not.toContain("empty.genericError");
+  });
+
+  it("files an identified draft by the server's rule when its write fails", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "sha256:saved-body",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "tab:page",
+      editGeneration: 4,
+    };
+    state.update.mockRejectedValueOnce(new Error("Failed query: rollback"));
+
+    await act(async () => render());
+
+    expect(state.update).toHaveBeenCalledTimes(1);
+    expect(state.resolve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        choice: "automatic",
+        expectedDraftVersion: 3,
+        expectedDocumentUpdatedAt: "v2",
+      }),
+    );
+    expect(toast.success).toHaveBeenCalledWith(
+      "editor.previewDraftSavedToHistory",
+    );
+    expect(container.textContent).not.toContain("empty.genericError");
+  });
+
+  it("offers only a retry when neither applying nor filing a draft works", async () => {
+    state.draft = {
+      title: "Draft",
+      content: "Draft body",
+      version: 3,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "sha256:saved-body",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "tab:page",
+      editGeneration: 4,
+    };
+    state.update.mockRejectedValueOnce(new Error("offline"));
+    state.resolve.mockRejectedValueOnce(new Error("offline"));
+
+    await act(async () => render());
+
     expect(state.remove).not.toHaveBeenCalled();
     expect(container.querySelector("textarea")).toBeNull();
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]'),
-    ).not.toBeNull();
+    expect(container.textContent).toContain("empty.genericError");
+    expect(container.querySelectorAll("button")).toHaveLength(1);
+
+    await act(async () => {
+      container.querySelector<HTMLButtonElement>("button")?.click();
+    });
+    expect(state.update).toHaveBeenCalledTimes(2);
   });
 
   it("does not reopen recovery when Use saved already superseded the draft generation", async () => {
@@ -410,9 +481,7 @@ describe("Page draft recovery", () => {
     expect(state.update).toHaveBeenCalledTimes(1);
     expect(state.resolve).not.toHaveBeenCalled();
     expect(state.refetch).toHaveBeenCalled();
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]'),
-    ).toBeNull();
+    expect(container.textContent).not.toContain("empty.genericError");
   });
 
   it("preserves an unrebased newer-base draft in History without showing a conflict", async () => {
@@ -542,9 +611,7 @@ describe("Page draft recovery", () => {
         ifPageHoldsDraft: true,
       }),
     );
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]'),
-    ).toBeNull();
+    expect(container.textContent).not.toContain("empty.genericError");
   });
 
   it("keeps a draft the page held when the stored page moves before the delete", async () => {
@@ -563,9 +630,7 @@ describe("Page draft recovery", () => {
       expect.objectContaining({ ifPageHoldsDraft: true }),
     );
     expect(state.refetch).toHaveBeenCalled();
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]'),
-    ).toBeNull();
+    expect(container.textContent).not.toContain("empty.genericError");
   });
 
   it("discards a draft instead of offering it beside a newer page that holds it", async () => {
@@ -593,9 +658,7 @@ describe("Page draft recovery", () => {
         ifPageHoldsDraft: true,
       }),
     );
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]'),
-    ).toBeNull();
+    expect(container.textContent).not.toContain("empty.genericError");
   });
 
   it("moves a legacy draft to History without blocking the editor", async () => {
@@ -654,7 +717,7 @@ describe("Page draft recovery", () => {
     expect(container.querySelector("textarea")).not.toBeNull();
   });
 
-  it("keeps a failed legacy draft pending", async () => {
+  it("offers only a retry when filing a legacy draft fails", async () => {
     state.draft = {
       title: "Legacy draft",
       content: "Legacy body",
@@ -668,15 +731,14 @@ describe("Page draft recovery", () => {
     await act(async () => render());
     expect(state.remove).not.toHaveBeenCalled();
     expect(container.querySelector("textarea")).toBeNull();
-    expect(
-      container.querySelector('[data-testid="recovery-comparison"]')
-        ?.textContent,
-    ).toContain("empty.genericError");
+    expect(container.textContent).toContain("empty.genericError");
+    expect(container.querySelectorAll("button")).toHaveLength(1);
     await act(async () => {
       container.querySelector<HTMLButtonElement>("button")?.click();
     });
+    expect(state.resolve).toHaveBeenCalledTimes(2);
     expect(state.resolve).toHaveBeenLastCalledWith(
-      expect.objectContaining({ choice: "keep_mine" }),
+      expect.objectContaining({ choice: "automatic" }),
     );
   });
 
@@ -715,9 +777,6 @@ describe("Page draft recovery", () => {
       state.draft = identified;
       state.resolve.mockRejectedValueOnce(new Error("offline"));
       await act(async () => renderPage("live_copy"));
-      expect(
-        container.querySelector('[data-testid="recovery-comparison"]'),
-      ).toBeNull();
       expect(container.textContent).toContain("empty.genericError");
 
       await act(async () => {

@@ -6,7 +6,6 @@ import {
 } from "@agent-native/core/client/hooks";
 import { isEmbedMcpChatBridgeActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
-import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import type { Document } from "@shared/api";
 import { isCancelledError, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -46,9 +45,6 @@ import {
   sweepLegacyRetainedPageDraftMarkers,
   writePageDraftJournal,
 } from "./page-draft-journal";
-import { RecoveryComparison } from "./RecoveryComparison";
-
-type DraftRecoveryFailure = "conflict" | "error";
 
 // A tab whose save fails keeps a draft of its text, and another tab holding
 // the same text through collaboration can still save it. Once the page holds
@@ -167,10 +163,7 @@ export function PageDraftRecovery({
   const [verifiedScopeKey, setVerifiedScopeKey] = useState<string | null>(null);
   const [verificationRevision, setVerificationRevision] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState<DraftRecoveryFailure | null>(null);
-  const [conflictDocument, setConflictDocument] = useState<Document | null>(
-    null,
-  );
+  const [failure, setFailure] = useState(false);
   const [journalState, setJournalState] = useState<
     "checking" | "promoting" | "waiting_sql" | "ready" | "failed"
   >("checking");
@@ -682,7 +675,7 @@ export function PageDraftRecovery({
   async function settleDraft(restore: boolean) {
     if (!draft || busy) return;
     setBusy(true);
-    setFailure(null);
+    setFailure(false);
     try {
       const identifiedDraft = Boolean(
         draft.editorSessionId && typeof draft.editGeneration === "number",
@@ -735,14 +728,11 @@ export function PageDraftRecovery({
           await drafts.refetch();
           return;
         }
-        if (isDocumentUpdateConflict(saved)) {
-          setFailure("conflict");
-          setConflictDocument(saved.document);
-          return;
-        }
-        if (isDocumentUpdatePreservationRequired(saved)) {
-          setFailure("error");
-          setConflictDocument(saved.document);
+        if (
+          isDocumentUpdateConflict(saved) ||
+          isDocumentUpdatePreservationRequired(saved)
+        ) {
+          await fileDraft(draft, saved.document);
           return;
         }
         if (saved.content !== draft.content || saved.title !== draft.title) {
@@ -756,8 +746,7 @@ export function PageDraftRecovery({
       }
       await discardDraft(draft);
     } catch {
-      setFailure("error");
-      await drafts.refetch();
+      await fileDraft(draft, null);
     } finally {
       setBusy(false);
     }
@@ -794,40 +783,36 @@ export function PageDraftRecovery({
   async function discardHeldDraft(held: NonNullable<typeof draft>) {
     if (busy) return;
     setBusy(true);
-    setFailure(null);
+    setFailure(false);
     try {
       await discardDraft(held, true);
     } catch {
-      setFailure("error");
+      setFailure(true);
       await drafts.refetch();
     } finally {
       setBusy(false);
     }
   }
 
-  async function resolveConflict(
-    choice: "keep_mine" | "use_saved" | "save_separately" | "automatic",
+  async function fileDraft(
+    filed: NonNullable<typeof draft>,
+    savedPage: Document | null,
   ) {
-    if (!draft || busy) return;
-    setBusy(true);
-    setFailure(null);
     try {
       const result = await resolveDraft.mutateAsync({
-        choice,
+        choice: "automatic",
         documentId: document.id,
-        expectedDraftVersion: draft.version,
-        expectedDraftTitle: draft.title,
-        expectedDraftContent: draft.content,
-        expectedDocumentUpdatedAt:
-          conflictDocument?.updatedAt ?? document.updatedAt,
+        expectedDraftVersion: filed.version,
+        expectedDraftTitle: filed.title,
+        expectedDraftContent: filed.content,
+        expectedDocumentUpdatedAt: savedPage?.updatedAt ?? document.updatedAt,
       });
       if (result.status === "document_conflict") {
-        if (result.document && pageHoldsDraft(draft, result.document)) {
-          await discardDraft(draft, true);
+        if (result.document && pageHoldsDraft(filed, result.document)) {
+          await discardDraft(filed, true);
           return;
         }
-        setFailure("conflict");
-        setConflictDocument(result.document ?? null);
+        setFailure(true);
         return;
       }
       if (result.status !== "resolved")
@@ -841,14 +826,23 @@ export function PageDraftRecovery({
       // slot and the page would wait on it at every open.
       const writtenAgain = reread.data?.draft;
       if (
-        writtenAgain?.version === draft.version &&
-        writtenAgain.title === draft.title &&
-        writtenAgain.content === draft.content
+        writtenAgain?.version === filed.version &&
+        writtenAgain.title === filed.title &&
+        writtenAgain.content === filed.content
       )
         await discardDraft(writtenAgain);
     } catch {
-      setFailure("error");
+      setFailure(true);
       await drafts.refetch();
+    }
+  }
+
+  async function fileDraftAutomatically() {
+    if (!draft || busy) return;
+    setBusy(true);
+    setFailure(false);
+    try {
+      await fileDraft(draft, null);
     } finally {
       setBusy(false);
     }
@@ -871,7 +865,7 @@ export function PageDraftRecovery({
     const attempt = `${draft.version}:${document.updatedAt}`;
     if (automaticLegacyRecoveryRef.current === attempt) return;
     automaticLegacyRecoveryRef.current = attempt;
-    void resolveConflict("automatic");
+    void fileDraftAutomatically();
   }, [
     busy,
     decisionsReady,
@@ -928,7 +922,7 @@ export function PageDraftRecovery({
       }
     }
     automaticRecoveryRef.current = attempt;
-    void resolveConflict("automatic");
+    void fileDraftAutomatically();
   }, [
     bodyWritesThroughLiveCopy,
     busy,
@@ -1018,45 +1012,16 @@ export function PageDraftRecovery({
         />
       )
     );
-  if (bodyWritesThroughLiveCopy)
-    return (
-      <QueryErrorState
-        onRetry={() => {
-          automaticRecoveryRef.current = null;
-          automaticLegacyRecoveryRef.current = null;
-          setFailure(null);
-          void queryClient.refetchQueries(documentQueryFilter(document.id));
-          void drafts.refetch();
-        }}
-        retrying={busy || drafts.isFetching}
-      />
-    );
-  const savedVersion = conflictDocument ?? document;
   return (
-    <RecoveryComparison
-      mine={{ title: draft.title, content: draft.content }}
-      saved={{ title: savedVersion.title, content: savedVersion.content }}
-      busy={busy}
-      keepMineDisabled={documentBodyHydrationIsPending(document)}
-      failure={
-        failure === "conflict"
-          ? t("editor.previewDraftConflict")
-          : t("empty.genericError")
-      }
-      onKeepMine={() => {
-        if (documentBodyHydrationIsPending(document)) return;
-        if (failure === "conflict" || !draftWrittenOnPage(draft, document))
-          void resolveConflict("keep_mine");
-        else void settleDraft(true);
+    <QueryErrorState
+      onRetry={() => {
+        automaticRecoveryRef.current = null;
+        automaticLegacyRecoveryRef.current = null;
+        setFailure(false);
+        void queryClient.refetchQueries(documentQueryFilter(document.id));
+        void drafts.refetch();
       }}
-      onUseSaved={() => void resolveConflict("use_saved")}
-      onSaveSeparately={() => void resolveConflict("save_separately")}
-      onCopy={() => {
-        void writeClipboardText(draft.content).then((copied) => {
-          if (copied) toast.success(t("editor.unsavedTextCopied"));
-          else toast.error(t("editor.toolbar.clipboardAccessUnavailable"));
-        });
-      }}
+      retrying={busy || drafts.isFetching}
     />
   );
 }
