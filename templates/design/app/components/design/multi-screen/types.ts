@@ -194,6 +194,9 @@ export interface MultiScreenCanvasProps {
   lockedScreenIds?: ReadonlySet<string> | readonly string[];
   pendingReviewScreenIds?: ReadonlySet<string> | readonly string[];
   onReviewPendingScreen?: (screenId: string) => void;
+  appFrameLabels?: Record<string, AppFrameLabel>;
+  pendingCountsByScreenId?: PendingCounts;
+  onOpenAppFrame?: (screenId: string) => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
   focusedInteractViewport?: { width: number; height: number } | null;
@@ -1100,6 +1103,13 @@ export type {
   RuntimeStructureInsertRequest,
   RuntimeStructureRollbackRequest,
 };
+
+export type PendingCounts = Readonly<Record<string, number>> | "unknown";
+
+export interface AppFrameLabel {
+  page: string;
+  badge: "code-changed" | "status-unknown" | undefined;
+}
 
 export interface ResolvedScreenMetadata {
   source: ScreenSourceType;

@@ -25,6 +25,7 @@ import {
   waitForShaderWriteToSettle,
   type ShaderSourceTransform,
 } from "@/components/design/shader-source-coordination";
+import { noteUserAction } from "@/lib/app-events";
 import {
   acknowledgeClipboardContentMutation,
   type ClipboardContentMutationPublication,
@@ -679,7 +680,12 @@ export function useEditorContentAndComponents({
             ),
         },
       );
-      if (result.status === "accepted") invalidateRenderedElementInfo();
+      if (result.status === "accepted") {
+        invalidateRenderedElementInfo();
+        if (options.persist !== false && !options.previewOnly) {
+          noteUserAction({ kind: "edit", frameId: activeFile.id });
+        }
+      }
       return result;
     },
     [
@@ -772,7 +778,12 @@ export function useEditorContentAndComponents({
             ),
         },
       );
-      if (result.status === "accepted") invalidateRenderedElementInfo();
+      if (result.status === "accepted") {
+        invalidateRenderedElementInfo();
+        if (options.persist !== false && !options.previewOnly) {
+          noteUserAction({ kind: "edit", frameId: fileId });
+        }
+      }
       return result;
     },
     [

@@ -33,6 +33,7 @@ const mocks = vi.hoisted(() => ({
   promptPopoverProps: undefined as Record<string, unknown> | undefined,
 }));
 
+vi.mock("../lib/an-studio", () => ({ useAnStudioEnabled: () => false }));
 vi.mock("@agent-native/core/client/labs", () => ({
   useLab: () => false,
 }));

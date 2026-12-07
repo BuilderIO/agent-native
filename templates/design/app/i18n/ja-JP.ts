@@ -151,6 +151,8 @@ export default {
     labTweaksDescription: "AI によるデザイン調整をお試しください。",
     labFullAppBuilding: "アプリ全体の構築",
     labFullAppBuildingDescription:
+      "デザインから動作するアプリを構築してみましょう。",
+    labFullAppBuildingDescriptionBuilder:
       "Builder を使って、デザインから動作するアプリを構築してみましょう。",
     mcpAbout:
       "Design を Claude、ChatGPT、Cursor など、MCP に対応した AI アプリに接続します。接続したアプリは、あなたに代わって Design でデザインを作成、編集できます。アプリが見られるのは、あなたが見られるものだけです。",
@@ -1021,6 +1023,37 @@ export default {
       bottomRight: "右下",
     },
   },
+  anStudioLimit: {
+    daily: "今日のクレジットを使い切りました。{{time}} にリセットされます。",
+    monthly:
+      "ワークスペースの今月のクレジットを使い切りました。{{time}} にリセットされます。",
+    apps: "アプリの上限 {{count}} 個に達しました。新しく作成するには 1 つ削除してください。",
+  },
+  appRuns: {
+    title: "エージェントのターン",
+    stop: "停止",
+    merge: "mainにマージ",
+    discard: "下書きを破棄",
+    discardWarning:
+      "下書きのマージされていない変更は失われ、mainから新しい下書きが始まります。",
+    cancel: "キャンセル",
+    broken: "アプリが動作しなくなりました。直前の変更を却下",
+    reject: "却下",
+    undo: "エージェントに元に戻すよう依頼",
+    merged: "mainにマージしました",
+    discarded: "下書きを破棄しました",
+    running: "実行中",
+    completed: "完了",
+    failed: "失敗",
+    unconfirmed: "未確認",
+    stopped: "停止済み",
+    kindPrompt: "最初のプロンプト",
+    kindBuild: "ビルド",
+    kindInteractChat: "Interactチャット",
+    kindReject: "元に戻す",
+    outsideSelection_other:
+      "エージェントが選択範囲外の {{count}} 個のファイルを変更しました",
+  },
   designEditor: {
     standaloneHtmlDescription:
       "HTML ファイル1つ。外部リソースには接続が必要な場合があります。",
@@ -1154,6 +1187,10 @@ export default {
       generate: "生成",
       migrationFailed: "移行に失敗しました。もう一度お試しください。",
     },
+    designSystem: {
+      variant: "バリアント",
+      tokens: "トークン",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "このプロパティはインラインで安全に編集できません — このコンポーネントの Alpine の状態が複雑すぎます。代わりにソースを編集してください。",
@@ -1220,6 +1257,7 @@ export default {
       selectToEditHint: "ページ上の要素を選んで変更します",
       capture: "キャンバスに取り込む",
       captureHint: "ページの一部をキャンバスにコピーして、デザインに使います",
+      captureRefresh: "{{name}} を更新",
       captureWholePage: "ページ全体",
       captureVisible: "画面に表示中の部分",
       capturePick: "部分を選ぶ",
@@ -1254,6 +1292,23 @@ export default {
       nothingPicked: "先にページの一部を選択してください。",
       unreadable: "キャプチャするためのページを読み取れませんでした。",
       failed: "キャンバスへのキャプチャに失敗しました。",
+      refreshed: "{{name}} をアプリから更新しました",
+      refreshedBuild:
+        "{{name}} を更新しました: {{landed}} 件反映、{{missed}} 件未反映",
+      pending: "保留中 {{count}} 件",
+      pendingHint:
+        "まだコードに反映されていないこのフレームの編集です。Build メニューから反映してください。",
+      codeChanged: "コード変更あり",
+      codeChangedHint:
+        "エージェントがこのフレームのコードを変更しました。このページでアプリを開き、キャプチャから更新を選んでください。",
+      statusUnknown: "状態不明",
+      statusUnknownHint:
+        "このフレームのコードが変更されたか確認できませんでした。",
+      origin: "キャプチャ元",
+      originWidth: "幅 {{width}} px",
+      askAgent: "エージェントに質問",
+      openInInteract: "Interact で開く",
+      deleteFrame: "フレームを削除",
       captured: "{{name}} としてキャンバスにキャプチャしました",
       capturedPageTop:
         "{{height}}px のページの上部 {{max}}px を {{name}} としてキャンバスにキャプチャしました",
@@ -1262,6 +1317,17 @@ export default {
         "この画面のレイヤーはまだ読み込み中です。少し待ってから選び直してください。",
       noLayer: "ページのその部分は、この画面のレイヤーではありません。",
       pickPath: "選択したレイヤーのパス",
+    },
+    pinsNotShown: "ここに表示されていないピン: {{count}}",
+    codePanel: {
+      title: "コード",
+      close: "コードを閉じる",
+      refresh: "ファイルを再読み込み",
+      empty: "このページはソースファイルを読み込んでいません。",
+      unreadable: "ページのソースファイルを読み取れませんでした。",
+      notLoaded: "{{file}} はこのページに読み込まれていません。",
+      truncated: "最初のファイルのみ表示しています。",
+      partial: "{{count}} 個のファイルを読み取れませんでした。",
     },
     applyToSource: "ソースに適用",
     applyToSourcePath: "ソースに適用（{{path}}）",
@@ -1566,6 +1632,50 @@ export default {
     },
     collaborators: "共同編集者",
     share: "共有",
+    code: {
+      menu: "コードを表示",
+      title: "コード",
+      empty: "ファイルがありません",
+      unavailable:
+        "エージェントの作業中はコードを表示できません。完了後にもう一度お試しください。",
+      loadError: "コードを読み込めませんでした",
+      notViewable: "表示できません",
+      binary: "バイナリファイル",
+      select: "ファイルを選択",
+    },
+    build: {
+      trigger: "ビルド",
+      dismiss: "変更を破棄",
+      text: "テキスト",
+      loadError: "変更を読み込めませんでした",
+      truncated: "変更の確認は最初の50フレームのみです",
+      cannotDismiss: "この変更はここでは破棄できません",
+      added: "追加",
+      removed: "削除",
+      copies: "ビルドすると {{count}} 件すべてのコピーが変わります",
+      justThisOne: "これだけ",
+      justThisOneFailed: "この設定を変更できませんでした",
+      run: "変更をビルド",
+      finished: "ビルドが完了しました",
+      result:
+        "{{landed}} 件反映、{{missed}} 件未反映、{{waiting}} 件は更新待ち",
+      files: "変更されたファイル: {{files}}",
+      filesUnknown: "変更されたファイルは不明です",
+      statusLanded: "反映済み",
+      statusMissed: "未反映",
+      statusSent: "更新待ち",
+      statusFailed: "適用されていません",
+      switchTitle: "ビルドしていない変更を残して移動しますか？",
+      switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
+      stay: "とどまる",
+      discard: "破棄",
+      textFromData:
+        "このテキストはデータから来ています。変更はエージェントに依頼してください。",
+      askAgent: "エージェントに依頼",
+      turnTitle: "エージェントに依頼する前に変更をビルドしますか？",
+      turnDescription: "アプリのコードにまだ入っていない変更: {{count}} 件。",
+      cancel: "キャンセル",
+    },
     signUpToSave: "登録",
     signUpToSaveDescription:
       "無料アカウントを作成して、デザインや画面レイアウトを保存し、新しい案を生成できます。",
@@ -2974,6 +3084,13 @@ export default {
     settingsDesign: "設定 — Design",
     teamDesign: "チーム - Design",
     visualEdit: "ビジュアル編集 - Design",
+  },
+  appPreview: {
+    desktopOnly: "デスクトップでの表示を推奨します",
+    starting: "アプリを起動しています",
+    inviteRequired: "このプレビューを開くには招待が必要です",
+    failed: "このプレビューを開けませんでした",
+    frameTitle: "アプリのプレビュー",
   },
   review: {
     comments: "コメント",

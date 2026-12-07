@@ -31,6 +31,9 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   actionErrorMessage: (error: unknown) =>
     error instanceof Error ? error.message : undefined,
 }));
+vi.mock("@agent-native/core/client/launchdarkly", () => ({
+  useLaunchDarklyFlag: () => false,
+}));
 vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
   const { sonnerShapedToast } =
     await import("@/test-support/sonner-shaped-toast");

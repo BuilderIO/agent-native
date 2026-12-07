@@ -17,6 +17,7 @@ import { CreateOrganizationButton } from "@/components/layout/CreateOrganization
 import enUSMessages from "@/i18n/en-US";
 
 import changelog from "../../CHANGELOG.md?raw";
+import { useAnStudioEnabled } from "../lib/an-studio";
 
 const createOrganizationAction = <CreateOrganizationButton />;
 
@@ -61,15 +62,20 @@ export default function SettingsRoute() {
       ]
     : [];
   const settingsTabs = [...agentSettingsTabs, ...observabilityTabs];
+  const anStudioEnabled = useAnStudioEnabled();
   const labs = useMemo(
     () => [
       {
         ...FULL_APP_BUILDING_LAB,
         displayName: t("settings.labFullAppBuilding"),
-        description: t("settings.labFullAppBuildingDescription"),
+        description: t(
+          anStudioEnabled
+            ? "settings.labFullAppBuildingDescription"
+            : "settings.labFullAppBuildingDescriptionBuilder",
+        ),
       },
     ],
-    [t],
+    [t, anStudioEnabled],
   );
 
   return (

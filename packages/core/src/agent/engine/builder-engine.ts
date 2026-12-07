@@ -1,5 +1,9 @@
 import { isTransientDatabaseError } from "../../db/client.js";
 import {
+  AN_USER_ID_HEADER,
+  type AnStudioChatIdentity,
+} from "../../server/an-studio-service-account.js";
+import {
   BUILDER_OAUTH_SCOPE,
   markBuilderOAuthReconnectRequired,
   resolveBuilderOAuthRequestAccessState,
@@ -215,6 +219,7 @@ class BuilderEngine implements AgentEngine {
 
   constructor(
     private readonly configuredCredentials?: BuilderEngineCredentials,
+    private readonly anStudio?: AnStudioChatIdentity,
   ) {}
 
   async *stream(opts: EngineStreamOptions): AsyncIterable<EngineEvent> {
@@ -243,10 +248,10 @@ class BuilderEngine implements AgentEngine {
     const creds =
       this.configuredCredentials ??
       (await resolveBuilderGatewayCredentialsDetailed());
-    const ownerEmail = getRequestUserEmail();
+    const ownerEmail = this.anStudio?.email ?? getRequestUserEmail();
     // A personal automation run with no connection of its own uses its org's.
     const orgId =
-      getRequestOrgId() ??
+      (this.anStudio ? this.anStudio.orgId : getRequestOrgId()) ??
       (isPersonalRunBuilderLookup()
         ? await resolvePersonalRunBuilderOrgId()
         : undefined) ??
@@ -339,7 +344,7 @@ class BuilderEngine implements AgentEngine {
     }
     const authHeader = oauthAccess
       ? `Bearer ${oauthAccess.accessToken}`
-      : !hasStoredOAuth && creds.privateKey
+      : !this.anStudio && !hasStoredOAuth && creds.privateKey
         ? `Bearer ${creds.privateKey}`
         : null;
     const spaceId = creds.publicKey;
@@ -356,6 +361,17 @@ class BuilderEngine implements AgentEngine {
       // generic message while the workspace had Builder connected). The error
       // code stays missing_credentials because handlers and the visitor copy key
       // on it; what changes is the reason the reader sees.
+      if (this.anStudio) {
+        yield gatewayErrorStop(
+          {
+            error:
+              "The AN Studio service account is not connected to Builder. Reconnect its Builder account, then try again.",
+            errorCode: LLM_MISSING_CREDENTIALS_ERROR_CODE,
+          },
+          creditsLane,
+        );
+        return;
+      }
       if (!ownerEmail) {
         yield gatewayErrorStop(
           {
@@ -527,6 +543,9 @@ class BuilderEngine implements AgentEngine {
           Authorization: authorization,
           ...(spaceId && !oauthAccess ? { "x-builder-api-key": spaceId } : {}),
           ...getBuilderGatewayRequestHeaders(),
+          ...(this.anStudio
+            ? { [AN_USER_ID_HEADER]: this.anStudio.anUserId }
+            : {}),
           ...(builderUserId ? { "x-builder-user-id": builderUserId } : {}),
         },
         body: payload,
@@ -1754,7 +1773,10 @@ export function createBuilderEngine(
     config.credentials && typeof config.credentials === "object"
       ? (config.credentials as BuilderEngineCredentials)
       : undefined;
-  return new BuilderEngine(configuredCredentials);
+  return new BuilderEngine(
+    configuredCredentials,
+    config.anStudio as AnStudioChatIdentity | undefined,
+  );
 }
 
 function resolveMaxBuilderGatewayTimeoutMs(): number {

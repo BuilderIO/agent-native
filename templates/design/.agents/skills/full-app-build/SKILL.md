@@ -129,6 +129,53 @@ of `add-localhost-screens`.
    is `live`, `failed`, or `canceled`. Report the live `deployedUrl` once it
    resolves; report the failure reason if it doesn't.
 
+## AN Studio Designs
+
+When AN Studio is on for the design's owner, `create-builder-app`
+`{designId, prompt}` creates the app's own project and its first draft instead
+of a branch, and returns no `editorUrl`. There is no push or deploy step: the
+flow below replaces Push And Publish. `get-design-snapshot` returns
+`nextRequiredAction` for these designs; follow it.
+
+### Screen States
+
+A captured screen records its route and, optionally, a state. When the user
+wants a state the app doesn't reach on its own (an empty list, an error, a
+loading or signed-out view), ask the app's agent with `send-builder-message`
+to add a development fixture that the app reads from the `an-state` query
+parameter, such as `/orders?an-state=empty`, and that changes nothing when the
+parameter is absent. Then add that URL with `add-builder-screens`; a capture
+taken there keeps the state name.
+
+`read-app-frame-status` `{designId}` lists the captured frames that show
+`Code changed`: an agent run since the capture changed a file behind the
+frame, a shared style or config file, or used tools whose files can't be
+listed. A capture needs the live page, so you can't refresh a frame yourself;
+tell the user to click the frame's `Code changed` badge, which opens the app
+at that page, then choose `Refresh` under Capture.
+
+### Building Edits Made On Captured Frames
+
+Edits on a captured frame stay pending until they are built.
+`build-frame-changes` `{designId}` sends them to the app's agent in one run and
+returns the files the run changed (`null` means unknown, not none). One Build
+runs at a time per design. A change then counts as landed or missed only after
+the user refreshes its frame (Refresh under Capture): `read-build-batch`
+`{designId}` shows each change as sent (waiting for that refresh), landed or
+missed. Missed changes are put back on the refreshed frame locally, as pending
+edits with no agent run, to Build again or dismiss; a missed `add` is listed
+as missed but not restored. A change counts as landed only when the refreshed
+capture shows its inline value or text, so a style the app's agent wrote as a
+class reads as missed.
+
+### Drafts
+
+The running app is the draft. `merge-draft` `{designId}` merges it into the
+app's main version and keeps it running. `discard-draft` `{designId}` throws
+the draft away and starts a fresh one from main; poll `sync-builder-app`
+afterwards. `reject-agent-turn` `{designId, turnSummary?}` asks the app agent
+to revert its last turn. Design has no publish or deploy step in this version.
+
 ## Not Configured
 
 When Builder credentials or the branch project ID aren't set up, the fusion

@@ -15,13 +15,21 @@ vi.mock("./builder-browser.js", () => ({
 }));
 
 import {
+  abortFusionBranchRun,
+  archiveFusionBranch,
+  createFusionBranch,
+  createFusionPreviewBranch,
+  createFusionProject,
+  deleteFusionProject,
   getBuilderReferralInfo,
   getBuilderCreditUsage,
   getFusionDeploys,
   isFusionDevServerServing,
+  mergeFusionBranch,
   pushFusionBranch,
   sendFusionBranchMessage,
 } from "./fusion-app.js";
+import { runWithRequestContext } from "./request-context.js";
 
 describe("Fusion Builder authorization", () => {
   beforeEach(() => {
@@ -59,6 +67,45 @@ describe("Fusion Builder authorization", () => {
       method: "POST",
       headers: { Authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>" },
     });
+  });
+
+  it("sends the AN user id, and refuses a non-OAuth credential, for service-account calls", async () => {
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "<OAUTH_TOKEN_EXAMPLE>",
+      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+      source: "oauth",
+      oauthScope: "user",
+    });
+    const fetchMock = vi.mocked(fetch);
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({}), { status: 200 }),
+    );
+
+    await runWithRequestContext({ anStudioUserId: "an_user_1" }, () =>
+      pushFusionBranch({ projectId: "project-1", branchName: "main" }),
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        headers: expect.objectContaining({
+          Authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+          "x-agent-native-user-id": "an_user_1",
+        }),
+      }),
+    );
+
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "k",
+      authorization: "Bearer k",
+      source: "legacy",
+      legacyPublicKey: "pk",
+    });
+    await expect(
+      runWithRequestContext({ anStudioUserId: "an_user_1" }, () =>
+        pushFusionBranch({ projectId: "project-1", branchName: "main" }),
+      ),
+    ).rejects.toThrow("service account");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("uses the project read scope for deploy listing", async () => {
@@ -435,5 +482,297 @@ describe("isFusionDevServerServing", () => {
     await expect(
       isFusionDevServerServing("https://project-1-main.example.test"),
     ).resolves.toBe(false);
+  });
+});
+
+function fetchCall(index: number): Parameters<typeof fetch> {
+  const call = vi.mocked(fetch).mock.calls.at(index);
+  if (!call) throw new Error(`fetch call ${index} was not made`);
+  return call;
+}
+
+describe("mergeFusionBranch", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "<OAUTH_TOKEN_EXAMPLE>",
+      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+      source: "oauth",
+      oauthScope: "user",
+    });
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const json = (body: unknown) =>
+    new Response(JSON.stringify(body), { status: 200 });
+
+  it("opens a pull request from the branch's git name, then merges it with a merge commit", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(
+        json({ branch: { id: "b1", gitAiBranch: "dev-git" } }),
+      )
+      .mockResolvedValueOnce(json({ prNumber: 7 }))
+      .mockResolvedValueOnce(json({ merged: true }));
+
+    await expect(
+      mergeFusionBranch({ projectId: "p", branchName: "dev", title: "t" }),
+    ).resolves.toEqual({ prNumber: 7 });
+
+    const [, prInit] = vi.mocked(fetch).mock.calls[1];
+    expect(JSON.parse(String(prInit?.body))).toMatchObject({
+      head: "dev-git",
+      base: "main",
+    });
+    const [, mergeInit] = vi.mocked(fetch).mock.calls[2];
+    expect(JSON.parse(String(mergeInit?.body))).toEqual({
+      projectId: "p",
+      prNumber: 7,
+      mergeMethod: "merge",
+    });
+  });
+
+  it("fails when Fusion answers 200 but did not merge", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(json({ branch: { id: "b1" } }))
+      .mockResolvedValueOnce(json({ prNumber: 7 }))
+      .mockResolvedValueOnce(json({ merged: false, message: "Conflicts" }));
+
+    await expect(
+      mergeFusionBranch({ projectId: "p", branchName: "dev", title: "t" }),
+    ).rejects.toThrow("Conflicts");
+  });
+});
+
+describe("Fusion project and draft lifecycle", () => {
+  const json = (body: unknown) =>
+    new Response(JSON.stringify(body), { status: 200 });
+  const ndjson = (...chunks: unknown[]) =>
+    new Response(chunks.map((c) => JSON.stringify(c)).join("\n") + "\n", {
+      status: 200,
+    });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "<OAUTH_TOKEN_EXAMPLE>",
+      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+      source: "oauth",
+      oauthScope: "user",
+    });
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("creates a project from the starter without a first message and returns its first draft", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      json({
+        project: { id: "p1" },
+        branch: { id: "b1", name: "development" },
+      }),
+    );
+
+    await expect(createFusionProject({ name: "App" })).resolves.toEqual({
+      projectId: "p1",
+      branchName: "development",
+      branchId: "b1",
+    });
+
+    const [input, init] = fetchCall(0);
+    expect(new URL(String(input)).pathname).toBe("/projects/create");
+    expect(JSON.parse(String(init?.body))).toEqual({
+      source: { kind: "template", templateId: "agent-native-starter" },
+      name: "App",
+    });
+  });
+
+  it("creates a draft from main and resolves its id by name", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(
+        ndjson(
+          { type: "creating-branch", branchName: "x" },
+          { type: "branch-created", branchName: "draft-2" },
+        ),
+      )
+      .mockResolvedValueOnce(json({ branch: { id: "b2" } }));
+
+    await expect(createFusionBranch({ projectId: "p1" })).resolves.toEqual({
+      projectId: "p1",
+      branchName: "draft-2",
+      branchId: "b2",
+    });
+
+    const [, init] = fetchCall(0);
+    expect(JSON.parse(String(init?.body))).toMatchObject({
+      projectId: "p1",
+      checkoutBranch: "main",
+    });
+    expect(new URL(String(fetchCall(1)[0])).pathname).toBe(
+      "/projects/p1/branches/draft-2",
+    );
+  });
+
+  it("pins a hidden copy to a commit of the given branch", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(
+        ndjson({ type: "branch-created", branchName: "preview-1" }),
+      )
+      .mockResolvedValueOnce(json({ branch: { id: "b3" } }));
+
+    await createFusionBranch({
+      projectId: "p1",
+      checkoutBranch: "draft-2",
+      checkoutCommit: "a".repeat(40),
+      hidden: true,
+    });
+
+    expect(JSON.parse(String(fetchCall(0)[1]?.body))).toMatchObject({
+      checkoutBranch: "draft-2",
+      checkoutCommit: "a".repeat(40),
+      hidden: true,
+    });
+  });
+
+  describe("createFusionPreviewBranch", () => {
+    const draft = { projectId: "p1", branchName: "draft-2" };
+    const sha = "a".repeat(40);
+    const draftBranch = () =>
+      json({
+        branch: { id: "b2", gitAiBranch: "draft-git", lastCommitHash: sha },
+      });
+    const created = () =>
+      ndjson({ type: "branch-created", branchName: "preview-1" });
+
+    it("freezes the draft's pushed commit on a hidden copy", async () => {
+      vi.mocked(fetch)
+        .mockResolvedValueOnce(json({ success: true }))
+        .mockResolvedValueOnce(draftBranch())
+        .mockResolvedValueOnce(created())
+        .mockResolvedValueOnce(
+          json({ branch: { id: "b3", lastCommitHash: sha } }),
+        )
+        .mockResolvedValueOnce(
+          json({ branch: { id: "b3", lastCommitHash: sha } }),
+        );
+
+      await expect(
+        createFusionPreviewBranch(draft, { createdVia: "design-preview" }),
+      ).resolves.toMatchObject({ branchId: "b3", commit: sha });
+      expect(JSON.parse(String(fetchCall(2)[1]?.body))).toMatchObject({
+        checkoutBranch: "draft-git",
+        checkoutCommit: sha,
+        hidden: true,
+        metadata: { createdVia: "design-preview" },
+      });
+    });
+
+    it("refuses when the draft could not be saved", async () => {
+      vi.mocked(fetch).mockResolvedValueOnce(
+        json({ success: false, reason: "container not ready" }),
+      );
+      await expect(createFusionPreviewBranch(draft, {})).rejects.toThrow(
+        "container not ready",
+      );
+    });
+
+    it("refuses a copy that landed on another commit", async () => {
+      vi.mocked(fetch)
+        .mockResolvedValueOnce(json({ success: true }))
+        .mockResolvedValueOnce(draftBranch())
+        .mockResolvedValueOnce(created())
+        .mockResolvedValueOnce(json({ branch: { id: "b3" } }))
+        .mockResolvedValueOnce(
+          json({ branch: { id: "b3", lastCommitHash: "b".repeat(40) } }),
+        );
+      await expect(createFusionPreviewBranch(draft, {})).rejects.toThrow(
+        "not at the commit",
+      );
+    });
+  });
+
+  it("fails a draft create that streams an error or never confirms the branch", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      ndjson({ type: "error", error: "no capacity" }),
+    );
+    await expect(createFusionBranch({ projectId: "p1" })).rejects.toThrow(
+      "no capacity",
+    );
+
+    vi.mocked(fetch).mockResolvedValueOnce(
+      ndjson({ type: "creating-branch", branchName: "x" }),
+    );
+    await expect(createFusionBranch({ projectId: "p1" })).rejects.toThrow(
+      "draft branch name",
+    );
+  });
+
+  it("archives a branch by id and deletes a project by id", async () => {
+    vi.mocked(fetch).mockImplementation(async () => json({}));
+
+    await archiveFusionBranch("b1");
+    await deleteFusionProject("p1");
+
+    const [archiveUrl, archiveInit] = fetchCall(0);
+    expect(new URL(String(archiveUrl)).pathname).toBe(
+      "/projects/branches/b1/archive",
+    );
+    expect(archiveInit?.method).toBe("PUT");
+    const [deleteUrl, deleteInit] = fetchCall(1);
+    expect(new URL(String(deleteUrl)).pathname).toBe("/projects");
+    expect(deleteInit?.method).toBe("DELETE");
+    expect(JSON.parse(String(deleteInit?.body))).toEqual({ projectId: "p1" });
+  });
+});
+
+describe("abortFusionBranchRun", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "<OAUTH_TOKEN_EXAMPLE>",
+      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+      source: "oauth",
+      oauthScope: "user",
+    });
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("reports whether a turn was stopped and why not", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ aborted: true }), { status: 200 }),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            aborted: false,
+            reason: "Container is not running",
+          }),
+          { status: 200 },
+        ),
+      );
+    const ref = { projectId: "p", branchName: "dev" };
+    await expect(abortFusionBranchRun(ref)).resolves.toEqual({ aborted: true });
+    await expect(abortFusionBranchRun(ref)).resolves.toEqual({
+      aborted: false,
+      reason: "Container is not running",
+    });
+    expect(String(fetchCall(0)[0])).toContain("/projects/branch/abort");
+  });
+
+  it("throws when Fusion refuses", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response("{}", { status: 500 }));
+    await expect(
+      abortFusionBranchRun({ projectId: "p", branchName: "dev" }),
+    ).rejects.toThrow();
   });
 });

@@ -1,0 +1,38 @@
+===================================================================
+--- a/app/i18n/hi-IN.ts
++++ b/app/i18n/hi-IN.ts
+@@ -1,5 +1,34 @@
+ const messages = {
++  agentPanel: {
++    connectBuilderIo: "AI कनेक्ट करें",
++    connectingBuilder: "कनेक्ट हो रहा है…",
++    builderOrOwnKeys: "शामिल क्रेडिट इस्तेमाल करें, या अपनी प्रोवाइडर कुंजियाँ जोड़ें।",
++  },
++  agentChat: {
++    composer: {
++      connectBuilder: "AI कनेक्ट करें",
++      connectingBuilder: "कनेक्ट हो रहा है…",
++      billingBuilderCredits: "क्रेडिट खर्च होते हैं",
++    },
++    setup: {
++      connectBuilder: "AI कनेक्ट करें",
++      reconnectBuilder: "AI दोबारा कनेक्ट करें",
++      builderCredits: "मुफ़्त क्रेडिट शामिल हैं, या अपनी API कुंजी इस्तेमाल करें।",
++      builderOrOwnKeys: "शामिल क्रेडिट इस्तेमाल करें, या अपनी प्रोवाइडर कुंजियाँ जोड़ें।",
++    },
++    recovery: {
++      connectingBuilder: "कनेक्ट हो रहा है…",
++      reconnectBuilder: "AI दोबारा कनेक्ट करें",
++    },
++    message: {
++      usageBuilderCredits: "इस्तेमाल किए गए क्रेडिट {{amount}}",
++      usageEstimatedBuilderCredits: "अनुमानित क्रेडिट {{amount}}",
++      usageMixedBuilderCredits: "रिपोर्ट किए गए और अनुमानित क्रेडिट {{amount}}",
++    },
++    usage: { builderCredits: "क्रेडिट" },
++    errorMessages: { addCreditsInBuilder: "क्रेडिट जोड़ें" },
++  },
+   composerSources: {
+     reference: "बातचीत का संदर्भ दें…",
+     group: "बातचीत",
+     authentication: "संदर्भ जोड़ने के लिए साइन इन करें।",
