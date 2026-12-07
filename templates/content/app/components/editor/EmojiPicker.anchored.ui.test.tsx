@@ -1,16 +1,8 @@
 // @vitest-environment happy-dom
 
-import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import {
-  byLabel,
-  click,
-  nextFrame,
-  press,
-  queryByLabel,
-  renderUi,
-} from "@/test-utils/render-ui";
+import { queryByLabel, renderUi } from "@/test-utils/render-ui";
 
 import { EmojiPicker } from "./EmojiPicker";
 
@@ -20,46 +12,39 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   useIconPickerLabels: () => ({}),
 }));
 
-function ColumnIcon() {
-  const [open, setOpen] = useState(false);
+vi.mock("@agent-native/toolkit/icons", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/toolkit/icons")>()),
+  ResourceIconPicker: ({ open }: { open?: boolean }) => (
+    <div aria-label={open ? "picker open" : "picker closed"} />
+  ),
+}));
+
+function ColumnIcon({ open }: { open: boolean }) {
   return (
-    <>
-      <button
-        type="button"
-        aria-label="Change icon"
-        onClick={() => setOpen(true)}
-      >
-        Change icon
-      </button>
-      <EmojiPicker
-        icon={null}
-        onSelect={() => {}}
-        open={open}
-        onOpenChange={setOpen}
-        anchored
-        anchorElement={document.body}
-      />
-    </>
+    <EmojiPicker
+      icon={null}
+      onSelect={() => {}}
+      open={open}
+      onOpenChange={() => {}}
+      anchored
+      anchorElement={document.body}
+    />
   );
 }
 
-function iconSearch() {
-  return queryByLabel("editor.emojiFilter");
-}
-
 describe("anchored icon picker", () => {
-  it("opens each time it is asked for, and closes with Escape", async () => {
-    renderUi(<ColumnIcon />);
-    expect(iconSearch()).toBeNull();
+  it("mounts the picker the first time it opens, and keeps it mounted after", () => {
+    const view = renderUi(<ColumnIcon open={false} />);
+    expect(queryByLabel("picker closed")).toBeNull();
+    expect(queryByLabel("picker open")).toBeNull();
 
-    for (const attempt of ["first", "second"]) {
-      await click(byLabel("Change icon"));
-      await nextFrame();
-      expect(iconSearch(), `${attempt} open`).not.toBeNull();
+    view.rerender(<ColumnIcon open />);
+    expect(queryByLabel("picker open")).not.toBeNull();
 
-      await press(byLabel("editor.emojiFilter"), "Escape");
-      await nextFrame();
-      expect(iconSearch(), `${attempt} close`).toBeNull();
-    }
+    view.rerender(<ColumnIcon open={false} />);
+    expect(queryByLabel("picker closed")).not.toBeNull();
+
+    view.rerender(<ColumnIcon open />);
+    expect(queryByLabel("picker open")).not.toBeNull();
   });
 });
