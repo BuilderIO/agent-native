@@ -429,6 +429,8 @@ describe("collab lazy source seeding", () => {
     expect(mocks.captureError).toHaveBeenCalledWith(
       expect.objectContaining({ cause }),
       expect.objectContaining({
+        route: "/_agent-native/collab/:docId/:action",
+        errorMessagePolicy: "omit",
         tags: expect.objectContaining({ failureClass: "transient-database" }),
       }),
     );

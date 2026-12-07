@@ -271,7 +271,7 @@ function collabErrorResponse(
   error: unknown,
   route: string,
 ): { error: string; code: string; reason?: string } | null {
-  if (isTransientDatabaseError(error, { source: "database" })) {
+  if (isTransientDatabaseError(error)) {
     captureError(
       new Error("Transient database failure in collab request", {
         cause: error,
@@ -279,6 +279,7 @@ function collabErrorResponse(
       {
         route,
         method: getMethod(event),
+        errorMessagePolicy: "omit",
         tags: { source: "collab", failureClass: "transient-database" },
       },
     );
@@ -675,7 +676,7 @@ export function createCollabPlugin(
             const response = collabErrorResponse(
               event,
               error,
-              `${P}/collab/:docId/${action}`,
+              `${P}/collab/:docId/:action`,
             );
             if (response) return response;
             throw error;
