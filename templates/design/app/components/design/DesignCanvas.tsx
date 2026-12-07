@@ -128,6 +128,7 @@ import type {
 import { isTrustedCanvasBridgeMessage } from "./bridge-security";
 import { hydrateInitialSourceTokens } from "./bridge/source-token-hydration";
 import { isCanvasOverlayInteractionTarget } from "./canvas-interactions/review-overlay-interaction";
+import { animateReviewReveal } from "./canvas-interactions/review-reveal";
 import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
 import {
   canvasImageBootstrapMarkup,
@@ -1792,6 +1793,31 @@ export function DesignCanvas({
     null,
   );
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const reviewRevealCancelRef = useRef<(() => void) | null>(null);
+  const scrollReviewToReveal = useCallback(
+    (overflow: { x: number; y: number }) => {
+      const scroll = scrollContainerRef.current;
+      if (!scroll) return;
+      reviewRevealCancelRef.current?.();
+      reviewRevealCancelRef.current = animateReviewReveal(
+        scroll,
+        () => ({ x: scroll.scrollLeft, y: scroll.scrollTop }),
+        (next) => {
+          scroll.scrollLeft = next.x;
+          scroll.scrollTop = next.y;
+        },
+        {
+          x: scroll.scrollLeft + overflow.x,
+          y: scroll.scrollTop + overflow.y,
+        },
+        () => {
+          reviewRevealCancelRef.current = null;
+        },
+      );
+    },
+    [],
+  );
+  useEffect(() => () => reviewRevealCancelRef.current?.(), []);
   const focusScrollSurfaceRef = useRef<
     | ((fromIframeLoad?: boolean, iframeReportedFocusSafe?: boolean) => void)
     | null
@@ -8586,7 +8612,7 @@ export function DesignCanvas({
         screenId={screenId}
         boardGeometry={reviewBoardGeometry}
         onFocusBoardPoint={onReviewFocusBoardPoint}
-        onPanToReveal={onReviewPanToReveal}
+        onPanToReveal={onReviewPanToReveal ?? scrollReviewToReveal}
         canPost={reviewCanPost}
         canResolve={reviewCanResolve}
         currentUserEmail={reviewCurrentUserEmail}

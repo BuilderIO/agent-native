@@ -146,6 +146,7 @@ import {
   isCanvasOverlayInteractionTarget,
   isReviewForwardedWheel,
 } from "./canvas-interactions/review-overlay-interaction";
+import { animateReviewReveal } from "./canvas-interactions/review-reveal";
 import {
   canvasPrimitiveReactStyle,
   canvasVectorPaint,
@@ -11090,72 +11091,36 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     [canvasZoom, chromeInsetLeft, chromeInsetRight, releaseWidgetFit],
   );
 
-  const reviewRevealFrameRef = useRef<number | null>(null);
+  const reviewRevealCancelRef = useRef<(() => void) | null>(null);
   const panBoardReviewBy = useCallback(
     (overflow: Point) => {
-      if (reviewRevealFrameRef.current !== null) {
-        window.cancelAnimationFrame(reviewRevealFrameRef.current);
-        reviewRevealFrameRef.current = null;
-      }
-      const from = panRef.current;
-      const to = { x: from.x - overflow.x, y: from.y - overflow.y };
       const surface = surfaceRef.current;
-      const duration =
-        surface &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? Number.parseFloat(
-              window.getComputedStyle(surface).getPropertyValue("--duration-3"),
-            )
-          : 0;
+      if (!surface) return;
+      reviewRevealCancelRef.current?.();
       releaseWidgetFit();
-      const finish = () => {
-        reviewRevealFrameRef.current = null;
-        lineupRecenterCameraRef.current = {
-          ...panRef.current,
-          zoom: canvasZoom,
-        };
-        setPan(panRef.current);
-        scheduleViewCommitRef.current();
-      };
-      if (!(duration > 0)) {
-        panRef.current = to;
-        applyViewToDomRef.current();
-        finish();
-        return;
-      }
-      const start = performance.now();
-      let last = from;
-      const step = (now: number) => {
-        if (panRef.current.x !== last.x || panRef.current.y !== last.y) {
-          finish();
-          return;
-        }
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - (1 - t) ** 3;
-        last = {
-          x: from.x + (to.x - from.x) * eased,
-          y: from.y + (to.y - from.y) * eased,
-        };
-        panRef.current = last;
-        applyViewToDomRef.current();
-        if (t < 1) {
-          reviewRevealFrameRef.current = window.requestAnimationFrame(step);
-        } else {
-          finish();
-        }
-      };
-      reviewRevealFrameRef.current = window.requestAnimationFrame(step);
+      const from = panRef.current;
+      reviewRevealCancelRef.current = animateReviewReveal(
+        surface,
+        () => panRef.current,
+        (next) => {
+          panRef.current = next;
+          applyViewToDomRef.current();
+        },
+        { x: from.x - overflow.x, y: from.y - overflow.y },
+        () => {
+          reviewRevealCancelRef.current = null;
+          lineupRecenterCameraRef.current = {
+            ...panRef.current,
+            zoom: canvasZoom,
+          };
+          setPan(panRef.current);
+          scheduleViewCommitRef.current();
+        },
+      );
     },
     [canvasZoom, releaseWidgetFit],
   );
-  useEffect(
-    () => () => {
-      if (reviewRevealFrameRef.current !== null) {
-        window.cancelAnimationFrame(reviewRevealFrameRef.current);
-      }
-    },
-    [],
-  );
+  useEffect(() => () => reviewRevealCancelRef.current?.(), []);
   const panBoardReviewByRef = useRef(panBoardReviewBy);
   panBoardReviewByRef.current = panBoardReviewBy;
   const panReviewToReveal = useCallback(
