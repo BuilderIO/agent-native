@@ -223,7 +223,7 @@ describe("design image generation instructions", () => {
     ["agent chat system prompt", agentChatSource],
     ["design-generation skill imagery section", skillImagery],
   ])("keeps discovery, fallback, and placement rules in the %s", (_s, text) => {
-    expect(text).toContain("discover one with");
+    expect(text).toContain("discover one with tool-search");
     expect(text).toMatch(
       /only (say|report) image generation (is )?unavailable if\s+neither/i,
     );
