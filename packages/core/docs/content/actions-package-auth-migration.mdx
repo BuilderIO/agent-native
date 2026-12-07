@@ -26,7 +26,7 @@ Export `createContext` and a typed action builder via `createActionBuilder<AppCo
             code: `// actions/context.ts
 import { auth } from "@clerk/nextjs/server";
 import { createActionBuilder, type ActionContextInput } from "@agent-native/actions";
-import { verifyApiKey } from "@/lib/api-keys";\n
+import { verifyApiKey } from "../lib/api-keys";\n
 export async function createContext({ caller, headers }: ActionContextInput) {
   if (caller === "cli") {
     const devUserId =
@@ -58,14 +58,27 @@ export const defineAppAction = createActionBuilder<AppContext>();`,
             language: "ts",
             code: `// actions/context.ts
 import { createActionBuilder, type ActionContextInput } from "@agent-native/actions";
-import { auth } from "@/lib/auth";\n
+import { auth, usesApiKey } from "../lib/auth";\n
 export async function createContext({ caller, headers }: ActionContextInput) {
+  // The local CLI sends no cookies or headers. Outside production, run it as a dev user.
+  if (caller === "cli") {
+    const devUserId =
+      process.env.NODE_ENV !== "production" ? process.env.DEV_USER_ID : undefined;
+    return {
+      caller,
+      user: devUserId ? { id: devUserId } : null,
+      orgId: null,
+      authMethod: devUserId ? ("cli" as const) : null,
+    };
+  }
   // A wrong or rate-limited API key makes getSession throw; count it as signed out.
   const session = await auth.api.getSession({ headers }).catch(() => null);
   return {
     caller,
     user: session?.user ?? null,
     orgId: session?.session.activeOrganizationId ?? null,
+    // With enableSessionForAPIKeys, a key and a browser session look alike; the header tells them apart.
+    authMethod: !session ? null : usesApiKey(headers) ? ("api-key" as const) : ("session" as const),
   };
 }\n
 export type AppContext = Awaited<ReturnType<typeof createContext>>;
@@ -85,7 +98,7 @@ export const defineAppAction = createActionBuilder<AppContext>();`,
             language: "ts",
             code: `// actions/context.ts
 import { createActionBuilder, type ActionContextInput } from "@agent-native/actions";
-import { createServerClient } from "@/lib/supabase-server";\n
+import { createServerClient } from "../lib/supabase-server";\n
 export async function createContext({ caller, request }: ActionContextInput) {
   const supabase = await createServerClient(request);
   const { data } = await supabase.auth.getUser();
@@ -102,7 +115,7 @@ export const defineAppAction = createActionBuilder<AppContext>();`,
 
 ### API Keys for Claude Code and Scripts {#api-keys}
 
-Browsers send your session cookie, but Claude Code (`claude mcp add --header`) and the CLI (`--token`) send an API key as `Authorization: Bearer <key>`. Your context has to accept both. With Better Auth, add the API-key plugin (`pnpm add @better-auth/api-key`, then migrate again for its `apikey` table) and change three of its defaults:
+Browsers send your session cookie, but Claude Code (`claude mcp add --header`) and the CLI (`--token`) send an API key as `Authorization: Bearer <key>`. Your context has to accept both. With Better Auth, add the API-key plugin (`pnpm add @better-auth/api-key`) and change three of its defaults:
 
 ```ts
 // lib/auth.ts
@@ -122,13 +135,27 @@ export const auth = betterAuth({
     }),
   ],
 });
+
+/** True when a request signed in with an API key rather than a browser session. */
+export const usesApiKey = (headers: Headers) => bearer(headers) !== null;
+```
+
+Then migrate again for the plugin's `apikey` table. With Better Auth's built-in database adapter, that's `npx auth@latest migrate` (Better Auth 1.7's CLI is the `auth` package, not `@better-auth/cli`); with Prisma or Drizzle, run `npx auth@latest generate` and your ORM's migration. A seed script can run the same migration in code with `getMigrations` from `better-auth/db/migration`:
+
+```ts
+import { getMigrations } from "better-auth/db/migration";
+import { auth } from "../lib/auth";
+
+const { runMigrations } = await getMigrations(auth.options);
+await runMigrations();
 ```
 
 - **The plugin reads keys from an `x-api-key` header by default.** `customAPIKeyGetter` reads the Bearer header that Claude Code and the CLI send.
 - **Its default rate limit is 10 requests per key per day.** One Claude Code question that lists, adds and lists again can use most of that. Each key stores its limit when it's made, so set yours before you make keys.
 - **A wrong key makes `getSession` throw**, which the actions package returns as a 500 (`Internal action error.`). The `.catch(() => null)` in the recipe above turns it into a signed-out caller.
+- **A key and a browser session look the same in `ctx`.** `enableSessionForAPIKeys` gives a key its owner's session, so `getSession` can't tell you whether a person or an agent is calling. The recipe above reads the `Authorization` header itself and sets `ctx.authMethod`. You need that to let a person's click approve an action that an agent's key can't (see [Approving actions](#approvals)).
 
-A signed-in user makes a key with `POST /api/auth/api-key/create`, which returns it once, as `key`. Pass it to Claude Code with `--header "Authorization: Bearer $MY_APP_API_KEY"` and to the CLI with `--token`.
+A signed-in user makes a key with `POST /api/auth/api-key/create`, which returns it once, as `key`. A script or seed on the server can make one for any user with `auth.api.createApiKey({ body: { name, userId } })`, which returns the same `key`. Pass it to Claude Code with `--header "Authorization: Bearer $MY_APP_API_KEY"` and to the CLI with `--token`.
 
 ## 2. Authorization, Approvals & Structured Errors {#errors}
 
@@ -166,9 +193,42 @@ export default defineAppAction({
 });
 ```
 
-- **UI callers** receive HTTP `404` and read a display-safe message with `actionErrorMessage(err)`.
+- **UI callers** receive HTTP `404` and read a display-safe message with `actionErrorMessage(err)`. It returns `string | undefined` (`undefined` for network errors and 5xx responses), so give it a fallback: `actionErrorMessage(err) ?? "Something went wrong."`.
 - **MCP and agent callers** receive `isError: true` with `errorCode: "not_found"` and `details`.
 - **Post-commit failures** (for example, `outputSchema` failing after `run()` already wrote) throw `ActionPostCommitError` with `committed: true` so callers avoid blind retries.
+
+### Approving Actions {#approvals}
+
+An action with `needsApproval` runs only once its call is approved. Every other call gets a 403 with `errorCode: "approval_required"`. Who can approve depends on whether your registry has a `verifyApproval` function:
+
+- **Without one**, only the local CLI (`--approved`, or answering `y` at its prompt) and your own server code (`actions.call(name, input, { approved: true })`) can approve. Every HTTP, UI, form-action and MCP call is refused, including a button in your own app.
+- **With one**, `verifyApproval({ actionName, input, ctx, caller, approvalToken })` decides every approval, and its answer is final for all callers. The UI sends `approvalToken` in an `X-Action-Approval` header: pass it to `useActionMutation(name, { approvalToken })`, to `callAction(name, input, { approvalToken })`, or to `runFormAction(actions, name, formData, { approvalToken })`.
+
+What a token proves is up to your verifier. A fixed value only says the request came from your UI code. Pair it with `caller === "http"` and a browser session, as below (using `ctx.authMethod` from the Better Auth context above), so an agent's API key can't send the same header. For a stronger check, have the server issue a signed token for one action and input after the person confirms, and verify that signature.
+
+Codegen copies only `createContext` from `actions/context.ts` into `.generated/actions.ts`, so build the registry your routes use from the generated actions:
+
+```ts
+// lib/actions-registry.ts
+import { createActions } from "@agent-native/actions";
+import { actions as generated } from "../.generated/actions";
+import { createContext } from "../actions/context";
+
+export const actions = createActions({
+  actions: generated.actions,
+  createContext,
+  // A signed-in person confirming in the UI; never an API key or MCP.
+  verifyApproval: ({ caller, ctx, approvalToken }) =>
+    caller === "http" &&
+    ctx.authMethod === "session" &&
+    approvalToken === "confirmed-in-ui",
+});
+```
+
+Pass this `actions` to `createNextHandler()` (or your framework's handler), `callNextAction()` and `runFormAction()`. The typed hooks keep using `AppActions` from `.generated/actions`, and `middleware`, `onError` and `onAfterMutate` go here too. Server Actions reach the verifier as `caller: "server"`, so if a form approves through `runFormAction()`, accept that caller as well.
+
+- **The CLI's `--approved` stops working under a verifier.** The verifier never sees the flag or the prompt's answer, so a registry with one refuses the CLI too, unless the verifier approves `caller: "cli"` outright. Keep the local CLI on its default scan of `actions/`, which builds a registry without a verifier, rather than pointing `--registry` at this file. `--approved` also doesn't travel with `--remote`: a remote call reaches your verifier as `caller: "http"` with no token.
+- **MCP calls carry no approval.** The MCP tool call has nowhere to put a token, so your verifier sees `caller: "mcp"` and no `approvalToken`. An agent gets `isError: true`, `errorCode: "approval_required"` and the message `Action "<name>" requires explicit human approval before executing.`, with the action and its input in `details`. It should tell the person what it wanted to run, with which input, and where to approve it. Say where in the server's `mcp: { instructions }` (for example, "Flag changes need a person's approval on the Flags page") or in the action's `description`.
 
 <Callout tone="warning">
 
@@ -184,7 +244,7 @@ Mount `@agent-native/actions` alongside existing REST routes, tRPC routers, or S
 
 ### Initialize in the existing repo
 
-Run `npx @agent-native/actions init` and wire `actions/context.ts` to your current auth helper.
+Run `npx @agent-native/actions init` (if it prints nothing, see [Quickstart → If the CLI prints nothing](/docs/actions-package-quickstart#cli-no-output)) and wire `actions/context.ts` to your current auth helper.
 
 ### Move one resource slice into `actions/`
 

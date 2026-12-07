@@ -47,13 +47,15 @@ export default defineAppAction({
 - **Use relative imports in actions:** The CLI and the stdio MCP server load actions with Node, outside the framework, and don't resolve tsconfig path aliases such as `@/`. That covers every file an action imports, not only the action file. If the app already uses aliases throughout, call actions through the HTTP endpoint (or the CLI's `--remote`) instead of the local CLI.
 - **Use the context's builder everywhere:** Once `actions/context.ts` exists, define every action with the builder it exports (`defineAppAction`). An action defined with plain `defineAction` drops the typed client back to untyped.
 - **Enforce auth in `authorize(input, ctx)`:** Never trust UI hiding. Check `ctx` (resolved once in `actions/context.ts`) inside `authorize(input, ctx)` so HTTP, CLI, MCP, and AI callers all go through the same check.
-- **Gate sensitive writes with `needsApproval`:** For destructive, irreversible, or high-value mutations (deleting data, issuing refunds, sending external emails), set `needsApproval: true` or `needsApproval: (input, ctx) => ...` and `destructive: true`.
+- **Gate sensitive writes with `needsApproval`:** For destructive, irreversible, or high-value mutations (deleting data, issuing refunds, sending external emails), set `needsApproval: true` or `needsApproval: (input, ctx) => ...` and `destructive: true`. Without a `verifyApproval` on the registry, only the local CLI (`--approved`) can approve, so a UI button for that action always gets 403 `approval_required`. To let a person approve in the UI, add a `verifyApproval` that accepts the UI's `approvalToken` only from a browser session, never an API key (see the docs' "Approving actions"). A registry with a verifier ignores `--approved`, so leave the CLI on its default scan of `actions/`.
+- **When you get `approval_required` yourself:** Over MCP there's no way to approve. Tell the user what you wanted to run, with which input, and where a person approves it. Only add `--approved` to a CLI call after the user says yes to that exact call.
+- **Numbers in GET query strings:** Plain query values arrive as strings (only `true`/`false` are converted), so `?limit=5` fails `z.number()`. The UI hooks send `?input=<JSON>` and keep types; for hand-written URLs, use `z.coerce.number()` or the `input` parameter.
 - **Throw structured errors with `fail()` or `defineActionErrors()`:** Never throw bare strings or swallow errors into fake empty results. Use `fail("Invoice not found", { statusCode: 404, errorCode: "not_found" })`.
 - **Hide internal-only actions from external agents when needed:** Set `mcpTool: false` (or `agentTool: false`) on UI-only or internal admin operations.
 
 ## Wiring the Framework
 
-Add the one line `init` prints (the Vite plugin, the Next.js `withAgentNativeActions()` wrapper, or the Nuxt module) to the config file the app already has. Never replace the config file with an example from the docs: starters keep adapters and options there that the examples leave out.
+Make the change `init`'s `Next step:` names (the Vite plugin, the Next.js `withAgentNativeActions()` wrapper, or the Nuxt module) in the config file the app already has; it names the change but doesn't print the code, so take the import and exact form from the framework's docs page. Never replace the config file with an example from the docs: starters keep adapters and options there that the examples leave out.
 
 ## Calling Actions from UI Code
 
@@ -100,3 +102,4 @@ After adding or changing actions:
    pnpm action <action-name> --help
    pnpm action <action-name> '{"key":"value"}'
    ```
+3. If `pnpm action --list` or `npx @agent-native/actions generate` exits 0 and prints nothing, the package manager's bin link is hiding the CLI. Don't read that as success: add `scripts/actions-cli.mjs` that calls `runActionCli(process.argv.slice(2))` from `@agent-native/actions/cli` and exits with its code, and set `"action": "node scripts/actions-cli.mjs"`.

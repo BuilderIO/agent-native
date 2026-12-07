@@ -68,12 +68,26 @@ npx @agent-native/actions skill`,
 
 `init` inspects `package.json`, installs `.agents/skills/agent-native-actions/SKILL.md`, creates `actions/hello.ts`, generates `.generated/actions.ts` and `.generated/action-types.d.ts`, adds `"action": "actions"` to `scripts`, and scaffolds the catch-all route for your stack:
 
-- **Next.js:** creates `app/api/agent-native/[...path]/route.ts` and prints the 1-line `withAgentNativeActions()` wrapper to add to `next.config.ts`.
-- **Vite (React, SolidJS, Vue, Svelte):** prints the 1-line `agentNativeActionsPlugin()` entry to add to `vite.config.ts`.
-- **Nuxt / SvelteKit:** creates the catch-all server handler and prints the 1-line `nuxt.config.ts` or `vite.config.ts` plugin entry.
+- **Next.js:** creates `app/api/agent-native/[...path]/route.ts`, then prints a `Next step:` telling you to wrap `next.config.ts` with `withAgentNativeActions()` from `@agent-native/actions/next/config`.
+- **Vite (React, SolidJS, Vue, Svelte):** prints a `Next step:` telling you to add `agentNativeActionsPlugin()` from `@agent-native/actions/vite` to `vite.config.ts`.
+- **Nuxt / SvelteKit:** creates the catch-all server handler and prints a `Next step:` naming the `nuxt.config.ts` module or `vite.config.ts` plugin to add.
 - **Plain Node / TypeScript:** creates `actions/hello.ts` and `.generated/actions.ts` with no web server required.
 
-Add the line `init` prints to the config file you already have. Don't paste a whole config file from these docs over yours: starters keep adapters and options there that the examples leave out, and each framework's page says what to keep.
+`init` names the change but doesn't print the code. Make it in the config file you already have, using your framework's page for the import and exact form (in Next.js, `const nextConfig: NextConfig = {…}` has to become `satisfies NextConfig`). Don't paste a whole config file from these docs over yours: starters keep adapters and options there that the examples leave out, and each framework's page says what to keep.
+
+### If the CLI prints nothing {#cli-no-output}
+
+In `@agent-native/actions` 0.1.4, the `actions` command can exit 0 without doing anything when a package manager starts it through a link: `npx` and npm scripts (on macOS and Linux), and pnpm after a lockfile install (a fresh clone, CI, or a deploy). `init`, `--list`, `generate`, `mcp` and every action then print nothing, and scripts read the exit code as success. Calling the exported runner avoids it. Add this file:
+
+```js
+// scripts/actions-cli.mjs
+import { runActionCli } from "@agent-native/actions/cli";
+
+const code = await runActionCli(process.argv.slice(2));
+if (code !== 0) process.exit(code);
+```
+
+Set `"action": "node scripts/actions-cli.mjs"` in `package.json` scripts, and run `node scripts/actions-cli.mjs init` if `init` printed nothing (it keeps an `action` script that's already there). Keep the file `.mjs`: `@agent-native/actions/cli` ships no type declarations. Every `pnpm action` command on these pages then works, and `node scripts/actions-cli.mjs` stands in for `npx @agent-native/actions`.
 
 `actions/hello.ts` has no auth check, and MCP clients list it as a tool. Keep it as a smoke test (`pnpm action hello`), but delete it or give it a check before you deploy.
 
@@ -127,6 +141,8 @@ The Vite plugin, SvelteKit and Next.js write two files when the dev server start
 
 - `.generated/actions.ts` — static registry (`actions`) and `AppActions` type for typed client factories (`createActionHooks<AppActions>()`).
 - `.generated/action-types.d.ts` — declarations meant to type the default hook imports. They don't reach the hooks yet, so a misspelled action name still type-checks with the default imports. Use a typed hooks module (below).
+
+`tsc` needs these files before the dev server or a build has written them, so either commit `.generated/`, or ignore it and run `generate` before `tsc` in CI. If you commit it, run `generate` after pulling or copying the project, because a stale copy lists the old actions and fails the type check on the new ones.
 
 ## 3. Call Your Actions {#call-everywhere}
 
@@ -185,7 +201,7 @@ Mutations invalidate active queries by default. Pass `invalidate: ["list-todos"]
 
 ### CLI {#call-from-cli}
 
-After `init` adds `"action": "actions"` to `package.json` (or invoke `npx @agent-native/actions` directly):
+`init` adds `"action": "actions"` to `package.json` scripts. If `pnpm action --list` prints nothing, point that script at the runner in [If the CLI prints nothing](#cli-no-output).
 
 ```bash
 pnpm action --list
@@ -211,6 +227,13 @@ curl -X POST http://localhost:3000/api/agent-native/actions/create-todo \
   -d '{"title":"Ship docs"}'
 ```
 
+A GET action reads its input from the query string, and only `"true"` and `"false"` become booleans. Every other value stays a string, and a repeated key becomes an array, so `?limit=5` fails a `z.number()` field with a 400. Use `z.coerce.number()` for numbers you want in plain query strings, or send the whole input as JSON in one `input` parameter, the way the UI hooks do (other parameters are then ignored):
+
+```bash
+curl -G http://localhost:3000/api/agent-native/actions/list-todos \
+  --data-urlencode 'input={"done":false}'
+```
+
 ### MCP {#call-from-mcp}
 
 When mounted on a web server, Streamable HTTP MCP is served at `/api/agent-native/mcp`. To add it to Claude Code, run this from your project folder:
@@ -221,7 +244,7 @@ claude mcp add --transport http my-app http://localhost:3000/api/agent-native/mc
 
 Once the server requires auth (step 4), add the key as a header: `--header "Authorization: Bearer $MY_APP_API_KEY"`. Don't combine a literal key with `--scope project`, which writes it into `.mcp.json` in plain text. In `.mcp.json`, write `"Authorization": "Bearer ${MY_APP_API_KEY}"` and Claude Code fills it in from your environment. Without the header, Claude Code takes the 401 as a cue to sign in with OAuth, and its error suggests the URL is wrong; the fix is the header.
 
-For local CLI/MCP usage without a web server, connect over `stdio`. It loads your actions the way the CLI does, so the same path-alias rule applies, and with an in-memory store it won't see the dev server's data:
+For local CLI/MCP usage without a web server, connect over `stdio`. It loads your actions the way the CLI does, so the same path-alias rule applies, and with an in-memory store it won't see the dev server's data. If the CLI prints nothing for you, use `"command": "node", "args": ["scripts/actions-cli.mjs", "mcp"]` instead (see [If the CLI prints nothing](#cli-no-output)):
 
 ```json
 {
