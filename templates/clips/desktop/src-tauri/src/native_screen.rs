@@ -839,6 +839,19 @@ struct CameraBubbleAlignment {
     generation: u64,
 }
 
+fn camera_bubble_capture_bounds(
+    target_position: (i32, i32),
+    target_size: (u32, u32),
+    bubble_size: (u32, u32),
+    inset: i32,
+) -> Option<((i32, i32), (i32, i32))> {
+    let min_x = target_position.0 + inset;
+    let min_y = target_position.1 + inset;
+    let max_x = target_position.0 + target_size.0 as i32 - bubble_size.0 as i32 - inset;
+    let max_y = target_position.1 + target_size.1 as i32 - bubble_size.1 as i32 - inset;
+    (max_x >= min_x && max_y >= min_y).then_some(((min_x, min_y), (max_x, max_y)))
+}
+
 #[cfg(target_os = "macos")]
 fn should_auto_align_camera_bubble(
     current_position: (i32, i32),
@@ -848,8 +861,29 @@ fn should_auto_align_camera_bubble(
     !already_inside || previous_aligned_position == Some(current_position)
 }
 
-#[cfg(all(test, target_os = "macos"))]
+#[cfg(test)]
 mod camera_bubble_alignment_tests {
+    use super::camera_bubble_capture_bounds;
+
+    #[test]
+    fn places_the_bubble_inside_a_selected_monitor_with_a_negative_origin() {
+        assert_eq!(
+            camera_bubble_capture_bounds((-1920, 0), (1920, 1080), (200, 200), 12),
+            Some(((-1908, 12), (-212, 868))),
+        );
+    }
+
+    #[test]
+    fn refuses_a_monitor_too_small_for_the_camera_bubble() {
+        assert_eq!(
+            camera_bubble_capture_bounds((0, 0), (220, 220), (200, 200), 12),
+            None,
+        );
+    }
+}
+
+#[cfg(all(test, target_os = "macos"))]
+mod camera_bubble_alignment_policy_tests {
     use super::should_auto_align_camera_bubble;
 
     #[test]
@@ -3010,10 +3044,10 @@ fn spawn_selected_window_camera_capture_tracker(
 }
 
 #[cfg(target_os = "macos")]
-fn monitor_origin_and_scale_for_display_id(
+fn monitor_geometry_for_display_id(
     app: &AppHandle,
     display_id: u32,
-) -> Option<(i32, i32, f64)> {
+) -> Option<(i32, i32, u32, u32, f64)> {
     let popover = app.get_webview_window("popover")?;
     popover
         .available_monitors()
@@ -3026,7 +3060,7 @@ fn monitor_origin_and_scale_for_display_id(
             let center_x = position.x as f64 + size.width as f64 / 2.0;
             let center_y = position.y as f64 + size.height as f64 / 2.0;
             (cg_display_id_at_physical_point(center_x, center_y, scale) == Some(display_id))
-                .then_some((position.x, position.y, scale))
+                .then_some((position.x, position.y, size.width, size.height, scale))
         })
 }
 
@@ -3143,7 +3177,7 @@ fn align_camera_bubble_to_selected_window_inner(
     let display_frame = display.frame();
     let source_rect = window_capture_rect(target.frame(), display_frame)?;
     let display_id = display.display_id();
-    let (monitor_x, monitor_y, scale) = monitor_origin_and_scale_for_display_id(app, display_id)
+    let (monitor_x, monitor_y, _, _, scale) = monitor_geometry_for_display_id(app, display_id)
         .ok_or_else(|| "The selected window's display is unavailable.".to_string())?;
     let current_position = bubble
         .outer_position()
@@ -3153,16 +3187,16 @@ fn align_camera_bubble_to_selected_window_inner(
         .map_err(|error| format!("read Clips camera size: {error}"))?;
     let target_x = monitor_x + (source_rect.x * scale).round() as i32;
     let target_y = monitor_y + (source_rect.y * scale).round() as i32;
-    let target_width = (source_rect.width * scale).round() as i32;
-    let target_height = (source_rect.height * scale).round() as i32;
-    let inset = (12.0 * scale).round() as i32;
-    let min_x = target_x + inset;
-    let min_y = target_y + inset;
-    let max_x = target_x + target_width - bubble_size.width as i32 - inset;
-    let max_y = target_y + target_height - bubble_size.height as i32 - inset;
-    if max_x < min_x || max_y < min_y {
+    let target_width = (source_rect.width * scale).round() as u32;
+    let target_height = (source_rect.height * scale).round() as u32;
+    let Some(((min_x, min_y), (max_x, max_y))) = camera_bubble_capture_bounds(
+        (target_x, target_y),
+        (target_width, target_height),
+        (bubble_size.width, bubble_size.height),
+        (12.0 * scale).round() as i32,
+    ) else {
         return Err("The selected window is too small to include the Clips camera.".into());
-    }
+    };
 
     let already_inside = current_position.x >= min_x
         && current_position.x <= max_x
@@ -3205,6 +3239,99 @@ fn align_camera_bubble_to_selected_window_inner(
         generation,
     });
     Ok(content)
+}
+
+#[cfg(target_os = "macos")]
+fn align_camera_bubble_to_selected_display(
+    app: &AppHandle,
+    state: &NativeFullscreenRecordingState,
+    target_display_id: Option<u32>,
+    generation: u64,
+) -> Result<(), String> {
+    let content = SCShareableContent::get()
+        .map_err(|error| format!("shareable content lookup failed: {error:?}"))?;
+    let _geometry_operation = state
+        .camera_geometry_operation
+        .lock()
+        .map_err(|error| format!("camera geometry lock failed: {error}"))?;
+    invalidate_camera_capture_restore_retry(state);
+    let displays = content.displays();
+    let display = select_capture_display(
+        &displays,
+        |display| display.display_id(),
+        target_display_id,
+        false,
+    )?;
+    let display_id = display.display_id();
+    let (target_x, target_y, target_width, target_height, scale) =
+        monitor_geometry_for_display_id(app, display_id)
+            .ok_or_else(|| "The selected display is unavailable.".to_string())?;
+    let bubble = app
+        .get_webview_window("bubble")
+        .ok_or_else(|| "The Clips camera preview is unavailable for this recording.".to_string())?;
+    {
+        let mut capture_override = state
+            .camera_bubble_capture_override
+            .lock()
+            .map_err(|error| format!("camera capture state lock failed: {error}"))?;
+        if *capture_override != Some(generation) {
+            *capture_override = Some(generation);
+            crate::util::set_window_capture_excluded_and_wait(&bubble, false)?;
+        }
+    }
+
+    let current_position = bubble
+        .outer_position()
+        .map_err(|error| format!("read Clips camera position: {error}"))?;
+    let bubble_size = bubble
+        .outer_size()
+        .map_err(|error| format!("read Clips camera size: {error}"))?;
+    let Some(((min_x, min_y), (max_x, max_y))) = camera_bubble_capture_bounds(
+        (target_x, target_y),
+        (target_width, target_height),
+        (bubble_size.width, bubble_size.height),
+        (12.0 * scale).round() as i32,
+    ) else {
+        return Err("The selected display is too small to include the Clips camera.".into());
+    };
+    let already_inside = current_position.x >= min_x
+        && current_position.x <= max_x
+        && current_position.y >= min_y
+        && current_position.y <= max_y;
+    let current_position = (current_position.x, current_position.y);
+    let mut alignment = state
+        .camera_bubble_alignment
+        .lock()
+        .map_err(|error| format!("camera alignment state lock failed: {error}"))?;
+    let previous_alignment = *alignment;
+    if !should_auto_align_camera_bubble(
+        current_position,
+        previous_alignment.map(|previous| previous.aligned_position),
+        already_inside,
+    ) {
+        *alignment = None;
+        return Ok(());
+    }
+
+    let aligned_position = (min_x, max_y);
+    let original_position = previous_alignment
+        .filter(|previous| current_position == previous.aligned_position)
+        .map(|previous| previous.original_position)
+        .unwrap_or(current_position);
+    if current_position != aligned_position {
+        bubble
+            .set_position(PhysicalPosition::new(
+                aligned_position.0,
+                aligned_position.1,
+            ))
+            .map_err(|error| format!("position Clips camera over selected display: {error}"))?;
+    }
+    *alignment = Some(CameraBubbleAlignment {
+        original_position,
+        aligned_position,
+        generation,
+    });
+    Ok(())
 }
 
 #[cfg(target_os = "macos")]
@@ -3446,16 +3573,26 @@ fn start_native_session_locked(
     let alignment_generation =
         expected_generation.unwrap_or_else(|| state.warm_generation.load(Ordering::SeqCst));
     if include_camera_overlay {
-        if let Some(target_window_id) = target_window_id {
-            if let Err(error) = align_camera_bubble_to_selected_window(
+        let alignment = if let Some(target_window_id) = target_window_id {
+            align_camera_bubble_to_selected_window(
                 app,
                 state,
                 target_window_id,
                 alignment_generation,
-            ) {
-                restore_camera_bubble_alignment(app, state, Some(alignment_generation));
-                return Err(error);
-            }
+            )
+        } else if capture_region.is_none() {
+            align_camera_bubble_to_selected_display(
+                app,
+                state,
+                required_display_id.or_else(|| tray_display_id(app)),
+                alignment_generation,
+            )
+        } else {
+            Ok(())
+        };
+        if let Err(error) = alignment {
+            restore_camera_bubble_alignment(app, state, Some(alignment_generation));
+            return Err(error);
         }
     }
     let has_specific_mic = mic_device_id
