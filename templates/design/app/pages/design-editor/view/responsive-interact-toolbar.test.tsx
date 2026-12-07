@@ -165,7 +165,6 @@ describe("renderInteractBrowserControls", () => {
     expect(args.editorModes.handleScreenReload).toHaveBeenCalledTimes(1);
   });
 
-  // oracle-change: the Format row is gone; picking a device kind in the Screen row is what leaves Responsive
   it("reads the pane's rendered size on the device button, not the device's, and wires the device kinds", async () => {
     const args = makeArgs();
     const host = await mount(renderInteractBrowserControls(asArgs(args)));

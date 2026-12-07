@@ -211,7 +211,6 @@ describe("InteractDevicePanel", () => {
     );
   });
 
-  // oracle-change: the Format row is gone; Responsive is the first choice of the Screen row, before the device kinds
   it("leads the Screen row with Responsive, on in Responsive, and reports either pick", async () => {
     const { panel, onFormatChange, onDeviceChange } = await openPanel({
       format: "responsive",
@@ -335,7 +334,6 @@ describe("InteractDevicePanel", () => {
     expect(onDeviceChange).toHaveBeenCalledWith("iPhone 17 Pro Max");
   });
 
-  // oracle-change: Rotate turns the iPad, so its dropdown lists one orientation and is hidden like any kind with one preset
   it("shows the preset dropdown only in Fixed, and not for a kind with one preset per orientation", async () => {
     let { panel } = await openPanel({ format: "responsive" });
     expect(presetTrigger(panel)).toBeNull();
@@ -392,7 +390,6 @@ describe("InteractDevicePanel", () => {
     ).toEqual([]);
   });
 
-  // oracle-change: System is gone from the Theme row; the row starts on the scheme the app shows as authored
   it("ends with a Theme row of Light and Dark, the shown scheme on, and reports a pick", async () => {
     const onChange = vi.fn();
     const { panel } = await openPanel({

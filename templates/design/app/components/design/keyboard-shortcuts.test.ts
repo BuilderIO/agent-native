@@ -125,7 +125,6 @@ describe("shortcut sections", () => {
     ]);
   });
 
-  // oracle-change: held keys such as Hold ⌥ to show source are listed beside the bound shortcuts
   it("lists each Design shortcut exactly once across sections", () => {
     const ids = buildShortcutSections({
       query: "",

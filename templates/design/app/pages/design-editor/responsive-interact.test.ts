@@ -1,5 +1,3 @@
-// oracle-change(templates/design/app/components/design/editor/InteractZoomControl.test.tsx): the Interact zoom menu is removed because the preview always fits
-// oracle-change(templates/design/app/pages/design-editor/interact-zoom.test.ts): the zoom choices went with the Interact zoom menu; the fit zoom is covered by computeInteractZoomToFit here
 import { describe, expect, it } from "vitest";
 
 import {
@@ -137,7 +135,6 @@ describe("Interact device choices", () => {
 describe("Interact format", () => {
   const available = { width: 1104, height: 848 };
 
-  // oracle-change: Responsive is the default and fills the space for every device kind; a device kind in the Screen row is what picks Fixed
   it("defaults to Responsive, and uses the device's exact size in Fixed", () => {
     expect(DEFAULT_INTERACT_FORMAT).toBe("responsive");
     expect(

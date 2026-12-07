@@ -151,7 +151,6 @@ describe("KeyboardShortcutsDialog", () => {
       ).map((row) => row.dataset.shortcutId);
     expect(ids("tools")).not.toContain("rectangle");
     expect(ids("shape")).toContain("rectangle");
-    // oracle-change: held keys are listed beside the bound shortcuts
     // Every catalog shortcut is still reachable exactly once.
     const all = Array.from(
       document.querySelectorAll<HTMLElement>("[data-shortcut-id]"),
