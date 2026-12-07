@@ -58,10 +58,6 @@
     gap: var(--control-gap);
   }
 
-  .number-field-scrub-area:has(> label > svg) {
-    --_edge: calc((var(--_height) - var(--_icon)) / 2);
-  }
-
   @media (hover: hover) {
     .number-field-scrub-area:not([data-readonly]):hover {
       color: var(--fg-brand);
