@@ -279,7 +279,7 @@ export default defineAction({
         ),
       )
       .limit(1);
-    const existingBoardFile = boardFiles.at(0);
+    const existingBoardFile = boardFiles.length ? boardFiles[0] : undefined;
     const boardFileId = existingBoardFile?.id ?? reservationId;
     let outputFileCount = 0;
     if (!existingBoardFile && entries.length === 0) {

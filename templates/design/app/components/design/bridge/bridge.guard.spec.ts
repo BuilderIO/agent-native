@@ -8331,8 +8331,9 @@ it(
   },
 );
 
+// oracle-change: editing an authored ellipse preserves both axes so a one-pixel drag cannot move the handle by 50px.
 it(
-  "turns a lone elliptical oversized corner circular when an Alt drag edits it",
+  "keeps the oversized ellipse under the pointer during an Alt drag",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -8381,11 +8382,9 @@ it(
       const during = await handle.boundingBox();
       if (!during) throw new Error("nw radius handle disappeared during drag");
       expect(
-        Math.abs(
-          during.x +
-            during.width / 2 -
-            40 -
-            (during.y + during.height / 2 - 40),
+        Math.hypot(
+          during.x + during.width / 2 - (start.x - 1),
+          during.y + during.height / 2 - (start.y - 1),
         ),
       ).toBeLessThan(1.5);
       await page.mouse.up();
@@ -8395,7 +8394,7 @@ it(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange?.styles).toMatchObject({
-        borderTopLeftRadius: "99px",
+        borderTopLeftRadius: "149px 99px",
         borderTopRightRadius: "0px",
         borderBottomRightRadius: "0px",
         borderBottomLeftRadius: "0px",
@@ -8407,7 +8406,10 @@ it(
           computed: getComputedStyle(target).borderTopLeftRadius,
         };
       });
-      expect(persisted).toEqual({ inline: "99px", computed: "99px" });
+      expect(persisted).toEqual({
+        inline: "149px 99px",
+        computed: "149px 99px",
+      });
     } finally {
       await browser.close();
     }
@@ -8415,7 +8417,7 @@ it(
 );
 
 it(
-  "turns a lone elliptical oversized corner circular during a whole-shape drag",
+  "keeps the oversized ellipse under the pointer during a whole-shape drag",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -8459,11 +8461,9 @@ it(
       if (!duringBox)
         throw new Error("nw radius handle disappeared during drag");
       expect(
-        Math.abs(
-          duringBox.x +
-            duringBox.width / 2 -
-            40 -
-            (duringBox.y + duringBox.height / 2 - 40),
+        Math.hypot(
+          duringBox.x + duringBox.width / 2 - (start.x - 1),
+          duringBox.y + duringBox.height / 2 - (start.y - 1),
         ),
       ).toBeLessThan(1.5);
       await page.mouse.up();
@@ -8472,7 +8472,7 @@ it(
         (message) => message.type === "visual-style-change",
       );
       expect(styleChange?.styles).toMatchObject({
-        borderTopLeftRadius: "99px",
+        borderTopLeftRadius: "149px 99px",
         borderTopRightRadius: "0px",
         borderBottomRightRadius: "0px",
         borderBottomLeftRadius: "0px",

@@ -503,10 +503,12 @@ async function dragWidgetIntoFooter(page: Page, screenId: string) {
 
 /** Alt-drags Widget out of its screen onto empty board to the screen's left. */
 async function altDragWidgetOut(
-  page: Page,
+  app: App,
   screenId: string,
   card: { x: number; y: number },
 ) {
+  const { page } = app;
+  await selectWidget(app, screenId);
   const widget = await boxFor(page, screenId, "widget");
   await page.mouse.move(
     widget.x + widget.width / 2,
@@ -524,20 +526,19 @@ async function altDragWidgetOut(
   await page.keyboard.up("Alt");
 }
 
-/** Selects Widget and deletes it. A plain click stops at Main, so callers deep-select with Cmd/Ctrl held. */
-async function deleteWidget(app: App, screenId: string, held: string[]) {
+async function selectWidget(app: App, screenId: string) {
   const widget = await boxFor(app.page, screenId, "widget");
-  for (const key of held) await app.page.keyboard.down(key);
+  await app.page.keyboard.down("ControlOrMeta");
   await app.page.mouse.click(
     widget.x + widget.width / 2,
     widget.y + widget.height / 2,
   );
-  for (const key of held) await app.page.keyboard.up(key);
-  await expect
-    .poll(() => app.selectedLayers(), {
-      message: "the click selects Widget before Delete",
-    })
-    .toEqual(["Widget"]);
+  await app.page.keyboard.up("ControlOrMeta");
+  await expect.poll(() => app.selectedLayers()).toEqual(["Widget"]);
+}
+
+async function deleteWidget(app: App, screenId: string) {
+  await selectWidget(app, screenId);
   await app.page.keyboard.press("Delete");
 }
 
@@ -621,7 +622,7 @@ test.describe("canvas flash — transient capture, dark theme, multi-screen", ()
     expectOnlyChanged(seeded, await app.savedNodes(id), []);
     await capture(
       "alt-drag-out",
-      () => altDragWidgetOut(page, screenOneId, card),
+      () => altDragWidgetOut(app, screenOneId, card),
       2000,
     );
     expect(
@@ -743,7 +744,7 @@ test.describe("screen document flash — inside-iframe capture, dark theme", () 
     await capture("undo-redo", () => page.keyboard.press("ControlOrMeta+z"));
     expectOnlyChanged(seeded, await app.savedNodes(id), []);
     await capture("alt-drag-out", () =>
-      altDragWidgetOut(page, screenOneId, card),
+      altDragWidgetOut(app, screenOneId, card),
     );
     expect(
       namedNodes(await boardNodes(app, id), "Widget"),
@@ -760,9 +761,7 @@ test.describe("screen document flash — inside-iframe capture, dark theme", () 
     await capture("direct-interact-round-trip", () =>
       interactRoundTrip(page, screenOneId),
     );
-    await capture("delete-widget", () =>
-      deleteWidget(app, screenOneId, ["ControlOrMeta"]),
-    );
+    await capture("delete-widget", () => deleteWidget(app, screenOneId));
     expect(
       (await app.savedNodes(id)).has("widget"),
       "Delete removed Widget",
@@ -933,7 +932,7 @@ test.describe("script-bearing screen flash — Tailwind/Alpine CDN latency simul
     await capture("undo-2", () => page.keyboard.press("ControlOrMeta+z"));
     expectOnlyChanged(seeded, await app.savedNodes(id), []);
     await capture("alt-drag-out", () =>
-      altDragWidgetOut(page, screenOneId, card),
+      altDragWidgetOut(app, screenOneId, card),
     );
     expect(
       namedNodes(await boardNodes(app, id), "Widget"),
@@ -947,9 +946,7 @@ test.describe("script-bearing screen flash — Tailwind/Alpine CDN latency simul
       namedNodes(await boardNodes(app, id), "Widget"),
       "undo removed the copy",
     ).toEqual([]);
-    await capture("delete-widget", () =>
-      deleteWidget(app, screenOneId, ["ControlOrMeta"]),
-    );
+    await capture("delete-widget", () => deleteWidget(app, screenOneId));
     expect(
       (await app.savedNodes(id)).has("widget"),
       "Delete removed Widget",
