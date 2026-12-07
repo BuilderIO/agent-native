@@ -132,38 +132,41 @@ export function anchorLineupPanOnContent(args: {
 }): Point {
   const { pan, scale, viewport, frames } = args;
   if (!(scale > 0) || frames.length === 0) return pan;
-  const toCanvasX = (screenX: number) =>
-    (screenX - pan.x) / scale - SURFACE_PADDING;
-  const toCanvasY = (screenY: number) =>
-    (screenY - pan.y) / scale - SURFACE_PADDING;
-  const view = {
-    left: toCanvasX(viewport.insetLeft),
-    right: toCanvasX(viewport.width - viewport.insetRight),
-    top: toCanvasY(0),
-    bottom: toCanvasY(viewport.height),
-  };
-  const inView = frames.some(({ geometry: g }) => {
-    const box = getRotatedFrameAABB(g);
-    return (
-      box.left < view.right &&
-      box.left + box.width > view.left &&
-      box.top < view.bottom &&
-      box.top + box.height > view.top
-    );
-  });
-  if (inView) return pan;
   const boxes = frames.map(({ geometry }) => getRotatedFrameAABB(geometry));
+  const showsAFrame = (at: Point) => {
+    const toCanvasX = (screenX: number) =>
+      (screenX - at.x) / scale - SURFACE_PADDING;
+    const toCanvasY = (screenY: number) =>
+      (screenY - at.y) / scale - SURFACE_PADDING;
+    const left = toCanvasX(viewport.insetLeft);
+    const right = toCanvasX(viewport.width - viewport.insetRight);
+    const top = toCanvasY(0);
+    const bottom = toCanvasY(viewport.height);
+    return boxes.some(
+      (box) =>
+        box.left < right &&
+        box.left + box.width > left &&
+        box.top < bottom &&
+        box.top + box.height > top,
+    );
+  };
+  if (showsAFrame(pan)) return pan;
   const first = boxes.reduce((best, box) =>
     box.top < best.top || (box.top === best.top && box.left < best.left)
       ? box
       : best,
   );
+  const onFirstRow = {
+    x: pan.x,
+    y: LINEUP_FIT_GUTTER.y / 2 - (SURFACE_PADDING + first.top) * scale,
+  };
+  if (showsAFrame(onFirstRow)) return onFirstRow;
   return {
     x:
       viewport.insetLeft +
       LINEUP_FIT_GUTTER.x / 2 -
       (SURFACE_PADDING + first.left) * scale,
-    y: LINEUP_FIT_GUTTER.y / 2 - (SURFACE_PADDING + first.top) * scale,
+    y: onFirstRow.y,
   };
 }
 

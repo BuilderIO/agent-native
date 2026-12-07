@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { liveBenchLockHolder } from "./lib.ts";
+import { isSweepStyle, SWEEP_STYLES } from "./sweep-styles.ts";
 
 const { values } = parseArgs({
   options: {
@@ -49,11 +50,13 @@ if (!values["base-url"]) throw new Error("--base-url is required");
 if (!values.out) throw new Error("--out is required");
 const steps = (values.steps ?? "").split(",").filter(Boolean);
 if (!steps.length) throw new Error("--steps is required");
-if (NUMERIC_AXES.has(axis)) {
-  for (const step of steps) {
-    if (!Number.isFinite(Number(step)))
-      throw new Error(`--steps for ${axis} must be numbers, got ${step}`);
-  }
+for (const step of steps) {
+  if (NUMERIC_AXES.has(axis) && !Number.isFinite(Number(step)))
+    throw new Error(`--steps for ${axis} must be numbers, got ${step}`);
+  if (axis === "style" && !isSweepStyle(step))
+    throw new Error(
+      `--steps for style must be one of ${Object.keys(SWEEP_STYLES).join(", ")}, got ${step}`,
+    );
 }
 
 const untilBroken = values["until-broken"];
@@ -159,7 +162,11 @@ function summarize(runDir: string, exit: number): StepSummary {
       return row ? [row] : [];
     });
     const col = (k: string) => numbers(rows.map((r) => r[k]));
-    const ex = (k: string) => numbers(rows.map((r) => r.extra?.[k]));
+    const ex = (k: string) => {
+      const values = rows.map((r) => r.extra?.[k]);
+      const someRunUnreadable = values.includes(null);
+      return someRunUnreadable ? [] : numbers(values);
+    };
     perAction[name] = {
       n: rows.length,
       p50: r1(median(col("frameP50Ms"))),
@@ -254,9 +261,13 @@ for (let step = nextStep(); step !== undefined; step = nextStep()) {
     },
   );
   const generationFailed = generated.status !== 0;
+  const killedBy = generated.signal ? `killed by ${generated.signal}` : null;
+  const generationFailure = killedBy
+    ? `${SOURCE_GENERATION_FAILED} (${killedBy})`
+    : SOURCE_GENERATION_FAILED;
   if (generationFailed) {
     console.log(
-      `source generation failed for ${name} (${generated.error?.message ?? `exit ${generated.status}`})`,
+      `source generation failed for ${name} (${generated.error?.message ?? killedBy ?? `exit ${generated.status}`})`,
     );
     rmSync(source, { force: true });
   }
@@ -271,7 +282,7 @@ for (let step = nextStep(); step !== undefined; step = nextStep()) {
       exit: generated.status ?? -1,
       resultFolder: null,
       numbersValid: false,
-      reason: SOURCE_GENERATION_FAILED,
+      reason: generationFailure,
     };
   }
   for (let attempt = 1; !generationFailed && attempt <= 2; attempt += 1) {
@@ -321,7 +332,7 @@ for (let step = nextStep(); step !== undefined; step = nextStep()) {
   if (untilBroken && broken) {
     firstBroken = step;
     const reason = generationFailed
-      ? SOURCE_GENERATION_FAILED
+      ? generationFailure
       : result.crashed
         ? "renderer crash"
         : result.failures?.length

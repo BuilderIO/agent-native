@@ -393,11 +393,13 @@ export async function collectProcessMemory(page: Page): Promise<ProcessMemory> {
           ? null
           : frameInfo.total === 0
             ? "no screen iframes in the page"
-            : `all ${frameInfo.inProcess} screen iframes share the page renderer (same-origin live editors are not isolated), so their memory is in page, not screens`;
+            : heaps.length
+              ? `${heaps.length} out-of-process screen frames were read, but none of their marks resolved to a separate renderer in the trace`
+              : `all ${frameInfo.inProcess} screen iframes share the page renderer (same-origin live editors are not isolated), so their memory is in page, not screens`;
     const unknownPid = heaps.filter((h) => h.pid === null).length;
     const heapByRenderer = new Map<number, number>();
     for (const h of heaps) {
-      if (h.pid === null) continue;
+      if (h.pid === null || h.pid === pagePid) continue;
       heapByRenderer.set(
         h.pid,
         Math.max(heapByRenderer.get(h.pid) ?? 0, h.jsHeapUsedMb),
