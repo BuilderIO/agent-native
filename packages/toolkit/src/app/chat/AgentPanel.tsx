@@ -42,7 +42,6 @@ import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router";
 
 import { Tooltip as DesignSystemTooltip } from "../../design-system/agentkit-base-ui.js";
-import { normalizeTooltipText } from "../../ui/normalize-tooltip-text.js";
 import { DESKTOP_DOWNLOAD_URL } from "../desktop-download.js";
 import { resolveFeedbackUrl } from "../feedback/FeedbackButton.js";
 import { ErrorReportActions, FeedbackButton } from "../feedback/index.js";
@@ -376,7 +375,7 @@ function IconTooltip({
   return (
     <DesignSystemTooltip
       trigger={children}
-      content={normalizeTooltipText(content)}
+      content={content}
       placement="bottom"
       delayMs={250}
     />
