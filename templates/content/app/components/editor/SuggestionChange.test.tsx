@@ -159,6 +159,15 @@ it("names a paragraph break added or removed after a paragraph", () => {
   expect(sentence(edit(page, split, split, "\n\n"), "add_text_block")).toBe(
     "Add a paragraph break after “The bag is the size”",
   );
+  const editing = "## Packing list\nThe bag is the size of a loaf.";
+  const enter = editing.indexOf("of a loaf");
+  expect(sentence(edit(editing, enter, enter, "\n"), "add_text_block")).toBe(
+    "Add a paragraph break after “The bag is the size”",
+  );
+  const heading = editing.indexOf("\n");
+  expect(sentence(edit(editing, heading, heading + 1, ""), "delete_text")).toBe(
+    "Remove the paragraph break after “Packing list”",
+  );
 });
 
 it("previews words replaced across a blank line", () => {

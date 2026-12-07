@@ -410,7 +410,7 @@ function lineBreakChange(
     kind: "break",
     added: !!added,
     runs,
-    paragraph: !code && breaks > 1,
+    paragraph: !code,
   };
 }
 
