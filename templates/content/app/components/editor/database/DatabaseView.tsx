@@ -2179,13 +2179,10 @@ function DatabaseTable({
       ) {
         return false;
       }
-      // Bodies that failed for good are queued again once. The runs after
-      // it only work through that queue, so a body that fails again isn't
-      // read on every run.
       let nextRequest = request;
       const pump = () => {
         const sent = nextRequest;
-        nextRequest = { ...request, retryTerminal: false };
+        nextRequest = { ...request, retryFailed: false, retryTerminal: false };
         let result: ProcessBuilderBodyHydrationResponse | null = null;
         processBuilderBodies.mutate(
           { sourceId, ...sent },

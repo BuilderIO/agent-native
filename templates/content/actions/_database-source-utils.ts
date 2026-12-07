@@ -1509,8 +1509,6 @@ export function builderBodyHydrationFailureEvidence(error: unknown) {
       message: error.message,
     };
   }
-  // Content's own database failing mid-read, such as a connection that timed
-  // out, says nothing about the entry, so the read is tried again.
   if (isTransientDatabaseError(error)) {
     return {
       reason: "transient_read_failure" as const,
