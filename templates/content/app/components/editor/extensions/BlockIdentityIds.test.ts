@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 
+import { planDocReconcile } from "@agent-native/toolkit/editor";
 import {
   BLOCK_IDENTITY_ATTR,
   blockIdentityIdOf,
 } from "@shared/block-identity-ids";
 import { docToNfm, nfmToDoc } from "@shared/nfm";
 import { Editor } from "@tiptap/core";
+import type { Node as PMNode } from "@tiptap/pm/model";
 import { ySyncPluginKey } from "@tiptap/y-tiptap";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -14,8 +16,15 @@ import {
   editorDocBlockIds,
   stampBlockIdentityIds,
 } from "../block-links";
-import { createVisualEditorExtensions } from "../VisualEditor";
-import { copiedSlice, pastedSlice } from "./BlockIdentityIds";
+import {
+  createVisualEditorExtensions,
+  parseNfmForCollabMerge,
+} from "../VisualEditor";
+import {
+  copiedSlice,
+  pastedSlice,
+  withHeldBlockIdentityIds,
+} from "./BlockIdentityIds";
 
 let editor: Editor | null = null;
 
@@ -272,5 +281,75 @@ describe("block identity IDs in the editor", () => {
     target.commands.undo();
 
     expect(held(target)).toEqual([["Apples ripen.", "block_a"]]);
+  });
+});
+
+function idsOf(doc: PMNode) {
+  return blockPlaces(doc)
+    .filter(({ path }) => !path.includes("."))
+    .map(({ node }) => node.attrs[BLOCK_IDENTITY_ATTR] ?? null);
+}
+
+function parse(target: Editor, nfm: string): PMNode {
+  const parsed = parseNfmForCollabMerge(target, nfm);
+  if (!parsed) throw new Error("Expected the body to parse");
+  return parsed;
+}
+
+describe("a saved body read for a merge", () => {
+  const SAVED = ["Apples ripen.", "Pears bruise.", "Plums fall."].join("\n\n");
+
+  it("takes the IDs the editor holds on blocks it hasn't changed", () => {
+    const target = open(SAVED);
+    stamp(target, ["block_a", "block_p", "block_u"]);
+    target.view.dispatch(target.state.tr.insertText("!", textEnd(target, 0)));
+
+    const base = parse(target, SAVED);
+
+    expect(idsOf(base)).toEqual([null, "block_p", "block_u"]);
+    expect(docToNfm(base.toJSON())).toBe(docToNfm(nfmToDoc(SAVED)));
+  });
+
+  it("gives each ID to one block when blocks repeat", () => {
+    const target = open(["Same.", "Same."].join("\n\n"));
+    stamp(target, ["block_one", "block_two"]);
+
+    expect(
+      idsOf(parse(target, ["Same.", "Same.", "Same."].join("\n\n"))),
+    ).toEqual(["block_one", "block_two", null]);
+  });
+
+  it("leaves a body alone when the editor holds no IDs", () => {
+    const target = open(SAVED);
+    const parsed = target.schema.nodeFromJSON(nfmToDoc(SAVED));
+
+    expect(withHeldBlockIdentityIds(parsed, target.state.doc)).toBe(parsed);
+  });
+
+  it("lets another writer's change merge beside typing on blocks with IDs", () => {
+    const target = open(SAVED);
+    stamp(target, ["block_a", "block_p", "block_u"]);
+    target.view.dispatch(target.state.tr.insertText("!", textEnd(target, 0)));
+
+    const plan = planDocReconcile(
+      target.state.doc,
+      parse(target, SAVED),
+      parse(target, SAVED.replace("Plums fall.", "Plums fall in June.")),
+      { overlapPolicy: "prefer-live" },
+    );
+
+    expect(plan.status).toBe("applied");
+    if (plan.status !== "applied") return;
+    expect(plan.setAside).toBe(0);
+    expect(docToNfm(plan.mergedDoc.toJSON())).toBe(
+      docToNfm(
+        nfmToDoc(
+          ["Apples ripen.!", "Pears bruise.", "Plums fall in June."].join(
+            "\n\n",
+          ),
+        ),
+      ),
+    );
+    expect(idsOf(plan.mergedDoc).slice(0, 2)).toEqual(["block_a", "block_p"]);
   });
 });

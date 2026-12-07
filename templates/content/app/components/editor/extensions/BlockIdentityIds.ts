@@ -143,6 +143,44 @@ export function pastedSlice(slice: Slice, dragged: boolean): Slice {
   return dragged ? slice : withContent(slice, allWithoutIds(slice.content));
 }
 
+export function withHeldBlockIdentityIds(parsed: PMNode, live: PMNode): PMNode {
+  const held = new Map<string, Holder[]>();
+  for (const holder of holders(live)) {
+    const key = `${holder.node.type.name}\u0000${holder.node.textContent}`;
+    held.set(key, [...(held.get(key) ?? []), holder]);
+  }
+  if (held.size === 0) return parsed;
+  const used = new Set<string>();
+  const heldIdFor = (node: PMNode): string | null => {
+    if (!ADDRESSABLE.has(node.type.name) || blockIdentityIdOf(node)) {
+      return null;
+    }
+    const match = held
+      .get(`${node.type.name}\u0000${node.textContent}`)
+      ?.find(
+        (holder) =>
+          !used.has(holder.id) &&
+          withoutId(holder.node, allWithoutIds(holder.node.content)).eq(node),
+      );
+    if (!match) return null;
+    used.add(match.id);
+    return match.id;
+  };
+  const withIds = (node: PMNode): PMNode => {
+    const id = heldIdFor(node);
+    const content = mapChildren(node.content, withIds);
+    if (id) {
+      return node.type.create(
+        { ...node.attrs, [BLOCK_IDENTITY_ATTR]: id },
+        content,
+        node.marks,
+      );
+    }
+    return content === node.content ? node : node.copy(content);
+  };
+  return withIds(parsed);
+}
+
 export const BlockIdentityIds = Extension.create<BlockIdentityIdsOptions>({
   name: "blockIdentityIds",
 

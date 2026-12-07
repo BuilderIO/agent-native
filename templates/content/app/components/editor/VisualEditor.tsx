@@ -194,7 +194,10 @@ import {
   runPersistableHistoryCommand,
 } from "./editor-transaction-meta";
 import { AudioNode } from "./extensions/AudioNode";
-import { BlockIdentityIds } from "./extensions/BlockIdentityIds";
+import {
+  BlockIdentityIds,
+  withHeldBlockIdentityIds,
+} from "./extensions/BlockIdentityIds";
 import { BodyElementTiming } from "./extensions/BodyElementTiming";
 import {
   DrawingCodeBlock,
@@ -2368,6 +2371,14 @@ export function parseNfmForCollabReconcile(
   } catch {
     return null;
   }
+}
+
+export function parseNfmForCollabMerge(
+  editor: CoreEditor,
+  value: string,
+): ProseMirrorNode | null {
+  const parsed = parseNfmForCollabReconcile(editor, value);
+  return parsed && withHeldBlockIdentityIds(parsed, editor.state.doc);
 }
 
 export function shouldApplyExternalContentSync({
@@ -5969,7 +5980,7 @@ export function VisualEditor({
     getMarkdown: getCollabMarkdown,
     setContent: setCollabContent,
     normalizeValue: canonicalizeNfm,
-    parseValue: parseNfmForCollabReconcile,
+    parseValue: parseNfmForCollabMerge,
     shouldSeed: shouldSeedCollabContent,
     initialAppliedUpdatedAt: null,
   });
