@@ -294,6 +294,7 @@ export function useDesignEditorView(editor: {
     unsavedChangeCount,
     retryUnsavedChanges,
     tweakMutationsEnabled,
+    handleTokensApplied,
   } = editorFilesAndSaving;
   const {
     activeFile,
@@ -359,6 +360,7 @@ export function useDesignEditorView(editor: {
     applyLinkedComponentEdit,
     handleStyleChange,
     handleStylesChange,
+    commitStylesByTarget,
     handleFontUploaded,
   } = editorSelectionAndStyles;
   const { breakpointContext } = editorScreenChangeHandlers;
@@ -386,6 +388,7 @@ export function useDesignEditorView(editor: {
     interactZoomChoice,
     handleInteractZoomChange,
     handleCloseKeyboardShortcuts,
+    trackUndoableEdit,
   } = editorModes;
   const {
     pngExporting,
@@ -1259,6 +1262,9 @@ export function useDesignEditorView(editor: {
         : undefined,
     onStyleChange: handleStyleChange,
     onStylesChange: handleStylesChange,
+    onStylesChangeByTarget: commitStylesByTarget,
+    trackUndoableEdit,
+    onTokensApplied: handleTokensApplied,
     breakpointContext,
     onExport: handleInspectorExport,
     onRenderExportPreview: handleRenderExportPreview,

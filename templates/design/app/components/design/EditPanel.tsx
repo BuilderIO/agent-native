@@ -105,7 +105,6 @@ import {
   ComponentSection,
   type RuntimeComponentDetails,
 } from "./edit-panel/component-section";
-import { DesignColorTokensProvider } from "./edit-panel/design-color-tokens";
 import {
   DesignSystemSection,
   type DesignSystemSectionProps,
@@ -155,6 +154,7 @@ import {
   InspectorSegment,
   SectionIconButton,
 } from "./edit-panel/inspector-controls";
+import { InspectorProviders } from "./edit-panel/inspector-edit-context";
 import {
   authoredStyleValue,
   elementWithInteractionStateStyles,
@@ -197,7 +197,9 @@ import {
   type SelectionColorChangeHandler,
   type StyleChangeHandler,
   type StyleChangeMeta,
+  type StylesByTargetHandler,
   type StylesChangeHandler,
+  type TrackUndoableEdit,
 } from "./edit-panel/style-change-types";
 import type { TextContrastContext } from "./edit-panel/text-contrast";
 import {
@@ -415,6 +417,8 @@ interface EditPanelProps {
   readOnly?: boolean;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
+  onStylesChangeByTarget?: StylesByTargetHandler;
+  trackUndoableEdit?: TrackUndoableEdit;
   onFontUploaded?: (font: UploadedFont) => void | Promise<void>;
   onExport?: (settings: ExportSettingsValue[]) => void;
   onRenderExportPreview?: () => Promise<Blob>;
@@ -1984,6 +1988,9 @@ export const EditPanel = memo(function EditPanel({
   readOnly = false,
   onStyleChange: onStyleChangeProp,
   onStylesChange: onStylesChangeProp,
+  onStylesChangeByTarget,
+  trackUndoableEdit,
+  onTokensApplied,
   onExport,
   onRenderExportPreview,
   exporting = false,
@@ -2070,6 +2077,21 @@ export const EditPanel = memo(function EditPanel({
         elementInfo: element,
       })),
     [effectiveSelectedElements],
+  );
+  const inspectorEdit = useMemo(
+    () => ({
+      targets: capturedStyleTargets,
+      commitByTarget: interactionState ? undefined : onStylesChangeByTarget,
+      trackUndoableEdit,
+      onTokensApplied,
+    }),
+    [
+      capturedStyleTargets,
+      interactionState,
+      onStylesChangeByTarget,
+      trackUndoableEdit,
+      onTokensApplied,
+    ],
   );
   const sharedSelectionRotation = useMemo(
     () =>
@@ -2498,7 +2520,7 @@ export const EditPanel = memo(function EditPanel({
     ) : null;
   return (
     <TooltipProvider delay={300} timeout={400}>
-      <DesignColorTokensProvider designId={designId}>
+      <InspectorProviders designId={designId} edit={inspectorEdit}>
         <div
           data-design-inspector-frame
           className={cn(
@@ -3167,7 +3189,7 @@ export const EditPanel = memo(function EditPanel({
             </>
           )}
         </div>
-      </DesignColorTokensProvider>
+      </InspectorProviders>
     </TooltipProvider>
   );
 });

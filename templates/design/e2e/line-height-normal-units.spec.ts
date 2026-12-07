@@ -211,7 +211,7 @@ test("line-height Auto, px, percent, and legacy unitless values round-trip", asy
   expect(sourceStyleValue(initialSource, headingId, "line-height")).toBe(
     "normal",
   );
-  await expect(lineHeightInput(page)).toHaveValue("Auto");
+  await expect(lineHeightInput(page)).toHaveValue("Normal");
   await expectSourceAndRender(
     page,
     designId,

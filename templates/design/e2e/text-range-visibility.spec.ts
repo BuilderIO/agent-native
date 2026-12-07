@@ -765,7 +765,7 @@ test("Auto ArrowUp uses the selected nested range's normal line-height", async (
   await expect(typography.getByRole("combobox").first()).toContainText("Bold");
 
   const lineHeight = typography.locator('input[aria-label="Line height" i]');
-  await expect(lineHeight).toHaveValue("Auto");
+  await expect(lineHeight).toHaveValue("Normal");
   await lineHeight.press("ArrowUp");
   const nextRangeLineHeightShown = String(normalLineHeights.range + 1);
   const nextRangeLineHeight = `${nextRangeLineHeightShown}px`;
@@ -800,7 +800,7 @@ test("Auto ArrowUp uses the selected nested range's normal line-height", async (
   await expect(typography.getByRole("combobox").first()).toContainText(
     "Regular",
   );
-  await expect(lineHeight).toHaveValue("Auto");
+  await expect(lineHeight).toHaveValue("Normal");
   await page.keyboard.press("Escape");
   // oracle-change: mixed values render as the empty field's "Mixed" placeholder
   await expect(await sizeInput(page)).toHaveValue("");

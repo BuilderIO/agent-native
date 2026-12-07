@@ -30,6 +30,8 @@ export interface DesignToken {
   cssVar: string;
   value: string;
   type: string;
+  /** Where the token came from: an imported file's name, a screen, or "Tweaks". */
+  source?: string;
 }
 
 export type DesignTokenList =
@@ -40,6 +42,7 @@ export type DesignTokenList =
 export interface DesignTokenSource {
   tokens: DesignTokenList;
   request: () => void;
+  designId: string;
 }
 
 interface DesignTokensContextValue {
@@ -56,6 +59,7 @@ interface IndexedToken {
   cssVar: string;
   value: string;
   type: string;
+  source?: unknown;
 }
 
 export function readDesignTokens(query: {
@@ -77,7 +81,12 @@ export function readDesignTokens(query: {
     ) {
       continue;
     }
-    list.push({ cssVar: entry.cssVar, value: entry.value, type: entry.type });
+    list.push({
+      cssVar: entry.cssVar,
+      value: entry.value,
+      type: entry.type,
+      ...(typeof entry.source === "string" ? { source: entry.source } : {}),
+    });
   }
   return { status: "ready", tokens: list };
 }
@@ -165,7 +174,7 @@ export function DesignColorTokensProvider({
       designId
         ? {
             colors: { tokens: tokens.colors, request },
-            all: { tokens: tokens.all, request },
+            all: { tokens: tokens.all, request, designId },
           }
         : null,
     [designId, tokens, request],
