@@ -296,14 +296,18 @@ export function InteractDevicePanel({
   const isCustom = category === "custom";
   const fixed = format === "fixed";
   const landscape = width > height;
+  const kindPresets = SELECTABLE_INTERACT_DEVICE_PRESETS.filter(
+    (option) => option.category === category,
+  );
+  const orientationPresets = kindPresets.filter(
+    (option) => option.width > option.height === landscape,
+  );
   const presets = isCustom
     ? SELECTABLE_INTERACT_DEVICE_PRESETS
-    : SELECTABLE_INTERACT_DEVICE_PRESETS.filter(
-        (option) =>
-          option.category === category &&
-          option.width > option.height === landscape,
-      );
-  const showPresets = fixed && (isCustom || presets.length > 1);
+    : orientationPresets.length > 0
+      ? orientationPresets
+      : kindPresets;
+  const showPresets = fixed;
   const canRotate = fixed && canRotateInteractDevice(category);
   const customLabel = t("designEditor.responsiveInteract.deviceCustom", {
     width,

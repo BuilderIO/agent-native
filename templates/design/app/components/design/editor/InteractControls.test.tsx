@@ -334,7 +334,14 @@ describe("InteractDevicePanel", () => {
     expect(onDeviceChange).toHaveBeenCalledWith("iPhone 17 Pro Max");
   });
 
-  it("shows the preset dropdown only in Fixed, and not for a kind with one preset per orientation", async () => {
+  it("shows the preset dropdown in Fixed for every kind, even one with a single preset", async () => {
+    const optionNames = async (panel: HTMLElement | null) => {
+      await openSelect(presetTrigger(panel));
+      return Array.from(
+        document.querySelectorAll<HTMLElement>("[role=option]"),
+        (option) => option.textContent,
+      );
+    };
     let { panel } = await openPanel({ format: "responsive" });
     expect(presetTrigger(panel)).toBeNull();
     for (const unmount of unmounts.splice(0).reverse()) await unmount();
@@ -343,21 +350,27 @@ describe("InteractDevicePanel", () => {
       width: 1440,
       height: 900,
     }));
-    expect(presetTrigger(panel)).toBeNull();
+    expect(presetTrigger(panel)?.textContent).toContain('MacBook Air 13"');
+    expect(await optionNames(panel)).toEqual([
+      'MacBook Air 13"designEditor.responsiveInteract.deviceSize|1440x900',
+    ]);
     for (const unmount of unmounts.splice(0).reverse()) await unmount();
     ({ panel } = await openPanel({
       deviceName: 'iPad Pro 11" Portrait',
       width: 834,
       height: 1194,
     }));
-    expect(presetTrigger(panel)).toBeNull();
+    expect(await optionNames(panel)).toEqual([
+      'iPad Pro 11" PortraitdesignEditor.responsiveInteract.deviceSize|834x1194',
+    ]);
     for (const unmount of unmounts.splice(0).reverse()) await unmount();
     ({ panel } = await openPanel({
       deviceName: "iPhone 17",
       width: 874,
       height: 402,
     }));
-    expect(presetTrigger(panel)).toBeNull();
+    expect(presetTrigger(panel)?.textContent).toContain("iPhone 17");
+    expect(await optionNames(panel)).toHaveLength(4);
   });
 
   it("offers every preset from Custom, so it can be left", async () => {
