@@ -15789,7 +15789,7 @@ const Screen = memo(function Screen({
               {appFramePage ? (
                 <span
                   data-frame-page
-                  className="min-w-0 max-w-[50%] shrink truncate !text-[10px] text-muted-foreground"
+                  className="min-w-0 max-w-[50%] shrink truncate type-label-small text-muted-foreground"
                   title={appFramePage}
                 >
                   {appFramePage}
@@ -15798,7 +15798,7 @@ const Screen = memo(function Screen({
               {typeof appFramePending === "number" && appFramePending > 0 ? (
                 <span
                   data-frame-pending-badge
-                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 !text-[9px] font-medium text-foreground shadow-sm"
+                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 type-label-small text-foreground shadow-sm"
                   title={t("designEditor.interactCapture.pendingHint")}
                 >
                   <span className="size-1.5 rounded-full bg-primary" />
@@ -15807,10 +15807,13 @@ const Screen = memo(function Screen({
                   })}
                 </span>
               ) : appFrameBadge === "code-changed" && onOpenAppFrame ? (
-                <button
+                <Button
                   type="button"
+                  size="sm"
+                  variant="outline"
+                  radius="full"
                   data-frame-code-changed-badge
-                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 !text-[9px] font-medium text-foreground shadow-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="shrink-0"
                   title={t("designEditor.interactCapture.codeChangedHint")}
                   onClick={(event) => {
                     event.preventDefault();
@@ -15824,12 +15827,12 @@ const Screen = memo(function Screen({
                 >
                   <span className="size-1.5 rounded-full bg-primary" />
                   {t("designEditor.interactCapture.codeChanged")}
-                </button>
+                </Button>
               ) : appFrameBadge === "status-unknown" ||
                 appFramePending === "unknown" ? (
                 <span
                   data-frame-status-unknown-badge
-                  className="shrink-0 rounded-full border border-border px-1.5 !text-[9px] font-medium text-muted-foreground"
+                  className="shrink-0 rounded-full border border-border px-1.5 type-label-small text-muted-foreground"
                   title={t("designEditor.interactCapture.statusUnknownHint")}
                 >
                   {t("designEditor.interactCapture.statusUnknown")}

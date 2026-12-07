@@ -166,8 +166,6 @@ export async function resolveAnStudioChatIdentity(): Promise<AnStudioChatIdentit
   const anUserId = getRequestContext()?.authUserId;
   if (!anUserId || !(await isAnStudioFlagOnForChat())) return null;
   const email = getAnStudioServiceAccountEmail();
-  // Returning null would hand chat to the user's own Builder key, which
-  // ai-services refuses for the user id that key carries.
   if (!email) {
     throw new Error(
       "AN Studio is on but AN_STUDIO_BUILDER_ACCOUNT is not set, so chat has no service account to run on.",
