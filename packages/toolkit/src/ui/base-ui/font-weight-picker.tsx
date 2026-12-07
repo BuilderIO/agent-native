@@ -120,8 +120,7 @@ export function FontWeightPicker({
     : boundVar !== undefined
       ? (boundToken?.name ?? boundVar.replace(/^--/, ""))
       : (options.find((option) => option.value === value)?.label ?? value);
-  const activeTab: FontWeightPickerTab =
-    tokens === undefined ? "weights" : tab;
+  const activeTab: FontWeightPickerTab = tokens === undefined ? "weights" : tab;
 
   const rows: WeightRow[] =
     activeTab === "weights"
@@ -174,7 +173,9 @@ export function FontWeightPicker({
     setOpen(next);
     onOpenChange?.(next);
     if (!next) return;
-    setTab(boundVar !== undefined && tokens !== undefined ? "tokens" : "weights");
+    setTab(
+      boundVar !== undefined && tokens !== undefined ? "tokens" : "weights",
+    );
     setActive(-1);
   };
 
@@ -264,7 +265,9 @@ export function FontWeightPicker({
           onKeyDown={onListKeyDown}
         >
           {status ? (
-            <FontPickerStatus state={status.state}>{status.text}</FontPickerStatus>
+            <FontPickerStatus state={status.state}>
+              {status.text}
+            </FontPickerStatus>
           ) : (
             <div
               className="font-picker-rows"

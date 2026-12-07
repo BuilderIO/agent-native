@@ -57,7 +57,11 @@ export interface PropertyTokenComboboxLabels {
   searchLabel: string;
 }
 
-/** What the create form gets from the list it replaces. */
+/**
+ * What the create form gets from the list it replaces. A popup the form opens
+ * (a select, a menu) marks itself `data-property-token-popup` so focus and
+ * presses inside it keep the list open.
+ */
 export interface PropertyTokenCreateFormApi {
   /** Returns to the list. */
   cancel: () => void;
@@ -179,6 +183,7 @@ export function PropertyTokenCombobox({
   const searchRef = React.useRef<HTMLInputElement>(null);
   const edited = React.useRef(false);
   const refocus = React.useRef(false);
+  const queryFromField = React.useRef(false);
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [active, setActive] = React.useState(-1);
@@ -294,10 +299,15 @@ export function PropertyTokenCombobox({
 
   const useTyped = () => {
     const text = query;
+    const typedInField = queryFromField.current;
     closeList();
     edited.current = false;
-    apiRef.current?.commitText(text);
-    apiRef.current?.blur();
+    if (typedInField) {
+      apiRef.current?.blur();
+    } else {
+      apiRef.current?.commitText(text);
+      apiRef.current?.focus();
+    }
   };
 
   const pick = (index: number) => {
@@ -402,6 +412,7 @@ export function PropertyTokenCombobox({
 
   const onDraftChange = (draft: string) => {
     edited.current = true;
+    queryFromField.current = true;
     if (!open) {
       onOpen?.();
       setOpenedForSearch(false);
@@ -467,7 +478,9 @@ export function PropertyTokenCombobox({
   const insideCombobox = (node: Node | null) =>
     node !== null &&
     (anchorRef.current?.contains(node) === true ||
-      popupRef.current?.contains(node) === true);
+      popupRef.current?.contains(node) === true ||
+      (node instanceof Element &&
+        node.closest("[data-property-token-popup]") !== null));
 
   const rowProps = (row: Row, index: number) => ({
     row,
@@ -555,6 +568,7 @@ export function PropertyTokenCombobox({
             value={query}
             data-property-token-search=""
             onValueChange={(next) => {
+              queryFromField.current = false;
               setQuery(next);
               setActive(next.trim() ? 0 : -1);
               setCreating(false);

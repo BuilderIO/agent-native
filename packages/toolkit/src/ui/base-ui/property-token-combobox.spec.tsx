@@ -388,7 +388,9 @@ it("opens the create form in the list and returns to the list on Cancel", () => 
     fireEvent.pointerDown(
       screen
         .getAllByRole("option")
-        .find((o) => o.getAttribute("data-property-token-option") === "create")!,
+        .find(
+          (o) => o.getAttribute("data-property-token-option") === "create",
+        )!,
     );
   });
   act(() => {
@@ -406,7 +408,13 @@ it("lists leading rows after Detach and before the tokens", () => {
   });
   act(() => input().focus());
   key("ArrowDown");
-  expect(optionIds()).toEqual(["detach", "normal", "space-1", "space-2", "tight"]);
+  expect(optionIds()).toEqual([
+    "detach",
+    "normal",
+    "space-1",
+    "space-2",
+    "tight",
+  ]);
 });
 
 it("detaches a mixed token selection from its own Detach row", () => {
@@ -431,6 +439,25 @@ it("names the query in the no-matches message", () => {
   act(() => input().focus());
   typeText("zzz");
   expect(screen.getByRole("listbox").textContent).toBe('None match "zzz"');
+});
+
+it("commits a value typed in the search field through the field", async () => {
+  const onEdit = vi.fn();
+  draftField(onEdit);
+  act(() => input().focus());
+  act(() => {
+    fireEvent.click(screen.getByRole("button", { name: "Tokens" }));
+  });
+  const search = screen.getByRole("combobox", { name: "Search tokens" });
+  act(() => {
+    fireEvent.change(search, { target: { value: "45" } });
+  });
+  act(() => {
+    fireEvent.keyDown(search, { key: "Enter" });
+  });
+  expect(onEdit).toHaveBeenLastCalledWith(
+    expect.objectContaining({ phase: "commit", value: 45 }),
+  );
 });
 
 it("opens from its button into the search field, filters there, and Escape returns to the field", async () => {
