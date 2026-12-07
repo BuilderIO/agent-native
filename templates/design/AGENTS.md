@@ -21,7 +21,7 @@ Shared guides: `actions`, `adding-a-feature`, `storing-data`, `security`, `secre
 
 ## Framework Docs
 
-Run `pnpm action docs-search` with `--query "<topic>"` or `--slug "<slug>"`.
+Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --slug "<slug>"`.
 
 ## Actions
 
