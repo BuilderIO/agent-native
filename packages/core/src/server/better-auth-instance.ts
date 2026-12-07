@@ -863,8 +863,8 @@ export function resolveSignupTrackingProperties(): Record<string, string> {
   };
 }
 
+export { isDeployPreview } from "./deploy-environment.js";
 export {
-  isDeployPreview,
   resolveEmailPasswordAuthPolicy,
   shouldSkipEmailVerification,
 } from "./email-password-auth-policy.js";
