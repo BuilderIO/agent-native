@@ -229,3 +229,28 @@ describe("editable column menu", () => {
     expect(order).toEqual(["menu changed", "table changed"]);
   });
 });
+
+describe("column icon picker", () => {
+  function iconSearch() {
+    return document.querySelector('[aria-label="editor.emojiFilter"]');
+  }
+
+  it("opens from Edit field each time, and closes with Escape", async () => {
+    renderUi(<Header />);
+    expect(iconSearch()).toBeNull();
+
+    for (const attempt of ["first", "second"]) {
+      await click(byLabel("editor.properties.propertyMenuFor(Effort)"));
+      await nextFrame();
+      await click(menuItem("editor.properties.editField"));
+      await nextFrame();
+      await click(byLabel("editor.emojiChangeIcon"));
+      await nextFrame();
+      expect(iconSearch(), `${attempt} open`).not.toBeNull();
+
+      await press(iconSearch() ?? document.body, "Escape");
+      await nextFrame();
+      expect(iconSearch(), `${attempt} close`).toBeNull();
+    }
+  });
+});
