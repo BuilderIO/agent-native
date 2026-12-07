@@ -119,19 +119,17 @@ export function renderOverviewCanvas({
   } = editorHistory;
   const {
     canEditDesign,
+    onSourceDemandChange,
+    retrySources,
     generating,
     pendingGenerationActive,
     pinMode,
     canCommentDesign,
     reviewSendingThreadId,
     publicVisualEdit,
-    addBreakpointMutation,
-    removeBreakpointMutation,
-    updateBreakpointMutation,
   } = editorGenerationAndAccess;
   const {
     overviewScreens,
-    files,
     pendingNodeRewriteScreenIds,
     displayedCanvasFrameGeometryById,
     optimisticFrameGeometryById,
@@ -149,14 +147,12 @@ export function renderOverviewCanvas({
     cameraCommand,
     explicitOverviewCanvasZoom,
     interactDeviceName,
-    interactDeviceSize,
     deviceFrame,
     queueFrameGeometrySave,
     handleGeometryCommit,
     handleOverviewBreakpointContentHeightChange,
     handleOverviewScreenContentNaturalHeightChange,
     boardFileContent,
-    handleOverviewRemoveBreakpoint,
   } = editorActiveScreenAndGeometry;
   const {
     suppressLineupRecenter,
@@ -224,6 +220,7 @@ export function renderOverviewCanvas({
   const {
     responsiveInteractActive,
     interactZoom,
+    interactPreviewSize,
     handleReviewPendingScreen,
     handleExitReviewCommentMode,
     handleOverviewCommentPin,
@@ -259,9 +256,7 @@ export function renderOverviewCanvas({
     handleBoardTextEditingStateChange,
     handleBoardElementDblClickText,
     handleBoardVisualStyleBatchChange,
-    handleOverviewAddBreakpoint,
     handleOverviewActiveBreakpointChange,
-    handleOverviewChangeBreakpointWidth,
     renderScreenContent,
     renderBreakpointContent,
   } = editorScreenRendering;
@@ -270,6 +265,8 @@ export function renderOverviewCanvas({
     <>
       <MultiScreenCanvas
         screens={overviewScreens}
+        onSourceDemandChange={onSourceDemandChange}
+        onSourceRetry={retrySources}
         zoom={
           responsiveInteractActive && overviewInteractScreenId
             ? interactZoom
@@ -288,8 +285,10 @@ export function renderOverviewCanvas({
             hasExplicitOverviewZoomCommand &&
             explicitOverviewCanvasZoom === null,
           initialFitScreenId: widgetEmbed
-            ? (findDesignFileByScreenTarget(files, initialRouteScreenTarget)
-                ?.id ?? null)
+            ? (findDesignFileByScreenTarget(
+                overviewScreens,
+                initialRouteScreenTarget,
+              )?.id ?? null)
             : undefined,
           fitFocusedViewport: widgetEmbed,
           chromeInsetLeft,
@@ -346,7 +345,7 @@ export function renderOverviewCanvas({
         }
         focusedInteractViewport={
           responsiveInteractActive && overviewInteractScreenId
-            ? interactDeviceSize
+            ? interactPreviewSize
             : null
         }
         focusedInteractCornerClass={
@@ -354,7 +353,7 @@ export function renderOverviewCanvas({
             ? getInteractFrameCornerClass({
                 category:
                   findInteractDevicePreset(interactDeviceName)?.category,
-                width: interactDeviceSize.width,
+                width: interactPreviewSize.width,
               })
             : null
         }
@@ -391,20 +390,7 @@ export function renderOverviewCanvas({
         breakpoints={{
           onBreakpointContentHeightChange:
             handleOverviewBreakpointContentHeightChange,
-          onAddBreakpoint: widgetEmbed
-            ? undefined
-            : handleOverviewAddBreakpoint,
-          breakpointMutationPending:
-            addBreakpointMutation.isPending ||
-            removeBreakpointMutation.isPending ||
-            updateBreakpointMutation.isPending,
           onActiveBreakpointChange: handleOverviewActiveBreakpointChange,
-          onRemoveBreakpoint: canEditDesign
-            ? handleOverviewRemoveBreakpoint
-            : undefined,
-          onChangeBreakpointWidth: canEditDesign
-            ? handleOverviewChangeBreakpointWidth
-            : undefined,
           onEditBreakpoint: handleOverviewEditBreakpoint,
           renderBreakpointContent,
         }}

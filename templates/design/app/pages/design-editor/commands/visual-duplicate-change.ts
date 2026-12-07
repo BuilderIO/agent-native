@@ -1,9 +1,9 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   type CodeLayerProjection,
 } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import type * as Y from "yjs";
 
 import type { ElementInfo } from "@/components/design/types";
@@ -60,10 +60,6 @@ export interface VisualDuplicateChangeArgs {
   canEditLiveScreen?: boolean;
   getFreshActiveContent: () => string;
   localContentUndoStackRef: RefObject<ContentHistoryChange[]>;
-  remapMotionTracksForClone?: (
-    nodeIdMap: Map<string, string>,
-    targetFileId: string,
-  ) => void;
   selectionBefore?: GeometryHistorySelection;
   selectedElement: ElementInfo | null;
   selectedLayerIdsState: string[];
@@ -99,7 +95,6 @@ export function runVisualDuplicateChange(
     canEditLiveScreen,
     getFreshActiveContent,
     localContentUndoStackRef,
-    remapMotionTracksForClone,
     selectionBefore,
     selectedElement,
     selectedLayerIdsState,
@@ -122,9 +117,10 @@ export function runVisualDuplicateChange(
   let structureUnsupported = false;
   const onUnsupportedStructure = () => {
     structureUnsupported = true;
-    toast.error(
-      t("designEditor.componentInstances.linkedStructureUnsupported"),
-    );
+    toast.add({
+      type: "error",
+      title: t("designEditor.componentInstances.linkedStructureUnsupported"),
+    });
   };
   if (!canEditDesign && !canEditLiveScreen) return false;
   if (!activeFile) return false;
@@ -201,9 +197,6 @@ export function runVisualDuplicateChange(
         selectionNodeIds: linkedPlan.selectionNodeIds,
       },
       linkedSelectionBefore,
-      remapMotionTracksForClone
-        ? () => remapMotionTracksForClone(linkedPlan.nodeIdMap, activeFile.id)
-        : undefined,
     );
     return true;
   }
@@ -214,8 +207,10 @@ export function runVisualDuplicateChange(
   );
   if (structureUnsupported) return false;
   if (!nextContent) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return false;
   }

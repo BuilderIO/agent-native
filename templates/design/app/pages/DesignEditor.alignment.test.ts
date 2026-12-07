@@ -136,6 +136,31 @@ describe("computeTidyPositions", () => {
     const result = computeTidyPositions(rects);
     expect(result.size).toBe(0);
   });
+
+  it("keeps a ragged row as one row, in left-to-right order, spaced by its neighbours", () => {
+    const rects: AlignableRect[] = [
+      { id: "a", x: 107, y: 228, width: 120, height: 80 },
+      { id: "b", x: 306, y: 208, width: 100, height: 100 },
+      { id: "c", x: 520, y: 258, width: 140, height: 47 },
+    ];
+    const result = computeTidyPositions(rects);
+    expect(result.get("a")).toEqual({ x: 107, y: 208 });
+    expect(result.get("b")).toEqual({ x: 341, y: 208 });
+    expect(result.get("c")).toEqual({ x: 555, y: 208 });
+    const tidied = rects.map((rect) => ({ ...rect, ...result.get(rect.id) }));
+    expect(computeTidyPositions(tidied).size).toBe(0);
+  });
+
+  it("keeps a stacked column as one column", () => {
+    const rects: AlignableRect[] = [
+      { id: "a", x: 0, y: 0, width: 100, height: 40 },
+      { id: "b", x: 10, y: 60, width: 100, height: 40 },
+      { id: "c", x: 0, y: 130, width: 100, height: 40 },
+    ];
+    const result = computeTidyPositions(rects);
+    expect(result.get("b")).toEqual({ x: 0, y: 70 });
+    expect(result.get("c")).toEqual({ x: 0, y: 140 });
+  });
 });
 
 const AUTO_AXIS: OffsetAxis = {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { canonicalizeNfm } from "./nfm.js";
 import {
+  draftSuggestionAnchors,
   markdownSuggestionOperations,
   markdownSuggestionOperationsForEditorRevision,
   markdownSuggestionOperationsForFindReplace,
@@ -376,6 +377,103 @@ describe("suggestion decomposition", () => {
       }
       expect(current).toBe("one TWO three");
     }
+  });
+
+  it("keeps a new bullet apart from words added to the bullet after it", () => {
+    const list = "Intro.\n- Food\n\t- Snacks\n\t- Water\n- Gear";
+    expect(
+      markdownSuggestionOperations(
+        list,
+        list.replace("\t- Water", "\t- Fruit\n\t- Water bottles"),
+      ).map((operation) => [
+        operation.kind,
+        operation.before.changedText,
+        operation.after.changedText,
+      ]),
+    ).toEqual([
+      ["add_text_block", "", "\n\t- Fruit"],
+      ["insert_text", "", " bottles"],
+    ]);
+    expect(
+      markdownSuggestionOperations(
+        "Run.",
+        "Policy.\nDo not Run unless approved.",
+      ),
+    ).toHaveLength(1);
+  });
+
+  describe("an agent's rewrite of most of a paragraph", () => {
+    const sentences = [
+      {
+        find: "Well, they're not the only ones.",
+        replace: "They're not the only ones.",
+      },
+      {
+        find: "Since September 30, a studio called [ArtCraft](https://github.com/storytold) has put up 13 open-source clones of Photoshop, Premiere, Word, Excel, Pro Tools, AutoCAD, Figma and more, and they've collected about 172,000 GitHub stars between them.",
+        replace:
+          "Since September 30, [ArtCraft](https://github.com/storytold) has released 13 open-source clones of apps like Photoshop, Premiere, Word and Figma, with about 172,000 GitHub stars between them.",
+      },
+      {
+        find: "Meanwhile, thousands of people are playing Switch and PS5 games natively on PC, because agents rebuilt them from the games' compiled code.",
+        replace:
+          "Agents have also rebuilt Switch and PS5 games from their compiled code, and thousands now play them on PC.",
+      },
+    ];
+    const paragraph = sentences.map(({ find }) => find).join(" ");
+    const shorter = sentences.map(({ replace }) => replace).join(" ");
+    const before = `Sound audacious?\n${paragraph}\nBack in May, I wrote about it.`;
+    const start = before.indexOf(paragraph);
+
+    it("is one edit, not a struck word every few words", () => {
+      const operations = markdownSuggestionOperationsForFindReplace({
+        before,
+        find: paragraph,
+        replace: shorter,
+        start,
+      });
+
+      expect(operations).toHaveLength(1);
+      expect(proposedFrom(before, operations)).toBe(
+        before.replace(paragraph, shorter),
+      );
+    });
+
+    it("is one edit when the agent sends it as several finds", () => {
+      let offset = start;
+      const edits = sentences.map((sentence) => {
+        const edit = { ...sentence, start: offset };
+        offset += sentence.find.length + 1;
+        return edit;
+      });
+
+      const operations = markdownSuggestionOperationsForFindReplaceEdits({
+        before,
+        edits,
+      });
+
+      expect(operations).toHaveLength(1);
+      expect(proposedFrom(before, operations)).toBe(
+        before.replace(paragraph, shorter),
+      );
+    });
+
+    it("leaves a light edit throughout a paragraph one edit per occurrence", () => {
+      const text =
+        "We built Acme Notes for teams. Acme Notes apps share one action surface, so Acme Notes stays honest about parity.";
+      const page = `Intro\n${text}\nEnd`;
+      const edits = [...text.matchAll(/Acme Notes/gu)].map((match) => ({
+        find: "Acme Notes",
+        replace: "AcmeNotes",
+        start: page.indexOf(text) + match.index,
+      }));
+
+      const operations = markdownSuggestionOperationsForFindReplaceEdits({
+        before: page,
+        edits,
+      });
+
+      expect(operations).toHaveLength(3);
+    });
   });
 
   it("keeps selected sentence replacements granular", () => {
@@ -787,5 +885,186 @@ describe("suggestion decomposition", () => {
         start: 0,
       }),
     ).toEqual([]);
+  });
+});
+
+describe("a numbered list the editor renumbers", () => {
+  const list = (items: string[], start = 1) =>
+    [
+      "Packing list:",
+      ...items.map((item, index) => `${start + index}. ${item}`),
+      "That is everything.",
+    ].join("\n");
+  const before = list(["Tent", "Stove", "Water filter", "Headlamp", "Map"]);
+  const line = (text: string) =>
+    expect.stringMatching(
+      new RegExp(`^\\n?${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\n?$`),
+    );
+
+  function editorOperations(after: string, page = before) {
+    const operations = markdownSuggestionOperationsForEditorRevision({
+      before: page,
+      after,
+      replacements: [],
+    });
+    expect(canonicalizeNfm(proposedFrom(page, operations))).toBe(
+      canonicalizeNfm(after),
+    );
+    return operations;
+  }
+
+  it("suggests an item added mid-list as its own line", () => {
+    const operations = editorOperations(
+      list(["Tent", "Stove", "Water filter", "Rain jacket", "Headlamp", "Map"]),
+    );
+    expect(operations).toMatchObject([
+      {
+        kind: "add_text_block",
+        before: { changedText: "" },
+        after: { changedText: "\n4. Rain jacket" },
+        anchor: { from: before.indexOf("\n4. Headlamp") },
+      },
+    ]);
+  });
+
+  it("numbers each of two items added apart as if it were the only one", () => {
+    const operations = editorOperations(
+      list([
+        "Tent",
+        "Rain jacket",
+        "Stove",
+        "Sunscreen",
+        "Water filter",
+        "Headlamp",
+        "Map",
+      ]),
+    );
+    expect(operations).toMatchObject([
+      {
+        kind: "add_text_block",
+        after: { changedText: "\n2. Rain jacket" },
+        anchor: { from: before.indexOf("\n2. Stove") },
+      },
+      {
+        kind: "add_text_block",
+        after: { changedText: "\n3. Sunscreen" },
+        anchor: { from: before.indexOf("\n3. Water filter") },
+      },
+    ]);
+  });
+
+  it("suggests an item added last after the line above it", () => {
+    const operations = editorOperations(
+      list(["Tent", "Stove", "Water filter", "Headlamp", "Map", "Sunscreen"]),
+    );
+    expect(operations).toMatchObject([
+      {
+        kind: "add_text_block",
+        after: { changedText: "\n6. Sunscreen" },
+        anchor: { from: before.indexOf("\nThat is everything.") },
+      },
+    ]);
+  });
+
+  it("suggests removing a mid-list item as its own line", () => {
+    const operations = editorOperations(
+      list(["Tent", "Water filter", "Headlamp", "Map"]),
+    );
+    expect(operations).toMatchObject([
+      {
+        kind: "delete_text",
+        before: { changedText: line("2. Stove") },
+        after: { changedText: "" },
+      },
+    ]);
+  });
+
+  it("keeps the list's start when an item is added first", () => {
+    const page = list(["Tent", "Stove"], 3);
+    const operations = editorOperations(
+      list(["Rain jacket", "Tent", "Stove"], 3),
+      page,
+    );
+    expect(operations).toMatchObject([
+      {
+        kind: "add_text_block",
+        after: { changedText: line("3. Rain jacket") },
+      },
+    ]);
+  });
+
+  it("keeps an item's text edit apart from an item added above it", () => {
+    const operations = editorOperations(
+      list([
+        "Tent",
+        "Rain jacket",
+        "Stove",
+        "Water filter",
+        "Headlamp",
+        "Maps",
+      ]),
+    );
+    expect(operations).toMatchObject([
+      {
+        kind: "add_text_block",
+        after: { changedText: line("2. Rain jacket") },
+      },
+      {
+        before: { changedText: expect.not.stringMatching(/\d/) },
+        after: { changedText: expect.not.stringMatching(/\d/) },
+      },
+    ]);
+  });
+
+  it("still previews items that swap places", () => {
+    const after = "1. A\n2. C\n3. B\n4. D";
+    const operations = editorOperations(after, "1. A\n2. B\n3. C\n4. D");
+    expect(() => draftSuggestionAnchors(operations, after)).not.toThrow();
+  });
+
+  it("leaves numbers that change where the list starts", () => {
+    const after = list(["Tent", "Stove", "Water filter", "Headlamp", "Map"], 4);
+    const operations = editorOperations(after);
+    expect(proposedFrom(before, operations)).toBe(after);
+  });
+
+  it("leaves numbered lines in code as typed", () => {
+    const page = ["```", "1. one", "2. two", "```", "1. Tent", "2. Stove"].join(
+      "\n",
+    );
+    const after = [
+      "```",
+      "1. one",
+      "3. two",
+      "```",
+      "1. Tent",
+      "2. Rain jacket",
+      "3. Stove",
+    ].join("\n");
+    expect(editorOperations(after, page)).toMatchObject([
+      { after: { changedText: expect.stringContaining("3") } },
+      {
+        kind: "add_text_block",
+        after: { changedText: line("2. Rain jacket") },
+      },
+    ]);
+  });
+
+  it("reads a code block's fence as the page does", () => {
+    const fence = ["````", "```", "````"];
+    const page = [...fence, "1. Tent", "2. Stove", "3. Headlamp"].join("\n");
+    const after = [
+      ...fence,
+      "1. Tent",
+      "2. Rain jacket",
+      "3. Stove",
+      "4. Headlamp",
+    ].join("\n");
+    expect(editorOperations(after, page)).toMatchObject([
+      {
+        kind: "add_text_block",
+        after: { changedText: line("2. Rain jacket") },
+      },
+    ]);
   });
 });

@@ -65,6 +65,7 @@ async function connect(userEmail: string, writes = true) {
     },
     {
       userEmail,
+      orgId: null,
       orgDomain: undefined,
       oauthScopes: writes ? ["mcp:read", "mcp:write"] : ["mcp:read"],
     },
@@ -365,7 +366,8 @@ describe("document descriptions through external MCP", () => {
       id: created.id,
     });
     expect(read.description).toBe(longDescription);
-    expect(read.content).toBe(before.content);
+    expect(before.content.startsWith(read.content)).toBe(true);
+    expect(read.contentPage.totalChars).toBe(before.content.length);
     expect(await readRow(created.id)).toMatchObject({
       title: before.title,
       content: before.content,

@@ -198,6 +198,7 @@ describe("Analytics prompt-reference preparation", () => {
     ) => Promise<unknown>;
 
     await prepareRequest({
+      references: [],
       ownerEmail: "owner@example.test",
       requestContext: "Current request: count active users",
       contextPrefetchDeadlineAt: Date.now() + 1_300,
@@ -234,6 +235,7 @@ describe("Analytics prompt-reference preparation", () => {
       ) => Promise<unknown>;
 
       const result = await prepareRequest({
+        references: [],
         ownerEmail: "owner@example.test",
         message: "count active users",
         requestContext: "Current request: count active users",
@@ -264,6 +266,7 @@ describe("Analytics prompt-reference preparation", () => {
     });
 
     await prepareRequest({
+      references: [],
       ownerEmail: "owner@example.test",
       message: "count active users",
       requestContext:
@@ -290,6 +293,7 @@ describe("Analytics prompt-reference preparation", () => {
 
       await expect(
         prepareRequest({
+          references: [],
           ownerEmail: "owner@example.test",
           message,
           requestContext: `Current request:\n${message}`,
@@ -343,6 +347,7 @@ describe("Analytics prompt-reference preparation", () => {
     ) => Promise<unknown>;
 
     await prepareRequest({
+      references: [],
       ownerEmail: "owner@example.test",
       message,
       requestContext: `Current request:\n${message}`,
@@ -366,6 +371,7 @@ describe("Analytics prompt-reference preparation", () => {
       ) => Promise<unknown>;
 
       const result = await prepareRequest({
+        references: [],
         ownerEmail: "owner@example.test",
         message: "what's our NRR",
         requestContext: "Current request:\nwhat's our NRR",
@@ -432,6 +438,7 @@ describe("Analytics prompt-reference preparation", () => {
     ) => Promise<unknown>;
 
     await prepareRequest({
+      references: [],
       ownerEmail: "owner@example.test",
       requestContext: "Current request: count active users",
       contextPrefetchDeadlineAt: Date.now() + 1_300,
@@ -1061,6 +1068,7 @@ describe("realDataFinalGuard dbt fallback disclosure", () => {
         truncated: false,
       });
     return guardContext({
+      runStartedAt: Date.UTC(2026, 9, 15, 19, 0),
       userText:
         options.userText ?? "Show the active accounts figure from BigQuery.",
       draftText,
@@ -3451,6 +3459,7 @@ describe("realDataFinalGuard dbt fallback disclosure", () => {
     }, asked);
     const result = await dbtFinalResponseGuard(
       guardContext({
+        runStartedAt: Date.UTC(2026, 9, 15, 19, 0),
         userText: "What were active accounts and signups last month?",
         draftText: "There were 10 active accounts and 3 signups last month.",
         retryCount: 1,
@@ -3582,6 +3591,7 @@ describe("realDataFinalGuard dbt fallback disclosure", () => {
     const asked: Asked[] = [];
     const result = await dbtFinalResponseGuard(
       guardContext({
+        runStartedAt: Date.UTC(2026, 9, 15, 19, 0),
         userText: "What were active accounts and signups last month?",
         draftText: "There were 10 active accounts and 12 signups last month.",
         retryCount: 1,
@@ -3665,6 +3675,7 @@ describe("realDataFinalGuard dbt fallback disclosure", () => {
     }, asked);
     const result = await dbtFinalResponseGuard(
       guardContext({
+        runStartedAt: Date.UTC(2026, 9, 15, 19, 0),
         userText: "What were active accounts and signups last month?",
         draftText: "There were 10 active accounts and 3 signups last month.",
         retryCount: 1,
@@ -3773,6 +3784,7 @@ describe("realDataFinalGuard dbt fallback disclosure", () => {
   it("treats a successful empty dbt result as a failed metric query", () => {
     const result = realDataFinalGuard(
       guardContext({
+        runStartedAt: Date.UTC(2026, 9, 15, 19, 0),
         userText: question,
         draftText: draft,
         toolCalls: [
@@ -4682,6 +4694,7 @@ describe("realDataFinalGuard dbt fallback disclosure", () => {
       };
       const { asked, result } = await judged(
         {
+          runStartedAt: Date.UTC(2026, 9, 15, 19, 0),
           userText,
           draftText,
           toolCalls: [
@@ -4755,6 +4768,7 @@ describe("realDataFinalGuard dbt fallback disclosure", () => {
       };
       const { asked, result } = await judged(
         {
+          runStartedAt: Date.UTC(2026, 9, 15, 19, 0),
           userText: question,
           draftText: draft,
           toolCalls: [
@@ -5478,6 +5492,85 @@ describe("realDataFinalGuard", () => {
     ).toMatchObject({
       retryMessage: expect.stringContaining("same bounded date range"),
     });
+  });
+
+  it("tells the user in plain words what a retried check is doing", () => {
+    expect(
+      realDataFinalGuard(
+        guardContext({
+          userText: "How many signups did we get last week?",
+          draftText: "We got 480 signups last week.",
+        }),
+      ),
+    ).toMatchObject({ retryNotice: "Checking the numbers against the data." });
+    expect(
+      realDataFinalGuard(
+        guardContext({
+          userText: "How many customers churned last month?",
+          draftText: "No customers churned last month.",
+          toolResults: [
+            {
+              name: "query-agent-native-analytics",
+              isError: false,
+              content: JSON.stringify({
+                rows: [{ churned: 0 }],
+                truncated: true,
+              }),
+            },
+          ],
+        }),
+      ),
+    ).toMatchObject({
+      retryNotice: "Making sure the answer covers everything you asked.",
+    });
+    expect(
+      realDataFinalGuard(
+        guardContext({
+          userText: "Build a Sales dashboard",
+          draftText: "The report is ready.",
+        }),
+      ),
+    ).toMatchObject({
+      retryNotice: "Checking the dashboard before finishing.",
+    });
+  });
+
+  it("leaves dbt date checks out of turns that ran no dbt query", () => {
+    const runStartedAt = Date.parse("2026-11-30T19:00:00.000Z");
+    const firstPartyCall = {
+      name: "query-agent-native-analytics",
+      input: { sql: "SELECT event_date, COUNT(*) AS n FROM analytics_events" },
+    };
+    const firstPartyResult = {
+      name: "query-agent-native-analytics",
+      isError: false,
+      content: JSON.stringify({
+        rows: [{ event_date: "2026-11-01", n: 120 }],
+        schema: [
+          { name: "event_date", type: "STRING" },
+          { name: "n", type: "INTEGER" },
+        ],
+        backend: "bigquery",
+      }),
+    };
+    const result = realDataFinalGuard(
+      guardContext({
+        userText: [
+          "1a. Per day from 1 Nov to today: count of pageview events and",
+          "    distinct sessions with a pageview.",
+          "1b. Give hourly pageview counts for 22–26 Nov.",
+          "1c. Over the same period, count pageviews by `app` and by hostname.",
+          "1d. Before vs after 24 Nov: the share of pageviews by `navigation_type`.",
+          "1e. Show pageviews per day for 20–27 Nov.",
+          "1f. From 10 Dec 2025 to today: list the date ranges with no pageviews.",
+        ].join("\n"),
+        draftText: "There were 120 pageviews on 1 Nov.",
+        runStartedAt,
+        toolCalls: [firstPartyCall],
+        toolResults: [firstPartyResult],
+      }),
+    );
+    expect(result).toBeNull();
   });
 
   it("requires the dbt result range to match its query input and explicit dates", () => {
@@ -6406,19 +6499,52 @@ describe("realDataFinalGuard", () => {
   });
 
   it("fails closed on invalid explicit dates in a year-ago comparison", () => {
-    const result = realDataFinalGuard(
-      guardContext({
-        userText:
-          "Compare activation rate from 2026-13-01 to 2026-13-07 vs the equivalent period one year ago.",
-        draftText: "The activation rate was 42%.",
-        runStartedAt: Date.UTC(2026, 9, 1, 23, 59),
-        toolCalls: [],
-        toolResults: [],
-      }),
-    );
+    const evaluate = (
+      toolCalls: AgentLoopFinalResponseGuardContext["toolCalls"],
+      toolResults: AgentLoopFinalResponseGuardContext["toolResults"],
+    ) =>
+      realDataFinalGuard(
+        guardContext({
+          userText:
+            "Compare activation rate from 2026-13-01 to 2026-13-07 vs the equivalent period one year ago.",
+          draftText: "The activation rate was 42%.",
+          runStartedAt: Date.UTC(2026, 9, 1, 23, 59),
+          toolCalls,
+          toolResults,
+        }),
+      );
+    const rolledOver = { startDate: "2027-01-01", endDate: "2027-01-07" };
+    const rolledOverYearAgo = {
+      startDate: "2026-01-01",
+      endDate: "2026-01-07",
+    };
 
-    expect(result).toMatchObject({
+    expect(
+      evaluate(
+        [
+          dbtMetricCall(rolledOver, [], "current"),
+          dbtMetricCall(rolledOverYearAgo, [], "year-ago"),
+        ],
+        [
+          dbtMetricResult(
+            { groupBy: [], timeRange: rolledOver },
+            undefined,
+            {},
+            "current",
+          ),
+          dbtMetricResult(
+            { groupBy: [], timeRange: rolledOverYearAgo },
+            undefined,
+            {},
+            "year-ago",
+          ),
+        ],
+      ),
+    ).toMatchObject({
       retryMessage: expect.stringContaining("same bounded date range"),
+    });
+    expect(evaluate([], [])).toMatchObject({
+      retryMessage: expect.stringContaining("no real source query ran"),
     });
   });
 

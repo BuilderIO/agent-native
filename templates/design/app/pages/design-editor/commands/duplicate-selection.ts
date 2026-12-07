@@ -1,8 +1,8 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CodeLayerNode } from "@shared/code-layer";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import { remapClonedNativeEffectBindings } from "@shared/native-effect-cloning";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -170,10 +170,6 @@ export interface DuplicateSelectionArgs {
   contentUndoStackRef?: RefObject<ContentHistoryEntry[]>;
   localContentUndoStackRef?: RefObject<ContentHistoryChange[]>;
   overviewSelectedScreenIds: string[];
-  remapMotionTracksForClone: (
-    nodeIdMap: Map<string, string>,
-    targetFileId: string,
-  ) => void;
   runtimeStructureInsertRevisionRef?: RefObject<number>;
   selectionBefore?: GeometryHistorySelection;
   selectedCanvasSelector: string;
@@ -187,6 +183,8 @@ export interface DuplicateSelectionArgs {
   setOverviewSelectedScreenIds: Dispatch<SetStateAction<string[]>>;
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setSelectedLayerIdsState: Dispatch<SetStateAction<string[]>>;
+  /** Loads selected screens whose source is not loaded, then duplicates again. */
+  loadUnloadedScreens?: (screenIds: string[]) => void;
   t: (key: string, options?: Record<string, unknown>) => string;
   undoManagerRef: RefObject<Y.UndoManager | null>;
   viewModeRef: RefObject<"single" | "overview">;
@@ -239,7 +237,6 @@ export function runDuplicateSelection({
   contentUndoStackRef,
   localContentUndoStackRef,
   overviewSelectedScreenIds,
-  remapMotionTracksForClone,
   runtimeStructureInsertRevisionRef,
   selectionBefore,
   selectedCanvasSelector,
@@ -252,6 +249,7 @@ export function runDuplicateSelection({
   t,
   undoManagerRef,
   viewModeRef,
+  loadUnloadedScreens,
 }: DuplicateSelectionArgs) {
   trace("structure", "duplicate-selection", {
     canEdit: canEditDesign || canEditLiveScreen,
@@ -263,9 +261,10 @@ export function runDuplicateSelection({
   let structureUnsupported = false;
   const onUnsupportedStructure = () => {
     structureUnsupported = true;
-    toast.error(
-      t("designEditor.componentInstances.linkedStructureUnsupported"),
-    );
+    toast.add({
+      type: "error",
+      title: t("designEditor.componentInstances.linkedStructureUnsupported"),
+    });
   };
   const snapshots = getSelectedLayerSnapshots();
   const liveScreenSelection =
@@ -296,13 +295,14 @@ export function runDuplicateSelection({
         operation: "duplicate",
         reason: edit.reason,
       });
-      toast.error(
-        t(
+      toast.add({
+        type: "error",
+        title: t(
           edit.refusal === "no-item"
             ? "designEditor.toasts.repeatRowPickOnCanvas"
             : "designEditor.toasts.repeatListNotEditable",
         ),
-      );
+      });
       return;
     }
   }
@@ -449,7 +449,6 @@ export function runDuplicateSelection({
               selectionNodeIds: plan.selectionNodeIds,
             },
             selectionBefore,
-            () => remapMotionTracksForClone(plan.nodeIdMap, file.id),
           );
           return;
         }
@@ -514,7 +513,6 @@ export function runDuplicateSelection({
             sourcePositionByInsertedRootId.set(rootNodeId, sourcePosition);
           }
         }
-        remapMotionTracksForClone(result.nodeIdMap, file.id);
       }
       if (insertedRootNodeIds.length === 0) continue;
       content = remapClonedNativeEffectBindings(content, clonedNodeIdMap);
@@ -663,7 +661,10 @@ export function runDuplicateSelection({
     const baseContent = getFreshActiveContent();
     const html = getElementOuterHtml(baseContent, selectedElement.selector);
     if (!html) {
-      toast.error(t("designEditor.toasts.duplicateElementFailed"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.duplicateElementFailed"),
+      });
       return;
     }
     const selector = selectedCanvasSelector ?? selectedElement.selector;
@@ -721,7 +722,10 @@ export function runDuplicateSelection({
         forcePreviewFullDocument: true,
       });
     } else {
-      toast.error(t("designEditor.toasts.duplicateElementFailed"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.duplicateElementFailed"),
+      });
     }
     return;
   }
@@ -731,6 +735,15 @@ export function runDuplicateSelection({
       : activeFile
         ? [activeFile.id]
         : [];
+  const unloadedScreenIds = screenIdsToDuplicate.filter(
+    (screenId) => !files.some((file) => file.id === screenId),
+  );
+  if (unloadedScreenIds.length > 0) {
+    if (loadUnloadedScreens) loadUnloadedScreens(unloadedScreenIds);
+    else
+      toast.add({ type: "error", title: t("designEditor.sourceLoadFailed") });
+    return;
+  }
   const historyBatchId = `duplicate-selection-${++duplicateSelectionBatchSequence}`;
   screenIdsToDuplicate.forEach((screenId) =>
     handleDuplicateScreen(screenId, {

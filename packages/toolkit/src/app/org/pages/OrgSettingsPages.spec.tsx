@@ -19,9 +19,11 @@ const mocks = vi.hoisted(() => {
     changeRole: mutation(),
     removeMember: mutation(),
     updateOrg: mutation(),
+    setPolicy: mutation(),
     deleteOrg: mutation(),
     setVisualIdentity: mutation(),
     members: [] as Array<{ email: string; role: string; name?: string }>,
+    isWorkspace: false,
   };
 });
 
@@ -34,6 +36,7 @@ const ENGLISH: Record<string, string> = {
   "agentChat.settingsOrg.members.roleFor": "Role for {{name}}",
   "agentChat.settingsOrg.members.moreActions": "More actions for {{name}}",
   "agentChat.settingsOrg.auth.view": "View",
+  "agentChat.chatFirst.createApp": "Create app",
 };
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -44,6 +47,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
 }));
 
 vi.mock("@agent-native/core/client/org", () => ({
+  useSetOrgInvitationPolicy: () => mocks.setPolicy,
   useOrg: () => ({
     data: mocks.org,
     isLoading: false,
@@ -69,6 +73,27 @@ vi.mock("@agent-native/core/client/org", () => ({
   useUpdateOrg: () => mocks.updateOrg,
   useDeleteOrg: () => mocks.deleteOrg,
   useSetOrgVisualIdentity: () => mocks.setVisualIdentity,
+  useWorkspaceAppAccess: () => ({
+    data: { apps: [] },
+    isLoading: false,
+    error: null,
+    isFetching: false,
+    refetch: vi.fn(),
+  }),
+  useSetWorkspaceAppAccess: () => mutationStub,
+}));
+
+const mutationStub = { error: null, isPending: false, mutate: vi.fn() };
+
+vi.mock("../AppsAccessSection.js", () => ({
+  WorkspaceAppPrivacySettingsSection: () => <div id="app-privacy" />,
+}));
+
+vi.mock("../workspace-app-links.js", () => ({
+  useOrgSwitcherAppLinks: () => ({
+    isWorkspace: mocks.isWorkspace,
+    dispatchAllAppsHref: "/apps",
+  }),
 }));
 
 vi.mock("../../settings/shell/context.js", () => ({
@@ -106,11 +131,15 @@ vi.mock("../TeamOnboardingCards.js", () => ({
   NoOrgCard: () => <div data-testid="no-org" />,
 }));
 
+import { OrgAppsPage } from "./OrgAppsPage.js";
 import {
   OrgAuthenticationPage,
   describeSignInMethods,
 } from "./OrgAuthenticationPage.js";
-import { OrgGeneralPage } from "./OrgGeneralPage.js";
+import {
+  OrgGeneralPage,
+  OrgGeneralPageActionsProvider,
+} from "./OrgGeneralPage.js";
 import { OrgMembersPage } from "./OrgMembersPage.js";
 
 function orgInfo(overrides: Partial<OrgInfo> = {}): OrgInfo {
@@ -144,6 +173,7 @@ describe("Organization settings pages", () => {
     document.body.appendChild(container);
     root = createRoot(container);
     mocks.members = [];
+    mocks.isWorkspace = false;
   });
 
   afterEach(() => {
@@ -261,6 +291,27 @@ describe("Organization settings pages", () => {
       expect(container.querySelector("#workspace-url")).toBeNull();
     });
 
+    it("puts no header action on the page without a provider", () => {
+      mocks.org = orgInfo();
+      render(<OrgGeneralPage />);
+
+      expect(mocks.header).not.toHaveBeenCalled();
+    });
+
+    it("hands a provider's actions to the page header", () => {
+      mocks.org = orgInfo();
+      render(
+        <OrgGeneralPageActionsProvider actions={<button>make-org</button>}>
+          <OrgGeneralPage />
+        </OrgGeneralPageActionsProvider>,
+      );
+
+      const header = mocks.header.mock.calls.at(-1)?.[0] as {
+        action: React.ReactNode;
+      };
+      expect(header.action).toEqual(<button>make-org</button>);
+    });
+
     it("gives the owner the danger zone", () => {
       mocks.org = orgInfo();
       render(<OrgGeneralPage />);
@@ -356,6 +407,34 @@ describe("Organization settings pages", () => {
       );
     });
 
+    it("shows the opt-in invitation toggle to an admin and wires the mutation", () => {
+      mocks.org = orgInfo({
+        role: "admin",
+        email: "admin@example.test",
+        memberInvitations: { mode: "org-setting", onlyAdminsCanInvite: false },
+      });
+      render(<OrgMembersPage />);
+      const toggle =
+        container.querySelector<HTMLButtonElement>('[role="switch"]');
+      expect(toggle).not.toBeNull();
+      act(() => toggle?.click());
+      expect(mocks.setPolicy.mutate).toHaveBeenCalledWith(true);
+    });
+
+    it("hides the invitation toggle outside org-setting mode and from members", () => {
+      mocks.org = orgInfo({
+        memberInvitations: { mode: "members", onlyAdminsCanInvite: false },
+      });
+      render(<OrgMembersPage />);
+      expect(container.querySelector('[role="switch"]')).toBeNull();
+      mocks.org = orgInfo({
+        role: "member",
+        memberInvitations: { mode: "org-setting", onlyAdminsCanInvite: false },
+      });
+      render(<OrgMembersPage />);
+      expect(container.querySelector('[role="switch"]')).toBeNull();
+    });
+
     it("gives an admin a remove menu for members only, and no role select", () => {
       mocks.org = orgInfo({ role: "admin", email: "admin@example.test" });
       render(<OrgMembersPage />);
@@ -387,6 +466,47 @@ describe("Organization settings pages", () => {
         container.querySelector('[aria-label^="More actions"]'),
       ).toBeNull();
       expect(mocks.header).toHaveBeenLastCalledWith(null);
+    });
+  });
+
+  describe("Apps", () => {
+    it("offers app creation from the empty workspace app list", () => {
+      mocks.org = orgInfo({ role: "admin" });
+      mocks.isWorkspace = true;
+      render(<OrgAppsPage />);
+
+      const createApp = Array.from(container.querySelectorAll("a")).find(
+        (link) => link.textContent.includes("Create app"),
+      );
+      expect(createApp.getAttribute("href")).toBe("/apps");
+    });
+
+    it("renders an app's extra groups after Defaults", () => {
+      mocks.org = orgInfo({ role: "admin" });
+      render(
+        <OrgAppsPage
+          extraGroups={<section id="hosted-apps">Hosted</section>}
+        />,
+      );
+
+      const defaults = container.querySelector("#app-defaults");
+      const extra = container.querySelector("#hosted-apps");
+      expect(defaults).not.toBeNull();
+      expect(
+        defaults!.compareDocumentPosition(extra!) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+
+    it("keeps the extra groups from members", () => {
+      mocks.org = orgInfo({ role: "member" });
+      render(
+        <OrgAppsPage
+          extraGroups={<section id="hosted-apps">Hosted</section>}
+        />,
+      );
+
+      expect(container.querySelector("#hosted-apps")).toBeNull();
     });
   });
 });

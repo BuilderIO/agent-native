@@ -1,11 +1,7 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appBasePath, appPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  useDbSync,
-  getBrowserTabId,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { getBrowserTabId } from "@agent-native/core/client/browser-tab-id";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import {
   getEmbedAuthToken,
   isEmbedAuthActive,
@@ -16,7 +12,9 @@ import {
   useT,
   type LocaleCode,
 } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { useSession } from "@agent-native/core/client/use-session";
 import {
   createHomeSuggestionOrder,
   createHomeSuggestionRandom,
@@ -26,17 +24,23 @@ import {
   useHomeSuggestionSeedForHome,
 } from "@agent-native/toolkit/app-shell";
 import { PromptComposer } from "@agent-native/toolkit/app/chat/composer/index";
+import { useStartupInteractionBlocked } from "@agent-native/toolkit/app/onboarding";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import {
   AppShellSkeleton,
+  ErrorBoundary as SharedErrorBoundary,
   type AppShellFirstPaintHome,
 } from "@agent-native/toolkit/app/shared";
 import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared";
 import { CommandMenu } from "@agent-native/toolkit/app/shared";
+import { ToolkitProvider } from "@agent-native/toolkit/provider";
+import { ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
+import { PopupSizeProvider } from "@agent-native/toolkit/ui/base-ui/popup-size";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Toaster } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   IconArrowRight,
   IconArrowsMaximize,
-  IconComponents,
   IconHome,
   IconHierarchy2,
   IconHistory,
@@ -46,7 +50,14 @@ import {
 } from "@tabler/icons-react";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "next-themes";
-import { useCallback, useMemo, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   Links,
   Meta,
@@ -59,16 +70,16 @@ import {
 } from "react-router";
 import type { LinksFunction } from "react-router";
 
+import { DesignEditorLoading } from "@/components/design/DesignEditorLoading";
 import {
   DesignHomeLibrary,
   type DesignHomeLibraryTab,
 } from "@/components/home/DesignHomeLibrary";
 import { DesignRecentSkeleton } from "@/components/home/DesignRecentSkeleton";
+import { DesignLoadingShell } from "@/components/layout/DesignLoadingShell";
 import { Layout as AppLayout } from "@/components/layout/Layout";
 import { DesignTemplateGrid } from "@/components/templates/DesignTemplateGrid";
-import { Button } from "@/components/ui/button";
-import { Toaster } from "@/components/ui/sonner";
-import { AppToolkitProvider } from "@/components/ui/toolkit-provider";
+import { designSystem } from "@/design-system";
 import {
   DESIGN_HOME_SUGGESTION_POOLS,
   trackDesignHomeSuggestionClick,
@@ -84,6 +95,10 @@ import {
 import "@/lib/register-google-font-catalog";
 
 import changelog from "../CHANGELOG.md?raw";
+import {
+  BUILDER_SIGNUP_EXPERIMENT_ID,
+  BUILDER_SIGNUP_HOSTED_HOSTS,
+} from "../shared/builder-signup.js";
 import { getDesignGenerationPageviewProvenanceFromProperties } from "../shared/generation-provenance.js";
 import {
   DESIGN_HOME_LIBRARY_TAB_HANDOFF_INIT_SCRIPT,
@@ -176,17 +191,27 @@ function DesignFirstPaintLibrary({
   messages: typeof designEnglish;
 }) {
   const location = useLocation();
-  const [value, setValue] = useState<DesignHomeLibraryTab>(
+  const [isSaveTemplateGettingStarted] = useState(
     () =>
-      readDesignHomeLibraryInitialState(
-        new URLSearchParams(location.search).get("gettingStarted") ===
-          "save-template",
-      ).tab,
+      new URLSearchParams(location.search).get("gettingStarted") ===
+      "save-template",
   );
+  const [value, setValue] = useState<DesignHomeLibraryTab>("templates");
+  const userSelectedRef = useRef(false);
+
+  useEffect(() => {
+    if (!userSelectedRef.current) {
+      setValue(
+        readDesignHomeLibraryInitialState(isSaveTemplateGettingStarted).tab,
+      );
+    }
+  }, [isSaveTemplateGettingStarted]);
+
   return (
     <DesignHomeLibrary
       value={value}
       onValueChange={(nextValue) => {
+        userSelectedRef.current = true;
         setValue(nextValue);
         setDesignHomeLibraryTab(nextValue);
       }}
@@ -195,17 +220,15 @@ function DesignFirstPaintLibrary({
         recent: messages.home.recent,
       }}
       browseAll={
-        <Button
+        <ButtonLink
           variant="ghost"
           size="sm"
-          className="min-w-[111px] justify-center"
-          asChild
+          className="justify-center"
+          render={<Link to="/templates" />}
         >
-          <Link to="/templates">
-            {messages.home.browseAllTemplates}
-            <IconArrowRight />
-          </Link>
-        </Button>
+          {messages.home.browseAllTemplates}
+          <IconArrowRight />
+        </ButtonLink>
       }
       templates={
         <DesignTemplateGrid
@@ -228,7 +251,18 @@ function designFirstPaintCopy(messages: typeof designEnglish) {
   return {
     appName: messages.navigation.brand,
     pageTitle: messages.home.pageTitle,
-    promptTitle: messages.home.designPromptTitle,
+    promptTitle: <Skeleton>{messages.home.designTodayPromptTitle}</Skeleton>,
+    composerFallback: (
+      <div data-design-home-composer>
+        <Skeleton
+          className="h-29.5"
+          style={{ borderRadius: "var(--shape-panel)" }}
+        />
+      </div>
+    ),
+    frame: (main: ReactNode) => (
+      <DesignLoadingShell messages={messages}>{main}</DesignLoadingShell>
+    ),
     promptPlaceholder: messages.home.describeBuild,
     suggestedPromptsLabel: messages.home.suggestedPrompts,
     sidebarItems: [
@@ -242,24 +276,18 @@ function designFirstPaintCopy(messages: typeof designEnglish) {
         to: "/templates",
         icon: IconTemplate,
       },
-      {
-        label: messages.navigation.designSystems,
-        to: "/design-systems",
-        icon: IconComponents,
-      },
     ],
     templatesLabel: messages.navigation.templates,
     recentLabel: messages.home.recent,
     browseAllLabel: messages.home.browseAllTemplates,
     library: <DesignFirstPaintLibrary messages={messages} />,
-    skipPromptLabel: messages.promptDialog.skipPrompt,
+    skipPromptLabel: messages.promptDialog.goToCanvas,
   };
 }
 
 const designFirstPaintHome: Omit<AppShellFirstPaintHome, "suggestions"> = {
   appId: "design",
   ...designFirstPaintCopy(designEnglish),
-  headerHeight: 56,
   localizeMessages: (messages) =>
     designFirstPaintCopy(messages as typeof designEnglish),
   suggestionRole: "general",
@@ -284,7 +312,12 @@ const designFirstPaintHome: Omit<AppShellFirstPaintHome, "suggestions"> = {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-design-app suppressHydrationWarning>
+    <html
+      lang="en"
+      data-app-theme="design"
+      data-design-app
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="utf-8" />
         <meta
@@ -337,13 +370,41 @@ export function DbSyncSetup() {
   const location = useLocation();
   useDbSync({
     queryClient: qc,
-    queryKeys: ["designs", "design-systems", "design-files"],
+    queryKeys: ["designs", "design-files"],
     ignoreSource: getBrowserTabId(),
     actionInvalidatePredicate: shouldInvalidateDesignQueryForSync,
     realtime: isPrivateDesignEditorPath(location.pathname)
       ? { reason: "collaborators can edit this design while it is open" }
       : undefined,
   });
+  return null;
+}
+
+// Signed out there is no sync poller, so this tab's own WebMCP writes (the
+// only writers a signed-out board has) would otherwise never reach the canvas.
+// The refresh event does not name the action that wrote, so every design read
+// refetches; skipping "content-independent" reads would leave consent and
+// connection state stale after the actions that change them.
+const SIGNED_OUT_REFRESH_KEYS = new Set([
+  "action",
+  "designs",
+  "design-systems",
+  "design-files",
+]);
+
+export function SignedOutRefreshSetup() {
+  const qc = useQueryClient();
+  useEffect(() => {
+    const refresh = () => {
+      void qc.invalidateQueries({
+        predicate: (query) =>
+          SIGNED_OUT_REFRESH_KEYS.has(String(query.queryKey[0])),
+      });
+    };
+    window.addEventListener("agentNative:refresh-data", refresh);
+    return () =>
+      window.removeEventListener("agentNative:refresh-data", refresh);
+  }, [qc]);
   return null;
 }
 
@@ -382,9 +443,7 @@ function DesignCommandMenu({
       chatStorageKey={DESIGN_CHAT_STORAGE_KEY}
     >
       <CommandMenu.Group heading={t("root.commandActions")}>
-        {isDesignEditor ||
-        location.pathname.startsWith("/templates") ||
-        location.pathname.startsWith("/design-systems") ? (
+        {isDesignEditor || location.pathname.startsWith("/templates") ? (
           <CommandMenu.Item onSelect={() => navigate("/home")}>
             {t("navigation.home")}
           </CommandMenu.Item>
@@ -425,12 +484,11 @@ function DesignCommandMenu({
 }
 
 function DesignToaster() {
+  const t = useT();
   return (
     <Toaster
-      richColors
-      position="bottom-right"
-      offset={{ bottom: 44, right: 32 }}
-      mobileOffset={{ bottom: 44, right: 16 }}
+      regionLabel={t("common.notifications")}
+      closeLabel={t("common.dismissNotification")}
     />
   );
 }
@@ -441,14 +499,18 @@ function PrivateRootContent() {
   const [cmdkOpen, setCmdkOpen] = useState(false);
   const hasSession = Boolean(session?.email);
   const isPublicVisualEdit = location.pathname === "/visual-edit";
+  const activatingBuilderSignup = useStartupInteractionBlocked();
+  useEffect(() => {
+    if (activatingBuilderSignup) setCmdkOpen(false);
+  }, [activatingBuilderSignup]);
   useDesignVariantPickTracking();
   // The home prompt composer takes focus on load, and without this the shortcut
   // is swallowed whenever a contenteditable has focus.
   useCommandMenuShortcut(
     useCallback(() => {
-      if (!hasSession || isPublicVisualEdit) return;
+      if (!hasSession || isPublicVisualEdit || activatingBuilderSignup) return;
       setCmdkOpen(true);
-    }, [hasSession, isPublicVisualEdit]),
+    }, [activatingBuilderSignup, hasSession, isPublicVisualEdit]),
     { allowContentEditable: true },
   );
 
@@ -462,10 +524,15 @@ function PrivateRootContent() {
 
   return (
     <>
-      {hasSession && <DbSyncSetup />}
+      {hasSession ? <DbSyncSetup /> : <SignedOutRefreshSetup />}
       <OpenVisualEditWebMcp />
       {hasSession && !isPublicVisualEdit && (
-        <DesignCommandMenu open={cmdkOpen} onOpenChange={setCmdkOpen} />
+        <DesignCommandMenu
+          open={cmdkOpen && !activatingBuilderSignup}
+          onOpenChange={(open) => {
+            if (!open || !activatingBuilderSignup) setCmdkOpen(open);
+          }}
+        />
       )}
       {content}
     </>
@@ -534,7 +601,7 @@ export default function Root() {
       ),
     [homeSuggestionOrder, homeSuggestionRole, homeSuggestionSeed],
   );
-  const firstPaintHome =
+  const firstPaint =
     location.pathname === "/" || location.pathname === "/home" ? (
       <QueryClientProvider client={queryClient}>
         <AppShellSkeleton
@@ -551,17 +618,23 @@ export default function Root() {
           }}
         />
       </QueryClientProvider>
+    ) : isPrivateDesignEditorPath(location.pathname) ? (
+      <div className="h-dvh bg-surface-canvas">
+        <DesignEditorLoading label={designEnglish.home.openingDesign} server />
+      </div>
     ) : undefined;
   return (
     <HomeSuggestionSeedProvider
       seed={homeSuggestionSeed}
       role={homeSuggestionRole}
     >
-      <AppToolkitProvider>
+      <ToolkitProvider designSystem={designSystem}>
         <AppProviders
+          builderSignupExperiment={BUILDER_SIGNUP_EXPERIMENT_ID}
+          builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
           queryClient={queryClient}
           skeletonLayout="prompt-library"
-          {...(firstPaintHome ? { clientOnlyFallback: firstPaintHome } : {})}
+          {...(firstPaint ? { clientOnlyFallback: firstPaint } : {})}
           sessionBypass={sessionBypass}
           {...(supportsUnsupportedDeviceNotice(location.pathname)
             ? {
@@ -577,11 +650,15 @@ export default function Root() {
           i18n={{ catalog: i18nCatalog }}
           toaster={<DesignToaster />}
         >
-          <PrivateRootContent />
+          <PopupSizeProvider size="sm">
+            <PrivateRootContent />
+          </PopupSizeProvider>
         </AppProviders>
-      </AppToolkitProvider>
+      </ToolkitProvider>
     </HomeSuggestionSeedProvider>
   );
 }
 
-export { ErrorBoundary } from "@agent-native/toolkit/app/shared";
+export function ErrorBoundary() {
+  return <SharedErrorBoundary genericErrors />;
+}

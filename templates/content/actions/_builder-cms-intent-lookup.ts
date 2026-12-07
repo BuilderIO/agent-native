@@ -1,6 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { BUILDER_CMS_SAFE_WRITE_MODEL } from "../shared/api.js";
 import { readBuilderCmsContentEntries } from "./_builder-cms-read-client.js";
 import type { BuilderCmsSourceEntry } from "./_builder-cms-source-adapter.js";
 import { BUILDER_CMS_EXECUTION_MARKER_FIELD } from "./_builder-cms-write-adapter.js";
@@ -64,6 +63,7 @@ function compactMatch(entry: BuilderCmsSourceEntry): BuilderCmsIntentMatch {
 }
 
 export async function lookupBuilderCmsSafeModelIntent(args: {
+  model: string;
   marker?: string;
   exactTitle?: string;
   intendedFields?: Record<string, unknown>;
@@ -74,9 +74,8 @@ export async function lookupBuilderCmsSafeModelIntent(args: {
     throw new Error("Provide an exact execution marker or exact title.");
   }
   const result = await readBuilderCmsContentEntries({
-    model: BUILDER_CMS_SAFE_WRITE_MODEL,
+    model: args.model,
     rawData: true,
-    requirePrivateKey: true,
     requireBoundOAuth: true,
     limit: 10_000,
     expectedSourceSpace: args.expectedSourceSpace,

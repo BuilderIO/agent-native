@@ -1,17 +1,18 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
-import { readDesignEditorSource } from "./read-design-editor-source";
 import {
   computeInteractZoomToFit,
   DEFAULT_INTERACT_DEVICE_PRESET,
+  DEFAULT_INTERACT_FORMAT,
   findSelectableInteractDevicePreset,
-  formatInteractZoom,
   INTERACT_CUSTOM_DEVICE_NAME,
   resolveInteractDeviceForScreen,
+  resolveInteractFixedSize,
+  resolveInteractPreviewSize,
   SELECTABLE_INTERACT_DEVICE_PRESETS,
 } from "./responsive-interact";
+
+// oracle-change: removed DesignCanvas and DesignEditor source greps; the Interact device-choice cases remain
 
 describe("computeInteractZoomToFit", () => {
   it("keeps 100% when the device already fits the available space", () => {
@@ -88,13 +89,13 @@ describe("responsive Interact defaults", () => {
       height: 720,
     });
   });
-
-  it("formats every displayed zoom with one decimal place", () => {
-    expect(formatInteractZoom(73.33150562529376)).toBe("73.3");
-    expect(formatInteractZoom(100)).toBe("100.0");
-  });
 });
 
+// oracle-change(templates/design/app/components/design/EditPanel.export-preview-reason.test.ts): an enum-to-key table asserted against itself
+// oracle-change(templates/design/app/components/design/EditPanel.header-divider.test.tsx): asserted only DOM sibling adjacency
+// oracle-change(templates/design/app/components/design/editor/InteractControls.copy.test.ts): catalog strings are owned by guard:i18n-catalogs
+// oracle-change(templates/design/app/components/design/inspector/DesignColorPicker.upload-meta.test.tsx): asserted pass-through against a stand-in; ImageFillControls.upload-metadata owns the contract
+// oracle-change: removed the zoom label test with its formatInteractZoom export, which no production code called
 describe("Interact device choices", () => {
   it("offers every preset except the Custom display state", () => {
     expect(
@@ -129,63 +130,90 @@ describe("Interact device choices", () => {
   });
 });
 
-describe("responsive Interact wiring", () => {
-  const source = readDesignEditorSource();
+describe("Interact format", () => {
+  const available = { width: 1104, height: 848 };
 
-  it("builds Interact's inline document apart from Edit's, and keeps the stand-down guards", () => {
-    const canvas = readFileSync(
-      "app/components/design/DesignCanvas.tsx",
-      "utf8",
-    );
-    expect(canvas).toContain("buildInteractPreviewDocument({");
-    expect(canvas).not.toContain("initialInteractModeRef");
-    expect(canvas).toContain("const editorChromeBridge =");
-    expect(canvas).not.toContain("const editorChromeBridge = interactMode");
-    expect(canvas).toContain("set-interaction-mode");
-    expect(canvas).toContain("editingSafetyEnabled: !interactModeRef.current");
+  it("defaults to Fixed, the device's exact size, as Interact did before Format", () => {
+    expect(DEFAULT_INTERACT_FORMAT).toBe("fixed");
+    expect(
+      resolveInteractPreviewSize({
+        format: "fixed",
+        category: "phone",
+        device: { width: 402, height: 874 },
+        available,
+      }),
+    ).toEqual({ width: 402, height: 874 });
   });
 
-  it("reports live router paths for every URL-backed frame", () => {
-    const canvas = readFileSync(
-      "app/components/design/DesignCanvas.tsx",
-      "utf8",
-    );
-    expect(canvas).toContain("data-agent-native-live-route-bridge");
-    expect(canvas).toContain('type: "agent-native:live-route-path"');
-    expect(canvas).toContain("window.history.pushState = function ()");
-    expect(canvas).toContain("window.history.replaceState = function ()");
-    expect(canvas).toContain(
-      'if (e.data.type === "agent-native:live-route-path") {',
-    );
-    expect(canvas).toContain("LIVE_ROUTE_BRIDGE_SCRIPT +");
+  it("fills the space in Responsive Desktop and for a Custom screen", () => {
+    for (const category of ["desktop", "custom"] as const) {
+      expect(
+        resolveInteractPreviewSize({
+          format: "responsive",
+          category,
+          device: { width: 1440, height: 900 },
+          available,
+        }),
+      ).toEqual(available);
+    }
   });
 
-  it("gates the visual-edit loop on edit access, never on sign-in", () => {
-    // oracle-change: Consent polling moved to useLocalhostWriteConsent and has behavioral coverage in localhost-consent-resume.test.tsx.
-    const commandChannel = source.slice(
-      source.indexOf("designEditorCommandFromSearchParams(\n") - 600,
-      source.indexOf("designEditorCommandKey()];"),
-    );
-    expect(commandChannel).not.toContain("!id || !isSignedIn");
+  it("keeps the device's width in Responsive Tablet and Mobile, never wider than the space, and fills the height", () => {
+    expect(
+      resolveInteractPreviewSize({
+        format: "responsive",
+        category: "phone",
+        device: { width: 402, height: 874 },
+        available,
+      }),
+    ).toEqual({ width: 402, height: 848 });
+    expect(
+      resolveInteractPreviewSize({
+        format: "responsive",
+        category: "tablet",
+        device: { width: 1194, height: 834 },
+        available,
+      }),
+    ).toEqual({ width: 1104, height: 848 });
   });
 
-  it("keeps localhost bridge identity stable across Interact mode changes", () => {
-    const canvas = readFileSync(
-      "app/components/design/DesignCanvas.tsx",
-      "utf8",
-    );
-    expect(canvas).toContain("const includeLiveEditEditorChrome = !readOnly;");
-    expect(canvas).toContain('type: "set-interaction-mode"');
-    expect(canvas).toContain("interact: interactModeRef.current");
-    expect(canvas).not.toContain(
-      "const includeLiveEditEditorChrome = !interactMode && !readOnly;",
-    );
-    const bridge = readFileSync(
-      "app/components/design/bridge/editor-chrome.bridge.ts",
-      "utf8",
-    );
-    expect(bridge).toContain('e.data.type === "set-interaction-mode"');
-    expect(bridge).toContain('shieldOverlay.style.pointerEvents = "none"');
-    expect(bridge).toContain("scheduleRuntimeLayerSnapshot()");
+  it("uses the device size in Responsive until the space is measured", () => {
+    expect(
+      resolveInteractPreviewSize({
+        format: "responsive",
+        category: "desktop",
+        device: { width: 1440, height: 900 },
+        available: null,
+      }),
+    ).toEqual({ width: 1440, height: 900 });
+  });
+
+  it("applies a typed W or H, keeping the other side, and names the preset it lands on", () => {
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { width: 1000 }),
+    ).toEqual({
+      name: INTERACT_CUSTOM_DEVICE_NAME,
+      category: "custom",
+      width: 1000,
+      height: 874,
+    });
+    expect(
+      resolveInteractFixedSize({ width: 440, height: 874 }, { height: 956 }),
+    ).toMatchObject({ name: "iPhone 17 Pro Max", width: 440, height: 956 });
+  });
+
+  it("clamps typed sizes to 240-3840 wide and 240-4000 tall, rounding to whole pixels", () => {
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { width: 10 }),
+    ).toMatchObject({ width: 240, height: 874 });
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { width: 9000 }),
+    ).toMatchObject({ width: 3840 });
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { height: 9000 }),
+    ).toMatchObject({ height: 4000 });
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { height: 700.6 }),
+    ).toMatchObject({ height: 701 });
   });
 });

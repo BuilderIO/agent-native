@@ -1,5 +1,9 @@
 // @vitest-environment happy-dom
 
+import {
+  WRITE_FAILURE_EVENT,
+  type WriteFailureDetail,
+} from "@agent-native/core/client/write-failure";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -9,6 +13,9 @@ const mocks = vi.hoisted(() => ({
   isPending: false,
   composer: {} as {
     onChange?: (value: string) => void;
+    onMentionsChange?: (
+      mentions: { label: string; email?: string | null }[],
+    ) => void;
     onSubmit?: () => void;
   },
 }));
@@ -72,13 +79,13 @@ vi.mock("@/components/workspace/notifications-list", () => ({
   ),
 }));
 
-vi.mock("@/components/player/comment-composer", () => ({
-  CommentComposer: (props: {
-    onChange: (value: string) => void;
-    onSubmit: () => void;
-  }) => {
+vi.mock("@/components/player/clip-comment-box", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@/components/player/clip-comment-box")
+  >()),
+  ClipCommentBox: (props: typeof mocks.composer) => {
     mocks.composer = props;
-    return <textarea readOnly />;
+    return <div role="textbox" />;
   },
 }));
 
@@ -123,6 +130,44 @@ describe("NotificationsRoute reply", () => {
         threadId: "thread-1",
       }),
     );
+  });
+
+  it("sends the person a reply mentions with Clips' mention args", async () => {
+    await openReply("@Sam Rivera can you check?");
+    act(() =>
+      mocks.composer.onMentionsChange?.([
+        { label: "Sam Rivera", email: "sam@example.com" },
+      ]),
+    );
+    await act(async () => mocks.composer.onSubmit?.());
+
+    expect(mocks.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        content: "@Sam Rivera can you check?",
+        mentions: [{ email: "sam@example.com", name: "Sam Rivera" }],
+      }),
+    );
+  });
+
+  it("announces a failed reply through the shared write-failure toast", async () => {
+    const failure = new Error("Action add-comment failed: boom");
+    mocks.mutateAsync.mockRejectedValueOnce(failure);
+    const reported: WriteFailureDetail[] = [];
+    const listener = (event: Event) => {
+      reported.push((event as CustomEvent<WriteFailureDetail>).detail);
+    };
+    window.addEventListener(WRITE_FAILURE_EVENT, listener);
+
+    try {
+      await openReply("On it");
+      await act(async () => mocks.composer.onSubmit?.());
+    } finally {
+      window.removeEventListener(WRITE_FAILURE_EVENT, listener);
+    }
+
+    expect(reported).toEqual([
+      { error: failure, label: "notificationsRoute.sendFailed" },
+    ]);
   });
 
   it("doesn't send again while the first reply is on its way", async () => {

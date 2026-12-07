@@ -1,0 +1,114 @@
+---
+title: "Staged Uploads"
+description: "Send files larger than a host's request limit by uploading them in chunks to private storage, then pass a handle to your server code."
+---
+
+# Staged Uploads
+
+Staged uploads send a file that is bigger than one request body. The browser uploads the file in chunks to private storage, and your server code reads the whole file later with a handle.
+
+## When to use it {#when-to-use}
+
+Use staged uploads when a file can be larger than the host's per-request limit. On serverless hosts that limit is 4 MB by default. The same limit applies to responses, so a server action that returns a large file can stage it and return a link.
+
+Files under the limit can go through a normal request. Staged files are private and expire after one hour. For a file that needs a durable URL, use [File Uploads](/docs/file-uploads) instead.
+
+## Requirements {#requirements}
+
+Private storage must be connected. Without it, starting an upload or staging server bytes fails with `storage_unavailable` (HTTP 503). The error message says to connect Builder.io or add S3-compatible storage in Settings → File uploads.
+
+Staging requires a signed-in user. A handle works only for the user who created it.
+
+## Browser API {#browser-api}
+
+`stageUpload()` from `@agent-native/core/client/staged-upload` uploads a `Blob` and returns a handle:
+
+```ts
+import { stageUpload } from "@agent-native/core/client/staged-upload";
+
+const { handle } = await stageUpload(file, {
+  purpose: "design-export",
+  onProgress: (sentBytes, totalBytes) => {
+    setPercent(Math.round((sentBytes / totalBytes) * 100));
+  },
+});
+
+// Send `handle` to your server action. The action reads the file with readStagedUpload().
+```
+
+Options:
+
+- `purpose` (required): 1 to 64 characters, lowercase letters, digits, `.`, `_`, or `-`, starting with a letter or digit.
+- `onProgress(sentBytes, totalBytes)`: optional progress callback.
+- `signal`: an `AbortSignal` that cancels the upload.
+
+The function hashes the file with SHA-256 in the browser, starts an upload, and sends chunks three at a time. A chunk that fails with a network error or a 5xx response is sent once more. If the same user already staged identical bytes (same hash, size, and MIME type), the function returns the existing handle and sends nothing.
+
+On failure it throws `StagedUploadClientError`. Its `kind` is a server error kind, `network` when no response arrived, or `unexpected_response` when the response was not a staged-upload error.
+
+## Server API {#server-api}
+
+Server code reads a handle with `readStagedUpload()` from `@agent-native/core/staged-upload`:
+
+```ts
+import { readStagedUpload } from "@agent-native/core/staged-upload";
+
+const file = await readStagedUpload(handle);
+// file.bytes, file.mimeType, file.sha256, file.byteLength
+```
+
+The other functions in the same module:
+
+- `stageServerBytes(bytes, { purpose, mimeType })` stores bytes the server made and returns `{ handle, expiresAt }`.
+- `getStagedUploadReadUrl(handle, { contentType?, contentDisposition? })` returns `{ url, expiresAt }`, a link that reads the file from storage until the upload expires. It returns `null` when storage cannot give a link: the blob is encrypted, or the upload has more than one chunk.
+- `deleteStagedUploads(handles)` deletes the user's uploads now instead of waiting for them to expire.
+
+## HTTP routes {#routes}
+
+The client calls these routes under `/_agent-native/staged-uploads`. Most apps never call them directly.
+
+- `GET limits` returns `transportCeilingBytes` and `maxUploadBytes`.
+- `POST start` takes `byteLength`, `sha256`, `mimeType`, and `purpose`. It returns 201 with an `uploadId` and the chunk layout, or 200 with a `handle` when the bytes were already staged.
+- `PUT chunk?uploadId=…&index=…` takes the chunk as a raw `application/octet-stream` body.
+- `POST finish` takes `uploadId`, checks the SHA-256, and returns `handle` and `expiresAt`.
+
+## Config {#config}
+
+The fields belong to the `stagedUploads` section of the server app config. Each field has an environment variable.
+
+| Field                   | Environment variable                          | What it sets                                                                                                                      |
+| ----------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `transportCeilingBytes` | `AGENT_NATIVE_TRANSPORT_CEILING_BYTES`        | Largest request or response body the host allows in one call. Unset uses the host default. `null` means no ceiling. Minimum 1 MB. |
+| `maxUploadBytes`        | `AGENT_NATIVE_STAGED_UPLOAD_MAX_BYTES`        | Largest single file a browser upload can hold.                                                                                    |
+| `perUserQuotaBytes`     | `AGENT_NATIVE_STAGED_UPLOAD_USER_QUOTA_BYTES` | Most bytes one user can hold in unexpired staged uploads.                                                                         |
+
+## Limits {#limits}
+
+Sizes use binary units, so 1 MB is 1,048,576 bytes.
+
+| Limit                         | Default                                        | Field                   |
+| ----------------------------- | ---------------------------------------------- | ----------------------- |
+| Request and response ceiling  | 4 MB on serverless hosts, no ceiling elsewhere | `transportCeilingBytes` |
+| Largest single file (browser) | 50 MB                                          | `maxUploadBytes`        |
+| Unexpired bytes held per user | 256 MB                                         | `perUserQuotaBytes`     |
+
+- **Chunk size.** Chunks are sized so their base64 form fits under the ceiling, because some hosts base64-encode binary bodies. On the 4 MB default, a chunk is about 3 MB.
+- **Quota.** The quota counts unexpired uploads and is checked when an upload starts. Two starts at the same moment can go over it slightly.
+- **Expiry.** An upload expires one hour after its last start, finish, or reuse. Reads refuse an expired upload even before the sweep removes it.
+- **Cleanup sweep.** The sweep deletes expired chunks and their stored bytes, then the upload rows. It runs as part of the site sweep. Long-running servers also run it in process every 15 minutes, starting 30 seconds after boot.
+
+## Errors {#errors}
+
+Server errors come back as `{ error, message }` with the kind below. `StagedUploadClientError.kind` uses the same values.
+
+| Kind                  | HTTP status                           | Meaning                                                                                                           |
+| --------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `storage_unavailable` | 503                                   | No private storage is connected.                                                                                  |
+| `quota_exceeded`      | 413                                   | The upload would go over `perUserQuotaBytes`.                                                                     |
+| `expired`             | 410                                   | The upload is past its expiry.                                                                                    |
+| `not_found`           | 404                                   | No upload has this id.                                                                                            |
+| `forbidden`           | 403, or 401 when no user is signed in | The upload belongs to another user, or no user is signed in.                                                      |
+| `too_large`           | 413                                   | A file or chunk is over a limit.                                                                                  |
+| `incomplete`          | 409                                   | Chunks are missing, or the upload was never finished.                                                             |
+| `hash_mismatch`       | 422                                   | The bytes do not match the declared SHA-256, or a stored chunk has the wrong size. The server deletes the upload. |
+| `invalid_request`     | 400 (405 for a wrong method)          | The body or a field is malformed.                                                                                 |

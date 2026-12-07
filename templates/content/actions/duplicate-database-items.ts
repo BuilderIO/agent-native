@@ -5,11 +5,15 @@ import { and, asc, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
+import {
   documentCreationAttribution,
   requireDocumentRequestActor,
 } from "../server/lib/document-attribution.js";
 import {
-  syncPrivateCalloutReferences,
+  syncPrivateBodyReferences,
   syncPrivateIconReference,
   verifyPrivateIconCopiedFromDocument,
 } from "../server/lib/private-icon-references.js";
@@ -35,6 +39,7 @@ export default defineAction({
   description:
     "Duplicate multiple page rows in a content collection in one atomic batch. Use this for two or more selected/named rows instead of looping duplicate-database-item.",
   schema: databaseRowBatchSchema,
+  mcpTool: "search",
   run: async (args, ctx) => {
     const db = getDb();
     const { database, rows } = await resolveDatabaseRowsForBatch(args);
@@ -224,6 +229,7 @@ export default defineAction({
           position: duplicate.position,
           isFavorite: 0,
           hideFromSearch: duplicate.row.document.hideFromSearch,
+          fullWidth: duplicate.row.document.fullWidth,
           visibility: duplicate.row.document.visibility,
           ...documentCreationAttribution(currentUserEmail),
           createdAt: now,
@@ -242,7 +248,7 @@ export default defineAction({
             orgId: duplicate.row.document.orgId,
           },
         );
-        await syncPrivateCalloutReferences(
+        await syncPrivateBodyReferences(
           tx as unknown as ReturnType<typeof getDb>,
           {
             documentId: duplicate.duplicatedDocumentId,
@@ -310,6 +316,14 @@ export default defineAction({
         now,
       );
     });
+    await announceContentRecordsCreated(
+      duplicates.map((duplicate) => ({
+        database,
+        itemId: duplicate.duplicatedItemId,
+        documentId: duplicate.duplicatedDocumentId,
+      })),
+      contentRecordOrigin(ctx, "duplicate"),
+    );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
 

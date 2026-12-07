@@ -1,0 +1,112 @@
+/*
+ * Part: comment-pin
+ *
+ *   <button class="comment-pin" [data-unread] [data-selected] [data-resolved]>
+ *     <span class="comment-pin-avatar">      one person, ringed in the pin's fill; overlaps the next
+ *     <span class="comment-pin-count">       replies, after the avatars
+ *
+ * A comment's marker on a canvas: a 28px capsule with a square bottom-start
+ * corner that points at the spot. Unread pins fill with the brand; read and
+ * resolved pins sit on the raised surface. `data-selected` draws the open
+ * thread's double ring.
+ */
+
+@layer components {
+  .comment-pin {
+    --_fill: var(--surface-raised);
+    --_fg: var(--fg-default);
+    --_size: calc(var(--control-height-3) + var(--space-1));
+    --_radius: calc(var(--_size) / 2);
+    --_ring: var(--surface-raised);
+    --_edge: var(--line-subtle);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--_size);
+    margin: 0;
+    padding: calc(var(--space-1) / 2);
+    border: 0;
+    border-radius: var(--_radius) var(--_radius) var(--_radius) 0;
+    corner-shape: var(--corner-shape, round);
+    background-color: var(--_fill);
+    box-shadow:
+      0 0 0 1px var(--_edge),
+      var(--shadow-2);
+    color: var(--_fg);
+    font: inherit;
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+    cursor: default;
+    outline-style: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .comment-pin[data-unread] {
+    --_fill: var(--fill-brand);
+    --_fg: var(--fg-on-brand);
+    --_ring: var(--fill-brand);
+    --_edge: transparent;
+  }
+
+  .comment-pin[data-resolved] {
+    --_fg: var(--fg-muted);
+  }
+
+  .comment-pin[data-selected] {
+    box-shadow:
+      0 0 0 calc(var(--space-1) / 2) var(--surface-raised),
+      0 0 0 var(--space-1) var(--fill-brand),
+      var(--shadow-2);
+  }
+
+  @media (hover: hover) {
+    .comment-pin[data-unread]:hover {
+      --_fill: var(--fill-brand-hover);
+      --_ring: var(--fill-brand-hover);
+    }
+
+    .comment-pin:not([data-unread]):hover {
+      --_fill: var(--fill-neutral);
+      --_ring: var(--fill-neutral);
+    }
+  }
+
+  .comment-pin:focus-visible {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .comment-pin-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 0 0 0 calc(var(--space-1) / 2) var(--_ring);
+  }
+
+  .comment-pin-avatar + .comment-pin-avatar {
+    margin-inline-start: calc(var(--space-2) * -1);
+  }
+
+  .comment-pin-count {
+    padding-inline: 5px 6px;
+    font-weight: var(--font-weight-strong);
+    line-height: 12px;
+  }
+
+  .comment-pin svg {
+    flex-shrink: 0;
+    width: var(--control-icon-size-1);
+    height: var(--control-icon-size-1);
+    margin-inline: var(--space-1);
+  }
+
+  @media (forced-colors: active) {
+    .comment-pin {
+      border: 1px solid ButtonText;
+    }
+  }
+}

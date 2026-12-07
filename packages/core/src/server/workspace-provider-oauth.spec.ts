@@ -1,4 +1,4 @@
-import type { H3Event } from "h3";
+import { mockEvent, type H3Event } from "h3";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const resolveSecretMock = vi.hoisted(() => vi.fn());
@@ -84,9 +84,15 @@ import {
   resetAppConfigForTests,
 } from "../app-config/index.js";
 import { getWorkspaceConnectionProvider } from "../connections/catalog.js";
+import { OAUTH_ACCOUNT_ALREADY_LINKED_ERROR } from "../connections/oauth-callback-error.js";
 import { OAuthAccountOwnedByOtherUserError } from "../oauth-tokens/store.js";
 import { decryptSecretValue, encryptSecretValue } from "../secrets/crypto.js";
+import { ForbiddenError } from "../sharing/errors.js";
 import { decodeOAuthState, encodeOAuthState } from "./google-oauth.js";
+import {
+  SessionResolutionUnavailableError,
+  SessionResolutionLookupError,
+} from "./session-resolution-errors.js";
 import {
   buildWorkspaceProviderAuthorizationUrl,
   canConnectWorkspaceProviderOAuth,
@@ -153,6 +159,158 @@ function sigmaMetadataResponse(apiBaseUrl: string): Response {
 }
 
 describe("workspace provider OAuth", () => {
+  it.each([
+    {
+      name: "unsigned-in",
+      signedIn: false,
+      orgId: null,
+      role: null,
+      status: 401,
+    },
+    { name: "Personal", signedIn: true, orgId: null, role: null, status: 403 },
+    {
+      name: "non-admin member",
+      signedIn: true,
+      orgId: "org-acme",
+      role: "member",
+      status: 403,
+    },
+  ])(
+    "retains the normal $name refusal",
+    async ({ signedIn, orgId, role, status }) => {
+      const email = "requester@example.test";
+      callbackMocks.getSession.mockResolvedValue(signedIn ? { email } : null);
+      callbackMocks.getOrgContext.mockResolvedValue({ email, orgId, role });
+      const event = mockEvent(
+        new Request(
+          "https://example.test/_agent-native/connections/oauth/jira/start?appId=brain&scope=organization",
+        ),
+      );
+      await handleWorkspaceProviderOAuthStart(event, "jira");
+      expect(event.res.status).toBe(status);
+      expect(resolveSecretMock).not.toHaveBeenCalled();
+      expect(callbackMocks.saveOAuthTokens).not.toHaveBeenCalled();
+    },
+  );
+
+  describe.each(["start", "callback"] as const)(
+    "%s org resolution",
+    (phase) => {
+      it.each(["transient", "permanent", "forbidden"] as const)(
+        "preserves %s failures before provider work",
+        async (kind) => {
+          vi.stubEnv("BETTER_AUTH_SECRET", "fake-oauth-test-encryption-key");
+          const email = "requester@example.test";
+          callbackMocks.getSession.mockResolvedValue({ email });
+          const cause = Object.assign(
+            new Error("fake private workspace lookup failure"),
+            { code: "57014" },
+          );
+          const failure =
+            kind === "transient"
+              ? new SessionResolutionUnavailableError({ cause })
+              : kind === "permanent"
+                ? new SessionResolutionLookupError(cause)
+                : new ForbiddenError();
+          callbackMocks.getOrgContext.mockRejectedValue(failure);
+          const fetchMock = vi.fn();
+          vi.stubGlobal("fetch", fetchMock);
+          const flow: WorkspaceProviderOAuthFlow = {
+            provider: "jira",
+            flowId: "fake-flow",
+            verifier: "fake-verifier",
+            redirectUri:
+              "https://example.test/_agent-native/connections/oauth/jira/callback",
+            owner: email,
+            orgId: "org-acme",
+            appId: "brain",
+            scope: "organization",
+            expiresAt: Date.now() + 60_000,
+          };
+          const state = encodeOAuthState({
+            redirectUri: flow.redirectUri,
+            owner: email,
+            orgId: flow.orgId,
+            app: flow.appId,
+            scope: flow.scope,
+            provider: flow.provider,
+            flowId: flow.flowId,
+          });
+          const url =
+            phase === "start"
+              ? "https://example.test/_agent-native/connections/oauth/jira/start?appId=brain&scope=organization"
+              : `${flow.redirectUri}?code=fake-code&state=${encodeURIComponent(state)}`;
+          const cookie = `an_workspace_oauth_jira=${encodeURIComponent(encryptSecretValue(JSON.stringify(flow)))}`;
+          const event = mockEvent(new Request(url, { headers: { cookie } }));
+          const result =
+            phase === "start"
+              ? handleWorkspaceProviderOAuthStart(event, "jira")
+              : handleWorkspaceProviderOAuthCallback(event, "jira");
+          await expect(result).rejects.toBe(failure);
+          expect(event.res.headers.getSetCookie()).toEqual([]);
+          expect(resolveSecretMock).not.toHaveBeenCalled();
+          expect(fetchMock).not.toHaveBeenCalled();
+          expect(callbackMocks.saveOAuthTokens).not.toHaveBeenCalled();
+          expect(
+            callbackMocks.upsertWorkspaceConnection,
+          ).not.toHaveBeenCalled();
+          expect(
+            callbackMocks.upsertWorkspaceConnectionGrant,
+          ).not.toHaveBeenCalled();
+        },
+      );
+    },
+  );
+
+  it.each(["zoom", "slack"] as const)(
+    "sends the mounted callback to %s when the workspace relay is enabled",
+    async (provider) => {
+      const email = "requester@example.test";
+      vi.stubEnv("BETTER_AUTH_SECRET", "test-only-oauth-secret");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "true");
+      vi.stubEnv("APP_BASE_PATH", "/brain-2");
+      resolveSecretMock.mockResolvedValue("test-only-oauth-client-value");
+      callbackMocks.getSession.mockResolvedValue({ email });
+      callbackMocks.getOrgContext.mockResolvedValue({
+        orgId: "org-1",
+        email,
+        role: "member",
+      });
+      const url = new URL(
+        `https://labs.example.test/brain-2/_agent-native/connections/oauth/${provider}/start?appId=brain-2&scope=user`,
+      );
+      const event = {
+        url,
+        path: url.pathname,
+        context: { _mountedPathname: url.pathname },
+        req: new Request(url, {
+          headers: { host: url.host, "x-forwarded-proto": "https" },
+        }),
+        res: { status: 200, headers: new Headers() },
+      } as never;
+
+      const response = (await handleWorkspaceProviderOAuthStart(
+        event,
+        provider,
+      )) as Response;
+
+      expect(response.status).toBe(302);
+      const location = response.headers.get("location");
+      expect(location).toBeTruthy();
+      if (!location) throw new Error("Missing authorization redirect");
+      const authorizeUrl = new URL(location);
+      expect(authorizeUrl.searchParams.get("redirect_uri")).toBe(
+        `https://labs.example.test/brain-2/_agent-native/connections/oauth/${provider}/callback`,
+      );
+      const state = authorizeUrl.searchParams.get("state");
+      expect(state).toBeTruthy();
+      if (!state) throw new Error("Missing OAuth state");
+      expect(decodeOAuthState(state).redirectUri).toBe(
+        `https://labs.example.test/brain-2/_agent-native/connections/oauth/${provider}/callback`,
+      );
+    },
+  );
+
   it("keeps the return URL in the encrypted OAuth flow cookie", async () => {
     const email = "requester@example.com";
     const returnUrl = "/dispatch/chat/thread-1?private=value#selected";
@@ -197,6 +355,59 @@ describe("workspace provider OAuth", () => {
     expect(JSON.parse(decryptSecretValue(encryptedFlow))).toMatchObject({
       returnUrl,
     });
+  });
+
+  it.each([
+    {
+      name: "a complete integration pair",
+      secrets: {
+        GITHUB_INTEGRATION_CLIENT_ID: "integration-client",
+        GITHUB_INTEGRATION_CLIENT_SECRET: "integration-secret",
+        GITHUB_CLIENT_ID: "sign-in-client",
+        GITHUB_CLIENT_SECRET: "sign-in-secret",
+      },
+      clientId: "integration-client",
+    },
+    {
+      name: "the sign-in pair when the integration pair is incomplete",
+      secrets: {
+        GITHUB_INTEGRATION_CLIENT_ID: "integration-client",
+        GITHUB_CLIENT_ID: "sign-in-client",
+        GITHUB_CLIENT_SECRET: "sign-in-secret",
+      },
+      clientId: "sign-in-client",
+    },
+  ])("starts GitHub OAuth with $name", async ({ secrets, clientId }) => {
+    const email = "requester@example.com";
+    vi.stubEnv("BETTER_AUTH_SECRET", "test-only-oauth-secret");
+    const secretValues = new Map(Object.entries(secrets));
+    resolveSecretMock.mockImplementation(
+      async (key: string) => secretValues.get(key) ?? null,
+    );
+    callbackMocks.getSession.mockResolvedValue({ email });
+    callbackMocks.getOrgContext.mockResolvedValue({
+      orgId: "org-1",
+      email,
+      role: "member",
+    });
+    const requestUrl = new URL(
+      "https://example.test/_agent-native/connections/oauth/github/start",
+    );
+    requestUrl.searchParams.set("appId", "content");
+    requestUrl.searchParams.set("scope", "user");
+    const event = {
+      req: new Request(requestUrl),
+      res: { status: 200, headers: new Headers() },
+    } as never;
+
+    const result = await handleWorkspaceProviderOAuthStart(event, "github");
+
+    expect(result).toBeInstanceOf(Response);
+    const location = (result as Response).headers.get("Location");
+    expect(location).toEqual(expect.any(String));
+    expect(new URL(location ?? "").searchParams.get("client_id")).toBe(
+      clientId,
+    );
   });
 
   it("binds a start without an appId to the current app so its callback grants that app", async () => {
@@ -1216,6 +1427,47 @@ describe("workspace provider OAuth", () => {
     });
   });
 
+  it("accepts explicit BigQuery read-only scopes without changing the default", () => {
+    const provider = getWorkspaceConnectionProvider("bigquery");
+    if (!provider) throw new Error("BigQuery OAuth provider is missing");
+    const base = {
+      provider,
+      clientId: "test-client",
+      redirectUri: "https://example.test/_agent-native/google/callback",
+      state: "test-state",
+      challenge: "test-challenge",
+    };
+    const readOnly = [
+      "openid",
+      "email",
+      "profile",
+      "https://www.googleapis.com/auth/bigquery.readonly",
+      "https://www.googleapis.com/auth/cloud-platform.read-only",
+    ];
+    const requested = new URL(
+      buildWorkspaceProviderAuthorizationUrl({
+        ...base,
+        requestedScopes: readOnly,
+      }),
+    );
+    expect(requested.searchParams.get("scope")?.split(" ")).toEqual(
+      expect.arrayContaining(readOnly),
+    );
+    expect(requested.searchParams.get("scope")?.split(" ")).not.toContain(
+      "https://www.googleapis.com/auth/bigquery",
+    );
+    expect(requested.searchParams.get("access_type")).toBe("offline");
+    const defaultRequest = new URL(
+      buildWorkspaceProviderAuthorizationUrl(base),
+    );
+    expect(defaultRequest.searchParams.get("scope")?.split(" ")).toContain(
+      "https://www.googleapis.com/auth/bigquery",
+    );
+    expect(defaultRequest.searchParams.get("scope")?.split(" ")).not.toContain(
+      readOnly[3],
+    );
+  });
+
   it("builds a PKCE-bound Figma authorization request with the catalog scopes", () => {
     const provider = getWorkspaceConnectionProvider("figma")!;
     const url = new URL(
@@ -1394,6 +1646,49 @@ describe("workspace provider OAuth", () => {
     ).toThrow("Invalid Salesforce OAuth login URL.");
   });
 
+  it.each([
+    ["a plain connect", undefined, false],
+    ["a reconnect of a named account", "other@example.com", true],
+  ])(
+    "sends login_hint only when the account is named (%s)",
+    async (_name, targetAccountEmail, hinted) => {
+      const email = "requester@example.com";
+      vi.stubEnv("BETTER_AUTH_SECRET", "test-only-oauth-secret");
+      resolveSecretMock.mockResolvedValue("test-only-oauth-client-value");
+      callbackMocks.getSession.mockResolvedValue({ email });
+      callbackMocks.getOrgContext.mockResolvedValue({
+        orgId: "org-1",
+        email,
+        role: "member",
+      });
+      const requestUrl = new URL(
+        "https://example.test/_agent-native/connections/oauth/google_calendar/start",
+      );
+      requestUrl.searchParams.set("appId", "calendar");
+      requestUrl.searchParams.set("scope", "user");
+      if (targetAccountEmail) {
+        requestUrl.searchParams.set("targetAccountEmail", targetAccountEmail);
+      }
+      const event = {
+        req: new Request(requestUrl),
+        res: { status: 200, headers: new Headers() },
+      } as never;
+
+      const response = (await handleWorkspaceProviderOAuthStart(
+        event,
+        "google_calendar",
+      )) as Response;
+
+      const authorizationUrl = new URL(response.headers.get("Location")!);
+      expect(authorizationUrl.searchParams.get("prompt")).toBe(
+        "consent select_account",
+      );
+      expect(authorizationUrl.searchParams.get("login_hint")).toBe(
+        hinted ? targetAccountEmail! : null,
+      );
+    },
+  );
+
   it("isolates offline consent to Picker-selected Drive files", () => {
     const provider = getWorkspaceConnectionProvider("google_drive")!;
     const url = new URL(
@@ -1562,6 +1857,88 @@ describe("workspace provider OAuth", () => {
         error: "Requested OAuth scopes are invalid or unsupported.",
       });
       expect(resolveSecretMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    {
+      provider: "gmail",
+      appId: "mail-test-app",
+      status: 400,
+      error: "invalid_grant",
+    },
+    {
+      provider: "notion",
+      appId: "content-test-app",
+      status: 401,
+      error: "invalid_client",
+    },
+  ] as const)(
+    "renders a reconnect error when $provider rejects the token exchange",
+    async ({ provider, appId, status, error }) => {
+      const email = "qa-user@example.test";
+      defineAppConfig({ app: { id: appId } });
+      vi.stubEnv("BETTER_AUTH_SECRET", "test-only-oauth-secret");
+      resolveSecretMock.mockResolvedValue("test-only-oauth-client-value");
+      callbackMocks.getSession.mockResolvedValue({ email });
+      callbackMocks.getOrgContext.mockResolvedValue({
+        email,
+        orgId: "org-1",
+        role: "owner",
+      });
+      const start = await handleWorkspaceProviderOAuthStart(
+        {
+          req: new Request(
+            `https://example.test/_agent-native/connections/oauth/${provider}/start?appId=${appId}&scope=user`,
+          ),
+          res: { status: 200, headers: new Headers() },
+        } as never,
+        provider,
+      );
+      if (!(start instanceof Response)) throw new Error(JSON.stringify(start));
+      const authorization = new URL(start.headers.get("Location") ?? "");
+      const callback = new URL(
+        authorization.searchParams.get("redirect_uri") ?? "",
+      );
+      callback.searchParams.set("code", "rejected-test-code");
+      callback.searchParams.set(
+        "state",
+        authorization.searchParams.get("state") ?? "",
+      );
+      const cookie = start.headers
+        .getSetCookie()
+        .map((value) => value.split(";", 1)[0])
+        .join("; ");
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValue(
+            Response.json(
+              { error, error_description: "private provider diagnostic" },
+              { status },
+            ),
+          ),
+      );
+
+      const result = await handleWorkspaceProviderOAuthCallback(
+        {
+          req: new Request(callback, {
+            headers: { cookie, accept: "text/html" },
+          }),
+          res: { status: 200, headers: new Headers() },
+        } as never,
+        provider,
+      );
+
+      if (!(result instanceof Response))
+        throw new Error(JSON.stringify(result));
+      expect(result.status).toBe(400);
+      const html = await result.text();
+      expect(html).toContain("Start the connection again.");
+      expect(html).toContain(`(${status})`);
+      expect(html).not.toContain("private provider diagnostic");
+      expect(callbackMocks.saveOAuthTokens).not.toHaveBeenCalled();
     },
   );
 
@@ -2541,5 +2918,125 @@ describe("oauthFlowFailure", () => {
     expect(callbackMocks.setOAuthDisplayName).not.toHaveBeenCalled();
     expect(callbackMocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
     expect(callbackMocks.upsertWorkspaceConnectionGrant).not.toHaveBeenCalled();
+  });
+  describe("account ownership conflict return", () => {
+    async function runConflict(options: {
+      accept: string;
+      returnUrl?: string;
+    }) {
+      const email = "requester@example.com";
+      const redirectUri = "https://example.test/_agent-native/google/callback";
+      const flow = {
+        provider: "google_drive",
+        flowId: "flow-return",
+        verifier: "verifier-1",
+        redirectUri,
+        owner: email,
+        orgId: "org-1",
+        appId: "slides",
+        scope: "user",
+        ...(options.returnUrl ? { returnUrl: options.returnUrl } : {}),
+        expiresAt: Date.now() + 60_000,
+      };
+      vi.stubEnv("BETTER_AUTH_SECRET", "test-only-oauth-secret");
+      const state = encodeOAuthState({
+        redirectUri,
+        owner: email,
+        orgId: "org-1",
+        app: "slides",
+        scope: "user",
+        provider: "google_drive",
+        flowId: flow.flowId,
+      });
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValueOnce(
+            new Response(
+              JSON.stringify({ access_token: "test-access-token" }),
+              {
+                status: 200,
+              },
+            ),
+          )
+          .mockResolvedValueOnce(
+            new Response(
+              JSON.stringify({
+                email: "linked-owner@example.com",
+                sub: "account-1",
+              }),
+              { status: 200 },
+            ),
+          ),
+      );
+      resolveSecretMock.mockResolvedValue("test-only-oauth-client-value");
+      callbackMocks.getSession.mockResolvedValue({ email });
+      callbackMocks.getOrgContext.mockResolvedValue({ orgId: "org-1", email });
+      callbackMocks.listWorkspaceConnections.mockResolvedValue([]);
+      callbackMocks.saveOAuthTokens.mockRejectedValue(
+        new OAuthAccountOwnedByOtherUserError({
+          provider: "google_drive",
+          accountId: "private-account-id",
+          existingOwner: "someone-else@example.com",
+          attemptedOwner: email,
+        }),
+      );
+      const callbackUrl = new URL(redirectUri);
+      callbackUrl.searchParams.set("code", "test-code");
+      callbackUrl.searchParams.set("state", state);
+      const event = {
+        req: new Request(callbackUrl, {
+          headers: {
+            accept: options.accept,
+            cookie: `an_workspace_oauth_google_drive=${encodeURIComponent(
+              encryptSecretValue(JSON.stringify(flow)),
+            )}`,
+          },
+        }),
+        res: { status: 200, headers: new Headers() },
+      } as never;
+      return handleWorkspaceProviderOAuthCallback(event, "google_drive");
+    }
+
+    it("redirects HTML callers back to the in-app return URL with the error and account", async () => {
+      const result = await runConflict({
+        accept: "text/html",
+        returnUrl: "/settings/integrations?tab=mail",
+      });
+      expect(result).toBeInstanceOf(Response);
+      const response = result as Response;
+      expect(response.status).toBe(302);
+      const location = new URL(response.headers.get("location") ?? "");
+      expect(location.pathname).toBe("/settings/integrations");
+      expect(location.searchParams.get("tab")).toBe("mail");
+      expect(location.searchParams.get("oauth_error")).toBe(
+        OAUTH_ACCOUNT_ALREADY_LINKED_ERROR,
+      );
+      expect(location.searchParams.get("oauth_account")).toBe(
+        "linked-owner@example.com",
+      );
+      expect(callbackMocks.upsertWorkspaceConnection).not.toHaveBeenCalled();
+    });
+
+    it("keeps the JSON error body for non-HTML callers", async () => {
+      const result = await runConflict({
+        accept: "application/json",
+        returnUrl: "/settings/integrations",
+      });
+      expect(result).toEqual({
+        error: expect.stringContaining("already linked to another user"),
+      });
+    });
+
+    it("falls back to the error page linking to the app root, not login", async () => {
+      const result = await runConflict({ accept: "text/html" });
+      expect(result).toBeInstanceOf(Response);
+      const response = result as Response;
+      expect(response.status).toBe(409);
+      const body = await response.text();
+      expect(body).toContain('href="/"');
+      expect(body).not.toContain("Back to login");
+    });
   });
 });

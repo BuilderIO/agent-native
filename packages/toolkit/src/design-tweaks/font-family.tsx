@@ -1,13 +1,6 @@
 import { IconCheck, IconChevronDown } from "@tabler/icons-react";
 import type { ComponentPropsWithoutRef, KeyboardEvent } from "react";
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useId, useMemo, useRef, useState } from "react";
 
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover.js";
 import {
@@ -19,169 +12,23 @@ import {
 } from "../ui/select.js";
 import { cn } from "../utils.js";
 import {
-  type GoogleFontCatalogEntry,
+  buildFontPickerRows,
+  displayFontFamilyName,
+  firstFamilyKey,
+  type FontFamilyPickerLabels,
+  type FontFamilySelectOption,
+  FontPickerRowLabel,
+  useFontPreviewPrefetch,
+  useWarmWhenIdle,
+  warmFontPickerPreviews,
+} from "./font-picker-support.js";
+import {
   type GoogleFontCatalogState,
-  STATIC_GOOGLE_FONTS,
-  getGoogleFontCatalogState,
-  getGoogleFontPreviewStatus,
-  googleFontPreviewFamily,
-  googleFontFamilyQuery,
-  googleFontFamilyValue,
-  googleFontPreviewFace,
   loadGoogleFontCatalog,
-  requestGoogleFontPreviews,
-  resolveGoogleFont,
   useGoogleFontCatalog,
   useGoogleFontPreviewVersion,
 } from "./google-fonts.js";
-
-export interface FontFamilyOption {
-  value: string;
-  key?: string;
-  label?: string;
-}
-
-/** `[family, css2 axis spec]` for the families the picker offers offline. */
-export const GOOGLE_FONT_FAMILIES: readonly (readonly [string, string])[] =
-  STATIC_GOOGLE_FONTS.map((entry) => {
-    const query = googleFontFamilyQuery(entry) ?? "";
-    return [entry.family, query.slice(query.indexOf(":") + 1)] as const;
-  });
-
-export const GOOGLE_FONT_QUERIES = Object.fromEntries(
-  STATIC_GOOGLE_FONTS.map((entry) => [
-    entry.family,
-    googleFontFamilyQuery(entry) ?? "",
-  ]),
-) as Record<string, string>;
-
-const BUILTIN_FONT_FAMILY_OPTIONS = [
-  { value: "inherit", key: "inherit" },
-  { value: "sans-serif", key: "sansSerif" },
-  { value: "serif", key: "serif" },
-  { value: "monospace", key: "monospace" },
-  { value: "'Inter', sans-serif", key: "inter" },
-  { value: "'Poppins', sans-serif", key: "poppins" },
-  { value: "'Playfair Display', serif", key: "playfairDisplay" },
-  { value: "'JetBrains Mono', monospace", key: "jetBrainsMono" },
-] as const satisfies readonly FontFamilyOption[];
-
-const BUILTIN_FONT_FAMILY_NAMES = new Set(
-  BUILTIN_FONT_FAMILY_OPTIONS.map((option) =>
-    option.value.replace(/^['"]([^'"]+)['"].*$/, "$1"),
-  ),
-);
-
-export const FONT_FAMILY_OPTIONS: readonly FontFamilyOption[] = [
-  ...BUILTIN_FONT_FAMILY_OPTIONS,
-  ...GOOGLE_FONT_FAMILIES.filter(
-    ([family]) => !BUILTIN_FONT_FAMILY_NAMES.has(family),
-  ).map(([family]) => ({
-    value: `'${family}', sans-serif`,
-    label: family,
-  })),
-];
-
-function cleanFontFamilyName(value: string): string {
-  const trimmed = value.trim();
-  return (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-    ? trimmed.slice(1, -1).trim()
-    : trimmed;
-}
-
-export function splitFontFamilyList(value: string | undefined): string[] {
-  if (!value?.trim()) return [];
-  const families: string[] = [];
-  let token = "";
-  let quote: '"' | "'" | null = null;
-  for (let index = 0; index < value.length; index += 1) {
-    const char = value[index];
-    if ((char === '"' || char === "'") && value[index - 1] !== "\\") {
-      if (quote === char) quote = null;
-      else if (!quote) quote = char;
-    }
-    if (char === "," && !quote) {
-      const family = cleanFontFamilyName(token);
-      if (family) families.push(family);
-      token = "";
-    } else token += char;
-  }
-  const family = cleanFontFamilyName(token);
-  if (family) families.push(family);
-  return families;
-}
-
-function normalizeFontFamilyName(value: string): string {
-  return cleanFontFamilyName(value).replace(/\s+/g, " ").toLowerCase();
-}
-
-function normalizeFontFamilyStack(value: string): string {
-  return splitFontFamilyList(value).map(normalizeFontFamilyName).join(",");
-}
-
-export function displayFontFamilyName(value: string | undefined): string {
-  const first = splitFontFamilyList(value)[0];
-  if (!first) return "Sans Serif"; // i18n-ignore shared generic font label
-  const normalized = normalizeFontFamilyName(first);
-  if (normalized === "sans-serif") {
-    return "Sans Serif"; // i18n-ignore shared generic font label
-  }
-  if (normalized === "serif") return "Serif"; // i18n-ignore shared generic font label
-  if (normalized === "monospace") {
-    return "Monospace"; // i18n-ignore shared generic font label
-  }
-  if (normalized === "system-ui" || normalized === "-apple-system")
-    return "System UI"; // i18n-ignore shared generic font label
-  if (normalized === "blinkmacsystemfont") {
-    return "Apple System"; // i18n-ignore shared generic font label
-  }
-  return first;
-}
-
-export function resolveFontFamilySelectValue(
-  value: string | undefined,
-): string {
-  const raw = value?.trim();
-  if (!raw) return "sans-serif";
-  const normalizedStack = normalizeFontFamilyStack(raw);
-  const exact = FONT_FAMILY_OPTIONS.find(
-    (option) => normalizeFontFamilyStack(option.value) === normalizedStack,
-  );
-  if (exact) return exact.value;
-  const first = normalizeFontFamilyName(splitFontFamilyList(raw)[0] ?? "");
-  return (
-    FONT_FAMILY_OPTIONS.find(
-      (option) =>
-        normalizeFontFamilyName(splitFontFamilyList(option.value)[0] ?? "") ===
-        first,
-    )?.value ?? raw
-  );
-}
-
-export interface FontFamilySelectOption {
-  value: string;
-  label: string;
-}
-
-export function sortFontFamilyOptions<T extends FontFamilySelectOption>(
-  options: readonly T[],
-): T[] {
-  return [...options].sort((a, b) => {
-    if (a.value === "inherit") return -1;
-    if (b.value === "inherit") return 1;
-    return a.label.localeCompare(b.label);
-  });
-}
-
-export interface FontFamilyPickerLabels {
-  /** Heading over the fonts the caller passes in `documentFonts`. */
-  documentFonts?: string;
-  /** Heading over the full list, shown when `documentFonts` has a heading. */
-  allFonts?: string;
-  /** Inline note when the Google Fonts catalog could not be read. */
-  catalogUnavailable?: string;
-}
+export * from "./font-picker-support.js";
 
 export interface VisualFontFamilyPickerProps {
   label: string;
@@ -213,257 +60,6 @@ const FONT_ROW_HEIGHT = 28;
 const FONT_LIST_HEIGHT = 280;
 const FONT_LIST_OVERSCAN = 4;
 const SCREEN_ROWS = Math.ceil(FONT_LIST_HEIGHT / FONT_ROW_HEIGHT);
-const PREFETCH_SCREENS = 5;
-const WARM_ROWS = SCREEN_ROWS * 4;
-const SEARCH_PRELOAD_ROWS = 300;
-const GENERIC_FONT_FAMILIES = new Set(["serif", "sans-serif", "monospace"]);
-
-type FontPickerRow =
-  | { kind: "header"; key: string; label: string }
-  | {
-      kind: "option";
-      key: string;
-      value: string;
-      label: string;
-      font?: GoogleFontCatalogEntry;
-      custom?: true;
-    };
-
-function firstFamilyKey(value: string): string {
-  return normalizeFontFamilyName(splitFontFamilyList(value)[0] ?? "");
-}
-
-function buildFontPickerRows({
-  options,
-  catalogFonts,
-  documentFonts,
-  search,
-  labels,
-}: {
-  options: readonly FontFamilySelectOption[];
-  catalogFonts: readonly GoogleFontCatalogEntry[] | undefined;
-  documentFonts: readonly string[];
-  search: string;
-  labels: FontFamilyPickerLabels;
-}): FontPickerRow[] {
-  const optionByFamily = new Map<string, FontFamilySelectOption>();
-  for (const option of options) {
-    const key = firstFamilyKey(option.value);
-    if (key && !optionByFamily.has(key)) optionByFamily.set(key, option);
-  }
-  const fromFont = (
-    font: GoogleFontCatalogEntry,
-    keyPrefix: string,
-  ): FontPickerRow => {
-    const option = optionByFamily.get(font.family.toLowerCase());
-    return {
-      kind: "option",
-      key: `${keyPrefix}:${font.family}`,
-      value: option?.value ?? googleFontFamilyValue(font),
-      label: option?.label ?? font.family,
-      font,
-    };
-  };
-
-  const documentRows: FontPickerRow[] = [];
-  const seenDocumentFonts = new Set<string>();
-  for (const name of documentFonts) {
-    const key = firstFamilyKey(name);
-    if (
-      !key ||
-      seenDocumentFonts.has(key) ||
-      GENERIC_FONT_FAMILIES.has(key) ||
-      key === "inherit"
-    ) {
-      continue;
-    }
-    seenDocumentFonts.add(key);
-    const font = resolveGoogleFont(key, catalogFonts);
-    const option = optionByFamily.get(key);
-    if (font) documentRows.push(fromFont(font, "document"));
-    else {
-      const family = splitFontFamilyList(name)[0] ?? name;
-      documentRows.push({
-        kind: "option",
-        key: `document:${key}`,
-        value: option?.value ?? `"${family}", sans-serif`,
-        label: option?.label ?? displayFontFamilyName(name),
-      });
-    }
-  }
-
-  // Options that are not Google families (generics, uploads, the current
-  // unknown value) keep their caller-given order ahead of the library.
-  const otherRows: FontPickerRow[] = [];
-  const staticGoogleRows: FontPickerRow[] = [];
-  for (const option of options) {
-    const key = firstFamilyKey(option.value);
-    const font =
-      key && !GENERIC_FONT_FAMILIES.has(key)
-        ? resolveGoogleFont(key, catalogFonts)
-        : undefined;
-    if (font && font.family.toLowerCase() === key) {
-      staticGoogleRows.push({
-        kind: "option",
-        key: `font:${font.family}`,
-        value: option.value,
-        label: option.label,
-        font,
-      });
-    } else {
-      otherRows.push({
-        kind: "option",
-        key: `option:${option.value}`,
-        value: option.value,
-        label: option.label,
-      });
-    }
-  }
-  const libraryRows = catalogFonts
-    ? catalogFonts.map((font) => fromFont(font, "font"))
-    : staticGoogleRows;
-
-  const query = search.trim().toLocaleLowerCase();
-  const matches = (rows: FontPickerRow[]) => {
-    if (!query) return rows;
-    const prefix: FontPickerRow[] = [];
-    const contains: FontPickerRow[] = [];
-    for (const row of rows) {
-      if (row.kind !== "option") continue;
-      const label = row.label.toLocaleLowerCase();
-      if (label.startsWith(query)) prefix.push(row);
-      else if (label.includes(query)) contains.push(row);
-    }
-    return [...prefix, ...contains];
-  };
-  const documentMatches = matches(documentRows);
-  const allMatches = matches([...otherRows, ...libraryRows]);
-
-  const rows: FontPickerRow[] = [];
-  const withHeadings =
-    documentMatches.length > 0 && labels.documentFonts !== undefined;
-  if (withHeadings && labels.documentFonts) {
-    rows.push({
-      kind: "header",
-      key: "h:document",
-      label: labels.documentFonts,
-    });
-  }
-  rows.push(...documentMatches);
-  if (withHeadings && labels.allFonts && allMatches.length > 0) {
-    rows.push({ kind: "header", key: "h:all", label: labels.allFonts });
-  }
-  rows.push(...allMatches);
-
-  const customName = search
-    .trim()
-    .replace(/[\\"\u0000-\u001f\u007f]/g, "")
-    .trim();
-  const exactExists = rows.some(
-    (row) =>
-      row.kind === "option" && row.label.trim().toLocaleLowerCase() === query,
-  );
-  if (customName && !exactExists) {
-    rows.push({
-      kind: "option",
-      key: `custom:${customName}`,
-      value: `"${customName}", sans-serif`,
-      label: customName,
-      custom: true,
-    });
-  }
-  return rows;
-}
-
-const PREVIEW_FADE_MS = 120;
-
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
-function FontPreviewLabel({
-  font,
-  label,
-}: {
-  font: GoogleFontCatalogEntry;
-  label: string;
-}) {
-  const loaded = getGoogleFontPreviewStatus(font.family) === "loaded";
-  const labelRef = useRef<HTMLSpanElement>(null);
-  // A row that mounts with its face ready paints in it from the first frame;
-  // one that mounts before its face swaps once, with a short fade.
-  const mountedLoaded = useRef(loaded);
-  useLayoutEffect(() => {
-    if (!loaded || mountedLoaded.current) return;
-    mountedLoaded.current = true;
-    const element = labelRef.current;
-    // jsdom and older engines lack the Web Animations API.
-    if (!element || prefersReducedMotion() || !("animate" in element)) return;
-    element.animate([{ opacity: 0.35 }, { opacity: 1 }], {
-      duration: PREVIEW_FADE_MS,
-      easing: "ease-out",
-    });
-  }, [loaded]);
-  if (!loaded) {
-    // Not loaded (or failed): the UI font, muted, never a wrong fallback face.
-    return (
-      <span
-        ref={labelRef}
-        className="min-w-0 truncate text-muted-foreground"
-        data-font-preview="pending"
-      >
-        {label}
-      </span>
-    );
-  }
-  const face = googleFontPreviewFace(font);
-  return (
-    <span
-      ref={labelRef}
-      className="min-w-0 truncate"
-      data-font-preview="loaded"
-      style={{
-        fontFamily: `"${googleFontPreviewFamily(font.family)}"`,
-        fontWeight: face.weight,
-        fontStyle: face.italic ? "italic" : "normal",
-      }}
-    >
-      {label}
-    </span>
-  );
-}
-
-function FontPickerRowLabel({
-  row,
-}: {
-  row: Extract<FontPickerRow, { kind: "option" }>;
-}) {
-  if (row.font) return <FontPreviewLabel font={row.font} label={row.label} />;
-  const generic = firstFamilyKey(row.value);
-  return (
-    <span
-      className="min-w-0 truncate"
-      style={
-        GENERIC_FONT_FAMILIES.has(generic) ? { fontFamily: generic } : undefined
-      }
-    >
-      {row.label}
-    </span>
-  );
-}
-
-function previewFonts(
-  rows: readonly FontPickerRow[],
-): GoogleFontCatalogEntry[] {
-  return rows.flatMap((row) =>
-    row.kind === "option" && row.font ? [row.font] : [],
-  );
-}
-
 function SearchableFontFamilyPicker({
   label,
   value,
@@ -544,75 +140,25 @@ function SearchableFontFamilyPicker({
   );
   const visibleRows = rows.slice(first, last);
 
-  // Faces load ahead of the scroll so rows arrive already in their face: the
-  // rows on screen jump the queue, then several screens in the scroll
-  // direction. Search results are short, so all of them load as you type.
-  const scrollDirection = useRef<1 | -1>(1);
-  useEffect(() => {
-    if (!open) return;
-    requestGoogleFontPreviews(previewFonts(rows.slice(first, last)), "next");
-    if (search.trim()) {
-      requestGoogleFontPreviews(
-        previewFonts(rows.slice(0, SEARCH_PRELOAD_ROWS)),
-      );
-      return;
-    }
-    const buffer = SCREEN_ROWS * PREFETCH_SCREENS;
-    requestGoogleFontPreviews(
-      previewFonts(
-        scrollDirection.current === 1
-          ? rows.slice(last, last + buffer)
-          : rows.slice(Math.max(0, first - buffer), first).reverse(),
-      ),
-    );
-  }, [open, rows, first, last, search]);
+  const noteScroll = useFontPreviewPrefetch({
+    open,
+    rows,
+    first,
+    last,
+    search,
+    screenRows: SCREEN_ROWS,
+  });
 
   // Warm the first screens before the list opens, so it opens loaded.
-  const warm = () => {
-    const request = (state: GoogleFontCatalogState) => {
-      const warmRows = buildFontPickerRows({
-        options,
-        catalogFonts: state.status === "ready" ? state.fonts : undefined,
-        documentFonts: documentFontsKey ? documentFontsKey.split("\n") : [],
-        search: "",
-        labels: {},
-      });
-      const selected = warmRows.findIndex(
-        (row) =>
-          row.kind === "option" && firstFamilyKey(row.value) === selectedKey,
-      );
-      requestGoogleFontPreviews(previewFonts(warmRows.slice(0, WARM_ROWS)));
-      if (selected > 0) {
-        requestGoogleFontPreviews(
-          previewFonts(
-            warmRows.slice(
-              Math.max(0, selected - SCREEN_ROWS),
-              selected + SCREEN_ROWS,
-            ),
-          ),
-        );
-      }
-    };
-    if (catalog) {
-      request(catalog);
-      return;
-    }
-    request(getGoogleFontCatalogState());
-    void loadGoogleFontCatalog().then(request);
-  };
-  const warmRef = useRef(warm);
-  warmRef.current = warm;
-  useEffect(() => {
-    // Safari has no requestIdleCallback.
-    if ("requestIdleCallback" in window) {
-      const handle = window.requestIdleCallback(() => warmRef.current(), {
-        timeout: 2000,
-      });
-      return () => window.cancelIdleCallback(handle);
-    }
-    const timer = setTimeout(() => warmRef.current(), 1000);
-    return () => clearTimeout(timer);
-  }, []);
+  const warm = () =>
+    warmFontPickerPreviews({
+      options,
+      documentFonts: documentFontsKey ? documentFontsKey.split("\n") : [],
+      selectedKey,
+      screenRows: SCREEN_ROWS,
+      ...(catalog !== undefined ? { catalog } : {}),
+    });
+  useWarmWhenIdle(warm);
 
   const scrollToIndex = (index: number, center = false) => {
     const viewport = viewportRef.current;
@@ -765,8 +311,7 @@ function SearchableFontFamilyPicker({
           style={{ height: listHeight }}
           onScroll={(event) => {
             const next = event.currentTarget.scrollTop;
-            if (next !== scrollTop)
-              scrollDirection.current = next > scrollTop ? 1 : -1;
+            noteScroll(next);
             setScrollTop(next);
           }}
         >

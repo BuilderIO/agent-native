@@ -6,6 +6,7 @@ import {
   BUILDER_MODEL_CONFIG,
 } from "./model-config.js";
 import {
+  getBuilderModelOptionLabel,
   getModelOptionLabel,
   normalizeModelForEngine,
   upgradeBuilderModelAlias,
@@ -31,13 +32,19 @@ describe("upgradeBuilderModelAlias", () => {
         "gpt-6.1-sol",
         BUILDER_MODEL_CONFIG.supportedModels,
       ),
-    ).toBe("gpt-6-1-sol");
+    ).toBe("gpt-6-2-sol");
     expect(
       upgradeBuilderModelAlias(
         "gemini-3-7-flash",
         BUILDER_MODEL_CONFIG.supportedModels,
       ),
-    ).toBe("gemini-3-8-flash");
+    ).toBe("gemini-4-hydrogen");
+    expect(
+      upgradeBuilderModelAlias(
+        "gemini-3-1-pro",
+        BUILDER_MODEL_CONFIG.supportedModels,
+      ),
+    ).toBe("gemini-4-argon");
   });
 
   it("leaves an alias unchanged when its replacement is unavailable", () => {
@@ -89,6 +96,17 @@ describe("upgradeModelForProvider", () => {
         AI_SDK_MODEL_CONFIG.anthropic.supportedModels,
         "ai-sdk:anthropic",
       ),
+    ).toBeUndefined();
+  });
+
+  it("moves saved Groq selections by provider name as well as engine name", () => {
+    const supportedModels = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+
+    expect(
+      upgradeModelForProvider("llama3-8b-8192", supportedModels, "groq"),
+    ).toBe("openai/gpt-oss-20b");
+    expect(
+      upgradeModelForProvider("llama3-8b-8192", supportedModels, "openrouter"),
     ).toBeUndefined();
   });
 });
@@ -180,11 +198,52 @@ describe("normalizeModelForEngine", () => {
       "gpt-6-luna",
     );
     expect(normalizeModelForEngine(builderEngine, "gpt-6.1-sol")).toBe(
-      "gpt-6-1-sol",
+      "gpt-6-2-sol",
+    );
+    expect(normalizeModelForEngine(builderEngine, "gemini-3-8-flash")).toBe(
+      "gemini-4-hydrogen",
     );
     expect(normalizeModelForEngine(builderEngine, "totally-removed")).toBe(
-      BUILDER_MODEL_CONFIG.defaultModel,
+      "totally-removed",
     );
+  });
+
+  it("moves saved Groq models that Groq shut down to their replacements", () => {
+    const groqEngine = {
+      name: "ai-sdk:groq",
+      defaultModel: "openai/gpt-oss-120b",
+      supportedModels: ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
+      acceptsCustomModels: true,
+    };
+
+    expect(normalizeModelForEngine(groqEngine, "llama-3.3-70b-versatile")).toBe(
+      "openai/gpt-oss-120b",
+    );
+    expect(normalizeModelForEngine(groqEngine, "llama-3.1-8b-instant")).toBe(
+      "openai/gpt-oss-20b",
+    );
+    expect(normalizeModelForEngine(groqEngine, "llama3-8b-8192")).toBe(
+      "openai/gpt-oss-20b",
+    );
+    expect(normalizeModelForEngine(groqEngine, "qwen/qwen3-32b")).toBe(
+      "qwen/qwen3-32b",
+    );
+  });
+
+  it("leaves Groq's retired ids alone on engines other than Groq", () => {
+    const openRouterEngine = {
+      name: "ai-sdk:openrouter",
+      defaultModel: "openai/gpt-oss-120b",
+      supportedModels: ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
+      acceptsCustomModels: true,
+    };
+
+    expect(
+      normalizeModelForEngine(openRouterEngine, "llama-3.3-70b-versatile"),
+    ).toBe("llama-3.3-70b-versatile");
+    expect(
+      normalizeModelForEngine(openRouterEngine, "llama-3.1-8b-instant"),
+    ).toBe("llama-3.1-8b-instant");
   });
 });
 
@@ -200,31 +259,28 @@ describe("getModelOptionLabel", () => {
     ).toBe("GPT-5.6 Luna → Claude Sonnet 5.5 · Anthropic");
   });
 
-  it("makes an unsupported saved model's Builder fallback explicit", () => {
-    expect(
-      getModelOptionLabel(
-        "claude-fable-5",
-        {
-          name: "builder",
-          label: "Builder.io Gateway",
-          ...BUILDER_MODEL_CONFIG,
-        },
-        "Builder fallback",
-      ),
-    ).toBe("Claude Fable 5 → GPT-6 Luna · Builder fallback");
-  });
-
-  it("does not invent untranslated fallback copy when no label is provided", () => {
+  it("labels a saved Builder model it doesn't list as itself, since Builder runs it as-is", () => {
     expect(
       getModelOptionLabel("claude-fable-5", {
         name: "builder",
         label: "Builder.io Gateway",
         ...BUILDER_MODEL_CONFIG,
       }),
-    ).toBe("Claude Fable 5 → GPT-6 Luna");
+    ).toBe("Claude Fable 5");
+    expect(getBuilderModelOptionLabel("gpt-6-3-sol")).toBe("GPT-6.3 Sol");
   });
 
-  it("does not show a Builder fallback for an Anthropic-supported model", () => {
+  it("labels a retired Builder model as old → new, without an engine suffix", () => {
+    expect(
+      getModelOptionLabel("claude-haiku-4-5-20251001", {
+        name: "builder",
+        label: "Builder.io Gateway",
+        ...BUILDER_MODEL_CONFIG,
+      }),
+    ).toBe("Claude Haiku 4.5 → Claude Haiku 5.5");
+  });
+
+  it("labels a model Anthropic supports as itself", () => {
     expect(
       getModelOptionLabel("claude-fable-5", {
         name: "anthropic",

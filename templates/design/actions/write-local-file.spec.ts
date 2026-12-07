@@ -281,7 +281,11 @@ describe("write-local-file", () => {
         content: "<h1>Hello</h1>",
         expectedVersionHash: "stale-hash",
       }),
-    ).rejects.toThrow(/version conflict/);
+    ).rejects.toMatchObject({
+      message: expect.stringMatching(/version conflict/),
+      errorCode: "local_file_version_conflict",
+      statusCode: 409,
+    });
   });
 
   it.each([".ENV", "ID_RSA", "KEY.PEM", "secrets/SECRET.PEM"])(

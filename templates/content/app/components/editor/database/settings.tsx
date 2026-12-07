@@ -5,7 +5,7 @@ import {
   useBuilderStatus,
 } from "@agent-native/toolkit/app/settings";
 import {
-  BUILDER_CMS_SAFE_WRITE_MODEL,
+  isBuilderCmsWritableModel,
   type BuilderCmsModelSummary,
   type ContentDatabaseItem,
   type ContentDatabaseOpenPagesIn,
@@ -480,7 +480,7 @@ export function builderSourceLiveWriteControlState(
 ) {
   const isBuilderSource = source?.sourceType === "builder-cms";
   const safeTarget =
-    isBuilderSource && source?.sourceTable === BUILDER_CMS_SAFE_WRITE_MODEL;
+    isBuilderSource && isBuilderCmsWritableModel(source.sourceTable);
   const enabled = source?.capabilities.liveWritesEnabled === true;
   return {
     safeTarget,
@@ -488,11 +488,11 @@ export function builderSourceLiveWriteControlState(
     showAction: safeTarget,
     actionLabel: enabled ? "Disable" : "Enable",
     description: enabled
-      ? "Enabled for autosave writes to the Agent-Native test collection."
+      ? "Enabled for autosave writes to this Builder model."
       : safeTarget
-        ? "Off by default. Enable only when you are ready to send autosave writes to the Agent-Native test collection."
+        ? "Off by default. Enable only when you are ready to send autosave writes to this Builder model."
         : isBuilderSource
-          ? "Unavailable here; live writes are locked to the Agent-Native test collection."
+          ? "Unavailable here; live writes are limited to Builder's blog article models."
           : "Live writes are not available for this source.",
   };
 }
@@ -758,7 +758,8 @@ function DatabaseSettingsSourcePanel({
           if (
             !secondary ||
             secondary.sourceType === "local-folder" ||
-            secondary.sourceType === "github"
+            secondary.sourceType === "github" ||
+            secondary.sourceType === "github-pull-requests"
           )
             return;
           onNavPush({
@@ -1127,6 +1128,7 @@ function DatabaseSettingsSourcePanel({
           canAddDetails={
             source.sourceType !== "local-folder" &&
             source.sourceType !== "github" &&
+            source.sourceType !== "github-pull-requests" &&
             sources.some(
               (item) => item.id !== source.id && !sourceAddsDetails(item),
             )
@@ -1136,7 +1138,8 @@ function DatabaseSettingsSourcePanel({
           onAddDetails={() => {
             if (
               source.sourceType === "local-folder" ||
-              source.sourceType === "github"
+              source.sourceType === "github" ||
+              source.sourceType === "github-pull-requests"
             )
               return;
             onNavPush({
@@ -2731,12 +2734,12 @@ function DatabaseOpenPagesInSetting({
           </span>
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-72 p-1">
+      <DropdownMenuContent align="end" className="w-72">
         {DATABASE_OPEN_PAGES_IN.map((option) => {
           return (
             <DropdownMenuItem
               key={option}
-              className="items-start gap-2 py-2"
+              className="items-start"
               onSelect={(event) => {
                 event.preventDefault();
                 onChange(option);
@@ -3142,7 +3145,7 @@ export function DatabaseGroupMenu({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="text-xs text-muted-foreground">
+        <DropdownMenuLabel className="text-muted-foreground">
           {dbText("groupBy")}
         </DropdownMenuLabel>
         <DropdownMenuItem

@@ -38,7 +38,7 @@ export interface TurnSubmittedReport {
 }
 
 export interface RoutedTurnSubmittedReport {
-  readonly routedTo: "builder" | "mcp_host";
+  readonly routedTo: "builder" | "mcp_host" | "desktop_host";
   readonly surface: string;
   readonly submitMessageId?: string;
   readonly requestMode?: string;

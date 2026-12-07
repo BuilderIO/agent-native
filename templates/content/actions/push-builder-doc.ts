@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { track } from "@agent-native/core/tracking";
 import { z } from "zod";
 
@@ -35,12 +35,15 @@ export default defineAction({
     description:
       "Validate and autosave a Builder MDX body back to the safe Builder model.",
   },
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ documentId, id, path, files, dryRun }, ctx) => {
     const result = await pushBuilderDocsSource({
       documentId: documentId || id,
       path,
       files,
       dryRun,
+      ctx,
     });
     if (result.executed) {
       track(

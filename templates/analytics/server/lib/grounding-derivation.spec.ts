@@ -1,7 +1,6 @@
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { describe, expect, it } from "vitest";
 
 import getDataProgram from "../../actions/get-data-program";
@@ -16,7 +15,6 @@ const projectRoot = path.resolve(
   "../..",
 );
 
-generateActionRegistryForProject(projectRoot);
 const { default: actionsRegistry } = await import(
   `${pathToFileURL(path.join(projectRoot, ".generated/actions-registry.ts")).href}?cacheBust=${Date.now()}`
 );

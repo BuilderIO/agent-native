@@ -82,7 +82,7 @@ test("a newly drawn Screen takes immediate W and H commits without moving or rev
   const page = app.page;
   const before = await app.savedNodes(id);
 
-  await pickFrameMode(page, "Screen");
+  await pickFrameMode(page, "Page");
   const start = await emptyBoardPoint(page);
   // The Home screen's iframe origin is world 0,0, so it maps page px to world px.
   const origin = await app.pagePoint(0, 0);
@@ -151,4 +151,11 @@ test("a newly drawn Screen takes immediate W and H commits without moving or rev
     expect.objectContaining(HOME_FRAME),
   );
   expectOnlyChanged(before, await app.savedNodes(id), []);
+  const card = page.locator(
+    `[data-screen-shell][data-frame-id="${screenId}"] [data-screen-card]`,
+  );
+  await expect(card).toHaveCSS("width", "1440px");
+  await expect(card).toHaveCSS("height", "1024px");
 });
+
+// oracle-change(templates/design/e2e/screen-geometry-order.spec.ts): the new-Screen W/H commit, frame and metadata sync are owned by the drawn-Screen test above, which also checks Home does not move

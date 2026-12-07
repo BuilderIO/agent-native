@@ -9,6 +9,8 @@ import {
   patchAuthoredInlineStyles,
 } from "@/components/design/edit-panel/interaction-state-helpers";
 import {
+  flipScale,
+  isFlipProperty,
   mergeRotationValue,
   parseRotationValue,
 } from "@/components/design/edit-panel/transform-helpers";
@@ -24,11 +26,11 @@ import {
   codeLayerNodeMatchesBridgeTarget,
   preferredCodeLayerSelector,
 } from "@/pages/design-editor/code-layer-state";
-import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import {
   applyRelativeDeltaToStyleValue,
   applyRelativeExpressionToStyleValue,
   getFreshActiveFileContent,
+  relativeDeltaFloor,
 } from "@/pages/design-editor/editor-state";
 import { applyScopedVisualStyleEdit } from "@/pages/design-editor/pending-edits";
 import type { DesignFile } from "@/pages/design-editor/types";
@@ -41,8 +43,6 @@ import {
 
 export interface CommitRelativeStyleDeltaToSelectedLayersArgs {
   activeCanvasSourceType?: "inline" | "localhost" | "fusion";
-  activeBreakpointUpperBoundPx: number | null;
-  activeBreakpointWidthStateRef: RefObject<number | undefined>;
   activeContent: string;
   activeFile: DesignFile;
   applyFileContentUpdate: (
@@ -85,7 +85,6 @@ export interface CommitRelativeStyleDeltaToSelectedLayersArgs {
   getProjectionContentForScreen?: (screenId: string) => string;
   lastLocalContentRef: RefObject<string | null>;
   latestActiveContentRef: RefObject<string | null>;
-  responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   selectedLayerTargetsRef: RefObject<SelectedLayerTarget[]>;
   reportLinkedEditUnavailable?: (
     reason: "scope" | "source" | "targets",
@@ -125,8 +124,6 @@ export function applyRelativeRotationToTransform(
 export function runCommitRelativeStyleDeltaToSelectedLayers(
   {
     activeCanvasSourceType,
-    activeBreakpointUpperBoundPx,
-    activeBreakpointWidthStateRef,
     activeContent,
     activeFile,
     applyFileContentUpdate,
@@ -138,7 +135,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     getProjectionContentForScreen,
     lastLocalContentRef,
     latestActiveContentRef,
-    responsiveEditScopeRef,
     selectedLayerTargetsRef,
     reportLinkedEditUnavailable,
     setSelectedElement,
@@ -146,6 +142,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
   property: string | string[],
   operation: number | ScrubRelativeExpression,
   pendingUndoGestureId?: string,
+  constantStyles?: Record<string, string>,
 ) {
   if (!canEditDesign) return false;
   const effectiveLayerState = effectiveCodeLayerStateRef.current;
@@ -174,7 +171,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     Record<string, string>
   >();
   const stylesForTarget = (target: SelectedLayerTarget) => {
-    const styles: Record<string, string> = {};
+    const styles: Record<string, string> = { ...constantStyles };
     for (const property of mirroredProperty ? [properties[0]!] : properties) {
       const writeProperty = property === "rotation" ? "transform" : property;
       const currentValue =
@@ -184,11 +181,22 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
           : (target.elementInfo.computedStyles[
               property as keyof typeof target.elementInfo.computedStyles
             ] as string | undefined);
+      if (isFlipProperty(property)) {
+        styles.scale = flipScale(
+          target.elementInfo.computedStyles.scale,
+          property,
+        );
+        continue;
+      }
       const nextValue =
         property === "rotation"
           ? applyRelativeRotationToTransform(currentValue, operation)
           : typeof operation === "number"
-            ? applyRelativeDeltaToStyleValue(currentValue, operation)
+            ? applyRelativeDeltaToStyleValue(
+                currentValue,
+                operation,
+                relativeDeltaFloor(property),
+              )
             : applyRelativeExpressionToStyleValue(currentValue, operation);
       if (nextValue === null) return null;
       styles[writeProperty] = nextValue;
@@ -251,14 +259,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     });
   });
   if (includesLinkedTarget) {
-    const lowerBoundPx =
-      responsiveEditScopeRef.current === "only"
-        ? (activeBreakpointWidthStateRef.current ?? null)
-        : null;
-    if (activeBreakpointUpperBoundPx !== null || lowerBoundPx !== null) {
-      reportLinkedEditUnavailable?.("scope");
-      return true;
-    }
     if (
       !targetsResolved ||
       styleTargets.length !== targets.length ||
@@ -327,7 +327,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     });
     return true;
   }
-  if (targets.length <= 1) return false;
+  if (targets.length <= 1 && !properties.some(isFlipProperty)) return false;
 
   const targetsByFile = new Map<string, SelectedLayerTarget[]>();
   targets.forEach((target) => {
@@ -376,11 +376,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
           property: writeProperty,
           value,
           source,
-          upperBoundPx: activeBreakpointUpperBoundPx,
-          lowerBoundPx:
-            responsiveEditScopeRef.current === "only"
-              ? activeBreakpointWidthStateRef.current
-              : null,
         });
         if (patch.result.status !== "applied") return;
         targetNextContent = patch.content;

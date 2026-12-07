@@ -78,6 +78,58 @@ describe("getCachedScreenContentNode", () => {
     expect(calls).toHaveLength(2);
   });
 
+  it("releases a visited screen's superseded renderer while retaining usable cached nodes", () => {
+    const cache = new Map();
+    const oldRenderer = makeRender();
+    const currentRenderer = makeRender();
+    const metadata = {
+      source: "inline",
+      previewState: "preview",
+      width: 1280,
+      height: 2560,
+    } as const;
+    const geometry = makeGeometry();
+    const visited = makeScreen("visited", "<main>Visited</main>");
+    const warm = makeScreen("warm", "<main>Warm</main>");
+    void getCachedScreenContentNode(
+      cache,
+      visited,
+      metadata,
+      geometry,
+      oldRenderer.render,
+    );
+    const reusable = getCachedScreenContentNode(
+      cache,
+      warm,
+      metadata,
+      geometry,
+      currentRenderer.render,
+    );
+    pruneScreenContentCache(
+      cache,
+      new Set([visited.id, warm.id]),
+      currentRenderer.render,
+    );
+    expect(cache.has(visited.id)).toBe(false);
+    expect(
+      getCachedScreenContentNode(
+        cache,
+        warm,
+        metadata,
+        geometry,
+        currentRenderer.render,
+      ),
+    ).toBe(reusable);
+    void getCachedScreenContentNode(
+      cache,
+      visited,
+      metadata,
+      geometry,
+      currentRenderer.render,
+    );
+    expect(currentRenderer.calls).toHaveLength(2);
+  });
+
   it("returns the identical node for unchanged inputs and renders only once", () => {
     const cache = new Map();
     const { render, calls } = makeRender();

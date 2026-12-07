@@ -1,37 +1,28 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { InspectorGrid } from "@agent-native/toolkit/ui/base-ui/inspector";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { IconLink, IconUnlink } from "@tabler/icons-react";
 import { useState, type ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 import {
   BreakpointOverrideIndicator,
-  MotionKeyframeDiamond,
-  motionPropertyHasKeyframe,
   ScrubInput,
-  type MotionKeyframeCssProperty,
   type ScrubInputChangeMeta,
 } from "../inspector";
 import type { ElementInfo } from "../types";
-import {
-  INSPECTOR_GRID_PAIR_GUTTER_SPAN,
-  INSPECTOR_GRID_PAIR_SPAN,
-  InspectorGrid,
-  InspectorGridCell,
-} from "./inspector-grid";
 import { roundToOneDecimal } from "./position-helpers";
 import { isMixedValue } from "./selection-helpers";
 import {
   resolveBreakpointOverride,
   type BreakpointOverrideFieldContext,
-  type MotionKeyframeFieldContext,
   type StyleChangeMeta,
   type StyleChangeHandler,
   type StylesChangeHandler,
@@ -80,27 +71,24 @@ export function DesignSpacingControl({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-1.5">
-        <Label className="design-sidebar-field-label text-muted-foreground">
+        <Text as="label" color="gray">
           {label}
-        </Label>
+        </Text>
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="size-6 rounded-md text-muted-foreground hover:text-foreground"
-              onClick={() => setLinked((current) => !current)}
-              aria-label={linkedLabel}
-            >
-              {linked ? (
-                <IconLink className="size-3.5" />
-              ) : (
-                <IconUnlink className="size-3.5" />
-              )}
-            </Button>
+          <TooltipTrigger
+            render={
+              <IconButton
+                type="button"
+                variant="ghost"
+                color="gray"
+                onClick={() => setLinked((current) => !current)}
+                aria-label={linkedLabel}
+              />
+            }
+          >
+            {linked ? <IconLink aria-hidden /> : <IconUnlink aria-hidden />}
           </TooltipTrigger>
-          <TooltipContent>{linkedLabel}</TooltipContent>
+          <TooltipPopup>{linkedLabel}</TooltipPopup>
         </Tooltip>
       </div>
       {linked ? (
@@ -111,12 +99,10 @@ export function DesignSpacingControl({
           unit="px"
           min={0}
           precision={1}
-          labelClassName="w-16"
-          inputClassName="h-6"
         />
       ) : (
-        <InspectorGrid className="items-center" layout="pair">
-          <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
+        <InspectorGrid className="items-center">
+          <div className="min-w-0">
             <ScrubInput
               label={t("editPanel.sidePlaceholders.top")}
               value={numeric.top}
@@ -124,14 +110,9 @@ export function DesignSpacingControl({
               unit="px"
               min={0}
               precision={1}
-              inputClassName="h-6"
             />
-          </InspectorGridCell>
-          <InspectorGridCell
-            span={INSPECTOR_GRID_PAIR_GUTTER_SPAN}
-            ariaHidden
-          />
-          <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
+          </div>
+          <div className="min-w-0 col-span-2">
             <ScrubInput
               label={t("editPanel.sidePlaceholders.right")}
               value={numeric.right}
@@ -139,10 +120,9 @@ export function DesignSpacingControl({
               unit="px"
               min={0}
               precision={1}
-              inputClassName="h-6"
             />
-          </InspectorGridCell>
-          <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
+          </div>
+          <div className="min-w-0">
             <ScrubInput
               label={t("editPanel.sidePlaceholders.bottom")}
               value={numeric.bottom}
@@ -150,14 +130,9 @@ export function DesignSpacingControl({
               unit="px"
               min={0}
               precision={1}
-              inputClassName="h-6"
             />
-          </InspectorGridCell>
-          <InspectorGridCell
-            span={INSPECTOR_GRID_PAIR_GUTTER_SPAN}
-            ariaHidden
-          />
-          <InspectorGridCell span={INSPECTOR_GRID_PAIR_SPAN}>
+          </div>
+          <div className="min-w-0 col-span-2">
             <ScrubInput
               label={t("editPanel.sidePlaceholders.left")}
               value={numeric.left}
@@ -165,9 +140,8 @@ export function DesignSpacingControl({
               unit="px"
               min={0}
               precision={1}
-              inputClassName="h-6"
             />
-          </InspectorGridCell>
+          </div>
         </InspectorGrid>
       )}
     </div>
@@ -176,39 +150,24 @@ export function DesignSpacingControl({
 
 export function FieldTrailer({
   element,
-  motionCssProperty,
   overrideProperty,
-  motionKeyframeContext,
   breakpointOverrideContext,
-  hoverRevealClassName,
   className,
 }: {
   element: ElementInfo;
-  motionCssProperty?: MotionKeyframeCssProperty;
-  overrideProperty?: string;
-  motionKeyframeContext?: MotionKeyframeFieldContext;
-  breakpointOverrideContext?: BreakpointOverrideFieldContext;
-  hoverRevealClassName?: string;
-  className?: string;
+  overrideProperty?: string | undefined;
+  breakpointOverrideContext?: BreakpointOverrideFieldContext | undefined;
+  className?: string | undefined;
 }) {
-  const showDiamond =
-    motionCssProperty != null && motionKeyframeContext?.hasTimeline === true;
-  const hasKeyframe = showDiamond
-    ? motionPropertyHasKeyframe(
-        motionKeyframeContext?.keyframedProperties,
-        motionCssProperty!,
-      )
-    : false;
-  const resolvedOverrideProperty = overrideProperty ?? motionCssProperty;
-  const overrideState = resolvedOverrideProperty
+  const overrideState = overrideProperty
     ? resolveBreakpointOverride(
         breakpointOverrideContext,
         element.classes.join(" "),
-        resolvedOverrideProperty,
+        overrideProperty,
       )
     : undefined;
 
-  if (!showDiamond && !overrideState?.overriddenAtActive) return null;
+  if (!overrideState?.overriddenAtActive) return null;
 
   return (
     <span
@@ -217,15 +176,7 @@ export function FieldTrailer({
         className,
       )}
     >
-      {showDiamond ? (
-        <MotionKeyframeDiamond
-          cssProperty={motionCssProperty!}
-          hasKeyframe={hasKeyframe}
-          onToggle={() => motionKeyframeContext?.onToggle?.(motionCssProperty!)}
-          className={hasKeyframe ? undefined : hoverRevealClassName}
-        />
-      ) : null}
-      {overrideState?.overriddenAtActive && resolvedOverrideProperty ? (
+      {overrideProperty ? (
         <BreakpointOverrideIndicator
           overridden
           maxWidthPx={overrideState.activeUpperBoundPx}
@@ -234,7 +185,7 @@ export function FieldTrailer({
             overrideState.activeUpperBoundPx != null
               ? () =>
                   breakpointOverrideContext.onReset(
-                    resolvedOverrideProperty,
+                    overrideProperty,
                     overrideState.activeUpperBoundPx!,
                   )
               : undefined
@@ -254,8 +205,6 @@ export function ScrubStyleInput({
   min,
   max,
   step = 1,
-  labelClassName,
-  inputClassName,
   ariaLabel,
   tooltipLabel,
   hideIcon = true,
@@ -296,15 +245,6 @@ export function ScrubStyleInput({
       step={step}
       precision={precision}
       disabled={disabled}
-      className="gap-0"
-      labelClassName={cn(
-        "h-6 w-7 justify-center gap-0 rounded-l-md rounded-r-none border border-r-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] !text-[11px] tabular-nums",
-        labelClassName,
-      )}
-      inputClassName={cn(
-        "h-6 rounded-l-none rounded-r-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]",
-        inputClassName,
-      )}
     />
   );
 }

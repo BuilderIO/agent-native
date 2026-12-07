@@ -2,8 +2,21 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+import {
+  ActionError,
+  defineAction as definePortableAction,
+  fail as portableFail,
+  isActionError,
+} from "@agent-native/actions/contract";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 
+import { workspaceRoot } from "../../vitest.workspace-root.js";
+import {
+  ActionContractError,
+  isActionContractError,
+  isActionDefinitionError,
+} from "../action.js";
 import {
   filterFrameworkToolGroups,
   resolveFrameworkTools,
@@ -26,7 +39,82 @@ afterEach(() => {
   }
 });
 
+const plainAction = (msg: string) =>
+  [
+    "export default {",
+    '  tool: { description: "x", parameters: { type: "object", properties: {} } },',
+    "  readOnly: true,",
+    `  run: async () => ({ message: "${msg}" }),`,
+    "};",
+  ].join("\n");
+
+describe("action discovery in subfolders", () => {
+  const makeDir = () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "agent-native-nested-"));
+    tmpDirs.push(dir);
+    const actionsDir = path.join(dir, "actions");
+    fs.mkdirSync(path.join(actionsDir, "billing"), { recursive: true });
+    fs.mkdirSync(path.join(actionsDir, "_shared"), { recursive: true });
+    return { dir, actionsDir };
+  };
+
+  it("registers subfolder actions under a hyphen-joined name", async () => {
+    const { dir, actionsDir } = makeDir();
+    fs.writeFileSync(path.join(actionsDir, "ping.ts"), plainAction("ping"));
+    fs.writeFileSync(
+      path.join(actionsDir, "billing", "create-invoice.ts"),
+      plainAction("invoice"),
+    );
+    fs.writeFileSync(
+      path.join(actionsDir, "_shared", "hidden.ts"),
+      plainAction("hidden"),
+    );
+    const registry = await autoDiscoverActions(actionsDir);
+    expect(Object.keys(registry)).toEqual(
+      expect.arrayContaining(["ping", "billing-create-invoice"]),
+    );
+    expect(registry["_shared-hidden"]).toBeUndefined();
+    expect(registry["hidden"]).toBeUndefined();
+    const files = await listDevActionFiles(dir);
+    expect(files.map((f) => path.relative(actionsDir, f)).sort()).toEqual([
+      path.join("billing", "create-invoice.ts"),
+      "ping.ts",
+    ]);
+  });
+
+  it("fails boot when two files resolve to the same action name", async () => {
+    const { actionsDir } = makeDir();
+    fs.writeFileSync(
+      path.join(actionsDir, "billing-create-invoice.ts"),
+      plainAction("flat"),
+    );
+    fs.writeFileSync(
+      path.join(actionsDir, "billing", "create-invoice.ts"),
+      plainAction("nested"),
+    );
+    await expect(autoDiscoverActions(actionsDir)).rejects.toSatisfy(
+      (err: unknown) =>
+        isActionDefinitionError(err) &&
+        String((err as Error).message).includes("billing-create-invoice"),
+    );
+  });
+});
+
 describe("action discovery", () => {
+  it("excludes the Design test fixture from dev action discovery", async () => {
+    const files = await listDevActionFiles(
+      path.join(workspaceRoot, "templates/design"),
+    );
+    expect(
+      files.some((file) => path.basename(file) === "generate-design.ts"),
+    ).toBe(true);
+    expect(
+      files.some((file) =>
+        path.basename(file).includes("generate-design.test-fixtures"),
+      ),
+    ).toBe(false);
+  });
+
   it(
     "loads TypeScript action files from plain source directories",
     async () => {
@@ -53,6 +141,166 @@ describe("action discovery", () => {
       await expect(registry.hello.run({})).resolves.toEqual({
         message: "Hello from TS",
       });
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "fails discovery on malformed searchHints but still skips a module that cannot import",
+    async () => {
+      const actionsDir = fs.mkdtempSync(
+        path.join(os.tmpdir(), "agent-native-actions-"),
+      );
+      tmpDirs.push(actionsDir);
+      fs.writeFileSync(
+        path.join(actionsDir, "cli-script.ts"),
+        'throw new Error("CLI scripts run at import");\n',
+      );
+      fs.writeFileSync(
+        path.join(actionsDir, "manage-rules.ts"),
+        [
+          "export default {",
+          '  tool: { description: "Rules", parameters: { type: "object", properties: {} } },',
+          '  searchHints: ["inbox rule", 7],',
+          "  run: async () => ({}),",
+          "};",
+          "",
+        ].join("\n"),
+      );
+
+      await expect(autoDiscoverActions(actionsDir)).rejects.toSatisfy(
+        (error) =>
+          isActionDefinitionError(error) &&
+          error.actionName === "manage-rules" &&
+          /Action "manage-rules": searchHints/.test(error.message),
+      );
+
+      fs.rmSync(path.join(actionsDir, "manage-rules.ts"));
+      const registry = await autoDiscoverActions(actionsDir);
+      expect(registry).not.toHaveProperty("cli-script");
+      expect(registry).not.toHaveProperty("manage-rules");
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "fails merging core actions when one defines itself wrongly",
+    async () => {
+      vi.resetModules();
+      vi.doMock("../sharing/actions/share-resource.js", () => ({
+        get default() {
+          throw Object.assign(new TypeError("searchHints must be valid."), {
+            name: "ActionDefinitionError",
+            actionDefinitionError: true,
+          });
+        },
+      }));
+      try {
+        const discovery = await import("./action-discovery.js");
+        await expect(discovery.mergeCoreSharingActions({})).rejects.toSatisfy(
+          (error) =>
+            isActionDefinitionError(error) &&
+            error.actionName === "share-resource",
+        );
+      } finally {
+        vi.doUnmock("../sharing/actions/share-resource.js");
+        vi.resetModules();
+      }
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "fails discovery on a bad definition in workspace-core or the core actions",
+    async () => {
+      const appActions = fs.mkdtempSync(
+        path.join(os.tmpdir(), "agent-native-actions-"),
+      );
+      const workspaceActions = fs.mkdtempSync(
+        path.join(os.tmpdir(), "agent-native-workspace-actions-"),
+      );
+      tmpDirs.push(appActions, workspaceActions);
+      fs.writeFileSync(
+        path.join(workspaceActions, "shared-rules.ts"),
+        [
+          "export default {",
+          '  tool: { description: "Rules", parameters: { type: "object", properties: {} } },',
+          '  searchHints: "inbox rule",',
+          "  run: async () => ({}),",
+          "};",
+          "",
+        ].join("\n"),
+      );
+      const rejectsNamed = async (actionName: string) => {
+        const discovery = await import("./action-discovery.js");
+        await expect(
+          discovery.autoDiscoverActions(appActions),
+        ).rejects.toSatisfy(
+          (error) =>
+            isActionDefinitionError(error) && error.actionName === actionName,
+        );
+      };
+
+      try {
+        vi.resetModules();
+        vi.doMock("../deploy/workspace-core.js", () => ({
+          getWorkspaceCoreExports: async () => ({
+            actionsDir: workspaceActions,
+          }),
+        }));
+        await rejectsNamed("shared-rules");
+
+        vi.doUnmock("../deploy/workspace-core.js");
+        vi.resetModules();
+        vi.doMock("../sharing/actions/share-resource.js", () => ({
+          get default() {
+            throw Object.assign(new TypeError("searchHints must be valid."), {
+              name: "ActionDefinitionError",
+              actionDefinitionError: true,
+            });
+          },
+        }));
+        await rejectsNamed("share-resource");
+      } finally {
+        vi.doUnmock("../deploy/workspace-core.js");
+        vi.doUnmock("../sharing/actions/share-resource.js");
+        vi.resetModules();
+      }
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "fails on malformed searchHints in the generated registry a bundle falls back to",
+    async () => {
+      const root = fs.mkdtempSync(
+        path.join(os.tmpdir(), "agent-native-bundle-"),
+      );
+      tmpDirs.push(root);
+      fs.mkdirSync(path.join(root, "actions"));
+      fs.mkdirSync(path.join(root, ".generated"));
+      const writeRegistry = (searchHints: string) =>
+        fs.writeFileSync(
+          path.join(root, ".generated", `actions-registry.js`),
+          [
+            "export default {",
+            '  "manage-rules": { default: {',
+            '    tool: { description: "Rules", parameters: { type: "object", properties: {} } },',
+            `    searchHints: ${searchHints},`,
+            "    run: async () => ({}),",
+            "  } },",
+            "};",
+            "",
+          ].join("\n"),
+        );
+
+      writeRegistry('["inbox rule", 7]');
+      await expect(
+        autoDiscoverActions(path.join(root, "actions")),
+      ).rejects.toSatisfy(
+        (error) =>
+          isActionDefinitionError(error) && error.actionName === "manage-rules",
+      );
     },
     CORE_ACTION_DISCOVERY_TIMEOUT_MS,
   );
@@ -128,6 +376,22 @@ describe("action discovery", () => {
         expect(disabled[name]).toBeUndefined();
         expect(registry[name]).toBeDefined();
       }
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "keeps the visibility action's approval question when an app mounts the core sharing actions",
+    async () => {
+      const registry = loadActionsFromStaticRegistry({});
+      await mergeCoreSharingActions(registry);
+      const { default: setResourceVisibility } =
+        await import("../sharing/actions/set-resource-visibility.js");
+
+      expect(setResourceVisibility.approvalLabel).toBeTypeOf("function");
+      expect(registry["set-resource-visibility"]?.approvalLabel).toBe(
+        setResourceVisibility.approvalLabel,
+      );
     },
     CORE_ACTION_DISCOVERY_TIMEOUT_MS,
   );
@@ -760,6 +1024,21 @@ describe("action discovery", () => {
     expect(CORE_ACTION_GROUPS["import-resource-pack"]).toBe("resources");
   });
 
+  it("merges the member role and invitation cancel actions into org administration", async () => {
+    const registry: Parameters<typeof mergeCoreSharingActions>[0] = {};
+    await mergeCoreSharingActions(registry);
+
+    for (const name of [
+      "change-organization-member-role",
+      "cancel-organization-invitation",
+    ]) {
+      expect(registry[name]).toBeDefined();
+      expect(typeof registry[name].run).toBe("function");
+      expect(registry[name].needsApproval).toBe(true);
+      expect(CORE_ACTION_GROUPS[name]).toBe("orgAdministration");
+    }
+  });
+
   it("merges toolkit history and review actions", async () => {
     const registry: Record<string, any> = {};
     await mergeCoreSharingActions(registry);
@@ -786,6 +1065,19 @@ describe("action discovery", () => {
     }
     expect(registry["list-resource-history"].readOnly).toBe(true);
     expect(registry["list-review-comments"].readOnly).toBe(true);
+  });
+
+  it("merges the Leave out actions, which only the person can call", async () => {
+    const registry: Parameters<typeof mergeCoreSharingActions>[0] = {};
+    await mergeCoreSharingActions(registry);
+
+    expect(registry["context-leave-out-list"]).toMatchObject({
+      readOnly: true,
+      toolCallable: false,
+    });
+    expect(registry["context-leave-out-set"]).toMatchObject({
+      toolCallable: false,
+    });
   });
 
   it("classifies every merged core action as grouped or explicitly always-on", async () => {
@@ -902,5 +1194,90 @@ describe("listDevActionFiles", () => {
     fs.writeFileSync(path.join(cwd, "scripts", "takedown.ts"), "export {};\n");
 
     expect(await listDevActionFiles(cwd)).toEqual([]);
+  });
+});
+
+describe("@agent-native/actions contract interop", () => {
+  it("discovers and runs portable @agent-native/actions definitions with shared error identity", async () => {
+    const portableGet = definePortableAction({
+      description: "Fetch a portable item",
+      schema: z.object({ id: z.string() }),
+      http: { method: "GET" },
+      readOnly: true,
+      run: async ({ id }) => {
+        if (id === "missing") {
+          portableFail("Item not found", {
+            statusCode: 404,
+            errorCode: "not_found",
+          });
+        }
+        return { id, ok: true };
+      },
+    });
+
+    const registry = loadActionsFromStaticRegistry({
+      "get-item": { default: portableGet },
+    });
+
+    const entry = registry["get-item"];
+    expect(entry).toBeDefined();
+    expect(entry.readOnly).toBe(true);
+    expect(entry.http).toEqual({ method: "GET" });
+
+    const okResult = await entry.run({ id: "abc" }, { caller: "tool" });
+    expect(okResult).toEqual({ id: "abc", ok: true });
+
+    const caught = await entry.run({ id: "missing" }, { caller: "tool" }).then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    expect(isActionContractError(caught)).toBe(true);
+    expect(isActionError(caught)).toBe(true);
+
+    const coreErr = new ActionContractError("Conflict", {
+      errorCode: "conflict",
+      statusCode: 409,
+    });
+    expect(coreErr).toBeInstanceOf(ActionError);
+    expect(isActionError(coreErr)).toBe(true);
+  });
+
+  it("preserves destructive MCP annotations, toolSchema fallback, authorize, and needsApproval", async () => {
+    const portableDelete = definePortableAction({
+      description: "Delete a portable item",
+      toolSchema: {
+        type: "object",
+        properties: { id: { type: "string" } },
+        required: ["id"],
+      },
+      destructive: true,
+      retrySafe: false,
+      needsApproval: true,
+      authorize: (_input, ctx) => Boolean(ctx),
+      run: async (input) => ({ deleted: (input as { id: string }).id }),
+    });
+
+    const registry = loadActionsFromStaticRegistry({
+      "delete-item": { default: portableDelete },
+    });
+
+    const entry = registry["delete-item"];
+    expect(entry).toBeDefined();
+    expect(entry.mcpAnnotations).toEqual({
+      readOnlyHint: false,
+      destructiveHint: true,
+      openWorldHint: false,
+      idempotentHint: false,
+    });
+    expect(entry.tool.parameters).toEqual({
+      type: "object",
+      properties: { id: { type: "string" } },
+      required: ["id"],
+    });
+    expect(entry.needsApproval).toBe(true);
+    await expect(entry.run({ id: "x1" })).rejects.toThrow();
+    expect(await entry.run({ id: "x1" }, { caller: "tool" })).toEqual({
+      deleted: "x1",
+    });
   });
 });

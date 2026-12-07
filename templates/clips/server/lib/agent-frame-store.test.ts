@@ -167,6 +167,7 @@ async function fillRecommendedAgentFrames(
 const recording = {
   id: "rec-1",
   ownerEmail: "owner@example.com",
+  orgId: null,
   storageMode: "own" as const,
   videoUrl: "https://cdn.example.com/video.webm",
   editsJson: "{}",
@@ -223,7 +224,12 @@ describe("agent frame store", () => {
     });
     expect(mockFetchMedia).toHaveBeenCalledWith(
       "https://cdn.example.com/frame.jpg",
-      { recordingId: "rec-1", storageMode: "own" },
+      {
+        recordingId: "rec-1",
+        storageMode: "own",
+        ownerEmail: "owner@example.com",
+        orgId: null,
+      },
     );
   });
 
