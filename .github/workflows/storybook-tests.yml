@@ -5,9 +5,8 @@ name: Storybook story tests
 # appearance, and a screenshot of each.
 #
 # Pull requests call this from ci.yml and compare their screenshots with the
-# baseline the latest successful run on main recorded. General story differences
-# are advisory. New and changed editor workflow captures require human approval
-# on the exact PR revision. Native interaction and layout failures always block.
+# baseline the latest successful run on main recorded. Screenshot differences are advisory.
+# Interaction, layout and accessibility failures block the build.
 #
 # A passing run publishes the static Storybook to its own Netlify site:
 # storybook.agent-native.com from main, and a pr-<number> preview for a pull

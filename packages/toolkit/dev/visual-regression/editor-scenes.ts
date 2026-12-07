@@ -290,7 +290,7 @@ console.log(
 );
 writeFileSync(
   path.join(output, "index.html"),
-  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor review</title><style>body{font:15px system-ui;margin:auto;max-width:1280px;color-scheme:dark;background:Canvas;color:CanvasText;padding:24px}figure{margin:32px 0}figcaption,summary{padding-block:12px}img{max-width:100%;display:block;margin:auto}code{overflow-wrap:anywhere}</style><h1>Editor review</h1><p>${changes.length} of ${rows.length} screens need review. Inspect focus, alignment, selection, overlay placement and recovery before approving.</p><code>${fingerprint}</code>${rows.join("")}</html>`,
+  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor review</title><style>body{font:15px system-ui;margin:auto;max-width:1280px;color-scheme:dark;background:Canvas;color:CanvasText;padding:24px}figure{margin:32px 0}figcaption,summary{padding-block:12px}img{max-width:100%;display:block;margin:auto}code{overflow-wrap:anywhere}</style><h1>Editor review</h1><p>${changes.length} of ${rows.length} captures are new or changed. Compare focus, alignment, selection, overlay placement and recovery.</p><code>${fingerprint}</code>${rows.join("")}</html>`,
 );
 if (process.env.GITHUB_OUTPUT)
   appendFileSync(

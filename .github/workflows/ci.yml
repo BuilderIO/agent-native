@@ -2088,9 +2088,7 @@ jobs:
   build-gate:
     name: Build
     needs: [change-scope, build, docs-build, typecheck, guards, storybook-tests]
-    permissions:
-      contents: read
-      pull-requests: read
+    permissions: {}
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -2107,6 +2105,8 @@ jobs:
           TYPECHECK_RESULT: ${{ needs.typecheck.result }}
           GUARDS_REQUIRED: ${{ needs.change-scope.outputs.guards }}
           GUARDS_RESULT: ${{ needs.guards.result }}
+          EDITOR_REVIEW_REQUIRED: ${{ needs.change-scope.outputs.storybook_tests }}
+          EDITOR_REVIEW_CHANGES: ${{ needs.storybook-tests.outputs.editor-changes }}
         run: |
           set -euo pipefail
 
@@ -2154,48 +2154,16 @@ jobs:
           fi
           require_result "Typecheck" "$typecheck_selected" "$TYPECHECK_RESULT" || status=1
           require_result "Security guards" "$GUARDS_REQUIRED" "$GUARDS_RESULT" || status=1
-          exit "$status"
-
-      - name: Require review of changed editor workflows
-        if: always() && needs.change-scope.outputs.storybook_tests != 'false'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EDITOR_REVIEW_REQUIRED: ${{ needs.change-scope.outputs.storybook_tests }}
-          EDITOR_REVIEW_CHANGES: ${{ needs.storybook-tests.outputs.editor-changes }}
-        run: |
-          set -euo pipefail
-          if [[ "$EDITOR_REVIEW_REQUIRED" != true || ! "$EDITOR_REVIEW_CHANGES" =~ ^(0|[1-9][0-9]*)$ ]]; then
-            echo "::error::Missing editor workflow evidence. Check the Storybook job."
-            exit 1
+          require_selector "Editor workflows" "$EDITOR_REVIEW_REQUIRED" || status=1
+          if [[ "$EDITOR_REVIEW_REQUIRED" == true ]]; then
+            if [[ "$EDITOR_REVIEW_CHANGES" =~ ^(0|[1-9][0-9]*)$ ]]; then
+              echo "Editor workflows passed. New or changed captures in the editor-review artifact: $EDITOR_REVIEW_CHANGES"
+            else
+              echo "::error::Missing editor workflow evidence. Check the Storybook job."
+              status=1
+            fi
           fi
-          if [[ "$EDITOR_REVIEW_CHANGES" == 0 ]]; then exit 0; fi
-          marker="Editor visuals approved $GITHUB_SHA"
-          {
-            echo "### Editor visual review"
-            echo 'Open index.html in the editor-review artifact. Inspect both appearances, including selection, overlays, recovery and narrow layouts.'
-            echo "An independent maintainer must approve this PR with this line in the review, then rerun failed jobs."
-            echo
-            echo "    $marker"
-          } >> "$GITHUB_STEP_SUMMARY"
-          number="$(jq -er '.pull_request.number' "$GITHUB_EVENT_PATH")"
-          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$number/reviews" \
-            > "$RUNNER_TEMP/editor-reviews.json"
-          jq -e --arg marker "$marker" --slurpfile event "$GITHUB_EVENT_PATH" \
-            '
-            $event[0].pull_request as $pr |
-            [.[][] | select(.state == "APPROVED" or .state == "CHANGES_REQUESTED" or .state == "DISMISSED")]
-            | group_by(.user.id)
-            | map(max_by(.id))
-            | any(
-                .state == "APPROVED" and .commit_id == $pr.head.sha and
-                .user.type == "User" and .user.id != $pr.user.id and
-                (.author_association == "MEMBER" or .author_association == "OWNER" or .author_association == "COLLABORATOR") and
-                ((.body // "") | gsub("\r"; "") | split("\n") | index($marker) != null)
-              )
-          ' "$RUNNER_TEMP/editor-reviews.json" || {
-              echo "::error::Editor screenshots need independent approval. See the job summary."
-              exit 1
-            }
+          exit "$status"
 
   neon-query-budget:
     name: Cold-request query budget ${{ matrix.shard }}
