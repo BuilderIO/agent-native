@@ -1289,6 +1289,19 @@ export function reopenedSuggestionsAwaitingHighlight(
   );
 }
 
+export function suggestionsWithPieceReopening(
+  suggestions: ResourceSuggestion[],
+  reopeningId: string | null,
+): ResourceSuggestion[] {
+  if (reopeningId === null) return suggestions;
+  return suggestions.map(
+    (suggestion): ResourceSuggestion =>
+      suggestion.id === reopeningId && suggestion.status === "accepted"
+        ? { ...suggestion, status: "pending" }
+        : suggestion,
+  );
+}
+
 export function queuedDecisionTransition(
   queued: readonly QueuedSuggestionDecision[],
 ) {
@@ -3719,6 +3732,7 @@ function PageEditorSessionBody({
   >([]);
   const [reopenedSuggestions, setReopenedSuggestions] =
     useState<ReopenedSuggestions | null>(null);
+  const [reopeningPieceId, setReopeningPieceId] = useState<string | null>(null);
   const [utilityPanel, setUtilityPanel] = useState<DocumentUtilityPanel>(null);
   const [commentsBrowseOpen, setCommentsBrowseOpen] = useState(false);
   // The thread whose text Show uncovered by moving Discussion aside, on a
@@ -7414,7 +7428,7 @@ function PageEditorSessionBody({
     // Accept or Reject remaining shows its outcome on every member at once,
     // in the same render that projects the Page, until the server answers.
     const queuedSuggestions = suggestionsWithQueuedDecisions(
-      savedSuggestions,
+      suggestionsWithPieceReopening(savedSuggestions, reopeningPieceId),
       queuedDecisions,
     );
     const proposalMembers = pendingProposalDecision
@@ -7440,6 +7454,7 @@ function PageEditorSessionBody({
     pendingProposalDecision,
     pendingSuggestionDecision,
     queuedDecisions,
+    reopeningPieceId,
     savedSuggestions,
   ]);
   const pendingSuggestionDecisionContent =
@@ -11603,16 +11618,30 @@ function PageEditorSessionBody({
       const reopened: ResourceSuggestion[] = [];
       let failure: { error: unknown } | null = null;
       for (let piece = left.pop(); piece; piece = left.pop()) {
+        const pieceId = piece.id;
+        setReopeningPieceId(pieceId);
+        setReopenedSuggestions((current) => ({
+          ids: [...new Set([...(current?.ids ?? []), pieceId])],
+          pageWhenUndoFinished: null,
+        }));
         try {
           const result = await reopenSuggestion.mutateAsync({
-            id: piece.id,
+            id: pieceId,
             observedRevision: piece.revision,
-            idempotencyKey: `${accept.key}:${piece.id}`,
+            idempotencyKey: `${accept.key}:${pieceId}`,
           });
           reopened.push(result.suggestion);
         } catch (error) {
           left.push(piece);
           failure = { error };
+          setReopeningPieceId(null);
+          setReopenedSuggestions(
+            (current) =>
+              current && {
+                ...current,
+                ids: current.ids.filter((id) => id !== pieceId),
+              },
+          );
           break;
         }
         const reopenedSoFar = [...reopened];
@@ -11622,15 +11651,6 @@ function PageEditorSessionBody({
             byId.set(suggestion.id, suggestion);
           return [...byId.values()];
         });
-        setReopenedSuggestions((current) => ({
-          ids: [
-            ...new Set([
-              ...(current?.ids ?? []),
-              ...reopenedSoFar.map((suggestion) => suggestion.id),
-            ]),
-          ],
-          pageWhenUndoFinished: null,
-        }));
       }
       undoableAcceptsRef.current = settleAccept(
         undoableAcceptsRef.current,
@@ -11663,6 +11683,7 @@ function PageEditorSessionBody({
     } finally {
       reopeningAcceptRef.current = false;
       setReopeningAccept(false);
+      setReopeningPieceId(null);
       const pageWhenUndoFinished = suggestionMarkdownRef.current;
       setReopenedSuggestions(
         (current) => current && { ...current, pageWhenUndoFinished },

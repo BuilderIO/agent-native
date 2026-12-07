@@ -10,6 +10,7 @@ import {
   reopenedSuggestionPresentations,
   reopenedSuggestionsAtUndoStart,
   reopenedSuggestionsAwaitingHighlight,
+  suggestionsWithPieceReopening,
 } from "./DocumentEditor";
 import { markdownSuggestionOperation } from "./suggestions/markdown-operation";
 import {
@@ -203,6 +204,66 @@ describe("a suggestion Ctrl+Z reopened", () => {
       ).size,
     ).toBe(0);
     expect(reopenedSuggestionsAwaitingHighlight(null, []).size).toBe(0);
+  });
+});
+
+describe("a piece whose words come back before the server's answer", () => {
+  const stillAccepted: ResourceSuggestion = {
+    ...reopened,
+    status: "accepted",
+  };
+  const running = { ids: ["reopened"], pageWhenUndoFinished: null };
+
+  it("shows as pending only while its own reopen is on its way", () => {
+    const others: ResourceSuggestion[] = [
+      { ...gloves, status: "accepted" },
+      { ...reopened, id: "rejected", status: "rejected" },
+    ];
+    const shown = suggestionsWithPieceReopening(
+      [stillAccepted, ...others],
+      "reopened",
+    );
+    expect(shown.map((suggestion) => suggestion.status)).toEqual([
+      "pending",
+      "accepted",
+      "rejected",
+    ]);
+    const unchanged = [stillAccepted, ...others];
+    expect(suggestionsWithPieceReopening(unchanged, null)).toBe(unchanged);
+    expect(
+      suggestionsWithPieceReopening(
+        [{ ...stillAccepted, status: "rejected" }],
+        "reopened",
+      )[0]?.status,
+    ).toBe("rejected");
+  });
+
+  it("is drawn on the restored words before the answer arrives", () => {
+    expect(
+      reopenedSuggestionPresentations(
+        presentationsOn(acceptedWithLaterTyping, [stillAccepted]),
+        [stillAccepted],
+        running,
+        acceptedWithLaterTyping,
+      ),
+    ).toEqual([]);
+
+    const shown = suggestionsWithPieceReopening([stillAccepted], "reopened");
+    const presentations = reopenedSuggestionPresentations(
+      presentationsOn(acceptedWithLaterTyping, shown),
+      shown,
+      running,
+      acceptedWithLaterTyping,
+    );
+    const restoredEditor = editorOn(restoredByUndo);
+    const acceptedEditor = editorOn(acceptedWithLaterTyping);
+    try {
+      expect(highlightedText(restoredEditor, presentations)).toEqual(["Thurs"]);
+      expect(highlightedText(acceptedEditor, presentations)).toEqual([null]);
+    } finally {
+      restoredEditor.destroy();
+      acceptedEditor.destroy();
+    }
   });
 });
 
