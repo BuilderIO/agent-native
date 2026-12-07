@@ -1030,6 +1030,7 @@ export default {
     monthly:
       "Seu workspace usou os créditos deste mês. Eles são redefinidos às {{time}}.",
     apps: "Você atingiu o limite de {{count}} apps. Exclua um para criar outro.",
+    deleteApp: "Excluir um app antigo",
   },
   appRuns: {
     title: "Turnos do agente",

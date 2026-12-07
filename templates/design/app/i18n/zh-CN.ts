@@ -1009,6 +1009,7 @@ export default {
     daily: "你今天的额度已用完，将于 {{time}} 重置。",
     monthly: "你的工作区本月的额度已用完，将于 {{time}} 重置。",
     apps: "你已达到 {{count}} 个应用的上限。请删除一个后再创建。",
+    deleteApp: "删除旧应用",
   },
   appRuns: {
     title: "智能体回合",
