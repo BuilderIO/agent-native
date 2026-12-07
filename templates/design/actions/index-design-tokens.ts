@@ -9,6 +9,7 @@ import { getDb, schema } from "../server/db/index.js";
 import "../server/db/index.js";
 import {
   groupDesignTokens,
+  orderDesignTokens,
   guessTokenType,
   readTokenTypes,
   type DesignToken,
@@ -180,11 +181,14 @@ export default defineAction({
       });
     }
 
+    const ordered = Array.isArray(designData.tokenOrder)
+      ? orderDesignTokens(tokens, designData.tokenOrder)
+      : tokens;
     return {
       designId,
       tokenCount: tokens.length,
-      groups: groupDesignTokens(tokens),
-      tokens,
+      groups: groupDesignTokens(ordered),
+      tokens: ordered,
     };
   },
 });

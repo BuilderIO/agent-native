@@ -43,6 +43,7 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
   groupDesignTokens,
+  orderDesignTokens,
   tokenGroupForType,
   type DesignToken,
   type DesignTokenGroup,
@@ -638,20 +639,18 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
     direction: "asc",
   });
 
-  const applyTokenEdit = (
-    cssVar: string,
-    value: string,
-    options?: { type?: DesignTokenType; onError?: (error: Error) => void },
+  const applyTokenEdits = (
+    edits: { cssVar: string; value: string; type?: DesignTokenType }[],
+    onError: (error: Error) => void,
   ) => {
     const requestDesignId = designId;
-    const type = options?.type;
     // mutateAsync, not mutate(vars, callbacks): per-call callbacks only fire
     // for the latest call, so an earlier save failing while a newer one is in
     // flight would skip its rollback.
     applyMutation
       .mutateAsync({
         designId,
-        edits: [{ cssVar, value, ...(type ? { type } : {}) }],
+        edits,
       })
       .then(
         (result) => {
@@ -664,9 +663,7 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
         },
         (error: unknown) => {
           if (designIdRef.current !== requestDesignId) return;
-          options?.onError?.(
-            error instanceof Error ? error : new Error(String(error)),
-          );
+          onError(error instanceof Error ? error : new Error(String(error)));
         },
       );
   };
@@ -692,9 +689,7 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
   };
 
   const commitValue = (cssVar: string, value: string) => {
-    applyTokenEdit(cssVar, value, {
-      onError: (error) => reportWriteFailure(error),
-    });
+    applyTokenEdits([{ cssVar, value }], (error) => reportWriteFailure(error));
   };
 
   const patchTokens = (update: (tokens: DesignToken[]) => DesignToken[]) =>
@@ -711,6 +706,51 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
         };
       },
     );
+
+  const reorderMutation = useActionMutation<
+    { cssVars: string[] },
+    { designId: string; cssVars: string[] }
+  >("reorder-design-tokens", {
+    scope: { id: `token-order:${designId}` },
+    beforeInvalidate: ({ cssVars }) =>
+      patchTokens((tokens) => orderDesignTokens(tokens, cssVars)),
+    onError: (error) => {
+      reportWriteFailure(error);
+      void refetch();
+    },
+  });
+  const pendingOrder =
+    reorderMutation.isPending && reorderMutation.variables.designId === designId
+      ? reorderMutation.variables.cssVars
+      : undefined;
+  const orderedTokens = useMemo(
+    () =>
+      data && pendingOrder
+        ? orderDesignTokens(data.tokens, pendingOrder)
+        : data?.tokens,
+    [data, pendingOrder],
+  );
+  const reorderTokens = (visible: readonly string[]) => {
+    if (!orderedTokens) return;
+    const shown = new Set(visible);
+    const names = visible.values();
+    const cssVars: string[] = [];
+    let changed = false;
+    for (const { cssVar } of orderedTokens) {
+      if (!shown.has(cssVar)) {
+        cssVars.push(cssVar);
+        continue;
+      }
+      const next = names.next();
+      if (next.done) return;
+      cssVars.push(next.value);
+      if (next.value !== cssVar) changed = true;
+    }
+    if (!names.next().done) return;
+    setSort({ by: "stored", direction: "asc" });
+    if (!changed) return;
+    reorderMutation.mutate({ designId, cssVars });
+  };
 
   const renameToken = async (cssVar: string, nextName: string) => {
     const to = `--${nextName}`;
@@ -735,24 +775,29 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
     void refetch();
   };
 
-  const duplicateToken = (token: DesignToken) => {
+  const duplicateTokens = (originals: readonly DesignToken[]) => {
     const taken = new Set((data?.tokens ?? []).map((entry) => entry.cssVar));
-    let cssVar = `${token.cssVar}-copy`;
-    for (let n = 2; taken.has(cssVar); n += 1) {
-      cssVar = `${token.cssVar}-copy-${n}`;
-    }
+    const copies = originals.map(({ cssVar: original, type, value }) => {
+      let cssVar = `${original}-copy`;
+      for (let n = 2; taken.has(cssVar); n += 1)
+        cssVar = `${original}-copy-${n}`;
+      taken.add(cssVar);
+      return { cssVar, type, value };
+    });
     patchTokens((tokens) => [
       ...tokens,
-      { ...token, cssVar, name: friendlyTokenName(cssVar) },
+      ...copies.map((copy) => ({
+        ...copy,
+        name: friendlyTokenName(copy.cssVar),
+        source: "Tweaks",
+      })),
     ]);
-    applyTokenEdit(cssVar, token.value, {
-      type: token.type,
-      onError: (error) => {
-        patchTokens((tokens) =>
-          tokens.filter((entry) => entry.cssVar !== cssVar),
-        );
-        reportWriteFailure(error);
-      },
+    applyTokenEdits(copies, (error) => {
+      const failed = new Set(copies.map((copy) => copy.cssVar));
+      patchTokens((tokens) =>
+        tokens.filter((token) => !failed.has(token.cssVar)),
+      );
+      reportWriteFailure(error);
     });
   };
 
@@ -798,18 +843,15 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
       },
     ]);
     setRenamingId(cssVar);
-    applyTokenEdit(cssVar, value, {
-      type,
-      onError: (error) => {
-        patchTokens((tokens) =>
-          tokens.filter((token) => token.cssVar !== cssVar),
-        );
-        void refetch();
-        toast.add({
-          type: "error",
-          title: t("designEditor.tokens.addFailed", { message: error.message }),
-        });
-      },
+    applyTokenEdits([{ cssVar, value, type }], (error) => {
+      patchTokens((tokens) =>
+        tokens.filter((token) => token.cssVar !== cssVar),
+      );
+      void refetch();
+      toast.add({
+        type: "error",
+        title: t("designEditor.tokens.addFailed", { message: error.message }),
+      });
     });
   };
 
@@ -881,8 +923,13 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
   const tokenCount = data?.tokenCount ?? 0;
   const showSearch = searchOpen || Boolean(search.trim());
   const query = search.trim().toLowerCase();
-  const indexedGroups = data?.groups;
-  const allGroups = indexedGroups ?? [];
+  const allGroups = useMemo(
+    () =>
+      pendingOrder && orderedTokens
+        ? groupDesignTokens(orderedTokens)
+        : (data?.groups ?? []),
+    [data, pendingOrder, orderedTokens],
+  );
   const groups = useMemo(() => {
     if (!query) return allGroups;
     return allGroups
@@ -1009,7 +1056,9 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
 
         {!isLoading && groups.length > 0 && (
           <TokensTree
+            key={designId}
             groups={groups}
+            onReorder={reorderTokens}
             sort={sort}
             groupMeta={groupLabel}
             typeIcon={(type) => groupLabel(tokenGroupForType(type)).Icon}
@@ -1031,7 +1080,7 @@ export function TokensPanel({ designId, onTokensApplied }: TokensPanelProps) {
             }
             onValueCommit={commitValue}
             onColorCommit={commitTokenColor}
-            onDuplicate={duplicateToken}
+            onDuplicate={duplicateTokens}
             onDelete={(token) => void deleteToken(token.cssVar, false)}
           />
         )}

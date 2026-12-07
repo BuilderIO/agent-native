@@ -920,19 +920,43 @@ export function useEditorGenerationAndAccess({
         : [],
     [allPagesMetadata],
   );
-  const layersPanelPages = useMemo(
-    () =>
-      designPages.map((page) => ({
-        id: page.id,
-        name: page.name,
-        frameCount: allPageFiles.filter(
-          (file) =>
-            !isBoardFile(file.filename) &&
-            pageIdOfFile(file.pageId, designPages) === page.id,
-        ).length,
-      })),
-    [allPageFiles, designPages],
-  );
+  const reorderPages = useActionMutation<
+    { pageIds: string[] },
+    { designId: string; pageIds: string[] }
+  >("reorder-design-pages", {
+    scope: { id: `page-order:${id}` },
+    onSuccess: refreshDesignRead,
+    onError: pageMutationFailed,
+  });
+  const handleReorderPages = (pageIds: string[]) => {
+    if (!id) return;
+    if (currentPageId && !chosenPageId) setChosenPageId(currentPageId);
+    reorderPages.mutate({ designId: id, pageIds });
+  };
+  const pendingOrder =
+    reorderPages.isPending && reorderPages.variables.designId === id
+      ? reorderPages.variables.pageIds
+      : undefined;
+  const layersPanelPages = useMemo(() => {
+    const rows = designPages.map((page) => ({
+      id: page.id,
+      name: page.name,
+      frameCount: allPageFiles.filter(
+        (file) =>
+          !isBoardFile(file.filename) &&
+          pageIdOfFile(file.pageId, designPages) === page.id,
+      ).length,
+    }));
+    if (pendingOrder) {
+      const positions = new Map(pendingOrder.map((pageId, i) => [pageId, i]));
+      rows.sort(
+        (a, b) =>
+          (positions.get(a.id) ?? rows.length) -
+          (positions.get(b.id) ?? rows.length),
+      );
+    }
+    return rows;
+  }, [allPageFiles, designPages, pendingOrder]);
   const handleDeletePage = useCallback(
     async (pageId: string) => {
       if (!id) return;
@@ -1970,6 +1994,7 @@ export function useEditorGenerationAndAccess({
     selectPage,
     handleAddPage,
     handleRenamePage,
+    handleReorderPages,
     handleDeletePage,
     designDataReady,
     refetchDesign,

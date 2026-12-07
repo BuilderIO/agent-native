@@ -4870,7 +4870,7 @@ function ReviewThreadPopover({
               t("review.reviewer"),
           })}
           editLabel={t("review.editComment")}
-          deleteLabel={t("review.deleteComment")}
+          deleteLabel={`${t("review.deleteComment")}…`}
           onEdit={canEditComment(comment) ? () => onEdit(comment) : undefined}
           // The first comment is the thread; its delete is the thread menu's.
           onDelete={
@@ -4927,7 +4927,7 @@ function ReviewThreadPopover({
             suggestChangesLabel={t("review.suggestChanges")}
             applyAndResolveLabel={t("review.applyChangesAndResolve")}
             copyLinkLabel={t("review.copyLink")}
-            deleteLabel={t("review.deleteThread")}
+            deleteLabel={`${t("review.deleteThread")}…`}
             onSendToAgent={onAgentAction && (() => onAgentAction("send"))}
             onSuggestChanges={
               onAgentAction && agentItems.suggest

@@ -102,7 +102,6 @@ import type {
   PromptTemplateOption,
   UploadedFile,
 } from "@/components/editor/PromptDialog";
-import { DesignFileMenu } from "@/components/home/DesignFileMenu";
 import {
   DesignHomeLibrary,
   type DesignHomeLibraryTab,
@@ -1616,25 +1615,23 @@ export default function Index() {
                         onOpen={(id) => void navigate(`/design/${id}`)}
                         onIntent={warmDesignOpen}
                         presence={designPresence.data?.presence}
-                        renderMenu={(targets) => (
-                          <DesignFileMenu
-                            targets={targets}
-                            onOpen={(id) => void navigate(`/design/${id}`)}
-                            onRename={(design) => startRename(design as Design)}
-                            renamingIds={renamingDesignIds.filter(
-                              (id): id is string => id !== undefined,
-                            )}
-                            onDuplicate={handleDuplicate}
-                            onArchive={(ids) => {
-                              ids.forEach((id) => designArchive.archive(id));
-                              clearSelection();
-                            }}
-                            onDelete={(ids) => {
-                              if (ids.length > 1) setBulkDeleteOpen(true);
-                              else setDeleteId(ids[0] ?? null);
-                            }}
-                          />
-                        )}
+                        actions={{
+                          onRename: (design) => startRename(design as Design),
+                          renamingIds: renamingDesignIds.filter(
+                            (id): id is string => id !== undefined,
+                          ),
+                          onDuplicate: handleDuplicate,
+                          onArchive: (ids) => {
+                            ids.forEach((id) => designArchive.archive(id));
+                            clearSelection();
+                          },
+                          onDelete: (ids) => {
+                            if (ids.length > 1) {
+                              setSelectedDesignIds(new Set(ids));
+                              setBulkDeleteOpen(true);
+                            } else setDeleteId(ids[0] ?? null);
+                          },
+                        }}
                       />
                       {totalPages > 1 ? (
                         <nav

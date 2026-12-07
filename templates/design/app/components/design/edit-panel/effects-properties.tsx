@@ -976,7 +976,7 @@ export function EffectsProperties({
                     openShaderPickerAfterMenuCloseRef.current = true;
                   }}
                 >
-                  {t("editPanel.labels.shaderEffectType")}
+                  {t("editPanel.labels.shaderEffectType")}…
                 </MenuItem>
               ) : null}
             </MenuPopup>

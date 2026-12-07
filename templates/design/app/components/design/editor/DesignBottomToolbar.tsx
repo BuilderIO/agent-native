@@ -881,7 +881,7 @@ export function DesignBottomToolbar({
         ),
         entry: {
           key: "commands",
-          label: commandsLabel,
+          label: `${commandsLabel}…`,
           icon: commandsIcon,
           shortcut: shortcut("$mod+k"),
           onSelect: onCommands,
