@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { openedAppText } from "./direct-action-call.js";
+import { openedAppText } from "./opened-app-text.js";
 
 const url = "https://workspace.example.test/mail/inbox";
 
