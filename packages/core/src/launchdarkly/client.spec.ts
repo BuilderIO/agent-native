@@ -126,7 +126,11 @@ describe("LaunchDarkly SSR bundle", () => {
     const result = await build({
       configFile: false,
       root: process.cwd(),
-      ssr: { noExternal: true, external: [] },
+      ssr: {
+        noExternal:
+          /^(?!(?:react|react-dom|react-router|@tanstack\/react-query)(?:\/|$))(?!node:)/,
+        external: [],
+      },
       build: { ssr: entry, write: false, minify: false },
     });
     const outputs = Array.isArray(result)
@@ -142,5 +146,36 @@ describe("LaunchDarkly SSR bundle", () => {
           ),
       ),
     ).toBe(true);
+  });
+
+  it("keeps the SDK as an external import for apps that do not install it", async () => {
+    const entry = fileURLToPath(new URL("./client.ts", import.meta.url));
+    const result = await build({
+      configFile: false,
+      root: process.cwd(),
+      ssr: {
+        noExternal:
+          /^(?!(?:react|react-dom|react-router|@tanstack\/react-query)(?:\/|$))(?!node:)/,
+        external: ["@launchdarkly/node-server-sdk"],
+      },
+      build: { ssr: entry, write: false, minify: false },
+    });
+    const outputs = Array.isArray(result)
+      ? result.flatMap((item) => item.output ?? [])
+      : (result.output ?? []);
+    const chunks = outputs.filter((output) => output.type === "chunk");
+
+    expect(
+      chunks.some((chunk) =>
+        chunk.code.includes('import("@launchdarkly/node-server-sdk")'),
+      ),
+    ).toBe(true);
+    expect(
+      chunks.some((chunk) =>
+        Object.keys(chunk.modules).some((moduleId) =>
+          moduleId.includes("/@launchdarkly/node-server-sdk/"),
+        ),
+      ),
+    ).toBe(false);
   });
 });
