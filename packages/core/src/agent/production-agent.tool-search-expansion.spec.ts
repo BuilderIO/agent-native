@@ -657,6 +657,8 @@ describe("tool-search expansion on the Anthropic engine", () => {
       const [result] = toolResultsOf(requests[1].messages);
       expect(result.toolReferences).toBeUndefined();
       expect(result.content).toContain("Could not load 1 matched tool");
+      expect(result.content).toContain("per-request tool limit (10000)");
+      expect(result.content).not.toContain("10002");
       expect(events).toContainEqual(
         expect.objectContaining({ type: "tool_done", tool: "tool-search" }),
       );
