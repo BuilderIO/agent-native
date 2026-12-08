@@ -1,10 +1,20 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuSeparator,
+  MenuShortcut,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import {
   PropertyTokenCombobox,
   type PropertyTokenOptionGroup,
 } from "@agent-native/toolkit/ui/base-ui/property-token-combobox";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import type { DesignTokenType } from "@shared/design-token-types";
-import { useMemo, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, type ReactNode } from "react";
+
+import { useShortcutLabel } from "@/hooks/use-shortcut-label";
 
 import { useDesignTokenSource } from "../edit-panel/design-color-tokens";
 import { ScrubInput, type ScrubInputProps } from "./ScrubInput";
@@ -104,6 +114,81 @@ function tokenGroupLabel(
     : label;
 }
 
+type TokenFieldMenuState = ReturnType<typeof useTokenFieldMenu>;
+
+/**
+ * A token field's menu head: Detach (Backspace) when a token is bound, the
+ * load state, then the tokens the field accepts. Sections are split by
+ * separators; `trailingSeparator` adds one after them for the caller's items.
+ */
+export function TokenMenuItems({
+  binding,
+  menu,
+  trailingSeparator = false,
+}: {
+  binding: Pick<TokenFieldBinding, "onBind" | "onDetach">;
+  menu: TokenFieldMenuState;
+  trailingSeparator?: boolean;
+}) {
+  const t = useT();
+  const detachShortcut = useShortcutLabel("backspace");
+  const sections: ReactNode[] = [];
+  if (menu.boundVar) {
+    sections.push(
+      <MenuItem
+        key="detach"
+        onClick={() => binding.onDetach(menu.boundResolved)}
+        trailing={<MenuShortcut>{detachShortcut}</MenuShortcut>}
+      >
+        <span className="min-w-0 flex-1 truncate">
+          {t("designEditor.tokens.field.detach")}
+        </span>
+      </MenuItem>,
+    );
+  }
+  if (menu.status === "loading" || menu.status === "error") {
+    sections.push(
+      <MenuGroupLabel key="status">
+        {menu.status === "loading"
+          ? t("designEditor.tokens.field.loading")
+          : t("editPanel.colorPicker.tokensFailed")}
+      </MenuGroupLabel>,
+    );
+  }
+  if (menu.groups.length > 0) {
+    sections.push(
+      <Fragment key="tokens">
+        {menu.groups.map((group) => (
+          <MenuGroup key={group.key}>
+            {group.label ? (
+              <MenuGroupLabel>{group.label}</MenuGroupLabel>
+            ) : null}
+            {group.options.map((option) => (
+              <MenuItem
+                key={option.cssVar}
+                data-token-field-option={option.name}
+                onClick={() => binding.onBind(option.cssVar, option.resolved)}
+              >
+                <span className="min-w-0 flex-1 truncate">{option.name}</span>
+                <Text color="gray" className="shrink-0 tabular-nums">
+                  {option.value}
+                </Text>
+              </MenuItem>
+            ))}
+          </MenuGroup>
+        ))}
+      </Fragment>,
+    );
+  }
+  const items = sections.flatMap((section, index) =>
+    index ? [<MenuSeparator key={`separator-${index}`} />, section] : [section],
+  );
+  if (trailingSeparator && items.length) {
+    items.push(<MenuSeparator key="separator-end" />);
+  }
+  return <>{items}</>;
+}
+
 export function TokenScrubInput({
   tokenBinding,
   chevronClassName,
@@ -152,6 +237,18 @@ function TokenCombobox({
     [boundVar, tokens],
   );
 
+  // The list is only worth a chevron once it has something to pick: a bound
+  // token, a matching token, or the field's own rows (presets, modes). A
+  // failed load keeps it, so the failure reads as one and not as no tokens.
+  useEffect(() => source?.request(), [source]);
+  const hasOptions =
+    source?.tokens.status === "error" ||
+    boundVar !== null ||
+    (binding.extraGroups ?? []).some((group) => group.items.length > 0) ||
+    (tokens !== undefined &&
+      buildTokenFieldGroups(tokens, binding.accepts, "", props.unit).length >
+        0);
+
   const groupsFor = (query: string): PropertyTokenOptionGroup[] => {
     const tokenGroups: TokenFieldGroup[] = tokens
       ? buildTokenFieldGroups(tokens, binding.accepts, query, props.unit)
@@ -188,6 +285,8 @@ function TokenCombobox({
       ? labelled
       : labelled.map((group) => ({ ...group, label: undefined }));
   };
+
+  if (!hasOptions) return <ScrubInput {...props} />;
 
   return (
     <PropertyTokenCombobox

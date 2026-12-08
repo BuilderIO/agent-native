@@ -359,7 +359,6 @@ export function useDesignEditorView(editor: {
     applyLinkedComponentEdit,
     handleStyleChange,
     handleStylesChange,
-    handleFontUploaded,
   } = editorSelectionAndStyles;
   const { breakpointContext } = editorScreenChangeHandlers;
   const {
@@ -1253,10 +1252,6 @@ export function useDesignEditorView(editor: {
     onComponentPropApplied: handleComponentPropApplied,
     onShaderSourceApplied: handleShaderSourceApplied,
     onShaderSourceEdit: handleShaderSourceEdit,
-    onFontUploaded:
-      canEditActiveVisualScreen && activeCanvasSourceType === "inline"
-        ? handleFontUploaded
-        : undefined,
     onStyleChange: handleStyleChange,
     onStylesChange: handleStylesChange,
     breakpointContext,

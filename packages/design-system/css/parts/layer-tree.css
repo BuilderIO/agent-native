@@ -69,9 +69,6 @@
   .layer-tree-row[aria-selected="true"]:hover::before {
     background: var(--brand-a5);
   }
-  .layer-tree-row[aria-selected="true"] .layer-tree-icon {
-    color: var(--fg-brand);
-  }
   .layer-tree-row:focus-visible {
     outline: var(--focus-ring-width) solid var(--line-focus);
   }

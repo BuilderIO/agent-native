@@ -78,7 +78,7 @@ export function PaintField({
     opacity !== null || trailing ? (
       <InputSlot side="right">
         {opacity !== null ? (
-          <div className="w-16">
+          <div className="w-12">
             <InlinePaintField
               variant="ghost"
               className="text-right"

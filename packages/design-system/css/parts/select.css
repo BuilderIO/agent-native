@@ -156,7 +156,12 @@
     background-color: transparent;
   }
 
+  /* The value takes the free space, so a leading icon sits beside it rather
+     than spreading the trigger's items apart. */
   .select-value {
+    flex: 1;
+    min-width: 0;
+    text-align: start;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
@@ -301,9 +306,8 @@
     -webkit-user-select: none;
     user-select: none;
     outline-style: none;
-    transition-property: color, background-color;
-    transition-duration: var(--duration-2);
-    transition-timing-function: var(--ease-standard);
+    /* No transition: the highlight follows the pointer at once, since a fade
+       on every row it crosses reads as flashing. */
   }
 
   .select-popup[data-variant="solid"]

@@ -6,6 +6,12 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+
+/**
+ * The editor's own inline properties (layout guides, vector paint, truncation
+ * state) are not design tokens: listing them offers a delete that cannot work.
+ */
+const EDITOR_PROPERTY = /^--(?:an|agent-native)-/;
 import "../server/db/index.js";
 import {
   groupDesignTokens,
@@ -111,6 +117,7 @@ export default defineAction({
       };
       extractCssVars(state, file.content);
       for (const [k, v] of Object.entries(state.cssCustomProperties)) {
+        if (EDITOR_PROPERTY.test(k)) continue;
         setRawToken(k, v, file.filename, { accumulate: true });
       }
     }

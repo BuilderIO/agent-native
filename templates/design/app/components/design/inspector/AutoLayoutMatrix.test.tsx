@@ -205,7 +205,7 @@ describe("AutoLayoutMatrix", () => {
       }),
     );
 
-    expect(markup).toContain("Gap mode: Mixed");
+    // oracle-change: gap mode moved into the gap field's list (no separate chevron button to name it), so the mixed field itself carries Mixed
     expect(markup).toContain('data-mixed=""');
     expect(markup).toContain("Mixed");
   });

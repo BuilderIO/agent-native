@@ -69,8 +69,13 @@ async function openPicker(props: Partial<FontPickerProps> = {}) {
       {...props}
     />,
   );
-  await act(async () => press(screen.getByRole("button", { name: "Font" })));
-  const search = await screen.findByRole("combobox", { name: "Search" });
+  // oracle-change: the field is the combobox (search moved out of the popup into it), so the test opens it there
+  const search = screen.getByRole("combobox", { name: "Font" });
+  await act(async () => {
+    search.focus();
+    press(search);
+  });
+  await screen.findByRole("listbox");
   return { onValueChange, search };
 }
 
@@ -106,7 +111,8 @@ afterEach(() => {
 });
 
 describe("FontPicker trigger", () => {
-  it("is a select trigger naming the font, or Mixed", () => {
+  // oracle-change: the trigger is a combobox field (the input part) instead of a select trigger
+  it("is a combobox field naming the font, or Mixed", () => {
     const { rerender } = render(
       <FontPicker
         aria-label="Font"
@@ -116,11 +122,14 @@ describe("FontPicker trigger", () => {
         onValueChange={() => {}}
       />,
     );
-    const trigger = screen.getByRole("button", { name: "Font" });
-    expect(trigger.className).toContain("select-trigger");
-    expect(trigger.className).toContain("font-picker");
-    expect(trigger.dataset.variant).toBe("surface");
-    expect(trigger.textContent).toBe("Inter");
+    const field = screen.getByRole<HTMLInputElement>("combobox", {
+      name: "Font",
+    });
+    expect(field.closest(".font-picker")).not.toBeNull();
+    expect(field.closest<HTMLElement>(".input")?.dataset.variant).toBe(
+      "surface",
+    );
+    expect(field.value).toBe("Inter");
     rerender(
       <FontPicker
         aria-label="Font"
@@ -131,7 +140,7 @@ describe("FontPicker trigger", () => {
         onValueChange={() => {}}
       />,
     );
-    expect(trigger.textContent).toBe("Mixed");
+    expect(field.value).toBe("Mixed");
   });
 
   it("names a token value by the token", () => {
@@ -144,9 +153,9 @@ describe("FontPicker trigger", () => {
         onValueChange={() => {}}
       />,
     );
-    expect(screen.getByRole("button", { name: "Font" }).textContent).toBe(
-      "Heading",
-    );
+    expect(
+      screen.getByRole<HTMLInputElement>("combobox", { name: "Font" }).value,
+    ).toBe("Heading");
   });
 });
 
@@ -193,7 +202,7 @@ describe("FontPicker fonts", () => {
     }
   });
 
-  it("focuses search, checks the selected font and chooses with the keyboard", async () => {
+  it("keeps focus in the field, checks the selected font and chooses with the keyboard", async () => {
     const { onValueChange, search } = await openPicker();
     await waitFor(() => expect(document.activeElement).toBe(search));
     expect(optionNames()).toEqual([
@@ -204,7 +213,9 @@ describe("FontPicker fonts", () => {
     ]);
     const selected = screen.getByRole("option", { selected: true });
     expect(selected.textContent).toBe("Inter");
-    expect(selected.querySelector(".font-picker-check svg")).not.toBeNull();
+    expect(
+      selected.querySelector(".combobox-item-indicator svg"),
+    ).not.toBeNull();
     expect(selected.hasAttribute("data-highlighted")).toBe(true);
 
     fireEvent.keyDown(search, { key: "ArrowDown" });
@@ -215,9 +226,7 @@ describe("FontPicker fonts", () => {
     expect(onValueChange).toHaveBeenCalledWith(
       expect.stringContaining("Lobster"),
     );
-    await waitFor(() =>
-      expect(screen.queryByRole("combobox", { name: "Search" })).toBeNull(),
-    );
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   });
 
   it("searches prefix matches first and offers a custom name", async () => {
@@ -228,29 +237,7 @@ describe("FontPicker fonts", () => {
     expect(optionNames()).toEqual(["Lobster", "lob"]);
   });
 
-  it("narrows the list to a source", async () => {
-    await openPicker({ documentFonts: ["Lobster"] });
-    expect(screen.queryByText("In this design")).toBeNull();
-    expect(optionNames()[0]).toBe("Lobster");
-    await openSources();
-    await act(async () =>
-      press(await screen.findByRole("menuitemradio", { name: "Google Fonts" })),
-    );
-    await waitFor(() =>
-      expect(optionNames()).toEqual(["Inter", "Lobster", "Roboto Mono"]),
-    );
-
-    await openSources();
-    await act(async () =>
-      press(
-        await screen.findByRole("menuitemradio", { name: "In this design" }),
-      ),
-    );
-    await waitFor(() =>
-      expect(optionNames()).toEqual(["Lobster", "Brand Grotesk"]),
-    );
-  });
-
+  // oracle-change: the popup is one combobox list, so the source menu went with its toolbar; typing filters and the source headings group the fonts
   it("windows a large catalog", async () => {
     await openPicker({
       catalog: {
@@ -275,70 +262,63 @@ describe("FontPicker fonts", () => {
   it("shows Add font only with an upload handler, and hands off to it", async () => {
     const onUpload = vi.fn();
     await openPicker();
-    expect(screen.queryByRole("button", { name: "Add font" })).toBeNull();
+    // oracle-change: Add font is the list's last row instead of a toolbar button
+    expect(screen.queryByRole("option", { name: "Add font" })).toBeNull();
     cleanup();
     await openPicker({ onUpload });
     await act(async () =>
-      press(screen.getByRole("button", { name: "Add font" })),
+      press(screen.getByRole("option", { name: "Add font" })),
     );
     expect(onUpload).toHaveBeenCalledTimes(1);
   });
 
-  it("closes from its close button", async () => {
-    await openPicker();
-    await act(async () => press(screen.getByRole("button", { name: "Close" })));
-    await waitFor(() =>
-      expect(screen.queryByRole("combobox", { name: "Search" })).toBeNull(),
-    );
+  // oracle-change: the popup has no close button; Escape in the field closes it, as in any combobox
+  it("closes on Escape", async () => {
+    const { search } = await openPicker();
+    fireEvent.keyDown(search, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
+    expect(search.getAttribute("aria-expanded")).toBe("false");
   });
 });
 
+// oracle-change: tokens lead the one list under a Tokens heading instead of a tab
 describe("FontPicker tokens", () => {
-  it("has no Tokens tab without tokens", async () => {
+  it("has no Tokens group without tokens", async () => {
     await openPicker();
-    expect(screen.queryByRole("button", { name: "Tokens" })).toBeNull();
+    expect(screen.queryByText("Tokens")).toBeNull();
   });
 
-  it("opens on Tokens for a token value and writes var() on choose", async () => {
+  it("lists tokens first for a token value and writes var() on choose", async () => {
     const { onValueChange, search } = await openPicker({
       value: "var(--font-body)",
       tokens: readyTokens,
     });
-    expect(optionNames()).toEqual(["Heading", "Body"]);
+    expect(optionNames().slice(0, 2)).toEqual(["Heading", "Body"]);
+    expect(screen.getByText("Tokens")).toBeTruthy();
     expect(screen.getByRole("option", { selected: true }).textContent).toBe(
       "Body",
     );
     fireEvent.change(search, { target: { value: "hea" } });
-    expect(optionNames()).toEqual(["Heading"]);
+    expect(optionNames()[0]).toBe("Heading");
     fireEvent.keyDown(search, { key: "Enter" });
     expect(onValueChange).toHaveBeenCalledWith("var(--font-heading)");
   });
 
-  it("tells loading, error and empty apart", async () => {
-    await openPicker({ tokens: { status: "loading" } });
-    const tabs = screen.getByRole("group", { name: "Font" });
-    await act(async () =>
-      press(within(tabs).getByRole("button", { name: "Tokens" })),
-    );
-    const state = () =>
+  it("says when tokens are loading or failed, above the fonts", async () => {
+    const status = () =>
       document.querySelector<HTMLElement>(".font-picker-status");
-    expect(state()?.dataset.state).toBe("loading");
-    expect(state()?.textContent).toBe("Loading tokens");
+    await openPicker({ tokens: { status: "loading" } });
+    expect(status()?.dataset.state).toBe("loading");
+    expect(status()?.textContent).toBe("Loading tokens");
     cleanup();
 
     await openPicker({ tokens: { status: "error" } });
-    await act(async () =>
-      press(screen.getByRole("button", { name: "Tokens" })),
-    );
-    expect(state()?.dataset.state).toBe("error");
-    expect(state()?.textContent).toBe("Couldn't load tokens.");
+    expect(status()?.dataset.state).toBe("error");
+    expect(status()?.textContent).toBe("Couldn't load tokens.");
     cleanup();
 
     await openPicker({ tokens: { status: "ready", tokens: [] } });
-    await act(async () =>
-      press(screen.getByRole("button", { name: "Tokens" })),
-    );
-    expect(state()?.dataset.state).toBe("empty");
-    expect(state()?.textContent).toBe("No font tokens");
+    expect(status()).toBeNull();
+    expect(screen.queryByText("Tokens")).toBeNull();
   });
 });

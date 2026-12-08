@@ -69,7 +69,7 @@ export function DesignSpacingControl({
     : t("editPanel.labels.linkSides");
 
   return (
-    <div className="space-y-1.5">
+    <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between gap-1.5">
         <Text as="label" color="gray">
           {label}

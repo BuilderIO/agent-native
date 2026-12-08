@@ -1,12 +1,6 @@
-import {
-  IconBackspace,
-  IconCheck,
-  IconChevronDown,
-  IconUnlink,
-} from "@tabler/icons-react";
+import { IconBackspace, IconCheck, IconChevronDown } from "@tabler/icons-react";
 import * as React from "react";
 
-import { IconButton } from "./button.js";
 import type { PropertyNumberApi } from "./layout-properties.js";
 import { Popover, PopoverPopup } from "./popover.js";
 
@@ -289,31 +283,13 @@ export function PropertyTokenCombobox({
       "aria-autocomplete": "list",
       "aria-activedescendant": open ? activeRow?.id : undefined,
     },
+    // Decoration, as in Base UI's Combobox.Icon: the field is the trigger.
     suffix: showChevron ? (
-      <IconButton
-        type="button"
-        size="sm"
-        variant="ghost"
-        color="gray"
-        tabIndex={-1}
-        aria-label={labels.open}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        disabled={disabled}
+      <IconChevronDown
+        aria-hidden
         data-property-token-chevron=""
-        onMouseDown={(event) => event.preventDefault()}
-        onClick={() => {
-          if (open) {
-            closeList();
-            return;
-          }
-          apiRef.current?.focus();
-          openList();
-        }}
         className={chevronClassName}
-      >
-        <IconChevronDown aria-hidden />
-      </IconButton>
+      />
     ) : null,
   };
 
@@ -341,6 +317,14 @@ export function PropertyTokenCombobox({
           edited.current = false;
           onOpen?.();
         }}
+        // The whole field opens the list, as a combobox does; the scrub handle
+        // keeps dragging.
+        onClick={(event) => {
+          if (disabled || open) return;
+          const target = event.target as Element;
+          if (target.closest(".number-field-scrub-area")) return;
+          openList();
+        }}
         onBlurCapture={(event) => {
           const next = event.relatedTarget as Node | null;
           if (!next || !anchorRef.current?.contains(next)) closeList();
@@ -353,9 +337,11 @@ export function PropertyTokenCombobox({
         align="start"
         sideOffset={4}
         padding="none"
-        width="max(200px, var(--anchor-width))"
+        width="max-content"
         initialFocus={false}
         finalFocus={false}
+        // The listbox is the combobox's popup; the wrapper is not a dialog.
+        role="presentation"
         container={container}
         {...popupProps}
       >
@@ -363,14 +349,21 @@ export function PropertyTokenCombobox({
           id={listId}
           role="listbox"
           aria-label={labels.open}
-          className="autocomplete-list"
-          data-size="md"
-          data-variant="soft"
-          data-color="gray"
-          style={{ maxHeight: "min(var(--available-height), 360px)" }}
+          className="combobox-list property-token-list"
+          data-size="sm"
+          data-variant="solid"
+          // As wide as the field; wider only when a row would otherwise clip.
+          style={{
+            minInlineSize: "var(--anchor-width)",
+            maxHeight: "min(var(--available-height), 360px)",
+          }}
         >
           {rows.length === 0 ? (
-            <div className="autocomplete-empty">{message}</div>
+            <div className="combobox-empty">{message}</div>
+          ) : status === "loading" || status === "error" ? (
+            <div role="status" className="combobox-status">
+              {message}
+            </div>
           ) : null}
           {rows[0]?.kind === "detach" ? (
             <Row
@@ -380,7 +373,6 @@ export function PropertyTokenCombobox({
               onPick={pick}
               onActive={setActive}
             >
-              <IconUnlink aria-hidden />
               <span style={truncate}>{labels.detach}</span>
               <IconBackspace aria-hidden className="property-token-shortcut" />
             </Row>
@@ -390,14 +382,14 @@ export function PropertyTokenCombobox({
               key={group.id}
               role="group"
               aria-label={group.label}
-              className="autocomplete-group"
+              className="combobox-group"
             >
               {group.label ? (
-                <div role="presentation" className="autocomplete-group-label">
+                <div role="presentation" className="combobox-group-label">
                   {group.label}
                 </div>
               ) : groupIndex > 0 || rows[0]?.kind === "detach" ? (
-                <div role="separator" className="autocomplete-separator" />
+                <div role="separator" className="combobox-separator" />
               ) : null}
               {group.options.map((option) => {
                 const index = rows.findIndex(
@@ -414,10 +406,12 @@ export function PropertyTokenCombobox({
                     onPick={pick}
                     onActive={setActive}
                   >
+                    <span className="combobox-item-indicator">
+                      {option.selected ? <IconCheck aria-hidden /> : null}
+                    </span>
                     {option.icon}
                     <span style={truncate}>{option.label}</span>
                     {option.detail ? <small>{option.detail}</small> : null}
-                    {option.selected ? <IconCheck aria-hidden /> : null}
                   </Row>
                 );
               })}
@@ -463,7 +457,7 @@ function Row({
       data-highlighted={highlighted ? "" : undefined}
       data-disabled={option?.disabled ? "" : undefined}
       data-property-token-option={option ? option.id : row.kind}
-      className="autocomplete-item property-token-option"
+      className="combobox-item property-token-option"
       onPointerDown={(event) => {
         event.preventDefault();
         if (!option?.disabled) onPick(index);

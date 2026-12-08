@@ -179,6 +179,28 @@
     gap: var(--space-2);
   }
 
+  /* A popup with a header is a dialog: the header is its own 40px row and the
+     separator under it runs the full width, so the padding moves from the
+     popup onto the header and body. After the size rules so it wins. */
+  .popover-popup:has(> .popover-header) {
+    gap: 0;
+    padding: 0;
+  }
+  .popover-popup:has(> .popover-header) > .popover-header {
+    box-sizing: border-box;
+    min-block-size: var(--size-5);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-4) var(--space-2);
+  }
+  .popover-popup:has(> .popover-header) > .popover-body {
+    padding: var(--space-4);
+  }
+  .popover-popup:has(> .popover-header) > .popover-footer {
+    display: flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-4);
+  }
+
   /* ---- sizes: padding and type step together ---- */
 
   .popover-arrow {

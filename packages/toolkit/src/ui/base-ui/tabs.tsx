@@ -13,8 +13,11 @@ import { splitProps } from "./props.js";
 const ShowIndicator = React.createContext(true);
 
 export interface TabsProps extends BaseTabs.Root.Props {
-  /** Join a horizontal tab strip to its content surface. */
-  variant?: "underline" | "framed";
+  /**
+   * `framed` joins a horizontal strip to its content surface; `pill` is the
+   * compact strip in a dialog or panel header, the active tab on a fill.
+   */
+  variant?: "underline" | "framed" | "pill";
 }
 
 /**
@@ -27,7 +30,10 @@ export interface TabsProps extends BaseTabs.Root.Props {
 const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
   ({ className, variant = "underline", ...props }, ref) => (
     <ShowIndicator.Provider
-      value={variant !== "framed" || props.orientation === "vertical"}
+      value={
+        variant === "underline" ||
+        (variant === "framed" && props.orientation === "vertical")
+      }
     >
       <BaseTabs.Root
         ref={ref}

@@ -1,43 +1,47 @@
 /*
  * Part: font-picker
  *
- *   <button class="select-trigger font-picker"          Base UI Popover.Trigger
- *           data-variant="surface|soft"
- *           [data-color] [data-radius] [data-popup-open] [data-disabled]>
- *     <span class="select-value">                       the font, or Mixed
- *     <span class="select-icon"><svg/></span>
- *   <div class="popover-popup font-picker-popup">       272 × 448
- *     <div class="font-picker-header">
- *       <div class="segmented-control font-picker-tabs"> Fonts | Tokens
- *       <button class="icon-button">                    close
- *     <div class="font-picker-toolbar">
- *       <div class="input font-picker-search">          search, icon slot
- *       <div class="font-picker-actions">
- *         <button class="icon-button">                  font sources menu
- *         <button class="icon-button">                  add font, with an upload
- *     <p class="font-picker-note" role="status">        the library failed to load
- *     <div class="font-picker-list" role="listbox">     scrolls
+ *   <div class="font-picker">                           the field, a combobox
+ *     <div class="input" data-variant="surface|soft"    the input part
+ *          [data-color] [data-radius] [data-disabled]>
+ *       <input class="input-control" role="combobox">   the font; typing filters
+ *       <div class="input-slot" aria-hidden><svg/>      the chevron, decoration
+ *   <div class="popover-popup font-picker-popup">       as wide as the field
+ *     <div class="combobox-status font-picker-status"   tokens or the library
+ *          role="status" data-state="loading|error">    did not load
+ *     <div class="font-picker-listbox" role="listbox">
+ *       <div class="combobox-list font-picker-list"     the scrolling rows,
+ *            data-size="sm">                            small
+ *       <div class="combobox-list font-picker-footer">  "Add font", pinned
+ *       <div class="combobox-empty">                    nothing matches
  *       <div class="font-picker-rows">                  every row's height
- *         <div class="font-picker-heading">             a group of fonts
- *         <div class="font-picker-row" role="option"
+ *         <div class="combobox-group-label font-picker-heading">
+ *         <div class="combobox-item font-picker-row" role="option"
  *              aria-selected [data-highlighted]>
- *           <span class="font-picker-check">            check on the selected row
+ *           <span class="combobox-item-indicator">      check on the selected row
  *           <span class="font-picker-label"
  *                 data-font-preview="pending|loaded">   the name, in its face
- *       <div class="font-picker-status" role="status"
- *            data-state="loading|error|empty">
  *
- * The trigger is a Select trigger: select.css draws it. The popup keeps one
- * size whatever its tab holds, so switching between Fonts and Tokens never
- * moves its edges; only the list scrolls. Rows are a 24px grid the toolkit
- * virtualizes over, so a row's height is fixed. Each name is set at the
- * 16px step in its own face; until the face loads it reads in the UI font,
- * muted, rather than in a wrong fallback face.
+ * The field is one control: a press anywhere on it opens the list and typing
+ * filters it, so only the text takes the text cursor. The popup is the
+ * combobox's list, so its rows, check column, highlight and concentric
+ * corners are a combobox's; tokens lead under their own heading and "Add font"
+ * is pinned under the scrolling rows. Rows are the small row's fixed 20px, the grid the toolkit
+ * virtualizes over, and the list is only as tall as its rows. Each name is set
+ * in its own face; until the face loads it reads in the UI font, muted, rather
+ * than in a wrong fallback face.
  */
 
 @layer components {
   .font-picker {
     min-width: 0;
+  }
+  .font-picker > .input {
+    width: 100%;
+    cursor: default;
+  }
+  .font-picker .input-control {
+    cursor: text;
   }
 
   /* ---- popup ---- */
@@ -45,117 +49,49 @@
   .popover-popup.font-picker-popup {
     display: flex;
     flex-direction: column;
-    /* 272 × 448: a 256px row column inside 8px sides. */
-    width: min(
-      calc(4 * var(--size-8) + 2 * var(--space-2)),
-      var(--available-width, 100vi)
-    );
-    height: min(calc(7 * var(--size-8)), var(--available-height, 100vb));
-    padding: 0 0 var(--space-2);
+    max-height: min(calc(7 * var(--size-8)), var(--available-height, 100vb));
     overflow: hidden;
   }
 
-  .font-picker-header {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    box-sizing: border-box;
-    height: var(--size-5);
-    padding-block: var(--space-2);
-    padding-inline: var(--space-4) var(--space-2);
-  }
-
-  .font-picker-tabs {
-    width: calc(2 * var(--size-8) + var(--space-4));
-  }
-
-  .font-picker-toolbar {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: var(--space-2);
-    padding-block: 0 var(--space-2);
-    padding-inline: var(--space-4) var(--space-2);
-    box-shadow: inset 0 -1px var(--line-subtle);
-  }
-
-  .font-picker-search {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .font-picker-actions {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: var(--space-1);
-  }
-
-  .font-picker-note {
-    flex: none;
-    margin: 0;
-    padding: var(--space-1) var(--space-4);
-    box-shadow: inset 0 -1px var(--line-subtle);
-    color: var(--fg-muted);
-    font-size: var(--control-font-size);
-    line-height: var(--control-line-height);
+  .font-picker-status[data-state="error"] {
+    color: var(--fg-danger);
   }
 
   /* ---- list ---- */
 
-  .font-picker-list {
-    flex: 1;
+  .font-picker-listbox {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
     min-height: 0;
-    padding: 0 var(--space-2) var(--space-2);
-    overflow-y: auto;
+  }
+
+  /* "Add font", pinned under the scrolling fonts. */
+  .font-picker-footer {
+    flex: none;
+    box-shadow: inset 0 1px var(--line-subtle);
+  }
+
+  .font-picker-list {
     overscroll-behavior: contain;
-    outline-style: none;
   }
 
   .font-picker-rows {
     position: relative;
   }
 
-  .font-picker-row,
-  .font-picker-heading {
+  .font-picker-list .font-picker-row,
+  .font-picker-list .font-picker-heading {
     position: absolute;
     inset-inline: 0;
+    box-sizing: border-box;
+    height: var(--control-height-2);
+    min-height: 0;
+  }
+
+  .font-picker-heading {
     display: flex;
     align-items: center;
-    box-sizing: border-box;
-    height: var(--size-3);
-    padding: 0 var(--space-2);
-  }
-
-  .font-picker-row {
-    gap: var(--space-1);
-    border-radius: calc(var(--radius-2) * var(--corner-scale, 1));
-    corner-shape: var(--corner-shape, round);
-    color: var(--fg-default);
-    font-size: var(--font-size-3);
-    line-height: var(--line-height-3);
-    cursor: default;
-    -webkit-user-select: none;
-    user-select: none;
-    transition: background-color var(--duration-1) var(--ease-standard);
-  }
-
-  .font-picker-row[data-highlighted] {
-    background-color: var(--gray-a3);
-  }
-
-  .font-picker-check {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: var(--size-1);
-    height: var(--size-1);
-  }
-
-  .font-picker-check svg {
-    width: var(--control-icon-size-3);
-    height: var(--control-icon-size-3);
   }
 
   .font-picker-label {
@@ -169,37 +105,8 @@
   .font-picker-label[data-font-preview="pending"] {
     color: var(--fg-muted);
   }
-
-  .font-picker-heading {
-    color: var(--fg-muted);
-    font-size: var(--control-font-size);
-    line-height: var(--control-line-height);
-    font-weight: var(--font-weight-medium);
-  }
-
-  .font-picker-status {
-    padding: var(--space-4) var(--space-2);
-    color: var(--fg-muted);
-    font-size: var(--control-font-size);
-    line-height: var(--control-line-height);
-    text-align: center;
-  }
-
-  .font-picker-status[data-state="error"] {
-    color: var(--fg-danger);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .font-picker-row {
-      transition: none;
-    }
-  }
-
-  @media (forced-colors: active) {
-    .font-picker-row[data-highlighted] {
-      forced-color-adjust: none;
-      background: Highlight;
-      color: HighlightText;
-    }
+  .font-picker-row[data-highlighted]
+    .font-picker-label[data-font-preview="pending"] {
+    color: inherit;
   }
 }

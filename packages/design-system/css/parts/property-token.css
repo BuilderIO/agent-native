@@ -35,6 +35,23 @@
   .property-token-field:not([data-bound]) > .select-trigger .select-icon {
     display: none;
   }
+  /* The field opens its list, so its frame, icon and chevron take the arrow;
+     only the text you can type in takes the text cursor. */
+  .property-token-combobox .input {
+    cursor: default;
+  }
+  .property-token-combobox .input-control {
+    cursor: text;
+  }
+  /* The list is the field's width; rows may widen it so they never clip,
+     but an empty or status message wraps inside it instead. */
+  .property-token-list > :is(.combobox-empty, .combobox-status) {
+    inline-size: 0;
+    min-inline-size: 100%;
+  }
+  .property-token-combobox [data-property-token-chevron] {
+    color: var(--fg-muted);
+  }
   .property-token-combobox[data-bound] .input-control {
     color: var(--fg-brand);
     text-overflow: ellipsis;

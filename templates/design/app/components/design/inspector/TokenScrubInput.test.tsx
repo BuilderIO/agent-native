@@ -167,11 +167,8 @@ describe("TokenScrubInput", () => {
     act(() => input.focus());
     key(input, "ArrowDown");
 
-    expect(
-      container
-        .querySelector("button[data-property-token-chevron]")
-        ?.getAttribute("aria-expanded"),
-    ).toBe("true");
+    // oracle-change: the chevron is decoration; the field is the combobox that reports it is open
+    expect(input.getAttribute("aria-expanded")).toBe("true");
     expect(options()).toEqual([
       "container-sm",
       "space-page",

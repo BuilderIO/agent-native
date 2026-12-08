@@ -116,6 +116,7 @@ import {
   parseImageFillCss,
   type ImageFillValue,
 } from "./ImageFillControls";
+import { inspectorEdgeAnchor } from "./inspector-edge-anchor";
 import {
   NativeShaderPanel,
   persistNativeShaderEdit,
@@ -518,6 +519,11 @@ export function DesignColorPicker({
     onControlledOpenChange?.(nextOpen);
   };
   const fieldAnchorRef = useRef<HTMLDivElement>(null);
+  const edgeAnchor = useMemo(
+    () =>
+      inspectorEdgeAnchor(() => anchorRef?.current ?? fieldAnchorRef.current),
+    [anchorRef],
+  );
   const popupRef = useRef<HTMLDivElement>(null);
   const closeFromTooltipEscape = () => {
     if (restoreOnEscape) restorePrevious();
@@ -1159,7 +1165,7 @@ export function DesignColorPicker({
   };
 
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div className={cn("flex flex-col gap-1.5", className)}>
       <Popover
         open={open}
         onOpenChange={(nextOpen, details) => {
@@ -1254,7 +1260,16 @@ export function DesignColorPicker({
 
         <PaintPickerPopup
           ref={popupRef}
-          anchor={anchorRef ?? (trigger ? undefined : fieldAnchorRef)}
+          {...(anchorRef || !trigger
+            ? {
+                anchor: edgeAnchor,
+                // Flush against the inspector's edge; a picker opened from
+                // another dialog keeps its gap from that dialog.
+                ...((anchorRef?.current ?? fieldAnchorRef.current)?.closest(
+                  "[data-design-inspector-frame]",
+                ) && { sideOffset: 0 }),
+              }
+            : {})}
           side={side}
           pane={pane}
           tab={activeTab}
