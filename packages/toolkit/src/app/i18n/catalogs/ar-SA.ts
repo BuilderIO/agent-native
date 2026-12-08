@@ -1769,6 +1769,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledParallel":
     "شغّل {{count}} استدعاء أداة في الوقت نفسه، أسرع بحوالي {{duration}} من تنفيذها واحدًا تلو الآخر.",
   "observability.insights.avgPerPrompt": "المتوسط لكل برومبت",
+  "observability.insights.costUnavailable": "غير متاح",
+  "observability.insights.spentUnavailable":
+    "الإنفاق غير متاح خلال آخر {{days}} يومًا.",
   "observability.insights.completed": "مكتمل",
   "observability.insights.completedDetail": "{{done}} من آخر {{total}}",
   "observability.insights.typicalTime": "الوقت المعتاد",

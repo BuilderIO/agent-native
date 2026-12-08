@@ -114,10 +114,6 @@ export function builderCreditsFromCostCents(cents: number): number {
   return Math.ceil(credits * 1000) / 1000;
 }
 
-// A version only matches when no further minor version follows, so a model
-// that is not listed stays unpriced instead of inheriting its neighbour's rate.
-// The `(?!\d)` after the version keeps a dated id (`fable-5-20261001`) from
-// reading its date as a minor version (`5-2`).
 function claudeModel(family: string, ...versions: string[]): RegExp {
   const alternatives = versions
     .map((version) => version.replace(".", "[.-]"))
@@ -128,7 +124,6 @@ function claudeModel(family: string, ...versions: string[]): RegExp {
   );
 }
 
-// Anthropic bills a 5m cache write at 1.25x input and a 1h write at 2x.
 function claudePricing(
   input: number,
   output: number,
@@ -638,6 +633,7 @@ export async function recordUsage(
         RETURNING id
       ) `
     : "";
+  // raw-sql-ok: interpolates only a fixed delete-prefix literal; every value is a bound arg.
   await client.execute({
     sql: `${replaceRefSql}INSERT INTO token_usage
       (id, owner_email, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cache_write_1h_tokens, cost_cents_x100, builder_credits_used, engine_name, cost_source, model, label, app, ref_id, org_id, run_id, thread_id, task_id, integration_scope_id, source_platform, source_id, created_at)

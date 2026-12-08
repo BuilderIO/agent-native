@@ -34,8 +34,8 @@ interface CostBreakdown {
   totalCents: number;
   estimatedCents: number;
   noCacheCents: number;
-  /** False when the split could not be priced per request; the split fields are then not real zeros. */
   splitKnown?: boolean;
+  costUnavailable?: boolean;
 }
 
 interface TokenTotals {
@@ -395,7 +395,18 @@ interface Insight {
   runIds: string[];
 }
 
+function costText(
+  t: T,
+  cost: CostBreakdown,
+  cents: number = cost.totalCents,
+): string {
+  return cost.costUnavailable
+    ? t("agentChat.observability.insights.costUnavailable")
+    : formatUsd(cents);
+}
+
 function buildInsights(t: T, runs: RunListItem[]): Insight[] {
+  const costKnown = runs.every((run) => !run.cost.costUnavailable);
   const total = runs.reduce((sum, run) => sum + run.cost.estimatedCents, 0);
   const insights: Insight[] = [];
 
@@ -468,7 +479,7 @@ function buildInsights(t: T, runs: RunListItem[]): Insight[] {
       (sum, run) => sum + run.restarts.byCause[cause].cents,
       0,
     );
-    if (cents >= Math.max(5, total * 0.1)) {
+    if (costKnown && cents >= Math.max(5, total * 0.1)) {
       insights.push({
         key: `restart-${cause}`,
         kind: "saving",
@@ -492,6 +503,7 @@ function buildInsights(t: T, runs: RunListItem[]): Insight[] {
     (a, b) => b.cost.totalCents - a.cost.totalCents,
   )[0];
   if (
+    costKnown &&
     runs.length >= 3 &&
     priciest &&
     spend >= 50 &&
@@ -657,7 +669,7 @@ function RunRow({ run, onOpen }: { run: RunListItem; onOpen: () => void }) {
       </div>
       <div className="shrink-0 text-right">
         <div className="text-sm font-medium tabular-nums text-foreground">
-          {formatUsd(run.cost.totalCents)}
+          {costText(t, run.cost)}
         </div>
         <div className="text-xs tabular-nums text-muted-foreground">
           {run.durationMs
@@ -707,7 +719,7 @@ function CostDetails({ run }: { run: RunDetail }) {
   const estimated = run.cost.estimatedCents;
   return (
     <div className="space-y-4 text-xs">
-      {run.cost.splitKnown === false ? null : (
+      {run.cost.splitKnown === false || run.cost.costUnavailable ? null : (
         <div>
           {formatUsd(run.cost.noCacheCents) !== formatUsd(estimated) ? (
             <p className="text-muted-foreground">
@@ -819,8 +831,8 @@ function StepList({ turns }: { turns: RunTurn[] }) {
               <span className="w-12 shrink-0 text-right tabular-nums text-muted-foreground">
                 {formatDuration(turn.durationMs)}
               </span>
-              <span className="w-10 shrink-0 text-right tabular-nums text-foreground">
-                {formatUsd(turn.cost.estimatedCents)}
+              <span className="min-w-10 shrink-0 text-right tabular-nums text-foreground">
+                {costText(t, turn.cost, turn.cost.estimatedCents)}
               </span>
             </button>
             {open ? (
@@ -992,7 +1004,7 @@ function RunPanel({
             {t("agentChat.observability.insights.stepsCount", {
               count: run.modelCalls,
             })}{" "}
-            · {formatUsd(run.cost.totalCents)}
+            · {costText(t, run.cost)}
           </SheetTitle>
         </div>
         <SheetDescription className="mt-1 text-xs">
@@ -1097,7 +1109,7 @@ function RunPanel({
                     count: run.restarts.count,
                     reason: restartReason(t, cause),
                     amount: formatUsd(run.restarts.cents),
-                    total: formatUsd(run.cost.estimatedCents),
+                    total: costText(t, run.cost, run.cost.estimatedCents),
                   })}
                 </p>
                 <p className="mt-1 text-muted-foreground">
@@ -1307,6 +1319,8 @@ export function RunInsightsOverview({
   const previousAvg = previous.runs
     ? previous.cost.totalCents / previous.runs
     : 0;
+  const costUnavailable =
+    current.cost.costUnavailable || previous.cost.costUnavailable;
   const known = runs.filter((run) => run.status !== "unknown");
   const completed = known.filter((run) => run.status === "success").length;
   const recovered = runs.reduce((sum, run) => sum + run.recoveredErrors, 0);
@@ -1349,11 +1363,13 @@ export function RunInsightsOverview({
           )}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          {t("agentChat.observability.insights.spentSummary", {
-            amount: formatUsd(current.cost.totalCents),
-            count: current.runs,
-            days,
-          })}
+          {current.cost.costUnavailable
+            ? t("agentChat.observability.insights.spentUnavailable", { days })
+            : t("agentChat.observability.insights.spentSummary", {
+                amount: formatUsd(current.cost.totalCents),
+                count: current.runs,
+                days,
+              })}
         </p>
         {handled.length > 0 ? (
           <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-muted-foreground">
@@ -1377,8 +1393,10 @@ export function RunInsightsOverview({
         <div className="mt-4 grid grid-cols-2 gap-4 border-t border-border/60 pt-4 sm:grid-cols-3 lg:grid-cols-5">
           <Stat
             label={t("agentChat.observability.insights.avgPerPrompt")}
-            value={formatUsd(avgCents)}
-            detail={changeText(t, avgCents, previousAvg)}
+            value={costText(t, current.cost, avgCents)}
+            detail={
+              costUnavailable ? undefined : changeText(t, avgCents, previousAvg)
+            }
           />
           <Stat
             label={t("agentChat.observability.insights.completed")}

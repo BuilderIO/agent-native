@@ -281,3 +281,34 @@ describe("ObservabilityDashboard promote control", () => {
     });
   });
 });
+
+describe("ObservabilityDashboard unpriced cost", () => {
+  it("shows an unpriced run and period as unavailable instead of $0", async () => {
+    const base = fetchMock.getMockImplementation();
+    if (!base) throw new Error("fetch mock is not configured.");
+    const cost = { ...RUN.cost, totalCents: 0, costUnavailable: true };
+    fetchMock.mockImplementation(
+      (input: RequestInfo | URL, init?: RequestInit) =>
+        String(input).includes("/_agent-native/actions/get-usage-insights")
+          ? Promise.resolve(
+              jsonResponse({
+                sinceDays: 7,
+                current: { runs: 1, tokens: RUN.tokens, cost },
+                previous: { runs: 0, tokens: RUN.tokens, cost: RUN.cost },
+                runs: [{ ...RUN, cost }],
+              }),
+            )
+          : base(input, init),
+    );
+
+    renderDashboard();
+
+    await vi.waitFor(() =>
+      expect(document.body.textContent).toMatch(
+        /spent unavailable|spend unavailable/i,
+      ),
+    );
+    expect(document.body.textContent).toMatch(/cost unavailable|unavailable/i);
+    expect(document.body.textContent).not.toContain("$0");
+  });
+});

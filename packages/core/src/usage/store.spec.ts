@@ -207,7 +207,7 @@ describe("calculateCost pricing tiers", () => {
       "claude-haiku-5",
       "claude-haiku-6",
     ]) {
-      expect(hasModelPricing(model), model).toBe(false);
+      expect([model, hasModelPricing(model)]).toEqual([model, false]);
     }
   });
 

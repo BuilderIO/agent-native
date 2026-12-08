@@ -1596,8 +1596,6 @@ export async function instrumentAgentLoop(opts: {
             );
         }
       } catch {
-        // Cost estimation is enrichment: a pricing-table miss marks the run's
-        // cost unavailable rather than failing the trace or recording a zero.
         costUnavailable = true;
       }
 

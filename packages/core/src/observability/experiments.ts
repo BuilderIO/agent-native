@@ -221,6 +221,7 @@ export async function computeExperimentResults(
     const userIds = assignmentRows.map((r: any) => String(r.user_id));
     const placeholders = userIds.map(() => "?").join(", ");
 
+    // raw-sql-ok: placeholders are one ? per bound user id; the date clause is a fixed literal.
     const { rows: userTraceRows } = await client.execute({
       sql: `SELECT s.total_cost_cents_x100, s.cost_unavailable, s.total_duration_ms, s.successful_tools, s.tool_calls, s.run_id
             FROM agent_trace_summaries s

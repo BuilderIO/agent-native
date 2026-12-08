@@ -1761,6 +1761,9 @@ const messages = {
   "observability.insights.handledRecovered_other":
     "Recovered from {{count}} tool errors without stopping.",
   "observability.insights.avgPerPrompt": "Average per prompt",
+  "observability.insights.costUnavailable": "Unavailable",
+  "observability.insights.spentUnavailable":
+    "Spend unavailable for the last {{days}} days.",
   "observability.insights.completed": "Completed",
   "observability.insights.completedDetail": "{{done}} of the last {{total}}",
   "observability.insights.completedRecovered_one":

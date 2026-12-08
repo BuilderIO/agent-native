@@ -15,6 +15,7 @@ import {
   builderCreditsFromCostCents,
   ensureUsageTable,
   estimateUsageCost,
+  hasModelPricing,
   hasRequestSizePricing,
   type UsageCostInput,
 } from "./store.js";
@@ -46,6 +47,11 @@ export interface UsageCostBreakdown {
    * zero, `estimatedCents` is the recorded spend and `noCacheCents` equals it.
    */
   splitKnown: boolean;
+  /**
+   * True when some of the rows' spend could not be priced, so `totalCents` is
+   * a floor and must not be shown as the full spend. Independent of `splitKnown`.
+   */
+  costUnavailable: boolean;
 }
 
 export interface UsageTokenTotals {
@@ -167,8 +173,6 @@ interface SpanRow {
   tokens: UsageTokenTotals;
 }
 
-// Token-priced splits are estimates, so an unpriced model contributes none;
-// its rows are already flagged unavailable in the recorded spend.
 function priceTokens(call: UsageCostInput): number {
   const estimate = estimateUsageCost(call);
   return estimate.status === "priced" ? estimate.centsX100 : 0;
@@ -218,6 +222,7 @@ function costBreakdown(
     estimatedCents,
     totalCents: estimatedCents,
     splitKnown: true,
+    costUnavailable: !hasModelPricing(model),
   };
 }
 
@@ -231,12 +236,6 @@ function sameTokens(a: UsageTokenTotals, b: UsageTokenTotals): boolean {
   );
 }
 
-/**
- * Category split for one model's summed rows. Summed tokens are one request's
- * worth only for a model whose price does not depend on request size; otherwise
- * the split is the sum of that model's per-call spans, and only when those spans
- * account for every recorded token. Anything else is unknown, never approximated.
- */
 function aggregateSplit(
   tokens: UsageTokenTotals,
   model: string,
@@ -255,12 +254,6 @@ function aggregateSplit(
   );
 }
 
-/**
- * Breakdown for one model's rows, carrying their recorded spend. Unpriced rows
- * are stored as 0, so they fall back to the token estimate. `turns` are the
- * run's per-call spans, the only exact source of a split for request-size
- * priced models.
- */
 function recordedBreakdown(
   row: Record<string, unknown>,
   turns: UsageRunTurn[] = [],
@@ -281,9 +274,12 @@ function recordedBreakdown(
       estimatedCents: recordedCents,
       noCacheCents: recordedCents,
       splitKnown: false,
+      costUnavailable: unpriced,
     };
   }
-  return unpriced ? split : { ...split, totalCents: recordedCents };
+  return unpriced
+    ? { ...split, costUnavailable: true }
+    : { ...split, totalCents: recordedCents, costUnavailable: false };
 }
 
 const UNPRICED = `CASE WHEN cost_source = 'unavailable' THEN 1 ELSE 0 END`;
@@ -301,6 +297,7 @@ function addBreakdown(
     estimatedCents: a.estimatedCents + b.estimatedCents,
     noCacheCents: a.noCacheCents + b.noCacheCents,
     splitKnown: a.splitKnown && b.splitKnown,
+    costUnavailable: a.costUnavailable || b.costUnavailable,
   };
 }
 
@@ -313,6 +310,7 @@ const EMPTY_BREAKDOWN: UsageCostBreakdown = {
   estimatedCents: 0,
   noCacheCents: 0,
   splitKnown: true,
+  costUnavailable: false,
 };
 
 function emptyTokens(): UsageTokenTotals {
@@ -535,6 +533,7 @@ async function tracesByRun(runIds: string[]): Promise<Map<string, RunTrace>> {
   const traces = new Map<string, RunTrace>();
   if (runIds.length === 0) return traces;
   await ensureObservabilityTables();
+  // raw-sql-ok: placeholders are one ? per bound run id.
   const { rows } = await getDbExec().execute({
     sql: `SELECT run_id, span_type, name, status, error_message, duration_ms,
         created_at, input_tokens, output_tokens, cache_read_tokens,
@@ -641,6 +640,7 @@ async function billingByRun(
   runId: string,
   scope: { where: string; args: unknown[] },
 ): Promise<UsageRunDetail["billing"]> {
+  // raw-sql-ok: interpolates only the fixed scope fragment; its values are bound args.
   const { rows } = await getDbExec().execute({
     sql: `SELECT engine_name, model, cost_source,
         CASE WHEN builder_credits_used IS NULL THEN 1 ELSE 0 END AS missing_builder_credits,
@@ -777,6 +777,7 @@ async function costsByRun(
 ): Promise<Map<string, UsageCostBreakdown>> {
   const costs = new Map<string, UsageCostBreakdown>();
   if (runIds.length === 0) return costs;
+  // raw-sql-ok: interpolates fixed constants and the scope fragment; values are bound args.
   const { rows } = await getDbExec().execute({
     sql: `SELECT run_id, model, ${UNPRICED} AS unpriced,
         SUM(input_tokens) AS input_tokens,
@@ -828,6 +829,7 @@ export async function getUsageInsights(
   const period = "CASE WHEN created_at >= ? THEN 'current' ELSE 'previous' END";
   const periodWhere = `${scopeWhere} AND created_at >= ? AND run_id IS NOT NULL`;
   const periodArgs = [sinceMs, ...scopeArgs, previousSinceMs];
+  // raw-sql-ok: interpolates fixed constants and the scope fragment; values are bound args.
   const [periodRows, periodRunRows, runRows] = await Promise.all([
     getDbExec().execute({
       sql: `SELECT ${period} AS period, model, ${UNPRICED} AS unpriced,

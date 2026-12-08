@@ -102,7 +102,6 @@ function scoreLatency(summary: TraceSummary): EvalResult {
   });
 }
 
-// An unpriced run has no measurable cost, so it gets no score rather than a perfect one.
 function scoreCostEfficiency(summary: TraceSummary): EvalResult | null {
   if (summary.costUnavailable) return null;
   const expectedCx100 = Math.max(

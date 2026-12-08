@@ -9265,9 +9265,9 @@ async function runAgentLoopInternal(opts: {
                 inputTokens: event.inputTokens,
                 outputTokens: event.outputTokens,
                 model,
-                cacheReadTokens: event.cacheReadTokens,
-                cacheWriteTokens: event.cacheWriteTokens,
-                cacheWrite1hTokens: event.cacheWrite1hTokens,
+                cacheReadTokens: event.cacheReadTokens ?? 0,
+                cacheWriteTokens: event.cacheWriteTokens ?? 0,
+                cacheWrite1hTokens: event.cacheWrite1hTokens ?? 0,
               });
               const eventUsage = {
                 inputTokens: event.inputTokens,

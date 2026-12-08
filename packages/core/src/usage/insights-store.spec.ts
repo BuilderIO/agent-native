@@ -132,6 +132,12 @@ afterAll(async () => {
   await pglite.close();
 });
 
+async function requireRun(runId: string, access = ACCESS) {
+  const run = await getUsageRun({ runId }, access);
+  if (!run) throw new Error(`Run ${runId} was not found.`);
+  return run;
+}
+
 describe("getUsageRun", () => {
   it("leaves billing unknown for legacy rows without engine metadata", async () => {
     await seedUsage({
@@ -556,11 +562,10 @@ describe("getUsageRun", () => {
       write1h: 2_000,
     });
 
-    const run = await getUsageRun({ runId: "run-1h-writes" }, ACCESS);
+    const run = await requireRun("run-1h-writes");
 
-    // 1,000 tokens at the 5m write rate and 2,000 at the 1h write rate.
-    expect(run!.cost.cacheWriteCents).toBeCloseTo(1.05, 5);
-    expect(run!.tokens.cacheWrite1hTokens).toBe(2_000);
+    expect(run.cost.cacheWriteCents).toBeCloseTo(1.05, 5);
+    expect(run.tokens.cacheWrite1hTokens).toBe(2_000);
   });
 
   describe("a model priced by each request's prompt size", () => {
@@ -572,7 +577,6 @@ describe("getUsageRun", () => {
       write: 10_000,
       write1h: 4_000,
     };
-    // Each call is under the 100k threshold; together they are far above it.
     const perCallCx100 = calculateCost(
       call.input,
       call.output,
@@ -603,35 +607,29 @@ describe("getUsageRun", () => {
     it("prices each traced call on its own, so summed prompts do not reach the long-prompt tier", async () => {
       await seedCalls(9210, "run-long-prompt-traced", true);
 
-      const run = await getUsageRun(
-        { runId: "run-long-prompt-traced" },
-        ACCESS,
-      );
+      const run = await requireRun("run-long-prompt-traced");
 
       const recordedCents = (perCallCx100 * 3) / 100;
-      expect(run!.cost.totalCents).toBeCloseTo(recordedCents, 5);
-      expect(run!.cost.splitKnown).toBe(true);
-      expect(run!.cost.estimatedCents).toBeCloseTo(recordedCents, 1);
+      expect(run.cost.totalCents).toBeCloseTo(recordedCents, 5);
+      expect(run.cost.splitKnown).toBe(true);
+      expect(run.cost.estimatedCents).toBeCloseTo(recordedCents, 1);
       expect(
-        run!.cost.cacheReadCents +
-          run!.cost.cacheWriteCents +
-          run!.cost.uncachedInputCents +
-          run!.cost.outputCents,
-      ).toBeCloseTo(run!.cost.estimatedCents, 5);
-      expect(run!.cost.noCacheCents).toBeGreaterThan(run!.cost.estimatedCents);
-      expect(run!.cost.noCacheCents).toBeLessThan(recordedCents * 3);
+        run.cost.cacheReadCents +
+          run.cost.cacheWriteCents +
+          run.cost.uncachedInputCents +
+          run.cost.outputCents,
+      ).toBeCloseTo(run.cost.estimatedCents, 5);
+      expect(run.cost.noCacheCents).toBeGreaterThan(run.cost.estimatedCents);
+      expect(run.cost.noCacheCents).toBeLessThan(recordedCents * 3);
     });
 
     it("reports only the recorded spend when no per-call trace covers the tokens", async () => {
       await seedCalls(9211, "run-long-prompt-untraced", false);
 
-      const run = await getUsageRun(
-        { runId: "run-long-prompt-untraced" },
-        ACCESS,
-      );
+      const run = await requireRun("run-long-prompt-untraced");
 
       const recordedCents = (perCallCx100 * 3) / 100;
-      expect(run!.cost).toEqual({
+      expect(run.cost).toEqual({
         cacheReadCents: 0,
         cacheWriteCents: 0,
         uncachedInputCents: 0,
@@ -640,6 +638,7 @@ describe("getUsageRun", () => {
         estimatedCents: recordedCents,
         noCacheCents: recordedCents,
         splitKnown: false,
+        costUnavailable: false,
       });
     });
 
@@ -672,6 +671,45 @@ describe("getUsageRun", () => {
       );
       expect(insights.current.cost.splitKnown).toBe(false);
     });
+  });
+
+  it("marks a run and its period unavailable when a row could not be priced", async () => {
+    const owner = "unpriced-owner@example.com";
+    await seedUsage({
+      id: 9220,
+      runId: "run-unpriced-cost",
+      threadId: "thread-unpriced-cost",
+      owner,
+      model: "unlisted-model",
+      costX100: 0,
+      costSource: "unavailable",
+      input: 1_000,
+      output: 100,
+      read: 0,
+      write: 0,
+    });
+    await seedUsage({
+      id: 9221,
+      runId: "run-priced-cost",
+      threadId: "thread-priced-cost",
+      owner,
+      costX100: 500,
+      input: 1_000,
+      output: 100,
+      read: 0,
+      write: 0,
+    });
+    const access = { ...ACCESS, ownerEmail: owner };
+
+    const unpriced = await getUsageRun({ runId: "run-unpriced-cost" }, access);
+    const priced = await getUsageRun({ runId: "run-priced-cost" }, access);
+    const insights = await getUsageInsights({ sinceDays: 30 }, access);
+
+    expect(unpriced?.cost.costUnavailable).toBe(true);
+    expect(priced?.cost.costUnavailable).toBe(false);
+    expect(priced?.cost.totalCents).toBe(5);
+    expect(insights.current.cost.costUnavailable).toBe(true);
+    expect(insights.current.cost.totalCents).toBe(5);
   });
 
   it("reports an unknown outcome when the run has no trace", async () => {

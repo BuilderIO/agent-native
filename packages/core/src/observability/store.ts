@@ -2191,7 +2191,6 @@ export async function getObservabilityOverview(
 ): Promise<{
   totalRuns: number;
   totalCostCents: number;
-  /** Runs with an unpriced model call, whose spend is not in `totalCostCents`. */
   costUnavailableRuns: number;
   avgDurationMs: number;
   toolSuccessRate: number;
@@ -2205,6 +2204,7 @@ export async function getObservabilityOverview(
   const created = withUserFilter("created_at >= ?", [sinceMs], opts.userId);
   const computed = withUserFilter("computed_at >= ?", [sinceMs], opts.userId);
 
+  // raw-sql-ok: interpolates only fixed user-filter fragments; their values are bound args.
   const [tracesResult, satisfactionResult, feedbackResult, evalsResult] =
     await Promise.all([
       client.execute({

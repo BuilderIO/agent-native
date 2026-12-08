@@ -1644,6 +1644,8 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledRecovered_other":
     "从 {{count}} 个工具错误中恢复，未中断运行。",
   "observability.insights.avgPerPrompt": "每个提示词的平均值",
+  "observability.insights.costUnavailable": "不可用",
+  "observability.insights.spentUnavailable": "过去 {{days}} 天的支出不可用。",
   "observability.insights.completed": "已完成",
   "observability.insights.completedDetail": "最近 {{total}} 个中的 {{done}} 个",
   "observability.insights.completedRecovered_other":

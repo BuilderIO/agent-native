@@ -1838,6 +1838,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledRecovered_other":
     "Recuperou de {{count}} erros de ferramenta sem parar.",
   "observability.insights.avgPerPrompt": "Média por prompt",
+  "observability.insights.costUnavailable": "Indisponível",
+  "observability.insights.spentUnavailable":
+    "Gasto indisponível nos últimos {{days}} dias.",
   "observability.insights.completed": "Concluído",
   "observability.insights.completedDetail": "{{done}} dos últimos {{total}}",
   "observability.insights.completedRecovered_one":

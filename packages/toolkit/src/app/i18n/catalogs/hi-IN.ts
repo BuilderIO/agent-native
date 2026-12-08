@@ -1718,6 +1718,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledParallel":
     "{{count}} टूल कॉल एक साथ चलाए, जो एक-एक करके चलाने से लगभग {{duration}} तेज़ था।",
   "observability.insights.avgPerPrompt": "प्रति प्रॉम्प्ट औसत",
+  "observability.insights.costUnavailable": "उपलब्ध नहीं",
+  "observability.insights.spentUnavailable":
+    "पिछले {{days}} दिनों का खर्च उपलब्ध नहीं है।",
   "observability.insights.completed": "पूरा हुआ",
   "observability.insights.completedDetail": "आख़िरी {{total}} में से {{done}}",
   "observability.insights.typicalTime": "सामान्य समय",

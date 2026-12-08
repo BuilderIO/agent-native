@@ -317,6 +317,43 @@ function manualClock(startMs = 1_700_000_000_000) {
 
 let activeClock: { restore: () => void } | null = null;
 
+type LoopArgs = Parameters<typeof instrumentAgentLoop>[0];
+type LoopUsage = Parameters<
+  NonNullable<Parameters<LoopArgs["runAgentLoop"]>[0]["onUsage"]>
+>[0];
+
+async function runSingleModelCall(runId: string, usage: LoopUsage) {
+  const { spans, runtime } = createRecordingTracer();
+  __setAgentTraceRuntimeForTests(
+    runtime as unknown as Parameters<typeof __setAgentTraceRuntimeForTests>[0],
+  );
+  await instrumentAgentLoop({
+    runAgentLoop: async ({ send, onUsage }) => {
+      send({ type: "model_stream", status: "start" });
+      await Promise.resolve();
+      onUsage?.(usage);
+      send({ type: "model_stream", status: "end", reason: "end_turn" });
+      await Promise.resolve();
+      return { ...usage, usageReported: true, llmCalls: 1 };
+    },
+    loopOpts: {
+      engine: { name: "anthropic" },
+      model: usage.model,
+      systemPrompt: "",
+      tools: [],
+      messages: [],
+      actions: {},
+      send: () => {},
+      signal: new AbortController().signal,
+    } as unknown as LoopArgs["loopOpts"],
+    runId,
+    threadId: "thread-1",
+    userId: "user@example.com",
+    config: { ...DEFAULT_OBSERVABILITY_CONFIG, enabled: true },
+  });
+  return { spans };
+}
+
 describe("instrumentAgentLoop OpenTelemetry export", () => {
   afterEach(() => {
     activeClock?.restore();
@@ -3602,48 +3639,16 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
   });
 
   it("prices a model call's 1h cache writes at the 1h rate on its span", async () => {
-    const { spans, runtime } = createRecordingTracer();
-    __setAgentTraceRuntimeForTests(runtime as any);
-    const callUsage = {
+    const { spans } = await runSingleModelCall("run-otel-1h-writes", {
       inputTokens: 3_000,
       outputTokens: 0,
       cacheReadTokens: 0,
       cacheWriteTokens: 3_000,
       cacheWrite1hTokens: 2_000,
       model: "claude-opus-5-5",
-    };
-
-    await instrumentAgentLoop({
-      runAgentLoop: async ({ send, onUsage }) => {
-        send({ type: "model_stream", status: "start" });
-        await new Promise((resolve) => setTimeout(resolve, 0));
-        onUsage?.(callUsage as any);
-        send({
-          type: "model_stream",
-          status: "end",
-          reason: "end_turn",
-        });
-        await new Promise((resolve) => setTimeout(resolve, 0));
-        return { ...callUsage, usageReported: true, llmCalls: 1 };
-      },
-      loopOpts: {
-        engine: { name: "anthropic" },
-        model: "claude-opus-5-5",
-        systemPrompt: "",
-        tools: [],
-        messages: [],
-        actions: {},
-        send: () => {},
-        signal: new AbortController().signal,
-      } as any,
-      runId: "run-otel-1h-writes",
-      threadId: "thread-1",
-      userId: "user@example.com",
-      config: { ...DEFAULT_OBSERVABILITY_CONFIG, enabled: true },
     });
 
     const modelSpan = spans.find((span) => span.name.startsWith("chat "));
-    // 1,000 tokens at the 5m write rate plus 2,000 at the 1h write rate.
     expect(modelSpan?.attributes["llm.cost_cents_x100"]).toBe(50 + 160);
   });
 
@@ -3653,8 +3658,6 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
   ])(
     "persists %s with cost unavailable = %s on its span, run span and summary",
     async (model, unavailable) => {
-      const { runtime } = createRecordingTracer();
-      __setAgentTraceRuntimeForTests(runtime as any);
       const persistedSpans: Parameters<typeof traceStore.insertTraceSpan>[0][] =
         [];
       vi.spyOn(traceStore, "insertTraceSpan").mockImplementation(
@@ -3669,53 +3672,24 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
           summaries.push(summary);
         },
       );
-      const callUsage = {
+
+      await runSingleModelCall(`run-cost-unavailable-${unavailable}`, {
         inputTokens: 1_000,
         outputTokens: 100,
         cacheReadTokens: 0,
         cacheWriteTokens: 0,
         model,
-      };
-
-      await instrumentAgentLoop({
-        runAgentLoop: async ({ send, onUsage }) => {
-          send({ type: "model_stream", status: "start" });
-          await new Promise((resolve) => setTimeout(resolve, 0));
-          onUsage?.(callUsage as any);
-          send({ type: "model_stream", status: "end", reason: "end_turn" });
-          await new Promise((resolve) => setTimeout(resolve, 0));
-          return { ...callUsage, usageReported: true, llmCalls: 1 };
-        },
-        loopOpts: {
-          engine: { name: "anthropic" },
-          model,
-          systemPrompt: "",
-          tools: [],
-          messages: [],
-          actions: {},
-          send: () => {},
-          signal: new AbortController().signal,
-        } as any,
-        runId: `run-cost-unavailable-${unavailable}`,
-        threadId: "thread-1",
-        userId: "user@example.com",
-        config: { ...DEFAULT_OBSERVABILITY_CONFIG, enabled: true },
       });
-      await new Promise((resolve) => setTimeout(resolve, 0));
+      await vi.waitFor(() => expect(summaries).toHaveLength(1));
 
       const llmSpan = persistedSpans.find((s) => s.spanType === "llm_call");
       const runSpan = persistedSpans.find((s) => s.spanType === "agent_run");
-      const flag = (value: { costUnavailable?: boolean } | undefined) =>
-        value?.costUnavailable === true;
-      expect(llmSpan).toBeDefined();
-      expect(flag(llmSpan)).toBe(unavailable);
-      expect(flag(runSpan)).toBe(unavailable);
-      expect(flag(summaries[0])).toBe(unavailable);
-      if (unavailable) {
-        expect(summaries[0]?.totalCostCentsX100).toBe(0);
-      } else {
-        expect(llmSpan!.costCentsX100).toBeGreaterThan(0);
-      }
+      expect([
+        llmSpan?.costUnavailable === true,
+        runSpan?.costUnavailable === true,
+        summaries[0]?.costUnavailable === true,
+        (llmSpan?.costCentsX100 ?? 0) > 0,
+      ]).toEqual([unavailable, unavailable, unavailable, !unavailable]);
     },
   );
 

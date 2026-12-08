@@ -1784,6 +1784,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledRecovered_other":
     "{{count}}件のツールエラーから停止せずに復帰しました。",
   "observability.insights.avgPerPrompt": "プロンプトあたりの平均",
+  "observability.insights.costUnavailable": "利用不可",
+  "observability.insights.spentUnavailable":
+    "過去{{days}}日間の支出は利用できません。",
   "observability.insights.completed": "完了",
   "observability.insights.completedDetail": "直近{{total}}件中{{done}}件",
   "observability.insights.completedRecovered_other":

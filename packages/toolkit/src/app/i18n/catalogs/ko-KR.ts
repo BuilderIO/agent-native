@@ -1748,6 +1748,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledRecovered_other":
     "도구 오류 {{count}}건에서 멈추지 않고 복구했습니다.",
   "observability.insights.avgPerPrompt": "프롬프트당 평균",
+  "observability.insights.costUnavailable": "사용 불가",
+  "observability.insights.spentUnavailable":
+    "최근 {{days}}일간의 지출을 확인할 수 없습니다.",
   "observability.insights.completed": "완료",
   "observability.insights.completedDetail": "최근 {{total}}개 중 {{done}}개",
   "observability.insights.completedRecovered_other":
