@@ -1703,7 +1703,7 @@ export function useEditorLayerActions({
       }),
     setActiveFileId,
     onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
-    showOnCanvas: editorModes.handleOverviewFrameAction,
+    showOnCanvas: editorModes.showScreenOnCanvas,
     refreshFrame: editorModes.appFrameRefresh,
   });
   const interactBatchScreens = useMemo(

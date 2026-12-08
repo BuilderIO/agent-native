@@ -354,6 +354,7 @@ export function InteractDevicePanel({
         align="center"
         sideOffset={12}
         data-design-interact-device-panel
+        width="min(20rem, calc(100vw - 2rem))"
         className="flex flex-col gap-2"
       >
         <PanelRow

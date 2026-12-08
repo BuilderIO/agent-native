@@ -780,6 +780,24 @@ export function useEditorModes({
     (screenId: string) => focusOverviewScreen(screenId),
     [focusOverviewScreen],
   );
+  const pendingShowOnCanvasRef = useRef<string | null>(null);
+  const showScreenOnCanvas = useCallback(
+    (screenId: string) => {
+      if (files.some((file) => file.id === screenId)) {
+        pendingShowOnCanvasRef.current = null;
+        focusOverviewScreen(screenId);
+      } else {
+        pendingShowOnCanvasRef.current = screenId;
+      }
+    },
+    [files, focusOverviewScreen],
+  );
+  useEffect(() => {
+    const pending = pendingShowOnCanvasRef.current;
+    if (!pending || !files.some((file) => file.id === pending)) return;
+    pendingShowOnCanvasRef.current = null;
+    focusOverviewScreen(pending);
+  }, [files, focusOverviewScreen]);
   useEffect(() => {
     if (!responsiveInteractActive) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -1515,6 +1533,7 @@ export function useEditorModes({
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,
+    showScreenOnCanvas,
     handleViewModeToggle,
     handleSidebarScreenSelect,
     handleReviewNodeRewrite,
