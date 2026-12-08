@@ -12,7 +12,6 @@ const authPaths = new Set([
   "/_agent-native/auth/email-link/landing",
 ]);
 
-// The Content-2 "Set up your workspace" dialog: two saves, then completion.
 const contentSetupPaths = new Set([
   "/_agent-native/actions/save-content-welcome-profile",
   "/_agent-native/actions/set-content-workspace-purpose",
