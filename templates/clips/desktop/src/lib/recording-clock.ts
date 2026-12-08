@@ -1,4 +1,4 @@
-export interface RecordingClockInput {
+interface RecordingClockInput {
   paused: boolean;
   now: number;
   startedAt: number;
