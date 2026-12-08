@@ -6,7 +6,7 @@ When you look something up in code repositories, name the repositories you searc
 
 function sharedAccountGuidance(input: {
   platform: string;
-  conversationType?: IntegrationConversationType;
+  conversationType?: IntegrationConversationType | undefined;
 }): string {
   const directMessageOption =
     input.platform === "slack" && input.conversationType !== "dm"
@@ -16,9 +16,9 @@ function sharedAccountGuidance(input: {
 }
 
 export function buildIntegrationReachPrompt(input: {
-  principalType?: "user" | "service";
+  principalType?: "user" | "service" | undefined;
   platform: string;
-  conversationType?: IntegrationConversationType;
+  conversationType?: IntegrationConversationType | undefined;
 }): string {
   const sections = [REACH_GUIDANCE];
   if (input.principalType === "service") {
