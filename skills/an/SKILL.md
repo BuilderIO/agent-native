@@ -43,13 +43,14 @@ answer, then read its result. Use the first of these the host has:
 
 1. **An app panel in the chat** (Claude, ChatGPT and other hosts that display
    MCP Apps). The panel opens from the call itself.
-2. **A browser pane or browser tool.** Open the returned link there.
-3. **A shell.** Run `open "<link>"`, or `xdg-open` on Linux.
-4. **None of these, or opening failed.** Put the link in the reply.
+2. **A browser pane or browser tool.** Pass it the returned link.
+3. **Neither, or opening failed.** Put the link in the reply for the user to
+   open. Never put it in a shell command: a link can carry text a shell would
+   run.
 
 The result of `open_app` never proves that anything is on screen. Say the app
-is open only when a panel appeared or the browser or command reported success.
-Otherwise give the link and say it is ready to open.
+is open only when a panel appeared or the browser reported success. Otherwise
+give the link and say it is ready to open.
 
 ## Work in the opened app
 

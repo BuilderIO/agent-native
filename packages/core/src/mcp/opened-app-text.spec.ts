@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 
+import { AN_SKILL_MD } from "../cli/skills-content/an-skill.js";
 import { openedAppText } from "./opened-app-text.js";
 
 const url = "https://workspace.example.test/mail/inbox";
+const SHELL_OPEN = /xdg-open|`open\b(?!_)/;
 
 describe("openedAppText", () => {
   it.each([
@@ -11,7 +13,7 @@ describe("openedAppText", () => {
   ])("tells %s that nothing is on screen and how to open it", (_, agent) => {
     const text = openedAppText("", url, agent);
     expect(text).toMatch(/^Not open: nothing is on screen/);
-    expect(text).toContain(`open "${url}"`);
+    expect(text).toContain("pass the link to your browser tool");
     expect(text).toContain(`give them the link to open it: ${url}`);
   });
 
@@ -23,7 +25,6 @@ describe("openedAppText", () => {
     );
     expect(text).toMatch(/^Not open: nothing is on screen/);
     expect(text).toContain("preview_open");
-    expect(text).not.toContain(`open "${url}"`);
   });
 
   it.each([["Claude-User"], ["openai-mcp/1.0.0"], [undefined]])(
@@ -36,4 +37,26 @@ describe("openedAppText", () => {
       expect(text).toContain(url);
     },
   );
+
+  it.each([
+    ["claude-code/2.1.332 (cli)"],
+    ["codex-mcp-client/0.167.0"],
+    ["claude-code/2.1.332 (t3-code, agent-sdk/0.3.321)"],
+    [undefined],
+  ])("puts no link in a shell command for %s", (agent) => {
+    for (const query of ["?q=$(id)", '?q=`id`"', "?q='\\\nid"]) {
+      const link = `${url}${query}`;
+      const text = openedAppText("", link, agent);
+      expect(text.split(link)).toHaveLength(2);
+      expect(text.endsWith(`give them the link to open it: ${link}`)).toBe(
+        true,
+      );
+      expect(text).not.toMatch(SHELL_OPEN);
+    }
+  });
+
+  it("gives the an skill no shell command to open a link with", () => {
+    expect(AN_SKILL_MD).toContain("Never put it in a shell command");
+    expect(AN_SKILL_MD).not.toMatch(SHELL_OPEN);
+  });
 });

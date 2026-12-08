@@ -21,6 +21,6 @@ export function openedAppText(
       : "Not confirmed open: it is on screen only if this client displayed an app panel for this call.";
   const open = /\bt3-code\b/i.test(userAgent ?? "")
     ? "open the link in your browser pane (preview_open)"
-    : `run \`open "${url}"\` (\`xdg-open\` on Linux) or use your browser tool`;
+    : "pass the link to your browser tool if you have one, never to a shell command";
   return `${message} ${status} To show it, ${open}. Until that succeeds, do not tell the user it is open; give them the link to open it: ${url}`.trim();
 }

@@ -11463,7 +11463,7 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
       {
         type: "text",
         // oracle-change: "completed." read as "on screen" in hosts that render no app.
-        text: 'Not confirmed open: it is on screen only if this client displayed an app panel for this call. To show it, run `open "https://mail.agent-native.com/inbox"` (`xdg-open` on Linux) or use your browser tool. Until that succeeds, do not tell the user it is open; give them the link to open it: https://mail.agent-native.com/inbox',
+        text: "Not confirmed open: it is on screen only if this client displayed an app panel for this call. To show it, pass the link to your browser tool if you have one, never to a shell command. Until that succeeds, do not tell the user it is open; give them the link to open it: https://mail.agent-native.com/inbox",
       },
     ]);
     expect(JSON.stringify(out.result.content)).not.toContain("test-ticket");
@@ -11603,7 +11603,7 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
       {
         type: "text",
         // oracle-change: the action's own message stays, followed by what it cannot prove.
-        text: 'Assets picker ready. Not confirmed open: it is on screen only if this client displayed an app panel for this call. To show it, run `open "https://mail.agent-native.com/picker?mediaType=image&prompt=cat"` (`xdg-open` on Linux) or use your browser tool. Until that succeeds, do not tell the user it is open; give them the link to open it: https://mail.agent-native.com/picker?mediaType=image&prompt=cat',
+        text: "Assets picker ready. Not confirmed open: it is on screen only if this client displayed an app panel for this call. To show it, pass the link to your browser tool if you have one, never to a shell command. Until that succeeds, do not tell the user it is open; give them the link to open it: https://mail.agent-native.com/picker?mediaType=image&prompt=cat",
       },
     ]);
     expect(out.result._meta["agent-native/embedStart"]).toMatchObject({
