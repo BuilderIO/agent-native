@@ -1973,8 +1973,6 @@ describe("wiki links", () => {
 });
 
 describe("import-content over MCP", () => {
-  // MCP sends a write's whole result only when the action declares it, so an
-  // outside agent sees the notes, skipped files and import ID the dialog does.
   async function connectOwner() {
     const actions = loadActionsFromStaticRegistry({
       "import-content": await import("./import-content.js"),

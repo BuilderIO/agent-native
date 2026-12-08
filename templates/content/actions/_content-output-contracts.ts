@@ -211,8 +211,6 @@ const importNoteSchema = z.looseObject({
   samples: z.array(z.string()),
 });
 
-/** Everything an import reports, so an MCP caller gets the page notes,
- *  skipped files and import ID the dialog shows, not just the message. */
 export const importContentOutputSchema = z.looseObject({
   importId: z.string().min(1),
   dryRun: z.boolean(),
