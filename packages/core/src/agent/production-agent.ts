@@ -5337,6 +5337,7 @@ async function applyObservationalMemoryToContext(
 type CachedReadOnlyToolResult = {
   content: string;
   images?: EngineToolResultPart["images"];
+  toolReferences?: string[];
 };
 
 /**
@@ -5527,6 +5528,9 @@ function seedReadOnlyToolResultsFromHistory(
     cache.set(call.key, {
       content: part.content,
       ...(part.images?.length ? { images: part.images } : {}),
+      ...(part.toolReferences?.length
+        ? { toolReferences: part.toolReferences }
+        : {}),
     });
   }
 
@@ -8237,7 +8241,7 @@ async function runAgentLoopInternal(opts: {
       .slice(0, MAX_DEFERRED_PROVIDER_TOOLS)
       .map((tool) => ({ ...tool, deferLoading: true })),
   ];
-  if (engine.name === "anthropic") {
+  if (engine.name === "anthropic" && engine.supportedModels.includes(model)) {
     setProviderToolCatalog(buildProviderToolCatalog(availableTools ?? tools));
   }
   // Each run resolves the caller's current tools, so a tool the conversation
@@ -11670,6 +11674,9 @@ async function runAgentLoopInternal(opts: {
             ...(cachedResult.images?.length
               ? { images: cachedResult.images }
               : {}),
+            ...(providerToolCatalog && cachedResult.toolReferences?.length
+              ? { toolReferences: cachedResult.toolReferences }
+              : {}),
           };
         }
 
@@ -12487,6 +12494,7 @@ async function runAgentLoopInternal(opts: {
             readOnlyToolResultCache.set(cacheKey, {
               content: result,
               ...(toolResultImages?.length ? { images: toolResultImages } : {}),
+              ...(toolReferences ? { toolReferences } : {}),
             });
           }
         }

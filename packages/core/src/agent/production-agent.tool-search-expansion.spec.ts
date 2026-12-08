@@ -10,6 +10,7 @@ import type {
   EngineTool,
 } from "./engine/types.js";
 import { FOLLOW_UP_SUGGESTIONS_TOOL_NAME } from "./follow-up-suggestions.js";
+import { ANTHROPIC_MODEL_CONFIG } from "./model-config.js";
 import {
   actionsToEngineTools,
   runAgentLoop,
@@ -371,6 +372,7 @@ describe("tool-search expansion", () => {
 });
 
 describe("tool-search expansion on the Anthropic engine", () => {
+  const SUPPORTED_MODEL = "claude-opus-4-8";
   type Request = { tools: EngineTool[]; messages: EngineMessage[] };
   const toolResultsOf = (messages: EngineMessage[]) =>
     messages.flatMap((message) =>
@@ -395,8 +397,9 @@ describe("tool-search expansion on the Anthropic engine", () => {
     const engine: AgentEngine = {
       name: "anthropic",
       label: "Anthropic",
-      defaultModel: "test-model",
-      supportedModels: ["test-model"],
+      defaultModel: SUPPORTED_MODEL,
+      supportedModels: ANTHROPIC_MODEL_CONFIG.supportedModels,
+      preserveCustomModels: true,
       capabilities: {
         thinking: false,
         promptCaching: true,
@@ -422,7 +425,7 @@ describe("tool-search expansion on the Anthropic engine", () => {
     const events: AgentChatEvent[] = [];
     await runAgentLoop({
       engine,
-      model: "test-model",
+      model: SUPPORTED_MODEL,
       systemPrompt: "system",
       tools: allTools.filter((t) =>
         ["starter", "tool-search"].includes(t.name),
@@ -458,6 +461,41 @@ describe("tool-search expansion on the Anthropic engine", () => {
     expect(results).toHaveLength(1);
     expect(results[0].toolReferences).toEqual(["alpha-tool"]);
     expect(results[0].content).toContain("Loaded matching tool schemas");
+  });
+
+  it("keeps the append-on-search path for a model outside the engine's supported list", async () => {
+    const { requests } = await runAnthropic(
+      [[searchCall("s1", { query: "alpha reporting" })]],
+      { model: "claude-custom-experimental" },
+    );
+    expect(requests).toHaveLength(2);
+    expect(requests[0].tools.map((t) => t.name)).toEqual([
+      "starter",
+      "tool-search",
+    ]);
+    expect(requests[1].tools.map((t) => t.name)).toEqual([
+      "starter",
+      "tool-search",
+      "alpha-tool",
+    ]);
+    expect(requests.flatMap((r) => r.tools).some((t) => t.deferLoading)).toBe(
+      false,
+    );
+    expect(toolResultsOf(requests[1].messages)[0].toolReferences).toBe(
+      undefined,
+    );
+  });
+
+  it("keeps the tool references when a repeated identical search is answered from the read-only cache", async () => {
+    const { requests } = await runAnthropic([
+      [searchCall("s1", { query: "alpha reporting" })],
+      [searchCall("s2", { query: "alpha reporting" })],
+    ]);
+    expect(requests).toHaveLength(3);
+    const results = toolResultsOf(requests[2].messages);
+    expect(results).toHaveLength(2);
+    expect(results[1].content).toContain("Skipped duplicate read-only call");
+    expect(results[1].toolReferences).toEqual(["alpha-tool"]);
   });
 
   it("references a deferred match again when a later search finds it already loaded", async () => {
