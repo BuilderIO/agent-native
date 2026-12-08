@@ -336,7 +336,11 @@ Does the event payload satisfy the condition above? Respond with ONLY "yes" or "
   let text = "";
   let streamErrorMessage: string | undefined;
   const requestSizePricing = hasRequestSizePricing(model);
-  const usage: Omit<UsageRecord, keyof ClassifierUsageScope> = {
+  const usage: Omit<UsageRecord, keyof ClassifierUsageScope> & {
+    cacheReadTokens: number;
+    cacheWriteTokens: number;
+    cacheWrite1hTokens: number;
+  } = {
     inputTokens: 0,
     outputTokens: 0,
     cacheReadTokens: 0,
