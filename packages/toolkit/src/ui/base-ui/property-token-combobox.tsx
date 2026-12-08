@@ -583,7 +583,15 @@ export function PropertyTokenCombobox({
           }}
         >
           {rows.length === 0 ? (
-            <div className="combobox-empty">{message}</div>
+            <div
+              className="combobox-empty"
+              role="option"
+              aria-disabled="true"
+              aria-selected="false"
+              aria-live="polite"
+            >
+              {message}
+            </div>
           ) : status === "loading" || status === "error" ? (
             <div role="status" className="combobox-status">
               {message}

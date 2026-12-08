@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { IconLayersIntersect } from "@tabler/icons-react";
 import { expect } from "storybook/test";
 
-import { AgentNativeIcon } from "../../../src/app/shared/AgentNativeIcon.js";
 import { LoadingScreen } from "../../../src/ui/base-ui/loading-screen.js";
 import guide from "./loading-screen.docs.md?raw";
 
@@ -12,11 +12,14 @@ const meta = {
   args: {
     label: "Opening design",
     value: 42,
-    children: <AgentNativeIcon size={40} />,
+    children: <IconLayersIntersect size={40} stroke={1.5} aria-hidden />,
   },
   decorators: [
     (Story) => (
-      <div className="h-96 overflow-hidden rounded-lg border border-line-subtle">
+      <div className="flex h-80 flex-col overflow-hidden rounded-lg border border-line-subtle">
+        <div className="border-b border-line-subtle px-3 py-2 text-xs text-fg-muted">
+          Autumn campaign
+        </div>
         <Story />
       </div>
     ),

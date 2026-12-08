@@ -88,7 +88,7 @@ export const Playground: Story = {
 /** Each variant in every color, then in high contrast. */
 export const Variants: Story = {
   render: (args) => (
-    <div className="flex flex-col gap-8">
+    <div className="grid gap-8 [grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr))]">
       {[false, true].map((highContrast) =>
         radioCardsProps.variant.values.map((variant) => (
           <div
@@ -122,7 +122,7 @@ export const Variants: Story = {
 /** Columns from `--radio-cards-columns`: as many as fit, then two. */
 export const Columns: Story = {
   render: (args) => (
-    <div className="flex max-w-[480px] flex-col gap-6">
+    <div className="flex max-w-[560px] flex-col gap-6">
       <Plans {...args} style={{}} />
       <Plans
         {...args}
@@ -161,7 +161,9 @@ export const NarrowPanel: Story = {
     <div style={{ inlineSize: 144 }}>
       <RadioCards {...args} aria-label="Templates">
         <RadioCardsItem value="design">
-          <span>DesignSystemComponents</span>
+          <span title="DesignSystemComponents" className="min-w-0 truncate">
+            DesignSystemComponents
+          </span>
         </RadioCardsItem>
         <RadioCardsItem value="assets">Assets</RadioCardsItem>
       </RadioCards>
@@ -181,6 +183,7 @@ export const NarrowPanel: Story = {
 export const ItemOverrides: Story = {
   render: () => (
     <RadioCards
+      className="max-w-md"
       aria-label="Publishing"
       defaultValue="automatic"
       color="gray"

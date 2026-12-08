@@ -5,7 +5,9 @@ Rendering Kbd does not register a keyboard shortcut. Bind the command separately
 ```tsx
 import { Kbd } from "@agent-native/toolkit/ui/base-ui/kbd";
 
-<Kbd>⌘S</Kbd>;
+export function Example() {
+  return <Kbd>⌘S</Kbd>;
+}
 ```
 
 [Radix Themes · Kbd](https://www.radix-ui.com/themes/docs/components/kbd)

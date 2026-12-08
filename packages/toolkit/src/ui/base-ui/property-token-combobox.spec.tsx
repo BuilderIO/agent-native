@@ -137,7 +137,14 @@ it("names a load, a failure and an empty list instead of showing nothing", () =>
   const { rerender } = field({ groups: [], status: "loading" });
   act(() => input().focus());
   typeText("a");
+  // oracle-change: the listbox is the combobox's popup, so there is no wrapping dialog
+  expect(screen.getByRole("listbox", { name: "Tokens" })).toBeDefined();
   expect(screen.getByRole("listbox").textContent).toBe("Loading");
+  expect(
+    screen
+      .getByRole("option", { name: "Loading" })
+      .getAttribute("aria-disabled"),
+  ).toBe("true");
   rerender(
     <PropertyTokenCombobox groups={[]} status="error">
       {(f) => (

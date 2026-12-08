@@ -34,10 +34,6 @@
     background: var(--accent-a3);
   }
 
-  .image-panel[data-disabled] {
-    opacity: 0.5;
-  }
-
   .image-panel-image {
     position: absolute;
     inset: 0;
@@ -68,6 +64,12 @@
 
   .image-panel[data-filled] .image-panel-actions {
     margin-top: auto;
+    padding: var(--space-2);
+    border-radius: calc(
+      var(--shape-control) * var(--corner-scale, 1) + var(--space-2)
+    );
+    background-color: var(--surface-raised);
+    box-shadow: var(--shadow-2);
   }
 
   @media (forced-colors: active) {

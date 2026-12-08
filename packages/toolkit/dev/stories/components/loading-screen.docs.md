@@ -5,7 +5,11 @@ Pass the brand mark as children. Give `value` a number from 0 to 100 when the wo
 ```tsx
 import { LoadingScreen } from "@agent-native/toolkit/ui/base-ui/loading-screen";
 
-<LoadingScreen label="Opening design" value={42}>
-  <img src="/logo.svg" width={40} height={40} alt="" />
-</LoadingScreen>;
+export function Example() {
+  return (
+    <LoadingScreen label="Opening design" value={42}>
+      <img src="/logo.svg" width={40} height={40} alt="" />
+    </LoadingScreen>
+  );
+}
 ```

@@ -7,10 +7,14 @@ The `labels` prop translates the popup and its controls. Supply `onOpenSettings`
 ```tsx
 import { GridSizePicker } from "@agent-native/toolkit/ui/base-ui/grid-size-picker";
 
-<GridSizePicker
-  aria-label="Grid size"
-  defaultValue={{ columns: 3, rows: "auto" }}
-/>;
+export function Example() {
+  return (
+    <GridSizePicker
+      aria-label="Grid size"
+      defaultValue={{ columns: 3, rows: "auto" }}
+    />
+  );
+}
 ```
 
 [Base UI · Popover](https://base-ui.com/react/components/popover)

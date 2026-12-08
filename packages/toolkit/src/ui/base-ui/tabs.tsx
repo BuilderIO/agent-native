@@ -4,6 +4,7 @@ import {
   type TabsListOwnProps,
   tabsListProps,
 } from "@agent-native/design-system";
+import { useDirection } from "@base-ui/react/direction-provider";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import * as React from "react";
 
@@ -57,6 +58,7 @@ export interface TabsListProps
 const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
   (props, ref) => {
     const showIndicator = React.useContext(ShowIndicator);
+    const direction = useDirection();
     const [attributes, { className, children, ...rest }] = splitProps(
       tabsListProps,
       props,
@@ -69,7 +71,9 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
         className={partClassName("tabs-list", className)}
       >
         {children}
-        {showIndicator && <BaseTabs.Indicator className="tabs-indicator" />}
+        {showIndicator && (
+          <BaseTabs.Indicator key={direction} className="tabs-indicator" />
+        )}
       </BaseTabs.List>
     );
   },

@@ -65,7 +65,9 @@ function DropDemo(args: React.ComponentProps<typeof ImagePanel>) {
         {...args}
         onFiles={(files) => setName(files.at(0)?.name ?? "none")}
       />
-      <output aria-label="Dropped">{name}</output>
+      <output className="mt-2 text-xs text-fg-muted" aria-label="Dropped">
+        Dropped file: <span>{name}</span>
+      </output>
     </>
   );
 }

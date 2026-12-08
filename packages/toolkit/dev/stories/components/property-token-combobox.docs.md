@@ -7,24 +7,53 @@ Groups come from the host. Give each group a heading or leave it out, and pass p
 ```tsx
 import { PropertyNumber } from "@agent-native/toolkit/ui/base-ui/layout-properties";
 import { PropertyTokenCombobox } from "@agent-native/toolkit/ui/base-ui/property-token-combobox";
+import { useState } from "react";
 
-<PropertyTokenCombobox groups={groups} bound={bound} refocusKey={token}>
-  {(field) => (
-    <PropertyNumber
-      bare
-      label="Gap"
-      value={value}
-      expressions={{}}
-      textValue={field.textValue}
-      onEdit={onEdit}
-      onKeyDown={field.onKeyDown}
-      onDraftChange={field.onDraftChange}
-      inputProps={field.inputProps}
-      apiRef={field.apiRef}
-      suffix={field.suffix}
-    />
-  )}
-</PropertyTokenCombobox>;
+export function PropertyTokenComboboxExample() {
+  const [value, setValue] = useState(8);
+  const [token, setToken] = useState<string>();
+  const groups = [
+    {
+      id: "gaps",
+      label: "Spacing",
+      options: [8, 12, 16].map((size) => ({
+        id: String(size),
+        label: size + " px",
+        onSelect: () => {
+          setValue(size);
+          setToken(String(size));
+        },
+      })),
+    },
+  ];
+  const bound = token
+    ? { label: token + " px", detach: () => setToken(undefined) }
+    : null;
+  return (
+    <PropertyTokenCombobox groups={groups} bound={bound} refocusKey={token}>
+      {(field) => (
+        <PropertyNumber
+          bare
+          label="Gap"
+          value={value}
+          expressions={{}}
+          textValue={field.textValue}
+          onEdit={(edit) => {
+            if (edit.phase === "commit") {
+              setValue(edit.value);
+              setToken(undefined);
+            }
+          }}
+          onKeyDown={field.onKeyDown}
+          onDraftChange={field.onDraftChange}
+          inputProps={field.inputProps}
+          apiRef={field.apiRef}
+          suffix={field.suffix}
+        />
+      )}
+    </PropertyTokenCombobox>
+  );
+}
 ```
 
 Set `mixed` when the selection differs: nothing is bound, Detach is not listed and Backspace edits text.

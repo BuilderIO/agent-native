@@ -3,14 +3,18 @@ Use a Checkbox for an independent choice, such as opting into a weekly digest. W
 Set `indeterminate` when only some children are checked. Derive that state from the children and update them together when the parent is activated.
 
 ```tsx
-import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
 import { Checkbox } from "@agent-native/toolkit/ui/base-ui/checkbox";
+import { Field, FieldLabel } from "@agent-native/toolkit/ui/base-ui/field";
 
-<Field>
-  <FieldLabel>
-    <Checkbox name="weeklyDigest" /> Weekly digest
-  </FieldLabel>
-</Field>;
+export function Example() {
+  return (
+    <Field>
+      <FieldLabel>
+        <Checkbox name="weeklyDigest" /> Weekly digest
+      </FieldLabel>
+    </Field>
+  );
+}
 ```
 
 Pass a `CheckboxIndicator` as the child to draw a custom check or mixed-state mark.
