@@ -3111,6 +3111,47 @@ describe("direct tools/call after the action has run", () => {
     expect(JSON.stringify(result)).not.toContain(ticket);
   });
 
+  it.each([
+    "javascript:alert(1)",
+    "javascript://x/%0aalert(1)",
+    "java\nscript:alert(1)",
+    "file:///etc/hosts",
+    "data:text/html,x",
+  ])("offers no link for %j", async (url) => {
+    const result = await call({
+      readOnly: true,
+      run: async () => ({ id: "record-1" }),
+      link: () => ({ label: "Open record", url }),
+    });
+    expect(result.content).toHaveLength(1);
+    expect(result._meta?.["agent-native/openLink"]).toBeUndefined();
+  });
+
+  it("keeps a link that leaves the app on purpose", async () => {
+    const url = "https://accounts.example.test/oauth?client_id=1&scope=a%20b";
+    const result = await call({
+      readOnly: true,
+      run: async () => ({ id: "record-1" }),
+      link: () => ({ label: "Connect", url }),
+    });
+    expect(result.content[1].text).toBe(`\n\n[Connect →](${url})`);
+    expect(result._meta["agent-native/openLink"].webUrl).toBe(url);
+  });
+
+  it("keeps a label and a destination inside their own Markdown link", async () => {
+    const result = await call({
+      readOnly: true,
+      run: async () => ({ id: "record-1" }),
+      link: () => ({
+        label: "Open](https://other.example.test)\n\n# `x` [y",
+        url: `${ORIGIN}/a?q=1) [z](https://other.example.test`,
+      }),
+    });
+    expect(result.content[1].text).toBe(
+      `\n\n[Open\\](https://other.example.test) # \\\`x\\\` \\[y →](${ORIGIN}/a?q=1%29%20[z]%28https://other.example.test)`,
+    );
+  });
+
   it("still drops an image that echoes a ticket, and one too large to send", async () => {
     const result = await call({
       readOnly: true,

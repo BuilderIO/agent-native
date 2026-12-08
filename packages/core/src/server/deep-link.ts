@@ -29,6 +29,15 @@ export type DesktopDeepLinkProtocol =
 
 export const VSCODE_OPEN_URL = "vscode://builder.agent-native/open";
 
+/** Whether a link is http(s). A path is: it resolves on the app's own origin. */
+export function isWebUrl(urlOrPath: string): boolean {
+  const base = "https://agent-native.invalid";
+  return (
+    URL.canParse(urlOrPath, base) &&
+    ["https:", "http:"].includes(new URL(urlOrPath, base).protocol)
+  );
+}
+
 export function isSameOriginUrl(urlOrPath: string, origin?: string): boolean {
   const hasAuthority =
     /^[a-z][a-z0-9+.-]*:/i.test(urlOrPath) || urlOrPath.startsWith("//");

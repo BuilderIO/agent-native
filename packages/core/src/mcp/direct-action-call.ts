@@ -22,6 +22,7 @@ import { extractAgentImagesFromActionResult } from "../agent/tool-result-images.
 import { ServicePrincipalRefusedError } from "../org/service-principal-guard.js";
 import { writeActionChangeMarker } from "../server/action-change-marker-write.js";
 import { captureError } from "../server/capture-error.js";
+import { isWebUrl } from "../server/deep-link.js";
 import { getEmbedSessionOrigin } from "../server/embed-request-origin.js";
 import {
   getRequestContext,
@@ -834,6 +835,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
               if (
                 linked?.url &&
                 linked.url !== HIDDEN_EMBED_URL &&
+                isWebUrl(linked.url) &&
                 !isEmbedStartUrl(linked.url)
               )
                 return linked;
@@ -842,6 +844,7 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
                   typeof value === "string" &&
                   value.trim().length > 0 &&
                   value !== HIDDEN_EMBED_URL &&
+                  isWebUrl(value) &&
                   !isEmbedStartUrl(value),
               );
               return {
@@ -898,10 +901,13 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
         entry.tool.parameters,
         entry.readOnly === true,
       );
-      const openedAppUrl =
-        mcpAppResource && metadataObject(projectedRawResult).embed === true
-          ? metadataObject(responseMeta["agent-native/openLink"]).webUrl
-          : undefined;
+      const opensFullApp =
+        mcpAppResource &&
+        metadataObject(projectedRawResult).embed === true &&
+        "agent-native/embedStart" in responseMeta;
+      const openedAppUrl = metadataObject(
+        responseMeta["agent-native/openLink"],
+      ).webUrl;
       const text = mcpAppResource
         ? conciseMcpAppToolText(
             name,
@@ -928,10 +934,12 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
                 ? `${name} completed${isWrite ? "; its change was saved" : ""}, but ${fullAppOptedOut ? "it opens as a link, not here" : "its app could not open here"}. Use the link to open it. ${text}`
                 : upstream === "unknown"
                   ? `${upstreamStatusText(name, upstream)} ${text}`
-                  : typeof openedAppUrl === "string"
+                  : opensFullApp
                     ? openedAppText(
                         text === `${name} completed.` ? "" : text,
-                        openedAppUrl,
+                        typeof openedAppUrl === "string"
+                          ? openedAppUrl
+                          : undefined,
                         requestMeta?.clientName,
                       )
                     : text,

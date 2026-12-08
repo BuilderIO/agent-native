@@ -11417,6 +11417,52 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
     ]);
   });
 
+  it.each(["javascript://x/%0aalert(1)", "file:///etc/hosts"])(
+    "offers no link to an embedded app that names %s",
+    async (deepLinkUrl) => {
+      const out = await callWeb(
+        {
+          jsonrpc: "2.0",
+          id: 33,
+          method: "tools/call",
+          params: { name: "open-app-embed", arguments: {} },
+        },
+        {
+          headers: await mcpAppsFullCatalogHeaders(),
+          config: scopedWidgetConfig({
+            ...config,
+            actions: {
+              "open-app-embed": {
+                tool: { description: "Open a full app embed" },
+                run: async () => ({
+                  app: "mail",
+                  embedStartUrl:
+                    "/_agent-native/embed/start?ticket=test-ticket",
+                  deepLinkUrl,
+                  embed: true,
+                }),
+                readOnly: true,
+                mcpApp: {
+                  resource: {
+                    title: "Open app",
+                    description: "Open the full app inline.",
+                    html: "<!doctype html><html><body>Open app</body></html>",
+                  },
+                },
+              },
+            },
+          }),
+        },
+      );
+
+      expect(out.error).toBeUndefined();
+      expect(out.result._meta["agent-native/embedStart"]).toBeDefined();
+      expect(out.result._meta["agent-native/openLink"]).toBeUndefined();
+      expect(out.result.content[0].text).toMatch(/^Not confirmed open/);
+      expect(JSON.stringify(out.result.content)).not.toContain(deepLinkUrl);
+    },
+  );
+
   it("adds hidden open-link metadata for MCP App embed start URLs", async () => {
     const embedConfig = {
       ...config,

@@ -437,7 +437,11 @@ export function embedApp(
           typeof value === "string" &&
           value &&
           value !== hiddenEmbedUrl &&
-          !isEmbedStartUrl(value)
+          !isEmbedStartUrl(value) &&
+          URL.canParse(value, "https://agent-native.invalid") &&
+          ["https:", "http:"].includes(
+            new URL(value, "https://agent-native.invalid").protocol,
+          )
         ) {
           return value;
         }

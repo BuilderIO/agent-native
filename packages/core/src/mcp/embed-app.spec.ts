@@ -1043,6 +1043,14 @@ describe("embedApp", () => {
       ]),
     ).toBe("/inbox/thread-1");
     expect(firstNonEmbedStartUrl([HIDDEN_EMBED_URL])).toBe("");
+    expect(
+      firstNonEmbedStartUrl([
+        "javascript:alert(1)",
+        "file:///etc/hosts",
+        "https://app.example.test/inbox",
+      ]),
+    ).toBe("https://app.example.test/inbox");
+    expect(firstNonEmbedStartUrl(["javascript:alert(1)"])).toBe("");
   });
 
   it("leaves dev runtime module URLs untokenized in transplanted app documents", () => {

@@ -63,6 +63,7 @@ import {
   buildDeepLink,
   isAgentNativeOpenUrl,
   isSameOriginUrl,
+  isWebUrl,
   toAbsoluteOpenUrl,
   toDesktopOpenUrl,
   toVsCodeOpenUrl,
@@ -1649,9 +1650,10 @@ export function mcpAppEmbedOpenLinkMeta(
         !isEmbedStartUrl(out.url)
       ? out.url
       : pathFromRouteLike;
-  const safeOpenUrl = explicitOpenUrl
-    ? toAbsoluteOpenUrl(explicitOpenUrl, meta?.origin)
-    : null;
+  const safeOpenUrl =
+    explicitOpenUrl && isWebUrl(explicitOpenUrl)
+      ? toAbsoluteOpenUrl(explicitOpenUrl, meta?.origin)
+      : null;
   const isNativeOpenUrl = safeOpenUrl
     ? isAgentNativeOpenUrl(safeOpenUrl, meta?.origin, meta?.basePath)
     : false;
@@ -2430,6 +2432,16 @@ async function renewMcpDirectoryWidgetEmbedSession(
   };
 }
 
+function markdownLink(label: string, url: string): string {
+  const text = label.replace(/\s+/g, " ").replace(/[\\[\]`<>]/g, "\\$&");
+  const destination = url.replace(
+    /[\u0000-\u0020()<>\\]/g,
+    (char) =>
+      `%${char.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`,
+  );
+  return `[${text}](${destination})`;
+}
+
 export function buildLinkArtifacts(
   entry: ActionEntry,
   args: Record<string, any>,
@@ -2442,7 +2454,7 @@ export function buildLinkArtifacts(
   if (typeof entry.link !== "function") return {};
   try {
     const lk = entry.link({ args: args ?? {}, result });
-    if (!lk?.url || lk.url === HIDDEN_EMBED_URL) return {};
+    if (!lk?.url || lk.url === HIDDEN_EMBED_URL || !isWebUrl(lk.url)) return {};
     const isNativeOpenUrl = isAgentNativeOpenUrl(
       lk.url,
       meta?.origin,
@@ -2456,7 +2468,10 @@ export function buildLinkArtifacts(
     const vscodeUrl = toVsCodeOpenUrl(webUrl);
     const markdownUrl = meta?.target === "desktop" ? desktopUrl : webUrl;
     return {
-      block: { type: "text", text: `\n\n[${lk.label} →](${markdownUrl})` },
+      block: {
+        type: "text",
+        text: `\n\n${markdownLink(`${lk.label} →`, markdownUrl)}`,
+      },
       _meta: {
         "agent-native/openLink": {
           label: lk.label,

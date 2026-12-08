@@ -55,6 +55,12 @@ describe("openedAppText", () => {
     }
   });
 
+  it("does not read as open when there is no link to offer", () => {
+    expect(openedAppText("", undefined, "codex-mcp-client/0.167.0")).toBe(
+      "Not open: nothing is on screen, because this client does not display apps. There is no link to open it with, so do not tell the user it is open.",
+    );
+  });
+
   it("gives the an skill no shell command to open a link with", () => {
     expect(AN_SKILL_MD).toContain("Never put it in a shell command");
     expect(AN_SKILL_MD).not.toMatch(SHELL_OPEN);
