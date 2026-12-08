@@ -5218,6 +5218,14 @@ function TiptapComposerSurface({
     onLiveUpdate: handleLiveUpdate,
     contextPack: buildVoiceContextPack,
   });
+  const startVoiceDictation = useCallback(() => {
+    voicePreviewEditedRef.current = false;
+    return voice.start();
+  }, [voice.start]);
+  const voiceControls = useMemo(
+    () => ({ ...voice, start: startVoiceDictation }),
+    [voice, startVoiceDictation],
+  );
   const voiceCancelRef = useRef(voice.cancel);
   voiceCancelRef.current = voice.cancel;
   // Escape cancels dictation through the window listener below; it must not
@@ -5278,14 +5286,14 @@ function TiptapComposerSurface({
         if (voice.state === "recording" || voice.state === "starting") {
           voice.stop();
         } else if (voice.state !== "transcribing") {
-          void voice.start();
+          void startVoiceDictation();
         }
         return;
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [voiceEnabled, voice, dictationShortcut]);
+  }, [voiceEnabled, voice, dictationShortcut, startVoiceDictation]);
 
   // Escape cancels a dictation or its start, on every host that shows dictation.
   useEffect(() => {
@@ -7363,7 +7371,7 @@ function TiptapComposerSurface({
           )}
         </EditorContent>
       </div>
-      {voiceEnabled && <VoiceRecordingOverlay voice={voice} />}
+      {voiceEnabled && <VoiceRecordingOverlay voice={voiceControls} />}
       {voiceChat?.state === "error" && voiceChat.errorMessage ? (
         <ComposerNotice
           noticeId="voice-chat"
@@ -7489,7 +7497,7 @@ function TiptapComposerSurface({
                 hides it; while recording it grows into the recording pill. */}
             {voiceEnabled && (
               <VoiceButton
-                voice={voice}
+                voice={voiceControls}
                 isMac={isMac}
                 disabled={disabled}
                 voiceChat={voiceChatEnabled}
