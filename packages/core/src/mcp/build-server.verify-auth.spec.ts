@@ -1821,7 +1821,7 @@ describe("verifyAuth — organization-member delegation for MCP", () => {
     expect(hasVerifiedMcpUserIdentity(res.identity)).toBe(false);
   });
 
-  it("checks issue-time claims on org-member delegation tokens", async () => {
+  it("ignores issue-time claims on org-member delegation tokens", async () => {
     const sourceIssuedAtMs = Date.now() - 60_000;
     const token = await delegatedToken(orgSecret, resource, {
       agent_native_mcp_credential_issued_at_ms: sourceIssuedAtMs,
@@ -1830,27 +1830,11 @@ describe("verifyAuth — organization-member delegation for MCP", () => {
       resourceUrl: resource,
       event,
     });
-    expect(res).toMatchObject({
-      authed: true,
-      identity: { mcpCredentialIssuedAtMs: sourceIssuedAtMs },
-    });
-    expect(checkCredentialEmailRetirementMock).toHaveBeenCalledWith({
-      email: "member@example.test",
-      issuedAt: Math.floor(sourceIssuedAtMs / 1000),
-    });
-  });
-
-  it("rejects a future source issue time on org-member delegation tokens", async () => {
-    const token = await delegatedToken(orgSecret, resource, {
-      agent_native_mcp_credential_issued_at_ms: Date.now() + 60_000,
-    });
-
-    const res = await verifyAuth(`Bearer ${token}`, undefined, {
-      resourceUrl: resource,
-      event,
-    });
-
-    expect(res).toEqual({ authed: false, refusal: "invalid" });
+    expect(res.authed).toBe(true);
+    if (res.authed) {
+      expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
+    }
+    expect(checkCredentialEmailRetirementMock).not.toHaveBeenCalled();
   });
 
   it("rejects a first-party source credential whose original identity has been retired", async () => {

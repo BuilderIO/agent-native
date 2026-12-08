@@ -5800,33 +5800,10 @@ async function verifyA2AJwtForMcp(
     ) {
       return null;
     }
-    const sourceCredentialIssuedAtMs =
-      unverifiedPayload.agent_native_mcp_credential_issued_at_ms;
-    const tokenIatMs =
-      typeof unverifiedPayload.iat === "number"
-        ? unverifiedPayload.iat * 1000
-        : Number.NaN;
-    if (
-      sourceCredentialIssuedAtMs !== undefined &&
-      (typeof sourceCredentialIssuedAtMs !== "number" ||
-        !isValidDelegatedMcpCredentialIssuedAt({
-          issuedAtMs: sourceCredentialIssuedAtMs,
-          tokenIatMs,
-        }))
-    ) {
-      return null;
-    }
     return {
       payload: {
         sub: delegatedIdentity.email,
         org_id: delegatedIdentity.orgId,
-        ...(typeof sourceCredentialIssuedAtMs === "number"
-          ? {
-              agent_native_mcp_credential_issued_at_ms:
-                sourceCredentialIssuedAtMs,
-            }
-          : {}),
-        ...(Number.isFinite(tokenIatMs) ? { iat: tokenIatMs / 1000 } : {}),
         ...(delegatedIdentity.orgDomain
           ? { org_domain: delegatedIdentity.orgDomain }
           : {}),
@@ -6481,15 +6458,13 @@ export async function verifyAuth(
         : firstPartyMcp || tokenScope === MCP_CONNECT_SCOPE
           ? null
           : undefined;
-    const acceptsDelegatedIssueTime =
-      verifiedA2AIdentity.identityAssurance === "org-member" ||
-      acceptsDelegatedMcpCredentialIssueTime({
-        deploymentSecretVerified:
-          verifiedA2AIdentity.deploymentSecretVerified === true,
-        firstPartyMcp,
-        tokenScope,
-        audienceVerified: verifiedA2AIdentity.audienceVerified === true,
-      });
+    const acceptsDelegatedIssueTime = acceptsDelegatedMcpCredentialIssueTime({
+      deploymentSecretVerified:
+        verifiedA2AIdentity.deploymentSecretVerified === true,
+      firstPartyMcp,
+      tokenScope,
+      audienceVerified: verifiedA2AIdentity.audienceVerified === true,
+    });
     const sourceCredentialIssuedAtMs =
       payload.agent_native_mcp_credential_issued_at_ms;
     const hasDelegatedUserSubject =
