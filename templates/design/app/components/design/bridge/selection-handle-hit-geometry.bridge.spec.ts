@@ -50,6 +50,212 @@ const AXIS_ALIGNED_TRANSFORM_FIXTURE = `<!doctype html><html><body style="margin
 </body></html>`;
 
 describe("selection handle hit geometry", () => {
+  it("keeps a pill frame's spacing ticks, outline, and radius independently actionable", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.setContent(`<style>:root{--canvas-accent:blue;--canvas-accent-contrast:white}*{box-sizing:border-box}body{margin:0;padding:80px;display:flex}
+        #pill{width:144px;height:40px;border-radius:999px;background:purple;margin:16px;padding:6px 16px}</style>
+        <div id="pill" data-an-primitive="frame" data-agent-native-node-id="pill">Get started →</div>`);
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript(1) });
+      await page.mouse.click(168, 116);
+      await page.mouse.move(170, 116);
+      expect(
+        await page.locator("[data-agent-native-radius-handle]:visible").count(),
+      ).toBe(1);
+      const pill = page.locator("#pill");
+      const drag = async (x: number, y: number, dx: number, dy: number) => {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + dx, y + dy, { steps: 3 });
+      };
+      const cancel = async () => {
+        await page.keyboard.press("Escape");
+        await page.mouse.up();
+      };
+      const corner = page.locator('[data-agent-native-edit-handle="nw"]');
+      const background = (el: Element) => getComputedStyle(el).backgroundColor;
+      expect(await corner.evaluate(background)).toBe("rgba(0, 0, 0, 0)");
+      expect(await corner.locator("span").evaluate(background)).toBe(
+        "rgb(255, 255, 255)",
+      );
+      const badge = page.locator("[data-agent-native-spacing-badge]");
+      await page.mouse.move(168, 99);
+      expect(await badge.textContent()).toBe("6");
+      const paddingColor = await badge.evaluate(background);
+      await page.mouse.move(168, 88);
+      expect(await badge.textContent()).toBe("16");
+      expect(await badge.evaluate(background)).not.toBe(paddingColor);
+      await drag(168, 99, 0, 4);
+      expect(await pill.evaluate((el) => getComputedStyle(el).paddingTop)).toBe(
+        "10px",
+      );
+      await cancel();
+      await drag(168, 88, 0, 4);
+      expect(await pill.evaluate((el) => getComputedStyle(el).marginTop)).toBe(
+        "12px",
+      );
+      await cancel();
+      await page.mouse.move(168, 88);
+      const highlights = page.locator("[data-agent-native-spacing-hatch]");
+      const hasHighlight = () =>
+        highlights.evaluateAll((nodes) =>
+          nodes.some((el) => getComputedStyle(el).backgroundImage !== "none"),
+        );
+      expect(await hasHighlight()).toBe(true);
+      await page.mouse.move(168, 96);
+      expect(await hasHighlight()).toBe(false);
+      await drag(168, 96, 4, -4);
+      expect(
+        await pill.evaluate((el) => [
+          getComputedStyle(el).width,
+          getComputedStyle(el).height,
+        ]),
+      ).toEqual(["144px", "44px"]);
+      await cancel();
+      await drag(240, 116, 4, 4);
+      expect(
+        await pill.evaluate((el) => [
+          getComputedStyle(el).width,
+          getComputedStyle(el).height,
+        ]),
+      ).toEqual(["148px", "40px"]);
+      await cancel();
+      const knob = await page
+        .locator('[data-agent-native-radius-handle="nw"]')
+        .boundingBox();
+      if (!knob) throw new Error("Missing frame radius knob");
+      await drag(knob.x + knob.width / 2, knob.y + knob.height / 2, -4, -4);
+      await page.mouse.up();
+      expect(
+        await pill.evaluate((el) => getComputedStyle(el).borderRadius),
+      ).toBe("16px");
+    } finally {
+      await browser.close();
+    }
+  });
+
+  it("expands both dimensions from either side of a corner while leaving the radius knob operable", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.setContent(
+        '<div id="shape" data-an-primitive="rectangle" data-agent-native-node-id="shape" style="position:absolute;left:150px;top:150px;width:200.375px;height:120.25px;background:tomato"></div>',
+      );
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript(1) });
+      const shape = page.locator("#shape");
+      await page.mouse.click(250, 210);
+      for (const offset of [-8, 8]) {
+        const before = await shape.boundingBox();
+        if (!before) throw new Error("Missing shape bounds");
+        const x = before.x + offset;
+        const y = before.y + offset;
+        await page.mouse.move(x, y);
+        expect(
+          await page.evaluate(
+            ({ x, y }) => {
+              const hit = document.elementFromPoint(x, y);
+              return hit && getComputedStyle(hit).cursor;
+            },
+            { x, y },
+          ),
+        ).toBe("nwse-resize");
+        await page.mouse.down();
+        expect(await shape.boundingBox()).toEqual(before);
+        await page.mouse.move(x, y);
+        expect(await shape.boundingBox()).toEqual(before);
+        await page.mouse.move(x - 1, y - 1);
+        expect(await shape.boundingBox()).toEqual(before);
+        await page.mouse.move(x - 5, y - 5);
+        await page.mouse.up();
+        expect(await shape.boundingBox()).toEqual({
+          x: before.x - 5,
+          y: before.y - 5,
+          width: before.width + 5,
+          height: before.height + 5,
+        });
+      }
+      const selectedBounds = await shape.boundingBox();
+      if (!selectedBounds) throw new Error("Missing selected bounds");
+      for (const corner of ["nw", "ne", "se", "sw"]) {
+        const knob = page.locator(
+          `[data-agent-native-radius-handle="${corner}"]`,
+        );
+        const bounds = await knob.boundingBox();
+        if (!bounds) throw new Error(`Missing radius knob at ${corner}`);
+        const x = bounds.x + bounds.width / 2;
+        const y = bounds.y + bounds.height / 2;
+        const insetX = corner.includes("w")
+          ? x - selectedBounds.x
+          : selectedBounds.x + selectedBounds.width - x;
+        const insetY = corner.includes("n")
+          ? y - selectedBounds.y
+          : selectedBounds.y + selectedBounds.height - y;
+        expect(insetX).toBeCloseTo(insetY, 1);
+        await page.mouse.move(x, y);
+        const overlapsResize = await page.evaluate(
+          ({ x, y, radius }) => {
+            return Array.from(
+              { length: 32 },
+              (_, index) => (index * Math.PI) / 16,
+            ).some((angle) => {
+              return document
+                .elementsFromPoint(
+                  x + radius * Math.cos(angle),
+                  y + radius * Math.sin(angle),
+                )
+                .some((el) =>
+                  el.matches(
+                    "[data-agent-native-edit-handle],[data-agent-native-edge-handle]",
+                  ),
+                );
+            });
+          },
+          { x, y, radius: bounds.width / 2 },
+        );
+        expect(overlapsResize).toBe(false);
+      }
+      const knob = page.locator('[data-agent-native-radius-handle="nw"]');
+      const bounds = await knob.boundingBox();
+      if (!bounds) throw new Error("Missing radius knob");
+      const x = bounds.x + bounds.width / 2;
+      const y = bounds.y + bounds.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 6, y + 6);
+      await page.mouse.up();
+      expect(
+        await shape.evaluate((el) => getComputedStyle(el).borderTopLeftRadius),
+      ).toBe("6px");
+    } finally {
+      await browser.close();
+    }
+  });
+
+  it("picks a neighbor outside a rotated corner but inside the selection's bounding rectangle", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.setContent(
+        '<div id="shape" data-agent-native-node-id="shape" style="position:absolute;left:200px;top:160px;width:320px;height:200px;background:tomato;transform:rotate(30deg)"></div><div id="neighbor" data-agent-native-node-id="neighbor" style="position:absolute;left:256px;top:93px;width:10px;height:9px;background:navy"></div>',
+      );
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript(1) });
+      await page.mouse.click(360, 260);
+      const overlay = page.locator(
+        '[data-agent-native-edit-overlay="selection"]',
+      );
+      const neighbor = await page.locator("#neighbor").boundingBox();
+      if (!neighbor) throw new Error("Missing neighbor bounds");
+      const x = neighbor.x + neighbor.width / 2;
+      const y = neighbor.y + neighbor.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.click(x, y);
+      await expect.poll(() => overlay.boundingBox()).toEqual(neighbor);
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("dragging a just-selected short element from its own center never starts a resize", async () => {
     const browser = await chromium.launch({ headless: true });
     try {

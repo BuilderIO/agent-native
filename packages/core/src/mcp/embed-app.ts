@@ -9,10 +9,10 @@ import {
   MCP_APP_HOST_FILL_ATTRIBUTE,
   MCP_APP_PANE_FILL_MAX_HEIGHT,
 } from "../shared/mcp-app-display.js";
+import { MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE } from "../shared/mcp-app-widget-embed-source.js";
 import {
   EMBED_TOKEN_STORAGE_KEY,
   MCP_CHAT_BRIDGE_STORAGE_KEY,
-  resolveMcpAppEmbedBasePath,
 } from "../shared/mcp-app-widget-embed.js";
 import { EXTERNAL_EMBED_WINDOW_KEY } from "../shared/route-chunk-recovery-bootstrap.js";
 import { HIDDEN_EMBED_URL } from "./embed-redaction.js";
@@ -40,7 +40,21 @@ export interface EmbedAppOptions {
   baseUriDomains?: string[];
   frameDomains?: string[];
   height?: number;
+  /**
+   * `"fullscreen"` (the default) is the whole app: Claude opens it in its side
+   * panel, and a ChatGPT directory widget shows a launcher that fills the pane
+   * once opened. `"inline"` is one piece of the app, such as a clip's player or
+   * one chart: it stays in the chat at its own `height`, with the Open button
+   * for the rest. A read-only action may only show a piece (see
+   * mcp-read-app-views.spec.ts).
+   */
+  display?: EmbedAppDisplay;
 }
+
+export type EmbedAppDisplay = "fullscreen" | "inline";
+
+/** What `embedApp()` asks the host for when `display` is left out. */
+export const DEFAULT_EMBED_APP_DISPLAY: EmbedAppDisplay = "fullscreen";
 
 function attr(value: string | undefined): string {
   return String(value ?? "")
@@ -58,6 +72,7 @@ export function embedApp(
   const openLabel = options.openLabel ?? "Open in app";
   const startToolName = options.startToolName ?? "create_embed_session";
   const embedByDefault = options.embedByDefault !== false;
+  const display = options.display ?? DEFAULT_EMBED_APP_DISPLAY;
   const height = Math.max(
     320,
     Math.min(900, options.height ?? DEFAULT_MCP_APP_SHELL_HEIGHT),
@@ -73,11 +88,14 @@ export function embedApp(
     requiresEmbedSession: true,
     // Claude reads this from the resources/read content item and moves the
     // view to its side panel; hosts that do not know the field ignore it.
-    _meta: { ui: { preferredDisplayMode: "fullscreen" } },
+    ...(display === "fullscreen"
+      ? { _meta: { ui: { preferredDisplayMode: "fullscreen" } } }
+      : {}),
     ...(options.description ? { description: options.description } : {}),
     html: (ctx) => {
       const remoteBridgeFallbackEnabled = ctx.catalogMode !== "directory";
-      const fillsPane = ctx.catalogMode === "directory";
+      const fillsPane =
+        display === "fullscreen" && ctx.catalogMode === "directory";
       return `<!doctype html>
 <html lang="en">
 <head>
@@ -803,7 +821,7 @@ export function embedApp(
         }
       } catch (_err) {}
       // Keep transplanted auth storage on the same mount resolver as its reader.
-      var resolveMcpAppEmbedBasePath = ${resolveMcpAppEmbedBasePath.toString()};
+      var resolveMcpAppEmbedBasePath = ${MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE};
       function activeConfig() {
         return window[${JSON.stringify(EXTERNAL_EMBED_WINDOW_KEY)}] || config;
       }

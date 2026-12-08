@@ -416,6 +416,7 @@ const mockOAuthClients = vi.hoisted(() => new Map<string, any>());
 vi.mock("./oauth-store.js", () => ({
   MCP_OAUTH_ACCESS_TOKEN_TTL: "30d",
   MCP_OAUTH_ACCESS_TOKEN_TTL_SECONDS: 30 * 86400,
+  getOAuthGrantStanding: vi.fn(async () => "active"),
   getOAuthClient: vi.fn(async (clientId: string) => {
     return mockOAuthClients.get(clientId) ?? null;
   }),
@@ -1129,6 +1130,30 @@ async function mcpAppsFullCatalogHeaders(
 
 // Static-token fixtures use an owner pinned by the server, never a request header.
 const STATIC_OWNER = "cards-owner@example.com";
+
+describe("delegated MCP credential issue time", () => {
+  it("rejects issue-time claims on arbitrary A2A user tokens", () => {
+    expect(
+      mcpBuildServer.acceptsDelegatedMcpCredentialIssueTime({
+        deploymentSecretVerified: false,
+        firstPartyMcp: false,
+        tokenScope: undefined,
+        audienceVerified: true,
+      }),
+    ).toBe(false);
+  });
+
+  it("does not accept the issue time when the audience was unchecked", () => {
+    expect(
+      mcpBuildServer.acceptsDelegatedMcpCredentialIssueTime({
+        deploymentSecretVerified: true,
+        firstPartyMcp: true,
+        tokenScope: "mcp-connect",
+        audienceVerified: false,
+      }),
+    ).toBe(false);
+  });
+});
 
 describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)", () => {
   beforeEach(() => {
@@ -13267,6 +13292,56 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
       desktopUrl:
         "agentnative://open?app=calendar&view=&to=%2Fagenda&eventId=evt-1&date=2026-05-23&agentSidebar=closed",
     });
+  });
+
+  it("counts a refused bearer by reason and client kind, and a request with no token not at all", async () => {
+    process.env.ACCESS_TOKEN = "secret-token";
+    const mcpConfig = config as unknown as Parameters<
+      typeof handleMcpRequest
+    >[1];
+    const events: Array<{
+      name: string;
+      properties?: Record<string, unknown>;
+    }> = [];
+    const { registerTrackingProvider, unregisterTrackingProvider } =
+      await import("../tracking/registry.js");
+    registerTrackingProvider({
+      name: "auth-refusal-spec",
+      track: (event) => {
+        events.push(event);
+      },
+    });
+    try {
+      const payload = Buffer.from(
+        JSON.stringify({
+          client_id: "https://claude.ai/oauth/client.json",
+          exp: Math.floor(Date.now() / 1000) - 60,
+        }),
+      ).toString("base64url");
+      const expired = `eyJhbGciOiJub25lIn0.${payload}.sig`;
+      const body = { jsonrpc: "2.0", id: 9, method: "tools/list", params: {} };
+      await handleMcpRequest(
+        makeWebEvent({
+          method: "POST",
+          body,
+          headers: { authorization: `Bearer ${expired}` },
+        }),
+        mcpConfig,
+      );
+      await handleMcpRequest(
+        makeWebEvent({ method: "POST", body, headers: { authorization: "" } }),
+        mcpConfig,
+      );
+      const refused = events.filter((e) => e.name === "$mcp_auth_refused");
+      expect(refused).toHaveLength(1);
+      expect(refused[0].properties).toMatchObject({
+        $mcp_refusal_reason: "expired_access_token",
+        $mcp_client_kind: "cimd",
+      });
+      expect(JSON.stringify(events)).not.toContain(expired);
+    } finally {
+      unregisterTrackingProvider("auth-refusal-spec");
+    }
   });
 
   it("rejects unauthenticated calls with 401 when auth IS configured (no 501)", async () => {

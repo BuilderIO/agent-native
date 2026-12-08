@@ -18,7 +18,8 @@
  *       <div class="menu-submenu-trigger">      [data-popup-open]; same slots as an item
  *       <div class="menu-separator">
  *
- * Menu actions follow the system’s 32px row grid. The variant decides how
+ * Menu actions follow the system’s 32px row grid, or 24px at `size="sm"`,
+ * the compact list the select popup shares. The variant decides how
  * the highlighted row fills:
  * soft (the default, in gray) is the scale's a3 tint under the row's own
  * text, solid is the scale's solid fill under its contrast text. The scale
@@ -49,12 +50,12 @@
 
     box-sizing: border-box;
     z-index: var(--layer-popup);
-    min-width: min(var(--menu-min-width, 10rem), var(--available-width, 100vi));
+    min-width: min(var(--menu-min-width, 15rem), var(--available-width, 100vi));
     max-width: var(--available-width, 100vi);
-    max-height: var(--available-height, 100vb);
+    max-height: min(24rem, var(--available-height, 24rem));
     overflow: auto;
     overflow-wrap: anywhere;
-    padding: var(--space-1);
+    padding: var(--space-2);
     border: 0;
     border-radius: calc(var(--shape-popup) * var(--corner-scale, 1));
     corner-shape: var(--corner-shape, round);
@@ -118,11 +119,7 @@
     box-sizing: border-box;
     min-height: var(--_row-height);
     padding: 0 var(--space-2);
-    /* Concentric with the popup: its radius less its padding. */
-    border-radius: max(
-      0px,
-      calc(var(--shape-popup) * var(--corner-scale, 1) - var(--space-1))
-    );
+    border-radius: calc(var(--radius-1) * var(--corner-scale, 1));
     corner-shape: var(--corner-shape, round);
     font-size: var(--control-font-size);
     line-height: var(--control-line-height);
@@ -145,6 +142,62 @@
   .menu-popup {
     --_row-height: var(--menu-row-height, var(--size-4));
     --_icon-size: var(--control-icon-size-3);
+  }
+
+  /* The compact list: one definition for the menu and select popups, so a
+     compact menu and a compact select cannot drift apart. */
+  :is(.menu-popup, .select-popup)[data-size="sm"] {
+    --control-font-size: var(--control-font-size-1);
+    --control-line-height: var(--control-line-height-1);
+    font-weight: var(--font-weight-medium);
+    --_row-height: var(--menu-compact-row-height, var(--size-3));
+    --_icon-size: var(--control-icon-size-2);
+  }
+
+  .menu-popup[data-size="sm"] {
+    min-width: min(
+      var(--menu-compact-min-width, 11.25rem),
+      var(--available-width, 100vi)
+    );
+  }
+
+  /* A compact popup that overflows says so: the toolkit marks the clipped
+     edges with data-overflow-start/end and each fades into the surface. A
+     popup may raise its own ceiling with --menu-compact-max-height. */
+  .menu-popup[data-size="sm"] {
+    max-height: min(
+      var(--menu-compact-max-height, 24rem),
+      var(--available-height, 24rem)
+    );
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-a6) transparent;
+  }
+
+  .menu-popup[data-size="sm"]::before,
+  .menu-popup[data-size="sm"]::after {
+    content: "";
+    display: none;
+    position: sticky;
+    z-index: 1;
+    height: var(--space-6);
+    pointer-events: none;
+  }
+
+  .menu-popup[data-size="sm"]::before {
+    top: calc(var(--space-2) * -1);
+    margin: calc(var(--space-2) * -1) 0 calc(var(--space-6) * -1);
+    background: linear-gradient(to bottom, var(--surface-raised), transparent);
+  }
+
+  .menu-popup[data-size="sm"]::after {
+    bottom: calc(var(--space-2) * -1);
+    margin: calc(var(--space-6) * -1) 0 calc(var(--space-2) * -1);
+    background: linear-gradient(to top, var(--surface-raised), transparent);
+  }
+
+  .menu-popup[data-size="sm"][data-overflow-start]::before,
+  .menu-popup[data-size="sm"][data-overflow-end]::after {
+    display: block;
   }
 
   /* The leading column: one icon wide, then the row gap. */
@@ -339,6 +392,51 @@
     margin-inline: calc(var(--space-2) + var(--_leading-column)) var(--space-2);
     background-color: var(--line-subtle);
   }
+  /* ---- compact: concentric corners ----
+     The row highlight sits inside the popup's padding, so its radius is the
+     popup's less that padding and the two curves share a center at any radius,
+     padding or corner scale. Select, combobox and autocomplete popups share
+     these names (see autocomplete.css). */
+
+  :is(.menu-popup, .select-popup)[data-size="sm"] {
+    --_popup-radius: calc(var(--shape-popup) * var(--corner-scale, 1));
+    --_popup-padding: var(--space-1);
+    --_item-radius: max(
+      calc(var(--_popup-radius) - var(--_popup-padding)),
+      0px
+    );
+    --_item-inset: var(--space-2);
+
+    padding: var(--_popup-padding);
+    border-radius: var(--_popup-radius);
+    box-shadow:
+      0 0 0 1px var(--gray-a4),
+      var(--shadow-4);
+  }
+
+  .menu-popup[data-size="sm"]
+    :is(
+      .menu-item,
+      .menu-checkbox-item,
+      .menu-radio-item,
+      .menu-submenu-trigger
+    ),
+  .select-popup[data-size="sm"] .select-item {
+    border-radius: var(--_item-radius);
+  }
+
+  /* Hairlines span the rows' text inset, not the check column, and sit one
+     popup padding off the edge. The shortcut ends at the same inset the
+     label starts. */
+  .menu-popup[data-size="sm"] .menu-separator,
+  .select-popup[data-size="sm"] .select-separator {
+    margin-inline: var(--_item-inset);
+  }
+
+  .menu-popup[data-size="sm"] .menu-shortcut {
+    justify-content: flex-end;
+  }
+
   @media (forced-colors: active) {
     .menu-popup {
       outline: 1px solid CanvasText;

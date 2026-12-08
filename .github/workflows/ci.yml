@@ -27,6 +27,7 @@ jobs:
       typecheck: ${{ steps.scope.outputs.typecheck }}
       workspace_filters: ${{ steps.scope.outputs.workspace_filters }}
       test_workspace_filters: ${{ steps.scope.outputs.test_workspace_filters }}
+      visual_test_candidate: ${{ steps.scope.outputs.visual_test_candidate }}
       fast_tests: ${{ steps.scope.outputs.fast_tests }}
       content: ${{ steps.scope.outputs.content }}
       content_db: ${{ steps.scope.outputs.content_db }}
@@ -122,6 +123,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       lanes_matrix: ${{ steps.lanes.outputs.matrix }}
+      visual_consumers: ${{ steps.lanes.outputs.visual_consumers }}
       has_tests: ${{ steps.lanes.outputs.has_tests }}
       core_test_files: ${{ steps.lanes.outputs.core_test_files }}
       catalog_contract_apps: ${{ steps.lanes.outputs.catalog_contract_apps }}
@@ -149,6 +151,10 @@ jobs:
         with:
           install: no-scripts
 
+      - name: Build Actions for targeted lane planning
+        if: needs.change-scope.outputs.full != 'true'
+        run: pnpm --filter @agent-native/actions build
+
       - name: Partition test packages into sharded lanes
         id: lanes
         env:
@@ -163,7 +169,7 @@ jobs:
           else
             base_sha="$(git rev-parse HEAD^1)"
             CI_WORKSPACE_FILTERS="$TARGETED_WORKSPACE_FILTERS" CI_BASE_SHA="$base_sha" \
-              node --experimental-strip-types scripts/ci-test-lanes.ts
+              node --experimental-strip-types scripts/ci-test-lanes.ts --verify-visual=${{ needs.change-scope.outputs.visual_test_candidate }}
           fi
 
   lint:
@@ -333,11 +339,16 @@ jobs:
           if [ "$CI_FULL" = "true" ]; then
             pnpm typecheck
           else
-            filters=()
-            while IFS= read -r filter; do
-              filters+=(--filter "$filter")
-            done < <(node -e 'for (const filter of JSON.parse(process.env.CI_WORKSPACE_FILTERS)) console.log(filter)')
-            pnpm -r --no-bail --if-present "${filters[@]}" run typecheck
+            selectors=$(node -e 'const filters = JSON.parse(process.env.CI_WORKSPACE_FILTERS); if (filters.some((filter) => !filter.startsWith("!"))) console.log(filters.join("\n"))')
+            if [ -z "$selectors" ]; then
+              echo 'No affected workspaces to typecheck.' >> "$GITHUB_STEP_SUMMARY"
+            else
+              filters=()
+              while IFS= read -r filter; do
+                filters+=(--filter "$filter")
+              done <<< "$selectors"
+              pnpm -r --no-bail --if-present "${filters[@]}" run typecheck
+            fi
           fi
 
   test-rest:
@@ -588,6 +599,18 @@ jobs:
             node -e 'for (const { name, shard } of JSON.parse(process.env.PACKAGE_SHARDS)) console.log(name + "\t" + shard)'
           )
           exit "$status"
+
+      - name: Exercise shared styles in Design
+        if: matrix.lane == 'lane-1' && needs.test-plan.outputs.visual_consumers == 'design-content-slides'
+        run: |
+          pnpm --fail-if-no-match --filter design run test app/components/design/bridge/bridge.guard.spec.ts -t "embeds the current shared part styles"
+          pnpm --fail-if-no-match --filter design run test app/components/layout/DesignSidebarSearch.test.tsx
+
+      - name: Exercise shared styles in Content and Slides
+        if: matrix.lane == 'lane-1' && needs.test-plan.outputs.visual_consumers != ''
+        run: |
+          pnpm --fail-if-no-match --filter content run test app/components/sidebar/DocumentTreeItem.test.tsx
+          pnpm --fail-if-no-match --filter slides run test app/components/layout/Sidebar.test.tsx
 
       - name: Run isolated Design HTML integrity performance checks
         if: >-
@@ -2078,7 +2101,8 @@ jobs:
 
   build-gate:
     name: Build
-    needs: [change-scope, build, docs-build, typecheck, guards]
+    needs: [change-scope, build, docs-build, typecheck, guards, storybook-tests]
+    permissions: {}
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -2095,6 +2119,8 @@ jobs:
           TYPECHECK_RESULT: ${{ needs.typecheck.result }}
           GUARDS_REQUIRED: ${{ needs.change-scope.outputs.guards }}
           GUARDS_RESULT: ${{ needs.guards.result }}
+          EDITOR_REVIEW_REQUIRED: ${{ needs.change-scope.outputs.storybook_tests }}
+          EDITOR_REVIEW_CHANGES: ${{ needs.storybook-tests.outputs.editor-changes }}
         run: |
           set -euo pipefail
 
@@ -2142,6 +2168,15 @@ jobs:
           fi
           require_result "Typecheck" "$typecheck_selected" "$TYPECHECK_RESULT" || status=1
           require_result "Security guards" "$GUARDS_REQUIRED" "$GUARDS_RESULT" || status=1
+          require_selector "Editor workflows" "$EDITOR_REVIEW_REQUIRED" || status=1
+          if [[ "$EDITOR_REVIEW_REQUIRED" == true ]]; then
+            if [[ "$EDITOR_REVIEW_CHANGES" =~ ^(0|[1-9][0-9]*)$ ]]; then
+              echo "Editor workflows passed. New or changed captures in the editor-review artifact: $EDITOR_REVIEW_CHANGES"
+            else
+              echo "::error::Missing editor workflow evidence. Check the Storybook job."
+              status=1
+            fi
+          fi
           exit "$status"
 
   neon-query-budget:
@@ -2673,6 +2708,10 @@ jobs:
         if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:no-new-mcp-parity-gaps
 
+      - name: Test read app view baseline guard
+        if: needs.change-scope.outputs.full == 'true'
+        run: pnpm test:no-new-read-app-views
+
       - name: Test blocker-safe module names guard
         if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:blocker-safe-module-names
@@ -2684,6 +2723,10 @@ jobs:
       - name: Test Neon transfer alert and offline backtest
         if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:neon-transfer-alert
+
+      - name: Test model drift comparison
+        if: needs.change-scope.outputs.full == 'true'
+        run: pnpm test:model-drift
 
       - name: Build packages for source-backed guards
         run: >-
@@ -2704,6 +2747,9 @@ jobs:
           scripts/guard-no-unbounded-table-reads.test.ts
           scripts/guard-no-unscoped-queries.test.ts
           scripts/guard-no-heavy-dashboard-list-reads.test.ts
+
+      - name: Test live QA sign-in guards
+        run: node --test e2e/labs/qa-sign-in-selectors.test.ts e2e/labs/qa-email-link.test.ts e2e/labs/qa-read-only.test.ts e2e/labs/labs-qa-users.test.ts
 
       - name: Restore fast-guards Rust binary cache
         id: fast-guards-cache

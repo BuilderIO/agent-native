@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "只有管理员可以邀请其他人。请向管理员寻求邀请帮助，或请管理员也将你设为管理员。",
+  "settingsOrg.onlyAdminsCanInvite": "仅管理员可以邀请成员",
+  "settingsOrg.invitationPolicyInvalid":
+    "已保存的邀请设置无效，因此只有管理员可以邀请。请选择一个设置来修复。",
   "settingsApiKeys.approvedOrigins": "已批准的来源",
   "settingsApiKeys.originsHint":
     "每行填写一个准确的 HTTPS 来源。留空将阻止转发。允许本地 HTTP。",
@@ -65,6 +68,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "已超出时限",
   "agent.failureReason.response": "没有可用结果",
   "agent.closed": "已关闭",
+  "approvals.noApprovals": "无需批准",
+  "approvals.noApprovalsDescription":
+    "在此应用的聊天中以及你从外部连接的代理中，无需询问即可运行操作。已锁定的操作仍会询问；若操作要求，外部代理仍需经过审核页面。",
+  "approvals.actionsTitle": "可能询问的操作",
+  "approvals.actionsDescription":
+    "选择哪些操作在此应用的聊天中运行前询问。你从外部连接的代理（如 Claude Code）仍会询问，除非开启了“无需批准”。",
+  "approvals.ask": "询问",
+  "approvals.dontAsk": "不询问",
+  "approvals.someCalls": "部分调用时询问",
+  "approvals.locked": "已锁定",
+  "approvals.lockedReason":
+    "此应用不允许关闭此项。每当此操作需要批准时都会询问。",
+  "approvals.coveredByNoApprovals": "“无需批准”开启期间不询问。",
+  "approvals.saveError": "无法保存此选择。请重试。",
+  "approvals.loadError": "无法加载操作。",
+  "approvals.retry": "重试",
+  "approvals.empty": "此应用中没有需要批准的操作。",
+  "approvals.askLabel": "运行 {{action}} 前询问",
   "approval.alwaysAllow": "始终允许",
   "approval.alwaysAllowHint": "批准并始终允许此完全相同的命令",
   "approval.alwaysAllowAction": "始终允许此操作",
@@ -130,6 +151,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "尚未显示摘要。你可以重试，但智能体可能仍在处理中。",
   "onboarding.back": "返回",
+  "onboarding.authSocialSignInLabel": "在主机上配置社交登录",
+  "onboarding.authSocialSignInDescription":
+    "为 Google 登录设置 GOOGLE_SIGN_IN_CLIENT_ID 和 GOOGLE_SIGN_IN_CLIENT_SECRET，或设置 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET。为 GitHub 登录设置 GITHUB_CLIENT_ID 和 GITHUB_CLIENT_SECRET。",
   "onboarding.chooseRole": "选择你的角色",
   "onboarding.customizeRole": "让我们为你定制体验。",
   "onboarding.roleQuestion": "哪一项最符合你的角色？",
@@ -231,6 +255,7 @@ const messages: ToolkitAgentChatTranslation = {
     "使用 Builder.io（免费）或配置自己的兼容 S3 对象存储。",
   "onboarding.fileStorage.reconnectBuilder": "使用 Builder.io",
   "onboarding.fileStorage.custom": "使用自定义密钥",
+  "onboarding.fileStorage.setUp": "设置存储",
   "onboarding.fileStorage.customDescription":
     "配置带有稳定公共 URL 的兼容 S3 存储桶。",
   "onboarding.capability.voiceInput.label": "语音输入",
@@ -274,6 +299,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "智能体",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "无法发送到聊天。请重试。",
+  "agentPanel.hostChatDraft": "此聊天无法保存草稿。请在聊天中输入你的请求。",
+  "agentPanel.hostChatAttachments": "此聊天无法接收这些附件。",
+  "agentPanel.hostChatTextOnly": "仅发送了文本。此聊天无法接收附件。",
   "agentPanel.uiMode": "界面",
   "agentPanel.keyScope": "密钥范围",
   "agentPanel.personalKeyScope": "个人",
@@ -573,6 +602,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "已连接的智能体",
   "mentions.sections.files": "文件",
   "mentions.sections.other": "其他",
+  "mentions.keyHintClose": "esc 关闭",
+  "mentions.keyHintMove": "↑↓ 移动",
+  "mentions.keyHintPick": "↵ 标记",
   "mentions.skills": "技能",
   "mentions.typeToSearch": "输入以搜索...",
   "pastedText.characters": "{{formattedCount}} 个字符",
@@ -1217,6 +1249,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "正在创建分支...",
   "recovery.newChatHint":
     "如果重试后仍出现相同错误，请开始新的聊天会话，并从已经完成的更改继续。",
+  "recovery.peerEndpointBlocked": "与其他代理的连接被阻止",
+  "recovery.peerEndpointBlockedHint":
+    "网络策略阻止了为其他代理配置的地址。工作区管理员可以检查该连接。",
+  "recovery.timeoutHistory": "超时记录",
   "recovery.backgroundTimeout":
     "上一次智能体后台运行在完成前达到时间限制。部分工作已保留；请继续或重试以从这里接续。",
   "recovery.noProgress":
@@ -2598,6 +2634,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "打开设置菜单",
   "settingsShell.page.apiKeys": "API 密钥",
   "settingsShell.page.appGeneral": "常规",
+  "settingsShell.page.approvals": "批准",
   "settingsShell.page.apps": "应用",
   "settingsShell.page.audit": "审计日志",
   "settingsShell.page.auth": "身份验证",
@@ -3267,6 +3304,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "显示前面的 {{count}} 行",
   "toolCells.showMoreLines": "再显示 {{count}} 行",
   "toolCells.partial": "部分",
+  "toolCells.callPeer": "调用 {{agent}}",
+  "toolCells.notRun": "未执行",
   "toolCells.timedOut": "已超时",
   "toolCells.exitCode": "退出码 {{code}}",
   "toolCells.copyOutput": "复制输出",
@@ -3404,8 +3443,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "使用默认模型",
   "composer.modelDescription.claude-opus-5-5":
     "最强的 Claude 模型，适合复杂工作",
-  "composer.modelDescription.gpt-6-1-sol": "最强的 GPT 模型，适合复杂推理",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "最强的 GPT 模型，适合复杂推理",
+  "composer.modelDescription.gemini-4-carbon":
     "最强的 Gemini 模型，适合复杂工作",
   "composer.modelDescription.claude-sonnet-5-5": "速度与能力均衡，适合日常工作",
   "composer.modelDescription.gpt-5-6-terra":
@@ -3414,7 +3453,7 @@ const messages: ToolkitAgentChatTranslation = {
     "最快的 Claude 模型，适合快速任务",
   "composer.modelDescription.gpt-6-luna":
     "快速、低成本的 GPT 模型，适合日常任务",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "快速的 Gemini 模型，适合日常任务",
   "composer.modelDescription.gpt-5-4-mini": "小型低成本 GPT 模型",
   "composer.modelDescription.gpt-5-1-codex-mini": "针对编程调优的小型 GPT 模型",
@@ -3778,6 +3817,22 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "已复制提示词 — 粘贴到 Claude、ChatGPT、Codex 或你的代理中",
   "connectAgent.pillAriaLabel": "复制提示词以将此应用连接到你的代理",
+  "approvalsTab.askBeforeRowChanges": "代理更改数据行前先询问",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "代理在更改集合中的数据行之前会先询问你。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“无需批准”已开启，因此代理不会询问。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "全部标为已读",
+  "notifications.empty": "暂无通知。",
+  "notifications.browserPrompt": "有新通知时弹出系统提醒。",
+  "notifications.enableBrowser": "启用",
+  "notifications.dismiss": "关闭通知",
+  "notifications.unread_one": "{{count}} 条未读",
+  "notifications.unread_other": "{{count}} 条未读",
+  "notifications.severity.info": "信息",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "严重",
 };
 
 export default messages;

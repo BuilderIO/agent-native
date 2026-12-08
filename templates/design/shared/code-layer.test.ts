@@ -12,6 +12,7 @@ import {
   hasCanonicalCodeLayerNodeIds,
   moveNodeBetweenDocuments,
   pinFixedFlexSiblingsOfNode,
+  releaseRetiredCodeLayerDocument,
   removeCodeLayerNodeFromHtml,
   resolveCodeLayerTarget,
   stripEditorOnlyAttributes,
@@ -27,6 +28,23 @@ describe("code-layer projection cache", () => {
     const first = buildCodeLayerProjection(html);
     const second = buildCodeLayerProjection(html);
     expect(second).toBe(first);
+  });
+
+  it("releases a retired document after an editor stops pinning it", () => {
+    clearCodeLayerProjectionCache();
+    const unrelated = "<main><h1>Keep warm</h1></main>";
+    const projection = buildCodeLayerProjection(html);
+    const warm = buildCodeLayerProjection(unrelated);
+    pinCodeLayerDocuments("editor", [{ html }]);
+    releaseRetiredCodeLayerDocument(html);
+    expect(buildCodeLayerProjection(html)).toBe(projection);
+
+    pinCodeLayerDocuments("editor", []);
+    releaseRetiredCodeLayerDocument(html);
+    const rebuilt = buildCodeLayerProjection(html);
+    expect(rebuilt).not.toBe(projection);
+    expect(rebuilt.nodes).toEqual(projection.nodes);
+    expect(buildCodeLayerProjection(unrelated)).toBe(warm);
   });
 
   it("re-projects when the document changes", () => {

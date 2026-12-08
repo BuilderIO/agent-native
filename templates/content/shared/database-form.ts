@@ -4,7 +4,9 @@ import type {
   DocumentPropertySystemRole,
 } from "./api";
 import {
+  isBlockingProperty,
   isComputedPropertyType,
+  type DocumentPropertyOptions,
   type DocumentPropertyType,
 } from "./properties";
 
@@ -13,6 +15,7 @@ export interface ContentDatabaseFormPropertyLike {
     id: string;
     type: DocumentPropertyType;
     systemRole?: DocumentPropertySystemRole | null;
+    options?: DocumentPropertyOptions;
   };
 }
 
@@ -26,7 +29,11 @@ export function contentDatabaseFormQuestions(
       .filter(
         (property) =>
           !property.definition.systemRole &&
-          !isComputedPropertyType(property.definition.type),
+          !isComputedPropertyType(property.definition.type) &&
+          !isBlockingProperty({
+            type: property.definition.type,
+            options: property.definition.options ?? {},
+          }),
       )
       .map((property) => property.definition.id),
   ];

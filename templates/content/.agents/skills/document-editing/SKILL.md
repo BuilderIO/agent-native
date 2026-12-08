@@ -154,7 +154,17 @@ file name or `aliases:` entry matches. `![[file.png]]` embeds an imported
 image, and `![[Note]]` becomes a link. A link nothing matches stays greyed as
 `/wiki/<name>` and is noted as `wiki-link-not-in-content`; a name that two
 existing pages share is noted as `wiki-link-ambiguous`, naming both. Markdown
-export writes a greyed link back as `[[Name]]`.
+export writes a greyed link back as `[[Name]]`. A greyed link connects by
+itself when a page answering to its name arrives in the space (created,
+imported, renamed into it, or named with `set-page-names`), in the pages the
+caller can edit, unless more than one page answers to that name.
+
+For Markdown you write yourself from a wiki-linked notes app, pass
+`wikiLinks: true` to `create-document` or `edit-document` for the same
+handling, and `names` to `create-document` for the file name (without `.md`)
+and aliases the page answers to. `set-page-names` sets those names on a page
+already in Content. Leave `wikiLinks` off for other writes: `[[ ]]` then stays
+literal text.
 
 Pass an
 `idempotencyKey` on every apply, and reuse it only to retry the same files,
@@ -335,8 +345,8 @@ pnpm action update-document --id abc123 --description "Stable guidance for what 
 ```
 
 A page in Trash refuses `update-document` (except a favorite toggle),
-`restore-document-version` and a Blocks value set with `set-document-property`,
-with `DOCUMENT_NOT_FOUND`, like `edit-document`.
+`restore-document-version`, `name-document-version` and a Blocks value set
+with `set-document-property`, with `DOCUMENT_NOT_FOUND`, like `edit-document`.
 
 ### Suggested edits
 
@@ -349,9 +359,10 @@ match the page's current text exactly once. Content builds the tracked change
 and anchor server-side; the page stays unchanged until a reviewer accepts.
 The action separates disjoint punctuation and word changes into independent
 review edits. Its result gives the first `suggestionId`, all `suggestionIds`,
-and a `proposalId`. To add another
-find/replace call to that proposal, pass its `proposalId`, the same `summary`,
-and a fresh `idempotencyKey`. Retry the same call with its original key.
+a `proposalId`, and the review's `summary` (Content writes one when you leave
+it out). To add another find/replace call to that review, pass its
+`proposalId`, that `summary` unchanged, and a fresh `idempotencyKey`; each
+edit's card names its own change. Retry the same call with its original key.
 An unchanged replacement creates no suggestion and reports an error.
 Inside tables, callouts, toggles, and columns, suggest text: edit a cell, or
 edit or add a paragraph in a callout, toggle, or column. Keep each `find`
@@ -386,7 +397,11 @@ suggestions leave the Page unchanged and drop out of review. Call
 `baseRevision` as `observedBase`. An accept that fails with `suggestion_stale`
 didn't land because the text around it changed; the Page is unchanged and the
 suggestion stays pending, so tell the user which suggestion it was instead of
-counting it as accepted. Suggested edits are
+counting it as accepted. To undo an accept the user asks to take back, call
+`reopen-resource-suggestion` with a fresh idempotency key: it puts the old
+words back and makes the suggestion pending again, or fails with
+`suggestion_stale`, changing nothing, when those words were edited since.
+Suggested edits are
 unavailable for local-file, source-owned, externally linked, or trashed Pages,
 Collection Pages, Pages with inline databases, and collection-item Pages without
 an accessible primary Blocks field.
@@ -421,8 +436,9 @@ pnpm action delete-document --id abc123 \
 ```
 
 Before those 30 days pass, restore the receipt's `trashRootId` with its
-`trashedAt` (also listed by `list-content-trash`), or permanently delete it
-sooner, only after it is in Trash:
+`trashedAt` (also listed by `list-content-trash`). Inside Content, you can also
+permanently delete it sooner, only after it is in Trash; permanent deletion and
+purges aren't offered over MCP:
 
 ```bash
 pnpm action restore-document --id abc123 \
@@ -530,7 +546,8 @@ To act once per change, key on the change ID, not the generation. `get-document`
 
 ### refresh-list
 
-Trigger the UI to refresh the document list.
+Trigger the UI to refresh the document list. Only Content's own agent has it;
+it isn't offered over MCP.
 
 ```bash
 pnpm action refresh-list
@@ -847,7 +864,10 @@ failures stop the run.
 | "Add this Analytics chart"   | `capture-analytics-chart --documentId ... --link ...`, then `edit-document` with the tag       |
 | "Pin this Design screen"     | `capture-design-screen --documentId ... --link ...`, then `edit-document` with the tag         |
 | "What links to this page?"   | `list-backlinks --documentId ...` lists the pages you can open that link to or mention it     |
+| "This note was also called…" | `set-page-names --id ... --names '["Old file name","Alias"]'` so `[[Old file name]]` links  |
 | "Show me the document tree"  | `list-documents`                                                                              |
+| "Name this version"          | `name-document-version --documentId ... --name "Week of Nov 17"`                              |
+| "What changed since then?"   | `compare-document-versions --documentId ... --fromVersionName "Week of Nov 17"`               |
 
 Always run `refresh-list` after any create, update, or delete operation.
 

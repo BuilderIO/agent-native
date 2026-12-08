@@ -120,6 +120,38 @@ const messages = (container: HTMLElement) =>
   }));
 
 describe("voice chat transcripts in AgentKitChat", () => {
+  it("renders and persists a written voice reply as a code block and table", async () => {
+    const threadId = "thread-voice-written";
+    const { container, saved } = await mountChat(threadId);
+    const code = JSON.stringify({ id: "q".repeat(400) }, null, 2);
+    const markdown = [
+      "```json",
+      code,
+      "```",
+      "",
+      "| Field | Meaning |",
+      "| --- | --- |",
+      "| id | Identifier |",
+      "",
+    ].join("\n");
+    await publish(threadId, {
+      id: "written-answer",
+      role: "assistant",
+      text: markdown,
+      format: "markdown",
+    });
+    expect(container.querySelector("pre code")?.textContent.trim()).toBe(code);
+    expect(container.querySelector("table td")?.textContent).toBe("id");
+    expect(saved.at(-1)?.messages).toEqual([
+      expect.objectContaining({
+        id: "written-answer",
+        role: "assistant",
+        status: "complete",
+        parts: [{ type: "text", text: markdown, format: "markdown" }],
+      }),
+    ]);
+  });
+
   it("streams both sides into the transcript and finalizes them in place", async () => {
     const threadId = "thread-voice-stream";
     const { container, saved } = await mountChat(threadId);

@@ -261,6 +261,7 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "search-automation-accounts": "automation",
   "get-usage-alerts": "automation",
   "manage-usage-alert": "automation",
+  "archive-notification": "automation",
   "get-usage-metrics": "automation",
   "get-usage-insights": "automation",
   "get-usage-run": "automation",
@@ -273,6 +274,8 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "context-pin": "contextXray",
   "context-evict": "contextXray",
   "context-restore": "contextXray",
+  "context-leave-out-list": "contextXray",
+  "context-leave-out-set": "contextXray",
   "context-report": "contextXray",
   "context-compact": "contextXray",
   "context-compaction-get": "contextXray",
@@ -353,6 +356,7 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "list-resource-suggestions": "review",
   "get-resource-suggestion": "review",
   "decide-resource-suggestion": "review",
+  "reopen-resource-suggestion": "review",
 };
 
 interface FrameworkGrouped {

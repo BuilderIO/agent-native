@@ -2,6 +2,7 @@ import { isMcpReadOnlyTool } from "../action-call-classification.js";
 import {
   ACTION_EXECUTION_KEY,
   isActionDefinitionError,
+  isMcpScriptApprovalContract,
   isMcpScriptWriteContract,
   namedActionDefinitionError,
   validateSearchHints,
@@ -105,6 +106,9 @@ export function preserveActionFlags(
   ) {
     out.mcpScript = "write";
     out.mcpScriptWrite = entry.mcpScriptWrite;
+    if (isMcpScriptApprovalContract(entry.mcpScriptApproval)) {
+      out.mcpScriptApproval = entry.mcpScriptApproval;
+    }
   }
   const outputContract = entry.mcpOutputContract;
   if (

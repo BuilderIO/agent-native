@@ -319,21 +319,3 @@ export interface ContentFormMediaLink {
   src: string;
   url: string;
 }
-
-export function withContentFormMediaLinks(
-  content: string,
-  links: readonly ContentFormMediaLink[],
-): string {
-  if (links.length === 0) return content;
-  const urls = new Map(links.map((link) => [link.src, link.url]));
-  const doc = nfmToDoc(content);
-  const replaced: PMNode[] = [];
-  walk(doc, (node) => {
-    const src = mediaSrc(node);
-    const url = src === null ? undefined : urls.get(src);
-    if (url === undefined) return;
-    node.attrs = { ...node.attrs, src: url };
-    replaced.push(node);
-  });
-  return replaced.length > 0 ? docToNfm(doc) : content;
-}

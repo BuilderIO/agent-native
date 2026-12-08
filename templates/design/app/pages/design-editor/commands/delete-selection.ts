@@ -1,3 +1,4 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { FrameBounds } from "@shared/canvas-math";
 import {
   buildCodeLayerProjection,
@@ -13,7 +14,6 @@ import {
 import { pruneDeletedNativeEffects } from "@shared/native-effect-pruning";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -34,7 +34,6 @@ import {
 } from "@/pages/design-editor/code-layer-state";
 import type {
   LiveScreenSnapshot,
-  ResponsiveEditScope,
   SelectedCanvasLayerSnapshot,
 } from "@/pages/design-editor/command-types";
 import { runRepeatItemEdit } from "@/pages/design-editor/commands/repeat-item-edit";
@@ -42,7 +41,6 @@ import {
   captureYjsUndoStackTop,
   stampYjsUndoSelection,
 } from "@/pages/design-editor/history";
-import { applyScopedVisualStyleEdit } from "@/pages/design-editor/pending-edits";
 import { removeElementFromHtml } from "@/pages/design-editor/text-edit-utils";
 import type { DesignFile } from "@/pages/design-editor/types";
 
@@ -56,8 +54,6 @@ export interface DeleteSelectionArgs {
     nodeId: string,
     edit: LinkedComponentEdit,
   ) => void;
-  activeBreakpointUpperBoundPx: number | null;
-  activeBreakpointWidthStateRef: RefObject<number | undefined>;
   activeCanvasSourceType: "inline" | "localhost" | "fusion";
   activeFile: DesignFile | undefined;
   boardFileId?: string | null;
@@ -141,7 +137,6 @@ export interface DeleteSelectionArgs {
       removed?: true;
     },
   ) => void;
-  responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   selectedElement: ElementInfo | null;
   selectedLayerIdsState: string[];
   selectionHasLockedLayer?: () => boolean;
@@ -149,7 +144,6 @@ export interface DeleteSelectionArgs {
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setSelectedLayerIdsState: Dispatch<SetStateAction<string[]>>;
   t: (key: string, options?: Record<string, unknown>) => string;
-  syncLiveScreenSnapshotPreview: (screenId: string, html: string) => void;
   undoManagerRef: RefObject<Y.UndoManager | null>;
   updateLiveScreenSnapshotContent: (
     screenId: string,
@@ -161,8 +155,6 @@ export interface DeleteSelectionArgs {
 
 export function runDeleteSelection({
   applyLinkedComponentEdit,
-  activeBreakpointUpperBoundPx,
-  activeBreakpointWidthStateRef,
   activeCanvasSourceType,
   activeFile,
   boardFileId,
@@ -180,14 +172,12 @@ export function runDeleteSelection({
   getSelectedLayerSnapshots,
   liveScreenSnapshotsById,
   recordPendingLiveStructureEdit,
-  responsiveEditScopeRef,
   selectedElement,
   selectedLayerIdsState,
   selectionHasLockedLayer,
   setOverviewSelectedScreenIds,
   setSelectedElement,
   setSelectedLayerIdsState,
-  syncLiveScreenSnapshotPreview,
   t,
   undoManagerRef,
   updateLiveScreenSnapshotContent,
@@ -300,22 +290,13 @@ export function runDeleteSelection({
     return [{ fileId: candidate.fileId, node, root }];
   });
   if (targets.some((target) => target.root)) {
-    const lowerBoundPx =
-      responsiveEditScopeRef.current === "only"
-        ? (activeBreakpointWidthStateRef.current ?? null)
-        : null;
-    const scoped =
-      activeBreakpointUpperBoundPx !== null || lowerBoundPx !== null;
     const message =
       activeCanvasSourceType !== "inline"
         ? "designEditor.componentInstances.linkedEditSourceUnsupported"
-        : scoped
-          ? "designEditor.componentInstances.linkedEditScopeUnsupported"
-          : "designEditor.componentInstances.linkedStructureUnsupported";
+        : "designEditor.componentInstances.linkedStructureUnsupported";
     const first = targets[0]!;
     if (
       activeCanvasSourceType === "inline" &&
-      !scoped &&
       !unresolvedTarget &&
       applyLinkedComponentEdit &&
       targets.length === 1 &&
@@ -390,7 +371,6 @@ export function runDeleteSelection({
     }
     if (
       activeCanvasSourceType === "inline" &&
-      !scoped &&
       !unresolvedTarget &&
       applyLinkedComponentEdit &&
       first.root?.dataAttributes[COMPONENT_ID_ATTR] &&
@@ -419,7 +399,6 @@ export function runDeleteSelection({
     }
     if (
       activeCanvasSourceType !== "inline" ||
-      scoped ||
       !applyLinkedComponentEdit ||
       unresolvedTarget ||
       targets.some(
@@ -428,7 +407,7 @@ export function runDeleteSelection({
           !target.node.dataAttributes["data-agent-native-node-id"],
       )
     ) {
-      toast.error(t(message));
+      toast.add({ type: "error", title: t(message) });
       return;
     }
     applyLinkedComponentEdit(
@@ -478,13 +457,14 @@ export function runDeleteSelection({
         operation: "remove",
         reason: edit.reason,
       });
-      toast.error(
-        t(
+      toast.add({
+        type: "error",
+        title: t(
           edit.refusal === "no-item"
             ? "designEditor.toasts.repeatRowPickOnCanvas"
             : "designEditor.toasts.repeatListNotEditable",
         ),
-      );
+      });
       return;
     }
   }
@@ -623,42 +603,7 @@ export function runDeleteSelection({
       const removedSelectors: string[] = [];
       const removedPendingMediaNodeIds = new Set<string>();
       const formerParentAttrIds = new Set<string>();
-      // Item 7b — while a breakpoint is the active edit target, Delete
-      // must not structurally remove the element (that would remove it at
-      // EVERY width, defeating the point of scoping). Instead it writes a
-      // display:none override scoped to the active breakpoint's upper
-      // bound, through the exact same planBreakpointStyleWrite routing
-      // regular style edits use (applyScopedVisualStyleEdit / see
-      // commitVisualStyles' matching upperBoundPx-gated branch above).
-      // Only file.id === activeFile?.id can be the breakpoint-scoped
-      // target — activeBreakpointUpperBoundPx describes the ACTIVE
-      // screen's viewport scope, not other files' — so a multi-screen
-      // overview selection spanning other screens still deletes those
-      // structurally.
-      const useBreakpointScopedDelete =
-        activeBreakpointWidthStateRef.current !== undefined &&
-        file.id === activeFile?.id &&
-        activeBreakpointUpperBoundPx != null;
       for (const node of nodes) {
-        if (useBreakpointScopedDelete) {
-          const nodeId =
-            node.dataAttributes["data-agent-native-node-id"] ?? node.id;
-          const patch = applyScopedVisualStyleEdit({
-            content,
-            target: { nodeId },
-            property: "display",
-            value: "none",
-            source,
-            upperBoundPx: activeBreakpointUpperBoundPx,
-            lowerBoundPx:
-              responsiveEditScopeRef.current === "only"
-                ? activeBreakpointWidthStateRef.current
-                : null,
-          });
-          if (patch.result.status !== "applied") continue;
-          content = patch.content;
-          continue;
-        }
         const span = node.source;
         if (
           !span ||
@@ -688,23 +633,16 @@ export function runDeleteSelection({
         if (selector) removedSelectors.push(selector);
       }
       if (content === originalContent) continue;
-      if (!useBreakpointScopedDelete) {
-        content = pruneDeletedNativeEffects(
-          originalContent,
-          removeEmptyGeneratedGroupWrappers(content, formerParentAttrIds),
-        );
-      }
+      content = pruneDeletedNativeEffects(
+        originalContent,
+        removeEmptyGeneratedGroupWrappers(content, formerParentAttrIds),
+      );
       let publicationAccepted = false;
       if (liveSnapshot) {
-        const updated = updateLiveScreenSnapshotContent(file.id, content);
-        publicationAccepted = updated;
-        if (updated && useBreakpointScopedDelete) {
-          syncLiveScreenSnapshotPreview(file.id, content);
-        }
+        publicationAccepted = updateLiveScreenSnapshotContent(file.id, content);
       } else {
         const publication = applyFileContentUpdate(file.id, content, {
           refreshPreview: false,
-          forcePreviewFullDocument: useBreakpointScopedDelete,
         });
         publicationAccepted = publication.status === "accepted";
       }
@@ -715,7 +653,7 @@ export function runDeleteSelection({
         continue;
       }
       didDelete = true;
-      if (file.id === activeFile.id && !useBreakpointScopedDelete) {
+      if (file.id === activeFile.id) {
         activeRuntimeSelectors.push(...removedSelectors);
         shouldDeleteActiveLiveDom = true;
       }
@@ -780,68 +718,6 @@ export function runDeleteSelection({
       : { kind: "design-file" as const, fileId: activeFile.id }
     : undefined;
   const baseContent = activeLiveSnapshot?.html ?? getFreshActiveContent();
-  // Item 7b — same breakpoint-scoped display:none routing as the
-  // multi-layer-snapshot branch above, for the single-runtime-selected-
-  // element fallback path (e.g. single-screen canvas click-select with no
-  // layers-panel snapshot).
-  if (
-    activeBreakpointWidthStateRef.current !== undefined &&
-    activeBreakpointUpperBoundPx != null
-  ) {
-    const projection = buildCodeLayerProjection(baseContent, {
-      ...(source ? { source } : {}),
-    });
-    const targetNode = resolveCodeLayerNodeFromElementInfo(
-      projection,
-      selectedElement,
-    );
-    const nodeId =
-      targetNode?.dataAttributes["data-agent-native-node-id"] ??
-      targetNode?.id ??
-      selectedElement.sourceId;
-    const patch = nodeId
-      ? applyScopedVisualStyleEdit({
-          content: baseContent,
-          target: { nodeId },
-          property: "display",
-          value: "none",
-          ...(source ? { source } : {}),
-          upperBoundPx: activeBreakpointUpperBoundPx,
-          lowerBoundPx:
-            responsiveEditScopeRef.current === "only"
-              ? activeBreakpointWidthStateRef.current
-              : null,
-        })
-      : null;
-    if (patch && patch.result.status === "applied") {
-      let publicationAccepted = false;
-      if (activeLiveSnapshot) {
-        publicationAccepted = updateLiveScreenSnapshotContent(
-          activeFile.id,
-          patch.content,
-        );
-        if (publicationAccepted)
-          syncLiveScreenSnapshotPreview(activeFile.id, patch.content);
-      } else {
-        publicationAccepted =
-          applyLocalContentUpdate(patch.content, {
-            refreshPreview: false,
-            forcePreviewFullDocument: true,
-          }).status === "accepted";
-      }
-      if (!publicationAccepted) return;
-      if (!activeLiveSnapshot) {
-        stampYjsUndoSelection(
-          undoManagerRef.current,
-          undoStackTopBeforeDelete,
-          selectionBeforeDelete,
-        );
-      }
-      setSelectedElement(null);
-      setSelectedLayerIdsState([]);
-    }
-    return;
-  }
   const removedContent = removeElementFromHtml(
     baseContent,
     selectedElement.selector,

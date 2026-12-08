@@ -331,6 +331,8 @@ export function HeaderBar() {
 
 Ícone de sino com selo de não lido. Clicar abre uma lista suspensa de notificações recentes. Usa tokens semânticos shadcn e se adapta ao tema claro/escuro do modelo de host.
 
+Para um menu lateral, passe `variant="sidebar"` para uma linha de largura total com a contagem de não lidas, e `collapsed` para a barra lateral recolhida que mostra só o ícone. Dispensar uma notificação a arquiva em vez de excluí-la.
+
 Passe `browserNotifications` para também disparar pop-ups do sistema `new Notification(...)` para cada novo item não lido - útil quando a guia do usuário está em segundo plano. A lista suspensa exibe um prompt "Ativar" até que o usuário conceda permissão; duplicatas são evitadas por ID por meio do campo Notificação `tag`.
 
 ## Ferramentas do agente {#agent-tools}
@@ -341,6 +343,8 @@ Uma única ferramenta `manage-notifications` é registrada em cada modelo. O par
 | ------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | `send` | `severity` (obrigatório), `title` (obrigatório), `body`, `metadataJson`, `channels` | Enviar uma notificação para a caixa de entrada do usuário e canais cadastrados |
 | `list` | `unreadOnly`, `limit` (máx. 200, padrão 20)                                         | Listar notificações recentes por contexto                                      |
+
+Para arquivar uma notificação, chame a ação `archive-notification` com um `id` de `list`. O menu de notificações usa a mesma ação quando alguém dispensa uma, e a notificação é mantida, não excluída.
 
 Automações (veja [Automations](/docs/automations)) podem chamar `manage-notifications` com `action=send` em seu corpo — este é o padrão canônico para transformar um evento externo em um alerta visível ao usuário.
 

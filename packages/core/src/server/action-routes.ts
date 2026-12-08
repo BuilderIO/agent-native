@@ -25,6 +25,7 @@ import {
   isActionContractError,
   isActionExposedToExternalAgents,
   isAgentActionStopError,
+  isAuthoredActionError,
   failedCallEmitsChange,
   recordInvalidActionCall,
   preparedCallArguments,
@@ -69,6 +70,7 @@ import {
   ACTION_CHANGE_MARKER_HEADER,
 } from "../shared/action-change-marker-header.js";
 import {
+  ACTION_EXECUTION_FAILED_ERROR_CODE,
   LLM_PROVIDER_MISSING_ERROR_CODE,
   LLM_PROVIDER_MISSING_STATUS,
   UI_CAPABILITY_REQUIRED_ERROR_CODE,
@@ -178,6 +180,7 @@ import {
   registerAuthPublicPaths,
 } from "./auth.js";
 import { getH3App } from "./framework-request-handler.js";
+import { ensureActionEntryLoaded } from "./lazy-actions.js";
 import { isDirectLoopbackRequest } from "./loopback.js";
 import {
   getVerifiedMcpCredentialFromEvent,
@@ -841,6 +844,7 @@ function mountActionRoutesInternal(
       handler: defineEventHandler(async (event) => {
         const requestAuthenticationStartedAtMs = Date.now();
         setHttpRequestTelemetryActionName(event, name, routeTemplate);
+        await ensureActionEntryLoaded(entry);
         const reqMethod = getMethod(event);
         const effectiveMethod =
           reqMethod === "HEAD" && method === "GET" ? "GET" : reqMethod;
@@ -862,7 +866,7 @@ function mountActionRoutesInternal(
         setResponseHeader(
           event,
           "Access-Control-Expose-Headers",
-          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
+          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
         );
 
         const isFrontendMutation =
@@ -1864,9 +1868,11 @@ function mountActionRoutesInternal(
                 );
               }
               const msg = err?.message ?? String(err);
+              const authoredRefusal = isAuthoredActionError(err);
               const pgNulByteError = isPgInvalidNulByteError(err);
               const isValidationError =
-                msg.startsWith("Invalid action parameters") || pgNulByteError;
+                !authoredRefusal &&
+                (msg.startsWith("Invalid action parameters") || pgNulByteError);
               const explicitStatus =
                 typeof err?.statusCode === "number"
                   ? err.statusCode
@@ -1959,6 +1965,13 @@ function mountActionRoutesInternal(
                   isActionContractError(err) ||
                   isAgentActionStopError(err) ||
                   markedExpected;
+                if (authoredRefusal && status >= 400 && status < 500) {
+                  setResponseHeader(
+                    event,
+                    "X-Agent-Native-Action-Message",
+                    "1",
+                  );
+                }
                 const errorCode =
                   typeof err?.errorCode === "string" && err.errorCode.length > 0
                     ? err.errorCode
@@ -2010,7 +2023,7 @@ function mountActionRoutesInternal(
               });
               return {
                 error: "Internal server error",
-                errorCode: "action_execution_failed",
+                errorCode: ACTION_EXECUTION_FAILED_ERROR_CODE,
               };
             }
           },

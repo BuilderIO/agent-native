@@ -1,5 +1,6 @@
 import { callAction } from "@agent-native/core/client/hooks";
 import {
+  startTransition,
   useCallback,
   useEffect,
   useMemo,
@@ -8,12 +9,19 @@ import {
   useState,
 } from "react";
 
+import { takeWarmSource } from "@/lib/design-open-prefetch";
+import { trackSourceDownload } from "@/lib/source-download-progress";
+
 import {
   createSourceDependencyIndex,
   scheduleSourceDependencies,
   sourceDependencyIds,
 } from "./source-dependencies";
-import { SourceHydration, type SourceHydrationFile } from "./source-hydration";
+import {
+  admitInView,
+  SourceHydration,
+  type SourceHydrationFile,
+} from "./source-hydration";
 
 interface SourceReadResult {
   files: Array<{ id: string; content: string; updatedAt: string }>;
@@ -32,8 +40,10 @@ export function useDesignSourceHydration(
   pinnedIds: ReadonlySet<string>,
   dirtyIds: ReadonlySet<string>,
   previewIds: readonly string[] = NO_PREVIEWS,
+  inViewIds: readonly string[] = NO_PREVIEWS,
 ) {
-  const [revision, changed] = useReducer((value: number) => value + 1, 0);
+  const [revision, bumpRevision] = useReducer((value: number) => value + 1, 0);
+  const changed = useCallback(() => startTransition(bumpRevision), []);
   const [loader, setLoader] = useState<SourceHydration | null>(null);
 
   useEffect(() => {
@@ -42,10 +52,19 @@ export function useDesignSourceHydration(
       return;
     }
     const next = new SourceHydration(async (fileId, signal) => {
+      const warmed = await takeWarmSource(designId, fileId)?.catch(
+        // coercion-ok: a failed warm read falls through to the real read below.
+        () => undefined,
+      );
+      if (warmed) return warmed;
       const result = await callAction<SourceReadResult>(
         "get-design",
         { id: designId, fileId },
-        { method: "GET", signal },
+        {
+          method: "GET",
+          signal,
+          onResponse: (response) => trackSourceDownload(fileId, response),
+        },
       );
       const file = result.files.find((entry) => entry.id === fileId);
       if (!file || typeof file.content !== "string") {
@@ -55,7 +74,7 @@ export function useDesignSourceHydration(
     }, changed);
     setLoader(next);
     return () => next.dispose();
-  }, [designId]);
+  }, [changed, designId]);
 
   useEffect(() => {
     loader?.setDirty(dirtyIds);
@@ -180,9 +199,16 @@ export function useDesignSourceHydration(
       dependencyIndex,
     );
     const ids = scheduled.ids.filter((id) => !demanded.has(id));
+    const wantedRank = new Map(ids.map((id, index) => [id, index]));
     const upcoming = {
       pinned: demandPinned,
-      wantedRank: new Map(ids.map((id, index) => [id, index])),
+      wantedRank,
+      inView: admitInView(
+        inViewIds,
+        wantedRank,
+        demandPinned,
+        scheduled.idsByRoot,
+      ),
       files: new Map(files.map((file) => [file.id, file])),
     };
     // A preview the budget cannot reach, or one whose dependencies it cannot,
@@ -201,6 +227,7 @@ export function useDesignSourceHydration(
     dependencies,
     dependencyIndex,
     files,
+    inViewIds,
     loader,
     previewIds,
     revision,
@@ -214,8 +241,13 @@ export function useDesignSourceHydration(
     [dependencies, previews],
   );
   useEffect(() => {
-    loader?.setDemand(demandPinned, previews.ids);
-  }, [demandPinned, loader, previews.ids]);
+    loader?.setDemand(
+      demandPinned,
+      previews.ids,
+      inViewIds,
+      previews.idsByRoot,
+    );
+  }, [demandPinned, inViewIds, loader, previews.ids, previews.idsByRoot]);
   useEffect(() => {
     if (!loader) return;
     const requestable = (id: string) => {

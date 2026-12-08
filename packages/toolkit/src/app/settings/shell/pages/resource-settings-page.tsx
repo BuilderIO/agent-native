@@ -44,7 +44,6 @@ import {
   useState,
   type ComponentProps,
 } from "react";
-import { toast } from "sonner";
 
 import { uploadedSkillSlug } from "../../../../skill-upload.js";
 import { PromptComposer } from "../../../chat/index.js";
@@ -55,6 +54,7 @@ import {
   requestSkillFromAgent,
   ResourcesPanel,
 } from "../../../resources/index.js";
+import { toast } from "../../../shared/toast.js";
 
 /** Filled by the panel with a function that opens a resource in its editor. */
 export type OpenResourceRef = { current: ((id: string) => void) | null };

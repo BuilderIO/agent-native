@@ -7,12 +7,14 @@ import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
 import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
+import { contentRulesMessagesByLocale } from "./content-rules-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
 import {
   discussionMessages,
   discussionMessagesByLocale,
 } from "./discussion-messages";
 import { formCanvasMessagesByLocale } from "./form-canvas-messages";
+import { formInlineMessagesByLocale } from "./form-inline-messages";
 import { formShareMessagesByLocale } from "./form-share-messages";
 import { importMessagesByLocale } from "./import-messages";
 import { linkCardMessagesByLocale } from "./link-card-messages";
@@ -21,6 +23,37 @@ import { trashMessagesByLocale } from "./trash-messages";
 import { trashRetentionMessagesByLocale } from "./trash-retention-messages";
 
 const databaseMessages = {
+  subItems: "Sub-items",
+  subItemsParentColumnName: "Parent",
+  addSubItem: "Add sub-item",
+  newSubItemTitle: "New sub-item title",
+  openSubItemsOf: "Show sub-items of {{title}}",
+  closeSubItemsOf: "Hide sub-items of {{title}}",
+  subItemsContextRow: "Shown because a sub-item matches",
+  failedToAddSubItem: "Couldn’t add the sub-item",
+  subItemAddedAtTopLevel: "The row was added, but not as a sub-item",
+  subItemLoop:
+    "A row can't be nested under itself or under one of its own sub-items.",
+  subItemOneParent: "A row can have only one parent.",
+  failedToTurnOnSubItems: "Couldn’t turn on sub-items",
+  searchForAParent: "Search for a parent",
+  removeParent: "Remove parent",
+  dependencies: "Dependencies",
+  dependenciesBlockedByColumnName: "Blocked by",
+  dependenciesBlockingColumnName: "Blocking",
+  dependencyLoop:
+    "A row can't be blocked by itself, or by a row it already blocks directly or through other rows.",
+  dependencyRowNotEditable:
+    "You can’t edit one of those rows, so its Blocked by can’t change.",
+  dependencyChanged: "Those rows changed while this was saving. Try again.",
+  failedToTurnOnDependencies: "Couldn’t turn on Dependencies",
+  turnOffDependenciesQuestion: "Turn off Dependencies?",
+  turnOffDependenciesDescription:
+    "This deletes the Blocked by and Blocking columns and every link in them. It can’t be undone.",
+  turnOff: "Turn off",
+  failedToTurnOffDependencies: "Couldn’t turn off Dependencies",
+  searchForABlocker: "Search for a row that blocks these",
+  clearBlockedBy: "Clear Blocked by",
   githubLinkTitle: "Link a GitHub folder",
   githubNewCollectionTitle: "New collection from a GitHub folder",
   githubLinkDescription:
@@ -1331,6 +1364,8 @@ const editorToolbarMessages = {
   pageBreadcrumb: "Page breadcrumb",
   pin: "Pin",
   unpin: "Unpin",
+  fullWidth: "Full width",
+  fullWidthUpdateFailed: "Couldn't change the page width.",
   printDialogOpened: "Print dialog opened",
   printDialogOpenedDescription: "Choose Save as PDF to finish the export.",
   pulledFromNotion: "Pulled from Notion.",
@@ -1537,6 +1572,13 @@ const localFilesMessages = {
   lastSync: "Last sync",
   localFolders: "Folders",
   mainFolder: "Main folder",
+  localWorkingCopies: "Local working copies",
+  workingCopyAdded: "Added {{time}}",
+  workingCopyUnavailable: "Working copy no longer available",
+  workingCopyMediaUnavailable:
+    "Images and media can't be added to a working copy page.",
+  workingCopyLocalMediaHidden: "Local media isn't shown in a working copy.",
+  workingCopyBlockHidden: "This block isn't shown in a working copy.",
   metaTitle: "Local files - Content",
   noFoldersLinked: "No folders linked",
   previewReady: "Preview ready",
@@ -1677,6 +1719,15 @@ const enUS = {
     labCreativeContext: "Creative Context",
     labCreativeContextDescription:
       "Connect and reuse governed reference context in Content.",
+    labRules: "Rules",
+    labRulesDescription:
+      "Set a collection column automatically when a row is added or another column changes.",
+    labSubItems: "Sub-items",
+    labSubItemsDescription:
+      "Nest a collection’s rows under a parent row in Table and List views, and list each row’s sub-items on its page.",
+    labDependencies: "Dependencies",
+    labDependenciesDescription:
+      "Give a collection Blocked by and Blocking columns, so a row can say which rows it waits on.",
     labSlashAdvancedCode: "Advanced code blocks",
     labSlashAdvancedCodeDescription:
       "Add structured code and code-tabs blocks to the slash menu.",
@@ -1740,6 +1791,11 @@ const enUS = {
     suggestionRejectFailed: "Couldn't reject this suggestion",
     proposalAcceptFailed: "Couldn't accept these suggestions",
     proposalRejectFailed: "Couldn't reject these suggestions",
+    suggestionUndoAcceptFailed: "Couldn't undo accepting this suggestion",
+    suggestionUndoAcceptEdited:
+      "Its words were edited after you accepted it, so it's still accepted. Edit the text back yourself.",
+    suggestionUndoAcceptDecidedAgain:
+      "It was reopened or accepted again since, so it's left as it is.",
     suggestionDecisionReverted:
       "It's back to pending. Anything you typed since is kept.",
     proposalDecisionReverted:
@@ -2046,6 +2102,27 @@ const enUS = {
     historyGroupGitHub: "Synced from GitHub",
     historyGroupOperation: "Operation",
     historyGroupRestore: "Restore",
+    historyGroupNamed: "Named version",
+    historyAllChanges: "All changes",
+    historyCompareIdentical: "This version matches the current page.",
+    historyCompareLabel: "Changes from this version to the current page",
+    historyCompareLoadError: "Could not compare with the current page.",
+    historyCompareTitle: "Title",
+    historyCompareWithCurrent: "Compare with current",
+    historyNameCurrentVersion: "Name current version",
+    historyNameVersion: "Name this version",
+    historyNamedVersions: "Named versions",
+    historyPreview: "Preview",
+    historyRemoveVersionName: "Remove name",
+    historyRenameVersion: "Rename",
+    historySaveVersionName: "Save name",
+    historyVersionNameFailed: "Could not name this version.",
+    historyVersionNameLabel: "Version name",
+    historyVersionNameRemoved: "Name removed.",
+    historyVersionNameTaken:
+      "Another version of this page is already named “{{name}}”.",
+    historyVersionNamed: "Saved as “{{name}}”.",
+    historyViewMode: "Show",
     historyGroupUndo: "Undo",
     historyGroupAgentUndo: "Agent undo",
     historyViewChanges: "View changes",
@@ -2379,6 +2456,8 @@ const enUS = {
     suggestionRemoveText: "Remove “{{text}}”",
     suggestionAddParagraph: "Add paragraph “{{text}}”",
     suggestionRemoveParagraph: "Remove paragraph “{{text}}”",
+    suggestionFormat: "Format “{{text}}”: {{formats}}",
+    suggestionRemoveFormat: "Remove formatting from “{{text}}”: {{formats}}",
     suggestionDetails: "Suggestion details",
     moreActions: "More actions",
     addReaction: "Add reaction",
@@ -2439,6 +2518,7 @@ const enUS = {
     pinned: "Pinned",
     recent: "Recent",
     customizeSidebar: "Customize sidebar",
+    sections: "Sidebar sections",
     noRecentVisits: "No recent visits",
     noPinnedItems: "No pinned items",
     showMore: "Show more",
@@ -2628,7 +2708,9 @@ const enUS = {
   linkCard: linkCardMessagesByLocale["en-US"],
   formCanvas: formCanvasMessagesByLocale["en-US"],
   formShare: formShareMessagesByLocale["en-US"],
+  formInline: formInlineMessagesByLocale["en-US"],
   pageChecks: pageCheckMessagesByLocale["en-US"],
+  contentRules: contentRulesMessagesByLocale["en-US"],
   backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
@@ -2702,7 +2784,9 @@ function mergeMessages(overrides: PartialMessages): Messages {
     linkCard: enUS.linkCard,
     formCanvas: enUS.formCanvas,
     formShare: enUS.formShare,
+    formInline: enUS.formInline,
     pageChecks: enUS.pageChecks,
+    contentRules: enUS.contentRules,
     backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
@@ -3234,7 +3318,9 @@ function mergeMessagesForLocale(
     linkCard: linkCardMessagesByLocale[locale],
     formCanvas: formCanvasMessagesByLocale[locale],
     formShare: formShareMessagesByLocale[locale],
+    formInline: formInlineMessagesByLocale[locale],
     pageChecks: pageCheckMessagesByLocale[locale],
+    contentRules: contentRulesMessagesByLocale[locale],
     backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],

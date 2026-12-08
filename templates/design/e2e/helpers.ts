@@ -13,6 +13,13 @@ import { e2eBaseURL } from "./base-url";
 import { waitForEditorBoot } from "./editor-boot";
 import { FIXTURE_HTML, SEED_TITLE } from "./global-setup";
 
+export const TOAST_SELECTOR = ".toast";
+export const ERROR_TOAST_SELECTOR = `${TOAST_SELECTOR}[data-type="error"]`;
+
+export function toastLocator(page: Page, options?: { error?: boolean }) {
+  return page.locator(options?.error ? ERROR_TOAST_SELECTOR : TOAST_SELECTOR);
+}
+
 export async function readSeedDesignId(): Promise<string> {
   const authDir = process.env.E2E_AUTH_DIR
     ? path.resolve(process.env.E2E_AUTH_DIR)
@@ -490,6 +497,9 @@ export async function expandAllLayers(page: Page): Promise<void> {
     .getByRole("treeitem")
     .first()
     .waitFor();
+  await page
+    .locator(".loading-screen")
+    .waitFor({ state: "hidden", timeout: 30_000 });
   for (let depth = 0; depth < 128; depth += 1) {
     const expand = page.getByRole("button", { name: "Expand layer" }).first();
     if ((await expand.count()) === 0) return;
@@ -525,12 +535,12 @@ const MENU_TOOL_GROUP = {
   Scale: "Move",
   Frame: "Frame",
   Page: "Frame",
-  Rectangle: "Shapes",
-  Line: "Shapes",
-  Arrow: "Shapes",
-  Ellipse: "Shapes",
-  Polygon: "Shapes",
-  Star: "Shapes",
+  Rectangle: "Frame",
+  Line: "Frame",
+  Arrow: "Frame",
+  Ellipse: "Frame",
+  Polygon: "Frame",
+  Star: "Frame",
 } as const;
 export type ToolbarTool = keyof typeof MENU_TOOL_GROUP | "Text";
 
@@ -553,6 +563,7 @@ export async function selectTool(page: Page, tool: ToolbarTool): Promise<void> {
     })
     .click();
   await page.getByRole("menuitem", { name: new RegExp(`^${tool}\\b`) }).click();
+  await expect(page.getByRole("menuitem", { name: tool })).toHaveCount(0);
 }
 
 export async function pickFrameMode(
@@ -580,7 +591,11 @@ export async function openAppMenuSubmenu(
   page: Page,
   submenu: "File" | "Edit" | "View" | "Preferences" | "Help",
 ): Promise<void> {
-  await page.getByRole("button", { name: "More", exact: true }).click();
+  // oracle-change: the app menu trigger is the Agent-Native icon button, not the "More" top-bar button
+  await expect(page.locator(".loading-screen")).toHaveCount(0, {
+    timeout: 45_000,
+  });
+  await page.locator("[data-design-app-menu-trigger]").click();
   await page.getByRole("menuitem", { name: submenu, exact: true }).hover();
 }
 
@@ -590,7 +605,7 @@ export function must<T>(value: T | null | undefined, what: string): T {
 }
 
 export const EDIT_MODE_BUTTON =
-  '[data-design-bottom-toolbar] button[aria-label="Edit"]';
+  '[data-design-bottom-toolbar] button[aria-label="Design"]';
 export const INTERACT_MODE_BUTTON =
   '[data-design-bottom-toolbar] button[aria-label="Interact"]';
 
@@ -673,8 +688,12 @@ export async function openPageOverview(page: Page): Promise<void> {
     await expect(toOverview).toHaveCount(0);
     return;
   }
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("menu")).toHaveCount(0);
+  await expect(async () => {
+    if ((await page.getByRole("menu").count()) > 0) {
+      await page.keyboard.press("Escape");
+    }
+    await expect(page.getByRole("menu")).toHaveCount(0, { timeout: 500 });
+  }).toPass({ timeout: 15_000 });
 }
 
 export async function enterDirectMode(
@@ -776,9 +795,7 @@ export async function enterInteractView(
     "true",
   );
   await expect(
-    page.locator(
-      "[data-design-interact-floating-bar] [data-design-interact-route]",
-    ),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
   // Interact loads the page afresh with only its own bridges, so the preview
   // is a new iframe; the screen still has exactly one.

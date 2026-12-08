@@ -616,6 +616,7 @@ const jaJP = {
     eyebrow: "動く app から始め、agent に進化させます。",
     body: "すべてをカスタマイズできます。",
     firstPartyTitle: "Agent-Native が作成",
+    viewLegacyApps: "旧アプリを表示",
     community:
       "空のアプリから始めたい場合は、フレームワークガイドでゼロから始められます。",
     createYourOwn: "ゼロから始める",
@@ -2665,6 +2666,7 @@ const jaJP = {
     internationalization: "国際化",
     localFileMode: "ローカルファイルモード",
     fileUploads: "ファイルアップロード",
+    stagedUploads: "段階的アップロード",
     deployment: "デプロイ",
     deploymentOverview: "概要",
     deploymentProviders: "ホスティングプロバイダー",

@@ -1,0 +1,200 @@
+import {
+  useActionMutation,
+  useActionQuery,
+} from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import type { PendingChange } from "@shared/pending-changes";
+import { IconX } from "@tabler/icons-react";
+
+import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
+import type { PendingChangesState } from "@/pages/design-editor/use-pending-changes";
+
+export interface BuildMenuProps {
+  designId: string;
+  pending: PendingChangesState;
+  triggerClassName?: string;
+}
+
+function elementTag(html: string): string {
+  return /^<([a-z][a-z0-9-]*)/i.exec(html)?.[1] ?? "";
+}
+
+export function BuildMenu({
+  designId,
+  pending,
+  triggerClassName,
+}: BuildMenuProps) {
+  const t = useT();
+  const reportLimit = useReportAnStudioLimit();
+  const build = useActionMutation("build-frame-changes");
+  const runBuild = () =>
+    build.mutate(
+      { designId },
+      {
+        onSuccess: () =>
+          toast.add({
+            type: "success",
+            title: t("designEditor.build.finished"),
+          }),
+        onError: (error) => {
+          if (!reportLimit(error))
+            toast.add({ type: "error", title: error.message });
+        },
+      },
+    );
+  const batch = useActionQuery("read-build-batch", { designId }).data?.batch;
+  const lastBuild = batch
+    ? {
+        changedFiles: batch.changedFiles,
+        changes: batch.changes,
+        counts: {
+          landed: batch.changes.filter((c) => c.status === "landed").length,
+          missed: batch.changes.filter((c) => c.status === "missed").length,
+          waiting: batch.changes.filter((c) => c.status === "sent").length,
+        },
+      }
+    : null;
+  const statusLabel = {
+    landed: t("designEditor.build.statusLanded"),
+    missed: t("designEditor.build.statusMissed"),
+    sent: t("designEditor.build.statusSent"),
+    unconfirmed: t("designEditor.build.statusFailed"),
+    error: t("designEditor.build.statusFailed"),
+  };
+  const dismiss = (change: PendingChange) => {
+    if (!pending.dismiss(change))
+      toast.add({
+        type: "error",
+        title: t("designEditor.build.cannotDismiss"),
+      });
+  };
+  const label = (change: PendingChange) =>
+    change.property === "text"
+      ? t("designEditor.build.text")
+      : change.property === "add"
+        ? t("designEditor.build.added")
+        : change.property === "remove"
+          ? t("designEditor.build.removed")
+          : change.property;
+  return (
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button
+            size="sm"
+            className={triggerClassName}
+            data-testid="design-build-menu-trigger"
+          />
+        }
+      >
+        {t("designEditor.build.trigger")}
+      </PopoverTrigger>
+      <PopoverPopup
+        align="end"
+        sideOffset={8}
+        className="z-[100010] max-h-80 w-80 overflow-y-auto p-1"
+      >
+        {pending.status === "error" ? (
+          <p className="px-2 py-1.5 text-xs text-destructive" role="alert">
+            {t("designEditor.build.loadError")}
+          </p>
+        ) : null}
+        <ul>
+          {pending.changes.map((change) => (
+            <li
+              key={`${change.frameId}:${change.nodeId}:${change.property}`}
+              className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-xs hover:bg-accent"
+            >
+              <span className="w-16 shrink-0 truncate text-muted-foreground">
+                {label(change)}
+              </span>
+              <span className="min-w-0 flex-1 truncate">
+                {change.property === "add" || change.property === "remove" ? (
+                  elementTag(
+                    change.property === "add" ? change.after : change.before,
+                  )
+                ) : (
+                  <>
+                    <span className="text-muted-foreground line-through">
+                      {change.before}
+                    </span>
+                    {" → "}
+                    {change.after}
+                  </>
+                )}
+              </span>
+              {change.scope === "all-copies" ? null : (
+                <span className="shrink-0 rounded-sm bg-muted px-1 text-muted-foreground">
+                  {t("designEditor.build.justThisOne")}
+                </span>
+              )}
+              <IconButton
+                variant="ghost"
+                color="gray"
+                size="sm"
+                className="shrink-0"
+                aria-label={t("designEditor.build.dismiss")}
+                onClick={() => dismiss(change)}
+              >
+                <IconX aria-hidden="true" />
+              </IconButton>
+            </li>
+          ))}
+        </ul>
+        {pending.truncated ? (
+          <p className="px-2 py-1.5 text-xs text-muted-foreground">
+            {t("designEditor.build.truncated")}
+          </p>
+        ) : null}
+        {lastBuild ? (
+          <div className="border-t border-border px-2 py-1.5 text-xs">
+            <p>
+              {t("designEditor.build.result", {
+                landed: lastBuild.counts.landed,
+                missed: lastBuild.counts.missed,
+                waiting: lastBuild.counts.waiting,
+              })}
+            </p>
+            <p className="text-muted-foreground">
+              {lastBuild.changedFiles
+                ? t("designEditor.build.files", {
+                    files: lastBuild.changedFiles.join(", "),
+                  })
+                : t("designEditor.build.filesUnknown")}
+            </p>
+            <ul className="mt-1">
+              {lastBuild.changes.map((change, index) => (
+                <li
+                  key={`${change.frameId}:${change.file}:${change.property}:${index}`}
+                  className="flex justify-between gap-2"
+                >
+                  <span className="truncate">{change.file}</span>
+                  <span className="shrink-0 text-muted-foreground">
+                    {statusLabel[change.status]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        <div className="flex justify-end border-t border-border p-1 pt-2">
+          <Button
+            size="sm"
+            loading={build.isPending}
+            disabled={pending.changes.length === 0}
+            onClick={runBuild}
+          >
+            {t("designEditor.build.run")}
+          </Button>
+        </div>
+      </PopoverPopup>
+    </Popover>
+  );
+}

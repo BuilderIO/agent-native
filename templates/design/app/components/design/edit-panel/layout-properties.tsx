@@ -1,4 +1,22 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  InspectorField,
+  InspectorGrid,
+} from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { sizingStylePatch } from "@shared/layout-model";
 import {
   IconLayoutGrid,
   IconLink,
@@ -7,19 +25,6 @@ import {
   IconPlus,
 } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
-
-import { Button } from "@/components/ui/button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
 
 import {
   AutoLayoutMatrix,
@@ -36,27 +41,26 @@ import {
   type AutoLayoutSizingAxis,
   type ScrubInputChangeMeta,
 } from "../inspector";
+import { DEFAULT_AUTO_COLUMN_MIN_WIDTH } from "../inspector/AutoLayoutMatrix";
 import { IconLayoutSettings } from "../inspector/design-icons";
 import type { TokenFieldBinding } from "../inspector/TokenScrubInput";
 import type { ElementInfo } from "../types";
 import {
   autoLayoutAlignmentFromStyles,
+  autoLayoutAlignmentStyles,
+  autoLayoutDirectionStyles,
+  flowIsReversed,
   availableSizingForElement,
   commitElementSizeToken,
   commitFixedElementSizes,
   commitElementMinMax,
   commitElementSizing,
-  commitElementSizingForAxes,
-  horizontalToJustify,
   inferElementSizing,
   measuredElementSize,
   isContainerElement,
   marginApplies,
-  isParentFlex,
-  isParentGrid,
   readElementMinMax,
   resolvedPxSize,
-  verticalToAlign,
 } from "./element-classification";
 import {
   deriveLockedAspectSize,
@@ -69,11 +73,6 @@ import { SectionIconButton } from "./inspector-controls";
 import { authoredStyleValue } from "./interaction-state-helpers";
 import { lineGeometryForElement, lineLengthSizes } from "./line-geometry";
 import {
-  INSPECTOR_GRID_ACTION_GUTTER_SPAN,
-  INSPECTOR_GRID_ACTION_PAIR_SPAN,
-  INSPECTOR_GRID_ACTION_SPAN,
-  InspectorGrid,
-  InspectorGridCell,
   PanelSection,
   PropInput,
   PropSelect,
@@ -139,6 +138,16 @@ function elementSizeTokenBinding(
   };
 }
 
+const FLOW_SETTINGS_STYLES = [
+  "justifyContent",
+  "alignItems",
+  "alignContent",
+  "justifyItems",
+  "gridAutoFlow",
+  "gridTemplateColumns",
+  "gridTemplateRows",
+] as const;
+
 export function justifyContentForGapMode(
   gapMode: "auto" | "fixed",
   lastPackedJustify: string,
@@ -151,10 +160,7 @@ export function autoLayoutStylesForFlow(
   currentStyles: Record<string, string> = {},
   isExistingGrid = false,
 ): Record<string, string> {
-  if (flow === "normal") return { display: "block" };
-  if (flow === "vertical") {
-    return { display: "flex", flexDirection: "column", flexWrap: "nowrap" };
-  }
+  if (flow === "freeform" || flow === "block") return { display: "block" };
   if (flow === "grid") {
     if (isExistingGrid) return {};
     const authoredColumns = currentStyles.gridTemplateColumns;
@@ -172,7 +178,13 @@ export function autoLayoutStylesForFlow(
       gridAutoFlow: "row",
     };
   }
-  return { display: "flex", flexDirection: "row", flexWrap: "nowrap" };
+  return {
+    display: "flex",
+    flexDirection: String(currentStyles.flexDirection).includes("column")
+      ? "column"
+      : "row",
+    flexWrap: currentStyles.flexWrap === "wrap" ? "wrap" : "nowrap",
+  };
 }
 
 function splitGridTracks(template: string): string[] {
@@ -194,12 +206,19 @@ function splitGridTracks(template: string): string[] {
   return tracks;
 }
 
+const AUTO_REPEAT_TEMPLATE =
+  /^repeat\(\s*(auto-fit|auto-fill)\s*,\s*minmax\(\s*(\d+(?:\.\d+)?)px\s*,\s*1fr\s*\)\s*\)$/i;
+
 export function parseGridTemplate(template: string): {
   count: number;
   sizing: AutoLayoutGridTrackSizing;
   fixedSize?: number;
 } {
   const normalized = template.trim();
+  const autoRepeat = normalized.match(AUTO_REPEAT_TEMPLATE);
+  if (autoRepeat) {
+    return { count: 1, sizing: "auto", fixedSize: Number(autoRepeat[2]) };
+  }
   const repeat = normalized.match(/^repeat\(\s*(\d+)\s*,\s*(.+)\)$/i);
   const count = repeat
     ? Math.max(1, Number.parseInt(repeat[1], 10))
@@ -221,17 +240,33 @@ export function parseGridTemplate(template: string): {
   return { count, sizing: "custom" };
 }
 
+function finiteOr(value: number | undefined, fallback: number): number {
+  return Math.max(
+    0,
+    value !== undefined && Number.isFinite(value) ? value : fallback,
+  );
+}
+
 export function gridTemplateForTracks(
   count: number,
   sizing: AutoLayoutGridTrackSizing,
   fixedSize: number | undefined,
   authoredTemplate: string | undefined,
 ): string {
-  const safeCount = Math.max(1, Math.round(count));
+  const safeCount = Number.isFinite(count) ? Math.max(1, Math.round(count)) : 1;
   if (sizing === "custom" && authoredTemplate) return authoredTemplate;
+  if (sizing === "auto") {
+    const keyword =
+      authoredTemplate
+        ?.trim()
+        .match(AUTO_REPEAT_TEMPLATE)?.[1]
+        ?.toLowerCase() ?? "auto-fit";
+    const min = finiteOr(fixedSize, DEFAULT_AUTO_COLUMN_MIN_WIDTH);
+    return `repeat(${keyword}, minmax(${min}px, 1fr))`;
+  }
   if (sizing === "hug") return `repeat(${safeCount}, max-content)`;
   if (sizing === "fixed") {
-    return `repeat(${safeCount}, ${Math.max(0, fixedSize ?? 100)}px)`;
+    return `repeat(${safeCount}, ${finiteOr(fixedSize, 100)}px)`;
   }
   return `repeat(${safeCount}, minmax(0, 1fr))`;
 }
@@ -261,11 +296,18 @@ export function gridTemplatePatchForChange(
     );
   };
   if (changed("column") && !skipAxis("column")) {
+    const columnSizing =
+      next.columnSizing === "auto" &&
+      previous?.columnSizing === "auto" &&
+      previous.columns !== next.columns
+        ? "fill"
+        : next.columnSizing;
     patch.gridTemplateColumns = gridTemplateForTracks(
       next.columns,
-      next.columnSizing,
+      columnSizing,
       next.columnSize,
-      next.columnSizing === "custom" && previous?.columns === next.columns
+      (columnSizing === "custom" && previous?.columns === next.columns) ||
+        columnSizing === "auto"
         ? next.columnTemplate
         : undefined,
     );
@@ -315,7 +357,16 @@ function gridAxisValue(
       mixed: true,
     };
   }
-  if (authored) return { ...parseGridTemplate(authored), template: authored };
+  if (authored) {
+    const parsed = parseGridTemplate(authored);
+    if (parsed.sizing === "auto" && computed && !isMixedValue(computed)) {
+      const visibleTracks = splitGridTracks(computed.trim()).filter(
+        (track) => !/^0(?:px)?$/.test(track),
+      );
+      if (visibleTracks.length > 0) parsed.count = visibleTracks.length;
+    }
+    return { ...parsed, template: authored };
+  }
   if (isMixedValue(computed)) {
     return {
       count: 1,
@@ -446,27 +497,31 @@ function FlexContainerControls({
   onStylesChange,
   onDisableAutoLayout,
   onApplyLayoutFlow,
-  showSizingControls,
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
   onDisableAutoLayout?: (nodeId: string) => void;
   onApplyLayoutFlow?: ApplyLayoutFlowHandler;
-  showSizingControls: boolean;
 }) {
   const t = useT();
   const styles = element.computedStyles;
   const marginLabels = marginInspectorLabels(t);
-  const marginProperties = marginValuesForStyles(styles, element.inlineStyles);
   const display = (styles.display || "").toLowerCase();
   const isGrid = element.isGridContainer || display.includes("grid");
   const isFlex = element.isFlexContainer || display.includes("flex");
+  const childLayouts = element.childLayouts;
   const displayMode: AutoLayoutMatrixValue["display"] = isGrid
     ? "grid"
     : isFlex
       ? "flex"
-      : "block";
+      : !childLayouts ||
+          (!childLayouts.looseText &&
+            childLayouts.children.every(
+              (child) => child.position === "absolute",
+            ))
+        ? "freeform"
+        : "block";
   const flowMixed =
     !isGrid &&
     [styles.display, styles.flexDirection, styles.flexWrap].some(isMixedValue);
@@ -490,6 +545,8 @@ function FlexContainerControls({
       ? "columnGap"
       : "rowGap";
   const mainGap = styles[mainGapProperty] || styles.gap || "0";
+  const crossGapProperty =
+    flexDirection === "horizontal" ? "rowGap" : "columnGap";
   const ensureFlex = () => {
     if (!isFlex) onStyleChange("display", "flex");
   };
@@ -530,6 +587,7 @@ function FlexContainerControls({
     alignment: autoLayoutAlignmentFromStyles(
       isGrid ? { ...styles, justifyContent: styles.justifyItems } : styles,
       isGrid ? "horizontal" : flexDirection,
+      !isGrid && flowIsReversed(styles),
     ),
     alignmentMixed: [
       styles.justifyContent,
@@ -543,9 +601,6 @@ function FlexContainerControls({
     padding,
     paddingMixed,
     paddingLinked,
-    margin: marginApplies(element) ? marginProperties.value : undefined,
-    marginMixed: marginProperties.mixed,
-    marginTextValues: marginProperties.textValues,
     childSizing: {
       horizontal: inferElementSizing(element, "horizontal"),
       vertical: inferElementSizing(element, "vertical"),
@@ -554,8 +609,6 @@ function FlexContainerControls({
       horizontal: readElementMinMax(element, "horizontal"),
       vertical: readElementMinMax(element, "vertical"),
     },
-    clipContent: styles.overflow === "hidden",
-    clipContentMixed: isMixedValue(styles.overflow),
     resolvedSize: {
       horizontal: measuredElementSize(element, "horizontal"),
       vertical: measuredElementSize(element, "vertical"),
@@ -566,7 +619,26 @@ function FlexContainerControls({
     },
     display: displayMode,
     flowMixed,
+    crossGap: parseNumericValue(styles[crossGapProperty] || styles.gap || "0"),
+    crossGapMixed: isMixedValue(styles[crossGapProperty]),
+    settings: {
+      styles: Object.fromEntries(
+        FLOW_SETTINGS_STYLES.map((property) => [property, styles[property]]),
+      ),
+      mixed: Object.fromEntries(
+        FLOW_SETTINGS_STYLES.map((property) => [
+          property,
+          isMixedValue(styles[property]),
+        ]),
+      ),
+    },
     spaceBetween: styles.justifyContent === "space-between",
+    mainAxisFilled: Boolean(
+      !isGrid &&
+      childLayouts?.children.some(
+        (child) => Number.parseFloat(child.flexGrow) > 0,
+      ),
+    ),
     grid: isGrid ? gridValueForElement(element) : undefined,
   };
 
@@ -577,11 +649,12 @@ function FlexContainerControls({
         labels={marginLabels}
         onFlowChange={(flow) => {
           const nodeId = element.sourceId ?? element.pendingNodeId;
-          if (flow === "normal" && onDisableAutoLayout && nodeId) {
+          if (flow === "freeform" && onDisableAutoLayout && nodeId) {
             onDisableAutoLayout(nodeId);
             return;
           }
           if (flow === "grid" && isGrid) return;
+          if (flow === "flex" && isFlex && !isGrid) return;
           const patch = autoLayoutStylesForFlow(
             flow,
             { ...styles, ...element.inlineStyles },
@@ -603,15 +676,73 @@ function FlexContainerControls({
         }}
         onDisplayChange={handleDisplayChange}
         onDirectionChange={(direction) => {
-          ensureFlex();
-          onStyleChange(
-            "flexDirection",
-            direction === "vertical" ? "column" : "row",
+          const patch = {
+            ...(isFlex ? {} : { display: "flex" }),
+            ...autoLayoutDirectionStyles(styles, direction),
+          };
+          if (onStylesChange) {
+            onStylesChange(patch);
+            return;
+          }
+          Object.entries(patch).forEach(([property, value]) =>
+            onStyleChange(property, value),
           );
         }}
         onWrapChange={(wrap) => {
           ensureFlex();
           onStyleChange("flexWrap", wrap);
+        }}
+        onDistributeStretch={() => {
+          const container = {
+            justifyContent: "space-between",
+            alignItems: "stretch",
+          };
+          const parent = {
+            display: "flex",
+            flexDirection: flexDirection === "vertical" ? "column" : "row",
+          };
+          const crossAxis =
+            flexDirection === "horizontal" ? "vertical" : "horizontal";
+          const childPatches = new Map<string, Record<string, string | null>>();
+          for (const child of element.childLayouts?.children ?? []) {
+            if (!child.nodeId || child.position === "absolute") continue;
+            childPatches.set(
+              child.nodeId,
+              sizingStylePatch(
+                { id: child.nodeId, styles: {} },
+                parent,
+                crossAxis,
+                "fill",
+                0,
+              ),
+            );
+          }
+          if (
+            childPatches.size > 0 &&
+            onApplyLayoutFlow?.(
+              element.sourceId ?? element.pendingNodeId ?? null,
+              container,
+              childPatches,
+            ) !== "unsupported"
+          ) {
+            return;
+          }
+          if (onStylesChange) {
+            onStylesChange(container);
+            return;
+          }
+          Object.entries(container).forEach(([property, value]) =>
+            onStyleChange(property, value),
+          );
+        }}
+        onSettingsChange={(patch) => {
+          if (onStylesChange) {
+            onStylesChange(patch);
+            return;
+          }
+          Object.entries(patch).forEach(([property, value]) =>
+            onStyleChange(property, value),
+          );
         }}
         onGridChange={(nextGrid, meta) => {
           const patch = gridChangePatch(
@@ -628,30 +759,18 @@ function FlexContainerControls({
           );
         }}
         onAlignmentChange={(alignment) => {
-          if (displayMode === "grid") {
-            onStyleChange(
-              "justifyItems",
-              horizontalToJustify(alignment.horizontal),
-            );
-            onStyleChange("alignItems", verticalToAlign(alignment.vertical));
+          const patch = autoLayoutAlignmentStyles(alignment, {
+            display: displayMode === "grid" ? "grid" : "flex",
+            direction: autoLayoutValue.direction,
+            reversed: flowIsReversed(styles),
+          });
+          if (onStylesChange) {
+            onStylesChange(patch);
             return;
           }
-          if (autoLayoutValue.direction === "vertical") {
-            onStyleChange(
-              "alignItems",
-              horizontalToJustify(alignment.horizontal),
-            );
-            onStyleChange(
-              "justifyContent",
-              verticalToAlign(alignment.vertical),
-            );
-            return;
-          }
-          onStyleChange(
-            "justifyContent",
-            horizontalToJustify(alignment.horizontal),
+          Object.entries(patch).forEach(([property, value]) =>
+            onStyleChange(property, value),
           );
-          onStyleChange("alignItems", verticalToAlign(alignment.vertical));
         }}
         onGapChange={(gap, meta, gridGapProperty) =>
           onStyleChange(gridGapProperty ?? mainGapProperty, `${gap}px`, meta)
@@ -682,32 +801,6 @@ function FlexContainerControls({
           // field; eagerly averaging them here would destroy the authored
           // values and create history entries from a display-only action.
         }}
-        onMarginChange={(nextMargin, meta, changedSides) => {
-          const patch = spacingStylesForSides(
-            "margin",
-            nextMargin,
-            changedSides,
-          );
-          const changeMeta =
-            meta &&
-            (meta.relativeDelta !== undefined || meta.relativeExpression)
-              ? { ...meta, relativeDeltaProperties: Object.keys(patch) }
-              : meta;
-          if (onStylesChange) {
-            onStylesChange(patch, changeMeta);
-            return;
-          }
-          Object.entries(patch).forEach(([property, value]) =>
-            onStyleChange(property, value, changeMeta),
-          );
-        }}
-        onClipContentChange={(clipContent) =>
-          onStyleChange("overflow", clipContent ? "hidden" : "visible")
-        }
-        clipContentSupported={
-          element.primitiveKind === "frame" ||
-          element.tagName?.toLowerCase() === "body"
-        }
         onDistribute={
           displayMode === "grid"
             ? undefined
@@ -727,67 +820,6 @@ function FlexContainerControls({
             justifyContentForGapMode(gapMode, lastPackedJustifyRef.current),
           );
         }}
-        availableChildSizing={availableSizingForElement(element)}
-        showSizingControls={showSizingControls}
-        onChildSizingChange={(axis, sizing) => {
-          commitElementSizing(
-            element,
-            axis,
-            sizing,
-            onStyleChange,
-            onStylesChange,
-            onApplyLayoutFlow,
-          );
-        }}
-        onResizeToFit={() =>
-          commitElementSizingForAxes(
-            element,
-            { horizontal: "hug", vertical: "hug" },
-            onStyleChange,
-            onStylesChange,
-            onApplyLayoutFlow,
-          )
-        }
-        onChildSizeChange={(axis, px, meta) =>
-          commitFixedElementSizes(
-            element,
-            { [axis]: px },
-            onStyleChange,
-            onStylesChange,
-            meta,
-          )
-        }
-        sizeTokenBindings={{
-          horizontal: elementSizeTokenBinding(
-            element,
-            "horizontal",
-            (px) =>
-              commitFixedElementSizes(
-                element,
-                { horizontal: px },
-                onStyleChange,
-                onStylesChange,
-              ),
-            onStyleChange,
-            onStylesChange,
-          ),
-          vertical: elementSizeTokenBinding(
-            element,
-            "vertical",
-            (px) =>
-              commitFixedElementSizes(
-                element,
-                { vertical: px },
-                onStyleChange,
-                onStylesChange,
-              ),
-            onStyleChange,
-            onStylesChange,
-          ),
-        }}
-        onChildMinMaxChange={(axis, kind, val, meta) =>
-          commitElementMinMax(axis, kind, val, onStyleChange, meta)
-        }
         showChildLayoutControls
       />
     </div>
@@ -809,7 +841,7 @@ function FlexChildControls({
   }));
 
   return (
-    <div className="design-sidebar-property-group">
+    <div className="flex min-w-0 flex-col gap-1">
       <SubsectionLabel>{t("editPanel.layoutContext.child")}</SubsectionLabel>
       <div className="flex flex-col gap-2">
         <PropInput
@@ -863,7 +895,7 @@ function GridChildControls({
   }));
 
   return (
-    <div className="design-sidebar-property-group">
+    <div className="flex min-w-0 flex-col gap-1">
       <SubsectionLabel>
         {t("editPanel.layoutContext.gridChild")}
       </SubsectionLabel>
@@ -891,7 +923,7 @@ function GridChildControls({
   );
 }
 
-function LayoutAdvancedPopover({
+export function LayoutAdvancedPopover({
   element,
   onStyleChange,
   flexChild,
@@ -912,27 +944,30 @@ function LayoutAdvancedPopover({
   return (
     <Popover>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <PopoverTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label={label}
-              className="size-6 rounded-md text-muted-foreground hover:text-foreground"
-            >
-              <IconLayoutSettings className="size-3.5" />
-            </Button>
-          </PopoverTrigger>
+        <TooltipTrigger
+          render={
+            <PopoverTrigger
+              render={
+                <IconButton
+                  type="button"
+                  variant="ghost"
+                  color="gray"
+                  aria-label={label}
+                />
+              }
+            />
+          }
+        >
+          <IconLayoutSettings />
         </TooltipTrigger>
-        <TooltipContent>{label}</TooltipContent>
+        <TooltipPopup>{label}</TooltipPopup>
       </Tooltip>
-      <PopoverContent
+      <PopoverPopup
         side="left"
         align="end"
         sideOffset={8}
         data-design-chrome-region="right-panel"
-        className="w-72 space-y-3 p-3 !text-[11px]"
+        className="w-72 space-y-3"
       >
         {flexChild ? (
           <FlexChildControls element={element} onStyleChange={onStyleChange} />
@@ -940,8 +975,266 @@ function LayoutAdvancedPopover({
         {gridChild ? (
           <GridChildControls element={element} onStyleChange={onStyleChange} />
         ) : null}
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
+  );
+}
+
+export function LayoutSizeRows({
+  element,
+  onStyleChange,
+  onStylesChange,
+  onApplyLayoutFlow,
+  breakpointOverrideContext,
+}: {
+  element: ElementInfo;
+  onStyleChange: StyleChangeHandler;
+  onStylesChange?: StylesChangeHandler | undefined;
+  onApplyLayoutFlow?: ApplyLayoutFlowHandler | undefined;
+  breakpointOverrideContext?: BreakpointOverrideFieldContext | undefined;
+}) {
+  const t = useT();
+  const availableSizing = availableSizingForElement(element);
+  const aspectLock = useAspectRatioLock(element);
+  const marginLabels = marginInspectorLabels(t);
+  const marginProperties = marginValuesForStyles(
+    element.computedStyles,
+    element.inlineStyles,
+  );
+  const line = lineGeometryForElement(element);
+  const widthSizing = inferElementSizing(element, "horizontal");
+  const heightSizing = inferElementSizing(element, "vertical");
+  const resolvedWidth = measuredElementSize(element, "horizontal");
+  const resolvedHeight = measuredElementSize(element, "vertical");
+  const canLockAspect =
+    widthSizing === "fixed" &&
+    heightSizing === "fixed" &&
+    resolvedWidth != null &&
+    resolvedHeight != null;
+
+  const toggleAspectLock = () => {
+    if (!canLockAspect) return;
+    aspectLock.setLocked(
+      !aspectLock.locked,
+      resolvedHeight > 0 ? resolvedWidth / resolvedHeight : undefined,
+    );
+  };
+
+  const lockedPairPx =
+    (changed: "width" | "height") =>
+    (px: number): number | undefined =>
+      aspectLock.locked && canLockAspect && aspectLock.ratio
+        ? deriveLockedAspectSize(changed, px, aspectLock.ratio)
+        : undefined;
+  const commitWidth = (px: number, meta?: ScrubInputChangeMeta) => {
+    if (aspectLock.locked && canLockAspect && aspectLock.ratio) {
+      const nextHeight = deriveLockedAspectSize("width", px, aspectLock.ratio);
+      commitFixedElementSizes(
+        element,
+        { horizontal: px, vertical: nextHeight },
+        onStyleChange,
+        onStylesChange,
+        meta,
+      );
+      return;
+    }
+    commitFixedElementSizes(
+      element,
+      { horizontal: px },
+      onStyleChange,
+      onStylesChange,
+      meta,
+    );
+  };
+  const commitHeight = (px: number, meta?: ScrubInputChangeMeta) => {
+    if (aspectLock.locked && canLockAspect && aspectLock.ratio) {
+      const nextWidth = deriveLockedAspectSize("height", px, aspectLock.ratio);
+      commitFixedElementSizes(
+        element,
+        { horizontal: nextWidth, vertical: px },
+        onStyleChange,
+        onStylesChange,
+        meta,
+      );
+      return;
+    }
+    commitFixedElementSizes(
+      element,
+      { vertical: px },
+      onStyleChange,
+      onStylesChange,
+      meta,
+    );
+  };
+
+  return (
+    <>
+      {line ? (
+        <InspectorGrid className="design-property-inspector-layout design-property-inspector-triplet items-start">
+          <div className="min-w-0">
+            <div className="flex min-w-0 flex-col">
+              <ScrubStyleInput
+                label="L"
+                ariaLabel={t("editPanel.labels.length")}
+                tooltipLabel={t("editPanel.labels.length")}
+                value={`${line.length}px`}
+                min={0}
+                precision={0}
+                onChange={(px, meta) =>
+                  commitFixedElementSizes(
+                    element,
+                    lineLengthSizes(line, px),
+                    onStyleChange,
+                    onStylesChange,
+                    meta,
+                  )
+                }
+              />
+            </div>
+          </div>
+        </InspectorGrid>
+      ) : (
+        <InspectorGrid className="design-property-inspector-layout design-property-inspector-triplet items-center">
+          <div className="group/field relative min-w-0">
+            <InspectorField>
+              <FieldTrailer
+                element={element}
+                overrideProperty="width"
+                breakpointOverrideContext={breakpointOverrideContext}
+                className="absolute -top-2 right-0"
+              />
+              <SizingField
+                axis="W"
+                sizingAxis="horizontal"
+                value={widthSizing}
+                resolvedSize={resolvedWidth}
+                mixed={isMixedValue(element.computedStyles.width)}
+                minMax={readElementMinMax(element, "horizontal")}
+                options={availableSizing.horizontal ?? ["fixed"]}
+                disabled={false}
+                onChange={(mode) =>
+                  commitElementSizing(
+                    element,
+                    "horizontal",
+                    mode,
+                    onStyleChange,
+                    onStylesChange,
+                    onApplyLayoutFlow,
+                  )
+                }
+                onSizeChange={commitWidth}
+                onMinMaxChange={(axis, kind, val, meta) =>
+                  commitElementMinMax(axis, kind, val, onStyleChange, meta)
+                }
+                tokenBinding={elementSizeTokenBinding(
+                  element,
+                  "horizontal",
+                  commitWidth,
+                  onStyleChange,
+                  onStylesChange,
+                  lockedPairPx("width"),
+                )}
+              />
+            </InspectorField>
+          </div>
+          <div className="group/field relative min-w-0">
+            <InspectorField>
+              <FieldTrailer
+                element={element}
+                overrideProperty="height"
+                breakpointOverrideContext={breakpointOverrideContext}
+                className="absolute -top-2 right-0"
+              />
+              <SizingField
+                axis="H"
+                sizingAxis="vertical"
+                value={heightSizing}
+                resolvedSize={resolvedHeight}
+                mixed={isMixedValue(element.computedStyles.height)}
+                minMax={readElementMinMax(element, "vertical")}
+                options={availableSizing.vertical ?? ["fixed"]}
+                disabled={false}
+                onChange={(mode) =>
+                  commitElementSizing(
+                    element,
+                    "vertical",
+                    mode,
+                    onStyleChange,
+                    onStylesChange,
+                    onApplyLayoutFlow,
+                  )
+                }
+                onSizeChange={commitHeight}
+                onMinMaxChange={(axis, kind, val, meta) =>
+                  commitElementMinMax(axis, kind, val, onStyleChange, meta)
+                }
+                tokenBinding={elementSizeTokenBinding(
+                  element,
+                  "vertical",
+                  commitHeight,
+                  onStyleChange,
+                  onStylesChange,
+                  lockedPairPx("height"),
+                )}
+              />
+            </InspectorField>
+          </div>
+          <div className="flex min-w-0 items-center justify-end">
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Toggle
+                    type="button"
+                    variant="ghost"
+                    color={aspectLock.locked ? "accent" : "gray"}
+                    aria-label={
+                      aspectLock.locked
+                        ? t("editPanel.labels.unlockAspectRatio")
+                        : t("editPanel.labels.lockAspectRatio")
+                    }
+                    pressed={aspectLock.locked}
+                    disabled={!canLockAspect}
+                    onPressedChange={toggleAspectLock}
+                  />
+                }
+              >
+                {aspectLock.locked ? <IconLink /> : <IconLinkOff />}
+              </TooltipTrigger>
+              <TooltipPopup>
+                {aspectLock.locked
+                  ? t("editPanel.labels.unlockAspectRatio")
+                  : t("editPanel.labels.lockAspectRatio")}
+              </TooltipPopup>
+            </Tooltip>
+          </div>
+        </InspectorGrid>
+      )}
+      {marginApplies(element) ? (
+        <MarginProperties
+          grid="triplet"
+          key={elementStableKey(element)}
+          value={marginProperties.value}
+          mixed={marginProperties.mixed}
+          textValues={marginProperties.textValues}
+          labels={marginLabels}
+          onChange={(margin, meta, changedSides) => {
+            const patch = spacingStylesForSides("margin", margin, changedSides);
+            const changeMeta =
+              meta &&
+              (meta.relativeDelta !== undefined || meta.relativeExpression)
+                ? { ...meta, relativeDeltaProperties: Object.keys(patch) }
+                : meta;
+            if (onStylesChange) {
+              onStylesChange(patch, changeMeta);
+              return;
+            }
+            Object.entries(patch).forEach(([property, value]) =>
+              onStyleChange(property, value, changeMeta),
+            );
+          }}
+        />
+      ) : null}
+    </>
   );
 }
 
@@ -951,322 +1244,17 @@ export function LayoutContextProperties({
   onStylesChange,
   onDisableAutoLayout,
   onApplyLayoutFlow,
-  showContainerSizing = true,
-  breakpointOverrideContext,
+  onAutoLayoutRemoved,
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
-  onStylesChange?: StylesChangeHandler;
-  onDisableAutoLayout?: (nodeId: string) => void;
-  onApplyLayoutFlow?: ApplyLayoutFlowHandler;
-  showContainerSizing?: boolean;
-  breakpointOverrideContext?: BreakpointOverrideFieldContext;
+  onStylesChange?: StylesChangeHandler | undefined;
+  onDisableAutoLayout?: ((nodeId: string) => void) | undefined;
+  onApplyLayoutFlow?: ApplyLayoutFlowHandler | undefined;
+  onAutoLayoutRemoved?: () => void;
 }) {
   const t = useT();
-  const flexChild = isParentFlex(element);
-  const gridChild = isParentGrid(element);
-  const availableSizing = availableSizingForElement(element);
-  const isContainer = isContainerElement(element);
-  const aspectLock = useAspectRatioLock(element);
-  const marginLabels = marginInspectorLabels(t);
-  const marginProperties = marginValuesForStyles(
-    element.computedStyles,
-    element.inlineStyles,
-  );
-
-  const childActions =
-    flexChild || gridChild ? (
-      <LayoutAdvancedPopover
-        element={element}
-        onStyleChange={onStyleChange}
-        flexChild={flexChild}
-        gridChild={gridChild}
-      />
-    ) : undefined;
-
-  if (!isContainer) {
-    const line = lineGeometryForElement(element);
-    const widthSizing = inferElementSizing(element, "horizontal");
-    const heightSizing = inferElementSizing(element, "vertical");
-    const resolvedWidth = measuredElementSize(element, "horizontal");
-    const resolvedHeight = measuredElementSize(element, "vertical");
-    const canLockAspect =
-      widthSizing === "fixed" &&
-      heightSizing === "fixed" &&
-      resolvedWidth != null &&
-      resolvedHeight != null;
-
-    const toggleAspectLock = () => {
-      if (!canLockAspect) return;
-      aspectLock.setLocked(
-        !aspectLock.locked,
-        resolvedWidth != null && resolvedHeight != null && resolvedHeight > 0
-          ? resolvedWidth / resolvedHeight
-          : undefined,
-      );
-    };
-
-    const lockedPairPx =
-      (changed: "width" | "height") =>
-      (px: number): number | undefined =>
-        aspectLock.locked && canLockAspect && aspectLock.ratio
-          ? deriveLockedAspectSize(changed, px, aspectLock.ratio)
-          : undefined;
-    const commitWidth = (px: number, meta?: ScrubInputChangeMeta) => {
-      if (aspectLock.locked && canLockAspect && aspectLock.ratio) {
-        const nextHeight = deriveLockedAspectSize(
-          "width",
-          px,
-          aspectLock.ratio,
-        );
-        commitFixedElementSizes(
-          element,
-          { horizontal: px, vertical: nextHeight },
-          onStyleChange,
-          onStylesChange,
-          meta,
-        );
-        return;
-      }
-      commitFixedElementSizes(
-        element,
-        { horizontal: px },
-        onStyleChange,
-        onStylesChange,
-        meta,
-      );
-    };
-    const commitHeight = (px: number, meta?: ScrubInputChangeMeta) => {
-      if (aspectLock.locked && canLockAspect && aspectLock.ratio) {
-        const nextWidth = deriveLockedAspectSize(
-          "height",
-          px,
-          aspectLock.ratio,
-        );
-        commitFixedElementSizes(
-          element,
-          { horizontal: nextWidth, vertical: px },
-          onStyleChange,
-          onStylesChange,
-          meta,
-        );
-        return;
-      }
-      commitFixedElementSizes(
-        element,
-        { vertical: px },
-        onStyleChange,
-        onStylesChange,
-        meta,
-      );
-    };
-
-    return (
-      <PanelSection
-        title={t("editPanel.sections.layout")}
-        actions={childActions}
-      >
-        {/* design-editor single-row-per-axis: [W | value | Fixed/Hug/Fill ▾]
-            with the full sizing menu (modes + min/max + variable) per axis,
-            plus a chain-link aspect-ratio lock at the FAR RIGHT of the row
-            (the constrain-proportions link sits after both W
-            and H, not between them). */}
-        {line ? (
-          <InspectorGrid className="items-start" layout="pair-flow">
-            <InspectorGridCell span={INSPECTOR_GRID_ACTION_PAIR_SPAN}>
-              <div className="flex min-w-0 flex-col">
-                <ScrubStyleInput
-                  label="L"
-                  ariaLabel={t("editPanel.labels.length")}
-                  tooltipLabel={t("editPanel.labels.length")}
-                  value={`${line.length}px`}
-                  min={0}
-                  precision={0}
-                  inputClassName="h-6"
-                  onChange={(px, meta) =>
-                    commitFixedElementSizes(
-                      element,
-                      lineLengthSizes(line, px),
-                      onStyleChange,
-                      onStylesChange,
-                      meta,
-                    )
-                  }
-                />
-              </div>
-            </InspectorGridCell>
-          </InspectorGrid>
-        ) : (
-          <InspectorGrid className="items-center" layout="action-pair">
-            <InspectorGridCell
-              span={INSPECTOR_GRID_ACTION_PAIR_SPAN}
-              className="group/field relative"
-            >
-              <div className="flex min-w-0 flex-col">
-                <FieldTrailer
-                  element={element}
-                  overrideProperty="width"
-                  breakpointOverrideContext={breakpointOverrideContext}
-                  className="absolute -top-2 right-0"
-                />
-                <SizingField
-                  axis="W"
-                  sizingAxis="horizontal"
-                  value={widthSizing}
-                  resolvedSize={resolvedWidth}
-                  mixed={isMixedValue(element.computedStyles.width)}
-                  minMax={readElementMinMax(element, "horizontal")}
-                  options={availableSizing.horizontal ?? ["fixed"]}
-                  disabled={false}
-                  onChange={(mode) =>
-                    commitElementSizing(
-                      element,
-                      "horizontal",
-                      mode,
-                      onStyleChange,
-                      onStylesChange,
-                      onApplyLayoutFlow,
-                    )
-                  }
-                  onSizeChange={commitWidth}
-                  onMinMaxChange={(axis, kind, val, meta) =>
-                    commitElementMinMax(axis, kind, val, onStyleChange, meta)
-                  }
-                  tokenBinding={elementSizeTokenBinding(
-                    element,
-                    "horizontal",
-                    commitWidth,
-                    onStyleChange,
-                    onStylesChange,
-                    lockedPairPx("width"),
-                  )}
-                />
-              </div>
-            </InspectorGridCell>
-            <InspectorGridCell
-              span={INSPECTOR_GRID_ACTION_GUTTER_SPAN}
-              ariaHidden
-            />
-            <InspectorGridCell
-              span={INSPECTOR_GRID_ACTION_PAIR_SPAN}
-              className="group/field relative"
-            >
-              <div className="flex min-w-0 flex-col">
-                <FieldTrailer
-                  element={element}
-                  overrideProperty="height"
-                  breakpointOverrideContext={breakpointOverrideContext}
-                  className="absolute -top-2 right-0"
-                />
-                <SizingField
-                  axis="H"
-                  sizingAxis="vertical"
-                  value={heightSizing}
-                  resolvedSize={resolvedHeight}
-                  mixed={isMixedValue(element.computedStyles.height)}
-                  minMax={readElementMinMax(element, "vertical")}
-                  options={availableSizing.vertical ?? ["fixed"]}
-                  disabled={false}
-                  onChange={(mode) =>
-                    commitElementSizing(
-                      element,
-                      "vertical",
-                      mode,
-                      onStyleChange,
-                      onStylesChange,
-                      onApplyLayoutFlow,
-                    )
-                  }
-                  onSizeChange={commitHeight}
-                  onMinMaxChange={(axis, kind, val, meta) =>
-                    commitElementMinMax(axis, kind, val, onStyleChange, meta)
-                  }
-                  tokenBinding={elementSizeTokenBinding(
-                    element,
-                    "vertical",
-                    commitHeight,
-                    onStyleChange,
-                    onStylesChange,
-                    lockedPairPx("height"),
-                  )}
-                />
-              </div>
-            </InspectorGridCell>
-            <InspectorGridCell
-              span={INSPECTOR_GRID_ACTION_GUTTER_SPAN}
-              ariaHidden
-            />
-            <InspectorGridCell
-              span={INSPECTOR_GRID_ACTION_SPAN}
-              className="flex items-center justify-center"
-            >
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label={
-                      aspectLock.locked
-                        ? t("editPanel.labels.unlockAspectRatio")
-                        : t("editPanel.labels.lockAspectRatio")
-                    }
-                    aria-pressed={aspectLock.locked}
-                    disabled={!canLockAspect}
-                    onClick={toggleAspectLock}
-                    className={cn(
-                      "flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors",
-                      "hover:bg-[var(--design-editor-control-bg)] hover:text-foreground",
-                      aspectLock.locked &&
-                        "text-[var(--design-editor-accent-color)] hover:text-[var(--design-editor-accent-color)]",
-                      !canLockAspect && "pointer-events-none opacity-40",
-                    )}
-                  >
-                    {aspectLock.locked ? (
-                      <IconLink className="size-3.5" />
-                    ) : (
-                      <IconLinkOff className="size-3.5" />
-                    )}
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  {aspectLock.locked
-                    ? t("editPanel.labels.unlockAspectRatio")
-                    : t("editPanel.labels.lockAspectRatio")}
-                </TooltipContent>
-              </Tooltip>
-            </InspectorGridCell>
-          </InspectorGrid>
-        )}
-        {marginApplies(element) ? (
-          <MarginProperties
-            key={elementStableKey(element)}
-            value={marginProperties.value}
-            mixed={marginProperties.mixed}
-            textValues={marginProperties.textValues}
-            labels={marginLabels}
-            onChange={(margin, meta, changedSides) => {
-              const patch = spacingStylesForSides(
-                "margin",
-                margin,
-                changedSides,
-              );
-              const changeMeta =
-                meta &&
-                (meta.relativeDelta !== undefined || meta.relativeExpression)
-                  ? { ...meta, relativeDeltaProperties: Object.keys(patch) }
-                  : meta;
-              if (onStylesChange) {
-                onStylesChange(patch, changeMeta);
-                return;
-              }
-              Object.entries(patch).forEach(([property, value]) =>
-                onStyleChange(property, value, changeMeta),
-              );
-            }}
-          />
-        ) : null}
-      </PanelSection>
-    );
-  }
+  if (!isContainerElement(element)) return null;
 
   const autoLayoutNodeId = element.sourceId ?? element.pendingNodeId;
   const autoLayoutActive =
@@ -1277,23 +1265,19 @@ export function LayoutContextProperties({
     autoLayoutActive && onDisableAutoLayout && autoLayoutNodeId ? (
       <SectionIconButton
         label={t("canvasMenu.removeAutoLayout")}
-        onClick={() => onDisableAutoLayout(autoLayoutNodeId)}
+        onClick={() => {
+          onDisableAutoLayout(autoLayoutNodeId);
+          onAutoLayoutRemoved?.();
+        }}
       >
-        <IconMinus className="size-3.5" />
+        <IconMinus />
       </SectionIconButton>
     ) : null;
 
   return (
     <PanelSection
       title={t("editPanel.sections.autoLayout")}
-      actions={
-        childActions || removeAutoLayoutAction ? (
-          <>
-            {childActions}
-            {removeAutoLayoutAction}
-          </>
-        ) : undefined
-      }
+      actions={removeAutoLayoutAction ?? undefined}
     >
       {/* Selection-stable key so per-selection UI state (paddingLinked, which
           must not silently flip while the user is mid-scrub — see the
@@ -1314,7 +1298,6 @@ export function LayoutContextProperties({
         onStylesChange={onStylesChange}
         onDisableAutoLayout={onDisableAutoLayout}
         onApplyLayoutFlow={onApplyLayoutFlow}
-        showSizingControls={showContainerSizing}
       />
     </PanelSection>
   );
@@ -1333,11 +1316,12 @@ export function LayoutGuideProperties({
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
 }) {
+  const t = useT();
   const styles = element.computedStyles;
   const active = hasLayoutGuide(styles);
 
   const addGuide = () => {
-    const guide = `repeating-linear-gradient(to right, color-mix(in srgb, var(--design-editor-accent-color) 22%, transparent) 0 1px, transparent 1px calc(100% / 12)) ${LAYOUT_GUIDE_MARKER}`;
+    const guide = `repeating-linear-gradient(to right, color-mix(in srgb, var(--canvas-accent) 22%, transparent) 0 1px, transparent 1px calc(100% / 12)) ${LAYOUT_GUIDE_MARKER}`;
     const existing = compactCssValue(styles.backgroundImage, "");
     onStyleChange(
       "backgroundImage",
@@ -1357,38 +1341,35 @@ export function LayoutGuideProperties({
 
   return (
     <PanelSection
-      title={"Layout guide" /* i18n-ignore design inspector label */}
+      title={t("editPanel.labels.layoutGuide")}
       actions={
         <SectionIconButton
           label={
             active
-              ? "Remove layout guide" /* i18n-ignore design inspector action */
-              : "Add layout guide" /* i18n-ignore design inspector action */
+              ? t("editPanel.labels.removeLayoutGuide")
+              : t("editPanel.labels.addLayoutGuide")
           }
           onClick={active ? removeGuide : addGuide}
         >
-          {active ? (
-            <IconMinus className="size-3.5" />
-          ) : (
-            <IconPlus className="size-3.5" />
-          )}
+          {active ? <IconMinus /> : <IconPlus />}
         </SectionIconButton>
       }
     >
       {active ? (
-        <InspectorGrid layout="paint-row">
-          <InspectorGridCell span={20}>
-            <div className="flex h-6 items-center gap-2 rounded-md bg-[var(--design-editor-control-bg)] px-2 !text-[11px] text-muted-foreground">
-              <IconLayoutGrid className="size-3.5 shrink-0" />
-              <span className="min-w-0 flex-1 truncate text-foreground">
-                {"Columns" /* i18n-ignore design inspector label */}
-              </span>
-              <span className="shrink-0 tabular-nums">12</span>
-            </div>
-          </InspectorGridCell>
-          <InspectorGridCell span={4} ariaHidden />
-          <InspectorGridCell span={4} ariaHidden />
-        </InspectorGrid>
+        <div className="grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1">
+          <div className="min-w-0">
+            <Input
+              readOnly
+              aria-label={t("editPanel.labels.layoutGuideColumns")}
+              value="12"
+            >
+              <InputSlot>
+                <IconLayoutGrid aria-hidden />
+                {t("editPanel.labels.layoutGuideColumns")}
+              </InputSlot>
+            </Input>
+          </div>
+        </div>
       ) : null}
     </PanelSection>
   );

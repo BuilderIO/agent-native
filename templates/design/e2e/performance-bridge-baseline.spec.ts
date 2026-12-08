@@ -17,7 +17,6 @@ type MarqueeProfilerReceipt = {
   bridgeReplyCount: number;
   bridgeReplyCountAtMouseup: number | null;
   finalSelectionChangeCount: number;
-  finalSelectionIds: string[];
   firstBridgeMessageAt: number | null;
   finalSelectionAt: number | null;
   host: Partial<Record<string, number>>;
@@ -142,7 +141,6 @@ async function installMarqueeProfiler(
         bridgeReplyCount: number;
         bridgeReplyCountAtMouseup: number | null;
         finalMessageCount: number;
-        finalSelectionIds: string[];
       };
     };
     win.__designPerformanceProbe = Object.create(null);
@@ -156,7 +154,6 @@ async function installMarqueeProfiler(
       bridgeReplyCount: 0,
       bridgeReplyCountAtMouseup: null,
       finalMessageCount: 0,
-      finalSelectionIds: [],
     };
     const delayedBridgeReplies = new WeakSet<object>();
     const delayedSource = document.querySelector<HTMLIFrameElement>(
@@ -229,7 +226,6 @@ async function installMarqueeProfiler(
     window.addEventListener("message", (event) => {
       const data = event.data as {
         type?: string;
-        payload?: Array<{ sourceId?: string }>;
         intent?: { final?: boolean };
       };
       const performance = win.__marqueePerformance;
@@ -256,11 +252,6 @@ async function installMarqueeProfiler(
       if (data.intent?.final !== true) return;
       performance.finalMessageCount += 1;
       performance.finalMessageAt = at;
-      performance.finalSelectionIds = Array.isArray(data.payload)
-        ? data.payload
-            .map((item) => item.sourceId)
-            .filter((sourceId): sourceId is string => Boolean(sourceId))
-        : [];
     });
   }, delayedFileId);
 
@@ -357,6 +348,46 @@ async function performProfiledMarquee(
   return { firstBox, secondLastBox, iframeBox, startPoint };
 }
 
+type LayerTreeRow = { id: string; level: number; selected: boolean };
+
+async function scrollThroughWindowedLayerTree(
+  page: Page,
+): Promise<LayerTreeRow[]> {
+  return page.getByRole("tree", { name: "Layers" }).evaluate(async (tree) => {
+    // oracle-change: the windowed layer tree element is itself the scroll container
+    const container = tree;
+    const rowsByTop = new Map<number, LayerTreeRow>();
+    const nextFrame = () =>
+      new Promise((resolve) => requestAnimationFrame(resolve));
+    const restoreTop = container.scrollTop;
+    for (let top = 0; ; top += Math.max(1, container.clientHeight / 2)) {
+      container.scrollTop = top;
+      await nextFrame();
+      await nextFrame();
+      const treeTop = tree.getBoundingClientRect().top;
+      for (const row of tree.querySelectorAll<HTMLElement>(
+        '[role="treeitem"]',
+      )) {
+        rowsByTop.set(
+          Math.round(
+            row.getBoundingClientRect().top - treeTop + container.scrollTop,
+          ),
+          {
+            id: row.dataset.layerNodeId ?? "",
+            level: Number(row.getAttribute("aria-level")),
+            selected: row.getAttribute("aria-selected") === "true",
+          },
+        );
+      }
+      if (top + container.clientHeight >= container.scrollHeight) break;
+    }
+    container.scrollTop = restoreTop;
+    return [...rowsByTop.entries()]
+      .sort(([a], [b]) => a - b)
+      .map(([, row]) => row);
+  });
+}
+
 async function readMarqueeProfiler(
   page: Page,
 ): Promise<MarqueeProfilerReceipt> {
@@ -372,19 +403,10 @@ async function readMarqueeProfiler(
         bridgeReplyCount: number;
         bridgeReplyCountAtMouseup: number | null;
         finalMessageCount: number;
-        finalSelectionIds: string[];
       };
     };
     const marquee = win.__marqueePerformance;
     const probe = { ...(win.__designPerformanceProbe ?? {}) };
-    const layerRows = [
-      ...document.querySelectorAll<HTMLElement>(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
-      ),
-    ];
-    const finalSelectionIds = layerRows
-      .map((row) => row.dataset.layerNodeId ?? "")
-      .filter(Boolean);
     const finalSelectionAt =
       marquee && typeof probe.marqueeFinalSelectionAt === "number"
         ? probe.marqueeFinalSelectionAt - marquee.startedAt
@@ -395,10 +417,6 @@ async function readMarqueeProfiler(
       bridgeReplyCount: marquee?.bridgeReplyCount ?? 0,
       bridgeReplyCountAtMouseup: marquee?.bridgeReplyCountAtMouseup ?? null,
       finalSelectionChangeCount: probe.marqueeFinalSelectionChange ?? 0,
-      finalSelectionIds:
-        finalSelectionIds.length > 0
-          ? finalSelectionIds
-          : (marquee?.finalSelectionIds ?? []),
       firstBridgeMessageAt: marquee?.firstMessageAt ?? null,
       finalSelectionAt,
       host: probe,
@@ -486,8 +504,9 @@ test("a Cmd-marquee across a large screen and a small one scans each crossed scr
   expect(profiler.bridgeReplyCountAtMouseup).toBeLessThan(2);
   expect(profiler.bridgeReplyCount).toBeGreaterThanOrEqual(2);
   expect(profiler.finalSelectionChangeCount).toBe(1);
+  const layerRows = await scrollThroughWindowedLayerTree(page);
   expect(
-    profiler.finalSelectionIds.length,
+    layerRows.filter((row) => row.selected).length,
     "precondition: the marquee selected the cards it crossed",
   ).toBeGreaterThanOrEqual(24);
   const compareFrameIds = (left: string, right: string) =>
@@ -519,28 +538,16 @@ test("a Cmd-marquee across a large screen and a small one scans each crossed scr
   expect(await app.savedRecord(fixture.designId)).toStrictEqual(savedBefore);
 
   // The Layers tree is a flat list of rows with aria-level, so ancestry is read from row order.
-  const selectedUnderSelectedAncestor = await page
-    .getByRole("tree", { name: "Layers" })
-    .evaluate((tree) => {
-      const ancestors: Array<{ level: number; selected: boolean }> = [];
-      const nested: string[] = [];
-      for (const row of tree.querySelectorAll('[role="treeitem"]')) {
-        const level = Number(row.getAttribute("aria-level"));
-        const selected = row.getAttribute("aria-selected") === "true";
-        while (
-          ancestors.length &&
-          ancestors[ancestors.length - 1]!.level >= level
-        )
-          ancestors.pop();
-        if (selected && ancestors.some((ancestor) => ancestor.selected)) {
-          nested.push(
-            `${level}:${(row.textContent ?? "").trim().slice(0, 40)}`,
-          );
-        }
-        ancestors.push({ level, selected });
-      }
-      return nested;
-    });
+  const ancestors: LayerTreeRow[] = [];
+  const selectedUnderSelectedAncestor: string[] = [];
+  for (const row of layerRows) {
+    while ((ancestors[ancestors.length - 1]?.level ?? 0) >= row.level)
+      ancestors.pop();
+    if (row.selected && ancestors.some((ancestor) => ancestor.selected)) {
+      selectedUnderSelectedAncestor.push(`${row.level}:${row.id}`);
+    }
+    ancestors.push(row);
+  }
   expect(
     selectedUnderSelectedAncestor,
     "a marquee never selects a layer together with one of its ancestors",

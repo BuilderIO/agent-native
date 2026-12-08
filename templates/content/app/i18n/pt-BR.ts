@@ -2,6 +2,37 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Subitens",
+  subItemsParentColumnName: "Item pai",
+  addSubItem: "Adicionar subitem",
+  newSubItemTitle: "Título do novo subitem",
+  openSubItemsOf: "Mostrar subitens de {{title}}",
+  closeSubItemsOf: "Ocultar subitens de {{title}}",
+  subItemsContextRow: "Exibido porque um subitem corresponde",
+  failedToAddSubItem: "Não foi possível adicionar o subitem",
+  subItemAddedAtTopLevel: "A linha foi adicionada, mas não como subitem",
+  subItemLoop:
+    "Uma linha não pode ficar aninhada sob ela mesma nem sob um dos próprios subitens.",
+  subItemOneParent: "Uma linha só pode ter um item pai.",
+  failedToTurnOnSubItems: "Não foi possível ativar os subitens",
+  searchForAParent: "Buscar um item pai",
+  removeParent: "Remover item pai",
+  dependencies: "Dependências",
+  dependenciesBlockedByColumnName: "Bloqueado por",
+  dependenciesBlockingColumnName: "Bloqueando",
+  dependencyLoop:
+    "Uma linha não pode ser bloqueada por ela mesma nem por uma linha que ela já bloqueia, diretamente ou por meio de outras linhas.",
+  dependencyRowNotEditable:
+    "Você não pode editar uma dessas linhas, então o “Bloqueado por” dela não pode mudar.",
+  dependencyChanged: "Essas linhas mudaram enquanto salvávamos. Tente de novo.",
+  failedToTurnOnDependencies: "Não foi possível ativar as dependências",
+  turnOffDependenciesQuestion: "Desativar as dependências?",
+  turnOffDependenciesDescription:
+    "Isso exclui as colunas “Bloqueado por” e “Bloqueando” e todos os vínculos nelas. Não dá para desfazer.",
+  turnOff: "Desativar",
+  failedToTurnOffDependencies: "Não foi possível desativar as dependências",
+  searchForABlocker: "Buscar uma linha que bloqueia estas",
+  clearBlockedBy: "Limpar “Bloqueado por”",
   fitToWidth: "Ajustar à largura",
   githubLinkTitle: "Vincular uma pasta do GitHub",
   githubNewCollectionTitle: "Nova coleção a partir de uma pasta do GitHub",
@@ -752,6 +783,14 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Cópias de trabalho locais",
+  workingCopyAdded: "Adicionada {{time}}",
+  workingCopyUnavailable: "A cópia de trabalho não está mais disponível",
+  workingCopyMediaUnavailable:
+    "Não é possível adicionar imagens e mídia a uma página de cópia de trabalho.",
+  workingCopyLocalMediaHidden:
+    "Mídias locais não são exibidas em uma cópia de trabalho.",
+  workingCopyBlockHidden: "Este bloco não é exibido em uma cópia de trabalho.",
   interruptedPicker:
     "O seletor de pastas não foi concluído da última vez, por isso foi desativado neste perfil do navegador. Use o Agent-Native Desktop, Chrome, Edge ou outro navegador Chromium.",
   unsupportedElectron:
@@ -1401,6 +1440,8 @@ const editor = {
       "Qualquer pessoa na sua organização com o link pode visualizar",
     pin: "Fixar",
     unpin: "Desafixar",
+    fullWidth: "Largura total",
+    fullWidthUpdateFailed: "Não foi possível alterar a largura da página.",
     printDialogOpened: "Caixa de diálogo de impressão aberta",
     printDialogOpenedDescription:
       "Escolha Salvar como PDF para finalizar a exportação.",
@@ -1607,6 +1648,8 @@ const comments = {
   suggestionRemoveText: "Remover “{{text}}”",
   suggestionAddParagraph: "Adicionar parágrafo “{{text}}”",
   suggestionRemoveParagraph: "Remover parágrafo “{{text}}”",
+  suggestionFormat: "Formatar “{{text}}”: {{formats}}",
+  suggestionRemoveFormat: "Remover formatação de “{{text}}”: {{formats}}",
   suggestionDetails: "Detalhes da sugestão",
   proposalEditCount_one: "{{count}} edição",
   proposalEditCount_many: "{{count}} edições",
@@ -1666,6 +1709,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Recentes",
   customizeSidebar: "Personalizar barra lateral",
+  sections: "Seções da barra lateral",
   noRecentVisits: "Nenhuma visita recente",
   noPinnedItems: "Nenhum item fixado",
   showMore: "Mostrar mais",
@@ -1718,6 +1762,12 @@ const exactEnglish = {
     suggestionRejectFailed: "Não foi possível rejeitar a sugestão",
     proposalAcceptFailed: "Não foi possível aceitar as sugestões",
     proposalRejectFailed: "Não foi possível rejeitar as sugestões",
+    suggestionUndoAcceptFailed:
+      "Não foi possível desfazer a aceitação desta sugestão",
+    suggestionUndoAcceptEdited:
+      "O texto foi editado depois que você a aceitou, então ela continua aceita. Edite o texto de volta você mesmo.",
+    suggestionUndoAcceptDecidedAgain:
+      "Ela foi reaberta ou aceita de novo desde então, por isso continua como está.",
     suggestionDecisionReverted:
       "Ela voltou a ficar pendente. Tudo o que você digitou depois foi mantido.",
     proposalDecisionReverted:
@@ -1854,6 +1904,26 @@ const history = {
   historyGroupGitHub: "Sincronizado do GitHub",
   historyGroupOperation: "Operação",
   historyGroupRestore: "Restauração",
+  historyGroupNamed: "Versão nomeada",
+  historyAllChanges: "Todas as alterações",
+  historyCompareIdentical: "Esta versão é igual à página atual.",
+  historyCompareLabel: "Alterações desta versão para a página atual",
+  historyCompareLoadError: "Não foi possível comparar com a página atual.",
+  historyCompareTitle: "Título",
+  historyCompareWithCurrent: "Comparar com a atual",
+  historyNameCurrentVersion: "Nomear versão atual",
+  historyNameVersion: "Nomear esta versão",
+  historyNamedVersions: "Versões nomeadas",
+  historyPreview: "Pré-visualização",
+  historyRemoveVersionName: "Remover nome",
+  historyRenameVersion: "Renomear",
+  historySaveVersionName: "Salvar nome",
+  historyVersionNameFailed: "Não foi possível nomear esta versão.",
+  historyVersionNameLabel: "Nome da versão",
+  historyVersionNameRemoved: "Nome removido.",
+  historyVersionNameTaken: "Outra versão desta página já se chama “{{name}}”.",
+  historyVersionNamed: "Salva como “{{name}}”.",
+  historyViewMode: "Mostrar",
   historyGroupUndo: "Desfazer",
   historyGroupAgentUndo: "Desfeito pelo agente",
   historyViewChanges: "Ver alterações",
@@ -2071,6 +2141,15 @@ const overrides = {
     labCreativeContext: "Contexto criativo",
     labCreativeContextDescription:
       "Conecte e reutilize contexto de referência regulado no Content.",
+    labRules: "Regras",
+    labRulesDescription:
+      "Preenche uma coluna da coleção automaticamente quando uma linha é adicionada ou outra coluna muda.",
+    labSubItems: "Subitens",
+    labSubItemsDescription:
+      "Aninha as linhas de uma coleção sob uma linha pai nas visualizações de Tabela e Lista e mostra os subitens de cada linha na página dela.",
+    labDependencies: "Dependências",
+    labDependenciesDescription:
+      "Dá a uma coleção as colunas “Bloqueado por” e “Bloqueando”, para que uma linha possa dizer por quais linhas ela espera.",
     labSlashAdvancedCode: "Blocos de código avançados",
     labSlashAdvancedCodeDescription:
       "Adiciona blocos de código e abas de código ao menu de comandos.",

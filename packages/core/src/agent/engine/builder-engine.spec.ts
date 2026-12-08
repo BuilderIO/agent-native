@@ -1,3 +1,5 @@
+import { createServer } from "node:http";
+
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 import * as captureErrorModule from "../../server/capture-error.js";
@@ -8,6 +10,7 @@ import {
 } from "../../tracking/registry.js";
 import type { TrackingEvent } from "../../tracking/types.js";
 import { BUILDER_CLAUDE_SONNET_MODEL_ID } from "../model-config.js";
+import { normalizeModelForEngine } from "../model-version.js";
 import {
   BUILDER_CAPABILITIES,
   BUILDER_DEFAULT_MODEL,
@@ -80,7 +83,6 @@ vi.mock("../../server/credential-provider.js", async (importOriginal) => {
     }),
     recordBuilderGatewayAuthFailure:
       credentialState.recordBuilderGatewayAuthFailure,
-    getBuilderGatewayBaseUrl: original.getBuilderGatewayBaseUrl,
   };
 });
 
@@ -200,6 +202,17 @@ describe("createBuilderEngine", () => {
     vi.restoreAllMocks();
   });
 
+  it("runs a model its list lacks as itself, and still upgrades a retired one", () => {
+    const engine = createBuilderEngine();
+    expect(engine.supportedModels).not.toContain("gemini-5-nova");
+    expect(normalizeModelForEngine(engine, "gemini-5-nova")).toBe(
+      "gemini-5-nova",
+    );
+    expect(normalizeModelForEngine(engine, "claude-sonnet-5")).toBe(
+      "claude-sonnet-5-5",
+    );
+  });
+
   it("exposes metadata matching the gateway catalog", () => {
     const engine = createBuilderEngine();
     expect(engine.name).toBe("builder");
@@ -210,14 +223,23 @@ describe("createBuilderEngine", () => {
     expect(engine.supportedModels).toContain("claude-haiku-5-5");
     expect(engine.supportedModels).toContain("claude-sonnet-5-5");
     expect(engine.supportedModels).toContain("claude-opus-5-5");
-    expect(engine.supportedModels).toContain("gpt-6-1-sol");
+    expect(engine.supportedModels).toContain("gpt-6-2-sol");
     expect(engine.supportedModels).toContain("gpt-5-4");
     expect(engine.supportedModels).toContain("gpt-5-5");
     expect(engine.supportedModels).toContain("gpt-5-4-mini");
-    expect(engine.supportedModels).toContain("gpt-5-1-codex-mini");
-    expect(engine.supportedModels).toContain("gpt-5-6-terra");
+    expect(engine.supportedModels).toContain("gpt-6-1-terra");
     expect(engine.supportedModels).toContain("gpt-6-luna");
-    expect(engine.supportedModels).toContain("gemini-3-8-flash");
+    for (const gemini4 of [
+      "gemini-4-hydrogen",
+      "gemini-4-neon",
+      "gemini-4-argon",
+      "gemini-4-carbon",
+    ]) {
+      expect(engine.supportedModels).toContain(gemini4);
+    }
+    expect(engine.supportedModels).not.toContain("gemini-3-1-pro");
+    expect(engine.supportedModels).not.toContain("gemini-3-8-flash");
+    expect(engine.supportedModels).not.toContain("gpt-6-1-sol");
     expect(engine.supportedModels).not.toContain("claude-opus-4-7");
     expect(engine.supportedModels).not.toContain("gpt-5-6-luna");
     expect(engine.supportedModels).not.toContain("claude-opus-4-8");
@@ -3729,7 +3751,7 @@ describe("createBuilderEngine", () => {
       await collectEvents(
         engine.stream({
           ...BASE_OPTS,
-          model: "gpt-6-luna",
+          model: "gpt-6-2-sol",
           maxOutputTokens: 128_000,
           reasoningEffort,
           tools: [
@@ -3748,6 +3770,65 @@ describe("createBuilderEngine", () => {
       expect(body.tools).toHaveLength(1);
     },
   );
+
+  it("omits unsupported reasoning_effort from tool requests", async () => {
+    const requestBodies: Record<string, unknown>[] = [];
+    const server = createServer((request, response) => {
+      const chunks: Buffer[] = [];
+      request.on("data", (chunk: Buffer) => chunks.push(chunk));
+      request.on("end", () => {
+        requestBodies.push(
+          JSON.parse(Buffer.concat(chunks).toString()) as Record<
+            string,
+            unknown
+          >,
+        );
+        response.writeHead(200, { "content-type": "application/jsonl" });
+        response.end(
+          '{"type":"stop","reason":"end_turn","requestId":"local"}\n',
+        );
+      });
+    });
+    await new Promise<void>((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(0, "127.0.0.1", resolve);
+    });
+
+    try {
+      const address = server.address();
+      if (!address || typeof address === "string") {
+        throw new Error("Local gateway did not bind to a TCP port");
+      }
+      vi.stubEnv(
+        "BUILDER_GATEWAY_BASE_URL",
+        `http://127.0.0.1:${address.port}/v1`,
+      );
+
+      const engine = createBuilderEngine();
+      await collectEvents(
+        engine.stream({
+          ...BASE_OPTS,
+          model: "gpt-6-luna",
+          reasoningEffort: "high",
+          tools: [
+            {
+              name: "list_items",
+              description: "List items",
+              inputSchema: { type: "object", properties: {} },
+            },
+          ],
+        }),
+      );
+
+      expect(requestBodies).toHaveLength(1);
+      expect(requestBodies[0].tools).toHaveLength(1);
+      expect(requestBodies[0]).not.toHaveProperty("reasoning_effort");
+    } finally {
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+    }
+  });
 
   it("omits reasoning_effort for a GPT model when explicit effort is none", async () => {
     const fetchSpy = vi

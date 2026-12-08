@@ -67,7 +67,7 @@ export function LayoutGridProperties({
       }
     >
       {grid ? (
-        <div className="design-sidebar-property-group">
+        <div className="flex min-w-0 flex-col gap-1">
           <ScrubStyleInput
             label={t("editPanel.labels.size")}
             ariaLabel={t("editPanel.sections.layoutGrid")}
@@ -79,7 +79,6 @@ export function LayoutGridProperties({
             max={MAX_LAYOUT_GRID_SIZE}
             precision={0}
             disabled={readOnly}
-            inputClassName="h-6"
           />
         </div>
       ) : null}

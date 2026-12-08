@@ -29,7 +29,7 @@ evidence:
     "../../../app/components/editor/DocumentDatabase.test.ts",
   ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Timeline View
@@ -71,9 +71,7 @@ updates one canonical record, records history, and refreshes every authorized pr
 
 ## Current evidence
 
-`TimelineView.tsx` and `DocumentDatabase.test.ts` show a current Timeline renderer and
-date-window donor behavior. They do not prove the complete typed-time, Action-parity,
-conformance, accessibility, or recovery contract; this Capability remains `in_progress`.
+`TimelineView.tsx` and `DocumentDatabase.test.ts` show a current Timeline renderer and date-window behavior. Timeline rows open in the shared row panel, which switches to the clicked row, and viewers and commenters get each row's menu. Like Calendar, Timeline loads up to 5,000 rows into the browser. These do not prove the complete typed-time, Action-parity, conformance, accessibility, or recovery contract; this Capability remains `in_progress`.
 
 ## Proof plan
 

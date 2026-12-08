@@ -29,7 +29,6 @@ import {
   IconPlus,
   IconRadiusTopLeft,
   IconRotateClockwise,
-  IconX,
 } from "@tabler/icons-react";
 import * as React from "react";
 
@@ -40,7 +39,7 @@ import {
   DesignSelectionHeader,
 } from "./design-property-inspector.js";
 import { requireItem } from "./indexed-item.js";
-import { InspectorGrid } from "./inspector.js";
+import { InspectorGrid, InspectorSelectPopup } from "./inspector.js";
 import {
   AutoLayoutControls,
   LayoutDimensions,
@@ -67,6 +66,7 @@ import {
   PaintEditor,
   type Paint,
   type PaintToken,
+  type PaintEditorLabels,
 } from "./paint-editor.js";
 import {
   Popover,
@@ -80,13 +80,7 @@ import {
   resolvePropertyToken,
   type PropertyToken,
 } from "./property-token.js";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectPopup,
-  SelectItem,
-} from "./select.js";
+import { Select, SelectTrigger, SelectValue, SelectItem } from "./select.js";
 import { Text } from "./text.js";
 import { Toggle } from "./toggle.js";
 export interface DesignLayerGeometry extends LayoutDimensionsValue {
@@ -101,7 +95,6 @@ export interface DesignLayerGeometry extends LayoutDimensionsValue {
   stroke: number;
   shadow: number;
   state: "Default" | "Hover" | "Focus";
-  responsive: { maxWidth: number; padding: number } | null;
   blend: "normal" | "multiply" | "screen";
   auto: AutoLayoutValue | null;
   paints: readonly Paint[] | null;
@@ -185,12 +178,14 @@ function RadiusField<G extends LayerGeometry>({
   current,
   tokens,
   label,
+  copy,
   apply,
   children,
 }: {
   current: readonly G[];
   tokens: readonly PropertyToken<number>[];
   label: string;
+  copy: typeof english;
   apply: (update: (layer: G) => G) => void;
   children: React.ReactNode;
 }) {
@@ -229,8 +224,10 @@ function RadiusField<G extends LayerGeometry>({
     <PropertyTokenField
       binding={binding}
       prefix={<IconRadiusTopLeft />}
-      {...(id === null ? { mixed: { label: "Mixed", detach } } : {})}
-      label={label + " token"}
+      {...(id === null ? { mixed: { label: copy.mixed, detach } } : {})}
+      label={copy.tokenLabel(label)}
+      missingLabel={copy.missingToken}
+      detachLabel={copy.detach}
       format={(n) => n + "px"}
     >
       {children}
@@ -260,16 +257,74 @@ function applyPaintUpdate<G extends LayerGeometry>(
   return { ...layer, paints: update(layer.paints ?? undefined) };
 }
 
-const defaultRule = { maxWidth: 640, padding: 24 };
-const breakpoints = new Map([
-  [640, "sm"],
-  [768, "md"],
-  [1024, "lg"],
-]);
-function breakpointLabel(width: number) {
-  const name = breakpoints.get(width);
-  return name ? `Below ${name} · ${width}` : `Below ${width}px`;
-}
+const english = {
+  mixed: "Mixed",
+  undo: "Undo",
+  redo: "Redo",
+  selectionActions: "Selection actions",
+  widthPresets: "Width presets",
+  heightPresets: "Height presets",
+  component: "Component",
+  componentDetails: "Component details",
+  viewCode: "View code",
+  previewState: "Preview state",
+  rotate: "Rotate 90 degrees",
+  flipHorizontal: "Flip horizontal",
+  flipVertical: "Flip vertical",
+  position: "Position",
+  autoLayout: "Auto layout",
+  verticalAlignment: "Vertical alignment",
+  horizontalAlignment: "Horizontal alignment",
+  alignTop: "Align top",
+  alignMiddle: "Align middle",
+  alignBottom: "Align bottom",
+  alignLeft: "Align left",
+  alignCenter: "Align center",
+  alignRight: "Align right",
+  positionDetails: "Position details",
+  rotation: "Rotation",
+  layout: "Layout",
+  appearance: "Appearance",
+  visible: "Layer visible",
+  blendMode: "Blend mode",
+  opacity: "Opacity",
+  radius: "Corner radius",
+  corners: "Corners",
+  radiusSettings: "Corner radius settings",
+  allCorners: "All corners",
+  fillStyles: "Fill styles",
+  strokeWidth: "Stroke width",
+  shadowBlur: "Shadow blur",
+  coordinates: "Parent-relative coordinates",
+  detach: "Detach",
+  missingToken: "Unavailable token",
+  fill: "Fill",
+  mixedFills: "Mixed fills",
+  useFirstFill: "Use first fill",
+  stroke: "Stroke",
+  effects: "Effects",
+  strokeStyles: "Stroke styles",
+  effectStyles: "Effects styles",
+  removeStroke: "Remove stroke",
+  addStroke: "Add stroke",
+  removeEffects: "Remove effects",
+  addEffects: "Add effects",
+  locked: (count: number) => count + " locked",
+  tokenLabel: (label: string) => label + " token",
+};
+
+type Dimensions = React.ComponentProps<typeof LayoutDimensions>;
+type Flow = React.ComponentProps<typeof AutoLayoutControls>;
+export type DesignSelectionLabels = Partial<typeof english> & {
+  dimensions?: Dimensions["labels"];
+  prefixes?: Dimensions["prefixes"];
+  flow?: Flow["labels"];
+  grid?: Flow["gridLabels"];
+  getCellLabel?: Flow["getCellLabel"];
+  paint?: Partial<PaintEditorLabels>;
+  states?: Partial<Record<DesignLayerGeometry["state"], string>>;
+  blends?: Partial<Record<DesignLayerGeometry["blend"], string>>;
+};
 
 const limits = { min: 1, max: 20000 };
 export interface DesignSelectionPropertiesProps<
@@ -290,6 +345,9 @@ export interface DesignSelectionPropertiesProps<
   }) => React.ReactNode;
   className?: string;
   ariaLabel?: string;
+  /** Localize inspector labels without changing stored state or blend identifiers. */
+  labels?: DesignSelectionLabels;
+  locale?: Dimensions["locale"];
   /** Extra application sections follow the standard property groups. */
   children?: React.ReactNode;
   layers: readonly DesignLayerIdentity[];
@@ -372,12 +430,14 @@ function Choice<T extends string | number>({
   label,
   value,
   values,
+  mixed,
   format = String,
   onChange,
 }: {
   label: string;
   value: T | null;
   values: readonly T[];
+  mixed: string;
   format?: (value: T) => string;
   onChange: (next: T) => void;
 }) {
@@ -390,26 +450,28 @@ function Choice<T extends string | number>({
       }}
     >
       <SelectTrigger>
-        <SelectValue placeholder="Mixed">
+        <SelectValue placeholder={mixed}>
           {value === null ? undefined : format(value)}
         </SelectValue>
       </SelectTrigger>
-      <SelectPopup>
+      <InspectorSelectPopup>
         {values.map((v) => (
           <SelectItem key={v} value={v}>
             {format(v)}
           </SelectItem>
         ))}
-      </SelectPopup>
+      </InspectorSelectPopup>
     </Select>
   );
 }
 function HistoryMenu({
+  copy,
   undo,
   redo,
   canUndo,
   canRedo,
 }: {
+  copy: typeof english;
   undo: () => void;
   redo: () => void;
   canUndo: boolean;
@@ -419,17 +481,17 @@ function HistoryMenu({
     <Menu>
       <MenuTrigger
         render={
-          <Action label="Selection actions">
+          <Action label={copy.selectionActions}>
             <IconDots />
           </Action>
         }
       />
       <MenuPopup>
         <MenuItem disabled={!canUndo} onClick={undo}>
-          Undo
+          {copy.undo}
         </MenuItem>
         <MenuItem disabled={!canRedo} onClick={redo}>
-          Redo
+          {copy.redo}
         </MenuItem>
       </MenuPopup>
     </Menu>
@@ -463,6 +525,8 @@ export function DesignSelectionProperties<
   renderPositionAction,
   className,
   ariaLabel = "Layer properties",
+  labels,
+  locale,
   children,
   layers: selectedLayers,
   current: selectedGeometry,
@@ -482,6 +546,7 @@ export function DesignSelectionProperties<
   undo,
   redo,
 }: DesignSelectionPropertiesProps<Geometry>) {
+  const copy = { ...english, ...labels };
   if (selectedLayers.length !== selectedGeometry.length)
     throw new Error("Expected one property record per selected layer.");
   const selectionIds = React.useMemo(
@@ -555,13 +620,13 @@ export function DesignSelectionProperties<
           render={
             <Action
               size="sm"
-              label={axis === "width" ? "Width presets" : "Height presets"}
+              label={axis === "width" ? copy.widthPresets : copy.heightPresets}
             >
               <IconChevronDown />
             </Action>
           }
         />
-        <MenuPopup>
+        <MenuPopup align="end" className="design-property-inspector-presets">
           {[0.5, 1.5, 2].map((scale) => (
             <MenuItem
               key={scale}
@@ -578,7 +643,7 @@ export function DesignSelectionProperties<
       </Menu>
     );
     return { width: dimensionMenu("width"), height: dimensionMenu("height") };
-  }, [apply, sizeLimits]);
+  }, [apply, sizeLimits, copy.widthPresets, copy.heightPresets]);
   if (!layers.length)
     return (
       <DesignPropertyInspector
@@ -628,9 +693,9 @@ export function DesignSelectionProperties<
   const history = (
     <>
       {(canUndo || !single) &&
-        action("Undo", <IconArrowBackUp />, undo, !canUndo)}
+        action(copy.undo, <IconArrowBackUp />, undo, !canUndo)}
       {(canRedo || !single) &&
-        action("Redo", <IconArrowForwardUp />, redo, !canRedo)}
+        action(copy.redo, <IconArrowForwardUp />, redo, !canRedo)}
     </>
   );
   const selectedHeader = (
@@ -640,9 +705,9 @@ export function DesignSelectionProperties<
           {history}
           {single && (
             <Flyout
-              label="Component"
+              label={copy.component}
               trigger={
-                <Action label="Component details">
+                <Action label={copy.componentDetails}>
                   <IconComponents />
                 </Action>
               }
@@ -652,9 +717,9 @@ export function DesignSelectionProperties<
             </Flyout>
           )}
           <Flyout
-            label="View code"
+            label={copy.viewCode}
             trigger={
-              <Action label="View code">
+              <Action label={copy.viewCode}>
                 <IconCode />
               </Action>
             }
@@ -670,8 +735,8 @@ export function DesignSelectionProperties<
         {lockedCount > 0 && (
           <span
             role="img"
-            title={lockedCount + " locked"}
-            aria-label={lockedCount + " locked"}
+            title={copy.locked(lockedCount)}
+            aria-label={copy.locked(lockedCount)}
           >
             <IconLock aria-hidden />
           </span>
@@ -686,13 +751,15 @@ export function DesignSelectionProperties<
           <IconComponents />
           {title}
         </Text>
-        <HistoryMenu {...{ undo, redo, canUndo, canRedo }} />
+        <HistoryMenu copy={copy} {...{ undo, redo, canUndo, canRedo }} />
       </div>
       {instanceControl}
       <Choice
-        label="Preview state"
+        label={copy.previewState}
         value={g.state}
-        values={["Default", "Hover", "Focus"]}
+        values={["Default", "Hover", "Focus"] as const}
+        mixed={copy.mixed}
+        format={(state) => labels?.states?.[state] ?? state}
         onChange={(v) =>
           apply((o) => ({ ...o, state: v as LayerGeometry["state"] }))
         }
@@ -709,17 +776,19 @@ export function DesignSelectionProperties<
     const field = (
       <SelectionNumber
         label={label}
+        locale={locale}
         property={key}
         unit={unit}
         min={min}
         max={max}
         value={commonValue(current, numberValues[key])}
-        placeholder="Mixed"
+        placeholder={copy.mixed}
         edit={edit}
       />
     );
     return key === "radius" && radiusTokens ? (
       <RadiusField
+        copy={copy}
         current={current}
         tokens={radiusTokens}
         label={label}
@@ -751,17 +820,17 @@ export function DesignSelectionProperties<
   function renderPosition() {
     const transform = (
       <div className="design-property-inspector-transform">
-        {action("Rotate 90 degrees", <IconRotateClockwise />, () =>
+        {action(copy.rotate, <IconRotateClockwise />, () =>
           apply((o) => ({ ...o, rotation: (o.rotation + 90) % 360 })),
         )}
         {tool(
-          "Flip horizontal",
+          copy.flipHorizontal,
           <IconFlipHorizontal />,
           commonValue(current, (layer) => layer.flipX) ?? "mixed",
           (v) => apply((o) => ({ ...o, flipX: v })),
         )}
         {tool(
-          "Flip vertical",
+          copy.flipVertical,
           <IconFlipVertical />,
           commonValue(current, (layer) => layer.flipY) ?? "mixed",
           (v) => apply((o) => ({ ...o, flipY: v })),
@@ -779,12 +848,12 @@ export function DesignSelectionProperties<
     });
     return (
       <Section
-        title="Position"
+        title={copy.position}
         actions={
           <div className="design-property-inspector-property-actions">
             {frame &&
               tool(
-                "Auto layout",
+                copy.autoLayout,
                 <IconLayoutDistributeHorizontal />,
                 !!g.auto,
                 (v) => apply((o) => ({ ...o, auto: v ? automatic : null })),
@@ -797,7 +866,9 @@ export function DesignSelectionProperties<
             <BaseToolbar.Root
               className="segmented-control"
               key={axis}
-              aria-label={axis ? "Vertical alignment" : "Horizontal alignment"}
+              aria-label={
+                axis ? copy.verticalAlignment : copy.horizontalAlignment
+              }
               disabled={!canAlign}
             >
               {icons.map((Glyph, i) => (
@@ -808,8 +879,8 @@ export function DesignSelectionProperties<
                   onClick={() => alignSelection(axis, i)}
                   aria-label={
                     (axis
-                      ? ["Align top", "Align middle", "Align bottom"]
-                      : ["Align left", "Align center", "Align right"])[i]
+                      ? [copy.alignTop, copy.alignMiddle, copy.alignBottom]
+                      : [copy.alignLeft, copy.alignCenter, copy.alignRight])[i]
                   }
                 >
                   <Glyph />
@@ -823,19 +894,19 @@ export function DesignSelectionProperties<
           {num("Y", "y")}
           {positionAction === undefined ? (
             <Flyout
-              label="Position"
+              label={copy.position}
               trigger={
-                <Action label="Position details">
+                <Action label={copy.positionDetails}>
                   <IconBoxModel2 />
                 </Action>
               }
             >
               {() => (
                 <>
-                  <p>Parent-relative coordinates</p>
+                  <p>{copy.coordinates}</p>
                   <code>
-                    X {commonValue(current, (layer) => layer.x) ?? "Mixed"} · Y{" "}
-                    {commonValue(current, (layer) => layer.y) ?? "Mixed"}
+                    X {commonValue(current, (layer) => layer.x) ?? copy.mixed} ·
+                    Y {commonValue(current, (layer) => layer.y) ?? copy.mixed}
                   </code>
                 </>
               )}
@@ -845,7 +916,7 @@ export function DesignSelectionProperties<
           )}
         </InspectorGrid>
         <InspectorGrid className="design-property-inspector-position-pair">
-          {num("Rotation", "rotation", "degree")}
+          {num(copy.rotation, "rotation", "degree")}
           {transform}
         </InspectorGrid>
       </Section>
@@ -880,8 +951,11 @@ export function DesignSelectionProperties<
         break;
     }
     return (
-      <Section title="Layout" className="design-property-inspector-layout">
+      <Section title={copy.layout} className="design-property-inspector-layout">
         <LayoutDimensions
+          labels={{ mixed: copy.mixed, ...labels?.dimensions }}
+          prefixes={labels?.prefixes}
+          locale={locale}
           {...(incompatibleLock ? {} : { suffixes: dimensionMenus })}
           dimensionsReadOnly={incompatibleLock}
           width={width}
@@ -902,6 +976,10 @@ export function DesignSelectionProperties<
         />
         {frame && g.auto && (
           <AutoLayoutControls
+            locale={locale}
+            labels={labels?.flow}
+            gridLabels={labels?.grid}
+            getCellLabel={labels?.getCellLabel}
             value={g.auto}
             onEdit={(e) => edit(e, patchAutoLayout(automatic))}
           />
@@ -911,28 +989,30 @@ export function DesignSelectionProperties<
   };
   const renderAppearance = () => (
     <Section
-      title="Appearance"
+      title={copy.appearance}
       actions={
         <div className="design-property-inspector-property-actions">
           {tool(
-            "Layer visible",
+            copy.visible,
             visible ? <IconEye /> : <IconEyeOff />,
             visible,
             setVisible,
           )}
           <Flyout
-            label="Blend mode"
+            label={copy.blendMode}
             trigger={
-              <Action label="Blend mode">
+              <Action label={copy.blendMode}>
                 <IconDroplet />
               </Action>
             }
           >
             {() => (
               <Choice
-                label="Blend mode"
+                label={copy.blendMode}
                 value={commonValue(current, (layer) => layer.blend)}
-                values={["normal", "multiply", "screen"]}
+                values={["normal", "multiply", "screen"] as const}
+                mixed={copy.mixed}
+                format={(mode) => labels?.blends?.[mode] ?? mode}
                 onChange={(v) =>
                   apply((o) => ({ ...o, blend: v as LayerGeometry["blend"] }))
                 }
@@ -943,17 +1023,17 @@ export function DesignSelectionProperties<
       }
     >
       <InspectorGrid>
-        {num("Opacity", "opacity", "percent", 0, 100)}
-        {num("Corner radius", "radius", undefined, 0)}
+        {num(copy.opacity, "opacity", "percent", 0, 100)}
+        {num(copy.radius, "radius", undefined, 0)}
         <Flyout
-          label="Corners"
+          label={copy.corners}
           trigger={
-            <Action label="Corner radius settings">
+            <Action label={copy.radiusSettings}>
               <IconBorderCorners />
             </Action>
           }
         >
-          {() => num("All corners", "radius", undefined, 0)}
+          {() => num(copy.allCorners, "radius", undefined, 0)}
         </Flyout>
       </InspectorGrid>
     </Section>
@@ -963,13 +1043,20 @@ export function DesignSelectionProperties<
   const renderFill = () =>
     paints !== null ? (
       <PaintEditor
+        locale={locale}
+        labels={{
+          fill: copy.fill,
+          detachToken: copy.detach,
+          missingToken: copy.missingToken,
+          ...labels?.paint,
+        }}
         singleFillRemove
         headerActions={
           (tokens.length > 0 || firstColor?.token !== undefined) && (
             <Menu>
               <MenuTrigger
                 render={
-                  <Action label="Fill styles">
+                  <Action label={copy.fillStyles}>
                     <IconLayoutGrid />
                   </Action>
                 }
@@ -1005,7 +1092,7 @@ export function DesignSelectionProperties<
                         apply((layer) => applyPaintUpdate(layer, update));
                       }}
                     >
-                      Detach
+                      {copy.detach}
                       <span
                         aria-hidden
                         className="property-token-swatch"
@@ -1046,12 +1133,14 @@ export function DesignSelectionProperties<
           )
         }
         value={paints}
-        onCancelPreview={() => {
-          paintGesture.current = null;
-          edit({ phase: "cancel" }, (layer) => layer);
-        }}
         tokens={tokens}
-        onValueChange={(next, phase) => {
+        onEdit={(event) => {
+          if (event.phase === "cancel") {
+            paintGesture.current = null;
+            edit(event, (layer) => layer);
+            return;
+          }
+          const { phase, value: next } = event;
           const gesture = paintGesture.current;
           const source =
             gesture?.selectionKey === selectionKey ? gesture.source : paints;
@@ -1066,32 +1155,35 @@ export function DesignSelectionProperties<
     ) : (
       <Section title="Fill">
         <div className="design-property-inspector-mixed-paints">
-          Mixed fills
+          {copy.mixedFills}
           <Button
             variant="surface"
             color="gray"
             onClick={() => apply((o) => ({ ...o, paints: firstFill }))}
           >
-            Use first fill
+            {copy.useFirstFill}
           </Button>
         </div>
       </Section>
     );
   const propertyStyle = (
-    name: "Stroke" | "Effects",
     key: "stroke" | "shadow",
     presets: readonly number[],
   ) => {
     const enabled = current.some((o) => o[key] > 0);
     return (
       <Section
-        title={name}
+        title={key === "stroke" ? copy.stroke : copy.effects}
         actions={
           <div className="design-property-inspector-property-actions">
             <Menu>
               <MenuTrigger
                 render={
-                  <Action label={name + " styles"}>
+                  <Action
+                    label={
+                      key === "stroke" ? copy.strokeStyles : copy.effectStyles
+                    }
+                  >
                     <IconLayoutGrid />
                   </Action>
                 }
@@ -1108,7 +1200,13 @@ export function DesignSelectionProperties<
               </MenuPopup>
             </Menu>
             {action(
-              (enabled ? "Remove " : "Add ") + name.toLowerCase(),
+              key === "stroke"
+                ? enabled
+                  ? copy.removeStroke
+                  : copy.addStroke
+                : enabled
+                  ? copy.removeEffects
+                  : copy.addEffects,
               enabled ? <IconMinus /> : <IconPlus />,
               () => apply((o) => ({ ...o, [key]: enabled ? 0 : presets[0] })),
             )}
@@ -1118,7 +1216,7 @@ export function DesignSelectionProperties<
         {enabled ? (
           <InspectorGrid>
             {num(
-              key === "stroke" ? "Stroke width" : "Shadow blur",
+              key === "stroke" ? copy.strokeWidth : copy.shadowBlur,
               key,
               undefined,
               0,
@@ -1129,68 +1227,6 @@ export function DesignSelectionProperties<
       </Section>
     );
   };
-  function renderResponsive() {
-    const hasRule = current.some((layer) => layer.responsive !== null);
-    const allHaveRules =
-      hasRule && current.every((layer) => layer.responsive !== null);
-    const sharedRuleValue = (field: "maxWidth" | "padding") => {
-      const first = g.responsive?.[field];
-      return first !== undefined &&
-        allHaveRules &&
-        current.every((layer) => layer.responsive?.[field] === first)
-        ? first
-        : null;
-    };
-    const breakpoint = sharedRuleValue("maxWidth");
-    const padding = sharedRuleValue("padding");
-    const setRuleValue = (field: "maxWidth" | "padding", value: number) =>
-      apply((o) => ({
-        ...o,
-        responsive: { ...(o.responsive ?? defaultRule), [field]: value },
-      }));
-    return (
-      <Section
-        title="Responsive"
-        actions={action(
-          "Add responsive rule",
-          <IconPlus />,
-          () =>
-            apply((o) =>
-              o.responsive ? o : { ...o, responsive: { ...defaultRule } },
-            ),
-          allHaveRules,
-        )}
-      >
-        {hasRule && (
-          <div className="design-property-inspector-responsive-rule">
-            <Choice
-              label="Breakpoint"
-              value={breakpoint}
-              values={[640, 768, 1024]}
-              format={breakpointLabel}
-              onChange={(value) => setRuleValue("maxWidth", value)}
-            />
-            {action("Remove responsive rule", <IconX />, () =>
-              apply((o) => ({ ...o, responsive: null })),
-            )}
-            <Choice
-              label="Responsive padding"
-              value={padding}
-              values={[8, 16, 24, 32]}
-              format={(value) => `Padding ${value}px`}
-              onChange={(value) => setRuleValue("padding", value)}
-            />
-            {breakpoint !== null && padding !== null && (
-              <code>
-                max-{breakpoints.get(breakpoint) ?? `[${breakpoint}px]`}:px-
-                {padding / 4}
-              </code>
-            )}
-          </div>
-        )}
-      </Section>
-    );
-  }
   function section(
     name: keyof NonNullable<typeof sections>,
     fallback: () => React.ReactNode,
@@ -1215,13 +1251,8 @@ export function DesignSelectionProperties<
         layout: section("layout", renderLayout),
         appearance: section("appearance", renderAppearance),
         fill: section("fill", renderFill),
-        stroke: section("stroke", () =>
-          propertyStyle("Stroke", "stroke", [1, 2, 4]),
-        ),
-        effects: section("effects", () =>
-          propertyStyle("Effects", "shadow", [4, 12, 24]),
-        ),
-        responsive: section("responsive", renderResponsive),
+        stroke: section("stroke", () => propertyStyle("stroke", [1, 2, 4])),
+        effects: section("effects", () => propertyStyle("shadow", [4, 12, 24])),
       }}
     >
       {children}

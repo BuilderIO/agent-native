@@ -62,12 +62,9 @@ describe("contentFilterFields", () => {
     choices: (candidate) =>
       candidate.definition.id === "owner"
         ? [
-            {
-              id: "__current_user__:ada@example.com",
-              name: "Me",
-              filterValue: "ada@example.com",
-            },
+            { id: "@me", name: "Me" },
             { id: "ada@example.com", name: "Ada" },
+            { id: "lin@example.com", name: "Lin" },
             { id: "lin@example.com", name: "Lin" },
           ]
         : (candidate.definition.options.options ?? []),
@@ -101,9 +98,10 @@ describe("contentFilterFields", () => {
     expect(field("summary")?.operators).toContain("starts_with");
   });
 
-  it("lists a person once, as Me when it's the viewer", () => {
+  it("lists Me ahead of each person once", () => {
     expect(field("owner")?.options).toEqual([
-      { id: "ada@example.com", label: "Me" },
+      { id: "@me", label: "Me" },
+      { id: "ada@example.com", label: "Ada" },
       { id: "lin@example.com", label: "Lin" },
     ]);
   });
@@ -172,6 +170,35 @@ describe("contentFiltersToKitState", () => {
     );
     expect(state.items).toMatchObject([
       { kind: "rule", value: ["opt-done", "opt-active", "Gone"] },
+    ]);
+  });
+
+  it("keeps a person saved by the name me apart from Me", () => {
+    const meAndPeople = [
+      { id: "@me", name: "Me" },
+      { id: "ME", name: "ME" },
+    ];
+    const read = (choices: Array<{ id: string; name: string }>) =>
+      contentFiltersToKitState(
+        [
+          {
+            key: "owner",
+            label: "Owner",
+            operator: "contains",
+            value: '["me"]',
+          },
+        ],
+        "and",
+        properties,
+        contentFilterFields(properties, {
+          nameLabel,
+          choices: (candidate) =>
+            candidate.definition.id === "owner" ? choices : [],
+        }),
+      ).items;
+    expect([read(meAndPeople), read(meAndPeople.slice(0, 1))]).toMatchObject([
+      [{ kind: "rule", value: ["ME"] }],
+      [{ kind: "rule", value: ["me"] }],
     ]);
   });
 
@@ -432,5 +459,56 @@ describe("contentFilterQueryKey", () => {
     ).not.toBe(
       contentFilterQueryKey(filters("b"), "and", properties, nameLabel),
     );
+  });
+});
+
+describe("a collection's Form column in the filter menu", () => {
+  const form = property("form", "form_response");
+  const forms = [
+    { id: "intake", name: "Sleep study intake" },
+    { id: "follow-up", name: "Follow-up" },
+  ];
+
+  it("picks one of the collection's forms", () => {
+    const [, field] = contentFilterFields([form], {
+      nameLabel: "Name",
+      choices: () => forms,
+    });
+    expect(field).toEqual({
+      id: "form",
+      label: "form label",
+      type: "choice",
+      options: [
+        { id: "intake", label: "Sleep study intake" },
+        { id: "follow-up", label: "Follow-up" },
+      ],
+    });
+  });
+
+  it("saves the picked form as the filter Content's server applies", () => {
+    const saved: DatabaseFilter[] = [
+      { key: "form", label: "Form", operator: "contains", value: "intake" },
+    ];
+    const state = contentFiltersToKitState(saved, "and", [form]);
+    expect(state.items).toEqual([
+      expect.objectContaining({
+        field: "form",
+        operator: "equals",
+        value: ["intake"],
+      }),
+    ]);
+    expect(
+      kitStateToContentFilters(state, [form], {
+        nameLabel: "Name",
+        previous: saved,
+      }),
+    ).toEqual([
+      {
+        key: "form",
+        label: "form label",
+        operator: "contains",
+        value: "intake",
+      },
+    ]);
   });
 });

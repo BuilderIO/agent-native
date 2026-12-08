@@ -1,7 +1,9 @@
 import { injectSessionReplayIframeBootstrap } from "@agent-native/core/client/host";
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 
+import { interactCaptureBridgeScript } from "../../../../.generated/bridge/interact-capture.generated";
 import { interactLinksBridgeScript } from "../../../../.generated/bridge/interact-links.generated";
+import { interactSourceBridgeScript } from "../../../../.generated/bridge/interact-source.generated";
 import { interactTweaksBridgeScript } from "../../../../.generated/bridge/interact-tweaks.generated";
 import { renderResolvedRootBlock } from "../../../../shared/resolve-tweaks";
 import type { ScreenHeightMode } from "../multi-screen/screen-height";
@@ -20,7 +22,12 @@ import { withLocalRuntimes } from "./local-runtime";
 import { PREVIEW_THEME_BRIDGE_SCRIPT } from "./preview-theme";
 
 export const INTERACT_LINKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-links-bridge>${interactLinksBridgeScript}</script>`;
+export function interactSourceBridgeScriptFor(hostOrigin: string): string {
+  const origin = hostOrigin.replace(/[&"<>]/g, "");
+  return `<script data-agent-native-interact-source-bridge data-host-origin="${origin}">${interactSourceBridgeScript}</script>`;
+}
 const INTERACT_TWEAKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-tweaks-bridge>${interactTweaksBridgeScript}</script>`;
+export const INTERACT_CAPTURE_BRIDGE_SCRIPT = `<script data-agent-native-interact-capture-bridge>${interactCaptureBridgeScript}</script>`;
 
 /**
  * What an Interact markup preview adds to the design: the theme bridge, which
@@ -33,7 +40,8 @@ const INTERACT_TWEAKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-tweaks
 const INTERACT_PREVIEW_BRIDGES =
   PREVIEW_THEME_BRIDGE_SCRIPT +
   INTERACT_LINKS_BRIDGE_SCRIPT +
-  INTERACT_TWEAKS_BRIDGE_SCRIPT;
+  INTERACT_TWEAKS_BRIDGE_SCRIPT +
+  INTERACT_CAPTURE_BRIDGE_SCRIPT;
 
 export const INTERACT_TWEAKS_STYLE_ATTRIBUTE =
   "data-agent-native-interact-tweaks";

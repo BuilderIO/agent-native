@@ -43,6 +43,8 @@ vi.mock("@agent-native/core/client/hooks", () => ({
 import { DesignColorTokensProvider } from "../edit-panel/design-color-tokens";
 import { TokenScrubInput, type TokenFieldBinding } from "./TokenScrubInput";
 
+// oracle-change(templates/design/app/components/design/inspector/ScrubInput.gesture.test.ts): the scrub field is now a Base UI number field that owns pending-commit handling and gestures
+
 let container: HTMLDivElement;
 let root: Root;
 
@@ -114,7 +116,7 @@ function type(input: HTMLInputElement, value: string) {
 function options() {
   return Array.from(
     document.querySelectorAll<HTMLElement>('[role="option"]'),
-  ).map((option) => option.getAttribute("data-token-field-option"));
+  ).map((option) => option.getAttribute("data-property-token-option"));
 }
 
 function headings() {
@@ -153,10 +155,11 @@ describe("TokenScrubInput", () => {
     if (!input) throw new Error("missing field");
     act(() => input.focus());
     key(input, "ArrowDown");
-    key(input, "ArrowDown");
     expect(onChange).toHaveBeenLastCalledWith(79, expect.anything());
+    key(input, "ArrowDown");
+    expect(onChange).toHaveBeenLastCalledWith(78, expect.anything());
     key(input, "ArrowUp");
-    expect(onChange).toHaveBeenLastCalledWith(80, expect.anything());
+    expect(onChange).toHaveBeenLastCalledWith(79, expect.anything());
   });
 
   it("opens on ↓ with the accepted tokens grouped, aliases before scales", () => {
@@ -166,7 +169,7 @@ describe("TokenScrubInput", () => {
 
     expect(
       container
-        .querySelector("button[data-token-field-chevron]")
+        .querySelector("button[data-property-token-chevron]")
         ?.getAttribute("aria-expanded"),
     ).toBe("true");
     expect(options()).toEqual([
@@ -203,7 +206,7 @@ describe("TokenScrubInput", () => {
     expect(options()[0]).toBe("detach");
     expect(
       document
-        .querySelector('[data-token-field-option="space-page"]')
+        .querySelector('[data-property-token-option="space-page"]')
         ?.getAttribute("aria-selected"),
     ).toBe("true");
 
@@ -211,6 +214,18 @@ describe("TokenScrubInput", () => {
     act(() => input.focus());
     key(input, "Backspace");
     expect(binding.onDetach).toHaveBeenCalledWith("56px");
+  });
+
+  it("marks only a bound field as bound, for the brand-ink name", () => {
+    const bound = render("var(--space-page)", 56).input;
+    expect(
+      bound.closest(".property-token-combobox")?.hasAttribute("data-bound"),
+    ).toBe(true);
+
+    const plain = render("56px", 56).input;
+    expect(
+      plain.closest(".property-token-combobox")?.hasAttribute("data-bound"),
+    ).toBe(false);
   });
 
   it("commits a typed number as a custom value", () => {
@@ -226,14 +241,14 @@ describe("TokenScrubInput", () => {
     expect(binding.onBind).not.toHaveBeenCalled();
   });
 
-  it("commits a number typed after ↓ opened the list", () => {
+  it("commits a number typed after ↓ opened the list", async () => {
     const { input, binding, onChange } = render(undefined);
     act(() => input.focus());
     key(input, "ArrowDown");
     type(input, "30");
     key(input, "Enter");
 
-    expect(options()).toEqual([]);
+    await vi.waitFor(() => expect(options()).toEqual([]));
     expect(onChange).toHaveBeenCalledWith(
       30,
       expect.objectContaining({ phase: "commit" }),
@@ -330,7 +345,7 @@ describe("TokenScrubInput", () => {
     const scrolled: string[] = [];
     vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(
       function (this: HTMLElement) {
-        scrolled.push(this.getAttribute("data-token-field-option") ?? "");
+        scrolled.push(this.getAttribute("data-property-token-option") ?? "");
       },
     );
     const { input } = render(undefined);

@@ -26,11 +26,11 @@ import {
   codeLayerNodeMatchesBridgeTarget,
   preferredCodeLayerSelector,
 } from "@/pages/design-editor/code-layer-state";
-import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import {
   applyRelativeDeltaToStyleValue,
   applyRelativeExpressionToStyleValue,
   getFreshActiveFileContent,
+  relativeDeltaFloor,
 } from "@/pages/design-editor/editor-state";
 import { applyScopedVisualStyleEdit } from "@/pages/design-editor/pending-edits";
 import type { DesignFile } from "@/pages/design-editor/types";
@@ -43,8 +43,6 @@ import {
 
 export interface CommitRelativeStyleDeltaToSelectedLayersArgs {
   activeCanvasSourceType?: "inline" | "localhost" | "fusion";
-  activeBreakpointUpperBoundPx: number | null;
-  activeBreakpointWidthStateRef: RefObject<number | undefined>;
   activeContent: string;
   activeFile: DesignFile;
   applyFileContentUpdate: (
@@ -87,7 +85,6 @@ export interface CommitRelativeStyleDeltaToSelectedLayersArgs {
   getProjectionContentForScreen?: (screenId: string) => string;
   lastLocalContentRef: RefObject<string | null>;
   latestActiveContentRef: RefObject<string | null>;
-  responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   selectedLayerTargetsRef: RefObject<SelectedLayerTarget[]>;
   reportLinkedEditUnavailable?: (
     reason: "scope" | "source" | "targets",
@@ -127,8 +124,6 @@ export function applyRelativeRotationToTransform(
 export function runCommitRelativeStyleDeltaToSelectedLayers(
   {
     activeCanvasSourceType,
-    activeBreakpointUpperBoundPx,
-    activeBreakpointWidthStateRef,
     activeContent,
     activeFile,
     applyFileContentUpdate,
@@ -140,7 +135,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     getProjectionContentForScreen,
     lastLocalContentRef,
     latestActiveContentRef,
-    responsiveEditScopeRef,
     selectedLayerTargetsRef,
     reportLinkedEditUnavailable,
     setSelectedElement,
@@ -148,6 +142,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
   property: string | string[],
   operation: number | ScrubRelativeExpression,
   pendingUndoGestureId?: string,
+  constantStyles?: Record<string, string>,
 ) {
   if (!canEditDesign) return false;
   const effectiveLayerState = effectiveCodeLayerStateRef.current;
@@ -176,7 +171,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     Record<string, string>
   >();
   const stylesForTarget = (target: SelectedLayerTarget) => {
-    const styles: Record<string, string> = {};
+    const styles: Record<string, string> = { ...constantStyles };
     for (const property of mirroredProperty ? [properties[0]!] : properties) {
       const writeProperty = property === "rotation" ? "transform" : property;
       const currentValue =
@@ -197,7 +192,11 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
         property === "rotation"
           ? applyRelativeRotationToTransform(currentValue, operation)
           : typeof operation === "number"
-            ? applyRelativeDeltaToStyleValue(currentValue, operation)
+            ? applyRelativeDeltaToStyleValue(
+                currentValue,
+                operation,
+                relativeDeltaFloor(property),
+              )
             : applyRelativeExpressionToStyleValue(currentValue, operation);
       if (nextValue === null) return null;
       styles[writeProperty] = nextValue;
@@ -260,14 +259,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     });
   });
   if (includesLinkedTarget) {
-    const lowerBoundPx =
-      responsiveEditScopeRef.current === "only"
-        ? (activeBreakpointWidthStateRef.current ?? null)
-        : null;
-    if (activeBreakpointUpperBoundPx !== null || lowerBoundPx !== null) {
-      reportLinkedEditUnavailable?.("scope");
-      return true;
-    }
     if (
       !targetsResolved ||
       styleTargets.length !== targets.length ||
@@ -385,11 +376,6 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
           property: writeProperty,
           value,
           source,
-          upperBoundPx: activeBreakpointUpperBoundPx,
-          lowerBoundPx:
-            responsiveEditScopeRef.current === "only"
-              ? activeBreakpointWidthStateRef.current
-              : null,
         });
         if (patch.result.status !== "applied") return;
         targetNextContent = patch.content;

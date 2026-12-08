@@ -407,6 +407,19 @@ describe("comment review interactions", () => {
       ).not.toBeNull();
     },
   );
+  it("keeps the title an agent gave its proposal", () => {
+    render(null, [], "inline", {
+      suggestions: ["one", "two"].map((id) => ({
+        ...proposalSuggestion(id),
+        actorKind: "agent" as const,
+      })),
+    });
+    expect(
+      container.querySelector(
+        "[data-suggestion-proposal='proposal'] > button[aria-expanded]",
+      )?.textContent,
+    ).toContain("Suggest edits");
+  });
   it("keeps an expanded proposal open and counts the edits left after its first is accepted", () => {
     const members = ["one", "two", "three"].map((id) => proposalSuggestion(id));
     const header = () =>
@@ -415,7 +428,9 @@ describe("comment review interactions", () => {
       );
     render(null, [], "inline", { suggestions: members });
     expect(header()?.getAttribute("aria-expanded")).toBe("false");
-    expect(header()?.textContent).toContain("comments.proposalEditCount:3");
+    expect(header()?.textContent).toBe(
+      "comments.suggestionscomments.proposalEditCount:3",
+    );
     act(() => header()!.click());
     expect(header()?.getAttribute("aria-expanded")).toBe("true");
 

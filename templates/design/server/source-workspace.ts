@@ -561,9 +561,14 @@ export async function prepareInlineSourceEdit(args: {
 export async function writeInlineSourceFile(
   input: Parameters<typeof writeInlineSourceFileContent>[0],
 ): ReturnType<typeof writeInlineSourceFileContent> {
+  const { content } = input;
   const args = {
     ...input,
-    content: restoreSignedCanvasImageUrls(input.content),
+    content:
+      typeof content === "function"
+        ? (liveContent: string) =>
+            restoreSignedCanvasImageUrls(content(liveContent))
+        : restoreSignedCanvasImageUrls(content),
   };
   return writeWithLegacyEmailFrameTypes({
     designId: args.designId,
@@ -578,10 +583,10 @@ export async function writeInlineSourceFile(
 }
 
 async function writeInlineSourceFileContent(
-  args: {
+  req: {
     designId: string;
     file: SourceWorkspaceFile;
-    content: string;
+    content: string | ((liveContent: string) => string);
     expectedVersionHash?: string;
     expectedWorkingCopyHash?: string;
     identityOnly?: boolean;
@@ -598,10 +603,10 @@ async function writeInlineSourceFileContent(
   changed: boolean;
   updatedAt: string;
 }> {
-  return withPreparedSourceFileMutation(args.file.id, "agent", async (lease) =>
-    withDesignSourceMutationTransaction(args.designId, async (tx) => {
-      const access = await assertAccess("design", args.designId, "editor");
-      const [currentFile] = await tx
+  return withPreparedSourceFileMutation(req.file.id, "agent", async (lease) =>
+    withDesignSourceMutationTransaction(req.designId, async (tx) => {
+      const access = await assertAccess("design", req.designId, "editor");
+      const stored = await tx
         .select({
           id: schema.designFiles.id,
           designId: schema.designFiles.designId,
@@ -616,14 +621,15 @@ async function writeInlineSourceFileContent(
             schema.designFiles.contentOperationResultHash,
         })
         .from(schema.designFiles)
-        .where(eq(schema.designFiles.id, args.file.id))
+        .where(eq(schema.designFiles.id, req.file.id))
         .limit(1);
-      if (!currentFile || currentFile.designId !== args.designId) {
+      const currentFile = stored.find((row) => row.designId === req.designId);
+      if (!currentFile) {
         throw new Error("Source file not found.");
       }
       let hasCollaborationState = false;
       try {
-        hasCollaborationState = await hasCollabState(args.file.id);
+        hasCollaborationState = await hasCollabState(req.file.id);
       } catch {
         throw sourceVersionUnverifiable();
       }
@@ -637,6 +643,13 @@ async function writeInlineSourceFileContent(
       const current = {
         content: liveContent,
         versionHash: sourceContentHash(liveContent),
+      };
+      const args = {
+        ...req,
+        content:
+          typeof req.content === "function"
+            ? req.content(current.content)
+            : req.content,
       };
       let storedFrameType:
         | { value: ReturnType<typeof storedScreenFrameType> }

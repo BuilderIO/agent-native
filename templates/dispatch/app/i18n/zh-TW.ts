@@ -1,6 +1,11 @@
 import { chatFirstPageTranslations } from "../chat-first-pages";
+import { desktopDownloadTranslations } from "../desktop-download-i18n";
+import { mvpHomeMessages } from "../mvp-home";
+import { mvpMentionsMessages } from "../mvp-mentions";
+import { mvpShellMessages } from "../mvp-shell";
 
 const messages = {
+  desktopDownload: desktopDownloadTranslations["zh-TW"],
   root: {
     builderWorkspaceNotice:
       "Builder \u5718\u968a\u61c9\u7528\u7a0b\u5f0f\u4f4d\u65bc Builder \u5de5\u4f5c\u5340\u3002",
@@ -514,6 +519,9 @@ const messages = {
         "儲存的 Agent-Native.com 託管應用程式設定無效。儲存一個值即可取代它。",
     },
   },
+  mvpShell: mvpShellMessages["zh-TW"],
+  mvpHome: mvpHomeMessages["zh-TW"],
+  mvpMentions: mvpMentionsMessages["zh-TW"],
 };
 
 export default messages;

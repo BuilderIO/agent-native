@@ -3,17 +3,17 @@ import {
   useActionMutation,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { IconUpload } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import {
   MAX_BROWSER_FIG_BYTES,
   validateFigUploadFile,
@@ -58,7 +58,9 @@ export function HomeImportButton() {
       openFallbackInput: () => fileInput.current?.click(),
       onFile: (file) => void importFile(file),
       onError: (error) =>
-        toast.error(t("designEditor.import.errors.uploadFailed"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.import.errors.uploadFailed"),
           description:
             error instanceof Error ? error.message : t("common.genericError"),
         }),
@@ -70,11 +72,13 @@ export function HomeImportButton() {
       maxBytes: MAX_BROWSER_FIG_BYTES,
     });
     if (validationError) {
-      toast.error(
-        validationError === "too-large"
-          ? t("designEditor.import.errors.figFileTooLarge")
-          : t("designEditor.import.errors.invalidFigFile"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          validationError === "too-large"
+            ? t("designEditor.import.errors.figFileTooLarge")
+            : t("designEditor.import.errors.invalidFigFile"),
+      });
       return;
     }
     pending.current = true;
@@ -96,20 +100,27 @@ export function HomeImportButton() {
         // it would stay empty. File → Import keeps that fallback.
         releaseFigImportToast(toastOwner);
         if (decodeError instanceof FigFileRefusedError) {
-          toast.error(figFileRefusalMessage(decodeError.refusal, t), {
+          toast.add({
+            type: "error",
+            title: figFileRefusalMessage(decodeError.refusal, t),
             id: FIG_IMPORT_TOAST_ID,
             description: file.name,
           });
         } else {
-          toast.error(t("designEditor.import.errors.importFailed"), {
+          toast.add({
+            type: "error",
+            title: t("designEditor.import.errors.importFailed"),
             id: FIG_IMPORT_TOAST_ID,
             description:
               decodeError instanceof Error
                 ? decodeError.message
                 : t("common.genericError"),
-            action: {
-              label: t("homeContext.retry"),
-              onClick: () => void importFile(file),
+            actionProps: {
+              children: t("homeContext.retry"),
+              onClick: () => {
+                toast.close(FIG_IMPORT_TOAST_ID);
+                void importFile(file);
+              },
             },
           });
         }
@@ -135,12 +146,17 @@ export function HomeImportButton() {
         cause.message !== t("home.failedToCreateDesign")
           ? cause.message
           : undefined;
-      toast.error(actionMessage ?? t("home.failedToCreateDesign"), {
+      toast.add({
+        type: "error",
+        title: actionMessage ?? t("home.failedToCreateDesign"),
         id: FIG_IMPORT_TOAST_ID,
         description: detail,
-        action: {
-          label: t("homeContext.retry"),
-          onClick: () => void importFile(file),
+        actionProps: {
+          children: t("homeContext.retry"),
+          onClick: () => {
+            toast.close(FIG_IMPORT_TOAST_ID);
+            void importFile(file);
+          },
         },
       });
     } finally {
@@ -164,19 +180,23 @@ export function HomeImportButton() {
         }}
       />
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            type="button"
-            size="sm"
-            disabled={busy}
-            aria-label={t("home.import")}
-            onClick={pickFile}
-          >
-            <IconUpload />
-            <span className="design-home-import-label">{t("home.import")}</span>
-          </Button>
+        <TooltipTrigger
+          render={
+            <Button
+              type="button"
+              variant="surface"
+              color="gray"
+              size="md"
+              disabled={busy}
+              aria-label={t("home.import")}
+              onClick={pickFile}
+            />
+          }
+        >
+          <IconUpload />
+          <span className="design-home-import-label">{t("home.import")}</span>
         </TooltipTrigger>
-        <TooltipContent>{t("home.figmaFile")}</TooltipContent>
+        <TooltipPopup>{t("home.figmaFile")}</TooltipPopup>
       </Tooltip>
     </>
   );

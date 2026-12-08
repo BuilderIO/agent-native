@@ -352,6 +352,7 @@ export {
   createContextXrayPlugin,
   defaultContextXrayPlugin,
 } from "../agent/context-xray/plugin.js";
+export { isContextLeftOut } from "../agent/context-xray/leave-out.js";
 export {
   createObservationalMemoryPlugin,
   defaultObservationalMemoryPlugin,
@@ -567,6 +568,12 @@ export {
   mergeCoreSharingActions,
   registerPackageActions,
 } from "./action-discovery.js";
+export {
+  ensureActionEntryLoaded,
+  LazyActionNotLoadedError,
+  lazyActionModule,
+  loadAllLazyActions,
+} from "./lazy-actions.js";
 export {
   attachToolSearch,
   createToolSearchEntry,
@@ -933,12 +940,25 @@ export {
   reserveFusionHostingSlug,
   deployFusionProject,
   getFusionDeploys,
+  createFusionProject,
+  createFusionBranch,
+  abortFusionBranchRun,
+  createFusionPreviewBranch,
+  archiveFusionBranch,
+  mergeFusionBranch,
+  deleteFusionProject,
   getFusionBranchEditorUrl,
   getFusionHostingUrl,
   type FusionBranchRef,
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,
 } from "./fusion-app.js";
+export {
+  isAnStudioFlagEnabled,
+  registerAnStudioChatHooks,
+  registerAnStudioServiceAccountRefresh,
+  runAsAnStudioServiceAccount,
+} from "./an-studio-service-account.js";
 
 export {
   sendEmail,

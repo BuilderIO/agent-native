@@ -5,7 +5,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { createRealtimeVoiceAudioLevelStore } from "./realtime-voice-audio-level.js";
 import {
   ComposerRuntimeAdaptersProvider,
@@ -218,7 +218,7 @@ describe("TiptapComposer dictation", () => {
 
     const alert = container.querySelector('[role="alert"]');
     expect(alert?.textContent).toContain("Microphone access is blocked.");
-    expect(alert?.className).toContain("--agent-kit-warning");
+    expect(alert?.getAttribute("data-color")).toBe("warning");
     expect(alert?.querySelector("svg.tabler-icon-alert-triangle")).not.toBe(
       null,
     );
@@ -401,7 +401,7 @@ describe("TiptapComposer primary slot", () => {
     expect(trailing()).toEqual(["voice-button", "send-button"]);
     expect(send()?.dataset.composerPrimary).toBe("send");
     expect(send()?.disabled).toBe(true);
-    expect(send()?.className).toContain("disabled:opacity-30");
+    expect(send()?.hasAttribute("data-disabled")).toBe(true);
   });
 
   it("puts Stop in the primary slot while a run is active and the draft is empty", async () => {

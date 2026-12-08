@@ -338,6 +338,44 @@ export const NestedLibraryViews: StoryObj<typeof Demo> = {
   },
 };
 
+export const RenamePage: StoryObj<typeof Demo> = {
+  render: function RenamePageExample() {
+    const [pages, setPages] = React.useState([
+      { id: "home", label: "Home" },
+      { id: "docs", label: "Docs" },
+    ]);
+    const [renaming, setRenaming] = React.useState<string | null>(null);
+    return (
+      <div style={{ inlineSize: 240 }}>
+        <DesignFilePageList
+          label="Pages"
+          value="home"
+          onValueChange={() => {}}
+          pages={pages}
+          renamingId={renaming}
+          onRenameRequest={setRenaming}
+          onRenameCancel={() => setRenaming(null)}
+          onRenameSubmit={(id, name) => {
+            setPages((current) =>
+              current.map((page) =>
+                page.id === id ? { ...page, label: name } : page,
+              ),
+            );
+            setRenaming(null);
+          }}
+        />
+      </div>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.dblClick(canvas.getByRole("button", { name: "Docs" }));
+    const field = canvas.getByRole("textbox", { name: "Pages" });
+    await userEvent.clear(field);
+    await userEvent.type(field, "Pricing{Enter}");
+    await expect(canvas.getByRole("button", { name: "Pricing" })).toBeVisible();
+  },
+};
+
 export const NarrowPageList: StoryObj<typeof Demo> = {
   render: function NarrowPageListExample() {
     const [page, setPage] = React.useState("library");

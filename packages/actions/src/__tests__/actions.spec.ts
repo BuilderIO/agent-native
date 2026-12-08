@@ -1,12 +1,8 @@
-import fs from "node:fs";
 import http from "node:http";
-import os from "node:os";
-import path from "node:path";
 
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { runActionCli } from "../cli.js";
 import {
   ActionClientError,
   actionErrorMessage,
@@ -20,38 +16,20 @@ import {
   defineAction,
   defineActionErrors,
   fail,
-  generateActionArtifacts,
   isActionError,
   isActionPostCommitError,
+  schemaToJsonSchema,
   toAiSdkTools,
   toAnthropicTools,
   toNodeHandler,
   toOpenAiTools,
 } from "../index.js";
-import { withAgentNativeActions } from "../next-config.js";
 import {
   callNextAction,
   parseFormData,
   runFormAction,
 } from "../next-server.js";
 import { createNextHandler } from "../next.js";
-
-const tempDirs: string[] = [];
-
-function makeTempDir(prefix: string): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
-  tempDirs.push(dir);
-  return dir;
-}
-
-afterEach(() => {
-  while (tempDirs.length > 0) {
-    const dir = tempDirs.pop();
-    if (dir && fs.existsSync(dir)) {
-      fs.rmSync(dir, { recursive: true, force: true });
-    }
-  }
-});
 
 interface TestUserContext {
   caller: string;
@@ -430,9 +408,86 @@ describe("MCP Streamable HTTP & AI SDK adapters", () => {
       title: "From OpenAI SDK",
     });
   });
+
+  it("gives the Vercel AI SDK a schema every AI SDK version reads, with a JSON Schema for every action", async () => {
+    const titleSchema = z.object({ title: z.string() });
+    const actions = createActions({
+      actions: {
+        "with-schema": defineAction({
+          description: "Has a schema",
+          schema: titleSchema,
+          run: async ({ title }) => title,
+        }),
+        "with-tool-schema": defineAction({
+          description: "Has a schema and an explicit tool schema",
+          schema: titleSchema,
+          toolSchema: {
+            type: "object",
+            properties: { title: { type: "string", description: "Override" } },
+            required: ["title"],
+          },
+          run: async ({ title }) => title,
+        }),
+        "no-schema": defineAction({
+          description: "Takes no input",
+          run: async () => "ok",
+        }),
+      },
+    });
+    const tools = toAiSdkTools(actions, {
+      context: { caller: "agent", source: "agent", headers: new Headers() },
+    });
+
+    expect(tools["with-schema"]?.inputSchema).toBe(titleSchema);
+
+    const override = tools["with-tool-schema"]?.inputSchema;
+    expect(override?.["~standard"].vendor).toBe("agent-native");
+    expect(schemaToJsonSchema(override, "input")).toEqual({
+      type: "object",
+      properties: { title: { type: "string", description: "Override" } },
+      required: ["title"],
+    });
+    expect(
+      await override?.["~standard"].validate({ title: 42 }),
+    ).toHaveProperty("issues");
+    expect(
+      await override?.["~standard"].validate({ title: "ok" }),
+    ).toMatchObject({ value: { title: "ok" } });
+    expect(Reflect.get(Object(override), Symbol.for("vercel.ai.schema"))).toBe(
+      true,
+    );
+    expect(override).toMatchObject({
+      jsonSchema: { properties: { title: { description: "Override" } } },
+    });
+    const validateOverride = Reflect.get(Object(override), "validate");
+    await expect(validateOverride({ title: 42 })).resolves.toMatchObject({
+      success: false,
+      error: { message: expect.stringContaining('"with-tool-schema"') },
+    });
+    await expect(validateOverride({ title: "ok" })).resolves.toEqual({
+      success: true,
+      value: { title: "ok" },
+    });
+
+    const empty = tools["no-schema"]?.inputSchema;
+    expect(empty?.["~standard"].vendor).toBe("agent-native");
+    expect(schemaToJsonSchema(empty, "input")).toEqual({
+      type: "object",
+      properties: {},
+      additionalProperties: false,
+    });
+    expect(await empty?.["~standard"].validate({})).toEqual({ value: {} });
+    await expect(
+      Reflect.get(Object(empty), "validate")({ extra: 1 }),
+    ).resolves.toEqual({ success: true, value: { extra: 1 } });
+    expect(tools["no-schema"]?.parameters).toBe(empty);
+    await expect(tools["no-schema"]?.execute({})).resolves.toBe("ok");
+  });
 });
 
-describe("Next.js adapter, codegen, and CLI", () => {
+// oracle-change: All 11 scaffold assertions moved intact to cli-and-coercion.spec.ts to share Jiti startup.
+
+describe("Next.js adapter", () => {
   it("routes Next.js catch-all params, guards RSC mutations, and parses FormData", async () => {
     const { actions } = createTestRegistry();
     const handlers = createNextHandler(actions);
@@ -459,56 +514,6 @@ describe("Next.js adapter, codegen, and CLI", () => {
       headers: { "x-test-user": "u1" },
     });
     expect(created).toMatchObject({ title: "From FormData" });
-  });
-
-  it("runs deterministic codegen, next config wrapper, and CLI init/inspect/run", async () => {
-    const dir = makeTempDir("an-actions-cli-");
-    fs.writeFileSync(
-      path.join(dir, "package.json"),
-      JSON.stringify({ name: "sample-next", dependencies: { next: "16.0.0" } }),
-    );
-
-    expect(await runActionCli(["init", "--cwd", dir, "--dry-run"])).toBe(0);
-    expect(fs.existsSync(path.join(dir, "actions/hello.ts"))).toBe(false);
-
-    expect(await runActionCli(["init", "--cwd", dir])).toBe(0);
-    expect(fs.existsSync(path.join(dir, "actions/hello.ts"))).toBe(true);
-    expect(
-      fs.existsSync(path.join(dir, "app/api/agent-native/[...path]/route.ts")),
-    ).toBe(true);
-    expect(fs.existsSync(path.join(dir, ".generated/actions.ts"))).toBe(true);
-    expect(fs.existsSync(path.join(dir, ".generated/action-types.d.ts"))).toBe(
-      true,
-    );
-
-    const cfg = withAgentNativeActions(
-      { reactStrictMode: true },
-      { projectRoot: dir },
-    );
-    expect(cfg).toEqual({ reactStrictMode: true });
-
-    fs.writeFileSync(path.join(dir, "actions/hello.js"), "export default {};");
-    expect(() => generateActionArtifacts({ projectRoot: dir })).toThrow(
-      /Action "hello"/,
-    );
-    fs.rmSync(path.join(dir, "actions/hello.js"));
-
-    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
-    try {
-      const code = await runActionCli([
-        "hello",
-        "--cwd",
-        dir,
-        "--name",
-        "Steve",
-      ]);
-      expect(code).toBe(0);
-      expect(logSpy).toHaveBeenCalledWith(
-        JSON.stringify({ message: "Hello, Steve!" }, null, 2),
-      );
-    } finally {
-      logSpy.mockRestore();
-    }
   });
 });
 

@@ -1,12 +1,36 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import type { ColorFormat } from "@agent-native/toolkit/ui/base-ui/color-model";
 import {
-  formatDisplayP3Css,
-  formatOklchCss,
-  OKLCH_ACHROMATIC_CHROMA,
-  rgbaToLinearSrgb,
-  type Vec3,
-} from "@shared/color-spaces";
+  ColorPicker,
+  type ColorPickerArea,
+} from "@agent-native/toolkit/ui/base-ui/color-picker";
+import {
+  formatForValue,
+  oklchOf,
+  readPickerColor,
+  rewriteAlpha,
+  writeColor,
+} from "@agent-native/toolkit/ui/base-ui/color-picker-model";
+import { OKLCH_ACHROMATIC_CHROMA } from "@agent-native/toolkit/ui/base-ui/color-spaces";
+import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";
+import { GradientPane } from "@agent-native/toolkit/ui/base-ui/gradient-pane";
+import {
+  PAINT_TYPE_LABELS,
+  PaintPickerPopup,
+  type PaintPickerTab,
+} from "@agent-native/toolkit/ui/base-ui/paint-picker";
+import {
+  PaintIconGradient,
+  PaintIconImage,
+  PaintIconShader,
+  PaintIconSolid,
+} from "@agent-native/toolkit/ui/base-ui/paint-picker-icons";
+import {
+  Popover,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
 import {
   alphaToOpacity,
   isWideGamutNotation,
@@ -14,11 +38,8 @@ import {
   parseCssColor,
   parseCssColorExtended,
   rgbaToCss,
-  rgbaToHsl,
-  hslToRgba,
   opacityToAlpha,
   withColorOpacity,
-  type HslaColor,
   type RgbaColor,
 } from "@shared/color-utils";
 import {
@@ -28,8 +49,8 @@ import {
   textContrastRatio,
   type ContrastFix,
 } from "@shared/wcag-contrast";
-import { IconColorPicker, IconGridDots } from "@tabler/icons-react";
 import {
+  isValidElement,
   useDeferredValue,
   useEffect,
   useMemo,
@@ -38,28 +59,13 @@ import {
   type ReactNode,
 } from "react";
 
-import { Input } from "@/components/ui/input";
-import {
-  Popover,
-  PopoverAnchor,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 import type { StyleChangeMeta } from "../edit-panel/style-change-types";
+import {
+  BLEND_MODE_GROUPS,
+  BLEND_MODE_OPTIONS,
+} from "../edit-panel/style-options";
 import type { ShaderEditorContext } from "../shader-source-coordination";
 import {
   ContrastBar,
@@ -71,63 +77,15 @@ import {
   computeContrastMap,
   readContrast,
 } from "./color-picker-contrast-model";
-import {
-  ColorTrack,
-  SaturationBrightnessField,
-  ScrubbyNumberInput,
-} from "./color-picker-controls";
-import { InlinePaintField } from "./color-picker-fields";
-import {
-  FillFieldChevron,
-  FillFieldFace,
-  FillFieldSwatch,
-  FillFieldText,
-} from "./color-picker-fill-field";
 import { ColorLibraries } from "./color-picker-libraries";
-import {
-  gamutFallbacks,
-  linearFromWideSquare,
-  modeForValue,
-  modeNotation,
-  oklchCells,
-  oklchOf,
-  p3Cells,
-  displayP3Of,
-  hueTrackBackground,
-  readWideColor,
-  rewriteAlpha,
-  wideHueColor,
-  wideSquareHsv,
-  withOklchCell,
-  withP3Cell,
-  writeColor,
-} from "./color-picker-model";
 import type {
   NestedColorRequest,
   RenderNestedColorPicker,
 } from "./color-picker-nested";
-import { PaintRow, type PaintRowEntry } from "./color-picker-paint-row";
 import {
-  BLEND_MODE_OPTIONS,
-  GRADIENT_KINDS,
-  GRADIENT_TYPES,
-  NO_FILL_PAINT,
-  PAINT_ROW_TYPES,
-} from "./color-picker-paint-types";
-import {
-  ColorCompareSwatch,
-  ColorModeSelect,
-  ColorPickerHeader,
-  CopyValueButton,
-  DocumentColors,
-  type ColorPickerTab,
-} from "./color-picker-sections";
-import {
-  alphaTrackBackground,
-  alphaTrackBackgroundFor,
-  CHECKER_B,
   looksLikeImageOrGradient,
   toCssColor,
+  colorSwatchPaint,
   triggerSwatchStyle,
 } from "./color-picker-swatch";
 import {
@@ -138,29 +96,20 @@ import {
   type DesignColorToken,
   type DesignColorTokens,
 } from "./color-picker-tokens";
-import {
-  expandHexShorthand,
-  hasHexAlpha,
-  hsvToRgba,
-  rgbaToHsv,
-  toDisplayHex,
-  type DesignColorMode,
-  type HsvaColor,
-} from "./color-picker-utils";
+import type { DesignColorMode } from "./color-picker-utils";
 import {
   fillPaintName,
   readFillField,
-  showsChevron,
   showsOpacity,
 } from "./fill-field-reading";
 import {
-  GradientEditor,
   defaultGradient,
   gradientToCss,
   parseGradientCss,
   type GradientKind,
   type GradientValue,
-} from "./GradientEditor";
+} from "./gradient-css";
+import { useGradientPaneLabels } from "./gradient-pane-labels";
 import {
   ImageFillControls,
   imageFillToCss,
@@ -172,17 +121,8 @@ import {
   persistNativeShaderEdit,
   selectedNativeInstances,
 } from "./NativeShaderPanel";
+import { PaintField, type PaintFieldFace } from "./PaintField";
 
-export {
-  computeScrubbedValue,
-  endPointerGesture,
-  POINTER_GESTURE_IDLE,
-  SCRUB_GESTURE_IDLE,
-  startPointerGesture,
-  startScrubGesture,
-  type PointerGestureState,
-  type ScrubGestureState,
-} from "./color-picker-controls";
 export {
   expandHexShorthand,
   hasHexAlpha,
@@ -297,7 +237,6 @@ export interface DesignColorPickerProps {
   onGradientStopChange?: (id: string, patch: DesignGradientStopPatch) => void;
   onAddGradientStop?: () => void;
   onRemoveGradientStop?: (id: string) => void;
-  documentColors?: string[];
   supportedPaintTypes?: DesignPaintType[];
   shaderContext?: ShaderEditorContext;
   maxGradientStops?: number;
@@ -307,6 +246,7 @@ export interface DesignColorPickerProps {
   onDesignHistoryHotkey?: () => void;
   disabled?: boolean;
   className?: string;
+  face?: PaintFieldFace;
   trigger?: ReactNode;
   /** Which side of the trigger the popover opens on. The inspector is on the right, so it opens left. */
   side?: "left" | "right";
@@ -403,6 +343,46 @@ const DEFAULT_LABELS: DesignColorPickerLabels = {
   diamond: "Diamond", // i18n-ignore fallback component label
 };
 
+const GRADIENT_KINDS = [
+  "linear",
+  "radial",
+  "angular",
+  "diamond",
+] as const satisfies readonly DesignPaintType[];
+const GRADIENT_TYPES = new Set<DesignPaintType>(GRADIENT_KINDS);
+
+const PAINT_ROW_TYPES: Array<{
+  id: string;
+  label: string;
+  icon: ReactNode;
+  types: DesignPaintType[];
+}> = [
+  {
+    id: "solid",
+    label: PAINT_TYPE_LABELS.solid,
+    icon: <PaintIconSolid />,
+    types: ["solid"],
+  },
+  {
+    id: "gradient",
+    label: PAINT_TYPE_LABELS.gradient,
+    icon: <PaintIconGradient />,
+    types: [...GRADIENT_KINDS],
+  },
+  {
+    id: "image",
+    label: PAINT_TYPE_LABELS.image,
+    icon: <PaintIconImage />,
+    types: ["image"],
+  },
+  {
+    id: "shader",
+    label: PAINT_TYPE_LABELS.shader,
+    icon: <PaintIconShader />,
+    types: ["shader"],
+  },
+];
+
 type EyeDropperCtor = new () => { open: () => Promise<{ sRGBHex: string }> };
 
 export function hasEyeDropperSupport(): boolean {
@@ -447,7 +427,6 @@ export function DesignColorPicker({
   onPaintTypeChange,
   gradientType,
   onGradientTypeChange,
-  documentColors,
   supportedPaintTypes,
   shaderContext,
   maxGradientStops,
@@ -457,6 +436,7 @@ export function DesignColorPicker({
   onDesignHistoryHotkey,
   disabled = false,
   className,
+  face,
   trigger,
   side = "left",
   tokens,
@@ -471,6 +451,7 @@ export function DesignColorPicker({
 }: DesignColorPickerProps) {
   const t = useT();
   const copy = { ...DEFAULT_LABELS, ...labels };
+  const gradientLabels = useGradientPaneLabels();
   // A fill bound to a token arrives as `var(--token)`, which is no color the
   // editor can read. Everything below works on the color it stands for; a
   // token that cannot be resolved stays unresolved and is never drawn as one.
@@ -484,7 +465,6 @@ export function DesignColorPicker({
     () => parseCssColorExtended(value) ?? FALLBACK_COLOR,
     [value],
   );
-  const hsv = rgbaToHsv(color);
 
   const effectiveOpacity = opacity ?? alphaToOpacity(color.a);
   const blendModeValue: string = BLEND_MODE_OPTIONS.some(
@@ -514,13 +494,11 @@ export function DesignColorPicker({
     ],
   );
 
+  const [outputMode, setOutputMode] = useState<DesignColorMode>("oklch");
   const [mode, setMode] = useState<DesignColorMode>(() =>
-    modeForValue(value, "hex"),
+    formatForValue(value, "hex"),
   );
-  // null until the user picks a pane: a fill bound to a token opens on Libraries.
-  const [pickedTab, setPickedTab] = useState<ColorPickerTab | null>(null);
-  const [hexDraft, setHexDraft] = useState(() => toDisplayHex(color));
-  const hexDraftRef = useRef(hexDraft);
+  const [pickedTab, setPickedTab] = useState<PaintPickerTab | null>(null);
   const anchorRef = useMemo(
     () => (anchorElement ? { current: anchorElement } : undefined),
     [anchorElement],
@@ -535,25 +513,16 @@ export function DesignColorPicker({
   useEffect(() => {
     if (!open) setPickedTab(null);
   }, [open]);
-  const documentColorsAtOpenRef = useRef(documentColors);
-  const wasOpenRef = useRef(open);
-  if (!open || !wasOpenRef.current) {
-    documentColorsAtOpenRef.current = documentColors;
-  }
-  wasOpenRef.current = open;
-  const shownDocumentColors = documentColorsAtOpenRef.current;
   const handleOpenChange = (nextOpen: boolean) => {
     if (controlledOpen === undefined) setUncontrolledOpen(nextOpen);
     onControlledOpenChange?.(nextOpen);
   };
+  const fieldAnchorRef = useRef<HTMLDivElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
   const closeFromTooltipEscape = () => {
     if (restoreOnEscape) restorePrevious();
     handleOpenChange(false);
   };
-  const [picking, setPicking] = useState(false);
-  const skipNextHexBlurCommitRef = useRef(false);
-  const lastHueRef = useRef<number>(0);
-  const lastWideHueRef = useRef<number>(0);
   const lastOklchHueRef = useRef<number>(0);
 
   // The paint type picked while the picker is open, ahead of the fill catching
@@ -603,10 +572,7 @@ export function DesignColorPicker({
   const fallbackGradient = useMemo(
     () =>
       GRADIENT_TYPES.has(effectivePaintType)
-        ? defaultGradient(
-            effectivePaintType as GradientKind,
-            toCssColor(color) || "#000000",
-          )
+        ? defaultGradient(effectivePaintType as GradientKind, toCssColor(color))
         : null,
     [color, effectivePaintType],
   );
@@ -615,12 +581,6 @@ export function DesignColorPicker({
   )
     ? (localGradient ?? parsedGradient ?? fallbackGradient)
     : null;
-
-  useEffect(() => {
-    const nextHex = toDisplayHex(color);
-    hexDraftRef.current = nextHex;
-    setHexDraft(nextHex);
-  }, [color]);
 
   useEffect(() => {
     if (!parsedImageFill) return;
@@ -634,7 +594,10 @@ export function DesignColorPicker({
 
   const lastEmittedValueRef = useRef(value);
 
+  const previewBaseRef = useRef<string | null>(null);
+
   const notifyChangeComplete = () => {
+    previewBaseRef.current = null;
     const last = lastEmittedValueRef.current;
     // `onPaintValueChange` owns gradient and image writes; the callback for a
     // solid color must never be handed their CSS as if it were one.
@@ -642,73 +605,38 @@ export function DesignColorPicker({
     onChangeComplete?.(last);
   };
 
+  const cancelPreview = onChangeCancel
+    ? () => {
+        const held = previewBaseRef.current ?? lastEmittedValueRef.current;
+        const base = normalizeCssColor(held) ?? held;
+        previewBaseRef.current = null;
+        lastEmittedValueRef.current = base;
+        onChangeCancel(base);
+      }
+    : undefined;
+
   const emitCssValue = (
     css: string,
     phase: "preview" | "commit" = "preview",
   ) => {
+    if (phase === "preview") previewBaseRef.current ??= value;
+    else previewBaseRef.current = null;
     lastEmittedValueRef.current = css;
     if (phase === "commit" && onChangeComplete) onChangeComplete(css);
     else onChange(css);
-  };
-
-  const emitColor = (
-    nextColor: RgbaColor,
-    nextOpacity = effectiveOpacity,
-    phase: "preview" | "commit" = "preview",
-  ) => {
-    emitCssValue(rgbaToCss(withColorOpacity(nextColor, nextOpacity)), phase);
   };
 
   const emitPaintValue = (
     nextValue: string,
     phase: "preview" | "commit" = "preview",
   ) => {
+    if (phase === "preview") previewBaseRef.current ??= value;
+    else previewBaseRef.current = null;
     lastEmittedValueRef.current = nextValue;
     if (onPaintValueChange) onPaintValueChange(nextValue);
     else if (phase === "commit" && onChangeComplete)
       onChangeComplete(nextValue);
     else onChange(nextValue);
-  };
-
-  const emitColorFromHsv = (nextHsv: HsvaColor) => {
-    emitColor(hsvToRgba({ ...nextHsv, a: opacityToAlpha(effectiveOpacity) }));
-  };
-
-  const emitColorFromHsl = (nextHsl: HslaColor) => {
-    emitColor(hslToRgba({ ...nextHsl, a: opacityToAlpha(effectiveOpacity) }));
-  };
-
-  const revertHexDraft = () => {
-    const reverted = toDisplayHex(color);
-    hexDraftRef.current = reverted;
-    setHexDraft(reverted);
-  };
-
-  const commitHex = () => {
-    const currentDraft = expandHexShorthand(hexDraftRef.current);
-    const parsed = parseCssColor(`#${currentDraft.replace(/^#/, "")}`);
-    if (!parsed) {
-      revertHexDraft();
-      return;
-    }
-    const hexIncludesAlpha = hasHexAlpha(currentDraft);
-    const nextOpacity = hexIncludesAlpha
-      ? alphaToOpacity(parsed.a)
-      : effectiveOpacity;
-    if (hexIncludesAlpha && onOpacityChange) onOpacityChange(nextOpacity);
-    emitColor(parsed, nextOpacity, "commit");
-  };
-
-  const setOpacity = (nextOpacity: number) => {
-    lastEmittedValueRef.current =
-      rewriteAlpha(
-        mode,
-        value,
-        opacityToAlpha(nextOpacity),
-        lastOklchHueRef.current,
-      ) ?? rgbaToCss(withColorOpacity(color, nextOpacity));
-    if (onOpacityChange) onOpacityChange(nextOpacity);
-    else onChange(lastEmittedValueRef.current);
   };
 
   const emitGradient = (
@@ -727,31 +655,26 @@ export function DesignColorPicker({
     activeGradient?.stops[0];
   const effectiveSelectedStopId = selectedStop?.id ?? "";
 
-  // What the value cells, square and tracks edit. A color is carried
-  // unclamped, so one outside sRGB stays itself.
-  const fieldColor: RgbaColor = color;
   const fieldCss = value;
-  const fieldWide = readWideColor(fieldCss);
-  const fieldLinear: Vec3 = fieldWide?.linear ?? rgbaToLinearSrgb(fieldColor);
   const fieldAlpha = opacityToAlpha(effectiveOpacity);
-  const wideMode = modeNotation(mode) !== "srgb";
-  const rawWideHsv = wideSquareHsv(fieldLinear, lastWideHueRef.current);
-  const oklch = oklchOf(fieldLinear, fieldWide, lastOklchHueRef.current);
+  const fieldRead = readPickerColor(fieldCss);
+  const fieldLinear = fieldRead?.linear ?? [0, 0, 0];
+  const pickerCss =
+    rewriteAlpha(formatForValue(fieldCss, "hex"), fieldCss, fieldAlpha) ??
+    fieldCss;
+  const oklchHue = oklchOf(
+    fieldRead ?? { linear: [0, 0, 0], alpha: 1, wide: null, srgb: color },
+    lastOklchHueRef.current,
+  );
   useEffect(() => {
-    if (rawWideHsv.s > 0 && rawWideHsv.v > 0) {
-      lastWideHueRef.current = rawWideHsv.h;
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rawWideHsv.h, rawWideHsv.s, rawWideHsv.v]);
-  useEffect(() => {
-    if (oklch.c > OKLCH_ACHROMATIC_CHROMA) lastOklchHueRef.current = oklch.h;
-  }, [oklch.c, oklch.h]);
+    if (oklchHue.c > OKLCH_ACHROMATIC_CHROMA)
+      lastOklchHueRef.current = oklchHue.h;
+  }, [oklchHue.c, oklchHue.h]);
   const fieldCssRef = useRef(fieldCss);
   fieldCssRef.current = fieldCss;
   // Previous: what the fill was when editing began. Tracks the value while
-  // closed, then holds still, like the document colors above.
   const currentAsPrevious: PreviousColor = {
-    css: fieldCss,
+    css: pickerCss,
     boundVar,
     unresolved: unresolvedToken !== null,
   };
@@ -761,66 +684,23 @@ export function DesignColorPicker({
   // A picker opens in the notation its color was written in.
   useEffect(() => {
     if (open) {
-      setMode((current) => modeForValue(fieldCssRef.current, current));
+      setMode((current) => formatForValue(fieldCssRef.current, current));
     }
   }, [open]);
   // The color in the mode's notation: what the mode would write for it.
   const fieldModeCss =
     rewriteAlpha(mode, fieldCss, fieldAlpha, lastOklchHueRef.current) ??
-    rgbaToCss(fieldColor);
-  const rawFieldHsv = rgbaToHsv(fieldColor);
-  useEffect(() => {
-    if (rawFieldHsv.s > 0 && rawFieldHsv.v > 0) {
-      lastHueRef.current = rawFieldHsv.h;
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rawFieldHsv.h, rawFieldHsv.s, rawFieldHsv.v]);
-  const fieldHsv: HsvaColor =
-    rawFieldHsv.s === 0
-      ? { ...rawFieldHsv, h: lastHueRef.current }
-      : rawFieldHsv;
-  const fieldHsl = rgbaToHsl(fieldColor);
-
-  /** Writes a color the mode wrote itself to the fill. */
-  const emitModeCss = (css: string, phase: "preview" | "commit" = "preview") =>
-    emitCssValue(css, phase);
+    rgbaToCss(color);
 
   /** Writes a color in the mode's notation. */
   const emitLinear = (
-    linear: Vec3,
+    linear: [number, number, number],
     phase: "preview" | "commit" = "preview",
-    nextMode: DesignColorMode = mode,
   ) =>
-    emitModeCss(
-      writeColor(nextMode, linear, fieldAlpha, lastOklchHueRef.current),
+    emitCssValue(
+      writeColor(mode, linear, fieldAlpha, lastOklchHueRef.current),
       phase,
     );
-
-  const changeMode = (nextMode: DesignColorMode) => {
-    if (nextMode === mode) return;
-    setMode(nextMode);
-    // Hex, RGB, HSL and HSB write the same CSS. Crossing into or out of Display
-    // P3 or OKLCH rewrites the color in the new notation; going to an sRGB mode
-    // maps a wider color into sRGB, and that result is what the design holds.
-    if (modeNotation(nextMode) === modeNotation(mode)) return;
-    emitLinear(fieldLinear, "commit", nextMode);
-  };
-
-  const pickDocumentColor = (css: string) => {
-    const picked = readWideColor(css);
-    const parsed = picked ? null : parseCssColorExtended(css);
-    if (!picked && !parsed) return;
-    const nextMode = picked ? modeForValue(css, mode) : mode;
-    if (nextMode !== mode) setMode(nextMode);
-    if (modeNotation(nextMode) === "srgb" && parsed) {
-      emitColor(parsed);
-    } else {
-      emitModeCss(
-        rewriteAlpha(nextMode, css, fieldAlpha, lastOklchHueRef.current) ?? css,
-      );
-    }
-    notifyChangeComplete();
-  };
 
   /** Puts back what the fill, or the picked stop, was when the picker opened. */
   const restorePrevious = () => {
@@ -832,8 +712,8 @@ export function DesignColorPicker({
       if (boundVar !== token.cssVar) onPickToken(token);
       return;
     }
-    if (previous.css === fieldCss && boundVar === previous.boundVar) return;
-    emitModeCss(previous.css);
+    if (previous.css === pickerCss && boundVar === previous.boundVar) return;
+    emitCssValue(previous.css);
     notifyChangeComplete();
   };
 
@@ -842,9 +722,27 @@ export function DesignColorPicker({
     handleOpenChange(false);
   };
 
-  const emitFieldColor = (next: RgbaColor) => emitColor(next);
-  const emitFieldHsl = (next: HslaColor) => emitColorFromHsl(next);
-  const emitFieldHsv = (next: HsvaColor) => emitColorFromHsv(next);
+  const handleColorChange = (
+    css: string,
+    details: { phase: "preview" | "commit"; color: RgbaColor },
+  ) => {
+    const nextOpacity = alphaToOpacity(details.color.a);
+    const opacityChanged = nextOpacity !== effectiveOpacity;
+    const colorChanged =
+      rgbaToCss({ ...details.color, a: 1 }) !== rgbaToCss({ ...color, a: 1 }) ||
+      isWideGamutNotation(css) !== isWideGamutNotation(fieldCss) ||
+      (isWideGamutNotation(css) && !opacityChanged);
+    if (opacityChanged && onOpacityChange) {
+      previewBaseRef.current ??= value;
+      lastEmittedValueRef.current = css;
+      onOpacityChange(nextOpacity);
+      if (!colorChanged) {
+        if (details.phase === "commit") notifyChangeComplete();
+        return;
+      }
+    }
+    emitCssValue(css, details.phase);
+  };
 
   const emitImageFill = (next: ImageFillValue, meta?: StyleChangeMeta) => {
     if (
@@ -911,17 +809,21 @@ export function DesignColorPicker({
       return;
     }
     if (nextType === "solid") {
-      emitColor(color, effectiveOpacity > 0 ? effectiveOpacity : 100);
+      emitCssValue(
+        rgbaToCss(
+          withColorOpacity(
+            color,
+            effectiveOpacity > 0 ? effectiveOpacity : 100,
+          ),
+        ),
+      );
       notifyChangeComplete();
       return;
     }
     if (GRADIENT_TYPES.has(nextType)) {
       const base =
         activeGradient ??
-        defaultGradient(
-          nextType as GradientKind,
-          toCssColor(color) || "#000000",
-        );
+        defaultGradient(nextType as GradientKind, toCssColor(color));
       const next: GradientValue = { ...base, kind: nextType as GradientKind };
       setSelectedStopId(next.stops[0]?.id ?? "");
       emitGradient(next);
@@ -941,44 +843,8 @@ export function DesignColorPicker({
     }
   };
 
-  const pickScreenColor = async () => {
-    if (!hasEyeDropperSupport() || disabled) return;
-    setPicking(true);
-    try {
-      // The browser eyedropper reads sRGB, so a pick is an sRGB color; in a
-      // wide mode it is written in that mode's notation.
-      const hex = await beginEyedropperPick();
-      if (hex) {
-        const parsed = parseCssColor(hex);
-        if (wideMode && parsed) {
-          emitLinear(rgbaToLinearSrgb(parsed));
-        } else {
-          lastEmittedValueRef.current = hex;
-          onChange(hex);
-        }
-        notifyChangeComplete();
-      }
-    } finally {
-      setPicking(false);
-    }
-  };
-
-  const hasEyeDropper = hasEyeDropperSupport();
-  const newIsUnresolved = unresolvedToken !== null;
-
   const showColorControls =
     effectivePaintType === "solid" || effectivePaintType === "none";
-  const fieldOpacity = effectiveOpacity;
-  const emitFieldOpacity = setOpacity;
-
-  const squareHsv: HsvaColor = wideMode
-    ? {
-        h: rawWideHsv.h,
-        s: Math.round(rawWideHsv.s * 100),
-        v: Math.round(rawWideHsv.v * 100),
-        a: fieldAlpha,
-      }
-    : fieldHsv;
 
   // ── Contrast: a text layer's solid fill, against what is behind it ───────
   const [contrastOn, setContrastOn] = useState(false);
@@ -997,59 +863,13 @@ export function DesignColorPicker({
       : null;
   const readyContrast =
     contrastReading?.kind === "ready" ? contrastReading : null;
-  const [backgroundR, backgroundG, backgroundB] = readyContrast
-    ? [
-        readyContrast.background.r,
-        readyContrast.background.g,
-        readyContrast.background.b,
-      ]
-    : [undefined, undefined, undefined];
-  const aaTarget = readyContrast?.targets.aa;
-  const deferredSquareHue = useDeferredValue(squareHsv.h);
-  const contrastMap = useMemo(() => {
-    if (
-      backgroundR === undefined ||
-      backgroundG === undefined ||
-      backgroundB === undefined ||
-      aaTarget === undefined
-    ) {
-      return null;
-    }
-    const background = { r: backgroundR, g: backgroundG, b: backgroundB };
-    const colorAt = wideMode
-      ? (s: number, v: number) =>
-          linearFromWideSquare({ h: deferredSquareHue, s, v })
-      : (s: number, v: number) =>
-          rgbaToLinearSrgb(
-            hsvToRgba({ h: deferredSquareHue, s: s * 100, v: v * 100, a: 1 }),
-          );
-    return computeContrastMap(
-      (s, v) =>
-        textContrastRatio(colorAt(s, v), fieldAlpha, background) < aaTarget,
-    );
-  }, [
-    aaTarget,
-    backgroundB,
-    backgroundG,
-    backgroundR,
-    deferredSquareHue,
-    fieldAlpha,
-    wideMode,
-  ]);
-
   /** The color as it reads back once written in this mode, or null if it cannot be written. */
-  const settleWritten = (candidate: Vec3): Vec3 | null => {
-    const css = writeColor(
-      mode,
-      candidate,
-      fieldAlpha,
-      lastOklchHueRef.current,
-    );
-    const wide = readWideColor(css);
-    if (wide) return wide.linear;
-    const parsed = parseCssColor(css);
-    return parsed ? rgbaToLinearSrgb(parsed) : null;
-  };
+  const settleWritten = (
+    candidate: [number, number, number],
+  ): [number, number, number] | null =>
+    readPickerColor(
+      writeColor(mode, candidate, fieldAlpha, lastOklchHueRef.current),
+    )?.linear ?? null;
   const previewContrastFix = (target: number): ContrastFix =>
     readyContrast
       ? fixContrast({
@@ -1077,261 +897,6 @@ export function DesignColorPicker({
     handleOpenChange(false);
   };
 
-  // The value cells share the 248px column: 64 · 64 · 64 · 32 with 8px gaps.
-  function renderValueInputs() {
-    if (mode === "hex") {
-      return (
-        <div className="relative col-span-3 min-w-0">
-          <span className="pointer-events-none absolute inset-y-0 start-2 flex items-center !text-[11px] text-muted-foreground">
-            #
-          </span>
-          <Input
-            value={hexDraft}
-            disabled={disabled}
-            aria-label={copy.hex}
-            spellCheck={false}
-            className="h-6 min-w-0 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] ps-5 pe-2 !text-[11px] tabular-nums uppercase md:!text-[11px]"
-            onChange={(e) => {
-              hexDraftRef.current = e.target.value;
-              setHexDraft(e.target.value);
-            }}
-            onFocus={(e) => e.target.select()}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                commitHex();
-                skipNextHexBlurCommitRef.current = true;
-                e.currentTarget.blur();
-              }
-              if (e.key === "Escape") {
-                revertHexDraft();
-                skipNextHexBlurCommitRef.current = true;
-                e.currentTarget.blur();
-              }
-            }}
-            onBlur={() => {
-              if (skipNextHexBlurCommitRef.current) {
-                skipNextHexBlurCommitRef.current = false;
-                return;
-              }
-              commitHex();
-            }}
-          />
-        </div>
-      );
-    }
-    if (mode === "p3" || mode === "oklch") {
-      const p3 = displayP3Of(fieldLinear, fieldWide);
-      const cells = mode === "p3" ? p3Cells(p3) : oklchCells(oklch);
-      return (
-        <>
-          {cells.map((cell, index) => (
-            <ScrubbyNumberInput
-              key={cell.key}
-              aria-label={cell.label}
-              prefix={cell.label}
-              value={cell.value}
-              min={cell.min}
-              max={cell.max}
-              step={cell.step}
-              decimals={cell.decimals}
-              disabled={disabled}
-              onChange={(next) =>
-                emitModeCss(
-                  mode === "p3"
-                    ? formatDisplayP3Css(
-                        withP3Cell(p3, index, next),
-                        fieldAlpha,
-                      )
-                    : formatOklchCss(
-                        withOklchCell(oklch, cell.key, next),
-                        fieldAlpha,
-                      ),
-                )
-              }
-              onCommit={notifyChangeComplete}
-            />
-          ))}
-        </>
-      );
-    }
-    if (mode === "rgb") {
-      return (
-        <>
-          {(["r", "g", "b"] as const).map((ch) => (
-            <ScrubbyNumberInput
-              key={ch}
-              aria-label={ch.toUpperCase()}
-              prefix={ch.toUpperCase()}
-              value={fieldColor[ch]}
-              min={0}
-              max={255}
-              disabled={disabled}
-              onChange={(next) => emitFieldColor({ ...fieldColor, [ch]: next })}
-              onCommit={notifyChangeComplete}
-            />
-          ))}
-        </>
-      );
-    }
-    if (mode === "hsl") {
-      return (
-        <>
-          <ScrubbyNumberInput
-            aria-label={copy.hue}
-            prefix={copy.hue}
-            value={fieldHsl.h}
-            min={0}
-            max={360}
-            disabled={disabled}
-            onChange={(h) => emitFieldHsl({ ...fieldHsl, h })}
-            onCommit={notifyChangeComplete}
-          />
-          <ScrubbyNumberInput
-            aria-label={copy.saturation}
-            prefix={copy.saturation}
-            value={fieldHsl.s}
-            min={0}
-            max={100}
-            disabled={disabled}
-            onChange={(s) => emitFieldHsl({ ...fieldHsl, s })}
-            onCommit={notifyChangeComplete}
-          />
-          <ScrubbyNumberInput
-            aria-label={copy.lightness}
-            prefix={copy.lightness}
-            value={fieldHsl.l}
-            min={0}
-            max={100}
-            disabled={disabled}
-            onChange={(l) => emitFieldHsl({ ...fieldHsl, l })}
-            onCommit={notifyChangeComplete}
-          />
-        </>
-      );
-    }
-    return (
-      <>
-        <ScrubbyNumberInput
-          aria-label={copy.hue}
-          prefix={copy.hue}
-          value={fieldHsv.h}
-          min={0}
-          max={360}
-          disabled={disabled}
-          onChange={(h) => emitFieldHsv({ ...fieldHsv, h })}
-          onCommit={notifyChangeComplete}
-        />
-        <ScrubbyNumberInput
-          aria-label={copy.saturation}
-          prefix={copy.saturation}
-          value={fieldHsv.s}
-          min={0}
-          max={100}
-          disabled={disabled}
-          onChange={(s) => emitFieldHsv({ ...fieldHsv, s })}
-          onCommit={notifyChangeComplete}
-        />
-        <ScrubbyNumberInput
-          aria-label={copy.brightness}
-          prefix={copy.brightness}
-          value={fieldHsv.v}
-          min={0}
-          max={100}
-          disabled={disabled}
-          onChange={(v) => emitFieldHsv({ ...fieldHsv, v })}
-          onCommit={notifyChangeComplete}
-        />
-      </>
-    );
-  }
-
-  /**
-   * The 40px paint row: Solid, Gradient, Image and Shader on the left (and No
-   * fill, where the caller allows it), Blend and Contrast on the right.
-   */
-  function renderPaintRow() {
-    const paints: PaintRowEntry[] = [];
-    for (const entry of PAINT_ROW_TYPES) {
-      const supported = entry.types.filter(isPaintTypeSupported);
-      if (supported.length === 0) continue;
-      const active = supported.includes(effectivePaintType);
-      paints.push({
-        id: entry.id,
-        label: entry.label,
-        Icon: entry.Icon,
-        active,
-        onSelect: () => {
-          if (!active) setPaintType(supported[0]!);
-        },
-      });
-    }
-    if (isPaintTypeSupported(NO_FILL_PAINT.type)) {
-      const active = effectivePaintType === NO_FILL_PAINT.type;
-      paints.push({
-        id: NO_FILL_PAINT.type,
-        label: NO_FILL_PAINT.label,
-        Icon: NO_FILL_PAINT.Icon,
-        active,
-        onSelect: () => {
-          if (!active) setPaintType(NO_FILL_PAINT.type);
-        },
-      });
-    }
-    const blend =
-      showBlendMode && onBlendModeChange
-        ? {
-            label: copy.blendMode,
-            value: blendModeValue,
-            onChange: onBlendModeChange,
-          }
-        : undefined;
-    const contrastToggle = contrastToggleVisible
-      ? {
-          label: t("editPanel.colorPicker.contrast"),
-          pressed: contrastOn,
-          onToggle: () => setContrastOn((current) => !current),
-        }
-      : undefined;
-    if (paints.length <= 1 && !blend && !contrastToggle) return null;
-    return (
-      <PaintRow
-        paints={paints}
-        blend={blend}
-        contrast={contrastToggle}
-        disabled={disabled}
-        onTooltipEscape={closeFromTooltipEscape}
-      />
-    );
-  }
-
-  /** One select for the four gradient kinds, as Mode is one select for color. */
-  function renderGradientType() {
-    const kinds = GRADIENT_KINDS.filter(isPaintTypeSupported);
-    if (!activeGradient || kinds.length <= 1) return null;
-    return (
-      <Select
-        value={effectivePaintType}
-        disabled={disabled}
-        onValueChange={(next) => setPaintType(next as DesignPaintType)}
-      >
-        <SelectTrigger
-          aria-label={copy.gradientType}
-          className="h-6 w-full rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
-        >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {kinds.map((kind) => (
-            <SelectItem key={kind} value={kind} className="!text-[11px]">
-              {copy[kind]}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    );
-  }
-
   /**
    * The second picker, beside the panel and level with the row whose swatch
    * was clicked. It is a sibling popover rendered inside this one's React
@@ -1356,7 +921,6 @@ export function DesignColorPicker({
       showReverseStops={request.showReverseStops}
       onChange={request.onChange}
       onChangeComplete={request.onCommit}
-      documentColors={shownDocumentColors}
       side={side}
       restoreOnEscape
       opaqueSrgb={request.opaqueSrgb}
@@ -1367,295 +931,23 @@ export function DesignColorPicker({
     />
   );
 
-  /** The ratio chip and level above the square, in contrast mode. */
-  function renderContrastBar() {
-    if (!contrastReading || !showColorControls) return null;
-    return (
-      <ContrastBar
-        reading={contrastReading}
-        foreground={fieldModeCss}
-        disabled={disabled}
-        previewFix={previewContrastFix}
-        onFix={applyContrastFix}
-        onAskAgent={askAgentToFixContrast}
-      />
-    );
-  }
-
-  /** The 248px saturation/brightness square. Hidden for image fills. */
-  function renderColorSquare() {
-    if (!showColorControls) return null;
-    return (
-      <div className="px-3 pt-3">
-        <SaturationBrightnessField
-          hsv={squareHsv}
-          hueColor={wideMode ? wideHueColor(squareHsv.h) : undefined}
-          label={copy.saturationBrightness}
-          disabled={disabled}
-          overlay={
-            contrastMap ? <ContrastOverlay map={contrastMap} /> : undefined
-          }
-          onChange={(nextHsv) => {
-            if (wideMode) {
-              emitLinear(
-                linearFromWideSquare({
-                  h: nextHsv.h,
-                  s: nextHsv.s / 100,
-                  v: nextHsv.v / 100,
-                }),
-              );
-            } else {
-              emitColorFromHsv(nextHsv);
-            }
-          }}
-          onCommit={notifyChangeComplete}
-        />
-      </div>
-    );
-  }
-
-  /** Eyedropper · hue and opacity tracks · the New and Previous swatch, on one 24 · 1fr · 40 grid. */
-  function renderColorSliders() {
-    if (!showColorControls) return null;
-    const fallbacks = newIsUnresolved ? null : gamutFallbacks(fieldLinear);
-    const gamutNotes = fallbacks
-      ? [
-          t("editPanel.colorPicker.outsideSrgb", { hex: fallbacks.srgbHex }),
-          ...(fallbacks.p3Css
-            ? [t("editPanel.colorPicker.outsideP3", { css: fallbacks.p3Css })]
-            : []),
-        ]
-      : [];
-    return (
-      <div className="mt-3 grid grid-cols-[1.5rem_1fr_2.5rem] items-center gap-2 px-3">
-        <div className="col-start-1 row-span-2 row-start-1 flex items-center justify-center">
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type="button"
-                aria-label={
-                  "Pick color" /* i18n-ignore browser eyedropper label */
-                }
-                disabled={disabled || !hasEyeDropper}
-                onClick={() => void pickScreenColor()}
-                className={cn(
-                  "flex size-6 cursor-pointer items-center justify-center rounded-md transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  picking
-                    ? "bg-primary/10 text-primary ring-1 ring-primary/50"
-                    : "text-muted-foreground hover:bg-[var(--design-editor-control-bg)] hover:text-foreground",
-                  (disabled || !hasEyeDropper) &&
-                    "pointer-events-none opacity-40",
-                )}
-              >
-                <IconColorPicker className="size-4" />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent onEscapeKeyDown={closeFromTooltipEscape}>
-              {
-                hasEyeDropper
-                  ? "Pick color" // i18n-ignore browser eyedropper label
-                  : "Not supported in this browser" // i18n-ignore browser eyedropper disabled label
-              }
-            </TooltipContent>
-          </Tooltip>
-        </div>
-
-        <div className="col-start-2 row-start-1">
-          <ColorTrack
-            label={copy.hue}
-            value={
-              mode === "oklch"
-                ? oklch.h
-                : mode === "p3"
-                  ? rawWideHsv.h
-                  : fieldHsv.h
-            }
-            min={0}
-            max={360}
-            disabled={disabled}
-            backgroundImage={hueTrackBackground(mode)}
-            onChange={(next) => {
-              const h = next === 360 ? 0 : next;
-              if (mode === "oklch") {
-                lastOklchHueRef.current = h;
-                emitModeCss(formatOklchCss({ ...oklch, h }, fieldAlpha));
-                return;
-              }
-              if (mode === "p3") {
-                lastWideHueRef.current = h;
-                emitLinear(
-                  linearFromWideSquare({
-                    h,
-                    s: rawWideHsv.s,
-                    v: rawWideHsv.v,
-                  }),
-                );
-                return;
-              }
-              lastHueRef.current = h;
-              emitColorFromHsv({ ...hsv, h });
-            }}
-            onCommit={notifyChangeComplete}
-          />
-        </div>
-
-        {!opaqueSrgb && (
-          <div className="col-start-2 row-start-2">
-            <ColorTrack
-              label={copy.opacity}
-              value={fieldOpacity}
-              min={0}
-              max={100}
-              disabled={disabled}
-              backgroundImage={
-                isWideGamutNotation(fieldModeCss)
-                  ? alphaTrackBackgroundFor(
-                      rewriteAlpha(mode, fieldCss, 0) ?? fieldModeCss,
-                      rewriteAlpha(mode, fieldCss, 1) ?? fieldModeCss,
-                    )
-                  : alphaTrackBackground(fieldColor)
-              }
-              backgroundColor={CHECKER_B}
-              backgroundSize="100% 100%, 8px 8px"
-              backgroundPosition="0 0, 0 0"
-              onChange={emitFieldOpacity}
-              onCommit={notifyChangeComplete}
-              onCancel={
-                onChangeCancel
-                  ? () => onChangeCancel(lastEmittedValueRef.current)
-                  : undefined
-              }
-            />
-          </div>
-        )}
-
-        <ColorCompareSwatch
-          newCss={fieldModeCss}
-          newUnresolved={newIsUnresolved}
-          previousCss={previous.css}
-          previousUnresolved={previous.unresolved}
-          gamutNotes={gamutNotes}
-          disabled={disabled}
-          onRestore={restorePrevious}
-          onTooltipEscape={closeFromTooltipEscape}
-        />
-      </div>
-    );
-  }
-
-  /** `[Mode ▾] [Opacity]` over the mode's value cells and the copy button. */
-  function renderColorValues() {
-    if (!showColorControls) return null;
-    return (
-      <div className="mt-3 grid grid-cols-[1fr_1fr_1fr_2rem] items-center gap-2 px-3 pb-3">
-        <div
-          className={cn("min-w-0", opaqueSrgb ? "col-span-4" : "col-span-2")}
-        >
-          <ColorModeSelect
-            value={mode}
-            disabled={disabled}
-            wideGamut={!opaqueSrgb}
-            onChange={changeMode}
-          />
-        </div>
-        {!opaqueSrgb && (
-          <div className="col-span-2 min-w-0">
-            <ScrubbyNumberInput
-              aria-label={copy.opacity}
-              prefix={<IconGridDots className="size-3.5" />}
-              suffix="%"
-              value={fieldOpacity}
-              min={0}
-              max={100}
-              disabled={disabled}
-              onChange={emitFieldOpacity}
-              onCommit={notifyChangeComplete}
-            />
-          </div>
-        )}
-        {renderValueInputs()}
-        <CopyValueButton
-          text={fieldModeCss}
-          disabled={disabled}
-          onTooltipEscape={closeFromTooltipEscape}
-        />
-      </div>
-    );
-  }
-
-  /** Colors already used in the design; the current color when there are none. */
-  function renderDocumentColors() {
-    return (
-      <DocumentColors
-        colors={
-          shownDocumentColors && shownDocumentColors.length > 0
-            ? shownDocumentColors
-            : [normalizeCssColor(value) ?? rgbaToCss(color)]
-        }
-        currentCss={value}
-        currentIsActive
-        disabled={disabled}
-        onTooltipEscape={closeFromTooltipEscape}
-        onPick={pickDocumentColor}
-      />
-    );
-  }
-
-  function renderCustomPane() {
-    return (
-      <>
-        {renderPaintRow()}
-
-        {effectivePaintType === "image" && (
-          <ImageFillControls
-            key={uploadTargetKey}
-            value={imageFill}
-            disabled={disabled}
-            uploadTargetKey={uploadTargetKey}
-            onChange={emitImageFill}
-          />
-        )}
-
-        {activeGradient && (
-          <GradientEditor
-            value={activeGradient}
-            selectedStopId={effectiveSelectedStopId}
-            maxStops={maxGradientStops}
-            showReverseStops={showReverseStops}
-            disabled={disabled}
-            typeControl={renderGradientType()}
-            renderColorPicker={renderNestedColorPicker}
-            onSelectStop={setSelectedStopId}
-            onChange={emitGradient}
-            onCommit={notifyChangeComplete}
-          />
-        )}
-
-        {effectivePaintType === "shader" && shaderContext && (
-          <NativeShaderPanel
-            context={shaderContext}
-            placement="fill"
-            showCatalog={
-              selectedNativeInstances(
-                shaderContext.content,
-                shaderContext.nodeId,
-                "fill",
-                shaderContext.selector,
-              ).instances.length === 0
-            }
-            renderColorPicker={renderNestedColorPicker}
-          />
-        )}
-
-        {renderContrastBar()}
-        {renderColorSquare()}
-        {renderColorSliders()}
-        {renderColorValues()}
-        {showColorControls && renderDocumentColors()}
-      </>
-    );
-  }
+  const paintTypes = PAINT_ROW_TYPES.flatMap((entry) => {
+    const supported = entry.types.filter(isPaintTypeSupported);
+    if (supported.length === 0) return [];
+    const first = supported.find((_, index) => index === 0);
+    const active = supported.includes(effectivePaintType);
+    return [
+      {
+        id: entry.id,
+        label: entry.label,
+        icon: entry.icon,
+        active,
+        onSelect: () => {
+          if (!active && first) setPaintType(first);
+        },
+      },
+    ];
+  });
 
   const unresolvedTitle = unresolvedToken
     ? t(UNRESOLVED_TOKEN_COPY[unresolvedToken.reason], {
@@ -1715,146 +1007,291 @@ export function DesignColorPicker({
     if (nextOpacity !== effectiveOpacity && onOpacityChange) {
       onOpacityChange(nextOpacity);
     }
-    emitColor(parsed, nextOpacity, "commit");
+    emitCssValue(rgbaToCss(withColorOpacity(parsed, nextOpacity)), "commit");
   };
 
   // The header stays through every paint type, so switching to a gradient does
   // not move the picker's contents; picking a token there makes the fill that
-  // token's solid color. A bound fill opens on Libraries, but only while it is
   // solid: a gradient picked from it opens on its own controls.
   const showHeader = onPickToken !== undefined;
-  const activeTab: ColorPickerTab = showHeader
+  const activeTab: PaintPickerTab = showHeader
     ? (pickedTab ??
-      (boundVar && effectivePaintType === "solid" ? "libraries" : "custom"))
+      (boundVar && effectivePaintType === "solid" ? "tokens" : "custom"))
     : "custom";
+  const pane =
+    activeTab === "tokens"
+      ? "tokens"
+      : GRADIENT_TYPES.has(effectivePaintType)
+        ? "gradient"
+        : effectivePaintType === "image"
+          ? "image"
+          : effectivePaintType === "shader"
+            ? "shader"
+            : contrastActive
+              ? "contrast"
+              : "solid";
+
+  function renderPane() {
+    if (activeTab === "tokens") {
+      return (
+        <ColorLibraries
+          tokens={tokens}
+          {...(boundVar !== undefined && { activeVar: boundVar })}
+          disabled={disabled}
+          onPick={pickToken}
+        />
+      );
+    }
+    if (effectivePaintType === "image") {
+      return (
+        <ImageFillControls
+          key={uploadTargetKey}
+          value={imageFill}
+          disabled={disabled}
+          {...(uploadTargetKey !== undefined && { uploadTargetKey })}
+          onChange={emitImageFill}
+        />
+      );
+    }
+    if (activeGradient) {
+      return (
+        <GradientPane
+          value={activeGradient}
+          selectedStopId={effectiveSelectedStopId}
+          onSelectedStopChange={setSelectedStopId}
+          kinds={GRADIENT_KINDS.filter(isPaintTypeSupported)}
+          onKindChange={setPaintType}
+          {...(maxGradientStops !== undefined && {
+            maxStops: maxGradientStops,
+          })}
+          {...(showReverseStops !== undefined && { showReverseStops })}
+          disabled={disabled}
+          labels={{ ...gradientLabels, type: copy.gradientType }}
+          renderColorPicker={renderNestedColorPicker}
+          onChange={(next) => emitGradient({ ...activeGradient, ...next })}
+          onCommit={notifyChangeComplete}
+        />
+      );
+    }
+    if (effectivePaintType === "shader" && shaderContext) {
+      return (
+        <NativeShaderPanel
+          context={shaderContext}
+          placement="fill"
+          catalogOnly
+          renderColorPicker={renderNestedColorPicker}
+        />
+      );
+    }
+    if (!showColorControls) return null;
+    return (
+      <ColorPicker
+        value={pickerCss}
+        previousValue={previous.css}
+        onValueChange={handleColorChange}
+        onCancel={cancelPreview}
+        onRestorePrevious={restorePrevious}
+        newUnresolved={unresolvedToken !== null}
+        previousUnresolved={previous.unresolved}
+        format={mode}
+        onFormatChange={setMode}
+        outputFormat={outputMode}
+        onOutputFormatChange={setOutputMode}
+        outputFormats={OUTPUT_FORMATS}
+        onTooltipEscape={closeFromTooltipEscape}
+        opaque={opaqueSrgb}
+        disabled={disabled}
+        labels={colorPickerLabels}
+        beforeArea={
+          contrastReading ? (
+            <ContrastBar
+              reading={contrastReading}
+              foreground={fieldModeCss}
+              disabled={disabled}
+              previewFix={previewContrastFix}
+              onFix={applyContrastFix}
+              onAskAgent={askAgentToFixContrast}
+            />
+          ) : undefined
+        }
+        areaOverlay={
+          readyContrast
+            ? (area) => (
+                <ContrastMapOverlay
+                  area={area}
+                  alpha={fieldAlpha}
+                  background={readyContrast.background}
+                  target={readyContrast.targets.aa}
+                />
+              )
+            : undefined
+        }
+      />
+    );
+  }
+
+  const colorPickerLabels = {
+    area: copy.saturationBrightness,
+    hue: copy.hue,
+    saturation: copy.saturation,
+    brightness: copy.brightness,
+    opacity: copy.opacity,
+    hex: copy.hex,
+    format: t("editPanel.colorPicker.colorModel"),
+    newColor: t("editPanel.colorPicker.newColor"),
+    previousColor: t("editPanel.colorPicker.restorePrevious"),
+    newTooltip: t("editPanel.colorPicker.newTooltip"),
+    previousTooltip: t("editPanel.colorPicker.previousTooltip"),
+    previousRestoreHint: t("editPanel.colorPicker.previousRestoreHint"),
+    previousUnavailable: t("editPanel.colorPicker.previousUnavailable"),
+    copy: t("editPanel.colorPicker.copyValue"),
+    copied: t("editPanel.colorPicker.copied"),
+    outsideSrgb: (hex: string) =>
+      t("editPanel.colorPicker.outsideSrgb", { hex }),
+    outsideP3: (css: string) => t("editPanel.colorPicker.outsideP3", { css }),
+    channels: {
+      rgb: [copy.red, copy.green, copy.blue],
+      hsl: [copy.hue, copy.saturation, copy.lightness],
+      hsb: [copy.hue, copy.saturation, copy.brightness],
+      p3: [copy.red, copy.green, copy.blue],
+      oklch: [copy.lightness, "C", copy.hue],
+    },
+  };
 
   return (
     <div className={cn("space-y-1.5", className)}>
-      <Popover open={open} onOpenChange={handleOpenChange}>
-        {anchorRef ? (
-          <PopoverAnchor virtualRef={anchorRef} />
-        ) : trigger ? (
-          <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+      <Popover
+        open={open}
+        onOpenChange={(nextOpen, details) => {
+          if (!nextOpen && details.reason === "focus-out") {
+            details.cancel();
+            return;
+          }
+          if (!nextOpen && details.reason === "escape-key" && restoreOnEscape) {
+            restorePrevious();
+          }
+          handleOpenChange(nextOpen);
+        }}
+      >
+        {anchorRef ? null : isValidElement(trigger) ? (
+          <PopoverTrigger render={trigger} />
         ) : (
-          <PopoverAnchor asChild>
-            <div
-              className={cn(
-                "flex h-6 w-full items-center gap-1.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] pl-1.5 !text-[11px] shadow-none",
-                // The chevron button runs to the right edge; without it the
-                // reading takes the room and keeps the field's padding.
-                showsChevron(fieldReading) ? "pr-0" : "pr-1.5",
-                "hover:bg-[var(--design-editor-panel-raised-bg)]",
-                disabled && "pointer-events-none opacity-50",
-              )}
-            >
-              {fieldIsTyped ? (
-                <>
-                  <PopoverTrigger asChild>
-                    <button
-                      type="button"
-                      disabled={disabled}
-                      aria-label={copy.trigger}
-                      title={fieldTitle}
-                      className="size-3.5 shrink-0 rounded-[3px] border border-border/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      style={triggerSwatchStyle(value, color)}
-                    />
-                  </PopoverTrigger>
-                  <FillFieldText
-                    reading={fieldReading}
-                    alpha={opacityToAlpha(effectiveOpacity)}
-                    ariaLabel={copy.rowHex}
-                    title={fieldTitle}
-                    disabled={disabled}
-                    onCommit={commitFieldText}
-                  />
-                  {shownOpacity !== null && (
-                    <>
-                      <InlinePaintField
-                        ariaLabel={copy.rowOpacity}
-                        value={String(shownOpacity)}
-                        disabled={disabled}
-                        className="w-7 shrink-0 text-right"
-                        parse={(draft) => {
-                          const next = Number.parseFloat(
-                            draft.replace(/%$/, ""),
-                          );
-                          return Number.isFinite(next)
-                            ? String(
-                                Math.round(Math.min(100, Math.max(0, next))),
-                              )
-                            : null;
-                        }}
-                        onCommit={(next) => {
-                          const nextOpacity = Number(next);
-                          if (onOpacityChange) onOpacityChange(nextOpacity);
-                          emitCssValue(
-                            rewriteAlpha(
-                              mode,
-                              value,
-                              opacityToAlpha(nextOpacity),
-                              lastOklchHueRef.current,
-                            ) ??
-                              rgbaToCss(withColorOpacity(color, nextOpacity)),
-                            "commit",
-                          );
-                        }}
-                      />
-                      <span className="-ml-1.5 tabular-nums !text-[11px]">
-                        %
-                      </span>
-                    </>
+          <PaintField
+            fieldRef={fieldAnchorRef}
+            reading={face?.reading ?? fieldReading}
+            swatch={
+              face?.swatch ?? (
+                <ColorSwatch
+                  size="sm"
+                  aria-hidden
+                  {...colorSwatchPaint(
+                    unresolvedToken !== null
+                      ? {}
+                      : triggerSwatchStyle(value, color),
                   )}
-                  {/* The chevron opens the picker like the swatch does. It is
-                      not a second trigger: Radix treats only one element as
-                      the trigger, and a press on it would read as outside. */}
-                  {showsChevron(fieldReading) && (
-                    <button
-                      type="button"
-                      tabIndex={-1}
-                      aria-hidden="true"
-                      disabled={disabled}
-                      onPointerDown={(event) => event.stopPropagation()}
-                      onClick={() => handleOpenChange(!open)}
-                      className="-ml-1.5 flex h-full w-3.5 shrink-0 items-center justify-center focus-visible:outline-none"
-                    >
-                      <FillFieldChevron />
-                    </button>
-                  )}
-                </>
-              ) : (
-                <PopoverTrigger asChild>
-                  <button
+                  unresolved={unresolvedToken !== null}
+                />
+              )
+            }
+            swatchTrigger={({ ariaLabel, title, disabled: off, children }) => (
+              <PopoverTrigger
+                render={
+                  <IconButton
                     type="button"
-                    disabled={disabled}
-                    aria-label={copy.trigger}
-                    title={fieldTitle}
-                    className="flex h-full min-w-0 flex-1 items-center gap-1.5 text-left focus-visible:outline-none"
-                  >
-                    <FillFieldFace
-                      reading={fieldReading}
-                      swatch={
-                        <FillFieldSwatch
-                          style={triggerSwatchStyle(value, color)}
-                          unresolved={unresolvedToken !== null}
-                        />
-                      }
-                      opacity={shownOpacity}
-                      mixedLabel=""
-                    />
-                  </button>
-                </PopoverTrigger>
-              )}
-            </div>
-          </PopoverAnchor>
+                    variant="ghost"
+                    color="gray"
+                    size="sm"
+                    disabled={off}
+                    aria-label={ariaLabel}
+                    title={title}
+                  />
+                }
+              >
+                {children}
+              </PopoverTrigger>
+            )}
+            opacity={face ? face.opacity : shownOpacity}
+            alpha={opacityToAlpha(effectiveOpacity)}
+            ariaLabel={face?.ariaLabel ?? copy.trigger}
+            hexLabel={copy.rowHex}
+            opacityLabel={copy.rowOpacity}
+            mixedLabel=""
+            title={face?.title ?? fieldTitle}
+            disabled={disabled}
+            trailing={face?.trailing}
+            {...(!face &&
+              fieldIsTyped && {
+                onCommitText: commitFieldText,
+              })}
+            {...(face?.onOpacityEdit && {
+              onOpacityEdit: face.onOpacityEdit,
+            })}
+            {...(!face && {
+              onOpacityEdit: (edit) => {
+                if (edit.phase === "cancel") {
+                  const base = previewBaseRef.current;
+                  previewBaseRef.current = null;
+                  if (base !== null) (onChangeCancel ?? onChange)(base);
+                  return;
+                }
+                const nextOpacity = Math.round(edit.value);
+                if (edit.phase === "commit" && onOpacityChange) {
+                  onOpacityChange(nextOpacity);
+                }
+                emitCssValue(
+                  rewriteAlpha(
+                    mode,
+                    value,
+                    opacityToAlpha(nextOpacity),
+                    lastOklchHueRef.current,
+                  ) ?? rgbaToCss(withColorOpacity(color, nextOpacity)),
+                  edit.phase,
+                );
+              },
+            })}
+          />
         )}
 
-        {/* 272px: 12px padding around one 248px column, on the 8pt grid. The
-            border is an inset ring so it takes no layout space. */}
-        <PopoverContent
+        <PaintPickerPopup
+          ref={popupRef}
+          anchor={anchorRef ?? (trigger ? undefined : fieldAnchorRef)}
           side={side}
-          align="start"
-          sideOffset={8}
-          className="max-h-[var(--radix-popover-content-available-height)] w-[272px] overflow-y-auto border-0 p-0 shadow-xl ring-1 ring-inset ring-border"
+          pane={pane}
+          tab={activeTab}
+          {...(showHeader && { onTabChange: setPickedTab })}
+          onClose={() => handleOpenChange(false)}
+          paintTypes={paintTypes}
+          {...(showBlendMode &&
+            onBlendModeChange && {
+              blend: {
+                label: copy.blendMode,
+                value: blendModeValue,
+                groups: BLEND_MODE_GROUPS.map((group) =>
+                  group.map((mode) => ({
+                    value: mode,
+                    label:
+                      BLEND_MODE_OPTIONS.find((option) => option.value === mode)
+                        ?.label ?? mode,
+                  })),
+                ),
+                onChange: onBlendModeChange,
+              },
+            })}
+          {...(contrastToggleVisible && {
+            contrast: {
+              label: t("editPanel.colorPicker.contrast"),
+              pressed: contrastOn,
+              onToggle: () => setContrastOn((current) => !current),
+            },
+          })}
+          disabled={disabled}
+          onTooltipEscape={closeFromTooltipEscape}
+          labels={{
+            custom: t("editPanel.colorPicker.custom"),
+            tokens: t("editPanel.colorPicker.libraries"),
+            close: t("editPanel.colorPicker.close"),
+            dialog: t("editPanel.colorPicker.dialog"),
+          }}
           data-design-chrome-region="right-panel"
           data-design-history-hotkeys={
             allowDesignHistoryHotkeys ? "true" : undefined
@@ -1875,33 +1312,42 @@ export function DesignColorPicker({
               event.stopPropagation();
             }
           }}
-          onFocusOutside={(e) => e.preventDefault()}
-          onEscapeKeyDown={restoreOnEscape ? restorePrevious : undefined}
-          onOpenAutoFocus={(event) => {
-            event.preventDefault();
-            (event.currentTarget as HTMLElement | null)?.focus();
-          }}
+          initialFocus={popupRef}
           tabIndex={-1}
         >
-          <div className="rounded-md bg-popover text-popover-foreground">
-            {showHeader && (
-              <ColorPickerHeader tab={activeTab} onTabChange={setPickedTab} />
-            )}
-            {activeTab === "libraries" ? (
-              <ColorLibraries
-                tokens={tokens}
-                activeVar={boundVar}
-                disabled={disabled}
-                onPick={pickToken}
-              />
-            ) : (
-              renderCustomPane()
-            )}
-          </div>
-        </PopoverContent>
+          {renderPane()}
+        </PaintPickerPopup>
       </Popover>
     </div>
   );
+}
+
+const OUTPUT_FORMATS: ColorFormat[] = ["oklch", "p3"];
+
+function ContrastMapOverlay({
+  area,
+  alpha,
+  background,
+  target,
+}: {
+  area: ColorPickerArea;
+  alpha: number;
+  background: { r: number; g: number; b: number };
+  target: number;
+}) {
+  const hue = useDeferredValue(area.hue);
+  const { r, g, b } = background;
+  const map = useMemo(
+    () =>
+      computeContrastMap(
+        (s, v) =>
+          textContrastRatio(area.linearAt(hue, s, v), alpha, { r, g, b }) <
+          target,
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [hue, area.wide, alpha, r, g, b, target],
+  );
+  return <ContrastOverlay map={map} />;
 }
 
 export function inferPaintType(

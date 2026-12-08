@@ -22,6 +22,8 @@ import {
   ensureLocalRuntimeDependenciesAvailable,
   isAlreadyStaged,
   preparePackagesForTagging,
+  publishNotFoundCause,
+  publishNotFoundHint,
 } from "./changeset-publish-sequential.ts";
 import {
   raiseReleasedCorePeerFloors,
@@ -1349,7 +1351,7 @@ esac
   it("keeps the release changeset package list aligned with the publisher", () => {
     const source = readFileSync("scripts/create-release-changeset.ts", "utf8");
     assert.match(source, /NPM_PUBLISH_PACKAGE_NAMES/);
-    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 13);
+    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 14);
   });
 
   it("allows npm propagation to settle before failing a publish", () => {
@@ -1370,6 +1372,46 @@ esac
       publisherSource,
       /if \(isAlreadyStaged\(output\)\)[\s\S]*?return true;/,
     );
+  });
+
+  it("tells a missing Trusted Publisher apart from a brand-new package on a 404", () => {
+    const refusedPut = [
+      "npm error code E404",
+      "npm error 404 Not Found - PUT https://registry.npmjs.org/@agent-native%2fdesign-system - Not found",
+      "npm error 404  The requested resource '@agent-native/design-system@0.236.0-nightly-20261130152952' could not be found or you do not have permission to access it.",
+    ].join("\n");
+
+    assert.equal(
+      publishNotFoundCause(refusedPut, true),
+      "no-trusted-publisher",
+    );
+    assert.equal(publishNotFoundCause(refusedPut, false), "new-package");
+    assert.equal(
+      publishNotFoundCause(
+        "npm error code E403\nnpm error 403 Forbidden",
+        true,
+      ),
+      null,
+    );
+
+    const existingHint = publishNotFoundHint(
+      "@agent-native/design-system",
+      "packages/design-system",
+      "no-trusted-publisher",
+    );
+    assert.match(existingHint, /is already on npm/);
+    assert.match(existingHint, /Trusted Publisher/);
+    assert.match(existingHint, /workflow auto-publish\.yml/);
+    assert.match(existingHint, /environment npm-publish/);
+    assert.doesNotMatch(existingHint, /does not exist on npm yet/);
+
+    const newHint = publishNotFoundHint(
+      "@agent-native/new-package",
+      "packages/new-package",
+      "new-package",
+    );
+    assert.match(newHint, /does not exist on npm yet/);
+    assert.match(newHint, /cd packages\/new-package && npm publish/);
   });
 
   it("validates Changesets YAML frontmatter", () => {

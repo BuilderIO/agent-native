@@ -87,6 +87,7 @@ describe("settings page registry", () => {
       "integrations",
       "api-keys",
       "model",
+      "approvals",
       "instructions",
       "personalization",
       "memory",

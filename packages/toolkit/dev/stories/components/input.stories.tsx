@@ -1,4 +1,4 @@
-import { COLORS, CONTROL_SIZES, inputProps } from "@agent-native/design-system";
+import { COLORS, BAR_SIZES, inputProps } from "@agent-native/design-system";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { IconAt, IconSearch, IconX } from "@tabler/icons-react";
 import { useRef, useState } from "react";
@@ -44,7 +44,7 @@ export const Playground: Story = {};
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-3">
-      {CONTROL_SIZES.map((size) => (
+      {BAR_SIZES.map((size) => (
         <Input
           key={size}
           {...args}

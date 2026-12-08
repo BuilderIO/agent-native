@@ -15,8 +15,6 @@ const content =
 
 function commitArgs(): CommitVisualStylesArgs {
   return {
-    activeBreakpointUpperBoundPx: null,
-    activeBreakpointWidthStateRef: ref<number | undefined>(undefined),
     activeCanvasSourceType: "inline",
     activeCodeLayerProjection: buildCodeLayerProjection(content, {
       source: { kind: "design-file", fileId },
@@ -48,7 +46,6 @@ function commitArgs(): CommitVisualStylesArgs {
     recordLocalContentHistoryEntry: vi.fn(),
     recordPendingVisualStyleEdit: vi.fn(),
     replacePreviewContent: vi.fn(() => "applied" as const),
-    responsiveEditScopeRef: ref("cascade-smaller"),
     selectedElement: null,
     selectedElementRef: ref<ElementInfo | null>(null),
     setCollabContent: vi.fn(),

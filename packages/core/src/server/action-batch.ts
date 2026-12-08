@@ -26,6 +26,7 @@ const NOT_FORWARDED_HEADERS = new Set([
 const ITEM_RESPONSE_HEADERS = [
   "retry-after",
   "x-agent-native-request-id",
+  "x-agent-native-action-message",
   "server-timing",
   "x-agent-native-browser-persist",
   "x-agent-native-change-marker",

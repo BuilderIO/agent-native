@@ -46,7 +46,10 @@ import {
   APP_CAPABILITIES_META_KEY,
   projectAppManifest,
 } from "../manifest/index.js";
-import { implicitServiceOrgRole } from "../org/service-identity.js";
+import {
+  implicitServiceOrgRole,
+  parseServiceIdentityEmail,
+} from "../org/service-identity.js";
 import {
   assertServicePrincipalMayCall,
   assertServicePrincipalMayRun,
@@ -161,6 +164,7 @@ import {
   MCP_CONNECT_SCOPE,
   type StoredConnectTokenIdentity,
 } from "./connect-store.js";
+import { isValidDelegatedMcpCredentialIssuedAt } from "./credential-issued-at.js";
 import { createDirectActionCall } from "./direct-action-call.js";
 import { MCP_APP_REQUEST_ORIGIN_CSP_SOURCE } from "./embed-app.js";
 import {
@@ -203,6 +207,20 @@ import {
   type McpResponseOutputCheck,
 } from "./output-contract.js";
 import {
+  pauseScriptRun,
+  resumeScriptRun,
+  revokeScriptRunAnswer,
+  type ScriptApprovalCaller,
+  type ScriptApprovalReply,
+  scriptApprovalsFor,
+  stoppedScriptPayload,
+} from "./script-approval-flow.js";
+import {
+  isMcpScriptApprovalRequestState,
+  MCP_SCRIPT_APPROVAL_INPUT_KEY,
+  type McpScriptApprovalRequestState,
+} from "./script-approvals.js";
+import {
   MCP_SCRIPT_RUN_TOOL,
   MCP_SCRIPT_SEARCH_TOOL,
   MCP_SCRIPT_STATUS_TOOL,
@@ -212,6 +230,7 @@ import {
   mcpScriptInstructions,
   mcpScriptToolDescriptors,
   recordMcpScriptDenial,
+  type McpScriptResume,
   runMcpScript,
   searchMcpScriptActions,
   withMcpScriptCatalogPointer,
@@ -4123,6 +4142,7 @@ export async function createMCPServerForRequest(
         ...(mcpRequestId ? { mcpRequestId } : {}),
         mcpCredentialIssuedAtMs:
           effectiveIdentity?.mcpCredentialIssuedAtMs ?? null,
+        mcpOAuthScopes: effectiveIdentity?.oauthScopes ?? null,
         ...(run ? { run } : {}),
         ...(timezone ? { timezone } : {}),
         ...(dateTimezoneFallback ? { dateTimezoneFallback } : {}),
@@ -4682,6 +4702,7 @@ export async function createMCPServerForRequest(
   function scriptCatalogFor(allowedActions: string[] | null) {
     return buildMcpScriptCatalog(directlyReachable(allowedActions), {
       writes: scriptWrites,
+      approvals: scriptApprovalsAvailable(),
     });
   }
 
@@ -4703,8 +4724,76 @@ export async function createMCPServerForRequest(
     return toolsGranted
       ? buildMcpScriptCatalog(directlyReachable(allowedActions), {
           writes: getAppConfig().mcp.scriptWrites === true,
+          approvals: scriptApprovalsAvailable(),
         })
       : undefined;
+  }
+
+  function scriptApprovalsAvailable(): boolean {
+    return (
+      approvalCodec !== undefined &&
+      !approvalConfigurationError &&
+      hasVerifiedMcpUserIdentity(effectiveIdentity)
+    );
+  }
+
+  function scriptApprovalAnswer(
+    ctx: ServerContext,
+  ): McpScriptApprovalRequestState | undefined {
+    const state = ctx.mcpReq.requestState<unknown>();
+    return isMcpScriptApprovalRequestState(state) ? state : undefined;
+  }
+
+  function scriptApprovalsRevoked(orgId: string | null): string {
+    if (!mcpScriptCatalogOfferedToOrg(orgId)) {
+      return "This organization can no longer use scripts, so none of the waiting changes ran. Changes made before the pause are listed in calls.";
+    }
+    if (getAppConfig().mcp.scriptWrites !== true) {
+      return "Script writes were turned off, so none of the waiting changes ran. Changes made before the pause are listed in calls.";
+    }
+    return "This connection can no longer approve script changes, so none of the waiting changes ran. Changes made before the pause are listed in calls.";
+  }
+
+  async function closeRevokedScriptAnswer(
+    answered: McpScriptApprovalRequestState,
+    onFailure: (failure: { errorType: string; errorMessage: string }) => void,
+  ): Promise<CallToolResult> {
+    const callerContext = getRequestContext();
+    const orgId = callerContext?.orgId ?? null;
+    const payload = await revokeScriptRunAnswer({
+      requestState: answered,
+      binding: {
+        appId: approvalAppId,
+        runId: answered.runId,
+        ownerEmail:
+          effectiveIdentity?.userEmail ?? callerContext?.userEmail ?? null,
+        orgId,
+        oauthClientId: effectiveIdentity?.oauthClientId ?? null,
+      },
+      reason: scriptApprovalsRevoked(orgId),
+    });
+    if (payload.error) {
+      onFailure({
+        errorType: payload.error.code,
+        errorMessage: `The script failed: ${payload.error.code}.`,
+      });
+    }
+    return mcpScriptCallResult(payload);
+  }
+
+  function clientShowsForms(ctx: ServerContext): boolean {
+    const envelope = ctx.mcpReq.envelope as
+      | Record<string, ClientCapabilities | undefined>
+      | undefined;
+    const elicitation = (
+      envelope
+        ? envelope[CLIENT_CAPABILITIES_META_KEY]
+        : server.getClientCapabilities()
+    )?.elicitation;
+    return (
+      elicitation !== undefined &&
+      (elicitation.form !== undefined || elicitation.url === undefined)
+    );
   }
 
   async function callScriptTool(
@@ -4716,7 +4805,7 @@ export async function createMCPServerForRequest(
       ctx: ServerContext;
     },
     onFailure: (failure: { errorType: string; errorMessage: string }) => void,
-  ): Promise<CallToolResult> {
+  ): Promise<CallToolResult | InputRequiredResult> {
     const { name, args, allowedActions, request, ctx } = call;
     if (
       !MCP_SCRIPT_TOOL_NAMES.has(name) ||
@@ -4760,7 +4849,11 @@ export async function createMCPServerForRequest(
       return result;
     }
     const reachable = directlyReachable(allowedActions);
-    const catalog = buildMcpScriptCatalog(reachable, { writes: scriptWrites });
+    const approvalsOn = scriptWrites && scriptApprovalsAvailable();
+    const catalog = buildMcpScriptCatalog(reachable, {
+      writes: scriptWrites,
+      approvals: approvalsOn,
+    });
     if (name === MCP_SCRIPT_SEARCH_TOOL) {
       return {
         content: [
@@ -4768,71 +4861,169 @@ export async function createMCPServerForRequest(
         ],
       };
     }
+    const resumed = scriptApprovalAnswer(ctx);
+    if (resumed && !approvalsOn) {
+      return closeRevokedScriptAnswer(resumed, onFailure);
+    }
     const attribution = mcpCallAttribution({
       request,
       envelope: ctx.mcpReq.envelope,
       oauthClientId: effectiveIdentity?.oauthClientId,
       userAgent: requestMeta?.clientName,
     });
-    const runId = crypto.randomUUID();
+    const runId = resumed?.runId ?? crypto.randomUUID();
+    const code = metadataObject(args).code;
     const mcpSettings = getAppConfig().mcp;
-    const writes = scriptWrites
-      ? createScriptWriteGate({
-          owner: {
-            appId: approvalAppId,
-            runId,
-            ownerEmail: runOwner.email,
-            orgId: runOwner.orgId,
-          },
-          rowBudget: mcpSettings.scriptWriteRowBudget,
-          recoveryMs: mcpSettings.scriptWriteRecoveryMs,
-          writesEnabled: () => getAppConfig().mcp.scriptWrites === true,
-        })
-      : undefined;
+    const writesFor = (restore?: unknown) =>
+      scriptWrites
+        ? createScriptWriteGate({
+            owner: {
+              appId: approvalAppId,
+              runId,
+              ownerEmail: runOwner.email,
+              orgId: runOwner.orgId,
+            },
+            rowBudget: mcpSettings.scriptWriteRowBudget,
+            recoveryMs: mcpSettings.scriptWriteRecoveryMs,
+            writesEnabled: () => getAppConfig().mcp.scriptWrites === true,
+            ...(restore === undefined ? {} : { restore }),
+          })
+        : undefined;
     // Who runs it, for each caller's share of the script slots.
     const caller = effectiveIdentity?.userEmail
       ? `user:${effectiveIdentity.userEmail.toLowerCase()}`
       : effectiveIdentity?.oauthClientId
         ? `oauth:${effectiveIdentity.oauthClientId}`
         : undefined;
-    const payload = await runMcpScript({
-      code: metadataObject(args).code,
-      catalog,
-      ...(caller ? { caller } : {}),
-      // A hidden action is refused as unknown, as a direct call refuses it.
-      known: reachable,
-      runId,
-      signal: ctx.mcpReq.signal,
-      ...(writes ? { writes } : {}),
-      callAction: async (action, callArgs, write) => {
-        const contract = scriptOutputContract(
-          action,
-          Object.hasOwn(catalog.actions, action)
-            ? catalog.actions[action]
-            : undefined,
-        );
-        if ("refused" in contract) return contract.refused;
-        const run = () =>
-          executeMcpActionCall(actionCallContext, {
-            name: action,
-            args: callArgs,
-            callable: catalog.actions,
-            actionRunContext: { ...attribution, runId, ...write?.runContext },
-            ...(write ? { prepared: write.prepared } : {}),
+    const approvalCaller: ScriptApprovalCaller | undefined = approvalsOn
+      ? {
+          binding: {
+            appId: approvalAppId,
+            runId,
+            ownerEmail: runOwner.email,
+            orgId: runOwner.orgId,
+            oauthClientId: effectiveIdentity?.oauthClientId ?? null,
+          },
+          verifiedUser: hasVerifiedMcpUserIdentity(effectiveIdentity),
+          actionContext: (action) => ({
+            ...(runOwner.email ? { userEmail: runOwner.email } : {}),
+            orgId: runOwner.orgId,
+            ...(config.appId ? { appId: config.appId } : {}),
+            caller: "mcp",
+            actionName: action,
+          }),
+          asCaller: async <T>(work: () => Promise<T>): Promise<T> =>
+            callerContext
+              ? await runWithRequestContext(callerContext, work)
+              : await work(),
+        }
+      : undefined;
+    const runScript = (
+      writes: ReturnType<typeof writesFor>,
+      resume?: McpScriptResume,
+    ) =>
+      runMcpScript({
+        code,
+        catalog,
+        ...(caller ? { caller } : {}),
+        known: reachable,
+        runId,
+        signal: ctx.mcpReq.signal,
+        ...(writes ? { writes } : {}),
+        ...(approvalCaller && typeof code === "string"
+          ? { approvals: scriptApprovalsFor(approvalCaller, code, resume) }
+          : {}),
+        callAction: async (action, callArgs, write, approved) => {
+          const contract = scriptOutputContract(
+            action,
+            Object.hasOwn(catalog.actions, action)
+              ? catalog.actions[action]
+              : undefined,
+          );
+          if ("refused" in contract) return contract.refused;
+          const run = () =>
+            executeMcpActionCall(actionCallContext, {
+              name: action,
+              args: callArgs,
+              callable: catalog.actions,
+              actionRunContext: { ...attribution, runId, ...write?.runContext },
+              ...(write ? { prepared: write.prepared } : {}),
+              ...(approved ? { scriptApproval: approved } : {}),
+            });
+          return contract.hold(
+            await (callerContext
+              ? runWithRequestContext(callerContext, run)
+              : run()),
+          );
+        },
+        recordDenial: (denial) =>
+          recordMcpScriptDenial(denial, {
+            userEmail: effectiveIdentity?.userEmail,
+            orgId: callerContext?.orgId,
+            ...attribution,
+          }),
+      });
+    let payload =
+      resumed && approvalCaller
+        ? await resumeScriptRun({
+            requestState: resumed,
+            reply: inputResponse(
+              ctx.mcpReq.inputResponses,
+              MCP_SCRIPT_APPROVAL_INPUT_KEY,
+            ) as ScriptApprovalReply,
+            caller: approvalCaller,
+            code: typeof code === "string" ? code : "",
+            reauthorize: (items) => {
+              if (
+                !mcpScriptCatalogOfferedToOrg(runOwner.orgId) ||
+                getAppConfig().mcp.scriptWrites !== true
+              ) {
+                return scriptApprovalsRevoked(runOwner.orgId);
+              }
+              const lost = items.find(
+                (item) =>
+                  catalog.byFunction.get(item.functionName) !== item.action,
+              );
+              return lost
+                ? `You can no longer call ${lost.action} from a script, so none of the waiting changes ran. Changes made before the pause are listed in calls.`
+                : undefined;
+            },
+            entryFor: (action) =>
+              Object.hasOwn(catalog.actions, action)
+                ? catalog.actions[action]
+                : undefined,
+            run: (resume, restore) => runScript(writesFor(restore), resume),
+          })
+        : await runScript(writesFor());
+    if (payload.paused && approvalCaller) {
+      const paused = await pauseScriptRun({
+        payload,
+        binding: approvalCaller.binding,
+        canShowForm: clientShowsForms(ctx),
+      });
+      if (paused.kind === "ask") {
+        const codec = approvalCodec;
+        if (codec) {
+          return inputRequired({
+            inputRequests: {
+              [MCP_SCRIPT_APPROVAL_INPUT_KEY]: inputRequired.elicit({
+                message: paused.message,
+                requestedSchema: paused.requestedSchema as never,
+              }),
+            },
+            requestState: await codec.mint(paused.requestState, ctx),
           });
-        return contract.hold(
-          await (callerContext
-            ? runWithRequestContext(callerContext, run)
-            : run()),
+        }
+        payload = stoppedScriptPayload(
+          runId,
+          payload.paused.state.calls,
+          "approval_not_asked",
+          "This server cannot ask for approval, so none of the waiting changes ran.",
         );
-      },
-      recordDenial: (denial) =>
-        recordMcpScriptDenial(denial, {
-          userEmail: effectiveIdentity?.userEmail,
-          orgId: callerContext?.orgId,
-          ...attribution,
-        }),
-    });
+      } else {
+        payload = paused.payload;
+      }
+    }
     if (!payload.ok && payload.error) {
       onFailure({
         errorType: payload.error.code,
@@ -4936,6 +5127,16 @@ export async function createMCPServerForRequest(
             content: [{ type: "text", text: `Unknown tool: ${name}` }],
             isError: true,
           };
+        }
+
+        const strandedAnswer =
+          !scriptCatalog && name === MCP_SCRIPT_RUN_TOOL
+            ? scriptApprovalAnswer(ctx)
+            : undefined;
+        if (strandedAnswer) {
+          return closeRevokedScriptAnswer(strandedAnswer, (error) => {
+            failure = error;
+          });
         }
 
         // The script catalog has only its own tools. Any other name is the
@@ -5535,6 +5736,22 @@ export class McpIdentityVerificationRefusedError extends Error {
 interface VerifiedMcpA2AIdentity {
   payload: Record<string, unknown>;
   identityAssurance?: "org-member";
+  deploymentSecretVerified?: boolean;
+  audienceVerified?: boolean;
+}
+
+export function acceptsDelegatedMcpCredentialIssueTime(input: {
+  deploymentSecretVerified: boolean;
+  firstPartyMcp: boolean;
+  tokenScope: string | undefined;
+  audienceVerified: boolean;
+}): boolean {
+  return (
+    input.deploymentSecretVerified &&
+    input.firstPartyMcp &&
+    input.tokenScope === MCP_CONNECT_SCOPE &&
+    input.audienceVerified
+  );
 }
 
 async function verifyA2AJwtForMcp(
@@ -5598,12 +5815,19 @@ async function verifyA2AJwtForMcp(
   const verifyWithSecret = async (secret: string) => {
     for (const audience of audiences ?? [undefined]) {
       try {
+        const verifyOptions =
+          typeof audience === "string" && audience.trim().length > 0
+            ? { audience }
+            : undefined;
         const { payload } = await jose.jwtVerify(
           token,
           new TextEncoder().encode(secret),
-          audience ? { audience } : undefined,
+          verifyOptions,
         );
-        return payload as Record<string, unknown>;
+        return {
+          payload: payload as Record<string, unknown>,
+          audienceVerified: typeof verifyOptions?.audience === "string",
+        };
       } catch {
         // coercion-ok: bad signature or audience rejects this candidate; credential lookup failures throw separately.
       }
@@ -5613,8 +5837,9 @@ async function verifyA2AJwtForMcp(
 
   const globalSecret = readDeployCredentialEnv("A2A_SECRET")?.trim();
   if (globalSecret) {
-    const payload = await verifyWithSecret(globalSecret);
-    if (payload) {
+    const verified = await verifyWithSecret(globalSecret);
+    if (verified) {
+      const { payload } = verified;
       if (orgDomain) {
         let organization: {
           orgId: string;
@@ -5637,7 +5862,9 @@ async function verifyA2AJwtForMcp(
             payload as JWTPayload,
             organization,
           ) as Record<string, unknown> | null;
-          return claims ? { payload: claims } : null;
+          return claims
+            ? { payload: claims, audienceVerified: verified.audienceVerified }
+            : null;
         }
       }
 
@@ -5653,7 +5880,11 @@ async function verifyA2AJwtForMcp(
         !hasOrganizationClaim &&
         !hasOrganizationDomainClaim
       ) {
-        return { payload };
+        return {
+          payload,
+          deploymentSecretVerified: true,
+          audienceVerified: verified.audienceVerified,
+        };
       }
 
       let verifiedOrganization:
@@ -5676,6 +5907,8 @@ async function verifyA2AJwtForMcp(
               org_domain: verifiedOrganization.orgDomain,
             }
           : payload,
+        deploymentSecretVerified: true,
+        audienceVerified: verified.audienceVerified,
       };
     }
   }
@@ -5698,13 +5931,15 @@ async function verifyA2AJwtForMcp(
   }
   if (!organization) return null;
 
-  const payload = await verifyWithSecret(organization.secret);
-  if (!payload) return null;
+  const verified = await verifyWithSecret(organization.secret);
+  if (!verified) return null;
   const claims = organizationPrincipalClaims(
-    payload as JWTPayload,
+    verified.payload as JWTPayload,
     organization,
   ) as Record<string, unknown> | null;
-  return claims ? { payload: claims } : null;
+  return claims
+    ? { payload: claims, audienceVerified: verified.audienceVerified }
+    : null;
 }
 
 async function isOrgMemberDelegationToken(token: string): Promise<boolean> {
@@ -5951,6 +6186,26 @@ async function admitIssuedMcpCredential(
     stored,
     credential.issuedAt,
   );
+  if (
+    admitted.authed &&
+    credential.oauthClientId &&
+    credential.oauthResource &&
+    !credential.connect
+  ) {
+    try {
+      const { getOAuthGrantStanding } = await import("./oauth-store.js");
+      const standing = await getOAuthGrantStanding({
+        clientId: credential.oauthClientId,
+        email: credential.userEmail,
+        orgId: credential.orgId ?? null,
+        resource: credential.oauthResource,
+      });
+      if (standing === "revoked") return { authed: false, refusal: "revoked" };
+    } catch (error) {
+      console.error("[mcp] OAuth grant standing check failed:", error);
+      return { authed: false, unavailable: true };
+    }
+  }
   if (admitted.authed && credential.connect) {
     await markConnectTokenUsed(credential.connect.jti);
     if (
@@ -6203,7 +6458,38 @@ export async function verifyAuth(
         : firstPartyMcp || tokenScope === MCP_CONNECT_SCOPE
           ? null
           : undefined;
-    return admitServicePrincipal({
+    const acceptsDelegatedIssueTime = acceptsDelegatedMcpCredentialIssueTime({
+      deploymentSecretVerified:
+        verifiedA2AIdentity.deploymentSecretVerified === true,
+      firstPartyMcp,
+      tokenScope,
+      audienceVerified: verifiedA2AIdentity.audienceVerified === true,
+    });
+    const sourceCredentialIssuedAtMs =
+      payload.agent_native_mcp_credential_issued_at_ms;
+    const hasDelegatedUserSubject =
+      typeof payload.sub === "string" &&
+      !parseServiceIdentityEmail(payload.sub);
+    const delegatedCredentialIssuedAtMs =
+      acceptsDelegatedIssueTime &&
+      hasDelegatedUserSubject &&
+      typeof sourceCredentialIssuedAtMs === "number" &&
+      isValidDelegatedMcpCredentialIssuedAt({
+        issuedAtMs: sourceCredentialIssuedAtMs,
+        tokenIatMs:
+          typeof payload.iat === "number" ? payload.iat * 1000 : Number.NaN,
+      })
+        ? (sourceCredentialIssuedAtMs as number)
+        : undefined;
+    if (
+      acceptsDelegatedIssueTime &&
+      hasDelegatedUserSubject &&
+      sourceCredentialIssuedAtMs !== undefined &&
+      delegatedCredentialIssuedAtMs === undefined
+    ) {
+      return { authed: false, refusal: "invalid" };
+    }
+    const admitted = {
       authed: true,
       identity: {
         userEmail: typeof payload.sub === "string" ? payload.sub : undefined,
@@ -6234,10 +6520,30 @@ export async function verifyAuth(
             ? (payload.org_domain as string)
             : undefined,
         ...(firstPartyMcp ? { firstPartyMcp: true } : {}),
+        ...(delegatedCredentialIssuedAtMs !== undefined
+          ? { mcpCredentialIssuedAtMs: delegatedCredentialIssuedAtMs }
+          : {}),
       },
       fullSurface: true,
       fullCatalog: payload.catalog_scope === "full",
-    });
+    } satisfies VerifyAuthResult;
+    if (
+      typeof delegatedCredentialIssuedAtMs === "number" &&
+      typeof admitted.identity.userEmail === "string"
+    ) {
+      const { checkCredentialEmailRetirement } =
+        await import("./credential-membership.js");
+      const retirement = await checkCredentialEmailRetirement({
+        email: admitted.identity.userEmail,
+        issuedAt: Math.floor(delegatedCredentialIssuedAtMs / 1000),
+      });
+      if (retirement !== "current") {
+        return retirement === "unavailable"
+          ? { authed: false, unavailable: true }
+          : { authed: false, refusal: "email-retired" };
+      }
+    }
+    return admitServicePrincipal(admitted);
   }
 
   // A token that declares the member-delegation type must pass that verifier;

@@ -131,8 +131,10 @@ export async function runEmailLabelChange(
     ),
   ];
   const targetLabel = args.label?.trim();
-  if (ids.length === 0) throw new Error("--id is required");
-  if (!targetLabel) throw new Error("--label is required");
+  if (ids.length === 0)
+    fail("--id is required", { errorCode: "action_invalid_parameters" });
+  if (!targetLabel)
+    fail("--label is required", { errorCode: "action_invalid_parameters" });
 
   const remove = [...new Set(opts.remove.filter(Boolean))];
   const leavesInbox = remove.some((label) => normalizeLabel(label) === "inbox");

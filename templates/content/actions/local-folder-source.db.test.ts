@@ -511,7 +511,7 @@ describe("local-folder Content source", () => {
     });
   });
 
-  it("rejects raw paths and marks temporary working copies local-only", async () => {
+  it("rejects raw paths and refuses temporary working copies", async () => {
     await expect(
       runWithRequestContext({ userEmail: OWNER }, () =>
         connectLocalFolder.run({
@@ -530,56 +530,294 @@ describe("local-folder Content source", () => {
       ),
     ).rejects.toThrow("opaque IDs, not paths");
 
-    const temporary = await runWithRequestContext({ userEmail: OWNER }, () =>
-      connectLocalFolder.run({
-        connectionId: "desktop-folder-temporary",
-        label: "Fix local sync",
-        connectionMetadata: {
-          workingCopy: {
-            id: "working-copy-fix-local-sync",
-            kind: "temporary",
-            name: "Fix local sync",
-            deviceId: "desktop-alice",
+    for (const dryRun of [true, false]) {
+      await expect(
+        runWithRequestContext({ userEmail: OWNER }, () =>
+          connectLocalFolder.run({
+            connectionId: "desktop-folder-temporary",
+            label: "Fix local sync",
+            connectionMetadata: {
+              workingCopy: {
+                id: "working-copy-fix-local-sync",
+                kind: "temporary",
+                name: "Fix local sync",
+                deviceId: "desktop-alice",
+              },
+            },
+            createSourceBackedSpace: true,
+            truthPolicy: "source_primary",
+            dryRun,
+          }),
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "LOCAL_WORKING_COPY_STAYS_LOCAL",
+      });
+    }
+    await expect(
+      getDb()
+        .select()
+        .from(schema.contentDatabaseSources)
+        .where(
+          eq(
+            schema.contentDatabaseSources.sourceTable,
+            "desktop-folder-temporary",
+          ),
+        ),
+    ).resolves.toEqual([]);
+  });
+
+  describe("a temporary working copy an earlier release connected", () => {
+    async function connectEarlierWorkingCopy(
+      connectionId: string,
+      databaseId: string,
+      files: Record<string, string>,
+    ) {
+      const connection = await runWithRequestContext({ userEmail: OWNER }, () =>
+        connectLocalFolder.run({
+          connectionId,
+          label: "Fix Content sync",
+          databaseId,
+          truthPolicy: "source_primary",
+          connectionMetadata: {
+            repository: { localId: "repo-content" },
+            workingCopy: {
+              id: connectionId,
+              repositoryId: "repo-content",
+              kind: "persistent",
+              name: "Fix Content sync",
+              deviceId: "agent-native-desktop",
+            },
           },
-        },
-        createSourceBackedSpace: true,
-        truthPolicy: "source_primary",
-      }),
-    );
-    const [source] = await getDb()
-      .select()
-      .from(schema.contentDatabaseSources)
-      .where(eq(schema.contentDatabaseSources.id, temporary.sourceId));
-    expect(JSON.parse(source.metadataJson)).toMatchObject({
-      syncPolicy: "manual",
-      localIdentity: {
-        workingCopy: {
-          kind: "temporary",
-          localOnly: true,
-          shareable: false,
-        },
-      },
-    });
-    expect(JSON.parse(source.capabilitiesJson)).toMatchObject({
-      liveWritesEnabled: false,
-    });
-    const temporaryStatus = await runWithRequestContext(
-      { userEmail: OWNER },
-      () =>
-        getContentDatabaseSource.run({
-          databaseId: temporary.filesDatabaseId,
         }),
-    );
-    expect(temporaryStatus.source).toMatchObject({
-      capabilities: { liveWritesEnabled: false },
-      metadata: {
-        writeMode: "stage_only",
-        syncPolicy: "manual",
-        liveBridgeEnabled: false,
-        localIdentity: {
-          workingCopy: { localOnly: true, shareable: false },
+      );
+      await syncFolder(connection.sourceId, files);
+      const [source] = await getDb()
+        .select()
+        .from(schema.contentDatabaseSources)
+        .where(eq(schema.contentDatabaseSources.id, connection.sourceId));
+      const metadata = JSON.parse(source.metadataJson);
+      metadata.localIdentity.workingCopy = {
+        ...metadata.localIdentity.workingCopy,
+        kind: "temporary",
+        localOnly: true,
+        shareable: false,
+      };
+      await getDb()
+        .update(schema.contentDatabaseSources)
+        .set({ metadataJson: JSON.stringify(metadata) })
+        .where(eq(schema.contentDatabaseSources.id, connection.sourceId));
+      return connection;
+    }
+
+    it("refuses to sync it again", async () => {
+      const main = await connectSourcePrimaryFolder(
+        "desktop-folder-refuse-main",
+      );
+      const copy = await connectEarlierWorkingCopy(
+        "working-copy-refuse",
+        main.filesDatabaseId,
+        { "roundtrip.md": "# Roundtrip\n\nCopy." },
+      );
+      const before = await folderSourceState(copy);
+
+      await expect(
+        syncFolder(copy.sourceId, {
+          "roundtrip.md": "# Roundtrip\n\nCopy, edited.",
+          "new-in-copy.md": "# New in copy",
+        }),
+      ).rejects.toMatchObject({
+        errorCode: "LOCAL_WORKING_COPY_STAYS_LOCAL",
+      });
+      expect(await folderSourceState(copy)).toEqual(before);
+    });
+
+    it("moves its pages to Trash when the main folder syncs, leaving the main folder's pages alone", async () => {
+      const main = await connectSourcePrimaryFolder(
+        "desktop-folder-retire-main",
+      );
+      const mainFiles = {
+        "roundtrip.md": "# Roundtrip\n\nMain.",
+        "drafts/note.md": "# Note\n\nMain.",
+      };
+      const mainSync = await syncFolder(main.sourceId, mainFiles);
+      const copy = await connectEarlierWorkingCopy(
+        "working-copy-retire",
+        main.filesDatabaseId,
+        {
+          "roundtrip.md": "# Roundtrip\n\nCopy.",
+          "drafts/note.md": "# Note\n\nCopy.",
         },
-      },
+      );
+      const copyPageIds = (await folderSourceState(copy)).rows.map(
+        (row: { documentId: string }) => row.documentId,
+      );
+      expect(copyPageIds).toHaveLength(2);
+
+      const result = await syncFolder(main.sourceId, mainFiles);
+
+      expect(result.removed).toEqual([]);
+      expect(result.retired.map((page: { id: string }) => page.id)).toEqual(
+        expect.arrayContaining(copyPageIds),
+      );
+      expect(result.retired).toHaveLength(copyPageIds.length);
+      for (const id of copyPageIds) {
+        expect(await pageRow(id)).toMatchObject({
+          trashedAt: expect.any(String),
+          trashOrigin: "local-folder",
+        });
+      }
+      for (const { id } of [...mainSync.created]) {
+        expect(await pageRow(id)).toMatchObject({
+          trashedAt: null,
+          sourceRootPath: "desktop-folder-retire-main",
+        });
+      }
+      await expect(
+        getDb()
+          .select()
+          .from(schema.contentDatabaseSources)
+          .where(eq(schema.contentDatabaseSources.id, copy.sourceId)),
+      ).resolves.toEqual([]);
+      expect((await folderSourceState(main)).rows).toHaveLength(2);
+
+      const again = await syncFolder(main.sourceId, mainFiles);
+      expect(again.retired).toEqual([]);
+    });
+
+    it("finishes a sync whose retirement finds the emptied source already disconnected", async () => {
+      const main = await connectSourcePrimaryFolder(
+        "desktop-folder-retire-race-main",
+      );
+      const mainFiles = { "roundtrip.md": "# Roundtrip\n\nMain." };
+      await syncFolder(main.sourceId, mainFiles);
+      const copy = await connectEarlierWorkingCopy(
+        "working-copy-retire-race",
+        main.filesDatabaseId,
+        { "roundtrip.md": "# Roundtrip\n\nCopy." },
+      );
+      const copyPageIds: string[] = (await folderSourceState(copy)).rows.map(
+        (row: { documentId: string }) => row.documentId,
+      );
+      expect(copyPageIds).toHaveLength(1);
+      const copyPageId = copyPageIds.join("");
+      const disconnect = disconnectLocalFolder.run.bind(disconnectLocalFolder);
+      const otherSyncWins = vi
+        .spyOn(disconnectLocalFolder, "run")
+        .mockImplementationOnce(async (args) => {
+          await disconnect(args);
+          return disconnect(args);
+        });
+
+      try {
+        const result = await syncFolder(main.sourceId, mainFiles);
+
+        expect(otherSyncWins).toHaveBeenCalledWith({
+          sourceId: copy.sourceId,
+        });
+        expect(result.retired.map((page: { id: string }) => page.id)).toEqual([
+          copyPageId,
+        ]);
+      } finally {
+        otherSyncWins.mockRestore();
+      }
+      expect((await folderSourceState(copy)).source).toEqual([]);
+      expect(await pageRow(copyPageId)).toMatchObject({
+        trashedAt: expect.any(String),
+        trashOrigin: "local-folder",
+      });
+    });
+
+    it("lets two syncs of the main folder retire the same copy at once", async () => {
+      const main = await connectSourcePrimaryFolder(
+        "desktop-folder-retire-concurrent-main",
+      );
+      const mainFiles = { "roundtrip.md": "# Roundtrip\n\nMain." };
+      await syncFolder(main.sourceId, mainFiles);
+      const copy = await connectEarlierWorkingCopy(
+        "working-copy-retire-concurrent",
+        main.filesDatabaseId,
+        {
+          "roundtrip.md": "# Roundtrip\n\nCopy.",
+          "drafts/note.md": "# Note\n\nCopy.",
+        },
+      );
+      const copyPageIds = (await folderSourceState(copy)).rows.map(
+        (row: { documentId: string }) => row.documentId,
+      );
+
+      const results = await Promise.all([
+        syncFolder(main.sourceId, mainFiles),
+        syncFolder(main.sourceId, mainFiles),
+      ]);
+
+      expect(
+        results
+          .flatMap((result) => result.retired)
+          .map((page: { id: string }) => page.id)
+          .sort((left: string, right: string) => left.localeCompare(right)),
+      ).toEqual(
+        [...copyPageIds].sort((left: string, right: string) =>
+          left.localeCompare(right),
+        ),
+      );
+      expect((await folderSourceState(copy)).source).toEqual([]);
+      for (const id of copyPageIds) {
+        expect(await pageRow(id)).toMatchObject({
+          trashedAt: expect.any(String),
+          trashOrigin: "local-folder",
+        });
+      }
+    });
+
+    it("retires only the syncing person's pages and keeps the copy's source while someone else's remain", async () => {
+      const main = await connectSourcePrimaryFolder(
+        "desktop-folder-retire-mixed-main",
+      );
+      const mainFiles = { "roundtrip.md": "# Roundtrip\n\nMain." };
+      await syncFolder(main.sourceId, mainFiles);
+      const copy = await connectEarlierWorkingCopy(
+        "working-copy-retire-mixed",
+        main.filesDatabaseId,
+        {
+          "mine.md": "# Mine\n\nCopy.",
+          "theirs.md": "# Theirs\n\nCopy.",
+        },
+      );
+      const rows = (await folderSourceState(copy)).rows as Array<{
+        documentId: string;
+        sourceDisplayKey: string | null;
+        sourceValuesJson: string | null;
+      }>;
+      const ids = (name: string) =>
+        rows
+          .filter((row) =>
+            `${row.sourceDisplayKey} ${row.sourceValuesJson}`.includes(name),
+          )
+          .map((row) => row.documentId);
+      expect(ids("theirs")).toHaveLength(1);
+      expect(ids("mine")).toHaveLength(1);
+      const theirs = ids("theirs").join("");
+      const mine = ids("mine").join("");
+      await getDb()
+        .update(schema.documents)
+        .set({ ownerEmail: "someone-else@example.com" })
+        .where(eq(schema.documents.id, theirs));
+
+      const result = await syncFolder(main.sourceId, mainFiles);
+
+      expect(result.retired.map((page: { id: string }) => page.id)).toEqual([
+        mine,
+      ]);
+      expect(await pageRow(mine)).toMatchObject({
+        trashedAt: expect.any(String),
+        trashOrigin: "local-folder",
+      });
+      expect(await pageRow(theirs)).toMatchObject({ trashedAt: null });
+      const remaining = await folderSourceState(copy);
+      expect(remaining.source).toHaveLength(1);
+      expect(
+        remaining.rows.map((row: { documentId: string }) => row.documentId),
+      ).toEqual([theirs]);
     });
   });
 

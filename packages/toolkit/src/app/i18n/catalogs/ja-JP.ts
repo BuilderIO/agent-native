@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "他のユーザーを招待できるのは管理者だけです。招待について管理者に相談するか、あなたも管理者にしてもらってください。",
+  "settingsOrg.onlyAdminsCanInvite": "管理者のみがメンバーを招待できる",
+  "settingsOrg.invitationPolicyInvalid":
+    "保存されている招待設定が無効なため、管理者のみ招待できます。設定を選択して修復してください。",
   "settingsApiKeys.approvedOrigins": "承認済みオリジン",
   "settingsApiKeys.originsHint":
     "HTTPS オリジンを1行に1つ入力します。空欄では転送できません。ローカル HTTP は許可されます。",
@@ -69,6 +72,25 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "時間切れになりました",
   "agent.failureReason.response": "使える結果がありません",
   "agent.closed": "終了しました",
+  "approvals.noApprovals": "承認なし",
+  "approvals.noApprovalsDescription":
+    "このアプリのチャットと、外部から接続したエージェントで、確認せずにアクションを実行します。ロックされたアクションは引き続き確認し、アクションが求める場合、外部エージェントは引き続きレビューページを経由します。",
+  "approvals.actionsTitle": "確認できるアクション",
+  "approvals.actionsDescription":
+    "このアプリのチャットで、実行前に確認するアクションを選びます。Claude Code など外部から接続したエージェントは、「承認なし」がオンでない限り引き続き確認します。",
+  "approvals.ask": "確認する",
+  "approvals.dontAsk": "確認しない",
+  "approvals.someCalls": "一部の呼び出しで確認",
+  "approvals.locked": "ロック中",
+  "approvals.lockedReason":
+    "アプリによりオフにできません。この操作に承認が必要なときは毎回確認します。",
+  "approvals.coveredByNoApprovals": "「承認なし」がオンの間は確認しません。",
+  "approvals.saveError":
+    "この選択を保存できませんでした。もう一度お試しください。",
+  "approvals.loadError": "アクションを読み込めませんでした。",
+  "approvals.retry": "再試行",
+  "approvals.empty": "このアプリには承認を求めるアクションがありません。",
+  "approvals.askLabel": "{{action}} の実行前に確認する",
   "approval.alwaysAllow": "常に許可",
   "approval.alwaysAllowHint":
     "この完全に同じコマンドを承認し、今後も常に許可します",
@@ -139,6 +161,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "まだ要約が表示されていません。再試行できますが、エージェントが処理中の可能性があります。",
   "onboarding.back": "戻る",
+  "onboarding.authSocialSignInLabel": "ホストでソーシャルサインインを設定する",
+  "onboarding.authSocialSignInDescription":
+    "Google サインインには、GOOGLE_SIGN_IN_CLIENT_ID と GOOGLE_SIGN_IN_CLIENT_SECRET、または GOOGLE_CLIENT_ID と GOOGLE_CLIENT_SECRET を設定してください。GitHub サインインには、GITHUB_CLIENT_ID と GITHUB_CLIENT_SECRET を設定してください。",
   "onboarding.chooseRole": "役割を選択",
   "onboarding.customizeRole": "あなた向けにカスタマイズしましょう。",
   "onboarding.roleQuestion": "あなたの役割に最も当てはまるものは？",
@@ -253,6 +278,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io（無料）を使用するか、ご自身の S3 互換オブジェクトストレージを設定してください。",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io を使用",
   "onboarding.fileStorage.custom": "カスタムキーを使用",
+  "onboarding.fileStorage.setUp": "ストレージを設定",
   "onboarding.fileStorage.customDescription":
     "安定した公開URLを持つS3互換バケットを設定します。",
   "onboarding.capability.voiceInput.label": "音声入力",
@@ -297,6 +323,14 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "エージェント",
   "common.you": "あなた",
   "agentPanel.mode": "モード",
+  "agentPanel.hostChatFailed":
+    "チャットに送信できませんでした。もう一度お試しください。",
+  "agentPanel.hostChatDraft":
+    "このチャットは下書きを保持できません。チャットにリクエストを入力してください。",
+  "agentPanel.hostChatAttachments":
+    "このチャットはこれらの添付ファイルを受け取れません。",
+  "agentPanel.hostChatTextOnly":
+    "テキストのみ送信しました。このチャットは添付ファイルを受け取れません。",
   "agentPanel.uiMode": "UI",
   "agentPanel.keyScope": "キーの範囲",
   "agentPanel.personalKeyScope": "個人",
@@ -624,6 +658,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "接続済みエージェント",
   "mentions.sections.files": "ファイル",
   "mentions.sections.other": "その他",
+  "mentions.keyHintClose": "esc 閉じる",
+  "mentions.keyHintMove": "↑↓ 移動",
+  "mentions.keyHintPick": "↵ タグ付け",
   "mentions.skills": "スキル",
   "mentions.typeToSearch": "入力して検索...",
   "pastedText.characters": "{{formattedCount}} 文字",
@@ -1319,6 +1356,11 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "分岐中...",
   "recovery.newChatHint":
     "再試行しても同じエラーが発生する場合は、新しいチャットセッションを開始し、すでに加えられた変更から続行してください。",
+  "recovery.peerEndpointBlocked":
+    "他のエージェントへの接続がブロックされました",
+  "recovery.peerEndpointBlockedHint":
+    "ネットワークポリシーによって、他のエージェントに設定されたアドレスがブロックされました。ワークスペースの管理者が接続を確認できます。",
+  "recovery.timeoutHistory": "タイムアウト履歴",
   "recovery.backgroundTimeout":
     "前回のバックグラウンドエージェント実行は、完了前に制限時間に達しました。途中の作業は保持されています。ここから続行するか、再試行してください。",
   "recovery.noProgress":
@@ -2857,6 +2899,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "設定メニューを開く",
   "settingsShell.page.apiKeys": "API キー",
   "settingsShell.page.appGeneral": "一般",
+  "settingsShell.page.approvals": "承認",
   "settingsShell.page.apps": "アプリ",
   "settingsShell.page.audit": "監査ログ",
   "settingsShell.page.auth": "認証",
@@ -3592,6 +3635,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "前の {{count}} 行を表示",
   "toolCells.showMoreLines": "さらに {{count}} 行を表示",
   "toolCells.partial": "一部",
+  "toolCells.callPeer": "{{agent}} を呼び出す",
+  "toolCells.notRun": "未実行",
   "toolCells.timedOut": "タイムアウトしました",
   "toolCells.exitCode": "終了コード {{code}}",
   "toolCells.copyOutput": "出力をコピー",
@@ -3734,9 +3779,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "デフォルトのモデルを使用",
   "composer.modelDescription.claude-opus-5-5":
     "複雑な作業に最も高性能な Claude モデル",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "複雑な推論に最も高性能な GPT モデル",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "複雑な作業に最も高性能な Gemini モデル",
   "composer.modelDescription.claude-sonnet-5-5":
     "日常の作業に速度と性能のバランスが取れたモデル",
@@ -3746,7 +3791,7 @@ const messages: ToolkitAgentChatTranslation = {
     "短いタスク向けの最速の Claude モデル",
   "composer.modelDescription.gpt-6-luna":
     "日常タスク向けの高速で低コストな GPT モデル",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "日常タスク向けの高速な Gemini モデル",
   "composer.modelDescription.gpt-5-4-mini": "小型で低コストな GPT モデル",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4125,6 +4170,23 @@ const messages: ToolkitAgentChatTranslation = {
     "プロンプトをコピーしました — Claude、ChatGPT、Codex、またはエージェントに貼り付けてください",
   "connectAgent.pillAriaLabel":
     "このアプリをエージェントに接続するプロンプトをコピー",
+  "approvalsTab.askBeforeRowChanges": "エージェントが行を変更する前に確認する",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "エージェントはコレクションの行を変更する前に確認します。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "「承認なし」がオンのため、エージェントは確認しません。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "すべて既読にする",
+  "notifications.empty": "通知はまだありません。",
+  "notifications.browserPrompt":
+    "新しい通知をシステムのポップアップで受け取ります。",
+  "notifications.enableBrowser": "有効にする",
+  "notifications.dismiss": "通知を閉じる",
+  "notifications.unread_one": "未読 {{count}} 件",
+  "notifications.unread_other": "未読 {{count}} 件",
+  "notifications.severity.info": "情報",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "重大",
 };
 
 export default messages;

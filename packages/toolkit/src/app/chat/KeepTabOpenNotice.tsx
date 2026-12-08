@@ -106,7 +106,7 @@ export function KeepTabOpenNotice({
       role="status"
       aria-live="polite"
       className={cn(
-        "mx-3 mt-2 flex items-start gap-2 rounded-md border border-border/70 bg-muted/40 px-3 py-2 text-xs text-muted-foreground",
+        "mx-3 mt-2 flex items-start gap-2 rounded-md border border-line/70 bg-fill-neutral/40 px-3 py-2 text-xs text-fg-muted",
         className,
       )}
     >
@@ -116,7 +116,7 @@ export function KeepTabOpenNotice({
         aria-hidden="true"
       />
       <span className="min-w-0 leading-snug">
-        <span className="font-medium text-foreground/80">
+        <span className="font-medium text-fg/80">
           {t("agentChat.keepTabOpen.title")}
         </span>{" "}
         {t("agentChat.keepTabOpen.body")}

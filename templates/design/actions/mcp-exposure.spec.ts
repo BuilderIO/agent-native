@@ -1,6 +1,8 @@
 import type { ActionRunContext } from "@agent-native/core/action";
 import { describe, expect, it } from "vitest";
 
+// oracle-change: the page actions join the served set
+// oracle-change: the breakpoint actions were deleted, so they leave the exposure lists
 const SERVED = [
   "add-builder-screens",
   "analyze-brand-assets",
@@ -8,10 +10,15 @@ const SERVED = [
   "apply-design-state",
   "apply-design-token-edit",
   "apply-source-edit",
+  "apply-starter-tokens",
   "apply-visual-edit",
+  "archive-design",
   "capture-design-state",
   "create-component",
+  "create-design-page",
   "create-design-state",
+  "delete-design-page",
+  "delete-design-token",
   "detach-component-instance",
   "duplicate-design",
   "edit-native-shader",
@@ -47,6 +54,7 @@ const SERVED = [
   "insert-figma-library-asset",
   "list-builder-edits",
   "list-design-components",
+  "list-design-pages",
   "list-design-native-assets",
   "list-design-source-capabilities",
   "list-design-states",
@@ -57,6 +65,7 @@ const SERVED = [
   "list-source-files",
   "migrate-board-objects-to-file",
   "move-design-element",
+  "move-file-to-page",
   "prepare-native-scene-export",
   "preview-component-prop-edit",
   "preview-design-token-edit",
@@ -65,14 +74,17 @@ const SERVED = [
   "read-local-file",
   "read-source-file",
   "rename-component",
+  "rename-design-page",
+  "rename-design-token",
+  "reorder-design-pages",
   "request-localhost-write-consent",
+  "restore-design-from-archive",
   "restore-design-version",
   "save-design-as-template",
   "set-layout-grid",
   "swap-component-instance",
   "sync-builder-app",
   "take-design-screenshot",
-  "update-breakpoint",
   "write-local-file",
 ] as const;
 
@@ -156,8 +168,11 @@ const IN_APP_ONLY = [
   "change-appearance",
   "connect-assets-mcp",
   "connect-builder-app",
+  "dismiss-invite-card",
   "get-getting-started",
   "get-native-local-export",
+  "get-comment-notification-mode",
+  "get-nav-preferences",
   "get-view-settings",
   "go-to-main-component",
   "migrate-inline-design-to-app",
@@ -169,7 +184,7 @@ const IN_APP_ONLY = [
   "request-native-local-export",
   "resolve-selection-source",
   "revoke-localhost-write-consent",
-  "set-active-breakpoint",
+  "set-comment-notification-mode",
   "update-view-settings",
 ] as const;
 

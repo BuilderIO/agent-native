@@ -622,6 +622,7 @@ const ptBR = {
     eyebrow: "Comece com uma app funcional e deixe o agente evoluí-la.",
     body: "Você pode personalizar tudo.",
     firstPartyTitle: "Criados pelo Agent-Native",
+    viewLegacyApps: "Ver apps antigas",
     community:
       "Quer uma app em branco? Comece do zero com o guia do framework.",
     createYourOwn: "Começar do zero",
@@ -2684,6 +2685,7 @@ const ptBR = {
     internationalization: "Internacionalização",
     localFileMode: "Modo de arquivos locais",
     fileUploads: "Uploads de arquivos",
+    stagedUploads: "Uploads em etapas",
     deployment: "Deploy",
     deploymentOverview: "Visão geral",
     deploymentProviders: "Provedores de hospedagem",

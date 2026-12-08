@@ -101,6 +101,14 @@ Définissez `AGENT_PROD_CODE_EXECUTION=sandboxed` ou `AGENT_PROD_CODE_EXECUTION=
 
 L'évaluateur de production `run-code` utilise QuickJS renforcé plutôt qu'un processus enfant Node. Ce n'est pas un conteneur OS : les fonctions hôtes restent des capacités de confiance et appliquent l'authentification et l'autorisation, tandis que l'évaluateur limite les ressources du code invité et les appels au pont.
 
+### Orchestration des outils en lecture seule {#tool-orchestration}
+
+Les modes `sandboxed` et `trusted` enregistrent `tool-orchestration` et `get-code-execution` en plus de `run-code`. Ces outils sont aussi disponibles en développement lorsque le mode Code est activé.
+
+Utilisez `tool-orchestration` pour combiner et résumer plusieurs lectures sans transmettre chaque résultat intermédiaire à la conversation. Contrairement à `run-code`, cet outil n’appelle que les outils compatibles avec la lecture seule. Déclarez l’action avec `readOnly: true`, une route HTTP `GET` dont le framework déduit l’accès en lecture seule, ou l’effet `"read"` de `planMode`. Les actions qui exigent une approbation ou définissent `agentTool: false`, `uiOnly: true`, `toolCallable: false` ou `allowInPlanMode: false` sont exclues. Passez par les outils natifs pour les écritures. Pour désactiver aussi les outils de base de données intégrés, définissez `frameworkTools: { database: "off" }`.
+
+Le bac à sable d’orchestration fournit les fonctions suivantes : `toolSearch`, `toolCall`, `appAction`, `providerFetch`, `providerFetchAll`, `providerSearchAll`, `webFetch`, `webRead`, `workspaceRead`, `workspaceReadMeta`, `workspaceList`. Les limites par défaut sont de 32 appels aux outils, 60 secondes et 50 000 caractères en sortie. Les maxima sont de 128 appels, 120 secondes et 100 000 caractères. Chaque appel à `providerFetchAll` est limité à 20 pages.
+
 ## Et ensuite
 
 - [**Accès et autorisation**](/docs/actions-access-control) — les axes de contrôle d'accès par action que le contrôle au niveau des outils de cette page complète

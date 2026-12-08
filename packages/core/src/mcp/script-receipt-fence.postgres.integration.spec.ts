@@ -21,6 +21,15 @@ import type { ActionEntry } from "../agent/production-agent.js";
 import { toPostgresParams, withDbExec, type DbExec } from "../db/client.js";
 import { withMigrationRuntime } from "../db/migration-runtime.js";
 import {
+  claimScriptApprovalBatch,
+  createScriptContinuationStorage,
+  ensureScriptApprovalTables,
+  inScriptApprovalTransaction,
+  insertScriptApprovalBatch,
+  moveScriptApprovalItem,
+  type ScriptContinuationBinding,
+} from "./script-approval-store.js";
+import {
   ensureScriptLedgerTables,
   insertPendingScriptWrite,
   type ScriptRunOwner,
@@ -94,7 +103,10 @@ beforeAll(async () => {
     thing_key TEXT NOT NULL
   )`);
   await withDbExec(executor(ledgerSql), () =>
-    withMigrationRuntime(() => ensureScriptLedgerTables()),
+    withMigrationRuntime(async () => {
+      await ensureScriptLedgerTables();
+      await ensureScriptApprovalTables();
+    }),
   );
 });
 
@@ -428,6 +440,187 @@ describe.skipIf(!databaseUrl)(
       }
       expect(await s.effect(0)).toBe("unknown");
       expect(await s.records()).toEqual([{ key: "k1", kind: "receipt" }]);
+    });
+
+    describe("paused script continuations", () => {
+      const binding = (): ScriptContinuationBinding => ({
+        appId: `app-${runTag}`,
+        runId: randomUUID(),
+        ownerEmail: "ada@example.com",
+        orgId: "org-1",
+        oauthClientId: "client-1",
+      });
+      const storageOn = (sql: postgres.Sql, owner: ScriptContinuationBinding) =>
+        withDbExec(executor(sql), () =>
+          Promise.resolve(
+            createScriptContinuationStorage({
+              binding: owner,
+              contextHash: "context",
+              sourceHash: "source",
+            }),
+          ),
+        );
+      const onConnection = <T>(sql: postgres.Sql, work: () => Promise<T>) =>
+        withDbExec(executor(sql), work);
+      const state = {
+        version: 2,
+        runtime: "run-replay-v2",
+        serde: "run-js-v1",
+        source: "return 1;",
+        logicalRunId: "logical-1",
+        scopeHash: "scope",
+        determinism: { dateNowMs: 0, randomSeed: "0" },
+        ledger: [],
+      } as const;
+
+      it("lets one of two resumes racing on separate connections claim and consume a continuation", async () => {
+        const owner = binding();
+        const key = randomUUID().replaceAll("-", "").padEnd(43, "x");
+        const storage = await storageOn(ledgerSql, owner);
+        await onConnection(ledgerSql, () =>
+          storage.set(key, { state, expiresAtMs: Date.now() + 60_000 }),
+        );
+        const claims = await Promise.all(
+          [writerSql, checkSql, writerSql, checkSql].map((sql, index) =>
+            onConnection(sql, () => storage.acquire(key, `claim-${index}`)),
+          ),
+        );
+        const won = claims.flatMap((claim, index) =>
+          claim === undefined ? [] : [index],
+        );
+        expect(won).toHaveLength(1);
+        const winner = `claim-${won[0]}`;
+        const loser = `claim-${(Number(won[0]) + 1) % 4}`;
+        await expect(
+          onConnection(checkSql, () => storage.consume(key, loser)),
+        ).rejects.toThrow(/claimed by another resume/);
+        await onConnection(writerSql, () => storage.consume(key, winner));
+        expect(
+          await onConnection(checkSql, () => storage.acquire(key, "late")),
+        ).toBeUndefined();
+      });
+
+      it("lets one of two answers racing on separate connections claim a batch", async () => {
+        const owner = binding();
+        await onConnection(ledgerSql, () =>
+          insertScriptApprovalBatch({
+            batchId: owner.runId,
+            binding: owner,
+            logicalRunId: "logical-1",
+            round: 1,
+            continuationKey: "no-continuation",
+            contextHash: "context",
+            reads: [],
+            runState: {},
+            items: [],
+            state: "cancelled",
+            expiresAt: Date.now() + 60_000,
+          }),
+        );
+        await ledgerSql.unsafe(
+          `UPDATE mcp_script_approval_batches SET state = 'waiting' WHERE batch_id = $1`,
+          [owner.runId],
+        );
+        const answers = await Promise.all(
+          [writerSql, checkSql].map((sql) =>
+            onConnection(sql, () =>
+              claimScriptApprovalBatch(owner.runId, owner),
+            ),
+          ),
+        );
+        expect(answers.map((answer) => answer.status).sort()).toEqual([
+          "claimed",
+          "used",
+        ]);
+      });
+
+      it("rolls back an approved change's move to running when its ledger row cannot be written", async () => {
+        const owner = binding();
+        const batchId = randomUUID();
+        await onConnection(ledgerSql, () =>
+          insertScriptApprovalBatch({
+            batchId,
+            binding: owner,
+            logicalRunId: "logical-1",
+            round: 1,
+            continuationKey: "no-continuation",
+            contextHash: "context",
+            reads: [],
+            runState: {},
+            items: [
+              {
+                interruptionId: "interrupt-1",
+                seq: 0,
+                functionName: "setOwner",
+                action: "set-owner",
+                args: { key: "a" },
+                argumentsHash: "hash",
+                preview: [
+                  { target: "Row a", field: "Owner", now: "Ada", after: "Lin" },
+                ],
+                inlineOnly: false,
+              },
+            ],
+            state: "cancelled",
+            expiresAt: Date.now() + 60_000,
+          }),
+        );
+        await ledgerSql.unsafe(
+          `UPDATE mcp_script_approval_items SET state = 'approved' WHERE batch_id = $1`,
+          [batchId],
+        );
+        const ledgerOwner: ScriptRunOwner = {
+          appId: owner.appId,
+          runId: owner.runId,
+          ownerEmail: owner.ownerEmail,
+          orgId: owner.orgId,
+        };
+        const pending = {
+          seq: 0,
+          functionName: "setOwner",
+          action: "set-owner",
+          args: undefined,
+          locator: {
+            scope: "rows",
+            idempotencyKey: "a",
+            payloadDigest: "digest-a",
+          },
+          rowBound: 1,
+          reservedRows: 1,
+          recoverAfter: Date.now() + 120_000,
+        };
+        await onConnection(ledgerSql, () =>
+          insertPendingScriptWrite(ledgerOwner, pending),
+        );
+        await expect(
+          onConnection(writerSql, () =>
+            inScriptApprovalTransaction(async (tx) => {
+              expect(
+                await moveScriptApprovalItem(
+                  batchId,
+                  "interrupt-1",
+                  ["approved"],
+                  "running",
+                  null,
+                  Date.now(),
+                  tx,
+                ),
+              ).toBe(true);
+              await insertPendingScriptWrite(
+                ledgerOwner,
+                pending,
+                Date.now(),
+                tx,
+              );
+            }),
+          ),
+        ).rejects.toThrow();
+        const stored = await checkSql.unsafe(
+          `SELECT state FROM mcp_script_approval_items WHERE batch_id = $1`,
+          [batchId],
+        );
+        expect(stored.map((row) => row.state)).toEqual(["approved"]);
+      });
     });
   },
 );

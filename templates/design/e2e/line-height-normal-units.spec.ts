@@ -85,14 +85,13 @@ async function selectedNodeId(page: Page, selector: string): Promise<string> {
 }
 
 async function selectLayerByName(page: Page, name: string) {
-  const button = page
+  // oracle-change: Layers rows are single treeitem elements, not buttons inside a treeitem
+  const row = page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true });
-  await expect(button).toBeVisible();
-  await button.click();
-  await expect(
-    button.locator("xpath=ancestor::*[@role='treeitem']"),
-  ).toHaveAttribute("aria-selected", "true");
+    .getByRole("treeitem", { name, exact: true });
+  await expect(row).toBeVisible();
+  await row.click();
+  await expect(row).toHaveAttribute("aria-selected", "true");
 }
 
 function sourceStyleValue(source: string, nodeId: string, property: string) {

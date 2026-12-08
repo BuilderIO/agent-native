@@ -6,7 +6,11 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useFormatters } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
-import { pinCodeLayerDocuments } from "@shared/code-layer";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  pinCodeLayerDocuments,
+  releaseCodeLayerEditor,
+} from "@shared/code-layer";
 import { extractProps } from "@shared/component-model";
 import { normalizeScreenHtml } from "@shared/screen-annotation";
 import {
@@ -21,7 +25,6 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { useBlocker } from "react-router";
-import { toast } from "sonner";
 
 import { isTextElement } from "@/components/design/EditPanel";
 import {
@@ -36,6 +39,7 @@ import {
   isOptedInDesignHistoryHotkey,
   isShowKeyboardShortcutsHotkey,
   useDesignHotkeys,
+  type UseDesignHotkeysProps,
 } from "@/hooks/useDesignHotkeys";
 import {
   DESIGN_IMPORT_FORMATS,
@@ -44,6 +48,7 @@ import {
 import type { PreparedFigImport } from "@/lib/fig-client-import";
 import { claimPendingDesignImport } from "@/lib/pending-import";
 
+import { announcingToolArmed } from "../canvas-tool-armed-event";
 import {
   collectCodeLayerAncestors,
   elementInfoForOwnedCodeLayerNode,
@@ -230,6 +235,7 @@ export function useEditorSourceAndSync({
     canCommentDesign,
     historyFilesRef,
     startRetryGeneration,
+    currentPageId,
   } = editorGenerationAndAccess;
   const {
     navigate,
@@ -518,7 +524,10 @@ export function useEditorSourceAndSync({
         selectedElement,
         handleStylesChange,
         onUnsupportedFillPaint: () =>
-          toast.error(t("designEditor.toasts.swapFillStrokeLayeredFill")),
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.swapFillStrokeLayeredFill"),
+          }),
       }),
     [canEditDesign, handleStylesChange, selectedElement, t],
   );
@@ -534,7 +543,10 @@ export function useEditorSourceAndSync({
   const handleEyedropper = useCallback(() => {
     if (!canEditDesign || !selectedElement) return;
     if (!hasEyeDropperSupport()) {
-      toast.info(t("designEditor.toasts.eyedropperUnsupported"));
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.eyedropperUnsupported"),
+      });
       return;
     }
     void (async () => {
@@ -588,29 +600,39 @@ export function useEditorSourceAndSync({
         ?.connectionId ?? "")
     : "";
 
-  useDesignHotkeys({
+  const hotkeys = {
     enabled:
       !hostOwnsChrome &&
       !responsiveInteractActive &&
       !(pendingQuestions && pendingQuestions.length > 0),
     shouldHandleEvent: shouldHandleEditorHotkey,
     canClaimBoundChords: canEditDesign || canEditLiveScreens,
-    onMoveTool: canEditDesign ? handleMoveTool : undefined,
+    onMoveTool: canEditDesign ? announcingToolArmed(handleMoveTool) : undefined,
     onFrameTool: canEditDesign
-      ? () => {
+      ? announcingToolArmed(() => {
           setFrameToolDraws("frame");
           handleFrameTool();
-        }
+        })
       : undefined,
-    onRectangleTool: canEditDesign ? handleRectTool : undefined,
-    onLineTool: canEditDesign ? handleLineTool : undefined,
-    onArrowTool: canEditDesign ? handleArrowTool : undefined,
-    onEllipseTool: canEditDesign ? handleEllipseTool : undefined,
-    onTextTool: canEditDesign ? handleTextTool : undefined,
-    onPenTool: canEditDesign ? handlePenTool : undefined,
-    onHandTool: handleHandTool,
-    onCommentTool: canCommentDesign ? handlePinToolToggle : undefined,
-    onScaleTool: canEditDesign ? handleScaleTool : undefined,
+    onRectangleTool: canEditDesign
+      ? announcingToolArmed(handleRectTool)
+      : undefined,
+    onLineTool: canEditDesign ? announcingToolArmed(handleLineTool) : undefined,
+    onArrowTool: canEditDesign
+      ? announcingToolArmed(handleArrowTool)
+      : undefined,
+    onEllipseTool: canEditDesign
+      ? announcingToolArmed(handleEllipseTool)
+      : undefined,
+    onTextTool: canEditDesign ? announcingToolArmed(handleTextTool) : undefined,
+    onPenTool: canEditDesign ? announcingToolArmed(handlePenTool) : undefined,
+    onHandTool: announcingToolArmed(handleHandTool),
+    onCommentTool: canCommentDesign
+      ? announcingToolArmed(handlePinToolToggle)
+      : undefined,
+    onScaleTool: canEditDesign
+      ? announcingToolArmed(handleScaleTool)
+      : undefined,
     onCopy: handleCopySelection,
     onCopyAsPng:
       canEditDesign &&
@@ -774,7 +796,8 @@ export function useEditorSourceAndSync({
     onToggleRulers:
       viewMode === "overview" ? () => toggleViewSetting("rulers") : undefined,
     onShowKeyboardShortcuts: handleToggleKeyboardShortcuts,
-  });
+  } satisfies UseDesignHotkeysProps;
+  useDesignHotkeys(hotkeys);
 
   useEffect(() => {
     clearAutoRetryTimer();
@@ -824,7 +847,10 @@ export function useEditorSourceAndSync({
       if (!id) return;
       if (importBusyRef.current) {
         prepared?.dispose();
-        toast.error(t("designEditor.import.errors.importBusy"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.import.errors.importBusy"),
+        });
         return;
       }
       importBusyRef.current = true;
@@ -876,7 +902,9 @@ export function useEditorSourceAndSync({
       openFallbackInput: () => importFileInputRef.current?.click(),
       onFile: (file) => startImportFile(file),
       onError: (error) =>
-        toast.error(t("designEditor.import.errors.uploadFailed"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.import.errors.uploadFailed"),
           description:
             error instanceof Error ? error.message : t("common.genericError"),
         }),
@@ -1127,25 +1155,28 @@ export function useEditorSourceAndSync({
         showHandoffErrorToast: (error) => {
           const errorCode = (error as { errorCode?: unknown } | undefined)
             ?.errorCode;
-          toast.error(
-            errorCode === "visual_edit_pending_conflict"
-              ? t("designEditor.toasts.visualEditPendingConflict")
-              : errorCode === "visual_edit_handoff_unconfirmed"
-                ? t("designEditor.toasts.codingHandoffError")
-                : (actionErrorMessage(error) ??
-                  t("designEditor.toasts.codingHandoffError")),
-            { id: "design-visual-edit-pending-publication" },
-          );
+          toast.add({
+            type: "error",
+            title:
+              errorCode === "visual_edit_pending_conflict"
+                ? t("designEditor.toasts.visualEditPendingConflict")
+                : errorCode === "visual_edit_handoff_unconfirmed"
+                  ? t("designEditor.toasts.codingHandoffError")
+                  : (actionErrorMessage(error) ??
+                    t("designEditor.toasts.codingHandoffError")),
+            id: "design-visual-edit-pending-publication",
+          });
         },
         onSupersededSuggestion: ({ authorEmail, text }) => {
-          toast.info(
-            t("designEditor.toasts.supersededVisualEditSuggestion", {
+          toast.add({
+            color: "info",
+            title: t("designEditor.toasts.supersededVisualEditSuggestion", {
               authorEmail:
                 authorEmail ?? t("designEditor.toasts.unknownCollaborator"),
               text,
             }),
-            { id: "design-visual-edit-pending-publication" },
-          );
+            id: "design-visual-edit-pending-publication",
+          });
         },
       });
     };
@@ -1309,7 +1340,6 @@ export function useEditorSourceAndSync({
         : { html: activeContent },
       ...recentLayerModelFileIdsRef.current.map(documentForScreen),
     ]);
-    return () => pinCodeLayerDocuments(projectionPinOwner, []);
   }, [
     activeContent,
     activeFile?.id,
@@ -1318,6 +1348,10 @@ export function useEditorSourceAndSync({
     getProjectionContentForScreen,
     projectionPinOwner,
   ]);
+  useEffect(
+    () => () => releaseCodeLayerEditor(projectionPinOwner),
+    [projectionPinOwner],
+  );
   useEffect(() => {
     shouldPreserveBlockedOverviewLayerSelectionRef.current = (
       screenId: string,
@@ -1369,7 +1403,10 @@ export function useEditorSourceAndSync({
           queryKey: ["action", "get-design"],
         });
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : String(error));
+        toast.add({
+          type: "error",
+          title: error instanceof Error ? error.message : String(error),
+        });
       } finally {
         setApplyingTemplateId(null);
       }
@@ -1483,6 +1520,7 @@ export function useEditorSourceAndSync({
       currentSearch: location.search,
       viewMode,
       screenId: activeFileId ?? activeFile?.id,
+      pageId: currentPageId,
       leftPanel: commentsPanelOpen ? "threads" : designLeftPanel,
       selectionId:
         selectedUrlSelectionId ??
@@ -1534,6 +1572,7 @@ export function useEditorSourceAndSync({
   }, [
     activeFile?.id,
     activeFileId,
+    currentPageId,
     commentsPanelOpen,
     designLeftPanel,
     activeTool,
@@ -1563,7 +1602,7 @@ export function useEditorSourceAndSync({
     const frame = requestAnimationFrame(() => {
       const probe = document.createElement("span");
       probe.style.cssText =
-        "position:absolute;visibility:hidden;background-color:var(--design-editor-canvas-bg)";
+        "position:absolute;visibility:hidden;background-color:var(--surface-canvas)";
       document.body.append(probe);
       const painted = window.getComputedStyle(probe).backgroundColor;
       probe.remove();
@@ -1798,7 +1837,7 @@ export function useEditorSourceAndSync({
       if (!id || !canEditDesign) return "not-editable";
       const connectionId = opts.connectionId ?? activeLocalhostConnectionId;
       if (!connectionId) {
-        toast.error(NO_LOCALHOST_CONNECTION_MESSAGE);
+        toast.add({ type: "error", title: NO_LOCALHOST_CONNECTION_MESSAGE });
         return "missing-connection";
       }
 
@@ -1866,6 +1905,7 @@ export function useEditorSourceAndSync({
   }, [activeLocalhostConnectionResult?.connections, overviewScreens]);
 
   return {
+    hotkeys,
     frameToolDraws,
     setFrameToolDraws,
     handleFrameTool,

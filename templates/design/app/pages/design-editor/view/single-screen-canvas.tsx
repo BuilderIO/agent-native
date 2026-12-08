@@ -147,7 +147,6 @@ export function renderSingleScreenCanvas({
     handleLiveEditCapabilityChange,
     handleLiveEditRegistrationCapabilityChange,
     handleActiveScreenRuntimeReload,
-    interactDeviceSize,
   } = editorActiveScreenAndGeometry;
   const {
     activeContent,
@@ -225,7 +224,10 @@ export function renderSingleScreenCanvas({
   } = editorEditCommands;
   const {
     responsiveInteractActive,
+    interactLocationEnabled,
+    interactRoutePathFor,
     interactZoom,
+    interactPreviewSize,
     previewColorScheme,
     screenReloadNonces,
     handleExitReviewCommentMode,
@@ -243,6 +245,8 @@ export function renderSingleScreenCanvas({
     handleInScreenGradientEditChange,
     statePreviewTarget,
     handleElementMarqueeSelect,
+    activeLocalhostWritablePath,
+    interactCapture,
   } = editorLayerActions;
   const { handleIframeHotkey, handleKScaleStyleBatchChange } =
     editorScreenRendering;
@@ -340,13 +344,23 @@ export function renderSingleScreenCanvas({
         deviceFrame={deviceFrame}
         sourceType={activeCanvasSourceType}
         previewUrlOverride={
-          !activeScreenSnapshotOnly && activeCanvasSourceType === "localhost"
-            ? previewUrlAtLiveRoute(
-                activeScreenPreviewUrl ?? undefined,
-                liveRoutePathsByScreenIdRef.current[activeFile.id],
-              )
-            : undefined
+          activeScreenSnapshotOnly
+            ? undefined
+            : activeCanvasSourceType === "localhost"
+              ? previewUrlAtLiveRoute(
+                  activeScreenPreviewUrl ?? undefined,
+                  liveRoutePathsByScreenIdRef.current[activeFile.id],
+                )
+              : interactLocationEnabled &&
+                  responsiveInteractActive &&
+                  activeCanvasSourceType === "fusion"
+                ? previewUrlAtLiveRoute(
+                    activeScreenPreviewUrl ?? undefined,
+                    interactRoutePathFor(activeFile.id),
+                  )
+                : undefined
         }
+        reportRouteInInteract={interactLocationEnabled}
         previewUrlSourceKey={`${activeFile.id}:${activeScreenPreviewUrl ?? ""}`}
         bridgeUrl={activeScreenBridgeUrl}
         connectionId={
@@ -416,6 +430,11 @@ export function renderSingleScreenCanvas({
             : undefined
         }
         blockPreviewInteraction={remoteVisualEditPending && mode === "interact"}
+        writableSourcePath={
+          canEditDesign && !activeScreenSnapshotOnly
+            ? activeLocalhostWritablePath
+            : undefined
+        }
         onExternalContentSnapshot={
           activeScreenSnapshotOnly
             ? undefined
@@ -452,11 +471,11 @@ export function renderSingleScreenCanvas({
         appStarting={fusionAppStarting}
         previewWidthPx={
           responsiveInteractActive
-            ? interactDeviceSize.width
+            ? interactPreviewSize.width
             : activeBreakpointWidthState
         }
         previewHeightPx={
-          responsiveInteractActive ? interactDeviceSize.height : undefined
+          responsiveInteractActive ? interactPreviewSize.height : undefined
         }
         onComponentSourceJump={handleComponentSourceJump}
         gradientEditTarget={inScreenGradientEditTarget}
@@ -526,9 +545,17 @@ export function renderSingleScreenCanvas({
         }
         onElementDblClickText={handleElementDblClickText}
         tweakValues={cssVarValues}
-        pinMode={pinMode}
-        commentPinsHidden={commentPinsHidden}
-        onExitPinMode={handleExitReviewCommentMode}
+        pinMode={mode === "interact" ? interactCapture.commentActive : pinMode}
+        commentPinsHidden={
+          mode === "interact"
+            ? !interactCapture.commentPinsShown
+            : commentPinsHidden
+        }
+        onExitPinMode={
+          mode === "interact"
+            ? interactCapture.stopComment
+            : handleExitReviewCommentMode
+        }
         designId={id}
         reviewCanPost={canCommentDesign}
         reviewCanResolve={canEditDesign}

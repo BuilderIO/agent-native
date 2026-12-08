@@ -166,6 +166,7 @@ export interface ElementInfo {
   runtimeComponent?: RuntimeComponentIdentity;
   id?: string;
   sourceId?: string;
+  textFromData?: string;
   provenance?: ElementProvenance;
   pendingNodeId?: string;
   repeat?: {
@@ -195,6 +196,7 @@ export interface ElementInfo {
   styleSnapshotCaptureFailed?: boolean;
   styleSnapshotReadOnDemand?: boolean;
   boundingRect: { x: number; y: number; width: number; height: number };
+  parentIsDocumentRoot?: boolean;
   parentBoundingRect?: {
     x: number;
     y: number;
@@ -208,6 +210,7 @@ export interface ElementInfo {
     height: number;
   };
   positionContainingBlockOrigin?: { x: number; y: number };
+  positionContainingBlockSize?: { width: number; height: number };
   positionContainingBlockTransform?: {
     a: number;
     b: number;
