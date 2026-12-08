@@ -140,6 +140,43 @@ describe("apply-design-token-edit", () => {
     });
   });
 
+  it("files a new token under the library it names and keeps other sources", async () => {
+    designStore.row.data = JSON.stringify({
+      tweakSelections: { "--text-sm": "14px" },
+      tokenImportSources: { "--text-sm": "starter-tokens.dtcg.json" },
+    });
+
+    await action.run({
+      designId: "design_1",
+      edits: [
+        {
+          cssVar: "--font-size-45",
+          value: "45px",
+          type: "font-size",
+          source: "starter-tokens.dtcg.json",
+        },
+        { cssVar: "--space-9", value: "36px", type: "spacing" },
+      ],
+    });
+
+    const persisted = JSON.parse(designStore.row.data) as {
+      tokenImportSources: Record<string, string>;
+    };
+    expect(persisted.tokenImportSources).toEqual({
+      "--text-sm": "starter-tokens.dtcg.json",
+      "--font-size-45": "starter-tokens.dtcg.json",
+    });
+  });
+
+  it("rejects a library name that could break out of the data", () => {
+    expect(
+      action.schema.safeParse({
+        designId: "design_1",
+        edits: [{ cssVar: "--a", value: "1px", source: "brand<script>" }],
+      }).success,
+    ).toBe(false);
+  });
+
   it("rejects unknown token types", () => {
     expect(
       action.schema.safeParse({

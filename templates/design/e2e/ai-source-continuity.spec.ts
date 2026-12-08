@@ -464,6 +464,7 @@ test("stylesheet-backed Fill stays editable after Layers reselection and undo", 
     fill.getByRole("textbox", { name: "Color", exact: true }),
   ).toHaveValue("0F766E");
   await fill.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   const hex = page.getByRole("textbox", { name: "Hex", exact: true });
   await expect(hex).toHaveValue("0F766E");
   await page.keyboard.press("Escape");
@@ -475,6 +476,7 @@ test("stylesheet-backed Fill stays editable after Layers reselection and undo", 
     fill.getByRole("button", { name: "Open color picker" }),
   ).toBeVisible();
   await fill.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   await expect(hex).toHaveValue("0F766E");
   await hex.fill("4338CA");
   await hex.press("Enter");

@@ -42,6 +42,16 @@ describe("hasOpenOverlay", () => {
     ).toBe(false);
   });
 
+  it("is NOT open for a token field's list, which lets canvas clicks through", () => {
+    expect(
+      hasOpenOverlay(
+        root(
+          `<div data-slot="popover-content" data-open data-design-canvas-passthrough></div>`,
+        ),
+      ),
+    ).toBe(false);
+  });
+
   it("is NOT open for a tooltip or an unrelated open element", () => {
     expect(
       hasOpenOverlay(root(`<div role="tooltip" data-open>Tip</div>`)),

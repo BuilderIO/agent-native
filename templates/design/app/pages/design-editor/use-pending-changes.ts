@@ -1,5 +1,5 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
-import type { AppFrameCapture } from "@shared/app-frames";
+import type { AppFrameCapture, SourceAnchor } from "@shared/app-frames";
 import {
   copiesOf,
   diffFrameAgainstCapture,
@@ -42,6 +42,7 @@ export interface PendingChangesState {
   setJustThisOne: (frameId: string, nodeId: string, on: boolean) => boolean;
   dismissAll: () => boolean;
   anchorFileOf: (frameId: string, nodeId: string) => string | null;
+  anchorOf: (frameId: string, nodeId: string) => SourceAnchor | null;
 }
 
 export function usePendingChanges({
@@ -267,6 +268,9 @@ export function usePendingChanges({
     anchorFileOf: (frameId: string, nodeId: string) =>
       new Map(Object.entries(baselines?.[frameId]?.elements ?? {})).get(nodeId)
         ?.anchor.file ?? null,
+    anchorOf: (frameId: string, nodeId: string) =>
+      new Map(Object.entries(baselines?.[frameId]?.elements ?? {})).get(nodeId)
+        ?.anchor ?? null,
     dismissAll,
     status: !active
       ? "ready"

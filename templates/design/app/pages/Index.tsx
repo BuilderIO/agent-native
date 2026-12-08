@@ -122,7 +122,11 @@ import {
 } from "@/home-suggestions";
 import { useDesignArchive } from "@/hooks/use-design-archive";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
-import { anStudioLimitNotice } from "@/lib/an-studio-limit";
+import {
+  anStudioLimitNotice,
+  DELETE_OLD_APP_CONTEXT,
+  isAnStudioAppLimit,
+} from "@/lib/an-studio-limit";
 import {
   parseDesignFilter,
   readStoredDesignFilter,
@@ -1111,8 +1115,10 @@ export default function Index() {
               sendToDesignAgentChat({
                 message: prompt,
                 context:
-                  `Design ${id} could not start its app. Tell the user exactly ` +
-                  `this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`,
+                  `Design ${id} could not start its app. ` +
+                  (isAnStudioAppLimit(error)
+                    ? `Tell the user: "${limitNotice}" ${DELETE_OLD_APP_CONTEXT} Only then retry create-builder-app.`
+                    : `Tell the user exactly this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`),
                 submit: true,
               });
               return;
