@@ -1,3 +1,7 @@
+import {
+  AGENT_CHAT_SUBMIT_TARGET_EVENT,
+  type AgentChatSubmitTarget,
+} from "@agent-native/core/client/agent-chat";
 import { callAction } from "@agent-native/core/client/hooks";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
@@ -98,29 +102,39 @@ export interface ApplyPendingVisualStylesWithAgentArgs {
 }
 
 /**
- * Mirrors the host's chat-state lifecycle for a local agent chat turn. The tab
- * id is only known once delivery resolves, but the chat can report the turn
- * starting or finishing before then, so events are buffered until `bind`.
+ * Mirrors the host's chat-state lifecycle for a local agent chat turn. The chat
+ * may route the submit to an existing thread, so the thread that owns the run
+ * is the one the chat reports for `submitMessageId`, not the id the submit was
+ * created with. The chat reports that target before it hands the prompt off,
+ * so run events seen after it are buffered until `bind` confirms acceptance.
  */
 function observeLocalChatTurns({
+  submitMessageId,
   stagedSourceHandoffRef,
   stagedHandoffStartTimerRef,
   onComplete,
 }: {
+  submitMessageId: string;
   stagedSourceHandoffRef: RefObject<"idle" | "awaiting-start" | "running">;
   stagedHandoffStartTimerRef: RefObject<number | undefined>;
   onComplete: () => void;
 }) {
-  type Detail = { isRunning?: boolean; tabId?: string } | undefined;
-  let tabId: string | undefined;
+  type Detail =
+    | { isRunning?: boolean; tabId?: string; threadId?: string }
+    | undefined;
+  let routedTo: string | undefined;
+  let bound = false;
   const buffered: Detail[] = [];
-  const dispose = () =>
+  const dispose = () => {
     window.removeEventListener("agentNative.chatRunning", handler);
+    window.removeEventListener(AGENT_CHAT_SUBMIT_TARGET_EVENT, targetHandler);
+  };
   const advance = (detail: Detail) => {
     const stage = stagedSourceHandoffRef.current;
     // Released by the start timeout or an editor reset.
     if (stage === "idle") return dispose();
-    if (!detail || detail.tabId !== tabId) return;
+    if (!detail || (detail.threadId !== routedTo && detail.tabId !== routedTo))
+      return;
     if (detail.isRunning && stage === "awaiting-start") {
       stagedSourceHandoffRef.current = "running";
       if (stagedHandoffStartTimerRef.current !== undefined) {
@@ -133,16 +147,29 @@ function observeLocalChatTurns({
       onComplete();
     }
   };
+  const targetHandler = (event: Event) => {
+    const detail = (event as CustomEvent<AgentChatSubmitTarget | undefined>)
+      .detail;
+    if (detail?.submitMessageId !== submitMessageId || !detail.tabId) return;
+    routedTo = detail.tabId;
+    // Anything earlier belongs to a run that predates this submit.
+    buffered.length = 0;
+  };
   const handler = (event: Event) => {
     const detail = (event as CustomEvent<Detail>).detail;
-    if (tabId === undefined) buffered.push(detail);
-    else advance(detail);
+    if (routedTo === undefined) return;
+    if (bound) advance(detail);
+    else buffered.push(detail);
   };
+  window.addEventListener(AGENT_CHAT_SUBMIT_TARGET_EVENT, targetHandler);
   window.addEventListener("agentNative.chatRunning", handler);
   return {
-    bind(id: string) {
-      tabId = id;
+    /** False when the chat never reported where it routed the submit. */
+    bind() {
+      if (routedTo === undefined) return false;
+      bound = true;
       for (const detail of buffered.splice(0)) advance(detail);
+      return true;
     },
     dispose,
   };
@@ -264,7 +291,9 @@ export async function runApplyPendingVisualStylesWithAgent({
         else startedBeforeAcceptance = true;
       };
       setApplyingViaHost(true);
+      const submitMessageId = `design-apply-${globalThis.crypto.randomUUID()}`;
       const localTurn = observeLocalChatTurns({
+        submitMessageId,
         stagedSourceHandoffRef,
         stagedHandoffStartTimerRef,
         onComplete: () => {
@@ -289,7 +318,7 @@ export async function runApplyPendingVisualStylesWithAgent({
             submit: true,
             openSidebar: true,
           },
-          { timeoutMs: 10_000 },
+          { timeoutMs: 10_000, submitMessageId },
         );
       } finally {
         if (!delivery?.delivered) {
@@ -316,16 +345,14 @@ export async function runApplyPendingVisualStylesWithAgent({
         return;
       }
       accepted = true;
-      const localTurnTabId =
-        delivery.target === "local" ? delivery.tabId : undefined;
-      if (!delivery.awaitingHostTurn && !localTurnTabId) {
+      const localTurnObserved = delivery.target === "local" && localTurn.bind();
+      if (!delivery.awaitingHostTurn && !localTurnObserved) {
         // Nothing observable to wait for: the accepted prompt is the submission.
         releaseStage();
         setApplyHintDismissed(true);
       } else {
-        if (localTurnTabId) {
+        if (localTurnObserved) {
           stagedHandoffStartedRef.current = undefined;
-          localTurn.bind(localTurnTabId);
         } else {
           localTurn.dispose();
           if (startedBeforeAcceptance) finalizeIncluded();

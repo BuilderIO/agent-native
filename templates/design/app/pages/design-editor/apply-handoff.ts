@@ -1,9 +1,11 @@
 import {
+  handoffRecordIdentity,
   handoffRecordSlot,
   sameHandoffRecordValue,
   type VisualEditHandoffRecord,
 } from "@shared/visual-edit-handoff";
 
+import type { PendingEditSessionMarkerResult } from "./pending-edit-session-marker";
 import type { TweakHandoffChange } from "./tweak-handoff";
 
 export type { VisualEditHandoffRecord };
@@ -60,6 +62,47 @@ export function deliveredLocalRecords(
   return local.filter((record) =>
     handoff.records.some((delivered) => isSameHandoffRecord(delivered, record)),
   );
+}
+
+/**
+ * Identity of everything the Apply hint could submit. A key outside the
+ * submitted set is a new batch and re-exposes Apply, so every key carries the
+ * content the agent would be asked to apply, not just where it lives.
+ */
+export function applyBatchKeys(input: {
+  local: VisualEditHandoffRecord[];
+  remote?: {
+    revision?: number | null;
+    records?: VisualEditHandoffRecord[];
+  };
+  suggestion?: { revision?: number | null; text: string };
+  recovery?: { visible: boolean; marker: PendingEditSessionMarkerResult };
+}): string[] {
+  const { remote, suggestion, recovery } = input;
+  return [
+    ...input.local.map(handoffRecordIdentity),
+    ...(remote
+      ? [
+          `remote\u0000${remote.revision ?? ""}`,
+          ...(remote.records ?? []).map(handoffRecordIdentity),
+        ]
+      : []),
+    ...(suggestion
+      ? [`suggestion\u0000${suggestion.revision ?? ""}\u0000${suggestion.text}`]
+      : []),
+    ...(recovery?.visible ? [recoveryBatchKey(recovery.marker)] : []),
+  ];
+}
+
+function recoveryBatchKey(marker: PendingEditSessionMarkerResult): string {
+  switch (marker.status) {
+    case "present":
+      return `recovery\u0000present\u0000${marker.marker.count}\u0000${marker.marker.updatedAt}`;
+    case "unavailable":
+      return `recovery\u0000unavailable\u0000${marker.reason}`;
+    case "absent":
+      return "recovery\u0000absent";
+  }
 }
 
 export function getDurableApplyHandoff(handoff: ApplyHandoff) {

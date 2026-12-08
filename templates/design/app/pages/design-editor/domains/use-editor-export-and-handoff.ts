@@ -13,7 +13,6 @@ import { safeExportBaseName } from "@shared/export-filename";
 import { MAX_EXPORT_RESOURCE_BYTES } from "@shared/export-limits";
 import { readFusionApp } from "@shared/full-app";
 import { normalizeDesignSourceType } from "@shared/source-mode";
-import { handoffRecordSlot } from "@shared/visual-edit-handoff";
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 
 import { type ExportSettingsValue } from "@/components/design/inspector";
@@ -28,6 +27,7 @@ import {
 } from "@/lib/figma-svg-copy";
 
 import {
+  applyBatchKeys as buildApplyBatchKeys,
   composeApplyHandoff,
   deliveredLocalRecords,
   getDurableApplyHandoff,
@@ -620,26 +620,22 @@ export function useEditorExportAndHandoff({
     ? editorFilesAndSaving.visualEditPendingQuery.data
     : undefined;
   const { pendingVisualEditRecoveryVisible } = editorCore;
-  // Identity of everything the hint could submit; a key outside the submitted
-  // set is a new batch and re-exposes Apply.
   const applyBatchKeys = useMemo(
-    () => [
-      ...localHandoffRecords.map(handoffRecordSlot),
-      ...(remoteBatch
-        ? [
-            `remote\u0000${remoteBatch.revision ?? ""}`,
-            ...(remoteBatch.records ?? []).map(handoffRecordSlot),
-          ]
-        : []),
-      ...(remoteVisualEditSuggestion
-        ? [
-            `suggestion\u0000${remoteVisualEditSuggestion.revision ?? ""}\u0000${remoteVisualEditSuggestion.text}`,
-          ]
-        : []),
-      ...(pendingVisualEditRecoveryVisible ? ["recovery"] : []),
-    ],
+    () =>
+      buildApplyBatchKeys({
+        local: localHandoffRecords,
+        ...(remoteBatch ? { remote: remoteBatch } : {}),
+        ...(remoteVisualEditSuggestion
+          ? { suggestion: remoteVisualEditSuggestion }
+          : {}),
+        recovery: {
+          visible: pendingVisualEditRecoveryVisible,
+          marker: pendingEditSessionRecoveryMarker,
+        },
+      }),
     [
       localHandoffRecords,
+      pendingEditSessionRecoveryMarker,
       pendingVisualEditRecoveryVisible,
       remoteBatch,
       remoteVisualEditSuggestion,
