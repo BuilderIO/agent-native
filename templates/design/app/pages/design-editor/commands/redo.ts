@@ -1,10 +1,10 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { type CodeLayerNode } from "@shared/code-layer";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -945,7 +945,9 @@ export function runRedo({
         : (getScreenContent(clipboardPasteRedo.fileId) ?? ""));
     if (currentContent !== clipboardPasteRedo.before) return false;
     if (isShaderWriteInFlight(clipboardPasteRedo.fileId)) {
-      toast.error(t("designEditor.toasts.saveConflict"), {
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.saveConflict"),
         id: `design-source-shader-conflict:${clipboardPasteRedo.fileId}`,
       });
       return false;
@@ -1008,7 +1010,9 @@ export function runRedo({
           fileType: activeFile.fileType,
         }).content;
       } catch {
-        toast.error(t("common.genericError"), {
+        toast.add({
+          type: "error",
+          title: t("common.genericError"),
           id: `design-source-identity:${activeFile.id}`,
         });
         return false;
@@ -1189,7 +1193,10 @@ export function runRedo({
       contentRedoStackRef.current.pop();
       contentRedoSelectionStackRef.current.pop();
       prunedRedoHistory += 1;
-      toast.info(t("designEditor.toasts.redoSkippedConcurrentEdit"));
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.redoSkippedConcurrentEdit"),
+      });
       return false;
     }
     if (!preparedReplay) {
@@ -1339,7 +1346,10 @@ export function runRedo({
         "[design] skipping stale geometry redo; frames changed since capture:",
         stale,
       );
-      toast.info(t("designEditor.toasts.redoSkippedConcurrentEdit"));
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.redoSkippedConcurrentEdit"),
+      });
       return !hasRemainingOrder && redoGeometry();
     }
     geometryUndoStackRef.current = [
@@ -1537,7 +1547,7 @@ export function runRedo({
       await queryClient.invalidateQueries({
         queryKey: ["action", "get-design"],
       });
-      toast.error(errorMessage);
+      toast.add({ type: "error", title: errorMessage });
     };
     const createFile = (item: FileCreationHistoryEntry) => {
       const input = {
@@ -1657,7 +1667,10 @@ export function runRedo({
           "[design] skipping stale duplicate stack redo; frames changed since capture:",
           appliedStack.staleFrameIds,
         );
-        toast.info(t("designEditor.toasts.redoSkippedConcurrentEdit"));
+        toast.add({
+          color: "info",
+          title: t("designEditor.toasts.redoSkippedConcurrentEdit"),
+        });
       }
       const dataOperations: DesignDataOperation[] = [
         ...(oldCreatedFileId && oldCreatedFileId !== nextId
@@ -1860,7 +1873,7 @@ export function runRedo({
               "file-deleted",
             ];
           } else {
-            toast.error(t("common.genericError"));
+            toast.add({ type: "error", title: t("common.genericError") });
           }
           clearPendingHistory?.();
         }

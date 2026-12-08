@@ -699,7 +699,7 @@ describe("DataChartRenderer theme colors", () => {
         marks[1]!.focus();
       });
 
-      expect(marks[1]?.getAttribute("stroke")).toBe("hsl(var(--foreground))");
+      expect(marks[1]?.getAttribute("stroke")).toBe("var(--fg-default)");
     } finally {
       act(() => root.unmount());
       container.remove();
@@ -874,11 +874,11 @@ describe("DataChartRenderer theme colors", () => {
     expect(markup).not.toContain("style=");
     expect(markup).not.toContain("preserveAspectRatio");
     expect(markup).not.toContain("h-60");
-    expect(markup).toContain('fill="hsl(var(--chart-1, var(--primary)))"');
-    expect(markup).toContain('fill="hsl(var(--chart-2, 199 89% 48%))"');
-    expect(markup).toContain('fill="hsl(var(--chart-3, 151 55% 42%))"');
-    expect(markup).toContain('fill="hsl(var(--chart-4, 35 92% 50%))"');
-    expect(markup).toContain('stroke="hsl(var(--chart-grid, var(--border)))"');
+    expect(markup).toContain('fill="var(--fill-brand)"');
+    expect(markup).toContain('fill="var(--status-success-solid)"');
+    expect(markup).toContain('fill="var(--status-warning-solid)"');
+    expect(markup).toContain('fill="var(--status-danger-solid)"');
+    expect(markup).toContain('stroke="var(--line-subtle)"');
   });
 
   it("applies app chart sizing, plot insets, typography, and integer tick labels", () => {
@@ -906,7 +906,7 @@ describe("DataChartRenderer theme colors", () => {
     expect(markup).toContain('font-family="IBM Plex Sans"');
     expect(markup).toContain('font-size="14"');
     expect(markup).toMatch(
-      /<text[^>]*fill="hsl\(var\(--foreground\)\)"[^>]*>First<\/text>/,
+      /<text[^>]*fill="var\(--fg-default\)"[^>]*>First<\/text>/,
     );
     expect(markup).toMatch(/<line x1="[^"]+" x2="632" y1="6" y2="6"/);
     expect(markup).toMatch(/<line x1="[^"]+" x2="632" y1="331" y2="331"/);
@@ -954,9 +954,9 @@ describe("DataChartRenderer theme colors", () => {
       markup.match(/<line x1="[\d.]+" x2="([\d.]+)" y1="14" y2="326"/)?.[1],
     );
     expect(plotRightEdge).toBeLessThanOrEqual(632);
-    expect(markup).toContain('fill="hsl(var(--muted-foreground))"');
+    expect(markup).toContain('fill="var(--fg-muted)"');
     const maximumBarValueLabel = markup.match(
-      /<text[^>]*x="([\d.]+)" y="[^"]+" fill="hsl\(var\(--chart-1, var\(--primary\)\)\)" font-size="11" font-weight="400" text-anchor="start">3<\/text>/,
+      /<text[^>]*x="([\d.]+)" y="[^"]+" fill="var\(--fill-brand\)" font-size="11" font-weight="400" text-anchor="start">3<\/text>/,
     );
     expect(maximumBarValueLabel).not.toBeNull();
     expect(Number(maximumBarValueLabel?.[1])).toBeGreaterThan(plotRightEdge);
@@ -1461,7 +1461,7 @@ describe("DataChartRenderer theme colors", () => {
     expect(adjustedBar.height).toBe(baseBar.height);
     expect(adjusted).toContain('fill="hsl(var(--chart-2))"');
     expect(renderChart("line", { left: -5, top: 6 })).toContain(
-      'stroke="hsl(var(--chart-1, var(--primary)))"',
+      'stroke="var(--fill-brand)"',
     );
   });
 
@@ -2111,10 +2111,10 @@ describe("DataChartRenderer theme colors", () => {
       />,
     );
     const categoryLabel = markup.match(
-      /<text[^>]*x="([\d.]+)" y="[^"]+" fill="hsl\(var\(--muted-foreground\)\)" font-size="10" text-anchor="end">A very long c\.\.\.<\/text>/,
+      /<text[^>]*x="([\d.]+)" y="[^"]+" fill="var\(--fg-muted\)" font-size="10" text-anchor="end">A very long c\.\.\.<\/text>/,
     );
     const largestValueLabel = markup.match(
-      /<text[^>]*x="([\d.]+)" y="[^"]+" fill="hsl\(var\(--chart-1, var\(--primary\)\)\)" font-size="11" font-weight="400" text-anchor="start">123,456<\/text>/,
+      /<text[^>]*x="([\d.]+)" y="[^"]+" fill="var\(--fill-brand\)" font-size="11" font-weight="400" text-anchor="start">123,456<\/text>/,
     );
 
     expect(categoryLabel).not.toBeNull();
@@ -2141,7 +2141,7 @@ describe("DataChartRenderer theme colors", () => {
       /<text[^>]*x="([\d.]+)"[^>]*text-anchor="end">-123,456<\/text>/,
     );
     const categoryLabel = markup.match(
-      /<text[^>]*x="([\d.]+)" y="[^"]+" fill="hsl\(var\(--muted-foreground\)\)" font-size="11" text-anchor="end">Monday<\/text>/,
+      /<text[^>]*x="([\d.]+)" y="[^"]+" fill="var\(--fg-muted\)" font-size="11" text-anchor="end">Monday<\/text>/,
     );
 
     expect(negativeBarX).not.toBeNull();
@@ -2198,7 +2198,7 @@ describe("DataChartRenderer theme colors", () => {
         />,
       );
       const finalValueLabel = markup.match(
-        /<text[^>]*x="([\d.]+)" y="[\d.]+" fill="hsl\(var\(--muted-foreground\)\)" font-size="11" font-weight="400" text-anchor="end">123,456,789<\/text>/,
+        /<text[^>]*x="([\d.]+)" y="[\d.]+" fill="var\(--fg-muted\)" font-size="11" font-weight="400" text-anchor="end">123,456,789<\/text>/,
       );
 
       expect(finalValueLabel).not.toBeNull();

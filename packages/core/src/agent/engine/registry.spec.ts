@@ -1,20 +1,23 @@
 import { createHash } from "node:crypto";
 
-import {
-  describe,
-  it,
-  expect,
-  beforeAll,
-  beforeEach,
-  afterEach,
-  vi,
-} from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 vi.mock("../../server/builder-oauth.js", () => ({
   BUILDER_OAUTH_SCOPE: "builder:ai:invoke",
   hasBuilderOAuthSession: vi.fn(async () => false),
   resolveBuilderOAuthRequestAccess: vi.fn(async () => null),
 }));
+
+vi.mock("../../server/an-studio-service-account.js", async (importActual) => {
+  const actual =
+    await importActual<
+      typeof import("../../server/an-studio-service-account.js")
+    >();
+  return {
+    ...actual,
+    resolveAnStudioChatIdentity: vi.fn(actual.resolveAnStudioChatIdentity),
+  };
+});
 
 function providerFailureFingerprint(key: string, value: string): string {
   return createHash("sha256")
@@ -104,12 +107,6 @@ function mockOpenAiEndpointCredentials(options: {
 }
 
 describe("AgentEngine registry", () => {
-  beforeAll(async () => {
-    await import("./registry.js");
-    const { ensureTable } = await import("../../settings/store.js");
-    await ensureTable();
-  });
-
   beforeEach(async () => {
     vi.resetModules();
     const builderOAuth = await import("../../server/builder-oauth.js");
@@ -119,7 +116,10 @@ describe("AgentEngine registry", () => {
     vi.mocked(builderOAuth.resolveBuilderOAuthRequestAccess).mockResolvedValue(
       null,
     );
-    vi.doUnmock("../../settings/store.js");
+    vi.doMock("../../settings/store.js", async (importOriginal) => ({
+      ...(await importOriginal<typeof import("../../settings/store.js")>()),
+      getSetting: vi.fn(async () => null),
+    }));
     vi.doUnmock("../../settings/user-settings.js");
     vi.doUnmock("../app-model-defaults.js");
     vi.doUnmock("../../server/credential-provider.js");
@@ -148,6 +148,10 @@ describe("AgentEngine registry", () => {
     delete process.env.BUILDER_PUBLIC_KEY; // guard:allow-env-credential — test setup clears env to assert credential precedence
     delete process.env.BUILDER_GATEWAY_TOKEN; // guard:allow-env-credential — test setup clears env to assert credential precedence
     delete process.env.BUILDER_GATEWAY_SPACE_ID; // guard:allow-env-credential — test setup clears env to assert credential precedence
+  });
+
+  afterEach(() => {
+    vi.doUnmock("../../settings/store.js");
   });
 
   it("registers and retrieves an engine", async () => {
@@ -2137,15 +2141,19 @@ describe("AgentEngine registry", () => {
   describe("detectEngineFromUserSecrets", () => {
     beforeEach(() => {
       vi.resetModules();
-      vi.doUnmock("../../settings/store.js");
       vi.doUnmock("../../server/request-context.js");
       vi.doUnmock("../../secrets/storage.js");
+      vi.doMock("../../org/context.js", async (importOriginal) => ({
+        ...(await importOriginal<typeof import("../../org/context.js")>()),
+        resolveOrgIdForEmail: vi.fn(async () => null),
+      }));
       delete process.env.AGENT_ENGINE;
       delete process.env.AGENT_ENGINE_PREFER_BYO_KEY;
     });
 
     afterEach(() => {
       vi.doUnmock("../../settings/org-settings.js");
+      vi.doUnmock("../../org/context.js");
     });
 
     it("returns null when no request user is set", async () => {
@@ -4892,5 +4900,32 @@ describe("credentialOwnerForEntry", () => {
         {},
       ),
     ).toBe("customer");
+  });
+});
+
+describe("resolveEngine under AN Studio", () => {
+  it("keeps a service-account user on the service account when the client submits an engine name", async () => {
+    const studio = await import("../../server/an-studio-service-account.js");
+    vi.mocked(studio.resolveAnStudioChatIdentity).mockResolvedValueOnce({
+      email: "an-service@example.com",
+      orgId: "org1",
+      anUserId: "an_user_1",
+    });
+    const { resolveEngine } = await import("./registry.js");
+    const engine = await resolveEngine({ engineOption: "anthropic" });
+    expect(studio.isAnStudioChatEngine(engine)).toBe(true);
+  });
+
+  it("treats the service-account engine as usable without the user's own Builder connection", async () => {
+    const studio = await import("../../server/an-studio-service-account.js");
+    vi.mocked(studio.resolveAnStudioChatIdentity).mockResolvedValueOnce({
+      email: "an-service@example.com",
+      orgId: "org1",
+      anUserId: "an_user_1",
+    });
+    const { resolveEngine, isResolvedEngineUsableForRequest } =
+      await import("./registry.js");
+    const engine = await resolveEngine({ engineOption: "builder" });
+    await expect(isResolvedEngineUsableForRequest(engine)).resolves.toBe(true);
   });
 });

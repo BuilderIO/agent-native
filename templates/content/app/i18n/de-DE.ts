@@ -18,6 +18,24 @@ const database = {
   failedToTurnOnSubItems: "Unterelemente konnten nicht aktiviert werden",
   searchForAParent: "Übergeordnete Zeile suchen",
   removeParent: "Übergeordnete Zeile entfernen",
+  dependencies: "Abhängigkeiten",
+  dependenciesBlockedByColumnName: "Blockiert durch",
+  dependenciesBlockingColumnName: "Blockiert",
+  dependencyLoop:
+    "Eine Zeile kann nicht durch sich selbst blockiert werden und auch nicht durch eine Zeile, die sie direkt oder über andere Zeilen bereits blockiert.",
+  dependencyRowNotEditable:
+    "Du kannst eine dieser Zeilen nicht bearbeiten, deshalb kann sich ihr „Blockiert durch“ nicht ändern.",
+  dependencyChanged:
+    "Diese Zeilen haben sich beim Speichern geändert. Versuch es noch einmal.",
+  failedToTurnOnDependencies: "Abhängigkeiten konnten nicht aktiviert werden",
+  turnOffDependenciesQuestion: "Abhängigkeiten deaktivieren?",
+  turnOffDependenciesDescription:
+    "Dadurch werden die Spalten „Blockiert durch“ und „Blockiert“ mit allen ihren Verknüpfungen gelöscht. Das lässt sich nicht rückgängig machen.",
+  turnOff: "Deaktivieren",
+  failedToTurnOffDependencies:
+    "Abhängigkeiten konnten nicht deaktiviert werden",
+  searchForABlocker: "Zeile suchen, die diese blockiert",
+  clearBlockedBy: "„Blockiert durch“ leeren",
   fitToWidth: "An Breite anpassen",
   githubLinkTitle: "GitHub-Ordner verknüpfen",
   githubNewCollectionTitle: "Neue Sammlung aus einem GitHub-Ordner",
@@ -1649,6 +1667,8 @@ const comments = {
   suggestionRemoveText: "„{{text}}“ entfernen",
   suggestionAddParagraph: "Absatz „{{text}}“ hinzufügen",
   suggestionRemoveParagraph: "Absatz „{{text}}“ entfernen",
+  suggestionFormat: "„{{text}}“ formatieren: {{formats}}",
+  suggestionRemoveFormat: "Formatierung von „{{text}}“ entfernen: {{formats}}",
   suggestionDetails: "Vorschlagsdetails",
   proposalEditCount_one: "{{count}} Änderung",
   proposalEditCount_other: "{{count}} Änderungen",
@@ -1761,6 +1781,12 @@ const exactEnglish = {
     suggestionRejectFailed: "Vorschlag konnte nicht abgelehnt werden",
     proposalAcceptFailed: "Vorschläge konnten nicht angenommen werden",
     proposalRejectFailed: "Vorschläge konnten nicht abgelehnt werden",
+    suggestionUndoAcceptFailed:
+      "Das Annehmen des Vorschlags konnte nicht rückgängig gemacht werden",
+    suggestionUndoAcceptEdited:
+      "Der Text wurde nach dem Annehmen bearbeitet, daher bleibt der Vorschlag angenommen. Ändere den Text selbst zurück.",
+    suggestionUndoAcceptDecidedAgain:
+      "Er wurde seitdem erneut geöffnet oder angenommen und bleibt daher, wie er ist.",
     suggestionDecisionReverted:
       "Er ist wieder offen. Alles, was Sie seitdem eingegeben haben, bleibt erhalten.",
     proposalDecisionReverted:
@@ -2143,6 +2169,9 @@ const overrides = {
     labSubItems: "Unterelemente",
     labSubItemsDescription:
       "Ordnet die Zeilen einer Sammlung in Tabellen- und Listenansichten unter einer übergeordneten Zeile an und listet die Unterelemente jeder Zeile auf ihrer Seite auf.",
+    labDependencies: "Abhängigkeiten",
+    labDependenciesDescription:
+      "Gibt einer Sammlung die Spalten „Blockiert durch“ und „Blockiert“, damit eine Zeile angeben kann, auf welche Zeilen sie wartet.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",

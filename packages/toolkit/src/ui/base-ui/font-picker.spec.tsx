@@ -14,6 +14,7 @@ import {
   type GoogleFontCatalogEntry,
   type GoogleFontCatalogState,
   resetGoogleFontsForTests,
+  setGoogleFontCatalogLoader,
 } from "../../design-tweaks/google-fonts.js";
 import {
   FontPicker,
@@ -173,6 +174,25 @@ describe("FontPicker placement", () => {
 });
 
 describe("FontPicker fonts", () => {
+  it("searches supplied fonts without sending their names to a remote service by default", async () => {
+    const loader = vi.fn(async () => [entry("Remote")]);
+    setGoogleFontCatalogLoader(loader);
+    vi.stubGlobal("FontFace", class {});
+    Object.defineProperty(document, "fonts", {
+      configurable: true,
+      value: new Set(),
+    });
+    try {
+      const { search } = await openPicker();
+      fireEvent.change(search, { target: { value: "lob" } });
+      expect(screen.getByRole("option", { name: "Lobster" })).toBeTruthy();
+      expect(fetch).not.toHaveBeenCalled();
+      expect(loader).not.toHaveBeenCalled();
+    } finally {
+      Reflect.deleteProperty(document, "fonts");
+    }
+  });
+
   it("focuses search, checks the selected font and chooses with the keyboard", async () => {
     const { onValueChange, search } = await openPicker();
     await waitFor(() => expect(document.activeElement).toBe(search));
@@ -244,7 +264,9 @@ describe("FontPicker fonts", () => {
   });
 
   it("says when the library failed to load", async () => {
-    await openPicker({ catalog: { status: "error" } });
+    await openPicker({
+      catalog: { status: "error", error: new Error("Catalog unavailable") },
+    });
     expect(
       screen.getByText("Couldn't load the full font library."),
     ).toBeTruthy();

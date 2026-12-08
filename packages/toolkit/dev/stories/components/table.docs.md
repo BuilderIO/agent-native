@@ -27,3 +27,4 @@ import {
 ```
 
 [Radix Themes · Table](https://www.radix-ui.com/themes/docs/components/table)
+Add `dividers="none"` to drop the hairlines between rows: spacing separates them, and a hovered or selected row is a tint with rounded corners. FileTable uses it.

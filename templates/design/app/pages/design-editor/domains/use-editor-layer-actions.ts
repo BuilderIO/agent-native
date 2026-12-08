@@ -1,9 +1,9 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CodeLayerNode, type CodeLayerTreeNode } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import {
   parseSolidFillLayer,
@@ -39,6 +39,10 @@ import {
 import { runCanMoveLayer } from "../commands/can-move-layer";
 import { runLayerMarqueeSelectionChange } from "../commands/layer-marquee-selection-change";
 import { runLayerMove } from "../commands/layer-move";
+import {
+  canMoveLayersToPage,
+  moveLayersToPage,
+} from "../commands/layer-move-to-page";
 import { runLayerMoveToScreen } from "../commands/layer-move-to-screen";
 import { runLayerRename } from "../commands/layer-rename";
 import { runLayerSelectionChange } from "../commands/layer-selection-change";
@@ -83,6 +87,7 @@ import type { EditorHistory } from "./use-editor-history";
 import type { EditorLayerModels } from "./use-editor-layer-models";
 import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure";
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
+import type { EditorModes } from "./use-editor-modes";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
 import { useInteractCapture } from "./use-interact-capture";
@@ -185,7 +190,9 @@ export function useEditorLayerActions({
   editorLayoutAndStructure,
   editorEditCommands,
   editorLayerModels,
+  editorModes,
 }: {
+  editorModes: EditorModes;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -619,10 +626,6 @@ export function useEditorLayerActions({
     : undefined;
 
   const [addLocalhostScreenOpen, setAddLocalhostScreenOpen] = useState(false);
-  const handleOpenAddLocalhostScreen = useCallback(
-    () => setAddLocalhostScreenOpen(true),
-    [],
-  );
   const addLocalhostScreenFallbackPaths = useMemo(() => {
     const paths = new Set<string>();
     for (const screen of overviewScreens) {
@@ -1515,18 +1518,86 @@ export function useEditorLayerActions({
         if (ownerFileId) url.searchParams.set("screen", ownerFileId);
       }
       if (!navigator.clipboard) {
-        toast.error(t("review.copyLinkFailed"));
+        toast.add({ type: "error", title: t("review.copyLinkFailed") });
         return;
       }
       navigator.clipboard
         .writeText(url.toString())
-        .then(() => toast.success(t("review.linkCopied")))
-        .catch(() => toast.error(t("review.copyLinkFailed")));
+        .then(() =>
+          toast.add({ type: "success", title: t("review.linkCopied") }),
+        )
+        .catch(() =>
+          toast.add({ type: "error", title: t("review.copyLinkFailed") }),
+        );
     },
     [codeLayerOwnerByNodeId, files, t],
   );
 
+  const pageMoveArgs = {
+    canEditDesign,
+    designSourceType,
+    boardFileId,
+    codeLayerOwnerByNodeId,
+    effectiveCodeLayerState,
+    liveScreenIds,
+    lockedLayerIds,
+    visualScreenFileIds,
+  };
+  const movingToPage = useRef(false);
+  const { currentPageId, selectPage } = editorGenerationAndAccess;
+  const canDropLayers = (ids: string[]) =>
+    Boolean(
+      id &&
+      currentPageId &&
+      !movingToPage.current &&
+      canMoveLayersToPage(pageMoveArgs, ids),
+    );
+  const handleMoveLayersToPage = async (ids: string[], pageId: string) => {
+    if (
+      !id ||
+      !currentPageId ||
+      pageId === currentPageId ||
+      !canDropLayers(ids)
+    )
+      return;
+    movingToPage.current = true;
+    try {
+      await moveLayersToPage(
+        {
+          ...pageMoveArgs,
+          designId: id,
+          sourcePageId: currentPageId,
+          pageId,
+          getScreenContent,
+          activeBreakpointWidthState,
+          ...(activeFileId ? { activeFileId } : {}),
+          overviewScreens,
+          flush: editorFilesAndSaving.flushPendingFileContentSavesForBackground,
+        },
+        ids,
+      );
+      await queryClient.invalidateQueries({
+        queryKey: ["action", "get-design"],
+      });
+      if (layerPanelHandlersRef.current.currentPageId === currentPageId) {
+        setSelectedLayerIdsState([]);
+        setOverviewSelectedScreenIds([]);
+        selectPage(pageId);
+      }
+    } catch (error) {
+      console.error("Moving layers to a page failed", error);
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+      });
+    } finally {
+      movingToPage.current = false;
+    }
+  };
   const layerPanelHandlers = {
+    currentPageId,
+    canMoveLayersToPage: canDropLayers,
+    onMoveLayersToPage: handleMoveLayersToPage,
     onRename: handleLayerRename,
     onToggleLocked: handleToggleLayerLocked,
     onToggleHidden: handleToggleLayerHidden,
@@ -1540,6 +1611,9 @@ export function useEditorLayerActions({
   const layerPanelCallbacks = useMemo(() => {
     const latest = () => layerPanelHandlersRef.current;
     return {
+      canMoveLayersToPage: (ids: string[]) => latest().canMoveLayersToPage(ids),
+      onMoveLayersToPage: (ids: string[], pageId: string) =>
+        void latest().onMoveLayersToPage(ids, pageId),
       onRename: (...args: Parameters<typeof handleLayerRename>) =>
         latest().onRename(...args),
       onToggleLocked: (...args: Parameters<typeof handleToggleLayerLocked>) =>
@@ -1626,6 +1700,7 @@ export function useEditorLayerActions({
       }),
     setActiveFileId,
     onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
+    refreshFrame: editorModes.appFrameRefresh,
   });
 
   return {
@@ -1657,7 +1732,6 @@ export function useEditorLayerActions({
     activeScreenRouteSourceFile,
     addLocalhostScreenOpen,
     setAddLocalhostScreenOpen,
-    handleOpenAddLocalhostScreen,
     addLocalhostScreenFallbackPaths,
     handleAddScreenAffordance,
     activeLocalhostRelPath,

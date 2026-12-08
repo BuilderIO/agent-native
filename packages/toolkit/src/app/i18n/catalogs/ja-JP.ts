@@ -278,6 +278,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io（無料）を使用するか、ご自身の S3 互換オブジェクトストレージを設定してください。",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io を使用",
   "onboarding.fileStorage.custom": "カスタムキーを使用",
+  "onboarding.fileStorage.setUp": "ストレージを設定",
   "onboarding.fileStorage.customDescription":
     "安定した公開URLを持つS3互換バケットを設定します。",
   "onboarding.capability.voiceInput.label": "音声入力",
@@ -1355,6 +1356,11 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "分岐中...",
   "recovery.newChatHint":
     "再試行しても同じエラーが発生する場合は、新しいチャットセッションを開始し、すでに加えられた変更から続行してください。",
+  "recovery.peerEndpointBlocked":
+    "他のエージェントへの接続がブロックされました",
+  "recovery.peerEndpointBlockedHint":
+    "ネットワークポリシーによって、他のエージェントに設定されたアドレスがブロックされました。ワークスペースの管理者が接続を確認できます。",
+  "recovery.timeoutHistory": "タイムアウト履歴",
   "recovery.backgroundTimeout":
     "前回のバックグラウンドエージェント実行は、完了前に制限時間に達しました。途中の作業は保持されています。ここから続行するか、再試行してください。",
   "recovery.noProgress":
@@ -3629,6 +3635,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "前の {{count}} 行を表示",
   "toolCells.showMoreLines": "さらに {{count}} 行を表示",
   "toolCells.partial": "一部",
+  "toolCells.callPeer": "{{agent}} を呼び出す",
+  "toolCells.notRun": "未実行",
   "toolCells.timedOut": "タイムアウトしました",
   "toolCells.exitCode": "終了コード {{code}}",
   "toolCells.copyOutput": "出力をコピー",

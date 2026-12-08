@@ -50,3 +50,12 @@ body {
 [data-storybook-stage] .design-file-panel {
   --sb-layer-column-step: calc(var(--control-height-1) + var(--space-2));
 }
+
+/* Storybook dims the alternate switch label even when the control is enabled. */
+.sbdocs-content
+  .docblock-argstable
+  label[aria-disabled="false"]
+  > input[role="switch"]
+  ~ span[aria-hidden="true"] {
+  color: var(--fg-default);
+}

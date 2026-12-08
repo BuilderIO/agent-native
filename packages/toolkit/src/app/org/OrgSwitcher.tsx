@@ -82,7 +82,8 @@ import {
   type ReactNode,
 } from "react";
 import { Link, useNavigate } from "react-router";
-import { toast } from "sonner";
+
+import { toast } from "../shared/toast.js";
 
 export interface OrgSwitcherUtilityLink {
   id: string;

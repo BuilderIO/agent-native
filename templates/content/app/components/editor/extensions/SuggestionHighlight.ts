@@ -330,6 +330,7 @@ function deletionWidget(
       widget,
       part ? part.text : (spec.deletedText ?? ""),
       part ? part.context : spec.deletedPresentation,
+      () => false,
     );
     return widget;
   };

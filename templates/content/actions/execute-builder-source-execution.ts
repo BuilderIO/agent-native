@@ -36,6 +36,7 @@ import {
   type ExecuteBuilderSourceExecutionRequest,
 } from "../shared/api.js";
 import {
+  BUILDER_ARTICLE_AUTOSAVE_SETTLED_STOPS,
   BUILDER_ARTICLE_AUTOSAVE_UNCONFIRMED_STOP,
   builderArticleAutosaveAllowsEffect,
   builderArticleAutosaveExecutionUnsettled,
@@ -1066,6 +1067,39 @@ async function reconcileBuilderCmsWrite(args: {
       throw new Error(
         "Builder write succeeded, but the local source row was missing.",
       );
+    }
+    const autosaveItemId = row?.databaseItemId ?? args.changeSet.databaseItemId;
+    if (autosaveItemId) {
+      await tx
+        .update(schema.contentDatabaseBuilderAutosaves)
+        .set({
+          state: "saved",
+          reason: null,
+          lastError: null,
+          lastSavedAt: args.now,
+          updatedAt: args.now,
+        })
+        .where(
+          and(
+            eq(schema.contentDatabaseBuilderAutosaves.sourceId, args.source.id),
+            eq(
+              schema.contentDatabaseBuilderAutosaves.databaseItemId,
+              autosaveItemId,
+            ),
+            or(
+              ...BUILDER_ARTICLE_AUTOSAVE_SETTLED_STOPS.map((stop) =>
+                and(
+                  eq(schema.contentDatabaseBuilderAutosaves.state, stop.state),
+                  eq(
+                    schema.contentDatabaseBuilderAutosaves.reason,
+                    stop.reason,
+                  ),
+                ),
+              ),
+            ),
+            isNull(schema.contentDatabaseBuilderAutosaves.attemptId),
+          ),
+        );
     }
     await writeBuilderStatusValues(tx, {
       sourceId: args.source.id,

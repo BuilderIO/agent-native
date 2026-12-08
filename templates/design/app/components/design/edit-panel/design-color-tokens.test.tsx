@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { must } from "@/lib/design-tool-paste/test-support";
 
 import enUS from "../../../i18n/en-US";
 import {
@@ -147,6 +148,9 @@ const popover = () =>
   document.querySelector<HTMLElement>(
     '[data-design-chrome-region="right-panel"]',
   );
+const colorTokenRows = () => [
+  ...must(popover()).querySelectorAll<HTMLButtonElement>('button[title^="--"]'),
+];
 
 function openPicker() {
   act(() => trigger().click());
@@ -223,33 +227,33 @@ describe("ColorInput token binding", () => {
     queryState.result = { data: INDEXED, isError: false };
     const { onChange } = mount();
     openPicker();
-    act(() => tab("Libraries").click());
+    act(() => tab("Tokens").click());
 
-    const row = Array.from(
-      popover()!.querySelectorAll<HTMLButtonElement>("button[aria-pressed]"),
-    ).find((button) => button.textContent === "Link")!;
+    const row = must(
+      colorTokenRows().find((button) => button.textContent === "Link"),
+    );
     act(() => row.click());
 
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith("var(--link)", { phase: "commit" });
-    expect(popover()).toBeNull();
+    // oracle-change: a closed popover stays mounted with data-closed while its exit transition runs, so closing is no longer an immediate removal
+    expect(must(popover()).hasAttribute("data-closed")).toBe(true);
     expect(
-      trigger().querySelector<HTMLElement>("span.size-3\\.5")!.style
+      must(trigger().querySelector<HTMLElement>(".color-swatch-paint")).style
         .backgroundColor,
     ).toBe("#0a6bd6");
-    expect(trigger().textContent).toContain("Link");
+    expect(
+      document.body.querySelector<HTMLInputElement>('input[aria-label="Color"]')
+        ?.value,
+    ).toBe("Link");
   });
 
   it("lists only color tokens", () => {
     queryState.result = { data: INDEXED, isError: false };
     mount();
     openPicker();
-    act(() => tab("Libraries").click());
-    const names = Array.from(
-      popover()!.querySelectorAll<HTMLButtonElement>("button[aria-pressed]"),
-    )
-      .filter((button) => button.title.startsWith("--"))
-      .map((button) => button.textContent);
+    act(() => tab("Tokens").click());
+    const names = colorTokenRows().map((button) => button.textContent);
     expect(names).toEqual(["Link", "Ink"]);
   });
 
@@ -257,12 +261,10 @@ describe("ColorInput token binding", () => {
     queryState.result = { data: INDEXED, isError: false };
     mount({ boundToken: "--ink" });
     openPicker();
-    expect(tab("Libraries").getAttribute("aria-selected")).toBe("true");
-    const active = Array.from(
-      popover()!.querySelectorAll<HTMLButtonElement>(
-        'button[aria-pressed="true"]',
-      ),
-    ).filter((button) => button.title.startsWith("--"));
+    expect(tab("Tokens").getAttribute("aria-selected")).toBe("true");
+    const active = colorTokenRows().filter(
+      (button) => button.getAttribute("aria-current") === "true",
+    );
     expect(active.map((button) => button.textContent)).toEqual(["Ink"]);
   });
 
@@ -270,7 +272,7 @@ describe("ColorInput token binding", () => {
     queryState.result = { data: undefined, isError: true };
     mount();
     openPicker();
-    act(() => tab("Libraries").click());
+    act(() => tab("Tokens").click());
     expect(popover()!.textContent).toContain("Couldn't load design tokens");
   });
 });

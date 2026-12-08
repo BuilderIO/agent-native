@@ -1,4 +1,5 @@
 import type { ScrubRelativeExpression } from "@agent-native/toolkit/design-tweaks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   getBreakpointOverrideState,
   removeBreakpointMediaDeclaration,
@@ -16,7 +17,6 @@ import {
   normalizeDesignSourceType,
 } from "@shared/source-mode";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import { type CanvasContextMenuHandle } from "@/components/design/CanvasContextMenu";
 import type { IframeContextMenuPayload } from "@/components/design/design-canvas/iframe-events";
@@ -43,6 +43,7 @@ import type {
   ElementSelectionIntent,
 } from "@/components/design/types";
 import { type RepromptDraftRequest } from "@/components/visual-editor";
+import { noteUserAction } from "@/lib/app-events";
 import type { UploadedFont } from "@/lib/font-upload";
 
 import {
@@ -338,8 +339,10 @@ export function useEditorSelectionAndStyles({
     ) => {
       const current = linkedComponentMutationQueueRef.current;
       if (!id || current?.designId !== id) {
-        toast.error(t("designEditor.patchProof.selectorMissing"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.patchProof.selectorMissing"),
+          timeout: 4000,
         });
         return;
       }
@@ -541,6 +544,14 @@ export function useEditorSelectionAndStyles({
           isSupersededSelectionEcho(info, selectedElementRef.current)
         ) {
           return;
+        }
+        if (intent && info.sourceId) {
+          noteUserAction({
+            kind: "select",
+            frameId: screenId,
+            nodeId: info.sourceId,
+            source: intent.source,
+          });
         }
         handleScreenElementSelect(screenId, info, intent);
         return;
@@ -841,9 +852,11 @@ export function useEditorSelectionAndStyles({
           latestActiveContentRef,
           liveScreenSnapshotsById,
           onNoRenderedBox: () =>
-            toast.error(t("designEditor.patchProof.noRenderedBox"), {
+            toast.add({
+              type: "error",
+              title: t("designEditor.patchProof.noRenderedBox"),
               id: "design-no-rendered-box",
-              duration: 4000,
+              timeout: 4000,
             }),
           queueFileContentSave,
           recordContentHistoryEntry,
@@ -928,8 +941,9 @@ export function useEditorSelectionAndStyles({
           selectedLayerTargetsRef,
           selectedLayerIdsStateRef,
           reportLinkedEditUnavailable: (reason) =>
-            toast.error(
-              t(
+            toast.add({
+              type: "error",
+              title: t(
                 {
                   scope:
                     "designEditor.componentInstances.linkedEditScopeUnsupported",
@@ -939,7 +953,7 @@ export function useEditorSelectionAndStyles({
                     "designEditor.componentInstances.linkedEditTargetsUnavailable",
                 }[reason],
               ),
-            ),
+            }),
           setSelectedElement,
         },
         styles,
@@ -994,8 +1008,9 @@ export function useEditorSelectionAndStyles({
           latestActiveContentRef,
           selectedLayerTargetsRef,
           reportLinkedEditUnavailable: (reason) =>
-            toast.error(
-              t(
+            toast.add({
+              type: "error",
+              title: t(
                 {
                   scope:
                     "designEditor.componentInstances.linkedEditScopeUnsupported",
@@ -1005,7 +1020,7 @@ export function useEditorSelectionAndStyles({
                     "designEditor.componentInstances.linkedEditTargetsUnavailable",
                 }[reason],
               ),
-            ),
+            }),
           setSelectedElement,
         },
         property,
@@ -1164,10 +1179,13 @@ export function useEditorSelectionAndStyles({
           activeCodeLayerProjection,
         )
       ) {
-        toast.error(
-          t("designEditor.componentInstances.linkedEditScopeUnsupported"),
-          { duration: 4000 },
-        );
+        toast.add({
+          type: "error",
+          title: t(
+            "designEditor.componentInstances.linkedEditScopeUnsupported",
+          ),
+          timeout: 4000,
+        });
         return true;
       }
       const nodeId = selectedElement.sourceId;

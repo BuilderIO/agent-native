@@ -354,6 +354,7 @@ export interface DocumentProperty {
   relationTargets?: DocumentPropertyRelationTarget[];
   subItems?: DocumentPropertyRelationTarget[];
   subItemParentInTrash?: { parentId: string; nearestAncestorId: string | null };
+  dependencyLinksInTrash?: string[];
   /**
    * Builder status only: the statuses this viewer can give the page's Builder
    * entry. Absent while the status is read-only.
@@ -1196,6 +1197,7 @@ export interface ContentDatabaseSource {
     lastReadPartial?: boolean;
     lastReadHasMore?: boolean;
     lastReadNextOffset?: number;
+    activeReadStartedAt?: string;
     lastReadSuspiciousEmpty?: boolean;
     sourceFetchState?: "idle" | "fetching" | "error";
     allowDraftWrites?: boolean;
@@ -2141,6 +2143,7 @@ export interface ProcessBuilderBodyHydrationRequest {
   documentId?: string;
   limit?: number;
   retryFailed?: boolean;
+  retryTerminal?: boolean;
 }
 
 export interface ProcessBuilderBodyHydrationResponse {

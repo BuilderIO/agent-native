@@ -566,12 +566,20 @@ export function ColumnFillCellBadge({
   propertyId: string;
   documentId: string;
 }) {
-  const t = useT();
   const state = useColumnFillCell(propertyId, documentId);
   const status = state?.cell.status;
   if (status !== "waiting" && status !== "running" && status !== "failed") {
     return null;
   }
+  return <ColumnFillCellStatusBadge status={status} />;
+}
+
+function ColumnFillCellStatusBadge({
+  status,
+}: {
+  status: "waiting" | "running" | "failed";
+}) {
+  const t = useT();
   const Icon =
     status === "waiting"
       ? IconClock

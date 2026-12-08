@@ -206,3 +206,12 @@ export const InCard: Story = {
     </Card>
   ),
 };
+
+/** `dividers="none"` drops the hairlines; a hovered or selected row is a rounded tint. */
+export const WithoutDividers: Story = {
+  render: () => (
+    <Table dividers="none">
+      <RunRows />
+    </Table>
+  ),
+};

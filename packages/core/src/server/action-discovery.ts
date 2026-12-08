@@ -30,6 +30,7 @@ async function getFs(): Promise<typeof import("fs")> {
 import { fileURLToPath } from "node:url";
 
 import { scanActionDir } from "./action-files.js";
+import { createLazyActionEntry, isLazyActionModule } from "./lazy-actions.js";
 import { importRuntimeSourceModule } from "./runtime-source-module.js";
 
 const SKIP_FILES = new Set([
@@ -292,6 +293,10 @@ export function loadActionsFromStaticRegistry(
 ): Record<string, ActionEntry> {
   const registry: Record<string, ActionEntry> = {};
   for (const [name, raw] of Object.entries(modules)) {
+    if (isLazyActionModule(raw)) {
+      registry[name] = createLazyActionEntry(raw, normalizeActionModule);
+      continue;
+    }
     const mod = raw as Record<string, any> | null | undefined;
     if (!mod) continue;
 
@@ -336,6 +341,13 @@ export function loadActionsFromStaticRegistry(
     }
   }
   return registry;
+}
+
+function normalizeActionModule(
+  name: string,
+  mod: Record<string, unknown>,
+): ActionEntry | undefined {
+  return loadActionsFromStaticRegistry({ [name]: mod })[name];
 }
 
 export async function autoDiscoverActions(
@@ -1057,6 +1069,11 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       "decide-resource-suggestion",
       () =>
         import("../review/suggestions/actions/decide-resource-suggestion.js"),
+    ],
+    [
+      "reopen-resource-suggestion",
+      () =>
+        import("../review/suggestions/actions/reopen-resource-suggestion.js"),
     ],
     [
       "create-org-service-token",

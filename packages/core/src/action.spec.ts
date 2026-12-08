@@ -10,6 +10,7 @@ import {
   actionArgumentsHash,
   UnsupportedActionArgumentError,
 } from "./action-arguments-identity.js";
+import { LAZY_ACTION_ENTRY } from "./action-frame.js";
 import {
   actionCallIntent,
   ActionInputValidationError,
@@ -40,6 +41,7 @@ import {
   isActionHiddenFromEveryAgentSurface,
   isMcpToolServed,
   preparedCallArguments,
+  preparedCallIsFor,
   recordInvalidActionCall,
   runPreparedActionCall,
   throwIfActionAborted,
@@ -3543,7 +3545,10 @@ describe("defineAction — authorize", () => {
       const effects: string[] = [];
       const run = async (_args: unknown, ctx?: ActionRunContext) => {
         effects.push("sent");
-        return question.run({ question: "Which range?", options: "[]" }, ctx);
+        return question.run(
+          { question: "Which range?", options: "[]", allowFreeText: "false" },
+          ctx,
+        );
       };
       const parent =
         kind === "defined"
@@ -3552,7 +3557,9 @@ describe("defineAction — authorize", () => {
       const outcome = { refused: false };
       await expect(
         runActionWithExecutionOutcome(parent, {}, { caller: "tool" }, outcome),
-      ).rejects.toThrow("non-empty JSON array");
+      ).rejects.toThrow(
+        "An empty options array asks for a written answer. Enable free text and disable multiple selection.",
+      );
       expect(effects).toEqual(["sent"]);
       expect(outcome.refused).toBe(false);
     },
@@ -4837,5 +4844,28 @@ describe("defineAction — action_kind", () => {
     });
     expect(events[0]).toMatchObject({ output_id: "clip-1" });
     expect(events[1]).not.toHaveProperty("output_id");
+  });
+});
+
+describe("preparedCallIsFor", () => {
+  const define = (description: string) =>
+    defineAction({
+      description,
+      schema: z.object({ id: z.string() }),
+      run: async () => "ok",
+    });
+
+  it("matches a lazy entry by the action it loaded", async () => {
+    const save = define("Save");
+    const remove = define("Remove");
+    const prepared = await actionCallIntent(save, { id: "a" });
+    if (!prepared.valid) throw new Error("expected a valid call");
+
+    expect(
+      preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: save } }),
+    ).toBe(true);
+    expect(
+      preparedCallIsFor(prepared, { [LAZY_ACTION_ENTRY]: { entry: remove } }),
+    ).toBe(false);
   });
 });

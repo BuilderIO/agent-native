@@ -2305,9 +2305,11 @@ describe("agent-native skills", () => {
         "utf8",
       ),
     ).toContain("`/an slides`");
-    expect(
-      fs.readFileSync(path.join(root, ".claude", "commands", "an.md"), "utf8"),
-    ).toContain("call `open_app` with app `slides`");
+    for (const command of ["an", "agent-native"]) {
+      const file = path.join(root, ".claude", "commands", `${command}.md`);
+      expect(result.written).toContain(file);
+      expect(fs.readFileSync(file, "utf8")).toContain("Use the an skill");
+    }
     expect(
       JSON.parse(fs.readFileSync(path.join(root, ".mcp.json"), "utf8"))
         .mcpServers["agent-native-dispatch"].url,

@@ -98,7 +98,7 @@
 
   .text-area:focus-visible {
     outline: var(--focus-ring-width) solid var(--line-focus);
-    outline-offset: var(--focus-ring-offset);
+    outline-offset: -1px;
   }
 
   /* ---- invalid and disabled ---- */

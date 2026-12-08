@@ -123,4 +123,42 @@
     ) {
     pointer-events: auto;
   }
+
+  /* data-size="lg": a thumbnail-dominant tile with a compact footer. */
+  .image-card[data-size="lg"] {
+    gap: var(--space-4);
+    transition: box-shadow 150ms ease-out;
+  }
+
+  .image-card[data-size="lg"] > .image-card-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .image-card[data-size="lg"]:hover {
+    box-shadow: var(--shadow-3);
+  }
+
+  .image-card-footer {
+    display: flex;
+    min-block-size: var(--control-height-3);
+    min-inline-size: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .image-card-footer > :first-child {
+    min-inline-size: 0;
+    flex: 1 1 auto;
+  }
+
+  .image-card-footer > :not(:first-child) {
+    flex: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .image-card[data-size="lg"] {
+      transition: none;
+    }
+  }
 }

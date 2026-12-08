@@ -4,6 +4,7 @@ import { sourceContentHash } from "@shared/source-workspace";
 import { QueryClient } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import {
   assert,
   afterEach,
@@ -52,7 +53,12 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
-vi.mock("sonner", () => ({ toast: mocks.toast }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: mocks.toast }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 vi.mock("@agent-native/core/client/hooks", () => {
   const refetch = async () => ({ isSuccess: true });
@@ -244,7 +250,13 @@ async function mountAccess(
   const host = document.createElement("div");
   document.body.appendChild(host);
   const root = createRoot(host);
-  await act(async () => root.render(<Harness surface={surface} />));
+  await act(async () =>
+    root.render(
+      <MemoryRouter>
+        <Harness surface={surface} />
+      </MemoryRouter>,
+    ),
+  );
   await vi.waitFor(() =>
     expect(required(latest.current).design?.files).toHaveLength(
       expectedInitialLoaded,
@@ -262,12 +274,24 @@ async function mountAccess(
     ) => {
       mocks.metadata.current = read;
       if (accessCheck) mocks.access.current = accessCheck;
-      await act(async () => root.render(<Harness surface={surface} />));
+      await act(async () =>
+        root.render(
+          <MemoryRouter>
+            <Harness surface={surface} />
+          </MemoryRouter>,
+        ),
+      );
     },
     rerender: async (next: Surface, nextDesign: DesignData) => {
       mocks.design.current = nextDesign;
       mocks.metadata.current = metadataOf(nextDesign);
-      await act(async () => root.render(<Harness surface={next} />));
+      await act(async () =>
+        root.render(
+          <MemoryRouter>
+            <Harness surface={next} />
+          </MemoryRouter>,
+        ),
+      );
       await vi.waitFor(() =>
         expect(required(latest.current).design?.files).toHaveLength(
           nextDesign.files.length,

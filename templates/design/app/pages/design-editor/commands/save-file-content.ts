@@ -1,4 +1,5 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   SAVE_ACTOR_CHANGED_ERROR_CODE,
   saveErrorCode,
@@ -9,7 +10,6 @@ import {
 } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import {
   recordCanvasOutcome,
@@ -262,7 +262,7 @@ export function runQueueFileContentSave(
     delete pendingFileSavesRef.current[fileId];
     delete fileSaveTimersRef.current[fileId];
     if (!queued) return;
-    saveFileContent(
+    void saveFileContent(
       queued,
       fileSaveOutboxJournalPromisesRef.current.get(queued),
     );
@@ -647,9 +647,11 @@ export function runSaveFileContent(
         });
       }
       if (isDesignSaveSuccessConflict(persistedContentMatches)) {
-        toast.error(t("designEditor.toasts.saveConflict"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.saveConflict"),
           id: `design-save-conflict:${pending.id}`,
-          duration: 4000,
+          timeout: 4000,
         });
       }
       if (
@@ -752,19 +754,27 @@ export function runSaveFileContent(
       if (failureKind === "offline" && outboxEntryJournaled) {
         warnChangesWillRetry();
       } else if (failureKind === "unverified" && outboxEntryJournaled) {
-        toast.warning(t("visualEditor.saveRetrying"), {
+        toast.add({
+          color: "warning",
+          title: t("visualEditor.saveRetrying"),
           id: "design-save-outbox-warning",
         });
       } else if (failureKind === "offline") {
-        toast.error(t("common.genericError"), {
+        toast.add({
+          type: "error",
+          title: t("common.genericError"),
           id: `design-save-error:${pending.id}`,
         });
       } else if (failureKind === "conflict") {
-        toast.error(t("designEditor.toasts.saveConflict"), {
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.saveConflict"),
           id: `design-save-conflict:${pending.id}`,
         });
       } else if (failureKind !== "intentional-abort") {
-        toast.error(designSaveErrorMessage(error) ?? t("common.genericError"), {
+        toast.add({
+          type: "error",
+          title: designSaveErrorMessage(error) ?? t("common.genericError"),
           id: `design-save-error:${pending.id}`,
         });
       }
