@@ -79,12 +79,15 @@ export function applyBatchKeys(input: {
   recovery?: { visible: boolean; marker: PendingEditSessionMarkerResult };
 }): string[] {
   const { remote, suggestion, recovery } = input;
+  const localSlots = new Set(input.local.map(handoffRecordSlot));
   return [
     ...input.local.map(handoffRecordIdentity),
     ...(remote
       ? [
           `remote\u0000${remote.revision ?? ""}`,
-          ...(remote.records ?? []).map(handoffRecordIdentity),
+          ...(remote.records ?? [])
+            .filter((record) => !localSlots.has(handoffRecordSlot(record)))
+            .map(handoffRecordIdentity),
         ]
       : []),
     ...(suggestion

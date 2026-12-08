@@ -294,6 +294,22 @@ describe("applyBatchKeys", () => {
     );
   });
 
+  it("does not keep a remote record pending when a local edit supersedes it", () => {
+    const remote = batchTweak(1.5);
+    const local = batchTweak(2);
+    const visible = applyBatchKeys({
+      local: [local],
+      remote: { revision: 3, records: [remote] },
+    });
+    const submitted = submittedApplyBatchKeys({
+      handoff: { prompt: "apply prompt", records: [local], remote: true },
+      remote: { revision: 3 },
+    });
+
+    expect([...visible].sort()).toEqual([...submitted].sort());
+    expect(isNewBatch(submitted, visible)).toBe(false);
+  });
+
   it("tracks value changes in a remote handoff's tweaks too", () => {
     const submitted = applyBatchKeys({
       local: [],
