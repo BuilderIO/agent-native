@@ -128,6 +128,7 @@ import type {
 import { isTrustedCanvasBridgeMessage } from "./bridge-security";
 import { hydrateInitialSourceTokens } from "./bridge/source-token-hydration";
 import { isCanvasOverlayInteractionTarget } from "./canvas-interactions/review-overlay-interaction";
+import { animateReviewReveal } from "./canvas-interactions/review-reveal";
 import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
 import {
   canvasImageBootstrapMarkup,
@@ -193,6 +194,7 @@ import {
 import {
   buildInteractPreviewDocument,
   INTERACT_CAPTURE_BRIDGE_SCRIPT,
+  interactSourceBridgeScriptFor,
 } from "./design-canvas/interact-document";
 import {
   inlineDesignStylesheets,
@@ -691,6 +693,7 @@ interface DesignCanvasProps {
   sharedTunnelUrl?: string;
   allowLocalNetworkAccessPrompt?: boolean;
   previewUrlOverride?: string;
+  reportRouteInInteract?: boolean;
   previewUrlSourceKey?: string;
   connectionId?: string;
   nativePreviewActive?: boolean;
@@ -986,6 +989,7 @@ interface DesignCanvasProps {
   reviewTargetId?: string | null;
   reviewBoardGeometry?: ReviewBoardGeometry | null;
   onReviewFocusBoardPoint?: (point: ReviewAnchorWorldPoint) => boolean | void;
+  onReviewPanToReveal?: (overflow: { x: number; y: number }) => void;
   reviewCurrentUserEmail?: string | null;
   reviewFocusRequest?: ReviewFocusRequest | null;
   onReviewActiveThreadChange?: ReviewActiveThreadReporter;
@@ -1538,6 +1542,7 @@ export function DesignCanvas({
   sharedTunnelUrl,
   allowLocalNetworkAccessPrompt = true,
   previewUrlOverride,
+  reportRouteInInteract = false,
   previewUrlSourceKey,
   connectionId,
   nativePreviewActive = true,
@@ -1650,6 +1655,7 @@ export function DesignCanvas({
   reviewTargetId,
   reviewBoardGeometry,
   onReviewFocusBoardPoint,
+  onReviewPanToReveal,
   reviewCurrentUserEmail,
   reviewFocusRequest,
   onReviewActiveThreadChange,
@@ -1790,6 +1796,31 @@ export function DesignCanvas({
     null,
   );
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const reviewRevealCancelRef = useRef<(() => void) | null>(null);
+  const scrollReviewToReveal = useCallback(
+    (overflow: { x: number; y: number }) => {
+      const scroll = scrollContainerRef.current;
+      if (!scroll) return;
+      reviewRevealCancelRef.current?.();
+      reviewRevealCancelRef.current = animateReviewReveal(
+        scroll,
+        () => ({ x: scroll.scrollLeft, y: scroll.scrollTop }),
+        (next) => {
+          scroll.scrollLeft = next.x;
+          scroll.scrollTop = next.y;
+        },
+        {
+          x: scroll.scrollLeft + overflow.x,
+          y: scroll.scrollTop + overflow.y,
+        },
+        () => {
+          reviewRevealCancelRef.current = null;
+        },
+      );
+    },
+    [],
+  );
+  useEffect(() => () => reviewRevealCancelRef.current?.(), []);
   const focusScrollSurfaceRef = useRef<
     | ((fromIframeLoad?: boolean, iframeReportedFocusSafe?: boolean) => void)
     | null
@@ -2532,7 +2563,15 @@ export function DesignCanvas({
   const includeLiveEditEditorChrome = !readOnly;
   const liveEditBridgeScript = useMemo(() => {
     if (!urlBackedFrame) return "";
-    if (interactMode) return INTERACT_CAPTURE_BRIDGE_SCRIPT;
+    if (interactMode) {
+      return reportRouteInInteract
+        ? LIVE_ROUTE_BRIDGE_SCRIPT +
+            interactSourceBridgeScriptFor(
+              typeof window === "undefined" ? "" : window.location.origin,
+            ) +
+            INTERACT_CAPTURE_BRIDGE_SCRIPT
+        : INTERACT_CAPTURE_BRIDGE_SCRIPT;
+    }
     return (
       LIVE_ROUTE_BRIDGE_SCRIPT +
       (includeLiveEditEditorChrome
@@ -2552,6 +2591,7 @@ export function DesignCanvas({
     embeddedGestureBridgeForCurrentState,
     includeLiveEditEditorChrome,
     interactMode,
+    reportRouteInInteract,
     urlBackedFrame,
   ]);
   const liveEditBridgeKey = useMemo(
@@ -8584,8 +8624,10 @@ export function DesignCanvas({
         screenId={screenId}
         boardGeometry={reviewBoardGeometry}
         onFocusBoardPoint={onReviewFocusBoardPoint}
+        onPanToReveal={onReviewPanToReveal ?? scrollReviewToReveal}
         canPost={reviewCanPost}
         canResolve={reviewCanResolve}
+        recordSourceAnchors={reportRouteInInteract}
         currentUserEmail={reviewCurrentUserEmail}
         focusRequest={reviewFocusRequest}
         onActiveThreadChange={onReviewActiveThreadChange}

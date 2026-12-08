@@ -197,7 +197,11 @@ export interface RequestContext {
   identitySessionToken?: string;
   /** Signed MCP credential issue time, used to revoke derived widget grants. */
   mcpCredentialIssuedAtMs?: number | null;
+  /** OAuth scopes of the MCP caller, preserved for forwarded Dispatch actions. */
+  mcpOAuthScopes?: string[] | null;
   authUserId?: string;
+  /** The AN user a service-account Fusion call is made for; sent as `x-agent-native-user-id`. */
+  anStudioUserId?: string;
   agentRunAnonymous?: boolean;
   userName?: string;
   orgId?: string;

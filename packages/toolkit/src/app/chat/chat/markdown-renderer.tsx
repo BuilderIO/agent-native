@@ -201,7 +201,7 @@ export function HighlightedCodeBlock({
 // ─── CTA helpers ─────────────────────────────────────────────────────────────
 
 const CTA_BUTTON_CLASSES =
-  "agent-markdown-cta mt-1 inline-flex items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-xs font-medium text-background no-underline shadow-sm transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer";
+  "agent-markdown-cta mt-1 inline-flex items-center gap-1.5 rounded-md bg-fg px-3 py-1.5 text-xs font-medium text-surface-canvas no-underline shadow-sm transition-colors hover:bg-fg/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer";
 
 function isBuilderErrorCtaHref(href: string | undefined): boolean {
   if (!href) return false;

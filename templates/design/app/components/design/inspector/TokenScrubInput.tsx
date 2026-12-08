@@ -213,7 +213,7 @@ function TokenCombobox({
         detach: t("designEditor.tokens.field.detach"),
         loading: t("designEditor.tokens.field.loading"),
         error: t("editPanel.colorPicker.tokensFailed"),
-        empty: t("designEditor.tokens.empty"),
+        empty: t("designEditor.tokens.field.empty"),
         noMatches: t("designEditor.tokens.noMatches"),
       }}
     >

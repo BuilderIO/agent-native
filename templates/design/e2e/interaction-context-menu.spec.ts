@@ -35,7 +35,10 @@ const ELEMENT_MENU = [
   "Edit with Agent",
   "Send to",
   "Copy link",
+  "Cut",
   "Copy",
+  "Paste",
+  "Duplicate",
   "Paste to replace",
   "Copy/Paste as",
   "Rename",
@@ -45,15 +48,12 @@ const ELEMENT_MENU = [
   "Create component",
   "Hide",
   "Lock",
-  "Arrange",
-  "Transform",
-];
-
-const ARRANGE_MENU = [
   "Bring to front",
   "Bring forward",
   "Send backward",
   "Send to back",
+  "Transform",
+  "Delete",
 ];
 
 async function openFixture(app: App, html: string) {
@@ -75,15 +75,6 @@ async function rightClick(app: App, nodeId: string) {
   const menu = app.page.getByRole("menu").last();
   await expect(menu).toBeVisible();
   return menu;
-}
-
-async function openArrange(app: App) {
-  await app.page
-    .getByRole("menu")
-    .last()
-    .getByRole("menuitem", { name: "Arrange" })
-    .hover();
-  await expect(app.page.getByRole("menu")).toHaveCount(2);
 }
 
 async function clickNode(app: App, nodeId: string) {
@@ -162,8 +153,11 @@ test.describe("interaction: right-click canvas context menu", () => {
         .getByRole("menuitem", { name: /^Remove auto layout/ }),
       "Box A has no auto layout to remove",
     ).toBeDisabled();
-    await openArrange(app);
-    expect(await menuLabels(app.page)).toStrictEqual(ARRANGE_MENU);
+    const remove = app.page.getByRole("menuitem", { name: /^Delete/ });
+    await expect(remove).toHaveAttribute("data-color", "danger");
+    await expect(remove).toContainText(
+      process.platform === "darwin" ? "⌫" : "⌦",
+    );
     await app.page
       .getByRole("menu")
       .last()
@@ -182,7 +176,6 @@ test.describe("interaction: right-click canvas context menu", () => {
     ]);
 
     await rightClick(app, "b");
-    await openArrange(app);
     await app.page
       .getByRole("menu")
       .last()

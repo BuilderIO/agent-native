@@ -20,6 +20,7 @@ import { type LayersPanelHandle } from "@/components/design/LayersPanel";
 import { getBreakpointIframeId } from "@/components/design/multi-screen/iframe-targeting";
 import type { ElementInfo } from "@/components/design/types";
 import { type BrowserDesignExportContext } from "@/lib/design-export-tracking";
+import { saveDesignZip, type SaveFilePicker } from "@/lib/design-zip-save";
 import {
   type LiveFigmaSvgSnapshot,
   type LiveFigmaSvgSource,
@@ -853,58 +854,48 @@ export function useEditorExportAndHandoff({
     t,
   });
 
-  const handleDownloadZip = useCallback(async () => {
-    if (!id) return;
-    try {
-      await flushEditsForServerExport();
-    } catch (error) {
-      toast.add({
-        type: "error",
-        title:
-          error instanceof Error && error.message
-            ? error.message
-            : t("designEditor.toasts.zipExportError"),
-      });
-      return;
-    }
-    exportZipMutation.mutate({ id } as any, {
-      onSuccess: (result: any) => {
-        if (typeof result?.zipBase64 !== "string") {
-          toast.add({
-            type: "error",
-            title: t("designEditor.toasts.zipCreateError"),
-          });
-          return;
-        }
-        const binary = window.atob(result.zipBase64);
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i += 1) {
-          bytes[i] = binary.charCodeAt(i);
-        }
-        triggerBlobDownload(
-          new Blob([bytes], { type: "application/zip" }),
-          result.filename || fallbackExportName("zip"),
-        );
-        toast.add({
-          type: "success",
-          title: t("designEditor.toasts.zipDownloaded"),
+  const handleDownloadZip = useCallback(
+    async (picker?: SaveFilePicker) => {
+      if (!id) return;
+      try {
+        const status = await saveDesignZip({
+          picker,
+          suggestedName: fallbackExportName("zip"),
+          createZip: async () => {
+            await flushEditsForServerExport();
+            const result = await exportZipMutation.mutateAsync({ id });
+            if (typeof result.zipBase64 !== "string" || !result.zipBase64) {
+              throw new Error(t("designEditor.toasts.zipCreateError"));
+            }
+            return result;
+          },
+          download: triggerBlobDownload,
         });
-      },
-      onError: (error) => {
+        if (status === "saved") {
+          toast.add({
+            type: "success",
+            title: t("designEditor.toasts.zipDownloaded"),
+          });
+        }
+      } catch (error) {
         toast.add({
           type: "error",
-          title: error.message || t("designEditor.toasts.zipExportError"),
+          title:
+            error instanceof Error && error.message
+              ? error.message
+              : t("designEditor.toasts.zipExportError"),
         });
-      },
-    });
-  }, [
-    exportZipMutation,
-    fallbackExportName,
-    flushEditsForServerExport,
-    id,
-    t,
-    triggerBlobDownload,
-  ]);
+      }
+    },
+    [
+      exportZipMutation,
+      fallbackExportName,
+      flushEditsForServerExport,
+      id,
+      t,
+      triggerBlobDownload,
+    ],
+  );
 
   const pngSelectedElements = useMemo(() => {
     const selectedIds = new Set(selectedLayerIdsState);

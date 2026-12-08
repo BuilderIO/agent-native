@@ -138,6 +138,26 @@
   .design-file-panel-page:hover {
     background: var(--fill-hover);
   }
+  .design-file-panel-page[data-drop] {
+    position: relative;
+  }
+  .design-file-panel-page[data-drop="inside"] {
+    outline: var(--focus-ring-width) solid var(--line-focus);
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  .design-file-panel-page[data-drop]:not([data-drop="inside"])::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--space-1);
+    border-block-start: var(--focus-ring-width) solid var(--line-focus);
+    pointer-events: none;
+  }
+  .design-file-panel-page[data-drop="before"]::after {
+    inset-block-start: 0;
+  }
+  .design-file-panel-page[data-drop="after"]::after {
+    inset-block-end: 0;
+  }
   .design-file-panel-page[aria-current]:not([aria-current="false"]) {
     color: var(--fg-default);
     font-weight: var(--font-weight-strong);
@@ -196,6 +216,9 @@
     outline-offset: calc(-1 * var(--focus-ring-width));
   }
   @media (forced-colors: active) {
+    .design-file-panel-page[data-drop]::after {
+      border-color: Highlight;
+    }
     .design-file-panel-page[aria-current]:not([aria-current="false"]) {
       outline: 1px solid Highlight;
       outline-offset: -1px;

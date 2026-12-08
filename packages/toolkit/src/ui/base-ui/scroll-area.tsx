@@ -9,7 +9,11 @@ import { partClassName } from "./part-class.js";
 import { splitProps } from "./props.js";
 
 export interface ScrollAreaProps
-  extends BaseScrollArea.Root.Props, ScrollAreaOwnProps {}
+  extends BaseScrollArea.Root.Props, ScrollAreaOwnProps {
+  /** Attributes and events for the element that scrolls. */
+  viewportProps?: Omit<BaseScrollArea.Viewport.Props, "children"> &
+    React.RefAttributes<HTMLDivElement>;
+}
 
 /**
  * A scrolling region with overlay scrollbars that show while it scrolls or is
@@ -20,10 +24,9 @@ export interface ScrollAreaProps
  */
 const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
   (props, ref) => {
-    const [attributes, { className, children, ...rest }] = splitProps(
-      scrollAreaProps,
-      props,
-    );
+    const [attributes, { className, children, viewportProps, ...rest }] =
+      splitProps(scrollAreaProps, props);
+    const { className: viewportClassName, ...viewport } = viewportProps ?? {};
     const scrollbars = attributes["data-scrollbars"];
     return (
       <BaseScrollArea.Root
@@ -32,7 +35,10 @@ const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
         {...attributes}
         className={partClassName("scroll-area", className)}
       >
-        <BaseScrollArea.Viewport className="scroll-area-viewport">
+        <BaseScrollArea.Viewport
+          {...viewport}
+          className={partClassName("scroll-area-viewport", viewportClassName)}
+        >
           {children}
         </BaseScrollArea.Viewport>
         {scrollbars !== "horizontal" ? (

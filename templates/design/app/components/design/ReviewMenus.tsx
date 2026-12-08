@@ -97,6 +97,8 @@ export function ReviewThreadMenu({
           {copyLinkLabel}
         </MenuItem>
       ) : null,
+    ],
+    [
       onDelete ? (
         <MenuItem key="delete" color="danger" onClick={onDelete}>
           {deleteLabel}

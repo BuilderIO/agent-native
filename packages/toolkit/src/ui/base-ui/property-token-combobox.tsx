@@ -335,6 +335,7 @@ export function PropertyTokenCombobox({
       <div
         ref={anchorRef}
         className="property-token-combobox"
+        data-bound={detachable ? "" : undefined}
         style={{ inlineSize: "100%", minInlineSize: 0 }}
         onFocusCapture={() => {
           edited.current = false;

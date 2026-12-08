@@ -163,8 +163,11 @@ export default defineAction({
       }
     }
 
-    const [preexistingBoardFile] = await db
-      .select({ id: schema.designFiles.id })
+    const existingBoards = await db
+      .select({
+        id: schema.designFiles.id,
+        pageId: schema.designFiles.pageId,
+      })
       .from(schema.designFiles)
       .where(
         and(
@@ -173,6 +176,16 @@ export default defineAction({
         ),
       )
       .limit(1);
+    const preexistingBoardFile = existingBoards.length
+      ? existingBoards[0]
+      : undefined;
+    if (
+      pageId &&
+      preexistingBoardFile?.pageId &&
+      preexistingBoardFile.pageId !== pageId
+    ) {
+      return ensurePageBoardFile(designId, pageId);
+    }
     const proposedBoardFileId = preexistingBoardFile?.id ?? nanoid();
     const reservation = await mutateDesignData({
       designId,

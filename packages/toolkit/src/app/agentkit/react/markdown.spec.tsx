@@ -184,6 +184,24 @@ describe("AgentKit Markdown text parts", () => {
     expect(container.textContent).toContain("unsafe");
   });
 
+  it("keeps a JSON-only reply copyable without interpreting its strings as Markdown", async () => {
+    const text = JSON.stringify({
+      label: "[example](https://example.com)",
+      id: "00123",
+    });
+    await renderPart(
+      { type: "text", text, format: "markdown" },
+      { active: false, resetKey: "json-only" },
+    );
+    expect(
+      container.querySelector('pre[aria-label="JSON code"]')?.textContent,
+    ).toBe(text);
+    expect(
+      container.querySelector('button[aria-label="Copy code"]'),
+    ).not.toBeNull();
+    expect(container.querySelector("a")).toBeNull();
+  });
+
   it("renders fenced code as a labelled, copyable, focusable block", async () => {
     const writeText = vi.fn(async () => undefined);
     vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
@@ -206,6 +224,7 @@ describe("AgentKit Markdown text parts", () => {
     expect(language?.textContent).toBe("TypeScript");
     expect(pre?.tabIndex).toBe(0);
     expect(pre?.getAttribute("aria-label")).toBe("TypeScript code");
+    expect(pre?.hasAttribute("data-wrap")).toBe(false);
     const copy = figure?.querySelector<HTMLButtonElement>(
       ".agentkit-code-block-header button",
     );
@@ -219,6 +238,29 @@ describe("AgentKit Markdown text parts", () => {
     expect(copy?.getAttribute("aria-label")).toBe("Copied");
     await act(async () => vi.advanceTimersByTime(2_000));
     expect(copy?.getAttribute("aria-label")).toBe("Copy code");
+  });
+
+  it("wraps long JSON display lines and copies the literal original", async () => {
+    const writeText = vi.fn(async () => undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    const value = { id: "0123456789abcdef".repeat(25) };
+    const json = JSON.stringify(value, null, 2);
+    await renderPart(
+      {
+        type: "text",
+        text: `\`\`\`json\n${json}\n\`\`\``,
+        format: "markdown",
+      },
+      { active: false, resetKey: "long-json-code-block" },
+    );
+
+    const block = container.querySelector("pre[data-wrap='true']");
+    expect(block?.getAttribute("aria-label")).toBe("JSON code");
+    const copy = container.querySelector<HTMLButtonElement>(
+      "button[aria-label='Copy code']",
+    );
+    await act(async () => copy?.click());
+    expect(writeText).toHaveBeenCalledWith(`${json}\n`);
   });
 
   it("names a code block without a language generically", async () => {

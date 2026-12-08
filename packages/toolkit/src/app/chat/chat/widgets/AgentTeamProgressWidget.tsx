@@ -50,9 +50,9 @@ export function AgentTeamProgressWidget({ context }: ToolRendererProps) {
     <div
       role="group"
       aria-label={t("agentChat.activity.tasks")}
-      className="overflow-hidden rounded-lg border border-border bg-card px-3 text-card-foreground shadow-sm"
+      className="overflow-hidden rounded-lg border border-line bg-surface-raised px-3 text-fg shadow-sm"
     >
-      <div className="divide-y divide-border">{cards}</div>
+      <div className="divide-y divide-line">{cards}</div>
     </div>
   );
 }

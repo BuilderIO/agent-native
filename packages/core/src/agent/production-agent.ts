@@ -196,6 +196,10 @@ import {
   parseSkillFrontmatter,
   sortResourceSkills,
 } from "../server/agent-chat/skill-frontmatter.js";
+import {
+  getAnStudioChatHooks,
+  isAnStudioChatEngine,
+} from "../server/an-studio-service-account.js";
 import { captureError } from "../server/capture-error.js";
 import {
   canUseDeployCredentialFallbackForRequest,
@@ -10312,6 +10316,18 @@ async function runAgentLoopInternal(opts: {
           ? directStop.message
           : permanentPreconditionRemedy(directStop?.message ?? sanitizedResult);
         if (permanentRemedy) {
+          if (
+            toolCall.name === "call-agent" &&
+            /\bssrf blocked\b/i.test(permanentRemedy)
+          ) {
+            requestedActionStop ??= {
+              message:
+                "The configured peer address was blocked by the server's network policy.",
+              errorCode: "peer_endpoint_blocked",
+              details: sanitizedResult,
+            };
+            return `${sanitizedResult} Do not retry this peer call during this turn.`;
+          }
           const reason = permanentPreconditionReason(
             toolCall.name,
             permanentRemedy,
@@ -16771,6 +16787,12 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
+    if (isAnStudioChatEngine(engine) && ownerEmail) {
+      await getAnStudioChatHooks()?.assertWithinLimits({
+        email: ownerEmail,
+        orgId: getRequestOrgId() ?? null,
+      });
+    }
     workerStep("engine_done");
 
     workerStep("model_start");
@@ -19603,6 +19625,21 @@ export function createProductionAgentHandler(
             }
           } catch {
             // Usage recording failed — don't break the run
+          }
+          if (isAnStudioChatEngine(engine) && ownerEmail) {
+            if (turnUsage.builderCreditsUsed != null) {
+              await getAnStudioChatHooks()
+                ?.recordCredits(
+                  { email: ownerEmail, orgId: getRequestOrgId() ?? null },
+                  turnUsage.builderCreditsUsed,
+                )
+                .catch((error: unknown) =>
+                  console.error(
+                    "[agent-native] AN Studio chat credits not recorded",
+                    error,
+                  ),
+                );
+            }
           }
         }
       },

@@ -49,6 +49,13 @@ export const BUILDER_OAUTH_SCOPES = [
 ] as const;
 export type BuilderOAuthPermissionScope = (typeof BUILDER_OAUTH_SCOPES)[number];
 
+/** All the AN Studio service account asks for: a leaked token can't reach Builder content. */
+export const AN_STUDIO_SERVICE_ACCOUNT_SCOPES = [
+  "builder:projects:read",
+  "builder:projects:write",
+  BUILDER_OAUTH_SCOPE,
+] as const;
+
 function shouldMarkBuilderReconnectRequiredOnRefreshFailure(
   error: unknown,
 ): boolean {
@@ -330,6 +337,7 @@ export async function startBuilderOAuthAuthorization(input: {
   ownerEmail: string;
   redirectUri: string;
   state: string;
+  scopes?: readonly string[];
 }): Promise<{ authorizationUrl: string; pending: BuilderOAuthPendingFlow }> {
   normalizeOwnerEmail(input.ownerEmail);
   return startBuilderOAuthSignIn(input);
@@ -338,12 +346,13 @@ export async function startBuilderOAuthAuthorization(input: {
 export async function startBuilderOAuthSignIn(input: {
   redirectUri: string;
   state: string;
+  scopes?: readonly string[];
 }): Promise<{ authorizationUrl: string; pending: BuilderOAuthPendingFlow }> {
   const started = await startMcpOAuthAuthorization({
     serverUrl: BUILDER_OAUTH_RESOURCE,
     redirectUrl: input.redirectUri,
     state: input.state,
-    scope: BUILDER_OAUTH_SCOPES.join(" "),
+    scope: (input.scopes ?? BUILDER_OAUTH_SCOPES).join(" "),
     resourceMetadataUrl: BUILDER_OAUTH_PROTECTED_RESOURCE_METADATA,
   });
   return {
