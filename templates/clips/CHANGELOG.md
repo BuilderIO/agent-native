@@ -13,6 +13,13 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - A brief server error from the upload service at the start or end of an upload is now retried instead of failing the recording.
 
+## 2026-11-28
+
+### Fixed
+
+- Fixed browser recordings on self-hosted private storage never getting their seek index, which made them stall in Firefox-based browsers
+- The editor's playhead follows playback again, and the chosen speed applies from the start.
+
 ## 2026-11-27
 
 ### Improved
@@ -1312,23 +1319,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Meeting notes no longer transcribe the other side twice when you are on speakers instead of headphones
 - The desktop camera preview now closes after a recording finishes instead of lingering as a black circle.
 - Transcript lines on the meeting page no longer jump to the recording when clicked.
-
-## 2026-07-28
-
-### Improved
-
-- Copied share links no longer leave an unnecessary confirmation banner in the desktop popover.
-- Public Clips share buttons now use a clean text-only label
-
-### Fixed
-
-- Browser recordings no longer save a truncated transcript as complete when speech recognition stops early
-- Browser recordings no longer stop transcribing partway through; a partial live transcript is now flagged instead of saved as the finished one.
-- Desktop full-screen clips now get an instant local transcript (and a real title) instead of waiting on cloud transcription
-- Long transcriptions no longer show a false 'transcription stopped' error while they are still running
-- Playback skip controls no longer show overlapping numbers.
-- Profile avatars now appear in viewer and share-access lists.
-- Restarting for an update now installs the newest release instead of a stale download that immediately asks you to restart again.
-- The meeting recording pill now anchors to the right edge of the screen, shows a live waveform that reacts to both you and other speakers, and reads as a proper pill.
 
 For the full list of updates, see the [changelog folder](./changelog/).
