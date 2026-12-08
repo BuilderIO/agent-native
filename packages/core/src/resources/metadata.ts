@@ -190,9 +190,10 @@ export function setFrontmatterField(
     if (value !== undefined) fields.push({ key, value });
     return { ...frontmatter, raw: serializeFrontmatter(fields), fields };
   }
-  const opening = match[1] ?? "";
-  const body = match[2] ?? "";
-  const closing = match[3] ?? "";
+  const groups = match.slice(1);
+  const opening = groups[0] ?? "";
+  const body = groups[1] ?? "";
+  const closing = groups[2] ?? "";
   const eol = opening.endsWith("\r\n") ? "\r\n" : "\n";
   const lines = body === "" ? [] : body.split(/\r?\n/);
   const start = lines.findIndex(
