@@ -12,8 +12,6 @@
  *                       when chained after a call such as it.each(rows).skip(,
  *                       and with a literal key: it["skip"](
  *   expect-anything     test files: expect.anything()
- *   assertion-weakened  test files: exact equality replaced by toBeDefined()
- *                       on the same value in the same test
  *   runner-loosened     vitest.config.* / vitest.*.config.* / playwright.config.*:
  *                       retry / retries set to anything but 0, passWithNoTests.
  *                       Test files: retry / retries in a test API's options
