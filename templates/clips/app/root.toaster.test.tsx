@@ -4,10 +4,29 @@ import React, { act } from "react";
 import { createRoot, type Root as ReactRoot } from "react-dom/client";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { toast } from "sonner";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { i18nCatalog } from "./i18n";
 import Root from "./root";
+
+vi.mock("@agent-native/toolkit/app/providers", () => ({
+  AppProviders: ({
+    toaster,
+    children,
+  }: {
+    toaster?: React.ReactNode;
+    children: React.ReactNode;
+  }) => (
+    <>
+      {children}
+      {toaster}
+    </>
+  ),
+}));
+
+vi.mock("@agent-native/core/client/use-session", () => ({
+  useSession: () => ({ status: "unauthenticated", session: null }),
+}));
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -18,7 +37,10 @@ describe("Clips root toaster", () => {
   let reactRoot: ReactRoot;
 
   afterEach(() => {
-    act(() => reactRoot?.unmount());
+    act(() => {
+      toast.dismiss();
+      reactRoot?.unmount();
+    });
     container?.remove();
   });
 
@@ -59,6 +81,9 @@ describe("Clips root toaster", () => {
       });
     });
 
+    await vi.waitFor(() =>
+      expect(document.querySelectorAll("[data-sonner-toast]")).toHaveLength(2),
+    );
     const list = document.querySelector("[data-sonner-toaster]");
     expect(list?.getAttribute("data-y-position")).toBe("top");
     const cards = Array.from(
