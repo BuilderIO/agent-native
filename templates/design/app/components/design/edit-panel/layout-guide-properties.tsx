@@ -91,9 +91,7 @@ export function LayoutGuideProperties({
       {guides.length
         ? guides.map((guide, index) => (
             <LayoutGuideRow
-              // Guides have no identity beyond their place in the list.
-              // oxlint-disable-next-line react/no-array-index-key
-              key={index}
+              key={`guide-${index}`}
               guide={guide}
               onChange={(patch, meta) => update(index, patch, meta)}
               onRemove={() => write(guides.filter((_, i) => i !== index))}
@@ -139,8 +137,7 @@ function LayoutGuideRow({
         label={t(labelKey)}
         value={options.auto ? null : guide[key]}
         min={options.min}
-        disabled={options.auto}
-        placeholder={options.auto ? auto : undefined}
+        {...(options.auto ? { placeholder: auto, disabled: true } : {})}
         onChange={(value, meta) =>
           onChange(
             {

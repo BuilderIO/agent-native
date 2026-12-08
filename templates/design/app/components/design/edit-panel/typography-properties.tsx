@@ -341,7 +341,6 @@ function TypographyDetailsPopover({
                   type="button"
                   variant="ghost"
                   color="gray"
-                  size="sm"
                   aria-label={title}
                 />
               }

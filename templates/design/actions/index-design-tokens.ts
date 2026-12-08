@@ -7,10 +7,6 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 
-/**
- * The editor's own inline properties (layout guides, vector paint, truncation
- * state) are not design tokens: listing them offers a delete that cannot work.
- */
 const EDITOR_PROPERTY = /^--(?:an|agent-native)-/;
 import "../server/db/index.js";
 import {

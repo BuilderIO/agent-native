@@ -40,11 +40,12 @@ describe("layout guides", () => {
     );
     const written = frame(patch);
     expect(readLayoutGuides(written)).toEqual([DEFAULT_LAYOUT_GUIDE, columns]);
-    // A grid draws two layers, columns one, then the frame's own fill.
-    const images = patch.backgroundImage!.split(/, (?=repeating|linear)/);
+    const { backgroundImage, backgroundSize } = patch;
+    if (!backgroundImage || !backgroundSize) throw new Error("no guide layers");
+    const images = backgroundImage.split(/, (?=repeating|linear)/);
     expect(images).toHaveLength(4);
     expect(images[3]).toBe(fill);
-    expect(patch.backgroundSize!.split(", ")).toEqual([
+    expect(backgroundSize.split(", ")).toEqual([
       "auto",
       "auto",
       "130px 100%",
@@ -78,10 +79,13 @@ describe("layout guides", () => {
     );
     expect(wrapped.element.inlineStyles?.backgroundImage).toBe(fill);
     wrapped.onStylesChange?.({ backgroundImage: "none", color: "red" });
-    const [written] = onStylesChange.mock.calls[0]!;
-    expect(written.color).toBe("red");
-    expect(written.backgroundImage).toBe(
-      patch.backgroundImage!.replace(`, ${fill}`, ""),
+    expect(onStylesChange).toHaveBeenCalledWith(
+      {
+        backgroundImage: layoutGuidesPatch(frame({}), [columns])
+          .backgroundImage,
+        color: "red",
+      },
+      undefined,
     );
   });
 });

@@ -116,11 +116,6 @@ function tokenGroupLabel(
 
 type TokenFieldMenuState = ReturnType<typeof useTokenFieldMenu>;
 
-/**
- * A token field's menu head: Detach (Backspace) when a token is bound, the
- * load state, then the tokens the field accepts. Sections are split by
- * separators; `trailingSeparator` adds one after them for the caller's items.
- */
 export function TokenMenuItems({
   binding,
   menu,
@@ -237,9 +232,6 @@ function TokenCombobox({
     [boundVar, tokens],
   );
 
-  // The list is only worth a chevron once it has something to pick: a bound
-  // token, a matching token, or the field's own rows (presets, modes). A
-  // failed load keeps it, so the failure reads as one and not as no tokens.
   useEffect(() => source?.request(), [source]);
   const hasOptions =
     source?.tokens.status === "error" ||

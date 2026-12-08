@@ -1,11 +1,5 @@
 import { useId, useMemo } from "react";
 
-/**
- * Places an inspector dialog against the inspector's left edge, level with
- * the row that opened it, so every dialog opens in the same column and none
- * covers the panel it edits. A trigger outside the inspector, such as a swatch
- * inside another dialog, keeps its own rect.
- */
 export function inspectorEdgeAnchor(
   getTrigger: () => Element | null | undefined,
 ) {
@@ -32,11 +26,6 @@ export function inspectorEdgeAnchor(
 let pressedTrigger: Element | null = null;
 let watchingPresses = false;
 
-/**
- * Base UI links a trigger to its popup by `aria-controls` only after the first
- * positioning pass, and a virtual anchor is not measured again on its own, so
- * the control the user just pressed stands in until the link exists.
- */
 function watchPresses() {
   if (watchingPresses || typeof document === "undefined") return;
   watchingPresses = true;
@@ -57,7 +46,6 @@ function watchPresses() {
   );
 }
 
-/** The trigger of the popup with `popupId`, which Base UI links by `aria-controls`. */
 export function triggerOfPopup(popupId: string): Element | null {
   return (
     document.querySelector(`[aria-controls="${CSS.escape(popupId)}"]`) ??
@@ -65,7 +53,6 @@ export function triggerOfPopup(popupId: string): Element | null {
   );
 }
 
-/** An id for a popup and an edge anchor that finds that popup's trigger. */
 export function useInspectorEdgeAnchor() {
   watchPresses();
   const id = useId();

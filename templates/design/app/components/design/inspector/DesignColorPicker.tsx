@@ -1263,8 +1263,6 @@ export function DesignColorPicker({
           {...(anchorRef || !trigger
             ? {
                 anchor: edgeAnchor,
-                // Flush against the inspector's edge; a picker opened from
-                // another dialog keeps its gap from that dialog.
                 ...((anchorRef?.current ?? fieldAnchorRef.current)?.closest(
                   "[data-design-inspector-frame]",
                 ) && { sideOffset: 0 }),

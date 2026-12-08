@@ -173,7 +173,6 @@ const DEFAULT_OPTIONS: readonly FontFamilySelectOption[] =
   }));
 
 const OFFLINE_CATALOG: GoogleFontCatalogState = { status: "idle" };
-/** A small combobox row: `--control-height-2`. */
 const ROW_HEIGHT = 20;
 const LIST_HEIGHT = 368;
 const POPUP_CLEARANCE = 448 + 8;
@@ -271,7 +270,6 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
     );
     const source: FontPickerSource = "all";
     const [search, setSearch] = React.useState("");
-    // The field shows the font until you type; then it holds the search.
     const [typing, setTyping] = React.useState(false);
     const [activeIndex, setActiveIndex] = React.useState(-1);
     const [scrollTop, setScrollTop] = React.useState(0);
@@ -326,8 +324,6 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
           : [],
       [tokens, search, catalogState],
     );
-    // Tokens lead under their own heading, then the fonts; "Add font" ends
-    // the list as one more row, so the popup is a single combobox list.
     const rows: readonly ListRow[] = React.useMemo(
       () => [
         ...(tokenRows.length
@@ -360,9 +356,8 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
     );
 
     const first = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN);
-    // "Add font" is pinned under the scrolling rows as the last option; in a
-    // long catalog it would otherwise never be in view.
     const actionIndex = onUpload ? rows.length - 1 : -1;
+    const actionRow = actionIndex >= 0 ? rows[actionIndex] : undefined;
     const scrollCount = onUpload ? rows.length - 1 : rows.length;
     const last = Math.min(
       scrollCount,
@@ -370,7 +365,6 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
     );
     const visibleRows = rows.slice(first, last);
 
-    // The prefetcher reads faces off font rows by index; "Add font" has none.
     const previewRows = React.useMemo(
       () =>
         rows.map(
@@ -605,7 +599,6 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
           changeOpen(next);
         }}
       >
-        {/* The whole field opens the list, chevron and padding included. */}
         <div
           ref={setTriggerRef}
           className={cn("font-picker", className)}
@@ -650,7 +643,6 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
             }}
             onKeyDown={onFieldKeyDown}
           >
-            {/* Decoration, as in Base UI's Combobox.Icon: the field opens the list. */}
             <InputSlot side="right" aria-hidden>
               <IconChevronDown />
             </InputSlot>
@@ -671,7 +663,6 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
             fallbackAxisSide: "none",
           }}
           dir={rest.dir}
-          // The listbox is the combobox's popup; the wrapper is not a dialog.
           role="presentation"
           initialFocus={false}
           finalFocus={false}
@@ -720,13 +711,13 @@ const FontPicker = React.forwardRef<HTMLDivElement, FontPickerProps>(
                 })}
               </div>
             </div>
-            {actionIndex >= 0 ? (
+            {actionRow ? (
               <div
                 className="combobox-list font-picker-footer"
                 data-size="sm"
                 data-variant="solid"
               >
-                {renderRow(rows[actionIndex]!, actionIndex, undefined)}
+                {renderRow(actionRow, actionIndex, undefined)}
               </div>
             ) : null}
           </div>

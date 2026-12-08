@@ -318,7 +318,6 @@ export interface AutoLayoutMatrixProps {
   onSettingsChange?: (patch: FlowSettingsPatch) => void;
   onDistributeStretch?: () => void;
   showChildLayoutControls?: boolean;
-  /** The W/H rows, drawn between Flow and the flow's own controls. */
   sizeRows?: ReactNode;
   labels?: Partial<AutoLayoutMatrixLabels>;
   disabled?: boolean;
@@ -364,16 +363,16 @@ export const DEFAULT_AUTO_LAYOUT_LABELS: AutoLayoutMatrixLabels = {
   maxWidth: "Max width", // i18n-ignore fallback component label
   minHeight: "Min height", // i18n-ignore fallback component label
   maxHeight: "Max height", // i18n-ignore fallback component label
-  minWidthShort: "Min W", // i18n-ignore fallback component label
-  maxWidthShort: "Max W", // i18n-ignore fallback component label
-  minHeightShort: "Min H", // i18n-ignore fallback component label
-  maxHeightShort: "Max H", // i18n-ignore fallback component label
-  setToCurrentWidth: "Set to current width", // i18n-ignore fallback component label
-  setToCurrentHeight: "Set to current height", // i18n-ignore fallback component label
-  removeMinWidth: "Remove min width", // i18n-ignore fallback component label
-  removeMaxWidth: "Remove max width", // i18n-ignore fallback component label
-  removeMinHeight: "Remove min height", // i18n-ignore fallback component label
-  removeMaxHeight: "Remove max height", // i18n-ignore fallback component label
+  minWidthShort: "Min W",
+  maxWidthShort: "Max W",
+  minHeightShort: "Min H",
+  maxHeightShort: "Max H",
+  setToCurrentWidth: "Set to current width",
+  setToCurrentHeight: "Set to current height",
+  removeMinWidth: "Remove min width",
+  removeMaxWidth: "Remove max width",
+  removeMinHeight: "Remove min height",
+  removeMaxHeight: "Remove max height",
   applyVariable: "Apply variable…", // i18n-ignore fallback component label
   removeConstraint: "Remove", // i18n-ignore fallback component label
 };
@@ -1340,7 +1339,6 @@ export interface SizingFieldProps {
   disabled: boolean;
   onChange: (value: AutoLayoutSizing) => void;
   onSizeChange?: (px: number, meta?: ScrubInputChangeMeta) => void;
-  /** Opens this axis's min or max field; render it with SizingConstraintRows. */
   onAddConstraint?: (
     axis: AutoLayoutSizingAxis,
     kind: SizingConstraintKind,
@@ -1390,8 +1388,6 @@ export function SizingField({
   const addMinLabel = isWidth ? labels.addMinWidth : labels.addMinHeight;
   const addMaxLabel = isWidth ? labels.addMaxWidth : labels.addMaxHeight;
 
-  // Every mode is the same field: Hug or Fill reads as its text, and typing or
-  // scrubbing a number sets a fixed size.
   const editableSizeChange = onSizeChange
     ? (px: number, meta?: ScrubInputChangeMeta) => {
         if (showWord) onChange("fixed");
@@ -1569,8 +1565,6 @@ export function SizingField({
               }
             >
               <span>{axis}</span>
-              {/* At the 80px field width the size and the mode word never fit
-              together, so a hugging or filling side shows only its mode. */}
               <span className="min-w-0 grow truncate text-left">
                 {showWord ? modeLabel : sizeText}
               </span>
@@ -1613,11 +1607,6 @@ export type SizingConstraintKind = "min" | "max";
 export type SizingConstraintSlot =
   `${SizingConstraintKind}-${AutoLayoutSizingAxis}`;
 
-/**
- * Which min/max fields are open but still empty for the layer `resetKey`
- * names. Fields with a value stay visible on their own; this only keeps a
- * field the menu just opened.
- */
 export function useOpenSizingConstraints(resetKey: string) {
   const [state, setState] = useState<{
     key: string;
@@ -1636,13 +1625,6 @@ export function useOpenSizingConstraints(resetKey: string) {
   };
 }
 
-/**
- * Min and max fields under a W/H pair, rendered as cells of the same grid so
- * they keep its columns. Each column lists only the limits set or just added
- * on that axis, so a min width never brings a min height with it; once either
- * column holds both, both columns show min over max so each row reads as one
- * kind.
- */
 export function SizingConstraintRows({
   width,
   height,
@@ -1654,9 +1636,8 @@ export function SizingConstraintRows({
   tokenBinding,
   onChange,
 }: {
-  width?: SizingFieldMinMax;
-  height?: SizingFieldMinMax;
-  /** The layer's measured size, for "Set to current". */
+  width?: SizingFieldMinMax | undefined;
+  height?: SizingFieldMinMax | undefined;
   currentSize?: Partial<Record<AutoLayoutSizingAxis, number | null>>;
   openSlots: SizingConstraintSlot[];
   onClose: (slot: SizingConstraintSlot) => void;
@@ -1732,7 +1713,7 @@ export function SizingConstraintRows({
   return Array.from({ length: rowCount }, (_, row) => (
     <Fragment key={row}>
       {(["horizontal", "vertical"] as const).map((axis) => {
-        const kind = cellKinds(axis)[row];
+        const kind = cellKinds(axis).at(row);
         return kind ? field(axis, kind) : <div key={axis} />;
       })}
       <div />

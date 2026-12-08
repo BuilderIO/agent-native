@@ -35,7 +35,6 @@ export interface LayoutAvailability {
   };
   rows: {
     constraints: boolean;
-    /** The frame's own flow (Freeform, Flex, Grid, Block) and its controls. */
     flow: boolean;
   };
 }

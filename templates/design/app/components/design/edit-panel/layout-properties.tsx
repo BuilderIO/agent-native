@@ -672,8 +672,6 @@ function FlexContainerControls({
           }
           if (flow === "grid" && isGrid) return;
           if (flow === "flex" && isFlex && !isGrid) return;
-          // Flex from a freeform frame infers direction, gap and padding from
-          // where the children already sit, instead of stacking them.
           if (flow === "flex" && !isFlex && !isGrid && onAddAutoLayout) {
             onAddAutoLayout();
             return;
@@ -1300,13 +1298,6 @@ export function LayoutContextProperties({
 
   return (
     <PanelSection title={t("editPanel.sections.layout")} actions={actions}>
-      {/* Selection-stable key so per-selection UI state (paddingLinked, which
-          must not silently flip while the user is mid-scrub — see the
-          FlexContainerControls comment) resets on selection change instead of
-          leaking to the next element. Deliberately `elementStableKey`, NOT
-          `elementIdentityKey`: the latter folds in the rounded bounding rect,
-          which changes on every resize, and remounting on every such tick
-          would reset paddingLinked mid-session. */}
       <FlexContainerControls
         key={elementStableKey(element)}
         element={element}

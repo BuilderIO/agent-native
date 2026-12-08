@@ -52,8 +52,6 @@ export function InspectorControlPopoverContent({
 }) {
   const t = useT();
   const { id: popupId, anchor: edgeAnchor } = useInspectorEdgeAnchor();
-  // Inspector dialogs sit flush against the panel's left edge, their top level
-  // with the row that opened them.
   const edgeAnchored = anchor === undefined && side === "left";
   return (
     <PopoverPopup

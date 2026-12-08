@@ -291,7 +291,6 @@ export function EffectPopoverRow({
   children,
 }: {
   title: string;
-  /** The popover's heading, when it names the kind rather than the row. */
   popoverTitle?: string;
   icon: ReactNode;
   visible: boolean;
@@ -327,8 +326,6 @@ export function EffectPopoverRow({
           </div>
         ) : null}
         <div className="min-w-0">
-          {/* The field only names the effect and opens its settings; it never
-          takes a caret or focus, so keyboard users reach it through the icon. */}
           <Input
             variant="surface"
             readOnly

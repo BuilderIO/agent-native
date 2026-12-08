@@ -150,7 +150,6 @@ export function CornerRadiusControl({
     onChange: (value: number, meta?: ScrubInputChangeMeta) => void;
   };
   hideForVectorPoint?: boolean;
-  /** The layer takes no corner radius: the field stays in the grid, disabled. */
   disabled?: boolean;
 }) {
   const t = useT();

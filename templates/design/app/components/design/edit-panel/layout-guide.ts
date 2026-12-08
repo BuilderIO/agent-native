@@ -21,7 +21,6 @@ export interface LayoutGuide {
   size: number;
   inset: number;
   gap: number;
-  /** Hex with alpha, e.g. `#0000001a`. */
   color: string;
   visible: boolean;
 }
@@ -33,24 +32,14 @@ export const DEFAULT_LAYOUT_GUIDE: LayoutGuide = {
   size: 10,
   inset: 0,
   gap: 20,
-  color: "#0000001a",
+  color: "#0000001a", // guard:allow-raw-color — the guide paint is stored as authored hex in the layer's style
   visible: true,
 };
 
-/**
- * Settings live in this custom property; the drawing is background layers
- * built from them. Computed styles and the saved source drop CSS comments, so
- * nothing else on the frame can carry the settings back to the inspector.
- */
 export const LAYOUT_GUIDES_PROPERTY = "--an-layout-guides";
 
-/**
- * Every drawn layer paints through this never-defined property, which marks
- * it as a guide in the inline style (a var() keeps the text unparsed there).
- */
 const GUIDE_PAINT = "--an-layout-guide";
 
-/** The single guide earlier builds drew; it never worked, so it only gets cleaned up. */
 const LEGACY_GUIDE_LAYER =
   "repeating-linear-gradient(to right, color-mix(in srgb, var(--canvas-accent) 22%, transparent) 0 1px, transparent 1px calc(100% / 12))";
 
@@ -100,22 +89,27 @@ export function readLayoutGuides(element: ElementInfo): LayoutGuide[] {
     const [kind, count, alignment, size, inset, gap, color, visible] = entry
       .trim()
       .split(/\s+/);
-    const numbers = [count, size, inset, gap].map(Number);
+    const [countValue, sizeValue, insetValue, gapValue] = [
+      count,
+      size,
+      inset,
+      gap,
+    ].map(Number) as [number, number, number, number];
     if (
       !KINDS.has(kind as LayoutGuideKind) ||
       !ALIGNMENTS.has(alignment as LayoutGuideAlignment) ||
-      numbers.some((value) => !Number.isFinite(value)) ||
+      ![countValue, sizeValue, insetValue, gapValue].every(Number.isFinite) ||
       !color
     ) {
       continue;
     }
     guides.push({
       kind: kind as LayoutGuideKind,
-      count: Math.max(1, Math.round(numbers[0]!)),
+      count: Math.max(1, Math.round(countValue)),
       alignment: alignment as LayoutGuideAlignment,
-      size: Math.max(1, numbers[1]!),
-      inset: Math.max(0, numbers[2]!),
-      gap: Math.max(0, numbers[3]!),
+      size: Math.max(1, sizeValue),
+      inset: Math.max(0, insetValue),
+      gap: Math.max(0, gapValue),
       color,
       visible: visible !== "0",
     });
@@ -221,10 +215,6 @@ function joinLayerList(property: LayerProperty, layers: string[]): string {
     : LAYER_PROPERTY_DEFAULTS[property];
 }
 
-/**
- * The patch that draws `guides` on the frame. The frame's own background
- * layers stay below them, in order.
- */
 export function layoutGuidesPatch(
   element: ElementInfo,
   guides: LayoutGuide[],
@@ -248,11 +238,6 @@ export function layoutGuidesPatch(
   return patch;
 }
 
-/**
- * The element and write handlers the Fill section sees: guide layers are
- * hidden from its layer lists and put back in front on every write, so editing
- * fills never shows a guide as an image or drops it.
- */
 export function hideLayoutGuideFromFills(
   element: ElementInfo,
   onStyleChange: StyleChangeHandler,
@@ -270,17 +255,16 @@ export function hideLayoutGuideFromFills(
   const guideValues = Object.fromEntries(
     LAYER_PROPERTIES.map((property) => [
       property,
-      indexes.map((index) => inline[property][index]!),
+      indexes.flatMap((index) => inline[property][index] ?? []),
     ]),
   ) as Record<LayerProperty, string[]>;
   const without = (
-    styles: Record<string, string> | undefined,
+    styles: Record<string, string>,
     lists: Record<LayerProperty, string[]>,
   ) => {
-    if (!styles) return styles;
     const next = { ...styles };
     for (const property of LAYER_PROPERTIES) {
-      if (styles[property] === undefined) continue;
+      if (!(property in styles)) continue;
       next[property] = joinLayerList(
         property,
         lists[property].filter((_, index) => !skip.has(index)),
@@ -297,8 +281,10 @@ export function hideLayoutGuideFromFills(
   return {
     element: {
       ...element,
-      computedStyles: without(element.computedStyles, computed)!,
-      inlineStyles: without(element.inlineStyles, inline),
+      computedStyles: without(element.computedStyles, computed),
+      ...(element.inlineStyles
+        ? { inlineStyles: without(element.inlineStyles, inline) }
+        : {}),
     },
     onStyleChange: (property, value, meta) =>
       onStyleChange(property, restore(property, value), meta),

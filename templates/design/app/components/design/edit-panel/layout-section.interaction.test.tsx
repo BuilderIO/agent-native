@@ -364,7 +364,7 @@ describe("LayoutSection header actions and rows", () => {
       } as ElementInfo,
     ]) {
       const view = await render({ element });
-      const text = view.container.textContent ?? "";
+      const text = view.container.textContent;
       expect(text).not.toContain("canvasMenu.addAutoLayout");
       expect(text).not.toContain("editPanel.sections.autoLayout");
       expect(

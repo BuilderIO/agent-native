@@ -283,7 +283,6 @@ export function PropertyTokenCombobox({
       "aria-autocomplete": "list",
       "aria-activedescendant": open ? activeRow?.id : undefined,
     },
-    // Decoration, as in Base UI's Combobox.Icon: the field is the trigger.
     suffix: showChevron ? (
       <IconChevronDown
         aria-hidden
@@ -317,8 +316,6 @@ export function PropertyTokenCombobox({
           edited.current = false;
           onOpen?.();
         }}
-        // The whole field opens the list, as a combobox does; the scrub handle
-        // keeps dragging.
         onClick={(event) => {
           if (disabled || open) return;
           const target = event.target as Element;
@@ -340,7 +337,6 @@ export function PropertyTokenCombobox({
         width="max-content"
         initialFocus={false}
         finalFocus={false}
-        // The listbox is the combobox's popup; the wrapper is not a dialog.
         role="presentation"
         container={container}
         {...popupProps}
@@ -352,7 +348,6 @@ export function PropertyTokenCombobox({
           className="combobox-list property-token-list"
           data-size="sm"
           data-variant="solid"
-          // As wide as the field; wider only when a row would otherwise clip.
           style={{
             minInlineSize: "var(--anchor-width)",
             maxHeight: "min(var(--available-height), 360px)",
