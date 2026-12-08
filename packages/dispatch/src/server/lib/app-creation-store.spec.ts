@@ -2489,6 +2489,45 @@ describe("listWorkspaceApps", () => {
         expect(ids).toEqual(["dispatch"]);
       });
 
+      it("decides it from the access rows even when sharing grants it", async () => {
+        stubDb([firstOrgRecord({ org_enabled: 0 })]);
+        mocks.resolveAccess.mockResolvedValue({ role: "viewer", resource: {} });
+        mocks.checkWorkspaceAppAccessFromRows.mockResolvedValue(false);
+
+        const ids = await listIdsAs({
+          userEmail: "outside@example.test",
+          orgId: "org-second",
+        });
+
+        expect(ids).toEqual(["dispatch"]);
+        expect(mocks.resolveAccess).not.toHaveBeenCalledWith(
+          "workspace-app",
+          "clips",
+          expect.anything(),
+          expect.anything(),
+        );
+      });
+
+      it("hides only that app when its access rows can't be read", async () => {
+        stubDb([firstOrgRecord()]);
+        mocks.checkWorkspaceAppAccessFromRows.mockRejectedValue(
+          new Error("group store unavailable"),
+        );
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+        const ids = await listIdsAs({
+          userEmail: "outside@example.test",
+          orgId: "org-second",
+        });
+
+        expect(ids).toEqual(["dispatch"]);
+        expect(warn).toHaveBeenCalledWith(
+          "[dispatch] workspace app row access check failed",
+          expect.any(Error),
+        );
+        warn.mockRestore();
+      });
+
       it("ignores the first organization's switch that turns the app off for itself", async () => {
         stubDb([firstOrgRecord({ org_enabled: 0 })]);
 

@@ -1890,10 +1890,14 @@ async function filterWorkspaceAppsByAccess(
     return !!recordOrgId && recordOrgId !== orgId;
   };
   const visibleIds = new Set<string>();
-  const admittedFromRowsIds = new Set<string>();
   const candidates: WorkspaceAppSummary[] = [];
+  const otherOrgApps: WorkspaceAppSummary[] = [];
   for (const app of apps) {
-    if (app.orgEnabled === false && !hasOtherOrgRecord(app)) {
+    if (hasOtherOrgRecord(app)) {
+      otherOrgApps.push(app);
+      continue;
+    }
+    if (app.orgEnabled === false) {
       if (app.owner?.trim().toLowerCase() === userEmail.toLowerCase()) {
         visibleIds.add(app.id);
       }
@@ -1937,34 +1941,34 @@ async function filterWorkspaceAppsByAccess(
     } catch (error) {
       console.warn("[dispatch] workspace app access lookup failed", error);
     }
+  }
 
-    const admittedFromRows = await Promise.all(
-      candidates
-        .filter((app) => !visibleIds.has(app.id) && hasOtherOrgRecord(app))
-        .map(async (app) =>
-          (await checkWorkspaceAppAccessFromRows(app.id, {
-            email: userEmail,
-            ...(orgId ? { orgId } : {}),
-          }))
-            ? app.id
-            : null,
-        ),
-    );
-    for (const id of admittedFromRows) {
-      if (!id) continue;
-      visibleIds.add(id);
-      admittedFromRowsIds.add(id);
-    }
+  const admittedFromRows = await Promise.all(
+    otherOrgApps.map(async (app) => {
+      try {
+        return (await checkWorkspaceAppAccessFromRows(app.id, {
+          email: userEmail,
+          ...(orgId ? { orgId } : {}),
+        }))
+          ? app.id
+          : null;
+      } catch (error) {
+        console.warn("[dispatch] workspace app row access check failed", error);
+        return null;
+      }
+    }),
+  );
+  for (const id of admittedFromRows) {
+    if (id) visibleIds.add(id);
   }
 
   return apps
     .filter((app) => visibleIds.has(app.id))
-    .map((app) => {
-      if (!hasOtherOrgRecord(app)) return app;
-      return admittedFromRowsIds.has(app.id)
+    .map((app) =>
+      hasOtherOrgRecord(app)
         ? { ...app, orgEnabled: true, owner: null, createdBy: null }
-        : { ...app, orgEnabled: true };
-    });
+        : app,
+    );
 }
 
 async function filterOrganizationVisibleWorkspaceApps(
