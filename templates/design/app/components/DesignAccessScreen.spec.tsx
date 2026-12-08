@@ -74,7 +74,7 @@ import { DesignAccessScreen } from "./DesignAccessScreen";
 describe("DesignAccessScreen", () => {
   let container: HTMLDivElement;
   let root: Root;
-  let onReload: ReturnType<typeof vi.fn>;
+  let onReload: ReturnType<typeof vi.fn<() => void>>;
 
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
@@ -84,7 +84,7 @@ describe("DesignAccessScreen", () => {
     mocks.gateRefetch.mockReset();
     mocks.requestAccess.mockReset();
     mocks.gateTargets = [];
-    onReload = vi.fn();
+    onReload = vi.fn<() => void>();
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);

@@ -109,7 +109,7 @@ function DesignAccessError({
   retrying,
   onRetry,
 }: {
-  description: string;
+  description?: string;
   retrying: boolean;
   onRetry: () => void;
 }) {
@@ -122,9 +122,11 @@ function DesignAccessError({
           <Heading as="h1" textStyle="title">
             {t("common.genericError")}
           </Heading>
-          <Text as="p" className="text-fg-muted">
-            {description}
-          </Text>
+          {description ? (
+            <Text as="p" className="text-fg-muted">
+              {description}
+            </Text>
+          ) : null}
         </div>
         <div className="flex w-full flex-col items-center gap-2">
           <Button type="button" size="lg" onClick={onRetry} loading={retrying}>
