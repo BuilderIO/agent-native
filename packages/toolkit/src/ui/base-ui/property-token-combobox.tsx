@@ -349,6 +349,7 @@ export function PropertyTokenCombobox({
         {children(field)}
       </div>
       <PopoverPopup
+        aria-label={labels.open}
         anchor={anchorRef}
         align="start"
         sideOffset={4}
@@ -370,7 +371,15 @@ export function PropertyTokenCombobox({
           style={{ maxHeight: "min(var(--available-height), 360px)" }}
         >
           {rows.length === 0 ? (
-            <div className="autocomplete-empty">{message}</div>
+            <div
+              className="autocomplete-empty"
+              role="option"
+              aria-disabled="true"
+              aria-selected="false"
+              aria-live="polite"
+            >
+              {message}
+            </div>
           ) : null}
           {rows[0]?.kind === "detach" ? (
             <Row

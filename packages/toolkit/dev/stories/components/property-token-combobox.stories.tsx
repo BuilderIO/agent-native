@@ -129,8 +129,30 @@ export const Mixed: StoryObj = { render: () => <Field mixed /> };
 
 export const Loading: StoryObj = {
   render: () => <Field status="loading" />,
+  parameters: {
+    docs: { story: { inline: false, autoplay: true, height: "200px" } },
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Tokens" }));
+    const list = await within(canvasElement.ownerDocument.body).findByRole(
+      "listbox",
+      { name: "Tokens" },
+    );
+    await expect(list).toHaveTextContent("Loading");
+  },
 };
 
 export const LoadFailed: StoryObj = {
   render: () => <Field status="error" />,
+  parameters: {
+    docs: { story: { inline: false, autoplay: true, height: "200px" } },
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Tokens" }));
+    const list = await within(canvasElement.ownerDocument.body).findByRole(
+      "listbox",
+      { name: "Tokens" },
+    );
+    await expect(list).toHaveTextContent("Could not load tokens");
+  },
 };

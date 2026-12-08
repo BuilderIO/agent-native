@@ -8,13 +8,26 @@ The `labels` prop translates the popup, and `icons` swaps its glyphs for an app'
 
 ```tsx
 import { FontPicker } from "@agent-native/toolkit/ui/base-ui/font-picker";
+import { useState, type ComponentProps } from "react";
 
-<FontPicker
-  aria-label="Font"
-  value={fontFamily}
-  onValueChange={setFontFamily}
-  tokens={{ status: "ready", tokens: fontTokens }}
-/>;
+export function FontPickerExample({
+  fontTokens,
+}: {
+  fontTokens: Extract<
+    NonNullable<ComponentProps<typeof FontPicker>["tokens"]>,
+    { status: "ready" }
+  >["tokens"];
+}) {
+  const [fontFamily, setFontFamily] = useState("Georgia");
+  return (
+    <FontPicker
+      aria-label="Font"
+      value={fontFamily}
+      onValueChange={setFontFamily}
+      tokens={{ status: "ready", tokens: fontTokens }}
+    />
+  );
+}
 ```
 
 [Base UI · Popover](https://base-ui.com/react/components/popover)

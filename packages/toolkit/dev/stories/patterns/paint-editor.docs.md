@@ -1,9 +1,36 @@
 Use `PaintEditor` when an object can have a stack of solid or gradient fills. Supply the ordered `value` and `onEdit`. The first paint is on top. Use `paintBackground` to render the stack with its current visibility and opacity. Pass `tokens` to let people bind a color to a named value.
 
 ```tsx
-import { PaintEditor } from "@agent-native/toolkit/ui/base-ui/paint-editor";
+import {
+  PaintEditor,
+  type Paint,
+} from "@agent-native/toolkit/ui/base-ui/paint-editor";
+import { useState } from "react";
 
-<PaintEditor value={paints} tokens={palette} onEdit={editPaints} />;
+export function PaintEditorExample() {
+  const [paints, setPaints] = useState<readonly Paint[]>([
+    {
+      id: "base",
+      kind: "solid",
+      visible: true,
+      opacity: 100,
+      color: { value: "rgb(48 125 225)" },
+    },
+  ]);
+  const [draft, setDraft] = useState<readonly Paint[] | null>(null);
+  return (
+    <PaintEditor
+      value={draft ?? paints}
+      onEdit={(edit) => {
+        if (edit.phase === "preview") setDraft(edit.value);
+        else {
+          setDraft(null);
+          if (edit.phase === "commit") setPaints(edit.value);
+        }
+      }}
+    />
+  );
+}
 ```
 
 The callback receives `preview` and `commit` events with a stack in `value`. A `cancel` event has no value. Discard the preview without adding an undo entry. Use the preview stack while a gradient stop moves. On commit, record the previously committed stack once so Undo restores the entire gesture. Preserve paint and stop IDs across edits so focus and selection follow the same objects during reordering.

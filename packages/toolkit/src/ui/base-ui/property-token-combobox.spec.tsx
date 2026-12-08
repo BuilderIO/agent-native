@@ -134,7 +134,13 @@ it("names a load, a failure and an empty list instead of showing nothing", () =>
   const { rerender } = field({ groups: [], status: "loading" });
   act(() => input().focus());
   typeText("a");
+  expect(screen.getByRole("dialog", { name: "Tokens" })).toBeDefined();
   expect(screen.getByRole("listbox").textContent).toBe("Loading");
+  expect(
+    screen
+      .getByRole("option", { name: "Loading" })
+      .getAttribute("aria-disabled"),
+  ).toBe("true");
   rerender(
     <PropertyTokenCombobox groups={[]} status="error">
       {(f) => (

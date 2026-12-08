@@ -17,7 +17,6 @@ import * as React from "react";
 import { AgentNativeIcon } from "../../../src/app/shared/AgentNativeIcon.js";
 import {
   AppShell,
-  AppShellAgent,
   AppShellCanvas,
   SidebarToggle,
 } from "../../../src/ui/base-ui/app-shell.js";
@@ -190,6 +189,28 @@ function Invite() {
   );
 }
 
+function WorkspacePlan() {
+  return useIconOnly() ? (
+    <NavigationMenuLink href="#plan" leading={<IconUsers />}>
+      Acme · Pro plan
+    </NavigationMenuLink>
+  ) : (
+    <NavigationMenuText
+      leading={<IconUsers />}
+      trailing={
+        <Badge
+          aria-label="Workspace plan: Pro. Manage plan"
+          render={<a href="#plan" />}
+        >
+          Pro
+        </Badge>
+      }
+    >
+      Acme
+    </NavigationMenuText>
+  );
+}
+
 function Frame({ collapsed }: { collapsed?: boolean }) {
   return (
     <div style={{ height: 680 }}>
@@ -234,19 +255,7 @@ function Frame({ collapsed }: { collapsed?: boolean }) {
               <Separator />
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuText
-                    leading={<IconUsers />}
-                    trailing={
-                      <Badge
-                        aria-label="Workspace plan: Pro. Manage plan"
-                        render={<a href="#plan" />}
-                      >
-                        Pro
-                      </Badge>
-                    }
-                  >
-                    Acme
-                  </NavigationMenuText>
+                  <WorkspacePlan />
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuLink
@@ -304,8 +313,18 @@ function Frame({ collapsed }: { collapsed?: boolean }) {
               </Toolbar>
             </PageHeaderActions>
           </PageHeader>
+          <div className="grid max-w-xl gap-3 p-5">
+            <h2 className="type-label">Recent designs</h2>
+            {RECENT_FILES.map((file) => (
+              <Card key={file.id}>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="type-label">{file.title}</span>
+                  <span className="text-xs text-fg-muted">{file.subtitle}</span>
+                </div>
+              </Card>
+            ))}
+          </div>
         </AppShellCanvas>
-        <AppShellAgent aria-label="Agent" />
       </AppShell>
     </div>
   );

@@ -39,7 +39,7 @@ function TooltipSection() {
           {CASES.map((testCase) => (
             <Tooltip key={testCase.id} open>
               <TooltipTrigger
-                render={<Button variant="surface" color="gray" size="sm" />}
+                render={<Button variant="soft" color="gray" size="md" />}
               >
                 {testCase.label}
               </TooltipTrigger>
