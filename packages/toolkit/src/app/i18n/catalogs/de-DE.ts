@@ -1826,6 +1826,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} geschätzte Credits",
   "usage.otherUsdSpend": "{{amount}} USD sonstige",
   "usage.noBuilderCredits": "0 Builder-Credits",
+  "usage.costAtLeast": "Mindestens {{amount}}",
+  "usage.unpricedNote": "Beträge enthalten keine Aufrufe ohne bekannten Preis.",
   "usage.otherUnclassifiedSpend":
     "Sonstige oder nicht zugeordnete Ausgaben in USD",
   "usage.providerSpendDetail":

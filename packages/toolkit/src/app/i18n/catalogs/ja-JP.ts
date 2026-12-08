@@ -1767,6 +1767,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} 推定クレジット",
   "usage.otherUsdSpend": "{{amount}} その他の USD",
   "usage.noBuilderCredits": "Builder クレジット 0",
+  "usage.costAtLeast": "{{amount}}以上",
+  "usage.unpricedNote": "金額には、価格が不明な呼び出しは含まれていません。",
   "usage.otherUnclassifiedSpend": "その他または未分類の USD 利用額",
   "usage.providerSpendDetail":
     "Builder 請求対象外のプロバイダー利用または過去の呼び出し",

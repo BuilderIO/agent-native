@@ -1840,6 +1840,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} crédits estimés",
   "usage.otherUsdSpend": "{{amount}} USD supplémentaires",
   "usage.noBuilderCredits": "0 crédit Builder",
+  "usage.costAtLeast": "Au moins {{amount}}",
+  "usage.unpricedNote": "Les montants excluent les appels sans prix connu.",
   "usage.otherUnclassifiedSpend": "Dépenses USD autres ou non classées",
   "usage.providerSpendDetail":
     "Utilisation du fournisseur ou anciens appels hors facturation Builder",

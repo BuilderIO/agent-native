@@ -1628,6 +1628,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} 预估积分",
   "usage.otherUsdSpend": "{{amount}} 其他 USD",
   "usage.noBuilderCredits": "Builder 积分 0",
+  "usage.costAtLeast": "至少 {{amount}}",
+  "usage.unpricedNote": "金额不包含价格未知的调用。",
   "usage.otherUnclassifiedSpend": "其他或未分类的 USD 支出",
   "usage.providerSpendDetail": "Builder 计费之外的提供商使用量或旧调用",
   "usage.providerSpendToday": "今日其他或未分类使用量：{{amount}}",

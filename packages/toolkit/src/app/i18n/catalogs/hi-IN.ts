@@ -1708,6 +1708,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} अनुमानित क्रेडिट",
   "usage.otherUsdSpend": "{{amount}} अन्य USD",
   "usage.noBuilderCredits": "0 Builder क्रेडिट",
+  "usage.costAtLeast": "कम से कम {{amount}}",
+  "usage.unpricedNote": "राशियों में वे कॉल शामिल नहीं हैं जिनकी कीमत ज्ञात नहीं है।",
   "usage.otherUnclassifiedSpend": "अन्य या अवर्गीकृत USD खर्च",
   "usage.providerSpendDetail": "Builder बिलिंग से बाहर प्रदाता या पुराने कॉल",
   "usage.providerSpendToday": "आज का अन्य या अवर्गीकृत उपयोग: {{amount}}",

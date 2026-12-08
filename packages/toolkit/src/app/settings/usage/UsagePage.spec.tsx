@@ -239,6 +239,79 @@ describe("UsagePage", () => {
     expect(container.textContent).not.toContain("Top people");
   });
 
+  it.each([
+    {
+      name: "all-known",
+      unavailableCalls: 0,
+      costCents: 150,
+      expected: ["$1.50"],
+      absent: ["Unavailable", "At least", "no known price"],
+    },
+    {
+      name: "partially unpriced",
+      unavailableCalls: 1,
+      costCents: 150,
+      expected: ["At least $1.50", "no known price"],
+      absent: ["Unavailable"],
+    },
+    {
+      name: "all unpriced",
+      unavailableCalls: 3,
+      costCents: 0,
+      expected: ["Unavailable", "no known price"],
+      absent: ["$0.00", "At least"],
+    },
+  ])(
+    "shows $name spend without implying a complete amount",
+    ({ unavailableCalls, costCents, expected, absent }) => {
+      const base = metrics();
+      state.metrics = metrics({
+        totals: { ...base.totals, costCents, unavailableCalls },
+        daily: [
+          {
+            date: "2026-09-25",
+            costCents,
+            unavailableCalls,
+            calls: 3,
+            tokens: 1_200,
+          },
+        ],
+        dailyBy: {
+          ...base.dailyBy,
+          feature: [
+            {
+              date: "2026-09-25",
+              key: "chat",
+              costCents,
+              unavailableCalls,
+              calls: 3,
+              tokens: 1_200,
+            },
+          ],
+        },
+        recent: [
+          {
+            id: 1,
+            createdAt: NOW,
+            ownerEmail: "member@example.com",
+            app: "clips",
+            label: "chat",
+            model: "unlisted-model",
+            prompt: "Summarize the doc",
+            promptSource: "thread",
+            costCents,
+            costUnavailable: unavailableCalls > 0,
+          },
+        ],
+      });
+      render(member);
+
+      const text = container.textContent;
+      for (const value of expected) expect(text).toContain(value);
+      for (const value of absent) expect(text).not.toContain(value);
+    },
+  );
+
   it("opens owners and admins on Everyone with the people switch", () => {
     state.metrics = metrics({
       viewScope: "workspace",

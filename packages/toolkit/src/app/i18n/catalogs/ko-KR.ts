@@ -1732,6 +1732,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} 예상 크레딧",
   "usage.otherUsdSpend": "{{amount}} 기타 USD",
   "usage.noBuilderCredits": "Builder 크레딧 0",
+  "usage.costAtLeast": "최소 {{amount}}",
+  "usage.unpricedNote": "금액에는 가격을 알 수 없는 호출이 포함되지 않습니다.",
   "usage.otherUnclassifiedSpend": "기타 또는 분류되지 않은 USD 사용액",
   "usage.providerSpendDetail": "Builder 청구 외 제공업체 사용 또는 이전 호출",
   "usage.providerSpendToday": "오늘 기타 또는 분류되지 않은 사용량: {{amount}}",

@@ -61,6 +61,7 @@ interface UsageMetricBucket {
   key: string;
   label: string;
   costCents: number;
+  unavailableCalls?: number;
   calls: number;
   inputTokens: number;
   outputTokens: number;
@@ -73,6 +74,7 @@ interface UsageMetricBucket {
 interface UsageDailyMetric {
   date: string;
   costCents: number;
+  unavailableCalls?: number;
   calls: number;
   tokens: number;
   builderCredits?: number;
@@ -99,6 +101,7 @@ interface UsageMetricsData {
   };
   totals: {
     costCents: number;
+    unavailableCalls?: number;
     calls: number;
     inputTokens: number;
     outputTokens: number;
@@ -112,6 +115,7 @@ interface UsageMetricsData {
   };
   currentDay: {
     costCents: number;
+    unavailableCalls?: number;
     credits?: number;
     estimatedBuilderCredits?: number;
     otherCostCents?: number;
@@ -274,6 +278,19 @@ function formatCost(
   return formatUsdCost(cents);
 }
 
+function withCostStatus(
+  t: Translation,
+  amount: string,
+  entry: { unavailableCalls?: number; calls: number },
+): string {
+  const unavailable = entry.unavailableCalls ?? 0;
+  if (unavailable === 0) return amount;
+  if (unavailable >= entry.calls) {
+    return t("agentChat.observability.insights.costUnavailable");
+  }
+  return t("agentChat.usage.costAtLeast", { amount });
+}
+
 function formatUsdCost(cents: number): string {
   if (cents < 100) return `${cents.toFixed(2)}¢`;
   return `$${(cents / 100).toLocaleString(undefined, {
@@ -394,6 +411,11 @@ function Trend({
               vectorEffect="non-scaling-stroke"
             />
           </svg>
+          {daily.some((day) => (day.unavailableCalls ?? 0) > 0) ? (
+            <p className="text-[11px] text-muted-foreground">
+              {t("agentChat.usage.unpricedNote")}
+            </p>
+          ) : null}
           <div className="flex justify-between text-[11px] text-muted-foreground">
             <span>
               {new Date(`${daily[0]!.date}T00:00:00`).toLocaleDateString(
@@ -509,13 +531,17 @@ function DriverList({
                     {row.label}
                   </span>
                   <span className="shrink-0 tabular-nums text-muted-foreground">
-                    {formatCost(
+                    {withCostStatus(
                       t,
-                      row.costCents,
-                      billing,
-                      row.builderCredits,
-                      row.estimatedBuilderCredits,
-                      row.otherCostCents,
+                      formatCost(
+                        t,
+                        row.costCents,
+                        billing,
+                        row.builderCredits,
+                        row.estimatedBuilderCredits,
+                        row.otherCostCents,
+                      ),
+                      row,
                     )}
                   </span>
                 </div>
@@ -1199,14 +1225,18 @@ export function UsageSection({
                       ? t("agentChat.settings.usage.unclassifiedUsage")
                       : billing.label
               }
-              value={formatCost(
+              value={withCostStatus(
                 t,
-                data.totals.costCents,
-                billing,
-                data.totals.builderCredits,
-                data.totals.estimatedBuilderCredits,
-                data.totals.otherCostCents,
-                false,
+                formatCost(
+                  t,
+                  data.totals.costCents,
+                  billing,
+                  data.totals.builderCredits,
+                  data.totals.estimatedBuilderCredits,
+                  data.totals.otherCostCents,
+                  false,
+                ),
+                data.totals,
               )}
               detail={`${sinceDays} day lookback`}
               accent
@@ -1216,7 +1246,11 @@ export function UsageSection({
                 label={t("agentChat.usage.otherUnclassifiedSpend", {
                   defaultValue: "Other or unclassified USD spend",
                 })}
-                value={formatUsdCost(data.totals.otherCostCents ?? 0)}
+                value={withCostStatus(
+                  t,
+                  formatUsdCost(data.totals.otherCostCents ?? 0),
+                  data.totals,
+                )}
                 detail={t("agentChat.usage.providerSpendDetail", {
                   defaultValue:
                     "Provider or older calls outside Builder billing",
@@ -1242,14 +1276,18 @@ export function UsageSection({
                   Daily trend
                 </h2>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {formatCost(
+                  {withCostStatus(
                     t,
-                    data.currentDay.costCents,
-                    billing,
-                    data.currentDay.credits,
-                    data.currentDay.estimatedBuilderCredits,
-                    data.currentDay.otherCostCents,
-                    false,
+                    formatCost(
+                      t,
+                      data.currentDay.costCents,
+                      billing,
+                      data.currentDay.credits,
+                      data.currentDay.estimatedBuilderCredits,
+                      data.currentDay.otherCostCents,
+                      false,
+                    ),
+                    data.currentDay,
                   )}{" "}
                   used today · {data.currentDay.calls.toLocaleString()} calls
                 </p>

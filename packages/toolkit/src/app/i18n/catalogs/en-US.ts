@@ -1739,6 +1739,8 @@ const messages = {
   "usage.estimatedBuilderCredits": "~{{amount}} estimated credits",
   "usage.otherUsdSpend": "{{amount}} other USD",
   "usage.noBuilderCredits": "0 Builder credits",
+  "usage.costAtLeast": "At least {{amount}}",
+  "usage.unpricedNote": "Amounts leave out calls with no known price.",
   "usage.otherUnclassifiedSpend": "Other or unclassified USD spend",
   "usage.providerSpendDetail":
     "Provider or older calls outside Builder billing",

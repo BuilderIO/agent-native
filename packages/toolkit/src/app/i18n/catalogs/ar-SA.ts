@@ -1758,6 +1758,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} رصيد مقدّر",
   "usage.otherUsdSpend": "{{amount}} دولار أمريكي أخرى",
   "usage.noBuilderCredits": "0 من أرصدة Builder",
+  "usage.costAtLeast": "{{amount}} على الأقل",
+  "usage.unpricedNote": "المبالغ لا تشمل الاستدعاءات التي ليس لها سعر معروف.",
   "usage.otherUnclassifiedSpend": "إنفاق آخر أو غير مصنّف بالدولار الأمريكي",
   "usage.providerSpendDetail":
     "استخدام المزوّد أو المكالمات الأقدم خارج فوترة Builder",
