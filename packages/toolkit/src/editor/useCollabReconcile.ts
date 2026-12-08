@@ -1008,12 +1008,20 @@ export function useCollabReconcile({
         contentUpdatedAt === lastAppliedUpdatedAtRef.current &&
         lastAppliedValueRef.current !== null &&
         value !== lastAppliedValueRef.current;
+      // With nothing to date a snapshot by, the value itself is the only
+      // signal. A re-run for lead or awareness changes hands the same value
+      // back, and applying it again would overwrite what peers wrote since.
+      const sameValueWithoutVersion =
+        !contentUpdatedAt &&
+        !contentRevision &&
+        lastAppliedValueRef.current === value;
       const externalNewer =
-        revisionChangedAtSameTimestamp ||
-        valueChangedAtSameTimestamp ||
-        !lastAppliedUpdatedAtRef.current ||
-        !contentUpdatedAt ||
-        contentUpdatedAt > lastAppliedUpdatedAtRef.current;
+        !sameValueWithoutVersion &&
+        (revisionChangedAtSameTimestamp ||
+          valueChangedAtSameTimestamp ||
+          !lastAppliedUpdatedAtRef.current ||
+          !contentUpdatedAt ||
+          contentUpdatedAt > lastAppliedUpdatedAtRef.current);
 
       if (collab && !isLeadClient) {
         peerWait.deadline = null;
