@@ -2317,8 +2317,7 @@ export async function listGrantedDispatchMcpAppActions(
       .filter((tool) => !TARGET_APP_HIDDEN_ACTIONS.has(tool.originalName))
       .filter(
         (tool) =>
-          !getRequestContext()?.mcpOAuthScopes ||
-          getRequestContext()?.mcpOAuthScopes?.includes("mcp:write") ||
+          canMcpOAuthWrite(getRequestContext()?.mcpOAuthScopes) ||
           tool.annotations?.readOnlyHint === true,
       )
       .map((tool) => {
@@ -2338,6 +2337,10 @@ export async function listGrantedDispatchMcpAppActions(
         };
       }),
   );
+}
+
+function canMcpOAuthWrite(scopes: string[] | null | undefined): boolean {
+  return !Array.isArray(scopes) || scopes.includes("mcp:write");
 }
 
 function approvalReviewFrom(
@@ -2381,8 +2384,7 @@ export async function callGrantedDispatchMcpAppAction(
       }
       if (
         manager.getTool(toolName)?.annotations?.readOnlyHint !== true &&
-        getRequestContext()?.mcpOAuthScopes !== undefined &&
-        !getRequestContext()?.mcpOAuthScopes?.includes("mcp:write")
+        !canMcpOAuthWrite(getRequestContext()?.mcpOAuthScopes)
       ) {
         throw new NoWriteError("This MCP grant does not allow write actions.", {
           errorCode: "insufficient_scope",
@@ -2535,8 +2537,6 @@ async function createTargetMcpUserCredentials(input: {
     if (!input.orgId || !orgDomain) return undefined;
     const orgSecret = await getOrgA2ASecret(input.orgId);
     if (!orgSecret) return undefined;
-    const sourceCredentialIssuedAtMs =
-      getRequestContext()?.mcpCredentialIssuedAtMs;
     return {
       strategy: "org-member-delegation" as const,
       token: await signA2AOrgMemberDelegationToken(
@@ -2544,11 +2544,6 @@ async function createTargetMcpUserCredentials(input: {
         orgDomain,
         orgSecret,
         audience,
-        ...(isValidDelegatedMcpCredentialIssuedAt({
-          issuedAtMs: sourceCredentialIssuedAtMs,
-        })
-          ? [{ sourceCredentialIssuedAtMs }]
-          : []),
       ),
     };
   };
@@ -2923,6 +2918,10 @@ async function createEmbedSessionForResolvedApp(input: {
   signal?: AbortSignal;
 }): Promise<InternalEmbedSession> {
   const { ownerEmail, orgId, target, chrome } = input;
+
+  if (!canMcpOAuthWrite(getRequestContext()?.mcpOAuthScopes)) {
+    throw new Error("This MCP grant does not allow embed sessions.");
+  }
 
   if (target.app.id === DISPATCH_APP_ID) {
     return {

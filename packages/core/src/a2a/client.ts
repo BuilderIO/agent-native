@@ -300,7 +300,6 @@ export async function signA2AOrgMemberDelegationToken(
   orgDomain: string,
   orgSecret: string,
   audience: string | string[],
-  options?: { sourceCredentialIssuedAtMs?: number },
 ): Promise<string> {
   const normalizedEmail = email.trim().toLowerCase();
   const normalizedDomain = orgDomain.trim().toLowerCase();
@@ -316,14 +315,6 @@ export async function signA2AOrgMemberDelegationToken(
     typ: A2A_ORG_MEMBER_DELEGATION_TYPE,
     sub: normalizedEmail,
     org_domain: normalizedDomain,
-    ...(Number.isSafeInteger(options?.sourceCredentialIssuedAtMs) &&
-    typeof options?.sourceCredentialIssuedAtMs === "number" &&
-    options.sourceCredentialIssuedAtMs > 0
-      ? {
-          agent_native_mcp_credential_issued_at_ms:
-            options.sourceCredentialIssuedAtMs,
-        }
-      : {}),
   })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuer(appUrl)

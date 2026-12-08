@@ -750,7 +750,7 @@ describe("Dispatch direct app actions", () => {
     expect(mocks.managerCallTool).not.toHaveBeenCalled();
   });
 
-  it("does not pass the caller credential issue time into org-member delegation", async () => {
+  it("passes the caller credential issue time into org-member delegation", async () => {
     defineAppConfig({ dispatch: { directAppActions: true } });
     mocks.getOrgDomain.mockResolvedValue("builder.io");
     mocks.getOrgA2ASecret.mockResolvedValue("org-specific-secret");
@@ -772,6 +772,7 @@ describe("Dispatch direct app actions", () => {
       "builder.io",
       "org-specific-secret",
       expect.any(String),
+      { sourceCredentialIssuedAtMs: sourceIssuedAtMs },
     );
   });
 
